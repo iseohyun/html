@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, Obsidian, 옵시디언, CSS 스니펫, HyperMD, 자동 번호 매기기, counter-set, 개발자 도구">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>CSS 커스터마이징과 팁: Obsidian - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+</head>
+
+<body>
+  <tags>Obsidian, 옵시디언, CSS, 스니펫, HyperMD, counter-set, 개발자 도구, 작업환경</tags>
+  <article>
+    <div class="simple-box">
+      Obsidian의 마크다운 편집기(CodeMirror / Live Preview)는 일반 웹 문서와 DOM 구조와 클래스명이 다릅니다.
+      CSS 스니펫 작성 시 자주 쓰는 선택자, <code>h2/h3</code> 자동 번호 매기기, 그리고 개발자 도구(<code>Ctrl + Shift + I</code>) 등 실전 팁을 모았습니다.
+    </div>
+
+    <h1>CSS 커스터마이징 기본 원칙</h1>
+    <p>
+      Obsidian은 편집 모드(<code>.markdown-source-view</code>, <code>.HyperMD-*</code>)와 읽기 모드(<code>.markdown-preview-view</code>)의 마크업이 서로 다릅니다.
+      전면 재설계보다는 가독성 개선에 필요한 선택자만 골라 스니펫(<code>.obsidian/snippets/*.css</code>)으로 보완하는 방식이 유지보수에 유리합니다.
+    </p>
+
+    <h2>배경색 및 H1 제목 스타일</h2>
+    <pre><code class="language-css">/* 테마 배경색 변수 덮어쓰기 */
+.theme-dark, .theme-light {
+  --background-primary: #f8f8ff !important;
+}
+
+/* 편집 모드(Live Preview)의 H1 스타일링 */
+.HyperMD-header-1 {
+  padding: 40px 0 10px 5px !important;
+  font-size: 2.5em;
+  border-bottom: 1px solid var(--hr-color, #e5e5e5) !important;
+  color: #77f;
+}</code></pre>
+
+    <h2>H2 · H3 자동 번호 매기기 (<code>counter-set</code> 활용)</h2>
+    <p>
+      <code>&lt;h2&gt;</code>는 <code>1. 2.</code>, <code>&lt;h3&gt;</code>는 <code>1-1. 1-2.</code> 형식으로 번호를 자동 부여하는 스니펫입니다.
+      Obsidian의 편집기 DOM에서는 <code>h2</code>에서 하위 카운터를 초기화할 때 <code>counter-reset</code> 대신 <strong><code>counter-set: h3-cnt 0;</code></strong>을 써야 정상 동작합니다.
+    </p>
+    <pre><code class="language-css">.markdown-source-view .cm-scroller,
+.markdown-preview-view {
+  counter-reset: h2-cnt 0 h3-cnt 0;
+}
+
+.HyperMD-header-2,
+.markdown-preview-view h2 {
+  counter-increment: h2-cnt;
+  /* counter-reset: h3-cnt 0; 는 편집 모드에서 정상 동작하지 않음 */
+  counter-set: h3-cnt 0;
+}
+
+.HyperMD-header-2::before,
+.markdown-preview-view h2::before {
+  content: counter(h2-cnt) ". ";
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+.HyperMD-header-3,
+.markdown-preview-view h3 {
+  counter-increment: h3-cnt;
+}
+
+.HyperMD-header-3::before,
+.markdown-preview-view h3::before {
+  content: counter(h2-cnt) "-" counter(h3-cnt) ". ";
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+/* H6는 최하단 소제목 표시로 불릿 기호 부여 */
+.HyperMD-header-6::before {
+  content: "● ";
+}</code></pre>
+
+    <h2>드래그 선택 영역 강조</h2>
+    <pre><code class="language-css">body, .theme-dark, .theme-light {
+  /* 테마 기본 드래그 선택 색상을 더 선명하게 조정 */
+  --text-selection: rgba(138, 43, 226, 0.5) !important;
+}</code></pre>
+
+    <h1>개발자 도구 (Debug Mode)</h1>
+    <ul>
+      <li><strong>단축키</strong>: <code>Ctrl + Shift + I</code> (Electron 기반 브라우저 개발자 도구 열기)</li>
+      <li><strong>주의</strong>: Obsidian 설정의 단축키 목록에는 노출되지 않는 숨겨진 기본 기능이며, 다른 명령에 같은 단축키를 지정해도 중복 경고가 뜨지 않습니다.</li>
+      <li>CSS 스니펫을 만들 때 이 개발자 도구의 요소 검사(Inspect)로 실제 <code>.HyperMD-*</code> 클래스와 CSS 변수를 바로 확인하는 것이 가장 빠릅니다.</li>
+    </ul>
+
+    <h1>작업환경 및 소소한 팁</h1>
+    <table class="all-td-left">
+      <caption>Obsidian 기본 활용 팁</caption>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>작업공간(Workspaces)</td>
+          <td>코어 플러그인의 작업공간 기능을 사용하면 현재 열려 있는 파일 위치와 패널 레이아웃을 통째로 저장·복원할 수 있습니다.</td>
+        </tr>
+        <tr>
+          <td>Calendar 플러그인</td>
+          <td>우측 패널에 작은 달력을 띄우고 날짜 클릭으로 데일리 노트를 바로 생성·연결하기에 편리합니다. 다만 날짜별 일정 요약 표시 기능은 제공하지 않습니다.</td>
+        </tr>
+        <tr>
+          <td>맞춤법 사전 등록</td>
+          <td>빨간 밑줄이 표시된 고유명사나 전문 용어를 선택한 뒤 우클릭 메뉴의 <strong>사전에 추가</strong>를 누르면 이후 오타 표시에서 제외됩니다.</td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+</body>
+
+</html>

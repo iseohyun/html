@@ -4,7 +4,7 @@ status: "설계문서"
 category: "WebApp Common GUI"
 ---
 > 판: v0.5.4 · 홈페이지에는 이 문서의 견본이 없습니다.
-> 다루는 것: 로그인 페이지를 부르는 방식과 규칙
+> 다루는 것: 로그인 페이지를 부르는 방식과 화면 규칙. OAuth 2.0·Firebase Authentication 설정과 최소 수집 원칙은 [서비스 개시 가이드 3장](#/sh-standard/service-launch/ch3.md)을 따릅니다.
 
 # 로그인
 

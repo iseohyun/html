@@ -3,7 +3,7 @@ title: "WebApp Common GUI · 판 이력"
 status: "설계문서"
 category: "WebApp Common GUI"
 ---
-> 판: v0.5.9 · 홈페이지에는 이 문서의 견본이 없습니다.
+> 판: v0.6.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 판마다 바뀐 항목, 앱이 새 판을 받아 가는 방법, 앱 쪽 기록의 형식, 판을 올리는 규칙
 
 # 판 이력
@@ -17,8 +17,8 @@ Common GUI가 바뀔 때마다 바뀐 항목을 한 줄씩 적고 항목 ID를 �
 
 | 항목 | 값 |
 | :--- | :--- |
-| 판 | v0.5.9 |
-| 날짜 | 2026-11-25 |
+| 판 | v0.6.0 |
+| 날짜 | 2026-12-08 |
 
 ## 바뀐 항목
 
@@ -26,6 +26,15 @@ Common GUI가 바뀔 때마다 바뀐 항목을 한 줄씩 적고 항목 ID를 �
 
 | 항목 ID | 판 | 날짜 | 종류 | 무엇이 | 앱에 할 일 | 규칙 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `overview-screen` | v0.6.0 | 2026-12-08 | 추가 | 한눈에 보기. 기간과 장소가 있는 자료를 지도(어디) · 그달 목록(무엇) · 1년 보기(언제)로 한 화면에. 기간 · 지역 · 거르기 · 고른 항목 네 값을 주소에 담아 셋이 같이 쓰고 서로 바꿈. 부분마다 세는 범위를 정함 | 지도와 목록을 함께 보여 주는 앱만. 세 부분이 같은 상태를 읽고 쓰게 하고(복사본 없이), 바뀐 값을 한 프레임에 모아 그리고, 화면을 떠날 때 늦게 온 자료를 버리고 정리 목록을 푼다 | [「한눈에 보기」](#/sh-standard/webapp-common-gui/rules/overview.md) |
+| `year-view` | v0.6.0 | 2026-12-08 | 추가 | 1년 보기. 열 = 주, 행 = 요일, 칸 = 하루. 항목 색 · 밀도 색(다섯 단계) 두 방식, 공휴일 두 층(두 나라가 겹치면 반씩), 칸의 한 글자 표시, 상자 폭 560px 미만이면 반년씩 두 줄 | 한 해 일정을 보여 주는 앱만. 토큰 `--heat` · `--hol-1` · `--hol-2`를 더하고, 칸을 누르면 그날 알림을 띄운다 | [「달력」](#/sh-standard/webapp-common-gui/rules/calendar.md) 「1년 보기」 |
+| `schedule-layers` | v0.6.0 | 2026-12-08 | 추가 | 일정 층. 내 일정 · 공휴일 · 바깥 행사처럼 종류가 다른 일정을 층으로 넣음. 층과 항목의 값(`kind` · `start` · `end` · `region` · `major` …), 자료를 두는 곳, 층마다 출처 줄, 켜고 끈 상태 기억 | 여러 종류의 일정을 한 달력에 넣는 앱만. 층마다 표의 모양으로 자료를 넘기고, 출처 줄을 단다 | [「달력」](#/sh-standard/webapp-common-gui/rules/calendar.md) 「일정 층」 |
+| `map-zoom-pan` | v0.6.0 | 2026-12-08 | 추가 | 행정구역 보기의 확대 · 이동. 휠 · 끌기(4px 넘으면) · 두 손가락 · 확대 축소 버튼, 1~40배. 움직이는 동안은 옮기기만 하고 멈춘 뒤 140ms에 새로 그림. 점 · 이름표 · 선 굵기는 배율과 무관 | 행정구역 지도가 있는 앱만. 지도 조작 묶음에 확대 · 축소 버튼을 더하고, 끌기로 끝난 누름은 고르기로 치지 않는다 | [「지도」](#/sh-standard/webapp-common-gui/rules/map.md) 「확대 · 이동」 |
+| `map-edge-drawing` | v0.6.0 | 2026-12-08 | 바꿈 | 경계선 그리기. 면과 선을 따로, 공유 경계는 한 번, 점은 그릴 때 화면 1.2px 기준으로 덜기, 화면 밖은 빼기. 곡선으로 다듬지 않음 | 행정구역 지도가 있는 앱만. 구역마다 주던 테두리를 지우고 경계선을 한 겹으로 그린다. 공유 경계는 자료마다 한 번 계산해 둔다 | [「지도」](#/sh-standard/webapp-common-gui/rules/map.md) 「경계선 그리기」 |
+| `map-tiles-prefetch` | v0.6.0 | 2026-12-08 | 추가 | 자료 나눠 받기와 미리 받기. 1°×1° 칸과 `index.json`(자료 판), 보이는 범위 + 반 화면, 실패한 칸은 30초 동안 다시 묻지 않고 `online`이면 풂, 한가할 때 굵은 단계 칸을 미리 받음 | 도로처럼 큰 자료를 지도에 그리는 앱만 | [「지도」](#/sh-standard/webapp-common-gui/rules/map.md) 「자료 나눠 받기와 미리 받기」 |
+| `map-offline` | v0.6.0 | 2026-12-08 | 추가 | 지도 받기(오프라인). 묶음 단위로 화면 파일 · 경계 · 칸 · 자료를 4개씩 받고, 진행률 · 받은 때 · 용량을 보여 줌. 와이파이일 때만 자동으로, 로그아웃 · 기간이 지나면 지움 | 통신이 약한 곳에서 쓰는 앱만. 받지 않을 민감 자료를 앱에서 정해 적는다 | [「지도」](#/sh-standard/webapp-common-gui/rules/map.md) 「지도 받기 (오프라인)」 |
+| `map-pin` | v0.6.0 | 2026-12-08 | 추가 | 지도 고정. 지도와 목록이 위아래로 쌓였을 때만 헤더 시스템 아이콘 맨 앞에 버튼. 켜면 지도는 남고 목록만 아래 상자에서 넘김. 처음 값은 꺼짐 | 지도와 목록을 한 화면에 쌓는 앱만. 헤더에 버튼을 걸고 화면을 떠날 때 치운다 | [「지도」](#/sh-standard/webapp-common-gui/rules/map.md) 「지도 고정」, [「화면」](#/sh-standard/webapp-common-gui/rules/screen.md) 「헤더」 |
+| `container-breakpoints` | v0.6.0 | 2026-12-08 | 바꿈 | 배치를 바꾸는 폭 기준을 창 폭이 아니라 그 부분이 놓인 상자 폭(`@container`)으로. 기준값은 이름을 붙여 한 곳에 모으고, 스크립트는 `ResizeObserver`로 같은 값을 읽음. 화면 틀의 960px은 창 폭 그대로 | 폭 기준이 여러 파일에 흩어진 앱만. 기준값을 한 곳에 모으고, 부분의 배치를 `@container`로 옮긴다 | [「한눈에 보기」](#/sh-standard/webapp-common-gui/rules/overview.md) 「폭 기준은 한 곳에」 |
 | `native-overlays` | v0.5.9 | 2026-11-22 | 바꿈 | 그림 크게 보기를 브라우저의 `<dialog>`로(슬라이드 안은 `show()`, 창 전체는 `showModal()`), 전체 화면의 읽기 설정 창을 popover(`<dialog popover="auto">`)로. 겹침 순서와 Esc · 초점 처리를 브라우저에 맡김 | 슬라이드나 그림 보기가 있는 앱만. 덮개를 `div` + `role="dialog"`로 만들었다면 `<dialog>`로 바꾸고, 열고 닫기를 `show` · `showModal` · `close`와 `popovertarget`으로 바꾸고, 덮개의 z-index를 지운다. 닫힌 창에 `display`를 주는 규칙이 있으면 열린 때로 좁힌다 | [「그림 보기」](#/sh-standard/webapp-common-gui/rules/image-viewer.md) 「여는 자리」, [「보고서」](#/sh-standard/webapp-common-gui/rules/report.md) 「전체 화면 보기」 |
 | `autoplay-scroll-end` | v0.5.9 | 2026-11-22 | 바꿈 | 이어 재생이 다음 슬라이드로 스크롤한 뒤 읽기를 시작하는 때를 위치를 재서 짐작하지 않고, 스크롤이 끝난 신호(`scrollIntoView()`의 Promise, 없으면 `scrollend`)로 앎. 최소 쉼 0.6초는 그대로 | 이어 재생이 있는 앱만. 스크롤 멈춤을 타이머로 재던 코드를 스크롤 끝 신호로 바꾼다 | [「보고서」](#/sh-standard/webapp-common-gui/rules/report.md) 「이어 재생」 |
 | `slides-palette` | v0.5.9 | 2026-11-25 | 추가 | 슬라이드 색. UniPalette 5×3 팔레트를 역할 변수(`--spN-fill` · `--spN-ink` · `--spN-mid`)로 쓰고, 읽기 설정의 「슬라이드 색」 줄에서 고르기 · 기본값 | 슬라이드가 있는 앱만. `slides-palette.css` · `slides-palette.js`를 `slides.js` 다음에 넣고, 도식의 색을 역할 변수로 바꾼다(모듈이 없을 때의 대체값을 둔다) | [「보고서」](#/sh-standard/webapp-common-gui/rules/report.md) 「슬라이드 색」 |

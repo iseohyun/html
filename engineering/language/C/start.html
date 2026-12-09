@@ -21,16 +21,16 @@
   </script>
 
   <!-- 목차 및 공통 모듈 -->
-  <script src="/modules/script.js?v=20261118v1" defer></script>
+  <script src="/modules/script.js?v=20261127v1" defer></script>
 
   <!-- 공통스킨 -->
   <style type="text/css">
-    @import url("/style.css?v=20261118v1");
+    @import url("/style.css?v=20261127v1");
   </style>
 
   <!-- 슬라이드 · 스크립트 (보고서 형식). 문서를 열 때마다 다시 실행된다 -->
-  <link rel="stylesheet" href="/modules/features/slides.css?v=20261118v1">
-  <script src="/modules/features/slides.js?v=20261118v1" defer></script>
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261127v1">
+  <script src="/modules/features/slides.js?v=20261127v1" defer></script>
 </head>
 
 <body>
@@ -146,25 +146,61 @@
         font-size: 0.94em;
       }
 
-      /* 하단 참조 접기 목록 정돈 */
+      /* 하단 참조 접기 목록 정돈 (컴팩트 코드보기 및 다크테마 호환) */
       .c-ref-list {
+        max-width: 65rem;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
         margin-top: 12px;
       }
 
       .c-ref-list > details {
-        border: 1px solid #ddd;
+        border: 1px solid var(--line);
         border-radius: 8px;
-        padding: 10px 16px;
-        background: #fafafa;
+        background: var(--surface);
+        overflow: hidden;
       }
 
       .c-ref-list > details > summary {
+        padding: 9px 14px;
         cursor: pointer;
         font-weight: 700;
-        color: #222;
+        color: var(--fg);
+        background: var(--sunken);
+      }
+
+      .c-ref-list > details[open] > summary {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .c-ref-list .simple-box {
+        margin: 0;
+        padding: 11px 16px 13px;
+        border: 0;
+        background: transparent;
+      }
+
+      .c-ref-list blockquote {
+        margin: 4px 0;
+        padding: 5px 11px;
+        line-height: 1.42;
+      }
+
+      .c-ref-list pre,
+      .c-ref-list pre > code.hljs {
+        margin: 2px 0;
+        padding: 0;
+        width: 100%;
+        font-size: 0.86rem !important;
+        line-height: 1.34;
+      }
+
+      .c-ref-list .hljs-ln td,
+      .c-ref-list .hljs-ln-code,
+      .c-ref-list .hljs-ln-numbers {
+        line-height: 1.34;
+        font-size: 0.86rem;
       }
 
       .c-ref-lines {

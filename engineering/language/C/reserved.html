@@ -4,7 +4,7 @@
   <meta charset="UTF-8" lang="ko">
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta keywords="iseohyun, 튜토리얼, C, 문법, 예약어들">
+  <meta keywords="iseohyun, 튜토리얼, C, 문법, 예약어들, 전처리기, volatile, extern, inline, malloc, 파일입출력">
   <meta author="iseohyun">
 
   <!-- 페이지 타이틀 -->
@@ -20,298 +20,806 @@
     gtag('config', 'G-453XSP5W9M');
   </script>
 
-  <!-- 목차 생성 -->
-  <script src="/modules/script.js" defer></script>
+  <!-- 목차 및 공통 모듈 -->
+  <script src="/modules/script.js?v=20261127v1" defer></script>
 
   <!-- 공통스킨 -->
   <style type="text/css">
-    @import url("/style.css");
-
-    .all-center td {
-      text-align: center !important;
-    }
-
-    span.comment {
-      color: green;
-    }
+    @import url("/style.css?v=20261127v1");
   </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261127v1">
+  <link rel="stylesheet" href="/engineering/language/slides-lang.css?v=20261127v1">
+  <script src="/modules/features/slides.js?v=20261127v1" defer></script>
 </head>
 
 <body>
+  <tags>C, Coding, 코딩, C언어, 전처리기, define, include, volatile, extern, inline, malloc, fopen_s</tags>
   <article>
-    <h1>전처리기</h1>
-    <p>
-      전처리기는 <em>#</em>으로 시작하는 예약어를 뜻합니다.
-      전처리기는 조건에 따라 복사 붙여넣기 된 코드를 출력합니다.
-      일반적으로 전처리기가 끝난 코드는 (#include로 인해서) 수백, 수천, 수만줄에 이르기도 합니다.
-      일반적으로 컴파일러는 전처리 후 파일을 생성하지 않습니다.
-      이는 컴파일 옵션을 조절하여 강제로 생성하게 할 수 있습니다.
-    </p>
-    <blockquote>
-      gcc -E source.c -o output.i
-    </blockquote>
+    <style>
+      /* reserved.html 전용 스타일 (.slides-doc 내부 격리) */
+      .slides-doc .slide-body {
+        padding: 2.2cqw 3.2cqw 2cqw;
+        gap: 1.1cqw;
+      }
 
-    <ul>
-      <li>#include : 대상을 붙여넣기 합니다.</li>
-      <li>#define : 대상을 정의합니다.</li>
-      <li>#ifdef, #ifndef(if not define) : 이미 정의되었는지 여부를 판단합니다.</li>
-      <li>#error : 강제로 에러를 발생시킵니다.</li>
-    </ul>
+      .slides-doc .slide-title {
+        font-size: 1.62em;
+        line-height: 1.22;
+      }
 
-    <h2>#include</h2>
-    <p>
-      C언어는 code파일(.c 또는 .cpp)파일과 header파일(.h;헤더)을 쌍(pair)으로 준비합니다.
-      <u>c파일에는 코드의 내용이, header파일에는 개요</u>가(함수/변수 등의 선언) 포함하고 있습니다.
-    </p>
+      .slides-doc .points {
+        gap: 0.22em;
+        font-size: 0.94em;
+      }
 
-    <blockquote>
-      <pre>
-#include &lt;stdio.h> <span class="comment"> // 등록된 라이브러리 폴더의 위치들 중에서 검색</span>
-#include "myHeader.h" <span class="comment"> // 현재 폴더를 기준으로</span>
-#include "../lib/yourHeader.h" <span class="comment"> // 상대 경로 지정</span>
-</pre>
-    </blockquote>
+      /* 1p 전처리 결과(.i) 패널 */
+      .slides-doc .pp-box {
+        flex: 1;
+        min-height: 0;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 0.45cqw 0.7cqw;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        font-family: 'D2Coding', 'Consolas', monospace;
+        font-size: 0.72em;
+        line-height: 1.28;
+        color: #94a3b8;
+      }
 
-    <div class="blockquote-title">컴파일 옵션</div>
-    <blockquote>
-      gcc -I /path/to/include/dir source.c -o output
-    </blockquote>
+      .slides-doc .pp-ln {
+        padding: 0.08em 0.35em;
+        border-radius: 4px;
+        white-space: pre;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: all 0.2s ease;
+      }
 
-    <p>
-      문제는 어떤 header는 여러 파일에서 참조되면서 의도하지 않게 중복 될 수 있다는 것입니다.
-      중복 선언되게 되면 컴파일러는 잘못된 코드로 인식하여 에러를 출력합니다.
-      만약 다음과 같이 선언된다면, (어느 파일에서 최초로 호출 될 지는 알 수 없지만,) 최초로 호출되었을 때,
-      __STDIO_H__가 정의되고 이후 정의될 때는 코드 전체가 스킵되는 효과를 볼 수 있을 것입니다.
-    </p>
-    <div class="blockquote-title">stdio.h</div>
-    <blockquote>
-      <pre>
-#ifndef __STDIO_H__ <span class="comment"> // 만약 인용된 적이 없다면</span>
-#define __STDIO_H__ <span class="comment"> // 지금 인용</span>
-  ... <span class="comment"> // 내용</span>
-#endif</pre>
-    </blockquote>
+      .slides-doc .pp-ln.is-new {
+        background: rgba(5, 150, 105, 0.28);
+        color: #ecfdf5;
+        border-left: 3px solid #34d399;
+        font-weight: 700;
+      }
 
-    <h2>#define</h2>
-    <div class="blockquote-title">단순 출력</div>
-    <blockquote>
-      #define GREETING "good morning"<br>
-      printf("greeting : %s\n", GREETING); <span class="comment"> // greeting : good morning</span>
-    </blockquote>
-    <div class="blockquote-title">변수1 출력</div>
-    <blockquote>
-      #define var(x) x + 1<br>
-      printf("var(3) : %d\n", var(3)); <span class="comment"> // XXX(3) : 4</span>
-    </blockquote>
-    <div class="blockquote-title">변수2 출력</div>
-    <blockquote>
-      #define MIN(x, y) (x > y ? y : x)<br>
-      printf("MIN(3,4): %d\n", MIN(3, 4));<span class="comment"> // MIN(3,4): 3</span>
-    </blockquote>
-    <div class="blockquote-title">매크로를 이용한 출력</div>
-    <blockquote>
-      #define log(x) printf("LOG(%d)\t: %s", __LINE__, x)<br>
-      log("매크로 출력\n");<span class="comment"> // LOG(17) : 매크로 출력</span>
-    </blockquote>
-    <p>
-      일부 매크로macro는 시스템에 미리 정의되어 바로 사용할 수 있습니다.
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <td>메크로</td>
-          <td>대체어</td>
-        </tr>
-      </thead>
-      <tr>
-        <td>__FILE__</td>
-        <td>현재 파일명</td>
-      </tr>
-      <tr>
-        <td>__LINE__</td>
-        <td>현재 라인</td>
-      </tr>
-      <tr>
-        <td>__DATE__</td>
-        <td>시스템 날자</td>
-      </tr>
-      <tr>
-        <td>__TIME__</td>
-        <td>시스템 시각</td>
-      </tr>
-      <tr>
-        <td>__func__</td>
-        <td>현재 함수</td>
-      </tr>
-    </table>
+      .slides-doc .pp-ln.is-skip {
+        background: rgba(234, 88, 12, 0.25);
+        color: #fed7aa;
+        border-left: 3px solid #fb923c;
+        text-decoration: line-through;
+      }
 
-    <div class="blockquote-title">변수명 가져오기</div>
-    <blockquote>
-      #define out(x) printf(#x " = %d\n", x)<br>
-      out(constVar);<span class="comment"> // constVar = 1</span>
-    </blockquote>
+      .slides-doc .pp-ln.is-sub {
+        background: rgba(124, 58, 237, 0.3);
+        color: #f5f3ff;
+        border-left: 3px solid #c084fc;
+        font-weight: 700;
+      }
 
-    <div class="blockquote-title">배열명 가져오기</div>
-    <blockquote>
-      #define Aout(x, n) printf(#x "[%d] = %d\n", n, x[n])<br>
-      for (int i = 0; i < 5; i++) {<br>
-        &nbsp; a[i] = i;<br>
-        &nbsp; Aout(a, i); <span class="comment"> // a[0] = 0, a[1] = 1 ...</span><br>
+      .slides-doc .pp-guard-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.28cqw 0.55cqw;
+        border-radius: 6px;
+        background: var(--c-sunken);
+        border: 1px solid var(--c-line);
+        font-family: 'D2Coding', 'Consolas', monospace;
+        font-size: 0.7em;
+        font-weight: 700;
+      }
+
+      /* 3p 파일 스트림 로그 박스 */
+      .slides-doc .io-file-box {
+        border: 1.4px solid var(--c-line);
+        border-radius: 8px;
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 0.42cqw 0.65cqw;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2cqw;
+        font-family: 'D2Coding', 'Consolas', monospace;
+        font-size: 0.7em;
+      }
+
+      .slides-doc .io-file-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #93c5fd;
+        font-weight: 800;
+        border-bottom: 1px solid #1e293b;
+        padding-bottom: 0.16cqw;
+      }
+
+      .slides-doc .io-log-line {
+        padding: 0.08em 0.3em;
+        border-radius: 3px;
+        color: #cbd5e1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .slides-doc .io-log-line.is-read {
+        background: rgba(37, 99, 235, 0.32);
+        color: #bfdbfe;
+      }
+
+      .slides-doc .io-log-line.is-appended {
+        background: rgba(5, 150, 105, 0.32);
+        color: #86efac;
+        font-weight: 700;
+      }
+
+      @container sl-slide (max-width: 560px) {
+        .slides-doc .pp-ln,
+        .slides-doc .io-log-line {
+          overflow-x: auto;
+          text-overflow: clip;
         }
-    </blockquote>
+      }
+    </style>
 
-    <h1>volatile</h1>
-    <p>
-      컴파일 옵션으로 최적화를 수행 할 수 있습니다.
-      다만, 기본 옵션은 최적화를 수행하지 않습니다.
-    </p>
-    <div class="blockquote-title">예시</div>
-    <blockquote>
-      gcc -O1 source.c -o output
-    </blockquote>
-    <ul>
-      <li><em>O0</em>: 최적화를 수행하지 않습니다. <em>(Default)</em></li>
-      <li>O1: 최소한의 최적화를 수행합니다. 코드 크기는 작아지지만 실행 속도는 느려집니다.</li>
-      <li>O2: 중간 수준의 최적화를 수행합니다. 실행 속도와 코드 크기가 모두 개선됩니다.</li>
-      <li>O3: 최대 수준의 최적화를 수행합니다. 실행 속도와 코드 크기가 모두 개선되지만, 컴파일 시간이 더 오래 걸릴 수 있습니다.</li>
-      <li>Os: 코드 크기 최적화를 수행합니다. 실행 속도는 느려질 수 있습니다.</li>
-      <li>Ofast: 최적화를 가능한 한 많이 수행합니다. 다른 최적화 옵션보다 더 많은 최적화를 수행하며, 컴파일러가 안전성에 대한 검사를 줄일 수 있습니다.</li>
-    </ul>
-    <p>
-      volatile 키워드는 강제적으로 최적화를 수행하지 않도록 지정합니다.
-      아래 코드는 임베디드 센서를 읽는 코드로 sensor의 값이 로직과 관계없이 변경 될 수 있습니다.
-    </p>
-    <blockquote>
-      <pre>
-int main() {
+    <div class="slides-doc" data-page="c-reserved" lang="ko">
+      <h1 class="sl-chapter">전처리기 · 최적화 예약어 · 표준 입출력</h1>
+
+      <!-- ==================== 1p. 전처리기(#include · #define · 헤더 가드) 치환 시뮬레이터 ==================== -->
+      <section id="rv-s1" data-title="1 전처리기와 헤더 가드 치환 시뮬레이터">
+        <h2>전처리기와 헤더 가드 치환 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">1</b>C 언어 · 전처리기(<code>gcc -E</code>) · <code>#include</code> · <code>#ifndef</code> · <code>#define</code> 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3">컴파일 전 텍스트 치환 — 헤더 가드(<code>#ifndef</code>)와 매크로(<code>#</code> · <code>__LINE__</code>)</div>
+              </div>
+              <ul class="points">
+                <li data-key="rv1-guard"><b><code>#include</code>와 헤더 가드</b>: 헤더가 여러 번 포함될 때 <code>#ifndef ~ #define ~ #endif</code>로 중복 선언 에러를 원천 차단</li>
+                <li data-key="rv1-macro"><b><code>#define</code> 치환</b>: 상수·수식은 물론 변수명 문자열화(<code>#v</code>)와 시스템 내장 매크로(<code>__LINE__</code> 등)를 코드에 복사·전개</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="rv1-s0"></i>
+                <i data-key="rv1-s1"></i>
+                <i data-key="rv1-s2"></i>
+                <i data-key="rv1-s3"></i>
+                <i data-key="rv1-s4"></i>
+                <i data-key="rv1-s5"></i>
+              </div>
+
+              <div class="l-sim" id="rv1-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="rv1-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="rv1-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="rv1-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="rv1-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="rv1-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="rv1-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>source.c (전처리 전 원본)</span>
+                      <span id="rv1-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="rv1-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="f">#include</span> <span class="s">"my.h"</span>        <span class="c">// 1차 포함</span></span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="1"><span class="ptr">▶</span><span class="ln">2</span><span><span class="f">#include</span> <span class="s">"my.h"</span>        <span class="c">// 2차 중복 포함!</span></span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="2"><span class="ptr">▶</span><span class="ln">3</span><span><span class="f">#define</span> MSG <span class="s">"good morning"</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="3"><span class="ptr">▶</span><span class="ln">4</span><span><span class="f">#define</span> MIN(x,y) (x &gt; y ? y : x)</span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="4"><span class="ptr">▶</span><span class="ln">5</span><span><span class="f">#define</span> out(v) printf(<span class="n">#v</span> <span class="s">" = %d\n"</span>, v)</span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="3"><span class="ptr">▶</span><span class="ln">6</span><span><span class="k">int</span> <span class="f">main</span>(<span class="k">void</span>) {</span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="3"><span class="ptr">▶</span><span class="ln">7</span><span>  <span class="t">int</span> val = <span class="f">MIN</span>(<span class="n">3</span>, <span class="n">4</span>); <span class="c">// 수식 매크로</span></span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="4"><span class="ptr">▶</span><span class="ln">8</span><span>  <span class="f">out</span>(val);            <span class="c">// #v 문자열화</span></span></div>
+                      <div class="l-sim-line" data-row="8" data-step-jump="5"><span class="ptr">▶</span><span class="ln">9</span><span>  <span class="f">printf</span>(<span class="s">"L%d:%s"</span>, <span class="n">__LINE__</span>, MSG); }</span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="rv1-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="rv1-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="rv1-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="rv1-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="rv1-right-panel" data-key="rv1-board">
+                  <div class="l-sim-top">
+                    <span>전처리 결과 <code>output.i</code> (<code>gcc -E</code>)</span>
+                    <span class="l-badge" id="rv1-badge" data-tone="ok">#ifndef 통과</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="pp-guard-bar">
+                      <span>헤더 가드 심볼: <code>__MY_H__</code></span>
+                      <span id="rv1-guard-state" style="color:#059669">정의됨 (1회 삽입)</span>
+                    </div>
+                    <div class="pp-box" id="rv1-pp-lines"></div>
+                    <div class="l-diag-bar" id="rv1-diag" data-tone="ok">
+                      <span id="rv1-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="script">
+          <p>
+            <span class="sent" data-cue="rv1-guard:check rv1-s0:box rv1-board:box" data-say="첫 번째 슬라이드는 본격적인 컴파일에 앞서 샵으로 시작하는 명령어를 복사해 붙여넣는 전처리기 시뮬레이터입니다.">첫 번째 슬라이드는 본격적인 컴파일에 앞서 <code>#</code>으로 시작하는 명령어를 복사·붙여넣는 전처리기 시뮬레이터입니다.</span>
+            <span class="sent" data-cue="rv1-s0:box rv1-s1:box" data-say="1행에서 마이 점 에이치를 처음 인클루드할 때는 이프엔데프 검사를 통과해 선언문이 삽입되지만, 2행처럼 의도치 않게 중복 인클루드되더라도 이미 심볼이 정의되어 있으므로 통째로 건너뛰어 중복 선언 에러를 막아 줍니다.">1행에서 <code>"my.h"</code>를 처음 <code>#include</code>할 때는 <code>#ifndef</code> 검사를 통과해 선언문이 삽입되지만, 2행처럼 의도치 않게 중복 포함되더라도 이미 가드 심볼이 정의되어 있으므로 통째로 건너뛰어 중복 선언 에러를 막아 줍니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="rv1-macro:check rv1-s2:box rv1-s3:box" data-say="이어서 샵 디파인으로 정의한 상수 엠에스지와 함수형 매크로 민 삼 콤마 사는 실행 중 함수 호출이 아니라 컴파일 전에 삼항 연산자 수식 텍스트 자체로 그대로 치환됩니다.">이어서 <code>#define</code>으로 정의한 상수 <code>MSG</code>와 함수형 매크로 <code>MIN(3, 4)</code>는 실행 중 함수 호출이 아니라 컴파일 전에 <code>(3 &gt; 4 ? 4 : 3)</code> 텍스트 자체로 그대로 치환됩니다.</span>
+            <span class="sent" data-cue="rv1-s4:box rv1-s5:box" data-say="특히 5행 매크로 인자 앞에 샵을 붙인 샵 브이는 전달된 변수 이름 자체를 큰따옴표 문자열로 바꾸어 디버깅 출력을 간편하게 해 주고, 마지막 9행의 언더바 라인 같은 시스템 내장 매크로는 현재 줄 번호 숫자 구로 자동 치환됩니다."><mark>특히 5행 매크로 인자 앞에 <code>#</code>을 붙인 <code>#v</code>는 전달된 변수 이름 자체를 <code>"val"</code> 문자열로 바꾸어 디버깅 출력을 간편하게 해 주고</mark>, 마지막 9행의 <code>__LINE__</code> 같은 시스템 내장 매크로는 현재 줄 번호 숫자 <code>9</code>로 자동 치환됩니다.</span>
+          </p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 전처리 직후 코드(.i)는 gcc -E source.c -o output.i 옵션으로 직접 열어 확인할 수 있습니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 전처리기(#include · -E · -I)와 헤더 중복 방지(#ifndef)</summary>
+            <div class="l-att-body">
+              <p>
+                전처리기는 <code>#</code>으로 시작하는 예약어를 뜻하며, 조건에 따라 복사·붙여넣기 된 코드를 출력합니다.
+                일반적으로 전처리가 끝난 코드는 <code>#include</code>로 인해 수백~수만 줄에 이르기도 하며, 평소에는 중간 파일을 남기지 않지만 아래 컴파일 옵션으로 강제 생성할 수 있습니다.
+              </p>
+              <div class="blockquote-title">전처리 결과 파일(.i) 강제 생성 명령</div>
+              <blockquote><pre>gcc -E source.c -o output.i</pre></blockquote>
+              <ul>
+                <li><code>#include</code> : 대상 헤더 파일의 내용을 그 자리에 붙여넣기 합니다.</li>
+                <li><code>#define</code> : 상수나 매크로 치환 규칙을 정의합니다.</li>
+                <li><code>#ifdef</code>, <code>#ifndef</code> (if not define) : 특정 심볼이 이미 정의되었는지 여부를 판단합니다.</li>
+                <li><code>#error</code> : 조건 불만족 시 강제로 컴파일 에러를 발생시킵니다.</li>
+              </ul>
+
+              <h3>#include 경로 탐색과 헤더 가드(#ifndef)</h3>
+              <p>
+                C 언어는 코드 파일(<code>.c</code> 또는 <code>.cpp</code>)과 헤더 파일(<code>.h</code>)을 쌍(pair)으로 준비합니다.
+                <u>코드 파일에는 실제 구현 내용이, 헤더 파일에는 개요(함수·변수 등의 선언)</u>가 포함됩니다.
+              </p>
+              <blockquote><pre>#include &lt;stdio.h&gt;          // 등록된 표준·시스템 라이브러리 폴더 위치들 중에서 검색
+#include "myHeader.h"       // 현재 소스 폴더를 기준으로 우선 검색
+#include "../lib/yourHeader.h" // 상대 경로 지정 검색</pre></blockquote>
+
+              <div class="blockquote-title">헤더 검색 폴더 추가 컴파일 옵션 (-I)</div>
+              <blockquote><pre>gcc -I /path/to/include/dir source.c -o output</pre></blockquote>
+
+              <p>
+                어떤 헤더가 여러 파일에서 참조되면 의도하지 않게 중복 선언되어 컴파일 에러가 발생할 수 있습니다.
+                아래처럼 작성하면 최초로 호출되었을 때만 <code>__STDIO_H__</code>가 정의되고, 이후 중복 호출될 때는 코드 전체가 스킵됩니다.
+              </p>
+              <div class="blockquote-title">헤더 중복 포함 방지 가드 (stdio.h 예시)</div>
+              <blockquote><pre>#ifndef __STDIO_H__ // 만약 인용된 적이 없다면
+#define __STDIO_H__ // 지금 인용 표시를 남김
+  // ... 헤더 선언 내용 ...
+#endif</pre></blockquote>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · #define 매크로 · 문자열화(#) · 시스템 내장 매크로 표</summary>
+            <div class="l-att-body">
+              <div class="blockquote-title">상수 매크로 · 수식 매크로 · __LINE__ 로그 매크로</div>
+              <blockquote><pre>// 단순 상수 출력
+#define GREETING "good morning"
+printf("greeting : %s\n", GREETING); // greeting : good morning
+
+// 변수 1개 수식 치환
+#define var(x) x + 1
+printf("var(3) : %d\n", var(3));     // var(3) : 4
+
+// 변수 2개 조건 연산 치환
+#define MIN(x, y) (x &gt; y ? y : x)
+printf("MIN(3,4): %d\n", MIN(3, 4)); // MIN(3,4): 3
+
+// 내장 매크로를 결합한 로그 출력
+#define log(x) printf("LOG(%d)\t: %s", __LINE__, x)
+log("매크로 출력\n");                // LOG(17) : 매크로 출력</pre></blockquote>
+
+              <h3>시스템에 미리 정의된 내장 매크로</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>매크로</th>
+                    <th>대체어 (치환 결과)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap"><code>__FILE__</code></td><td>현재 소스 파일명 문자열</td></tr>
+                  <tr><td class="nowrap"><code>__LINE__</code></td><td>현재 코드 라인 번호 (정수)</td></tr>
+                  <tr><td class="nowrap"><code>__DATE__</code></td><td>컴파일 시점의 시스템 날짜</td></tr>
+                  <tr><td class="nowrap"><code>__TIME__</code></td><td>컴파일 시점의 시스템 시각</td></tr>
+                  <tr><td class="nowrap"><code>__func__</code></td><td>현재 실행 중인 함수 이름</td></tr>
+                </tbody>
+              </table>
+
+              <div class="blockquote-title"># 연산자로 변수명 · 배열명 문자열로 가져오기</div>
+              <blockquote><pre>// 변수명 그대로 문자열화 (#x)
+#define out(x) printf(#x " = %d\n", x)
+out(constVar); // 출력: constVar = 1
+
+// 배열명과 인덱스 함께 출력 (#x)
+#define Aout(x, n) printf(#x "[%d] = %d\n", n, x[n])
+for (int i = 0; i &lt; 5; i++) {
+  a[i] = i;
+  Aout(a, i); // 출력: a[0] = 0, a[1] = 1 ...
+}</pre></blockquote>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ==================== 2p. 최적화 제어(volatile · inline)와 정적 라이브러리(extern) ==================== -->
+      <section id="rv-s2" data-title="2 최적화 제어(volatile · inline)와 정적 라이브러리(extern)">
+        <h2>최적화 제어(volatile · inline)와 정적 라이브러리(extern)</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/c-keywords-build.svg" data-img-caption="최적화 제어(volatile · inline)와 정적 라이브러리(extern) 빌드 흐름도">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">2</b>C 언어 · 최적화 제어와 모듈 링크 · <code>volatile</code> · <code>inline</code> · <code>extern</code></span>
+                <div class="slide-title" role="heading" aria-level="3">컴파일러를 제어하는 세 예약어 — <code>volatile</code> · <code>inline</code> · <code>extern</code></div>
+              </div>
+              <ul class="points">
+                <li data-key="rv2-opt"><b><code>volatile</code> vs <code>inline</code></b>: 외부 센서 변수는 최적화를 끄고(<code>volatile</code>), 짧은 반복 함수는 호출 점프를 없애 속도 향상(<code>inline</code>)</li>
+                <li data-key="rv2-link"><b><code>extern</code>과 정적 라이브러리</b>: 외부 함수 존재를 미리 알리고 컴파일된 <code>.lib</code>(Windows) · <code>.a</code>(Linux)를 링크해 코드 비공개 배포</li>
+              </ul>
+
+              <div class="l-stage">
+                <svg class="l-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">
+                  <title>최적화 제어(volatile · inline)와 정적 라이브러리(extern) 빌드 흐름도</title>
+                  <desc>상단 좌측은 -O2 최적화의 레지스터 캐싱을 막고 실제 센서 메모리를 매번 읽게 하는 volatile을, 상단 우측은 함수 점프 오버헤드를 없애 성능을 높이는 inline(291 ➔ 247 클럭)을, 하단은 extern 선언과 정적 라이브러리(.lib / .a) 빌드·링크 파이프라인을 보여줍니다.</desc>
+                  <defs>
+                    <filter id="kwb-inl-shadow" x="-2%" y="-3%" width="104%" height="108%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06"/>
+                    </filter>
+                    <marker id="kwb-inl-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#059669"/>
+                    </marker>
+                    <marker id="kwb-inl-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#2563eb"/>
+                    </marker>
+                  </defs>
+
+                  <rect width="960" height="420" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+                  <g filter="url(#kwb-inl-shadow)">
+                    <rect x="14" y="14" width="460" height="206" rx="12" fill="#ffffff"/>
+                    <path d="M14,26 a12,12 0 0,1 12,-12 h436 a12,12 0 0,1 12,12 v24 h-460 z" fill="#fff7ed"/>
+                  </g>
+                  <rect data-key="kwb-vol" x="14" y="14" width="460" height="206" rx="12" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+                  <text x="28" y="37" font-size="13.5" font-weight="800" fill="#9a3412">① volatile — 컴파일러 최적화(-O1 ~ -Ofast) 강제 제외</text>
+
+                  <rect x="26" y="58" width="212" height="148" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+                  <text x="38" y="78" font-size="11.2" font-weight="800" fill="#b91c1c">✕ 일반 int sensor (-O2 최적화 시)</text>
+                  <rect x="38" y="88" width="82" height="48" rx="6" fill="#ffffff" stroke="#f87171"/>
+                  <text x="79" y="107" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">CPU 레지스터</text>
+                  <text x="79" y="125" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#dc2626">캐시값 = 1</text>
+                  <rect x="144" y="88" width="82" height="48" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/>
+                  <text x="185" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">센서 메모리</text>
+                  <text x="185" y="125" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#0f172a">1 ➔ 9 변화!</text>
+                  <text x="132" y="116" text-anchor="middle" font-size="13" font-weight="900" fill="#dc2626">≠</text>
+                  <text x="38" y="158" font-size="10.1" fill="#7f1d1d">· 코드상 대입이 없으면 재조회 생략</text>
+                  <text x="38" y="175" font-size="10.1" font-weight="700" fill="#b91c1c">· 외부 센서 변화를 놓치고 계속 1만 출력!</text>
+                  <text x="38" y="193" class="mono" font-size="9.6" fill="#64748b">기본 옵션 -O0 에선 최적화 안 함</text>
+
+                  <rect x="248" y="58" width="214" height="148" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+                  <text x="260" y="78" font-size="11.2" font-weight="800" fill="#065f46">✓ volatile int sensor = 1;</text>
+                  <rect x="260" y="88" width="76" height="48" rx="6" fill="#ffffff" stroke="#059669"/>
+                  <text x="298" y="107" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">CPU 조회</text>
+                  <text x="298" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">캐싱 금지</text>
+                  <line x1="338" y1="112" x2="368" y2="112" stroke="#059669" stroke-width="2.2" marker-end="url(#kwb-inl-arr-green)"/>
+                  <text x="353" y="104" text-anchor="middle" font-size="8.8" font-weight="800" fill="#059669">매번</text>
+                  <rect x="372" y="88" width="78" height="48" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="1.5"/>
+                  <text x="411" y="107" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">실제 주소</text>
+                  <text x="411" y="125" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#065f46">즉시 9 수신!</text>
+                  <text x="260" y="158" font-size="10.1" fill="#064e3b">· 읽을 때마다 실제 메모리(MMIO) 직행</text>
+                  <text x="260" y="175" font-size="10.1" font-weight="700" fill="#065f46">· 임베디드 하드웨어 레지스터 필수 예약어</text>
+                  <text x="260" y="193" class="mono" font-size="9.6" fill="#047857">printf 마다 최신 센서값 정확히 반영</text>
+
+                  <g filter="url(#kwb-inl-shadow)">
+                    <rect x="486" y="14" width="460" height="206" rx="12" fill="#ffffff"/>
+                    <path d="M486,26 a12,12 0 0,1 12,-12 h436 a12,12 0 0,1 12,12 v24 h-460 z" fill="#eff6ff"/>
+                  </g>
+                  <rect data-key="kwb-inl" x="486" y="14" width="460" height="206" rx="12" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+                  <text x="500" y="37" font-size="13.5" font-weight="800" fill="#1e3a8a">② inline 함수 — 호출 점프 제거와 clock() 성능 실측</text>
+                  <rect x="500" y="58" width="206" height="148" rx="8" fill="#0f172a"/>
+                  <g class="mono" font-size="10.5" fill="#cbd5e1">
+                    <text x="512" y="78"><tspan fill="#c084fc">inline int</tspan> <tspan fill="#93c5fd">add</tspan>(<tspan fill="#67e8f9">int</tspan> a, <tspan fill="#67e8f9">int</tspan> b) {</text>
+                    <text x="512" y="96">  <tspan fill="#c084fc">return</tspan> a + b;</text>
+                    <text x="512" y="114">}</text>
+                    <text x="512" y="140" fill="#86efac">// 호출 위치에 본체를 직접 삽입!</text>
+                    <text x="512" y="158" fill="#fde68a">// ⊕ 점프·복귀 오버헤드 제거 (속도↑)</text>
+                    <text x="512" y="176" fill="#fca5a5">// ⊖ 코드 중복으로 실행파일 크기↑</text>
+                  </g>
+
+                  <rect x="716" y="58" width="216" height="148" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                  <text x="728" y="78" font-size="11" font-weight="800" fill="#1e293b">clock() 반복 호출 실측 (낮을수록 빠름)</text>
+                  <text x="728" y="102" font-size="9.8" font-weight="700" fill="#475569">XOR Swap</text>
+                  <rect x="794" y="91" width="124" height="14" rx="4" fill="#fca5a5"/>
+                  <text x="912" y="102" text-anchor="end" class="mono" font-size="9.5" font-weight="800" fill="#7f1d1d">349 clk</text>
+                  <text x="728" y="126" font-size="9.8" font-weight="700" fill="#475569">XOR [Inline]</text>
+                  <rect x="794" y="115" width="124" height="14" rx="4" fill="#fdba74"/>
+                  <text x="912" y="126" text-anchor="end" class="mono" font-size="9.5" font-weight="800" fill="#9a3412">349 clk</text>
+                  <text x="728" y="150" font-size="9.8" font-weight="700" fill="#1e3a8a">일반 Swap</text>
+                  <rect x="794" y="139" width="103" height="14" rx="4" fill="#93c5fd"/>
+                  <text x="892" y="150" text-anchor="end" class="mono" font-size="9.5" font-weight="800" fill="#1e3a8a">291 clk</text>
+                  <text x="728" y="174" font-size="9.8" font-weight="800" fill="#059669">Swap [Inline]</text>
+                  <rect x="794" y="163" width="87" height="14" rx="4" fill="#34d399"/>
+                  <text x="876" y="174" text-anchor="end" class="mono" font-size="9.5" font-weight="800" fill="#064e3b">247 clk!</text>
+                  <text x="824" y="196" text-anchor="middle" font-size="9.6" font-weight="700" fill="#047857">임시변수 Swap + inline 이 최고 성능!</text>
+
+                  <g filter="url(#kwb-inl-shadow)">
+                    <rect x="14" y="232" width="932" height="174" rx="12" fill="#ffffff"/>
+                    <path d="M14,244 a12,12 0 0,1 12,-12 h908 a12,12 0 0,1 12,12 v24 h-932 z" fill="#f5f3ff"/>
+                  </g>
+                  <rect data-key="kwb-lib" x="14" y="232" width="932" height="174" rx="12" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+                  <text x="28" y="255" font-size="13.5" font-weight="800" fill="#4c1d95">③ extern 예약어와 정적 라이브러리 (.lib / .a) 빌드 · 링크 파이프라인</text>
+                  <text x="932" y="255" text-anchor="end" font-size="10.5" font-weight="700" fill="#6d28d9">소스 비공개 배포 · 다중 프로그램 재사용</text>
+
+                  <rect x="28" y="278" width="174" height="68" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+                  <text x="115" y="298" text-anchor="middle" class="mono" font-size="11.2" font-weight="800" fill="#0f172a">StaticLib.cpp</text>
+                  <text x="115" y="317" text-anchor="middle" class="mono" font-size="10" fill="#475569">void fnStaticLib() {..}</text>
+                  <text x="115" y="335" text-anchor="middle" font-size="9.6" fill="#64748b">원본 구현 코드 (비공개 가능)</text>
+
+                  <line x1="204" y1="312" x2="250" y2="312" stroke="#2563eb" stroke-width="2" marker-end="url(#kwb-inl-arr-blue)"/>
+                  <text x="227" y="303" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#1d4ed8">gcc -c</text>
+
+                  <rect x="254" y="278" width="136" height="68" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4"/>
+                  <text x="322" y="300" text-anchor="middle" class="mono" font-size="11.2" font-weight="800" fill="#1e3a8a">StaticLib.o</text>
+                  <text x="322" y="320" text-anchor="middle" font-size="10" fill="#334155">기계어 목적 파일</text>
+                  <text x="322" y="336" text-anchor="middle" font-size="9.5" fill="#64748b">(Object File)</text>
+
+                  <line x1="392" y1="312" x2="444" y2="312" stroke="#2563eb" stroke-width="2" marker-end="url(#kwb-inl-arr-blue)"/>
+                  <text x="418" y="303" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#1d4ed8">ar rcs</text>
+
+                  <rect x="448" y="274" width="194" height="76" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+                  <text x="545" y="295" text-anchor="middle" font-size="11.4" font-weight="800" fill="#4c1d95">정적 라이브러리 완성</text>
+                  <text x="545" y="315" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#5b21b6">Linux/gcc: StaticLib.a</text>
+                  <text x="545" y="333" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#1e40af">Windows/VS: StaticLib.lib</text>
+
+                  <rect data-key="kwb-ext" x="448" y="358" width="268" height="38" rx="7" fill="#0f172a"/>
+                  <text x="582" y="381" text-anchor="middle" class="mono" font-size="10.4" fill="#cbd5e1"><tspan fill="#fde047">extern</tspan> <tspan fill="#67e8f9">void</tspan> <tspan fill="#93c5fd">fnStaticLib</tspan>(); <tspan fill="#86efac">// 7_04_Extern.cpp</tspan></text>
+
+                  <line x1="644" y1="312" x2="736" y2="312" stroke="#059669" stroke-width="2.2" marker-end="url(#kwb-inl-arr-green)"/>
+                  <path d="M716,377 L726,377 L726,320 L736,320" fill="none" stroke="#059669" stroke-width="1.8"/>
+                  <text x="690" y="302" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#059669">gcc -o 링크</text>
+
+                  <rect x="740" y="276" width="190" height="72" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+                  <text x="835" y="299" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="#065f46">7_04_Extern.exe</text>
+                  <text x="835" y="319" text-anchor="middle" font-size="10.2" font-weight="700" fill="#047857">외부 심볼 결합 완료!</text>
+                  <text x="835" y="336" text-anchor="middle" font-size="9.6" fill="#334155">코드 노출 없이 배포 · 실행</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="script">
+          <p>
+            <span class="sent" data-cue="rv2-opt:check kwb-vol:box" data-say="두 번째 슬라이드는 컴파일러의 최적화 동작을 세밀하게 조종하는 예약어와 정적 라이브러리 빌드 절차를 정리합니다.">두 번째 슬라이드는 컴파일러의 최적화 동작을 세밀하게 조종하는 예약어와 정적 라이브러리 빌드 절차를 정리합니다.</span>
+            <span class="sent" data-cue="kwb-vol:box" data-say="컴파일러에 마이너스 오투 같은 최적화 옵션을 켜면 코드 안에서 값이 안 바뀌는 변수를 시피유 레지스터에 캐싱해 두므로, 외부 하드웨어 센서가 바뀌어도 이전 값만 읽게 되는데 이때 볼래틸 예약어를 붙이면 매번 실제 메모리 주소를 직접 읽도록 강제합니다."><mark>컴파일러에 <code>-O2</code> 같은 최적화 옵션을 켜면 코드 안에서 대입이 없는 변수를 CPU 레지스터에 캐싱해 두므로, 외부 하드웨어 센서가 바뀌어도 놓치게 되는데 이때 <code>volatile</code>을 붙이면 매번 실제 메모리를 읽도록 강제합니다.</mark></span>
+          </p>
+          <p>
+            <span class="sent" data-cue="kwb-inl:box" data-say="오른쪽 위의 인라인 예약어는 함수를 호출할 때 점프했다가 돌아오는 비용을 없애기 위해 호출 자리에 함수 본체를 직접 풀어 넣는 기법으로, 클럭 함수로 측정해 보면 일반 스왑 이백구십일 클럭이 인라인 적용 시 이백사십칠 클럭으로 단축됩니다.">오른쪽 위의 <code>inline</code> 예약어는 함수를 호출할 때 점프했다가 돌아오는 비용을 없애기 위해 호출 자리에 함수 본체를 직접 풀어 넣는 기법으로, <code>clock()</code>으로 측정해 보면 일반 Swap <code>291</code> 클럭이 <code>inline</code> 적용 시 <code>247</code> 클럭으로 단축됩니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="rv2-link:check kwb-lib:box kwb-ext:box" data-say="아래쪽의 익스턴 예약어는 다른 파일이나 정적 라이브러리에 구현된 함수가 나중에 링크될 것임을 컴파일러에 알려 주며, 원본 코드를 점 에이나 점 엘아이비 파일로 묶어 두면 소스를 공개하지 않고도 손쉽게 배포하고 재사용할 수 있습니다.">아래쪽의 <code>extern</code> 예약어는 다른 파일이나 정적 라이브러리에 구현된 함수가 나중에 링크될 것임을 컴파일러에 알려 주며, 원본 코드를 <code>.a</code>나 <code>.lib</code> 파일로 묶어 두면 소스를 공개하지 않고도 손쉽게 배포하고 재사용할 수 있습니다.</span>
+          </p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 임시변수 없는 XOR 교환(a ^= b)은 메모리 1칸을 아끼지만 의존성 연산 때문에 349 클럭으로 오히려 느립니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 컴파일러 최적화 옵션(-O0 ~ -Ofast)과 volatile</summary>
+            <div class="l-att-body">
+              <p>컴파일 옵션으로 코드 최적화를 수행할 수 있습니다. 단, 아무 옵션도 주지 않은 기본값은 최적화를 수행하지 않습니다.</p>
+              <div class="blockquote-title">최적화 컴파일 예시</div>
+              <blockquote><pre>gcc -O1 source.c -o output</pre></blockquote>
+              <ul>
+                <li><b><code>-O0</code></b>: 최적화를 수행하지 않습니다. <b>(Default 기본값)</b></li>
+                <li><b><code>-O1</code></b>: 최소한의 최적화를 수행합니다. 코드 크기를 줄이며 기본적인 정리만 적용합니다.</li>
+                <li><b><code>-O2</code></b>: 중간 수준의 최적화를 수행합니다. 실행 속도와 코드 크기가 고르게 개선되어 실무 배포에 널리 쓰입니다.</li>
+                <li><b><code>-O3</code></b>: 최대 수준의 최적화를 수행합니다. 실행 속도와 코드 크기가 크게 개선되지만 컴파일 시간이 더 오래 걸릴 수 있습니다.</li>
+                <li><b><code>-Os</code></b>: 코드 크기(Size) 최소화에 초점을 맞춘 최적화를 수행합니다. 실행 속도는 다소 느려질 수 있습니다.</li>
+                <li><b><code>-Ofast</code></b>: 가능한 한 공격적인 최적화를 수행하며, 부동소수점 엄격 표준 등 일부 안전성 검사를 줄일 수 있습니다.</li>
+              </ul>
+
+              <h3>volatile 예약어</h3>
+              <p>
+                <code>volatile</code> 키워드는 해당 변수에 대해 컴파일러가 강제적으로 최적화를 수행하지 않도록 지정합니다.
+                아래 코드는 임베디드 센서를 읽는 코드로, <code>sensor</code>의 값이 프로그램 로직과 관계없이 외부 하드웨어에 의해 언제든 변경될 수 있을 때 필수입니다.
+              </p>
+              <blockquote><pre>int main(void) {
   volatile int sensor = 1;
 
   printf("Sensor : %d\n", sensor);
   printf("Sensor : %d\n", sensor);
   printf("Sensor : %d\n", sensor);
-}</pre>
-    </blockquote>
+  return 0;
+}</pre></blockquote>
+            </div>
+          </details>
 
-    <h1>extern</h1>
-    <p>
-      외부의 파일을 추가 할 때, 컴파일러에게 라이브러리가 추가 될 예정임을 알려주는 예약어입니다.
-    </p>
-    <div class="blockquote-title">예시</div>
-    <blockquote>
-      extern void fnStaticLib();
-    </blockquote>
-    <p>
-      라이브러리 파일
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <td>운영체제</td>
-          <td>에디터/컴파일러</td>
-          <td>파일형식</td>
-        </tr>
-      </thead>
-      <tr>
-        <td>Windows</td>
-        <td>Visual Studio 2022 ...</td>
-        <td style="text-align: center;">.lib</td>
-      </tr>
-      <tr>
-        <td>linux</td>
-        <td>VSCode, gcc</td>
-        <td style="text-align: center;">.a</td>
-      </tr>
-    </table>
-    <ul>
-      <li>다수의 프로그램에서 참조될 수 있고, 메모리를 절약할 수 있습니다.</li>
-      <li>코드를 공개를 피할 수 있습니다.</li>
-      <li>라이브러리 배포가 쉽습니다.</li>
-    </ul>
-    <h3>Visual Studio에서 .lib파일 생성하기</h3>
-    <iframe
-      src="https://docs.google.com/presentation/d/e/2PACX-1vRXWWb2W4qrjSjDO3VudjaRoXrW_wG_drZIeuMKp64PED2z0NaJjIqaKfO2-ygvlSQDF4z7y8GgAjYz/embed?start=false&amp;loop=false&amp;delayms=3000"
-      width="95%" height="450" frameborder="0" allowfullscreen="true"></iframe>
-    <h3>VScode에서 .a파일 생성하기</h3>
-    <div class="blockquote-title">object파일 생성</div>
-    <blockquote>
-      gcc -c StaticLib.cpp
-    </blockquote>
-    <div class="blockquote-title">archive파일 생성</div>
-    <blockquote>
-      ar rcs StaticLib.a StaticLib.o
-    </blockquote>
+          <details>
+            <summary>첨부 · extern과 정적 라이브러리(.lib / .a) 빌드·링크 명령</summary>
+            <div class="l-att-body">
+              <p><code>extern</code>은 외부 파일이나 라이브러리를 추가할 때 컴파일러에게 해당 심볼이 링크 단계에 결합될 예정임을 알려주는 예약어입니다.</p>
+              <div class="blockquote-title">외부 함수 선언 예시</div>
+              <blockquote><pre>extern void fnStaticLib();</pre></blockquote>
 
-    <div class="blockquote-title">실행 파일 생성</div>
-    <blockquote>
-      gcc -c 7_04_Extern.cpp -o 7_04_Extern.o<br>
-      gcc -o 7_04_Extern 7_04_Extern.o StaticLib.a
-    </blockquote>
-    <div class="blockquote-title">또는</div>
-    <blockquote>
-      gcc -o 7_04_Extern 7_04_Extern.cpp StaticLib.a
-    </blockquote>
+              <table>
+                <thead>
+                  <tr>
+                    <th>운영체제</th>
+                    <th>에디터 / 컴파일러</th>
+                    <th>정적 라이브러리 형식</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap">Windows</td><td>Visual Studio 2022 (MSVC)</td><td class="nowrap"><code>.lib</code></td></tr>
+                  <tr><td class="nowrap">Linux</td><td>VSCode, gcc (ar)</td><td class="nowrap"><code>.a</code></td></tr>
+                </tbody>
+              </table>
 
-    <div class="blockquote-title">실행</div>
-    <blockquote>
-      7_04_Extern.exe
-    </blockquote>
+              <ul>
+                <li>다수의 프로그램에서 공통 모듈로 참조할 수 있고 재작성 비용을 절약할 수 있습니다.</li>
+                <li>원본 소스 코드 공개를 피하면서 기능만 제공할 수 있습니다.</li>
+                <li>단일 아카이브 파일로 묶어 라이브러리 배포가 쉽습니다.</li>
+              </ul>
 
-    <h1>inline</h1>
-    <p>
-      프로그램 수행 중 함수가 호출되면, 함수가 할당된 영역으로 이동 후에 함수 기능이 완료되면 호출위치로 돌아옵니다.
-      이렇게 구성하면 함수가 1개만 존재하면 됩니다.<br>
-      &nbsp;inline 예약어가 선언되면, 함수가 재사용되지 않습니다.
-      호출되는 위치에 함수의 내용이 직접 기술되기 때문에 메모리를 손해를 보지만, 성능을 개선 할 수 있습니다.
-    </p>
-    <blockquote>
-      <pre>
-inline int add(int a, int b)
-{
+              <h3>Visual Studio에서 .lib 생성 및 연결 요약</h3>
+              <ol>
+                <li><b>라이브러리 프로젝트 생성</b>: 새 프로젝트 ➔ <i>정적 라이브러리(Static Library)</i> 선택(또는 프로젝트 속성 ➔ 구성 형식: <code>정적 라이브러리(.lib)</code> 지정) 후 <code>fnStaticLib()</code>를 구현하고 빌드하여 <code>StaticLib.lib</code> 생성.</li>
+                <li><b>실행 프로젝트에서 연결</b>: 호출할 소스 파일 상단에 <code>extern void fnStaticLib();</code>(또는 헤더 <code>#include</code>) 선언 후, 프로젝트 속성 ➔ 링커 ➔ 입력 ➔ 추가 종속성에 <code>StaticLib.lib</code> 경로를 등록(또는 <code>#pragma comment(lib, "StaticLib.lib")</code>)하여 빌드.</li>
+              </ol>
+
+              <h3>VSCode / gcc 환경에서 .a 파일 생성 및 실행 파일 링크</h3>
+              <div class="blockquote-title">1) 오브젝트(.o) 생성 ➔ 2) 아카이브(.a) 생성 ➔ 3) 링크 및 실행</div>
+              <blockquote><pre>// 1. object 파일 생성 (-c: 링크 없이 컴파일만 수행)
+gcc -c StaticLib.cpp
+
+// 2. archive 정적 라이브러리(.a) 파일 생성
+ar rcs StaticLib.a StaticLib.o
+
+// 3-A. 호출부 목적 파일 생성 후 라이브러리와 링크
+gcc -c 7_04_Extern.cpp -o 7_04_Extern.o
+gcc -o 7_04_Extern 7_04_Extern.o StaticLib.a
+
+// 3-B. 또는 한 줄로 컴파일과 링크 동시 수행
+gcc -o 7_04_Extern 7_04_Extern.cpp StaticLib.a
+
+// 4. 완성된 실행 파일 구동
+7_04_Extern.exe</pre></blockquote>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · inline 함수 · 변수 교환(Temp vs XOR Swap) · clock() 성능 측정</summary>
+            <div class="l-att-body">
+              <h3>inline 함수</h3>
+              <p>
+                일반 함수는 호출 시 함수가 할당된 메모리 영역으로 점프한 뒤 실행을 마치고 호출 위치로 복귀하므로 코드 본체가 1개만 존재하면 됩니다.
+                반면 <code>inline</code> 예약어가 선언되면 호출되는 위치마다 함수의 내용이 직접 기술되어 실행 파일 크기는 커질 수 있지만 점프·복귀 오버헤드가 사라져 성능을 개선할 수 있습니다.
+              </p>
+              <blockquote><pre>inline int add(int a, int b) {
   return a + b;
-}</pre>
-    </blockquote>
+}</pre></blockquote>
 
-    <h1>Math</h1>
-    <p>
-      math.h를 #include하면 수학함수를 추가 할 수 있습니다.
-    </p>
-    <ul>
-      <li>abs : 절대값을 반환합니다.</li>
-      <li>sqrt : 제곱근을 반환합니다.</li>
-      <li>sin, cos ,tan : 삼각함수를 반환합니다.</li>
-      <li>asin, acos, atan : 역삼각함수를 반환합니다.</li>
-      <li>pow : 지수함수를 반환합니다.</li>
-      <li>exp : 밑이 e인 지수함수를 반환합니다.</li>
-      <li>log, log2, log10 : 로그 함수를 반환합니다. 숫자는 밑의 크기를 의미합니다.</li>
-      <li>round, ceil, floor : 반올림, 올림, 내림을 반환합니다.</li>
-    </ul>
-    <h2>random</h2>
-    <p>
-      stdlib.h을 #include하면 rand함수를 추가 할 수 있습니다.
-    </p>
-    <blockquote>
-      rand();
-    </blockquote>
+              <h3>두 변수의 교환 (임시변수 Swap vs XOR Swap)과 clock() 벤치마크</h3>
+              <p>임시변수 <code>c</code>를 사용하는 교환 코드와 비트 XOR(<code>^=</code>) 연산만 사용하는 코드는 동일한 교환 기능을 수행합니다.</p>
+              <blockquote><pre>// 방법 1: 임시변수 c 사용 (메모리 1칸 사용)
+c = b;
+b = a;
+a = c;
 
-    <h1>Malloc</h1>
-    <p>
-      malloc함수는 지정한 크기의 메모리를 동적으로 할당한 뒤, void *로 반환합니다.
-    </p>
-    <blockquote>
-      pArr = (char*)malloc(szArr);
-    </blockquote>
+// 방법 2: XOR 비트 연산 교환 (추가 변수 없이 메모리 절약)
+a ^= b;
+b ^= a;
+a ^= b;</pre></blockquote>
 
-    <h1>File</h1>
-    <p>
-      ..._s는 안정성을 추가한 함수입니다.(권장)
-    </p>
-    <blockquote>
-      <pre>
-<em>FILE</em> *pFile;
+              <p><code>&lt;time.h&gt;</code>를 <code>#include</code>하면 CPU 클럭 틱을 반환하는 <code>clock()</code> 함수로 두 방식과 <code>inline</code> 적용 전후의 실제 소요 시간을 비교할 수 있습니다.</p>
+              <div class="blockquote-title">clock() 성능 측정 코드와 간이 테스트 결과</div>
+              <blockquote><pre>start = clock(); // 시간 측정 시작
+for (int i = 0; i &lt; TIMES; i++) {
+  ptr(A, B);
+}
+end = clock();   // 시간 측정 끝
+result = ((double)end - start);
+
+/* 간이 테스트 출력 결과:
+성능 체크 중...
+Swap : XOR (메모리절약) = 349.000000
+Swap (메모리사용)       = 291.000000
+Swap : XOR [Inline]     = 349.000000
+Swap [Inline]           = 247.000000
+*/</pre></blockquote>
+              <p>
+                실측 결과, XOR swap 방법은 연속 비트 의존성 때문에 시간 면에서 불리(<code>349</code>)하고, 임시변수 swap에 <code>inline</code>을 결합한 방식(<code>247</code>)이 가장 빠른 것을 확인할 수 있습니다.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ==================== 3p. 동적 메모리(malloc)와 파일 스트림(fopen_s · fgets · fputs) 시뮬레이터 ==================== -->
+      <section id="rv-s3" data-title="3 동적 메모리와 안전한 파일 스트림 시뮬레이터">
+        <h2>동적 메모리와 안전한 파일 스트림 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">3</b>C 언어 · 표준 라이브러리 · <code>malloc</code> &amp; <code>fopen_s</code> 파일 스트림 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3">안전한 파일 입출력 생명주기 — <code>fopen_s</code> ➔ <code>fgets</code> ➔ <code>fputs</code> ➔ <code>fclose</code></div>
+              </div>
+              <ul class="points">
+                <li data-key="rv3-heap"><b>표준 유틸리티와 <code>malloc</code></b>: <code>math.h</code> 수학 함수 · <code>stdlib.h</code> 난수(<code>rand</code>) 및 런타임 동적 힙 할당(<code>malloc</code>) 제공</li>
+                <li data-key="rv3-file"><b>안전한 스트림(<code>_s</code> 권장)</b>: 개방 직후 <code>NULL</code> 검증을 거쳐 읽고 쓴 뒤 반드시 <code>fclose</code>로 버퍼 플러시·핸들 반납</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="rv3-s0"></i>
+                <i data-key="rv3-s1"></i>
+                <i data-key="rv3-s2"></i>
+                <i data-key="rv3-s3"></i>
+                <i data-key="rv3-s4"></i>
+                <i data-key="rv3-s5"></i>
+              </div>
+
+              <div class="l-sim" id="rv3-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="rv3-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="rv3-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="rv3-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="rv3-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="rv3-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="rv3-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>file_log_safe.c</span>
+                      <span id="rv3-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="rv3-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="t">FILE</span> *fp; <span class="t">char</span> buf[<span class="n">100</span>];</span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="1"><span class="ptr">▶</span><span class="ln">2</span><span><span class="f">fopen_s</span>(&amp;fp, <span class="s">"log.txt"</span>, <span class="s">"a+"</span>);</span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="1"><span class="ptr">▶</span><span class="ln">3</span><span><span class="k">if</span> (fp == <span class="n">NULL</span>) <span class="k">return</span> <span class="n">-1</span>; <span class="c">// 개방 검증</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="2"><span class="ptr">▶</span><span class="ln">4</span><span><span class="k">while</span> (<span class="f">fgets</span>(buf, <span class="k">sizeof</span>(buf), fp))</span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="2"><span class="ptr">▶</span><span class="ln">5</span><span>  <span class="f">printf</span>(<span class="s">"%s"</span>, buf);       <span class="c">// 기존 줄 읽기</span></span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="3"><span class="ptr">▶</span><span class="ln">6</span><span><span class="f">sprintf_s</span>(buf, <span class="n">100</span>, <span class="s">"%s(%d)\n"</span>, <span class="n">__TIME__</span>, <span class="n">6</span>);</span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="4"><span class="ptr">▶</span><span class="ln">7</span><span><span class="f">fputs</span>(buf, fp);            <span class="c">// 끝에 추가</span></span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="5"><span class="ptr">▶</span><span class="ln">8</span><span><span class="f">fclose</span>(fp);                <span class="c">// 플러시·반납</span></span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="rv3-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="rv3-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="rv3-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="rv3-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="rv3-right-panel" data-key="rv3-board">
+                  <div class="l-sim-top">
+                    <span>메모리 버퍼(<code>buf</code>) ↔ 디스크 파일(<code>log.txt</code>)</span>
+                    <span class="l-badge" id="rv3-badge" data-tone="ok">준비</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-card" id="rv3-fp-card">
+                        <div class="l-card-head"><span>FILE *fp</span><span id="rv3-fp-val">미연결</span></div>
+                        <div class="l-card-sub" id="rv3-fp-sub">개방 전 대기</div>
+                      </div>
+                      <div class="l-card" id="rv3-buf-card">
+                        <div class="l-card-head"><span>char buf[100]</span><span id="rv3-buf-state">비어 있음</span></div>
+                        <div class="l-card-sub" id="rv3-buf-val">""</div>
+                      </div>
+                    </div>
+                    <div class="io-file-box">
+                      <div class="io-file-head">
+                        <span>디스크: log.txt (모드 "a+" 읽기+끝 추가)</span>
+                        <span id="rv3-cursor">커서: -</span>
+                      </div>
+                      <div id="rv3-file-lines"></div>
+                    </div>
+                    <div class="l-diag-bar" id="rv3-diag" data-tone="ok">
+                      <span id="rv3-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="script">
+          <p>
+            <span class="sent" data-cue="rv3-heap:check rv3-file:check rv3-s0:box rv3-board:box" data-say="세 번째 슬라이드는 표준 라이브러리의 동적 메모리 할당과 언더바 에스 계열의 안전한 파일 입출력 흐름을 시뮬레이션합니다.">세 번째 슬라이드는 표준 라이브러리의 동적 메모리 할당과 <code>_s</code> 계열의 안전한 파일 입출력 흐름을 시뮬레이션합니다.</span>
+            <span class="sent" data-cue="rv3-s1:box" data-say="1행에서 파일 포인터 에프피와 버퍼를 준비한 뒤, 2행 에프오픈 에스로 로그 점 티엑스티를 에이 플러스 모드로 열고 에프피가 널이 아닌지 반드시 먼저 검증합니다.">1행에서 파일 포인터 <code>fp</code>와 버퍼를 준비한 뒤, 2행 <code>fopen_s</code>로 <code>"log.txt"</code>를 <code>"a+"</code>(읽기 및 끝 추가) 모드로 열고 <code>fp == NULL</code>이 아닌지 반드시 먼저 검증합니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="rv3-s2:box rv3-s3:box" data-say="검증을 통과하면 4행 에프겟에스 반복문으로 기존 파일 내용을 버퍼 크기만큼 안전하게 읽어 들이고, 6행 에스프린트이에스로 시각과 라인 번호를 담은 새 로그 문장을 버퍼에 조립합니다.">검증을 통과하면 4행 <code>fgets</code> 반복문으로 기존 파일 내용을 버퍼 크기만큼 안전하게 읽어 들이고, 6행 <code>sprintf_s</code>로 시각과 라인 번호를 담은 새 로그 문장을 <code>buf</code>에 조립합니다.</span>
+            <span class="sent" data-cue="rv3-s4:box rv3-s5:box" data-say="마지막으로 7행 에프풋에스로 파일 맨 끝에 문구를 추가한 뒤, 8행 에프클로즈를 호출해야 출력 버퍼에 남아 있던 데이터가 디스크에 완전히 기록되고 운영체제 파일 핸들이 안전하게 반납됩니다."><mark>마지막으로 7행 <code>fputs</code>로 파일 맨 끝에 문구를 추가한 뒤, 8행 <code>fclose(fp)</code>를 호출해야 출력 버퍼 데이터가 디스크에 완전히 플러시되고 OS 파일 핸들이 반납됩니다.</mark></span>
+          </p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 런타임 크기에 맞춰 힙 메모리를 빌릴 때는 (char*)malloc(szArr) 형태로 할당하며 사용 후 free()로 반납합니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 수학 함수(math.h) · 난수(rand) · 동적 메모리 할당(malloc)</summary>
+            <div class="l-att-body">
+              <h3>수학 함수 (&lt;math.h&gt;)</h3>
+              <p><code>math.h</code>를 <code>#include</code>하면 다양한 표준 수학 함수를 사용할 수 있습니다.</p>
+              <ul>
+                <li><code>abs</code> : 절댓값을 반환합니다.</li>
+                <li><code>sqrt</code> : 제곱근($\sqrt{x}$)을 반환합니다.</li>
+                <li><code>sin</code>, <code>cos</code>, <code>tan</code> : 삼각함수를 반환합니다.</li>
+                <li><code>asin</code>, <code>acos</code>, <code>atan</code> : 역삼각함수를 반환합니다.</li>
+                <li><code>pow</code> : 거듭제곱 지수함수($x^y$)를 반환합니다.</li>
+                <li><code>exp</code> : 밑이 자연상수 $e$인 지수함수($e^x$)를 반환합니다.</li>
+                <li><code>log</code>, <code>log2</code>, <code>log10</code> : 로그 함수를 반환합니다(숫자는 밑의 크기를 의미, <code>log</code>는 자연로그 $\ln$).</li>
+                <li><code>round</code>, <code>ceil</code>, <code>floor</code> : 각각 반올림, 올림, 내림을 반환합니다.</li>
+              </ul>
+
+              <h3>난수 생성 (&lt;stdlib.h&gt; — rand)과 동적 할당 (malloc)</h3>
+              <p>
+                <code>stdlib.h</code>를 <code>#include</code>하면 의사 난수를 반환하는 <code>rand()</code> 함수와, 실행 중 지정한 바이트 크기만큼 힙(Heap) 메모리를 동적으로 할당해 <code>void*</code>로 반환하는 <code>malloc()</code> 함수를 사용할 수 있습니다.
+              </p>
+              <blockquote><pre>#include &lt;stdlib.h&gt;
+
+int r = rand();                  // 난수 생성
+char* pArr = (char*)malloc(szArr); // szArr 바이트만큼 동적 할당 후 포인터 형변환</pre></blockquote>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · 안전한 파일 입출력(fopen_s ~ fclose) 전체 예제와 열기 모드 표</summary>
+            <div class="l-att-body">
+              <p>버퍼 경계와 포인터 유효성을 검사하는 <code>..._s</code> 계열(<code>fopen_s</code>, <code>sprintf_s</code> 등)은 보안 안정성을 추가한 권장 함수입니다.</p>
+              <ul>
+                <li><b><code>fopen</code> / <code>fopen_s</code>, <code>fclose</code></b> : 파일 열기, 닫기를 수행합니다.</li>
+                <li><b><code>fputs</code>, <code>fgets</code></b> : 파일에 문자열 쓰기, 파일에서 문자열 읽기를 수행합니다.</li>
+              </ul>
+
+              <div class="blockquote-title">파일 열기 · 읽기 · 로그 추가 · 닫기 전체 예제</div>
+              <blockquote><pre>FILE *pFile;
 char Buf[100];
 
-<span class="comment">// 파일을 엽니다.</span>
-<em>fopen_s</em>(&pFile, "log.txt", "a+");
+// 1. 파일을 엽니다.
+fopen_s(&amp;pFile, "log.txt", "a+");
 
 if (pFile == NULL) {
   puts("파일을 열 수가 없습니다!");
@@ -320,111 +828,420 @@ if (pFile == NULL) {
   puts("파일을 성공적으로 열었습니다!");
 }
 
-<span class="comment">// 파일을 읽어옵니다.</span>
-while (<em>fgets</em>(Buf, sizeof(Buf), pFile) != NULL) {
+// 2. 기존 파일 내용을 끝까지 읽어옵니다.
+while (fgets(Buf, sizeof(Buf), pFile) != NULL) {
   printf("%s", Buf);
 }
 
-<span class="comment">// pFile에 추가할 문구를 Buf에 작성합니다.</span>
+// 3. pFile에 추가할 문구를 Buf에 안전하게 작성합니다.
 sprintf_s(Buf, sizeof(Buf), "%s %s(%d): %s\n", __DATE__, __TIME__, __LINE__, __FILE__);
 printf("추가 문구 : %s\n", Buf);
 
-<em>fputs</em>(Buf, pFile); <span class="comment">// 문구를 추가합니다.</span>
+fputs(Buf, pFile); // 파일 끝에 문구를 추가합니다.
 
-<span class="comment">// 파일을 닫습니다.</span>
-if (<em>fclose</em>(pFile) != 0) {
+// 4. 파일을 닫습니다.
+if (fclose(pFile) != 0) {
   puts("파일을 닫을 수가 없습니다!");
   return false;
 } else {
   puts("파일을 성공적으로 닫았습니다!");
-}</pre>
-    </blockquote>
-    <ul>
-      <li>fopen, fcloase : 열기, 닫기를 수행</li>
-      <li>fputs, fgets : 쓰기, 읽기를 수행</li>
-    </ul>
-    <table>
-      <thead>
-        <tr>
-          <td>모드</td>
-          <td>설명</td>
-        </tr>
-      </thead>
-      <tr>
-        <td>r (read mode)</td>
-        <td>읽기 전용 모드</td>
-      </tr>
-      <tr>
-        <td>w (write mode)</td>
-        <td>쓰기 전용 모드</td>
-      </tr>
-      <tr>
-        <td style="border-bottom: 2px solid;">a (append mode)</td>
-        <td style="border-bottom: 2px solid;">추가 모드</td>
-      </tr>
-      <tr>
-        <td>t (text mode)</td>
-        <td>해당 파일의 데이터를 텍스트 파일로 인식하고 입출력함.</td>
-      </tr>
-      <tr>
-        <td style="border-bottom: 2px solid;">b (binary mode)</td>
-        <td style="border-bottom: 2px solid;">해당 파일의 데이터를 바이너리 파일로 인식하고 입출력함.</td>
-      </tr>
-      <tr>
-        <td>x (exclusive mode)</td>
-        <td>열고자 하는 파일이 이미 존재하면 파일 개방에 실패함.</td>
-      </tr>
-      <tr>
-        <td>+ (update mode)</td>
-        <td>파일을 읽을 수도 있고 쓸 수도 있는 모드</td>
-      </tr>
-    </table>
-    <p>
-      모드 예시: wx, rb, wb, wbx, ab, r+, w+, w+x, a+, r+b, rb+, a+b, ab+, w+bx, wb+x
-    </p>
-    <h1>기타</h1>
-    <h2>두 변수의 교환</h2>
-    <blockquote>
-      c = b;<br>
-      b = a;<br>
-      a = c;<br>
-    </blockquote>
-    <p>
-      위 코드와 아래 코드는 동일한 기능을 합니다.
-    </p>
-    <blockquote>
-      a ^= b<br>
-      b ^= a;<br>
-      a ^= b;<br>
-    </blockquote>
+}</pre></blockquote>
 
-    <h2>성능 측정</h2>
-    <p>
-      time.h를 #include하면 clock()함수를 사용할 수 있습니다. clock함수는 CPU클럭을 반환합니다.
-    </p>
-    <div class="blockquote-title">테스테 예제</div>
-    <blockquote>
-      <pre>
-start = clock(); <span class="comment">//시간 측정 시작</span>
-for (int i = 0; i < TIMES; i++) {
-  ptr(A, B);
-}
-end = clock(); <span class="comment">//시간 측정 끝</span>
-result = ((double)end - start);</pre>
-    </blockquote>
-    <p>
-      간의 테스트 결과
-    </p>
-    <blockquote>
-      성능 체크 중...<br>
-      Swap : XOR (메모리절약) = 349.000000<br>
-      Swap (메모리사용) = 291.000000<br>
-      Swap : XOR [Inline] = 349.000000<br>
-      Swap [Inline] = 247.000000
-    </blockquote>
-    <p>
-      XOR swap방법은 퍼포먼스 시간면에서 불리하고, inline함수는 시간면에서 유리한 것을 확인 할 수 있습니다.
-    </p>
+              <h3>파일 개방 모드(Mode) 표와 조합 예시</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>모드</th>
+                    <th>설명</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap"><code>r</code> (read mode)</td><td>읽기 전용 모드 (파일이 없으면 실패)</td></tr>
+                  <tr><td class="nowrap"><code>w</code> (write mode)</td><td>쓰기 전용 모드 (새로 생성하거나 기존 내용을 비움)</td></tr>
+                  <tr><td class="nowrap"><code>a</code> (append mode)</td><td>추가 쓰기 모드 (파일 맨 끝에만 이어서 기록)</td></tr>
+                  <tr><td class="nowrap"><code>t</code> (text mode)</td><td>해당 파일의 데이터를 텍스트 파일(개행 변환 포함)로 인식하고 입출력함</td></tr>
+                  <tr><td class="nowrap"><code>b</code> (binary mode)</td><td>해당 파일의 데이터를 원시 바이너리 데이터로 인식하고 그대로 입출력함</td></tr>
+                  <tr><td class="nowrap"><code>x</code> (exclusive mode)</td><td>배타적 생성 모드 — 열고자 하는 파일이 이미 존재하면 파일 개방에 실패함</td></tr>
+                  <tr><td class="nowrap"><code>+</code> (update mode)</td><td>갱신 모드 — 파일을 읽을 수도 있고 쓸 수도 있는 양방향 모드</td></tr>
+                </tbody>
+              </table>
+              <p>
+                <b>조합 모드 예시</b>: <code>wx</code>, <code>rb</code>, <code>wb</code>, <code>wbx</code>, <code>ab</code>, <code>r+</code>, <code>w+</code>, <code>w+x</code>, <code>a+</code>, <code>r+b</code>, <code>rb+</code>, <code>a+b</code>, <code>ab+</code>, <code>w+bx</code>, <code>wb+x</code>
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const cleanups = [];
+
+        // ==================== 1p: 전처리기(gcc -E) 치환 시뮬레이터 (6단계) ====================
+        const root1 = document.getElementById('rv1-sim-root');
+        if (root1) {
+          const STEPS1 = [
+            {
+              row: 0, tone: 'ok', badge: '1차 #include 삽입',
+              guard: '정의됨 (__MY_H__ 최초 등록)', guardColor: '#059669',
+              title: '① 첫 #include "my.h" — #ifndef 통과 후 선언문 삽입',
+              desc: '__MY_H__가 아직 정의되지 않았으므로 #ifndef를 통과해 __MY_H__를 등록하고 헤더 내부 선언(int add(int, int);)을 붙여넣습니다.',
+              lines: [
+                { cls: 'is-new', txt: 'int add(int a, int b); // ◀ my.h 1차 삽입됨' },
+                { cls: '',       txt: '// (2행 대기 중...)' },
+                { cls: '',       txt: 'int main(void) {' },
+                { cls: '',       txt: '  int val = MIN(3, 4);' },
+                { cls: '',       txt: '  out(val);' },
+                { cls: '',       txt: '  printf("L%d:%s", __LINE__, MSG); }' }
+              ],
+              diag: '✓ #ifndef __MY_H__ 통과 ➔ __MY_H__ 정의 및 헤더 본문 복사됨'
+            },
+            {
+              row: 1, tone: 'move', badge: '2차 중복 스킵!',
+              guard: '이미 정의됨! (중복 스킵 발동)', guardColor: '#ea580c',
+              title: '② 두 번째 #include "my.h" — 헤더 가드로 통째로 스킵!',
+              desc: '이미 __MY_H__가 정의되어 있으므로 #ifndef 조건이 거짓이 되어 두 번째 my.h 내용은 전부 건너뜁니다(중복 선언 에러 방지!).',
+              lines: [
+                { cls: '',        txt: 'int add(int a, int b);' },
+                { cls: 'is-skip', txt: '// #include "my.h" (2차 중복 ➔ 가드로 전체 스킵!)' },
+                { cls: '',        txt: 'int main(void) {' },
+                { cls: '',        txt: '  int val = MIN(3, 4);' },
+                { cls: '',        txt: '  out(val);' },
+                { cls: '',        txt: '  printf("L%d:%s", __LINE__, MSG); }' }
+              ],
+              diag: '⚡ __MY_H__ 이미 존재 ➔ 중복 선언 에러 0건으로 안전 스킵!'
+            },
+            {
+              row: 2, tone: 'mut', badge: '상수 매크로 치환',
+              guard: '유지 (__MY_H__)', guardColor: '#059669',
+              title: '③ #define MSG "good morning" — 상수 토큰 치환',
+              desc: '본문 안의 모든 MSG 식별자가 컴파일 전에 문자열 리터럴 "good morning"으로 대체됩니다.',
+              lines: [
+                { cls: '',       txt: 'int add(int a, int b);' },
+                { cls: '',       txt: 'int main(void) {' },
+                { cls: '',       txt: '  int val = MIN(3, 4);' },
+                { cls: '',       txt: '  out(val);' },
+                { cls: 'is-sub', txt: '  printf("L%d:%s", __LINE__, "good morning"); }' }
+              ],
+              diag: '✓ MSG ➔ "good morning" 텍스트 복사 치환 완료'
+            },
+            {
+              row: 6, tone: 'mut', badge: 'MIN(3,4) 수식 전개',
+              guard: '유지 (__MY_H__)', guardColor: '#059669',
+              title: '④ MIN(3, 4) — 함수 호출 없이 삼항 연산자 수식으로 치환',
+              desc: '매개변수 x=3, y=4가 매크로 본문에 대입되어 (3 > 4 ? 4 : 3) 코드로 인라인 텍스트 치환됩니다.',
+              lines: [
+                { cls: '',       txt: 'int add(int a, int b);' },
+                { cls: '',       txt: 'int main(void) {' },
+                { cls: 'is-sub', txt: '  int val = (3 > 4 ? 4 : 3); // ◀ MIN(3,4) 전개' },
+                { cls: '',       txt: '  out(val);' },
+                { cls: '',       txt: '  printf("L%d:%s", __LINE__, "good morning"); }' }
+              ],
+              diag: '✓ MIN(3, 4) ➔ (3 > 4 ? 4 : 3) 텍스트 치환 (결과 3)'
+            },
+            {
+              row: 7, tone: 'mut', badge: '#v 변수명 문자열화',
+              guard: '유지 (__MY_H__)', guardColor: '#059669',
+              title: '⑤ out(val) — #v 연산자가 변수 이름을 "val" 문자열로 변환!',
+              desc: '#v는 인자로 들어온 식별자 이름 그대로 큰따옴표를 씌워 "val"로 만들고, 인접 문자열과 합쳐 "val = %d\\n"이 됩니다.',
+              lines: [
+                { cls: '',       txt: 'int add(int a, int b);' },
+                { cls: '',       txt: 'int main(void) {' },
+                { cls: '',       txt: '  int val = (3 > 4 ? 4 : 3);' },
+                { cls: 'is-sub', txt: '  printf("val" " = %d\\n", val); // ◀ #v 문자열화!' },
+                { cls: '',       txt: '  printf("L%d:%s", __LINE__, "good morning"); }' }
+              ],
+              diag: '⚡ #v 문자열화: out(val) ➔ printf("val = %d\\n", val)'
+            },
+            {
+              row: 8, tone: 'ok', badge: '__LINE__ ➔ 9 완료',
+              guard: '전처리 완료 (output.i)', guardColor: '#059669',
+              title: '⑥ __LINE__ 내장 매크로 치환 — 현재 줄 번호 9로 확정 완료!',
+              desc: '시스템 내장 매크로 __LINE__이 소스 줄 번호 9로 바뀌며 모든 # 지시문이 사라진 순수 C 코드(output.i)가 완성됩니다.',
+              lines: [
+                { cls: '',       txt: 'int add(int a, int b);' },
+                { cls: '',       txt: 'int main(void) {' },
+                { cls: '',       txt: '  int val = (3 > 4 ? 4 : 3);' },
+                { cls: '',       txt: '  printf("val" " = %d\\n", val);' },
+                { cls: 'is-new', txt: '  printf("L%d:%s", 9, "good morning"); } // 완료!' }
+              ],
+              diag: '✓ __LINE__ ➔ 9 치환 완료! 이제 컴파일러 본 단계로 전달됨'
+            }
+          ];
+
+          let cur1 = 0, timer1 = null;
+          const pcBar1 = document.getElementById('rv1-pc-bar');
+          const lines1 = Array.from(root1.querySelectorAll('.l-sim-line'));
+          const bars1 = Array.from(root1.querySelectorAll('.l-bar'));
+          const playBtn1 = document.getElementById('rv1-play');
+          const helpBtn1 = document.getElementById('rv1-help-btn');
+          const helpPop1 = document.getElementById('rv1-help-pop');
+
+          helpBtn1.addEventListener('click', () => {
+            helpPop1.hidden = !helpPop1.hidden;
+            helpBtn1.setAttribute('aria-expanded', String(!helpPop1.hidden));
+          });
+          document.getElementById('rv1-help-close').addEventListener('click', () => {
+            helpPop1.hidden = true;
+            helpBtn1.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop1() {
+            if (timer1) { clearInterval(timer1); timer1 = null; }
+            playBtn1.textContent = cur1 >= STEPS1.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function render1(idx) {
+            cur1 = Math.max(0, Math.min(STEPS1.length - 1, idx));
+            const s = STEPS1[cur1];
+            document.getElementById('rv1-step-label').textContent = 'STEP ' + (cur1 + 1) + ' / ' + STEPS1.length;
+            lines1.forEach(l => l.classList.toggle('is-active', Number(l.dataset.row) === s.row));
+            const al = lines1[s.row];
+            if (al && pcBar1) {
+              pcBar1.style.height = al.offsetHeight + 'px';
+              pcBar1.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar1.dataset.tone = s.tone;
+            }
+            bars1.forEach((b, i) => b.classList.toggle('is-on', i === cur1));
+            const badge = document.getElementById('rv1-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+
+            const gs = document.getElementById('rv1-guard-state');
+            gs.textContent = s.guard;
+            gs.style.color = s.guardColor;
+
+            document.getElementById('rv1-pp-lines').innerHTML = s.lines.map(ln =>
+              '<div class="pp-ln' + (ln.cls ? ' ' + ln.cls : '') + '">' +
+                ln.txt.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+              '</div>'
+            ).join('');
+
+            const diag = document.getElementById('rv1-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById('rv1-diag-text').textContent = s.diag;
+            document.getElementById('rv1-help-title').textContent = s.title;
+            document.getElementById('rv1-help-desc').textContent = s.desc;
+            if (!timer1) playBtn1.textContent = cur1 >= STEPS1.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn1.addEventListener('click', () => {
+            if (timer1) { stop1(); return; }
+            if (cur1 >= STEPS1.length - 1) render1(0);
+            playBtn1.textContent = '⏸ 정지';
+            timer1 = setInterval(() => {
+              if (cur1 >= STEPS1.length - 1) stop1();
+              else { render1(cur1 + 1); if (cur1 >= STEPS1.length - 1) stop1(); }
+            }, 1500);
+          });
+          document.getElementById('rv1-prev').addEventListener('click', () => { stop1(); render1(cur1 - 1); });
+          document.getElementById('rv1-next').addEventListener('click', () => { stop1(); render1(cur1 + 1); });
+          document.getElementById('rv1-reset').addEventListener('click', () => { stop1(); render1(0); });
+          bars1.forEach(b => b.addEventListener('click', () => { stop1(); render1(Number(b.dataset.step)); }));
+          lines1.forEach(l => {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', () => { stop1(); render1(Number(l.dataset.stepJump)); });
+          });
+
+          const ro1 = new ResizeObserver(() => render1(cur1));
+          ro1.observe(root1);
+          const hb1 = root1.parentElement.querySelector('.l-cue-hooks');
+          let mo1 = null;
+          if (hb1) {
+            mo1 = new MutationObserver(() => {
+              const a = hb1.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(/^rv1-s(\d+)$/); if (m) { stop1(); render1(Number(m[1])); } }
+            });
+            mo1.observe(hb1, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(() => render1(0));
+          cleanups.push(() => { stop1(); ro1.disconnect(); if (mo1) mo1.disconnect(); });
+        }
+
+        // ==================== 3p: 파일 스트림(fopen_s ~ fclose) 시뮬레이터 (6단계) ====================
+        const root3 = document.getElementById('rv3-sim-root');
+        if (root3) {
+          const STEPS3 = [
+            {
+              row: 0, tone: 'move', badge: '포인터·버퍼 선언',
+              title: '① FILE *fp; char buf[100]; — 스트림 포인터와 버퍼 준비',
+              desc: '파일 제어 구조체를 가리킬 포인터 fp와 최대 99글자+널 문자를 담을 100바이트 버퍼 buf를 스택에 준비합니다.',
+              fpCls: '', fpVal: '미초기화', fpSub: 'OS 핸들 연결 전',
+              bufCls: '', bufState: '준비됨', bufVal: '[100 Bytes 대기]',
+              cursor: '열기 전',
+              fileLines: [
+                { cls: '', txt: '1 | 09:00:00(6): boot ok' },
+                { cls: '', txt: '2 | 09:05:12(6): sensor ready' }
+              ],
+              diag: '▶ FILE *fp 및 100B 버퍼 준비 완료'
+            },
+            {
+              row: 1, tone: 'ok', badge: 'fopen_s("a+") 통과',
+              title: '② fopen_s(&fp, "log.txt", "a+") — 핸들 연결 & NULL 방어 검증',
+              desc: '"a+"(읽기 + 끝 추가) 모드로 파일을 안전하게 개방하고, fp == NULL 검사를 통과해 유효 핸들(0x5000)을 확보합니다.',
+              fpCls: 'is-ok', fpVal: '0x5000 (유효)', fpSub: 'fp != NULL 검증 통과!',
+              bufCls: '', bufState: '대기', bufVal: '""',
+              cursor: '오프셋 0 (읽기 시작점)',
+              fileLines: [
+                { cls: '', txt: '1 | 09:00:00(6): boot ok' },
+                { cls: '', txt: '2 | 09:05:12(6): sensor ready' }
+              ],
+              diag: '✓ log.txt 개방 성공 (fp = 0x5000, 모드 "a+")'
+            },
+            {
+              row: 3, tone: 'ok', badge: 'fgets 순차 읽기',
+              title: '③ while (fgets(buf, sizeof(buf), fp)) — 기존 로그 줄 읽기',
+              desc: 'sizeof(buf)로 버퍼 오버플로우를 막으면서 파일 끝(EOF)까지 한 줄씩 buf로 읽어와 화면에 출력합니다.',
+              fpCls: 'is-live', fpVal: '0x5000', fpSub: '읽기 스트림 동작 중',
+              bufCls: 'is-live', bufState: '읽기 수신', bufVal: '"09:05:12(6): sensor ready\\n"',
+              cursor: 'EOF 도달',
+              fileLines: [
+                { cls: 'is-read', txt: '1 | 09:00:00(6): boot ok      [읽음]' },
+                { cls: 'is-read', txt: '2 | 09:05:12(6): sensor ready [읽음]' }
+              ],
+              diag: '✓ fgets로 기존 2줄 스캔 완료 (커서 EOF 도달)'
+            },
+            {
+              row: 5, tone: 'mut', badge: 'sprintf_s 조립',
+              title: '④ sprintf_s(buf, 100, ...) — 새 로그 문자열을 buf에 조립',
+              desc: '내장 매크로(__TIME__, 라인 번호)를 조합해 파일에 추가할 새 로그 한 줄을 메모리 버퍼 buf에 안전하게 작성합니다.',
+              fpCls: 'is-live', fpVal: '0x5000', fpSub: '쓰기 대기',
+              bufCls: 'is-mut', bufState: '포맷 완료!', bufVal: '"11:02:09(6)\\n"',
+              cursor: 'EOF (끝 추가 위치)',
+              fileLines: [
+                { cls: '', txt: '1 | 09:00:00(6): boot ok' },
+                { cls: '', txt: '2 | 09:05:12(6): sensor ready' }
+              ],
+              diag: '⚡ sprintf_s로 buf에 "11:02:09(6)\\n" 조립 완료'
+            },
+            {
+              row: 6, tone: 'mut', badge: 'fputs 끝 추가',
+              title: '⑤ fputs(buf, fp) — "a+" 모드로 파일 맨 끝에 로그 추가',
+              desc: '기존 내용을 지우지 않고 파일 맨 끝(append 위치)에 buf의 새 로그 줄을 스트림 출력 버퍼로 기록합니다.',
+              fpCls: 'is-mut', fpVal: '0x5000', fpSub: '출력 버퍼 기록됨',
+              bufCls: 'is-live', bufState: '전송 완료', bufVal: '"11:02:09(6)\\n"',
+              cursor: 'EOF + 1줄 (버퍼 대기)',
+              fileLines: [
+                { cls: '', txt: '1 | 09:00:00(6): boot ok' },
+                { cls: '', txt: '2 | 09:05:12(6): sensor ready' },
+                { cls: 'is-appended', txt: '3 | 11:02:09(6)  ◀ 새로 추가됨(append)!' }
+              ],
+              diag: '⚡ fputs 실행: log.txt 맨 끝에 3번째 줄 추가 기록!'
+            },
+            {
+              row: 7, tone: 'ok', badge: 'fclose 반납 완료',
+              title: '⑥ fclose(fp) — 디스크 플러시 확정 및 OS 파일 핸들 반납!',
+              desc: '스트림 버퍼에 남은 데이터를 디스크에 완전히 내려쓰고(flush), OS 파일 잠금과 핸들을 깨끗하게 반납(반환값 0)합니다.',
+              fpCls: 'is-freed', fpVal: '닫힘 (반납됨)', fpSub: 'fclose 반환값 == 0',
+              bufCls: 'is-ok', bufState: '완료', bufVal: '"11:02:09(6)\\n"',
+              cursor: '스트림 종료 (디스크 저장 확정)',
+              fileLines: [
+                { cls: '', txt: '1 | 09:00:00(6): boot ok' },
+                { cls: '', txt: '2 | 09:05:12(6): sensor ready' },
+                { cls: 'is-appended', txt: '3 | 11:02:09(6)  [디스크 저장 확정 ✓]' }
+              ],
+              diag: '✓ fclose(fp) == 0 : 버퍼 플러시 및 파일 핸들 안전 반납 완료!'
+            }
+          ];
+
+          let cur3 = 0, timer3 = null;
+          const pcBar3 = document.getElementById('rv3-pc-bar');
+          const lines3 = Array.from(root3.querySelectorAll('.l-sim-line'));
+          const bars3 = Array.from(root3.querySelectorAll('.l-bar'));
+          const playBtn3 = document.getElementById('rv3-play');
+          const helpBtn3 = document.getElementById('rv3-help-btn');
+          const helpPop3 = document.getElementById('rv3-help-pop');
+
+          helpBtn3.addEventListener('click', () => {
+            helpPop3.hidden = !helpPop3.hidden;
+            helpBtn3.setAttribute('aria-expanded', String(!helpPop3.hidden));
+          });
+          document.getElementById('rv3-help-close').addEventListener('click', () => {
+            helpPop3.hidden = true;
+            helpBtn3.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop3() {
+            if (timer3) { clearInterval(timer3); timer3 = null; }
+            playBtn3.textContent = cur3 >= STEPS3.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function render3(idx) {
+            cur3 = Math.max(0, Math.min(STEPS3.length - 1, idx));
+            const s = STEPS3[cur3];
+            document.getElementById('rv3-step-label').textContent = 'STEP ' + (cur3 + 1) + ' / ' + STEPS3.length;
+            lines3.forEach(l => l.classList.toggle('is-active', Number(l.dataset.row) === s.row));
+            const al = lines3[s.row];
+            if (al && pcBar3) {
+              pcBar3.style.height = al.offsetHeight + 'px';
+              pcBar3.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar3.dataset.tone = s.tone;
+            }
+            bars3.forEach((b, i) => b.classList.toggle('is-on', i === cur3));
+            const badge = document.getElementById('rv3-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+
+            document.getElementById('rv3-fp-card').className = 'l-card' + (s.fpCls ? ' ' + s.fpCls : '');
+            document.getElementById('rv3-fp-val').textContent = s.fpVal;
+            document.getElementById('rv3-fp-sub').textContent = s.fpSub;
+
+            document.getElementById('rv3-buf-card').className = 'l-card' + (s.bufCls ? ' ' + s.bufCls : '');
+            document.getElementById('rv3-buf-state').textContent = s.bufState;
+            document.getElementById('rv3-buf-val').textContent = s.bufVal;
+
+            document.getElementById('rv3-cursor').textContent = '커서: ' + s.cursor;
+            document.getElementById('rv3-file-lines').innerHTML = s.fileLines.map(fl =>
+              '<div class="io-log-line' + (fl.cls ? ' ' + fl.cls : '') + '">' + fl.txt + '</div>'
+            ).join('');
+
+            const diag = document.getElementById('rv3-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById('rv3-diag-text').textContent = s.diag;
+            document.getElementById('rv3-help-title').textContent = s.title;
+            document.getElementById('rv3-help-desc').textContent = s.desc;
+            if (!timer3) playBtn3.textContent = cur3 >= STEPS3.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn3.addEventListener('click', () => {
+            if (timer3) { stop3(); return; }
+            if (cur3 >= STEPS3.length - 1) render3(0);
+            playBtn3.textContent = '⏸ 정지';
+            timer3 = setInterval(() => {
+              if (cur3 >= STEPS3.length - 1) stop3();
+              else { render3(cur3 + 1); if (cur3 >= STEPS3.length - 1) stop3(); }
+            }, 1500);
+          });
+          document.getElementById('rv3-prev').addEventListener('click', () => { stop3(); render3(cur3 - 1); });
+          document.getElementById('rv3-next').addEventListener('click', () => { stop3(); render3(cur3 + 1); });
+          document.getElementById('rv3-reset').addEventListener('click', () => { stop3(); render3(0); });
+          bars3.forEach(b => b.addEventListener('click', () => { stop3(); render3(Number(b.dataset.step)); }));
+          lines3.forEach(l => {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', () => { stop3(); render3(Number(l.dataset.stepJump)); });
+          });
+
+          const ro3 = new ResizeObserver(() => render3(cur3));
+          ro3.observe(root3);
+          const hb3 = root3.parentElement.querySelector('.l-cue-hooks');
+          let mo3 = null;
+          if (hb3) {
+            mo3 = new MutationObserver(() => {
+              const a = hb3.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(/^rv3-s(\d+)$/); if (m) { stop3(); render3(Number(m[1])); } }
+            });
+            mo3.observe(hb3, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(() => render3(0));
+          cleanups.push(() => { stop3(); ro3.disconnect(); if (mo3) mo3.disconnect(); });
+        }
+
+        if (cleanups.length && window.SiteModules && window.SiteModules.Navigation && typeof window.SiteModules.Navigation.onLeave === 'function') {
+          window.SiteModules.Navigation.onLeave(() => {
+            cleanups.forEach(fn => fn());
+          });
+        }
+      })();
+    </script>
   </article>
 </body>
 

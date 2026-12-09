@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>제네릭 정적 디스패치(단형성화) vs 트레이트 객체 동적 디스패치(&amp;dyn Trait)</title>
+  <desc>컴파일 타임에 구체 타입별 함수를 복제해 런타임 비용이 0인 제네릭 트레이트 바운드와, 런타임 VTable 포인터로 이종 타입 컬렉션을 구성하는 dyn Trait를 비교합니다.</desc>
+  <rect width="960" height="440" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="20" y="20" width="448" height="400" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="244" y="50" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1e3a8a">① 정적 디스패치 — 제네릭 단형성화 (기본 권장)</text>
+
+  <rect x="38" y="68" width="412" height="92" rx="8" fill="#0f172a"/>
+  <g font-family="'D2Coding', monospace" font-size="12">
+    <text x="54" y="96" fill="#cbd5e1"><tspan fill="#c084fc">fn</tspan> <tspan fill="#93c5fd">draw</tspan>&lt;<tspan fill="#67e8f9">T</tspan>: <tspan fill="#fde047">Shape</tspan>&gt;(s: &amp;<tspan fill="#67e8f9">T</tspan>) { s.render(); }</text>
+    <text x="54" y="124" fill="#86efac">// 컴파일 시 Circle용·Rect용 전용 기계어 함수로 자동 분화!</text>
+    <text x="54" y="144" fill="#94a3b8">// ➔ draw_circle(&amp;Circle), draw_rect(&amp;Rect)</text>
+  </g>
+
+  <rect x="38" y="176" width="412" height="224" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="56" y="204" font-size="13" font-weight="800" fill="#1d4ed8">장점과 트레이드오프 (C++ 템플릿 + 사전 검증)</text>
+  <text x="56" y="232" font-size="11.8" fill="#334155">· <tspan font-weight="700" fill="#059669">런타임 간접 호출 비용 0</tspan> : 함수 주소를 실행 중에 찾지 않고 직행</text>
+  <text x="56" y="258" font-size="11.8" fill="#334155">· <tspan font-weight="700" fill="#059669">인라이닝 최적화 가능</tspan> : LLVM이 호출부 안으로 코드를 펼쳐 넣음</text>
+  <text x="56" y="284" font-size="11.8" fill="#334155">· C++ 템플릿과 달리 정의 시점에 Trait 바운드를 먼저 검사해 에러가 명확</text>
+  <text x="56" y="316" font-size="11.5" fill="#b45309">· 단점 1 : 타입마다 기계어가 생성되어 실행 파일 크기가 약간 커질 수 있음</text>
+  <text x="56" y="340" font-size="11.5" fill="#b45309">· 단점 2 : Vec&lt;T&gt; 에는 한 가지 구체 타입(모두 Circle 등)만 담을 수 있음</text>
+
+  <rect x="492" y="20" width="448" height="400" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="716" y="50" text-anchor="middle" font-size="15.5" font-weight="800" fill="#9a3412">② 동적 디스패치 — 트레이트 객체 (&amp;dyn Trait)</text>
+
+  <rect x="510" y="68" width="412" height="92" rx="8" fill="#0f172a"/>
+  <g font-family="'D2Coding', monospace" font-size="12">
+    <text x="526" y="96" fill="#cbd5e1"><tspan fill="#c084fc">let</tspan> ui: <tspan fill="#67e8f9">Vec</tspan>&lt;<tspan fill="#67e8f9">Box</tspan>&lt;<tspan fill="#c084fc">dyn</tspan> <tspan fill="#fde047">Shape</tspan>&gt;&gt; = <tspan fill="#93c5fd">vec!</tspan>[</text>
+    <text x="526" y="122" fill="#cbd5e1">  <tspan fill="#67e8f9">Box</tspan>::new(Circle), <tspan fill="#67e8f9">Box</tspan>::new(Rect)</text>
+    <text x="526" y="144" fill="#cbd5e1">]; <tspan fill="#86efac">// 서로 다른 타입을 한 벡터에 혼합 저장!</tspan></text>
+  </g>
+
+  <rect x="510" y="176" width="412" height="224" rx="9" fill="#ffffff" stroke="#fdba74"/>
+  <text x="528" y="204" font-size="13" font-weight="800" fill="#c2410c">Fat Pointer (16 Bytes = 데이터 주소 + VTable 주소)</text>
+
+  <rect x="528" y="222" width="176" height="72" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="616" y="246" text-anchor="middle" font-family="'D2Coding', monospace" font-size="12" font-weight="800" fill="#9a3412">&amp;dyn Shape (16B)</text>
+  <text x="616" y="268" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.2" fill="#334155">data_ptr   ──▶ 실제 객체</text>
+  <text x="616" y="285" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.2" fill="#334155">vtable_ptr ──▶ 함수 표</text>
+
+  <rect x="724" y="222" width="180" height="72" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="814" y="246" text-anchor="middle" font-family="'D2Coding', monospace" font-size="12" font-weight="800" fill="#1e293b">VTable (메서드 주소록)</text>
+  <text x="814" y="268" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" fill="#334155">drop · size · align</text>
+  <text x="814" y="285" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" fill="#2563eb">render_fn_ptr</text>
+
+  <text x="528" y="324" font-size="11.6" fill="#334155">· Java의 interface 참조와 유사하게 실행 중 VTable을 거쳐 메서드 호출</text>
+  <text x="528" y="348" font-size="11.6" font-weight="700" fill="#9a3412">· Rust는 dyn 키워드를 반드시 적게 해 동적 비용 지불을 개발자가 직접 선택!</text>
+  <text x="528" y="372" font-size="11.3" fill="#475569">· 플러그인 목록·UI 위젯 트리처럼 이종 객체를 묶어야 할 때만 사용</text>
+</svg>

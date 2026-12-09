@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 보안, 인증, OTP, HOTP, TOTP, HMAC, 2FA, MFA, RFC4226, RFC6238, AiTM">
+  <meta author="iseohyun">
+
+  <title>2장. OTP와 2차인증(HOTP/TOTP &amp; 2FA): 보안 컨설팅 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <script src="/modules/script.js" defer></script>
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/security/slides-security.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+
+<body>
+  <tags>보안, 인증, OTP, HOTP, TOTP, HMAC, Dynamic Truncation, 2FA, MFA, AiTM, 피싱</tags>
+  <article>
+    <div class="slides-doc" data-page="security-auth-ch2" lang="ko">
+      <h1 class="sl-chapter">2장. OTP와 2차인증 (HOTP/TOTP &amp; 2FA)</h1>
+
+      <!-- 2-1. 대칭키 기반 일회용 비밀번호 구조 -->
+      <section id="c2-s1" data-title="2-1 HOTP와 TOTP의 프로토콜 구조">
+        <h2>HOTP와 TOTP의 프로토콜 구조</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">2-1</b>2장. OTP와 2차인증 · 동작 메커니즘</span>
+                <div class="slide-title" role="heading" aria-level="3">오프라인 상태에서 서버와 같은 숫자를 만들어내는 원리</div>
+              </div>
+              <div class="sec-proto" data-key="c2-proto">
+                <div class="sec-step">
+                  <span class="step-no">STEP 1 · 프로비저닝</span>
+                  <b>공유 비밀키 K 교환</b>
+                  <p>QR 코드(<code>otpauth://</code>)로 160-bit 대칭키 <code>K</code>를 클라이언트와 서버 DB에 동시 저장</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 2 · 이동 인자</span>
+                  <b>카운터 C 또는 시간 T</b>
+                  <p><b>HOTP</b>: 이벤트 카운터 C (8바이트 빅엔디언)<br><b>TOTP</b>: 시간 스텝 <code>T = ⌊(t − t₀)/X⌋</code> (기본 X=30s)</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 3 · MAC 연산</span>
+                  <b>HMAC-SHA1/256</b>
+                  <p>공유키 K와 이동 인자(C 또는 T)로 20~32바이트 메시지 인증 코드 생성</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 4 · 절단 및 검증</span>
+                  <b>6자리 정수 추출</b>
+                  <p>Dynamic Truncation으로 31-bit 정수 추출 후 <code>mod 10⁶</code>. 서버는 ±1 스텝 윈도우 검증</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c2-2fa">
+                <span class="sec-mech-tag">2FA 정의</span>
+                <span>단순히 '두 번 묻는 것'이 아니라 <b>서로 독립된 인증 요소(지식 PW + 소유 OTP)</b>를 결합해 단일 요소 침해를 격리</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c2-proto:box">OTP 앱이나 하드웨어 토큰은 인터넷에 연결되지 않은 상태에서도 서버와 정확히 같은 6자리 숫자를 만들어냅니다. 비결은 최초 등록(프로비저닝) 시 공유한 대칭 비밀키 <code>K</code>와, 양쪽이 똑같이 알고 있는 이동 인자(카운터 <code>C</code> 또는 현재 Unix 시각 <code>T</code>)입니다.</p>
+          <p data-cue="c2-2fa:box">주의할 점은 <b>2단계 인증(2-Step)</b>과 <b>2요소 인증(2FA)</b>의 차이입니다. 비밀번호를 묻고 보안 질문을 또 묻는 것은 둘 다 '지식' 요소이므로 2FA가 아닙니다. 진정한 2FA는 지식(비밀번호)과 소유(OTP 시드 키가 든 기기)처럼 <b>독립된 공격 표면</b>을 결합해야 성립합니다.</p>
+        </div>
+      </section>
+
+      <!-- 2-2. HMAC과 Dynamic Truncation의 수학적 원리 -->
+      <section id="c2-s2" data-title="2-2 HMAC과 Dynamic Truncation 수학">
+        <h2>HMAC과 Dynamic Truncation의 수학적 원리</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">2-2</b>2장. OTP와 2차인증 · RFC 4226 / RFC 6238</span>
+                <div class="slide-title" role="heading" aria-level="3">왜 단순 H(K ∥ T)가 아니라 HMAC과 동적 절단을 쓰는가</div>
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c2-hmac">
+                  <h4>HMAC 구조 (길이 확장 공격 방어)</h4>
+                  <div class="formula">
+                    HMAC(K, m) = H( (K' ⊕ opad) ∥ H( (K' ⊕ ipad) ∥ m ) )
+                  </div>
+                  <ul>
+                    <li>Merkle-Damgård 계열 해시(SHA-1/256)에서 <code>H(K∥m)</code>는 <b>Length Extension Attack</b>에 취약</li>
+                    <li>이중 해싱(Nested Hash)과 패딩(<code>ipad=0x36</code>, <code>opad=0x5c</code>)으로 <b>PRF(의사난수함수) 안전성</b>을 수학적으로 증명(Bellare-Canetti-Krawczyk)</li>
+                    <li>TOTP에서 SHA-1도 충돌 저항성이 아닌 PRF 성질만 필요하므로 아직 치명적 취약점은 없으나 SHA-256/512 권장</li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c2-dt">
+                  <h4>Dynamic Truncation (RFC 4226 §5.3)</h4>
+                  <div class="formula">
+                    offset = HS[19] &amp; 0x0f<br>
+                    P = (HS[offset] &amp; 0x7f)≪24 | HS[offset+1]≪16 | HS[offset+2]≪8 | HS[offset+3]<br>
+                    OTP = P mod 10<sup>d</sup> &nbsp; (d = 6 또는 8)
+                  </div>
+                  <ul>
+                    <li>마지막 바이트의 하위 4비트로 0~15 오프셋을 동적 선택해 균등 분포 확보</li>
+                    <li>최상위 비트 마스킹(<code>&amp; 0x7f</code>): 부호 있는/없는 32-bit 정수 구현 차이(Signed/Unsigned 모호성) 제거</li>
+                    <li>Modulo Bias: 2<sup>31</sup> mod 10<sup>6</sup> = 483,648 → 편향률 &lt; 0.05%로 무시 가능</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c2-hmac:box">OTP의 심장은 <b>HMAC</b>입니다. 단순히 <code>SHA256(K || T)</code>를 쓰면 해시 내부 상태 때문에 길이 확장 공격(Length Extension Attack)에 노출될 수 있습니다. HMAC은 안쪽과 바깥쪽 두 번 해싱함으로써 해시 함수가 약간의 충돌 취약점을 갖더라도 전체가 안전한 의사난수함수(PRF)로 동작함을 보장합니다.</p>
+          <p data-cue="c2-dt:box">생성된 20바이트 HMAC 값을 6자리 숫자로 줄이는 과정이 <b>Dynamic Truncation(동적 절단)</b>입니다. 마지막 바이트의 하위 4비트를 오프셋으로 삼아 4바이트를 잘라내고, <mark>최상위 1비트를 0으로 마스킹(<code>&amp; 0x7f</code>)해 31비트 양수로 고정한 뒤 10<sup>6</sup>으로 나눈 나머지</mark>를 취합니다.</p>
+        </div>
+      </section>
+
+      <!-- 2-3. 공격 모델: 재전송, 시드 탈취, 그리고 AiTM -->
+      <section id="c2-s3" data-title="2-3 공격 모델과 AiTM 실시간 피싱">
+        <h2>공격 모델: 재전송 방어와 AiTM 실시간 피싱</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">2-3</b>2장. OTP와 2차인증 · 위협 분석</span>
+                <div class="slide-title" role="heading" aria-level="3">OTP를 무력화하는 역방향 프록시 피싱(AiTM) 메커니즘</div>
+              </div>
+              <div class="sec-proto is-3" data-key="c2-aitm">
+                <div class="sec-step">
+                  <span class="step-no">공격 1 · 리버스 프록시</span>
+                  <b>Evilginx 등 AiTM 서버</b>
+                  <p>공격자가 <code>login-bank.evil</code>에 투명 프록시를 띄워 진짜 로그인 페이지를 실시간 중계</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">공격 2 · 자격증명 통과</span>
+                  <b>PW + TOTP 실시간 전달</b>
+                  <p>피해자가 가짜 도메인에 입력한 PW와 30초짜리 TOTP를 0.1초 만에 진짜 서버로 포워딩</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">공격 3 · 세션 쿠키 탈취</span>
+                  <b>Set-Cookie 가로채기</b>
+                  <p>진짜 서버가 발급한 인증 완료 <b>세션 쿠키/토큰</b>을 프록시가 복사 → 2FA 완전 우회</p>
+                </div>
+              </div>
+              <div class="sec-math-grid" data-key="c2-other-atk">
+                <div class="sec-math-box">
+                  <h4>서버 측 시드 DB 유출 &amp; 재사용 공격</h4>
+                  <p>OTP는 <b>대칭키 K를 서버도 보관</b>하므로 서버 DB가 털리면 공격자가 무한히 OTP를 복제할 수 있음(반드시 KMS Envelope Encryption 필수). 또한 30초 윈도우 내 <b>동일 TOTP 재사용(Replay)</b>을 막기 위해 서버는 직전 성공 스텝 <code>T<sub>last</sub></code>를 기록해 <code>T &gt; T<sub>last</sub></code>만 허용해야 함.</p>
+                </div>
+                <div class="sec-math-box">
+                  <h4>시계 드리프트(Clock Skew)와 추측 확률</h4>
+                  <p>±1 스텝 허용 시 유효 코드가 3개(90초)로 늘어남. 온라인 추측 성공 확률은 <code>3k / 10<sup>6</sup></code>이므로, <b>5회 연속 실패 시 계정 잠금(Throttling)</b> 없이는 6자리 공간이 위협받음. HOTP는 동기화 이탈(Desync) 복구 윈도우 s를 작게(≤10) 유지해야 함.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c2-aitm:box">OTP가 현대 보안에서 "피싱 저항성(Phishing-Resistant)이 없다"고 평가받는 결정적 이유가 <b>AiTM(Adversary-in-the-Middle) 공격</b>입니다. TOTP는 도메인(Origin)과 수학적으로 결합되어 있지 않기 때문에, 공격자가 리버스 프록시로 가짜 사이트를 띄우면 사용자가 입력한 6자리 숫자가 실시간으로 진짜 서버에 전달되고, <mark>돌아오는 세션 쿠키를 공격자가 그대로 가로채 2FA를 완전히 무력화</mark>합니다.</p>
+          <p data-cue="c2-other-atk:box">구현 실무에서도 두 가지를 자주 놓칩니다. 첫째, 30초 안에 같은 OTP를 두 번 쓰는 재전송 공격을 막으려면 마지막으로 인증된 시간 스텝 <code>T<sub>last</sub></code>를 저장해야 합니다. 둘째, 대칭키 <code>K</code>는 평문으로 DB에 두면 안 되고 반드시 암호화해 보관해야 합니다.</p>
+        </div>
+      </section>
+
+      <!-- 2-4. 장단점·한계점 및 컨설팅 체크리스트 -->
+      <section id="c2-s4" data-title="2-4 장단점 · 한계점 및 설계 기준">
+        <h2>장단점 · 한계점 및 컨설팅 설계 기준</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">2-4</b>2장. OTP와 2차인증 · 종합 평가</span>
+                <div class="slide-title" role="heading" aria-level="3">OTP의 현업 가치와 명확한 한계선</div>
+              </div>
+              <div class="sec-grid">
+                <div class="sec-card is-pro" data-key="c2-pro">
+                  <div class="sec-card-head"><span>장점</span><span class="sec-badge">PROS</span></div>
+                  <ul>
+                    <li>유출된 비밀번호 기반의 자동화 공격(Credential Stuffing)을 99% 이상 차단</li>
+                    <li>네트워크·통신사 의존성 없이 오프라인 동작(발송 과금 0원)</li>
+                    <li>RFC 표준으로 모든 플랫폼·인증 앱과 완벽 호환</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-con" data-key="c2-con">
+                  <div class="sec-card-head"><span>단점</span><span class="sec-badge">CONS</span></div>
+                  <ul>
+                    <li>기기 분실·교체 시 복구 코드(Backup Codes) 미보관 사용자의 CS 폭증</li>
+                    <li>대칭키 구조이므로 서버 DB 침해 시 전체 사용자 시드 동시 위태</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-limit" data-key="c2-limit">
+                  <div class="sec-card-head"><span>근본 한계</span><span class="sec-badge">LIMIT</span></div>
+                  <ul>
+                    <li><b>Origin Binding 부재</b> → 실시간 AiTM 피싱 방어 불가</li>
+                    <li>단순 "로그인 승인"만 증명할 뿐 <b>거래 내용(금액·계좌)의 무결성</b>은 검증 불가</li>
+                  </ul>
+                  <p class="sec-sub">컨설팅 기준: 일반 사용자 기본 MFA로 유효, 고위험 어드민은 FIDO2로 승격</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c2-pro:box">TOTP는 발송 비용이 없고 표준화가 잘 되어 있어 여전히 가장 가성비 좋은 2차인증 수단입니다.</p>
+          <p data-cue="c2-con:box">다만 운영 관점에서는 기기 분실 시 사용할 일회용 복구 코드(Recovery Codes)를 해시 저장해 발급하는 설계가 필수이며, 서버 DB의 시드 키는 KMS로 감싸 보관해야 합니다.</p>
+          <p data-cue="c2-limit:box">그러나 OTP는 <b>"내가 지금 어떤 도메인에서 어떤 거래를 승인하는지"</b>를 암호학적으로 묶어주지 못합니다. 이 한계를 거래 단위 검증과 채널 분리로 보완하려는 시도가 3장의 2채널 인증입니다.</p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 2장 심화 초안</p>
+        </div>
+      </section>
+
+      <nav class="sec-nav-bar" aria-label="장 이동">
+        <a href="/column/security/auth/ch1-password.html">← 1장. 비밀번호와 KDF</a>
+        <a href="/column/security/auth/ch3-2channel.html">3장. 2채널 인증 →</a>
+      </nav>
+    </div>
+  </article>
+</body>
+
+</html>

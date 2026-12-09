@@ -90,7 +90,9 @@ window.SiteModules = window.SiteModules || {};
     frame: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>',
     layers: '<path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
-    chev: '<path d="M6 9l6 6 6-6"/>'
+    chev: '<path d="M6 9l6 6 6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>'
   };
   Object.keys(OWN_ICONS).forEach(name => Icons.register("cg-" + name, OWN_ICONS[name]));
   function icon(name, extraClass) { return Icons.html(SITE_ICONS[name] || "cg-" + name, extraClass || ""); }
@@ -98,9 +100,10 @@ window.SiteModules = window.SiteModules || {};
   /* ---------- 화면별 설정 ---------- */
   // 견본의 언어 · 테마 · 글자 크기는 사이트의 전체 설정이 맡으므로 여기에는 견본 화면에만 해당하는 값만 둔다
   const SETTINGS_KEY = "iseohyun_common_gui_demo_v1";
-  const BOOLS = ["abbr", "cont", "skipEmpty", "rev", "chipR", "chipC", "legend"];
-  const ALLOWED = { cal: ["auto", "chip", "dot"], map: ["area", "pin"], view: ["table", "card"], span: ["chip", "bar"] };
-  const DEFAULTS = { cal: "auto", map: "area", legend: true, cont: false, skipEmpty: false, rev: false, chipR: true, chipC: true, view: "table", cols: { r: true, c: true, s: true, st: true }, span: "chip", abbr: true };
+  const BOOLS = ["abbr", "cont", "skipEmpty", "rev", "chipR", "chipC", "legend", "ygH1", "ygH2", "ygNames", "mapFix"];
+  const ALLOWED = { cal: ["auto", "chip", "dot"], map: ["area", "pin"], view: ["table", "card"], span: ["chip", "bar"], ygMode: ["items", "heat"] };
+  const DEFAULTS = { cal: "auto", map: "area", legend: true, cont: false, skipEmpty: false, rev: false, chipR: true, chipC: true, view: "table", cols: { r: true, c: true, s: true, st: true }, span: "chip", abbr: true,
+    ygMode: "items", ygH1: true, ygH2: true, ygNames: true, mapFix: false };
   // 읽을 때 항목마다 허용된 값인지 확인하고, 어긋난 항목만 기본값으로 둔다
   function loadSettings() {
     const loaded = structuredClone(DEFAULTS);
@@ -133,7 +136,7 @@ window.SiteModules = window.SiteModules || {};
   const EVENTS = [
     { t: "2026년 제7회 서울특별시 가을 국화 전시회 (무료 입장)", r: "서울", c: "전시", s: "2026-10-20", e: "2026-11-08" },
     { t: "제580돌 한글날 기념 낭독회", r: "서울", c: "공연", s: "2026-10-09", e: "2026-10-09" },
-    { t: "제12회 부산광역시 해변 불빛 축제", r: "부산", c: "축제", s: "2026-11-06", e: "2026-11-15" },
+    { t: "제12회 부산광역시 해변 불빛 축제", r: "부산", c: "축제", s: "2026-11-06", e: "2026-11-15", m: true },
     { t: "대구광역시 시민 합창단 정기공연", r: "대구", c: "공연", s: "2026-11-13", e: "2026-11-14" },
     { t: "광주광역시 겨울 준비 장터", r: "광주", c: "축제", s: "2026-11-21", e: "2026-11-22" },
     { t: "제3회 제주특별자치도 사진 공모 수상작 전시회", r: "제주", c: "전시", s: "2026-11-10", e: "2026-11-30" },
@@ -142,8 +145,9 @@ window.SiteModules = window.SiteModules || {};
     { t: "도서관 글쓰기 강좌", r: "광주", c: "교육", s: "2026-12-02", e: "2026-12-02" },
     { t: "대구광역시 겨울 판화 전시회", r: "대구", c: "전시", s: "2026-12-05", e: "2026-12-20" },
     { t: "2026년 부산광역시 연말 재즈의 밤", r: "부산", c: "공연", s: "2026-12-12", e: "2026-12-12" },
-    { t: "서울특별시 성탄 빛 거리", r: "서울", c: "축제", s: "2026-12-18", e: "2026-12-27" }
+    { t: "서울특별시 성탄 빛 거리", r: "서울", c: "축제", s: "2026-12-18", e: "2026-12-27", m: true }
   ];
+  // m: 큰 항목(한눈에 보기 · 1년 보기의 밀도 색에서 테두리, 목록에서 먼저)
   const HOLIDAYS = {
     "2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴",
     "2026-03-01": "삼일절", "2026-03-02": "대체공휴일", "2026-05-05": "어린이날", "2026-05-24": "부처님오신날", "2026-05-25": "대체공휴일",
@@ -797,6 +801,76 @@ window.SiteModules = window.SiteModules || {};
   const CLUSTER_MIN = 3;
   let mapFull = false;
   let openCluster = null;
+  // 확대 · 이동 (그림 영역 480×530 기준): z = 배율, x · y = 보이는 영역의 왼쪽 위
+  const MAP_W = 480, MAP_H = 530, MAP_ZMAX = 40, MAP_SETTLE_MS = 140, DRAG_PX = 4;
+  const mapView = { z: 1, x: 0, y: 0 };
+  let mapSettle = 0;
+  let mapDragged = false;
+  function mapViewBox() { return mapView.x.toFixed(2) + " " + mapView.y.toFixed(2) + " " + (MAP_W / mapView.z).toFixed(2) + " " + (MAP_H / mapView.z).toFixed(2); }
+  // 움직이는 동안은 그림 영역만 옮기고(가벼움), 멈추고 140ms 뒤에 한 번 새로 그린다(이름표 · 점 크기를 원래대로)
+  function mapMoved() {
+    $("mapSvg").setAttribute("viewBox", mapViewBox());
+    clearTimeout(mapSettle);
+    mapSettle = setTimeout(renderMap, MAP_SETTLE_MS);
+  }
+  // 그림 좌표 (px, py)를 기준으로 f배
+  function mapZoomAt(px, py, f) {
+    const z = Math.min(MAP_ZMAX, Math.max(1, mapView.z * f));
+    const k = mapView.z / z;
+    mapView.x = px - (px - mapView.x) * k;
+    mapView.y = py - (py - mapView.y) * k;
+    mapView.z = z;
+    if (z === 1) { mapView.x = 0; mapView.y = 0; }
+    mapMoved();
+  }
+  // 화면 좌표 → 그림 좌표 (svg 는 가운데 맞춤이라 비율이 작은 쪽을 쓴다)
+  function mapPoint(clientX, clientY) {
+    const r = $("mapSvg").getBoundingClientRect();
+    const s = Math.min(r.width / MAP_W, r.height / MAP_H) * mapView.z;
+    const ox = (r.width - MAP_W / mapView.z * s) / 2;
+    const oy = (r.height - MAP_H / mapView.z * s) / 2;
+    return { x: mapView.x + (clientX - r.left - ox) / s, y: mapView.y + (clientY - r.top - oy) / s, s: s };
+  }
+  function mapReset() { mapView.z = 1; mapView.x = 0; mapView.y = 0; }
+  // 휠 · 끌기 · 두 손가락. 4px 넘게 움직이면 끌기로 보고, 그 누름은 구역을 고르지 않는다
+  function bindMapZoom(svg) {
+    svg.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const p = mapPoint(e.clientX, e.clientY);
+      mapZoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015));
+    }, { passive: false });
+    const ptrs = new Map();
+    let pinch = 0;
+    svg.addEventListener("pointerdown", (e) => {
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
+      mapDragged = false;
+      pinch = 0;
+    });
+    svg.addEventListener("pointermove", (e) => {
+      const p = ptrs.get(e.pointerId);
+      if (!p) return;
+      if (ptrs.size === 1) {
+        if (!mapDragged && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) < DRAG_PX) return;
+        if (!mapDragged) { mapDragged = true; try { svg.setPointerCapture(e.pointerId); } catch (err) { console.warn("[CommonGuiDemo] 끌기 붙잡기 실패:", err); } }
+        const s = mapPoint(0, 0).s;
+        mapView.x -= (e.clientX - p.x) / s;
+        mapView.y -= (e.clientY - p.y) / s;
+        p.x = e.clientX; p.y = e.clientY;
+        mapMoved();
+      } else if (ptrs.size === 2) {
+        p.x = e.clientX; p.y = e.clientY;
+        const [a, b] = Array.from(ptrs.values());
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        const c = mapPoint((a.x + b.x) / 2, (a.y + b.y) / 2);
+        if (pinch) mapZoomAt(c.x, c.y, d / pinch);
+        pinch = d;
+        mapDragged = true;
+      }
+    });
+    const up = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; };
+    svg.addEventListener("pointerup", up);
+    svg.addEventListener("pointercancel", up);
+  }
   // 지역 색은 지역 필터를 뺀 나머지 조건으로 센 건수를 쓴다. 지역을 고른다고 다른 지역이 0으로 보이면 안 되기 때문이다
   function filteredNoRegion() {
     const kept = filter.regions;
@@ -818,7 +892,12 @@ window.SiteModules = window.SiteModules || {};
     const max = Math.max(0, ...Object.keys(counts).map(key => counts[key]));
     $("mapRemote").innerHTML = remoteBtn("full", "frame", "전체 화면", mapFull) + '<div class="remote-div"></div>'
       + remoteBtn("area", "layers", "행정구역 보기", !isPin) + remoteBtn("pin", "pin", "지도 API 보기", isPin) + '<div class="remote-div"></div>'
+      + remoteBtn("zin", "plus", "확대", false) + remoteBtn("zout", "minus", "축소", false) + '<div class="remote-div"></div>'
       + remoteBtn("legend", "info", "범례", settings.legend) + remoteBtn("reset", "reset", "처음으로", false);
+    // 확대 · 이동: 그림 영역(viewBox)을 좁히고 옮긴다. 이름표 · 점은 배율로 나눠 같은 크기로 그린다
+    const z = mapView.z;
+    const fs = (px) => ' style="font-size:' + (px / z).toFixed(2) + "px;stroke-width:" + (3 / z).toFixed(2) + 'px"';
+    $("mapSvg").setAttribute("viewBox", mapViewBox());
     const areas = GEO.map(geo => {
       const count = counts[geo.n] || 0;
       const isSelected = filter.regions.includes(geo.n);
@@ -826,7 +905,7 @@ window.SiteModules = window.SiteModules || {};
     }).join("");
     const labels = GEO.map(geo => {
       const count = counts[geo.n] || 0;
-      return '<text class="area-label" x="' + geo.x + '" y="' + geo.y + '">' + geo.n + "</text>" + (!isPin && count ? '<text class="area-count" x="' + geo.x + '" y="' + (geo.y + 11) + '">' + count + "</text>" : "");
+      return '<text class="area-label" x="' + geo.x + '" y="' + geo.y + '"' + fs(10.5) + ">" + geo.n + "</text>" + (!isPin && count ? '<text class="area-count" x="' + geo.x + '" y="' + (geo.y + 11 / z) + '"' + fs(9) + ">" + count + "</text>" : "");
     }).join("");
     let pins = "";
     if (isPin) {
@@ -837,14 +916,14 @@ window.SiteModules = window.SiteModules || {};
         const events = groups[region];
         if (!geo) return "";
         if (events.length >= CLUSTER_MIN && openCluster !== region) {
-          return '<g class="cluster" data-cluster="' + region + '"><circle cx="' + geo.x + '" cy="' + (geo.y - 16) + '" r="10"></circle><text x="' + geo.x + '" y="' + (geo.y - 16) + '">' + events.length + "</text></g>";
+          return '<g class="cluster" data-cluster="' + region + '"><circle cx="' + geo.x + '" cy="' + (geo.y - 16 / z) + '" r="' + (10 / z) + '"></circle><text x="' + geo.x + '" y="' + (geo.y - 16 / z) + '" style="font-size:' + (9 / z).toFixed(2) + 'px">' + events.length + "</text></g>";
         }
         return events.map((ev, i) => {
           // 같은 지역의 표시가 겹치지 않게 나선으로 벌린다 (실제 좌표가 아니다)
           const k = i + 1;
           const angle = k * 2.4;
-          const radius = 6 + k * 3.2;
-          return '<circle class="pin pin-' + STATUS_CLASS[ev.st].slice(7) + '" data-pin="' + EVENTS.indexOf(ev) + '" cx="' + (geo.x + Math.cos(angle) * radius).toFixed(1) + '" cy="' + (geo.y - 14 + Math.sin(angle) * radius).toFixed(1) + '" r="5"></circle>';
+          const radius = (6 + k * 3.2) / z;
+          return '<circle class="pin pin-' + STATUS_CLASS[ev.st].slice(7) + '" data-pin="' + EVENTS.indexOf(ev) + '" cx="' + (geo.x + Math.cos(angle) * radius).toFixed(1) + '" cy="' + (geo.y - 14 / z + Math.sin(angle) * radius).toFixed(1) + '" r="' + (5 / z) + '"></circle>';
         }).join("");
       }).join("");
     }
@@ -869,12 +948,18 @@ window.SiteModules = window.SiteModules || {};
       if (button) {
         const action = button.dataset.map;
         if (action === "full") { mapFull = !mapFull; renderMap(); return; }
+        if (action === "zin" || action === "zout") {
+          mapZoomAt(mapView.x + MAP_W / mapView.z / 2, mapView.y + MAP_H / mapView.z / 2, action === "zin" ? 1.6 : 1 / 1.6);
+          return;
+        }
         if (action === "legend") settings.legend = !settings.legend;
-        else if (action === "reset") { filter.regions = []; listLimit = LIST_PAGE; }
+        else if (action === "reset") { filter.regions = []; listLimit = LIST_PAGE; mapReset(); }
         else settings.map = action;
         refresh();
         return;
       }
+      // 끌기로 끝난 누름은 고른 것으로 치지 않는다
+      if (mapDragged) { mapDragged = false; return; }
       const cluster = e.target.closest("[data-cluster]");
       if (cluster) {
         openCluster = openCluster === cluster.dataset.cluster ? null : cluster.dataset.cluster;
@@ -904,9 +989,306 @@ window.SiteModules = window.SiteModules || {};
       }
     });
     $("mapSvg").addEventListener("mouseleave", () => { $("mapTip").hidden = true; });
+    bindMapZoom($("mapSvg"));
+    onCleanup(() => clearTimeout(mapSettle));
     listen(document, "keydown", (e) => {
       if (e.key === "Escape" && mapFull) { mapFull = false; renderMap(); }
     });
+  }
+
+  /* ---------- 1년 보기 (달력 문서의 「1년 보기」 · 「일정 층」, 한눈에 보기도 같이 쓴다) ----------
+   * 열 = 주(일요일 시작), 행 = 요일, 칸 = 하루. 칠은 항목 색(items) 또는 밀도 색(heat).
+   * 공휴일은 나라마다 층 하나(h1 = 한국, h2 = 둘째 나라의 예시로 일본). */
+  const DAY_MS = 86400000;
+  const LONG_DAYS = 14;      // 밀도 색에서 이보다 긴 항목은 시작일에만 센다
+  const HEAT_LEVELS = 5;
+  const YG_NARROW_PX = 560;  // 1년 보기가 놓인 상자가 이보다 좁으면 반년씩 두 줄
+  const HOLIDAYS_2 = {
+    "2026-01-01": "신정", "2026-01-12": "성인의 날", "2026-02-11": "건국기념일", "2026-02-23": "천황탄생일", "2026-03-20": "춘분",
+    "2026-04-29": "쇼와의 날", "2026-05-03": "헌법기념일", "2026-05-04": "녹색의 날", "2026-05-05": "어린이날", "2026-05-06": "대체휴일(헌법기념일)",
+    "2026-07-20": "바다의 날", "2026-08-11": "산의 날", "2026-09-21": "경로의 날", "2026-09-22": "국민의 휴일", "2026-09-23": "추분",
+    "2026-10-12": "스포츠의 날", "2026-11-03": "문화의 날", "2026-11-23": "근로감사의 날"
+  };
+  // 대체공휴일의 본래 축일 (칸 글자는 본래 축일의 첫 글자)
+  const HOLIDAY_BASE = { "2026-03-02": "삼일절", "2026-05-25": "부처님오신날", "2026-08-17": "광복절", "2026-10-05": "개천절" };
+  const HOL_LAYERS = [
+    { key: "ygH1", cls: "h1", label: "한국 공휴일", days: HOLIDAYS },
+    { key: "ygH2", cls: "h2", label: "일본 공휴일(예시)", days: HOLIDAYS_2 }
+  ];
+  // 항목 대표색 (견본의 자리 표시용. 앱은 팔레트의 --spN-mid 를 시작일 순으로 돌려 쓴다)
+  const ITEM_COLORS = ["#5c7cfa", "#20c997", "#fab005", "#f06595", "#845ef7", "#22b8cf", "#ff6b6b"];
+  function addDays(text, n) { return ymd(new Date(parseDate(text).getTime() + n * DAY_MS)); }
+  function spanDays(ev) { return Math.round((parseDate(ev.e) - parseDate(ev.s)) / DAY_MS) + 1; }
+  function holMark(name, date) {
+    const base = /^대체/.test(name) ? (HOLIDAY_BASE[date] || (name.match(/\((.+)\)/) || [])[1] || name) : name;
+    const digits = base.match(/^\d+/);
+    return digits ? digits[0] : base.replace(/\s/g, "").charAt(0);
+  }
+  function heatLevel(n, max) { return n ? Math.max(1, Math.ceil(HEAT_LEVELS * Math.log(1 + n) / Math.log(1 + Math.max(max, 1)))) : 0; }
+  // 날짜 → 그날 항목. 밀도 색이면 긴 항목은 시작일에만
+  function dayMap(list, mode) {
+    const days = new Map();
+    list.forEach(ev => {
+      const last = mode === "heat" && spanDays(ev) > LONG_DAYS ? ev.s : ev.e;
+      for (let d = ev.s; d <= last; d = addDays(d, 1)) {
+        if (!days.has(d)) days.set(d, []);
+        days.get(d).push(ev);
+      }
+    });
+    return days;
+  }
+  // 칸에 쓰는 이름: 괄호를 빼고, 칸 수(기간 일수)에 들어가는 낱말까지만. 첫 낱말부터 안 들어가면 칸 수만큼 자른다
+  function cellName(ev) {
+    const n = spanDays(ev);
+    const words = shown(ev.t).replace(/\s*[(（][^)）]*[)）]/g, "").trim().split(/\s+/);
+    let out = "";
+    for (const w of words) { if ((out + w).length > n) break; out += w; }
+    return Array.from(out || words[0].slice(0, n));
+  }
+  function itemColor(order, ev) { return ITEM_COLORS[order.indexOf(ev) % ITEM_COLORS.length]; }
+  /* o: { mode, list, sel(고른 항목), curYm(굵게 할 달), narrow, monthLink(월 글자를 누를 수 있게), modeSwitch(방식 바꾸기 단추) } */
+  function yearCard(y, o) {
+    const ys = y + "-01-01", ye = y + "-12-31";
+    const inYear = o.list.filter(ev => ev.s <= ye && ev.e >= ys).sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
+    const days = dayMap(inYear, o.mode);
+    let max = 0, active = 0;
+    days.forEach((list, k) => { if (k.startsWith(y + "-")) { active++; max = Math.max(max, list.length); } });
+    const blocks = (o.narrow ? [[0, 5], [6, 11]] : [[0, 11]]).map(range => yearBlock(y, range[0], range[1], days, max, inYear, o)).join("");
+    const summary = o.mode === "items" ? "항목 " + inYear.length + "개 · 일정 있는 날 " + active + "일" : "항목 있는 날 " + active + "일 · 하루 최다 " + max + "건";
+    const toggles = HOL_LAYERS.map(layer => '<button type="button" class="yg-tog' + (settings[layer.key] ? " on" : "") + '" data-yg-tog="' + layer.key + '" aria-pressed="' + settings[layer.key] + '"><i class="yg-sw ' + layer.cls + '"></i>' + layer.label + "</button>").join("")
+      + (o.mode === "items" ? '<button type="button" class="yg-tog' + (settings.ygNames ? " on" : "") + '" data-yg-tog="ygNames" aria-pressed="' + settings.ygNames + '">이름 쓰기</button>' : "");
+    const key = o.mode === "heat"
+      ? '<span class="yg-heatkey">적음' + [1, 2, 3, 4, 5].map(l => '<i class="yg-sw lv' + l + '"></i>').join("") + '많음 <i class="yg-sw big"></i>큰 항목</span>'
+      : "";
+    const modeSwitch = o.modeSwitch ? '<span class="yg-mode">' + [["items", "항목 색"], ["heat", "밀도 색"]].map(m => '<button type="button" class="pill-btn" data-yg-mode="' + m[0] + '" aria-pressed="' + (o.mode === m[0]) + '">' + m[1] + "</button>").join("") + "</span>" : "";
+    const legend = o.mode === "items" && inYear.length
+      ? '<div class="yg-legend">' + inYear.map(ev => '<button type="button" class="yg-item' + (ev === o.sel ? " on" : "") + '" data-yg-item="' + EVENTS.indexOf(ev) + '"><i style="background:' + itemColor(inYear, ev) + '"></i>' + esc(shown(ev.t)) + "</button>").join("") + "</div>"
+      : "";
+    return '<section class="yg' + (o.narrow ? " is-narrow" : "") + '" data-yg-year="' + y + '"><div class="yg-head"><b>' + y + '년</b><span class="yg-sum">' + summary + (isFiltered() ? " · 거르는 중" : "") + "</span>" + modeSwitch
+      + '<span class="yg-key">' + toggles + key + "</span></div>" + blocks + legend + "</section>";
+  }
+  function yearBlock(y, m0, m1, days, max, inYear, o) {
+    const first = new Date(y, m0, 1), last = new Date(y, m1 + 1, 0);
+    const start = new Date(y, m0, 1 - first.getDay());
+    const weeks = Math.ceil((Math.round((last - start) / DAY_MS) + 1) / 7);
+    const c0 = o.narrow ? 1 : 2; // 넓을 때만 첫 열에 요일 글자
+    let cells = "";
+    for (let w = 0; w < weeks; w++) for (let r = 0; r < 7; r++) {
+      const date = new Date(start.getTime() + (w * 7 + r) * DAY_MS), k = ymd(date);
+      const pos = "grid-column:" + (w + c0) + ";grid-row:" + (r + 2);
+      if (date < first || date > last) { cells += '<i class="yg-c out" style="' + pos + '"></i>'; continue; }
+      const list = days.get(k) || [];
+      const h1 = settings.ygH1 ? HOLIDAYS[k] : null, h2 = settings.ygH2 ? HOLIDAYS_2[k] : null;
+      const red = !!h1 || r === 0; // 일요일은 공휴일 층을 꺼도 첫째 나라 색
+      const cls = ["yg-c"];
+      let style = pos, mark = "";
+      if (red) cls.push("h1");
+      if (h2) cls.push("h2");
+      if (k === TODAY) cls.push("today");
+      if (o.mode === "items" && list.length) {
+        const top = list.includes(o.sel) ? o.sel : list.reduce((a, b) => (b.s >= a.s ? b : a));
+        cls.push("has");
+        if (list.length > 1) cls.push("multi");
+        if (o.sel && list.includes(o.sel)) cls.push("sel");
+        style += ";background-color:" + itemColor(inYear, top);
+        if (settings.ygNames) mark = cellName(top)[Math.round((parseDate(k) - parseDate(top.s)) / DAY_MS)] || "";
+      } else if (o.mode === "heat" && list.length) {
+        cls.push("has", "lv" + heatLevel(list.length, max));
+        if (list.some(ev => ev.m)) cls.push("big");
+        if (o.sel && list.includes(o.sel)) cls.push("sel");
+      }
+      if (!mark && h1) mark = holMark(h1, k);
+      if (!mark && h2) mark = holMark(h2, k);
+      const tip = k + "(" + WEEKDAYS[r] + ")" + (h1 ? " · 한국 " + h1 : "") + (h2 ? " · 일본 " + h2 : "") + (list.length ? " · " + list.length + "건: " + list.map(ev => shown(ev.t)).join(", ") : "");
+      cells += '<i class="' + cls.join(" ") + '" style="' + style + '" data-day="' + k + '" title="' + esc(tip) + '">' + (mark ? '<span class="mk">' + esc(mark) + "</span>" : "") + "</i>";
+    }
+    let months = "";
+    for (let m = m0; m <= m1; m++) {
+      const w = Math.floor(Math.round((new Date(y, m, 1) - start) / DAY_MS) / 7);
+      const ym = y + "-" + pad(m + 1);
+      const label = o.narrow ? String(m + 1) : (m + 1) + "월";
+      months += o.monthLink
+        ? '<button type="button" class="yg-m' + (ym === o.curYm ? " on" : "") + '" data-yg-ym="' + ym + '" style="grid-column:' + (w + c0) + ' / span 4">' + label + "</button>"
+        : '<span class="yg-m" style="grid-column:' + (w + c0) + ' / span 4">' + label + "</span>";
+    }
+    const dow = o.narrow ? "" : ["", "월", "", "수", "", "금", ""].map((t, r) => '<span class="yg-d" style="grid-row:' + (r + 2) + '">' + t + "</span>").join("");
+    return '<div class="yg-grid" style="grid-template-columns:' + (o.narrow ? "" : "22px ") + "repeat(" + weeks + ', minmax(0, 1fr))">' + months + dow + cells + "</div>";
+  }
+  // 그날 알림 글: 날짜 · 건수 · 공휴일, 큰 항목 먼저 8건까지
+  function dayNote(k, list) {
+    const parts = ['<b>' + Number(k.slice(5, 7)) + "월 " + Number(k.slice(8)) + "일(" + WEEKDAYS[parseDate(k).getDay()] + ")</b>", "항목 " + list.length + "건"];
+    if (HOLIDAYS[k]) parts.push("한국 " + HOLIDAYS[k]);
+    if (HOLIDAYS_2[k]) parts.push("일본 " + HOLIDAYS_2[k]);
+    const items = list.slice().sort((a, b) => (b.m ? 1 : 0) - (a.m ? 1 : 0)).slice(0, 8).map(ev => (ev.m ? "★ " : "") + ev.r + " · " + esc(shown(ev.t)));
+    if (list.length > 8) items.push("… 외 " + (list.length - 8) + "건");
+    return parts.join(" · ") + (items.length ? "<br>" + items.join("<br>") : "");
+  }
+  // 상자 폭으로 반년 나누기를 정한다(창이 아니라 상자). 기준을 넘나들 때만 다시 그린다
+  function watchNarrow(el, onChange) {
+    let narrow = null;
+    const ro = new ResizeObserver(() => {
+      const next = el.clientWidth < YG_NARROW_PX;
+      if (next !== narrow) { narrow = next; onChange(); }
+    });
+    ro.observe(el);
+    onCleanup(() => ro.disconnect());
+    return () => (narrow === null ? el.clientWidth < YG_NARROW_PX : narrow);
+  }
+  // 1년 보기 공통 누르기: 층 켜고 끄기 · 방식 바꾸기. 처리했으면 true
+  function yearToggle(e) {
+    const tog = e.target.closest("[data-yg-tog]");
+    if (tog) { settings[tog.dataset.ygTog] = !settings[tog.dataset.ygTog]; refresh(); return true; }
+    const mode = e.target.closest("[data-yg-mode]");
+    if (mode) { settings.ygMode = mode.dataset.ygMode; refresh(); return true; }
+    return false;
+  }
+
+  /* 달력 문서의 1년 보기 견본: 칸 → 그날 알림(항목 색이면 그 항목을 고름), 월 글자 → 달 카드의 그달로 */
+  let ygSel = null;
+  let ygNarrow = () => false;
+  function renderYearSample() {
+    const list = filtered();
+    if (ygSel && !list.includes(ygSel)) ygSel = null;
+    $("yearView").innerHTML = yearCard(YEAR, { mode: settings.ygMode, list: list, sel: ygSel, curYm: TODAY.slice(0, 7), narrow: ygNarrow(), monthLink: true, modeSwitch: true });
+  }
+  function initYearSample() {
+    ygNarrow = watchNarrow($("yearView"), renderYearSample);
+    $("yearView").addEventListener("click", (e) => {
+      if (yearToggle(e)) return;
+      const item = e.target.closest("[data-yg-item]");
+      if (item) { const ev = EVENTS[Number(item.dataset.ygItem)]; ygSel = ygSel === ev ? null : ev; renderYearSample(); return; }
+      const month = e.target.closest("[data-yg-ym]");
+      if (month) { jumpToMonth(Number(month.dataset.ygYm.slice(5))); return; }
+      const cell = e.target.closest("[data-day]");
+      if (!cell) return;
+      const k = cell.dataset.day;
+      const list = dayMap(filtered(), settings.ygMode).get(k) || [];
+      if (settings.ygMode === "items" && list.length) { ygSel = list.includes(ygSel) ? ygSel : list.reduce((a, b) => (b.s >= a.s ? b : a)); renderYearSample(); }
+      $("yearNote").innerHTML = dayNote(k, list);
+    });
+  }
+
+  /* ---------- 한눈에 보기 (overview.md): 기간 막대 + 지도 · 그달 목록 + 1년 보기 ----------
+   * 같이 쓰는 상태는 ov.ym(달) · 지역(헤더 필터의 지역) · 거르기(헤더 필터) · ov.item(고른 항목) 넷뿐이다.
+   * 이 사이트의 주소는 문서 위치를 가리키므로 견본은 상태를 주소 대신 메모리에 둔다. */
+  const ov = session.ov = session.ov || { ym: TODAY.slice(0, 7), item: null, picker: false, pickYear: YEAR };
+  let ovNarrow = () => false;
+  let ovFrame = 0;
+  // 기간은 이 화면의 상태라 필터의 날짜 주제는 쓰지 않는다. noRegion 이면 지역도 빼고 센다
+  function ovFiltered(noRegion) {
+    const query = filter.q.trim();
+    return EVENTS.filter(ev =>
+      (filter.cat === "전체" || ev.c === filter.cat)
+      && (noRegion || filter.regions.length === 0 || filter.regions.includes(ev.r))
+      && (filter.status === "전체" || ev.st === filter.status)
+      && (!query || ev.t.includes(query)));
+  }
+  function inMonth(ev, ym) { return ev.s <= ym + "-31" && ev.e >= ym + "-01"; }
+  function ymShift(ym, n) { const d = new Date(Number(ym.slice(0, 4)), Number(ym.slice(5)) - 1 + n, 1); return d.getFullYear() + "-" + pad(d.getMonth() + 1); }
+  function ymLabel(ym) { return ym.slice(0, 4) + "년 " + Number(ym.slice(5)) + "월"; }
+  function shortPeriod(ev) {
+    const a = Number(ev.s.slice(5, 7)) + "." + Number(ev.s.slice(8)), b = Number(ev.e.slice(5, 7)) + "." + Number(ev.e.slice(8));
+    return ev.s === ev.e ? a : a + " – " + b;
+  }
+  // 상태가 바뀌면 다음 틀에서 한 번만 그린다
+  function ovRequest() {
+    if (ovFrame) return;
+    ovFrame = requestAnimationFrame(() => { ovFrame = 0; if (root.isConnected) refresh(); });
+  }
+  function renderOverview() {
+    const ym = ov.ym, y = Number(ym.slice(0, 4));
+    const region = filter.regions[0] || null;
+    const kept = ovFiltered(false);
+    const month = kept.filter(ev => inMonth(ev, ym)).sort((a, b) => (b.m ? 1 : 0) - (a.m ? 1 : 0) || a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
+    if (ov.item !== null && !month.includes(EVENTS[ov.item])) ov.item = null;
+    const sel = ov.item === null ? null : EVENTS[ov.item];
+    const narrow = ovNarrow();
+
+    $("ovRoot").classList.toggle("is-fixed", settings.mapFix);
+    $("ovPeriod").textContent = ymLabel(ym);
+    $("ovPeriod").setAttribute("aria-expanded", String(ov.picker));
+    $("ovToday").disabled = ym === TODAY.slice(0, 7);
+    $("ovFix").setAttribute("aria-pressed", String(settings.mapFix));
+    $("ovFix").title = settings.mapFix ? "지도 고정 풀기" : "지도 고정";
+
+    // 달 고르기 판: 그해 12달과 달마다 건수
+    $("ovPicker").hidden = !ov.picker;
+    if (ov.picker) {
+      const py = ov.pickYear;
+      $("ovPicker").innerHTML = '<div class="ov-pick-head"><button type="button" class="ov-icon" data-ov="pyear-" aria-label="앞 해">' + icon("chevl") + "</button><b>" + py + '년</b><button type="button" class="ov-icon" data-ov="pyear+" aria-label="다음 해">' + icon("chevr") + "</button></div>"
+        + '<div class="ov-pick-grid">' + Array.from({ length: 12 }, (_, i) => {
+          const key = py + "-" + pad(i + 1), n = kept.filter(ev => inMonth(ev, key)).length;
+          return '<button type="button" class="ov-pick-m' + (key === ym ? " on" : "") + (key === TODAY.slice(0, 7) ? " now" : "") + '" data-ov-ym="' + key + '">' + (i + 1) + "월<small>" + n + "건</small></button>";
+        }).join("") + "</div>";
+    }
+
+    // 지도: 그달 · 지역을 뺀 조건으로 센 수를 밀도 색으로
+    const counts = {};
+    ovFiltered(true).filter(ev => inMonth(ev, ym)).forEach(ev => { counts[ev.r] = (counts[ev.r] || 0) + 1; });
+    const max = Math.max(0, ...Object.values(counts));
+    const selRegion = sel ? sel.r : null;
+    $("ovMapSvg").innerHTML = GEO.map(geo => {
+      const n = counts[geo.n] || 0;
+      return '<path class="area ov-area lv' + heatLevel(n, max) + (region === geo.n ? " is-sel" : "") + (selRegion === geo.n ? " is-item" : "") + '" data-area="' + geo.n + '" d="' + geo.d + '"><title>' + geo.n + " · " + n + "건</title></path>";
+    }).join("") + GEO.map(geo => {
+      const n = counts[geo.n] || 0;
+      return '<text class="area-label" x="' + geo.x + '" y="' + geo.y + '">' + geo.n + "</text>" + (n ? '<text class="area-count" x="' + geo.x + '" y="' + (geo.y + 11) + '">' + n + "</text>" : "");
+    }).join("");
+    $("ovMapKey").innerHTML = "그달 지역별 수 · 적음" + [1, 2, 3, 4, 5].map(l => '<i class="yg-sw lv' + l + '"></i>').join("") + "많음";
+
+    // 그달 목록: 큰 항목 먼저, 그다음 시작일
+    $("ovListHead").innerHTML = "<b>" + Number(ym.slice(5)) + "월 · " + month.length + "건</b>" + (region ? '<span class="tag tag-line">' + region + '</span><button type="button" class="ov-link" data-ov="unregion">지역 풀기</button>' : "");
+    $("ovList").innerHTML = month.length
+      ? month.map(ev => '<button type="button" class="ov-row' + (ev === sel ? " on" : "") + '" data-ov-item="' + EVENTS.indexOf(ev) + '"><span class="ov-when">' + shortPeriod(ev) + '</span><span class="tag">' + ev.r + '</span><span class="ov-name" title="' + esc(ev.t) + '">' + (ev.m ? "★ " : "") + esc(shown(ev.t)) + "</span>"
+        + (ev.st === "진행중" ? '<span class="status status-on">진행중</span>' : "") + "</button>").join("")
+      : '<div class="empty ov-empty">' + Number(ym.slice(5)) + "월에는 이 조건의 항목이 없습니다." + (isFiltered() ? ' <button type="button" class="ov-link" data-ov="clear">거르기 풀기</button>' : "") + "</div>";
+
+    // 1년 보기: 지금 달의 해와 그다음 해, 밀도 색, 기간은 빼고 센다
+    $("ovYears").innerHTML = [y, y + 1].map(yy => yearCard(yy, { mode: "heat", list: kept, sel: sel, curYm: ym, narrow: narrow, monthLink: true })).join("");
+  }
+  function initOverview() {
+    ovNarrow = watchNarrow($("ovYears"), ovRequest);
+    onCleanup(() => cancelAnimationFrame(ovFrame));
+    const setYm = (ym) => { ov.ym = ym; ov.pickYear = Number(ym.slice(0, 4)); ovRequest(); };
+    $("ovRoot").addEventListener("click", (e) => {
+      if (yearToggle(e)) return;
+      const act = e.target.closest("[data-ov]");
+      if (act) {
+        const a = act.dataset.ov;
+        if (a === "prev") setYm(ymShift(ov.ym, -1));
+        else if (a === "next") setYm(ymShift(ov.ym, 1));
+        else if (a === "today") { setYm(TODAY.slice(0, 7)); ov.picker = false; }
+        else if (a === "picker") { ov.picker = !ov.picker; ov.pickYear = Number(ov.ym.slice(0, 4)); ovRequest(); }
+        else if (a === "pyear-" || a === "pyear+") { ov.pickYear += a === "pyear+" ? 1 : -1; ovRequest(); }
+        else if (a === "fix") {
+          settings.mapFix = !settings.mapFix;
+          $("ovNote").textContent = settings.mapFix ? "지도 고정 — 목록만 아래 상자 안에서 넘깁니다" : "지도 고정 해제 — 화면을 밀면 지도가 위로 올라갑니다";
+          ovRequest();
+        } else if (a === "unregion") { filter.regions = []; onFilterChanged(); }
+        else if (a === "clear") { setFilter(newFilter()); onFilterChanged(); }
+        return;
+      }
+      const pick = e.target.closest("[data-ov-ym]");
+      if (pick) { ov.picker = false; setYm(pick.dataset.ovYm); return; }
+      const area = e.target.closest("[data-area]");
+      if (area) {
+        // 지역은 하나만: 같은 지역을 다시 누르면 푼다
+        filter.regions = filter.regions[0] === area.dataset.area ? [] : [area.dataset.area];
+        onFilterChanged();
+        return;
+      }
+      const row = e.target.closest("[data-ov-item]");
+      if (row) { const i = Number(row.dataset.ovItem); ov.item = ov.item === i ? null : i; ovRequest(); return; }
+      const month = e.target.closest("[data-yg-ym]");
+      if (month) { setYm(month.dataset.ygYm); return; }
+      const cell = e.target.closest("[data-day]");
+      if (cell) {
+        const k = cell.dataset.day;
+        $("ovNote").innerHTML = dayNote(k, dayMap(ovFiltered(false), "heat").get(k) || []);
+        if (k.slice(0, 7) !== ov.ym) setYm(k.slice(0, 7));
+      }
+    });
+    listen(document, "keydown", (e) => { if (e.key === "Escape" && ov.picker) { ov.picker = false; ovRequest(); } });
   }
 
   /* ---------- 구조 탭의 견본: 같은 계산을 화면에서와 워커에서 ---------- */
@@ -1111,13 +1493,14 @@ window.SiteModules = window.SiteModules || {};
   }
 
   /* ---------- 다시 그리기와 시작 ---------- */
-  const HAS_FILTER = ["calendar", "list", "map", "filter"].includes(pageName);
+  const HAS_FILTER = ["calendar", "list", "map", "filter", "overview"].includes(pageName);
   const HAS_SETTINGS = ["calendar", "list", "map"].includes(pageName);
   function refresh() {
     saveSettings();
     renderFilterPanel();
     renderSettingsPanel();
-    if (pageName === "calendar") renderCalendar();
+    if (pageName === "calendar") { renderCalendar(); renderYearSample(); }
+    else if (pageName === "overview") renderOverview();
     else if (pageName === "list") renderList();
     else if (pageName === "map") renderMap();
     else if (pageName === "filter") renderFilterState();
@@ -1136,7 +1519,8 @@ window.SiteModules = window.SiteModules || {};
   });
 
   if (pageName === "base") initBase();
-  else if (pageName === "calendar") initCalendar();
+  else if (pageName === "calendar") { initCalendar(); initYearSample(); }
+  else if (pageName === "overview") initOverview();
   else if (pageName === "list") initList();
   else if (pageName === "map") initMap();
   else if (pageName === "abbr") initAbbr();

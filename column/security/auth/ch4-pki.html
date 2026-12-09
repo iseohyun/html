@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 보안, 인증, PKI, 공개키, 비밀키, RSA, ECC, ECDSA, X.509, OCSP, CRL, PKCS8, 공인인증서">
+  <meta author="iseohyun">
+
+  <title>4장. 공개키·비밀키 인증서(PKI &amp; X.509): 보안 컨설팅 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <script src="/modules/script.js" defer></script>
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/security/slides-security.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+
+<body>
+  <tags>보안, 인증, PKI, RSA, ECC, ECDSA, Ed25519, X.509, CA, CRL, OCSP, PKCS#8, 공인인증서</tags>
+  <article>
+    <div class="slides-doc" data-page="security-auth-ch4" lang="ko">
+      <h1 class="sl-chapter">4장. 공개키·비밀키 인증서 (PKI &amp; X.509)</h1>
+
+      <!-- 4-1. 비대칭 암호화의 수학적 토대: RSA vs ECC -->
+      <section id="c4-s1" data-title="4-1 RSA와 ECC(타원곡선)의 수학적 원리">
+        <h2>비대칭 암호화의 수학: RSA vs ECC (ECDSA)</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">4-1</b>4장. 공개키·비밀키 인증서 · 수학적 기반</span>
+                <div class="slide-title" role="heading" aria-level="3">트랩도어 일방향 함수: 소인수분해 난제와 타원곡선 이산대수</div>
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c4-rsa">
+                  <h4>RSA 전자서명 (소인수분해 난제, IFP)</h4>
+                  <div class="formula">
+                    n = p·q, &nbsp; φ(n) = (p−1)(q−1), &nbsp; e·d ≡ 1 (mod φ(n))<br>
+                    서명: s = H(m)<sup>d</sup> mod n &nbsp;|&nbsp; 검증: s<sup>e</sup> ≡ H(m) (mod n)
+                  </div>
+                  <ul>
+                    <li>큰 합성수 n의 소인수분해는 일반 수체 체(GNFS)로 준지수 시간 소요</li>
+                    <li>Textbook RSA는 곱셈적 준동형성 취약 → 실무에서는 확률적 패딩 <b>RSASSA-PSS</b> 필수</li>
+                    <li>128-bit 보안 강도 달성에 <b>3072-bit</b> 키 필요 (연산·크기 부담)</li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c4-ecc">
+                  <h4>ECC / ECDSA (타원곡선 이산대수, ECDLP)</h4>
+                  <div class="formula">
+                    E(𝔽<sub>p</sub>) : y<sup>2</sup> ≡ x<sup>3</sup> + ax + b (mod p), &nbsp; Q = d·G<br>
+                    r = (k·G)<sub>x</sub> mod n, &nbsp; s = k<sup>−1</sup>(H(m) + r·d) mod n
+                  </div>
+                  <ul>
+                    <li>공개키 Q와 생성원 G에서 스칼라 비밀키 d를 구하는 비용은 O(√n) (Pollard's rho)</li>
+                    <li><b>256-bit 키</b>만으로 RSA-3072와 동등한 128-bit 보안 강도 달성</li>
+                    <li><b>치명적 함정</b>: 서명 시 난수 <code>k</code>를 재사용하거나 편향되면 <code>d = (s·k − H(m))·r⁻¹ mod n</code>으로 비밀키 즉시 복구 → <b>RFC 6979 결정적 k</b> 또는 <b>Ed25519</b> 권장</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p>공개키 인증서는 서버에 비밀키를 전혀 저장하지 않고도 신원을 증명합니다. 수학적 핵심은 <b>한 방향 계산은 쉽지만 비밀 정보(트랩도어) 없이는 역산이 불가능한 일방향 함수</b>입니다.</p>
+          <p data-cue="c4-rsa:box"><b>RSA</b>는 두 큰 소수 p, q의 곱을 소인수분해하기 어렵다는 난제에 기반합니다. 오일러 정리로 비밀 지수 d로 서명하고 공개 지수 e로 검증하며, 실무에서는 반드시 RSASSA-PSS 패딩을 적용합니다.</p>
+          <p data-cue="c4-ecc:box">현대 표준인 <b>ECC(타원곡선 암호)</b>는 유한체 위 타원곡선 군의 스칼라 곱셈 역산(ECDLP) 난제를 씁니다. 256비트만으로 RSA 3072비트급 강도를 냅니다. 단, ECDSA에서는 <mark>일회용 난수 k가 단 한 번이라도 재사용되면 연립방정식으로 비밀키 d가 즉시 풀린다</mark>(과거 Sony PS3 해킹 사례)는 점을 반드시 주의해야 합니다.</p>
+        </div>
+      </section>
+
+      <!-- 4-2. X.509 신뢰 사슬과 폐기(Revocation) 인프라 -->
+      <section id="c4-s2" data-title="4-2 X.509 신뢰 사슬과 CA·OCSP 인프라">
+        <h2>X.509 인증서 신뢰 사슬과 폐기(Revocation) 비용</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">4-2</b>4장. 공개키·비밀키 인증서 · PKI 거버넌스</span>
+                <div class="slide-title" role="heading" aria-level="3">"이 공개키가 진짜 홍길동의 것인가?"를 보증하는 비용</div>
+              </div>
+              <div class="sec-proto" data-key="c4-chain">
+                <div class="sec-step">
+                  <span class="step-no">LEVEL 1 · 신뢰 앵커</span>
+                  <b>Root CA</b>
+                  <p>OS·브라우저에 사전 탑재된 오프라인 최상위 인증기관. 자체 서명(Self-signed)</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">LEVEL 2 · 중간 위임</span>
+                  <b>Intermediate CA</b>
+                  <p>Root CA가 서명해 위임. 실제 발급 업무 담당 및 사고 시 격리 경계 역할</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">LEVEL 3 · 말단 인증서</span>
+                  <b>End-Entity (X.509)</b>
+                  <p><code>Cert = Sign<sub>CA</sub>(Subject, PK, Validity, Extensions)</code> 형태로 신원과 공개키 바인딩</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">LEVEL 4 · 실시간 폐기</span>
+                  <b>CRL / OCSP / CT</b>
+                  <p>유효기간 전 키 유출 시 폐기 목록(CRL) 또는 실시간 상태 조회(OCSP Stapling)로 차단</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c4-cost">
+                <span class="sec-mech-tag">PKI의 숨은 비용</span>
+                <span>단순한 키 쌍 생성은 무료지만, <b>신원 확인(RA) · HSM 감사 · 24/365 OCSP 응답기 · 법적 책임 보험</b> 때문에 CA 운영은 본질적으로 고비용·유료 구조</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p>공개키 자체에는 "이 키의 주인이 누구인지" 적혀 있지 않습니다. 공격자가 자기 공개키를 홍길동의 것이라고 속이는 중간자 공격을 막기 위해 <b>신뢰할 수 있는 제3자(CA)</b>가 신원과 공개키를 묶어 서명한 문서가 바로 <b>X.509 인증서</b>입니다.</p>
+          <p data-cue="c4-chain:box">검증자는 말단 인증서부터 중간 CA를 거쳐 OS에 내장된 Root CA까지 서명 사슬(Chain of Trust)을 거슬러 올라가며 검증하고, 폐기 목록(CRL)이나 OCSP로 유효기간 중 취소되지 않았는지 확인합니다.</p>
+          <p data-cue="c4-cost:box">바로 이 <mark>신원 심사(RA), 오프라인 Root HSM 유지, 24시간 폐기 상태(OCSP) 운영, 그리고 인증서 투명성(CT) 감사 인프라</mark> 때문에 전통적인 PKI 인증서 관리는 유료화되고 매년 갱신하는 번거로움이 생깁니다.</p>
+        </div>
+      </section>
+
+      <!-- 4-3. 비밀키 파일 보관의 딜레마: 비밀번호로의 회귀 -->
+      <section id="c4-s3" data-title="4-3 비밀키 보관의 모순: PKCS#8과 비밀번호 회귀">
+        <h2>물리적 인증서 보관의 딜레마: 비밀번호로의 회귀</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">4-3</b>4장. 공개키·비밀키 인증서 · 실무 붕괴 지점</span>
+                <div class="slide-title" role="heading" aria-level="3">파일로 존재하는 비밀키(signPri.key)를 어떻게 지킬 것인가?</div>
+              </div>
+              <div class="sec-math" data-key="c4-pkcs8">
+                <span class="m-lbl">PKCS#8 / PBES2</span>
+                EncryptedKey = Enc<sub>AES/SEED</sub>( K = KDF( PW<sub>cert</sub>, Salt, iter ), &nbsp; sk ) &nbsp; → &nbsp; 파일 유출 시 오프라인 KDF 크래킹에 노출
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c4-paradox">
+                  <h4>비밀번호 회귀의 역설 (The Password Paradox)</h4>
+                  <ul>
+                    <li>비밀키 <code>sk</code>를 PC 하드디스크나 USB에 파일(<code>.p12</code>, <code>signPri.key</code>)로 저장하면 악성코드가 <b>파일 자체를 복사</b>해 갈 수 있음</li>
+                    <li>복사 후 도용을 막기 위해 비밀키 파일을 대칭키로 암호화(PKCS#8) → 그 대칭키를 풀기 위해 <b>또 다른 복잡한 '인증서 비밀번호'</b>를 외워야 함</li>
+                    <li>결과: 2048-bit RSA의 보안 강도가 결국 <b>인간이 외우는 10자리 비밀번호의 엔트로피로 퇴화</b></li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c4-hsm">
+                  <h4>하드웨어 격리(HSM/SmartCard)의 현실적 장벽</h4>
+                  <ul>
+                    <li>이론적 해법은 비밀키가 절대 외부로 추출되지 않는 <b>보안토큰(HSM/스마트카드)</b> 내부에서 서명 연산만 수행하는 것</li>
+                    <li>그러나 별도 USB 토큰 구매·휴대 비용과 모바일 호환성 부족으로 대중화에 실패</li>
+                    <li>이 한계가 훗날 스마트폰 내장 <b>Secure Enclave + Passkey(10장)</b>로 계승됨</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c4-pkcs8:box">한국의 구 공인인증서(NPKI)가 왜 그토록 비판을 받았는지 암호학적으로 해부해 보면 원인은 명확합니다. 비밀키가 하드웨어 칩이 아니라 <b>일반 파일시스템(<code>signPri.key</code>)</b>에 놓였기 때문입니다.</p>
+          <p data-cue="c4-paradox:box">파일은 복사될 수 있으므로 PBES2(비밀번호 기반 암호화)로 감싸야 했고, <mark>그 순간 2048비트 공개키 암호의 안전성은 결국 파일 암호를 푸는 '인증서 비밀번호'의 강도로 전락</mark>해 버렸습니다. 공격자가 파일만 훔치면 자기 컴퓨터에서 무제한 오프라인 브루트포스를 돌릴 수 있기 때문입니다.</p>
+          <p data-cue="c4-hsm:box">비밀키가 절대 밖으로 나오지 않는 하드웨어 보안토큰(HSM)이 정답이었지만, 일반 사용자에게 유료 토큰을 들고 다니게 하는 것은 현실적이지 않았습니다.</p>
+        </div>
+      </section>
+
+      <!-- 4-4. 장단점·한계점 및 컨설팅 설계 기준 -->
+      <section id="c4-s4" data-title="4-4 장단점 · 한계점 및 설계 기준">
+        <h2>장단점 · 한계점 및 컨설팅 설계 기준</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">4-4</b>4장. 공개키·비밀키 인증서 · 종합 평가</span>
+                <div class="slide-title" role="heading" aria-level="3">PKI는 죽지 않았다 — B2C에서 B2B·mTLS·클라우드로 이동</div>
+              </div>
+              <div class="sec-grid">
+                <div class="sec-card is-pro" data-key="c4-pro">
+                  <div class="sec-card-head"><span>장점</span><span class="sec-badge">PROS</span></div>
+                  <ul>
+                    <li>수학적으로 검증된 최강 수준의 기밀성·무결성·<b>부인방지</b></li>
+                    <li>서버에 비밀키 미저장 → 서버 DB 침해 시 위조 서명 불가</li>
+                    <li>서버 간 상호 인증(<b>mTLS</b>) 및 코드 서명의 부동의 표준</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-con" data-key="c4-con">
+                  <div class="sec-card-head"><span>단점</span><span class="sec-badge">CONS</span></div>
+                  <ul>
+                    <li>CA 발급·갱신 비용과 CRL/OCSP 폐기 인프라 운영 복잡도</li>
+                    <li>파일 형태 인증서의 기기 간 이동·백업 UX 최악</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-limit" data-key="c4-limit">
+                  <div class="sec-card-head"><span>근본 한계</span><span class="sec-badge">LIMIT</span></div>
+                  <ul>
+                    <li><b>물리적 파일 보관 문제</b>와 <b>인증서 비밀번호 이중 관리</b>의 모순</li>
+                    <li>양자컴퓨터(Shor 알고리즘) 도래 시 RSA/ECC 동시 붕괴 → <b>PQC(ML-DSA 등)</b> 전환 필요</li>
+                  </ul>
+                  <p class="sec-sub">컨설팅 기준: 일반 사용자용 파일 인증서 폐기, 서버 간 mTLS·자동화 ACME(단기 인증서) 적용</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c4-pro:box">공개키 암호 자체는 현대 인터넷 보안(TLS, mTLS, 전자서명)의 뼈대입니다. 문제가 된 것은 암호학이 아니라 '일반 사용자에게 비밀키 파일 관리를 떠넘긴 방식'이었습니다.</p>
+          <p data-cue="c4-con:box">CA 운영 비용과 갱신 자동화 문제는 서버 영역에서는 Let's Encrypt(ACME 프로토콜)와 단기 인증서(Short-lived Cert)로 해결되었지만, 개인 사용자 인증에서는 여전히 무겁습니다.</p>
+          <p data-cue="c4-limit:box">또한 장기적으로는 쇼어(Shor) 알고리즘에 대비한 양자내성암호(NIST FIPS 204 ML-DSA 등)로의 전환까지 시야에 두어야 합니다. 한편, 웹 서비스의 폭발 속에서 개인 사용자는 5장의 OAuth 2.0으로 눈을 돌리게 됩니다.</p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 4장 심화 초안</p>
+        </div>
+      </section>
+
+      <nav class="sec-nav-bar" aria-label="장 이동">
+        <a href="/column/security/auth/ch3-2channel.html">← 3장. 2채널 인증</a>
+        <a href="/column/security/auth/ch5-oauth2.html">5장. OAuth 2.0과 OIDC →</a>
+      </nav>
+    </div>
+  </article>
+</body>
+
+</html>

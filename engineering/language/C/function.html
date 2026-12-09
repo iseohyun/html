@@ -21,11 +21,11 @@
   </script>
 
   <!-- 목차 및 공통 모듈 -->
-  <script src="/modules/script.js?v=20261118v1" defer></script>
+  <script src="/modules/script.js?v=20261127v1" defer></script>
 
   <!-- 공통스킨 -->
   <style type="text/css">
-    @import url("/style.css?v=20261118v1");
+    @import url("/style.css?v=20261127v1");
 
     .all-center td {
       text-align: center !important;
@@ -37,8 +37,8 @@
   </style>
 
   <!-- 슬라이드 · 스크립트 (보고서 형식) -->
-  <link rel="stylesheet" href="/modules/features/slides.css?v=20261118v1">
-  <script src="/modules/features/slides.js?v=20261118v1" defer></script>
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261127v1">
+  <script src="/modules/features/slides.js?v=20261127v1" defer></script>
 </head>
 
 <body>
@@ -864,7 +864,7 @@
         pointer-events: none;
       }
 
-      /* ---------- 슬라이드별 하단 첨부 (슬라이드 - 설명 - 첨부 <details> 형식) ---------- */
+      /* ---------- 슬라이드별 하단 첨부 (슬라이드 - 설명 - 첨부 <details> 형식, 컴팩트 코드보기) ---------- */
       .slides-doc .c-slide-att {
         max-width: var(--sl-prose-w);
         display: flex;
@@ -874,112 +874,112 @@
       }
 
       .slides-doc .c-slide-att > details {
-        border: 1px solid var(--c-line);
+        border: 1px solid var(--line);
         border-radius: 8px;
-        background: #fafaf9;
+        background: var(--surface);
         overflow: hidden;
-      }
-
-      .slides-doc .c-slide-att > details[open] {
-        background: #ffffff;
       }
 
       .slides-doc .c-slide-att > details > summary {
         padding: 9px 14px;
         font-size: 0.95rem;
         font-weight: 700;
-        color: var(--c-fg);
+        color: var(--fg);
         cursor: pointer;
         user-select: none;
-        background: #f8fafc;
+        background: var(--sunken);
       }
 
       .slides-doc .c-slide-att > details[open] > summary {
-        border-bottom: 1px solid var(--c-line);
+        border-bottom: 1px solid var(--line);
       }
 
       .slides-doc .c-att-body {
-        padding: 14px 18px 16px;
+        padding: 11px 16px 13px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        font-size: 0.96rem;
-        line-height: 1.68;
-        color: var(--c-fg);
+        gap: 8px;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--fg);
       }
 
       .slides-doc .c-att-body h3 {
-        margin: 6px 0 0;
-        font-size: 1.04rem;
+        margin: 4px 0 0;
+        font-size: 1.02rem;
         font-weight: 800;
-        color: var(--c-fg);
+        color: var(--fg);
       }
 
       .slides-doc .c-att-body .blockquote-title {
-        margin: 4px 0 -4px;
-        font-size: 0.9rem;
+        margin: 2px 0 -4px;
+        font-size: 0.88rem;
         font-weight: 700;
-        color: #334155;
+        color: var(--muted);
       }
 
       .slides-doc .c-att-body blockquote {
-        padding: 10px 14px;
-        border-left: 3px solid #94a3b8;
-        background: #f8fafc;
+        padding: 5px 11px;
+        border-left: 3px solid var(--line);
+        background: var(--sunken);
         border-radius: 0 6px 6px 0;
         overflow-x: auto;
+        font-size: 0.92em;
+        line-height: 1.42;
       }
 
       .slides-doc .c-att-body pre {
         margin: 0;
+        padding: 2px 0;
         font-family: 'D2Coding', 'Consolas', monospace;
-        font-size: 0.9em;
-        line-height: 1.5;
+        font-size: 0.86rem;
+        line-height: 1.34;
+        white-space: pre;
         overflow-x: auto;
       }
 
       .slides-doc .c-att-body ul {
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 4px;
       }
 
       .slides-doc .c-att-body li > blockquote {
-        margin-top: 6px;
+        margin-top: 4px;
       }
 
       .slides-doc .c-att-body .simple-box {
-        padding: 12px 14px;
-        border: 1px solid var(--c-line);
+        padding: 9px 13px;
+        border: 1px solid var(--line);
         border-radius: 8px;
-        background: #f8fafc;
+        background: var(--sunken);
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 6px;
       }
 
       .slides-doc .c-att-body .simple-box hr {
         width: 100%;
         border: 0;
-        border-top: 1px solid var(--c-line);
+        border-top: 1px solid var(--line);
         margin: 2px 0;
       }
 
       .slides-doc .c-att-body #function-term {
-        border: 1px solid var(--c-line);
+        border: 1px solid var(--line);
       }
 
       .slides-doc .c-att-body #function-term caption {
         font-weight: 700;
         font-size: 0.92em;
-        color: var(--c-muted);
+        color: var(--muted);
         padding-bottom: 6px;
         text-align: left;
       }
 
       .slides-doc .c-att-body #function-term th,
       .slides-doc .c-att-body #function-term td {
-        border: 1px solid var(--c-line);
+        border: 1px solid var(--line);
         vertical-align: middle;
       }
 
@@ -1117,15 +1117,15 @@
                       <button type="button" class="fn-btn" id="fn-next" title="다음 단계">다음 ▶</button>
                       <button type="button" class="fn-btn" id="fn-reset" title="처음으로">↺</button>
                     </div>
-                    <div class="fn-dots" id="fn-dots">
-                      <button type="button" class="fn-dot is-on" data-step="0">1</button>
-                      <button type="button" class="fn-dot" data-step="1">2</button>
-                      <button type="button" class="fn-dot" data-step="2">3</button>
-                      <button type="button" class="fn-dot" data-step="3">4</button>
-                      <button type="button" class="fn-dot" data-step="4">5</button>
-                      <button type="button" class="fn-dot" data-step="5">6</button>
-                      <button type="button" class="fn-dot" data-step="6">7</button>
-                      <button type="button" class="fn-dot" data-step="7">8</button>
+                    <div class="cs-bars" id="fn-dots" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="cs-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="cs-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="cs-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="cs-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="cs-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="cs-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                      <button type="button" class="cs-bar" data-step="6" title="7단계" aria-label="7단계"></button>
+                      <button type="button" class="cs-bar" data-step="7" title="8단계" aria-label="8단계"></button>
                     </div>
                   </div>
 
@@ -1926,7 +1926,7 @@ int main()
         let timer1 = null;
         const pcBar1 = document.getElementById('fn-pc-bar');
         const lines1 = Array.from(root1.querySelectorAll('.fn-line'));
-        const dots1 = Array.from(root1.querySelectorAll('.fn-dot'));
+        const dots1 = Array.from(root1.querySelectorAll('.cs-bar'));
         const playBtn1 = document.getElementById('fn-play');
 
         function renderVars1(el, list) {

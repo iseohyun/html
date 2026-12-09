@@ -1,0 +1,793 @@
+/**
+ * @file engineering/language/slides-lang.css
+ * @description 프로그래밍 언어 묶음(Java · Python · Rust 등)의 슬라이드 문서가 함께 쓰는 공통 스타일.
+ *   문서 형식은 SH Standard 보고서 규격인 (슬라이드 + 스크립트 + 첨부 <details>) 의 반복이며,
+ *   기본 뼈대·전체 화면·읽어 주기·그림 보기는 /modules/features/slides.css · slides.js 가 맡는다.
+ *   모든 선택자는 .slides-doc 안으로 격리하며 이름은 l- 접두어를 사용한다.
+ */
+
+/* ---------- 제목 줄: 우측 상단 슬라이드 단추 줄(자막·설정·음성·전체화면) 자리 확보 ---------- */
+.slides-doc .l-head {
+  padding-right: 12cqw;
+}
+
+.slides-doc .l-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.4cqw;
+  padding-right: 12cqw;
+}
+
+/* ---------- 1p 계보도 전용 비대칭 분할 레이아웃 (start.html 호환) ---------- */
+.slides-doc .slide-body.is-lineage-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 2.18fr);
+  gap: 1.8cqw;
+  padding: 2.5cqw 3cqw 2.2cqw;
+  align-items: stretch;
+}
+
+.slides-doc .l-lineage-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2cqw;
+  min-width: 0;
+  min-height: 0;
+}
+
+.slides-doc .l-lineage-side .slide-title {
+  font-size: 1.5em;
+  line-height: 1.28;
+}
+
+.slides-doc .l-thesis-card {
+  border-left: 3px solid var(--c-fg);
+  padding: 0.45em 0 0.45em 0.75em;
+  font-size: 0.92em;
+  line-height: 1.5;
+  color: var(--c-fg);
+}
+
+.slides-doc .l-thesis-card b {
+  display: block;
+  margin-bottom: 0.22em;
+  font-size: 1.03em;
+}
+
+.slides-doc .l-lineage-fig {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding-top: 2cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 도식 자리 (테마 연동 SVG) ---------- */
+.slides-doc .l-stage {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slides-doc .l-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  color: var(--c-fg);
+  font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif;
+}
+
+.slides-doc .l-svg .mono {
+  font-family: 'D2Coding', 'Consolas', monospace;
+}
+
+/* 읽어 주기(TTS) 시 SVG 내부 상자 강조 */
+.slides-doc .l-svg [data-key].cue-box {
+  outline: none;
+  stroke: var(--sl-cue, #d32f2f) !important;
+  stroke-width: 4.5px !important;
+  stroke-dasharray: none !important;
+}
+
+/* ---------- 코드와 도식 나란히 (정적 슬라이드용) ---------- */
+.slides-doc .l-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  gap: 1.5cqw;
+  align-items: stretch;
+}
+
+/* ---------- 정적 코드 패널 (테마 무관 다크 에디터 톤) ---------- */
+.slides-doc .l-code {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0f172a;
+  border: 1.5px solid #334155;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.slides-doc .l-code-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42cqw 0.95cqw;
+  border-bottom: 1px solid #1e293b;
+  font-family: var(--font-monospace);
+  font-size: 0.72em;
+  color: #94a3b8;
+}
+
+.slides-doc .l-code-lines {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.55cqw 0.95cqw;
+  font-family: 'D2Coding', 'Consolas', monospace;
+  font-size: 0.82em;
+  line-height: 1.4;
+  color: #cbd5e1;
+  counter-reset: l-ln;
+}
+
+.slides-doc .l-ln {
+  display: block;
+  white-space: pre;
+  border-radius: 4px;
+  padding: 0 0.3em;
+  counter-increment: l-ln;
+}
+
+.slides-doc .l-ln:nth-child(even) {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.slides-doc .l-ln::before {
+  content: counter(l-ln);
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1.1ch;
+  text-align: right;
+  color: #475569;
+  user-select: none;
+}
+
+.slides-doc .l-ln.cue-box {
+  outline-offset: 0;
+  background: rgba(96, 165, 250, 0.24);
+  color: #ffffff;
+}
+
+/* 코드 구문 색상 토큰 */
+.slides-doc .k { color: #c084fc; }      /* keyword: fn, let, mut, match, impl */
+.slides-doc .t { color: #67e8f9; }      /* type/trait: String, Option, Result, i32 */
+.slides-doc .f { color: #93c5fd; }      /* function/macro: println!, main */
+.slides-doc .s { color: #86efac; }      /* string */
+.slides-doc .n { color: #fde68a; }      /* number/lifetime */
+.slides-doc .c { color: #64748b; }      /* comment */
+.slides-doc .e { color: #fca5a5; }      /* error/compile-fail accent */
+
+/* ---------- 인터랙티브 시뮬레이터 공통 레이아웃 ---------- */
+.slides-doc .l-sim {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  gap: 1.4cqw;
+  align-items: stretch;
+}
+
+.slides-doc .l-sim-left {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45cqw;
+}
+
+.slides-doc .l-ctrl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35cqw;
+  flex-wrap: nowrap;
+}
+
+.slides-doc .l-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.28cqw;
+}
+
+.slides-doc .l-btn {
+  border: 1px solid var(--c-line);
+  background: var(--c-bg);
+  color: var(--c-fg);
+  border-radius: 6px;
+  padding: 0.22em 0.55em;
+  font-family: inherit;
+  font-size: 0.74em;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.slides-doc .l-btn:hover {
+  border-color: var(--c-fg);
+}
+
+.slides-doc .l-btn.is-play {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+.slides-doc[data-page^="c-"] .l-btn.is-play {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.slides-doc .l-btn.is-help[aria-expanded="true"] {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fde047;
+}
+
+.slides-doc .l-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.18cqw;
+}
+
+.slides-doc .l-dot {
+  width: 1.38em;
+  height: 1.38em;
+  border-radius: 50%;
+  border: 1px solid var(--c-line);
+  background: var(--c-bg);
+  color: var(--c-muted);
+  font-family: var(--font-monospace);
+  font-size: 0.66em;
+  font-weight: 700;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.slides-doc .l-dot.is-on {
+  background: var(--c-fg);
+  border-color: var(--c-fg);
+  color: var(--c-bg);
+}
+
+/* 세로 막대 단계 인디케이터 (|||||||| — 현재 단계 1개만 하이라이트) */
+.slides-doc .l-bars {
+  display: flex;
+  align-items: center;
+  gap: 0.28cqw;
+  padding: 0 0.15cqw;
+}
+
+.slides-doc .l-bar {
+  position: relative;
+  width: 0.25cqw;
+  min-width: 2.5px;
+  height: 1.05em;
+  border: none;
+  border-radius: 99px;
+  background: #cbd5e1;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.slides-doc .l-bar::before {
+  content: '';
+  position: absolute;
+  inset: -4px -2px;
+}
+
+.slides-doc .l-bar:hover {
+  background: #64748b;
+}
+
+.slides-doc .l-bar.is-on {
+  background: #2563eb;
+  transform: scaleY(1.34);
+  box-shadow: 0 0 0 1.5px rgba(37, 99, 235, 0.3);
+}
+
+.slides-doc .l-sim-code {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #0f172a;
+  border: 1.5px solid #334155;
+  border-radius: 10px;
+  padding: 0.55cqw 0.85cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.slides-doc .l-sim-lines {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 0.2cqw 0;
+}
+
+.slides-doc .l-pc-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 9%;
+  border-radius: 5px;
+  background: rgba(37, 99, 235, 0.36);
+  border-left: 3px solid #60a5fa;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.slides-doc .l-pc-bar[data-tone="ok"] {
+  background: rgba(5, 150, 105, 0.4);
+  border-left-color: #34d399;
+}
+
+.slides-doc .l-pc-bar[data-tone="move"] {
+  background: rgba(234, 88, 12, 0.42);
+  border-left-color: #fb923c;
+}
+
+.slides-doc .l-pc-bar[data-tone="mut"] {
+  background: rgba(124, 58, 237, 0.42);
+  border-left-color: #c084fc;
+}
+
+.slides-doc .l-pc-bar[data-tone="err"] {
+  background: rgba(220, 38, 38, 0.46);
+  border-left-color: #f87171;
+}
+
+.slides-doc .l-sim-line {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.25em 1.7em minmax(0, 1fr);
+  align-items: center;
+  font-family: 'D2Coding', 'Consolas', monospace;
+  font-size: 0.75em;
+  line-height: 1.2;
+  color: #cbd5e1;
+  padding: 0.05em 0.3em;
+  cursor: pointer;
+  user-select: none;
+  white-space: pre;
+}
+
+.slides-doc .l-sim-line .ptr {
+  color: transparent;
+  font-weight: 800;
+  font-size: 0.88em;
+}
+
+.slides-doc .l-sim-line.is-active .ptr {
+  color: #fde047;
+}
+
+.slides-doc .l-sim-line.is-active {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.slides-doc .l-sim-line .ln {
+  color: #64748b;
+  font-size: 0.85em;
+}
+
+/* 플로팅 설명 팝업 (기본 숨김 — 슬라이드 지면 점유 0) */
+.slides-doc .l-help-pop {
+  position: absolute;
+  left: 0.45cqw;
+  right: 0.45cqw;
+  bottom: 0.45cqw;
+  z-index: 12;
+  border-radius: 9px;
+  border: 1.5px solid #fb923c;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  padding: 0.6cqw 0.8cqw;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22cqw;
+}
+
+.slides-doc .l-help-pop[hidden] {
+  display: none !important;
+}
+
+.slides-doc .l-help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  font-size: 0.76em;
+  font-weight: 800;
+  color: #fde047;
+}
+
+.slides-doc .l-help-close {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 1.05em;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2em;
+}
+
+.slides-doc .l-help-desc {
+  font-size: 0.72em;
+  line-height: 1.42;
+  color: #e2e8f0;
+}
+
+/* 우측 시뮬레이션 상태 보드 */
+.slides-doc .l-sim-right {
+  min-height: 0;
+  min-width: 0;
+  border: 1.5px solid var(--c-line);
+  border-radius: 10px;
+  background: var(--c-bg);
+  padding: 0.6cqw 0.8cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45cqw;
+}
+
+.slides-doc .l-sim-right.is-err {
+  border-color: #ef4444;
+}
+
+.slides-doc .l-sim-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4cqw;
+  font-size: 0.74em;
+  font-weight: 800;
+}
+
+.slides-doc .l-badge {
+  font-family: 'D2Coding', 'Consolas', monospace;
+  font-size: 0.92em;
+  font-weight: 800;
+  padding: 0.1em 0.5em;
+  border-radius: 5px;
+  border: 1px solid #93c5fd;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--c-fg);
+  white-space: nowrap;
+}
+
+.slides-doc .l-badge[data-tone="ok"] {
+  border-color: #34d399;
+  background: rgba(5, 150, 105, 0.14);
+}
+
+.slides-doc .l-badge[data-tone="move"] {
+  border-color: #fb923c;
+  background: rgba(234, 88, 12, 0.15);
+}
+
+.slides-doc .l-badge[data-tone="mut"] {
+  border-color: #c084fc;
+  background: rgba(124, 58, 237, 0.15);
+}
+
+.slides-doc .l-badge[data-tone="err"] {
+  border-color: #f87171;
+  background: rgba(220, 38, 38, 0.16);
+}
+
+.slides-doc .l-mem-grid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.4cqw;
+}
+
+.slides-doc .l-mem-cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6cqw;
+  align-items: stretch;
+}
+
+.slides-doc .l-zone {
+  border: 1px solid var(--c-line);
+  border-radius: 8px;
+  background: var(--c-sunken);
+  padding: 0.45cqw 0.6cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32cqw;
+  min-height: 0;
+}
+
+.slides-doc .l-zone-title {
+  font-size: 0.7em;
+  font-weight: 800;
+  color: var(--c-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slides-doc .l-card {
+  border-radius: 6px;
+  padding: 0.34cqw 0.55cqw;
+  border: 1.4px solid var(--c-line);
+  background: var(--c-bg);
+  font-size: 0.72em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15cqw;
+  transition: all 0.22s ease;
+}
+
+.slides-doc .l-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35em;
+  font-family: 'D2Coding', 'Consolas', monospace;
+  font-weight: 800;
+}
+
+.slides-doc .l-card-sub {
+  font-size: 0.92em;
+  color: var(--c-muted);
+  font-family: 'D2Coding', 'Consolas', monospace;
+}
+
+.slides-doc .l-card.is-live {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.09);
+}
+
+.slides-doc .l-card.is-mut {
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.12);
+}
+
+.slides-doc .l-card.is-moved {
+  border-style: dashed;
+  border-color: #d97706;
+  opacity: 0.62;
+}
+
+.slides-doc .l-card.is-freed {
+  border-style: dashed;
+  border-color: #94a3b8;
+  opacity: 0.48;
+}
+
+.slides-doc .l-card.is-err {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.13);
+}
+
+.slides-doc .l-card.is-ok {
+  border-color: #059669;
+  background: rgba(5, 150, 105, 0.12);
+}
+
+.slides-doc .l-diag-bar {
+  border-radius: 7px;
+  padding: 0.42cqw 0.65cqw;
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  font-family: 'D2Coding', 'Consolas', monospace;
+  font-size: 0.72em;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+
+.slides-doc .l-diag-bar[data-tone="ok"] { color: #86efac; border-color: #059669; }
+.slides-doc .l-diag-bar[data-tone="move"] { color: #fdba74; border-color: #ea580c; }
+.slides-doc .l-diag-bar[data-tone="mut"] { color: #d8b4fe; border-color: #7c3aed; }
+.slides-doc .l-diag-bar[data-tone="err"] { color: #fca5a5; border-color: #dc2626; }
+
+.slides-doc .l-cue-hooks {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- 슬라이드 아래의 첨부 (<details>) ---------- */
+.slides-doc .l-att {
+  max-width: var(--sl-prose-w);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.slides-doc .l-att > details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.slides-doc .l-att > details > summary {
+  padding: 9px 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--fg);
+  background: var(--sunken);
+  cursor: pointer;
+  user-select: none;
+}
+
+.slides-doc .l-att > details[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.slides-doc .l-att-body {
+  padding: 11px 16px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--fg);
+}
+
+.slides-doc .l-att-body h3 {
+  margin: 4px 0 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.slides-doc .l-att-body .blockquote-title {
+  margin: 2px 0 -4px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.slides-doc .l-att-body blockquote {
+  margin: 0;
+  padding: 5px 11px;
+  border-left: 3px solid var(--line);
+  background: var(--sunken);
+  border-radius: 0 6px 6px 0;
+  overflow-x: auto;
+  font-size: 0.92em;
+  line-height: 1.42;
+}
+
+.slides-doc .l-att-body pre {
+  margin: 0;
+  padding: 2px 0;
+  font-family: 'D2Coding', 'Consolas', monospace;
+  font-size: 0.86rem;
+  line-height: 1.34;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.slides-doc .l-att-body ul,
+.slides-doc .l-att-body ol {
+  margin: 0;
+  padding-left: 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.slides-doc .l-att-body table {
+  font-size: 0.95em;
+}
+
+.slides-doc .l-att-body td.nowrap,
+.slides-doc .l-att-body th {
+  white-space: nowrap;
+}
+
+/* ---------- 좁은 화면(모바일 슬라이드 폭 560px 이하): 세로 적층 ---------- */
+@container sl-slide (max-width: 560px) {
+  .slides-doc .l-head,
+  .slides-doc .l-head-row {
+    padding-right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .slides-doc .slide-body.is-lineage-split,
+  .slides-doc .l-split,
+  .slides-doc .l-sim,
+  .slides-doc .l-mem-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .slides-doc .l-lineage-fig {
+    padding-top: 0;
+  }
+
+  .slides-doc .l-code-top {
+    padding: 5px 9px;
+  }
+
+  .slides-doc .l-code-lines {
+    padding: 7px 9px;
+    overflow-x: auto;
+  }
+
+  .slides-doc .l-sim-code,
+  .slides-doc .l-sim-right {
+    padding: 9px;
+  }
+
+  .slides-doc .l-pc-bar {
+    display: none;
+  }
+
+  .slides-doc .l-sim-line {
+    overflow-x: auto;
+  }
+
+  .slides-doc .l-sim-line.is-active {
+    background: rgba(234, 88, 12, 0.35);
+    border-radius: 4px;
+  }
+
+  .slides-doc .l-card,
+  .slides-doc .l-diag-bar {
+    padding: 6px 8px;
+  }
+
+  .slides-doc .l-svg {
+    height: auto;
+  }
+}

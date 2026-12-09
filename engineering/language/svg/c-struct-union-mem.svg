@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>복합 자료형 메모리 배치 — struct 바이트 패딩 · union 영역 공유 · enum 상수</title>
+  <desc>좌측은 32비트(4바이트) 정렬 격자 위에서 STRUCT1(3B), STRUCT2(12B), STRUCT3(8B)의 바이트 패딩 차이와 구조체 포인터 화살표(-&gt;) 접근을 보여주고, 우측은 공용체 union U1의 4바이트 중첩 공유와 열거체 enum 대 #define 상수를 비교합니다.</desc>
+
+  <defs>
+    <filter id="sum-shadow" x="-2%" y="-3%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="sum-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="sum-arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#ea580c"/>
+    </marker>
+    <pattern id="sum-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#cbd5e1" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="430" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ==================== [LEFT] struct 바이트 패딩 & 포인터 접근 ==================== -->
+  <g filter="url(#sum-shadow)">
+    <rect x="14" y="14" width="484" height="402" rx="12" fill="#ffffff"/>
+    <path d="M14,26 a12,12 0 0,1 12,-12 h460 a12,12 0 0,1 12,12 v24 h-484 z" fill="#eff6ff"/>
+  </g>
+  <rect data-key="sum-pad" x="14" y="14" width="484" height="402" rx="12" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="28" y="37" font-size="13.5" font-weight="800" fill="#1e3a8a">① struct 메모리 적재 순서와 4-Byte(32bit) 패딩</text>
+  <text x="484" y="37" text-anchor="end" font-size="10.5" font-weight="700" fill="#3b82f6">MSVC · MinGW 기준</text>
+
+  <!-- 4바이트 격자 눈금 헤더 -->
+  <g font-family="'D2Coding', Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">
+    <text x="155" y="64" text-anchor="middle">+0</text>
+    <text x="183" y="64" text-anchor="middle">+1</text>
+    <text x="211" y="64" text-anchor="middle">+2</text>
+    <text x="239" y="64" text-anchor="middle">+3</text>
+    <text x="273" y="64" text-anchor="middle">+4</text>
+    <text x="301" y="64" text-anchor="middle">+5</text>
+    <text x="329" y="64" text-anchor="middle">+6</text>
+    <text x="357" y="64" text-anchor="middle">+7</text>
+    <text x="391" y="64" text-anchor="middle">+8</text>
+    <text x="419" y="64" text-anchor="middle">+9</text>
+    <text x="447" y="64" text-anchor="middle">+10</text>
+    <text x="475" y="64" text-anchor="middle">+11</text>
+  </g>
+
+  <!-- STRUCT1 (3 Bytes) -->
+  <rect data-key="sum-s1" x="24" y="72" width="464" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="34" y="93" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#0f172a">STRUCT1</text>
+  <text x="34" y="112" font-size="10.2" font-weight="700" fill="#059669">총 3 Bytes</text>
+  <g font-family="'D2Coding', monospace" font-size="10" font-weight="700" text-anchor="middle">
+    <rect x="142" y="81" width="26" height="34" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="155" y="102" fill="#1e3a8a">c1</text>
+    <rect x="170" y="81" width="26" height="34" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="183" y="102" fill="#1e3a8a">c2</text>
+    <rect x="198" y="81" width="26" height="34" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="211" y="102" fill="#1e3a8a">c3</text>
+  </g>
+  <text x="238" y="102" font-size="10.5" fill="#475569">← char(1B) × 3개만 있으면 정렬 패딩 없이 3B</text>
+
+  <!-- STRUCT2 (12 Bytes) -->
+  <rect data-key="sum-s2" x="24" y="134" width="464" height="62" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="34" y="156" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#991b1b">STRUCT2</text>
+  <text x="34" y="175" font-size="10.2" font-weight="800" fill="#dc2626">총 12 Bytes</text>
+  <text x="34" y="189" font-size="9.2" fill="#b91c1c">(6B 빈칸 낭비)</text>
+  <g font-family="'D2Coding', monospace" font-size="9.8" font-weight="700" text-anchor="middle">
+    <rect x="142" y="144" width="26" height="38" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="155" y="167" fill="#1e3a8a">c1</text>
+    <rect x="170" y="144" width="82" height="38" rx="4" fill="url(#sum-hatch)" stroke="#f87171" stroke-dasharray="3 2"/>
+    <text x="211" y="167" fill="#b91c1c">패딩 3B</text>
+
+    <rect x="260" y="144" width="110" height="38" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="315" y="167" fill="#4c1d95">int2 (4B)</text>
+
+    <rect x="378" y="144" width="26" height="38" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="391" y="167" fill="#1e3a8a">c3</text>
+    <rect x="406" y="144" width="80" height="38" rx="4" fill="url(#sum-hatch)" stroke="#f87171" stroke-dasharray="3 2"/>
+    <text x="446" y="167" fill="#b91c1c">패딩 3B</text>
+  </g>
+
+  <!-- STRUCT3 (8 Bytes) -->
+  <rect data-key="sum-s3" x="24" y="204" width="464" height="62" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="34" y="226" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#065f46">STRUCT3</text>
+  <text x="34" y="245" font-size="10.2" font-weight="800" fill="#059669">총 8 Bytes!</text>
+  <text x="34" y="259" font-size="9.2" font-weight="700" fill="#047857">(4B 즉시 절약)</text>
+  <g font-family="'D2Coding', monospace" font-size="9.8" font-weight="700" text-anchor="middle">
+    <rect x="142" y="214" width="26" height="38" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="155" y="237" fill="#1e3a8a">c1</text>
+    <rect x="170" y="214" width="26" height="38" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="183" y="237" fill="#1e3a8a">c2</text>
+    <rect x="198" y="214" width="54" height="38" rx="4" fill="url(#sum-hatch)" stroke="#94a3b8" stroke-dasharray="3 2"/>
+    <text x="225" y="237" fill="#475569">패딩2B</text>
+
+    <rect x="260" y="214" width="110" height="38" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="315" y="237" fill="#4c1d95">int3 (4B)</text>
+  </g>
+  <text x="380" y="232" font-size="10" font-weight="800" fill="#065f46">선언 순서만 바꿨는데</text>
+  <text x="380" y="247" font-size="10" font-weight="700" fill="#047857">12B ➔ 8B 압축!</text>
+
+  <!-- 구조체 값(.) vs 포인터(->) & 중첩/자기참조 -->
+  <rect data-key="sum-ptr" x="24" y="278" width="464" height="126" rx="9" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="36" y="300" font-size="12" font-weight="800" fill="#9a3412">② 구조체 멤버 접근: 점(.) 연산자 vs 포인터 화살표(-&gt;) 연산자</text>
+
+  <rect x="36" y="310" width="198" height="82" rx="7" fill="#0f172a"/>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="10.5">
+    <text x="46" y="330" fill="#cbd5e1"><tspan fill="#67e8f9">STR1</tspan> str1 = { <tspan fill="#fde68a">10</tspan> };</text>
+    <text x="46" y="348" fill="#cbd5e1"><tspan fill="#67e8f9">STR1</tspan> *pStr = &amp;str1;</text>
+    <text x="46" y="366" fill="#86efac">str1.i = 20;    <tspan fill="#94a3b8">// 직접 .</tspan></text>
+    <text x="46" y="384" fill="#fde047">pStr-&gt;i = 30;   <tspan fill="#94a3b8">// 포인터 -&gt;</tspan></text>
+  </g>
+
+  <rect x="248" y="314" width="96" height="54" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="296" y="334" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.2" font-weight="800" fill="#9a3412">pStr (0x200)</text>
+  <text x="296" y="354" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="700" fill="#c2410c">0x100</text>
+
+  <line x1="346" y1="341" x2="378" y2="341" stroke="#ea580c" stroke-width="2.2" marker-end="url(#sum-arr-orange)"/>
+  <text x="362" y="333" text-anchor="middle" font-family="'D2Coding', monospace" font-size="9.5" font-weight="800" fill="#ea580c">-&gt;</text>
+
+  <rect x="382" y="314" width="94" height="54" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="429" y="334" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.2" font-weight="800" fill="#9a3412">str1 (0x100)</text>
+  <text x="429" y="355" text-anchor="middle" font-family="'D2Coding', monospace" font-size="12" font-weight="800" fill="#dc2626">i: 20 ➔ 30</text>
+
+  <text x="362" y="388" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12">중첩: <tspan font-family="'D2Coding', monospace">out.in.i</tspan> · 자기참조: <tspan font-family="'D2Coding', monospace">p-&gt;p-&gt;i</tspan></text>
+
+  <!-- ==================== [RIGHT TOP] union 메모리 중첩 공유 ==================== -->
+  <g filter="url(#sum-shadow)">
+    <rect x="512" y="14" width="434" height="192" rx="12" fill="#ffffff"/>
+    <path d="M512,26 a12,12 0 0,1 12,-12 h410 a12,12 0 0,1 12,12 v24 h-434 z" fill="#f5f3ff"/>
+  </g>
+  <rect data-key="sum-union" x="512" y="14" width="434" height="192" rx="12" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="526" y="37" font-size="13.5" font-weight="800" fill="#4c1d95">③ 공용체 (union U1) — 같은 4바이트 영역 중첩 공유</text>
+
+  <rect x="526" y="58" width="146" height="106" rx="8" fill="#0f172a"/>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="10.6" fill="#cbd5e1">
+    <text x="536" y="78"><tspan fill="#c084fc">typedef union</tspan> {</text>
+    <text x="536" y="96">  <tspan fill="#67e8f9">char</tspan>  c[<tspan fill="#fde68a">4</tspan>];</text>
+    <text x="536" y="114">  <tspan fill="#67e8f9">short</tspan> s[<tspan fill="#fde68a">2</tspan>];</text>
+    <text x="536" y="132">  <tspan fill="#67e8f9">int</tspan>   i;</text>
+    <text x="536" y="150">} <tspan fill="#fde047">U1</tspan>; <tspan fill="#86efac">// 총 4B!</tspan></text>
+  </g>
+
+  <!-- 같은 4바이트 공유 시각화 -->
+  <g font-family="'D2Coding', Consolas, monospace" font-size="10.2" font-weight="700" text-anchor="middle">
+    <text x="720" y="68" fill="#64748b" font-size="9.5">Byte 0</text>
+    <text x="778" y="68" fill="#64748b" font-size="9.5">Byte 1</text>
+    <text x="836" y="68" fill="#64748b" font-size="9.5">Byte 2</text>
+    <text x="894" y="68" fill="#64748b" font-size="9.5">Byte 3</text>
+
+    <!-- char c[4] -->
+    <rect x="693" y="74" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="720" y="91" fill="#1e3a8a">c[0]</text>
+    <rect x="751" y="74" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="778" y="91" fill="#1e3a8a">c[1]</text>
+    <rect x="809" y="74" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="836" y="91" fill="#1e3a8a">c[2]</text>
+    <rect x="867" y="74" width="54" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="894" y="91" fill="#1e3a8a">c[3]</text>
+
+    <!-- short s[2] -->
+    <rect x="693" y="106" width="112" height="26" rx="4" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="749" y="123" fill="#4c1d95">short s[0] (2B)</text>
+    <rect x="809" y="106" width="112" height="26" rx="4" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="865" y="123" fill="#4c1d95">short s[1] (2B)</text>
+
+    <!-- int i -->
+    <rect x="693" y="138" width="228" height="26" rx="4" fill="#dcfce7" stroke="#10b981" stroke-width="1.5"/>
+    <text x="807" y="155" fill="#065f46">int i (동일한 4 Bytes 전체 공유)</text>
+  </g>
+  <text x="729" y="188" text-anchor="middle" font-size="10.6" font-weight="700" fill="#4c1d95">구조체였다면 12B지만, union은 가장 큰 멤버(4B) 하나에 겹쳐 배치!</text>
+
+  <!-- ==================== [RIGHT BOTTOM] enum vs #define ==================== -->
+  <g filter="url(#sum-shadow)">
+    <rect x="512" y="218" width="434" height="198" rx="12" fill="#ffffff"/>
+    <path d="M512,230 a12,12 0 0,1 12,-12 h410 a12,12 0 0,1 12,12 v24 h-434 z" fill="#ecfdf5"/>
+  </g>
+  <rect data-key="sum-enum" x="512" y="218" width="434" height="198" rx="12" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <text x="526" y="241" font-size="13.5" font-weight="800" fill="#065f46">④ 열거체 (enum) 자동 번호 매김 vs #define 고정 상수</text>
+
+  <!-- enum 카드 -->
+  <rect x="526" y="262" width="198" height="140" rx="8" fill="#f0fdf4" stroke="#6ee7b7"/>
+  <text x="538" y="282" font-size="11.4" font-weight="800" fill="#065f46">enum (순차·가변 넘버링)</text>
+  <rect x="536" y="290" width="178" height="74" rx="6" fill="#0f172a"/>
+  <g font-family="'D2Coding', monospace" font-size="10.2" fill="#cbd5e1">
+    <text x="545" y="307"><tspan fill="#c084fc">enum</tspan> Color {</text>
+    <text x="545" y="323">  RED, ORANGE, <tspan fill="#94a3b8">// 0, 1</tspan></text>
+    <text x="545" y="339">  YELLOW,      <tspan fill="#94a3b8">// 2</tspan></text>
+    <text x="545" y="355">  BLACK = <tspan fill="#fde68a">10</tspan>   <tspan fill="#86efac">// 건너뛰기</tspan></text>
+  </g>
+  <text x="538" y="384" font-size="10" font-weight="700" fill="#047857">· 항목 삽입 시 번호가 자동 갱신됨</text>
+  <text x="538" y="397" font-size="9.8" fill="#334155">· 가독성 향상 + 순차 그룹 관리에 유리</text>
+
+  <!-- #define 카드 -->
+  <rect x="734" y="262" width="198" height="140" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="746" y="282" font-size="11.4" font-weight="800" fill="#1e293b">#define (고정 번호 매칭)</text>
+  <rect x="744" y="290" width="178" height="74" rx="6" fill="#0f172a"/>
+  <g font-family="'D2Coding', monospace" font-size="10.2" fill="#cbd5e1">
+    <text x="753" y="309"><tspan fill="#93c5fd">#define</tspan> RED_MODE    <tspan fill="#fde68a">0</tspan></text>
+    <text x="753" y="328"><tspan fill="#93c5fd">#define</tspan> YELLOW_MODE <tspan fill="#fde68a">1</tspan></text>
+    <text x="753" y="347"><tspan fill="#93c5fd">#define</tspan> ORANGE_MODE <tspan fill="#fde68a">2</tspan></text>
+  </g>
+  <text x="746" y="384" font-size="10" font-weight="700" fill="#334155">· 하드웨어 모드 번호가 고정일 때 안전</text>
+  <text x="746" y="397" font-size="9.8" fill="#475569">· 제품군별 번호 충돌 없이 명시적 지정</text>
+</svg>

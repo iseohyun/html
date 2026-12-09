@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, AI 에디터, Antigravity, Cursor, Copilot, Auto Execution, Review Policy, Ghost Text, 환경설정">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>에이전트·편집 옵션: AI 에디터 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+</head>
+
+<body>
+  <tags>AI 에디터, Antigravity, Cursor, Copilot, 에이전트, 환경설정, 자동완성, 보안</tags>
+  <article>
+    <div class="simple-box">
+      Antigravity, Cursor, GitHub Copilot 등 AI 코딩 에디터에서 제공하는 핵심 <strong>에이전트 자율성 · 보안 · 인라인 편집 옵션</strong>의 동작 원리와 한계를 정리한 레퍼런스입니다.
+    </div>
+
+    <h1>옵션 한눈에 보기</h1>
+    <table class="all-td-left">
+      <caption>AI 코딩 에디터 주요 환경설정 요약</caption>
+      <thead>
+        <tr>
+          <th>분류</th>
+          <th>옵션명</th>
+          <th>핵심 역할</th>
+          <th>주요 주의점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>자율성</td>
+          <td><code>Agent Auto-Fix Lints</code></td>
+          <td>LSP/Lint 오류를 에이전트가 자동 수정</td>
+          <td>응집도·결합도 등 설계 결함은 추적 불가</td>
+        </tr>
+        <tr>
+          <td>자율성</td>
+          <td><code>Agent Auto Execution</code></td>
+          <td>승인 없이 터미널 명령·도구 연속 실행</td>
+          <td>위험 명령 실행·무한 빌드 루프 주의</td>
+        </tr>
+        <tr>
+          <td>안전</td>
+          <td><code>Agent Review Policy</code></td>
+          <td>변경·실행 전 사용자 수동 승인 대기</td>
+          <td>검토 피로도로 인한 습관적 승인 위험</td>
+        </tr>
+        <tr>
+          <td>보안</td>
+          <td><code>Agent .gitignore Access</code></td>
+          <td><code>.gitignore</code> 대상 파일의 AI 접근 허용 여부</td>
+          <td><code>.env</code> 비밀키·DB 비밀번호 노출 주의</td>
+        </tr>
+        <tr>
+          <td>편집</td>
+          <td><code>Tab Suggestions in Editor</code></td>
+          <td>문맥 기반 여러 줄 회색 글씨(Ghost Text) 제안</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>편집</td>
+          <td><code>Tab Suggestion Speed</code></td>
+          <td>입력 중단 후 자동완성 호출 지연(ms) 조정</td>
+          <td>Fast 50~150ms / Normal·Slow 300~600ms</td>
+        </tr>
+        <tr>
+          <td>편집</td>
+          <td><code>Tab to Import</code></td>
+          <td>미선언 심볼의 <code>import</code> 구문 자동 삽입</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>편집</td>
+          <td><code>Tab to jump</code></td>
+          <td><code>Tab</code> 키로 다음 논리적 편집 위치로 이동</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>편의</td>
+          <td><code>Snooze</code></td>
+          <td>에디터 알림 잠시 미루기</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h1>에이전트 자율성과 안전장치</h1>
+
+    <h2>Agent Auto-Fix Lints</h2>
+    <ul>
+      <li><strong>동작</strong>: LSP·Lint 진단 피드백을 받아 에이전트가 자체 수정을 수행합니다.</li>
+      <li><strong>강점</strong>: 정적 규칙 위반, 문법·포맷 오류, 명시적 타입 누락, 미사용 변수 및 <code>import</code>를 빠르게 정리합니다.</li>
+      <li><strong>한계</strong>: 응집도·결합도 저하, 의도 왜곡, 매직넘버 누적 같은 공학적 설계 원칙 위반은 자동으로 잡아내지 못합니다.</li>
+      <li><strong>확산 시기</strong>: 2024년 중반 ~ 2025년 초 도입.</li>
+    </ul>
+
+    <h2>Agent Auto Execution</h2>
+    <ul>
+      <li><strong>동작</strong>: 터미널 명령어 및 도구 호출 결과를 받은 뒤 사용자 승인 없이 다음 명령을 즉시 연속 실행합니다.</li>
+      <li><strong>강점</strong>: 패키지 설치, 빌드 스크립트 구동, 테스트 실행, 파일 생성·수정 등 CLI 기반 반복 작업 속도가 크게 높아집니다.</li>
+      <li><strong>한계</strong>: 데이터 삭제·권한 변경 같은 위험 명령의 의도치 않은 실행이나 무한 빌드 루프의 맥락적 위험을 스스로 완전히 막지는 못합니다.</li>
+      <li><strong>확산 시기</strong>: 2024년 초 ~ 2024년 하반기 (Yolo Mode / Always Proceed 형태로 확산).</li>
+      <li><strong>안전한 자동 실행 예시</strong>: <code>npm test</code>, <code>npm install &lt;package&gt;</code>, <code>git status</code></li>
+    </ul>
+
+    <h2>Agent Review Policy</h2>
+    <ul>
+      <li><strong>동작</strong>: 에이전트의 코드 수정·터미널 실행을 일시 대기시키고 사용자 검토(Accept / Reject) 후 진행합니다.</li>
+      <li><strong>강점</strong>: 의도치 않은 파일 덮어쓰기 방지, Git Diff 통제, 불필요한 토큰 소모 및 위험 명령 사전 차단에 효과적입니다.</li>
+      <li><strong>한계</strong>: 반복 승인으로 인한 검토 피로도가 쌓이면 무조건적 승인으로 흐르기 쉽고, 다중 파일 동시 변경 시 아키텍처 결함을 놓칠 수 있습니다.</li>
+      <li><strong>확산 시기</strong>: 2023년 하반기 ~ 2024년 초 (AI 페어 프로그래밍 도구의 기본 안전장치로 정착).</li>
+      <li><strong>반드시 수동 검토가 필요한 명령 예시</strong>: <code>rm -rf &lt;path&gt;</code>, <code>git push origin &lt;branch&gt; --force</code>, <code>curl &lt;url&gt; | bash</code></li>
+    </ul>
+
+    <h1>보안 및 접근 제어</h1>
+
+    <h2>Agent .gitignore Access</h2>
+    <ul>
+      <li><strong>동작</strong>: <code>.gitignore</code>에 제외 등록된 파일을 AI 인라인 제안과 에이전트 컨텍스트에 포함할지 결정합니다.</li>
+      <li><strong>핵심 확인 사항</strong>: <code>.env</code> 파일 안의 API 키, DB 비밀번호, 개인 인증서 등 민감 정보를 AI가 읽을 수 있는지 여부와 직결됩니다.</li>
+      <li><strong>권장 기준</strong>: 특별한 이유가 없다면 비활성화 상태를 유지하여 자격 증명이 LLM 컨텍스트로 유출되지 않도록 통제합니다.</li>
+    </ul>
+
+    <h1>인라인 편집과 탐색</h1>
+
+    <h2>Tab Suggestions in Editor</h2>
+    <ul>
+      <li><strong>동작</strong>: 현재 파일과 주변 문맥을 바탕으로 여러 줄의 코드 블록을 <strong>회색 글씨(Ghost Text)</strong>로 즉시 제안하고, <code>Tab</code> 키로 수락합니다.</li>
+    </ul>
+
+    <h2>Tab Suggestion Speed</h2>
+    <ul>
+      <li><strong>동작</strong>: 사용자의 타이핑 중단(Idle) 시점을 감지해 로컬 캐시·원격 LLM으로 자동완성을 요청하기까지의 지연 시간(ms)을 설정합니다.</li>
+      <li><strong>강점</strong>: 타이핑 흐름을 끊지 않는 즉각적인 제안과 불필요한 백그라운드 API 호출·토큰 소모 사이의 균형을 조절할 수 있습니다.</li>
+      <li><strong>한계</strong>: 물리적인 네트워크 지연(Ping) 자체를 줄이거나 복잡한 멀티라인 생성의 LLM 추론 속도를 높이지는 못합니다.</li>
+      <li><strong>일반적인 프리셋 범위</strong>: <code>Fast</code> 50~150ms, <code>Normal / Slow</code> 300~600ms (2023년 하반기 ~ 2024년 중반 확산).</li>
+    </ul>
+
+    <h2>Tab to Import</h2>
+    <ul>
+      <li><strong>동작</strong>: 자동완성 수락 시 선언되지 않은 외부 심볼의 <code>import</code> 구문을 파일 상단에 자동으로 삽입합니다(2023년 하반기 ~ 2024년 상반기 도입).</li>
+    </ul>
+
+    <h2>Tab to jump</h2>
+    <ul>
+      <li><strong>동작</strong>: 닫는 괄호, 따옴표, 매개변수 자리표시자를 감지해 <code>Tab</code> 키만으로 다음 논리적 입력 위치로 커서를 즉시 이동시킵니다(2024년 초 ~ 하반기 확산).</li>
+    </ul>
+
+    <h1>알림 제어</h1>
+
+    <h2>Snooze</h2>
+    <ul>
+      <li><strong>동작</strong>: 집중 작업 중 에디터·에이전트 알림을 일정 시간 동안 잠시 보류합니다.</li>
+    </ul>
+  </article>
+</body>
+
+</html>

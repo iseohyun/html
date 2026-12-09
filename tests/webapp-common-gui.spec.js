@@ -1,7 +1,7 @@
 /**
  * @file tests/webapp-common-gui.spec.js
  * @description 「WebApp Common GUI」 묶음(sh-standard/webapp-common-gui/*.html) 검증.
- *   - 여덟 문서가 사이트 뼈대 안에서 그려지고(기본 레일 항목 유지, 형제 탭 10개: 견본 8개 + md 표준 문서 2개), 콘솔 오류가 없다
+ *   - 아홉 문서가 사이트 뼈대 안에서 그려지고(기본 레일 항목 유지, 형제 탭 11개: 견본 9개 + 보고서 · 그림 보기 견본 2개), 콘솔 오류가 없다
  *   - 레일의 「미리보기 설정」이 더해지고, 뼈대에 적용한 값이 떠날 때 모두 되돌려진다
  *   - 견본 동작: 달력 설정, 리스트 표↔카드, 필터 적용 표시, 지도↔필터 연동, 단어 단축, 워커 계산
  *   - 이 묶음의 스타일이 다른 문서로 새지 않는다
@@ -14,6 +14,7 @@ const PAGES = [
   { file: 'calendar.html', label: '달력', page: 'calendar' },
   { file: 'list.html', label: '리스트', page: 'list' },
   { file: 'map.html', label: '지도', page: 'map' },
+  { file: 'overview.html', label: '한눈에 보기', page: 'overview' },
   { file: 'filter.html', label: '필터', page: 'filter' },
   { file: 'word-shortening.html', label: '단어 단축', page: 'abbr' },
   { file: 'architecture.html', label: '구조', page: 'arch' },
@@ -53,7 +54,7 @@ async function goToDoc(page, file) {
 
 test.describe('WebApp Common GUI: 문서가 사이트 뼈대 안에서 그려진다', () => {
   for (const doc of PAGES) {
-    test(`${doc.label} (${doc.file}): 기본 레일 항목 · 형제 탭 10개 · 미리보기 설정 · 콘솔 오류 없음`, async ({ page }) => {
+    test(`${doc.label} (${doc.file}): 기본 레일 항목 · 형제 탭 11개 · 미리보기 설정 · 콘솔 오류 없음`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       const errors = collectErrors(page);
       await openDoc(page, doc.file);
@@ -63,7 +64,7 @@ test.describe('WebApp Common GUI: 문서가 사이트 뼈대 안에서 그려진
       for (const id of BUILT_IN_RAIL_IDS) await expect(page.locator(`#sidebar-nav #${id}`)).toBeVisible();
 
       const tabs = page.locator('#header-tabs .app-tab');
-      await expect(tabs).toHaveCount(PAGES.length + 2);   // 견본 문서 8개 + 보고서 · 그림 보기 견본. 규칙(md)은 「WebApp Common GUI 규칙」 묶음에 따로 있다
+      await expect(tabs).toHaveCount(PAGES.length + 2);   // 견본 문서 9개 + 보고서 · 그림 보기 견본. 규칙(md)은 「WebApp Common GUI 규칙」 묶음에 따로 있다
       await expect(tabs).toHaveText(PAGES.map(item => item.label).concat(['보고서', '그림 보기']));
       await expect(page.locator('#header-tabs .app-tab[aria-selected="true"]')).toHaveText(doc.label);
 
@@ -76,7 +77,7 @@ test.describe('WebApp Common GUI: 문서가 사이트 뼈대 안에서 그려진
       expect(await page.locator('#toc-tree a').count()).toBeGreaterThan(2);
 
       // 필터 아이콘은 필터를 등록한 화면에서만 보인다
-      const hasFilter = ['calendar', 'list', 'map', 'filter'].includes(doc.page);
+      const hasFilter = ['calendar', 'list', 'map', 'filter', 'overview'].includes(doc.page);
       if (hasFilter) await expect(page.locator('#header-filter-btn')).toBeVisible();
       else await expect(page.locator('#header-filter-btn')).toBeHidden();
 
@@ -328,6 +329,101 @@ test.describe('WebApp Common GUI: 견본 동작', () => {
     expect(Math.round(full.height)).toBe(800);
     await page.keyboard.press('Escape');
     await expect(page.locator('#mapCard')).not.toHaveClass(/is-full/);
+
+    // 확대 · 이동: 버튼으로 확대하면 그림 영역이 좁아지고, 처음으로를 누르면 돌아온다
+    await page.locator('#mapRemote [data-map="area"]').click();
+    await expect(page.locator('#mapSvg')).toHaveAttribute('viewBox', '0.00 0.00 480.00 530.00');
+    await page.locator('#mapRemote [data-map="zin"]').click();
+    await expect(page.locator('#mapSvg')).toHaveAttribute('viewBox', /^\S+ \S+ 300\.00 331\.25$/);
+    await page.locator('#mapRemote [data-map="reset"]').click();
+    await expect(page.locator('#mapSvg')).toHaveAttribute('viewBox', '0.00 0.00 480.00 530.00');
+    expect(errors).toEqual([]);
+  });
+
+  test('달력의 1년 보기: 항목 색 · 밀도 색, 공휴일 층, 칸 누르기, 상자 폭으로 반년 나누기', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const errors = collectErrors(page);
+    await openDoc(page, 'calendar.html');
+    const view = page.locator('#yearView');
+    await expect(view.locator('.yg')).toHaveCount(1);
+    await expect(view.locator('.yg-grid')).toHaveCount(1);
+    await expect(view.locator('.yg-c:not(.out)')).toHaveCount(365);
+    // 항목 색: 예시 열두 건이 범례에, 설날은 「설」
+    await expect(view.locator('.yg-item')).toHaveCount(12);
+    await expect(view.locator('.yg-c[data-day="2026-02-17"] .mk')).toHaveText('설');
+    await expect(view.locator('.yg-c[data-day="2026-03-02"] .mk')).toHaveText('삼');   // 대체공휴일은 본래 축일의 첫 글자
+    await view.locator('.yg-item').first().click();
+    await expect(view.locator('.yg-c.sel').first()).toBeAttached();
+
+    // 밀도 색으로 바꾸면 범례 대신 단계 표시, 칸을 누르면 그날 알림
+    await view.locator('[data-yg-mode="heat"]').click();
+    await expect(view.locator('.yg-item')).toHaveCount(0);
+    await expect(view.locator('.yg-c.big').first()).toBeAttached();
+    await view.locator('.yg-c[data-day="2026-11-13"]').click();
+    await expect(page.locator('#yearNote')).toContainText('11월 13일(금)');
+
+    // 둘째 나라 층 끄기
+    await expect(view.locator('.yg-c.h2')).not.toHaveCount(0);
+    await view.locator('[data-yg-tog="ygH2"]').click();
+    await expect(view.locator('.yg-c.h2')).toHaveCount(0);
+    await view.locator('[data-yg-tog="ygH2"]').click();
+    await view.locator('[data-yg-mode="items"]').click();
+
+    // 좁은 화면: 상자가 560px보다 좁으면 반년씩 두 줄
+    await page.setViewportSize({ width: 500, height: 800 });
+    await expect(view.locator('.yg-grid')).toHaveCount(2);
+    expect(errors).toEqual([]);
+  });
+
+  test('한눈에 보기: 달 옮기기 · 달 고르기, 지역 고르기, 목록 고르기, 1년 보기 칸, 지도 고정', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const errors = collectErrors(page);
+    await openDoc(page, 'overview.html');
+    await expect(page.locator('#ovPeriod')).toHaveText('2026년 11월');
+    await expect(page.locator('#ovToday')).toBeDisabled();
+    await expect(page.locator('#ovMapSvg path.area')).toHaveCount(17);
+    await expect(page.locator('#ovYears .yg')).toHaveCount(2);
+    const rows = page.locator('#ovList .ov-row');
+    await expect(rows).toHaveCount(7);
+    await expect(rows.first()).toContainText('★');   // 큰 항목 먼저
+
+    // 지역을 고르면 목록만 그 지역으로, 지도의 다른 지역 색은 그대로
+    await page.locator('#ovMapSvg path[data-area="제주"]').click();
+    await expect(rows).toHaveCount(2);
+    await expect(page.locator('#ovMapSvg path[data-area="부산"]')).toHaveClass(/lv\d/);
+    await expect(page.locator('#header-filter-dot')).toBeVisible();
+    await page.locator('#ovMapSvg path[data-area="제주"]').click();
+    await expect(rows).toHaveCount(7);
+
+    // 목록에서 고르면 1년 보기 칸에 표시
+    await rows.first().click();
+    await expect(rows.first()).toHaveClass(/on/);
+    await expect(page.locator('#ovYears .yg-c.sel').first()).toBeAttached();
+
+    // 앞 달 · 달 고르기 · 1년 보기 월 글자
+    await page.locator('[data-ov="next"]').click();
+    await expect(page.locator('#ovPeriod')).toHaveText('2026년 12월');
+    await expect(page.locator('#ovYears .yg-m.on')).toHaveText('12월');
+    await page.locator('#ovPeriod').click();
+    await expect(page.locator('#ovPicker')).toBeVisible();
+    await page.locator('#ovPicker [data-ov-ym="2026-10"]').click();
+    await expect(page.locator('#ovPicker')).toBeHidden();
+    await expect(page.locator('#ovPeriod')).toHaveText('2026년 10월');
+    await page.locator('#ovYears [data-yg-ym="2026-11"]').first().click();
+    await expect(page.locator('#ovPeriod')).toHaveText('2026년 11월');
+    await page.locator('#ovYears .yg-c[data-day="2026-12-25"]').first().click();
+    await expect(page.locator('#ovPeriod')).toHaveText('2026년 12월');
+    await expect(page.locator('#ovNote')).toContainText('성탄절');
+
+    // 넓은 화면은 나란히(지도 고정 단추 없음), 좁으면 쌓이고 지도 고정 단추가 나온다
+    await expect(page.locator('#ovFix')).toBeHidden();
+    await page.setViewportSize({ width: 700, height: 800 });
+    await expect(page.locator('#ovFix')).toBeVisible();
+    await page.locator('#ovFix').click();
+    await expect(page.locator('#ovRoot')).toHaveClass(/is-fixed/);
+    await expect(page.locator('#ovFix')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#ovFix').click();
+    await expect(page.locator('#ovRoot')).not.toHaveClass(/is-fixed/);
     expect(errors).toEqual([]);
   });
 
@@ -501,7 +597,7 @@ test.describe('WebApp Common GUI: 보고서 · 그림 보기 견본 (슬라이�
     // 규칙 요약의 링크가 md 규칙 문서를 연다
     await doc.locator('#report-rules a[href$="report.md"]').click();
     await expect(page.locator('#header-tabs .app-tab[aria-selected="true"]')).toHaveText('보고서');
-    await expect(page.locator('#header-tabs .app-tab')).toHaveCount(16);   // 규칙 묶음의 문서 16개
+    await expect(page.locator('#header-tabs .app-tab')).toHaveCount(17);   // 규칙 묶음의 문서 17개
     await expect(page.locator('article h1').first()).toBeVisible();
     await page.waitForTimeout(400);
     expect(errors).toEqual([]);
@@ -541,9 +637,9 @@ test.describe('WebApp Common GUI: 보고서 · 그림 보기 견본 (슬라이�
 });
 
 test.describe('WebApp Common GUI 규칙: md 규칙 문서 묶음', () => {
-  const RULES = ['screen', 'calendar', 'list', 'map', 'filter', 'word-shortening', 'architecture', 'conveniences', 'settings', 'login', 'install', 'icons', 'report', 'image-viewer', 'push', 'changes'];
+  const RULES = ['screen', 'calendar', 'list', 'map', 'overview', 'filter', 'word-shortening', 'architecture', 'conveniences', 'settings', 'login', 'install', 'icons', 'report', 'image-viewer', 'push', 'changes'];
 
-  test('규칙 문서 16개가 모두 사이트 뼈대 안에서 열리고, 문서 사이 링크가 끊기지 않는다', async ({ page, request }) => {
+  test('규칙 문서 17개가 모두 사이트 뼈대 안에서 열리고, 문서 사이 링크가 끊기지 않는다', async ({ page, request }) => {
     test.setTimeout(120000);
     await page.setViewportSize({ width: 1280, height: 800 });
     const errors = collectErrors(page);

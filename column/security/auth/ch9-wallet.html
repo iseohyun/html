@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 보안, 인증, 전자지갑, DID, VC, HD Wallet, BIP32, BIP39, ZKP, BBS+, MPC, TSS, Shamir">
+  <meta author="iseohyun">
+
+  <title>9장. 전자지갑(DID, Web3 &amp; Threshold Cryptography): 보안 컨설팅 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <script src="/modules/script.js" defer></script>
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/security/slides-security.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+
+<body>
+  <tags>보안, 인증, 전자지갑, Digital Wallet, DID, VC, BIP-32, BIP-39, ZKP, BBS+, MPC, TSS, Shamir</tags>
+  <article>
+    <div class="slides-doc" data-page="security-auth-ch9" lang="ko">
+      <h1 class="sl-chapter">9장. 전자지갑 (DID, Web3 &amp; Threshold Cryptography)</h1>
+
+      <!-- 9-1. 계층적 결정적 지갑 (HD Wallet: BIP-32 / BIP-39) -->
+      <section id="c9-s1" data-title="9-1 HD Wallet: BIP-39와 BIP-32 파생 수학">
+        <h2>계층적 결정적 지갑(HD Wallet)의 키 파생 수학</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">9-1</b>9장. 전자지갑 · 비수탁(Self-Custody) 키 구조</span>
+                <div class="slide-title" role="heading" aria-level="3">12~24개 단어로 무한한 비밀키 트리를 복원하는 원리</div>
+              </div>
+              <div class="sec-proto" data-key="c9-hd">
+                <div class="sec-step">
+                  <span class="step-no">STEP 1 · 엔트로피</span>
+                  <b>128~256 bit 난수</b>
+                  <p>CSPRNG 엔트로피 <code>ENT</code>에 SHA-256 체크섬(<code>ENT/32</code> bits)을 붙여 11-bit 단위로 분할</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 2 · BIP-39</span>
+                  <b>Mnemonic → Seed</b>
+                  <p>2048 단어장(2<sup>11</sup>) 매핑 → <code>Seed = PBKDF2-HMAC-SHA512(Mnemonic, "mnemonic"+Pass, 2048)</code></p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 3 · BIP-32</span>
+                  <b>마스터 키 &amp; 체인코드</b>
+                  <p><code>I = HMAC-SHA512("Bitcoin seed", Seed)</code> → 좌 256-bit 마스터 비밀키 <code>k<sub>m</sub></code>, 우 256-bit 체인코드 <code>c<sub>m</sub></code></p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 4 · 타원곡선 파생</span>
+                  <b>자식 키 트리 (BIP-44)</b>
+                  <p><code>k<sub>i</sub> = (I<sub>L</sub> + k<sub>par</sub>) mod n</code>. 경로(<code>m/44'/60'/0'/0/0</code>)로 계정별 독립 키 무한 파생</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c9-hardened">
+                <span class="sec-mech-tag">강화 파생(Hardened)</span>
+                <span>일반 파생은 부모 공개키+체인코드+자식 비밀키 1개 유출 시 <b>부모 비밀키 역산 가능</b> → 계정 레벨(<code>'</code>)에서는 반드시 부모 비밀키를 입력으로 쓰는 Hardened Derivation 적용</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c9-hd:box">Web3 지갑을 비롯한 현대 전자지갑의 핵심은 단 하나의 루트 시드(12~24단어 니모닉)에서 수천 개의 계정·주소 키를 결정적으로 뽑아내는 <b>HD Wallet(BIP-32/39/44)</b>입니다. 타원곡선(secp256k1 등) 덧셈의 준동형성 덕분에 비밀키를 노출하지 않고도 부모 공개키만으로 자식 공개키를 생성(Watch-only 지갑)할 수 있습니다.</p>
+          <p data-cue="c9-hardened:box">단, 일반 파생에서 자식 비밀키 하나와 부모 확장 공개키(<code>xpub</code>)가 함께 유출되면 단순 뺄셈(<code>k<sub>par</sub> = k<sub>i</sub> − I<sub>L</sub> mod n</code>)으로 부모 비밀키 전체가 뚫립니다. <mark>그래서 상위 계층에는 반드시 Hardened 파생(인덱스 ≥ 2<sup>31</sup>)을 적용</mark>해 키 트리를 격리합니다.</p>
+        </div>
+      </section>
+
+      <!-- 9-2. DID·VC와 영지식 선택적 공개(ZKP / BBS+) -->
+      <section id="c9-s2" data-title="9-2 DID · VC와 영지식 선택적 공개(BBS+)">
+        <h2>DID · VC와 영지식 증명(ZKP) 기반 선택적 정보 공개</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">9-2</b>9장. 전자지갑 · 자기주권 신원(SSI) 수학</span>
+                <div class="slide-title" role="heading" aria-level="3">"주민번호 없이 성인임만 증명"하는 BBS+ 서명과 ZKP</div>
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c9-did">
+                  <h4>W3C DID &amp; Verifiable Credentials (신뢰 삼각형)</h4>
+                  <div class="formula">
+                    Issuer(정부/기관) → VC 발급 → Holder(전자지갑) → VP 제시 → Verifier
+                  </div>
+                  <ul>
+                    <li>발급자(Issuer)는 검증 시점에 개입하지 않음 → <b>Phone-Home 추적 방지</b></li>
+                    <li>일반 ECDSA 서명 VC는 매번 동일한 서명값을 제시하므로 여러 검증자가 결탁하면 사용자를 추적(Linkability)할 수 있는 한계 존재</li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c9-zkp">
+                  <h4>BBS+ 서명 &amp; ZKP (Unlinkable Selective Disclosure)</h4>
+                  <div class="formula">
+                    페어링 군 e : 𝔾<sub>1</sub> × 𝔾<sub>2</sub> → 𝔾<sub>T</sub> (BLS12-381)<br>
+                    Prove { (A, e, s, m<sub>hidden</sub>) : e(A, W·g<sub>2</sub><sup>e</sup>) = e(g<sub>1</sub>·h<sub>0</sub><sup>s</sup>·∏h<sub>i</sub><sup>m<sub>i</sub></sup>, g<sub>2</sub>) }
+                  </div>
+                  <ul>
+                    <li><b>선택적 공개</b>: 다중 속성(이름, 생년월일, 주소)에 대한 단일 서명에서 필요한 속성만 공개하고 나머지는 숨김</li>
+                    <li><b>비연결성(Unlinkability)</b>: 제시할 때마다 서명을 무작위화(Zero-Knowledge Proof of Signature) → 두 검증자가 기록을 합쳐도 동일인 추적 불가</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c9-did:box">전자지갑은 암호화폐뿐 아니라 유럽 eIDAS 2.0, 한국 모바일 신분증 같은 <b>분산신원인증(DID/VC)</b>의 핵심 그릇입니다. 발급자(정부)에게 서명된 자격증명(VC)을 내 지갑에 담아두고, 필요할 때 검증자(은행·편의점)에게 직접 제출합니다.</p>
+          <p data-cue="c9-zkp:box">여기서 프라이버시 공학의 꽃이 <b>BBS+ 서명과 영지식 증명(ZKP)</b>입니다. 쌍선형 페어링(BLS12-381) 위에서 서명을 무작위화하여 제시하므로, <mark>내 생년월일이나 신분증 번호를 단 한 글자도 공개하지 않고 "정부가 발급한 유효한 신분증이며 만 19세 이상이다"라는 명제만 수학적으로 증명</mark>하면서도 추적(Linkability)까지 막아냅니다.</p>
+        </div>
+      </section>
+
+      <!-- 9-3. 단일 키 분실의 해법: MPC / TSS 임계값 암호 -->
+      <section id="c9-s3" data-title="9-3 MPC와 TSS: 시드 구문 없는 임계값 서명">
+        <h2>단일 키 분실(No Reset)의 해법: MPC / TSS 임계값 서명</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">9-3</b>9장. 전자지갑 · 분산 키 관리 수학</span>
+                <div class="slide-title" role="heading" aria-level="3">비밀키를 단 한 곳에도 완성하지 않고 서명하는 MPC / TSS</div>
+              </div>
+              <div class="sec-math" data-key="c9-sss">
+                <span class="m-lbl">Shamir's Secret Sharing (t-of-n)</span>
+                f(x) = s + a<sub>1</sub>x + a<sub>2</sub>x<sup>2</sup> + ⋯ + a<sub>t-1</sub>x<sup>t-1</sup> (mod p) &nbsp;⇒&nbsp; s = Σ<sub>j=1..t</sub> y<sub>j</sub> · ∏<sub>m≠j</sub> ( −x<sub>m</sub> / (x<sub>j</sub> − x<sub>m</sub>) ) (라그랑주 보간)
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c9-tss">
+                  <h4>TSS (Threshold Signature Scheme: GG20 / FROST)</h4>
+                  <ul>
+                    <li>단순 비밀분산(SSS)은 서명 시 한 곳에 키 <code>s</code>를 복원해야 해 <b>복원 순간 단일 장애점</b> 발생</li>
+                    <li><b>MPC/TSS</b>는 분산 키 생성(DKG)부터 서명 완료까지 <b>완전한 비밀키 s가 단 한 번도 조립되지 않음</b></li>
+                    <li>예: 2-of-3 지갑(사용자 폰 + 클라우드 백업 + 서비스 서버) → 폰을 잃어버려도 나머지 2개 조각으로 키 리프레시(Proactive Refresh) 및 복구 가능</li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c9-drainer">
+                  <h4>남은 최악의 위협: 서명 피싱 (Blind Signing / Drainer)</h4>
+                  <ul>
+                    <li>MPC로 키 보관 위험을 줄여도, 사용자가 악성 사이트에서 <code>eth_sign</code> / <code>Permit2</code>에 직접 서명하면 자산 전액 탈취</li>
+                    <li>EIP-712(구조화 데이터 서명) + 서명 전 <b>트랜잭션 시뮬레이션(상태 변화 미리보기)</b>이 필수 방어선</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c9-sss:box">전통적인 비수탁 전자지갑의 가장 큰 장벽은 "시드 구문 12단어를 잃어버리면 영구 손실"이라는 점입니다. 이를 극복하는 현대 암호학의 해법이 <b>샤미르의 비밀분산(SSS)</b>에서 발전한 <b>MPC/TSS(임계값 서명)</b>입니다.</p>
+          <p data-cue="c9-tss:box">t-1차 다항식의 상수항에 비밀을 숨기는 라그랑주 보간 원리를 분산 프로토콜(ECDSA용 GG20/CGGMP, Schnorr용 FROST)로 확장하면, <mark>사용자 기기·클라우드·서버가 각자의 비밀 조각(Key Share)만으로 협력해 유효한 단일 서명을 생성하면서도 완전한 비밀키는 우주 어디에도 존재하지 않게</mark> 만듭니다.</p>
+          <p data-cue="c9-drainer:box">그럼에도 사용자가 내용을 읽지 못한 채 악성 요청에 서명하는 <b>Blind Signing(Wallet Drainer)</b>은 암호학만으로 막을 수 없어, 지갑 UI 단계의 트랜잭션 시뮬레이션이 필수입니다.</p>
+        </div>
+      </section>
+
+      <!-- 9-4. 장단점·한계점 및 컨설팅 설계 기준 -->
+      <section id="c9-s4" data-title="9-4 장단점 · 한계점 및 설계 기준">
+        <h2>장단점 · 한계점 및 컨설팅 설계 기준</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">9-4</b>9장. 전자지갑 · 종합 평가</span>
+                <div class="slide-title" role="heading" aria-level="3">자기주권의 힘과 사용자 책임 전가의 경계</div>
+              </div>
+              <div class="sec-grid">
+                <div class="sec-card is-pro" data-key="c9-pro">
+                  <div class="sec-card-head"><span>장점</span><span class="sec-badge">PROS</span></div>
+                  <ul>
+                    <li>플랫폼 종속 없는 <b>자기주권 신원(SSI)</b> 및 자산 소유권</li>
+                    <li>ZKP/BBS+ 결합 시 최소 정보 공개 및 추적 방지(Unlinkability)</li>
+                    <li>MPC/TSS 도입 시 시드 구문 없는 복구·엔터프라이즈 결재 정책 구현</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-con" data-key="c9-con">
+                  <div class="sec-card-head"><span>단점</span><span class="sec-badge">CONS</span></div>
+                  <ul>
+                    <li>시드 구문·가스비·서명 개념 등 일반 대중에게 높은 인지 장벽</li>
+                    <li>모바일 신분증, 빅테크 월렛, 블록체인 지갑 간 표준 파편화</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-limit" data-key="c9-limit">
+                  <div class="sec-card-head"><span>근본 한계</span><span class="sec-badge">LIMIT</span></div>
+                  <ul>
+                    <li><b>복구 불가(No Reset)</b> — 비수탁 모델에서 키 손실 시 구제 수단 부재</li>
+                    <li><b>서명 피싱(Drainer)</b> — 합법적 서명 절차로 위장한 자산 탈취 시 되돌리기 불가</li>
+                  </ul>
+                  <p class="sec-sub">컨설팅 기준: 대중 서비스는 MPC/계정추상화(ERC-4337) + 패스키 결합으로 시드 노출 제거</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c9-pro:box">전자지갑은 단순 로그인을 넘어 신분증, 자격증명, 디지털 자산을 하나의 암호학적 신원 모델로 통합하는 미래형 아키텍처입니다.</p>
+          <p data-cue="c9-con:box">다만 일반 사용자에게 24개 단어를 종이에 적으라고 요구하는 방식은 대중화에 실패했으며, 실무에서는 MPC/TSS나 스마트 컨트랙트 기반 소셜 리커버리로 UX를 추상화하는 추세입니다.</p>
+          <p data-cue="c9-limit:box">이제 일반 웹·모바일 로그인 영역에서 앞선 모든 암호학의 정수를 가장 매끄럽게 통합한 10장 <b>패스키와 FIDO2(WebAuthn/CTAP2)</b>로 시리즈를 마무리합니다.</p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 9장 심화 초안</p>
+        </div>
+      </section>
+
+      <nav class="sec-nav-bar" aria-label="장 이동">
+        <a href="/column/security/auth/ch8-biometrics.html">← 8장. 생체인증</a>
+        <a href="/column/security/auth/ch10-passkey.html">10장. 패스키와 FIDO2 →</a>
+      </nav>
+    </div>
+  </article>
+</body>
+
+</html>

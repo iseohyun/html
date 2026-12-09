@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 보안, 인증, 2채널인증, Out-of-Band, OOB, Dynamic Linking, WYSIWYS, Number Matching, SIM스와핑, MFA피로공격">
+  <meta author="iseohyun">
+
+  <title>3장. 2채널 인증(Out-of-Band &amp; 거래 서명): 보안 컨설팅 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <script src="/modules/script.js" defer></script>
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/security/slides-security.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+
+<body>
+  <tags>보안, 인증, 2채널인증, OOB, Dynamic Linking, WYSIWYS, Number Matching, SS7, SIM스와핑, MFA피로공격</tags>
+  <article>
+    <div class="slides-doc" data-page="security-auth-ch3" lang="ko">
+      <h1 class="sl-chapter">3장. 2채널 인증 (Out-of-Band &amp; Transaction Signing)</h1>
+
+      <!-- 3-1. 채널 분리 모델: 2FA와의 구조적 차이 -->
+      <section id="c3-s1" data-title="3-1 채널 분리 모델과 2FA의 구분">
+        <h2>채널 분리 모델: 2차인증과 무엇이 다른가</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">3-1</b>3장. 2채널 인증 · 아키텍처 원리</span>
+                <div class="slide-title" role="heading" aria-level="3">신뢰 경계(Trust Boundary)를 통신 경로 단위로 격리</div>
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c3-model">
+                  <h4>In-Band vs Out-of-Band (OOB) 위협 모델</h4>
+                  <div class="formula">
+                    C₁ (Primary): PC 브라우저 ↔ 서버 (악성코드·MITB 감염 가정)<br>
+                    C₂ (Secondary): 이동통신망(SMS/ARS) 또는 암호화 푸시(APNs/FCM)
+                  </div>
+                  <ul>
+                    <li><b>2차인증(2FA)</b>은 인증 <u>요소(Factor)</u>의 독립성을 요구</li>
+                    <li><b>2채널 인증(OOB)</b>은 <u>전송 경로(Channel)와 실행 단말</u>의 물리적 분리를 요구</li>
+                    <li>목적: 주 단말이 <b>MITB(Man-in-the-Browser)</b>로 화면이 변조되어도, 제2의 독립 화면에서 거래 내역을 검증</li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c3-collapse">
+                  <h4>모바일 단일 기기에서의 채널 붕괴 (Channel Collapse)</h4>
+                  <ul>
+                    <li>스마트폰 웹/앱에서 거래하면서 <b>같은 폰으로 SMS/푸시</b>를 받으면 C₁과 C₂가 동일 OS 커널로 합쳐짐</li>
+                    <li>악성 앱이 접근성 권한(Accessibility)이나 SMS 읽기 권한을 탈취하면 <b>2채널 방어선이 동시에 무너짐</b></li>
+                    <li>해결: 별도 보안영역(TEE)의 하드웨어 키 서명과 결합해야 진정한 독립성 유지</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c3-model:box">2채널 인증(Out-of-Band Authentication)의 핵심 가정은 대담합니다. <b>"사용자가 지금 거래를 입력하는 PC 브라우저는 이미 악성코드(MITB)에 감염되었을 수 있다"</b>고 전제합니다. 따라서 주 채널(C₁)을 신뢰하지 않고, 완전히 분리된 제2의 통신망과 단말(C₂)로 최종 확인을 요청합니다.</p>
+          <p data-cue="c3-collapse:box">하지만 모바일 시대가 되면서 컨설팅 현장에서 가장 많이 지적되는 문제가 <mark>채널 붕괴(Channel Collapse)</mark>입니다. 스마트폰 앱에서 송금을 누르고 같은 스마트폰으로 SMS를 받으면 통신망만 다를 뿐 최종 수신 단말이 같아져, 단말 감염 시 2채널의 의미가 사라집니다.</p>
+        </div>
+      </section>
+
+      <!-- 3-2. Dynamic Linking과 WYSIWYS, Number Matching 수학 -->
+      <section id="c3-s2" data-title="3-2 Dynamic Linking과 Number Matching">
+        <h2>Dynamic Linking과 Number Matching의 수학적 원리</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">3-2</b>3장. 2채널 인증 · 거래 무결성 바인딩</span>
+                <div class="slide-title" role="heading" aria-level="3">거래 금액과 수취인을 암호학적으로 묶는 Dynamic Linking</div>
+              </div>
+              <div class="sec-math" data-key="c3-dl">
+                <span class="m-lbl">PSD2 RTS 동적 연결</span>
+                AuthCode = MAC<sub>K</sub>( H( Amount ∥ Payee ∥ Currency ∥ Nonce ) ) &nbsp; 또는 &nbsp; Sig<sub>sk</sub>( H(TxPayload ∥ Challenge) )
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c3-wysiwys">
+                  <h4>WYSIWYS (What You See Is What You Sign)</h4>
+                  <ul>
+                    <li>단순 "로그인 승인" 푸시는 MITB가 수취인 계좌를 바꿔치기해도 막지 못함</li>
+                    <li><b>Dynamic Linking</b>: 인증 코드 자체를 특정 거래(금액·수취인)의 해시에 수학적으로 결합 → 파라미터가 1바이트라도 바뀌면 서명 검증 실패</li>
+                    <li>유럽 PSD2(강력한 고객 인증, SCA)의 필수 법적·기술적 요건</li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c3-nm">
+                  <h4>Number Matching (Push 피로 공격 방어)</h4>
+                  <div class="formula">
+                    P<sub>guess</sub>(2-digit) = 1 / 100 = 1% &nbsp; | &nbsp; 1회 실패 시 세션 폐기
+                  </div>
+                  <ul>
+                    <li>주 화면(C₁)에 2자리 난수(00~99) 표시 → 보조 기기(C₂) 푸시 창에 <b>직접 입력</b>해야 승인</li>
+                    <li>습관적 '예(Approve)' 클릭(MFA Fatigue)을 차단하고, 사용자가 실제로 C₁ 화면을 보고 있음을 증명</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c3-dl:box">단순히 "지금 로그인하시겠습니까? [예]"를 띄우는 2채널 인증은 고도화된 금융 악성코드에 취약합니다. 이를 해결하는 암호학적 표준이 유럽 PSD2에서 의무화한 <b>Dynamic Linking(동적 연결)</b>입니다.</p>
+          <p data-cue="c3-wysiwys:box">인증 코드나 전자서명을 생성할 때 <b>거래 금액, 수취인 계좌, 통화, 일회용 Nonce의 해시값</b>을 입력으로 강제 포함합니다. 만약 PC의 악성코드가 전송 도중 수취인 계좌를 바꾸면 서버의 MAC/서명 검증이 수학적으로 실패합니다. 즉 <mark>보조 화면에서 눈으로 본 그대로만 서명된다(WYSIWYS)</mark>는 보장입니다.</p>
+          <p data-cue="c3-nm:box">또한 최근 Microsoft·Google이 기본 도입한 <b>Number Matching</b>은 단순 '승인' 버튼 대신 PC 화면의 2자리 숫자를 폰에 직접 입력하게 함으로써, 공격자가 승인 푸시를 수십 번 폭격해도 실수로 승인할 확률을 0에 가깝게 떨어뜨립니다.</p>
+        </div>
+      </section>
+
+      <!-- 3-3. 통신망 취약점과 공격 모델 -->
+      <section id="c3-s3" data-title="3-3 통신망 공격: SS7, SIM 스와핑, 피로 공격">
+        <h2>공격 모델: SMS 채널의 구조적 붕괴와 피로 공격</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">3-3</b>3장. 2채널 인증 · 위협 분석</span>
+                <div class="slide-title" role="heading" aria-level="3">왜 NIST는 SMS 기반 2채널 인증을 제한적(Restricted)으로 분류했는가</div>
+              </div>
+              <div class="sec-proto is-3" data-key="c3-attacks">
+                <div class="sec-step">
+                  <span class="step-no">공격 1 · 통신사 사회공학</span>
+                  <b>SIM 스와핑 (SIM Swap)</b>
+                  <p>공격자가 피해자 명의로 유심을 재발급/번호이동 → 모든 SMS·ARS 인증이 공격자 폰으로 라우팅</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">공격 2 · 신호망 프로토콜</span>
+                  <b>SS7 / Diameter 하이재킹</b>
+                  <p>1970년대 설계된 통신사 간 로밍 신호망(SS7)은 발신자 인증이 취약 → <code>UpdateLocation</code> 조작으로 SMS 가로채기</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">공격 3 · 심리적 소진</span>
+                  <b>MFA 피로 공격 (Push Bombing)</b>
+                  <p>탈취한 PW로 새벽 시간대에 앱 푸시를 수십 회 반복 발송 → 귀찮음·혼란을 유발해 '승인' 유도 (Uber 등 실제 침해 사례)</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c3-nist">
+                <span class="sec-mech-tag">NIST SP 800-63B</span>
+                <span>PSTN(SMS/음성) OOB는 전송 구간 암호화 부재 및 SIM 스와핑 위험으로 <b>Restricted Authenticator</b> 분류 → 앱 기반 암호화 푸시 + Number Matching 권장</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c3-attacks:box">2채널 인증에서 가장 많이 쓰이지만 가장 취약한 채널이 <b>SMS와 ARS</b>입니다. 첫째, 통신사 고객센터를 속여 유심을 가로채는 <b>SIM 스와핑</b>. 둘째, 통신사 간 신호망 프로토콜인 <b>SS7/Diameter의 인증 부재</b>를 악용한 위치 정보 위조. 셋째, 암호화된 앱 푸시라 하더라도 단순 승인 버튼만 있으면 새벽에 수십 번 알림을 보내 사용자를 지치게 만드는 <b>MFA 피로 공격</b>이 실제 대형 침해 사고로 이어졌습니다.</p>
+          <p data-cue="c3-nist:box">그래서 미국 NIST SP 800-63B 가이드라인은 <mark>SMS 기반 OOB 인증을 '제한적(Restricted)'으로 분류</mark>하고, 반드시 암호화된 앱 푸시 + Number Matching + 컨텍스트(접속 지역·기기명) 표시로 전환할 것을 권고합니다.</p>
+        </div>
+      </section>
+
+      <!-- 3-4. 장단점·한계점 및 컨설팅 설계 기준 -->
+      <section id="c3-s4" data-title="3-4 장단점 · 한계점 및 설계 기준">
+        <h2>장단점 · 한계점 및 컨설팅 설계 기준</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">3-4</b>3장. 2채널 인증 · 종합 평가</span>
+                <div class="slide-title" role="heading" aria-level="3">2채널 인증의 실무 트레이드오프와 올바른 설계</div>
+              </div>
+              <div class="sec-grid">
+                <div class="sec-card is-pro" data-key="c3-pro">
+                  <div class="sec-card-head"><span>장점</span><span class="sec-badge">PROS</span></div>
+                  <ul>
+                    <li>PC 감염(MITB) 상황에서도 독립 화면으로 거래 위변조 탐지</li>
+                    <li>Dynamic Linking 결합 시 <b>거래 단위 무결성(WYSIWYS)</b> 보장</li>
+                    <li>별도 하드웨어 토큰 배포 없이 기존 스마트폰으로 구축</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-con" data-key="c3-con">
+                  <div class="sec-card-head"><span>단점</span><span class="sec-badge">CONS</span></div>
+                  <ul>
+                    <li>SMS/ARS 발송 과금 및 해외 로밍·통신 장애 시 인증 불능</li>
+                    <li>모바일 단일 기기 거래 시 <b>채널 붕괴(Channel Collapse)</b> 발생</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-limit" data-key="c3-limit">
+                  <div class="sec-card-head"><span>근본 한계</span><span class="sec-badge">LIMIT</span></div>
+                  <ul>
+                    <li>외부 통신사·푸시 게이트웨이(APNs/FCM) 가용성 및 보안에 종속</li>
+                    <li>Origin Binding이 없으면 여전히 리버스 프록시 피싱에 취약</li>
+                  </ul>
+                  <p class="sec-sub">컨설팅 기준: SMS 폐기 지향, 앱 푸시 + Number Matching + 거래 상세 표시</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c3-pro:box">2채널 인증은 고액 금융 이체나 중요 설정 변경처럼 <b>거래 내용 자체를 사용자가 한 번 더 눈으로 확인해야 하는 구간</b>에서 매우 강력합니다.</p>
+          <p data-cue="c3-con:box">다만 SMS 과금과 해외 로밍 장애, 그리고 스마트폰 단일 기기에서 발생하는 채널 붕괴 문제를 반드시 인지하고 설계해야 합니다.</p>
+          <p data-cue="c3-limit:box">결국 통신망에 의존하는 2채널 인증을 넘어, <b>수학적 서명만으로 신원과 부인방지를 완결</b>하려는 정통 암호학의 접근이 4장의 공개키 인증서(PKI)입니다.</p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 3장 심화 초안</p>
+        </div>
+      </section>
+
+      <nav class="sec-nav-bar" aria-label="장 이동">
+        <a href="/column/security/auth/ch2-otp-2fa.html">← 2장. OTP와 2차인증</a>
+        <a href="/column/security/auth/ch4-pki.html">4장. 공개키·비밀키 인증서 →</a>
+      </nav>
+    </div>
+  </article>
+</body>
+
+</html>

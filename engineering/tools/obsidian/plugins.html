@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, Obsidian, 옵시디언, 커뮤니티 플러그인, 제한된 모드, Dataview, Templater, BRAT">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>커뮤니티 플러그인 설치: Obsidian - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+</head>
+
+<body>
+  <tags>Obsidian, 옵시디언, 커뮤니티 플러그인, Dataview, Templater, BRAT, 수동 설치</tags>
+  <article>
+    <div class="simple-box">
+      <strong>Obsidian(옵시디언)</strong>의 핵심 강점은 커뮤니티 플러그인을 통한 확장성입니다.
+      기본 코어 플러그인 외에 <code>Dataview</code>, <code>Templater</code>, 자동 동기화 도구 등을 설치하고 관리하는 단계별 가이드입니다.
+    </div>
+
+    <h1>커뮤니티 플러그인 설치 5단계</h1>
+
+    <h2>1단계: 커뮤니티 플러그인 메뉴 이동</h2>
+    <ol>
+      <li>옵시디언 화면 좌측 하단의 <strong>톱니바퀴 아이콘(설정)</strong>을 클릭합니다(단축키: Windows <code>Ctrl + ,</code> / macOS <code>Cmd + ,</code>).</li>
+      <li>설정 왼쪽 목록에서 <strong>커뮤니티 플러그인(Community plugins)</strong> 탭을 선택합니다.</li>
+    </ol>
+
+    <h2>2단계: 제한된 모드(Restricted Mode) 해제</h2>
+    <p>
+      옵시디언은 보안과 악성 코드 방지를 위해 기본적으로 외부 코드 실행을 차단하는 <strong>제한된 모드</strong>가 켜져 있습니다.
+    </p>
+    <ol>
+      <li>상단의 <strong>제한된 모드(Restricted Mode)</strong> 옆 <strong>해제(Turn off)</strong> 버튼을 클릭합니다.</li>
+      <li>경고 팝업에서 <strong>제한된 모드 끄기</strong>를 선택합니다.</li>
+    </ol>
+    <p><em>보안 참고:</em> 옵시디언 팀이 스토어 등록 시 1차 검수를 거치지만 제3자가 작성한 코드이므로, 다운로드 수가 많고 꾸준히 유지보수되는 플러그인 위주로 설치하는 것을 권장합니다.</p>
+
+    <h2>3단계: 플러그인 탐색 및 검색</h2>
+    <ol>
+      <li>제한된 모드가 해제되면 활성화되는 <strong>탐색(Browse)</strong> 버튼을 클릭합니다.</li>
+      <li>검색창에 원하는 플러그인 이름(예: <code>Dataview</code>, <code>Templater</code>, <code>Calendar</code>)을 영문으로 입력합니다.</li>
+      <li>목록에서 항목을 선택해 설치 수, 최근 업데이트 날짜, 사용 설명서(README)를 확인합니다.</li>
+    </ol>
+
+    <h2>4단계: 설치 및 활성화</h2>
+    <ol>
+      <li>상세 화면 우측 상단의 <strong>설치(Install)</strong>를 클릭합니다.</li>
+      <li>설치 완료 후 바뀌는 <strong>활성화(Enable)</strong> 버튼을 반드시 눌러야 실제로 동작합니다.</li>
+    </ol>
+
+    <h2>5단계: 플러그인 옵션 구성</h2>
+    <ul>
+      <li>활성화 직후 표시되는 <strong>옵션(Options)</strong> 버튼 또는 설정 좌측 하단의 <strong>커뮤니티 플러그인</strong> 목록에서 템플릿 경로, 단축키, 레이아웃 등 세부 옵션을 조정합니다.</li>
+    </ul>
+
+    <h1>업데이트 및 제거 관리</h1>
+    <ul>
+      <li><strong>일괄 업데이트 확인</strong>: <code>설정 &rarr; 커뮤니티 플러그인</code>의 <strong>업데이트 확인(Check for updates)</strong> 버튼으로 설치된 플러그인의 새 버전을 한 번에 확인하고 갱신할 수 있습니다.</li>
+      <li><strong>비활성화 및 삭제</strong>: 사용하지 않는 플러그인은 스위치를 끄거나 <strong>제거(Uninstall)</strong> 버튼으로 삭제합니다.</li>
+    </ul>
+
+    <h1>수동 설치 (GitHub 릴리즈 직접 배치)</h1>
+    <p>
+      공식 스토어에 아직 등록되지 않은 베타 플러그인이거나 GitHub 릴리즈 파일을 직접 받아 설치해야 할 때 사용합니다.
+    </p>
+    <ol>
+      <li>옵시디언 보관소(Vault) 루트 폴더에서 <code>.obsidian/plugins/</code> 경로로 이동합니다(숨김 폴더 표시 필요).</li>
+      <li>플러그인 이름으로 새 하위 폴더를 만듭니다(예: <code>.obsidian/plugins/my-plugin/</code>).</li>
+      <li>릴리즈에서 받은 <code>main.js</code>, <code>manifest.json</code>, <code>styles.css</code> 파일을 해당 폴더에 복사합니다.</li>
+      <li><code>설정 &rarr; 커뮤니티 플러그인</code>에서 <strong>플러그인 다시 로드</strong>를 누른 뒤 활성화합니다.</li>
+    </ol>
+    <p><em>팁:</em> 베타 플러그인을 자주 시험한다면 <strong>BRAT</strong> 커뮤니티 플러그인을 설치해 GitHub 저장소 URL만으로 간편하게 설치·업데이트할 수 있습니다.</p>
+  </article>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>C union의 위험성을 극복한 Rust enum(태그드 유니언) 메모리 구조</title>
+  <desc>각 배리언트마다 서로 다른 타입의 데이터를 담으면서도 앞부분의 판별자(Tag)로 어떤 상태인지 안전하게 식별하는 Rust 열거형의 메모리 레이아웃과 니치 최적화를 설명합니다.</desc>
+  <rect width="960" height="440" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="20" y="20" width="430" height="400" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="235" y="50" text-anchor="middle" font-size="15.5" font-weight="800" fill="#4c1d95">상태마다 다른 데이터를 품는 enum</text>
+
+  <rect x="40" y="70" width="390" height="156" rx="9" fill="#0f172a"/>
+  <g font-family="'D2Coding', monospace" font-size="12">
+    <text x="58" y="98" fill="#c084fc">enum <tspan fill="#67e8f9">Event</tspan> <tspan fill="#cbd5e1">{</tspan></text>
+    <text x="58" y="124" fill="#cbd5e1">  Quit,                       <tspan fill="#94a3b8">// Tag = 0 (데이터 없음)</tspan></text>
+    <text x="58" y="150" fill="#cbd5e1">  Move { x: <tspan fill="#67e8f9">i32</tspan>, y: <tspan fill="#67e8f9">i32</tspan> },     <tspan fill="#93c5fd">// Tag = 1 (익명 구조체 8B)</tspan></text>
+    <text x="58" y="176" fill="#cbd5e1">  Write(<tspan fill="#67e8f9">String</tspan>),              <tspan fill="#86efac">// Tag = 2 (String 24B)</tspan></text>
+    <text x="58" y="202" fill="#cbd5e1">}</text>
+  </g>
+
+  <rect x="40" y="242" width="390" height="158" rx="9" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="58" y="270" font-size="13" font-weight="800" fill="#5b21b6">왜 Java 클래스 계층이나 C union보다 뛰어난가?</text>
+  <text x="58" y="296" font-size="11.5" fill="#334155">· <tspan font-weight="700" fill="#b91c1c">C union</tspan> : 현재 어떤 멤버가 들어 있는지 태그가 없어 오독 위험</text>
+  <text x="58" y="320" font-size="11.5" fill="#334155">· <tspan font-weight="700" fill="#b45309">Java 상속</tspan> : 하위 클래스마다 개별 힙 할당 + 포인터 간접 참조 발생</text>
+  <text x="58" y="344" font-size="11.5" fill="#065f46">· <tspan font-weight="700">Rust enum</tspan> : 단일 연속 스택 슬롯에 [태그 + 최대 페이로드] 인라인 배치!</text>
+  <text x="58" y="370" font-size="11.5" fill="#065f46">· 패턴 매칭 없이는 내부 필드에 절대 임의 접근 불가 (100% 타입 안전)</text>
+
+  <rect x="474" y="20" width="466" height="400" rx="12" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
+  <text x="707" y="50" text-anchor="middle" font-size="15.5" font-weight="800" fill="#065f46">실제 스택 메모리 배치 (Tagged Union)</text>
+
+  <text x="496" y="84" font-size="12.5" font-weight="800" fill="#334155">① Event::Quit 상태</text>
+  <rect x="496" y="94" width="84" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="538" y="119" text-anchor="middle" font-family="'D2Coding', monospace" font-size="12" font-weight="800" fill="#4c1d95">Tag = 0</text>
+  <rect x="586" y="94" width="332" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="752" y="119" text-anchor="middle" font-size="11.5" fill="#64748b">(미사용 패딩 영역 — 최대 크기 맞춤)</text>
+
+  <text x="496" y="160" font-size="12.5" font-weight="800" fill="#334155">② Event::Move { x: 10, y: 20 } 상태</text>
+  <rect x="496" y="170" width="84" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="538" y="195" text-anchor="middle" font-family="'D2Coding', monospace" font-size="12" font-weight="800" fill="#1e40af">Tag = 1</text>
+  <rect x="586" y="170" width="160" height="40" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="666" y="195" text-anchor="middle" font-family="'D2Coding', monospace" font-size="12" font-weight="700" fill="#1d4ed8">x: 10 (4B) │ y: 20 (4B)</text>
+  <rect x="752" y="170" width="166" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="835" y="195" text-anchor="middle" font-size="11.5" fill="#64748b">(미사용 16B)</text>
+
+  <text x="496" y="236" font-size="12.5" font-weight="800" fill="#334155">③ Event::Write(String) 상태</text>
+  <rect x="496" y="246" width="84" height="40" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="538" y="271" text-anchor="middle" font-family="'D2Coding', monospace" font-size="12" font-weight="800" fill="#065f46">Tag = 2</text>
+  <rect x="586" y="246" width="332" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="752" y="271" text-anchor="middle" font-family="'D2Coding', monospace" font-size="12" font-weight="700" fill="#065f46">ptr (8B) │ len (8B) │ cap (8B)  = 24B</text>
+
+  <rect x="496" y="308" width="422" height="92" rx="9" fill="#0f172a"/>
+  <text x="514" y="334" font-size="12.5" font-weight="800" fill="#fde047">✦ 니치 최적화 (Null Pointer Optimization)</text>
+  <text x="514" y="358" font-family="'D2Coding', monospace" font-size="11.8" fill="#86efac">size_of::&lt;&amp;i32&gt;() == 8B   │   size_of::&lt;Option&lt;&amp;i32&gt;&gt;() == 8B !</text>
+  <text x="514" y="382" font-size="11.2" fill="#cbd5e1">참조(&amp;T)는 절대 0(NULL)일 수 없으므로, 0x00 비트 패턴을 None 태그로 재활용해 추가 용량 0!</text>
+</svg>

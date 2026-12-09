@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 보안, 인증, 비밀저장공간, 패스워드매니저, Zero-Knowledge, AEAD, AES-GCM, XChaCha20, CSPRNG, Envelope Encryption">
+  <meta author="iseohyun">
+
+  <title>6장. 비밀저장공간과 패스워드 매니저(Zero-Knowledge Vault): 보안 컨설팅 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <script src="/modules/script.js" defer></script>
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/security/slides-security.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+
+<body>
+  <tags>보안, 인증, 비밀저장공간, 패스워드매니저, Keychain, Zero-Knowledge, AEAD, AES-GCM, CSPRNG, Envelope Encryption</tags>
+  <article>
+    <div class="slides-doc" data-page="security-auth-ch6" lang="ko">
+      <h1 class="sl-chapter">6장. 비밀저장공간과 패스워드 매니저 (Zero-Knowledge Vault)</h1>
+
+      <!-- 6-1. Zero-Knowledge Vault 키 계층 아키텍처 -->
+      <section id="c6-s1" data-title="6-1 Zero-Knowledge Vault 키 계층 구조">
+        <h2>Zero-Knowledge Vault 키 계층 아키텍처</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">6-1</b>6장. 비밀저장공간 · 클라우드 동기화 암호화</span>
+                <div class="slide-title" role="heading" aria-level="3">서버 운영자조차 내 금고를 열 수 없게 만드는 키 분리 설계</div>
+              </div>
+              <div class="sec-proto" data-key="c6-hierarchy">
+                <div class="sec-step">
+                  <span class="step-no">LAYER 1 · 마스터 입력</span>
+                  <b>Master PW (+ Secret Key)</b>
+                  <p>사용자 기억 비밀번호 + 기기 고유 128-bit <code>Secret Key</code>(2SKD, 1Password 방식) 결합</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">LAYER 2 · 키 유도</span>
+                  <b>Argon2id / PBKDF2</b>
+                  <p>마스터 입력에서 <code>Master Key(MK)</code> 유도 후 <b>HKDF</b>로 <code>Auth Key</code>와 <code>KEK</code>를 암호학적으로 분리</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">LAYER 3 · 봉투 암호화</span>
+                  <b>KEK → DEK 언래핑</b>
+                  <p>금고 데이터 암호화 키(<code>DEK</code>)를 <code>KEK</code>로 감싸 저장(Envelope Encryption) → 마스터 PW 변경 시 DEK만 재래핑</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">LAYER 4 · 서버 전송</span>
+                  <b>Ciphertext Blob 동기화</b>
+                  <p>서버는 오직 <code>Auth Key</code> 해시와 암호화된 Vault Blob만 수신. 복호화 키는 단말 메모리에서만 존재</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c6-2skd">
+                <span class="sec-mech-tag">2SKD 방어력</span>
+                <span>서버 Vault Blob이 통째로 유출(예: LastPass 사고)되어도, 클라우드에 없는 128-bit <code>Secret Key</code>가 결합되어 있으면 오프라인 크래킹이 수학적으로 불가능</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c6-hierarchy:box">패스워드 매니저와 브라우저 키체인의 핵심은 <b>Zero-Knowledge(영지식) 아키텍처</b>입니다. 서버가 마스터 비밀번호를 알면 클라우드 침해 시 전 세계 사용자의 비밀번호가 한 번에 털립니다. 따라서 클라이언트에서 KDF로 유도한 키를 <b>서버 인증용(Auth Key)</b>과 <b>금고 복호화용(KEK)</b>으로 엄격히 분리하고, KEK는 절대 서버로 전송하지 않습니다.</p>
+          <p data-cue="c6-2skd:box">특히 2022년 LastPass 침해 사고 이후 업계의 모범 사례로 주목받은 것이 <mark>2SKD(Two-Secret Key Derivation)</mark>입니다. 마스터 비밀번호만으로 KEK를 만들면 Vault Blob 유출 시 오프라인 사전 공격에 노출되지만, 기기에만 저장된 128비트 Secret Key를 HKDF에 함께 섞으면 Blob이 털려도 크래킹이 원천 봉쇄됩니다.</p>
+        </div>
+      </section>
+
+      <!-- 6-2. CSPRNG 난수 생성과 AEAD 인증 암호화 수학 -->
+      <section id="c6-s2" data-title="6-2 CSPRNG와 AEAD(AES-GCM / XChaCha20-Poly1305)">
+        <h2>CSPRNG 난수 생성과 AEAD 암호화의 수학적 원리</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">6-2</b>6장. 비밀저장공간 · 암호학적 프리미티브</span>
+                <div class="slide-title" role="heading" aria-level="3">완전 난수 생성(CSPRNG)과 기밀성·무결성 동시 보장(AEAD)</div>
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c6-csprng">
+                  <h4>CSPRNG (예측 불가능한 난수 생성)</h4>
+                  <div class="formula">
+                    H<sub>20char</sub> = 20 · log<sub>2</sub>(94) ≈ 131.1 bits (균등 분포)
+                  </div>
+                  <ul>
+                    <li>OS 커널 엔트로피 풀(하드웨어 열잡음·인터럽트 지터)로 시드 초기화 후 <b>ChaCha20-DRBG / CTR-DRBG</b>로 스트림 생성</li>
+                    <li>일반 <code>Math.random()</code>(LCG/XorShift)은 몇 개의 출력만으로 내부 상태 역산 가능 → 절대 사용 금지</li>
+                    <li><b>Rejection Sampling</b>으로 문자셋 매핑 시 Modulo Bias(나머지 편향) 제거</li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c6-aead">
+                  <h4>AEAD: AES-256-GCM / XChaCha20-Poly1305</h4>
+                  <div class="formula">
+                    (C, T) = AEAD_Enc(DEK, Nonce, Plaintext, AAD)<br>
+                    GCM Tag: T = GHASH<sub>H</sub>(AAD, C) ⊕ E<sub>K</sub>(J<sub>0</sub>) &nbsp; in GF(2<sup>128</sup>)
+                  </div>
+                  <ul>
+                    <li><b>기밀성 + 무결성 동시 보장</b>: 암호문이나 메타데이터(AAD: 계정 ID·버전)가 1비트라도 변조되면 복호화 자체를 거부(Padding Oracle·변조 공격 차단)</li>
+                    <li><b>Nonce 재사용 치명성</b>: AES-GCM(96-bit Nonce)에서 동일 키로 Nonce 재사용 시 GHASH 키 H 복구 → 192-bit Nonce를 쓰는 <b>XChaCha20-Poly1305</b>가 랜덤 Nonce 충돌 방어에 유리</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c6-csprng:box">비밀저장공간이 인간을 이기는 이유는 <b>CSPRNG(암호학적 안전 의사난수 생성기)</b>로 만든 128비트 이상의 진정한 균등 분포 난수를 사이트마다 독립적으로 부여하기 때문입니다. 이때 <code>rand() % N</code>처럼 단순 나머지 연산을 쓰면 문자별 확률 편향(Modulo Bias)이 생기므로 반드시 기각 샘플링(Rejection Sampling)을 적용합니다.</p>
+          <p data-cue="c6-aead:box">저장된 금고 항목은 단순 AES-CBC가 아니라 <b>AEAD(인증된 암호화)</b>로 보호합니다. <mark>AES-GCM은 갈루아 유한체 GF(2<sup>128</sup>) 위의 다항식 해시(GHASH)로 인증 태그를 생성</mark>해, 공격자가 서버의 암호화된 Vault 메타데이터(AAD)를 다른 사용자의 항목으로 바꿔치기하는 공격까지 수학적으로 차단합니다.</p>
+        </div>
+      </section>
+
+      <!-- 6-3. 위협 모델: 인포스틸러, 메타데이터 노출, 자동입력 피싱 -->
+      <section id="c6-s3" data-title="6-3 위협 모델: 인포스틸러와 브라우저 경계">
+        <h2>위협 모델: 메모리 스크래핑과 브라우저 자동입력 경계</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">6-3</b>6장. 비밀저장공간 · 실전 공격 표면</span>
+                <div class="slide-title" role="heading" aria-level="3">암호학이 완벽해도 단말 메모리와 메타데이터가 뚫린다</div>
+              </div>
+              <div class="sec-proto is-3" data-key="c6-threats">
+                <div class="sec-step">
+                  <span class="step-no">위협 1 · 단말 침해</span>
+                  <b>인포스틸러 (Infostealer)</b>
+                  <p>크롬·엣지 브라우저의 로컬 저장소(DPAPI/Keychain)는 OS 로그인 사용자 권한으로 실행된 악성코드가 <b>일괄 복호화·탈취</b> 가능</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">위협 2 · 메타데이터 누출</span>
+                  <b>URL 평문 저장 설계</b>
+                  <p>일부 매니저가 동기화·아이콘 표시를 위해 <b>웹사이트 URL을 암호화하지 않고 평문 저장</b> → Vault 유출 시 피해자의 은행·자산 목록 노출</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">위협 3 · DOM 악용</span>
+                  <b>자동입력(Autofill) 훔치기</b>
+                  <p>XSS나 숨겨진 <code>&lt;input type="password"&gt;</code> 필드가 자동입력된 비밀번호를 JS로 탈취 → 클릭 시에만 채우는(Click-to-fill) 정책 필수</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c6-dpapi">
+                <span class="sec-mech-tag">OS 경계 한계</span>
+                <span>Windows DPAPI / macOS Keychain은 '타 사용자·오프라인 디스크 탈취'는 막지만, <b>동일 OS 세션에서 실행된 악성 프로세스</b>에 대해서는 별도 마스터 잠금·App-Bound Encryption 없이는 취약</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c6-threats:box">비밀저장공간의 암호학적 이론은 매우 탄탄하지만, 실제 침해 사고는 <b>암호화 바깥의 경계</b>에서 터집니다. 대표적인 것이 RedLine·Lumma 같은 <b>인포스틸러 악성코드</b>입니다. 사용자가 PC에 로그인해 있는 동안 브라우저는 편의상 로컬 암호화 키를 OS에서 자동으로 얻어오므로, 같은 권한으로 실행된 악성코드가 브라우저에 저장된 수백 개의 비밀번호를 1초 만에 덤프해 갑니다.</p>
+          <p data-cue="c6-dpapi:box">그래서 크롬도 최근 <b>App-Bound Encryption(관리자 권한 서비스 바인딩)</b>을 도입해 방어를 강화하고 있으며, 전용 패스워드 매니저는 <mark>URL 메타데이터까지 전부 AEAD로 암호화하고, 일정 시간 미사용 시 메모리에서 복호화 키를 즉시 제로화(Zeroize)</mark>해야 합니다.</p>
+        </div>
+      </section>
+
+      <!-- 6-4. 장단점·한계점 및 컨설팅 설계 기준 -->
+      <section id="c6-s4" data-title="6-4 장단점 · 한계점 및 설계 기준">
+        <h2>장단점 · 한계점 및 컨설팅 설계 기준</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">6-4</b>6장. 비밀저장공간 · 종합 평가</span>
+                <div class="slide-title" role="heading" aria-level="3">현존 비밀번호 환경에서의 가장 현실적인 최선책</div>
+              </div>
+              <div class="sec-grid">
+                <div class="sec-card is-pro" data-key="c6-pro">
+                  <div class="sec-card-head"><span>장점</span><span class="sec-badge">PROS</span></div>
+                  <ul>
+                    <li>사이트별 128-bit+ 고유 난수 적용 → Credential Stuffing 원천 차단</li>
+                    <li>정확한 Origin/eTLD+1 대조 자동입력으로 <b>유사 도메인 피싱 방어</b></li>
+                    <li>기존 모든 웹사이트의 서버 수정 없이 사용자 측에서 즉시 도입 가능</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-con" data-key="c6-con">
+                  <div class="sec-card-head"><span>단점</span><span class="sec-badge">CONS</span></div>
+                  <ul>
+                    <li>OS·브라우저 생태계(Apple ↔ Google ↔ Windows) 간 교차 동기화 파편화</li>
+                    <li>공용 PC·제한된 망분리 환경에서의 접근성 저하</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-limit" data-key="c6-limit">
+                  <div class="sec-card-head"><span>근본 한계</span><span class="sec-badge">LIMIT</span></div>
+                  <ul>
+                    <li><b>단일 금고 집중 리스크</b> — 마스터 키 탈취·인포스틸러 감염 시 전 계정 동시 노출</li>
+                    <li>여전히 <b>서버 DB에 공유 비밀(비밀번호 해시)</b>이 남아 있는 레거시 구조</li>
+                  </ul>
+                  <p class="sec-sub">컨설팅 기준: 전사 Zero-Knowledge 매니저(2SKD+Argon2id) 배포 + 자동입력 수동 확인</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c6-pro:box">패스키로 완전히 전환되기 전 과도기인 현재, 기업과 개인에게 가장 투자 대비 효과가 높은 보안 조치는 <b>Zero-Knowledge 패스워드 매니저의 전사 도입</b>입니다.</p>
+          <p data-cue="c6-con:box">다만 OS 기본 브라우저 저장소는 인포스틸러 표적이 되기 쉬우므로, 기업 환경에서는 별도 마스터 잠금과 감사 로그를 지원하는 엔터프라이즈 매니저가 권장됩니다.</p>
+          <p data-cue="c6-limit:box">한편 모바일 앱 환경에서는 매번 긴 비밀번호나 매니저를 호출하는 것조차 번거로워, 7장의 <b>패턴인증과 6자리 PIN(기기 바인딩)</b>이라는 독자적 진화가 이루어졌습니다.</p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 6장 심화 초안</p>
+        </div>
+      </section>
+
+      <nav class="sec-nav-bar" aria-label="장 이동">
+        <a href="/column/security/auth/ch5-oauth2.html">← 5장. OAuth 2.0과 OIDC</a>
+        <a href="/column/security/auth/ch7-pattern-pin.html">7장. 패턴인증과 6자리 PIN →</a>
+      </nav>
+    </div>
+  </article>
+</body>
+
+</html>

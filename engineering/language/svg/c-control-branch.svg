@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>C 조건 분기(if · 삼항 · switch break/Fall-through)와 CPU 파이프라인 분기 비용 비교</title>
+  <desc>좌측은 if-else 양갈래 분기, 삼항 연산자 축약, switch-case에서 break 유무에 따른 즉시 탈출과 연속 실행(Fall-through) 경로를 비교하고, 우측은 CPU 파이프라인 분기 예측 실패 비용과 배열 조회(c = g[i &amp; 1])를 통한 30~40% 성능 단축을 도식화합니다.</desc>
+
+  <defs>
+    <filter id="ctb-shadow" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="ctb-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#059669"/>
+    </marker>
+    <marker id="ctb-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#dc2626"/>
+    </marker>
+    <clipPath id="ctb-clip-l"><rect x="14" y="14" width="458" height="392" rx="12"/></clipPath>
+    <clipPath id="ctb-clip-r"><rect x="488" y="14" width="458" height="392" rx="12"/></clipPath>
+  </defs>
+
+  <rect width="960" height="420" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ==================== [LEFT] 조건 분기 흐름과 switch break ==================== -->
+  <g clip-path="url(#ctb-clip-l)" filter="url(#ctb-shadow)">
+    <rect x="14" y="14" width="458" height="392" fill="#ffffff"/>
+    <rect x="14" y="14" width="458" height="36" fill="#dbeafe"/>
+  </g>
+  <rect data-key="ct1-flow" x="14" y="14" width="458" height="392" rx="12" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="28" y="37" font-size="13.6" font-weight="800" fill="#1e3a8a">조건 분기 구조 — if · 삼항 · switch-case</text>
+
+  <!-- 1. if-else & 삼항 연산자 -->
+  <rect data-key="ct1-ifelse" x="28" y="60" width="430" height="122" rx="9" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="38" y="69" width="142" height="20" rx="10" fill="#2563eb"/>
+  <text x="109" y="83" text-anchor="middle" font-size="10.4" font-weight="800" fill="#ffffff">① if-else 와 삼항 연산자</text>
+  <text x="446" y="83" text-anchor="end" font-size="10" font-weight="700" fill="#1d4ed8">조건이 참(≠0)일 때 블록 수행</text>
+
+  <!-- 미니 조건 마름모 + 양갈래 -->
+  <polygon points="108,98 164,122 108,146 52,122" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="108" y="126" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="11.2" font-weight="800" fill="#1e3a8a">A &gt; B ?</text>
+  <line x1="164" y1="114" x2="206" y2="106" stroke="#059669" stroke-width="1.8" marker-end="url(#ctb-arr-green)"/>
+  <line x1="164" y1="130" x2="206" y2="140" stroke="#dc2626" stroke-width="1.8" marker-end="url(#ctb-arr-red)"/>
+  <text x="182" y="103" font-size="9.5" font-weight="800" fill="#059669">참</text>
+  <text x="180" y="150" font-size="9.5" font-weight="800" fill="#dc2626">거짓</text>
+
+  <rect x="212" y="96" width="96" height="24" rx="5" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="260" y="112" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="11" font-weight="800" fill="#065f46">max = A;</text>
+  <rect x="212" y="128" width="96" height="24" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="260" y="144" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="11" font-weight="800" fill="#991b1b">max = B;</text>
+
+  <rect x="318" y="96" width="130" height="56" rx="6" fill="#0f172a"/>
+  <text x="383" y="115" text-anchor="middle" font-size="9.8" font-weight="700" fill="#94a3b8">동일한 3항 연산 축약</text>
+  <text x="383" y="137" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="10.8" font-weight="800" fill="#fde047">(A&gt;B) ? A : B</text>
+
+  <text x="243" y="172" text-anchor="middle" font-size="10.2" fill="#475569">단순 대입 분기는 <tspan font-family="'D2Coding', monospace" font-weight="700">(조건) ? 참값 : 거짓값</tspan> 한 줄로 간결하게 표현 가능</text>
+
+  <!-- 2. switch-case & Fall-through -->
+  <rect data-key="ct1-switch" x="28" y="192" width="430" height="202" rx="9" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+  <rect x="38" y="201" width="174" height="20" rx="10" fill="#ea580c"/>
+  <text x="125" y="215" text-anchor="middle" font-size="10.4" font-weight="800" fill="#ffffff">② switch(Input) 와 break 역할</text>
+  <text x="446" y="215" text-anchor="end" font-size="10" font-weight="700" fill="#9a3412">if-else 와 실제 동작 100% 동일</text>
+
+  <!-- case 1 박스 -->
+  <rect x="42" y="232" width="232" height="42" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
+  <text x="54" y="250" font-family="'D2Coding', Consolas, monospace" font-size="11" font-weight="800" fill="#9a3412">case 1: printf("1 입력");</text>
+  <text x="54" y="266" font-family="'D2Coding', Consolas, monospace" font-size="10.6" font-weight="800" fill="#059669">        break; <tspan font-family="'Pretendard', sans-serif" font-size="9.8" fill="#047857">(있으면 즉시 탈출)</tspan></text>
+
+  <!-- case 2 박스 -->
+  <rect x="42" y="286" width="232" height="42" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
+  <text x="54" y="304" font-family="'D2Coding', Consolas, monospace" font-size="11" font-weight="800" fill="#9a3412">case 2: printf("2 입력");</text>
+  <text x="54" y="320" font-family="'D2Coding', Consolas, monospace" font-size="10.6" font-weight="800" fill="#059669">        break;</text>
+
+  <!-- default 박스 -->
+  <rect x="42" y="340" width="232" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="54" y="362" font-family="'D2Coding', Consolas, monospace" font-size="11" font-weight="800" fill="#475569">default: printf("오류");</text>
+
+  <!-- 탈출 경로 (초록) -->
+  <path d="M274,258 L392,258 L392,368" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#ctb-arr-green)"/>
+  <rect x="302" y="240" width="128" height="20" rx="10" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="366" y="254" text-anchor="middle" font-size="9.8" font-weight="800" fill="#065f46">✓ break; ➔ 블록 탈출</text>
+
+  <!-- Fall-through 경고 경로 (빨강 점선) -->
+  <line x1="158" y1="274" x2="158" y2="285" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="3 2" marker-end="url(#ctb-arr-red)"/>
+  <rect x="284" y="286" width="162" height="62" rx="7" fill="#fef2f2" stroke="#f87171"/>
+  <text x="365" y="305" text-anchor="middle" font-size="10.3" font-weight="800" fill="#991b1b">⚠ break; 누락 시 주의!</text>
+  <text x="365" y="322" text-anchor="middle" font-size="9.8" fill="#7f1d1d">멈추지 않고 아래 case 2까지</text>
+  <text x="365" y="338" text-anchor="middle" font-size="9.8" font-weight="700" fill="#dc2626">연속 수행 (Fall-through)</text>
+
+  <text x="392" y="384" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">switch 종료 지점</text>
+
+
+  <!-- ==================== [RIGHT] CPU 파이프라인 분기 비용 & 배열 조회 ==================== -->
+  <g clip-path="url(#ctb-clip-r)" filter="url(#ctb-shadow)">
+    <rect x="488" y="14" width="458" height="392" fill="#ffffff"/>
+    <rect x="488" y="14" width="458" height="36" fill="#ede9fe"/>
+  </g>
+  <rect data-key="ct1-pipe" x="488" y="14" width="458" height="392" rx="12" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="502" y="37" font-size="13.6" font-weight="800" fill="#4c1d95">CPU 파이프라인 분기 비용과 배열 최적화</text>
+
+  <!-- 1. 파이프라인 스톨 원리 -->
+  <rect data-key="ct1-hazard" x="502" y="60" width="430" height="118" rx="9" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="514" y="81" font-size="11.4" font-weight="800" fill="#4c1d95">왜 if 분기문이 잦으면 연산 속도가 느려질까?</text>
+
+  <!-- 파이프라인 블록 -->
+  <g font-family="'D2Coding', Consolas, monospace" font-size="10.4" font-weight="800" text-anchor="middle">
+    <rect x="514" y="92" width="76" height="28" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="552" y="110" fill="#1e3a8a">Fetch</text>
+    <rect x="598" y="92" width="76" height="28" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="636" y="110" fill="#1e3a8a">Decode</text>
+    <rect x="682" y="92" width="84" height="28" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="724" y="110" fill="#92400e">if 분기?</text>
+    <rect x="774" y="92" width="144" height="28" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-dasharray="4 2"/>
+    <text x="846" y="110" fill="#991b1b">✕ 예측 실패 Flush!</text>
+  </g>
+  <text x="514" y="142" font-size="10.3" fill="#334155">· CPU는 다음 명령어를 미리 끌어와 겹쳐 실행(파이프라인)합니다.</text>
+  <text x="514" y="160" font-size="10.3" font-weight="700" fill="#b91c1c">· 분기 예측이 빗나가면 미리 읽은 명령어를 버려야 해 속도 저하가 발생합니다.</text>
+
+  <!-- 2. 10억 회 벤치마크 비교 -->
+  <rect data-key="ct1-bench" x="502" y="190" width="430" height="204" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="516" y="212" font-size="11.6" font-weight="800" fill="#0f172a">홀짝 문자 대입 10억 회(10⁹) 반복 실측 비교 (minGW)</text>
+
+  <!-- 방식 A: if 분기 -->
+  <rect x="516" y="224" width="402" height="58" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="528" y="243" font-family="'D2Coding', Consolas, monospace" font-size="10.8" font-weight="800" fill="#991b1b">if (i &amp; 1) c = 'A'; else c = 'B';</text>
+  <rect x="528" y="252" width="268" height="18" rx="9" fill="#ef4444"/>
+  <text x="906" y="265" text-anchor="end" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="900" fill="#b91c1c">0.71초 <tspan font-size="9.5" fill="#64748b">(기준)</tspan></text>
+
+  <!-- 방식 B: 배열 인덱싱 (메모리 희생) -->
+  <rect x="516" y="290" width="402" height="62" rx="7" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+  <text x="528" y="309" font-family="'D2Coding', Consolas, monospace" font-size="10.8" font-weight="800" fill="#065f46">c = g[i &amp; 1]; <tspan font-family="'Pretendard', sans-serif" font-size="10" fill="#047857">// char g[2] = {'B', 'A'}; 메모리 희생</tspan></text>
+  <rect x="528" y="319" width="185" height="18" rx="9" fill="#059669"/>
+  <text x="906" y="332" text-anchor="end" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="900" fill="#065f46">0.49초 <tspan font-size="9.8">(-31% 단축!)</tspan></text>
+
+  <text x="516" y="370" font-size="10.1" font-weight="700" fill="#334155">· 산술(%)보다 비트(&amp;) 연산이, 분기(if)보다 배열 처리가 유리 (약 30~40% 차이)</text>
+  <text x="516" y="386" font-size="9.8" fill="#64748b">※ 단, 컴파일러 최적화 옵션과 실제 명령어 조합에 따라 결과는 달라질 수 있음</text>
+</svg>

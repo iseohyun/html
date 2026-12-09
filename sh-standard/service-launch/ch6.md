@@ -25,19 +25,29 @@
 | 기기 기능 | 카메라·위치·알림 등 일부 | 거의 전부 |
 | 스토어 노출 | 없음 (검색엔진으로 대신, 2장) | 있음 |
 
+- 바로가기 만들기와의 차이: 매니페스트가 없으면 브라우저는 앱으로 보지 않아 「설치」가 막히고 「바로가기」만 됨
+
+| 항목 | 바로가기 | 설치 (PWA) |
+| --- | --- | --- |
+| 여는 모습 | 브라우저 탭 (주소창·탭 보임) | 주소창 없는 독립 창 |
+| 기기 취급 | 홈 화면 아이콘일 뿐 | 앱 목록·최근 앱에 따로 표시 |
+| 아이콘 | 브라우저 표식이 붙음 | 앱 아이콘 그대로 |
+| 시작 화면 | 없음 | 아이콘과 배경색으로 자동 생성 |
+| iPhone 푸시 알림 | 받지 못함 | 받음 |
+
 ## 설치 조건
 
-- HTTPS (1장)
-- `manifest.webmanifest` 파일과 연결 태그
-- 아이콘 192×192, 512×512
-- 서비스 워커 등록 (Chrome 기준, 페이지 이동 요청을 처리하는 `fetch` 핸들러 권장)
+- HTTPS (1장, 개발 중 `localhost`는 예외 통과)
+- `manifest.webmanifest` 파일과 `<head>` 연결 태그 (`name` 또는 `short_name`, `start_url`, `display: standalone` 포함)
+- 아이콘 192×192, 512×512 PNG
+- 서비스 워커는 **설치 자체의 필수 조건이 아님** (매니페스트만으로 설치 가능). 오프라인 안내 화면이나 웹 푸시 알림(5장)이 필요할 때 함께 등록
 - 조건이 맞으면
   - Android·PC Chrome·Edge: 주소창의 설치 아이콘, 메뉴의 "앱 설치"
-  - iPhone·iPad Safari: 공유 버튼 → **홈 화면에 추가** (자동 안내 없음, 사이트에서 방법 안내 필요)
+  - iPhone·iPad Safari: 공유 버튼 → **홈 화면에 추가** (자동 안내 없음, 필요 시 사이트에서 방법 안내)
 
 ## manifest 작성
 
-- 사이트 루트에 `manifest.webmanifest` 작성
+- 사이트 루트(또는 하위 폴더 앱의 `index.html`과 같은 자리)에 `manifest.webmanifest` 작성
 
 ```json
 {
@@ -61,15 +71,16 @@
 
 | 항목 | 뜻 | 주의 |
 | --- | --- | --- |
-| `id` | 앱의 고유 이름 | 바꾸면 다른 앱으로 인식, 처음부터 고정 |
-| `name` / `short_name` | 설치 화면 이름 / 아이콘 아래 이름 | `short_name`은 12자 안팎 |
-| `start_url` | 아이콘을 눌렀을 때 열 주소 | `scope` 안이어야 함 |
-| `scope` | 앱으로 취급할 주소 범위 | 범위 밖 링크는 브라우저로 열림 |
-| `display` | `standalone`: 주소창 없음 | `browser`면 설치해도 그냥 탭 |
-| `theme_color` | 상단 표시줄 색 | `<meta name="theme-color">`와 맞추기 |
-| `icons` `maskable` | 안드로이드가 모양(원·둥근 사각형)에 맞춰 자르는 아이콘 | 가운데 80% 안에 그림 배치 |
+| `id` | 앱의 고유 이름 | 바꾸면 다른 앱으로 인식, 처음부터 고정 (하위 폴더 다중 앱이면 생략하거나 `./` 기준) |
+| `name` / `short_name` | 설치 화면 이름 / 아이콘 아래 이름 | `name`은 `<title>`과 맞추고, `short_name`은 12자 안쪽 |
+| `start_url` / `scope` | 시작 주소 / 앱으로 취급할 범위 | **단독 서브도메인(`xxxx.iseohyun.com`)은 `/`, 한 도메인 하위 폴더 다중 앱은 `./`** (아래 참고) |
+| `display` | `standalone`: 주소창 없음 | `browser`면 설치해도 그냥 탭. 상태 표시줄은 남김 |
+| `background_color` | 시작 화면 배경 | 앱 본문 배경색과 일치 |
+| `theme_color` | 상단 표시줄 색 | `<meta name="theme-color">`와 일치 |
+| `orientation` | 화면 방향 | 기본은 적지 않음. 세로 전용 앱일 때만 `portrait` |
+| `icons` | `192`·`512`·`maskable-512` 3종 | 원본 `favicon.svg` 1장에서 뽑아냄. `maskable`은 배경을 네 모서리까지 채우고 그림은 가운데 80% 원 안에 배치. 한 장에 `any maskable` 겸용 금지 |
 
-- `<head>`에 연결
+- `<head>`에 연결 (하위 폴더 앱이면 `./` 상대 경로 사용)
 
 ```html
 <link rel="manifest" href="/manifest.webmanifest">
@@ -77,12 +88,22 @@
 <meta name="theme-color" content="#f5f6f5">
 ```
 
-- 서브도메인 서비스는 manifest도 각자: `xxxx.iseohyun.com`과 `iseohyun.com`은 다른 앱
-- 확인: Chrome 개발자 도구 → **Application → Manifest**에서 오류·경고 확인
+- iPhone `apple-touch-icon`: 매니페스트 아이콘보다 우선 적용되며 투명한 곳이 검게 칠해지므로 배경이 찬 그림 사용
 
-## 설치 안내 버튼
+## 한 도메인에 앱이 여럿일 때
 
-- Chrome·Edge: 설치 가능해지면 `beforeinstallprompt` 이벤트 발생 → 저장해 두었다가 내 버튼으로 띄우기
+- 서브도메인 서비스(`xxxx.iseohyun.com`)는 도메인 자체가 다르므로 루트(`/`) 기준으로 독립 동작
+- 같은 도메인의 하위 폴더마다 앱을 두는 배포(예: `CharQuiz`, `NameQuiz`)는 `scope`로 앱을 구분
+  - `start_url`과 `scope`를 `./`로 두어 매니페스트가 놓인 폴더를 앱 범위로 고정 (도메인·하위 폴더명 하드코딩 금지)
+  - 범위 밖 주소로 이동하면 독립 창 위쪽에 주소 띠가 나타남 → 앱 화면은 모두 범위 안에 배치
+  - 서비스 워커를 쓰는 앱은 워커 범위도 같은 폴더로 일치
+  - 저장 키 접두어는 앱마다 분리 (설치해도 브라우저 저장 공간은 도메인 단위로 공유됨)
+  - 웹 푸시 알림을 쓰는 앱은 Firebase 웹 앱(`appId`)도 앱마다 별도 등록 (5장 참고)
+
+## 설치 안내 버튼 (선택)
+
+- **기본 원칙**: 앱 안에 별도 설치 단추를 두지 않고, 브라우저 메뉴의 「설치」에 맡김 ([WebApp Common GUI · 설치](#/sh-standard/webapp-common-gui/rules/install.md))
+- 별도 설치 유도가 꼭 필요한 서비스에서만 아래 `beforeinstallprompt` 패턴을 선택 적용
 
 ```js
 let installEvent = null;
@@ -100,9 +121,17 @@ installButton.addEventListener("click", async () => {
 });
 ```
 
-- iPhone: 이 이벤트가 없음 → "공유 버튼 → 홈 화면에 추가" 그림 안내
+- iPhone: 이 이벤트가 없음 → 필요 시 "공유 버튼 → 홈 화면에 추가" 안내 표시
 - 이미 설치한 앱에서 열렸는지 확인: `matchMedia("(display-mode: standalone)").matches`
 - 안내는 한 번 닫으면 다시 띄우지 않기 (`localStorage`에 기억, 4장)
+
+## 설치 확인과 배포 주의
+
+- 커밋 전: Chrome 개발자 도구 → **Application → Manifest**에서 오류·경고 확인 (하위 폴더 앱은 배포와 같은 하위 폴더 주소로 열어 확인)
+- 빌드 확인: `manifest.webmanifest`와 아이콘 3종이 빠지지 않았는지 빌드 확인 스크립트 필수 파일 목록에 포함
+- 배포 후: 휴대폰 브라우저 메뉴에서 「설치」가 활성화되는지 확인
+- 이미 바로가기를 만든 사용자는 앱으로 자동 전환되지 않으므로 지우고 다시 설치 필요
+- 이름·아이콘 변경은 설치된 앱에 며칠 뒤 반영되거나 재설치가 필요하므로 자주 바꾸지 않기
 
 # 서비스 워커
 

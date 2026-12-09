@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 보안, 인증, OAuth2, OIDC, PKCE, JWT, JWS, DPoP, 소셜로그인, SSO, 인가">
+  <meta author="iseohyun">
+
+  <title>5장. OAuth 2.0과 OIDC(위임 인가·연합 인증): 보안 컨설팅 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <script src="/modules/script.js" defer></script>
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/security/slides-security.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+
+<body>
+  <tags>보안, 인증, OAuth 2.0, OIDC, PKCE, JWT, JWS, DPoP, 소셜로그인, SSO</tags>
+  <article>
+    <div class="slides-doc" data-page="security-auth-ch5" lang="ko">
+      <h1 class="sl-chapter">5장. OAuth 2.0과 OIDC (위임 인가 · 연합 인증)</h1>
+
+      <!-- 5-1. 인가(OAuth 2.0)와 인증(OIDC)의 분리 및 프로토콜 흐름 -->
+      <section id="c5-s1" data-title="5-1 Authorization Code Flow + PKCE">
+        <h2>Authorization Code Flow + PKCE (RFC 7636)</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">5-1</b>5장. OAuth 2.0과 OIDC · 프로토콜 메커니즘</span>
+                <div class="slide-title" role="heading" aria-level="3">OAuth 2.0은 '인가', 소셜 로그인은 그 위의 'OIDC'</div>
+              </div>
+              <div class="sec-proto" data-key="c5-flow">
+                <div class="sec-step">
+                  <span class="step-no">STEP 1 · PKCE 커밋</span>
+                  <b>Challenge 생성</b>
+                  <p>클라이언트가 난수 <code>v</code> 생성 후 <code>c = B64URL(SHA256(v))</code> 및 <code>state</code>, <code>nonce</code>와 함께 IdP로 리다이렉트</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 2 · 사용자 인증</span>
+                  <b>IdP 로그인 · 동의</b>
+                  <p>사용자가 Google·Kakao 등 IdP에서 직접 인증. RP(내 서비스)는 비밀번호를 전혀 보지 않음</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 3 · 인가 코드</span>
+                  <b>단기 Code 반환</b>
+                  <p>브라우저(Front-Channel)로 1회용 <code>code</code>만 전달. 토큰이 브라우저 주소창에 노출되지 않음</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 4 · 백채널 교환</span>
+                  <b>Verifier 증명 · 발급</b>
+                  <p>서버 간(Back-Channel)에 <code>code + v</code> 전송 → <code>SHA256(v) == c</code> 검증 후 Access/ID Token 발급</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c5-pkce">
+                <span class="sec-mech-tag">PKCE 수학적 본질</span>
+                <span>일방향 해시 커밋먼트 <code>c = H(v)</code>를 이용해, 중간에 <code>code</code>를 가로챈 공격자도 원상 <code>v</code>를 모르므로 토큰 교환 불가 (OAuth 2.1 필수 요건)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p>실무에서 가장 흔한 오해는 "OAuth 2.0 = 로그인(인증)"이라고 생각하는 것입니다. 엄밀히 말해 <b>OAuth 2.0은 제3자 API 접근 권한을 위임하는 인가(Authorization) 프레임워크</b>이고, 그 위에 사용자 신원(ID Token)을 얹어 표준화한 계층이 <b>OpenID Connect(OIDC)</b>입니다.</p>
+          <p data-cue="c5-flow:box">현대 웹·모바일의 유일한 권장 흐름은 <b>Authorization Code Flow + PKCE</b>입니다. 과거의 Implicit Flow는 브라우저 URL 해시에 토큰이 노출되어 OAuth 2.1에서 공식 폐기되었습니다.</p>
+          <p data-cue="c5-pkce:box"><b>PKCE(Proof Key for Code Exchange)</b>의 수학적 원리는 간단하지만 강력합니다. 요청 시 난수 <code>v</code>의 SHA-256 해시 <code>c</code>를 미리 예치(Commitment)하고, 나중에 코드를 토큰으로 바꿀 때 원문 <code>v</code>를 제시하게 함으로써 <mark>인가 코드 가로채기(Code Interception) 공격을 해시의 역상 저항성으로 봉쇄</mark>합니다.</p>
+        </div>
+      </section>
+
+      <!-- 5-2. JWT/JWS 서명 검증과 DPoP 토큰 바인딩 -->
+      <section id="c5-s2" data-title="5-2 JWT/JWS 서명과 DPoP 토큰 바인딩">
+        <h2>JWT(JWS) 서명 검증과 DPoP (RFC 9449)</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">5-2</b>5장. OAuth 2.0과 OIDC · 암호학적 검증</span>
+                <div class="slide-title" role="heading" aria-level="3">Stateless 신원 증명(JWT)과 Bearer 토큰 탈취의 해법(DPoP)</div>
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c5-jwt">
+                  <h4>OIDC ID Token = JWS (RFC 7515)</h4>
+                  <div class="formula">
+                    JWS = B64(Header) . B64(Payload) . Sign<sub>sk_IdP</sub>(H . P)
+                  </div>
+                  <ul>
+                    <li>RP는 IdP의 공개키 집합(<b>JWKS</b>, <code>/.well-known/jwks.json</code>)으로 RS256/ES256 서명 검증</li>
+                    <li>필수 클레임 검증: <code>iss</code>(발급자), <code>aud</code>(내 서비스 ID), <code>exp</code>(만료), <code>nonce</code>(리플레이 방어)</li>
+                    <li>치명적 구현 실수: <code>alg: "none"</code> 허용 또는 RS256 공개키를 HS256 대칭키로 오인하는 <b>Algorithm Confusion</b></li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c5-dpop">
+                  <h4>Bearer 토큰의 한계 → DPoP (Sender-Constrained)</h4>
+                  <div class="formula">
+                    AccessToken.cnf.jkt = SHA256(JWK<sub>client_pk</sub>)<br>
+                    매 요청 헤더: DPoP = Sign<sub>client_sk</sub>(htm, htu, iat, jti, ath)
+                  </div>
+                  <ul>
+                    <li>기존 <b>Bearer 토큰</b>은 "소지한 누구나" 사용 가능 → XSS·로그 유출로 토큰이 털리면 끝</li>
+                    <li><b>DPoP(Demonstrating Proof-of-Possession)</b>: 토큰 내부에 클라이언트 공개키 지문(<code>jkt</code>)을 박고, 매 API 요청마다 클라이언트 비밀키로 HTTP 메서드·URL에 전자서명</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c5-jwt:box">OIDC가 발급하는 ID Token은 JSON Web Signature(JWS) 형식입니다. RP는 IdP에 매번 DB 조회를 하지 않고도 IdP가 공개한 JWKS 공개키로 서명을 수학적으로 검증해 신원을 신뢰할 수 있습니다. 단, <code>aud</code>나 <code>alg</code> 헤더를 고정하지 않으면 심각한 인증 우회가 발생합니다.</p>
+          <p data-cue="c5-dpop:box">전통적인 OAuth 2.0의 가장 큰 아킬레스건은 <b>Bearer 토큰(무기명 수표)</b> 모델이었습니다. 토큰 문자열만 훔치면 누구나 API를 호출할 수 있습니다. 이를 암호학적으로 해결하는 최신 표준이 <mark>DPoP(RFC 9449)로, 토큰을 클라이언트의 공개키에 묶어(Sender-Constrained) 토큰만 탈취해서는 재사용할 수 없게</mark> 만듭니다.</p>
+        </div>
+      </section>
+
+      <!-- 5-3. 공격 표면 분석: CSRF, Mix-Up, SPOF -->
+      <section id="c5-s3" data-title="5-3 OAuth 2.0 공격 표면과 SPOF">
+        <h2>공격 모델: 리다이렉트 취약점과 단일 장애점(SPOF)</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">5-3</b>5장. OAuth 2.0과 OIDC · 위협 분석</span>
+                <div class="slide-title" role="heading" aria-level="3">복잡한 리다이렉트 체인이 만드는 미묘한 공격 표면</div>
+              </div>
+              <div class="sec-proto is-3" data-key="c5-attacks">
+                <div class="sec-step">
+                  <span class="step-no">공격 1 · Login CSRF</span>
+                  <b>state 누락 악용</b>
+                  <p>공격자의 인가 코드를 피해자 브라우저에 주입해, 피해자가 <b>공격자 계정으로 로그인</b>되도록 유도 후 결제/입력 정보 탈취</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">공격 2 · Open Redirect</span>
+                  <b>redirect_uri 느슨한 매칭</b>
+                  <p>와일드카드·서브경로 허용 시 인가 코드가 공격자 페이지로 리다이렉트되거나 <code>Referer</code> 헤더로 유출</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">공격 3 · IdP 단일 장애점</span>
+                  <b>마스터 계정 탈취·정지</b>
+                  <p>소셜 마스터 계정 1개가 뚫리거나 약관 위반으로 정지되면 연동된 수십 개 서비스 접근 권한이 동시 상실</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c5-mit">
+                <span class="sec-mech-tag">방어 체크</span>
+                <span>① <code>redirect_uri</code> 정확 일치(Exact Match) 강제 &nbsp;·&nbsp; ② <code>state</code> + <code>PKCE</code> + <code>nonce</code> 3종 검증 &nbsp;·&nbsp; ③ 이메일 기반 자동 계정 병합 금지(Pre-account Takeover 방지)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c5-attacks:box">OAuth 2.0은 브라우저 리다이렉트를 여러 번 거치기 때문에 구현 실수가 치명적인 취약점으로 이어집니다. <code>state</code>를 검증하지 않는 Login CSRF, <code>redirect_uri</code>를 느슨하게 비교해 발생하는 인가 코드 탈취, 그리고 여러 IdP를 지원할 때 발생하는 IdP Mix-Up 공격이 대표적입니다.</p>
+          <p data-cue="c5-mit:box">컨설팅 감사에서 특히 자주 발견되는 치명적 버그는 <mark>미검증 이메일을 기준으로 기존 계정과 소셜 계정을 자동 병합(Account Takeover)</mark>하는 설계입니다. 반드시 IdP의 <code>email_verified: true</code> 확인과 사용자 명시적 인증 후 연결해야 합니다.</p>
+        </div>
+      </section>
+
+      <!-- 5-4. 장단점·한계점 및 컨설팅 설계 기준 -->
+      <section id="c5-s4" data-title="5-4 장단점 · 한계점 및 설계 기준">
+        <h2>장단점 · 한계점 및 컨설팅 설계 기준</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">5-4</b>5장. OAuth 2.0과 OIDC · 종합 평가</span>
+                <div class="slide-title" role="heading" aria-level="3">인증 외주화의 실익과 플랫폼 종속의 대가</div>
+              </div>
+              <div class="sec-grid">
+                <div class="sec-card is-pro" data-key="c5-pro">
+                  <div class="sec-card-head"><span>장점</span><span class="sec-badge">PROS</span></div>
+                  <ul>
+                    <li>중소 서비스가 비밀번호 DB 유출 책임에서 해방되고 빅테크 보안 인프라 활용</li>
+                    <li>사용자가 관리할 비밀번호 수 급감 및 가입 전환율 상승</li>
+                    <li>세밀한 권한 범위(Scope) 제어와 엔터프라이즈 SSO 통합 용이</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-con" data-key="c5-con">
+                  <div class="sec-card-head"><span>단점</span><span class="sec-badge">CONS</span></div>
+                  <ul>
+                    <li>프로토콜 스펙이 방대해 구현 실수(Redirect, State, Token 보관) 빈발</li>
+                    <li>IdP에 사용자 서비스 이용 이력 집중(프라이버시) 및 IdP 장애 전파</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-limit" data-key="c5-limit">
+                  <div class="sec-card-head"><span>근본 한계</span><span class="sec-badge">LIMIT</span></div>
+                  <ul>
+                    <li><b>단일 장애점(SPOF)</b> — 마스터 계정 침해/정지 시 연쇄 붕괴</li>
+                    <li>OAuth를 지원하지 않거나 독립 계정이 필요한 서비스의 비밀번호 문제는 여전히 미해결</li>
+                  </ul>
+                  <p class="sec-sub">컨설팅 기준: OAuth 2.1(Code+PKCE) 준수, BFF 패턴으로 브라우저 토큰 노출 최소화</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c5-pro:box">B2C 서비스나 사내 SSO에서 OAuth 2.0 + OIDC는 현대 웹의 사실상 표준입니다. 직접 비밀번호를 보관하지 않는 것만으로도 공격 표면이 크게 줄어듭니다.</p>
+          <p data-cue="c5-con:box">다만 프론트엔드 SPA에 Access/Refresh Token을 <code>localStorage</code>에 저장하는 안티패턴을 피하고, BFF(Backend for Frontend)와 <code>HttpOnly</code> 쿠키 또는 DPoP를 결합하는 것이 안전합니다.</p>
+          <p data-cue="c5-limit:box">소셜 로그인을 쓸 수 없는 수많은 서비스와, 마스터 계정의 비밀번호 자체를 어떻게 안전하게 관리할 것인가의 문제는 6장의 비밀저장공간(Zero-Knowledge Vault)으로 이어집니다.</p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 5장 심화 초안</p>
+        </div>
+      </section>
+
+      <nav class="sec-nav-bar" aria-label="장 이동">
+        <a href="/column/security/auth/ch4-pki.html">← 4장. 공개키·비밀키 인증서</a>
+        <a href="/column/security/auth/ch6-vault.html">6장. 비밀저장공간 →</a>
+      </nav>
+    </div>
+  </article>
+</body>
+
+</html>

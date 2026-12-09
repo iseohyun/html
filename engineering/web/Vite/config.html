@@ -305,6 +305,17 @@ function App() {
 <p>사용자가 쓰는 명령과 설정은 그대로이므로, 어떤 도구가 안에서 돌아가는지는 빌드가 유난히 느리거나 플러그인 호환 문제가 생겼을 때만 신경 쓰면 됩니다. 설정의 <code>build.rollupOptions</code>처럼 옵션 이름에 그 흔적이 남아 있습니다.</p>
             </div>
           </details>
+          <details>
+            <summary>첨부 · 팁 — HTML 조각 불러오기(?raw)와 하위 폴더 실행</summary>
+            <div class="w-att-body">
+<p>설정·소개·진행 화면 등 여러 화면을 한 웹 앱 안에서 전환할 때, 긴 HTML을 JS 문자열에 넣으면 관리가 어렵고 <code>&lt;iframe&gt;</code>은 메모리 이중 점유와 <code>postMessage</code> 통신 부담이 큽니다. Vite에서는 파일 경로 뒤에 <code>?raw</code>를 붙여 HTML 조각을 문자열로 바로 가져올 수 있습니다.</p>
+<blockquote><pre>import settingHtml from './setting.html?raw';
+container.innerHTML = settingHtml;</pre></blockquote>
+<ul>
+  <li><b>하위 프로젝트 폴더에서 실행</b>: <code>home/category/project</code> 구조라면 루트가 아닌 해당 프로젝트 폴더 안에서 <code>npm create vite@latest . -- --template vanilla</code> 및 <code>npm run dev</code>를 실행해야 불필요한 상위 파일 감시와 번들 포함을 피할 수 있습니다.</li>
+</ul>
+            </div>
+          </details>
         </div>
       </section>
     </div>

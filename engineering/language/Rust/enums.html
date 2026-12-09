@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 튜토리얼, Rust, 러스트, struct, impl, enum, Option, match, 패턴 매칭">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>구조체와 열거형: Rust - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 및 공통 모듈 -->
+  <script src="/modules/script.js?v=20261125v7" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css?v=20261125v7");
+  </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261125v7">
+  <link rel="stylesheet" href="/engineering/language/slides-lang.css?v=20261125v7">
+  <script src="/modules/features/slides.js?v=20261125v7" defer></script>
+</head>
+
+<body>
+  <tags>Rust, 러스트, 구조체, struct, impl, 열거형, enum, Option, Null, match, 패턴매칭</tags>
+  <article>
+    <div class="slides-doc" data-page="rust-enums" lang="ko">
+      <h1 class="sl-chapter">구조체와 열거형</h1>
+      <p class="sl-prereq"><b>선수 과목</b>: <a href="/engineering/language/C/pointer.html">C 구조체</a> · <a href="/engineering/language/java/oop.html">Java 객체지향</a> · <a href="/engineering/language/Python/object.html">Python 객체</a> — 클래스 상속(<code>extends</code>)과 <code>null</code>을 버린 대신 Rust가 선택한 데이터 모델링 방식을 다룹니다.</p>
+
+      <!-- 1p. 상속 없는 데이터 모델링: struct + impl -->
+      <section id="ru4-s1" data-title="1 상속 없는 데이터 모델링: struct와 impl">
+        <h2>상속 없는 데이터 모델링: struct와 impl</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/rust-struct-impl.svg" data-img-caption="struct 데이터와 impl 메서드의 분리 및 self 수신자 3종">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">1</b>Rust · 구조체와 열거형 · struct + impl</span>
+                <div class="slide-title" role="heading" aria-level="3">데이터(<code>struct</code>)와 메서드(<code>impl</code>)의 분리 — 상속 대신 조합</div>
+              </div>
+              <ul class="points">
+                <li data-key="en1-sep"><b>분리 설계</b>: 필드는 C처럼 순수 <code>struct</code>에 두고, 생성자·메서드는 별도 <code>impl</code> 블록에 모아 정의 (<code>extends</code> 상속 없음)</li>
+                <li data-key="en1-self"><b>수신자 권한</b>: 첫 매개변수가 <code>&amp;self</code>(읽기)·<code>&amp;mut self</code>(수정)·<code>self</code>(소유권 소비) 중 무엇인지로 권한을 명시</li>
+              </ul>
+              <div class="l-split">
+                <div class="l-code">
+                  <div class="l-code-top"><span>counter.rs</span><span>struct + impl</span></div>
+                  <div class="l-code-lines"><span class="l-ln" data-key="en1-c1"><span class="f">#[derive(Debug, Clone)]</span></span><span class="l-ln" data-key="en1-c2"><span class="k">struct</span> <span class="t">Counter</span> { count: <span class="t">u32</span> }</span><span class="l-ln"> </span><span class="l-ln" data-key="en1-c3"><span class="k">impl</span> <span class="t">Counter</span> {</span><span class="l-ln" data-key="en1-c4">  <span class="k">fn</span> <span class="f">new</span>() -&gt; <span class="t">Self</span> { <span class="t">Self</span> { count: <span class="n">0</span> } }</span><span class="l-ln" data-key="en1-c5">  <span class="k">fn</span> <span class="f">get</span>(&amp;<span class="n">self</span>) -&gt; <span class="t">u32</span> { <span class="n">self</span>.count }</span><span class="l-ln" data-key="en1-c6">  <span class="k">fn</span> <span class="f">inc</span>(&amp;<span class="k">mut</span> <span class="n">self</span>) { <span class="n">self</span>.count += <span class="n">1</span>; }</span><span class="l-ln" data-key="en1-c7">  <span class="k">fn</span> <span class="f">into_inner</span>(<span class="n">self</span>) -&gt; <span class="t">u32</span> { <span class="n">self</span>.count }</span><span class="l-ln">}</span></div>
+                </div>
+                <div class="l-stage">
+                  <svg class="l-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" role="img">
+                    <title>연관 함수와 메서드 self 수신자 3종 비교</title>
+                    <desc>Self::new 연관 함수와 &amp;self, &amp;mut self, self 세 가지 인스턴스 메서드의 차이를 보여줍니다.</desc>
+                    <rect x="16" y="12" width="528" height="68" rx="10" fill="#64748b" fill-opacity="0.1" stroke="#64748b" stroke-width="1.6" data-key="en1-assoc"/>
+                    <text x="280" y="38" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">연관 함수 (<tspan class="mono">self</tspan> 없음) — <tspan class="mono">Counter::new()</tspan></text>
+                    <text x="280" y="61" text-anchor="middle" font-size="12.5" fill="currentColor" fill-opacity="0.72">별도 생성자 문법 대신 <tspan class="mono">::</tspan> 로 호출하는 팩토리 함수를 관례적으로 사용 (Java static 메서드 격)</text>
+
+                    <rect x="16" y="94" width="528" height="72" rx="10" fill="#059669" fill-opacity="0.11" stroke="#059669" stroke-width="1.6" data-key="en1-ref"/>
+                    <text x="280" y="120" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">① <tspan class="mono">&amp;self</tspan> — 불변 읽기 대여 (<tspan class="mono">c.get()</tspan>)</text>
+                    <text x="280" y="146" text-anchor="middle" font-size="12.5" fill="currentColor">필드를 읽기만 하며 원본 인스턴스는 그대로 유지 (가장 기본 형태)</text>
+
+                    <rect x="16" y="180" width="528" height="72" rx="10" fill="#7c3aed" fill-opacity="0.11" stroke="#7c3aed" stroke-width="1.6" data-key="en1-mut"/>
+                    <text x="280" y="206" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">② <tspan class="mono">&amp;mut self</tspan> — 가변 수정 대여 (<tspan class="mono">c.inc()</tspan>)</text>
+                    <text x="280" y="232" text-anchor="middle" font-size="12.5" fill="currentColor">내부 상태를 바꾸는 메서드 · 호출하는 변수도 반드시 <tspan class="mono">let mut c</tspan> 여야 호출 가능!</text>
+
+                    <rect x="16" y="266" width="528" height="72" rx="10" fill="#ea580c" fill-opacity="0.12" stroke="#ea580c" stroke-width="1.6" data-key="en1-own"/>
+                    <text x="280" y="292" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">③ <tspan class="mono">self</tspan> — 소유권 이동·소비 (<tspan class="mono">c.into_inner()</tspan>)</text>
+                    <text x="280" y="318" text-anchor="middle" font-size="12.5" fill="currentColor">호출 한 번으로 인스턴스를 소멸·변환시켜 "닫힌 객체 재호출" 실수를 원천 차단!</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="en1-sep:check en1-c1:box en1-c2:box en1-c3:box">첫 번째 슬라이드는 Rust가 객체를 다루는 방식입니다. Rust에는 <code>class</code> 키워드도, 부모 클래스를 물려받는 <code>extends</code> 상속도 없습니다. 대신 데이터 필드는 C처럼 가벼운 <code>struct</code>에 모아 두고, 그 데이터에 딸린 메서드는 <code>impl</code> 블록에 작성합니다.</p>
+          <p data-cue="en1-c4:box en1-assoc:box">생성자 역시 특별한 예약어 대신 <code>self</code> 매개변수가 없는 일반 연관 함수 <code>new</code>를 만들어 두 점 두 개(<code>Counter::new()</code>)로 부릅니다. Python에서 모든 인스턴스 메서드 첫 자리에 <code>self</code>를 적던 것과 똑같이, Rust도 첫 자리에 <code>self</code>를 명시합니다.</p>
+          <p data-cue="en1-self:check en1-c5:box en1-c6:box en1-c7:box en1-ref:box en1-mut:box en1-own:box"><mark>차이는 <code>self</code>에도 앞 장의 소유권과 빌림 규칙이 그대로 적용된다는 점입니다.</mark> 읽기만 하면 <code>&amp;self</code>, 필드를 고치면 <code>&amp;mut self</code>, 아예 인스턴스를 소모해 다른 값으로 바꾸고 끝낼 때는 <code>self</code>를 적습니다. 특히 <code>self</code>를 소비하는 패턴은 소켓 닫기나 빌더 패턴처럼 한 번 부른 뒤에는 절대 다시 부르면 안 되는 동작을 컴파일러가 강제해 주어 매우 강력합니다.</p>
+          <p class="meta"><time datetime="2026-11-26">2026-11-26</time> · C와 달리 점(.) 연산자 하나로 값과 참조 모두에서 메서드를 호출합니다(자동 참조·역참조)</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 왜 Rust는 클래스 상속(extends)을 채택하지 않았나?</summary>
+            <div class="l-att-body">
+              <p>Java나 C++에서도 현대 설계 원칙은 <b>"상속보다 조합(Composition over Inheritance)"</b>을 권장합니다. 부모-자식 상속이 깊어지면 부모 필드의 작은 변경이 하위 클래스 전체를 깨뜨리고(깨지기 쉬운 기반 클래스 문제), 필요 없는 부모 데이터까지 메모리에 떠안아야 하기 때문입니다.</p>
+              <p>Rust는 이를 언어 차원에서 정리해 <b>데이터 재사용은 구조체 안에 다른 구조체를 필드로 포함하는 조합</b>으로 풀고, <b>다형성(공통 동작 규약)은 다음 장의 <code>trait</code></b>로 깔끔하게 분리했습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>첨부 · 실무 편의 문법 — 필드 축약 · 구조체 갱신(..other) · #[derive]</summary>
+            <div class="l-att-body">
+              <blockquote><pre>#[derive(Debug, Clone, PartialEq)] // 출력, 복제, == 비교 코드를 컴파일러가 자동 생성!
+struct Config { host: String, port: u16, tls: bool }
+
+let host = String::from("localhost");
+let c1 = Config { host, port: 8080, tls: false }; // 변수명과 필드명이 같으면 축약!
+let c2 = Config { port: 443, tls: true, ..c1 };   // 나머지는 c1에서 가져옴(주의: String 필드는 Move됨)</pre></blockquote>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 2p. 데이터를 직접 품는 열거형(enum) -->
+      <section id="ru4-s2" data-title="2 데이터를 품는 열거형(enum)">
+        <h2>데이터를 품는 열거형(enum)</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/rust-enum-memory.svg" data-img-caption="Rust 태그드 유니언(enum)의 메모리 구조와 니치 최적화">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">2</b>Rust · 구조체와 열거형 · 대수적 자료형</span>
+                <div class="slide-title" role="heading" aria-level="3">단순 정수 상수가 아니라 상태별 데이터를 담는 <code>enum</code></div>
+              </div>
+              <ul class="points">
+                <li data-key="en2-adt"><b>배리언트별 데이터</b>: 각 항목(Variant)마다 빈 값·튜플·구조체 등 서로 다른 타입의 데이터를 직접 품을 수 있음</li>
+                <li data-key="en2-tag"><b>태그드 유니언</b>: 메모리 앞단에 상태 번호(Tag)가 함께 붙어 C <code>union</code>의 오독 위험 없이 연속 스택 공간에 저장</li>
+              </ul>
+              <div class="l-split">
+                <div class="l-code">
+                  <div class="l-code-top"><span>event_enum.rs</span><span>Tagged Union</span></div>
+                  <div class="l-code-lines"><span class="l-ln" data-key="en2-c1"><span class="k">enum</span> <span class="t">Event</span> {</span><span class="l-ln" data-key="en2-c2">  Quit,                       <span class="c">// 데이터 없음</span></span><span class="l-ln" data-key="en2-c3">  Move { x: <span class="t">i32</span>, y: <span class="t">i32</span> },     <span class="c">// 이름 있는 필드</span></span><span class="l-ln" data-key="en2-c4">  Write(<span class="t">String</span>),              <span class="c">// 힙 문자열 보유</span></span><span class="l-ln">}</span><span class="l-ln"> </span><span class="l-ln" data-key="en2-c5"><span class="k">impl</span> <span class="t">Event</span> {                  <span class="c">// enum에도 메서드 구현!</span></span><span class="l-ln">  <span class="k">fn</span> <span class="f">label</span>(&amp;<span class="n">self</span>) -&gt; &amp;<span class="t">str</span> {</span><span class="l-ln">    <span class="k">match</span> <span class="n">self</span> {</span><span class="l-ln">      <span class="t">Self</span>::Quit =&gt; <span class="s">"종료"</span>,</span><span class="l-ln">      <span class="t">Self</span>::Move { .. } =&gt; <span class="s">"이동"</span>,</span><span class="l-ln">      <span class="t">Self</span>::Write(_) =&gt; <span class="s">"입력"</span>,</span><span class="l-ln">    }</span><span class="l-ln">  }</span><span class="l-ln">}</span></div>
+                </div>
+                <div class="l-stage">
+                  <svg class="l-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" role="img">
+                    <title>Event 열거형의 배리언트별 메모리 슬롯 구조</title>
+                    <desc>Tag 판별자와 최대 크기에 맞춘 페이로드 공간이 하나의 스택 슬롯에 인라인 배치되는 구조와 Option 참조의 니치 최적화를 보여줍니다.</desc>
+                    <rect x="16" y="14" width="528" height="214" rx="10" fill="#7c3aed" fill-opacity="0.08" stroke="#7c3aed" stroke-width="1.6" data-key="en2-layout"/>
+                    <text x="280" y="38" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">단일 연속 스택 슬롯 = [ Tag(판별자) + 가장 큰 배리언트 공간 ]</text>
+
+                    <rect x="34" y="56" width="90" height="44" rx="7" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.5"/>
+                    <text x="79" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" class="mono">Tag = 0</text>
+                    <rect x="132" y="56" width="394" height="44" rx="7" fill="#64748b" fill-opacity="0.08" stroke="#64748b" stroke-dasharray="4 3"/>
+                    <text x="329" y="83" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity="0.66">Event::Quit (패딩)</text>
+
+                    <rect x="34" y="112" width="90" height="44" rx="7" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.5"/>
+                    <text x="79" y="139" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" class="mono">Tag = 1</text>
+                    <rect x="132" y="112" width="196" height="44" rx="7" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="1.5"/>
+                    <text x="230" y="139" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" class="mono">Move { x: i32, y: i32 }</text>
+                    <rect x="334" y="112" width="192" height="44" rx="7" fill="#64748b" fill-opacity="0.08" stroke="#64748b" stroke-dasharray="4 3"/>
+                    <text x="430" y="139" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity="0.66">남은 16B</text>
+
+                    <rect x="34" y="168" width="90" height="44" rx="7" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.5"/>
+                    <text x="79" y="195" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" class="mono">Tag = 2</text>
+                    <rect x="132" y="168" width="394" height="44" rx="7" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-width="1.5"/>
+                    <text x="329" y="195" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" class="mono">Write(String) ➔ ptr(8B) · len(8B) · cap(8B)</text>
+
+                    <rect x="16" y="244" width="528" height="92" rx="10" fill="#059669" fill-opacity="0.1" stroke="#059669" stroke-width="1.6" data-key="en2-niche"/>
+                    <text x="280" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">니치 최적화 (Niche Optimization) — 공짜 태그!</text>
+                    <text x="280" y="296" text-anchor="middle" font-size="12.5" fill="currentColor" class="mono">size_of::&lt;&amp;T&gt;() == 8B   ===   size_of::&lt;Option&lt;&amp;T&gt;&gt;() == 8B</text>
+                    <text x="280" y="320" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity="0.72">참조는 0x00(NULL)일 수 없으므로 0x00 비트 자체를 None 표시로 재활용해 메모리 낭비 0!</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="en2-adt:check en2-c1:box en2-c2:box en2-c3:box en2-c4:box">두 번째 슬라이드는 Rust 설계의 꽃이라 불리는 열거형 <code>enum</code>입니다. C나 Java의 기본 열거형이 0, 1, 2 같은 상수 이름표에 그쳤다면, Rust의 <code>enum</code>은 상태마다 아예 서로 다른 모양의 데이터를 직접 안고 다닙니다. Java에서 추상 클래스 하나와 자식 클래스 서너 개를 만들어 힙에 따로 할당하던 작업이 단 여섯 줄로 끝납니다.</p>
+          <p data-cue="en2-tag:check en2-layout:box">메모리에서는 오른쪽 그림처럼 가장 큰 배리언트가 들어갈 만한 칸 하나를 잡고 맨 앞에 지금 어떤 상태인지를 나타내는 태그 번호를 붙입니다. C의 공용체(<code>union</code>)처럼 메모리를 절약하면서도, 반드시 패턴 매칭으로 태그를 확인해야만 안쪽 값을 꺼낼 수 있어 다른 타입으로 잘못 읽는 사고가 불가능합니다.</p>
+          <p data-cue="en2-c5:box en2-niche:box"><mark>게다가 구조체와 똑같이 <code>impl</code> 블록으로 메서드를 붙일 수 있고, 참조를 감싼 <code>Option&lt;&amp;T&gt;</code>는 비어 있는 0번지 비트 패턴을 <code>None</code> 표시로 재활용해 추가 메모리를 단 1바이트도 쓰지 않습니다.</mark></p>
+          <p class="meta"><time datetime="2026-11-26">2026-11-26</time> · "불가능한 상태를 아예 표현할 수 없게 타입을 짜라"는 실무 격언을 실현하는 핵심 도구입니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · "불가능한 상태 제거하기" 설계 예시 (Boolean 플래그 남발 vs enum)</summary>
+            <div class="l-att-body">
+              <div class="blockquote-title">나쁜 설계: 서로 모순된 조합(로딩 중인데 동시에 에러이면서 데이터도 있음?)이 가능함</div>
+              <blockquote><pre>struct BadState {
+    is_loading: bool,
+    data: String,
+    error_msg: String,
+}</pre></blockquote>
+              <div class="blockquote-title">Rust다운 설계: 오직 유효한 3가지 상태 중 하나만 존재 가능!</div>
+              <blockquote><pre>enum LoadState {
+    Loading,
+    Success(String),
+    Failed(String),
+}</pre></blockquote>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 3p. Null 없는 세계: Option<T>와 match 전수 검사 시뮬레이터 -->
+      <section id="ru4-s3" data-title="3 Option과 match 전수 검사 시뮬레이터">
+        <h2>Option과 match 전수 검사 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">3</b>Rust · 구조체와 열거형 · Null 제거 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3">10억 달러짜리 <code>Null</code> 실수의 종말: <code>Option&lt;T&gt;</code>와 <code>match</code></div>
+              </div>
+              <ul class="points">
+                <li data-key="en3-opt"><b>타입 분리</b>: 값이 없을 수 있으면 <code>T</code>가 아니라 표준 열거형 <code>Option&lt;T&gt;</code>(<code>Some(T)</code> / <code>None</code>)를 반환해야 함</li>
+                <li data-key="en3-exh"><b>전수 검사(Exhaustiveness)</b>: <code>match</code>에서 <code>None</code> 처리를 빼먹으면 컴파일 자체가 거부되어 NPE가 원천 소멸</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="op-s0"></i>
+                <i data-key="op-s1"></i>
+                <i data-key="op-s2"></i>
+                <i data-key="op-s3"></i>
+                <i data-key="op-s4"></i>
+                <i data-key="op-s5"></i>
+              </div>
+
+              <div class="l-sim" id="opt-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="op-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="op-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="op-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="op-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="op-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-dots" id="op-dots">
+                      <button type="button" class="l-dot is-on" data-step="0">1</button>
+                      <button type="button" class="l-dot" data-step="1">2</button>
+                      <button type="button" class="l-dot" data-step="2">3</button>
+                      <button type="button" class="l-dot" data-step="3">4</button>
+                      <button type="button" class="l-dot" data-step="4">5</button>
+                      <button type="button" class="l-dot" data-step="5">6</button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>option_match.rs</span>
+                      <span id="op-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="op-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">fn</span> <span class="f">port_of</span>(svc: &amp;<span class="t">str</span>) -&gt; <span class="t">Option</span>&lt;<span class="t">u16</span>&gt; {</span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="0"><span class="ptr">▶</span><span class="ln">2</span><span>  <span class="k">if</span> svc == <span class="s">"http"</span> { <span class="t">Some</span>(<span class="n">80</span>) } <span class="k">else</span> { <span class="t">None</span> }</span></div>
+                      <div class="l-sim-line" data-row="2"><span class="ptr"></span><span class="ln">3</span><span>}</span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="1"><span class="ptr">▶</span><span class="ln">4</span><span><span class="k">fn</span> <span class="f">main</span>() {</span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="1"><span class="ptr">▶</span><span class="ln">5</span><span>  <span class="k">let</span> p = <span class="f">port_of</span>(<span class="s">"http"</span>); <span class="c">// p + 1 바로 연산 불가!</span></span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="2"><span class="ptr">▶</span><span class="ln">6</span><span>  <span class="k">let</span> num = <span class="k">match</span> p {      <span class="c">// 모든 배리언트 검사 강제</span></span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="3"><span class="ptr">▶</span><span class="ln">7</span><span>    <span class="t">Some</span>(v) =&gt; v,          <span class="c">// Some 상자 개봉 (v = 80)</span></span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="4"><span class="ptr">▶</span><span class="ln">8</span><span>    <span class="t">None</span> =&gt; <span class="n">8080</span>,          <span class="c">// 생략 시 E0004 에러!</span></span></div>
+                      <div class="l-sim-line" data-row="8"><span class="ptr"></span><span class="ln">9</span><span>  };</span></div>
+                      <div class="l-sim-line" data-row="9" data-step-jump="5"><span class="ptr">▶</span><span class="ln">10</span><span>  <span class="k">if let</span> <span class="t">Some</span>(v) = <span class="f">port_of</span>(<span class="s">"ssh"</span>) { <span class="f">println!</span>(<span class="s">"{v}"</span>); }</span></div>
+                      <div class="l-sim-line" data-row="10"><span class="ptr"></span><span class="ln">11</span><span>}</span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="op-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="op-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="op-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="op-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="op-right-panel" data-key="en3-board">
+                  <div class="l-sim-top">
+                    <span>Option 상자 개봉 &amp; 전수 검사 상태</span>
+                    <span class="l-badge" id="op-badge" data-tone="ok">Some(80)</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols" id="op-cards"></div>
+                    <div class="l-diag-bar" id="op-diag" data-tone="ok">
+                      <span id="op-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="en3-opt:check op-s0:box op-s1:box en3-board:box">세 번째 슬라이드는 Java의 <code>NullPointerException</code>과 Python의 <code>NoneType</code> 에러를 영구 추방한 <code>Option&lt;T&gt;</code> 시뮬레이터입니다. Rust에는 아무 변수에나 스며드는 <code>null</code>이 아예 없습니다. 대신 값을 찾지 못할 가능성이 있는 함수는 반드시 <code>Option&lt;u16&gt;</code>이라는 포장 상자 타입으로 돌려주어야 하며, 상자를 열기 전에는 덧셈이나 메서드 호출을 할 수 없습니다.</p>
+          <p data-cue="en3-exh:check op-s2:box">상자를 여는 정석은 6행의 <code>match</code>입니다. 만약 개발자가 <code>Some(v)</code>만 적고 <code>None</code>일 때의 처리를 깜빡 빼먹으면, 컴파일러가 <code>None</code> 경우가 빠졌다며 빌드를 거부합니다.</p>
+          <p data-cue="op-s3:box op-s4:box"><mark>즉, 값이 있을 때(<code>Some</code>)는 안전하게 알맹이 <code>v</code>를 꺼내 쓰고, 없을 때(<code>None</code>)는 기본값 <code>8080</code>으로 대비하는 코드를 한 번도 빠뜨릴 수 없게 구조적으로 강제합니다.</mark></p>
+          <p data-cue="op-s5:box">10행처럼 오직 값이 있을 때만 동작하고 <code>None</code>은 조용히 건너뛰고 싶다면, 짧은 문법 설탕인 <code>if let Some(v) = ...</code>을 써서 보일러플레이트 없이 깔끔하게 적을 수 있습니다.</p>
+          <p class="meta"><time datetime="2026-11-26">2026-11-26</time> · 반대로 값이 없을 때만 조기 리턴하려면 let Some(v) = expr else { return; }; 문법을 씁니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 패턴 매칭 실전 문법 모음 (범위 · 구조 분해 · 매치 가드)</summary>
+            <div class="l-att-body">
+              <blockquote><pre>match score {
+    100 =&gt; println!("만점"),
+    90..=99 =&gt; println!("A등급"),            // 닫힌 범위 매칭
+    s if s &gt;= 80 &amp;&amp; bonus =&gt; println!("B+"), // 매치 가드 (추가 if 조건)
+    other =&gt; println!("점수: {other}"),      // 나머지 모든 값 바인딩 (또는 _ 로 무시)
+}</pre></blockquote>
+            </div>
+          </details>
+          <details>
+            <summary>첨부 · match 대신 한 줄로 처리하는 Option 주요 조합자(Combinator)</summary>
+            <div class="l-att-body">
+              <table>
+                <thead>
+                  <tr><th>메서드</th><th>동작</th><th>예시</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap"><code>opt.unwrap_or(기본값)</code></td><td><code>Some(v)</code>면 <code>v</code>, <code>None</code>이면 기본값 반환</td><td><code>port.unwrap_or(8080)</code></td></tr>
+                  <tr><td class="nowrap"><code>opt.map(|v| ...)</code></td><td>내부 값만 변환하고 <code>None</code>은 그대로 통과</td><td><code>name.map(|s| s.len())</code></td></tr>
+                  <tr><td class="nowrap"><code>opt.ok_or(에러)</code></td><td><code>Option&lt;T&gt;</code>를 <code>Result&lt;T, E&gt;</code>로 승격 (<code>?</code> 연동!)</td><td><code>user.ok_or("Not found")?</code></td></tr>
+                  <tr><td class="nowrap"><code>opt.unwrap()</code></td><td><code>None</code>일 때 즉시 <code>panic!</code> (테스트·프로토타입 외 지양)</td><td><code>val.expect("필수 설정 누락")</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const root = document.getElementById('opt-sim-root');
+        if (!root) return;
+
+        const STEPS = [
+          {
+            row: 1, tone: 'ok', badge: 'Some(80) 포장 반환',
+            title: '① port_of("http") 호출 ➔ Option::Some(80) 반환',
+            desc: '조건이 일치하므로 숫자 80을 그대로 주는 대신 Option<u16>의 Some(80) 배리언트로 감싸 반환합니다.',
+            cards: [
+              { cls: 'is-ok', head: ['입력 svc', '"http"'], sub: 'svc == "http" 참' },
+              { cls: 'is-live', head: ['반환값 p', 'Some(80) : Option<u16>'], sub: 'Tag=1(Some), Payload=80' }
+            ],
+            diag: '✓ p = Some(80) (아직 상자 안에 들어 있음)'
+          },
+          {
+            row: 4, tone: 'err', badge: '직접 연산 차단!',
+            title: '② Option<u16>은 u16이 아님 — 개봉 전 사용 불가!',
+            desc: 'Java/Python에서는 null 체크를 잊고 바로 연산하다 런타임에 터지지만, Rust에서는 Option<u16> + 1 자체가 타입 불일치 컴파일 에러입니다.',
+            cards: [
+              { cls: 'is-err', head: ['p + 1 시도 시', '✕ E0369 컴파일 거부'], sub: 'cannot add integer to Option<u16>' },
+              { cls: 'is-ok', head: ['보장 효과', 'Null 참조 0%'], sub: '반드시 개봉 절차를 거쳐야 함' }
+            ],
+            diag: '✕ 개봉 없는 직접 접근 원천 차단 (NullPointerException 불가능)'
+          },
+          {
+            row: 5, tone: 'err', badge: '전수 검사 (E0004)',
+            title: '③ match 전수 검사 — None 분기 누락 시 빌드 거부!',
+            desc: '만약 match에서 Some(v)만 적고 None 가지를 빼먹으면 E0004(pattern None not covered) 에러가 발생해 실수를 잡아 줍니다.',
+            cards: [
+              { cls: 'is-live', head: ['Some(v) 패턴', '작성됨 ✓'], sub: '값이 있는 경우 커버' },
+              { cls: 'is-err', head: ['None 패턴 누락 시', '✕ E0004 거부!'], sub: '모든 가능성을 빠짐없이 적어야 통과' }
+            ],
+            diag: '✓ 컴파일러 전수 검사: Some 과 None 두 갈래 모두 확인됨'
+          },
+          {
+            row: 6, tone: 'ok', badge: 'Some 개봉 ➔ 80',
+            title: '④ Some(v) => v 매칭 성공 — 알맹이 안전 추출',
+            desc: 'p가 Some(80)이므로 첫 번째 팔(Arm)과 매칭되어 내부 값 80이 v에 바인딩되고 num = 80(u16)으로 꺼내집니다.',
+            cards: [
+              { cls: 'is-ok', head: ['매칭된 패턴', 'Some(v) ➔ v = 80'], sub: '안전하게 언박싱 성공' },
+              { cls: 'is-ok', head: ['결과 변수', 'num = 80 : u16'], sub: '이제 순수 u16 정수로 자유 연산!' }
+            ],
+            diag: '✓ 개봉 완료: num = 80 (u16)'
+          },
+          {
+            row: 7, tone: 'move', badge: 'None 대체 ➔ 8080',
+            title: '⑤ 만약 None이었다면? ➔ 기본값 8080으로 안전 폴백',
+            desc: '알 수 없는 서비스 이름이 들어와 None이 반환되더라도 프로그램이 죽지 않고 8행의 기본값 8080으로 매끄럽게 처리됩니다.',
+            cards: [
+              { cls: 'is-moved', head: ['가정: port_of("ftp")', 'None 반환'], sub: '값이 없는 정상 상태' },
+              { cls: 'is-ok', head: ['None => 8080', 'num = 8080'], sub: '런타임 예외 없이 안전 복구' }
+            ],
+            diag: '⚡ None 유입 시에도 예외 폭발 없이 num = 8080 대입'
+          },
+          {
+            row: 9, tone: 'ok', badge: 'if let 단축 문법',
+            title: '⑥ if let Some(v) = port_of("ssh") — 한 가지 패턴만 간결히!',
+            desc: '"ssh"는 None을 돌려주므로 if let 블록을 조용히 건너뛰고 정상 종료합니다.',
+            cards: [
+              { cls: 'is-live', head: ['port_of("ssh")', 'None'], sub: 'Some(v) 패턴 불일치 ➔ 스킵' },
+              { cls: 'is-ok', head: ['실행 완료', '안전 종료'], sub: '불필요한 _ => () 생략 가능' }
+            ],
+            diag: '✓ if let 으로 None 안전 스킵 후 종료 [완료]'
+          }
+        ];
+
+        let cur = 0, timer = null;
+        const pcBar = document.getElementById('op-pc-bar');
+        const lines = Array.from(root.querySelectorAll('.l-sim-line'));
+        const dots = Array.from(root.querySelectorAll('.l-dot'));
+        const playBtn = document.getElementById('op-play');
+        const helpBtn = document.getElementById('op-help-btn');
+        const helpPop = document.getElementById('op-help-pop');
+
+        helpBtn.addEventListener('click', () => {
+          helpPop.hidden = !helpPop.hidden;
+          helpBtn.setAttribute('aria-expanded', String(!helpPop.hidden));
+        });
+        document.getElementById('op-help-close').addEventListener('click', () => {
+          helpPop.hidden = true;
+          helpBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        function stop() {
+          if (timer) { clearInterval(timer); timer = null; }
+          playBtn.textContent = cur >= STEPS.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+        }
+
+        function render(idx) {
+          cur = Math.max(0, Math.min(STEPS.length - 1, idx));
+          const s = STEPS[cur];
+          document.getElementById('op-step-label').textContent = 'STEP ' + (cur + 1) + ' / ' + STEPS.length;
+          lines.forEach(l => l.classList.toggle('is-active', Number(l.dataset.row) === s.row));
+          const al = lines[s.row];
+          if (al && pcBar) {
+            pcBar.style.height = al.offsetHeight + 'px';
+            pcBar.style.transform = 'translateY(' + al.offsetTop + 'px)';
+            pcBar.dataset.tone = s.tone;
+          }
+          dots.forEach((d, i) => d.classList.toggle('is-on', i === cur));
+          document.getElementById('op-right-panel').classList.toggle('is-err', s.tone === 'err');
+          const badge = document.getElementById('op-badge');
+          badge.dataset.tone = s.tone;
+          badge.textContent = s.badge;
+          document.getElementById('op-cards').innerHTML = s.cards.map(c =>
+            '<div class="l-card ' + c.cls + '">' +
+              '<div class="l-card-head"><span>' + c.head[0] + '</span><span>' + c.head[1] + '</span></div>' +
+              '<div class="l-card-sub">' + c.sub + '</div>' +
+            '</div>'
+          ).join('');
+          const diag = document.getElementById('op-diag');
+          diag.dataset.tone = s.tone;
+          document.getElementById('op-diag-text').textContent = s.diag;
+          document.getElementById('op-help-title').textContent = s.title;
+          document.getElementById('op-help-desc').textContent = s.desc;
+          if (!timer) playBtn.textContent = cur >= STEPS.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+        }
+
+        playBtn.addEventListener('click', () => {
+          if (timer) { stop(); return; }
+          if (cur >= STEPS.length - 1) render(0);
+          playBtn.textContent = '⏸ 정지';
+          timer = setInterval(() => {
+            if (cur >= STEPS.length - 1) stop();
+            else { render(cur + 1); if (cur >= STEPS.length - 1) stop(); }
+          }, 1500);
+        });
+        document.getElementById('op-prev').addEventListener('click', () => { stop(); render(cur - 1); });
+        document.getElementById('op-next').addEventListener('click', () => { stop(); render(cur + 1); });
+        document.getElementById('op-reset').addEventListener('click', () => { stop(); render(0); });
+        dots.forEach(d => d.addEventListener('click', () => { stop(); render(Number(d.dataset.step)); }));
+        lines.forEach(l => {
+          if (l.dataset.stepJump !== undefined) l.addEventListener('click', () => { stop(); render(Number(l.dataset.stepJump)); });
+        });
+
+        const ro = new ResizeObserver(() => render(cur));
+        ro.observe(root);
+        const hb = root.parentElement.querySelector('.l-cue-hooks');
+        let mo = null;
+        if (hb) {
+          mo = new MutationObserver(() => {
+            const a = hb.querySelector('.cue-box');
+            if (a) { const m = a.dataset.key.match(/^op-s(\d+)$/); if (m) { stop(); render(Number(m[1])); } }
+          });
+          mo.observe(hb, { subtree: true, attributes: true, attributeFilter: ['class'] });
+        }
+        requestAnimationFrame(() => render(0));
+        if (window.SiteModules && window.SiteModules.Navigation && typeof window.SiteModules.Navigation.onLeave === 'function') {
+          window.SiteModules.Navigation.onLeave(() => { stop(); ro.disconnect(); if (mo) mo.disconnect(); });
+        }
+      })();
+    </script>
+  </article>
+</body>
+
+</html>

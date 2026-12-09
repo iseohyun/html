@@ -4,7 +4,7 @@
   <meta charset="UTF-8" lang="ko">
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta keywords="iseohyun, 튜토리얼, C++, 문법, 클래스">
+  <meta keywords="iseohyun, 튜토리얼, C++, 문법, 클래스, 상속, 다형성, 템플릿, UML">
   <meta author="iseohyun">
 
   <!-- 페이지 타이틀 -->
@@ -20,463 +20,1112 @@
     gtag('config', 'G-453XSP5W9M');
   </script>
 
-  <!-- 목차 생성 -->
-  <script src="/modules/script.js" defer></script>
+  <!-- 목차 및 공통 모듈 -->
+  <script src="/modules/script.js?v=20261127v1" defer></script>
 
   <!-- 공통스킨 -->
   <style type="text/css">
-    @import url("/style.css");
-
-    .all-center td {
-      text-align: center !important;
-    }
-
-    span.comment {
-      color: green;
-    }
+    @import url("/style.css?v=20261127v1");
   </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261127v1">
+  <link rel="stylesheet" href="/engineering/language/slides-lang.css?v=20261127v1">
+  <script src="/modules/features/slides.js?v=20261127v1" defer></script>
 </head>
 
 <body>
+  <tags>C++, 클래스, Class, 캡슐화, 생성자, 소멸자, 상속, 다형성, virtual, 템플릿, Template, UML</tags>
   <article>
-    <h1>C++</h1>
-    <p>
-      C++은 1980년대 초에 개발된 언어입니다(공식 발표는 ISO.IEC 14882:1998, 1998년).
-      기존언어와의 차이점은:
-    </p>
-    <ul>
-      <li>OOP(Object-Oriented Programming): 클래스 문법 - 캡슐화, 상속, 다형성을 지원</li>
-      <li>표준 라이브러리: 함수 형태 제공(X), 컨테이너 클래스(구조화된 클래스) 제공(방대함)</li>
-      <li>예외처리: 오류처리, 유지보수 등 지원</li>
-    </ul>
-    <p>
-      CPP문법은 C보다 <u>좀 더 큰 프로젝트를 관리할 수 있도록 구조화된 언어</u>입니다.
-      따라서 C언어에서 명령어 묶어서 함수로 관리했다면,
-      C++에서는 함수와 변수를 클래스로 묶어 관리합니다.(<em>클래스 = 함수 + 변수</em>)
-    </p>
-    <div class="blockquote-title">Struct로 함수와 변수를 클래스처럼 관리 예</div>
-    <blockquote>
-      <pre>
-typedef struct {
+    <style>
+      .slides-doc .slide-body {
+        padding: 2.2cqw 3.2cqw 2cqw;
+        gap: 1.05cqw;
+      }
+      .slides-doc .slide-title {
+        font-size: 1.56em;
+        line-height: 1.22;
+      }
+      .slides-doc .points {
+        gap: 0.2em;
+        font-size: 0.92em;
+      }
+      .slides-doc .all-center th,
+      .slides-doc .all-center td {
+        text-align: center !important;
+        vertical-align: middle;
+      }
+      .slides-doc .simple-box {
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--sunken);
+      }
+      .slides-doc #uml-table td:first-child,
+      .slides-doc #uml-table td:nth-child(2),
+      .slides-doc #uml-table td:nth-child(3) {
+        white-space: nowrap;
+        vertical-align: middle;
+      }
+      .slides-doc #uml-table td:nth-child(4),
+      .slides-doc #uml-table td:nth-child(5) {
+        vertical-align: middle;
+      }
+      .slides-doc .uml-inline-arrow {
+        width: 52px;
+        height: 16px;
+        vertical-align: middle;
+        color: var(--fg);
+      }
+      @container sl-slide (max-width: 560px) {
+        .slides-doc .l-ctrl-bar,
+        .slides-doc .l-btns {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+      }
+    </style>
+
+    <div class="slides-doc" data-page="c-class" lang="ko">
+      <h1 class="sl-chapter">C++ 클래스 · 다형성 · 템플릿과 UML</h1>
+
+      <!-- 1p. 캡슐화(private/public)와 생성자·소멸자 생명주기 시뮬레이터 -->
+      <section id="cl-s1" data-title="1 캡슐화와 생성자·소멸자 생명주기 시뮬레이터">
+        <h2>캡슐화와 생성자·소멸자 생명주기 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">1</b>C++ · 클래스 · 캡슐화와 객체 생명주기 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3">캡슐화(<code>private</code> / <code>public</code>) · 생성자 · 연산자 재정의 · 소멸자</div>
+              </div>
+              <ul class="points">
+                <li data-key="cl1-encap"><b>정보 은닉과 인터페이스</b>: 내부 상태(<code>private</code>)는 감추고 공개 메서드(<code>public</code>)와 <code>this-&gt;</code>로만 안전하게 조작</li>
+                <li data-key="cl1-life"><b>자동 생명주기</b>: 선언 즉시 생성자(<code>Box</code>)가 호출되고, 블록(<code>}</code>) 종료 시 역순으로 소멸자(<code>~Box</code>)가 자동 실행</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="cl1-s0"></i>
+                <i data-key="cl1-s1"></i>
+                <i data-key="cl1-s2"></i>
+                <i data-key="cl1-s3"></i>
+                <i data-key="cl1-s4"></i>
+                <i data-key="cl1-s5"></i>
+              </div>
+
+              <div class="l-sim" id="cl1-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="cl1-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="cl1-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="cl1-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="cl1-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="cl1-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="cl1-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>box_lifecycle.cpp</span>
+                      <span id="cl1-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="cl1-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">class</span> <span class="t">Box</span> { <span class="k">int</span> val;       <span class="c">// 기본 private</span></span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="0"><span class="ptr">▶</span><span class="ln">2</span><span><span class="k">public</span>: <span class="f">Box</span>(<span class="k">int</span> v){ <span class="k">this</span>-&gt;val = v; }</span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="2"><span class="ptr">▶</span><span class="ln">3</span><span>  <span class="k">void</span> <span class="f">add</span>(<span class="k">int</span> d){ val += d; }</span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="3"><span class="ptr">▶</span><span class="ln">4</span><span>  <span class="t">Box</span> <span class="k">operator</span>+(<span class="t">Box</span>&amp; r){ <span class="k">return</span> <span class="f">Box</span>(val+r.val); }</span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="4"><span class="ptr">▶</span><span class="ln">5</span><span>  ~<span class="f">Box</span>(){ <span class="c">/* 역순 자동 소멸 */</span> } };</span></div>
+                      <div class="l-sim-line is-active" data-row="5" data-step-jump="0"><span class="ptr">▶</span><span class="ln">6</span><span><span class="k">int</span> <span class="f">main</span>() { <span class="t">Box</span> a(<span class="n">10</span>);    <span class="c">// 생성자 호출</span></span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="1"><span class="ptr">▶</span><span class="ln">7</span><span>  <span class="c">// a.val = 99;           // ✕ private 차단!</span></span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="2"><span class="ptr">▶</span><span class="ln">8</span><span>  a.<span class="f">add</span>(<span class="n">5</span>); <span class="t">Box</span> b(<span class="n">20</span>), c = a + b;</span></div>
+                      <div class="l-sim-line" data-row="8" data-step-jump="5"><span class="ptr">▶</span><span class="ln">9</span><span>} <span class="c">// ◀ 종료: ~c ➔ ~b ➔ ~a 역순 소멸</span></span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="cl1-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="cl1-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="cl1-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="cl1-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="cl1-right-panel" data-key="cl1-board">
+                  <div class="l-sim-top">
+                    <span>객체 인스턴스 메모리 &amp; 접근제어 상태</span>
+                    <span class="l-badge" id="cl1-badge" data-tone="ok">생성자 호출</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>Stack 인스턴스</span><span>private val</span></div>
+                        <div id="cl1-inst-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>접근제어 · 메서드</span><span>동작 로그</span></div>
+                        <div id="cl1-log-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                    </div>
+                    <div class="l-diag-bar" id="cl1-diag" data-tone="ok">
+                      <span id="cl1-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p><span class="sent" data-cue="cl1-encap:check cl1-s0:box cl1-board:box" data-say="첫 번째 슬라이드는 씨플플 클래스의 핵심인 캡슐화와 객체 생명주기를 확인하는 시뮬레이터입니다.">첫 번째 슬라이드는 C++ 클래스의 핵심인 캡슐화와 객체 생명주기를 확인하는 시뮬레이터입니다.</span> <span class="sent" data-cue="cl1-s0:box" data-say="육행에서 박스 에이 십을 선언하는 순간 생성자가 자동 실행되어 디스 화살표 발 멤버에 십을 안전하게 채웁니다.">6행에서 <code>Box a(10);</code>을 선언하는 순간 생성자 <code>Box(int v)</code>가 자동 실행되어 <code>this-&gt;val</code> 멤버에 10을 안전하게 채웁니다.</span></p>
+          <p><span class="sent" data-cue="cl1-s1:box" data-say="칠행처럼 클래스 바깥에서 프라이빗 변수인 에이 점 발에 직접 구십구를 대입하려 하면 컴파일러가 비정상 접근으로 즉시 차단합니다.">7행처럼 클래스 바깥에서 <code>private</code> 변수인 <code>a.val</code>에 직접 99를 대입하려 하면 컴파일러가 비정상 접근으로 즉시 차단합니다.</span> <span class="sent" data-cue="cl1-s2:box" data-say="대신 팔행처럼 공개된 퍼블릭 인터페이스 에이 점 애드 오를 호출해야만 검증된 경로로 값이 십오가 됩니다.">대신 8행처럼 공개된 <code>public</code> 인터페이스 <code>a.add(5)</code>를 호출해야만 검증된 경로로 값이 15가 됩니다.</span></p>
+          <p><span class="sent" data-cue="cl1-s3:box" data-say="이어서 에이 더하기 비를 실행하면 오퍼레이터 플러스 연산자 재정의 함수가 호출되어 두 객체의 값을 합친 삼십오짜리 새 객체 씨가 만들어집니다.">이어서 <code>a + b</code>를 실행하면 <code>operator+</code> 연산자 재정의 함수가 호출되어 두 객체의 값을 합친 35짜리 새 객체 <code>c</code>가 만들어집니다.</span></p>
+          <p><mark><span class="sent" data-cue="cl1-life:check cl1-s4:box" data-say="마지막 구행 닫는 중괄호에 도달하면 생성의 역순인 씨, 비, 에이 순서대로 물결표 박스 소멸자가 자동 호출되며,">마지막 9행 닫는 중괄호(<code>}</code>)에 도달하면 생성의 역순인 <code>c</code>, <code>b</code>, <code>a</code> 순서대로 <code>~Box()</code> 소멸자가 자동 호출되며,</span> <span class="sent" data-cue="cl1-s5:box" data-say="개발자가 일일이 정리 함수를 부르지 않아도 객체 메모리가 누수 없이 회수됩니다.">개발자가 일일이 정리 함수를 부르지 않아도 객체 메모리가 누수 없이 회수됩니다.</span></mark></p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · <code>struct</code>의 기본 접근제어자는 <code>public</code>이고, <code>class</code>의 기본 접근제어자는 <code>private</code>입니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · C++의 등장 배경과 C 구조체(함수 포인터) 비교</summary>
+            <div class="l-att-body">
+              <p>C++은 1980년대 초에 개발된 언어입니다(공식 표준 발표는 ISO/IEC 14882:1998, 1998년). 기존 C 언어와의 주요 차이점은 다음과 같습니다.</p>
+              <ul>
+                <li><b>OOP(Object-Oriented Programming)</b>: 클래스 문법을 통해 캡슐화, 상속, 다형성을 지원</li>
+                <li><b>표준 라이브러리</b>: 단순 함수 형태 제공을 넘어 방대한 컨테이너 클래스(구조화된 클래스) 제공</li>
+                <li><b>예외처리</b>: 체계적인 오류 처리 및 대규모 코드 유지보수 지원</li>
+              </ul>
+              <p>C++ 문법은 C보다 <u>좀 더 큰 프로젝트를 관리할 수 있도록 구조화된 언어</u>입니다. C 언어에서 명령어를 묶어 함수로 관리했다면, C++에서는 함수와 변수를 클래스로 묶어 관리합니다(<b>클래스 = 함수 + 변수</b>).</p>
+              <div class="blockquote-title">C 언어에서 Struct와 함수 포인터로 클래스처럼 흉내 낸 예</div>
+              <blockquote><pre>typedef struct {
   string name;
   string (*getName)(void*);
   void (*setName)(void*, string);
-}HUMAN;</pre>
-    </blockquote>
+} HUMAN;</pre></blockquote>
+            </div>
+          </details>
 
-    <h1>클래스</h1>
-    <iframe
-      src="https://docs.google.com/presentation/d/e/2PACX-1vRKdrNrstS7PK9E9cRB9em6S9rM56P-Aa7ovFSCtS2_3z_CnivrAOsfECmiIJURxKNikgAYFSUXPPFH/embed?start=false&amp;loop=false&amp;delayms=3000"
-      width="95%" height="500px" frameborder="0" allowfullscreen="true"></iframe>
-
-    <h2>접근제어</h2>
-    <p>
-      CPP = 객체지향 = 클래스 = <em>캡슐화(Encapsulation)</em>란 다음을 목료로 합니다.
-    </p>
-    <ul>
-      <li>정보 은닉(Information Hiding)</li>
-      <li>모듈화(Modularity)</li>
-    </ul>
-    <p>
-      하나의 객체는 하나의 완성된 목표를 갖아야 하며, 내부적인 구체적인 모습을 가림으로써,
-      비정상적인 접근과 제어를 최대한 통제하고, 제어점을 단순화하게 됩니다.
-      제공자는 이러한 인터페이스에 대해 정확하게 기술해야하는 의무가 있습니다.
-    </p>
-    <p>
-      하위 객체를 접근할 때, .(dot)연산자를 사용합니다.
-      접근제어자는 인터페이스의 접근권한을 기술하는 언어입니다.
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <td>접근제어자</td>
-          <td>내용</td>
-        </tr>
-      </thead>
-      <tr>
-        <td>private</td>
-        <td>클래스 내부에서만 접근 가능</td>
-      </tr>
-      <tr>
-        <td>protected</td>
-        <td>상속된 클래스까지 접근 가능</td>
-      </tr>
-      <tr>
-        <td>public</td>
-        <td>모두가 접근 가능</td>
-      </tr>
-    </table>
-
-    <div class="blockquote-title">접근제어자 사용 예시</div>
-    <blockquote>
-      <pre>
-class A {
-  <em>private:</em>
+          <details>
+            <summary>첨부 · 캡슐화 접근제어자(private · protected · public) · friend · this</summary>
+            <div class="l-att-body">
+              <h3>접근제어와 캡슐화 (Encapsulation)</h3>
+              <p>C++ 객체지향의 핵심인 <b>캡슐화(Encapsulation)</b>는 <b>정보 은닉(Information Hiding)</b>과 <b>모듈화(Modularity)</b>를 목표로 합니다. 하나의 객체는 하나의 완성된 목표를 가져야 하며, 내부의 구체적인 모습을 가림으로써 비정상적인 접근과 제어를 통제하고 제어점을 단순화합니다. 제공자는 이러한 인터페이스에 대해 정확히 기술할 의무가 있습니다.</p>
+              <p>하위 멤버에 접근할 때는 <code>.</code>(dot) 연산자를 사용하며, 접근제어자는 인터페이스의 접근 권한을 지정합니다.</p>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr><th>접근제어자</th><th>내용</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="nowrap"><code>private</code></td><td>클래스 내부에서만 접근 가능 (<code>class</code> 생략 시 기본값)</td></tr>
+                    <tr><td class="nowrap"><code>protected</code></td><td>클래스 내부 및 상속된 자식 클래스까지 접근 가능</td></tr>
+                    <tr><td class="nowrap"><code>public</code></td><td>외부를 포함해 모두가 접근 가능</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="blockquote-title">접근제어자 사용 예시</div>
+              <blockquote><pre>class A {
+  private:
     int val1;
-  <em>protected:</em>
+  protected:
     int val2;
-  <em>public:</em>
+  public:
     int val3;
-}</pre>
-    </blockquote>
+};</pre></blockquote>
 
-    <h2>friend</h2>
-    <p>
-      접근제어자를 공유할 수 있는 키워드 입니다.
-    </p>
-    <div class="blockquote-title">friend 사용 예</div>
-    <blockquote>
-      <pre>
-class A {
-  friend class B;
-}</pre>
-    </blockquote>
+              <h3>friend와 this 예약어</h3>
+              <p><code>friend</code>는 예외적으로 특정 클래스나 함수에 <code>private</code>·<code>protected</code> 접근 권한을 공유해 주는 키워드입니다.</p>
+              <blockquote><pre>class A {
+  friend class B; // B 클래스는 A의 비공개 멤버에 접근 가능
+};</pre></blockquote>
+              <p><code>this</code>는 객체 인스턴스 스스로의 주소를 가리키는 포인터 예약어입니다. 매개변수(argument) 이름과 멤버 변수 이름이 같을 때 명확히 구분합니다.</p>
+              <blockquote><pre>void setName(string name) {
+  this-&gt;name = name;
+}</pre></blockquote>
+            </div>
+          </details>
 
-    <h2>this</h2>
-    <p>
-      this는 스스로를 가리키는 예약어입니다.
-      아래 예시는 멤버 변수가 받은 argument와 멤버 변수의 구분을 하는 예시입니다.
-    </p>
-    <blockquote>
-      <pre>
-void setName(string name) {
-  <em>this</em>->name = name;
-}</pre>
-    </blockquote>
-
-    <h2>생성자/소멸자</h2>
-    <p>
-      생성자와 소멸자는 객체가 생성 소멸될 때, 자동으로 호출되는 함수입니다.
-    </p>
-    <ul>
-      <li>생성자: 클래스명과 동일한 멤버함수, 오버로딩 가능</li>
-      <li>소멸자: ~로 시작하면서 클래스명과 동일한 멤버함수, <u>소멸자가 호출되는 시기는 클래스가 소멸하는 시기</u></li>
-    </ul>
-    <blockquote>
-      <pre>
-class Example {
+          <details>
+            <summary>첨부 · 생성자/소멸자 · 연산자 재정의(operator+) · 전방 선언(프로토타입)</summary>
+            <div class="l-att-body">
+              <h3>생성자와 소멸자</h3>
+              <p>생성자와 소멸자는 객체가 생성·소멸될 때 자동으로 호출되는 특별한 멤버함수입니다.</p>
+              <ul>
+                <li><b>생성자(Constructor)</b>: 클래스명과 동일한 이름을 가지며 반환형이 없고, 인자별로 오버로딩 가능</li>
+                <li><b>소멸자(Destructor)</b>: <code>~</code>로 시작하면서 클래스명과 동일한 멤버함수, <u>객체가 스코프를 벗어나거나 삭제되어 소멸하는 시기에 자동 호출</u></li>
+              </ul>
+              <blockquote><pre>class Example {
   public:
-    Example() { ... }
-    Example(int value) { ... } 
-    ~Example() { ... }
-}</pre>
-    </blockquote>
+    Example() { /* 기본 생성자 */ }
+    Example(int value) { /* 오버로딩 생성자 */ }
+    ~Example() { /* 소멸자 */ }
+};</pre></blockquote>
 
-    <h2>연산자 재정의</h2>
-    <p>
-      객체지향 코드를 수행하면서, 객체는 인간의 인식과 흡사하게 구성하면 관리면에서 유리해집니다.
-      예를들어, A반과 B반이 더한다면, 생물학적으로 융합된다기 보다, 인원이 합쳐진다고 인식하는 편입니다.
-    </p>
-    <p>
-      연산자의 재정의는 해당 객체에서 연산자가 수행할 동작을 구체적으로 명기합니다.
-    </p>
-    <div class="blockquote-title">덧셈(+)연산 재정의</div>
-    <blockquote>
-      <pre>class school {}
-school <em>operator</em>+( ... ) { ... }</pre>
-    </blockquote>
-
-    <h2>클래스 프로토타입</h2>
-    <p>
-      클래스 프로토타입을 사용할 수 있습니다.
-    </p>
-    <blockquote>
-      class A; <span class="comment"> <- 프로토타입 </span><br>
-          class B { A a; };<br>
-          class A {};
-    </blockquote>
-
-    <h1>상속</h1>
-    <p>
-      구조화, 코드 재사용과 관련하여 크고 복잡한 객체를 한 번에 생성하는 것은 어려운 일일 것입니다.
-      작고 간단한 구조를 연결하는 방법(문법)을 제시합니다.
-    </p>
-
-    <h2>Extends</h2>
-    <ul>
-      <li>상속받을 때, 콜론(:)을 사용합니다.
-        <blockquote>
-          <pre>
-class 부모 {
-  ...
-}
-
-class 자식 <em>:</em> 접근제어자 부모 {
-  ...
-}</pre>
-        </blockquote>
-      </li>
-      <li>복수의 상속을 받을 수 있습니다.(다중 상속)</li>
-      <blockquote>
-        <pre>
-class 부모 {
-  ...
-}
-
-class 자식 : 접근제어자 부모1 <em>,</em> 접근제어자 부모2 ... {
-  ...
-}</pre>
-      </blockquote>
-      <li>상속시 접근제어자로 인해 내부 멤버의 접근이 변경 될 수 있습니다.
-        <table class="all-center">
-          <thead>
-            <tr>
-              <td rowspan="2">기존 접근제어자</td>
-              <td>public 상속</td>
-              <td>protected 상속</td>
-              <td>private 상속<sup>생략시</sup></td>
-            </tr>
-            <tr>
-              <td>그대로 상속</td>
-              <td>모두 protected</td>
-              <td>모두 private</td>
-            </tr>
-          </thead>
-          <tr>
-            <td>public</td>
-            <td>public</td>
-            <td>protected</td>
-            <td>private</td>
-          </tr>
-          <tr>
-            <td>protected</td>
-            <td>protected</td>
-            <td>protected</td>
-            <td>private</td>
-          </tr>
-          <tr>
-            <td>private</td>
-            <td>접근금지</td>
-            <td>접근금지</td>
-            <td>private</td>
-          </tr>
-        </table>
-      </li>
-    </ul>
-
-    <h2>Override</h2>
-    <p>
-      당연하게도 자식객체는 언제나 부모객체 이상의 기능을 갖습니다.
-      상속이 복잡해 질수록 구조의 관리가 어려워 질 수 있습니다.
-      만약 자식객체의 기능이 부모객체의 기능을 약간 수정해서 쓴다면 새로 함수를 정의할 필요가 없어집니다.
-      override(오버라이드)의 문법은 overload(오버로드)의 문법과 동일합니다.
-      동일한 함수명일 때, 호출되는 위치에 따라서 호출되는 함수를 선택할 수 있습니다.
-      내가 "아빠"를 부를 때와, 당신이 "아빠"를 부를 때, 대상은 동일하지 않지만 우리는 특정할 수 있습니다.
-    </p>
-    <ul>
-      <li>오버로딩(overloading) : 동일한 함수명 + 다른 전달인자(argument)를 갖는 함수를 여러개 정의</li>
-      <li>오버라이딩(overriding) : 동일한 함수명 + <u>같은 전달인자</u>(argument)를 갖는 함수를 <u>상속받은 클래스에서 재정의</u></li>
-    </ul>
-    <div class="blockquote-title">예시</div>
-    <blockquote>
-      <pre>
-class A { 
+              <h3>연산자 재정의 (Operator Overloading)</h3>
+              <p>객체를 인간의 직관과 흡사하게 구성하면 관리 면에서 유리해집니다. 예를 들어 A반과 B반을 더한다면 인원이 합쳐진다고 인식하는 것처럼, 해당 클래스 객체끼리 연산자가 수행할 동작을 구체적으로 명기합니다.</p>
+              <div class="blockquote-title">덧셈(+) 연산 재정의 예시</div>
+              <blockquote><pre>class school {
   public:
-    void override();
-}
+    int students;
+    school operator+(const school&amp; other) {
+      school merged;
+      merged.students = this-&gt;students + other.students;
+      return merged;
+    }
+};</pre></blockquote>
+
+              <h3>클래스 프로토타입 (전방 선언 · Forward Declaration)</h3>
+              <p>함수 프로토타입처럼 클래스도 뒤에 정의될 이름을 미리 알리는 프로토타입(전방 선언)을 사용할 수 있습니다. 단, 본문 정의 전까지는 클래스의 메모리 크기를 알 수 없으므로 포인터(<code>A*</code>)나 참조(<code>A&amp;</code>) 선언에 먼저 활용하고, 값 멤버(<code>A a;</code>)로 포함할 때는 전체 정의가 선행되어야 합니다.</p>
+              <blockquote><pre>class A; // &lt;- 클래스 프로토타입(전방 선언)
+class B { A* a; };
+class A { int x; };</pre></blockquote>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 2p. 상속(:) · 가상 함수(virtual) 동적 다형성 · 템플릿 시뮬레이터 -->
+      <section id="cl-s2" data-title="2 상속 · 가상함수 동적 다형성 · 템플릿 시뮬레이터">
+        <h2>상속 · 가상함수 동적 다형성 · 템플릿 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">2</b>C++ · 상속과 템플릿 · 런타임 vs 컴파일 타임 다형성</span>
+                <div class="slide-title" role="heading" aria-level="3">상속(<code>:</code>) · 가상함수(<code>virtual</code>) 동적 바인딩 · 템플릿(<code>template</code>)</div>
+              </div>
+              <ul class="points">
+                <li data-key="cl2-poly"><b>런타임 다형성(<code>virtual</code>)</b>: 부모 포인터(<code>Shape*</code>) 하나로 가리켜도 실제 자식 객체의 오버라이딩 함수를 동적 호출</li>
+                <li data-key="cl2-tmpl"><b>컴파일 타임 일반화(<code>template</code>)</b>: 타입만 다른 중복 함수를 <code>template &lt;typename T&gt;</code> 하나로 작성해 타입별 자동 생성</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="cl2-s0"></i>
+                <i data-key="cl2-s1"></i>
+                <i data-key="cl2-s2"></i>
+                <i data-key="cl2-s3"></i>
+                <i data-key="cl2-s4"></i>
+                <i data-key="cl2-s5"></i>
+              </div>
+
+              <div class="l-sim" id="cl2-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="cl2-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="cl2-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="cl2-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="cl2-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="cl2-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="cl2-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>poly_template.cpp</span>
+                      <span id="cl2-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="cl2-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">struct</span> <span class="t">Shape</span> { <span class="k">virtual int</span> <span class="f">area</span>() = <span class="n">0</span>; };</span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="1"><span class="ptr">▶</span><span class="ln">2</span><span><span class="k">struct</span> <span class="t">Rect</span>:<span class="t">Shape</span> { <span class="k">int</span> <span class="f">area</span>(){ <span class="k">return</span> <span class="n">24</span>; } };</span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="2"><span class="ptr">▶</span><span class="ln">3</span><span><span class="k">struct</span> <span class="t">Tri</span> :<span class="t">Shape</span> { <span class="k">int</span> <span class="f">area</span>(){ <span class="k">return</span> <span class="n">12</span>; } };</span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="3"><span class="ptr">▶</span><span class="ln">4</span><span><span class="k">template</span>&lt;<span class="k">class</span> <span class="t">T</span>&gt; <span class="t">T</span> <span class="f">Max</span>(<span class="t">T</span> a,<span class="t">T</span> b){<span class="k">return</span> a&gt;b?a:b;}</span></div>
+                      <div class="l-sim-line is-active" data-row="4" data-step-jump="0"><span class="ptr">▶</span><span class="ln">5</span><span><span class="k">int</span> <span class="f">main</span>(){ <span class="t">Rect</span> rect; <span class="t">Tri</span> tri; <span class="t">Shape</span>* s=&amp;rect;</span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="1"><span class="ptr">▶</span><span class="ln">6</span><span>  <span class="k">int</span> r1 = s-&gt;<span class="f">area</span>();    <span class="c">// vptr ➔ Rect::area()</span></span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="2"><span class="ptr">▶</span><span class="ln">7</span><span>  s = &amp;tri; <span class="k">int</span> r2 = s-&gt;<span class="f">area</span>(); <span class="c">// Tri::area()</span></span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="3"><span class="ptr">▶</span><span class="ln">8</span><span>  <span class="k">int</span> m1 = <span class="f">Max</span>(<span class="n">3</span>, <span class="n">7</span>);    <span class="c">// Max&lt;int&gt; 생성</span></span></div>
+                      <div class="l-sim-line" data-row="8" data-step-jump="4"><span class="ptr">▶</span><span class="ln">9</span><span>  <span class="k">double</span> m2 = <span class="f">Max</span>(<span class="n">2.5</span>, <span class="n">1.8</span>); } <span class="c">// Max&lt;double&gt;</span></span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="cl2-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="cl2-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="cl2-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="cl2-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="cl2-right-panel" data-key="cl2-board">
+                  <div class="l-sim-top">
+                    <span>vtable 동적 디스패치 &amp; 템플릿 인스턴스화</span>
+                    <span class="l-badge" id="cl2-badge" data-tone="ok">업캐스팅</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>Shape* 포인터 / vptr</span><span>실제 타깃</span></div>
+                        <div id="cl2-vptr-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>호출 결과 · 템플릿</span><span>생성 코드</span></div>
+                        <div id="cl2-tmpl-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                    </div>
+                    <div class="l-diag-bar" id="cl2-diag" data-tone="ok">
+                      <span id="cl2-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p><span class="sent" data-cue="cl2-poly:check cl2-s0:box cl2-board:box" data-say="두 번째 슬라이드는 상속 기반의 런타임 다형성과 컴파일 타임 템플릿을 나란히 비교합니다.">두 번째 슬라이드는 상속 기반의 런타임 다형성과 컴파일 타임 템플릿을 나란히 비교합니다.</span> <span class="sent" data-cue="cl2-s0:box" data-say="일행의 셰이프는 순수 가상 함수 에어리어를 가진 추상 클래스이며, 오행에서 부모 포인터 에스가 자식 객체 렉트의 주소를 가리킵니다.">1행의 <code>Shape</code>는 순수 가상 함수 <code>virtual int area() = 0;</code>을 가진 추상클래스이며, 5행에서 부모 포인터 <code>Shape* s</code>가 자식 객체 <code>rect</code>의 주소를 가리킵니다.</span></p>
+          <p><span class="sent" data-cue="cl2-s1:box" data-say="육행에서 에스 화살표 에어리어를 호출하면 가상 함수 테이블을 따라가 사각형의 넓이 이십사를 반환하고,">6행에서 <code>s-&gt;area()</code>를 호출하면 가상 함수 테이블(<code>vptr</code>)을 따라가 <code>Rect::area()</code>의 넓이 24를 반환하고,</span> <span class="sent" data-cue="cl2-s2:box" data-say="칠행에서 에스에 삼각형 주소를 담으면 똑같은 호출 코드 한 줄이 형변환 없이 삼각형의 넓이 십이를 실행합니다.">7행에서 <code>s = &amp;tri;</code>로 교체하면 똑같은 <code>s-&gt;area()</code> 한 줄이 형변환 없이 <code>Tri::area()</code>의 넓이 12를 실행합니다.</span></p>
+          <p><mark><span class="sent" data-cue="cl2-tmpl:check cl2-s3:box" data-say="반면 사행의 템플릿 타입네임 티는 실행 전에 컴파일러가 코드를 찍어내는 틀입니다.">반면 4행의 <code>template &lt;typename T&gt;</code>는 실행 전에 컴파일러가 코드를 찍어내는 틀입니다.</span> <span class="sent" data-cue="cl2-s4:box cl2-s5:box" data-say="팔행 맥스 삼과 칠에서는 인트 전용 함수를, 구행 맥스 이점오와 일점팔에서는 더블 전용 함수를 각각 자동 생성해 실행 속도 손실 없이 재사용성을 높입니다.">8행 <code>Max(3, 7)</code>에서는 <code>Max&lt;int&gt;</code>를, 9행 <code>Max(2.5, 1.8)</code>에서는 <code>Max&lt;double&gt;</code> 함수를 자동 생성해 실행 속도 손실 없이 재사용성을 높입니다.</span></mark></p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 상속 관계의 기반 클래스를 설계할 때는 소멸자에도 <code>virtual</code>을 붙여야 자식 객체까지 안전하게 소멸됩니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 상속(:) · 다중 상속(,) · 상속 접근제어 변화표</summary>
+            <div class="l-att-body">
+              <p>크고 복잡한 객체를 한 번에 생성하는 대신, 작고 간단한 구조를 연결해 코드를 재사용하고 확장하는 문법이 <b>상속(Inheritance)</b>입니다.</p>
+              <ul>
+                <li>상속받을 때는 콜론(<code>:</code>)을 사용하며, 콤마(<code>,</code>) 연산자로 복수의 부모로부터 <b>다중 상속</b>을 받을 수도 있습니다.</li>
+              </ul>
+              <blockquote><pre>class 부모 {
+  // 기반 멤버
+};
+
+class 자식 : public 부모 {
+  // 단일 상속
+};
+
+class 복합자식 : public 부모1, public 부모2 {
+  // 다중 상속 (콤마로 나열)
+};</pre></blockquote>
+              <p>상속 시 지정한 접근제어자에 따라 부모 멤버의 접근 권한이 아래와 같이 변경될 수 있습니다(생략 시 <code>class</code>는 <code>private</code> 상속이 기본값).</p>
+              <div class="scroll">
+                <table class="all-center">
+                  <thead>
+                    <tr>
+                      <th rowspan="2">기존 접근제어자</th>
+                      <th><code>public</code> 상속</th>
+                      <th><code>protected</code> 상속</th>
+                      <th><code>private</code> 상속<sup>생략 시</sup></th>
+                    </tr>
+                    <tr>
+                      <th>그대로 상속</th>
+                      <th>모두 <code>protected</code>화</th>
+                      <th>모두 <code>private</code>화</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>public</code></td>
+                      <td><code>public</code></td>
+                      <td><code>protected</code></td>
+                      <td><code>private</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>protected</code></td>
+                      <td><code>protected</code></td>
+                      <td><code>protected</code></td>
+                      <td><code>private</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>private</code></td>
+                      <td>접근금지</td>
+                      <td>접근금지</td>
+                      <td>접근금지 (내부 비공개)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · 오버로딩 vs 오버라이딩 · 부모 호출(__super / 부모::) · virtual 추상클래스</summary>
+            <div class="l-att-body">
+              <h3>오버로딩(Overloading) vs 오버라이딩(Overriding)</h3>
+              <p>자식 객체는 언제나 부모 객체 이상의 기능을 갖습니다. 부모 기능을 약간 수정해 쓰고 싶을 때 새 함수 이름을 만들 필요 없이 같은 이름으로 재정의합니다. 내가 "아빠"를 부를 때와 당신이 "아빠"를 부를 때 호출 위치에 따라 대상을 특정할 수 있는 것과 같습니다.</p>
+              <ul>
+                <li><b>오버로딩(Overloading)</b>: 동일한 함수명 + <b>다른 전달인자(argument)</b>를 갖는 함수를 여러 개 정의</li>
+                <li><b>오버라이딩(Overriding)</b>: 동일한 함수명 + <u>같은 전달인자(argument)</u>를 갖는 함수를 <u>상속받은 자식 클래스에서 재정의</u></li>
+              </ul>
+              <blockquote><pre>class A {
+  public:
+    virtual void action();
+};
 
 class B : public A {
   public:
-    void override(); <span class="comment"> // 재정의 된 함수</span>
-}</pre>
-    </blockquote>
+    void action() override; // 재정의된 함수
+};</pre></blockquote>
 
-    <h2>Super</h2>
-    <p>
-      만약 부모객체의 멤버객체를 사용하려면,
-    </p>
-    <ul>
-      <li>Visual Studio 에서: "<em>__super</em>"" 키워드를 사용</li>
-      <li>GDB(VS code) 에서: "<em>부모객체::</em>"를 사용</li>
-    </ul>
+              <h3>부모 객체 멤버 명시 호출 (Super)</h3>
+              <ul>
+                <li><b>Visual Studio(MSVC)</b> 환경: <code>__super::멤버()</code> 키워드 지원</li>
+                <li><b>표준 C++ / GDB(VS Code)</b> 환경: <code>부모클래스명::멤버()</code> 범위 지정 연산자 사용</li>
+              </ul>
 
-    <h2>Virtual</h2>
-    <p>
-      가상함수는 동적 다형성의 개념으로 인해, 언제든 재정의(override) 될 수 있음을 선언하게 됩니다.
-      내용이 없는 경우(= 0으로 정의) '순수 가상 함수'(Pure Virtual Function)라고 합니다.
-    </p>
-    <div class="simple-box">
-      <p>
-        <span style="font-size: 1.2em;font-weight: bold;">다형성</span>(Polymorphism)은
-        자녀객체가 부모객체의 역할을 모두 수행할 수 있는 장점을 이용해서,
-        코드내에서 형 변환 없이 유연하게 사용가능 한 개념입니다.
-      </p>
-    </div>
-    <h3>추상클래스(Abstract Class)</h3>
-    <p>
-      추상클래스는 한 개 이상의 <u>순수 가상 함수</u>를 갖는 클래스를 의미합니다.
-    </p>
-    <div class="blockquote-title">순수 가상 함수 예시</div>
-    <blockquote class="blockquote">
-      virtual string act() = 0;
-    </blockquote>
+              <h3>가상 함수(virtual)와 추상 클래스(Abstract Class)</h3>
+              <p>가상 함수(<code>virtual</code>)는 동적 다형성을 위해 자식 클래스에서 언제든 재정의(override)될 수 있음을 선언합니다. 함수 본체 없이 <code>= 0</code>으로 정의하면 <b>순수 가상 함수(Pure Virtual Function)</b>라고 부릅니다.</p>
+              <div class="simple-box">
+                <p><b>다형성(Polymorphism)</b>은 자녀 객체가 부모 객체의 역할을 모두 수행할 수 있는 장점을 이용해, 코드 내에서 별도의 형 변환 없이 하나의 인터페이스로 유연하게 동작시키는 개념입니다.</p>
+              </div>
+              <p><b>추상클래스(Abstract Class)</b>는 한 개 이상의 <u>순수 가상 함수</u>를 갖는 클래스를 의미하며, 직접 인스턴스를 만들 수 없고 자식 클래스가 반드시 구현해야 하는 규격 역할을 합니다.</p>
+              <blockquote><pre>virtual string act() = 0; // 순수 가상 함수 선언</pre></blockquote>
+            </div>
+          </details>
 
-    <h2>Multi Extends</h2>
-    <p>
-      다중 상속을 위해서 ,(콤마)연산자를 사용합니다.
-    </p>
-    <blockquote>
-      <pre>
-class 부모 {
-...
+          <details>
+            <summary>첨부 · 템플릿 (Template — 함수 · 클래스 타입 일반화)</summary>
+            <div class="l-att-body">
+              <p>C++ 표준 라이브러리(STL의 <code>std::vector&lt;T&gt;</code> 등)의 근간이 되는 <b>템플릿(Template)</b>은 자료형(타입) 자체를 매개변수화하여 중복 코드를 제거하는 제네릭(Generic) 프로그래밍 문법입니다.</p>
+              <div class="blockquote-title">함수 템플릿과 클래스 템플릿 예시</div>
+              <blockquote><pre>template &lt;typename T&gt;
+T Max(T a, T b) {
+  return (a &gt; b) ? a : b;
 }
 
-class 자식 : 접근제어자 부모1 <em>,</em> 접근제어자 부모2 ... {
-...
-}</pre>
-    </blockquote>
+template &lt;typename T&gt;
+class Holder {
+  private:
+    T data;
+  public:
+    Holder(T v) : data(v) {}
+    T get() const { return data; }
+};</pre></blockquote>
+              <ul>
+                <li>함수 호출 시 <code>Max(3, 7)</code>처럼 인자로부터 <code>T = int</code>를 자동 추론하거나, <code>Holder&lt;double&gt; h(3.14);</code>처럼 꺾쇠괄호 안에 타입을 명시합니다.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
 
-    <style>
-      #uml-table td:first-child(),
-      #uml-table td:last-child() {
-        white-space: nowrap;
-      }
+      <!-- 3p. 객체지향 설계를 위한 6대 UML 클래스 관계도 -->
+      <section id="cl-s3" data-title="3 객체지향 설계를 위한 6대 UML 클래스 관계도">
+        <h2>객체지향 설계를 위한 6대 UML 클래스 관계도</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/c-uml-relations.svg" data-img-caption="객체지향 설계를 위한 6대 UML 클래스 관계 기호와 C++ 코드 매핑">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">3</b>C++ · 객체지향 설계 · UML 클래스 다이어그램</span>
+                <div class="slide-title" role="heading" aria-level="3">코드 전에 구조를 그린다 — 6대 UML 클래스 관계와 C++ 매핑</div>
+              </div>
+              <ul class="points">
+                <li data-key="cl3-inh"><b>상속 · 구현 · 협력</b>: 실선 빈 삼각형은 일반화(상속), 점선 빈 삼각형은 실체화(추상 구현), 실선/점선 화살표는 연관과 의존</li>
+                <li data-key="cl3-own"><b>수명 결합도 구분</b>: 포인터로 외부 객체를 가리키면 빈 마름모(집합 ◇), 값 멤버로 내장해 함께 소멸하면 채운 마름모(합성 ◆)</li>
+              </ul>
+              <div class="l-stage">
+                <svg class="l-svg" preserveAspectRatio="xMidYMid meet" role="img" xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>객체지향 설계를 위한 6대 UML 클래스 관계도</title>
+  <desc>일반화(Generalization), 실체화(Realization), 연관(Association), 의존(Dependency), 집합(Aggregation), 합성(Composition) 6가지 UML 클래스 관계 기호와 C++ 코드 표현을 비교한 도식입니다.</desc>
 
-      #uml-table td:nth-child(4) {
-        text-align: left;
-      }
-    </style>
-    <h1>UML</h1>
-    <table id="uml-table">
-      <thead>
-        <tr>
-          <td>Class 관계</td>
-          <td>번역</td>
-          <td>UML표현</td>
-          <td>설명</td>
-          <td>예시</td>
-        </tr>
-      </thead>
-      <tr>
-        <td>Generalization</td>
-        <td>일반화</td>
-        <td>
-          B <svg xmlns="http://www.w3.org/2000/" xmlns:xlink="http://www.w3.org/" viewBox="0 0 100 30"
-            style="width:50px">
-            <path stroke="black" fill="none" d="M 0 15 H80 l 0 -10 l 20 10 l -20 10 l 0 -10" />
-          </svg> A
-        </td>
-        <td>상속(new generation)관계 입니다.</td>
-        <td>
-          <pre>
-class A;
-class B : public A;</pre>
-        </td>
-      </tr>
-      <tr>
-        <td rowspan="2">Association</td>
-        <td rowspan="2">연관</td>
-        <td style="line-height: 1em;">
-          양방향 :<br>
-          B <svg xmlns="http://www.w3.org/2000/" xmlns:xlink="http://www.w3.org/" viewBox="0 0 100 30"
-            style="width:50px">
-            <path stroke="black" fill="none" d="M 0 15 H100" />
-          </svg> A
-        </td>
-        <td rowspan="2">다른 클래스를 데이터 교환수단으로 활용 합니다.</td>
-        <td>
-          <pre>
-class A { void get(B b); }
-class B { void get(A a); }</pre>
-        </td>
-      </tr>
-      <tr>
-        <td style="line-height: 1em;">
-          단방향 :<br>
-          B <svg xmlns="http://www.w3.org/2000/" xmlns:xlink="http://www.w3.org/" viewBox="0 0 100 30"
-            style="width:50px">
-            <path stroke="black" fill="none" d="M 0 15 H100 l -20 -10 m 0 20 l 20 -10" />
-          </svg> A
-        </td>
-        <td>
-          <pre>
-class A;
-class B { void get(B b); }</pre>
-        </td>
-      </tr>
-      <tr>
-        <td>Dependency</td>
-        <td>의존</td>
-        <td>
-          B <svg xmlns="http://www.w3.org/2000/" xmlns:xlink="http://www.w3.org/" viewBox="0 0 100 30"
-            style="width:50px">
-            <path stroke="black" fill="none" d="M 0 15 H100" stroke-dasharray="9,4" />
-            <path stroke="black" fill="none" d="M 80 5 l 20 10 l -20 10" />
-          </svg> A
-        </td>
-        <td>독립된 객체간에 정보 정보교환이나 서비스를 사용합니다.</td>
-        <td>
-          <pre>
-class A { do(); }
-class B { 
-  A &a;
-  a.do();
-}</pre>
-        </td>
-      </tr>
-      <tr>
-        <td>Aggregation</td>
-        <td>집합</td>
-        <td>
-          B <svg xmlns="http://www.w3.org/2000/" xmlns:xlink="http://www.w3.org/" viewBox="0 0 100 30"
-            style="width:50px">
-            <path stroke="black" fill="none" d="M 0 15 H60 l 20 -10 l 20 10 l -20 10 l -20 -10" />
-          </svg> A
-        </td>
-        <td>다른 클래스의 데이터를 직접 소유합니다.</td>
-        <td>
-          <pre>
-class A;
-class B { 
-  A *a;
-  void getA(A *a) { this.a = a };
-}</pre>
-          </pre>
-        </td>
-      </tr>
-      <tr>
-        <td>Composition</td>
-        <td>합성</td>
-        <td>
-          B <svg xmlns="http://www.w3.org/2000/" xmlns:xlink="http://www.w3.org/" viewBox="0 0 100 30"
-            style="width:50px">
-            <path stroke="black" fill="none" d="M 0 15 H60" />
-            <path stroke="black" fill="black" d="M60 15 l20 -10 l20 10 l-20 10 l-20 -10" />
-          </svg> A
-        </td>
-        <td>
-          멤버함수로 갖습니다. (원개념) 객체의 소멸주기가 소유한 객체에 종속되어 있습니다.
-        </td>
-        <td>
-          <pre>
-class A;
-class B { A a; }</pre>
-        </td>
+  <defs>
+    <filter id="uml-shadow" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
 
-      </tr>
-      <tr>
-        <td>Realization</td>
-        <td>실체화</td>
-        <td>
-          B <svg xmlns="http://www.w3.org/2000/" xmlns:xlink="http://www.w3.org/" viewBox="0 0 100 30"
-            style="width:50px">
-            <path stroke="black" fill="none" d="M 0 15 H80" stroke-dasharray="9,4" />
-            <path stroke="black" fill="none" d="M 80 5 l 20 10 l -20 10 l 0 -20" />
-          </svg> A
-        </td>
-        <td>추상클래스를 상속받습니다.</td>
-        <td>
-          <pre>
-class A { virtual void foo() = 0; }
-class B : public A;</pre>
-        </td>
-      </tr>
-    </table>
+  <rect width="960" height="430" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
 
-    <iframe
-      src="https://docs.google.com/presentation/d/e/2PACX-1vQcN03qXJD2CvPdTahdNuzJRnfbCf6hv-FZvC_0AlF7ElZRMtjNJL1zZ1XzIfFHp4vhjP0AWBSZoGiR/embed?start=false&amp;loop=false&amp;delayms=3000"
-      width="95%" height="500px" frameborder="0" allowfullscreen="true"></iframe>
+  <!-- ① 일반화 (Generalization) -->
+  <g filter="url(#uml-shadow)" data-key="uml-gen">
+    <rect x="16" y="14" width="298" height="194" rx="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.7"/>
+    <rect x="16" y="14" width="298" height="32" rx="11" fill="#eff6ff"/>
+    <rect x="16" y="34" width="298" height="12" fill="#eff6ff"/>
+    <text x="28" y="35" font-size="12.5" font-weight="800" fill="#1e3a8a">① 일반화 (Generalization)</text>
+    <text x="302" y="35" text-anchor="end" font-size="10.5" font-weight="700" fill="#2563eb">상속 · is-a</text>
 
+    <!-- UML box B ───▷ A -->
+    <rect x="30" y="58" width="76" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="68" y="79" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Child B</text>
+
+    <line x1="106" y1="75" x2="206" y2="75" stroke="#1e293b" stroke-width="2"/>
+    <polygon points="222,75 206,66 206,84" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+
+    <rect x="224" y="58" width="76" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="262" y="79" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#1e3a8a">Parent A</text>
+
+    <text x="165" y="111" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">실선 + 빈 삼각형 화살표 (부모 기능 물려받음)</text>
+
+    <rect x="28" y="121" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="40" y="142" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">A</tspan> { <tspan fill="#c084fc">public</tspan>: <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">move</tspan>(); };</text>
+      <text x="40" y="162" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> : <tspan fill="#c084fc">public</tspan> <tspan fill="#67e8f9">A</tspan> { };</text>
+      <text x="40" y="182" fill="#94a3b8">// B는 A의 하위 세대(new generation)</text>
+    </g>
+  </g>
+
+  <!-- ② 실체화 (Realization) -->
+  <g filter="url(#uml-shadow)" data-key="uml-real">
+    <rect x="331" y="14" width="298" height="194" rx="11" fill="#ffffff" stroke="#7c3aed" stroke-width="1.7"/>
+    <rect x="331" y="14" width="298" height="32" rx="11" fill="#f5f3ff"/>
+    <rect x="331" y="34" width="298" height="12" fill="#f5f3ff"/>
+    <text x="343" y="35" font-size="12.5" font-weight="800" fill="#4c1d95">② 실체화 (Realization)</text>
+    <text x="617" y="35" text-anchor="end" font-size="10.5" font-weight="700" fill="#7c3aed">추상 인터페이스 구현</text>
+
+    <!-- UML box B - - -▷ A -->
+    <rect x="345" y="58" width="76" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="383" y="79" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Class B</text>
+
+    <line x1="421" y1="75" x2="521" y2="75" stroke="#4c1d95" stroke-width="2" stroke-dasharray="6 4"/>
+    <polygon points="537,75 521,66 521,84" fill="#ffffff" stroke="#4c1d95" stroke-width="2"/>
+
+    <rect x="539" y="58" width="76" height="34" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="577" y="73" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6d28d9">«abstract»</text>
+    <text x="577" y="86" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="11.5" font-weight="800" fill="#4c1d95">Class A</text>
+
+    <text x="480" y="111" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">점선 + 빈 삼각형 (순수가상함수 = 0 구현)</text>
+
+    <rect x="343" y="121" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="355" y="142" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">A</tspan> { <tspan fill="#c084fc">virtual void</tspan> <tspan fill="#93c5fd">foo</tspan>() = <tspan fill="#fde68a">0</tspan>; };</text>
+      <text x="355" y="162" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> : <tspan fill="#c084fc">public</tspan> <tspan fill="#67e8f9">A</tspan> {</text>
+      <text x="355" y="182" fill="#cbd5e1">  <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">foo</tspan>() <tspan fill="#c084fc">override</tspan> { <tspan fill="#94a3b8">/*구현*/</tspan> } };</text>
+    </g>
+  </g>
+
+  <!-- ③ 연관 (Association) -->
+  <g filter="url(#uml-shadow)" data-key="uml-assoc">
+    <rect x="646" y="14" width="298" height="194" rx="11" fill="#ffffff" stroke="#0891b2" stroke-width="1.7"/>
+    <rect x="646" y="14" width="298" height="32" rx="11" fill="#ecfeff"/>
+    <rect x="646" y="34" width="298" height="12" fill="#ecfeff"/>
+    <text x="658" y="35" font-size="12.5" font-weight="800" fill="#155e75">③ 연관 (Association)</text>
+    <text x="932" y="35" text-anchor="end" font-size="10.5" font-weight="700" fill="#0891b2">데이터 교환 · 참조</text>
+
+    <!-- 양방향 / 단방향 -->
+    <rect x="660" y="58" width="68" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="694" y="79" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Class B</text>
+
+    <line x1="730" y1="67" x2="860" y2="67" stroke="#155e75" stroke-width="1.8"/>
+    <text x="795" y="62" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0e7490">양방향 (실선)</text>
+
+    <line x1="730" y1="84" x2="858" y2="84" stroke="#155e75" stroke-width="1.8"/>
+    <polyline points="848,78 860,84 848,90" fill="none" stroke="#155e75" stroke-width="1.8"/>
+    <text x="795" y="97" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0e7490">단방향 (열린 화살표)</text>
+
+    <rect x="862" y="58" width="68" height="34" rx="5" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+    <text x="896" y="79" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#155e75">Class A</text>
+
+    <text x="795" y="113" text-anchor="middle" font-size="10.6" font-weight="700" fill="#475569">다른 클래스를 데이터 교환 수단으로 활용</text>
+
+    <rect x="658" y="121" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="670" y="142" fill="#94a3b8">// 양방향: 서로 상대 객체를 주고받음</text>
+      <text x="670" y="162" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">A</tspan> { <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">get</tspan>(<tspan fill="#67e8f9">B</tspan> b); };</text>
+      <text x="670" y="182" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> { <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">get</tspan>(<tspan fill="#67e8f9">A</tspan> a); };</text>
+    </g>
+  </g>
+
+  <!-- ④ 의존 (Dependency) -->
+  <g filter="url(#uml-shadow)" data-key="uml-dep">
+    <rect x="16" y="222" width="298" height="194" rx="11" fill="#ffffff" stroke="#d97706" stroke-width="1.7"/>
+    <rect x="16" y="222" width="298" height="32" rx="11" fill="#fffbeb"/>
+    <rect x="16" y="242" width="298" height="12" fill="#fffbeb"/>
+    <text x="28" y="243" font-size="12.5" font-weight="800" fill="#92400e">④ 의존 (Dependency)</text>
+    <text x="302" y="243" text-anchor="end" font-size="10.5" font-weight="700" fill="#d97706">서비스 사용 · uses-a</text>
+
+    <!-- UML box B - - -> A -->
+    <rect x="30" y="266" width="76" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="68" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Client B</text>
+
+    <line x1="106" y1="283" x2="220" y2="283" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+    <polyline points="208,275 222,283 208,291" fill="none" stroke="#b45309" stroke-width="2"/>
+
+    <rect x="224" y="266" width="76" height="34" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <text x="262" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#92400e">Service A</text>
+
+    <text x="165" y="319" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">점선 + 열린 화살표 (독립 객체의 서비스 호출)</text>
+
+    <rect x="28" y="329" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="40" y="350" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">A</tspan> { <tspan fill="#c084fc">public</tspan>: <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">doWork</tspan>(); };</text>
+      <text x="40" y="370" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> {</text>
+      <text x="40" y="390" fill="#cbd5e1">  <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">use</tspan>(<tspan fill="#67e8f9">A</tspan>&amp; a) { a.<tspan fill="#93c5fd">doWork</tspan>(); } };</text>
+    </g>
+  </g>
+
+  <!-- ⑤ 집합 (Aggregation) -->
+  <g filter="url(#uml-shadow)" data-key="uml-agg">
+    <rect x="331" y="222" width="298" height="194" rx="11" fill="#ffffff" stroke="#059669" stroke-width="1.7"/>
+    <rect x="331" y="222" width="298" height="32" rx="11" fill="#ecfdf5"/>
+    <rect x="331" y="242" width="298" height="12" fill="#ecfdf5"/>
+    <text x="343" y="243" font-size="12.5" font-weight="800" fill="#065f46">⑤ 집합 (Aggregation)</text>
+    <text x="617" y="243" text-anchor="end" font-size="10.5" font-weight="700" fill="#059669">포인터 소유 · 독립 수명</text>
+
+    <!-- UML box B ◇─── A -->
+    <rect x="345" y="266" width="76" height="34" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+    <text x="383" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#065f46">Owner B</text>
+
+    <polygon points="423,283 435,275 447,283 435,291" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
+    <line x1="447" y1="283" x2="539" y2="283" stroke="#065f46" stroke-width="2"/>
+
+    <rect x="539" y="266" width="76" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="577" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Part A</text>
+
+    <text x="480" y="319" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">빈 마름모(◇) · B가 죽어도 외부 A는 생존 가능</text>
+
+    <rect x="343" y="329" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="355" y="350" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> {</text>
+      <text x="355" y="370" fill="#cbd5e1">  <tspan fill="#67e8f9">A</tspan>* a; <tspan fill="#94a3b8">// 외부 객체 주소를 가리킴</tspan></text>
+      <text x="355" y="390" fill="#cbd5e1">  <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">setA</tspan>(<tspan fill="#67e8f9">A</tspan>* p) { <tspan fill="#c084fc">this</tspan>-&gt;a = p; } };</text>
+    </g>
+  </g>
+
+  <!-- ⑥ 합성 (Composition) -->
+  <g filter="url(#uml-shadow)" data-key="uml-comp">
+    <rect x="646" y="222" width="298" height="194" rx="11" fill="#ffffff" stroke="#dc2626" stroke-width="1.7"/>
+    <rect x="646" y="222" width="298" height="32" rx="11" fill="#fef2f2"/>
+    <rect x="646" y="242" width="298" height="12" fill="#fef2f2"/>
+    <text x="658" y="243" font-size="12.5" font-weight="800" fill="#991b1b">⑥ 합성 (Composition)</text>
+    <text x="932" y="243" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">멤버 내장 · 종속 수명</text>
+
+    <!-- UML box B ◆─── A -->
+    <rect x="660" y="266" width="76" height="34" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="698" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#991b1b">Owner B</text>
+
+    <polygon points="738,283 750,275 762,283 750,291" fill="#991b1b" stroke="#991b1b" stroke-width="2"/>
+    <line x1="762" y1="283" x2="854" y2="283" stroke="#991b1b" stroke-width="2"/>
+
+    <rect x="854" y="266" width="76" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="892" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Part A</text>
+
+    <text x="795" y="319" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">채운 마름모(◆) · B 소멸 시 멤버 A도 즉시 소멸</text>
+
+    <rect x="658" y="329" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="670" y="350" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> {</text>
+      <text x="670" y="370" fill="#cbd5e1">  <tspan fill="#67e8f9">A</tspan> a; <tspan fill="#fca5a5">// 값 멤버로 직접 내장!</tspan></text>
+      <text x="670" y="390" fill="#cbd5e1">}; <tspan fill="#94a3b8">// B의 생명주기에 완전히 종속</tspan></text>
+    </g>
+  </g>
+</svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p><span class="sent" data-cue="cl3-inh:check uml-gen:box" data-say="세 번째 슬라이드는 대규모 씨플플 프로젝트에서 클래스 사이의 관계를 시각적으로 설계하는 유엠엘 여섯 가지 핵심 기호입니다.">세 번째 슬라이드는 대규모 C++ 프로젝트에서 클래스 사이의 관계를 시각적으로 설계하는 UML 6가지 핵심 기호입니다.</span> <span class="sent" data-cue="uml-gen:box uml-real:box" data-say="실선 끝에 빈 삼각형을 그리면 부모 클래스를 물려받는 일반화 상속이고, 점선에 빈 삼각형을 그리면 순수 가상 함수를 갖춘 추상 클래스를 구현하는 실체화입니다.">실선 끝에 빈 삼각형을 그리면 부모 클래스를 물려받는 일반화(Generalization)이고, 점선에 빈 삼각형을 그리면 순수 가상 함수를 갖춘 추상클래스를 구현하는 실체화(Realization)입니다.</span></p>
+          <p><span class="sent" data-cue="uml-assoc:box uml-dep:box" data-say="서로 데이터를 주고받는 지속적 연결은 실선인 연관으로, 메서드 인자처럼 일시적으로 다른 객체의 서비스를 빌려 쓰는 관계는 점선 화살표인 의존으로 표기합니다.">서로 데이터를 주고받는 지속적 연결은 실선인 연관(Association)으로, 메서드 인자처럼 일시적으로 다른 객체의 서비스를 빌려 쓰는 관계는 점선 화살표인 의존(Dependency)으로 표기합니다.</span></p>
+          <p><mark><span class="sent" data-cue="cl3-own:check uml-agg:box" data-say="특히 소유 관계에서 빈 마름모인 집합은 포인터로 외부 객체를 가리켜 전체 객체가 사라져도 부분 객체는 살아남는 반면,">특히 소유 관계에서 빈 마름모(◇)인 집합(Aggregation)은 포인터 <code>A* a</code>로 외부 객체를 가리켜 전체가 사라져도 부분 객체는 살아남는 반면,</span> <span class="sent" data-cue="uml-comp:box" data-say="검게 채운 마름모인 합성은 값 멤버로 직접 내장하여 소유 객체가 소멸할 때 함께 소멸하는 강한 생명주기 종속을 뜻합니다.">검게 채운 마름모(◆)인 합성(Composition)은 값 멤버 <code>A a</code>로 직접 내장하여 소유 객체가 소멸할 때 함께 소멸하는 강한 생명주기 종속을 뜻합니다.</span></mark></p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 우측 상단 이미지 보기 단추를 누르면 6대 UML 다이어그램을 전체 해상도로 확대할 수 있습니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · UML 클래스 관계 6종 상세 표 및 C++ 코드 예시</summary>
+            <div class="l-att-body">
+              <div class="scroll">
+                <table id="uml-table">
+                  <thead>
+                    <tr>
+                      <th>Class 관계</th>
+                      <th>번역</th>
+                      <th>UML 표현</th>
+                      <th>설명</th>
+                      <th>C++ 코드 예시</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Generalization</td>
+                      <td>일반화</td>
+                      <td>
+                        B <svg class="uml-inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+                          <path stroke="currentColor" stroke-width="2" fill="none" d="M 0 15 H 78 M 78 5 L 98 15 L 78 25 Z" />
+                        </svg> A
+                      </td>
+                      <td>상속(new generation) 관계입니다.</td>
+                      <td><pre>class A {};
+class B : public A {};</pre></td>
+                    </tr>
+                    <tr>
+                      <td rowspan="2">Association</td>
+                      <td rowspan="2">연관</td>
+                      <td>
+                        양방향: B <svg class="uml-inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+                          <path stroke="currentColor" stroke-width="2" fill="none" d="M 0 15 H 100" />
+                        </svg> A
+                      </td>
+                      <td rowspan="2">다른 클래스를 데이터 교환 수단으로 활용합니다.</td>
+                      <td><pre>class B;
+class A { void get(B&amp; b); };
+class B { void get(A&amp; a); };</pre></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        단방향: B <svg class="uml-inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+                          <path stroke="currentColor" stroke-width="2" fill="none" d="M 0 15 H 98 M 78 5 L 98 15 L 78 25" />
+                        </svg> A
+                      </td>
+                      <td><pre>class A {};
+class B { void get(A a); };</pre></td>
+                    </tr>
+                    <tr>
+                      <td>Dependency</td>
+                      <td>의존</td>
+                      <td>
+                        B <svg class="uml-inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+                          <path stroke="currentColor" stroke-width="2" fill="none" d="M 0 15 H 96" stroke-dasharray="9,5" />
+                          <path stroke="currentColor" stroke-width="2" fill="none" d="M 78 5 L 98 15 L 78 25" />
+                        </svg> A
+                      </td>
+                      <td>독립된 객체 간에 정보 교환이나 서비스를 사용합니다.</td>
+                      <td><pre>class A { public: void doWork(); };
+class B {
+  void run(A&amp; a) { a.doWork(); }
+};</pre></td>
+                    </tr>
+                    <tr>
+                      <td>Aggregation</td>
+                      <td>집합</td>
+                      <td>
+                        B <svg class="uml-inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+                          <path stroke="currentColor" stroke-width="2" fill="none" d="M 2 15 L 20 6 L 38 15 L 20 24 Z M 38 15 H 100" />
+                        </svg> A
+                      </td>
+                      <td>다른 클래스의 데이터를 포인터 등으로 소유합니다 (독립 수명).</td>
+                      <td><pre>class A {};
+class B {
+  A* a;
+  void setA(A* p) { this-&gt;a = p; }
+};</pre></td>
+                    </tr>
+                    <tr>
+                      <td>Composition</td>
+                      <td>합성</td>
+                      <td>
+                        B <svg class="uml-inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+                          <path stroke="currentColor" stroke-width="2" fill="currentColor" d="M 2 15 L 20 6 L 38 15 L 20 24 Z" />
+                          <path stroke="currentColor" stroke-width="2" fill="none" d="M 38 15 H 100" />
+                        </svg> A
+                      </td>
+                      <td>값 멤버로 직접 갖습니다. 부분 객체의 소멸 주기가 소유한 객체(B)에 종속되어 있습니다.</td>
+                      <td><pre>class A {};
+class B { A a; };</pre></td>
+                    </tr>
+                    <tr>
+                      <td>Realization</td>
+                      <td>실체화</td>
+                      <td>
+                        B <svg class="uml-inline-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30">
+                          <path stroke="currentColor" stroke-width="2" fill="none" d="M 0 15 H 78" stroke-dasharray="9,5" />
+                          <path stroke="currentColor" stroke-width="2" fill="none" d="M 78 5 L 98 15 L 78 25 Z" />
+                        </svg> A
+                      </td>
+                      <td>추상클래스(순수 가상 함수 인터페이스)를 상속받아 구현합니다.</td>
+                      <td><pre>class A { public: virtual void foo() = 0; };
+class B : public A { public: void foo() override {} };</pre></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const cleanups = [];
+
+        function renderCards(el, items) {
+          el.innerHTML = items.map(it =>
+            '<div class="l-card ' + it.cls + '">' +
+              '<div class="l-card-head"><span>' + it.k + '</span><span>' + it.v + '</span></div>' +
+              '<div class="l-card-sub">' + it.sub + '</div>' +
+            '</div>'
+          ).join('');
+        }
+
+        function mountSim(cfg) {
+          const root = document.getElementById(cfg.rootId);
+          if (!root) return;
+          let cur = 0, timer = null;
+          const pcBar = document.getElementById(cfg.prefix + '-pc-bar');
+          const lines = Array.from(root.querySelectorAll('.l-sim-line'));
+          const bars = Array.from(root.querySelectorAll('.l-bar'));
+          const playBtn = document.getElementById(cfg.prefix + '-play');
+          const helpBtn = document.getElementById(cfg.prefix + '-help-btn');
+          const helpPop = document.getElementById(cfg.prefix + '-help-pop');
+
+          helpBtn.addEventListener('click', () => {
+            helpPop.hidden = !helpPop.hidden;
+            helpBtn.setAttribute('aria-expanded', String(!helpPop.hidden));
+          });
+          document.getElementById(cfg.prefix + '-help-close').addEventListener('click', () => {
+            helpPop.hidden = true;
+            helpBtn.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop() {
+            if (timer) { clearInterval(timer); timer = null; }
+            playBtn.textContent = cur >= cfg.steps.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function render(idx) {
+            cur = Math.max(0, Math.min(cfg.steps.length - 1, idx));
+            const s = cfg.steps[cur];
+            document.getElementById(cfg.prefix + '-step-label').textContent = 'STEP ' + (cur + 1) + ' / ' + cfg.steps.length;
+            lines.forEach(l => l.classList.toggle('is-active', Number(l.dataset.row) === s.row));
+            const al = lines[s.row];
+            if (al && pcBar) {
+              pcBar.style.height = al.offsetHeight + 'px';
+              pcBar.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar.dataset.tone = s.tone;
+            }
+            bars.forEach((b, i) => b.classList.toggle('is-on', i === cur));
+            document.getElementById(cfg.prefix + '-right-panel').classList.toggle('is-err', s.tone === 'err');
+            const badge = document.getElementById(cfg.prefix + '-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+            renderCards(document.getElementById(cfg.col1Id), s.col1);
+            renderCards(document.getElementById(cfg.col2Id), s.col2);
+            const diag = document.getElementById(cfg.prefix + '-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById(cfg.prefix + '-diag-text').textContent = s.diag;
+            document.getElementById(cfg.prefix + '-help-title').textContent = s.title;
+            document.getElementById(cfg.prefix + '-help-desc').textContent = s.desc;
+            if (!timer) playBtn.textContent = cur >= cfg.steps.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn.addEventListener('click', () => {
+            if (timer) { stop(); return; }
+            if (cur >= cfg.steps.length - 1) render(0);
+            playBtn.textContent = '⏸ 정지';
+            timer = setInterval(() => {
+              if (cur >= cfg.steps.length - 1) stop();
+              else { render(cur + 1); if (cur >= cfg.steps.length - 1) stop(); }
+            }, 1500);
+          });
+          document.getElementById(cfg.prefix + '-prev').addEventListener('click', () => { stop(); render(cur - 1); });
+          document.getElementById(cfg.prefix + '-next').addEventListener('click', () => { stop(); render(cur + 1); });
+          document.getElementById(cfg.prefix + '-reset').addEventListener('click', () => { stop(); render(0); });
+          bars.forEach(b => b.addEventListener('click', () => { stop(); render(Number(b.dataset.step)); }));
+          lines.forEach(l => {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', () => { stop(); render(Number(l.dataset.stepJump)); });
+          });
+
+          const ro = new ResizeObserver(() => render(cur));
+          ro.observe(root);
+          const hb = root.parentElement.querySelector('.l-cue-hooks');
+          let mo = null;
+          if (hb) {
+            const re = new RegExp('^' + cfg.prefix + '-s(\\d+)$');
+            mo = new MutationObserver(() => {
+              const a = hb.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(re); if (m) { stop(); render(Number(m[1])); } }
+            });
+            mo.observe(hb, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(() => render(0));
+          cleanups.push(() => { stop(); ro.disconnect(); if (mo) mo.disconnect(); });
+        }
+
+        mountSim({
+          rootId: 'cl1-sim-root', prefix: 'cl1', col1Id: 'cl1-inst-list', col2Id: 'cl1-log-list',
+          steps: [
+            {
+              row: 5, tone: 'ok', badge: 'Box(10) 생성자',
+              title: '① Box a(10); — 선언 즉시 생성자 자동 호출',
+              desc: '객체 a가 스택에 할당됨과 동시에 생성자 Box(int v)가 자동 실행되어 this->val = 10으로 초기화합니다.',
+              col1: [
+                { cls: 'is-ok', k: 'a : Box', v: 'val = 10', sub: 'this->val 초기화 완료' },
+                { cls: '', k: 'b, c : Box', v: '(미생성)', sub: '선언 전 대기' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'Box::Box(10)', v: '자동 호출', sub: '쓰레기값 없는 안전한 생성' },
+                { cls: 'is-live', k: 'private 보호', v: '활성화', sub: '외부 직접 수정 잠금' }
+              ],
+              diag: '✓ Box a(10) 생성 완료: this->val = 10'
+            },
+            {
+              row: 6, tone: 'err', badge: 'private 접근 차단!',
+              title: '② a.val = 99; 시도 ➔ private 정보 은닉으로 컴파일 차단',
+              desc: 'val은 private 멤버이므로 클래스 외부(main)에서 점(.) 연산자로 직접 덮어쓰려 하면 컴파일 에러가 발생합니다.',
+              col1: [
+                { cls: 'is-live', k: 'a : Box', v: 'val = 10 (유지)', sub: '오염되지 않고 보호됨' },
+                { cls: '', k: 'b, c : Box', v: '(미생성)', sub: '선언 전 대기' }
+              ],
+              col2: [
+                { cls: 'is-err', k: 'a.val = 99', v: '✕ 컴파일 에러!', sub: 'int Box::val is private' },
+                { cls: 'is-ok', k: '정보 은닉', v: '방어 성공', sub: '공개 메서드로만 제어 허용' }
+              ],
+              diag: '✕ 컴파일 에러 방어: 외부의 비정상 private 멤버 접근 차단!'
+            },
+            {
+              row: 2, tone: 'mut', badge: 'public 메서드 호출',
+              title: '③ a.add(5); — 공개(public) 인터페이스로 안전하게 갱신',
+              desc: '클래스 내부 멤버함수인 add(5)는 private 멤버 val에 합법적으로 접근하여 10 + 5 = 15로 갱신합니다.',
+              col1: [
+                { cls: 'is-mut', k: 'a : Box', v: 'val = 15', sub: '10 ➔ 15 갱신됨' },
+                { cls: '', k: 'b, c : Box', v: '(생성 직전)', sub: '다음 식에서 생성' }
+              ],
+              col2: [
+                { cls: 'is-mut', k: 'a.add(5)', v: 'public 허용', sub: '내부에서 val += 5 수행' },
+                { cls: 'is-live', k: '모듈화', v: '제어점 단일화', sub: '검증 로직 추가 용이' }
+              ],
+              diag: '✓ a.add(5) 완료: 공개 인터페이스를 통해 a.val = 15'
+            },
+            {
+              row: 3, tone: 'move', badge: 'operator+ 재정의',
+              title: '④ Box b(20), c = a + b; — 연산자 재정의(operator+) 실행',
+              desc: 'a + b 수식이 a.operator+(b)로 번역되어 두 객체의 val(15 + 20)을 합친 새 객체 c(35)를 생성합니다.',
+              col1: [
+                { cls: 'is-live', k: 'a(15), b(20)', v: '피연산자', sub: '생성 순서: a ➔ b' },
+                { cls: 'is-ok', k: 'c : Box', v: 'val = 35', sub: '생성 순서: 3번째 (a + b)' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'operator+', v: '15 + 20 = 35', sub: '직관적인 객체 덧셈 수행' },
+                { cls: 'is-live', k: '생명주기 스택', v: '[a, b, c]', sub: '소멸은 역순(LIFO) 예정' }
+              ],
+              diag: '⚡ operator+ 호출 완료: Box c(35) 생성 (현재 활성: a, b, c)'
+            },
+            {
+              row: 4, tone: 'move', badge: '~Box() 역순 소멸',
+              title: '⑤ 닫는 중괄호(}) 도달 — 생성 역순으로 ~Box() 자동 호출',
+              desc: '스택 LIFO 원리에 따라 가장 늦게 만들어진 ~c() ➔ ~b() ➔ ~a() 순서로 소멸자가 자동 실행됩니다.',
+              col1: [
+                { cls: 'is-moved', k: '~c() ➔ ~b()', v: '소멸 진행 중', sub: '역순 정리 (35 ➔ 20)' },
+                { cls: 'is-moved', k: '~a()', v: '마지막 소멸', sub: '15 정리' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: '~Box() × 3회', v: '자동 실행', sub: '열린 파일·힙 자원 해제 적기' },
+                { cls: 'is-live', k: '소멸 순서', v: 'c ➔ b ➔ a', sub: '생성(a➔b➔c)의 정확한 역순' }
+              ],
+              diag: '↺ 스코프 이탈 감지: ~c() ➔ ~b() ➔ ~a() 소멸자 연쇄 실행'
+            },
+            {
+              row: 8, tone: 'ok', badge: '메모리 정리 완료',
+              title: '⑥ 모든 객체 메모리 회수 완료',
+              desc: '세 인스턴스의 소멸자가 모두 끝났으며 스택 프레임이 깨끗하게 정리되었습니다.',
+              col1: [
+                { cls: 'is-freed', k: 'a, b, c', v: '소멸 완료', sub: '스택 메모리 회수됨' },
+                { cls: 'is-ok', k: '누수 검사', v: '0 Byte', sub: '안전 종료' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'RAII 기초', v: '생성자·소멸자 짝', sub: '예외처리 단원에서 심화 연결' },
+                { cls: 'is-ok', k: 'main 종료', v: 'return 0', sub: '시뮬레이션 완료' }
+              ],
+              diag: '✓ 객체 생명주기 완료: 생성(Box)부터 소멸(~Box)까지 자동 관리됨'
+            }
+          ]
+        });
+
+        mountSim({
+          rootId: 'cl2-sim-root', prefix: 'cl2', col1Id: 'cl2-vptr-list', col2Id: 'cl2-tmpl-list',
+          steps: [
+            {
+              row: 4, tone: 'ok', badge: 'Shape* 업캐스팅',
+              title: '① Shape* s = &rect; — 부모 포인터로 자식 객체 가리키기',
+              desc: '추상클래스 Shape는 직접 생성할 수 없지만, 포인터 s로 자식 인스턴스 rect의 주소를 가리킬 수 있습니다(업캐스팅).',
+              col1: [
+                { cls: 'is-ok', k: 's (Shape*)', v: '&rect 가리킴', sub: '형변환 없이 업캐스팅' },
+                { cls: 'is-live', k: 'rect.vptr', v: '➔ Rect vtable', sub: '실제 타입 정보 보유' }
+              ],
+              col2: [
+                { cls: 'is-live', k: 'Shape::area', v: '= 0 (순수가상)', sub: '추상 인터페이스 규격' },
+                { cls: '', k: '반환값 대기', v: '-', sub: '호출 전' }
+              ],
+              diag: '✓ 업캐스팅 완료: Shape* s ──▶ Rect 인스턴스'
+            },
+            {
+              row: 5, tone: 'mut', badge: '동적 바인딩 (Rect)',
+              title: '② s->area() 호출 ➔ vptr을 통해 Rect::area() 동적 실행!',
+              desc: '포인터 타입은 Shape*이지만 virtual 덕분에 런타임에 vptr을 조회하여 실제 객체인 Rect::area()를 실행합니다.',
+              col1: [
+                { cls: 'is-mut', k: 's->area()', v: 'vtable 조회', sub: '런타임 동적 디스패치!' },
+                { cls: 'is-ok', k: '실행 함수', v: 'Rect::area()', sub: '오버라이딩 본체 호출' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'r1 결과', v: '24', sub: '사각형 넓이 반환' },
+                { cls: '', k: '템플릿 대기', v: '-', sub: '아직 호출 전' }
+              ],
+              diag: '⚡ 동적 다형성 1: s->area() ➔ Rect::area() 실행 (r1 = 24)'
+            },
+            {
+              row: 6, tone: 'mut', badge: '동적 바인딩 (Tri)',
+              title: '③ s = &tri; 교체 후 같은 s->area() ➔ Tri::area() 실행!',
+              desc: '포인터 대상만 &tri로 바꿨을 뿐인데 동일한 s->area() 코드가 이번에는 Tri::area()로 분기해 12를 반환합니다.',
+              col1: [
+                { cls: 'is-mut', k: 's (Shape*)', v: '&tri 로 교체', sub: 'tri.vptr ➔ Tri vtable' },
+                { cls: 'is-ok', k: '실행 함수', v: 'Tri::area()', sub: '형변환 코드 전혀 불필요!' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'r1, r2 결과', v: '24, 12', sub: '같은 코드로 다른 동작 수행' },
+                { cls: '', k: '템플릿 대기', v: '-', sub: '다음 줄에서 비교' }
+              ],
+              diag: '⚡ 동적 다형성 2: s->area() ➔ Tri::area() 실행 (r2 = 12)'
+            },
+            {
+              row: 7, tone: 'ok', badge: 'Max<int> 생성',
+              title: '④ Max(3, 7) 호출 ➔ 컴파일러가 Max<int> 함수 자동 생성',
+              desc: '인자(3, 7)로부터 T = int임을 추론하여 컴파일 시점에 int Max(int, int) 기계어 코드를 찍어냅니다.',
+              col1: [
+                { cls: 'is-live', k: '런타임 다형성', v: 'r1=24, r2=12', sub: 'vtable 간접 호출 완료' },
+                { cls: 'is-ok', k: '타입 추론 T', v: 'T = int', sub: '컴파일 타임 결정' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'Max<int>(3, 7)', v: 'm1 = 7', sub: '오버헤드 없는 직접 호출' },
+                { cls: '', k: 'Max<double>', v: '(미생성)', sub: '다음 줄에서 인스턴스화' }
+              ],
+              diag: '✓ 템플릿 인스턴스화 1: T = int 추론 ➔ Max<int>(3, 7) = 7'
+            },
+            {
+              row: 8, tone: 'ok', badge: 'Max<double> 생성',
+              title: '⑤ Max(2.5, 1.8) 호출 ➔ Max<double> 함수 추가 생성',
+              desc: '같은 템플릿 틀에서 이번에는 T = double 전용 함수를 별도로 생성하여 소수 손실 없이 2.5를 반환합니다.',
+              col1: [
+                { cls: 'is-ok', k: '타입 추론 T', v: 'T = double', sub: '실수 전용 코드 자동 생성' },
+                { cls: 'is-live', k: '중복 작성', v: '0줄', sub: '하나의 템플릿으로 해결' }
+              ],
+              col2: [
+                { cls: 'is-live', k: 'Max<int>', v: 'm1 = 7', sub: '정수 버전 유지' },
+                { cls: 'is-ok', k: 'Max<double>', v: 'm2 = 2.5', sub: '실수 버전 실행 완료' }
+              ],
+              diag: '✓ 템플릿 인스턴스화 2: T = double 추론 ➔ Max<double>(2.5, 1.8) = 2.5'
+            },
+            {
+              row: 3, tone: 'move', badge: '다형성 2축 완성',
+              title: '⑥ 정리: 런타임 다형성(virtual) vs 컴파일 타임 일반화(template)',
+              desc: '실행 중에 다양한 자식 객체를 묶어 다룰 땐 virtual 상속을, 타입만 다른 알고리즘을 빠르게 재사용할 땐 template을 씁니다.',
+              col1: [
+                { cls: 'is-ok', k: 'virtual (동적)', v: '실행 시점 결정', sub: '이종 객체 컬렉션 관리에 최적' },
+                { cls: 'is-ok', k: 'template (정적)', v: '컴파일 시점 결정', sub: 'STL 컨테이너·알고리즘 핵심' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: '최종 변수값', v: 'r1=24, r2=12', sub: '다형 호출 완료' },
+                { cls: 'is-ok', k: '템플릿 결과', v: 'm1=7, m2=2.5', sub: '일반화 호출 완료' }
+              ],
+              diag: '✓ C++ 다형성의 두 기둥(virtual 동적 바인딩 · template 정적 일반화) 확인 완료!'
+            }
+          ]
+        });
+
+        if (cleanups.length && window.SiteModules && window.SiteModules.Navigation && typeof window.SiteModules.Navigation.onLeave === 'function') {
+          window.SiteModules.Navigation.onLeave(() => cleanups.forEach(fn => fn()));
+        }
+      })();
+    </script>
   </article>
 </body>
 

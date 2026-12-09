@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>String(소유자)과 &amp;str(문자열 슬라이스)의 스택·힙 메모리 레이아웃</title>
+  <desc>String은 스택에 ptr, len, cap 24바이트를 두고 힙의 UTF-8 바이트 버퍼를 소유하며, &amp;str은 ptr, len 16바이트만으로 복사 없이 원본 문자열 구간을 대여합니다.</desc>
+  <defs>
+    <marker id="ssm-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L9,5 L1,8.5 Z" fill="#ea580c"/></marker>
+    <marker id="ssm-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L9,5 L1,8.5 Z" fill="#2563eb"/></marker>
+  </defs>
+  <rect width="960" height="440" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="24" y="20" width="420" height="400" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="234" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">Stack (고정 크기 포인터·길이 핸들)</text>
+
+  <rect x="48" y="72" width="372" height="150" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <text x="68" y="100" font-family="'D2Coding', monospace" font-size="14" font-weight="800" fill="#9a3412">s: String (24 Bytes · 힙 버퍼 소유자)</text>
+  <text x="68" y="130" font-family="'D2Coding', monospace" font-size="13" fill="#334155">ptr : 0x7f00_0100  (힙 시작 번지)</text>
+  <text x="68" y="156" font-family="'D2Coding', monospace" font-size="13" fill="#334155">len : 11           (현재 UTF-8 바이트 수)</text>
+  <text x="68" y="182" font-family="'D2Coding', monospace" font-size="13" fill="#334155">cap : 16           (힙 예약 최대 용량)</text>
+  <text x="68" y="208" font-size="11.5" font-weight="700" fill="#c2410c">· 스코프 종료 시 힙 버퍼를 자동 해제(Drop)</text>
+
+  <rect x="48" y="246" width="372" height="150" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="68" y="274" font-family="'D2Coding', monospace" font-size="14" font-weight="800" fill="#1d4ed8">kor: &amp;str = &amp;s[0..6] (16 Bytes · 무복사 뷰)</text>
+  <text x="68" y="304" font-family="'D2Coding', monospace" font-size="13" fill="#334155">ptr : 0x7f00_0100  (빌려 온 구간 시작점)</text>
+  <text x="68" y="330" font-family="'D2Coding', monospace" font-size="13" fill="#334155">len : 6            ("안녕" = 3B + 3B)</text>
+  <text x="68" y="362" font-size="11.5" font-weight="700" fill="#1e40af">· cap 없음 · 메모리 복사 없이 구간만 안전 대여</text>
+  <text x="68" y="382" font-size="11.2" fill="#475569">· 대여 중인 동안 원본 s의 수정·해제가 잠김!</text>
+
+  <rect x="496" y="20" width="440" height="400" rx="12" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
+  <text x="716" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#065f46">Heap (실제 가변 UTF-8 바이트 버퍼)</text>
+
+  <rect x="520" y="96" width="392" height="148" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="540" y="124" font-family="'D2Coding', monospace" font-size="13.5" font-weight="800" fill="#065f46">주소 0x7f00_0100 (16 Bytes 예약 중 11B 사용)</text>
+  <rect x="540" y="142" width="168" height="46" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="624" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">"안녕" (6 Bytes)</text>
+  <text x="624" y="180" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.5" fill="#1e3a8a">EC 95 88 │ EB 85 95</text>
+
+  <rect x="714" y="142" width="118" height="46" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="773" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">" Rust" (5B)</text>
+  <text x="773" y="180" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.5" fill="#7c2d12">20 52 75 73 74</text>
+
+  <rect x="838" y="142" width="54" height="46" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="865" y="169" text-anchor="middle" font-size="10.5" fill="#64748b">여유 5B</text>
+
+  <text x="540" y="220" font-size="11.5" fill="#334155">※ 한글 글자 경계 중간(&amp;s[0..1])을 자르려 하면 UTF-8 보호 패닉 발생</text>
+
+  <rect x="520" y="268" width="392" height="128" rx="10" fill="#0f172a"/>
+  <text x="540" y="296" font-size="12.5" font-weight="800" fill="#fde047">함수 시그니처 실무 원칙</text>
+  <text x="540" y="322" font-family="'D2Coding', monospace" font-size="12" fill="#86efac">fn greet(name: &amp;str)    // ✓ 권장 (String·리터럴 모두 수용)</text>
+  <text x="540" y="348" font-family="'D2Coding', monospace" font-size="12" fill="#fca5a5">fn greet(name: &amp;String) // ✕ 비권장 (리터럴 전달 시 불편)</text>
+  <text x="540" y="376" font-size="11.2" fill="#cbd5e1">&amp;String 을 넘겨도 역참조 강제 변환(Deref Coercion)으로 &amp;str 에 자동 호환!</text>
+
+  <line x1="420" y1="130" x2="516" y2="130" stroke="#ea580c" stroke-width="2.2" marker-end="url(#ssm-o)"/>
+  <path d="M420,300 C468,300 468,165 536,165" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#ssm-b)"/>
+</svg>

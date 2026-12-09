@@ -1,749 +1,1393 @@
-<article>
-  <h1>용어(term)</h1>
-  <style>
-    #term tr>td:nth-child(1),
-    #term tr>td:nth-child(2) {
-      white-space: nowrap;
-    }
+<!DOCTYPE html>
+<html lang="ko">
 
-    #term td {
-      white-space: normal;
-      word-break: break-word;
-      padding: 5px !important;
-      line-height: 1.5em;
-    }
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 튜토리얼, C, 문법, Hello World, printf, 진법, 데이터형, 2의 보수, 연산자, 형변환">
+  <meta author="iseohyun">
 
-    #term td:last-child {
-      text-align: left;
-    }
+  <!-- 페이지 타이틀 -->
+  <title>기본 문법: C - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 및 공통 모듈 -->
+  <script src="/modules/script.js?v=20261127v1" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css?v=20261127v1");
   </style>
-  <table id="term">
-    <thead>
-      <tr>
-        <td>용어</td>
-        <td>한국어</td>
-        <td>의미</td>
-      </tr>
-    </thead>
-    <tr>
-      <td>Hello World</td>
-      <td></td>
-      <td>Hello World는 최초로 시작할 때 주로 사용. 101과 비슷한 의미</td>
-    </tr>
-    <tr>
-      <td>foo, bar, baz, qux</td>
-      <td>아무개, 홍길동 등..</td>
-      <td>큰 의미를 갖지 않습니다. 프로그래머 커뮤니티에서 코드의 내용에 집중할 수 있도록 큰 의미없이 설정하는 이름입니다.</td>
-    </tr>
-    <tr>
-      <td>syntax</td>
-      <td>구문, 문법</td>
-      <td>
-        코딩 언어의 문법을 의미합니다.
-        <ul style="margin:5px 20px; padding:0">
-          <li>컴파일러에서: syntax error는 문법적인 오류로 애초에 코드가 수행되지 않습니다. 반대로 수행중에 발생하는 오류는 runtime error라고 합니다.</li>
-          <li>통신에서: 송수신자가 0일때 OFF, 1일때 ON이라고 정의했다면. 0과 1을 syntax, ON / OFF는 Semantics라고 합니다.</li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td>comment</td>
-      <td>주석</td>
-      <td>동작하지 않는 코드를 의미합니다. 주석은 코드 블럭을 요약하거나, 추가 정보 등을 제공함으로써 가독성을 높이기 위한 방법입니다.</td>
-    </tr>
-    <tr>
-      <td>program</td>
-      <td>순서지</td>
-      <td>컴퓨터 프로그램도 순서대로 수행합니다.</td>
-    </tr>
-    <tr>
-      <td>main</td>
-      <td>메인</td>
-      <td>모든 프로그램은 main으로부터 시작합니다. 시작을 의미.</td>
-    </tr>
-    <tr>
-      <td>reserved</td>
-      <td>예약어</td>
-      <td>코드를 작성할 때, 컴파일러가 특별한 의미로 해석하기로 약속된 언어로 컴파일러가 '맡아둔'이란 의미. 코딩 언어를 배운다는 것은 reserved word를 모두 사용 할 줄 안다는
-        의미(keyword(x))<br>
-        통신이나 데이터시트 등에서 (미래를 위해 맡아둔, 그래서) 지금은 쓰이지 않는 공간, 핀, 영역 등으로 흔하게 사용
-      </td>
-    </tr>
-    <tr>
-      <td>interface</td>
-      <td>인터페이스</td>
-      <td>프로그램(또는 어떤 대상)과 상호작용을 하기 위한 수단 또는 정의, 방법, 도구를 의미합니다.
-        <ul style="margin:5px 20px; padding:0">
-          <li>CLI(Command-Line Interface) : 텍스트 기반의 입출력을 가진 시스템</li>
-          <li>GUI(Graphical User Interface) : 그래픽(마우스) 기반의 입출력을 가진 시스템</li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td>console</td>
-      <td>콘솔</td>
-      <td>CLI 프로그램</td>
-    </tr>
-    <tr>
-      <td>Literal</td>
-      <td>리터럴</td>
-      <td>프로그래밍에서 상수 표현 방법</td>
-    </tr>
-    <tr>
-      <td>ANSI</td>
-      <td>ANSI</td>
-      <td>미국 국립 표준 협회(민간)(ascii 제정), 국제표준은 ISO </td>
-    </tr>
-  </table>
 
-  <h1>시작하기</h1>
-  <h2>기본규칙</h2>
-  <ul>
-    <li>프로그램의 시작은 main으로 부터 시작합니다.</li>
-    <li>명령어(문장)의 마지막은 세미콜론(;)으로 마무리 합니다.</li>
-    <li>괄호를 열면 무조건 닫아야 합니다.<br>
-      예 : (), {}, []</li>
-    <li>대소문자를 구별합니다.<br>
-      예 : ABC <--> abc (서로 전혀 다른 개체로 인식)</li>
-    <li>주석(comment)은 컴퓨터가 해석하지 않고 지나갑니다.<br>
-      주석을 만드는 방법은 (//주석) 또는 (/*주석*/)으로 처리합니다.</li>
-  </ul>
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261127v1">
+  <link rel="stylesheet" href="/engineering/language/slides-lang.css?v=20261127v1">
+  <script src="/modules/features/slides.js?v=20261127v1" defer></script>
+</head>
 
-  <pre>
-#include <stdio.h>
+<body>
+  <tags>C, Coding, 코딩, C언어, 기본문법, Hello World, printf, 진법, 데이터형, 연산자, 형변환</tags>
+  <article>
+    <style>
+      /* C 기본 문법 단원 전용 스타일 (.slides-doc 내부 격리) */
+      @container sl-slide (min-width: 561px) {
+        .slides-doc .slide-body {
+          padding: 2.3cqw 3.4cqw 2.1cqw;
+          gap: 1.15cqw;
+        }
+        .slides-doc .slide-title {
+          font-size: 1.54em;
+        }
+        .slides-doc .points {
+          font-size: 0.92em;
+          gap: 0.22em;
+        }
+      }
+
+      /* printf 서식 폭 슬롯 시각화 */
+      .slides-doc .hw-slots-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 0.32cqw;
+      }
+
+      .slides-doc .hw-slot-row {
+        display: flex;
+        align-items: center;
+        gap: 0.22cqw;
+        flex-wrap: wrap;
+      }
+
+      .slides-doc .hw-slot-tag {
+        font-family: 'D2Coding', 'Consolas', monospace;
+        font-size: 0.7em;
+        font-weight: 800;
+        color: var(--c-muted);
+        min-width: 4.8em;
+      }
+
+      .slides-doc .hw-slot {
+        display: inline-grid;
+        place-items: center;
+        width: 1.55em;
+        height: 1.68em;
+        border-radius: 4px;
+        border: 1.4px solid var(--c-line);
+        background: var(--c-bg);
+        font-family: 'D2Coding', 'Consolas', monospace;
+        font-size: 0.78em;
+        font-weight: 800;
+        color: var(--c-fg);
+        transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      }
+
+      .slides-doc .hw-slot.is-pad {
+        border-color: #60a5fa;
+        background: rgba(37, 99, 235, 0.12);
+        color: #2563eb;
+      }
+
+      .slides-doc .hw-slot.is-val {
+        border-color: #059669;
+        background: rgba(5, 150, 105, 0.14);
+        color: #059669;
+      }
+
+      .slides-doc .hw-slot.is-spc {
+        border-style: dashed;
+        border-color: #d97706;
+        background: rgba(234, 88, 12, 0.1);
+        color: #d97706;
+      }
+
+      /* 첨부 내부 보조 박스 및 표 정렬 */
+      .slides-doc .l-att-body .simple-box {
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--sunken);
+      }
+
+      .slides-doc .l-att-body table.all-center th,
+      .slides-doc .l-att-body table.all-center td {
+        text-align: center;
+      }
+
+      @container sl-slide (max-width: 560px) {
+        .slides-doc .l-ctrl-bar,
+        .slides-doc .l-btns {
+          flex-wrap: wrap;
+        }
+        .slides-doc .l-sim-line.is-active {
+          background: rgba(37, 99, 235, 0.35);
+        }
+      }
+    </style>
+
+    <div class="slides-doc" data-page="c-hello" lang="ko">
+      <h1 class="sl-chapter">C 기본 문법과 데이터 표현</h1>
+
+      <!-- ==================== 1p. main() 진입과 printf 서식·진법 순차 시뮬레이터 ==================== -->
+      <section id="hw-s1" data-title="1 main() 진입과 printf 서식·진법 시뮬레이터">
+        <h2>main() 진입과 printf 서식·진법 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">1</b>C 언어 · 기본 문법 · 입출력 서식과 리터럴 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3"><code>main()</code> 시작 규칙과 <code>printf</code> 정렬 · 진법 · ASCII 변환</div>
+              </div>
+              <ul class="points">
+                <li data-key="hw1-rule"><b>기본 규칙</b>: 모든 실행은 <code>main</code>에서 출발하며 문장 끝 세미콜론(<code>;</code>), 괄호 짝, 대소문자를 엄격히 구별</li>
+                <li data-key="hw1-fmt"><b>리터럴과 서식</b>: <code>0b</code>(2진)·<code>0</code>(8진)·<code>0x</code>(16진) 접두사와 <code>%[정렬][공백][폭].[소수]기호</code> 슬롯 규칙으로 출력</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="hw1-s0"></i>
+                <i data-key="hw1-s1"></i>
+                <i data-key="hw1-s2"></i>
+                <i data-key="hw1-s3"></i>
+                <i data-key="hw1-s4"></i>
+                <i data-key="hw1-s5"></i>
+                <i data-key="hw1-s6"></i>
+              </div>
+
+              <div class="l-sim" id="hw1-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="hw1-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="hw1-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="hw1-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="hw1-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="hw1-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="hw1-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                      <button type="button" class="l-bar" data-step="6" title="7단계" aria-label="7단계"></button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>hello_format.c</span>
+                      <span id="hw1-step-label">STEP 1 / 7</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="hw1-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>  <span class="c">// 표준 입출력 헤더</span></span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="1"><span class="ptr">▶</span><span class="ln">2</span><span><span class="t">int</span> <span class="f">main</span>(<span class="t">void</span>) {    <span class="c">// 프로그램 시작점</span></span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="2"><span class="ptr">▶</span><span class="ln">3</span><span>  <span class="t">int</span> hex = <span class="n">0x1A</span>;   <span class="c">// 16진수 ➔ 26</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="3"><span class="ptr">▶</span><span class="ln">4</span><span>  <span class="t">char</span> ch = <span class="n">65</span>;     <span class="c">// ASCII 65 ➔ 'A'</span></span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="4"><span class="ptr">▶</span><span class="ln">5</span><span>  <span class="f">printf</span>(<span class="s">"[%05d]"</span>, hex);</span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="5"><span class="ptr">▶</span><span class="ln">6</span><span>  <span class="f">printf</span>(<span class="s">" %-6.2f %c\n"</span>, <span class="n">3.14159</span>, ch);</span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="6"><span class="ptr">▶</span><span class="ln">7</span><span>  <span class="k">return</span> <span class="n">0</span>;         <span class="c">// 정상 종료 반환</span></span></div>
+                      <div class="l-sim-line" data-row="7"><span class="ptr"></span><span class="ln">8</span><span>}</span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="hw1-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="hw1-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="hw1-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="hw1-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="hw1-right-panel" data-key="hw1-board">
+                  <div class="l-sim-top">
+                    <span>메모리 값 &amp; <code>printf</code> 서식 폭 슬롯</span>
+                    <span class="l-badge" id="hw1-badge" data-tone="ok">전처리 준비</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>변수 · 진법 · ASCII</span><span>해석값</span></div>
+                        <div id="hw1-vars" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>% 서식 슬롯</span><span id="hw1-slot-sub">대기 중</span></div>
+                        <div class="hw-slots-wrap" id="hw1-slots"></div>
+                      </div>
+                    </div>
+                    <div class="l-diag-bar" id="hw1-diag" data-tone="ok">
+                      <span id="hw1-diag-text">stdout &gt; (출력 대기 중)</span>
+                      <span style="color:#64748b">CLI</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="script">
+          <p>
+            <span class="sent" data-cue="hw1-rule:check hw1-s0:box hw1-s1:box" data-say="첫 번째 슬라이드는 C 프로그램이 메인 함수에서 시작해 데이터를 저장하고 형식에 맞춰 출력하는 과정을 단계별로 보여 주는 시뮬레이터입니다.">첫 번째 슬라이드는 C 프로그램이 <code>main()</code> 함수에서 시작해 데이터를 저장하고 형식에 맞춰 출력하는 과정을 단계별로 보여 주는 시뮬레이터입니다.</span>
+            <span class="sent" data-cue="hw1-s0:box hw1-s1:box" data-say="표준 입출력 헤더를 불러온 뒤 이행의 메인 함수로 진입하며, 모든 명령 문장은 반드시 세미콜론으로 마무리하고 대소문자와 괄호 짝을 정확히 맞춰야 합니다."><code>&lt;stdio.h&gt;</code> 헤더를 불러온 뒤 2행의 <code>main</code> 함수로 진입하며, 모든 명령 문장은 반드시 세미콜론(<code>;</code>)으로 마무리하고 대소문자와 괄호 짝(<code>()</code>, <code>{}</code>, <code>[]</code>)을 정확히 맞춰야 합니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="hw1-fmt:check hw1-s2:box hw1-board:box" data-say="삼행처럼 숫자 리터럴이 영으로 시작하면 십진법이 아닌 진법을 뜻합니다. 영비 뒤에는 이진법, 영엑스 뒤에는 십육진법, 영만 붙이면 팔진법으로 해석되어 영엑스일에이는 십진수 스물여섯으로 저장됩니다.">3행처럼 숫자 리터럴이 <code>0</code>으로 시작하면 10진법이 아닌 진법을 뜻합니다 — <code>0b</code>는 2진법, <code>0x</code>는 16진법, 문자 없이 <code>030</code>처럼 적으면 8진법으로 해석되어 <code>0x1A</code>는 10진수 <code>26</code>으로 저장됩니다.</span>
+            <span class="sent" data-cue="hw1-s3:box" data-say="사행에서 캐릭터 변수에 정수 예순다섯을 넣으면 아스키 코드표에 따라 대문자 에이와 일대일로 대응됩니다.">4행에서 <code>char</code> 변수에 정수 <code>65</code>를 넣으면 ASCII 코드표(0~128)에 따라 문자 <code>'A'</code>와 1:1로 대응됩니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="hw1-s4:box hw1-board:box" data-say="오행의 퍼센트 영오디는 총 다섯 칸을 확보하고 빈칸을 영으로 채우라는 뜻이므로 영영영이육이 찍힙니다."><mark>5행의 <code>%05d</code>는 총 5칸을 확보하고 앞쪽 빈칸을 <code>0</code>으로 채우라는 뜻이므로 <code>00026</code>이 출력됩니다.</mark></span>
+            <span class="sent" data-cue="hw1-s5:box hw1-s6:box" data-say="이어서 육행의 퍼센트 마이너스 육점이에프는 여섯 칸 안에서 왼쪽 정렬로 소수 둘째 자리까지만 찍어 삼점일사 뒤에 공백 두 칸을 남기고, 마지막 칠행에서 리턴 영으로 정상 종료합니다.">이어서 6행의 <code>%-6.2f</code>는 6칸 안에서 왼쪽 정렬(<code>-</code>)로 소수 둘째 자리까지만 반올림해 <code>3.14  </code>처럼 뒤에 공백 두 칸을 남기고, 7행에서 <code>return 0;</code>으로 정상 종료합니다.</span>
+          </p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 주석(<code>//</code> 또는 <code>/* */</code>)은 컴파일러가 해석하지 않고 건너뛰는 설명문입니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 기초 용어 (Hello World · Syntax/Semantics · CLI/GUI · ANSI)</summary>
+            <div class="l-att-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>용어</th>
+                    <th>한국어</th>
+                    <th>의미</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="nowrap">Hello World</td>
+                    <td class="nowrap">-</td>
+                    <td>Hello World는 최초로 시작할 때 주로 사용합니다. 개론(101)과 비슷한 의미입니다.</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">foo, bar, baz, qux</td>
+                    <td class="nowrap">아무개, 홍길동 등</td>
+                    <td>큰 의미를 갖지 않습니다. 프로그래머 커뮤니티에서 코드의 내용에 집중할 수 있도록 큰 의미 없이 설정하는 이름입니다.</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">syntax</td>
+                    <td class="nowrap">구문, 문법</td>
+                    <td>
+                      코딩 언어의 문법을 의미합니다.
+                      <ul>
+                        <li>컴파일러에서: <b>syntax error</b>는 문법적인 오류로 애초에 코드가 수행되지 않습니다. 반대로 수행 중에 발생하는 오류는 <b>runtime error</b>라고 합니다.</li>
+                        <li>통신에서: 송수신자가 0일 때 OFF, 1일 때 ON이라고 정의했다면, 0과 1을 <b>syntax</b>, ON / OFF는 <b>Semantics</b>라고 합니다.</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">comment</td>
+                    <td class="nowrap">주석</td>
+                    <td>동작하지 않는 코드를 의미합니다. 주석은 코드 블록을 요약하거나 추가 정보 등을 제공함으로써 가독성을 높이기 위한 방법입니다.</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">program</td>
+                    <td class="nowrap">순서지</td>
+                    <td>컴퓨터 프로그램도 위에서 아래로 순서대로 수행합니다.</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">main</td>
+                    <td class="nowrap">메인</td>
+                    <td>모든 프로그램은 <code>main</code>으로부터 시작합니다. 시작을 의미합니다.</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">reserved</td>
+                    <td class="nowrap">예약어</td>
+                    <td>
+                      코드를 작성할 때 컴파일러가 특별한 의미로 해석하기로 약속된 단어로, 컴파일러가 '맡아둔'이란 의미입니다. 코딩 언어를 배운다는 것은 reserved word를 모두 사용할 줄 안다는 의미입니다(keyword(x)).<br>
+                      통신이나 데이터시트 등에서도 (미래를 위해 맡아둔, 그래서) 지금은 쓰이지 않는 공간, 핀, 영역 등으로 흔하게 사용됩니다.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">interface</td>
+                    <td class="nowrap">인터페이스</td>
+                    <td>
+                      프로그램(또는 어떤 대상)과 상호작용을 하기 위한 수단 또는 정의, 방법, 도구를 의미합니다.
+                      <ul>
+                        <li><b>CLI (Command-Line Interface)</b>: 텍스트 기반의 입출력을 가진 시스템</li>
+                        <li><b>GUI (Graphical User Interface)</b>: 그래픽(마우스) 기반의 입출력을 가진 시스템</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">console</td>
+                    <td class="nowrap">콘솔</td>
+                    <td>CLI 프로그램</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">Literal</td>
+                    <td class="nowrap">리터럴</td>
+                    <td>프로그래밍에서 상수 표현 방법</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">ANSI</td>
+                    <td class="nowrap">ANSI</td>
+                    <td>미국 국립 표준 협회(민간, ASCII 제정), 국제표준은 ISO</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · 기본 규칙과 코딩 스타일 (Allman vs K&amp;R · 표기법 4종)</summary>
+            <div class="l-att-body">
+              <h3>기본 규칙</h3>
+              <ul>
+                <li>프로그램의 시작은 <code>main</code>으로부터 시작합니다.</li>
+                <li>명령어(문장)의 마지막은 세미콜론(<code>;</code>)으로 마무리합니다.</li>
+                <li>괄호를 열면 무조건 닫아야 합니다. 예: <code>()</code>, <code>{}</code>, <code>[]</code></li>
+                <li>대소문자를 구별합니다. 예: <code>ABC</code> &lt;--&gt; <code>abc</code> (서로 전혀 다른 개체로 인식)</li>
+                <li>주석(comment)은 컴퓨터가 해석하지 않고 지나갑니다. 주석을 만드는 방법은 <code>//주석</code> 또는 <code>/*주석*/</code>으로 처리합니다.</li>
+              </ul>
+              <blockquote><pre>#include &lt;stdio.h&gt;
 
 int main()
 {
     printf("Hello World!\n");
-}</pre>
+}</pre></blockquote>
 
-  <h2>코딩 스타일</h2>
-  <p>
-    코딩 스타일은 띄어쓰기, 들여쓰기, 새 줄과 같은 코드의 문법적인 부분과 직접적인 연관이 없지만,
-    전체적인 포멧을 제안하여 가독성과 생산성을 올리려는 시도입니다.
-  </p>
-  <style>
-    #coding-style td {
-      text-align: left;
-    }
-    #coding-style td:first-child {
-      text-align: center;
-    }
-  </style>
-  <table id="coding-style">
-    <thead>
-      <tr>
-        <td>언어</td>
-        <td>단체</td>
-        <td>표준문서</td>
-      </tr>
-    </thead>
-    <tr>
-      <td>C</td>
-      <td>GNU Coding Standards</td>
-      <td><a href="https://www.gnu.org/prep/standards/standards.html#Formatting"
-          target="_blank">https://www.gnu.org/prep/standards/standards.html#Formatting</a></td>
-    </tr>
-    <tr>
-      <td>Java</td>
-      <td>Java Code Conventions</td>
-      <td><a href="https://www.oracle.com/technetwork/java/codeconventions-150003.pdf"
-          target="_blank">https://www.oracle.com/technetwork/java/codeconventions-150003.pdf</a></td>
-    </tr>
-    <tr>
-      <td>python</td>
-      <td>PEP 8</td>
-      <td><a href="https://peps.python.org/pep-0008/" target="_blank">https://peps.python.org/pep-0008/</a></td>
-    </tr>
-    <tr>
-      <td>javascript</td>
-      <td>JavaScript Standard Style</td>
-      <td><a href="https://standardjs.com/" target="_blank">https://standardjs.com/</a></td>
-    </tr>
-    <tr>
-      <td>kotlin</td>
-      <td>Kotlin Coding Conventions</td>
-      <td><a href="https://kotlinlang.org/docs/coding-conventions.html"
-          target="_blank">https://kotlinlang.org/docs/coding-conventions.html</a></td>
-    </tr>
-  </table>
+              <h3>언어별 코딩 스타일 표준 문서</h3>
+              <p>코딩 스타일은 띄어쓰기, 들여쓰기, 새 줄과 같은 코드의 문법적인 부분과 직접적인 연관이 없지만, 전체적인 포맷을 제안하여 가독성과 생산성을 올리려는 시도입니다.</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>언어</th>
+                    <th>단체</th>
+                    <th>표준문서</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="nowrap">C</td>
+                    <td class="nowrap">GNU Coding Standards</td>
+                    <td><a href="https://www.gnu.org/prep/standards/standards.html#Formatting" target="_blank" rel="noopener">https://www.gnu.org/prep/standards/standards.html#Formatting</a></td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">Java</td>
+                    <td class="nowrap">Java Code Conventions</td>
+                    <td><a href="https://www.oracle.com/technetwork/java/codeconventions-150003.pdf" target="_blank" rel="noopener">https://www.oracle.com/technetwork/java/codeconventions-150003.pdf</a></td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">python</td>
+                    <td class="nowrap">PEP 8</td>
+                    <td><a href="https://peps.python.org/pep-0008/" target="_blank" rel="noopener">https://peps.python.org/pep-0008/</a></td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">javascript</td>
+                    <td class="nowrap">JavaScript Standard Style</td>
+                    <td><a href="https://standardjs.com/" target="_blank" rel="noopener">https://standardjs.com/</a></td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">kotlin</td>
+                    <td class="nowrap">Kotlin Coding Conventions</td>
+                    <td><a href="https://kotlinlang.org/docs/coding-conventions.html" target="_blank" rel="noopener">https://kotlinlang.org/docs/coding-conventions.html</a></td>
+                  </tr>
+                </tbody>
+              </table>
 
-  <h3> Allman(or BSD) vs. K&R style</h3>
-  <div class="blockquote-title">Allman(or BSD)</div>
-  <pre>
-if (condition)
+              <h3>Allman(or BSD) vs. K&amp;R style</h3>
+              <div class="blockquote-title">Allman(or BSD)</div>
+              <blockquote><pre>if (condition)
 {
     // code block
 }
 else
 {
     // code block
-}</pre>
+}</pre></blockquote>
 
-  <div class="blockquote-title">K&R</div>
-  <pre>
-if (condition) {
+              <div class="blockquote-title">K&amp;R</div>
+              <blockquote><pre>if (condition) {
     // code block
 } else {
     // code block
-}</pre>
+}</pre></blockquote>
 
-  <table>
-    <thead>
-      <tr>
-        <td>표기법</td>
-        <td>설명</td>
-        <td>예시</td>
-        <td>선호</td>
-      </tr>
-    </thead>
-    <tr>
-      <td>Pascal Case(Upper Camel Case)</td>
-      <td rowspan="2" style="text-align: left;">각 식별자의 첫 글자를 대문자로<br>
-        (낙타 등처럼 오르락 내리락)
-      </td>
-      <td style="text-align: left;">MyClass, SomeVariable, MyFunction</td>
-      <td rowspan="2">C, Java</td>
-    </tr>
-    <tr>
-      <td>Camel Case</td>
-      <td style="text-align: left;">myClass, someVariable, myFunction</td>
-    </tr>
-    <tr>
-      <td>Snake Case</td>
-      <td style="text-align: left;">식별자의 구분을 밑줄('_')로<br>
-        (뱀 처럼 아래로 긴다.)</td>
-      <td style="text-align: left;">my_class, some_variable, my_function</td>
-      <td>python</td>
-    </tr>
-    <tr>
-      <td>kebab Case</td>
-      <td style="text-align: left;">식별자의 구분을 하이픈('-')으로<br>
-        (케밥 가운데 꼬챙이 낀 것 같다.)</td>
-      <td style="text-align: left;">my-class, some-variable, my-function</td>
-      <td>웹 언어(html, css, javascript)</td>
-    </tr>
-  </table>
+              <h3>식별자 표기법 4종 비교</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>표기법</th>
+                    <th>설명</th>
+                    <th>예시</th>
+                    <th>선호</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="nowrap">Pascal Case (Upper Camel Case)</td>
+                    <td rowspan="2">각 식별자의 첫 글자를 대문자로 (낙타 등처럼 오르락내리락)</td>
+                    <td><code>MyClass</code>, <code>SomeVariable</code>, <code>MyFunction</code></td>
+                    <td rowspan="2" class="nowrap">C, Java</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">Camel Case</td>
+                    <td><code>myClass</code>, <code>someVariable</code>, <code>myFunction</code></td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">Snake Case</td>
+                    <td>식별자의 구분을 밑줄(<code>_</code>)로 (뱀처럼 아래로 긴다)</td>
+                    <td><code>my_class</code>, <code>some_variable</code>, <code>my_function</code></td>
+                    <td class="nowrap">python</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">kebab Case</td>
+                    <td>식별자의 구분을 하이픈(<code>-</code>)으로 (케밥 가운데 꼬챙이 낀 것 같다)</td>
+                    <td><code>my-class</code>, <code>some-variable</code>, <code>my-function</code></td>
+                    <td class="nowrap">웹 언어(html, css, javascript)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
 
-  <h2>printf</h2>
-  <p>
-    출력을 나타내는 명령어는 printf입니다.
-    단, printf의 인자(arguments)로 넘겨주는 문자열에 삽입되는 명령어는 따로 암기가 필요합니다.
-  </p>
-  <div class="simple-box">
-    <p>
-      접두 규칙은 대부분 영미권의 단어를 차용하지만 그 유래가 그리스, 로마에서 출발 한 것들이 많습니다.
-      <a href="/column/prefix/prefix.html">자료</a>를 참고하세요.
-    </p>
-  </div>
-    <pre>
-printf("> 문자 출력 예제\n");</pre>
-  <table>
-    <thead>
-      <tr>
-        <td>명령어</td>
-        <td>의미</td>
-        <td>기타</td>
-      </tr>
-    </thead>
-    <tr>
-      <td>%c %C</td>
-      <td>문자 1개</td>
-      <td>character</td>
-    </tr>
-    <tr>
-      <td>%s %S</td>
-      <td>문자열</td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td>%d %D</td>
-      <td>10진수</td>
-      <td>decimal</td>
-    </tr>
-    <tr>
-      <td>%i %I</td>
-      <td>10진수</td>
-      <td>integer</td>
-    </tr>
-    <tr>
-      <td>%u %U</td>
-      <td>부호 없는 10진수</td>
-      <td>unsigned</td>
-    </tr>
-    <tr>
-      <td>%o %O</td>
-      <td>부호 없는 8진수</td>
-      <td>octal</td>
-    </tr>
-    <tr>
-      <td>%x %X</td>
-      <td>부호 없는 16진수</td>
-      <td>HeXa</td>
-    </tr>
-    <tr>
-      <td>%e %E</td>
-      <td>지수표기법</td>
-      <td>exponential</td>
-    </tr>
-    <tr>
-      <td>%%</td>
-      <td>% 부호</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td>\'</td>
-      <td>'</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td>\"</td>
-      <td>"</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td>\\</td>
-      <td>\</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td>\b</td>
-      <td>백스페이스</td>
-      <td>back space</td>
-    </tr>
-    <tr>
-      <td>\n</td>
-      <td>줄바꿈</td>
-      <td>new line</td>
-    </tr>
-    <tr>
-      <td>\r</td>
-      <td>캐리지(커서) 리턴</td>
-      <td>return</td>
-    </tr>
-    <tr>
-      <td>\t</td>
-      <td>탭</td>
-      <td>tab</td>
-    </tr>
-  </table>
+          <details>
+            <summary>첨부 · printf 서식 기호 · % 정렬 규칙 · 진법 · ASCII와 인코딩</summary>
+            <div class="l-att-body">
+              <h3>printf 서식 지정자와 이스케이프 문자</h3>
+              <p>출력을 나타내는 명령어는 <code>printf</code>입니다. 단, <code>printf</code>의 인자(arguments)로 넘겨주는 문자열에 삽입되는 명령어는 따로 암기가 필요합니다.</p>
+              <div class="simple-box">
+                <p>접두 규칙은 대부분 영미권의 단어를 차용하지만 그 유래가 그리스, 로마에서 출발한 것들이 많습니다. <a href="/column/prefix/prefix.html">자료</a>를 참고하세요.</p>
+              </div>
+              <blockquote><pre>printf("&gt; 문자 출력 예제\n");</pre></blockquote>
+              <table>
+                <thead>
+                  <tr>
+                    <th>명령어</th>
+                    <th>의미</th>
+                    <th>기타</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap"><code>%c</code> <code>%C</code></td><td>문자 1개</td><td>character</td></tr>
+                  <tr><td class="nowrap"><code>%s</code> <code>%S</code></td><td>문자열</td><td>string</td></tr>
+                  <tr><td class="nowrap"><code>%d</code> <code>%D</code></td><td>10진수</td><td>decimal</td></tr>
+                  <tr><td class="nowrap"><code>%i</code> <code>%I</code></td><td>10진수</td><td>integer</td></tr>
+                  <tr><td class="nowrap"><code>%u</code> <code>%U</code></td><td>부호 없는 10진수</td><td>unsigned</td></tr>
+                  <tr><td class="nowrap"><code>%o</code> <code>%O</code></td><td>부호 없는 8진수</td><td>octal</td></tr>
+                  <tr><td class="nowrap"><code>%x</code> <code>%X</code></td><td>부호 없는 16진수</td><td>HeXa</td></tr>
+                  <tr><td class="nowrap"><code>%e</code> <code>%E</code></td><td>지수표기법</td><td>exponential</td></tr>
+                  <tr><td class="nowrap"><code>%%</code></td><td><code>%</code> 부호</td><td>-</td></tr>
+                  <tr><td class="nowrap"><code>\'</code></td><td><code>'</code></td><td>-</td></tr>
+                  <tr><td class="nowrap"><code>\"</code></td><td><code>"</code></td><td>-</td></tr>
+                  <tr><td class="nowrap"><code>\\</code></td><td><code>\</code></td><td>-</td></tr>
+                  <tr><td class="nowrap"><code>\b</code></td><td>백스페이스</td><td>back space</td></tr>
+                  <tr><td class="nowrap"><code>\n</code></td><td>줄바꿈</td><td>new line</td></tr>
+                  <tr><td class="nowrap"><code>\r</code></td><td>캐리지(커서) 리턴</td><td>return</td></tr>
+                  <tr><td class="nowrap"><code>\t</code></td><td>탭</td><td>tab</td></tr>
+                </tbody>
+              </table>
 
-  <h2>printf % rule</h2>
-  <p>
-    <q>%좌우정렬-공백설정-총자릿수-마침표(.)-소수자릿수-출력기호</q>의 규칙을 갖습니다.
-  </p>
-    <pre>
-printf("%-7.2f", 1.264);</pre>
-  <table>
-    <thead>
-      <tr>
-        <td>규칙</td>
-        <td>옵션</td>
-        <td>예시</td>
-        <td>출력예</td>
-      </tr>
-    </thead>
-    <tr>
-      <td>자릿수</td>
-      <td>#</td>
-      <td>%7d<br>%10d</td>
-      <td>____123<br>_______123</td>
-    </tr>
-    <tr>
-      <td>공백 설정</td>
-      <td>0</td>
-      <td>%07d<br>%7d</td>
-      <td>0000123<br>____123</td>
-    </tr>
-    <tr>
-      <td>좌우정렬</td>
-      <td>-</td>
-      <td>%-7d<br>%7d</td>
-      <td>123____<br>____123</td>
-    </tr>
-    <tr>
-      <td>소수점 자릿수</td>
-      <td>#.#</td>
-      <td><br>%7.2f</td>
-      <td>1234567<br>___3.14</td>
-    </tr>
-  </table>
+              <h3>printf % rule (폭 · 공백 · 정렬 · 소수점)</h3>
+              <p><q>%좌우정렬-공백설정-총자릿수-마침표(.)-소수자릿수-출력기호</q>의 규칙을 갖습니다.</p>
+              <blockquote><pre>printf("%-7.2f", 1.264);</pre></blockquote>
+              <table>
+                <thead>
+                  <tr>
+                    <th>규칙</th>
+                    <th>옵션</th>
+                    <th>예시</th>
+                    <th>출력예 (<code>_</code>는 공백)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="nowrap">자릿수</td>
+                    <td class="nowrap"><code>#</code></td>
+                    <td><code>%7d</code><br><code>%10d</code></td>
+                    <td><code>____123</code><br><code>_______123</code></td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">공백 설정</td>
+                    <td class="nowrap"><code>0</code></td>
+                    <td><code>%07d</code><br><code>%7d</code></td>
+                    <td><code>0000123</code><br><code>____123</code></td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">좌우정렬</td>
+                    <td class="nowrap"><code>-</code></td>
+                    <td><code>%-7d</code><br><code>%7d</code></td>
+                    <td><code>123____</code><br><code>____123</code></td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">소수점 자릿수</td>
+                    <td class="nowrap"><code>#.#</code></td>
+                    <td>(기준 칸 번호)<br><code>%7.2f</code></td>
+                    <td><code>1234567</code><br><code>___3.14</code></td>
+                  </tr>
+                </tbody>
+              </table>
 
-  <h2>진법</h2>
-  <p>
-    <u>숫자가 0으로 시작하면 10진법이 아닌 경우를 의미합니다.
-    </u> 0뒤의 문자에 따라서 b(binary)는 2진법 x(hex)는 16진법을 의미하고,
-    문자가 없는 경우(예:030)은 8진법으로 표기합니다.
-    많은 컴파일 언어에서 2진법과 16진법을 채용하지만 8진법은 누락되는 경우가 있습니다.
-  </p>
-    <pre>
-printf("16진법 : %X\n", 0x1A);</pre>
-  <table class="all-center">
-    <thead>
-      <tr>
-        <td>진법</td>
-        <td>표기예</td>
-        <td>10진법</td>
-      </tr>
-    </thead>
-    <tr>
-      <td>2진법</td>
-      <td>0b1001</td>
-      <td>9</td>
-    </tr>
-    <tr>
-      <td>16진법</td>
-      <td>0x21</td>
-      <td>33</td>
-    </tr>
-    <tr>
-      <td>8진법</td>
-      <td>030</td>
-      <td>24</td>
-    </tr>
-  </table>
-  <div class="simple-box">
-    <p>
-      진법에 대한 자세한 이해는 <a href="/engineering/representation/binary/binary.html">여기</a>를 참조 합니다.<br>
-    </p>
-  </div>
+              <h3>진법 (Binary · Octal · Hexadecimal)</h3>
+              <p><u>숫자가 0으로 시작하면 10진법이 아닌 경우를 의미합니다.</u> 0 뒤의 문자에 따라서 <code>b</code>(binary)는 2진법, <code>x</code>(hex)는 16진법을 의미하고, 문자가 없는 경우(예: <code>030</code>)는 8진법으로 표기합니다. 많은 컴파일 언어에서 2진법과 16진법을 채용하지만 8진법은 누락되는 경우가 있습니다.</p>
+              <blockquote><pre>printf("16진법 : %X\n", 0x1A);</pre></blockquote>
+              <table class="all-center">
+                <thead>
+                  <tr>
+                    <th>진법</th>
+                    <th>표기예</th>
+                    <th>10진법</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>2진법</td><td><code>0b1001</code></td><td>9</td></tr>
+                  <tr><td>16진법</td><td><code>0x21</code></td><td>33</td></tr>
+                  <tr><td>8진법</td><td><code>030</code></td><td>24</td></tr>
+                </tbody>
+              </table>
+              <div class="simple-box">
+                <p>진법에 대한 자세한 이해는 <a href="/engineering/representation/binary/binary.html">여기(2진수 표현)</a>를 참조합니다.</p>
+              </div>
 
-  <h2>Ascii</h2>
-  <p>
-    0~128까지의 숫자를 문자와 1:1 대응하여 만든 코드입니다.
-    알파벳과 일부 특수기호, 특수코드(예:문자열 변경)등이 포함되어있습니다.
-    다국어지원을 위해서 UniCode를 사용합니다.(~65536)
-  </p>
-  <div class="simple-box">
-    <p>
-      한글을 표현하려면 최소한 2bytes이상이 필요합니다.
-      Unicode는 저장방식이고, EUC-KR, UTF-8은 표현방식(인코딩 방식)입니다.
-      자세한 내용은 <a href="/engineering/representation/font/korean.html">여기</a>를 참조하세요.
-    </p>
-  </div>
+              <h3>ASCII와 다국어 인코딩 (Unicode · UTF-8)</h3>
+              <p><code>0~128</code>까지의 숫자를 문자와 1:1 대응하여 만든 코드입니다. 알파벳과 일부 특수기호, 특수코드(예: 문자열 변경·제어 문자) 등이 포함되어 있습니다. 다국어 지원을 위해서 UniCode를 사용합니다(<code>~65536</code>).</p>
+              <div class="simple-box">
+                <p>한글을 표현하려면 최소한 2 bytes 이상이 필요합니다. Unicode는 저장방식이고, EUC-KR, UTF-8은 표현방식(인코딩 방식)입니다. 자세한 내용은 <a href="/engineering/representation/font/korean.html">여기(한글 인코딩)</a>를 참조하세요.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
 
-  <h1>데이터형</h1>
-  <h2>변수 선언(declaration)</h2>
-  <p>
-    변수의 선언(declaration)은 컴파일러에게 앞으로 사용하게 될 메모리 할당을 요청하고,
-    그 메모리에 이름을 붙여주는, 등록 과정을 의미하며,
-    (준비자세로) <u>프로그램상으론 아무런 동작을 하지 않습니다.</u>
-    변수의 이름은 다음을 피해야 합니다.
-  </p>
-  <ul>
-    <li>밑줄(underline, '_')을 제외한 특수기호를 사용할 수 없습니다.</li>
-    <li>숫자로 시작 할 수 없습니다.</li>
-    <li>예약어를 사용할 수 없습니다.</li>
-    <li>이미 존재하는 이름을 사용할 수 없습니다.(대소문자를 구분)</li>
-    <li>길이 제한이 발생할 수 있습니다.</li>
-    <li>(제안)명확한 역할을 알 수 있어야 합니다.</li>
-    <li>(제안)너무 길면 가독성이 떨어집니다. 변수의 생명 주기(life cycle)를 고려하십시오. 모든 정보를 담을 필요가 없습니다.</li>
-    <li>(제안)코딩 스타일 가이드가 있다면, 준수합니다. (프로젝트 접두어 규칙 등)</li>
-  </ul>
+      <!-- ==================== 2p. 데이터형 크기와 8비트 부호(2의 보수) 메모리 구조 ==================== -->
+      <section id="hw-s2" data-title="2 데이터형 크기와 8비트 부호(2의 보수) 구조">
+        <h2>데이터형 크기와 8비트 부호(2의 보수) 구조</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/c-datatype-bits.svg" data-img-caption="C 데이터형 크기 계단(1 bit ~ 8 byte)과 8비트 부호 비트(MSB·LSB·2의 보수) 구조">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">2</b>C 언어 · 기본 문법 · 메모리 크기와 2의 보수 표현</span>
+                <div class="slide-title" role="heading" aria-level="3">데이터형 크기(<code>1 bit ~ 8 byte</code>)와 8비트 부호 · 2의 보수 원리</div>
+              </div>
+              <ul class="points">
+                <li data-key="hw2-decl"><b>선언과 크기</b>: 변수 선언은 메모리를 예약·명명하는 등록 과정이며, <code>sizeof</code>로 할당 바이트 수를 확인</li>
+                <li data-key="hw2-sign"><b>부호와 2의 보수</b>: 최상위 비트(MSB)가 부호를 나타내며, 가산기로 뺄셈을 처리하기 위해 음수는 2의 보수로 저장</li>
+              </ul>
 
-  <h2>변수형(DataType)</h2>
-  <ul>
-    <li>1 bit는 정보를 저장하는 가장 작은 단위입니다. 0 또는 1을 기억할 수 있습니다.</li>
-    <li>1 byte는 8 bit입니다.</li>
-  </ul>
-    <pre>
-char c = 'A';
+              <div class="l-stage">
+                <svg class="l-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">
+                  <title>C 데이터형 크기(1 bit ~ 8 byte)와 8비트 부호(MSB·LSB·2의 보수) 메모리 구조</title>
+                  <desc>좌측은 1 bit(bool)부터 8 byte(long long, double)까지 C/Java 데이터형 크기 계단과 sizeof 연산자를 비교하고, 우측은 8비트 바이트(10010110)의 MSB 부호 비트·LSB 구조와 signed char(-106) 대 unsigned char(150), 가산기로 감산을 수행하는 2의 보수 원리를 도식화합니다.</desc>
+                  <defs>
+                    <filter id="dtb-in-shadow" x="-3%" y="-4%" width="106%" height="110%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+                    </filter>
+                    <clipPath id="dtb-in-clip-l"><rect x="14" y="14" width="436" height="392" rx="12"/></clipPath>
+                    <clipPath id="dtb-in-clip-r"><rect x="466" y="14" width="480" height="392" rx="12"/></clipPath>
+                  </defs>
+
+                  <rect width="960" height="420" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+                  <g clip-path="url(#dtb-in-clip-l)" filter="url(#dtb-in-shadow)">
+                    <rect x="14" y="14" width="436" height="392" fill="#ffffff"/>
+                    <rect x="14" y="14" width="436" height="36" fill="#dbeafe"/>
+                  </g>
+                  <rect data-key="hw2-sizes" x="14" y="14" width="436" height="392" rx="12" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+                  <text x="28" y="37" font-size="13.8" font-weight="800" fill="#1e3a8a">데이터형 크기 계단 비교 (1 bit ~ 8 byte)</text>
+                  <text x="436" y="37" text-anchor="end" font-size="10.5" font-weight="700" fill="#1d4ed8">1 byte = 8 bit</text>
+
+                  <rect x="28" y="62" width="408" height="46" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+                  <rect x="36" y="70" width="54" height="30" rx="5" fill="#64748b"/>
+                  <text x="63" y="89" text-anchor="middle" class="mono" font-size="11.5" font-weight="800" fill="#ffffff">1 bit</text>
+                  <rect x="98" y="74" width="22" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4"/>
+                  <text x="130" y="84" class="mono" font-size="12" font-weight="800" fill="#0f172a">bool <tspan font-family="'Pretendard', sans-serif" font-size="10.2" font-weight="600" fill="#64748b">(Java: boolean)</tspan></text>
+                  <text x="130" y="99" font-size="10.2" fill="#475569">정보 최소 단위 · 0 또는 1 기억</text>
+
+                  <rect x="28" y="116" width="408" height="48" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+                  <rect x="36" y="125" width="54" height="30" rx="5" fill="#0284c7"/>
+                  <text x="63" y="144" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#ffffff">1 byte</text>
+                  <rect x="98" y="129" width="48" height="22" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+                  <text x="156" y="139" class="mono" font-size="12" font-weight="800" fill="#0f172a">char <tspan font-family="'Pretendard', sans-serif" font-size="10.2" font-weight="600" fill="#64748b">(Java: byte)</tspan></text>
+                  <text x="156" y="154" font-size="10.2" fill="#475569">8 bit · 영문자 1개('A') 또는 -128 ~ 127</text>
+
+                  <rect x="28" y="172" width="408" height="48" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+                  <rect x="36" y="181" width="54" height="30" rx="5" fill="#2563eb"/>
+                  <text x="63" y="200" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#ffffff">2 byte</text>
+                  <rect x="98" y="185" width="82" height="22" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+                  <text x="190" y="195" class="mono" font-size="12" font-weight="800" fill="#0f172a">short <tspan font-family="'Pretendard', sans-serif" font-size="10.2" font-weight="600" fill="#64748b">(Java: short / char)</tspan></text>
+                  <text x="190" y="210" font-size="10.2" fill="#475569">16 bit · -32,768 ~ 32,767</text>
+
+                  <rect x="28" y="228" width="408" height="52" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+                  <rect x="36" y="239" width="54" height="30" rx="5" fill="#4f46e5"/>
+                  <text x="63" y="258" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#ffffff">4 byte</text>
+                  <rect x="98" y="243" width="122" height="22" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/>
+                  <text x="230" y="252" class="mono" font-size="11.8" font-weight="800" fill="#1e1b4b">int, long · <tspan fill="#0369a1">float</tspan></text>
+                  <text x="230" y="268" font-size="10.1" fill="#334155">32 bit · Java: int / float (약 ±21억)</text>
+
+                  <rect x="28" y="288" width="408" height="54" rx="7" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.4"/>
+                  <rect x="36" y="300" width="54" height="30" rx="5" fill="#7c3aed"/>
+                  <text x="63" y="319" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#ffffff">8 byte</text>
+                  <rect x="98" y="304" width="166" height="22" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+                  <text x="274" y="313" class="mono" font-size="11.6" font-weight="800" fill="#4c1d95">long long · <tspan fill="#0f766e">double</tspan></text>
+                  <text x="274" y="329" font-size="10.1" fill="#334155">64 bit · Java: long / double (고정밀 실수)</text>
+
+                  <rect data-key="hw2-sizeof" x="28" y="352" width="408" height="42" rx="8" fill="#0f172a"/>
+                  <text x="42" y="370" class="mono" font-size="11.2" font-weight="700" fill="#fde047">sizeof(c) / sizeof(char) ➔ 1 byte 반환</text>
+                  <text x="42" y="386" font-size="10.2" fill="#cbd5e1">할당된 바이트 수를 반환하는 예약어 (<tspan class="mono" fill="#86efac">%llu</tspan> 서식 출력)</text>
+
+                  <g clip-path="url(#dtb-in-clip-r)" filter="url(#dtb-in-shadow)">
+                    <rect x="466" y="14" width="480" height="392" fill="#ffffff"/>
+                    <rect x="466" y="14" width="480" height="36" fill="#fee2e2"/>
+                  </g>
+                  <rect data-key="hw2-bits" x="466" y="14" width="480" height="392" rx="12" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+                  <text x="480" y="37" font-size="13.8" font-weight="800" fill="#991b1b">8비트 메모리 구조와 부호 (2의 보수)</text>
+                  <text x="932" y="37" text-anchor="end" class="mono" font-size="11" font-weight="800" fill="#b91c1c">0b10010110</text>
+
+                  <g class="mono" font-size="9.8" font-weight="700" text-anchor="middle" fill="#64748b">
+                    <text x="509" y="68" fill="#dc2626">±128</text>
+                    <text x="564" y="68">64</text>
+                    <text x="619" y="68">32</text>
+                    <text x="674" y="68">16</text>
+                    <text x="729" y="68">8</text>
+                    <text x="784" y="68">4</text>
+                    <text x="839" y="68">2</text>
+                    <text x="894" y="68">1</text>
+                  </g>
+
+                  <rect data-key="hw2-msb" x="484" y="75" width="50" height="56" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+                  <g fill="#eff6ff" stroke="#2563eb" stroke-width="1.6">
+                    <rect x="539" y="75" width="50" height="56" rx="6"/>
+                    <rect x="594" y="75" width="50" height="56" rx="6"/>
+                    <rect x="649" y="75" width="50" height="56" rx="6"/>
+                    <rect x="704" y="75" width="50" height="56" rx="6"/>
+                    <rect x="759" y="75" width="50" height="56" rx="6"/>
+                    <rect x="814" y="75" width="50" height="56" rx="6"/>
+                    <rect x="869" y="75" width="50" height="56" rx="6"/>
+                  </g>
+
+                  <g class="mono" font-size="28" font-weight="900" text-anchor="middle">
+                    <text x="509" y="113" fill="#dc2626">1</text>
+                    <text x="564" y="113" fill="#64748b">0</text>
+                    <text x="619" y="113" fill="#64748b">0</text>
+                    <text x="674" y="113" fill="#1e3a8a">1</text>
+                    <text x="729" y="113" fill="#64748b">0</text>
+                    <text x="784" y="113" fill="#1e3a8a">1</text>
+                    <text x="839" y="113" fill="#1e3a8a">1</text>
+                    <text x="894" y="113" fill="#64748b">0</text>
+                  </g>
+
+                  <text x="484" y="148" font-size="10.8" font-weight="800" fill="#dc2626">▲ 부호 비트 · MSB (Most Significant Bit)</text>
+                  <text x="919" y="148" text-anchor="end" font-size="10.5" font-weight="800" fill="#1d4ed8">LSB (Least Significant Bit) ▲</text>
+
+                  <g data-key="hw2-signed">
+                    <rect x="482" y="164" width="218" height="106" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+                    <rect x="492" y="173" width="110" height="20" rx="10" fill="#dc2626"/>
+                    <text x="547" y="187" text-anchor="middle" class="mono" font-size="10.4" font-weight="800" fill="#ffffff">signed char</text>
+                    <text x="688" y="187" text-anchor="end" font-size="10" font-weight="700" fill="#9f1239">-128 ~ 127</text>
+                    <text x="492" y="213" class="mono" font-size="15.5" font-weight="900" fill="#991b1b">값 = -106</text>
+                    <text x="492" y="233" class="mono" font-size="10" fill="#475569">-128 + 16 + 4 + 2 = -106</text>
+                    <text x="492" y="253" font-size="10.2" font-weight="700" fill="#881337">MSB=1 음수, MSB=0 양수</text>
+
+                    <rect x="712" y="164" width="220" height="106" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+                    <rect x="722" y="173" width="122" height="20" rx="10" fill="#059669"/>
+                    <text x="783" y="187" text-anchor="middle" class="mono" font-size="10.4" font-weight="800" fill="#ffffff">unsigned char</text>
+                    <text x="920" y="187" text-anchor="end" font-size="10" font-weight="700" fill="#065f46">0 ~ 255</text>
+                    <text x="722" y="213" class="mono" font-size="15.5" font-weight="900" fill="#065f46">값 = 150</text>
+                    <text x="722" y="233" class="mono" font-size="10" fill="#475569">+128 + 16 + 4 + 2 = 150</text>
+                    <text x="722" y="253" font-size="10.2" font-weight="700" fill="#065f46">부호 불필요 시 1비트 절약!</text>
+                  </g>
+
+                  <rect data-key="hw2-twos" x="482" y="282" width="450" height="112" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+                  <text x="496" y="303" font-size="12" font-weight="800" fill="#92400e">왜 양수에서 부호 비트만 바꾸면 음수가 안 될까? ➔ 2의 보수(Two's Complement)</text>
+                  <text x="496" y="323" font-size="10.6" fill="#334155">· 음수는 모든 비트를 반전(<tspan class="mono" font-weight="700">~x</tspan>, 1의 보수)한 뒤 <tspan class="mono" font-weight="700">+1</tspan>을 더한 2의 보수로 저장합니다.</text>
+                  <rect x="496" y="333" width="422" height="28" rx="5" fill="#0f172a"/>
+                  <text x="707" y="351" text-anchor="middle" class="mono" font-size="10.6" font-weight="700" fill="#fde047">+106 (01101010)  +  (-106) (10010110)  =  <tspan fill="#94a3b8">(1)</tspan><tspan fill="#86efac">00000000 ➔ 0!</tspan></text>
+                  <text x="496" y="381" font-size="10.6" font-weight="800" fill="#b45309">핵심 이유: 별도 뺄셈기 없이 CPU의 가산기(덧셈기) 회로 하나로 감산(뺄셈)까지 처리!</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="script">
+          <p>
+            <span class="sent" data-cue="hw2-decl:check hw2-sizes:box" data-say="두 번째 슬라이드는 변수 선언의 의미와 데이터형의 메모리 크기, 그리고 이진수 부호 표현 구조를 보여 줍니다.">두 번째 슬라이드는 변수 선언의 의미와 데이터형의 메모리 크기, 그리고 2진수 부호 표현 구조를 보여 줍니다.</span>
+            <span class="sent" data-cue="hw2-sizes:box hw2-sizeof:box" data-say="영과 일 하나를 담는 일 비트가 여덟 개 모여 일 바이트가 되며, 캐릭터 일 바이트부터 인트 사 바이트, 더블 팔 바이트까지 크기별로 용도가 나뉘고 사이즈오브 예약어로 할당된 바이트 수를 확인할 수 있습니다."><code>0</code>과 <code>1</code>을 담는 <code>1 bit</code>가 8개 모여 <code>1 byte</code>가 되며, <code>char</code>(1B)부터 <code>int</code>(4B), <code>long long</code>·<code>double</code>(8B)까지 크기별로 나뉘고 <code>sizeof</code> 예약어로 바이트 수를 확인할 수 있습니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="hw2-sign:check hw2-bits:box hw2-msb:box hw2-signed:box" data-say="오른쪽 팔 비트 구조에서 가장 왼쪽 최상위 비트인 엠에스비는 부호 비트로 쓰여 일이 저장되면 음수, 영이면 양수를 뜻합니다. 음수를 기록할 필요가 없을 때는 언사인드 예약어를 붙여 부호 비트를 아끼고 양수 범위를 영부터 이백오십오까지 두 배로 넓혀 쓸 수 있습니다.">오른쪽 8비트 구조에서 가장 왼쪽 최상위 비트(MSB)는 부호 비트로 쓰여 <code>1</code>이면 음수, <code>0</code>이면 양수를 뜻하며, 부호가 필요 없을 때는 <code>unsigned</code> 예약어로 1비트를 절약해 <code>0~255</code>까지 표현할 수 있습니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="hw2-twos:box" data-say="다만 음수는 양수에서 부호 비트만 바꾼 형태가 아니라 모든 비트를 뒤집고 일을 더한 이의 보수로 저장되는데, 이렇게 해야 별도의 뺄셈 회로 없이 덧셈기인 가산기 하나로 감산까지 한 번에 처리할 수 있기 때문입니다."><mark>단, 음수는 양수에서 부호 비트만 바꾼 값이 아니라 2의 보수(<code>~x + 1</code>)로 저장되는데, 가산기(덧셈기) 회로 하나로 감산(뺄셈)까지 처리하기 위해서입니다.</mark></span>
+          </p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 우측 상단 그림 보기 단추를 누르면 도식을 크게 확대해 볼 수 있습니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 변수 선언(Declaration)과 식별자 명명 규칙</summary>
+            <div class="l-att-body">
+              <p>변수의 선언(declaration)은 컴파일러에게 앞으로 사용하게 될 메모리 할당을 요청하고, 그 메모리에 이름을 붙여주는 등록 과정을 의미하며, (준비자세로) <u>프로그램상으론 아무런 동작을 하지 않습니다.</u> 변수의 이름은 다음을 피해야 합니다.</p>
+              <ul>
+                <li>밑줄(underline, <code>_</code>)을 제외한 특수기호를 사용할 수 없습니다.</li>
+                <li>숫자로 시작할 수 없습니다.</li>
+                <li>예약어를 사용할 수 없습니다.</li>
+                <li>이미 존재하는 이름을 사용할 수 없습니다. (대소문자를 구분)</li>
+                <li>길이 제한이 발생할 수 있습니다.</li>
+                <li>(제안) 명확한 역할을 알 수 있어야 합니다.</li>
+                <li>(제안) 너무 길면 가독성이 떨어집니다. 변수의 생명 주기(life cycle)를 고려하십시오. 모든 정보를 담을 필요가 없습니다.</li>
+                <li>(제안) 코딩 스타일 가이드가 있다면 준수합니다. (프로젝트 접두어 규칙 등)</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · 데이터형 크기 비교표(C vs Java) · 부호(unsigned) · sizeof</summary>
+            <div class="l-att-body">
+              <h3>변수형 (DataType)</h3>
+              <ul>
+                <li><code>1 bit</code>는 정보를 저장하는 가장 작은 단위입니다. 0 또는 1을 기억할 수 있습니다.</li>
+                <li><code>1 byte</code>는 <code>8 bit</code>입니다.</li>
+              </ul>
+              <blockquote><pre>char c = 'A';
 int i = 66;
 long l = 99;
-float f = 123456789.;	//warning
-double d = 123456789.987654321;</pre>
-  <table class="all-center">
-    <thead>
-      <tr>
-        <td rowspan="2" style="width: 30%;">크기</td>
-        <td colspan="2" style="width: 40%;">정수형</td>
-        <td style="width: 40%;">소수형</td>
-      </tr>
-      <tr>
-        <td>C</td>
-        <td>Java</td>
-        <td>C/Java</td>
-      </tr>
-    </thead>
-    <tr>
-      <td>1 bit</td>
-      <td>bool</td>
-      <td>boolean</td>
-      <td>-</td>
-    </tr>
-    <tr>
-      <td>1 byte</td>
-      <td>char</td>
-      <td>byte</td>
-      <td>-</td>
-    </tr>
-    <tr>
-      <td>2 byte</td>
-      <td>short</td>
-      <td>short/char</td>
-      <td>-</td>
-    </tr>
-    <tr>
-      <td>4 byte</td>
-      <td>int, long</td>
-      <td>int</td>
-      <td>float</td>
-    </tr>
-    <tr>
-      <td>8 byte</td>
-      <td>long long</td>
-      <td>long</td>
-      <td>double</td>
-    </tr>
-  </table>
-  <h2>부호(Signed)</h2>
-  <p>
-    부호를 기록하지 않아도 될 때, 1비트를 절약 할 수 있습니다.
-    예약어 <u>unsigned</u>를 사용합니다.
-  </p>
-  <blockquote>
-    unsigned char uc = 127;
-  </blockquote>
-  <svg viewBox="0 0 800 150" style="margin: 30px; width:90%">
-    <g fill="none" stroke="blue">
-      <rect x="100" y="0" width="100" height="100" />
-      <rect x="200" y="0" width="100" height="100" />
-      <rect x="300" y="0" width="100" height="100" />
-      <rect x="400" y="0" width="100" height="100" />
-      <rect x="500" y="0" width="100" height="100" />
-      <rect x="600" y="0" width="100" height="100" />
-      <rect x="700" y="0" width="100" height="100" />
-      <rect x="0" y="0" width="100" height="100" stroke="red" />
-    </g>
-    <g fill="black" style="font-size:100px;">
-      <text x="22" y="90">1</text>
-      <text x="122" y="90">0</text>
-      <text x="222" y="90">0</text>
-      <text x="322" y="90">1</text>
-      <text x="422" y="90">0</text>
-      <text x="522" y="90">1</text>
-      <text x="622" y="90">1</text>
-      <text x="722" y="90">0</text>
-    </g>
-    <g fill="black" style="font-size:30px">
-      <text x="18" y="120">부호비트</text>
-      <text x="115" y="130">▲ MSB = Most Significant Bit</text>
-      <text x="580" y="130">LSB = Least Significant Bit ▲</text>
-    </g>
-  </svg>
-  <p>
-    위 그림은 8 bit 변수를 나타냅니다.
-    32bit 또는 64bit 데이터타입(Data Type)은 그 만큼의 저장공간을 가질 것입니다.
-    부호 비트에 1이 저장되어 있다면 음수, 0이 저장되어 있다면 양수를 의미합니다.<br>
-    &nbsp;단, 2의 보수로 저장되기 때문에 양수에 부호비트만 변경하면 음수가 되는 것은 아닙니다.
-    자세한 내용은 <a href="/engineering/representation/binary/binary.html">2진수</a>를 참조하십시오.
-    2의 보수를 사용하는 이유는 가산기(덧셈기)로 감산이 가능하기 때문입니다.
-  </p>
+float f = 123456789.;   // warning (유효숫자 정밀도 손실 가능)
+double d = 123456789.987654321;</pre></blockquote>
+              <table class="all-center">
+                <thead>
+                  <tr>
+                    <th rowspan="2">크기</th>
+                    <th colspan="2">정수형</th>
+                    <th>소수형</th>
+                  </tr>
+                  <tr>
+                    <th>C</th>
+                    <th>Java</th>
+                    <th>C / Java</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap">1 bit</td><td><code>bool</code></td><td><code>boolean</code></td><td>-</td></tr>
+                  <tr><td class="nowrap">1 byte</td><td><code>char</code></td><td><code>byte</code></td><td>-</td></tr>
+                  <tr><td class="nowrap">2 byte</td><td><code>short</code></td><td><code>short</code> / <code>char</code></td><td>-</td></tr>
+                  <tr><td class="nowrap">4 byte</td><td><code>int</code>, <code>long</code></td><td><code>int</code></td><td><code>float</code></td></tr>
+                  <tr><td class="nowrap">8 byte</td><td><code>long long</code></td><td><code>long</code></td><td><code>double</code></td></tr>
+                </tbody>
+              </table>
 
-  <h2>sizeof</h2>
-  <p>
-    sizeof 예약어는 해당 변수에 할당된 byte를 반환합니다.
-  </p>
-  <blockquote>
-    <pre>
-char c;
-printf("char: %llu / %llu\n", sizeof(c), sizeof(char));</pre>
-  </blockquote>
+              <h3>부호 (Signed / Unsigned)와 2의 보수</h3>
+              <p>부호를 기록하지 않아도 될 때, 1비트를 절약할 수 있습니다. 예약어 <u><code>unsigned</code></u>를 사용합니다.</p>
+              <blockquote><pre>unsigned char uc = 127;</pre></blockquote>
+              <p>8 bit 변수에서 최상위 비트(<b>MSB</b> = Most Significant Bit)는 부호 비트로 쓰이며, 최하위 비트는 <b>LSB</b>(Least Significant Bit)라고 부릅니다. 32bit 또는 64bit 데이터타입(Data Type)은 그만큼의 저장공간을 가집니다. 부호 비트에 1이 저장되어 있다면 음수, 0이 저장되어 있다면 양수를 의미합니다.<br>
+              단, <b>2의 보수</b>로 저장되기 때문에 양수에 부호 비트만 변경하면 음수가 되는 것은 아닙니다. 자세한 내용은 <a href="/engineering/representation/binary/binary.html">2진수</a>를 참조하십시오. 2의 보수를 사용하는 이유는 <b>가산기(덧셈기)로 감산이 가능하기 때문</b>입니다.</p>
 
-  <h2>연산자</h2>
-  <ul style="list-style-type: disc;" data-ke-list-type="disc">
-    <li>특이한 연산 : 나머지 연산(%), 증감연산(++), 비교연산(==)</li>
-    <li>AND, OR, XOR연산, 진리표(Truth Table)</li>
-    <li>0이 '거짓(false)'이고 거짓이 아닌 것은 모두 '참(true)'<br />1이 '참'의 대표인 것은 맞지만, 0이 아닌 모든 수를 참으로 인식<em>(C언어 한정)</em><br>
-      타 언어는 boolean type에 true/false만 입력이 가능하도록 따로 관리(위험관리)</li>
-    <li><u>연산자 우선순위는</u> 언어별로 버전별로 다르므로, 정확히 암기하기보다 <u>괄호()를 적극적으로 쓰는 것을 권장</u></li>
-  </ul>
+              <h3>sizeof 예약어</h3>
+              <p><code>sizeof</code> 예약어는 해당 변수나 타입에 할당된 <code>byte</code> 수를 반환합니다.</p>
+              <blockquote><pre>char c;
+printf("char: %llu / %llu\n", sizeof(c), sizeof(char));</pre></blockquote>
+            </div>
+          </details>
+        </div>
+      </section>
 
-  <h3>기본 연산자 분류</h3>
-  <table>
-    <thead>
-      <tr>
-        <td>분류</td>
-        <td>연산자</td>
-      </tr>
-    </thead>
-    <tr>
-      <td>사칙연산</td>
-      <td>+, -, *, /, %</td>
-    </tr>
-    <tr>
-      <td>대입연산</td>
-      <td>=, +=, -=, *=, /=, %=, &lt;&lt;=,
-        &gt;&gt;=, &amp;=, |=, ^=</td>
-    </tr>
-    <tr>
-      <td>증감연산</td>
-      <td>++, --</td>
-    </tr>
-    <tr>
-      <td>논리연산</td>
-      <td>!, &amp;&amp;, ||</td>
-    </tr>
-    <tr>
-      <td>비트연산</td>
-      <td>~, &amp;, |, ^, &lt;&lt;, &gt;&gt;</td>
-    </tr>
-    <tr>
-      <td>
-        비교연산<br />(부등호)
-      </td>
-      <td>&lt;, &gt;, &lt;=, &gt;=, ==, !=</td>
-    </tr>
-  </table>
+      <!-- ==================== 3p. 연산자 우선순위와 정수 나눗셈·형변환(Typecast) 시뮬레이터 ==================== -->
+      <section id="hw-s3" data-title="3 연산자 우선순위와 정수 나눗셈·형변환 시뮬레이터">
+        <h2>연산자 우선순위와 정수 나눗셈·형변환 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">3</b>C 언어 · 기본 문법 · 연산 규칙과 형변환 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3">정수 나눗셈 버림 함정 · 명시적 형변환(<code>(float)</code>) · C의 참/거짓 판정</div>
+              </div>
+              <ul class="points">
+                <li data-key="hw3-cast"><b>타입 유지와 승격</b>: <code>int / int</code>는 소수부가 버려지므로 <code>(float)</code> 캐스트로 정보량이 큰 타입으로 먼저 승격</li>
+                <li data-key="hw3-truth"><b>C 한정 참/거짓과 우선순위</b>: 오직 <code>0</code>만 거짓이고 음수를 포함한 모든 비영(<code>!= 0</code>) 값은 참이며, 복잡한 식은 <code>()</code> 권장</li>
+              </ul>
 
-  <h3>연산자 우선순위</h3>
-  <table>
-    <thead>
-      <tr>
-        <td>우선순위(그룹)</td>
-        <td>연산자</td>
-        <td>설명</td>
-      </tr>
-    </thead>
-    <tr>
-      <td>1</td>
-      <td>::</td>
-      <td>범위 확인</td>
-    </tr>
-    <tr>
-      <td rowspan="4">2 </td>
-      <td>-&gt;</td>
-      <td>멤버 선택</td>
-    </tr>
-    <tr>
-      <td>[]</td>
-      <td>배열 첨자</td>
-    </tr>
-    <tr>
-      <td>++, --</td>
-      <td>후위 증감</td>
-    </tr>
-    <tr>
-      <td>(cast)</td>
-      <td>형식변경</td>
-    </tr>
-    <tr>
-      <td rowspan="6">3
-      </td>
-      <td>sizeof</td>
-      <td>크기</td>
-    </tr>
-    <tr>
-      <td>++, --</td>
-      <td>전위 증감</td>
-    </tr>
-    <tr>
-      <td>~</td>
-      <td>1의 보수</td>
-    </tr>
-    <tr>
-      <td>!</td>
-      <td>not</td>
-    </tr>
-    <tr>
-      <td>-/+</td>
-      <td>단항 부호</td>
-    </tr>
-    <tr>
-      <td>&amp;, *</td>
-      <td>참조(포인터)</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>-&gt;</td>
-      <td>멤버 포인터</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>*, /, %</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>6</td>
-      <td>+, -</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>7</td>
-      <td>&lt;&lt;, &gt;&gt;</td>
-      <td>쉬프트</td>
-    </tr>
-    <tr>
-      <td>8</td>
-      <td>&lt;, &gt;, &lt;=, &gt;=</td>
-      <td>부등호</td>
-    </tr>
-    <tr>
-      <td>9</td>
-      <td>==, !=</td>
-      <td>등호</td>
-    </tr>
-    <tr>
-      <td>10</td>
-      <td>&amp;</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>11</td>
-      <td>^</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>12</td>
-      <td>|</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>13</td>
-      <td>&amp;&amp;</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>14</td>
-      <td>||</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td rowspan="3">15
-      </td>
-      <td>?:</td>
-      <td>조건부</td>
-    </tr>
-    <tr>
-      <td>=, +=, -=, *=, /=, %=,&lt;&lt;=, &gt;&gt;=,
-        &amp;=, |=, ^=</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>throw</td>
-      <td>예외처리</td>
-    </tr>
-    <tr>
-      <td>16</td>
-      <td>,</td>
-      <td>쉼표</td>
-    </tr>
-  </table>
-  <p>출처 : Microsoft C++ 도움말, <b><a
-        href="https://docs.microsoft.com/ko-kr/cpp/cpp/cpp-built-in-operators-precedence-and-associativity?view=msvc-170#c-operator-precedence-and-associativity-table"
-        target="_blank">https://docs.microsoft.com/ko-kr/cpp/cpp/cpp-built-in-operators-precedence-and-associativity?view=msvc-170#c-operator-precedence-and-associativity-table</a></b>
-  </p>
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="hw3-s0"></i>
+                <i data-key="hw3-s1"></i>
+                <i data-key="hw3-s2"></i>
+                <i data-key="hw3-s3"></i>
+                <i data-key="hw3-s4"></i>
+                <i data-key="hw3-s5"></i>
+              </div>
 
-  <h2>형변환(Typecast)</h2>
-  <ul>
-    <li>데이터 타입은 연산 후에도 유지되는 경향이 있습니다.</li>
-    <li>컴파일러는 두 개의 데이터 타입을 연산했을 때, 좀 더 정보량이 많은 쪽으로 계산합니다.<br>
-      예:2byte + 4byte = 4byte<br>
-      int * float = float</li>
-    <li>강제로 변환하기 위해서는 (...)연산을 사용할 수 있습니다.</li>
-  </ul>
+              <div class="l-sim" id="hw3-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="hw3-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="hw3-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="hw3-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="hw3-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="hw3-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="hw3-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                    </div>
+                  </div>
 
-    <pre>
-printf("%f\n", 10 / 3);
-printf("%f\n", <em>(float)</em>10 / 3);</pre>
-</article>
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>operator_cast.c</span>
+                      <span id="hw3-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="hw3-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="t">int</span> <span class="f">main</span>(<span class="t">void</span>) {</span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="0"><span class="ptr">▶</span><span class="ln">2</span><span>  <span class="t">int</span> a = <span class="n">10</span>, b = <span class="n">3</span>;</span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="1"><span class="ptr">▶</span><span class="ln">3</span><span>  <span class="t">double</span> r1 = a / b;         <span class="c">// 3.0 소수 버림!</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="2"><span class="ptr">▶</span><span class="ln">4</span><span>  <span class="t">double</span> r2 = (<span class="t">float</span>)a / b;  <span class="c">// 3.333333 승격</span></span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="3"><span class="ptr">▶</span><span class="ln">5</span><span>  <span class="t">int</span> flag = <span class="n">-5</span>;</span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="4"><span class="ptr">▶</span><span class="ln">6</span><span>  <span class="k">if</span> (flag) { <span class="c">/* -5도 참! */</span> }</span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="5"><span class="ptr">▶</span><span class="ln">7</span><span>  <span class="t">int</span> sh = (<span class="n">1</span> + <span class="n">2</span>) &lt;&lt; <span class="n">2</span>;     <span class="c">// 괄호로 명확화</span></span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="5"><span class="ptr">▶</span><span class="ln">8</span><span>  <span class="k">return</span> <span class="n">0</span>;</span></div>
+                      <div class="l-sim-line" data-row="8"><span class="ptr"></span><span class="ln">9</span><span>}</span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="hw3-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="hw3-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="hw3-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="hw3-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="hw3-right-panel" data-key="hw3-board">
+                  <div class="l-sim-top">
+                    <span>연산 타입 평가 &amp; 우선순위 검증 보드</span>
+                    <span class="l-badge" id="hw3-badge" data-tone="ok">피연산자 준비</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>식 평가 과정</span><span>타입 변환</span></div>
+                        <div id="hw3-eval" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>변수 저장 상태</span><span>결과</span></div>
+                        <div id="hw3-state" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                    </div>
+                    <div class="l-diag-bar" id="hw3-diag" data-tone="ok">
+                      <span id="hw3-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="script">
+          <p>
+            <span class="sent" data-cue="hw3-cast:check hw3-s0:box hw3-s1:box hw3-board:box" data-say="세 번째 슬라이드는 C 초보자가 가장 자주 겪는 정수 나눗셈 버그와 형변환, 그리고 우선순위 규칙을 실험하는 시뮬레이터입니다. 삼행에서 정수 십을 정수 삼으로 나누면 데이터 타입이 그대로 정수로 유지되어 소수점 아래가 버려진 삼이 먼저 나오고, 뒤늦게 더블 변수에 담아 봐야 삼점영이 될 뿐입니다.">세 번째 슬라이드는 C에서 가장 흔한 정수 나눗셈 함정과 형변환, 우선순위 규칙을 확인하는 시뮬레이터입니다. 3행에서 <code>10 / 3</code>을 계산하면 두 피연산자가 모두 <code>int</code>이므로 소수부가 버려진 정수 <code>3</code>이 먼저 나온 뒤 <code>r1</code>에 <code>3.0</code>으로 대입됩니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="hw3-s2:box hw3-board:box" data-say="사행처럼 괄호 안에 플로트를 적어 명시적으로 형변환하면, 나눗셈보다 단항 캐스트 연산자의 우선순위가 높으므로 에이가 먼저 실수 십점영으로 바뀐 뒤 정보량이 더 큰 실수 나눗셈으로 승격되어 삼점삼삼삼삼삼삼을 온전히 얻습니다."><mark>반면 4행처럼 <code>(float)a / b</code>로 강제 형변환하면, 2그룹 캐스트가 5그룹 나눗셈보다 먼저 수행되어 <code>10.0f / 3.0f</code> 실수 연산으로 승격되므로 <code>3.333333</code>을 정확히 얻습니다.</mark></span>
+          </p>
+          <p>
+            <span class="sent" data-cue="hw3-truth:check hw3-s3:box hw3-s4:box" data-say="또한 오행과 육행처럼 C 언어에서는 오직 영만 거짓이고 마이너스 오를 포함한 영이 아닌 모든 숫자를 참으로 인식하므로 타 언어의 불리언 타입과 혼동하지 않도록 주의해야 합니다.">또한 5~6행처럼 C 언어에서는 오직 <code>0</code>만 거짓(<code>false</code>)이고 <code>-5</code>를 포함한 <code>0</code>이 아닌 모든 수를 참(<code>true</code>)으로 인식합니다.</span>
+            <span class="sent" data-cue="hw3-s5:box" data-say="마지막 칠행처럼 덧셈과 비트 시프트가 섞일 때는 우선순위 표를 외우기보다 소괄호를 적극적으로 둘러 의도를 명확히 드러내는 것이 가장 안전합니다.">마지막 7행처럼 산술(<code>+</code>, 6그룹)과 시프트(<code>&lt;&lt;</code>, 7그룹)가 섞일 때는 우선순위를 외우기보다 괄호 <code>()</code>를 적극적으로 쓰는 습관이 안전합니다.</span>
+          </p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 16단계 연산자 우선순위 전체 표는 아래 첨부를 펼쳐 확인하세요</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 연산자 핵심 특징과 기본 분류표</summary>
+            <div class="l-att-body">
+              <ul>
+                <li>특이한 연산: 나머지 연산(<code>%</code>), 증감연산(<code>++</code>), 비교연산(<code>==</code>)</li>
+                <li>AND, OR, XOR 연산, 진리표(Truth Table)</li>
+                <li><code>0</code>이 '거짓(false)'이고 거짓이 아닌 것은 모두 '참(true)' — <code>1</code>이 '참'의 대표인 것은 맞지만, <b><code>0</code>이 아닌 모든 수를 참으로 인식</b> <em>(C언어 한정)</em><br>
+                  타 언어는 boolean type에 <code>true</code>/<code>false</code>만 입력이 가능하도록 따로 관리합니다(위험관리).</li>
+                <li><u>연산자 우선순위는</u> 언어별로 버전별로 다르므로, 정확히 암기하기보다 <u>괄호 <code>()</code>를 적극적으로 쓰는 것을 권장</u>합니다.</li>
+              </ul>
+
+              <h3>기본 연산자 분류</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>분류</th>
+                    <th>연산자</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap">사칙연산</td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td></tr>
+                  <tr><td class="nowrap">대입연산</td><td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>&lt;&lt;=</code>, <code>&gt;&gt;=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code></td></tr>
+                  <tr><td class="nowrap">증감연산</td><td><code>++</code>, <code>--</code></td></tr>
+                  <tr><td class="nowrap">논리연산</td><td><code>!</code>, <code>&amp;&amp;</code>, <code>||</code></td></tr>
+                  <tr><td class="nowrap">비트연산</td><td><code>~</code>, <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code></td></tr>
+                  <tr><td class="nowrap">비교연산 (부등호)</td><td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · C/C++ 연산자 우선순위 전체 표 (1~16그룹)</summary>
+            <div class="l-att-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>우선순위(그룹)</th>
+                    <th>연산자</th>
+                    <th>설명</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap">1</td><td><code>::</code></td><td>범위 확인</td></tr>
+                  <tr><td rowspan="4" class="nowrap">2</td><td><code>-&gt;</code>, <code>.</code></td><td>멤버 선택</td></tr>
+                  <tr><td><code>[]</code></td><td>배열 첨자</td></tr>
+                  <tr><td><code>++</code>, <code>--</code></td><td>후위 증감</td></tr>
+                  <tr><td><code>(cast)</code></td><td>형식변경</td></tr>
+                  <tr><td rowspan="6" class="nowrap">3</td><td><code>sizeof</code></td><td>크기</td></tr>
+                  <tr><td><code>++</code>, <code>--</code></td><td>전위 증감</td></tr>
+                  <tr><td><code>~</code></td><td>1의 보수</td></tr>
+                  <tr><td><code>!</code></td><td>not</td></tr>
+                  <tr><td><code>-</code> / <code>+</code></td><td>단항 부호</td></tr>
+                  <tr><td><code>&amp;</code>, <code>*</code></td><td>참조(포인터)</td></tr>
+                  <tr><td class="nowrap">4</td><td><code>-&gt;*</code>, <code>.*</code></td><td>멤버 포인터</td></tr>
+                  <tr><td class="nowrap">5</td><td><code>*</code>, <code>/</code>, <code>%</code></td><td>곱셈 · 나눗셈 · 나머지</td></tr>
+                  <tr><td class="nowrap">6</td><td><code>+</code>, <code>-</code></td><td>덧셈 · 뺄셈</td></tr>
+                  <tr><td class="nowrap">7</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td><td>쉬프트</td></tr>
+                  <tr><td class="nowrap">8</td><td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td><td>부등호</td></tr>
+                  <tr><td class="nowrap">9</td><td><code>==</code>, <code>!=</code></td><td>등호</td></tr>
+                  <tr><td class="nowrap">10</td><td><code>&amp;</code></td><td>비트 AND</td></tr>
+                  <tr><td class="nowrap">11</td><td><code>^</code></td><td>비트 XOR</td></tr>
+                  <tr><td class="nowrap">12</td><td><code>|</code></td><td>비트 OR</td></tr>
+                  <tr><td class="nowrap">13</td><td><code>&amp;&amp;</code></td><td>논리 AND</td></tr>
+                  <tr><td class="nowrap">14</td><td><code>||</code></td><td>논리 OR</td></tr>
+                  <tr><td rowspan="3" class="nowrap">15</td><td><code>?:</code></td><td>조건부 (3항)</td></tr>
+                  <tr><td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>&lt;&lt;=</code>, <code>&gt;&gt;=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code></td><td>대입 · 복합 대입</td></tr>
+                  <tr><td><code>throw</code></td><td>예외처리 (C++)</td></tr>
+                  <tr><td class="nowrap">16</td><td><code>,</code></td><td>쉼표</td></tr>
+                </tbody>
+              </table>
+              <p>출처 : Microsoft C++ 도움말, <b><a href="https://docs.microsoft.com/ko-kr/cpp/cpp/cpp-built-in-operators-precedence-and-associativity?view=msvc-170#c-operator-precedence-and-associativity-table" target="_blank" rel="noopener">https://docs.microsoft.com/ko-kr/cpp/cpp/cpp-built-in-operators-precedence-and-associativity?view=msvc-170#c-operator-precedence-and-associativity-table</a></b></p>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · 암묵적 승격과 명시적 형변환 (Typecast)</summary>
+            <div class="l-att-body">
+              <ul>
+                <li>데이터 타입은 연산 후에도 유지되는 경향이 있습니다.</li>
+                <li>컴파일러는 두 개의 데이터 타입을 연산했을 때, 좀 더 정보량이 많은 쪽으로 계산합니다.<br>
+                  예: <code>2byte + 4byte = 4byte</code>, <code>int * float = float</code></li>
+                <li>강제로 변환하기 위해서는 <code>(...)</code> 연산을 사용할 수 있습니다.</li>
+              </ul>
+              <blockquote><pre>printf("%f\n", 10 / 3);          // int / int = 3 (소수부 손실!)
+printf("%f\n", (float)10 / 3);   // (float) 강제 형변환 ➔ 3.333333</pre></blockquote>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const cleanups = [];
+
+        function renderCards(el, items) {
+          el.innerHTML = items.map(function (it) {
+            return '<div class="l-card ' + (it.cls || '') + '">' +
+              '<div class="l-card-head"><span>' + it.k + '</span><span>' + it.v + '</span></div>' +
+              '<div class="l-card-sub">' + it.sub + '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        function renderSlots(el, groups) {
+          el.innerHTML = groups.map(function (g) {
+            const cells = g.cells.map(function (c) {
+              return '<span class="hw-slot ' + (c[1] || '') + '">' + c[0] + '</span>';
+            }).join('');
+            return '<div class="hw-slot-row"><span class="hw-slot-tag">' + g.tag + '</span>' + cells + '</div>';
+          }).join('');
+        }
+
+        // -------------------- 1p: main() 진입과 printf 서식·진법 시뮬레이터 (7단계) --------------------
+        const root1 = document.getElementById('hw1-sim-root');
+        if (root1) {
+          const STEPS1 = [
+            {
+              row: 0, tone: 'ok', badge: '#include 전처리',
+              title: '1단계 · #include <stdio.h> — 표준 입출력 헤더 포함',
+              desc: 'printf 함수를 사용하기 위해 컴파일 전에 표준 입출력 선언부(stdio.h)를 불러옵니다.',
+              vars: [
+                { cls: 'is-live', k: '<stdio.h>', v: '포함 완료', sub: 'printf 선언 등록' },
+                { cls: '', k: 'hex / ch', v: '미할당', sub: 'main 진입 전' }
+              ],
+              slotSub: '출력 전 대기',
+              slots: [
+                { tag: '[%05d]', cells: [['-', ''], ['-', ''], ['-', ''], ['-', ''], ['-', '']] },
+                { tag: '%-6.2f', cells: [['-', ''], ['-', ''], ['-', ''], ['-', ''], ['-', ''], ['-', '']] }
+              ],
+              out: 'stdout > (출력 대기 중)'
+            },
+            {
+              row: 1, tone: 'ok', badge: 'main() 시작',
+              title: '2단계 · int main(void) — 프로그램 실행 시작점 진입',
+              desc: '모든 C 프로그램은 main 함수 첫 줄부터 위에서 아래로 순서대로 수행합니다.',
+              vars: [
+                { cls: 'is-ok', k: 'main()', v: '실행 진입', sub: '명령 끝 ; · 대소문자 구별' },
+                { cls: '', k: 'hex / ch', v: '선언 대기', sub: '스택 프레임 준비' }
+              ],
+              slotSub: 'main 활성',
+              slots: [
+                { tag: '[%05d]', cells: [['-', ''], ['-', ''], ['-', ''], ['-', ''], ['-', '']] },
+                { tag: '%-6.2f', cells: [['-', ''], ['-', ''], ['-', ''], ['-', ''], ['-', ''], ['-', '']] }
+              ],
+              out: 'stdout > (main 진입 완료)'
+            },
+            {
+              row: 2, tone: 'mut', badge: '0x1A ➔ 26',
+              title: '3단계 · int hex = 0x1A; — 16진수 리터럴을 10진수 26으로 저장',
+              desc: '0x로 시작하면 16진법(0b는 2진법, 0만 붙이면 8진법)입니다. 1×16 + 10(A) = 26이 메모리에 저장됩니다.',
+              vars: [
+                { cls: 'is-mut', k: 'hex (int)', v: '26 (0x1A)', sub: '2진: 0b00011010 · 8진: 032' },
+                { cls: '', k: 'ch (char)', v: '미초기화', sub: '다음 줄에서 대입' }
+              ],
+              slotSub: '진법 변환 완료',
+              slots: [
+                { tag: '진법 비교', cells: [['0', 'is-pad'], ['x', 'is-pad'], ['1', 'is-val'], ['A', 'is-val']] },
+                { tag: '10진수 값', cells: [['2', 'is-val'], ['6', 'is-val']] }
+              ],
+              out: 'stdout > (hex = 26 저장됨)'
+            },
+            {
+              row: 3, tone: 'mut', badge: "65 ➔ 'A'",
+              title: "4단계 · char ch = 65; — ASCII 코드 65는 문자 'A'와 1:1 대응",
+              desc: "ASCII 표(0~128)에서 숫자 65는 알파벳 대문자 'A'입니다. %d로 찍으면 65, %c로 찍으면 A가 출력됩니다.",
+              vars: [
+                { cls: 'is-live', k: 'hex (int)', v: '26 (0x1A)', sub: '4 byte 정수' },
+                { cls: 'is-mut', k: 'ch (char)', v: "'A' (65)", sub: 'ASCII 1:1 문자 코드' }
+              ],
+              slotSub: 'ASCII 매핑',
+              slots: [
+                { tag: '코드값', cells: [['6', 'is-pad'], ['5', 'is-pad']] },
+                { tag: '%c 문자', cells: [['A', 'is-val']] }
+              ],
+              out: "stdout > (ch = 65 = 'A' 저장됨)"
+            },
+            {
+              row: 4, tone: 'ok', badge: '%05d ➔ 00026',
+              title: '5단계 · printf("[%05d]", hex); — 5칸 확보 + 빈칸 0 채움',
+              desc: '%05d는 총 5칸 폭을 잡고 우측 정렬한 뒤 앞의 남는 3칸을 공백 대신 숫자 0으로 채워 [00026]을 출력합니다.',
+              vars: [
+                { cls: 'is-ok', k: '서식 %05d', v: '폭 5 · 0 채움', sub: '26 앞에 0 세 개 패딩' },
+                { cls: 'is-live', k: 'ch (char)', v: "'A' (65)", sub: '출력 대기' }
+              ],
+              slotSub: '0 패딩 5칸',
+              slots: [
+                { tag: '[%05d]', cells: [['0', 'is-pad'], ['0', 'is-pad'], ['0', 'is-pad'], ['2', 'is-val'], ['6', 'is-val']] },
+                { tag: '%-6.2f', cells: [['-', ''], ['-', ''], ['-', ''], ['-', ''], ['-', ''], ['-', '']] }
+              ],
+              out: 'stdout > [00026]'
+            },
+            {
+              row: 5, tone: 'move', badge: '%-6.2f + %c',
+              title: '6단계 · printf(" %-6.2f %c\\n", 3.14159, ch); — 좌측 정렬 6칸 + 소수 2자리',
+              desc: '%-6.2f는 총 6칸 중 왼쪽(-)부터 소수 2자리(3.14, 4칸)를 채우고 뒤 2칸을 공백(␣)으로 남긴 뒤 문자 A와 줄바꿈(\\n)을 찍습니다.',
+              vars: [
+                { cls: 'is-ok', k: '%-6.2f', v: "'3.14  '", sub: '좌정렬(-) · 6칸 · 소수 2자리' },
+                { cls: 'is-ok', k: '%c + \\n', v: "'A' + 줄바꿈", sub: 'ASCII 65 문자 출력' }
+              ],
+              slotSub: '좌정렬 6칸 + 문자',
+              slots: [
+                { tag: '%-6.2f', cells: [['3', 'is-val'], ['.', 'is-val'], ['1', 'is-val'], ['4', 'is-val'], ['␣', 'is-spc'], ['␣', 'is-spc']] },
+                { tag: '%c 출력', cells: [['A', 'is-val'], ['\\n', 'is-pad']] }
+              ],
+              out: 'stdout > [00026] 3.14   A'
+            },
+            {
+              row: 6, tone: 'ok', badge: 'return 0 종료',
+              title: '7단계 · return 0; — 운영체제에 정상 종료(0) 알림 후 종료',
+              desc: 'main 함수가 0을 반환하며 프로그램이 정상 종료됩니다.',
+              vars: [
+                { cls: 'is-ok', k: '최종 출력', v: '완성됨', sub: '[00026] 3.14   A' },
+                { cls: 'is-ok', k: '종료 코드', v: 'return 0', sub: 'OS에 성공 상태 반환' }
+              ],
+              slotSub: '실행 완료',
+              slots: [
+                { tag: '[%05d]', cells: [['0', 'is-pad'], ['0', 'is-pad'], ['0', 'is-pad'], ['2', 'is-val'], ['6', 'is-val']] },
+                { tag: '%-6.2f', cells: [['3', 'is-val'], ['.', 'is-val'], ['1', 'is-val'], ['4', 'is-val'], ['␣', 'is-spc'], ['␣', 'is-spc']] }
+              ],
+              out: 'stdout > [00026] 3.14   A   [정상 종료]'
+            }
+          ];
+
+          let cur1 = 0, timer1 = null;
+          const pcBar1 = document.getElementById('hw1-pc-bar');
+          const lines1 = Array.from(root1.querySelectorAll('.l-sim-line'));
+          const bars1 = Array.from(root1.querySelectorAll('.l-bar'));
+          const playBtn1 = document.getElementById('hw1-play');
+          const helpBtn1 = document.getElementById('hw1-help-btn');
+          const helpPop1 = document.getElementById('hw1-help-pop');
+
+          helpBtn1.addEventListener('click', function () {
+            helpPop1.hidden = !helpPop1.hidden;
+            helpBtn1.setAttribute('aria-expanded', String(!helpPop1.hidden));
+          });
+          document.getElementById('hw1-help-close').addEventListener('click', function () {
+            helpPop1.hidden = true;
+            helpBtn1.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop1() {
+            if (timer1) { clearInterval(timer1); timer1 = null; }
+            playBtn1.textContent = cur1 >= STEPS1.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function render1(idx) {
+            cur1 = Math.max(0, Math.min(STEPS1.length - 1, idx));
+            const s = STEPS1[cur1];
+            document.getElementById('hw1-step-label').textContent = 'STEP ' + (cur1 + 1) + ' / ' + STEPS1.length;
+            lines1.forEach(function (l) { l.classList.toggle('is-active', Number(l.dataset.row) === s.row); });
+            const al = lines1[s.row];
+            if (al && pcBar1) {
+              pcBar1.style.height = al.offsetHeight + 'px';
+              pcBar1.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar1.dataset.tone = s.tone;
+            }
+            bars1.forEach(function (b, i) { b.classList.toggle('is-on', i === cur1); });
+            const badge = document.getElementById('hw1-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+            renderCards(document.getElementById('hw1-vars'), s.vars);
+            document.getElementById('hw1-slot-sub').textContent = s.slotSub;
+            renderSlots(document.getElementById('hw1-slots'), s.slots);
+            const diag = document.getElementById('hw1-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById('hw1-diag-text').textContent = s.out;
+            document.getElementById('hw1-help-title').textContent = s.title;
+            document.getElementById('hw1-help-desc').textContent = s.desc;
+            if (!timer1) playBtn1.textContent = cur1 >= STEPS1.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn1.addEventListener('click', function () {
+            if (timer1) { stop1(); return; }
+            if (cur1 >= STEPS1.length - 1) render1(0);
+            playBtn1.textContent = '⏸ 정지';
+            timer1 = setInterval(function () {
+              if (cur1 >= STEPS1.length - 1) stop1();
+              else { render1(cur1 + 1); if (cur1 >= STEPS1.length - 1) stop1(); }
+            }, 1450);
+          });
+          document.getElementById('hw1-prev').addEventListener('click', function () { stop1(); render1(cur1 - 1); });
+          document.getElementById('hw1-next').addEventListener('click', function () { stop1(); render1(cur1 + 1); });
+          document.getElementById('hw1-reset').addEventListener('click', function () { stop1(); render1(0); });
+          bars1.forEach(function (b) { b.addEventListener('click', function () { stop1(); render1(Number(b.dataset.step)); }); });
+          lines1.forEach(function (l) {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', function () { stop1(); render1(Number(l.dataset.stepJump)); });
+          });
+
+          const ro1 = new ResizeObserver(function () { render1(cur1); });
+          ro1.observe(root1);
+          const hb1 = root1.parentElement.querySelector('.l-cue-hooks');
+          let mo1 = null;
+          if (hb1) {
+            mo1 = new MutationObserver(function () {
+              const a = hb1.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(/^hw1-s(\d+)$/); if (m) { stop1(); render1(Number(m[1])); } }
+            });
+            mo1.observe(hb1, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(function () { render1(0); });
+          cleanups.push(function () { stop1(); ro1.disconnect(); if (mo1) mo1.disconnect(); });
+        }
+
+        // -------------------- 3p: 연산자 우선순위와 정수 나눗셈·형변환 시뮬레이터 (6단계) --------------------
+        const root3 = document.getElementById('hw3-sim-root');
+        if (root3) {
+          const STEPS3 = [
+            {
+              row: 1, tone: 'ok', badge: 'int 피연산자 준비',
+              title: '1단계 · int a = 10, b = 3; — 4바이트 정수 두 개 준비',
+              desc: '두 변수 모두 소수점이 없는 정수형(int)으로 선언되었습니다.',
+              evals: [
+                { cls: 'is-ok', k: 'a (int)', v: '10', sub: '4 byte 정수형' },
+                { cls: 'is-ok', k: 'b (int)', v: '3', sub: '4 byte 정수형' }
+              ],
+              states: [
+                { cls: '', k: 'r1 / r2', v: '계산 전', sub: '나눗셈 비교 대기' },
+                { cls: '', k: 'flag / sh', v: '대기', sub: '-' }
+              ],
+              diag: '✓ 준비 완료: a = 10 (int), b = 3 (int)'
+            },
+            {
+              row: 2, tone: 'err', badge: '⚠ 소수부 손실 (3.0)',
+              title: '2단계 · double r1 = a / b; — int / int = 3 버림 함정!',
+              desc: '좌변이 double이어도 우변 a / b가 먼저 int끼리 계산되어 소수부(.333...)가 즉시 버려진 정수 3이 된 뒤 3.0으로 들어갑니다.',
+              evals: [
+                { cls: 'is-err', k: '10 / 3 (int/int)', v: '3 (소수 버림!)', sub: '연산 후에도 int 타입 유지' },
+                { cls: 'is-moved', k: 'double 대입', v: '3 ➔ 3.000000', sub: '이미 잃어버린 .333 복구 불가' }
+              ],
+              states: [
+                { cls: 'is-err', k: 'r1 (double)', v: '3.000000', sub: '✕ 의도한 3.333333 아님!' },
+                { cls: '', k: 'r2 (double)', v: '대기', sub: '-' }
+              ],
+              diag: '⚠ 주의: 정수끼리 나눈 뒤 실수 변수에 담아도 소수부는 이미 사라짐!'
+            },
+            {
+              row: 3, tone: 'ok', badge: '✓ (float) 승격 성공',
+              title: '3단계 · double r2 = (float)a / b; — 명시적 형변환과 자동 승격',
+              desc: '2그룹 단항 캐스트 (float)가 나눗셈(5그룹)보다 먼저 a를 10.0f로 바꾸고, 정보량이 큰 쪽으로 b도 3.0f로 승격되어 3.333333이 됩니다.',
+              evals: [
+                { cls: 'is-mut', k: '① (float)a', v: '10 ➔ 10.0f', sub: '2그룹 캐스트 우선 실행' },
+                { cls: 'is-ok', k: '② 10.0f / 3.0f', v: '3.333333f', sub: 'b도 float로 암묵적 승격!' }
+              ],
+              states: [
+                { cls: 'is-err', k: 'r1 (비교)', v: '3.000000', sub: '캐스트 없음' },
+                { cls: 'is-ok', k: 'r2 (double)', v: '3.333333', sub: '✓ 소수부 정상 보존!' }
+              ],
+              diag: '✓ (float)10 / 3 ➔ 10.0f / 3.0f = 3.333333 (승격 성공)'
+            },
+            {
+              row: 4, tone: 'mut', badge: '음수 값 대입 (-5)',
+              title: '4단계 · int flag = -5; — 0이 아닌 음수 정수 저장',
+              desc: '조건문에서 음수(-5)가 참으로 판정될지 거짓으로 판정될지 확인하기 위해 flag에 -5를 넣습니다.',
+              evals: [
+                { cls: 'is-mut', k: 'flag (int)', v: '-5', sub: '0이 아닌 음수 (flag != 0)' },
+                { cls: '', k: 'C 진리값 규칙', v: '0만 거짓!', sub: '그 외 모든 수는 참(true)' }
+              ],
+              states: [
+                { cls: 'is-ok', k: 'r1, r2', v: '3.0 / 3.33', sub: '계산 완료' },
+                { cls: 'is-mut', k: 'flag', v: '-5', sub: 'if 판정 대기' }
+              ],
+              diag: '⚡ C 언어 핵심: 타 언어와 달리 정수 자체를 조건식에 바로 사용 가능'
+            },
+            {
+              row: 5, tone: 'move', badge: '-5 ➔ 참(true)!',
+              title: '5단계 · if (flag) — C 언어에서는 -5도 참(true)으로 실행!',
+              desc: 'C 언어는 오직 0만 거짓(false)이고, 1뿐만 아니라 -5 같은 음수를 포함한 0 아닌 모든 수를 참(true)으로 인식합니다.',
+              evals: [
+                { cls: 'is-ok', k: 'if (-5) 판정', v: '참 (true)!', sub: '-5 != 0 이므로 블록 진입' },
+                { cls: 'is-live', k: '거짓이 되는 값', v: '오직 0 뿐', sub: 'C 언어 한정 특징 (주의!)' }
+              ],
+              states: [
+                { cls: 'is-ok', k: 'flag (-5)', v: '참(true) 판정', sub: 'if 블록 내부 정상 수행' },
+                { cls: '', k: 'sh', v: '대기', sub: '-' }
+              ],
+              diag: '✓ 판정 결과: flag(-5) != 0 ➔ 참(true)! (0만 거짓)'
+            },
+            {
+              row: 6, tone: 'ok', badge: '괄호 () 우선순위',
+              title: '6단계 · int sh = (1 + 2) << 2; — 우선순위 혼동 방지를 위한 괄호 권장',
+              desc: '덧셈(6그룹)과 시프트(7그룹)는 헷갈리기 쉬우므로, 우선순위를 외우기보다 괄호 ()를 둘러 (3 << 2 = 12) 의도를 명확히 합니다.',
+              evals: [
+                { cls: 'is-ok', k: '① (1 + 2)', v: '3 (0b0011)', sub: '괄호로 최우선 결합 명시' },
+                { cls: 'is-ok', k: '② 3 << 2', v: '12 (0b1100)', sub: '왼쪽 2비트 시프트 (×4)' }
+              ],
+              states: [
+                { cls: 'is-ok', k: 'r1 / r2', v: '3.0 / 3.333333', sub: '형변환 비교 완료' },
+                { cls: 'is-ok', k: 'sh (int)', v: '12', sub: '괄호 사용으로 버그 예방 [완료]' }
+              ],
+              diag: '✓ sh = 12 계산 완료 — 애매한 우선순위는 언제나 괄호 ()로 명시! [완료]'
+            }
+          ];
+
+          let cur3 = 0, timer3 = null;
+          const pcBar3 = document.getElementById('hw3-pc-bar');
+          const lines3 = Array.from(root3.querySelectorAll('.l-sim-line'));
+          const bars3 = Array.from(root3.querySelectorAll('.l-bar'));
+          const playBtn3 = document.getElementById('hw3-play');
+          const helpBtn3 = document.getElementById('hw3-help-btn');
+          const helpPop3 = document.getElementById('hw3-help-pop');
+
+          helpBtn3.addEventListener('click', function () {
+            helpPop3.hidden = !helpPop3.hidden;
+            helpBtn3.setAttribute('aria-expanded', String(!helpPop3.hidden));
+          });
+          document.getElementById('hw3-help-close').addEventListener('click', function () {
+            helpPop3.hidden = true;
+            helpBtn3.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop3() {
+            if (timer3) { clearInterval(timer3); timer3 = null; }
+            playBtn3.textContent = cur3 >= STEPS3.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function render3(idx) {
+            cur3 = Math.max(0, Math.min(STEPS3.length - 1, idx));
+            const s = STEPS3[cur3];
+            document.getElementById('hw3-step-label').textContent = 'STEP ' + (cur3 + 1) + ' / ' + STEPS3.length;
+            lines3.forEach(function (l) { l.classList.toggle('is-active', Number(l.dataset.row) === s.row); });
+            const al = lines3[s.row];
+            if (al && pcBar3) {
+              pcBar3.style.height = al.offsetHeight + 'px';
+              pcBar3.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar3.dataset.tone = s.tone;
+            }
+            bars3.forEach(function (b, i) { b.classList.toggle('is-on', i === cur3); });
+            document.getElementById('hw3-right-panel').classList.toggle('is-err', s.tone === 'err');
+            const badge = document.getElementById('hw3-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+            renderCards(document.getElementById('hw3-eval'), s.evals);
+            renderCards(document.getElementById('hw3-state'), s.states);
+            const diag = document.getElementById('hw3-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById('hw3-diag-text').textContent = s.diag;
+            document.getElementById('hw3-help-title').textContent = s.title;
+            document.getElementById('hw3-help-desc').textContent = s.desc;
+            if (!timer3) playBtn3.textContent = cur3 >= STEPS3.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn3.addEventListener('click', function () {
+            if (timer3) { stop3(); return; }
+            if (cur3 >= STEPS3.length - 1) render3(0);
+            playBtn3.textContent = '⏸ 정지';
+            timer3 = setInterval(function () {
+              if (cur3 >= STEPS3.length - 1) stop3();
+              else { render3(cur3 + 1); if (cur3 >= STEPS3.length - 1) stop3(); }
+            }, 1500);
+          });
+          document.getElementById('hw3-prev').addEventListener('click', function () { stop3(); render3(cur3 - 1); });
+          document.getElementById('hw3-next').addEventListener('click', function () { stop3(); render3(cur3 + 1); });
+          document.getElementById('hw3-reset').addEventListener('click', function () { stop3(); render3(0); });
+          bars3.forEach(function (b) { b.addEventListener('click', function () { stop3(); render3(Number(b.dataset.step)); }); });
+          lines3.forEach(function (l) {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', function () { stop3(); render3(Number(l.dataset.stepJump)); });
+          });
+
+          const ro3 = new ResizeObserver(function () { render3(cur3); });
+          ro3.observe(root3);
+          const hb3 = root3.parentElement.querySelector('.l-cue-hooks');
+          let mo3 = null;
+          if (hb3) {
+            mo3 = new MutationObserver(function () {
+              const a = hb3.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(/^hw3-s(\d+)$/); if (m) { stop3(); render3(Number(m[1])); } }
+            });
+            mo3.observe(hb3, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(function () { render3(0); });
+          cleanups.push(function () { stop3(); ro3.disconnect(); if (mo3) mo3.disconnect(); });
+        }
+
+        if (cleanups.length && window.SiteModules && window.SiteModules.Navigation && typeof window.SiteModules.Navigation.onLeave === 'function') {
+          window.SiteModules.Navigation.onLeave(function () { cleanups.forEach(function (fn) { fn(); }); });
+        }
+      })();
+    </script>
+  </article>
+</body>
+
+</html>

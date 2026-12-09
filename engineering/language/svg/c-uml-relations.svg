@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>객체지향 설계를 위한 6대 UML 클래스 관계도</title>
+  <desc>일반화(Generalization), 실체화(Realization), 연관(Association), 의존(Dependency), 집합(Aggregation), 합성(Composition) 6가지 UML 클래스 관계 기호와 C++ 코드 표현을 비교한 도식입니다.</desc>
+
+  <defs>
+    <filter id="uml-shadow" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="430" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ① 일반화 (Generalization) -->
+  <g filter="url(#uml-shadow)" data-key="uml-gen">
+    <rect x="16" y="14" width="298" height="194" rx="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.7"/>
+    <rect x="16" y="14" width="298" height="32" rx="11" fill="#eff6ff"/>
+    <rect x="16" y="34" width="298" height="12" fill="#eff6ff"/>
+    <text x="28" y="35" font-size="12.5" font-weight="800" fill="#1e3a8a">① 일반화 (Generalization)</text>
+    <text x="302" y="35" text-anchor="end" font-size="10.5" font-weight="700" fill="#2563eb">상속 · is-a</text>
+
+    <!-- UML box B ───▷ A -->
+    <rect x="30" y="58" width="76" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="68" y="79" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Child B</text>
+
+    <line x1="106" y1="75" x2="206" y2="75" stroke="#1e293b" stroke-width="2"/>
+    <polygon points="222,75 206,66 206,84" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+
+    <rect x="224" y="58" width="76" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="262" y="79" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#1e3a8a">Parent A</text>
+
+    <text x="165" y="111" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">실선 + 빈 삼각형 화살표 (부모 기능 물려받음)</text>
+
+    <rect x="28" y="121" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="40" y="142" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">A</tspan> { <tspan fill="#c084fc">public</tspan>: <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">move</tspan>(); };</text>
+      <text x="40" y="162" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> : <tspan fill="#c084fc">public</tspan> <tspan fill="#67e8f9">A</tspan> { };</text>
+      <text x="40" y="182" fill="#94a3b8">// B는 A의 하위 세대(new generation)</text>
+    </g>
+  </g>
+
+  <!-- ② 실체화 (Realization) -->
+  <g filter="url(#uml-shadow)" data-key="uml-real">
+    <rect x="331" y="14" width="298" height="194" rx="11" fill="#ffffff" stroke="#7c3aed" stroke-width="1.7"/>
+    <rect x="331" y="14" width="298" height="32" rx="11" fill="#f5f3ff"/>
+    <rect x="331" y="34" width="298" height="12" fill="#f5f3ff"/>
+    <text x="343" y="35" font-size="12.5" font-weight="800" fill="#4c1d95">② 실체화 (Realization)</text>
+    <text x="617" y="35" text-anchor="end" font-size="10.5" font-weight="700" fill="#7c3aed">추상 인터페이스 구현</text>
+
+    <!-- UML box B - - -▷ A -->
+    <rect x="345" y="58" width="76" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="383" y="79" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Class B</text>
+
+    <line x1="421" y1="75" x2="521" y2="75" stroke="#4c1d95" stroke-width="2" stroke-dasharray="6 4"/>
+    <polygon points="537,75 521,66 521,84" fill="#ffffff" stroke="#4c1d95" stroke-width="2"/>
+
+    <rect x="539" y="58" width="76" height="34" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="577" y="73" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6d28d9">«abstract»</text>
+    <text x="577" y="86" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="11.5" font-weight="800" fill="#4c1d95">Class A</text>
+
+    <text x="480" y="111" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">점선 + 빈 삼각형 (순수가상함수 = 0 구현)</text>
+
+    <rect x="343" y="121" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="355" y="142" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">A</tspan> { <tspan fill="#c084fc">virtual void</tspan> <tspan fill="#93c5fd">foo</tspan>() = <tspan fill="#fde68a">0</tspan>; };</text>
+      <text x="355" y="162" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> : <tspan fill="#c084fc">public</tspan> <tspan fill="#67e8f9">A</tspan> {</text>
+      <text x="355" y="182" fill="#cbd5e1">  <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">foo</tspan>() <tspan fill="#c084fc">override</tspan> { <tspan fill="#94a3b8">/*구현*/</tspan> } };</text>
+    </g>
+  </g>
+
+  <!-- ③ 연관 (Association) -->
+  <g filter="url(#uml-shadow)" data-key="uml-assoc">
+    <rect x="646" y="14" width="298" height="194" rx="11" fill="#ffffff" stroke="#0891b2" stroke-width="1.7"/>
+    <rect x="646" y="14" width="298" height="32" rx="11" fill="#ecfeff"/>
+    <rect x="646" y="34" width="298" height="12" fill="#ecfeff"/>
+    <text x="658" y="35" font-size="12.5" font-weight="800" fill="#155e75">③ 연관 (Association)</text>
+    <text x="932" y="35" text-anchor="end" font-size="10.5" font-weight="700" fill="#0891b2">데이터 교환 · 참조</text>
+
+    <!-- 양방향 / 단방향 -->
+    <rect x="660" y="58" width="68" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="694" y="79" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Class B</text>
+
+    <line x1="730" y1="67" x2="860" y2="67" stroke="#155e75" stroke-width="1.8"/>
+    <text x="795" y="62" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0e7490">양방향 (실선)</text>
+
+    <line x1="730" y1="84" x2="858" y2="84" stroke="#155e75" stroke-width="1.8"/>
+    <polyline points="848,78 860,84 848,90" fill="none" stroke="#155e75" stroke-width="1.8"/>
+    <text x="795" y="97" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0e7490">단방향 (열린 화살표)</text>
+
+    <rect x="862" y="58" width="68" height="34" rx="5" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+    <text x="896" y="79" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#155e75">Class A</text>
+
+    <text x="795" y="113" text-anchor="middle" font-size="10.6" font-weight="700" fill="#475569">다른 클래스를 데이터 교환 수단으로 활용</text>
+
+    <rect x="658" y="121" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="670" y="142" fill="#94a3b8">// 양방향: 서로 상대 객체를 주고받음</text>
+      <text x="670" y="162" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">A</tspan> { <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">get</tspan>(<tspan fill="#67e8f9">B</tspan> b); };</text>
+      <text x="670" y="182" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> { <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">get</tspan>(<tspan fill="#67e8f9">A</tspan> a); };</text>
+    </g>
+  </g>
+
+  <!-- ④ 의존 (Dependency) -->
+  <g filter="url(#uml-shadow)" data-key="uml-dep">
+    <rect x="16" y="222" width="298" height="194" rx="11" fill="#ffffff" stroke="#d97706" stroke-width="1.7"/>
+    <rect x="16" y="222" width="298" height="32" rx="11" fill="#fffbeb"/>
+    <rect x="16" y="242" width="298" height="12" fill="#fffbeb"/>
+    <text x="28" y="243" font-size="12.5" font-weight="800" fill="#92400e">④ 의존 (Dependency)</text>
+    <text x="302" y="243" text-anchor="end" font-size="10.5" font-weight="700" fill="#d97706">서비스 사용 · uses-a</text>
+
+    <!-- UML box B - - -> A -->
+    <rect x="30" y="266" width="76" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="68" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Client B</text>
+
+    <line x1="106" y1="283" x2="220" y2="283" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+    <polyline points="208,275 222,283 208,291" fill="none" stroke="#b45309" stroke-width="2"/>
+
+    <rect x="224" y="266" width="76" height="34" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <text x="262" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#92400e">Service A</text>
+
+    <text x="165" y="319" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">점선 + 열린 화살표 (독립 객체의 서비스 호출)</text>
+
+    <rect x="28" y="329" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="40" y="350" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">A</tspan> { <tspan fill="#c084fc">public</tspan>: <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">doWork</tspan>(); };</text>
+      <text x="40" y="370" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> {</text>
+      <text x="40" y="390" fill="#cbd5e1">  <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">use</tspan>(<tspan fill="#67e8f9">A</tspan>&amp; a) { a.<tspan fill="#93c5fd">doWork</tspan>(); } };</text>
+    </g>
+  </g>
+
+  <!-- ⑤ 집합 (Aggregation) -->
+  <g filter="url(#uml-shadow)" data-key="uml-agg">
+    <rect x="331" y="222" width="298" height="194" rx="11" fill="#ffffff" stroke="#059669" stroke-width="1.7"/>
+    <rect x="331" y="222" width="298" height="32" rx="11" fill="#ecfdf5"/>
+    <rect x="331" y="242" width="298" height="12" fill="#ecfdf5"/>
+    <text x="343" y="243" font-size="12.5" font-weight="800" fill="#065f46">⑤ 집합 (Aggregation)</text>
+    <text x="617" y="243" text-anchor="end" font-size="10.5" font-weight="700" fill="#059669">포인터 소유 · 독립 수명</text>
+
+    <!-- UML box B ◇─── A -->
+    <rect x="345" y="266" width="76" height="34" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+    <text x="383" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#065f46">Owner B</text>
+
+    <polygon points="423,283 435,275 447,283 435,291" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
+    <line x1="447" y1="283" x2="539" y2="283" stroke="#065f46" stroke-width="2"/>
+
+    <rect x="539" y="266" width="76" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="577" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Part A</text>
+
+    <text x="480" y="319" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">빈 마름모(◇) · B가 죽어도 외부 A는 생존 가능</text>
+
+    <rect x="343" y="329" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="355" y="350" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> {</text>
+      <text x="355" y="370" fill="#cbd5e1">  <tspan fill="#67e8f9">A</tspan>* a; <tspan fill="#94a3b8">// 외부 객체 주소를 가리킴</tspan></text>
+      <text x="355" y="390" fill="#cbd5e1">  <tspan fill="#c084fc">void</tspan> <tspan fill="#93c5fd">setA</tspan>(<tspan fill="#67e8f9">A</tspan>* p) { <tspan fill="#c084fc">this</tspan>-&gt;a = p; } };</text>
+    </g>
+  </g>
+
+  <!-- ⑥ 합성 (Composition) -->
+  <g filter="url(#uml-shadow)" data-key="uml-comp">
+    <rect x="646" y="222" width="298" height="194" rx="11" fill="#ffffff" stroke="#dc2626" stroke-width="1.7"/>
+    <rect x="646" y="222" width="298" height="32" rx="11" fill="#fef2f2"/>
+    <rect x="646" y="242" width="298" height="12" fill="#fef2f2"/>
+    <text x="658" y="243" font-size="12.5" font-weight="800" fill="#991b1b">⑥ 합성 (Composition)</text>
+    <text x="932" y="243" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">멤버 내장 · 종속 수명</text>
+
+    <!-- UML box B ◆─── A -->
+    <rect x="660" y="266" width="76" height="34" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="698" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#991b1b">Owner B</text>
+
+    <polygon points="738,283 750,275 762,283 750,291" fill="#991b1b" stroke="#991b1b" stroke-width="2"/>
+    <line x1="762" y1="283" x2="854" y2="283" stroke="#991b1b" stroke-width="2"/>
+
+    <rect x="854" y="266" width="76" height="34" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="892" y="287" text-anchor="middle" font-family="'D2Coding', Consolas, monospace" font-size="12" font-weight="800" fill="#0f172a">Part A</text>
+
+    <text x="795" y="319" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">채운 마름모(◆) · B 소멸 시 멤버 A도 즉시 소멸</text>
+
+    <rect x="658" y="329" width="274" height="75" rx="7" fill="#0f172a"/>
+    <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+      <text x="670" y="350" fill="#cbd5e1"><tspan fill="#c084fc">class</tspan> <tspan fill="#67e8f9">B</tspan> {</text>
+      <text x="670" y="370" fill="#cbd5e1">  <tspan fill="#67e8f9">A</tspan> a; <tspan fill="#fca5a5">// 값 멤버로 직접 내장!</tspan></text>
+      <text x="670" y="390" fill="#cbd5e1">}; <tspan fill="#94a3b8">// B의 생명주기에 완전히 종속</tspan></text>
+    </g>
+  </g>
+</svg>

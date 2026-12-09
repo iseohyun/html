@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>비동기(async/await) 상태 머신, unsafe 격리 구역, 그리고 타 언어 결합(FFI·PyO3·Wasm)</title>
+  <desc>수만 개의 동시 I/O를 다루는 async Future 모델, 개발자 보증 구역인 unsafe의 정확한 의미, 그리고 C·Python·웹과 결합하는 실무 생태계를 정리합니다.</desc>
+  <rect width="960" height="440" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- 좌측: async / await -->
+  <rect x="20" y="20" width="446" height="192" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="243" y="48" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">① 비동기 I/O — async / await (제로 코스트 상태 머신)</text>
+  <text x="38" y="76" font-size="11.6" fill="#334155">· OS 스레드는 계산 집약(CPU-bound) 작업에, <tspan font-family="'D2Coding', monospace" font-weight="700">async</tspan> 는 수만 개의</text>
+  <text x="38" y="96" font-size="11.6" fill="#334155">  네트워크·DB 대기(I/O-bound) 작업에 사용</text>
+  <text x="38" y="122" font-size="11.6" fill="#334155">· 표준 라이브러리는 <tspan font-family="'D2Coding', monospace">Future</tspan> 트레이트만 정의하고, 실행기는</text>
+  <text x="38" y="142" font-size="11.6" fill="#334155">  목적에 맞춰 선택 (서버 표준 = <tspan font-weight="800" fill="#1d4ed8">Tokio</tspan>, 임베디드 = <tspan font-weight="800" fill="#1d4ed8">Embassy</tspan>)</text>
+  <text x="38" y="168" font-size="11.4" font-weight="700" fill="#059669">· Python/JS와 달리 Future는 .await 를 부르기 전까지 시작조차 안 함(Lazy)!</text>
+  <text x="38" y="190" font-size="11.2" fill="#475569">· 각 async 함수가 컴파일 시 힙 할당 없는 정교한 enum 상태 머신으로 변환됨</text>
+
+  <!-- 우측: unsafe 의 정확한 의미 -->
+  <rect x="490" y="20" width="450" height="192" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="715" y="48" text-anchor="middle" font-size="15" font-weight="800" fill="#991b1b">② unsafe 블록 — "안전장치 해제가 아닌 책임 서명 구역"</text>
+  <text x="508" y="76" font-size="11.6" fill="#334155">· 하드웨어 레지스터 제어, OS 시스템 콜, C 라이브러리 호출은</text>
+  <text x="508" y="96" font-size="11.6" fill="#334155">  컴파일러 혼자 안전성을 증명할 수 없으므로 <tspan font-family="'D2Coding', monospace" font-weight="700">unsafe { }</tspan> 가 필요</text>
+  <text x="508" y="124" font-size="11.6" font-weight="700" fill="#b91c1c">· 오직 5가지 추가 작업(원시 포인터 *const/*mut 역참조, extern 함수 호출 등)만</text>
+  <text x="508" y="144" font-size="11.6" font-weight="700" fill="#b91c1c">  열어 줄 뿐, 일반 참조의 대여 검사기는 블록 안에서도 그대로 작동!</text>
+  <text x="508" y="172" font-size="11.4" fill="#065f46">· 핵심 효과: 만약 메모리 버그가 터졌다면 코드 수십만 줄을 뒤질 필요 없이</text>
+  <text x="508" y="192" font-size="11.4" font-weight="700" fill="#065f46">  오직 unsafe 키워드가 적힌 좁은 블록만 감사(Audit)하면 됨!</text>
+
+  <!-- 하단: C · Python · Web 결합 생태계 -->
+  <rect x="20" y="230" width="920" height="190" rx="12" fill="#0f172a"/>
+  <text x="480" y="260" text-anchor="middle" font-size="15" font-weight="800" fill="#fde047">③ 이미 배운 C · Java · Python · Web 생태계에 Rust 엔진 결합하기</text>
+
+  <rect x="40" y="280" width="276" height="120" rx="9" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="178" y="306" text-anchor="middle" font-size="13.5" font-weight="800" fill="#93c5fd">C / C++ 연동 (Zero-Overhead FFI)</text>
+  <text x="56" y="332" font-family="'D2Coding', monospace" font-size="11.2" fill="#cbd5e1">#[no_mangle] pub extern "C" fn ...</text>
+  <text x="56" y="356" font-size="11.2" fill="#e2e8f0">· C ABI 완벽 호환 (.dll / .so / .a 생성)</text>
+  <text x="56" y="378" font-size="11.2" fill="#94a3b8">· 기존 C 프로젝트의 위험 모듈만 점진 교체</text>
+
+  <rect x="342" y="280" width="276" height="120" rx="9" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="480" y="306" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6ee7b7">Python 초고속 확장 (PyO3 · maturin)</text>
+  <text x="358" y="332" font-family="'D2Coding', monospace" font-size="11.2" fill="#cbd5e1">#[pyfunction] ➔ import my_rust_mod</text>
+  <text x="358" y="356" font-size="11.2" fill="#e2e8f0">· 병목 루프만 Rust로 짜서 10~100배 가속</text>
+  <text x="358" y="378" font-size="11.2" fill="#94a3b8">· Polars, Pydantic v2, Ruff, uv 의 제작 방식</text>
+
+  <rect x="644" y="280" width="276" height="120" rx="9" fill="#1e293b" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="782" y="306" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fdba74">웹 브라우저 · 크로스 앱 (Wasm · Tauri)</text>
+  <text x="660" y="332" font-family="'D2Coding', monospace" font-size="11.2" fill="#cbd5e1">wasm-pack build ➔ JS/React 호출</text>
+  <text x="660" y="356" font-size="11.2" fill="#e2e8f0">· GC 런타임이 없어 초소형 .wasm 생성</text>
+  <text x="660" y="378" font-size="11.2" fill="#94a3b8">· Tauri: 웹 프론트엔드 + 경량 Rust 백엔드</text>
+</svg>

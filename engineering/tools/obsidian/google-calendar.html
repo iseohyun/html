@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, Obsidian, 옵시디언, Google Calendar, 구글 캘린더, OAuth, Templater, Frontmatter, YukiGasai">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>구글 캘린더 연동: Obsidian - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+</head>
+
+<body>
+  <tags>Obsidian, 옵시디언, Google Calendar, OAuth, Templater, YAML, Frontmatter, 일정 관리</tags>
+  <article>
+    <div class="simple-box">
+      Obsidian의 <strong>Google Calendar</strong> 커뮤니티 플러그인(<a href="https://github.com/yukigasai/obsidian-google-calendar" target="_blank" rel="noopener">YukiGasai 버전</a>)을
+      Google Cloud OAuth로 연동해 노트 Frontmatter와 구글 캘린더를 동기화하는 가이드입니다.<br>
+      <strong>주의(Stale Mode):</strong> 현재 원작자가 유지보수를 중단한 상태이므로, 구글 API 정책 변경이나 Obsidian 코어 업데이트 시 오류가 발생할 수 있습니다.
+      신규 구축이라면 <em>Google Calendar and Tasks Sync</em> 같은 대체 플러그인도 함께 검토하세요.
+    </div>
+
+    <h1>1단계: 플러그인 설치</h1>
+    <p>
+      커뮤니티 플러그인 스토어에서 <strong>Google Calendar</strong>(제작자: YukiGasai)를 설치하고 활성화합니다.
+      기본 설치 절차는 <a href="#/engineering/tools/obsidian/plugins.html">커뮤니티 플러그인 설치 가이드</a>를 참고하세요.
+    </p>
+
+    <h1>2단계: Google Cloud Console OAuth 설정</h1>
+    <ol>
+      <li><strong>프로젝트 생성 및 API 활성화</strong>
+        <ul>
+          <li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>에서 새 프로젝트(예: <code>Obsidian-Cal</code>)를 생성합니다.</li>
+          <li><strong>API 및 서비스 &rarr; 라이브러리</strong>에서 <strong>Google Calendar API</strong>를 검색해 <strong>사용(Enable)</strong>을 클릭합니다.</li>
+        </ul>
+      </li>
+      <li><strong>OAuth 동의 화면 구성</strong>
+        <ul>
+          <li><strong>OAuth 동의 화면</strong>에서 User Type을 <strong>외부(External)</strong>로 선택하고 앱 이름·이메일을 입력한 뒤 저장합니다.</li>
+          <li><strong>테스트 사용자(Test users)</strong> 항목에 로그인할 본인 Google 계정 이메일을 반드시 등록해야 인증이 통과됩니다.</li>
+        </ul>
+      </li>
+      <li><strong>OAuth 클라이언트 ID 발급</strong>
+        <ul>
+          <li><strong>사용자 인증 정보 &rarr; + 사용자 인증 정보 만들기 &rarr; OAuth 클라이언트 ID</strong>를 선택합니다.</li>
+          <li>플러그인 안내에 맞춰 <strong>데스크톱 앱</strong> 또는 <strong>웹 애플리케이션</strong>을 선택합니다.</li>
+          <li>웹 애플리케이션으로 생성할 경우 <strong>승인된 리디렉션 URI</strong>에 플러그인이 지정한 주소(예: <code>http://127.0.0.1:42813</code> 또는 공식 리디렉션 URL)를 정확히 등록해야 401 오류를 피할 수 있습니다.</li>
+          <li>발급된 <strong>Client ID</strong>와 <strong>Client Secret</strong>을 복사해 둡니다.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h1>3단계: Obsidian 플러그인 로그인</h1>
+    <ol>
+      <li><code>설정 &rarr; Google Calendar</code> 플러그인 설정창에 <strong>Client ID</strong>와 <strong>Client Secret</strong>을 입력합니다.</li>
+      <li><strong>Login</strong> 버튼을 눌러 브라우저에서 Google 계정을 선택합니다.</li>
+      <li>"확인되지 않은 앱" 보안 경고가 표시되면 좌측 하단 <strong>고급(Advanced) &rarr; 프로젝트명(안전하지 않음)으로 이동</strong>을 클릭해 권한을 승인합니다.</li>
+      <li>완료 후 플러그인 설정창이 <strong>Logged in</strong>(또는 <code>Logout</code> 버튼 표시) 상태로 바뀌었는지 확인합니다.</li>
+    </ol>
+
+    <h1>4단계: YAML Frontmatter 속성 및 Templater 템플릿</h1>
+
+    <h2>일정 노트 속성 규격</h2>
+    <p>동기화에 실패하지 않으려면 아래 YAML 속성 이름과 들여쓰기 형식을 정확히 맞춰야 합니다.</p>
+    <pre><code class="language-yaml">event-id: exampleEventId1234567890   # 일정 등록 시 Google Calendar가 자동 부여
+summary: 오늘의 일정                 # 캘린더 일정 제목 (필수)
+start:                               # 날짜만 적으면 종일 일정으로 처리 (필수)
+  date: 2026-07-20
+end:
+  date: 2026-07-20
+calendar: 나의일정                   # 대상 캘린더 이름 (필수)
+description: File                    # 노트 본문을 일정 상세에 반영 (선택)
+location: 시청                       # 장소 (선택)
+transparency: transparent            # transparent(한가함) / opaque(바쁨) (선택)
+visibility: default                  # default / public / private / confidential (선택)
+colorId: 9                           # 구글 캘린더 색상 번호 1~11 (선택)
+attendees:                           # 참석자 목록 (선택)
+  - email: user1@example.com
+    responseStatus: accepted
+    status: confirmed
+  - email: user2@example.com</code></pre>
+
+    <h2>Templater 대화형 기본 템플릿 예시</h2>
+    <pre><code class="language-yaml">---
+summary: &lt;% tp.file.title %&gt;
+start:
+  date: &lt;% tp.date.now("YYYY-MM-DD") %&gt;
+end:
+  date: &lt;% tp.date.now("YYYY-MM-DD") %&gt;
+calendar: &lt;% await tp.system.suggester(["개발", "이벤트", "운동", "기록", "식단", "일상", "알림"], ["개발", "이벤트", "운동", "기록", "식단", "일상", "알림"]) %&gt;
+description: File
+location: 집
+transparency: &lt;% await tp.system.suggester(["한가함", "바쁨"], ["transparent", "opaque"]) %&gt;
+visibility: &lt;% await tp.system.suggester(["달력 설정에 따름", "공개", "비공개", "조건부 비공개"], ["default", "public", "private", "confidential"]) %&gt;
+colorId: &lt;% await tp.system.suggester(["11빨강(개발)","6주황(이벤트)","10초록(운동)","7청록(기록)","9파랑(식단)","3자주(일상)","1연보라(알림)","2민트","4연분홍","5노랑","8회색"], ["11","6","10","7","9","3","1","2","4","5","8"]) %&gt;
+attendees:
+  - email: user1@example.com
+    responseStatus: &lt;% await tp.system.suggester(["수락됨", "거부됨", "보류됨", "미응답"], ["accepted", "declined", "tentative", "needsAction"]) %&gt;
+status: &lt;% await tp.system.suggester(["확정", "미정/보류", "취소됨"], ["confirmed", "tentative", "cancelled"]) %&gt;
+---</code></pre>
+
+    <h1>5단계: 일정 생성 · 업데이트 및 오류 점검</h1>
+    <ul>
+      <li><strong>신규 생성</strong>: <code>Google Calendar: Create gCal Event from Frontmatter</code> 실행 시 <code>event-id</code>가 노트에 기록됩니다(추천 단축키: <code>Ctrl + Shift + C</code>).</li>
+      <li><strong>수정 반영</strong>: <code>event-id</code>가 이미 있는 노트는 <code>Update gCal Event from Frontmatter</code>로 반영합니다(추천 단축키: <code>Ctrl + Shift + S</code>).</li>
+      <li><strong>달력 화면 보완</strong>: 플러그인 내장 주별/월별 뷰는 기능이 제한적이며 웹뷰도 제약이 있으므로, 격자형 일정 보기가 필요하면 <a href="#/engineering/tools/obsidian/daily-calendar.html">데일리 노트 달력 구축 가이드</a>를 병행하는 것이 유리합니다.</li>
+    </ul>
+
+    <h2>업데이트 실패 시 우선 점검 3가지</h2>
+    <p>플러그인 오류 메시지가 상세 원인을 알려주지 않으므로 아래 순서대로 점검합니다.</p>
+    <ol>
+      <li><strong>YAML 형식 오류</strong>: 날짜 형식(<code>YYYY-MM-DD</code>)이나 들여쓰기(스페이스 2칸)가 깨졌는지 확인합니다.</li>
+      <li><strong>로그인 세션 만료</strong>: 플러그인 설정창에 <code>Logout</code> 버튼이 보이는지 확인하고, 풀려 있으면 재로그인합니다.</li>
+      <li><strong>캘린더 이름 불일치</strong>: 설정창의 Default 캘린더 목록에 지정한 <code>calendar</code> 이름이 정확히 표시되는지 확인하고, 목록이 비어 있으면 재로그인합니다.</li>
+    </ol>
+
+    <h1>부록: 명령어 레퍼런스 (20종)</h1>
+    <table class="all-td-left">
+      <caption>Obsidian Google Calendar 플러그인 주요 명령어</caption>
+      <thead>
+        <tr>
+          <th>분류</th>
+          <th>명령어</th>
+          <th>역할</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="6">캘린더 뷰 열기</td>
+          <td><code>Open gCal Timeline View</code></td>
+          <td>일간(Day) 타임라인 캘린더 뷰 열기</td>
+        </tr>
+        <tr>
+          <td><code>Open gCal week view</code></td>
+          <td>주간(Week) 일정표 뷰 열기</td>
+        </tr>
+        <tr>
+          <td><code>Open gCal month view</code></td>
+          <td>월간(Month) 달력 뷰 열기</td>
+        </tr>
+        <tr>
+          <td><code>Open gCal year view</code></td>
+          <td>연간(Year) 요약 뷰 열기</td>
+        </tr>
+        <tr>
+          <td><code>Open gCal Web View</code></td>
+          <td>구글 캘린더 웹페이지를 내부 웹뷰로 표시</td>
+        </tr>
+        <tr>
+          <td><code>Open gCal Schedule View</code></td>
+          <td>다가오는 일정을 리스트 형태로 표시</td>
+        </tr>
+        <tr>
+          <td rowspan="4">일정·캘린더 관리</td>
+          <td><code>Create gCal Event inside Popup</code></td>
+          <td>팝업 모달로 새 일정 생성</td>
+        </tr>
+        <tr>
+          <td><code>Create gCal Event inside View</code></td>
+          <td>단독 뷰 탭에서 새 일정 생성</td>
+        </tr>
+        <tr>
+          <td><code>List Google Calendars</code></td>
+          <td>계정에 등록된 전체 캘린더 목록 조회</td>
+        </tr>
+        <tr>
+          <td><code>List gCal Events</code></td>
+          <td>연동된 전체 일정 목록 모달 열기</td>
+        </tr>
+        <tr>
+          <td rowspan="3">노트 자동 생성</td>
+          <td><code>gCal Trigger Auto Import</code></td>
+          <td>특정 마커(예: <code>:obsidian:</code>)가 포함된 일정을 즉시 노트로 가져오기</td>
+        </tr>
+        <tr>
+          <td><code>Create Event Note</code></td>
+          <td>선택한 일정으로 전용 노트 생성</td>
+        </tr>
+        <tr>
+          <td><code>Create Event Note for Current gCal Event</code></td>
+          <td>현재 진행 중인 일정의 전용 노트 즉시 생성</td>
+        </tr>
+        <tr>
+          <td rowspan="3">본문 삽입</td>
+          <td><code>Insert gCal Event CodeBlock</code></td>
+          <td>당일 일정 모니터링용 <code>gEvent</code> 코드 블록 삽입</td>
+        </tr>
+        <tr>
+          <td><code>Insert gCal Event Template</code></td>
+          <td><code>{{gEvent.}}</code> 메타데이터 템플릿 문구 삽입</td>
+        </tr>
+        <tr>
+          <td><code>Insert gCal Events</code></td>
+          <td>특정 날짜의 일정을 표 또는 목록 텍스트로 본문에 삽입</td>
+        </tr>
+        <tr>
+          <td rowspan="4">Frontmatter 동기화</td>
+          <td><code>Create gCal Event from Frontmatter</code></td>
+          <td>노트 속성으로 새 일정 생성 후 <code>event-id</code> 기록</td>
+        </tr>
+        <tr>
+          <td><code>Update gCal Event from Frontmatter</code></td>
+          <td><code>event-id</code> 기준으로 수정된 속성 반영</td>
+        </tr>
+        <tr>
+          <td><code>Delete gCal Event from Frontmatter</code></td>
+          <td>구글 캘린더 일정 삭제 및 노트 연동 정보 제거</td>
+        </tr>
+        <tr>
+          <td><code>Open gCal Event from Frontmatter</code></td>
+          <td>현재 노트의 <code>event-id</code>에 해당하는 일정 상세 팝업 열기</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h1>자주 묻는 질문 (Q&amp;A)</h1>
+    <h2>사용하지 않았는데 GCP 대시보드에 트래픽이 찍히는 이유</h2>
+    <p>
+      Obsidian을 실행할 때 플러그인이 Google API 세션 유효성을 자동 점검(Ping)하고 캘린더 뷰를 백그라운드에서 갱신하기 때문입니다.
+    </p>
+
+    <h2>일정이 많아지면 무료 API 한도를 초과해 요금이 청구되나요?</h2>
+    <ul>
+      <li><strong>중복 등록 방지</strong>: 서버의 고유 <code>event-id</code>를 기준으로 매핑하므로 로컬과 서버 간 무한 루프로 중복 등록되지 않습니다.</li>
+      <li><strong>무료 할당량</strong>: Google Calendar API는 개인 사용 기준 <strong>하루 1,000,000회 호출</strong>을 무료로 제공하므로 일반 개인 일정 관리로 요금이 발생할 가능성은 사실상 없습니다.</li>
+    </ul>
+  </article>
+</body>
+
+</html>

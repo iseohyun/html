@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>실무 필수 표준 트레이트 6종과 제로 코스트 이터레이터 파이프라인</title>
+  <desc>Display/Debug, Clone/Copy, Drop, From/Into, Deref, Iterator 6대 표준 트레이트의 역할과 지연 평가 이터레이터 체이닝을 보여줍니다.</desc>
+  <rect width="960" height="440" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="480" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">C++ · Java · Python 경험자가 바로 연결하는 Rust 6대 표준 트레이트</text>
+
+  <rect x="20" y="56" width="296" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="36" y="82" font-family="'D2Coding', monospace" font-size="13.5" font-weight="800" fill="#1d4ed8">① Debug ({:?}) · Display ({})</text>
+  <text x="36" y="106" font-size="11.5" fill="#334155">· Debug : 개발자용 출력 (#[derive(Debug)] 자동 생성)</text>
+  <text x="36" y="128" font-size="11.5" fill="#334155">· Display : 사용자용 문자열 표현</text>
+  <text x="36" y="150" font-size="11" fill="#1e40af">≈ Python __repr__ / __str__, Java toString()</text>
+
+  <rect x="332" y="56" width="296" height="114" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="348" y="82" font-family="'D2Coding', monospace" font-size="13.5" font-weight="800" fill="#5b21b6">② Clone · Copy</text>
+  <text x="348" y="106" font-size="11.5" fill="#334155">· Clone : .clone() 명시적 복제 (힙 복사 포함 가능)</text>
+  <text x="348" y="128" font-size="11.5" fill="#334155">· Copy : 단순 비트 복사로 이동 대신 복제 수행</text>
+  <text x="348" y="150" font-size="11" fill="#6d28d9">≈ C++ 복사 생성자 / POD 값 복제</text>
+
+  <rect x="644" y="56" width="296" height="114" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="660" y="82" font-family="'D2Coding', monospace" font-size="13.5" font-weight="800" fill="#b91c1c">③ Drop (자동 소멸자)</text>
+  <text x="660" y="106" font-size="11.5" fill="#334155">· 스코프 } 종료 시 메모리·파일·소켓·뮤텍스 자동 반납</text>
+  <text x="660" y="128" font-size="11.5" fill="#334155">· 직접 호출 금지 (조기 해제는 mem::drop(v) 함수)</text>
+  <text x="660" y="150" font-size="11" fill="#991b1b">≈ C++ ~Destructor(RAII), Python with 문</text>
+
+  <rect x="20" y="184" width="296" height="114" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="36" y="210" font-family="'D2Coding', monospace" font-size="13.5" font-weight="800" fill="#b45309">④ From&lt;T&gt; · Into&lt;U&gt;</text>
+  <text x="36" y="234" font-size="11.5" fill="#334155">· 실패 없는 안전한 타입 변환 규약</text>
+  <text x="36" y="256" font-size="11.5" fill="#334155">· From 만 구현하면 반대 방향 Into 는 자동 제공!</text>
+  <text x="36" y="278" font-size="11" fill="#92400e">※ ? 연산자의 자동 에러 타입 변환에 핵심 활용</text>
+
+  <rect x="332" y="184" width="296" height="114" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="348" y="210" font-family="'D2Coding', monospace" font-size="13.5" font-weight="800" fill="#0f766e">⑤ Deref (역참조 강제 변환)</text>
+  <text x="348" y="234" font-size="11.5" fill="#334155">· 스마트 포인터를 일반 참조처럼 쓰게 해 주는 규약</text>
+  <text x="348" y="256" font-size="11.5" fill="#334155">· &amp;String ➔ &amp;str, &amp;Vec&lt;T&gt; ➔ &amp;[T] 자동 변환</text>
+  <text x="348" y="278" font-size="11" fill="#115e59">≈ C++ operator* 오버로딩</text>
+
+  <rect x="644" y="184" width="296" height="114" rx="10" fill="#f0fdf4" stroke="#059669" stroke-width="1.8"/>
+  <text x="660" y="210" font-family="'D2Coding', monospace" font-size="13.5" font-weight="800" fill="#065f46">⑥ Iterator (지연 순회)</text>
+  <text x="660" y="234" font-size="11.5" fill="#334155">· fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt; 단 하나만 구현</text>
+  <text x="660" y="256" font-size="11.5" fill="#334155">· map, filter, zip, fold, collect 70여 메서드 공짜 획득!</text>
+  <text x="660" y="278" font-size="11" fill="#047857">≈ Python 제너레이터 + Java Stream (단, 비용 0!)</text>
+
+  <!-- 하단 지연 평가 파이프라인 -->
+  <rect x="20" y="314" width="920" height="106" rx="11" fill="#0f172a"/>
+  <text x="40" y="342" font-size="13" font-weight="800" fill="#fde047">제로 코스트 지연(Lazy) 이터레이터 융합 — 중간 임시 배열 할당 0회!</text>
+  <text x="40" y="370" font-family="'D2Coding', monospace" font-size="12.2" fill="#cbd5e1">let sum: i32 = v.<tspan fill="#93c5fd">iter</tspan>().<tspan fill="#93c5fd">filter</tspan>(|&amp;&amp;x| x &gt; 0).<tspan fill="#93c5fd">map</tspan>(|&amp;x| x * 2).<tspan fill="#86efac">sum</tspan>();</text>
+  <text x="40" y="398" font-size="11.4" fill="#94a3b8">어댑터(filter·map)는 아무 일도 안 하다가 소비 메서드(sum·collect)를 만날 때 단 한 번의 기계어 루프로 합쳐져 실행됨</text>
+</svg>

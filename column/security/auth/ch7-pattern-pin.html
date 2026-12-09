@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 보안, 인증, 패턴인증, PIN, 6자리비밀번호, Device Binding, Rate Limiting, TEE, RPMB, 스머지공격">
+  <meta author="iseohyun">
+
+  <title>7장. 패턴인증과 6자리 PIN(Device Binding &amp; Throttling): 보안 컨설팅 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <script src="/modules/script.js" defer></script>
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/security/slides-security.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+
+<body>
+  <tags>보안, 인증, 패턴인증, PIN, 6자리비밀번호, 조합론, 엔트로피, Device Binding, TEE, RPMB, 스머지공격</tags>
+  <article>
+    <div class="slides-doc" data-page="security-auth-ch7" lang="ko">
+      <h1 class="sl-chapter">7장. 패턴인증과 6자리 PIN (Device Binding &amp; Throttling)</h1>
+
+      <!-- 7-1. 조합론적 키 공간과 실제 분포 편향 -->
+      <section id="c7-s1" data-title="7-1 패턴과 PIN의 조합론적 엔트로피 분석">
+        <h2>패턴인증과 6자리 PIN의 조합론적 엔트로피</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">7-1</b>7장. 패턴인증과 PIN · 수학적 공간 분석</span>
+                <div class="slide-title" role="heading" aria-level="3">389,112가지 패턴 vs 1,000,000가지 6자리 PIN의 진실</div>
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c7-pattern">
+                  <h4>3×3 패턴인증의 그래프 조합론</h4>
+                  <div class="formula">
+                    |Ω<sub>pattern</sub>| = Σ<sub>L=4..9</sub> N(L) = 389,112 &nbsp; (≈ 18.57 bits)
+                  </div>
+                  <ul>
+                    <li>제약 조건: 최소 4노드, 재방문 불가, 중간 노드 미방문 시 건너뛰기 불가(예: 1→3은 2를 이미 지나야 가능)</li>
+                    <li>실증 연구(Marte Løge 등): 사용자의 <b>44%가 좌상단(1번)에서 시작</b>, 77%가 네 모서리 시작, 평균 길이 5 미만</li>
+                    <li><b>실질 추측 엔트로피</b>: 상위 10~20개 패턴(L, Z, M, S 형태)이 전체의 상당 비중 차지 → <b>유효 강도 ≈ 10~12 bits</b></li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c7-pin">
+                  <h4>6자리 숫자 PIN의 엔트로피와 온라인 안전 조건</h4>
+                  <div class="formula">
+                    |Ω<sub>PIN6</sub>| = 10<sup>6</sup> = 1,000,000 &nbsp; (≈ 19.93 bits)<br>
+                    P<sub>success</sub>(k회 시도) = k / 10<sup>6</sup> &nbsp; ⇒ &nbsp; k=5일 때 0.0005%
+                  </div>
+                  <ul>
+                    <li>오프라인 크래킹(10<sup>6</sup>회)은 일반 PC로 <b>0.001초</b> 만에 전수 탐색 완료 → 단독 비밀번호로는 절대 사용 불가</li>
+                    <li>안전성이 성립하는 유일한 수학적 전제: <b>오프라인 공격 원천 차단 + 온라인 시도 횟수 k ≤ 5 엄격 제한</b></li>
+                    <li>생일·반복 숫자(123456, 000000) 차단 필터 적용 시 실제 추측 확률 감소</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p>6자리 숫자나 3×3 패턴은 전통적인 비밀번호 기준(최소 80~128비트)으로 보면 터무니없이 좁은 공간입니다. 오프라인에서 해시를 돌리면 1밀리초도 안 되어 뚫립니다.</p>
+          <p data-cue="c7-pattern:box">특히 <b>안드로이드 3×3 패턴</b>은 그래프 이론상 유효 경로가 정확히 <b>389,112개(약 18.57비트)</b>이지만, 실제 인간은 글씨를 쓰듯 왼쪽 위 모서리에서 시작해 Z자나 L자를 그리는 강한 편향을 보입니다. 이 때문에 실질 추측 강도는 4자리 PIN보다도 낮은 경우가 많습니다.</p>
+          <p data-cue="c7-pin:box">그럼에도 <b>6자리 PIN</b>이 금융·핀테크 표준이 될 수 있었던 수학적 이유는 단순합니다. <mark>공격자가 오프라인 브루트포스를 아예 시도할 수 없도록 기기 하드웨어에 묶고, 온라인 시도 횟수를 5회로 제한하면 성공 확률이 20만 분의 1(0.0005%) 이하로 떨어지기 때문</mark>입니다.</p>
+        </div>
+      </section>
+
+      <!-- 7-2. 하드웨어 바인딩과 변조 불가 실패 카운터 (TEE / RPMB) -->
+      <section id="c7-s2" data-title="7-2 하드웨어 바인딩과 TEE·RPMB 카운터">
+        <h2>하드웨어 바인딩(Device Binding)과 TEE·RPMB 메커니즘</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">7-2</b>7장. 패턴인증과 PIN · 하드웨어 신뢰 뿌리</span>
+                <div class="slide-title" role="heading" aria-level="3">어떻게 5회 오류 제한을 공격자가 리셋하지 못하게 막는가</div>
+              </div>
+              <div class="sec-proto" data-key="c7-hw">
+                <div class="sec-step">
+                  <span class="step-no">STEP 1 · 키 파생</span>
+                  <b>Hardware UID 결합</b>
+                  <p><code>K = KDF(PIN, Salt, Hardware_UID)</code>. 칩셋 내부 퓨즈(UID)는 OS도 읽지 못하므로 디스크 복제 후 외부 크래킹 불가</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 2 · 격리 검증</span>
+                  <b>TEE / Secure Enclave</b>
+                  <p>PIN 검증은 일반 OS 커널이 아닌 격리된 보안 프로세서(Gatekeeper / SEP) 내부에서만 실행</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 3 · 롤백 방어</span>
+                  <b>RPMB 단조 카운터</b>
+                  <p>실패 횟수를 <b>RPMB(Replay Protected Memory Block)</b>에 기록 → 플래시 메모리 스냅샷 복원(롤백)으로 카운터 초기화 차단</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 4 · 지수 백오프</span>
+                  <b>지연 및 키 소거</b>
+                  <p>실패 누적 시 지수 지연(30s→1m→5m→1h) 적용 및 임계치 초과 시 <b>키 즉시 폐기(Wipe)</b></p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c7-fintech">
+                <span class="sec-mech-tag">핀테크 앱 구조</span>
+                <span>모바일 뱅킹의 6자리 PIN은 <b>기기 키스토어에 바인딩된 비밀키(소유)</b>를 잠금 해제하거나, 서버의 <b>HSM 카운터</b>와 연동되어 5회 실패 시 기기 토큰을 즉시 무효화</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p>여기서 대학원 수준의 핵심 질문이 나옵니다. <b>"공격자가 스마트폰 플래시 메모리를 통째로 복사해 둔 뒤, PIN을 4번 틀릴 때마다 메모리를 원래대로 덮어쓰면(Rollback Attack) 5회 제한을 무한히 우회할 수 있지 않은가?"</b></p>
+          <p data-cue="c7-hw:box">이것을 막는 하드웨어 기술이 바로 <b>Hardware UID 결합</b>과 <b>RPMB(Replay Protected Memory Block)</b>입니다. 첫째, PIN 키 유도에 칩셋 물리 퓨즈에 박힌 UID를 섞어 다른 컴퓨터로 디스크를 옮겨도 복호화 자체가 안 되게 만듭니다. 둘째, <mark>실패 카운터를 eMMC/UFS의 HMAC 인증 단조 증가 영역(RPMB)에 저장해 메모리 스냅샷 롤백을 하드웨어 레벨에서 차단</mark>합니다.</p>
+          <p data-cue="c7-fintech:box">금융 앱의 6자리 간편비밀번호 역시 서버 측 HSM 카운터와 기기 고유 키를 결합해, 5회 틀리면 해당 기기의 인증 토큰 자체를 영구 폐기하는 방식으로 10<sup>6</sup> 공간의 약점을 보완합니다.</p>
+        </div>
+      </section>
+
+      <!-- 7-3. 물리적·사이드채널 공격 모델 -->
+      <section id="c7-s3" data-title="7-3 물리적 공격: 스머지, 숄더서핑, 사이드채널">
+        <h2>공격 모델: 암호학을 우회하는 물리적 관찰 공격</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">7-3</b>7장. 패턴인증과 PIN · 위협 분석</span>
+                <div class="slide-title" role="heading" aria-level="3">하드웨어를 완벽히 막아도 '인간의 눈과 손가락 흔적'이 뚫린다</div>
+              </div>
+              <div class="sec-proto is-3" data-key="c7-phys">
+                <div class="sec-step">
+                  <span class="step-no">공격 1 · 지문 궤적</span>
+                  <b>스머지 공격 (Smudge Attack)</b>
+                  <p>정전식 터치스크린의 유분(피지) 흔적을 사선 조명·촬영으로 분석 → 특히 <b>패턴인증</b>은 시작점·방향·교차점이 그대로 노출</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">공격 2 · 시각적 엿보기</span>
+                  <b>Shoulder Surfing &amp; 열화상</b>
+                  <p>공공장소에서 어깨너머 육안·CCTV 관찰(PIN 6자리 1초 만에 암기 가능). 직후 <b>적외선 열화상 카메라</b>로 눌린 키패드 순서(잔열 감쇠) 복원</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">공격 3 · 센서 사이드채널</span>
+                  <b>가속도계·자이로 추론</b>
+                  <p>모바일 백그라운드 앱이 권한 없이 읽을 수 있는 IMU(자이로/가속도) 미세 기울기 변화로 터치 좌표(PIN 숫자) 머신러닝 추정</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c7-def">
+                <span class="sec-mech-tag">방어 기법</span>
+                <span>금융 앱의 <b>가상 보안 키패드(배열 랜덤 셔플)</b>는 스머지·열화상·고정 좌표 사이드채널을 방어하지만, 화면을 직접 보는 숄더서핑은 완전히 막지 못함</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c7-phys:box">TEE와 RPMB로 오프라인 크래킹을 막아냈지만, 패턴과 PIN은 입력 동작 자체가 화면 위에 크게 드러난다는 치명적 물리 약점을 가집니다. <b>스머지 공격</b>(Aviv et al., WOOT)은 화면에 남은 손가락 유분 궤적만으로 높은 확률로 패턴을 복원하며, <b>열화상 공격</b>은 입력 직후 30초 내 잔열의 온도 구배로 PIN의 누른 순서까지 알아냅니다.</p>
+          <p data-cue="c7-def:box">한국 금융 앱들이 매번 숫자 배열이 바뀌는 <b>가상 보안 키패드</b>를 띄우는 이유가 바로 고정 좌표 기반의 스머지·열화상·악성 오버레이 공격을 방어하기 위해서입니다. 그러나 공공장소에서의 직접적인 엿보기(Shoulder Surfing) 앞에서는 여전히 취약합니다.</p>
+        </div>
+      </section>
+
+      <!-- 7-4. 장단점·한계점 및 컨설팅 설계 기준 -->
+      <section id="c7-s4" data-title="7-4 장단점 · 한계점 및 설계 기준">
+        <h2>장단점 · 한계점 및 컨설팅 설계 기준</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">7-4</b>7장. 패턴인증과 PIN · 종합 평가</span>
+                <div class="slide-title" role="heading" aria-level="3">기기 바인딩 없이는 절대 성립하지 않는 편의성 타협 모델</div>
+              </div>
+              <div class="sec-grid">
+                <div class="sec-card is-pro" data-key="c7-pro">
+                  <div class="sec-card-head"><span>장점</span><span class="sec-badge">PROS</span></div>
+                  <ul>
+                    <li>모바일 터치 환경에서 최고의 입력 속도 및 한 손 조작 UX</li>
+                    <li>TEE/RPMB·서버 카운터 결합 시 온라인 무차별 대입 효과적 차단</li>
+                    <li>생체인증 실패 시 가장 자연스러운 로컬 대체 수단(Fallback)</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-con" data-key="c7-con">
+                  <div class="sec-card-head"><span>단점</span><span class="sec-badge">CONS</span></div>
+                  <ul>
+                    <li>기기 바인딩 구조상 스마트폰 교체·앱 재설치마다 본인확인 재등록 필수</li>
+                    <li>패턴은 편향성이 극심해 금융권 고위험 인증 수단으로는 부적합</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-limit" data-key="c7-limit">
+                  <div class="sec-card-head"><span>근본 한계</span><span class="sec-badge">LIMIT</span></div>
+                  <ul>
+                    <li><b>물리적 엿보기(Shoulder Surfing) + 기기 절도</b> 조합 시 단말·계정 동시 장악</li>
+                    <li>키 공간 자체의 낮은 엔트로피(≤20 bits) → 반드시 하드웨어/서버 시도 제한에 종속</li>
+                  </ul>
+                  <p class="sec-sub">컨설팅 기준: 금융 앱은 패턴 지양, 6자리 랜덤 키패드 PIN + 기기 바인딩 + 5회 잠금 필수</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c7-pro:box">6자리 PIN은 "기기 소유 + 짧은 지식 + 하드웨어 시도 제한"이라는 세 박자가 맞물릴 때 비로소 금융 수준의 실용 보안을 달성합니다.</p>
+          <p data-cue="c7-con:box">반면 패턴인증은 스머지 공격과 극단적인 시작점 편향 때문에, 컨설팅 관점에서는 <b>결제·이체 인증 수단으로 채택하지 않는 것</b>이 원칙입니다.</p>
+          <p data-cue="c7-limit:box">특히 카페에서 PIN을 훔쳐본 뒤 스마트폰을 훔치는 공격(최근 iOS 도난 기기 보호 기능이 생긴 배경)을 원천 차단하려면, 화면에 아무것도 입력하지 않는 8장의 <b>생체인증</b>이 필요해집니다.</p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 7장 심화 초안</p>
+        </div>
+      </section>
+
+      <nav class="sec-nav-bar" aria-label="장 이동">
+        <a href="/column/security/auth/ch6-vault.html">← 6장. 비밀저장공간</a>
+        <a href="/column/security/auth/ch8-biometrics.html">8장. 생체인증 →</a>
+      </nav>
+    </div>
+  </article>
+</body>
+
+</html>

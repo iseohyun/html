@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<html lang="ko">
 
 <head>
   <meta charset="UTF-8" lang="ko">
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta keywords="iseohyun, 튜토리얼, C, 문법, 제어문">
+  <meta keywords="iseohyun, 튜토리얼, C, 문법, 제어문, 분기문, 반복문, if, switch, for, while, break, continue">
   <meta author="iseohyun">
 
   <!-- 페이지 타이틀 -->
@@ -20,203 +21,426 @@
     gtag('config', 'G-453XSP5W9M');
   </script>
 
-  <!-- 목차 생성 -->
-  <script src="/modules/script.js" defer></script>
+  <!-- 목차 및 공통 모듈 -->
+  <script src="/modules/script.js?v=20261127v1" defer></script>
 
   <!-- 공통스킨 -->
   <style type="text/css">
-    @import url("/style.css");
-
-    .comment {
-      width: 95%;
-      font-size: 0.8em;
-      margin: 0 auto;
-      line-height: 1.5em;
-    }
-
-    .all-center td {
-      text-align: center !important;
-    }
+    @import url("/style.css?v=20261127v1");
   </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261127v1">
+  <link rel="stylesheet" href="/engineering/language/slides-lang.css?v=20261127v1">
+  <script src="/modules/features/slides.js?v=20261127v1" defer></script>
 </head>
 
 <body>
+  <tags>C, Coding, 코딩, C언어, 제어문, 분기문, 반복문, if, switch, for, while, do-while, break, continue, goto</tags>
   <article>
-
-    <h1>용어(term)</h1>
     <style>
-      #term tr>td:nth-child(1),
-      #term tr>td:nth-child(2) {
-        white-space: nowrap;
+      /* 제어문 단원 전용 스타일 (.slides-doc 내부 격리) */
+      @container sl-slide (min-width: 561px) {
+        .slides-doc .slide-body {
+          padding: 2.3cqw 3.4cqw 2.1cqw;
+          gap: 1.15cqw;
+        }
+        .slides-doc .slide-title {
+          font-size: 1.54em;
+        }
+        .slides-doc .points {
+          font-size: 0.92em;
+          gap: 0.22em;
+        }
       }
 
-      #term td {
-        white-space: normal;
-        word-break: break-word;
-        padding: 5px !important;
-        line-height: 1.5em;
+      /* 2p 반복문 i = 1..5 트랙 시각화 */
+      .slides-doc .ct-track {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.35cqw;
       }
 
-      #term td:last-child {
-        text-align: left;
+      .slides-doc .ct-cell {
+        border-radius: 6px;
+        border: 1.4px solid var(--c-line);
+        background: var(--c-bg);
+        padding: 0.28cqw 0.2cqw;
+        text-align: center;
+        font-family: 'D2Coding', 'Consolas', monospace;
+        display: flex;
+        flex-direction: column;
+        gap: 0.08cqw;
+        transition: all 0.2s ease;
+      }
+
+      .slides-doc .ct-cell b {
+        font-size: 0.84em;
+        font-weight: 900;
+      }
+
+      .slides-doc .ct-cell span {
+        font-size: 0.64em;
+        color: var(--c-muted);
+      }
+
+      .slides-doc .ct-cell.is-cur {
+        border-color: #2563eb;
+        background: rgba(37, 99, 235, 0.14);
+        transform: translateY(-1px);
+      }
+
+      .slides-doc .ct-cell.is-printed {
+        border-color: #059669;
+        background: rgba(5, 150, 105, 0.13);
+      }
+
+      .slides-doc .ct-cell.is-printed span {
+        color: #059669;
+        font-weight: 800;
+      }
+
+      .slides-doc .ct-cell.is-skipped {
+        border-style: dashed;
+        border-color: #d97706;
+        background: rgba(234, 88, 12, 0.11);
+      }
+
+      .slides-doc .ct-cell.is-skipped span {
+        color: #d97706;
+        font-weight: 800;
+      }
+
+      .slides-doc .ct-cell.is-broken {
+        border-color: #dc2626;
+        background: rgba(220, 38, 38, 0.15);
+      }
+
+      .slides-doc .ct-cell.is-broken span {
+        color: #dc2626;
+        font-weight: 800;
+      }
+
+      .slides-doc .l-att-body .simple-box {
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--sunken);
+      }
+
+      .slides-doc .l-att-body table.syntax-grid td {
+        font-family: 'D2Coding', 'Consolas', monospace;
+        font-size: 0.86em;
+        line-height: 1.42;
+        white-space: pre-wrap;
+        vertical-align: top;
+      }
+
+      @container sl-slide (max-width: 560px) {
+        .slides-doc .l-ctrl-bar,
+        .slides-doc .l-btns {
+          flex-wrap: wrap;
+        }
+        .slides-doc .l-sim-line.is-active {
+          background: rgba(37, 99, 235, 0.35);
+        }
       }
     </style>
-    <table id="term">
-      <thead>
-        <tr>
-          <td>용어</td>
-          <td>한국어</td>
-          <td>의미</td>
-        </tr>
-      </thead>
-      <tr>
-        <td>branch</td>
-        <td>분기</td>
-        <td>주어진 조건에 따라 코드의 실행 흐름이 변환 되는 지점 또는 현상</td>
-      </tr>
-      <tr>
-        <td>loop</td>
-        <td>반복문</td>
-        <td>순차적 흐름에서 반복이 진행된다는 것은 코드블럭의 종단에 최초로 회귀하는 분기가 존재하기 때문입니다. 만약 이 조건에 설계오류(버그)가 있다면, 무한루프에 빠집니다.</td>
-      </tr>
-      <tr>
-        <td>body</td>
-        <td>내용</td>
-        <td>코드블럭에 들어가는 내용을 의미합니다.</td>
-      </tr>
-    </table>
 
-    <h1>분기문</h1>
-    <ul>
-      <li>제어(반복)조건이 참이면 내용을 수행</li>
-    </ul>
+    <div class="slides-doc" data-page="c-control" lang="ko">
+      <h1 class="sl-chapter">제어문 — 분기와 반복의 실행 흐름</h1>
 
-    <style>
-      table.all-left>tbody td {
-        text-align: left !important;
-        padding: 15px;
-        line-height: 1.3em;
-      }
-    </style>
-    <table class="all-left">
-      <thead>
-        <tr>
-          <td>제어문</td>
-          <td>반복문</td>
-          <td>강제이동</td>
-        </tr>
-      </thead>
-      <tr>
-        <td valign="top">
-          if(제어조건){<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}
-        </td>
-        <td valign="top">while(반복조건)
-          {<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}
-        </td>
-        <td valign="top">
-          {<br>&nbsp;&nbsp;&nbsp;break;<br>}
-        </td>
-      </tr>
-      <tr>
-        <td valign="top">
-          if(제어조건){<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}else{<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}
-        </td>
-        <td valign="top">do
-          {<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}
-          while(반복조건);</td>
-        <td valign="top">
-          {<br>&nbsp;&nbsp;&nbsp;continue;<br>}
-        </td>
-      </tr>
-      <tr>
-        <td valign="top">
-          if(제어조건1){<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}else
-          if(제어조건2){<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}else
-          if(제어조건3){<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}else
-          if(제어조건4){<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}else
-          if(제어조건5){<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}
-        </td>
-        <td valign="top">for(초기값;반복조건;증감)
-          {<br>&nbsp;&nbsp;&nbsp;&hellip;<br>}
-        </td>
-        <td valign="top">goto
-          레이블명;<br>&nbsp;&nbsp;&nbsp;&hellip;<br>&nbsp;&nbsp;&nbsp;&hellip;<br>&nbsp;&nbsp;&nbsp;&hellip;<br>레이블
-          :<br>&nbsp;&nbsp;&nbsp;&hellip;</td>
-      </tr>
-    </table>
-    <h2>if</h2>
-    <p>
-      컴퓨터의 파이프라인 작동동작을 이해할때, 일반적으로 분기문은 연산속도를 저하하는 요소로 받아들여집니다.
-      따라서 IF문을 최대한 자제하는 것이 성능향상에 도움이 됩니다. 예를 들어:
-    </p>
-    <div class="blockquote-title">if문을 사용할 때</div>
-    <blockquote>
-      <pre>
-if (i & 1)
+      <!-- ==================== 1p. 조건 분기(if · switch · 삼항)와 CPU 파이프라인 분기 비용 ==================== -->
+      <section id="ct-s1" data-title="1 조건 분기와 CPU 파이프라인 분기 비용">
+        <h2>조건 분기와 CPU 파이프라인 분기 비용</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/c-control-branch.svg" data-img-caption="조건 분기(if · 삼항 · switch break/Fall-through)와 CPU 파이프라인 배열 최적화 비교">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">1</b>C 언어 · 제어문 · 분기 구조와 파이프라인 성능</span>
+                <div class="slide-title" role="heading" aria-level="3">조건 분기(<code>if</code> · 삼항 · <code>switch</code>)와 파이프라인 분기 비용</div>
+              </div>
+              <ul class="points">
+                <li data-key="ct1-branch"><b>분기 문법</b>: 단순 대입은 삼항 연산자(<code>? :</code>)로 줄이고, <code>switch</code>에서는 각 <code>case</code> 끝에 <code>break;</code>로 연속 수행 방지</li>
+                <li data-key="ct1-perf"><b>파이프라인 최적화</b>: 잦은 <code>if</code> 분기는 예측 실패 비용을 유발하므로 배열 조회(<code>g[i &amp; 1]</code>)로 대체 시 약 30~40% 단축</li>
+              </ul>
+
+              <div class="l-stage">
+                <svg class="l-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">
+                  <title>C 조건 분기(if · 삼항 · switch break/Fall-through)와 CPU 파이프라인 분기 비용 비교</title>
+                  <desc>좌측은 if-else 양갈래 분기, 삼항 연산자 축약, switch-case에서 break 유무에 따른 즉시 탈출과 연속 실행(Fall-through) 경로를 비교하고, 우측은 CPU 파이프라인 분기 예측 실패 비용과 배열 조회(c = g[i &amp; 1])를 통한 30~40% 성능 단축을 도식화합니다.</desc>
+                  <defs>
+                    <filter id="ctb-in-shadow" x="-3%" y="-4%" width="106%" height="110%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+                    </filter>
+                    <marker id="ctb-in-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#059669"/>
+                    </marker>
+                    <marker id="ctb-in-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#dc2626"/>
+                    </marker>
+                    <clipPath id="ctb-in-clip-l"><rect x="14" y="14" width="458" height="392" rx="12"/></clipPath>
+                    <clipPath id="ctb-in-clip-r"><rect x="488" y="14" width="458" height="392" rx="12"/></clipPath>
+                  </defs>
+
+                  <rect width="960" height="420" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+                  <g clip-path="url(#ctb-in-clip-l)" filter="url(#ctb-in-shadow)">
+                    <rect x="14" y="14" width="458" height="392" fill="#ffffff"/>
+                    <rect x="14" y="14" width="458" height="36" fill="#dbeafe"/>
+                  </g>
+                  <rect data-key="ct1-flow" x="14" y="14" width="458" height="392" rx="12" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+                  <text x="28" y="37" font-size="13.6" font-weight="800" fill="#1e3a8a">조건 분기 구조 — if · 삼항 · switch-case</text>
+
+                  <rect data-key="ct1-ifelse" x="28" y="60" width="430" height="122" rx="9" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+                  <rect x="38" y="69" width="142" height="20" rx="10" fill="#2563eb"/>
+                  <text x="109" y="83" text-anchor="middle" font-size="10.4" font-weight="800" fill="#ffffff">① if-else 와 삼항 연산자</text>
+                  <text x="446" y="83" text-anchor="end" font-size="10" font-weight="700" fill="#1d4ed8">조건이 참(≠0)일 때 블록 수행</text>
+
+                  <polygon points="108,98 164,122 108,146 52,122" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+                  <text x="108" y="126" text-anchor="middle" class="mono" font-size="11.2" font-weight="800" fill="#1e3a8a">A &gt; B ?</text>
+                  <line x1="164" y1="114" x2="206" y2="106" stroke="#059669" stroke-width="1.8" marker-end="url(#ctb-in-arr-green)"/>
+                  <line x1="164" y1="130" x2="206" y2="140" stroke="#dc2626" stroke-width="1.8" marker-end="url(#ctb-in-arr-red)"/>
+                  <text x="182" y="103" font-size="9.5" font-weight="800" fill="#059669">참</text>
+                  <text x="180" y="150" font-size="9.5" font-weight="800" fill="#dc2626">거짓</text>
+
+                  <rect x="212" y="96" width="96" height="24" rx="5" fill="#ecfdf5" stroke="#34d399"/>
+                  <text x="260" y="112" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#065f46">max = A;</text>
+                  <rect x="212" y="128" width="96" height="24" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+                  <text x="260" y="144" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#991b1b">max = B;</text>
+
+                  <rect x="318" y="96" width="130" height="56" rx="6" fill="#0f172a"/>
+                  <text x="383" y="115" text-anchor="middle" font-size="9.8" font-weight="700" fill="#94a3b8">동일한 3항 연산 축약</text>
+                  <text x="383" y="137" text-anchor="middle" class="mono" font-size="10.8" font-weight="800" fill="#fde047">(A&gt;B) ? A : B</text>
+
+                  <text x="243" y="172" text-anchor="middle" font-size="10.2" fill="#475569">단순 대입 분기는 <tspan class="mono" font-weight="700">(조건) ? 참값 : 거짓값</tspan> 한 줄로 간결하게 표현 가능</text>
+
+                  <rect data-key="ct1-switch" x="28" y="192" width="430" height="202" rx="9" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+                  <rect x="38" y="201" width="174" height="20" rx="10" fill="#ea580c"/>
+                  <text x="125" y="215" text-anchor="middle" font-size="10.4" font-weight="800" fill="#ffffff">② switch(Input) 와 break 역할</text>
+                  <text x="446" y="215" text-anchor="end" font-size="10" font-weight="700" fill="#9a3412">if-else 와 실제 동작 100% 동일</text>
+
+                  <rect x="42" y="232" width="232" height="42" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
+                  <text x="54" y="250" class="mono" font-size="11" font-weight="800" fill="#9a3412">case 1: printf("1 입력");</text>
+                  <text x="54" y="266" class="mono" font-size="10.6" font-weight="800" fill="#059669">        break; <tspan font-family="'Pretendard', sans-serif" font-size="9.8" fill="#047857">(있으면 즉시 탈출)</tspan></text>
+
+                  <rect x="42" y="286" width="232" height="42" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
+                  <text x="54" y="304" class="mono" font-size="11" font-weight="800" fill="#9a3412">case 2: printf("2 입력");</text>
+                  <text x="54" y="320" class="mono" font-size="10.6" font-weight="800" fill="#059669">        break;</text>
+
+                  <rect x="42" y="340" width="232" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                  <text x="54" y="362" class="mono" font-size="11" font-weight="800" fill="#475569">default: printf("오류");</text>
+
+                  <path d="M274,258 L392,258 L392,368" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#ctb-in-arr-green)"/>
+                  <rect x="302" y="240" width="128" height="20" rx="10" fill="#ecfdf5" stroke="#34d399"/>
+                  <text x="366" y="254" text-anchor="middle" font-size="9.8" font-weight="800" fill="#065f46">✓ break; ➔ 블록 탈출</text>
+
+                  <line x1="158" y1="274" x2="158" y2="285" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="3 2" marker-end="url(#ctb-in-arr-red)"/>
+                  <rect x="284" y="286" width="162" height="62" rx="7" fill="#fef2f2" stroke="#f87171"/>
+                  <text x="365" y="305" text-anchor="middle" font-size="10.3" font-weight="800" fill="#991b1b">⚠ break; 누락 시 주의!</text>
+                  <text x="365" y="322" text-anchor="middle" font-size="9.8" fill="#7f1d1d">멈추지 않고 아래 case 2까지</text>
+                  <text x="365" y="338" text-anchor="middle" font-size="9.8" font-weight="700" fill="#dc2626">연속 수행 (Fall-through)</text>
+
+                  <text x="392" y="384" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">switch 종료 지점</text>
+
+                  <g clip-path="url(#ctb-in-clip-r)" filter="url(#ctb-in-shadow)">
+                    <rect x="488" y="14" width="458" height="392" fill="#ffffff"/>
+                    <rect x="488" y="14" width="458" height="36" fill="#ede9fe"/>
+                  </g>
+                  <rect data-key="ct1-pipe" x="488" y="14" width="458" height="392" rx="12" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+                  <text x="502" y="37" font-size="13.6" font-weight="800" fill="#4c1d95">CPU 파이프라인 분기 비용과 배열 최적화</text>
+
+                  <rect data-key="ct1-hazard" x="502" y="60" width="430" height="118" rx="9" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5"/>
+                  <text x="514" y="81" font-size="11.4" font-weight="800" fill="#4c1d95">왜 if 분기문이 잦으면 연산 속도가 느려질까?</text>
+
+                  <g class="mono" font-size="10.4" font-weight="800" text-anchor="middle">
+                    <rect x="514" y="92" width="76" height="28" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
+                    <text x="552" y="110" fill="#1e3a8a">Fetch</text>
+                    <rect x="598" y="92" width="76" height="28" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
+                    <text x="636" y="110" fill="#1e3a8a">Decode</text>
+                    <rect x="682" y="92" width="84" height="28" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+                    <text x="724" y="110" fill="#92400e">if 분기?</text>
+                    <rect x="774" y="92" width="144" height="28" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-dasharray="4 2"/>
+                    <text x="846" y="110" fill="#991b1b">✕ 예측 실패 Flush!</text>
+                  </g>
+                  <text x="514" y="142" font-size="10.3" fill="#334155">· CPU는 다음 명령어를 미리 끌어와 겹쳐 실행(파이프라인)합니다.</text>
+                  <text x="514" y="160" font-size="10.3" font-weight="700" fill="#b91c1c">· 분기 예측이 빗나가면 미리 읽은 명령어를 버려야 해 속도 저하가 발생합니다.</text>
+
+                  <rect data-key="ct1-bench" x="502" y="190" width="430" height="204" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                  <text x="516" y="212" font-size="11.6" font-weight="800" fill="#0f172a">홀짝 문자 대입 10억 회(10⁹) 반복 실측 비교 (minGW)</text>
+
+                  <rect x="516" y="224" width="402" height="58" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+                  <text x="528" y="243" class="mono" font-size="10.8" font-weight="800" fill="#991b1b">if (i &amp; 1) c = 'A'; else c = 'B';</text>
+                  <rect x="528" y="252" width="268" height="18" rx="9" fill="#ef4444"/>
+                  <text x="906" y="265" text-anchor="end" class="mono" font-size="12" font-weight="900" fill="#b91c1c">0.71초 <tspan font-size="9.5" fill="#64748b">(기준)</tspan></text>
+
+                  <rect x="516" y="290" width="402" height="62" rx="7" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+                  <text x="528" y="309" class="mono" font-size="10.8" font-weight="800" fill="#065f46">c = g[i &amp; 1]; <tspan font-family="'Pretendard', sans-serif" font-size="10" fill="#047857">// char g[2] = {'B', 'A'}; 메모리 희생</tspan></text>
+                  <rect x="528" y="319" width="185" height="18" rx="9" fill="#059669"/>
+                  <text x="906" y="332" text-anchor="end" class="mono" font-size="12" font-weight="900" fill="#065f46">0.49초 <tspan font-size="9.8">(-31% 단축!)</tspan></text>
+
+                  <text x="516" y="370" font-size="10.1" font-weight="700" fill="#334155">· 산술(%)보다 비트(&amp;) 연산이, 분기(if)보다 배열 처리가 유리 (약 30~40% 차이)</text>
+                  <text x="516" y="386" font-size="9.8" fill="#64748b">※ 단, 컴파일러 최적화 옵션과 실제 명령어 조합에 따라 결과는 달라질 수 있음</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="script">
+          <p>
+            <span class="sent" data-cue="ct1-branch:check ct1-flow:box ct1-ifelse:box" data-say="첫 번째 슬라이드는 조건에 따라 실행 경로를 가르는 분기문과 하드웨어 파이프라인 관점의 성능 차이를 다룹니다.">첫 번째 슬라이드는 조건에 따라 실행 경로를 가르는 분기문과 CPU 파이프라인 관점의 성능 차이를 다룹니다.</span>
+            <span class="sent" data-cue="ct1-ifelse:box ct1-switch:box" data-say="단순한 이프 엘스 대입은 물음표와 콜론을 쓰는 삼항 연산자 한 줄로 줄일 수 있고, 이프와 실제 동작이 백 퍼센트 동일한 스위치 문에서는 각 케이스 끝에 브레이크를 꼭 적어야 아래 케이스까지 연속으로 수행되는 실수를 막을 수 있습니다.">단순한 <code>if-else</code> 대입은 3항 연산자(<code>(A&gt;B)? A:B</code>)로 간결히 줄일 수 있고, <code>if</code>와 실제 동작이 100% 동일한 <code>switch</code> 문에서는 <code>break;</code>가 없으면 아래 <code>case</code>까지 계속 수행(Fall-through)되므로 주의해야 합니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="ct1-perf:check ct1-pipe:box ct1-hazard:box" data-say="오른쪽 도식처럼 현대 시피유는 명령어를 미리 끌어와 파이프라인으로 처리하는데, 이프 분기 예측이 빗나가면 미리 읽어 둔 명령어를 비워야 해서 연산 속도가 떨어집니다.">오른쪽처럼 CPU 파이프라인 작동 원리상 잦은 <code>if</code> 분기는 예측 실패 시 파이프라인을 비워야 해 연산 속도를 저하시킵니다.</span>
+            <span class="sent" data-cue="ct1-bench:box" data-say="실제로 십억 번 반복 테스트에서 이프 분기 대신 작은 배열 인덱싱을 쓰면 영점칠일 초에서 영점사구 초로 약 삼십에서 사십 퍼센트나 빨라집니다. 다만 컴파일러 옵션과 명령어 조합에 따라 실제 성능은 달라질 수 있습니다."><mark>실제로 10억 번 반복 시 <code>if (i &amp; 1)</code>(<code>0.71초</code>) 대신 메모리를 조금 희생한 배열 조회 <code>c = g[i &amp; 1]</code>(<code>0.49초</code>)을 쓰면 약 30~40%의 성능 향상을 얻을 수 있습니다.</mark></span>
+          </p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 제어문·반복문·강제이동 전체 문법 표는 아래 첫 번째 첨부에서 한눈에 볼 수 있습니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 제어문 용어와 전체 문법 요약표</summary>
+            <div class="l-att-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>용어</th>
+                    <th>한국어</th>
+                    <th>의미</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="nowrap">branch</td>
+                    <td class="nowrap">분기</td>
+                    <td>주어진 조건에 따라 코드의 실행 흐름이 변환되는 지점 또는 현상</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">loop</td>
+                    <td class="nowrap">반복문</td>
+                    <td>순차적 흐름에서 반복이 진행된다는 것은 코드 블록의 종단에 최초로 회귀하는 분기가 존재하기 때문입니다. 만약 이 조건에 설계 오류(버그)가 있다면 무한루프에 빠집니다.</td>
+                  </tr>
+                  <tr>
+                    <td class="nowrap">body</td>
+                    <td class="nowrap">내용</td>
+                    <td>코드 블록(<code>{ }</code>)에 들어가는 내용을 의미합니다.</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <h3>제어문 · 반복문 · 강제이동 한눈 비교 (조건이 참이면 내용 수행)</h3>
+              <table class="syntax-grid">
+                <thead>
+                  <tr>
+                    <th>제어문 (분기문)</th>
+                    <th>반복문</th>
+                    <th>강제이동</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>if (제어조건) {
+  ...
+}</td>
+                    <td>while (반복조건) {
+  ...
+}</td>
+                    <td>{
+  break;
+}</td>
+                  </tr>
+                  <tr>
+                    <td>if (제어조건) {
+  ...
+} else {
+  ...
+}</td>
+                    <td>do {
+  ...
+} while (반복조건);</td>
+                    <td>{
+  continue;
+}</td>
+                  </tr>
+                  <tr>
+                    <td>if (제어조건1) {
+  ...
+} else if (제어조건2) {
+  ...
+} else if (제어조건3) {
+  ...
+} else if (제어조건4) {
+  ...
+} else if (제어조건5) {
+  ...
+}</td>
+                    <td>for (초기값; 반복조건; 증감) {
+  ...
+}</td>
+                    <td>goto 레이블명;
+  ...
+  ...
+레이블명:
+  ...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · if 분기문과 파이프라인 성능 최적화 (배열 조회 비교)</summary>
+            <div class="l-att-body">
+              <p>컴퓨터의 파이프라인 작동 동작을 이해할 때, 일반적으로 분기문은 연산 속도를 저하하는 요소로 받아들여집니다. 따라서 <code>if</code>문을 최대한 자제하는 것이 성능 향상에 도움이 됩니다. 예를 들어:</p>
+              <div class="blockquote-title">if문을 사용할 때</div>
+              <blockquote><pre>if (i &amp; 1)
 {
     c = 'A';
 }
 else
 {
     c = 'B';
-}</pre>
-    </blockquote>
+}</pre></blockquote>
 
-    <div class="blockquote-title">메모리 희생을 감수할 때</div>
-    <blockquote>
-      <pre>
-c = g[i & 1];</pre>
-    </blockquote>
-    두 연산을 10억번 반복 했을 때, minGW에서 약 0.71초와 0.49초의 결과가 나왔으며, GPT의 결론은 12.7초 : 9:7초가 나왔습니다. 이는 무려 30 ~ 40%에 해당하는 성능차이이며, 좀 더
-    복잡한 알고리즘의 경우 훨신 더 많은 차이를 보일 수 있습니다.
-    <div class="simple-box">
-      <p>
-        산술연산보다 비트연산이 빠르고, 분기연산보다 배열 처리가 빠르지만,
-        실제 명령어 조합에 따라 원하는 퍼포먼스가 발휘되지 않을 수 있습니다.
-        이는 명령어 조합이 (컴파일 옵션에 따라) 원하지 않는 방향으로 발현될 수 있다는 점을 시사합니다.
-      </p>
-    </div>
+              <div class="blockquote-title">메모리 희생을 감수할 때 (배열 조회)</div>
+              <blockquote><pre>const char g[2] = { 'B', 'A' };
+c = g[i &amp; 1];</pre></blockquote>
+              <p>두 연산을 10억 번 반복했을 때, minGW에서 약 <b>0.71초</b>와 <b>0.49초</b>의 결과가 나왔으며, 타 환경(GPT 비교) 결론에서도 <b>12.7초 : 9.7초</b>가 나왔습니다. 이는 무려 <b>30 ~ 40%</b>에 해당하는 성능 차이이며, 좀 더 복잡한 알고리즘의 경우 훨씬 더 많은 차이를 보일 수 있습니다.</p>
+              <div class="simple-box">
+                <p>산술연산보다 비트연산이 빠르고, 분기연산보다 배열 처리가 빠르지만, 실제 명령어 조합에 따라 원하는 퍼포먼스가 발휘되지 않을 수 있습니다. 이는 명령어 조합이 (컴파일 옵션에 따라) 원하지 않는 방향으로 발현될 수 있다는 점을 시사합니다.</p>
+              </div>
+            </div>
+          </details>
 
-    <h2>3항 연산</h2>
-    <p>
-      if문의 내용이 간단할 때, 간단하게 기술 할 수 있습니다.
-    </p>
-    <blockquote>
-      <pre>
-if(A>B) {
+          <details>
+            <summary>첨부 · 삼항 연산자와 switch-case (break 주의사항)</summary>
+            <div class="l-att-body">
+              <h3>3항 연산자</h3>
+              <p><code>if</code>문의 내용이 간단할 때, 한 줄로 간단하게 기술할 수 있습니다.</p>
+              <blockquote><pre>if (A &gt; B) {
   max = A;
-}else{
+} else {
   max = B;
-}</pre>
-    </blockquote>
+}</pre></blockquote>
+              <div class="blockquote-title">동일한 내용의 3항 연산자</div>
+              <blockquote><pre>max = (A &gt; B) ? A : B;</pre></blockquote>
 
-    <div class="blockquote-title">동일한 내용의 3항연산자</div>
-    <blockquote>
-      <pre>
-max = (A>B)? A:B;</pre>
-    </blockquote>
-
-    <h2>switch</h2>
-    <ul>
-      <li>if와 switch의 실제 동작은 100% 동일합니다.</li>
-      <li>case간에 구분은 break;문을 사용합니다.<br>만약 break;가 없다면 계속해서 수행합니다.</li>
-    </ul>
-    <blockquote>
-      <pre>
-if(Input == 1) {
+              <h3>switch 문</h3>
+              <ul>
+                <li><code>if</code>와 <code>switch</code>의 실제 동작은 100% 동일합니다.</li>
+                <li><code>case</code> 간의 구분은 <code>break;</code>문을 사용합니다. <b>만약 <code>break;</code>가 없다면 아래 <code>case</code>까지 계속해서 수행합니다.</b></li>
+              </ul>
+              <blockquote><pre>if (Input == 1) {
   printf("1이 입력되었습니다.");
-}else if(Input == 2){
+} else if (Input == 2) {
   printf("2가 입력되었습니다.");
-}else{
+} else {
   printf("입력값이 올바르지 않습니다.");
-}
-</pre>
-    </blockquote>
-
-    <div class="blockquote-title">동일한 내용의 switch</div>
-    <blockquote>
-      <pre>
-switch(Input) {
+}</pre></blockquote>
+              <div class="blockquote-title">동일한 내용의 switch</div>
+              <blockquote><pre>switch (Input) {
   case 1:
     printf("1이 입력되었습니다.");
     break;
@@ -225,85 +449,728 @@ switch(Input) {
     break;
   default:
     printf("입력값이 올바르지 않습니다.");
-}</pre>
-    </blockquote>
+}</pre></blockquote>
+            </div>
+          </details>
+        </div>
+      </section>
 
-    <h2>continue</h2>
-    <p>
-      해당 블럭({ })의 가장 마지막에 도착한 것으로 간주합니다.
-      예시에서, 나누어 떨어지지 않는 수는 continue에 의해서 건너뛰기 됩니다.
-    </p>
-    <blockquote>
-      <pre>
-for (int i = 0; i < 10; i++) {
+      <!-- ==================== 2p. 반복문 내부의 continue 건너뛰기와 break 즉시 탈출 시뮬레이터 ==================== -->
+      <section id="ct-s2" data-title="2 continue 건너뛰기와 break 탈출 시뮬레이터">
+        <h2>continue 건너뛰기와 break 탈출 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">2</b>C 언어 · 제어문 · 반복 흐름 강제 이동 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3">반복문 안의 <code>continue</code>(이번 회차 건너뛰기) vs <code>break</code>(루프 즉시 탈출)</div>
+              </div>
+              <ul class="points">
+                <li data-key="ct2-cont"><b><code>continue</code></b>: 블록(<code>{ }</code>)의 맨 끝에 도착한 것으로 간주하여 아래 코드를 건너뛰고 다음 증감식(<code>i++</code>)으로 직행</li>
+                <li data-key="ct2-brk"><b><code>break</code></b>: 남은 반복 조건과 상관없이 해당 반복 블록(<code>{ }</code>)의 수행을 그 즉시 완전히 중단하고 탈출</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="ct2-s0"></i>
+                <i data-key="ct2-s1"></i>
+                <i data-key="ct2-s2"></i>
+                <i data-key="ct2-s3"></i>
+                <i data-key="ct2-s4"></i>
+                <i data-key="ct2-s5"></i>
+                <i data-key="ct2-s6"></i>
+                <i data-key="ct2-s7"></i>
+              </div>
+
+              <div class="l-sim" id="ct2-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="ct2-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="ct2-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="ct2-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="ct2-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="ct2-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="ct2-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                      <button type="button" class="l-bar" data-step="6" title="7단계" aria-label="7단계"></button>
+                      <button type="button" class="l-bar" data-step="7" title="8단계" aria-label="8단계"></button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>loop_jump.c</span>
+                      <span id="ct2-step-label">STEP 1 / 8</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="ct2-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">for</span> (<span class="t">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">5</span>; i++) {</span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="2"><span class="ptr">▶</span><span class="ln">2</span><span>  <span class="k">if</span> (i % <span class="n">2</span> == <span class="n">0</span>)</span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="2"><span class="ptr">▶</span><span class="ln">3</span><span>    <span class="k">continue</span>;        <span class="c">// 짝수 ➔ 증감식 점프!</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="5"><span class="ptr">▶</span><span class="ln">4</span><span>  <span class="k">if</span> (i == <span class="n">5</span>)</span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="6"><span class="ptr">▶</span><span class="ln">5</span><span>    <span class="k">break</span>;           <span class="c">// 5 도달 ➔ 즉시 탈출!</span></span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="1"><span class="ptr">▶</span><span class="ln">6</span><span>  <span class="f">printf</span>(<span class="s">"%d "</span>, i);  <span class="c">// 홀수 출력</span></span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="2"><span class="ptr">▶</span><span class="ln">7</span><span>}                    <span class="c">// continue 도착 지점</span></span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="7"><span class="ptr">▶</span><span class="ln">8</span><span><span class="c">// ◀ break 탈출 후 다음 문장 실행</span></span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="ct2-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="ct2-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="ct2-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="ct2-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="ct2-right-panel" data-key="ct2-board">
+                  <div class="l-sim-top">
+                    <span>루프 회차 트랙 (<code>i = 1..5</code>) &amp; 분기 상태</span>
+                    <span class="l-badge" id="ct2-badge" data-tone="ok">초기화</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-zone">
+                      <div class="l-zone-title"><span>회차별 처리 결과</span><span id="ct2-iter-sub">i = 1 시작</span></div>
+                      <div class="ct-track" id="ct2-track"></div>
+                    </div>
+                    <div class="l-mem-cols" id="ct2-cards"></div>
+                    <div class="l-diag-bar" id="ct2-diag" data-tone="ok">
+                      <span id="ct2-diag-text">stdout &gt; (대기)</span>
+                      <span style="color:#64748b">stdout</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="script">
+          <p>
+            <span class="sent" data-cue="ct2-s0:box ct2-s1:box ct2-board:box" data-say="두 번째 슬라이드는 반복문 내부에서 흐름을 강제로 바꾸는 컨티뉴와 브레이크의 차이를 단계별로 대조하는 시뮬레이터입니다. 아이가 일일 때는 두 조건 모두 거짓이므로 육행 프린트에프까지 내려가 일이 출력됩니다.">두 번째 슬라이드는 반복문 안에서 흐름을 바꾸는 <code>continue</code>와 <code>break</code>의 차이를 단계별로 대조하는 시뮬레이터입니다. <code>i = 1</code>일 때는 두 조건을 통과해 6행에서 <code>1</code>이 출력됩니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="ct2-cont:check ct2-s2:box ct2-s3:box ct2-s4:box" data-say="반면 아이가 이나 사처럼 짝수일 때는 삼행의 컨티뉴를 만납니다. 컨티뉴는 반복문을 끝내는 것이 아니라 블록 맨 끝에 도착한 것으로 간주해 아래 출력을 건너뛰고 곧바로 다음 증감식으로 점프시킵니다."><mark>반면 <code>i = 2</code>, <code>4</code>처럼 짝수(`i % 2 == 0`)일 때는 3행 <code>continue</code>를 만나 아래 출력을 건너뛰고 블록 끝(증감식 <code>i++</code>)으로 곧장 점프합니다.</mark></span>
+          </p>
+          <p>
+            <span class="sent" data-cue="ct2-brk:check ct2-s5:box ct2-s6:box ct2-s7:box" data-say="마지막으로 아이가 오에 도달하면 오행의 브레이크가 실행되어, 그 즉시 반복 블록 전체를 빠져나오므로 오는 출력되지 않은 채 일과 삼만 찍히고 종료됩니다.">마지막으로 <code>i = 5</code>에 도달하면 5행 <code>break</code>가 실행되어 반복 블록 자체를 즉시 중단하고 바깥(8행)으로 탈출하므로, 최종 출력은 <code>1 3</code>으로 끝납니다.</span>
+          </p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · <code>goto</code> 레이블 이동 문법과 실무에서 지양하는 이유는 아래 두 번째 첨부를 참고하세요</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · continue(건너뛰기)와 break(블록 탈출) 코드 비교</summary>
+            <div class="l-att-body">
+              <h3>continue — 해당 회차 나머지 건너뛰기</h3>
+              <p>해당 블록(<code>{ }</code>)의 가장 마지막에 도착한 것으로 간주합니다. 아래 예시에서 3으로 나누어떨어지지 않는 수(<code>i % 3 != 0</code>)는 <code>continue</code>에 의해서 건너뛰기 되어 <code>0, 3, 6, 9</code>만 출력됩니다.</p>
+              <blockquote><pre>for (int i = 0; i &lt; 10; i++) {
   if (i % 3)
     continue;
 
   printf("continue : %d\n", i);
-}</pre>
-    </blockquote>
+}</pre></blockquote>
 
-    <h2>break</h2>
-    <p>
-      해당 블럭({ })의 수행을 중단합니다.
-      예시에서, 5를 만나면 해당 블록 수행을 중단합니다.
-    </p>
-    <blockquote>
-      <pre>
-for (int i = 0; i < 10; i++) {
+              <h3>break — 반복 블록 즉시 중단</h3>
+              <p>해당 블록(<code>{ }</code>)의 수행을 즉시 중단합니다. 아래 예시에서 <code>5</code>를 만나면 반복 블록 수행을 중단하므로 <code>0, 1, 2, 3, 4</code>까지만 출력됩니다.</p>
+              <blockquote><pre>for (int i = 0; i &lt; 10; i++) {
   if (i == 5)
     break;
 
   printf("break : %d\n", i);
-}</pre>
-    </blockquote>
-    <h2>goto</h2>
-    <blockquote>
-      <pre>
-{
+}</pre></blockquote>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · goto 레이블 강제 이동과 실무에서 지양하는 이유</summary>
+            <div class="l-att-body">
+              <blockquote><pre>{
   goto LabelA;
-  ...
+  // 중간 코드는 건너뜀
 LabelA:
-}
-      </pre>
-    </blockquote>
-    <p>
-      goto문의 동작은 매우 직관적입니다.
-      다만, 프로그래머의 제어 실수 가능성이 높다는 인식이 있기 때문에 추천하지 않는 방법 중 하나입니다.
-    </p>
+  // 여기서부터 이어서 실행
+}</pre></blockquote>
+              <p><code>goto</code>문의 동작은 지정한 레이블로 즉시 점프하므로 매우 직관적입니다. 다만 위아래로 뒤엉킨 흐름(스파게티 코드)을 만들고 프로그래머의 제어 실수(변수 초기화 건너뛰기, 자원 해제 누락 등) 가능성이 높다는 인식이 있기 때문에 실무에서는 추천하지 않는 방법 중 하나입니다. (C 커널·시스템 코드에서 다중 중첩 루프 탈출이나 함수 끝 에러 정리 블록 이동 등 극히 제한된 경우에만 예외적으로 쓰입니다.)</p>
+            </div>
+          </details>
+        </div>
+      </section>
 
-    <h1>반복문</h1>
-    <p>
-      for, while, do .. while 모두 반복을 수행합니다.
-    </p>
-    <h2>for</h2>
-    <ul>
-      <li><q>for(int i = 0; i &lt; 10; i++)</q>를 암기합니다. </li>
-      <li>수정해서 사용하는 방법 제안</li>
-    </ul>
-    <div class="blockquote-title">10번 반복하는 for문</div>
-    <blockquote>
-      for(int i = 0; i &lt; 10; i++) { }
-    </blockquote>
+      <!-- ==================== 3p. for · while · do-while 조건 검사 시점 비교 시뮬레이터 ==================== -->
+      <section id="ct-s3" data-title="3 for · while · do-while 조건 검사 시점 시뮬레이터">
+        <h2>for · while · do-while 조건 검사 시점 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">3</b>C 언어 · 제어문 · 선검사 vs 후검사 반복문 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3">입구 선검사(<code>for</code> · <code>while</code>) vs 출구 후검사(<code>do-while</code>) 최소 1회 실행 보장</div>
+              </div>
+              <ul class="points">
+                <li data-key="ct3-pre"><b>선검사(<code>for</code> · <code>while</code>)</b>: 블록 입구에서 조건을 먼저 확인하므로 처음부터 거짓이면 본체를 <b>0회</b> 실행하고 건너뜀</li>
+                <li data-key="ct3-post"><b>후검사(<code>do-while</code>)</b>: 일단 본체를 먼저 1번 수행한 뒤 출구 <code>while(조건);</code>에서 검사하므로 <b>최소 1회 실행 보장</b></li>
+              </ul>
 
-    <h2>while</h2>
-    <div class="blockquote-title">10번 반복하는 while문</div>
-    <blockquote>
-      int i = 10;<br>
-      while(i--) { }
-    </blockquote>
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="ct3-s0"></i>
+                <i data-key="ct3-s1"></i>
+                <i data-key="ct3-s2"></i>
+                <i data-key="ct3-s3"></i>
+                <i data-key="ct3-s4"></i>
+                <i data-key="ct3-s5"></i>
+              </div>
 
-    <h2>do .. while</h2>
-    <div class="blockquote-title">10번 반복하는 do .. while문</div>
-    <blockquote>
-      int i = 10;<br>
-      do{<br>
-      &nbsp; ...<br>
-      }while(i--);
-    </blockquote>
-    <p>
-      do ... while문은 최소한 1번 실행하는 차이점이 있습니다.
-    </p>
+              <div class="l-sim" id="ct3-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="ct3-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="ct3-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="ct3-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="ct3-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="ct3-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="ct3-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>while_vs_dowhile.c</span>
+                      <span id="ct3-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="ct3-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="t">int</span> n = <span class="n">0</span>, runA = <span class="n">0</span>, runB = <span class="n">0</span>;</span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="1"><span class="ptr">▶</span><span class="ln">2</span><span><span class="k">while</span> (n &gt; <span class="n">0</span>) {     <span class="c">// 입구 선검사: 거짓</span></span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="2"><span class="ptr">▶</span><span class="ln">3</span><span>  runA++;           <span class="c">// ✕ 0회 실행 건너뜀</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="2"><span class="ptr">▶</span><span class="ln">4</span><span>}</span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="3"><span class="ptr">▶</span><span class="ln">5</span><span><span class="k">do</span> {                <span class="c">// 일단 본체 진입!</span></span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="4"><span class="ptr">▶</span><span class="ln">6</span><span>  runB++;           <span class="c">// ✓ 최소 1회 실행</span></span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="5"><span class="ptr">▶</span><span class="ln">7</span><span>} <span class="k">while</span> (n &gt; <span class="n">0</span>);    <span class="c">// 출구 후검사 종료</span></span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="5"><span class="ptr">▶</span><span class="ln">8</span><span><span class="c">// 결과: runA = 0회, runB = 1회</span></span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="ct3-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="ct3-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="ct3-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="ct3-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="ct3-right-panel" data-key="ct3-board">
+                  <div class="l-sim-top">
+                    <span><code>n = 0</code> 일 때 본체 실행 횟수 대조</span>
+                    <span class="l-badge" id="ct3-badge" data-tone="ok">초기 상태</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>while (선검사)</span><span>입구 검문</span></div>
+                        <div id="ct3-while-cards" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>do-while (후검사)</span><span>출구 검문</span></div>
+                        <div id="ct3-do-cards" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                    </div>
+                    <div class="l-diag-bar" id="ct3-diag" data-tone="ok">
+                      <span id="ct3-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="script">
+          <p>
+            <span class="sent" data-cue="ct3-pre:check ct3-s0:box ct3-s1:box ct3-s2:box ct3-board:box" data-say="세 번째 슬라이드는 포, 와일, 두 와일 세 가지 반복문 가운데 조건 검사 시점의 차이를 비교하는 시뮬레이터입니다. 엔이 영일 때 이행의 와일 문은 입구에서 엔이 영보다 큰지 먼저 검사하므로, 곧바로 거짓으로 판정되어 본체를 단 한 번도 실행하지 않고 건너뜁니다.">세 번째 슬라이드는 반복문의 조건 검사 시점 차이를 비교하는 시뮬레이터입니다. 초기값 <code>n = 0</code>일 때 2행 <code>while (n &gt; 0)</code>은 입구에서 먼저 조건을 검사하므로 즉시 거짓이 되어 본체를 <b>0회</b> 실행한 채 건너뜁니다.</span>
+          </p>
+          <p>
+            <span class="sent" data-cue="ct3-post:check ct3-s3:box ct3-s4:box ct3-s5:box ct3-board:box" data-say="반면 오행의 두 와일 문은 조건 검사 없이 일단 본체 안으로 먼저 들어가 런비를 일 증가시킨 뒤, 칠행 출구에서 뒤늦게 조건을 확인하고 멈추므로 최소 일 회 실행이 항상 보장됩니다."><mark>반면 5행 <code>do-while</code>은 조건 없이 일단 본체를 먼저 실행해 <code>runB = 1</code>을 만든 뒤 7행 출구 <code>while (n &gt; 0);</code>에서 검사하고 종료하므로 <b>최소 1회 실행</b>이 보장됩니다.</mark></span>
+            <span class="sent" data-cue="ct3-s5:box" data-say="실무에서는 초기값과 조건, 증감식이 한 줄에 모인 포 아이는 영부터 십 미만까지 패턴을 기준 틀로 암기해 상황에 맞게 변형해 쓰는 것이 가장 안전합니다.">실무에서는 <code>for (int i = 0; i &lt; 10; i++)</code> 기본 틀을 암기해 상황에 맞게 수정해 사용하는 방법을 권장합니다.</span>
+          </p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · <code>do { ... } while (조건);</code> 끝에는 반드시 세미콜론(<code>;</code>)을 붙여야 합니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 10회 반복문 작성 패턴 3종 (for · while · do-while)</summary>
+            <div class="l-att-body">
+              <p><code>for</code>, <code>while</code>, <code>do .. while</code> 모두 반복을 수행합니다. 가장 표준적인 <code>for (int i = 0; i &lt; 10; i++)</code> 형태를 먼저 암기한 뒤 상황에 맞춰 수정해 사용하는 방법을 제안합니다.</p>
+
+              <h3>for — 초기값 · 반복조건 · 증감을 한눈에 관리</h3>
+              <div class="blockquote-title">10번 반복하는 for문</div>
+              <blockquote><pre>for (int i = 0; i &lt; 10; i++) {
+  // 0부터 9까지 정확히 10번 수행
+}</pre></blockquote>
+
+              <h3>while — 반복 조건만 남긴 간결한 루프</h3>
+              <div class="blockquote-title">10번 반복하는 while문</div>
+              <blockquote><pre>int i = 10;
+while (i--) {
+  // 조건 평가 시 10, 9, ..., 1 (참 10번) 후 0에서 종료
+}</pre></blockquote>
+
+              <h3>do .. while — 최소 1번 실행 보장</h3>
+              <div class="blockquote-title">do .. while문 기본 형태</div>
+              <blockquote><pre>int i = 10;
+do {
+  // 본체를 최소 1번 먼저 수행한 뒤 조건 검사 (전위 --i 사용 시 정확히 10회, 후위 i-- 사용 시 11회 수행됨에 주의)
+} while (--i);
+
+// 원문 비교 패턴:
+// int i = 10;
+// do {
+//   ...
+// } while (i--);</pre></blockquote>
+              <p><code>do ... while</code>문은 초기 조건이 거짓이더라도 <b>최소한 1번 실행</b>하는 차이점이 있습니다(메뉴 입력을 최소 한 번 받아야 할 때 등 유용).</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const cleanups = [];
+
+        function renderCards(el, items) {
+          el.innerHTML = items.map(function (it) {
+            return '<div class="l-card ' + (it.cls || '') + '">' +
+              '<div class="l-card-head"><span>' + it.k + '</span><span>' + it.v + '</span></div>' +
+              '<div class="l-card-sub">' + it.sub + '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        // -------------------- 2p: continue 건너뛰기와 break 즉시 탈출 시뮬레이터 (8단계) --------------------
+        const root2 = document.getElementById('ct2-sim-root');
+        if (root2) {
+          const STEPS2 = [
+            {
+              row: 0, tone: 'ok', badge: '초기화 (i = 1)',
+              iterSub: 'i = 1 진입 (1 <= 5 참)',
+              title: '1단계 · for (int i = 1; i <= 5; i++) — 루프 초기화 및 첫 진입',
+              desc: '반복 변수 i를 1로 초기화하고 조건(1 <= 5)이 참이므로 루프 본체로 진입합니다.',
+              track: [
+                ['1', '진입 중', 'is-cur'],
+                ['2', '대기', ''],
+                ['3', '대기', ''],
+                ['4', '대기', ''],
+                ['5', '대기', '']
+              ],
+              cards: [
+                { cls: 'is-live', k: '현재 변수 i', v: '1', sub: '조건 1 <= 5 (참)' },
+                { cls: '', k: '분기 동작', v: '검사 시작', sub: '짝수/탈출 조건 확인 예정' }
+              ],
+              out: 'stdout > (대기)'
+            },
+            {
+              row: 5, tone: 'ok', badge: '홀수 출력 (1)',
+              iterSub: 'i = 1 출력 완료',
+              title: '2단계 · i = 1 (홀수) ➔ printf("%d ", 1); 정상 실행',
+              desc: '1 % 2 == 0 거짓, 1 == 5 거짓이므로 두 if 문을 모두 지나쳐 콘솔에 1을 출력합니다.',
+              track: [
+                ['1', '출력됨!', 'is-printed'],
+                ['2', '다음', ''],
+                ['3', '대기', ''],
+                ['4', '대기', ''],
+                ['5', '대기', '']
+              ],
+              cards: [
+                { cls: 'is-ok', k: 'i = 1 판정', v: '홀수 통과', sub: 'continue · break 모두 거짓' },
+                { cls: 'is-ok', k: '실행 문장', v: 'printf("1 ")', sub: '출력 후 i++ 증감식으로 이동' }
+              ],
+              out: 'stdout > 1 '
+            },
+            {
+              row: 2, tone: 'move', badge: 'continue ➔ 증감식 점프!',
+              iterSub: 'i = 2 짝수 건너뛰기',
+              title: '3단계 · i = 2 (짝수) ➔ continue 실행! (printf 건너뛰고 증감식으로)',
+              desc: '2 % 2 == 0 이 참이므로 continue가 실행됩니다. 블록 맨 끝(})에 도착한 것으로 간주해 아래 printf를 건너뛰고 i++로 직행합니다.',
+              track: [
+                ['1', '출력됨', 'is-printed'],
+                ['2', 'continue!', 'is-skipped'],
+                ['3', '다음', ''],
+                ['4', '대기', ''],
+                ['5', '대기', '']
+              ],
+              cards: [
+                { cls: 'is-moved', k: 'i = 2 (2%2==0)', v: 'continue 발동!', sub: '이번 회차 나머지 코드 생략' },
+                { cls: 'is-live', k: '이동 목적지', v: '7행 } ➔ i++', sub: '루프 종료 아님! i=3으로 계속' }
+              ],
+              out: 'stdout > 1   (2는 건너뜀)'
+            },
+            {
+              row: 5, tone: 'ok', badge: '홀수 출력 (3)',
+              iterSub: 'i = 3 출력 완료',
+              title: '4단계 · i = 3 (홀수) ➔ printf("%d ", 3); 정상 실행',
+              desc: '루프가 살아 있으므로 i = 3 회차가 수행되어 콘솔에 3이 추가로 출력됩니다.',
+              track: [
+                ['1', '출력됨', 'is-printed'],
+                ['2', '건너뜀', 'is-skipped'],
+                ['3', '출력됨!', 'is-printed'],
+                ['4', '다음', ''],
+                ['5', '대기', '']
+              ],
+              cards: [
+                { cls: 'is-ok', k: 'i = 3 판정', v: '홀수 통과', sub: '3 % 2 != 0 · 3 != 5' },
+                { cls: 'is-ok', k: '실행 문장', v: 'printf("3 ")', sub: '누적 출력: 1 3' }
+              ],
+              out: 'stdout > 1 3 '
+            },
+            {
+              row: 2, tone: 'move', badge: 'continue ➔ 증감식 점프!',
+              iterSub: 'i = 4 짝수 건너뛰기',
+              title: '5단계 · i = 4 (짝수) ➔ 다시 continue! (4 건너뛰고 i++ 점프)',
+              desc: '4 % 2 == 0 조건이 참이므로 다시 아래 출력을 건너뛰고 증감식(i++)으로 점프해 i = 5가 됩니다.',
+              track: [
+                ['1', '출력됨', 'is-printed'],
+                ['2', '건너뜀', 'is-skipped'],
+                ['3', '출력됨', 'is-printed'],
+                ['4', 'continue!', 'is-skipped'],
+                ['5', '다음', '']
+              ],
+              cards: [
+                { cls: 'is-moved', k: 'i = 4 (4%2==0)', v: 'continue 발동!', sub: 'printf 실행 안 함' },
+                { cls: 'is-live', k: '이동 목적지', v: '7행 } ➔ i++', sub: '다음 회차 i = 5 진입' }
+              ],
+              out: 'stdout > 1 3   (4는 건너뜀)'
+            },
+            {
+              row: 3, tone: 'mut', badge: 'i == 5 조건 참!',
+              iterSub: 'i = 5 탈출 조건 도달',
+              title: '6단계 · i = 5 진입 ➔ if (i == 5) 조건 참 감지!',
+              desc: '5는 홀수이므로 첫 번째 continue는 통과했지만, 두 번째 if (i == 5) 조건이 참이 됩니다.',
+              track: [
+                ['1', '출력됨', 'is-printed'],
+                ['2', '건너뜀', 'is-skipped'],
+                ['3', '출력됨', 'is-printed'],
+                ['4', '건너뜀', 'is-skipped'],
+                ['5', 'i == 5!', 'is-cur']
+              ],
+              cards: [
+                { cls: 'is-mut', k: 'i = 5 검사', v: 'i == 5 참!', sub: '탈출 분기문 진입' },
+                { cls: '', k: '6행 printf', v: '도달 전', sub: '바로 다음 줄에서 break 대기' }
+              ],
+              out: 'stdout > 1 3 '
+            },
+            {
+              row: 4, tone: 'err', badge: 'break ➔ 루프 즉시 탈출!',
+              iterSub: 'i = 5 에서 블록 중단!',
+              title: '7단계 · break; 실행 — 반복 블록 전체를 즉시 중단하고 탈출!',
+              desc: 'continue와 달리 break는 증감식으로 가지 않고 for 반복 블록({ }) 자체를 그 자리에서 끝내 버립니다.',
+              track: [
+                ['1', '출력됨', 'is-printed'],
+                ['2', '건너뜀', 'is-skipped'],
+                ['3', '출력됨', 'is-printed'],
+                ['4', '건너뜀', 'is-skipped'],
+                ['5', 'break!', 'is-broken']
+              ],
+              cards: [
+                { cls: 'is-err', k: 'break 발동!', v: '블록 즉시 파괴', sub: '6행 printf(5) 실행 안 됨!' },
+                { cls: 'is-err', k: '이동 목적지', v: '8행 (루프 바깥)', sub: '남은 반복 완전 종료' }
+              ],
+              out: 'stdout > 1 3   (5 출력 전 즉시 탈출!)'
+            },
+            {
+              row: 7, tone: 'ok', badge: '루프 바깥 도착 [종료]',
+              iterSub: '최종 출력: 1 3',
+              title: '8단계 · 루프 탈출 완료 — 바깥 다음 문장으로 흐름 이동',
+              desc: '짝수(2, 4)는 continue로 건너뛰고 5에서는 break로 탈출하여 최종적으로 1과 3만 출력된 채 종료됩니다.',
+              track: [
+                ['1', '출력됨', 'is-printed'],
+                ['2', '건너뜀', 'is-skipped'],
+                ['3', '출력됨', 'is-printed'],
+                ['4', '건너뜀', 'is-skipped'],
+                ['5', '탈출!', 'is-broken']
+              ],
+              cards: [
+                { cls: 'is-ok', k: 'continue 요약', v: '2, 4 건너뜀', sub: '회차 생략 ➔ 증감식 이동' },
+                { cls: 'is-ok', k: 'break 요약', v: '5에서 탈출', sub: '루프 블록 완전 종료' }
+              ],
+              out: 'stdout > 1 3 [종료]'
+            }
+          ];
+
+          let cur2 = 0, timer2 = null;
+          const pcBar2 = document.getElementById('ct2-pc-bar');
+          const lines2 = Array.from(root2.querySelectorAll('.l-sim-line'));
+          const bars2 = Array.from(root2.querySelectorAll('.l-bar'));
+          const playBtn2 = document.getElementById('ct2-play');
+          const helpBtn2 = document.getElementById('ct2-help-btn');
+          const helpPop2 = document.getElementById('ct2-help-pop');
+
+          helpBtn2.addEventListener('click', function () {
+            helpPop2.hidden = !helpPop2.hidden;
+            helpBtn2.setAttribute('aria-expanded', String(!helpPop2.hidden));
+          });
+          document.getElementById('ct2-help-close').addEventListener('click', function () {
+            helpPop2.hidden = true;
+            helpBtn2.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop2() {
+            if (timer2) { clearInterval(timer2); timer2 = null; }
+            playBtn2.textContent = cur2 >= STEPS2.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function render2(idx) {
+            cur2 = Math.max(0, Math.min(STEPS2.length - 1, idx));
+            const s = STEPS2[cur2];
+            document.getElementById('ct2-step-label').textContent = 'STEP ' + (cur2 + 1) + ' / ' + STEPS2.length;
+            lines2.forEach(function (l) { l.classList.toggle('is-active', Number(l.dataset.row) === s.row); });
+            const al = lines2[s.row];
+            if (al && pcBar2) {
+              pcBar2.style.height = al.offsetHeight + 'px';
+              pcBar2.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar2.dataset.tone = s.tone;
+            }
+            bars2.forEach(function (b, i) { b.classList.toggle('is-on', i === cur2); });
+            document.getElementById('ct2-right-panel').classList.toggle('is-err', s.tone === 'err');
+            const badge = document.getElementById('ct2-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+            document.getElementById('ct2-iter-sub').textContent = s.iterSub;
+            document.getElementById('ct2-track').innerHTML = s.track.map(function (t) {
+              return '<div class="ct-cell ' + t[2] + '"><b>i=' + t[0] + '</b><span>' + t[1] + '</span></div>';
+            }).join('');
+            renderCards(document.getElementById('ct2-cards'), s.cards);
+            const diag = document.getElementById('ct2-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById('ct2-diag-text').textContent = s.out;
+            document.getElementById('ct2-help-title').textContent = s.title;
+            document.getElementById('ct2-help-desc').textContent = s.desc;
+            if (!timer2) playBtn2.textContent = cur2 >= STEPS2.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn2.addEventListener('click', function () {
+            if (timer2) { stop2(); return; }
+            if (cur2 >= STEPS2.length - 1) render2(0);
+            playBtn2.textContent = '⏸ 정지';
+            timer2 = setInterval(function () {
+              if (cur2 >= STEPS2.length - 1) stop2();
+              else { render2(cur2 + 1); if (cur2 >= STEPS2.length - 1) stop2(); }
+            }, 1350);
+          });
+          document.getElementById('ct2-prev').addEventListener('click', function () { stop2(); render2(cur2 - 1); });
+          document.getElementById('ct2-next').addEventListener('click', function () { stop2(); render2(cur2 + 1); });
+          document.getElementById('ct2-reset').addEventListener('click', function () { stop2(); render2(0); });
+          bars2.forEach(function (b) { b.addEventListener('click', function () { stop2(); render2(Number(b.dataset.step)); }); });
+          lines2.forEach(function (l) {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', function () { stop2(); render2(Number(l.dataset.stepJump)); });
+          });
+
+          const ro2 = new ResizeObserver(function () { render2(cur2); });
+          ro2.observe(root2);
+          const hb2 = root2.parentElement.querySelector('.l-cue-hooks');
+          let mo2 = null;
+          if (hb2) {
+            mo2 = new MutationObserver(function () {
+              const a = hb2.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(/^ct2-s(\d+)$/); if (m) { stop2(); render2(Number(m[1])); } }
+            });
+            mo2.observe(hb2, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(function () { render2(0); });
+          cleanups.push(function () { stop2(); ro2.disconnect(); if (mo2) mo2.disconnect(); });
+        }
+
+        // -------------------- 3p: while(선검사) vs do-while(후검사) 비교 시뮬레이터 (6단계) --------------------
+        const root3 = document.getElementById('ct3-sim-root');
+        if (root3) {
+          const STEPS3 = [
+            {
+              row: 0, tone: 'ok', badge: 'n = 0 초기화',
+              title: '1단계 · int n = 0, runA = 0, runB = 0; — 조건이 거짓이 될 초기값 준비',
+              desc: '반복 조건(n > 0)이 처음부터 거짓이 되도록 n = 0으로 두고 두 반복문의 본체 실행 횟수를 비교합니다.',
+              wCards: [
+                { cls: 'is-live', k: 'runA 카운터', v: '0회', sub: 'while 진입 전' },
+                { cls: '', k: '입구 조건 (n > 0)', v: '검사 대기', sub: 'n = 0' }
+              ],
+              dCards: [
+                { cls: 'is-live', k: 'runB 카운터', v: '0회', sub: 'do-while 진입 전' },
+                { cls: '', k: '출구 조건 (n > 0)', v: '검사 대기', sub: '본체 뒤에 위치' }
+              ],
+              diag: '✓ 초기값 설정: n = 0, runA = 0, runB = 0'
+            },
+            {
+              row: 1, tone: 'err', badge: '입구 선검사: 거짓!',
+              title: '2단계 · while (n > 0) — 입구에서 먼저 검사 (0 > 0 ➔ 거짓!)',
+              desc: 'while과 for는 본체에 들어가기 전에 입구에서 조건부터 검사합니다. 0 > 0은 거짓(0)입니다.',
+              wCards: [
+                { cls: 'is-err', k: '입구 검사: 0 > 0', v: '거짓 (0)!', sub: '문 앞에서 진입 차단됨' },
+                { cls: '', k: 'runA 카운터', v: '0회', sub: '진입 불가' }
+              ],
+              dCards: [
+                { cls: '', k: 'runB 카운터', v: '0회', sub: '대기 중' },
+                { cls: '', k: '출구 조건', v: '미도달', sub: '-' }
+              ],
+              diag: '✕ while 입구 검문: 0 > 0 거짓 ➔ 본체 진입 거부!'
+            },
+            {
+              row: 3, tone: 'move', badge: 'runA = 0회 (통째로 건너뜀)',
+              title: '3단계 · while 블록 건너뜀 — runA++는 단 한 번도 실행되지 않음!',
+              desc: '입구 조건이 거짓이므로 3행 runA++는 0회 실행된 채 4행 닫는 중괄호 너머로 곧장 넘어갑니다.',
+              wCards: [
+                { cls: 'is-moved', k: '3행 runA++', v: '✕ 건너뜀', sub: '실행 횟수 0회 확정!' },
+                { cls: 'is-err', k: '최종 runA', v: '0회', sub: '선검사 루프의 특징' }
+              ],
+              dCards: [
+                { cls: 'is-live', k: 'runB 카운터', v: '0회', sub: '곧 do 블록 진입' },
+                { cls: '', k: '입구 검문소', v: '없음!', sub: '무조건 진입 허용' }
+              ],
+              diag: '⚡ 선검사 결과: 초기 조건이 거짓이면 본체 실행 횟수는 0회!'
+            },
+            {
+              row: 4, tone: 'mut', badge: 'do 블록 무검문 진입!',
+              title: '4단계 · do { — 조건 검사 없이 일단 본체 안으로 진입!',
+              desc: 'do-while은 입구에 조건식이 없으므로 n 값과 무관하게 일단 중괄호 본체 안으로 먼저 들어갑니다.',
+              wCards: [
+                { cls: 'is-freed', k: 'while 종료됨', v: 'runA = 0회', sub: '비교 완료' },
+                { cls: 'is-freed', k: '선검사 방식', v: '0회 가능', sub: '-' }
+              ],
+              dCards: [
+                { cls: 'is-mut', k: '5행 do { 진입', v: '✓ 통과!', sub: '입구 조건 검사 없음' },
+                { cls: 'is-live', k: 'runB 카운터', v: '0 ➔ 증가 예정', sub: '본체 수행 시작' }
+              ],
+              diag: '✓ do 블록 진입: 조건을 묻지 않고 먼저 본체를 실행합니다'
+            },
+            {
+              row: 5, tone: 'ok', badge: '✓ runB = 1 (최소 1회 실행!)',
+              title: '5단계 · runB++; 실행 — 초기 조건이 거짓이어도 최소 1회 실행!',
+              desc: '6행 본체가 실행되어 runB가 1이 됩니다. 이것이 do-while의 핵심 존재 이유인 최소 1회 실행 보장입니다.',
+              wCards: [
+                { cls: 'is-freed', k: '최종 runA', v: '0회', sub: 'while (n > 0)' },
+                { cls: 'is-freed', k: '본체 수행', v: '안 함', sub: '-' }
+              ],
+              dCards: [
+                { cls: 'is-ok', k: '6행 runB++ 수행!', v: 'runB = 1', sub: '✓ 최소 1회 실행 보장!' },
+                { cls: 'is-live', k: '다음 단계', v: '출구 조건 검사', sub: '} while (n > 0);' }
+              ],
+              diag: '✓ 본체 1회 실행 완료: runB = 1 (while의 runA = 0과 대조!)'
+            },
+            {
+              row: 6, tone: 'ok', badge: '출구 후검사 종료 [완료]',
+              title: '6단계 · } while (n > 0); — 출구에서 0 > 0 거짓 확인 후 반복 종료',
+              desc: '본체를 1번 실행한 뒤 출구에서 n > 0(거짓)을 확인하고 루프를 마칩니다. 최종 결과는 runA = 0회, runB = 1회입니다.',
+              wCards: [
+                { cls: 'is-err', k: 'while 최종 결과', v: 'runA = 0회', sub: '선검사: 0회 실행' },
+                { cls: '', k: '검사 위치', v: '블록 입구', sub: 'for / while 공통' }
+              ],
+              dCards: [
+                { cls: 'is-ok', k: 'do-while 최종 결과', v: 'runB = 1회', sub: '후검사: 최소 1회 보장!' },
+                { cls: 'is-ok', k: '출구 0 > 0 거짓', v: '루프 정상 종료', sub: '세미콜론(;) 필수' }
+              ],
+              diag: '✓ 비교 완료: while(선검사) = 0회 vs do-while(후검사) = 1회 [완료]'
+            }
+          ];
+
+          let cur3 = 0, timer3 = null;
+          const pcBar3 = document.getElementById('ct3-pc-bar');
+          const lines3 = Array.from(root3.querySelectorAll('.l-sim-line'));
+          const bars3 = Array.from(root3.querySelectorAll('.l-bar'));
+          const playBtn3 = document.getElementById('ct3-play');
+          const helpBtn3 = document.getElementById('ct3-help-btn');
+          const helpPop3 = document.getElementById('ct3-help-pop');
+
+          helpBtn3.addEventListener('click', function () {
+            helpPop3.hidden = !helpPop3.hidden;
+            helpBtn3.setAttribute('aria-expanded', String(!helpPop3.hidden));
+          });
+          document.getElementById('ct3-help-close').addEventListener('click', function () {
+            helpPop3.hidden = true;
+            helpBtn3.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop3() {
+            if (timer3) { clearInterval(timer3); timer3 = null; }
+            playBtn3.textContent = cur3 >= STEPS3.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function render3(idx) {
+            cur3 = Math.max(0, Math.min(STEPS3.length - 1, idx));
+            const s = STEPS3[cur3];
+            document.getElementById('ct3-step-label').textContent = 'STEP ' + (cur3 + 1) + ' / ' + STEPS3.length;
+            lines3.forEach(function (l) { l.classList.toggle('is-active', Number(l.dataset.row) === s.row); });
+            const al = lines3[s.row];
+            if (al && pcBar3) {
+              pcBar3.style.height = al.offsetHeight + 'px';
+              pcBar3.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar3.dataset.tone = s.tone;
+            }
+            bars3.forEach(function (b, i) { b.classList.toggle('is-on', i === cur3); });
+            document.getElementById('ct3-right-panel').classList.toggle('is-err', s.tone === 'err');
+            const badge = document.getElementById('ct3-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+            renderCards(document.getElementById('ct3-while-cards'), s.wCards);
+            renderCards(document.getElementById('ct3-do-cards'), s.dCards);
+            const diag = document.getElementById('ct3-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById('ct3-diag-text').textContent = s.diag;
+            document.getElementById('ct3-help-title').textContent = s.title;
+            document.getElementById('ct3-help-desc').textContent = s.desc;
+            if (!timer3) playBtn3.textContent = cur3 >= STEPS3.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn3.addEventListener('click', function () {
+            if (timer3) { stop3(); return; }
+            if (cur3 >= STEPS3.length - 1) render3(0);
+            playBtn3.textContent = '⏸ 정지';
+            timer3 = setInterval(function () {
+              if (cur3 >= STEPS3.length - 1) stop3();
+              else { render3(cur3 + 1); if (cur3 >= STEPS3.length - 1) stop3(); }
+            }, 1450);
+          });
+          document.getElementById('ct3-prev').addEventListener('click', function () { stop3(); render3(cur3 - 1); });
+          document.getElementById('ct3-next').addEventListener('click', function () { stop3(); render3(cur3 + 1); });
+          document.getElementById('ct3-reset').addEventListener('click', function () { stop3(); render3(0); });
+          bars3.forEach(function (b) { b.addEventListener('click', function () { stop3(); render3(Number(b.dataset.step)); }); });
+          lines3.forEach(function (l) {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', function () { stop3(); render3(Number(l.dataset.stepJump)); });
+          });
+
+          const ro3 = new ResizeObserver(function () { render3(cur3); });
+          ro3.observe(root3);
+          const hb3 = root3.parentElement.querySelector('.l-cue-hooks');
+          let mo3 = null;
+          if (hb3) {
+            mo3 = new MutationObserver(function () {
+              const a = hb3.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(/^ct3-s(\d+)$/); if (m) { stop3(); render3(Number(m[1])); } }
+            });
+            mo3.observe(hb3, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(function () { render3(0); });
+          cleanups.push(function () { stop3(); ro3.disconnect(); if (mo3) mo3.disconnect(); });
+        }
+
+        if (cleanups.length && window.SiteModules && window.SiteModules.Navigation && typeof window.SiteModules.Navigation.onLeave === 'function') {
+          window.SiteModules.Navigation.onLeave(function () { cleanups.forEach(function (fn) { fn(); }); });
+        }
+      })();
+    </script>
   </article>
 </body>
 

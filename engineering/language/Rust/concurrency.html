@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 튜토리얼, Rust, 러스트, Box, Rc, Arc, Mutex, 동시성, async, unsafe, PyO3">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>스마트 포인터와 동시성: Rust - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 및 공통 모듈 -->
+  <script src="/modules/script.js?v=20261125v7" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css?v=20261125v7");
+  </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261125v7">
+  <link rel="stylesheet" href="/engineering/language/slides-lang.css?v=20261125v7">
+  <script src="/modules/features/slides.js?v=20261125v7" defer></script>
+</head>
+
+<body>
+  <tags>Rust, 러스트, 스마트포인터, Box, Rc, RefCell, Arc, Mutex, 동시성, 멀티스레드, async, unsafe, FFI, PyO3</tags>
+  <article>
+    <div class="slides-doc" data-page="rust-concurrency" lang="ko">
+      <h1 class="sl-chapter">스마트 포인터와 동시성</h1>
+      <p class="sl-prereq"><b>선수 과목</b>: 앞선 3장 소유권·빌림 규칙이 단일 소유를 넘어 <b>다중 공유·멀티스레드·타 언어 연동(C/Python)</b>까지 어떻게 일관되게 확장되는지 완성합니다.</p>
+
+      <!-- 1p. 스마트 포인터 5종 선택 지도 -->
+      <section id="ru6-s1" data-title="1 스마트 포인터 5종 선택 지도">
+        <h2>스마트 포인터 5종 선택 지도</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/rust-smart-pointers.svg" data-img-caption="Rust 스마트 포인터 5종(Box · Rc · RefCell · Arc · Mutex) 선택 지도">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">1</b>Rust · 스마트 포인터와 동시성 · 스마트 포인터</span>
+                <div class="slide-title" role="heading" aria-level="3">단일 소유를 넘어서는 5대 스마트 포인터 조합</div>
+              </div>
+              <ul class="points">
+                <li data-key="co1-box"><b>단일 vs 다중 소유</b>: 힙 단일 소유는 <code>Box&lt;T&gt;</code>, 단일 스레드 공유는 <code>Rc&lt;T&gt;</code>, 멀티스레드 공유는 원자적 <code>Arc&lt;T&gt;</code></li>
+                <li data-key="co1-inmut"><b>내부 가변성</b>: 공유된 상태 안의 값을 고쳐야 할 때는 <code>RefCell&lt;T&gt;</code>(단일 스레드) 또는 <code>Mutex&lt;T&gt;</code>(멀티스레드)를 안에 겹쳐 씀</li>
+              </ul>
+              <div class="l-split">
+                <div class="l-code">
+                  <div class="l-code-top"><span>smart_ptrs.rs</span><span>5 Smart Pointers</span></div>
+                  <div class="l-code-lines"><span class="l-ln" data-key="co1-c1"><span class="c">// 1. Box&lt;T&gt;: 재귀 구조체 크기 확정 (단일 소유)</span></span><span class="l-ln" data-key="co1-c2"><span class="k">enum</span> <span class="t">Node</span> { Next(<span class="t">i32</span>, <span class="t">Box</span>&lt;<span class="t">Node</span>&gt;), End }</span><span class="l-ln"> </span><span class="l-ln" data-key="co1-c3"><span class="c">// 2. Rc&lt;RefCell&lt;T&gt;&gt;: 단일 스레드 그래프 공유·수정</span></span><span class="l-ln" data-key="co1-c4"><span class="k">let</span> cell = <span class="t">Rc</span>::new(<span class="t">RefCell</span>::new(<span class="n">10</span>));</span><span class="l-ln"><span class="k">let</span> c2 = <span class="t">Rc</span>::clone(&amp;cell);      <span class="c">// 포인터 카운트만 +1</span></span><span class="l-ln">*c2.<span class="f">borrow_mut</span>() += <span class="n">5</span>;          <span class="c">// 런타임 빌림 검사</span></span><span class="l-ln"> </span><span class="l-ln" data-key="co1-c5"><span class="c">// 3. Arc&lt;Mutex&lt;T&gt;&gt;: 멀티스레드 안전 공유·잠금</span></span><span class="l-ln" data-key="co1-c6"><span class="k">let</span> shared = <span class="t">Arc</span>::new(<span class="t">Mutex</span>::new(<span class="n">0</span>));</span></div>
+                </div>
+                <div class="l-stage">
+                  <svg class="l-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" role="img">
+                    <title>상황별 스마트 포인터 선택 의사결정 도표</title>
+                    <desc>단일 소유(Box), 단일 스레드 다중 소유(Rc + RefCell), 멀티스레드 다중 소유(Arc + Mutex)의 세 갈래 선택 기준입니다.</desc>
+                    <rect x="16" y="14" width="528" height="92" rx="10" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="1.6" data-key="co1-b1"/>
+                    <text x="280" y="40" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">① 소유자는 하나뿐인데 힙에 두어야 할 때 ➔ <tspan class="mono">Box&lt;T&gt;</tspan></text>
+                    <text x="280" y="66" text-anchor="middle" font-size="12.5" fill="currentColor">재귀 자료구조(트리·연결리스트) · 큰 데이터 포인터 이동 · <tspan class="mono">Box&lt;dyn Trait&gt;</tspan></text>
+                    <text x="280" y="88" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.7">C++ std::unique_ptr 와 동일 · 카운터 오버헤드 0</text>
+
+                    <rect x="16" y="122" width="528" height="100" rx="10" fill="#7c3aed" fill-opacity="0.1" stroke="#7c3aed" stroke-width="1.6" data-key="co1-b2"/>
+                    <text x="280" y="148" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">② 한 스레드 안에서 여러 노드가 공유할 때 ➔ <tspan class="mono">Rc&lt;T&gt;</tspan> / <tspan class="mono">Rc&lt;RefCell&lt;T&gt;&gt;</tspan></text>
+                    <text x="280" y="174" text-anchor="middle" font-size="12.5" fill="currentColor"><tspan class="mono">Rc</tspan>(참조 횟수 0에 해제)는 읽기 전용이므로, 수정이 필요하면 <tspan class="mono">RefCell</tspan>을 안에 조합</text>
+                    <text x="280" y="198" text-anchor="middle" font-size="11.5" fill="currentColor" fill-opacity="0.72">비원자적 카운터라 빠르지만 다른 스레드로 보내면 컴파일 에러로 자동 차단!</text>
+
+                    <rect x="16" y="238" width="528" height="98" rx="10" fill="#ea580c" fill-opacity="0.11" stroke="#ea580c" stroke-width="1.6" data-key="co1-b3"/>
+                    <text x="280" y="264" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">③ 여러 스레드가 공유·수정할 때 ➔ <tspan class="mono">Arc&lt;T&gt;</tspan> / <tspan class="mono">Arc&lt;Mutex&lt;T&gt;&gt;</tspan></text>
+                    <text x="280" y="290" text-anchor="middle" font-size="12.5" fill="currentColor"><tspan class="mono">Arc</tspan>(원자적 카운터)가 수명을 공유하고, <tspan class="mono">Mutex</tspan>가 한 번에 한 스레드만 쓰도록 통제</text>
+                    <text x="280" y="314" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c">읽기가 압도적으로 많다면 Mutex 대신 RwLock&lt;T&gt; 으로 교체!</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="co1-box:check co1-c2:box co1-b1:box">첫 번째 슬라이드는 기본 소유권 규칙만으로 표현하기 까다로운 그래프나 공유 상태를 해결하는 다섯 가지 스마트 포인터입니다. 가장 단순한 <code>Box&lt;T&gt;</code>는 소유자가 하나뿐이라는 규칙은 그대로 두되 데이터만 힙에 올려 주므로, 자기 자신을 포함하는 연결 리스트나 트리를 만들 때 씁니다.</p>
+          <p data-cue="co1-inmut:check co1-c4:box co1-b2:box">그래프에서 여러 간선이 한 노드를 함께 가리켜야 한다면 참조 횟수를 세는 <code>Rc&lt;T&gt;</code>를 씁니다. Python의 모든 객체가 기본적으로 참조 카운팅을 쓰는 것과 달리, Rust는 꼭 필요한 곳에만 <code>Rc</code>를 씌웁니다. 공유된 값을 수정까지 해야 한다면 대여 규칙을 실행 시점에 검사하는 <code>RefCell&lt;T&gt;</code>을 안쪽에 포개어 넣습니다.</p>
+          <p data-cue="co1-c6:box co1-b3:box"><mark>만약 이 공유 데이터를 여러 스레드로 넘겨야 한다면, 가벼운 <code>Rc</code> 대신 원자적 명령어로 카운트를 보호하는 <code>Arc&lt;T&gt;</code>와 상호 배제 잠금인 <code>Mutex&lt;T&gt;</code> 조합으로 바꿉니다.</mark></p>
+          <p class="meta"><time datetime="2026-11-26">2026-11-26</time> · Rc::clone(&amp;a) 은 힙 데이터를 복사하지 않고 참조 숫자만 1 올리는 아주 가벼운 연산입니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 스마트 포인터 요약 비교표</summary>
+            <div class="l-att-body">
+              <table>
+                <thead>
+                  <tr><th>타입</th><th>소유자 수</th><th>빌림 검사 시점</th><th>스레드 안전</th><th>주 역할</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap"><code>Box&lt;T&gt;</code></td><td>단일 (1개)</td><td>컴파일 타임</td><td><code>T</code>가 안전하면 안전</td><td>힙 할당, 재귀 타입, <code>dyn Trait</code></td></tr>
+                  <tr><td class="nowrap"><code>Rc&lt;T&gt;</code></td><td>다중 (카운팅)</td><td>컴파일 타임 (불변만)</td><td>불가 (단일 스레드 전용)</td><td>가벼운 다중 읽기 공유</td></tr>
+                  <tr><td class="nowrap"><code>RefCell&lt;T&gt;</code></td><td>단일 (1개)</td><td><b>런타임</b> (위반 시 패닉)</td><td>불가 (단일 스레드 전용)</td><td>불변 참조 너머 내부 값 수정</td></tr>
+                  <tr><td class="nowrap"><code>Arc&lt;T&gt;</code></td><td>다중 (원자적)</td><td>컴파일 타임 (불변만)</td><td><b>안전 (<code>Send + Sync</code>)</b></td><td>스레드 간 읽기 전용 데이터 공유</td></tr>
+                  <tr><td class="nowrap"><code>Mutex&lt;T&gt;</code></td><td>단일 (보통 Arc 안)</td><td><b>런타임 락 대기</b></td><td><b>안전</b></td><td>스레드 간 안전한 상태 변경</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 2p. 겁 없는 동시성(Fearless Concurrency) 시뮬레이터 -->
+      <section id="ru6-s2" data-title="2 겁 없는 동시성 시뮬레이터">
+        <h2>겁 없는 동시성 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">2</b>Rust · 스마트 포인터와 동시성 · 멀티스레드 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3">데이터 레이스가 컴파일되지 않는 이유: <code>move</code> 스레드와 <code>Arc&lt;Mutex&lt;T&gt;&gt;</code></div>
+              </div>
+              <ul class="points">
+                <li data-key="co2-send"><b>스레드 경계 검문</b>: 스레드 안전하지 않은 <code>Rc&lt;T&gt;</code>나 짧은 지역 참조를 스레드로 넘기면 빌드 단계에서 즉시 거부</li>
+                <li data-key="co2-lock"><b>데이터를 품은 자물쇠</b>: <code>Mutex&lt;T&gt;</code>가 값 자체를 감싸고 있어 <code>lock()</code> 없이는 접근조차 못 하고, 스코프가 끝나면 자동 언락됨</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="cc-s0"></i>
+                <i data-key="cc-s1"></i>
+                <i data-key="cc-s2"></i>
+                <i data-key="cc-s3"></i>
+                <i data-key="cc-s4"></i>
+                <i data-key="cc-s5"></i>
+              </div>
+
+              <div class="l-sim" id="conc-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="cc-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="cc-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="cc-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="cc-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="cc-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-dots" id="cc-dots">
+                      <button type="button" class="l-dot is-on" data-step="0">1</button>
+                      <button type="button" class="l-dot" data-step="1">2</button>
+                      <button type="button" class="l-dot" data-step="2">3</button>
+                      <button type="button" class="l-dot" data-step="3">4</button>
+                      <button type="button" class="l-dot" data-step="4">5</button>
+                      <button type="button" class="l-dot" data-step="5">6</button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>arc_mutex.rs</span>
+                      <span id="cc-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="cc-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">let</span> cnt = <span class="t">Arc</span>::new(<span class="t">Mutex</span>::new(<span class="n">0</span>));</span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="1"><span class="ptr">▶</span><span class="ln">2</span><span><span class="c">// 주의: Rc::new(0) 을 스레드로 보내면 E0277 거부!</span></span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="2"><span class="ptr">▶</span><span class="ln">3</span><span><span class="k">let</span> c = <span class="t">Arc</span>::clone(&amp;cnt); <span class="c">// 원자적 카운트: 1 ➔ 2</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="2"><span class="ptr">▶</span><span class="ln">4</span><span><span class="k">let</span> h = thread::<span class="f">spawn</span>(<span class="k">move</span> || {</span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="3"><span class="ptr">▶</span><span class="ln">5</span><span>  <span class="k">let mut</span> g = c.<span class="f">lock</span>().<span class="f">unwrap</span>(); <span class="c">// 잠금 획득</span></span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="4"><span class="ptr">▶</span><span class="ln">6</span><span>  *g += <span class="n">1</span>;</span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="4"><span class="ptr">▶</span><span class="ln">7</span><span>}); <span class="c">// ◀ g 소멸과 함께 자동 언락! (카운트: 2 ➔ 1)</span></span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="5"><span class="ptr">▶</span><span class="ln">8</span><span>h.<span class="f">join</span>().<span class="f">unwrap</span>();</span></div>
+                      <div class="l-sim-line" data-row="8" data-step-jump="5"><span class="ptr">▶</span><span class="ln">9</span><span><span class="f">println!</span>(<span class="s">"최종 값 = {}"</span>, *cnt.<span class="f">lock</span>().<span class="f">unwrap</span>());</span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="cc-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="cc-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="cc-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="cc-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="cc-right-panel" data-key="co2-board">
+                  <div class="l-sim-top">
+                    <span>Arc 참조 수 &amp; Mutex 잠금 가드 상태</span>
+                    <span class="l-badge" id="cc-badge" data-tone="ok">Arc = 1 · Unlocked</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols" id="cc-cards"></div>
+                    <div class="l-diag-bar" id="cc-diag" data-tone="ok">
+                      <span id="cc-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="cc-s0:box co2-board:box">두 번째 슬라이드는 왜 Rust의 멀티스레드 프로그래밍을 겁 없는 동시성이라 부르는지 보여 주는 시뮬레이터입니다. C나 Java에서는 뮤텍스 자물쇠와 보호할 변수가 따로 떨어져 있어서, 개발자가 깜빡 잠금을 안 걸고 변수를 건드려도 컴파일러가 막아 주지 못했습니다.</p>
+          <p data-cue="co2-send:check cc-s1:box cc-s2:box">Rust에서는 두 겹의 안전장치가 작동합니다. 먼저 스레드 안전 표식(<code>Send</code>)이 없는 일반 <code>Rc</code>를 다른 스레드로 보내려 하면 즉시 컴파일 에러가 납니다. 대신 원자적 카운터인 <code>Arc::clone</code>으로 핸들을 복제해 <code>move</code> 클로저로 새 스레드에 안전하게 넘겨줍니다.</p>
+          <p data-cue="co2-lock:check cc-s3:box cc-s4:box cc-s5:box"><mark>그리고 값 <code>0</code>이 <code>Mutex</code> 상자 안쪽에 갇혀 있으므로, 5행처럼 <code>lock()</code>을 호출해 열쇠 역할인 가드(<code>MutexGuard</code>)를 얻지 않고서는 데이터를 읽거나 고칠 방법이 아예 없습니다.</mark> 더구나 7행에서 스레드 블록이 닫히는 순간 가드가 자동으로 <code>Drop</code>되며 자물쇠를 풀어 주기 때문에, 언락 호출을 빼먹어 생기는 데드락 실수도 사라집니다.</p>
+          <p class="meta"><time datetime="2026-11-26">2026-11-26</time> · 공유 메모리 대신 스레드끼리 메시지를 주고받으려면 std::sync::mpsc::channel 을 사용합니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 컴파일러가 스레드 안전성을 판별하는 마커 트레이트 — Send 와 Sync</summary>
+            <div class="l-att-body">
+              <ul>
+                <li><b><code>Send</code></b>: 소유권을 다른 스레드로 안전하게 <b>이동(Move)</b>시킬 수 있는 타입 (거의 모든 기본 타입과 <code>Arc&lt;T&gt;</code>가 자동 구현; 비원자적 카운터를 쓰는 <code>Rc&lt;T&gt;</code>는 미구현).</li>
+                <li><b><code>Sync</code></b>: 불변 참조(<code>&amp;T</code>)를 여러 스레드에서 동시에 안전하게 <b>공유</b>할 수 있는 타입 (즉, <code>&amp;T</code>가 <code>Send</code>이면 <code>T</code>는 <code>Sync</code>입니다. 런타임 비원자 빌림 플래그를 쓰는 <code>RefCell&lt;T&gt;</code>은 미구현, <code>Mutex&lt;T&gt;</code>는 구현!).</li>
+              </ul>
+              <p><code>thread::spawn</code> 함수 자체가 <code>F: Send + 'static</code> 제네릭 경계를 요구하기 때문에, 안전하지 않은 타입이 스레드 경계를 넘는 순간 사람이 일일이 검토하지 않아도 컴파일러가 100% 잡아냅니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>첨부 · 메시지 패싱 방식 예제 (mpsc 채널 — 소유권 이동 전송)</summary>
+            <div class="l-att-body">
+              <blockquote><pre>use std::sync::mpsc;
+use std::thread;
+
+let (tx, rx) = mpsc::channel();
+thread::spawn(move || {
+    let msg = String::from("작업 완료");
+    tx.send(msg).unwrap(); // ◀ msg의 소유권이 채널 너머로 이동! (보낸 뒤 워커에서 수정 불가)
+});
+let received = rx.recv().unwrap();
+println!("수신: {received}");</pre></blockquote>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 3p. 비동기(async / await)와 unsafe · 타 언어 연동 생태계 -->
+      <section id="ru6-s3" data-title="3 비동기·unsafe와 타 언어 결합">
+        <h2>비동기·unsafe와 타 언어 결합</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/rust-concurrency-ffi.svg" data-img-caption="async/await 상태 머신, unsafe 격리 구역, 그리고 C·Python·Web 결합 생태계">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">3</b>Rust · 스마트 포인터와 동시성 · 비동기 · FFI · 완결</span>
+                <div class="slide-title" role="heading" aria-level="3"><code>async / await</code>, <code>unsafe</code> 경계, 그리고 C·Python과의 결합</div>
+              </div>
+              <ul class="points">
+                <li data-key="co3-async"><b>비동기와 unsafe</b>: 수만 개의 I/O 대기는 <code>async/await</code> 상태 머신(<code>Tokio</code>)으로, 저수준 하드웨어·FFI는 좁은 <code>unsafe</code> 블록으로 격리</li>
+                <li data-key="co3-ffi"><b>실전 확장</b>: 기존 시스템을 다 갈아엎지 않고 C(<code>extern "C"</code>)·Python(<code>PyO3</code>)·웹(<code>Wasm</code>)의 핵심 병목 부품으로 즉시 투입</li>
+              </ul>
+              <div class="l-split">
+                <div class="l-code">
+                  <div class="l-code-top"><span>async_and_ffi.rs</span><span>Ecosystem</span></div>
+                  <div class="l-code-lines"><span class="l-ln" data-key="co3-c1"><span class="c">// 1. 비동기 함수 (.await 지점에서 양보·재개)</span></span><span class="l-ln" data-key="co3-c2"><span class="k">async fn</span> <span class="f">fetch</span>(url: &amp;<span class="t">str</span>) -&gt; <span class="t">Result</span>&lt;<span class="t">String</span>, <span class="t">Error</span>&gt; {</span><span class="l-ln">  reqwest::<span class="f">get</span>(url).<span class="k">await</span>?.<span class="f">text</span>().<span class="k">await</span></span><span class="l-ln">}</span><span class="l-ln"> </span><span class="l-ln" data-key="co3-c3"><span class="c">// 2. C 언어 함수 호출 / 내보내기 (좁은 unsafe 격리)</span></span><span class="l-ln" data-key="co3-c4"><span class="k">extern</span> <span class="s">"C"</span> { <span class="k">fn</span> <span class="f">abs</span>(input: <span class="t">i32</span>) -&gt; <span class="t">i32</span>; }</span><span class="l-ln"> </span><span class="l-ln" data-key="co3-c5"><span class="k">fn</span> <span class="f">safe_abs</span>(x: <span class="t">i32</span>) -&gt; <span class="t">i32</span> {</span><span class="l-ln" data-key="co3-c6">  <span class="k">unsafe</span> { <span class="f">abs</span>(x) } <span class="c">// 외부 C 안전성을 개발자가 보증</span></span><span class="l-ln">}</span></div>
+                </div>
+                <div class="l-stage">
+                  <svg class="l-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" role="img">
+                    <title>async/await, unsafe 격리, 그리고 C·Python·Web 연동 지도</title>
+                    <desc>위쪽은 async 상태 머신과 unsafe 책임 서명 블록의 역할을, 아래쪽은 C/C++, Python(PyO3), WebAssembly 세 갈래 실무 결합 지점을 보여줍니다.</desc>
+                    <rect x="14" y="12" width="260" height="148" rx="10" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="1.6" data-key="co3-abox"/>
+                    <text x="144" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor"><tspan class="mono">async / await</tspan> 비동기</text>
+                    <text x="144" y="64" text-anchor="middle" font-size="12" fill="currentColor">대규모 네트워크 I/O 대기 처리</text>
+                    <text x="144" y="88" text-anchor="middle" font-size="12" fill="currentColor"><tspan class="mono">.await</tspan> 호출 전엔 실행 안 됨(Lazy)</text>
+                    <text x="144" y="112" text-anchor="middle" font-size="12" fill="currentColor">컴파일 시 스택리스 상태 머신 변환</text>
+                    <text x="144" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">실무 표준 런타임: Tokio</text>
+
+                    <rect x="286" y="12" width="260" height="148" rx="10" fill="#dc2626" fill-opacity="0.1" stroke="#dc2626" stroke-width="1.6" data-key="co3-ubox"/>
+                    <text x="416" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor"><tspan class="mono">unsafe { }</tspan> 격리 구역</text>
+                    <text x="416" y="64" text-anchor="middle" font-size="12" fill="currentColor">대여 검사기를 끄는 스위치 아님!</text>
+                    <text x="416" y="88" text-anchor="middle" font-size="12" fill="currentColor">원시 포인터·C 호출 등 5가지만 허용</text>
+                    <text x="416" y="112" text-anchor="middle" font-size="12" fill="currentColor">겉은 안전한 함수로 감싸 캡슐화</text>
+                    <text x="416" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">메모리 감사 범위를 1%로 축소!</text>
+
+                    <rect x="14" y="176" width="532" height="160" rx="10" fill="#059669" fill-opacity="0.1" stroke="#059669" stroke-width="1.6" data-key="co3-eco"/>
+                    <text x="280" y="202" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">선수 언어들과 만나는 실무 확장 지점</text>
+
+                    <rect x="28" y="218" width="160" height="102" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.4"/>
+                    <text x="108" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">C / OS 커널</text>
+                    <text x="108" y="266" text-anchor="middle" font-size="11.5" fill="currentColor" class="mono">extern "C"</text>
+                    <text x="108" y="288" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.72">런타임 없는 .dll / .so</text>
+                    <text x="108" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.72">임베디드 (#![no_std])</text>
+
+                    <rect x="200" y="218" width="160" height="102" rx="8" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="1.4"/>
+                    <text x="280" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Python 고속화</text>
+                    <text x="280" y="266" text-anchor="middle" font-size="11.5" fill="currentColor" class="mono">PyO3 + maturin</text>
+                    <text x="280" y="288" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.72">GIL 해제 병렬 연산</text>
+                    <text x="280" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.72">Polars · Ruff 구조</text>
+
+                    <rect x="372" y="218" width="160" height="102" rx="8" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.4"/>
+                    <text x="452" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Web · 데스크톱</text>
+                    <text x="452" y="266" text-anchor="middle" font-size="11.5" fill="currentColor" class="mono">Wasm · Tauri</text>
+                    <text x="452" y="288" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.72">브라우저 고성능 모듈</text>
+                    <text x="452" y="306" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.72">초경량 데스크톱 앱</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="co3-async:check co3-c2:box co3-abox:box">마지막 슬라이드는 실무 서버와 시스템 영역으로 나아가는 비동기 문법과 외부 언어 결합입니다. 계산이 무거운 작업은 앞 슬라이드의 OS 스레드로 돌리고, 수만 명의 네트워크 요청을 동시에 기다리는 서버는 <code>async</code>와 <code>.await</code> 문법에 <code>Tokio</code> 런타임을 얹어 최소한의 메모리로 처리합니다.</p>
+          <p data-cue="co3-c4:box co3-c5:box co3-c6:box co3-ubox:box">한편 운영체제 커널이나 외부 C 함수를 부를 때는 컴파일러가 남의 언어 내부까지 검사할 수 없으므로 <code>unsafe</code> 블록으로 감쌉니다. <code>unsafe</code>는 모든 규칙을 끄는 것이 아니라 원시 포인터 역참조 등 다섯 가지 저수준 기능만 열어 주며, 그마저도 왼쪽의 <code>safe_abs</code>처럼 겉을 안전한 함수로 감싸 혹시 문제가 생겼을 때 확인해야 할 범위를 극도로 좁혀 줍니다.</p>
+          <p data-cue="co3-ffi:check co3-eco:box"><mark>이제 여러분은 C의 메모리 감각, Java의 타입·인터페이스 설계, Python의 생산성 위에 Rust의 소유권 모델까지 갖추었습니다.</mark> 기존 Python 코드의 느린 부분만 <code>PyO3</code>로 가속하거나, C 모듈을 안전하게 대체하거나, <code>Tokio</code>와 <code>Tauri</code>로 새로운 서비스를 만들며 배운 개념을 직접 손에 익혀 보시기 바랍니다.</p>
+          <p class="meta"><time datetime="2026-11-26">2026-11-26</time> · 공식 무료 실습서 Rustlings(작은 컴파일 에러 고치기 문제집)를 다음 실습으로 추천합니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · unsafe 블록 안에서만 허용되는 5가지 작업 (Superpowers)</summary>
+            <div class="l-att-body">
+              <ol>
+                <li>원시 포인터(<code>*const T</code>, <code>*mut T</code>) 역참조하기</li>
+                <li><code>unsafe fn</code> 함수 또는 외부 언어 함수(<code>extern "C"</code>) 호출하기</li>
+                <li>가변 정적 변수(<code>static mut</code>)에 접근하거나 수정하기</li>
+                <li><code>unsafe trait</code> 구현하기</li>
+                <li>C 호환 공용체(<code>union</code>)의 필드에 접근하기</li>
+              </ol>
+              <p>이 다섯 가지를 제외한 일반 소유권 이동과 <code>&amp;T</code> / <code>&amp;mut T</code> 대여 검사는 <code>unsafe</code> 블록 안에서도 평소와 100% 똑같이 엄격하게 동작합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>첨부 · 다음 단계 추천 크레이트 지도 (2026 실무 표준)</summary>
+            <div class="l-att-body">
+              <table>
+                <thead>
+                  <tr><th>분야</th><th>표준 크레이트</th><th>한 줄 설명</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap">직렬화 (JSON/TOML)</td><td><code>serde</code>, <code>serde_json</code></td><td><code>#[derive(Serialize, Deserialize)]</code> 한 줄로 초고속 변환</td></tr>
+                  <tr><td class="nowrap">비동기 &amp; 웹 서버</td><td><code>tokio</code>, <code>axum</code>, <code>reqwest</code></td><td>비동기 런타임, 타입 안전 웹 프레임워크, HTTP 클라이언트</td></tr>
+                  <tr><td class="nowrap">CLI 도구 제작</td><td><code>clap</code></td><td>구조체 선언만으로 인자 파싱과 <code>--help</code> 도움말 자동 생성</td></tr>
+                  <tr><td class="nowrap">데이터 병렬 처리</td><td><code>rayon</code></td><td><code>.iter()</code>를 <code>.par_iter()</code>로 바꾸는 것만으로 멀티코어 병렬화!</td></tr>
+                  <tr><td class="nowrap">Python 바인딩</td><td><code>pyo3</code> + <code>maturin</code></td><td>Rust 함수를 Python 패키지(<code>pip install</code>)로 즉시 빌드·배포</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const root = document.getElementById('conc-sim-root');
+        if (!root) return;
+
+        const STEPS = [
+          {
+            row: 0, tone: 'ok', badge: 'Arc = 1 · Unlocked',
+            title: '① Arc::new(Mutex::new(0)) — 원자적 공유 자물쇠 생성',
+            desc: '정수 0을 Mutex 자물쇠 안에 넣어 보호하고, 여러 스레드가 소유권을 나눌 수 있도록 Arc(참조 수 = 1)로 감쌉니다.',
+            cards: [
+              { cls: 'is-ok', head: ['Heap: Mutex<i32>', '값 = 0 (잠금 해제)'], sub: '자물쇠가 데이터를 직접 감쌈' },
+              { cls: 'is-live', head: ['Arc strong_count', '1 (main::cnt)'], sub: '원자적 카운터 활성' }
+            ],
+            diag: '✓ 공유 상태 준비: Arc 카운트 = 1, 내부 값 = 0'
+          },
+          {
+            row: 1, tone: 'err', badge: 'Rc 스레드 이동 차단!',
+            title: '② 비교: 만약 Arc 대신 Rc를 스레드로 보내려 했다면?',
+            desc: 'Rc는 비원자적 카운터를 써서 Send 트레이트가 구현되어 있지 않습니다. thread::spawn에 넘기는 즉시 E0277 컴파일 에러로 차단됩니다!',
+            cards: [
+              { cls: 'is-err', head: ['Rc<Mutex<i32>> 전송 시', '✕ E0277 컴파일 거부!'], sub: 'Rc cannot be sent between threads safely' },
+              { cls: 'is-ok', head: ['보장 효과', '카운터 경쟁 조건 0%'], sub: '반드시 Arc 를 쓰도록 강제' }
+            ],
+            diag: '✕ 컴파일러 검문: Send 없는 타입의 스레드 경계 이동 원천 봉쇄!'
+          },
+          {
+            row: 3, tone: 'move', badge: 'Arc = 2 · 워커 스폰',
+            title: '③ Arc::clone(&cnt) 후 move 클로저로 워커 스레드 시작',
+            desc: '힙의 Mutex는 그대로 두고 Arc 카운트만 2로 올린 뒤, 복제된 핸들 c의 소유권을 워커 스레드 안으로 이동(move)시킵니다.',
+            cards: [
+              { cls: 'is-live', head: ['Arc strong_count', '1 ➔ 2 증가'], sub: 'main(cnt) + worker(c) 공유' },
+              { cls: 'is-mut', head: ['worker 스레드 시작', 'move 클로저 실행'], sub: '핸들 c 소유권 보유' }
+            ],
+            diag: '⚡ 워커 스레드 생성 완료 (Arc 카운트 = 2)'
+          },
+          {
+            row: 4, tone: 'mut', badge: 'Locked! (워커 독점)',
+            title: '④ c.lock().unwrap() — 잠금 획득 및 MutexGuard 수령',
+            desc: '워커가 락을 획득해 가드(g)를 얻었습니다. 다른 스레드는 워커가 가드를 내려놓을 때까지 값에 절대 접근할 수 없습니다.',
+            cards: [
+              { cls: 'is-mut', head: ['Mutex 상태', '🔒 LOCKED (worker)'], sub: '가드 g 를 통해서만 역참조 허용' },
+              { cls: 'is-live', head: ['데이터 레이스 여부', '원천 불가능'], sub: '락 없이 내부 0 에 접근할 문법 없음' }
+            ],
+            diag: '🔒 워커가 배타적 잠금 획득 (g: MutexGuard<i32>)'
+          },
+          {
+            row: 6, tone: 'ok', badge: 'Arc = 1 · 자동 언락!',
+            title: '⑤ *g += 1 수행 후 스코프 종료(}) — 자동 언락 & 카운트 감소',
+            desc: '값을 1로 올린 뒤 7행 닫는 중괄호를 만나는 즉시 g가 Drop되어 자물쇠가 자동으로 풀리고, c도 소멸해 Arc 카운트가 1로 돌아옵니다.',
+            cards: [
+              { cls: 'is-ok', head: ['Mutex 상태', '🔓 UNLOCKED (값 = 1)'], sub: 'g Drop ➔ 언락 누락 실수 불가능!' },
+              { cls: 'is-live', head: ['Arc strong_count', '2 ➔ 1 감소'], sub: 'worker 종료 정리 완료' }
+            ],
+            diag: '✓ 스코프 종료와 함께 자동 언락 완료 (내부 값 = 1)'
+          },
+          {
+            row: 8, tone: 'ok', badge: 'join & 최종 확인',
+            title: '⑥ h.join() 대기 후 main에서 안전하게 최종 값 1 확인',
+            desc: '워커 종료를 확인한 뒤 main에서도 lock()을 통해 최종 값 1을 출력하고, main 종료 시 마지막 Arc(1➔0)가 메모리까지 깔끔히 해제합니다.',
+            cards: [
+              { cls: 'is-ok', head: ['main 최종 조회', '최종 값 = 1'], sub: '경쟁 조건·데드락·누수 0건' },
+              { cls: 'is-ok', head: ['종료 시 Arc 1 ➔ 0', 'Heap 완전 해제'], sub: '시뮬레이션 완료' }
+            ],
+            diag: '> 최종 값 = 1   [멀티스레드 안전 실행 완료]'
+          }
+        ];
+
+        let cur = 0, timer = null;
+        const pcBar = document.getElementById('cc-pc-bar');
+        const lines = Array.from(root.querySelectorAll('.l-sim-line'));
+        const dots = Array.from(root.querySelectorAll('.l-dot'));
+        const playBtn = document.getElementById('cc-play');
+        const helpBtn = document.getElementById('cc-help-btn');
+        const helpPop = document.getElementById('cc-help-pop');
+
+        helpBtn.addEventListener('click', () => {
+          helpPop.hidden = !helpPop.hidden;
+          helpBtn.setAttribute('aria-expanded', String(!helpPop.hidden));
+        });
+        document.getElementById('cc-help-close').addEventListener('click', () => {
+          helpPop.hidden = true;
+          helpBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        function stop() {
+          if (timer) { clearInterval(timer); timer = null; }
+          playBtn.textContent = cur >= STEPS.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+        }
+
+        function render(idx) {
+          cur = Math.max(0, Math.min(STEPS.length - 1, idx));
+          const s = STEPS[cur];
+          document.getElementById('cc-step-label').textContent = 'STEP ' + (cur + 1) + ' / ' + STEPS.length;
+          lines.forEach(l => l.classList.toggle('is-active', Number(l.dataset.row) === s.row));
+          const al = lines[s.row];
+          if (al && pcBar) {
+            pcBar.style.height = al.offsetHeight + 'px';
+            pcBar.style.transform = 'translateY(' + al.offsetTop + 'px)';
+            pcBar.dataset.tone = s.tone;
+          }
+          dots.forEach((d, i) => d.classList.toggle('is-on', i === cur));
+          document.getElementById('cc-right-panel').classList.toggle('is-err', s.tone === 'err');
+          const badge = document.getElementById('cc-badge');
+          badge.dataset.tone = s.tone;
+          badge.textContent = s.badge;
+          document.getElementById('cc-cards').innerHTML = s.cards.map(c =>
+            '<div class="l-card ' + c.cls + '">' +
+              '<div class="l-card-head"><span>' + c.head[0] + '</span><span>' + c.head[1] + '</span></div>' +
+              '<div class="l-card-sub">' + c.sub + '</div>' +
+            '</div>'
+          ).join('');
+          const diag = document.getElementById('cc-diag');
+          diag.dataset.tone = s.tone;
+          document.getElementById('cc-diag-text').textContent = s.diag;
+          document.getElementById('cc-help-title').textContent = s.title;
+          document.getElementById('cc-help-desc').textContent = s.desc;
+          if (!timer) playBtn.textContent = cur >= STEPS.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+        }
+
+        playBtn.addEventListener('click', () => {
+          if (timer) { stop(); return; }
+          if (cur >= STEPS.length - 1) render(0);
+          playBtn.textContent = '⏸ 정지';
+          timer = setInterval(() => {
+            if (cur >= STEPS.length - 1) stop();
+            else { render(cur + 1); if (cur >= STEPS.length - 1) stop(); }
+          }, 1500);
+        });
+        document.getElementById('cc-prev').addEventListener('click', () => { stop(); render(cur - 1); });
+        document.getElementById('cc-next').addEventListener('click', () => { stop(); render(cur + 1); });
+        document.getElementById('cc-reset').addEventListener('click', () => { stop(); render(0); });
+        dots.forEach(d => d.addEventListener('click', () => { stop(); render(Number(d.dataset.step)); }));
+        lines.forEach(l => {
+          if (l.dataset.stepJump !== undefined) l.addEventListener('click', () => { stop(); render(Number(l.dataset.stepJump)); });
+        });
+
+        const ro = new ResizeObserver(() => render(cur));
+        ro.observe(root);
+        const hb = root.parentElement.querySelector('.l-cue-hooks');
+        let mo = null;
+        if (hb) {
+          mo = new MutationObserver(() => {
+            const a = hb.querySelector('.cue-box');
+            if (a) { const m = a.dataset.key.match(/^cc-s(\d+)$/); if (m) { stop(); render(Number(m[1])); } }
+          });
+          mo.observe(hb, { subtree: true, attributes: true, attributeFilter: ['class'] });
+        }
+        requestAnimationFrame(() => render(0));
+        if (window.SiteModules && window.SiteModules.Navigation && typeof window.SiteModules.Navigation.onLeave === 'function') {
+          window.SiteModules.Navigation.onLeave(() => { stop(); ro.disconnect(); if (mo) mo.disconnect(); });
+        }
+      })();
+    </script>
+  </article>
+</body>
+
+</html>

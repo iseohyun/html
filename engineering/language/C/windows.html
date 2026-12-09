@@ -4,7 +4,7 @@
   <meta charset="UTF-8" lang="ko">
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta keywords="iseohyun, 튜토리얼, C, MSVS, 튜토리얼">
+  <meta keywords="iseohyun, 튜토리얼, C, MSVS, Win32, 윈도우 프로그래밍, WndProc, GDI, 메시지 루프">
   <meta author="iseohyun">
 
   <!-- 페이지 타이틀 -->
@@ -20,129 +20,858 @@
     gtag('config', 'G-453XSP5W9M');
   </script>
 
-  <!-- 목차 생성 -->
-  <script src="/modules/script.js" defer></script>
+  <!-- 목차 및 공통 모듈 -->
+  <script src="/modules/script.js?v=20261127v1" defer></script>
 
   <!-- 공통스킨 -->
   <style type="text/css">
-    @import url("/style.css");
-
-    .all-center td {
-      text-align: center !important;
-    }
-
-    span.comment {
-      color: green;
-    }
+    @import url("/style.css?v=20261127v1");
   </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261127v1">
+  <link rel="stylesheet" href="/engineering/language/slides-lang.css?v=20261127v1">
+  <script src="/modules/features/slides.js?v=20261127v1" defer></script>
 </head>
 
 <body>
+  <tags>C, C++, Win32, Windows API, MSVS, WndProc, GetMessage, HDC, GDI, WM_TIMER, WM_COMMAND</tags>
   <article>
-    MSVS(Microsoft Visual Studio)가 필요합니다.<br>
-    <a href="https://github.com/iseohyun/C-tutorial/tree/master/VSprj/WindowsProject"
-      target="_blank">https://github.com/iseohyun/C-tutorial/tree/master/VSprj/WindowsProject</a>의 내용을 설명합니다.
-    <h1 data-ke-size="size23">기초지식</h1>
-    <ul style="list-style-type: disc;" data-ke-list-type="disc">
-      <li>C에서는 Desktop Application이라고 부릅니다.</li>
-      <li>OS에 등록하고, 보여지고, 메시지 처리(무한루프)로 처리합니다.</li>
-      <li>메시지 처리 함수에서, HWND는 ID, Message는 이벤트 대분류, WPARAM/LPARAM은 세부정보를 의미합니다.</li>
-    </ul>
-    <p style="font-size:0.8em">
-      코드 참조 :
-      https://docs.microsoft.com/ko-kr/cpp/windows/walkthrough-creating-windows-desktop-applications-cpp
-    </p>
-
-    <iframe
-      src="https://docs.google.com/presentation/d/e/2PACX-1vQBXnjf2PNM6LjR3D6Y4H8I8Di7HZiWxebLoZ27dUaOJ-otz4w8t6lIWCoN6DxnFjihZhgnznNMG1eh/embed?start=false&amp;loop=false&amp;delayms=3000"
-      width="95%" height="500px" frameborder="0" allowfullscreen="true"></iframe>
-
-    <h3>00_WindowsProject - 기본 작성</h3>
-    <img class="tut_img" src="https://blog.kakaocdn.net/dn/DA0I3/btrqgbolbd1/GU2LZ2JmUKfpRg6sBv8OYK/img.png"></img>
-
-    <h3>00b_Title - 타이틀 설정하기</h3>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/TRzbs/btrqgbWauOa/cRzIsEoOhmcPFYfSVH2NtK/img.png"></img>
-    </p>
-    <h3>00c_Drawing - 기본 그리기</h3>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/edsTUc/btrqaI7Ral2/aakZlIziYaxKoOfKjNevpK/img.png"></img>
-    </p>
-
-    <h1>예제모음</h1>
-    <iframe
-        src="https://docs.google.com/presentation/d/e/2PACX-1vS25DoZdrRyGSBHGHSZeAVtFWYOT4D_wXRwTWEWlNCbDHBxgQpX9mV31T3m4AyQe4CMdPKEAYN3r49m/embed?start=false&amp;loop=false&amp;delayms=3000"
-        width="960" height="749" frameborder="0" allowfullscreen="true"></iframe>
-
     <style>
-      img.tut_img {
+      .slides-doc .slide-body {
+        padding: 2.2cqw 3.2cqw 2cqw;
+        gap: 1.05cqw;
+      }
+      .slides-doc .slide-title {
+        font-size: 1.56em;
+        line-height: 1.22;
+      }
+      .slides-doc .points {
+        gap: 0.2em;
+        font-size: 0.92em;
+      }
+      .slides-doc .simple-box {
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--sunken);
+      }
+      .slides-doc .tut-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      .slides-doc .tut-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .slides-doc .tut-card h3 {
+        margin: 0;
+        font-size: 0.96rem;
+      }
+      .slides-doc img.tut_img {
+        display: block;
         width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+      }
+      @container sl-slide (max-width: 560px) {
+        .slides-doc .l-ctrl-bar,
+        .slides-doc .l-btns {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
       }
     </style>
-    <h2>클릭 이벤트 처리(DrawRect)</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/7ueCT/btrp6RFa5QF/NekITE16VhDYTf8lZxiywk/img.gif"></img>
-    </p>
-    <h2>드레그 이벤트(DrawCursor)</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/bbe33q/btrp8qfMrA6/bVFkfDFxKemglnYfCocy8K/img.gif"></img>
-    </p>
-    <h2>드레그 이미지(DragRect)</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/bkmYju/btrp7HayCK6/ULSHxIpxCXvqXZqXZKBBV1/img.gif"></img>
-    </p>
-    <h2>바탕화면 가져오기(GetFullScreen)</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/bwe06k/btrp6xmzQFm/2vhEVITVQEIeaqyhpK7nU1/img.gif"></img>
-    </p>
-    <h2>팝업메시지(Popup)</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/899b4/btrqgb9IOHJ/ZTOo5ATyqEwOoWbEG89l91/img.gif"></img>
-    </p>
-    <h2>SelectObject함수</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/epD7eG/btrp54R5aVp/dTAGy24oKVSUXfxAX5RLE1/img.gif"></img>
-    </p>
-    <h2>PenStyle매크로</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/dkdCpX/btrp6RkOTTj/lqQG2PsKKK9Z6gAzK2Mnv1/img.png"></img>
-    </p>
-    <h2>BrushStyle매크로</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/cyHkHy/btrqgaiE0HK/Sy1rReovGKtPgW18EkkRuk/img.png"></img>
-    </p>
-    <h3>SetDC함수</h3>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/cdvKuk/btrqaJyT4ZI/RY6WzQmG8vXzKOA07ywRR1/img.png"></img>
-    </p>
-    <h2>오목게임</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/biwSDI/btrp7SKmvxN/taLwhy7WkS9WcqHlALXFoK/img.gif"></img>
-    </p>
-    <h2>텍스트 출력(99단)</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/AwbpD/btrp8qGQnXZ/UxE2J5kbmNXxHDjCatAsi1/img.png"></img>
-    </p>
-    <h2>Timer 사용하기</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/YV8EB/btrp6QM4kab/uFO64P1xxRlpdkpdWPWtA1/img.gif"></img>
-    </p>
-    <h2>출력 성능</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/OCLqQ/btrp7iWRjIA/jXdbdYRVAuKmYqbPyvcEzK/img.gif"></img>
-    </p>
-    <h2>어플리케이션 통신</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/UH0zk/btrqgawcz9w/Jwfqd8PnjrEpG4WKoEmPK0/img.gif"></img>
-    </p>
-    <h2>Button 컴포넌트</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/eI7WFZ/btrp7RELc7B/Oyyp7AZBfnfa8qaQymSEzK/img.gif"></img>
-    </p>
-    <h2>ComboBox</h2>
-    <p>
-      <img class="tut_img" src="https://blog.kakaocdn.net/dn/DnTOj/btrqgaJJhzH/f4794ZS3ZVuwjCC4kILBkK/img.gif"></img>
-    </p>
+
+    <div class="slides-doc" data-page="c-windows" lang="ko">
+      <h1 class="sl-chapter">Win32 데스크톱 앱과 이벤트 메시지 루프</h1>
+
+      <!-- 1p. Win32 창 등록과 이벤트 메시지 루프(GetMessage ➔ WndProc) 시뮬레이터 -->
+      <section id="wn-s1" data-title="1 Win32 창 등록과 이벤트 메시지 루프 시뮬레이터">
+        <h2>Win32 창 등록과 이벤트 메시지 루프(<code>GetMessage</code> ➔ <code>WndProc</code>) 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">1</b>C/C++ · Win32 Desktop App · OS 이벤트 구동 아키텍처</span>
+                <div class="slide-title" role="heading" aria-level="3">창 등록(<code>RegisterClassEx</code>)부터 메시지 루프 · <code>WndProc</code> 콜백까지</div>
+              </div>
+              <ul class="points">
+                <li data-key="wn1-reg"><b>OS 등록과 핸들(<code>HWND</code>)</b>: 창 속성과 콜백 함수(<code>WndProc</code>)를 OS에 등록한 뒤 고유 창 ID인 <code>HWND</code>를 발급받아 표시</li>
+                <li data-key="wn1-loop"><b>메시지 큐 무한 루프</b>: 클릭·그리기·종료 등 모든 사건을 OS 큐에서 꺼내(<code>GetMessage</code>) <code>WndProc</code>으로 분배</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="wn1-s0"></i>
+                <i data-key="wn1-s1"></i>
+                <i data-key="wn1-s2"></i>
+                <i data-key="wn1-s3"></i>
+                <i data-key="wn1-s4"></i>
+                <i data-key="wn1-s5"></i>
+                <i data-key="wn1-s6"></i>
+              </div>
+
+              <div class="l-sim" id="wn1-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="wn1-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="wn1-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="wn1-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="wn1-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="wn1-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="wn1-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                      <button type="button" class="l-bar" data-step="6" title="7단계" aria-label="7단계"></button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>winmain_loop.c</span>
+                      <span id="wn1-step-label">STEP 1 / 7</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="wn1-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span>wcex.lpfnWndProc = <span class="f">WndProc</span>; <span class="f">RegisterClassEx</span>(&amp;wcex);</span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="1"><span class="ptr">▶</span><span class="ln">2</span><span><span class="t">HWND</span> h = <span class="f">CreateWindow</span>(...); <span class="f">ShowWindow</span>(h, nCmd);</span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="2"><span class="ptr">▶</span><span class="ln">3</span><span><span class="k">while</span> (<span class="f">GetMessage</span>(&amp;msg, <span class="n">NULL</span>, <span class="n">0</span>, <span class="n">0</span>)) { <span class="c">// 대기</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="4"><span class="ptr">▶</span><span class="ln">4</span><span>  <span class="f">TranslateMessage</span>(&amp;msg); <span class="f">DispatchMessage</span>(&amp;msg);</span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="4"><span class="ptr">▶</span><span class="ln">5</span><span>}</span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="5"><span class="ptr">▶</span><span class="ln">6</span><span><span class="t">LRESULT</span> <span class="f">WndProc</span>(<span class="t">HWND</span> h,<span class="t">UINT</span> m,<span class="t">WPARAM</span> w,<span class="t">LPARAM</span> l){</span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="5"><span class="ptr">▶</span><span class="ln">7</span><span>  <span class="k">switch</span>(m){ <span class="k">case</span> <span class="t">WM_LBUTTONDOWN</span>: <span class="k">break</span>;</span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="6"><span class="ptr">▶</span><span class="ln">8</span><span>    <span class="k">case</span> <span class="t">WM_DESTROY</span>: <span class="f">PostQuitMessage</span>(<span class="n">0</span>); <span class="k">break</span>; }</span></div>
+                      <div class="l-sim-line" data-row="8" data-step-jump="6"><span class="ptr">▶</span><span class="ln">9</span><span>  <span class="k">return</span> <span class="f">DefWindowProc</span>(h, m, w, l); }</span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="wn1-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="wn1-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="wn1-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="wn1-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="wn1-right-panel" data-key="wn1-board">
+                  <div class="l-sim-top">
+                    <span>OS 메시지 큐 &amp; WndProc 패러미터 상태</span>
+                    <span class="l-badge" id="wn1-badge" data-tone="ok">OS 클래스 등록</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>창 핸들 · OS 메시지 큐</span><span>큐 상태</span></div>
+                        <div id="wn1-q-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>WndProc(hWnd, msg, w, l)</span><span>콜백 처리</span></div>
+                        <div id="wn1-proc-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                    </div>
+                    <div class="l-diag-bar" id="wn1-diag" data-tone="ok">
+                      <span id="wn1-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p><span class="sent" data-cue="wn1-reg:check wn1-s0:box wn1-board:box" data-say="첫 번째 슬라이드는 위에서 아래로 한 번 실행되고 끝나는 콘솔 앱과 달리, 운영체제 이벤트로 돌아가는 윈삼십이 데스크톱 프로그램의 뼈대입니다.">첫 번째 슬라이드는 위에서 아래로 한 번 실행되고 끝나는 콘솔 앱과 달리, 운영체제 이벤트로 돌아가는 Win32 데스크톱 프로그램의 뼈대입니다.</span> <span class="sent" data-cue="wn1-s0:box wn1-s1:box" data-say="일행 레지스터 클래스 이엑스로 창 설계도와 콜백 함수 윈드프록을 운영체제에 등록한 뒤, 이행 크리에이트 윈도우와 쇼 윈도우로 고유 창 아이디인 에이치윈드 핸들을 발급받아 화면에 띄웁니다.">1행 <code>RegisterClassEx</code>로 창 설계도와 콜백 함수 <code>WndProc</code>을 OS에 등록한 뒤, 2행 <code>CreateWindow</code>와 <code>ShowWindow</code>로 고유 창 ID인 <code>HWND</code> 핸들을 발급받아 화면에 띄웁니다.</span></p>
+          <p><span class="sent" data-cue="wn1-loop:check wn1-s2:box wn1-s3:box" data-say="이후 프로그램은 삼행 겟메시지 무한 루프에 들어가 대기하다가, 사용자가 창을 클릭하면 운영체제가 메시지 큐에 더블유엠 엘버튼다운과 클릭 좌표를 밀어 넣습니다.">이후 프로그램은 3행 <code>GetMessage</code> 무한 루프에 들어가 대기하다가, 사용자가 창을 클릭하면 OS가 메시지 큐에 <code>WM_LBUTTONDOWN</code>과 좌표 정보를 담은 <code>lParam</code>을 밀어 넣습니다.</span></p>
+          <p><mark><span class="sent" data-cue="wn1-s4:box wn1-s5:box" data-say="사행 디스패치 메시지가 이를 꺼내 운영체제를 통해 육행 윈드프록을 호출하면, 스위치 문에서 해당 이벤트를 처리하고 다시 다음 메시지를 기다립니다.">4행 <code>DispatchMessage</code>가 이를 꺼내 OS를 통해 6행 <code>WndProc</code>을 호출하면, <code>switch</code>문에서 해당 이벤트를 처리하고 다시 다음 메시지를 기다립니다.</span></mark> <span class="sent" data-cue="wn1-s6:box" data-say="마지막으로 닫기 단추를 누르면 더블유엠 디스트로이에서 포스트 퀏 메시지를 호출해 겟메시지가 영을 반환하며 루프가 깔끔하게 종료됩니다.">마지막으로 닫기 단추를 누르면 <code>WM_DESTROY</code>에서 <code>PostQuitMessage(0)</code>을 호출해 <code>GetMessage</code>가 0을 반환하며 루프가 깔끔하게 종료됩니다.</span></p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 내가 처리하지 않은 나머지 기본 창 동작(창 이동·크기 조절 등)은 9행 <code>DefWindowProc</code>이 대신 수행해 줍니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · Win32 기초 지식 및 창 생성 단계별 화면 (00_WindowsProject · Title · Drawing)</summary>
+            <div class="l-att-body">
+              <div class="simple-box">
+                <p>실습에는 <b>MSVS(Microsoft Visual Studio)</b>가 필요합니다.</p>
+                <p>전체 예제 저장소: <a href="https://github.com/iseohyun/C-tutorial/tree/master/VSprj/WindowsProject" target="_blank" rel="noopener">https://github.com/iseohyun/C-tutorial/tree/master/VSprj/WindowsProject</a></p>
+                <p>Microsoft 공식 문서 참조: <a href="https://docs.microsoft.com/ko-kr/cpp/windows/walkthrough-creating-windows-desktop-applications-cpp" target="_blank" rel="noopener">https://docs.microsoft.com/ko-kr/cpp/windows/walkthrough-creating-windows-desktop-applications-cpp</a></p>
+              </div>
+              <ul>
+                <li>C/C++ 환경에서는 GUI 창 프로그램을 <b>Desktop Application</b>이라고 부릅니다.</li>
+                <li><b>OS에 창 클래스를 등록</b>하고, <b>화면에 표시</b>한 뒤, <b>메시지 처리(무한 루프)</b> 구조로 구동합니다.</li>
+                <li>메시지 처리 콜백 함수(<code>WndProc</code>)의 4대 인자에서 <code>HWND</code>는 창 고유 ID(핸들), <code>Message</code>는 이벤트 대분류(<code>WM_*</code>), <code>WPARAM</code> / <code>LPARAM</code>은 키 코드·좌표 등 세부 부가 정보를 의미합니다.</li>
+              </ul>
+
+              <div class="tut-grid">
+                <div class="tut-card">
+                  <h3>00_WindowsProject - 기본 작성</h3>
+                  <img class="tut_img" loading="lazy" alt="00_WindowsProject 기본 창 생성 화면" src="https://blog.kakaocdn.net/dn/DA0I3/btrqgbolbd1/GU2LZ2JmUKfpRg6sBv8OYK/img.png">
+                </div>
+                <div class="tut-card">
+                  <h3>00b_Title - 타이틀 설정하기</h3>
+                  <img class="tut_img" loading="lazy" alt="00b_Title 윈도우 타이틀 바 문자열 변경 화면" src="https://blog.kakaocdn.net/dn/TRzbs/btrqgbWauOa/cRzIsEoOhmcPFYfSVH2NtK/img.png">
+                </div>
+                <div class="tut-card">
+                  <h3>00c_Drawing - 기본 그리기</h3>
+                  <img class="tut_img" loading="lazy" alt="00c_Drawing WM_PAINT 기본 도형 그리기 화면" src="https://blog.kakaocdn.net/dn/edsTUc/btrqaI7Ral2/aakZlIziYaxKoOfKjNevpK/img.png">
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 2p. GDI 그래픽 출력(HDC · SelectObject)과 마우스 입력 처리 -->
+      <section id="wn-s2" data-title="2 GDI 그래픽 출력과 마우스 입력 처리">
+        <h2>GDI 그래픽 출력(<code>HDC</code> · <code>SelectObject</code>)과 마우스 입력 처리</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/c-win32-gdi-loop.svg" data-img-caption="Win32 마우스 이벤트 좌표 추출(lParam)과 GDI HDC · SelectObject 그래픽 렌더링 구조">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">2</b>C/C++ · Win32 GDI &amp; 마우스 이벤트</span>
+                <div class="slide-title" role="heading" aria-level="3">마우스 좌표 추출(<code>lParam</code>)과 GDI 도화지(<code>HDC</code> · <code>SelectObject</code>)</div>
+              </div>
+              <ul class="points">
+                <li data-key="wn2-evt"><b>마우스와 재그리기</b>: <code>LOWORD/HIWORD(lParam)</code>로 클릭·드래그 좌표를 뽑고, <code>InvalidateRect</code>로 <code>WM_PAINT</code> 갱신 유도</li>
+                <li data-key="wn2-dc"><b>GDI 핸들 수명 규칙</b>: <code>BeginPaint</code>로 얻은 <code>HDC</code>에 <code>SelectObject</code>로 펜·브러시를 끼워 그린 뒤 반드시 원본 복원 후 해제</li>
+              </ul>
+              <div class="l-stage">
+                <svg class="l-svg" preserveAspectRatio="xMidYMid meet" role="img" xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>Win32 마우스 입력 처리(lParam)와 GDI 그래픽 출력(HDC · SelectObject)</title>
+  <desc>좌측은 마우스 클릭·드래그 이벤트 흐름과 lParam 좌표 추출 및 InvalidateRect 화면 갱신을, 우측은 HDC 획득 후 HPEN/HBRUSH를 SelectObject로 장착해 그리고 반납하는 GDI 파이프라인을 보여줍니다.</desc>
+
+  <defs>
+    <filter id="w32-shadow" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="w32-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="w32-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ==================== [LEFT] 마우스 입력 & InvalidateRect ==================== -->
+  <g filter="url(#w32-shadow)">
+    <rect x="16" y="14" width="456" height="392" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" data-key="w32-mouse"/>
+    <rect x="16" y="14" width="456" height="36" rx="12" fill="#eff6ff"/>
+    <rect x="16" y="36" width="456" height="14" fill="#eff6ff"/>
+    <text x="30" y="37" font-size="13.5" font-weight="800" fill="#1e3a8a">① 마우스 입력 이벤트와 좌표 추출 (lParam)</text>
+  </g>
+
+  <!-- 드래그 3단계 흐름 -->
+  <rect x="30" y="62" width="128" height="54" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="94" y="83" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.8" font-weight="800" fill="#1e3a8a">WM_LBUTTONDOWN</text>
+  <text x="94" y="102" text-anchor="middle" font-size="10.2" fill="#334155">클릭 시작점 저장</text>
+
+  <line x1="160" y1="89" x2="176" y2="89" stroke="#2563eb" stroke-width="2" marker-end="url(#w32-arr-blue)"/>
+
+  <rect x="180" y="62" width="128" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="244" y="83" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.8" font-weight="800" fill="#1e40af">WM_MOUSEMOVE</text>
+  <text x="244" y="102" text-anchor="middle" font-size="10.2" fill="#1e3a8a">드래그 실시간 추적</text>
+
+  <line x1="310" y1="89" x2="326" y2="89" stroke="#2563eb" stroke-width="2" marker-end="url(#w32-arr-blue)"/>
+
+  <rect x="330" y="62" width="128" height="54" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="394" y="83" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.8" font-weight="800" fill="#1e3a8a">WM_LBUTTONUP</text>
+  <text x="394" y="102" text-anchor="middle" font-size="10.2" fill="#334155">드래그 종료·확정</text>
+
+  <!-- 32-bit lParam 비트 분할 -->
+  <rect x="30" y="128" width="428" height="112" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="44" y="149" font-size="11.5" font-weight="800" fill="#0f172a">32비트 <tspan font-family="'D2Coding', monospace" fill="#2563eb">lParam</tspan> 안에 패킹된 클라이언트 좌표 (x, y)</text>
+
+  <rect x="44" y="160" width="196" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="142" y="177" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#4c1d95">HIWORD(lParam) · 상위 16비트</text>
+  <text x="142" y="193" text-anchor="middle" font-size="10.3" font-weight="700" fill="#5b21b6">클릭한 Y 좌표 추출</text>
+
+  <rect x="248" y="160" width="196" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="346" y="177" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#1e3a8a">LOWORD(lParam) · 하위 16비트</text>
+  <text x="346" y="193" text-anchor="middle" font-size="10.3" font-weight="700" fill="#1d4ed8">클릭한 X 좌표 추출</text>
+
+  <text x="244" y="224" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.8" font-weight="700" fill="#334155">int x = LOWORD(lParam), y = HIWORD(lParam);</text>
+
+  <!-- InvalidateRect -> WM_PAINT -->
+  <rect x="30" y="252" width="428" height="138" rx="9" fill="#0f172a" data-key="w32-inv"/>
+  <text x="46" y="276" font-size="11.8" font-weight="800" fill="#fde047">화면 무효화 ➔ 재그리기 요청 사이클</text>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+    <text x="46" y="300" fill="#cbd5e1"><tspan fill="#c084fc">case</tspan> <tspan fill="#67e8f9">WM_LBUTTONDOWN</tspan>:</text>
+    <text x="46" y="320" fill="#cbd5e1">  pt.x = <tspan fill="#93c5fd">LOWORD</tspan>(lParam); pt.y = <tspan fill="#93c5fd">HIWORD</tspan>(lParam);</text>
+    <text x="46" y="340" fill="#cbd5e1">  <tspan fill="#93c5fd">InvalidateRect</tspan>(hWnd, <tspan fill="#fde68a">NULL</tspan>, <tspan fill="#fde68a">TRUE</tspan>); <tspan fill="#86efac">// "다시 그려줘!"</tspan></text>
+    <text x="46" y="362" fill="#94a3b8">// ➔ OS가 큐에 WM_PAINT 발송 · 창이 가려졌다 복구돼도 유지!</text>
+    <text x="46" y="380" fill="#94a3b8">// 팝업 확인창: MessageBox(hWnd, L"내용", L"제목", MB_OK);</text>
+  </g>
+
+  <!-- ==================== [RIGHT] GDI HDC & SelectObject 파이프라인 ==================== -->
+  <g filter="url(#w32-shadow)">
+    <rect x="488" y="14" width="456" height="392" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.8" data-key="w32-gdi"/>
+    <rect x="488" y="14" width="456" height="36" rx="12" fill="#ecfdf5"/>
+    <rect x="488" y="36" width="456" height="14" fill="#ecfdf5"/>
+    <text x="502" y="37" font-size="13.5" font-weight="800" fill="#065f46">② GDI 도화지(HDC)와 SelectObject 렌더링 절차</text>
+  </g>
+
+  <!-- 1단계: HDC 획득 -->
+  <rect x="502" y="62" width="428" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="514" y="72" width="74" height="20" rx="10" fill="#059669"/>
+  <text x="551" y="86" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">STEP 1</text>
+  <text x="598" y="86" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#065f46">HDC hdc = BeginPaint(hWnd, &amp;ps);</text>
+  <text x="514" y="108" font-size="10.6" fill="#334155">출력 장치 문맥(Device Context) 도화지 획득 · 일반 이벤트에선 <tspan font-family="'D2Coding', monospace" font-weight="700">GetDC(hWnd)</tspan></text>
+
+  <!-- 2단계: 펜·브러시 생성 및 SelectObject 교체 -->
+  <rect x="502" y="130" width="428" height="92" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.6" data-key="w32-sel"/>
+  <rect x="514" y="140" width="74" height="20" rx="10" fill="#ea580c"/>
+  <text x="551" y="154" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">STEP 2</text>
+  <text x="598" y="154" font-family="'D2Coding', monospace" font-size="11.4" font-weight="800" fill="#9a3412">oldPen = (HPEN)SelectObject(hdc, myPen);</text>
+  <text x="514" y="176" font-size="10.6" fill="#334155">· 펜(<tspan font-family="'D2Coding', monospace">CreatePen(PS_SOLID/PS_DOT, 굵기, RGB)</tspan>) · 브러시(<tspan font-family="'D2Coding', monospace">CreateSolidBrush</tspan>) 장착</text>
+  <text x="514" y="195" font-size="10.6" fill="#334155">· 런타임 색상만 바꿀 땐 <tspan font-family="'D2Coding', monospace" font-weight="700" fill="#9a3412">DC_PEN / SetDCPenColor(hdc, RGB(...))</tspan> 고속 변경!</text>
+  <text x="514" y="213" font-size="10.3" font-weight="700" fill="#c2410c">※ SelectObject 반환값(기존 기본 펜 oldPen)을 반드시 변수에 보관해야 함</text>
+
+  <!-- 3단계: 도형·텍스트·비트맵 그리기 -->
+  <rect x="502" y="232" width="428" height="68" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+  <rect x="514" y="242" width="74" height="20" rx="10" fill="#2563eb"/>
+  <text x="551" y="256" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">STEP 3</text>
+  <text x="598" y="256" font-size="11.4" font-weight="800" fill="#1e3a8a">GDI 도형 · 텍스트 · 화면 복사 출력</text>
+  <text x="514" y="278" font-family="'D2Coding', monospace" font-size="10.6" fill="#1e293b">Rectangle() · Ellipse() · LineTo() · TextOut() · BitBlt()</text>
+  <text x="514" y="294" font-size="10.2" fill="#475569">바탕화면 캡처: <tspan font-family="'D2Coding', monospace">GetDC(NULL)</tspan> 전체 화면 DC에서 <tspan font-family="'D2Coding', monospace">BitBlt</tspan> 고속 블록 복사</text>
+
+  <!-- 4단계: 원래 객체 복원 및 해제 -->
+  <rect x="502" y="310" width="428" height="80" rx="8" fill="#0f172a" data-key="w32-rel"/>
+  <rect x="514" y="320" width="74" height="20" rx="10" fill="#10b981"/>
+  <text x="551" y="334" text-anchor="middle" font-size="10.2" font-weight="800" fill="#064e3b">STEP 4</text>
+  <text x="598" y="334" font-size="11.4" font-weight="800" fill="#86efac">원본 복원 후 DeleteObject · EndPaint 반납 (필수!)</text>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="10.8">
+    <text x="514" y="357" fill="#cbd5e1"><tspan fill="#93c5fd">SelectObject</tspan>(hdc, oldPen); <tspan fill="#93c5fd">DeleteObject</tspan>(myPen); <tspan fill="#fca5a5">// 누수 차단</tspan></text>
+    <text x="514" y="377" fill="#cbd5e1"><tspan fill="#93c5fd">EndPaint</tspan>(hWnd, &amp;ps);       <tspan fill="#94a3b8">// GetDC로 빌렸다면 ReleaseDC(hWnd, hdc)</tspan></text>
+  </g>
+</svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p><span class="sent" data-cue="wn2-evt:check w32-mouse:box" data-say="두 번째 슬라이드 왼쪽은 마우스 클릭과 드래그 이벤트를 처리하는 표준 패턴입니다.">두 번째 슬라이드 왼쪽은 마우스 클릭과 드래그 이벤트를 처리하는 표준 패턴입니다.</span> <span class="sent" data-cue="w32-mouse:box w32-inv:box" data-say="삼십이비트 엘파람의 하위 십육비트 로우워드에서 엑스 좌표를, 상위 십육비트 하이워드에서 와이 좌표를 꺼낸 뒤, 인밸리데이트 렉트를 호출하면 운영체제가 더블유엠 페인트 메시지를 보내 창이 가려졌다가 다시 나타날 때도 그림이 온전히 유지됩니다.">32비트 <code>lParam</code>의 하위 16비트 <code>LOWORD</code>에서 X 좌표를, 상위 16비트 <code>HIWORD</code>에서 Y 좌표를 꺼낸 뒤, <code>InvalidateRect</code>를 호출하면 OS가 <code>WM_PAINT</code>를 보내 창이 가려졌다가 복구될 때도 그림이 유지됩니다.</span></p>
+          <p><mark><span class="sent" data-cue="wn2-dc:check w32-gdi:box w32-sel:box" data-say="오른쪽은 지디아이 그래픽 출력 절차입니다. 비긴페인트로 도화지 핸들 에이치디씨를 얻고, 셀렉트 오브젝트로 직접 만든 펜이나 브러시를 장착해 사각형, 원, 텍스트, 화면 캡처 비트블릿을 그립니다.">오른쪽은 GDI 그래픽 출력 절차입니다. <code>BeginPaint</code>로 도화지 핸들 <code>HDC</code>를 얻고, <code>SelectObject</code>로 펜·브러시를 장착해 도형·텍스트·화면 캡처(<code>BitBlt</code>)를 그립니다.</span> <span class="sent" data-cue="w32-rel:box" data-say="다 그린 뒤에는 반드시 보관해 둔 기본 펜을 다시 끼워 넣고 딜리트 오브젝트와 엔드페인트로 자원을 반납해야 지디아이 핸들 누수를 막을 수 있습니다.">다 그린 뒤에는 반드시 보관해 둔 기존 객체를 다시 끼워 넣고 <code>DeleteObject</code>와 <code>EndPaint</code>로 반납해야 GDI 핸들 누수를 막을 수 있습니다.</span></mark></p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 아래 첨부를 열면 마우스 드래그·화면 캡처·펜/브러시 스타일별 실제 동작 GIF를 모두 확인할 수 있습니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 마우스 클릭·드래그·화면 캡처·팝업 실습 (DrawRect ~ Popup 5종 GIF)</summary>
+            <div class="l-att-body">
+              <div class="tut-grid">
+                <div class="tut-card">
+                  <h3>클릭 이벤트 처리 (DrawRect)</h3>
+                  <img class="tut_img" loading="lazy" alt="클릭 이벤트 처리 DrawRect 실행 GIF" src="https://blog.kakaocdn.net/dn/7ueCT/btrp6RFa5QF/NekITE16VhDYTf8lZxiywk/img.gif">
+                </div>
+                <div class="tut-card">
+                  <h3>드래그 이벤트 (DrawCursor)</h3>
+                  <img class="tut_img" loading="lazy" alt="드래그 이벤트 DrawCursor 실행 GIF" src="https://blog.kakaocdn.net/dn/bbe33q/btrp8qfMrA6/bVFkfDFxKemglnYfCocy8K/img.gif">
+                </div>
+                <div class="tut-card">
+                  <h3>드래그 이미지 (DragRect)</h3>
+                  <img class="tut_img" loading="lazy" alt="드래그 이미지 DragRect 실행 GIF" src="https://blog.kakaocdn.net/dn/bkmYju/btrp7HayCK6/ULSHxIpxCXvqXZqXZKBBV1/img.gif">
+                </div>
+                <div class="tut-card">
+                  <h3>바탕화면 가져오기 (GetFullScreen)</h3>
+                  <img class="tut_img" loading="lazy" alt="바탕화면 캡처 GetFullScreen 실행 GIF" src="https://blog.kakaocdn.net/dn/bwe06k/btrp6xmzQFm/2vhEVITVQEIeaqyhpK7nU1/img.gif">
+                </div>
+                <div class="tut-card">
+                  <h3>팝업메시지 (Popup)</h3>
+                  <img class="tut_img" loading="lazy" alt="MessageBox 팝업 메시지 실행 GIF" src="https://blog.kakaocdn.net/dn/899b4/btrqgb9IOHJ/ZTOo5ATyqEwOoWbEG89l91/img.gif">
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · GDI 펜·브러시·DC 스타일 실습 (SelectObject · PenStyle · BrushStyle · SetDC 4종)</summary>
+            <div class="l-att-body">
+              <div class="tut-grid">
+                <div class="tut-card">
+                  <h3>SelectObject 함수</h3>
+                  <img class="tut_img" loading="lazy" alt="SelectObject 함수 GDI 객체 교체 GIF" src="https://blog.kakaocdn.net/dn/epD7eG/btrp54R5aVp/dTAGy24oKVSUXfxAX5RLE1/img.gif">
+                </div>
+                <div class="tut-card">
+                  <h3>PenStyle 매크로</h3>
+                  <img class="tut_img" loading="lazy" alt="PenStyle 매크로 선 종류 비교 화면" src="https://blog.kakaocdn.net/dn/dkdCpX/btrp6RkOTTj/lqQG2PsKKK9Z6gAzK2Mnv1/img.png">
+                </div>
+                <div class="tut-card">
+                  <h3>BrushStyle 매크로</h3>
+                  <img class="tut_img" loading="lazy" alt="BrushStyle 매크로 해치 채우기 스타일 비교 화면" src="https://blog.kakaocdn.net/dn/cyHkHy/btrqgaiE0HK/Sy1rReovGKtPgW18EkkRuk/img.png">
+                </div>
+                <div class="tut-card">
+                  <h3>SetDC 함수 (DC_PEN · DC_BRUSH)</h3>
+                  <img class="tut_img" loading="lazy" alt="SetDCPenColor 및 SetDCBrushColor 실습 화면" src="https://blog.kakaocdn.net/dn/cdvKuk/btrqaJyT4ZI/RY6WzQmG8vXzKOA07ywRR1/img.png">
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 3p. 타이머(WM_TIMER) · 차일드 컨트롤 · 프로세스 간 메시지 통신 시뮬레이터 -->
+      <section id="wn-s3" data-title="3 타이머 · 차일드 컨트롤 · 프로세스 간 통신 시뮬레이터">
+        <h2>타이머(<code>WM_TIMER</code>) · 차일드 컨트롤 · 프로세스 간 메시지 통신 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">3</b>C/C++ · Win32 비동기 타이머 · 컨트롤 · IPC</span>
+                <div class="slide-title" role="heading" aria-level="3">창이 멈추지 않는 비결 — <code>WM_TIMER</code> · <code>WM_COMMAND</code> · 앱 간 통신</div>
+              </div>
+              <ul class="points">
+                <li data-key="wn3-timer"><b><code>Sleep</code> 대신 <code>SetTimer</code></b>: UI 스레드에서 <code>Sleep</code>을 부르면 창이 응답 없음에 빠지므로 <code>WM_TIMER</code> 메시지로 주기 작업 수행</li>
+                <li data-key="wn3-ipc"><b>컨트롤과 앱 간 통신</b>: 버튼·콤보박스는 <code>WM_COMMAND</code>로, 다른 실행 파일과의 통신은 <code>FindWindow</code> + <code>SendMessage</code>로 통합 처리</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="wn3-s0"></i>
+                <i data-key="wn3-s1"></i>
+                <i data-key="wn3-s2"></i>
+                <i data-key="wn3-s3"></i>
+                <i data-key="wn3-s4"></i>
+                <i data-key="wn3-s5"></i>
+              </div>
+
+              <div class="l-sim" id="wn3-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="wn3-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="wn3-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="wn3-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="wn3-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="wn3-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="wn3-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>timer_control_ipc.c</span>
+                      <span id="wn3-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="wn3-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">case</span> <span class="t">WM_CREATE</span>: <span class="c">// 창 생성 초기 설정</span></span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="0"><span class="ptr">▶</span><span class="ln">2</span><span>  <span class="f">CreateWindow</span>(<span class="s">L"BUTTON"</span>, <span class="s">L"전송"</span>, <span class="t">WS_CHILD</span>, ...);</span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="1"><span class="ptr">▶</span><span class="ln">3</span><span>  <span class="f">SetTimer</span>(hWnd, <span class="n">1</span>, <span class="n">1000</span>, <span class="n">NULL</span>); <span class="k">break</span>;</span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="2"><span class="ptr">▶</span><span class="ln">4</span><span><span class="k">case</span> <span class="t">WM_TIMER</span>: <span class="c">// wParam == 1 타이머 ID</span></span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="2"><span class="ptr">▶</span><span class="ln">5</span><span>  tick++; <span class="f">InvalidateRect</span>(hWnd, <span class="n">0</span>, <span class="n">0</span>); <span class="k">break</span>;</span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="3"><span class="ptr">▶</span><span class="ln">6</span><span><span class="k">case</span> <span class="t">WM_COMMAND</span>: <span class="c">// LOWORD(wParam) == ID</span></span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="3"><span class="ptr">▶</span><span class="ln">7</span><span>  <span class="k">if</span> (<span class="f">LOWORD</span>(w) == <span class="n">ID_BTN</span>) <span class="f">onBtnClick</span>(); <span class="k">break</span>;</span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="4"><span class="ptr">▶</span><span class="ln">8</span><span><span class="k">case</span> <span class="t">WM_COPYDATA</span>: <span class="f">recvIpc</span>(lParam); <span class="k">break</span>;</span></div>
+                      <div class="l-sim-line" data-row="8" data-step-jump="5"><span class="ptr">▶</span><span class="ln">9</span><span><span class="k">case</span> <span class="t">WM_DESTROY</span>: <span class="f">KillTimer</span>(hWnd, <span class="n">1</span>); <span class="k">break</span>;</span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="wn3-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="wn3-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="wn3-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="wn3-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="wn3-right-panel" data-key="wn3-board">
+                  <div class="l-sim-top">
+                    <span>단일 UI 스레드 통합 메시지 허브</span>
+                    <span class="l-badge" id="wn3-badge" data-tone="ok">컨트롤 부착</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>발생 이벤트 소스</span><span>메시지 패킷</span></div>
+                        <div id="wn3-src-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>창 응답성 · 내부 상태</span><span>실행 결과</span></div>
+                        <div id="wn3-res-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                    </div>
+                    <div class="l-diag-bar" id="wn3-diag" data-tone="ok">
+                      <span id="wn3-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p><span class="sent" data-cue="wn3-timer:check wn3-s0:box wn3-board:box" data-say="세 번째 슬라이드는 창을 멈추지 않고 타이머, 버튼 컴포넌트, 외부 앱과의 통신을 하나의 메시지 루프로 통합 처리하는 과정입니다.">세 번째 슬라이드는 창을 멈추지 않고 타이머, 버튼 컴포넌트, 외부 앱과의 통신을 하나의 메시지 루프로 통합 처리하는 과정입니다.</span> <span class="sent" data-cue="wn3-s0:box wn3-s1:box" data-say="더블유엠 크리에이트 시점에 버튼이나 콤보박스 같은 자식 컨트롤을 붙이고, 슬립 함수 대신 셋타이머로 일초 주기를 운영체제에 예약합니다."><code>WM_CREATE</code> 시점에 버튼이나 콤보박스 같은 차일드 컨트롤을 붙이고, <code>Sleep</code> 대신 <code>SetTimer</code>로 1초 주기를 OS에 예약합니다.</span></p>
+          <p><span class="sent" data-cue="wn3-s2:box" data-say="그러면 다른 입력을 막지 않은 채 일초마다 더블유엠 타이머 메시지가 도착해 애니메이션이나 게임 시계를 매끄럽게 갱신합니다.">그러면 다른 입력을 막지 않은 채 1초마다 <code>WM_TIMER</code> 메시지가 도착해 애니메이션이나 게임 시계를 매끄럽게 갱신합니다.</span></p>
+          <p><mark><span class="sent" data-cue="wn3-ipc:check wn3-s3:box wn3-s4:box" data-say="사용자가 버튼이나 콤보박스를 조작하면 부모 창으로 더블유엠 커맨드 통지가 날아오고, 외부 프로그램이 센드메시지로 더블유엠 카피데이터를 보내면 프로세스 간 데이터 교환까지 똑같은 스위치 문에서 받아 처리합니다.">사용자가 버튼·콤보박스를 조작하면 부모 창으로 <code>WM_COMMAND</code> 통지가 날아오고, 외부 프로세스가 <code>SendMessage</code>로 <code>WM_COPYDATA</code>를 보내면 앱 간 데이터 교환까지 똑같은 <code>switch</code>문에서 받아 처리합니다.</span></mark> <span class="sent" data-cue="wn3-s5:box" data-say="창이 닫힐 때는 킬타이머로 등록된 타이머 자원을 깨끗이 회수합니다.">창이 닫힐 때는 <code>KillTimer</code>로 등록된 타이머 자원을 깨끗이 회수합니다.</span></p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 오목게임·구구단 텍스트·출력 성능 비교·앱 간 통신·Button/ComboBox 실습 GIF를 아래 첨부에서 확인하세요</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 종합 그래픽·타이머 응용 (오목게임 · 99단 텍스트 · Timer · 출력 성능 4종)</summary>
+            <div class="l-att-body">
+              <div class="tut-grid">
+                <div class="tut-card">
+                  <h3>오목게임</h3>
+                  <img class="tut_img" loading="lazy" alt="Win32 오목게임 실습 GIF" src="https://blog.kakaocdn.net/dn/biwSDI/btrp7SKmvxN/taLwhy7WkS9WcqHlALXFoK/img.gif">
+                </div>
+                <div class="tut-card">
+                  <h3>텍스트 출력 (99단)</h3>
+                  <img class="tut_img" loading="lazy" alt="TextOut / DrawText 구구단 텍스트 출력 화면" src="https://blog.kakaocdn.net/dn/AwbpD/btrp8qGQnXZ/UxE2J5kbmNXxHDjCatAsi1/img.png">
+                </div>
+                <div class="tut-card">
+                  <h3>Timer 사용하기</h3>
+                  <img class="tut_img" loading="lazy" alt="SetTimer 및 WM_TIMER 주기 동작 GIF" src="https://blog.kakaocdn.net/dn/YV8EB/btrp6QM4kab/uFO64P1xxRlpdkpdWPWtA1/img.gif">
+                </div>
+                <div class="tut-card">
+                  <h3>출력 성능</h3>
+                  <img class="tut_img" loading="lazy" alt="GDI 반복 렌더링 출력 성능 측정 GIF" src="https://blog.kakaocdn.net/dn/OCLqQ/btrp7iWRjIA/jXdbdYRVAuKmYqbPyvcEzK/img.gif">
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · 프로세스 간 통신 및 UI 컴포넌트 (어플리케이션 통신 · Button · ComboBox 3종)</summary>
+            <div class="l-att-body">
+              <div class="tut-grid">
+                <div class="tut-card">
+                  <h3>어플리케이션 통신</h3>
+                  <img class="tut_img" loading="lazy" alt="두 Win32 어플리케이션 간 메시지 통신 GIF" src="https://blog.kakaocdn.net/dn/UH0zk/btrqgawcz9w/Jwfqd8PnjrEpG4WKoEmPK0/img.gif">
+                </div>
+                <div class="tut-card">
+                  <h3>Button 컴포넌트</h3>
+                  <img class="tut_img" loading="lazy" alt="Win32 차일드 Button 컴포넌트 이벤트 처리 GIF" src="https://blog.kakaocdn.net/dn/eI7WFZ/btrp7RELc7B/Oyyp7AZBfnfa8qaQymSEzK/img.gif">
+                </div>
+                <div class="tut-card">
+                  <h3>ComboBox</h3>
+                  <img class="tut_img" loading="lazy" alt="Win32 차일드 ComboBox 선택 항목 처리 GIF" src="https://blog.kakaocdn.net/dn/DnTOj/btrqgaJJhzH/f4794ZS3ZVuwjCC4kILBkK/img.gif">
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const cleanups = [];
+
+        function renderCards(el, items) {
+          el.innerHTML = items.map(it =>
+            '<div class="l-card ' + it.cls + '">' +
+              '<div class="l-card-head"><span>' + it.k + '</span><span>' + it.v + '</span></div>' +
+              '<div class="l-card-sub">' + it.sub + '</div>' +
+            '</div>'
+          ).join('');
+        }
+
+        function mountSim(cfg) {
+          const root = document.getElementById(cfg.rootId);
+          if (!root) return;
+          let cur = 0, timer = null;
+          const pcBar = document.getElementById(cfg.prefix + '-pc-bar');
+          const lines = Array.from(root.querySelectorAll('.l-sim-line'));
+          const bars = Array.from(root.querySelectorAll('.l-bar'));
+          const playBtn = document.getElementById(cfg.prefix + '-play');
+          const helpBtn = document.getElementById(cfg.prefix + '-help-btn');
+          const helpPop = document.getElementById(cfg.prefix + '-help-pop');
+
+          helpBtn.addEventListener('click', () => {
+            helpPop.hidden = !helpPop.hidden;
+            helpBtn.setAttribute('aria-expanded', String(!helpPop.hidden));
+          });
+          document.getElementById(cfg.prefix + '-help-close').addEventListener('click', () => {
+            helpPop.hidden = true;
+            helpBtn.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop() {
+            if (timer) { clearInterval(timer); timer = null; }
+            playBtn.textContent = cur >= cfg.steps.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function render(idx) {
+            cur = Math.max(0, Math.min(cfg.steps.length - 1, idx));
+            const s = cfg.steps[cur];
+            document.getElementById(cfg.prefix + '-step-label').textContent = 'STEP ' + (cur + 1) + ' / ' + cfg.steps.length;
+            lines.forEach(l => l.classList.toggle('is-active', Number(l.dataset.row) === s.row));
+            const al = lines[s.row];
+            if (al && pcBar) {
+              pcBar.style.height = al.offsetHeight + 'px';
+              pcBar.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar.dataset.tone = s.tone;
+            }
+            bars.forEach((b, i) => b.classList.toggle('is-on', i === cur));
+            document.getElementById(cfg.prefix + '-right-panel').classList.toggle('is-err', s.tone === 'err');
+            const badge = document.getElementById(cfg.prefix + '-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+            renderCards(document.getElementById(cfg.col1Id), s.col1);
+            renderCards(document.getElementById(cfg.col2Id), s.col2);
+            const diag = document.getElementById(cfg.prefix + '-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById(cfg.prefix + '-diag-text').textContent = s.diag;
+            document.getElementById(cfg.prefix + '-help-title').textContent = s.title;
+            document.getElementById(cfg.prefix + '-help-desc').textContent = s.desc;
+            if (!timer) playBtn.textContent = cur >= cfg.steps.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn.addEventListener('click', () => {
+            if (timer) { stop(); return; }
+            if (cur >= cfg.steps.length - 1) render(0);
+            playBtn.textContent = '⏸ 정지';
+            timer = setInterval(() => {
+              if (cur >= cfg.steps.length - 1) stop();
+              else { render(cur + 1); if (cur >= cfg.steps.length - 1) stop(); }
+            }, 1500);
+          });
+          document.getElementById(cfg.prefix + '-prev').addEventListener('click', () => { stop(); render(cur - 1); });
+          document.getElementById(cfg.prefix + '-next').addEventListener('click', () => { stop(); render(cur + 1); });
+          document.getElementById(cfg.prefix + '-reset').addEventListener('click', () => { stop(); render(0); });
+          bars.forEach(b => b.addEventListener('click', () => { stop(); render(Number(b.dataset.step)); }));
+          lines.forEach(l => {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', () => { stop(); render(Number(l.dataset.stepJump)); });
+          });
+
+          const ro = new ResizeObserver(() => render(cur));
+          ro.observe(root);
+          const hb = root.parentElement.querySelector('.l-cue-hooks');
+          let mo = null;
+          if (hb) {
+            const re = new RegExp('^' + cfg.prefix + '-s(\\d+)$');
+            mo = new MutationObserver(() => {
+              const a = hb.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(re); if (m) { stop(); render(Number(m[1])); } }
+            });
+            mo.observe(hb, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(() => render(0));
+          cleanups.push(() => { stop(); ro.disconnect(); if (mo) mo.disconnect(); });
+        }
+
+        mountSim({
+          rootId: 'wn1-sim-root', prefix: 'wn1', col1Id: 'wn1-q-list', col2Id: 'wn1-proc-list',
+          steps: [
+            {
+              row: 0, tone: 'ok', badge: '① OS 클래스 등록',
+              title: '① RegisterClassEx(&wcex) — 창 설계도와 WndProc 콜백 등록',
+              desc: '배경색, 커서, 아이콘, 그리고 앞으로 이벤트를 전달받을 콜백 함수 포인터(WndProc)를 Windows OS에 먼저 등록합니다.',
+              col1: [
+                { cls: 'is-ok', k: 'WNDCLASSEX', v: 'OS 등록 완료', sub: 'lpfnWndProc = WndProc 연결' },
+                { cls: '', k: '창 핸들 HWND', v: '(발급 전)', sub: 'CreateWindow 대기' }
+              ],
+              col2: [
+                { cls: 'is-live', k: '콜백 포인터', v: 'WndProc 등록됨', sub: 'OS가 역호출할 준비 완료' },
+                { cls: '', k: '현재 이벤트', v: '-', sub: '아직 창 생성 전' }
+              ],
+              diag: '✓ 1단계: OS에 윈도우 클래스 및 메시지 처리기(WndProc) 등록 완료'
+            },
+            {
+              row: 1, tone: 'ok', badge: '② HWND 발급·표시',
+              title: '② CreateWindow + ShowWindow — 창 핸들(HWND = 0x00140A) 발급',
+              desc: '메모리에 실제 창 객체를 만들고 고유 식별자인 HWND(0x00140A)를 발급받은 뒤 화면에 창을 띄웁니다.',
+              col1: [
+                { cls: 'is-ok', k: 'HWND 발급!', v: '0x00140A', sub: '창 고유 식별자(Handle)' },
+                { cls: 'is-live', k: 'OS 메시지 큐', v: '[ WM_PAINT ]', sub: '초기 화면 그리기 요청 적재' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'ShowWindow', v: '화면 출력 ON', sub: '타이틀 바 · 테두리 표시' },
+                { cls: 'is-live', k: 'WM_CREATE', v: '초기화 완료', sub: '창 생성 즉시 1회 호출됨' }
+              ],
+              diag: '✓ 2단계: HWND = 0x00140A 발급 및 데스크톱 화면 표시 완료'
+            },
+            {
+              row: 2, tone: 'mut', badge: '③ GetMessage 대기',
+              title: '③ while (GetMessage(&msg, ...)) — 이벤트 메시지 루프 진입',
+              desc: '큐가 비어 있을 때는 CPU를 소모하지 않고 절전 대기하다가, 새 메시지가 들어오면 즉시 깨어나 꺼내 옵니다.',
+              col1: [
+                { cls: 'is-live', k: 'HWND = 0x00140A', v: '표시 중', sub: '사용자 입력 감시' },
+                { cls: 'is-mut', k: 'OS 메시지 큐', v: '(비어 있음 · 대기)', sub: 'CPU 점유율 0% 블로킹 대기' }
+              ],
+              col2: [
+                { cls: 'is-live', k: 'GetMessage()', v: '슬립 대기 중...', sub: '이벤트 발생 즉시 깨어남' },
+                { cls: '', k: 'WndProc', v: '호출 대기', sub: '큐에서 메시지 도착 시 실행' }
+              ],
+              diag: '⏳ 3단계: GetMessage 루프 대기 중 (사용자 마우스·키보드 입력 대기)'
+            },
+            {
+              row: 2, tone: 'move', badge: '④ 클릭 큐 삽입!',
+              title: '④ 사용자 마우스 클릭 ➔ OS가 큐에 WM_LBUTTONDOWN 삽입!',
+              desc: '사용자가 창 내부 (120, 85) 지점을 클릭하면 OS가 메시지 구조체를 만들어 스레드 메시지 큐에 밀어 넣습니다.',
+              col1: [
+                { cls: 'is-ok', k: '새 메시지 도착!', v: 'WM_LBUTTONDOWN', sub: '큐(FIFO) 맨 앞에 적재됨' },
+                { cls: 'is-live', k: '세부 인자 패킹', v: 'lParam=(120, 85)', sub: 'wParam = MK_LBUTTON' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'GetMessage 반환', v: '1 (양수 · 계속)', sub: '&msg 구조체에 복사 완료' },
+                { cls: 'is-live', k: '다음 동작', v: 'Dispatch 준비', sub: '4행으로 진입' }
+              ],
+              diag: '⚡ 4단계: 마우스 클릭 감지! 큐에 [WM_LBUTTONDOWN | (120, 85)] 적재'
+            },
+            {
+              row: 3, tone: 'mut', badge: '⑤ Dispatch 전달',
+              title: '⑤ TranslateMessage & DispatchMessage ➔ OS가 WndProc 호출',
+              desc: '키 입력 변환 후 DispatchMessage(&msg)를 부르면 OS가 해당 HWND에 등록된 WndProc 콜백 함수를 호출합니다.',
+              col1: [
+                { cls: 'is-live', k: '전달 대상', v: 'HWND 0x00140A', sub: 'msg.hwnd 기준 라우팅' },
+                { cls: 'is-mut', k: 'OS 커널 중계', v: 'Dispatch ➔ WndProc', sub: '등록된 함수 포인터 역호출' }
+              ],
+              col2: [
+                { cls: 'is-mut', k: 'hWnd / message', v: '0x00140A / 0x0201', sub: '0x0201 = WM_LBUTTONDOWN' },
+                { cls: 'is-ok', k: 'wParam / lParam', v: '1 / (120, 85)', sub: '4개 인자 그대로 수신' }
+              ],
+              diag: '──▶ 5단계: DispatchMessage(&msg)가 OS를 거쳐 WndProc 콜백 호출!'
+            },
+            {
+              row: 6, tone: 'ok', badge: '⑥ switch 분기 처리',
+              title: '⑥ WndProc의 switch(message)에서 이벤트 처리 후 루프 복귀',
+              desc: 'case WM_LBUTTONDOWN 분기를 실행해 사각형 그리기 등을 수행하고 반환하면 다시 3행 GetMessage 대기 상태로 돌아갑니다.',
+              col1: [
+                { cls: 'is-ok', k: '큐 잔여 항목', v: '처리 완료', sub: '다시 다음 이벤트 대기' },
+                { cls: 'is-live', k: '미처리 메시지', v: 'DefWindowProc 위임', sub: '창 이동·최소화 기본 동작 보장' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'case 분기 성공', v: 'WM_LBUTTONDOWN', sub: '(120, 85) 클릭 로직 수행 완료' },
+                { cls: 'is-live', k: '루프 순환', v: '──▶ 3행 복귀', sub: '창이 닫힐 때까지 무한 반복' }
+              ],
+              diag: '✓ 6단계: WndProc에서 클릭 처리 완료 후 다시 GetMessage 대기로 복귀'
+            },
+            {
+              row: 7, tone: 'err', badge: '⑦ WM_DESTROY 종료',
+              title: '⑦ 닫기(X) 클릭 ➔ WM_DESTROY ➔ PostQuitMessage(0) ➔ 루프 탈출!',
+              desc: 'PostQuitMessage(0)가 큐에 WM_QUIT을 넣으면 GetMessage가 0(거짓)을 반환하여 while 루프를 빠져나와 정상 종료됩니다.',
+              col1: [
+                { cls: 'is-freed', k: 'HWND 0x00140A', v: '창 파괴됨', sub: 'WM_DESTROY 수신' },
+                { cls: 'is-err', k: '큐 마지막 신호', v: 'WM_QUIT (코드 0)', sub: 'GetMessage() == 0 반환!' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'PostQuitMessage(0)', v: '종료 요청 발송', sub: '무한 루프 정상 탈출 신호' },
+                { cls: 'is-ok', k: 'WinMain 종료', v: 'return msg.wParam', sub: '프로세스 깔끔하게 종료 완료!' }
+              ],
+              diag: '✓ 7단계: WM_QUIT 수신으로 GetMessage가 0 반환 ➔ 메시지 루프 정상 종료!'
+            }
+          ]
+        });
+
+        mountSim({
+          rootId: 'wn3-sim-root', prefix: 'wn3', col1Id: 'wn3-src-list', col2Id: 'wn3-res-list',
+          steps: [
+            {
+              row: 1, tone: 'ok', badge: '① 차일드 컨트롤 생성',
+              title: '① WM_CREATE: CreateWindow(L"BUTTON", ...) 자식 컨트롤 부착',
+              desc: 'WS_CHILD | WS_VISIBLE 스타일로 부모 창(hWnd) 안에 버튼이나 콤보박스 컴포넌트를 생성하고 고유 컨트롤 ID를 부여합니다.',
+              col1: [
+                { cls: 'is-ok', k: 'WM_CREATE', v: '창 초기화 시점', sub: '자식 UI 배치 최적 위치' },
+                { cls: 'is-live', k: 'BUTTON / COMBOBOX', v: 'ID_BTN 부착', sub: '부모 창 내부 차일드 윈도우' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'UI 스레드 상태', v: '즉각 응답 가능', sub: '블로킹 없음' },
+                { cls: '', k: '타이머 / IPC', v: '(등록 전)', sub: '다음 줄에서 등록' }
+              ],
+              diag: '✓ 1단계: 부모 창 내부에 차일드 컨트롤(Button · ComboBox) 부착 완료'
+            },
+            {
+              row: 2, tone: 'ok', badge: '② SetTimer 예약',
+              title: '② SetTimer(hWnd, 1, 1000, NULL) — 비동기 주기 타이머 등록',
+              desc: 'Sleep(1000)을 쓰면 그 1초 동안 클릭도 창 이동도 먹통이 됩니다! 대신 OS에 1번 타이머(1000ms)를 등록해 메시지 큐로 받습니다.',
+              col1: [
+                { cls: 'is-ok', k: 'SetTimer 등록', v: 'ID=1, 1000ms', sub: 'OS 커널 타이머에 위임' },
+                { cls: 'is-live', k: 'Sleep() 미사용', v: '프리징 방지!', sub: '메시지 루프 계속 회전' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'UI 응답성', v: '100% 쾌적 유지', sub: '창 드래그·클릭 동시 가능' },
+                { cls: 'is-live', k: 'tick 카운터', v: '0 (대기 중)', sub: '1초마다 증가 예정' }
+              ],
+              diag: '✓ 2단계: SetTimer(ID=1, 1000ms) 예약 완료 — UI 멈춤 없이 주기 작업 준비'
+            },
+            {
+              row: 4, tone: 'mut', badge: '③ WM_TIMER 수신',
+              title: '③ 1초 경과마다 OS가 WM_TIMER(wParam=1) 발송 ➔ 프레임 갱신',
+              desc: '정한 주기마다 WM_TIMER가 큐에 들어오면 상태를 갱신하고 InvalidateRect를 호출해 애니메이션·게임 화면을 다시 그립니다.',
+              col1: [
+                { cls: 'is-mut', k: '수신 메시지', v: 'WM_TIMER', sub: 'wParam = 1 (타이머 번호 식별)' },
+                { cls: 'is-live', k: 'InvalidateRect', v: 'WM_PAINT 트리거', sub: '변경된 프레임만 깔끔히 출력' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'tick 상태', v: '0 ➔ 1 ➔ 2 ...', sub: '주기적 상태 업데이트 성공' },
+                { cls: 'is-ok', k: '입력 간섭 없음', v: '클릭 즉시 반응', sub: '타이머와 마우스 공존' }
+              ],
+              diag: '⚡ 3단계: WM_TIMER(wParam=1) 수신 ➔ tick++ 및 화면 갱신!'
+            },
+            {
+              row: 6, tone: 'move', badge: '④ WM_COMMAND 통지',
+              title: '④ 버튼 클릭 · 콤보박스 선택 ➔ 부모 창으로 WM_COMMAND 통지!',
+              desc: '차일드 컨트롤이 조작되면 부모 창의 WndProc으로 WM_COMMAND가 오며, LOWORD(wParam)로 어떤 컨트롤인지 구분합니다.',
+              col1: [
+                { cls: 'is-ok', k: '수신 메시지', v: 'WM_COMMAND', sub: 'LOWORD(wParam) == ID_BTN' },
+                { cls: 'is-live', k: 'HIWORD(wParam)', v: 'BN_CLICKED 등', sub: '세부 통지 코드(클릭·선택변경)' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'onBtnClick()', v: '핸들러 실행!', sub: '콤보박스 선택값 조회·반영' },
+                { cls: 'is-live', k: '타이머 동작', v: '백그라운드 지속', sub: '중단 없이 병행 동작' }
+              ],
+              diag: '⚡ 4단계: 차일드 컨트롤 조작 감지 ➔ WM_COMMAND(ID_BTN) 분기 실행!'
+            },
+            {
+              row: 7, tone: 'mut', badge: '⑤ WM_COPYDATA 통신',
+              title: '⑤ 외부 앱이 SendMessage(targetHwnd, WM_COPYDATA, ...) 전송!',
+              desc: '다른 프로세스도 FindWindow로 내 창 핸들을 찾아 WM_COPYDATA를 보내면 동일한 WndProc에서 프로세스 간 데이터를 수신합니다.',
+              col1: [
+                { cls: 'is-mut', k: '외부 프로세스 IPC', v: 'WM_COPYDATA', sub: 'FindWindow ➔ SendMessage 전송' },
+                { cls: 'is-live', k: 'lParam 페이로드', v: 'COPYDATASTRUCT*', sub: '크기(cbData) + 버퍼(lpData)' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: 'recvIpc() 수신', v: '외부 메시지 출력!', sub: '서로 다른 .exe 앱끼리 연동' },
+                { cls: 'is-ok', k: '단일 큐 통합', v: '타이머·UI·IPC 일원화', sub: 'Win32 이벤트 모델의 강점' }
+              ],
+              diag: '⚡ 5단계: 어플리케이션 간 통신(WM_COPYDATA) 페이로드 수신 완료!'
+            },
+            {
+              row: 8, tone: 'ok', badge: '⑥ KillTimer 정리',
+              title: '⑥ 창 종료 시 KillTimer(hWnd, 1)로 커널 타이머 해제 후 종료',
+              desc: 'WM_DESTROY에서 예약했던 타이머를 해제(KillTimer)하고 PostQuitMessage(0)로 메시지 루프를 깔끔히 마감합니다.',
+              col1: [
+                { cls: 'is-freed', k: 'KillTimer(hWnd, 1)', v: '타이머 반납 완료', sub: 'OS 타이머 리소스 해제' },
+                { cls: 'is-freed', k: '차일드 컨트롤', v: '부모와 함께 파괴', sub: 'WS_CHILD 자동 정리' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: '리소스 누수', v: '0건', sub: 'GDI · 타이머 · 창 핸들 모두 정리' },
+                { cls: 'is-ok', k: 'PostQuitMessage', v: '앱 정상 종료', sub: '시뮬레이션 완료' }
+              ],
+              diag: '✓ 6단계: KillTimer 해제 및 모든 차일드 컨트롤 자동 회수 후 안전 종료!'
+            }
+          ]
+        });
+
+        if (cleanups.length && window.SiteModules && window.SiteModules.Navigation && typeof window.SiteModules.Navigation.onLeave === 'function') {
+          window.SiteModules.Navigation.onLeave(() => cleanups.forEach(fn => fn()));
+        }
+      })();
+    </script>
   </article>
 </body>
 

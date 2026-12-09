@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 튜토리얼, Rust, 러스트, 소유권, Ownership, Move, 빌림, Borrow, 라이프타임">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>소유권과 빌림: Rust - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 및 공통 모듈 -->
+  <script src="/modules/script.js?v=20261125v7" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css?v=20261125v7");
+  </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261125v7">
+  <link rel="stylesheet" href="/engineering/language/slides-lang.css?v=20261125v7">
+  <script src="/modules/features/slides.js?v=20261125v7" defer></script>
+</head>
+
+<body>
+  <tags>Rust, 러스트, 소유권, Ownership, 이동, Move, Copy, 빌림, Borrowing, 참조, 라이프타임, Lifetime</tags>
+  <article>
+    <div class="slides-doc" data-page="rust-ownership" lang="ko">
+      <h1 class="sl-chapter">소유권과 빌림</h1>
+      <p class="sl-prereq"><b>선수 과목</b>: <a href="/engineering/language/C/function.html">C 함수와 콜 스택</a> · <a href="/engineering/language/C/pointer.html">C 포인터</a> — C의 수동 <code>free()</code> 실수와 Java/Python GC 없이 메모리를 안전하게 회수하는 Rust의 핵심 원리입니다.</p>
+
+      <!-- 1p. 소유권(Ownership) 이동(Move) vs 복사(Copy) 시뮬레이터 -->
+      <section id="ru3-s1" data-title="1 소유권 이동과 자동 해제 시뮬레이터">
+        <h2>소유권 이동과 자동 해제 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">1</b>Rust · 소유권과 빌림 · Stack &amp; Heap 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3">소유권 3원칙: 이동(Move) · 복사(Copy) · 자동 해제(Drop)</div>
+              </div>
+              <ul class="points">
+                <li data-key="ow1-rule"><b>단일 소유자</b>: 각 힙 데이터는 오직 하나의 변수만 소유하며, 대입 시 포인터만 옮기고 이전 변수를 즉시 무효화(Move)</li>
+                <li data-key="ow1-drop"><b>이중 해제 차단</b>: 소유자 변수가 중괄호(<code>}</code>)를 벗어날 때 딱 한 번만 <code>drop</code>이 호출되어 C의 Double Free가 불가능</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="mv-s0"></i>
+                <i data-key="mv-s1"></i>
+                <i data-key="mv-s2"></i>
+                <i data-key="mv-s3"></i>
+                <i data-key="mv-s4"></i>
+                <i data-key="mv-s5"></i>
+              </div>
+
+              <div class="l-sim" id="move-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="mv-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="mv-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="mv-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="mv-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="mv-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-dots" id="mv-dots">
+                      <button type="button" class="l-dot is-on" data-step="0">1</button>
+                      <button type="button" class="l-dot" data-step="1">2</button>
+                      <button type="button" class="l-dot" data-step="2">3</button>
+                      <button type="button" class="l-dot" data-step="3">4</button>
+                      <button type="button" class="l-dot" data-step="4">5</button>
+                      <button type="button" class="l-dot" data-step="5">6</button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>ownership_move.rs</span>
+                      <span id="mv-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="mv-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">fn</span> <span class="f">main</span>() {</span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="0"><span class="ptr">▶</span><span class="ln">2</span><span>  <span class="k">let</span> a = <span class="n">42</span>; <span class="k">let</span> b = a;      <span class="c">// Copy (스택 정수)</span></span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="1"><span class="ptr">▶</span><span class="ln">3</span><span>  <span class="k">let</span> s1 = <span class="t">String</span>::from(<span class="s">"hi"</span>); <span class="c">// 힙 버퍼 생성</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="2"><span class="ptr">▶</span><span class="ln">4</span><span>  <span class="k">let</span> s2 = s1;                 <span class="c">// Move! (s1 무효화)</span></span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="3"><span class="ptr">▶</span><span class="ln">5</span><span>  <span class="c">// println!("{s1}");          // ✕ E0382 컴파일 에러!</span></span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="4"><span class="ptr">▶</span><span class="ln">6</span><span>  <span class="k">let</span> s3 = s2.<span class="f">clone</span>();         <span class="c">// 명시적 깊은 복사</span></span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="5"><span class="ptr">▶</span><span class="ln">7</span><span>} <span class="c">// ◀ 스코프 종료: 살아있는 s2, s3 만 각자 drop!</span></span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="mv-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="mv-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="mv-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="mv-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="mv-right-panel" data-key="ow1-board">
+                  <div class="l-sim-top">
+                    <span>Stack 바인딩 &amp; Heap 소유 상태</span>
+                    <span class="l-badge" id="mv-badge" data-tone="ok">Copy</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>Stack 프레임</span><span>변수 상태</span></div>
+                        <div id="mv-stack-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>Heap 영역</span><span>실제 버퍼</span></div>
+                        <div id="mv-heap-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                    </div>
+                    <div class="l-diag-bar" id="mv-diag" data-tone="ok">
+                      <span id="mv-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="mv-s0:box ow1-board:box">첫 번째 슬라이드는 Rust가 가비지 컬렉터 없이 메모리를 관리하는 소유권 시뮬레이터입니다. 먼저 2행의 <code>i32</code> 같은 단순 숫자 타입은 스택 안에서 몇 바이트만 복사하면 끝이므로 대입 뒤에도 <code>a</code>와 <code>b</code> 둘 다 그대로 살아 있습니다. 이를 <code>Copy</code> 타입이라고 합니다.</p>
+          <p data-cue="ow1-rule:check mv-s1:box mv-s2:box">하지만 3행처럼 힙 메모리를 쓰는 <code>String</code>은 다릅니다. 4행에서 <code>let s2 = s1;</code>을 실행할 때, 만약 두 변수가 같은 힙 주소 <code>0x7f00</code>을 함께 가리키게 두면 나중에 블록이 끝날 때 같은 주소를 두 번 해제하는 이중 해제 참사가 일어납니다. 반대로 매번 힙 데이터를 통째로 복사하면 성능이 느려집니다. <mark>그래서 Rust는 포인터 24바이트만 <code>s2</code>로 옮기고 이전 변수 <code>s1</code>을 그 즉시 무효화해 버리는데, 이것이 소유권 이동(Move)입니다.</mark></p>
+          <p data-cue="mv-s3:box mv-s4:box">이동이 끝난 <code>s1</code>을 5행에서 다시 읽으려 하면 실행 전에 컴파일 에러로 막아 줍니다. 힙 데이터까지 실제로 두 벌 만들고 싶을 때만 6행처럼 <code>clone()</code>을 명시적으로 호출해 비용이 든다는 사실을 코드에 드러냅니다.</p>
+          <p data-cue="ow1-drop:check mv-s5:box">마지막 7행에서 닫는 중괄호를 만나면 현재 유효한 소유자인 <code>s2</code>와 <code>s3</code>에 대해서만 각각 <code>drop</code>이 자동 호출되어 메모리 누수도, 이중 해제도 없이 정리가 끝납니다.</p>
+          <p class="meta"><time datetime="2026-11-26">2026-11-26</time> · 함수 인자로 String 을 그냥 넘길 때도 대입과 똑같이 소유권 이동(Move)이 일어납니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 소유권 3대 대원칙과 C++ / Java / Python 비교</summary>
+            <div class="l-att-body">
+              <ol>
+                <li>Rust의 모든 값은 <b>소유자(Owner)</b>라고 부르는 변수를 가집니다.</li>
+                <li>특정 시점에 값의 소유자는 <b>단 하나뿐</b>입니다.</li>
+                <li>소유자가 스코프(<code>{ }</code>) 밖으로 벗어나면 값은 즉시 버려집니다(<code>Drop::drop</code> 자동 호출).</li>
+              </ol>
+              <table>
+                <thead>
+                  <tr><th>동작 (<code>s2 = s1</code>)</th><th>C (<code>char*</code>)</th><th>C++ (<code>std::string</code>)</th><th>Python / Java</th><th>Rust (<code>String</code>)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap">기본 동작</td><td>포인터 얕은 복사</td><td>힙 깊은 복사 (비용↑)</td><td>참조 공유 + GC/RC</td><td><b>소유권 이동 (s1 무효화!)</b></td></tr>
+                  <tr><td class="nowrap">런타임 비용</td><td>0 (단, 이중 free 위험)</td><td>O(N) 메모리 복사</td><td>GC 추적·정지 비용</td><td><b>0 (24B 스택 복사뿐)</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details>
+            <summary>첨부 · 어떤 타입이 Copy 이고 어떤 타입이 Move 인가?</summary>
+            <div class="l-att-body">
+              <ul>
+                <li><b><code>Copy</code> 트레이트 구현 타입 (대입해도 원본 유지)</b>: 모든 정수형(<code>i32</code>, <code>usize</code> 등), 실수형(<code>f64</code>), 논리형(<code>bool</code>), 문자(<code>char</code>), 불변 참조(<code>&amp;T</code>), 그리고 <code>Copy</code> 타입만으로 이루어진 배열·튜플(예: <code>(i32, i32)</code>).</li>
+                <li><b><code>Move</code> 타입 (힙 자원이나 가변 참조 보유)</b>: <code>String</code>, <code>Vec&lt;T&gt;</code>, <code>Box&lt;T&gt;</code>, 파일 핸들(<code>File</code>), 가변 참조(<code>&amp;mut T</code>), 그리고 기본적으로 직접 정의한 <code>struct</code>·<code>enum</code>.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 2p. 빌림 규칙(Borrow Checker) 시뮬레이터 -->
+      <section id="ru3-s2" data-title="2 대여 검사기(Borrow Checker) 시뮬레이터">
+        <h2>대여 검사기(Borrow Checker) 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">2</b>Rust · 소유권과 빌림 · Borrow Checker 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3">소유권을 넘기지 않고 빌려 쓰기: <code>&amp;T</code> 다중 읽기 vs <code>&amp;mut T</code> 단독 쓰기</div>
+              </div>
+              <ul class="points">
+                <li data-key="ow2-shared"><b>불변 참조(<code>&amp;T</code>)</b>: 값을 읽기만 하는 대여는 동시에 몇 개든 만들 수 있음 (원본 수정은 잠김)</li>
+                <li data-key="ow2-mut"><b>가변 참조(<code>&amp;mut T</code>)</b>: 값을 고치는 대여는 활성 구간 동안 오직 단 하나만 독점 허용 (다른 읽기·쓰기 모두 금지!)</li>
+              </ul>
+
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="bw-s0"></i>
+                <i data-key="bw-s1"></i>
+                <i data-key="bw-s2"></i>
+                <i data-key="bw-s3"></i>
+                <i data-key="bw-s4"></i>
+              </div>
+
+              <div class="l-sim" id="borrow-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="bw-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="bw-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="bw-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="bw-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="bw-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-dots" id="bw-dots">
+                      <button type="button" class="l-dot is-on" data-step="0">1</button>
+                      <button type="button" class="l-dot" data-step="1">2</button>
+                      <button type="button" class="l-dot" data-step="2">3</button>
+                      <button type="button" class="l-dot" data-step="3">4</button>
+                      <button type="button" class="l-dot" data-step="4">5</button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>borrow_nll.rs</span>
+                      <span id="bw-step-label">STEP 1 / 5</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="bw-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line is-active" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">fn</span> <span class="f">main</span>() {</span></div>
+                      <div class="l-sim-line" data-row="1" data-step-jump="0"><span class="ptr">▶</span><span class="ln">2</span><span>  <span class="k">let mut</span> s = <span class="t">String</span>::from(<span class="s">"rust"</span>);</span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="1"><span class="ptr">▶</span><span class="ln">3</span><span>  <span class="k">let</span> r1 = &amp;s; <span class="k">let</span> r2 = &amp;s;   <span class="c">// &amp;T 다중 읽기 OK</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="2"><span class="ptr">▶</span><span class="ln">4</span><span>  <span class="c">// let bad = &amp;mut s;        // ✕ r1,r2 사용 전엔 금지!</span></span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="3"><span class="ptr">▶</span><span class="ln">5</span><span>  <span class="f">println!</span>(<span class="s">"{r1}, {r2}"</span>);     <span class="c">// ◀ r1, r2 마지막 사용(NLL)</span></span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="4"><span class="ptr">▶</span><span class="ln">6</span><span>  <span class="k">let</span> m = &amp;<span class="k">mut</span> s;             <span class="c">// ✓ 이제 단독 &amp;mut T 가능!</span></span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="4"><span class="ptr">▶</span><span class="ln">7</span><span>  m.<span class="f">push_str</span>(<span class="s">"!"</span>);</span></div>
+                      <div class="l-sim-line" data-row="7"><span class="ptr"></span><span class="ln">8</span><span>}</span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="bw-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="bw-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="bw-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="bw-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="bw-right-panel" data-key="ow2-board">
+                  <div class="l-sim-top">
+                    <span>컴파일 타임 대여 잠금 상태 (RWLock 원리)</span>
+                    <span class="l-badge" id="bw-badge" data-tone="ok">소유자 단독</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols" id="bw-cards"></div>
+                    <div class="l-diag-bar" id="bw-diag" data-tone="ok">
+                      <span id="bw-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="bw-s0:box ow2-board:box">두 번째 슬라이드는 매번 소유권을 넘겼다 돌려받는 번거로움을 해결하는 빌림, 즉 참조(Reference)입니다. C의 포인터처럼 주소를 넘기지만 절대 <code>null</code>이 될 수 없고 대여 검사기가 접근 권한을 엄격히 통제합니다.</p>
+          <p data-cue="ow2-shared:check bw-s1:box">규칙은 데이터베이스의 읽기·쓰기 잠금과 똑같습니다. 3행처럼 읽기만 하는 불변 참조 <code>&amp;s</code>는 동시에 여러 개를 만들어도 서로 값을 바꿀 일이 없으므로 모두 허용됩니다.</p>
+          <p data-cue="ow2-mut:check bw-s2:box"><mark>하지만 누군가 읽고 있는 도중에 다른 곳에서 값을 고치거나 힙 버퍼를 재할당해 버리면 읽던 포인터가 깨집니다. 그래서 4행처럼 <code>r1</code>, <code>r2</code>가 아직 쓰이는 구간에서 가변 참조 <code>&amp;mut s</code>를 만들려 하면 대여 검사기가 즉시 차단합니다.</mark></p>
+          <p data-cue="bw-s3:box bw-s4:box">다행히 참조의 수명은 중괄호 끝까지가 아니라 그 참조가 마지막으로 쓰인 줄에서 끝납니다(NLL). 5행에서 <code>r1</code>, <code>r2</code> 출력이 끝나는 즉시 읽기 대여가 해제되므로, 6행에서는 안전하게 가변 참조 <code>m</code>을 단독으로 빌려 문자열을 수정할 수 있습니다.</p>
+          <p class="meta"><time datetime="2026-11-26">2026-11-26</time> · 가변 참조를 통해 값을 고칠 때 역참조(*m = ...)를 쓸 수도 있고, 메서드는 자동 역참조됩니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 왜 읽기(&amp;T)와 쓰기(&amp;mut T) 공존을 막아야 할까? (벡터 재할당 사례)</summary>
+            <div class="l-att-body">
+              <p>C++이나 Java에서도 자주 겪는 <b>이터레이터 무효화(Iterator Invalidation)</b> 문제를 생각해 보면 이유가 명확해집니다.</p>
+              <blockquote><pre>let mut v = vec![1, 2, 3];
+let first = &amp;v[0];     // ① 불변 참조: 현재 힙 버퍼의 첫 원소 주소를 가리킴
+v.push(4);             // ✕ 에러! push(&amp;mut self)가 용량 부족으로 새 힙을 할당하고
+                       //    기존 힙을 해제해 버리면 first 는 죽은 주소를 가리키게 됨!
+println!("{first}");</pre></blockquote>
+              <p>Rust는 "불변 참조 <code>first</code>가 살아 있는 동안 가변 대여 <code>v.push(4)</code> 금지"라는 단 하나의 규칙으로 이 버그를 런타임 검사 없이 컴파일 타임에 100% 막아냅니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>첨부 · 함수 매개변수 전달 3가지 패턴 요약</summary>
+            <div class="l-att-body">
+              <table>
+                <thead>
+                  <tr><th>시그니처</th><th>의미</th><th>호출 후 원본 변수</th><th>주 용도</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="nowrap"><code>fn f(s: String)</code></td><td>소유권 이동 (소비)</td><td>더 이상 사용 불가</td><td>스레드로 넘기거나 구조체 필드에 영구 저장할 때</td></tr>
+                  <tr><td class="nowrap"><code>fn f(s: &amp;str)</code> / <code>&amp;T</code></td><td>불변 대여 (읽기)</td><td>그대로 유지</td><td>값을 조회·계산·출력만 하는 대부분의 함수</td></tr>
+                  <tr><td class="nowrap"><code>fn f(s: &amp;mut String)</code></td><td>가변 대여 (수정)</td><td>수정된 값으로 유지</td><td>전달받은 버퍼나 구조체 내부 상태를 직접 갱신할 때</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 3p. 댕글링 참조 차단과 라이프타임('a) -->
+      <section id="ru3-s3" data-title="3 댕글링 참조 차단과 라이프타임">
+        <h2>댕글링 참조 차단과 라이프타임</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/rust-lifetime-slice.svg" data-img-caption="댕글링 참조 차단과 라이프타임('a) 수명 교집합">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">3</b>Rust · 소유권과 빌림 · 라이프타임(<code>'a</code>)</span>
+                <div class="slide-title" role="heading" aria-level="3">참조는 원본보다 오래 살 수 없다 — 라이프타임 <code>'a</code></div>
+              </div>
+              <ul class="points">
+                <li data-key="ow3-dangling"><b>댕글링 원천 봉쇄</b>: 곧 사라질 지역변수의 참조를 바깥이나 반환값으로 빼내려 하면 수명 비교로 컴파일 차단</li>
+                <li data-key="ow3-life"><b>라이프타임 표기(<code>'a</code>)</b>: 값의 수명을 늘리는 마법이 아니라, 입력 참조들과 반환 참조 사이의 수명 관계를 컴파일러에 알려 주는 이름표</li>
+              </ul>
+              <div class="l-split">
+                <div class="l-code">
+                  <div class="l-code-top"><span>lifetime_longest.rs</span><span>'a</span></div>
+                  <div class="l-code-lines"><span class="l-ln" data-key="ow3-c1"><span class="c">// ✕ C의 고질병: 지역변수 참조 반환 ➔ 즉시 차단!</span></span><span class="l-ln" data-key="ow3-c2"><span class="c">// fn dangle() -&gt; &amp;String { let s = ...; &amp;s }</span></span><span class="l-ln"> </span><span class="l-ln" data-key="ow3-c3"><span class="c">// ✓ 두 입력 중 어느 쪽이 반환될지 표시하는 'a</span></span><span class="l-ln" data-key="ow3-c4"><span class="k">fn</span> <span class="f">longest</span>&lt;<span class="n">'a</span>&gt;(x: &amp;<span class="n">'a</span> <span class="t">str</span>, y: &amp;<span class="n">'a</span> <span class="t">str</span>) -&gt; &amp;<span class="n">'a</span> <span class="t">str</span> {</span><span class="l-ln">  <span class="k">if</span> x.<span class="f">len</span>() &gt; y.<span class="f">len</span>() { x } <span class="k">else</span> { y }</span><span class="l-ln">}</span><span class="l-ln"> </span><span class="l-ln"><span class="k">fn</span> <span class="f">main</span>() {</span><span class="l-ln" data-key="ow3-c5">  <span class="k">let</span> s1 = <span class="t">String</span>::from(<span class="s">"long string"</span>);</span><span class="l-ln" data-key="ow3-c6">  <span class="k">let</span> res = <span class="f">longest</span>(&amp;s1, <span class="s">"xyz"</span>);</span><span class="l-ln">  <span class="f">println!</span>(<span class="s">"더 긴 쪽: {res}"</span>);</span><span class="l-ln">}</span></div>
+                </div>
+                <div class="l-stage">
+                  <svg class="l-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" role="img">
+                    <title>댕글링 차단과 라이프타임 'a 교집합 구간</title>
+                    <desc>위쪽은 원본이 먼저 죽는 댕글링 참조 차단, 아래쪽은 x와 y 두 참조 중 더 짧은 수명 구간으로 반환 참조의 유효 범위가 결정되는 타임라인입니다.</desc>
+                    <rect x="16" y="12" width="528" height="128" rx="10" fill="#dc2626" fill-opacity="0.09" stroke="#dc2626" stroke-width="1.6" data-key="ow3-dbox"/>
+                    <text x="280" y="38" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">① 댕글링 참조 차단: 원본 수명 &lt; 참조자 수명일 때 거부</text>
+                    <text x="280" y="66" text-anchor="middle" font-size="12.5" fill="currentColor">함수 안에서 만든 지역변수 <tspan class="mono">s</tspan>는 함수가 끝날 때 스택에서 해제됨</text>
+                    <text x="280" y="90" text-anchor="middle" font-size="12.5" fill="currentColor"><tspan class="mono">&amp;s</tspan> 대신 소유권 자체(<tspan class="mono">-&gt; String</tspan>)를 반환해 이동시켜야 안전!</text>
+                    <text x="280" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">C의 스택 잔류값 참조 버그가 컴파일 단계에서 소멸</text>
+
+                    <rect x="16" y="156" width="528" height="180" rx="10" fill="#2563eb" fill-opacity="0.09" stroke="#2563eb" stroke-width="1.6" data-key="ow3-lbox"/>
+                    <text x="280" y="182" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">② <tspan class="mono">longest&lt;'a&gt;</tspan> 의 수명 교집합 규칙</text>
+
+                    <text x="42" y="216" font-size="12.5" font-weight="700" fill="currentColor" class="mono">x 수명</text>
+                    <rect x="116" y="203" width="398" height="16" rx="8" fill="#2563eb" fill-opacity="0.45" stroke="#2563eb"/>
+
+                    <text x="42" y="248" font-size="12.5" font-weight="700" fill="currentColor" class="mono">y 수명</text>
+                    <rect x="176" y="235" width="220" height="16" rx="8" fill="#7c3aed" fill-opacity="0.45" stroke="#7c3aed"/>
+
+                    <text x="42" y="280" font-size="12.5" font-weight="700" fill="#059669" class="mono">반환 'a</text>
+                    <rect x="176" y="267" width="220" height="16" rx="8" fill="#059669" fill-opacity="0.5" stroke="#059669"/>
+
+                    <line x1="176" y1="196" x2="176" y2="292" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 2"/>
+                    <line x1="396" y1="196" x2="396" y2="292" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 2"/>
+
+                    <text x="280" y="316" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity="0.78">반환된 참조는 <tspan font-weight="700">x와 y 둘 다 살아 있는 공통 구간('a)</tspan> 안에서만 유효!</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="ow3-dangling:check ow3-c1:box ow3-c2:box ow3-dbox:box">세 번째 슬라이드는 C 포인터에서 가장 위험했던 댕글링 포인터를 막는 라이프타임입니다. 함수 안에서 만든 지역변수는 함수가 끝나는 순간 사라지므로, 그 주소를 밖으로 돌려주려 하면 Rust는 즉시 에러를 냅니다. 이럴 때는 참조 대신 값 자체를 반환해 소유권을 호출자에게 옮겨 주면 됩니다.</p>
+          <p data-cue="ow3-life:check ow3-c4:box ow3-lbox:box">그렇다면 4행의 <code>longest</code> 함수에는 왜 작은따옴표가 붙은 <code>'a</code> 표기가 필요할까요? 실행해 보기 전에는 <code>x</code>와 <code>y</code> 중 어느 쪽이 더 길어 반환될지 컴파일러가 알 수 없기 때문입니다. <mark><code>'a</code>를 적어 주면 "반환되는 참조는 <code>x</code>와 <code>y</code> 중 더 일찍 끝나는 쪽이 살아 있는 동안만 유효하다"는 약속을 시그니처에 명시하는 셈이 됩니다.</mark></p>
+          <p data-cue="ow3-c5:box ow3-c6:box">대부분의 단순한 함수에서는 컴파일러가 이 관계를 자동으로 추론해 주므로 직접 적을 일이 드물고, 여러 참조 중 하나를 골라 반환하거나 구조체 안에 참조를 담아 둘 때만 적어 주면 됩니다.</p>
+          <p class="meta"><time datetime="2026-11-26">2026-11-26</time> · 프로그램 종료까지 살아 있는 문자열 리터럴은 특별한 'static 라이프타임을 가집니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 라이프타임 생략 규칙 (Lifetime Elision Rules) 3가지</summary>
+            <div class="l-att-body">
+              <p>초기 Rust에서는 모든 참조 함수에 <code>'a</code>를 적어야 했지만, 뻔한 패턴 3가지는 컴파일러가 자동으로 채워 주도록 표준화되었습니다.</p>
+              <ol>
+                <li>입력 참조 매개변수마다 각각 고유한 라이프타임이 부여됩니다: <code>fn f(x: &amp;str, y: &amp;str)</code> ➔ <code>fn f&lt;'a, 'b&gt;(x: &amp;'a str, y: &amp;'b str)</code></li>
+                <li><b>입력 참조가 딱 1개뿐이면</b>, 그 라이프타임이 모든 출력 참조에 자동 적용됩니다: <code>fn first_word(s: &amp;str) -&gt; &amp;str</code> (<code>'a</code> 표기 불필요!)</li>
+                <li>메서드에서 매개변수 중 <b><code>&amp;self</code>나 <code>&amp;mut self</code>가 있으면</b>, <code>self</code>의 라이프타임이 출력 참조에 자동 적용됩니다.</li>
+              </ol>
+              <p>위 세 규칙을 적용하고도 출력 참조의 출처가 모호할 때(예: <code>longest(x, y)</code>처럼 입력 참조가 2개이고 둘 중 하나를 반환할 때)만 개발자가 <code>'a</code>를 적어 줍니다.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const cleanups = [];
+
+        // 1p: 소유권 이동(Move) vs 복사(Copy) 시뮬레이터
+        const root1 = document.getElementById('move-sim-root');
+        if (root1) {
+          const STEPS1 = [
+            {
+              row: 1, tone: 'ok', badge: 'Copy (스택 복제)',
+              title: '① Copy 타입 (i32): 스택 값 복제로 둘 다 유효',
+              desc: '정수 42는 힙 포인터가 없는 순수 스택 데이터(Copy 트레이트 구현)이므로 b = a 실행 후에도 a와 b 모두 그대로 사용할 수 있습니다.',
+              stack: [
+                { cls: 'is-ok', k: 'a: i32', v: '42 (유효)', sub: 'Copy 타입' },
+                { cls: 'is-ok', k: 'b: i32', v: '42 (유효)', sub: '독립된 스택 값' }
+              ],
+              heap: [
+                { cls: '', k: '(할당 없음)', v: '-', sub: '정수는 스택에만 존재' }
+              ],
+              diag: '✓ Copy 완료: a = 42, b = 42 모두 살아 있음'
+            },
+            {
+              row: 2, tone: 'ok', badge: 'Heap 할당 (s1 소유)',
+              title: '② String::from("hi"): 힙 버퍼 생성 및 s1 단독 소유',
+              desc: '힙 주소 0x7f00에 "hi"가 할당되고, 스택의 s1이 그 주소의 유일한 소유자가 됩니다.',
+              stack: [
+                { cls: 'is-live', k: 'a, b: i32', v: '42, 42', sub: '유효' },
+                { cls: 'is-ok', k: 's1: String', v: 'ptr ➔ 0x7f00', sub: '유일한 소유자 (len:2, cap:2)' }
+              ],
+              heap: [
+                { cls: 'is-ok', k: '0x7f00', v: '"hi"', sub: '소유자: s1' }
+              ],
+              diag: '✓ 0x7f00 힙 버퍼 생성 (현재 소유자 = s1)'
+            },
+            {
+              row: 3, tone: 'move', badge: 'Move! (s1 ➔ s2)',
+              title: '③ let s2 = s1; — 소유권 이동 및 s1 즉시 무효화!',
+              desc: '힙 데이터 복사 없이 스택 핸들만 s2로 옮기고, 이중 해제를 막기 위해 s1을 즉시 무효(Moved) 상태로 전환합니다.',
+              stack: [
+                { cls: 'is-moved', k: 's1: String', v: '무효화됨 (Moved)', sub: '더 이상 접근 불가' },
+                { cls: 'is-ok', k: 's2: String', v: 'ptr ➔ 0x7f00', sub: '새 소유자!' }
+              ],
+              heap: [
+                { cls: 'is-ok', k: '0x7f00', v: '"hi" (복사 안 함)', sub: '소유자 변경: s1 ➔ s2' }
+              ],
+              diag: '⚡ 소유권 이동: 힙 복사 비용 0, s1은 비활성화됨'
+            },
+            {
+              row: 4, tone: 'err', badge: 'E0382 차단!',
+              title: '④ 이동된 변수 s1 재사용 시도 ➔ 컴파일 에러 차단',
+              desc: '만약 이동이 끝난 s1을 println!으로 읽으려 하면 rustc가 E0382(borrow of moved value) 에러로 실행 전에 막아 줍니다.',
+              stack: [
+                { cls: 'is-err', k: 's1 접근 시도!', v: '✕ E0382 거부', sub: 'value borrowed after move' },
+                { cls: 'is-live', k: 's2: String', v: 'ptr ➔ 0x7f00', sub: '정상 보유 중' }
+              ],
+              heap: [
+                { cls: 'is-live', k: '0x7f00', v: '"hi"', sub: '안전하게 s2만 가리킴' }
+              ],
+              diag: '✕ 컴파일 차단: 죽은 핸들(s1) 사용 원천 봉쇄'
+            },
+            {
+              row: 5, tone: 'mut', badge: 'clone() 깊은 복사',
+              title: '⑤ s2.clone() — 명시적 힙 복제로 독립 소유자 생성',
+              desc: '실제로 두 벌의 힙 문자열이 필요할 때는 clone()을 호출해 새 주소 0x7f40에 데이터를 복제하고 s3가 소유하게 합니다.',
+              stack: [
+                { cls: 'is-live', k: 's2: String', v: 'ptr ➔ 0x7f00', sub: '유효 (원본 유지)' },
+                { cls: 'is-mut', k: 's3: String', v: 'ptr ➔ 0x7f40', sub: '복제본 단독 소유자' }
+              ],
+              heap: [
+                { cls: 'is-live', k: '0x7f00', v: '"hi"', sub: '소유자: s2' },
+                { cls: 'is-mut', k: '0x7f40 (신규)', v: '"hi"', sub: '소유자: s3' }
+              ],
+              diag: '✓ 명시적 깊은 복사 완료: 0x7f00(s2), 0x7f40(s3)'
+            },
+            {
+              row: 6, tone: 'ok', badge: '자동 Drop 완료',
+              title: '⑥ 스코프 종료(}) — 유효한 소유자만 정확히 1번씩 해제',
+              desc: '이미 무효화된 s1은 건너뛰고, 살아 있는 s2(0x7f00)와 s3(0x7f40)만 각각 drop()을 호출해 메모리 누수와 Double Free 없이 종료됩니다.',
+              stack: [
+                { cls: 'is-freed', k: 's1', v: '무시됨 (이미 이동)', sub: 'drop 호출 안 함!' },
+                { cls: 'is-ok', k: 's2, s3', v: 'drop() 각 1회 완료', sub: '정리 완료' }
+              ],
+              heap: [
+                { cls: 'is-freed', k: '0x7f00 · 0x7f40', v: '안전하게 반환됨', sub: '누수 0 · 이중 해제 0' }
+              ],
+              diag: '✓ 스코프 종료: 모든 힙 버퍼가 정확히 1회씩 해제됨 [완료]'
+            }
+          ];
+
+          let cur1 = 0, timer1 = null;
+          const pcBar1 = document.getElementById('mv-pc-bar');
+          const lines1 = Array.from(root1.querySelectorAll('.l-sim-line'));
+          const dots1 = Array.from(root1.querySelectorAll('.l-dot'));
+          const playBtn1 = document.getElementById('mv-play');
+          const helpBtn1 = document.getElementById('mv-help-btn');
+          const helpPop1 = document.getElementById('mv-help-pop');
+
+          helpBtn1.addEventListener('click', () => {
+            helpPop1.hidden = !helpPop1.hidden;
+            helpBtn1.setAttribute('aria-expanded', String(!helpPop1.hidden));
+          });
+          document.getElementById('mv-help-close').addEventListener('click', () => {
+            helpPop1.hidden = true;
+            helpBtn1.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop1() {
+            if (timer1) { clearInterval(timer1); timer1 = null; }
+            playBtn1.textContent = cur1 >= STEPS1.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function renderList(el, items) {
+            el.innerHTML = items.map(it =>
+              '<div class="l-card ' + it.cls + '">' +
+                '<div class="l-card-head"><span>' + it.k + '</span><span>' + it.v + '</span></div>' +
+                '<div class="l-card-sub">' + it.sub + '</div>' +
+              '</div>'
+            ).join('');
+          }
+
+          function render1(idx) {
+            cur1 = Math.max(0, Math.min(STEPS1.length - 1, idx));
+            const s = STEPS1[cur1];
+            document.getElementById('mv-step-label').textContent = 'STEP ' + (cur1 + 1) + ' / ' + STEPS1.length;
+            lines1.forEach(l => l.classList.toggle('is-active', Number(l.dataset.row) === s.row));
+            const al = lines1[s.row];
+            if (al && pcBar1) {
+              pcBar1.style.height = al.offsetHeight + 'px';
+              pcBar1.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar1.dataset.tone = s.tone;
+            }
+            dots1.forEach((d, i) => d.classList.toggle('is-on', i === cur1));
+            document.getElementById('mv-right-panel').classList.toggle('is-err', s.tone === 'err');
+            const badge = document.getElementById('mv-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+            renderList(document.getElementById('mv-stack-list'), s.stack);
+            renderList(document.getElementById('mv-heap-list'), s.heap);
+            const diag = document.getElementById('mv-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById('mv-diag-text').textContent = s.diag;
+            document.getElementById('mv-help-title').textContent = s.title;
+            document.getElementById('mv-help-desc').textContent = s.desc;
+            if (!timer1) playBtn1.textContent = cur1 >= STEPS1.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn1.addEventListener('click', () => {
+            if (timer1) { stop1(); return; }
+            if (cur1 >= STEPS1.length - 1) render1(0);
+            playBtn1.textContent = '⏸ 정지';
+            timer1 = setInterval(() => {
+              if (cur1 >= STEPS1.length - 1) stop1();
+              else { render1(cur1 + 1); if (cur1 >= STEPS1.length - 1) stop1(); }
+            }, 1500);
+          });
+          document.getElementById('mv-prev').addEventListener('click', () => { stop1(); render1(cur1 - 1); });
+          document.getElementById('mv-next').addEventListener('click', () => { stop1(); render1(cur1 + 1); });
+          document.getElementById('mv-reset').addEventListener('click', () => { stop1(); render1(0); });
+          dots1.forEach(d => d.addEventListener('click', () => { stop1(); render1(Number(d.dataset.step)); }));
+          lines1.forEach(l => {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', () => { stop1(); render1(Number(l.dataset.stepJump)); });
+          });
+
+          const ro1 = new ResizeObserver(() => render1(cur1));
+          ro1.observe(root1);
+          const hb1 = root1.parentElement.querySelector('.l-cue-hooks');
+          let mo1 = null;
+          if (hb1) {
+            mo1 = new MutationObserver(() => {
+              const a = hb1.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(/^mv-s(\d+)$/); if (m) { stop1(); render1(Number(m[1])); } }
+            });
+            mo1.observe(hb1, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(() => render1(0));
+          cleanups.push(() => { stop1(); ro1.disconnect(); if (mo1) mo1.disconnect(); });
+        }
+
+        // 2p: 대여 검사기(Borrow Checker) 시뮬레이터
+        const root2 = document.getElementById('borrow-sim-root');
+        if (root2) {
+          const STEPS2 = [
+            {
+              row: 1, tone: 'ok', badge: '대여 없음 (자유)',
+              title: '① 가변 소유자 s 생성 ("rust")',
+              desc: '아직 어떤 참조도 빌려주지 않은 상태이므로 소유자 s가 읽기와 쓰기 권한을 모두 온전히 보유합니다.',
+              cards: [
+                { cls: 'is-ok', head: ['원본 s (String)', '"rust"'], sub: '읽기 가능 · 수정 가능' },
+                { cls: '', head: ['활성 참조자', '0개'], sub: '대여 잠금 없음' }
+              ],
+              diag: '✓ s = "rust" (아무도 빌려가지 않음)'
+            },
+            {
+              row: 2, tone: 'ok', badge: '&T 읽기 잠금 (×2)',
+              title: '② 불변 참조 r1, r2 동시 대여 허용 (&s)',
+              desc: '불변 참조(&T)는 값을 바꾸지 않으므로 r1, r2 여러 개가 동시에 같은 데이터를 가리켜도 100% 안전합니다. 단, 그동안 원본 s의 직접 수정은 잠깁니다.',
+              cards: [
+                { cls: 'is-live', head: ['원본 s 상태', '읽기 공유 잠금'], sub: 'r1, r2가 보는 동안 수정 금지' },
+                { cls: 'is-ok', head: ['r1: &String, r2: &String', '2개 활성'], sub: '다중 읽기 대여 허용!' }
+              ],
+              diag: '✓ 불변 참조 2개 활성 (읽기 전용 공유 상태)'
+            },
+            {
+              row: 3, tone: 'err', badge: 'E0502 충돌 차단!',
+              title: '③ 읽기 대여 중에 &mut s 가변 대여 시도 ➔ 에러!',
+              desc: '5행에서 아직 r1, r2를 읽어야 하는데 4행에서 가변 참조(&mut s)를 끼워 넣으려 하면 cannot borrow s as mutable 에러로 즉시 차단됩니다.',
+              cards: [
+                { cls: 'is-live', head: ['기존 대여: r1, r2 (&s)', '5행까지 생존'], sub: '아직 마지막 사용 전!' },
+                { cls: 'is-err', head: ['신규 요청: &mut s', '✕ E0502 거부'], sub: '읽기·쓰기 참조 동시 존재 불가' }
+              ],
+              diag: '✕ 대여 검사기 차단: &T 와 &mut T 는 한 순간도 겹칠 수 없음!'
+            },
+            {
+              row: 4, tone: 'move', badge: 'NLL 읽기 대여 종료',
+              title: '④ println!("{r1}, {r2}") — 마지막 사용과 함께 대여 종료!',
+              desc: 'Non-Lexical Lifetimes(NLL) 규칙에 따라 r1과 r2는 이후 코드에서 더 이상 쓰이지 않으므로 이 줄이 끝나는 즉시 대여가 반납됩니다.',
+              cards: [
+                { cls: 'is-freed', head: ['r1, r2 수명 종료', '반납 완료'], sub: '5행 이후 참조 사용 없음(NLL)' },
+                { cls: 'is-ok', head: ['원본 s 잠금 해제', '"rust"'], sub: '다시 새로운 대여 가능!' }
+              ],
+              diag: '⚡ 5행 출력 후 r1, r2 대여 즉시 종료 (블록 끝까지 안 기다림)'
+            },
+            {
+              row: 6, tone: 'mut', badge: '&mut T 단독 쓰기!',
+              title: '⑤ let m = &mut s; — 단독 가변 대여 및 수정 성공',
+              desc: '경쟁하는 다른 참조가 하나도 없으므로 m이 단독 쓰기 권한을 얻어 "rust!"로 안전하게 수정하고 시뮬레이션을 마칩니다.',
+              cards: [
+                { cls: 'is-mut', head: ['m: &mut String', '단독 독점 활성'], sub: 'm.push_str("!") 수행' },
+                { cls: 'is-ok', head: ['최종 버퍼 값', '"rust!"'], sub: '데이터 레이스·무효 포인터 0건' }
+              ],
+              diag: '✓ 단독 가변 대여로 안전하게 수정 완료: s = "rust!" [완료]'
+            }
+          ];
+
+          let cur2 = 0, timer2 = null;
+          const pcBar2 = document.getElementById('bw-pc-bar');
+          const lines2 = Array.from(root2.querySelectorAll('.l-sim-line'));
+          const dots2 = Array.from(root2.querySelectorAll('.l-dot'));
+          const playBtn2 = document.getElementById('bw-play');
+          const helpBtn2 = document.getElementById('bw-help-btn');
+          const helpPop2 = document.getElementById('bw-help-pop');
+
+          helpBtn2.addEventListener('click', () => {
+            helpPop2.hidden = !helpPop2.hidden;
+            helpBtn2.setAttribute('aria-expanded', String(!helpPop2.hidden));
+          });
+          document.getElementById('bw-help-close').addEventListener('click', () => {
+            helpPop2.hidden = true;
+            helpBtn2.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop2() {
+            if (timer2) { clearInterval(timer2); timer2 = null; }
+            playBtn2.textContent = cur2 >= STEPS2.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function render2(idx) {
+            cur2 = Math.max(0, Math.min(STEPS2.length - 1, idx));
+            const s = STEPS2[cur2];
+            document.getElementById('bw-step-label').textContent = 'STEP ' + (cur2 + 1) + ' / ' + STEPS2.length;
+            lines2.forEach(l => l.classList.toggle('is-active', Number(l.dataset.row) === s.row));
+            const al = lines2[s.row];
+            if (al && pcBar2) {
+              pcBar2.style.height = al.offsetHeight + 'px';
+              pcBar2.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar2.dataset.tone = s.tone;
+            }
+            dots2.forEach((d, i) => d.classList.toggle('is-on', i === cur2));
+            document.getElementById('bw-right-panel').classList.toggle('is-err', s.tone === 'err');
+            const badge = document.getElementById('bw-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+            document.getElementById('bw-cards').innerHTML = s.cards.map(c =>
+              '<div class="l-card ' + c.cls + '">' +
+                '<div class="l-card-head"><span>' + c.head[0] + '</span><span>' + c.head[1] + '</span></div>' +
+                '<div class="l-card-sub">' + c.sub + '</div>' +
+              '</div>'
+            ).join('');
+            const diag = document.getElementById('bw-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById('bw-diag-text').textContent = s.diag;
+            document.getElementById('bw-help-title').textContent = s.title;
+            document.getElementById('bw-help-desc').textContent = s.desc;
+            if (!timer2) playBtn2.textContent = cur2 >= STEPS2.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn2.addEventListener('click', () => {
+            if (timer2) { stop2(); return; }
+            if (cur2 >= STEPS2.length - 1) render2(0);
+            playBtn2.textContent = '⏸ 정지';
+            timer2 = setInterval(() => {
+              if (cur2 >= STEPS2.length - 1) stop2();
+              else { render2(cur2 + 1); if (cur2 >= STEPS2.length - 1) stop2(); }
+            }, 1500);
+          });
+          document.getElementById('bw-prev').addEventListener('click', () => { stop2(); render2(cur2 - 1); });
+          document.getElementById('bw-next').addEventListener('click', () => { stop2(); render2(cur2 + 1); });
+          document.getElementById('bw-reset').addEventListener('click', () => { stop2(); render2(0); });
+          dots2.forEach(d => d.addEventListener('click', () => { stop2(); render2(Number(d.dataset.step)); }));
+          lines2.forEach(l => {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', () => { stop2(); render2(Number(l.dataset.stepJump)); });
+          });
+
+          const ro2 = new ResizeObserver(() => render2(cur2));
+          ro2.observe(root2);
+          const hb2 = root2.parentElement.querySelector('.l-cue-hooks');
+          let mo2 = null;
+          if (hb2) {
+            mo2 = new MutationObserver(() => {
+              const a = hb2.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(/^bw-s(\d+)$/); if (m) { stop2(); render2(Number(m[1])); } }
+            });
+            mo2.observe(hb2, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(() => render2(0));
+          cleanups.push(() => { stop2(); ro2.disconnect(); if (mo2) mo2.disconnect(); });
+        }
+
+        if (cleanups.length && window.SiteModules && window.SiteModules.Navigation && typeof window.SiteModules.Navigation.onLeave === 'function') {
+          window.SiteModules.Navigation.onLeave(() => cleanups.forEach(fn => fn()));
+        }
+      })();
+    </script>
+  </article>
+</body>
+
+</html>

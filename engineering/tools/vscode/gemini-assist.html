@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, VScode, Gemini Code Assist, Google Cloud Code, Google Cloud CLI, 확장 프로그램, 트러블슈팅">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>Gemini Code Assist 연동: VScode - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+</head>
+
+<body>
+  <tags>VScode, Gemini Code Assist, Google Cloud Code, Google Cloud CLI, GCP, 트러블슈팅</tags>
+  <article>
+    <div class="simple-box">
+      VS Code에 <strong>Gemini Code Assist</strong>를 연동하기 위한 확장 프로그램 설치, Google Cloud API 활성화 절차,
+      그리고 로그인·인증 과정에서 자주 겪는 오류(<code>There was a problem...</code>, 로그인 무한 반복)의 실제 해결 기록입니다.
+    </div>
+
+    <h1>확장 프로그램 설치</h1>
+    <ul>
+      <li><strong>Gemini Code Assist</strong>: VS Code 안에서 실제 Gemini 채팅과 코드 자동완성 기능을 수행합니다.</li>
+      <li><strong>Google Cloud Code</strong>: Google 서버와의 통신·인증·프로젝트 관리·보안 등 백엔드 연동을 보조합니다(단, 아래 로그인 무한 반복 이슈 발생 시 비활성화가 필요할 수 있습니다).</li>
+    </ul>
+
+    <h1>Google Cloud API 활성화</h1>
+    <ol>
+      <li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>에 접속합니다.</li>
+      <li>사용할 프로젝트를 선택합니다. 별도 분리 이유가 없다면 기본 생성 프로젝트(<code>My First Project</code>)를 권장합니다.
+        <p><em>참고:</em> GCP가 프로젝트마다 API를 별도 신청하도록 설계된 이유는 협업자 권한, 사용량 모니터링, 결제(빌링) 체계를 프로젝트 단위로 분리 관리하기 위함입니다.</p>
+      </li>
+      <li><strong>API 및 서비스 &gt; API 라이브러리 &gt; 찾아보기</strong>에서 <code>gemini</code>를 검색합니다.</li>
+      <li><strong>Gemini for Google Cloud</strong>와 <strong>Gemini Cloud Assist</strong>를 찾아 각각 <strong>사용(Enable)</strong>을 클릭합니다(승인 및 적용까지 수 분 소요될 수 있음).</li>
+      <li>VS Code를 재시작한 뒤 하단 상태 바에서 Google 계정으로 로그인합니다.</li>
+    </ol>
+
+    <h1>트러블슈팅: "There was a problem..." 오류</h1>
+    <p>
+      API 활성화 후 Gemini Chat에서 <code>There was a problem...</code> 오류가 발생했을 때 실제로 검증한 가설과 결과입니다.
+    </p>
+    <table class="all-td-left">
+      <caption>원인 후보별 검증 결과</caption>
+      <thead>
+        <tr>
+          <th>검증 항목</th>
+          <th>시도 내용</th>
+          <th>결과</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>권한 재승인</td>
+          <td>로그인 시 파일 접근 권한 승인 창 재유도(캐시 삭제, 브라우저 변경, <code>&amp;prompt=consent</code> 추가)</td>
+          <td>인증 흐름에 별도 권한 승인 단계가 없어 원인 아님</td>
+        </tr>
+        <tr>
+          <td>결제 계정 유무</td>
+          <td>대시보드에 결제 계좌 미등록 상태 확인 후 결제 계정 재개설 테스트</td>
+          <td>유효 결제 수단 없이 해지 상태로 돌아가도 기본 기능 사용에는 지장 없음</td>
+        </tr>
+        <tr>
+          <td>비-Gmail 계정 여부</td>
+          <td>외부 도메인 Google 계정으로 로그인 시 제약 여부 확인</td>
+          <td>문제 해결 후 외부 도메인 계정에서도 정상 동작 확인</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h1>Google Cloud CLI 설치 및 로그인 무한 반복 해결</h1>
+    <h2>1. Google Cloud CLI 설치</h2>
+    <p>
+      VS Code 로그인 경고 안내에 따라 <a href="https://docs.cloud.google.com/sdk/docs/install-sdk?hl=ko" target="_blank" rel="noopener">Google Cloud CLI</a>가 필요한 경우, Windows PowerShell에서 아래 명령으로 설치 마법사를 실행할 수 있습니다.
+    </p>
+    <pre><code class="language-powershell">(New-Object Net.WebClient).DownloadFile(
+  "https://dl.google.com/dl/cloudsdk/channels/rapid/GoogleCloudSDKInstaller.exe",
+  "$env:Temp\GoogleCloudSDKInstaller.exe"
+)
+&amp; $env:Temp\GoogleCloudSDKInstaller.exe</code></pre>
+    <p>설치 후 VS Code를 재실행하면 로그인 및 권한 부여 절차가 진행됩니다(<a href="https://docs.cloud.google.com/sdk/auth_success?hl=ko" target="_blank" rel="noopener">인증 완료 안내</a>).</p>
+
+    <h2>2. 로그인 &rarr; 재시작 무한 반복 해결</h2>
+    <p>
+      <code>로그인 &rarr; 권한 부여 &rarr; 성공 &rarr; 다시 로그인 요구 &rarr; VS Code 재시작</code>이 무한 반복되는 경우, 확장 간 인증 충돌이 원인일 수 있습니다.
+    </p>
+    <ul>
+      <li>VS Code <strong>확장(Extensions)</strong> 목록에서 <strong>Google Cloud Code</strong>와 <strong>Google Cloud Data Agent Kit</strong>를 <strong>사용 안 함(Disable)</strong>으로 전환한 뒤 VS Code를 다시 시작합니다.</li>
+      <li>이후 <strong>Gemini Code Assist</strong> 단독 인증 상태에서 정상 동작하는지 확인합니다.</li>
+    </ul>
+  </article>
+</body>
+
+</html>

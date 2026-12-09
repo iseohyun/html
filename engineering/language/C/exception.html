@@ -4,7 +4,7 @@
   <meta charset="UTF-8" lang="ko">
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta keywords="iseohyun, 튜토리얼, C, 문법, 예외처리">
+  <meta keywords="iseohyun, 튜토리얼, C, C++, 문법, 예외처리, RAII, 메모리, 캐스팅, nullptr">
   <meta author="iseohyun">
 
   <!-- 페이지 타이틀 -->
@@ -20,440 +20,952 @@
     gtag('config', 'G-453XSP5W9M');
   </script>
 
-  <!-- 목차 생성 -->
-  <script src="/modules/script.js" defer></script>
+  <!-- 목차 및 공통 모듈 -->
+  <script src="/modules/script.js?v=20261127v1" defer></script>
 
   <!-- 공통스킨 -->
   <style type="text/css">
-    @import url("/style.css");
-
-    .all-center td {
-      text-align: center !important;
-    }
-
-    span.comment {
-      color: green;
-    }
+    @import url("/style.css?v=20261127v1");
   </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css?v=20261127v1">
+  <link rel="stylesheet" href="/engineering/language/slides-lang.css?v=20261127v1">
+  <script src="/modules/features/slides.js?v=20261127v1" defer></script>
 </head>
 
 <body>
+  <tags>C, C++, 예외처리, Exception, RAII, Stack Unwinding, namespace, 동적할당, Heap, static_cast, nullptr</tags>
   <article>
-
-    <h1>용어</h1>
     <style>
-      #term td:first-child {
+      .slides-doc .slide-body {
+        padding: 2.2cqw 3.2cqw 2cqw;
+        gap: 1.05cqw;
+      }
+      .slides-doc .slide-title {
+        font-size: 1.56em;
+        line-height: 1.22;
+      }
+      .slides-doc .points {
+        gap: 0.2em;
+        font-size: 0.92em;
+      }
+      .slides-doc .simple-box {
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--sunken);
+      }
+      .slides-doc #term td:first-child {
         white-space: nowrap;
+        font-weight: 700;
+      }
+      .slides-doc caption {
+        font-weight: 700;
+        font-size: 0.92em;
+        color: var(--muted);
+        padding: 8px 12px 4px;
+        text-align: left;
+      }
+      @container sl-slide (max-width: 560px) {
+        .slides-doc .l-ctrl-bar,
+        .slides-doc .l-btns {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
       }
     </style>
-    <table id="term">
-      <thead>
-        <tr>
-          <td>용어</td>
-          <td>번역, Full Name</td>
-          <td>의미</td>
-        </tr>
-      </thead>
-      <tr>
-        <td>Assertion</td>
-        <td>어설션</td>
-        <td>프로그램의 일부분에서 예상되는 조건이 참이라고 가정하고, 해당 조건이 실제로 참인지 확인하는 방식으로 작성되는 프로그래밍 검사 기법 중 하나</td>
-      </tr>
-      <tr>
-        <td>SEH</td>
-        <td>Structured Exception Handling</td>
-      </tr>
-    </table>
 
-    <h1>예외처리</h1>
-    <ul>
-      <li>예외처리는 에러에 대응하기 위한 코딩기법</li>
-      <li>오류가 발생한 시점에서 실행을 중단, 방어코드를 실행하고 마무리</li>
-    </ul>
-    <div class="simple-box">
-      <p>
-        MSVS - 설명서 : <a href="https://learn.microsoft.com/ko-kr/cpp/cpp/exception-handling-in-visual-cpp?view=msvc-170"
-          target="_blank">https://learn.microsoft.com/ko-kr/cpp/cpp/exception-handling-in-visual-cpp?view=msvc-170</a>
-      </p>
-    </div>
-    <p>
-      C 스타일의 주요 버그 클래스는 메모리 누수입니다.
-      획득된 자원의 초기화(RAII;Resource Acquisition Is Initialization)원칙은 리소스의 획득과 해제를 자동으로
-      처리하겠다는 것을 목표로 합니다.
-      이는 디자인 패턴, 즉 개발자가 직접 리소스를 획득/해제 해야하는 책임이 있음을 의미합니다. <br>
-      &nbsp;Java의 Garbage Collection 메모리 관리기법은 java머신(JVM)이 더 이상 사용되지 않는 객체를 자동으로 탐지하고 해제합니다.
-      따라서, 개발자가 직접 개입하지 않습니다. <br>
-      &nbsp;예외처리 루틴에서 메모리 관련 예제가 많은 것은 그것이 주요이슈이기 때문이지 전부가 아닙니다. java를 포함한 대부분의 언어가 예외처리 루틴을 가지고 있습니다.
-    </p>
-    <blockquote>
-      <pre>
-<em>try</em> {
-  ... 오류 발생에 대비할 코드
-  ...
-  ...
-  <em>throw</em> "오류 메시지";
-} <em>catch</em>(데이터타입 오류파라미터) {
-  ... 오류 발생시 처리할 코드
-}</pre>
-    </blockquote>
+    <div class="slides-doc" data-page="c-exception" lang="ko">
+      <h1 class="sl-chapter">예외처리 · 메모리 영역 · C++ 타입과 캐스팅</h1>
 
-    <iframe
-      src="https://docs.google.com/presentation/d/e/2PACX-1vQRIaXxjWfuAYe7cL6hDnH7HYrBvpQJ_selHOSIyYzG5a2LNMSQnOk9rjlOgkdg-gRqzteTV09CvCnW/embed?start=false&amp;loop=false&amp;delayms=3000"
-      width="95%" height="500px" frameborder="0" allowfullscreen="true"></iframe>
+      <!-- 1p. try-throw-catch와 스택 풀기(Stack Unwinding · RAII) 시뮬레이터 -->
+      <section id="ex-s1" data-title="1 try-throw-catch와 스택 풀기 시뮬레이터">
+        <h2>try-throw-catch와 스택 풀기(RAII) 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">1</b>C++ · 예외처리 · Stack Unwinding &amp; RAII 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3"><code>try-throw-catch</code>와 스택 풀기(Stack Unwinding · RAII)</div>
+              </div>
+              <ul class="points">
+                <li data-key="ex1-raii"><b>스택 풀기와 RAII</b>: <code>throw</code> 발생 시 뒷줄은 건너뛰되, <code>catch</code> 진입 전에 지역 객체 소멸자(<code>~Guard</code>)를 먼저 자동 호출</li>
+                <li data-key="ex1-order"><b>다중 <code>catch</code> 순서</b>: 가장 구체적인 자식 예외(<code>out_of_range</code>) ➔ 부모 예외(<code>exception</code>) ➔ 모든 예외(<code>...</code>) 순으로 배치</li>
+              </ul>
 
-    <h2>stack unwinding</h2>
-    <p>
-      stack unwinding(스텍풀기)는 메모리 해제(관리)등 에러관리에 의해 발생할 수 있는 수행에 관한 처리를 의미합니다.
-    </p>
-    <blockquote>
-      <pre>
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="ex1-s0"></i>
+                <i data-key="ex1-s1"></i>
+                <i data-key="ex1-s2"></i>
+                <i data-key="ex1-s3"></i>
+                <i data-key="ex1-s4"></i>
+                <i data-key="ex1-s5"></i>
+              </div>
+
+              <div class="l-sim" id="ex1-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="ex1-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="ex1-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="ex1-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="ex1-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="ex1-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="ex1-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                    </div>
+                  </div>
+
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>stack_unwinding.cpp</span>
+                      <span id="ex1-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="ex1-pc-bar" data-tone="ok"></div>
+                      <div class="l-sim-line" data-row="0" data-step-jump="3"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">struct</span> <span class="t">Guard</span> { ~<span class="f">Guard</span>(){ <span class="c">/* catch 전 실행 */</span> } };</span></div>
+                      <div class="l-sim-line is-active" data-row="1" data-step-jump="0"><span class="ptr">▶</span><span class="ln">2</span><span><span class="k">try</span> { <span class="t">Guard</span> g;           <span class="c">// ① RAII 자원 획득</span></span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="1"><span class="ptr">▶</span><span class="ln">3</span><span>  <span class="k">int</span> idx = <span class="n">99</span>;          <span class="c">// ② 정상 로직 수행</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="2"><span class="ptr">▶</span><span class="ln">4</span><span>  <span class="k">if</span> (idx &gt;= <span class="n">10</span>) <span class="k">throw</span> <span class="f">out_of_range</span>(<span class="s">"초과"</span>);</span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="2"><span class="ptr">▶</span><span class="ln">5</span><span>  <span class="f">use</span>(idx);              <span class="c">// ✕ 건너뜀(미수행)</span></span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="4"><span class="ptr">▶</span><span class="ln">6</span><span>} <span class="k">catch</span> (<span class="k">const</span> <span class="t">out_of_range</span>&amp; e) { <span class="c">// 자식 먼저</span></span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="4"><span class="ptr">▶</span><span class="ln">7</span><span>  <span class="f">recover</span>(e.<span class="f">what</span>());</span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="4"><span class="ptr">▶</span><span class="ln">8</span><span>} <span class="k">catch</span> (<span class="k">const</span> <span class="t">exception</span>&amp; e){} <span class="k">catch</span>(...){}</span></div>
+                      <div class="l-sim-line" data-row="8" data-step-jump="5"><span class="ptr">▶</span><span class="ln">9</span><span><span class="k">return</span> <span class="n">0</span>;                <span class="c">// ⑥ 안전 복구 완료</span></span></div>
+                    </div>
+                  </div>
+
+                  <div class="l-help-pop" id="ex1-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="ex1-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="ex1-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="ex1-help-desc"></div>
+                  </div>
+                </div>
+
+                <div class="l-sim-right" id="ex1-right-panel" data-key="ex1-board">
+                  <div class="l-sim-top">
+                    <span>try 스택 프레임 &amp; 예외 전파 상태</span>
+                    <span class="l-badge" id="ex1-badge" data-tone="ok">RAII 획득</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>try 지역 자원 (RAII)</span><span>수명 상태</span></div>
+                        <div id="ex1-res-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>예외 객체 · catch 매칭</span><span>흐름 제어</span></div>
+                        <div id="ex1-catch-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                    </div>
+                    <div class="l-diag-bar" id="ex1-diag" data-tone="ok">
+                      <span id="ex1-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p><span class="sent" data-cue="ex1-raii:check ex1-s0:box ex1-board:box" data-say="첫 번째 슬라이드는 씨플플 예외처리가 메모리 누수를 막아내는 스택 풀기와 알에이아이아이 원리를 보여 줍니다.">첫 번째 슬라이드는 C++ 예외처리가 메모리 누수를 막아내는 스택 풀기(Stack Unwinding)와 RAII 원리를 보여 줍니다.</span> <span class="sent" data-cue="ex1-s0:box ex1-s1:box" data-say="이행 트라이 블록 안에서 자원 관리 객체 가드 쥐를 생성하고 삼행 정상 코드를 수행하다가,">2행 <code>try</code> 블록 안에서 자원 관리 객체 <code>Guard g;</code>를 생성하고 3행 정상 코드를 수행하다가,</span> <span class="sent" data-cue="ex1-s2:box" data-say="사행에서 스로우 아웃 오브 레인지 예외가 발생하는 즉시 오행 코드는 건너뜁니다.">4행에서 <code>throw out_of_range("범위 초과");</code> 예외가 발생하는 즉시 5행 코드는 건너뜁니다.</span></p>
+          <p><mark><span class="sent" data-cue="ex1-s3:box" data-say="이때 곧장 캐치로 점프하는 것이 아니라, 트라이 블록을 빠져나가며 지역 객체 가드의 소멸자가 먼저 자동 실행되어 열려 있던 자원을 누수 없이 반납합니다.">이때 곧장 <code>catch</code>로 점프하는 것이 아니라, <code>try</code> 블록을 빠져나가며 지역 객체 <code>~Guard()</code> 소멸자가 먼저 자동 실행되어 열려 있던 자원을 누수 없이 반납합니다.</span></mark></p>
+          <p><span class="sent" data-cue="ex1-order:check ex1-s4:box" data-say="스택 풀기가 끝난 뒤에는 가장 구체적인 자식 예외인 육행 아웃 오브 레인지 캐치문이 먼저 매칭되어 방어 코드를 수행하며,">스택 풀기가 끝난 뒤에는 가장 구체적인 자식 예외인 6행 <code>catch (const out_of_range&amp; e)</code>가 먼저 매칭되어 방어 코드를 수행하며,</span> <span class="sent" data-cue="ex1-s5:box" data-say="보편적인 부모 익셉션과 모든 에러를 받는 점 세 개 캐치문을 거쳐 구행으로 안전하게 복구됩니다.">보편적인 부모 <code>exception</code>과 모든 에러를 받는 <code>catch(...)</code>를 거쳐 9행으로 안전하게 복구됩니다.</span></p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 절대 예외를 던지지 않는 함수에는 <code>noexcept</code> 예약어를 명시해 컴파일러 최적화를 도울 수 있습니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 예외처리 용어(Assertion, SEH)와 RAII vs GC 비교</summary>
+            <div class="l-att-body">
+              <div class="scroll">
+                <table id="term">
+                  <thead>
+                    <tr><th>용어</th><th>번역 · Full Name</th><th>의미</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Assertion</td>
+                      <td>어설션 (단언문)</td>
+                      <td>프로그램의 일부분에서 예상되는 조건이 참이라고 가정하고, 해당 조건이 실제로 참인지 확인하는 방식으로 작성되는 프로그래밍 검사 기법(<code>assert()</code>) 중 하나</td>
+                    </tr>
+                    <tr>
+                      <td>SEH</td>
+                      <td>Structured Exception Handling</td>
+                      <td>Windows 운영체제 수준에서 제공하는 하드웨어·소프트웨어 구조적 예외 처리 메커니즘(<code>__try</code> / <code>__except</code>)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul>
+                <li>예외처리는 실행 중 발생하는 에러에 대응하기 위한 코딩 기법입니다.</li>
+                <li>오류가 발생한 시점에서 위험한 실행을 즉시 중단하고, 방어 코드를 실행한 뒤 안전하게 마무리합니다.</li>
+              </ul>
+              <div class="simple-box">
+                <p>MSVS 공식 설명서: <a href="https://learn.microsoft.com/ko-kr/cpp/cpp/exception-handling-in-visual-cpp?view=msvc-170" target="_blank" rel="noopener">https://learn.microsoft.com/ko-kr/cpp/cpp/exception-handling-in-visual-cpp?view=msvc-170</a></p>
+              </div>
+              <p>C 스타일의 주요 버그 클래스는 <b>메모리 누수</b>입니다. <b>획득된 자원의 초기화(RAII; Resource Acquisition Is Initialization)</b> 원칙은 객체 생성자에서 리소스를 획득하고 소멸자에서 해제를 자동으로 처리하겠다는 디자인 패턴으로, 개발자가 리소스 생명주기를 명확히 설계할 책임이 있습니다.</p>
+              <p>반면 Java의 <b>Garbage Collection(GC)</b> 메모리 관리 기법은 JVM(Java 가상 머신)이 더 이상 사용되지 않는 객체를 주기적으로 탐지하고 해제하므로 개발자가 직접 해제에 개입하지 않습니다. 예외처리 루틴에서 메모리 관련 예제가 많은 것은 그것이 C/C++의 주요 이슈이기 때문이지 전부는 아니며, Java를 포함한 대부분의 현대 언어가 예외처리 루틴을 가지고 있습니다.</p>
+              <blockquote><pre>try {
+  // 오류 발생에 대비할 코드
+  throw "오류 메시지";
+} catch (const char* err) {
+  // 오류 발생 시 처리할 방어 코드
+}</pre></blockquote>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · 스택 풀기(Stack Unwinding)와 다중 catch 배치 순서</summary>
+            <div class="l-att-body">
+              <h3>스택 풀기 (Stack Unwinding)</h3>
+              <p><code>stack unwinding</code>(스택 풀기)은 예외 발생으로 함수나 <code>try</code> 블록을 빠져나갈 때, 스택에 생성되어 있던 지역 객체들의 소멸자를 순서대로 호출해 메모리 해제 등 자원 정리를 보장하는 과정입니다.</p>
+              <blockquote><pre>try {
+  // ... 1 (수행됨)
+  // ... 2 (여기서 throw 오류 발생!)
+  // ... 3 (수행되지 않고 건너뜀)
+} catch (int err) {
+  // 오류 발생 시 처리할 코드
+}</pre></blockquote>
+              <div class="blockquote-title">스택 풀기 시 소멸자 호출 시점</div>
+              <blockquote><pre>class A {
+  public:
+    ~A() {} // catch 블록(오류 수정) 진입 이전에 먼저 수행됨!
+};
+
 try {
-  ... 1
-  ... 2 <em>오류 발생함</em>
-  ... 3 <span class="comment">수행되지 않음</span>
-} catch(데이터타입 오류파라미터) {
-  ... 오류 발생시 처리할 코드
-}</pre>
-    </blockquote>
+  A a;          // 1. 객체 생성
+  throw 404;    // 2. 오류 발생 ➔ 여기서 ~A() 먼저 호출!
+  // 3. 이후 코드는 수행되지 않음
+} catch (int e) {
+  // 4. ~A() 정리 완료 후 오류 처리 코드 실행
+}</pre></blockquote>
 
-    <div class="blockquote-title">스텍 풀기</div>
-    <blockquote>
-      <pre>
-class A {
-  ~A() {} <span class="comment">오류 수정 이전에 수행</span>
-}
-try {
-  A a ... 1
-  ... 2 <em>오류 발생함</em>
-  ... 3 <span class="comment">수행되지 않음</span>
-} catch(데이터타입 오류파라미터) {
-  ... 오류 발생시 처리할 코드
-}</pre>
-    </blockquote>
-
-    <h2>다중 오류처리</h2>
-    <p>
-      에러메시지의 데이터타입에 따라서 어떤 catch문을 수행할지 결정합니다.
-      여러 종류의 에러를 처리할 때, 가장 구체적인(자식) 에러부터, 보편적인(부모) 에러를 배치해야하며,
-      가장 마지막에 모든에러(<u>...</u>)가 배치됩니다.
-    </p>
-    <blockquote>
-      <pre>
-try {
-  ...
-  throw 에러메시지
-} catch(데이터타입1 e) {
-  ...
-} catch(데이터타입2 e) {
-  ...
-} catch(데이터타입3 e) {
-  ...
-} catch(<u>...</u>) {
-  ... 처리되지 못한 모든 에러 처리
-}</pre>
-    </blockquote>
-    <p>
-      에러메시지의 데이터타입에 따라서 어떤 catch문을 수행할지 결정합니다.
-    </p>
-    <blockquote>
-      <pre>
-class A;
-class B : public A;
+              <h3>다중 오류처리 (Multiple catch)</h3>
+              <p>던져진(<code>throw</code>) 에러 객체의 데이터 타입에 따라 어떤 <code>catch</code>문을 수행할지 결정합니다. 여러 종류의 에러를 처리할 때는 <b>가장 구체적인(자식) 에러부터 보편적인(부모) 에러 순서로 배치</b>해야 하며, 가장 마지막에 모든 미처리 에러를 받는 <code>catch(...)</code>를 배치합니다.</p>
+              <blockquote><pre>class A {};
+class B : public A {};
 
 try {
-  ...
-} catch(B e) {
-  ...
-} catch(A e) {
-  ...
-}</pre>
-    </blockquote>
+  throw B();
+} catch (const B&amp; e) {
+  // 1순위: 구체적인 자식 예외 B 먼저 검사
+} catch (const A&amp; e) {
+  // 2순위: 보편적인 부모 예외 A 검사
+} catch (...) {
+  // 3순위: 처리되지 못한 나머지 모든 에러 처리
+}</pre></blockquote>
+            </div>
+          </details>
 
-    <h2>Except Object</h2>
-    <p>
-      #include &lt;exception>을 통해 C++ 표준 예외 클래스들을 사용 할 수 있습니다.
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <td>오류 클래스</td>
-          <td>설명</td>
-        </tr>
-      </thead>
-      <tr>
-        <td>domain_error</td>
-        <td>연산의 결과가 유효한 범위 이내인지 판단하는 오류</td>
-      </tr>
-      <tr>
-        <td>length_error</td>
-        <td>문자열, 배열, 파일크기 등에서 참조할 수 있는 길이 제약에 위배되는 오류</td>
-      </tr>
-      <tr>
-        <td>logic_error</td>
-        <td>(잘못된 조건if, 반복, 참조값 오류로 인한) 논리적인 오류</td>
-      </tr>
-      <tr>
-        <td>overflow_error</td>
-        <td>변수의 연산이 표현 범위를 넘어선 경우(오버플로우)</td>
-      </tr>
-      <tr>
-        <td>range_error</td>
-        <td>특정 시스템이 허용하는 범위를 벗어낫을 때, 입력이 1 ~ 5라든가</td>
-      </tr>
-      <tr>
-        <td>runtime_error</td>
-        <td>런타임에 발생하는 일반적인 오류를 나타내는 예외</td>
-      </tr>
-      <tr>
-        <td>underflow_error</td>
-        <td>언더플로우(unsigned에서, 2 - 3)가 발생한 경우를 나타내는 예외</td>
-      </tr>
-    </table>
+          <details>
+            <summary>첨부 · C++ 표준 예외 클래스(&lt;exception&gt; · &lt;stdexcept&gt;)와 noexcept</summary>
+            <div class="l-att-body">
+              <p><code>#include &lt;exception&gt;</code> 및 <code>&lt;stdexcept&gt;</code>를 통해 C++ 표준 예외 클래스 계층을 사용할 수 있습니다.</p>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr><th>오류 클래스</th><th>설명</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="nowrap"><code>domain_error</code></td><td>수학 함수 등 연산의 입력 정의역이 유효한 범위 이내인지 판단하는 오류</td></tr>
+                    <tr><td class="nowrap"><code>length_error</code></td><td>문자열, 컨테이너, 배열, 파일 크기 등에서 허용 최대 길이 제약에 위배되는 오류</td></tr>
+                    <tr><td class="nowrap"><code>logic_error</code></td><td>잘못된 조건(<code>if</code>), 전제조건 위반, 잘못된 인덱스 등 프로그램 논리상 오류의 기반 클래스</td></tr>
+                    <tr><td class="nowrap"><code>overflow_error</code></td><td>산술 연산 결과가 표현 가능한 최대 범위를 넘어선 경우(오버플로우)</td></tr>
+                    <tr><td class="nowrap"><code>range_error</code></td><td>연산 결과가 특정 시스템이나 내부 표현이 허용하는 범위를 벗어났을 때 (예: 허용 구간 1 ~ 5 이탈)</td></tr>
+                    <tr><td class="nowrap"><code>runtime_error</code></td><td>실행 중(런타임)에만 감지할 수 있는 일반적인 외부·시스템 오류의 기반 클래스</td></tr>
+                    <tr><td class="nowrap"><code>underflow_error</code></td><td>부동소수점·산술 연산에서 표현 최소치 미만으로 언더플로우가 발생한 경우를 나타내는 예외</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>noexcept 예약어</h3>
+              <p>어떤 함수 내에서 예외가 절대 밖으로 던져지지 않는다고 명시하려면 <code>void cleanup() noexcept</code>처럼 <code>noexcept</code> 예약어를 사용합니다. 만약 <code>noexcept</code> 함수 내부에서 처리되지 않은 <code>throw</code>가 밖으로 전파되면 스택 풀기 없이 즉시 <code>std::terminate()</code>가 호출되어 비정상 종료됩니다.</p>
+            </div>
+          </details>
+        </div>
+      </section>
 
-    <h2>noexcept</h2>
-    <p>
-      어떤 함수 내에서 예외가 발생하지 않는다고 명시하려면, noexcept예약어를 사용합니다.
-      해당 함수에서 throw가 발생하면 비정상 종료가 됩니다.
-    </p>
+      <!-- 2p. 프로세스 5대 메모리 영역과 네임스페이스(:: · using) -->
+      <section id="ex-s2" data-title="2 프로세스 5대 메모리 영역과 네임스페이스">
+        <h2>프로세스 5대 메모리 영역과 네임스페이스(<code>::</code> · <code>using</code>)</h2>
+        <div class="slide-frame" data-img="/engineering/language/svg/c-memory-layout.svg" data-img-caption="프로세스 가상 메모리 5대 영역(Stack·Heap·BSS·Data·Code)과 namespace·using 구조">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">2</b>C/C++ · 메모리 아키텍처와 이름 공간</span>
+                <div class="slide-title" role="heading" aria-level="3">프로세스 5대 메모리 영역(Stack · Heap · BSS · Data · Code)과 <code>namespace</code></div>
+              </div>
+              <ul class="points">
+                <li data-key="ex2-mem"><b>5대 메모리 계층</b>: 기계어 <code>Code</code> · 초기화된 <code>Data</code> · 0으로 채워지는 미초기화 <code>BSS</code> · 동적 <code>Heap</code>(↑) · 지역 <code>Stack</code>(↓)</li>
+                <li data-key="ex2-ns"><b>이름 공간과 별칭</b>: <code>namespace</code>와 범위 지정 연산자(<code>::</code>)로 심벌 충돌을 막고, <code>using U8 = char;</code>로 타입 가독성 향상</li>
+              </ul>
+              <div class="l-stage">
+                <svg class="l-svg" preserveAspectRatio="xMidYMid meet" role="img" xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>프로세스 5대 메모리 영역과 네임스페이스(:: · using)</title>
+  <desc>좌측은 프로세스 가상 메모리 5계층(Stack, Heap, BSS, Data, Code)의 역할과 성장 방향을, 우측은 이름 충돌을 막는 namespace와 범위 지정 연산자(::) 및 using 별칭을 보여줍니다.</desc>
 
-    <h1>scope</h1>
-    <p>
-      class나 struct에 속한 멤버 함수/변수를 ::연산자(scope resolution operator)를 이용해 선택할 수 있습니다.
-    </p>
-    <blockquote>
-      <pre>
-class A { int foo; };
+  <defs>
+    <filter id="mem-shadow" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="mem-arr-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="mem-arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
 
-A::foo = 10;<span class="comment">// Class에 속한 멤버를 선택합니다.</span></pre>
-    </blockquote>
+  <rect width="960" height="420" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
 
-    <h2>using</h2>
-    <p>
-      namespace로 여러개의 객체와 함수를 하나의 단위로 묶을 수 있습니다.
-    </p>
-    <blockquote>
-      <pre>
-namespace myName {
+  <!-- ==================== [LEFT] 프로세스 5대 메모리 영역 ==================== -->
+  <g filter="url(#mem-shadow)">
+    <rect x="16" y="14" width="474" height="392" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" data-key="mem-five"/>
+    <rect x="16" y="14" width="474" height="36" rx="12" fill="#eff6ff"/>
+    <rect x="16" y="36" width="474" height="14" fill="#eff6ff"/>
+    <text x="30" y="37" font-size="13.5" font-weight="800" fill="#1e3a8a">프로세스 가상 메모리 5대 영역</text>
+    <text x="476" y="37" text-anchor="end" font-family="'D2Coding', monospace" font-size="10.5" font-weight="700" fill="#2563eb">고주소 ▲ / 저주소 ▼</text>
+  </g>
+
+  <!-- 1. Stack -->
+  <rect x="30" y="60" width="446" height="58" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" data-key="mem-stack"/>
+  <rect x="40" y="69" width="92" height="22" rx="6" fill="#2563eb"/>
+  <text x="86" y="84" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#ffffff">Stack ↓</text>
+  <text x="142" y="83" font-size="11.8" font-weight="800" fill="#1e3a8a">지역변수 · 매개변수 · 복귀주소 (LIFO)</text>
+  <text x="142" y="104" font-size="10.8" fill="#334155">함수 호출 시 자동 생성 ➔ 블록(<tspan font-family="'D2Coding', monospace">}</tspan>) 종료 시 즉시 회수</text>
+
+  <!-- Free virtual address gap (Stack ↓ vs ↑ Heap) -->
+  <rect x="30" y="124" width="446" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <line x1="150" y1="128" x2="150" y2="154" stroke="#2563eb" stroke-width="2" marker-end="url(#mem-arr-down)"/>
+  <text x="253" y="146" text-anchor="middle" font-size="10.6" font-weight="700" fill="#64748b">가상 주소 여유 공간 (Stack ↓ 마주 보고 성장 ↑ Heap)</text>
+  <line x1="356" y1="156" x2="356" y2="130" stroke="#ea580c" stroke-width="2" marker-end="url(#mem-arr-up)"/>
+
+  <!-- 2. Heap -->
+  <rect x="30" y="166" width="446" height="62" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.6" data-key="mem-heap"/>
+  <rect x="40" y="176" width="92" height="22" rx="6" fill="#ea580c"/>
+  <text x="86" y="191" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#ffffff">Heap ↑</text>
+  <text x="142" y="190" font-size="11.8" font-weight="800" fill="#9a3412">런타임 동적 할당 영역 (<tspan font-family="'D2Coding', monospace">new / malloc</tspan>)</text>
+  <text x="142" y="212" font-size="10.8" fill="#334155">실행 중 원하는 크기만큼 요청 · <tspan font-weight="700" fill="#c2410c">delete / free 누락 시 메모리 누수!</tspan></text>
+
+  <!-- 3. BSS -->
+  <rect x="30" y="236" width="446" height="52" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" data-key="mem-bss"/>
+  <rect x="40" y="245" width="92" height="22" rx="6" fill="#059669"/>
+  <text x="86" y="260" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#ffffff">BSS</text>
+  <text x="142" y="259" font-size="11.6" font-weight="800" fill="#065f46">초기화되지 않은 전역 · static 변수</text>
+  <text x="142" y="278" font-size="10.6" fill="#334155">Block Started by Symbol — <tspan font-weight="700" fill="#047857">프로그램 시작 시 0으로 자동 초기화</tspan></text>
+
+  <!-- 4. Data -->
+  <rect x="30" y="296" width="446" height="50" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" data-key="mem-data"/>
+  <rect x="40" y="305" width="92" height="22" rx="6" fill="#7c3aed"/>
+  <text x="86" y="320" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#ffffff">Data</text>
+  <text x="142" y="319" font-size="11.6" font-weight="800" fill="#4c1d95">초기값이 지정된 전역 · static 변수</text>
+  <text x="142" y="337" font-size="10.6" fill="#334155">지정된 초기값으로 시작하여 프로그램 종료까지 할당 유지</text>
+
+  <!-- 5. Code (Text) -->
+  <rect x="30" y="354" width="446" height="42" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" data-key="mem-code"/>
+  <rect x="40" y="364" width="92" height="22" rx="6" fill="#334155"/>
+  <text x="86" y="379" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#ffffff">Code(Text)</text>
+  <text x="142" y="380" font-size="11.4" font-weight="800" fill="#1e293b">컴파일된 기계어 명령 코드 저장 <tspan font-weight="600" fill="#64748b">(읽기 전용 · Read-Only)</tspan></text>
+
+  <!-- ==================== [RIGHT] 네임스페이스 · :: · using · new ==================== -->
+  <g filter="url(#mem-shadow)">
+    <rect x="506" y="14" width="438" height="392" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" data-key="mem-ns"/>
+    <rect x="506" y="14" width="438" height="36" rx="12" fill="#f5f3ff"/>
+    <rect x="506" y="36" width="438" height="14" fill="#f5f3ff"/>
+    <text x="520" y="37" font-size="13.5" font-weight="800" fill="#4c1d95">스코프(::) · namespace · using · 동적 할당</text>
+  </g>
+
+  <!-- 상단: namespace & :: -->
+  <rect x="520" y="60" width="410" height="172" rx="9" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5" data-key="mem-scope"/>
+  <text x="534" y="82" font-size="12" font-weight="800" fill="#5b21b6">① 이름 공간(namespace)과 범위 지정 연산자(::)</text>
+
+  <rect x="534" y="92" width="184" height="58" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="626" y="111" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#5b21b6">namespace ui</text>
+  <text x="626" y="134" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" fill="#334155">void render();</text>
+
+  <rect x="732" y="92" width="184" height="58" rx="7" fill="#ffffff" stroke="#0891b2" stroke-width="1.4"/>
+  <text x="824" y="111" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#155e75">namespace physics</text>
+  <text x="824" y="134" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" fill="#334155">void render();</text>
+
+  <rect x="534" y="158" width="382" height="62" rx="7" fill="#0f172a"/>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+    <text x="546" y="179" fill="#cbd5e1">ui::<tspan fill="#93c5fd">render</tspan>();  physics::<tspan fill="#93c5fd">render</tspan>(); <tspan fill="#86efac">// 이름 충돌 완벽 격리!</tspan></text>
+    <text x="546" y="202" fill="#cbd5e1"><tspan fill="#67e8f9">A</tspan>::foo = <tspan fill="#fde68a">10</tspan>;                    <tspan fill="#94a3b8">// 클래스 소속 멤버 직접 지목</tspan></text>
+  </g>
+
+  <!-- 하단: using 별칭 & new/delete[] -->
+  <rect x="520" y="244" width="410" height="148" rx="9" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" data-key="mem-using"/>
+  <text x="534" y="266" font-size="12" font-weight="800" fill="#9a3412">② using 타입 별칭 &amp; new[] 힙 동적 할당</text>
+
+  <rect x="534" y="276" width="382" height="104" rx="7" fill="#0f172a"/>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+    <text x="546" y="298" fill="#cbd5e1"><tspan fill="#c084fc">using</tspan> <tspan fill="#67e8f9">U8</tspan> = <tspan fill="#c084fc">char</tspan>;              <tspan fill="#94a3b8">// 직관적인 타입 별칭 정의</tspan></text>
+    <text x="546" y="322" fill="#cbd5e1"><tspan fill="#67e8f9">U8</tspan>* p = <tspan fill="#c084fc">new</tspan> <tspan fill="#67e8f9">U8</tspan>[len + <tspan fill="#fde68a">1</tspan>];      <tspan fill="#fde68a">// Stack의 p ➔ Heap 배열</tspan></text>
+    <text x="546" y="346" fill="#cbd5e1"><tspan fill="#c084fc">delete</tspan>[] p;                   <tspan fill="#86efac">// 사용 후 반드시 힙 반납</tspan></text>
+    <text x="546" y="368" fill="#94a3b8">// 실무 권장: std::string · std::vector · unique_ptr(RAII)</text>
+  </g>
+</svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p><span class="sent" data-cue="ex2-mem:check mem-five:box mem-code:box mem-data:box mem-bss:box" data-say="두 번째 슬라이드 왼쪽은 실행 중인 프로그램이 운영체제로부터 부여받는 다섯 가지 가상 메모리 영역입니다.">두 번째 슬라이드 왼쪽은 실행 중인 프로그램이 운영체제로부터 부여받는 5가지 가상 메모리 영역입니다.</span> <span class="sent" data-cue="mem-code:box mem-data:box mem-bss:box" data-say="가장 아래 코드 영역에는 기계어 명령이 읽기 전용으로 놓이고, 그 위 데이터 영역에는 초기값이 있는 정적 변수가, 비에스에스 영역에는 프로그램 시작 시 영으로 자동 초기화되는 미초기화 정적 변수가 자리 잡습니다.">가장 아래 <code>Code(Text)</code> 영역에는 기계어 명령이 읽기 전용으로 놓이고, 그 위 <code>Data</code> 영역에는 초기값이 있는 정적 변수가, <code>BSS</code> 영역에는 프로그램 시작 시 0으로 자동 초기화되는 미초기화 정적 변수가 자리 잡습니다.</span></p>
+          <p><mark><span class="sent" data-cue="mem-heap:box mem-stack:box" data-say="실행 중에 크기가 결정되는 뉴 동적 할당 메모리는 힙 영역에서 위로 자라나고, 함수 호출과 지역변수는 스택 영역에서 아래로 자라나며 후입선출로 자동 회수됩니다.">실행 중에 크기가 결정되는 <code>new</code> 동적 할당 메모리는 <code>Heap</code> 영역에서 위로 자라나고, 함수 호출과 지역변수는 <code>Stack</code> 영역에서 아래로 자라나며 후입선출(LIFO)로 자동 회수됩니다.</span></mark></p>
+          <p><span class="sent" data-cue="ex2-ns:check mem-ns:box mem-scope:box mem-using:box" data-say="오른쪽처럼 대규모 협업에서는 네임스페이스와 콜론 두 개 범위 지정 연산자로 함수 이름 충돌을 격리하고, 유징 키워드로 직관적인 타입 별칭을 정의해 힙 포인터 코드까지 깔끔하게 관리합니다.">오른쪽처럼 대규모 협업에서는 <code>namespace</code>와 <code>::</code> 범위 지정 연산자로 이름 충돌을 격리하고, <code>using</code> 키워드로 직관적인 타입 별칭을 정의해 동적 할당 코드까지 깔끔하게 관리합니다.</span></p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · <code>new char[len + 1]</code>로 할당한 배열 힙 메모리는 반드시 <code>delete[]</code>로 짝을 맞춰 반납해야 합니다</p>
+        </div>
+
+        <div class="l-att">
+          <details>
+            <summary>첨부 · 범위 지정 연산자(::) · namespace · using 타입 별칭</summary>
+            <div class="l-att-body">
+              <h3>범위 지정 연산자 (Scope Resolution Operator · ::)</h3>
+              <p><code>class</code>, <code>struct</code>, 또는 <code>namespace</code>에 속한 멤버 함수·변수를 <code>::</code> 연산자를 이용해 명확히 지목할 수 있습니다.</p>
+              <blockquote><pre>class A {
+  public:
+    static int foo;
+};
+
+A::foo = 10; // Class A에 속한 정적 멤버를 직접 선택합니다.</pre></blockquote>
+
+              <h3>namespace와 using</h3>
+              <p><code>namespace</code>로 여러 개의 객체와 함수를 하나의 이름 공간 단위로 묶어 라이브러리 간 이름 충돌을 방지합니다.</p>
+              <blockquote><pre>namespace myName {
   void foo();
-  class bar;
+  class bar {};
 }
 
-myName::foo(); <span class="comment">// Namespace에 속한 객체를 선택합니다.</span>
-myName::bar; </pre>
-    </blockquote>
+myName::foo(); // Namespace에 속한 함수를 선택합니다.
+myName::bar b; // Namespace에 속한 클래스를 선택합니다.</pre></blockquote>
+              <p>또한 C++11부터는 <code>typedef</code> 대신 <code>using</code>으로 가독성 높은 타입 별칭을 정의(재정의)할 수 있습니다.</p>
+              <blockquote><pre>using U8 = char;</pre></blockquote>
+            </div>
+          </details>
 
-    <p>
-      재정의 할 수 있습니다.
-    </p>
-    <blockquote>
-      using U8 = char;
-    </blockquote>
+          <details>
+            <summary>첨부 · 프로세스 5대 메모리 영역(Stack · Heap · Data · Code · BSS)과 new 동적 할당</summary>
+            <div class="l-att-body">
+              <p>프로그램 수행 중 상황에 따라 런타임에 메모리 요청을 해야 할 때는 <b>힙(Heap)</b> 영역에 할당됩니다.</p>
+              <div class="scroll">
+                <table>
+                  <caption>메모리 영역과 역할</caption>
+                  <thead>
+                    <tr><th>영역 이름</th><th>설명</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="nowrap"><code>Stack</code></td><td>함수 호출, 지역변수, 매개변수, 복귀주소 정보가 후입선출(LIFO) 방식으로 저장·회수</td></tr>
+                    <tr><td class="nowrap"><code>Heap</code></td><td>런타임에 동적 할당(<code>new</code> / <code>malloc</code>)된 메모리를 저장</td></tr>
+                    <tr><td class="nowrap"><code>Data</code></td><td>초기화된 전역·<code>static</code> 변수 영역, 지정된 초기값으로 시작하여 프로그램 종료까지 할당 유지</td></tr>
+                    <tr><td class="nowrap"><code>Code(text)</code></td><td>컴파일된 기계어 명령 코드 저장 (읽기 전용)</td></tr>
+                    <tr><td class="nowrap"><code>BSS</code> (구 표기 BBS)</td><td>Block Started by Symbol, 초기화되지 않은 전역·<code>static</code> 변수 영역, <u>프로그램 시작 시 0으로 자동 초기화</u></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="blockquote-title">C++ new 배열 동적 할당과 해제</div>
+              <blockquote><pre>char* p = new char[len + 1]; // 실행 중 필요한 길이만큼 Heap에 요청
+// ... 사용 후 ...
+delete[] p;                  // 배열 형태는 반드시 delete[] 로 해제</pre></blockquote>
+            </div>
+          </details>
+        </div>
+      </section>
 
-    <h1>동적 할당</h1>
-    <p>
-      프로그램 수행 중, 상황에 따라 메모리 요청을 해야 할 때, 힙(heap)영역에 할당됩니다.
-    </p>
-    <table>
-      <caption>메모리 영역과 역할</caption>
-      <thead>
-        <tr>
-          <td>영영이름</td>
-          <td>설명</td>
-        </tr>
-      </thead>
-      <tr>
-        <td>Stack</td>
-        <td>함수 호출, 지역정보, 매개변수, 복귀주소 정보가 후입선출(LIFO)방식으로 저장</td>
-      </tr>
-      <tr>
-        <td>Heap</td>
-        <td>동적할당된 메모리를 저장</td>
-      </tr>
-      <tr>
-        <td>Data</td>
-        <td>Static변수영역, 지정된 초기값으로 시작, 종료까지 할당 유지</td>
-      </tr>
-      <tr>
-        <td>Code(text)</td>
-        <td>기계코드 저장</td>
-      </tr>
-      <tr>
-        <td>BBS</td>
-        <td>Block Started by Symbol, 초기화되지 않은 static, <u>프로그램 시작시 0으로 초기화</u></td>
-      </tr>
-    </table>
+      <!-- 3p. nullptr 오버로딩 분기와 C++ 4대 명시적 캐스트 시뮬레이터 -->
+      <section id="ex-s3" data-title="3 nullptr 오버로딩과 C++ 4대 캐스트 시뮬레이터">
+        <h2><code>nullptr</code> 오버로딩 분기와 C++ 4대 명시적 캐스트 시뮬레이터</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div class="l-head">
+                <span class="slide-eyebrow"><b class="slide-no">3</b>C++ · 타입 안전성 시뮬레이터</span>
+                <div class="slide-title" role="heading" aria-level="3"><code>nullptr</code> 포인터 리터럴과 C++ 4대 명시적 캐스트</div>
+              </div>
+              <ul class="points">
+                <li data-key="ex3-null"><b><code>nullptr</code> 도입 이유</b>: 정수 <code>0</code>과 달리 포인터 타입(<code>nullptr_t</code>)을 가져 <code>foo(int)</code>와 <code>foo(int*)</code> 오버로딩을 정확히 구분</li>
+                <li data-key="ex3-cast"><b>4대 캐스트 분리</b>: C의 무분별한 <code>(Type)</code> 대신 의도별로 <code>static_cast</code> · <code>const_cast</code> · <code>dynamic_cast</code> · <code>reinterpret_cast</code> 사용</li>
+              </ul>
 
-    <blockquote>
-      char* p = new char[len + 1];
-    </blockquote>
+              <div class="l-cue-hooks" aria-hidden="true">
+                <i data-key="ex3-s0"></i>
+                <i data-key="ex3-s1"></i>
+                <i data-key="ex3-s2"></i>
+                <i data-key="ex3-s3"></i>
+                <i data-key="ex3-s4"></i>
+                <i data-key="ex3-s5"></i>
+              </div>
 
-    <h1>cast</h1>
-    <table>
-      <thead>
-        <tr>
-          <th>캐스트 연산자</th>
-          <th>설명</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>const_cast</td>
-          <td>const 한정자를 추가하거나 제거하는데 사용됩니다.</td>
-        </tr>
-        <tr>
-          <td>static_cast</td>
-          <td>다른 타입으로의 명시적인 변환에 사용됩니다.</td>
-        </tr>
-        <tr>
-          <td>dynamic_cast</td>
-          <td>상속 계층 구조에서의 다운캐스팅과 가상 함수를 통한 업캐스팅에 사용됩니다.</td>
-        </tr>
-        <tr>
-          <td>reinterpret_cast</td>
-          <td>다른 포인터 타입 간의 재해석, 포인터와 정수 간의 변환 등에 사용됩니다.</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="blockquote-title">const cast</div>
-    <blockquote>
-      <pre>int i;
-const int* p = &i;
-int* q = const_cast&lt;int*> (p);</pre>
-    </blockquote>
+              <div class="l-sim" id="ex3-sim-root">
+                <div class="l-sim-left">
+                  <div class="l-ctrl-bar">
+                    <div class="l-btns">
+                      <button type="button" class="l-btn" id="ex3-prev" title="이전 단계">◀</button>
+                      <button type="button" class="l-btn is-play" id="ex3-play" title="끝까지 1회 실행">▶ 실행</button>
+                      <button type="button" class="l-btn" id="ex3-next" title="다음 단계">▶</button>
+                      <button type="button" class="l-btn" id="ex3-reset" title="처음으로">↺</button>
+                      <button type="button" class="l-btn is-help" id="ex3-help-btn" aria-expanded="false">? 설명</button>
+                    </div>
+                    <div class="l-bars" id="ex3-bars" role="group" aria-label="시뮬레이터 단계 선택">
+                      <button type="button" class="l-bar is-on" data-step="0" title="1단계" aria-label="1단계"></button>
+                      <button type="button" class="l-bar" data-step="1" title="2단계" aria-label="2단계"></button>
+                      <button type="button" class="l-bar" data-step="2" title="3단계" aria-label="3단계"></button>
+                      <button type="button" class="l-bar" data-step="3" title="4단계" aria-label="4단계"></button>
+                      <button type="button" class="l-bar" data-step="4" title="5단계" aria-label="5단계"></button>
+                      <button type="button" class="l-bar" data-step="5" title="6단계" aria-label="6단계"></button>
+                    </div>
+                  </div>
 
-    <div class="blockquote-title">const cast</div>
-    <blockquote>
-      <pre>
-int i = 5;
-cout << static_cast&lt;float>(i) / 3</pre>
-    </blockquote>
+                  <div class="l-sim-code">
+                    <div class="l-code-top">
+                      <span>nullptr_casts.cpp</span>
+                      <span id="ex3-step-label">STEP 1 / 6</span>
+                    </div>
+                    <div class="l-sim-lines">
+                      <div class="l-pc-bar" id="ex3-pc-bar" data-tone="move"></div>
+                      <div class="l-sim-line" data-row="0" data-step-jump="0"><span class="ptr">▶</span><span class="ln">1</span><span><span class="k">void</span> <span class="f">foo</span>(<span class="k">int</span> a); <span class="k">void</span> <span class="f">foo</span>(<span class="k">int</span>* p);</span></div>
+                      <div class="l-sim-line is-active" data-row="1" data-step-jump="0"><span class="ptr">▶</span><span class="ln">2</span><span><span class="k">int</span> <span class="f">main</span>() { <span class="f">foo</span>(<span class="n">0</span>);     <span class="c">// ① foo(int) 호출!</span></span></div>
+                      <div class="l-sim-line" data-row="2" data-step-jump="1"><span class="ptr">▶</span><span class="ln">3</span><span>  <span class="f">foo</span>(<span class="k">nullptr</span>);          <span class="c">// ② foo(int*) 호출</span></span></div>
+                      <div class="l-sim-line" data-row="3" data-step-jump="2"><span class="ptr">▶</span><span class="ln">4</span><span>  <span class="k">float</span> r = <span class="k">static_cast</span>&lt;<span class="k">float</span>&gt;(<span class="n">5</span>) / <span class="n">3</span>; <span class="c">// 1.67f</span></span></div>
+                      <div class="l-sim-line" data-row="4" data-step-jump="3"><span class="ptr">▶</span><span class="ln">5</span><span>  <span class="k">int</span> n = <span class="n">7</span>; <span class="k">const int</span>* cp = &amp;n;</span></div>
+                      <div class="l-sim-line" data-row="5" data-step-jump="3"><span class="ptr">▶</span><span class="ln">6</span><span>  <span class="k">int</span>* mp = <span class="k">const_cast</span>&lt;<span class="k">int</span>*&gt;(cp);  <span class="c">// const 제거</span></span></div>
+                      <div class="l-sim-line" data-row="6" data-step-jump="4"><span class="ptr">▶</span><span class="ln">7</span><span>  <span class="t">Child</span>* d = <span class="k">dynamic_cast</span>&lt;<span class="t">Child</span>*&gt;(basePtr);</span></div>
+                      <div class="l-sim-line" data-row="7" data-step-jump="5"><span class="ptr">▶</span><span class="ln">8</span><span>  <span class="k">auto</span> raw = <span class="k">reinterpret_cast</span>&lt;<span class="t">uintptr_t</span>&gt;(mp);</span></div>
+                      <div class="l-sim-line" data-row="8"><span class="ptr"></span><span class="ln">9</span><span>}</span></div>
+                    </div>
+                  </div>
 
-    <div class="blockquote-title">dynamic cast</div>
-    <blockquote>
-      <pre>
-class A;
-class B : A;
-A* pa;
-B* pb;
-pb = static_cast<B*>(pa); <span class="comment"> // downcast</span>
-pa = static_cast<A*>(pb); <span class="comment"> // upcast(Error)</span></pre>
-    </blockquote>
-    <div class="blockquote-title">reinterpret cast</div>
-    <blockquote>
-      <pre>
-int intValue = 10;
-double doubleValue;
-doubleValue = reinterpret_cast<double&>(intValue);</pre>
-    </blockquote>
+                  <div class="l-help-pop" id="ex3-help-pop" hidden>
+                    <div class="l-help-head">
+                      <span id="ex3-help-title">단계 설명</span>
+                      <button type="button" class="l-help-close" id="ex3-help-close" aria-label="닫기">×</button>
+                    </div>
+                    <div class="l-help-desc" id="ex3-help-desc"></div>
+                  </div>
+                </div>
 
-    <h1>C++ types</h1>
-    <p>
-      C++98부터 도입되었습니다. bool, wchar_t, char16_t, char32_t, auto 등의 타입을 사용할 수 있습니다.
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <th>데이터 타입</th>
-          <th>크기 (바이트)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>bool</td>
-          <td>1</td>
-        </tr>
-        <tr>
-          <td>wchar_t</td>
-          <td>2 (일반적으로)</td>
-        </tr>
-        <tr>
-          <td>char16_t</td>
-          <td>2</td>
-        </tr>
-        <tr>
-          <td>char32_t</td>
-          <td>4</td>
-        </tr>
-      </tbody>
-    </table>
+                <div class="l-sim-right" id="ex3-right-panel" data-key="ex3-board">
+                  <div class="l-sim-top">
+                    <span>오버로딩 해석 &amp; 캐스트 안전성 검사</span>
+                    <span class="l-badge" id="ex3-badge" data-tone="move">foo(0) 모호성</span>
+                  </div>
+                  <div class="l-mem-grid">
+                    <div class="l-mem-cols">
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>입력 식 · 원본 타입</span><span>컴파일러 판정</span></div>
+                        <div id="ex3-src-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                      <div class="l-zone">
+                        <div class="l-zone-title"><span>변환 결과 · 안전성</span><span>실행 효과</span></div>
+                        <div id="ex3-dst-list" style="display:flex;flex-direction:column;gap:0.28cqw"></div>
+                      </div>
+                    </div>
+                    <div class="l-diag-bar" id="ex3-diag" data-tone="move">
+                      <span id="ex3-diag-text"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p><span class="sent" data-cue="ex3-null:check ex3-s0:box ex3-board:box" data-say="세 번째 슬라이드는 씨플플 십일의 널피티알과 네 가지 명시적 캐스트 연산자를 실습하는 시뮬레이터입니다.">세 번째 슬라이드는 C++11의 <code>nullptr</code>과 4가지 명시적 캐스트 연산자를 실습하는 시뮬레이터입니다.</span> <span class="sent" data-cue="ex3-s0:box ex3-s1:box" data-say="정수와 포인터로 오버로딩된 푸 함수에 숫자 영을 넘기면 정수 버전이 호출되지만, 널피티알을 넘기면 포인터 타입으로 명확히 구분되어 포인터 버전이 정확히 호출됩니다.">정수와 포인터로 오버로딩된 <code>foo</code> 함수에 숫자 <code>0</code>을 넘기면 <code>foo(int)</code>가 호출되지만, <code>nullptr</code>을 넘기면 포인터 타입으로 명확히 구분되어 <code>foo(int*)</code>가 정확히 호출됩니다.</span></p>
+          <p><span class="sent" data-cue="ex3-cast:check ex3-s2:box ex3-s3:box" data-say="형변환 역시 목적에 따라 네 가지로 나뉩니다. 사행 스태틱 캐스트는 정수 오를 플로트로 안전하게 변환해 실수 나눗셈을 수행하고, 육행 콘스트 캐스트는 포인터의 상수 한정자만 선택적으로 제어합니다.">형변환 역시 목적에 따라 네 가지로 나뉩니다. 4행 <code>static_cast</code>는 정수 5를 <code>float</code>로 변환해 실수 나눗셈을 수행하고, 6행 <code>const_cast</code>는 포인터의 <code>const</code> 한정자만 선택적으로 제어합니다.</span></p>
+          <p><mark><span class="sent" data-cue="ex3-s4:box ex3-s5:box" data-say="칠행 다이내믹 캐스트는 상속 계층에서 부모 포인터를 자식 포인터로 내릴 때 실제 객체가 맞는지 런타임에 검증해 실패 시 널피티알을 돌려주며, 팔행 리인터프릿 캐스트는 비트열 자체를 재해석하므로 하드웨어 저수준 코드에서만 제한적으로 사용합니다.">7행 <code>dynamic_cast</code>는 상속 계층 다운캐스팅 시 실제 객체가 맞는지 런타임에 검증해 실패 시 <code>nullptr</code>을 돌려주며, 8행 <code>reinterpret_cast</code>는 비트열 자체를 재해석하므로 저수준 코드에서만 제한적으로 사용합니다.</span></mark></p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · C 스타일 캐스트 <code>(Type)x</code>는 의도치 않게 <code>reinterpret_cast</code>까지 수행할 수 있어 현대 C++에서는 4대 캐스트를 권장합니다</p>
+        </div>
 
-    <h1>nullptr</h1>
-    <ul>
-      <li>C++11부터 도입</li>
-      <li>nullptr 의 값은 0, 의미는 포인터</li>
-      <li>타입 안정성: 정수타입으로 암시적으로 변하지 않음</li>
-      <li>함수 오버로딩 호환: 인자값이 Null, '0'일 때, 정수/포인터 오버로딩 함수의 구분가능</li>
-    </ul>
-    <blockquote>
-      <pre>
-void foo(int a);<span class="comment"> // 1</span>
-void foo(int* a);<span class="comment"> // 2</span>
-foo(0);<span class="comment"> // 1 호출</span>
-foo(nullptr);<span class="comment"> // 2 호출</span></pre>
-    </blockquote>
+        <div class="l-att">
+          <details>
+            <summary>첨부 · C++ 4대 캐스트 연산자(static · const · dynamic · reinterpret) 표와 예제</summary>
+            <div class="l-att-body">
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr><th>캐스트 연산자</th><th>설명</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="nowrap"><code>const_cast</code></td><td>포인터·참조의 <code>const</code>(또는 <code>volatile</code>) 한정자를 추가하거나 제거하는 데 사용됩니다.</td></tr>
+                    <tr><td class="nowrap"><code>static_cast</code></td><td>수치형 변환이나 논리적으로 허용된 타입 간의 컴파일 타임 명시적 변환에 사용됩니다.</td></tr>
+                    <tr><td class="nowrap"><code>dynamic_cast</code></td><td>가상 함수(<code>virtual</code>)를 가진 상속 계층 구조에서 안전한 런타임 다운캐스팅 검증에 사용됩니다.</td></tr>
+                    <tr><td class="nowrap"><code>reinterpret_cast</code></td><td>서로 무관한 포인터 타입 간의 비트 재해석, 포인터와 정수 간의 변환 등에 사용됩니다.</td></tr>
+                  </tbody>
+                </table>
+              </div>
 
-    <h1>C++연산자</h1>
-    <p>
-      C++98부터 아래 연산자가 추가되었습니다.
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <th>키워드</th>
-          <th>설명</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>and_eq</td>
-          <td>비트 단위 AND 연산 후 대입 연산을 수행합니다.</td>
-        </tr>
-        <tr>
-          <td>or_eq</td>
-          <td>비트 단위 OR 연산 후 대입 연산을 수행합니다.</td>
-        </tr>
-        <tr>
-          <td>xor_eq</td>
-          <td>비트 단위 XOR 연산 후 대입 연산을 수행합니다.</td>
-        </tr>
-        <tr>
-          <td>not_eq</td>
-          <td>같지 않음을 비교하는 데 사용되는 비교 연산자입니다.</td>
-        </tr>
-        <tr>
-          <td>bitand</td>
-          <td>비트 단위 AND 연산을 수행합니다.</td>
-        </tr>
-        <tr>
-          <td>bitor</td>
-          <td>비트 단위 OR 연산을 수행합니다.</td>
-        </tr>
-        <tr>
-          <td>true</td>
-          <td>참(진실)을 나타내는 불리언 값입니다.</td>
-        </tr>
-        <tr>
-          <td>false</td>
-          <td>거짓을 나타내는 불리언 값입니다.</td>
-        </tr>
-        <tr>
-          <td>and</td>
-          <td>논리 AND 연산을 수행합니다.</td>
-        </tr>
-        <tr>
-          <td>or</td>
-          <td>논리 OR 연산을 수행합니다.</td>
-        </tr>
-        <tr>
-          <td>xor</td>
-          <td>논리 XOR(배타적 OR) 연산을 수행합니다.</td>
-        </tr>
-        <tr>
-          <td>not</td>
-          <td>논리 NOT 연산을 수행합니다.</td>
-        </tr>
-      </tbody>
-    </table>
+              <div class="blockquote-title">1. const_cast 예시</div>
+              <blockquote><pre>int i = 10;
+const int* p = &amp;i;
+int* q = const_cast&lt;int*&gt;(p);</pre></blockquote>
+
+              <div class="blockquote-title">2. static_cast 예시</div>
+              <blockquote><pre>int i = 5;
+cout &lt;&lt; static_cast&lt;float&gt;(i) / 3; // 1.66667 출력</pre></blockquote>
+
+              <div class="blockquote-title">3. 상속 계층 캐스팅과 dynamic_cast 예시</div>
+              <blockquote><pre>class A { public: virtual ~A() {} };
+class B : public A {}; // public 상속이어야 외부 업/다운캐스팅 가능 (private 상속 시 Error)
+
+A* pa = new B();
+B* pb = dynamic_cast&lt;B*&gt;(pa); // 안전한 런타임 downcast (실패 시 nullptr 반환)
+A* up = static_cast&lt;A*&gt;(pb);  // 자식 ➔ 부모 upcast</pre></blockquote>
+
+              <div class="blockquote-title">4. reinterpret_cast 예시</div>
+              <blockquote><pre>int intValue = 10;
+char* bytePtr = reinterpret_cast&lt;char*&gt;(&amp;intValue); // 메모리 바이트 재해석 (타 크기 참조 변환 주의)</pre></blockquote>
+            </div>
+          </details>
+
+          <details>
+            <summary>첨부 · C++ 확장 타입 · nullptr · 대체 연산자 키워드(and_eq ~ not) 표</summary>
+            <div class="l-att-body">
+              <h3>C++ 확장 기본 타입 (C++98 / C++11~)</h3>
+              <p>C++98부터 <code>bool</code>, <code>wchar_t</code>가 표준 도입되었으며, C++11부터 유니코드 문자형 <code>char16_t</code>, <code>char32_t</code> 및 타입 자동 추론 키워드 <code>auto</code> 등을 사용할 수 있습니다.</p>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr><th>데이터 타입</th><th>크기 (바이트)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="nowrap"><code>bool</code></td><td>1</td></tr>
+                    <tr><td class="nowrap"><code>wchar_t</code></td><td>2 (Windows 기준 일반적으로 2B, Linux/POSIX에서는 4B)</td></tr>
+                    <tr><td class="nowrap"><code>char16_t</code></td><td>2 (UTF-16 문자)</td></tr>
+                    <tr><td class="nowrap"><code>char32_t</code></td><td>4 (UTF-32 문자)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>nullptr (C++11~)</h3>
+              <ul>
+                <li>C++11부터 도입된 포인터 전용 널 리터럴 (값은 0에 해당하나 의미와 타입은 포인터 <code>std::nullptr_t</code>)</li>
+                <li><b>타입 안정성</b>: 정수 타입으로 암시적 변환되지 않음</li>
+                <li><b>함수 오버로딩 호환</b>: 인자값이 Null인지 숫자 <code>0</code>인지 구분하여 정수/포인터 오버로딩 함수를 정확히 호출</li>
+              </ul>
+              <blockquote><pre>void foo(int a);   // 1번 함수
+void foo(int* a);  // 2번 함수
+
+foo(0);            // 1번 foo(int) 호출
+foo(nullptr);      // 2번 foo(int*) 호출</pre></blockquote>
+
+              <h3>C++ 대체 연산자 및 불리언 키워드 (C++98~)</h3>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr><th>키워드</th><th>동치 기호</th><th>설명</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="nowrap"><code>and_eq</code></td><td><code>&amp;=</code></td><td>비트 단위 AND 연산 후 대입 연산을 수행합니다.</td></tr>
+                    <tr><td class="nowrap"><code>or_eq</code></td><td><code>|=</code></td><td>비트 단위 OR 연산 후 대입 연산을 수행합니다.</td></tr>
+                    <tr><td class="nowrap"><code>xor_eq</code></td><td><code>^=</code></td><td>비트 단위 XOR 연산 후 대입 연산을 수행합니다.</td></tr>
+                    <tr><td class="nowrap"><code>not_eq</code></td><td><code>!=</code></td><td>같지 않음을 비교하는 데 사용되는 비교 연산자입니다.</td></tr>
+                    <tr><td class="nowrap"><code>bitand</code></td><td><code>&amp;</code></td><td>비트 단위 AND 연산을 수행합니다.</td></tr>
+                    <tr><td class="nowrap"><code>bitor</code></td><td><code>|</code></td><td>비트 단위 OR 연산을 수행합니다.</td></tr>
+                    <tr><td class="nowrap"><code>true</code></td><td><code>true</code></td><td>참(진실)을 나타내는 불리언 리터럴 값입니다.</td></tr>
+                    <tr><td class="nowrap"><code>false</code></td><td><code>false</code></td><td>거짓을 나타내는 불리언 리터럴 값입니다.</td></tr>
+                    <tr><td class="nowrap"><code>and</code></td><td><code>&amp;&amp;</code></td><td>논리 AND 연산을 수행합니다.</td></tr>
+                    <tr><td class="nowrap"><code>or</code></td><td><code>||</code></td><td>논리 OR 연산을 수행합니다.</td></tr>
+                    <tr><td class="nowrap"><code>xor</code></td><td><code>^</code></td><td>비트 단위 XOR(배타적 OR) 연산을 수행합니다.</td></tr>
+                    <tr><td class="nowrap"><code>not</code></td><td><code>!</code></td><td>논리 NOT 연산을 수행합니다.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const cleanups = [];
+
+        function renderCards(el, items) {
+          el.innerHTML = items.map(it =>
+            '<div class="l-card ' + it.cls + '">' +
+              '<div class="l-card-head"><span>' + it.k + '</span><span>' + it.v + '</span></div>' +
+              '<div class="l-card-sub">' + it.sub + '</div>' +
+            '</div>'
+          ).join('');
+        }
+
+        function mountSim(cfg) {
+          const root = document.getElementById(cfg.rootId);
+          if (!root) return;
+          let cur = 0, timer = null;
+          const pcBar = document.getElementById(cfg.prefix + '-pc-bar');
+          const lines = Array.from(root.querySelectorAll('.l-sim-line'));
+          const bars = Array.from(root.querySelectorAll('.l-bar'));
+          const playBtn = document.getElementById(cfg.prefix + '-play');
+          const helpBtn = document.getElementById(cfg.prefix + '-help-btn');
+          const helpPop = document.getElementById(cfg.prefix + '-help-pop');
+
+          helpBtn.addEventListener('click', () => {
+            helpPop.hidden = !helpPop.hidden;
+            helpBtn.setAttribute('aria-expanded', String(!helpPop.hidden));
+          });
+          document.getElementById(cfg.prefix + '-help-close').addEventListener('click', () => {
+            helpPop.hidden = true;
+            helpBtn.setAttribute('aria-expanded', 'false');
+          });
+
+          function stop() {
+            if (timer) { clearInterval(timer); timer = null; }
+            playBtn.textContent = cur >= cfg.steps.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          function render(idx) {
+            cur = Math.max(0, Math.min(cfg.steps.length - 1, idx));
+            const s = cfg.steps[cur];
+            document.getElementById(cfg.prefix + '-step-label').textContent = 'STEP ' + (cur + 1) + ' / ' + cfg.steps.length;
+            lines.forEach(l => l.classList.toggle('is-active', Number(l.dataset.row) === s.row));
+            const al = lines[s.row];
+            if (al && pcBar) {
+              pcBar.style.height = al.offsetHeight + 'px';
+              pcBar.style.transform = 'translateY(' + al.offsetTop + 'px)';
+              pcBar.dataset.tone = s.tone;
+            }
+            bars.forEach((b, i) => b.classList.toggle('is-on', i === cur));
+            document.getElementById(cfg.prefix + '-right-panel').classList.toggle('is-err', s.tone === 'err');
+            const badge = document.getElementById(cfg.prefix + '-badge');
+            badge.dataset.tone = s.tone;
+            badge.textContent = s.badge;
+            renderCards(document.getElementById(cfg.col1Id), s.col1);
+            renderCards(document.getElementById(cfg.col2Id), s.col2);
+            const diag = document.getElementById(cfg.prefix + '-diag');
+            diag.dataset.tone = s.tone;
+            document.getElementById(cfg.prefix + '-diag-text').textContent = s.diag;
+            document.getElementById(cfg.prefix + '-help-title').textContent = s.title;
+            document.getElementById(cfg.prefix + '-help-desc').textContent = s.desc;
+            if (!timer) playBtn.textContent = cur >= cfg.steps.length - 1 ? '↻ 다시 실행' : '▶ 실행';
+          }
+
+          playBtn.addEventListener('click', () => {
+            if (timer) { stop(); return; }
+            if (cur >= cfg.steps.length - 1) render(0);
+            playBtn.textContent = '⏸ 정지';
+            timer = setInterval(() => {
+              if (cur >= cfg.steps.length - 1) stop();
+              else { render(cur + 1); if (cur >= cfg.steps.length - 1) stop(); }
+            }, 1500);
+          });
+          document.getElementById(cfg.prefix + '-prev').addEventListener('click', () => { stop(); render(cur - 1); });
+          document.getElementById(cfg.prefix + '-next').addEventListener('click', () => { stop(); render(cur + 1); });
+          document.getElementById(cfg.prefix + '-reset').addEventListener('click', () => { stop(); render(0); });
+          bars.forEach(b => b.addEventListener('click', () => { stop(); render(Number(b.dataset.step)); }));
+          lines.forEach(l => {
+            if (l.dataset.stepJump !== undefined) l.addEventListener('click', () => { stop(); render(Number(l.dataset.stepJump)); });
+          });
+
+          const ro = new ResizeObserver(() => render(cur));
+          ro.observe(root);
+          const hb = root.parentElement.querySelector('.l-cue-hooks');
+          let mo = null;
+          if (hb) {
+            const re = new RegExp('^' + cfg.prefix + '-s(\\d+)$');
+            mo = new MutationObserver(() => {
+              const a = hb.querySelector('.cue-box');
+              if (a) { const m = a.dataset.key.match(re); if (m) { stop(); render(Number(m[1])); } }
+            });
+            mo.observe(hb, { subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+          requestAnimationFrame(() => render(0));
+          cleanups.push(() => { stop(); ro.disconnect(); if (mo) mo.disconnect(); });
+        }
+
+        mountSim({
+          rootId: 'ex1-sim-root', prefix: 'ex1', col1Id: 'ex1-res-list', col2Id: 'ex1-catch-list',
+          steps: [
+            {
+              row: 1, tone: 'ok', badge: 'try 진입 · RAII 획득',
+              title: '① try 진입 및 Guard g; 생성 (RAII 자원 획득)',
+              desc: '예외 감시 구간(try)에 진입하며 지역 객체 g가 스택에 생성되어 파일·잠금·메모리 등 리소스를 획득합니다.',
+              col1: [
+                { cls: 'is-ok', k: 'g : Guard', v: '활성 (보유 중)', sub: '생성자에서 리소스 획득' },
+                { cls: '', k: 'idx : int', v: '(초기화 전)', sub: '다음 줄 예정' }
+              ],
+              col2: [
+                { cls: 'is-live', k: '예외 상태', v: '정상 (없음)', sub: 'try 블록 순차 실행 중' },
+                { cls: '', k: 'catch 대기열', v: '3단계 대기', sub: 'out_of_range ➔ exception ➔ ...' }
+              ],
+              diag: '✓ try 블록 진입: RAII 객체 Guard g 생성 완료'
+            },
+            {
+              row: 2, tone: 'ok', badge: '정상 로직 수행',
+              title: '② int idx = 99; — 예외 발생 전 정상 코드 실행',
+              desc: '예외가 발생하기 전까지는 일반 블록과 똑같이 위에서 아래로 명령을 수행합니다.',
+              col1: [
+                { cls: 'is-live', k: 'g : Guard', v: '활성 (보유 중)', sub: '스코프 내 유지' },
+                { cls: 'is-ok', k: 'idx : int', v: '99', sub: '유효 범위(0~9) 초과값 입력됨' }
+              ],
+              col2: [
+                { cls: 'is-live', k: '범위 검사 예정', v: 'idx >= 10 ?', sub: '99 >= 10 참(True)!' },
+                { cls: '', k: '5행 use(idx)', v: '대기 중', sub: '예외 발생 시 실행 안 됨' }
+              ],
+              diag: '✓ 3행 수행 완료: idx = 99 (다음 줄에서 경계 검사)'
+            },
+            {
+              row: 3, tone: 'err', badge: 'throw 예외 발생!',
+              title: '③ throw out_of_range("범위 초과") ➔ 5행 즉시 건너뜀!',
+              desc: '예외 객체가 던져지는 순간 현재 실행 흐름이 중단되며, 바로 아래 5행 use(idx)는 절대 실행되지 않습니다.',
+              col1: [
+                { cls: 'is-live', k: 'g : Guard', v: '해제 대기!', sub: '블록 이탈 전 소멸 필요' },
+                { cls: 'is-err', k: '5행 use(idx)', v: '✕ 건너뜀!', sub: '오염된 인덱스로 실행 방지' }
+              ],
+              col2: [
+                { cls: 'is-err', k: 'throw 발생!', v: 'out_of_range', sub: 'what() = "범위 초과"' },
+                { cls: 'is-live', k: '다음 절차', v: 'Stack Unwinding', sub: 'catch 진입 전 스택 정리 시작' }
+              ],
+              diag: '⚠ throw 발생! 5행을 건너뛰고 스택 풀기(Stack Unwinding) 개시'
+            },
+            {
+              row: 0, tone: 'move', badge: 'Stack Unwinding!',
+              title: '④ 스택 풀기 작동 — catch 진입 전에 ~Guard() 소멸자 선실행!',
+              desc: 'try 스코프를 빠져나오면서 지역 객체 g의 소멸자 ~Guard()가 자동으로 먼저 실행되어 메모리·자원 누수를 원천 차단합니다.',
+              col1: [
+                { cls: 'is-ok', k: '~Guard() 실행!', v: '자원 자동 반납', sub: 'catch 진입 이전에 수행됨!' },
+                { cls: 'is-freed', k: 'idx 지역변수', v: '스택 정리됨', sub: 'try 프레임 해제 완료' }
+              ],
+              col2: [
+                { cls: 'is-mut', k: '예외 전파 중', v: 'out_of_range', sub: '일치하는 catch 핸들러 탐색' },
+                { cls: 'is-ok', k: '메모리 누수', v: '0 Byte', sub: 'RAII 패턴의 핵심 위력' }
+              ],
+              diag: '↺ 스택 풀기 완료: catch로 가기 전에 ~Guard() 소멸자가 먼저 호출됨!'
+            },
+            {
+              row: 5, tone: 'mut', badge: '자식 catch 매칭',
+              title: '⑤ 구체적인 자식 예외 catch(const out_of_range& e) 우선 매칭',
+              desc: '위에서부터 타입을 대조하여 가장 구체적인 자식 클래스 out_of_range 핸들러가 채택되고 방어 코드 recover()를 실행합니다.',
+              col1: [
+                { cls: 'is-freed', k: 'g : Guard', v: '이미 안전 해제됨', sub: '누수 없음' },
+                { cls: 'is-mut', k: 'e.what()', v: '"범위 초과"', sub: '참조(&)로 받아 복사 비용 절약' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: '1순위 out_of_range', v: '✓ 매칭 채택!', sub: '7행 recover() 방어 코드 수행' },
+                { cls: '', k: '2·3순위 catch', v: '건너뜀', sub: 'exception 및 catch(...) 통과' }
+              ],
+              diag: '⚡ 다중 catch 매칭: 자식 예외(out_of_range) 핸들러에서 오류 복구 수행'
+            },
+            {
+              row: 8, tone: 'ok', badge: '안전 복구 완료',
+              title: '⑥ 비정상 강제 종료 없이 9행 정상 흐름으로 복귀',
+              desc: '방어 코드 실행을 마치고 프로그램이 크래시 없이 이후 명령(return 0)을 안전하게 이어갑니다.',
+              col1: [
+                { cls: 'is-ok', k: '리소스 상태', v: '누수 0 · 반납 완료', sub: '~Guard() 자동 정리 덕분' },
+                { cls: 'is-ok', k: '프로세스 상태', v: '정상 실행 유지', sub: '강제 종료 방지 성공' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: '예외 처리 완료', v: '핸들링 종료', sub: '예외 객체 소멸' },
+                { cls: 'is-ok', k: 'return 0;', v: '정상 종료', sub: '시뮬레이션 완료' }
+              ],
+              diag: '✓ 예외 복구 완료: 자원 누수도, 비정상 종료도 없이 안전하게 마무리!'
+            }
+          ]
+        });
+
+        mountSim({
+          rootId: 'ex3-sim-root', prefix: 'ex3', col1Id: 'ex3-src-list', col2Id: 'ex3-dst-list',
+          steps: [
+            {
+              row: 1, tone: 'move', badge: 'foo(0) 정수 분기',
+              title: '① foo(0); — 리터럴 0은 int 타입이라 foo(int)가 호출됨!',
+              desc: '과거 C에서는 NULL을 0으로 정의했기 때문에, 포인터에 널을 넘기려다 정수 오버로딩 함수 foo(int)가 잘못 호출되는 버그가 잦았습니다.',
+              col1: [
+                { cls: 'is-moved', k: '전달 인자 0', v: '타입: int', sub: '포인터가 아닌 정수 리터럴' },
+                { cls: 'is-live', k: '후보 함수', v: 'foo(int) vs foo(int*)', sub: '오버로딩 경합' }
+              ],
+              col2: [
+                { cls: 'is-moved', k: '선택된 함수', v: '1번 foo(int)', sub: '포인터 의도였다면 오동작!' },
+                { cls: '', k: '해결책', v: 'nullptr 사용', sub: '다음 단계에서 확인' }
+              ],
+              diag: '⚠ 주의: 숫자 0은 int로 판정되어 foo(int)로 분기됨'
+            },
+            {
+              row: 2, tone: 'ok', badge: 'foo(nullptr) 정확 분기',
+              title: '② foo(nullptr); — 포인터 전용 타입으로 foo(int*) 정확 호출!',
+              desc: 'C++11 nullptr은 std::nullptr_t 타입을 가져 정수로 암시 변환되지 않고 포인터 오버로딩 foo(int*)만 정확히 찾아갑니다.',
+              col1: [
+                { cls: 'is-ok', k: '전달 인자 nullptr', v: 'std::nullptr_t', sub: '정수 암시 변환 금지' },
+                { cls: 'is-live', k: '타입 안전성', v: '100% 보장', sub: '모호성 완전 제거' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: '선택된 함수', v: '2번 foo(int*)', sub: '의도한 포인터 함수 호출!' },
+                { cls: 'is-ok', k: '현대 C++ 표준', v: 'NULL 대신 nullptr', sub: '필수 권장 습관' }
+              ],
+              diag: '✓ nullptr 오버로딩 해결: 포인터 버전 foo(int*) 정확히 매칭!'
+            },
+            {
+              row: 3, tone: 'ok', badge: 'static_cast 변환',
+              title: '③ static_cast<float>(5) / 3 — 컴파일 타임 명시적 산술 변환',
+              desc: '정수 나눗셈(5/3=1) 손실을 막기 위해 피연산자 5를 float(5.0f)로 명시 변환합니다. 무관한 포인터 변환은 컴파일러가 막아 줍니다.',
+              col1: [
+                { cls: 'is-live', k: '원본 식', v: 'int 5', sub: '정수끼리 나누면 소수점 버림' },
+                { cls: 'is-ok', k: 'static_cast<float>', v: '5.0f 변환', sub: '컴파일 타임 적법성 검사' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: '연산 결과 r', v: '1.66667f', sub: '정확한 실수 나눗셈 완료' },
+                { cls: 'is-live', k: '런타임 오버헤드', v: '없음', sub: '가장 기본적인 명시적 캐스트' }
+              ],
+              diag: '✓ static_cast 완료: 5.0f / 3 = 1.66667f (컴파일 타임 검증)'
+            },
+            {
+              row: 5, tone: 'mut', badge: 'const_cast 제어',
+              title: '④ const_cast<int*>(cp) — 포인터의 const 한정자만 선택 제거',
+              desc: '타입 자체(int* -> float*)는 절대 바꿀 수 없고 오직 const/volatile 속성만 벗기거나 붙일 때 제한적으로 사용합니다.',
+              col1: [
+                { cls: 'is-live', k: 'cp 타입', v: 'const int*', sub: '원본 n(7)은 비-const 변수' },
+                { cls: 'is-mut', k: 'const_cast<int*>', v: '한정자 제거', sub: '레거시 API 호환 등에 활용' }
+              ],
+              col2: [
+                { cls: 'is-mut', k: 'mp 타입', v: 'int*', sub: '*mp 수정 가능 (원본이 변수일 때)' },
+                { cls: 'is-live', k: '주의사항', v: '원본이 const면 수정 금지', sub: '진짜 상수 수정 시 미정의 동작' }
+              ],
+              diag: '⚡ const_cast 완료: const int* ➔ int* (상수 한정자만 제어)'
+            },
+            {
+              row: 6, tone: 'ok', badge: 'dynamic_cast 검증',
+              title: '⑤ dynamic_cast<Child*>(basePtr) — 상속 계층 런타임 안전 다운캐스팅',
+              desc: '부모 포인터가 실제로 Child 객체를 가리키는지 RTTI로 실행 중에 확인하여, 맞으면 주소를 주고 아니면 nullptr을 반환합니다.',
+              col1: [
+                { cls: 'is-live', k: 'basePtr (Base*)', v: 'virtual 보유', sub: '다형 기반 클래스 포인터' },
+                { cls: 'is-ok', k: 'RTTI 런타임 검사', v: '실제 객체 확인', sub: '잘못된 다운캐스팅 방어' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: '성공 시 d', v: '유효한 Child*', sub: '자식 고유 메서드 안전 호출' },
+                { cls: 'is-moved', k: '실패 시 d', v: 'nullptr 반환', sub: 'if (d) 검사로 크래시 차단!' }
+              ],
+              diag: '✓ dynamic_cast 완료: 런타임 타입 검증으로 안전한 다운캐스팅 보장'
+            },
+            {
+              row: 7, tone: 'err', badge: 'reinterpret_cast 주의',
+              title: '⑥ reinterpret_cast<uintptr_t>(mp) — 저수준 비트 단위 재해석',
+              desc: '포인터 주소를 정수형으로 바꾸거나 패킷 바이트 배열로 볼 때 쓰며, 타입 안전 검사를 우회하므로 하드웨어·직렬화 외엔 피해야 합니다.',
+              col1: [
+                { cls: 'is-err', k: 'reinterpret_cast', v: '비트열 그대로 재해석', sub: '컴파일러 안전망 거의 없음' },
+                { cls: 'is-live', k: 'mp 주소값', v: '0x7ffe... ➔ 정수', sub: '레지스터·드라이버 주소 연산용' }
+              ],
+              col2: [
+                { cls: 'is-ok', k: '4대 캐스트 원칙', v: '의도를 코드에 명시', sub: '검색(grep)과 코드 리뷰 용이' },
+                { cls: 'is-err', k: '금기 사항', v: '서로 다른 크기 참조 캐스팅', sub: '메모리 침범·미정의 동작 유발!' }
+              ],
+              diag: '⚠ reinterpret_cast 확인: 비트 재해석은 저수준 시스템 코드에서만 신중히 사용!'
+            }
+          ]
+        });
+
+        if (cleanups.length && window.SiteModules && window.SiteModules.Navigation && typeof window.SiteModules.Navigation.onLeave === 'function') {
+          window.SiteModules.Navigation.onLeave(() => cleanups.forEach(fn => fn()));
+        }
+      })();
+    </script>
   </article>
 </body>
 

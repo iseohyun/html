@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 보안, 인증, 패스키, Passkey, FIDO2, WebAuthn, CTAP2, Origin Binding, Synced Passkey, caBLE, Hybrid">
+  <meta author="iseohyun">
+
+  <title>10장. 패스키와 FIDO2(WebAuthn &amp; CTAP2): 보안 컨설팅 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <script src="/modules/script.js" defer></script>
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/security/slides-security.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+
+<body>
+  <tags>보안, 인증, 패스키, Passkey, FIDO2, WebAuthn, CTAP2, Origin Binding, ECDSA, Ed25519, caBLE, 피싱방어</tags>
+  <article>
+    <div class="slides-doc" data-page="security-auth-ch10" lang="ko">
+      <h1 class="sl-chapter">10장. 패스키와 FIDO2 (WebAuthn &amp; CTAP2)</h1>
+
+      <!-- 10-1. WebAuthn + CTAP2 프로토콜 전체 시퀀스 -->
+      <section id="c10-s1" data-title="10-1 WebAuthn + CTAP2 프로토콜 시퀀스">
+        <h2>WebAuthn + CTAP2 프로토콜 전체 시퀀스</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">10-1</b>10장. 패스키와 FIDO2 · W3C &amp; FIDO Alliance 표준</span>
+                <div class="slide-title" role="heading" aria-level="3">브라우저(WebAuthn)와 인증기(CTAP2)가 완성한 Challenge-Response</div>
+              </div>
+              <div class="sec-proto" data-key="c10-seq">
+                <div class="sec-step">
+                  <span class="step-no">STEP 1 · 챌린지 발급</span>
+                  <b>RP → 브라우저</b>
+                  <p>서버(RP)가 ≥128-bit 일회용 난수 <code>challenge</code>와 <code>rpId</code>를 전송 (<code>navigator.credentials.get()</code>)</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 2 · 도메인 바인딩</span>
+                  <b>브라우저 클라이언트 조립</b>
+                  <p>브라우저가 현재 주소창의 실제 <code>origin</code>과 <code>challenge</code>를 묶어 <code>clientDataJSON</code> 생성 후 SHA-256 해시</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 3 · 로컬 검증·서명</span>
+                  <b>인증기(CTAP2 / SEP)</b>
+                  <p>생체·PIN으로 사용자 확인(<code>UV=1</code>) 후, 해당 <code>rpId</code> 전용 비밀키로 <code>authenticatorData ∥ H(clientData)</code> 서명</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">STEP 4 · 공개키 검증</span>
+                  <b>RP 서버 검증</b>
+                  <p>등록된 공개키로 ECDSA(P-256) 또는 Ed25519 서명 검증 + <code>origin</code>·<code>rpIdHash</code>·<code>signCount</code> 대조</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c10-zero">
+                <span class="sec-mech-tag">구조적 혁신</span>
+                <span>4장(비대칭 암호) + 6장(클라우드 암호화 동기화) + 7·8장(로컬 PIN·생체인증)을 통합하여 <b>비밀번호·유료 CA·USB 파일·피싱</b> 문제를 일괄 제거</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c10-seq:box"><b>FIDO2</b>는 웹 API 표준인 <b>WebAuthn(W3C)</b>과 브라우저-인증기 간 통신 규격인 <b>CTAP2</b>의 결합입니다. 등록 시 인증기는 서비스(RP)마다 완전히 독립된 새로운 공개키·비밀키 쌍을 생성해 공개키만 서버에 등록합니다. 덕분에 서로 다른 두 서비스가 사용자의 공개키를 대조해도 동일인임을 추적할 수 없습니다(Anti-Correlation).</p>
+          <p data-cue="c10-zero:box">로그인 시에는 서버가 보낸 128비트 난수 챌린지와 브라우저가 직접 추출한 현재 도메인(Origin)을 인증기가 로컬 생체인증/PIN 확인 후 전자서명해 돌려보냅니다.</p>
+        </div>
+      </section>
+
+      <!-- 10-2. 수학적 피싱 불가 원리: Origin Binding & RP ID Hash -->
+      <section id="c10-s2" data-title="10-2 수학적 피싱 불가 원리 (Origin Binding)">
+        <h2>왜 패스키는 AiTM 리버스 프록시 피싱에도 뚫리지 않는가</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">10-2</b>10장. 패스키와 FIDO2 · 암호학적 검증 식</span>
+                <div class="slide-title" role="heading" aria-level="3">브라우저가 강제하는 Origin Binding과 서명 페이로드 구조</div>
+              </div>
+              <div class="sec-math" data-key="c10-sig">
+                <span class="m-lbl">WebAuthn 서명 식</span>
+                Sig = Sign<sub>sk_RP</sub>( authData ∥ SHA256(clientDataJSON) )<br>
+                authData = SHA256(rpId)<sub>32B</sub> ∥ flags(UP,UV,BE,BS)<sub>1B</sub> ∥ signCount<sub>4B</sub> &nbsp;|&nbsp; clientDataJSON = { type, challenge, <b>origin</b> }
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c10-phish">
+                  <h4>AiTM 피싱 사이트(bank-login.evil)에서의 실패 증명</h4>
+                  <ul>
+                    <li>피해자가 가짜 도메인 <code>bank-login.evil</code>에 접속하면, 브라우저가 <code>rpId = "bank-login.evil"</code>로 인증기에 요청</li>
+                    <li><b>1차 차단</b>: 인증기에는 <code>bank.com</code>용 비밀키만 존재 → <code>bank-login.evil</code>용 키 자체가 없어 서명 거부</li>
+                    <li><b>2차 차단</b>: 설령 프록시가 <code>challenge</code>를 중계해도, 브라우저가 서명 대상에 <code>origin: "https://bank-login.evil"</code>을 강제 기입 → 진짜 서버 <code>bank.com</code>이 <code>origin</code> 불일치로 서명 즉시 폐기</li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c10-cable">
+                  <h4>크로스 기기 인증: Hybrid (caBLE v2)</h4>
+                  <ul>
+                    <li>PC에서 로그인할 때 스마트폰 패스키를 쓰는 프로토콜</li>
+                    <li><b>QR 코드</b>(임시 공개키 + 터널 ID) → <b>BLE 근접성 증명</b>(물리적으로 옆에 있음을 EID 브로드캐스트로 검증 → 원격 피싱 차단) → <b>Noise 프로토콜(E2EE)</b> 터널로 WebAuthn 서명 전달</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c10-sig:box">2장에서 OTP가 무너졌던 <b>실시간 리버스 프록시 피싱(AiTM)</b>을 패스키가 어떻게 수학적으로 봉쇄하는지 서명 페이로드를 보면 명확해집니다.</p>
+          <p data-cue="c10-phish:box">서명 입력값에는 <b>서버의 도메인 해시(<code>rpIdHash</code>)</b>와 <b>브라우저 주소창의 실제 <code>origin</code></b>이 암호학적으로 묶여 있습니다. <mark>피싱 사이트가 진짜 서버의 챌린지를 실시간으로 베껴 와도, 브라우저는 가짜 도메인을 <code>clientDataJSON</code>에 박아 서명하므로 진짜 서버의 검증을 절대 통과할 수 없습니다.</mark> 사용자가 도메인 오타를 눈치채지 못해도 수학이 대신 막아주는 것입니다.</p>
+          <p data-cue="c10-cable:box">다른 기기(PC)에서 내 폰의 패스키로 로그인하는 <b>Hybrid(caBLE)</b> 프로토콜 역시 블루투스(BLE) 근접성 증명을 요구해, 원격지 공격자가 QR 코드 스크린샷만 보내서 피싱하는 공격까지 원천 차단합니다.</p>
+        </div>
+      </section>
+
+      <!-- 10-3. Synced Passkey vs Device-Bound Passkey & 위협 모델 -->
+      <section id="c10-s3" data-title="10-3 Synced vs Device-Bound와 남은 한계">
+        <h2>Synced Passkey vs Device-Bound Passkey와 남은 과제</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">10-3</b>10장. 패스키와 FIDO2 · 보안 등급과 잔존 위협</span>
+                <div class="slide-title" role="heading" aria-level="3">편의성(클라우드 동기화)과 최강 보안(하드웨어 귀속)의 분기</div>
+              </div>
+              <div class="sec-table-wrap" data-key="c10-compare">
+                <table class="sec-table">
+                  <thead>
+                    <tr>
+                      <th>구분</th>
+                      <th>Synced Passkey (다중 기기)</th>
+                      <th>Device-Bound Passkey (단일 하드웨어)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="nowrap">비밀키 보관</td>
+                      <td>iCloud Keychain / Google Password Manager E2EE 동기화</td>
+                      <td>YubiKey·TPM·HSM 내부에 영구 귀속 (외부 추출 불가)</td>
+                    </tr>
+                    <tr>
+                      <td class="nowrap">WebAuthn 플래그</td>
+                      <td><code>BE=1</code> (Backup Eligible), <code>BS=1</code> (Backed Up)</td>
+                      <td><code>BE=0</code>, <code>BS=0</code> + Attestation(AAGUID) 검증 가능</td>
+                    </tr>
+                    <tr>
+                      <td class="nowrap">분실 복구</td>
+                      <td>클라우드 계정 복구로 새 기기에서 즉시 복원 (UX 최상)</td>
+                      <td>예비 키(2개 이상 등록) 필수. 분실 시 관리자 초기화</td>
+                    </tr>
+                    <tr>
+                      <td class="nowrap">권장 대상</td>
+                      <td>일반 B2C, 커머스, 핀테크 일반 사용자</td>
+                      <td><b>NIST AAL3</b> 요구 환경, 사내 어드민, 인프라/국방/금융 관리자</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="sec-mech" data-key="c10-weaklink">
+                <span class="sec-mech-tag">남은 약한 고리</span>
+                <span>① <b>계정 복구(Recovery)</b>: 패스키를 도입해도 "이메일/SMS로 비밀번호 재설정"을 열어두면 보안이 그 수준으로 퇴화 &nbsp;·&nbsp; ② <b>세션 탈취</b>: 로그인 직후 발급된 쿠키가 악성코드에 털리면 패스키 이후 구간이 무력화 (DBSC로 방어 중)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c10-compare:box">컨설팅 시 반드시 구분해야 할 설계 선택지가 <b>Synced Passkey(동기화 패스키)</b>와 <b>Device-Bound Passkey(기기 귀속 패스키)</b>입니다. 일반 B2C에서는 기기 분실 시 계정을 잃지 않도록 E2EE 클라우드 동기화 패스키가 정답입니다. 반면 사내 루트 관리자나 국방·금융 핵심 인프라는 서버가 WebAuthn 플래그(<code>BE=0</code>)와 기기 증명(Attestation/AAGUID)을 검증해 <b>물리 보안키(YubiKey 등)만 허용</b>하는 AAL3 정책을 적용해야 합니다.</p>
+          <p data-cue="c10-weaklink:box">패스키도 만능은 아닙니다. <mark>패스키로 완벽하게 로그인한 뒤 발급된 세션 쿠키를 인포스틸러가 훔쳐가는 문제(Session Hijacking)</mark>는 여전히 남으며, 이를 막기 위해 브라우저 세션 쿠키 자체를 기기 TPM 키에 묶는 <b>DBSC(Device Bound Session Credentials)</b>가 차세대 표준으로 도입되고 있습니다.</p>
+        </div>
+      </section>
+
+      <!-- 10-4. 장단점·한계점 및 최종 컨설팅 제언 -->
+      <section id="c10-s4" data-title="10-4 장단점 · 한계점 및 최종 제언">
+        <h2>장단점 · 한계점 및 최종 컨설팅 제언</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">10-4</b>10장. 패스키와 FIDO2 · 시리즈 종합 결론</span>
+                <div class="slide-title" role="heading" aria-level="3">비밀번호 이후(Passwordless) 시대의 실전 도입 로드맵</div>
+              </div>
+              <div class="sec-grid">
+                <div class="sec-card is-pro" data-key="c10-pro">
+                  <div class="sec-card-head"><span>장점</span><span class="sec-badge">PROS</span></div>
+                  <ul>
+                    <li><b>수학적 피싱 저항성</b>(Origin Binding) — AiTM 실시간 피싱 원천 차단</li>
+                    <li>서버 DB에 공개키만 저장 → DB 유출 시에도 오프라인 크래킹 불가</li>
+                    <li>외울 비밀번호 0개, 2FA 입력 없는 원터치 다중요소 인증(소유+생체/PIN)</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-con" data-key="c10-con">
+                  <div class="sec-card-head"><span>단점</span><span class="sec-badge">CONS</span></div>
+                  <ul>
+                    <li>생태계 간(Apple ↔ Google ↔ Windows) 패스키 이동 표준(FIDO CXP/CXF) 과도기</li>
+                    <li>사용자에게 '패스키'라는 개념 자체를 이해시키는 온보딩 UX 비용</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-limit" data-key="c10-limit">
+                  <div class="sec-card-head"><span>근본 한계</span><span class="sec-badge">LIMIT</span></div>
+                  <ul>
+                    <li>동기화 패스키는 <b>클라우드 마스터 계정(Apple ID/Google)의 보안에 종속</b></li>
+                    <li>로그인 이후 <b>세션 토큰 탈취</b>와 <b>계정 복구 경로</b> 취약점은 별도 방어 필요</li>
+                  </ul>
+                  <p class="sec-sub">컨설팅 로드맵: 1단계 패스키 병행(Conditional UI) → 2단계 복구 경로 강화 → 3단계 어드민 Passwordless 전환</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c10-pro:box">패스키와 FIDO2는 60년 인증의 역사에서 처음으로 <b>보안성과 편의성이 반비례하지 않고 동시에 상승</b>한 변곡점입니다. 피싱이 수학적으로 불가능하면서도 사용자는 지문 한 번으로 로그인을 끝냅니다.</p>
+          <p data-cue="c10-con:box">물론 크로스 플랫폼 패스키 이관 표준(FIDO Credential Exchange Protocol)이 완전히 자리 잡기까지는 과도기가 필요하며, 기존 비밀번호 사용자와의 병행(Conditional UI) 전략이 현실적입니다.</p>
+          <p data-cue="c10-limit:box">결론적으로 완벽한 단일 기술은 없습니다. <mark>인증 수단(FIDO2) + 복구 경로 강화 + 세션 바인딩(DPoP/DBSC) + 이상 탐지(Risk Engine)</mark>를 계층적으로 조립하는 것, 그것이 현대 보안 컨설팅 아키텍처의 본질입니다.</p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 10장 심화 초안</p>
+        </div>
+      </section>
+
+      <nav class="sec-nav-bar" aria-label="장 이동">
+        <a href="/column/security/auth/ch9-wallet.html">← 9장. 전자지갑</a>
+        <a href="/column/security/auth/evolution.html">0장. 전체 개관으로 →</a>
+      </nav>
+    </div>
+  </article>
+</body>
+
+</html>

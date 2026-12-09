@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>프로세스 5대 메모리 영역과 네임스페이스(:: · using)</title>
+  <desc>좌측은 프로세스 가상 메모리 5계층(Stack, Heap, BSS, Data, Code)의 역할과 성장 방향을, 우측은 이름 충돌을 막는 namespace와 범위 지정 연산자(::) 및 using 별칭을 보여줍니다.</desc>
+
+  <defs>
+    <filter id="mem-shadow" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="mem-arr-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="mem-arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ==================== [LEFT] 프로세스 5대 메모리 영역 ==================== -->
+  <g filter="url(#mem-shadow)">
+    <rect x="16" y="14" width="474" height="392" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" data-key="mem-five"/>
+    <rect x="16" y="14" width="474" height="36" rx="12" fill="#eff6ff"/>
+    <rect x="16" y="36" width="474" height="14" fill="#eff6ff"/>
+    <text x="30" y="37" font-size="13.5" font-weight="800" fill="#1e3a8a">프로세스 가상 메모리 5대 영역</text>
+    <text x="476" y="37" text-anchor="end" font-family="'D2Coding', monospace" font-size="10.5" font-weight="700" fill="#2563eb">고주소 ▲ / 저주소 ▼</text>
+  </g>
+
+  <!-- 1. Stack -->
+  <rect x="30" y="60" width="446" height="58" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" data-key="mem-stack"/>
+  <rect x="40" y="69" width="92" height="22" rx="6" fill="#2563eb"/>
+  <text x="86" y="84" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#ffffff">Stack ↓</text>
+  <text x="142" y="83" font-size="11.8" font-weight="800" fill="#1e3a8a">지역변수 · 매개변수 · 복귀주소 (LIFO)</text>
+  <text x="142" y="104" font-size="10.8" fill="#334155">함수 호출 시 자동 생성 ➔ 블록(<tspan font-family="'D2Coding', monospace">}</tspan>) 종료 시 즉시 회수</text>
+
+  <!-- Free virtual address gap (Stack ↓ vs ↑ Heap) -->
+  <rect x="30" y="124" width="446" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <line x1="150" y1="128" x2="150" y2="154" stroke="#2563eb" stroke-width="2" marker-end="url(#mem-arr-down)"/>
+  <text x="253" y="146" text-anchor="middle" font-size="10.6" font-weight="700" fill="#64748b">가상 주소 여유 공간 (Stack ↓ 마주 보고 성장 ↑ Heap)</text>
+  <line x1="356" y1="156" x2="356" y2="130" stroke="#ea580c" stroke-width="2" marker-end="url(#mem-arr-up)"/>
+
+  <!-- 2. Heap -->
+  <rect x="30" y="166" width="446" height="62" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.6" data-key="mem-heap"/>
+  <rect x="40" y="176" width="92" height="22" rx="6" fill="#ea580c"/>
+  <text x="86" y="191" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#ffffff">Heap ↑</text>
+  <text x="142" y="190" font-size="11.8" font-weight="800" fill="#9a3412">런타임 동적 할당 영역 (<tspan font-family="'D2Coding', monospace">new / malloc</tspan>)</text>
+  <text x="142" y="212" font-size="10.8" fill="#334155">실행 중 원하는 크기만큼 요청 · <tspan font-weight="700" fill="#c2410c">delete / free 누락 시 메모리 누수!</tspan></text>
+
+  <!-- 3. BSS -->
+  <rect x="30" y="236" width="446" height="52" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" data-key="mem-bss"/>
+  <rect x="40" y="245" width="92" height="22" rx="6" fill="#059669"/>
+  <text x="86" y="260" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#ffffff">BSS</text>
+  <text x="142" y="259" font-size="11.6" font-weight="800" fill="#065f46">초기화되지 않은 전역 · static 변수</text>
+  <text x="142" y="278" font-size="10.6" fill="#334155">Block Started by Symbol — <tspan font-weight="700" fill="#047857">프로그램 시작 시 0으로 자동 초기화</tspan></text>
+
+  <!-- 4. Data -->
+  <rect x="30" y="296" width="446" height="50" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" data-key="mem-data"/>
+  <rect x="40" y="305" width="92" height="22" rx="6" fill="#7c3aed"/>
+  <text x="86" y="320" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#ffffff">Data</text>
+  <text x="142" y="319" font-size="11.6" font-weight="800" fill="#4c1d95">초기값이 지정된 전역 · static 변수</text>
+  <text x="142" y="337" font-size="10.6" fill="#334155">지정된 초기값으로 시작하여 프로그램 종료까지 할당 유지</text>
+
+  <!-- 5. Code (Text) -->
+  <rect x="30" y="354" width="446" height="42" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" data-key="mem-code"/>
+  <rect x="40" y="364" width="92" height="22" rx="6" fill="#334155"/>
+  <text x="86" y="379" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#ffffff">Code(Text)</text>
+  <text x="142" y="380" font-size="11.4" font-weight="800" fill="#1e293b">컴파일된 기계어 명령 코드 저장 <tspan font-weight="600" fill="#64748b">(읽기 전용 · Read-Only)</tspan></text>
+
+  <!-- ==================== [RIGHT] 네임스페이스 · :: · using · new ==================== -->
+  <g filter="url(#mem-shadow)">
+    <rect x="506" y="14" width="438" height="392" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" data-key="mem-ns"/>
+    <rect x="506" y="14" width="438" height="36" rx="12" fill="#f5f3ff"/>
+    <rect x="506" y="36" width="438" height="14" fill="#f5f3ff"/>
+    <text x="520" y="37" font-size="13.5" font-weight="800" fill="#4c1d95">스코프(::) · namespace · using · 동적 할당</text>
+  </g>
+
+  <!-- 상단: namespace & :: -->
+  <rect x="520" y="60" width="410" height="172" rx="9" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5" data-key="mem-scope"/>
+  <text x="534" y="82" font-size="12" font-weight="800" fill="#5b21b6">① 이름 공간(namespace)과 범위 지정 연산자(::)</text>
+
+  <rect x="534" y="92" width="184" height="58" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="626" y="111" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#5b21b6">namespace ui</text>
+  <text x="626" y="134" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" fill="#334155">void render();</text>
+
+  <rect x="732" y="92" width="184" height="58" rx="7" fill="#ffffff" stroke="#0891b2" stroke-width="1.4"/>
+  <text x="824" y="111" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#155e75">namespace physics</text>
+  <text x="824" y="134" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" fill="#334155">void render();</text>
+
+  <rect x="534" y="158" width="382" height="62" rx="7" fill="#0f172a"/>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+    <text x="546" y="179" fill="#cbd5e1">ui::<tspan fill="#93c5fd">render</tspan>();  physics::<tspan fill="#93c5fd">render</tspan>(); <tspan fill="#86efac">// 이름 충돌 완벽 격리!</tspan></text>
+    <text x="546" y="202" fill="#cbd5e1"><tspan fill="#67e8f9">A</tspan>::foo = <tspan fill="#fde68a">10</tspan>;                    <tspan fill="#94a3b8">// 클래스 소속 멤버 직접 지목</tspan></text>
+  </g>
+
+  <!-- 하단: using 별칭 & new/delete[] -->
+  <rect x="520" y="244" width="410" height="148" rx="9" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" data-key="mem-using"/>
+  <text x="534" y="266" font-size="12" font-weight="800" fill="#9a3412">② using 타입 별칭 &amp; new[] 힙 동적 할당</text>
+
+  <rect x="534" y="276" width="382" height="104" rx="7" fill="#0f172a"/>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+    <text x="546" y="298" fill="#cbd5e1"><tspan fill="#c084fc">using</tspan> <tspan fill="#67e8f9">U8</tspan> = <tspan fill="#c084fc">char</tspan>;              <tspan fill="#94a3b8">// 직관적인 타입 별칭 정의</tspan></text>
+    <text x="546" y="322" fill="#cbd5e1"><tspan fill="#67e8f9">U8</tspan>* p = <tspan fill="#c084fc">new</tspan> <tspan fill="#67e8f9">U8</tspan>[len + <tspan fill="#fde68a">1</tspan>];      <tspan fill="#fde68a">// Stack의 p ➔ Heap 배열</tspan></text>
+    <text x="546" y="346" fill="#cbd5e1"><tspan fill="#c084fc">delete</tspan>[] p;                   <tspan fill="#86efac">// 사용 후 반드시 힙 반납</tspan></text>
+    <text x="546" y="368" fill="#94a3b8">// 실무 권장: std::string · std::vector · unique_ptr(RAII)</text>
+  </g>
+</svg>

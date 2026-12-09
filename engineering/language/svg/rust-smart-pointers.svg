@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>Rust 스마트 포인터 5종 선택 지도 (Box · Rc · RefCell · Arc · Mutex)</title>
+  <desc>단일/다중 소유 여부, 스레드 경계 이동 여부, 내부 가변성 필요 여부에 따라 알맞은 스마트 포인터 조합을 고르는 기준표와 메모리 구조를 보여줍니다.</desc>
+  <rect width="960" height="440" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="480" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">상황별 스마트 포인터 선택 기준 — 기본 소유권 규칙을 안전하게 확장하는 5대 도구</text>
+
+  <!-- 단일 소유 -->
+  <rect x="20" y="58" width="292" height="170" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="166" y="86" text-anchor="middle" font-family="'D2Coding', monospace" font-size="15" font-weight="800" fill="#1e3a8a">Box&lt;T&gt; (단일 소유 힙)</text>
+  <text x="38" y="114" font-size="11.6" fill="#334155">· 소유자는 여전히 딱 1명 (오버헤드 0)</text>
+  <text x="38" y="138" font-size="11.6" fill="#334155">· 컴파일 타임 크기를 알 수 없는 재귀 타입</text>
+  <text x="38" y="158" font-family="'D2Coding', monospace" font-size="11.2" fill="#1d4ed8">  enum List { Cons(i32, Box&lt;List&gt;), Nil }</text>
+  <text x="38" y="182" font-size="11.6" fill="#334155">· 거대한 구조체를 복사 없이 이동하거나</text>
+  <text x="38" y="204" font-size="11.6" fill="#334155">  <tspan font-family="'D2Coding', monospace">Box&lt;dyn Trait&gt;</tspan> 트레이트 객체 보관</text>
+
+  <!-- 단일 스레드 공유 -->
+  <rect x="334" y="58" width="292" height="170" rx="11" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="480" y="86" text-anchor="middle" font-family="'D2Coding', monospace" font-size="15" font-weight="800" fill="#4c1d95">Rc&lt;T&gt; + RefCell&lt;T&gt;</text>
+  <text x="352" y="114" font-size="11.6" fill="#334155">· <tspan font-weight="700" fill="#5b21b6">단일 스레드 전용</tspan> 다중 소유 + 내부 가변성</text>
+  <text x="352" y="138" font-size="11.6" fill="#334155">· <tspan font-family="'D2Coding', monospace">Rc&lt;T&gt;</tspan> : 참조 횟수(strong_count)가 0이 될 때</text>
+  <text x="352" y="158" font-size="11.6" fill="#334155">  힙 해제 (비원자적 카운터라 가볍고 빠름)</text>
+  <text x="352" y="182" font-size="11.6" fill="#334155">· <tspan font-family="'D2Coding', monospace">RefCell&lt;T&gt;</tspan> : 대여 규칙을 실행 중에 검사!</text>
+  <text x="352" y="204" font-size="11.2" fill="#b91c1c">  (규칙 위반 시 컴파일 에러 대신 런타임 panic!)</text>
+
+  <!-- 멀티스레드 공유 -->
+  <rect x="648" y="58" width="292" height="170" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="794" y="86" text-anchor="middle" font-family="'D2Coding', monospace" font-size="15" font-weight="800" fill="#9a3412">Arc&lt;T&gt; + Mutex&lt;T&gt;</text>
+  <text x="666" y="114" font-size="11.6" fill="#334155">· <tspan font-weight="700" fill="#c2410c">멀티스레드 안전</tspan> 다중 소유 + 상호 배제 잠금</text>
+  <text x="666" y="138" font-size="11.6" fill="#334155">· <tspan font-family="'D2Coding', monospace">Arc&lt;T&gt;</tspan> : CPU 원자적 명령(Atomic RC)으로</text>
+  <text x="666" y="158" font-size="11.6" fill="#334155">  여러 스레드가 동시에 안전하게 카운트 증감</text>
+  <text x="666" y="182" font-size="11.6" fill="#334155">· <tspan font-family="'D2Coding', monospace">Mutex&lt;T&gt;</tspan> : 데이터가 자물쇠 안에 들어 있어</text>
+  <text x="666" y="204" font-size="11.6" font-weight="700" fill="#059669">  lock() 없이는 값에 손조차 댈 수 없음!</text>
+
+  <!-- 하단 비교 요약 박스 -->
+  <rect x="20" y="246" width="920" height="174" rx="12" fill="#0f172a"/>
+  <text x="44" y="276" font-size="13.5" font-weight="800" fill="#fde047">C/Java 뮤텍스와 Rust Mutex&lt;T&gt;의 결정적 구조 차이</text>
+  <g font-family="'D2Coding', monospace" font-size="12">
+    <text x="44" y="306" fill="#fca5a5">C / C++ : pthread_mutex_t lock;  int data = 0;   // ✕ 락과 변수가 따로 놀아 lock() 깜빡하고 data++ 해도 통과!</text>
+    <text x="44" y="334" fill="#86efac">Rust    : let m: Mutex&lt;i32&gt; = Mutex::new(0);     // ✓ Mutex 가 i32 를 아예 감싸고 소유함!</text>
+    <text x="44" y="362" fill="#cbd5e1">          { let mut g = m.lock().unwrap(); *g += 1; } // ◀ 중괄호 닫히면 g(MutexGuard)가 Drop되며 자동 언락!</text>
+  </g>
+  <text x="44" y="396" font-size="11.5" fill="#94a3b8">※ 순환 참조(A ⇄ B)가 생기는 트리·그래프 부모 포인터에는 카운트를 올리지 않는 Weak&lt;T&gt; 약한 참조를 조합해 누수를 방지합니다.</text>
+</svg>

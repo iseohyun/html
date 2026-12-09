@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>Win32 마우스 입력 처리(lParam)와 GDI 그래픽 출력(HDC · SelectObject)</title>
+  <desc>좌측은 마우스 클릭·드래그 이벤트 흐름과 lParam 좌표 추출 및 InvalidateRect 화면 갱신을, 우측은 HDC 획득 후 HPEN/HBRUSH를 SelectObject로 장착해 그리고 반납하는 GDI 파이프라인을 보여줍니다.</desc>
+
+  <defs>
+    <filter id="w32-shadow" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="w32-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="w32-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ==================== [LEFT] 마우스 입력 & InvalidateRect ==================== -->
+  <g filter="url(#w32-shadow)">
+    <rect x="16" y="14" width="456" height="392" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" data-key="w32-mouse"/>
+    <rect x="16" y="14" width="456" height="36" rx="12" fill="#eff6ff"/>
+    <rect x="16" y="36" width="456" height="14" fill="#eff6ff"/>
+    <text x="30" y="37" font-size="13.5" font-weight="800" fill="#1e3a8a">① 마우스 입력 이벤트와 좌표 추출 (lParam)</text>
+  </g>
+
+  <!-- 드래그 3단계 흐름 -->
+  <rect x="30" y="62" width="128" height="54" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="94" y="83" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.8" font-weight="800" fill="#1e3a8a">WM_LBUTTONDOWN</text>
+  <text x="94" y="102" text-anchor="middle" font-size="10.2" fill="#334155">클릭 시작점 저장</text>
+
+  <line x1="160" y1="89" x2="176" y2="89" stroke="#2563eb" stroke-width="2" marker-end="url(#w32-arr-blue)"/>
+
+  <rect x="180" y="62" width="128" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="244" y="83" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.8" font-weight="800" fill="#1e40af">WM_MOUSEMOVE</text>
+  <text x="244" y="102" text-anchor="middle" font-size="10.2" fill="#1e3a8a">드래그 실시간 추적</text>
+
+  <line x1="310" y1="89" x2="326" y2="89" stroke="#2563eb" stroke-width="2" marker-end="url(#w32-arr-blue)"/>
+
+  <rect x="330" y="62" width="128" height="54" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="394" y="83" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.8" font-weight="800" fill="#1e3a8a">WM_LBUTTONUP</text>
+  <text x="394" y="102" text-anchor="middle" font-size="10.2" fill="#334155">드래그 종료·확정</text>
+
+  <!-- 32-bit lParam 비트 분할 -->
+  <rect x="30" y="128" width="428" height="112" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="44" y="149" font-size="11.5" font-weight="800" fill="#0f172a">32비트 <tspan font-family="'D2Coding', monospace" fill="#2563eb">lParam</tspan> 안에 패킹된 클라이언트 좌표 (x, y)</text>
+
+  <rect x="44" y="160" width="196" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="142" y="177" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#4c1d95">HIWORD(lParam) · 상위 16비트</text>
+  <text x="142" y="193" text-anchor="middle" font-size="10.3" font-weight="700" fill="#5b21b6">클릭한 Y 좌표 추출</text>
+
+  <rect x="248" y="160" width="196" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="346" y="177" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#1e3a8a">LOWORD(lParam) · 하위 16비트</text>
+  <text x="346" y="193" text-anchor="middle" font-size="10.3" font-weight="700" fill="#1d4ed8">클릭한 X 좌표 추출</text>
+
+  <text x="244" y="224" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.8" font-weight="700" fill="#334155">int x = LOWORD(lParam), y = HIWORD(lParam);</text>
+
+  <!-- InvalidateRect -> WM_PAINT -->
+  <rect x="30" y="252" width="428" height="138" rx="9" fill="#0f172a" data-key="w32-inv"/>
+  <text x="46" y="276" font-size="11.8" font-weight="800" fill="#fde047">화면 무효화 ➔ 재그리기 요청 사이클</text>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="11">
+    <text x="46" y="300" fill="#cbd5e1"><tspan fill="#c084fc">case</tspan> <tspan fill="#67e8f9">WM_LBUTTONDOWN</tspan>:</text>
+    <text x="46" y="320" fill="#cbd5e1">  pt.x = <tspan fill="#93c5fd">LOWORD</tspan>(lParam); pt.y = <tspan fill="#93c5fd">HIWORD</tspan>(lParam);</text>
+    <text x="46" y="340" fill="#cbd5e1">  <tspan fill="#93c5fd">InvalidateRect</tspan>(hWnd, <tspan fill="#fde68a">NULL</tspan>, <tspan fill="#fde68a">TRUE</tspan>); <tspan fill="#86efac">// "다시 그려줘!"</tspan></text>
+    <text x="46" y="362" fill="#94a3b8">// ➔ OS가 큐에 WM_PAINT 발송 · 창이 가려졌다 복구돼도 유지!</text>
+    <text x="46" y="380" fill="#94a3b8">// 팝업 확인창: MessageBox(hWnd, L"내용", L"제목", MB_OK);</text>
+  </g>
+
+  <!-- ==================== [RIGHT] GDI HDC & SelectObject 파이프라인 ==================== -->
+  <g filter="url(#w32-shadow)">
+    <rect x="488" y="14" width="456" height="392" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.8" data-key="w32-gdi"/>
+    <rect x="488" y="14" width="456" height="36" rx="12" fill="#ecfdf5"/>
+    <rect x="488" y="36" width="456" height="14" fill="#ecfdf5"/>
+    <text x="502" y="37" font-size="13.5" font-weight="800" fill="#065f46">② GDI 도화지(HDC)와 SelectObject 렌더링 절차</text>
+  </g>
+
+  <!-- 1단계: HDC 획득 -->
+  <rect x="502" y="62" width="428" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="514" y="72" width="74" height="20" rx="10" fill="#059669"/>
+  <text x="551" y="86" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">STEP 1</text>
+  <text x="598" y="86" font-family="'D2Coding', monospace" font-size="11.5" font-weight="800" fill="#065f46">HDC hdc = BeginPaint(hWnd, &amp;ps);</text>
+  <text x="514" y="108" font-size="10.6" fill="#334155">출력 장치 문맥(Device Context) 도화지 획득 · 일반 이벤트에선 <tspan font-family="'D2Coding', monospace" font-weight="700">GetDC(hWnd)</tspan></text>
+
+  <!-- 2단계: 펜·브러시 생성 및 SelectObject 교체 -->
+  <rect x="502" y="130" width="428" height="92" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.6" data-key="w32-sel"/>
+  <rect x="514" y="140" width="74" height="20" rx="10" fill="#ea580c"/>
+  <text x="551" y="154" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">STEP 2</text>
+  <text x="598" y="154" font-family="'D2Coding', monospace" font-size="11.4" font-weight="800" fill="#9a3412">oldPen = (HPEN)SelectObject(hdc, myPen);</text>
+  <text x="514" y="176" font-size="10.6" fill="#334155">· 펜(<tspan font-family="'D2Coding', monospace">CreatePen(PS_SOLID/PS_DOT, 굵기, RGB)</tspan>) · 브러시(<tspan font-family="'D2Coding', monospace">CreateSolidBrush</tspan>) 장착</text>
+  <text x="514" y="195" font-size="10.6" fill="#334155">· 런타임 색상만 바꿀 땐 <tspan font-family="'D2Coding', monospace" font-weight="700" fill="#9a3412">DC_PEN / SetDCPenColor(hdc, RGB(...))</tspan> 고속 변경!</text>
+  <text x="514" y="213" font-size="10.3" font-weight="700" fill="#c2410c">※ SelectObject 반환값(기존 기본 펜 oldPen)을 반드시 변수에 보관해야 함</text>
+
+  <!-- 3단계: 도형·텍스트·비트맵 그리기 -->
+  <rect x="502" y="232" width="428" height="68" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+  <rect x="514" y="242" width="74" height="20" rx="10" fill="#2563eb"/>
+  <text x="551" y="256" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">STEP 3</text>
+  <text x="598" y="256" font-size="11.4" font-weight="800" fill="#1e3a8a">GDI 도형 · 텍스트 · 화면 복사 출력</text>
+  <text x="514" y="278" font-family="'D2Coding', monospace" font-size="10.6" fill="#1e293b">Rectangle() · Ellipse() · LineTo() · TextOut() · BitBlt()</text>
+  <text x="514" y="294" font-size="10.2" fill="#475569">바탕화면 캡처: <tspan font-family="'D2Coding', monospace">GetDC(NULL)</tspan> 전체 화면 DC에서 <tspan font-family="'D2Coding', monospace">BitBlt</tspan> 고속 블록 복사</text>
+
+  <!-- 4단계: 원래 객체 복원 및 해제 -->
+  <rect x="502" y="310" width="428" height="80" rx="8" fill="#0f172a" data-key="w32-rel"/>
+  <rect x="514" y="320" width="74" height="20" rx="10" fill="#10b981"/>
+  <text x="551" y="334" text-anchor="middle" font-size="10.2" font-weight="800" fill="#064e3b">STEP 4</text>
+  <text x="598" y="334" font-size="11.4" font-weight="800" fill="#86efac">원본 복원 후 DeleteObject · EndPaint 반납 (필수!)</text>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="10.8">
+    <text x="514" y="357" fill="#cbd5e1"><tspan fill="#93c5fd">SelectObject</tspan>(hdc, oldPen); <tspan fill="#93c5fd">DeleteObject</tspan>(myPen); <tspan fill="#fca5a5">// 누수 차단</tspan></text>
+    <text x="514" y="377" fill="#cbd5e1"><tspan fill="#93c5fd">EndPaint</tspan>(hWnd, &amp;ps);       <tspan fill="#94a3b8">// GetDC로 빌렸다면 ReleaseDC(hWnd, hdc)</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 보안, 인증, 생체인증, Biometrics, FAR, FRR, EER, Secure Enclave, TEE, Fuzzy Extractor, PAD, Liveness">
+  <meta author="iseohyun">
+
+  <title>8장. 생체인증(Biometrics &amp; Secure Enclave): 보안 컨설팅 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <script src="/modules/script.js" defer></script>
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/security/slides-security.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+
+<body>
+  <tags>보안, 인증, 생체인증, Biometrics, FAR, FRR, EER, Secure Enclave, Match-on-Chip, Fuzzy Extractor, PAD, 딥페이크</tags>
+  <article>
+    <div class="slides-doc" data-page="security-auth-ch8" lang="ko">
+      <h1 class="sl-chapter">8장. 생체인증 (Biometrics &amp; Secure Enclave)</h1>
+
+      <!-- 8-1. 확률적 매칭 수학: FAR, FRR, EER -->
+      <section id="c8-s1" data-title="8-1 확률적 매칭과 FAR · FRR · EER">
+        <h2>결정적 암호 vs 확률적 생체 매칭 (FAR · FRR · EER)</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">8-1</b>8장. 생체인증 · 통계적 판별 이론</span>
+                <div class="slide-title" role="heading" aria-level="3">생체인증은 "일치(==)"가 아니라 "유사도 임계값(τ) 판정"이다</div>
+              </div>
+              <div class="sec-math" data-key="c8-dist">
+                <span class="m-lbl">판정 규칙</span>
+                d( f(x<sub>input</sub>), T<sub>stored</sub> ) ≤ τ &nbsp;⇒&nbsp; Accept &nbsp;|&nbsp; d : 해밍 거리(홍채) · 코사인 거리(안면 임베딩) · 특징점(Minutiae) 정합 점수
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c8-rates">
+                  <h4>오류율 지표와 트레이드오프</h4>
+                  <div class="formula">
+                    FAR(τ) = P(d ≤ τ | 타인) &nbsp; | &nbsp; FRR(τ) = P(d &gt; τ | 본인)
+                  </div>
+                  <ul>
+                    <li><b>FAR (오인식률)</b>: 타인을 본인으로 통과시킬 확률 → 보안성 지표 (예: Touch ID ≈ 1/50,000, Face ID ≈ 1/1,000,000)</li>
+                    <li><b>FRR (오거부율)</b>: 본인을 거부할 확률 → 편의성 지표</li>
+                    <li><b>EER (Equal Error Rate)</b>: FAR(τ*) = FRR(τ*)가 되는 교차점. 낮을수록 알고리즘 성능 우수</li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c8-diff">
+                  <h4>암호학적 해시와 결정적 차이</h4>
+                  <ul>
+                    <li>비밀번호 해시는 1비트만 달라도 완전히 다른 출력(눈사태 효과) → <b>완전 일치(Exact Match)</b></li>
+                    <li>생체 입력은 각도·조명·습도·노화로 매번 노이즈 <code>ε</code>가 포함 → 단순 해시 <code>H(x)</code> 비교가 원천 불가능</li>
+                    <li>따라서 생체 템플릿은 특징 벡터(Embedding) 형태로 보관되며, <b>확률적 거리 계산</b>이 필수</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c8-dist:box">암호학을 공부한 엔지니어가 생체인증에서 가장 먼저 이해해야 할 본질은 <b>"생체인증은 결정적(Deterministic)이 아니라 확률적(Probabilistic)"</b>이라는 점입니다. 지문이나 얼굴은 찍을 때마다 미세한 노이즈가 들어가므로 SHA-256 해시로 비교할 수 없습니다. 대신 특징 벡터 간의 거리가 임계값 <code>τ</code> 이하인지를 통계적으로 판정합니다.</p>
+          <p data-cue="c8-rates:box">임계값 <code>τ</code>를 엄격하게 조이면 타인이 통과할 확률(<b>FAR</b>)은 줄어들지만, 본인이 거부되는 확률(<b>FRR</b>)이 치솟습니다. 반대로 느슨하게 풀면 편해지지만 보안이 무너집니다. <mark>두 곡선이 만나는 지점(EER)이 낮을수록 정교한 생체 센서·모델</mark>입니다.</p>
+        </div>
+      </section>
+
+      <!-- 8-2. Match-on-Chip(로컬 격리)과 Cancelable Biometrics -->
+      <section id="c8-s2" data-title="8-2 Match-on-Chip과 취소 가능 생체인증 이론">
+        <h2>Match-on-Chip 아키텍처와 Cancelable Biometrics</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">8-2</b>8장. 생체인증 · 프라이버시와 재발급 이론</span>
+                <div class="slide-title" role="heading" aria-level="3">왜 생체 템플릿은 절대 서버로 보내면 안 되는가</div>
+              </div>
+              <div class="sec-math-grid">
+                <div class="sec-math-box" data-key="c8-moc">
+                  <h4>Match-on-Chip (FIDO / Secure Enclave 모델)</h4>
+                  <div class="formula">
+                    센서 → [Secure Enclave: 매칭 성공 시 sk 잠금 해제] → Sign<sub>sk</sub>(Challenge) → 서버
+                  </div>
+                  <ul>
+                    <li>생체 템플릿은 <b>단말 보안 칩(SEP/TEE) 내부 메모리</b>에만 암호화 저장, OS 커널이나 앱도 접근 불가</li>
+                    <li>앱·서버는 생체 데이터를 전혀 받지 않고, <b>로컬 검증으로 언락된 개인키의 전자서명</b>만 검증</li>
+                    <li>서버 DB가 해킹당해도 유출될 생체 정보가 원천적으로 존재하지 않음</li>
+                  </ul>
+                </div>
+                <div class="sec-math-box" data-key="c8-fuzzy">
+                  <h4>Fuzzy Extractors &amp; Cancelable Biometrics</h4>
+                  <div class="formula">
+                    Gen(w) → (R, P) &nbsp;|&nbsp; Rep(w', P) = R &nbsp; iff &nbsp; d(w, w') ≤ t
+                  </div>
+                  <ul>
+                    <li><b>Fuzzy Extractor</b>: 오류정정코드(ECC: BCH/Reed-Solomon)와 Helper Data <code>P</code>를 이용해 노이즈가 있는 생체 <code>w'</code>에서 <b>정확히 동일한 암호키 R</b>을 복원</li>
+                    <li><b>Cancelable Biometrics</b>: 비가역 변환 함수 <code>T<sub>k</sub>(w)</code>(BioHashing 등)를 적용 → 유출 시 파라미터 <code>k</code>만 바꿔 새 템플릿 재발급(연구·특수 분야 적용)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c8-moc:box">생체정보는 유출되면 평생 바꿀 수 없기 때문에(Irrevocability), 현대 보안의 철칙은 <b>Match-on-Chip(로컬 매칭)</b>입니다. 아이폰의 Secure Enclave나 안드로이드 StrongBox 안에서만 지문·안면을 대조하고, 성공하면 그 칩 안에 봉인된 개인키로 서버의 Challenge에 서명만 해 보냅니다. <mark>즉, 네트워크 위를 오가는 것은 지문이 아니라 공개키 서명입니다.</mark></p>
+          <p data-cue="c8-fuzzy:box">학계에서는 노이즈가 있는 생체 입력에서 아예 오류정정코드(Error-Correcting Code)를 통해 결정적 암호키를 뽑아내는 <b>Fuzzy Extractor</b>나, 비가역 변환 파라미터를 바꿔 유출 시 재발급이 가능하게 하는 <b>Cancelable Biometrics</b> 이론도 발전해 왔습니다.</p>
+        </div>
+      </section>
+
+      <!-- 8-3. 공격 모델: 위변조(PAD), 딥페이크, 대체 수단 우회 -->
+      <section id="c8-s3" data-title="8-3 공격 모델: 스푸핑(PAD), 딥페이크, 대체 수단">
+        <h2>공격 모델: 생체 위변조(Presentation Attack)와 Fallback 약한 고리</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">8-3</b>8장. 생체인증 · 위협 분석</span>
+                <div class="slide-title" role="heading" aria-level="3">센서를 속이는 위변조 공격과 대체 PIN 우회 문제</div>
+              </div>
+              <div class="sec-proto is-3" data-key="c8-attacks">
+                <div class="sec-step">
+                  <span class="step-no">공격 1 · 물리 복제</span>
+                  <b>Presentation Attack (Spoofing)</b>
+                  <p>잔류 지문으로 실리콘·젤라틴 위조 지문 제작, 고해상도 3D 마스크·사진으로 2D 안면인식 돌파</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">공격 2 · 디지털 주입</span>
+                  <b>Injection &amp; 딥페이크</b>
+                  <p>비대면 KYC(eKYC)에서 카메라 스트림을 가상 카메라로 가로채 실시간 <b>생성형 AI 딥페이크</b> 영상 주입</p>
+                </div>
+                <div class="sec-step">
+                  <span class="step-no">공격 3 · 우회 경로</span>
+                  <b>Fallback(대체 수단) 붕괴</b>
+                  <p>FRR 때문에 반드시 둬야 하는 <b>대체 PIN/비밀번호</b>가 약하면 공격자는 생체 센서를 건드리지 않고 Fallback으로 직행</p>
+                </div>
+              </div>
+              <div class="sec-mech" data-key="c8-pad">
+                <span class="sec-mech-tag">방어: PAD / Liveness</span>
+                <span><b>ISO/IEC 30107-3</b> 기준의 위변조 탐지(PAD): 3D 구조광(Structured Light)·적외선 깊이 맵·초음파 피하 스캔·혈류(rPPG) 탐지로 살아있는 신체(Liveness) 검증</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c8-attacks:box">생체인증의 위협은 크게 세 갈래입니다. 첫째, 젤라틴 지문이나 3D 마스크 같은 <b>물리적 제시 공격(Presentation Attack)</b>. 둘째, 최근 금융권 비대면 본인확인(eKYC)에서 폭증하는 <b>카메라 파이프라인 주입(Injection) + 실시간 딥페이크</b> 공격. 셋째, 물리적 강제(수면 중 지문 접촉)와 <b>취약한 대체 PIN 우회</b>입니다.</p>
+          <p data-cue="c8-pad:box">따라서 단순 2D RGB 카메라 기반 안면인식은 보안 인증으로 절대 신뢰해서는 안 되며, <mark>ISO/IEC 30107-3 표준에 부합하는 하드웨어 기반 3D 깊이·적외선·초음파 Liveness 탐지(PAD)</mark> 여부가 보안 등급을 가릅니다.</p>
+        </div>
+      </section>
+
+      <!-- 8-4. 장단점·한계점 및 컨설팅 설계 기준 -->
+      <section id="c8-s4" data-title="8-4 장단점 · 한계점 및 설계 기준">
+        <h2>장단점 · 한계점 및 컨설팅 설계 기준</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">8-4</b>8장. 생체인증 · 종합 평가</span>
+                <div class="slide-title" role="heading" aria-level="3">생체정보는 '비밀번호'가 아니라 '로컬 키 잠금 해제기'다</div>
+              </div>
+              <div class="sec-grid">
+                <div class="sec-card is-pro" data-key="c8-pro">
+                  <div class="sec-card-head"><span>장점</span><span class="sec-badge">PROS</span></div>
+                  <ul>
+                    <li>기억 부담 0, 숄더서핑 불가, 현존 최고의 사용자 경험(UX)</li>
+                    <li>Match-on-Chip(Secure Enclave) 결합 시 서버 유출 위험 제로</li>
+                    <li>타인에게 공유·양도하기 어려워 계정 공유 억제</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-con" data-key="c8-con">
+                  <div class="sec-card-head"><span>단점</span><span class="sec-badge">CONS</span></div>
+                  <ul>
+                    <li>환경·신체 변화(상처·습기·조명)에 따른 FRR 발생</li>
+                    <li>실패 대비 대체 수단(PIN/PW)이 전체 보안 상한선을 제약</li>
+                  </ul>
+                </div>
+                <div class="sec-card is-limit" data-key="c8-limit">
+                  <div class="sec-card-head"><span>근본 한계</span><span class="sec-badge">LIMIT</span></div>
+                  <ul>
+                    <li><b>변경 불가능성(Irrevocability)</b> — 중앙 서버 저장·유출 시 평생 회복 불가</li>
+                    <li>물리적 강제(수면·강압) 및 고도화된 딥페이크/주입 공격 위협</li>
+                  </ul>
+                  <p class="sec-sub">컨설팅 기준: 생체 원본 서버 저장 절대 금지, OS BiometricPrompt + 하드웨어 키 서명 연동 필수</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="c8-pro:box">생체인증은 그 자체를 서버에 보내는 비밀번호로 쓰는 순간 최악의 보안 사고로 이어지지만, 기기 내부 개인키를 여는 <b>로컬 잠금 해제 수단</b>으로 쓰면 최고의 UX와 보안을 동시에 얻습니다.</p>
+          <p data-cue="c8-con:box">실무에서는 앱 개발자가 <code>BiometricPrompt</code> 성공 콜백(boolean <code>true</code>)만 믿는 실수(Frida 후킹으로 즉시 우회됨)를 반드시 막고, <b>CryptoObject(하드웨어 키 서명)</b>를 강제해야 합니다.</p>
+          <p data-cue="c8-limit:box">이제 이 기기 내부의 개인키가 단순한 웹사이트 로그인을 넘어 신분증과 디지털 자산 자체를 소유하는 9장의 <b>전자지갑(DID / Web3 / MPC)</b>으로 확장됩니다.</p>
+          <p class="meta"><time datetime="2026-11-27">2026-11-27</time> · 8장 심화 초안</p>
+        </div>
+      </section>
+
+      <nav class="sec-nav-bar" aria-label="장 이동">
+        <a href="/column/security/auth/ch7-pattern-pin.html">← 7장. 패턴인증과 6자리 PIN</a>
+        <a href="/column/security/auth/ch9-wallet.html">9장. 전자지갑 →</a>
+      </nav>
+    </div>
+  </article>
+</body>
+
+</html>

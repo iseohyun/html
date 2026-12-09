@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, Firebase, Firestore, 관리자 페이지, 보안 규칙, isAdmin, RBAC">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>관리자 페이지 권한 설계: 서비스 연동 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+</head>
+
+<body>
+  <tags>Firebase, Firestore, 관리자 페이지, 권한 관리, 보안 규칙, isAdmin</tags>
+  <article>
+    <div class="simple-box">
+      <strong>작성 중(초안)</strong> · 별도 백엔드 서버 없이 정적 웹 앱에서 안전한 관리자 페이지 권한을 구현하기 위한 Firestore 보안 규칙과 콘솔 등록 방법입니다.
+      출시 체크리스트 기준은 <a href="#/sh-standard/service-launch/ch4.md">Web Service Open 4장(데이터)</a>를 참고하세요.
+    </div>
+
+    <h1>핵심 아이디어: <code>admins/{uid}</code> 명부 분리</h1>
+    <ul>
+      <li>클라이언트(브라우저) 코드만으로 관리자 여부를 검사하면 누구나 개발자 도구로 우회할 수 있습니다.</li>
+      <li>대신 Firestore에 <code>admins</code> 컬렉션을 두고, <strong>쓰기 권한을 <code>if false</code>로 완전히 차단</strong>합니다.</li>
+      <li>관리자 등록·해제는 오직 Firebase 콘솔(또는 Admin SDK)에서 수동으로만 수행하고, 보안 규칙의 <code>isAdmin()</code> 헬퍼가 해당 UID 문서 존재 여부를 검증합니다.</li>
+    </ul>
+
+    <h1>Firestore 보안 규칙 예시</h1>
+    <p><strong>Firestore &gt; 규칙</strong> 탭에 아래 패턴을 적용하고 게시합니다.</p>
+    <pre><code class="language-javascript">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. 관리자 권한 확인 헬퍼 함수
+    // 로그인된 사용자의 UID가 /admins/{uid} 에 존재하는지 검사
+    function isAdmin() {
+      return request.auth != null
+        &amp;&amp; exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // 2. 관리자 명부 컬렉션
+    // 클라이언트는 본인 여부 확인을 위해 읽기만 가능, 쓰기/수정은 전면 차단
+    match /admins/{adminId} {
+      allow read: if request.auth != null &amp;&amp; request.auth.uid == adminId;
+      allow write: if false;
+    }
+
+    // 3. 건의사항·문의 컬렉션 (사용자 본인 + 관리자 전체 접근)
+    match /suggestions/{userId} {
+      // 일반 사용자는 본인 UID 문서만 접근 (비로그인 게스트 패턴 사용 시 접두어 검증)
+      allow read, write: if (request.auth != null &amp;&amp; request.auth.uid == userId)
+                          || (request.auth == null &amp;&amp; userId.matches('^GUEST_.*'));
+
+      // 관리자는 모든 사용자의 건의사항 조회 및 답변 작성 가능
+      allow read, write: if isAdmin();
+    }
+
+    // 4. 사용자 개인 설정 및 서브컬렉션
+    match /users/{uid} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+
+      match /progress/{document=**} {
+        allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+      }
+
+      match /study_stats/{document=**} {
+        allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+      }
+    }
+  }
+}</code></pre>
+
+    <div class="simple-box">
+      <strong>보안 참고:</strong> 비로그인 게스트(<code>GUEST_*</code>) 패턴은 문서 ID를 추측하면 타인이 읽고 쓸 수 있으므로, 민감하지 않은 임시 데이터에만 사용하거나 Firebase <strong>익명 로그인(Anonymous Auth)</strong>으로 대체하는 것이 안전합니다.
+    </div>
+
+    <h1>콘솔에서 관리자 UID 문서 추가하기</h1>
+    <ol>
+      <li>관리자로 지정할 계정으로 먼저 서비스에 한 번 로그인하여 <strong>Authentication &gt; 사용자</strong> 목록에서 해당 계정의 <code>사용자 UID</code>를 복사합니다.</li>
+      <li><strong>Firestore &gt; 데이터</strong> 탭에서 <strong>+ 컬렉션 시작</strong>을 클릭합니다.</li>
+      <li>컬렉션 ID에 <code>admins</code>를 입력하고 <strong>다음</strong>을 누릅니다.</li>
+      <li>문서 ID에 복사한 <code>사용자 UID</code>를 붙여 넣습니다.</li>
+      <li>필드가 필요 없으면 필드 입력 행 우측의 <code>(-)</code> 버튼을 눌러 빈 필드를 삭제한 뒤 <strong>저장</strong>합니다.</li>
+    </ol>
+  </article>
+</body>
+
+</html>

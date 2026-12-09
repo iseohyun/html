@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!--
+  @file sh-standard/webapp-common-gui/overview.html
+  @module sh-standard/webapp-common-gui
+  @description WebApp Common GUI 「한눈에 보기」 견본과 규칙. 기간 막대 · 지도 · 그달 목록 · 1년 보기가 한 상태(달 · 지역 · 거르기 · 고른 항목)를 같이 쓴다.
+    규칙 원문은 rules/overview.md 이고, 이 문서는 그 글과 표를 그대로 옮기고 견본을 붙인 것이다.
+    견본의 동작과 헤더 필터, 레일의 「미리보기 설정」은 /modules/features/common-gui-demo.js 가 맡는다.
+-->
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, WebApp Common GUI, 한눈에 보기, 지도, 1년 보기">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>한눈에 보기: WebApp Common GUI - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+
+  <!-- 이 묶음 전용 스타일: 모든 선택자가 .cg 아래로 묶여 있어 다른 문서에 영향을 주지 않는다 -->
+  <link rel="stylesheet" href="/modules/features/common-gui-demo.css">
+</head>
+
+<body>
+  <article>
+    <div class="cg cg-doc" data-cg-page="overview">
+
+    <section id="ov-sample">
+      <h1>견본</h1>
+      <div class="prose">
+        <p class="lead">기간이 있고 장소가 있는 자료(행사, 여행 일정, 예약 …)를 <b>어디서 · 언제 · 무엇이</b> 한 화면에서 보는 구성입니다. 지도는 어디에 몰렸는지, 1년 보기는 언제 몰렸는지, 목록은 그것이 무엇인지 보여 주고, 셋은 한 상태를 같이 씁니다. 하나에서 고르면 나머지가 따라 바뀝니다.</p>
+      </div>
+      <span class="sample-label">견본 · 예시 데이터 · 기준일 2026-11-13 · 헤더 필터를 따릅니다 · 달을 옮기고, 지역 · 목록 · 1년 보기 칸을 눌러 보세요</span>
+      <div class="ov" id="ovRoot">
+        <div class="ov-bar">
+          <button type="button" class="ov-icon" data-ov="prev" aria-label="앞 달"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="ov-period" id="ovPeriod" data-ov="picker" aria-label="달 고르기"></button>
+          <button type="button" class="ov-icon" data-ov="next" aria-label="다음 달"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          <button type="button" class="text-btn" id="ovToday" data-ov="today">이번 달</button>
+          <button type="button" class="ov-icon ov-fix" id="ovFix" data-ov="fix" aria-pressed="false" aria-label="지도 고정"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3zM9 3v15M15 6v15"/></svg></button>
+        </div>
+        <div class="ov-picker" id="ovPicker" hidden></div>
+        <div class="ov-body">
+          <div class="ov-map">
+            <svg id="ovMapSvg" viewBox="0 0 480 530" role="img" aria-label="그달 지역별 항목 수 지도"></svg>
+            <div class="ov-map-key" id="ovMapKey"></div>
+          </div>
+          <div class="ov-side">
+            <div class="ov-list-head" id="ovListHead"></div>
+            <div class="ov-list" id="ovList"></div>
+          </div>
+        </div>
+        <div class="state-line yg-note" id="ovNote">1년 보기의 칸을 누르면 그날의 알림이 여기에 나옵니다.</div>
+        <div class="ov-years yg-list" id="ovYears"></div>
+        <div class="ov-src">출처: 예시 데이터(이 견본에서 만든 것) · 한국 공휴일 · 일본 공휴일(예시) · 2026-11-13 기준. 지도: KoreaEvent의 시도 경계를 줄인 것. 색이 없는 곳도 일정이 없다는 뜻은 아닙니다.</div>
+      </div>
+
+<div class="port-note"><b>사이트 이식판 안내</b> 이 사이트의 주소는 문서 위치를 가리키므로, 견본은 상태(달 · 지역 · 고른 항목)를 주소에 담지 않고 화면 안에서만 바꿉니다. 「지도 고정」은 사이트 헤더에 버튼을 걸 수 없어 기간 막대 오른쪽에 같은 동작의 단추로 두었습니다. 단추는 본문 폭이 900px보다 좁아 지도와 목록이 쌓였을 때만 보입니다. 지역은 헤더 필터의 지역과 같은 값이라 다른 견본 문서와 함께 바뀝니다.</div>
+    </section>
+
+    <section id="ov-intro">
+      <h1>쓰는 자리</h1>
+      <div class="prose"><p>헤더 탭으로 달력 · 리스트 · 지도를 따로 보는 기본 구성은 그대로 둡니다. 「한눈에 보기」는 그 옆에 탭 하나로 더하거나, 그 앱의 주 화면으로 씁니다. 아래 「같이 쓰는 상태」의 규칙은 탭으로 나뉜 구성에도 그대로 적용합니다.</p></div>
+    </section>
+
+    <section id="ov-structure">
+      <h1>구성</h1>
+      <pre class="shell">OverviewView
+├─ PeriodBar              본문 맨 위에 붙어 따라옴
+│  ├─ 기간                [‹ 2026년 12월 ›], 누르면 달 고르기 판
+│  └─ 이번 달             지금 달로 돌아옴
+├─ MonthPicker            (펼침) 연도 ‹ › · 12달과 달마다 건수 · 닫기
+├─ OverviewBody
+│  ├─ MapCard             「지도」 문서의 지도. 그달 지역별 수
+│  └─ MonthList           그달 항목 목록
+├─ YearView               「달력」 문서의 1년 보기
+└─ SourceLine             층마다 출처 · 이용 조건 · 기준일</pre>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>부분</th><th>내용</th><th>동작</th></tr></thead>
+          <tbody>
+            <tr><td>기간 막대</td><td>가운데에 「2026년 12월」과 양옆 꺾쇠, 오른쪽에 「이번 달」.</td><td>스크롤해도 본문 맨 위에 붙어 있음. 꺾쇠는 앞뒤 달로. 「이번 달」은 지금 달이면 흐리게 잠금.</td></tr>
+            <tr><td>달 고르기 판</td><td>연도와 양옆 꺾쇠, 3×4 달 단추. 달 단추 아래에 그달 건수를 작게.</td><td>기간 글자를 누르면 기간 막대 아래로 펼침. 달을 누르면 그달로 가고 닫힘. 지금 보는 달은 채운 모양, 이번 달은 테두리. 필터 판 · 설정 판과 같은 자리라 한 번에 하나만.</td></tr>
+            <tr><td>지도</td><td>지역마다 그달 항목 수를 밀도 색으로(항목이 적은 자료는 항목 색). 고른 지역은 굵은 경계.</td><td>지역을 누르면 고르고, 다시 누르면 풂.</td></tr>
+            <tr><td>그달 목록</td><td>그달과 기간이 겹치는 항목. 머리에 「12월 · 38건」과 고른 지역.</td><td>항목을 누르면 고름.</td></tr>
+            <tr><td>1년 보기</td><td>지금 보는 달의 해와 그다음 해. 지금 보는 달의 월 글자는 굵게.</td><td>월 글자를 누르면 그달로, 칸을 누르면 그날 알림.</td></tr>
+            <tr><td>출처 줄</td><td>「달력」 문서의 「일정 층」 출처 줄.</td><td>없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ov-state">
+      <h1>같이 쓰는 상태</h1>
+      <div class="prose"><p>셋이 같이 쓰는 상태는 아래 넷뿐입니다. 셋 중 누가 바꾸든 이 값을 바꾸고, 그리기는 이 값에서 다시 합니다. 화면 안에 따로 기억해 둔 복사본을 두지 않습니다.</p></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>상태</th><th>값</th><th>주소</th><th>처음 값</th></tr></thead>
+          <tbody>
+            <tr><td>기간</td><td>달(<code>YYYY-MM</code>)</td><td>경로 끝(<code>#/events/2026-12</code>)</td><td>이번 달</td></tr>
+            <tr><td>지역</td><td>지역 코드 하나 또는 없음</td><td><code>?region=40</code></td><td>없음</td></tr>
+            <tr><td>거르기</td><td>헤더 필터의 값(분류 · 기간 길이 · 검색어 …)</td><td>필터 값과 같은 방식(「화면」 문서)</td><td>없음</td></tr>
+            <tr><td>고른 항목</td><td>항목 <code>id</code> 또는 없음</td><td><code>?item=…</code></td><td>없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <ul>
+          <li>주소를 그대로 복사해 보내면 받은 사람도 같은 달 · 지역 · 거르기 · 항목을 봅니다. 헤더의 「페이지 공유」가 이 주소를 복사합니다.</li>
+          <li>달을 옮겨도 지역과 거르기는 남고, 고른 항목은 그달에 없으면 풉니다.</li>
+          <li>브라우저 뒤로 가기로 앞의 상태로 돌아옵니다. 기간을 바꿀 때만 기록을 남기고, 지역 · 항목을 고를 때는 기록을 바꾸기만 합니다(<code>replaceState</code>). 뒤로 가기를 여러 번 눌러야 화면을 떠나는 일이 없게 하기 위해서입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ov-links">
+      <h1>서로 바꾸는 규칙</h1>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>어디서</th><th>무엇을 하면</th><th>지도</th><th>그달 목록</th><th>1년 보기</th></tr></thead>
+          <tbody>
+            <tr><td>기간 막대 · 달 고르기</td><td>달을 바꿈</td><td>그달 수로 다시 칠함</td><td>그달 항목으로</td><td>지금 달 글자를 옮김. 해가 바뀌면 두 장도 옮김</td></tr>
+            <tr><td>지도</td><td>지역을 고름</td><td>고른 지역을 굵게</td><td>그 지역 항목만</td><td>그 지역 항목으로 다시 셈</td></tr>
+            <tr><td>그달 목록</td><td>항목을 고름</td><td>그 위치로 옮겨 감(이미 화면 안이면 배율 그대로)</td><td>그 줄을 강조</td><td>그 항목의 칸을 표시</td></tr>
+            <tr><td>1년 보기</td><td>월 글자를 누름</td><td>그달로</td><td>그달로</td><td>지금 달 글자를 옮김</td></tr>
+            <tr><td>1년 보기</td><td>칸을 누름</td><td>그달로</td><td>그달로</td><td>그날 알림을 띄움</td></tr>
+            <tr><td>헤더 필터</td><td>거르기를 바꿈</td><td>다시 칠함</td><td>다시 거름</td><td>다시 셈</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><b>한 항목으로 건너가기</b>: 목록 안의 「다른 회차」나 알림의 항목 이름을 누르면 그 항목의 달로 옮기고, 목록에서 그 줄을 가운데로 부드럽게 스크롤해 잠깐(1.5초) 강조합니다. 거르기나 더 보기 한도에 걸려 줄이 안 보이면 「거르기 때문에 목록에 없습니다」처럼 이유를 알립니다.</li>
+          <li>상태가 바뀌면 그리기는 한 번에 모아 합니다. 같은 틀(한 프레임) 안에서 여러 값이 바뀌어도 세 부분을 한 번씩만 그립니다.</li>
+          <li>바뀌지 않은 부분은 다시 그리지 않습니다. 예: 같은 해 안에서 달만 바뀌면 1년 보기는 월 글자 표시만 바꿉니다. 지도는 바탕(경계 경로)을 크기가 같으면 그대로 두고 칠만 바꿉니다.</li>
+        </ul>
+      </div>
+      <div class="note">견본은 예시가 열두 건뿐이라 상태가 바뀔 때마다 세 부분을 모두 다시 그립니다. 지도에서 고른 항목의 지역은 점선 경계로 표시합니다(흉내: 실제 지도는 그 위치로 옮겨 감).</div>
+    </section>
+
+    <section id="ov-count">
+      <h1>세는 범위</h1>
+      <div class="prose"><p>세 부분은 같은 자료를 보지만 세는 조건이 조금씩 다릅니다. 고른 것이 다른 부분의 비교 대상을 지우지 않게 하기 위해서입니다.</p></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>부분</th><th>기간</th><th>지역</th><th>거르기</th></tr></thead>
+          <tbody>
+            <tr><td>지도의 색</td><td>그달</td><td><b>빼고 셈</b> — 한 지역을 골라도 다른 지역이 0으로 보이지 않게</td><td>걸어서 셈</td></tr>
+            <tr><td>그달 목록</td><td>그달과 겹치는 항목</td><td>걸어서 셈</td><td>걸어서 셈</td></tr>
+            <tr><td>1년 보기</td><td><b>빼고 셈</b> — 그해 전체</td><td>걸어서 셈</td><td>걸어서 셈</td></tr>
+            <tr><td>달 고르기의 달별 건수</td><td>그달</td><td>걸어서 셈</td><td>걸어서 셈</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <ul>
+          <li>그달과 「겹친다」는 것은 항목의 시작일이 그달 말일 이전이고 종료일이 그달 1일 이후라는 뜻입니다.</li>
+          <li>1년 보기의 14일보다 긴 항목 처리는 「달력」 문서의 밀도 색을 따릅니다. 지도와 목록에서는 기간 전체로 셉니다.</li>
+          <li>지역 순위(그달 지역별 수를 많은 순으로)를 보여 줄 때도 지도의 색과 같은 조건으로 셉니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ov-list">
+      <h1>그달 목록</h1>
+      <div class="prose"><p>「리스트」 문서의 표를 따르되, 이 화면에서는 아래를 정합니다.</p></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>항목</th><th>규칙</th></tr></thead>
+          <tbody>
+            <tr><td>순서</td><td>큰 항목 먼저, 그다음 시작일, 같으면 이름.</td></tr>
+            <tr><td>한 줄</td><td>기간(<code>12.3 – 12.25</code>, 하루면 날짜 하나) · 지역 · 이름 · 링크 아이콘. 큰 항목은 이름 앞에 ★. 진행 중인 항목은 상태 배지.</td></tr>
+            <tr><td>이름</td><td>단어 단축이 켜져 있으면 줄인 이름, 마우스를 올리면 원래 이름. 나라말이 둘인 자료는 설정의 「이름 언어」로 고름.</td></tr>
+            <tr><td>링크</td><td>공식 링크가 있으면 이름을 링크로. 다른 링크가 여럿이면 이름 옆 아이콘을 눌러 줄 아래 서랍으로 펼침.</td></tr>
+            <tr><td>회차</td><td>같은 항목의 다른 해 회차가 있으면 회차 아이콘. 누르면 회차 목록 서랍, 회차를 누르면 그 달로 건너감. 그 회차에 링크가 없으면 가까운 회차의 링크를 「2025년」 표시와 함께 빌려 씀.</td></tr>
+            <tr><td>많을 때</td><td>「리스트」 문서의 더 보기. 달이나 거르기를 바꾸면 처음 수로.</td></tr>
+            <tr><td>빈 상태</td><td>「12월에는 이 조건의 항목이 없습니다」와 거르기 풀기 단추.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ov-layout">
+      <h1>배치</h1>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>상자 폭</th><th>배치</th></tr></thead>
+          <tbody>
+            <tr><td>900px 이상</td><td>지도(왼쪽, 폭 55%)와 그달 목록(오른쪽)을 나란히. 목록은 지도 카드 높이(550px) 안에서만 세로 스크롤. 1년 보기는 그 아래 전체 폭.</td></tr>
+            <tr><td>900px 미만</td><td>지도 → 그달 목록 → 1년 보기를 위아래로 쌓음. 지도 높이는 창 높이의 45%(최소 280px, 최대 420px). 헤더에 「지도 고정」이 나옴(「지도」 문서).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><b>지도 고정을 켜면</b>: 지도는 헤더 아래에 붙어(<code>position: sticky</code>) 남고, 그달 목록 상자는 「창 높이 − 헤더 − 기간 막대 − 지도」 높이로 잘라 그 안에서만 넘깁니다. 1년 보기는 목록 상자 아래에 이어지고, 페이지를 밀면 고정된 지도 아래로 지나갑니다.</li>
+          <li><b>지도 고정을 끄면</b>: 목록 상자의 높이를 자르지 않고 페이지째 스크롤합니다.</li>
+        </ul>
+        <h2>폭 기준은 한 곳에</h2>
+        <p>배치를 바꾸는 폭 기준은 창이 아니라 <b>그 부분이 놓인 상자의 폭</b> 으로 정합니다(<code>container-type: inline-size</code>와 <code>@container</code>). 사이드바를 여닫아 본문 폭이 바뀌어도 맞게 바뀝니다.</p>
+        <ul>
+          <li>기준값은 이름을 붙여 한 파일(스타일의 맨 위 또는 설정 파일)에 모읍니다: 나란히 놓기 900px, 1년 보기 반년 나누기 560px, 범례 · 출처 숨기기 600px.</li>
+          <li>스크립트가 폭에 따라 다르게 동작해야 하면(예: 반년 나누기에 맞춰 다시 그리기) 숫자를 다시 적지 않습니다. 상자에 <code>ResizeObserver</code>를 걸고 같은 이름의 기준값을 읽어 씁니다.</li>
+          <li>「화면」 문서의 960px(레일 · 패널을 서랍으로)은 화면 틀의 기준이라 창 폭으로 둡니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ov-leave">
+      <h1>화면을 떠날 때</h1>
+      <div class="prose"><p>이 화면은 자료를 늦게 받고(층, 경계, 도로 칸) 바깥에 무언가를 겁니다(헤더 버튼, 문서 리스너, 크기 관찰자, 타이머). 아래를 지킵니다.</p></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>규칙</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>아직 이 화면인지</td><td>자료를 받은 뒤 그리기 전에, 그리려는 상자가 아직 문서에 붙어 있는지와 지금 화면이 이 화면인지 확인합니다. 아니면 그리지 않습니다. 앞 화면의 늦게 도착한 자료가 지금 화면을 덮는 것을 막습니다.</td></tr>
+            <tr><td>화면마다 새 상자</td><td>화면을 옮길 때 앞 화면의 상자를 비워 다시 쓰지 않고, 새 상자를 만들어 그립니다. 앞 화면의 늦은 그리기는 떨어져 나간 상자에 그려지고 끝납니다.</td></tr>
+            <tr><td>정리 목록</td><td>문서 · 창 · 헤더에 건 리스너, <code>ResizeObserver</code> · <code>matchMedia</code> 구독, 타이머, 지도 API 객체를 걸 때 정리 목록에 함께 넣고, 화면을 떠날 때 한꺼번에 풉니다. 헤더에 건 「지도 고정」 버튼 · 기간 표시도 이때 치웁니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ov-decided">
+      <h1>확정한 값</h1>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>항목</th><th>결정</th></tr></thead>
+          <tbody>
+            <tr><td>구성</td><td>기간 막대 + 지도 · 그달 목록 + 1년 보기 + 출처 줄</td></tr>
+            <tr><td>같이 쓰는 상태</td><td>기간(달) · 지역 · 거르기 · 고른 항목 넷. 모두 주소에</td></tr>
+            <tr><td>세는 범위</td><td>지도는 지역을 빼고, 1년 보기는 기간을 빼고 셈</td></tr>
+            <tr><td>목록 순서</td><td>큰 항목 먼저, 그다음 시작일</td></tr>
+            <tr><td>배치</td><td>상자 폭 900px 이상이면 지도와 목록을 나란히, 아래에 1년 보기. 그 아래는 쌓고 지도 고정을 씀</td></tr>
+            <tr><td>폭 기준</td><td>상자 폭(<code>@container</code>). 기준값은 이름을 붙여 한 곳에</td></tr>
+            <tr><td>떠날 때</td><td>그리기 전에 아직 이 화면인지 확인, 화면마다 새 상자, 건 것은 정리 목록으로 한꺼번에 풂</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+  </article>
+
+  <!-- 견본 동작 · 헤더 필터 · 레일 「미리보기 설정」 (방문할 때마다 다시 실행된다) -->
+  <script src="/modules/features/common-gui-demo.js"></script>
+</body>

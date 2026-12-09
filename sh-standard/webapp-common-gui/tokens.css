@@ -1,4 +1,4 @@
-/* WebApp Common GUI 토큰 · v0.5.4 (빌드 20261114v2)
+/* WebApp Common GUI 토큰 · v0.6.0
    컴포넌트는 색 값을 직접 쓰지 않고 아래 역할 이름만 쓴다. 뜻과 쓰이는 곳은 design/01-화면.md 의 「색과 테마」「토큰 목록」.
    - 맨 위 :root            밝은 값이자 기본값
    - prefers-color-scheme   기기 설정이 어두울 때 (테마를 「시스템」으로 두었을 때)
@@ -15,6 +15,9 @@
   --scrim: rgba(20, 24, 22, 0.42);
   --day-sun: #b3261e;
   --day-sat: #2456a6;
+  --heat: #e8590c;              /* 1년 보기 · 지도의 많고 적음 */
+  --hol-1: var(--day-sun);      /* 공휴일 층: 첫째 나라 */
+  --hol-2: #2f7be5;             /* 공휴일 층: 둘째 나라 */
 
   --font-body: 'IBM Plex Sans KR', 'Malgun Gothic', '맑은 고딕', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', 'D2Coding', Consolas, monospace;
@@ -42,6 +45,7 @@
     --bg: #141615; --surface: #1c1f1e; --sunken: #0f1110; --line: #303533;
     --fg: #e8ebe9; --muted: #9aa39f; --active: #2c312f; --scrim: rgba(0, 0, 0, 0.6);
     --day-sun: #f0958d; --day-sat: #8fb4ef;
+    --heat: #ff8a4c; --hol-2: #7fb0f5;
     color-scheme: dark;
   }
 }
@@ -49,6 +53,7 @@
   --bg: #141615; --surface: #1c1f1e; --sunken: #0f1110; --line: #303533;
   --fg: #e8ebe9; --muted: #9aa39f; --active: #2c312f; --scrim: rgba(0, 0, 0, 0.6);
   --day-sun: #f0958d; --day-sat: #8fb4ef;
+  --heat: #ff8a4c; --hol-2: #7fb0f5;
   color-scheme: dark;
 }
 /* 설정에서 고르는 기본 테마 네 가지. 보는 사람의 시스템 설정보다 우선한다. */
@@ -56,24 +61,28 @@
   --bg: #f5f6f5; --surface: #ffffff; --sunken: #e9eceb; --line: #d5dad7;
   --fg: #1b1e1d; --muted: #5c6461; --active: #dce1de; --scrim: rgba(20, 24, 22, 0.42);
   --day-sun: #b3261e; --day-sat: #2456a6;
+  --heat: #e8590c; --hol-2: #2f7be5;
   color-scheme: light;
 }
 :root[data-skin="dark"] {
   --bg: #141615; --surface: #1c1f1e; --sunken: #0f1110; --line: #303533;
   --fg: #e8ebe9; --muted: #9aa39f; --active: #2c312f; --scrim: rgba(0, 0, 0, 0.6);
   --day-sun: #f0958d; --day-sat: #8fb4ef;
+  --heat: #ff8a4c; --hol-2: #7fb0f5;
   color-scheme: dark;
 }
 :root[data-skin="gray"] {
   --bg: #e6e6e6; --surface: #f3f3f3; --sunken: #d6d6d6; --line: #bcbcbc;
   --fg: #1f1f1f; --muted: #575757; --active: #c8c8c8; --scrim: rgba(0, 0, 0, 0.45);
   --day-sun: #1f1f1f; --day-sat: #575757;
+  --heat: #1f1f1f; --hol-2: #8a8a8a;
   color-scheme: light;
 }
 :root[data-skin="navy"] {
   --bg: #0f1b2d; --surface: #16263d; --sunken: #0a1322; --line: #2a3d5a;
   --fg: #e6edf7; --muted: #9db0c9; --active: #233652; --scrim: rgba(0, 0, 0, 0.6);
   --day-sun: #ff9d94; --day-sat: #9cc4ff;
+  --heat: #ffa35c; --hol-2: #9cc4ff;
   color-scheme: dark;
 }
 :root { --alert: #d32f2f; }

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>최적화 제어(volatile · inline)와 정적 라이브러리(extern) 빌드 흐름도</title>
+  <desc>상단 좌측은 -O2 최적화의 레지스터 캐싱을 막고 실제 센서 메모리를 매번 읽게 하는 volatile을, 상단 우측은 함수 점프 오버헤드를 없애 성능을 높이는 inline(291 ➔ 247 클럭)을, 하단은 extern 선언과 정적 라이브러리(.lib / .a) 빌드·링크 파이프라인을 보여줍니다.</desc>
+
+  <defs>
+    <filter id="kwb-shadow" x="-2%" y="-3%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="kwb-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="kwb-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#059669"/>
+    </marker>
+    <marker id="kwb-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ==================== [TOP LEFT] volatile ==================== -->
+  <g filter="url(#kwb-shadow)">
+    <rect x="14" y="14" width="460" height="206" rx="12" fill="#ffffff"/>
+    <path d="M14,26 a12,12 0 0,1 12,-12 h436 a12,12 0 0,1 12,12 v24 h-460 z" fill="#fff7ed"/>
+  </g>
+  <rect data-key="kwb-vol" x="14" y="14" width="460" height="206" rx="12" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="28" y="37" font-size="13.5" font-weight="800" fill="#9a3412">① volatile — 컴파일러 최적화(-O1 ~ -Ofast) 강제 제외</text>
+
+  <!-- 일반 변수 (-O2 캐싱 문제) -->
+  <rect x="26" y="58" width="212" height="148" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="38" y="78" font-size="11.2" font-weight="800" fill="#b91c1c">✕ 일반 int sensor (-O2 최적화 시)</text>
+  <rect x="38" y="88" width="82" height="48" rx="6" fill="#ffffff" stroke="#f87171"/>
+  <text x="79" y="107" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">CPU 레지스터</text>
+  <text x="79" y="125" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#dc2626">캐시값 = 1</text>
+
+  <rect x="144" y="88" width="82" height="48" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/>
+  <text x="185" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">센서 메모리</text>
+  <text x="185" y="125" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#0f172a">1 ➔ 9 변화!</text>
+
+  <text x="132" y="116" text-anchor="middle" font-size="13" font-weight="900" fill="#dc2626">≠</text>
+  <text x="38" y="158" font-size="10.1" fill="#7f1d1d">· 코드상 대입이 없으면 재조회 생략</text>
+  <text x="38" y="175" font-size="10.1" font-weight="700" fill="#b91c1c">· 외부 센서 변화를 놓치고 계속 1만 출력!</text>
+  <text x="38" y="193" font-family="'D2Coding', monospace" font-size="9.6" fill="#64748b">기본 옵션 -O0 에선 최적화 안 함</text>
+
+  <!-- volatile 변수 -->
+  <rect x="248" y="58" width="214" height="148" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="260" y="78" font-size="11.2" font-weight="800" fill="#065f46">✓ volatile int sensor = 1;</text>
+  <rect x="260" y="88" width="76" height="48" rx="6" fill="#ffffff" stroke="#059669"/>
+  <text x="298" y="107" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">CPU 조회</text>
+  <text x="298" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">캐싱 금지</text>
+
+  <line x1="338" y1="112" x2="368" y2="112" stroke="#059669" stroke-width="2.2" marker-end="url(#kwb-arr-green)"/>
+  <text x="353" y="104" text-anchor="middle" font-size="8.8" font-weight="800" fill="#059669">매번</text>
+
+  <rect x="372" y="88" width="78" height="48" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="1.5"/>
+  <text x="411" y="107" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">실제 주소</text>
+  <text x="411" y="125" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11" font-weight="800" fill="#065f46">즉시 9 수신!</text>
+
+  <text x="260" y="158" font-size="10.1" fill="#064e3b">· 읽을 때마다 실제 메모리(MMIO) 직행</text>
+  <text x="260" y="175" font-size="10.1" font-weight="700" fill="#065f46">· 임베디드 하드웨어 레지스터 필수 예약어</text>
+  <text x="260" y="193" font-family="'D2Coding', monospace" font-size="9.6" fill="#047857">printf 마다 최신 센서값 정확히 반영</text>
+
+  <!-- ==================== [TOP RIGHT] inline & clock() 실측 ==================== -->
+  <g filter="url(#kwb-shadow)">
+    <rect x="486" y="14" width="460" height="206" rx="12" fill="#ffffff"/>
+    <path d="M486,26 a12,12 0 0,1 12,-12 h436 a12,12 0 0,1 12,12 v24 h-460 z" fill="#eff6ff"/>
+  </g>
+  <rect data-key="kwb-inl" x="486" y="14" width="460" height="206" rx="12" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="500" y="37" font-size="13.5" font-weight="800" fill="#1e3a8a">② inline 함수 — 호출 점프 제거와 clock() 성능 실측</text>
+
+  <rect x="500" y="58" width="206" height="148" rx="8" fill="#0f172a"/>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="10.5" fill="#cbd5e1">
+    <text x="512" y="78"><tspan fill="#c084fc">inline int</tspan> <tspan fill="#93c5fd">add</tspan>(<tspan fill="#67e8f9">int</tspan> a, <tspan fill="#67e8f9">int</tspan> b) {</text>
+    <text x="512" y="96">  <tspan fill="#c084fc">return</tspan> a + b;</text>
+    <text x="512" y="114">}</text>
+    <text x="512" y="140" fill="#86efac">// 호출 위치에 본체를 직접 삽입!</text>
+    <text x="512" y="158" fill="#fde68a">// ⊕ 점프·복귀 오버헤드 제거 (속도↑)</text>
+    <text x="512" y="176" fill="#fca5a5">// ⊖ 코드 중복으로 실행파일 크기↑</text>
+  </g>
+
+  <!-- clock() 벤치마크 막대 비교 -->
+  <rect x="716" y="58" width="216" height="148" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="728" y="78" font-size="11" font-weight="800" fill="#1e293b">clock() 반복 호출 실측 (낮을수록 빠름)</text>
+
+  <text x="728" y="102" font-size="9.8" font-weight="700" fill="#475569">XOR Swap</text>
+  <rect x="794" y="91" width="124" height="14" rx="4" fill="#fca5a5"/>
+  <text x="912" y="102" text-anchor="end" font-family="'D2Coding', monospace" font-size="9.5" font-weight="800" fill="#7f1d1d">349 clk</text>
+
+  <text x="728" y="126" font-size="9.8" font-weight="700" fill="#475569">XOR [Inline]</text>
+  <rect x="794" y="115" width="124" height="14" rx="4" fill="#fdba74"/>
+  <text x="912" y="126" text-anchor="end" font-family="'D2Coding', monospace" font-size="9.5" font-weight="800" fill="#9a3412">349 clk</text>
+
+  <text x="728" y="150" font-size="9.8" font-weight="700" fill="#1e3a8a">일반 Swap</text>
+  <rect x="794" y="139" width="103" height="14" rx="4" fill="#93c5fd"/>
+  <text x="892" y="150" text-anchor="end" font-family="'D2Coding', monospace" font-size="9.5" font-weight="800" fill="#1e3a8a">291 clk</text>
+
+  <text x="728" y="174" font-size="9.8" font-weight="800" fill="#059669">Swap [Inline]</text>
+  <rect x="794" y="163" width="87" height="14" rx="4" fill="#34d399"/>
+  <text x="876" y="174" text-anchor="end" font-family="'D2Coding', monospace" font-size="9.5" font-weight="800" fill="#064e3b">247 clk!</text>
+
+  <text x="824" y="196" text-anchor="middle" font-size="9.6" font-weight="700" fill="#047857">임시변수 Swap + inline 이 최고 성능!</text>
+
+  <!-- ==================== [BOTTOM] extern & 정적 라이브러리 빌드 파이프라인 ==================== -->
+  <g filter="url(#kwb-shadow)">
+    <rect x="14" y="232" width="932" height="174" rx="12" fill="#ffffff"/>
+    <path d="M14,244 a12,12 0 0,1 12,-12 h908 a12,12 0 0,1 12,12 v24 h-932 z" fill="#f5f3ff"/>
+  </g>
+  <rect data-key="kwb-lib" x="14" y="232" width="932" height="174" rx="12" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="28" y="255" font-size="13.5" font-weight="800" fill="#4c1d95">③ extern 예약어와 정적 라이브러리 (.lib / .a) 빌드 · 링크 파이프라인</text>
+  <text x="932" y="255" text-anchor="end" font-size="10.5" font-weight="700" fill="#6d28d9">소스 비공개 배포 · 다중 프로그램 재사용</text>
+
+  <!-- Step 1: 라이브러리 소스 -->
+  <rect x="28" y="278" width="174" height="68" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="115" y="298" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.2" font-weight="800" fill="#0f172a">StaticLib.cpp</text>
+  <text x="115" y="317" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10" fill="#475569">void fnStaticLib() {..}</text>
+  <text x="115" y="335" text-anchor="middle" font-size="9.6" fill="#64748b">원본 구현 코드 (비공개 가능)</text>
+
+  <line x1="204" y1="312" x2="250" y2="312" stroke="#2563eb" stroke-width="2" marker-end="url(#kwb-arr-blue)"/>
+  <text x="227" y="303" text-anchor="middle" font-family="'D2Coding', monospace" font-size="9.5" font-weight="800" fill="#1d4ed8">gcc -c</text>
+
+  <!-- Step 2: 오브젝트 -->
+  <rect x="254" y="278" width="136" height="68" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4"/>
+  <text x="322" y="300" text-anchor="middle" font-family="'D2Coding', monospace" font-size="11.2" font-weight="800" fill="#1e3a8a">StaticLib.o</text>
+  <text x="322" y="320" text-anchor="middle" font-size="10" fill="#334155">기계어 목적 파일</text>
+  <text x="322" y="336" text-anchor="middle" font-size="9.5" fill="#64748b">(Object File)</text>
+
+  <line x1="392" y1="312" x2="444" y2="312" stroke="#2563eb" stroke-width="2" marker-end="url(#kwb-arr-blue)"/>
+  <text x="418" y="303" text-anchor="middle" font-family="'D2Coding', monospace" font-size="9.5" font-weight="800" fill="#1d4ed8">ar rcs</text>
+
+  <!-- Step 3: 정적 라이브러리 아카이브 -->
+  <rect x="448" y="274" width="194" height="76" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="545" y="295" text-anchor="middle" font-size="11.4" font-weight="800" fill="#4c1d95">정적 라이브러리 완성</text>
+  <text x="545" y="315" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.5" font-weight="800" fill="#5b21b6">Linux/gcc: StaticLib.a</text>
+  <text x="545" y="333" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.5" font-weight="800" fill="#1e40af">Windows/VS: StaticLib.lib</text>
+
+  <!-- extern 호출 소스 결합 -->
+  <rect data-key="kwb-ext" x="448" y="358" width="268" height="38" rx="7" fill="#0f172a"/>
+  <text x="582" y="381" text-anchor="middle" font-family="'D2Coding', monospace" font-size="10.4" fill="#cbd5e1"><tspan fill="#fde047">extern</tspan> <tspan fill="#67e8f9">void</tspan> <tspan fill="#93c5fd">fnStaticLib</tspan>(); <tspan fill="#86efac">// 7_04_Extern.cpp</tspan></text>
+
+  <line x1="644" y1="312" x2="736" y2="312" stroke="#059669" stroke-width="2.2" marker-end="url(#kwb-arr-green)"/>
+  <path d="M716,377 L726,377 L726,320 L736,320" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <text x="690" y="302" text-anchor="middle" font-family="'D2Coding', monospace" font-size="9.5" font-weight="800" fill="#059669">gcc -o 링크</text>
+
+  <!-- Step 4: 최종 실행 파일 -->
+  <rect x="740" y="276" width="190" height="72" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="835" y="299" text-anchor="middle" font-family="'D2Coding', monospace" font-size="12" font-weight="800" fill="#065f46">7_04_Extern.exe</text>
+  <text x="835" y="319" text-anchor="middle" font-size="10.2" font-weight="700" fill="#047857">외부 심볼 결합 완료!</text>
+  <text x="835" y="336" text-anchor="middle" font-size="9.6" fill="#334155">코드 노출 없이 배포 · 실행</text>
+</svg>

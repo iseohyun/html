@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Nanum Gothic', sans-serif">
+  <title>상속 없는 데이터 모델링 — struct 데이터와 impl 메서드의 분리 및 수신자 3종</title>
+  <desc>데이터 필드를 담는 struct와 동작을 정의하는 impl 블록의 분리 구조, 그리고 &amp;self, &amp;mut self, self 세 가지 메서드 수신자의 소유권 규칙을 보여줍니다.</desc>
+  <rect width="960" height="440" rx="14" fill="#fcfcfa" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="20" y="20" width="430" height="400" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="235" y="50" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1e3a8a">데이터(struct)와 동작(impl)의 깔끔한 분리</text>
+
+  <rect x="40" y="70" width="390" height="126" rx="9" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+  <text x="58" y="96" font-family="'D2Coding', monospace" font-size="13" font-weight="800" fill="#1d4ed8">#[derive(Debug, Clone)]</text>
+  <text x="58" y="118" font-family="'D2Coding', monospace" font-size="13" font-weight="800" fill="#0f172a">struct Counter { count: u32 }</text>
+  <text x="58" y="146" font-size="11.5" fill="#334155">· C의 struct처럼 순수 메모리 필드 레이아웃만 정의 (가상테이블 오버헤드 0)</text>
+  <text x="58" y="168" font-size="11.5" fill="#334155">· extends 클래스 상속 없음 ➔ 깊은 상속 계층의 결합도 원천 제거</text>
+
+  <rect x="40" y="212" width="390" height="188" rx="9" fill="#0f172a"/>
+  <g font-family="'D2Coding', monospace" font-size="12">
+    <text x="56" y="240" fill="#c084fc">impl <tspan fill="#67e8f9">Counter</tspan> <tspan fill="#cbd5e1">{</tspan></text>
+    <text x="56" y="266" fill="#cbd5e1">  <tspan fill="#c084fc">fn</tspan> <tspan fill="#93c5fd">new</tspan>() -&gt; <tspan fill="#67e8f9">Self</tspan> { <tspan fill="#67e8f9">Self</tspan> { count: <tspan fill="#fde68a">0</tspan> } } <tspan fill="#94a3b8">// 연관 함수(::)</tspan></text>
+    <text x="56" y="292" fill="#cbd5e1">  <tspan fill="#c084fc">fn</tspan> <tspan fill="#93c5fd">get</tspan>(&amp;<tspan fill="#fde047">self</tspan>) -&gt; <tspan fill="#67e8f9">u32</tspan> { <tspan fill="#fde047">self</tspan>.count }   <tspan fill="#86efac">// 읽기 대여</tspan></text>
+    <text x="56" y="318" fill="#cbd5e1">  <tspan fill="#c084fc">fn</tspan> <tspan fill="#93c5fd">inc</tspan>(&amp;<tspan fill="#c084fc">mut</tspan> <tspan fill="#fde047">self</tspan>) { <tspan fill="#fde047">self</tspan>.count += <tspan fill="#fde68a">1</tspan>; } <tspan fill="#c084fc">// 가변 대여</tspan></text>
+    <text x="56" y="344" fill="#cbd5e1">  <tspan fill="#c084fc">fn</tspan> <tspan fill="#93c5fd">into_inner</tspan>(<tspan fill="#fde047">self</tspan>) -&gt; <tspan fill="#67e8f9">u32</tspan> { <tspan fill="#fde047">self</tspan>.count } <tspan fill="#fb923c">// 소비!</tspan></text>
+    <text x="56" y="370" fill="#cbd5e1">}</text>
+  </g>
+
+  <rect x="474" y="20" width="466" height="400" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="707" y="50" text-anchor="middle" font-size="15.5" font-weight="800" fill="#9a3412">메서드 첫 매개변수(self 수신자) 3단계 권한</text>
+
+  <rect x="494" y="72" width="426" height="96" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="514" y="98" font-family="'D2Coding', monospace" font-size="14" font-weight="800" fill="#065f46">① &amp;self  (불변 참조 대여 — 가장 흔함)</text>
+  <text x="514" y="122" font-size="11.8" fill="#334155">· 인스턴스의 필드를 읽기만 할 때 사용 (Python의 읽기 전용 self)</text>
+  <text x="514" y="144" font-size="11.8" fill="#047857">· 호출 뒤에도 원본 인스턴스는 그대로 살아 있음</text>
+
+  <rect x="494" y="182" width="426" height="96" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="514" y="208" font-family="'D2Coding', monospace" font-size="14" font-weight="800" fill="#5b21b6">② &amp;mut self  (가변 참조 대여)</text>
+  <text x="514" y="232" font-size="11.8" fill="#334155">· 인스턴스의 내부 필드를 변경할 때 사용 (호출자 변수도 let mut 필요!)</text>
+  <text x="514" y="254" font-size="11.8" fill="#6d28d9">· 시그니처만 봐도 이 메서드가 상태를 바꾸는지 즉시 파악 가능</text>
+
+  <rect x="494" y="292" width="426" height="108" rx="9" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="514" y="318" font-family="'D2Coding', monospace" font-size="14" font-weight="800" fill="#9a3412">③ self  (소유권 이동 · 소비!)</text>
+  <text x="514" y="342" font-size="11.8" fill="#334155">· 인스턴스 자신을 다른 타입으로 변환하거나 닫아 버릴 때 사용</text>
+  <text x="514" y="366" font-size="11.8" font-weight="700" fill="#c2410c">· 호출 한 번으로 원본이 소멸하므로 "닫힌 연결 재사용"을 컴파일 차단!</text>
+</svg>
