@@ -1,0 +1,341 @@
+/**
+ * @file column/society/slides-society.css
+ * @description 사회·경제 칼럼 보고서 형식 슬라이드 전용 컴포넌트.
+ *   모든 선택자는 .slides-doc 아래로 가두고, 색은 UniPalette 역할 토큰(--sp1~5-fill/ink/mid)과
+ *   테마 토큰(--c-*)만 사용하여 밝은·어두운 테마 및 사용자 팔레트 변경에 자동 대응한다.
+ */
+
+/* ---------- 슬라이드 내부 공통 SVG ---------- */
+.slides-doc .soc-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.slides-doc .soc-svg text {
+  font-family: inherit;
+  fill: var(--c-fg);
+}
+
+.slides-doc .soc-svg .m {
+  fill: var(--c-muted);
+}
+
+.slides-doc .soc-svg .mono {
+  font-family: var(--font-monospace);
+}
+
+/* 슬라이드 하단 전체 폭을 채우는 단일 대형 SVG 상자 (4장 자금 흐름도 등) */
+.slides-doc .soc-full-chart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.slides-doc .soc-full-chart > .soc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- 3단계 수평 체인 (CDO² → CDS → 합성 CDO / 장벽 3종) ---------- */
+.slides-doc .soc-chain {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8cqw;
+  align-items: stretch;
+}
+
+.slides-doc .soc-card {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding: 0.7em 0.85em;
+  border: 1px solid var(--c-line);
+  border-top: 3px solid var(--sp3-mid);
+  border-radius: var(--r-md);
+  background: var(--bg);
+}
+
+.slides-doc .soc-card.is-warn {
+  border-top-color: var(--sp1-mid);
+}
+
+.slides-doc .soc-card.is-safe {
+  border-top-color: var(--sp2-mid);
+}
+
+.slides-doc .soc-card.is-sys {
+  border-top-color: var(--sp4-mid);
+}
+
+.slides-doc .soc-card.is-synth {
+  border-top-color: var(--sp5-mid);
+}
+
+.slides-doc .soc-chain > .soc-card + .soc-card::before {
+  content: '→';
+  position: absolute;
+  left: -1.8cqw;
+  width: 1.8cqw;
+  top: 44%;
+  text-align: center;
+  color: var(--c-muted);
+  font-weight: 700;
+  font-size: 1em;
+}
+
+.slides-doc .soc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+  padding-bottom: 0.28em;
+  border-bottom: 1px solid var(--c-line);
+  font-weight: 700;
+  font-size: 0.9em;
+  line-height: 1.25;
+}
+
+.slides-doc .soc-pill {
+  padding: 0.06em 0.45em;
+  border-radius: var(--r-pill);
+  font-family: var(--font-monospace);
+  font-size: 0.72em;
+  font-weight: 700;
+  background: var(--sp3-fill);
+  color: var(--sp3-ink);
+  white-space: nowrap;
+}
+
+.slides-doc .soc-card.is-warn .soc-pill {
+  background: var(--sp1-fill);
+  color: var(--sp1-ink);
+}
+
+.slides-doc .soc-card.is-safe .soc-pill {
+  background: var(--sp2-fill);
+  color: var(--sp2-ink);
+}
+
+.slides-doc .soc-card.is-sys .soc-pill {
+  background: var(--sp4-fill);
+  color: var(--sp4-ink);
+}
+
+.slides-doc .soc-card.is-synth .soc-pill {
+  background: var(--sp5-fill);
+  color: var(--sp5-ink);
+}
+
+.slides-doc .soc-card ul {
+  padding-left: 1em;
+  list-style: square;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24em;
+  font-size: 0.78em;
+  line-height: 1.38;
+}
+
+.slides-doc .soc-card ul li::marker {
+  color: var(--c-muted);
+}
+
+.slides-doc .soc-card .soc-foot-note {
+  margin-top: auto;
+  padding-top: 0.28em;
+  border-top: 1px dashed var(--c-line);
+  font-size: 0.74em;
+  line-height: 1.3;
+  color: var(--c-muted);
+}
+
+/* ---------- 4단계 연쇄 스트립 (붕괴 시나리오) ---------- */
+.slides-doc .soc-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5cqw;
+  align-items: center;
+}
+
+.slides-doc .soc-step {
+  position: relative;
+  padding: 0.45em 0.65em;
+  border: 1px solid var(--sp1-mid);
+  border-radius: var(--r-md);
+  background: var(--sp1-fill);
+  color: var(--sp1-ink);
+  text-align: center;
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.slides-doc .soc-step small {
+  display: block;
+  margin-top: 0.12em;
+  font-size: 0.8em;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.slides-doc .soc-step + .soc-step::before {
+  content: '→';
+  position: absolute;
+  left: -1.5cqw;
+  width: 1.5cqw;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  color: var(--sp1-mid);
+  font-weight: 700;
+}
+
+/* ---------- 하단 강조 띠 ---------- */
+.slides-doc .soc-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.45em 0.85em;
+  border: 1px solid var(--c-line);
+  border-left: 3px solid var(--sp5-mid);
+  border-radius: var(--r-md);
+  background: var(--c-sunken);
+  font-size: 0.8em;
+  line-height: 1.35;
+}
+
+.slides-doc .soc-bar-tag {
+  flex-shrink: 0;
+  padding: 0.08em 0.5em;
+  border-radius: var(--r-sm);
+  background: var(--sp5-ink);
+  color: var(--sp5-fill);
+  font-family: var(--font-monospace);
+  font-size: 0.78em;
+  font-weight: 700;
+}
+
+/* ---------- 7장 전용: 좌측 Git 브랜치 타임라인 + 우측 3단계 요약 ---------- */
+.slides-doc .soc-story-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 2cqw;
+  align-items: stretch;
+}
+
+.slides-doc .soc-graph-box {
+  position: relative;
+  min-height: 0;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  padding: 0.35em 0.5em;
+  display: flex;
+}
+
+.slides-doc .soc-phases {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0.75em;
+}
+
+.slides-doc .soc-phase {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25em;
+  padding: 0.55em 0.8em;
+  border: 1px solid var(--c-line);
+  border-left: 3.5px solid var(--sp4-mid);
+  border-radius: var(--r-md);
+  background: var(--bg);
+}
+
+.slides-doc .soc-phase.is-p2 {
+  border-left-color: var(--sp1-mid);
+}
+
+.slides-doc .soc-phase.is-p3 {
+  border-left-color: var(--sp2-mid);
+}
+
+.slides-doc .soc-phase-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.84em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.slides-doc .soc-phase-no {
+  padding: 0.05em 0.42em;
+  border-radius: var(--r-sm);
+  font-family: var(--font-monospace);
+  font-size: 0.78em;
+  background: var(--sp4-fill);
+  color: var(--sp4-ink);
+}
+
+.slides-doc .soc-phase.is-p2 .soc-phase-no {
+  background: var(--sp1-fill);
+  color: var(--sp1-ink);
+}
+
+.slides-doc .soc-phase.is-p3 .soc-phase-no {
+  background: var(--sp2-fill);
+  color: var(--sp2-ink);
+}
+
+.slides-doc .soc-phase p {
+  font-size: 0.76em;
+  line-height: 1.4;
+  color: var(--c-muted);
+}
+
+/* ---------- 팔레트 색 범례 표식 ---------- */
+.slides-doc .swatch.sp1 { background: var(--sp1-fill); border-color: var(--sp1-mid); }
+.slides-doc .swatch.sp2 { background: var(--sp2-fill); border-color: var(--sp2-mid); }
+.slides-doc .swatch.sp3 { background: var(--sp3-fill); border-color: var(--sp3-mid); }
+.slides-doc .swatch.sp4 { background: var(--sp4-fill); border-color: var(--sp4-mid); }
+.slides-doc .swatch.sp5 { background: var(--sp5-fill); border-color: var(--sp5-mid); }
+
+/* ---------- 좁은 화면(560px 미만): 16:9 해제 시 세로 쌓기 ---------- */
+@container sl-frame (max-width: 560px) {
+  .slides-doc .soc-chain,
+  .slides-doc .soc-strip,
+  .slides-doc .soc-story-split {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .slides-doc .soc-chain > .soc-card + .soc-card::before,
+  .slides-doc .soc-step + .soc-step::before {
+    content: none;
+  }
+
+  .slides-doc .soc-graph-box {
+    min-height: 280px;
+  }
+
+  .slides-doc .soc-full-chart > .soc-svg {
+    position: static;
+    height: auto;
+  }
+}

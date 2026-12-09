@@ -201,8 +201,8 @@ test.describe('전체 화면 보기 (창 안 덮개)', () => {
     const shown = await caption.locator('.sl-caption-text').textContent();
     expect(shown.length).toBeGreaterThan(0);
     expect(first.startsWith(shown)).toBe(true);
-    await expect(caption).toHaveAttribute('data-v', 'bottom');
-    await expect(caption).toHaveAttribute('data-h', 'center');
+    await expect(caption).toHaveAttribute('data-v', 'top');
+    await expect(caption).toHaveAttribute('data-h', 'right');
     const style = await caption.evaluate(el => {
       const cs = getComputedStyle(el);
       return { bg: cs.backgroundColor, blur: cs.backdropFilter, pointer: cs.pointerEvents };
@@ -221,8 +221,8 @@ test.describe('전체 화면 보기 (창 안 덮개)', () => {
     const pop = page.locator('#s1-1 .sl-settings-pop');
     await expect(pop).toBeVisible();
     await expect(pop.locator('[data-sl-setting]')).toHaveCount(6);
-    await pop.locator('[data-cap-v="top"]').click();
-    await expect(caption).toHaveAttribute('data-v', 'top');
+    await pop.locator('[data-cap-v="bottom"]').click();
+    await expect(caption).toHaveAttribute('data-v', 'bottom');
     // 창 안에서 누른 키는 슬라이드를 넘기지 않는다
     await pop.locator('#sl-rate').focus();
     await page.keyboard.press('ArrowRight');
@@ -250,7 +250,7 @@ test.describe('전체 화면 보기 (창 안 덮개)', () => {
     await page.locator('#header-settings-btn').click();
     await expect(page.locator('#header-drop [data-sl-setting]')).toHaveCount(6);
     await expect(page.locator('#header-drop [data-cap="off"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#header-drop [data-cap-v="top"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#header-drop [data-cap-v="bottom"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('자막은 긴 문장을 쉼표에서 끊고, 나열의 쉼표에서는 끊지 않는다', async ({ page }) => {
@@ -414,10 +414,11 @@ test.describe('읽기 설정 (헤더의 화면 설정 패널)', () => {
     await expect(drop.locator('.app-drop-note')).toHaveCount(0);
     await expect(drop.locator('#header-global-settings-link')).toBeVisible();
 
-    // 기본값: 자동 목소리(문서 언어 안에서 Google 먼저), 150%, 단어, 빨강, 자막 보기·아래·가운데, 검정 30% 4px
+    // 기본값: 더빙(없으면 자동 · Google 한국의), 150%, 단어, 빨강, 자막 보기·위·오른쪽, 검정 30% 4px
     await expect(drop.locator('#sl-voice')).toHaveValue('');
-    await expect(drop.locator('#sl-voice option').first()).toHaveText('자동 · Google 한국의');
-    await expect(drop.locator('#sl-voice option').nth(1)).toHaveText('Google 한국의 · ko-KR');
+    await expect(drop.locator('#sl-voice option').first()).toHaveText('더빙 (없으면 자동 · Google 한국의)');
+    await expect(drop.locator('#sl-voice option').nth(1)).toHaveText('자동 · Google 한국의');
+    await expect(drop.locator('#sl-voice option').nth(2)).toHaveText('Google 한국의 · ko-KR');
     await expect(drop.locator('#sl-rate')).toHaveValue('150');
     await expect(drop.locator('#sl-rate-value')).toHaveText('150%');
     await expect(drop.locator('#sl-rate-dots i')).toHaveCount(7);
@@ -425,8 +426,8 @@ test.describe('읽기 설정 (헤더의 화면 설정 패널)', () => {
     await expect(drop.locator('[data-unit="word"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(drop.locator('[data-cue-color="#d32f2f"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(drop.locator('[data-cap="on"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(drop.locator('[data-cap-v="bottom"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(drop.locator('[data-cap-h="center"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(drop.locator('[data-cap-v="top"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(drop.locator('[data-cap-h="right"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(drop.locator('#sl-cap-bg')).toHaveValue('#000000');
     await expect(drop.locator('#sl-cap-alpha')).toHaveValue('30');
     await expect(drop.locator('#sl-cap-blur')).toHaveValue('4');
@@ -489,13 +490,10 @@ test.describe('읽어 주기', () => {
     await expect(page.locator('#s1-1 .script .sent.is-reading')).toHaveText(sentences[0]);
     await fire(page, 'boundary', { charIndex: 0, charLength: 1 });
     expect(await page.evaluate(() => CSS.highlights.get('sl-tts-word').size)).toBe(1);
-    // 첫 문단은 data-cue="doc:check": 줄 끝에 체크 표시가 붙는다 (사이트의 단축키 배지 모양이 아니다)
+    // 첫 문단은 data-cue="doc:check": V 체크 표시 없이 문장 밑줄 오버레이만 붙는다 (사이트의 단축키 배지도 나오지 않는다)
     expect(await hasCue('doc', 'cue-check')).toBe(true);
-    const check = await page.locator('#s1-1 .slide [data-key="doc"]').evaluate(el => {
-      const cs = getComputedStyle(el, '::after');
-      return { content: cs.content, position: cs.position, color: cs.color };
-    });
-    expect(check).toEqual({ content: '"✓"', position: 'static', color: 'rgb(211, 47, 47)' });
+    expect(await page.locator('#s1-1 .slide [data-key="doc"]').evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
+    expect(await page.locator('#s1-1 .slide .sl-check-line').count()).toBeGreaterThanOrEqual(1);
     // Alt 를 눌러도 슬라이드의 data-key 요소에 단축키 배지가 생기지 않는다
     expect(await page.locator('#s1-1 .slide [data-key="meaning"]').evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
 
@@ -569,6 +567,69 @@ test.describe('읽어 주기', () => {
     expect(await classes('k3')).toContain('cue-check');
     // 다른 슬라이드에는 짚기가 번지지 않는다
     await expect(page.locator('#s1-1 .slide [class*="cue-"], #s1-2 .slide [class*="cue-"]')).toHaveCount(0);
+  });
+
+  test('밑줄(check)은 V표시 없이 왼→오 하이라이트 후 사라지고, 네모 상자는 시계방향 흰색 하이라이트가 돌며 구절 단위로 핀포인트 전환한다', async ({ page }) => {
+    await openChapter(page);
+    await page.locator('#s1-1 .sl-tts').click();
+    await fire(page, 'start');
+
+    // 첫 문단(doc:check): V표시(::after) 없이 문장 밑줄 오버레이가 붙고 왼쪽→오른쪽 하이라이트(sl-cue-sweep)가 돈다
+    expect(await page.locator('#s1-1 .slide [data-key="doc"]').evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
+    const lines = page.locator('#s1-1 .slide .sl-check-line');
+    expect(await lines.count()).toBeGreaterThanOrEqual(1);
+    const sweepAnim = await lines.first().evaluate(el => getComputedStyle(el, '::after').animationName);
+    expect(sweepAnim).toBe('sl-cue-sweep');
+
+    // 둘째 문단(groups:box)으로 넘기면: doc 밑줄은 실행 후 즉시 제거되고, groups 에 시계방향 링이 붙는다
+    await fire(page, 'end');
+    await fire(page, 'end');
+    await expect(page.locator('#s1-1 .slide .sl-check-line')).toHaveCount(0);
+    const rings = page.locator('#s1-1 .slide .sl-box-ring');
+    await expect(rings).toHaveCount(1);
+    const ringState = await page.evaluate(() => {
+      const target = document.querySelector('#s1-1 .slide [data-key="groups"]');
+      const ring = document.querySelector('#s1-1 .slide .sl-box-ring');
+      const peak = ring.querySelector('.sl-ring-w8');
+      window.__cueRingRef = ring;
+      return {
+        hasRing: target.classList.contains('has-ring'),
+        outline: getComputedStyle(target).outlineStyle,
+        anim: getComputedStyle(peak).animationName,
+        stroke: getComputedStyle(peak).stroke,
+      };
+    });
+    expect(ringState.hasRing).toBe(true);
+    expect(ringState.outline).toBe('none');
+    expect(ringState.anim).toBe('sl-cue-orbit');
+    expect(ringState.stroke).toBe('rgb(255, 255, 255)');
+
+    // 같은 문단의 다음 문장으로 넘어가도 같은 대상의 링은 끊기지 않고 유지된다
+    await fire(page, 'end');
+    expect(await page.evaluate(() => document.querySelector('#s1-1 .slide .sl-box-ring') === window.__cueRingRef)).toBe(true);
+
+    // 읽기를 멈추면 모든 오버레이를 거둔다
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#s1-1 .slide .sl-box-ring, #s1-1 .slide .sl-check-line')).toHaveCount(0);
+  });
+
+  test('문장 안 부분 구절(span)에 서로 다른 data-cue 를 달면 한 번에 하나씩 핀포인트로 전환한다', async ({ page }) => {
+    await openChapter(page);
+    await page.evaluate(() => {
+      document.querySelector('#s1-1 .script > p').removeAttribute('data-cue');
+      document.querySelector('#s1-1 .script .sent').innerHTML =
+        '<span data-cue="doc:check">앞 구절은 밑줄이고</span> <span data-cue="groups:box">뒤 구절은 상자입니다.</span>';
+    });
+    await page.locator('#s1-1 .sl-tts').click();
+    const said = (await spoken(page))[0];
+    await fire(page, 'start');
+    await fire(page, 'boundary', { charIndex: 0, charLength: 2 });
+    expect(await page.locator('#s1-1 .slide .sl-check-line').count()).toBeGreaterThanOrEqual(1);
+    await expect(page.locator('#s1-1 .slide .sl-box-ring')).toHaveCount(0);
+
+    await fire(page, 'boundary', { charIndex: said.indexOf('뒤'), charLength: 2 });
+    await expect(page.locator('#s1-1 .slide .sl-check-line')).toHaveCount(0);
+    await expect(page.locator('#s1-1 .slide .sl-box-ring')).toHaveCount(1);
   });
 });
 
@@ -968,5 +1029,176 @@ test.describe('읽는 속도 키와 바꿔 읽는 낱말', () => {
   test('도메인이 없는 문서(칼럼)에서는 개발 낱말을 바꾸지 않는다', async ({ page }) => {
     const { said } = await speakFirst(page, 'Javascript와 props를 그대로 읽습니다.', null);
     expect(said).toBe('Javascript와 props를 그대로 읽습니다.');
+  });
+});
+
+test.describe('슬라이드 짚기: 손글씨 동그라미', () => {
+  test('circle 은 cue 를 단 낱말을 읽는 순간에 그리고, 문장이 끝나면 지운다', async ({ page }) => {
+    await openChapter(page);
+    await page.evaluate(() => {
+      document.querySelector('#s1-1 .slide-title').setAttribute('data-key', 't-circ');
+      document.querySelector('#s1-1 .script .sent').innerHTML = '앞의 낱말 <code data-cue="t-circ:circle">여기</code>를 짚습니다.';
+    });
+    const circle = page.locator('#s1-1 .slide > .sl-circle');
+
+    await page.keyboard.press('Space');
+    await expect.poll(() => spoken(page).then(list => list.length)).toBe(1);
+    const said = (await spoken(page))[0];
+    await fire(page, 'start');
+    await fire(page, 'boundary', { charIndex: 0, charLength: 2 });   // 진짜 신호가 오면 어림을 그만둔다
+    await expect(circle).toHaveCount(0);                              // 아직 「여기」에 닿지 않았다
+
+    await fire(page, 'boundary', { charIndex: said.indexOf('여기'), charLength: 2 });
+    await expect(circle).toHaveCount(1);
+    // 선 하나로 그리고, 6시(대상의 아래 가운데 쪽)에서 출발한다
+    const shape = await page.evaluate(() => {
+      const path = document.querySelector('#s1-1 .sl-circle path');
+      const slide = document.querySelector('#s1-1 .slide').getBoundingClientRect();
+      const t = document.querySelector('#s1-1 .slide-title').getBoundingClientRect();
+      const start = path.getPointAtLength(0);
+      return { n: document.querySelectorAll('#s1-1 .sl-circle path').length, startY: start.y + slide.top, bottom: t.bottom, mid: t.top + t.height / 2 };
+    });
+    expect(shape.n).toBe(1);
+    expect(shape.startY).toBeGreaterThan(shape.mid);
+
+    await fire(page, 'end');
+    await expect(circle).toHaveCount(0);
+  });
+
+  test('data-cue-wait 가 붙은 구절은 대사 시작 시 동그라미를 그리고, 애니메이션 완료를 기다린 뒤 다음 구절을 읽는다', async ({ page }) => {
+    await openChapter(page);
+    await page.evaluate(() => {
+      document.querySelector('#s1-1 .slide-title').setAttribute('data-key', 't-w1');
+      document.querySelector('#s1-1 .script .sent').innerHTML =
+        '앞말 <span data-cue="t-w1:circle" data-cue-wait="180">핵심</span> 뒷말입니다.';
+    });
+    const circle = page.locator('#s1-1 .slide > .sl-circle');
+
+    await page.locator('#s1-1 .sl-tts').click();
+    await expect.poll(() => spoken(page)).toEqual(['앞말 ']);
+    await fire(page, 'start');
+    await expect(circle).toHaveCount(0);
+    await fire(page, 'end');
+
+    // 두 번째 조각("핵심"): 대사 시작(onstart)과 동시에 동그라미가 그려진다
+    await expect.poll(() => spoken(page)).toEqual(['앞말 ', '핵심']);
+    await fire(page, 'start');
+    await expect(circle).toHaveCount(1);
+
+    // "핵심" 발화가 끝나도 애니메이션 대기(180ms + 호흡) 동안 바로 다음 구절을 읽지 않는다
+    await fire(page, 'end');
+    await page.waitForTimeout(80);
+    expect(await spoken(page)).toEqual(['앞말 ', '핵심']);
+
+    // 대기가 끝나면 자동으로 뒷말을 이어 읽고, 문장이 끝나면 동그라미를 지운다
+    await expect.poll(() => spoken(page), { timeout: 2000 }).toEqual(['앞말 ', '핵심', ' 뒷말입니다.']);
+    await fire(page, 'start');
+    await fire(page, 'end');
+    await expect(circle).toHaveCount(0);
+  });
+});
+
+test.describe('사전 녹음 음원(data-audio) + 타임스탬프(.tts.json) 동기화', () => {
+  test('data-audio 슬라이드는 오디오 시각에 맞춰 문장·단어·자막·핀포인트 짚기가 함께 동작한다', async ({ page }) => {
+    await page.addInitScript(() => {
+      class FakeAudio {
+        constructor() {
+          this._attrs = {};
+          this.currentTime = 0;
+          this.playbackRate = 1;
+          this.preservesPitch = true;
+          this.paused = true;
+          this.ended = false;
+          this.readyState = 4;
+          this.playCount = 0;
+          window.__fakeAudio = this;
+        }
+        setAttribute(k, v) { this._attrs[k] = v; }
+        getAttribute(k) { return this._attrs[k] || null; }
+        load() {}
+        play() { this.playCount++; this.paused = false; this.ended = false; return Promise.resolve(); }
+        pause() { this.paused = true; }
+      }
+      window.Audio = FakeAudio;
+    });
+
+    await openChapter(page);
+    await page.route('**/fake-s1.tts.json*', async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          version: 1,
+          duration: 6.0,
+          sentences: [
+            { s: 0.0, e: 2.5, words: [[0.0, 1.0, 0, 4], [1.1, 2.5, 5, 4]] },
+            { s: 2.8, e: 5.8, words: [[2.8, 4.0, 0, 4], [4.1, 5.8, 5, 4]] },
+          ],
+        }),
+      });
+    });
+
+    await page.evaluate(() => {
+      const sec = document.querySelector('#s1-1');
+      sec.setAttribute('data-audio', '/fake-s1.mp3');
+      const sents = sec.querySelectorAll('.script .sent');
+      sec.querySelectorAll('.script > p').forEach(p => p.removeAttribute('data-cue'));
+      sents[0].innerHTML = '<span data-cue="doc:check">첫번째</span> <span data-cue="groups:box">구절입니다.</span>';
+      sents[1].innerHTML = '<span data-cue="meaning:check">두번째</span> 문장입니다.';
+    });
+
+    // 전체 화면에서 재생: 자막과 핀포인트 큐가 오디오 currentTime 에 맞춰 전환된다
+    await page.locator('#s1-1 .sl-full').click();
+    await page.locator('#s1-1 .sl-tts').click();
+    await expect.poll(() => page.evaluate(() => !!window.__fakeAudio && !window.__fakeAudio.paused)).toBe(true);
+    // 브라우저 speechSynthesis 는 호출되지 않는다
+    expect(await spoken(page)).toEqual([]);
+    // 0.0s: 앞 구절(doc:check) + 자막 표시
+    await expect(page.locator('.slides-doc > .sl-caption')).toBeVisible();
+    await expect(page.locator('#s1-1 .slide .sl-check-line')).toHaveCount(1);
+    await expect(page.locator('#s1-1 .slide .sl-box-ring')).toHaveCount(0);
+
+    // 1.3s: 뒤 구절(groups:box)로 핀포인트 전환 + 단어 하이라이트 갱신
+    await page.evaluate(() => { window.__fakeAudio.currentTime = 1.3; });
+    await expect(page.locator('#s1-1 .slide .sl-check-line')).toHaveCount(0);
+    await expect(page.locator('#s1-1 .slide .sl-box-ring')).toHaveCount(1);
+
+    // 3.0s: 둘째 문장으로 전환 + 자막 교체
+    await page.evaluate(() => { window.__fakeAudio.currentTime = 3.0; });
+    await expect(page.locator('.slides-doc > .sl-caption')).toContainText('두번째 문장입니다.');
+    await expect(page.locator('#s1-1 .slide .sl-check-line')).toHaveCount(1);
+
+    // 재생 종료(onended): 오버레이 정리 및 버튼 정지 복귀
+    await page.evaluate(() => {
+      window.__fakeAudio.ended = true;
+      window.__fakeAudio.paused = true;
+      if (window.__fakeAudio.onended) window.__fakeAudio.onended();
+    });
+    await expect(page.locator('#s1-1 .sl-tts')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#s1-1 .slide .sl-box-ring, #s1-1 .slide .sl-check-line')).toHaveCount(0);
+
+    // 더빙이 없는 슬라이드(#s1-2)에서는 기본(더빙) 선택 상태여도 TTS 로 읽는다
+    await page.keyboard.press('Escape');
+    await page.locator('#s1-2 .sl-tts').click();
+    await expect.poll(async () => (await spoken(page)).length).toBeGreaterThan(0);
+    await page.locator('#s1-2 .sl-tts').click();
+
+    // 목소리에서 TTS 성우(또는 자동 TTS)를 고르면 더빙이 있는 #s1-1 에서도 TTS 로 읽는다
+    await page.locator('#header-settings-btn').click();
+    await page.locator('#header-drop #sl-voice').selectOption('ms-heami');
+    await page.locator('#header-settings-btn').click();
+    const beforeTtsCount = (await spoken(page)).length;
+    const beforePlayCount = await page.evaluate(() => window.__fakeAudio.playCount);
+    await page.locator('#s1-1 .sl-tts').click();
+    await expect.poll(async () => (await spoken(page)).length).toBeGreaterThan(beforeTtsCount);
+    expect(await page.evaluate(() => window.__fakeAudio.playCount)).toBe(beforePlayCount);
+    expect(await page.evaluate(() => window.__fakeAudio.paused)).toBe(true);
+
+    // 재생 중 다시 「더빙」으로 바꾸면 즉시 더빙 음원으로 전환된다
+    await page.locator('#header-settings-btn').click();
+    await page.locator('#header-drop #sl-voice').selectOption('');
+    await expect.poll(() => page.evaluate(() => window.__fakeAudio.playCount)).toBe(beforePlayCount + 1);
+    await expect.poll(() => page.evaluate(() => !window.__fakeAudio.paused)).toBe(true);
+    await page.locator('#s1-1 .sl-tts').click();
   });
 });

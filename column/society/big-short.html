@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 사회, 경제, 빅쇼트, 리먼 위기, 서브프라임, MBS, CDO, CDO², CDS, Naked CDS, 합성 CDO, 구제금융">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>빅쇼트: 사회 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/society/slides-society.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+<!--
+  사회 칼럼 · 빅쇼트 (2008 리먼 위기의 구조)
+  - 보고서 형식(WebApp Common GUI report.md v0.5.9):
+    <div class="slides-doc"> 안의 <section>마다 16:9 슬라이드(.slide-frame > .slide)와 스크립트(.script) 짝.
+  - 표기/발음 규칙:
+    · 영문 유래 금융 용어는 원문 병기 (예: 티저 금리(Teaser Rate), NINJA loan, Naked CDS)
+    · 퍼센트는 %로 통일 표기하되 TTS 발음·소수점 문장 분리 방지를 위해 <span data-say="..."> 적용
+    · CDO² 발음 = "씨디오 스퀘어", 3.5% 발음 = "삼점오 퍼센트"
+-->
+
+<body>
+  <tags>사회, 경제, 금융위기, 빅쇼트, 리먼 위기, 서브프라임, MBS, CDO, CDO², CDS, Naked CDS, 합성 CDO, CFMA, 구제금융</tags>
+  <article>
+    <div class="slides-doc" data-page="society-big-short" lang="ko">
+      <h1 class="sl-chapter">빅쇼트: 리먼 위기의 구조</h1>
+
+      <!-- 1. 대출 구조 -->
+      <section id="s1" data-title="1 대출 구조와 집값 불패 신화" data-audio="/column/society/audio/big-short-s1.mp3">
+        <h2>대출 구조와 집값 불패 신화</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">1</b>사회 칼럼 · 빅쇼트 · 출발점</span>
+                <div class="slide-title" role="heading" aria-level="3">애초에 집값이 오르지 않으면 갚을 수 없는 이자 구조</div>
+              </div>
+              <ul class="points">
+                <li data-key="s1-mirror"><b>수익의 반대편</b>: 은행이 돈을 번다는 것은 반대편 대출자가 30년간 원리금을 떠안는다는 뜻</li>
+                <li data-key="s1-teaser"><b>상환 불가 금리</b>: 평균 25만$ · 30년 대출이 티저 금리(Teaser Rate, 2~3%) 뒤 연 8~10%로 급등 → 집값 상승 없이는 상환 불가</li>
+                <li data-key="s1-myth"><b>30년 불패 신화</b>: 1970년대 말 MBS 이후 전국 하락 0회 → 소득 심사 없는 NINJA loan 남발</li>
+              </ul>
+              <div class="slide-foot">
+                <div class="curve-box">
+                  <svg class="soc-svg" viewBox="0 0 600 238" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="s1SvgTitle s1SvgDesc">
+                    <title id="s1SvgTitle">초기 티저 금리와 변동금리 전환 시 상환 한계 초과 구조</title>
+                    <desc id="s1SvgDesc">초기 2~3년은 2~3%의 낮은 티저 금리가 적용되나 전환 시점 이후 8~10%로 급등해 차주의 정상 소득 상환 한계를 훨씬 넘어서며, 집값이 계속 오르지 않으면 갚을 수 없는 구조임을 보여 준다</desc>
+                    <!-- 축 -->
+                    <line x1="62" y1="24" x2="62" y2="192" stroke="var(--c-line)" stroke-width="1.5"/>
+                    <line x1="62" y1="192" x2="574" y2="192" stroke="var(--c-line)" stroke-width="1.5"/>
+                    <!-- 눈금선 -->
+                    <line x1="62" y1="152" x2="574" y2="152" stroke="var(--c-line)" stroke-width="1" stroke-dasharray="4 4"/>
+                    <line x1="62" y1="60" x2="574" y2="60" stroke="var(--c-line)" stroke-width="1" stroke-dasharray="4 4"/>
+                    <!-- 초기 티저 구간 -->
+                    <rect data-key="s1-fig-teaser" x="66" y="152" width="124" height="40" rx="4" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.5"/>
+                    <text x="128" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sp2-ink)">연 2~3%</text>
+                    <!-- 전환선 -->
+                    <line x1="194" y1="26" x2="194" y2="192" stroke="var(--sp1-mid)" stroke-width="2" stroke-dasharray="5 4"/>
+                    <text x="194" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp1-ink)">2~3년 뒤 변동금리 전환</text>
+                    <!-- 급등 구간 -->
+                    <rect data-key="s1-fig-shock" x="198" y="46" width="372" height="146" rx="4" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.6"/>
+                    <text x="384" y="80" text-anchor="middle" font-size="19" font-weight="700" fill="var(--sp1-ink)">연 8 ~ 10% 이자 폭탄</text>
+                    <text x="384" y="103" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--sp1-ink)">집값 상승(재융자·매도) 없이는 상환 불가</text>
+                    <!-- 차주 소득 상환 한계선 (박스 위에 선명하게 표시) -->
+                    <line data-key="s1-fig-limit" x1="62" y1="128" x2="574" y2="128" stroke="var(--sp4-mid)" stroke-width="2" stroke-dasharray="7 4"/>
+                    <rect x="412" y="116" width="154" height="22" rx="4" fill="var(--sp4-fill)" stroke="var(--sp4-mid)" stroke-width="1.2"/>
+                    <text x="489" y="131" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--sp4-ink)">소득 기준 상환 한계</text>
+                    <text x="384" y="159" text-anchor="middle" font-size="12.5" fill="var(--sp1-ink)">변동금리 전환 위험 설명 부재</text>
+                    <text x="384" y="180" text-anchor="middle" font-size="12" class="m">소득·직업·자산 심사 생략 (NINJA loan)</text>
+                    <!-- Y/X 라벨 -->
+                    <text x="54" y="156" text-anchor="end" font-size="12" class="mono m">2~3%</text>
+                    <text x="54" y="64" text-anchor="end" font-size="12" class="mono m">8~10%</text>
+                    <text x="128" y="214" text-anchor="middle" font-size="12.5" class="m">초기 2~3년</text>
+                    <text x="384" y="214" text-anchor="middle" font-size="12.5" class="m">잔여 기간 (최대 30년 만기)</text>
+                  </svg>
+                </div>
+                <div class="slide-legend" data-key="s1-legend">
+                  <span class="legend-head">서브프라임 대출(Subprime) 조건</span>
+                  <dl>
+                    <dt>평균 대출</dt><dd class="pct">25만$</dd><dd>30년 만기 주택담보대출</dd>
+                    <dt>티저 금리</dt><dd class="pct">2~3%</dd><dd>Teaser Rate, 초기 미끼 금리</dd>
+                    <dt>전환 금리</dt><dd class="pct">8~10%</dd><dd>집값 상승 전제된 변동금리</dd>
+                    <dt>대출 심사</dt><dd class="pct">NINJA</dd><dd>무소득·무직·무자산 대출(loan)</dd>
+                  </dl>
+                  <div class="keys">
+                    <span><i class="swatch sp2"></i>초기 저금리</span>
+                    <span><i class="swatch sp1"></i>상환 불가 이자 폭등</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s1-mirror:check">누군가가 돈을 번다는 것은 누군가가 돈을 내고 있다는 뜻입니다. 은행이 많은 돈을 벌고 있다는 것은, 결국 누군가가 그만큼 많은 돈을 지불해야 한다는 뜻이었습니다. 당연한 이치였습니다.</p>
+          <p data-cue="s1-teaser:check">당시 미국 주택담보대출은 평균 25만 달러짜리 주택 자금을 30년 만기로 빌려주는 구조였습니다. <span data-cue="s1-fig-teaser:box">은행은 처음 2~3년만 <span data-say="2에서 3 퍼센트">2~3%</span>의 낮은 티저 금리로 대출자를 유혹한 뒤,</span> <span data-cue="s1-fig-shock:box">나머지 27~8년간 연 <span data-say="8에서 10 퍼센트">8~10%</span>의 변동금리를 부담하게 했습니다.</span> <mark data-cue="s1-fig-limit:box">대출자의 정상 소득으로는 감당할 수 없고, 애초에 집값이 계속 올라 재융자나 매도를 하지 않으면 절대 갚을 수 없는 이자 구조였습니다.</mark></p>
+          <p data-cue="s1-myth:check">그럼에도 지난 30여 년간 전국 단위 하락이 없던 주택시장에서는 소득·직업·자산 심사조차 없는 이른바 <span data-say="닌자 대출">NINJA loan</span>이 성행했습니다. <span data-cue="s1-legend:box">게다가 변동금리 전환 시 닥칠 이자 폭탄에 대한 충분한 설명도 이루어지지 않았습니다.</span></p>
+          <p class="meta">Teaser Rate = 초기 유인 금리 · NINJA loan = No Income, No Job, No Assets Loan</p>
+        </div>
+      </section>
+
+      <!-- 2. 자금 조달과 트랜치 (8% vs 6% 높이 비례 + 2% 갭 화살표) -->
+      <section id="s2" data-title="2 자금 조달과 AAA 트랜치(Tranche) 구조화" data-audio="/column/society/audio/big-short-s2.mp3">
+        <h2>자금 조달과 AAA 트랜치(Tranche) 구조화</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">2</b>사회 칼럼 · 빅쇼트 · 증권화(Securitization)</span>
+                <div class="slide-title" role="heading" aria-level="3">대출 8%와 AAA 6%의 2% 차이, 스프레드(Spread)의 마법</div>
+              </div>
+              <ul class="points">
+                <li data-key="s2-spread"><b>MBS와 스프레드(Spread)</b>: 대출 이자 8%를 묶어 선순위 AAA(6%)로 팔아 2% 차이만큼 순이익·레버리지 확보</li>
+                <li data-key="s2-math"><b>트랜치(Tranche)·CDO 수학</b>: 연체 30% × 손실 40% = 전체 손실 12% → 후순위(BBB 이하) 흡수 후 상단 80~85%를 AAA화</li>
+                <li data-key="s2-demand"><b>글로벌 수요 폭증</b>: 2005~2006년 기준금리 3.5%→5.25% 국면에서 안전(AAA) + 연 6% 수익에 연기금·은행 몰림</li>
+              </ul>
+              <div class="slide-foot">
+                <div class="curve-box">
+                  <svg class="soc-svg" viewBox="0 0 600 340" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="s2SvgTitle s2SvgDesc">
+                    <title id="s2SvgTitle">주택담보대출 8%와 트랜치 구조화 6% 높이 비교 및 2% 스프레드</title>
+                    <desc id="s2SvgDesc">왼쪽 주택담보대출 풀은 연 8%에 비례하는 높이 288이고 오른쪽 트랜치 구조화 채권은 연 6%에 비례하는 높이 216으로 상단 선순위 AAA 80~85%와 하단 후순위 BBB 이하 15~20%의 2단 통합 구조이며, 상단 2% 높이 차이는 색을 채우지 않고 양방향 화살표로 은행 이익 스프레드 2%를 표시한다</desc>
+                    <!-- 바닥 기준선 (0%, y=312) · 6% 기준선 (y=96) · 8% 기준선 (y=24) : 1% = 36px -->
+                    <line x1="48" y1="312" x2="584" y2="312" stroke="var(--c-line)" stroke-width="1.6"/>
+                    <line x1="48" y1="24" x2="584" y2="24" stroke="var(--c-muted)" stroke-width="1.2" stroke-dasharray="4 4"/>
+                    <line x1="48" y1="96" x2="584" y2="96" stroke="var(--sp2-mid)" stroke-width="1.2" stroke-dasharray="4 4"/>
+                    <!-- Y축 라벨 -->
+                    <text x="40" y="29" text-anchor="end" font-size="13.5" font-weight="700" class="mono">8%</text>
+                    <text x="40" y="101" text-anchor="end" font-size="13.5" font-weight="700" class="mono" fill="var(--sp2-ink)">6%</text>
+                    <text x="40" y="316" text-anchor="end" font-size="12.5" class="mono m">0%</text>
+
+                    <!-- 왼쪽 막대: 주택담보대출 이자 8% (y=24..312, h=288) -->
+                    <rect data-key="s2-fig-pool" x="56" y="24" width="166" height="288" rx="8" fill="var(--c-sunken)" stroke="var(--c-line)" stroke-width="1.6"/>
+                    <text x="139" y="68" text-anchor="middle" font-size="16" font-weight="700">주택담보대출 풀</text>
+                    <text x="139" y="92" text-anchor="middle" font-size="13" class="mono m">MBS 기초 자산</text>
+                    <text x="139" y="138" text-anchor="middle" font-size="19" font-weight="700">대출 이자 연 8%</text>
+                    <line x1="74" y1="162" x2="204" y2="162" stroke="var(--c-line)" stroke-width="1.2"/>
+                    <text x="139" y="198" text-anchor="middle" font-size="13.5" class="m">연체율 30% × 미회수 40%</text>
+                    <text x="139" y="222" text-anchor="middle" font-size="13" class="m">(담보 회수율 60%)</text>
+                    <text x="139" y="274" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--sp1-ink)">전체 손실률 = 12%</text>
+
+                    <!-- 중앙 화살표 -->
+                    <line x1="228" y1="204" x2="274" y2="204" stroke="var(--sp3-mid)" stroke-width="2.8"/>
+                    <polygon points="274,197 287,204 274,211" fill="var(--sp3-mid)"/>
+                    <text x="256" y="185" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--sp3-ink)">트랜치</text>
+                    <text x="256" y="226" text-anchor="middle" font-size="12" class="mono m">Tranche</text>
+
+                    <!-- 상단 2% 갭 영역 (y=24..96, h=72): 색 채움 없음(차이 표시 수단) -->
+                    <g data-key="s2-fig-spread">
+                      <line x1="312" y1="30" x2="312" y2="90" stroke="var(--c-fg)" stroke-width="2.2"/>
+                      <polygon points="306,36 312,25 318,36" fill="var(--c-fg)"/>
+                      <polygon points="306,84 312,95 318,84" fill="var(--c-fg)"/>
+                      <text x="330" y="54" font-size="15.5" font-weight="700">스프레드(Spread) 2% = 은행 이익</text>
+                      <text x="330" y="77" font-size="12.5" class="m">대출 8% − 선순위 6% (레버리지 원천)</text>
+                    </g>
+
+                    <!-- 오른쪽 막대: 트랜치 구조화 이자 6% (y=96..312, h=216) — 2단 통합 구조 -->
+                    <!-- 선순위 AAA (y=96..232, h=136) -->
+                    <rect data-key="s2-fig-aaa" x="292" y="96" width="288" height="136" rx="7" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.8"/>
+                    <text x="436" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="var(--sp2-ink)">선순위 AAA (상단 80~85%)</text>
+                    <text x="436" y="170" text-anchor="middle" font-size="14.5" fill="var(--sp2-ink)">발행 이자 연 6% · 원금 회수 99.99%</text>
+                    <text x="436" y="200" text-anchor="middle" font-size="13" class="m">이론상 88% (안전마진 반영 80~85%)</text>
+                    <!-- 후순위 · BBB 이하 통합 블록 (y=238..312, h=74) -->
+                    <rect data-key="s2-fig-sub" x="292" y="238" width="288" height="74" rx="6" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.6"/>
+                    <text x="436" y="269" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--sp1-ink)">후순위 · BBB 이하 (하단 15~20%)</text>
+                    <text x="436" y="295" text-anchor="middle" font-size="12.5" fill="var(--sp1-ink)">손실 12% 우선 흡수 방파제 · 안 팔리는 구간</text>
+
+                    <!-- X축 라벨 -->
+                    <text x="139" y="332" text-anchor="middle" font-size="13" class="m">대출 원금 풀 (연 8%)</text>
+                    <text x="436" y="332" text-anchor="middle" font-size="13" class="m">트랜치·CDO 발행 구조 (선순위 연 6%)</text>
+                  </svg>
+                </div>
+                <div class="slide-legend" data-key="s2-legend">
+                  <span class="legend-head">핵심 수치와 금리 비교</span>
+                  <dl>
+                    <dt>AAA 조건</dt><dd class="pct">99.99%</dd><dd>원금 회수율 기준</dd>
+                    <dt>전체 손실</dt><dd class="pct">12%</dd><dd>연체 30% × 손실 40%</dd>
+                    <dt>기준금리</dt><dd class="pct">3.5→5.25%</dd><dd>2005~2006 미국 기준금리</dd>
+                    <dt>AAA 수익</dt><dd class="pct">연 6%</dd><dd>국채급 안전 + 고금리 매력</dd>
+                  </dl>
+                  <div class="keys">
+                    <span><i class="swatch dashed"></i>스프레드 2% 차이</span>
+                    <span><i class="swatch sp2"></i>선순위 6%</span>
+                    <span><i class="swatch sp1"></i>후순위·BBB 이하</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s2-spread:check">영화 빅쇼트는 은행업이 지루한 사업이었다는 이야기로 시작합니다. 아무리 대출자가 높은 이자를 내며 돈을 벌어다 준대도, 많이 빌려줄 수 없다면 재미를 볼 수 없었기 때문입니다. 은행은 돈이 필요했습니다. <span data-cue="s2-fig-pool:box">그래서 은행은 보유한 주택담보대출 증서를 묶어 채권으로 팔아 자금을 마련했습니다.</span> <span data-cue="s2-fig-pool:box">이것이 주택저당증권 MBS입니다.</span></p>
+          <p data-cue="s2-spread:check">MBS를 높은 이자에 팔면 은행에도 남는 것이 없습니다. <span data-cue="s2-fig-aaa:box">낮은 이자로 팔려면 AAA와 같은 높은 신용 등급이 필요했습니다.</span> 낮은 이자로만 팔 수 있다면, <span data-cue="s2-fig-pool:box">대출 이자 <span data-say="8 퍼센트">8%</span>와</span> <span data-cue="s2-fig-aaa:box">AAA 채권 이자 <span data-say="6 퍼센트">6%</span></span> <span data-cue="s2-fig-spread:box">사이에 <span data-say="2 퍼센트">2%</span>의 스프레드, 즉 마진이 생깁니다.</span></p>
+          <p data-cue="s2-math:check">하지만 최고 신용 등급인 AAA 등급은 쉽게 받을 수 없습니다. <span data-cue="s2-legend:box">무려 원금 회수율 <span data-say="구십구점구구 퍼센트">99.99%</span>를 달성해야 합니다.</span> 이때 은행은 신용 몰아주기 작전을 수행합니다. <span data-cue="s2-fig-pool:box">예를 들어 연체율 <span data-say="30 퍼센트">30%</span>, 담보 회수율 <span data-say="60 퍼센트">60%</span>라면 미회수 비율은 <span data-say="40 퍼센트">40%</span>입니다.</span> <span data-cue="s2-fig-pool:box">이를 단순 계산하면 10분의 3과 10분의 4를 곱해 100분의 12, 즉 손실률 <span data-say="12 퍼센트">12%</span>인 채권이 됩니다.</span> <mark><span data-cue="s2-fig-sub:box">이 <span data-say="12 퍼센트">12%</span> 손실을 하단 후순위(BBB 이하)가 전부 떠안도록 채권을 쪼개면,</span> <span data-cue="s2-fig-aaa:box">안전마진을 반영한 상단 <span data-say="80에서 85 퍼센트">80~85%</span>는 선순위 AAA 등급을 받을 수 있습니다.</span></mark> 이것이 바로 트랜치 구조화이며, 이렇게 만든 상품을 부채담보부증권, 즉 CDO라고 부릅니다.</p>
+          <p class="meta">MBS = Mortgage-Backed Security · Tranche = 분할 계층 · CDO = Collateralized Debt Obligation</p>
+        </div>
+      </section>
+
+      <!-- 3. 부실 등급의 세탁과 복제 (CDO² / 넘침 방지 정리) -->
+      <section id="s3" data-title="3 부실 등급의 세탁과 무한 복제" data-audio="/column/society/audio/big-short-s3.mp3">
+        <h2>부실 등급의 세탁과 무한 복제</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">3</b>사회 칼럼 · 빅쇼트 · 레버리지(Leverage) 팽창</span>
+                <div class="slide-title" role="heading" aria-level="3">안 팔리는 BBB를 세탁하고, 실물 없이 복제하는 구조</div>
+              </div>
+              <ul class="points">
+                <li data-key="s3-cdo2"><b>CDO²</b>: 안 팔리는 BBB만 대량으로 모아 "지역별 분산" 논리로 일부를 다시 AAA로 세탁</li>
+                <li data-key="s3-cds"><b>CDS 보증 수익</b>: 은행·AIG 등이 신용부도스왑(CDS)을 팔아 부도 보증 대가로 매달 보험료 수취</li>
+                <li data-key="s3-synth"><b>합성 CDO(Synthetic CDO) · BTO</b>: 실물 채권 없이 CDS 보험료 흐름만으로 새 채권을 무한 복제</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-chain">
+                  <div class="soc-card is-warn" data-key="s3-card1">
+                    <div class="soc-card-head"><span>1. 재포장 세탁</span><span class="soc-pill">CDO²</span></div>
+                    <ul>
+                      <li>트랜치 아래 남은 <b>BBB</b> 재결합</li>
+                      <li>"지역별 부도 분산" 가정으로 일부를 <b>AAA 재지정</b></li>
+                      <li>전국 동시 하락은 모델에서 제외</li>
+                    </ul>
+                    <div class="soc-foot-note">부실 등급의 이중 구조화</div>
+                  </div>
+                  <div class="soc-card" data-key="s3-card2">
+                    <div class="soc-card-head"><span>2. 부도 보증 판매</span><span class="soc-pill">CDS</span></div>
+                    <ul>
+                      <li>은행·보험사(<b>AIG</b> 등)가 BBB 보증</li>
+                      <li>부도 시 원금 배상 조건으로 <b>매달 보증료</b> 수취</li>
+                      <li>집값 불패 전제로 공짜 수익 인식</li>
+                    </ul>
+                    <div class="soc-foot-note">Credit Default Swap</div>
+                  </div>
+                  <div class="soc-card is-synth" data-key="s3-card3">
+                    <div class="soc-card-head"><span>3. 실물 없는 복제</span><span class="soc-pill">Synthetic · BTO</span></div>
+                    <ul>
+                      <li>실물 없이 <b>CDS 보험료 흐름</b>만 묶음</li>
+                      <li>남의 베팅 위에 다시 베팅하는 <b>합성 CDO</b></li>
+                      <li>펀드매니저(윙 차우)·IB가 <b>BTO</b> 수수료 수확</li>
+                    </ul>
+                    <div class="soc-foot-note">Bespoke Tranche Opportunity</div>
+                  </div>
+                </div>
+                <div class="soc-bar" data-key="s3-bar">
+                  <span class="soc-bar-tag">핵심 결과</span>
+                  <span>실물 주택 수와 무관하게 <b>합성 CDO(Synthetic CDO)</b>와 <b>BTO</b>로 파생 규모가 실물 경제의 수십 배로 팽창</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s3-cdo2:check">선순위 AAA는 잘 팔렸지만, 아래에 남은 부실 등급인 BBB 채권은 처분이 문제였습니다. <span data-cue="s3-card1:box">월가는 안 팔리는 BBB 등급을 잔뜩 모아 섞은 뒤, 지역별 부도 확률이 분산된다는 논리로 일부를 다시 AAA로 세탁하는 <span data-say="씨디오 스퀘어">CDO²</span>를 만들어 냈습니다.</span></p>
+          <p data-cue="s3-cds:check">더 나아가 은행과 AIG 같은 대형 보험사는 BBB 채권에 대한 <span data-cue="s3-card2:box">신용부도스왑, 즉 CDS를 판매해 보증을 서면서 수익을 더 키웠습니다.</span> <span data-cue="s3-card2:box">채권이 부도만 나지 않으면 원금을 물어줄 일 없이 매달 보증 수수료만 챙기는 구조였습니다.</span></p>
+          <p data-cue="s3-synth:check">여기에 공매도 세력이 붙었습니다. 이들은 수익을 극대화하기 위해 실물 BBB 채권을 아예 사지도 않은 채, 부도 베팅에만 참여했습니다. <span data-cue="s3-card3:box">은행은 또다시 공매도 세력이 내는 CDS 보험료 현금 흐름만 한 바구니에 모아 새 채권처럼 원금을 당겨오는 합성 CDO까지 내놓았습니다.</span> <mark><span data-cue="s3-card3:box">남의 베팅을 보고 다시 베팅하는 구조 덕분에</span> <span data-cue="s3-bar:box">실물 주택 수와 무관하게 맞춤형 상품인 BTO가 찍혀 나왔고, 펀드매니저 윙 차우와 투자은행은 막대한 운용·판매 수수료를 챙겼습니다.</span></mark></p>
+          <p class="meta">CDO² (발음: 씨디오 스퀘어) · CDS = Credit Default Swap · Synthetic CDO = 합성 CDO · BTO = Bespoke Tranche Opportunity</p>
+        </div>
+      </section>
+
+      <!-- 4. 공매도 세력의 접근 (Naked CDS) -->
+      <section id="s4" data-title="4 공매도 세력의 접근: Naked CDS" data-audio="/column/society/audio/big-short-s4.mp3">
+        <h2>공매도 세력의 접근: Naked CDS</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">4</b>사회 칼럼 · 빅쇼트 · 역베팅(Short)</span>
+                <div class="slide-title" role="heading" aria-level="3">채권 없이 보험만 사서 붕괴에 베팅한 Naked CDS</div>
+              </div>
+              <ul class="points">
+                <li data-key="s4-hedge"><b>일반 헤지(Hedge) CDS</b>: 실제 BBB 채권 보유자가 부도 대비로 연간 보장 원금의 1.5~2.5%(평균 2%) 납부</li>
+                <li data-key="s4-naked"><b>Naked CDS</b>: 실물 채권 없이 보험 계약자만 되어 부도 시 보장 원금 100% 수령</li>
+                <li data-key="s4-legal"><b>합법의 배경</b>: 보험업법(피보험이익 원칙)이 아닌 장외파생상품(Swap)으로 분류되어 실물 없는 베팅 허용</li>
+                <li data-key="s4-targets"><b>주요 공매도 공략</b>: 마이클 버리·마크 바움은 BBB 투자 공략, 브라운필드는 보험료가 싼 AA 투자 공략</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-full-chart">
+                  <svg class="soc-svg" viewBox="0 0 880 286" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="s4SvgTitle s4SvgDesc">
+                    <title id="s4SvgTitle">일반 헤지·Naked CDS 세로 요약 및 은행·대출자·투자자·공매도 자금 흐름도</title>
+                    <desc id="s4SvgDesc">왼쪽에는 일반 헤지 CDS와 Naked CDS의 차이를 두 개의 세로 열로 압축 비교하고, 오른쪽 넓은 영역에는 은행(IB·AIG)을 중심으로 대출자, 투자자, 공매도 세력 사이에 평시와 부도 시 돈이 어떻게 흐르는지 보여 준다</desc>
+
+                    <!-- 좌측 ① 일반 헤지 (세로 최소 폭: x=4..118) -->
+                    <g data-key="s4-fig-hedge">
+                      <rect x="4" y="4" width="114" height="278" rx="8" fill="var(--c-sunken)" stroke="var(--c-line)" stroke-width="1.4"/>
+                      <text x="61" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp3-ink)">① 일반 헤지</text>
+                      <text x="61" y="39" text-anchor="middle" font-size="10.2" class="m">Hedge · 실물 보유</text>
+
+                      <rect x="12" y="48" width="98" height="54" rx="6" fill="var(--sp3-fill)" stroke="var(--sp3-mid)" stroke-width="1.3"/>
+                      <text x="61" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--sp3-ink)">BBB 채권 보유</text>
+                      <text x="61" y="89" text-anchor="middle" font-size="10" fill="var(--sp3-ink)">원금 100% 투자</text>
+
+                      <line x1="61" y1="104" x2="61" y2="122" stroke="var(--c-muted)" stroke-width="1.8"/>
+                      <polygon points="56,120 61,129 66,120" fill="var(--c-muted)"/>
+
+                      <rect x="12" y="131" width="98" height="54" rx="6" fill="var(--bg)" stroke="var(--c-line)" stroke-width="1.3"/>
+                      <text x="61" y="154" text-anchor="middle" font-size="11.5" font-weight="700">CDS 보험료</text>
+                      <text x="61" y="172" text-anchor="middle" font-size="10" class="mono m">연 1.5~2.5%</text>
+
+                      <line x1="61" y1="187" x2="61" y2="205" stroke="var(--c-muted)" stroke-width="1.8"/>
+                      <polygon points="56,203 61,212 66,203" fill="var(--c-muted)"/>
+
+                      <rect x="12" y="214" width="98" height="58" rx="6" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.3"/>
+                      <text x="61" y="239" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--sp2-ink)">부도 시 방어</text>
+                      <text x="61" y="257" text-anchor="middle" font-size="10" fill="var(--sp2-ink)">원금 손실 보전</text>
+                    </g>
+
+                    <!-- 좌측 ② Naked CDS (세로 최소 폭: x=126..240) -->
+                    <g data-key="s4-fig-naked">
+                      <rect x="126" y="4" width="114" height="278" rx="8" fill="var(--sp4-fill)" fill-opacity="0.35" stroke="var(--sp4-mid)" stroke-width="1.6"/>
+                      <text x="183" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp4-ink)">② Naked CDS</text>
+                      <text x="183" y="39" text-anchor="middle" font-size="10.2" fill="var(--sp4-ink)">Swap 분류 · 합법</text>
+
+                      <rect x="134" y="48" width="98" height="54" rx="6" fill="var(--bg)" stroke="var(--sp1-mid)" stroke-width="1.4" stroke-dasharray="4 3"/>
+                      <text x="183" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--sp1-ink)">실물 채권 없음</text>
+                      <text x="183" y="89" text-anchor="middle" font-size="10" class="m">남의 집 화재보험</text>
+
+                      <line x1="183" y1="104" x2="183" y2="122" stroke="var(--sp4-mid)" stroke-width="1.8"/>
+                      <polygon points="178,120 183,129 188,120" fill="var(--sp4-mid)"/>
+
+                      <rect x="134" y="131" width="98" height="54" rx="6" fill="var(--bg)" stroke="var(--sp4-mid)" stroke-width="1.3"/>
+                      <text x="183" y="154" text-anchor="middle" font-size="11.5" font-weight="700">CDS 직접 매수</text>
+                      <text x="183" y="172" text-anchor="middle" font-size="10" class="mono m">연 ~2% 지출</text>
+
+                      <line x1="183" y1="187" x2="183" y2="205" stroke="var(--sp4-mid)" stroke-width="1.8"/>
+                      <polygon points="178,203 183,212 188,203" fill="var(--sp4-mid)"/>
+
+                      <rect x="134" y="214" width="98" height="58" rx="6" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.5"/>
+                      <text x="183" y="239" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--sp1-ink)">부도 시 100%</text>
+                      <text x="183" y="257" text-anchor="middle" font-size="10" fill="var(--sp1-ink)">비대칭 고수익</text>
+                    </g>
+
+                    <!-- 우측 대형 자금 흐름도 (x=254..876, 전체 폭의 ~71%) -->
+                    <g data-key="s4-fig-flow">
+                      <rect x="254" y="4" width="622" height="278" rx="10" fill="var(--bg)" stroke="var(--c-line)" stroke-width="1.5"/>
+                      <text x="272" y="25" font-size="13" font-weight="700">4주체 자금 흐름도 · 은행 · 대출자 · 투자자 · 공매도</text>
+                      <text x="860" y="25" text-anchor="end" font-size="11" class="m">실선 = 평시 현금 흐름 · 점선 = 부도 시 역류</text>
+
+                      <!-- 상단: 투자자 (cx=565) -->
+                      <rect x="445" y="36" width="240" height="48" rx="8" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.7"/>
+                      <text x="565" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sp2-ink)">투자자 (연기금 · 글로벌 은행)</text>
+                      <text x="565" y="75" text-anchor="middle" font-size="11" fill="var(--sp2-ink)">AAA 채권 · MBS · CDO · 합성 CDO 매입</text>
+
+                      <!-- 투자자 ↔ 은행 화살표 -->
+                      <!-- 좌측 하향: 채권 매입 원금 -->
+                      <line x1="532" y1="86" x2="532" y2="124" stroke="var(--sp2-mid)" stroke-width="2.2"/>
+                      <polygon points="526,122 532,132 538,122" fill="var(--sp2-mid)"/>
+                      <text x="520" y="104" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--sp2-ink)">채권 매입 원금</text>
+                      <text x="520" y="120" text-anchor="end" font-size="10.5" class="m">(은행 자금 조달)</text>
+
+                      <!-- 우측 상향: AAA 이자 연 6% -->
+                      <line x1="598" y1="132" x2="598" y2="94" stroke="var(--sp2-mid)" stroke-width="2.2"/>
+                      <polygon points="592,96 598,86 604,96" fill="var(--sp2-mid)"/>
+                      <text x="610" y="104" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--sp2-ink)">AAA 이자 연 6%</text>
+                      <text x="610" y="120" text-anchor="start" font-size="10.5" class="m">(부도 시 원금 손실)</text>
+
+                      <!-- 좌측: 대출자 -->
+                      <rect x="266" y="134" width="122" height="78" rx="8" fill="var(--c-sunken)" stroke="var(--c-line)" stroke-width="1.6"/>
+                      <text x="327" y="158" text-anchor="middle" font-size="14.5" font-weight="700">대출자</text>
+                      <text x="327" y="178" text-anchor="middle" font-size="11.5" class="m">주택 구매자</text>
+                      <text x="327" y="198" text-anchor="middle" font-size="10.5" class="mono m">25만$ · 30년 만기</text>
+
+                      <!-- 대출자 ↔ 은행 화살표 (x=388..495, 폭 107px) -->
+                      <!-- 상단 좌향: 대출 실행 -->
+                      <line x1="493" y1="156" x2="396" y2="156" stroke="var(--c-muted)" stroke-width="2"/>
+                      <polygon points="398,150 388,156 398,162" fill="var(--c-muted)"/>
+                      <text x="441" y="148" text-anchor="middle" font-size="11" class="m">주택담보대출</text>
+                      <!-- 하단 우향: 이자 상환 -->
+                      <line x1="390" y1="190" x2="487" y2="190" stroke="var(--sp3-mid)" stroke-width="2.4"/>
+                      <polygon points="485,184 495,190 485,196" fill="var(--sp3-mid)"/>
+                      <text x="441" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sp3-ink)">이자 연 8~10%</text>
+
+                      <!-- 중앙 허브: 은행 · IB · 보험사 -->
+                      <rect x="495" y="134" width="140" height="78" rx="9" fill="var(--sp3-fill)" stroke="var(--sp3-mid)" stroke-width="2"/>
+                      <text x="565" y="157" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--sp3-ink)">은행 · 보험사</text>
+                      <text x="565" y="176" text-anchor="middle" font-size="11.5" fill="var(--sp3-ink)">투자은행(IB) · AIG</text>
+                      <text x="565" y="198" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--sp3-ink)">스프레드 2% · 수수료</text>
+
+                      <!-- 공매도 ↔ 은행 화살표 (x=635..744, 폭 109px) -->
+                      <!-- 상단 좌향: CDS 보험료 (평시) -->
+                      <line x1="742" y1="156" x2="643" y2="156" stroke="var(--sp4-mid)" stroke-width="2.2"/>
+                      <polygon points="645,150 635,156 645,162" fill="var(--sp4-mid)"/>
+                      <text x="690" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sp4-ink)">CDS 보험료 ~2%</text>
+                      <!-- 하단 우향: 부도 시 원금 100% (붕괴 시 역류!) -->
+                      <line x1="637" y1="190" x2="734" y2="190" stroke="var(--sp1-mid)" stroke-width="2.6" stroke-dasharray="6 3"/>
+                      <polygon points="732,184 742,190 732,196" fill="var(--sp1-mid)"/>
+                      <text x="690" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sp1-ink)">부도 시 100% 지급</text>
+
+                      <!-- 우측: 공매도 세력 -->
+                      <g data-key="s4-flow-short">
+                        <rect x="744" y="134" width="122" height="78" rx="8" fill="var(--sp4-fill)" stroke="var(--sp4-mid)" stroke-width="1.8"/>
+                        <text x="805" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sp4-ink)">공매도 세력</text>
+                        <text x="805" y="177" text-anchor="middle" font-size="11" fill="var(--sp4-ink)">버리·바움 (BBB)</text>
+                        <text x="805" y="197" text-anchor="middle" font-size="11" fill="var(--sp4-ink)">브라운필드 (AA)</text>
+                      </g>
+
+                      <!-- 하단 자금 흐름 요약 띠 -->
+                      <rect x="268" y="224" width="596" height="48" rx="7" fill="var(--c-sunken)" stroke="var(--c-line)" stroke-width="1.2"/>
+                      <rect x="276" y="231" width="54" height="15" rx="4" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1"/>
+                      <text x="303" y="242" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--sp2-ink)">평시 흐름</text>
+                      <text x="338" y="242" font-size="11">대출자(이자 8~10%) · 공매도(CDS ~2%) → 은행(스프레드·수수료) → 투자자(AAA 6%)</text>
+
+                      <rect x="276" y="251" width="54" height="15" rx="4" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1"/>
+                      <text x="303" y="262" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--sp1-ink)">부도 역류</text>
+                      <text x="338" y="262" font-size="11" font-weight="700" fill="var(--sp1-ink)">대출자 연체 급등 → 투자자 원금 손실 · 은행·AIG → 공매도 원금 100% 배상</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s4-hedge:check">원래 CDS는 실제 BBB 채권을 보유한 투자자가 만일의 부도에 대비해 드는 헤지 수단이었습니다. <span data-cue="s4-fig-hedge:box">당시 BBB 등급 채권의 연간 보험료는 보장 원금의 <span data-say="일점오에서 이점오 퍼센트">1.5~2.5%</span>, 평균 <span data-say="2 퍼센트">2%</span> 수준이었습니다.</span> <span data-cue="s4-fig-hedge:box">본인의 수익률을 조금 덜어내는 대신 부도 위험을 방어해 주는 안전장치였습니다.</span></p>
+          <p data-cue="s4-naked:check"><span data-cue="s4-fig-naked:box">하지만 공매도 세력은 이익을 극대화하기 위해 실물 채권을 사는 대신, 투자금 전액으로 CDS만 매수했습니다.</span></p>
+          <p data-cue="s4-legal:check"><span data-cue="s4-fig-naked:box">이는 남의 집에 불이 나길 바라며 화재보험을 드는 것과 같습니다.</span> <mark><span data-cue="s4-fig-naked:box"><span data-say="네이키드">Naked</span> CDS라 불리는 이 투자가 가능했던 이유는, 법적으로 장외파생상품인 스왑으로 취급되었기 때문입니다.</span></mark> 보험업법에서는 피보험이익 원칙으로 인해 손해 본 것 이상으로 보험금을 수령하는 것이 금지되어 있습니다.</p>
+          <p data-cue="s4-targets:check"><span data-cue="s4-flow-short:box">실제로 마이클 버리와 마크 바움은 부실 위험이 큰 BBB 등급을, 브라운필드는 보험료가 더 저렴한 AA 등급을 공략했습니다.</span> <span data-cue="s4-fig-flow:box">평시에는 대출자의 이자와 공매도 세력의 CDS 보험료가 은행으로 모여 투자자에게 흘러가지만, 부도가 터지면 은행이 공매도 세력에게 원금 <span data-say="100 퍼센트">100%</span>를 물어줘야 하는 너무나 위험한 줄타기를 하고 있었던 셈입니다.</span></p>
+          <p class="meta">Hedge = 위험 회피 · Naked CDS = 기초 자산 미보유 상태의 CDS 매수 · Swap = 장외파생상품</p>
+        </div>
+      </section>
+
+      <!-- 5. 왜 바로 터지지 않았나 -->
+      <section id="s5" data-title="5 부도 시나리오와 작동을 막은 세 가지 장벽" data-audio="/column/society/audio/big-short-s5.mp3">
+        <h2>부도 시나리오와 작동을 막은 세 가지 장벽</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">5</b>사회 칼럼 · 빅쇼트 · 시장 왜곡</span>
+                <div class="slide-title" role="heading" aria-level="3">연체율이 치솟아도 가격이 떨어지지 않은 세 가지 이유</div>
+              </div>
+              <ul class="points">
+                <li data-key="s5-flow"><b>정상 정산 경로</b>: 연체율 급등 → 채권 가치 하락 → 마진콜(Margin Call) → 현금 예치 불능 시 부도 확정</li>
+                <li data-key="s5-agency"><b>신용평가사 이해상충</b>: 평가 수수료를 내는 은행 눈치와 회전문 인사로 연체 급등에도 등급 유지</li>
+                <li data-key="s5-otc"><b>장외시장(OTC) 조작과 CFMA</b>: 자체 모델로 정상가 조작, 2000년 CFMA로 지급준비금 규제 면제</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-strip" data-key="s5-strip">
+                  <div class="soc-step">1. <span data-key="s5-step1">연체율 급등</span><small>원리금 회수율 급락</small></div>
+                  <div class="soc-step">2. <span data-key="s5-step2">채권 가치 하락</span><small>시장가 급락</small></div>
+                  <div class="soc-step">3. <span data-key="s5-step3">마진콜</span>(Margin Call)<small>추가 담보 요구</small></div>
+                  <div class="soc-step">4. <span data-key="s5-step4">부도 확정</span><small>현금 예치 불능</small></div>
+                </div>
+                <div class="soc-chain">
+                  <div class="soc-card is-warn" data-key="s5-b1">
+                    <div class="soc-card-head"><span>장벽 1 · 신용평가사</span><span class="soc-pill">유착</span></div>
+                    <ul>
+                      <li>발행 은행이 평가 수수료 직접 지급</li>
+                      <li>회전문 인사·유착으로 <b>등급 하향 지연</b></li>
+                      <li>연체 급등에도 AAA · BBB 등급 방치</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-synth" data-key="s5-b2">
+                    <div class="soc-card-head"><span>장벽 2 · 장외시장</span><span class="soc-pill">OTC</span></div>
+                    <ul>
+                      <li>공개 거래소 없이 <b>자체 모델로 정상가 조작</b></li>
+                      <li>CDS 수수료로 합성 CDO 이자 돌려막기</li>
+                      <li>은행 포지션 처분 때까지 가격 하락 지연</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-sys" data-key="s5-b3">
+                    <div class="soc-card-head"><span>장벽 3 · 규제 면제</span><span class="soc-pill">2000 CFMA</span></div>
+                    <ul>
+                      <li>2000년 <b>상품선물현대화법(CFMA)</b> 통과</li>
+                      <li>장외파생상품 정부 규제 전면 면제</li>
+                      <li><b>지급준비금 면제</b>로 현금 없이 무한 판매</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s5-flow:check">부도 시나리오는 다음과 같습니다. <span data-cue="s5-step1:circle" data-cue-wait>연체율이 급등해</span> 원리금 회수율이 떨어지면 <span data-cue="s5-step2:circle" data-cue-wait>채권 가치가 하락하고,</span> 보증 은행에 추가 담보를 요구하는 <span data-cue="s5-step3:circle" data-cue-wait>마진콜이 발생합니다.</span> 은행이 이를 현금으로 예치하지 못할 때 <span data-cue="s5-step4:circle" data-cue-wait>부도가 확정됩니다.</span></p>
+          <p data-cue="s5-agency:check">하지만 현실에서는 연체율이 치솟는데도 채권 가격이 꿈쩍하지 않았습니다. <span data-cue="s5-b1:box">첫째, 채권 가격이 변동하려면 신용평가 등급이 움직여야 했습니다.</span> <span data-cue="s5-b1:box">그러나 신용평가사는 평가 수수료를 주는 발행 은행의 눈치를 보고 있었습니다.</span> <span data-cue="s5-b1:box">게다가 회전문 인사와 사적 유착까지 얽혀 등급을 내리지 않았습니다.</span></p>
+          <p data-cue="s5-otc:check"><span data-cue="s5-b2:box">둘째, 공개 거래소가 없는 장외시장에서 투자은행이 자체 모델로 채권 가격을 정상가로 조작해 발표하고 있었습니다.</span> <span data-cue="s5-b2:box">투자은행들은 공매도 세력에게 받은 CDS 수수료로 합성 CDO 이자를 돌려 막으며 버텼습니다.</span> <mark data-cue="s5-b3:box">셋째, 2000년 상품선물현대화법이 장외파생상품의 정부 규제와 지급준비금 의무를 면제해 주면서, 은행과 보험사는 현금 여력 없이 무한대로 CDS를 팔아치울 수 있었습니다.</mark></p>
+          <p class="meta">Margin Call = 추가 담보 요구 · OTC = Over-The-Counter · CFMA = Commodity Futures Modernization Act (2000)</p>
+        </div>
+      </section>
+
+      <!-- 6. 거래상대방 위험과 구제금융 -->
+      <section id="s6" data-title="6 거래상대방 위험(Counterparty Risk)과 구제금융" data-audio="/column/society/audio/big-short-s6.mp3">
+        <h2>거래상대방 위험(Counterparty Risk)과 구제금융</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">6</b>사회 칼럼 · 빅쇼트 · 결말의 아이러니</span>
+                <div class="slide-title" role="heading" aria-level="3">은행이 무너지면 이기고도 돈을 못 받는 거래상대방 위험</div>
+              </div>
+              <ul class="points">
+                <li data-key="s6-risk"><b>거래상대방 위험(Counterparty Risk)</b>: 내기에서 이겨도 보증 투자은행이 파산하면 보험금 지급 현금이 소멸</li>
+                <li data-key="s6-settle"><b>조기 정산 협상</b>: 상대 IB가 휴지조각이 되기 전 트레이딩 데스크와 조기 매도 협상 (바움 · 리커트)</li>
+                <li data-key="s6-bailout"><b>구제금융(Bailout)과 파산</b>: 세금으로 AIG·씨티를 살려 보험금 정상 지급, 베어스턴스·메릴린치 매각, 리먼 파산</li>
+              </ul>
+              <div class="slide-foot">
+                <div class="curve-box">
+                  <svg class="soc-svg" viewBox="0 0 600 235" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="s6SvgTitle s6SvgDesc">
+                    <title id="s6SvgTitle">2008년 위기 폭발 시 대형 금융기관 처리와 정산 결과</title>
+                    <desc id="s6SvgDesc">대규모 연체와 마진콜로 시스템 붕괴가 임박하자 미국 정부는 AIG와 씨티그룹에 구제금융을 투입해 보험금을 지급하게 했고, 베어스턴스와 메릴린치는 헐값 강제 매각되었으며, 리먼 브라더스는 구제 대상에서 제외되어 파산했다</desc>
+                    <!-- 좌측 기폭 -->
+                    <rect data-key="s6-fig-crash" x="14" y="64" width="166" height="106" rx="8" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.8"/>
+                    <text x="97" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sp1-ink)">2008 붕괴 임박</text>
+                    <text x="97" y="118" text-anchor="middle" font-size="12" fill="var(--sp1-ink)">대규모 마진콜 발생</text>
+                    <text x="97" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--sp1-ink)">거래상대방 위험 현실화</text>
+
+                    <!-- 분기선 -->
+                    <path d="M180,117 L224,117 L224,42 L262,42" fill="none" stroke="var(--sp4-mid)" stroke-width="2"/>
+                    <path d="M180,117 L262,117" fill="none" stroke="var(--sp3-mid)" stroke-width="2"/>
+                    <path d="M180,117 L224,117 L224,192 L262,192" fill="none" stroke="var(--sp1-mid)" stroke-width="2"/>
+                    <polygon points="262,36 274,42 262,48" fill="var(--sp4-mid)"/>
+                    <polygon points="262,111 274,117 262,123" fill="var(--sp3-mid)"/>
+                    <polygon points="262,186 274,192 262,198" fill="var(--sp1-mid)"/>
+
+                    <!-- 분기 1: 구제금융 -->
+                    <rect data-key="s6-fig-bailout" x="278" y="14" width="308" height="58" rx="7" fill="var(--sp4-fill)" stroke="var(--sp4-mid)" stroke-width="1.6"/>
+                    <text x="294" y="38" font-size="14" font-weight="700" fill="var(--sp4-ink)">정부 구제금융(Bailout) 투입</text>
+                    <text x="294" y="58" font-size="12.5" fill="var(--sp4-ink)">AIG · 씨티그룹 회생 → CDS 보험금 정상 지급</text>
+
+                    <!-- 분기 2: 헐값 매각 -->
+                    <rect data-key="s6-fig-sale" x="278" y="88" width="308" height="58" rx="7" fill="var(--sp3-fill)" stroke="var(--sp3-mid)" stroke-width="1.6"/>
+                    <text x="294" y="112" font-size="14" font-weight="700" fill="var(--sp3-ink)">헐값 강제 매각 · 흡수</text>
+                    <text x="294" y="132" font-size="12.5" fill="var(--sp3-ink)">베어스턴스 · 메릴린치 (정부 중재 매각)</text>
+
+                    <!-- 분기 3: 파산 -->
+                    <rect data-key="s6-fig-lehman" x="278" y="162" width="308" height="58" rx="7" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.6"/>
+                    <text x="294" y="186" font-size="14" font-weight="700" fill="var(--sp1-ink)">구제 대상 제외 → 파산</text>
+                    <text x="294" y="206" font-size="12.5" fill="var(--sp1-ink)">리먼 브라더스 파산 (글로벌 위기 폭발)</text>
+                  </svg>
+                </div>
+                <div class="slide-legend" data-key="s6-legend">
+                  <span class="legend-head">공매도 정산의 두 갈래</span>
+                  <dl>
+                    <dt>조기 매도</dt><dd class="pct">현금화</dd><dd>파산 전 IB 데스크와 협상 정산</dd>
+                    <dt>구제 지급</dt><dd class="pct">세금</dd><dd>AIG·씨티 구제로 약정금 수령</dd>
+                    <dt>강제 매각</dt><dd class="pct">흡수</dd><dd>베어스턴스·메릴린치 헐값 매각</dd>
+                    <dt>파산</dt><dd class="pct">리먼</dd><dd>구제 제외로 도미노 충격 확산</dd>
+                  </dl>
+                  <div class="keys">
+                    <span><i class="swatch sp4"></i>구제금융</span>
+                    <span><i class="swatch sp3"></i>강제 매각</span>
+                    <span><i class="swatch sp1"></i>파산</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s6-risk:check">공매도 세력의 예측이 맞았지만, <span data-cue="s6-fig-crash:box">마지막 순간 보증을 선 은행이 무너지면 내기에서 이기고도 가져갈 돈이 사라지는 <span data-say="카운터 파티 리스크">Counterparty Risk</span>가 남아 있었습니다.</span></p>
+          <p data-cue="s6-settle:check">그래서 마크 바움과 벤 리커트 같은 투자자들은 거래 상대방 투자은행이 완전히 파산해 계약서가 휴지 조각이 되기 전에, <span data-cue="s6-legend:box">은행 트레이딩 데스크와 조기 정산 협상에 나섰습니다.</span></p>
+          <p data-cue="s6-bailout:check">결과적으로 <mark data-cue="s6-fig-bailout:box">미국 정부가 납세자의 세금으로 구제금융을 투입해 AIG와 씨티그룹 등을 살려 주면서 공매도 세력에게 보험금이 정상 지급되었습니다.</mark> <span data-cue="s6-fig-sale:box">반면 베어스턴스와 메릴린치는 헐값에 강제 매각되었고,</span> <span data-cue="s6-fig-lehman:box">구제 대상에서 제외된 리먼 브라더스는 파산하며 전 세계 금융위기의 도화선이 되었습니다.</span></p>
+          <p class="meta">Counterparty Risk = 거래상대방의 지급 불능 위험 · Bailout = 공적 구제금융</p>
+        </div>
+      </section>
+
+      <!-- 7. 영화 《빅쇼트》 내용 요약: 좌측 3줄 Git 브랜치 타임라인 + 우측 3단계 영역 -->
+      <section id="s7" data-title="7 영화 《빅쇼트》 전개 요약">
+        <h2>영화 《빅쇼트》 전개 요약</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">7</b>사회 칼럼 · 빅쇼트 · 영화 흐름 (The Big Short, 2015)</span>
+                <div class="slide-title" role="heading" aria-level="3">세 팀이 교차하며 목격한 붕괴의 3단계 타임라인</div>
+              </div>
+              <div class="soc-story-split">
+                <!-- 왼쪽: 3줄 GitHub 브랜치 스타일 타임라인 -->
+                <div class="soc-graph-box" data-key="s7-graph">
+                  <svg class="soc-svg" viewBox="0 0 540 358" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="s7SvgTitle s7SvgDesc">
+                    <title id="s7SvgTitle">영화 빅쇼트 세 팀의 시간순 브랜치 타임라인</title>
+                    <desc id="s7SvgDesc">마이클 버리, 마크 바움, 브라운필드 세 줄의 수직 브랜치 위에서 2005년부터 2008년까지 분석과 스왑 공매도, 시장 왜곡과 갈등, 청산 순서로 영화 주요 사건이 교차 전개되는 Git 브랜치형 타임라인</desc>
+                    <!-- 3단계 배경 밴드 -->
+                    <rect data-key="s7-band1" x="4" y="34" width="532" height="104" rx="6" fill="var(--sp4-fill)" fill-opacity="0.22"/>
+                    <rect data-key="s7-band2" x="4" y="144" width="532" height="104" rx="6" fill="var(--sp1-fill)" fill-opacity="0.22"/>
+                    <rect data-key="s7-band3" x="4" y="254" width="532" height="100" rx="6" fill="var(--sp2-fill)" fill-opacity="0.22"/>
+
+                    <!-- 상단 브랜치 헤더 (3줄) -->
+                    <rect x="10" y="6" width="58" height="20" rx="10" fill="var(--sp4-fill)" stroke="var(--sp4-mid)" stroke-width="1.2"/>
+                    <text x="39" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sp4-ink)">버리</text>
+                    <rect x="74" y="6" width="58" height="20" rx="10" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.2"/>
+                    <text x="103" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sp2-ink)">바움</text>
+                    <rect x="138" y="6" width="70" height="20" rx="10" fill="var(--sp5-fill)" stroke="var(--sp5-mid)" stroke-width="1.2"/>
+                    <text x="173" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sp5-ink)">브라운필드</text>
+                    <text x="224" y="20" font-size="11" font-weight="700" class="m">영화 전개 순서 (2005 → 2008)</text>
+
+                    <!-- 3개 수직 브랜치 레일 -->
+                    <line x1="39" y1="28" x2="39" y2="346" stroke="var(--sp4-mid)" stroke-width="2.6"/>
+                    <line x1="103" y1="74" x2="103" y2="316" stroke="var(--sp2-mid)" stroke-width="2.6"/>
+                    <line x1="173" y1="112" x2="173" y2="282" stroke="var(--sp5-mid)" stroke-width="2.6"/>
+
+                    <!-- Git 브랜치 분기·교차 곡선 (정보 전파 및 영화 컷 전환) -->
+                    <path d="M39,52 C39,74 103,60 103,86" fill="none" stroke="var(--sp2-mid)" stroke-width="1.6" stroke-dasharray="4 3"/>
+                    <path d="M103,86 C103,108 173,98 173,120" fill="none" stroke="var(--sp5-mid)" stroke-width="1.6" stroke-dasharray="4 3"/>
+                    <path d="M173,120 C173,144 39,138 39,162" fill="none" stroke="var(--c-muted)" stroke-width="1.1" stroke-dasharray="3 3"/>
+                    <path d="M39,162 C39,184 103,176 103,196" fill="none" stroke="var(--c-muted)" stroke-width="1.1" stroke-dasharray="3 3"/>
+                    <path d="M103,196 C103,218 173,210 173,230" fill="none" stroke="var(--c-muted)" stroke-width="1.1" stroke-dasharray="3 3"/>
+                    <path d="M173,274 C173,294 103,288 103,306" fill="none" stroke="var(--sp2-mid)" stroke-width="1.4" stroke-dasharray="3 3"/>
+                    <path d="M103,306 C103,326 39,320 39,338" fill="none" stroke="var(--sp4-mid)" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+                    <!-- Phase 1 커밋 노드 (1~3) -->
+                    <!-- #1 버리 -->
+                    <line x1="46" y1="52" x2="218" y2="52" stroke="var(--sp4-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+                    <circle data-key="s7-n1" cx="39" cy="52" r="6.5" fill="var(--bg)" stroke="var(--sp4-mid)" stroke-width="2.6"/>
+                    <circle cx="39" cy="52" r="2.6" fill="var(--sp4-ink)"/>
+                    <text x="224" y="56" font-size="11.5"><tspan font-weight="700" fill="var(--sp4-ink)">05</tspan> 버리: 대출 명세 분석 → IB 설득해 맞춤형 CDS 최초 계약</text>
+
+                    <!-- #2 바움 -->
+                    <line x1="110" y1="86" x2="218" y2="86" stroke="var(--sp2-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+                    <circle data-key="s7-n2" cx="103" cy="86" r="6.5" fill="var(--bg)" stroke="var(--sp2-mid)" stroke-width="2.6"/>
+                    <circle cx="103" cy="86" r="2.6" fill="var(--sp2-ink)"/>
+                    <text x="224" y="90" font-size="11.5"><tspan font-weight="700" fill="var(--sp2-ink)">06</tspan> 바움: 베넷 제안 → 플로리다 현장 조사 후 BBB 공매도</text>
+
+                    <!-- #3 브라운필드 -->
+                    <line x1="180" y1="120" x2="218" y2="120" stroke="var(--sp5-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+                    <circle data-key="s7-n3" cx="173" cy="120" r="6.5" fill="var(--bg)" stroke="var(--sp5-mid)" stroke-width="2.6"/>
+                    <circle cx="173" cy="120" r="2.6" fill="var(--sp5-ink)"/>
+                    <text x="224" y="124" font-size="11.5"><tspan font-weight="700" fill="var(--sp5-ink)">06</tspan> 브라운필드: 벤 리커트 합류로 ISDA 확보, AA 등급 공략</text>
+
+                    <!-- Phase 2 커밋 노드 (4~6) -->
+                    <!-- #4 버리 -->
+                    <line x1="46" y1="162" x2="218" y2="162" stroke="var(--sp4-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+                    <circle data-key="s7-n4" cx="39" cy="162" r="6.5" fill="var(--bg)" stroke="var(--sp4-mid)" stroke-width="2.6"/>
+                    <circle cx="39" cy="162" r="2.6" fill="var(--sp1-ink)"/>
+                    <text x="224" y="166" font-size="11.5"><tspan font-weight="700" fill="var(--sp4-ink)">07</tspan> 버리: 연체 급등에도 가격 불변 → 환매 동결·소송 갈등</text>
+
+                    <!-- #5 바움 -->
+                    <line x1="110" y1="196" x2="218" y2="196" stroke="var(--sp2-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+                    <circle data-key="s7-n5" cx="103" cy="196" r="6.5" fill="var(--bg)" stroke="var(--sp2-mid)" stroke-width="2.6"/>
+                    <circle cx="103" cy="196" r="2.6" fill="var(--sp1-ink)"/>
+                    <text x="224" y="200" font-size="11.5"><tspan font-weight="700" fill="var(--sp2-ink)">07</tspan> 바움: S&amp;P 유착 확인 · 라스베이거스서 합성 CDO 목격</text>
+
+                    <!-- #6 브라운필드 -->
+                    <line x1="180" y1="230" x2="218" y2="230" stroke="var(--sp5-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+                    <circle data-key="s7-n6" cx="173" cy="230" r="6.5" fill="var(--bg)" stroke="var(--sp5-mid)" stroke-width="2.6"/>
+                    <circle cx="173" cy="230" r="2.6" fill="var(--sp1-ink)"/>
+                    <text x="224" y="234" font-size="11.5"><tspan font-weight="700" fill="var(--sp5-ink)">07</tspan> 브라운필드: AA 가격 조작 목격 · 대중 피해에 도덕적 고뇌</text>
+
+                    <!-- Phase 3 커밋 노드 (7~9) -->
+                    <!-- #7 브라운필드 -->
+                    <line x1="180" y1="274" x2="218" y2="274" stroke="var(--sp5-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+                    <circle data-key="s7-n7" cx="173" cy="274" r="6.5" fill="var(--sp5-mid)" stroke="var(--sp5-ink)" stroke-width="1.8"/>
+                    <text x="224" y="278" font-size="11.5"><tspan font-weight="700" fill="var(--sp5-ink)">08</tspan> 브라운필드: 은행 파산 전 벤 리커트 주도로 AA 스왑 매도</text>
+
+                    <!-- #8 바움 -->
+                    <line x1="110" y1="306" x2="218" y2="306" stroke="var(--sp2-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+                    <circle data-key="s7-n8" cx="103" cy="306" r="6.5" fill="var(--sp2-mid)" stroke="var(--sp2-ink)" stroke-width="1.8"/>
+                    <text x="224" y="310" font-size="11.5"><tspan font-weight="700" fill="var(--sp2-ink)">08</tspan> 바움: 리먼 파산 직전 모건스탠리 데스크와 최종 매도 결정</text>
+
+                    <!-- #9 버리 -->
+                    <line x1="46" y1="338" x2="218" y2="338" stroke="var(--sp4-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+                    <circle data-key="s7-n9" cx="39" cy="338" r="6.5" fill="var(--sp4-mid)" stroke="var(--sp4-ink)" stroke-width="1.8"/>
+                    <text x="224" y="342" font-size="11.5"><tspan font-weight="700" fill="var(--sp4-ink)">08</tspan> 버리: 구제금융 정산(+489%) 완료 후 펀드 폐쇄·은퇴</text>
+                  </svg>
+                </div>
+
+                <!-- 오른쪽: 3단계 영역 설명 -->
+                <div class="soc-phases">
+                  <div class="soc-phase" data-key="s7-p1">
+                    <div class="soc-phase-head"><span class="soc-phase-no">1단계</span><span>분석과 스왑 공매도</span></div>
+                    <p>마이클 버리가 모기지 데이터를 분석해 CDS 시장을 열자, 마크 바움은 현장 조사로 부실을 확인하고 브라운필드는 ISDA를 확보해 AA 등급 하락에 합류</p>
+                  </div>
+                  <div class="soc-phase is-p2" data-key="s7-p2">
+                    <div class="soc-phase-head"><span class="soc-phase-no">2단계</span><span>시장 왜곡과 갈등</span></div>
+                    <p>연체율이 치솟아도 신용평가사 유착과 OTC 가격 조작이 이어지며 버리는 환매 소송에 몰리고, 바움과 브라운필드는 합성 CDO의 거대함과 도덕적 갈등에 직면</p>
+                  </div>
+                  <div class="soc-phase is-p3" data-key="s7-p3">
+                    <div class="soc-phase-head"><span class="soc-phase-no">3단계</span><span>청산</span></div>
+                    <p>거래상대방 은행 파산 직전 벤 리커트와 바움이 조기 매도로 현금을 확보하고, 버리 역시 정부 구제금융 속에 정산을 마친 뒤 씁쓸한 승리로 퇴장</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p><span data-cue="s7-graph:box">영화 빅쇼트는 마이클 버리, 마크 바움, 그리고 브라운필드 세 팀의 시선이 교차하며 세 단계로 전개됩니다.</span> <span data-cue="s7-band1:box">첫 번째 단계는</span> <span data-cue="s7-p1:box">분석과 스왑 공매도입니다.</span> 2005년 <span data-cue="s7-n1:circle">마이클 버리</span>가 수천 건의 모기지 명세를 직접 분석해 투자은행을 설득하고 맞춤형 CDS를 최초로 계약하자, 이 소식을 들은 <span data-cue="s7-n2:circle">마크 바움</span>은 플로리다 현장 조사를 거쳐 부실 채권 공매도에 나섰고, <span data-cue="s7-n3:circle">브라운필드</span>는 은퇴한 트레이더 벤 리커트의 도움으로 국제스왑파생상품협회<span data-say="">(ISDA)</span> 계약을 확보해 더 저렴한 AA 등급을 공략했습니다.</p>
+          <p><span data-cue="s7-band2:box">두 번째 단계는</span> <span data-cue="s7-p2:box">시장 왜곡과 갈등입니다.</span> <span data-cue="s7-p2:box">2007년 연체율이 급등하는데도 신용평가사 유착과 장외시장 가격 조작 때문에 채권 가격이 떨어지지 않았습니다.</span> <mark><span data-cue="s7-n4:circle">버리</span>는 투자자들의 환매 요구와 소송에 몰렸고, <span data-cue="s7-n5:circle">바움</span>은 라스베이거스 포럼에서 합성 CDO의 실체를 마주했으며, <span data-cue="s7-n6:circle">브라운필드</span>는 자신들의 승리가 곧 수많은 시민의 파산이라는 도덕적 고뇌에 빠졌습니다.</mark></p>
+          <p><span data-cue="s7-band3:box">마지막 세 번째 단계는</span> <span data-cue="s7-p3:box">청산입니다.</span> 2008년 리먼 브라더스가 무너지기 직전, 거래상대방 파산을 우려한 벤 리커트가 <span data-cue="s7-n7:circle">브라운필드</span>의 스왑을 조기 매도했고, <span data-cue="s7-n8:circle">마크 바움</span>도 끝까지 망설이다 모건스탠리 데스크와 최종 청산을 결정했습니다. <span data-cue="s7-n9:circle">마이클 버리</span> 역시 구제금융 속에 <span data-say="489 퍼센트">489%</span> 수익을 정산받은 뒤 펀드를 닫으며 이야기가 마무리됩니다.</p>
+          <p class="meta">영화 《The Big Short》(2015) 전개 기준 · ISDA = International Swaps and Derivatives Association</p>
+        </div>
+      </section>
+
+      <!-- 8. 주제 슬라이드: 결론 (기존 7장) -->
+      <section id="s8" data-title="8 결론: 수익의 사유화, 손실의 사회화">
+        <h2>결론: 수익의 사유화, 손실의 사회화</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body is-thesis">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">8</b>사회 칼럼 · 빅쇼트 · 결론</span>
+              </div>
+              <div class="thesis">
+                <p class="thesis-kicker">Privatization of Profits, Socialization of Losses</p>
+                <div class="slide-title thesis-line" role="heading" aria-level="3" data-key="thesis">수익의 사유화,<br>손실의 사회화</div>
+              </div>
+              <ul class="thesis-points">
+                <li data-key="k1"><b>수익자 · 책임 부재</b>IB 임원·트레이더·브로커·CDO 매니저 단기 성과급 환수 없음, 처벌은 단 1명(카림 세라겔딘)</li>
+                <li data-key="k2"><b>대출자와 투자자</b>고금리 압류·파산·신용불량, 왜곡된 정보에 속은 기관·개인 투자자의 자산 상실</li>
+                <li data-key="k3"><b>일반 납세자</b>부실 금융기관을 살린 구제금융(Bailout) 비용을 결국 세금으로 떠안음</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p>결론입니다. <span data-cue="k1:check">월가 투자은행 임원과 트레이더, 대출 브로커, CDO 매니저들은 단기 실적에 따른 막대한 보수를 챙겼지만 환수 규정이 없었고, 처벌받은 사람은 크레딧스위스<span data-say="">(Credit Suisse)</span> 하위 임원 카림 세라겔딘 단 한 명뿐이었습니다.</span> <span data-cue="k2:check">반면 지나치게 높은 금리를 떠안은 대출자들은 압류와 파산, 신용불량으로 자산을 잃었고, 잘못된 등급 정보에 속은 기관과 개인 투자자들도 막대한 피해를 입었습니다.</span> <span data-cue="k3:check">그리고 무너진 금융 시스템을 떠받친 구제금융<span data-say="">(Bailout)</span>의 청구서는 결국 일반 납세자의 세금으로 돌아왔습니다.</span> <mark data-cue="thesis:underline">호황의 이익은 소수가 독점하고 붕괴의 비용은 사회 전체가 분담한 구조, 이것이 바로 수익의 사유화와 손실의 사회화<span data-say="">(Privatization of Profits, Socialization of Losses)</span>입니다.</mark></p>
+          <p class="meta">Privatization of Profits, Socialization of Losses</p>
+        </div>
+      </section>
+    </div>
+  </article>
+</body>
+
+</html>

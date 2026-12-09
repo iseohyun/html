@@ -236,19 +236,41 @@ article .slides-doc h1.sl-chapter {
 }
 
 /* 코드 보기는 줄마다 한 행인 표(.hljs-ln)로 그려진다. 본문 표의 칸 여백과 밑줄이 걸리면 줄 높이가 두 배가 되므로
-   코드 보기의 표에는 원래 값(style.css 의 .hljs-ln td)을 되돌려 준다. */
+   코드 보기의 표에는 여백과 줄 간격을 컴팩트하게 되돌려 준다. */
+.slides-doc pre > code,
+.slides-doc pre > code.hljs {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.86rem !important;
+  line-height: 1.34;
+}
+
 .slides-doc table.hljs-ln {
   word-break: normal;
+  font-size: 0.86rem;
+}
+
+.slides-doc .hljs-ln td,
+.slides-doc .hljs-ln-code,
+.slides-doc .hljs-ln-numbers {
+  line-height: 1.34;
 }
 
 .slides-doc .hljs-ln td {
-  padding: 0 5px;
+  padding: 0 6px;
   border: 0;
-  border-left: 1px solid #ddd;
+  border-left: 1px solid var(--c-line);
 }
 
 .slides-doc .hljs-ln td.hljs-ln-numbers {
-  border-right: 1px solid #111;
+  border-left: 0;
+  border-right: 1px solid var(--c-line);
+  padding: 0 7px 0 2px;
+  width: 2.1em;
 }
 
 .slides-doc td.nowrap {
@@ -897,6 +919,29 @@ article .slides-doc h1.sl-chapter {
   border-radius: var(--r-sm);
 }
 
+/* 시계방향 회전 하이라이트 링(.sl-box-ring)이 붙은 상자는 정적 outline을 숨긴다 */
+.slides-doc .cue-box.has-ring {
+  outline: none;
+}
+
+/* 손글씨 동그라미 (cue 방식 circle): 슬라이드 위에 선 하나를 얹는다. 모양과 그리는 움직임은 slides.js 의 drawCircle */
+.slides-doc .sl-circle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.slides-doc .sl-circle path {
+  fill: none;
+  stroke: var(--sl-cue, #d32f2f);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .slides-doc .curve .cue-box {
   outline: none;
   stroke: var(--sl-cue, #d32f2f);
@@ -909,33 +954,112 @@ article .slides-doc h1.sl-chapter {
   stroke-width: 4;
 }
 
-/* 사이트는 [data-key]::after 를 단축키 안내 배지(Alt 를 누르는 동안 보임)로 쓴다. 이 문서의 data-key 는 짚을 곳의 이름이므로
-   배지를 그리지 않게 막고, 체크 표시는 배지의 모양(절대 위치 · 면 · 고정폭 글씨)을 모두 되돌린 다음 그린다 */
-article .slides-doc [data-key]::after {
-  content: none;
+/* 네모 상자(:box) 시계방향 회전 하이라이트 링: 굵기 변화 없이 빨간 테두리 위로 밝은 흰색 하이라이트가 부드럽게 순환한다 */
+.slides-doc .sl-box-ring {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
 }
 
-article .slides-doc .cue-check::after {
-  content: '✓';
-  position: static;
-  display: inline-block;
-  min-width: 0;
-  height: auto;
-  margin-left: 0.5em;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--sl-cue, #d32f2f);
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: 700;
-  line-height: inherit;
-  text-transform: none;
-  opacity: 1;
-  z-index: auto;
-  transition: none;
-  animation: sl-fade var(--t-base) ease both;
+.slides-doc .sl-box-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.slides-doc .sl-box-ring rect {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.slides-doc .sl-box-ring .sl-ring-base {
+  stroke: var(--sl-cue, #d32f2f);
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+}
+
+.slides-doc .sl-box-ring .sl-ring-w {
+  stroke: #ffffff;
+  stroke-width: 2.4;
+  animation: sl-cue-orbit var(--sl-orbit-dur, 3.3s) linear infinite;
+}
+
+/* 8겹 가우시안 분포 흰색 광택: 굵기 변화 없이 색상만 부드럽게 밝아졌다 되돌아온다 */
+.slides-doc .sl-box-ring .sl-ring-w1 { stroke-dasharray: 36 64; stroke-opacity: 0.08; --sl-dash-from: 0; --sl-dash-to: -100; }
+.slides-doc .sl-box-ring .sl-ring-w2 { stroke-dasharray: 30 70; stroke-opacity: 0.11; --sl-dash-from: -3; --sl-dash-to: -103; }
+.slides-doc .sl-box-ring .sl-ring-w3 { stroke-dasharray: 24 76; stroke-opacity: 0.14; --sl-dash-from: -6; --sl-dash-to: -106; }
+.slides-doc .sl-box-ring .sl-ring-w4 { stroke-dasharray: 18 82; stroke-opacity: 0.18; --sl-dash-from: -9; --sl-dash-to: -109; }
+.slides-doc .sl-box-ring .sl-ring-w5 { stroke-dasharray: 13 87; stroke-opacity: 0.22; --sl-dash-from: -11.5; --sl-dash-to: -111.5; }
+.slides-doc .sl-box-ring .sl-ring-w6 { stroke-dasharray: 9 91; stroke-opacity: 0.28; --sl-dash-from: -13.5; --sl-dash-to: -113.5; }
+.slides-doc .sl-box-ring .sl-ring-w7 { stroke-dasharray: 5.5 94.5; stroke-opacity: 0.36; --sl-dash-from: -15.25; --sl-dash-to: -115.25; }
+.slides-doc .sl-box-ring .sl-ring-w8 { stroke-dasharray: 2.5 97.5; stroke-opacity: 0.62; --sl-dash-from: -16.75; --sl-dash-to: -116.75; }
+
+@keyframes sl-cue-orbit {
+  from { stroke-dashoffset: var(--sl-dash-from, 0); }
+  to { stroke-dashoffset: var(--sl-dash-to, -100); }
+}
+
+/* 문장 밑줄(:check)과 왼쪽→오른쪽 부드러운 밝은 흰색 하이라이트. 재생이 끝나면 밑줄을 제거한다 */
+.slides-doc .sl-check-line {
+  position: absolute;
+  z-index: 2;
+  height: max(2.2px, 0.24cqw);
+  border-radius: 999px;
+  background: var(--sl-cue, #d32f2f);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.slides-doc .sl-check-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--sl-beam-w, 38%);
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.08) 10%,
+    rgba(255, 255, 255, 0.24) 22%,
+    rgba(255, 255, 255, 0.52) 34%,
+    rgba(255, 255, 255, 0.84) 44%,
+    rgba(255, 255, 255, 0.98) 50%,
+    rgba(255, 255, 255, 0.84) 56%,
+    rgba(255, 255, 255, 0.52) 66%,
+    rgba(255, 255, 255, 0.24) 78%,
+    rgba(255, 255, 255, 0.08) 90%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  will-change: transform;
+  animation: sl-cue-sweep var(--sl-sweep-dur, 2.7s) linear infinite;
+}
+
+@keyframes sl-cue-sweep {
+  from { transform: translateX(var(--sl-from, -100%)); }
+  to { transform: translateX(var(--sl-to, 265%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides-doc .sl-box-ring .sl-ring-w {
+    animation: none;
+    display: none;
+  }
+
+  .slides-doc .sl-check-line::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* 사이트는 [data-key]::after 를 단축키 안내 배지(Alt 를 누르는 동안 보임)로 쓴다.
+   이 문서의 data-key 는 짚을 곳의 이름이므로 배지를 그리지 않게 막는다 (V 체크 표시도 사용하지 않는다) */
+article .slides-doc [data-key]::after {
+  content: none;
 }
 
 /* ---------- 슬라이드의 단추 줄: 왼쪽부터 자막 · 읽기 설정 · 스피커 · 전체 화면(닫기) ---------- */
@@ -1570,6 +1694,9 @@ dialog.sl-viewer.is-window::backdrop {
   .slides-doc .sl-count,
   .slides-doc .sl-caption,
   .slides-doc .sl-settings-pop,
+  .slides-doc .sl-box-ring,
+  .slides-doc .sl-check-line,
+  .slides-doc .sl-circle,
   .sl-playbar,
   .sl-viewer {
     display: none !important;

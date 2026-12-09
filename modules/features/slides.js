@@ -18,6 +18,7 @@
  *     발음 사전(say-words.json)의 낱말은 문서의 도메인(경로 규칙 또는 data-say-domain)에 맞춰 한글 발음으로 읽는다.
  *     화면 글자와 자막은 그대로 둔다. 기호는 <code> 안에서만 바꾼다.
  *     스크립트의 data-cue="이름:방식" 이 가리키는 슬라이드 요소(data-key="이름")를 밑줄·테두리·체크로 짚는다.
+ *     circle 은 손으로 그린 듯한 동그라미이고, 그 cue 를 단 낱말을 읽는 순간에 그린다(문단·문장에 달면 문장의 처음에).
  *   - 자막(전체 화면에서만. 읽기를 멈춘 동안에도 멈춘 문장을 계속 보여 준다. 스크립트의 <wbr data-cap> 자리에서 줄을 바꾸고,
  *     없으면 넘쳐서 여러 줄이 되는 자막을 고르게 나눈다), 화면 맨 아래의 진행 막대(눌러서 옮기기),
  *     헤더의 이어 재생 단추.
@@ -54,6 +55,7 @@ window.SiteModules.Slides = (function () {
   const PACE_KEY = "iseohyun_slides_pace_v1";
   const PLAY_ACTION_ID = "slides-play";
   const HIGHLIGHT_NAME = "sl-tts-word";
+  const SVG_NS = "http://www.w3.org/2000/svg";
 
   const RATE_MIN = 50;                                     // 읽는 속도(%)
   const RATE_MAX = 300;
@@ -67,11 +69,18 @@ window.SiteModules.Slides = (function () {
   const SAY_WORDS_URL = "/modules/features/say-words.json";
   const SAY_DOMAIN_ATTR = "data-say-domain";               // .slides-doc 에 적으면 경로 규칙 대신 이 도메인을 쓴다
   const UNITS = ["paragraph", "sentence", "word"];
-  const CUE_HOW = ["underline", "box", "check"];
+  const CUE_HOW = ["underline", "box", "check", "circle"];
+  // 손글씨 동그라미 (cue 방식 circle)
+  const CIRCLE_DRAW_MS = 650;                              // 그리는 데 걸리는 시간
+  const CUE_WAIT_BREATH_MS = 220;                          // data-cue-wait 애니메이션 완료 후 다음 대사 전 자연스러운 휴지
+  const CIRCLE_STEPS = 60;                                 // 선을 이루는 점의 수
+  const CIRCLE_OVERSHOOT = [0.3, 0.55];                    // 출발점(6시)을 지나쳐 더 도는 각도(rad) 범위
   const CUE_PRESETS = [["#d32f2f", "빨강"], ["#e65100", "주황"], ["#2e7d32", "초록"], ["#1565c0", "파랑"]];
+  const VOICE_DUBBING = "";                                // 기본 목소리: 더빙(음원이 있으면 더빙, 없으면 자동 TTS)
+  const VOICE_TTS_AUTO = "__tts_auto__";                   // 더빙을 쓰지 않고 자동 TTS 만 사용
   const DEFAULTS = {
-    voice: "", rate: 1.5, unit: "word", cue: "#d32f2f",
-    caption: true, capV: "bottom", capH: "center", capBg: "#000000", capAlpha: 30, capBlur: 4, capSize: 100
+    voice: VOICE_DUBBING, rate: 1.5, unit: "word", cue: "#d32f2f",
+    caption: true, capV: "top", capH: "right", capBg: "#000000", capAlpha: 30, capBlur: 4, capSize: 100
   };
   const CAP_SIZE_MIN = 50;                                 // 자막 글자 크기(%). 100%가 화면 폭의 2.1%
   const CAP_SIZE_MAX = 200;
@@ -113,8 +122,15 @@ window.SiteModules.Slides = (function () {
   let memory = null;          // 이 문서의 읽던 자리 (SlidesMemory 의 한 칸)
   let disposers = [];         // destroy() 에서 부를 리스너 해제 함수
   let wordMark = null;        // CSS Custom Highlight
-  let reading = null;         // { index, frame, list(문장들), at, onDone }
+  let reading = null;         // { index, frame, list(문장들), at, onDone, guess, waitTimer, audioData, lastWordKey }
   let autoplay = null;        // { at, timer, started, pendingAt }
+  let audioEl = null;         // 사전 녹음 음원(<audio>) 재생기 (data-audio 가 붙은 슬라이드 전용)
+  let audioRaf = 0;           // 음원 재생 중 단어·자막·진행 막대 동기화 rAF id
+  let cueRings = new Map();   // data-key 요소 → .sl-box-ring (시계방향 회전 하이라이트)
+  let cueLines = new Map();   // data-key 요소 → .sl-check-line[] (밑줄 이동 하이라이트)
+  let cuePlan = null;         // 현재 문장의 짚기 계획: { slide, base, timed, lastMask }
+  let circlePending = [];     // 지금 문장에서 아직 그리지 않은 동그라미: { at(문장 안 글자 위치), slide, targets }
+  let cueRelayoutRaf = 0;     // 화면 크기·전체 화면 변경 시 오버레이 재계산 rAF id
   let fullOn = false;
   let fullFrame = null;
   let settingsEl = null;      // 읽기 설정 줄의 제자리 (헤더의 화면 설정 패널 안)
@@ -251,7 +267,20 @@ window.SiteModules.Slides = (function () {
     return null;
   }
 
+  function isVoiceAvailable(uri) {
+    if (uri === VOICE_DUBBING || uri === VOICE_TTS_AUTO) return true;
+    if (!synth) return false;
+    const voices = synth.getVoices();
+    if (!voices.length) return true;
+    return voices.some(function (v) { return v.voiceURI === uri; });
+  }
+
+  function useDubbing() {
+    return state.voice === VOICE_DUBBING || !isVoiceAvailable(state.voice);
+  }
+
   function pickVoice() {
+    if (state.voice === VOICE_DUBBING || state.voice === VOICE_TTS_AUTO) return autoVoice();
     return synth.getVoices().filter(function (v) { return v.voiceURI === state.voice; })[0] || autoVoice();
   }
 
@@ -263,17 +292,28 @@ window.SiteModules.Slides = (function () {
     const voices = synth.getVoices().toSorted(function (a, b) {
       return (langRe.test(b.lang) - langRe.test(a.lang)) || a.name.localeCompare(b.name);
     });
-    while (select.options.length > 1) select.remove(1);
+    const auto = autoVoice();
+    const autoName = auto ? auto.name : "시스템 기본";
+    while (select.options.length > 0) select.remove(0);
+
+    const dubOpt = document.createElement("option");
+    dubOpt.value = VOICE_DUBBING;
+    dubOpt.textContent = "더빙 (없으면 자동 · " + autoName + ")";
+    select.appendChild(dubOpt);
+
+    const autoOpt = document.createElement("option");
+    autoOpt.value = VOICE_TTS_AUTO;
+    autoOpt.textContent = "자동 · " + autoName;
+    select.appendChild(autoOpt);
+
     voices.forEach(function (v) {
       const o = document.createElement("option");
       o.value = v.voiceURI;
       o.textContent = v.name + " · " + v.lang;
       select.appendChild(o);
     });
-    // 기억해 둔 목소리가 기기에 없으면 자동으로 읽는다
-    select.value = voices.some(function (v) { return v.voiceURI === state.voice; }) ? state.voice : "";
-    const auto = autoVoice();
-    select.options[0].textContent = "자동 · " + (auto ? auto.name : "시스템 기본");
+    // 기억해 둔 목소리가 기기에 없으면 기본값(더빙)으로 읽는다
+    select.value = isVoiceAvailable(state.voice) ? state.voice : VOICE_DUBBING;
   }
 
   // ---------------------------------------------------------------------------
@@ -292,7 +332,7 @@ window.SiteModules.Slides = (function () {
     }).join("");
     box.innerHTML =
       '<div class="sl-row" data-sl-setting><label class="sl-label" for="sl-voice">목소리</label><div class="sl-line">' +
-        '<select class="sl-select" id="sl-voice"><option value="">자동</option></select></div></div>' +
+        '<select class="sl-select" id="sl-voice"><option value="">더빙</option></select></div></div>' +
       '<div class="sl-row" data-sl-setting><label class="sl-label" for="sl-rate">읽는 속도</label><div class="sl-line">' +
         '<span class="sl-range-wrap"><span class="sl-range-dots" id="sl-rate-dots" aria-hidden="true"></span>' +
         '<input class="sl-range" type="range" id="sl-rate" min="' + RATE_MIN + '" max="' + RATE_MAX + '" step="' + RATE_STEP + '" value="150"></span>' +
@@ -335,6 +375,7 @@ window.SiteModules.Slides = (function () {
     q("#sl-voice").addEventListener("change", function (e) {
       state.voice = e.target.value;
       saveSettings();
+      if (reading) startTts(reading.index, reading.onDone, true, reading.at);
     });
     // 읽는 속도: 마우스나 손가락으로 끌 때만 자석 지점에 붙인다. 키보드는 5%씩 그대로 움직인다(붙으면 빠져나올 수 없다).
     const rate = q("#sl-rate");
@@ -346,6 +387,7 @@ window.SiteModules.Slides = (function () {
       state.rate = v / 100;
       paintSettings();
       saveSettings();
+      if (reading && reading.audioData && audioEl) audioEl.playbackRate = audioRate();
     });
     q("#sl-unit").addEventListener("click", function (e) {
       const b = e.target.closest("[data-unit]");
@@ -513,10 +555,22 @@ window.SiteModules.Slides = (function () {
   function captionParts(text) {
     const whole = [[0, text.length]];
     if (text.trim().length <= CAP_SPLIT_MIN_SENTENCE) return whole;
+    // 괄호 안의 쉼표는 끊는 자리에 넣지 않는다 (예: (CDO, Collateralized Debt Obligation))
+    function parenDepthAt(idx) {
+      let depth = 0;
+      for (let k = 0; k < idx; k++) {
+        const ch = text[k];
+        if (ch === "(" || ch === "（" || ch === "[") depth++;
+        else if ((ch === ")" || ch === "）" || ch === "]") && depth > 0) depth--;
+      }
+      return depth;
+    }
     const commas = [];   // 쉼표마다 [쉼표 자리, 다음 조각이 시작하는 자리]
     let m;
     CAP_COMMA.lastIndex = 0;
-    while ((m = CAP_COMMA.exec(text))) commas.push([m.index, m.index + m[0].length]);
+    while ((m = CAP_COMMA.exec(text))) {
+      if (parenDepthAt(m.index) === 0) commas.push([m.index, m.index + m[0].length]);
+    }
     if (!commas.length) return whole;
 
     const parts = [];
@@ -761,26 +815,399 @@ window.SiteModules.Slides = (function () {
   // ---------------------------------------------------------------------------
   // 읽는 곳 표시와 슬라이드 짚기
   // ---------------------------------------------------------------------------
-  // 지금 읽는 문장에 걸린 data-cue를 모은다: 문단에 붙은 것과 문장 안에 든 것. 이름은 그 슬라이드 안에서만 찾는다.
+  function slideBoxMetrics(slide) {
+    const sw = slide.clientWidth, sh = slide.clientHeight;
+    if (!sw || !sh) return null;
+    const rect = slide.getBoundingClientRect();
+    const cs = getComputedStyle(slide);
+    return {
+      left: rect.left + (parseFloat(cs.borderLeftWidth) || 0),
+      top: rect.top + (parseFloat(cs.borderTopWidth) || 0),
+      w: sw,
+      h: sh
+    };
+  }
+
+  function createBoxRing() {
+    const ring = document.createElement("div");
+    ring.className = "sl-box-ring";
+    ring.setAttribute("aria-hidden", "true");
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("preserveAspectRatio", "none");
+    [
+      "sl-ring-base",
+      "sl-ring-w sl-ring-w1", "sl-ring-w sl-ring-w2", "sl-ring-w sl-ring-w3", "sl-ring-w sl-ring-w4",
+      "sl-ring-w sl-ring-w5", "sl-ring-w sl-ring-w6", "sl-ring-w sl-ring-w7", "sl-ring-w sl-ring-w8"
+    ].forEach(function (cls) {
+      const r = document.createElementNS(SVG_NS, "rect");
+      r.setAttribute("class", cls);
+      r.setAttribute("pathLength", "100");
+      svg.appendChild(r);
+    });
+    ring.appendChild(svg);
+    return ring;
+  }
+
+  function layoutBoxRing(ring, target, m) {
+    const tRect = target.getBoundingClientRect();
+    if (tRect.width === 0 && tRect.height === 0) return false;
+    const pad = Math.max(3, m.w * 0.0032);
+    const minDim = Math.max(10, m.w * 0.011);
+    const cx = (tRect.left + tRect.right) / 2 - m.left;
+    const cy = (tRect.top + tRect.bottom) / 2 - m.top;
+    const rw = Math.max(tRect.width + pad * 2, minDim);
+    const rh = Math.max(tRect.height + pad * 2, minDim);
+    const x1 = Math.max(2, cx - rw / 2);
+    const y1 = Math.max(2, cy - rh / 2);
+    const x2 = Math.min(m.w - 2, cx + rw / 2);
+    const y2 = Math.min(m.h - 2, cy + rh / 2);
+    const w = x2 - x1, h = y2 - y1;
+    if (w <= 0 || h <= 0) return false;
+
+    ring.style.left = (x1 / m.w * 100).toFixed(3) + "%";
+    ring.style.top = (y1 / m.h * 100).toFixed(3) + "%";
+    ring.style.width = (w / m.w * 100).toFixed(3) + "%";
+    ring.style.height = (h / m.h * 100).toFixed(3) + "%";
+
+    // 슬라이드 폭을 1000 단위로 정규화해 전체 화면에서도 선 굵기와 모서리 반지름이 비례하도록 맞춘다
+    const scale = 1000 / m.w;
+    const vw = w * scale, vh = h * scale;
+    const rawR = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0;
+    const rx = Math.min(vw / 2, vh / 2, rawR > 0 ? (rawR + pad) * scale : Math.max(6, Math.min(10, Math.min(vw, vh) * 0.2)));
+    const svg = ring.firstChild;
+    svg.setAttribute("viewBox", "0 0 " + vw.toFixed(2) + " " + vh.toFixed(2));
+    for (let i = 0; i < svg.childNodes.length; i++) {
+      const r = svg.childNodes[i];
+      r.setAttribute("x", "0");
+      r.setAttribute("y", "0");
+      r.setAttribute("width", vw.toFixed(2));
+      r.setAttribute("height", vh.toFixed(2));
+      r.setAttribute("rx", rx.toFixed(2));
+      r.setAttribute("ry", rx.toFixed(2));
+    }
+    const dur = Math.min(4.2, Math.max(2.4, (w + h) * 2 / 280));
+    ring.style.setProperty("--sl-orbit-dur", dur.toFixed(2) + "s");
+    return true;
+  }
+
+  // 체크 대상 문장의 각 시각 줄(좌표)을 모은다. 위첨자·굵은 글씨 등은 같은 줄로 합친다
+  function collectTextLines(target) {
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    const lines = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      const val = node.nodeValue;
+      const start = val.search(/\S/);
+      if (start === -1) continue;
+      let end = val.length;
+      while (end > start && /\s/.test(val[end - 1])) end--;
+      range.setStart(node, start);
+      range.setEnd(node, end);
+      const rects = range.getClientRects();
+      for (let i = 0; i < rects.length; i++) {
+        const r = rects[i];
+        if (r.width < 0.5 || r.height < 0.5) continue;
+        const midY = (r.top + r.bottom) / 2;
+        let hit = null;
+        for (let j = 0; j < lines.length; j++) {
+          const g = lines[j];
+          if (Math.abs(midY - g.midY) < Math.max(g.h, r.height) * 0.65) { hit = g; break; }
+        }
+        if (hit) {
+          hit.left = Math.min(hit.left, r.left);
+          hit.right = Math.max(hit.right, r.right);
+          hit.bottom = Math.max(hit.bottom, r.bottom);
+          if (r.height > hit.h) { hit.midY = midY; hit.h = r.height; }
+        } else {
+          lines.push({ left: r.left, right: r.right, bottom: r.bottom, midY: midY, h: r.height });
+        }
+      }
+    }
+    lines.sort(function (a, b) { return a.bottom - b.bottom; });
+    return lines;
+  }
+
+  function mountCheckLines(slide, target, m) {
+    if (typeof SVGElement !== "undefined" && target instanceof SVGElement) return null;
+    // 커스텀 형광펜·스케치 카드(.hl-pen · .qd)에는 일반 밑줄을 덧그리지 않는다
+    if (target.matches && target.matches(".hl-pen, .qd")) return null;
+    const lines = collectTextLines(target);
+    if (!lines.length) return null;
+
+    let totalW = 0;
+    for (let i = 0; i < lines.length; i++) totalW += Math.max(1, lines[i].right - lines[i].left);
+    const beamPx = Math.max(28, totalW * 0.38);
+    const dur = Math.min(4.2, Math.max(2.25, totalW / 213));
+    const els = [];
+    let offset = 0;
+    for (let i = 0; i < lines.length; i++) {
+      const g = lines[i];
+      const lw = Math.max(1, g.right - g.left);
+      const left = Math.max(0, g.left - m.left);
+      const width = Math.min(m.w - left, lw);
+      const top = Math.min(m.h - 3, Math.max(0, g.bottom - m.top + Math.max(1, m.w * 0.0012)));
+      const el = document.createElement("span");
+      el.className = "sl-check-line";
+      el.setAttribute("aria-hidden", "true");
+      el.style.left = (left / m.w * 100).toFixed(3) + "%";
+      el.style.top = (top / m.h * 100).toFixed(3) + "%";
+      el.style.width = (width / m.w * 100).toFixed(3) + "%";
+      el.style.setProperty("--sl-beam-w", (beamPx / lw * 100).toFixed(2) + "%");
+      el.style.setProperty("--sl-from", ((-1 - offset / beamPx) * 100).toFixed(2) + "%");
+      el.style.setProperty("--sl-to", (((totalW - offset) / beamPx) * 100).toFixed(2) + "%");
+      el.style.setProperty("--sl-sweep-dur", dur.toFixed(2) + "s");
+      slide.appendChild(el);
+      els.push(el);
+      offset += lw;
+    }
+    return els;
+  }
+
+  function removeCueRing(target) {
+    const ring = cueRings.get(target);
+    if (ring) {
+      ring.remove();
+      cueRings.delete(target);
+    }
+    target.classList.remove("has-ring");
+  }
+
+  function removeCheckLines(target) {
+    const els = cueLines.get(target);
+    if (els) {
+      els.forEach(function (el) { el.remove(); });
+      cueLines.delete(target);
+    }
+  }
+
+  function relayoutCueOverlays() {
+    cueRelayoutRaf = 0;
+    if (!root || !reading) return;
+    const slide = reading.frame.querySelector(".slide");
+    if (!slide) return;
+    const m = slideBoxMetrics(slide);
+    if (!m) return;
+    cueRings.forEach(function (ring, target) {
+      if (ring.parentNode === slide) layoutBoxRing(ring, target, m);
+    });
+    const entries = Array.from(cueLines.entries());
+    entries.forEach(function (pair) {
+      const target = pair[0], oldEls = pair[1];
+      oldEls.forEach(function (el) { el.remove(); });
+      cueLines.delete(target);
+      if (slide.contains(target)) {
+        const nextEls = mountCheckLines(slide, target, m);
+        if (nextEls) cueLines.set(target, nextEls);
+      }
+    });
+  }
+
+  function scheduleCueRelayout() {
+    if (!reading || cueRelayoutRaf) return;
+    cueRelayoutRaf = requestAnimationFrame(relayoutCueOverlays);
+  }
+
+  // el 안에서 node 앞에 있는 글자 수 (문장 안의 글자 위치)
+  function textOffsetIn(el, node) {
+    const range = document.createRange();
+    range.setStart(el, 0);
+    range.setEndBefore(node);
+    return range.toString().length;
+  }
+
+  // 읽는 낱말이 [start, start+len) 일 때, 그 자리에 닿은 동그라미를 그린다
+  function fireCircles(start, len) {
+    if (!circlePending.length) return;
+    const reach = start + Math.max(1, len);
+    circlePending = circlePending.filter(function (c) {
+      if (c.at >= reach) return true;
+      c.targets.forEach(function (target) { drawCircle(target, c.slide); });
+      return false;
+    });
+  }
+
+  /**
+   * target 둘레에 손으로 그린 듯한 동그라미를 그린다. 6시에서 출발해 시계 방향으로 돌고, 출발점을 조금 지나쳐 끝낸다.
+   * 반지름의 흔들림 · 기울기 · 지나치는 정도는 그릴 때마다 조금씩 다르다.
+   */
+  function drawCircle(target, slide) {
+    const s = slide.getBoundingClientRect(), t = target.getBoundingClientRect();
+    if (!t.width || !t.height) return;
+    const ox = s.left + slide.clientLeft, oy = s.top + slide.clientTop;
+    const w = slide.clientWidth, h = slide.clientHeight;
+    const cx = t.left - ox + t.width / 2, cy = t.top - oy + t.height / 2;
+    const rx = t.width / 2 + Math.max(6, t.height * 0.45), ry = t.height / 2 + Math.max(5, t.height * 0.35);
+    const rnd = function (a, b) { return a + Math.random() * (b - a); };
+    const tilt = rnd(-0.1, 0.1), p1 = rnd(0, 6.28), p2 = rnd(0, 6.28);
+    const sweep = Math.PI * 2 + rnd(CIRCLE_OVERSHOOT[0], CIRCLE_OVERSHOOT[1]);
+    const grow = rnd(0.05, 0.1);   // 끝으로 갈수록 조금 벌어져, 출발한 선과 겹치지 않고 비껴 지나간다
+    const pts = [];
+    for (let i = 0; i <= CIRCLE_STEPS; i++) {
+      const k = i / CIRCLE_STEPS;
+      const a = Math.PI / 2 + sweep * k;   // 화면은 y 가 아래로 자라므로 각이 커지면 시계 방향(6 → 9 → 12 → 3시)
+      const r = (1 + 0.045 * Math.sin(2 * a + p1) + 0.03 * Math.sin(3 * a + p2)) * (1 + grow * (k - 0.5));
+      const x = rx * r * Math.cos(a), y = ry * r * Math.sin(a);
+      pts.push([cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt)]);
+    }
+    let d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+      d += "Q" + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1) + " " + mx.toFixed(1) + " " + my.toFixed(1);
+    }
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "sl-circle");
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", d);
+    path.style.strokeWidth = Math.max(2, w * 0.0035) + "px";
+    svg.appendChild(path);
+    slide.appendChild(svg);
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len + " " + len;
+    path.style.strokeDashoffset = String(len);
+    path.getBoundingClientRect();   // 시작 상태를 먼저 그리게 한다
+    path.style.transition = "stroke-dashoffset " + CIRCLE_DRAW_MS + "ms cubic-bezier(.45,.05,.35,1)";
+    path.style.strokeDashoffset = "0";
+  }
+
+  function renderCues(slide, wantUnderline, wantBox, wantCheck) {
+    all(".cue-underline", root).forEach(function (t) {
+      if (!wantUnderline.has(t)) t.classList.remove("cue-underline");
+    });
+    all(".cue-box", root).forEach(function (t) {
+      if (!wantBox.has(t)) {
+        t.classList.remove("cue-box");
+        removeCueRing(t);
+      }
+    });
+    Array.from(cueRings.keys()).forEach(function (t) {
+      if (!wantBox.has(t) || !slide.contains(t)) removeCueRing(t);
+    });
+    all(".cue-check", root).forEach(function (t) {
+      if (!slide.contains(t)) {
+        t.classList.remove("cue-check");
+        removeCheckLines(t);
+      }
+    });
+    // 밑줄 애니메이션은 현재 재생 중인 대상에만 표시하고, 실행이 끝나면 즉시 밑줄을 제거한다
+    Array.from(cueLines.keys()).forEach(function (t) {
+      if (!wantCheck.has(t) || !slide.contains(t)) removeCheckLines(t);
+    });
+
+    const m = slideBoxMetrics(slide);
+
+    wantUnderline.forEach(function (t) { t.classList.add("cue-underline"); });
+
+    wantBox.forEach(function (t) {
+      const hadRing = cueRings.has(t) && cueRings.get(t).parentNode === slide;
+      t.classList.add("cue-box");
+      if (hadRing) return;
+      // SVG 선 강조(.curve · .dg · .l-svg · .w-svg 등)처럼 outline 을 끈 대상은 원래 선 강조를 존중한다
+      if (!m || getComputedStyle(t).outlineStyle === "none") return;
+      const ring = createBoxRing();
+      if (layoutBoxRing(ring, t, m)) {
+        slide.appendChild(ring);
+        cueRings.set(t, ring);
+        t.classList.add("has-ring");
+      }
+    });
+
+    wantCheck.forEach(function (t) {
+      t.classList.add("cue-check");
+      if (cueLines.has(t) || !m) return;
+      const els = mountCheckLines(slide, t, m);
+      if (els) cueLines.set(t, els);
+    });
+  }
+
+  // 읽는 낱말이 [start, start+len) 일 때, 문장 안의 부분 구절 data-cue 를 핀포인트로 전환한다
+  function syncTimedCues(start, len, force) {
+    if (!cuePlan) return;
+    const timed = cuePlan.timed;
+    if (!force && !timed.length) return;
+    const reach = start + Math.max(1, len);
+    let mask = "";
+    for (let i = 0; i < timed.length; i++) {
+      const c = timed[i];
+      mask += (start < c.end && reach > c.start) ? "1" : "0";
+    }
+    if (!force && mask === cuePlan.lastMask) return;
+    cuePlan.lastMask = mask;
+
+    const wantUnderline = new Set(cuePlan.base.u);
+    const wantBox = new Set(cuePlan.base.b);
+    const wantCheck = new Set(cuePlan.base.c);
+    for (let i = 0; i < timed.length; i++) {
+      if (mask[i] !== "1") continue;
+      const c = timed[i];
+      const bucket = c.how === "box" ? wantBox : (c.how === "check" ? wantCheck : wantUnderline);
+      c.targets.forEach(function (t) { bucket.add(t); });
+    }
+    renderCues(cuePlan.slide, wantUnderline, wantBox, wantCheck);
+  }
+
+  // 지금 읽는 문장에 걸린 data-cue를 모은다: 문단·전체 문장 단위와 문장 안 부분 구절 단위를 구분해 핀포인트로 짚는다.
+  // 같은 대상이 이어지면 기존 오버레이를 유지해 애니메이션이 끊기지 않게 한다.
   function applyCues(sent) {
     const slide = reading.frame.querySelector(".slide");
+    if (!slide) return;
+    all(".sl-circle", root).forEach(function (c) { c.remove(); });
+    circlePending = [];
+    const base = { u: new Set(), b: new Set(), c: new Set() };
+    const timed = [];
+    const sentText = sent.textContent;
     const holders = all("[data-cue]", sent);
     if (sent.hasAttribute("data-cue")) holders.push(sent);
     const p = sent.closest("p");
     if (p && p.hasAttribute("data-cue")) holders.push(p);
+
     holders.forEach(function (holder) {
+      const isWhole = holder === sent || holder === p || (function () {
+        const s = textOffsetIn(sent, holder);
+        const e = s + holder.textContent.length;
+        return !/\S/.test(sentText.slice(0, s)) && !/\S/.test(sentText.slice(e));
+      })();
+      const spanStart = isWhole ? 0 : textOffsetIn(sent, holder);
+      const spanEnd = isWhole ? sentText.length : spanStart + holder.textContent.length;
+
       holder.getAttribute("data-cue").split(/\s+/).forEach(function (token) {
         if (!token) return;
         const pair = token.split(":");
         const how = CUE_HOW.indexOf(pair[1]) !== -1 ? pair[1] : "underline";
-        all('[data-key~="' + CSS.escape(pair[0]) + '"]', slide).forEach(function (target) { target.classList.add("cue-" + how); });
+        const targets = all('[data-key~="' + CSS.escape(pair[0]) + '"]', slide);
+        if (!targets.length) return;
+        if (how === "circle") {
+          // 문장 안의 낱말에 단 동그라미는 그 낱말을 읽을 때, 문단·문장에 단 것은 문장의 처음에 그린다
+          const at = holder === sent || holder === p ? 0 : textOffsetIn(sent, holder);
+          circlePending.push({ at: at, slide: slide, targets: targets });
+          return;
+        }
+        if (isWhole) {
+          const bucket = how === "box" ? base.b : (how === "check" ? base.c : base.u);
+          targets.forEach(function (target) { bucket.add(target); });
+        } else {
+          timed.push({ start: spanStart, end: spanEnd, how: how, targets: targets });
+        }
       });
     });
+
+    cuePlan = { slide: slide, base: base, timed: timed, lastMask: "" };
+    syncTimedCues(0, 1, true);
   }
 
   function clearCues(includeChecks) {
-    all(".cue-underline, .cue-box", root).forEach(function (t) { t.classList.remove("cue-underline", "cue-box"); });
-    if (includeChecks) all(".cue-check", root).forEach(function (t) { t.classList.remove("cue-check"); });
+    all(".cue-underline, .cue-box", root).forEach(function (t) { t.classList.remove("cue-underline", "cue-box", "has-ring"); });
+    Array.from(cueRings.keys()).forEach(removeCueRing);
+    Array.from(cueLines.keys()).forEach(removeCheckLines);
+    all(".sl-circle", root).forEach(function (c) { c.remove(); });
+    circlePending = [];
+    cuePlan = null;
+    if (includeChecks) {
+      all(".cue-check", root).forEach(function (t) { t.classList.remove("cue-check"); });
+    }
   }
 
   function paintTts() {
@@ -795,9 +1222,9 @@ window.SiteModules.Slides = (function () {
     });
     all(".is-reading", root).forEach(function (el) { el.classList.remove("is-reading"); });
     if (wordMark) wordMark.clear();
-    // 밑줄과 테두리는 그 문장을 읽는 동안만, 체크는 읽기가 끝날 때까지 남긴다
-    clearCues(!reading);
     if (!reading) {
+      // 읽기가 끝나거나 멈추면 체크와 모든 오버레이까지 함께 거둔다
+      clearCues(true);
       paintCaption();
       paintProg();
       return;
@@ -1004,8 +1431,90 @@ window.SiteModules.Slides = (function () {
     };
   }
 
+  // data-cue-wait 가 들어 있는 문장은 대기 구간 단위로 발화 조각(chunks)을 나눈다.
+  // 각 조각의 toDom 은 원래 문장(.sent) 전체 기준의 글자 위치를 돌려주어 자막·단어 강조·짚기 타이밍이 끊기지 않는다.
+  function speechChunks(sent) {
+    if (!sent.querySelector("[data-cue-wait]")) {
+      return [{ plan: speechPlan(sent), waitMs: 0, domStart: 0, domEnd: sent.textContent.length }];
+    }
+    const raw = [];
+    let domPos = 0;
+    function walk(node, waitEl) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const inCode = !!(node.parentElement && node.parentElement.closest("code"));
+        sayWordPieces(node.nodeValue, inCode).forEach(function (p) {
+          const say = p[1] === null ? p[0] : p[1];
+          raw.push({ waitEl: waitEl, say: say, d0: domPos, d1: domPos + p[0].length, isRaw: p[1] === null });
+          domPos += p[0].length;
+        });
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        const nextWait = node.hasAttribute("data-cue-wait") ? node : waitEl;
+        const say = node.getAttribute("data-say");
+        if (say !== null) {
+          const dLen = node.textContent.length;
+          raw.push({ waitEl: nextWait, say: say, d0: domPos, d1: domPos + dLen, isRaw: false });
+          domPos += dLen;
+        } else {
+          for (let c = node.firstChild; c; c = c.nextSibling) walk(c, nextWait);
+        }
+      }
+    }
+    for (let c = sent.firstChild; c; c = c.nextSibling) walk(c, null);
+
+    const groups = [];
+    raw.forEach(function (seg) {
+      const last = groups[groups.length - 1];
+      if (last && last.waitEl === seg.waitEl) last.segs.push(seg);
+      else groups.push({ waitEl: seg.waitEl, segs: [seg] });
+    });
+
+    const chunks = [];
+    groups.forEach(function (g) {
+      const localSegs = [];
+      let sayText = "", dStart = Infinity, dEnd = 0;
+      g.segs.forEach(function (s) {
+        if (s.d0 < dStart) dStart = s.d0;
+        if (s.d1 > dEnd) dEnd = s.d1;
+        localSegs.push([sayText.length, sayText.length + s.say.length, s.d0, s.d1, s.isRaw]);
+        sayText += s.say;
+      });
+      if (!sayText.trim()) return;
+      let waitMs = 0;
+      if (g.waitEl) {
+        const custom = parseInt(g.waitEl.getAttribute("data-cue-wait"), 10);
+        waitMs = (custom > 0) ? custom : CIRCLE_DRAW_MS;
+      }
+      chunks.push({
+        waitMs: waitMs,
+        domStart: dStart === Infinity ? 0 : dStart,
+        domEnd: dEnd,
+        plan: {
+          text: sayText,
+          toDom: function (start, len) {
+            if (!len) return [dStart === Infinity ? 0 : dStart, dStart === Infinity ? 0 : dStart];
+            for (let i = 0; i < localSegs.length; i++) {
+              const s = localSegs[i];
+              if (start >= s[0] && start < s[1]) {
+                if (s[4]) {
+                  const d0 = s[2] + (start - s[0]);
+                  return [d0, Math.min(s[3], d0 + len)];
+                }
+                return [s[2], s[3]];
+              }
+            }
+            const last = localSegs[localSegs.length - 1];
+            return last ? [last[2], last[3]] : [0, 0];
+          }
+        }
+      });
+    });
+    return chunks.length ? chunks : [{ plan: speechPlan(sent), waitMs: 0, domStart: 0, domEnd: sent.textContent.length }];
+  }
+
   function markWord(sent, start, len) {
     followCaption(start);   // 자막의 조각은 「읽는 곳」 설정과 상관없이 읽는 자리를 따라간다
+    fireCircles(start, len);   // 동그라미도 「읽는 곳」 설정과 상관없이 그 낱말을 읽을 때 그린다
+    syncTimedCues(start, len, false);   // 문장 안 부분 구절 짚기도 「읽는 곳」 설정과 상관없이 핀포인트로 전환한다
     if (state.unit !== "word") return;
     if (wordMark) {
       wordMark.clear();
@@ -1100,8 +1609,21 @@ window.SiteModules.Slides = (function () {
     if (!r) return;
     clearCues(true);
     clearTimeout(r.guess);
-    reading = { index: r.index, frame: r.frame, list: r.list, at: k, onDone: r.onDone, guess: null };   // 새 객체로 바꿔 앞 문장의 신호를 버린다
-    synth.cancel();
+    clearTimeout(r.waitTimer);
+    if (r.audioData && audioEl) {
+      const sents = r.audioData.sentences || [];
+      const target = sents[Math.min(k, sents.length - 1)];
+      r.at = k;
+      r.lastWordKey = "";
+      memory.resume[r.index] = k;
+      paintTts();
+      const sec = target ? target.s : 0;
+      try { audioEl.currentTime = sec; } catch (err) {}
+      syncAudioAt(r, sec);
+      return;
+    }
+    reading = { index: r.index, frame: r.frame, list: r.list, at: k, onDone: r.onDone, guess: null, waitTimer: null, audioData: null, lastWordKey: "" };   // 새 객체로 바꿔 앞 문장의 신호를 버린다
+    if (synth) synth.cancel();
     speakNext();
   }
 
@@ -1130,6 +1652,200 @@ window.SiteModules.Slides = (function () {
   }
 
   // ---------------------------------------------------------------------------
+  // 사전 녹음 음원(data-audio) + 단어 타임스탬프(.tts.json) 재생
+  // ---------------------------------------------------------------------------
+  function slideAudioInfo(frame) {
+    const section = frame && frame.closest("section");
+    const holder = (frame && frame.hasAttribute("data-audio")) ? frame : (section && section.hasAttribute("data-audio") ? section : null);
+    if (!holder) return null;
+    const src = holder.getAttribute("data-audio");
+    if (!src) return null;
+    const cue = holder.getAttribute("data-audio-cue") || src.replace(/\.[^./?#]+(?=[?#]|$)/, ".tts.json");
+    return { src: src, cue: cue };
+  }
+
+  // 사전 녹음 음원은 기본 속도(150%)에서 원래 녹음 속도(1.0x)로 재생하고, +/-·슬라이더 조절에 비례해 가감속한다
+  function audioRate() {
+    return Math.min(2.5, Math.max(0.5, state.rate / DEFAULTS.rate));
+  }
+
+  function loadAudioCues(cueUrl) {
+    const store = window.SiteModules.SlideAudioCache || (window.SiteModules.SlideAudioCache = {});
+    if (!store[cueUrl]) {
+      store[cueUrl] = fetch(cueUrl + (cueUrl.indexOf("?") === -1 ? "?v=" : "&v=") + (window.SiteVersion || ""))
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .catch(function (err) {
+          console.warn("[Slides] 음원 타임스탬프를 읽지 못해 브라우저 읽어 주기로 전환합니다:", cueUrl, err);
+          delete store[cueUrl];
+          return null;
+        });
+    }
+    return store[cueUrl];
+  }
+
+  function stopAudio() {
+    if (audioRaf) {
+      cancelAnimationFrame(audioRaf);
+      audioRaf = 0;
+    }
+    if (audioEl) {
+      audioEl.onended = null;
+      audioEl.onerror = null;
+      audioEl.onloadedmetadata = null;
+      audioEl.onseeked = null;
+      audioEl.onplay = null;
+      try { audioEl.pause(); } catch (err) {}
+    }
+  }
+
+  function syncAudioAt(r, t) {
+    const data = r.audioData;
+    if (!data || !data.sentences || !data.sentences.length) return;
+    const sents = data.sentences;
+    const maxIdx = Math.min(sents.length, r.list.length) - 1;
+    let si = 0;
+    for (let i = 0; i <= maxIdx; i++) {
+      if (t >= sents[i].s - 0.02) si = i;
+      else break;
+    }
+    if (si !== r.at) {
+      r.at = si;
+      memory.resume[r.index] = si;
+      paintTts();
+    }
+    const words = sents[si].words || [];
+    let wi = -1;
+    for (let j = 0; j < words.length; j++) {
+      if (t >= words[j][0] - 0.015) wi = j;
+      else break;
+    }
+    if (wi >= 0) {
+      const key = si + ":" + wi;
+      if (key !== r.lastWordKey) {
+        r.lastWordKey = key;
+        const w = words[wi];
+        markWord(r.list[si], w[2], w[3]);
+      }
+    }
+    // 진행 막대를 실제 오디오 시각에 맞춰 부드럽게 갱신한다
+    if (playbar && !playbar.hidden) {
+      const sInfo = sents[si];
+      const sDur = Math.max(0.05, (sInfo.e || sInfo.s) - sInfo.s);
+      const frac = Math.min(1, Math.max(0, (t - sInfo.s) / sDur));
+      const p = progInfo();
+      if (p && p.total) {
+        const done = autoplay ? (offsets[r.index] + si + frac) : (si + frac);
+        playbar.firstChild.style.transition = "none";
+        playbar.firstChild.style.width = (Math.min(1, done / p.total) * 100).toFixed(2) + "%";
+      }
+    }
+  }
+
+  function startAudioPlayback(r, info) {
+    memory.resume[r.index] = r.at;
+    memory.heard[r.index] = true;
+    paintTts();
+    paintProg();
+
+    // 클릭 제스처 안에서 오디오 요소를 먼저 준비해 메타데이터와 .tts.json 을 병렬로 불러온다
+    if (!audioEl) {
+      audioEl = new Audio();
+      audioEl.preload = "auto";
+    }
+    audioEl.preservesPitch = true;
+    if (audioEl.getAttribute("data-src") !== info.src || audioEl.error) {
+      audioEl.setAttribute("data-src", info.src);
+      audioEl.src = info.src;
+      try { audioEl.load(); } catch (err) {}
+    }
+    audioEl.playbackRate = audioRate();
+
+    loadAudioCues(info.cue).then(function (data) {
+      if (reading !== r) return;
+      if (!data || !Array.isArray(data.sentences) || !data.sentences.length) {
+        if (synth) speakNext();
+        else stopTts();
+        return;
+      }
+      r.audioData = data;
+      audioEl.playbackRate = audioRate();
+
+      const startSent = data.sentences[Math.min(r.at, data.sentences.length - 1)];
+      const startSec = r.at > 0 && startSent ? startSent.s : 0;
+
+      function beginLoop() {
+        if (reading !== r) return;
+        if (audioRaf) {
+          cancelAnimationFrame(audioRaf);
+          audioRaf = 0;
+        }
+        syncAudioAt(r, audioEl.currentTime);
+        (function tick() {
+          if (reading !== r) { audioRaf = 0; return; }
+          syncAudioAt(r, audioEl.currentTime);
+          if (!audioEl.paused && !audioEl.ended) audioRaf = requestAnimationFrame(tick);
+          else audioRaf = 0;
+        })();
+      }
+
+      function fallbackToSynth(reason) {
+        if (reading !== r) return;
+        console.warn("[Slides] 음원 파일을 재생하지 못해 브라우저 읽어 주기로 전환합니다:", info.src, reason || "");
+        stopAudio();
+        r.audioData = null;
+        if (synth) speakNext();
+        else stopTts();
+      }
+
+      audioEl.onended = function () {
+        if (reading !== r) return;
+        stopAudio();
+        memory.resume[r.index] = r.list.length;
+        reading = null;
+        paintTts();
+        paintProg();
+        if (r.onDone) r.onDone();
+      };
+      audioEl.onerror = function () { fallbackToSynth(audioEl.error && audioEl.error.message); };
+      audioEl.onseeked = function () {
+        if (reading !== r) return;
+        syncAudioAt(r, audioEl.currentTime);
+      };
+      audioEl.onplay = function () {
+        if (reading !== r || audioRaf) return;
+        beginLoop();
+      };
+
+      if (audioEl.error) {
+        fallbackToSynth(audioEl.error.message);
+        return;
+      }
+
+      function seekAndPlay() {
+        if (reading !== r) return;
+        try { audioEl.currentTime = startSec > 0 ? startSec : 0; } catch (err) {}
+        const p = audioEl.play();
+        if (p && typeof p.then === "function") {
+          p.then(beginLoop, fallbackToSynth);
+        } else {
+          beginLoop();
+        }
+      }
+
+      if (audioEl.readyState >= 1) seekAndPlay();
+      else {
+        audioEl.onloadedmetadata = function () {
+          audioEl.onloadedmetadata = null;
+          seekAndPlay();
+        };
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
   // 읽어 주기
   // ---------------------------------------------------------------------------
   function stopTts(keepAuto) {
@@ -1140,8 +1856,10 @@ window.SiteModules.Slides = (function () {
     }
     if (!reading) return;
     clearTimeout(reading.guess);
+    clearTimeout(reading.waitTimer);
+    stopAudio();
     reading = null;
-    synth.cancel();
+    if (synth) synth.cancel();
     paintTts();
   }
 
@@ -1166,55 +1884,94 @@ window.SiteModules.Slides = (function () {
     paintTts();
     paintProg();
     const sent = r.list[r.at];
-    const plan = speechPlan(sent);
-    const utter = new SpeechSynthesisUtterance(plan.text);
+    const chunks = speechChunks(sent);
     const voice = pickVoice();
-    utter.lang = voice ? voice.lang : "ko-KR";
-    if (voice) utter.voice = voice;
-    utter.rate = state.rate;
-    const units = textUnits(utter.text), per = msPerUnit(voice);
-    // 멈추거나 다른 슬라이드를 읽기 시작한 뒤에 오는 신호는 버린다
-    let real = false, startedAt = 0;
-    utter.onstart = function () {
+    const per = msPerUnit(voice);
+    const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    let totalEstMs = 0;
+    chunks.forEach(function (c) {
+      const est = textUnits(c.plan.text) * per;
+      totalEstMs += est;
+      if (c.waitMs > 0 && !reducedMotion) {
+        totalEstMs += Math.max(0, c.waitMs - est) + CUE_WAIT_BREATH_MS;
+      }
+    });
+
+    function speakChunk(ci) {
       if (reading !== r) return;
-      startedAt = Date.now();
-      paintProg(units * per);
-      // 단어 위치를 알려 주지 않는 목소리(온라인 목소리 등)는 재어 둔 빠르기로 어림해 단어를 넘긴다.
-      // 진짜 신호가 한 번이라도 오면 어림을 그만둔다.
-      const words = [];
-      let k = 0;
-      utter.text.replace(/\S+/g, function (m, i) { words.push([i, m]); return m; });
-      (function tick() {
-        if (reading !== r || real || k >= words.length) return;
-        const dom = plan.toDom(words[k][0], words[k][1].length);
+      if (ci >= chunks.length) {
+        r.at++;
+        speakNext();
+        return;
+      }
+      const chunk = chunks[ci];
+      const plan = chunk.plan;
+      const utter = new SpeechSynthesisUtterance(plan.text);
+      utter.lang = voice ? voice.lang : "ko-KR";
+      if (voice) utter.voice = voice;
+      utter.rate = state.rate;
+      const units = textUnits(utter.text);
+      // 멈추거나 다른 슬라이드를 읽기 시작한 뒤에 오는 신호는 버린다
+      let real = false, startedAt = 0;
+      utter.onstart = function () {
+        if (reading !== r) return;
+        startedAt = Date.now();
+        if (ci === 0) paintProg(totalEstMs);
+        // data-cue-wait 구간은 대사가 시작되는 순간 애니메이션을 즉시 시작한다
+        if (chunk.waitMs > 0) {
+          const spanLen = Math.max(1, chunk.domEnd - chunk.domStart);
+          fireCircles(chunk.domStart, spanLen);
+          syncTimedCues(chunk.domStart, spanLen, false);
+        }
+        // 단어 위치를 알려 주지 않는 목소리(온라인 목소리 등)는 재어 둔 빠르기로 어림해 단어를 넘긴다.
+        // 진짜 신호가 한 번이라도 오면 어림을 그만둔다.
+        const words = [];
+        let k = 0;
+        utter.text.replace(/\S+/g, function (m, i) { words.push([i, m]); return m; });
+        (function tick() {
+          if (reading !== r || real || k >= words.length) return;
+          const dom = plan.toDom(words[k][0], words[k][1].length);
+          markWord(sent, dom[0], dom[1] - dom[0]);
+          r.guess = setTimeout(tick, wordUnits(words[k][1]) * per);
+          k++;
+        })();
+      };
+      utter.onboundary = function (e) {
+        if (reading !== r) return;
+        if (e.name && e.name !== "word") return;
+        real = true;
+        clearTimeout(r.guess);
+        const len = e.charLength || (utter.text.slice(e.charIndex).match(/^\S+/) || [""])[0].length;
+        const dom = plan.toDom(e.charIndex, len);
         markWord(sent, dom[0], dom[1] - dom[0]);
-        r.guess = setTimeout(tick, wordUnits(words[k][1]) * per);
-        k++;
-      })();
-    };
-    utter.onboundary = function (e) {
-      if (reading !== r) return;
-      if (e.name && e.name !== "word") return;
-      real = true;
-      clearTimeout(r.guess);
-      const len = e.charLength || (utter.text.slice(e.charIndex).match(/^\S+/) || [""])[0].length;
-      const dom = plan.toDom(e.charIndex, len);
-      markWord(sent, dom[0], dom[1] - dom[0]);
-    };
-    utter.onend = function () {
-      if (reading !== r) return;
-      clearTimeout(r.guess);
-      if (startedAt) learnPace(voice, units, Date.now() - startedAt);
-      r.at++;
-      speakNext();
-    };
-    utter.onerror = function (e) {
-      if (reading !== r) return;
-      clearTimeout(r.guess);
-      console.warn("[Slides] 읽어 주기를 멈췄습니다:", e.error);
-      stopTts();
-    };
-    synth.speak(utter);
+      };
+      utter.onend = function () {
+        if (reading !== r) return;
+        clearTimeout(r.guess);
+        const elapsed = startedAt ? Date.now() - startedAt : 0;
+        if (startedAt) learnPace(voice, units, elapsed);
+        // 대사가 끝났을 때 애니메이션이 아직 진행 중이면 끝날 때까지 기다린 뒤 자연스럽게 이어 읽는다
+        if (chunk.waitMs > 0 && !reducedMotion) {
+          const remain = Math.max(0, chunk.waitMs - elapsed) + CUE_WAIT_BREATH_MS;
+          r.waitTimer = setTimeout(function () {
+            r.waitTimer = null;
+            if (reading === r) speakChunk(ci + 1);
+          }, remain);
+          return;
+        }
+        speakChunk(ci + 1);
+      };
+      utter.onerror = function (e) {
+        if (reading !== r) return;
+        clearTimeout(r.guess);
+        clearTimeout(r.waitTimer);
+        console.warn("[Slides] 읽어 주기를 멈췄습니다:", e.error);
+        stopTts();
+      };
+      synth.speak(utter);
+    }
+
+    speakChunk(0);
   }
 
   /**
@@ -1231,11 +1988,14 @@ window.SiteModules.Slides = (function () {
       if (onDone) onDone();
       return;
     }
-    synth.cancel();
+    if (synth) synth.cancel();
     let at = (startAt === null || startAt === undefined) ? (memory.resume[index] || 0) : startAt;
     if (at >= list.length) at = 0;
-    reading = { index: index, frame: frames[index], list: list, at: at, onDone: onDone || null, guess: null };
-    speakNext();
+    reading = { index: index, frame: frames[index], list: list, at: at, onDone: onDone || null, guess: null, waitTimer: null, audioData: null, lastWordKey: "" };
+    const audioInfo = useDubbing() ? slideAudioInfo(frames[index]) : null;
+    if (audioInfo) startAudioPlayback(reading, audioInfo);
+    else if (synth) speakNext();
+    else stopTts();
   }
 
   // ---------------------------------------------------------------------------
@@ -1498,7 +2258,10 @@ window.SiteModules.Slides = (function () {
       state.rate = next / 100;
       paintSettings();
       saveSettings();
-      if (reading) jumpTo(reading.at);
+      if (reading) {
+        if (reading.audioData && audioEl) audioEl.playbackRate = audioRate();
+        else jumpTo(reading.at);
+      }
     }
     showRateToast(next === now ? "읽는 속도 " + now + "% (" + (direction > 0 ? "최대" : "최소") + ")" : "읽는 속도 " + next + "%");
   }
@@ -1585,6 +2348,7 @@ window.SiteModules.Slides = (function () {
       }
     });
     all("section.has-active", root).forEach(function (s) { s.classList.remove("has-active"); });
+    if (reading) scheduleCueRelayout();
     if (!fullFrame) return;
     fullFrame.closest("section").classList.add("has-active");
     fullFrame.querySelector(".sl-count").textContent = (frames.indexOf(fullFrame) + 1) + " / " + frames.length;
@@ -1993,8 +2757,11 @@ window.SiteModules.Slides = (function () {
       });
       listen(window, "keydown", onKeyDown, true);
       listen(document, "fullscreenchange", onFullscreenChange);
-      // 창 크기가 바뀌면 자막 글자 크기(vw)와 줄 수도 바뀌므로 줄을 다시 나눈다
-      listen(window, "resize", function () { if (captionEl) paintCaption(); });
+      // 창 크기가 바뀌면 자막 글자 크기(vw)와 줄 수, 짚기 오버레이 자리를 다시 맞춘다
+      listen(window, "resize", function () {
+        if (captionEl) paintCaption();
+        if (reading) scheduleCueRelayout();
+      });
     }
 
     const filterEl = root.querySelector(".note.claude") ? buildFilterPanel() : null;
@@ -2020,7 +2787,11 @@ window.SiteModules.Slides = (function () {
       if (synth) {
         stopTts();
         synth.cancel();
+      } else {
+        stopTts();
       }
+      stopAudio();
+      audioEl = null;
     });
   }
 
@@ -2031,7 +2802,11 @@ window.SiteModules.Slides = (function () {
       if (synth) {
         stopTts();
         synth.cancel();
+      } else {
+        stopTts();
       }
+      stopAudio();
+      audioEl = null;
       if (document.fullscreenElement === root) {
         document.exitFullscreen().catch(function (err) { console.warn("[Slides] 전체 화면을 닫지 못했습니다:", err); });
       }
@@ -2048,8 +2823,16 @@ window.SiteModules.Slides = (function () {
     rateToast = null;
     sayRule = null;
     sayRuleKey = "";
+    if (cueRelayoutRaf) {
+      cancelAnimationFrame(cueRelayoutRaf);
+      cueRelayoutRaf = 0;
+    }
     // 본문에 붙인 단추와 필터 상태를 되돌린다 (본문이 그대로 남은 채 다시 붙는 경우에 겹치지 않게)
-    all(".sl-btn, .sl-count", root).forEach(function (el) { el.remove(); });
+    all(".sl-btn, .sl-count, .sl-box-ring, .sl-check-line, .sl-circle", root).forEach(function (el) { el.remove(); });
+    cueRings.clear();
+    cueLines.clear();
+    cuePlan = null;
+    circlePending = [];
     all(".note[hidden]", root).forEach(function (note) { note.hidden = false; });
     disposers.forEach(function (dispose) { dispose(); });
     disposers = [];
