@@ -52,6 +52,16 @@
   align-items: stretch;
 }
 
+/* 두 칸 비교 (느낌 vs 실제 등) */
+.slides-doc .soc-chain.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.slides-doc .soc-chain.is-two > .soc-card + .soc-card::before {
+  content: 'vs';
+  font-size: 0.8em;
+}
+
 .slides-doc .soc-card {
   position: relative;
   min-height: 0;
@@ -326,6 +336,7 @@
   }
 
   .slides-doc .soc-chain > .soc-card + .soc-card::before,
+  .slides-doc .soc-chain.is-two > .soc-card + .soc-card::before,
   .slides-doc .soc-step + .soc-step::before {
     content: none;
   }
