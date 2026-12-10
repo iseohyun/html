@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="중등수학, 중3수학, 제곱근과 실수, 다항식의 곱셈과 인수분해, 이차방정식, 이차함수, 2022 개정 교육과정, iseohyun">
+  <meta keywords="중등수학, 중3수학, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>3학년 1학기: 중등수학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box"><strong>작성 중(상세 초안)</strong> · 2022 개정 교육과정 중학교 3학년 1학기 수학 상세 초안입니다.</div>
+
+    <p>
+      중학교 3학년 1학기는 중등 대수학의 정점이자, 고등학교 1학년 <strong>공통수학1</strong>(다항식·복소수·이차방정식과 이차함수)로 곧바로 이어지는 핵심 관문입니다.
+      중학교 1~2학년까지가 '유리수'와 '일차(직선) 세계'였다면, 3학년 1학기는 <strong>무리수를 도입하여 실수(수직선) 체계를 완성</strong>하고,
+      식·방정식·함수의 차원을 <strong>이차(곡선·포물선) 세계</strong>로 도약시키는 하나의 완결된 서사로 구성되어 있습니다.
+    </p>
+    <p>
+      네 개의 대단원은 결코 따로 노는 주제가 아닙니다.
+      <strong>① 제곱근과 실수</strong>가 있어야 \(x^2 = 2\) 같은 이차방정식의 해를 적을 수 있고,
+      <strong>② 다항식의 곱셈과 인수분해</strong>가 있어야 이차방정식을 \(AB=0\)이나 완전제곱식으로 변형할 수 있으며,
+      <strong>③ 이차방정식</strong>의 근과 완전제곱식 기법이 그대로 <strong>④ 이차함수</strong>의 \(x\)절편과 표준형(꼭짓점·대칭축)으로 시각화됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 중학교 3학년 1학기 전체 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>대단원</th>
+          <th>영역</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 원리</th>
+          <th>고1 공통수학1 직결 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 제곱근과 실수</strong></td>
+          <td>수와 연산</td>
+          <td><var>9수01-07</var> <var>9수01-08</var><br><var>9수01-09</var> <var>9수01-10</var></td>
+          <td>'a의 제곱근' vs '제곱근 a', \(\sqrt{a^2}=|a|\), 귀류법(\(\sqrt{2}\) 무리수), 수직선 작도와 완비성, 근호 사칙계산·유리화</td>
+          <td>복소수(허수단위 \(i=\sqrt{-1}\)), 거듭제곱근(대수), 절댓값 방정식·부등식</td>
+        </tr>
+        <tr>
+          <td><strong>2. 다항식의 곱셈과 인수분해</strong></td>
+          <td>변화와 관계</td>
+          <td><var>9수02-19</var></td>
+          <td>분배법칙과 곱셈 공식 4종(넓이 모델), 켤레 유리화·변형식, 인수분해 5단계 전략(공통인수→공식→치환→항 4개 묶기)</td>
+          <td>삼차 곱셈 공식·인수분해, 나머지정리·인수정리, 고차식 조립제법</td>
+        </tr>
+        <tr>
+          <td><strong>3. 이차방정식</strong></td>
+          <td>변화와 관계</td>
+          <td><var>9수02-20</var></td>
+          <td>\(a \neq 0\) 필수 조건, \(AB=0\) 논리, 제곱근→완전제곱식→근의 공식·짝수 공식 유도, 판별식 부호, 근과 계수 맛보기, 해의 적합성</td>
+          <td>허근을 포함한 판별식 \(D\), 근과 계수의 관계 정식화, 삼·사차방정식</td>
+        </tr>
+        <tr>
+          <td><strong>4. 이차함수와 그래프</strong></td>
+          <td>변화와 관계</td>
+          <td><var>9수02-21</var> <var>9수02-22</var></td>
+          <td>\(y=ax^2\)의 꼭짓점·축·폭(\(|a|\)), 평행이동 \(y=a(x-p)^2+q\)의 부호 원리, 일반형→표준형, \(a,b,c\) 부호 판별, \(x\)절편=실근</td>
+          <td>이차함수의 최대·최소, 이차함수와 직선의 위치 관계, 이차부등식, 도형의 이동</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 제곱근과 실수 -->
+    <!-- ===================================================================== -->
+    <h1>제곱근과 실수</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>9수01-07</var> <var>9수01-08</var> <var>9수01-09</var> <var>9수01-10</var></span>
+      <ul>
+        <li><strong>중1 소인수분해와 거듭제곱</strong>: 자연수를 소수의 곱으로 분해하기(\(72 = 2^3 \times 3^2\)), 제곱수(\(1, 4, 9, 16, \dots, 400\))의 구조(모든 소인수의 지수가 짝수!).</li>
+        <li><strong>중1 정수와 유리수, 절댓값</strong>: 수직선 위에서 원점으로부터의 거리 \(|a|\)의 부호별 정의(\(a \ge 0 \Rightarrow |a|=a,\; a &lt; 0 \Rightarrow |a|=-a\)), 음수의 제곱(\((-3)^2 = 9\) vs \(-3^2 = -9\)).</li>
+        <li><strong>중2 유리수와 순환소수</strong>: 분수 \(\frac{p}{q}\) (\(p, q\)는 정수, \(q \neq 0\)) 꼴로 나타낼 수 있는 수 = 유리수 = 유한소수 또는 순환소수.</li>
+        <li><strong>중2 피타고라스 정리</strong>: 직각삼각형에서 빗변의 제곱은 나머지 두 변의 제곱의 합과 같다(\(a^2 + b^2 = c^2\)) — 수직선 위 무리수 작도의 핵심 도구!</li>
+      </ul>
+    </div>
+
+    <p>
+      넓이가 \(9\text{ cm}^2\)인 정사각형의 한 변의 길이는 \(3\text{ cm}\)로 쉽게 구할 수 있습니다.
+      그렇다면 <strong>넓이가 \(2\text{ cm}^2\)인 정사각형의 한 변의 길이</strong>는 얼마일까요?
+      \(1.4^2 = 1.96\)으로 모자라고, \(1.5^2 = 2.25\)로 넘치며, \(1.41421356\cdots\)처럼 끝없이 이어지되 순환마디조차 나타나지 않습니다.
+      기존의 유리수(분수) 체계로는 이 길이를 정확히 표현할 수 없기에, 우리는 새로운 기호 <strong>근호(\(\sqrt{\phantom{a}}\))</strong>와 새로운 수 체계 <strong>무리수·실수</strong>를 도입합니다.
+    </p>
+
+    <h2>1. 제곱근의 뜻과 표현 — 'a의 제곱근' vs '제곱근 a' 치명적 구분</h2>
+
+    <div class="formula-box">
+      <strong>제곱근의 정의</strong>
+      어떤 수 \(x\)를 제곱하여 \(a\)가 될 때, 즉
+      $$ x^2 = a $$
+      를 만족시키는 수 \(x\)를 <strong>\(a\)의 제곱근</strong>이라 한다.
+      <ul>
+        <li><strong>\(a &gt; 0\) (양수)</strong>: 제곱근은 <strong>항상 2개</strong> 존재한다. 절댓값이 같고 부호가 반대인 양의 제곱근 \(+\sqrt{a}\)와 음의 제곱근 \(-\sqrt{a}\)이며, 합쳐서 \(\pm\sqrt{a}\)로 쓴다.</li>
+        <li><strong>\(a = 0\)</strong>: 제곱하여 \(0\)이 되는 수는 \(0\)뿐이므로 제곱근은 <strong>1개</strong>(\(0\))이다. (\(\sqrt{0} = 0\))</li>
+        <li><strong>\(a &lt; 0\) (음수)</strong>: 임의의 실수를 제곱하면 항상 \(0\) 이상(\(x^2 \ge 0\))이므로, <strong>실수 범위에서 음수의 제곱근은 없다(0개)</strong>. <em>(고1 공통수학1에서 허수단위 \(i=\sqrt{-1}\)을 도입하며 복소수로 확장한다.)</em></li>
+      </ul>
+    </div>
+
+    <p>
+      제곱근의 기호 \(\sqrt{\phantom{a}}\)는 영어로 '뿌리(root)'를 뜻하는 라틴어 <em>radix</em>의 첫 글자 <code>r</code>이 변형된 것으로, <strong>근호(根號, radical sign)</strong> 또는 <strong>루트(root)</strong>라고 읽습니다.
+      제곱근 단원 첫날, 학생의 80% 이상이 한 번은 반드시 걸려 넘어지는 가장 치명적인 함정이 바로 <strong>조사 '의'의 위치 차이</strong>입니다.
+    </p>
+
+    <div class="warn-box">
+      <strong>중3 수학 첫 번째 치명적 경보! · '\(a\)의 제곱근' \(\neq\) '제곱근 \(a\)'</strong>
+      <ul>
+        <li><strong>'\(a\)의 제곱근'</strong> (square roots <em>of</em> \(a\)): 방정식 \(x^2 = a\)의 <strong>모든 해</strong>를 묻는 말 → \(a &gt; 0\)일 때 <strong>2개 (\(\pm\sqrt{a}\))</strong>!</li>
+        <li><strong>'제곱근 \(a\)'</strong> (square root \(a\)): 기호 <strong>\(\sqrt{a}\)</strong>를 우리말로 소리 내어 읽은 것 → 오직 <strong>양의 제곱근 1개 (\(+\sqrt{a}\))</strong>!</li>
+      </ul>
+      예시: <strong>\(9\)의 제곱근</strong>은 \(\pm 3\) (2개)이지만, <strong>제곱근 \(9\)</strong>는 \(\sqrt{9} = +3\) (1개)이다!
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>'a의 제곱근' vs '제곱근 a' 및 이중 함정 표현 완벽 대조표</caption>
+      <thead>
+        <tr>
+          <th>문제의 표현</th>
+          <th>수학적 번역(해석)</th>
+          <th>1단계 단순화</th>
+          <th>최종 정답</th>
+          <th>최다 오답 및 원인</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(16\)의 제곱근</strong></td>
+          <td>\(x^2 = 16\)의 해</td>
+          <td>—</td>
+          <td>\(\pm 4\) (2개)</td>
+          <td>\(4\)만 씀 (음의 제곱근 누락)</td>
+        </tr>
+        <tr>
+          <td><strong>제곱근 \(16\)</strong></td>
+          <td>기호 \(\sqrt{16}\) 그 자체</td>
+          <td>\(\sqrt{16} = 4\)</td>
+          <td>\(4\) (1개)</td>
+          <td>\(\pm 4\)로 씀 ('16의 제곱근'과 혼동)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\sqrt{16}\)의 제곱근</strong></td>
+          <td>\(x^2 = \sqrt{16}\)의 해</td>
+          <td>\(\sqrt{16} = \mathbf{4}\)이므로<br>'\(4\)의 제곱근'을 묻는 문제!</td>
+          <td>\(\mathbf{\pm 2}\)</td>
+          <td>\(\pm 4\)로 씀 (\(\sqrt{16}\)을 \(16\)으로 착각 — <em>시험 1순위 함정!</em>)</td>
+        </tr>
+        <tr>
+          <td><strong>\((-5)^2\)의 제곱근</strong></td>
+          <td>\(x^2 = (-5)^2\)의 해</td>
+          <td>\((-5)^2 = \mathbf{25}\)이므로<br>'\(25\)의 제곱근'을 묻는 문제!</td>
+          <td>\(\mathbf{\pm 5}\)</td>
+          <td>'음수의 제곱근이라 없다' 또는 \(-5\)로 씀</td>
+        </tr>
+        <tr>
+          <td><strong>\(-5^2\)의 제곱근</strong></td>
+          <td>\(x^2 = -25\)의 해</td>
+          <td>\(-5^2 = \mathbf{-25}\) (음수!)</td>
+          <td><strong>없다</strong> (실수 범위)</td>
+          <td>\((-5)^2\)과 괄호 유무를 구분 못 해 \(\pm 5\)로 씀</td>
+        </tr>
+        <tr>
+          <td><strong>\(\sqrt{(-9)^2}\)의 음의 제곱근</strong></td>
+          <td>\(\sqrt{(-9)^2}\)의 제곱근 중 음수</td>
+          <td>\(\sqrt{81} = \mathbf{9}\)이므로<br>'\(9\)의 음의 제곱근'</td>
+          <td>\(\mathbf{-3}\)</td>
+          <td>\(-9\)로 씀 (1단계 계산을 생략함)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 제곱근 표현과 이중 함정 탈출</strong>
+      <p>다음 값을 구하시오.</p>
+      <ol>
+        <li>\(0.09\)의 제곱근: \((0.3)^2 = 0.09\), \((-0.3)^2 = 0.09\)이므로 <strong>\(\pm 0.3\)</strong>. <em>(주의: \(\pm 0.03\)이 아님! \(0.03^2 = 0.0009\))</em></li>
+        <li>제곱근 \(\frac{49}{16}\): 기호 \(\sqrt{\frac{49}{16}}\)을 읽은 것이므로 양수 1개, <strong>\(\frac{7}{4}\)</strong>.</li>
+        <li>\(\sqrt{81}\)의 양의 제곱근 \(A\)와 \((-6)^2\)의 음의 제곱근 \(B\)에 대하여 \(A - B\)의 값:
+          <ul>
+            <li>1단계 단순화: \(\sqrt{81} = 9\) → \(9\)의 양의 제곱근은 \(A = 3\).</li>
+            <li>1단계 단순화: \((-6)^2 = 36\) → \(36\)의 음의 제곱근은 \(B = -6\).</li>
+            <li>따라서 \(A - B = 3 - (-6) = \mathbf{9}\).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>2. 제곱근의 성질과 \(\sqrt{a^2} = |a|\) 부호 판별 핵심 훈련</h2>
+    <p>
+      제곱(\(^2\))과 근호(\(\sqrt{\phantom{a}}\))는 서로 역연산 관계에 있지만, <strong>제곱이 근호 밖에 있는지(\((\sqrt{a})^2\)) 아니면 근호 안에 있는지(\(\sqrt{a^2}\))</strong>에 따라 적용 조건과 결과가 완전히 달라집니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>제곱근의 기본 성질과 절댓값 변환 대원칙</strong>
+      <ol>
+        <li><strong>\(a &gt; 0\)일 때 기본 성질 4가지</strong>:
+          $$ (\sqrt{a})^2 = a, \qquad (-\sqrt{a})^2 = a, \qquad \sqrt{a^2} = a, \qquad \sqrt{(-a)^2} = a $$
+          <em>주의: \(-\sqrt{a^2} = -a\)처럼 마이너스가 근호 <strong>바깥</strong>에 있으면 그대로 살아남는다!</em>
+        </li>
+        <li><strong>모든 실수 \(a\)에 대한 절대 핵심 공식</strong>:
+          $$ \sqrt{a^2} = |a| = \begin{cases} a & (a \ge 0) \\ -a & (a &lt; 0) \end{cases} $$
+        </li>
+      </ol>
+    </div>
+
+    <p>
+      왜 \(\sqrt{a^2} = a\)가 아니라 반드시 <strong>\(\sqrt{a^2} = |a|\)</strong>로 써야 할까요?
+      기호 \(\sqrt{\phantom{a}}\)는 정의상 언제나 <strong>\(0\) 이상인 값(양의 제곱근 또는 \(0\))</strong>만을 출력하는 기계이기 때문입니다.
+      실제로 \(a = -3\)을 넣어 검증해 보면:
+    </p>
+    $$ \sqrt{(-3)^2} = \sqrt{9} = +3 = -(-3) = -a \neq a $$
+    <p>
+      여기서 학생들이 가장 심리적 저항을 느끼는 지점이 <strong>"\(a &lt; 0\)일 때 왜 답이 \(-a\)인가? 마이너스가 붙었으니 음수 아닌가?"</strong>입니다.
+      문자 앞의 마이너스(\(-\))는 "음수다"라는 꼬리표가 아니라 <strong>"원래 값의 부호를 반대로 뒤집는 스위치(\(\times(-1)\))"</strong>입니다.
+      \(a\) 자체가 이미 음수(\(-3\))이므로, 스위치 \(-\)를 한 번 눌러 주어야 \(-(-3) = +3\)이라는 <strong>양수</strong>가 탄생합니다!
+    </p>
+
+    <h3>부호 판별 3단계 알고리즘 (절대 안 틀리는 기계적 절차)</h3>
+    <ol>
+      <li><strong>1단계 (절댓값 치환)</strong>: 모든 \(\sqrt{A^2}\)을 무조건 \(|A|\)로 바꾸어 적는다. (예: \(\sqrt{4a^2} = \sqrt{(2a)^2} = |2a|\), \(\sqrt{(x-3)^2} = |x-3|\))</li>
+      <li><strong>2단계 (안쪽 식 \(A\)의 부호 판정)</strong>: 주어진 범위에 들어가는 <strong>대표 숫자 1개를 대입</strong>하여 \(A\)의 부호가 양(+)인지 음(-)인지 눈으로 확인한다. (예: \(1 &lt; x &lt; 3\)이면 \(x=2\) 대입 → \(x-1 = +1 &gt; 0\), \(x-3 = -1 &lt; 0\))</li>
+      <li><strong>3단계 (괄호 보호 후 부호 결정)</strong>:
+        <ul>
+          <li>\(A \ge 0\)이면 괄호를 유지하며 그대로 꺼낸다: \(|A| = +(A)\)</li>
+          <li>\(A &lt; 0\)이면 괄호를 유지하며 앞에 마이너스를 붙여 꺼낸다: \(|A| = -(A)\)</li>
+          <li>마지막에 바깥의 부호와 분배법칙으로 정리한다. (괄호를 생략하면 부호 충돌 실수가 폭발한다!)</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · \(\sqrt{a^2} = |a|\) 부호 판별 및 제곱수 만들기</strong>
+      <p><strong>[문제 A]</strong> \(a &lt; 0\)일 때, \(\sqrt{9a^2} - \sqrt{(-2a)^2} + \sqrt{(4a)^2}\)을 간단히 하시오.</p>
+      <ul>
+        <li>1단계(절댓값 변환): \(\sqrt{(3a)^2} - \sqrt{(-2a)^2} + \sqrt{(4a)^2} = |3a| - |-2a| + |4a|\)</li>
+        <li>2단계(부호 판정, \(a=-1\) 대입 확인): \(3a = -3 &lt; 0\), \(-2a = +2 &gt; 0\), \(4a = -4 &lt; 0\).</li>
+        <li>3단계(괄호 보호 후 정리):
+          $$ -(3a) - (-2a) + \{-(4a)\} = -3a + 2a - 4a = \mathbf{-5a} $$
+          <em>(검산: \(a=-1\)일 때 원래 식 \(\sqrt{9} - \sqrt{4} + \sqrt{16} = 3 - 2 + 4 = 5\), 결과 \(-5(-1) = 5\) 일치!)</em>
+        </li>
+      </ul>
+
+      <p><strong>[문제 B]</strong> \(1 &lt; x &lt; 4\)일 때, \(\sqrt{(x-1)^2} + \sqrt{(x-4)^2} - \sqrt{(1-x)^2}\)을 간단히 하시오.</p>
+      <ul>
+        <li>\(x=2\) 대입 시: \(x-1 = +1 &gt; 0\), \(x-4 = -2 &lt; 0\), \(1-x = -1 &lt; 0\).</li>
+        <li>변환: \((x-1) + \{-(x-4)\} - \{-(1-x)\} = (x-1) + (-x+4) + (1-x) = \mathbf{-x + 4}\).</li>
+      </ul>
+
+      <p><strong>[문제 C]</strong> \(\sqrt{72n}\)과 \(\sqrt{\frac{180}{m}}\), 그리고 \(\sqrt{30 - k}\)가 각각 자연수가 되게 하는 가장 작은 자연수 \(n, m, k\)를 구하시오.</p>
+      <ul>
+        <li><strong>곱셈형 \(\sqrt{72n}\)</strong>: 소인수분해 \(72 = 2^3 \times 3^2\). 모든 소인수의 지수를 짝수로 만들려면 \(2\)가 1개 더 필요하므로 \(n = \mathbf{2}\). (이때 값은 \(\sqrt{2^4 \times 3^2} = 12\))</li>
+        <li><strong>나눗셈형 \(\sqrt{\frac{180}{m}}\)</strong>: 소인수분해 \(180 = 2^2 \times 3^2 \times 5\). 홀수 지수인 \(5\)를 약분해 없애야 하므로 가장 작은 자연수는 \(m = \mathbf{5}\).</li>
+        <li><strong>뺄셈형 \(\sqrt{30 - k}\)</strong>: 소인수분해가 아니라 <strong>\(30\)보다 작은 제곱수(\(25, 16, 9, 4, 1\))</strong> 목록을 떠올린다! \(k\)가 가장 작으려면 \(30 - k\)가 가장 큰 제곱수 \(25\)여야 하므로 \(k = 30 - 25 = \mathbf{5}\). <em>(주의: '정수'가 되게 하라는 문제라면 \(0 = 0^2\)도 포함되므로 \(k=30\)까지 가능!)</em></li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>제곱근의 뜻과 성질 단원 흔한 오개념 vs 올바른 교정 비교표</caption>
+      <thead>
+        <tr>
+          <th>흔한 오답 (X)</th>
+          <th>올바른 답 (O)</th>
+          <th>오류 발생 원인</th>
+          <th>즉시 반례 / 교정 처방</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(\sqrt{(-4)^2} = -4\)</td>
+          <td>\(\sqrt{(-4)^2} = +4\)</td>
+          <td>근호와 제곱을 무조건 약분하듯 지워 버림</td>
+          <td>괄호 안을 먼저 계산: \((-4)^2 = 16 \Rightarrow \sqrt{16} = 4\)</td>
+        </tr>
+        <tr>
+          <td>\(-\sqrt{9} = \pm 3\) 또는 \(+3\)</td>
+          <td>\(-\sqrt{9} = -3\)</td>
+          <td>근호 바깥의 마이너스까지 제곱되는 줄 착각</td>
+          <td>\(-\sqrt{9} = -(+\sqrt{9}) = -3\) (음의 제곱근 기호!)</td>
+        </tr>
+        <tr>
+          <td>\(a &lt; 0\)일 때 \(\sqrt{4a^2} = -4a\)</td>
+          <td>\(\sqrt{4a^2} = -2a\)</td>
+          <td>계수 \(4\)에 제곱근을 씌우지 않고 그대로 꺼냄</td>
+          <td>반드시 전체를 제곱 꼴로 묶기: \(\sqrt{(2a)^2} = |2a| = -2a\)</td>
+        </tr>
+        <tr>
+          <td>\(\sqrt{0.4} = 0.2\)</td>
+          <td>\(\sqrt{0.04} = 0.2\)</td>
+          <td>소수점 아래 자릿수를 절반으로 세지 않음</td>
+          <td>\((0.2)^2 = 0.04 \neq 0.4\)! 소수 제곱근은 소수 자릿수가 짝수여야 유리수!</td>
+        </tr>
+        <tr>
+          <td>\(a &lt; 0\)일 때 \(\sqrt{a^2} = a\)</td>
+          <td>\(\sqrt{a^2} = -a\)</td>
+          <td>'-a는 음수'라는 고정관념</td>
+          <td>\(a=-5\) 대입 검산: 좌변 \(\sqrt{25}=5\), 우변 \(-(-5)=+5\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 제곱근의 뜻, 이중 함정, \(\sqrt{a^2}=|a|\) 부호 훈련</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "넓이가 \(1, 4, 9\)인 정사각형의 한 변은 \(1, 2, 3\)인데, 넓이가 \(2\)인 정사각형은 분명히 종이를 대각선으로 접어 만들 수 있는데도 한 변의 길이를 분수로 적을 수 없어요. 이 길이를 어떻게 부르면 좋을까요?", "'\(16\)의 제곱근'과 '제곱근 \(16\)'은 글자 4개가 똑같은데 왜 답의 개수가 다를까요?", "\(a &lt; 0\)일 때 \(-a\)는 양수일까요, 음수일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>'\(\sqrt{16}\)의 제곱근' = \(\pm 4\) 오답</strong>: 문제에서 \(\sqrt{16}\)이나 \((-5)^2\)처럼 계산이 덜 된 덩어리가 보이면 <em>무조건 밑줄을 긋고 그 위에 계산 결과(\(4\), \(25\))를 크게 덮어쓴 뒤 문제를 다시 읽는</em> '덮어쓰기 습관'을 첫 주에 고정시켜야 합니다. ② <strong>\(\sqrt{a^2} = a\) 습관성 오답</strong>: \(a &lt; 0\) 조건이 붙은 문항에서 매번 틀리는 학생에게는 "근호 \(\sqrt{\phantom{a}}\)는 양수 판독기(절댓값 기계)다"라고 명명하고, 100% <code>① | |로 바꾸기 → ② 숫자 하나 넣어 부호(+/-) 머리 위에 표시 → ③ 괄호 치고 꺼내기</code>의 3줄 서술을 강제하면 정답률이 단기간에 90% 이상으로 올라갑니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판 좌우를 이분하여 왼쪽에 <strong>[문장: \(a\)의 제곱근]</strong> = 방정식 \(x^2 = a\)의 해 = \(\pm\sqrt{a}\), 오른쪽에 <strong>[기호: 제곱근 \(a\)]</strong> = 루트 \(a\) = \(+\sqrt{a}\)를 색분필로 대조 판서합니다. 부호 판별에서는 <code>-a</code>의 마이너스를 빨간색 '반전 스위치(Reverse Button)' 아이콘으로 그려 "\(a\)가 \(-3\)일 때 스위치를 누르면 \(+3\)이 된다"를 체감시킵니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1 절댓값 \(|a|\)의 개념이 부실한 학생은 \(\sqrt{a^2}=|a|\)에서 어김없이 막힙니다. 도입 전 3분간 중1 절댓값 퀴즈(\(a &lt; 0\)일 때 \(|a|\), \(|-a|\))를 반드시 복습하세요. 후속으로 고1 절댓값 부등식(\(|x-1|+|x-3|\))과 구간별 함수 그래프 그리기의 직접 토대가 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 첫 수업부터 \(11^2 = 121\)부터 \(20^2 = 400\)까지의 제곱수 목록을 구구단처럼 자연스럽게 익히게 두면(강제 암기보다 빙고·퀴즈 활용), 1단원 제곱근·2단원 인수분해·3단원 이차방정식 전체의 연산 피로도가 극적으로 줄어듭니다.</li>
+      </ul>
+    </details>
+
+    <h2>3. 무리수의 발견 — \(\sqrt{2}\)가 유리수가 아님의 증명과 수직선 위 작도</h2>
+    <p>
+      고대 그리스 피타고라스 학파는 "세상의 모든 수는 자연수의 비(유리수)로 표현된다"고 굳게 믿었습니다.
+      그러나 한 변의 길이가 \(1\)인 정사각형의 대각선 길이 \(\sqrt{2}\)가 <strong>절대로 두 정수의 비 \(\frac{p}{q}\)로 나타낼 수 없음</strong>이 증명되면서 수학사의 대혁명이 일어났습니다.
+      유리수가 아닌 수, 즉 <strong>순환하지 않는 무한소수</strong>로 나타내어지는 수를 <strong>무리수(Irrational Number)</strong>라고 합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 증명 · \(\sqrt{2}\)는 유리수가 아니다 (귀류법 맛보기)</strong>
+      <p><em>귀류법(Proof by Contradiction)</em>이란 결론을 반대로 가정한 뒤 논리적 모순을 이끌어내어 원래 명제가 참임을 밝히는 증명법이다.</p>
+      <ol>
+        <li><strong>[결론 부정 가정]</strong> \(\sqrt{2}\)가 유리수라고 가정하자. 그러면 \(\sqrt{2}\)는 기약분수 꼴로 나타낼 수 있다.
+          $$ \sqrt{2} = \frac{p}{q} \quad (p,\; q\text{는 서로소인 자연수, 즉 공약수가 } 1\text{뿐!}) $$
+        </li>
+        <li><strong>[양변 제곱]</strong> 양변을 제곱하고 분모를 없애면:
+          $$ 2 = \frac{p^2}{q^2} \implies p^2 = 2q^2 $$
+        </li>
+        <li><strong>[\(p\)가 짝수임을 도출]</strong> 우변 \(2q^2\)이 \(2\)의 배수(짝수)이므로 \(p^2\)도 짝수이다.
+          홀수의 제곱은 항상 홀수(\((2k+1)^2 = 4k^2+4k+1\))이므로, 제곱해서 짝수가 되려면 <strong>\(p\) 자신도 반드시 짝수</strong>여야 한다.
+        </li>
+        <li><strong>[\(q\)도 짝수임을 도출]</strong> \(p\)가 짝수이므로 \(p = 2k\) (\(k\)는 자연수)로 놓아 \(p^2 = 2q^2\)에 대입하면:
+          $$ (2k)^2 = 2q^2 \implies 4k^2 = 2q^2 \implies q^2 = 2k^2 $$
+          같은 논리로 \(q^2\)이 짝수이므로 <strong>\(q\)도 반드시 짝수</strong>이다.
+        </li>
+        <li><strong>[모순 발견 및 결론]</strong> \(p\)와 \(q\)가 모두 짝수이므로 공약수 \(2\)를 갖는다. 이는 처음에 <strong>"\(p, q\)는 서로소"</strong>라고 가정한 것과 정면으로 모순된다!
+          따라서 가정이 거짓이며, <strong>\(\sqrt{2}\)는 유리수가 아닌 무리수</strong>이다. \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <h3>수직선 위 무리수 작도와 기준점 함정</h3>
+    <p>
+      무리수는 소수로 끝까지 적을 수는 없지만, <strong>피타고라스 정리와 컴퍼스</strong>를 이용하면 수직선 위에 단 한 치의 오차도 없이 정확한 점을 찍을 수 있습니다.
+      예를 들어 밑변이 \(1\), 높이가 \(1\)인 직각삼각형의 빗변 길이는 \(\sqrt{1^2 + 1^2} = \sqrt{2}\)이고,
+      밑변이 \(2\), 높이가 \(1\)인 직각삼각형의 빗변 길이는 \(\sqrt{2^2 + 1^2} = \sqrt{5}\)입니다.
+      이 빗변을 반지름으로 하는 원을 컴퍼스로 회전시켜 수직선과 만나는 점을 찾습니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 250" width="660" height="250" role="img" aria-label="피타고라스 정리와 컴퍼스를 이용한 수직선 위 무리수 작도">
+        <rect x="0" y="0" width="660" height="250" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="bold" fill="#222">수직선 위 무리수 작도: 기준점(컴퍼스 침의 위치) ± 반지름(대각선 길이)</text>
+
+        <!-- Grid lines (unit = 65px, origin x=275, y=185) -->
+        <g stroke="#e5e7eb" stroke-width="1">
+          <line x1="80" y1="55" x2="600" y2="55" />
+          <line x1="80" y1="120" x2="600" y2="120" />
+          <line x1="80" y1="55" x2="80" y2="185" />
+          <line x1="145" y1="55" x2="145" y2="185" />
+          <line x1="210" y1="55" x2="210" y2="185" />
+          <line x1="275" y1="55" x2="275" y2="185" />
+          <line x1="340" y1="55" x2="340" y2="185" />
+          <line x1="405" y1="55" x2="405" y2="185" />
+          <line x1="470" y1="55" x2="470" y2="185" />
+          <line x1="535" y1="55" x2="535" y2="185" />
+          <line x1="600" y1="55" x2="600" y2="185" />
+        </g>
+
+        <!-- Example 1: Center at 0 (x=275), unit square [0,1]x[0,1] -> ±√2 -->
+        <rect x="275" y="120" width="65" height="65" fill="rgba(43,108,176,0.12)" stroke="#2b6cb0" stroke-width="1.8" />
+        <line x1="275" y1="185" x2="340" y2="120" stroke="#2b6cb0" stroke-width="2.4" />
+        <text x="316" y="146" font-size="12" font-weight="bold" fill="#1e4e8c">√2</text>
+
+        <!-- Arc right from (340,120) around (275,185), radius = 65*sqrt(2) = 91.92 -->
+        <path d="M 340 120 A 91.92 91.92 0 0 1 366.9 185" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3" />
+        <!-- Arc left from (210,120) or mirror diagonal (275,185)-(210,120) -->
+        <line x1="275" y1="185" x2="210" y2="120" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="3,3" />
+        <path d="M 210 120 A 91.92 91.92 0 0 0 183.1 185" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3" />
+
+        <!-- Example 2: Shifted center at 2 (x=405), 2x1 rectangle [2,4]x[0,1] -> 2 + √5 -->
+        <rect x="405" y="120" width="130" height="65" fill="rgba(197,48,48,0.10)" stroke="#c53030" stroke-width="1.8" />
+        <line x1="405" y1="185" x2="535" y2="120" stroke="#c53030" stroke-width="2.4" />
+        <text x="476" y="144" font-size="12" font-weight="bold" fill="#c53030">√(2²+1²)=√5</text>
+        <!-- Arc right from (535,120) around (405,185), radius = 65*sqrt(5) = 145.34 -> x = 405+145.34 = 550.34 -->
+        <path d="M 535 120 A 145.34 145.34 0 0 1 550.3 185" fill="none" stroke="#c53030" stroke-width="1.8" stroke-dasharray="5,3" />
+
+        <!-- Number line -->
+        <line x1="50" y1="185" x2="625" y2="185" stroke="#222" stroke-width="2.2" />
+        <polygon points="625,185 616,180 616,190" fill="#222" />
+        <polygon points="50,185 59,180 59,190" fill="#222" />
+
+        <!-- Ticks -3 to 5 -->
+        <g stroke="#222" stroke-width="1.5" font-size="12" text-anchor="middle" fill="#222">
+          <line x1="80" y1="180" x2="80" y2="190" /><text x="80" y="206" stroke="none">-3</text>
+          <line x1="145" y1="180" x2="145" y2="190" /><text x="145" y="206" stroke="none">-2</text>
+          <line x1="210" y1="180" x2="210" y2="190" /><text x="210" y="206" stroke="none">-1</text>
+          <line x1="275" y1="180" x2="275" y2="190" /><text x="275" y="206" stroke="none" font-weight="bold">0</text>
+          <line x1="340" y1="180" x2="340" y2="190" /><text x="340" y="206" stroke="none">1</text>
+          <line x1="405" y1="180" x2="405" y2="190" /><text x="405" y="206" stroke="none" font-weight="bold" fill="#c53030">2</text>
+          <line x1="470" y1="180" x2="470" y2="190" /><text x="470" y="206" stroke="none">3</text>
+          <line x1="535" y1="180" x2="535" y2="190" /><text x="535" y="206" stroke="none">4</text>
+          <line x1="600" y1="180" x2="600" y2="190" /><text x="600" y="206" stroke="none">5</text>
+        </g>
+
+        <!-- Highlighted irrational points -->
+        <circle cx="183.1" cy="185" r="4.5" fill="#2b6cb0" />
+        <text x="183" y="228" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">-√2 (≈-1.41)</text>
+
+        <circle cx="366.9" cy="185" r="4.5" fill="#2b6cb0" />
+        <text x="367" y="228" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">+√2 (≈1.41)</text>
+
+        <circle cx="550.3" cy="185" r="4.5" fill="#c53030" />
+        <text x="562" y="228" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">2 + √5 (≈4.24)</text>
+
+        <!-- Pin markers -->
+        <circle cx="275" cy="185" r="3.5" fill="#2b6cb0" stroke="#fff" stroke-width="1.2" />
+        <circle cx="405" cy="185" r="3.5" fill="#c53030" stroke="#fff" stroke-width="1.2" />
+        <text x="275" y="108" font-size="11" text-anchor="middle" fill="#1e4e8c">기준점 0 (반지름 √2)</text>
+        <text x="470" y="108" font-size="11" text-anchor="middle" fill="#c53030">기준점 2에서 오른쪽으로 √5</text>
+      </svg>
+      <div class="caption">수직선 위 무리수 작도 핵심 공식: 좌표 = (컴퍼스 중심인 기준점) ± (대각선 길이). 기준점이 0이 아닐 때 기준점을 반드시 더하거나 빼야 한다!</div>
+    </div>
+
+    <h3>실수의 대소 관계 판별 4가지 도구와 정수·소수 부분</h3>
+    <ul>
+      <li><strong>도구 ① 근호 안 통일 비교</strong>: \(a &gt; 0, b &gt; 0\)일 때 \(a &lt; b \iff \sqrt{a} &lt; \sqrt{b}\). (예: \(2\sqrt{5} = \sqrt{20} &lt; \sqrt{21} &lt; 3\sqrt{3} = \sqrt{27}\))</li>
+      <li><strong>도구 ② 뺄셈 판별법</strong>: 두 실수 \(A, B\)에 대하여 \(A - B &gt; 0 \iff A &gt; B\), \(A - B = 0 \iff A = B\), \(A - B &lt; 0 \iff A &lt; B\). (예: \((\sqrt{7}+2) - 4 = \sqrt{7} - 2 = \sqrt{7} - \sqrt{4} &gt; 0 \Rightarrow \sqrt{7}+2 &gt; 4\))</li>
+      <li><strong>도구 ③ 어림값(부등식) 끼우기</strong>: \(\sqrt{7}\)은 \(\sqrt{4} &lt; \sqrt{7} &lt; \sqrt{9}\)이므로 \(2 &lt; \sqrt{7} &lt; 3\) → 약 \(2.\text{xxx}\)!</li>
+      <li><strong>도구 ④ 정수 부분과 소수 부분</strong>: 실수 \(x\)의 정수 부분을 \(n\) (\(n \le x &lt; n+1\))이라 하면, <strong>소수 부분은 항상 \(x - n\)</strong> (\(0 \le \text{소수 부분} &lt; 1\))이다.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 뺄셈 꼴 무리수의 정수 부분과 소수 부분 (최다 함정!)</strong>
+      <p>\(5 - \sqrt{3}\)의 정수 부분 \(a\)와 소수 부분 \(b\)를 구하시오.</p>
+      <ol>
+        <li>먼저 \(\sqrt{3}\)의 범위 찾기: \(1 &lt; \sqrt{3} &lt; 2\) (약 \(1.73\cdots\)).</li>
+        <li>마이너스를 곱하면 부등호 방향이 뒤집힌다: \(-2 &lt; -\sqrt{3} &lt; -1\).</li>
+        <li>각 변에 \(5\)를 더한다: \(3 &lt; 5 - \sqrt{3} &lt; 4\) (약 \(3.26\cdots\)).</li>
+        <li>따라서 <strong>정수 부분 \(a = 3\)</strong>! <em>(흔한 오답: \(5 - 1 = 4\)로 착각!)</em></li>
+        <li><strong>소수 부분</strong>은 (원래 수) \(-\) (정수 부분)이므로:
+          $$ b = (5 - \sqrt{3}) - 3 = \mathbf{2 - \sqrt{3}} $$
+          <em>(검산: \(2 - 1.73\cdots \approx 0.27\)로 \(0\)과 \(1\) 사이의 양수이다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <h2>4. 실수 체계 완성표와 수직선의 완비성</h2>
+    <p>
+      유리수와 무리수를 통틀어 <strong>실수(Real Number, \(\mathbb{R}\))</strong>라고 합니다.
+      유리수는 서로 다른 두 유리수 사이에 또 다른 유리수가 무수히 많이 존재하는 <strong>조밀성</strong>을 갖지만,
+      그럼에도 수직선 위에는 \(\sqrt{2}, \pi\) 같은 무수히 많은 '미세한 구멍'이 남아 있습니다.
+      이 구멍을 무리수로 모두 메우고 나면 비로소 <strong>실수 전체의 집합과 수직선 위의 모든 점 사이에 완벽한 일대일 대응</strong>이 성립합니다. 이를 수직선의 <strong>완비성(Completeness)</strong>이라 합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>중학교 3학년에서 완성되는 실수(Real Numbers) 체계 분류표</caption>
+      <thead>
+        <tr>
+          <th>대분류</th>
+          <th>중분류</th>
+          <th>소분류</th>
+          <th>소수 표현 성질</th>
+          <th>대표 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="4"><strong>실수</strong><br>(수직선 위의 모든 점과 1:1 대응)</td>
+          <td rowspan="3"><strong>유리수</strong><br>(분수 \(\frac{p}{q}\) 꼴 가능,<br>\(p,q\in\mathbb{Z}, q\neq 0\))</td>
+          <td>양의 정수 (자연수)</td>
+          <td>소수점 아래 0</td>
+          <td>\(1,\; 2,\; \sqrt{9},\; \frac{6}{3}\)</td>
+        </tr>
+        <tr>
+          <td>\(0\) 및 음의 정수</td>
+          <td>소수점 아래 0</td>
+          <td>\(0,\; -1,\; -\sqrt{16}\)</td>
+        </tr>
+        <tr>
+          <td>정수가 아닌 유리수</td>
+          <td><strong>유한소수</strong> 또는<br><strong>순환소수</strong></td>
+          <td>\(\frac{1}{2}=0.5,\; \frac{1}{3}=0.\dot{3},\; -\sqrt{0.25}=-0.5\)</td>
+        </tr>
+        <tr>
+          <td><strong>무리수</strong><br>(분수 \(\frac{p}{q}\) 꼴 불가)</td>
+          <td>무리수</td>
+          <td><strong>순환하지 않는<br>무한소수</strong></td>
+          <td>\(\sqrt{2},\; -\sqrt{5},\; \pi,\; 1+\sqrt{3},\; 0.1010010001\cdots\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="striped all-td-left">
+      <caption>실수와 수직선 진위(O/X) 판별 단골 10선 — 반례 암기장</caption>
+      <thead>
+        <tr>
+          <th>진술 (명제)</th>
+          <th>참/거짓</th>
+          <th>이유 및 결정적 반례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>① 근호(\(\sqrt{\phantom{a}}\))를 사용하여 나타낸 수는 모두 무리수이다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>반례: \(\sqrt{4}=2\), \(\sqrt{0.09}=0.3\)은 근호를 벗겨 유리수가 됨</td>
+        </tr>
+        <tr>
+          <td>② 무한소수는 모두 무리수이다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>반례: 순환소수 \(0.\dot{3} = \frac{1}{3}\)은 무한소수이지만 유리수!</td>
+        </tr>
+        <tr>
+          <td>③ 순환소수가 아닌 무한소수는 모두 무리수이다.</td>
+          <td><strong>O (참)</strong></td>
+          <td>무리수의 정확한 소수 정의와 일치</td>
+        </tr>
+        <tr>
+          <td>④ 유리수이면서 동시에 무리수인 수가 있다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>유리수와 무리수는 서로소(교집합이 공집합)</td>
+        </tr>
+        <tr>
+          <td>⑤ 서로 다른 두 유리수 사이에는 무수히 많은 유리수가 있다.</td>
+          <td><strong>O (참)</strong></td>
+          <td>유리수의 조밀성 (두 수의 평균 \(\frac{a+b}{2}\)를 무한히 만들 수 있음)</td>
+        </tr>
+        <tr>
+          <td>⑥ 서로 다른 두 유리수 사이에는 무수히 많은 무리수가 있다.</td>
+          <td><strong>O (참)</strong></td>
+          <td>예: \(0\)과 \(1\) 사이에 \(\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{3}, \frac{\sqrt{2}}{4}, \cdots\) 무수히 많음</td>
+        </tr>
+        <tr>
+          <td>⑦ 서로 다른 두 무리수 사이에는 무수히 많은 유리수가 있다.</td>
+          <td><strong>O (참)</strong></td>
+          <td>예: \(\sqrt{2}(1.414\cdots)\)와 \(\sqrt{3}(1.732\cdots)\) 사이에 \(1.5, 1.51, 1.511, \cdots\)</td>
+        </tr>
+        <tr>
+          <td>⑧ 서로 다른 두 정수 사이에는 무수히 많은 정수가 있다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>반례: \(1\)과 \(2\) 사이에는 정수가 단 \(0\)개 (이산적!)</td>
+        </tr>
+        <tr>
+          <td>⑨ 유리수에 대응하는 점만으로 수직선을 완전히 메울 수 있다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>\(\sqrt{2}, \pi\) 등 무리수 자리가 구멍으로 남음 (실수 전체여야 완비!)</td>
+        </tr>
+        <tr>
+          <td>⑩ 무리수 + 무리수, 유리수 × 무리수는 항상 무리수이다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>반례: \(\sqrt{2} + (-\sqrt{2}) = 0\), \(0 \times \sqrt{2} = 0\) (단, \(0\)이 아닌 유리수 × 무리수는 항상 무리수!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 무리수 귀류법, 수직선 작도, 실수 O/X 판별</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "유리수는 두 점 사이에 또 유리수가 무한히 빽빽하게 있는데도, 왜 수직선에 빈 구멍이 남는 걸까요?", "\(\sqrt{2}\)가 분수가 아니라는 걸 소수를 끝까지 계산해 보지 않고도 어떻게 100% 확신할 수 있을까요?", "컴퍼스 바늘이 \(0\)이 아니라 \(-1\)에 꽂혀 있을 때 오른쪽으로 \(\sqrt{5}\)만큼 돌리면 좌표는 얼마일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"순환소수 \(0.\dot{3}\)도 끝이 없으니 무리수!"</strong>: 중2에서 배운 \(0.\dot{3} = \frac{1}{3}\)을 칠판에 적어 "무한소수 = 순환소수(유리수) + 비순환 무한소수(무리수)"의 이분 도식을 시각적으로 각인시킵니다. ② <strong>수직선 작도에서 기준점 무시</strong>: 좌표가 \(1 + \sqrt{2}\)인데 그냥 \(\sqrt{2}\)라고 적는 오류가 잦습니다. 컴퍼스 바늘(회전 중심)에 형광펜 점을 크게 찍고 <code>출발점(바늘) + (오른쪽) / - (왼쪽) 거리</code> 공식을 소리 내어 읽게 합니다. ③ <strong>\(5 - \sqrt{3}\)의 정수 부분을 \(4\)로 오답</strong>: "5원에서 1.73원을 빼면 4원 남니, 3원 27전 남니?"라는 거스름돈 비유로 즉시 깨닫게 합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 귀류법은 '탐정 추리극'으로 진행합니다. "범인이 유리수(기약분수 \(\frac{p}{q}\))라고 치고 수사를 시작했는데, \(p\)도 짝수, \(q\)도 짝수라는 알리바이 모순이 터졌다 → 따라서 범인은 유리수가 아니다!" 판서 시 <code>기약분수 가정</code>에 빨간 별표를 쳐 두고, 마지막 줄 모순에서 그 별표로 화살표를 되돌려 그리면 논리 구조가 한눈에 보입니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 '유리수와 순환소수' + '피타고라스 정리'가 이 절에서 최초로 통합됩니다. 후속으로 고1 공통수학2 '명제' 단원에서 귀류법(\(\sqrt{2}\)는 무리수이다)이 정식 증명 문제로 재등장하므로, 중3에서 논리 흐름을 맛보아 두면 고1 증명 공포증이 크게 줄어듭니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 실수 O/X 문항을 암기시키지 말고, "거짓인 문장은 반드시 <strong>반례 1개를 옆에 써라</strong>"는 조건을 달아 형성평가를 출제하세요. 특히 \(0 \times \sqrt{2} = 0\)처럼 \(0\)이 만드는 반례는 상위권 변별 문항으로 매우 우수합니다.</li>
+      </ul>
+    </details>
+
+    <h2>5. 근호를 포함한 식의 사칙계산 — 곱셈·나눗셈·유리화·덧셈뺄셈</h2>
+    <p>
+      실수도 유리수처럼 덧셈·뺄셈·곱셈·나눗셈을 자유롭게 할 수 있습니다.
+      핵심은 <strong>곱셈·나눗셈은 근호 안끼리 합치고 쪼갤 수 있지만, 덧셈·뺄셈은 절대로 근호 안끼리 더할 수 없다</strong>는 근본적 비대칭성을 이해하는 것입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 증명 · 근호의 곱셈 법칙 \(\sqrt{a}\sqrt{b} = \sqrt{ab}\) (\(a &gt; 0,\; b &gt; 0\))</strong>
+      <p>\(a &gt; 0,\; b &gt; 0\)이면 \(\sqrt{a} &gt; 0,\; \sqrt{b} &gt; 0\)이므로 곱 \(\sqrt{a}\sqrt{b} &gt; 0\)이다. 이제 이 곱을 제곱해 보면:</p>
+      $$ (\sqrt{a}\sqrt{b})^2 = (\sqrt{a})^2 (\sqrt{b})^2 = ab $$
+      <p>제곱하여 \(ab\)가 되는 <strong>양수</strong>는 정의에 의해 오직 \(\sqrt{ab}\)뿐이므로, \(\sqrt{a}\sqrt{b} = \sqrt{ab}\)가 성립한다. (나눗셈 \(\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}\)도 같은 방식으로 제곱하여 증명한다.) \(\blacksquare\)</p>
+      <p><em>(고1 예고: \(a &lt; 0, b &lt; 0\)인 복소수 범위에서는 \(\sqrt{-2}\sqrt{-3} = -\sqrt{6}\)으로 마이너스가 튀어나오므로, 중3의 공식은 반드시 \(a &gt; 0, b &gt; 0\) 조건을 기억해야 한다!)</em></p>
+    </div>
+
+    <h3>① 근호 변형(\(\sqrt{a^2b} = a\sqrt{b}\))과 제곱근표 자릿수 이동</h3>
+    <ul>
+      <li><strong>근호 밖으로 꺼내기</strong>: 근호 안을 소인수분해하여 제곱 인수를 꺼낸다. 예: \(\sqrt{72} = \sqrt{6^2 \times 2} = 6\sqrt{2}\). (최종 답안은 항상 근호 안이 가장 작은 자연수가 되도록 정리하는 것이 표준!)</li>
+      <li><strong>근호 안으로 넣기</strong>: 크기 비교에 유용하다. \(a &gt; 0\)일 때 \(a\sqrt{b} = \sqrt{a^2 b}\). <em>(주의: 음수 \(-3\sqrt{2}\)를 넣을 때 마이너스는 근호 밖에 두고 \(-3\sqrt{2} = -\sqrt{9 \times 2} = -\sqrt{18}\)로 써야 한다! \(\sqrt{(-3)^2 \times 2} = +\sqrt{18}\)은 대참사!)</em></li>
+      <li><strong>제곱근표 활용 (소수점 짝수 칸 이동의 원리!)</strong>: 제곱근표에는 \(1.00\)부터 \(99.9\)까지의 근삿값만 실려 있다. 표 밖의 수는 \(100 = 10^2\), \(10000 = 100^2\)처럼 <strong>\(10\)의 짝수 제곱(2칸, 4칸)</strong>으로 쪼개야 근호 밖으로 깔끔히 나온다!
+        <ul>
+          <li>\(\sqrt{200} = \sqrt{2 \times 100} = 10\sqrt{2}\) (O) &nbsp;/&nbsp; \(\sqrt{2000} = \sqrt{20 \times 100} = 10\sqrt{20}\) (O, \(\sqrt{2}\)가 아니라 \(\sqrt{20}\)을 써야 함!)</li>
+          <li>\(\sqrt{0.2} = \sqrt{\frac{20}{100}} = \frac{\sqrt{20}}{10}\) (O, \(\frac{\sqrt{2}}{10}\)이 아님! \(\frac{2}{10}\)은 분모 \(10\)이 제곱수가 아니므로 분모·분자에 \(10\)을 곱해 \(\frac{20}{100}\)으로 만든다!)</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>② 분모의 유리화 (Rationalization of the Denominator)</h3>
+    <p>
+      분모에 무리수 \(\sqrt{b}\)가 있으면 크기 어림(예: \(1 \div 1.41421\cdots\))이나 덧셈 통분이 극도로 불편합니다.
+      분모와 분자에 같은 수 \(\sqrt{b}\)를 곱해 분모를 유리수로 바꾸는 조작을 <strong>분모의 유리화</strong>라 합니다.
+    </p>
+    $$ \frac{a}{\sqrt{b}} = \frac{a \times \sqrt{b}}{\sqrt{b} \times \sqrt{b}} = \frac{a\sqrt{b}}{b} \qquad (b &gt; 0) $$
+    <p>
+      예를 들어 \(\frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2} \approx \frac{1.4142}{2} = 0.7071\)처럼 유리화를 하면 나눗셈이 순식간에 암산 가능해집니다.
+      <em>(팁: \(\frac{6}{\sqrt{12}}\)는 무작정 \(\sqrt{12}\)를 곱하기 전에 먼저 \(\frac{6}{2\sqrt{3}} = \frac{3}{\sqrt{3}} = \sqrt{3}\)처럼 꺼내기·약분을 먼저 하면 계산이 3배 빨라집니다!)</em>
+    </p>
+
+    <h3>③ 근호의 덧셈과 뺄셈 — 동류항 유비와 치명적 오류 차단</h3>
+    <div class="warn-box">
+      <strong>절대 금지 오류! · \(\sqrt{a} + \sqrt{b} \neq \sqrt{a+b}\)</strong><br>
+      즉시 반례: \(\sqrt{9} + \sqrt{16} = 3 + 4 = \mathbf{7}\)이지만, \(\sqrt{9+16} = \sqrt{25} = \mathbf{5}\)이다! (\(7 \neq 5\))<br>
+      근호의 덧셈·뺄셈은 다항식의 <strong>동류항 계산</strong>과 100% 똑같다: \(3x + 5x = 8x\)처럼 <strong>근호 안의 수가 같은 항끼리만</strong> 분배법칙으로 계수를 더하고 뺀다!
+      $$ m\sqrt{a} + n\sqrt{a} = (m+n)\sqrt{a}, \qquad m\sqrt{a} - n\sqrt{a} = (m-n)\sqrt{a} $$
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-4 · 근호의 혼합 계산 표준 절차</strong>
+      <p>다음 식을 간단히 하시오: \(\sqrt{48} - \frac{6}{\sqrt{3}} + \sqrt{2}(\sqrt{6} - \sqrt{8})\)</p>
+      <ol>
+        <li><strong>1단계 (분배법칙 + 근호 꺼내기 + 분모 유리화 동시 정돈)</strong>:
+          <ul>
+            <li>\(\sqrt{48} = \sqrt{16 \times 3} = 4\sqrt{3}\)</li>
+            <li>\(\frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{3} = 2\sqrt{3}\)</li>
+            <li>\(\sqrt{2}(\sqrt{6} - \sqrt{8}) = \sqrt{12} - \sqrt{16} = 2\sqrt{3} - 4\)</li>
+          </ul>
+        </li>
+        <li><strong>2단계 (동류항끼리 모으기 — \(\sqrt{3}\) 항과 유리수 항 분리)</strong>:
+          $$ 4\sqrt{3} - 2\sqrt{3} + 2\sqrt{3} - 4 = (4 - 2 + 2)\sqrt{3} - 4 = \mathbf{4\sqrt{3} - 4} $$
+          <em>(주의: \(4\sqrt{3} - 4\)는 \(4x - 4\)와 같으므로 더 이상 합칠 수 없다! \(0\sqrt{3}\)으로 합치는 실수 금지!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>근호 사칙계산 흔한 오답 vs 올바른 풀이 대조표</caption>
+      <thead>
+        <tr>
+          <th>계산 식</th>
+          <th>흔한 오답 (X)</th>
+          <th>정답 (O)</th>
+          <th>오류 원인 및 처방</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(\sqrt{2} + \sqrt{3}\)</td>
+          <td>\(\sqrt{5}\)</td>
+          <td>\(\sqrt{2} + \sqrt{3}\) (계산 끝!)</td>
+          <td>곱셈(\(\sqrt{2}\sqrt{3}=\sqrt{6}\))과 덧셈을 혼동 → \(x+y\)처럼 동류항이 아님</td>
+        </tr>
+        <tr>
+          <td>\(3\sqrt{2} - \sqrt{2}\)</td>
+          <td>\(3\)</td>
+          <td>\(2\sqrt{2}\)</td>
+          <td>\(\sqrt{2}\)를 약분하듯 지워 버림 → \(3x - x = 2x\) (숨은 계수 \(1\) 인식!)</td>
+        </tr>
+        <tr>
+          <td>\(-2\sqrt{3}\)을 근호 안으로</td>
+          <td>\(\sqrt{12}\) 또는 \(\sqrt{-12}\)</td>
+          <td>\(-\sqrt{12}\)</td>
+          <td>부호 \((-)\)까지 제곱하거나 음수를 근호 안에 넣음 → 부호는 밖에 고정!</td>
+        </tr>
+        <tr>
+          <td>\(\sqrt{0.3}\)을 제곱근표로</td>
+          <td>\(\frac{\sqrt{3}}{10}\)</td>
+          <td>\(\frac{\sqrt{30}}{10}\)</td>
+          <td>소수점 1칸 이동 오류 → 반드시 짝수 칸(\(\frac{30}{100}\))으로 변형!</td>
+        </tr>
+        <tr>
+          <td>\(\sqrt{6} \div 2\sqrt{3} \times \sqrt{2}\)</td>
+          <td>\(\sqrt{6} \div (2\sqrt{6}) = \frac{1}{2}\)</td>
+          <td>\(\frac{\sqrt{6}}{2\sqrt{3}} \times \sqrt{2} = 1\)</td>
+          <td>곱셈·나눗셈 혼합 시 왼쪽부터 순차 계산 원칙 위반 → 나눗셈을 역수 곱셈으로 변환!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 근호 사칙계산, 제곱근표 자릿수 이동, 분모의 유리화</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "\(\sqrt{2} \times \sqrt{3} = \sqrt{6}\)이 된다면 \(\sqrt{2} + \sqrt{3}\)도 \(\sqrt{5}\)가 될까요? 우리 아는 제곱수 \(\sqrt{9} + \sqrt{16}\)으로 시험해 봅시다!", "분모가 \(\sqrt{2}\)인 \(\frac{1}{\sqrt{2}}\)과 \(\frac{\sqrt{2}}{2}\)는 똑같은 값인데 수학자들은 왜 굳이 분모를 유리수로 바꿀까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>\(3\sqrt{2} - \sqrt{2} = 3\) 오답</strong>: 중1 문자식 \(3x - x = 2x\)를 나란히 써 두고 \(\sqrt{2}\) 자리에 포스트잇 \(x\)를 붙였다 떼는 활동으로 "\(\sqrt{2}\) 앞에 숫자 \(1\)이 투명 망토를 쓰고 있다"는 인식을 심어 줍니다. ② <strong>\(\sqrt{0.2} = \frac{\sqrt{2}}{10}\) 오류</strong>: 제곱근표 문제에서 매번 틀리는 학생에게 "소수점은 항상 <strong>두 발짝(2칸, 4칸) 뜀뛰기</strong>만 할 수 있다! 한 발짝 뛰면 루트 밖으로 못 나온다"라는 규칙을 시각 화살표로 훈련시킵니다. ③ <strong>나눗셈 결합 순서 오류</strong>(\(\sqrt{6} \div 2\sqrt{3}\)): 중2 단항식 나눗셈 오류와 동일한 패턴이므로, \(\div A\)는 무조건 \(\times \frac{1}{A}\) 분수 막대로 고치는 습관을 강조합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 판서 시 \(\sqrt{48} = 4\sqrt{3}\)을 '소인수 짝짓기(같은 수 둘이 손잡고 1명으로 탈출!)'로 시각화합니다. \(48 = (2\times 2)\times(2\times 2)\times 3 \to 2 \times 2 \times \sqrt{3} = 4\sqrt{3}\). 또 덧셈에서는 '\(\sqrt{2}\)는 사과, \(\sqrt{3}\)은 배' 비유로 "사과 2개 + 배 3개는 과일주스 \(\sqrt{5}\)가 되지 않는다"고 유쾌하게 정리합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1 동류항과 분배법칙이 근호 덧셈·뺄셈의 뼈대입니다. 분모의 유리화는 바로 다음 2단원 합차공식을 배운 직후 \(\frac{1}{\sqrt{3}-\sqrt{2}}\) 같은 <strong>켤레 유리화</strong>로 즉각 확장되며, 3단원 이차방정식 근의 공식 답안 정리에 매 문제마다 쓰입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: \(\sqrt{72}\)를 \(2\sqrt{18}\)이나 \(3\sqrt{8}\)에서 멈추는 학생들이 많습니다. "근호 안의 수에 제곱수(\(4, 9, 25, 49\)) 약수가 남아 있지 않은가?"를 최종 답안 제출 전 필수 검산 체크리스트로 지도하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 다항식의 곱셈과 인수분해 -->
+    <!-- ===================================================================== -->
+    <h1>다항식의 곱셈과 인수분해</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>9수02-19</var></span>
+      <ul>
+        <li><strong>중1 소인수분해</strong>: 자연수를 소수의 곱으로 분해하기(\(12 = 2^2 \times 3\)) — 다항식 <em>인수분해</em>의 직관적 원형!</li>
+        <li><strong>중1 문자와 식</strong>: 분배법칙 \(a(b+c) = ab + ac\)와 동류항끼리 계수 합산하기.</li>
+        <li><strong>중2 식의 계산</strong>: 지수법칙(\(a^m \cdot a^n = a^{m+n},\; (ab)^n = a^n b^n\)), 단항식 × 다항식의 전개(\(2x(3x-5) = 6x^2 - 10x\)).</li>
+        <li><strong>중3 1단원 제곱근과 실수</strong>: 근호의 곱셈(\(\sqrt{a}\sqrt{b}=\sqrt{ab}\))과 단항 분모의 유리화 — 합차공식과 만나 <em>다항 분모 유리화</em>로 완성됨!</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교 2학년까지는 단항식과 다항식의 곱 \(a(b+c)\)만 다루었습니다.
+      이제 다항식과 다항식의 곱 \((a+b)(c+d)\)을 펼치는 <strong>전개(Expansion)</strong>와, 반대로 펼쳐진 다항식을 다시 괄호들의 곱으로 접어 올리는 <strong>인수분해(Factorization)</strong>를 학습합니다.
+      전개와 인수분해는 서로 완벽한 <strong>역연산(거꾸로 과정)</strong>이며, 바로 다음 3단원 이차방정식 풀이의 심장부 역할을 합니다.
+    </p>
+
+    <h2>1. 분배법칙과 곱셈 공식 4종 — 기하적 넓이 모델</h2>
+    <p>
+      다항식의 곱셈에서 모든 공식의 어머니는 단 하나, <strong>분배법칙</strong>입니다.
+      \((a+b)(c+d)\)에서 \((c+d) = M\)으로 잠깐 묶어 분배법칙을 두 번 적용하면:
+    </p>
+    $$ (a+b)(c+d) = (a+b)M = aM + bM = a(c+d) + b(c+d) = ac + ad + bc + bd $$
+    <p>
+      즉, 앞 괄호의 모든 항과 뒤 괄호의 모든 항을 <strong>빠짐없이 악수(짝지어 곱셈)</strong>한 뒤 동류항을 모으는 것이 전개의 전부입니다.
+      곱셈 공식 4종은 자주 등장하는 특수한 4가지 패턴을 매번 분배하지 않고 한눈에 암산하기 위해 정리한 <strong>고속도로</strong>일 뿐, 기억이 안 나면 언제든 분배법칙으로 100% 복원할 수 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>중3 핵심 곱셈 공식 4종 (필수 암기 및 원리 이해)</strong>
+      <ol>
+        <li><strong>공식 ① 완전제곱식</strong>:
+          $$ (a + b)^2 = a^2 + 2ab + b^2, \qquad (a - b)^2 = a^2 - 2ab + b^2 $$
+          <em>부호 대칭 주의</em>: \((-a - b)^2 = \{-(a+b)\}^2 = (a+b)^2\), &nbsp; \((-a + b)^2 = (b - a)^2 = (a - b)^2\)
+        </li>
+        <li><strong>공식 ② 합차공식 (곱셈 공식 중 응용력 1위!)</strong>:
+          $$ (a + b)(a - b) = a^2 - b^2 $$
+          <em>실전 판별 법칙</em>: "<strong>부호가 같은 항의 제곱 \(-\) 부호가 반대인 항의 제곱</strong>!"<br>
+          예: \((-x + 3)(-x - 3) = (-x)^2 - 3^2 = x^2 - 9\) (부호 같은 항은 \(-x\), 반대 항은 \(3\)!)
+        </li>
+        <li><strong>공식 ③ 일차항 계수가 1인 두 일차식의 곱</strong>:
+          $$ (x + a)(x + b) = x^2 + (a + b)x + ab \quad \text{(일차항 계수 = 합, 상수항 = 곱)} $$
+        </li>
+        <li><strong>공식 ④ 일반적인 두 일차식의 곱</strong>:
+          $$ (ax + b)(cx + d) = acx^2 + (ad + bc)x + bd \quad \text{(바깥곱 } ad \text{ + 안쪽곱 } bc\text{)} $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>전 세계 수학 교실 최다 오답 경보! · \((a + b)^2 \neq a^2 + b^2\)</strong><br>
+      \((3 + 2)^2 = 5^2 = \mathbf{25}\)이지만, \(3^2 + 2^2 = 9 + 4 = \mathbf{13}\)입니다! 사라진 \(12\)는 어디로 갔을까요?<br>
+      아래 기하적 넓이 모델 ①에서 보듯, 한 변이 \(a+b\)인 큰 정사각형 안에는 작은 정사각형 \(a^2, b^2\) 외에도 <strong>직사각형 \(ab\) 2조각(\(2ab\))</strong>이 반드시 존재합니다!
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 420" width="680" height="420" role="img" aria-label="곱셈 공식 4종의 기하적 넓이 모델">
+        <rect x="0" y="0" width="680" height="420" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="bold" fill="#222">곱셈 공식 4종의 기하적 넓이 모델 — 대수 공식은 결국 '직사각형 넓이 쪼개기'</text>
+
+        <!-- Panel 1: (a+b)^2 = a^2 + 2ab + b^2 -->
+        <g transform="translate(22, 42)">
+          <rect x="0" y="0" width="308" height="176" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+          <text x="12" y="20" font-size="12" font-weight="bold" fill="#1e4e8c">① 완전제곱식: (a + b)² = a² + 2ab + b²</text>
+          <g transform="translate(36, 36)">
+            <rect x="0" y="0" width="84" height="84" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.5" />
+            <rect x="84" y="0" width="36" height="84" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <rect x="0" y="84" width="84" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <rect x="84" y="84" width="36" height="36" fill="#fde2e2" stroke="#c53030" stroke-width="1.5" />
+            <text x="42" y="47" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e4e8c">a²</text>
+            <text x="102" y="47" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309">ab</text>
+            <text x="42" y="106" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309">ab</text>
+            <text x="102" y="106" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">b²</text>
+            <!-- Dimension labels -->
+            <text x="42" y="-5" font-size="11" text-anchor="middle" fill="#333">a</text>
+            <text x="102" y="-5" font-size="11" text-anchor="middle" fill="#333">b</text>
+            <text x="-10" y="46" font-size="11" text-anchor="middle" fill="#333">a</text>
+            <text x="-10" y="106" font-size="11" text-anchor="middle" fill="#333">b</text>
+          </g>
+          <text x="172" y="76" font-size="11" fill="#333">큰 정사각형 넓이</text>
+          <text x="172" y="96" font-size="11" fill="#b45309" font-weight="bold">노란 직사각형 2개</text>
+          <text x="172" y="114" font-size="11" fill="#b45309" font-weight="bold">(+2ab) 누락 금지!</text>
+          <text x="172" y="142" font-size="11" fill="#555">= a² + ab + ab + b²</text>
+        </g>
+
+        <!-- Panel 2: (a+b)(a-b) = a^2 - b^2 -->
+        <g transform="translate(348, 42)">
+          <rect x="0" y="0" width="310" height="176" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+          <text x="12" y="20" font-size="12" font-weight="bold" fill="#2f855a">② 합차공식: a² - b² = (a + b)(a - b)</text>
+          <!-- Before: a x a minus b x b -->
+          <g transform="translate(22, 42)">
+            <rect x="0" y="0" width="66" height="66" fill="#d1fae5" stroke="#2f855a" stroke-width="1.5" />
+            <rect x="66" y="0" width="28" height="66" fill="#a7f3d0" stroke="#2f855a" stroke-width="1.5" />
+            <rect x="0" y="66" width="66" height="28" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,2" />
+            <rect x="66" y="66" width="28" height="28" fill="#ffffff" stroke="#c53030" stroke-width="1.3" stroke-dasharray="3,2" />
+            <text x="33" y="38" font-size="11" text-anchor="middle" fill="#065f46">a-b</text>
+            <text x="33" y="84" font-size="10" text-anchor="middle" fill="#b45309">이동!</text>
+            <text x="80" y="84" font-size="10" text-anchor="middle" fill="#c53030">-b²</text>
+            <text x="47" y="-5" font-size="10" text-anchor="middle" fill="#333">a</text>
+            <text x="-9" y="36" font-size="10" text-anchor="middle" fill="#333">a-b</text>
+            <text x="-9" y="84" font-size="10" text-anchor="middle" fill="#333">b</text>
+          </g>
+          <!-- Arrow -->
+          <text x="134" y="92" font-size="18" font-weight="bold" fill="#2f855a">⇒</text>
+          <!-- After: (a+b) x (a-b) -->
+          <g transform="translate(162, 54)">
+            <rect x="0" y="0" width="94" height="66" fill="#d1fae5" stroke="#2f855a" stroke-width="1.5" />
+            <rect x="94" y="0" width="28" height="66" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="47" y="-6" font-size="10" text-anchor="middle" fill="#333">a</text>
+            <text x="108" y="-6" font-size="10" text-anchor="middle" fill="#b45309">b</text>
+            <text x="61" y="38" font-size="12" font-weight="bold" text-anchor="middle" fill="#065f46">(a+b)(a-b)</text>
+            <text x="61" y="84" font-size="11" text-anchor="middle" fill="#333">가로 (a+b) × 세로 (a-b)</text>
+          </g>
+        </g>
+
+        <!-- Panel 3: (x+a)(x+b) = x^2 + (a+b)x + ab -->
+        <g transform="translate(22, 232)">
+          <rect x="0" y="0" width="308" height="172" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+          <text x="12" y="20" font-size="12" font-weight="bold" fill="#6b46c1">③ 합·곱 공식: (x + a)(x + b) = x² + (a+b)x + ab</text>
+          <g transform="translate(36, 38)">
+            <rect x="0" y="0" width="76" height="76" fill="#ede9fe" stroke="#6b46c1" stroke-width="1.5" />
+            <rect x="76" y="0" width="44" height="76" fill="#ddd6fe" stroke="#6b46c1" stroke-width="1.5" />
+            <rect x="0" y="76" width="76" height="32" fill="#ddd6fe" stroke="#6b46c1" stroke-width="1.5" />
+            <rect x="76" y="76" width="44" height="32" fill="#fce7f3" stroke="#be185d" stroke-width="1.5" />
+            <text x="38" y="43" font-size="13" font-weight="bold" text-anchor="middle" fill="#5b21b6">x²</text>
+            <text x="98" y="43" font-size="12" font-weight="bold" text-anchor="middle" fill="#5b21b6">ax</text>
+            <text x="38" y="96" font-size="12" font-weight="bold" text-anchor="middle" fill="#5b21b6">bx</text>
+            <text x="98" y="96" font-size="12" font-weight="bold" text-anchor="middle" fill="#be185d">ab</text>
+            <text x="38" y="-5" font-size="11" text-anchor="middle" fill="#333">x</text>
+            <text x="98" y="-5" font-size="11" text-anchor="middle" fill="#333">a</text>
+            <text x="-10" y="42" font-size="11" text-anchor="middle" fill="#333">x</text>
+            <text x="-10" y="96" font-size="11" text-anchor="middle" fill="#333">b</text>
+          </g>
+          <text x="172" y="74" font-size="11" fill="#5b21b6" font-weight="bold">일차항 계수:</text>
+          <text x="172" y="92" font-size="11" fill="#333">ax + bx = (a + b)x</text>
+          <text x="172" y="118" font-size="11" fill="#be185d" font-weight="bold">상수항:</text>
+          <text x="172" y="136" font-size="11" fill="#333">a × b = ab</text>
+        </g>
+
+        <!-- Panel 4: (ax+b)(cx+d) = acx^2 + (ad+bc)x + bd -->
+        <g transform="translate(348, 232)">
+          <rect x="0" y="0" width="310" height="172" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+          <text x="12" y="20" font-size="12" font-weight="bold" fill="#c53030">④ 일반 공식: (ax+b)(cx+d) = acx² + (ad+bc)x + bd</text>
+          <g transform="translate(36, 38)">
+            <rect x="0" y="0" width="82" height="72" fill="#fee2e2" stroke="#c53030" stroke-width="1.5" />
+            <rect x="82" y="0" width="44" height="72" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+            <rect x="0" y="72" width="82" height="36" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+            <rect x="82" y="72" width="44" height="36" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+            <text x="41" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="#991b1b">acx²</text>
+            <text x="104" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="#c2410c">bcx</text>
+            <text x="41" y="94" font-size="12" font-weight="bold" text-anchor="middle" fill="#c2410c">adx</text>
+            <text x="104" y="94" font-size="12" font-weight="bold" text-anchor="middle" fill="#0369a1">bd</text>
+            <text x="41" y="-5" font-size="11" text-anchor="middle" fill="#333">ax</text>
+            <text x="104" y="-5" font-size="11" text-anchor="middle" fill="#333">b</text>
+            <text x="-12" y="40" font-size="11" text-anchor="middle" fill="#333">cx</text>
+            <text x="-12" y="94" font-size="11" text-anchor="middle" fill="#333">d</text>
+          </g>
+          <text x="176" y="74" font-size="11" fill="#c2410c" font-weight="bold">대각선 합 (일차항):</text>
+          <text x="176" y="92" font-size="11" fill="#333">(ad + bc)x</text>
+          <text x="176" y="118" font-size="11" fill="#333">→ 거꾸로 읽으면</text>
+          <text x="176" y="136" font-size="11" fill="#991b1b" font-weight="bold">크로스 인수분해 원리!</text>
+        </g>
+      </svg>
+      <div class="caption">곱셈 공식 4종을 기하적 넓이로 이해하면 (a+b)²에서 2ab가 왜 생기는지, 합차공식이 왜 중간항 없이 깔끔히 사라지는지 단번에 납득된다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 곱셈 공식과 부호 함정·치환 전개</strong>
+      <ol>
+        <li><strong>부호 함정 ①</strong>: \((-2x - 3y)^2 = \{-(2x+3y)\}^2 = (2x+3y)^2 = \mathbf{4x^2 + 12xy + 9y^2}\). <em>(오답 주의: \(4x^2 - 12xy + 9y^2\) 아님! 두 부호가 같으므로 가운데 항은 \(+\)!)</em></li>
+        <li><strong>부호 함정 ②</strong>: \((3a - b)(-3a - b) = (-b + 3a)(-b - 3a) = (-b)^2 - (3a)^2 = \mathbf{b^2 - 9a^2}\).</li>
+        <li><strong>공통부분 치환 전개</strong>: \((x + y + 2)(x + y - 5)\)에서 \(x + y = A\)로 치환하면:
+          $$ (A + 2)(A - 5) = A^2 - 3A - 10 = (x + y)^2 - 3(x + y) - 10 = \mathbf{x^2 + 2xy + y^2 - 3x - 3y - 10} $$
+        </li>
+        <li><strong>4개 일차식 짝짓기 전개</strong>: \((x+1)(x+2)(x+3)(x+4)\)는 상수항의 <strong>합이 같도록</strong> \((1+4 = 2+3 = 5)\) 짝을 짓는다!
+          $$ \{(x+1)(x+4)\}\{(x+2)(x+3)\} = (x^2+5x+4)(x^2+5x+6) $$
+          \(x^2+5x = A\)로 치환하면 \((A+4)(A+6) = A^2 + 10A + 24 = (x^2+5x)^2 + 10(x^2+5x) + 24\).
+        </li>
+      </ol>
+    </div>
+
+    <h2>2. 곱셈 공식의 활용 — 수의 계산, 다항 분모의 유리화, 변형 공식</h2>
+    <p>
+      곱셈 공식은 문자식을 넘어 <strong>큰 수의 암산</strong>, <strong>다항 분모의 유리화</strong>, 그리고 <strong>대칭식(합·곱으로 제곱합 구하기)</strong>에 압도적인 위력을 발휘합니다.
+    </p>
+
+    <h3>① 수의 계산과 합차공식</h3>
+    <ul>
+      <li>\(103^2 = (100 + 3)^2 = 10000 + 600 + 9 = 10609\)</li>
+      <li>\(98^2 = (100 - 2)^2 = 10000 - 400 + 4 = 9604\)</li>
+      <li>\(102 \times 98 = (100 + 2)(100 - 2) = 100^2 - 2^2 = 10000 - 4 = 9996\)</li>
+      <li>연쇄 합차공식 심화: \((2+1)(2^2+1)(2^4+1)(2^8+1)\) 앞에 \(1 = (2-1)\)을 곱하면 도미노처럼 연쇄 소거되어 \(2^{16} - 1\)!</li>
+    </ul>
+
+    <h3>② 켤레수를 이용한 다항 분모의 유리화</h3>
+    <p>
+      1단원에서 미뤄 두었던 \(\frac{1}{\sqrt{a}+\sqrt{b}}\) 꼴의 분모 유리화가 바로 <strong>합차공식 \((A+B)(A-B) = A^2 - B^2\)</strong>으로 완벽하게 해결됩니다.
+      분모와 <strong>가운데 부호만 반대인 식(켤레수)</strong>을 분모·분자에 동시에 곱하면, 두 근호가 모두 제곱되어 유리수로 사라집니다!
+    </p>
+    $$ \frac{1}{\sqrt{a} + \sqrt{b}} = \frac{\sqrt{a} - \sqrt{b}}{(\sqrt{a}+\sqrt{b})(\sqrt{a}-\sqrt{b})} = \frac{\sqrt{a} - \sqrt{b}}{a - b} \qquad (a &gt; 0,\; b &gt; 0,\; a \neq b) $$
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 켤레 분모 유리화와 망원급수(연쇄 소거)</strong>
+      <ol>
+        <li><strong>기본 켤레 유리화</strong>:
+          $$ \frac{\sqrt{3} + 1}{\sqrt{3} - 1} = \frac{(\sqrt{3}+1)^2}{(\sqrt{3}-1)(\sqrt{3}+1)} = \frac{3 + 2\sqrt{3} + 1}{3 - 1} = \frac{4 + 2\sqrt{3}}{2} = \mathbf{2 + \sqrt{3}} $$
+        </li>
+        <li><strong>연쇄 소거(망원급수) 심화</strong>:
+          $$ \frac{1}{1+\sqrt{2}} + \frac{1}{\sqrt{2}+\sqrt{3}} + \frac{1}{\sqrt{3}+\sqrt{4}} + \cdots + \frac{1}{\sqrt{99}+\sqrt{100}} $$
+          각 항의 분모·분자에 큰 수 앞 배치를 위해 \(\frac{1}{\sqrt{n+1}+\sqrt{n}} = \frac{\sqrt{n+1}-\sqrt{n}}{(n+1)-n} = \sqrt{n+1} - \sqrt{n}\)으로 유리화하면:
+          $$ (\sqrt{2}-1) + (\sqrt{3}-\sqrt{2}) + (\sqrt{4}-\sqrt{3}) + \cdots + (\sqrt{100}-\sqrt{99}) = \sqrt{100} - 1 = \mathbf{9} $$
+        </li>
+      </ol>
+    </div>
+
+    <h3>③ 곱셈 공식의 변형 (대칭식과 역수 꼴)</h3>
+    <div class="formula-box">
+      <strong>곱셈 공식의 변형 핵심 4종 (합·차·곱 사이의 변환)</strong>
+      $$ a^2 + b^2 = (a + b)^2 - 2ab = (a - b)^2 + 2ab $$
+      $$ (a - b)^2 = (a + b)^2 - 4ab, \qquad (a + b)^2 = (a - b)^2 + 4ab $$
+      $$ x^2 + \frac{1}{x^2} = \left(x + \frac{1}{x}\right)^2 - 2 = \left(x - \frac{1}{x}\right)^2 + 2 $$
+      $$ \left(x - \frac{1}{x}\right)^2 = \left(x + \frac{1}{x}\right)^2 - 4 $$
+      <em>핵심 요령</em>: 역수 꼴은 \(a = x,\; b = \frac{1}{x}\)일 때 곱 <strong>\(ab = x \cdot \frac{1}{x} = 1\)</strong>이 되어 \(2ab = 2,\; 4ab = 4\)로 상수화된다!
+      또한 \(x^2 - 3x + 1 = 0\)처럼 방정식이 주어지면 (\(x \neq 0\) 확인 후) 양변을 \(x\)로 나누어 \(x + \frac{1}{x} = 3\)을 뽑아내는 것이 정석 기법이다.
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 곱셈 공식 넓이 모델, 부호 함정, 켤레 유리화</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "가게에서 가로·세로 \(10\text{ m}\)짜리 땅을 가로·세로 \(2\text{ m}\)씩 늘려 \(12 \times 12\)로 넓히면 늘어난 넓이가 \(2^2 = 4\text{ m}^2\)뿐일까요? 그림을 그려 확인해 봅시다!", "\(\frac{1}{\sqrt{3}+\sqrt{2}}\)의 분모를 유리화하려고 분모·분자에 그냥 \(\sqrt{3}\)이나 \(\sqrt{2}\)를 곱하면 왜 근호가 안 사라질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>\((x+3)^2 = x^2 + 9\) (중간항 증발 오류)</strong>: 중3부터 고3까지 끈질기게 재발하는 오류입니다. 숫자를 넣어 \((10+3)^2 = 169 \neq 109\)로 즉각 반례를 보이고, '앞 제곱 + <strong>2×앞×뒤</strong> + 뒤 제곱' 리듬과 넓이 그림의 노란 직사각형 2조각을 반드시 연결합니다. ② <strong>\((a-b)(a+b)\)에서 부호 혼동</strong>: \((-x+2)(-x-2)\)를 \(-x^2 - 4\)로 쓰는 학생이 매우 많습니다. "앞에 오는 걸 제곱하는 게 아니라, <strong>부호가 안 바뀐 놈의 제곱 \(-\) 부호가 바뀐 놈의 제곱</strong>!"이라는 구조적 규칙을 가르쳐 주세요. ③ <strong>\((a+b)^2 - 2ab\)와 \((a-b)^2 = (a+b)^2 - 4ab\)의 계수 2와 4 혼동</strong>: 암기하지 말고 "좌변 전개 시 \(+2ab\)가 \(-2ab\)로 변하려면 얼마를 빼야 하지? \(+2\)에서 \(-2\)까지 거리는 \(4\)!"라고 수직선 거리로 유도하게 합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 색종이(또는 칠판 자석 사각형)로 \(a^2\)에서 \(b^2\) 귀퉁이를 가위로 잘라 옆에 돌려서 붙이는 장면을 직접 보여 주면 합차공식에 대한 감탄이 터집니다. 켤레 유리화는 "무작정 \((\sqrt{3}+\sqrt{2})\)를 제곱하면 가운데 항 \(+2\sqrt{6}\)이 남아 근호가 안 죽지만, 합차공식은 <strong>가운데 항을 완벽히 암살</strong>해 주기 때문에 켤레를 곱한다!"라고 연결해 주세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 1단원 근호 사칙계산이 켤레 유리화로 완성됩니다. 후속으로 고1 공통수학1 '다항식'의 삼차 공식 \((a+b)^3,\; a^3+b^3\) 및 복소수 나눗셈(켤레복소수 \(a-bi\) 곱하기)이 여기서 배운 켤레 유리화와 완벽히 동일한 아이디어입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 공식 암기 직후 기계적 드릴 50문제만 풀리면 \((x+1)(x+2)(x+3)(x+4)\) 같은 구조 파악 문제에서 속수무책이 됩니다. '공통부분을 네모(\(\square\))로 묶어 보기' 활동을 반드시 1차시 안에 포함하세요.</li>
+      </ul>
+    </details>
+
+    <h2>3. 인수분해의 의미와 단계별 마스터 전략 (5단계 의사결정 순서도)</h2>
+    <p>
+      하나의 다항식을 두 개 이상의 다항식의 <strong>곱</strong>으로 나타내는 것을 <strong>인수분해(Factorization)</strong>라 하며, 이때 곱해진 각각의 식을 그 다항식의 <strong>인수(Factor)</strong>라고 합니다.
+      자연수 \(12 = 2^2 \times 3\)이 소인수분해이듯, 다항식 \(x^2 - 5x + 6 = (x-2)(x-3)\)은 다항식의 소인수분해입니다.
+    </p>
+    $$ \underbrace{(x + 2)(x + 3)}_{\text{인수의 곱}} \underset{\text{인수분해 (접기)}}{\overset{\text{전개 (펼치기)}}{\rightleftarrows}} \underbrace{x^2 + 5x + 6}_{\text{항의 합}} $$
+    <p>
+      학생들이 전개는 쉬워하면서 인수분해를 유독 어려워하는 이유는 <strong>전개는 길이 하나(분배)지만, 인수분해는 식의 생김새를 보고 어떤 공식을 꺼낼지 스스로 판단해야 하기 때문</strong>입니다.
+      아래 <strong>5단계 의사결정 알고리즘</strong>을 순서대로 밟으면 중3 교과서부터 고난도 심화 문제까지 막힘없이 뚫립니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>인수분해 절대 순서도 — 반드시 1단계부터 차례대로 검사하라!</strong>
+      <ol>
+        <li><strong>【1단계 · 최우선 원칙】 공통인수로 묶기</strong>:
+          $$ ma + mb = m(a + b) $$
+          숫자·문자·괄호 중 <em>모든 항에 공통으로 들어 있는 인수가 있는지</em> 제일 먼저 확인한다!
+          예: \(2x^2 - 8\)은 그냥 보면 제곱수가 안 보이지만, 공통인수 \(2\)를 묶는 순간 \(2(x^2 - 4) = 2(x+2)(x-2)\)로 합차공식이 열린다!
+        </li>
+        <li><strong>【2단계 · 항의 개수별 공식 적용】</strong>:
+          <ul>
+            <li><strong>항이 2개</strong>: <strong>합차공식</strong> \(A^2 - B^2 = (A+B)(A-B)\)인지 확인! <em>(주의: \(A^2 + B^2\)은 실수 범위에서 인수분해 불가!)</em></li>
+            <li><strong>항이 3개</strong>:
+              <ul>
+                <li>① <strong>완전제곱식</strong> 점검: \(a^2 \pm 2ab + b^2 = (a \pm b)^2\). (양 끝 항이 제곱 꼴이고 가운데 항이 \(\pm 2\sqrt{\text{앞}}\sqrt{\text{뒤}}\)인가?)</li>
+                <li>② <strong>합·곱 공식</strong>(\(x^2\) 계수가 1): \(x^2 + (a+b)x + ab = (x+a)(x+b)\) → 곱해서 상수항, 더해서 일차항 계수가 되는 두 수 찾기!</li>
+                <li>③ <strong>크로스(대각선) 기법</strong>(\(x^2\) 계수 \(\neq 1\)): \(acx^2 + (ad+bc)x + bd = (ax+b)(cx+d)\) → 세로로 \(ac, bd\)를 쪼개고 대각선 곱의 합이 \(ad+bc\)가 되도록 맞춘 뒤 <strong>가로로 읽기!</strong></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><strong>【3단계 · 공통부분 치환】</strong>:
+          같은 괄호 덩어리가 반복되면 \(A\)로 치환해 2단계 공식을 적용한 뒤, <strong>반드시 원래 문자로 복원</strong>하고 괄호 내부가 더 인수분해되는지 재검사한다.
+        </li>
+        <li><strong>【4단계 · 항이 4개인 식 — '2+2 묶기' vs '3+1 묶기'】</strong>:
+          <ul>
+            <li><strong>2+2 묶기</strong>: 두 항씩 묶어 <em>공통인수 괄호</em>가 똑같이 생기도록 짝짓기! (예: \(xy - x - y + 1 = x(y-1) - (y-1) = (x-1)(y-1)\))</li>
+            <li><strong>3+1 묶기</strong>: 항 3개가 <strong>완전제곱식</strong>을 이루고 나머지 1개도 제곱 꼴일 때 → \((\text{완전제곱}) - (\text{제곱})\) 합차공식! (예: \(x^2 - 2xy + y^2 - 9 = (x-y)^2 - 3^2 = (x-y+3)(x-y-3)\))</li>
+          </ul>
+        </li>
+        <li><strong>【5단계 · 항이 5개 이상(여러 문자 혼합)】</strong>:
+          <strong>차수가 가장 낮은 문자</strong>에 대해 내림차순으로 정리하면 공통인수 또는 크로스 구조가 드러난다! (고1 인수분해 직결!)
+        </li>
+      </ol>
+    </div>
+
+    <h3>완전제곱식이 될 조건 — 3단원 이차방정식·4단원 이차함수의 열쇠!</h3>
+    <p>
+      다항식 \(x^2 + ax + b\)가 완전제곱식 \((x + k)^2 = x^2 + 2kx + k^2\)이 되려면 계수 비교에 의해 다음 두 관계가 성립해야 합니다.
+    </p>
+    $$ b = \left(\frac{a}{2}\right)^2 \quad (\text{상수항 = } x\text{계수 절반의 제곱}), \qquad a = \mathbf{\pm} 2\sqrt{b} \quad (\text{부호 }\pm\text{ 2개 모두 챙기기!}) $$
+    <p>
+      특히 \(x^2 + \square x + 9\)가 완전제곱식이 되게 하는 \(\square\)를 물었을 때, \(+6\)만 쓰고 <strong>\(-6\)을 빠뜨리는 실수</strong>가 압도적으로 많습니다! \((x+3)^2\)과 \((x-3)^2\) 둘 다 완전제곱식임을 기억하세요.
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 2-3 · 인수분해 5단계 전략 종합 연습과 수·식의 계산 활용</strong>
+      <ol>
+        <li><strong>[1단계 + 2단계]</strong> \(3x^2 - 12y^2 = 3(x^2 - 4y^2) = \mathbf{3(x + 2y)(x - 2y)}\)</li>
+        <li><strong>[2단계 · 크로스 기법]</strong> \(6x^2 + 7x - 3\):
+          \(6 = 2 \times 3\), \(-3 = (-1) \times 3\)으로 놓고 대각선 곱 \(2 \times 3 + 3 \times (-1) = 6 - 3 = 3 \neq 7\) (실패) →
+          \(6 = 2 \times 3\), \(-3 = 3 \times (-1)\)으로 바꾸면 대각선 곱 \(2\times(-1) + 3\times 3 = -2 + 9 = +7\) (성공!) → 가로로 읽으면 <strong>\((2x + 3)(3x - 1)\)</strong>.</li>
+        <li><strong>[2단계 · 추가 인수분해 주의]</strong> \(x^4 - 16 = (x^2 + 4)(x^2 - 4) = \mathbf{(x^2 + 4)(x + 2)(x - 2)}\). <em>(\((x^2+4)(x^2-4)\)에서 멈추면 감점!)</em></li>
+        <li><strong>[3단계 · 치환]</strong> \((x - 2)^2 - 3(x - 2) - 10\): \(x-2 = A\) 치환 → \(A^2 - 3A - 10 = (A - 5)(A + 2)\) → 복원: \((x - 2 - 5)(x - 2 + 2) = \mathbf{x(x - 7)}\).</li>
+        <li><strong>[4단계 · 3+1 묶기 부호 함정!]</strong> \(4 - x^2 + 2xy - y^2\): 뒤의 세 항을 <strong>마이너스로 묶어야</strong> 완전제곱식이 보인다!
+          $$ 4 - (x^2 - 2xy + y^2) = 2^2 - (x - y)^2 = (2 + x - y)(2 - (x - y)) = \mathbf{(2 + x - y)(2 - x + y)} $$
+          <em>(두 번째 괄호에서 \(-(x-y) = -x+y\) 부호 분배 주의!)</em>
+        </li>
+        <li><strong>[수의 계산 &amp; 식의 값 활용]</strong>
+          <ul>
+            <li>\(3.14 \times 17^2 - 3.14 \times 13^2 = 3.14 \times (17^2 - 13^2) = 3.14 \times (17+13)(17-13) = 3.14 \times 30 \times 4 = 3.14 \times 120 = \mathbf{376.8}\).</li>
+            <li>\(x = \frac{1}{\sqrt{5}-2},\; y = \frac{1}{\sqrt{5}+2}\)일 때 \(x^2 - y^2\)의 값:
+              먼저 유리화하면 \(x = \sqrt{5}+2,\; y = \sqrt{5}-2\). 제곱해서 바로 대입하지 말고 <strong>인수분해 후 대입</strong>한다!
+              $$ x^2 - y^2 = (x + y)(x - y) = (2\sqrt{5}) \times 4 = \mathbf{8\sqrt{5}} $$
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>인수분해 단원 흔한 오답 vs 올바른 교정 비교표</caption>
+      <thead>
+        <tr>
+          <th>문제 식</th>
+          <th>흔한 오답 (X)</th>
+          <th>올바른 인수분해 (O)</th>
+          <th>오류 원인 및 필수 검산 습관</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(2x^2 + 4x\)</td>
+          <td>\(2(x^2 + 2x)\) 또는 \(x(2x + 4)\)</td>
+          <td>\(2x(x + 2)\)</td>
+          <td>공통인수를 <strong>최대공약수</strong>로 끝까지 안 묶음 → 괄호 안에 공통인수 잔존 여부 확인!</td>
+        </tr>
+        <tr>
+          <td>\(ax + a\)</td>
+          <td>\(a(x)\)</td>
+          <td>\(a(x + 1)\)</td>
+          <td>\(a = a \times 1\)에서 <strong>상수 \(1\) 누락</strong>! (전개 검산 시 \(ax \neq ax+a\)로 즉시 발견)</td>
+        </tr>
+        <tr>
+          <td>\(x^4 - 1\)</td>
+          <td>\((x^2 + 1)(x^2 - 1)\)에서 종료</td>
+          <td>\((x^2 + 1)(x + 1)(x - 1)\)</td>
+          <td>인수분해 미완료 → \(x^2 - 1\)이 한 번 더 합차공식 적용 가능!</td>
+        </tr>
+        <tr>
+          <td>\(6x^2 + 7x - 3\)</td>
+          <td>\((2x - 1)(3x + 3)\)</td>
+          <td>\((2x + 3)(3x - 1)\)</td>
+          <td>크로스에서 <strong>대각선으로 읽음</strong>! (곱은 대각선, 괄호 적기는 반드시 <strong>가로 방향</strong>!)</td>
+        </tr>
+        <tr>
+          <td>\(x^2 + \square x + 16\) 완전제곱</td>
+          <td>\(\square = 8\)만 답함</td>
+          <td>\(\square = \pm 8\)</td>
+          <td>\((x-4)^2 = x^2 - 8x + 16\) 음수 케이스 누락!</td>
+        </tr>
+        <tr>
+          <td>\(x^2 - 4x + 4 = (x-2)^2\) vs<br>\(x^2 + 4\)</td>
+          <td>\(x^2 + 4 = (x+2)^2\) 또는 \((x+2)(x-2)\)</td>
+          <td>실수 범위에서 인수분해 불가</td>
+          <td>제곱의 <strong>합</strong>과 제곱의 <strong>차</strong> 혼동 → 전개해 보면 \(x^2+4x+4 \neq x^2+4\)!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 인수분해 5단계 전략, 공통인수 우선 원칙, 크로스 기법</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "전개는 계산기처럼 순서대로 펼치면 되는데, 인수분해는 왜 퍼즐처럼 느껴질까요? 퍼즐을 맞추는 가장 빠른 첫 번째 단서는 무엇일까요?", "\(2x^2 - 18\)을 처음 봤을 때 합차공식이 바로 안 보이는 이유는 무엇이고, 딱 한 단계만 거치면 왜 보일까요?", "인수분해가 맞았는지 선생님 답지를 보지 않고도 100% 확인하는 가장 확실한 방법은 무엇일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>공통인수 묶기 생략</strong>: \(3x^2 - 12x + 12\)를 곧바로 크로스로 쪼개다가 \((3x-6)(x-2)\)에서 멈춰 감점당하는 학생이 매우 많습니다. 칠판 맨 위에 <code>제0법칙: 공통인수 먼저! 안 묶으면 벌칙!</code>을 학기 내내 붙여 두고, 매 풀이 첫 질문으로 "공통인수 있니?"를 합창하게 하세요. ② <strong>크로스 기법에서 가로·대각선 읽기 혼동</strong>: 곱할 때는 \(\times\)(대각선)로 확인하고, 괄호에 쓸 때는 \(=\)(가로 줄)로 읽는다는 것을 화살표 색깔(대각선=빨강 검산, 가로=파랑 답안)로 명확히 분리합니다. ③ <strong>\(ax + a = a(x)\)에서 \(+1\) 증발</strong>: "괄호를 다시 전개해 봐! \(a \times x = ax\)인데 뒤에 있던 \(+a\)는 누가 훔쳐 갔지? 자리 지킴이 \(+1\)을 꼭 남겨 둬야 해!"라는 '자리 지킴이 1' 비유가 즉효합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 인수분해 의사결정 트리를 칠판 왼쪽에 고정 판서합니다: <code>① 공통인수? → ② 항 몇 개? [2개: 합차] [3개: 완제→합곱→크로스] [4개: 2+2 또는 3+1] [공통덩어리: 치환]</code>. 그리고 학생들에게 새로운 문제를 줄 때마다 계산을 시작하기 전에 손가락으로 "몇 번 코스인지" 먼저 외치게 하는 '전략 분류 훈련' 5분을 도입하면 실전 응용력이 급상승합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 인수분해는 중3 1학기 전체의 <strong>허리</strong>입니다. 바로 다음 3단원 이차방정식에서 \(AB=0\) 풀이로 직결되고, 완전제곱식 조건은 근의 공식 유도 및 4단원 이차함수 표준형 변환의 핵심 엔진이 됩니다. 고1에서는 삼차식·복이차식·인수정리 인수분해로 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 부진 학생은 크로스 기법에서 경우의 수 탐색에 지쳐 포기하기 쉽습니다. 처음에는 상수항의 부호만 먼저 보는 습관(상수항이 \(+\)면 두 수 부호 같음, \(-\)면 두 수 부호 다름)을 가르쳐 탐색 횟수를 절반으로 줄여 주세요. 또 서술형에서는 "전개 검산을 여백에 3초만 해 보라"고 지도하면 단순 부호 실수를 거의 0으로 줄일 수 있습니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 이차방정식 -->
+    <!-- ===================================================================== -->
+    <h1>이차방정식</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>9수02-20</var></span>
+      <ul>
+        <li><strong>중1 일차방정식</strong>: 등식의 성질(양변에 같은 수 더하기·빼기·곱하기·\(0\)이 아닌 수로 나누기), 이항, 해의 의미(대입 시 참).</li>
+        <li><strong>중2 연립일차방정식</strong>: 방정식 활용 4단계(미지수 설정 → 식 세우기 → 풀기 → 조건 확인).</li>
+        <li><strong>중3 1단원 제곱근과 실수</strong>: \(x^2 = k \iff x = \pm\sqrt{k}\) (\(k \ge 0\)), 근호 안 제곱수 꺼내기 및 약분.</li>
+        <li><strong>중3 2단원 인수분해</strong>: 공통인수·합차·완전제곱식·크로스 인수분해, \(x^2+ax+b\)가 완전제곱식이 될 조건 \(b = \left(\frac{a}{2}\right)^2\).</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교 1학년에서 배운 일차방정식 \(ax + b = 0\) (\(a \neq 0\))은 언제나 이항과 나눗셈만으로 유일한 해 \(x = -\frac{b}{a}\)를 구할 수 있었습니다.
+      그러나 넓이·자유낙하·경로·기하 문제처럼 미지수가 서로 곱해져 <strong>\(x^2\) 항이 등장하는 이차방정식</strong>은 단순 이항만으로 \(x\)를 한쪽에 고립시킬 수 없습니다.
+      그래서 우리는 <strong>① 인수분해(\(AB=0\))</strong> → <strong>② 제곱근 풀이</strong> → <strong>③ 완전제곱식 변형</strong> → <strong>④ 만능 열쇠 '근의 공식'</strong>이라는 인류 수학사의 가장 아름다운 대수적 진화 과정을 차례대로 밟아 나갑니다.
+    </p>
+
+    <h2>1. 이차방정식의 정의와 \(a \neq 0\) 필수 조건</h2>
+
+    <div class="formula-box">
+      <strong>이차방정식의 정의</strong>
+      등식의 모든 항을 좌변으로 이항하여 정리한 식이
+      $$ (\text{x에 대한 이차식}) = 0, \qquad \text{즉} \quad ax^2 + bx + c = 0 \quad (a, b, c\text{는 상수, } \mathbf{a \neq 0}) $$
+      의 꼴로 나타내어지는 방정식을 \(x\)에 대한 <strong>이차방정식(Quadratic Equation)</strong>이라 한다.
+    </div>
+
+    <div class="warn-box">
+      <strong>필수 조건 경보! · 반드시 '전개 + 좌변 이항 + \(a \neq 0\)'을 확인하라!</strong><br>
+      겉보기에 \(x^2\)이 있다고 해서 무조건 이차방정식이 아닙니다. 반대로 겉보기에 \(x^2\)이 안 보여도 전개하면 생길 수 있습니다!
+      <ul>
+        <li><strong>이차항 소거 함정</strong>: \((x - 2)^2 = x^2 + 3x \implies x^2 - 4x + 4 - x^2 - 3x = 0 \implies -7x + 4 = 0\) → <strong>일차방정식 (X)</strong></li>
+        <li><strong>미정계수 조건 함정</strong>: \(ax^2 - 3x + 1 = 2x^2 + x\)가 이차방정식이 되려면 \((a - 2)x^2 - 4x + 1 = 0\)에서 \(a - 2 \neq 0\), 즉 <strong>\(a \neq 2\)</strong>! <em>(\(a \neq 0\)이라고 쓰면 오답!)</em></li>
+        <li><strong>분수방정식·항등식·부등식 제외</strong>: \(\frac{1}{x^2} + x = 0\) (분모에 미지수 → 다항식 아님), \(x^2 + 2x = x(x+2)\) (정리하면 \(0=0\) 항등식), \(x^2 - 3x + 2\) (등호 \(=\) 없음 → 그냥 다항식!).</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 이차방정식의 해와 식의 값 구하기 (근을 직접 구하지 않는 기술!)</strong>
+      <p>이차방정식 \(x^2 - 3x - 1 = 0\)의 한 근을 \(x = \alpha\)라 할 때, 다음 식의 값을 구하시오.</p>
+      <ol>
+        <li><strong>\(\alpha^2 - 3\alpha + 5\)의 값</strong>:
+          \(\alpha\)가 근이므로 대입하면 \(\alpha^2 - 3\alpha - 1 = 0 \implies \alpha^2 - 3\alpha = 1\).
+          따라서 \(\alpha^2 - 3\alpha + 5 = 1 + 5 = \mathbf{6}\). <em>(근의 공식으로 \(\alpha = \frac{3\pm\sqrt{13}}{2}\)를 대입하는 것은 시간 낭비!)</em>
+        </li>
+        <li><strong>\(\alpha - \frac{1}{\alpha}\) 및 \(\alpha^2 + \frac{1}{\alpha^2}\)의 값</strong>:
+          \(\alpha = 0\)을 대입하면 \(-1 = 0\) (거짓)이므로 \(\alpha \neq 0\). 양변을 \(\alpha\)로 나누면:
+          $$ \alpha - 3 - \frac{1}{\alpha} = 0 \implies \alpha - \frac{1}{\alpha} = \mathbf{3} $$
+          2단원 곱셈 공식 변형에 의해 \(\alpha^2 + \frac{1}{\alpha^2} = \left(\alpha - \frac{1}{\alpha}\right)^2 + 2 = 3^2 + 2 = \mathbf{11}\).
+        </li>
+      </ol>
+    </div>
+
+    <h2>2. 인수분해를 이용한 풀이 — \(AB = 0 \iff A = 0 \text{ 또는 } B = 0\)의 논리</h2>
+    <p>
+      실수 체계가 가진 가장 강력하고 특별한 대수적 성질 중 하나가 <strong>영인자 없음(Zero-Product Property)</strong>입니다.
+    </p>
+    <div class="formula-box">
+      <strong>곱이 \(0\)인 방정식의 핵심 논리</strong>
+      두 수(또는 두 식) \(A, B\)에 대하여
+      $$ AB = 0 \iff A = 0 \;\textbf{ 또는 }\; B = 0 $$
+      <ul>
+        <li><strong>'또는(OR)'의 정확한 의미</strong>: ① \(A=0,\; B\neq 0\), ② \(A\neq 0,\; B=0\), ③ \(A=0,\; B=0\)의 세 가지 경우를 모두 포함한다!</li>
+        <li><strong>'그리고(AND)'와 혼동 금지</strong>: \((x-1)(x-2)=0\)의 해는 \(x=1\) <em>그리고</em> \(x=2\)가 아니다! 한 수 \(x\)가 동시에 \(1\)이면서 \(2\)일 수는 없다. 반드시 <strong>\(x = 1\) 또는 \(x = 2\)</strong>로 써야 한다!</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>치명적 논리 오류! · 왜 우변이 반드시 \(0\)이어야 하는가?</strong><br>
+      \((x - 1)(x - 2) = 6\)을 보고 <em>"\(x - 1 = 6\) 또는 \(x - 2 = 6\)"</em>이라고 풀면 완전한 오답입니다!<br>
+      곱해서 \(6\)이 되는 두 수의 쌍은 \((1, 6), (2, 3), (-1, -6), (\frac{1}{2}, 12), (\sqrt{6}, \sqrt{6})\) 등 무한히 많기 때문입니다.
+      오직 <strong>\(0\)</strong>만이 "곱해서 \(0\)이면 둘 중 하나는 무조건 \(0\)"이라는 성질을 갖습니다!<br>
+      따라서 우변이 \(0\)이 아닐 때는 <strong>반드시 전개 → 좌변 이항(우변 \(= 0\) 만들기) → 다시 인수분해</strong>해야 합니다:
+      $$ (x-1)(x-2) = 6 \implies x^2 - 3x + 2 - 6 = 0 \implies x^2 - 3x - 4 = 0 \implies (x-4)(x+1) = 0 \implies x = 4 \text{ 또는 } x = -1 $$
+    </div>
+
+    <h3>중근(Double Root)과 완전제곱식 조건</h3>
+    <p>
+      이차방정식 \(x^2 - 6x + 9 = 0\)을 인수분해하면 \((x - 3)^2 = 0\), 즉 \((x - 3)(x - 3) = 0\)이 되어 \(x = 3\) 또는 \(x = 3\)처럼 두 근이 똑같이 겹칩니다.
+      이처럼 두 근이 중복되어 하나처럼 나타나는 근을 <strong>중근</strong>이라 하며, 답안에는 <strong>\(x = 3\) (중근)</strong>으로 표기합니다.
+    </p>
+    $$ ax^2 + bx + c = 0\text{이 중근을 가질 조건} \iff \text{좌변이 } a(x-p)^2 = 0\text{ (완전제곱식) 꼴} $$
+    <p>
+      특히 최고차항 계수가 \(1\)인 \(x^2 + px + q = 0\)이 중근을 가질 조건은 2단원에서 배운 완전제곱식 조건 그대로 <strong>\(q = \left(\frac{p}{2}\right)^2\)</strong>입니다.
+    </p>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 이차방정식 정의 \(a \neq 0\), \(AB=0\) 논리, '또는'과 중근</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "선생님이 두 손에 숫자를 하나씩 숨겼는데 두 수를 곱했더니 \(12\)래요. 두 수를 딱 맞힐 수 있나요? 그럼 두 수를 곱했더니 \(0\)이라면 어떤 확실한 사실을 알 수 있을까요?", "이차방정식 \((x-2)(x-5)=0\)의 답을 쓸 때 '\(x=2\) 그리고 \(x=5\)'와 '\(x=2\) 또는 \(x=5\)' 중 왜 '또는'이 맞을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>\((x-1)(x-2)=6 \to x=7\) 또는 \(x=8\) 오류</strong>: 직접 \(x=7\)을 대입시켜 \((7-1)(7-2) = 6 \times 5 = 30 \neq 6\)임을 확인시킵니다. "우변이 \(0\)이 아니면 \(AB=0\) 법칙이 발동하지 않는다! 0 만들기 전에는 절대 괄호를 찢지 마라"는 '0 봉인 원칙'을 강조합니다. ② <strong>\(x(x-3)=0\)에서 \(x=0\) 근 누락</strong>: 학생들은 양변을 습관적으로 \(x\)로 나누어 \(x-3=0 \Rightarrow x=3\)만 적곤 합니다! "미지수 \(x\)는 \(0\)일 수도 있으므로 <strong>절대로 미지수로 양변을 나누지 말고 공통인수로 묶어라!</strong> \(x\)로 나누는 순간 해 \(x=0\)이 증발한다"고 강하게 경고하세요. ③ <strong>\((2x-3)(x+1)=0\)에서 부호·역수 뒤집기 실수</strong>: \(x = \frac{2}{3}\)나 \(x = -\frac{3}{2}\)로 헷갈리는 학생은 암산 대신 <code>2x - 3 = 0 → 2x = 3 → x = 3/2</code>의 일차방정식 1줄을 꼭 쓰게 합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 판서 도입에서 <code>□ × △ = 12</code> 아래에 \((1,12), (2,6), (3,4), (0.5, 24), \dots\) 무한 목록을 나열하고, 오른쪽에 <code>□ × △ = 0</code> 아래에는 오직 <code>□ = 0 또는 △ = 0</code> 한 줄만 남김으로써 '우변 0의 기적'을 극적으로 대비시킵니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 2단원 인수분해가 여기서 실전 무기로 전환됩니다. '미지수 \(x\)로 나누면 근 \(x=0\)이 소실된다'는 주의점은 고1 삼차방정식(\(x^3 = x\))과 고2 삼각방정식(\(\sin x \cos x = \sin x\))까지 평생 따라다니는 핵심 대수 안전 수칙입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "\(x=2\) (또는 \(x=3\))" 대신 쉼표(\(x=2, 3\))만 쓰는 학생이 많습니다. 서술형 초반에는 논리 접속사 '또는'을 반드시 쓰게 하여, 나중에 고1 연립방정식의 해(그리고)와 이차부등식 해집합(또는/그리고)을 혼동하지 않도록 기틀을 잡으세요.</li>
+      </ul>
+    </details>
+
+    <h2>3. 제곱근 풀이 → 완전제곱식 만들기 → 근의 공식 직접 유도</h2>
+    <p>
+      \(x^2 - 4x + 1 = 0\)처럼 정수 범위에서 인수분해가 되지 않는 이차방정식은 어떻게 풀까요?
+      여기서 1단원 <strong>제곱근</strong>과 2단원 <strong>완전제곱식</strong>이 만나 모든 이차방정식을 100% 풀어내는 보편 해법이 탄생합니다.
+    </p>
+
+    <h3>단계 ① · 제곱근을 이용한 풀이</h3>
+    $$ x^2 = k \iff x = \pm\sqrt{k} \quad (k \ge 0) $$
+    $$ (x - p)^2 = q \iff x - p = \pm\sqrt{q} \iff x = p \pm \sqrt{q} \quad (q \ge 0) $$
+    <p>
+      <em>주의</em>: \(q &lt; 0\)이면 제곱해서 음수가 되는 실수가 없으므로 (중3 실수 범위에서) <strong>해가 없다</strong>!
+    </p>
+
+    <h3>단계 ② · 완전제곱식 만들기 (Completing the Square) — 기하적 의미와 대수 절차</h3>
+    <p>
+      일반적인 이차방정식도 \((x - p)^2 = q\) 꼴로 변형하기만 하면 곧바로 제곱근 풀이로 끝납니다!
+      9세기 아랍의 수학자 <strong>알콰리즈미(Al-Khwarizmi)</strong>는 \(x^2 + 6x = 7\)을 풀기 위해 아래 그림처럼 '모서리가 빈 정사각형에 작은 정사각형 \(3^2 = 9\)를 양변에 채워 넣어 완전한 정사각형 \((x+3)^2 = 16\)을 만드는' 기하적 아이디어를 고안했습니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 230" width="660" height="230" role="img" aria-label="알콰리즈미의 완전제곱식 기하적 완성 도해">
+        <rect x="0" y="0" width="660" height="230" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="bold" fill="#222">완전제곱식의 기하적 탄생 (알콰리즈미 방법): x² + 6x = 7 → (x + 3)² = 7 + 9 = 16</text>
+
+        <!-- Step 1: x^2 + 6x -->
+        <g transform="translate(26, 48)">
+          <rect x="0" y="0" width="70" height="70" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <rect x="70" y="0" width="64" height="70" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+          <line x1="102" y1="0" x2="102" y2="70" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3" />
+          <text x="35" y="40" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e4e8c">x²</text>
+          <text x="86" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309">3x</text>
+          <text x="118" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309">3x</text>
+          <text x="35" y="-6" font-size="11" text-anchor="middle" fill="#333">x</text>
+          <text x="102" y="-6" font-size="11" text-anchor="middle" fill="#b45309">6 (반으로 쪼갬: 3+3)</text>
+          <text x="-10" y="40" font-size="11" text-anchor="middle" fill="#333">x</text>
+          <text x="67" y="102" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">① 원래 넓이: x² + 6x = 7</text>
+          <text x="67" y="120" font-size="11" text-anchor="middle" fill="#555">6x를 3x와 3x 절반으로 분할</text>
+        </g>
+
+        <!-- Arrow 1 -->
+        <text x="184" y="92" font-size="22" font-weight="bold" fill="#2b6cb0">→</text>
+
+        <!-- Step 2: Rearrange L-shape -->
+        <g transform="translate(226, 48)">
+          <rect x="0" y="0" width="70" height="70" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <rect x="70" y="0" width="36" height="70" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+          <rect x="0" y="70" width="70" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+          <rect x="70" y="70" width="36" height="36" fill="#fff5f5" stroke="#c53030" stroke-width="1.6" stroke-dasharray="4,3" />
+          <text x="35" y="40" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e4e8c">x²</text>
+          <text x="88" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309">3x</text>
+          <text x="35" y="93" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309">3x</text>
+          <text x="88" y="92" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">빈칸?</text>
+          <text x="35" y="-6" font-size="11" text-anchor="middle" fill="#333">x</text>
+          <text x="88" y="-6" font-size="11" text-anchor="middle" fill="#b45309">3</text>
+          <text x="-10" y="40" font-size="11" text-anchor="middle" fill="#333">x</text>
+          <text x="-10" y="92" font-size="11" text-anchor="middle" fill="#b45309">3</text>
+          <text x="53" y="132" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">② 양옆에 대칭 배치</text>
+          <text x="53" y="150" font-size="11" text-anchor="middle" fill="#c53030">빠진 모서리 넓이 = 3² = 9!</text>
+        </g>
+
+        <!-- Arrow 2 -->
+        <text x="362" y="92" font-size="22" font-weight="bold" fill="#2f855a">→</text>
+
+        <!-- Step 3: Complete the square! -->
+        <g transform="translate(404, 48)">
+          <rect x="0" y="0" width="70" height="70" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <rect x="70" y="0" width="36" height="70" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+          <rect x="0" y="70" width="70" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+          <rect x="70" y="70" width="36" height="36" fill="#fde2e2" stroke="#c53030" stroke-width="2" />
+          <text x="35" y="40" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e4e8c">x²</text>
+          <text x="88" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309">3x</text>
+          <text x="35" y="93" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309">3x</text>
+          <text x="88" y="93" font-size="13" font-weight="bold" text-anchor="middle" fill="#c53030">+9</text>
+          <text x="53" y="-6" font-size="12" font-weight="bold" text-anchor="middle" fill="#2f855a">x + 3</text>
+          <text x="-18" y="56" font-size="12" font-weight="bold" text-anchor="middle" fill="#2f855a">x + 3</text>
+          <text x="122" y="34" font-size="12" font-weight="bold" fill="#2f855a">③ 양변에 9 추가!</text>
+          <text x="122" y="56" font-size="12" fill="#222">(x + 3)² = 7 + 9 = 16</text>
+          <text x="122" y="78" font-size="12" fill="#222">x + 3 = ±4</text>
+          <text x="122" y="100" font-size="12" font-weight="bold" fill="#1e4e8c">∴ x = 1 또는 x = -7</text>
+          <text x="53" y="132" font-size="12" font-weight="bold" text-anchor="middle" fill="#2f855a">완전한 정사각형 완성!</text>
+          <text x="53" y="150" font-size="11" text-anchor="middle" fill="#555">(x계수 절반의 제곱 = (6/2)² = 9)</text>
+        </g>
+      </svg>
+      <div class="caption">왜 하필 'x 계수 절반의 제곱'을 양변에 더하는가? 일차항 6x를 정사각형의 오른쪽과 아래쪽에 반씩 나누어 붙일 때 생기는 빈 모서리가 정확히 (6/2)²이기 때문이다!</div>
+    </div>
+
+    <h3>단계 ③ · 근의 공식(Quadratic Formula)과 짝수 공식 직접 유도</h3>
+    <p>
+      매번 완전제곱식을 처음부터 만들지 않도록, 일반적인 이차방정식 \(ax^2 + bx + c = 0\) (\(a \neq 0\))에 위 5단계 절차를 <strong>문자 그대로 적용하여 공식화</strong>한 것이 바로 <strong>근의 공식</strong>입니다.
+      반드시 스스로 백지에 유도할 수 있어야 합니다!
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 유도 · 이차방정식의 근의 공식과 짝수 공식 직접 증명</strong>
+      <p>이차방정식 \(ax^2 + bx + c = 0\) (\(a \neq 0\))에서:</p>
+      <ol>
+        <li><strong>[1단계] 양변을 \(x^2\)의 계수 \(a\)로 나눈다</strong> (\(a \neq 0\)이므로 나눌 수 있다!):
+          $$ x^2 + \frac{b}{a}x + \frac{c}{a} = 0 $$
+        </li>
+        <li><strong>[2단계] 상수항 \(\frac{c}{a}\)를 우변으로 이항한다</strong>:
+          $$ x^2 + \frac{b}{a}x = -\frac{c}{a} $$
+        </li>
+        <li><strong>[3단계] 양변에 \(x\) 계수(\(\frac{b}{a}\))의 절반의 제곱 \(\left(\frac{b}{2a}\right)^2 = \frac{b^2}{4a^2}\)을 더한다</strong>:
+          $$ x^2 + \frac{b}{a}x + \left(\frac{b}{2a}\right)^2 = -\frac{c}{a} + \frac{b^2}{4a^2} $$
+        </li>
+        <li><strong>[4단계] 좌변은 완전제곱식으로 묶고, 우변은 \(4a^2\)으로 통분한다</strong>:
+          $$ \left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2} $$
+        </li>
+        <li><strong>[5단계] 제곱근을 취한다</strong> (실근이 존재하려면 \(b^2 - 4ac \ge 0\)):
+          $$ x + \frac{b}{2a} = \pm\sqrt{\frac{b^2 - 4ac}{4a^2}} = \pm\frac{\sqrt{b^2 - 4ac}}{2|a|} = \pm\frac{\sqrt{b^2 - 4ac}}{2a} $$
+          <em>(엄밀한 디테일! 1단원에서 \(\sqrt{4a^2} = 2|a|\)이지만, 앞에 \(\pm\) 복호가 붙어 있으므로 \(a &gt; 0\)일 때도 \(a &lt; 0\)일 때도 \(\pm\frac{1}{2|a|}\)와 \(\pm\frac{1}{2a}\)는 두 부호의 집합이 완전히 동일하다!)</em>
+        </li>
+        <li><strong>[6단계] \(\frac{b}{2a}\)를 우변으로 이항하여 분모를 합친다</strong>:
+          $$ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \qquad (b^2 - 4ac \ge 0) $$
+        </li>
+      </ol>
+      <p><strong>[보너스 유도 · 일차항 계수가 짝수(\(b = 2b'\))일 때의 짝수 공식]</strong><br>
+      \(ax^2 + 2b'x + c = 0\)에서 \(b = 2b'\)을 일반 근의 공식에 대입하면:</p>
+      $$ x = \frac{-2b' \pm \sqrt{(2b')^2 - 4ac}}{2a} = \frac{-2b' \pm \sqrt{4\{(b')^2 - ac\}}}{2a} = \frac{-2b' \pm 2\sqrt{(b')^2 - ac}}{2a} = \mathbf{\frac{-b' \pm \sqrt{(b')^2 - ac}}{a}} $$
+      <p>짝수 공식은 근호 안의 숫자가 \(\frac{1}{4}\)로 줄어들고 마지막 약분 실수를 원천 차단하므로 실전에서 압도적으로 유리하다! \(\blacksquare\)</p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 일반 근의 공식 vs 짝수 공식 비교 및 복잡한 이차방정식</strong>
+      <ol>
+        <li><strong>일반 근의 공식</strong>: \(2x^2 - 5x - 1 = 0\) (\(a=2, b=-5, c=-1\))
+          $$ x = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(2)(-1)}}{2 \cdot 2} = \mathbf{\frac{5 \pm \sqrt{33}}{4}} $$
+        </li>
+        <li><strong>짝수 공식의 위력</strong>: \(3x^2 - 8x + 2 = 0\) (\(a=3, b'=-4, c=2\))
+          $$ x = \frac{-(-4) \pm \sqrt{(-4)^2 - 3 \cdot 2}}{3} = \mathbf{\frac{4 \pm \sqrt{10}}{3}} $$
+          <em>(일반 공식이면 \(\frac{8 \pm \sqrt{64 - 24}}{6} = \frac{8 \pm 2\sqrt{10}}{6}\)을 다시 \(2\)로 약분해야 한다!)</em>
+        </li>
+        <li><strong>분수·소수 계수 방정식</strong>: \(\frac{1}{2}x^2 - 0.3x - \frac{1}{5} = 0\) → 양변에 분모의 최소공배수 \(10\)을 곱해 <strong>정수 계수</strong> \(5x^2 - 3x - 2 = 0\)으로 먼저 바꾼 뒤 인수분해! \((5x+2)(x-1)=0 \Rightarrow x = -\frac{2}{5}\) 또는 \(x = 1\).</li>
+        <li><strong>치환형 방정식</strong>: \((x+1)^2 - 5(x+1) + 6 = 0\) → \(x+1 = A\)로 놓으면 \((A-2)(A-3)=0 \Rightarrow A=2\) 또는 \(A=3 \Rightarrow x+1=2\) 또는 \(x+1=3 \Rightarrow \mathbf{x = 1 \text{ 또는 } x = 2}\).</li>
+      </ol>
+    </div>
+
+    <h2>4. 판별식 \(D = b^2 - 4ac\), 근과 계수의 관계 맛보기, 활용과 해의 적합성</h2>
+
+    <h3>① 근의 개수 판별 — \(D = b^2 - 4ac\)의 부호와 고1 허근 연계</h3>
+    <p>
+      근의 공식 \(x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\)를 가만히 들여다보면, 방정식의 실근이 몇 개인지는 오직 <strong>근호 안의 식 \(b^2 - 4ac\)의 부호</strong>만으로 100% 결정됩니다!
+      고등학교 1학년 공통수학1에서는 이 식을 영어 <em>Discriminant</em>의 첫 글자를 따서 <strong>판별식 \(D = b^2 - 4ac\)</strong>(짝수 판별식 \(\frac{D}{4} = (b')^2 - ac\))라고 부릅니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>이차방정식 \(ax^2 + bx + c = 0\)의 근의 개수 판별표 (중3 실수 범위 ↔ 고1 복소수 확장)</caption>
+      <thead>
+        <tr>
+          <th>근호 안의 부호</th>
+          <th>짝수 계수(\(b=2b'\))</th>
+          <th>중3 실근의 개수</th>
+          <th>근의 형태</th>
+          <th>고1 공통수학1 확장 (복소수)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(D = b^2 - 4ac &gt; 0\)</strong></td>
+          <td>\((b')^2 - ac &gt; 0\)</td>
+          <td><strong>2개</strong> (서로 다른 두 근)</td>
+          <td>\(x = \frac{-b + \sqrt{D}}{2a},\; \frac{-b - \sqrt{D}}{2a}\)</td>
+          <td>서로 다른 두 실근</td>
+        </tr>
+        <tr>
+          <td><strong>\(D = b^2 - 4ac = 0\)</strong></td>
+          <td>\((b')^2 - ac = 0\)</td>
+          <td><strong>1개 (중근)</strong></td>
+          <td>\(x = -\frac{b}{2a}\) (\(\pm\sqrt{0}\) 소멸!)</td>
+          <td>서로 같은 두 실근 (중근)</td>
+        </tr>
+        <tr>
+          <td><strong>\(D = b^2 - 4ac &lt; 0\)</strong></td>
+          <td>\((b')^2 - ac &lt; 0\)</td>
+          <td><strong>0개 (근이 없다)</strong></td>
+          <td>실수 범위에서 \(\sqrt{\text{음수}}\) 정의 불가</td>
+          <td><strong>서로 다른 두 허근</strong> (\(i=\sqrt{-1}\) 도입!)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <em>핵심 포인트</em>: "이차방정식이 <strong>근을 가질 조건</strong>"이라고 물으면 (서로 다른 두 근 + 중근 모두 포함하므로) 반드시 등호를 포함한 <strong>\(b^2 - 4ac \ge 0\)</strong>을 써야 합니다!
+    </p>
+
+    <h3>② 근과 계수의 관계 (Vieta's Formulas) 맛보기 — 두 근으로 방정식 세우기 &amp; 3초 검산법</h3>
+    <p>
+      \(x^2\)의 계수가 \(a\)이고 두 근이 \(\alpha, \beta\)인 이차방정식은 거꾸로 인수분해 형태를 만들어 세울 수 있습니다.
+    </p>
+    $$ a(x - \alpha)(x - \beta) = 0 \iff a\{x^2 - (\alpha + \beta)x + \alpha\beta\} = 0 $$
+    <p>
+      이를 원래의 이차방정식 \(ax^2 + bx + c = 0\), 즉 \(a\left(x^2 + \frac{b}{a}x + \frac{c}{a}\right) = 0\)과 항별로 계수를 비교하면(또는 근의 공식의 두 근을 직접 더하고 곱해 보아도!), 고1에서 정식 학습할 <strong>근과 계수의 관계</strong>가 눈앞에 그대로 드러납니다.
+    </p>
+    <div class="formula-box">
+      <strong>근과 계수의 관계 맛보기 (방정식 작성 + 만능 검산 도구)</strong>
+      $$ \text{두 근의 합: }\quad \alpha + \beta = -\frac{b}{a}, \qquad \text{두 근의 곱: }\quad \alpha\beta = \frac{c}{a} $$
+      <ul>
+        <li><strong>검산 확인</strong>: 방금 푼 \(2x^2 - 5x - 1 = 0\)의 두 근 \(\frac{5+\sqrt{33}}{4},\; \frac{5-\sqrt{33}}{4}\)을 더해 보면 \(\frac{10}{4} = \frac{5}{2} = -\frac{-5}{2}\) (일치!), 곱해 보면 \(\frac{25 - 33}{16} = -\frac{1}{2} = \frac{-1}{2}\) (일치!). 근의 공식 실수를 3초 만에 잡아낸다!</li>
+        <li><strong>방정식 거꾸로 세우기 주의</strong>: "두 근이 \(-2, 5\)이고 \(x^2\)의 계수가 \(3\)인 이차방정식" → 맨 앞 계수 \(3\)을 빠뜨리지 말고 \(3(x+2)(x-5)=0 \implies 3x^2 - 9x - 30 = 0\)!</li>
+      </ul>
+    </div>
+
+    <h3>③ 이차방정식의 활용과 '해의 적합성 검증'</h3>
+    <p>
+      이차방정식 활용 문장제는 일차방정식 활용과 결정적인 차이가 하나 있습니다.
+      해를 구하면 보통 <strong>값이 2개</strong> 나오기 때문에, <strong>반드시 문제의 현실적·수학적 조건(자연수, 길이 \(&gt; 0\), 폭 제한, 시간 \(t \ge 0\))에 비추어 각 해의 적합성을 판정</strong>해야 합니다!
+      특히 "음수만 버리고 양수는 다 된다"는 식의 기계적 습관은 폭 제한 함정에서 반드시 틀립니다.
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 3-3 · 이차방정식 활용 3대 대표 유형과 해의 적합성 검증</strong>
+      <ol>
+        <li><strong>[도형 · 길 만들기 — 등적 이동 기법 &amp; 상한선 검증!]</strong><br>
+          가로 \(12\text{ m}\), 세로 \(8\text{ m}\)인 직사각형 밭에 폭이 \(x\text{ m}\)로 일정한 십자(+) 모양의 길을 내었더니, 길을 제외한 밭의 넓이가 \(60\text{ m}^2\)가 되었다. 길의 폭 \(x\)를 구하시오.
+          <ul>
+            <li><strong>핵심 아이디어</strong>: 십자 길을 가로·세로 한쪽 끝으로 쭉 밀어 붙이면 남은 밭은 가로 \((12-x)\), 세로 \((8-x)\)인 하나의 직사각형이 된다! (겹치는 정사각형 \(x^2\)을 빼는 계산보다 2배 간결!)</li>
+            <li><strong>범위 조건 먼저 적기</strong>: \(0 &lt; x &lt; 8\) (길의 폭은 밭의 세로 길이 \(8\text{ m}\)보다 작아야 한다!).</li>
+            <li><strong>식과 풀이</strong>: \((12-x)(8-x) = 60 \implies x^2 - 20x + 96 = 60 \implies x^2 - 20x + 36 = 0 \implies (x-2)(x-18) = 0 \implies x = 2 \text{ 또는 } x = 18\).</li>
+            <li><strong>적합성 검증</strong>: \(x = 18\)은 양수이지만 세로 \(8\text{ m}\)를 초과하므로 <strong>부적합 탈락!</strong> 따라서 정답은 <strong>\(2\text{ m}\)</strong>!</li>
+          </ul>
+        </li>
+        <li><strong>[물리 · 쏘아 올린 물체 — 두 해가 모두 채택되는 경우!]</strong><br>
+          지면에서 초속 \(25\text{ m}\)로 똑바로 위로 쏘아 올린 공의 \(t\)초 후 높이가 \(h = 25t - 5t^2\text{ (m)}\)일 때, 높이가 \(30\text{ m}\)가 되는 시각은 몇 초 후인가?
+          <ul>
+            <li><strong>식과 풀이</strong>: \(25t - 5t^2 = 30 \implies 5t^2 - 25t + 30 = 0 \implies t^2 - 5t + 6 = 0 \implies (t-2)(t-3) = 0 \implies t = 2 \text{ 또는 } t = 3\).</li>
+            <li><strong>적합성 검증</strong>: 공은 위로 <strong>올라갈 때(2초 후)</strong> 한 번, 최고점을 찍고 <strong>내려올 때(3초 후)</strong> 다시 한 번 \(30\text{ m}\)를 통과하므로 <strong>2초 후와 3초 후 모두 정답!</strong> <em>(만약 문제가 "처음으로 \(30\text{ m}\)가 되는 시각"이라면 2초 후만 채택!)</em></li>
+          </ul>
+        </li>
+        <li><strong>[조합 · 대각선 개수 / 리그전 경기 수]</strong><br>
+          대각선의 총 개수가 \(35\)개인 다각형은 몇 각형인가?
+          <ul>
+            <li>공식: \(\frac{n(n-3)}{2} = 35 \implies n^2 - 3n - 70 = 0 \implies (n-10)(n+7) = 0 \implies n = 10 \text{ 또는 } n = -7\).</li>
+            <li>적합성 검증: 다각형 변의 개수 \(n \ge 3\)인 자연수이므로 \(n = -7\) 탈락 → <strong>십각형</strong>!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>이차방정식 단원 흔한 오답 vs 올바른 교정 비교표</caption>
+      <thead>
+        <tr>
+          <th>상황 / 문제</th>
+          <th>흔한 오답 (X)</th>
+          <th>올바른 풀이 (O)</th>
+          <th>오류 원인 및 처방</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(x^2 = 5x\) 풀기</td>
+          <td>양변을 \(x\)로 나누어 \(x = 5\)</td>
+          <td>\(x(x-5)=0 \Rightarrow x=0\) 또는 \(x=5\)</td>
+          <td>미지수 \(x\)로 나누어 근 \(x=0\) 소실 → 절대 미지수 나눗셈 금지!</td>
+        </tr>
+        <tr>
+          <td>\((x-1)(x-3) = 8\)</td>
+          <td>\(x-1=8\) 또는 \(x-3=8\)</td>
+          <td>\(x^2-4x-5=0 \Rightarrow x=5, -1\)</td>
+          <td>우변이 \(0\)이 아닌데 \(AB=0\) 논리 오용 → 반드시 우변 \(=0\) 정리!</td>
+        </tr>
+        <tr>
+          <td>근의 공식 분모 약분<br>\(\frac{4 \pm 2\sqrt{3}}{2}\)</td>
+          <td>\(2 \pm 2\sqrt{3}\) (앞 항만 약분!)</td>
+          <td>\(2 \pm \sqrt{3}\) (분자 두 항 모두 약분!)</td>
+          <td>하트 모양 분수 분리 \(\frac{4}{2} \pm \frac{2\sqrt{3}}{2}\)로 반드시 양쪽 모두 약분!</td>
+        </tr>
+        <tr>
+          <td>\(2x^2 - 3x - 1 = 0\) 근의 공식</td>
+          <td>\(\frac{-3 \pm \sqrt{9 - 8}}{4}\)</td>
+          <td>\(\frac{3 \pm \sqrt{9 + 8}}{4} = \frac{3 \pm \sqrt{17}}{4}\)</td>
+          <td>\(-b\) 부호 반전 누락 및 \(-4ac\)에서 \(c &lt; 0\) 음수 곱셈 부호 실수!</td>
+        </tr>
+        <tr>
+          <td>\(ax^2+bx+c=0\)이<br>'근을 가질 조건'</td>
+          <td>\(b^2 - 4ac &gt; 0\) (중근 누락)</td>
+          <td>\(b^2 - 4ac \ge 0\)</td>
+          <td>'서로 다른 두 근(\(&gt;0\))' vs '근을 가진다(\(\ge 0\), 중근 포함!)' 문구 정밀 독해</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 완전제곱식→근의 공식 유도, 판별식, 활용 해 적합성</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "인수분해가 안 되는 \(x^2 + 6x - 7 = 0\)은 해가 없는 걸까요? 만약 1단원에서 배운 제곱근 \((x+\square)^2 = \triangle\) 모양으로 바꿀 수 있다면 어떨까요?", "근의 공식에서 근호 안의 값 \(b^2 - 4ac\)가 음수가 나오면 중학교에서는 '해가 없다'고 끝내지만, 고등학교 1학년에서는 어떤 새로운 수를 발명할까요?", "가로 \(12\), 세로 \(8\)인 밭의 길 폭이 \(x=2\)와 \(x=18\) 둘 다 양수로 나왔는데, 왜 \(18\)은 답이 될 수 없을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>근의 공식 맹신 및 암기 실수</strong>: 인수분해가 3초 만에 되는 \(x^2-5x+6=0\)까지 무조건 근의 공식에 넣다가 계산 실수를 하는 학생이 많습니다. 수업 시작 전 <code>풀이 우선순위: ① 제곱근 꼴? → ② 인수분해(5초 탐색) → ③ 안 되면 근의 공식(짝수면 짝수 공식!)</code>을 명시적으로 훈련하세요. ② <strong>\(\frac{4 \pm 2\sqrt{3}}{2} = 2 \pm 2\sqrt{3}\) 부분 약분 오류</strong>: 분자에 하트(\(\heartsuit\)) 모양으로 두 다리를 그려 "분모 \(2\)는 왼쪽 \(4\)와 오른쪽 \(2\sqrt{3}\)에게 <em>공평하게</em> 나누어 주어야 한다"고 시각 처방합니다. ③ <strong>근의 공식 \(-4ac\) 부호 실수</strong>: \(c\)가 음수일 때 \(-4ac\)가 양수로 바뀌는 순간 실수가 집중됩니다. 대입 시 무조건 괄호를 씌워 <code>(-5)² - 4(2)(-1)</code>처럼 적게 하면 부호 실수가 80% 이상 감소합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 근의 공식 유도는 <strong>2열 병렬 판서</strong>가 최고의 수업 기법입니다! 칠판 왼쪽에 구체적 숫자 방정식 <code>2x² + 5x + 1 = 0</code>의 완전제곱식 풀이 6단계를 적고, 바로 오른쪽 나란히 같은 높이 줄마다 일반 문자 <code>ax² + bx + c = 0</code>의 6단계를 대응시켜 적으면, 추상적 문자 조작에 거부감을 느끼던 중하위권 학생들도 "아! 아까 숫자랑 똑같은 짓을 문자로 한 거구나!" 하고 무릎을 칩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 완전제곱식 변형 기술은 곧바로 4단원 이차함수 일반형 \(y = ax^2 + bx + c\)를 표준형 \(y = a(x-p)^2 + q\)로 바꾸는 기술과 95% 동일합니다! (유일한 차이: 방정식은 양변에 더하지만, 함수는 한 변 안에서 더하고 빼기!) 또 판별식 \(D\)는 4단원 '\(x\)축과의 교점 개수'로 곧장 시각화되며, 고1 공통수학1에서 복소수 허근 및 이차부등식으로 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 근의 공식을 노래로만 외워 온 학생에게 수행평가나 쪽지시험으로 <strong>"빈칸 채우기 형식의 근의 공식 유도 서술"</strong>을 1회 실시하면, 공식 자체의 기억 보존율과 4단원 표준형 변환 능력까지 동시에 끌어올릴 수 있습니다. 또한 2022 개정 교육과정에서는 중3에서 '판별식 \(D\)'나 '허근'을 필수 암기 용어로 강제하지 않으므로, 용어 자체보다 '근호 안의 식 \(b^2-4ac\)의 부호에 따른 근의 개수 원리'에 초점을 맞추어 지도하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 이차함수와 그래프 -->
+    <!-- ===================================================================== -->
+    <h1>이차함수와 그래프</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>9수02-21</var> <var>9수02-22</var></span>
+      <ul>
+        <li><strong>중1 좌표평면과 그래프</strong>: 순서쌍 \((x, y)\), 사분면, \(x\)축·\(y\)축 대칭이동의 좌표 부호 변화.</li>
+        <li><strong>중2 일차함수와 그래프</strong>: 함수의 뜻(\(x\) 값 하나에 \(y\) 값 오직 하나 대응), 함숫값 \(f(x)\), 일차함수 \(y = ax + b\)의 \(y\)축 평행이동, \(x\)절편(\(y=0\))과 \(y\)절편(\(x=0\)).</li>
+        <li><strong>중3 2단원 완전제곱식</strong>: \(x^2 + px\)에 \(\left(\frac{p}{2}\right)^2\)을 더하고 빼서 완전제곱식 만들기.</li>
+        <li><strong>중3 3단원 이차방정식</strong>: \(ax^2 + bx + c = 0\)의 실근, 판별식 \(D = b^2 - 4ac\), 근과 계수의 관계(\(\alpha + \beta = -\frac{b}{a}\)) — 이차함수의 \(x\)절편과 대칭축으로 완벽 통합!</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교 2학년에서 배운 일차함수 \(y = ax + b\)는 변화율(기울기)이 일정한 <strong>직선</strong>이었습니다.
+      이제 중학교 3학년 1학기의 대미를 장식하는 <strong>이차함수 \(y = ax^2 + bx + c\)</strong>에서는 변화율이 끊임없이 달라지며,
+      던진 농구공의 궤적·현수교 케이블·안테나 반사경에서 볼 수 있는 아름다운 좌우 대칭 곡선 <strong>포물선(Parabola)</strong>을 만납니다.
+      이 단원은 3단원에서 배운 <em>이차방정식을 기하학적 그림으로 번역하는 순간</em>이기도 합니다!
+    </p>
+
+    <h2>1. 이차함수의 뜻과 기본형 \(y = ax^2\)의 포물선 성질</h2>
+
+    <div class="formula-box">
+      <strong>이차함수의 정의</strong>
+      함수 \(y = f(x)\)에서 \(y\)가 \(x\)에 대한 이차식
+      $$ y = ax^2 + bx + c \qquad (a, b, c\text{는 상수, } \mathbf{a \neq 0}) $$
+      로 나타내어질 때, 이 함수를 \(x\)에 대한 <strong>이차함수(Quadratic Function)</strong>라 한다.
+      <ul>
+        <li><strong>판별 함정 주의</strong>: \(y = x(x+2) - x^2 = 2x\) (이차항 소거 → 일차함수!), \(y = \frac{1}{x^2}\) (분모에 미지수 → 다항함수 아님!), \(y = x^3 + x^2\) (삼차함수!).</li>
+      </ul>
+    </div>
+
+    <h3>기본형 \(y = ax^2\) (\(a \neq 0\))의 6대 핵심 성질</h3>
+    <p>
+      모든 이차함수의 원형은 \(b = 0,\; c = 0\)인 가장 단순한 꼴 <strong>\(y = ax^2\)</strong>입니다.
+      \(x\)에 \(-t\)를 넣으나 \(+t\)를 넣으나 \((-t)^2 = t^2\)으로 함숫값이 똑같기 때문에, 그래프는 \(y\)축을 거울 삼아 완벽하게 좌우 대칭인 <strong>포물선</strong>을 이룹니다.
+    </p>
+    <ol>
+      <li><strong>꼭짓점과 대칭축</strong>: 꼭짓점은 원점 <strong>\((0, 0)\)</strong>, 대칭축은 \(y\)축(직선 <strong>\(x = 0\)</strong>)이다.</li>
+      <li><strong>볼록 방향 (\(a\)의 부호)</strong>:
+        <ul>
+          <li>\(a &gt; 0\)이면 <strong>아래로 볼록(\(\cup\))</strong>하며, 원점 \((0, 0)\)이 가장 낮은 점(치역 \(y \ge 0\)).</li>
+          <li>\(a &lt; 0\)이면 <strong>위로 볼록(\(\cap\))</strong>하며, 원점 \((0, 0)\)이 가장 높은 점(치역 \(y \le 0\)).</li>
+        </ul>
+      </li>
+      <li><strong>그래프의 폭 (\(|a|\)의 크기 — 역직관 주의!)</strong>:
+        <strong>\(|a|\)의 값이 클수록 그래프의 폭은 좁아지고</strong>, \(|a|\)의 값이 작을수록 폭은 넓어진다!
+        <em>(이유: 똑같이 \(x = 1\)을 대입했을 때 \(y = 2x^2\)은 이미 높이 \(2\)까지 급격히 치솟아 \(y\)축에 바짝 붙지만, \(y = \frac{1}{2}x^2\)은 높이 \(\frac{1}{2}\)에 머물러 옆으로 완만히 퍼지기 때문이다!)</em>
+      </li>
+      <li><strong>\(x\)축 대칭과 합동</strong>: \(y = ax^2\)과 \(y = -ax^2\)은 \(x\)축에 대하여 선대칭이며, 평행·대칭이동으로 완전히 포개어지는 <strong>합동</strong>이다. (폭은 오직 \(|a|\)가 결정!)</li>
+      <li><strong>증가·감소 구간 (반드시 대칭축 \(x=0\)을 경계로 쪼개서 판단!)</strong>:
+        <ul>
+          <li>\(a &gt; 0\)일 때: \(x &lt; 0\)이면 \(x\) 증가 \(\Rightarrow y\) <strong>감소</strong> / \(x &gt; 0\)이면 \(x\) 증가 \(\Rightarrow y\) <strong>증가</strong>.</li>
+          <li>\(a &lt; 0\)일 때: \(x &lt; 0\)이면 \(x\) 증가 \(\Rightarrow y\) <strong>증가</strong> / \(x &gt; 0\)이면 \(x\) 증가 \(\Rightarrow y\) <strong>감소</strong>.</li>
+        </ul>
+      </li>
+      <li><strong>지나는 사분면</strong>: \(a &gt; 0\)이면 제1, 2사분면(원점 포함), \(a &lt; 0\)이면 제3, 4사분면(원점 포함)을 지난다.</li>
+    </ol>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 290" width="660" height="290" role="img" aria-label="기본형 이차함수 y=ax^2의 폭과 볼록 방향 및 대칭 비교 그래프">
+        <rect x="0" y="0" width="660" height="290" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="bold" fill="#222">기본형 y = ax² 비교: 부호(a)는 방향, 절댓값(|a|)은 폭을 결정한다!</text>
+
+        <!-- Coordinate grid (origin 195, 165; sx=38, sy=26) -->
+        <g stroke="#edf2f7" stroke-width="1">
+          <line x1="65" y1="61" x2="335" y2="61" />
+          <line x1="65" y1="87" x2="335" y2="87" />
+          <line x1="65" y1="113" x2="335" y2="113" />
+          <line x1="65" y1="139" x2="335" y2="139" />
+          <line x1="65" y1="191" x2="335" y2="191" />
+          <line x1="65" y1="217" x2="335" y2="217" />
+          <line x1="65" y1="243" x2="335" y2="243" />
+          <line x1="81" y1="42" x2="81" y2="275" />
+          <line x1="119" y1="42" x2="119" y2="275" />
+          <line x1="157" y1="42" x2="157" y2="275" />
+          <line x1="233" y1="42" x2="233" y2="275" />
+          <line x1="271" y1="42" x2="271" y2="275" />
+          <line x1="309" y1="42" x2="309" y2="275" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="60" y1="165" x2="342" y2="165" stroke="#222" stroke-width="1.8" />
+        <polygon points="342,165 334,161 334,169" fill="#222" />
+        <text x="346" y="169" font-size="12" font-weight="bold" fill="#222">x</text>
+
+        <line x1="195" y1="278" x2="195" y2="38" stroke="#222" stroke-width="1.8" />
+        <polygon points="195,38 191,46 199,46" fill="#222" />
+        <text x="202" y="45" font-size="12" font-weight="bold" fill="#222">y</text>
+
+        <!-- Vertical reference line at x = 1 (X = 233) -->
+        <line x1="233" y1="110" x2="233" y2="195" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+        <text x="233" y="179" font-size="11" text-anchor="middle" fill="#475569">1</text>
+        <text x="186" y="179" font-size="11" text-anchor="middle" fill="#475569">O</text>
+
+        <!-- Exact Parabolas via Quadratic Bezier -->
+        <!-- y = 2x^2 (narrowest, red) -->
+        <path d="M 138 48 Q 195 282 252 48" fill="none" stroke="#c53030" stroke-width="2.2" />
+        <text x="256" y="54" font-size="11" font-weight="bold" fill="#c53030">y = 2x²</text>
+
+        <!-- y = x^2 (standard, blue) -->
+        <path d="M 115.2 50.3 Q 195 279.7 274.8 50.3" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+        <text x="278" y="68" font-size="11" font-weight="bold" fill="#1e4e8c">y = x²</text>
+
+        <!-- y = 0.5x^2 (widest, green) -->
+        <path d="M 81 48 Q 195 282 309 48" fill="none" stroke="#2f855a" stroke-width="2.2" />
+        <text x="310" y="92" font-size="11" font-weight="bold" fill="#2f855a">y = ½x²</text>
+
+        <!-- y = -x^2 (x-axis symmetric, purple dashed) -->
+        <path d="M 119 269 Q 195 61 271 269" fill="none" stroke="#6b46c1" stroke-width="2.2" stroke-dasharray="6,3" />
+        <text x="274" y="264" font-size="11" font-weight="bold" fill="#6b46c1">y = -x²</text>
+
+        <!-- Dots at x = 1 -->
+        <circle cx="233" cy="113" r="3.5" fill="#c53030" />
+        <circle cx="233" cy="139" r="3.5" fill="#2b6cb0" />
+        <circle cx="233" cy="152" r="3.5" fill="#2f855a" />
+        <circle cx="233" cy="191" r="3.5" fill="#6b46c1" />
+        <circle cx="195" cy="165" r="4" fill="#222" />
+
+        <!-- Right summary card -->
+        <g transform="translate(372, 46)">
+          <rect x="0" y="0" width="272" height="222" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.3" />
+          <text x="14" y="24" font-size="13" font-weight="bold" fill="#1e4e8c">핵심 관찰 포인트 (x = 1 세로선 비교)</text>
+          <text x="14" y="48" font-size="12" fill="#c53030" font-weight="bold">• y = 2x² : (1, 2) → 급상승 (폭 가장 좁음)</text>
+          <text x="14" y="70" font-size="12" fill="#1e4e8c" font-weight="bold">• y = x²  : (1, 1) → 기준 포물선</text>
+          <text x="14" y="92" font-size="12" fill="#2f855a" font-weight="bold">• y = ½x² : (1, ½) → 완만함 (폭 가장 넓음)</text>
+          <line x1="14" y1="108" x2="258" y2="108" stroke="#cbd5e0" />
+          <text x="14" y="130" font-size="12" fill="#6b46c1" font-weight="bold">• y = x² 과 y = -x² 의 관계</text>
+          <text x="22" y="150" font-size="11" fill="#333">|1| = |-1| 이므로 폭이 완벽히 같고,</text>
+          <text x="22" y="168" font-size="11" fill="#333">x축을 기준으로 위아래 선대칭(합동)!</text>
+          <line x1="14" y1="182" x2="258" y2="182" stroke="#cbd5e0" />
+          <text x="14" y="204" font-size="11" font-weight="bold" fill="#222">※ 주의: |a|가 클수록 폭은 '좁아진다'!</text>
+        </g>
+      </svg>
+      <div class="caption">같은 x = 1에서 함숫값 y를 비교하면 왜 |a|가 클수록 포물선이 y축에 바짝 붙어 좁아지는지 직관적으로 이해된다.</div>
+    </div>
+
+    <h2>2. 이차함수의 평행이동 \(y = a(x - p)^2 + q\) — 왜 \(x - p\)가 \(+p\) 방향 이동인가?</h2>
+    <p>
+      기본형 \(y = ax^2\)의 그래프를 모양(폭과 방향 \(a\))은 그대로 유지한 채, 좌표평면 위에서 위·아래·좌·우로 미끄러뜨린(평행이동한) 식이 바로 이차함수의 <strong>표준형(Standard / Vertex Form)</strong>입니다.
+    </p>
+    <div class="formula-box">
+      <strong>이차함수의 평행이동 3단계와 표준형 성질</strong>
+      <ul>
+        <li><strong>① \(y\)축 방향으로 \(q\)만큼 평행이동</strong>: \(y = ax^2 + q\) → 꼭짓점 \((0, q)\), 축 \(x = 0\).</li>
+        <li><strong>② \(x\)축 방향으로 \(p\)만큼 평행이동</strong>: \(y = a(x - p)^2\) → 꼭짓점 \((p, 0)\), 축 \(x = p\).</li>
+        <li><strong>③ \(x\)축으로 \(p\), \(y\)축으로 \(q\)만큼 동시 평행이동 (표준형)</strong>:
+          $$ y = a(x - p)^2 + q \qquad \Longrightarrow \qquad \textbf{꼭짓점: } (p,\; q), \quad \textbf{대칭축: } x = p $$
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      여기서 거의 모든 중3 학생이 한 번씩 강렬한 혼란에 빠집니다.
+      <strong>"\(y\)축으로 \(+2\)만큼 올리면 뒤에 \(+2\)를 붙이는데, 왜 \(x\)축으로 \(+3\)만큼 오른쪽으로 옮기면 \((x+3)^2\)이 아니라 마이너스가 붙은 \((x-3)^2\)이 되나요?!"</strong>
+      이 의문을 암기로 눌러 버리면 고1 '도형의 이동'(원의 방정식 등)까지 계속 부호를 틀리게 됩니다. 아래 <strong>3가지 직관·대수 증명</strong>으로 완전히 해명해 봅시다!
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 증명 · 왜 \(x\)축 방향 \(+p\) 이동이 \(x - p\)로 들어가는가? (3중 해명)</strong>
+      <ol>
+        <li><strong>[직관 ① · 꼭짓점 '괄호 안 0 만들기' 원리]</strong><br>
+          원래 \(y = x^2\)의 가장 낮은 바닥(꼭짓점)은 제곱 안이 \(0\)이 되는 순간, 즉 \(x = 0\)에서 나타난다.
+          이제 이 그래프를 오른쪽으로 \(+3\)칸 옮겨 바닥이 <strong>\(x = +3\)</strong>에 오게 만들고 싶다!
+          그렇다면 \(x = 3\)을 대입했을 때 괄호 안이 \(0\)이 되어야 하므로, 괄호 안의 식은 반드시 <strong>\((x - 3)^2\)</strong>이어야 한다!
+          <em>(반대로 \((x + 3)^2\)에 \(x = 3\)을 넣으면 \(6^2 = 36\)이 되고, 바닥 \(0\)은 오히려 왼쪽 \(x = -3\)에서 나타난다!)</em>
+        </li>
+        <li><strong>[엄밀 증명 ② · 자취 방정식 (사실 \(y\)도 마이너스가 붙는다!)]</strong><br>
+          원래 포물선 \(y = ax^2\) 위의 임의의 점 \((x, y)\)를 \(x\)축으로 \(+p\), \(y\)축으로 \(+q\)만큼 평행이동하여 도착한 새 점을 \((X, Y)\)라 하자.
+          점의 이동이므로 좌표에는 정직하게 더해진다:
+          $$ X = x + p, \qquad Y = y + q $$
+          이제 새 점 \((X, Y)\)가 만족하는 관계식을 얻기 위해 원래 변수 \(x, y\)에 대해 풀면:
+          $$ x = X - p, \qquad y = Y - q $$
+          이를 원래의 식 \(y = ax^2\)에 그대로 대입하면:
+          $$ \mathbf{Y - q = a(X - p)^2} $$
+          <strong>대칭의 비밀 발견!</strong> 사실 \(x\)만 부호가 바뀐 게 아니다! <strong>\(y\)도 똑같이 \(y - q\)로 마이너스가 붙었다!</strong>
+          단지 함수 꼴로 쓰기 위해 좌변의 \(-q\)를 우변으로 이항하면서 \(Y = a(X - p)^2 + q\)처럼 \(+q\)로 보일 뿐이다! \(\blacksquare\)
+        </li>
+        <li><strong>[수치 확인 ③ · 값 표 대조]</strong><br>
+          \(y = x^2\)이 \((-1, 1), (0, 0), (1, 1)\)을 지날 때, \(y = (x - 3)^2\)은 똑같은 함숫값 \(y = 1, 0, 1\)을 얻기 위해 \(x\)가 각각 \(+3\)씩 커진 \((2, 1), (3, 0), (4, 1)\)을 지난다. 그래프 전체가 오른쪽으로 정확히 \(+3\)칸 밀려 있다!
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 270" width="660" height="270" role="img" aria-label="이차함수 평행이동 y=x^2 에서 y=(x-3)^2 + 2로의 2단계 이동">
+        <rect x="0" y="0" width="660" height="270" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="bold" fill="#222">평행이동 2단계: y = x² → y = (x - 3)² → y = (x - 3)² + 2  (꼭짓점: (0,0) → (3,0) → (3,2))</text>
+
+        <!-- Coordinate plane: origin (130, 215), sx=38, sy=26 -->
+        <g stroke="#edf2f7" stroke-width="1">
+          <line x1="42" y1="60" x2="365" y2="60" />
+          <line x1="42" y1="86" x2="365" y2="86" />
+          <line x1="42" y1="112" x2="365" y2="112" />
+          <line x1="42" y1="138" x2="365" y2="138" />
+          <line x1="42" y1="163" x2="365" y2="163" />
+          <line x1="42" y1="189" x2="365" y2="189" />
+          <line x1="54" y1="45" x2="54" y2="245" />
+          <line x1="92" y1="45" x2="92" y2="245" />
+          <line x1="168" y1="45" x2="168" y2="245" />
+          <line x1="206" y1="45" x2="206" y2="245" />
+          <line x1="244" y1="45" x2="244" y2="245" />
+          <line x1="282" y1="45" x2="282" y2="245" />
+          <line x1="320" y1="45" x2="320" y2="245" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="38" y1="215" x2="372" y2="215" stroke="#222" stroke-width="1.8" />
+        <polygon points="372,215 364,211 364,219" fill="#222" />
+        <text x="376" y="219" font-size="12" font-weight="bold" fill="#222">x</text>
+
+        <line x1="130" y1="248" x2="130" y2="42" stroke="#222" stroke-width="1.8" />
+        <polygon points="130,42 126,50 134,50" fill="#222" />
+        <text x="137" y="50" font-size="12" font-weight="bold" fill="#222">y</text>
+
+        <!-- Axis of symmetry x = 3 -->
+        <line x1="244" y1="48" x2="244" y2="242" stroke="#c53030" stroke-width="1.4" stroke-dasharray="5,3" />
+        <text x="244" y="256" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">축: x = 3</text>
+
+        <!-- Parabola 1: y = x^2 (blue) -->
+        <path d="M 46.4 89.2 Q 130 340.8 213.6 89.2" fill="none" stroke="#2b6cb0" stroke-width="2" />
+        <text x="58" y="76" font-size="11" font-weight="bold" fill="#1e4e8c">① y = x²</text>
+
+        <!-- Parabola 2: y = (x-3)^2 (green dashed) -->
+        <path d="M 160.4 89.2 Q 244 340.8 327.6 89.2" fill="none" stroke="#2f855a" stroke-width="1.8" stroke-dasharray="5,3" />
+        <text x="330" y="96" font-size="11" font-weight="bold" fill="#2f855a">② y = (x-3)²</text>
+
+        <!-- Parabola 3: y = (x-3)^2 + 2 (red solid) -->
+        <path d="M 171.8 69.1 Q 244 256.9 316.2 69.1" fill="none" stroke="#c53030" stroke-width="2.4" />
+        <text x="318" y="66" font-size="11" font-weight="bold" fill="#c53030">③ y = (x-3)² + 2</text>
+
+        <!-- Translation arrows -->
+        <!-- Step 1: (0,0) to (3,0) -->
+        <line x1="134" y1="215" x2="236" y2="215" stroke="#2f855a" stroke-width="2.6" />
+        <polygon points="241,215 232,210 232,220" fill="#2f855a" />
+        <text x="187" y="233" font-size="11" font-weight="bold" text-anchor="middle" fill="#2f855a">x축 +3 (x → x-3)</text>
+
+        <!-- Step 2: (3,0) to (3,2) -->
+        <line x1="244" y1="211" x2="244" y2="171" stroke="#c53030" stroke-width="2.6" />
+        <polygon points="244,166 239,175 249,175" fill="#c53030" />
+        <text x="275" y="192" font-size="11" font-weight="bold" fill="#c53030">y축 +2</text>
+
+        <!-- Vertices -->
+        <circle cx="130" cy="215" r="4" fill="#2b6cb0" />
+        <text x="118" y="230" font-size="11" fill="#1e4e8c">(0,0)</text>
+        <circle cx="244" cy="215" r="4" fill="#2f855a" />
+        <circle cx="244" cy="163" r="4.5" fill="#c53030" />
+        <text x="252" y="158" font-size="12" font-weight="bold" fill="#c53030">꼭짓점 (3, 2)</text>
+
+        <!-- Right secret card -->
+        <g transform="translate(396, 48)">
+          <rect x="0" y="0" width="248" height="198" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.3" />
+          <text x="14" y="26" font-size="13" font-weight="bold" fill="#1e4e8c">부호 대칭의 비밀!</text>
+          <text x="14" y="52" font-size="12" fill="#222">원래 식:  y = a · x²</text>
+          <text x="14" y="76" font-size="12" fill="#2f855a" font-weight="bold">x축 +p, y축 +q 이동 시:</text>
+          <text x="14" y="100" font-size="13" font-weight="bold" fill="#c53030">y - q = a(x - p)²</text>
+          <text x="14" y="122" font-size="11" fill="#444">→ x도 (x-p), y도 (y-q) 똑같이</text>
+          <text x="24" y="138" font-size="11" fill="#444">빼기가 들어간다!</text>
+          <line x1="14" y1="152" x2="234" y2="152" stroke="#cbd5e0" />
+          <text x="14" y="172" font-size="12" fill="#1e4e8c" font-weight="bold">이항하면: y = a(x - p)² + q</text>
+          <text x="14" y="190" font-size="11" fill="#555">꼭짓점 읽기: (괄호=0 되는 x, 뒤 상수)</text>
+        </g>
+      </svg>
+      <div class="caption">표준형 y = a(x - p)² + q에서 꼭짓점은 '괄호 안을 0으로 만드는 x값 p'와 '뒤에 붙은 상수 q'를 그대로 읽어 (p, q)가 된다.</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · \(y=ax^2\)의 폭 역직관과 평행이동 \(x-p\) 부호 해명</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "\(y = 4x^2\)과 \(y = \frac{1}{4}x^2\) 중 숫자가 큰 \(4\)가 붙은 쪽이 더 넓을까요, 좁을까요? \(x=1\)일 때 두 점의 높이를 직접 찍어 확인해 봅시다!", "그래프를 오른쪽으로 \(+3\)칸 옮겼는데 식에는 왜 \((x+3)^2\)이 아니라 \((x-3)^2\)으로 마이너스가 들어갈까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"\(a\)가 크면 폭이 넓어진다" 오개념</strong>: 글자 '크다 = 넓다'라는 일상 언어 연상 때문입니다. 비유로 <em>"팔을 위로 빠르게(가파르게) 만세 부를수록 두 팔 사이 폭은 좁아진다!"</em>를 몸동작으로 보여 주고, \(x=1\) 세로선 위의 점을 직접 찍어 비교하게 합니다. ② <strong>표준형 꼭짓점 부호 오류</strong>(\(y = 2(x+3)^2 - 1\)의 꼭짓점을 \((3, -1)\)로 읽음): "괄호 안을 \(0\)으로 만드는 \(x\)값이 꼭짓점의 \(x\)좌표다! \(x+3=0 \Rightarrow x=-3\)!"라는 '괄호 0 규칙'을 매 문제 입으로 중얼거리게 훈련하면 부호 실수가 즉시 사라집니다. ③ <strong>증가·감소 구간 판단 시 축 무시</strong>: 무조건 "\(a &gt; 0\)이면 증가함수"라고 일차함수 버릇을 그대로 가져오는 학생이 많습니다. "이차함수는 V자 골짜기(또는 산봉우리)이므로 반드시 <strong>대칭축 왼쪽/오른쪽으로 갈라서</strong> 내려가는지 올라가는지 화살표를 그려라!"고 지도합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: \(x-p\)의 부호는 <strong>알지오매스(AlgeoMath) / 지오지브라(GeoGebra)</strong> 슬라이더로 \(p\)를 움직여 보여 준 뒤, 칠판에 <code>y - q = a(x - p)²</code>를 먼저 크게 써 놓고 \(-q\)를 화살표로 우변에 넘기는 퍼포먼스를 보여 주면, 학생 대부분이 "아! \(y\)도 원래 빼기였는데 넘어가서 더하기가 된 거구나!"라며 평생 잊지 않을 깨달음을 얻습니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 일차함수 \(y = ax + b\)의 \(y\)축 평행이동이 여기서 \(x, y\) 양방향 평행이동으로 확장됩니다. 고1 공통수학2 '도형의 이동'에서 모든 도형 \(f(x, y) = 0 \to f(x-p, y-q) = 0\)(특히 원의 방정식 \((x-p)^2+(y-q)^2=r^2\))의 가장 중요한 직관적 모델이 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "이차함수 \(y = 2(x-1)^2 + 3\)의 그래프를 \(x\)축으로 \(-2\), \(y\)축으로 \(+4\)만큼 평행이동한 식을 구하시오" 문제에서 학생들은 식에 직접 대입할 때 부호를 자주 헷갈립니다. 두 가지 방법(① 꼭짓점 \((1, 3) \to (-1, 7)\) 이동 후 식 복원, ② \(x\) 자리에 \(x-(-2)=x+2\) 대입)을 모두 소개하되, <strong>꼭짓점 이동법</strong>이 실수율이 가장 낮고 검산용으로 최고임을 알려 주세요.</li>
+      </ul>
+    </details>
+
+    <h2>3. 일반형 \(y = ax^2 + bx + c\)의 표준형 변환과 \(a, b, c\) 부호 판별</h2>
+    <p>
+      실제 문제에서는 표준형 \(y = a(x-p)^2 + q\)보다 전개된 <strong>일반형(General Form) \(y = ax^2 + bx + c\)</strong>가 훨씬 자주 주어집니다.
+      일반형만 봐서는 꼭짓점과 대칭축이 한눈에 보이지 않으므로, 3단원 완전제곱식 기술을 사용해 <strong>일반형 \(\to\) 표준형</strong>으로 변환하는 능력이 필수입니다!
+    </p>
+
+    <div class="proof-box">
+      <strong>일반형 \(y = ax^2 + bx + c\) → 표준형 변환 일반 공식 유도</strong>
+      <ol>
+        <li><strong>[1단계] \(x^2\) 항과 \(x\) 항만 최고차항 계수 \(a\)로 묶는다</strong> (상수항 \(c\)는 괄호 밖에 그대로 둔다!):
+          $$ y = a\left(x^2 + \frac{b}{a}x\right) + c $$
+        </li>
+        <li><strong>[2단계] 괄호 안에 \(x\) 계수 절반의 제곱 \(\left(\frac{b}{2a}\right)^2 = \frac{b^2}{4a^2}\)을 '더하고 바로 뺀다'</strong> (등식의 우변 안에서만 조작하므로 값이 변하지 않게 +와 -를 쌍으로!):
+          $$ y = a\left(x^2 + \frac{b}{a}x + \frac{b^2}{4a^2} - \frac{b^2}{4a^2}\right) + c $$
+        </li>
+        <li><strong>[3단계] 앞 세 항은 완전제곱식으로 묶고, 뺀 항 \(-\frac{b^2}{4a^2}\)은 <span class="hl">반드시 앞의 \(a\)를 곱해서</span> 괄호 밖으로 꺼낸다!</strong>
+          $$ y = a\left(x + \frac{b}{2a}\right)^2 - a \cdot \frac{b^2}{4a^2} + c = a\left(x + \frac{b}{2a}\right)^2 - \frac{b^2 - 4ac}{4a} $$
+        </li>
+      </ol>
+      <p><strong>최종 결과 (일반형 핵심 좌표 3대장)</strong>:</p>
+      $$ \textbf{대칭축: } x = -\frac{b}{2a}, \qquad \textbf{꼭짓점: } \left(-\frac{b}{2a},\; -\frac{b^2 - 4ac}{4a}\right), \qquad \textbf{y절편: } (0,\; c) $$
+      <p><em>주의: 꼭짓점의 \(y\)좌표 공식 \(-\frac{b^2-4ac}{4a}\)은 억지로 외우지 말고, 축 \(x = -\frac{b}{2a}\)를 구해 원래 식에 대입하거나 직접 완전제곱식으로 고치는 편이 훨씬 안전하다! 단, <strong>대칭축 공식 \(x = -\frac{b}{2a}\)</strong>만큼은 반드시 외워 두어야 한다!</em></p>
+    </div>
+
+    <div class="warn-box">
+      <strong>일반형 → 표준형 변환 최다 실수 경보!</strong><br>
+      \(y = -2x^2 + 8x - 5\)를 바꿀 때:
+      <ul>
+        <li><strong>흔한 오답 (X)</strong>: \(y = -2(x^2 - 4x + 4 - 4) - 5 = -2(x-2)^2 \mathbf{- 4} - 5 = -2(x-2)^2 - 9\) (괄호 밖으로 \(-4\)를 그냥 꺼냄!)</li>
+        <li><strong>정답 (O)</strong>: \(y = -2(x^2 - 4x + 4 - 4) - 5 = -2(x-2)^2 + (-2)(-4) - 5 = -2(x-2)^2 \mathbf{+ 8} - 5 = \mathbf{-2(x-2)^2 + 3}\)!</li>
+      </ul>
+      괄호 앞 계수 \(-2\)는 괄호 안 <strong>모든 항에 분배</strong>되어 있으므로, \(-4\)가 탈출할 때도 반드시 통행세(\(\times (-2)\))를 내고 나와야 합니다!
+    </div>
+
+    <h3>\(a, b, c\) 부호 판별 — '같으면 왼쪽(좌동), 다르면 오른쪽(우이)'의 대칭축 원리</h3>
+    <p>
+      포물선 그래프 그림만 보고 식 \(y = ax^2 + bx + c\)의 계수 \(a, b, c\)와 \(a+b+c,\; a-b+c\)의 부호를 5초 만에 판별하는 문제는 내신과 수능까지 단골로 출제됩니다.
+      절대 구호만 기계적으로 외우지 말고 <strong>대칭축 \(x = -\frac{b}{2a}\)의 부호</strong>에서 직접 이끌어 내세요!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>이차함수 \(y = ax^2 + bx + c\)의 계수 부호 판별 원리 완벽 정리</caption>
+      <thead>
+        <tr>
+          <th>판별 대상</th>
+          <th>그래프에서 보는 곳</th>
+          <th>부호 판별 원리 (수학적 근거)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(a\)의 부호</strong></td>
+          <td>포물선의 볼록 방향</td>
+          <td>아래로 볼록(\(\cup\)) \(\iff a &gt; 0\) &nbsp;/&nbsp; 위로 볼록(\(\cap\)) \(\iff a &lt; 0\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(c\)의 부호</strong></td>
+          <td>\(y\)절편 \((0, c)\)의 위치</td>
+          <td>\(y\)축 교점이 \(x\)축 위 \(\iff c &gt; 0\), 원점 \(\iff c = 0\), \(x\)축 아래 \(\iff c &lt; 0\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(b\)의 부호</strong></td>
+          <td><strong>대칭축 \(x = -\frac{b}{2a}\)의 위치</strong><br>(<em>'좌동우이' 원리!</em>)</td>
+          <td>
+            • 축이 \(y\)축 <strong>왼쪽</strong>(\(-\frac{b}{2a} &lt; 0\)) \(\iff \frac{b}{2a} &gt; 0 \iff\) \(a, b\) <strong>같은 부호 (좌동)</strong><br>
+            • 축이 \(y\)축 <strong>위</strong>(\(-\frac{b}{2a} = 0\)) \(\iff\) <strong>\(b = 0\)</strong><br>
+            • 축이 \(y\)축 <strong>오른쪽</strong>(\(-\frac{b}{2a} &gt; 0\)) \(\iff \frac{b}{2a} &lt; 0 \iff\) \(a, b\) <strong>다른 부호 (우이)</strong><br>
+            <em>(심화 직관: 사실 \(b\)는 \(y\)절편 \((0, c)\)에서의 접선 기울기! 그래프가 \(y\)축을 뚫고 올라가면 \(b &gt; 0\), 내려가면 \(b &lt; 0\)! — 고2 미분 \(f'(0)=b\) 직결!)</em>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>\(a + b + c\)</strong></td>
+          <td><strong>\(x = 1\)</strong>일 때의 \(y\)좌표 \(f(1)\)</td>
+          <td>\(x=1\)을 식에 대입하면 \(f(1) = a + b + c\) → 그래프 위 점 \((1, f(1))\)이 \(x\)축 위인지 아래인지 확인!</td>
+        </tr>
+        <tr>
+          <td><strong>\(a - b + c\)</strong></td>
+          <td><strong>\(x = -1\)</strong>일 때의 \(y\)좌표 \(f(-1)\)</td>
+          <td>\(x=-1\)을 식에 대입하면 \(f(-1) = a - b + c\) → 점 \((-1, f(-1))\)의 높이 부호 확인!</td>
+        </tr>
+        <tr>
+          <td><strong>\(4a + 2b + c\)</strong></td>
+          <td><strong>\(x = 2\)</strong>일 때의 \(y\)좌표 \(f(2)\)</td>
+          <td>\(x=2\) 대입 시 \(f(2) = 4a + 2b + c\) (마찬가지로 \(4a-2b+c = f(-2)\))!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 270" width="660" height="270" role="img" aria-label="일반형 이차함수 그래프에서 a, b, c 및 특수 대입 부호 판별 도해">
+        <rect x="0" y="0" width="660" height="270" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="bold" fill="#222">일반형 y = ax² + bx + c 종합 해부도 (예: y = ½x² - 2x - 1.5)</text>
+
+        <!-- Grid (origin 150, 130; sx=38, sy=24) -->
+        <g stroke="#edf2f7" stroke-width="1">
+          <line x1="65" y1="58" x2="380" y2="58" />
+          <line x1="65" y1="82" x2="380" y2="82" />
+          <line x1="65" y1="106" x2="380" y2="106" />
+          <line x1="65" y1="154" x2="380" y2="154" />
+          <line x1="65" y1="178" x2="380" y2="178" />
+          <line x1="65" y1="202" x2="380" y2="202" />
+          <line x1="65" y1="226" x2="380" y2="226" />
+          <line x1="112" y1="44" x2="112" y2="245" />
+          <line x1="188" y1="44" x2="188" y2="245" />
+          <line x1="226" y1="44" x2="226" y2="245" />
+          <line x1="264" y1="44" x2="264" y2="245" />
+          <line x1="302" y1="44" x2="302" y2="245" />
+          <line x1="340" y1="44" x2="340" y2="245" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="58" y1="130" x2="388" y2="130" stroke="#222" stroke-width="1.8" />
+        <polygon points="388,130 380,126 380,134" fill="#222" />
+        <text x="392" y="134" font-size="12" font-weight="bold" fill="#222">x</text>
+
+        <line x1="150" y1="248" x2="150" y2="42" stroke="#222" stroke-width="1.8" />
+        <polygon points="150,42 146,50 154,50" fill="#222" />
+        <text x="157" y="50" font-size="12" font-weight="bold" fill="#222">y</text>
+
+        <!-- Axis of symmetry x = 2 (X = 226) -->
+        <line x1="226" y1="48" x2="226" y2="242" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="5,3" />
+        <text x="226" y="256" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e8c">축 x = -b/(2a) &gt; 0</text>
+
+        <!-- Exact Parabola y = 0.5x^2 - 2x - 1.5 -->
+        <path d="M 89.2 58.5 Q 226 369.5 362.8 58.5" fill="none" stroke="#1e4e8c" stroke-width="2.4" />
+
+        <!-- Special points -->
+        <!-- y-intercept (0, -1.5) -> (150, 166) -->
+        <circle cx="150" cy="166" r="4.5" fill="#c53030" />
+        <text x="142" y="170" font-size="11" font-weight="bold" text-anchor="end" fill="#c53030">c &lt; 0</text>
+
+        <!-- (-1, 1) -> (112, 106) -->
+        <line x1="112" y1="130" x2="112" y2="106" stroke="#2f855a" stroke-width="1.2" stroke-dasharray="2,2" />
+        <circle cx="112" cy="106" r="4" fill="#2f855a" />
+        <text x="108" y="100" font-size="10" font-weight="bold" text-anchor="end" fill="#2f855a">f(-1)=a-b+c &gt; 0</text>
+        <text x="112" y="143" font-size="10" text-anchor="middle" fill="#444">-1</text>
+
+        <!-- (1, -3) -> (188, 202) -->
+        <line x1="188" y1="130" x2="188" y2="202" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" />
+        <circle cx="188" cy="202" r="4" fill="#d97706" />
+        <text x="180" y="216" font-size="10" font-weight="bold" text-anchor="end" fill="#b45309">f(1)=a+b+c &lt; 0</text>
+        <text x="188" y="124" font-size="10" text-anchor="middle" fill="#444">1</text>
+
+        <!-- x-intercepts (-0.65,0) and (4.65,0) -->
+        <circle cx="125.3" cy="130" r="4" fill="#6b46c1" />
+        <text x="122" y="122" font-size="11" font-weight="bold" text-anchor="end" fill="#6b46c1">α</text>
+        <circle cx="326.7" cy="130" r="4" fill="#6b46c1" />
+        <text x="334" y="122" font-size="11" font-weight="bold" fill="#6b46c1">β</text>
+
+        <!-- Vertex (2, -3.5) -> (226, 214) -->
+        <circle cx="226" cy="214" r="4.5" fill="#1e4e8c" />
+        <text x="235" y="220" font-size="11" font-weight="bold" fill="#1e4e8c">꼭짓점</text>
+
+        <!-- Right analysis box -->
+        <g transform="translate(410, 44)">
+          <rect x="0" y="0" width="236" height="206" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.3" />
+          <text x="12" y="24" font-size="12" font-weight="bold" fill="#1e4e8c">이 그래프의 6가지 부호 판독</text>
+          <text x="12" y="48" font-size="11" fill="#222">① 아래로 볼록  ⇒  <tspan font-weight="bold" fill="#1e4e8c">a &gt; 0</tspan></text>
+          <text x="12" y="70" font-size="11" fill="#222">② 축이 y축 오른쪽 (우이!)</text>
+          <text x="22" y="86" font-size="11" fill="#222">   -b/(2a) &gt; 0  ⇒  <tspan font-weight="bold" fill="#c53030">b &lt; 0</tspan></text>
+          <text x="12" y="108" font-size="11" fill="#222">③ y절편이 x축 아래  ⇒  <tspan font-weight="bold" fill="#c53030">c &lt; 0</tspan></text>
+          <text x="12" y="130" font-size="11" fill="#222">④ x=1 높이 아래  ⇒  <tspan font-weight="bold" fill="#b45309">a+b+c &lt; 0</tspan></text>
+          <text x="12" y="152" font-size="11" fill="#222">⑤ x=-1 높이 위  ⇒  <tspan font-weight="bold" fill="#2f855a">a-b+c &gt; 0</tspan></text>
+          <text x="12" y="174" font-size="11" fill="#222">⑥ x축과 2점 교차(α, β)</text>
+          <text x="22" y="190" font-size="11" fill="#6b46c1" font-weight="bold">   ⇒ b² - 4ac &gt; 0, (α+β)/2 = 축!</text>
+        </g>
+      </svg>
+      <div class="caption">그래프 한 장에서 a(볼록), b(대칭축 위치), c(y절편), f(±1)(특수 대입), 판별식(x축 교점 수) 6가지 정보를 동시에 읽어낼 수 있다.</div>
+    </div>
+
+    <h3>주어진 조건별 이차함수 식 구하기 4대 전략표</h3>
+    <table class="striped all-td-left">
+      <caption>조건에 따른 이차함수 식 세우기 4가지 표준 패턴</caption>
+      <thead>
+        <tr>
+          <th>주어진 조건</th>
+          <th>출발할 식의 형태</th>
+          <th>풀이 전략</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 꼭짓점 \((p, q)\)와 다른 한 점</strong></td>
+          <td>\(y = a(x - p)^2 + q\)</td>
+          <td>\(p, q\)를 먼저 넣고, 남은 한 점 대입해 \(a\) 결정 (가장 간단!)</td>
+        </tr>
+        <tr>
+          <td><strong>② 대칭축 \(x = p\)와 두 점</strong></td>
+          <td>\(y = a(x - p)^2 + q\)</td>
+          <td>두 점을 대입하여 \(a, q\)에 대한 연립일차방정식 풀기</td>
+        </tr>
+        <tr>
+          <td><strong>③ \(x\)축 교점 \((\alpha, 0), (\beta, 0)\)과 한 점</strong></td>
+          <td>\(y = a(x - \alpha)(x - \beta)\)</td>
+          <td>인수분해 꼴 이용! 남은 한 점 대입해 \(a\)만 구하면 끝! (3단원 직결!)</td>
+        </tr>
+        <tr>
+          <td><strong>④ 일반 세 점 (특히 \(y\)절편 \((0, c)\) 포함)</strong></td>
+          <td>\(y = ax^2 + bx + c\)</td>
+          <td>\((0, c)\)로 \(c\)를 즉시 구한 뒤, 나머지 두 점 대입해 \(a, b\) 연립 풀이</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. 이차방정식과 이차함수 \(x\)절편의 관계 — 대수와 기하의 대통합</h2>
+    <p>
+      드디어 중학교 3학년 1학기 전체를 하나로 묶는 가장 결정적인 연결고리에 도달했습니다!
+      이차함수 \(y = ax^2 + bx + c\)의 그래프가 <strong>\(x\)축(즉, 직선 \(y = 0\))</strong>과 만나는 점의 \(x\)좌표(<strong>\(x\)절편</strong>)를 구하려면 식에 \(y = 0\)을 대입해야 합니다.
+    </p>
+    $$ y = ax^2 + bx + c \;\text{ 와 }\; y = 0 \;\text{ 의 교점} \quad \Longleftrightarrow \quad \text{이차방정식 } ax^2 + bx + c = 0 \text{ 의 실근!} $$
+    <p>
+      즉, <strong>이차방정식의 실근은 눈으로 보았을 때 이차함수 그래프가 \(x\)축을 뚫고 지나가는 점(\(x\)절편) 그 자체</strong>입니다!
+      그러므로 3단원에서 배운 판별식 \(D = b^2 - 4ac\)의 부호는 곧바로 포물선과 \(x\)축의 기하학적 위치 관계를 결정합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>이차방정식의 판별식 \(D = b^2 - 4ac\)와 이차함수 \(x\)축 위치 관계 대통합표</caption>
+      <thead>
+        <tr>
+          <th>판별식 \(D = b^2 - 4ac\)</th>
+          <th>이차방정식 \(ax^2+bx+c=0\)의 실근</th>
+          <th>이차함수 \(y=ax^2+bx+c\)와 \(x\)축의 관계</th>
+          <th>꼭짓점의 위치 (\(a &gt; 0\) 기준)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(D &gt; 0\)</strong></td>
+          <td>서로 다른 두 실근 \(\alpha, \beta\) (2개)</td>
+          <td>\(x\)축과 <strong>서로 다른 두 점</strong> \((\alpha, 0), (\beta, 0)\)에서 만남</td>
+          <td>꼭짓점이 \(x\)축 <strong>아래</strong> (\(y_{\text{꼭짓점}} &lt; 0\))</td>
+        </tr>
+        <tr>
+          <td><strong>\(D = 0\)</strong></td>
+          <td>중근 \(\alpha = -\frac{b}{2a}\) (1개)</td>
+          <td>\(x\)축에 <strong>한 점에서 접함</strong> (꼭짓점이 곧 접점!)</td>
+          <td>꼭짓점이 \(x\)축 <strong>바로 위</strong> (\(y_{\text{꼭짓점}} = 0\))</td>
+        </tr>
+        <tr>
+          <td><strong>\(D &lt; 0\)</strong></td>
+          <td>실근 없음 (0개, 고1 허근 2개)</td>
+          <td>\(x\)축과 <strong>만나지 않음</strong> (붕 떠 있음!)</td>
+          <td>꼭짓점이 \(x\)축 <strong>위</strong> (\(y_{\text{꼭짓점}} &gt; 0\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 225" width="660" height="225" role="img" aria-label="판별식 부호에 따른 이차함수 그래프와 x축의 3가지 위치 관계">
+        <rect x="0" y="0" width="660" height="225" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="bold" fill="#222">대수와 기하의 대통합 (a &gt; 0 기준): 판별식 D = b² - 4ac의 부호 ⇔ x축 교점 개수</text>
+
+        <!-- Panel 1: D > 0 -->
+        <g transform="translate(20, 42)">
+          <rect x="0" y="0" width="196" height="168" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+          <text x="98" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① D = b² - 4ac &gt; 0</text>
+          <!-- x-axis -->
+          <line x1="16" y1="110" x2="180" y2="110" stroke="#222" stroke-width="1.6" />
+          <text x="182" y="114" font-size="10" fill="#222">x</text>
+          <!-- Parabola: vertex (98, 138), P0=(44, 44), P2=(152, 44), cy = 2*138-44 = 232 -->
+          <!-- Intersection at y=110: 138 - 94*u^2 = 110 -> u = sqrt(28/94) = 0.5458 -> dx = 54*0.5458 = 29.5 -->
+          <path d="M 44 44 Q 98 232 152 44" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+          <circle cx="68.5" cy="110" r="4" fill="#c53030" />
+          <circle cx="127.5" cy="110" r="4" fill="#c53030" />
+          <text x="61" y="124" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">α</text>
+          <text x="135" y="124" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">β</text>
+          <text x="98" y="156" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e8c">서로 다른 두 점 (실근 2개)</text>
+        </g>
+
+        <!-- Panel 2: D = 0 -->
+        <g transform="translate(232, 42)">
+          <rect x="0" y="0" width="196" height="168" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+          <text x="98" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="#2f855a">② D = b² - 4ac = 0</text>
+          <line x1="16" y1="110" x2="180" y2="110" stroke="#222" stroke-width="1.6" />
+          <text x="182" y="114" font-size="10" fill="#222">x</text>
+          <!-- Parabola tangent at (98, 110): P0=(46, 44), P2=(150, 44), cy = 2*110-44 = 176 -->
+          <path d="M 46 44 Q 98 176 150 44" fill="none" stroke="#2f855a" stroke-width="2.2" />
+          <circle cx="98" cy="110" r="4.5" fill="#c53030" />
+          <text x="98" y="127" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">중근 α = -b/(2a)</text>
+          <text x="98" y="156" font-size="11" font-weight="bold" text-anchor="middle" fill="#2f855a">한 점에서 접함 (실근 1개)</text>
+        </g>
+
+        <!-- Panel 3: D < 0 -->
+        <g transform="translate(444, 42)">
+          <rect x="0" y="0" width="196" height="168" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+          <text x="98" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="#6b46c1">③ D = b² - 4ac &lt; 0</text>
+          <line x1="16" y1="110" x2="180" y2="110" stroke="#222" stroke-width="1.6" />
+          <text x="182" y="114" font-size="10" fill="#222">x</text>
+          <!-- Floating parabola: vertex (98, 90), P0=(50, 40), P2=(146, 40), cy = 2*90-40 = 140 -->
+          <path d="M 50 40 Q 98 140 146 40" fill="none" stroke="#6b46c1" stroke-width="2.2" />
+          <text x="98" y="128" font-size="11" text-anchor="middle" fill="#6b46c1">교점 없음 (x축 위에 붕 뜸!)</text>
+          <text x="98" y="156" font-size="11" font-weight="bold" text-anchor="middle" fill="#6b46c1">실근 0개 (고1: 허근 2개)</text>
+        </g>
+      </svg>
+      <div class="caption">방정식에서 '근이 없다(D &lt; 0)'는 추상적 결과가 그래프에서는 '포물선이 x축과 만나지 않고 공중에 떠 있다'는 명쾌한 그림으로 번역된다!</div>
+    </div>
+
+    <p>
+      또한 포물선은 대칭축에 대하여 완벽한 좌우 대칭이므로, \(x\)축과 두 점 \((\alpha, 0),\; (\beta, 0)\)에서 만날 때 <strong>대칭축은 언제나 두 실근의 정중앙(중점)</strong>에 놓입니다.
+      3단원 근과 계수의 관계와 정확히 일치하는 경이로운 정합성을 확인해 보세요!
+    </p>
+    $$ \text{대칭축 } x = \frac{\alpha + \beta}{2} = \frac{1}{2}\left(-\frac{b}{a}\right) = -\frac{b}{2a} $$
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 일반형 완전 분석과 꼭짓점·\(x\)절편 삼각형 넓이</strong>
+      <p>이차함수 \(y = \frac{1}{2}x^2 - 2x - 6\)에 대하여 다음을 구하시오.</p>
+      <ol>
+        <li><strong>표준형 변환(꼭짓점과 대칭축)</strong>:
+          $$ y = \frac{1}{2}(x^2 - 4x) - 6 = \frac{1}{2}(x^2 - 4x + 4 - 4) - 6 = \frac{1}{2}(x - 2)^2 - 2 - 6 = \mathbf{\frac{1}{2}(x - 2)^2 - 8} $$
+          따라서 <strong>꼭짓점 \(C(2, -8)\)</strong>, <strong>대칭축 \(x = 2\)</strong>, <strong>\(y\)절편 \((0, -6)\)</strong>.
+        </li>
+        <li><strong>\(x\)축과의 두 교점 \(A, B\)의 좌표</strong>:
+          \(y = 0\) 대입 → \(\frac{1}{2}x^2 - 2x - 6 = 0 \implies x^2 - 4x - 12 = 0 \implies (x + 2)(x - 6) = 0 \implies x = -2 \text{ 또는 } x = 6\).
+          따라서 <strong>\(A(-2, 0),\; B(6, 0)\)</strong>.
+          <em>(대칭 검산: 두 근의 중점 \(\frac{-2 + 6}{2} = 2\) = 대칭축 \(x=2\) 완벽 일치!)</em>
+        </li>
+        <li><strong>삼각형 \(\triangle ABC\)의 넓이</strong>:
+          밑변 \(\overline{AB} = 6 - (-2) = 8\), 높이 = 꼭짓점 \(y\)좌표의 절댓값 \(|-8| = 8\)이므로:
+          $$ \triangle ABC = \frac{1}{2} \times 8 \times 8 = \mathbf{32} $$
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>이차함수 단원 흔한 오답 vs 올바른 교정 비교표</caption>
+      <thead>
+        <tr>
+          <th>문제 / 상황</th>
+          <th>흔한 오답 (X)</th>
+          <th>올바른 답 (O)</th>
+          <th>오류 원인 및 처방</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(y = -3x^2\) vs \(y = \frac{1}{2}x^2\)<br>어느 쪽 폭이 더 좁은가?</td>
+          <td>\(\frac{1}{2} &gt; -3\)이므로 \(y=\frac{1}{2}x^2\)</td>
+          <td>\(|-3| = 3 &gt; \frac{1}{2}\)이므로 <strong>\(y = -3x^2\)</strong></td>
+          <td>부호가 아니라 <strong>절댓값 \(|a|\)</strong>로 폭을 비교해야 함!</td>
+        </tr>
+        <tr>
+          <td>\(y = 2(x + 3)^2 - 4\)의 꼭짓점</td>
+          <td>\((3, -4)\) 또는 \((-3, 4)\)</td>
+          <td>\((-3, -4)\)</td>
+          <td>\(x\)는 괄호 \(=0\) 부호 반전, \(y\)는 뒤 상수 그대로!</td>
+        </tr>
+        <tr>
+          <td>\(y = -2x^2 + 8x - 1\) 표준형</td>
+          <td>\(-2(x-2)^2 - 5\)</td>
+          <td>\(-2(x-2)^2 + 7\)</td>
+          <td>괄호 안 \(-4\)를 꺼낼 때 앞 계수 \(-2\) 곱셈 누락 (\((-2)(-4)=+8\))!</td>
+        </tr>
+        <tr>
+          <td>\(y = ax^2+bx+c\)에서 축이<br>\(y\)축 오른쪽일 때 \(b\)의 부호</td>
+          <td>무조건 \(b &gt; 0\) (또는 \(b &lt; 0\))</td>
+          <td><strong>\(a\)와 반대 부호</strong> (\(a &gt; 0 \Rightarrow b &lt; 0,\; a &lt; 0 \Rightarrow b &gt; 0\))</td>
+          <td>\(b\) 단독이 아니라 \(a\)와 짝지어 <strong>\(-\frac{b}{2a} &gt; 0\)</strong>으로 판단!</td>
+        </tr>
+        <tr>
+          <td>\(y = (x-2)^2 + 3\)을<br>\(x\)축 대칭이동한 식</td>
+          <td>\(y = -(x-2)^2 + 3\)</td>
+          <td>\(y = -(x-2)^2 \mathbf{- 3}\)</td>
+          <td>\(x\)축 대칭은 \(y \to -y\)이므로 우변 <strong>전체에 마이너스</strong> 분배!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 표준형 변환 실수 방지, \(a,b,c\) 부호 판별, 방정식-함수 대통합</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "3단원에서는 \(2x^2 - 4x - 6 = 0\)의 양변을 \(2\)로 나누고 양변에 \(+1\)을 더해서 완전제곱식을 만들었는데, 4단원 함수 \(y = 2x^2 - 4x - 6\)에서 왜 양변을 \(2\)로 나누면 안 될까요?", "그래프만 보고 \(a+b+c\)의 부호를 어떻게 알 수 있을까요? 식에서 \(a+b+c\)가 튀어나오게 하려면 \(x\)에 어떤 숫자를 넣어야 할까요?", "이차방정식에서 '근이 없다'고 판정된 식을 이차함수로 그리면 그래프가 사라질까요? 아니면 어디에 그려질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>일반형 변환 시 양변을 \(a\)로 나눠 버리는 오류</strong>: 방정식 \(2x^2-4x-6=0\)은 우변이 \(0\)이라 나눠도 되지만, 함수 \(y = 2x^2-4x-6\)을 \(2\)로 나누면 좌변이 \(\frac{y}{2}\)로 망가집니다! "방정식은 저울 양쪽(양변)에 조작하고, 함수는 <code>y =</code>을 지키기 위해 <strong>오른쪽 한 집 안에서 묶고(+/- 쌍으로) 해결</strong>한다"고 둘의 차이를 정면 대비시켜 주세요. ② <strong>'좌동우이'를 '왼쪽이면 \(b &gt; 0\)'으로 잘못 외우는 오류</strong>: 위로 볼록(\(a &lt; 0\)) 그래프가 출제되자마자 반 이상이 틀립니다. 구호 대신 반드시 <code>① a 부호 먼저 적기 → ② 축 = -b/(2a)의 부호 확인 → ③ 따라서 b 부호 결론</code>의 3줄 논리를 훈련하세요. ③ <strong>\(x\)축 대칭이동 시 상수항 \(q\) 부호 미반전</strong>: \(y = a(x-p)^2 + q\)의 꼭짓점 \((p, q)\)가 \(x\)축 대칭이면 \((p, -q)\)가 되고 볼록 방향도 \(-a\)로 뒤집힘을 그림으로 먼저 확인시키면 \(q\)의 부호를 절대 빠뜨리지 않습니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 단원 마무리 수업(대통합 차시)에는 칠판 중앙에 이차식 <code>x² - 4x + 3</code> 하나를 크게 적어 두고 사방으로 뻗어 나가는 마인드맵을 그려 보세요: <strong>[2단원]</strong> \((x-1)(x-3)\) 인수분해 → <strong>[3단원]</strong> \(=0\) 붙이면 실근 \(x=1, 3\) → <strong>[4단원]</strong> \(y=\) 붙이면 \(x\)절편 \((1,0), (3,0)\), 중점이 곧 대칭축 \(x=2\), 꼭짓점 \((2, -1)\)! 이 판서 한 장으로 학생들은 중3 1학기 4개 단원이 하나의 이야기였음을 온몸으로 체감합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 이 절이 바로 고등학교 1학년 공통수학1의 최고 핵심 단원인 <strong>'이차방정식과 이차함수'</strong>(최대·최소, 직선과의 접선 판별식, 이차부등식을 그래프로 풀기)의 100% 직통 입구입니다. 특히 중3에서 '제한된 범위가 없을 때 꼭짓점이 최솟값(\(a&gt;0\)) 또는 최댓값(\(a&lt;0\))'이라는 관찰을 살짝 건드려 주면 고1 진입 장벽이 크게 낮아집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 그래프 그리기 수행평가에서 점 2~3개만 찍고 V자 직선처럼 뾰족하게 그리는 학생이 많습니다. <strong>"꼭짓점은 둥글게(매끄러운 곡선), \(y\)절편과 \(x\)절편·대칭점 최소 5개 표시"</strong>를 채점 루브릭에 명시하고, 공학 도구(AlgeoMath/Desmos)로 \(a, p, q\) 슬라이더 탐구 활동을 1차시 편성하면 2022 개정 교육과정의 디지털 소양 성취기준까지 완벽히 충족할 수 있습니다.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>중학교 3학년 1학기 전체 조망 · 수 체계 완성과 이차 대수·기하의 대통합</strong><br>
+      ① <strong>제곱근과 실수</strong>에서 \(\sqrt{2}\) 같은 무리수를 받아들여 수직선(실수)의 구멍을 완벽히 메우고,<br>
+      ② <strong>다항식의 곱셈과 인수분해</strong>에서 이차식을 자유롭게 펼치고(전개) 접는(인수분해·완전제곱식) 도구를 연마한 뒤,<br>
+      ③ <strong>이차방정식</strong>에서 \(AB=0\)과 근의 공식·판별식으로 모든 이차 등식을 정복하며,<br>
+      ④ <strong>이차함수와 그래프</strong>에서 그 모든 대수적 결과를 포물선의 꼭짓점·대칭축·\(x\)절편으로 눈앞에 펼쳐 보였습니다.<br>
+      이 4단계 사슬은 고등학교 1학년 <strong>공통수학1</strong>(복소수·다항식 나머지정리·이차부등식)과 <strong>미적분</strong>으로 도약하는 가장 단단한 주춧돌입니다.
+    </div>
+  </article>
+</body>
+
+</html>

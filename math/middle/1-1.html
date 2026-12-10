@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords" content="중등수학, 중1수학, iseohyun">
+  <meta keywords="중등수학, 중1수학, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>1학년 1학기: 중등수학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 16px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.35);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 16px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 6px;
+      color: #276749;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 16px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 6px;
+      color: #c53030;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .sieve-table {
+      margin: 14px 20px;
+      border-collapse: collapse;
+    }
+
+    .sieve-table td {
+      width: 44px;
+      height: 36px;
+      text-align: center;
+      padding: 2px 6px;
+      font-weight: 500;
+    }
+
+    .sieve-table td.sieve-one {
+      background-color: rgba(128, 128, 128, 0.18);
+      color: #777;
+      font-weight: 700;
+    }
+
+    .sieve-table td.sieve-prime {
+      background-color: rgba(43, 108, 176, 0.18);
+      color: #1e4e8c;
+      font-weight: 800;
+      border: 2px solid #2b6cb0;
+    }
+
+    .sieve-table td.sieve-comp {
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .divisor-grid td,
+    .divisor-grid th {
+      min-width: 56px;
+      height: 34px;
+      text-align: center;
+      padding: 4px 10px;
+    }
+
+    .divisor-grid th {
+      background-color: rgba(43, 108, 176, 0.12);
+      color: inherit;
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .example-box {
+      border-color: var(--line);
+      border-left-color: #9aa5b1;
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .proof-box {
+      border-color: rgba(104, 211, 145, 0.32);
+      border-left-color: #68d391;
+      background-color: rgba(104, 211, 145, 0.08);
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .proof-box > strong:first-child {
+      color: #9ae6b4;
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .warn-box {
+      border-color: rgba(252, 129, 129, 0.35);
+      border-left-color: #fc8181;
+      background-color: rgba(252, 129, 129, 0.08);
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .warn-box > strong:first-child {
+      color: #feb2b2;
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .sieve-table td.sieve-prime {
+      background-color: rgba(99, 179, 237, 0.22);
+      color: #90cdf4;
+      border-color: #63b3ed;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box"><strong>작성 중(상세 초안)</strong> · 2022 개정 교육과정 중학교 1학년 1학기 수학 상세 초안입니다.</div>
+
+    <p>
+      중학교 1학년 1학기는 초등 6년간 다져 온 <strong>산술(Arithmetic, 구체적인 양의 계산)</strong>에서 중·고등 수학 전체를 떠받치는 <strong>대수학(Algebra, 수체계의 확장과 문자의 연산)</strong> 및 <strong>해석기하학(Analytic Geometry, 식과 그래프의 통합)</strong>으로 도약하는 가장 결정적인 학기입니다.
+      자연수를 소수라는 '원자'로 해부하는 <strong>소인수분해</strong>, 크기뿐 아니라 방향까지 품는 <strong>음수와 유리수</strong>, 구체적 숫자를 넘어 구조를 다루는 <strong>문자와 일차방정식</strong>, 그리고 식의 변화를 2차원 평면에 시각화하는 <strong>좌표평면과 정비례·반비례</strong>까지 — 이 네 단원의 개념적 밀도가 중학교 3년과 고등학교 수학의 성패를 사실상 결정합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 중학교 1학년 1학기 전체 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>대단원</th>
+          <th>영역</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 원리</th>
+          <th>초등 선수 · 중·고등 후속 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 소인수분해</strong></td>
+          <td>수와 연산</td>
+          <td><var>9수01-01</var> <var>9수01-02</var></td>
+          <td>소수와 합성수, 1의 지위, 에라토스테네스의 체, 거듭제곱, 소인수분해 유일성, 약수의 개수·합, 소인수분해 기반 GCD·LCM</td>
+          <td>초5-1 약수·배수·약분·통분 ↔ 중2 지수법칙·유한소수, 중3 인수분해, 고등 경우의 수</td>
+        </tr>
+        <tr>
+          <td><strong>2. 정수와 유리수</strong></td>
+          <td>수와 연산</td>
+          <td><var>9수01-03</var> <var>9수01-04</var> <var>9수01-05</var></td>
+          <td>양수·음수, 수체계 분류, 수직선과 절댓값, 대소 관계, 사칙연산 원리(\((-)\times(-)=(+)\) 3중 정당화), 역수, 혼합계산</td>
+          <td>초5~6 분수·소수 사칙연산·혼합계산 ↔ 중2 순환소수, 중3 실수(무리수), 고등 복소수</td>
+        </tr>
+        <tr>
+          <td><strong>3. 문자와 식</strong></td>
+          <td>변화와 관계</td>
+          <td><var>9수02-01</var> <var>9수02-02</var> <var>9수02-03</var> <var>9수02-04</var></td>
+          <td>기호 생략, 대입과 식의 값, 다항식·일차식 용어와 동류항, 등식의 성질과 이항, 일차방정식 풀이와 표 모델링 활용</td>
+          <td>초5-1 규칙과 대응, 초6-2 비례식 ↔ 중2 연립방정식·일차부등식, 중3 이차방정식, 고등 다항식</td>
+        </tr>
+        <tr>
+          <td><strong>4. 좌표평면과 그래프</strong></td>
+          <td>변화와 관계</td>
+          <td><var>9수02-05</var> <var>9수02-06</var> <var>9수02-07</var></td>
+          <td>순서쌍·데카르트 좌표평면·사분면·대칭, 정성적 그래프 해석, 정비례(\(y=ax\))와 반비례(\(y=\frac{a}{x}\)) 비교</td>
+          <td>초4~5 꺾은선그래프, 초6-2 비례식 ↔ 중2 일차함수, 중3 이차함수, 고등 유리함수·미적분</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 소인수분해 -->
+    <!-- ===================================================================== -->
+    <h1>소인수분해</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">초등 연계 선수개념 및 성취기준 · <var>9수01-01</var> <var>9수01-02</var></span>
+      <ul>
+        <li><strong>초등학교 5학년 1학기 약수와 배수</strong>: 어떤 자연수를 나누어떨어지게 하는 수(약수), 어떤 자연수를 1배·2배·3배… 한 수(배수), 두 수의 공약수·최대공약수, 공배수·최소공배수 구하기.</li>
+        <li><strong>초등학교 5학년 1학기 약분과 통분</strong>: 최대공약수로 분자·분모를 한 번에 나누어 기약분수 만들기, 최소공배수를 공통분모로 삼아 통분하기.</li>
+        <li><strong>초5-1과의 결정적 차이(중1-1의 도약)</strong>: 초등에서는 두 수를 나란히 두고 <em>공통으로 나누어지는 수</em>를 시행착오로 찾아내는 <strong>절차 중심</strong> 접근이었다면, 중1에서는 모든 자연수를 더 이상 쪼갤 수 없는 <strong>소수(素數)의 거듭제곱 곱</strong>으로 완전히 해부한 뒤 그 지수 구조를 비교하는 <strong>구조 중심(정수론적)</strong> 접근으로 진화합니다.</li>
+      </ul>
+    </div>
+
+    <p>
+      화학에서 모든 물질을 수소(\(\text{H}\)), 산소(\(\text{O}\)), 탄소(\(\text{C}\)) 같은 <strong>원자(atom)</strong>의 조합으로 이해하듯, 수학에서는 모든 자연수(1 제외)를 <strong>소수(prime number)</strong>라는 곱셈의 원자로 분해하여 성질을 파악합니다.
+      소인수분해를 익히면 큰 수의 약수 개수, 약수의 총합, 최대공약수, 최소공배수를 단순 암산이나 나열 없이 구조적으로 단숨에 계산할 수 있습니다.
+    </p>
+
+    <h2>소수와 합성수, 그리고 1이 소수가 아닌 이유</h2>
+    <p>
+      1보다 큰 자연수를 약수의 개수에 따라 분류하면, 더 이상 1과 자기 자신 이외의 자연수의 곱으로 쪼갤 수 없는 수와 쪼갤 수 있는 수로 정확히 양분됩니다.
+    </p>
+    <ul>
+      <li><em>소수(素數, Prime Number)</em>: <strong>\(1\)보다 큰 자연수</strong> 중에서 약수가 <strong>\(1\)과 자기 자신뿐인 수</strong> (즉, 약수가 정확히 <strong>2개</strong>인 자연수). 예: \(2, 3, 5, 7, 11, 13, 17, 19, 23, \dots\)</li>
+      <li><em>합성수(合成數, Composite Number)</em>: <strong>\(1\)보다 큰 자연수</strong> 중에서 소수가 아닌 수 (즉, 약수가 <strong>3개 이상</strong>인 자연수). 예: \(4, 6, 8, 9, 10, 12, 14, 15, \dots\)</li>
+      <li><strong>자연수의 3분류</strong>: 모든 자연수는 <strong>\(\{1\}\)</strong>, <strong>\(\{\text{소수}\}\)</strong>, <strong>\(\{\text{합성수}\}\)</strong>의 세 무리로 겹침 없이 완벽하게 나뉩니다.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>동음이의어 주의 · 초등의 '소수(小數)' vs 중등의 '소수(素數)'</strong>
+      초등에서 배운 \(0.1, 3.14\)는 <em>작을 소(小)</em>를 쓰는 <strong>소수(小數, decimal)</strong>이고, 중1에서 새로 배우는 \(2, 3, 5, 7\)은 <em>바탕·근본 소(素)</em>를 쓰는 <strong>소수(素數, prime number)</strong>입니다.
+      '바탕이 되는 수(원소 할 때의 素!)'라는 뜻을 짚어 주면 발음은 같아도 개념이 완전히 분리됩니다.
+    </div>
+
+    <div class="proof-box">
+      <strong>왜 1은 소수도 합성수도 아닐까? (수학적 정의의 필연성)</strong>
+      <ol>
+        <li><strong>약수의 개수 기준</strong>: 소수는 약수가 정확히 \(2\)개(\(1\)과 자기 자신), 합성수는 약수가 \(3\)개 이상인 자연수입니다. 그런데 \(1\)의 약수는 \(\{1\}\)로 <strong>오직 \(1\)개뿐</strong>이므로 어느 쪽에도 속하지 않습니다.</li>
+        <li><strong>산술의 기본정리(소인수분해의 유일성) 보존</strong>: 수학에서 \(1\)을 소수에서 제외하는 가장 본질적인 이유입니다. 만약 \(1\)이 소수라고 약속한다면, 자연수 \(12\)를 소인수분해할 때
+          $$ 12 = 2^2 \times 3 = 1 \times 2^2 \times 3 = 1^2 \times 2^2 \times 3 = 1^{99} \times 2^2 \times 3 = \cdots $$
+          처럼 표현이 무한히 많아져 <strong>"모든 자연수의 소인수분해 결과는 단 하나뿐이다"</strong>라는 정수론의 핵심 정리가 완전히 붕괴합니다. 따라서 \(1\)은 곱셈의 항등원으로서 독자적인 지위를 갖습니다.</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>자연수의 분류와 소수의 핵심 판별 명제(참/거짓 체크)</caption>
+      <thead>
+        <tr>
+          <th>명제</th>
+          <th>참 / 거짓</th>
+          <th>수학적 근거 또는 반례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>가장 작은 소수는 \(1\)이다.</td>
+          <td><em>거짓</em></td>
+          <td>\(1\)은 소수가 아니다. 가장 작은 소수는 <strong>\(2\)</strong>이다.</td>
+        </tr>
+        <tr>
+          <td>모든 소수는 홀수이다.</td>
+          <td><em>거짓</em></td>
+          <td>반례: <strong>\(2\)</strong>는 짝수이면서 소수이다. (역으로, <strong>\(2\)는 유일한 짝수 소수</strong>이다. \(2\)보다 큰 모든 짝수는 \(2\)를 약수로 가지므로 합성수!)</td>
+        </tr>
+        <tr>
+          <td>모든 홀수는 소수이다.</td>
+          <td><em>거짓</em></td>
+          <td>반례: \(1\)(소수 아님), \(9 = 3 \times 3\), \(15 = 3 \times 5\), \(21 = 3 \times 7\) 등 합성수인 홀수가 무수히 많다.</td>
+        </tr>
+        <tr>
+          <td>자연수는 소수와 합성수로 이루어져 있다.</td>
+          <td><em>거짓</em></td>
+          <td><strong>\(1\)이 빠졌다!</strong> 자연수 = \(\{1\} \cup \{\text{소수}\} \cup \{\text{합성수}\}\)이다.</td>
+        </tr>
+        <tr>
+          <td>소수의 약수는 모두 \(2\)개이고, 소수의 제곱(\(p^2\))의 약수는 모두 \(3\)개이다.</td>
+          <td><strong>참</strong></td>
+          <td>\(p\)의 약수는 \(1, p\)(\(2\)개), \(p^2\)의 약수는 \(1, p, p^2\)(\(3\)개)이다. 예: \(4, 9, 25, 49\).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>에라토스테네스의 체 — 소수를 거르는 고대 알고리즘</h2>
+    <p>
+      고대 그리스 수학자 에라토스테네스(Eratosthenes)가 고안한 <em>에라토스테네스의 체(Sieve of Eratosthenes)</em>는 \(1\)부터 \(N\)까지의 자연수에서 소수만 체계적으로 걸러내는 방법입니다.
+    </p>
+    <ol>
+      <li>\(1\)은 소수가 아니므로 먼저 지웁니다.</li>
+      <li>남아 있는 가장 작은 소수 <strong>\(2\)</strong>에 동그라미를 치고, \(2\)를 제외한 \(2\)의 배수(\(4, 6, 8, \dots\))를 모두 지웁니다.</li>
+      <li>남아 있는 가장 작은 소수 <strong>\(3\)</strong>에 동그라미를 치고, \(3\)을 제외한 \(3\)의 배수(\(6, 9, 12, \dots\))를 모두 지웁니다.</li>
+      <li>같은 방식으로 <strong>\(5\)</strong>의 배수, <strong>\(7\)</strong>의 배수, … 를 차례대로 지워 나갑니다.</li>
+    </ol>
+
+    <div class="proof-box">
+      <strong>핵심 정리 · 왜 \(\sqrt{N}\) 이하의 소수의 배수만 지워도 충분한가?</strong>
+      <p>
+        \(1\)부터 \(50\)까지의 수에서 \(2, 3, 5, 7\)의 배수까지만 지우고 나면, 다음 소수인 \(11\)의 배수는 확인할 필요조차 없이 남아 있는 수가 <strong>모두 소수</strong>입니다. 심지어 \(1\)부터 \(100\)까지에서도 \(2, 3, 5, 7\)의 배수만 지우면 끝납니다!
+      </p>
+      <p>
+        <strong>증명(귀류법)</strong>: \(N\) 이하의 어떤 합성수 \(n\)이 \(n = a \times b\) (\(1 &lt; a \le b\))로 분해된다고 하자.
+        만약 두 약수가 모두 \(\sqrt{N}\)보다 크다면(\(\sqrt{N} &lt; a \le b\)), 두 수의 곱은
+        $$ n = a \times b \ge a^2 &gt; (\sqrt{N})^2 = N $$
+        이 되어 \(n \le N\)이라는 가정에 모순이다.
+        따라서 \(N\) 이하의 모든 합성수는 반드시 <strong>\(\sqrt{N}\) 이하인 약수(나아가 소인수)</strong>를 적어도 하나 가진다!
+      </p>
+      <p>
+        · \(N = 50\)일 때: \(7^2 = 49 \le 50 &lt; 8^2 = 64\) → \(7\) 이하의 소수(\(2, 3, 5, 7\))의 배수만 지우면 종료.<br>
+        · \(N = 100\)일 때: \(10^2 = 100 &lt; 11^2 = 121\) → 여전히 \(10\) 이하의 소수(\(2, 3, 5, 7\))의 배수만 지우면 종료! (예: \(91 = 7 \times 13\)처럼 소수처럼 보이는 합성수도 반드시 \(7\)의 배수 단계에서 걸러진다!)
+      </p>
+    </div>
+
+    <table class="sieve-table">
+      <caption>1부터 50까지의 에라토스테네스의 체 (파란 테두리 = 소수 15개, 취소선 = 2·3·5·7의 배수로 제거된 합성수)</caption>
+      <tbody>
+        <tr>
+          <td class="sieve-one">1</td>
+          <td class="sieve-prime">2</td>
+          <td class="sieve-prime">3</td>
+          <td class="sieve-comp">4</td>
+          <td class="sieve-prime">5</td>
+          <td class="sieve-comp">6</td>
+          <td class="sieve-prime">7</td>
+          <td class="sieve-comp">8</td>
+          <td class="sieve-comp">9</td>
+          <td class="sieve-comp">10</td>
+        </tr>
+        <tr>
+          <td class="sieve-prime">11</td>
+          <td class="sieve-comp">12</td>
+          <td class="sieve-prime">13</td>
+          <td class="sieve-comp">14</td>
+          <td class="sieve-comp">15</td>
+          <td class="sieve-comp">16</td>
+          <td class="sieve-prime">17</td>
+          <td class="sieve-comp">18</td>
+          <td class="sieve-prime">19</td>
+          <td class="sieve-comp">20</td>
+        </tr>
+        <tr>
+          <td class="sieve-comp">21</td>
+          <td class="sieve-comp">22</td>
+          <td class="sieve-prime">23</td>
+          <td class="sieve-comp">24</td>
+          <td class="sieve-comp">25</td>
+          <td class="sieve-comp">26</td>
+          <td class="sieve-comp">27</td>
+          <td class="sieve-comp">28</td>
+          <td class="sieve-prime">29</td>
+          <td class="sieve-comp">30</td>
+        </tr>
+        <tr>
+          <td class="sieve-prime">31</td>
+          <td class="sieve-comp">32</td>
+          <td class="sieve-comp">33</td>
+          <td class="sieve-comp">34</td>
+          <td class="sieve-comp">35</td>
+          <td class="sieve-comp">36</td>
+          <td class="sieve-prime">37</td>
+          <td class="sieve-comp">38</td>
+          <td class="sieve-comp">39</td>
+          <td class="sieve-comp">40</td>
+        </tr>
+        <tr>
+          <td class="sieve-prime">41</td>
+          <td class="sieve-comp">42</td>
+          <td class="sieve-prime">43</td>
+          <td class="sieve-comp">44</td>
+          <td class="sieve-comp">45</td>
+          <td class="sieve-comp">46</td>
+          <td class="sieve-prime">47</td>
+          <td class="sieve-comp">48</td>
+          <td class="sieve-comp">49</td>
+          <td class="sieve-comp">50</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 소수·합성수, 1의 지위, 에라토스테네스의 체</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "직사각형 타일 6개로 만들 수 있는 직사각형은 \(1 \times 6\), \(2 \times 3\) 두 가지인데, 타일 7개로는 몇 가지나 만들 수 있을까요?", "1은 약수가 1과 자기 자신뿐이니까 소수라고 불러도 되지 않을까요? 만약 1을 소수 팀에 넣으면 어떤 대참사가 벌어질까요?", "50 이하의 소수를 찾을 때 왜 7의 배수까지만 지우고 손을 멈춰도 될까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>1을 소수로 착각</strong>: "1과 자기 자신뿐"이라는 문구만 문자 그대로 읽어서 생깁니다. 정의를 반드시 <em>"약수가 정확히 2개인 자연수"</em>로 재진술하고, \(12 = 1 \times 1 \times 2^2 \times 3\) 유일성 붕괴 반례를 직접 써 보이세요. ② <strong>51, 57, 87, 91을 소수로 착각</strong>: 특히 \(51 = 3 \times 17\), \(57 = 3 \times 19\), \(87 = 3 \times 29\), \(91 = 7 \times 13\)은 시험 최다 함정수입니다. 3의 배수 판정법(각 자리 숫자의 합이 3의 배수)과 \(7 \times 13 = 91\)을 '함정 소수 후보'로 따로 짚어 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 정사각형 타일 배열(기하적 직관)로 도입 → 약수 개수 표 작성(\(1\): 1개 / \(2, 3, 5, 7\): 2개 / \(4, 6, 8, 9\): 3개 이상) → 자연수 3분류 벤 다이어그램 판서 → 1~50 체 활동에서 색깔별(2의 배수 빨강, 3의 배수 파랑, 5의 배수 초록, 7의 배수 보라)로 지우며 49(\(7 \times 7\))가 마지막에 지워지는 순간을 목격하게 합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 초5-1 약수의 개념이 직접 쓰이며, 후속으로 중3 무리수(\(\sqrt{N}\) 경계 판정), 고등 정수론·RSA 공개키 암호(큰 두 소수의 곱을 소인수분해하기 극도로 어렵다는 원리)로 흥미롭게 연결할 수 있습니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 1~50(15개)과 51~100(10개, 총 25개)의 소수를 무조건 외우게 하기보다, "91이 소수인지 판별하려면 어떤 수들로 나누어 보아야 하는가?"처럼 \(\sqrt{N}\) 판별 원리를 묻는 문항으로 평가해야 합니다.</li>
+      </ul>
+    </details>
+
+    <h2>거듭제곱과 소인수분해, 그리고 유일성의 직관</h2>
+    <p>
+      같은 수를 여러 번 더하는 것을 곱셈(\(2 + 2 + 2 = 2 \times 3\))으로 줄여 썼듯, 같은 수를 여러 번 <strong>곱하는 것</strong>을 <em>거듭제곱(power)</em>으로 간결하게 표기합니다.
+    </p>
+    $$ \underbrace{a \times a \times a \times \cdots \times a}_{n\text{개}} = a^n $$
+    <ul>
+      <li><em>밑(base)</em>: 거듭제곱에서 반복하여 곱하는 수나 문자 \(a\).</li>
+      <li><em>지수(exponent)</em>: 밑을 곱한 횟수를 나타내는 오른쪽 위 작은 수 \(n\). (지수가 \(1\)일 때는 보통 생략하여 \(a^1 = a\)로 씁니다.)</li>
+      <li><strong>대표 주의</strong>: \(2^3 = 2 \times 2 \times 2 = 8\)이지, \(2 \times 3 = 6\)이 아닙니다! 또한 \(2 + 2 + 2 = 2 \times 3\)과 \(2 \times 2 \times 2 = 2^3\)을 명확히 구별해야 합니다.</li>
+    </ul>
+
+    <h3>인수, 소인수, 소인수분해와 산술의 기본정리</h3>
+    <ul>
+      <li><em>인수(factor)</em>: 자연수 \(a, b, c\)에 대하여 \(a = b \times c\)일 때 \(b, c\)를 \(a\)의 인수(자연수 범위에서는 약수와 같은 뜻)라 합니다.</li>
+      <li><em>소인수(prime factor)</em>: 어떤 자연수의 인수 중에서 <strong>소수인 인수</strong>. 예: \(12\)의 약수(인수)는 \(1, 2, 3, 4, 6, 12\)이고, 이 중 <strong>소인수는 \(2, 3\)</strong>뿐입니다. (주의: \(12 = 2^2 \times 3\)에서 소인수를 \(2^2, 3\)으로 쓰면 오답! 소인수는 밑인 소수 \(2, 3\)만 가리킵니다.)</li>
+      <li><em>소인수분해(prime factorization)</em>: \(1\)보다 큰 자연수를 그 수의 <strong>소인수들만의 곱</strong>으로 나타내는 것. 보통 작은 소인수부터 크기순으로 정리하고, 같은 소인수의 곱은 거듭제곱으로 표기합니다.</li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>산술의 기본정리(소인수분해의 유일성) 직관</strong>
+      <p>
+        "<strong>\(1\)보다 큰 모든 자연수는 소인수들의 곱으로 나타낼 수 있으며, 곱하는 순서를 생각하지 않으면 그 표현은 오직 한 가지뿐이다.</strong>"
+      </p>
+      <p>
+        예를 들어 \(72\)를 가지치기로 쪼갤 때, \(72 = 8 \times 9\)로 시작하든 \(72 = 6 \times 12\)로 시작하든 \(72 = 2 \times 36\)으로 시작하든 끝까지 소수로 쪼개어 모으면 <strong>언제나 \(2^3 \times 3^2\)</strong>이 됩니다.
+        이 유일성의 바닥에는 <em>유클리드의 보조정리</em>("소수 \(p\)가 곱 \(ab\)를 나누면, \(p\)는 반드시 \(a\) 또는 \(b\) 중 적어도 하나를 나눈다")가 깔려 있습니다. 합성수 \(4\)는 \(2 \times 6 = 12\)를 나누지만 \(2\)도 \(6\)도 못 나누는 반면, 소수 \(2, 3\)은 쪼개지지 않는 '원자'이므로 어느 쪽 덩어리에든 통째로 들어가 있어야만 하기 때문입니다.
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 230" width="640" height="230" role="img" aria-label="72의 소인수분해 가지치기 두 경로와 세로 나눗셈 비교">
+        <rect x="0" y="0" width="640" height="230" fill="#ffffff" />
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#222">72의 소인수분해 유일성: 어떤 경로로 쪼개도 최종 소인수 구성은 2³ × 3²으로 동일하다</text>
+
+        <!-- Path A: 72 = 8 x 9 -->
+        <text x="110" y="48" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">경로 ① (8 × 9)</text>
+        <circle cx="110" cy="70" r="15" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5" />
+        <text x="110" y="75" font-size="13" font-weight="bold" text-anchor="middle" fill="#222">72</text>
+        <line x1="99" y1="81" x2="65" y2="108" stroke="#4a5568" stroke-width="1.5" />
+        <line x1="121" y1="81" x2="155" y2="108" stroke="#4a5568" stroke-width="1.5" />
+        <circle cx="65" cy="118" r="14" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5" />
+        <text x="65" y="123" font-size="13" text-anchor="middle" fill="#222">8</text>
+        <circle cx="155" cy="118" r="14" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5" />
+        <text x="155" y="123" font-size="13" text-anchor="middle" fill="#222">9</text>
+        <!-- 8 -> 2, 4 -> 2, 2 -->
+        <line x1="56" y1="129" x2="36" y2="154" stroke="#4a5568" stroke-width="1.5" />
+        <line x1="74" y1="129" x2="92" y2="154" stroke="#4a5568" stroke-width="1.5" />
+        <circle cx="36" cy="164" r="13" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="36" y="169" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">2</text>
+        <circle cx="92" cy="164" r="13" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5" />
+        <text x="92" y="169" font-size="13" text-anchor="middle" fill="#222">4</text>
+        <line x1="84" y1="175" x2="70" y2="198" stroke="#4a5568" stroke-width="1.5" />
+        <line x1="100" y1="175" x2="114" y2="198" stroke="#4a5568" stroke-width="1.5" />
+        <circle cx="70" cy="206" r="13" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="70" y="211" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">2</text>
+        <circle cx="114" cy="206" r="13" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="114" y="211" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">2</text>
+        <!-- 9 -> 3, 3 -->
+        <line x1="147" y1="129" x2="136" y2="154" stroke="#4a5568" stroke-width="1.5" />
+        <line x1="163" y1="129" x2="174" y2="154" stroke="#4a5568" stroke-width="1.5" />
+        <circle cx="136" cy="164" r="13" fill="#fde2e2" stroke="#c53030" stroke-width="1.8" />
+        <text x="136" y="169" font-size="13" font-weight="bold" text-anchor="middle" fill="#c53030">3</text>
+        <circle cx="174" cy="164" r="13" fill="#fde2e2" stroke="#c53030" stroke-width="1.8" />
+        <text x="174" y="169" font-size="13" font-weight="bold" text-anchor="middle" fill="#c53030">3</text>
+
+        <!-- Path B: 72 = 6 x 12 -->
+        <text x="330" y="48" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">경로 ② (6 × 12)</text>
+        <circle cx="330" cy="70" r="15" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5" />
+        <text x="330" y="75" font-size="13" font-weight="bold" text-anchor="middle" fill="#222">72</text>
+        <line x1="319" y1="81" x2="285" y2="108" stroke="#4a5568" stroke-width="1.5" />
+        <line x1="341" y1="81" x2="375" y2="108" stroke="#4a5568" stroke-width="1.5" />
+        <circle cx="285" cy="118" r="14" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5" />
+        <text x="285" y="123" font-size="13" text-anchor="middle" fill="#222">6</text>
+        <circle cx="375" cy="118" r="14" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5" />
+        <text x="375" y="123" font-size="13" text-anchor="middle" fill="#222">12</text>
+        <!-- 6 -> 2, 3 -->
+        <line x1="277" y1="129" x2="262" y2="154" stroke="#4a5568" stroke-width="1.5" />
+        <line x1="293" y1="129" x2="306" y2="154" stroke="#4a5568" stroke-width="1.5" />
+        <circle cx="262" cy="164" r="13" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="262" y="169" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">2</text>
+        <circle cx="306" cy="164" r="13" fill="#fde2e2" stroke="#c53030" stroke-width="1.8" />
+        <text x="306" y="169" font-size="13" font-weight="bold" text-anchor="middle" fill="#c53030">3</text>
+        <!-- 12 -> 3, 4 -> 2, 2 -->
+        <line x1="367" y1="129" x2="352" y2="154" stroke="#4a5568" stroke-width="1.5" />
+        <line x1="383" y1="129" x2="398" y2="154" stroke="#4a5568" stroke-width="1.5" />
+        <circle cx="352" cy="164" r="13" fill="#fde2e2" stroke="#c53030" stroke-width="1.8" />
+        <text x="352" y="169" font-size="13" font-weight="bold" text-anchor="middle" fill="#c53030">3</text>
+        <circle cx="398" cy="164" r="13" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5" />
+        <text x="398" y="169" font-size="13" text-anchor="middle" fill="#222">4</text>
+        <line x1="390" y1="175" x2="376" y2="198" stroke="#4a5568" stroke-width="1.5" />
+        <line x1="406" y1="175" x2="420" y2="198" stroke="#4a5568" stroke-width="1.5" />
+        <circle cx="376" cy="206" r="13" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="376" y="211" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">2</text>
+        <circle cx="420" cy="206" r="13" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="420" y="211" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">2</text>
+
+        <!-- Path C: Vertical L-division -->
+        <text x="540" y="48" font-size="12" font-weight="bold" text-anchor="middle" fill="#2f855a">경로 ③ 세로 나눗셈</text>
+        <g font-family="D2Coding, monospace" font-size="15">
+          <text x="498" y="78" fill="#1e4e8c" font-weight="bold">2</text>
+          <path d="M 516 62 L 516 84 L 580 84" fill="none" stroke="#333" stroke-width="1.5" />
+          <text x="542" y="78" fill="#222">72</text>
+
+          <text x="498" y="106" fill="#1e4e8c" font-weight="bold">2</text>
+          <path d="M 516 90 L 516 112 L 580 112" fill="none" stroke="#333" stroke-width="1.5" />
+          <text x="542" y="106" fill="#222">36</text>
+
+          <text x="498" y="134" fill="#1e4e8c" font-weight="bold">2</text>
+          <path d="M 516 118 L 516 140 L 580 140" fill="none" stroke="#333" stroke-width="1.5" />
+          <text x="542" y="134" fill="#222">18</text>
+
+          <text x="498" y="162" fill="#c53030" font-weight="bold">3</text>
+          <path d="M 516 146 L 516 168 L 580 168" fill="none" stroke="#333" stroke-width="1.5" />
+          <text x="550" y="162" fill="#222">9</text>
+
+          <text x="550" y="190" fill="#c53030" font-weight="bold">3</text>
+        </g>
+        <text x="540" y="216" font-size="12" font-weight="bold" text-anchor="middle" fill="#2f855a">모두 2³ × 3² (유일!)</text>
+      </svg>
+      <div class="caption">가지치기와 세로 나눗셈 어떤 경로를 택해도 소인수 2가 3개, 3이 2개로 유일하게 결정된다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 1 · 소인수분해와 '제곱수 만들기' 대표 응용</strong>
+      <p><strong>문제</strong>: \(72\)에 가장 작은 자연수 \(a\)를 곱하여 어떤 자연수 \(b\)의 제곱(\(b^2\))이 되게 하려 한다. \(a\)와 \(b\)의 값을 구하시오.</p>
+      <ol>
+        <li><strong>소인수분해</strong>: \(72 = 2^3 \times 3^2\)</li>
+        <li><strong>제곱수의 조건 확인</strong>: 어떤 자연수의 제곱 \((p^m \times q^n)^2 = p^{2m} \times q^{2n}\)은 <strong>모든 소인수의 지수가 짝수</strong>여야 합니다.</li>
+        <li><strong>부족한 소인수 채우기</strong>: \(3^2\)의 지수는 이미 짝수(\(2\))이지만, \(2^3\)의 지수 \(3\)은 홀수이므로 \(2\)를 적어도 한 번 더 곱해야 합니다. 따라서 가장 작은 \(a = \mathbf{2}\)!</li>
+        <li><strong>\(b\) 구하기</strong>:
+          $$ 72 \times 2 = (2^3 \times 3^2) \times 2 = 2^4 \times 3^2 = (2^2 \times 3)^2 = 12^2 $$
+          따라서 \(b = \mathbf{12}\)입니다. (확장: 두 번째로 작은 자연수는 \(2 \times 2^2 = 8\), 세 번째는 \(2 \times 3^2 = 18\), 일반적으로 \(a = 2 \times k^2\) 꼴!)
+        </li>
+      </ol>
+    </div>
+
+    <h2>약수의 개수와 약수의 합 공식 유도</h2>
+    <p>
+      소인수분해의 진짜 위력은 <strong>모든 약수를 빠짐없이, 중복 없이 생성하는 격자 구조</strong>에서 드러납니다.
+      먼저 소수의 거듭제곱 \(p^a\) 하나의 약수를 살펴봅시다. 예를 들어 \(2^3 = 8\)의 약수는 \(1, 2, 2^2, 2^3\)으로 \(3\)개가 아니라 <strong>\(3 + 1 = 4\)개</strong>입니다.
+      지수에 <strong>\(+1\)</strong>이 붙는 이유는 \(1 (= 2^0)\)을 선택하는 경우(소인수 \(2\)를 \(0\)번 고르는 경우)까지 포함하기 때문입니다!
+    </p>
+    <p>
+      이제 \(72 = 2^3 \times 3^2\)의 약수는 \(2^3\)의 약수 \(\{1, 2, 2^2, 2^3\}\) 중 하나와 \(3^2\)의 약수 \(\{1, 3, 3^2\}\) 중 하나를 짝지어 곱한 결과와 1대1로 완벽하게 일치합니다.
+    </p>
+
+    <table class="divisor-grid">
+      <caption>\(72 = 2^3 \times 3^2\)의 모든 약수를 생성하는 \(4 \times 3\) 격자 표 (총 12개)</caption>
+      <thead>
+        <tr>
+          <th>\(\times\)</th>
+          <th>\(1\)</th>
+          <th>\(2^1 (=2)\)</th>
+          <th>\(2^2 (=4)\)</th>
+          <th>\(2^3 (=8)\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>\(1\)</th>
+          <td>\(1\)</td>
+          <td>\(2\)</td>
+          <td>\(4\)</td>
+          <td>\(8\)</td>
+        </tr>
+        <tr>
+          <th>\(3^1 (=3)\)</th>
+          <td>\(3\)</td>
+          <td>\(6\)</td>
+          <td>\(12\)</td>
+          <td>\(24\)</td>
+        </tr>
+        <tr>
+          <th>\(3^2 (=9)\)</th>
+          <td>\(9\)</td>
+          <td>\(18\)</td>
+          <td>\(36\)</td>
+          <td>\(72\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>공식 유도 · 약수의 개수와 약수의 합</strong>
+      <p>자연수 \(N\)이 서로 다른 소수 \(p, q, r\)에 대하여 \(N = p^a \times q^b \times r^c\)로 소인수분해될 때:</p>
+      <ol>
+        <li><strong>약수의 개수</strong>: \(p\)를 고르는 방법 \((a+1)\)가지(\(0\)개~\(a\)개), \(q\)를 고르는 방법 \((b+1)\)가지, \(r\)을 고르는 방법 \((c+1)\)가지를 독립적으로 조합하므로
+          $$ \text{(약수의 개수)} = (a + 1)(b + 1)(c + 1) $$
+          예: \(72 = 2^3 \times 3^2 \implies (3+1)(2+1) = 4 \times 3 = 12\)개.
+        </li>
+        <li><strong>약수의 합 (분배법칙 유도!)</strong>: 위 격자 표의 12개 칸을 모두 더할 때, 가로줄마다 \(1, 3, 3^2\)을 공통인수로 묶어 분배법칙으로 정리하면
+          $$ \begin{aligned} (1 + 2 + 2^2 + 2^3) &amp;+ 3(1 + 2 + 2^2 + 2^3) + 3^2(1 + 2 + 2^2 + 2^3) \\ &amp;= (1 + 2 + 2^2 + 2^3)(1 + 3 + 3^2) \\ &amp;= (1 + 2 + 4 + 8)(1 + 3 + 9) = 15 \times 13 = 195 \end{aligned} $$
+          일반적으로 \(N = p^a \times q^b\)의 약수의 총합은 다음과 같습니다:
+          $$ \text{(약수의 합)} = (1 + p + p^2 + \cdots + p^a)(1 + q + q^2 + \cdots + q^b) $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 거듭제곱, 소인수분해 유일성, 약수의 개수와 합</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "\(2^3\)과 \(2 \times 3\)은 왜 다른가요? \(2\)를 \(3\)번 더하는 것과 \(3\)번 곱하는 것을 구분해 볼까요?", "\(72 = 2^3 \times 3^2\)의 약수가 왜 \(3 \times 2 = 6\)개가 아니라 \((3+1)(2+1) = 12\)개일까요? '+1'은 도대체 어디서 튀어나왔을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>지수의 +1 누락 또는 밑이 합성수인 채 공식 적용</strong>(\(36 = 4 \times 9 = 2^2 \times 9^1 \to (2+1)(1+1) = 6\)개 오답!): 공식의 전제 조건이 <em>"서로 다른 소수의 거듭제곱"</em>임을 강조하고, 격자 표를 한 번 직접 채워 보게 하면 \(1\)(0번 선택)이 빠질 수 없다는 사실이 몸으로 체득됩니다. ② <strong>소인수 표기 오류</strong>: \(72 = 2^3 \times 3^2\)의 소인수를 "\(2^3, 3^2\)"라고 적는 오답이 잦습니다. "소인수는 <em>소수인</em> 인수이므로 \(8(=2^3)\)은 소수가 아니다!"라고 즉시 교정합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 격자 표를 '분식집 세트 메뉴'에 비유합니다. 떡볶이(안 시킴, 1인분, 2인분, 3인분 → 4가지)와 튀김(안 시킴, 1인분, 2인분 → 3가지)의 조합이 \(4 \times 3 = 12\)가지이며, 둘 다 '안 시킴'을 고른 것이 바로 약수 \(1\)입니다. 약수의 합은 격자 표의 3행 합을 각각 묶어 분배법칙으로 한 줄로 접어 보이는 판서가 가장 인상적입니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 지수가 \(0\)일 때 \(p^0 = 1\)이라는 직관은 고등학교 대수(지수 확장)의 복선이며, 약수 개수 공식은 중2 경우의 수(곱의 법칙), 약수의 합 공식은 고등학교 등비수열의 합으로 직접 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "약수의 개수가 3개인 자연수의 특징은?"(\(p^2\) 꼴), "약수의 개수가 홀수인 자연수의 특징은?"(완전제곱수! 모든 지수가 짝수여야 \(a+1\)이 모두 홀수가 되어 곱이 홀수!) 같은 역추론 문항은 상위권 사고력을 크게 키워 줍니다.</li>
+      </ul>
+    </details>
+
+    <h2>최대공약수·최소공배수와 활용 — 초5-1과의 연결 및 차이</h2>
+    <p>
+      초등학교 5학년 1학기에서 배운 공약수·최대공약수(GCD), 공배수·최소공배수(LCM)를 이제 <strong>소인수분해</strong>의 렌즈로 다시 바라봅시다.
+      먼저 두 수의 공통 약수 구조에서 가장 중요한 개념인 <em>서로소(coprime)</em>를 정확히 정의합니다.
+    </p>
+    <ul>
+      <li><em>서로소(coprime / relatively prime)</em>: 최대공약수가 <strong>\(1\)뿐인 두 자연수</strong>. 예: \(8\)과 \(9\), \(14\)와 \(15\).</li>
+      <li><strong>함정 경보</strong>: 서로소는 "두 수가 모두 소수"라는 뜻이 <strong>절대 아닙니다!</strong> \(8 = 2^3\)과 \(9 = 3^2\)은 둘 다 합성수이지만 공통 소인수가 없어 최대공약수가 \(1\)이므로 서로소입니다. (참고: 서로 다른 두 소수는 항상 서로소이고, 연속한 두 자연수 \(n\)과 \(n+1\)도 항상 서로소이며, \(1\)은 모든 자연수와 서로소입니다.)</li>
+    </ul>
+
+    <h3>소인수분해로 GCD·LCM 구하기 원리</h3>
+    <p>
+      두 수 \(A = 2^3 \times 3^2 \times 5\)와 \(B = 2^2 \times 3^3 \times 7\)을 비교해 봅시다.
+    </p>
+    <ul>
+      <li><strong>최대공약수(\(G\))</strong>: \(A\)와 \(B\)를 <em>동시에 나눌 수 있는 가장 큰 수</em>이므로, 두 수에 <strong>공통으로 들어 있는 소인수만</strong> 골라 지수가 <strong>작거나 같은 쪽(\(\min\))</strong>을 택합니다.
+        $$ G = 2^{\min(3,2)} \times 3^{\min(2,3)} = 2^2 \times 3^2 = 36 $$
+        (\(5\)는 \(B\)에 없고, \(7\)은 \(A\)에 없으므로 공통 약수에 들어갈 수 없습니다. 즉 \(5^0, 7^0\)을 고른 것과 같습니다!)
+      </li>
+      <li><strong>최소공배수(\(L\))</strong>: \(A\)와 \(B\)의 배수가 되려면 두 수를 <em>모두 품어야 하는 가장 작은 수</em>이므로, 등장하는 <strong>모든 소인수(공통 + 비공통)</strong>를 모으고 지수가 <strong>크거나 같은 쪽(\(\max\))</strong>을 택합니다.
+        $$ L = 2^{\max(3,2)} \times 3^{\max(2,3)} \times 5^1 \times 7^1 = 2^3 \times 3^3 \times 5 \times 7 = 7560 $$
+      </li>
+      <li><strong>핵심 성질 복습</strong>: 두 수의 <strong>공약수 = 최대공약수의 약수</strong>, 두 수의 <strong>공배수 = 최소공배수의 배수</strong>!</li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>핵심 정리 · 두 자연수 \(A, B\)와 최대공약수 \(G\), 최소공배수 \(L\)의 관계</strong>
+      <p>두 자연수 \(A, B\)의 최대공약수를 \(G\)라 하면, 서로소인 두 자연수 \(a, b\)에 대하여 \(A = aG\), \(B = bG\)로 쓸 수 있습니다. 이때 최소공배수는 \(L = abG\)이므로,</p>
+      $$ A \times B = (aG) \times (bG) = G \times (abG) = G \times L $$
+      <p><strong>주의(세 수에 대한 오적용 금지!)</strong>: 세 수 \(A, B, C\)에서는 \(A \times B \times C = G \times L\)이 성립하지 <strong>않습니다</strong>! 반례: \(2, 4, 6\)의 곱은 \(48\)이지만 \(G = 2,\; L = 12\)로 \(G \times L = 24 \neq 48\)입니다.</p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>초5-1 방식 vs 중1-1 소인수분해 방식 비교</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>초5-1 방식 (세로 ㄴ자 나눗셈)</th>
+          <th>중1-1 방식 (소인수분해 지수 비교)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>핵심 절차</strong></td>
+          <td>공약수로 계속 나누어 왼쪽 곱 = \(G\), ㄴ자 전체 곱 = \(L\)</td>
+          <td>각 수를 소인수분해 → \(G\)는 공통 소인수의 \(\min\) 지수, \(L\)은 전체 소인수의 \(\max\) 지수</td>
+        </tr>
+        <tr>
+          <td><strong>장점</strong></td>
+          <td>작은 두 수(\(24, 36\))에서 계산이 매우 빠름</td>
+          <td>큰 수·이미 소인수분해된 수·미지수 지수 문제에 압도적, 공약수 개수(\((a+1)(b+1)\)) 즉시 계산</td>
+        </tr>
+        <tr>
+          <td><strong>세 수에서의 함정</strong></td>
+          <td><strong>치명적 주의</strong>: \(G\)는 <em>세 수 모두</em>의 공약수로만 나누고, \(L\)은 <em>어느 두 수</em>의 공약수로도 끝까지 나누어야 함!</td>
+          <td>두 수든 세 수든 네 수든 원리(\(\min / \max\))가 100% 동일하여 절차 혼동 없음</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>최대공약수·최소공배수 문장제 활용 판별 전략</h3>
+    <table class="striped all-td-left">
+      <caption>실생활 문장제에서 GCD vs LCM 구별하기</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>최대공약수(GCD) 활용</th>
+          <th>최소공배수(LCM) 활용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>사고 방향</strong></td>
+          <td>주어진 큰 양을 <strong>작게 나누거나 쪼개기</strong> (결과 \(\le\) 주어진 수)</td>
+          <td>주어진 작은 양을 <strong>반복해 크게 쌓거나 맞추기</strong> (결과 \(\ge\) 주어진 수)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 상황</strong></td>
+          <td>① 사탕·초콜릿을 <em>가능한 한 많은</em> 학생에게 똑같이 나누기<br>② 직사각형 벽을 <em>가장 큰</em> 정사각형 타일로 빈틈없이 채우기<br>③ 도로 둘레에 <em>가장 넓은</em> 일정 간격으로 가로수 심기</td>
+          <td>① 간격이 다른 두 버스가 <em>다시 동시에</em> 출발하는 시각<br>② 직육면체 벽돌을 쌓아 <em>가장 작은</em> 정육면체 만들기<br>③ 맞물린 두 톱니바퀴가 <em>처음 상태로</em> 다시 만나는 회전수</td>
+        </tr>
+        <tr>
+          <td><strong>나머지 변형</strong></td>
+          <td>"\(a\)를 나누면 \(r\)이 남고, \(b\)를 나누면 \(s\)가 부족하다"<br>→ <strong>\((a - r)\)과 \((b + s)\)의 공약수</strong> (단, \(r\)보다 커야 함!)</td>
+          <td>① 나머지가 모두 \(r\)로 같음 → <strong>\((\text{공배수}) + r\)</strong><br>② 부족한 수가 모두 \(k\)로 같음 → <strong>\((\text{공배수}) - k\)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>예제 2 · 최대공약수 활용 (나머지·부족분 처리)</strong>
+      <p><strong>문제</strong>: 사탕 \(75\)개와 초콜릿 \(106\)개를 가능한 한 많은 학생에게 똑같이 나누어 주었더니, 사탕은 \(3\)개가 남고 초콜릿은 \(2\)개가 부족하였다. 학생은 최대 몇 명인가?</p>
+      <ol>
+        <li><strong>나누어떨어지는 양으로 조정</strong>:
+          · 사탕은 \(3\)개가 남았으므로 실제로 나누어 준 개수는 \(75 - 3 = 72\)개.<br>
+          · 초콜릿은 \(2\)개가 부족하므로 딱 맞게 나누어 주려면 \(106 + 2 = 108\)개가 필요.
+        </li>
+        <li><strong>소인수분해로 최대공약수 구하기</strong>:
+          \(72 = 2^3 \times 3^2\), \(108 = 2^2 \times 3^3 \implies G = 2^2 \times 3^2 = \mathbf{36}\)명!
+        </li>
+        <li><strong>검산 및 조건 확인</strong>: 나머지(\(3\))보다 학생 수(\(36\))가 크므로 성립! (학생 \(36\)명에게 사탕 \(2\)개씩 주면 \(72\)개 쓰고 \(3\)개 남음, 초콜릿 \(3\)개씩 주려면 \(108\)개 필요해 \(2\)개 부족.)</li>
+      </ol>
+      <strong>예제 3 · 최소공배수 활용 (직육면체 쌓기와 정육면체)</strong>
+      <p><strong>문제</strong>: 가로 \(12\text{ cm}\), 세로 \(15\text{ cm}\), 높이 \(18\text{ cm}\)인 직육면체 모양의 벽돌을 빈틈없이 쌓아 가능한 한 작은 정육면체를 만들 때, 한 모서리의 길이와 필요한 벽돌의 개수는?</p>
+      <ol>
+        <li><strong>한 모서리의 길이 = 세 변의 최소공배수</strong>:
+          \(12 = 2^2 \times 3\), \(15 = 3 \times 5\), \(18 = 2 \times 3^2 \implies L = 2^2 \times 3^2 \times 5 = \mathbf{180\text{ cm}}\).
+        </li>
+        <li><strong>필요한 벽돌의 개수 (합이 아니라 곱!)</strong>:
+          가로 \(180 \div 12 = 15\)줄, 세로 \(180 \div 15 = 12\)줄, 높이 \(180 \div 18 = 10\)층이므로
+          $$ 15 \times 12 \times 10 = \mathbf{1800\text{개}} $$
+          (주의: \(15 + 12 + 10 = 37\)개로 더하는 오답이 매우 흔합니다!)
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 서로소, 소인수분해 GCD·LCM, 문장제 핵심 처방</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "초등 5학년 때 ㄴ자 나눗셈으로 최대공약수를 구했는데, 중학교에서 굳이 소인수분해로 다시 구하는 이유는 무엇일까요?", "최대공약수에는 '최대'라는 말이 들어가는데 왜 지수는 오히려 '작은 쪽'을 고르고, 최소공배수는 '최소'인데 왜 지수는 '큰 쪽'을 고를까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"최대=큰 지수, 최소=작은 지수" 언어적 혼동</strong>: 가장 빈번한 오답입니다! "<em>공약수</em>는 두 수 모두를 나눌 수 있어야 하므로 욕심내서 큰 지수를 고르면 작은 쪽을 못 나눈다(교집합·안전선), <em>공배수</em>는 두 수 모두를 품어야 하므로 큰 지수를 골라야 넉넉히 품는다(합집합)"라고 의미를 대비시킵니다. ② <strong>문장제 키워드 맹신</strong>: 문제에 "가장 작은"이라는 말이 있다고 무조건 LCM이 아닙니다! "가장 적은 타일 개수"는 반대로 <em>타일 한 변의 길이가 가장 클 때(GCD)</em>입니다. 반드시 "구하려는 대상이 쪼개는 것인가, 쌓는 것인가"의 물리적 크기로 판별하게 훈련합니다. ③ <strong>세 수의 ㄴ자 나눗셈 LCM 오류</strong>: 예컨대 \(12, 15, 18\)을 \(3\)으로 나누어 \(4, 5, 6\)이 되었을 때 세 수의 공약수가 없다며 거기서 멈추어 \(L = 3 \times 4 \times 5 \times 6 = 360\)을 쓰는 실수가 쏟아집니다. \(4\)와 \(6\)을 \(2\)로 한 번 더 나누어야 \(180\)이 됨을 소인수분해 결과와 비교해 교정합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 두 수의 소인수분해를 레고 블록 꾸러미로 판서합니다. 철수(\(2\)블록 3개, \(3\)블록 2개, \(5\)블록 1개)와 영희(\(2\)블록 2개, \(3\)블록 3개, \(7\)블록 1개)가 "둘 다 똑같이 만들 수 있는 가장 큰 로봇 = GCD(\(2^2 \times 3^2\))", "두 사람의 로봇을 다 조립해 전시하려면 최소한 사야 하는 부품 세트 = LCM(\(2^3 \times 3^3 \times 5 \times 7\))"으로 비유하면 단번에 이해됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 초5-1 약분·통분과 직결되며, 후속으로 중3·고등 다항식의 최대공약수·최소공배수(인수분해로 공통인수·최소공배식 찾기)와 정확히 동일한 대수적 구조를 공유합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "분수 \(\frac{A}{n}\)와 \(\frac{B}{n}\)을 모두 자연수로 만드는 가장 큰 자연수 \(n\)"(GCD), "두 분수 \(\frac{a}{b}, \frac{c}{d}\)에 각각 곱하여 자연수가 되게 하는 가장 작은 기약분수 \(\frac{q}{p}\)"(분자 \(q = \text{LCM}(b, d)\), 분모 \(p = \text{GCD}(a, c)\))는 심화 평가의 단골이므로 기약분수 확인 단계까지 꼼꼼히 지도하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 정수와 유리수 -->
+    <!-- ===================================================================== -->
+    <h1>정수와 유리수</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">초등 연계 선수개념 및 성취기준 · <var>9수01-03</var> <var>9수01-04</var> <var>9수01-05</var></span>
+      <ul>
+        <li><strong>초등 1~6학년 자연수·분수·소수</strong>: \(0\)과 양수 범위의 크기 비교, 통분과 약분, 대분수·가분수·소수 변환.</li>
+        <li><strong>초등 5학년 1학기 자연수의 혼합 계산</strong>: 괄호 → 곱셈·나눗셈 → 덧셈·뺄셈의 연산 우선순위.</li>
+        <li><strong>초등 6학년 2학기 분수의 나눗셈</strong>: 나누기를 '뒤집어 곱하기'(역수 곱셈의 원형)로 바꾸는 원리.</li>
+        <li><strong>중1-1의 혁명적 도약</strong>: 초등의 수는 '크기(얼마나 많은가)'만 표현했지만, 중1에서는 기준점 \(0\)을 중심으로 <strong>'방향(어느 쪽인가)'</strong>을 뜻하는 부호(\(+, -\))가 수 자체에 결합합니다. 이제 \(3 - 5\)도 계산 가능한 세계로 열립니다!</li>
+      </ul>
+    </div>
+
+    <h2>양수·음수 도입 맥락과 수체계 분류</h2>
+    <p>
+      초등 수학에서는 "작은 수에서 큰 수를 뺄 수 없다"(\(3 - 5 = ?\))고 배웠습니다.
+      그러나 실제 삶에서는 기준점을 중심으로 <strong>서로 반대되는 성질을 가진 두 방향의 양</strong>이 끊임없이 등장합니다.
+      예를 들어 어는점(\(0^\circ\text{C}\))을 기준으로 영상 \(5^\circ\text{C}\)와 영하 \(5^\circ\text{C}\), 해수면(\(0\text{ m}\))을 기준으로 해발 \(300\text{ m}\)와 해저 \(300\text{ m}\), 수입 \(+5000\)원과 지출 \(-5000\)원, 동쪽 \(+2\text{ km}\)와 서쪽 \(-2\text{ km}\)를 하나의 수 체계로 통일해 표현하기 위해 <em>양의 부호(\(+\))</em>와 <em>음의 부호(\(-\))</em>를 도입합니다.
+    </p>
+    <ul>
+      <li><em>양수(positive number)</em>: \(0\)보다 큰 수 (양의 부호 \(+\)를 붙인 수, 보통 \(+\)는 생략 가능).</li>
+      <li><em>음수(negative number)</em>: \(0\)보다 작은 수 (음의 부호 \(-\)를 붙인 수, \(-\)는 <strong>절대 생략 불가!</strong>).</li>
+      <li><strong>기준점 \(0\)</strong>: 양수도 아니고 음수도 아닙니다.</li>
+    </ul>
+
+    <h3>정수와 유리수의 정의 및 수체계 분류</h3>
+    <ul>
+      <li><em>정수(integer)</em>: <strong>양의 정수(자연수: \(+1, +2, +3, \dots\))</strong>, <strong>\(0\)</strong>, <strong>음의 정수(\(-1, -2, -3, \dots\))</strong>를 통틀어 정수라 합니다.</li>
+      <li><em>유리수(rational number)</em>: 분자와 분모가 모두 정수이고 <strong>분모가 \(0\)이 아닌 분수 \(\dfrac{a}{b}\) (\(a, b\)는 정수, \(b \neq 0\))</strong> 꼴로 나타낼 수 있는 수!</li>
+      <li><strong>용어 바로 알기</strong>: '유리수(有理數)'는 영단어 <em>rational number</em>의 번역인데, 여기서 <em>rational</em>은 '이성적(이치가 있음)'이 아니라 <strong>ratio(비율, 분수)</strong>에서 유래했습니다. 즉, 유리수는 문자 그대로 <strong>'두 정수의 비율(분수)로 나타낼 수 있는 수'</strong>입니다!</li>
+      <li><strong>포함 관계 핵심</strong>: 모든 정수는 분모가 \(1\)인 분수(\(-4 = \frac{-4}{1},\; 0 = \frac{0}{1},\; 3 = \frac{3}{1}\))로 나타낼 수 있으므로 <strong>모든 정수는 유리수</strong>입니다. 또한 \(-\frac{6}{3} = -2\)처럼 약분했을 때 분모가 \(1\)이 되는 분수도 '정수가 아닌 유리수'가 아니라 <strong>정수</strong>입니다!</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>중학교 1학년 정수와 유리수 수체계 분류표</caption>
+      <thead>
+        <tr>
+          <th>대분류</th>
+          <th>중분류</th>
+          <th>세부 분류</th>
+          <th>구체적인 예 (약분 함정 주의!)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="4"><strong>유리수</strong><br>\(\dfrac{a}{b}\)<br>(\(a, b\): 정수,<br>\(b \neq 0\))</td>
+          <td rowspan="3"><strong>정수</strong></td>
+          <td>양의 정수 (자연수)</td>
+          <td>\(+1,\; +2,\; 5,\; +\dfrac{8}{2}(=4),\; 3.0(=3)\)</td>
+        </tr>
+        <tr>
+          <td>\(0\)</td>
+          <td>\(0,\; \dfrac{0}{5}(=0)\) (양수도 음수도 아님!)</td>
+        </tr>
+        <tr>
+          <td>음의 정수</td>
+          <td>\(-1,\; -2,\; -7,\; -\dfrac{9}{3}(=-3)\)</td>
+        </tr>
+        <tr>
+          <td colspan="2"><strong>정수가 아닌 유리수</strong><br>(기약분수로 나타냈을 때 분모가 \(1\)이 아닌 수)</td>
+          <td>양의 유리수 중: \(+\dfrac{1}{2},\; 0.3\left(=\dfrac{3}{10}\right),\; \dfrac{7}{3}\)<br>음의 유리수 중: \(-\dfrac{3}{4},\; -1.25\left(=-\dfrac{5}{4}\right),\; -\dfrac{10}{3}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="유리수 정수 자연수 수체계 포함 관계 벤 다이어그램">
+        <rect x="0" y="0" width="640" height="210" fill="#ffffff" />
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#222">수체계 포함 관계: 자연수 ⊂ 정수 ⊂ 유리수 (그리고 중3에서 만날 바깥 세계 '무리수')</text>
+        <!-- Outer: Rational -->
+        <rect x="24" y="38" width="446" height="156" rx="16" fill="#edf2f7" stroke="#2b6cb0" stroke-width="2" />
+        <text x="40" y="60" font-size="14" font-weight="bold" fill="#1e4e8c">유리수 (Rational: 정수/정수 꼴)</text>
+        <text x="330" y="76" font-size="12" fill="#2b6cb0" font-weight="bold">정수가 아닌 유리수</text>
+        <text x="332" y="98" font-size="12" fill="#444">1/2,  -3/4,  0.7</text>
+        <text x="332" y="120" font-size="12" fill="#444">-2.5,  +7/3</text>
+        <!-- Middle: Integers -->
+        <rect x="42" y="72" width="272" height="108" rx="12" fill="#d9eaf7" stroke="#2f855a" stroke-width="2" />
+        <text x="56" y="94" font-size="13" font-weight="bold" fill="#276749">정수 (Integer)</text>
+        <text x="204" y="114" font-size="12" fill="#276749" font-weight="bold">0, 음의 정수</text>
+        <text x="206" y="136" font-size="12" fill="#222">0, -1, -2</text>
+        <text x="206" y="156" font-size="12" fill="#222">-6/2(=-3)</text>
+        <!-- Inner: Natural -->
+        <rect x="58" y="106" width="134" height="60" rx="10" fill="#fefcbf" stroke="#b7791f" stroke-width="2" />
+        <text x="72" y="128" font-size="12" font-weight="bold" fill="#975a16">자연수 (양의 정수)</text>
+        <text x="72" y="150" font-size="12" fill="#222">1, 2, 3, 8/2(=4)</text>
+        <!-- Outside preview: Irrational -->
+        <rect x="488" y="38" width="132" height="156" rx="12" fill="#fff5f5" stroke="#c53030" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="554" y="64" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">중3 예고: 무리수</text>
+        <text x="554" y="88" font-size="11" text-anchor="middle" fill="#666">(분수 꼴 불가)</text>
+        <text x="554" y="118" font-size="14" font-weight="bold" text-anchor="middle" fill="#c53030">π = 3.14159…</text>
+        <text x="554" y="144" font-size="14" font-weight="bold" text-anchor="middle" fill="#c53030">√2 = 1.4142…</text>
+        <text x="554" y="174" font-size="11" text-anchor="middle" fill="#666">순환하지 않는</text>
+        <text x="554" y="188" font-size="11" text-anchor="middle" fill="#666">무한소수</text>
+      </svg>
+      <div class="caption">정수는 유리수의 부분집합이며, 초등에서 배운 원주율 π는 중1에서 아직 유리수가 아닌 수(무리수)로 구분된다.</div>
+    </div>
+
+    <h2>수직선과 절댓값의 기하적 의미, 대소 관계</h2>
+    <p>
+      모든 유리수는 직선 위의 한 점으로 정확하게 대응시킬 수 있습니다. 기준이 되는 점 <strong>원점 \(O\)</strong>에 \(0\)을 대응시키고, 오른쪽으로 양수, 왼쪽으로 음수를 눈금 간격에 맞춰 대응시킨 직선을 <em>수직선(number line)</em>이라 합니다.
+    </p>
+    <ul>
+      <li><em>절댓값(absolute value, \(|a|\))</em>: 수직선 위에서 <strong>원점(\(0\))으로부터 어떤 수 \(a\)를 나타내는 점까지의 거리</strong>!</li>
+      <li><strong>절댓값의 핵심 성질 4가지</strong>:
+        <ol>
+          <li>거리이므로 절댓값은 <strong>항상 \(0\) 이상</strong>이다(\(|a| \ge 0\)). 절댓값이 가장 작은 수는 \(0\)이다(\(|0| = 0\)).</li>
+          <li>부호를 떼어낸 크기와 같다: \(|+3| = 3\), \(|-3| = 3\), \(\left|-\frac{5}{2}\right| = \frac{5}{2}\).</li>
+          <li>\(0\)이 아닌 양수 \(k\)에 대해 절댓값이 \(k\)인 수는 <strong>\(+k\)와 \(-k\)의 2개</strong>가 원점에 대칭으로 존재한다.</li>
+          <li><strong>문자 대수식 표현(중3·고1 직결!)</strong>:
+            $$ |a| = \begin{cases} a &amp; (a \ge 0) \\ -a &amp; (a &lt; 0) \end{cases} $$
+            주의: \(a &lt; 0\)일 때 \(-a\)는 음수가 아니라 '음수에 마이너스를 한 번 더 붙여 만든 양수'입니다! (예: \(a = -3\)이면 \(-a = -(-3) = +3\).)
+          </li>
+        </ol>
+      </li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 190" width="640" height="190" role="img" aria-label="수직선 위 절댓값의 기하적 의미와 대소 관계">
+        <rect x="0" y="0" width="640" height="190" fill="#ffffff" />
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#222">수직선과 절댓값: 오른쪽일수록 크고, 원점까지의 거리가 절댓값이다</text>
+        <!-- Direction banner -->
+        <line x1="120" y1="46" x2="520" y2="46" stroke="#2f855a" stroke-width="2" />
+        <polygon points="520,46 510,41 510,51" fill="#2f855a" />
+        <text x="320" y="41" font-size="12" font-weight="bold" text-anchor="middle" fill="#2f855a">오른쪽으로 갈수록 수가 커진다 ( -5 &lt; -3 &lt; 0 &lt; +3 &lt; +5 )</text>
+        <!-- Number line -->
+        <line x1="30" y1="115" x2="610" y2="115" stroke="#222" stroke-width="2.2" />
+        <polygon points="610,115 600,110 600,120" fill="#222" />
+        <polygon points="30,115 40,110 40,120" fill="#222" />
+        <!-- Ticks -5 to +5, spacing 52, center x=320 -->
+        <g stroke="#222" stroke-width="1.5">
+          <line x1="60" y1="108" x2="60" y2="122" />
+          <line x1="112" y1="108" x2="112" y2="122" />
+          <line x1="164" y1="108" x2="164" y2="122" />
+          <line x1="216" y1="108" x2="216" y2="122" />
+          <line x1="268" y1="108" x2="268" y2="122" />
+          <line x1="320" y1="105" x2="320" y2="125" stroke-width="2.2" />
+          <line x1="372" y1="108" x2="372" y2="122" />
+          <line x1="424" y1="108" x2="424" y2="122" />
+          <line x1="476" y1="108" x2="476" y2="122" />
+          <line x1="528" y1="108" x2="528" y2="122" />
+          <line x1="580" y1="108" x2="580" y2="122" />
+        </g>
+        <!-- Labels -->
+        <g font-size="12" text-anchor="middle" fill="#222">
+          <text x="60" y="140" fill="#c53030" font-weight="bold">-5</text>
+          <text x="112" y="140">-4</text>
+          <text x="164" y="140" fill="#2b6cb0" font-weight="bold">-3</text>
+          <text x="216" y="140">-2</text>
+          <text x="268" y="140">-1</text>
+          <text x="320" y="140" font-weight="bold">0 (원점)</text>
+          <text x="372" y="140">+1</text>
+          <text x="424" y="140">+2</text>
+          <text x="476" y="140" fill="#2b6cb0" font-weight="bold">+3</text>
+          <text x="528" y="140">+4</text>
+          <text x="580" y="140">+5</text>
+        </g>
+        <!-- Points at -5, -3, +3 -->
+        <circle cx="60" cy="115" r="4.5" fill="#c53030" />
+        <circle cx="164" cy="115" r="4.5" fill="#2b6cb0" />
+        <circle cx="476" cy="115" r="4.5" fill="#2b6cb0" />
+        <!-- Distance arcs for |-3|=3 and |+3|=3 -->
+        <path d="M 164 106 Q 242 64 318 106" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="4,3" />
+        <text x="242" y="78" font-size="12" font-weight="bold" text-anchor="middle" fill="#2b6cb0">거리 = 3 (|-3|=3)</text>
+        <path d="M 322 106 Q 398 64 476 106" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="4,3" />
+        <text x="398" y="78" font-size="12" font-weight="bold" text-anchor="middle" fill="#2b6cb0">거리 = 3 (|+3|=3)</text>
+        <!-- Note about -5 vs -3 -->
+        <path d="M 60 152 Q 190 182 320 152" fill="none" stroke="#c53030" stroke-width="1.6" />
+        <text x="190" y="178" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">|-5|=5 &gt; |-3|=3 이지만, -5가 더 왼쪽이므로 -5 &lt; -3 !</text>
+      </svg>
+      <div class="caption">절댓값은 원점에서의 거리이며, 음수 영역에서는 절댓값이 클수록 원점에서 왼쪽으로 멀어지므로 수는 더 작아진다.</div>
+    </div>
+
+    <h3>대소 관계의 4대 원칙과 부등호 언어</h3>
+    <ol>
+      <li><strong>\((\text{음수}) &lt; 0 &lt; (\text{양수})\)</strong>: 양수는 항상 \(0\)보다 크고, 음수는 항상 \(0\)보다 작다.</li>
+      <li><strong>양수끼리의 비교</strong>: 절댓값이 클수록 크다. 예: \(+5 &gt; +2\).</li>
+      <li><strong>음수끼리의 비교</strong>: <strong>절댓값이 클수록 작다!</strong> (영하 \(5^\circ\text{C}\)가 영하 \(2^\circ\text{C}\)보다 더 춥고, 빚 \(5\)만 원이 빚 \(2\)만 원보다 더 적다!) 예: \(-5 &lt; -2\), \(-\frac{3}{4} &lt; -\frac{2}{3}\) (통분하면 \(-\frac{9}{12} &lt; -\frac{8}{12}\)).</li>
+      <li><strong>부등호 언어 주의</strong>: "\(a\)는 \(b\)보다 <em>크지 않다</em>"는 작거나 같다는 뜻이므로 \(a \le b\) (이하), "\(a\)는 \(b\)보다 <em>작지 않다</em>"는 크거나 같다는 뜻이므로 \(a \ge b\) (이상)입니다.</li>
+    </ol>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 음수 도입, 수체계 함정, 절댓값과 대소 관계</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "기온이 영상 3도에서 5도 떨어지면 몇 도가 될까요? 숫자 '2'만 써 놓으면 영상 2도인지 영하 2도인지 구별할 수 있을까요?", "절댓값이 큰 수가 항상 더 큰 수일까요? 반례를 찾아볼까요?", "\(-\frac{6}{3}\)은 분수 모양인데 '정수가 아닌 유리수'일까요, '정수'일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>기약분수 약분 누락으로 수체계 오분류</strong>: \(-\frac{6}{3}, +\frac{10}{5}\)를 분수 꼴이라는 이유만으로 정수가 아니라고 판단합니다. "변장한 정수를 찾아라! 반드시 <em>기약분수로 변장을 벗긴 뒤</em> 분류한다"는 규칙을 세워 줍니다. ② <strong>음수 분수 대소 비교 역전</strong>: \(-\frac{1}{2}\)과 \(-\frac{1}{3}\) 비교 시 \(2 &lt; 3\)만 보고 틀리기 쉽습니다. "먼저 양수처럼 통분해 \(\frac{3}{6} &gt; \frac{2}{6}\)을 비교하고, 음수니까 부등호를 뒤집는다(\(-\frac{3}{6} &lt; -\frac{2}{6}\))"의 2단계 절차를 정착시킵니다. ③ <strong>"\(-a\)는 항상 음수다" 오개념</strong>: \(a = -5\)를 대입해 \(-a = +5\)가 되는 반례를 즉시 제시해, 기호 `\(-\)`는 '음수 표지판'이 아니라 <strong>'부호를 반대로 뒤집는 연산자'</strong>임을 각인시킵니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 가로 수직선보다 먼저 <strong>세로 온도계(또는 엘리베이터 지상/지하 층)</strong>로 도입하면 "영하 5도가 영하 2도보다 아래에 있으므로 더 작다"는 직관이 즉각 형성됩니다. 그다음 온도계를 시계 방향으로 \(90^\circ\) 눕혀 표준 수직선으로 전환하는 판서가 매우 효과적입니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 절댓값의 거리 정의는 중3 제곱근(\(\sqrt{a^2} = |a|\)), 고등학교 절댓값 방정식·부등식(\(|x - 2| &lt; 3\) = "\(2\)로부터 거리가 \(3\) 미만인 점")까지 그대로 쓰이는 황금 개념입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "유리수 중에는 자연수가 아닌 정수가 있다", "서로 다른 두 유리수 사이에는 무수히 많은 유리수가 있다(조밀성 직관)" 같은 참/거짓 판별 문항으로 수체계 개념의 정밀도를 점검하세요. (주의: "서로 다른 두 <em>정수</em> 사이에는 항상 정수가 존재한다"는 거짓! 반례: \(1\)과 \(2\) 사이.)</li>
+      </ul>
+    </details>
+
+    <h2>정수와 유리수의 덧셈·뺄셈 원리</h2>
+    <p>
+      유리수의 덧셈은 수직선 위에서의 <strong>연속 이동</strong>(양수는 오른쪽, 음수는 왼쪽) 또는 <strong>자산(\(+\))과 빚(\(-\))의 합산</strong>으로 이해하면 공식이 저절로 도출됩니다.
+    </p>
+    <ul>
+      <li><strong>부호가 같은 두 수의 합</strong>: 같은 방향으로 이어 가므로 <strong>공통 부호</strong>를 붙이고 <strong>절댓값을 더한다</strong>.
+        예: \((-3) + (-5) = -(3 + 5) = -8\).</li>
+      <li><strong>부호가 다른 두 수의 합</strong>: 서로 반대 방향으로 상쇄(줄다리기)되므로 <strong>절댓값이 큰 쪽의 부호</strong>를 붙이고 <strong>절댓값의 차</strong>를 구한다.
+        예: \((+3) + (-5) = -(5 - 3) = -2\). (절댓값이 같고 부호가 반대인 두 수의 합은 \(0\): \((+3) + (-3) = 0\).)</li>
+      <li><strong>덧셈의 연산 법칙</strong>:
+        · <em>교환법칙</em>: \(a + b = b + a\)<br>
+        · <em>결합법칙</em>: \((a + b) + c = a + (b + c)\)<br>
+        → <strong>실전 효용</strong>: 여러 유리수를 더할 때 <strong>양수는 양수끼리, 음수는 음수끼리, 또는 분모가 같은 분수끼리</strong> 먼저 묶어 계산하면 통분 횟수와 부호 실수가 극적으로 줄어듭니다!</li>
+    </ul>
+
+    <h3>뺄셈의 원리 — 왜 \(-(-b) = +(+b)\)인가?</h3>
+    <p>
+      정수와 유리수의 뺄셈은 <strong>빼는 수의 부호를 바꾸어 덧셈으로 고쳐 계산</strong>합니다:
+      $$ a - (+b) = a + (-b), \qquad a - (-b) = a + (+b) $$
+      학생들이 가장 의아해하는 \(5 - (-3) = 5 + 3 = 8\)은 다음 3가지로 명쾌하게 설명할 수 있습니다.
+    </p>
+    <ol>
+      <li><strong>자산·부채(빚 탕감) 모델</strong>: 내 통장에 \(+5\)만 원이 있고 빚(\(-3\)만 원)을 기록한 차용증이 있었는데, 친구가 그 <strong>빚(\(-3\)만 원)을 찢어 없애 주면(\(-\))</strong> 내 순자산은 오히려 <strong>\(+3\)만 원 늘어나 \(+8\)만 원</strong>이 됩니다!</li>
+      <li><strong>덧셈의 역연산(검산) 증명</strong>: \(5 - (-3) = \square\)는 "\(\square\)에 \(-3\)을 더하면 \(5\)가 된다(\(\square + (-3) = 5\))"와 같은 뜻입니다. \(-3\)을 더해 \(5\)가 되는 수는 오직 \(8\)뿐입니다!</li>
+      <li><strong>온도 차이(거리) 직관</strong>: 영상 \(5^\circ\text{C}\)와 영하 \(3^\circ\text{C}\)의 기온 차이는 \(5 - (-3) = 8^\circ\text{C}\)입니다.</li>
+    </ol>
+
+    <h3>괄호가 생략된 식의 읽기 (3단원 '항' 개념의 직결 다리!)</h3>
+    <p>
+      매번 \((+3) + (-5) - (-2)\)처럼 괄호를 쓰는 것은 번거롭습니다. 뺄셈을 모두 덧셈으로 바꾼 뒤 <strong>덧셈 기호와 괄호를 생략</strong>하면 식이 훨씬 간결해집니다.
+    </p>
+    $$ (+3) + (-5) - (-2) = (+3) + (-5) + (+2) = 3 - 5 + 2 $$
+    <p>
+      이제부터 식 <code>-4 + 7 - 9</code>를 볼 때 "빼기" 연산이 뒤섞인 식이 아니라, <strong>\((-4)\), \((+7)\), \((-9)\)라는 부호 달린 세 수의 덧셈</strong>으로 읽는 눈을 길러야 합니다. 이 관점이 자리 잡으면 덧셈의 교환법칙으로 <code>-4 - 9 + 7 = -13 + 7 = -6</code>처럼 자유롭게 순서를 바꿀 수 있고, 곧바로 3단원 다항식의 '항' 개념으로 매끄럽게 연결됩니다.
+    </p>
+
+    <h2>정수와 유리수의 곱셈·나눗셈 — '음수 × 음수 = 양수' 3중 정당화</h2>
+    <p>
+      유리수의 곱셈은 두 수의 <strong>절댓값의 곱</strong>에 다음 부호 규칙을 붙여 계산합니다.
+    </p>
+
+    <table class="striped only-first-td-center">
+      <caption>유리수 곱셈의 부호 결정 규칙</caption>
+      <thead>
+        <tr>
+          <th>부호 조합</th>
+          <th>결과 부호</th>
+          <th>대표 예시</th>
+          <th>기억 핵심</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\((+) \times (+)\)</td>
+          <td><strong>\(+\)</strong></td>
+          <td>\((+3) \times (+2) = +6\)</td>
+          <td rowspan="2"><strong>같은 부호끼리 곱하면 \(+\)</strong></td>
+        </tr>
+        <tr>
+          <td>\((-) \times (-)\)</td>
+          <td><strong>\(+\)</strong></td>
+          <td>\((-3) \times (-2) = +6\)</td>
+        </tr>
+        <tr>
+          <td>\((+) \times (-)\)</td>
+          <td><em>\(-\)</em></td>
+          <td>\((+3) \times (-2) = -6\)</td>
+          <td rowspan="2"><strong>다른 부호끼리 곱하면 \(-\)</strong></td>
+        </tr>
+        <tr>
+          <td>\((-) \times (+)\)</td>
+          <td><em>\(-\)</em></td>
+          <td>\((-3) \times (+2) = -6\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      세 수 이상을 곱할 때는 먼저 <strong>음수의 개수</strong>만 세어 전체 부호를 한 번에 결정합니다: 음수가 <strong>짝수 개이면 \(+\)</strong>, <strong>홀수 개이면 \(-\)</strong>! (단, 곱하는 수 중에 \(0\)이 하나라도 있으면 결과는 무조건 \(0\)입니다.)
+    </p>
+
+    <h3>핵심 탐구 · 왜 '음수 × 음수 = 양수'인가? (3가지 완벽 설명)</h3>
+    <p>
+      중1 수학 전체에서 학생들이 가장 납득하기 어려워하는 명제가 바로 <strong>\((-3) \times (-2) = +6\)</strong>입니다. "빚 곱하기 빚이 왜 재산이 되나요?"라는 지극히 자연스러운 질문에 "그냥 외워"라고 답하면 수학에 대한 신뢰가 무너집니다. 이를 <strong>수직선(물리)</strong>, <strong>패턴(규칙성)</strong>, <strong>분배법칙(대수적 증명)</strong>의 3가지 층위로 완전히 해부해 봅시다.
+    </p>
+
+    <div class="proof-box">
+      <strong>설명 ① · 수직선(속도 × 시간) 물리 모델 — 직관적 이해</strong>
+      <p>
+        동서로 뻗은 도로(수직선) 위의 원점(\(0\))을 지금 시각(\(t = 0\))에 지나가는 자동차를 생각합시다.
+      </p>
+      <ul>
+        <li><strong>속도(\(v\))</strong>: 동쪽(오른쪽)으로 시속 \(3\text{ km}\)는 <strong>\(+3\)</strong>, 서쪽(왼쪽)으로 시속 \(3\text{ km}\)는 <strong>\(-3\)</strong>.</li>
+        <li><strong>시간(\(t\))</strong>: 지금으로부터 \(2\)시간 <em>후(미래)</em>는 <strong>\(+2\)</strong>, \(2\)시간 <em>전(과거)</em>은 <strong>\(-2\)</strong>.</li>
+        <li><strong>위치(\(= v \times t\))</strong>:
+          · \((+3) \times (+2) = +6\): 동쪽으로 가는 차의 \(2\)시간 후 위치 → 동쪽 \(6\text{ km}\) (\(+6\)).<br>
+          · \((-3) \times (+2) = -6\): 서쪽으로 가는 차의 \(2\)시간 후 위치 → 서쪽 \(6\text{ km}\) (\(-6\)).<br>
+          · \((+3) \times (-2) = -6\): 동쪽으로 가며 방금 원점을 지난 차의 \(2\)시간 전 위치 → 서쪽 \(6\text{ km}\) (\(-6\)).<br>
+          · <strong>\((-3) \times (-2) = +6\)</strong>: <strong>서쪽(\(-\))으로 달리면서 방금 원점을 지난 차는, \(2\)시간 전(\(-\))에는 어디에 있었을까?</strong> 동쪽에서 서쪽으로 달려왔으므로 \(2\)시간 전에는 반드시 <strong>동쪽 \(6\text{ km}\) 지점(\(+6\))</strong>에 있었습니다!
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 185" width="640" height="185" role="img" aria-label="수직선 속도 시간 모델로 보는 (-3) × (-2) = +6">
+        <rect x="0" y="0" width="640" height="185" fill="#ffffff" />
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#222">수직선 모델: 서쪽(-3 km/h)으로 달리는 차가 지금(t=0) 원점을 지났다면, 2시간 전(t=-2) 위치는?</text>
+        <!-- Number line -->
+        <line x1="35" y1="110" x2="605" y2="110" stroke="#222" stroke-width="2" />
+        <polygon points="605,110 595,105 595,115" fill="#222" />
+        <polygon points="35,110 45,105 45,115" fill="#222" />
+        <text x="52" y="132" font-size="11" fill="#c53030" font-weight="bold">서쪽 (-)</text>
+        <text x="588" y="132" font-size="11" text-anchor="end" fill="#2b6cb0" font-weight="bold">동쪽 (+)</text>
+        <!-- Ticks -6, -3, 0, +3, +6 -->
+        <g stroke="#333" stroke-width="1.5">
+          <line x1="120" y1="103" x2="120" y2="117" />
+          <line x1="220" y1="103" x2="220" y2="117" />
+          <line x1="320" y1="100" x2="320" y2="120" stroke-width="2.2" />
+          <line x1="420" y1="103" x2="420" y2="117" />
+          <line x1="520" y1="103" x2="520" y2="117" />
+        </g>
+        <g font-size="12" text-anchor="middle" fill="#222">
+          <text x="120" y="134">-6</text>
+          <text x="220" y="134">-3</text>
+          <text x="320" y="134" font-weight="bold">0 (현재 t=0)</text>
+          <text x="420" y="134">+3</text>
+          <text x="520" y="134" fill="#2f855a" font-weight="bold">+6 (2시간 전!)</text>
+        </g>
+        <!-- Motion arrow from +6 to 0 (westward, v = -3) -->
+        <path d="M 520 84 L 328 84" stroke="#c53030" stroke-width="2.5" />
+        <polygon points="324,84 335,78 335,90" fill="#c53030" />
+        <text x="424" y="75" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">서쪽으로 시속 3km 이동 (v = -3)</text>
+        <!-- Car markers -->
+        <circle cx="520" cy="110" r="6" fill="#2f855a" />
+        <circle cx="320" cy="110" r="6" fill="#222" />
+        <circle cx="120" cy="110" r="5" fill="#999" />
+        <path d="M 314 84 L 128 84" stroke="#999" stroke-width="1.8" stroke-dasharray="5,4" />
+        <polygon points="124,84 134,79 134,89" fill="#999" />
+        <text x="220" y="75" font-size="11" text-anchor="middle" fill="#666">2시간 후 (t=+2) → -6</text>
+        <!-- Result box -->
+        <text x="320" y="166" font-size="13" font-weight="bold" text-anchor="middle" fill="#2f855a">과거(t = -2)로 시간을 되감으면 동쪽(+6)에 있었다! ∴ (-3) × (-2) = +6</text>
+      </svg>
+      <div class="caption">방향(속도의 부호)과 시간(과거/미래의 부호)의 결합으로 (-3) × (-2) = +6이 자연스럽게 설명된다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>설명 ② · 귀납적 패턴(규칙성 연장) 모델 — 수의 연속적 질서</strong>
+      <p>
+        먼저 \((+3) \times (-2) = (-2) + (-2) + (-2) = -6\)임을 덧셈의 반복으로 확인합니다. 이제 앞의 수를 \(1\)씩 줄여 내려가며 결과의 패턴을 관찰합니다.
+      </p>
+      <blockquote>
+        (+3) × (-2) = -6<br>
+        (+2) × (-2) = -4   ← 앞 수가 1 줄어들면 결과는 +2씩 커진다!<br>
+        (+1) × (-2) = -2   ← +2 증가<br>
+        &nbsp;0&nbsp;&nbsp; × (-2) = &nbsp;0   ← +2 증가<br>
+        (-1) × (-2) = +2   ← 규칙이 유지되려면 반드시 +2!<br>
+        (-2) × (-2) = +4   ← +2 증가<br>
+        (-3) × (-2) = +6   ← +2 증가!
+      </blockquote>
+      <p>
+        만약 \((-1) \times (-2)\)를 \(-2\)로 정해 버리면, \(0\)을 지나면서 규칙(\(+2\)씩 증가)이 갑자기 꺾여 부서집니다. 수 체계의 규칙성을 끊김 없이 보존하려면 음수 × 음수는 반드시 양수여야 합니다.
+      </p>
+    </div>
+
+    <div class="proof-box">
+      <strong>설명 ③ · 분배법칙과 덧셈의 역원을 이용한 대수적 증명 (형식 불역의 원리)</strong>
+      <p>
+        수학에서 수 체계를 자연수에서 정수로 확장할 때는 기존 연산 법칙 — 특히 <strong>\(a \times 0 = 0\)</strong>과 <strong>분배법칙 \(a(b + c) = ab + ac\)</strong> — 이 깨지지 않고 그대로 유지되도록(한켈의 <em>형식 불역의 원리</em>) 약속합니다. 이 단 두 가지 법칙만으로 \((-3) \times (-2) = +6\)이 논리적 필연으로 증명됩니다!
+      </p>
+      <p><strong>[구체적 수치 증명]</strong> \((+2) + (-2) = 0\)의 양변에 \((-3)\)을 곱하면:</p>
+      $$ (-3) \times \bigl\{ (+2) + (-2) \bigr\} = (-3) \times 0 = 0 $$
+      <p>좌변에 분배법칙을 적용하면:</p>
+      $$ \underbrace{(-3) \times (+2)}_{-6} + (-3) \times (-2) = 0 $$
+      $$ (-6) + (-3) \times (-2) = 0 $$
+      <p>\(-6\)에 더해서 \(0\)이 되는 수(덧셈의 역원)는 <strong>오직 \(+6\)뿐</strong>이므로, 반드시 <strong>\((-3) \times (-2) = +6\)</strong>이어야 합니다!</p>
+      <p><strong>[일반 문자 증명]</strong> 양수 \(a, b\)에 대하여 \((-a)(b + (-b)) = (-a) \cdot 0 = 0 \implies -ab + (-a)(-b) = 0 \implies (-a)(-b) = +ab\).</p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>'음수 × 음수 = 양수' 3가지 정당화 방법 비교</caption>
+      <thead>
+        <tr>
+          <th>접근 방식</th>
+          <th>핵심 아이디어</th>
+          <th>수업상 장점</th>
+          <th>한계 / 보완점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 수직선(속도·시간)</strong></td>
+          <td>서쪽(\(-\)) 이동을 과거(\(-\))로 되감으면 동쪽(\(+\))</td>
+          <td>현실 세계 이미지가 선명해 직관적 거부감을 단번에 해소</td>
+          <td>구체적 비유이므로 순수 논리적 증명은 아님</td>
+        </tr>
+        <tr>
+          <td><strong>② 귀납적 패턴</strong></td>
+          <td>앞 수가 \(1\)씩 줄 때 \(+2\)씩 커지는 등차 패턴 연장</td>
+          <td>계산력이 약한 학생도 30초 만에 규칙을 스스로 발견 가능</td>
+          <td>"왜 규칙이 계속 유지되어야 하는가?"의 답은 ③이 제공</td>
+        </tr>
+        <tr>
+          <td><strong>③ 분배법칙 증명</strong></td>
+          <td>\(a \cdot 0 = 0\)과 분배법칙이 모순 없기 위한 유일한 결론</td>
+          <td>수학적 엄밀성 100%, '형식 불역의 원리'와 대수 구조 체득</td>
+          <td>추상도가 높아 ①·②로 직관을 연 뒤 마무리로 제시 권장</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>거듭제곱의 부호와 치명적인 괄호 함정</h3>
+    <div class="warn-box">
+      <strong>중1 시험 최다 실수 1위 · \((-2)^4\) vs \(-2^4\)</strong>
+      <ul>
+        <li><strong>\((-2)^4\)</strong>: 괄호 전체인 \((-2)\)를 4번 곱함 → \((-2) \times (-2) \times (-2) \times (-2) = \mathbf{+16}\).</li>
+        <li><strong>\(-2^4\)</strong>: 지수 \(4\)는 바로 왼쪽의 <strong>\(2\)에만</strong> 걸리고, 맨 앞의 마이너스는 곱한 뒤 붙임 → \(-(2 \times 2 \times 2 \times 2) = \mathbf{-16}\)!</li>
+        <li><strong>\((-2)^3\) vs \(-2^3\)</strong>: 홀수 제곱은 둘 다 \(-8\)로 결과가 우연히 같아지지만, 뜻은 여전히 다르며 <strong>짝수 제곱에서 부호가 정반대</strong>로 갈립니다!</li>
+        <li><strong>\(-(-2)^4\)</strong>: 먼저 \((-2)^4 = +16\)을 계산한 뒤 바깥 마이너스를 붙여 \(\mathbf{-16}\)! (바깥 마이너스와 안쪽 마이너스를 지수보다 먼저 합쳐 \((+2)^4\)로 바꾸면 절대 안 됩니다!)</li>
+      </ul>
+    </div>
+
+    <h3>역수와 유리수의 나눗셈, 그리고 혼합계산</h3>
+    <ul>
+      <li><em>역수(reciprocal)</em>: 두 수의 곱이 <strong>\(+1\)</strong>이 될 때, 한 수를 다른 수의 역수라 합니다.
+        · \(\frac{2}{3}\)의 역수는 \(\frac{3}{2}\) (\(\frac{2}{3} \times \frac{3}{2} = 1\)).<br>
+        · <strong>음수의 역수도 반드시 음수!</strong> \(-\frac{2}{3}\)의 역수는 \(-\frac{3}{2}\)입니다. (만약 \(+\frac{3}{2}\)를 곱하면 \(-1\)이 되어 \(+1\)이 안 됩니다!)<br>
+        · <strong>소수·대분수·정수의 역수</strong>: 먼저 분수(가분수)로 바꾼 뒤 뒤집습니다. 예: \(-0.4 = -\frac{2}{5} \to -\frac{5}{2}\), \(-5 = -\frac{5}{1} \to -\frac{1}{5}\).<br>
+        · <strong>\(0\)의 역수는 존재하지 않는다!</strong> 어떤 수를 \(0\)에 곱해도 \(0\)이지 \(1\)이 될 수 없기 때문입니다. 이것이 곧 <strong>\(0\)으로 나눌 수 없는 이유</strong>(\(a \div 0\) 정의 불가)와 직결됩니다.
+      </li>
+      <li><strong>나눗셈의 원리</strong>: 나누는 수의 <strong>역수를 곱하여</strong> 계산합니다(\(a \div b = a \times \frac{1}{b},\; b \neq 0\)). 따라서 나눗셈의 부호 규칙은 곱셈과 100% 동일합니다.</li>
+      <li><strong>유리수의 혼합계산 우선순위 5단계</strong>:
+        <ol>
+          <li><strong>거듭제곱</strong>을 가장 먼저 계산한다 (괄호 유무 철저히 확인!).</li>
+          <li><strong>괄호</strong>는 안쪽부터: 소괄호 \(( \; )\) → 중괄호 \(\{ \; \}\) → 대괄호 \([ \; ]\) 순서로 푼다.</li>
+          <li><strong>곱셈과 나눗셈</strong>: 나눗셈은 모두 역수 곱셈으로 고쳐 부호를 한 번에 정하고 대각선 약분을 먼저 수행한다.</li>
+          <li><strong>덧셈과 뺄셈</strong>을 마지막에 계산한다.</li>
+          <li>(보너스) 공통으로 곱해진 수가 보이면 <strong>분배법칙 \(ac + bc = (a + b)c\)</strong>을 역으로 묶어 계산량을 줄인다!</li>
+        </ol>
+      </li>
+    </ul>
+
+    <div class="example-box">
+      <strong>예제 1 · 정수와 유리수의 복합 혼합계산 (단계별 완벽 풀이)</strong>
+      <p>다음 식을 계산하시오:</p>
+      $$ 2 - \left[ \frac{3}{2} + \left\{ (-2)^2 - \left( -\frac{1}{3} \right) \div \frac{2}{9} \right\} \times \left(-\frac{1}{2}\right) \right] $$
+      <ol>
+        <li><strong>거듭제곱 &amp; 나눗셈을 역수 곱셈으로 변환</strong>: \((-2)^2 = +4\), \(\left(-\frac{1}{3}\right) \div \frac{2}{9} = \left(-\frac{1}{3}\right) \times \frac{9}{2} = -\frac{3}{2}\).</li>
+        <li><strong>중괄호 \(\{\;\}\) 계산</strong>:
+          $$ 4 - \left(-\frac{3}{2}\right) = 4 + \frac{3}{2} = \frac{11}{2} $$
+        </li>
+        <li><strong>대괄호 \([\;]\) 안의 곱셈 먼저 → 덧셈</strong>:
+          $$ \frac{11}{2} \times \left(-\frac{1}{2}\right) = -\frac{11}{4} \implies \frac{3}{2} + \left(-\frac{11}{4}\right) = \frac{6}{4} - \frac{11}{4} = -\frac{5}{4} $$
+        </li>
+        <li><strong>마지막 뺄셈</strong>:
+          $$ 2 - \left(-\frac{5}{4}\right) = 2 + \frac{5}{4} = \mathbf{\frac{13}{4}} $$
+        </li>
+      </ol>
+      <strong>예제 2 · 분배법칙으로 영리하게 계산하기</strong>
+      $$ 17 \times (-3.6) + 17 \times (-6.4) = 17 \times \bigl\{ (-3.6) + (-6.4) \bigr\} = 17 \times (-10) = \mathbf{-170} $$
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 유리수 사칙연산, '음수×음수=양수', 혼합계산 실수 처방</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "빚 3만 원을 탕감받으면 내 돈은 줄어드나요, 늘어나나요? 이걸 식으로 어떻게 쓸까요?", "음수 곱하기 음수가 양수라는 규칙을 '외우지 않고' 스스로 납득시킬 수 있는 방법은 몇 가지나 있을까요?", "\(-2^4\)과 \((-2)^4\)는 괄호 하나 차이인데 왜 답의 차이가 \(32\)나 벌어질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>덧셈·곱셈 부호 규칙 혼동</strong>(\((-3) + (-5) = +8\) 오답!): "마이너스 두 개면 플러스!"라고 무작정 외운 학생이 덧셈에도 곱셈 규칙을 적용해 버립니다. <em>"덧셈은 줄다리기(같은 팀끼리 합치면 같은 팀!), 곱셈·나눗셈만 방향 뒤집기(음수 짝수 개면 \(+\))"</em>로 두 규칙의 적용 무대를 선명하게 분리하세요. ② <strong>음수 역수에서 부호까지 뒤집기</strong>(\(-\frac{2}{3}\)의 역수를 \(+\frac{3}{2}\)로 씀): "역수는 곱해서 \(+1\)이 되어야 한다. \((-)\times(+)\)는 \(-1\)이므로 탈락!"이라는 정의 검산을 5초 습관으로 들입니다. ③ <strong>혼합계산 중 암산 건너뛰기</strong>: 부진 학생일수록 중간 식을 안 쓰고 머릿속으로 두 단계를 뭉개다 부호 실수를 합니다. <strong>"등호(=)를 세로로 줄 맞춰 한 줄에 연산 하나씩 내리기"</strong> 노트 작성법을 2주간 훈련하면 정답률이 수직 상승합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: \((-)\times(-)=(+)\) 수업의 황금 순서는 <strong>① 패턴 표(3분, 발견) → ② 수직선 자동차(5분, 직관적 납득) → ③ 분배법칙 증명(5분, 논리적 완성)</strong>입니다. 분배법칙 증명은 처음부터 문자로 쓰지 말고 \((-3) \times \{2 + (-2)\} = 0\) 구체 숫자로 먼저 보인 뒤 일반화하세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 괄호 생략 덧셈식(<code>-3 + 5 - 7</code>)과 분배법칙 역사용은 바로 다음 3단원 '동류항의 덧셈·뺄셈'과 '괄호 전개'의 직결 엔진입니다. 여기서 혼합계산이 흔들리면 중1~고3 대수 전체에서 잔실수가 발목을 잡습니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 단순 연산 30문제 대신 "다음 풀이 과정에서 처음으로 틀린 줄을 찾고 올바르게 고치시오" 형식의 <strong>오류 찾기(Error Analysis)</strong> 문항을 활용하면 학생이 \(-2^4\), 나눗셈 순서(\(12 \div 2 \times 3\)), 뺄셈 부호 전환의 함정을 스스로 경계하게 됩니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 문자와 식 -->
+    <!-- ===================================================================== -->
+    <h1>문자와 식</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">초등 연계 선수개념 및 성취기준 · <var>9수02-01</var> <var>9수02-02</var> <var>9수02-03</var> <var>9수02-04</var></span>
+      <ul>
+        <li><strong>초등 1~4학년 미지수 식</strong>: 모르는 수를 \(\square\), \(\triangle\)로 놓고 덧셈·뺄셈·곱셈·나눗셈의 역관계로 '거꾸로 풀기'.</li>
+        <li><strong>초등 5학년 1학기 규칙과 대응</strong>: 두 양 사이의 대응 관계를 \(\square, \triangle\)를 사용한 식으로 표현하기.</li>
+        <li><strong>초등 6학년 2학기 비례식과 비례배분</strong>: 내항의 곱 = 외항의 곱으로 비례식 속 미지수 구하기.</li>
+        <li><strong>중1-1의 결정적 도약</strong>: 초등의 '거꾸로 계산하기(산술적 사고)'는 조건이 복잡해지면 한계에 부딪힙니다. 중1에서는 모르는 수를 문자 \(x\)로 두고 조건을 그대로 등식으로 번역한 뒤, <strong>등식의 성질과 이항</strong>으로 어떤 복잡한 문제도 자동 풀이하는 <strong>대수적 사고(방정식)</strong>로 진입합니다!</li>
+      </ul>
+    </div>
+
+    <h2>문자의 사용과 곱셈·나눗셈 기호 생략 규칙, 대입과 식의 값</h2>
+    <p>
+      수학에서 문자(\(x, y, a, b, n, \dots\))를 사용하는 이유는 세 가지입니다: ① 아직 모르는 특정 수(<strong>미지수</strong>), ② 상황에 따라 계속 변하는 수(<strong>변수</strong>), ③ 모든 수에 공통으로 성립하는 법칙과 공식(<strong>일반화</strong>, 예: 삼각형 넓이 \(\frac{1}{2}ah\)).
+      문자와 숫자가 섞인 식을 간결하고 오해 없이 쓰기 위해 전 세계 공통으로 다음 기호 생략 약속을 따릅니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>곱셈 기호(\(\times\))와 나눗셈 기호(\(\div\)) 생략의 7대 핵심 규칙</caption>
+      <thead>
+        <tr>
+          <th>규칙</th>
+          <th>원래 식</th>
+          <th>올바른 생략 표기</th>
+          <th>흔한 오답 및 주의 사항</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 수 \(\times\) 문자</strong></td>
+          <td>\(a \times 3\), \((-2) \times x\)</td>
+          <td>\(3a\), \(-2x\)</td>
+          <td>수는 반드시 문자 <strong>앞</strong>에! (<em>\(a3\) 오답</em>)</td>
+        </tr>
+        <tr>
+          <td><strong>② 문자 \(\times\) 문자</strong></td>
+          <td>\(c \times a \times b\)</td>
+          <td>\(abc\)</td>
+          <td>관례상 알파벳 순서대로 표기</td>
+        </tr>
+        <tr>
+          <td><strong>③ \(1\) 또는 \(-1\)의 곱</strong></td>
+          <td>\(1 \times x\), \((-1) \times y\)</td>
+          <td>\(x\), \(-y\)</td>
+          <td><strong>소수 \(0.1 \times x = 0.1x\)</strong>에서 \(1\)은 자릿수이므로 <em>절대 생략 금지!</em> (\(0.x\) 불가!)</td>
+        </tr>
+        <tr>
+          <td><strong>④ 같은 문자의 곱</strong></td>
+          <td>\(a \times a \times b \times a\)</td>
+          <td>\(a^3 b\)</td>
+          <td>거듭제곱으로 압축 (\(3a\)와 \(a^3\) 구별 필수!)</td>
+        </tr>
+        <tr>
+          <td><strong>⑤ 괄호가 있는 곱</strong></td>
+          <td>\((x + y) \times 3\)</td>
+          <td>\(3(x + y)\)</td>
+          <td>수나 단독 문자를 괄호 앞에 표기</td>
+        </tr>
+        <tr>
+          <td><strong>⑥ 수 \(\times\) 수</strong></td>
+          <td>\(2 \times 3\)</td>
+          <td>생략 <strong>불가</strong> (\(2 \times 3\) 또는 \(2 \cdot 3\))</td>
+          <td>\(23\)(이십삼)과 혼동되므로 숫자끼리는 \(\times\) 생략 금지!</td>
+        </tr>
+        <tr>
+          <td><strong>⑦ 나눗셈 \(\div\) 생략</strong></td>
+          <td>\(a \div b\) (\(b \neq 0\))</td>
+          <td>\(\dfrac{a}{b}\)</td>
+          <td>연속 나눗셈 순서 함정 주의! (아래 경고 박스 참조)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>연속 나눗셈·곱셈 결합 순서 함정!</strong>
+      <ul>
+        <li>\(a \div b \div c = a \times \frac{1}{b} \times \frac{1}{c} = \mathbf{\dfrac{a}{bc}}\) (왼쪽부터 차례로 계산!)</li>
+        <li>\(a \div (b \div c) = a \div \frac{b}{c} = a \times \frac{c}{b} = \mathbf{\dfrac{ac}{b}}\) (괄호 먼저 계산!)</li>
+        <li>\(a \div b \times c = a \times \frac{1}{b} \times c = \mathbf{\dfrac{ac}{b}}\) (주의: \(b \times c\)를 먼저 곱해 \(\frac{a}{bc}\)로 쓰는 오답 최다!)</li>
+      </ul>
+    </div>
+
+    <h3>대입과 식의 값</h3>
+    <p>
+      문자를 포함한 식에서 문자 대신 어떤 수를 바꾸어 넣는 것을 <em>대입(substitution)</em>이라 하며, 대입하여 계산한 결과를 <em>식의 값</em>이라 합니다.
+      대입에서는 <strong>① 생략되었던 \(\times\) 기호 되살리기</strong>, <strong>② 음수 대입 시 반드시 괄호 씌우기</strong>, <strong>③ 분모에 분수를 대입할 때는 \(\div\) 기호로 되돌려 역수 곱하기</strong>의 세 원칙만 지키면 실수가 사라집니다.
+    </p>
+
+    <div class="example-box">
+      <strong>예제 1 · 음수와 분수 대입 시 괄호·나눗셈 복원 전략</strong>
+      <ol>
+        <li>\(x = -2\)일 때, \(x^2\), \(-x^2\), \(-x\), \(3x - 1\)의 값:
+          · \(x^2 = (-2)^2 = \mathbf{+4}\) &nbsp;/&nbsp; \(-x^2 = -(-2)^2 = \mathbf{-4}\) &nbsp;/&nbsp; \(-x = -(-2) = \mathbf{+2}\)<br>
+          · \(3x - 1 = 3 \times (-2) - 1 = -6 - 1 = \mathbf{-7}\)
+        </li>
+        <li>\(x = -\frac{1}{3}\)일 때, \(\frac{6}{x} + 5\)의 값 (분모에 분수 대입!):
+          $$ \frac{6}{x} + 5 = 6 \div x + 5 = 6 \div \left(-\frac{1}{3}\right) + 5 = 6 \times (-3) + 5 = -18 + 5 = \mathbf{-13} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>다항식과 일차식의 용어 정리 및 덧셈·뺄셈</h2>
+    <p>
+      2단원에서 배운 '괄호 생략 덧셈식' 관점이 여기서 꽃을 피웁니다. 식 \(3x^2 - 5x + 7\)은 <strong>\(3x^2 + (-5x) + 7\)</strong>처럼 덧셈으로 연결된 덩어리들의 합으로 봅니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>다항식과 일차식 핵심 용어 완벽 사전 (기준 식: \(3x^2 - 5x + 7\), \(-\frac{2}{3}x + 4\))</caption>
+      <thead>
+        <tr>
+          <th>용어</th>
+          <th>엄밀한 정의</th>
+          <th>구체적 예시</th>
+          <th>치명적 주의 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><em>항 (term)</em></td>
+          <td>수 또는 문자의 곱만으로 이루어진 식 (덧셈으로 연결된 각 덩어리)</td>
+          <td>\(3x^2 - 5x + 7\)의 항:<br>\(3x^2,\; \mathbf{-5x},\; +7\)</td>
+          <td><strong>항 앞의 마이너스 부호까지 반드시 포함!</strong> (\(5x\)가 아니라 \(-5x\))</td>
+        </tr>
+        <tr>
+          <td><em>상수항</em></td>
+          <td>문자 없이 수만으로 이루어진 항</td>
+          <td>\(+7\), \(+4\)</td>
+          <td>상수항이 보이지 않으면(예: \(3x\)) 상수항은 \(0\)이다.</td>
+        </tr>
+        <tr>
+          <td><em>계수</em></td>
+          <td>문자를 포함한 항에서 문자에 곱해진 수</td>
+          <td>\(x^2\)의 계수: \(3\)<br>\(x\)의 계수: \(\mathbf{-5}\), \(-\frac{2}{3}\)</td>
+          <td>\(-x\)의 계수는 \(-1\), \(\frac{x}{4}\)의 계수는 \(\frac{1}{4}\) (부호·분모 누락 주의!)</td>
+        </tr>
+        <tr>
+          <td><em>항의 차수</em></td>
+          <td>한 항에서 문자가 곱해진 개수</td>
+          <td>\(3x^2 \to 2\)차, \(-5x \to 1\)차</td>
+          <td>\(0\)이 아닌 상수항의 차수는 \(0\)차 (문자 \(0\)번 곱함).</td>
+        </tr>
+        <tr>
+          <td><em>다항식 / 단항식</em></td>
+          <td><strong>다항식</strong>: 한 개 이상의 항의 합으로 이루어진 식<br><strong>단항식</strong>: 항이 딱 하나뿐인 다항식</td>
+          <td>다항식: \(3x^2 - 5x + 7\), \(4x\)<br>단항식: \(4x\), \(-7\)</td>
+          <td><strong>단항식도 다항식에 포함된다!</strong> (항이 1개 이상이므로)<br>주의: \(\dfrac{2}{x}\)는 분모에 문자가 있어 다항식이 <em>아님!</em></td>
+        </tr>
+        <tr>
+          <td><em>다항식의 차수</em></td>
+          <td>다항식을 이루는 각 항의 차수 중 <strong>가장 큰 차수</strong></td>
+          <td>\(3x^2 - 5x + 7 \to\) <strong>2차식</strong><br>\(-\frac{2}{3}x + 4 \to\) <strong>일차식</strong></td>
+          <td>차수가 \(1\)인 다항식을 <em>일차식(linear expression)</em>이라 한다. (\(0 \cdot x + 5 = 5\)는 상수항뿐이므로 일차식 아님!)</td>
+        </tr>
+        <tr>
+          <td><em>동류항</em></td>
+          <td><strong>문자도 같고 차수도 같은</strong> 항 (상수항끼리는 모두 동류항!)</td>
+          <td>\(3x\)와 \(-5x\) (동류항 O)<br>\(2x\)와 \(2x^2\) (차수 달라 X)<br>\(3x\)와 \(3y\) (문자 달라 X)</td>
+          <td>계수는 달라도 상관없다! 동류항끼리만 덧셈·뺄셈으로 하나로 합칠 수 있다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>일차식의 덧셈과 뺄셈 — 동류항과 분배법칙</h3>
+    <p>
+      동류항끼리 더하고 뺄 수 있는 진짜 수학적 이유는 바로 <strong>분배법칙</strong>입니다:
+      $$ 3x + 5x = (3 + 5)x = 8x, \qquad 3x - 5x = (3 - 5)x = -2x $$
+      반대로 \(3x + 5\)는 \(x\)가 공통인수가 아니므로 더 이상 묶어 \(8x\)로 만들 수 없습니다("사과 3개 + 500원"을 "사과 8개"로 합칠 수 없는 것과 같습니다!).
+      괄호가 있는 일차식은 <strong>분배법칙으로 괄호를 먼저 푼 뒤</strong>(특히 괄호 앞 음수 부호 분배 주의!) 동류항끼리 모읍니다.
+    </p>
+
+    <div class="example-box">
+      <strong>예제 2 · 일차식의 뺄셈과 분수 꼴 통분 (최다 오답 구간 완벽 방어!)</strong>
+      <ol>
+        <li><strong>괄호 앞 음수 분배</strong>:
+          $$ 2(3x - 1) - 3(x - 4) = 6x - 2 - 3x + 12 = (6 - 3)x + (-2 + 12) = \mathbf{3x + 10} $$
+          (주의: \(-3 \times (-4) = \mathbf{+12}\)! 뒷항 부호를 안 바꾸어 \(-12\)로 쓰는 오답이 가장 잦습니다.)
+        </li>
+        <li><strong>분수 꼴 일차식의 뺄셈(반드시 통분 + 분자 전체 괄호!)</strong>:
+          $$ \frac{2x - 1}{3} - \frac{x - 4}{2} = \frac{2(2x - 1) - 3(x - 4)}{6} = \frac{4x - 2 - 3x + 12}{6} = \mathbf{\frac{x + 10}{6}} \left(= \frac{1}{6}x + \frac{5}{3}\right) $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>절대 혼동 금지! · 일차식의 계산 vs 일차방정식의 풀이 (분모 처리)</strong>
+      <ul>
+        <li><strong>일차식(등호 \(=\) 없음)</strong>: \(\dfrac{2x - 1}{3} - \dfrac{x - 4}{2}\) → 등호가 없으므로 \(6\)을 곱해 분모를 없애면 식의 값이 \(6\)배로 변질됩니다! <strong>반드시 분모 \(6\)을 살려 두고 통분</strong>해야 합니다.</li>
+        <li><strong>일차방정식(등호 \(=\) 있음)</strong>: \(\dfrac{2x - 1}{3} - \dfrac{x - 4}{2} = 1\) → 양변이 같은 등식이므로 양변에 똑같이 \(6\)을 곱해 분모를 없애도 해가 변하지 않습니다(\(2(2x-1) - 3(x-4) = 6\))!</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 문자 기호 생략, 음수 대입, 다항식 용어와 분수 일차식</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "\(1 \times x\)에서 \(1\)은 생략하면서 왜 \(0.1 \times x\)에서는 \(1\)을 생략하면 안 될까요?", "\(3x + 5\)를 왜 \(8x\)라고 쓰면 안 될까요? \(x = 2\)를 대입해서 두 식의 값을 비교해 볼까요?", "분수가 들어 있는 일차식 \(\frac{x}{2} + \frac{x}{3}\)에 6을 곱해 \(3x + 2x = 5x\)라고 답하면 왜 틀릴까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>미완결 혐오(Closure Obstacles) — \(3x + 5 = 8x\) 오류</strong>: 초등에서 계산 결과는 늘 '하나의 숫자'로 끝났기 때문에, \(3x + 5\)처럼 연산 기호가 남아 있는 식을 미완성이라 느껴 억지로 합쳐 버립니다. \(x = 10\)을 대입해 \(35 \neq 80\) 반례를 보이고, "문자식은 그 자체로 완성된 <em>레시피(규칙)</em>다"라고 인식을 전환시켜 줍니다. ② <strong>\(\frac{x - 4}{2}\) 앞 마이너스 부호 누락</strong>: 분수선(괄호 역할!)을 무시하고 \(-3x - 12\)로 쓰는 실수가 쏟아집니다. "분수 막대 위에는 <strong>투명 괄호</strong>가 씌워져 있다!"고 시각화하며, 통분 전 모든 다항식 분자에 색펜으로 괄호를 먼저 치게 합니다. ③ <strong>\(-x\)의 계수/부호 오독</strong>: \(3x - y + 2\)의 항을 "\(3x, y, 2\)"로, \(y\)의 계수를 "\(1\)"로 쓰는 오답은 "부호는 언제나 <em>자기 오른쪽 항의 모자</em>다!"라는 슬로건으로 교정합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 다항식 용어는 하나의 문장 \(3x^2 - 5x + 7\)을 크게 판서한 뒤, 각 조각 아래 화살표를 달아 '항(모자 포함)', '계수', '차수', '상수항'을 한 화면에서 해부하는 <strong>식 해부도 판서</strong>가 가장 명료합니다. 동류항은 "같은 종류의 화폐/과일(사과 \(x\) vs 사과박스 \(x^2\) vs 동전 상수항)"로 비유합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 2단원의 괄호 생략 덧셈식과 분배법칙이 그대로 쓰이며, 후속으로 중2 다항식의 계산(지수법칙·단항식 곱셈), 중3 인수분해, 고1 다항식의 나눗셈의 직접적 문법이 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "다항식 \(ax^2 + 3x - 2x^2 + 5\)가 \(x\)에 대한 일차식이 되도록 하는 상수 \(a\)의 값은?"(\(a = 2\))처럼 동류항 정리 후 최고차항 소거 조건을 묻는 문항은 개념 이해도를 정확히 변별합니다.</li>
+      </ul>
+    </details>
+
+    <h2>등식의 성질, 방정식과 항등식, 이항의 원리</h2>
+    <p>
+      등호(\(=\))를 사용하여 두 수량이나 식이 같음을 나타낸 식을 <em>등식(equality)</em>이라 하며, 등호의 왼쪽을 <strong>좌변</strong>, 오른쪽을 <strong>우변</strong>, 둘을 통틀어 <strong>양변</strong>이라 합니다.
+      미지수 \(x\)를 포함한 등식은 \(x\)에 값을 넣었을 때 참·거짓이 어떻게 변하는지에 따라 <strong>방정식</strong>과 <strong>항등식</strong>으로 엄격히 나뉩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>방정식(Equation) vs 항등식(Identity) 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>방정식</th>
+          <th>항등식</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>정의</strong></td>
+          <td>미지수의 값에 따라 <strong>참이 되기도 하고 거짓이 되기도 하는</strong> 등식</td>
+          <td>미지수에 <strong>어떤 값을 대입하여도 항상 참이 되는</strong> 등식</td>
+        </tr>
+        <tr>
+          <td><strong>예시</strong></td>
+          <td>\(2x + 1 = 7\) (\(x = 3\)일 때만 참, \(x = 1\)이면 거짓)</td>
+          <td>\(2(x + 1) = 2x + 2\), \(3x + 2x = 5x\)</td>
+        </tr>
+        <tr>
+          <td><strong>좌·우변 구조</strong></td>
+          <td>정리했을 때 좌변과 우변이 서로 다름</td>
+          <td>정리했을 때 <strong>좌변과 우변의 모양이 완전히 일치</strong>(\(ax + b = cx + d \iff a = c,\; b = d\))</td>
+        </tr>
+        <tr>
+          <td><strong>목적</strong></td>
+          <td>참이 되게 하는 미지수의 값(<strong>해 / 근</strong>)을 구하는 것</td>
+          <td>식을 동치인 다른 모양으로 변형(전개·인수분해·통분)하는 것</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>등식의 성질 4가지 (양팔저울 원리)</h3>
+    <p>
+      수평을 이루고 있는 양팔저울의 양쪽 접시에 똑같은 조작을 하면 수평(등호)이 그대로 유지됩니다.
+    </p>
+    <div class="proof-box">
+      <strong>등식의 4가지 성질 (\(a = b\)일 때)</strong>
+      <ol>
+        <li><strong>덧셈</strong>: 양변에 같은 수를 더해도 등식은 성립한다. → \(a + c = b + c\)</li>
+        <li><strong>뺄셈</strong>: 양변에서 같은 수를 빼도 등식은 성립한다. → \(a - c = b - c\)</li>
+        <li><strong>곱셈</strong>: 양변에 같은 수를 곱해도 등식은 성립한다. → \(ac = bc\)</li>
+        <li><strong>나눗셈</strong>: 양변을 <strong>\(0\)이 아닌</strong> 같은 수로 나누어도 등식은 성립한다. → \(\dfrac{a}{c} = \dfrac{b}{c} \quad (\mathbf{c \neq 0})\)</li>
+      </ol>
+      <p>
+        <strong>왜 성질 ④에서 \(c \neq 0\) 조건이 필수인가?</strong>
+        만약 \(0\)으로 나누는 것을 허용하면, 참인 등식 \(0 \times 2 = 0 \times 5\)의 양변을 \(0\)으로 나누었을 때 <strong>\(2 = 5\)</strong>라는 치명적 모순이 탄생합니다!
+        같은 이유로 역명제 "\(ac = bc\)이면 \(a = b\)이다"는 <em>거짓</em>입니다(\(c = 0\)일 때 반례 \(0 \times 2 = 0 \times 5\), \(2 \neq 5\))!
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="양팔저울로 보는 등식의 성질과 이항의 원리">
+        <rect x="0" y="0" width="640" height="200" fill="#ffffff" />
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#222">양팔저울과 이항의 원리: x + 3 = 7 → 양변에서 3을 빼면 x = 7 - 3 = 4</text>
+
+        <!-- Left Scale: x + 3 = 7 -->
+        <g transform="translate(20, 42)">
+          <text x="125" y="12" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 원래 상태: x + 3 = 7</text>
+          <!-- Fulcrum -->
+          <polygon points="125,112 108,136 142,136" fill="#cbd5e0" stroke="#4a5568" stroke-width="1.5" />
+          <!-- Beam -->
+          <line x1="35" y1="112" x2="215" y2="112" stroke="#2d3748" stroke-width="3" />
+          <!-- Left pan -->
+          <line x1="35" y1="108" x2="95" y2="108" stroke="#2b6cb0" stroke-width="3" />
+          <rect x="40" y="76" width="26" height="30" rx="4" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+          <text x="53" y="96" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e4e8c">x</text>
+          <rect x="70" y="84" width="22" height="22" rx="3" fill="#fde2e2" stroke="#c53030" stroke-width="1.5" />
+          <text x="81" y="100" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">3</text>
+          <!-- Right pan -->
+          <line x1="155" y1="108" x2="215" y2="108" stroke="#2b6cb0" stroke-width="3" />
+          <rect x="160" y="76" width="26" height="30" rx="4" fill="#e6fffa" stroke="#2f855a" stroke-width="1.5" />
+          <text x="173" y="96" font-size="13" font-weight="bold" text-anchor="middle" fill="#276749">4</text>
+          <rect x="190" y="84" width="22" height="22" rx="3" fill="#fde2e2" stroke="#c53030" stroke-width="1.5" />
+          <text x="201" y="100" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">3</text>
+        </g>
+
+        <!-- Arrow -->
+        <g transform="translate(262, 102)">
+          <line x1="0" y1="18" x2="88" y2="18" stroke="#c53030" stroke-width="2.5" />
+          <polygon points="94,18 82,12 82,24" fill="#c53030" />
+          <text x="45" y="10" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">양변에서 -3</text>
+          <text x="45" y="36" font-size="11" text-anchor="middle" fill="#555">(등식의 성질 ②)</text>
+        </g>
+
+        <!-- Right Scale: x = 7 - 3 = 4 -->
+        <g transform="translate(370, 42)">
+          <text x="125" y="12" font-size="12" font-weight="bold" text-anchor="middle" fill="#2f855a">② 결과: x = 7 - 3 (= 4)</text>
+          <!-- Fulcrum -->
+          <polygon points="125,112 108,136 142,136" fill="#cbd5e0" stroke="#4a5568" stroke-width="1.5" />
+          <!-- Beam -->
+          <line x1="35" y1="112" x2="215" y2="112" stroke="#2d3748" stroke-width="3" />
+          <!-- Left pan -->
+          <line x1="35" y1="108" x2="95" y2="108" stroke="#2f855a" stroke-width="3" />
+          <rect x="52" y="76" width="26" height="30" rx="4" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+          <text x="65" y="96" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e4e8c">x</text>
+          <!-- Right pan -->
+          <line x1="155" y1="108" x2="215" y2="108" stroke="#2f855a" stroke-width="3" />
+          <rect x="172" y="76" width="26" height="30" rx="4" fill="#e6fffa" stroke="#2f855a" stroke-width="1.8" />
+          <text x="185" y="96" font-size="14" font-weight="bold" text-anchor="middle" fill="#276749">4</text>
+        </g>
+
+        <text x="320" y="191" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">좌변의 +3이 소거되고 우변에 -3이 나타나는 결과만 압축해 부른 이름이 바로 '이항(移項)'이다!</text>
+      </svg>
+      <div class="caption">이항은 등호를 넘어갈 때 부호가 저절로 바뀌는 마술이 아니라, 양변에 같은 수를 더하거나 빼는 등식의 성질 ①·②의 압축 표기다.</div>
+    </div>
+
+    <h3>이항(移項)의 진짜 원리</h3>
+    <p>
+      등식 \(x + 3 = 7\)을 풀 때 양변에서 \(3\)을 빼면 \(x + 3 - 3 = 7 - 3 \implies x = 7 - 3\)이 됩니다.
+      중간 과정(\(+3 - 3 = 0\))을 생략하고 결과만 보면 좌변의 항 \(+3\)이 부호가 바뀌어 우변으로 \(-3\)으로 건너간 것처럼 보입니다. 이를 <em>이항(transposition)</em>이라 합니다.
+    </p>
+    <ul>
+      <li><strong>핵심 구분</strong>: \(2x = 6\)에서 \(x = \frac{6}{2} = 3\)을 구할 때 \(2\)를 우변으로 옮기는 것은 이항이 아닙니다! \(2\)는 \(x\)에 <em>더해진 항</em>이 아니라 <em>곱해진 계수</em>이므로 <strong>등식의 성질 ④(양변을 \(2\)로 나누기)</strong>를 쓴 것입니다. (\(x = 6 - 2 = 4\)로 쓰면 치명적 오답!)</li>
+    </ul>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 등식의 성질, 방정식 vs 항등식, 이항의 원리</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "\(x + 3 = 7\)에서 \(+3\)이 등호를 건너가면 왜 마법처럼 \(-3\)으로 바뀔까요? 그럼 \(2x = 6\)에서 \(2\)도 등호를 건너가면 \(-2\)가 되어야 하지 않을까요?", "\(ac = bc\)이면 항상 \(a = b\)라고 말할 수 있을까요? 반례를 찾아볼까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>계수 이항 오류(\(2x = 6 \to x = 6 - 2 = 4\)) 또는 부호 반전 오류(\(-2x = 6 \to x = \frac{6}{2} = 3\))</strong>: 원인은 이항을 "등호 넘기면 무조건 부호 바꿈"이라는 기계적 암기로 익혔기 때문입니다. 등식의 성질 ①·②(덧셈·뺄셈 항 소거 = 이항)와 성질 ③·④(곱셈·나눗셈 계수 소거 = <strong>부호 유지한 채 역수 곱하기</strong>)를 칠판 좌우로 갈라 대비시키세요. ② <strong>\(-x = 5\)에서 멈추거나 \(-1\) 처리를 못함</strong>: 양변에 \(-1\)을 곱해 \(x = -5\)로 마무리하는 단계를 명시적으로 연습합니다. ③ <strong>등호 남용(연쇄 등호 오류)</strong>: 방정식 풀이에서 \(2x + 1 = 7 = 2x = 6 = x = 3\)처럼 등호를 가로로 줄줄이 잇는 습관은 수학적 거짓 식(\(7 = 6\))을 만듭니다. 반드시 <strong>한 줄에 등호 하나, 세로로 내려쓰기</strong>를 첫 시간부터 엄격히 지도하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 처음 3문제는 의도적으로 이항을 금지하고 양변 아래에 빨간 분필로 <code>-3  |  -3</code>을 직접 써서 풀게 한 뒤, "귀찮지? 어차피 왼쪽은 항상 \(0\)으로 지워지니까 오른쪽만 쓰기로 줄인 게 이항이야!"라고 <em>절차의 압축</em>으로 도입하면 오개념이 원천 차단됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 등식의 성질은 중2 일차부등식의 성질(음수를 곱하거나 나눌 때 부등호 방향 반전!)과 가장 날카롭게 대조되며, 연립방정식의 가감법과 고등학교 항등식(미정계수법)으로 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "등식 \((a - 2)x + 3 = 5x + b\)가 \(x\)에 대한 항등식일 때 \(a, b\)의 값은?"(\(a = 7,\; b = 3\))과 "등식 \(ax + 3 = 2x - 1\)이 \(x\)에 대한 <strong>일차방정식</strong>이 되기 위한 \(a\)의 조건은?"(\(a \neq 2\))을 한 쌍으로 출제하면 방정식·항등식·일차방정식의 경계가 명확해집니다.</li>
+      </ul>
+    </details>
+
+    <h2>일차방정식 풀이와 4대 핵심 활용 유형 (표 모델링 전략)</h2>
+    <p>
+      방정식의 모든 항을 좌변으로 이항하여 정리했을 때 <strong>\((x\text{에 대한 일차식}) = 0\)</strong>, 즉 <strong>\(ax + b = 0 \;(a \neq 0)\)</strong> 꼴로 나타나는 방정식을 \(x\)에 대한 <em>일차방정식(linear equation)</em>이라 합니다.
+    </p>
+
+    <h3>일차방정식 표준 풀이 5단계 알고리즘</h3>
+    <ol>
+      <li><strong>계수 정수화</strong>: 소수가 있으면 양변에 \(10, 100, \dots\)을, 분수가 있으면 양변에 분모의 최소공배수를 곱합니다. (<strong>주의</strong>: 분모가 없는 상수항·정수항에도 <em>빠짐없이</em> 곱해야 합니다!)</li>
+      <li><strong>괄호 풀기</strong>: 분배법칙으로 괄호를 전개합니다. (비례식 \(A : B = C : D\)는 초6-2 성질 \(AD = BC\)로 먼저 변환!)</li>
+      <li><strong>이항 및 동류항 정리</strong>: 미지수 \(x\)항은 좌변으로, 상수항은 우변으로 모아 \(ax = b\) 꼴로 정리합니다.</li>
+      <li><strong>계수로 나누기</strong>: 양변을 \(x\)의 계수 \(a\)로 나누어 \(x = \dfrac{b}{a}\)를 구합니다.</li>
+      <li><strong>검산</strong>: 구한 \(x\) 값을 <strong>처음 주어진 방정식</strong>의 좌변·우변에 대입해 참인지 확인합니다.</li>
+    </ol>
+
+    <div class="example-box">
+      <strong>예제 3 · 소수와 분수가 섞인 일차방정식 풀이</strong>
+      <p>방정식 \(0.3(x - 2) = \dfrac{x + 1}{2} - 1.5\)를 푸시오.</p>
+      <ol>
+        <li><strong>양변에 \(10\) 곱하기</strong> (정수·분수·소수 모두 한 번에 정수화! 우변의 \(-1.5\)에도 빠짐없이 \(\times 10\)):
+          $$ 3(x - 2) = 5(x + 1) - 15 $$
+        </li>
+        <li><strong>괄호 전개</strong>: \(3x - 6 = 5x + 5 - 15 \implies 3x - 6 = 5x - 10\)</li>
+        <li><strong>이항 및 정리</strong>: \(3x - 5x = -10 + 6 \implies -2x = -4\)</li>
+        <li><strong>양변을 \(-2\)로 나누기</strong>: \(x = \mathbf{2}\)</li>
+        <li><strong>검산</strong>: 좌변 \(= 0.3(2 - 2) = 0\), 우변 \(= \frac{2 + 1}{2} - 1.5 = 1.5 - 1.5 = 0\) (참!).</li>
+      </ol>
+    </div>
+
+    <h3>일차방정식 활용 — 문장제를 정복하는 '표(Table) 모델링' 4대 핵심 유형</h3>
+    <p>
+      많은 학생들이 식 계산은 잘하면서 활용 문장제 앞에서 멈춰 섭니다. 머릿속으로 식을 단번에 세우려 하기 때문입니다.
+      활용 문제 해결의 열쇠는 <strong>① 미지수 \(x\) 지정 → ② 조건을 표로 구조화 → ③ '보존되는 양' 또는 '일치하는 양'으로 등식 작성 → ④ 해의 현실 적합성 검증(자연수·양수·범위)</strong>의 4단계 표 모델링입니다.
+    </p>
+
+    <div class="example-box">
+      <strong>유형 ① · 거리·속력·시간 (거속시) — 따라잡기 문제</strong>
+      <p>
+        <strong>핵심 관계식</strong>: \(\text{거리} = \text{속력} \times \text{시간}\), \(\text{시간} = \dfrac{\text{거리}}{\text{속력}}\), \(\text{속력} = \dfrac{\text{거리}}{\text{시간}}\) (<em>단위 통일 최우선: 분↔시간, \(\text{m}\)↔\(\text{km}\)!</em>)
+      </p>
+      <p><strong>문제</strong>: 형이 집을 출발해 분속 \(60\text{ m}\)로 걸어간 지 \(10\)분 후에, 동생이 자전거를 타고 분속 \(160\text{ m}\)로 같은 길을 따라 출발하였다. 동생이 출발한 지 몇 분 후에 형을 따라잡는가?</p>
+      <p><strong>미지수 설정</strong>: 동생이 출발한 지 \(x\)분 후에 만난다고 놓는다. (만나는 순간 <strong>두 사람의 이동 거리가 같다!</strong>)</p>
+      <table class="striped">
+        <caption>거속시 따라잡기 문제 표 모델링</caption>
+        <thead>
+          <tr>
+            <th>대상</th>
+            <th>속력 (\(\text{m/분}\))</th>
+            <th>이동 시간 (\(\text{분}\))</th>
+            <th>이동 거리 (\(\text{m}\)) = 속력 \(\times\) 시간</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>형</strong></td>
+            <td>\(60\)</td>
+            <td>\(x + 10\) (10분 먼저 출발)</td>
+            <td>\(60(x + 10)\)</td>
+          </tr>
+          <tr>
+            <td><strong>동생</strong></td>
+            <td>\(160\)</td>
+            <td>\(x\)</td>
+            <td>\(160x\)</td>
+          </tr>
+        </tbody>
+      </table>
+      $$ 60(x + 10) = 160x \implies 60x + 600 = 160x \implies 100x = 600 \implies x = \mathbf{6\text{분 후}} $$
+      <p><strong>검산</strong>: 형은 \(16\)분 걸어 \(60 \times 16 = 960\text{ m}\), 동생은 \(6\)분 달려 \(160 \times 6 = 960\text{ m}\) 지점에서 정확히 만남! (확장 팁: 반대 방향 트랙 만남 → 거리 합 \(=\) 트랙 한 바퀴, 기차 터널 완전 통과 → 이동 거리 \(=\) 터널 길이 \(+\) 기차 길이!)</p>
+    </div>
+
+    <div class="example-box">
+      <strong>유형 ② · 소금물의 농도 — 소금의 양 보존 법칙</strong>
+      <p>
+        <strong>핵심 공식</strong>: \(\text{농도(\%)} = \dfrac{\text{소금의 양}}{\text{소금물의 양}} \times 100\), <strong>\(\text{소금의 양} = \dfrac{\text{농도}}{100} \times \text{소금물의 양}\)</strong><br>
+        <strong>절대 불변 원리</strong>: 두 소금물을 섞거나 물을 증발·추가해도 <strong>'소금의 총량'</strong>을 기준으로 등식을 세운다! (순수한 물의 농도는 \(0\%\), 순수한 소금의 농도는 \(100\%\)로 취급하면 모든 변형이 한 공식으로 통합!)
+      </p>
+      <p><strong>문제</strong>: \(6\%\)의 소금물 \(200\text{ g}\)에 \(12\%\)의 소금물 \(x\text{ g}\)을 섞어서 \(8\%\)의 소금물을 만들려고 한다. \(12\%\)의 소금물은 몇 \(\text{g}\)을 섞어야 하는가?</p>
+      <table class="striped">
+        <caption>소금물 농도 혼합 문제 표 모델링</caption>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>\(6\%\) 소금물</th>
+            <th>\(12\%\) 소금물</th>
+            <th>섞은 후 (\(8\%\) 소금물)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>농도 (\(\%\))</strong></td>
+            <td>\(6\)</td>
+            <td>\(12\)</td>
+            <td>\(8\)</td>
+          </tr>
+          <tr>
+            <td><strong>소금물의 양 (\(\text{g}\))</strong></td>
+            <td>\(200\)</td>
+            <td>\(x\)</td>
+            <td>\(200 + x\)</td>
+          </tr>
+          <tr>
+            <td><strong>소금의 양 (\(\text{g}\))</strong></td>
+            <td>\(\dfrac{6}{100} \times 200\)</td>
+            <td>\(\dfrac{12}{100} \times x\)</td>
+            <td>\(\dfrac{8}{100}(200 + x)\)</td>
+          </tr>
+        </tbody>
+      </table>
+      $$ \frac{6}{100} \times 200 + \frac{12}{100} x = \frac{8}{100}(200 + x) $$
+      <p>양변에 \(100\)을 곱해 분모를 없애면: \(1200 + 12x = 1600 + 8x \implies 4x = 400 \implies x = \mathbf{100\text{ g}}\).</p>
+      <p><strong>검산</strong>: 총 소금 \(12 + 12 = 24\text{ g}\), 총 소금물 \(300\text{ g}\), 농도 \(\frac{24}{300} \times 100 = 8\%\) (일치!). (참고: 물 \(x\text{ g}\) 증발 시 → 소금물 양은 \((200 - x)\text{ g}\), 소금 양은 변함없음!)</p>
+    </div>
+
+    <div class="example-box">
+      <strong>유형 ③ · 원가·정가·할인·이익 — 기준 금액 전환 추적</strong>
+      <p>
+        <strong>용어 사슬</strong>: <strong>원가(\(x\))</strong> → \(a\%\) 이익 붙여 <strong>정가 \(x\left(1 + \frac{a}{100}\right)\)</strong> → 정가에서 \(b\%\) 할인해 <strong>판매가 \((\text{정가}) \times \left(1 - \frac{b}{100}\right)\)</strong> → <strong>실제 이익 \(=\) 판매가 \(-\) 원가</strong>.<br>
+        <strong>반직관 주의</strong>: "원가에서 \(20\%\) 올려 정가를 정하고 정가에서 \(20\%\) 할인하면 본전이다?" → <em>거짓!</em> \(1.2x \times 0.8 = 0.96x\)로 오히려 \(4\%\) 손해입니다. 할인의 기준은 원가가 아니라 <strong>정가</strong>이기 때문입니다!
+      </p>
+      <p><strong>문제</strong>: 어떤 물건의 원가에 \(30\%\)의 이익을 붙여 정가를 정한 뒤, 세일 기간에 정가에서 \(10\%\) 할인하여 팔았더니 \(3400\)원의 이익을 얻었다. 이 물건의 원가는 얼마인가?</p>
+      <table class="striped">
+        <caption>원가·정가·판매가·이익 단계별 표 모델링</caption>
+        <thead>
+          <tr>
+            <th>단계</th>
+            <th>원가</th>
+            <th>정가 (원가 \(+30\%\))</th>
+            <th>판매가 (정가 \(-10\%\))</th>
+            <th>이익 (판매가 \(-\) 원가)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>금액 (원)</strong></td>
+            <td>\(x\)</td>
+            <td>\(x \times 1.3 = 1.3x\)</td>
+            <td>\(1.3x \times 0.9 = 1.17x\)</td>
+            <td>\(1.17x - x = 0.17x\)</td>
+          </tr>
+        </tbody>
+      </table>
+      $$ 0.17x = 3400 \implies 17x = 340000 \implies x = \mathbf{20000\text{원}} $$
+      <p><strong>검산</strong>: 원가 \(20000\)원 → 정가 \(26000\)원 → \(10\%\)(\(2600\)원) 할인 판매가 \(23400\)원 → 실제 이익 \(23400 - 20000 = 3400\)원!</p>
+    </div>
+
+    <div class="example-box">
+      <strong>유형 ④ · 일률 (전체 일의 양을 \(1\)로 놓기)</strong>
+      <p>
+        <strong>핵심 전략</strong>: 전체 일의 양이 구체적으로 주어지지 않을 때는 <strong>전체 일의 양을 \(1\)</strong>로 설정합니다. 혼자 끝내는 데 \(A\)일 걸리는 사람의 하루 일률(작업 속도)은 <strong>\(\dfrac{1}{A}\)</strong>입니다!
+      </p>
+      <p><strong>문제</strong>: 어떤 일을 완성하는 데 A는 혼자 하면 \(12\)일, B는 혼자 하면 \(18\)일이 걸린다. 이 일을 A가 혼자 먼저 \(2\)일 동안 한 뒤, 나머지를 A와 B가 함께 일하여 완성하였다. 두 사람이 함께 일한 날수는 며칠인가?</p>
+      <table class="striped">
+        <caption>일률 문제 표 모델링 (전체 일의 양 = 1)</caption>
+        <thead>
+          <tr>
+            <th>작업자</th>
+            <th>하루에 하는 일의 양 (일률)</th>
+            <th>일한 날수</th>
+            <th>각자 완성한 일의 양</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A</strong></td>
+            <td>\(\dfrac{1}{12}\)</td>
+            <td>\(2 + x\)일 (먼저 2일 + 함께 \(x\)일)</td>
+            <td>\(\dfrac{2 + x}{12}\)</td>
+          </tr>
+          <tr>
+            <td><strong>B</strong></td>
+            <td>\(\dfrac{1}{18}\)</td>
+            <td>\(x\)일 (함께 \(x\)일)</td>
+            <td>\(\dfrac{x}{18}\)</td>
+          </tr>
+        </tbody>
+      </table>
+      $$ \frac{2 + x}{12} + \frac{x}{18} = 1 $$
+      <p>양변에 \(12\)와 \(18\)의 최소공배수 \(36\)을 곱하면: \(3(2 + x) + 2x = 36 \implies 6 + 5x = 36 \implies 5x = 30 \implies x = \mathbf{6\text{일}}\).</p>
+      <p><strong>검산</strong>: A는 총 \(8\)일(\(\frac{8}{12} = \frac{2}{3}\)), B는 \(6\)일(\(\frac{6}{18} = \frac{1}{3}\)) → 합 \(\frac{2}{3} + \frac{1}{3} = 1\) (완성!).</p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>일차방정식 활용 4대 유형 총정리 비교표</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>등식의 핵심 축 (보존량/일치량)</th>
+          <th>표의 3~4열 구조</th>
+          <th>최다 실수 경보</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>거속시</strong></td>
+          <td>왕복 시간 합, 따라잡기 거리 일치, 반대 방향 거리 합</td>
+          <td>속력 · 시간 · 거리</td>
+          <td>분과 시간 단위 혼용 (\(30\text{분} = \frac{1}{2}\text{시간}\), \(0.3\text{시간}\) 아님!)</td>
+        </tr>
+        <tr>
+          <td><strong>농도</strong></td>
+          <td><strong>소금의 양 합 = 섞은 후 소금의 양</strong></td>
+          <td>농도 · 소금물 · 소금</td>
+          <td>농도끼리 바로 더함(\(6\% + 12\% = 18\%\) 절대 불가!)</td>
+        </tr>
+        <tr>
+          <td><strong>원가·정가</strong></td>
+          <td><strong>판매가 \(-\) 원가 \(=\) 이익</strong></td>
+          <td>원가 · 정가 · 판매가 · 이익</td>
+          <td>할인 금액을 정가가 아닌 원가 기준으로 계산함</td>
+        </tr>
+        <tr>
+          <td><strong>일률</strong></td>
+          <td><strong>각자 한 일의 양의 합 \(= 1\)</strong></td>
+          <td>1일 일률 · 일한 날수 · 한 일</td>
+          <td>혼자 걸린 일수를 바로 더해 평균을 냄(\(\frac{12+18}{2}\) 오답!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 일차방정식 활용 '표 모델링' 지도와 단위·기준량 오개념 처방</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "30분은 몇 시간일까요? 0.3시간일까요, 0.5시간일까요?", "6% 소금물과 12% 소금물을 섞으면 18%로 더 짜질까요, 아니면 6%와 12% 사이의 농도가 될까요?", "원가 10000원짜리를 20% 올렸다가 20% 할인하면 다시 10000원이 될까요? 직접 계산해 볼까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>시간 단위 십진 변환 오류(\(1\)시간 \(30\)분 \(= 1.3\)시간)</strong>: 시계는 60진법임을 강조하고 <strong>"분 → 시간은 무조건 \(\div 60\) 분수 꼴(\(\frac{30}{60} = \frac{1}{2}\))로!"</strong> 규칙을 고정합니다. ② <strong>구하려는 값을 \(x\)로 놓기만 고집하다 식이 꼬이는 경우</strong>: 의자 배정 문제("한 의자에 4명씩 앉으면 5명이 남고, 5명씩 앉으면 마지막 의자에 2명만 앉고 빈 의자 1개")처럼 <em>학생 수</em>를 묻더라도 <strong>의자 개수</strong>를 \(x\)로 놓아야 식이 압도적으로 쉬워집니다. "미지수 \(x\)를 구한 뒤 문제 마지막 줄('무엇을 구하시오')에 형광펜을 쳐서 최종 답으로 환산하는 습관"을 길러 주세요. ③ <strong>방정식 분모 제거 시 정수항 누락</strong>: \(\frac{x}{2} + 1 = \frac{x}{3}\)에 \(6\)을 곱해 \(3x + 1 = 2x\)로 쓰는 실수! "양변 전체에 큰 괄호 \(6\left(\frac{x}{2} + 1\right)\)를 씌워 공평하게 분배한다"고 지도합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 활용 수업에서는 처음부터 완성된 방정식을 쓰지 말고 <strong>빈 3×3 표(또는 비커 3개 그림)를 먼저 그린 뒤</strong> 학생들에게 빈칸을 하나씩 채우게 합니다. 표의 마지막 행(또는 열)이 채워지는 순간 등식이 마치 '자동 생성'되는 경험을 시켜 주면 문장제 공포증이 크게 줄어듭니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 4대 유형은 중2 연립일차방정식 활용(미지수 \(x, y\) 2개 도입으로 식 세우기가 오히려 쉬워짐!)과 일차부등식 활용("최소 몇 개 이상 팔아야 이익이 나는가?"), 중3 이차방정식 활용으로 그대로 이어집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 활용 평가에서 식 세우기(부분점수 50%)와 계산(30%), 해의 타당성 확인(20%)을 분리 채점하면, 단순 계산 실수로 좌절하지 않고 모델링 능력 자체를 키울 수 있습니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 좌표평면과 그래프 -->
+    <!-- ===================================================================== -->
+    <h1>좌표평면과 그래프</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">초등 연계 선수개념 및 성취기준 · <var>9수02-05</var> <var>9수02-06</var> <var>9수02-07</var></span>
+      <ul>
+        <li><strong>초등 4~5학년 꺾은선그래프</strong>: 시간 흐름에 따른 기온·키 등의 연속적 변화를 기울어진 선분으로 읽기.</li>
+        <li><strong>초등 5학년 1학기 규칙과 대응</strong>: 두 양이 함께 변할 때 대응표를 만들고 식으로 나타내기.</li>
+        <li><strong>초등 6학년 2학기 비례식과 비례배분</strong>: 두 양의 비가 일정한 관계(\(y : x = a : 1 \iff y = ax\)) 다루기.</li>
+        <li><strong>중1-1의 혁명적 도약</strong>: 17세기 수학자 데카르트(Descartes)가 수직선 두 개를 수직으로 교차시켜 <strong>좌표평면</strong>을 발명한 순간, 인류는 <strong>대수학(식)과 기하학(도형·그래프)을 하나의 언어로 통합</strong>하는 열쇠를 얻었습니다! 이제 중2~고3 전체를 관통하는 <strong>함수(Function)</strong>의 무대가 열립니다.</li>
+      </ul>
+    </div>
+
+    <h2>순서쌍과 데카르트 좌표평면·사분면·대칭</h2>
+    <p>
+      1차원 수직선에서는 수 하나(\(x = 3\))로 점의 위치를 완벽하게 지정할 수 있었습니다.
+      그러나 2차원 평면 위의 점(영화관 좌석, 지도 위도·경도, 게임 캐릭터 위치)을 정확히 지정하려면 <strong>가로 위치와 세로 위치, 두 개의 수</strong>가 필요하며, 이때 <strong>어느 숫자가 먼저인지 순서가 결정적</strong>입니다.
+    </p>
+    <ul>
+      <li><em>순서쌍(ordered pair, \((a, b)\))</em>: 순서를 정하여 두 수를 괄호 안에 짝지어 나타낸 것. <strong>\(a \neq b\)이면 \((a, b) \neq (b, a)\)</strong>입니다! (예: 영화관 2열 3번 \((2, 3)\)과 3열 2번 \((3, 2)\)은 완전히 다른 자리!)</li>
+      <li><em>좌표평면(coordinate plane)</em>: 가로 수직선인 <strong>\(x\)축</strong>과 세로 수직선인 <strong>\(y\)축</strong>이 점 <strong>원점 \(O(0, 0)\)</strong>에서 수직으로 만나 이루는 평면. 평면 위 점 \(P\)의 위치 \((a, b)\)에서 \(a\)를 <strong>\(x\)좌표</strong>, \(b\)를 <strong>\(y\)좌표</strong>라 하고 \(P(a, b)\)로 표기합니다.</li>
+      <li><em>사분면(quadrant)</em>: 좌표축에 의해 좌표평면이 나누어지는 네 영역. 오른쪽 위 <strong>제1사분면</strong>부터 <strong>반시계 방향</strong>으로 제2, 제3, 제4사분면이라 부릅니다.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>최다 실수 경보 · 좌표축 위의 점은 어느 사분면에도 속하지 않는다!</strong>
+      <ul>
+        <li><strong>\(x\)축 위의 점</strong>: 위아래로 움직이지 않았으므로 <strong>\(y\)좌표가 \(0\)</strong>인 점 \((a, 0)\) — 예: \((3, 0), (-5, 0)\).</li>
+        <li><strong>\(y\)축 위의 점</strong>: 좌우로 움직이지 않았으므로 <strong>\(x\)좌표가 \(0\)</strong>인 점 \((0, b)\) — 예: \((0, 4), (0, -2)\).</li>
+        <li>원점 \((0, 0)\)을 포함한 <strong>\(x\)축·\(y\)축 위의 모든 점은 제1~4사분면 중 어느 곳에도 속하지 않습니다!</strong> (나라와 나라 사이의 국경선이 어느 나라도 아닌 것과 같습니다.)</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 280" width="640" height="280" role="img" aria-label="데카르트 좌표평면의 4개 사분면 부호와 대칭점 좌표">
+        <rect x="0" y="0" width="640" height="280" fill="#ffffff" />
+        <text x="20" y="22" font-size="13" font-weight="bold" fill="#222">좌표평면의 4개 사분면(반시계 방향)과 점 P(3, 2)의 x축·y축·원점 대칭</text>
+
+        <!-- Coordinate plane centered at (240, 155), scale 30px per unit -->
+        <g transform="translate(240, 155)">
+          <!-- Light grid -->
+          <g stroke="#edf2f7" stroke-width="1">
+            <line x1="-150" y1="-90" x2="150" y2="-90" />
+            <line x1="-150" y1="-60" x2="150" y2="-60" />
+            <line x1="-150" y1="-30" x2="150" y2="-30" />
+            <line x1="-150" y1="30" x2="150" y2="30" />
+            <line x1="-150" y1="60" x2="150" y2="60" />
+            <line x1="-150" y1="90" x2="150" y2="90" />
+            <line x1="-120" y1="-105" x2="-120" y2="105" />
+            <line x1="-90" y1="-105" x2="-90" y2="105" />
+            <line x1="-60" y1="-105" x2="-60" y2="105" />
+            <line x1="-30" y1="-105" x2="-30" y2="105" />
+            <line x1="30" y1="-105" x2="30" y2="105" />
+            <line x1="60" y1="-105" x2="60" y2="105" />
+            <line x1="90" y1="-105" x2="90" y2="105" />
+            <line x1="120" y1="-105" x2="120" y2="105" />
+          </g>
+          <!-- Quadrant backgrounds -->
+          <text x="128" y="-92" font-size="11" font-weight="bold" text-anchor="middle" fill="#2b6cb0">제1사분면 (+,+)</text>
+          <text x="-112" y="-92" font-size="11" font-weight="bold" text-anchor="middle" fill="#2f855a">제2사분면 (-,+)</text>
+          <text x="-112" y="102" font-size="11" font-weight="bold" text-anchor="middle" fill="#b7791f">제3사분면 (-,-)</text>
+          <text x="128" y="102" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">제4사분면 (+,-)</text>
+
+          <!-- Axes -->
+          <line x1="-165" y1="0" x2="165" y2="0" stroke="#222" stroke-width="2" />
+          <polygon points="165,0 156,-4 156,4" fill="#222" />
+          <text x="172" y="4" font-size="13" font-weight="bold" fill="#222">x</text>
+
+          <line x1="0" y1="112" x2="0" y2="-112" stroke="#222" stroke-width="2" />
+          <polygon points="0,-112 -4,-103 4,-103" fill="#222" />
+          <text x="-14" y="-105" font-size="13" font-weight="bold" fill="#222">y</text>
+
+          <text x="-12" y="14" font-size="11" font-weight="bold" fill="#444">O</text>
+
+          <!-- Dashed symmetry box for (3,2), (-3,2), (-3,-2), (3,-2) => (90,-60), (-90,-60), (-90,60), (90,60) -->
+          <rect x="-90" y="-60" width="180" height="120" fill="none" stroke="#888" stroke-width="1.4" stroke-dasharray="4,3" />
+          <line x1="90" y1="-60" x2="-90" y2="60" stroke="#b7791f" stroke-width="1.3" stroke-dasharray="3,3" />
+
+          <!-- Points -->
+          <circle cx="90" cy="-60" r="5" fill="#2b6cb0" />
+          <text x="98" y="-64" font-size="12" font-weight="bold" fill="#2b6cb0">P(3, 2)</text>
+
+          <circle cx="-90" cy="-60" r="5" fill="#2f855a" />
+          <text x="-96" y="-64" font-size="12" font-weight="bold" text-anchor="end" fill="#2f855a">(-3, 2)</text>
+
+          <circle cx="-90" cy="60" r="5" fill="#b7791f" />
+          <text x="-96" y="75" font-size="12" font-weight="bold" text-anchor="end" fill="#b7791f">(-3, -2)</text>
+
+          <circle cx="90" cy="60" r="5" fill="#c53030" />
+          <text x="98" y="75" font-size="12" font-weight="bold" fill="#c53030">(3, -2)</text>
+        </g>
+
+        <!-- Right-side legend box -->
+        <g transform="translate(432, 54)">
+          <rect x="0" y="0" width="194" height="196" rx="8" fill="#f7fafc" stroke="#cbd5e0" stroke-width="1.2" />
+          <text x="12" y="24" font-size="12" font-weight="bold" fill="#222">대칭점 규칙 · P(a, b) 기준</text>
+          <line x1="10" y1="34" x2="184" y2="34" stroke="#cbd5e0" stroke-width="1" />
+          <text x="12" y="56" font-size="12" font-weight="bold" fill="#c53030">① x축 대칭: (a, -b)</text>
+          <text x="18" y="74" font-size="11" fill="#555">→ 위아래 접기: y 부호 반대</text>
+          <text x="12" y="102" font-size="12" font-weight="bold" fill="#2f855a">② y축 대칭: (-a, b)</text>
+          <text x="18" y="120" font-size="11" fill="#555">→ 좌우 접기: x 부호 반대</text>
+          <text x="12" y="148" font-size="12" font-weight="bold" fill="#b7791f">③ 원점 대칭: (-a, -b)</text>
+          <text x="18" y="166" font-size="11" fill="#555">→ 180° 회전: 둘 다 반대</text>
+          <text x="12" y="188" font-size="10.5" fill="#666">※ 축 위의 점은 사분면 소속 X</text>
+        </g>
+      </svg>
+      <div class="caption">사분면은 제1사분면에서 반시계 방향으로 번호가 붙으며, 대칭 이동은 종이를 x축·y축으로 접거나 원점을 중심으로 180° 회전하는 직관으로 이해한다.</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 순서쌍, 좌표평면, 사분면과 대칭점 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "교실 칠판 앞 왼쪽부터 가로·세로로 번호를 붙였을 때, (2, 4) 자리와 (4, 2) 자리는 같은 학생일까요?", "점 \((0, 3)\)은 제1사분면일까요, 제2사분면일까요?", "점 \(P(3, 2)\)를 \(x\)축을 접는 선으로 삼아 데칼코마니처럼 접으면 점은 어디로 찍힐까요? \(x\)좌표와 \(y\)좌표 중 어느 쪽이 바뀌었을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>좌표 읽기 순서 반전(\(y\)부터 읽음)</strong>: "가로(복도 걸어가기) → 세로(엘리베이터 오르내리기)" 또는 알파벳 순서 <strong>\(x\) 먼저, \(y\) 나중</strong> 구호로 몸에 익힙니다. ② <strong>"\(x\)축 위의 점 = \(x\)좌표가 0" 혼동</strong>: 이름에 \(x\)가 들어가니 \(x = 0\)으로 착각하는 실수가 매우 잦습니다! 실제 \(x\)축 위의 점 \((1, 0), (2, 0), (-3, 0)\) 세 개를 찍고 공통점을 직접 찾게 하면 <em>"\(x\)축은 바닥(높이 \(y = 0\))이다!"</em>가 바로 각인됩니다. ③ <strong>문자가 포함된 사분면 판별(\(a &lt; 0, b &gt; 0\)일 때 \((-a, ab)\)의 사분면)</strong>: 부호 추론이 헷갈리면 <strong>구체적 대표 숫자(\(a = -1, b = 1\))를 대입</strong>해 \((-a, ab) = (+1, -1)\) → 제4사분면으로 검산하는 전략을 가르쳐 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 교실 책상 배열을 그대로 4개 사분면으로 지정해 "제2사분면 학생 손들기!", "축 위에 앉은 사람 손들기!" 활동으로 5분 만에 사분면과 축의 경계를 체화시킬 수 있습니다. 대칭점은 공식을 외우게 하기 전에 항상 좌표평면 모눈에 점을 찍고 접어 확인하게 합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 사분면·대칭점 개념은 중2 일차함수·중3 이차함수 그래프 개형, 고등학교 도형의 이동(평행이동·대칭이동), 삼각함수의 동경(반시계 방향 각도 = 사분면 번호 순서의 진짜 이유!)으로 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 좌표평면 위 세 점 \(A, B, C\)가 이루는 삼각형의 넓이 구하기(축에 평행한 변을 밑변으로 잡거나, 사선일 때는 직사각형으로 감싼 뒤 바깥 직각삼각형 3개를 빼는 방법)는 기하와 대수의 통합 감각을 키우는 최고의 응용 문항입니다.</li>
+      </ul>
+    </details>
+
+    <h2>그래프의 해석 — 정성적 변화 읽기</h2>
+    <p>
+      2022 개정 교육과정에서 특히 강조하는 역량은 식을 계산하기 전에 <strong>그래프의 모양만으로 현상의 변화(증가·감소·정지·속도 변화·가속/감속)를 읽어내는 정성적(qualitative) 해석 능력</strong>입니다.
+      \(x, y\)처럼 여러 가지로 변하는 값을 나타내는 문자를 <em>변수(variable)</em>라 하고, 두 변수 사이의 관계를 좌표평면 위에 점이나 선으로 나타낸 그림을 <em>그래프(graph)</em>라 합니다.
+    </p>
+
+    <h3>정성적 그래프 읽기 5대 원칙</h3>
+    <ol>
+      <li><strong>가로축(\(x\)축)과 세로축(\(y\)축)의 이름·단위를 맨 먼저 확인하라!</strong> 같은 수평선이라도 '시간-거리 그래프'에서는 <em>정지(멈춤)</em>를 뜻하지만, '시간-속력 그래프'에서는 <em>일정한 속력으로 달림(등속 운동)</em>을 뜻합니다!</li>
+      <li><strong>오른쪽 위로 올라감 = 증가</strong>: 선분이 가파를수록 단위 시간당 변화량(속력·비율)이 큽니다.</li>
+      <li><strong>수평선(가로선) = 변화 없음</strong>: 시간이 흘러도 세로축 값(\(y\))이 일정하게 유지됩니다.</li>
+      <li><strong>오른쪽 아래로 내려감 = 감소</strong>: 집으로부터의 거리 그래프라면 출발지(집)로 되돌아오는 상황입니다.</li>
+      <li><strong>곡선의 휘어짐(오목/볼록) = 변화 속도의 변화</strong>:
+        · <strong>직선</strong>: 일정한 속도로 꾸준히 증가 (예: 원기둥 물병에 일정하게 물 채우기).<br>
+        · <strong>위로 볼록(처음 가파름 → 나중 완만)</strong>: 처음엔 빠르게 오르다 점점 느리게 증가 (예: 아래가 좁고 위가 넓은 컵).<br>
+        · <strong>아래로 볼록(처음 완만 → 나중 가파름)</strong>: 처음엔 천천히 오르다 점점 빠르게 증가 (예: 아래가 넓고 위가 좁은 삼각플라스크).</li>
+    </ol>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 245" width="640" height="245" role="img" aria-label="정성적 그래프 해석: 시간-거리 그래프와 3가지 모양 물병의 시간-수위 그래프">
+        <rect x="0" y="0" width="640" height="245" fill="#ffffff" />
+        <text x="20" y="22" font-size="13" font-weight="bold" fill="#222">정성적 그래프 해석 ① 등하교(시간-거리) vs ② 물병 모양에 따른 수위 변화(시간-높이)</text>
+
+        <!-- Left panel: Distance-Time graph -->
+        <g transform="translate(20, 40)">
+          <rect x="0" y="0" width="286" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+          <text x="143" y="18" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 집으로부터의 거리 (시간-거리)</text>
+          <!-- Axes -->
+          <line x1="40" y1="158" x2="268" y2="158" stroke="#222" stroke-width="1.8" />
+          <polygon points="268,158 260,154 260,162" fill="#222" />
+          <line x1="40" y1="158" x2="40" y2="34" stroke="#222" stroke-width="1.8" />
+          <polygon points="40,34 36,42 44,42" fill="#222" />
+          <text x="256" y="176" font-size="11" text-anchor="end" fill="#333">시간(분)</text>
+          <text x="12" y="46" font-size="11" fill="#333">거리</text>
+          <!-- Piecewise graph: walk -> rest -> run faster -> return -->
+          <polyline points="40,158 100,112 150,112 195,52 248,158" fill="none" stroke="#2b6cb0" stroke-width="2.6" />
+          <circle cx="100" cy="112" r="3.5" fill="#2b6cb0" />
+          <circle cx="150" cy="112" r="3.5" fill="#2b6cb0" />
+          <circle cx="195" cy="52" r="3.5" fill="#c53030" />
+          <text x="64" y="126" font-size="10" fill="#2b6cb0" font-weight="bold">천천히</text>
+          <text x="125" y="104" font-size="10" text-anchor="middle" fill="#2f855a" font-weight="bold">정지(휴식)</text>
+          <text x="165" y="72" font-size="10" fill="#2b6cb0" font-weight="bold">빠르게</text>
+          <text x="234" y="104" font-size="10" fill="#c53030" font-weight="bold">집 복귀</text>
+          <text x="143" y="184" font-size="10" text-anchor="middle" fill="#555">※ '산 모양 길'이 아니라 거리의 변화다!</text>
+        </g>
+
+        <!-- Right panel: 3 Bottle shapes -> Height-Time curves -->
+        <g transform="translate(322, 40)">
+          <rect x="0" y="0" width="298" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+          <text x="149" y="18" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#2f855a">② 일정 속도로 물 채우기 (시간-물 높이)</text>
+
+          <!-- Bottle A: Cylinder -->
+          <g transform="translate(12, 32)">
+            <rect x="24" y="4" width="28" height="36" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+            <text x="38" y="54" font-size="10" font-weight="bold" text-anchor="middle" fill="#2b6cb0">원기둥</text>
+            <!-- Mini graph -->
+            <line x1="10" y1="130" x2="72" y2="130" stroke="#333" stroke-width="1.4" />
+            <line x1="10" y1="130" x2="10" y2="68" stroke="#333" stroke-width="1.4" />
+            <line x1="10" y1="130" x2="66" y2="74" stroke="#2b6cb0" stroke-width="2.4" />
+            <text x="41" y="146" font-size="10" text-anchor="middle" fill="#2b6cb0">일정(직선)</text>
+          </g>
+
+          <!-- Bottle B: Wide top (cup) -->
+          <g transform="translate(106, 32)">
+            <polygon points="16,4 66,4 52,40 30,40" fill="#e6fffa" stroke="#2f855a" stroke-width="1.6" />
+            <text x="41" y="54" font-size="10" font-weight="bold" text-anchor="middle" fill="#2f855a">위가 넓음</text>
+            <!-- Mini graph: concave down (fast then slow) -->
+            <line x1="10" y1="130" x2="72" y2="130" stroke="#333" stroke-width="1.4" />
+            <line x1="10" y1="130" x2="10" y2="68" stroke="#333" stroke-width="1.4" />
+            <path d="M 10 130 Q 20 82 66 74" fill="none" stroke="#2f855a" stroke-width="2.4" />
+            <text x="41" y="146" font-size="10" text-anchor="middle" fill="#2f855a">급→완만</text>
+          </g>
+
+          <!-- Bottle C: Narrow top (flask) -->
+          <g transform="translate(202, 32)">
+            <polygon points="30,4 52,4 66,40 16,40" fill="#fff5f5" stroke="#c53030" stroke-width="1.6" />
+            <text x="41" y="54" font-size="10" font-weight="bold" text-anchor="middle" fill="#c53030">위가 좁음</text>
+            <!-- Mini graph: concave up (slow then fast) -->
+            <line x1="10" y1="130" x2="72" y2="130" stroke="#333" stroke-width="1.4" />
+            <line x1="10" y1="130" x2="10" y2="68" stroke="#333" stroke-width="1.4" />
+            <path d="M 10 130 Q 56 122 66 74" fill="none" stroke="#c53030" stroke-width="2.4" />
+            <text x="41" y="146" font-size="10" text-anchor="middle" fill="#c53030">완만→급</text>
+          </g>
+        </g>
+      </svg>
+      <div class="caption">정성적 그래프는 이동 경로(지도)가 아니라 두 변수 사이의 변화율(가파름·수평·휘어짐)을 표현한다.</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 정성적 그래프 해석과 '그림 그대로 오독하기' 처방</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "시간-거리 그래프가 산처럼 올라갔다 내려왔다고 해서 학생이 오르막길을 걸었다가 내리막길을 걸은 걸까요?", "수평인 구간에서 시간-거리 그래프와 시간-속력 그래프는 정반대의 이야기를 합니다. 각각 어떤 움직임일까요?", "아래가 넓고 위가 좁은 삼각플라스크에 물을 똑같은 속도로 부으면, 수위가 처음에 빨리 올라갈까요 나중에 빨리 올라갈까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>그래프를 이동 경로(지도/사진)로 오독(Graph-as-Picture 오류)</strong>: 자전거 그래프가 위로 꺾이면 "언덕을 올라갔다"고 해석하는 매우 유명한 오개념입니다. "세로축이 '땅의 높이'가 아니라 '집까지의 거리'인지, '속력'인지 <strong>축 이름표에 동그라미 치고 읽기</strong>"를 매 문제 첫 동작으로 고정합니다. ② <strong>물병 폭과 기울기 반비례 혼동</strong>: "그릇이 넓으니까 그래프도 더 크게(가파르게) 올라간다"고 착각합니다. 투명 컵과 좁은 실린더에 똑같은 종이컵 한 컵의 물을 부어 수위 높이를 비교해 주면 <em>"폭이 좁을수록 같은 물이 들어가도 높이가 확 뛴다(가파르다)!"</em>가 영구적으로 각인됩니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 그래프를 먼저 주고 "이 그래프에 어울리는 3줄짜리 스토리 쓰기" 역활동을 시켜 보세요(예: 집에서 출발 → 편의점에서 5분 간식 → 지각할 것 같아 전력 질주 → 준비물 두고 와서 다시 집 복귀). 학생이 직접 이야기를 지어 보면 그래프의 모든 꺾임점이 살아 움직입니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 정성적 그래프의 기울기·휘어짐 직관은 중2 일차함수(일정한 기울기), 중3 물리(속력-시간 그래프), 고등학교 미적분(도함수 = 기울기, 이계도함수 = 오목/볼록)의 가장 탄탄한 직관적 토대입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 선택형으로만 끝내지 말고 "모양이 다른 두 구간이 이어진 물병(예: 아래는 넓은 원기둥, 위는 좁은 원기둥)의 시간-높이 그래프를 직접 스케치하고 이유를 서술하시오" 같은 수행평가가 2022 개정 교육과정의 취지에 정확히 부합합니다.</li>
+      </ul>
+    </details>
+
+    <h2>정비례 \(y = ax\)와 반비례 \(y = \frac{a}{x}\)의 완전 분석 및 비교</h2>
+    <p>
+      이제 정성적 그래프에서 한 걸음 나아가, 수학·과학·일상에서 가장 기본이 되는 두 가지 정량적(식으로 정확히 기술되는) 관계 — <strong>정비례</strong>와 <strong>반비례</strong> — 를 식·표·그래프·기울어짐·대칭성의 다섯 관점에서 완벽하게 비교합니다.
+    </p>
+
+    <h3>정비례 관계: \(y = ax \;(a \neq 0)\)</h3>
+    <ul>
+      <li><strong>정의</strong>: 두 변수 \(x, y\)에 대하여 \(x\)의 값이 \(2\)배, \(3\)배, \(4\)배, …로 변함에 따라 \(y\)의 값도 \(2\)배, \(3\)배, \(4\)배, …로 변하는 관계.</li>
+      <li><strong>불변량(핵심 판별식)</strong>: \(\dfrac{y}{x} = a\) (단, \(x \neq 0\)) — <strong>두 변수의 비율(몫)이 항상 \(a\)로 일정!</strong> (비례상수 \(a\))</li>
+      <li><strong>그래프의 성질 (\(x\)의 값이 수 전체일 때)</strong>:
+        <ol>
+          <li>반드시 <strong>원점 \(O(0, 0)\)과 점 \((1, a)\)를 지나는 직선</strong>이다! (주의: \(x\)의 범위가 정수·자연수 등 이산적이면 원점을 향하는 일직선 위의 <em>점들</em>만 찍힙니다!)</li>
+          <li><strong>\(a &gt; 0\)</strong>: 제1사분면과 제3사분면을 지나며, 오른쪽 위로 향한다(\(x\)가 증가하면 \(y\)도 <strong>증가</strong>).</li>
+          <li><strong>\(a &lt; 0\)</strong>: 제2사분면과 제4사분면을 지나며, 오른쪽 아래로 향한다(\(x\)가 증가하면 \(y\)는 <strong>감소</strong>).</li>
+          <li><strong>기울어짐(\(|a|\)의 역할)</strong>: <strong>\(|a|\)가 클수록 \(y\)축에 가까워진다(더 가파르다)!</strong> 예: \(y = 3x\)가 \(y = x\)보다, \(y = -3x\)가 \(y = -x\)보다 더 가파르게 \(y\)축에 붙는다.</li>
+          <li><strong>대칭성</strong>: 모든 정비례 직선은 <strong>원점에 대칭</strong>이며, \(y = ax\)와 \(y = -ax\)는 서로 \(x\)축 대칭이자 \(y\)축 대칭이다.</li>
+        </ol>
+      </li>
+    </ul>
+
+    <h3>반비례 관계: \(y = \frac{a}{x} \;(a \neq 0)\)</h3>
+    <ul>
+      <li><strong>정의</strong>: 두 변수 \(x, y\)에 대하여 \(x\)의 값이 \(2\)배, \(3\)배, \(4\)배, …로 변함에 따라 \(y\)의 값은 \(\frac{1}{2}\)배, \(\frac{1}{3}\)배, \(\frac{1}{4}\)배, …로 변하는 관계.</li>
+      <li><strong>불변량(핵심 판별식)</strong>: <strong>\(xy = a\)</strong> — <strong>두 변수의 곱이 항상 \(a\)로 일정!</strong> (예: 넓이가 \(12\)인 직사각형의 가로 \(x\)와 세로 \(y\)).</li>
+      <li><strong>그래프의 성질 (\(x\)의 값이 \(0\)이 아닌 수 전체일 때)</strong>:
+        <ol>
+          <li><strong>원점에 대하여 대칭인 한 쌍의 매끄러운 곡선(쌍곡선, hyperbola)</strong>이다.</li>
+          <li><strong>좌표축과 절대 만나지 않는다!</strong> 분모 \(x\)는 \(0\)이 될 수 없고(\(y\)축 불교차), \(a \neq 0\)이므로 \(\frac{a}{x} = 0\)도 불가능하다(\(x\)축 불교차). 대신 양 끝으로 갈수록 \(x\)축·\(y\)축에 한없이 가까워진다(<em>점근선</em>의 직관!).</li>
+          <li><strong>\(a &gt; 0\)</strong>: 제1사분면과 제3사분면에 그려지며, <strong>각 사분면(\(x &gt; 0\) 또는 \(x &lt; 0\))에서 \(x\)가 증가하면 \(y\)는 감소</strong>한다.</li>
+          <li><strong>\(a &lt; 0\)</strong>: 제2사분면과 제4사분면에 그려지며, <strong>각 사분면(\(x &gt; 0\) 또는 \(x &lt; 0\))에서 \(x\)가 증가하면 \(y\)는 증가</strong>한다.</li>
+          <li><strong>\(|a|\)의 기하적 의미</strong>: <strong>\(|a|\)가 클수록 원점에서 멀어진다!</strong> 그래프 위의 임의의 점 \(P(x, y)\)에서 \(x\)축·\(y\)축에 내린 수선과 두 축으로 만든 직사각형의 넓이가 <strong>항상 \(|x| \cdot |y| = |xy| = |a|\)</strong>로 일정하기 때문이다!</li>
+          <li><strong>대칭성</strong>: 원점 대칭일 뿐 아니라, 직선 \(y = x\)와 직선 \(y = -x\)에 대해서도 대칭이다!</li>
+        </ol>
+      </li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>엄밀성 주의 · 반비례 \(y = \dfrac{6}{x}\) (\(a &gt; 0\))에서 증감 서술의 함정!</strong>
+      "반비례 \(y = \frac{6}{x}\)은 \(x\)가 증가하면 \(y\)가 감소한다"라고 <strong>범위 조건 없이</strong> 말하면 엄밀하게는 <strong>틀립니다!</strong><br>
+      반례: \(x = -1\)일 때 \(y = -6\)이고, \(x = +1\)일 때 \(y = +6\)입니다. \(x\)는 \(-1 \to +1\)로 증가했는데 \(y\)도 \(-6 \to +6\)으로 오히려 <strong>증가</strong>했습니다!<br>
+      따라서 반드시 <strong>"각 사분면에서(\(x &gt; 0\)일 때, \(x &lt; 0\)일 때 각각) \(x\)가 증가하면 \(y\)는 감소한다"</strong>고 구간을 분리해 말해야 정확합니다!
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 285" width="640" height="285" role="img" aria-label="정비례 y=ax와 반비례 y=a/x의 그래프 비교 및 반비례 직사각형 넓이 불변성">
+        <rect x="0" y="0" width="640" height="285" fill="#ffffff" />
+        <text x="20" y="22" font-size="13" font-weight="bold" fill="#222">정비례(|a| 클수록 y축에 가까움) vs 반비례(|a| 클수록 원점에서 멀어짐 · 직사각형 넓이 = |a|)</text>
+
+        <!-- Left: Direct proportion y=ax centered at (160, 155), scale 22px/unit -->
+        <g transform="translate(160, 155)">
+          <rect x="-140" y="-118" width="280" height="236" rx="8" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1" />
+          <text x="0" y="-100" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">정비례: y = ax (원점 지나는 직선)</text>
+          <!-- Axes -->
+          <line x1="-125" y1="0" x2="125" y2="0" stroke="#222" stroke-width="1.6" />
+          <polygon points="125,0 118,-3.5 118,3.5" fill="#222" />
+          <text x="128" y="4" font-size="11" font-weight="bold" fill="#222">x</text>
+          <line x1="0" y1="105" x2="0" y2="-88" stroke="#222" stroke-width="1.6" />
+          <polygon points="0,-88 -3.5,-81 3.5,-81" fill="#222" />
+          <text x="-12" y="-82" font-size="11" font-weight="bold" fill="#222">y</text>
+          <text x="-11" y="13" font-size="10" fill="#444">O</text>
+
+          <!-- y = 2x: (-42, 84) to (42, -84) -->
+          <line x1="-42" y1="84" x2="42" y2="-84" stroke="#2b6cb0" stroke-width="2.4" />
+          <text x="46" y="-76" font-size="11" font-weight="bold" fill="#2b6cb0">y = 2x</text>
+
+          <!-- y = (1/2)x: (-110, 55) to (110, -55) -->
+          <line x1="-110" y1="55" x2="110" y2="-55" stroke="#2f855a" stroke-width="2.2" />
+          <text x="78" y="-58" font-size="11" font-weight="bold" fill="#2f855a">y = ½x</text>
+
+          <!-- y = -x: (-84, -84) to (84, 84) -->
+          <line x1="-84" y1="-84" x2="84" y2="84" stroke="#c53030" stroke-width="2.2" stroke-dasharray="5,3" />
+          <text x="-114" y="-72" font-size="11" font-weight="bold" fill="#c53030">y = -x</text>
+
+          <circle cx="0" cy="0" r="3.5" fill="#222" />
+          <text x="0" y="109" font-size="10.5" text-anchor="middle" fill="#444">|2| &gt; |½| → y=2x가 y축에 더 가깝다!</text>
+        </g>
+
+        <!-- Right: Inverse proportion y=a/x centered at (475, 155), scale 18px/unit -->
+        <g transform="translate(475, 155)">
+          <rect x="-145" y="-118" width="290" height="236" rx="8" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1" />
+          <text x="0" y="-100" font-size="12" font-weight="bold" text-anchor="middle" fill="#2f855a">반비례: y = a/x (한 쌍의 쌍곡선)</text>
+          <!-- Axes -->
+          <line x1="-130" y1="0" x2="130" y2="0" stroke="#222" stroke-width="1.6" />
+          <polygon points="130,0 123,-3.5 123,3.5" fill="#222" />
+          <text x="133" y="4" font-size="11" font-weight="bold" fill="#222">x</text>
+          <line x1="0" y1="105" x2="0" y2="-88" stroke="#222" stroke-width="1.6" />
+          <polygon points="0,-88 -3.5,-81 3.5,-81" fill="#222" />
+          <text x="-12" y="-82" font-size="11" font-weight="bold" fill="#222">y</text>
+          <text x="-11" y="13" font-size="10" fill="#444">O</text>
+
+          <!-- Shaded rectangle for y=6/x at P(3,2) => (54, -36), area = 6 -->
+          <rect x="0" y="-36" width="54" height="36" fill="rgba(43, 108, 176, 0.16)" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="3,2" />
+          <text x="27" y="-15" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">넓이=6</text>
+
+          <!-- y = 6/x in Q1 (scale 18px/unit): (1.2,5)->(21.6,-90), (2,3)->(36,-54), (3,2)->(54,-36), (6,1)->(108,-18) -->
+          <path d="M 22 -86 Q 32 -48 54 -36 Q 82 -22 118 -16" fill="none" stroke="#2b6cb0" stroke-width="2.4" />
+          <circle cx="54" cy="-36" r="3.5" fill="#2b6cb0" />
+          <text x="86" y="-56" font-size="11" font-weight="bold" fill="#2b6cb0">y = 6/x</text>
+          <!-- y = 6/x in Q3 -->
+          <path d="M -22 86 Q -32 48 -54 36 Q -82 22 -118 16" fill="none" stroke="#2b6cb0" stroke-width="2.4" />
+
+          <!-- y = 2/x in Q1: (0.4,5)->(7.2,-90), (1,2)->(18,-36), (2,1)->(36,-18), (4,0.5)->(72,-9) -->
+          <path d="M 10 -80 Q 17 -32 36 -18 Q 62 -10 112 -6" fill="none" stroke="#2f855a" stroke-width="2" />
+          <text x="72" y="-32" font-size="10.5" font-weight="bold" fill="#2f855a">y = 2/x</text>
+          <!-- y = 2/x in Q3 -->
+          <path d="M -10 80 Q -17 32 -36 18 Q -62 10 -112 6" fill="none" stroke="#2f855a" stroke-width="2" />
+
+          <!-- y = -4/x in Q2 and Q4 (dashed red) -->
+          <path d="M -16 -84 Q -28 -44 -48 -28 Q -78 -16 -116 -11" fill="none" stroke="#c53030" stroke-width="1.9" stroke-dasharray="5,3" />
+          <path d="M 16 84 Q 28 44 48 28 Q 78 16 116 11" fill="none" stroke="#c53030" stroke-width="1.9" stroke-dasharray="5,3" />
+          <text x="-96" y="-56" font-size="10.5" font-weight="bold" fill="#c53030">y = -4/x</text>
+
+          <text x="0" y="109" font-size="10.5" text-anchor="middle" fill="#444">|6| &gt; |2| → y=6/x가 원점에서 더 멀다!</text>
+        </g>
+      </svg>
+      <div class="caption">정비례는 원점을 지나는 직선(|a| 클수록 가파름), 반비례는 축에 점근하는 쌍곡선(|a| 클수록 원점에서 멀어지며 직사각형 넓이가 |a|로 일정)이다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>정비례 \(y = ax\) vs 반비례 \(y = \dfrac{a}{x}\) 완벽 비교표 (\(a \neq 0\))</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>정비례 (\(y = ax\))</th>
+          <th>반비례 (\(y = \dfrac{a}{x}\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>관계 정의</strong></td>
+          <td>\(x\)가 \(2, 3, 4\)배 → \(y\)도 \(2, 3, 4\)배</td>
+          <td>\(x\)가 \(2, 3, 4\)배 → \(y\)는 \(\frac{1}{2}, \frac{1}{3}, \frac{1}{4}\)배</td>
+        </tr>
+        <tr>
+          <td><strong>일정한 값 (불변량)</strong></td>
+          <td>비율(몫) 일정: \(\dfrac{y}{x} = a\) (\(x \neq 0\))</td>
+          <td>곱 일정: \(xy = a\)</td>
+        </tr>
+        <tr>
+          <td><strong>대응표 예시 (\(a = 6\))</strong></td>
+          <td>\(x: 1, 2, 3, 6 \implies y: 6, 12, 18, 36\)</td>
+          <td>\(x: 1, 2, 3, 6 \implies y: 6, 3, 2, 1\)</td>
+        </tr>
+        <tr>
+          <td><strong>그래프 모양</strong></td>
+          <td>원점 \(O(0, 0)\)을 지나는 <strong>직선</strong></td>
+          <td>원점 대칭인 <strong>한 쌍의 곡선(쌍곡선)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>좌표축과의 교점</strong></td>
+          <td>원점 \((0, 0)\)에서 두 축과 만남</td>
+          <td>\(x \neq 0,\; y \neq 0\) → <strong>축과 절대 안 만남</strong>(점근!)</td>
+        </tr>
+        <tr>
+          <td><strong>\(a &gt; 0\)일 때</strong></td>
+          <td>제1, 3사분면 / \(x\) 증가 시 \(y\) <strong>증가</strong></td>
+          <td>제1, 3사분면 / <em>각 사분면에서</em> \(x\) 증가 시 \(y\) <strong>감소</strong></td>
+        </tr>
+        <tr>
+          <td><strong>\(a &lt; 0\)일 때</strong></td>
+          <td>제2, 4사분면 / \(x\) 증가 시 \(y\) <strong>감소</strong></td>
+          <td>제2, 4사분면 / <em>각 사분면에서</em> \(x\) 증가 시 \(y\) <strong>증가</strong></td>
+        </tr>
+        <tr>
+          <td><strong>\(|a|\)의 기하적 역할</strong></td>
+          <td>\(|a|\)가 클수록 <strong>\(y\)축에 가까워짐</strong>(가파름)</td>
+          <td>\(|a|\)가 클수록 <strong>원점에서 멀어짐</strong>(직사각형 넓이 \(= |a|\))</td>
+        </tr>
+        <tr>
+          <td><strong>대칭성</strong></td>
+          <td>원점 대칭</td>
+          <td>원점 대칭 + 직선 \(y = x\), \(y = -x\) 대칭</td>
+        </tr>
+        <tr>
+          <td><strong>실생활 대표 예</strong></td>
+          <td>일정 속력 이동(거리=\(v \cdot t\)), 단가 일정(금액=\(p \cdot x\)), 원주(\(2\pi r\))</td>
+          <td>일정 거리 이동(시간=\(\frac{d}{v}\)), 넓이 일정 직사각형, 맞물린 톱니바퀴 회전수, 보일의 법칙(\(PV = k\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>예제 1 · 정비례·반비례 교점과 도형 넓이 통합 응용</strong>
+      <p><strong>문제</strong>: 정비례 그래프 \(y = \dfrac{2}{3}x\)와 반비례 그래프 \(y = \dfrac{a}{x}\) (\(a &gt; 0\))가 제1사분면의 점 \(P(6, b)\)에서 만날 때, ① \(b\)와 \(a\)의 값, ② 제3사분면의 또 다른 교점 \(Q\)의 좌표, ③ 점 \(P\)에서 \(x\)축에 내린 수선의 발을 \(H\)라 할 때 \(\triangle OPH\)의 넓이를 구하시오.</p>
+      <ol>
+        <li><strong>교점은 두 식을 동시에 만족!</strong> 점 \(P(6, b)\)가 \(y = \frac{2}{3}x\) 위에 있으므로:
+          $$ b = \frac{2}{3} \times 6 = \mathbf{4} \implies P(6, 4) $$
+          점 \(P(6, 4)\)가 \(y = \frac{a}{x}\) 위에도 있으므로 \(a = xy = 6 \times 4 = \mathbf{24}\)!
+        </li>
+        <li><strong>원점 대칭성 활용</strong>: 정비례와 반비례 그래프는 둘 다 원점에 대칭이므로, 제3사분면의 교점 \(Q\)는 \(P(6, 4)\)의 원점 대칭점인 <strong>\(Q(-6, -4)\)</strong>! (대입 검산: \(y = \frac{2}{3}(-6) = -4\), \(y = \frac{24}{-6} = -4\).)</li>
+        <li><strong>\(\triangle OPH\)의 넓이</strong>: 밑변 \(OH = 6\), 높이 \(PH = 4\)이므로
+          $$ \triangle OPH = \frac{1}{2} \times 6 \times 4 = \mathbf{12} \left(= \frac{|a|}{2}\right) $$
+          (놀라운 성질: 반비례 \(y = \frac{a}{x}\) 위의 <em>어느 점</em>을 잡아도 직각삼각형 \(\triangle OPH\)의 넓이는 항상 \(\dfrac{|a|}{2}\)로 일정합니다!)
+        </li>
+      </ol>
+      <strong>예제 2 · 실생활 반비례 모델링 (맞물린 톱니바퀴)</strong>
+      <p><strong>문제</strong>: 톱니 수가 \(30\)개인 톱니바퀴 A가 \(1\)분에 \(4\)바퀴 회전할 때, A와 맞물려 도는 톱니바퀴 B의 톱니 수를 \(x\)개, \(1\)분당 회전수를 \(y\)바퀴라 하자. ① \(x\)와 \(y\)의 관계식, ② B의 톱니가 \(20\)개일 때 \(1\)분당 회전수는?</p>
+      <ol>
+        <li><strong>불변량 찾기</strong>: 두 톱니바퀴는 맞물려 도므로 \(1\)분 동안 맞물려 지나가는 <strong>총 톱니의 개수가 같다</strong>!
+          $$ x \times y = 30 \times 4 = 120 \implies \mathbf{y = \frac{120}{x}} \quad (\text{반비례!}) $$
+        </li>
+        <li><strong>대입</strong>: \(x = 20\)을 대입하면 \(y = \frac{120}{20} = \mathbf{6\text{바퀴}}\). (톱니가 적은 바퀴일수록 더 빠르게 돈다!)</li>
+      </ol>
+    </div>
+
+    <h2>중2 일차함수 · 고등 유리함수로의 연계 로드맵</h2>
+    <p>
+      중1-1에서 배운 정비례와 반비례는 결코 일회성 단원이 아닙니다. 중학교 2학년부터 고등학교 미적분까지 모든 함수 단원이 이 두 원형 그래프를 <strong>평행이동</strong>하고 <strong>확장</strong>하여 만들어집니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>중1 좌표평면·정비례·반비례 → 중2·중3·고등학교 핵심 연계 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중1-1 출발점</th>
+          <th>중2 확장</th>
+          <th>중3 · 고등 확장</th>
+          <th>핵심 진화 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>정비례 \(y = ax\)</strong></td>
+          <td><strong>일차함수 \(y = ax + b\)</strong></td>
+          <td>고1 직선의 방정식, 미적분 도함수(접선)</td>
+          <td>원점을 지나던 직선을 \(y\)축으로 \(b\)만큼 평행이동! 비례상수 \(a\)가 <strong>기울기(변화율)</strong>로 진화.</td>
+        </tr>
+        <tr>
+          <td><strong>반비례 \(y = \dfrac{a}{x}\)</strong></td>
+          <td>(직접 연계 쉬어 감 · 방정식·함수 기초 다짐)</td>
+          <td>고1 <strong>유리함수 \(y = \dfrac{k}{x - p} + q\)</strong>, 미적분 함수의 극한</td>
+          <td>쌍곡선을 \((p, q)\)만큼 평행이동! \(x\)축·\(y\)축이던 경계가 <strong>점근선 \(x = p,\; y = q\)</strong>로 일반화되며, \(\lim_{x \to \infty} \frac{a}{x} = 0\)으로 이어짐.</td>
+        </tr>
+        <tr>
+          <td><strong>정성적 그래프</strong></td>
+          <td>일차함수의 활용(거리·온도·물 높이 직선 모델)</td>
+          <td>중3 이차함수(포물선), 고등 함수의 증가·감소·오목·볼록</td>
+          <td>물병 수위 그래프의 '가파름(기울기)'과 '휘어짐(곡률)'이 그대로 미분학의 핵심 개념이 됨.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 정비례·반비례 비교, |a|의 기하적 해석, 중2·고등 연계</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "초등 6학년 때 배운 '비가 일정한 관계'를 좌표평면에 점으로 찍으면 어떤 모양이 나올까요?", "\(y = \frac{6}{x}\)의 그래프를 보면 오른쪽 아래로 내려가는데, '언제나 \(x\)가 증가하면 \(y\)가 감소한다'고 말해도 정말 맞을까요? \(x = -1\)에서 \(x = +1\)로 옮겨 볼까요?", "반비례 그래프는 \(x\)가 커질수록 \(x\)축에 점점 가까워지는데, 아주 멀리 가면 언젠가 \(x\)축과 부딪힐까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"\(x\)가 커지면 \(y\)가 커진다 = 정비례, 작아진다 = 반비례" 오개념</strong>: 중1에서 가장 뿌리 깊은 오개념입니다! <em>반례 1</em>: \(y = x + 3\)은 \(x\)가 커질 때 \(y\)도 커지지만 \(x\)가 2배(\(1 \to 2\)) 될 때 \(y\)는 \(4 \to 5\)로 2배가 아니므로 <strong>정비례가 아닙니다</strong>(원점을 안 지남!). <em>반례 2</em>: \(y = 10 - x\)는 \(x\)가 커질 때 \(y\)가 작아지지만 곱 \(xy\)가 일정하지 않으므로 <strong>반비례가 아닙니다</strong>! 반드시 <strong>"정비례 = \(\frac{y}{x}\) 일정, 반비례 = \(xy\) 일정"</strong>으로 판별하게 훈련합니다. ② <strong>반비례 그래프를 직선으로 꺾어 잇거나 축에 붙여 그리는 오류</strong>: \(y = \frac{6}{x}\)을 그릴 때 \((1, 6), (2, 3), (3, 2), (6, 1)\) 사이에 \((0.5, 12)\)와 \((12, 0.5)\)를 추가로 찍어 보게 하면 축에 영원히 닿지 않는 매끄러운 곡선(점근성)을 스스로 깨닫습니다. ③ <strong>정비례의 \(|a|\)와 반비례의 \(|a|\) 혼동</strong>: "정비례에서는 \(|a|\)가 클수록 축(\(y\)축)에 <em>붙고</em>, 반비례에서는 \(|a|\)가 클수록 원점에서 <em>멀어진다</em>"를 직사각형 넓이(\(|xy| = |a|\)) 시각화로 대비시키세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: \(y = ax\)와 \(y = \frac{a}{x}\)를 반드시 <strong>칠판 좌우 2분할 병렬 판서</strong>로 진행합니다(왼쪽: 표→점 찍기→직선→\(a\) 부호·\(|a|\), 오른쪽: 표→점 찍기→쌍곡선→\(a\) 부호·\(|a|\)). 마지막 5분에 \(y = 2x\) 그래프 전체를 위로 \(+3\)칸 들어 올린 점선을 살짝 보여 주며 "이게 내년 중2에서 배울 일차함수 \(y = 2x + 3\)이야!"라고 예고하면 학습 동기와 구조적 연결감이 폭발합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 초6-2 비례식의 외항·내항 곱이 \(y = ax\)로, 초6-2 '나누는 수가 작아지면 몫이 무한히 커짐'(\(6 \div 0.1 = 60\))이 반비례 쌍곡선의 \(y\)축 점근선으로 완벽히 이어집니다. 중2 일차함수와 고1 유리함수의 직접적인 원형입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: \(x\)의 정의역이 "자연수", "정수", "수 전체"로 바뀔 때 그래프가 '점'에서 '직선/곡선'으로 촘촘히 채워지는 변화를 반드시 짚어 주고, 단순 식 대입 문제와 함께 <strong>교점·직사각형/삼각형 넓이(\(|a|\), \(\frac{|a|}{2}\))</strong>를 묻는 통합 문항을 꼭 포함하세요.</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

@@ -1,32 +1,1707 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 
 <head>
   <meta charset="UTF-8" lang="ko">
   <!-- 모바일 스케일 고정 -->
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta keywords="초등수학, iseohyun">
+  <meta name="keywords" content="초등수학, 6학년 2학기, 분수의 나눗셈, 소수의 나눗셈, 공간과 입체, 비례식과 비례배분, 원의 넓이, 원기둥 원뿔 구, 2022 개정 교육과정, iseohyun">
+  <meta keywords="초등수학, 6학년 2학기, 분수의 나눗셈, 소수의 나눗셈, 공간과 입체, 비례식과 비례배분, 원의 넓이, 원기둥 원뿔 구, iseohyun">
+  <meta name="author" content="iseohyun">
   <meta author="iseohyun">
   <!-- 페이지 타이틀 -->
+  <title>6학년 2학기: 초등수학 - iseohyun</title>
   <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
-  <!-- Google tag (gtag.js) -->
-  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
-  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-453XSP5W9M');</script> -->
-  <!-- 수식 -->
+  <!-- 수식 (MathJax v3) -->
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <!-- 차트 -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <!-- 목차 생성 -->
   <script src="/modules/script.js" defer></script>
   <!-- 공통스킨 -->
   <style type="text/css">
     @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .grid-cell-table {
+      margin: 10px 20px;
+      border-collapse: collapse;
+    }
+
+    .grid-cell-table td,
+    .grid-cell-table th {
+      min-width: 44px;
+      height: 36px;
+      text-align: center;
+      padding: 4px 10px;
+    }
+
+    .grid-cell-table td.zero-cell {
+      color: #999;
+      background-color: rgba(128, 128, 128, 0.08);
+    }
   </style>
 </head>
 
 <body>
-  <article></article>
+  <article>
+    <div class="simple-box"><strong>작성 중(상세 초안)</strong> · 2022 개정 교육과정 초등 6학년 2학기 상세 초안입니다.</div>
+
+    <p>
+      초등학교 6학년 2학기는 6년간 학습한 초등 수학 전체를 마무리하고 <strong>중학교 대수학(유리수 연산·일차방정식·정비례)과 기하학(평면·입체도형, 원주율 \(\pi\), 회전체)</strong>으로 다리를 놓는 최종 관문입니다.
+      특히 연산 영역에서는 '나누면 작아진다'는 저학년의 직관을 넘어서는 <strong>분수·소수의 나눗셈</strong>이 완성되며, 관계 영역에서는 <strong>비례식과 비례배분</strong>이, 기하·측정 영역에서는 <strong>공간 추론, 원의 넓이(극한 직관), 회전체(원기둥·원뿔·구)</strong>가 집약됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 초등 6학년 2학기 전체 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>단원</th>
+          <th>영역</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 원리</th>
+          <th>중등 수학 직결 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 분수의 나눗셈</strong></td>
+          <td>수와 연산</td>
+          <td><var>6수01-11</var></td>
+          <td>동분모 포함제, 통분 후 나눗셈, 역수 곱셈('뒤집어 곱하기') 3가지 정당화, 몫이 커지는 역직관</td>
+          <td>중1 유리수의 나눗셈, 역수, 번분수</td>
+        </tr>
+        <tr>
+          <td><strong>2. 소수의 나눗셈</strong></td>
+          <td>수와 연산</td>
+          <td><var>6수01-15</var></td>
+          <td>10배·100배 자릿수 이동, 몫의 소수점 vs <em>나머지의 소수점</em>, 반올림하여 몫 구하기</td>
+          <td>중1 유리수 연산, 중2 유한소수·순환소수</td>
+        </tr>
+        <tr>
+          <td><strong>3. 공간과 입체</strong></td>
+          <td>도형과 측정</td>
+          <td><var>6수03-09</var> <var>6수03-10</var></td>
+          <td>위·앞·옆 모양(삼면도), 1층 바닥 숫자 표, 층별 단면도, 숨겨진 쌓기나무 최대·최소 추론</td>
+          <td>중1 입체도형 투상, 고등 공간도형 직관</td>
+        </tr>
+        <tr>
+          <td><strong>4. 비례식과 비례배분</strong></td>
+          <td>변화와 관계</td>
+          <td><var>6수02-04</var> <var>6수02-05</var></td>
+          <td>비의 성질, 간단한 자연수의 비, 전항·후항·내항·외항, 내항의 곱 = 외항의 곱 증명, 비례배분</td>
+          <td>중1 일차방정식·정비례(\(y=ax\)), 중2 도형의 닮음</td>
+        </tr>
+        <tr>
+          <td><strong>5. 원의 넓이</strong></td>
+          <td>도형과 측정</td>
+          <td><var>6수03-15</var> <var>6수03-16</var></td>
+          <td>원주와 원주율 불변성, 어림 넓이(\(2r^2 &lt; S &lt; 4r^2\)), 무한 분할 직사각형 등적변형(\(\pi r^2\))</td>
+          <td>중1 원과 부채꼴(\(2\pi r,\; \pi r^2\)), 고등 정적분·구분구적법</td>
+        </tr>
+        <tr>
+          <td><strong>6. 원기둥, 원뿔, 구</strong></td>
+          <td>도형과 측정</td>
+          <td><var>6수03-07</var> <var>6수03-08</var></td>
+          <td>회전체 직관, 원기둥 전개도(옆면 가로 = 밑면 원주), 원뿔 모선·높이, 구의 단면 성질</td>
+          <td>중1 회전체, 입체도형의 겉넓이와 부피</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 분수의 나눗셈 -->
+    <!-- ===================================================================== -->
+    <h1>분수의 나눗셈</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>6수01-11</var></span>
+      <ul>
+        <li><strong>3학년 분수와 나눗셈</strong>: 분수를 단위분수(\(\frac{1}{b}\))의 개수로 읽기, 나눗셈의 두 가지 의미 — <em>등분제</em>(똑같이 나누기)와 <em>포함제</em>(같은 양씩 몇 번 덜어내기).</li>
+        <li><strong>5학년 1학기 약분과 통분</strong>: 분모와 분자에 0이 아닌 같은 수를 곱하거나 나누어 크기가 같은 분수 만들기, 공통분모로 통분하기, 기약분수 만들기.</li>
+        <li><strong>5학년 2학기 분수의 곱셈</strong>: \(\frac{a}{b} \times \frac{c}{d} = \frac{a \times c}{b \times d}\), 대분수는 가분수로 바꾸어 계산하고 곱하기 전에 약분하기.</li>
+        <li><strong>6학년 1학기 분수의 나눗셈(<var>6수01-10</var>)</strong>: 자연수 나눗셈의 몫을 분수로 나타내기(\(a \div b = \frac{a}{b}\)), (분수) ÷ (자연수)를 곱셈으로 고쳐 계산하기(\(\frac{a}{b} \div n = \frac{a}{b} \times \frac{1}{n}\)).</li>
+      </ul>
+    </div>
+
+    <p>
+      6학년 1학기에서는 나누는 수가 <strong>자연수</strong>인 (분수) ÷ (자연수)를 '똑같이 \(n\)등분하기(등분제)'로 이해했습니다.
+      그러나 6학년 2학기에서 나누는 수가 <strong>분수</strong>인 (분수) ÷ (분수)를 만나면 "피자 \(\frac{3}{4}\)판을 \(\frac{2}{5}\)명에게 똑같이 나누어 준다"는 말이 일상적으로 어색해집니다.
+      따라서 6-2에서는 나눗셈의 관점을 <strong>포함제</strong>("\(\frac{3}{4}\) 안에 \(\frac{2}{5}\)가 몇 번 들어가는가?")와 <strong>단위비율</strong>("\(1\)에 해당하는 양은 얼마인가?")로 확장하는 것이 핵심입니다.
+    </p>
+
+    <h2>분모가 같은 (분수) ÷ (분수) — 포함제와 단위분수 세기</h2>
+    <p>
+      두 분수의 분모가 같다는 것은 <strong>같은 크기의 조각(단위분수)</strong>으로 양을 재고 있다는 뜻입니다.
+      사과 4개에서 2개씩 덜어내면 2번 덜어낼 수 있듯, \(\frac{1}{5}\)짜리 조각 4개에서 \(\frac{1}{5}\)짜리 조각 2개씩 덜어내도 똑같이 2번 덜어낼 수 있습니다.
+    </p>
+    $$ \frac{4}{5} \div \frac{2}{5} = \left(\frac{1}{5}\text{이 } 4\text{개}\right) \div \left(\frac{1}{5}\text{이 } 2\text{개}\right) = 4 \div 2 = 2 $$
+
+    <p>
+      분자끼리 나누어떨어지지 않을 때는 6학년 1학기에서 배운 <strong>(자연수) ÷ (자연수) = 분수</strong> 원리를 그대로 적용합니다.
+      예를 들어 \(\frac{5}{7} \div \frac{2}{7}\)는 \(\frac{1}{7}\)짜리 조각 5개에서 2조각씩 묶으면 2묶음이 나오고 <strong>1조각</strong>이 남습니다.
+      이때 남은 1조각은 한 묶음(2조각)의 \(\frac{1}{2}\)에 해당하므로 몫은 \(2\frac{1}{2}\)이 됩니다.
+    </p>
+    $$ \frac{a}{c} \div \frac{b}{c} = a \div b = \frac{a}{b} \quad (b \neq 0,\; c \neq 0) $$
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 215" width="640" height="215" role="img" aria-label="동분모 분수의 나눗셈 막대 모델">
+        <rect x="0" y="0" width="640" height="215" fill="#ffffff" />
+        <!-- Case 1: 4/5 ÷ 2/5 = 2 -->
+        <text x="20" y="26" font-size="14" font-weight="bold" fill="#222">① 나누어떨어지는 경우: 4/5 ÷ 2/5 = 4 ÷ 2 = 2</text>
+        <g transform="translate(20, 38)">
+          <rect x="0" y="0" width="80" height="34" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.5" />
+          <rect x="80" y="0" width="80" height="34" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.5" />
+          <rect x="160" y="0" width="80" height="34" fill="#b7d7f0" stroke="#2b6cb0" stroke-width="1.5" />
+          <rect x="240" y="0" width="80" height="34" fill="#b7d7f0" stroke="#2b6cb0" stroke-width="1.5" />
+          <rect x="320" y="0" width="80" height="34" fill="#f7f7f7" stroke="#999" stroke-width="1.2" stroke-dasharray="4,3" />
+          <text x="40" y="22" font-size="12" text-anchor="middle" fill="#1e4e8c">1/5</text>
+          <text x="120" y="22" font-size="12" text-anchor="middle" fill="#1e4e8c">1/5</text>
+          <text x="200" y="22" font-size="12" text-anchor="middle" fill="#1e4e8c">1/5</text>
+          <text x="280" y="22" font-size="12" text-anchor="middle" fill="#1e4e8c">1/5</text>
+          <text x="360" y="22" font-size="12" text-anchor="middle" fill="#888">(빈칸)</text>
+          <!-- Brackets -->
+          <path d="M 2 40 L 2 48 L 158 48 L 158 40" fill="none" stroke="#c53030" stroke-width="1.8" />
+          <text x="80" y="63" font-size="12" text-anchor="middle" fill="#c53030" font-weight="bold">1묶음 (2/5)</text>
+          <path d="M 162 40 L 162 48 L 318 48 L 318 40" fill="none" stroke="#c53030" stroke-width="1.8" />
+          <text x="240" y="63" font-size="12" text-anchor="middle" fill="#c53030" font-weight="bold">2묶음 (2/5)</text>
+          <text x="430" y="22" font-size="13" fill="#222">→ 1/5이 4개 안에 2개씩 딱 2번!</text>
+        </g>
+
+        <!-- Case 2: 5/7 ÷ 2/7 = 5/2 = 2와 1/2 -->
+        <text x="20" y="132" font-size="14" font-weight="bold" fill="#222">② 분자끼리 나누어떨어지지 않는 경우: 5/7 ÷ 2/7 = 5 ÷ 2 = 5/2 (2와 1/2)</text>
+        <g transform="translate(20, 144)">
+          <rect x="0" y="0" width="58" height="34" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.5" />
+          <rect x="58" y="0" width="58" height="34" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.5" />
+          <rect x="116" y="0" width="58" height="34" fill="#b7d7f0" stroke="#2b6cb0" stroke-width="1.5" />
+          <rect x="174" y="0" width="58" height="34" fill="#b7d7f0" stroke="#2b6cb0" stroke-width="1.5" />
+          <rect x="232" y="0" width="58" height="34" fill="#fde2e2" stroke="#c53030" stroke-width="1.8" />
+          <rect x="290" y="0" width="58" height="34" fill="#f7f7f7" stroke="#999" stroke-width="1.2" stroke-dasharray="4,3" />
+          <rect x="348" y="0" width="58" height="34" fill="#f7f7f7" stroke="#999" stroke-width="1.2" stroke-dasharray="4,3" />
+          <text x="29" y="22" font-size="11" text-anchor="middle" fill="#1e4e8c">1/7</text>
+          <text x="87" y="22" font-size="11" text-anchor="middle" fill="#1e4e8c">1/7</text>
+          <text x="145" y="22" font-size="11" text-anchor="middle" fill="#1e4e8c">1/7</text>
+          <text x="203" y="22" font-size="11" text-anchor="middle" fill="#1e4e8c">1/7</text>
+          <text x="261" y="22" font-size="11" text-anchor="middle" fill="#c53030" font-weight="bold">1/7</text>
+          <path d="M 2 40 L 2 47 L 114 47 L 114 40" fill="none" stroke="#2b6cb0" stroke-width="1.6" />
+          <text x="58" y="61" font-size="11" text-anchor="middle" fill="#2b6cb0">1번</text>
+          <path d="M 118 40 L 118 47 L 230 47 L 230 40" fill="none" stroke="#2b6cb0" stroke-width="1.6" />
+          <text x="174" y="61" font-size="11" text-anchor="middle" fill="#2b6cb0">2번</text>
+          <path d="M 234 40 L 234 47 L 288 47 L 288 40" fill="none" stroke="#c53030" stroke-width="1.8" />
+          <text x="261" y="61" font-size="11" text-anchor="middle" fill="#c53030" font-weight="bold">기준(2칸)의 1/2</text>
+          <text x="424" y="22" font-size="12" fill="#222">→ 2묶음 + 기준의 1/2</text>
+          <text x="436" y="42" font-size="12" fill="#c53030" font-weight="bold">주의: 2와 1/7이 아님!</text>
+        </g>
+      </svg>
+      <div class="caption">분모가 같은 분수의 나눗셈에서 남은 조각은 전체(1)가 아니라 '나누는 수(1묶음)'를 기준으로 비율을 읽어야 한다.</div>
+    </div>
+
+    <h2>분모가 다른 (분수) ÷ (분수)와 (자연수) ÷ (분수)</h2>
+    <p>
+      분모가 다르면 조각의 크기가 달라 바로 개수를 비교할 수 없습니다.
+      5학년 1학기에서 배운 <strong>통분</strong>으로 단위분수의 크기를 같게 맞추면, 곧바로 앞 절의 '동분모 분자끼리 나누기'로 환원됩니다.
+    </p>
+
+    <div class="example-box">
+      <strong>예제 1 · 분모가 다른 분수의 나눗셈(통분)</strong>
+      $$ \frac{3}{4} \div \frac{2}{5} = \frac{3 \times 5}{4 \times 5} \div \frac{2 \times 4}{5 \times 4} = \frac{15}{20} \div \frac{8}{20} = 15 \div 8 = \frac{15}{8} = 1\frac{7}{8} $$
+      <strong>예제 2 · (자연수) ÷ (분수) — 3가지 경로 비교</strong>
+      <p>끈 \(6\text{ m}\)를 \(\frac{3}{4}\text{ m}\)씩 자르면 몇 도막이 되는가?</p>
+      <ol>
+        <li><strong>통분 방법</strong>: \(6 \div \frac{3}{4} = \frac{24}{4} \div \frac{3}{4} = 24 \div 3 = 8\) (도막)</li>
+        <li><strong>단위분수 경유 방법</strong>: \(1\text{ m}\) 안에 \(\frac{1}{4}\text{ m}\)가 4개이므로, 먼저 \(6\)을 \(3\)으로 나눈 뒤 \(4\)배 → \((6 \div 3) \times 4 = 2 \times 4 = 8\) (도막)</li>
+        <li><strong>역수 곱셈</strong>: \(6 \div \frac{3}{4} = 6 \times \frac{4}{3} = 8\) (도막)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 동분모 포함제와 '나머지 분모 혼동' 교정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "피자 \(\frac{4}{5}\)판을 \(\frac{2}{5}\)판씩 접시에 담으면 몇 접시가 될까요?", "그렇다면 \(\frac{5}{7}\)판을 \(\frac{2}{7}\)판씩 담고 남은 \(\frac{1}{7}\)판은 '한 접시(2조각)'를 기준으로 했을 때 몇 접시라고 말해야 할까요?", "분모가 다른 \(\frac{3}{4} \div \frac{2}{5}\)를 분자끼리 바로 나누면 왜 안 될까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: \(\frac{5}{7} \div \frac{2}{7}\)의 답을 <strong>\(2\frac{1}{7}\)</strong>로 쓰는 오답이 매우 흔합니다. 원인은 몫의 소수·분수 부분(\(\frac{1}{2}\)접시)과 실제 남은 양(\(\frac{1}{7}\)판)의 기준 단위를 혼동하기 때문입니다. 처방으로 색종이 띠를 직접 2칸씩 자르게 한 뒤, "마지막 1칸은 원래 피자 전체의 \(\frac{1}{7}\)이지만, <em>한 접시(2칸)</em>를 채우기에는 절반(\(\frac{1}{2}\))이 차 있지?"라고 두 질문("몇 접시?" vs "남은 피자는 몇 판?")을 분리해 대비시킵니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 판서 1단계: <code>사과 4개 ÷ 사과 2개 = 2</code> → 2단계: <code>1/5이 4개 ÷ 1/5이 2개 = 2</code> (단위명 '사과'와 '1/5'이 나눗셈에서 약분되어 사라짐을 강조) → 3단계: <code>4/5 ÷ 2/5 = 4 ÷ 2 = 2</code> → 4단계: 분모가 다를 때 '사과 3개 ÷ 배 2개'는 바로 못 나누므로 공통 단위(통분)로 바꾼다는 흐름으로 자연스럽게 연결합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 3학년 포함제 나눗셈, 5-1 통분, 6-1 '(자연수) ÷ (자연수) = 분수'가 총동원됩니다. 후속으로 6-2 2단원 '소수의 나눗셈'(예: \(0.8 \div 0.2 = 8 \div 2\), 단위 \(0.1\) 세기)과 완벽하게 동일한 구조임을 짚어 주면 전이 효과가 큽니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 도입 차시에서 선행학습을 한 학생이 "그냥 뒤집어 곱하면 돼요!"라고 외칠 때, "맞아, 아주 빠른 공식이지! 그런데 왜 뒤집어 곱해도 항상 같은 답이 나오는지 오늘 우리가 증명해 볼 거야"라고 호기심을 돌려야 원리 탐구가 무너지지 않습니다.</li>
+      </ul>
+    </details>
+
+    <h2>'뒤집어 곱하기(역수 곱셈)'의 3가지 수학적 정당화</h2>
+    <p>
+      분수의 나눗셈 최종 공식은 \(\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}\)입니다.
+      그러나 이유 없이 "나누기를 곱하기로 바꾸고 뒤의 분수를 뒤집는다"라고만 외우면, <strong>앞의 분수를 뒤집거나 두 분수를 모두 뒤집는 오류</strong>가 끊이지 않습니다.
+      이 공식은 서로 다른 3가지 수학적 경로를 통해 완벽하게 정당화할 수 있습니다.
+    </p>
+
+    <h3>정당화 ① · 통분(공통분모) 방법 — 분모가 소거되는 대수적 구조</h3>
+    <p>
+      앞 절의 통분 원리를 일반화하면, 공통분모 \(bd\)가 양쪽에서 똑같이 등장해 사라지면서 자연스럽게 '뒤집어 곱하기' 형태가 드러납니다.
+    </p>
+    $$ \frac{a}{b} \div \frac{c}{d} = \frac{a \times d}{b \times d} \div \frac{b \times c}{b \times d} = (a \times d) \div (b \times c) = \frac{a \times d}{b \times c} = \frac{a}{b} \times \frac{d}{c} $$
+
+    <h3>정당화 ② · 단위비율(1에 해당하는 양 구하기) — 이중수직선과 비례 추론</h3>
+    <p>
+      실생활 문장제에서 가장 강력한 모델입니다. 예를 들어 <strong>"페인트 \(\frac{3}{4}\text{ L}\)로 벽 \(\frac{2}{5}\text{ m}^2\)를 칠했다면, 벽 \(1\text{ m}^2\)를 칠하는 데 필요한 페인트는 몇 \(\text{L}\)인가?"</strong>를 2단계로 풉니다.
+    </p>
+    <ol>
+      <li><strong>\(\frac{1}{5}\text{ m}^2\)에 필요한 양 구하기</strong>: \(\frac{2}{5}\)의 절반이므로 2로 나눕니다. \(\frac{3}{4} \div 2 = \frac{3}{4} \times \frac{1}{2}\)</li>
+      <li><strong>\(1\text{ m}^2\)(\(\frac{5}{5}\text{ m}^2\))에 필요한 양 구하기</strong>: \(\frac{1}{5}\)의 5배이므로 5를 곱합니다. \(\left(\frac{3}{4} \times \frac{1}{2}\right) \times 5 = \frac{3}{4} \times \frac{5}{2}\)</li>
+    </ol>
+    <p>
+      즉, \(\div \frac{c}{d}\)는 <strong>"\(c\)로 나누어 단위분수(\(\frac{1}{d}\))에 해당하는 양을 구한 뒤, \(d\)를 곱해 전체(\(1\))에 해당하는 양을 구하는 과정"</strong>이므로 필연적으로 \(\times \frac{1}{c} \times d = \times \frac{d}{c}\)가 됩니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 190" width="640" height="190" role="img" aria-label="단위비율 이중수직선을 통한 역수 곱셈 정당화">
+        <rect x="0" y="0" width="640" height="190" fill="#ffffff" />
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#222">단위비율(1에 해당하는 양) 이중수직선: (3/4) ÷ (2/5) = (3/4 ÷ 2) × 5 = 3/4 × 5/2</text>
+        <!-- Top number line: Paint (L) -->
+        <text x="20" y="75" font-size="12" font-weight="bold" fill="#1e4e8c">페인트 (L)</text>
+        <line x1="95" y1="70" x2="600" y2="70" stroke="#1e4e8c" stroke-width="2" />
+        <!-- Bottom number line: Area (m^2) -->
+        <text x="20" y="135" font-size="12" font-weight="bold" fill="#2f855a">넓이 (m²)</text>
+        <line x1="95" y1="130" x2="600" y2="130" stroke="#2f855a" stroke-width="2" />
+        <!-- Ticks: 0, 1/5, 2/5, 3/5, 4/5, 1 -->
+        <g stroke="#444" stroke-width="1.5">
+          <line x1="110" y1="64" x2="110" y2="136" />
+          <line x1="200" y1="64" x2="200" y2="136" stroke-dasharray="3,3" stroke="#888" />
+          <line x1="290" y1="64" x2="290" y2="136" />
+          <line x1="380" y1="64" x2="380" y2="136" stroke-dasharray="3,3" stroke="#ccc" />
+          <line x1="470" y1="64" x2="470" y2="136" stroke-dasharray="3,3" stroke="#ccc" />
+          <line x1="560" y1="64" x2="560" y2="136" stroke="#c53030" stroke-width="2" />
+        </g>
+        <!-- Labels top -->
+        <text x="110" y="56" font-size="12" text-anchor="middle" fill="#222">0</text>
+        <text x="200" y="56" font-size="12" text-anchor="middle" fill="#1e4e8c">3/4 × 1/2</text>
+        <text x="290" y="56" font-size="12" text-anchor="middle" fill="#1e4e8c" font-weight="bold">3/4</text>
+        <text x="560" y="56" font-size="12" text-anchor="middle" fill="#c53030" font-weight="bold">3/4 × 5/2 = 15/8</text>
+        <!-- Labels bottom -->
+        <text x="110" y="152" font-size="12" text-anchor="middle" fill="#222">0</text>
+        <text x="200" y="152" font-size="12" text-anchor="middle" fill="#2f855a" font-weight="bold">1/5</text>
+        <text x="290" y="152" font-size="12" text-anchor="middle" fill="#2f855a" font-weight="bold">2/5</text>
+        <text x="380" y="152" font-size="11" text-anchor="middle" fill="#888">3/5</text>
+        <text x="470" y="152" font-size="11" text-anchor="middle" fill="#888">4/5</text>
+        <text x="560" y="152" font-size="12" text-anchor="middle" fill="#c53030" font-weight="bold">1 (5/5)</text>
+        <!-- Arrows for Step 1 (÷2) and Step 2 (×5) -->
+        <path d="M 285 160 Q 245 182 205 160" fill="none" stroke="#2b6cb0" stroke-width="1.8" />
+        <polygon points="205,160 212,158 210,165" fill="#2b6cb0" />
+        <text x="245" y="182" font-size="11" text-anchor="middle" fill="#2b6cb0" font-weight="bold">① ÷ 2 (분자로 나눔)</text>
+        <path d="M 205 92 Q 380 118 554 92" fill="none" stroke="#c53030" stroke-width="1.8" />
+        <polygon points="554,92 547,89 548,96" fill="#c53030" />
+        <text x="380" y="114" font-size="11" text-anchor="middle" fill="#c53030" font-weight="bold">② × 5 (분모를 곱함)</text>
+      </svg>
+      <div class="caption">단위비율 이중수직선: 나누는 수의 분자(2)로 먼저 나누어 단위분수(1/5)의 양을 찾고, 분모(5)를 곱해 1에 해당하는 양을 얻는다.</div>
+    </div>
+
+    <h3>정당화 ③ · 곱셈의 항등원(1 만들기 / 나눗셈의 불변 성질)</h3>
+    <p>
+      나누어지는 수와 나누는 수에 0이 아닌 같은 수를 곱해도 몫은 변하지 않습니다(\(A \div B = (A \times k) \div (B \times k)\)).
+      어떤 수든 <strong>1로 나누면 자기 자신</strong>이 된다는 항등원 성질을 이용하기 위해, 나누는 수 \(\frac{c}{d}\)를 <strong>1</strong>로 만드는 수인 <em>역수</em> \(\frac{d}{c}\)를 양쪽에 똑같이 곱합니다.
+    </p>
+    $$ \frac{a}{b} \div \frac{c}{d} = \left(\frac{a}{b} \times \frac{d}{c}\right) \div \left(\frac{c}{d} \times \frac{d}{c}\right) = \left(\frac{a}{b} \times \frac{d}{c}\right) \div 1 = \frac{a}{b} \times \frac{d}{c} $$
+    <p>
+      이 방식은 중학교 1학년의 <strong>역수</strong> 개념 및 번분수 \(\dfrac{\;\frac{a}{b}\;}{\;\frac{c}{d}\;}\)의 분자·분모에 \(\frac{d}{c}\)를 곱해 정리하는 대수적 기법과 100% 직결됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>분수의 나눗셈 '뒤집어 곱하기' 3가지 정당화 방법 비교</caption>
+      <thead>
+        <tr>
+          <th>정당화 경로</th>
+          <th>핵심 아이디어</th>
+          <th>초등 수업 장점</th>
+          <th>한계 및 유의점</th>
+          <th>중·고등 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 통분 방법</strong></td>
+          <td>공통분모 \(bd\)로 맞춘 뒤 분자끼리 나누기</td>
+          <td>5학년 통분 지식만으로 즉시 이해 가능</td>
+          <td>문장제(비율 상황)의 물리적 의미는 약함</td>
+          <td>유리식 통분과 약분</td>
+        </tr>
+        <tr>
+          <td><strong>② 단위비율(1의 양)</strong></td>
+          <td>분자로 나누어 \(\frac{1}{d}\) 구하고, 분모를 곱해 \(1\) 구하기</td>
+          <td>문장제 식 세우기('1시간당 거리', '1m당 무게')에 압도적 효과</td>
+          <td>2단계 사고라 이중수직선 시각화 필수</td>
+          <td>중1 정비례(\(y=ax\)), 물리 단위환산</td>
+        </tr>
+        <tr>
+          <td><strong>③ 항등원(1 만들기)</strong></td>
+          <td>양쪽에 \(\frac{d}{c}\)를 곱해 나누는 수를 1로 소거</td>
+          <td>왜 <em>뒤의 수만</em> 뒤집는지 구조적으로 가장 명쾌함</td>
+          <td>'나눗셈 불변 성질' 선행 확인 필요</td>
+          <td>중1 역수, 번분수, 대수학 군(Group) 구조</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>예제 3 · 대분수가 포함된 분수의 나눗셈과 약분 전략</strong>
+      <p>대분수는 반드시 <strong>가분수</strong>로 고친 뒤 곱셈으로 바꾸고, <strong>곱하기 직전에 대각선 약분</strong>을 먼저 수행하면 숫자가 커지지 않아 계산 실수가 줄어듭니다.</p>
+      $$ 2\frac{1}{4} \div 1\frac{1}{2} = \frac{9}{4} \div \frac{3}{2} = \frac{9}{4} \times \frac{2}{3} = \frac{3}{2} = 1\frac{1}{2} $$
+      <p><strong>주의(흔한 오답)</strong>: 자연수끼리, 분수끼리 따로 나누어 \(2\frac{1}{4} \div 1\frac{1}{2} = (2 \div 1) + (\frac{1}{4} \div \frac{1}{2})\)처럼 계산하면 절대 안 됩니다! 나눗셈은 나누는 수에 대해 분배법칙이 성립하지 않기 때문입니다.</p>
+    </div>
+
+    <h2>역직관 탐구 — 나누었는데 왜 몫이 더 커질까?</h2>
+    <p>
+      초등학교 1~5학년 동안 자연수 나눗셈만 경험한 학생들의 머릿속에는 <strong>"곱하면 커지고, 나누면 작아진다"</strong>라는 강력한 고정관념이 자리 잡고 있습니다.
+      그러나 나누는 수가 <strong>1보다 작은 양수(\(0 &lt; d &lt; 1\))</strong>일 때, 나눗셈의 결과(몫)는 오히려 나누어지는 수보다 <strong>커집니다!</strong>
+    </p>
+
+    <table class="striped only-first-td-center">
+      <caption>나누는 수의 크기에 따른 몫과 나누어지는 수(\(a &gt; 0\))의 대소 비교</caption>
+      <thead>
+        <tr>
+          <th>나누는 수 \(d\)의 범위</th>
+          <th>몫과 \(a\)의 크기 비교</th>
+          <th>예시 (\(a = 6\))</th>
+          <th>생활 직관 해석 (6m 리본 자르기)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(d &gt; 1\)</strong></td>
+          <td>\(\text{몫} &lt; a\) (작아짐)</td>
+          <td>\(6 \div 2 = 3 \quad (3 &lt; 6)\)</td>
+          <td>2 m씩 큼직하게 자르면 도막 수는 3개로 줄어든다.</td>
+        </tr>
+        <tr>
+          <td><strong>\(d = 1\)</strong></td>
+          <td>\(\text{몫} = a\) (같음)</td>
+          <td>\(6 \div 1 = 6 \quad (6 = 6)\)</td>
+          <td>1 m씩 자르면 도막 수는 그대로 6개이다.</td>
+        </tr>
+        <tr>
+          <td><strong>\(0 &lt; d &lt; 1\)</strong></td>
+          <td><em>\(\text{몫} &gt; a\) (커짐!)</em></td>
+          <td>\(6 \div \frac{1}{2} = 12 \quad (12 &gt; 6)\)</td>
+          <td>0.5 m씩 잘게 자를수록 도막 수는 12개로 늘어난다!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      패턴을 연속으로 관찰해 보면 역직관이 단숨에 해소됩니다:
+    </p>
+    <blockquote>
+      6 ÷ 2 = 3  →  6 ÷ 1 = 6  →  6 ÷ (1/2) = 12  →  6 ÷ (1/3) = 18  →  6 ÷ (1/6) = 36
+    </blockquote>
+    <p>
+      나누는 수가 작아질수록 한 도막이 작아지므로 도막의 개수(몫)는 반비례하여 한없이 커집니다.
+      이 관찰은 훗날 중학교에서 <strong>반비례 그래프(\(y = \frac{a}{x}\))</strong>와 <strong>"0으로 나눌 수 없는 이유"</strong>(0에 한없이 가까워지면 몫이 무한히 발산)를 이해하는 결정적 밑거름이 됩니다.
+    </p>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · '뒤집어 곱하기' 정당화와 역직관 깨뜨리기</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "6 나누기 \(\frac{1}{2}\)의 답이 3일까요, 12일까요? 왜 나누었는데 6보다 더 큰 12가 나왔을까요?", "나누기를 곱하기로 바꿀 때 왜 <em>앞의 분수</em>가 아니라 반드시 <em>뒤의 분수</em>만 뒤집어야 할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>앞 분수 뒤집기 오류</strong>(\(\frac{2}{3} \div \frac{4}{5} = \frac{3}{2} \times \frac{4}{5}\)): 항등원 방법(뒤의 분수를 1로 만들어야 하므로 뒤의 분수의 역수를 곱함)과 교환법칙 불성립(\(6 \div 2 \neq 2 \div 6\))을 반례로 제시합니다. ② <strong>대분수 분리 나눗셈 오류</strong>(\(2\frac{1}{4} \div 1\frac{1}{2} \to 2\div 1\)과 \(\frac{1}{4}\div\frac{1}{2}\)): 간단한 반례 \(3 \div 1\frac{1}{2} = 2\)를 분리 계산해 보면 \(3\div 1 = 3\)으로 이미 2를 넘어 모순임을 직접 확인시킵니다. ③ <strong>문장제에서 무엇을 무엇으로 나눌지 혼동</strong>: "1에 해당하는 기준량(1시간, 1 m, 1 kg)이 무엇인가? 구하려는 <em>1의 단위</em>가 나누는 수(뒤)로 간다!"는 규칙을 이중수직선과 함께 훈련합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: ① 칠판 왼쪽에 <code>6 ÷ 2 = 3</code>, <code>6 ÷ 1 = 6</code>, <code>6 ÷ 1/2 = ?</code>를 세로로 배열해 규칙성을 먼저 추측하게 합니다. ② 피자 6판을 반 판(\(\frac{1}{2}\)판)씩 자르면 몇 명에게 줄 수 있는지(12명)로 직관을 전환합니다. ③ 그다음 단위비율 이중수직선과 통분 풀이를 병렬 판서하여 두 방법 모두 똑같이 \(\frac{a}{b} \times \frac{d}{c}\)로 귀결됨을 '발견'하게 합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 5-2 분수의 곱셈에서 "1보다 작은 수를 곱하면 작아진다"는 역직관과 짝을 이룹니다. 중1 유리수의 나눗셈(부호 규칙 + 역수 곱셈)으로 확장될 때, 초등에서 항등원(\(\frac{c}{d} \times \frac{d}{c} = 1\))을 경험한 학생은 음수의 역수도 막힘없이 받아들입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 단순 연산 20문제보다 <strong>"식을 보고 알맞은 문장제 만들기"</strong> 또는 <strong>"\(A \div \frac{3}{4}\)과 \(A \times \frac{3}{4}\) 중 계산하지 않고 더 큰 식 고르고 이유 쓰기"</strong> 같은 개념형 평가를 병행하면 공식 암기형 학생의 허점을 정확히 진단할 수 있습니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 소수의 나눗셈 -->
+    <!-- ===================================================================== -->
+    <h1>소수의 나눗셈</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>6수01-15</var></span>
+      <ul>
+        <li><strong>4학년 2학기 소수의 자릿값</strong>: \(0.1 = \frac{1}{10}\), \(0.01 = \frac{1}{100}\), \(0.001 = \frac{1}{1000}\)의 십진 기수법 구조.</li>
+        <li><strong>5학년 2학기 범위와 어림하기</strong>: 반올림(구하려는 자리 바로 아래 숫자가 0~4이면 버림, 5~9이면 올림), 올림, 버림의 상황별 선택.</li>
+        <li><strong>5학년 2학기 소수의 곱셈</strong>: 소수에 10배, 100배, 1000배를 하면 소수점이 오른쪽으로 1칸, 2칸, 3칸 이동함.</li>
+        <li><strong>6학년 1학기 소수의 나눗셈(<var>6수01-14</var>)</strong>: (소수) ÷ (자연수) 세로셈에서 몫의 소수점을 나누어지는 수의 소수점 위치에 맞추어 올리기, 몫의 중간 자리에 <code>0</code> 채우기, 자연수 끝에 <code>.0</code>을 내려 계속 나누기.</li>
+      </ul>
+    </div>
+
+    <p>
+      6학년 1학기에서는 나누는 수가 <strong>자연수</strong>인 (소수) ÷ (자연수)를 배웠습니다.
+      6학년 2학기에서는 나누는 수까지 <strong>소수</strong>인 (소수) ÷ (소수)와 (자연수) ÷ (소수)를 다루며, 여기서 초등 수학 전체를 통틀어 가장 오답률이 높은 <strong>"몫의 소수점 vs 나머지의 소수점"</strong>이라는 결정적 분기점을 만나게 됩니다.
+    </p>
+
+    <h2>(소수) ÷ (소수)의 원리 — 10배·100배 자릿수 이동</h2>
+    <p>
+      핵심 원리는 단 하나입니다. <strong>나누어지는 수와 나누는 수에 똑같이 10배, 100배, 1000배를 하여도 <em>몫은 변하지 않는다</em></strong>는 나눗셈의 불변 성질입니다.
+    </p>
+    $$ a \div b = (10a) \div (10b) = (100a) \div (100b) $$
+    <p>
+      왜냐하면 \(1.2\text{ m}\) 끈을 \(0.4\text{ m}\)씩 자르는 것이나, 단위를 \(\text{cm}\)로 바꾸어 \(120\text{ cm}\) 끈을 \(40\text{ cm}\)씩 자르는 것이나, 분수로 바꾸어 \(\frac{12}{10} \div \frac{4}{10} = 12 \div 4\)로 계산하는 것이나 <strong>도막의 개수(몫)는 모두 3으로 완전히 같기 때문</strong>입니다.
+    </p>
+
+    <h3>세로셈 소수점 이동의 황금 기준: '나누는 수'를 자연수로!</h3>
+    <p>
+      세로셈에서는 <strong>나누는 수(왼쪽 바깥 수)</strong>가 자연수가 되도록 소수점을 오른쪽으로 몇 칸 옮겼는지 세고, <strong>나누어지는 수(안쪽 수)</strong>의 소수점도 <strong>정확히 같은 칸 수만큼</strong> 오른쪽으로 옮깁니다.
+      이때 나누어지는 수가 여전히 소수로 남더라도 걱정할 필요가 없습니다 — 이미 6학년 1학기에서 완벽히 배운 <strong>(소수) ÷ (자연수)</strong>로 환원되었기 때문입니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>소수의 나눗셈 4가지 핵심 유형과 세로셈 변환 전략</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>대표 식</th>
+          <th>소수점 이동 기준</th>
+          <th>변환된 계산 및 몫</th>
+          <th>주의 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 자릿수가 같은 소수</strong></td>
+          <td>\(4.8 \div 0.6\)<br>\(2.76 \div 0.23\)</td>
+          <td>둘 다 10배 (1칸)<br>둘 다 100배 (2칸)</td>
+          <td>\(48 \div 6 = 8\)<br>\(276 \div 23 = 12\)</td>
+          <td>자연수 나눗셈으로 완전히 환원됨</td>
+        </tr>
+        <tr>
+          <td><strong>② 자릿수가 다른 소수</strong></td>
+          <td>\(1.25 \div 0.5\)</td>
+          <td>나누는 수 기준 10배 (1칸)<br>(또는 둘 다 100배)</td>
+          <td>\(12.5 \div 5 = 2.5\)<br>(\(125 \div 50 = 2.5\))</td>
+          <td>나누는 수 기준 1칸만 옮기는 편이 숫자가 작아 실수가 적음</td>
+        </tr>
+        <tr>
+          <td><strong>③ (자연수) ÷ (소수)</strong></td>
+          <td>\(6 \div 0.75\)<br>\(7 \div 1.4\)</td>
+          <td>100배 (빈 2칸에 00 추가)<br>10배 (빈 1칸에 0 추가)</td>
+          <td>\(600 \div 75 = 8\)<br>\(70 \div 14 = 5\)</td>
+          <td>자연수 뒤에 숨어 있는 소수점(\(6.\))을 먼저 찍고 이동해야 0 개수를 안 틀림</td>
+        </tr>
+        <tr>
+          <td><strong>④ 몫 중간에 0이 들어가는 형</strong></td>
+          <td>\(6.18 \div 0.6\)</td>
+          <td>10배 (1칸 이동)</td>
+          <td>\(61.8 \div 6 = 10.3\)</td>
+          <td>\(1\)을 내렸을 때 \(6\)이 안 들어가므로 일의 자리에 <em>반드시 0</em>을 적어야 함(\(1.3\) 오답 최다!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 자릿수 이동과 몫의 0 누락 실수 교정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "\(1.2\text{ m}\)를 \(0.4\text{ m}\)씩 자를 때와 \(120\text{ cm}\)를 \(40\text{ cm}\)씩 자를 때 도막 수가 다를까요, 같을까요?", "\(1.25 \div 0.5\)를 계산할 때 10배만 옮기는 방법과 100배를 옮기는 방법 중 어느 쪽이 더 편할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>양쪽 소수점을 서로 다른 칸 수로 옮기는 오류</strong>(\(1.25 \div 0.5 \to 125 \div 5 = 25\)): "둘 다 소수점을 없애야 한다"는 오개념에서 비롯됩니다. 반드시 "<em>나누는 수와 나누어지는 수에 똑같은 배수(공정한 저울)</em>"를 적용해야 함을 1단원 동분모 통분(\(\frac{125}{100} \div \frac{50}{100}\))으로 교정합니다. ② <strong>몫 중간의 0 누락</strong>(\(61.8 \div 6 = 1.3\)): 계산 전 <strong>어림하기</strong>("60을 6으로 나누면 대략 10쯤인데 1.3이 말이 되니?")를 습관화시키면 즉시 자가 교정됩니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 판서 시 모눈 격자(자릿값 칸)를 그려 두고 <code>6 | 1 . 8</code> 위에 각 칸마다 몫 숫자 하나가 들어가도록 안내합니다. "내려온 숫자 안에 못 들어가면 빈 방이 아니라 '0명'이라고 출석 체크를 해야 한다"고 비유합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 6-1 '(소수) ÷ (자연수)'가 불안정한 학생은 6-2에서 소수점 이동을 아무리 익혀도 계산 과정에서 무너집니다. 첫 차시에 6-1 진단 3문항(특히 몫에 0이 들어가는 유형)을 반드시 점검하세요.</li>
+        <li><strong>수업·평가 주의점</strong>: 나누어떨어지지 않는 반올림 문제에서 소수 넷째 자리까지 무의미하게 나누며 시간을 허비하는 학생이 많습니다. 문제지를 받자마자 "소수 둘째 자리까지 → 셋째 자리까지 표시선 긋기!" 전략을 지도하세요.</li>
+      </ul>
+    </details>
+
+    <h2>치명적 오개념 집중 분석 — 몫의 소수점 vs <em>나머지의 소수점</em></h2>
+    <div class="warn-box">
+      <strong>초등 6학년 2학기 최다 오답 경보!</strong><br>
+      세로셈에서 소수점을 오른쪽으로 옮겨 계산했을 때:<br>
+      · <strong>몫의 소수점</strong>은 <strong>옮겨진(새) 소수점 위치</strong>를 그대로 올려 찍는다.<br>
+      · <strong>나머지의 소수점</strong>은 <strong>처음(원래) 소수점 위치</strong>를 그대로 내려 찍는다!
+    </div>
+
+    <p>
+      왜 몫과 나머지의 소수점 기준이 정반대일까요? 두 값의 <strong>물리적 차원(단위)</strong>이 완전히 다르기 때문입니다.
+      <strong>몫</strong>은 '몇 명에게 줄 수 있는가(비율·배수)'이므로 전체 길이를 10배 늘려도 똑같지만,
+      <strong>나머지</strong>는 '실제로 손에 남은 끈의 길이(절대량)'이므로 문제를 10배 뻥튀기한 상태에서 남은 찌꺼기는 실제보다 10배 커져 있습니다.
+      따라서 원래 세계로 돌아오려면 <strong>나머지만 다시 \(\frac{1}{10}\)배(원래 소수점 위치)</strong>로 되돌려 놓아야 합니다!
+    </p>
+
+    <div class="example-box">
+      <strong>핵심 반례 분석 · 끈 \(7.4\text{ m}\)를 한 명당 \(2.3\text{ m}\)씩 나누어 줄 때</strong>
+      <p>몇 명에게 나누어 줄 수 있고, 남는 끈은 몇 \(\text{m}\)인가? (식: \(7.4 \div 2.3\))</p>
+      <ul>
+        <li><strong>흔한 오답</strong>: \(74 \div 23 = 3 \cdots 5\) → "3명에게 나누어 주고 <em>5 m</em>가 남는다."</li>
+        <li><strong>즉시 반례(상식 검산)</strong>: 한 명에게 \(2.3\text{ m}\)씩 주는데 <strong>\(5\text{ m}\)가 남았다면 2명에게 더 줄 수 있지 않은가?!</strong> 나눗셈에서 나머지는 언제나 나누는 수보다 작아야 합니다(\(0 \le \text{나머지} &lt; 2.3\)).</li>
+        <li><strong>항등식(검산식) 증명</strong>:
+          $$ 10\text{배 확대 세계:}\quad 74 = 23 \times 3 + 5 $$
+          양변을 다시 \(10\)으로 나누어 원래 세계로 복원하면:
+          $$ \text{원래 세계:}\quad 7.4 = 2.3 \times 3 + \mathbf{0.5} $$
+          (주의: 곱셈 항 \(23 \times 3\)은 \(10\)으로 나누면 \(23\)만 \(2.3\)이 되고 \(3\)은 유지되지만, 덧셈 항 \(+5\)는 별개의 항이므로 \(+0.5\)가 됩니다!)
+        </li>
+        <li><strong>정답</strong>: <strong>3명</strong>에게 나누어 줄 수 있고, 남는 끈은 <strong>\(0.5\text{ m}\)</strong>이다.</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 245" width="640" height="245" role="img" aria-label="소수 나눗셈 세로셈에서 몫의 소수점과 나머지의 소수점 위치 대조">
+        <rect x="0" y="0" width="640" height="245" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="bold" fill="#222">세로셈 소수점 해부도: 7.4 ÷ 2.3 (자연수 몫까지 구하고 나머지 찾기)</text>
+        <!-- Left side: Long division diagram -->
+        <g transform="translate(55, 50)" font-family="D2Coding, monospace">
+          <!-- Vertical guide lines -->
+          <!-- Original decimal line (red dashed) -->
+          <line x1="128" y1="32" x2="128" y2="165" stroke="#c53030" stroke-width="2" stroke-dasharray="5,4" />
+          <!-- Moved decimal line (blue dashed) -->
+          <line x1="158" y1="22" x2="158" y2="62" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="4,3" />
+          <!-- Quotient -->
+          <text x="142" y="26" font-size="22" font-weight="bold" fill="#2b6cb0">3</text>
+          <circle cx="158" cy="24" r="3" fill="#2b6cb0" />
+          <!-- Division bracket -->
+          <path d="M 88 38 L 185 38" stroke="#222" stroke-width="2" />
+          <path d="M 88 38 Q 95 56 84 74" fill="none" stroke="#222" stroke-width="2" />
+          <!-- Divisor 2.3 -> 23. -->
+          <text x="24" y="66" font-size="22" fill="#222">2</text>
+          <text x="52" y="66" font-size="22" fill="#222">3</text>
+          <circle cx="44" cy="64" r="2.6" fill="#999" />
+          <line x1="39" y1="69" x2="49" y2="59" stroke="#999" stroke-width="1.5" />
+          <path d="M 44 68 Q 58 80 71 68" fill="none" stroke="#2b6cb0" stroke-width="1.5" />
+          <circle cx="72" cy="64" r="3" fill="#2b6cb0" />
+          <!-- Dividend 7.4 -> 74. -->
+          <text x="108" y="66" font-size="22" fill="#222">7</text>
+          <text x="138" y="66" font-size="22" fill="#222">4</text>
+          <circle cx="128" cy="64" r="3.4" fill="#c53030" />
+          <path d="M 129 68 Q 143 80 156 68" fill="none" stroke="#2b6cb0" stroke-width="1.5" />
+          <circle cx="158" cy="64" r="3" fill="#2b6cb0" />
+          <!-- Subtract 69 -->
+          <text x="108" y="104" font-size="22" fill="#444">6</text>
+          <text x="138" y="104" font-size="22" fill="#444">9</text>
+          <line x1="98" y1="114" x2="176" y2="114" stroke="#222" stroke-width="1.8" />
+          <!-- Remainder 0.5 -->
+          <text x="108" y="148" font-size="22" font-weight="bold" fill="#c53030">0</text>
+          <circle cx="128" cy="146" r="3.6" fill="#c53030" />
+          <text x="138" y="148" font-size="22" font-weight="bold" fill="#c53030">5</text>
+          <!-- Arrow labels -->
+          <text x="168" y="22" font-size="11" font-family="sans-serif" fill="#2b6cb0" font-weight="bold">↑ 옮긴 점 (몫)</text>
+          <text x="58" y="182" font-size="11" font-family="sans-serif" fill="#c53030" font-weight="bold">↓ 원래 점 그대로 내려 찍기 (나머지 = 0.5)</text>
+        </g>
+
+        <!-- Right side: Summary & Verification box -->
+        <g transform="translate(335, 52)">
+          <rect x="0" y="0" width="285" height="165" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.4" />
+          <text x="14" y="26" font-size="13" font-weight="bold" fill="#1e4e8c">핵심 검산 공식 (반드시 확인!)</text>
+          <text x="14" y="52" font-size="13" fill="#222">2.3 × 3 + 0.5 = 6.9 + 0.5 = 7.4  (O)</text>
+          <text x="14" y="76" font-size="13" fill="#c53030">2.3 × 3 + 5 = 6.9 + 5 = 11.9 ≠ 7.4  (X)</text>
+          <line x1="14" y1="92" x2="270" y2="92" stroke="#cbd5e0" />
+          <text x="14" y="114" font-size="12" font-weight="bold" fill="#222">심화 확인 (100배 이동): 5.47 ÷ 1.25</text>
+          <text x="14" y="135" font-size="12" fill="#333">547 ÷ 125 = 4 ··· 47  →  나머지 0.47</text>
+          <text x="14" y="154" font-size="12" fill="#2f855a">검산: 1.25 × 4 + 0.47 = 5.47  (일치!)</text>
+        </g>
+      </svg>
+      <div class="caption">세로셈에서 몫의 소수점은 옮겨진 위치로 올라가고, 나머지의 소수점은 처음 위치에서 수직으로 내려온다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>소수의 나눗셈에서 몫의 소수점 vs 나머지의 소수점 완벽 대조</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>몫 (Quotient)</th>
+          <th>나머지 (Remainder)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>물리적 의미</strong></td>
+          <td>몇 번 들어가는가 (비율·횟수·인원수)</td>
+          <td>나누고 실제로 남은 양 (길이·무게·들이)</td>
+        </tr>
+        <tr>
+          <td><strong>10배·100배 영향</strong></td>
+          <td>변하지 않음 (\(\frac{10a}{10b} = \frac{a}{b}\))</td>
+          <td>똑같이 10배·100배 커짐 → 원래대로 복원 필요!</td>
+        </tr>
+        <tr>
+          <td><strong>세로셈 소수점 위치</strong></td>
+          <td><strong>옮긴(새)</strong> 소수점 자리를 그대로 올림 ↑</td>
+          <td><strong>처음(원래)</strong> 소수점 자리를 그대로 내림 ↓</td>
+        </tr>
+        <tr>
+          <td><strong>필수 검산 조건</strong></td>
+          <td>\((\text{나누는 수}) \times (\text{몫}) + (\text{나머지}) = (\text{나누어지는 수})\)</td>
+          <td>\(0 \le \text{나머지} &lt; (\text{나누는 수})\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>나누어떨어지지 않는 나눗셈과 반올림하여 몫 구하기</h2>
+    <p>
+      \(5 \div 0.7 = 50 \div 7 = 7.142857\cdots\)처럼 끝없이 숫자가 이어지는 나눗셈은 문제에서 지정한 자리까지 <strong>반올림</strong>하여 몫을 어림값으로 나타냅니다.
+      (왜 어떤 분수는 유한소수가 되고 어떤 분수는 무한히 순환하는지는 중학교 2학년 '유리수와 순환소수'에서 기약분수 분모의 소인수가 2와 5뿐인지 여부로 완벽히 해명됩니다.)
+    </p>
+    <ul>
+      <li><strong>반올림 위치 공식</strong>: "소수 <strong>\(n\)째 자리까지</strong> 구하시오" = "소수 <strong>\((n+1)\)째 자리에서</strong> 반올림하시오". 즉, 원하는 자리보다 <strong>딱 한 자리 더 아래</strong>까지 계산하면 멈출 수 있습니다!</li>
+      <li><strong>예제 (\(5 \div 0.7 = 7.1428\cdots\))</strong>:
+        <ul>
+          <li>자연수까지 (소수 첫째 자리 <code>1</code>에서 반올림): <strong>\(7\)</strong></li>
+          <li>소수 첫째 자리까지 (소수 둘째 자리 <code>4</code>에서 반올림): <strong>\(7.1\)</strong></li>
+          <li>소수 둘째 자리까지 (소수 셋째 자리 <code>2</code>에서 반올림): <strong>\(7.14\)</strong></li>
+        </ul>
+      </li>
+      <li><strong>실생활 문장제의 어림 방법 구분</strong>: 계산 결과가 똑같이 \(10 \div 2.4 = 4.166\cdots\)이어도, 문제 상황에 따라 <strong>올림·버림·반올림</strong>이 달라집니다!</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>동일한 나눗셈(\(10 \div 2.4 = 4.166\cdots\))에 대한 상황별 어림 선택</caption>
+      <thead>
+        <tr>
+          <th>문장제 상황</th>
+          <th>선택 어림법</th>
+          <th>최종 답</th>
+          <th>판단 이유</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>쌀 \(10\text{ kg}\)을 \(2.4\text{ kg}\)씩 봉지에 <strong>모두</strong> 담으려면 봉지가 최소 몇 개 필요한가?</td>
+          <td><strong>올림</strong></td>
+          <td>\(5\)개</td>
+          <td>4봉지에 담고 남은 \(0.4\text{ kg}\)도 담을 봉지 1개가 더 필요함</td>
+        </tr>
+        <tr>
+          <td>끈 \(10\text{ m}\)로 \(2.4\text{ m}\)짜리 리본을 <strong>최대</strong> 몇 개 만들 수 있는가?</td>
+          <td><strong>버림</strong></td>
+          <td>\(4\)개</td>
+          <td>남은 \(0.4\text{ m}\)로는 온전한 리본 1개를 완성할 수 없음</td>
+        </tr>
+        <tr>
+          <td>철사 \(2.4\text{ m}\)의 무게가 \(10\text{ kg}\)일 때, \(1\text{ m}\)의 무게를 소수 첫째 자리까지 구하시오.</td>
+          <td><strong>반올림</strong></td>
+          <td>\(4.2\text{ kg}\)</td>
+          <td>가장 가까운 근삿값으로 측정 정밀도를 표현해야 함</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 나머지의 소수점 오개념 완벽 정복 및 반올림 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "\(7.4\text{ m}\) 끈을 \(2.3\text{ m}\)씩 자르고 5 m가 남았다는 친구의 답이 왜 이상한지 계산하지 않고 반박해 볼까요?", "문제를 10배 크게 확대해서 풀고 나면, 남은 찌꺼기도 몇 배 커져 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: 학생의 70% 이상이 세로셈에서 <strong>옮긴 소수점을 지워버리지 않고 원래 소수점을 지워버려서</strong>, 나머지 <code>5</code>를 그대로 <code>5</code>로 읽거나 소수점 위치를 헷갈립니다. 처방: ① 원래 소수점을 X표로 <em>완전히 지우지 말고</em>, 빨간색으로 남겨 둔 채 아래로 수직 점선을 긋게 합니다(새 소수점은 파란색 화살표로 위로 올림). ② 답을 쓴 직후 <strong>2단계 검산</strong> — (1) 나머지가 나누는 수보다 작은가? (2) <code>나누는 수 × 몫 + 나머지 = 나누어지는 수</code>인가? — 을 의무화합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 실제 \(7.4\text{ L}\) 물통에서 \(2.3\text{ L}\) 컵으로 3번 퍼내는 그림을 칠판에 먼저 그린 뒤, \(7.4 - 2.3 - 2.3 - 2.3 = 0.5\)라는 <strong>동수누감(계속 빼기)</strong>으로 진짜 나머지 \(0.5\)를 먼저 확정합니다. 그다음 세로셈의 <code>5</code>가 왜 <code>0.5</code>인지 대응시키면 공식이 아니라 진리로 각인됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 3-2 자연수 나눗셈의 검산식(<code>나누는 수 × 몫 + 나머지 = 나누어지는 수</code>, <code>나머지 &lt; 나누는 수</code>)이 소수 범위로 그대로 확장됩니다. 중등 대수학의 다항식 나눗셈 항등식 \(A = BQ + R\)의 직관적 기초입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 시험에서 "나머지를 구하시오" 문항은 반드시 <strong>'몫을 자연수까지 구하고'</strong>라는 전제와 함께 출제되어야 모호함이 없습니다. 또한 반올림 문제에서 \(3.196\)을 소수 둘째 자리까지 반올림한 값(<code>3.20</code> vs <code>3.2</code>)의 채점 허용 기준을 수업 중 미리 합의해 두는 것이 중요합니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 공간과 입체 -->
+    <!-- ===================================================================== -->
+    <h1>공간과 입체</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>6수03-09</var>, <var>6수03-10</var></span>
+      <ul>
+        <li><strong>4학년 1학기 평면도형의 이동</strong>: 도형을 돌렸을 때 위치와 방향의 변화 감지(시점 전환의 기초).</li>
+        <li><strong>5학년 2학기 직육면체</strong>: 겨냥도에서 보이는 모서리는 실선, 보이지 않는 모서리는 점선으로 표현하기.</li>
+        <li><strong>6학년 1학기 직육면체의 부피</strong>: 한 모서리가 \(1\text{ cm}\)인 단위 쌓기나무를 가로·세로·높이로 쌓아 부피를 개수로 세기.</li>
+      </ul>
+    </div>
+
+    <p>
+      우리는 3차원 입체 세계에 살고 있지만, 종이와 화면은 2차원 평면입니다.
+      '공간과 입체' 단원은 3차원 쌓기나무 모양을 <strong>여러 방향의 2차원 정보(위·앞·옆 모양, 바닥 숫자 표, 층별 단면도)로 번역</strong>하고, 반대로 2차원 단서들로부터 <strong>보이지 않는 3차원 공간의 구조를 논리적으로 복원·추론</strong>하는 공간 시각화 능력을 기릅니다.
+    </p>
+
+    <h2>보이는 쌓기나무와 숨겨진 쌓기나무 — 중력 법칙과 사각지대</h2>
+    <p>
+      초등 수학의 쌓기나무 문제에는 반드시 지켜지는 물리적 대전제가 있습니다.
+    </p>
+    <blockquote>
+      [쌓기나무의 중력 법칙] 공중에 떠 있는 쌓기나무는 없다. 어떤 자리의 \(k\)층에 쌓기나무가 있다면, 그 바로 아래 \(1, 2, \dots, (k-1)\)층은 반드시 쌓기나무로 채워져 있다.
+    </blockquote>
+    <p>
+      입체도형을 <strong>한 방향(겨냥도 사진 1장)</strong>에서만 바라보면, 앞쪽의 높은 기둥 뒤편(사각지대)에 쌓기나무가 숨어 있는지 비어 있는지 알 수 없습니다.
+      따라서 겨냥도 1장만 주어졌을 때는 개수가 하나로 확정되지 않고 <strong>최소 개수 ~ 최대 개수</strong>의 범위로 추론됩니다.
+    </p>
+    <ul>
+      <li><strong>최소 개수</strong>: 보이지 않는 뒤쪽 사각지대에는 쌓기나무가 <strong>하나도 없다(0개)</strong>고 가정하고, 눈에 보이는 기둥을 지탱하는 데 꼭 필요한 블록만 센다.</li>
+      <li><strong>최대 개수</strong>: 앞 기둥에 가려져 겨냥도에서 보이지 않을 수 있는 사각지대 칸에 <strong>눈에 띄지 않는 최대 높이</strong>까지 블록이 숨어 있다고 가정한다.</li>
+      <li><strong>개수를 유일하게 확정하려면?</strong> 겨냥도와 함께 <strong>'위에서 본 모양'</strong>이 주어지거나(사각지대 바닥 유무 확정 + 높이 제한), <strong>'1층 바닥에 층수(숫자)를 쓴 그림'</strong>, 또는 <strong>'층별 단면도'</strong>가 제공되어야 합니다.</li>
+    </ul>
+
+    <h2>위·앞·옆에서 본 모양(삼면도)의 시선 규칙</h2>
+    <p>
+      입체도형을 세 방향에서 수평·수직으로 정면 투영(정투상)하여 그린 모양입니다.
+      학생들이 가장 많이 혼동하는 부분은 <strong>'옆에서 본 모양'의 좌우 방향</strong>입니다!
+    </p>
+    <ul>
+      <li><strong>위에서 본 모양</strong>: 위에서 수직으로 내려다본 <strong>바닥(1층) 윤곽</strong>. <strong>'앞' 방향이 아래쪽</strong>에 오도록 고정해 그립니다.</li>
+      <li><strong>앞에서 본 모양</strong>: 정면에서 수평으로 본 실루엣. 각 <strong>세로줄(열)</strong>에서 <strong>가장 높은 층수</strong>만큼 쌓여 보입니다.</li>
+      <li><strong>옆에서 본 모양(오른쪽 옆 기준)</strong>: 입체의 오른쪽에 서서 왼쪽을 수평으로 바라본 실루엣. 이때 내 <strong>왼손 쪽이 '앞'</strong>, <strong>오른손 쪽이 '뒤'</strong>가 됩니다! 각 <strong>가로줄(행)</strong>에서 <strong>가장 높은 층수</strong>만큼 쌓여 보입니다. (단, 문제에서 '왼쪽 옆'을 지정하면 좌우가 정반대가 되므로 반드시 화살표 위치를 확인하세요!)</li>
+    </ul>
+
+    <h2>입체를 유일하게 표현하는 2가지 방법 — 바닥 숫자 쓰기 vs 층별 단면도</h2>
+    <p>
+      예를 들어 다음과 같은 8개짜리 쌓기나무 입체를 3가지 표현(바닥 숫자 표, 삼면도, 층별 단면도)으로 완벽히 대응시켜 봅시다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 250" width="680" height="250" role="img" aria-label="쌓기나무 바닥 숫자 표, 위·앞·옆 모양, 층별 단면도 대응 그림">
+        <rect x="0" y="0" width="680" height="250" fill="#ffffff" />
+        <!-- Section 1: Base Number Map -->
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#1e4e8c">① 위에서 본 모양에 층수 쓰기</text>
+        <g transform="translate(30, 42)">
+          <!-- Grid 3 cols x 2 rows -->
+          <!-- Row 1 (Back): 3, 1, (empty) -->
+          <rect x="0" y="0" width="42" height="42" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <rect x="42" y="0" width="42" height="42" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <rect x="84" y="0" width="42" height="42" fill="#f7f7f7" stroke="#ccc" stroke-width="1.2" stroke-dasharray="3,3" />
+          <!-- Row 2 (Front): 1, 2, 1 -->
+          <rect x="0" y="42" width="42" height="42" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <rect x="42" y="42" width="42" height="42" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <rect x="84" y="42" width="42" height="42" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <!-- Numbers -->
+          <text x="21" y="27" font-size="17" font-weight="bold" text-anchor="middle" fill="#1e4e8c">3</text>
+          <text x="63" y="27" font-size="17" font-weight="bold" text-anchor="middle" fill="#1e4e8c">1</text>
+          <text x="105" y="27" font-size="13" text-anchor="middle" fill="#aaa">0</text>
+          <text x="21" y="69" font-size="17" font-weight="bold" text-anchor="middle" fill="#1e4e8c">1</text>
+          <text x="63" y="69" font-size="17" font-weight="bold" text-anchor="middle" fill="#1e4e8c">2</text>
+          <text x="105" y="69" font-size="17" font-weight="bold" text-anchor="middle" fill="#1e4e8c">1</text>
+          <!-- Direction arrows -->
+          <text x="63" y="106" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">▲ 앞 (Front)</text>
+          <text x="155" y="46" font-size="11" font-weight="bold" text-anchor="middle" fill="#2f855a">◀ 오른쪽 옆</text>
+          <text x="63" y="132" font-size="12" text-anchor="middle" fill="#222">총합 = 3+1+1+2+1 = 8개</text>
+        </g>
+
+        <!-- Section 2: Front and Right-Side Views -->
+        <text x="255" y="24" font-size="13" font-weight="bold" fill="#2f855a">② 앞·옆에서 본 모양</text>
+        <!-- Front View: cols = 3, 2, 1 -->
+        <g transform="translate(260, 46)">
+          <text x="42" y="-6" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">앞 (열별 최댓값: 3, 2, 1)</text>
+          <!-- Col 1: 3 blocks -->
+          <rect x="0" y="0" width="28" height="28" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+          <rect x="0" y="28" width="28" height="28" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+          <rect x="0" y="56" width="28" height="28" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+          <!-- Col 2: 2 blocks -->
+          <rect x="28" y="28" width="28" height="28" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+          <rect x="28" y="56" width="28" height="28" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+          <!-- Col 3: 1 block -->
+          <rect x="56" y="56" width="28" height="28" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+          <text x="14" y="100" font-size="11" text-anchor="middle" fill="#555">3</text>
+          <text x="42" y="100" font-size="11" text-anchor="middle" fill="#555">2</text>
+          <text x="70" y="100" font-size="11" text-anchor="middle" fill="#555">1</text>
+        </g>
+
+        <!-- Right Side View: Left=Front(2), Right=Back(3) -->
+        <g transform="translate(382, 46)">
+          <text x="32" y="-6" font-size="12" font-weight="bold" text-anchor="middle" fill="#2f855a">오른쪽 옆 (앞2, 뒤3)</text>
+          <!-- Left col (Front row): 2 blocks -->
+          <rect x="4" y="28" width="28" height="28" fill="#d4edda" stroke="#2f855a" stroke-width="1.4" />
+          <rect x="4" y="56" width="28" height="28" fill="#d4edda" stroke="#2f855a" stroke-width="1.4" />
+          <!-- Right col (Back row): 3 blocks -->
+          <rect x="32" y="0" width="28" height="28" fill="#d4edda" stroke="#2f855a" stroke-width="1.4" />
+          <rect x="32" y="28" width="28" height="28" fill="#d4edda" stroke="#2f855a" stroke-width="1.4" />
+          <rect x="32" y="56" width="28" height="28" fill="#d4edda" stroke="#2f855a" stroke-width="1.4" />
+          <text x="18" y="100" font-size="11" text-anchor="middle" fill="#2f855a" font-weight="bold">앞(2)</text>
+          <text x="46" y="100" font-size="11" text-anchor="middle" fill="#2f855a" font-weight="bold">뒤(3)</text>
+        </g>
+
+        <!-- Section 3: Layer-by-layer Slices (bottom row) -->
+        <text x="20" y="196" font-size="13" font-weight="bold" fill="#553c9a">③ 층별 단면도 (포함 관계: 3층 ⊆ 2층 ⊆ 1층)</text>
+        <!-- Layer 1: 5 cells -->
+        <g transform="translate(30, 204)">
+          <text x="0" y="14" font-size="12" font-weight="bold" fill="#553c9a">1층 (5개)</text>
+          <g transform="translate(65, -2)">
+            <rect x="0" y="0" width="18" height="18" fill="#e9d8fd" stroke="#553c9a" />
+            <rect x="18" y="0" width="18" height="18" fill="#e9d8fd" stroke="#553c9a" />
+            <rect x="36" y="0" width="18" height="18" fill="#fff" stroke="#ddd" stroke-dasharray="2,2" />
+            <rect x="0" y="18" width="18" height="18" fill="#e9d8fd" stroke="#553c9a" />
+            <rect x="18" y="18" width="18" height="18" fill="#e9d8fd" stroke="#553c9a" />
+            <rect x="36" y="18" width="18" height="18" fill="#e9d8fd" stroke="#553c9a" />
+          </g>
+        </g>
+        <!-- Layer 2: 2 cells -->
+        <g transform="translate(195, 204)">
+          <text x="0" y="14" font-size="12" font-weight="bold" fill="#553c9a">2층 (2개)</text>
+          <g transform="translate(65, -2)">
+            <rect x="0" y="0" width="18" height="18" fill="#d6bcfa" stroke="#553c9a" />
+            <rect x="18" y="0" width="18" height="18" fill="#fff" stroke="#ddd" stroke-dasharray="2,2" />
+            <rect x="36" y="0" width="18" height="18" fill="#fff" stroke="#ddd" stroke-dasharray="2,2" />
+            <rect x="0" y="18" width="18" height="18" fill="#fff" stroke="#ddd" stroke-dasharray="2,2" />
+            <rect x="18" y="18" width="18" height="18" fill="#d6bcfa" stroke="#553c9a" />
+            <rect x="36" y="18" width="18" height="18" fill="#fff" stroke="#ddd" stroke-dasharray="2,2" />
+          </g>
+        </g>
+        <!-- Layer 3: 1 cell -->
+        <g transform="translate(360, 204)">
+          <text x="0" y="14" font-size="12" font-weight="bold" fill="#553c9a">3층 (1개)</text>
+          <g transform="translate(65, -2)">
+            <rect x="0" y="0" width="18" height="18" fill="#b794f4" stroke="#553c9a" />
+            <rect x="18" y="0" width="18" height="18" fill="#fff" stroke="#ddd" stroke-dasharray="2,2" />
+            <rect x="36" y="0" width="18" height="18" fill="#fff" stroke="#ddd" stroke-dasharray="2,2" />
+            <rect x="0" y="18" width="18" height="18" fill="#fff" stroke="#ddd" stroke-dasharray="2,2" />
+            <rect x="18" y="18" width="18" height="18" fill="#fff" stroke="#ddd" stroke-dasharray="2,2" />
+            <rect x="36" y="18" width="18" height="18" fill="#fff" stroke="#ddd" stroke-dasharray="2,2" />
+          </g>
+        </g>
+        <text x="515" y="220" font-size="12" font-weight="bold" fill="#222">합계 = 5 + 2 + 1 = 8개</text>
+      </svg>
+      <div class="caption">하나의 쌓기나무 입체를 ① 바닥 숫자 표, ② 앞·옆 모양(삼면도), ③ 층별 단면도로 동시에 대응시켜 해석한 모습.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>쌓기나무 입체도형의 4가지 표현 방식 비교</caption>
+      <thead>
+        <tr>
+          <th>표현 방식</th>
+          <th>모양 유일 결정 여부</th>
+          <th>장점</th>
+          <th>단점 및 주의점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>겨냥도 (사진)</strong></td>
+          <td>불가능 (사각지대 존재)</td>
+          <td>전체 입체감을 한눈에 직관적으로 파악</td>
+          <td>앞 기둥 뒤쪽 숨겨진 블록 유무를 알 수 없음</td>
+        </tr>
+        <tr>
+          <td><strong>위·앞·옆 모양 (삼면도)</strong></td>
+          <td>경우에 따라 불가능 (최대·최소 존재)</td>
+          <td>건축 도면·기계 설계와 동일한 표준 투상법</td>
+          <td>내부 칸의 높이가 여러 가지로 해석될 수 있음</td>
+        </tr>
+        <tr>
+          <td><strong>1층 바닥에 숫자 쓰기</strong></td>
+          <td><strong>항상 유일하게 결정</strong></td>
+          <td>가장 간결하고 총 개수(숫자의 합)를 즉시 계산</td>
+          <td>입체적 실루엣을 머릿속으로 상상해야 함</td>
+        </tr>
+        <tr>
+          <td><strong>층별 단면도 (1·2·3층)</strong></td>
+          <td><strong>항상 유일하게 결정</strong></td>
+          <td>실제로 1층부터 차곡차곡 쌓아 올리기에 최적</td>
+          <td>층수가 높아지면 그림 개수가 많아짐(중력 조건 3층⊆2층⊆1층 필수)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 쌓기나무 실물 조작에서 삼면도·바닥 숫자로의 전환</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "사진(겨냥도) 한 장만 보고 쌓기나무가 몇 개인지 내기를 한다면 왜 억울한 일이 생길까요?", "오른쪽 옆에서 쌓기나무를 바라볼 때, '앞'에 있던 줄은 내 눈의 왼쪽에 보일까요, 오른쪽에 보일까요?", "층별 단면도에서 2층에는 블록이 있는데 1층 같은 자리가 비어 있다면 어떤 일이 벌어질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>옆에서 본 모양의 좌우 반전 오류</strong>: 종이 위에서 머리로만 돌리려다 앞·뒤를 거꾸로 그립니다. 처방으로 책상 위 실물 쌓기나무의 앞면에 빨간 포스트잇('앞'), 뒷면에 파란 포스트잇('뒤')을 붙이고, 학생이 직접 <strong>책상 오른쪽으로 몸을 이동해 눈높이를 책상 면에 맞추어</strong> 바라보게 하면 '빨간색(앞)이 왼쪽'임을 몸으로 체득합니다. ② <strong>바닥 숫자 표에 '앞' 방향을 거꾸로 배치</strong>: 위에서 본 모양의 아랫변이 항상 '앞'이라는 약속을 격자판 하단에 화살표(▲ 앞)로 고정 표시하게 합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: ① 실물 쌓기나무 직접 만들기 → ② 바닥 격자 종이 위에 쌓기나무를 올리고 블록을 하나씩 치우며 그 자리에 높이를 숫자로 적기(구체물 → 기호화 다리 놓기!) → ③ 바닥 숫자 표에서 각 열의 최댓값을 뽑아 '앞', 각 행의 최댓값을 뽑아 '옆'을 그리는 순방향 연습으로 진행합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 4학년 도형 이동과 6-1 부피 경험이 합쳐지며, 중1 입체도형 단면·정투상도, 미술/건축 설계도, 고등학교 기하의 공간좌표·정사영 직관으로 이어집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 공간 시각화 능력은 학생 간 개인차가 가장 큰 영역입니다. 부진 학생에게는 평가 직전까지 연결큐브(실물 교구)나 디지털 쌓기나무 시뮬레이터 조작 기회를 충분히 보장하여 머릿속 회전 부담을 낮추어 주세요.</li>
+      </ul>
+    </details>
+
+    <h2>심화 추론 — 위·앞·옆 모양만으로 최대·최소 개수 구하기</h2>
+    <p>
+      위·앞·옆 세 방향의 그림이 모두 주어졌더라도, 쌓기나무의 총 개수가 하나로 확정되지 않는 경우가 많습니다.
+      이때 <strong>최대 개수</strong>와 <strong>최소 개수</strong>를 체계적으로 구하는 알고리즘은 다음과 같습니다.
+    </p>
+    <ol>
+      <li><strong>최대 개수 알고리즘 (상한 채우기)</strong>: 위에서 본 모양(바닥)에 색칠된 모든 칸 \((r, c)\)마다 <strong>\(\min(\text{앞에서 본 } c\text{열 높이},\; \text{옆에서 본 } r\text{행 높이})\)</strong>를 적어 넣습니다. 앞과 옆의 제약 중 더 낮은 벽을 넘지 않도록 꽉 채우는 것이 최댓값입니다!</li>
+      <li><strong>최소 개수 알고리즘 (일석이조 공유 배치)</strong>: 위에서 본 모양에 색칠된 모든 칸은 일단 <strong>최소 1개</strong>가 있어야 바닥 모양이 유지됩니다. 그다음 앞의 각 열 높이와 옆의 각 행 높이가 <strong>서로 일치하는 교차 칸</strong>에 높은 기둥을 세워 두 조건을 한 번에 해결하고, 나머지 칸은 모두 <code>1</code>로 둡니다!</li>
+    </ol>
+
+    <div class="example-box">
+      <strong>예제 · 위(2×2 모두 채움), 앞(왼 2, 오 3), 오른쪽 옆(앞 2, 뒤 3)일 때 최대·최소 개수</strong>
+      <p>위에서 본 4칸 모두 1개 이상 쌓여 있어야 하며, 각 행·열의 최댓값 조건을 만족하는 최대 배치와 최소 배치를 비교합니다.</p>
+      <table class="grid-cell-table">
+        <caption>최대 개수 배치 (총 9개) vs 최소 개수 배치 (총 7개)</caption>
+        <thead>
+          <tr>
+            <th>배치 구분</th>
+            <th>왼쪽 열 (앞=2)</th>
+            <th>오른쪽 열 (앞=3)</th>
+            <th>오른쪽 옆 높이 조건</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>최대 · 뒤(1행)</strong></td>
+            <td>\(\min(2, 3) = \mathbf{2}\)</td>
+            <td>\(\min(3, 3) = \mathbf{3}\)</td>
+            <td>뒤 = 3 (일치 ✓)</td>
+          </tr>
+          <tr>
+            <td><strong>최대 · 앞(2행)</strong></td>
+            <td>\(\min(2, 2) = \mathbf{2}\)</td>
+            <td>\(\min(3, 2) = \mathbf{2}\)</td>
+            <td>앞 = 2 (일치 ✓) → <strong>최대 9개</strong></td>
+          </tr>
+          <tr>
+            <td><strong>최소 · 뒤(1행)</strong></td>
+            <td>1</td>
+            <td><strong>3</strong> (뒤3·오3 동시 해결!)</td>
+            <td>뒤 = 3 (일치 ✓)</td>
+          </tr>
+          <tr>
+            <td><strong>최소 · 앞(2행)</strong></td>
+            <td><strong>2</strong> (앞2·왼2 동시 해결!)</td>
+            <td>1</td>
+            <td>앞 = 2 (일치 ✓) → <strong>최소 7개</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>따라서 이 삼면도로 만들 수 있는 쌓기나무의 개수는 <strong>최소 7개에서 최대 9개</strong>까지 가능합니다(7개, 8개, 9개 모두 가능).</p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 숨겨진 쌓기나무의 최대·최소 개수 추론 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "위·앞·옆 모양이 모두 똑같은데 쌓기나무 개수가 서로 다른 두 입체를 만들 수 있을까요?", "앞에서 본 2열 높이가 3이고 옆에서 본 1행 높이가 2라면, 그 둘이 만나는 칸에는 최대 몇 층까지 쌓을 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>최소 개수 구할 때 빈칸(0)을 넣어버리는 오류</strong>: 위에서 본 모양이 주어진 경우 색칠된 칸은 이미 1층이 존재하므로 0으로 비울 수 없습니다. 처방으로 "바닥에 도장이 찍힌 자리는 최소 <code>1</code>로 미리 깔아 두고 시작하기" 규칙을 습관화합니다. ② <strong>최대 개수에서 행·열 조건 중 큰 값을 고르는 오류</strong>: 앞 높이 2, 옆 높이 3인 교차 칸에 3을 넣으면 앞에서 본 모양이 3으로 깨져 버립니다! "둘 다 통과하려면 <em>더 낮은 문턱(최솟값)</em>을 넘을 수 없다"는 비유로 \(\min(\text{앞}, \text{옆})\) 원리를 각인시킵니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 1단계로 빈 격자판에 앞의 높이를 열 아래에, 옆의 높이를 행 오른쪽에 적어 두고 각 칸에 최대 가능 숫자(\(\min\))를 채워 <strong>최대 배치표</strong>를 완성합니다. 2단계로 최대 배치표에서 "앞·옆 조건을 깨뜨리지 않으면서 깎아낼 수 있는 블록"을 하나씩 줄여 보며 <strong>최소 배치표</strong>로 내려가는 게임형 활동이 매우 효과적입니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 주어진 조건(제약) 아래에서 최댓값과 최솟값을 찾는 사고는 중·고등 부등식 영역, 조합 최적화, 컴퓨터과학의 제약 충족 문제(CSP)로 이어지는 훌륭한 논리 훈련입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 심화 학생에게는 "최소 개수 7개를 만드는 배치가 단 한 가지뿐인지, 아니면 다른 배치도 가능한지 모두 찾아보기" 같은 확장 발문을 던져 주면 논리적 경우의 수 탐구로 자연스럽게 연결됩니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 비례식과 비례배분 -->
+    <!-- ===================================================================== -->
+    <h1>비례식과 비례배분</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>6수02-04</var>, <var>6수02-05</var></span>
+      <ul>
+        <li><strong>5학년 1학기 약수와 배수, 약분과 통분</strong>: 두 수의 최대공약수로 약분하기, 최소공배수로 통분하기, 크기가 같은 분수의 성질.</li>
+        <li><strong>6학년 1학기 비와 비율(<var>6수02-02</var>, <var>6수02-03</var>)</strong>: 두 수 \(a, b\)를 비교하는 비 \(a : b\)(\(a\): 비교하는 양, \(b\): 기준량), 비율 \(\frac{a}{b}\), 백분율(%).</li>
+        <li><strong>6학년 1·2학기 분수·소수의 곱셈과 나눗셈</strong>: 소수와 분수 상호 변환, 역수 곱셈.</li>
+      </ul>
+    </div>
+
+    <p>
+      6학년 1학기 '비와 비율'이 두 양 사이의 <strong>상대적 관계(비율)</strong>를 하나의 숫자로 포착하는 단계였다면,
+      6학년 2학기 '비례식과 비례배분'은 <strong>비율이 같은 두 상황을 등호(\(=\))로 연결해 미지수를 구하고(비례식)</strong>, <strong>주어진 전체를 공정한 비율로 분배하는(비례배분)</strong> 강력한 비례 추론 도구를 완성하는 단원입니다.
+    </p>
+
+    <h2>비의 성질과 전항·후항</h2>
+    <p>
+      비 \(a : b\)에서 기호 <code>:</code>의 앞에 있는 수 \(a\)를 <em>전항</em>, 뒤에 있는 수 \(b\)를 <em>후항</em>이라 합니다.
+      (6-1의 '비교하는 양 : 기준량'을 대수적 위치 이름으로 일반화한 것입니다.)
+    </p>
+    <ul>
+      <li><strong>비의 성질 ① (곱셈 불변)</strong>: 비의 전항과 후항에 <em>0이 아닌 같은 수</em>를 곱하여도 비율은 같습니다.
+        $$ a : b = (a \times k) : (b \times k) \quad (k \neq 0) $$
+      </li>
+      <li><strong>비의 성질 ② (나눗셈 불변)</strong>: 비의 전항과 후항을 <em>0이 아닌 같은 수</em>로 나누어도 비율은 같습니다.
+        $$ a : b = (a \div k) : (b \div k) \quad (k \neq 0) $$
+      </li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>반드시 짚고 넘어가야 할 2가지 조건</strong><br>
+      1. <strong>왜 '0이 아닌' 수인가?</strong> 0을 곱하면 \(2:3 \to 0:0\)이 되어 원래의 비율(\(\frac{2}{3}\))이 사라지고 후항(분모)이 0이 되어 비율 \(\frac{0}{0}\)을 정의할 수 없으며, 0으로 나누는 것은 수학적으로 불가능합니다.<br>
+      2. <strong>덧셈·뺄셈은 절대 성립하지 않는다!</strong> \(2 : 3 \neq (2+1) : (3+1) = 3 : 4\). 비율 \(\frac{2}{3} \neq \frac{3}{4}\)이기 때문입니다(설탕 2스푼·물 3컵에 설탕과 물을 똑같이 1씩 더 넣으면 단맛의 비율이 달라집니다!).
+    </div>
+
+    <h2>간단한 자연수의 비로 나타내기</h2>
+    <p>
+      <em>간단한 자연수의 비</em>란 전항과 후항이 <strong>공약수가 1뿐인(서로소인) 자연수</strong>가 되도록 정리한 비입니다.
+      분수에서 '기약분수'로 만드는 것과 본질적으로 같은 작업입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>유형별 간단한 자연수의 비 변환 전략</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>변환 전략 (비의 성질 활용)</th>
+          <th>예제 및 풀이 과정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 큰 자연수의 비</strong></td>
+          <td>전항과 후항을 <strong>최대공약수</strong>로 나눈다.</td>
+          <td>\(24 : 36 \xrightarrow{\div 12} \mathbf{2 : 3}\)</td>
+        </tr>
+        <tr>
+          <td><strong>② 소수의 비</strong></td>
+          <td>10, 100, 1000 등을 곱해 자연수로 만든 뒤 약분한다.</td>
+          <td>\(0.4 : 0.6 \xrightarrow{\times 10} 4 : 6 \xrightarrow{\div 2} \mathbf{2 : 3}\)<br>\(1.2 : 0.45 \xrightarrow{\times 100} 120 : 45 \xrightarrow{\div 15} \mathbf{8 : 3}\)</td>
+        </tr>
+        <tr>
+          <td><strong>③ 분수의 비</strong></td>
+          <td>두 분모의 <strong>최소공배수</strong>를 곱해 자연수로 만든 뒤 약분한다.</td>
+          <td>\(\frac{1}{3} : \frac{1}{4} \xrightarrow{\times 12} \mathbf{4 : 3}\)<br>\(\frac{2}{5} : \frac{4}{9} \xrightarrow{\times 45} 18 : 20 \xrightarrow{\div 2} \mathbf{9 : 10}\)</td>
+        </tr>
+        <tr>
+          <td><strong>④ 소수와 분수의 혼합 비</strong></td>
+          <td>둘 다 소수 또는 둘 다 분수로 통일한다.<br><em>(단, \(\frac{1}{3}, \frac{1}{7}\) 등 무한소수가 섞이면 반드시 분수로 통일!)</em></td>
+          <td>\(0.5 : \frac{1}{3} = \frac{1}{2} : \frac{1}{3} \xrightarrow{\times 6} \mathbf{3 : 2}\)<br>\(0.6 : \frac{3}{4} = \frac{3}{5} : \frac{3}{4} \xrightarrow{\times 20} 12 : 15 \xrightarrow{\div 3} \mathbf{4 : 5}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 비의 성질과 '덧셈 불변 착각' 교정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "우유 2컵에 초코시럽 3스푼을 탄 것과, 우유 4컵에 초코시럽 6스푼을 탄 것 중 어느 쪽이 더 진할까요?", "그렇다면 각각 1씩 더해서 우유 3컵에 초코시럽 4스푼을 타면 맛이 똑같을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>가법적 사고(Additive Thinking) 오류</strong>: \(2 : 3 = 5 : \square\)에서 "2에 3을 더해서 5가 되었으니 3에도 3을 더해 6!"이라고 푸는 오답이 초등 고학년에서도 매우 끈질기게 나타납니다. 처방으로 "1:2에 똑같이 100을 더하면 101:102가 되어 거의 1:1에 가까워진다(원래는 2배 차이였는데!)"라는 극단적 반례를 제시해 <strong>비의 세계는 곱셈·나눗셈의 세계</strong>임을 각인시킵니다. ② <strong>소수·분수 혼합 비에서 무리하게 소수화</strong>: \(0.5 : \frac{1}{3}\)에서 \(\frac{1}{3} = 0.33\cdots\)으로 막히는 학생에게 "분모가 3, 6, 7, 9이면 무조건 분수 통일!" 체크리스트를 줍니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 5-1 '크기가 같은 분수'(<code>2/3 = 4/6 = 6/9</code>)를 왼쪽에, '비율이 같은 비'(<code>2:3 = 4:6 = 6:9</code>)를 오른쪽에 나란히 판서하여 두 성질이 <strong>쌍둥이 개념</strong>임을 시각적으로 연결합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 6-1에서 <code>3 : 5</code>를 <code>5 : 3</code>과 혼동(전항·후항 순서 오류)한 학생은 비례식에서 좌우 대응을 뒤바꾸어 세웁니다. 식을 세울 때 반드시 <code>(가로) : (세로) = (가로) : (세로)</code>처럼 <strong>단위/항목 꼬리표</strong>를 위에 먼저 쓰게 합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: <code>2 : 3 = 4 : 6</code>을 두고 "전항과 후항이 무엇인가요?"라고 물으면 비례식 전체에는 비가 2개 있어 혼동됩니다. '전항·후항'은 <strong>하나의 비</strong>에 대한 용어이고, '외항·내항'은 <strong>비례식</strong>에 대한 용어임을 구분해 발문하세요.</li>
+      </ul>
+    </details>
+
+    <h2>비례식과 '외항의 곱 = 내항의 곱' 원리 증명 (암기 탈피!)</h2>
+    <p>
+      비율이 같은 두 비를 기호 <code>=</code>를 사용하여 \(a : b = c : d\)와 같이 나타낸 식을 <em>비례식</em>이라 합니다.
+      이때 바깥쪽에 있는 두 항 \(a, d\)를 <em>외항</em>, 안쪽에 있는 두 항 \(b, c\)를 <em>내항</em>이라 합니다.
+    </p>
+    $$ \underbrace{a}_{\text{외항}} : \underbrace{b}_{\text{내항}} = \underbrace{c}_{\text{내항}} : \underbrace{d}_{\text{외항}} \quad \Longleftrightarrow \quad a \times d = b \times c $$
+
+    <p>
+      많은 학생들이 "안쪽끼리 곱한 것과 바깥쪽끼리 곱한 것이 같다"는 사실만 기계적으로 암기합니다.
+      그러나 아래 <strong>3가지 증명</strong>을 통해 이 성질이 우연한 규칙이 아니라 <strong>비율의 정의와 비의 성질에서 필연적으로 유도되는 정리</strong>임을 명확히 이해할 수 있습니다.
+    </p>
+
+    <div class="example-box">
+      <strong>증명 ① · 비율(분수) 등식과 통분 (가장 정석적인 대수 증명)</strong>
+      <p>비례식 \(a : b = c : d\)의 정의 자체가 "두 비의 비율이 같다"이므로 분수로 쓰면 \(\frac{a}{b} = \frac{c}{d}\)입니다. 두 분수를 공통분모 \(b \times d\)로 통분하면:</p>
+      $$ \frac{a}{b} = \frac{c}{d} \implies \frac{a \times d}{b \times d} = \frac{b \times c}{b \times d} \implies \mathbf{a \times d = b \times c} $$
+      <p>분모가 \(b \times d\)로 같아졌으므로, 두 분수가 같기 위한 필요충분조건은 바로 분자가 같은 것(\(a \times d = b \times c\))입니다!</p>
+    </div>
+
+    <div class="example-box">
+      <strong>증명 ② · 비의 성질(배수 관계 \(k\)) 이용 (초등 직관에 가장 친근한 증명)</strong>
+      <p>\(a : b = c : d\)는 비의 성질에 의해 어떤 0이 아닌 수 \(k\)가 존재하여 \(c = a \times k,\; d = b \times k\)가 성립합니다.</p>
+      <ul>
+        <li><strong>외항의 곱</strong>: \(a \times d = a \times (b \times k) = a \times b \times k\)</li>
+        <li><strong>내항의 곱</strong>: \(b \times c = b \times (a \times k) = a \times b \times k\)</li>
+      </ul>
+      <p>곱셈의 교환법칙과 결합법칙에 의해 두 식은 완벽히 같은 \(a \times b \times k\)가 됩니다!</p>
+    </div>
+
+    <div class="example-box">
+      <strong>증명 ③ · 직사각형 넓이(기하적 직관 — 유클리드 보충 직사각형 원리)</strong>
+      <p>가로:세로가 \(a : b\)인 작은 직사각형과 \(c : d\)인 큰 직사각형은 대각선을 공유하며 겹쳐집니다. 대각선 양쪽의 삼각형 넓이가 서로 합동으로 같으므로, 대각선을 빼고 남는 두 직사각형의 넓이 \(a \times d\)와 \(b \times c\)도 반드시 같아야 합니다(중2 닮음의 원형).</p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 190" width="640" height="190" role="img" aria-label="비례식 외항의 곱과 내항의 곱 구조 및 비의 성질 대응">
+        <rect x="0" y="0" width="640" height="190" fill="#ffffff" />
+        <!-- Left: Arc diagram of a:b = c:d -->
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#222">① 외항의 곱 = 내항의 곱 구조</text>
+        <g transform="translate(30, 50)">
+          <!-- Outer arc (a * d) -->
+          <path d="M 32 36 Q 115 -14 198 36" fill="none" stroke="#c53030" stroke-width="2.2" />
+          <text x="115" y="10" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">외항의 곱: a × d = a × b × k</text>
+          <!-- Formula text -->
+          <text x="32" y="64" font-size="24" font-weight="bold" text-anchor="middle" fill="#c53030">a</text>
+          <text x="60" y="62" font-size="22" text-anchor="middle" fill="#444">:</text>
+          <text x="88" y="64" font-size="24" font-weight="bold" text-anchor="middle" fill="#2b6cb0">b</text>
+          <text x="115" y="64" font-size="22" text-anchor="middle" fill="#222">=</text>
+          <text x="142" y="64" font-size="24" font-weight="bold" text-anchor="middle" fill="#2b6cb0">c</text>
+          <text x="170" y="62" font-size="22" text-anchor="middle" fill="#444">:</text>
+          <text x="198" y="64" font-size="24" font-weight="bold" text-anchor="middle" fill="#c53030">d</text>
+          <!-- Inner arc (b * c) -->
+          <path d="M 88 76 Q 115 112 142 76" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+          <text x="115" y="122" font-size="12" font-weight="bold" text-anchor="middle" fill="#2b6cb0">내항의 곱: b × c = b × (a × k)</text>
+        </g>
+
+        <!-- Right: Strategy comparison -->
+        <g transform="translate(310, 26)">
+          <rect x="0" y="0" width="310" height="145" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.4" />
+          <text x="14" y="24" font-size="13" font-weight="bold" fill="#1e4e8c">② 비례식 풀이 2가지 전략 선택 가이드</text>
+          <text x="14" y="50" font-size="12" font-weight="bold" fill="#2f855a">전략 A · 배수 관계(비의 성질) 암산</text>
+          <text x="22" y="70" font-size="12" fill="#333">3 : 5 = 12 : □  →  전항 ×4 이므로 후항도 ×4</text>
+          <text x="22" y="88" font-size="12" fill="#2f855a" font-weight="bold">⇒ □ = 5 × 4 = 20  (정수 배수일 때 초고속!)</text>
+          <line x1="14" y1="98" x2="296" y2="98" stroke="#e2e8f0" />
+          <text x="14" y="116" font-size="12" font-weight="bold" fill="#c53030">전략 B · 외항의 곱 = 내항의 곱 (만능 해법)</text>
+          <text x="22" y="135" font-size="12" fill="#333">4 : 6 = 10 : □  →  4 × □ = 60  ⇒  □ = 15</text>
+        </g>
+      </svg>
+      <div class="caption">비례식의 외항·내항 구조와 문제 유형에 따른 두 가지 풀이 전략(배수 암산 vs 비례식 성질).</div>
+    </div>
+
+    <h2>비례배분과 중등 수학(정비례·닮음) 연계</h2>
+    <p>
+      <em>비례배분</em>이란 전체 양 \(T\)를 주어진 비 \(a : b\)로 나누는 것입니다.
+      핵심은 전체 \(T\)를 똑같이 <strong>\((a + b)\)조각</strong>으로 나눈 뒤, 한쪽에는 \(a\)조각, 다른 쪽에는 \(b\)조각을 배분하는 것입니다.
+    </p>
+    $$ \text{앞쪽 몫} = T \times \frac{a}{a + b}, \qquad \text{뒤쪽 몫} = T \times \frac{b}{a + b} $$
+    <p>
+      세 항목의 비 \(a : b : c\)로 나누는 경우(심화 확장)에도 원리는 완전히 같아 전체를 \((a + b + c)\)조각으로 나누어 \(\frac{a}{a+b+c},\; \frac{b}{a+b+c},\; \frac{c}{a+b+c}\)를 각각 곱합니다.
+    </p>
+
+    <div class="example-box">
+      <strong>예제 1 · 기본 비례배분과 검산</strong>
+      <p>사탕 45개를 민수와 지혜가 \(4 : 5\)로 나누어 가질 때 각각 몇 개인가?</p>
+      <ul>
+        <li>민수: \(45 \times \frac{4}{4+5} = 45 \times \frac{4}{9} = 20\) (개)</li>
+        <li>지혜: \(45 \times \frac{5}{4+5} = 45 \times \frac{5}{9} = 25\) (개)</li>
+        <li><strong>2중 검산</strong>: ① 합 확인 \(20 + 25 = 45\) ✓, ② 비 확인 \(20 : 25 = 4 : 5\) ✓</li>
+      </ul>
+      <strong>예제 2 · 단골 함정 문항 — 둘레가 주어진 직사각형의 넓이</strong>
+      <p>둘레가 \(60\text{ cm}\)인 직사각형의 가로와 세로의 비가 \(3 : 2\)일 때 넓이는?</p>
+      <ul>
+        <li><em>함정 주의</em>: \(60\text{ cm}\)는 <code>(가로 + 세로) × 2</code>이므로 60을 바로 \(3:2\)로 나누면 안 됩니다!</li>
+        <li>먼저 <strong>가로 + 세로 = \(60 \div 2 = 30\text{ cm}\)</strong>를 구한 뒤 \(3 : 2\)로 비례배분합니다.</li>
+        <li>가로 = \(30 \times \frac{3}{5} = 18\text{ cm}\), 세로 = \(30 \times \frac{2}{5} = 12\text{ cm}\) → 넓이 = \(18 \times 12 = \mathbf{216\text{ cm}^2}\).</li>
+      </ul>
+      <strong>예제 3 · 심화(세 수의 비례배분)</strong>
+      <p>삼각형 세 내각의 크기의 비가 \(2 : 3 : 4\)일 때 각 각의 크기는? 전체 \(180^\circ\)를 \(2+3+4 = 9\)조각으로 나누면 \(40^\circ,\; 60^\circ,\; 80^\circ\)입니다.</p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>비례식과 비례배분의 중등 수학 연계 로드맵</caption>
+      <thead>
+        <tr>
+          <th>학년·단원</th>
+          <th>중등 개념</th>
+          <th>초등 6-2 비례식·비례배분과의 직결 고리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>중1 일차방정식</strong></td>
+          <td>비례식 방정식 풀기</td>
+          <td>\((x + 2) : 3 = x : 2 \implies 2(x + 2) = 3x\) (외항의 곱 = 내항의 곱 직접 적용)</td>
+        </tr>
+        <tr>
+          <td><strong>중1 좌표평면과 그래프</strong></td>
+          <td>정비례 관계 \(y = ax\)</td>
+          <td>\(x\)와 \(y\)의 비율 \(\frac{y}{x} = a\)가 항상 일정한 점들의 모임(\(x : y = 1 : a\))</td>
+        </tr>
+        <tr>
+          <td><strong>중2 도형의 닮음</strong></td>
+          <td>닮음비와 대응변의 길이</td>
+          <td>두 닮은 도형의 대응변 비가 일정(\(a : b = c : d\)), 평행선과 선분의 길이의 비</td>
+        </tr>
+        <tr>
+          <td><strong>중3 삼각비</strong></td>
+          <td>\(\sin, \cos, \tan\)</td>
+          <td>예각이 같은 모든 직각삼각형은 두 변의 비율이 일정하다는 원리</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 비례식 성질 증명 지도와 비례배분 대표 함정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "비례식 \(2 : 3 = 6 : 9\)에서 외항끼리 곱하면 18, 내항끼리 곱해도 18입니다. 이게 우연일까요, 아니면 모든 비례식에서 반드시 같을 수밖에 없는 이유가 있을까요?", "사탕 45개를 4 : 5로 나눌 때 분모가 왜 4나 5가 아니라 9가 될까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>비례배분 분모 실수</strong>: \(4 : 5\) 배분에서 \(45 \times \frac{4}{5}\)로 계산하는 오답이 잦습니다. 처방: 전체 45개를 띠그래프 9칸(파란색 4칸 + 빨간색 5칸)으로 그려 "한 칸의 값 = \(45 \div (4+5) = 5\)개, 따라서 4칸은 20개, 5칸은 25개"라는 <strong>1칸(단위량) 먼저 구하기</strong> 전략을 병행합니다. ② <strong>둘레·평균·합의 차 함정</strong>: '직사각형 둘레', '두 수의 평균'이 주어졌을 때 전체 합으로 먼저 환산하지 않고 그대로 배분하는 오답 → 문제 문장에서 <em>'내가 지금 나누려는 진짜 합(가로+세로)'</em>에 형광펜 밑줄 긋기를 습관화합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 외항의 곱 = 내항의 곱을 처음 가르칠 때 공식을 먼저 부르지 말고, 모둠별로 비율이 같은 비례식 3개를 자유롭게 만든 뒤 외항의 곱과 내항의 곱을 계산하게 합니다. 모든 모둠에서 일치하는 패턴을 발견한 직후, <strong>증명 ②(배수 \(k\))</strong>와 <strong>증명 ①(분수 통분)</strong>을 판서로 연결하면 탄성이 터집니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 비례배분은 중1 방정식 활용(합금·소금물·시간 분배), 중2 삼각형 내각·외각 이등분선의 성질, 실생활 투자 수익 분배·레시피 계량까지 평생 쓰이는 핵심 모델입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: \(3 : 5 = 12 : \square\) 같은 간단한 문제마저 무조건 \(3 \times \square = 60\)으로 푸는 학생과, 반대로 \(4 : 6 = 10 : \square\)에서 정수 배수가 안 보인다고 포기하는 학생이 양극화됩니다. 두 전략(배수 암산 vs 내항·외항 곱)의 적재적소 선택을 훈련시키세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 5단원: 원의 넓이 -->
+    <!-- ===================================================================== -->
+    <h1>원의 넓이</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>6수03-15</var>, <var>6수03-16</var></span>
+      <ul>
+        <li><strong>3학년 2학기 원</strong>: 원의 중심, 반지름, 지름의 뜻과 관계(\(\text{지름} = \text{반지름} \times 2\)).</li>
+        <li><strong>5학년 1학기 다각형의 둘레와 넓이</strong>: 직사각형, 정사각형, 평행사변형, 삼각형, 마름모(\(\frac{\text{한 대각선} \times \text{다른 대각선}}{2}\))의 넓이를 <strong>자르고 붙이는 등적변형</strong>으로 유도한 경험.</li>
+        <li><strong>5·6학년 소수의 곱셈과 나눗셈</strong>: <code>3.14</code> 등이 포함된 소수 곱셈 및 역산 나눗셈.</li>
+      </ul>
+    </div>
+
+    <p>
+      5학년까지 배운 모든 도형(삼각형·사각형·다각형)은 <strong>곧은 선분</strong>으로 둘러싸여 있었습니다.
+      6학년 2학기 5단원에서 인류는 최초로 <strong>굽은 곡선(원)의 길이와 넓이</strong>를 수학적으로 포획합니다.
+      이 단원에는 수학사상 가장 위대한 상수인 <strong>원주율(\(\pi\))</strong>과, 훗날 미적분학(구분구적법·정적분)의 심장이 되는 <strong>무한 분할 극한 직관</strong>이 고스란히 담겨 있습니다.
+    </p>
+
+    <h2>원주와 원주율(\(\pi\))의 뜻과 불변성</h2>
+    <ul>
+      <li><strong>원주(圓周)</strong>: 원의 둘레(곡선의 길이).</li>
+      <li><strong>원주율(圓周率)</strong>: 원의 지름에 대한 원주의 비율.
+        $$ \text{원주율} = \frac{\text{원주}}{\text{지름}} = (\text{원주}) \div (\text{지름}) $$
+      </li>
+      <li><strong>원주율의 불변성</strong>: 10원짜리 동전, 접시, 훌라후프, 지구 적도에 이르기까지 원의 크기가 아무리 커지거나 작아져도 <strong>원주 ÷ 지름의 값은 언제나 똑같은 하나의 수</strong>입니다! 모든 원은 확대·축소하면 완벽히 포개어지는 닮은 도형이므로 지름이 \(k\)배 되면 원주도 정확히 \(k\)배가 되어 비율이 상쇄되기 때문입니다.</li>
+      <li><strong>원주율의 크기와 근삿값</strong>: 원 안에 내접하는 정육각형의 둘레는 <code>지름 × 3</code>이고, 원 바깥에 외접하는 정사각형의 둘레는 <code>지름 × 4</code>이므로, 자로 재어 보지 않아도 논리적으로 다음 부등식이 성립합니다:
+        $$ 3 \times (\text{지름}) &lt; (\text{원주}) &lt; 4 \times (\text{지름}) \implies 3 &lt; (\text{원주율}) &lt; 4 $$
+        실제 값은 끝없이 이어지는 순환하지 않는 무한소수(무리수) \(3.1415926535\cdots\)이며, 중학교 1학년부터 기호 <strong>\(\pi\) (파이)</strong>로 표기합니다. 초등 문제에서는 계산 편의상 <strong>\(3,\; 3.1,\; 3.14,\; 3\frac{1}{7}\)</strong> 등의 근삿값을 문제마다 지정해 줍니다.
+      </li>
+    </ul>
+
+    <blockquote>
+      [원주와 지름의 공식]<br>
+      · 원주 = 지름 × 원주율 = 반지름 × 2 × 원주율  (중등: l = 2πr)<br>
+      · 지름 = 원주 ÷ 원주율<br>
+      · 반지름 = (원주 ÷ 원주율) ÷ 2
+    </blockquote>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 원주율 불변성 탐구와 원주·넓이 공식 혼동 방지</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "큰 피자 원판과 작은 동전 중 어느 쪽의 '원주 ÷ 지름' 값이 더 클까요?", "원의 넓이 공식을 깜빡 잊었을 때, 반지름이 \(10\text{ cm}\)인 원의 넓이가 \(31.4\text{ cm}^2\)가 될 수 없는 이유를 정사각형 어림으로 증명해 볼까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>원주(\(2 \times r \times \pi\))와 넓이(\(r \times r \times \pi\)) 공식 혼동</strong>: 원의 넓이를 구하라는데 '지름 × 3.14'를 쓰거나, 반대로 원주에 '반지름 × 반지름 × 3.14'를 쓰는 실수가 폭발합니다. 처방: <strong>단위 차원 점검</strong>! 길이(\(\text{cm}\))는 반지름(길이)을 <em>1번</em> 곱하고, 넓이(\(\text{cm}^2\), 제곱센티미터)는 반지름을 <em>2번</em> 곱한다는 차원 감각 + 어림 부등식(\(2r^2 &lt; S &lt; 4r^2\))을 매번 확인시킵니다. ② <strong>원주율 3.14 무조건 대입 오류</strong>: 문제에 <code>(원주율: 3.1)</code>이나 <code>(원주율: 3)</code>이라고 적혀 있는데도 습관적으로 3.14를 곱해 틀립니다. 문제 읽기 1순위로 <em>원주율 조건에 동그라미 치기</em>를 훈련하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 도입 차시에 실제 물건(종이컵, 풀 뚜껑, 바퀴)의 둘레를 실로 감아 재고 지름으로 나누는 실험을 하면 측정 오차 때문에 <code>3.05, 3.18, 3.21</code>처럼 제각각 나옵니다. 이때 "왜 다 3.1 근처에 몰릴까? 측정 오차가 완벽히 0이라면 모두 3.14159… 하나의 값에 모인다!"고 실험과 이론의 간극을 짚어 주는 것이 핵심입니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 5-1 다각형 등적변형(평행사변형→직사각형, 삼각형→평행사변형)과 똑같은 '잘라 붙이기' 전략의 최종판입니다. 중1에서 \(\pi\) 기호를 도입하면 지겨운 3.14 곱셈에서 해방된다는 희망을 살짝 예고해 주면 학습 동기가 올라갑니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 계산기가 없는 초등 평가에서 3.14 소수 곱셈이 과도하게 복잡해지면 '개념 이해'가 아니라 '단순 연산 실수'만 측정하게 됩니다. 분배법칙으로 3.14를 마지막에 딱 한 번만 곱하도록 지도하는 것이 계산 부담과 오답을 동시에 줄이는 최고의 기술입니다.</li>
+      </ul>
+    </details>
+
+    <h2>원의 넓이 어림하기 — 내접·외접 정사각형 부등식 (\(2r^2 &lt; S &lt; 4r^2\))</h2>
+    <p>
+      공식을 바로 암기하기 전에, 반지름이 \(r\)(지름이 \(2r\))인 원의 넓이 \(S\)가 대략 어느 범위 안에 갇혀 있는지 <strong>아는 도형(정사각형과 마름모)</strong>으로 위아래를 가두어 봅니다.
+    </p>
+    <ul>
+      <li><strong>원 밖의 정사각형(외접 정사각형)</strong>: 한 변의 길이가 원의 지름(\(2r\))과 같으므로 넓이는 \((2r) \times (2r) = 4r^2\).</li>
+      <li><strong>원 안의 정사각형(내접 정사각형 = 마름모)</strong>: 두 대각선의 길이가 모두 원의 지름(\(2r\))과 같은 마름모로 보면, 넓이는 \(\frac{(2r) \times (2r)}{2} = 2r^2\) (또는 직각삼각형 4개의 합: \(4 \times \frac{r \times r}{2} = 2r^2\)).</li>
+      <li><strong>넓이 샌드위치 부등식</strong>:
+        $$ 2r^2 &lt; S &lt; 4r^2 $$
+        예를 들어 반지름이 \(10\text{ cm}\)인 원의 넓이는 \(200\text{ cm}^2\)보다 크고 \(400\text{ cm}^2\)보다 작으며(실제 약 \(314\text{ cm}^2\)), 두 정사각형 넓이의 정중앙(\(3r^2\))보다 살짝 크다는 감각을 얻습니다!
+      </li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 675 245" width="675" height="245" role="img" aria-label="내접 외접 정사각형 넓이 어림과 원을 잘게 쪼개 직사각형으로 재배열하는 원리">
+        <rect x="0" y="0" width="675" height="245" fill="#ffffff" />
+        <!-- Left panel: Inscribed & Circumscribed squares -->
+        <text x="18" y="24" font-size="13" font-weight="bold" fill="#1e4e8c">① 원의 넓이 어림: 2r² &lt; S &lt; 4r²</text>
+        <g transform="translate(46, 44)">
+          <!-- Outer square (4r^2) -->
+          <rect x="0" y="0" width="144" height="144" fill="#edf2f7" stroke="#4a5568" stroke-width="1.8" />
+          <!-- Circle (pi r^2) -->
+          <circle cx="72" cy="72" r="72" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="2" />
+          <!-- Inner square / rhombus (2r^2) -->
+          <polygon points="72,0 144,72 72,144 0,72" fill="#fde2e2" fill-opacity="0.7" stroke="#c53030" stroke-width="1.8" />
+          <!-- Diagonals (2r) -->
+          <line x1="0" y1="72" x2="144" y2="72" stroke="#555" stroke-width="1" stroke-dasharray="4,3" />
+          <line x1="72" y1="0" x2="72" y2="144" stroke="#555" stroke-width="1" stroke-dasharray="4,3" />
+          <text x="108" y="67" font-size="12" font-weight="bold" fill="#222">r</text>
+          <text x="72" y="164" font-size="12" text-anchor="middle" fill="#4a5568">바깥 정사각형 = 2r × 2r = 4r²</text>
+          <text x="72" y="182" font-size="12" text-anchor="middle" fill="#c53030">안쪽 정사각형 = (2r × 2r) ÷ 2 = 2r²</text>
+        </g>
+
+        <!-- Right panel: Circle dissection into rectangle -->
+        <text x="275" y="24" font-size="13" font-weight="bold" fill="#2f855a">② 원을 한없이 잘게 쪼개 직사각형으로 재배열</text>
+        <!-- Small dissected circle (8 wedges shown clearly) -->
+        <g transform="translate(328, 108)">
+          <!-- Top 4 wedges (blue) -->
+          <path d="M 0,0 L -46,0 A 46,46 0 0,1 -32.5,-32.5 Z" fill="#b7d7f0" stroke="#2b6cb0" stroke-width="1.2" />
+          <path d="M 0,0 L -32.5,-32.5 A 46,46 0 0,1 0,-46 Z" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.2" />
+          <path d="M 0,0 L 0,-46 A 46,46 0 0,1 32.5,-32.5 Z" fill="#b7d7f0" stroke="#2b6cb0" stroke-width="1.2" />
+          <path d="M 0,0 L 32.5,-32.5 A 46,46 0 0,1 46,0 Z" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.2" />
+          <!-- Bottom 4 wedges (red/pink) -->
+          <path d="M 0,0 L 46,0 A 46,46 0 0,1 32.5,32.5 Z" fill="#fed7d7" stroke="#c53030" stroke-width="1.2" />
+          <path d="M 0,0 L 32.5,32.5 A 46,46 0 0,1 0,46 Z" fill="#fde2e2" stroke="#c53030" stroke-width="1.2" />
+          <path d="M 0,0 L 0,46 A 46,46 0 0,1 -32.5,32.5 Z" fill="#fed7d7" stroke="#c53030" stroke-width="1.2" />
+          <path d="M 0,0 L -32.5,32.5 A 46,46 0 0,1 -46,0 Z" fill="#fde2e2" stroke="#c53030" stroke-width="1.2" />
+          <text x="0" y="64" font-size="11" text-anchor="middle" fill="#444">8 → 16 → 64 → ∞ 등분</text>
+        </g>
+
+        <!-- Arrow -->
+        <text x="394" y="114" font-size="22" font-weight="bold" fill="#555">→</text>
+
+        <!-- Rearranged near-rectangle (16 slim triangles alternating) -->
+        <g transform="translate(425, 76)">
+          <!-- Top width bracket: 원주 × 1/2 -->
+          <path d="M 0 -6 L 0 -13 L 160 -13 L 160 -6" fill="none" stroke="#2b6cb0" stroke-width="1.6" />
+          <text x="80" y="-18" font-size="11" font-weight="bold" text-anchor="middle" fill="#2b6cb0">가로 = 원주 × 1/2 = 반지름 × 원주율</text>
+          <!-- Alternating slim wedges forming a rectangle of 160 x 64 -->
+          <polygon points="0,0 20,0 10,64" fill="#b7d7f0" stroke="#2b6cb0" stroke-width="1" />
+          <polygon points="20,0 40,0 30,64" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1" />
+          <polygon points="40,0 60,0 50,64" fill="#b7d7f0" stroke="#2b6cb0" stroke-width="1" />
+          <polygon points="60,0 80,0 70,64" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1" />
+          <polygon points="80,0 100,0 90,64" fill="#b7d7f0" stroke="#2b6cb0" stroke-width="1" />
+          <polygon points="100,0 120,0 110,64" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1" />
+          <polygon points="120,0 140,0 130,64" fill="#b7d7f0" stroke="#2b6cb0" stroke-width="1" />
+          <polygon points="140,0 160,0 150,64" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1" />
+          <polygon points="10,64 30,64 20,0" fill="#fed7d7" stroke="#c53030" stroke-width="1" />
+          <polygon points="30,64 50,64 40,0" fill="#fde2e2" stroke="#c53030" stroke-width="1" />
+          <polygon points="50,64 70,64 60,0" fill="#fed7d7" stroke="#c53030" stroke-width="1" />
+          <polygon points="70,64 90,64 80,0" fill="#fde2e2" stroke="#c53030" stroke-width="1" />
+          <polygon points="90,64 110,64 100,0" fill="#fed7d7" stroke="#c53030" stroke-width="1" />
+          <polygon points="110,64 130,64 120,0" fill="#fde2e2" stroke="#c53030" stroke-width="1" />
+          <polygon points="130,64 150,64 140,0" fill="#fed7d7" stroke="#c53030" stroke-width="1" />
+          <polygon points="0,64 10,64 0,0" fill="#fde2e2" stroke="#c53030" stroke-width="1" />
+          <polygon points="150,64 160,64 160,0" fill="#fed7d7" stroke="#c53030" stroke-width="1" />
+          <!-- Height label: 세로 = 반지름 -->
+          <path d="M 166 0 L 173 0 L 173 64 L 166 64" fill="none" stroke="#2f855a" stroke-width="1.6" />
+          <text x="178" y="29" font-size="11" font-weight="bold" fill="#2f855a">세로</text>
+          <text x="178" y="45" font-size="11" font-weight="bold" fill="#2f855a">= 반지름</text>
+          <!-- Bottom formula -->
+          <text x="80" y="92" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">원의 넓이 = 가로 × 세로</text>
+          <text x="80" y="110" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">= (반지름 × 원주율) × 반지름</text>
+          <text x="80" y="128" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">= 반지름 × 반지름 × 원주율</text>
+        </g>
+      </svg>
+      <div class="caption">① 내접·외접 정사각형으로 원의 넓이 범위를 어림하고, ② 무한 분할 재배열로 직사각형 등적변형 공식을 유도한다.</div>
+    </div>
+
+    <h2>원을 잘게 쪼개 직사각형으로 재배열하기 — 무한 분할 극한 직관</h2>
+    <p>
+      원을 8등분, 16등분, 32등분, 64등분… <strong>한없이 잘게(무한히)</strong> 쪼개어 윗조각과 아랫조각을 번갈아 맞물려 붙이면 어떤 도형에 가까워질까요?
+    </p>
+    <ol>
+      <li>8등분일 때는 위아래 테두리가 볼록한 곡선이고 양옆이 비스듬한 평행사변형 모양입니다.</li>
+      <li>조각 수를 한없이 늘리면 볼록한 호의 굽음이 펴져 <strong>곧은 직선</strong>이 되고, 비스듬한 옆변은 수직으로 서서 완벽한 <strong>직사각형</strong>에 한없이 가까워집니다(극한의 직관!).</li>
+      <li>이 직사각형의 <strong>가로</strong>는 원의 둘레(원주)가 위쪽과 아래쪽으로 <strong>정확히 절반씩</strong> 나뉘어 놓였으므로:
+        $$ \text{가로} = \text{원주} \times \frac{1}{2} = (\text{지름} \times \text{원주율}) \times \frac{1}{2} = \text{반지름} \times \text{원주율} $$
+      </li>
+      <li>이 직사각형의 <strong>세로</strong>는 부채꼴 조각 한 변의 길이인 <strong>원의 반지름</strong>입니다.</li>
+      <li>따라서 원의 넓이는 이 직사각형의 넓이와 같습니다:
+        $$ \text{원의 넓이} = (\text{가로}) \times (\text{세로}) = (\text{반지름} \times \text{원주율}) \times \text{반지름} = \mathbf{\text{반지름} \times \text{반지름} \times \text{원주율}} $$
+      </li>
+    </ol>
+
+    <div class="example-box">
+      <strong>핵심 예제 3선 (원주율 = 3.14 기준)</strong>
+      <ol>
+        <li><strong>역산형</strong>: 원주가 \(37.68\text{ cm}\)인 원의 넓이는?<br>
+          ① 지름 = \(37.68 \div 3.14 = 12\text{ cm}\) → 반지름 = \(6\text{ cm}\)<br>
+          ② 넓이 = \(6 \times 6 \times 3.14 = \mathbf{113.04\text{ cm}^2}\)</li>
+        <li><strong>도넛(고리) 모양과 분배법칙 꿀팁</strong>: 큰 원 반지름 \(6\text{ cm}\), 작은 원 반지름 \(4\text{ cm}\)일 때 색칠한 고리의 넓이는?<br>
+          · 비효율 풀이: \(36 \times 3.14 - 16 \times 3.14 = 113.04 - 50.24 = 62.8\) (소수 곱셈 2번!)<br>
+          · <em>분배법칙 풀이</em>: \((6 \times 6 - 4 \times 4) \times 3.14 = (36 - 16) \times 3.14 = 20 \times 3.14 = \mathbf{62.8\text{ cm}^2}\) (3.14 곱셈 딱 1번!)</li>
+        <li><strong>나뭇잎 모양 &amp; 반원 둘레 함정</strong>:<br>
+          · 한 변이 \(10\text{ cm}\)인 정사각형 안의 나뭇잎 모양 넓이 = \((\text{사분원 } 2\text{개}) - (\text{정사각형}) = (10 \times 10 \times 3.14 \times \frac{1}{2}) - 100 = 157 - 100 = \mathbf{57\text{ cm}^2}\).<br>
+          · 지름이 \(10\text{ cm}\)인 <strong>반원의 둘레</strong>: 곡선(호) \(10 \times 3.14 \div 2 = 15.7\text{ cm}\)에 <em>반드시 직선(지름) \(10\text{ cm}\)를 더해</em> <strong>\(25.7\text{ cm}\)</strong>!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 무한 분할 극한 직관과 복합 도형(반원 둘레) 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "원을 8조각으로 잘라 붙였을 때 직사각형의 가로 길이가 '원주 전체'가 아니라 왜 '원주의 절반'일까요?", "피자를 반으로 자른 반원 접시의 테두리를 손가락으로 한 바퀴 따라 그리면 곡선만 지나갈까요, 직선도 지나갈까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>가로 = 원주 전체로 착각</strong>(\(2r \times \pi \times r = 2\pi r^2\) 오답): 원의 위쪽 반원은 <em>파란색</em>, 아래쪽 반원은 <em>빨간색</em>으로 색을 다르게 칠해 잘라 붙이게 하면, 직사각형 윗변은 파란색(원주의 절반), 아랫변은 빨간색(원주의 절반)임이 눈으로 즉시 확인됩니다! ② <strong>반원·사분원의 둘레에서 직선(지름/반지름×2) 누락</strong>: '둘레'는 도형을 <strong>완전히 에워싸는 울타리의 총길이</strong>라는 정의를 강조하고, 색연필로 테두리를 한 바퀴 직접 따라 그리며 곡선 부분과 직선 부분을 각각 표시한 뒤 더하게 합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 8등분 → 16등분 → 32등분 → 64등분으로 조각 수가 늘어나는 애니메이션(또는 실물 자석 교구)을 순차 제시하며, "아무리 쪼개도 여전히 살짝 굽어 있지 않나요?"라는 영리한 질문이 나오면 "맞아! 유한 번 쪼개면 늘 미세하게 굽어 있지만, <em>끝없이</em> 쪼개는 상상(극한) 속에서 그 차이는 0에 가까워져. 이걸 고등학교에서 미적분으로 엄밀히 증명한단다"라고 정직하게 답해 주세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 원을 동심원(양파 껍질)으로 잘라 펼치면 밑변이 원주(\(2\pi r\)), 높이가 반지름(\(r\))인 <strong>삼각형</strong>(\(\frac{1}{2} \times 2\pi r \times r = \pi r^2\))이 된다는 대안 유도를 심화 활동으로 소개하면 중·고등 적분 감각이 크게 트입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 나뭇잎 모양 등 복합 도형은 풀이 공식을 외우게 하지 말고, <strong>[도형 쪼개기/덧셈·뺄셈 설계도]</strong>(예: <code>사분원 + 사분원 - 정사각형</code>)를 말이나 그림 식으로 먼저 쓰게 한 뒤 숫자를 대입하도록 지도하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 6단원: 원기둥, 원뿔, 구 -->
+    <!-- ===================================================================== -->
+    <h1>원기둥, 원뿔, 구</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>6수03-07</var>, <var>6수03-08</var></span>
+      <ul>
+        <li><strong>1학년 여러 가지 모양</strong>: 둥근 기둥 모양, 공 모양을 생활 속 물건과 연결한 직관적 경험.</li>
+        <li><strong>5학년 2학기 직육면체 / 6학년 1학기 각기둥과 각뿔</strong>: 밑면, 옆면, 높이, 꼭짓점, 전개도의 개념과 성질.</li>
+        <li><strong>6학년 2학기 5단원 원의 넓이</strong>: 원의 지름, 반지름, 원주(\(\text{지름} \times \text{원주율}\)).</li>
+      </ul>
+    </div>
+
+    <p>
+      6학년 1학기 '각기둥과 각뿔'이 평면(다각형)으로만 둘러싸인 다면체였다면,
+      6학년 2학기 마지막 단원 '원기둥, 원뿔, 구'는 <strong>굽은 면(곡면)을 포함하는 회전체 입체도형</strong>의 세계로 진입합니다.
+      특히 5단원에서 배운 <strong>원주</strong> 개념이 원기둥 전개도의 가로 길이와 정확히 맞물려 6학년 2학기 전체가 하나의 유기적 구조로 완결됩니다.
+    </p>
+
+    <h2>평면도형을 돌려 만든 입체 — 회전체의 직관</h2>
+    <p>
+      직사각형, 직각삼각형, 반원 모양의 종이를 나무막대에 붙여 빠르게 한 바퀴 돌리면 각각 원기둥, 원뿔, 구의 잔상이 만들어집니다.
+      (정식 용어인 '회전체'와 '회전축'은 중학교 1학년에 등장하지만, 초등 6-2에서 회전 생성 원리를 이해해 두면 높이·반지름·모선의 관계가 단숨에 보입니다!)
+    </p>
+    <ul>
+      <li><strong>직사각형 1회전 → <em>원기둥</em></strong>: 막대에 붙은 변 = <strong>높이</strong>, 막대에 수직인 변 = <strong>밑면의 반지름</strong>.</li>
+      <li><strong>직각삼각형 1회전 → <em>원뿔</em></strong>: 막대에 붙은 직각변 = <strong>높이</strong>, 다른 직각변 = <strong>밑면의 반지름</strong>, 빗변 = <strong>모선</strong>.</li>
+      <li><strong>반원 1회전 → <em>구</em></strong>: 반원의 중심 = <strong>구의 중심</strong>, 반원의 반지름 = <strong>구의 반지름</strong>.</li>
+    </ul>
+
+    <h2>원기둥과 원기둥의 전개도 (옆면의 가로 = 밑면의 원주)</h2>
+    <p>
+      <em>원기둥</em>은 위와 아래에 있는 두 면이 서로 <strong>평행하고 합동인 원</strong>으로 이루어진 기둥 모양의 입체도형입니다.
+    </p>
+    <ul>
+      <li><strong>밑면 (2개)</strong>: 서로 평행하고 합동인 두 원.</li>
+      <li><strong>옆면 (1개)</strong>: 두 밑면을 둘러싼 굽은 면. 전개도로 펼치면 <strong>직사각형</strong>이 됩니다!</li>
+      <li><strong>높이</strong>: 두 밑면에 수직인 선분의 길이(두 밑면 사이의 거리).</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>원기둥 전개도의 핵심 등식과 성립 조건 3원칙</strong><br>
+      $$\text{옆면(직사각형)의 가로} = \text{밑면의 원주} = (\text{지름}) \times (\text{원주율})$$
+      $$\text{옆면(직사각형)의 세로} = \text{원기둥의 높이}$$
+      1. 두 밑면은 옆면 직사각형의 <strong>서로 반대쪽 변(위·아래)</strong>에 붙어 있어야 합니다(같은 변에 2개 붙으면 접었을 때 겹쳐 한쪽이 뚫림).<br>
+      2. 두 밑면은 반지름이 같은 <strong>합동인 원</strong>이어야 합니다.<br>
+      3. 옆면의 가로는 밑면의 '지름'이 아니라 반드시 <strong>'밑면의 원주(지름 × 원주율)'</strong>와 길이가 같아야 접었을 때 정확히 맞물립니다!
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 235" width="660" height="235" role="img" aria-label="원기둥 겨냥도와 전개도의 길이 대응 관계">
+        <rect x="0" y="0" width="660" height="235" fill="#ffffff" />
+        <!-- Left: Cylinder perspective -->
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#1e4e8c">① 원기둥 겨냥도</text>
+        <g transform="translate(55, 50)">
+          <!-- Top ellipse -->
+          <ellipse cx="60" cy="18" rx="46" ry="15" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+          <!-- Side lines -->
+          <line x1="14" y1="18" x2="14" y2="128" stroke="#2b6cb0" stroke-width="1.8" />
+          <line x1="106" y1="18" x2="106" y2="128" stroke="#2b6cb0" stroke-width="1.8" />
+          <!-- Bottom ellipse (front solid, back dashed) -->
+          <path d="M 14 128 A 46 15 0 0 0 106 128" fill="none" stroke="#2b6cb0" stroke-width="1.8" />
+          <path d="M 14 128 A 46 15 0 0 1 106 128" fill="none" stroke="#2b6cb0" stroke-width="1.4" stroke-dasharray="4,3" />
+          <!-- Radius line on top -->
+          <circle cx="60" cy="18" r="2.2" fill="#c53030" />
+          <line x1="60" y1="18" x2="106" y2="18" stroke="#c53030" stroke-width="1.6" />
+          <text x="83" y="13" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">반지름 r</text>
+          <!-- Height line -->
+          <line x1="118" y1="18" x2="118" y2="128" stroke="#2f855a" stroke-width="1.6" stroke-dasharray="3,2" />
+          <line x1="113" y1="18" x2="123" y2="18" stroke="#2f855a" stroke-width="1.5" />
+          <line x1="113" y1="128" x2="123" y2="128" stroke="#2f855a" stroke-width="1.5" />
+          <text x="126" y="77" font-size="12" font-weight="bold" fill="#2f855a">높이 h</text>
+          <!-- Labels -->
+          <text x="60" y="77" font-size="12" text-anchor="middle" fill="#444">옆면(굽은 면)</text>
+          <text x="60" y="160" font-size="12" text-anchor="middle" fill="#1e4e8c">밑면: 합동·평행한 원 2개</text>
+        </g>
+
+        <!-- Arrow -->
+        <text x="232" y="124" font-size="22" font-weight="bold" fill="#555">→</text>
+
+        <!-- Right: Cylinder Net -->
+        <text x="275" y="24" font-size="13" font-weight="bold" fill="#c53030">② 원기둥 전개도 (옆면 가로 = 밑면 원주)</text>
+        <g transform="translate(295, 42)">
+          <!-- Top circle (r = 26) -->
+          <circle cx="80" cy="26" r="26" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+          <line x1="80" y1="26" x2="106" y2="26" stroke="#c53030" stroke-width="1.5" />
+          <text x="93" y="22" font-size="10" text-anchor="middle" fill="#c53030">r</text>
+          <!-- Lateral rectangle: width = 2*pi*26 ≈ 163, height = 74 -->
+          <rect x="0" y="52" width="190" height="74" fill="#fff5f5" stroke="#c53030" stroke-width="1.8" />
+          <text x="95" y="86" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">옆면 (직사각형)</text>
+          <text x="95" y="104" font-size="11" text-anchor="middle" fill="#444">가로 = 2 × r × 원주율</text>
+          <!-- Bottom circle (placed on opposite edge, shifted to show any x-position works!) -->
+          <circle cx="135" cy="152" r="26" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+          <text x="135" y="156" font-size="10" text-anchor="middle" fill="#1e4e8c">밑면</text>
+          <!-- Width bracket -->
+          <path d="M 0 132 L 0 140 L 190 140 L 190 132" fill="none" stroke="#c53030" stroke-width="1.4" />
+          <text x="64" y="156" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">밑면의 원주와 일치!</text>
+          <!-- Height label -->
+          <path d="M 196 52 L 203 52 L 203 126 L 196 126" fill="none" stroke="#2f855a" stroke-width="1.5" />
+          <text x="208" y="87" font-size="11" font-weight="bold" fill="#2f855a">세로 =</text>
+          <text x="208" y="102" font-size="11" font-weight="bold" fill="#2f855a">높이 h</text>
+          <!-- Note about bottom circle placement -->
+          <text x="208" y="154" font-size="10" fill="#555">※ 반대쪽 변 위라면</text>
+          <text x="208" y="168" font-size="10" fill="#555">어디에 붙여도 OK!</text>
+        </g>
+      </svg>
+      <div class="caption">원기둥 전개도에서 옆면의 가로는 밑면의 원주, 세로는 원기둥의 높이와 같으며, 두 밑면은 서로 반대쪽 변에 붙는다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 · 원기둥 전개도에서 옆면의 넓이 구하기 (원주율 = 3.14)</strong>
+      <p>밑면의 반지름이 \(3\text{ cm}\), 높이가 \(8\text{ cm}\)인 원기둥의 전개도에서 옆면(직사각형)의 가로, 세로, 넓이는?</p>
+      <ul>
+        <li>옆면의 가로 = 밑면의 원주 = \(3 \times 2 \times 3.14 = \mathbf{18.84\text{ cm}}\)</li>
+        <li>옆면의 세로 = 원기둥의 높이 = \(\mathbf{8\text{ cm}}\)</li>
+        <li>옆면의 넓이 = \(18.84 \times 8 = \mathbf{150.72\text{ cm}^2}\)</li>
+        <li><em>(중1 선행 맛보기)</em> 원기둥 전체 겉넓이 = \((\text{밑면 } 2\text{개}) + (\text{옆면}) = (3 \times 3 \times 3.14 \times 2) + 150.72 = 56.52 + 150.72 = 207.24\text{ cm}^2\).</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 원기둥 전개도 핵심 오개념과 실물 조작 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "휴지심(원기둥)의 옆면을 세로로 싹둑 자르면 어떤 평면도형이 나올까요?", "이 직사각형의 가로 길이는 밑면 원의 '지름'과 같을까요, 아니면 '원주(둘레)'와 같을까요?", "전개도에서 두 밑면을 직사각형의 같은 위쪽 변에 나란히 붙이면 접었을 때 어떤 일이 생길까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>옆면 가로 = 밑면 지름으로 착각</strong>: 원기둥을 앞에서 보면 가로가 지름인 직사각형으로 보이기 때문에, 펼쳤을 때도 가로가 지름이라고 생각하는 치명적 오개념입니다! 처방: 실제 원통형 음료수 캔이나 휴지심에 띠 종이를 한 바퀴 감아 자른 뒤 펼쳐서 지름의 약 3.14배(원주)임을 눈으로 직접 비교시킵니다. ② <strong>모눈종이에 전개도 그리기 실패</strong>: 보통 모눈종이 문제에서는 원주율을 <code>3</code>으로 주어 가로 길이가 자연수 칸(예: 반지름 2칸 → 지름 4칸 → 가로 12칸)으로 딱 떨어지게 출제됩니다. 먼저 밑면 원의 반지름으로 가로 칸 수(\(\text{지름} \times \text{원주율}\))를 계산한 뒤 도면 배치를 시작하게 안내하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: ① 원기둥 실물 캔의 라벨 벗기기(옆면 = 직사각형, 가로 = 캔 둘레 확인) → ② 잘못된 전개도 3종(같은 쪽에 밑면 2개 / 밑면 크기가 다름 / 가로가 지름만큼 짧음)을 제시해 '불량 상자 감별사' 놀이로 성립 조건 3원칙을 학생 스스로 도출하게 합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 5단원 '원주 = 지름 × 원주율'이 불과 몇 주 만에 기하 전개도에 그대로 쓰이는 최고의 통합 경험입니다. 중1 원기둥 겉넓이(\(2\pi r^2 + 2\pi r h\))에서 왜 \(2\pi r h\)가 나오는지 별도 설명 없이 바로 이해하게 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 두 밑면이 옆면 직사각형의 정중앙에 마주 보고 있어야만 전개도가 되는 것으로 오해하는 학생이 많습니다. 서로 <strong>반대쪽 변(위·아래)</strong>에 붙어 있기만 하면 왼쪽 끝과 오른쪽 끝에 어긋나게 붙어 있어도 완벽히 접혀 원기둥이 됨을 종이 접기로 직접 보여 주세요!</li>
+      </ul>
+    </details>
+
+    <h2>원뿔과 구의 구성 요소 및 단면 성질</h2>
+
+    <h3>원뿔 — <em>모선</em>과 <em>높이</em>의 결정적 차이</h3>
+    <p>
+      <em>원뿔</em>은 밑면이 원(1개)이고 옆면이 굽은 면(1개)인 뿔 모양의 입체도형입니다.
+    </p>
+    <ul>
+      <li><strong>원뿔의 꼭짓점</strong>: 뾰족한 점 (1개).</li>
+      <li><strong>모선(母線)</strong>: 원뿔의 꼭짓점과 밑면인 원의 둘레 위의 한 점을 이은 선분. 원 둘레 위의 점이 무수히 많으므로 모선도 <strong>무수히 많으며 길이가 모두 같습니다</strong>.</li>
+      <li><strong>높이</strong>: 원뿔의 꼭짓점에서 밑면에 <strong>수직</strong>으로 내린 선분의 길이 (삼각자와 자를 이용해 측정).</li>
+      <li><strong>핵심 대소 관계</strong>: 원뿔의 높이, 밑면의 반지름, 모선은 하나의 <strong>직각삼각형</strong>을 이루며 모선이 빗변이므로 항상 <strong>\(\text{모선의 길이} &gt; \text{높이}\)</strong>가 성립합니다! (예: 반지름 \(3\text{ cm}\), 높이 \(4\text{ cm}\) → 모선 \(5\text{ cm}\))</li>
+    </ul>
+
+    <h3>구 — 완전한 대칭과 단면의 불변성</h3>
+    <p>
+      <em>구(球)</em>는 공간의 한 점(구의 중심)에서 같은 거리에 있는 모든 점으로 이루어진 공 모양의 입체도형입니다.
+    </p>
+    <ul>
+      <li><strong>구성 요소</strong>: <em>구의 중심</em>(가장 안쪽의 중심점 1개), <em>구의 반지름</em>(구의 중심에서 구의 겉면 위의 한 점을 이은 선분 — 무수히 많고 길이가 모두 같음).</li>
+      <li><strong>없는 것들</strong>: 밑면, 옆면(평평한 면), 꼭짓점, 모서리가 모두 없습니다.</li>
+      <li><strong>관찰 및 단면 성질</strong>:
+        <ul>
+          <li>위·앞·옆 어느 방향에서 보아도 항상 <strong>합동인 원</strong> 모양입니다.</li>
+          <li>구를 평면으로 <strong>어느 방향으로 잘라도 단면은 항상 원</strong>입니다!</li>
+          <li>특히 <strong>구의 중심을 지나도록 자를 때</strong> 단면인 원이 가장 크며, 이때 단면의 반지름이 곧 <strong>구의 반지름</strong>입니다.</li>
+          <li>구는 곡면이 사방으로 휘어 있어 <strong>평면 전개도를 그릴 수 없습니다</strong>(귤껍질을 찢지 않고 평평하게 펼 수 없는 이유이자 세계지도가 왜곡되는 이유).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 640 220" width="640" height="220" role="img" aria-label="원뿔의 높이·모선·반지름 직각삼각형 구조와 구의 중심·반지름·최대 단면">
+        <rect x="0" y="0" width="640" height="220" fill="#ffffff" />
+        <!-- Left: Cone -->
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#1e4e8c">① 원뿔: 모선 &gt; 높이 (직각삼각형 구조)</text>
+        <g transform="translate(55, 42)">
+          <!-- Apex at (85, 8), base center at (85, 132), rx=58, ry=18 -->
+          <!-- Back dashed arc -->
+          <path d="M 27 132 A 58 18 0 0 1 143 132" fill="none" stroke="#2b6cb0" stroke-width="1.4" stroke-dasharray="4,3" />
+          <!-- Front solid arc -->
+          <path d="M 27 132 A 58 18 0 0 0 143 132" fill="none" stroke="#2b6cb0" stroke-width="1.8" />
+          <!-- Left and right slant heights (모선) -->
+          <line x1="85" y1="8" x2="27" y2="132" stroke="#2b6cb0" stroke-width="1.8" />
+          <line x1="85" y1="8" x2="143" y2="132" stroke="#c53030" stroke-width="2.2" />
+          <!-- Height (수직) -->
+          <line x1="85" y1="8" x2="85" y2="132" stroke="#2f855a" stroke-width="2" stroke-dasharray="4,3" />
+          <!-- Radius -->
+          <line x1="85" y1="132" x2="143" y2="132" stroke="#444" stroke-width="1.6" />
+          <!-- Right angle mark -->
+          <polyline points="85,122 95,122 95,132" fill="none" stroke="#2f855a" stroke-width="1.5" />
+          <!-- Apex dot -->
+          <circle cx="85" cy="8" r="3" fill="#1e4e8c" />
+          <!-- Labels -->
+          <text x="102" y="11" font-size="11" font-weight="bold" fill="#1e4e8c">원뿔의 꼭짓점</text>
+          <text x="77" y="78" font-size="11" font-weight="bold" text-anchor="end" fill="#2f855a">높이</text>
+          <text x="128" y="68" font-size="12" font-weight="bold" fill="#c53030">모선</text>
+          <text x="114" y="146" font-size="11" text-anchor="middle" fill="#444">반지름</text>
+          <text x="85" y="168" font-size="11" text-anchor="middle" fill="#c53030" font-weight="bold">빗변(모선) &gt; 높이 (항상 성립!)</text>
+        </g>
+
+        <!-- Right: Sphere -->
+        <text x="345" y="24" font-size="13" font-weight="bold" fill="#553c9a">② 구: 중심, 반지름, 최대 단면</text>
+        <g transform="translate(390, 44)">
+          <!-- Outer circle -->
+          <circle cx="75" cy="72" r="64" fill="#faf5ff" stroke="#553c9a" stroke-width="2" />
+          <!-- Equatorial great circle cross-section -->
+          <ellipse cx="75" cy="72" rx="64" ry="19" fill="#e9d8fd" fill-opacity="0.5" stroke="#553c9a" stroke-width="1.5" stroke-dasharray="4,3" />
+          <path d="M 11 72 A 64 19 0 0 0 139 72" fill="none" stroke="#553c9a" stroke-width="1.8" />
+          <!-- Center dot -->
+          <circle cx="75" cy="72" r="3.2" fill="#c53030" />
+          <!-- Radius line -->
+          <line x1="75" y1="72" x2="128" y2="36" stroke="#c53030" stroke-width="2" />
+          <text x="95" y="47" font-size="11" font-weight="bold" fill="#c53030">구의 반지름</text>
+          <text x="58" y="65" font-size="11" font-weight="bold" text-anchor="end" fill="#c53030">구의 중심</text>
+          <!-- Notes -->
+          <text x="75" y="156" font-size="11" text-anchor="middle" fill="#553c9a" font-weight="bold">어느 방향으로 잘라도 단면은 항상 원!</text>
+          <text x="75" y="172" font-size="11" text-anchor="middle" fill="#444">(중심을 지날 때 단면이 가장 큼)</text>
+        </g>
+      </svg>
+      <div class="caption">원뿔의 구성 요소(꼭짓점·높이·모선·반지름의 직각삼각형 관계)와 구의 중심·반지름·최대 단면 성질.</div>
+    </div>
+
+    <h2>원기둥·원뿔·구 vs 각기둥·각뿔 종합 비교 및 중1 입체도형 연계</h2>
+
+    <table class="striped all-td-left">
+      <caption>원기둥, 원뿔, 구의 성질 및 시점별 모양 총정리</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>원기둥</th>
+          <th>원뿔</th>
+          <th>구</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>밑면의 수와 모양</strong></td>
+          <td>2개 (합동·평행한 원)</td>
+          <td>1개 (원)</td>
+          <td>없음</td>
+        </tr>
+        <tr>
+          <td><strong>옆면 / 겉면</strong></td>
+          <td>굽은 면 1개 (펼치면 직사각형)</td>
+          <td>굽은 면 1개 (펼치면 부채꼴)</td>
+          <td>전체가 굽은 면 1개</td>
+        </tr>
+        <tr>
+          <td><strong>꼭짓점</strong></td>
+          <td>없음</td>
+          <td>1개 (원뿔의 꼭짓점)</td>
+          <td>없음</td>
+        </tr>
+        <tr>
+          <td><strong>회전시킨 평면도형</strong></td>
+          <td>직사각형</td>
+          <td>직각삼각형</td>
+          <td>반원</td>
+        </tr>
+        <tr>
+          <td><strong>위에서 본 모양</strong></td>
+          <td>원</td>
+          <td>중심에 점이 찍힌 원</td>
+          <td>원</td>
+        </tr>
+        <tr>
+          <td><strong>앞·옆에서 본 모양</strong></td>
+          <td>직사각형</td>
+          <td>이등변삼각형</td>
+          <td>원 (어느 방향이나 합동)</td>
+        </tr>
+        <tr>
+          <td><strong>전개도 가능 여부</strong></td>
+          <td>가능 (6-2 필수 성취기준)</td>
+          <td>가능 (원 + 부채꼴, 중1 학습)</td>
+          <td>불가능 (평면 전개 불가)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="striped all-td-left">
+      <caption>6-1 다면체(각기둥·각뿔) vs 6-2 회전체(원기둥·원뿔) 비교 및 중1 연계</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>각기둥 vs 원기둥</th>
+          <th>각뿔 vs 원뿔</th>
+          <th>중1 입체도형(2학기) 공식 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>공통점</strong></td>
+          <td>두 밑면이 서로 평행하고 합동임. 기둥 모양이며 높이가 일정함.</td>
+          <td>밑면이 1개이고, 뾰족한 뿔의 꼭짓점이 1개 있음.</td>
+          <td>기둥 부피 = \((\text{밑넓이}) \times (\text{높이})\)<br>뿔 부피 = \(\frac{1}{3} \times (\text{밑넓이}) \times (\text{높이})\)</td>
+        </tr>
+        <tr>
+          <td><strong>차이점</strong></td>
+          <td>밑면: 다각형 vs 원<br>옆면: 직사각형 여러 개 vs 굽은 면 1개<br>모서리·꼭짓점: 있음 vs 없음</td>
+          <td>밑면: 다각형 vs 원<br>옆면: 삼각형 여러 개 vs 굽은 면 1개<br>모서리: 있음 vs 모선(무수히 많음)</td>
+          <td>원기둥 겉넓이 = \(2\pi r^2 + 2\pi r h\)<br>원뿔 겉넓이 = \(\pi r^2 + \pi r l\) (\(l\): 모선)<br>구 겉넓이 = \(4\pi r^2\), 부피 = \(\frac{4}{3}\pi r^3\)</td>
+        </tr>
+        <tr>
+          <td><strong>극한 관점 연결</strong></td>
+          <td>삼각기둥 → 육각기둥 → 십이각기둥 → <strong>\(n\)각기둥에서 \(n\)이 한없이 커지면 원기둥!</strong></td>
+          <td>삼각뿔 → 육각뿔 → 십이각뿔 → <strong>\(n\)각뿔에서 \(n\)이 한없이 커지면 원뿔!</strong></td>
+          <td>기둥·뿔 부피 공식이 각기둥·각뿔과 원기둥·원뿔에 똑같이 적용되는 이유!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 원뿔 모선·높이 구분과 구의 단면 성질 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "아이스크림 콘(원뿔)의 비스듬한 옆선(모선)과 꼭짓점에서 바닥까지 똑바로 내린 선(높이) 중 어느 쪽이 더 길까요?", "원기둥과 구는 둘 다 위에서 보면 원인데, 어떻게 구분할 수 있을까요?", "귤이나 오렌지를 칼로 비스듬히 자르든 가운데를 자르든 단면은 항상 어떤 모양일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>원뿔의 모선을 높이로 측정하는 오류</strong>: 원뿔 겉면의 경사진 길이에 자를 바로 대어 높이라고 읽는 실수가 흔합니다. 처방: 교실에서 <strong>자 2개(또는 삼각자와 자)</strong>를 이용해 원뿔 꼭짓점 위에 수평 자를 올리고 바닥까지의 수직 거리를 재는 실습을 반드시 시켜, 경사진 모선보다 수직 높이가 짧음을 체험하게 합니다. ② <strong>원뿔에 모선이 '2개'뿐이라는 오개념</strong>: 겨냥도에 윤곽선이 좌우 2개만 그려져 있어서 생기는 착각입니다. 실제 원뿔 모형 둘레에 실을 여러 개 붙여 모선은 무수히 많으며 길이가 모두 같음을 확인시킵니다. ③ <strong>원기둥과 원뿔에 '꼭짓점·모서리'가 있다는 착각</strong>: 원뿔의 꼭짓점은 1개 있지만 밑면 테두리는 굽은 선이므로 '모서리(평면과 평면이 만나 이루는 선분)'라고 부르지 않음을 각기둥·각뿔과 대조해 명확히 정리합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 판서에 직각삼각형 깃발을 회전시키는 그림을 그린 뒤, 깃발의 3변이 원뿔의 <strong>높이·반지름·모선</strong>에 1:1 대응됨을 색깔 분필로 표시합니다. 구의 경우 점토 공을 실로 다양한 각도·위치에서 잘라 보며 '언제나 원, 중심 통과 시 최대 원'을 직접 발견하게 합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 초등 6년 도형 학습(1학년 모양 → 3학년 원 → 5학년 직육면체 → 6-1 각기둥·각뿔 → 6-2 원기둥·원뿔·구)의 대단원입니다. 중1 2학기 '회전체와 단면'(회전축을 포함하는 평면으로 자른 단면 vs 회전축에 수직인 평면으로 자른 단면)으로 자연스럽게 이어집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "원기둥과 각기둥의 공통점과 차이점을 2가지씩 쓰시오"와 같은 서술형 비교 문항은 개념 구조화 평가에 매우 훌륭합니다. 또한 원뿔을 위에서 본 모양을 그릴 때 그냥 빈 원이 아니라 <strong>정중앙에 원뿔의 꼭짓점(점)을 찍어 표시</strong>하는 디테일을 놓치지 않도록 지도하세요.</li>
+      </ul>
+    </details>
+  </article>
 </body>
 
 </html>

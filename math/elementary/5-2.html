@@ -6,9 +6,10 @@
   <!-- 모바일 스케일 고정 -->
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta keywords="초등수학, iseohyun">
+  <meta keywords="초등수학, 5학년 2학기, 2022 개정 교육과정, 수의 범위와 어림하기, 분수의 곱셈, 합동과 대칭, 소수의 곱셈, 직육면체, 평균과 가능성, iseohyun">
   <meta author="iseohyun">
   <!-- 페이지 타이틀 -->
+  <title>5학년 2학기: 초등수학 - iseohyun</title>
   <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
   <!-- Google tag (gtag.js) -->
   <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
@@ -22,11 +23,1960 @@
   <!-- 공통스킨 -->
   <style type="text/css">
     @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .math-note-muted {
+      font-size: 0.9em;
+      opacity: 0.85;
+    }
+
+    .svg-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
   </style>
 </head>
 
 <body>
-  <article></article>
+  <article>
+    <div class="simple-box"><strong>작성 중(상세 초안)</strong> · 2022 개정 교육과정 초등 5학년 2학기 상세 초안입니다.</div>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 수의 범위와 어림하기 -->
+    <!-- ===================================================================== -->
+    <h1>수의 범위와 어림하기</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습</div>
+      <ul>
+        <li><strong>3-1 · 3-2 길이·들이·무게의 어림</strong>: 자나 저울로 재기 전에 '약 2 km', '약 500 g'처럼 대략의 크기를 가늠하는 감각.</li>
+        <li><strong>4-1 큰 수</strong>: 일·십·백·천·만·억·조의 <em>자릿값(위치적 기수법)</em>과 두 수의 크기 비교(\(&lt;\), \(&gt;\)).</li>
+        <li><strong>4-2 소수의 덧셈과 뺄셈</strong>: 소수 첫째·둘째·셋째 자리의 자릿값(\(0.1\), \(0.01\), \(0.001\))과 수직선 위 눈금 읽기.</li>
+        <li><strong>5-1 약수와 배수 · 분수의 크기 비교</strong>: 수직선 위에서 자연수·분수·소수의 상대적 위치를 비교하는 능력.</li>
+      </ul>
+    </div>
+
+    <h2>이상·이하·초과·미만과 수직선 표현</h2>
+    <p>
+      일상생활에서는 "키가 130 cm부터 탑승 가능", "무게가 20 kg을 넘으면 추가 요금"처럼 하나의 정확한 수가 아니라
+      <strong>어느 구간에 속하는 모든 수</strong>를 표현해야 할 때가 많습니다. 이때 기준이 되는 수(경계값)를
+      <em>포함하느냐, 포함하지 않느냐</em>에 따라 네 가지 용어를 엄밀하게 구분합니다.
+    </p>
+
+    <ul>
+      <li><em>이상(以上)</em>: 기준이 되는 수와 <strong>같거나 큰 수</strong> (한자 '以'는 기준을 포함하여라는 뜻). 예: 10 이상은 10, 10.5, 11, 15, …</li>
+      <li><em>이하(以下)</em>: 기준이 되는 수와 <strong>같거나 작은 수</strong> (기준 포함). 예: 10 이하는 10, 9.8, 9, 0, …</li>
+      <li><em>초과(超過)</em>: 기준이 되는 수보다 <strong>큰 수</strong> ('넘을 超' — 기준 자체는 제외). 예: 10 초과는 10.01, 10.5, 11, … (10은 해당 안 됨!)</li>
+      <li><em>미만(未滿)</em>: 기준이 되는 수보다 <strong>작은 수</strong> ('아닐 未 + 찰 滿' — 기준에 미치지 못함, 기준 제외). 예: 10 미만은 9.99, 9, 5, … (10은 해당 안 됨!)</li>
+    </ul>
+
+    <table class="striped last-td-left">
+      <caption>이상·이하·초과·미만 핵심 비교표 (기준 수 \(a = 10\)일 때)</caption>
+      <thead>
+        <tr>
+          <th>용어</th>
+          <th>기준 수 포함</th>
+          <th>수직선 경계점</th>
+          <th>부등호 표기(중학 연계)</th>
+          <th>기준 수 10 해당 여부</th>
+          <th>실생활 대표 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><em>이상</em></td>
+          <td>포함(O)</td>
+          <td>채운 점 (●)</td>
+          <td>\(x \ge 10\)</td>
+          <td>포함됨 (O)</td>
+          <td>12세 이상 관람가, 130 cm 이상 탑승</td>
+        </tr>
+        <tr>
+          <td><em>이하</em></td>
+          <td>포함(O)</td>
+          <td>채운 점 (●)</td>
+          <td>\(x \le 10\)</td>
+          <td>포함됨 (O)</td>
+          <td>20 kg 이하 무료 수하물, 시속 30 km 이하</td>
+        </tr>
+        <tr>
+          <td><em>초과</em></td>
+          <td>미포함(X)</td>
+          <td>빈 점 (○)</td>
+          <td>\(x &gt; 10\)</td>
+          <td>제외됨 (X)</td>
+          <td>정원 15명 초과 시 경고음(16명부터 울림)</td>
+        </tr>
+        <tr>
+          <td><em>미만</em></td>
+          <td>미포함(X)</td>
+          <td>빈 점 (○)</td>
+          <td>\(x &lt; 10\)</td>
+          <td>제외됨 (X)</td>
+          <td>만 6세 미만 무료 입장(만 6세는 유료)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>수직선에 수의 범위 나타내기 (경계점 채움 vs 비움)</h3>
+    <p>
+      수의 범위를 수직선에 나타낼 때에는 <strong>경계점에 점을 찍는 방식</strong>으로 포함 여부를 즉시 구분합니다.
+    </p>
+    <ol>
+      <li><strong>경계 수를 포함할 때(이상·이하)</strong>: 속을 까맣게 채운 점(<strong>●</strong>)을 찍고, 큰 쪽(오른쪽) 또는 작은 쪽(왼쪽)으로 굵은 선을 긋습니다.</li>
+      <li><strong>경계 수를 포함하지 않을 때(초과·미만)</strong>: 속을 비운 흰 동그라미(<strong>○</strong>)를 그리고, 해당하는 방향으로 굵은 선을 긋습니다.</li>
+      <li><strong>양쪽 경계가 모두 있는 구간</strong>: 왼쪽 경계와 오른쪽 경계의 포함 여부를 각각 따져 4가지 조합(●━━●, ●━━○, ○━━●, ○━━○)으로 나타냅니다.</li>
+    </ol>
+
+    <div class="img-box">
+      <div class="svg-scroll-wrap">
+        <svg viewBox="0 0 680 285" width="660" height="277" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이상 이하 초과 미만 수직선 경계점 채움과 비움 비교">
+          <rect x="0" y="0" width="680" height="285" fill="#ffffff" />
+          <g font-family="sans-serif" font-size="13" fill="#222">
+            <!-- 1. 5 이상 -->
+            <text x="16" y="34" font-weight="700" fill="#1e4e8c">① 5 이상 (● 포함)</text>
+            <line x1="175" y1="30" x2="640" y2="30" stroke="#999" stroke-width="1.5" />
+            <polygon points="640,30 632,26 632,34" fill="#999" />
+            <line x1="365" y1="30" x2="632" y2="30" stroke="#2b6cb0" stroke-width="4.5" />
+            <circle cx="365" cy="30" r="6" fill="#2b6cb0" stroke="#2b6cb0" stroke-width="2" />
+            <!-- ticks -->
+            <g stroke="#777" stroke-width="1">
+              <line x1="215" y1="25" x2="215" y2="35" /><line x1="265" y1="25" x2="265" y2="35" />
+              <line x1="315" y1="25" x2="315" y2="35" /><line x1="365" y1="25" x2="365" y2="35" />
+              <line x1="415" y1="25" x2="415" y2="35" /><line x1="465" y1="25" x2="465" y2="35" />
+              <line x1="515" y1="25" x2="515" y2="35" /><line x1="565" y1="25" x2="565" y2="35" />
+            </g>
+            <g text-anchor="middle" font-size="11" fill="#555">
+              <text x="215" y="49">2</text><text x="265" y="49">3</text><text x="315" y="49">4</text>
+              <text x="365" y="49" font-weight="700" fill="#2b6cb0">5</text>
+              <text x="415" y="49">6</text><text x="465" y="49">7</text><text x="515" y="49">8</text><text x="565" y="49">9</text>
+            </g>
+
+            <!-- 2. 5 초과 -->
+            <text x="16" y="88" font-weight="700" fill="#c53030">② 5 초과 (○ 제외)</text>
+            <line x1="175" y1="84" x2="640" y2="84" stroke="#999" stroke-width="1.5" />
+            <polygon points="640,84 632,80 632,88" fill="#999" />
+            <line x1="365" y1="84" x2="632" y2="84" stroke="#c53030" stroke-width="4.5" />
+            <circle cx="365" cy="84" r="6" fill="#ffffff" stroke="#c53030" stroke-width="2.5" />
+            <g stroke="#777" stroke-width="1">
+              <line x1="215" y1="79" x2="215" y2="89" /><line x1="265" y1="79" x2="265" y2="89" />
+              <line x1="315" y1="79" x2="315" y2="89" /><line x1="415" y1="79" x2="415" y2="89" />
+              <line x1="465" y1="79" x2="465" y2="89" /><line x1="515" y1="79" x2="515" y2="89" />
+              <line x1="565" y1="79" x2="565" y2="89" />
+            </g>
+            <g text-anchor="middle" font-size="11" fill="#555">
+              <text x="215" y="103">2</text><text x="265" y="103">3</text><text x="315" y="103">4</text>
+              <text x="365" y="103" font-weight="700" fill="#c53030">5</text>
+              <text x="415" y="103">6</text><text x="465" y="103">7</text><text x="515" y="103">8</text><text x="565" y="103">9</text>
+            </g>
+
+            <!-- 3. 7 이하 -->
+            <text x="16" y="142" font-weight="700" fill="#2f855a">③ 7 이하 (● 포함)</text>
+            <line x1="175" y1="138" x2="640" y2="138" stroke="#999" stroke-width="1.5" />
+            <polygon points="175,138 183,134 183,142" fill="#2f855a" />
+            <line x1="183" y1="138" x2="465" y2="138" stroke="#2f855a" stroke-width="4.5" />
+            <circle cx="465" cy="138" r="6" fill="#2f855a" stroke="#2f855a" stroke-width="2" />
+            <g stroke="#777" stroke-width="1">
+              <line x1="215" y1="133" x2="215" y2="143" /><line x1="265" y1="133" x2="265" y2="143" />
+              <line x1="315" y1="133" x2="315" y2="143" /><line x1="365" y1="133" x2="365" y2="143" />
+              <line x1="415" y1="133" x2="415" y2="143" /><line x1="515" y1="133" x2="515" y2="143" />
+              <line x1="565" y1="133" x2="565" y2="143" />
+            </g>
+            <g text-anchor="middle" font-size="11" fill="#555">
+              <text x="215" y="157">2</text><text x="265" y="157">3</text><text x="315" y="157">4</text><text x="365" y="157">5</text>
+              <text x="415" y="157">6</text><text x="465" y="157" font-weight="700" fill="#2f855a">7</text>
+              <text x="515" y="157">8</text><text x="565" y="157">9</text>
+            </g>
+
+            <!-- 4. 7 미만 -->
+            <text x="16" y="196" font-weight="700" fill="#b7791f">④ 7 미만 (○ 제외)</text>
+            <line x1="175" y1="192" x2="640" y2="192" stroke="#999" stroke-width="1.5" />
+            <polygon points="175,192 183,188 183,196" fill="#b7791f" />
+            <line x1="183" y1="192" x2="465" y2="192" stroke="#b7791f" stroke-width="4.5" />
+            <circle cx="465" cy="192" r="6" fill="#ffffff" stroke="#b7791f" stroke-width="2.5" />
+            <g stroke="#777" stroke-width="1">
+              <line x1="215" y1="187" x2="215" y2="197" /><line x1="265" y1="187" x2="265" y2="197" />
+              <line x1="315" y1="187" x2="315" y2="197" /><line x1="365" y1="187" x2="365" y2="197" />
+              <line x1="415" y1="187" x2="415" y2="197" /><line x1="515" y1="187" x2="515" y2="197" />
+              <line x1="565" y1="187" x2="565" y2="197" />
+            </g>
+            <g text-anchor="middle" font-size="11" fill="#555">
+              <text x="215" y="211">2</text><text x="265" y="211">3</text><text x="315" y="211">4</text><text x="365" y="211">5</text>
+              <text x="415" y="211">6</text><text x="465" y="211" font-weight="700" fill="#b7791f">7</text>
+              <text x="515" y="211">8</text><text x="565" y="211">9</text>
+            </g>
+
+            <!-- 5. 4 이상 8 미만 -->
+            <text x="16" y="250" font-weight="700" fill="#553c9a">⑤ 4 이상 8 미만</text>
+            <line x1="175" y1="246" x2="640" y2="246" stroke="#999" stroke-width="1.5" />
+            <line x1="315" y1="246" x2="515" y2="246" stroke="#553c9a" stroke-width="4.5" />
+            <circle cx="315" cy="246" r="6" fill="#553c9a" stroke="#553c9a" stroke-width="2" />
+            <circle cx="515" cy="246" r="6" fill="#ffffff" stroke="#553c9a" stroke-width="2.5" />
+            <g stroke="#777" stroke-width="1">
+              <line x1="215" y1="241" x2="215" y2="251" /><line x1="265" y1="241" x2="265" y2="251" />
+              <line x1="365" y1="241" x2="365" y2="251" /><line x1="415" y1="241" x2="415" y2="251" />
+              <line x1="465" y1="241" x2="465" y2="251" /><line x1="565" y1="241" x2="565" y2="251" />
+            </g>
+            <g text-anchor="middle" font-size="11" fill="#555">
+              <text x="215" y="265">2</text><text x="265" y="265">3</text>
+              <text x="315" y="265" font-weight="700" fill="#553c9a">4</text>
+              <text x="365" y="265">5</text><text x="415" y="265">6</text><text x="465" y="265">7</text>
+              <text x="515" y="265" font-weight="700" fill="#553c9a">8</text><text x="565" y="265">9</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <span class="caption">이상·이하(채운 점 ●)와 초과·미만(빈 점 ○)의 수직선 표현 및 양쪽 경계 구간</span>
+    </div>
+
+    <div class="blockquote-title">예제 1 · "자연수" 조건 유무에 따른 수의 범위 해석 차이</div>
+    <blockquote>
+      문제: 5 초과 8 미만인 수를 생각해 봅시다.<br><br>
+      (1) 5 초과 8 미만인 <strong>자연수</strong>를 모두 쓰시오.<br>
+      → 5는 초과이므로 제외, 8은 미만이므로 제외 ⇒ <strong>6, 7</strong> (2개)<br><br>
+      (2) 5 초과 8 미만인 <strong>수</strong>를 수직선에 나타내면 6과 7 사이에만 선을 그으면 될까요?<br>
+      → <strong>아니요!</strong> 5.01, \(5\frac{1}{2}\), 7.999 같은 소수·분수도 모두 포함되므로,<br>
+      &nbsp;&nbsp;&nbsp;<strong>5에 빈 점(○), 8에 빈 점(○)을 찍고 5부터 8까지 모두 선으로 연결</strong>해야 합니다.<br>
+      → 만약 6에 ●, 7에 ●을 찍고 그 사이만 그으면 5.5나 7.8이 모두 빠져 버립니다!
+    </blockquote>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 이상·이하·초과·미만과 수직선 경계점 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "놀이기구 안내판에 '130 cm 이상 탑승 가능'이라고 써 있어요. 키가 딱 130 cm인 민수는 탈 수 있을까요?", "만약 '130 cm 초과 탑승 가능'으로 바뀌면 민수는 어떻게 될까요?", "수직선에서 5 초과를 그릴 때 6부터 색칠하면 5.5는 어디로 갈까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>'5 초과'를 '6 이상'과 완전히 같다고 생각하여 수직선 6에 채운 점(●)을 찍는 오류</em> → 원인: 수의 세계를 자연수로만 한정해 생각함 → 처방: 5와 6 사이를 돋보기로 확대한 수직선(5.1, 5.5, 5.9)을 보여 주며 "5.5는 5보다 큰데 왜 색칠이 안 되었지?"라고 반례 제시. ② <em>'미만'과 '이하'의 경계 포함 혼동</em> → 처방: 만 6세 미만 무료(6살 생일이 지나면 유료), 시험 80점 이상 합격(딱 80점은 합격) 등 학생 본인에게 이해관계가 큰 생활 예시로 경계값 판별 게임 진행.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 판서 시 기준선(세로 점선)을 먼저 긋고 <strong>"포함 = 꽉 잡는다(● 주먹)" / "제외 = 비워 둔다(○ 구멍)"</strong> 손동작과 함께 시각화한다. 도입(생활 기준표 분류) → 4용어 한자·우리말 짝짓기(이상↔이하, 초과↔미만) → 수직선 경계점 약속 → '자연수만 고르기'와 '수직선 전체 구간' 비교 순으로 판서한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 4-2 소수의 크기 비교와 수직선 눈금 읽기 ↔ 5-2 1단원 뒷부분(어림한 값의 원래 수 범위 역추적) ↔ 중1 유리수와 수직선 ↔ 중2 일차부등식의 해(\(x \ge a\), \(x &lt; b\))를 수직선에 나타내는 표기법으로 100% 직결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: "5 이상 9 미만인 수"를 묻는 문항에서 <strong>'자연수'인지 '모든 수'인지 조건을 정확히 읽는 습관</strong>을 평가 문항마다 강조한다. 부진 학생에게는 경계 수 하나만 먼저 대입해 "O/X 체크 → ●/○ 결정"하는 2단계 체크리스트를 제공하고, 심화 학생에게는 두 조건(예: 12 이상이면서 18 미만인 짝수)의 교집합 추론을 제시한다.</li>
+      </ul>
+    </details>
+
+    <h2>올림·버림·반올림과 자릿수 기준</h2>
+    <p>
+      실생활에서는 정확한 값보다 <strong>목적에 맞게 자릿수를 단순화한 어림값</strong>이 훨씬 유용합니다.
+      예를 들어 32명에게 사탕을 1개씩 나누어 주려고 10개들이 봉지를 살 때는 30개(3봉지)가 아니라
+      <strong>40개(4봉지)</strong>를 사야 부족하지 않고, 2,800원으로 1,000원짜리 공책을 살 때는
+      <strong>2권(2,000원)</strong>까지만 살 수 있습니다. 이처럼 상황에 따라 <em>올림</em>, <em>버림</em>, <em>반올림</em>을 선택합니다.
+    </p>
+
+    <ul>
+      <li>
+        <em>올림</em>: 구하려는 자리 <strong>아래의 수</strong>를 모두 올려서 구하려는 자리의 숫자를 1 크게 하고, 아래 자리는 모두 0으로 나타냅니다.
+        <br><strong>★ 예외 주의</strong>: 구하려는 자리 아래의 숫자가 <strong>모두 0</strong>이면 올리지 않고 그대로 둡니다! (예: 2,300을 백의 자리까지 올림하면 2,300이지 2,400이 아님!)
+      </li>
+      <li>
+        <em>버림</em>: 구하려는 자리 <strong>아래의 수</strong>를 크기에 상관없이 모두 버려 0으로 나타냅니다.
+        (예: 2,399를 백의 자리까지 버림하면 2,300)
+      </li>
+      <li>
+        <em>반올림</em>: 구하려는 자리 <strong>바로 아래 자리</strong> 숫자가 <strong>0, 1, 2, 3, 4</strong>이면 버리고, <strong>5, 6, 7, 8, 9</strong>이면 올립니다.
+        (가장 가까운 어림값을 구할 때 사용!)
+      </li>
+    </ul>
+
+    <h3>가장 자주 틀리는 언어 표현: "~의 자리까지" vs "~의 자리에서"</h3>
+    <p>
+      초등학생뿐 아니라 성인도 가장 자주 혼동하는 부분이 자릿수 지시어입니다.
+      기준선을 <strong>구하려는 자리와 그 바로 아래 자리 사이</strong>에 긋는 연습을 하면 실수를 원천 차단할 수 있습니다.
+    </p>
+
+    <table class="striped last-td-left">
+      <caption>자연수 4,652와 소수 3.462에 대한 자릿수 기준 해석 표</caption>
+      <thead>
+        <tr>
+          <th>원래 수</th>
+          <th>지시 표현 A ("~까지")</th>
+          <th>동일한 지시 표현 B ("~에서")</th>
+          <th>기준선 위치</th>
+          <th>올림</th>
+          <th>버림</th>
+          <th>반올림</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(4{,}652\)</td>
+          <td>십의 자리<strong>까지</strong></td>
+          <td>일의 자리<strong>에서</strong></td>
+          <td>\(4{,}65\mid 2\)</td>
+          <td>\(4{,}660\)</td>
+          <td>\(4{,}650\)</td>
+          <td>\(4{,}650\) (2 버림)</td>
+        </tr>
+        <tr>
+          <td>\(4{,}652\)</td>
+          <td>백의 자리<strong>까지</strong></td>
+          <td>십의 자리<strong>에서</strong></td>
+          <td>\(4{,}6\mid 52\)</td>
+          <td>\(4{,}700\)</td>
+          <td>\(4{,}600\)</td>
+          <td>\(4{,}700\) (5 올림)</td>
+        </tr>
+        <tr>
+          <td>\(4{,}652\)</td>
+          <td>천의 자리<strong>까지</strong></td>
+          <td>백의 자리<strong>에서</strong></td>
+          <td>\(4\mid 652\)</td>
+          <td>\(5{,}000\)</td>
+          <td>\(4{,}000\)</td>
+          <td>\(5{,}000\) (6 올림)</td>
+        </tr>
+        <tr>
+          <td>\(3.462\)</td>
+          <td>소수 둘째 자리<strong>까지</strong></td>
+          <td>소수 셋째 자리<strong>에서</strong></td>
+          <td>\(3.46\mid 2\)</td>
+          <td>\(3.47\)</td>
+          <td>\(3.46\)</td>
+          <td>\(3.46\) (2 버림)</td>
+        </tr>
+        <tr>
+          <td>\(3.462\)</td>
+          <td>소수 첫째 자리<strong>까지</strong></td>
+          <td>소수 둘째 자리<strong>에서</strong></td>
+          <td>\(3.4\mid 62\)</td>
+          <td>\(3.5\)</td>
+          <td>\(3.4\)</td>
+          <td>\(3.5\) (6 올림)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="math-note-muted">
+      ※ <strong>소수 어림 시 0 처리 주의</strong>: 자연수 \(4{,}652\)를 백의 자리까지 반올림하면 자릿값을 지키기 위해 \(4{,}700\)처럼 0을 반드시 써야 하지만,
+      소수 \(3.462\)를 소수 첫째 자리까지 반올림할 때는 끝자리 0을 생략하여 \(3.5\)로 씁니다.
+      단, \(3.96\)을 소수 첫째 자리까지 반올림할 때처럼 올림이 연쇄로 일어나면 \(4.0\) 또는 \(4\)가 되며, 문제에서 "소수 첫째 자리까지 나타내시오"라고 명시했을 때 초등 교과서에서는 보통 \(4\)로 쓰거나 자릿수 보존 맥락을 별도로 안내합니다.
+    </p>
+
+    <h3>올림·버림·반올림 실생활 선택 기준 &amp; 원래 수의 범위 역추적</h3>
+    <p>
+      1단원의 두 주제(수의 범위 + 어림하기)가 하나로 통합되는 최고 핵심 문제는
+      <strong>"어림한 결과가 주어졌을 때, 어림하기 전 원래 수의 범위를 찾는 역문제"</strong>입니다.
+    </p>
+
+    <table class="striped last-td-left">
+      <caption>올림·버림·반올림의 실생활 쓰임과 원래 수의 범위 역추적 공식 (십의 자리까지 나타내어 350이 된 경우)</caption>
+      <thead>
+        <tr>
+          <th>방법</th>
+          <th>대표 실생활 맥락</th>
+          <th>원래 <strong>모든 수</strong>(소수 포함)의 범위</th>
+          <th>원래 <strong>자연수</strong>의 범위</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><em>올림</em></td>
+          <td>필요한 최소 상자 수, 필요한 최소 지폐 장수, 탑승 차량 대수(부족하면 안 될 때)</td>
+          <td><strong>340 초과 350 이하</strong><br>(\(340 &lt; x \le 350\))</td>
+          <td>341 이상 350 이하<br>(341, 342, …, 350)</td>
+        </tr>
+        <tr>
+          <td><em>버림</em></td>
+          <td>가진 돈으로 살 수 있는 최대 개수, 묶음 포장 가능 최대 상자 수(넘치면 안 될 때)</td>
+          <td><strong>350 이상 360 미만</strong><br>(\(350 \le x &lt; 360\))</td>
+          <td>350 이상 359 이하<br>(350, 351, …, 359)</td>
+        </tr>
+        <tr>
+          <td><em>반올림</em></td>
+          <td>인구 통계, 키·몸무게 어림, 가장 가까운 근삿값이 필요할 때</td>
+          <td><strong>345 이상 355 미만</strong><br>(\(345 \le x &lt; 355\))</td>
+          <td>345 이상 354 이하<br>(345, 346, …, 354)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="blockquote-title">예제 2 · 반올림 역문제에서 "354 이하" vs "355 미만" 증명</div>
+    <blockquote>
+      문제: 어떤 수를 반올림하여 백의 자리까지 나타냈더니 600이 되었습니다. 어떤 수의 범위를 구하시오.<br><br>
+      [단계 1] 백의 자리까지 반올림 = <strong>십의 자리</strong> 숫자를 보고 결정합니다.<br>
+      [단계 2] 올려서 600이 되는 가장 작은 수: 십의 자리가 5이고 일의 자리 이하가 모두 0인 수 ⇒ <strong>550</strong> (포함, 이상 ●)<br>
+      [단계 3] 버려서 600이 되는 상한 경계: 십의 자리가 4이면 640, 649, 649.9, 649.999… 모두 600이 됩니다.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;하지만 딱 <strong>650</strong>이 되는 순간 700으로 올라가므로 650은 제외! ⇒ <strong>650 미만</strong> (제외, ○)<br><br>
+      ▶ <strong>모든 수(소수 포함)</strong>일 때 정답: <strong>550 이상 650 미만</strong> (\(550 \le x &lt; 650\))<br>
+      ▶ <strong>자연수</strong>라는 조건이 붙었을 때 정답: <strong>550 이상 649 이하</strong> (또는 550 이상 650 미만인 자연수)<br>
+      ※ 주의: 만약 소수까지 허용되는데 "649 이하"라고 쓰면 649.5가 빠져 오답이 됩니다!
+    </blockquote>
+
+    <h2>2022 개정 교육과정 변화: 어림셈 정비와 4-2 연계</h2>
+    <p>
+      2022 개정 수학과 교육과정에서 <strong>수의 범위와 어림하기</strong> 단원은 이전(2015 개정)과 비교하여
+      영역 편제와 평가 방향에 의미 있는 변화가 있습니다.
+    </p>
+    <ol>
+      <li>
+        <strong>영역 이동('측정' → '수와 연산')</strong>: 2015 개정에서는 측정 영역에 속해 있었으나,
+        2022 개정에서는 자릿값과 수의 크기 감각이라는 본질을 반영하여 <strong>수와 연산 영역</strong>으로 이동했습니다.
+        (아울러 '도형'과 '측정' 영역은 '도형과 측정'으로 통합되었습니다.)
+      </li>
+      <li>
+        <strong>기계적 '어림셈' 성취기준 정비(삭제·수정)</strong>: 2015 개정에서는 사칙연산 전후에 계산 결과를 어림셈하는 별도 성취기준이 있었으나,
+        현장 평가에서 "24 ÷ 2를 빠르게 하기 위해 20 ÷ 2로 어림하시오"처럼 학생에게 당위성이 납득되지 않는 인위적인 지필 문항이 양산되는 부작용이 지적되었습니다.
+        이에 2022 개정에서는 억지스러운 어림셈 평가 성취기준을 정비·삭제하고, <strong>실생활 맥락에서 올림·버림·반올림 중 어떤 전략이 타당한지 판단하고 설명하는 역량</strong>을 중심으로 재구성했습니다.
+      </li>
+      <li>
+        <strong>4-2와의 위계적 연계</strong>: 4학년에서 다룬 큰 수의 자릿값(4-1), 소수의 자릿값과 수직선 표현(4-2), 꺾은선그래프의 눈금 사이 어림(4-2), 그리고 2022 개정 4-2 단계의 어림 기초 감각을 바탕으로,
+        5-2에서 <em>이상·이하·초과·미만</em>과 <em>올림·버림·반올림</em>을 형식적·체계적으로 통합합니다.
+      </li>
+    </ol>
+
+    <table class="striped last-td-left">
+      <caption>어림하기 교육과정 학년별 연계 흐름 (2022 개정 기준)</caption>
+      <thead>
+        <tr>
+          <th>학년·학기</th>
+          <th>관련 단원</th>
+          <th>핵심 내용 및 5-2와의 연결 고리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>3-1 · 3-2</td>
+          <td>길이와 시간, 들이와 무게</td>
+          <td>자·저울 눈금을 읽으며 '약 ~'으로 측정값을 직관적으로 어림하는 경험</td>
+        </tr>
+        <tr>
+          <td>4-1 · 4-2</td>
+          <td>큰 수, 소수의 덧셈·뺄셈, 어림 기초</td>
+          <td>자연수·소수의 십진 자릿값 체계, 수직선 위 소수 위치 파악, 실생활 어림 감각 형성</td>
+        </tr>
+        <tr>
+          <td><strong>5-2 (현재)</strong></td>
+          <td><strong>수의 범위와 어림하기</strong></td>
+          <td><strong>이상·이하·초과·미만 수직선 표기, 올림·버림·반올림의 자릿수 기준 및 실생활 전략 선택</strong></td>
+        </tr>
+        <tr>
+          <td>6-1</td>
+          <td>소수의 나눗셈</td>
+          <td>나누어떨어지지 않는 소수 나눗셈의 몫을 반올림하여 지정된 자리까지 나타내기</td>
+        </tr>
+        <tr>
+          <td>중1 · 중2</td>
+          <td>유리수, 일차부등식</td>
+          <td>부등호(\(\le, \ge, &lt;, &gt;\))로 범위 표현, 수직선 위 부등식의 해, 근삿값과 오차의 한계 이해</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 올림·버림·반올림 자릿수 혼동과 2022 개정 실생활 어림 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "학생 23명이 10인승 승합차를 타려면 몇 대가 필요할까요? 23을 반올림하면 20이니까 2대만 부르면 될까요?", "2,900원으로 1,000원짜리 김밥을 살 때 2,900원은 3,000원에 가까우니 3줄 살 수 있나요?", "2,300을 백의 자리까지 올림하면 왜 2,400이 아니라 2,300일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>'십의 자리까지 반올림'을 보고 십의 자리 숫자를 반올림하는 오류(4,652 → 4,700으로 오답)</em> → 처방: 항상 구하려는 자리 <strong>오른쪽에 빨간 칸막이(|)</strong>를 긋게 한다. "십의 자리<strong>까지</strong> 살려 둔다 → \(4{,}65\mid 2\) → 칸막이 바로 오른쪽 '2'만 본다!" ② <em>'345.4'를 백의 자리까지 반올림할 때 일의 자리부터 연쇄 반올림하는 오류(345→350→400)</em> → 처방: 반올림은 반드시 <strong>구하려는 자리 바로 아래 자리 숫자 단 하나만</strong> 보고 한 번에 결정함을 수직선(345는 300과 400 중 300에 훨씬 가까움!)으로 반박한다. ③ <em>'2,300'을 백의 자리까지 올림하여 2,400이라 쓰는 오류</em> → 처방: "사탕 20개를 10개들이 봉지에 담을 때 2봉지면 딱 맞는데 굳이 빈 봉지 1개를 더 살 필요가 있을까?"로 즉시 납득시킨다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 수직선 위에 300과 400을 두고 정중앙 350에 <strong>"산꼭대기(고개)"</strong>를 그린다. 공을 349에 놓으면 왼쪽(300)으로 굴러가고, 350 이상에 놓으면 오른쪽(400)으로 넘어가는 비유로 반올림의 '가장 가까운 수' 본질을 시각화한다. 이후 올림(안전하게 넉넉히 준비) / 버림(가진 범위 안에서 최대치) / 반올림(가장 가까운 수) 3열 비교 판서로 마무리한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 4-2 소수 자릿값 ↔ 5-2 1단원(자연수·소수 어림 통합) ↔ 6-1 소수의 나눗셈(몫의 반올림) ↔ 중학 과학 유효숫자 및 중2 부등식의 해 범위 해석으로 이어진다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 취지에 맞게 "198 × 4를 어림셈하시오"처럼 정답이 하나로 강제되는 억지 어림셈 문항은 지양하고, "학급 행사 예산·포장·탑승 상황에서 올림·버림·반올림 중 무엇을 써야 하는지와 그 이유"를 서술하게 하는 과정 중심 평가를 활용한다. 특히 <strong>역문제(원래 수의 범위)</strong>에서는 '자연수' 조건이 있는지 없는지를 형광펜으로 밑줄 긋게 훈련한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 분수의 곱셈 -->
+    <!-- ===================================================================== -->
+    <h1>분수의 곱셈</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습</div>
+      <ul>
+        <li><strong>3-1 · 3-2 분수의 의미</strong>: 전체 1을 똑같이 나눈 것 중의 부분, 단위분수(\(\frac{1}{n}\)), 진분수·가분수·대분수의 상호 변환.</li>
+        <li><strong>5-1 약분과 통분</strong>: 최대공약수로 약분하여 <em>기약분수</em> 만들기 (곱셈 과정 중 약분의 핵심 도구!).</li>
+        <li><strong>5-1 분수의 덧셈과 뺄셈</strong>: 동분모 덧셈(\(\frac{2}{5} + \frac{2}{5} + \frac{2}{5} = \frac{6}{5}\)) — 분수×자연수의 출발점.</li>
+        <li><strong>5-1 다각형의 둘레와 넓이</strong>: 직사각형 넓이 = \(\text{가로} \times \text{세로}\) (분수×분수 넓이 모델의 기초).</li>
+      </ul>
+    </div>
+
+    <h2>(분수) × (자연수)와 (자연수) × (분수)의 의미 차이</h2>
+    <p>
+      계산 결과만 보면 \(\frac{2}{5} \times 3\)과 \(3 \times \frac{2}{5}\)는 모두 \(\frac{6}{5}\)로 같습니다(곱셈의 교환법칙).
+      하지만 초등 수학에서 이 둘은 <strong>곱셈의 의미 자체가 완전히 다른 두 세계</strong>를 연결하는 다리 역할을 합니다.
+    </p>
+
+    <h3>① (분수) × (자연수): '몇 배'(동수누가)의 의미</h3>
+    <p>
+      자연수 곱셈 \(2 \times 3 = 2 + 2 + 2\)의 자연스러운 확장입니다.
+      "\(\frac{2}{5}\,\text{L}\)짜리 우유가 3병 있으면 모두 몇 L인가?"처럼 <strong>분수 크기를 자연수 번 반복해 더하는 것</strong>입니다.
+    </p>
+    $$\frac{2}{5} \times 3 = \frac{2}{5} + \frac{2}{5} + \frac{2}{5} = \frac{2 + 2 + 2}{5} = \frac{2 \times 3}{5} = \frac{6}{5} = 1\frac{1}{5}$$
+    <p>
+      이때 <strong>분모(5)는 '한 조각의 크기(전체를 5등분한 단위)'</strong>이므로 변하지 않고,
+      <strong>분자(2)는 '조각의 개수'</strong>이므로 3배가 되어 \(2 \times 3 = 6\)조각이 됩니다.
+    </p>
+
+    <h3>② (자연수) × (분수): '부분의 크기'(~의 몇 분의 몇)의 의미</h3>
+    <p>
+      반면 \(3 \times \frac{2}{5}\)를 "3을 \(\frac{2}{5}\)번 더한다"고 해석하면 말이 통하지 않습니다!
+      여기서 곱셈은 '반복 덧셈'을 넘어 <strong>전체 양에 대한 비율(연산자, operator)</strong>로 의미가 확장됩니다.
+    </p>
+    <ul>
+      <li><strong>해석 A (전체 3을 한꺼번에 5등분한 뒤 2묶음)</strong>: 리본 3 m를 똑같이 5도막으로 나누면 한 도막은 \(3 \div 5 = \frac{3}{5}\,\text{m}\)이고, 그중 2도막이므로 \(\frac{3}{5} \times 2 = \frac{3 \times 2}{5} = \frac{6}{5}\,\text{m}\).</li>
+      <li><strong>해석 B (1 m마다 \(\frac{2}{5}\,\text{m}\)씩 3번)</strong>: 1 m의 \(\frac{2}{5}\)는 \(\frac{2}{5}\,\text{m}\)이고, 리본이 3 m 있으므로 \(\frac{2}{5}\)가 3개 ⇒ \(\frac{2}{5} \times 3 = \frac{6}{5}\,\text{m}\).</li>
+    </ul>
+    $$3 \times \frac{2}{5} = \frac{3 \times 2}{5} = \frac{6}{5} = 1\frac{1}{5}$$
+
+    <table class="striped last-td-left">
+      <caption>(분수) × (자연수) vs (자연수) × (분수) 개념 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>(분수) × (자연수) 예: \(\frac{2}{5} \times 3\)</th>
+          <th>(자연수) × (분수) 예: \(3 \times \frac{2}{5}\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>핵심 의미</td>
+          <td><strong>몇 배</strong> (같은 분수를 여러 번 더하기)</td>
+          <td><strong>부분의 크기</strong> (자연수의 \(\frac{2}{5}\)만큼)</td>
+        </tr>
+        <tr>
+          <td>문장제 예시</td>
+          <td>한 컵에 \(\frac{2}{5}\,\text{L}\)씩 3컵의 물의 양</td>
+          <td>물 \(3\,\text{L}\) 중 \(\frac{2}{5}\)를 마셨을 때 마신 물의 양</td>
+        </tr>
+        <tr>
+          <td>시각화 모델</td>
+          <td>\(\frac{2}{5}\) 막대를 오른쪽으로 3번 이어 붙이기</td>
+          <td>길이 3 막대를 5등분하여 그중 2칸 색칠하기</td>
+        </tr>
+        <tr>
+          <td>계산 결과</td>
+          <td colspan="2">\(\frac{2 \times 3}{5} = \frac{3 \times 2}{5} = \frac{6}{5} = 1\frac{1}{5}\) (수치 결과는 교환법칙으로 동일)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="blockquote-title">예제 1 · 계산 과정 중 약분 vs 계산 후 약분 비교</div>
+    <blockquote>
+      문제: \(\frac{5}{12} \times 8\)을 두 가지 방법으로 계산해 봅시다.<br><br>
+      [방법 1: 다 곱한 뒤 약분]<br>
+      \(\frac{5}{12} \times 8 = \frac{5 \times 8}{12} = \frac{40}{12} = \frac{40 \div 4}{12 \div 4} = \frac{10}{3} = 3\frac{1}{3}\)<br><br>
+      [방법 2: 계산 도중(식 단계)에서 먼저 약분] ★ 권장<br>
+      분모 12와 자연수 8의 공약수 4로 먼저 나누면 \(12 \div 4 = 3\), \(8 \div 4 = 2\)<br>
+      \(\frac{5}{12} \times 8 = \frac{5 \times 2}{3} = \frac{10}{3} = 3\frac{1}{3}\)<br><br>
+      ▶ <strong>왜 방법 2가 유리할까?</strong> 분자·분모가 커지기 전에 숫자를 줄이므로 큰 수 곱셈 실수와 최종 약분 누락을 방지합니다.<br>
+      ※ 주의: 약분은 반드시 <strong>분모와 분자(또는 분모와 자연수)</strong> 사이에서만 가능하며, 분자와 자연수끼리 약분하면 절대 안 됩니다!
+    </blockquote>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · '몇 배'에서 '부분의 크기'로의 곱셈 개념 도약</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "\(\frac{2}{5} \times 3\)은 \(\frac{2}{5}\)를 세 번 더하면 되죠. 그럼 \(3 \times \frac{2}{5}\)는 3을 몇 번 더해야 할까요? '\(\frac{2}{5}\)번 더한다'는 게 가능할까요?", "리본 6 m의 \(\frac{1}{2}\)은 몇 m인가요? 식을 \(6 \div 2\) 말고 곱셈식 \(6 \times \frac{1}{2}\)로 쓸 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>분모와 분자 모두에 자연수를 곱하는 오류(\(\frac{2}{5} \times 3 = \frac{6}{15}\))</em> → 원인: 5-1 통분·크기가 같은 분수 만들기의 '분모·분자에 같은 수 곱하기'와 혼동 → 처방: \(\frac{6}{15} = \frac{2}{5}\)임을 약분으로 확인시켜 "3배를 했는데 원래 크기와 똑같아졌네? 이상하지?"라고 즉각 인지 갈등을 일으킨다. ② <em>자연수를 분모에 곱해 버리는 오류(\(\frac{2}{5} \times 3 = \frac{2}{15}\))</em> → 처방: 피자 \(\frac{2}{5}\)판이 3접시 있으면 조각이 6개가 되지, 조각이 더 잘게 쪼개져 \(\frac{2}{15}\)판이 되지는 않음을 그림으로 대비. ③ <em>자연수와 분자를 약분하는 오류(\(\frac{4}{7} \times 8\)에서 4와 8을 약분)</em> → 처방: 자연수 8을 항상 가분수 \(\frac{8}{1}\)로 잠시 바꿔 써 보게 하면 4와 8이 같은 '위층(분자)'에 있어 약분할 수 없음이 한눈에 보인다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판 왼쪽에는 <strong>"\(\frac{2}{5}\)가 3묶음"</strong>, 오른쪽에는 <strong>"3의 \(\frac{2}{5}\)만큼"</strong>을 종이띠 그림으로 나란히 그린다. 특히 자연수를 \(\frac{\text{자연수}}{1}\)로 보는 관점을 살짝 연결해 주면, 약분할 때 "위층(분자)과 아래층(분모)끼리만 짝짓기" 규칙이 흔들리지 않는다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 3-2 분수만큼 구하기("사과 12개의 \(\frac{1}{4}\)은 3개") ↔ 5-2 2단원 (자연수)×(분수) 형식화 ↔ 6-1 비와 비율('기준량 × 비율 = 비교하는 양') ↔ 중1 일차방정식 할인율·농도 식 세우기로 이어진다.</li>
+        <li><strong>수업·평가 주의점</strong>: 계산 기능만 드릴하면 학생들이 (분수)×(자연수)와 (자연수)×(분수)를 구분하지 못한다. 반드시 문장제 상황을 주고 <strong>"왜 곱셈식을 세워야 하는지 그림(종이띠)으로 설명하기"</strong> 활동을 1차시 이상 충분히 배정한다.</li>
+      </ul>
+    </details>
+
+    <h2>(단위분수) × (단위분수)와 (진분수) × (진분수)의 넓이 모델</h2>
+    <p>
+      분수와 분수의 곱셈에서 <strong>"왜 분모는 분모끼리, 분자는 분자끼리 곱하는가?"</strong>를 암기가 아닌 원리로 이해하는
+      가장 강력한 도구는 <strong>단위 정사각형(\(1 \times 1\)) 넓이 모델</strong>입니다.
+    </p>
+
+    <h3>① (단위분수) × (단위분수): 조각을 다시 쪼개기</h3>
+    <p>
+      \(\frac{1}{3} \times \frac{1}{4}\)은 <strong>"\(\frac{1}{3}\)의 \(\frac{1}{4}\)만큼"</strong>을 뜻합니다.
+      넓이가 1인 정사각형을 가로로 3등분하여 그중 1칸(\(\frac{1}{3}\))을 칠한 뒤,
+      다시 세로로 4등분하여 색칠된 부분 중 1칸(\(\frac{1}{4}\))을 겹쳐 칠합니다.
+    </p>
+    <ul>
+      <li>전체 정사각형은 \(3 \times 4 = 12\)개의 똑같은 작은 직사각형으로 쪼개집니다.</li>
+      <li>두 번 겹쳐 칠해진 부분은 그중 딱 1칸이므로 넓이는 \(\frac{1}{12}\)입니다.</li>
+    </ul>
+    $$\frac{1}{3} \times \frac{1}{4} = \frac{1}{3 \times 4} = \frac{1}{12}$$
+
+    <h3>② (진분수) × (진분수): 일반화 원리</h3>
+    <p>
+      이제 \(\frac{2}{3} \times \frac{3}{4}\)을 단위 정사각형에 그려 봅시다.
+      가로로 3등분한 것 중 <strong>2칸</strong>(\(\frac{2}{3}\))과, 세로로 4등분한 것 중 <strong>3칸</strong>(\(\frac{3}{4}\))이 겹치는 직사각형의 넓이를 구합니다.
+    </p>
+
+    <div class="img-box">
+      <div class="svg-scroll-wrap">
+        <svg viewBox="0 0 660 240" width="640" height="233" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="진분수 곱셈 2/3 곱하기 3/4 넓이 모델">
+          <rect x="0" y="0" width="660" height="240" fill="#ffffff" />
+          <g font-family="sans-serif" fill="#222">
+            <!-- Step 1: 2/3 -->
+            <text x="95" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1e4e8c">① 가로 3등분 중 2칸 (2/3)</text>
+            <rect x="20" y="40" width="150" height="150" fill="#f7fafc" stroke="#333" stroke-width="2" />
+            <rect x="20" y="40" width="100" height="150" fill="rgba(43,108,176,0.22)" />
+            <line x1="70" y1="40" x2="70" y2="190" stroke="#333" stroke-width="1.2" />
+            <line x1="120" y1="40" x2="120" y2="190" stroke="#333" stroke-width="1.2" />
+            <text x="70" y="212" text-anchor="middle" font-size="12" fill="#2b6cb0" font-weight="700">2/3</text>
+
+            <!-- Arrow 1 -->
+            <text x="195" y="122" text-anchor="middle" font-size="22" fill="#666">→</text>
+
+            <!-- Step 2: 2/3 x 3/4 overlap -->
+            <text x="310" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#c53030">② 세로 4등분 중 3칸 겹침</text>
+            <rect x="235" y="40" width="150" height="150" fill="#f7fafc" stroke="#333" stroke-width="2" />
+            <!-- 2/3 blue -->
+            <rect x="235" y="40" width="100" height="150" fill="rgba(43,108,176,0.16)" />
+            <!-- 3/4 red horizontal -->
+            <rect x="235" y="77.5" width="150" height="112.5" fill="rgba(197,48,48,0.14)" />
+            <!-- Overlap 2x3 = 6 cells highlighted -->
+            <rect x="235" y="77.5" width="100" height="112.5" fill="rgba(197,48,48,0.38)" stroke="#c53030" stroke-width="2.5" />
+            <!-- grid lines -->
+            <line x1="285" y1="40" x2="285" y2="190" stroke="#333" stroke-width="1.2" />
+            <line x1="335" y1="40" x2="335" y2="190" stroke="#333" stroke-width="1.2" />
+            <line x1="235" y1="77.5" x2="385" y2="77.5" stroke="#333" stroke-width="1.2" />
+            <line x1="235" y1="115" x2="385" y2="115" stroke="#333" stroke-width="1.2" />
+            <line x1="235" y1="152.5" x2="385" y2="152.5" stroke="#333" stroke-width="1.2" />
+            <!-- labels -->
+            <text x="285" y="212" text-anchor="middle" font-size="12" fill="#2b6cb0" font-weight="700">가로 2칸 (3등분)</text>
+            <text x="223" y="138" text-anchor="end" font-size="12" fill="#c53030" font-weight="700">3/4</text>
+
+            <!-- Summary box -->
+            <rect x="415" y="45" width="225" height="142" rx="8" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.5" />
+            <text x="527" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#222">넓이 모델의 수학적 원리</text>
+            <text x="430" y="102" font-size="12.5" fill="#2b6cb0">• 전체 조각 수 = 3 × 4 = 12 (분모끼리)</text>
+            <text x="430" y="128" font-size="12.5" fill="#c53030">• 겹친 조각 수 = 2 × 3 = 6 (분자끼리)</text>
+            <text x="430" y="156" font-size="13.5" font-weight="700" fill="#222">∴ 2/3 × 3/4 = (2×3)/(3×4)</text>
+            <text x="488" y="177" font-size="13.5" font-weight="700" fill="#2f855a">= 6/12 = 1/2</text>
+          </g>
+        </svg>
+      </div>
+      <span class="caption">단위 정사각형(넓이 1)을 이용한 \(\frac{2}{3} \times \frac{3}{4} = \frac{6}{12} = \frac{1}{2}\) 넓이 모델 증명</span>
+    </div>
+
+    <p>
+      <strong>핵심 원리 정리</strong>:
+    </p>
+    $$\frac{b}{a} \times \frac{d}{c} = \frac{b \times d}{a \times c} \quad (\text{분모는 분모끼리, 분자는 분자끼리 곱한다})$$
+    <ul>
+      <li><strong>왜 덧셈은 통분하고 곱셈은 통분하지 않을까?</strong> 덧셈은 '같은 크기의 조각'끼리 개수를 합쳐야 하므로 통분이 필수이지만, 곱셈은 애초에 기존 조각을 가로·세로 격자로 <em>새롭게 더 잘게 쪼개는 연산</em>이므로 분모가 달라도 바로 곱할 수 있습니다.</li>
+      <li><strong>세 분수의 곱셈</strong>: 결합법칙이 성립하므로 분모는 분모끼리, 분자는 분자끼리 한꺼번에 약분하며 곱할 수 있습니다.
+        $$\frac{3}{4} \times \frac{8}{9} \times \frac{5}{6} = \frac{3 \times 8 \times 5}{4 \times 9 \times 6} = \frac{1 \times 2 \times 5}{1 \times 3 \times 6} = \frac{5}{9}$$
+      </li>
+    </ul>
+
+    <h2>대분수의 곱셈: 가분수 변환 vs 분배법칙 비교</h2>
+    <p>
+      대분수가 포함된 곱셈에서는 학생들이 대분수 덧셈의 습관 때문에
+      <strong>"자연수는 자연수끼리, 분수는 분수끼리 곱하면 되겠지!"</strong>라는 치명적인 오개념에 빠지기 쉽습니다.
+      올바른 두 가지 계산 방법과 왜 단순 분리 곱셈이 틀리는지를 넓이 분할로 증명해 봅시다.
+    </p>
+
+    <div class="blockquote-title">예제 2 · \(2\frac{1}{3} \times 1\frac{2}{5}\) — 가분수 변환 vs 분배법칙 vs 흔한 오답 비교</div>
+    <blockquote>
+      <strong>[방법 1: 가분수로 고쳐서 계산]</strong> (표준 방법, 대분수 × 대분수에서 가장 안전)<br>
+      \(2\frac{1}{3} \times 1\frac{2}{5} = \frac{7}{3} \times \frac{7}{5} = \frac{49}{15} = 3\frac{4}{15}\)<br><br>
+
+      <strong>[방법 2: 자연수와 진분수로 나누어 계산 — 분배법칙(넓이 4분할)]</strong><br>
+      가로가 \(2 + \frac{1}{3}\), 세로가 \(1 + \frac{2}{5}\)인 직사각형은 아래 <strong>4개의 조각</strong>으로 나뉩니다:<br>
+      &nbsp;&nbsp;① \(2 \times 1 = 2\)<br>
+      &nbsp;&nbsp;② \(2 \times \frac{2}{5} = \frac{4}{5}\)<br>
+      &nbsp;&nbsp;③ \(\frac{1}{3} \times 1 = \frac{1}{3}\)<br>
+      &nbsp;&nbsp;④ \(\frac{1}{3} \times \frac{2}{5} = \frac{2}{15}\)<br>
+      네 조각을 모두 더하면:<br>
+      \(2 + \frac{4}{5} + \frac{1}{3} + \frac{2}{15} = 2 + \frac{12}{15} + \frac{5}{15} + \frac{2}{15} = 2 + \frac{19}{15} = 3\frac{4}{15}\)<br><br>
+
+      <strong>[❌ 가장 흔한 오답 (절대 금지!)]</strong><br>
+      \(2\frac{1}{3} \times 1\frac{2}{5} \stackrel{?}{=} (2 \times 1) + \left(\frac{1}{3} \times \frac{2}{5}\right) = 2\frac{2}{15}\) (틀림!)<br>
+      → 넓이 4조각 중 ②(\(\frac{4}{5}\))와 ③(\(\frac{1}{3}\)) 두 조각이 통째로 빠져 버렸기 때문입니다!
+    </blockquote>
+
+    <table class="striped last-td-left">
+      <caption>대분수 곱셈의 두 전략 비교: 언제 무엇이 유리한가?</caption>
+      <thead>
+        <tr>
+          <th>전략</th>
+          <th>계산 원리</th>
+          <th>장점</th>
+          <th>단점 및 주의점</th>
+          <th>가장 유리한 상황</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>가분수 변환</strong></td>
+          <td>모두 가분수로 고쳐 \(\frac{\text{분자}\times\text{분자}}{\text{분모}\times\text{분모}}\) 계산</td>
+          <td>항이 1쌍이라 빠르고 누락 실수가 없으며, 중간 약분이 매우 쉬움</td>
+          <td>자연수 부분이 아주 크면 가분수 분자가 커져 계산이 번거로움</td>
+          <td><strong>(대분수) × (대분수)</strong>, <strong>(대분수) × (진분수)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>분배법칙<br>(자연수+분수 분리)</strong></td>
+          <td>\(\left(a + \frac{b}{c}\right) \times n = a \times n + \frac{b}{c} \times n\)</td>
+          <td>자연수 부분이 크고 분모가 약분될 때 암산 수준으로 빠름</td>
+          <td>대분수 × 대분수에 쓰면 4개 항을 통분해야 해 번거롭고 누락 위험 높음</td>
+          <td><strong>(대분수) × (자연수)</strong><br>예: \(12\frac{1}{4} \times 8 = 96 + 2 = 98\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>곱하면 작아지는 역직관: 곱하는 수의 크기에 따른 곱의 크기</h2>
+    <p>
+      1~4학년 동안 자연수만 곱해 온 학생들의 머릿속에는 <strong>"곱셈을 하면 무조건 숫자가 커진다"</strong>는 강력한 직관이 자리 잡고 있습니다.
+      5학년 2학기 분수의 곱셈은 이 직관이 처음으로 깨지는 수학적 전환점입니다!
+    </p>
+
+    <table class="striped last-td-left">
+      <caption>기준 수 \(a &gt; 0\)에 곱하는 수 \(b\)의 크기에 따른 곱 \(a \times b\)의 크기 비교 (예: \(a = 6\))</caption>
+      <thead>
+        <tr>
+          <th>곱하는 수 \(b\)의 범위</th>
+          <th>분수의 종류</th>
+          <th>예시 계산</th>
+          <th>곱의 크기 관계</th>
+          <th>직관적 이유</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(b &gt; 1\)</td>
+          <td>가분수(\(\neq 1\)), 대분수</td>
+          <td>\(6 \times 1\frac{1}{2} = 9\)</td>
+          <td>\(a \times b &gt; a\) (커짐)</td>
+          <td>원래 1묶음(6)에 \(\frac{1}{2}\)묶음(3)이 더 붙음</td>
+        </tr>
+        <tr>
+          <td>\(b = 1\)</td>
+          <td>1 (예: \(\frac{3}{3}\))</td>
+          <td>\(6 \times 1 = 6\)</td>
+          <td>\(a \times b = a\) (같음)</td>
+          <td>원래 양 그대로 1묶음</td>
+        </tr>
+        <tr>
+          <td><strong>\(0 &lt; b &lt; 1\)</strong></td>
+          <td><strong>진분수</strong></td>
+          <td><strong>\(6 \times \frac{2}{3} = 4\)</strong></td>
+          <td><strong>\(a \times b &lt; a\) (작아짐!)</strong></td>
+          <td><strong>원래 양 1묶음을 다 가지지 않고 일부(\(\frac{2}{3}\))만 떼어 냄</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      특히 <strong>(진분수) × (진분수)</strong>(예: \(\frac{1}{2} \times \frac{1}{3} = \frac{1}{6}\))는
+      1보다 작은 양에서 또 그 일부만 떼어 내므로 <strong>곱한 두 분수 모두보다 결과가 작아집니다</strong>
+      (\(\frac{1}{6} &lt; \frac{1}{3}\)이고 \(\frac{1}{6} &lt; \frac{1}{2}\)).
+      이 성질을 이해하면 계산을 직접 하지 않고도 부등호 크기 비교(\(\frac{4}{5} \times \frac{7}{8} &lt; \frac{4}{5}\))와 답의 타당성 검산을 즉시 할 수 있습니다.
+    </p>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 대분수 오개념과 '곱하면 작아진다' 역직관 극복</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "피자 반 판(\(\frac{1}{2}\))의 반(\(\frac{1}{2}\))을 먹으면 처음보다 많이 먹은 건가요, 적게 먹은 건가요? 곱셈을 했는데 왜 수가 더 작아졌을까요?", "\(2\frac{1}{3} \times 1\frac{2}{5}\)를 \(2 \times 1\)과 \(\frac{1}{3} \times \frac{2}{5}\)로 따로 곱해서 더하면 진짜 넓이와 같을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>대분수 곱셈을 자연수끼리·분수끼리 따로 곱해 더하는 오류</em> → 원인: 5-1 대분수 덧셈의 절차(\(2\frac{1}{3}+1\frac{2}{5} = (2+1)+(\frac{1}{3}+\frac{2}{5})\))를 곱셈에 과잉 일반화 → 처방: 칠판에 가로 \(2+\frac{1}{3}\), 세로 \(1+\frac{2}{5}\) 직사각형을 4칸으로 분할해 색칠해 보게 하여, 오답이 4칸 중 2칸을 버리고 있음을 시각적으로 각인시킨다. ② <em>'곱하면 커진다(MMB)' 직관 고착</em> → 처방: 1을 기준으로 1배(그대로), 2배(두 배), \(\frac{1}{2}\)배(절반)를 리본 자르기 실물로 비교하며 "1보다 작은 수를 곱하는 것은 확대가 아니라 <strong>축소(부분 추출)</strong>"임을 언어화한다. ③ <em>분수 곱셈 전에 습관적으로 통분하는 오류</em> → 처방: \(\frac{2}{3} \times \frac{3}{4}\)을 통분해서 \(\frac{8}{12} \times \frac{9}{12} = \frac{72}{144} = \frac{1}{2}\)로 푼 학생에게 틀린 것은 아니지만 불필요한 고생을 했음을 짚어 주고, 덧셈(같은 단위 합치기)과 곱셈(격자 분할)의 차이를 대비한다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 넓이 모델은 <strong>투명 OHP 필름(또는 반투명 색종이) 2장 겹치기</strong>가 압도적으로 효과적이다. 가로로 \(\frac{2}{3}\) 칠한 필름 위에 세로로 \(\frac{3}{4}\) 칠한 필름을 포개면 "전체 격자 칸 수 = 분모 × 분모", "이중 색칠 칸 수 = 분자 × 분자"가 설명 없이도 한 번에 드러난다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 5-1 직사각형 넓이 ↔ 5-2 4단원 소수의 곱셈(\(0.4 \times 0.7 = 0.28\)로 작아지는 원리 직결!) ↔ 6-1 분수의 나눗셈(1보다 작은 수로 나누면 오히려 커지는 역직관!) ↔ 중1 다항식의 전개(\((a+b)(c+d) = ac+ad+bc+bd\), 대분수 넓이 4분할과 완전히 같은 구조!).</li>
+        <li><strong>수업·평가 주의점</strong>: 대분수 × 자연수(\(3\frac{1}{5} \times 10\))에서는 분배법칙의 편리함을 맛보게 하되, 대분수 × 대분수 평가에서는 부진 학생에게 <strong>"대분수 곱셈은 무조건 가분수로 변신 → 먼저 약분 → 곱하기"</strong>의 안정적 절차를 우선 정착시킨다. 계산 없이 부등호 넣기 문항으로 곱의 크기 감각을 반드시 점검한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 합동과 대칭 -->
+    <!-- ===================================================================== -->
+    <h1>합동과 대칭</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습</div>
+      <ul>
+        <li><strong>4-1 평면도형의 이동</strong>: 도형을 밀기(평행이동), 뒤집기(대칭이동), 돌리기(회전이동) 했을 때 모양과 크기가 변하지 않는 성질.</li>
+        <li><strong>4-1 각도와 삼각형</strong>: 각도기 재기, 삼각형 세 각의 합(\(180^\circ\)), 이등변삼각형·정삼각형의 성질.</li>
+        <li><strong>4-2 수직과 평행 · 사각형 · 다각형</strong>: 수선·평행선의 정의, 사다리꼴·평행사변형·마름모·직사각형·정사각형의 성질과 포함 관계, 정다각형.</li>
+      </ul>
+    </div>
+
+    <h2>도형의 합동과 대응 요소</h2>
+    <p>
+      모양과 크기가 같아서 포개었을 때 <strong>완전히 겹치는 두 도형</strong>을 서로 <em>합동(合同)</em>이라고 합니다.
+      이때 도형을 그대로 겹칠 수 없더라도 <strong>밀거나, 돌리거나, 뒤집어서</strong> 완전히 포개어지면 합동입니다.
+    </p>
+
+    <ul>
+      <li><strong>핵심 구분 (합동 ≠ 넓이가 같음)</strong>: 합동인 두 도형은 항상 넓이가 같지만, <strong>넓이가 같다고 해서 합동인 것은 아닙니다!</strong>
+        (예: 가로 \(6\,\text{cm}\), 세로 \(2\,\text{cm}\)인 직사각형과 가로 \(4\,\text{cm}\), 세로 \(3\,\text{cm}\)인 직사각형은 넓이가 모두 \(12\,\text{cm}^2\)이지만 모양이 달라 합동이 아닙니다.)</li>
+      <li><em>대응점</em>: 합동인 두 도형을 완전히 포개었을 때 서로 겹치는 꼭짓점.</li>
+      <li><em>대응변</em>: 서로 겹치는 변.</li>
+      <li><em>대응각</em>: 서로 겹치는 각.</li>
+    </ul>
+
+    <h3>합동인 도형의 성질과 표기 습관</h3>
+    <ol>
+      <li>합동인 두 도형에서 각각의 <strong>대응변의 길이는 서로 같습니다</strong>.</li>
+      <li>합동인 두 도형에서 각각의 <strong>대응각의 크기는 서로 같습니다</strong>.</li>
+      <li><strong>대응점 순서 맞춰 읽기</strong>: 점 ㄱ↔ㄹ, 점 ㄴ↔ㅁ, 점 ㄷ↔ㅂ이 서로 대응점이라면
+        "삼각형 ㄱㄴㄷ과 삼각형 ㄹㅁㅂ은 합동입니다"처럼 <strong>대응점의 순서를 일치시켜</strong> 씁니다.
+        (이 습관이 중학교 1학년의 합동 기호 \(\triangle \text{ABC} \equiv \triangle \text{DEF}\) 표기로 그대로 이어집니다!)</li>
+    </ol>
+
+    <div class="blockquote-title">예제 1 · 뒤집히고 회전된 합동 사각형에서 미지의 변과 각 구하기</div>
+    <blockquote>
+      문제: 사각형 ㄱㄴㄷㄹ과 사각형 ㅁㅂㅅㅇ은 서로 합동입니다(대응점: ㄱ↔ㅁ, ㄴ↔ㅂ, ㄷ↔ㅅ, ㄹ↔ㅇ).<br>
+      변 ㄱㄴ = \(5\,\text{cm}\), 변 ㅂㅅ = \(8\,\text{cm}\), 각 ㄱ = \(95^\circ\), 각 ㄴ = \(85^\circ\), 각 ㅅ = \(70^\circ\)일 때,<br>
+      (1) 변 ㄴㄷ의 길이와 변 ㅁㅂ의 길이를 구하시오.<br>
+      (2) 각 ㄹ의 크기를 구하시오.<br><br>
+      [풀이]<br>
+      (1) 대응점 순서를 맞추면 변 ㄴㄷ의 대응변은 변 ㅂㅅ이므로 변 ㄴㄷ = <strong>\(8\,\text{cm}\)</strong>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;변 ㅁㅂ의 대응변은 변 ㄱㄴ이므로 변 ㅁㅂ = <strong>\(5\,\text{cm}\)</strong>입니다.<br>
+      (2) 각 ㄷ의 대응각은 각 ㅅ이므로 각 ㄷ = \(70^\circ\)입니다.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;사각형 네 각의 크기의 합은 \(360^\circ\)이므로:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;각 ㄹ = \(360^\circ - (95^\circ + 85^\circ + 70^\circ) = 360^\circ - 250^\circ = \mathbf{110^\circ}\)
+    </blockquote>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 합동의 정의와 '뒤집힌 도형'의 대응 요소 찾기</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "가위로 색종이를 두 장 겹쳐서 오린 두 삼각형은 어떻게 생겼을까요? 그중 한 장을 뒤집어 놓으면 여전히 합동일까요?", "넓이가 똑같이 \(12\,\text{cm}^2\)인 두 직사각형은 무조건 합동이라고 할 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>뒤집어야만 겹치는 두 도형을 합동이 아니라고 생각하는 오류</em> → 원인: '포개기'를 평면 이동(밀기·돌리기)만으로 제한 → 처방: 투명 종이(트레이싱지)에 한 도형을 본뜬 뒤 직접 종이를 뒤집어 다른 도형 위에 포개어 보는 조작 활동을 반드시 선행한다. ② <em>대응변·대응각을 도형의 '눈에 보이는 왼쪽/오른쪽 위치'로 짝짓는 오류</em> → 처방: 가장 긴 변·가장 짧은 변·직각·둔각 등 <strong>특징적인 기준점 1개</strong>를 먼저 짝지은 뒤, 그 점을 출발점으로 같은 방향(또는 뒤집혔을 때는 반대 방향)으로 돌아가며 대응점을 번호(①②③)로 매기게 한다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: "도장 찍기(뒤집힘)와 붕어빵 틀(완전 합동)" 비유를 사용한다. 판서에서 합동인 두 도형에 대응변끼리는 같은 색(빨강·파랑·초록)과 같은 빗금(/, //, ///), 대응각끼리는 같은 호(○, ×, ★)를 표시하는 <strong>기하 표기 습관</strong>을 이때부터 익히게 한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 4-1 평면도형의 이동 ↔ 5-2 3단원 합동과 대칭 ↔ 중1 삼각형의 작도와 합동 조건(SSS, SAS, ASA) ↔ 중2 도형의 닮음(모양만 같고 크기가 다른 도형과의 대비!).</li>
+        <li><strong>수업·평가 주의점</strong>: "변 ㄱㄴ의 대응변을 쓰시오"에서 '변 ㅂㅁ'과 '변 ㅁㅂ' 중 <strong>대응점 순서(ㄱ↔ㅁ, ㄴ↔ㅂ)에 맞춰 '변 ㅁㅂ'</strong>으로 적는 연습을 강조한다(선분 자체는 같지만, 삼각형·사각형 명명 시 순서가 어긋나면 중학 기하에서 감점 요인이 된다).</li>
+      </ul>
+    </details>
+
+    <h2>선대칭도형과 대칭축</h2>
+    <p>
+      한 직선을 따라 접었을 때 완전히 겹치는 도형을 <em>선대칭도형</em>이라 하고, 이때 접는 기준이 되는 직선을 <em>대칭축</em>이라고 합니다.
+      선대칭도형은 대칭축을 기준으로 나뉜 양쪽 두 부분이 서로 <strong>합동</strong>입니다.
+    </p>
+
+    <h3>선대칭도형의 3대 성질</h3>
+    <ol>
+      <li>각각의 <strong>대응변의 길이</strong>가 서로 같습니다.</li>
+      <li>각각의 <strong>대응각의 크기</strong>가 서로 같습니다.</li>
+      <li><strong>대응점끼리 이은 선분은 대칭축과 수직으로 만나고</strong>, 대칭축은 대응점끼리 이은 선분을 <strong>똑같이 둘로 나눕니다(이등분)</strong>.
+        <br>(즉, 두 대응점에서 대칭축까지의 거리는 항상 같으며, 대칭축은 대응점 선분의 <em>수직이등분선</em>입니다!)</li>
+    </ol>
+
+    <h3>선대칭도형 그리기 3단계 알고리즘 (모눈종이 활용)</h3>
+    <ol>
+      <li>원래 도형의 각 꼭짓점에서 대칭축에 <strong>수선(수직인 선)</strong>을 긋고, 대칭축까지의 칸 수(거리)를 셉니다.</li>
+      <li>대칭축 반대편으로 같은 칸 수(거리)만큼 이동한 위치에 <strong>대응점</strong>을 찍습니다. (대칭축 바로 위에 있는 꼭짓점은 자기 자신이 대응점!)</li>
+      <li>찍은 대응점들을 원래 도형과 같은 순서로 선분으로 연결합니다.</li>
+    </ol>
+
+    <h2>점대칭도형과 대칭의 중심</h2>
+    <p>
+      한 도형을 어떤 점을 중심으로 <strong>\(180^\circ\) 돌렸을 때</strong> 처음 도형과 완전히 겹치는 도형을 <em>점대칭도형</em>이라 하고,
+      이때 회전의 중심이 되는 점을 <em>대칭의 중심</em>이라고 합니다.
+      선대칭도형의 대칭축은 여러 개(또는 무수히 많음)일 수 있지만, <strong>점대칭도형의 대칭의 중심은 항상 1개뿐</strong>입니다.
+    </p>
+
+    <h3>점대칭도형의 3대 성질</h3>
+    <ol>
+      <li>각각의 <strong>대응변의 길이</strong>가 서로 같습니다. (더 나아가 점대칭도형에서 대응변끼리는 항상 서로 <strong>평행</strong>합니다!)</li>
+      <li>각각의 <strong>대응각의 크기</strong>가 서로 같습니다.</li>
+      <li><strong>대응점끼리 이은 선분은 모두 대칭의 중심을 지나며</strong>, 대칭의 중심은 그 선분을 <strong>똑같이 둘로 나눕니다(이등분)</strong>.
+        <br>(즉, 두 대응점에서 대칭의 중심까지의 거리가 서로 같습니다!)</li>
+    </ol>
+
+    <div class="img-box">
+      <div class="svg-scroll-wrap">
+        <svg viewBox="0 0 680 250" width="660" height="243" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="선대칭도형과 점대칭도형의 대응점 성질 비교">
+          <rect x="0" y="0" width="680" height="250" fill="#ffffff" />
+          <g font-family="sans-serif" fill="#222">
+            <!-- Left panel: 선대칭도형 -->
+            <text x="165" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e4e8c">선대칭도형 (접기 / 대칭축)</text>
+            <!-- symmetry axis -->
+            <line x1="165" y1="36" x2="165" y2="225" stroke="#c53030" stroke-width="2" stroke-dasharray="6,4" />
+            <text x="172" y="48" font-size="11.5" fill="#c53030" font-weight="700">대칭축</text>
+            <!-- symmetric pentagon/house-like polygon -->
+            <polygon points="165,65 85,105 105,195 225,195 245,105" fill="rgba(43,108,176,0.12)" stroke="#2b6cb0" stroke-width="2.2" />
+            <!-- connecting line between A and A' -->
+            <line x1="85" y1="105" x2="245" y2="105" stroke="#2f855a" stroke-width="1.6" stroke-dasharray="4,3" />
+            <!-- right angle mark -->
+            <polyline points="165,95 175,95 175,105" fill="none" stroke="#2f855a" stroke-width="1.5" />
+            <!-- equal ticks -->
+            <line x1="125" y1="100" x2="125" y2="110" stroke="#2f855a" stroke-width="2" />
+            <line x1="205" y1="100" x2="205" y2="110" stroke="#2f855a" stroke-width="2" />
+            <!-- vertices -->
+            <circle cx="85" cy="105" r="4" fill="#2b6cb0" /><text x="70" y="108" font-size="12" font-weight="700">ㄱ</text>
+            <circle cx="245" cy="105" r="4" fill="#2b6cb0" /><text x="252" y="108" font-size="12" font-weight="700">ㄱ'</text>
+            <circle cx="105" cy="195" r="3.5" fill="#2b6cb0" /><text x="90" y="206" font-size="11.5">ㄴ</text>
+            <circle cx="225" cy="195" r="3.5" fill="#2b6cb0" /><text x="230" y="206" font-size="11.5">ㄴ'</text>
+            <text x="165" y="240" text-anchor="middle" font-size="11.5" fill="#2f855a" font-weight="700">대응점 선분 ⊥ 대칭축 · 이등분</text>
+
+            <!-- Divider -->
+            <line x1="340" y1="20" x2="340" y2="235" stroke="#e2e8f0" stroke-width="1.5" />
+
+            <!-- Right panel: 점대칭도형 (평행사변형) -->
+            <text x="510" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#553c9a">점대칭도형 (180° 돌리기 / 대칭의 중심)</text>
+            <!-- parallelogram centered at (510, 130): A(445,75), B(605,75), C(575,185), D(415,185) -->
+            <polygon points="445,75 605,75 575,185 415,185" fill="rgba(85,60,154,0.12)" stroke="#553c9a" stroke-width="2.2" />
+            <!-- diagonals passing through center O(510,130) -->
+            <line x1="445" y1="75" x2="575" y2="185" stroke="#2f855a" stroke-width="1.6" stroke-dasharray="4,3" />
+            <line x1="605" y1="75" x2="415" y2="185" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="4,3" />
+            <!-- equal ticks on A-C -->
+            <line x1="473" y1="106" x2="481" y2="98" stroke="#2f855a" stroke-width="2" />
+            <line x1="539" y1="162" x2="547" y2="154" stroke="#2f855a" stroke-width="2" />
+            <!-- center O -->
+            <circle cx="510" cy="130" r="5" fill="#c53030" />
+            <text x="518" y="126" font-size="11.5" fill="#c53030" font-weight="700">대칭의 중심 ㅇ</text>
+            <!-- vertices -->
+            <circle cx="445" cy="75" r="4" fill="#553c9a" /><text x="430" y="72" font-size="12" font-weight="700">ㄱ</text>
+            <circle cx="605" cy="75" r="4" fill="#553c9a" /><text x="612" y="75" font-size="12" font-weight="700">ㄴ</text>
+            <circle cx="575" cy="185" r="4" fill="#553c9a" /><text x="582" y="194" font-size="12" font-weight="700">ㄷ</text>
+            <circle cx="415" cy="185" r="4" fill="#553c9a" /><text x="400" y="194" font-size="12" font-weight="700">ㄹ</text>
+            <text x="510" y="218" text-anchor="middle" font-size="11.5" fill="#553c9a">대응점: ㄱ↔ㄷ, ㄴ↔ㄹ (선대칭은 아님!)</text>
+            <text x="510" y="240" text-anchor="middle" font-size="11.5" fill="#2f855a" font-weight="700">대응점 선분이 대칭의 중심 통과 · 이등분</text>
+          </g>
+        </svg>
+      </div>
+      <span class="caption">선대칭도형(대칭축에 수직·이등분)과 점대칭도형(대칭의 중심 통과·이등분)의 핵심 성질 비교</span>
+    </div>
+
+    <h3>점대칭도형 그리기 3단계 알고리즘</h3>
+    <ol>
+      <li>원래 도형의 각 꼭짓점에서 <strong>대칭의 중심을 지나는 직선</strong>을 길게 긋습니다. (모눈종이에서는 중심까지의 가로 칸 수와 세로 칸 수를 셉니다.)</li>
+      <li>대칭의 중심을 넘어 반대편으로 <strong>같은 거리(같은 가로·세로 칸 수)</strong>만큼 이동한 곳에 대응점을 찍습니다.</li>
+      <li>대응점들을 원래 도형과 같은 순서로 선분으로 연결합니다.</li>
+    </ol>
+
+    <h2>선대칭도형 vs 점대칭도형 완벽 판별 비교표</h2>
+    <p>
+      시험과 수업에서 가장 중요하고 헷갈리기 쉬운 핵심은 <strong>사각형과 정다각형의 선대칭·점대칭 판별</strong>입니다.
+      특히 <strong>평행사변형</strong>, <strong>직사각형의 대각선</strong>, <strong>홀수 변 정다각형(정삼각형·정오각형)</strong>을
+      아래 비교표로 확실히 정리해 두어야 합니다.
+    </p>
+
+    <table class="striped last-td-left">
+      <caption>주요 평면도형의 선대칭·점대칭 판별 총정리</caption>
+      <thead>
+        <tr>
+          <th>도형</th>
+          <th>선대칭도형</th>
+          <th>대칭축 개수</th>
+          <th>점대칭도형</th>
+          <th>핵심 판별 포인트 (오개념 주의!)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>이등변삼각형<br>(정삼각형 제외)</td>
+          <td>O</td>
+          <td>1개</td>
+          <td><strong>X</strong></td>
+          <td>꼭지각에서 밑변에 내린 수선 1개만 대칭축. \(180^\circ\) 돌리면 뒤집혀 안 겹침.</td>
+        </tr>
+        <tr>
+          <td><strong>정삼각형</strong></td>
+          <td>O</td>
+          <td><strong>3개</strong></td>
+          <td><strong>X</strong></td>
+          <td>★ \(120^\circ\) 돌리면 겹치지만, <strong>\(180^\circ\) 돌리면 꼭짓점이 아래로 향하므로 점대칭 X!</strong></td>
+        </tr>
+        <tr>
+          <td>일반 사다리꼴</td>
+          <td>X</td>
+          <td>0개</td>
+          <td>X</td>
+          <td>평행한 한 쌍의 변만 있으므로 대칭 없음 (단, 등변사다리꼴은 선대칭 O, 대칭축 1개, 점대칭 X).</td>
+        </tr>
+        <tr>
+          <td><strong>평행사변형</strong><br>(직사각형·마름모 제외)</td>
+          <td><strong>X</strong></td>
+          <td><strong>0개</strong></td>
+          <td><strong>O</strong></td>
+          <td>★ <strong>대각선으로 접으면 완전히 겹치지 않음(선대칭 X)!</strong> 두 대각선의 교점이 대칭의 중심(점대칭 O).</td>
+        </tr>
+        <tr>
+          <td><strong>직사각형</strong><br>(정사각형 제외)</td>
+          <td>O</td>
+          <td><strong>2개</strong></td>
+          <td>O</td>
+          <td>★ <strong>대각선은 대칭축이 아니다!</strong> 마주 보는 변의 중점을 잇는 가로·세로 직선 2개만 대칭축.</td>
+        </tr>
+        <tr>
+          <td><strong>마름모</strong><br>(정사각형 제외)</td>
+          <td>O</td>
+          <td><strong>2개</strong></td>
+          <td>O</td>
+          <td><strong>두 대각선</strong>이 바로 대칭축(2개)! 두 대각선의 교점이 대칭의 중심.</td>
+        </tr>
+        <tr>
+          <td><strong>정사각형</strong></td>
+          <td>O</td>
+          <td><strong>4개</strong></td>
+          <td>O</td>
+          <td>직사각형의 대칭축 2개(변 중점) + 마름모의 대칭축 2개(대각선) = 총 4개!</td>
+        </tr>
+        <tr>
+          <td><strong>정오각형</strong></td>
+          <td>O</td>
+          <td><strong>5개</strong></td>
+          <td><strong>X</strong></td>
+          <td>홀수 정다각형이므로 \(180^\circ\) 돌리면 겹치지 않음(점대칭 X).</td>
+        </tr>
+        <tr>
+          <td><strong>정육각형</strong></td>
+          <td>O</td>
+          <td><strong>6개</strong></td>
+          <td><strong>O</strong></td>
+          <td>마주 보는 꼭짓점 잇는 축 3개 + 마주 보는 변 중점 잇는 축 3개 = 6개, 짝수이므로 점대칭 O.</td>
+        </tr>
+        <tr>
+          <td><strong>정\(n\)각형</strong></td>
+          <td>항상 O</td>
+          <td><strong>\(n\)개</strong></td>
+          <td><strong>\(n\)이 짝수일 때만 O</strong></td>
+          <td>\(n\)이 홀수(3, 5, 7, …)이면 선대칭만 성립; \(n\)이 짝수(4, 6, 8, …)이면 선대칭·점대칭 모두 성립!</td>
+        </tr>
+        <tr>
+          <td><strong>원</strong></td>
+          <td>O</td>
+          <td><strong>무수히 많음</strong></td>
+          <td>O</td>
+          <td>원의 중심을 지나는 모든 직선(지름 연장선)이 대칭축; 원의 중심이 대칭의 중심.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="striped last-td-left">
+      <caption>선대칭도형과 점대칭도형의 구조적 비교</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>선대칭도형</th>
+          <th>점대칭도형</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>겹치게 하는 조작</td>
+          <td>한 직선을 따라 <strong>접기</strong> (뒤집기)</td>
+          <td>한 점을 중심으로 <strong>\(180^\circ\) 돌리기</strong></td>
+        </tr>
+        <tr>
+          <td>기준 요소와 개수</td>
+          <td>대칭축(직선) · 1개 이상(무수히 많을 수도 있음)</td>
+          <td>대칭의 중심(점) · <strong>항상 1개</strong></td>
+        </tr>
+        <tr>
+          <td>대응점 이은 선분의 성질</td>
+          <td>대칭축과 <strong>수직</strong>으로 만나고 <strong>이등분</strong>됨</td>
+          <td>모두 대칭의 중심을 <strong>지나고 이등분</strong>됨</td>
+        </tr>
+        <tr>
+          <td>주변 문자·기호 예시</td>
+          <td>A, M, T, U, V, W, Y / ㅗ, ㅜ, ㅅ, ㅂ</td>
+          <td>N, S, Z / ㄹ (선대칭 X, 점대칭 O!)</td>
+        </tr>
+        <tr>
+          <td>선대칭·점대칭 모두 성립</td>
+          <td colspan="2">H, I, O, X / ㅁ, ㅇ, ㅎ(원형 폰트 기준) / 직사각형, 마름모, 정사각형, 정육각형, 원</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 직사각형 대각선·평행사변형·정홀수각형 대칭 오개념 처방</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "직사각형 A4 용지를 대각선으로 접으면 두 삼각형이 합동이 되죠? 그럼 대각선도 직사각형의 대칭축일까요? 직접 접어 볼까요?", "평행사변형은 대칭축이 몇 개일까요? 접어 보고, 이번에는 압정으로 가운데를 꽂아 반 바퀴(\(180^\circ\)) 돌려 볼까요?", "정삼각형은 아주 반듯한 정다각형인데 왜 점대칭도형이 아닐까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>직사각형과 평행사변형의 대각선을 대칭축으로 착각하는 오류</em> → 원인: 대각선이 도형을 합동인 두 삼각형으로 나눈다는 사실과 '접어서 겹친다'를 혼동! → 처방: <strong>A4 용지(직사각형)와 색종이로 오린 평행사변형을 대각선으로 직접 접어 보게</strong> 한다. 두 삼각형의 뾰족한 꼭짓점이 서로 엇갈려 삐져나오는 순간 오개념이 단번에 교정된다! ② <em>정삼각형·정오각형을 점대칭도형이라고 답하는 오류</em> → 원인: '돌려서 겹치면 점대칭'이라고 각도(\(180^\circ\)) 조건을 빠뜨림 → 처방: 책상 위에 정삼각형을 놓고 꼭짓점 하나에 빨간 스티커를 붙인 뒤 <strong>정확히 반 바퀴(\(180^\circ\), 위→아래)</strong> 돌리게 하여 겹치지 않음을 눈으로 확인시킨다. ③ <em>점대칭도형 그리기에서 대칭의 중심을 지나지 않고 선대칭처럼 좌우만 뒤집는 오류</em> → 처방: 모눈종이에서 "중심까지 (오른쪽 3칸, 아래 2칸) 갔으면, 중심을 지나 <strong>똑같이 (오른쪽 3칸, 아래 2칸)</strong> 더 간다!"는 벡터 이동 규칙으로 지도한다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: <strong>"선대칭 = 거울·데칼코마니(좌우 반전)" / "점대칭 = 바람개비·트럼프 카드(J, Q, K를 거꾸로 뒤집어 봐도 똑같음!)"</strong> 비유가 매우 강력하다. 특히 알파벳 분류 활동(선대칭만: A, M / 점대칭만: N, S, Z / 둘 다: H, I, O, X)으로 판서 표를 채우면 두 개념의 차이가 생생하게 정리된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 4-2 사각형의 성질과 대각선 ↔ 5-2 3단원 합동과 대칭 ↔ 중1 좌표평면에서의 대칭이동(\(x\)축·\(y\)축 대칭 = 선대칭, 원점 대칭 = 점대칭!) ↔ 고1 도형의 이동 및 우함수(\(y\)축 대칭)·기함수(원점 대칭)로 직결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: "대칭축이 2개이고 서로 수직이면 반드시 점대칭도형이다" 같은 숨은 원리를 심화 학생에게 탐구 과제로 주면 좋다(직사각형·마름모가 모두 점대칭인 이유!). 지필 평가에서는 단순히 "대칭축 개수 외우기"보다 <strong>모눈종이에 미완성 선대칭·점대칭 도형을 완성하고 대응점의 성질을 문장으로 설명</strong>하는 수행평가가 효과적이다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 소수의 곱셈 -->
+    <!-- ===================================================================== -->
+    <h1>소수의 곱셈</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습</div>
+      <ul>
+        <li><strong>4-2 소수의 자릿값과 크기 이동</strong>: 소수를 \(10\)배, \(100\)배 하면 소수점이 오른쪽으로 \(1\)칸, \(2\)칸 이동하고, \(\frac{1}{10}\)배, \(\frac{1}{100}\)배 하면 왼쪽으로 \(1\)칸, \(2\)칸 이동한다.</li>
+        <li><strong>4-2 소수의 덧셈과 뺄셈</strong>: 소수점의 자리를 수직으로 맞추어 계산하는 원리(※ 소수 곱셈의 세로셈 방식과 반드시 대비해야 함!).</li>
+        <li><strong>5-2 2단원 분수의 곱셈</strong>: 분모끼리·분자끼리 곱하기, 1보다 작은 수를 곱하면 결과가 작아지는 성질.</li>
+      </ul>
+    </div>
+
+    <h2>(소수) × (자연수)와 (자연수) × (소수)</h2>
+    <p>
+      소수의 곱셈은 완전히 새로운 규칙을 외우는 단원이 아니라, 이미 배운
+      <strong>① 동수누가(덧셈), ② 분수의 곱셈, ③ 자연수의 곱셈(자릿값 이동)</strong> 세 가지 원리를 소수에 연결하는 단원입니다.
+    </p>
+
+    <h3>① (소수) × (자연수): 예 \(0.7 \times 4\)의 세 가지 계산 원리</h3>
+    <ol>
+      <li><strong>덧셈식으로 계산</strong>: \(0.7 \times 4 = 0.7 + 0.7 + 0.7 + 0.7 = 2.8\) (0.1이 7개씩 4묶음 = 0.1이 28개 = \(2.8\)).</li>
+      <li><strong>분수의 곱셈으로 변환</strong>: \(0.7 \times 4 = \frac{7}{10} \times 4 = \frac{28}{10} = 2.8\).</li>
+      <li><strong>자연수의 곱셈 이용</strong>: \(7 \times 4 = 28\)에서 \(0.7\)은 \(7\)의 \(\frac{1}{10}\)배이므로, 곱도 \(28\)의 \(\frac{1}{10}\)배인 \(2.8\).</li>
+    </ol>
+
+    <h3>② (자연수) × (소수): 예 \(4 \times 0.7\)과 \(5 \times 1.2\)</h3>
+    <p>
+      2단원 (자연수) × (분수)와 완벽하게 대응합니다. \(4 \times 0.7\)은 <strong>"4의 \(\frac{7}{10}\)만큼(4를 10등분한 것 중 7칸)"</strong>을 뜻합니다.
+    </p>
+    $$4 \times 0.7 = 4 \times \frac{7}{10} = \frac{28}{10} = 2.8, \qquad 5 \times 1.2 = 5 \times \frac{12}{10} = \frac{60}{10} = 6$$
+    <ul>
+      <li><strong>곱의 크기 감각 연결</strong>: 곱하는 소수가 1보다 작으면(\(0.7 &lt; 1\)) 결과는 원래 자연수보다 작아지고(\(2.8 &lt; 4\)),
+        곱하는 소수가 1보다 크면(\(1.2 &gt; 1\)) 결과는 원래 자연수보다 커집니다(\(6 &gt; 5\)).</li>
+      <li><strong>세로셈 정렬 주의!</strong> 소수의 <strong>덧셈·뺄셈</strong>은 소수점을 위아래로 나란히 맞추지만,
+        소수의 <strong>곱셈</strong>은 자연수 곱셈처럼 <strong>숫자의 맨 오른쪽 끝자리를 맞추어</strong> 곱한 뒤 마지막에 소수점을 찍습니다.</li>
+    </ul>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 덧셈의 '소수점 맞추기' 습관과의 간섭 해결</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "끈 \(0.7\,\text{m}\)씩 4도막이면 모두 몇 m일까요? \(7 \times 4 = 28\)을 알면 왜 \(0.7 \times 4\)를 금방 알 수 있을까요?", "4-2 소수 덧셈에서는 소수점을 줄 맞추어 썼는데, \(2.35 \times 4\)를 세로셈으로 쓸 때도 \(4.00\)으로 소수점을 꼭 맞춰야 할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>세로셈에서 \(2.35 \times 4\)의 4를 일의 자리 2 아래에 써 놓고 곱하다가 자리 오류를 내는 경우</em> → 원인: 4-2 소수 덧셈의 '소수점 줄 맞추기' 절차가 강하게 전이됨 → 처방: 덧셈은 '같은 자리끼리 합치기'(0.01은 0.01끼리)라 줄을 맞춰야 하지만, 곱셈은 '일단 자연수 \(235 \times 4\)로 계산한 뒤 마지막에 크기(\(\frac{1}{100}\)배)를 조정하는 것'임을 비교 판서로 명확히 분리한다. ② <em>\(5 \times 1.2 = 6.0\)에서 소수 끝자리 0을 지우지 않고 그대로 두거나, 반대로 \(60\)으로 잘못 읽는 오류</em> → 처방: "소수점을 먼저 찍어 \(6.0\)을 만든 뒤, 마지막에 소수 끝자리 0을 사선으로 지워 \(6\)으로 정리한다"는 2단계 절차를 습관화한다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: \(0.7 \times 4\)를 칠판에 <strong>"0.1 동전(또는 100원 동전) 7개가 4주머니 = 28개 = 2.8"</strong>처럼 단위 세기(Unit Counting)로 먼저 이해시킨 뒤, 분수 변환(\(\frac{7}{10} \times 4\))과 자연수 곱셈(\(7 \times 4 \to \frac{1}{10}\)배) 3가지를 나란히 연결해 판서한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 4-2 소수 자릿값·덧셈 ↔ 5-2 2단원 분수의 곱셈 ↔ 5-2 4단원 소수의 곱셈 ↔ 6-1 · 6-2 소수의 나눗셈(나누는 수·나누어지는 수를 10배·100배 해 자연수로 바꾸는 원리와 쌍둥이 구조!).</li>
+        <li><strong>수업·평가 주의점</strong>: 계산 전에 항상 <strong>"답이 대략 얼마쯤 될까?"(어림 확인)</strong>를 먼저 말하게 한다. 예를 들어 \(3.8 \times 4\)는 약 \(4 \times 4 = 16\) 근처이므로, 계산 결과에 소수점을 잘못 찍어 \(1.52\)나 \(152\)가 나왔을 때 스스로 오답을 걸러 내는 메타인지를 길러 준다.</li>
+      </ul>
+    </details>
+
+    <h2>(소수) × (소수)와 곱의 소수점 위치 원리</h2>
+    <p>
+      소수끼리의 곱셈에서 <strong>"왜 곱하는 두 수의 소수점 아래 자릿수를 더한 만큼 왼쪽으로 소수점을 옮기는가?"</strong>는
+      분수로 바꾸어 보면 한 줄로 완벽하게 증명됩니다.
+    </p>
+
+    <h3>① 분수 변환을 통한 10분의 1배 · 100분의 1배 원리 증명</h3>
+    <div class="blockquote-title">증명 · 곱의 소수점 위치 원리 (분수 변환)</div>
+    <blockquote>
+      <strong>(예 1) 소수 한 자리 × 소수 한 자리: \(0.4 \times 0.7\)</strong><br>
+      \(0.4 \times 0.7 = \frac{4}{10} \times \frac{7}{10} = \frac{4 \times 7}{10 \times 10} = \frac{28}{100} = 0.28\)<br>
+      ⇒ 곱해지는 수가 \(\frac{1}{10}\)배, 곱하는 수가 \(\frac{1}{10}\)배이므로 곱은 \(4 \times 7 = 28\)의 <strong>\(\frac{1}{10} \times \frac{1}{10} = \frac{1}{100}\)배</strong>! (소수 둘째 자리)<br><br>
+
+      <strong>(예 2) 소수 한 자리 × 소수 두 자리: \(1.2 \times 0.34\)</strong><br>
+      \(1.2 \times 0.34 = \frac{12}{10} \times \frac{34}{100} = \frac{12 \times 34}{10 \times 100} = \frac{408}{1000} = 0.408\)<br>
+      ⇒ 곱은 \(12 \times 34 = 408\)의 <strong>\(\frac{1}{10} \times \frac{1}{100} = \frac{1}{1000}\)배</strong>! (소수 셋째 자리)<br><br>
+
+      <strong>[일반화 공식]</strong><br>
+      소수 \(a\)자리 수(\(\frac{1}{10^a}\)배) × 소수 \(b\)자리 수(\(\frac{1}{10^b}\)배) = 자연수 곱의 \(\frac{1}{10^{a+b}}\)배<br>
+      ∴ <strong>곱의 소수점 아래 자릿수 = 두 수의 소수점 아래 자릿수의 합 (\(a + b\))</strong> (끝자리 0을 지우기 전 기준!)
+    </blockquote>
+
+    <h3>② 0.1 × 0.1 = 0.01 집중 오개념 교정 (10×10 모눈 모델)</h3>
+    <p>
+      소수 곱셈에서 가장 끈질긴 오개념은 <strong>"\(0.1 \times 0.1 = 0.1\)"</strong>이라고 답하는 실수입니다.
+      자연수에서 \(1 \times 1 = 1\)이었던 기억을 \(0.1\)에 잘못 적용하기 때문입니다.
+      아래 10×10 백분판(전체 넓이 \(1\), 한 칸의 넓이 \(0.01\))을 보면 이유를 단번에 깨달을 수 있습니다.
+    </p>
+
+    <div class="img-box">
+      <div class="svg-scroll-wrap">
+        <svg viewBox="0 0 680 265" width="660" height="257" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="10x10 백분판 모눈으로 보는 0.4 곱하기 0.7과 0.1 곱하기 0.1 원리">
+          <rect x="0" y="0" width="680" height="265" fill="#ffffff" />
+          <g font-family="sans-serif" fill="#222">
+            <!-- Left: 0.4 x 0.7 = 0.28 -->
+            <text x="135" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e4e8c">① 0.4 × 0.7 = 0.28 (100칸 중 28칸)</text>
+            <!-- 10x10 grid at x=35..235, y=38..238, cell=20 -->
+            <rect x="35" y="38" width="200" height="200" fill="#f8fafc" stroke="#333" stroke-width="2" />
+            <!-- 0.4 columns (4 cols = 80px) -->
+            <rect x="35" y="38" width="80" height="200" fill="rgba(43,108,176,0.14)" />
+            <!-- 0.7 rows (7 rows = 140px) -->
+            <rect x="35" y="38" width="200" height="140" fill="rgba(197,48,48,0.12)" />
+            <!-- overlap 4x7 = 28 cells -->
+            <rect x="35" y="38" width="80" height="140" fill="rgba(43,108,176,0.36)" stroke="#1e4e8c" stroke-width="2.4" />
+            <!-- grid lines -->
+            <g stroke="#94a3b8" stroke-width="0.8">
+              <line x1="55" y1="38" x2="55" y2="238" /><line x1="75" y1="38" x2="75" y2="238" />
+              <line x1="95" y1="38" x2="95" y2="238" /><line x1="115" y1="38" x2="115" y2="238" />
+              <line x1="135" y1="38" x2="135" y2="238" /><line x1="155" y1="38" x2="155" y2="238" />
+              <line x1="175" y1="38" x2="175" y2="238" /><line x1="195" y1="38" x2="195" y2="238" />
+              <line x1="215" y1="38" x2="215" y2="238" />
+              <line x1="35" y1="58" x2="235" y2="58" /><line x1="35" y1="78" x2="235" y2="78" />
+              <line x1="35" y1="98" x2="235" y2="98" /><line x1="35" y1="118" x2="235" y2="118" />
+              <line x1="35" y1="138" x2="235" y2="138" /><line x1="35" y1="158" x2="235" y2="158" />
+              <line x1="35" y1="178" x2="235" y2="178" /><line x1="35" y1="198" x2="235" y2="198" />
+              <line x1="35" y1="218" x2="235" y2="218" />
+            </g>
+            <text x="75" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#1e4e8c">0.4 (4칸)</text>
+            <text x="27" y="112" text-anchor="end" font-size="12" font-weight="700" fill="#c53030">0.7</text>
+            <text x="75" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#1a365d">28칸 = 0.28</text>
+
+            <!-- Divider -->
+            <line x1="265" y1="18" x2="265" y2="252" stroke="#e2e8f0" stroke-width="1.5" />
+
+            <!-- Right: 0.1 x 0.1 = 0.01 오개념 교정 -->
+            <text x="472" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c53030">② 오개념 교정: 왜 0.1 × 0.1 = 0.01 인가?</text>
+            <!-- 10x10 mini grid at x=290..440, y=42..192, cell=15 -->
+            <rect x="290" y="42" width="150" height="150" fill="#f8fafc" stroke="#333" stroke-width="1.8" />
+            <!-- 0.1 x 1 strip (1 col = 10 cells) -->
+            <rect x="290" y="42" width="15" height="150" fill="rgba(43,108,176,0.16)" />
+            <!-- 0.1 x 0.1 single cell -->
+            <rect x="290" y="42" width="15" height="15" fill="#c53030" />
+            <g stroke="#cbd5e0" stroke-width="0.7">
+              <line x1="305" y1="42" x2="305" y2="192" /><line x1="320" y1="42" x2="320" y2="192" />
+              <line x1="335" y1="42" x2="335" y2="192" /><line x1="350" y1="42" x2="350" y2="192" />
+              <line x1="365" y1="42" x2="365" y2="192" /><line x1="380" y1="42" x2="380" y2="192" />
+              <line x1="395" y1="42" x2="395" y2="192" /><line x1="410" y1="42" x2="410" y2="192" />
+              <line x1="425" y1="42" x2="425" y2="192" />
+              <line x1="290" y1="57" x2="440" y2="57" /><line x1="290" y1="72" x2="440" y2="72" />
+              <line x1="290" y1="87" x2="440" y2="87" /><line x1="290" y1="102" x2="440" y2="102" />
+              <line x1="290" y1="117" x2="440" y2="117" /><line x1="290" y1="132" x2="440" y2="132" />
+              <line x1="290" y1="147" x2="440" y2="147" /><line x1="290" y1="162" x2="440" y2="162" />
+              <line x1="290" y1="177" x2="440" y2="177" />
+            </g>
+            <text x="365" y="212" text-anchor="middle" font-size="11.5" fill="#555">전체 정사각형 = 1 (100칸)</text>
+            <text x="365" y="232" text-anchor="middle" font-size="11.5" fill="#2b6cb0">파란 1줄(10칸) = 0.1 × 1 = 0.1</text>
+            <text x="365" y="251" text-anchor="middle" font-size="12" font-weight="700" fill="#c53030">빨간 1칸(1/100) = 0.1 × 0.1 = 0.01</text>
+
+            <!-- Explanation box -->
+            <rect x="458" y="42" width="206" height="198" rx="8" fill="#fff5f5" stroke="#feb2b2" stroke-width="1.5" />
+            <text x="561" y="67" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9b2c2c">3중 반박 체크</text>
+            <text x="468" y="94" font-size="11.5" fill="#222">1) 분수 증명:</text>
+            <text x="476" y="113" font-size="12" font-weight="700" fill="#1e4e8c">1/10 × 1/10 = 1/100 = 0.01</text>
+            <text x="468" y="141" font-size="11.5" fill="#222">2) 크기 비교:</text>
+            <text x="476" y="160" font-size="11.5" fill="#444">0.1 × 1 = 0.1 이므로</text>
+            <text x="476" y="177" font-size="11.5" fill="#444">0.1을 곱하면 1/10배로 작아짐!</text>
+            <text x="468" y="205" font-size="11.5" fill="#222">3) 단위 변환:</text>
+            <text x="476" y="224" font-size="11.5" fill="#2f855a">0.1m×0.1m = 10cm×10cm</text>
+            <text x="476" y="236" font-size="11" fill="#2f855a">= 100cm² = 0.01m²</text>
+          </g>
+        </svg>
+      </div>
+      <span class="caption">10×10 백분판을 이용한 \(0.4 \times 0.7 = 0.28\)의 넓이 모델과 \(0.1 \times 0.1 = 0.01\) 오개념 교정</span>
+    </div>
+
+    <h3>③ 곱의 소수점 이동 규칙과 실수 최다 2대 함정</h3>
+    <table class="striped last-td-left">
+      <caption>10배·100배·0.1배·0.01배에 따른 소수점 이동 규칙 및 대표 계산 유형</caption>
+      <thead>
+        <tr>
+          <th>계산 유형</th>
+          <th>예시 식</th>
+          <th>소수점 이동 방향 및 자릿수</th>
+          <th>계산 결과</th>
+          <th>핵심 주의 사항</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(10, 100, 1000\) 곱하기</td>
+          <td>\(2.35 \times 100\)</td>
+          <td>오른쪽으로 2칸 이동</td>
+          <td>\(235\)</td>
+          <td>수가 커짐 (자리가 모자라면 오른쪽에 0 보충)</td>
+        </tr>
+        <tr>
+          <td>\(0.1, 0.01, 0.001\) 곱하기</td>
+          <td>\(23.5 \times 0.01\)</td>
+          <td>왼쪽으로 2칸 이동</td>
+          <td>\(0.235\)</td>
+          <td>수가 작아짐 (정수 부분이 비면 \(0.\) 붙이기)</td>
+        </tr>
+        <tr>
+          <td><strong>함정 A: 끝자리 0 발생</strong></td>
+          <td><strong>\(0.25 \times 0.4\)</strong></td>
+          <td>\(25 \times 4 = 100\) → 왼쪽 3칸(\(2+1\))</td>
+          <td>\(0.100 \to \mathbf{0.1}\)</td>
+          <td><strong>★ 반드시 소수점을 먼저 찍고, 마지막에 끝자리 0을 지운다!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>함정 B: 앞자리 0 보충</strong></td>
+          <td><strong>\(0.03 \times 0.2\)</strong></td>
+          <td>\(3 \times 2 = 6\) → 왼쪽 3칸(\(2+1\))</td>
+          <td>\(\mathbf{0.006}\)</td>
+          <td>숫자가 1자리뿐이므로 왼쪽 빈칸에 0을 2개 채워 \(0.006\)!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="blockquote-title">예제 1 · 끝자리 0 함정(\(0.25 \times 0.4\))과 자릿수 부족 함정(\(0.03 \times 0.2\)) 비교</div>
+    <blockquote>
+      <strong>(1) \(0.25 \times 0.4\)</strong><br>
+      [단계 1] 자연수처럼 곱하기: \(25 \times 4 = 100\)<br>
+      [단계 2] 소수점 아래 자릿수 합 세기: \(0.25\)(2자리) + \(0.4\)(1자리) = <strong>총 3자리</strong><br>
+      [단계 3] \(100\)의 오른쪽 끝에서 왼쪽으로 3칸 이동해 소수점 찍기: \(0.100\)<br>
+      [단계 4] 소수 끝의 불필요한 0 지우기: <strong>\(0.1\)</strong><br>
+      ※ ❌ 흔한 오답: \(100\)에서 0을 먼저 지워 \(1\)로 만든 뒤 소수점을 3칸 옮겨 \(0.001\)로 틀리는 실수!<br><br>
+
+      <strong>(2) \(0.03 \times 0.2\)</strong><br>
+      [단계 1] 자연수처럼 곱하기: \(3 \times 2 = 6\)<br>
+      [단계 2] 소수점 아래 자릿수 합 세기: \(0.03\)(2자리) + \(0.2\)(1자리) = <strong>총 3자리</strong><br>
+      [단계 3] \(6\)에서 왼쪽으로 3칸 이동하며 빈칸을 0으로 채우기: \(.\square\square 6 \to \mathbf{0.006}\)
+    </blockquote>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 0.1×0.1=0.01 오개념과 끝자리 0 처리 순서 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "\(1 \times 1 = 1\)이니까 \(0.1 \times 0.1\)도 \(0.1\)일까요? \(0.1 \times 1\)이 이미 \(0.1\)인데 말이 될까요?", "\(0.25 \times 0.4\)를 계산할 때 \(25 \times 4 = 100\)에서 0을 먼저 지우고 소수점을 찍으면 왜 완전히 다른 수가 나올까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>\(0.1 \times 0.1 = 0.1\) 오류</em> → 처방: 위 그림의 10×10 백분판에서 '\(0.1 \times 1\)'(길쭉한 1줄, 10칸)과 '\(0.1 \times 0.1\)'(모퉁이 1칸)을 두 색으로 직접 색칠하게 하여 넓이가 \(\frac{1}{10}\)로 줄어듦을 체험시킨다. ② <em>\(0.25 \times 0.4 = 0.01\) 또는 \(0.001\) 오류(끝자리 0을 먼저 삭제)</em> → 처방: 칠판에 빨간 글씨로 <strong>"1번 소수점 찍기 → 2번 끝 0 지우기 (순서 바꾸면 폭발!)"</strong> 규칙을 고정 게시하고, \(0.25 \times 0.4 = \frac{1}{4} \times 0.4 = 0.1\)의 분수 검산으로 0.1이 맞음을 교차 확인시킨다. ③ <em>\(0.03 \times 0.2 = 0.06\) 오류(0 개수 착각)</em> → 처방: 소수점 아래 자릿수만큼 빈 밑줄(\(0.\_\,\_\,\_\))을 먼저 3개 그려 놓고 오른쪽 끝부터 6을 채워 넣는 스캐폴딩(빈칸 틀)을 제공한다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 자연수 곱셈 결과 뒤에 숨어 있는 소수점을 <strong>"개구리 점프(왼쪽으로 껑충껑충)"</strong>로 시각화한다. 인수의 소수점 아래 자릿수를 각각 동그라미 쳐서 합(\(2+1=3\)번 점프)을 먼저 숫자로 적어 두고, 점프해서 생긴 빈 웅덩이에만 '0'을 채우는 판서 루틴이 부진 학생에게 매우 효과적이다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 5-2 2단원 분수의 곱셈(분모 \(10 \times 10 = 100\) 원리) ↔ 5-2 4단원 소수의 곱셈 ↔ 6-1 · 6-2 소수의 나눗셈 ↔ 중1 과학적 표기법(\(a \times 10^n\)) 및 단위 환산(\(\text{m}^2 \leftrightarrow \text{cm}^2\)).</li>
+        <li><strong>수업·평가 주의점</strong>: \(14 \times 25 = 350\) 같은 기준 곱셈식 하나를 제시하고 \(1.4 \times 2.5\), \(0.14 \times 25\), \(0.14 \times 0.25\) 등의 값을 <strong>계산 없이 소수점 위치 추론만으로 구하는 문항</strong>을 반드시 포함하라. 또한 2단원과 동일하게 "곱하는 소수가 1보다 작으면 곱이 작아진다"는 성질을 부등호 비교 문항으로 점검한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 5단원: 직육면체 -->
+    <!-- ===================================================================== -->
+    <h1>직육면체</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습</div>
+      <ul>
+        <li><strong>1-1 여러 가지 모양</strong>: 상자 모양(직육면체), 둥근 기둥 모양, 공 모양의 직관적 분류.</li>
+        <li><strong>3-1 · 4-2 평면도형과 사각형</strong>: 직사각형과 정사각형의 정의 및 <strong>포함 관계(정사각형은 직사각형에 포함된다!)</strong>.</li>
+        <li><strong>4-2 수직과 평행</strong>: 두 직선이 이루는 각이 \(90^\circ\)일 때 수직, 끝없이 늘여도 만나지 않을 때 평행, 평행선 사이의 거리.</li>
+        <li><strong>5-1 다각형의 둘레와 넓이</strong>: 직사각형의 둘레와 넓이 (6-1 직육면체의 겉넓이·부피로 직접 확장!).</li>
+      </ul>
+    </div>
+
+    <h2>직육면체와 정육면체의 구성 요소 및 포함 관계</h2>
+    <p>
+      우리 주변의 책, 벽돌, 택배 상자, 주사위처럼 평면으로 둘러싸인 가장 기본적인 입체도형이 <em>직육면체</em>와 <em>정육면체</em>입니다.
+    </p>
+
+    <ul>
+      <li><em>직육면체(直六面體)</em>: <strong>직사각형 6개</strong>로 둘러싸인 입체도형.</li>
+      <li><em>정육면체(正六面體)</em>: <strong>정사각형 6개</strong>로 둘러싸인 입체도형.</li>
+      <li><em>면</em>: 입체도형을 둘러싸고 있는 다각형(평면) — 직육면체·정육면체 모두 <strong>6개</strong>.</li>
+      <li><em>모서리</em>: 면과 면이 만나는 선분 — 모두 <strong>12개</strong> (길이가 같은 모서리가 4개씩 3쌍: 가로·세로·높이).</li>
+      <li><em>꼭짓점</em>: 모서리와 모서리가 만나는 점 — 모두 <strong>8개</strong> (한 꼭짓점에 모이는 모서리는 3개, 만나는 면도 3개).</li>
+    </ul>
+
+    <h3>정육면체와 직육면체의 포함 관계 (핵심 논리!)</h3>
+    <p>
+      4학년 2학기에서 배웠듯 <strong>정사각형은 네 각이 모두 직각인 직사각형의 특별한 경우</strong>입니다(정사각형 \(\subset\) 직사각형).
+      따라서 정사각형 6개로 둘러싸인 <strong>정육면체는 모두 직육면체라고 할 수 있습니다</strong>!
+    </p>
+    <ul>
+      <li><strong>참(O)</strong>: "모든 정육면체는 직육면체이다." (정육면체 \(\subset\) 직육면체)</li>
+      <li><strong>거짓(X)</strong>: "모든 직육면체는 정육면체이다." (반례: 가로 \(5\,\text{cm}\), 세로 \(3\,\text{cm}\), 높이 \(2\,\text{cm}\)인 직육면체는 정사각형이 아님!)</li>
+      <li><strong>직육면체 안에 정사각형 면이 섞일 수 있을까?</strong> <strong>네!</strong> 밑면 2개가 정사각형이고 옆면 4개가 합동인 직사각형인 직육면체도 직육면체입니다. (단, 6개 면이 <em>모두</em> 정사각형일 때만 정육면체!)</li>
+    </ul>
+
+    <table class="striped last-td-left">
+      <caption>직육면체와 정육면체 핵심 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>직육면체</th>
+          <th>정육면체</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>면의 모양</td>
+          <td>직사각형 6개 (일부 정사각형 포함 가능)</td>
+          <td><strong>모두 합동인 정사각형 6개</strong></td>
+        </tr>
+        <tr>
+          <td>합동인 면의 관계</td>
+          <td>마주 보는 면끼리 합동 (최소 3쌍)</td>
+          <td>6개의 면이 모두 합동</td>
+        </tr>
+        <tr>
+          <td>면 / 모서리 / 꼭짓점 수</td>
+          <td>6개 / 12개 / 8개</td>
+          <td>6개 / 12개 / 8개 (동일! 참고: \(V - E + F = 8 - 12 + 6 = 2\))</td>
+        </tr>
+        <tr>
+          <td>모든 모서리 길이의 합</td>
+          <td>\(4 \times (\text{가로} + \text{세로} + \text{높이})\)</td>
+          <td>\(12 \times (\text{한 모서리의 길이})\)</td>
+        </tr>
+        <tr>
+          <td>포함 관계</td>
+          <td>더 큰 집합 (정육면체를 포함함)</td>
+          <td>직육면체의 특별한 경우 (정육면체 \(\subset\) 직육면체)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>평행한 면과 수직인 면·모서리 &amp; 겨냥도</h2>
+    <p>
+      직육면체에서 어느 한 면을 기준으로 잡으면, 나머지 5개의 면은 정확히 <strong>평행한 면 1개</strong>와 <strong>수직인 면 4개</strong>로 나뉩니다.
+    </p>
+    <ul>
+      <li><em>밑면</em>: 기준이 되는 면과 그 면에 서로 평행하게 마주 보는 두 면 (어느 면을 바닥에 놓느냐에 따라 3쌍 중 어느 쌍이든 밑면이 될 수 있음!).</li>
+      <li><em>옆면</em>: 두 밑면과 각각 <strong>수직</strong>으로 만나는 나머지 4개의 면.</li>
+      <li><strong>한 면을 기준으로 한 위치 관계</strong>:
+        <ul>
+          <li>서로 <strong>평행한 면</strong>: 마주 보는 <strong>1개</strong> (직육면체 전체에는 서로 평행한 면이 총 3쌍).</li>
+          <li>서로 <strong>수직인 면</strong>: 모서리를 공유하며 만나는 <strong>4개</strong>.</li>
+          <li>한 면에 <strong>수직인 모서리</strong>: <strong>4개</strong> (이 모서리의 길이가 바로 평행한 두 면 사이의 거리 = 높이!).</li>
+        </ul>
+      </li>
+      <li><strong>한 모서리를 기준으로 한 위치 관계</strong>:
+        <ul>
+          <li>서로 <strong>평행한 모서리</strong>: <strong>3개</strong> (자기 자신 포함 4개가 한 방향!).</li>
+          <li>서로 <strong>수직으로 만나는 모서리</strong>: 양쪽 끝 꼭짓점에서 각각 2개씩 총 <strong>4개</strong>.</li>
+          <li>(심화·중1 연계) 나머지 4개 모서리는 만나지도 않고 평행하지도 않은 <strong>꼬인 위치</strong>에 놓입니다! (\(1 + 3 + 4 + 4 = 12\)개)</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>겨냥도: 실선과 점선의 약속</h3>
+    <p>
+      입체도형의 모양을 잘 알 수 있도록 투명한 유리 상자처럼 그려 나타낸 그림을 <em>겨냥도</em>라고 합니다.
+    </p>
+    <ul>
+      <li><strong>보이는 모서리</strong>는 <strong>실선(─)</strong>으로 그립니다. (표준 각도에서 보통 <strong>9개</strong>)</li>
+      <li><strong>보이지 않는 모서리</strong>는 <strong>점선(---)</strong>으로 그립니다. (보통 <strong>3개</strong>, 합계 \(9 + 3 = 12\)개)</li>
+      <li>실제 직육면체에서 서로 평행하고 길이가 같은 모서리는 겨냥도에서도 <strong>평행하고 길이가 같게</strong> 그립니다.</li>
+    </ul>
+
+    <div class="img-box">
+      <div class="svg-scroll-wrap">
+        <svg viewBox="0 0 680 245" width="660" height="238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="직육면체 겨냥도의 실선과 점선, 평행한 면과 수직인 면">
+          <rect x="0" y="0" width="680" height="245" fill="#ffffff" />
+          <g font-family="sans-serif" fill="#222">
+            <!-- Top face (parallel pair A) -->
+            <polygon points="75,92 235,92 300,45 140,45" fill="rgba(43,108,176,0.22)" />
+            <!-- Bottom face (parallel pair A) -->
+            <polygon points="75,192 235,192 300,145 140,145" fill="rgba(43,108,176,0.14)" />
+            <!-- Right face (perpendicular example) -->
+            <polygon points="235,92 300,45 300,145 235,192" fill="rgba(47,133,90,0.12)" />
+
+            <!-- Hidden 3 edges (dashed red) -->
+            <g stroke="#c53030" stroke-width="2" stroke-dasharray="6,4">
+              <line x1="140" y1="45" x2="140" y2="145" />
+              <line x1="140" y1="145" x2="300" y2="145" />
+              <line x1="75" y1="192" x2="140" y2="145" />
+            </g>
+
+            <!-- Visible 9 edges (solid dark blue/black) -->
+            <g stroke="#1a202c" stroke-width="2.4" fill="none">
+              <!-- front face -->
+              <rect x="75" y="92" width="160" height="100" />
+              <!-- top-back & right-back -->
+              <line x1="140" y1="45" x2="300" y2="45" />
+              <line x1="300" y1="45" x2="300" y2="145" />
+              <!-- 3 visible depth edges -->
+              <line x1="75" y1="92" x2="140" y2="45" />
+              <line x1="235" y1="92" x2="300" y2="45" />
+              <line x1="235" y1="192" x2="300" y2="145" />
+            </g>
+
+            <!-- Hidden vertex highlight -->
+            <circle cx="140" cy="145" r="4.5" fill="#ffffff" stroke="#c53030" stroke-width="2" />
+
+            <!-- Labels on cuboid -->
+            <text x="188" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#1e4e8c">윗면 (밑면)</text>
+            <text x="190" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#1e4e8c">아랫면 (평행한 면)</text>
+            <text x="268" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#2f855a">옆면(수직)</text>
+            <text x="155" y="212" text-anchor="middle" font-size="11.5" fill="#444">가로</text>
+            <text x="58" y="145" text-anchor="end" font-size="11.5" fill="#444">높이</text>
+            <text x="282" y="182" font-size="11.5" fill="#444">세로</text>
+
+            <!-- Info card on right -->
+            <rect x="348" y="28" width="312" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.5" />
+            <text x="504" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a202c">겨냥도 &amp; 위치 관계 핵심 체크</text>
+            <line x1="368" y1="74" x2="404" y2="74" stroke="#1a202c" stroke-width="2.4" />
+            <text x="414" y="79" font-size="12" fill="#222"><tspan font-weight="700">실선 9개</tspan>: 눈으로 보이는 모서리</text>
+            <line x1="368" y1="102" x2="404" y2="102" stroke="#c53030" stroke-width="2" stroke-dasharray="6,4" />
+            <text x="414" y="107" font-size="12" fill="#c53030"><tspan font-weight="700">점선 3개</tspan>: 보이지 않는 모서리</text>
+            <circle cx="386" cy="128" r="4" fill="#ffffff" stroke="#c53030" stroke-width="2" />
+            <text x="414" y="133" font-size="12" fill="#555">보이지 않는 꼭짓점 1개 (보이는 점 7개)</text>
+            <line x1="364" y1="149" x2="644" y2="149" stroke="#e2e8f0" stroke-width="1.2" />
+            <text x="368" y="172" font-size="12" fill="#1e4e8c">• 한 면과 <tspan font-weight="700">평행한 면</tspan>: 마주 보는 <tspan font-weight="700">1개</tspan> (합동)</text>
+            <text x="368" y="196" font-size="12" fill="#2f855a">• 한 면과 <tspan font-weight="700">수직인 면</tspan>: 둘러싼 옆면 <tspan font-weight="700">4개</tspan></text>
+          </g>
+        </svg>
+      </div>
+      <span class="caption">직육면체 겨냥도의 실선(9개)·점선(3개) 약속 및 평행·수직인 면의 구조</span>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 포함 관계·겨냥도 점선·면의 수직/평행 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "주사위(정육면체)는 직육면체라고 불러도 될까요? 반대로 지우개 상자(직육면체)를 정육면체라고 불러도 될까요?", "직육면체 상자를 한쪽 방향에서 쳐다볼 때, 눈으로 최대 몇 개의 면까지 동시에 볼 수 있을까요? 보이지 않는 모서리는 몇 개일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>'직육면체는 길쭉해야 하고 정육면체는 네모나야 하니 서로 다른 도형'이라는 배타적 분류 오류</em> → 원인: 일상 언어와 수학의 포함 정의 괴리 → 처방: 4-2 사각형 포함 관계 벤 다이어그램(정사각형 \(\subset\) 직사각형)을 다시 띄우고, "정육면체는 직육면체 가족 중에서도 '모든 모서리 길이가 똑같은 완벽 대칭 막내'"로 포함 관계를 시각화한다. ② <em>겨냥도에서 뒤쪽 점선 3개를 빠뜨리거나, 실제는 직각인데 겨냥도에서 예각·둔각으로 보여서 수직이 아니라고 착각하는 오류</em> → 처방: 실물 아크릴(투명) 직육면체 교구를 들고 보며 평행한 모서리 4개씩에 같은 색 스티커를 붙인 뒤, "평면 종이 위에 입체를 눕혀 그리다 보니 90°가 비스듬해 보일 뿐 실제로는 직각"임을 실물과 도면을 번갈아 대조한다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 겨냥도 그리기 판서는 <strong>"① 앞면 직사각형 → ② 오른쪽 위로 비스듬히 평행한 3개 선분(실선) → ③ 뒷면 윗변·오른쪽변(실선) → ④ 마지막 숨은 꼭짓점 찍고 점선 3개 연결"</strong>의 4단계 순서로 시범을 보이면 초임교사도 삐뚤어지지 않고 완벽한 겨냥도를 그릴 수 있다!</li>
+        <li><strong>선수·후속 단원 연계</strong>: 4-2 수직과 평행·사각형 포함 관계 ↔ 5-2 5단원 직육면체 ↔ 6-1 각기둥과 각뿔·직육면체의 겉넓이와 부피 ↔ 중1 공간에서의 직선과 평면의 위치 관계(꼬인 위치 포함!).</li>
+        <li><strong>수업·평가 주의점</strong>: "밑면은 항상 바닥에 닿은 면만 된다"는 고정관념을 깨기 위해 상자를 90°씩 굴려 가며 3쌍의 평행한 면 모두가 밑면이 될 수 있음을 확인시킨다. 모서리 길이 합 문제에서 "가로+세로+높이만 더하고 ×4를 빠뜨리는 실수"를 주의 지도한다.</li>
+      </ul>
+    </details>
+
+    <h2>전개도와 정육면체 11가지 전개도 원리·불가능 패턴 판별법</h2>
+    <p>
+      입체도형의 모서리를 잘라서 평면 위에 펼쳐 놓은 그림을 <em>전개도</em>라고 합니다.
+    </p>
+    <ul>
+      <li><strong>전개도의 실선·점선 약속 (★ 겨냥도와 반대 의미 주의!)</strong>:
+        <ul>
+          <li><strong>실선(─)</strong>: 가위로 잘린 바깥쪽 테두리 선</li>
+          <li><strong>점선(---)</strong>: 접히는 안쪽 모서리 선</li>
+        </ul>
+      </li>
+      <li><strong>왜 접는 선(점선)은 항상 5개이고 잘린 모서리는 항상 7개일까?</strong>
+        6개의 면을 떨어지지 않게 하나로 이어 붙이려면 최소 <strong>\(6 - 1 = 5\)개의 연결 모서리(점선)</strong>가 필요합니다.
+        직육면체의 전체 모서리 12개 중 접는 선 5개를 빼면, 가위로 잘라야 하는 모서리는 어떤 전개도에서든 항상 <strong>\(12 - 5 = 7\)개</strong>입니다!
+        (전개도의 바깥 둘레를 이루는 변의 개수는 잘린 모서리 7개가 양쪽으로 벌어지므로 항상 \(7 \times 2 = 14\)개!)
+      </li>
+      <li><strong>직육면체 전개도의 필수 조건</strong>:
+        <ol>
+          <li>면의 개수가 6개이고, 합동인 직사각형이 3쌍(마주 보는 면) 있어야 합니다.</li>
+          <li>접었을 때 <strong>서로 맞닿는 두 변의 길이가 같아야</strong> 합니다.</li>
+          <li>접었을 때 <strong>겹치는 면이 없어야</strong> 합니다.</li>
+        </ol>
+      </li>
+    </ul>
+
+    <h3>정육면체의 전개도 11가지 완벽 분류 (돌리기·뒤집기 합동 제외)</h3>
+    <p>
+      정사각형 6개를 변끼리 이어 붙이는 방법(헥소미노, hexomino)은 총 35가지이지만,
+      접었을 때 정확히 정육면체가 되는 전개도는 <strong>딱 11가지</strong>뿐입니다.
+      가운데 가장 긴 줄에 놓인 면의 개수를 기준으로 4가지 유형으로 분류하면 하나도 빠짐없이 체계적으로 찾을 수 있습니다!
+    </p>
+
+    <table class="striped last-td-left">
+      <caption>정육면체 전개도 11가지 체계적 분류</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>개수</th>
+          <th>구조적 원리</th>
+          <th>특징 및 기억 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 1–4–1형</strong></td>
+          <td><strong>6가지</strong></td>
+          <td>가운데 줄 4개(옆면 4개 한 바퀴) + 위 1개(윗면) + 아래 1개(아랫면)</td>
+          <td>위 1개를 어디에 붙여도, 아래 1개를 어디에 붙여도 <strong>모두 정육면체가 됨!</strong> (대칭 중복 제외 시 6가지)</td>
+        </tr>
+        <tr>
+          <td><strong>② 2–3–1형</strong></td>
+          <td><strong>3가지</strong></td>
+          <td>가운데 줄 3개 + 한쪽 2개(어긋나게 연결) + 반대쪽 1개</td>
+          <td>한쪽의 2개 중 끝 면이 돌아가 옆면 1개를 채우고, 반대쪽 1개는 가운데 3개 중 어느 아래에 붙여도 모두 성립(3가지)!</td>
+        </tr>
+        <tr>
+          <td><strong>③ 2–2–2형</strong></td>
+          <td><strong>1가지</strong></td>
+          <td>2개씩 3줄이 계단처럼 한 칸씩 어긋남</td>
+          <td>유일한 '계단형' 전개도 (1가지).</td>
+        </tr>
+        <tr>
+          <td><strong>④ 3–3형</strong></td>
+          <td><strong>1가지</strong></td>
+          <td>3개씩 2줄이 끝 한 칸만 맞물림</td>
+          <td>유일한 '2줄(3–3)' 전개도 (1가지).</td>
+        </tr>
+        <tr>
+          <td><strong>합계</strong></td>
+          <td><strong>11가지</strong></td>
+          <td colspan="2">\(6 + 3 + 1 + 1 = \mathbf{11}\text{가지}\) (돌리거나 뒤집어서 겹치는 모양은 같은 1가지로 취급)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <div class="svg-scroll-wrap">
+        <svg viewBox="0 0 680 398" width="660" height="386" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="정육면체 11가지 전개도 전체 도감과 불가능한 3가지 패턴">
+          <rect x="0" y="0" width="680" height="398" fill="#ffffff" />
+          <g font-family="sans-serif">
+            <!-- Section 1: 1-4-1형 (6가지) -->
+            <text x="16" y="22" font-size="13" font-weight="700" fill="#1e4e8c">① 1–4–1형 (6가지) — 가운데 4개, 위·아래 각 1개</text>
+            <g fill="#dbeafe" stroke="#1e4e8c" stroke-width="1.6">
+              <!-- #1 (0,0) at x=16, y=34, s=22 -->
+              <g transform="translate(16,34)">
+                <rect x="0" y="0" width="22" height="22" />
+                <rect x="0" y="22" width="22" height="22" /><rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+                <rect x="0" y="44" width="22" height="22" />
+              </g>
+              <!-- #2 (0,1) at x=124, y=34 -->
+              <g transform="translate(124,34)">
+                <rect x="0" y="0" width="22" height="22" />
+                <rect x="0" y="22" width="22" height="22" /><rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+                <rect x="22" y="44" width="22" height="22" />
+              </g>
+              <!-- #3 (0,2) at x=232, y=34 -->
+              <g transform="translate(232,34)">
+                <rect x="0" y="0" width="22" height="22" />
+                <rect x="0" y="22" width="22" height="22" /><rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+                <rect x="44" y="44" width="22" height="22" />
+              </g>
+              <!-- #4 (0,3) at x=340, y=34 -->
+              <g transform="translate(340,34)">
+                <rect x="0" y="0" width="22" height="22" />
+                <rect x="0" y="22" width="22" height="22" /><rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+                <rect x="66" y="44" width="22" height="22" />
+              </g>
+              <!-- #5 (1,1) cross at x=448, y=34 -->
+              <g transform="translate(448,34)">
+                <rect x="22" y="0" width="22" height="22" />
+                <rect x="0" y="22" width="22" height="22" /><rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+                <rect x="22" y="44" width="22" height="22" />
+              </g>
+              <!-- #6 (1,2) at x=556, y=34 -->
+              <g transform="translate(556,34)">
+                <rect x="22" y="0" width="22" height="22" />
+                <rect x="0" y="22" width="22" height="22" /><rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+                <rect x="44" y="44" width="22" height="22" />
+              </g>
+            </g>
+            <g font-size="11" fill="#555" text-anchor="middle">
+              <text x="60" y="116">1번</text><text x="168" y="116">2번</text><text x="276" y="116">3번</text>
+              <text x="384" y="116">4번</text><text x="492" y="116">5번 (십자형)</text><text x="600" y="116">6번</text>
+            </g>
+
+            <!-- Section 2: 2-3-1형 (3가지), 2-2-2형 (1가지), 3-3형 (1가지) -->
+            <text x="16" y="142" font-size="13" font-weight="700" fill="#2f855a">② 2–3–1형 (3가지)</text>
+            <text x="382" y="142" font-size="13" font-weight="700" fill="#553c9a">③ 2–2–2형 (1가지)</text>
+            <text x="530" y="142" font-size="13" font-weight="700" fill="#b7791f">④ 3–3형 (1가지)</text>
+
+            <!-- 2-3-1 (green tint) -->
+            <g fill="#dcfce7" stroke="#2f855a" stroke-width="1.6">
+              <!-- #7 at x=16, y=154 -->
+              <g transform="translate(16,154)">
+                <rect x="0" y="0" width="22" height="22" /><rect x="22" y="0" width="22" height="22" />
+                <rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+                <rect x="22" y="44" width="22" height="22" />
+              </g>
+              <!-- #8 at x=130, y=154 -->
+              <g transform="translate(130,154)">
+                <rect x="0" y="0" width="22" height="22" /><rect x="22" y="0" width="22" height="22" />
+                <rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+                <rect x="44" y="44" width="22" height="22" />
+              </g>
+              <!-- #9 at x=244, y=154 -->
+              <g transform="translate(244,154)">
+                <rect x="0" y="0" width="22" height="22" /><rect x="22" y="0" width="22" height="22" />
+                <rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+                <rect x="66" y="44" width="22" height="22" />
+              </g>
+            </g>
+
+            <!-- #10: 2-2-2 stair (purple tint) at x=382, y=154 -->
+            <g fill="#ede9fe" stroke="#553c9a" stroke-width="1.6" transform="translate(382,154)">
+              <rect x="0" y="0" width="22" height="22" /><rect x="22" y="0" width="22" height="22" />
+              <rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" />
+              <rect x="44" y="44" width="22" height="22" /><rect x="66" y="44" width="22" height="22" />
+            </g>
+
+            <!-- #11: 3-3 (amber tint) at x=530, y=165 -->
+            <g fill="#fef3c7" stroke="#b7791f" stroke-width="1.6" transform="translate(530,165)">
+              <rect x="0" y="0" width="22" height="22" /><rect x="22" y="0" width="22" height="22" /><rect x="44" y="0" width="22" height="22" />
+              <rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" /><rect x="88" y="22" width="22" height="22" />
+            </g>
+
+            <g font-size="11" fill="#555" text-anchor="middle">
+              <text x="60" y="236">7번</text><text x="174" y="236">8번</text><text x="288" y="236">9번</text>
+              <text x="426" y="236">10번 (계단형)</text><text x="585" y="236">11번 (3–3형)</text>
+            </g>
+
+            <!-- Divider -->
+            <line x1="16" y1="254" x2="664" y2="254" stroke="#e2e8f0" stroke-width="1.5" />
+
+            <!-- Section 3: 불가능한 전개도 대표 패턴 (3가지) -->
+            <text x="16" y="276" font-size="13" font-weight="700" fill="#c53030">❌ 정육면체를 만들 수 없는 대표 패턴 (즉시 탈락 규칙!)</text>
+            <g fill="#fee2e2" stroke="#c53030" stroke-width="1.6">
+              <!-- Bad 1: 2x2 block at x=42, y=292 -->
+              <g transform="translate(42,292)">
+                <rect x="0" y="0" width="22" height="22" /><rect x="22" y="0" width="22" height="22" />
+                <rect x="0" y="22" width="22" height="22" /><rect x="22" y="22" width="22" height="22" />
+                <rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+                <circle cx="22" cy="22" r="4.5" fill="#c53030" />
+              </g>
+              <!-- Bad 2: 5 in a row at x=255, y=292 -->
+              <g transform="translate(255,292)">
+                <rect x="0" y="0" width="22" height="22" />
+                <rect x="0" y="22" width="22" height="22" /><rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" /><rect x="88" y="22" width="22" height="22" />
+              </g>
+              <!-- Bad 3: same side 2 flaps (2-4-0) at x=496, y=292 -->
+              <g transform="translate(496,292)">
+                <rect x="0" y="0" width="22" height="22" /><rect x="44" y="0" width="22" height="22" />
+                <rect x="0" y="22" width="22" height="22" /><rect x="22" y="22" width="22" height="22" /><rect x="44" y="22" width="22" height="22" /><rect x="66" y="22" width="22" height="22" />
+              </g>
+            </g>
+            <g font-size="11.5" fill="#9b2c2c" text-anchor="middle" font-weight="700">
+              <text x="86" y="356">① 2×2(ㅁ자) 뭉침 ✗</text>
+              <text x="86" y="374" font-weight="400" fill="#555" font-size="10.5">(한 점에 90°×4=360°, 접기 불가)</text>
+              <text x="310" y="356">② 한 줄에 5개 이상 ✗</text>
+              <text x="310" y="374" font-weight="400" fill="#555" font-size="10.5">(4면이 한 바퀴라 5번째가 겹침)</text>
+              <text x="540" y="356">③ 같은 쪽에만 뚜껑 2개 ✗</text>
+              <text x="540" y="374" font-weight="400" fill="#555" font-size="10.5">(위쪽은 겹치고 아래쪽은 뚫림)</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <span class="caption">정육면체 전개도 11가지 전체 도감(1–4–1, 2–3–1, 2–2–2, 3–3형)과 불가능한 전개도 3대 탈락 패턴</span>
+    </div>
+
+    <h3>불가능한 정육면체 전개도 4대 빠른 판별법</h3>
+    <ol>
+      <li><strong>면의 개수가 6개가 아닌 경우</strong> → 즉시 탈락.</li>
+      <li><strong>가로 또는 세로 한 줄에 5개(또는 6개)가 일렬로 놓인 경우</strong> → 정육면체 한 바퀴는 4개 면이므로 5번째 면이 첫 번째 면과 겹쳐 탈락!</li>
+      <li><strong>\(2 \times 2\) 정사각형 4개가 뭉친 'ㅁ'자 모양이 포함된 경우</strong> → 가운데 꼭짓점에 \(90^\circ\)가 4개 모여 \(360^\circ\) 평면을 이루므로 절대 입체로 접을 수 없어 탈락!</li>
+      <li><strong>가운데 4개(또는 3개) 줄의 한쪽 편에만 나머지 면들이 몰려 있는 경우 (예: 2–4–0형, ㄷ자 고리 겹침)</strong> → 한쪽 뚜껑은 두 번 겹치고 반대쪽 바닥은 뻥 뚫려 탈락!</li>
+    </ol>
+
+    <div class="blockquote-title">예제 1 · 전개도에서 마주 보는 면(평행한 면) 빠르게 찾기 ("한 칸 건너뛰기" &amp; "Z자 법칙")</div>
+    <blockquote>
+      정육면체·직육면체 전개도를 머릿속으로 접지 않고도 마주 보는 면 3쌍을 찾는 2가지 필살 규칙:<br><br>
+      ① <strong>일직선 한 칸 건너뛰기 법칙</strong>: 일렬로 3개 이상 이어진 면 [A]-[B]-[C]가 있으면, 양 끝의 <strong>[A]와 [C]는 반드시 마주 보는 면(평행)</strong>!<br>
+      ② <strong>Z자(번개) 법칙</strong>: 2줄이 어긋나게 이어진 Z자 모양의 양 끝 두 면도 반드시 <strong>마주 보는 면(평행)</strong>!<br>
+      ③ <strong>소거법 마무리</strong>: 위 두 규칙으로 2쌍을 찾으면, <strong>남은 2개의 면이 자동으로 마지막 마주 보는 1쌍</strong>이 됩니다.<br><br>
+      ▶ <strong>검증 (10번 계단형 2–2–2)</strong>: 위쪽 Z자 양 끝 1쌍, 아래쪽 Z자 양 끝 1쌍, 남은 가운데 2면 1쌍 ⇒ 3쌍 완성!
+    </blockquote>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 전개도 11가지 탐구 활동과 불가능한 전개도 직관 판별</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "정육면체 상자를 가위로 잘라 펼치면 모양이 딱 1가지만 나올까요? 자르는 모서리를 바꾸면 몇 가지나 만들 수 있을까요?", "면이 6개나 있는데 왜 ㅁ자(2×2)가 들어간 그림은 아무리 접으려 해도 주사위가 되지 않을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>11가지 전개도를 찾으면서 돌리거나 뒤집으면 똑같은 모양을 다른 것으로 중복 계수하는 오류</em> → 처방: 칠판에 자석 폴리드론(또는 모눈 색종이)을 붙여 두고, 새 전개도가 나올 때마다 <strong>"돌려 보고 뒤집어 보아 기존 것과 겹치면 탈락!"</strong> 검증 절차를 학급 전체가 함께 수행한다. ② <em>겨냥도의 점선(안 보이는 선)과 전개도의 점선(접는 선)을 혼동해 전개도 바깥 테두리를 점선으로 그리는 오류</em> → 처방: "전개도의 점선은 <strong>가위질 안 하고 접는 선(점선 = 접선!)</strong>"이라는 운율로 구분시킨다. ③ <em>직육면체 전개도에서 맞닿는 두 모서리의 길이를 다르게 그려 놓고(예: 가로 5 cm와 세로 3 cm가 만나게 배치) 합동인 면이 3쌍이니 맞다고 착각하는 오류</em> → 처방: 맞닿는 두 변을 <strong>같은 색 색연필로 지퍼 잠그듯 짝짓기</strong>하여 길이가 일치하는지 눈으로 검산하게 한다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: <strong>"전개도 접기 = 상자 지퍼 잠그기"</strong> 비유를 쓰고, 11가지 탐색은 반드시 <strong>1–4–1형(6개) → 2–3–1형(3개) → 2–2–2형(1개) → 3–3형(1개)</strong>의 분류 틀(빈 칸 11개 보드)을 미리 제시해 무작위 시행착오가 아닌 체계적 분류 사고를 유도한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 5-2 3단원 합동(돌리기·뒤집기로 같은 전개도 판별!) ↔ 5-2 5단원 직육면체 전개도 ↔ 6-1 각기둥·각뿔 전개도 및 직육면체의 겉넓이(전개도의 넓이 = 겉넓이!) ↔ 중1 정다면체 전개도.</li>
+        <li><strong>수업·평가 주의점</strong>: 정육면체 11가지 전개도를 기계적으로 암기시키는 평가는 금물이다. 대신 <strong>"전개도에서 한 면을 밑면으로 정했을 때 마주 보는 면·만나는 꼭짓점 찾기"</strong>와 <strong>"일부가 빠진 직육면체 전개도를 보고 빠진 1개 면을 조건에 맞게 그려 넣기"</strong> 문항으로 공간 감각을 평가한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 6단원: 평균과 가능성 -->
+    <!-- ===================================================================== -->
+    <h1>평균과 가능성</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습</div>
+      <ul>
+        <li><strong>3-2 · 4-1 · 4-2 자료의 정리와 그래프</strong>: 표, 그림그래프, 막대그래프, 꺾은선그래프를 읽고 자료의 경향을 해석하는 능력.</li>
+        <li><strong>3~5학년 사칙연산</strong>: 여러 수의 덧셈, 나눗셈(등분제), 소수가 나오는 나눗셈 감각.</li>
+        <li><strong>5-1 · 5-2 분수의 크기 비교</strong>: \(0\), \(\frac{1}{2}\), \(1\)의 수직선상 위치와 비율의 직관.</li>
+      </ul>
+    </div>
+
+    <h2>평균의 두 가지 의미와 계산 원리</h2>
+    <p>
+      <em>평균</em>은 여러 개의 자료 값을 대표하는 가장 널리 쓰이는 수입니다.
+      단순히 "다 더해서 개수로 나눈다"는 공식만 외우면 응용 문제에서 쉽게 막히므로,
+      평균이 가진 <strong>두 가지 깊은 수학적 의미</strong>를 함께 이해해야 합니다.
+    </p>
+
+    <h3>① 의미 1: 고르게 나누기(평탄화, Fair Share)</h3>
+    <p>
+      높낮이가 제각각인 블록 탑(자료 값)이 있을 때, <strong>높은 탑의 블록을 낮은 탑으로 옮겨 모든 탑의 높이를 똑같이 평평하게 맞춘 값</strong>이 평균입니다.
+    </p>
+    <ul>
+      <li>예: 투호 화살을 4번 던져 넣은 개수가 <strong>5개, 9개, 4개, 6개</strong>일 때,
+        <ul>
+          <li>9개에서 2개를 4개에 주고, 1개를 5개에 주면 → <strong>6개, 6개, 6개, 6개</strong>로 고르게 됩니다!</li>
+          <li>이 "모두 한데 모았다가(합계) 사람 수만큼 똑같이 나누어 주기" 과정이 바로 평균 공식입니다.</li>
+        </ul>
+      </li>
+    </ul>
+    $$\text{평균} = \frac{\text{자료 값의 총합}}{\text{자료의 수}} = \frac{5 + 9 + 4 + 6}{4} = \frac{24}{4} = 6$$
+
+    <h3>② 의미 2: 자료를 대표하는 값 — 무게중심(균형점, Balance Point)</h3>
+    <p>
+      수직선(시소) 위에 각 자료의 위치마다 똑같은 무게의 추를 올려놓았을 때,
+      <strong>시소가 어느 쪽으로도 기울지 않고 완벽히 수평을 이루는 받침점(무게중심)</strong>이 바로 평균입니다!
+    </p>
+    <ul>
+      <li>위 자료 \((5,\, 9,\, 4,\, 6)\)에서 평균 \(6\)을 기준으로 좌우 거리의 합을 비교해 봅시다:
+        <ul>
+          <li>평균보다 작은 쪽(왼쪽) 거리 합: \((6 - 5) + (6 - 4) = 1 + 2 = \mathbf{3}\)</li>
+          <li>평균보다 큰 쪽(오른쪽) 거리 합: \((9 - 6) + (6 - 6) = 3 + 0 = \mathbf{3}\)</li>
+        </ul>
+      </li>
+      <li><strong>핵심 성질</strong>: 평균을 기준으로 <strong>모자라는 양의 합과 남는 양의 합은 항상 같습니다</strong>! (중3 통계 '편차의 합 = 0'의 직관적 뿌리!)</li>
+      <li><strong>가평균(기준수) 암산 응용</strong>: 시험 점수가 92, 95, 98, 91점일 때, 기준수를 90으로 잡으면 남은 양은 2, 5, 8, 1이고 이들의 평균은 \(\frac{16}{4} = 4\)이므로 전체 평균은 \(90 + 4 = \mathbf{94}\)점!</li>
+    </ul>
+
+    <div class="blockquote-title">예제 1 · 평균을 이용한 역문제(총합 구하기 &amp; 목표 평균 달성)</div>
+    <blockquote>
+      문제: 지우는 4번의 수학 단원평가에서 평균 85점을 받았습니다.<br>
+      5번째 평가까지 포함하여 전체 평균을 87점으로 올리려면, 5번째 평가에서 몇 점을 받아야 할까요?<br><br>
+      <strong>[풀이 1: 총합 공식 이용]</strong> (\(\text{총합} = \text{평균} \times \text{자료의 수}\))<br>
+      • 4회까지의 총점: \(85 \times 4 = 340\)(점)<br>
+      • 5회 평균 87점이 되기 위한 5회 총점: \(87 \times 5 = 435\)(점)<br>
+      • 5번째에 필요한 점수: \(435 - 340 = \mathbf{95}\)(점)<br><br>
+      <strong>[풀이 2: 평탄화(고르게 나누기) 직관 풀이!]</strong><br>
+      • 이미 치른 4회 시험의 평균(85점)을 모두 87점으로 끌어올리려면 각 회마다 \(+2\)점씩, 총 \(2 \times 4 = 8\)점을 나눠 주어야 합니다.<br>
+      • 5번째 시험 자체도 87점을 유지하면서 추가로 8점을 더 벌어야 하므로: \(87 + 8 = \mathbf{95}\)(점)!
+    </blockquote>
+
+    <h3>평균 활용 시 반드시 짚어야 할 2가지 주의점</h3>
+    <ul>
+      <li><strong>① 자료의 수가 다른 집단 비교</strong>: A 모둠 4명의 총점이 320점, B 모둠 5명의 총점이 385점일 때 총점은 B가 높지만, 평균은 A가 80점, B가 77점이므로 <strong>A 모둠의 성적이 더 우수</strong>합니다. 인원수가 다를 때는 총합이 아닌 <em>평균</em>으로 공정하게 비교합니다.</li>
+      <li><strong>② 자료에 '0'이 들어 있을 때</strong>: 4번 투호를 던져 넣은 개수가 4, 0, 5, 3일 때, 2번째 시도의 0도 엄연히 시행한 자료이므로 자료의 수는 3이 아니라 <strong>4</strong>입니다(\(\frac{4+0+5+3}{4} = 3\)개). 반면 시험에 결석하여 아예 치르지 않은 학생은 자료의 수에서 제외합니다!</li>
+    </ul>
+
+    <h2>평균의 한계: 이상치(극단값)에 민감한 특성</h2>
+    <p>
+      평균은 모든 자료 값을 전부 더해서 계산하기 때문에, 전체 흐름에서 동떨어진
+      <strong>극단적으로 크거나 작은 값(이상치, outlier)</strong>이 단 하나만 끼어들어도
+      평균이 그쪽으로 크게 끌려가 <strong>집단을 제대로 대표하지 못하는 한계</strong>가 있습니다.
+    </p>
+
+    <table class="striped last-td-left">
+      <caption>이상치(극단값) 1개가 평균을 어떻게 왜곡하는가? (5명의 주간 용돈 비교)</caption>
+      <thead>
+        <tr>
+          <th>모둠</th>
+          <th>5명의 용돈 자료 (원)</th>
+          <th>총합</th>
+          <th>평균</th>
+          <th>대푯값으로서의 적절성 해석</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A 모둠</td>
+          <td>4,000 · 5,000 · 5,000 · 5,000 · 6,000</td>
+          <td>25,000원</td>
+          <td><strong>5,000원</strong></td>
+          <td>대부분의 학생 용돈과 비슷하여 모둠을 매우 잘 대표함.</td>
+        </tr>
+        <tr>
+          <td>B 모둠</td>
+          <td>4,000 · 5,000 · 5,000 · 6,000 · <strong>80,000</strong></td>
+          <td>100,000원</td>
+          <td><strong>20,000원</strong></td>
+          <td>★ 5명 중 4명이 4,000~6,000원인데 평균 20,000원은 <strong>어느 누구도 대표하지 못함!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li><strong>실생활의 해결책</strong>: 체조·다이빙·피겨스케이팅 심사에서 <strong>최고점과 최저점을 제외하고 나머지 점수의 평균</strong>을 구하는 이유가 바로 극단적인 편파 판정(이상치)이 평균을 망가뜨리는 것을 막기 위함입니다!</li>
+      <li><strong>중3 통계 예고</strong>: B 모둠처럼 이상치가 클 때는 평균 대신 자료를 크기순으로 세웠을 때 한가운데에 있는 <em>중앙값</em>(5,000원)이나 가장 자주 나오는 <em>최빈값</em>(5,000원)이 훨씬 정직한 대푯값이 됩니다.</li>
+    </ul>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 평균의 '평탄화 vs 무게중심' 이중 의미와 0·이상치 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "4명이 각각 사탕을 5개, 9개, 4개, 6개씩 가지고 있어요. 공평하게 똑같이 나누어 가지려면 몇 개씩 가져야 할까요? 계산하기 전에 사탕을 직접 옮겨 볼까요?", "5명 중 4명이 용돈 5,000원인데 1명이 80,000원이라 평균이 20,000원이 나왔어요. 이 모둠은 보통 20,000원쯤 받는다고 말해도 될까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>자료에 0이 있을 때 0을 자료의 수에서 빼고 나누는 오류(\(4, 0, 5, 3\)의 평균을 \(12 \div 3 = 4\)로 계산)</em> → 원인: '0 = 없다'로 인식해 분모에서도 빼 버림 → 처방: "4경기 중 한 경기에서 0골을 넣었는데 그 경기를 아예 안 뛴 것처럼 빼고 평균을 내면 공정할까?"라는 스포츠 상황으로 즉시 교정한다. ② <em>평균을 구한 값이 반드시 원래 자료에 들어 있어야 한다거나, 항상 자연수로 떨어져야 한다는 오개념</em> → 처방: "1반 30명, 2반 31명의 평균은 \(30.5\)명"처럼 평균은 가상의 평탄화 수이므로 <strong>소수가 될 수 있고, 원래 자료에 없는 수가 나올 수 있음</strong>을 짚어 준다. ③ <em>두 집단의 평균의 평균을 무조건 단순 평균 내는 오류(인원수가 다를 때!)</em> → 심화 학생에게 4명 평균 80점 + 6명 평균 90점의 전체 평균이 85점이 아니라 86점임을 총합으로 검증시켜 주면 사고력이 크게 확장된다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: <strong>① 연결 큐브(쌓기나무) 높이 맞추기(평탄화) → ② 수평 저울/시소 받침점 찾기(무게중심) → ③ 공식 도출(\(\text{합} \div \text{개수}\)) → ④ 이상치 폭탄 실험(자료 1개만 10배 키우기)</strong> 순서로 전개하면 평균의 계산과 통계적 리터러시를 동시에 잡을 수 있다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 4학년 막대그래프(막대 높이를 평평하게 깎아 채우는 시각적 평균!) ↔ 5-2 6단원 평균 ↔ 중3 대푯값(평균·중앙값·최빈값)과 산포도(편차·분산·표준편차).</li>
+        <li><strong>수업·평가 주의점</strong>: 단순 평균 계산 반복보다 <strong>"평균이 주어진 상황에서 빠진 자료 1개 역추적", "이상치가 있을 때 평균의 적절성을 비판적으로 판단하기", "두 모둠 중 누가 더 잘했는지 평균을 근거로 주장하기"</strong> 문항을 적극 출제한다.</li>
+      </ul>
+    </details>
+
+    <h2>일이 일어날 가능성과 수직선 표현(0 ~ 1/2 ~ 1)</h2>
+    <p>
+      우리 주변에는 "내일 비가 올까?", "주사위를 굴려 짝수가 나올까?"처럼 결과를 미리 확신할 수 없는 불확실한 일이 많습니다.
+      어떤 일이 일어날 수 있는 정도를 <em>가능성</em>이라고 하며, 5학년 2학기에서는 가능성을
+      <strong>① 말(언어)</strong>과 <strong>② 수(수직선 위 \(0\), \(\frac{1}{2}\), \(1\))</strong>로 표현하고 비교하는 법을 배웁니다.
+    </p>
+
+    <h3>① 가능성의 5단계 언어 표현과 수직선(\(0 \sim \frac{1}{2} \sim 1\)) 대응</h3>
+    <div class="img-box">
+      <div class="svg-scroll-wrap">
+        <svg viewBox="0 0 680 205" width="660" height="199" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="가능성의 수직선 0에서 1/2을 거쳐 1까지의 표현">
+          <rect x="0" y="0" width="680" height="205" fill="#ffffff" />
+          <g font-family="sans-serif">
+            <!-- Gradient-like segment bar -->
+            <line x1="70" y1="88" x2="610" y2="88" stroke="#cbd5e0" stroke-width="8" stroke-linecap="round" />
+            <line x1="70" y1="88" x2="340" y2="88" stroke="rgba(197,48,48,0.35)" stroke-width="8" stroke-linecap="round" />
+            <line x1="340" y1="88" x2="610" y2="88" stroke="rgba(47,133,90,0.35)" stroke-width="8" stroke-linecap="round" />
+
+            <!-- Key points: 0, 1/4 region, 1/2, 3/4 region, 1 -->
+            <circle cx="70" cy="88" r="8" fill="#c53030" />
+            <circle cx="205" cy="88" r="6" fill="#dd6b20" />
+            <circle cx="340" cy="88" r="8" fill="#2b6cb0" />
+            <circle cx="475" cy="88" r="6" fill="#319795" />
+            <circle cx="610" cy="88" r="8" fill="#2f855a" />
+
+            <!-- Numbers above -->
+            <text x="70" y="64" text-anchor="middle" font-size="16" font-weight="700" fill="#c53030">0</text>
+            <text x="205" y="64" text-anchor="middle" font-size="12" fill="#dd6b20">0과 1/2 사이</text>
+            <text x="340" y="64" text-anchor="middle" font-size="16" font-weight="700" fill="#2b6cb0">1/2</text>
+            <text x="475" y="64" text-anchor="middle" font-size="12" fill="#319795">1/2과 1 사이</text>
+            <text x="610" y="64" text-anchor="middle" font-size="16" font-weight="700" fill="#2f855a">1</text>
+
+            <!-- Language labels -->
+            <text x="70" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#c53030">불가능하다</text>
+            <text x="205" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dd6b20">~아닐 것 같다</text>
+            <text x="340" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0">반반이다</text>
+            <text x="475" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#319795">~일 것 같다</text>
+            <text x="610" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#2f855a">확실하다</text>
+
+            <!-- Concrete examples below -->
+            <g font-size="11" fill="#444" text-anchor="middle">
+              <text x="70" y="122">주사위 눈 7</text>
+              <text x="70" y="139">빨강만 있는 주머니</text>
+              <text x="70" y="155">에서 파랑 꺼내기</text>
+
+              <text x="205" y="122">주사위 눈 1</text>
+              <text x="205" y="139">파랑 1 · 빨강 3 중</text>
+              <text x="205" y="155">파랑 꺼내기</text>
+
+              <text x="340" y="122">동전 그림 면</text>
+              <text x="340" y="139">주사위 짝수 눈</text>
+              <text x="340" y="155">파랑 3 · 빨강 3</text>
+
+              <text x="475" y="122">주사위 2 이상</text>
+              <text x="475" y="139">파랑 3 · 빨강 1 중</text>
+              <text x="475" y="155">파랑 꺼내기</text>
+
+              <text x="610" y="122">해가 동쪽에서 뜸</text>
+              <text x="610" y="139">주사위 6 이하 눈</text>
+              <text x="610" y="155">파랑만 있는 주머니</text>
+            </g>
+
+            <!-- Middle school bridge footer -->
+            <rect x="70" y="172" width="540" height="24" rx="5" fill="#ebf8ff" stroke="#90cdf4" stroke-width="1" />
+            <text x="340" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e4e8c">중2 확률 연계: 모든 사건의 확률 p는 항상 0 ≤ p ≤ 1 (0% ~ 100%) 범위의 수!</text>
+          </g>
+        </svg>
+      </div>
+      <span class="caption">일이 일어날 가능성의 5단계 언어 표현과 수직선 \(0 \sim \frac{1}{2} \sim 1\) 대응 및 중2 확률 연계</span>
+    </div>
+
+    <h3>② 가능성 비교의 핵심 원리: '개수'가 아니라 '전체 대비 비율'!</h3>
+    <div class="blockquote-title">예제 2 · 구슬 주머니 가능성 비교 (개수 함정 주의!)</div>
+    <blockquote>
+      문제: 파란 구슬을 꺼내면 이기는 게임에서 어느 주머니가 더 유리할까요?<br>
+      • 주머니 A: 파란 구슬 <strong>2개</strong>, 빨간 구슬 2개 (전체 4개)<br>
+      • 주머니 B: 파란 구슬 <strong>3개</strong>, 빨간 구슬 7개 (전체 10개)<br><br>
+      ❌ 흔한 오개념: "주머니 B에 파란 구슬이 3개로 A(2개)보다 더 많으니 B가 유리하다!"<br>
+      ✅ 바른 판단: 전체 구슬 수에 대한 파란 구슬의 <strong>비율</strong>을 비교해야 합니다.<br>
+      &nbsp;&nbsp;&nbsp;• 주머니 A: 전체 4개 중 2개 ⇒ 딱 절반이므로 <strong>반반(\(\frac{1}{2}\))</strong>!<br>
+      &nbsp;&nbsp;&nbsp;• 주머니 B: 전체 10개 중 3개 ⇒ 절반(5개)보다 훨씬 적으므로 <strong>~아닐 것 같다(\(\frac{3}{10} &lt; \frac{1}{2}\))</strong>!<br>
+      ∴ <strong>주머니 A가 파란 구슬을 꺼낼 가능성이 더 높습니다!</strong>
+    </blockquote>
+
+    <h3>③ '도박사의 오류' 바로잡기 &amp; 중2 확률과의 위계 연계</h3>
+    <p>
+      동전을 3번 연속 던졌더니 모두 앞면이 나왔습니다. 4번째 던질 때는 뒷면이 나올 가능성이 더 커질까요?
+      <strong>아닙니다!</strong> 동전은 앞서 무엇이 나왔는지 기억하지 못하므로, 4번째 시행에서도 앞면과 뒷면이 나올 가능성은 여전히 똑같이 <strong>반반(\(\frac{1}{2}\))</strong>입니다.
+    </p>
+
+    <table class="striped last-td-left">
+      <caption>초등 5-2 '가능성' ↔ 6-1 '비와 비율' ↔ 중2 '확률' 위계 연계표</caption>
+      <thead>
+        <tr>
+          <th>학년·단원</th>
+          <th>표현 방식</th>
+          <th>핵심 내용</th>
+          <th>연결 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>5-2 평균과 가능성</strong></td>
+          <td>언어 5단계 + 수직선(\(0, \frac{1}{2}, 1\))</td>
+          <td>불가능·반반·확실 직관화, 회전판·주머니·주사위 가능성 비교</td>
+          <td>아직 정식 경우의 수 공식을 쓰지 않고 <strong>크기 감각과 공평성</strong>을 형성</td>
+        </tr>
+        <tr>
+          <td>6-1 비와 비율</td>
+          <td>분수·소수·백분율(%)</td>
+          <td>기준량(전체)에 대한 비교하는 양(부분)의 비율 정량화</td>
+          <td>주머니 A(\(50\%\)) vs 주머니 B(\(30\%\))를 정확한 수치로 비교 가능해짐</td>
+        </tr>
+        <tr>
+          <td>중2 경우의 수와 확률</td>
+          <td>확률 공식 \(P(A)\)</td>
+          <td>\(P(A) = \frac{\text{사건 } A\text{의 경우의 수}}{\text{모든 경우의 수}}\), \(0 \le P(A) \le 1\), 여사건 \(1 - P(A)\)</td>
+          <td>5-2의 \(0\)(절대 일어나지 않음)과 \(1\)(반드시 일어남)이 <strong>확률의 공리적 범위</strong>로 직결!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 가능성의 비율 직관, 도박사의 오류와 중2 확률 가교</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "동전을 10번 던지면 무조건 앞면이 딱 5번, 뒷면이 딱 5번 나올까요? 만약 5번 연속 앞면이 나왔다면 6번째에는 뒷면이 나올 가능성이 더 높아질까요?", "파란 구슬이 2개 들어 있는 주머니 A(전체 4개)와 3개 들어 있는 주머니 B(전체 10개) 중 어디서 뽑고 싶나요? 왜 그렇게 생각했나요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>가능성이 \(\frac{1}{2}\)이면 2번 던져 반드시 1번은 나온다는 '소수의 법칙' 오개념</em> → 처방: 학급 전체가 짝과 함께 동전을 10번씩 던져 칠판에 결과를 모아 본다. 개인 기록은 7:3, 4:6처럼 제각각이지만, 학급 전체 250회 결과를 합치면 거의 절반(\(50\%\))에 가까워짐을 체험시켜 <strong>이론적 가능성과 개별 시행 결과의 차이</strong>를 자연스럽게 깨닫게 한다. ② <em>유리한 개수만 보고 전체 개수를 무시하는 오류(예제 2)</em> → 처방: 회전판 색칠 비율과 구슬 주머니를 나란히 대응시켜 "파랑 칸이 반보다 큰지 작은지" 전체 대비 비율로 비교하는 시각적 기준(\(\frac{1}{2}\) 벤치마크!)을 세워 준다. ③ <em>'확실하다'와 '~일 것 같다'의 혼동("내일 해가 뜬다" vs "우리 반에서 오늘 지각생이 없을 것 같다")</em> → 처방: 단 하나의 반례라도 일어날 여지가 있으면 \(1\)이 아니라 '\(\frac{1}{2}\)과 \(1\) 사이'임을 구분시킨다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판에 커다란 <strong>"가능성 온도계(0 ~ 1/2 ~ 1 수직선)"</strong>를 가로로 길게 그린 뒤, 학생들이 직접 만든 사건 포스트잇("오늘 급식에 밥이 나올 가능성", "주사위에서 7이 나올 가능성", "가위바위보에서 이길 가능성")을 자기 생각에 맞는 위치에 붙이고 왜 그 자리인지 토론하는 활동이 몰입도가 매우 높다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 5-1 분수 크기 비교(특히 \(\frac{1}{2}\)과의 크기 비교!) ↔ 5-2 6단원 가능성 ↔ 6-1 비와 비율·백분율 ↔ 중2 경우의 수와 확률(\(0 \le p \le 1\)) ↔ 고교 확률과 통계(독립시행·큰 수의 법칙).</li>
+        <li><strong>수업·평가 주의점</strong>: 초등 5학년 수준에서 중2식 경우의 수(순열·조합·복잡한 분수 확률 \(\frac{5}{36}\) 등)를 미리 공식화해 가르치지 않도록 선을 지킨다. 대신 <strong>\(0\), \(\frac{1}{2}\), \(1\) 세 기준점을 정확히 짚고, 두 상황의 가능성을 공정하게 비교·설계하는 활동</strong>(예: "두 사람이 공평하게 이기는 회전판·주사위 규칙 만들기")에 초점을 맞춘다.</li>
+      </ul>
+    </details>
+
+  </article>
 </body>
 
 </html>

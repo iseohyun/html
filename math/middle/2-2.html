@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords" content="중등수학, 중2수학, iseohyun">
+  <meta keywords="중등수학, 중2수학, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>2학년 2학기: 중등수학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(43, 108, 176, 0.35);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 6px;
+      color: #1e4e8c;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+      color: #b91c1c;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(47, 133, 90, 0.35);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 6px;
+      color: #22543d;
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .proof-box > strong:first-child {
+      color: #90cdf4;
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .warn-box > strong:first-child {
+      color: #feb2b2;
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .formula-box > strong:first-child {
+      color: #9ae6b4;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box"><strong>작성 중(상세 초안)</strong> · 2022 개정 교육과정 중학교 2학년 2학기 수학 상세 초안입니다.</div>
+
+    <p>
+      중학교 2학년 2학기는 한국 수학 교육과정 전체에서 <strong>수학적 사고방식의 패러다임이 결정적으로 전환되는 분기점</strong>입니다.
+      초등학교부터 중학교 1학년까지 도형을 '자로 재고, 각도기로 측정하고, 종이를 접어 관찰하는(귀납·직관)' 방식으로 다뤘다면,
+      2학년 2학기에서는 <strong>정의(Definition)와 이미 알려진 참인 명제(삼각형 합동·평행선 성질)만으로 새로운 도형의 성질을 빈틈없이 끌어내는 연역적 증명(Deductive Proof)</strong>의 세계로 처음 진입합니다.
+      특히 2022 개정 수학과 교육과정에서는 중학교 2학년 도형 영역에 <strong>'증명'</strong>이라는 용어를 다시 정식 도입하여 논리적 추론의 엄밀함과 아름다움을 강조합니다.
+      이어서 <strong>사각형의 포함 계층과 등적변형</strong>, 중학 기하의 핵심 도구인 <strong>도형의 닮음과 피타고라스 정리</strong>를 완성하고,
+      마지막 단원에서 <strong>경우의 수와 확률</strong>을 통해 불확실한 현상을 수학적으로 계량화하는 기초를 다집니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 중학교 2학년 2학기 전체 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>대단원</th>
+          <th>영역</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 증명·정리</th>
+          <th>후속 단원 직결 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 삼각형의 성질</strong></td>
+          <td>도형과 측정</td>
+          <td><var>9수03-09</var> <var>9수03-10</var></td>
+          <td>연역적 증명 입문, 이등변삼각형 성질과 역, 직각삼각형 합동(RHA·RHS), 외심 vs 내심</td>
+          <td>중2-2 사각형·닮음, 중3 원주각·접선, 고등 도형의 방정식</td>
+        </tr>
+        <tr>
+          <td><strong>2. 사각형의 성질</strong></td>
+          <td>도형과 측정</td>
+          <td><var>9수03-11</var></td>
+          <td>평행사변형(정의 1→성질 3→조건 5), 직사각형·마름모·정사각형·등변사다리꼴, 포함 계층도, 등적변형</td>
+          <td>중2-2 중점연결정리·유클리드 증명, 고등 명제와 조건(필요·충분조건)</td>
+        </tr>
+        <tr>
+          <td><strong>3. 도형의 닮음과 피타고라스 정리</strong></td>
+          <td>도형과 측정</td>
+          <td><var>9수03-12</var> <var>9수03-13</var> <var>9수03-14</var> <var>9수03-15</var></td>
+          <td>닮음비·넓이비(\(m^2:n^2\))·부피비(\(m^3:n^3\)), SSS·SAS·AA 닮음, 직각삼각형 4종 공식, 평행선·각의 이등분선·중점연결정리, 무게중심, 피타고라스 3대 증명·역·예각/둔각 판별</td>
+          <td>중3 제곱근·삼각비·원의 성질, 고등 좌표평면 내분·외분·두 점 사이 거리</td>
+        </tr>
+        <tr>
+          <td><strong>4. 경우의 수와 확률</strong></td>
+          <td>자료와 가능성</td>
+          <td><var>9수04-05</var> <var>9수04-06</var></td>
+          <td>합의 법칙 vs 곱의 법칙, 줄 세우기 vs 대표 뽑기, 수학적 확률 vs 통계적 확률(큰 수의 법칙), 여사건(\(1-p\)), 확률의 덧셈·곱셈·복원/비복원 추출</td>
+          <td>고등 공통수학1 경우의 수(순열·조합), 확률과 통계(조건부확률·독립시행)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 삼각형의 성질 -->
+    <!-- ===================================================================== -->
+    <h1>삼각형의 성질</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>9수03-09</var> <var>9수03-10</var></span>
+      <ul>
+        <li><strong>초등 4학년 2학기 삼각형</strong>: 변의 길이에 따른 분류(이등변삼각형·정삼각형)와 각의 크기에 따른 분류(예각·직각·둔각삼각형), 종이접기를 통한 이등변삼각형의 대칭성 관찰.</li>
+        <li><strong>중학교 1학년 2학기 기본 도형과 평행선</strong>: 맞꼭지각의 크기는 같다. 두 직선이 평행하면 동위각과 엇각의 크기가 각각 같으며, 그 역도 성립한다.</li>
+        <li><strong>중학교 1학년 2학기 작도와 합동</strong>: 삼각형의 합동 조건 3가지 — <strong>SSS 합동</strong>(세 변), <strong>SAS 합동</strong>(두 변과 끼인각), <strong>ASA 합동</strong>(한 변과 양 끝각). 선분의 수직이등분선과 각의 이등분선의 기본 작도.</li>
+        <li><strong>중학교 1학년 2학기 평면도형의 성질</strong>: 삼각형 세 내각의 합은 \(180^\circ\)이며, 한 외각의 크기는 그와 이웃하지 않는 두 내각의 크기의 합과 같다.</li>
+      </ul>
+    </div>
+
+    <h2>연역적 증명의 첫 관문 — 정의 · 성질(정리) · 역(Converse)</h2>
+    <p>
+      초등학교에서 학생들은 이등변삼각형 종이를 반으로 접어 두 밑각이 겹쳐지는 것을 보고 "두 밑각의 크기가 같다"고 배웠습니다.
+      그런데 종이 100장을 접어 확인해도 101번째 종이에서도 성립한다는 보장은 없습니다. 게다가 자나 각도기로 잰 측정값에는 늘 미세한 오차가 따릅니다.
+      그래서 수학에서는 <strong>단 하나의 예외도 없이 모든 이등변삼각형에 대해 영원히 참임을 논리적으로 보증하는 절차</strong>, 즉 <strong>증명(Proof)</strong>을 사용합니다.
+    </p>
+    <p>
+      증명을 시작하기 전에 반드시 구분해야 할 세 가지 개념이 있습니다. 이 구분이 흔들리면 "정의로 성질을 증명해야 하는데 성질로 성질을 증명하는" <strong>순환논리</strong>에 빠집니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>증명의 3대 뼈대: 정의 · 성질(정리) · 역 비교</caption>
+      <thead>
+        <tr>
+          <th>개념</th>
+          <th>역할과 의미</th>
+          <th>이등변삼각형 예시</th>
+          <th>증명 필요 여부</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>정의 (Definition)</strong></td>
+          <td>용어의 뜻을 명확하게 약속한 출발점. 단 하나로 규정한다.</td>
+          <td><em>두 변의 길이가 같은 삼각형</em>을 이등변삼각형이라 한다.</td>
+          <td>약속이므로 증명하지 않음 (출발점)</td>
+        </tr>
+        <tr>
+          <td><strong>성질 · 정리 (Theorem)</strong></td>
+          <td>정의와 이미 참으로 밝혀진 사실(합동·평행선 등)에서 연역적으로 이끌어 낸 참인 명제.</td>
+          <td>이등변삼각형의 <em>두 밑각의 크기는 같다.</em><br>(가정: \(\overline{AB}=\overline{AC}\) → 결론: \(\angle B = \angle C\))</td>
+          <td><strong>반드시 증명해야 함</strong></td>
+        </tr>
+        <tr>
+          <td><strong>역 (Converse)</strong></td>
+          <td>명제 "\(p\)이면 \(q\)이다"에서 가정(\(p\))과 결론(\(q\))을 맞바꾼 명제("\(q\)이면 \(p\)이다").</td>
+          <td><em>두 내각의 크기가 같은 삼각형은 이등변삼각형이다.</em><br>(가정: \(\angle B = \angle C\) → 결론: \(\overline{AB}=\overline{AC}\))</td>
+          <td>원래 명제가 참이어도 역은 거짓일 수 있으므로 <strong>별도로 증명</strong>해야 함</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>중2 기하 증명 서술 4단계 표준 템플릿</strong>
+      <ol>
+        <li><strong>가정과 결론 분리</strong>: 문제에서 주어진 조건(사용해도 되는 무기)과 보여야 할 목표(아직 쓰면 안 되는 것!)를 구분한다.</li>
+        <li><strong>보조선 긋기</strong>: 두 삼각형을 만들어 내기 위해 각의 이등분선, 중선, 수선, 평행선 등 적절한 보조선을 긋는다.</li>
+        <li><strong>합동·평행 근거 제시</strong>: 삼각형의 합동 조건(SSS·SAS·ASA·RHA·RHS)을 3가지 근거(변/각의 등식과 이유)와 함께 명시한다. 이때 <strong>대응 꼭짓점 순서</strong>를 정확히 맞춘다.</li>
+        <li><strong>대응 요소로 결론 도출</strong>: 합동인 두 도형에서 대응변의 길이 또는 대응각의 크기가 같음을 선언하여 증명을 닫는다.</li>
+      </ol>
+    </div>
+
+    <h2>이등변삼각형의 성질과 역의 증명</h2>
+    <p>
+      \(\overline{AB} = \overline{AC}\)인 이등변삼각형 \(ABC\)에서 길이가 같은 두 변이 이루는 각 \(\angle A\)를 <strong>꼭지각</strong>,
+      꼭지각의 대변 \(\overline{BC}\)를 <strong>밑변</strong>, 밑변의 양 끝 각 \(\angle B, \angle C\)를 <strong>밑각</strong>이라 부릅니다.
+      (주의: '밑변'은 그림에서 아래쪽에 놓인 변이 아니라 <em>꼭지각을 마주 보는 변</em>을 뜻하므로, 삼각형이 옆으로 누워 있어도 길이가 다른 한 변이 밑변입니다.)
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 265" width="680" height="265" role="img" aria-label="이등변삼각형의 성질 증명과 역 증명 비교 도식">
+        <rect x="0" y="0" width="680" height="265" fill="#ffffff" />
+        <!-- Left: Property 1 & 2 (SAS) -->
+        <text x="165" y="24" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 성질 1·2 증명 (보조선: ∠A의 이등분선)</text>
+        <g transform="translate(30, 38)">
+          <polygon points="135,15 35,180 235,180" fill="#eef6fd" stroke="#2b6cb0" stroke-width="2.2" />
+          <line x1="135" y1="15" x2="135" y2="180" stroke="#c53030" stroke-width="2" stroke-dasharray="6,4" />
+          <!-- Equal sides tick marks -->
+          <line x1="78" y1="93" x2="92" y2="101" stroke="#2b6cb0" stroke-width="2.2" />
+          <line x1="192" y1="93" x2="178" y2="101" stroke="#2b6cb0" stroke-width="2.2" />
+          <!-- Equal half-angles at A -->
+          <path d="M 118,43 A 32,32 0 0,0 135,47" fill="none" stroke="#c53030" stroke-width="2" />
+          <path d="M 135,47 A 32,32 0 0,0 152,43" fill="none" stroke="#c53030" stroke-width="2" />
+          <circle cx="127" cy="53" r="2.2" fill="#c53030" />
+          <circle cx="143" cy="53" r="2.2" fill="#c53030" />
+          <!-- Resulting right angle & equal base halves -->
+          <rect x="135" y="166" width="14" height="14" fill="none" stroke="#2f855a" stroke-width="1.8" />
+          <line x1="82" y1="173" x2="82" y2="187" stroke="#2f855a" stroke-width="2" />
+          <line x1="87" y1="173" x2="87" y2="187" stroke="#2f855a" stroke-width="2" />
+          <line x1="183" y1="173" x2="183" y2="187" stroke="#2f855a" stroke-width="2" />
+          <line x1="188" y1="173" x2="188" y2="187" stroke="#2f855a" stroke-width="2" />
+          <!-- Base angles -->
+          <path d="M 60,180 A 25,25 0 0,0 48,159" fill="none" stroke="#2f855a" stroke-width="2" />
+          <path d="M 210,180 A 25,25 0 0,1 222,159" fill="none" stroke="#2f855a" stroke-width="2" />
+          <!-- Labels -->
+          <text x="135" y="8" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">A</text>
+          <text x="20" y="185" font-size="14" font-weight="bold" fill="#222">B</text>
+          <text x="242" y="185" font-size="14" font-weight="bold" fill="#222">C</text>
+          <text x="135" y="198" font-size="14" font-weight="bold" text-anchor="middle" fill="#c53030">D</text>
+          <text x="135" y="218" font-size="12" text-anchor="middle" fill="#222">△ABD ≡ △ACD (SAS 합동)</text>
+        </g>
+
+        <!-- Divider -->
+        <line x1="340" y1="18" x2="340" y2="250" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Right: Converse (ASA) -->
+        <text x="510" y="24" font-size="14" font-weight="bold" text-anchor="middle" fill="#22543d">② 역(조건) 증명 (∠B = ∠C ⇒ AB = AC)</text>
+        <g transform="translate(375, 38)">
+          <polygon points="135,15 35,180 235,180" fill="#f0faf4" stroke="#2f855a" stroke-width="2.2" />
+          <line x1="135" y1="15" x2="135" y2="180" stroke="#c53030" stroke-width="2" stroke-dasharray="6,4" />
+          <!-- Given base angles -->
+          <path d="M 60,180 A 25,25 0 0,0 48,159" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+          <path d="M 210,180 A 25,25 0 0,1 222,159" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+          <!-- Angle bisector at A -->
+          <path d="M 118,43 A 32,32 0 0,0 135,47" fill="none" stroke="#c53030" stroke-width="2" />
+          <path d="M 135,47 A 32,32 0 0,0 152,43" fill="none" stroke="#c53030" stroke-width="2" />
+          <!-- Induced angles at D -->
+          <path d="M 118,180 A 17,17 0 0,1 135,163" fill="none" stroke="#805ad5" stroke-width="2" />
+          <path d="M 152,180 A 17,17 0 0,0 135,163" fill="none" stroke="#805ad5" stroke-width="2" />
+          <text x="116" y="164" font-size="11" fill="#805ad5" font-weight="bold">★</text>
+          <text x="144" y="164" font-size="11" fill="#805ad5" font-weight="bold">★</text>
+          <!-- Labels -->
+          <text x="135" y="8" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">A</text>
+          <text x="20" y="185" font-size="14" font-weight="bold" fill="#222">B</text>
+          <text x="242" y="185" font-size="14" font-weight="bold" fill="#222">C</text>
+          <text x="135" y="198" font-size="14" font-weight="bold" text-anchor="middle" fill="#c53030">D</text>
+          <text x="135" y="218" font-size="12" text-anchor="middle" fill="#222">∠ADB = ∠ADC 유도 → △ABD ≡ △ACD (ASA)</text>
+        </g>
+      </svg>
+      <div class="caption">이등변삼각형의 정방향 성질은 SAS 합동으로, 역(두 내각이 같으면 이등변)은 내각의 합으로 ∠ADB = ∠ADC를 먼저 끌어낸 뒤 ASA 합동으로 증명한다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 1 · 이등변삼각형의 두 성질 (SAS 합동)</strong>
+      <p><strong>[가정]</strong> \(\triangle ABC\)에서 \(\overline{AB} = \overline{AC}\)이다.</p>
+      <p><strong>[결론]</strong> ① \(\angle B = \angle C\) (두 밑각의 크기는 같다), ② 꼭지각 \(\angle A\)의 이등분선은 밑변 \(\overline{BC}\)를 수직이등분한다.</p>
+      <ol>
+        <li>꼭지각 \(\angle A\)의 이등분선을 그어 밑변 \(\overline{BC}\)와 만나는 점을 \(D\)라 하자.</li>
+        <li>\(\triangle ABD\)와 \(\triangle ACD\)에서
+          <ul>
+            <li>\(\overline{AB} = \overline{AC}\) (가정)</li>
+            <li>\(\angle BAD = \angle CAD\) (보조선 작도: 각의 이등분선)</li>
+            <li>\(\overline{AD}\)는 공통변</li>
+          </ul>
+        </li>
+        <li>따라서 두 변의 길이와 그 끼인각의 크기가 각각 같으므로 \(\triangle ABD \equiv \triangle ACD\) (<strong>SAS 합동</strong>).</li>
+        <li><strong>(성질 1 완성)</strong> 합동인 두 삼각형의 대응각이므로 \(\angle B = \angle C\).</li>
+        <li><strong>(성질 2 완성)</strong> 대응변이므로 \(\overline{BD} = \overline{CD}\) (이등분). 또한 대응각이므로 \(\angle ADB = \angle ADC\)이고, 평각이므로 \(\angle ADB + \angle ADC = 180^\circ\)이다. 따라서 \(\angle ADB = \angle ADC = 90^\circ\), 즉 \(\overline{AD} \perp \overline{BC}\) (수직). \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>논리적 순서 주의: 왜 수선의 발을 내리는 보조선은 여기서 쓰면 안 될까?</strong>
+      <p>
+        이등변삼각형의 성질을 처음 증명할 때 "점 \(A\)에서 \(\overline{BC}\)에 수선 \(\overline{AH}\)를 내리면 RHS 합동이다"라고 쓰는 학생이 많습니다.
+        그러나 뒤 절에서 보겠지만 <strong>RHS 합동 조건 자체가 이등변삼각형의 성질(두 밑각이 같다)을 이용해 증명</strong>됩니다!
+        아직 증명하지 않은 도구를 미리 끌어다 쓰면 순환논리(닭이 먼저냐 달걀이 먼저냐)에 빠집니다.
+        따라서 중1 합동 조건만으로 닫히는 <strong>꼭지각의 이등분선(SAS 합동)</strong> 또는 <strong>밑변의 중점 연결(SSS 합동)</strong>을 사용해야 엄밀한 연역 체계가 완성됩니다.
+      </p>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 2 · 이등변삼각형이 되는 조건 — 성질 1의 역 (ASA 합동)</strong>
+      <p><strong>[가정]</strong> \(\triangle ABC\)에서 \(\angle B = \angle C\)이다.</p>
+      <p><strong>[결론]</strong> \(\overline{AB} = \overline{AC}\) (즉, \(\triangle ABC\)는 이등변삼각형이다).</p>
+      <ol>
+        <li>\(\angle A\)의 이등분선을 그어 \(\overline{BC}\)와 만나는 점을 \(D\)라 하자.</li>
+        <li>삼각형 세 내각의 합은 \(180^\circ\)이므로, \(\angle B = \angle C\)이고 \(\angle BAD = \angle CAD\)이면 남은 한 각도 자동으로 같다:
+          $$ \angle ADB = 180^\circ - (\angle B + \angle BAD) = 180^\circ - (\angle C + \angle CAD) = \angle ADC $$
+        </li>
+        <li>이제 \(\triangle ABD\)와 \(\triangle ACD\)에서 ① \(\overline{AD}\)는 공통변, ② \(\angle BAD = \angle CAD\), ③ \(\angle ADB = \angle ADC\)이므로 \(\triangle ABD \equiv \triangle ACD\) (<strong>ASA 합동</strong>).</li>
+        <li>합동인 두 삼각형의 대응변이므로 \(\overline{AB} = \overline{AC}\)이다. \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 1 · 종이테이프 접기와 이등변삼각형 찾기 (단골 유형)</strong>
+      <p>폭이 일정한 직사각형 모양의 종이테이프를 선분 \(\overline{BC}\)를 접는 선으로 하여 접었다. \(\angle ABC = 62^\circ\)일 때 \(\angle ACB\)의 크기를 구하고, \(\triangle ABC\)가 어떤 삼각형인지 밝히시오.</p>
+      <p><strong>[풀이]</strong></p>
+      <ol>
+        <li>종이를 접었으므로 접힌 각과 원래 각이 같다: \(\angle ABC = \angle DBC = 62^\circ\) (여기서 \(D\)는 접히기 전 \(A\)에 대응하는 방향의 직선 위 점).</li>
+        <li>종이테이프의 위아래 테두리는 서로 평행하므로 <strong>엇각</strong>의 크기가 같다: \(\angle ACB = \angle DBC = 62^\circ\).</li>
+        <li>따라서 \(\angle ABC = \angle ACB = 62^\circ\)이므로, <strong>두 내각의 크기가 같은 삼각형의 성질(역)</strong>에 의해 \(\overline{AB} = \overline{AC}\)인 <strong>이등변삼각형</strong>이다. (꼭지각 \(\angle BAC = 180^\circ - 2 \times 62^\circ = 56^\circ\).)</li>
+      </ol>
+      <strong>예제 2 · 외각을 이용한 연속 이등변삼각형 각도 추적</strong>
+      <p>반직선 \(OX, OY\) 사이에 \(\overline{OA} = \overline{AB} = \overline{BC} = \overline{CD}\)가 되도록 점 \(A, C\)를 \(OX\) 위에, 점 \(B, D\)를 \(OY\) 위에 지그재그로 잡았다. \(\angle AOB = x\)라 할 때, \(\angle DCE\) (외각)의 크기를 \(x\)로 나타내시오.</p>
+      <p><strong>[풀이]</strong> 삼각형의 한 외각 = 이웃하지 않는 두 내각의 합을 연쇄 적용한다.</p>
+      <ul>
+        <li>\(\triangle OAB\): \(\overline{OA} = \overline{AB} \Rightarrow \angle OBA = x\). 외각 \(\angle BAC = x + x = 2x\).</li>
+        <li>\(\triangle ABC\): \(\overline{AB} = \overline{BC} \Rightarrow \angle ACB = 2x\). 이제 <strong>큰 삼각형 \(\triangle OBC\)</strong>의 외각을 보면 \(\angle CBD = \angle BOC + \angle BCO = x + 2x = 3x\)! (흔한 실수: \(\triangle ABC\)의 외각으로 \(2x+2x=4x\)라고 쓰면 틀림!)</li>
+        <li>\(\triangle BCD\): \(\overline{BC} = \overline{CD} \Rightarrow \angle BDC = 3x\). 큰 삼각형 \(\triangle OCD\)의 외각은 \(\angle DCE = x + 3x = 4x\).</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 연역적 증명 입문과 이등변삼각형 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "자로 길이를 재어 보고 각도기로 재면 '같아 보인다'고 할 수 있는데, 만약 \(59.999^\circ\)와 \(60.001^\circ\)라면 눈으로 구분할 수 있을까요?", "이등변삼각형의 '뜻(정의)'은 두 변이 같다는 것뿐인데, 아무도 약속하지 않은 '두 밑각이 같다'는 사실은 도대체 어디에서 튀어나왔을까요?", "종이를 반으로 접을 때 생기는 접는 선을 수학에서는 어떤 보조선이라고 부를 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>결론을 가정으로 끌어다 쓰는 순환논리</strong>: 두 밑각이 같음을 증명하라고 하면 "\(\triangle ABD\)와 \(\triangle ACD\)에서 \(\angle B = \angle C\)이므로..."라고 적어 버립니다. 처방으로 칠판 왼쪽에 <code>[사용 가능 카드: AB=AC, 보조선]</code>, 오른쪽에 <code>[잠겨 있는 목표 카드: ∠B=∠C]</code>를 붙여 두고, 잠긴 카드는 마지막 줄에만 열 수 있음을 게임 규칙처럼 각인시킵니다. ② <strong>연속 이등변삼각형 외각 실수</strong>: 예제 2에서 \(\angle CBD\)를 \(4x\)로 구하는 오류가 압도적으로 많습니다. 점 \(B\)에서의 외각이 어느 직선의 연장선인지 색분필로 \(\triangle OBC\) 전체를 감싸 보여 주어 \(x + 2x = 3x\)임을 눈으로 확인시킵니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 1단계 종이접기 관찰(동기 부여) → 2단계 접는 선을 '꼭지각의 이등분선'이라는 수학 언어로 번역 → 3단계 SAS 합동 3줄 판서(조건 옆 괄호 안에 반드시 근거 표기: <code>(가정)</code>, <code>(작도)</code>, <code>(공통)</code>) → 4단계 역 명제 증명 시 "SAS를 써 보려니 \(\overline{AB}=\overline{AC}\)가 잠겨 있네? 그럼 각 2개와 변 1개(ASA)로 가자!"라고 전략 선택 과정을 소리 내어 모델링합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1-2 SSS·SAS·ASA 합동 조건과 평행선의 엇각을 실전에 첫 투입하는 단원입니다. 여기서 익힌 "보조선→합동→대응변/각" 패턴은 직각삼각형 RHS 증명, 외심·내심, 평행사변형, 유클리드 피타고라스 증명까지 2학기 전체를 관통합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 처음부터 백지 증명을 요구하면 대다수 학생이 증명 자체를 포기합니다. <strong>빈칸 채우기 증명 → 순서 배열하기 → 보조선 힌트 주고 서술하기 → 완전 서술</strong>의 4단계 스캐폴딩(scaffolding)으로 난이도를 단계적으로 올리세요. 또한 2022 개정 교육과정에서는 이등변삼각형에서 '증명' 용어를 자연스럽게 도입하도록 안내하고 있으므로, 기계적 형식 암기보다는 '왜 참인지 남을 설득하는 논리적 글쓰기'로 접근시키는 것이 바람직합니다.</li>
+      </ul>
+    </details>
+
+    <h2>직각삼각형의 합동 조건 (RHA · RHS) 유도와 각의 이등분선 성질</h2>
+    <p>
+      일반 삼각형이 합동이 되려면 변과 각의 조건이 3개 필요합니다(SSS, SAS, ASA).
+      그런데 <strong>직각삼각형</strong>은 이미 한 각이 \(90^\circ\)(<strong>R</strong>ight angle)로 고정되어 있습니다.
+      여기에 <strong>빗변의 길이(H</strong>ypotenuse<strong>)</strong>가 같다는 조건이 주어지면, 나머지 조건은 <strong>단 1개만 추가</strong>되어도 두 직각삼각형은 반드시 합동이 됩니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 280" width="680" height="280" role="img" aria-label="직각삼각형 RHA와 RHS 합동 유도 및 SSA 반례">
+        <rect x="0" y="0" width="680" height="280" fill="#ffffff" />
+        <!-- Part 1: RHA -->
+        <text x="115" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① RHA 합동 → ASA 환원</text>
+        <g transform="translate(18, 40)">
+          <polygon points="15,125 15,25 100,125" fill="#eef6fd" stroke="#2b6cb0" stroke-width="2" />
+          <rect x="15" y="113" width="12" height="12" fill="none" stroke="#222" stroke-width="1.5" />
+          <line x1="52" y1="70" x2="62" y2="80" stroke="#c53030" stroke-width="2.2" />
+          <path d="M 78,125 A 22,22 0 0,1 86,108" fill="none" stroke="#2f855a" stroke-width="2" />
+          <path d="M 15,50 A 25,25 0 0,0 31,44" fill="none" stroke="#805ad5" stroke-width="2" stroke-dasharray="3,2" />
+          <text x="5" y="20" font-size="12" font-weight="bold" fill="#222">A</text>
+          <text x="104" y="130" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="5" y="138" font-size="12" font-weight="bold" fill="#222">C</text>
+          <text x="20" y="64" font-size="10" fill="#805ad5" font-weight="bold">90°-B</text>
+
+          <polygon points="122,125 122,25 207,125" fill="#eef6fd" stroke="#2b6cb0" stroke-width="2" />
+          <rect x="122" y="113" width="12" height="12" fill="none" stroke="#222" stroke-width="1.5" />
+          <line x1="159" y1="70" x2="169" y2="80" stroke="#c53030" stroke-width="2.2" />
+          <path d="M 185,125 A 22,22 0 0,1 193,108" fill="none" stroke="#2f855a" stroke-width="2" />
+          <path d="M 122,50 A 25,25 0 0,0 138,44" fill="none" stroke="#805ad5" stroke-width="2" stroke-dasharray="3,2" />
+          <text x="112" y="20" font-size="12" font-weight="bold" fill="#222">D</text>
+          <text x="210" y="130" font-size="12" font-weight="bold" fill="#222">E</text>
+          <text x="112" y="138" font-size="12" font-weight="bold" fill="#222">F</text>
+          <text x="100" y="166" font-size="11.5" text-anchor="middle" fill="#222">∠A = 90° - ∠B = ∠D</text>
+          <text x="100" y="184" font-size="11.5" text-anchor="middle" fill="#1e4e8c" font-weight="bold">⇒ 빗변 + 양 끝각 (ASA!)</text>
+        </g>
+
+        <line x1="242" y1="15" x2="242" y2="265" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Part 2: RHS -->
+        <text x="372" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="#22543d">② RHS 합동 → 맞붙여 이등변삼각형!</text>
+        <g transform="translate(262, 40)">
+          <polygon points="110,20 22,135 110,135" fill="#f0faf4" stroke="#2f855a" stroke-width="2" />
+          <polygon points="110,20 198,135 110,135" fill="#e6fffa" stroke="#2f855a" stroke-width="2" />
+          <line x1="110" y1="20" x2="110" y2="135" stroke="#c53030" stroke-width="2.4" />
+          <!-- Right angles summing to 180 -->
+          <rect x="98" y="123" width="12" height="12" fill="none" stroke="#222" stroke-width="1.5" />
+          <rect x="110" y="123" width="12" height="12" fill="none" stroke="#222" stroke-width="1.5" />
+          <!-- Hypotenuse marks -->
+          <line x1="60" y1="73" x2="72" y2="82" stroke="#2b6cb0" stroke-width="2.2" />
+          <line x1="160" y1="73" x2="148" y2="82" stroke="#2b6cb0" stroke-width="2.2" />
+          <!-- Base angles equal -->
+          <path d="M 46,135 A 24,24 0 0,0 36,116" fill="none" stroke="#c53030" stroke-width="2" />
+          <path d="M 174,135 A 24,24 0 0,1 184,116" fill="none" stroke="#c53030" stroke-width="2" />
+          <text x="110" y="12" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">A (D)</text>
+          <text x="10" y="140" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="204" y="140" font-size="12" font-weight="bold" fill="#222">E</text>
+          <text x="110" y="152" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#c53030">C (F): 90°+90°=180°</text>
+          <text x="110" y="172" font-size="11.5" text-anchor="middle" fill="#222">AB = AE ⇒ 이등변 ⇒ ∠B = ∠E</text>
+          <text x="110" y="190" font-size="11.5" text-anchor="middle" fill="#22543d" font-weight="bold">⇒ RHA 합동 성립!</text>
+        </g>
+
+        <line x1="495" y1="15" x2="495" y2="265" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Part 3: SSA Counterexample -->
+        <text x="588" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="#c53030">③ 주의: 일반 SSA는 반례 존재!</text>
+        <g transform="translate(508, 45)">
+          <line x1="12" y1="130" x2="152" y2="130" stroke="#444" stroke-width="1.8" />
+          <line x1="12" y1="130" x2="92" y2="30" stroke="#2b6cb0" stroke-width="2.2" />
+          <!-- Circle arc from A(92,30) with radius 104 -->
+          <path d="M 48,125 A 104,104 0 0,0 144,125" fill="none" stroke="#ccc" stroke-width="1.3" stroke-dasharray="4,3" />
+          <!-- Two possible third sides of equal length -->
+          <line x1="92" y1="30" x2="62" y2="130" stroke="#c53030" stroke-width="2.2" />
+          <line x1="92" y1="30" x2="122" y2="130" stroke="#2f855a" stroke-width="2.2" />
+          <path d="M 38,130 A 26,26 0 0,0 28,110" fill="none" stroke="#2b6cb0" stroke-width="2" />
+          <text x="92" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">A</text>
+          <text x="4" y="143" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="56" y="146" font-size="12" font-weight="bold" fill="#c53030">C₁</text>
+          <text x="118" y="146" font-size="12" font-weight="bold" fill="#2f855a">C₂</text>
+          <text x="80" y="170" font-size="11" text-anchor="middle" fill="#222">AB, ∠B, AC₁=AC₂ 같아도</text>
+          <text x="80" y="187" font-size="11" text-anchor="middle" fill="#c53030" font-weight="bold">△ABC₁ ≠ △ABC₂ (비합동!)</text>
+        </g>
+      </svg>
+      <div class="caption">RHA는 ASA로, RHS는 직각끼리 맞붙여 만든 이등변삼각형을 통해 RHA로 유도한다. 반면 일반 삼각형의 SSA는 두 개의 서로 다른 삼각형이 그려질 수 있다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 3 · 직각삼각형의 RHA 합동과 RHS 합동 유도</strong>
+      <p><strong>[1] RHA 합동 (빗변의 길이와 한 예각의 크기가 각각 같을 때)</strong></p>
+      <p>두 직각삼각형 \(\triangle ABC, \triangle DEF\)에서 \(\angle C = \angle F = 90^\circ\), \(\overline{AB} = \overline{DE}\) (빗변), \(\angle B = \angle E\)라 하자.</p>
+      <ol>
+        <li>삼각형 세 내각의 합은 \(180^\circ\)이므로 나머지 예각은 \(\angle A = 90^\circ - \angle B = 90^\circ - \angle E = \angle D\)이다.</li>
+        <li>따라서 한 변(\(\overline{AB} = \overline{DE}\))과 그 양 끝각(\(\angle A = \angle D,\; \angle B = \angle E\))이 각각 같으므로 \(\triangle ABC \equiv \triangle DEF\) (<strong>ASA 합동</strong>). \(\blacksquare\)</li>
+      </ol>
+      <p><strong>[2] RHS 합동 (빗변의 길이와 다른 한 변의 길이가 각각 같을 때)</strong></p>
+      <p>두 직각삼각형 \(\triangle ABC, \triangle DEF\)에서 \(\angle C = \angle F = 90^\circ\), \(\overline{AB} = \overline{DE}\) (빗변), \(\overline{AC} = \overline{DF}\)라 하자.</p>
+      <ol>
+        <li>\(\triangle DEF\)를 뒤집어 길이가 같은 변 \(\overline{DF}\)를 \(\overline{AC}\)에 완전히 포개어 붙이자(점 \(D\)가 \(A\)에, 점 \(F\)가 \(C\)에 일치).</li>
+        <li>이때 \(\angle ACB + \angle ACE = 90^\circ + 90^\circ = 180^\circ\)이므로, 세 점 \(B, C, E\)는 <strong>한 직선 위</strong>에 놓여 하나의 큰 삼각형 \(\triangle ABE\)를 이룬다. (만약 직각이 아니었다면 일직선이 되지 않아 삼각형이 깨진다!)</li>
+        <li>\(\overline{AB} = \overline{AE}\)이므로 \(\triangle ABE\)는 <strong>이등변삼각형</strong>이고, 이등변삼각형의 성질에 의해 두 밑각이 같다: \(\angle B = \angle E\).</li>
+        <li>이제 두 직각삼각형 \(\triangle ABC, \triangle DEF\)는 빗변과 한 예각이 같으므로 <strong>RHA 합동</strong>이다. \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>일반 삼각형 합동 조건(중1) vs 직각삼각형 합동 조건(중2) 종합 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>합동 조건</th>
+          <th>필요 조건</th>
+          <th>핵심 주의사항 및 함정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>일반 삼각형</td>
+          <td><strong>SSS · SAS · ASA</strong></td>
+          <td>변·각 총 3개 (SAS는 반드시 끼인각)</td>
+          <td><strong>AAA</strong>는 닮음일 뿐 합동 아님. <strong>SSA</strong>는 반례 존재!</td>
+        </tr>
+        <tr>
+          <td>직각삼각형</td>
+          <td><strong>RHA</strong></td>
+          <td>직각(R) + <strong>빗변(H)</strong> + 한 예각(A)</td>
+          <td>빗변이 아닌 다른 변과 예각이면 일반 <strong>ASA</strong>로 귀결됨</td>
+        </tr>
+        <tr>
+          <td>직각삼각형</td>
+          <td><strong>RHS</strong></td>
+          <td>직각(R) + <strong>빗변(H)</strong> + 다른 한 변(S)</td>
+          <td>직각을 낀 두 변이 같으면 RHS가 아니라 일반 <strong>SAS 합동</strong>!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>핵심 응용 · 각의 이등분선의 성질과 그 역 (내심의 열쇠!)</strong>
+      <ul>
+        <li><strong>성질 (정방향)</strong>: 각의 이등분선 위의 한 점 \(P\)에서 그 각을 이루는 두 변 \(OX, OY\)에 내린 수선의 발을 \(A, B\)라 하면 \(\overline{PA} = \overline{PB}\)이다.<br>
+        <em>증명</em>: \(\triangle OPA\)와 \(\triangle OPB\)에서 \(\angle OAP = \angle OBP = 90^\circ\)(R), \(\overline{OP}\) 공통(H), \(\angle AOP = \angle BOP\)(A) → <strong>RHA 합동</strong> → \(\overline{PA} = \overline{PB}\).</li>
+        <li><strong>역</strong>: 각을 이루는 두 변 \(OX, OY\)에서 같은 거리에 있는 점 \(P\)(\(\overline{PA} = \overline{PB},\; \overline{PA}\perp OX,\; \overline{PB}\perp OY\))는 그 각의 이등분선 위에 있다.<br>
+        <em>증명</em>: \(\triangle OPA\)와 \(\triangle OPB\)에서 \(\angle OAP = \angle OBP = 90^\circ\)(R), \(\overline{OP}\) 공통(H), \(\overline{PA} = \overline{PB}\)(S) → <strong>RHS 합동</strong> → \(\angle AOP = \angle BOP\).</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 3 · 정사각형/직각이등변삼각형 꼭짓점 통과 직선 (초빈출 RHA 유형)</strong>
+      <p>\(\angle C = 90^\circ,\; \overline{AC} = \overline{BC}\)인 직각이등변삼각형 \(ABC\)의 꼭짓점 \(C\)를 지나는 직선 \(l\)에 두 꼭짓점 \(A, B\)에서 내린 수선의 발을 각각 \(D, E\)라 하자. \(\overline{AD} = 5\text{ cm},\; \overline{BE} = 8\text{ cm}\)일 때 선분 \(\overline{DE}\)의 길이를 구하시오.</p>
+      <p><strong>[풀이]</strong></p>
+      <ol>
+        <li>\(\angle ACD = \bullet,\; \angle BCE = \times\)라 하면, \(\angle ACB = 90^\circ\)이고 직선 \(l\)이 평각(\(180^\circ\))이므로 \(\bullet + \times = 90^\circ\).</li>
+        <li>직각삼각형 \(\triangle ADC\)에서도 두 예각의 합이 \(90^\circ\)이므로 \(\angle CAD + \bullet = 90^\circ \Rightarrow \angle CAD = \times = \angle BCE\).</li>
+        <li>\(\triangle ADC\)와 \(\triangle CEB\)에서 \(\angle D = \angle E = 90^\circ\)(R), \(\overline{AC} = \overline{CB}\)(H), \(\angle CAD = \angle BCE\)(A) → <strong>RHA 합동</strong>!</li>
+        <li>대응변이므로 \(\overline{DC} = \overline{EB} = 8\text{ cm}\), \(\overline{CE} = \overline{AD} = 5\text{ cm}\). 따라서 \(\overline{DE} = \overline{DC} + \overline{CE} = 8 + 5 = 13\text{ cm}\).</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · RHA·RHS 합동 조건과 SSA 오개념 교정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "중1 때 두 변과 끼인각이 아닌 각(SSA)은 합동 조건이 안 된다고 배웠죠? 그런데 왜 직각삼각형에서는 빗변과 다른 한 변, 즉 직각(R)-빗변(H)-변(S)인 SSA 형태가 합동이 될까요?", "직각삼각형 두 개에서 직각을 낀 두 변이 각각 \(3\text{ cm}, 4\text{ cm}\)로 같다면 이건 RHS 합동일까요, SAS 합동일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>직각삼각형이면 무조건 RHA/RHS를 적는 오류</strong>: 직각을 낀 두 변이 같은 경우(SAS)나 빗변이 아닌 변과 예각이 같은 경우(ASA)에도 습관적으로 'RHS', 'RHA'라고 적습니다. 처방으로 R·H·A·S 약자의 뜻(<strong>H = Hypotenuse = 빗변</strong>)을 강조하여 "빗변이 같다는 보장이 없으면 H를 절대 쓸 수 없다!"라는 1초 체크 규칙을 세워 줍니다. ② <strong>RHS 증명에서 두 직각이 \(180^\circ\)를 이루는 의미를 놓침</strong>: \(\angle C + \angle F = 180^\circ\)가 아니면 세 점 \(B, C, E\)가 꺾여서 큰 삼각형 자체가 생기지 않음을, 예각 \(70^\circ\) 두 개를 맞붙인 모형(\(140^\circ\)로 꺾인 사각형!)과 비교해 보여 주면 학생들 눈이 번쩍 뜨입니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 예제 3처럼 \(90^\circ\)를 사이에 두고 두 직각삼각형이 기대어 있는 도형은 중2 기하와 3단원 닮음, 피타고라스 정리(가필드 증명)까지 수십 번 재등장하는 '국민 보조선 구조'입니다. 판서할 때 각에 숫자 대신 <strong>동그라미(\(\bullet\))와 엑스(\(\times\))</strong>를 써서 \(\bullet + \times = 90^\circ\) 각도 이동을 시연하면 초보자도 10초 안에 합동을 발견합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 1-2의 이등변삼각형 성질이 RHS 증명의 재료가 되고, RHA·RHS 합동이 곧바로 1-4의 <strong>외심·내심 존재성 증명</strong>과 2단원 마름모/직사각형 성질 증명에 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 각의 이등분선 성질(정방향 = RHA, 역 = RHS)은 별개의 공식처럼 외우게 하지 말고, 바로 다음 차시 '내심'을 도입할 때 "아! 어제 증명한 그 성질 덕분에 세 각의 이등분선이 한 점에서 만나는구나!" 하고 연결되도록 수업 시퀀스를 촘촘히 설계하세요.</li>
+      </ul>
+    </details>
+
+    <h2>삼각형의 외심(Circumcenter) vs 내심(Incenter) 완벽 비교</h2>
+    <p>
+      삼각형의 세 꼭짓점을 모두 지나는 원을 <strong>외접원</strong>, 그 중심을 <strong>외심(\(O\))</strong>이라 하고,
+      삼각형의 세 변에 모두 접하는 원을 <strong>내접원</strong>, 그 중심을 <strong>내심(\(I\))</strong>이라 합니다.
+      중학교 2학년 2학기 1단원에서 가장 시험 출제 비중이 높으면서도 학생들이 두 개념을 가장 많이 뒤섞어 혼동하는 핵심 주제이므로,
+      <strong>존재성 증명 → 위치 → 각도 성질 → 넓이/접선 응용</strong>의 4단계로 완전히 대비하여 체화해야 합니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 330" width="680" height="330" role="img" aria-label="외심의 위치 3가지와 외심 대 내심 각도 및 넓이 구조 비교">
+        <rect x="0" y="0" width="680" height="330" fill="#ffffff" />
+        <!-- Row 1: Circumcenter positions (Acute / Right / Obtuse) -->
+        <text x="340" y="20" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e4e8c">외심(O)의 위치: 삼각형의 모양에 따라 내부 · 빗변의 중점 · 외부로 이동!</text>
+
+        <!-- Acute -->
+        <g transform="translate(22, 32)">
+          <circle cx="90" cy="68" r="56" fill="none" stroke="#90cdf4" stroke-width="1.6" stroke-dasharray="4,3" />
+          <polygon points="82,13 38,88 144,82" fill="#eef6fd" fill-opacity="0.55" stroke="#2b6cb0" stroke-width="2" />
+          <line x1="90" y1="68" x2="82" y2="13" stroke="#c53030" stroke-width="1.4" stroke-dasharray="3,2" />
+          <line x1="90" y1="68" x2="38" y2="88" stroke="#c53030" stroke-width="1.4" stroke-dasharray="3,2" />
+          <line x1="90" y1="68" x2="144" y2="82" stroke="#c53030" stroke-width="1.4" stroke-dasharray="3,2" />
+          <circle cx="90" cy="68" r="3.5" fill="#c53030" />
+          <text x="98" y="66" font-size="12" font-weight="bold" fill="#c53030">O</text>
+          <text x="90" y="142" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">예각삼각형: 내부</text>
+        </g>
+
+        <!-- Right -->
+        <g transform="translate(248, 32)">
+          <circle cx="92" cy="68" r="56" fill="none" stroke="#90cdf4" stroke-width="1.6" stroke-dasharray="4,3" />
+          <polygon points="36,68 148,68 62,21" fill="#eef6fd" fill-opacity="0.55" stroke="#2b6cb0" stroke-width="2" />
+          <!-- Right angle at top (62,21) -->
+          <path d="M 55,34 L 68,40 L 74,27" fill="none" stroke="#222" stroke-width="1.4" />
+          <line x1="92" y1="68" x2="62" y2="21" stroke="#c53030" stroke-width="1.8" stroke-dasharray="3,2" />
+          <circle cx="92" cy="68" r="4" fill="#c53030" />
+          <text x="92" y="84" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">O (빗변 중점)</text>
+          <text x="64" y="64" font-size="10" fill="#c53030">R</text>
+          <text x="120" y="64" font-size="10" fill="#c53030">R</text>
+          <text x="82" y="45" font-size="10" fill="#c53030">R</text>
+          <text x="92" y="142" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">직각삼각형: 빗변의 중점 ★</text>
+        </g>
+
+        <!-- Obtuse -->
+        <g transform="translate(476, 32)">
+          <circle cx="90" cy="70" r="54" fill="none" stroke="#90cdf4" stroke-width="1.6" stroke-dasharray="4,3" />
+          <polygon points="44,40 96,17 142,56" fill="#eef6fd" fill-opacity="0.55" stroke="#2b6cb0" stroke-width="2" />
+          <line x1="90" y1="70" x2="44" y2="40" stroke="#c53030" stroke-width="1.3" stroke-dasharray="3,2" />
+          <line x1="90" y1="70" x2="96" y2="17" stroke="#c53030" stroke-width="1.3" stroke-dasharray="3,2" />
+          <line x1="90" y1="70" x2="142" y2="56" stroke="#c53030" stroke-width="1.3" stroke-dasharray="3,2" />
+          <circle cx="90" cy="70" r="3.5" fill="#c53030" />
+          <text x="90" y="86" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">O (외부)</text>
+          <text x="90" y="142" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">둔각삼각형: 외부</text>
+        </g>
+
+        <line x1="20" y1="184" x2="660" y2="184" stroke="#ddd" stroke-width="1.5" />
+
+        <!-- Row 2: Angle & Area Comparison (Circumcenter vs Incenter) -->
+        <!-- Left: Circumcenter angle BOC = 2A -->
+        <g transform="translate(30, 194)">
+          <text x="145" y="14" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">외심 각도: ∠BOC = 2∠A</text>
+          <polygon points="145,28 50,115 240,115" fill="#eef6fd" stroke="#2b6cb0" stroke-width="2" />
+          <circle cx="145" cy="83" r="3.5" fill="#c53030" />
+          <line x1="145" y1="83" x2="145" y2="28" stroke="#c53030" stroke-width="1.6" />
+          <line x1="145" y1="83" x2="50" y2="115" stroke="#c53030" stroke-width="1.6" />
+          <line x1="145" y1="83" x2="240" y2="115" stroke="#c53030" stroke-width="1.6" />
+          <line x1="145" y1="83" x2="145" y2="122" stroke="#c53030" stroke-width="1.2" stroke-dasharray="3,2" />
+          <text x="145" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">A</text>
+          <text x="38" y="120" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="246" y="120" font-size="12" font-weight="bold" fill="#222">C</text>
+          <text x="154" y="81" font-size="12" font-weight="bold" fill="#c53030">O</text>
+          <text x="133" y="54" font-size="11" fill="#2b6cb0">a</text>
+          <text x="152" y="54" font-size="11" fill="#2f855a">b</text>
+          <text x="72" y="106" font-size="11" fill="#2b6cb0">a</text>
+          <text x="210" y="106" font-size="11" fill="#2f855a">b</text>
+          <text x="128" y="104" font-size="11" font-weight="bold" fill="#c53030">2a</text>
+          <text x="151" y="104" font-size="11" font-weight="bold" fill="#c53030">2b</text>
+        </g>
+
+        <line x1="340" y1="194" x2="340" y2="322" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Right: Incenter angle BIC = 90 + A/2 & Area S = 1/2 r (a+b+c) -->
+        <g transform="translate(365, 194)">
+          <text x="145" y="14" font-size="13" font-weight="bold" text-anchor="middle" fill="#22543d">내심 각도: ∠BIC = 90° + ½∠A · 넓이 3분할</text>
+          <polygon points="145,25 45,116 245,116" fill="#f0faf4" stroke="#2f855a" stroke-width="2" />
+          <circle cx="145" cy="84" r="32" fill="#e6fffa" fill-opacity="0.6" stroke="#2f855a" stroke-width="1.8" />
+          <circle cx="145" cy="84" r="3.5" fill="#c53030" />
+          <!-- Lines to vertices -->
+          <line x1="145" y1="84" x2="145" y2="25" stroke="#c53030" stroke-width="1.5" />
+          <line x1="145" y1="84" x2="45" y2="116" stroke="#c53030" stroke-width="1.5" />
+          <line x1="145" y1="84" x2="245" y2="116" stroke="#c53030" stroke-width="1.5" />
+          <!-- Radii to sides -->
+          <line x1="145" y1="84" x2="145" y2="116" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="3,2" />
+          <line x1="145" y1="84" x2="122" y2="62" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="3,2" />
+          <line x1="145" y1="84" x2="168" y2="62" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="3,2" />
+          <text x="145" y="21" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">A</text>
+          <text x="33" y="120" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="251" y="120" font-size="12" font-weight="bold" fill="#222">C</text>
+          <text x="153" y="83" font-size="12" font-weight="bold" fill="#c53030">I</text>
+          <text x="150" y="106" font-size="11" font-weight="bold" fill="#2b6cb0">r</text>
+          <text x="125" y="75" font-size="11" font-weight="bold" fill="#2b6cb0">r</text>
+          <text x="160" y="75" font-size="11" font-weight="bold" fill="#2b6cb0">r</text>
+          <text x="145" y="131" font-size="11" text-anchor="middle" fill="#22543d" font-weight="bold">S = ½ar + ½br + ½cr = ½r(a+b+c)</text>
+        </g>
+      </svg>
+      <div class="caption">외심은 삼각형의 모양에 따라 내부·빗변의 중점·외부로 이동하며 ∠BOC = 2∠A가 성립한다. 내심은 항상 내부에 놓이며 3분할 넓이 공식 S = ½r(a+b+c)을 낳는다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 4 · 외심과 내심의 존재성 및 핵심 공식 증명</strong>
+      <p><strong>[A] 외심(세 변의 수직이등분선의 교점) 존재성</strong></p>
+      <ol>
+        <li>\(\overline{AB}\)의 수직이등분선과 \(\overline{BC}\)의 수직이등분선의 교점을 \(O\)라 하자.</li>
+        <li>\(\overline{AB}\)의 수직이등분선 위에서는 두 직각삼각형이 <strong>SAS 합동</strong>이므로 \(\overline{OA} = \overline{OB}\). 같은 이유로 \(\overline{OB} = \overline{OC}\).</li>
+        <li>따라서 \(\overline{OA} = \overline{OC}\)이므로, 점 \(O\)에서 \(\overline{AC}\)에 수선의 발 \(F\)를 내리면 \(\triangle OAF \equiv \triangle OCF\) (<strong>RHS 합동</strong>) → \(\overline{AF} = \overline{CF}\). 즉 \(\overline{AC}\)의 수직이등분선도 반드시 \(O\)를 지난다!</li>
+      </ol>
+      <p><strong>[B] 내심(세 내각의 이등분선의 교점) 존재성</strong></p>
+      <ol>
+        <li>\(\angle B\)의 이등분선과 \(\angle C\)의 이등분선의 교점을 \(I\)라 하고, \(I\)에서 세 변에 내린 수선의 발을 \(D, E, F\)라 하자.</li>
+        <li>각의 이등분선 성질(<strong>RHA 합동</strong>)에 의해 \(\overline{ID} = \overline{IF}\)이고 \(\overline{ID} = \overline{IE}\)이므로 \(\overline{IE} = \overline{IF} (= r)\).</li>
+        <li>이제 각의 이등분선 성질의 역(<strong>RHS 합동</strong>)에 의해 점 \(I\)는 \(\angle A\)의 이등분선 위에 있다. 즉 세 내각의 이등분선은 한 점 \(I\)에서 만나며, \(I\)를 중심으로 반지름 \(r\)인 원은 세 변에 모두 접한다!</li>
+      </ol>
+      <p><strong>[C] 각도 공식과 넓이 공식</strong></p>
+      <ul>
+        <li><strong>외심 각도 (\(\angle BOC = 2\angle A\))</strong>: \(\overline{OA}=\overline{OB}=\overline{OC}\)이므로 \(\triangle OAB, \triangle OAC\)는 이등변삼각형이다. \(\angle OAB = \angle OBA = a,\; \angle OAC = \angle OCA = b\)라 하고 \(\overline{AO}\)의 연장선을 그으면, 외각 성질로 \(\angle BOC = 2a + 2b = 2(a+b) = 2\angle A\).</li>
+        <li><strong>내심 각도 (\(\angle BIC = 90^\circ + \frac{1}{2}\angle A\))</strong>: 세 내각의 반을 \(x = \frac{1}{2}\angle A,\; y = \frac{1}{2}\angle B,\; z = \frac{1}{2}\angle C\)라 하면 \(x + y + z = 90^\circ\). 따라서 \(\triangle IBC\)에서
+          $$ \angle BIC = 180^\circ - (y + z) = 180^\circ - (90^\circ - x) = 90^\circ + x = 90^\circ + \frac{1}{2}\angle A $$
+        </li>
+        <li><strong>내접원과 넓이 공식</strong>: 내심 \(I\)에서 세 꼭짓점을 연결해 \(\triangle ABC\)를 3개로 쪼개면 높이가 모두 내접원 반지름 \(r\)이다.
+          $$ S = \triangle IBC + \triangle ICA + \triangle IAB = \frac{1}{2}ar + \frac{1}{2}br + \frac{1}{2}cr = \frac{1}{2}r(a + b + c) $$
+        </li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>삼각형의 외심(O) vs 내심(I) 완벽 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>외심 (Circumcenter, \(O\))</th>
+          <th>내심 (Incenter, \(I\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>정의</strong></td>
+          <td>외접원(세 꼭짓점을 지나는 원)의 중심</td>
+          <td>내접원(세 변에 모두 접하는 원)의 중심</td>
+        </tr>
+        <tr>
+          <td><strong>작도 (교점)</strong></td>
+          <td><strong>세 변의 수직이등분선</strong>의 교점</td>
+          <td><strong>세 내각의 이등분선</strong>의 교점</td>
+        </tr>
+        <tr>
+          <td><strong>같은 거리 대상</strong></td>
+          <td><strong>세 꼭짓점</strong>까지의 거리가 같다 (\(\overline{OA}=\overline{OB}=\overline{OC}=R\))</td>
+          <td><strong>세 변</strong>까지의 거리가 같다 (\(\overline{ID}=\overline{IE}=\overline{IF}=r\))</td>
+        </tr>
+        <tr>
+          <td><strong>합동인 작은 삼각형 3쌍</strong></td>
+          <td><strong>변을 끼고 마주 보는 쌍</strong> (\(\triangle OAD \equiv \triangle OBD\) 등, SAS/RHS)</td>
+          <td><strong>꼭짓점을 끼고 붙어 있는 쌍</strong> (\(\triangle IAF \equiv \triangle IAE\) 등, RHA/RHS)</td>
+        </tr>
+        <tr>
+          <td><strong>삼각형 내부/외부 위치</strong></td>
+          <td>예각: 내부 / <strong>직각: 빗변의 중점</strong> / <strong>둔각: 외부</strong></td>
+          <td>예각·직각·둔각 무관하게 <strong>항상 내부</strong></td>
+        </tr>
+        <tr>
+          <td><strong>이등변삼각형에서의 위치</strong></td>
+          <td>꼭지각의 이등분선(=밑변의 수직이등분선) 위</td>
+          <td>꼭지각의 이등분선 위 (외심과 같은 선상에 놓임)</td>
+        </tr>
+        <tr>
+          <td><strong>정삼각형에서의 관계</strong></td>
+          <td colspan="2">외심 \(O\)와 내심 \(I\)(그리고 3단원 무게중심 \(G\))가 <strong>완벽히 한 점에서 일치</strong>하며, \(R = 2r\).</td>
+        </tr>
+        <tr>
+          <td><strong>반각 합 공식</strong></td>
+          <td>\(\angle x + \angle y + \angle z = 90^\circ\) (같은 각이 <em>변의 양 끝</em>에 쌍으로 배치)</td>
+          <td>\(\angle x + \angle y + \angle z = 90^\circ\) (같은 각이 <em>한 꼭짓점</em>에 쌍으로 배치)</td>
+        </tr>
+        <tr>
+          <td><strong>중심각 공식</strong></td>
+          <td>\(\angle BOC = 2\angle A\) (단, \(O\)와 \(A\)가 같은 쪽에 있는 예각 기준; 둔각 시 우각)</td>
+          <td>\(\angle BIC = 90^\circ + \frac{1}{2}\angle A\) (언제나 둔각!)</td>
+        </tr>
+        <tr>
+          <td><strong>핵심 응용 공식</strong></td>
+          <td>직각삼각형 빗변 중점 \(M \Rightarrow \overline{MA}=\overline{MB}=\overline{MC}=R\)</td>
+          <td>넓이 \(S = \frac{1}{2}r(a+b+c)\), 접선의 길이 \(x+y=c,\; y+z=a,\; z+x=b\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>예제 4 · 직각삼각형에서 외접원 반지름 \(R\)과 내접원 반지름 \(r\) 동시에 구하기 (최고 빈출)</strong>
+      <p>세 변의 길이가 \(\overline{AB} = 6\text{ cm},\; \overline{BC} = 8\text{ cm},\; \overline{CA} = 10\text{ cm}\)이고 \(\angle B = 90^\circ\)인 직각삼각형 \(ABC\)의 외접원 반지름 \(R\)과 내접원 반지름 \(r\)을 구하시오.</p>
+      <p><strong>[풀이]</strong></p>
+      <ol>
+        <li><strong>외접원 반지름 \(R\)</strong>: 직각삼각형의 외심은 빗변 \(\overline{CA}\)의 중점이므로 \(R = \frac{10}{2} = 5\text{ cm}\).</li>
+        <li><strong>내접원 반지름 \(r\) — 방법 1 (넓이 공식)</strong>: \(\triangle ABC\)의 넓이는 \(\frac{1}{2} \times 6 \times 8 = 24\text{ cm}^2\). 한편 \(S = \frac{1}{2}r(6+8+10) = 12r\)이므로 \(12r = 24 \Rightarrow r = 2\text{ cm}\).</li>
+        <li><strong>내접원 반지름 \(r\) — 방법 2 (접선 길이 공식)</strong>: 직각 꼭짓점 \(B\) 주변에 한 변이 \(r\)인 정사각형이 생기므로 두 접선의 길이는 각각 \(6-r\), \(8-r\)이고, 이 둘의 합이 빗변 \(10\)과 같다: \((6-r) + (8-r) = 10 \Rightarrow r = \frac{6+8-10}{2} = 2\text{ cm}\).</li>
+      </ol>
+      <strong>예제 5 · 내심을 지나 밑변에 평행한 선분의 둘레 길이</strong>
+      <p>\(\triangle ABC\)의 내심 \(I\)를 지나고 \(\overline{BC}\)에 평행한 직선이 \(\overline{AB}, \overline{AC}\)와 만나는 점을 각각 \(D, E\)라 하자. \(\overline{AB} = 9\text{ cm},\; \overline{AC} = 7\text{ cm}\)일 때 \(\triangle ADE\)의 둘레의 길이를 구하시오.</p>
+      <p><strong>[풀이]</strong> 내심이므로 \(\angle DBI = \angle IBC\), 평행선의 엇각이므로 \(\angle DIB = \angle IBC\). 따라서 \(\angle DBI = \angle DIB\)가 되어 \(\triangle DBI\)는 이등변삼각형(\(\overline{DB} = \overline{DI}\))이다. 마찬가지로 \(\overline{EC} = \overline{EI}\). 그러므로
+      $$ (\triangle ADE\text{의 둘레}) = \overline{AD} + (\overline{DI} + \overline{IE}) + \overline{AE} = (\overline{AD} + \overline{DB}) + (\overline{AE} + \overline{EC}) = \overline{AB} + \overline{AC} = 9 + 7 = 16\text{ cm} $$
+      (놀랍게도 밑변 \(\overline{BC}\)의 길이가 주어지지 않아도 둘레가 정확히 결정된다!)</p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 외심과 내심의 완벽 구분과 직각삼각형 외심·넓이 공식 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "세 마을 \(A, B, C\)에서 똑같은 거리에 소방서를 지으려면 어디에 세워야 할까요?(외심)", "반대로 세 직선 도로 \(AB, BC, CA\)에서 똑같은 거리에 버스 환승센터를 지으려면 어디에 세워야 할까요?(내심)", "삼각형이 납작한 둔각삼각형일 때도 세 마을에서 같은 거리에 있는 점은 삼각형 안에 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>외심과 내심의 작도선·성질 뒤바꾸기</strong>: 암기 키워드로 외심은 <strong>"외(바깥) → 꼭짓점(바깥 점) → 변의 수직이등분선"</strong>, 내심은 <strong>"내(안) → 내각(안쪽 각)의 이등분선 → 변까지의 거리"</strong>로 어근을 연결해 기억하게 합니다. ② <strong>둔각삼각형에서 \(\angle BOC = 2\angle A\) 적용 오류</strong>: \(\angle A = 110^\circ\)일 때 \(\angle BOC = 220^\circ\)라고 답해 버리는 실수가 잦습니다. 이때 \(220^\circ\)는 반사각(우각)이고, 삼각형 안쪽의 둔각 \(\angle BOC\)는 \(360^\circ - 220^\circ = 140^\circ\)임을 그림과 함께 반드시 짚어 주세요. ③ <strong>내심에서 \(\overline{IA} = \overline{IB} = \overline{IC}\)로 착각</strong>: 길이가 같은 선분은 꼭짓점까지가 아니라 변에 내린 <em>수선</em>(접점까지)임을 색깔을 다르게 하여 구분합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판을 좌우 반으로 딱 갈라 왼쪽에 <strong>외심 \(O\)</strong>, 오른쪽에 <strong>내심 \(I\)</strong>를 대칭으로 판서합니다. 특히 외심의 직각삼각형 성질("빗변의 중점 = 외심")은 원의 지름 위에 직각삼각형을 올린 뒤 \(\overline{MA}=\overline{MB}=\overline{MC}\) 세 반지름이 똑같이 뻗어 나가는 모습을 강조하여, 문제에서 '직각삼각형 + 빗변의 중점'을 보자마자 반사적으로 이등변삼각형 2개를 떠올리도록 훈련합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3-2 원의 성질에서 배우는 <strong>원주각 정리</strong>(\(\text{중심각} = 2 \times \text{원주각}\))의 원형이 바로 중2의 외심 공식 \(\angle BOC = 2\angle A\)입니다! 또한 내심의 접선 길이 성질은 중3-2 '원 밖의 한 점에서 그은 두 접선의 길이는 같다'로 그대로 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 단순 공식 대입(\(\angle A = 50^\circ\)일 때 \(\angle BIC\) 구하기)만 출제하면 원리를 몰라도 맞힙니다. 예제 5(내심+평행선→이등변삼각형)나 직각삼각형에서 외심·내심을 동시에 묻는 복합 문항, 그리고 "왜 세 변의 수직이등분선은 반드시 한 점에서 만나는가?"를 묻는 논리 확인 문항을 반드시 섞어 출제하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 사각형의 성질 -->
+    <!-- ===================================================================== -->
+    <h1>사각형의 성질</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>9수03-11</var></span>
+      <ul>
+        <li><strong>초등 4학년 2학기 사각형</strong>: 수직과 평행의 개념, 사다리꼴·평행사변형·마름모·직사각형·정사각형의 기초 정의와 변·각 관찰.</li>
+        <li><strong>중학교 1학년 2학기 기본 도형과 다각형</strong>: 평행선과 동위각·엇각(평행하면 엇각이 같고, 엇각이 같으면 평행하다), 사각형 네 내각의 합은 \(360^\circ\).</li>
+        <li><strong>중학교 2학년 2학기 1단원</strong>: 삼각형 합동 조건(SSS·SAS·ASA·RHA·RHS)과 이등변삼각형의 성질 — 사각형의 모든 증명은 <strong>대각선을 그어 삼각형 두 개로 쪼개는 것</strong>에서 시작한다!</li>
+      </ul>
+    </div>
+
+    <h2>평행사변형: 정의 1개 → 성질 3개 → 판별 조건 5개의 논리적 구조</h2>
+    <p>
+      2단원에서 학생들에게 가장 먼저 심어 주어야 할 통찰은 <strong>"사각형의 모든 성질과 판별 조건은 '정의 1개'에서 연역의 화살표를 타고 펼쳐진 하나의 논리 트리"</strong>라는 점입니다.
+      특히 평행사변형에서는 <strong>정방향(평행사변형이면 어떤 성질이 있는가? — 성질 3개)</strong>과
+      <strong>역방향(어떤 조건을 만족하면 평행사변형이라 단정할 수 있는가? — 판별 조건 5개)</strong>의 화살표 방향을 엄격히 구분해야 합니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 345" width="680" height="345" role="img" aria-label="평행사변형 정의 1개, 성질 3개, 판별 조건 5개의 논리적 화살표 구조도와 조건 5 반례">
+        <rect x="0" y="0" width="680" height="345" fill="#ffffff" />
+        <text x="340" y="20" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e4e8c">평행사변형의 논리적 화살표 구조: 정의(1) → 성질(3) → 판별 조건(5)</text>
+
+        <!-- Left Box: Definition (1) -->
+        <rect x="18" y="42" width="160" height="86" rx="8" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2.2" />
+        <text x="98" y="64" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">정의 (1개 · 출발점)</text>
+        <text x="98" y="86" font-size="11.5" text-anchor="middle" fill="#222">두 쌍의 대변이</text>
+        <text x="98" y="103" font-size="11.5" text-anchor="middle" fill="#222">각각 평행한 사각형</text>
+        <text x="98" y="120" font-size="11" font-weight="bold" text-anchor="middle" fill="#2b6cb0">(AB∥DC, AD∥BC)</text>
+
+        <!-- Arrows Def -> Prop -->
+        <line x1="178" y1="74" x2="226" y2="74" stroke="#2b6cb0" stroke-width="2.2" />
+        <polygon points="226,69 236,74 226,79" fill="#2b6cb0" />
+        <text x="206" y="66" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#2b6cb0">ASA 증명</text>
+        <text x="206" y="92" font-size="10" text-anchor="middle" fill="#555">(정방향)</text>
+
+        <!-- Center Box: Properties (3) -->
+        <rect x="238" y="34" width="194" height="122" rx="8" fill="#f0faf4" stroke="#2f855a" stroke-width="2" />
+        <text x="335" y="54" font-size="13" font-weight="bold" text-anchor="middle" fill="#22543d">성질 (3개 · 필요조건)</text>
+        <text x="248" y="76" font-size="11.5" fill="#222">① 두 쌍의 대변 길이 각각 같음</text>
+        <text x="248" y="98" font-size="11.5" fill="#222">② 두 쌍의 대각 크기 각각 같음</text>
+        <text x="248" y="120" font-size="11.5" fill="#222">③ 두 대각선 서로 다른 것 이등분</text>
+        <text x="335" y="144" font-size="10.5" text-anchor="middle" fill="#2f855a">(대각선 긋기 + 엇각 → ASA 합동)</text>
+
+        <!-- Arrows Prop <-> Cond -->
+        <line x1="432" y1="92" x2="472" y2="92" stroke="#805ad5" stroke-width="2" stroke-dasharray="4,2" />
+        <polygon points="472,87 482,92 472,97" fill="#805ad5" />
+        <text x="456" y="84" font-size="10" font-weight="bold" text-anchor="middle" fill="#805ad5">역 증명</text>
+
+        <!-- Right Box: Conditions (5) -->
+        <rect x="484" y="32" width="180" height="172" rx="8" fill="#faf5ff" stroke="#6b46c1" stroke-width="2" />
+        <text x="574" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="#553c9a">판별 조건 (5개 · 충분조건)</text>
+        <text x="494" y="74" font-size="11" fill="#222">① 두 쌍 대변 평행 (정의)</text>
+        <text x="494" y="95" font-size="11" fill="#222">② 두 쌍 대변 길이 같음 (SSS)</text>
+        <text x="494" y="116" font-size="11" fill="#222">③ 두 쌍 대각 크기 같음 (360°)</text>
+        <text x="494" y="137" font-size="11" fill="#222">④ 대각선 서로 이등분 (SAS)</text>
+        <rect x="490" y="148" width="168" height="46" rx="5" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+        <text x="574" y="166" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">⑤ 한 쌍 대변 평행 +</text>
+        <text x="574" y="183" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">그(같은) 변 길이 같음 (SAS)</text>
+
+        <!-- Return Arrow from Conditions back to Definition -->
+        <path d="M 484,180 L 98,180 L 98,136" fill="none" stroke="#6b46c1" stroke-width="2.2" />
+        <polygon points="93,138 98,128 103,138" fill="#6b46c1" />
+        <text x="290" y="174" font-size="11" font-weight="bold" text-anchor="middle" fill="#553c9a">5개 중 어느 하나라도 만족 ⇒ "평행사변형이다!" (정의로 귀결)</text>
+
+        <!-- Bottom Divider -->
+        <line x1="20" y1="216" x2="660" y2="216" stroke="#ddd" stroke-width="1.4" />
+
+        <!-- Bottom Left: Parallelogram Proof Diagram -->
+        <g transform="translate(26, 224)">
+          <text x="140" y="14" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">성질 증명 핵심: 대각선 긋기 (ASA 합동)</text>
+          <polygon points="70,32 230,32 195,102 35,102" fill="#eef6fd" stroke="#2b6cb0" stroke-width="2" />
+          <line x1="70" y1="32" x2="195" y2="102" stroke="#c53030" stroke-width="1.8" stroke-dasharray="5,3" />
+          <!-- Alternate angle marks -->
+          <text x="86" y="47" font-size="11" fill="#c53030" font-weight="bold">●</text>
+          <text x="166" y="96" font-size="11" fill="#c53030" font-weight="bold">●</text>
+          <text x="64" y="56" font-size="11" fill="#2f855a" font-weight="bold">×</text>
+          <text x="190" y="88" font-size="11" fill="#2f855a" font-weight="bold">×</text>
+          <text x="58" y="30" font-size="12" font-weight="bold" fill="#222">A</text>
+          <text x="22" y="106" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="202" y="106" font-size="12" font-weight="bold" fill="#222">C</text>
+          <text x="236" y="30" font-size="12" font-weight="bold" fill="#222">D</text>
+          <text x="135" y="116" font-size="11" text-anchor="middle" fill="#222">△ABC ≡ △CDA (엇각 2쌍 + 공통변 AC)</text>
+        </g>
+
+        <line x1="340" y1="224" x2="340" y2="338" stroke="#ddd" stroke-width="1.4" stroke-dasharray="4,4" />
+
+        <!-- Bottom Right: Condition 5 Counterexample (Isosceles Trapezoid) -->
+        <g transform="translate(362, 224)">
+          <text x="150" y="14" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c53030">조건 ⑤ 함정 반례: AD∥BC 이고 AB = DC (?)</text>
+          <polygon points="85,32 215,32 250,102 50,102" fill="#fff5f5" stroke="#c53030" stroke-width="2" />
+          <!-- Parallel marks on AD and BC -->
+          <text x="148" y="36" font-size="12" fill="#2b6cb0" font-weight="bold">»</text>
+          <text x="148" y="106" font-size="12" fill="#2b6cb0" font-weight="bold">»</text>
+          <!-- Equal marks on AB and DC -->
+          <line x1="60" y1="64" x2="74" y2="70" stroke="#c53030" stroke-width="2.2" />
+          <line x1="240" y1="64" x2="226" y2="70" stroke="#c53030" stroke-width="2.2" />
+          <text x="74" y="30" font-size="12" font-weight="bold" fill="#222">A</text>
+          <text x="36" y="106" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="256" y="106" font-size="12" font-weight="bold" fill="#222">C</text>
+          <text x="220" y="30" font-size="12" font-weight="bold" fill="#222">D</text>
+          <text x="150" y="117" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">반례: 등변사다리꼴! 반드시 "그(평행한) 변"의 길이가 같아야 함</text>
+        </g>
+      </svg>
+      <div class="caption">평행사변형은 1개의 정의로부터 3개의 성질이 연역되며, 거꾸로 5개의 판별 조건 중 하나만 성립해도 평행사변형이 된다. 단, 조건 ⑤에서 평행한 변과 길이가 같은 변이 다르면 등변사다리꼴이라는 반례가 생긴다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 5 · 평행사변형의 성질 3개와 판별 조건 5개 핵심 증명 요약</strong>
+      <p><strong>[정방향: 정의 → 성질 ①, ②, ③]</strong> \(\overline{AB} \parallel \overline{DC},\; \overline{AD} \parallel \overline{BC}\)라 하자.</p>
+      <ol>
+        <li><strong>성질 ①·②</strong>: 대각선 \(\overline{AC}\)를 그으면 엇각이므로 \(\angle BAC = \angle DCA\), \(\angle BCA = \angle DAC\)이고 \(\overline{AC}\)는 공통변이다. 따라서 \(\triangle ABC \equiv \triangle CDA\) (<strong>ASA 합동</strong>) → 대응변 \(\overline{AB}=\overline{DC},\; \overline{AD}=\overline{BC}\) (성질 ①), 대응각 \(\angle B = \angle D\) 및 \(\angle A = \angle BAC + \angle DAC = \angle DCA + \angle BCA = \angle C\) (성질 ②).</li>
+        <li><strong>성질 ③</strong>: 두 대각선의 교점을 \(O\)라 하면 \(\triangle OAB\)와 \(\triangle OCD\)에서 \(\overline{AB} = \overline{CD}\) (성질 ①), \(\angle OAB = \angle OCD,\; \angle OBA = \angle ODC\) (엇각) → <strong>ASA 합동</strong> → \(\overline{OA}=\overline{OC},\; \overline{OB}=\overline{OD}\).</li>
+      </ol>
+      <p><strong>[역방향: 조건 ②~⑤ → 정의(\(\overline{AB}\parallel\overline{DC}\) 및 \(\overline{AD}\parallel\overline{BC}\))]</strong></p>
+      <ul>
+        <li><strong>조건 ② (두 쌍의 대변 길이 같음)</strong>: 대각선 \(\overline{AC}\)를 그으면 \(\triangle ABC \equiv \triangle CDA\) (<strong>SSS 합동</strong>) → 두 쌍의 엇각이 같으므로 두 쌍의 대변이 평행!</li>
+        <li><strong>조건 ③ (두 쌍의 대각 크기 같음)</strong>: \(\angle A = \angle C,\; \angle B = \angle D\)이고 사각형 내각의 합은 \(360^\circ\)이므로 \(2(\angle A + \angle B) = 360^\circ \Rightarrow \angle A + \angle B = 180^\circ\). 변 \(\overline{BC}\)의 연장선 위 점 \(E\)에 대해 외각 \(\angle DCE = 180^\circ - \angle C = 180^\circ - \angle A = \angle B\). 동위각이 같으므로 \(\overline{AB} \parallel \overline{DC}\)! 같은 방식으로 \(\overline{AD} \parallel \overline{BC}\).</li>
+        <li><strong>조건 ④ (두 대각선이 서로 이등분)</strong>: 맞꼭지각 + 이등분 변으로 \(\triangle OAB \equiv \triangle OCD\) (<strong>SAS 합동</strong>) → 엇각 같아 \(\overline{AB}\parallel\overline{DC}\). 마찬가지로 \(\triangle OAD \equiv \triangle OCB\) (SAS) → \(\overline{AD}\parallel\overline{BC}\).</li>
+        <li><strong>조건 ⑤ (한 쌍 평행 + <em>그 변</em> 길이 같음: \(\overline{AD}\parallel\overline{BC},\; \overline{AD}=\overline{BC}\))</strong>: 대각선 \(\overline{AC}\)를 그으면 \(\overline{AD}=\overline{BC}\), \(\angle DAC = \angle BCA\) (엇각), \(\overline{AC}\) 공통 → \(\triangle ABC \equiv \triangle CDA\) (<strong>SAS 합동</strong>) → 나머지 엇각 \(\angle BAC = \angle DCA\)가 같으므로 \(\overline{AB} \parallel \overline{DC}\)!</li>
+      </ul>
+    </div>
+
+    <h3>평행사변형과 넓이 분할 성질</h3>
+    <ul>
+      <li><strong>대각선 1개</strong>: 평행사변형 넓이를 2등분한다 (\(\triangle ABC = \triangle CDA\)).</li>
+      <li><strong>대각선 2개</strong>: 교점 \(O\)에 의해 생기는 <strong>4개의 삼각형 넓이가 모두 같다</strong> (\(\triangle OAB = \triangle OBC = \triangle OCD = \triangle ODA = \frac{1}{4}\square ABCD\)).<br>
+      <em>주의</em>: 마주 보는 쌍(\(\triangle OAB \equiv \triangle OCD\))은 합동이지만, 이웃한 쌍(\(\triangle OAB\)와 \(\triangle OBC\))은 모양이 달라도 <strong>밑변(\(\overline{OA}=\overline{OC}\))과 높이가 같아서 넓이가 같다!</strong></li>
+      <li><strong>내부 임의의 점 \(P\)</strong>: 점 \(P\)를 지나 두 변에 각각 평행한 보조선을 그으면 평행사변형이 작은 평행사변형 4개로 쪼개지고, 각 조각의 절반씩 모이므로
+        $$ \triangle PAB + \triangle PCD = \triangle PAD + \triangle PBC = \frac{1}{2}\square ABCD $$
+      </li>
+    </ul>
+
+    <div class="example-box">
+      <strong>예제 1 · 평행사변형 판별 조건 OX 검증</strong>
+      <p>사각형 \(ABCD\)의 두 대각선의 교점을 \(O\)라 할 때, 다음 조건 중 평행사변형이 <strong>아닌</strong> 것을 고르시오.</p>
+      <ol>
+        <li>\(\overline{AB} = \overline{DC} = 5,\; \overline{AD} = \overline{BC} = 7\) → <strong>O</strong> (조건 ②: 두 쌍 대변 길이 같음)</li>
+        <li>\(\angle A = 110^\circ,\; \angle B = 70^\circ,\; \angle C = 110^\circ\) → <strong>O</strong> (\(\angle D = 360^\circ - 290^\circ = 70^\circ = \angle B\), 조건 ③)</li>
+        <li>\(\overline{OA} = \overline{OC} = 4,\; \overline{OB} = \overline{OD} = 6\) → <strong>O</strong> (조건 ④: 두 대각선 서로 이등분)</li>
+        <li>\(\overline{AB} \parallel \overline{DC},\; \overline{AD} = \overline{BC} = 6\) → <strong>X (함정!)</strong> 평행한 변(\(\overline{AB}, \overline{DC}\))과 길이가 같은 변(\(\overline{AD}, \overline{BC}\))이 다르므로 등변사다리꼴 반례 존재!</li>
+        <li>\(\overline{AB} \parallel \overline{DC},\; \angle A + \angle D = 180^\circ\) → <strong>X (함정!)</strong> \(\overline{AB} \parallel \overline{DC}\)이면 동측내각의 합 \(\angle A + \angle D = 180^\circ\)는 모든 사다리꼴에서 자동으로 성립하는 <em>중복 정보</em>이므로 평행사변형을 보장하지 못함! (\(\angle A + \angle B = 180^\circ\)였어야 \(\overline{AD}\parallel\overline{BC}\)가 추가되어 O!)</li>
+      </ol>
+      <strong>예제 2 · 평행사변형 내부 점 \(P\)의 넓이 분할</strong>
+      <p>넓이가 \(48\text{ cm}^2\)인 평행사변형 \(ABCD\) 내부의 한 점 \(P\)에 대하여 \(\triangle PAB = 11\text{ cm}^2,\; \triangle PBC = 15\text{ cm}^2\)일 때 \(\triangle PCD\)와 \(\triangle PAD\)의 넓이를 구하시오.</p>
+      <p><strong>[풀이]</strong> \(\triangle PAB + \triangle PCD = \frac{1}{2} \times 48 = 24\text{ cm}^2 \Rightarrow \triangle PCD = 24 - 11 = 13\text{ cm}^2\). 마찬가지로 \(\triangle PAD = 24 - 15 = 9\text{ cm}^2\).</p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 평행사변형 '정의→성질→조건' 논리 구조와 조건 ⑤ 반례 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "평행사변형의 '뜻'은 두 쌍의 대변이 평행하다는 것 1개뿐인데, 왜 조건이 5개나 될까요?", "조건 ①~④는 정의 1개와 성질 3개의 역인데, 뜬금없이 나타난 5번째 조건은 도대체 왜 필요할까요?", "철사 4개 중 위아래 두 철사가 평행하고, 왼쪽·오른쪽 철사 길이가 \(5\text{ cm}\)로 같다면 무조건 평행사변형이 될까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>조건 ⑤의 '그 변'을 놓치는 오류</strong>: 예제 1의 4번 보기가 전국 중2 중간고사 오답률 1위 단골입니다. 처방으로 두 평행선 사이에 컴퍼스로 같은 길이의 빗금을 평행하게 그으면 평행사변형, 안쪽으로 대칭되게 그으면 <strong>등변사다리꼴</strong>이 되는 모습을 칠판에서 직접 2가지로 그려 대비시킵니다. ② <strong>이웃한 각의 합 \(180^\circ\) 중복 정보 함정</strong>: 예제 1의 5번처럼 \(\overline{AB} \parallel \overline{DC}\)일 때 \(\angle A + \angle D = 180^\circ\)는 이미 공짜로 따라오는 사실임을 사다리꼴 그림으로 확인시키고, 반드시 '평행하지 않은 다른 방향의 이웃각'(\(\angle A + \angle B = 180^\circ\))이 \(180^\circ\)여야 함을 강조합니다. ③ <strong>성질 증명 vs 조건 증명 혼동</strong>: 성질 ① 증명에서는 <strong>ASA</strong>를 쓰고, 조건 ② 증명에서는 <strong>SSS</strong>를 씁니다. "출발점이 다르니 쓰는 합동 카드가 달라진다!"고 대조표를 만들어 정리해 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 평행사변형을 '회사 입사 기준'에 비유합니다. 정의는 "우리 회사 직원 자격", 성질 3개는 "입사하면 받는 복지 혜택 3종", 판별 조건 5개는 "서류 전형 통과 가능한 5가지 입사 트랙(어느 하나만 통과해도 정직원!)"으로 설명하면 정방향/역방향의 논리적 차이를 직관적으로 꿰뚫습니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고등학교 공통수학2 '명제와 조건'에서 배우는 <strong>필요조건·충분조건·필요충분조건</strong>의 가장 완벽한 기하학적 원형입니다. 중2에서 '화살표의 방향(\(\Rightarrow\) vs \(\Leftarrow\))'을 정확히 경험해 두면 고등 명제 단원의 장벽이 크게 낮아집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 판별 조건 5개를 달달 외우게만 하지 말고, <em>임의의 평행사변형 안에 꼭짓점 조건을 바꿔 만든 새로운 사각형이 왜 평행사변형이 되는지</em>를 5가지 조건 중 가장 편리한 것(특히 조건 ④와 조건 ⑤가 실전 증명에서 압도적으로 강력함!)을 골라 증명하는 활동으로 수업을 마무리하세요.</li>
+      </ul>
+    </details>
+
+    <h2>여러 가지 사각형의 성질 · 대각선 조건 및 포함 관계 계층도</h2>
+    <p>
+      직사각형, 마름모, 정사각형은 모두 두 쌍의 대변이 평행하므로 <strong>평행사변형의 특수한 경우(부분집합)</strong>입니다.
+      따라서 평행사변형의 모든 성질(대변 같음, 대각 같음, 대각선 서로 이등분)을 기본으로 물려받고, 여기에 <strong>자기만의 고유한 추가 성질(특히 대각선 조건!)</strong>이 얹어집니다.
+      한편 <strong>등변사다리꼴</strong>은 평행사변형이 아닌 사다리꼴의 특수한 경우로서 대각선 길이가 같다는 고유한 성질을 갖습니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>증명 6 · 특수 사각형들의 핵심 대각선 성질과 등변사다리꼴 증명</strong>
+      <ul>
+        <li><strong>직사각형의 대각선 (길이 같고 서로 이등분)</strong>: \(\triangle ABC\)와 \(\triangle DCB\)에서 \(\overline{AB} = \overline{DC}\) (평행사변형 성질), \(\angle ABC = \angle DCB = 90^\circ\) (직사각형 정의), \(\overline{BC}\) 공통 → <strong>SAS 합동</strong> → \(\overline{AC} = \overline{BD}\).</li>
+        <li><strong>마름모의 대각선 (서로 수직이등분)</strong>: \(\overline{AB} = \overline{AD}\) (마름모 정의)이므로 \(\triangle ABD\)는 이등변삼각형이다. 대각선 교점 \(O\)는 \(\overline{BD}\)의 중점(평행사변형 성질)이므로, 이등변삼각형의 꼭짓점 \(A\)에서 밑변 중점 \(O\)를 이은 \(\overline{AO}\)는 밑변을 수직이등분한다 → \(\overline{AC} \perp \overline{BD}\)!</li>
+        <li><strong>등변사다리꼴의 성질 2가지</strong> (정의: \(\overline{AD}\parallel\overline{BC}\)이고 아랫변 양 끝각 \(\angle B = \angle C\)인 사다리꼴):
+          <ol>
+            <li><em>평행하지 않은 한 쌍의 대변 길이 같음 (\(\overline{AB}=\overline{DC}\))</em>: 점 \(D\)를 지나 \(\overline{AB}\)에 평행한 선분을 그어 \(\overline{BC}\)와 만나는 점을 \(E\)라 하자. \(\square ABED\)는 평행사변형이므로 \(\overline{AB} = \overline{DE}\). 한편 동위각이므로 \(\angle DEC = \angle B = \angle C\) → \(\triangle DEC\)는 이등변삼각형(\(\overline{DE} = \overline{DC}\)). 따라서 \(\overline{AB} = \overline{DC}\)!</li>
+            <li><em>두 대각선 길이 같음 (\(\overline{AC}=\overline{BD}\))</em>: \(\triangle ABC\)와 \(\triangle DCB\)에서 \(\overline{AB}=\overline{DC}\) (위 성질), \(\angle B = \angle C\) (정의), \(\overline{BC}\) 공통 → <strong>SAS 합동</strong> → \(\overline{AC}=\overline{BD}\).</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>여러 가지 사각형의 정의 · 성질 · 대각선 조건 · 중점 연결 완벽 비교표</caption>
+      <thead>
+        <tr>
+          <th>사각형</th>
+          <th>정의 (출발점)</th>
+          <th>대각선 성질<br>(이등분 / 길이 / 수직)</th>
+          <th>상위 사각형에서 전환 조건<br>(추가 조건)</th>
+          <th>각 변의 중점을 이어<br>만든 사각형 ★</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>사다리꼴</strong></td>
+          <td>한 쌍의 대변이 평행한 사각형</td>
+          <td>없음</td>
+          <td>사각형 + 한 쌍 대변 평행</td>
+          <td>평행사변형</td>
+        </tr>
+        <tr>
+          <td><strong>등변사다리꼴</strong></td>
+          <td>아랫변의 양 끝 각의 크기가 같은 사다리꼴</td>
+          <td>이등분 X / <strong>길이 같음 O</strong> / 수직 X</td>
+          <td>사다리꼴 + 밑각 크기 같음</td>
+          <td><strong>마름모</strong><br>(대각선 길이 같아서!)</td>
+        </tr>
+        <tr>
+          <td><strong>평행사변형</strong></td>
+          <td>두 쌍의 대변이 각각 평행한 사각형</td>
+          <td><strong>이등분 O</strong> / 길이 X / 수직 X</td>
+          <td>사다리꼴 + 나머지 한 쌍도 평행 (또는 조건 ①~⑤)</td>
+          <td>평행사변형</td>
+        </tr>
+        <tr>
+          <td><strong>직사각형</strong></td>
+          <td>네 내각의 크기가 모두 같은(\(90^\circ\)) 사각형</td>
+          <td><strong>이등분 O / 길이 같음 O</strong> / 수직 X</td>
+          <td>평행사변형 + (① 한 내각 \(90^\circ\) <strong>또는</strong> ② 대각선 길이 같음)</td>
+          <td><strong>마름모</strong><br>(대각선 길이 같아서!)</td>
+        </tr>
+        <tr>
+          <td><strong>마름모</strong></td>
+          <td>네 변의 길이가 모두 같은 사각형</td>
+          <td><strong>이등분 O</strong> / 길이 X / <strong>수직 O</strong></td>
+          <td>평행사변형 + (① 이웃 두 변 길이 같음 <strong>또는</strong> ② 대각선 수직)</td>
+          <td><strong>직사각형</strong><br>(대각선 수직이라서!)</td>
+        </tr>
+        <tr>
+          <td><strong>정사각형</strong></td>
+          <td>네 변의 길이 같고 네 내각 모두 직각인 사각형</td>
+          <td><strong>이등분 O / 길이 같음 O / 수직 O</strong></td>
+          <td>직사각형 + 마름모 조건<br>마름모 + 직사각형 조건</td>
+          <td><strong>정사각형</strong><br>(길이 같고 수직이라서!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="사각형의 포함 관계 계층도와 전환 조건 화살표">
+        <rect x="0" y="0" width="680" height="340" fill="#ffffff" />
+        <text x="340" y="20" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e4e8c">사각형의 포함 관계 계층도 (화살표 방향 = 조건 추가 · 집합은 더 좁아짐!)</text>
+
+        <!-- Level 1: Quadrilateral -->
+        <rect x="275" y="34" width="130" height="34" rx="17" fill="#f7fafc" stroke="#4a5568" stroke-width="2" />
+        <text x="340" y="56" font-size="13" font-weight="bold" text-anchor="middle" fill="#222">사각형</text>
+
+        <!-- Arrow 1 -> 2 -->
+        <line x1="340" y1="68" x2="340" y2="96" stroke="#4a5568" stroke-width="2" />
+        <polygon points="335,94 340,104 345,94" fill="#4a5568" />
+        <text x="352" y="88" font-size="11" fill="#4a5568">+ 한 쌍의 대변이 평행</text>
+
+        <!-- Level 2: Trapezoid -->
+        <rect x="275" y="104" width="130" height="34" rx="17" fill="#edf2f7" stroke="#2b6cb0" stroke-width="2" />
+        <text x="340" y="126" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">사다리꼴</text>
+
+        <!-- Branch Right to Isosceles Trapezoid -->
+        <line x1="405" y1="121" x2="508" y2="121" stroke="#c53030" stroke-width="1.8" stroke-dasharray="5,3" />
+        <polygon points="506,116 516,121 506,126" fill="#c53030" />
+        <text x="460" y="114" font-size="10" text-anchor="middle" fill="#c53030">+ 양 끝 밑각 같음</text>
+        <rect x="516" y="104" width="136" height="34" rx="8" fill="#fff5f5" stroke="#c53030" stroke-width="1.8" />
+        <text x="584" y="126" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c53030">등변사다리꼴</text>
+        <!-- Dotted link from Isosceles Trapezoid to Rectangle (intersection with parallelogram) -->
+        <path d="M 584,138 L 584,195 L 250,248" fill="none" stroke="#c53030" stroke-width="1.2" stroke-dasharray="3,3" />
+        <text x="556" y="185" font-size="9.5" text-anchor="middle" fill="#c53030">평행사변형과 겹치면 직사각형!</text>
+
+        <!-- Arrow 2 -> 3 -->
+        <line x1="340" y1="138" x2="340" y2="168" stroke="#2b6cb0" stroke-width="2" />
+        <polygon points="335,166 340,176 345,166" fill="#2b6cb0" />
+        <text x="352" y="160" font-size="11" fill="#2b6cb0">+ 나머지 한 쌍의 대변도 평행</text>
+
+        <!-- Level 3: Parallelogram -->
+        <rect x="260" y="176" width="160" height="36" rx="8" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2.2" />
+        <text x="340" y="199" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">평행사변형</text>
+
+        <!-- Branch Left to Rectangle -->
+        <line x1="280" y1="212" x2="215" y2="244" stroke="#2f855a" stroke-width="2" />
+        <polygon points="212,238 206,248 218,247" fill="#2f855a" />
+        <text x="150" y="226" font-size="10.5" text-anchor="middle" fill="#22543d">+ 한 내각 90°</text>
+        <text x="150" y="240" font-size="10.5" text-anchor="middle" fill="#22543d">OR 대각선 길이 같음</text>
+
+        <!-- Branch Right to Rhombus -->
+        <line x1="400" y1="212" x2="465" y2="244" stroke="#805ad5" stroke-width="2" />
+        <polygon points="462,247 474,248 468,238" fill="#805ad5" />
+        <text x="530" y="226" font-size="10.5" text-anchor="middle" fill="#553c9a">+ 이웃 두 변 같음</text>
+        <text x="530" y="240" font-size="10.5" text-anchor="middle" fill="#553c9a">OR 대각선 직교(⊥)</text>
+
+        <!-- Level 4: Rectangle & Rhombus -->
+        <rect x="115" y="248" width="135" height="34" rx="8" fill="#f0faf4" stroke="#2f855a" stroke-width="2" />
+        <text x="182" y="270" font-size="13" font-weight="bold" text-anchor="middle" fill="#22543d">직사각형</text>
+
+        <rect x="430" y="248" width="135" height="34" rx="8" fill="#faf5ff" stroke="#805ad5" stroke-width="2" />
+        <text x="497" y="270" font-size="13" font-weight="bold" text-anchor="middle" fill="#553c9a">마름모</text>
+
+        <!-- Merge to Level 5: Square -->
+        <line x1="215" y1="282" x2="275" y2="306" stroke="#805ad5" stroke-width="2" />
+        <polygon points="271,309 283,310 276,300" fill="#805ad5" />
+        <text x="148" y="304" font-size="10.5" text-anchor="middle" fill="#553c9a">+ 마름모 조건 (변= / ⊥)</text>
+
+        <line x1="465" y1="282" x2="405" y2="306" stroke="#2f855a" stroke-width="2" />
+        <polygon points="404,300 397,310 409,309" fill="#2f855a" />
+        <text x="532" y="304" font-size="10.5" text-anchor="middle" fill="#22543d">+ 직사각형 조건 (90° / =)</text>
+
+        <!-- Level 5: Square -->
+        <rect x="275" y="296" width="130" height="36" rx="8" fill="#fefcbf" stroke="#b7791f" stroke-width="2.4" />
+        <text x="340" y="319" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#744210">정사각형 (교집합)</text>
+      </svg>
+      <div class="caption">아래로 내려갈수록 조건이 추가되어 집합은 좁아지고 성질은 풍부해진다. "아래 사각형은 위 사각형이다(O)"는 참이지만, "위 사각형은 아래 사각형이다(X)"는 거짓이다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>포함 관계 참·거짓 판별의 황금 규칙 (하위 → 상위 = O, 상위 → 하위 = X)</strong>
+      <ul>
+        <li>"모든 <strong>정사각형</strong>은 <strong>직사각형</strong>이다." → <strong>참(O)</strong> (정사각형은 네 각이 직각이므로 직사각형의 정의를 만족!)</li>
+        <li>"모든 <strong>직사각형</strong>은 <strong>정사각형</strong>이다." → <strong>거짓(X)</strong> (가로 5, 세로 3인 직사각형이 반례!)</li>
+        <li>"모든 <strong>직사각형</strong>은 <strong>등변사다리꼴</strong>이다." → <strong>참(O)</strong> (한 쌍의 대변 평행 + 아랫변 양 끝각 \(90^\circ=90^\circ\)!)</li>
+        <li>"<strong>두 대각선의 길이가 같은 사각형</strong>은 직사각형이다." → <strong>거짓(X)</strong>! (평행사변형이라는 전제가 빠지면 <strong>등변사다리꼴</strong>이나 일반 사각형이 반례가 된다!)</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 3 · 대각선 조건으로 사각형 정체 맞히기</strong>
+      <p>평행사변형 \(ABCD\)의 두 대각선 \(\overline{AC}, \overline{BD}\)의 교점을 \(O\)라 할 때, 다음 각 조건이 추가되면 \(\square ABCD\)는 어떤 사각형이 되는지 말하시오.</p>
+      <ol>
+        <li>\(\overline{OA} = \overline{OB}\) → 평행사변형이므로 \(\overline{AC}=2\overline{OA},\; \overline{BD}=2\overline{OB}\) → 두 대각선 길이 같음 → <strong>직사각형</strong>!</li>
+        <li>\(\angle AOB = 90^\circ\) → 두 대각선이 수직 → <strong>마름모</strong>!</li>
+        <li>\(\overline{AB} = \overline{BC}\) 이고 \(\overline{AC} = \overline{BD}\) → 마름모 조건 + 직사각형 조건 동시 충족 → <strong>정사각형</strong>!</li>
+        <li>\(\angle A = \angle B\) → 평행사변형에서 이웃한 두 각의 합은 \(180^\circ\)이므로 \(\angle A = \angle B = 90^\circ\) → <strong>직사각형</strong>!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 사각형 계층 포함 관계와 대각선 조건의 체계적 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "정사각형을 보고 '이건 마름모다!'라고 말하면 맞을까요, 틀릴까요?", "평행사변형이 직사각형으로 변신하려면 조건이 몇 개나 필요할까요? 각도 4개를 다 \(90^\circ\)로 만들어야 할까요, 아니면 딱 1개만 \(90^\circ\)로 만들면 될까요?", "마름모의 각 변의 중점을 연결하면 왜 직사각형이 되고, 직사각형의 각 변의 중점을 연결하면 왜 마름모가 될까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>배타적 분류 습관 (초등 잔재)</strong>: 초등에서는 일상 언어처럼 직사각형과 정사각형을 서로 다른 서랍에 넣어 분류하는 경향이 있어, "정사각형은 직사각형이 아니다"라고 오답을 고릅니다. 처방으로 <strong>"생물 분류(포유류 ⊃ 개 ⊃ 푸들)"</strong> 또는 <strong>"대한민국 ⊃ 서울 ⊃ 강남구"</strong> 비유를 써서, '푸들이면서 동시에 개일 수 있듯 정사각형이면서 동시에 직사각형·마름모·평행사변형·사다리꼴'임을 벤 다이어그램으로 납득시킵니다. ② <strong>"두 대각선이 수직이면 마름모"라고 전제 조건을 누락하는 오류</strong>: 연(kite) 모양 사각형이나 대각선만 십자로 긋고 길이를 제멋대로 잡은 사각형을 반례로 그려 보여 주어, 반드시 <em>'평행사변형(서로 이등분)'이라는 바닥 조건</em> 위에 수직이 얹어져야 마름모가 됨을 각인시킵니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 직사각형과 마름모의 대칭 구조를 <strong>'각의 챔피언(직사각형)' vs '변의 챔피언(마름모)'</strong>으로 대비 판서합니다. 직사각형은 네 각이 같고(대각선 길이 같음), 마름모는 네 변이 같고(대각선 수직) — 둘이 합체하면 완전체 정사각형! 특히 각 변의 중점 연결 표(직사각형↔마름모 쌍대성)는 지금 직관으로 확인해 두고, 3단원 '중점연결정리'에서 "아! 중점 연결 선분이 대각선과 평행하고 절반이라서 대각선 성질을 그대로 물려받았구나!"라고 회수하면 감탄이 터집니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 초4-2 사각형 분류를 논리적 집합 포함 구조로 격상시키며, 3단원 중점연결정리와 고등 '집합의 포함 관계 · 필요충분조건'의 직관적 자산이 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 등변사다리꼴의 정의를 "평행하지 않은 두 변의 길이가 같은 사다리꼴"로 잘못 가르치는 경우가 간혹 있습니다. 그렇게 정의하면 일반 평행사변형도 조건을 만족해 버려 의도가 꼬입니다. 반드시 교과서 정의대로 <strong>"밑변의 양 끝 각의 크기가 같은 사다리꼴"</strong>을 출발점으로 삼고, 두 변 길이 같음과 대각선 길이 같음을 성질로 증명하세요.</li>
+      </ul>
+    </details>
+
+    <h2>평행선과 삼각형의 넓이 (등적변형)</h2>
+    <p>
+      삼각형의 넓이는 오직 <strong>밑변의 길이</strong>와 <strong>높이</strong> 두 가지에만 의존합니다 (\(S = \frac{1}{2} \times \text{밑변} \times \text{높이}\)).
+      모양이 아무리 삐딱하게 늘어나거나 찌그러져도 밑변과 높이가 변하지 않으면 넓이는 100% 똑같습니다!
+      도형의 모양은 바꾸되 넓이는 그대로 보존하는 이 강력한 기법을 <strong>등적변형(等積變形, area-preserving transformation)</strong>이라 부르며,
+      이는 곧 3단원 <strong>유클리드의 피타고라스 정리 증명</strong>에서 핵심 엔진으로 쓰입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 245" width="680" height="245" role="img" aria-label="평행선 등적변형, 사다리꼴 나비 넓이, 사각형을 삼각형으로 등적변형">
+        <rect x="0" y="0" width="680" height="245" fill="#ffffff" />
+        <!-- Part 1: Parallel line sliding vertex -->
+        <text x="115" y="20" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 평행선 위의 꼭짓점 이동</text>
+        <g transform="translate(15, 36)">
+          <line x1="8" y1="22" x2="200" y2="22" stroke="#2b6cb0" stroke-width="1.8" />
+          <line x1="8" y1="125" x2="200" y2="125" stroke="#2b6cb0" stroke-width="1.8" />
+          <text x="195" y="16" font-size="11" font-weight="bold" fill="#2b6cb0">l</text>
+          <text x="195" y="140" font-size="11" font-weight="bold" fill="#2b6cb0">m (l∥m)</text>
+          <!-- Triangle 1 -->
+          <polygon points="55,22 35,125 135,125" fill="#d9eaf7" fill-opacity="0.6" stroke="#2b6cb0" stroke-width="2" />
+          <!-- Triangle 2 -->
+          <polygon points="168,22 35,125 135,125" fill="#fde2e2" fill-opacity="0.45" stroke="#c53030" stroke-width="2" />
+          <!-- Height -->
+          <line x1="55" y1="22" x2="55" y2="125" stroke="#555" stroke-width="1.3" stroke-dasharray="3,2" />
+          <text x="62" y="80" font-size="11" fill="#555">h</text>
+          <text x="52" y="15" font-size="12" font-weight="bold" fill="#2b6cb0">A</text>
+          <text x="165" y="15" font-size="12" font-weight="bold" fill="#c53030">A'</text>
+          <text x="28" y="140" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="132" y="140" font-size="12" font-weight="bold" fill="#222">C</text>
+          <text x="102" y="170" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#222">△ABC = △A'BC</text>
+          <text x="102" y="187" font-size="10.5" text-anchor="middle" fill="#555">(공통 밑변 BC, 같은 높이 h)</text>
+        </g>
+
+        <line x1="230" y1="15" x2="230" y2="230" stroke="#ddd" stroke-width="1.4" stroke-dasharray="4,4" />
+
+        <!-- Part 2: Trapezoid butterfly -->
+        <text x="342" y="20" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#22543d">② 사다리꼴 나비 등적</text>
+        <g transform="translate(245, 38)">
+          <polygon points="48,22 146,22 182,123 14,123" fill="#f7fafc" stroke="#4a5568" stroke-width="1.8" />
+          <!-- Butterfly wings -->
+          <polygon points="48,22 97,62 14,123" fill="#c6f6d5" fill-opacity="0.7" stroke="#2f855a" stroke-width="1.6" />
+          <polygon points="146,22 97,62 182,123" fill="#c6f6d5" fill-opacity="0.7" stroke="#2f855a" stroke-width="1.6" />
+          <line x1="48" y1="22" x2="182" y2="123" stroke="#2f855a" stroke-width="1.8" />
+          <line x1="146" y1="22" x2="14" y2="123" stroke="#2f855a" stroke-width="1.8" />
+          <text x="38" y="18" font-size="12" font-weight="bold" fill="#222">A</text>
+          <text x="150" y="18" font-size="12" font-weight="bold" fill="#222">D</text>
+          <text x="4" y="136" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="184" y="136" font-size="12" font-weight="bold" fill="#222">C</text>
+          <text x="97" y="54" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">O</text>
+          <text x="98" y="168" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22543d">△ABO = △DCO</text>
+          <text x="98" y="185" font-size="10.5" text-anchor="middle" fill="#555">(△ABC = △DBC에서 △OBC 빼기)</text>
+        </g>
+
+        <line x1="455" y1="15" x2="455" y2="230" stroke="#ddd" stroke-width="1.4" stroke-dasharray="4,4" />
+
+        <!-- Part 3: Quadrilateral to Triangle -->
+        <text x="568" y="20" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#6b46c1">③ 사각형 → 삼각형 등적변형</text>
+        <g transform="translate(468, 38)">
+          <!-- Original Quad ABCD -->
+          <polygon points="52,20 124,42 108,122 16,122" fill="#eef6fd" stroke="#2b6cb0" stroke-width="2" />
+          <!-- Diagonal AC -->
+          <line x1="52" y1="20" x2="108" y2="122" stroke="#6b46c1" stroke-width="2" />
+          <!-- Parallel line DE // AC -->
+          <line x1="124" y1="42" x2="168" y2="122" stroke="#c53030" stroke-width="2" stroke-dasharray="5,3" />
+          <!-- Extended BC to E -->
+          <line x1="108" y1="122" x2="180" y2="122" stroke="#444" stroke-width="1.5" />
+          <!-- New triangle ACE -->
+          <polygon points="52,20 108,122 168,122" fill="#e9d8fd" fill-opacity="0.55" stroke="#6b46c1" stroke-width="1.8" />
+          <text x="46" y="14" font-size="12" font-weight="bold" fill="#222">A</text>
+          <text x="128" y="38" font-size="12" font-weight="bold" fill="#222">D</text>
+          <text x="6" y="136" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="104" y="138" font-size="12" font-weight="bold" fill="#222">C</text>
+          <text x="166" y="138" font-size="12" font-weight="bold" fill="#c53030">E</text>
+          <text x="100" y="168" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#553c9a">□ABCD = △ABE</text>
+          <text x="100" y="185" font-size="10.5" text-anchor="middle" fill="#555">(AC∥DE ⇒ △ACD = △ACE)</text>
+        </g>
+      </svg>
+      <div class="caption">평행선 사이의 꼭짓점 이동(등적변형)을 이용하면 사다리꼴의 좌우 날개 넓이가 같음을 보이고, 사각형을 넓이가 똑같은 삼각형 하나로 변환할 수 있다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>높이가 같은 두 삼각형의 넓이 비 = 밑변의 길이 비</strong>
+      <p>
+        꼭짓점 \(A\)를 공유하고 밑변이 한 직선 \(\overline{BC}\) 위에 놓인 두 삼각형 \(\triangle ABD, \triangle ACD\)는 높이가 \(h\)로 같으므로,
+      </p>
+      $$ \triangle ABD : \triangle ACD = \left(\frac{1}{2} \cdot \overline{BD} \cdot h\right) : \left(\frac{1}{2} \cdot \overline{CD} \cdot h\right) = \overline{BD} : \overline{CD} $$
+      <p>
+        (특히 \(\overline{BD} : \overline{CD} = m : n\)이면 \(\triangle ABD = \frac{m}{m+n}\triangle ABC\), \(\triangle ACD = \frac{n}{m+n}\triangle ABC\). 이 공식은 3단원 무게중심 넓이 6등분과 닮음 넓이비 문제의 만능 도구입니다!)
+      </p>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 4 · 꺾인 땅 경계선을 직선으로 공평하게 다시 긋기 (실생활 등적변형)</strong>
+      <p>이웃한 두 농부 갑과 을의 땅 경계선이 점 \(A - P - B\)처럼 한 번 꺾여 있다. 두 사람의 땅 넓이는 1제곱미터도 바뀌지 않게 하면서, 점 \(A\)를 지나는 <strong>직선 경계선 \(\overline{AQ}\)</strong>로 바꾸려면 점 \(Q\)를 어디에 잡아야 하는가?</p>
+      <p><strong>[풀이]</strong></p>
+      <ol>
+        <li>원래 꺾인 끝점 \(A, B\)를 잇는 선분 \(\overline{AB}\)를 긋는다.</li>
+        <li>꺾인 꼭짓점 \(P\)를 지나고 \(\overline{AB}\)에 평행한 직선을 그어, 아래 경계선(직선 \(BC\))과 만나는 점을 \(Q\)라 한다 (\(\overline{PQ} \parallel \overline{AB}\)).</li>
+        <li>그러면 평행선 등적변형에 의해 \(\triangle APB = \triangle AQB\)! 즉 새 직선 \(\overline{AQ}\)를 기준으로 갑이 새로 얻는 삼각형과 을에게 내주는 삼각형의 넓이가 정확히 같아져, <strong>공평한 직선 경계선</strong>이 완성된다!</li>
+      </ol>
+      <strong>예제 5 · 사다리꼴 대각선과 넓이 비 종합</strong>
+      <p>\(\overline{AD} \parallel \overline{BC}\)인 사다리꼴 \(ABCD\)의 두 대각선 교점이 \(O\)이고, \(\overline{BO} : \overline{OD} = 3 : 2\)이다. \(\triangle AOD = 8\text{ cm}^2\)일 때 사다리꼴 \(ABCD\) 전체의 넓이를 구하시오.</p>
+      <p><strong>[풀이]</strong></p>
+      <ol>
+        <li>\(\triangle AOD\)와 \(\triangle AOB\)는 꼭짓점 \(A\)를 공유하고 밑변이 \(\overline{BD}\) 위에 있으므로 \(\triangle AOB : \triangle AOD = \overline{BO} : \overline{OD} = 3 : 2 \Rightarrow \triangle AOB = 8 \times \frac{3}{2} = 12\text{ cm}^2\).</li>
+        <li>사다리꼴 나비 등적 성질에 의해 \(\triangle DOC = \triangle AOB = 12\text{ cm}^2\).</li>
+        <li>\(\triangle OBC\)와 \(\triangle ODC\)도 꼭짓점 \(C\)를 공유하므로 \(\triangle OBC : \triangle ODC = \overline{BO} : \overline{OD} = 3 : 2 \Rightarrow \triangle OBC = 12 \times \frac{3}{2} = 18\text{ cm}^2\).</li>
+        <li>따라서 사다리꼴 전체 넓이는 \(8 + 12 + 12 + 18 = 50\text{ cm}^2\). (<em>3단원 닮음 예고</em>: \(\triangle AOD \sim \triangle COB\)의 닮음비가 \(2:3\)이므로 넓이비 \(2^2:3^2 = 4:9 \Rightarrow 8:18\)이 딱 맞아떨어진다!)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 평행선 등적변형과 '높이 같은 삼각형의 넓이 비' 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "고무줄로 바닥에 못 두 개(\(B, C\))를 박고, 위쪽 철봉(평행선 \(l\))에 고무줄 꼭짓점 \(A\)를 걸어 오른쪽으로 쭉 밀면 삼각형이 아주 날카롭게 찌그러지죠. 넓이는 커질까요, 작아질까요, 똑같을까요?", "사각형 땅을 넓이가 똑같은 삼각형 하나로 바꾸고 싶다면, 어떤 선분과 평행하게 보조선을 그어야 할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"모양이 길어지고 둘레가 커졌으니 넓이도 커졌다"는 직관적 착각</strong>: 초등 시절 '둘레와 넓이의 혼동'이 되살아납니다. 처방으로 두 평행선 사이에 밑변이 고정된 삼각형을 GeoGebra나 알지오매스(AlgeoMath)로 드래그하며 둘레는 폭증하지만 넓이 숫자는 소수점 끝까지 0.00도 변하지 않는 장면을 실시간 시연합니다. ② <strong>사각형→삼각형 등적변형에서 평행선 방향 오류</strong>: 변 \(\overline{AB}\)에 평행하게 긋거나 엉뚱한 꼭짓점을 이동시키려 합니다. "바꿀 삼각형의 <strong>밑변(대각선 \(\overline{AC}\))을 고정</strong>하고, 삐져나온 <strong>꼭짓점 \(D\)를 대각선과 평행한 레일 위로 미끄러뜨려</strong> 바닥 연장선(\(E\))에 착지시킨다"는 <em>'기차 레일 미끄러뜨리기'</em> 이미지로 설명하면 한 번에 이해합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 예제 5(사다리꼴 4개 조각 넓이: \(8, 12, 12, 18\))를 판서할 때, "마주 보는 두 조각의 곱 \(8 \times 18 = 144\)와 좌우 두 조각의 곱 \(12 \times 12 = 144\)가 똑같네!"라는 신기한 패턴을 발견하게 유도한 뒤, 다음 단원 '도형의 닮음'을 배우면 왜 \(m^2 : mn : mn : n^2\)이 나오는지 완벽히 해명된다고 예고편을 걸어 둡니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 초5-1 다각형 넓이 공식을 기하적 변환으로 확장하며, 3단원 <strong>무게중심의 6등분 넓이 증명</strong>과 <strong>유클리드의 피타고라스 정리 증명</strong>에 직접 투입되는 핵심 다리 역할을 합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 오각형을 사각형으로, 다시 삼각형으로 2단계 등적변형하는 활동은 심화·수행평가 주제로 훌륭합니다(양옆 두 꼭짓점을 대각선 평행선으로 바닥에 내려놓기). 부진 학생에게는 먼저 '높이가 같은 삼각형 2개의 넓이 비 = 밑변 비' 계산 훈련부터 충분히 시켜 주세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 도형의 닮음과 피타고라스 정리 -->
+    <!-- ===================================================================== -->
+    <h1>도형의 닮음과 피타고라스 정리</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>9수03-12</var> <var>9수03-13</var> <var>9수03-14</var> <var>9수03-15</var></span>
+      <ul>
+        <li><strong>초등 6학년 2학기 비례식과 비례배분</strong>: 비의 성질과 비례식 \(a : b = c : d \iff ad = bc\) (내항의 곱 = 외항의 곱).</li>
+        <li><strong>중학교 1학년 2학기 작도와 합동 · 입체도형</strong>: 삼각형의 합동 조건(SSS·SAS·ASA), 삼각형의 결정조건(가장 긴 변 &lt; 나머지 두 변의 합), 기둥·뿔·구의 겉넓이와 부피.</li>
+        <li><strong>중학교 2학년 2학기 1·2단원</strong>: 직각삼각형 성질, 평행사변형의 성질, 평행선과 삼각형의 넓이(등적변형) — 특히 유클리드의 피타고라스 증명과 무게중심 증명의 핵심 기반!</li>
+      </ul>
+    </div>
+
+    <h2>도형의 닮음과 닮음비 — 넓이비 \(m^2 : n^2\) · 부피비 \(m^3 : n^3\)의 차원 법칙</h2>
+    <p>
+      한 도형을 일정한 비율로 확대하거나 축소했을 때 다른 도형과 <strong>합동</strong>이 되면, 두 도형은 서로 <strong>닮음(Similarity)</strong>인 관계에 있다고 하고 기호로
+      \(\triangle ABC \sim \triangle DEF\)와 같이 나타냅니다. (기호 \(\sim\)은 영단어 <em>Similar</em>의 앞 글자 S를 옆으로 눕힌 모양입니다.)
+      합동 기호(\(\equiv\))와 마찬가지로 <strong>반드시 대응하는 꼭짓점의 순서를 일치시켜 적어야</strong> 합니다.
+    </p>
+    <ul>
+      <li><strong>닮음의 성질 (평면도형)</strong>: ① 대응하는 변의 길이의 비(<strong>닮음비</strong>)는 모두 일정하다. ② 대응하는 각의 크기는 각각 같다.</li>
+      <li><strong>닮음의 성질 (입체도형)</strong>: ① 대응하는 모서리의 길이의 비는 모두 일정하다. ② 대응하는 면은 서로 닮은 도형이다.</li>
+      <li><strong>합동은 특수한 닮음</strong>: 닮음비가 \(1 : 1\)인 두 닮은 도형은 곧 합동이다!</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>항상 닮은 도형 vs 항상 닮은 것은 아닌 도형 비교표 (단골 OX 문제)</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>평면도형</th>
+          <th>입체도형</th>
+          <th>이유 (모양 결정 자유도)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>항상 닮음 (O)</strong></td>
+          <td>두 원, 두 정다각형(변의 수 같을 때), 두 <strong>직각이등변삼각형</strong>, 중심각이 같은 두 부채꼴</td>
+          <td>두 구, 두 정다면체(면의 수 같을 때: 두 정육면체, 두 정사면체 등)</td>
+          <td>크기(반지름·한 변) 1개의 변수만으로 모양이 100% 결정됨</td>
+        </tr>
+        <tr>
+          <td><strong>항상 닮음은 아님 (X)</strong></td>
+          <td>두 이등변삼각형, 두 직각삼각형, 두 직사각형, 두 마름모, 두 평행사변형</td>
+          <td>두 직육면체, 두 원기둥, 두 원뿔, 두 정사각뿔</td>
+          <td>가로·세로 비율이나 꼭지각 등 모양을 바꾸는 변수가 2개 이상 존재!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>닮은 도형의 차원 스케일링 법칙 (닮음비가 \(m : n\)일 때)</strong>
+      <ul>
+        <li><strong>1차원 (길이·둘레·높이·반지름·대각선)</strong>의 비 \(= m : n\)</li>
+        <li><strong>2차원 (평면 넓이 · 입체 겉넓이)</strong>의 비 \(= m^2 : n^2\)</li>
+        <li><strong>3차원 (입체 부피 · 무게/질량 — 같은 재질일 때)</strong>의 비 \(= m^3 : n^3\)</li>
+      </ul>
+      <p>
+        <em>증명 원리</em>: 직육면체의 가로·세로·높이를 \(a, b, c\)라 하고 \(k = \frac{n}{m}\)배 확대하면 새 모서리는 \(ka, kb, kc\)가 된다.
+        그러면 겉넓이는 \(2(ka\cdot kb + kb\cdot kc + kc\cdot ka) = k^2 \cdot 2(ab+bc+ca)\), 부피는 \((ka)(kb)(kc) = k^3 \cdot abc\)가 되어 차원만큼 거듭제곱으로 커진다!
+        임의의 곡면·다각형 도형도 무수히 작은 정사각형(넓이)/정육면체(부피) 조각으로 채우면 모든 조각이 \(k^2\)배, \(k^3\)배 되므로 똑같이 성립한다.
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 230" width="680" height="230" role="img" aria-label="닮음비 1:2에서 길이, 넓이, 부피의 비와 원뿔 그릇 물 채우기 1:7 분할">
+        <rect x="0" y="0" width="680" height="230" fill="#ffffff" />
+        <text x="190" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 차원 법칙 (닮음비 1 : 2)</text>
+
+        <!-- 1D -->
+        <g transform="translate(22, 42)">
+          <text x="0" y="14" font-size="11.5" font-weight="bold" fill="#222">1D 길이 (1 : 2)</text>
+          <line x1="10" y1="30" x2="45" y2="30" stroke="#2b6cb0" stroke-width="3" />
+          <line x1="10" y1="46" x2="80" y2="46" stroke="#c53030" stroke-width="3" />
+          <text x="52" y="34" font-size="10.5" fill="#2b6cb0">1</text>
+          <text x="86" y="50" font-size="10.5" fill="#c53030">2</text>
+        </g>
+
+        <!-- 2D -->
+        <g transform="translate(132, 42)">
+          <text x="0" y="14" font-size="11.5" font-weight="bold" fill="#222">2D 넓이 (1² : 2² = 1 : 4)</text>
+          <rect x="6" y="26" width="24" height="24" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <g transform="translate(46, 26)">
+            <rect x="0" y="0" width="24" height="24" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+            <rect x="24" y="0" width="24" height="24" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+            <rect x="0" y="24" width="24" height="24" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+            <rect x="24" y="24" width="24" height="24" fill="#fde2e2" stroke="#c53030" stroke-width="1.4" />
+          </g>
+          <text x="18" y="66" font-size="10.5" text-anchor="middle" fill="#2b6cb0">1칸</text>
+          <text x="70" y="90" font-size="10.5" text-anchor="middle" fill="#c53030">4칸</text>
+        </g>
+
+        <!-- 3D Cube -->
+        <g transform="translate(26, 128)">
+          <text x="0" y="12" font-size="11.5" font-weight="bold" fill="#222">3D 부피 (1³ : 2³ = 1 : 8)</text>
+          <!-- Small cube -->
+          <rect x="14" y="34" width="22" height="22" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.5" />
+          <polygon points="14,34 24,24 46,24 36,34" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.5" />
+          <polygon points="36,34 46,24 46,46 36,56" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5" />
+          <text x="28" y="74" font-size="10.5" text-anchor="middle" fill="#2b6cb0">1개</text>
+
+          <!-- Big 2x2x2 cube -->
+          <g transform="translate(86, 16)">
+            <rect x="0" y="18" width="44" height="44" fill="#fde2e2" stroke="#c53030" stroke-width="1.5" />
+            <line x1="22" y1="18" x2="22" y2="62" stroke="#c53030" stroke-width="1.1" />
+            <line x1="0" y1="40" x2="44" y2="40" stroke="#c53030" stroke-width="1.1" />
+            <polygon points="0,18 18,0 62,0 44,18" fill="#fff5f5" stroke="#c53030" stroke-width="1.5" />
+            <line x1="22" y1="18" x2="40" y2="0" stroke="#c53030" stroke-width="1.1" />
+            <line x1="9" y1="9" x2="53" y2="9" stroke="#c53030" stroke-width="1.1" />
+            <polygon points="44,18 62,0 62,44 44,62" fill="#fed7d7" stroke="#c53030" stroke-width="1.5" />
+            <line x1="53" y1="9" x2="53" y2="53" stroke="#c53030" stroke-width="1.1" />
+            <line x1="44" y1="40" x2="62" y2="22" stroke="#c53030" stroke-width="1.1" />
+            <text x="28" y="78" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#c53030">8개 (2×2×2)</text>
+          </g>
+        </g>
+
+        <line x1="358" y1="14" x2="358" y2="218" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Right: Inverted Cone Water Filling -->
+        <text x="520" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#22543d">② 초빈출 응용: 원뿔 그릇 물 채우기</text>
+        <g transform="translate(382, 34)">
+          <!-- Full cone (inverted) -->
+          <polygon points="35,16 155,16 95,156" fill="#f7fafc" stroke="#2f855a" stroke-width="2" />
+          <ellipse cx="95" cy="16" rx="60" ry="12" fill="#edf2f7" stroke="#2f855a" stroke-width="1.8" />
+          <!-- Water half-height -->
+          <polygon points="65,86 125,86 95,156" fill="#90cdf4" fill-opacity="0.7" stroke="#2b6cb0" stroke-width="1.6" />
+          <ellipse cx="95" cy="86" rx="30" ry="7" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.6" />
+          <!-- Height arrows -->
+          <line x1="168" y1="16" x2="168" y2="156" stroke="#555" stroke-width="1.4" />
+          <line x1="163" y1="16" x2="173" y2="16" stroke="#555" stroke-width="1.4" />
+          <line x1="163" y1="86" x2="173" y2="86" stroke="#555" stroke-width="1.4" />
+          <line x1="163" y1="156" x2="173" y2="156" stroke="#555" stroke-width="1.4" />
+          <text x="178" y="55" font-size="11" fill="#555">h/2</text>
+          <text x="178" y="125" font-size="11" fill="#2b6cb0" font-weight="bold">h/2</text>
+          <!-- Volume callouts -->
+          <text x="95" y="122" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">물: 1</text>
+          <text x="95" y="54" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#c53030">빈 공간: 8-1 = 7</text>
+          <text x="128" y="182" font-size="11" text-anchor="middle" fill="#222">높이 1 : 2 ⇒ 전체 부피 1 : 8 ⇒ <tspan font-weight="bold" fill="#c53030">더 채울 양은 7배!</tspan></text>
+        </g>
+      </svg>
+      <div class="caption">길이가 k배 커지면 넓이는 k²배, 부피는 k³배가 된다. 원뿔 그릇에 높이 절반까지 채운 물의 부피는 전체의 ⅛이므로, 가득 채우려면 지금까지 걸린 시간의 7배가 더 필요하다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 1 · 원뿔 그릇 물 채우기 시간 계산</strong>
+      <p>원뿔 모양의 빈 그릇에 일정한 속력으로 물을 부어 전체 높이의 \(\frac{2}{3}\)만큼 채우는 데 \(16\)분이 걸렸다. 그릇이 가득 찰 때까지 물을 <strong>몇 분 더</strong> 부어야 하는가?</p>
+      <p><strong>[풀이]</strong> 물이 채워진 작은 원뿔과 전체 원뿔은 닮음비가 \(2 : 3\)이므로, 부피비는 \(2^3 : 3^3 = 8 : 27\)이다.
+      따라서 남은 빈 공간의 부피 비율은 \(27 - 8 = 19\)! 비례식 \(8 : 19 = 16 : x\)를 풀면 \(x = 38\)분 더 필요하다.</p>
+    </div>
+
+    <h2>삼각형의 닮음 조건 (SSS · SAS · AA)과 직각삼각형의 닮음 공식 4종</h2>
+    <p>
+      두 삼각형의 모든 변과 각을 다 조사하지 않아도, 아래 세 가지 조건 중 하나만 만족하면 두 삼각형은 반드시 닮음입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>삼각형의 합동 조건(중1) vs 삼각형의 닮음 조건(중2) 1:1 대조</caption>
+      <thead>
+        <tr>
+          <th>삼각형의 닮음 조건</th>
+          <th>성립 조건</th>
+          <th>중1 합동 조건과의 대응</th>
+          <th>실전 문제 활용 비중 및 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SSS 닮음</strong></td>
+          <td>세 쌍의 대응변의 길이의 비가 같다<br>(\(a:a' = b:b' = c:c'\))</td>
+          <td>SSS 합동 (비율이 \(1:1\))</td>
+          <td>세 변의 길이가 모두 숫자로 주어졌을 때, <strong>작은 변부터 크기순</strong>으로 짝지어 비율 확인!</td>
+        </tr>
+        <tr>
+          <td><strong>SAS 닮음</strong></td>
+          <td>두 쌍의 대응변의 길이의 비가 같고, <strong>그 끼인각</strong>의 크기가 같다</td>
+          <td>SAS 합동 (비율이 \(1:1\))</td>
+          <td><strong>공통각(겹치는 각)</strong>이나 맞꼭지각이 보이면 양옆 두 변의 비를 즉시 비교!</td>
+        </tr>
+        <tr>
+          <td><strong>AA 닮음</strong></td>
+          <td>두 쌍의 대응각의 크기가 각각 같다</td>
+          <td>ASA 합동에서 변 길이 제약 해제</td>
+          <td><strong>출제 비중 80% 이상!</strong> 직각(\(90^\circ\)), 공통각, 평행선 동위각·엇각, 종이접기 각에서 즉각 발견!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>직각삼각형의 닮음 공식 4종 (수선의 발 \(H\)와 '소' 공식)</h3>
+    <p>
+      \(\angle A = 90^\circ\)인 직각삼각형 \(ABC\)의 직각 꼭짓점 \(A\)에서 빗변 \(\overline{BC}\)에 수선의 발 \(H\)를 내리면,
+      전체 삼각형과 좌우 두 작은 직각삼각형은 <strong>모두 서로 AA 닮음</strong>이 됩니다.
+      \(\angle B = \bullet,\; \angle C = \times\)라 하면 \(\bullet + \times = 90^\circ\)이므로 \(\angle BAH = \times,\; \angle CAH = \bullet\)가 되어,
+      대응 꼭짓점 순서를 정확히 맞춘 <strong>황금 3연쇄 닮음</strong>이 성립합니다:
+    </p>
+    $$ \triangle ABC \sim \triangle HBA \sim \triangle HAC \quad (\text{AA 닮음}) $$
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 240" width="680" height="240" role="img" aria-label="직각삼각형의 닮음 공식 4종과 소 공식 도식">
+        <rect x="0" y="0" width="680" height="240" fill="#ffffff" />
+        <!-- Left: Right triangle with altitude -->
+        <g transform="translate(26, 26)">
+          <polygon points="105,22 25,152 255,152" fill="#eef6fd" stroke="#2b6cb0" stroke-width="2.4" />
+          <line x1="105" y1="22" x2="105" y2="152" stroke="#c53030" stroke-width="2.2" />
+          <!-- Right angle marks -->
+          <path d="M 96,36 L 110,45 L 119,31" fill="none" stroke="#222" stroke-width="1.6" />
+          <rect x="105" y="139" width="13" height="13" fill="none" stroke="#c53030" stroke-width="1.6" />
+          <!-- Angle symbols -->
+          <text x="48" y="145" font-size="12" fill="#2b6cb0" font-weight="bold">●</text>
+          <text x="111" y="54" font-size="12" fill="#2b6cb0" font-weight="bold">●</text>
+          <text x="218" y="146" font-size="12" fill="#2f855a" font-weight="bold">×</text>
+          <text x="88" y="54" font-size="12" fill="#2f855a" font-weight="bold">×</text>
+          <!-- Labels -->
+          <text x="105" y="14" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">A (90°)</text>
+          <text x="12" y="158" font-size="14" font-weight="bold" fill="#222">B</text>
+          <text x="262" y="158" font-size="14" font-weight="bold" fill="#222">C</text>
+          <text x="105" y="172" font-size="14" font-weight="bold" text-anchor="middle" fill="#c53030">H</text>
+          <!-- Length labels -->
+          <text x="53" y="82" font-size="13" font-weight="bold" fill="#1e4e8c">c</text>
+          <text x="188" y="80" font-size="13" font-weight="bold" fill="#22543d">b</text>
+          <text x="113" y="102" font-size="13" font-weight="bold" fill="#c53030">h</text>
+          <text x="64" y="168" font-size="12" fill="#555">x</text>
+          <text x="180" y="168" font-size="12" fill="#555">y</text>
+          <!-- Bracket for a = x+y -->
+          <path d="M 26,178 L 26,186 L 254,186 L 254,178" fill="none" stroke="#444" stroke-width="1.4" />
+          <text x="140" y="201" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">a = x + y (빗변)</text>
+        </g>
+
+        <!-- Right: 4 Formulas visual card -->
+        <g transform="translate(328, 18)">
+          <rect x="0" y="0" width="332" height="204" rx="8" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.6" />
+          <text x="166" y="24" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">직각삼각형 닮음 공식 4종 세트</text>
+          <line x1="14" y1="34" x2="318" y2="34" stroke="#e2e8f0" stroke-width="1.4" />
+          <text x="18" y="58" font-size="12.5" fill="#1e4e8c" font-weight="bold">① 좌측 제곱:  AB² = BH · BC   (c² = x · a)</text>
+          <text x="26" y="75" font-size="10.5" fill="#555">근거: △ABC ~ △HBA → c : x = a : c</text>
+          <text x="18" y="99" font-size="12.5" fill="#22543d" font-weight="bold">② 우측 제곱:  AC² = CH · BC   (b² = y · a)</text>
+          <text x="26" y="116" font-size="10.5" fill="#555">근거: △ABC ~ △HAC → b : y = a : b</text>
+          <text x="18" y="140" font-size="12.5" fill="#c53030" font-weight="bold">③ 높이 제곱:  AH² = BH · CH   (h² = x · y)</text>
+          <text x="26" y="157" font-size="10.5" fill="#555">근거: △HBA ~ △HAC → x : h = h : y</text>
+          <text x="18" y="181" font-size="12.5" fill="#6b46c1" font-weight="bold">④ 소(牛) 공식: AB · AC = BC · AH (c·b = a·h)</text>
+          <text x="26" y="196" font-size="10.5" fill="#555">근거: 삼각형 넓이 ½cb = ½ah (획순이 한자 '소' 모양!)</text>
+        </g>
+      </svg>
+      <div class="caption">직각 꼭짓점에서 빗변에 수선을 내리면 세 직각삼각형이 모두 AA 닮음이 되어 4가지 핵심 공식이 탄생한다. 특히 ①+②를 더하면 c² + b² = a(x+y) = a²로 피타고라스 정리까지 즉시 증명된다!</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>보너스 통찰 · 닮음 공식 ① + ② = 피타고라스 정리의 2줄 증명!</strong>
+      <p>직각삼각형 닮음 공식 ①과 ②의 양변을 그대로 더해 보자:</p>
+      $$ \overline{AB}^2 + \overline{AC}^2 = \overline{BH}\cdot\overline{BC} + \overline{CH}\cdot\overline{BC} = (\overline{BH} + \overline{CH})\cdot\overline{BC} = \overline{BC} \cdot \overline{BC} = \overline{BC}^2 $$
+      <p>이것이 바로 뒤 절 피타고라스 정리의 <strong>닮음 증명</strong>이며, 유클리드 증명에서 정사각형이 직사각형 두 조각(\(x \cdot a\)와 \(y \cdot a\))으로 나뉘는 기하적 이유와 정확히 일치합니다!</p>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 2 · 직각삼각형 4종 공식 연쇄 활용</strong>
+      <p>\(\angle A = 90^\circ\)인 직각삼각형 \(ABC\)에서 \(\overline{AB} = 6,\; \overline{AC} = 8,\; \overline{BC} = 10\)이고 \(\overline{AH} \perp \overline{BC}\)일 때, \(\overline{BH}, \overline{CH}, \overline{AH}\)의 길이를 모두 구하시오.</p>
+      <p><strong>[풀이]</strong></p>
+      <ul>
+        <li>공식 ①: \(6^2 = \overline{BH} \times 10 \Rightarrow \overline{BH} = \frac{36}{10} = \frac{18}{5}\;(=3.6)\)</li>
+        <li>공식 ②: \(8^2 = \overline{CH} \times 10 \Rightarrow \overline{CH} = \frac{64}{10} = \frac{32}{5}\;(=6.4)\) (검산: \(3.6 + 6.4 = 10\))</li>
+        <li>공식 ④ (소 공식): \(6 \times 8 = 10 \times \overline{AH} \Rightarrow \overline{AH} = \frac{48}{10} = \frac{24}{5}\;(=4.8)\) (공식 ③ 검산: \(3.6 \times 6.4 = 23.04 = 4.8^2\))</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 닮음비의 차원 법칙과 직각삼각형 4종 공식 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "피자 가게에서 지름 \(20\text{ cm}\) 레귤러 피자가 \(12{,}000\)원이고, 지름 \(30\text{ cm}\) 라지 피자가 \(24{,}000\)원이라면 어느 쪽이 가성비가 좋을까요?(지름비 \(2:3 \Rightarrow\) 넓이비 \(4:9\), \(2.25\)배 커졌는데 가격은 \(2\)배!)", "직각삼각형 안에 수선을 딱 하나 그었을 뿐인데, 도대체 닮은 삼각형이 몇 개나 생겨났을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>원뿔대 물 채우기에서 \(1 : 8\)을 그대로 답으로 적는 오류</strong>: '전체 부피 대비 남은 부분'은 \(8 - 1 = 7\)임을 자꾸 빼먹습니다. 처방으로 항상 <strong>[작은 원뿔 : 큰 원뿔 = \(m^3 : n^3\)]</strong>을 먼저 쓴 뒤, 그 아래에 <strong>[아래 조각 : 위 조각 = \(m^3 : (n^3 - m^3)\)]</strong>을 2줄로 적는 습관을 들입니다. ② <strong>닮음 기호 대응 꼭짓점 순서 무시</strong>: \(\triangle ABC \sim \triangle HBA\)를 무심코 \(\triangle ABC \sim \triangle ABH\)라고 써 버리면 비례식이 전부 꼬입니다. 처방으로 두 삼각형을 <strong>따로 떼어내어 같은 방향(직각 왼쪽 아래, \(\bullet\)각 오른쪽 아래)으로 나란히 다시 그리기</strong>를 초반 5문제 동안 의무화시키면 오류가 90% 사라집니다. ③ <strong>'소' 공식만 암기하고 방향을 틀리는 실수</strong>: 직각이 꼭짓점 \(A\)가 아니라 옆으로 돌아간 그림에서 헷갈립니다. "직각이 2개(\(\angle A\)와 \(\angle H\)) 겹쳐 보이는 구조"를 먼저 찾도록 회전된 도형 연습을 충분히 시키세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 직각삼각형 4종 공식은 <strong>①②③은 '닮음 비례식의 외항·내항 곱', ④는 '넓이 2가지 표현'</strong>으로 출처를 먼저 증명한 뒤, 마지막 2분에만 시각적 기억법(좌측 제곱, 우측 제곱, 가운데 기둥 제곱, 한글 '소' 자 획순)을 정리해 주세요. 공식부터 외우면 살짝 비틀린 응용 문제에서 속수무책입니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 초6-2 비례식의 정점이며, 중3-2 <strong>삼각비(\(\sin, \cos, \tan\))</strong>가 바로 '직각삼각형 AA 닮음에 의해 각이 같으면 변의 비가 일정하다'는 정리 위에 세워집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "공식 ①~④를 암기해서 대입하는 계산 문제"와 더불어, 반드시 <strong>"왜 \(\triangle HBA \sim \triangle HAC\)인지 대응각을 밝혀 설명하시오"</strong> 같은 서술 문항을 포함해 AA 닮음 구조를 직접 점검하세요.</li>
+      </ul>
+    </details>
+
+    <h2>삼각형과 평행선 · 내각/외각 이등분선 정리 · 중점연결정리</h2>
+    <p>
+      삼각형의 한 변에 <strong>평행한 직선</strong>을 긋는 순간, 동위각과 엇각이 같아지면서 자동으로 <strong>AA 닮음</strong>이 탄생합니다.
+      이 단순한 원리가 확장되어 평행선 선분 비, 내각·외각의 이등분선 정리, 중점연결정리, 그리고 다음 절의 무게중심까지 하나로 연결됩니다.
+    </p>
+
+    <h3>1. 삼각형과 평행선 (기본형 · 모래시계형)</h3>
+    <p>
+      \(\triangle ABC\)에서 변 \(\overline{AB}, \overline{AC}\)(또는 그 연장선) 위의 점 \(D, E\)에 대하여 \(\overline{DE} \parallel \overline{BC}\)이면 \(\triangle ADE \sim \triangle ABC\) (AA 닮음)이므로 다음 두 비례식이 성립합니다.
+    </p>
+    <ol>
+      <li><strong>부분 : 전체 비 (밑변 포함 가능!)</strong>: \(\overline{AD} : \overline{AB} = \overline{AE} : \overline{AC} = \overline{DE} : \overline{BC}\)</li>
+      <li><strong>부분 : 부분 비 (양옆 변 전용!)</strong>: \(\overline{AD} : \overline{DB} = \overline{AE} : \overline{EC}\) (점 \(D\)를 지나 \(\overline{AC}\)에 평행한 선 \(\overline{DF}\)를 그으면 \(\triangle ADE \sim \triangle DBF\)이고 \(\overline{DF}=\overline{EC}\)이므로 즉시 증명!)</li>
+    </ol>
+
+    <div class="warn-box">
+      <strong>전국 중2 최다 실수 주의! 밑변비 \(\overline{DE} : \overline{BC}\)에 '부분 : 부분'을 쓰면 절대 안 된다!</strong>
+      <p>
+        \(\overline{AD} = 2,\; \overline{DB} = 3\)일 때, \(\overline{DE} : \overline{BC}\)는 \(2 : 3\)이 아니라 <strong>\(\overline{AD} : \overline{AB} = 2 : (2+3) = 2 : 5\)</strong>입니다!
+        밑변 \(\overline{DE}\)와 \(\overline{BC}\)는 작은 삼각형과 <strong>큰 삼각형 전체</strong>의 대응변이기 때문입니다.
+      </p>
+    </div>
+
+    <h3>2. 삼각형의 내각의 이등분선 정리 &amp; 외각의 이등분선 정리</h3>
+    <p>
+      언뜻 보면 평행선이 전혀 보이지 않는 '각의 이등분선' 도형에 <strong>평행선 보조선 딱 하나</strong>만 그으면 이등변삼각형이 나타나며 놀라운 길이 비 공식이 증명됩니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 265" width="680" height="265" role="img" aria-label="삼각형의 내각 이등분선 정리와 외각 이등분선 정리 증명 도식">
+        <rect x="0" y="0" width="680" height="265" fill="#ffffff" />
+        <!-- Left: Interior Angle Bisector Theorem -->
+        <text x="165" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 내각의 이등분선 정리: AB : AC = BD : CD</text>
+        <g transform="translate(20, 32)">
+          <!-- Main triangle ABC -->
+          <polygon points="105,68 35,176 198,176" fill="#eef6fd" stroke="#2b6cb0" stroke-width="2.2" />
+          <!-- Bisector AD -->
+          <line x1="105" y1="68" x2="128" y2="176" stroke="#c53030" stroke-width="2" />
+          <!-- Auxiliary extension BA to E & parallel CE // AD -->
+          <line x1="105" y1="68" x2="152" y2="-4" stroke="#2f855a" stroke-width="1.8" stroke-dasharray="5,3" />
+          <line x1="152" y1="-4" x2="198" y2="176" stroke="#2f855a" stroke-width="1.8" stroke-dasharray="5,3" />
+          <!-- Angle marks -->
+          <text x="97" y="96" font-size="11" fill="#c53030" font-weight="bold">●</text>
+          <text x="111" y="94" font-size="11" fill="#c53030" font-weight="bold">●</text>
+          <text x="148" y="22" font-size="11" fill="#2f855a" font-weight="bold">●</text>
+          <text x="178" y="142" font-size="11" fill="#2f855a" font-weight="bold">●</text>
+          <!-- Isosceles AE = AC ticks -->
+          <line x1="125" y1="30" x2="137" y2="38" stroke="#2f855a" stroke-width="2.2" />
+          <line x1="146" y1="124" x2="158" y2="117" stroke="#2f855a" stroke-width="2.2" />
+          <!-- Labels -->
+          <text x="90" y="65" font-size="12.5" font-weight="bold" fill="#222">A</text>
+          <text x="22" y="182" font-size="12.5" font-weight="bold" fill="#222">B</text>
+          <text x="204" y="182" font-size="12.5" font-weight="bold" fill="#222">C</text>
+          <text x="128" y="193" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c53030">D</text>
+          <text x="160" y="6" font-size="12.5" font-weight="bold" fill="#2f855a">E (CE∥AD)</text>
+          <text x="140" y="216" font-size="11" text-anchor="middle" fill="#222">동위각·엇각 ⇒ AE = AC (이등변)</text>
+          <text x="140" y="231" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e8c">⇒ BA : AE = BD : DC ⇒ AB : AC = BD : CD</text>
+        </g>
+
+        <line x1="336" y1="14" x2="336" y2="255" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Right: Exterior Angle Bisector Theorem -->
+        <text x="510" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#6b46c1">② 외각의 이등분선 정리: AB : AC = BD : CD</text>
+        <g transform="translate(352, 34)">
+          <!-- Main triangle ABC -->
+          <polygon points="104,48 24,172 132,172" fill="#faf5ff" stroke="#6b46c1" stroke-width="2.2" />
+          <!-- Extension BA upward -->
+          <line x1="104" y1="48" x2="130" y2="8" stroke="#6b46c1" stroke-width="1.5" stroke-dasharray="4,3" />
+          <!-- Extension BC to D -->
+          <line x1="132" y1="172" x2="292" y2="172" stroke="#444" stroke-width="1.8" />
+          <!-- Exterior angle bisector AD -->
+          <line x1="104" y1="48" x2="292" y2="172" stroke="#c53030" stroke-width="2" />
+          <!-- Auxiliary parallel CE // AD hitting AB at E -->
+          <line x1="132" y1="172" x2="60" y2="117" stroke="#2f855a" stroke-width="1.8" stroke-dasharray="5,3" />
+          <!-- Angle marks -->
+          <text x="122" y="42" font-size="11" fill="#c53030" font-weight="bold">×</text>
+          <text x="128" y="60" font-size="11" fill="#c53030" font-weight="bold">×</text>
+          <text x="69" y="116" font-size="11" fill="#2f855a" font-weight="bold">×</text>
+          <text x="115" y="148" font-size="11" fill="#2f855a" font-weight="bold">×</text>
+          <!-- Labels -->
+          <text x="91" y="44" font-size="12.5" font-weight="bold" fill="#222">A</text>
+          <text x="12" y="178" font-size="12.5" font-weight="bold" fill="#222">B</text>
+          <text x="130" y="190" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">C</text>
+          <text x="294" y="186" font-size="12.5" font-weight="bold" fill="#c53030">D</text>
+          <text x="44" y="114" font-size="12.5" font-weight="bold" fill="#2f855a">E</text>
+          <text x="155" y="214" font-size="11" text-anchor="middle" fill="#222">CE∥AD 작도 ⇒ AE = AC (이등변)</text>
+          <text x="155" y="229" font-size="11" font-weight="bold" text-anchor="middle" fill="#553c9a">⇒ BA : EA = BD : CD ⇒ AB : AC = BD : CD</text>
+        </g>
+      </svg>
+      <div class="caption">내각과 외각의 이등분선 정리 모두 꼭짓점 C를 지나 이등분선 AD에 평행한 보조선 CE를 그어 이등변삼각형(AE = AC)을 만드는 동일한 아이디어로 증명한다.</div>
+    </div>
+
+    <h3>3. 삼각형의 중점연결정리 (Midpoint Theorem)</h3>
+    <div class="proof-box">
+      <strong>증명 7 · 삼각형의 중점연결정리와 사각형 중점 연결 회수</strong>
+      <ul>
+        <li><strong>정리</strong>: \(\triangle ABC\)에서 두 변 \(\overline{AB}, \overline{AC}\)의 중점을 각각 \(M, N\)이라 하면,
+          $$ \overline{MN} \parallel \overline{BC}, \qquad \overline{MN} = \frac{1}{2}\overline{BC} $$
+          <em>증명</em>: \(\triangle AMN\)과 \(\triangle ABC\)에서 \(\overline{AM}:\overline{AB} = \overline{AN}:\overline{AC} = 1:2\)이고 \(\angle A\)는 공통각이므로 <strong>SAS 닮음</strong>(닮음비 \(1:2\)). 따라서 동위각 \(\angle AMN = \angle B \Rightarrow \overline{MN} \parallel \overline{BC}\), 대응변 비 \(\overline{MN} = \frac{1}{2}\overline{BC}\). \(\blacksquare\)
+        </li>
+        <li><strong>역의 형태 (한 중점 + 평행선)</strong>: 변 \(\overline{AB}\)의 중점 \(M\)을 지나고 \(\overline{BC}\)에 평행한 직선이 \(\overline{AC}\)와 만나는 점 \(N\)은 반드시 \(\overline{AC}\)의 중점이다 (\(\overline{AN}=\overline{NC}\), \(\overline{MN}=\frac{1}{2}\overline{BC}\)).</li>
+        <li><strong>2단원 사각형 중점 연결 결과의 완벽한 증명!</strong>: 임의의 사각형 \(ABCD\)의 네 변 중점을 \(P, Q, R, S\)라 하고 대각선 \(\overline{AC}\)를 그으면, \(\triangle ABC\)와 \(\triangle ADC\)에 중점연결정리를 적용하여 \(\overline{PQ} \parallel \overline{AC} \parallel \overline{SR}\)이고 \(\overline{PQ} = \overline{SR} = \frac{1}{2}\overline{AC}\) → 평행사변형 판별 조건 ⑤에 의해 <strong>언제나 평행사변형!</strong> 나아가 다른 대각선 \(\overline{BD}\)까지 연결하면 \(\overline{PS} = \frac{1}{2}\overline{BD}\)이므로:
+          <ul>
+            <li>원래 사각형의 두 대각선 길이가 같으면(직사각형·등변사다리꼴) → 네 변 같아져 <strong>마름모</strong>!</li>
+            <li>원래 사각형의 두 대각선이 수직이면(마름모) → 이웃 변이 수직이 되어 <strong>직사각형</strong>!</li>
+            <li>둘 다 만족하면(정사각형) → <strong>정사각형</strong>!</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 3 · 사다리꼴에서 평행선과 대각선 교점의 선분 길이 (2가지 풀이)</strong>
+      <p>\(\overline{AD} \parallel \overline{BC}\)이고 \(\overline{AD} = 6,\; \overline{BC} = 10\)인 사다리꼴 \(ABCD\)에서 \(\overline{AB}\) 위의 점 \(E\)와 \(\overline{DC}\) 위의 점 \(F\)가 \(\overline{EF} \parallel \overline{BC}\), \(\overline{AE} : \overline{EB} = 1 : 3\)을 만족할 때 \(\overline{EF}\)의 길이를 구하시오.</p>
+      <p><strong>[풀이 1 · 대각선 분할법]</strong> 대각선 \(\overline{BD}\)를 그어 \(\overline{EF}\)와 만나는 점을 \(P\)라 하자. \(\triangle ABD\)에서 \(\overline{EP} = \frac{1}{4}\overline{AD}\)가 아니라 주의: \(\overline{BE}:\overline{BA} = 3:4\)이므로 \(\overline{EP} = \frac{3}{4} \times 6 = \frac{9}{2}\)(점 \(B\)가 꼭짓점!). 한편 \(\triangle BCD\)에서 \(\overline{DF}:\overline{DC} = 1:4\)이므로 \(\overline{PF} = \frac{1}{4} \times 10 = \frac{5}{2}\). 따라서 \(\overline{EF} = \frac{9}{2} + \frac{5}{2} = 7\).</p>
+      <p><strong>[풀이 2 · 평행사변형 분할법]</strong> 점 \(A\)를 지나 \(\overline{DC}\)에 평행한 선을 그어 \(\overline{EF}, \overline{BC}\)와 만나는 점을 \(G, H\)라 하면, \(\overline{GF} = \overline{HC} = 6\)이고 \(\overline{BH} = 10 - 6 = 4\). 이제 \(\triangle ABH\)에서 \(\overline{EG} = \frac{1}{4} \times 4 = 1\). 따라서 \(\overline{EF} = 1 + 6 = 7\)! (두 풀이 결과가 완벽히 일치!)</p>
+      <p><strong>[심화 공식]</strong> 특히 \(\overline{EF}\)가 두 대각선의 교점 \(O\)를 지날 때는 \(\overline{EO} = \overline{OF} = \frac{ab}{a+b}\)이므로 \(\overline{EF} = \frac{2ab}{a+b}\) (윗변 \(a\), 아랫변 \(b\)의 <em>조화평균</em>!).</p>
+    </div>
+
+    <h2>삼각형의 무게중심 (Centroid) — 2 : 1 내분과 넓이 6등분</h2>
+    <p>
+      삼각형의 한 꼭짓점과 그 대변의 중점을 연결한 선분을 <strong>중선(Median)</strong>이라 합니다.
+      삼각형의 <strong>세 중선은 놀랍게도 항상 한 점에서 만나며</strong>, 이 점을 삼각형의 <strong>무게중심(\(G\)</strong>, Center of Gravity<strong>)</strong>이라 부릅니다.
+      실제로 두꺼운 마분지로 삼각형을 오려 점 \(G\) 위에 연필 끝을 대면 어느 쪽으로도 기울지 않고 완벽히 수평 균형을 이룹니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 245" width="680" height="245" role="img" aria-label="삼각형 무게중심의 2:1 내분 증명, 넓이 6등분, 평행사변형 대각선 3등분">
+        <rect x="0" y="0" width="680" height="245" fill="#ffffff" />
+        <!-- Left: 2:1 Proof via Midpoint Theorem -->
+        <text x="118" y="20" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 2 : 1 내분 증명 (모래시계 닮음)</text>
+        <g transform="translate(18, 32)">
+          <polygon points="100,15 20,165 180,165" fill="#eef6fd" stroke="#2b6cb0" stroke-width="2" />
+          <!-- Midpoints E on AC, F on AB -->
+          <line x1="60" y1="90" x2="140" y2="90" stroke="#2f855a" stroke-width="2" stroke-dasharray="5,3" />
+          <!-- Medians BE and CF -->
+          <line x1="20" y1="165" x2="140" y2="90" stroke="#c53030" stroke-width="2" />
+          <line x1="180" y1="165" x2="60" y2="90" stroke="#c53030" stroke-width="2" />
+          <!-- Centroid G = (100, 115) -->
+          <circle cx="100" cy="115" r="4" fill="#c53030" />
+          <text x="100" y="10" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">A</text>
+          <text x="8" y="170" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="184" y="170" font-size="12" font-weight="bold" fill="#222">C</text>
+          <text x="48" y="88" font-size="12" font-weight="bold" fill="#2f855a">F</text>
+          <text x="146" y="88" font-size="12" font-weight="bold" fill="#2f855a">E</text>
+          <text x="100" y="132" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">G</text>
+          <text x="100" y="84" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#2f855a">1</text>
+          <text x="100" y="180" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#2b6cb0">2 (EF = ½BC)</text>
+          <text x="100" y="198" font-size="10.5" text-anchor="middle" fill="#222">△GEF ~ △GBC (1:2)</text>
+          <text x="100" y="212" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#c53030">⇒ BG : GE = CG : GF = 2 : 1</text>
+        </g>
+
+        <line x1="226" y1="14" x2="226" y2="236" stroke="#ddd" stroke-width="1.4" stroke-dasharray="4,4" />
+
+        <!-- Center: 6 equal areas -->
+        <text x="340" y="20" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#22543d">② 넓이 6등분 (각 조각 = ⅙S)</text>
+        <g transform="translate(242, 32)">
+          <polygon points="98,15 18,165 178,165" fill="#f0faf4" stroke="#2f855a" stroke-width="2" />
+          <!-- 3 medians meeting at G(98, 115) -->
+          <line x1="98" y1="15" x2="98" y2="165" stroke="#2f855a" stroke-width="1.6" />
+          <line x1="18" y1="165" x2="138" y2="90" stroke="#2f855a" stroke-width="1.6" />
+          <line x1="178" y1="165" x2="58" y2="90" stroke="#2f855a" stroke-width="1.6" />
+          <circle cx="98" cy="115" r="4" fill="#c53030" />
+          <!-- Area labels S/6 -->
+          <text x="80" y="84" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#22543d">⅙S</text>
+          <text x="116" y="84" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#22543d">⅙S</text>
+          <text x="56" y="128" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#22543d">⅙S</text>
+          <text x="140" y="128" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#22543d">⅙S</text>
+          <text x="76" y="152" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#22543d">⅙S</text>
+          <text x="120" y="152" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#22543d">⅙S</text>
+          <text x="98" y="192" font-size="10.5" text-anchor="middle" fill="#222">△GAB = △GBC = △GCA = ⅓S</text>
+          <text x="98" y="208" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#22543d">각 중선이 다시 반분 ⇒ 6조각 모두 ⅙S!</text>
+        </g>
+
+        <line x1="452" y1="14" x2="452" y2="236" stroke="#ddd" stroke-width="1.4" stroke-dasharray="4,4" />
+
+        <!-- Right: Parallelogram trisection -->
+        <text x="566" y="20" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#6b46c1">③ 평행사변형 대각선 3등분</text>
+        <g transform="translate(466, 40)">
+          <!-- Parallelogram A(50,15), D(190,15), C(150,145), B(10,145) -->
+          <polygon points="50,15 190,15 150,145 10,145" fill="#faf5ff" stroke="#6b46c1" stroke-width="2" />
+          <!-- Diagonals AC and BD -->
+          <line x1="50" y1="15" x2="150" y2="145" stroke="#aaa" stroke-width="1.4" stroke-dasharray="4,3" />
+          <line x1="10" y1="145" x2="190" y2="15" stroke="#2b6cb0" stroke-width="2.2" />
+          <!-- AM (M midpoint of BC = (80,145)), AN (N midpoint of CD = (170,80)) -->
+          <line x1="50" y1="15" x2="80" y2="145" stroke="#c53030" stroke-width="1.8" />
+          <line x1="50" y1="15" x2="170" y2="80" stroke="#c53030" stroke-width="1.8" />
+          <!-- Trisection points P(70,101.7) and Q(130,58.3) -->
+          <circle cx="70" cy="102" r="4" fill="#c53030" />
+          <circle cx="130" cy="58" r="4" fill="#c53030" />
+          <text x="42" y="12" font-size="12" font-weight="bold" fill="#222">A</text>
+          <text x="0" y="150" font-size="12" font-weight="bold" fill="#222">B</text>
+          <text x="155" y="150" font-size="12" font-weight="bold" fill="#222">C</text>
+          <text x="194" y="14" font-size="12" font-weight="bold" fill="#222">D</text>
+          <text x="80" y="160" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#c53030">M</text>
+          <text x="180" y="84" font-size="11.5" font-weight="bold" fill="#c53030">N</text>
+          <text x="64" y="92" font-size="11.5" font-weight="bold" fill="#c53030">P</text>
+          <text x="122" y="49" font-size="11.5" font-weight="bold" fill="#c53030">Q</text>
+          <text x="100" y="182" font-size="10.5" text-anchor="middle" fill="#222">P, Q는 △ABC, △ACD의 무게중심</text>
+          <text x="100" y="198" font-size="11" font-weight="bold" text-anchor="middle" fill="#553c9a">⇒ BP = PQ = QD (정확히 3등분!)</text>
+        </g>
+      </svg>
+      <div class="caption">무게중심 G는 세 중선의 교점으로 각 중선을 꼭짓점으로부터 2:1로 내분하고 삼각형 넓이를 6등분한다. 평행사변형에서는 두 삼각형의 무게중심이 대각선을 정확히 3등분한다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 8 · 무게중심의 존재성, 2 : 1 내분, 넓이 6등분</strong>
+      <ol>
+        <li><strong>2 : 1 내분</strong>: 두 중선 \(\overline{BE}, \overline{CF}\)의 교점을 \(G\)라 하고 \(\overline{EF}\)를 연결하자. 중점연결정리에 의해 \(\overline{EF} \parallel \overline{BC},\; \overline{EF} = \frac{1}{2}\overline{BC}\). 따라서 엇각으로 \(\triangle GEF \sim \triangle GBC\) (<strong>AA 닮음</strong>, 닮음비 \(1:2\)) → \(\overline{BG}:\overline{GE} = \overline{CG}:\overline{GF} = 2:1\).</li>
+        <li><strong>세 중선의 한 점 일치</strong>: 같은 원리로 중선 \(\overline{AD}\)와 \(\overline{BE}\)의 교점 \(G'\)도 \(\overline{BE}\)를 꼭짓점 \(B\)로부터 \(2:1\)로 나눈다. 선분 \(\overline{BE}\)를 \(2:1\)로 내분하는 점은 유일하므로 \(G' = G\)! 즉 세 중선은 한 점 \(G\)에서 만난다.</li>
+        <li><strong>넓이 6등분</strong>: 중선 \(\overline{AD}\)는 \(\triangle ABC\)를 반분하므로 \(\triangle ABD = \frac{1}{2}S\). 이때 \(\overline{AG}:\overline{GD} = 2:1\)이므로 높이 같은 삼각형 넓이 비에 의해 \(\triangle GBD = \frac{1}{3}\triangle ABD = \frac{1}{6}S\), \(\triangle GAB = \frac{2}{3}\triangle ABD = \frac{1}{3}S\). 다시 중선 \(\overline{GF}\)가 \(\triangle GAB\)를 반분하므로 \(\triangle GAF = \triangle GBF = \frac{1}{6}S\). 나머지 세 조각도 대칭으로 모두 \(\frac{1}{6}S\)! \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>중2 기하 대통합: 삼각형의 3심 — 외심(O) · 내심(I) · 무게중심(G) 총정리</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>외심 (\(O\))</th>
+          <th>내심 (\(I\))</th>
+          <th>무게중심 (\(G\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>작도 (교점)</strong></td>
+          <td>세 변의 수직이등분선</td>
+          <td>세 내각의 이등분선</td>
+          <td><strong>세 중선</strong> (꼭짓점↔대변 중점)</td>
+        </tr>
+        <tr>
+          <td><strong>삼각형 내부 여부</strong></td>
+          <td>예각 내부 / 직각 빗변 중점 / 둔각 외부</td>
+          <td>항상 내부</td>
+          <td><strong>항상 내부</strong></td>
+        </tr>
+        <tr>
+          <td><strong>대표 길이·넓이 성질</strong></td>
+          <td>\(\overline{OA}=\overline{OB}=\overline{OC}=R\)<br>\(\angle BOC = 2\angle A\)</td>
+          <td>\(\overline{ID}=\overline{IE}=\overline{IF}=r\)<br>\(S = \frac{1}{2}r(a+b+c)\)</td>
+          <td>각 중선을 꼭짓점부터 <strong>\(2:1\)</strong> 내분<br>6개 작은 삼각형 넓이 모두 \(\frac{1}{6}S\)</td>
+        </tr>
+        <tr>
+          <td><strong>직각삼각형 특이점</strong></td>
+          <td>빗변의 중점 \(M\)</td>
+          <td>\(r = \frac{a+b-c}{2}\)</td>
+          <td>빗변의 중선(=외심까지 거리 \(R\))을 \(2:1\) 내분 → <strong>\(\overline{OG} = \frac{1}{3}R = \frac{1}{6}\times\text{빗변}\)</strong>! ★</td>
+        </tr>
+        <tr>
+          <td><strong>정삼각형 특이점</strong></td>
+          <td colspan="3">외심 \(O\), 내심 \(I\), 무게중심 \(G\)가 <strong>완벽히 한 점에서 일치</strong>! (높이를 \(2:1\)로 나누므로 \(R = 2r\)도 무게중심으로 즉시 설명됨!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 평행선 선분 비 · 각의 이등분선 · 중점연결정리 · 무게중심 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "삼각형 모양의 판자를 손가락 끝 하나로 받쳐서 떨어지지 않게 세우려면 어느 지점에 손가락을 대야 할까요?", "외심, 내심에 이어 세 번째 중심인 무게중심은 왜 정삼각형에서는 외심·내심과 완벽히 겹치고, 직각삼각형에서는 외심(빗변의 중점)에서 빗변 길이의 \(\frac{1}{6}\)만큼 떨어진 곳에 있을까요?", "내각의 이등분선 공식 \(AB:AC = BD:CD\)를 쓸 때, 보조선 평행선 없이도 외우기만 하면 될까요, 아니면 왜 보조선이 필요한가요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>무게중심 2:1 방향 뒤바꾸기</strong>: '꼭짓점 쪽이 2, 변(중점) 쪽이 1'인데 반대로 계산하는 실수가 흔합니다. 처방으로 "삼각형의 뚱뚱한 바닥(변) 쪽에 면적이 넓게 몰려 있으니, 균형을 잡으려면 <strong>중심 \(G\)가 바닥(변) 쪽으로 더 가까이(\(1\)), 뾰족한 꼭짓점에서는 멀리(\(2\))</strong> 있어야 한다!"는 물리적 시소(지레) 직관으로 각인시킵니다. ② <strong>중선·수선·각의 이등분선 혼동</strong>: 이등변삼각형 꼭지각에서는 세 선이 겹치지만 일반 삼각형에서는 완전히 다른 세 선임을, 한쪽으로 찌그러진 둔각삼각형 하나에 외심·내심·무게중심을 모두 찍어 보며(심화: 셋 중 \(O, G\)가 직선 위에 놓이는 오일러 직선 예고!) 시각적으로 분리합니다. ③ <strong>외각의 이등분선 공식에서 \(BD : CD\) 대신 \(BC : CD\)로 쓰는 실수</strong>: 그림에서 \(D\)까지 <strong>'멀리 갔다(B→D) 짧게 돌아오기(C→D)'</strong> 동작을 손가락 아치로 그려 보여 주면 내각(\(BD:CD\))과 문자 식 자체가 100% 똑같음을 깨닫습니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 중점연결정리 → 무게중심(\(2:1\) 증명) → 평행사변형 대각선 \(3\)등분으로 이어지는 <strong>3단 콤보 판서</strong>를 한 차시 흐름으로 묶어 제시하면, 단편적 공식 3개가 하나의 원리(중점연결정리)에서 뻗어 나왔다는 구조적 통쾌함을 줄 수 있습니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고등학교 공통수학2 '평면좌표'에서 세 꼭짓점 \(A(x_1,y_1), B(x_2,y_2), C(x_3,y_3)\)의 무게중심 좌표가 \(G\left(\frac{x_1+x_2+x_3}{3}, \frac{y_1+y_2+y_3}{3}\right)\)인 이유가 바로 중2에서 배운 <strong>"대변의 중점 \(\frac{x_2+x_3}{2}\)과 꼭짓점 \(x_1\)을 \(1:2\)로 내분"</strong>하기 때문입니다! 미리 한 줄 귀띔해 주면 고등 연계 효과가 탁월합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 사다리꼴 평행선 예제(예제 3)처럼 공식(\(\frac{na+mb}{m+n}\))만 기계적으로 외우게 하면 \(m, n\) 위치가 뒤집혀 오답이 속출합니다. 반드시 <strong>대각선 긋기</strong> 또는 <strong>평행사변형 쪼개기</strong> 중 학생 본인이 편한 <em>보조선 전략</em>으로 스스로 식을 세우게 지도하세요.</li>
+      </ul>
+    </details>
+
+    <h2>피타고라스 정리 — 기하적 증명 3가지와 역 · 예각/직각/둔각 판별</h2>
+    <p>
+      직각삼각형에서 직각을 낀 두 변의 길이를 \(a, b\), 빗변의 길이를 \(c\)라 할 때,
+    </p>
+    $$ a^2 + b^2 = c^2 $$
+    <p>
+      이것이 인류 역사상 가장 유명하고 가장 많은 증명(400여 가지 이상!)을 보유한 <strong>피타고라스 정리(Pythagorean Theorem)</strong>입니다.
+      2022 개정 교육과정에서는 피타고라스 정리를 <strong>중학교 2학년 2학기</strong>에서 기하적 넓이 관계를 통해 먼저 정당화하고,
+      3학년 1학기 '제곱근과 실수'를 배운 뒤 무리수 길이(\(\sqrt{2}\) 등)까지 자유롭게 확장합니다.
+      따라서 중2에서는 <strong>'두 작은 정사각형의 넓이 합 = 빗변 위 정사각형의 넓이'</strong>라는 기하적 본질을 3가지 대표 증명으로 완벽히 체득하는 것이 핵심입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 285" width="680" height="285" role="img" aria-label="피타고라스 정리 3대 기하적 증명: 유클리드, 바스카라(정사각형 재배치), 가필드 사다리꼴">
+        <rect x="0" y="0" width="680" height="285" fill="#ffffff" />
+
+        <!-- Proof 1: Euclid -->
+        <text x="115" y="20" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 유클리드 증명 (등적+SAS)</text>
+        <g transform="translate(10, 34)">
+          <!-- A=(62,110), B=(142,110) [c=80], C=(91,72) [AC=48, BC=64, AH=29, HB=51, CH=38] -->
+          <!-- Square on AC: vec AC=(29,-38), perp=(-38,-29) -> E(24,81), D(53,43) -->
+          <polygon points="62,110 91,72 53,43 24,81" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.6" />
+          <!-- Square on BC: vec CB=(51,38), perp=(38,-51) -> K(129,21), J(180,59) -->
+          <polygon points="91,72 142,110 180,59 129,21" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.6" />
+          <!-- Square on AB: A(62,110), B(142,110), G(142,190), F(62,190) -->
+          <!-- Left rect A H M F (blue): x=62..91, y=110..190 -->
+          <rect x="62" y="110" width="29" height="80" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.6" />
+          <!-- Right rect H B G M (green): x=91..142, y=110..190 -->
+          <rect x="91" y="110" width="51" height="80" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.6" />
+          <!-- Right triangle ABC -->
+          <polygon points="62,110 142,110 91,72" fill="#ffffff" stroke="#222" stroke-width="2" />
+          <!-- Altitude C-H-M -->
+          <line x1="91" y1="72" x2="91" y2="190" stroke="#c53030" stroke-width="1.8" stroke-dasharray="4,2" />
+          <!-- Auxiliary lines EB and CF for SAS triangles -->
+          <line x1="24" y1="81" x2="142" y2="110" stroke="#c53030" stroke-width="1.3" stroke-dasharray="3,2" />
+          <line x1="91" y1="72" x2="62" y2="190" stroke="#c53030" stroke-width="1.3" stroke-dasharray="3,2" />
+          <!-- Labels -->
+          <text x="53" y="112" font-size="11" font-weight="bold" fill="#222">A</text>
+          <text x="145" y="113" font-size="11" font-weight="bold" fill="#222">B</text>
+          <text x="90" y="67" font-size="11" font-weight="bold" text-anchor="middle" fill="#222">C</text>
+          <text x="14" y="84" font-size="10.5" fill="#2b6cb0" font-weight="bold">E</text>
+          <text x="50" y="38" font-size="10.5" fill="#2b6cb0" font-weight="bold">D</text>
+          <text x="54" y="198" font-size="10.5" fill="#2b6cb0" font-weight="bold">F</text>
+          <text x="91" y="202" font-size="10.5" text-anchor="middle" fill="#c53030" font-weight="bold">M</text>
+          <text x="145" y="198" font-size="10.5" fill="#2f855a" font-weight="bold">G</text>
+          <text x="58" y="80" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e8c">a²</text>
+          <text x="135" y="68" font-size="11" font-weight="bold" text-anchor="middle" fill="#22543d">b²</text>
+          <text x="76" y="154" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e8c">a²</text>
+          <text x="116" y="154" font-size="11" font-weight="bold" text-anchor="middle" fill="#22543d">b²</text>
+          <text x="102" y="220" font-size="10.2" text-anchor="middle" fill="#222">△EAC = △EAB, △EAB ≡ △CAF = △HAF</text>
+          <text x="102" y="235" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">⇒ a² + b² = c² (넓이 분할!)</text>
+        </g>
+
+        <line x1="230" y1="14" x2="230" y2="274" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Proof 2: Bhaskara / Square Rearrangement -->
+        <text x="342" y="20" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#22543d">② 정사각형 재배치 · 바스카라</text>
+        <g transform="translate(248, 36)">
+          <!-- Outer square (a+b) = 136 (a=46, b=90) -->
+          <rect x="26" y="10" width="136" height="136" fill="#f0faf4" stroke="#222" stroke-width="1.8" />
+          <!-- Inner tilted square c²: vertices (72,10), (162,56), (116,146), (26,100) -->
+          <polygon points="72,10 162,56 116,146 26,100" fill="#fefcbf" stroke="#b7791f" stroke-width="2" />
+          <!-- 4 triangles shaded softly -->
+          <polygon points="26,10 72,10 26,100" fill="#d9eaf7" fill-opacity="0.7" stroke="#2b6cb0" stroke-width="1.4" />
+          <polygon points="72,10 162,10 162,56" fill="#d9eaf7" fill-opacity="0.7" stroke="#2b6cb0" stroke-width="1.4" />
+          <polygon points="162,56 162,146 116,146" fill="#d9eaf7" fill-opacity="0.7" stroke="#2b6cb0" stroke-width="1.4" />
+          <polygon points="26,100 116,146 26,146" fill="#d9eaf7" fill-opacity="0.7" stroke="#2b6cb0" stroke-width="1.4" />
+          <!-- Side labels -->
+          <text x="49" y="7" font-size="11" font-weight="bold" text-anchor="middle" fill="#2b6cb0">a</text>
+          <text x="118" y="7" font-size="11" font-weight="bold" text-anchor="middle" fill="#22543d">b</text>
+          <text x="16" y="58" font-size="11" font-weight="bold" fill="#22543d">b</text>
+          <text x="16" y="128" font-size="11" font-weight="bold" fill="#2b6cb0">a</text>
+          <text x="94" y="84" font-size="14" font-weight="bold" text-anchor="middle" fill="#744210">c²</text>
+          <text x="58" y="64" font-size="11" font-weight="bold" fill="#b7791f">c</text>
+          <text x="94" y="170" font-size="10.5" text-anchor="middle" fill="#222">(a+b)² = c² + 4·(½ab)</text>
+          <text x="94" y="186" font-size="10.5" text-anchor="middle" fill="#222">a² + 2ab + b² = c² + 2ab</text>
+          <text x="94" y="204" font-size="11" font-weight="bold" text-anchor="middle" fill="#22543d">⇒ a² + b² = c²</text>
+          <text x="94" y="224" font-size="10" text-anchor="middle" fill="#555">(바스카라 내부형: c² = (b-a)² + 2ab)</text>
+        </g>
+
+        <line x1="454" y1="14" x2="454" y2="274" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Proof 3: Garfield's Trapezoid -->
+        <text x="568" y="20" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#6b46c1">③ 가필드 증명 (사다리꼴 넓이)</text>
+        <g transform="translate(476, 36)">
+          <!-- Bottom base a+b: B(24,146) - C(74,146) [a=50] - D(164,146) [b=90] -->
+          <!-- Verticals: BA = b = 90 -> A(24,56); DE = a = 50 -> E(164,96) -->
+          <polygon points="24,56 24,146 74,146" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+          <polygon points="74,146 164,146 164,96" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.8" />
+          <polygon points="24,56 74,146 164,96" fill="#e9d8fd" stroke="#6b46c1" stroke-width="2" />
+          <!-- Right angles -->
+          <rect x="24" y="135" width="11" height="11" fill="none" stroke="#222" stroke-width="1.4" />
+          <rect x="153" y="135" width="11" height="11" fill="none" stroke="#222" stroke-width="1.4" />
+          <!-- Right angle at C between AC and CE -->
+          <path d="M 68,136 L 78,130 L 84,140" fill="none" stroke="#6b46c1" stroke-width="1.6" />
+          <!-- Labels -->
+          <text x="14" y="106" font-size="11.5" font-weight="bold" fill="#22543d">b</text>
+          <text x="49" y="160" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#2b6cb0">a</text>
+          <text x="119" y="160" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22543d">b</text>
+          <text x="172" y="124" font-size="11.5" font-weight="bold" fill="#2b6cb0">a</text>
+          <text x="58" y="96" font-size="11.5" font-weight="bold" fill="#6b46c1">c</text>
+          <text x="112" y="114" font-size="11.5" font-weight="bold" fill="#6b46c1">c</text>
+          <text x="95" y="102" font-size="12" font-weight="bold" text-anchor="middle" fill="#553c9a">½c²</text>
+          <text x="92" y="182" font-size="10.5" text-anchor="middle" fill="#222">½(a+b)(a+b) = 2·(½ab) + ½c²</text>
+          <text x="92" y="198" font-size="10.5" text-anchor="middle" fill="#222">양변 ×2 ⇒ a² + 2ab + b² = 2ab + c²</text>
+          <text x="92" y="216" font-size="11" font-weight="bold" text-anchor="middle" fill="#553c9a">⇒ a² + b² = c²</text>
+        </g>
+      </svg>
+      <div class="caption">피타고라스 정리의 3대 고전 증명: 유클리드(평행선 등적변형 + SAS 합동), 정사각형 재배치·바스카라(넓이 보존 대수 전개), 가필드(직각삼각형 2개 + 직각이등변삼각형 1개 = 사다리꼴).</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 9 · 피타고라스 정리 3대 기하적 증명 상세 풀이</strong>
+      <p><strong>[1] 유클리드(Euclid)의 증명 — 《원론》 제1권 명제 47</strong></p>
+      <ol>
+        <li>\(\angle C = 90^\circ\)인 \(\triangle ABC\)의 세 변 위에 정사각형 \(ACDE\), \(BCKJ\), \(ABGF\)를 그리고, 점 \(C\)에서 \(\overline{AB}\)에 수선 \(\overline{CH}\)를 내려 \(\overline{FG}\)와 만나는 점을 \(M\)이라 하자.</li>
+        <li>\(\overline{EA} \parallel \overline{DB}\)이므로 평행선 등적변형에 의해 \(\triangle EAB = \triangle EAC\) (단, \(D, C, B\)는 \(\angle ACD + \angle ACB = 90^\circ + 90^\circ = 180^\circ\)이므로 일직선!).</li>
+        <li>\(\triangle EAB\)와 \(\triangle CAF\)에서 \(\overline{EA} = \overline{CA}\), \(\overline{AB} = \overline{AF}\), 끼인각 \(\angle EAB = 90^\circ + \angle CAB = \angle CAF\) → <strong>SAS 합동</strong> → \(\triangle EAB = \triangle CAF\).</li>
+        <li>다시 \(\overline{AF} \parallel \overline{CM}\)이므로 등적변형에 의해 \(\triangle CAF = \triangle HAF\) (\(= \frac{1}{2}\square AHMF\)).</li>
+        <li>따라서 정사각형 \(\square ACDE = 2\triangle EAC = 2\triangle HAF = \square AHMF\) (\(a^2 = \text{왼쪽 직사각형}\)). 똑같이 오른쪽 정사각형 \(\square BCKJ = \square HBGM\) (\(b^2 = \text{오른쪽 직사각형}\)). 둘을 합하면 \(a^2 + b^2 = c^2\)! \(\blacksquare\)</li>
+      </ol>
+      <p><strong>[2] 정사각형 재배치 및 바스카라(Bhaskara)의 증명</strong></p>
+      <ul>
+        <li><strong>외부 정사각형 재배치(피타고라스 방식)</strong>: 한 변이 \(a+b\)인 정사각형의 네 귀퉁이에 합동인 직각삼각형 4개를 배치하면, 안쪽에 생기는 사각형은 네 변이 모두 \(c\)이고 각 꼭짓점의 각이 \(180^\circ - (\bullet + \times) = 90^\circ\)인 <strong>정사각형(\(c^2\))</strong>이다. 전체 넓이를 두 가지로 쓰면 \((a+b)^2 = c^2 + 4 \cdot \frac{1}{2}ab \Rightarrow a^2 + 2ab + b^2 = c^2 + 2ab \Rightarrow a^2 + b^2 = c^2\).</li>
+        <li><strong>바스카라(인도, 12세기)의 내부 분할("보라, Behold!")</strong>: 한 변이 \(c\)인 정사각형 안에 직각삼각형 4개를 안쪽으로 둘러 배치하면, 한가운데에 한 변이 \(b - a\)인 작은 정사각형이 남는다(\(b \ge a\)). 따라서 \(c^2 = 4 \cdot \frac{1}{2}ab + (b - a)^2 = 2ab + (b^2 - 2ab + a^2) = a^2 + b^2\)!</li>
+      </ul>
+      <p><strong>[3] 가필드(James A. Garfield, 미국 제20대 대통령, 1876)의 사다리꼴 증명</strong></p>
+      <p>합동인 직각삼각형 2개를 \(\overline{BC} = a,\; \overline{CD} = b\)가 일직선이 되도록 붙이면, 사다리꼴 \(ABDE\)의 윗변 \(a\), 아랫변 \(b\), 높이 \(a+b\)가 된다. 가운데 \(\angle ACE = 180^\circ - (\bullet + \times) = 90^\circ\)이고 \(\overline{AC} = \overline{CE} = c\)이므로 중앙 삼각형은 직각이등변삼각형(\(\frac{1}{2}c^2\))이다. 사다리꼴 넓이 등식을 세우면:</p>
+      $$ \frac{1}{2}(a + b)(a + b) = \frac{1}{2}ab + \frac{1}{2}ab + \frac{1}{2}c^2 \implies (a+b)^2 = 2ab + c^2 \implies a^2 + b^2 = c^2 \quad \blacksquare $$
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>중2 실전 필수 · 주요 원시 피타고라스 수 (정수 비)와 기하 응용 공식</caption>
+      <thead>
+        <tr>
+          <th>원시 피타고라스 수 \((a, b, c)\)</th>
+          <th>자주 쓰이는 배수 확장</th>
+          <th>피타고라스 정리 핵심 기하 넓이 응용 3종</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\((3,\; 4,\; 5)\)</strong></td>
+          <td>\((6, 8, 10)\), \((9, 12, 15)\), \((12, 16, 20)\), \((15, 20, 25)\)</td>
+          <td><strong>① 히포크라테스의 초승달</strong>: 직각삼각형 세 변을 지름으로 하는 반원 넓이 \(S_1 + S_2 = S_3\) → 두 초승달 넓이의 합 = <strong>\(\triangle ABC\)의 넓이(\(\frac{1}{2}ab\))</strong>!</td>
+        </tr>
+        <tr>
+          <td><strong>\((5,\; 12,\; 13)\)</strong></td>
+          <td>\((10, 24, 26)\)</td>
+          <td><strong>② 대각선이 직교하는 사각형</strong>: \(\overline{AC} \perp \overline{BD}\)이면 \(\overline{AB}^2 + \overline{CD}^2 = \overline{AD}^2 + \overline{BC}^2\) (4개 직각삼각형 합산)</td>
+        </tr>
+        <tr>
+          <td><strong>\((8,\; 15,\; 17)\)</strong></td>
+          <td>\((16, 30, 34)\)</td>
+          <td rowspan="2"><strong>③ 직사각형 내부 임의의 점 \(P\)</strong>: 점 \(P\)를 지나 변에 평행선을 그으면 4개 직각삼각형 합산으로 \(\overline{PA}^2 + \overline{PC}^2 = \overline{PB}^2 + \overline{PD}^2\)!</td>
+        </tr>
+        <tr>
+          <td><strong>\((7,\; 24,\; 25)\)</strong></td>
+          <td>\((14, 48, 50)\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>피타고라스 정리의 역과 삼각형의 예각 · 직각 · 둔각 판별</h3>
+    <p>
+      <strong>피타고라스 정리의 역</strong>: \(\triangle ABC\)의 세 변의 길이 \(a, b, c\) 사이에 \(a^2 + b^2 = c^2\)이 성립하면, 이 삼각형은 <strong>길이가 \(c\)인 변을 빗변으로 하는 직각삼각형(\(\angle C = 90^\circ\))</strong>입니다.
+      (<em>증명 아이디어</em>: 두 변의 길이가 \(a, b\)이고 끼인각이 \(90^\circ\)인 보조 직각삼각형 \(\triangle A'B'C'\)를 그리면 피타고라스 정리에 의해 \(\overline{A'B'}^2 = a^2 + b^2 = c^2 \Rightarrow \overline{A'B'} = c\). 따라서 \(\triangle ABC \equiv \triangle A'B'C'\) (<strong>SSS 합동</strong>)이므로 \(\angle C = \angle C' = 90^\circ\)!)
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>세 변의 길이로 삼각형 판별하기 (전제: 가장 긴 변이 \(c\)이고, 삼각형 결정조건 \(c &lt; a + b\) 충족!)</caption>
+      <thead>
+        <tr>
+          <th>변의 제곱 비교 (가장 긴 변 \(c\) 기준)</th>
+          <th>삼각형의 종류</th>
+          <th>직관적 기하 이유 (꼭짓점 \(C\)의 각도 벌리기)</th>
+          <th>예시 \((a, b, c)\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(c^2 &lt; a^2 + b^2\)</strong></td>
+          <td><strong>예각삼각형</strong></td>
+          <td>\(\angle C\)가 \(90^\circ\)보다 오므라들어 대변 \(c\)가 짧아짐 (\(\angle C &lt; 90^\circ\))</td>
+          <td>\((4, 5, 6)\): \(36 &lt; 16 + 25 = 41\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(c^2 = a^2 + b^2\)</strong></td>
+          <td><strong>직각삼각형</strong></td>
+          <td>\(\angle C = 90^\circ\) (피타고라스 정리의 역)</td>
+          <td>\((5, 12, 13)\): \(169 = 25 + 144\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(c^2 &gt; a^2 + b^2\)</strong></td>
+          <td><strong>둔각삼각형</strong></td>
+          <td>\(\angle C\)가 \(90^\circ\)보다 넓게 벌어져 대변 \(c\)가 길어짐 (\(\angle C &gt; 90^\circ\))</td>
+          <td>\((4, 5, 7)\): \(49 &gt; 16 + 25 = 41\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>예각·둔각 판별의 치명적 함정 2가지 (시험 감점 1순위!)</strong>
+      <ol>
+        <li><strong>삼각형 결정조건 누락 함정</strong>: 세 변이 \(3, 4, 8\)이면 \(8^2 = 64 &gt; 3^2 + 4^2 = 25\)이지만, \(8 &gt; 3 + 4 = 7\)이므로 <strong>삼각형 자체가 만들어지지 않는다!</strong> 반드시 \(c &lt; a + b\)를 함께 걸어야 한다!</li>
+        <li><strong>가장 긴 변 케이스 분리 누락</strong>: 세 변이 \(4, 5, x\)일 때 둔각삼각형이 되게 하는 \(x\)를 찾으라면, ① \(x\)가 가장 긴 변일 때(\(x &gt; 5\))뿐 아니라 ② <strong>\(5\)가 가장 긴 변일 때(\(x &lt; 5\)이고 \(5^2 &gt; 4^2 + x^2\))</strong>도 반드시 따져야 한다!</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 4 · 유클리드 증명 그림에서 넓이가 같은 삼각형 모두 찾기</strong>
+      <p>유클리드 증명 도식에서 \(\overline{AC} = 6,\; \overline{BC} = 8,\; \overline{AB} = 10\)일 때, \(\triangle EAB\)의 넓이와 \(\triangle CAF\)의 넓이, 그리고 직사각형 \(\square AHMF\)의 넓이를 각각 구하시오.</p>
+      <p><strong>[풀이]</strong> 정사각형 \(\square ACDE\)의 넓이는 \(6^2 = 36\). 따라서 \(\triangle EAC = \frac{1}{2} \times 36 = 18\).
+      등적변형으로 \(\triangle EAB = \triangle EAC = 18\), SAS 합동으로 \(\triangle CAF = \triangle EAB = 18\), 다시 등적변형으로 \(\triangle HAF = 18\).
+      그러므로 직사각형 \(\square AHMF = 2 \times 18 = 36\)! (검산: \(\overline{AH} = 3.6,\; \overline{AF} = 10 \Rightarrow 3.6 \times 10 = 36\).)</p>
+
+      <strong>예제 5 · 세 변이 \(4, 5, x\)일 때 둔각삼각형이 되는 자연수 \(x\)의 개수</strong>
+      <p><strong>[풀이]</strong> 먼저 삼각형 결정조건에 의해 \(5 - 4 &lt; x &lt; 5 + 4 \implies 1 &lt; x &lt; 9\) (후보: \(x = 2, 3, 4, 5, 6, 7, 8\)). 이제 가장 긴 변으로 경우를 나눈다.</p>
+      <ul>
+        <li><strong>경우 ① \(5\)가 가장 긴 변일 때 (\(1 &lt; x \le 5\))</strong>: \(5^2 &gt; 4^2 + x^2 \implies 25 &gt; 16 + x^2 \implies x^2 &lt; 9 \implies x = 2\) (단, \(x=3\)이면 직각삼각형!).</li>
+        <li><strong>경우 ② \(x\)가 가장 긴 변일 때 (\(5 &lt; x &lt; 9\))</strong>: \(x^2 &gt; 4^2 + 5^2 = 41 \implies x = 7, 8\) (\(x=6\)이면 \(36 &lt; 41\)로 예각삼각형!).</li>
+      </ul>
+      <p>따라서 조건을 만족하는 자연수 \(x\)는 <strong>\(2, 7, 8\) (총 3개)</strong>이다! (만약 \(x\)가 가장 긴 변인 경우만 세면 \(x=2\)를 놓쳐 틀린다!)</p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 피타고라스 정리 3대 증명과 중2 무리수 미도입 구간 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "고대 이집트 사람들은 매듭을 12등분한 밧줄 하나로 \(3 : 4 : 5\) 삼각형을 만들어 피라미드의 정확한 \(90^\circ\) 직각을 쟀습니다. 왜 \(3, 4, 5\)를 연결하면 꼭 직각이 될까요?", "직각삼각형 세 변에 정사각형 대신 <strong>반원</strong>이나 <strong>정삼각형</strong>을 붙여도 \(S_1 + S_2 = S_3\)가 여전히 성립할까요?(닮음 넓이비 \(a^2:b^2:c^2\)와의 전율적인 통합!)", "유클리드 증명 그림에 도대체 왜 보조선 \(\overline{EB}\)와 \(\overline{CF}\)를 삐딱하게 그어 놓았을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>빗변을 구별하지 못하고 무조건 \(a^2 + b^2 = c^2\)에 숫자 순서대로 대입하는 오류</strong>: 빗변이 \(10\)이고 한 변이 \(6\)인데 \(x^2 = 10^2 + 6^2\)으로 더해 버립니다. 처방으로 공식 암기 문장을 "\(a^2+b^2=c^2\)" 대신 <strong>"\((\text{직각을 낀 변})^2 + (\text{직각을 낀 변})^2 = (\text{빗변})^2\)"</strong>으로 읽게 하고, 문제 풀기 전 <strong>직각(\(90^\circ\))이 마주 보는 빗변에 별표(★)</strong>를 먼저 찍는 루틴을 습관화합니다. ② <strong>중2에서 \(\sqrt{}\) 기호를 쓰려는 혼선</strong>: 선행학습 학생이 \(c^2 = 13\)을 보고 \(\sqrt{13}\)을 적거나, 반대로 제곱근을 모르는 학생이 "\(c^2 = 13\)이면 \(c\)를 못 구하는데 내가 틀렸나?" 하고 당황합니다. 중2에서는 <strong>'변의 길이' 자체가 아니라 '정사각형의 넓이(\(c^2\))'를 묻거나, 피타고라스 수로 떨어지게 설계됨</strong>을 수업 첫머리에 명확히 안내해 안심시켜 주세요. ③ <strong>예제 5의 \(x=2\) 누락 오류</strong>: "둔각삼각형 = \(x\)가 무조건 제일 길다"는 고정관념을 깨기 위해, \(4, 5, 2\) 막대를 직접 그려 \(5\)가 대변인 둔각이 만들어지는 모습을 눈으로 확인시킵니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 3가지 증명의 성격을 캐릭터화해 소개하면 기억이 오래갑니다 — <strong>① 유클리드(순수 기하 파: 2단원 등적변형 + 1단원 SAS 합동의 끝판왕)</strong>, <strong>② 바스카라·재배치(퍼즐 파: 자르고 옮겨서 넓이 보존)</strong>, <strong>③ 가필드(실용 파: 사다리꼴 1장으로 3줄 컷, 정치인도 증명한 깔끔함)</strong>. 여기에 3-2의 <strong>닮음 2줄 증명</strong>까지 총 4가지 관점이 하나의 진리(\(a^2+b^2=c^2\))로 수렴하는 장관을 보여 주세요!</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 2학기 1·2·3단원(SAS 합동, 등적변형, 닮음)이 총결산되는 중학 기하의 정점입니다. 바로 다음 학기인 중3-1 <strong>제곱근과 무리수(\(\sqrt{2}\) 수직선 작도)</strong>, 중3-2 <strong>삼각비·원의 현</strong>, 그리고 고등 <strong>좌표평면 두 점 사이의 거리와 원의 방정식</strong>의 뿌리가 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 중2 2학기 교육과정에서는 <strong>제곱근을 도입하지 않고</strong> 피타고라스 정리를 다루는 것이 원칙입니다. 따라서 평가 문항을 출제할 때 무리수 연산이 개입되지 않도록 피타고라스 수 \((3,4,5), (5,12,13), (8,15,17), (7,24,25)\) 조합이나 정사각형 넓이(\(x^2\))·비율 형태로 깔끔하게 떨어지는지 반드시 검산하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 경우의 수와 확률 -->
+    <!-- ===================================================================== -->
+    <h1>경우의 수와 확률</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>9수04-05</var> <var>9수04-06</var></span>
+      <ul>
+        <li><strong>초등 5~6학년 분수·소수·비율</strong>: 전체에 대한 부분의 비율을 분수·소수·백분율로 나타내기, 기약분수 약분과 분수 사칙연산.</li>
+        <li><strong>중학교 1학년 2학기 자료의 정리와 해석</strong>: 도수분포표와 <strong>상대도수</strong>(\(\frac{\text{그 계급의 도수}}{\text{도수의 총합}}\)), 상대도수의 총합은 항상 \(1\) — 바로 이 상대도수의 극한 개념이 중2 '통계적 확률'로 직결된다!</li>
+        <li><strong>2022 개정 교육과정 유의사항</strong>: 중학교에서는 고교 과정의 순열·조합 기호(\({}_n\mathrm{P}_r,\; {}_n\mathrm{C}_r\))를 기계적으로 도입하지 않고, <strong>수형도·표·합의 법칙·곱의 법칙·중복 나누기 원리</strong>를 통해 논리적으로 세는 힘을 기르는 데 집중한다.</li>
+      </ul>
+    </div>
+
+    <h2>사건과 경우의 수 — 합의 법칙 vs 곱의 법칙</h2>
+    <p>
+      주사위를 던지거나 동전을 던지는 것처럼 같은 조건에서 반복할 수 있고 그 결과가 우연에 의해 결정되는 실험이나 관찰을 <strong>시행</strong>,
+      그 시행에서 일어나는 특정한 결과를 <strong>사건(Event)</strong>, 사건이 일어나는 가짓수를 <strong>경우의 수</strong>라 합니다.
+      경우의 수를 셀 때의 절대 원칙은 단 두 글자 — <strong>'빠짐없이(누락 0), 겹치지 않게(중복 0)'</strong>입니다.
+      이 원칙을 지탱하는 두 기둥이 바로 <strong>합의 법칙</strong>과 <strong>곱의 법칙</strong>입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 245" width="680" height="245" role="img" aria-label="합의 법칙(서로 배반, 또는)과 곱의 법칙(잇달아, 수형도) 시각 비교">
+        <rect x="0" y="0" width="680" height="245" fill="#ffffff" />
+
+        <!-- Left: Addition Rule -->
+        <text x="165" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 합의 법칙 (또는 · 서로 배반): m + n</text>
+        <g transform="translate(20, 34)">
+          <circle cx="44" cy="84" r="24" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2" />
+          <text x="44" y="88" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">집</text>
+          <circle cx="246" cy="84" r="24" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2" />
+          <text x="246" y="88" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">학교</text>
+          <!-- Bus routes (2) -->
+          <path d="M 66,74 Q 145,10 224,74" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+          <path d="M 68,80 Q 145,42 222,80" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+          <text x="145" y="34" font-size="11" font-weight="bold" text-anchor="middle" fill="#2b6cb0">버스 2개 노선 (m=2)</text>
+          <!-- Subway routes (3) -->
+          <path d="M 68,90 Q 145,112 222,90" fill="none" stroke="#c53030" stroke-width="2.2" />
+          <path d="M 66,94 Q 145,140 224,94" fill="none" stroke="#c53030" stroke-width="2.2" />
+          <path d="M 62,98 Q 145,168 228,98" fill="none" stroke="#c53030" stroke-width="2.2" />
+          <text x="145" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">지하철 3개 노선 (n=3)</text>
+          <text x="145" y="182" font-size="11.5" text-anchor="middle" fill="#222">버스와 지하철을 <tspan font-weight="bold">한 번에 둘 다 탈 수 없음</tspan></text>
+          <text x="145" y="200" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">⇒ 2 + 3 = 5가지 (택 1 · 배반!)</text>
+        </g>
+
+        <line x1="340" y1="14" x2="340" y2="236" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4" />
+
+        <!-- Right: Multiplication Rule (Tree Diagram) -->
+        <text x="510" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#22543d">② 곱의 법칙 (동시에 · 잇달아): m × n</text>
+        <g transform="translate(360, 34)">
+          <!-- Tree: Tops (A, B) x Bottoms (1, 2, 3) -->
+          <circle cx="28" cy="84" r="18" fill="#f0faf4" stroke="#2f855a" stroke-width="2" />
+          <text x="28" y="88" font-size="11" font-weight="bold" text-anchor="middle" fill="#22543d">코디</text>
+          <!-- Branch Level 1: Tops -->
+          <line x1="46" y1="78" x2="105" y2="44" stroke="#2f855a" stroke-width="2" />
+          <line x1="46" y1="90" x2="105" y2="124" stroke="#2f855a" stroke-width="2" />
+          <rect x="105" y="30" width="46" height="26" rx="5" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <text x="128" y="47" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e8c">상의 A</text>
+          <rect x="105" y="110" width="46" height="26" rx="5" fill="#d9eaf7" stroke="#2b6cb0" stroke-width="1.6" />
+          <text x="128" y="127" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e8c">상의 B</text>
+          <!-- Branch Level 2: Bottoms -->
+          <line x1="151" y1="43" x2="212" y2="18" stroke="#6b46c1" stroke-width="1.6" />
+          <line x1="151" y1="43" x2="212" y2="43" stroke="#6b46c1" stroke-width="1.6" />
+          <line x1="151" y1="43" x2="212" y2="68" stroke="#6b46c1" stroke-width="1.6" />
+          <line x1="151" y1="123" x2="212" y2="98" stroke="#6b46c1" stroke-width="1.6" />
+          <line x1="151" y1="123" x2="212" y2="123" stroke="#6b46c1" stroke-width="1.6" />
+          <line x1="151" y1="123" x2="212" y2="148" stroke="#6b46c1" stroke-width="1.6" />
+          <!-- Leaves -->
+          <text x="218" y="22" font-size="10.5" fill="#222">하의 1 → (A, 1)</text>
+          <text x="218" y="47" font-size="10.5" fill="#222">하의 2 → (A, 2)</text>
+          <text x="218" y="72" font-size="10.5" fill="#222">하의 3 → (A, 3)</text>
+          <text x="218" y="102" font-size="10.5" fill="#222">하의 1 → (B, 1)</text>
+          <text x="218" y="127" font-size="10.5" fill="#222">하의 2 → (B, 2)</text>
+          <text x="218" y="152" font-size="10.5" fill="#222">하의 3 → (B, 3)</text>
+          <text x="150" y="182" font-size="11.5" text-anchor="middle" fill="#222">상의 선택 각각마다 하의 3가지씩 가지치기!</text>
+          <text x="150" y="200" font-size="12" font-weight="bold" text-anchor="middle" fill="#22543d">⇒ 2 × 3 = 6가지 (결합 · 순서쌍!)</text>
+        </g>
+      </svg>
+      <div class="caption">합의 법칙은 서로 양립할 수 없는(배반) 선택지 중 하나를 고를 때(m+n), 곱의 법칙은 앞 선택의 각 경우마다 뒤 선택이 모두 결합되어 순서쌍을 만들 때(m×n) 적용한다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>합의 법칙 vs 곱의 법칙 완벽 구분표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>합의 법칙 (\(m + n\))</th>
+          <th>곱의 법칙 (\(m \times n\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>핵심 접속사 · 논리</strong></td>
+          <td><strong>또는(OR)</strong> · ~이거나</td>
+          <td><strong>동시에 · 잇달아 · 그리고(AND)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>발생 조건</strong></td>
+          <td>두 사건 \(A, B\)가 <strong>서로 배반</strong>(동시에 일어나지 않음)</td>
+          <td>사건 \(A\)의 각 경우마다 사건 \(B\)가 <strong>이어서 결합</strong>됨</td>
+        </tr>
+        <tr>
+          <td><strong>행위의 완결성</strong></td>
+          <td>\(A\)만 일어나도 1가지 완성, \(B\)만 일어나도 1가지 완성</td>
+          <td>\(A\)와 \(B\)가 <strong>둘 다</strong> 결정되어야 비로소 1가지(순서쌍) 완성!</td>
+        </tr>
+        <tr>
+          <td><strong>대표 예시</strong></td>
+          <td>• 주사위 1개에서 \(2\)의 눈 또는 \(5\)의 눈<br>• 주사위 2개의 합이 \(4\) 또는 \(10\)<br>• 버스 \(3\)개 또는 지하철 \(2\)개로 직행</td>
+          <td>• 동전 1개와 주사위 1개 던지기 (\(2 \times 6 = 12\))<br>• 상의 \(3\)벌과 하의 \(4\)벌 짝짓기 (\(3 \times 4 = 12\))<br>• 집 →(2길)→ 서점 →(3길)→ 학교 (\(2 \times 3 = 6\))</td>
+        </tr>
+        <tr>
+          <td><strong>확장·주의점</strong></td>
+          <td>만약 두 사건이 <strong>겹치는 경우 \(k\)개</strong>가 있으면<br>\(m + n - k\)로 중복을 반드시 빼야 함!</td>
+          <td>앞 선택이 뒤 선택의 <strong>종류</strong>를 바꿔도 <strong>개수(\(n\))만 일정</strong>하면 곱의 법칙 적용 가능! (예: 줄 세우기 \(n \times (n-1)\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>한국어 표현 "동시에"의 함정 해부!</strong>
+      <p>
+        교과서에 "사건 \(A\)와 \(B\)가 <strong>동시에</strong> 일어나는 경우의 수는 \(m \times n\)"이라고 적혀 있어서,
+        많은 학생들이 <em>"동전 1개를 먼저 던지고 10초 뒤에 주사위를 던지면 시간적으로 동시가 아니니까 더해야 하나요?"</em>라고 질문합니다.
+        수학에서 곱의 법칙의 '동시에'는 시계 바늘이 같은 시각을 가리킨다는 뜻이 아니라,
+        <strong>"사건 \(A\)와 \(B\)가 모두 일어나 하나의 결과 \((a, b)\)를 완성한다(논리적 AND)"</strong>는 뜻입니다!
+        그래서 집→서점→학교처럼 <strong>시간차를 두고 잇달아</strong> 일어나는 일도 곱의 법칙입니다.
+      </p>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 1 · 서로 다른 두 주사위를 던져 나오는 눈의 합이 5 또는 9인 경우의 수</strong>
+      <p><strong>[풀이]</strong> 두 주사위를 \(A, B\)로 구별하여 순서쌍 \((a, b)\)로 적는다. (단, \(1 \le a, b \le 6\))</p>
+      <ul>
+        <li>합이 \(5\)인 사건: \((1,4), (2,3), (3,2), (4,1)\) → \(4\)가지</li>
+        <li>합이 \(9\)인 사건: \((3,6), (4,5), (5,4), (6,3)\) → \(4\)가지</li>
+      </ul>
+      <p>눈의 합이 \(5\)이면서 동시에 \(9\)일 수는 없으므로(<strong>서로 배반</strong>) 합의 법칙을 적용하여 \(4 + 4 = 8\)가지!</p>
+
+      <strong>예제 2 · 중복이 생기는 '또는' 문제 (중복 제거 주의!)</strong>
+      <p>\(1\)부터 \(20\)까지의 자연수가 적힌 카드 20장에서 1장을 뽑을 때, <strong>\(3\)의 배수 또는 \(4\)의 배수</strong>가 나오는 경우의 수는?</p>
+      <p><strong>[풀이]</strong> \(3\)의 배수는 \(6\)개(\(3,6,9,12,15,18\)), \(4\)의 배수는 \(5\)개(\(4,8,12,16,20\)). 이때 공배수인 <strong>\(12\)</strong>가 양쪽에 중복으로 세어졌으므로(서로 배반 아님!), \(6 + 5 - 1 = 10\)가지!</p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 합의 법칙 vs 곱의 법칙 경계 구분과 '동시에' 오개념 처방</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "분식집에 김밥 3종류, 라면 2종류가 있어요. ① 둘 중 딱 <strong>한 메뉴만</strong> 시켜 먹는 방법은 몇 가지일까요? ② 김밥 1줄과 라면 1그릇을 <strong>세트로</strong> 시켜 먹는 방법은 몇 가지일까요?", "어째서 ①은 \(3+2=5\)이고 ②는 \(3 \times 2 = 6\)일까요?", "서로 다른 두 주사위에서 \((2, 3)\)과 \((3, 2)\)는 같은 경우일까요, 다른 경우일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>문제 속 '또는 / 동시에' 단어만 보고 기계적으로 더하거나 곱하는 오류</strong>: 문장에 '또는'이라는 글자가 숨어 있어도 실제로는 케이스를 나누어 더해야 하는 문제(예: 집→학교 갈 때 A경유 코스 2×3=6가지, B경유 코스 1×4=4가지 → 총 6+4=10가지)에서 엉뚱하게 \(6 \times 4 = 24\)를 곱합니다. 처방으로 <strong>"임무 완료 테스트"</strong>를 도입하세요: <em>"이 선택을 했을 때 문제의 요구가 끝났는가?"</em> 끝났으면 서로 별개의 완성품이므로 <strong>더하기(+)</strong>, 아직 미완성이어서 다음 단계로 이어져야 하면 <strong>곱하기(\(\times\))</strong>! ② <strong>주사위 두 개에서 \((2,3)\)과 \((3,2)\)를 1가지로 세는 실수</strong>: 물리적으로 주사위가 똑같이 생겼더라도 <strong>빨간 주사위와 파란 주사위</strong>로 색을 칠해 구별해야 '모든 경우가 같은 정도로 일어남'이 유지됨을 직관적으로 설명합니다(뒤 확률 단원 '달랑베르의 오류' 예방까지 일석이조!).</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 메뉴판 예시(단품 1개 주문 = 합의 법칙 vs 세트 메뉴 주문 = 곱의 법칙)로 수업을 열고, 칠판에 <strong>수형도(나무 그림)</strong>를 직접 그리며 "곱셈은 원래 같은 개수의 가지를 여러 번 더하는 것(\(3+3 = 2\times 3\))의 지름길"임을 보여 줍니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 4-4의 <strong>확률의 덧셈과 곱셈</strong>과 100% 쌍둥이 구조이며, 고등 공통수학1 '경우의 수(합·곱의 법칙, 순열·조합)'의 직결 기반입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 공식 암기보다 <strong>케이스 분류 기준 세우기</strong>(예: 방정식 \(2x + y = 9\)의 자연수 해를 구할 때 계수가 큰 \(x\)부터 \(1, 2, 3, 4\)로 기준 잡기)를 체계적으로 훈련시켜 누락과 중복을 막는 습관을 길러 주세요.</li>
+      </ul>
+    </details>
+
+    <h2>줄 세우기 · 대표 뽑기 — 순서 있음 vs 순서 없음</h2>
+    <p>
+      경우의 수의 대표 응용인 <strong>줄 세우기</strong>와 <strong>대표 뽑기</strong>는 단 하나의 질문으로 갈라집니다:
+      <strong>"뽑힌 두 사람 \(A, B\)의 자리를 맞바꾼 \((A, B)\)와 \((B, A)\)가 서로 다른 결과인가(순서 있음), 아니면 똑같은 결과인가(순서 없음)?"</strong>
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 230" width="680" height="230" role="img" aria-label="4명 중 회장·부회장 뽑기(순서 있음, 12가지) vs 공동대표 2명 뽑기(순서 없음, 6가지) 비교">
+        <rect x="0" y="0" width="680" height="230" fill="#ffffff" />
+        <!-- Left: Order matters (12 pairs) -->
+        <text x="175" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 자격 다름 (회장·부회장 · 순서 있음): 4 × 3 = 12</text>
+        <g transform="translate(26, 36)">
+          <!-- 6 paired boxes showing (X,Y) and (Y,X) are distinct -->
+          <rect x="0" y="0" width="90" height="44" rx="5" fill="#eef6fd" stroke="#2b6cb0" stroke-width="1.5" />
+          <text x="45" y="18" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">(A, B)</text>
+          <text x="45" y="36" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#c53030">(B, A)</text>
+
+          <rect x="102" y="0" width="90" height="44" rx="5" fill="#eef6fd" stroke="#2b6cb0" stroke-width="1.5" />
+          <text x="147" y="18" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">(A, C)</text>
+          <text x="147" y="36" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#c53030">(C, A)</text>
+
+          <rect x="204" y="0" width="90" height="44" rx="5" fill="#eef6fd" stroke="#2b6cb0" stroke-width="1.5" />
+          <text x="249" y="18" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">(A, D)</text>
+          <text x="249" y="36" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#c53030">(D, A)</text>
+
+          <rect x="0" y="56" width="90" height="44" rx="5" fill="#eef6fd" stroke="#2b6cb0" stroke-width="1.5" />
+          <text x="45" y="74" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">(B, C)</text>
+          <text x="45" y="92" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#c53030">(C, B)</text>
+
+          <rect x="102" y="56" width="90" height="44" rx="5" fill="#eef6fd" stroke="#2b6cb0" stroke-width="1.5" />
+          <text x="147" y="74" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">(B, D)</text>
+          <text x="147" y="92" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#c53030">(D, B)</text>
+
+          <rect x="204" y="56" width="90" height="44" rx="5" fill="#eef6fd" stroke="#2b6cb0" stroke-width="1.5" />
+          <text x="249" y="74" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">(C, D)</text>
+          <text x="249" y="92" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#c53030">(D, C)</text>
+
+          <text x="147" y="128" font-size="11.5" text-anchor="middle" fill="#222">A회장·B부회장 ≠ B회장·A부회장</text>
+          <text x="147" y="148" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">⇒ 2쌍이 서로 다르므로 그대로 12가지!</text>
+        </g>
+
+        <!-- Center Arrow ÷ 2 -->
+        <line x1="336" y1="88" x2="386" y2="88" stroke="#2f855a" stroke-width="2.6" />
+        <polygon points="384,82 396,88 384,94" fill="#2f855a" />
+        <text x="364" y="76" font-size="12" font-weight="bold" text-anchor="middle" fill="#22543d">2개씩 중복!</text>
+        <text x="364" y="108" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#c53030">÷ (2×1)</text>
+
+        <!-- Right: Order does NOT matter (6 sets) -->
+        <text x="536" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="#22543d">② 자격 같음 (대표 2명 · 순서 없음): 12 ÷ 2 = 6</text>
+        <g transform="translate(410, 36)">
+          <rect x="0" y="6" width="76" height="32" rx="16" fill="#f0faf4" stroke="#2f855a" stroke-width="1.8" />
+          <text x="38" y="27" font-size="12" font-weight="bold" text-anchor="middle" fill="#22543d">{A, B}</text>
+          <rect x="88" y="6" width="76" height="32" rx="16" fill="#f0faf4" stroke="#2f855a" stroke-width="1.8" />
+          <text x="126" y="27" font-size="12" font-weight="bold" text-anchor="middle" fill="#22543d">{A, C}</text>
+          <rect x="176" y="6" width="76" height="32" rx="16" fill="#f0faf4" stroke="#2f855a" stroke-width="1.8" />
+          <text x="214" y="27" font-size="12" font-weight="bold" text-anchor="middle" fill="#22543d">{A, D}</text>
+
+          <rect x="0" y="62" width="76" height="32" rx="16" fill="#f0faf4" stroke="#2f855a" stroke-width="1.8" />
+          <text x="38" y="83" font-size="12" font-weight="bold" text-anchor="middle" fill="#22543d">{B, C}</text>
+          <rect x="88" y="62" width="76" height="32" rx="16" fill="#f0faf4" stroke="#2f855a" stroke-width="1.8" />
+          <text x="126" y="83" font-size="12" font-weight="bold" text-anchor="middle" fill="#22543d">{B, D}</text>
+          <rect x="176" y="62" width="76" height="32" rx="16" fill="#f0faf4" stroke="#2f855a" stroke-width="1.8" />
+          <text x="214" y="83" font-size="12" font-weight="bold" text-anchor="middle" fill="#22543d">{C, D}</text>
+
+          <text x="126" y="128" font-size="11.5" text-anchor="middle" fill="#222">A·B 뽑으나 B·A 뽑으나 똑같은 대표 2명!</text>
+          <text x="126" y="148" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22543d">⇒ 대표 3명이면 3명 줄 서기(3×2×1=6)로 나눔!</text>
+        </g>
+      </svg>
+      <div class="caption">순서가 없는 대표 뽑기는 먼저 순서가 있다고 가정해 줄 세운 뒤, 같은 구성원이 자리를 바꾸며 만든 중복 묶음의 크기(2명이면 2×1=2, 3명이면 3×2×1=6)로 나누어 구한다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>줄 세우기 · 자연수 만들기 · 대표 뽑기 (순서 있음 vs 순서 없음) 총정리</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>순서 여부</th>
+          <th>계산 원리 (\(n\)명 기준)</th>
+          <th>대표 상황 및 주의 함정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(n\)명 모두 일렬 줄 세우기</strong></td>
+          <td>순서 있음</td>
+          <td>\(n \times (n-1) \times \cdots \times 2 \times 1\)</td>
+          <td>앞자리에 1명 세우면 다음 자리는 1명씩 줄어듦</td>
+        </tr>
+        <tr>
+          <td><strong>\(n\)명 중 \(2\)명 / \(3\)명 뽑아 줄 세우기</strong></td>
+          <td>순서 있음</td>
+          <td>\(n(n-1)\) / \(n(n-1)(n-2)\)</td>
+          <td><strong>자격이 다른 대표</strong>(회장·부회장 / 반장·총무·서기)와 완전히 동일!</td>
+        </tr>
+        <tr>
+          <td><strong>특정 \(k\)명이 이웃하여 줄 세우기</strong></td>
+          <td>순서 있음</td>
+          <td>(묶음을 1명 취급한 배열) \(\times\) (묶음 내부 \(k\)명 배열)</td>
+          <td><strong>함정</strong>: 묶음 내부에서 자리 바꾸는 경우(\(k!\)) 곱하기를 자꾸 빠뜨림!</td>
+        </tr>
+        <tr>
+          <td><strong>\(0\)을 포함한 카드로 자연수 만들기</strong></td>
+          <td>순서 있음</td>
+          <td><strong>맨 앞자리(\(0\) 제외)</strong>부터 결정 후 나머지 채우기</td>
+          <td>예: \(\{0, 1, 2, 3\}\)으로 세 자리 수 → \(3 \times 3 \times 2 = 18\)개! (\(4 \times 3 \times 2\) 아님!)</td>
+        </tr>
+        <tr>
+          <td><strong>자격이 같은 대표 2명 뽑기</strong></td>
+          <td><strong>순서 없음</strong></td>
+          <td>\(\dfrac{n(n-1)}{2 \times 1}\)</td>
+          <td><strong>기하·생활 동치</strong>: \(n\)명 악수 횟수, 리그전 경기 수, 원 위 \(n\)개 점으로 만드는 선분 개수</td>
+        </tr>
+        <tr>
+          <td><strong>자격이 같은 대표 3명 뽑기</strong></td>
+          <td><strong>순서 없음</strong></td>
+          <td>\(\dfrac{n(n-1)(n-2)}{3 \times 2 \times 1}\)</td>
+          <td><strong>주의</strong>: \(3\)이 아니라 <strong>\(3 \times 2 \times 1 = 6\)</strong>으로 나눔! (원 위 \(n\)개 점으로 만드는 삼각형 개수)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>예제 3 · 이웃하여 세우기 &amp; 자격이 같은 대표 3명 뽑기</strong>
+      <ol>
+        <li><strong>이웃하여 세우기</strong>: 남학생 3명과 여학생 2명이 한 줄로 설 때, 여학생 2명이 서로 이웃하게 서는 경우의 수는?<br>
+        → 여학생 2명을 한 묶음으로 묶으면 총 \(4\)명을 줄 세우는 것과 같으므로 \(4 \times 3 \times 2 \times 1 = 24\)가지. 그 각각에 대해 묶음 안에서 여학생 2명이 자리를 바꾸는 경우 \(2 \times 1 = 2\)가지. 따라서 \(24 \times 2 = 48\)가지!</li>
+        <li><strong>대표 뽑기 (순서 없음)</strong>: 학생 6명 중에서 청소 당번(자격 같음) 3명을 뽑는 경우의 수는?<br>
+        → 먼저 순서대로 3명을 뽑으면 \(6 \times 5 \times 4 = 120\)가지. 같은 3명 \(\{A,B,C\}\)가 순서를 바꾸는 경우는 \(3 \times 2 \times 1 = 6\)가지씩 중복되므로 \(\frac{120}{6} = 20\)가지!</li>
+        <li><strong>특정 조건(반드시 포함)</strong>: 위 6명 중 민수가 반드시 포함되도록 청소 당번 3명을 뽑는 경우의 수는?<br>
+        → 민수는 이미 확정! 나머지 5명 중에서 자격이 같은 2명만 더 뽑으면 되므로 \(\frac{5 \times 4}{2 \times 1} = 10\)가지!</li>
+      </ol>
+    </div>
+
+    <h2>수학적 확률 vs 통계적 확률 (큰 수의 법칙 직관)과 여사건의 확률 \(1 - p\)</h2>
+    <p>
+      어떤 사건이 일어날 가능성의 정도를 \(0\)과 \(1\) 사이의 수로 나타낸 것을 <strong>확률(Probability)</strong>이라 합니다.
+      확률에는 이론적으로 계산하는 <strong>수학적 확률</strong>과 반복 실험으로 추정하는 <strong>통계적 확률</strong> 두 가지 얼굴이 있으며,
+      이 둘을 하나로 이어 주는 다리가 바로 <strong>큰 수의 법칙(Law of Large Numbers)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>수학적 확률 (이론적 확률)의 정의와 '동등 가능성' 대전제</strong>
+      <p>
+        어떤 시행에서 일어날 수 있는 <strong>모든 경우가 각각 같은 정도로 일어날 것으로 기대될 때</strong>,
+        일어날 수 있는 모든 경우의 수를 \(n\), 사건 \(A\)가 일어나는 경우의 수를 \(a\)라 하면 사건 \(A\)가 일어날 확률 \(P(A)\)는:
+      </p>
+      $$ P(A) = \frac{a}{n} = \frac{\text{사건 } A\text{가 일어나는 경우의 수}}{\text{일어날 수 있는 모든 경우의 수}} $$
+    </div>
+
+    <div class="warn-box">
+      <strong>역사적 명오류 · 달랑베르(d'Alembert)의 실수와 '같은 정도' 조건</strong>
+      <p>
+        18세기 프랑스의 천재 수학자 달랑베르조차 <em>"동전 2개를 던지면 결과는 (앞·앞), (앞·뒤), (뒤·뒤) 3가지뿐이니 앞면 1개·뒷면 1개가 나올 확률은 \(\frac{1}{3}\) 아닌가?"</em>라는 실수를 저질렀습니다!
+        왜 틀렸을까요? 동전 1번과 2번을 구별하면 실제 동등한 근원사건은 <strong>\((H, H),\; (H, T),\; (T, H),\; (T, T)\)의 4가지</strong>이기 때문입니다.
+        (앞·뒤)는 \((H,T)\)와 \((T,H)\) 두 가지로 발생하므로 (앞·앞)보다 <strong>2배 더 잘 일어납니다</strong>!
+        따라서 확률의 분모 \(n\)을 셀 때는 반드시 <strong>각 경우가 같은 정도로 일어나는지</strong> 확인해야 하며, 정답은 \(\frac{2}{4} = \frac{1}{2}\)입니다.
+      </p>
+    </div>
+
+    <h3>통계적 확률과 큰 수의 법칙 직관</h3>
+    <p>
+      정육면체 주사위나 균일한 동전과 달리, <strong>윷가락·압정·자유투 성공·내일 비가 올 가능성</strong>처럼 모양이 비대칭이거나 요인이 복잡해 '모든 경우가 같은 정도'라고 말할 수 없는 현상에서는 수학적 확률 공식을 바로 쓸 수 없습니다.
+      이때 시행 횟수 \(N\)을 충분히 크게 늘려 가면서 사건 \(A\)가 일어난 횟수 \(r\)의 <strong>상대도수 \(\frac{r}{N}\)</strong>를 관측하면,
+      시행이 적을 때는 심하게 요동치다가 \(N\)이 커질수록 <strong>어느 일정한 값 \(p\)에 한없이 가까워집니다</strong>(<strong>큰 수의 법칙</strong>의 직관!).
+      이 일정한 값을 <strong>통계적 확률(경험적 확률)</strong>이라 합니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 225" width="680" height="225" role="img" aria-label="큰 수의 법칙 직관: 동전 던지기 횟수 증가에 따른 상대도수의 0.5 수렴 그래프">
+        <rect x="0" y="0" width="680" height="225" fill="#ffffff" />
+        <text x="340" y="20" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">큰 수의 법칙 직관: 동전 던지기 시행 횟수(N) 증가에 따른 앞면 상대도수 변화</text>
+        <g transform="translate(68, 36)">
+          <!-- Axes -->
+          <line x1="0" y1="0" x2="0" y2="140" stroke="#444" stroke-width="1.8" />
+          <line x1="0" y1="140" x2="570" y2="140" stroke="#444" stroke-width="1.8" />
+          <!-- Y-axis grid & labels (0.0 to 1.0; y=140 is 0.0, y=70 is 0.5, y=0 is 1.0) -->
+          <line x1="0" y1="0" x2="570" y2="0" stroke="#eee" stroke-width="1" />
+          <line x1="0" y1="35" x2="570" y2="35" stroke="#eee" stroke-width="1" />
+          <line x1="0" y1="70" x2="570" y2="70" stroke="#c53030" stroke-width="1.8" stroke-dasharray="6,4" />
+          <line x1="0" y1="105" x2="570" y2="105" stroke="#eee" stroke-width="1" />
+          <text x="-8" y="5" font-size="11" text-anchor="end" fill="#555">1.0</text>
+          <text x="-8" y="40" font-size="11" text-anchor="end" fill="#555">0.75</text>
+          <text x="-8" y="74" font-size="11.5" font-weight="bold" text-anchor="end" fill="#c53030">0.5</text>
+          <text x="-8" y="109" font-size="11" text-anchor="end" fill="#555">0.25</text>
+          <text x="-8" y="144" font-size="11" text-anchor="end" fill="#555">0.0</text>
+          <text x="-44" y="72" font-size="11" font-weight="bold" text-anchor="middle" fill="#222" transform="rotate(-90 -44 72)">상대도수 (r/N)</text>
+
+          <!-- X-axis ticks (log-like display: 1, 5, 10, 50, 100, 500, 1000) -->
+          <text x="10" y="156" font-size="10.5" text-anchor="middle" fill="#555">1</text>
+          <text x="65" y="156" font-size="10.5" text-anchor="middle" fill="#555">5</text>
+          <text x="125" y="156" font-size="10.5" text-anchor="middle" fill="#555">10</text>
+          <text x="215" y="156" font-size="10.5" text-anchor="middle" fill="#555">50</text>
+          <text x="315" y="156" font-size="10.5" text-anchor="middle" fill="#555">100</text>
+          <text x="435" y="156" font-size="10.5" text-anchor="middle" fill="#555">500</text>
+          <text x="545" y="156" font-size="10.5" text-anchor="middle" fill="#555">1000회</text>
+          <text x="285" y="176" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#222">시행 횟수 (N)</text>
+
+          <!-- Fluctuating empirical curve converging to y=70 (0.5) -->
+          <polyline points="10,0 38,70 65,42 95,98 125,56 170,84 215,61 265,77 315,65 375,74 435,68 490,71 545,69.5"
+                    fill="none" stroke="#2b6cb0" stroke-width="2.4" />
+          <circle cx="10" cy="0" r="3" fill="#2b6cb0" />
+          <circle cx="65" cy="42" r="3" fill="#2b6cb0" />
+          <circle cx="125" cy="56" r="3" fill="#2b6cb0" />
+          <circle cx="215" cy="61" r="3" fill="#2b6cb0" />
+          <circle cx="315" cy="65" r="3" fill="#2b6cb0" />
+          <circle cx="435" cy="68" r="3" fill="#2b6cb0" />
+          <circle cx="545" cy="69.5" r="3.5" fill="#2b6cb0" />
+
+          <!-- Annotations -->
+          <text x="86" y="22" font-size="11" fill="#2b6cb0" font-weight="bold">시행 적을 때: 큰 요동</text>
+          <text x="455" y="54" font-size="11" fill="#c53030" font-weight="bold">수학적 확률 0.5로 수렴!</text>
+        </g>
+      </svg>
+      <div class="caption">동전을 5번 던지면 앞면이 1번(0.2)이나 4번(0.8)도 쉽게 나오지만, 500번·1000번으로 시행을 늘릴수록 상대도수는 수학적 확률 0.5 주위로 좁혀진다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>수학적 확률 vs 통계적 확률 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>수학적 확률 (이론적 확률)</th>
+          <th>통계적 확률 (경험적 확률)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>정의</strong></td>
+          <td>\(\dfrac{\text{사건 } A\text{의 경우의 수}}{\text{전체 경우의 수}}\)</td>
+          <td>충분히 많은 시행 \(N\)에서 상대도수 \(\dfrac{r}{N}\)가 가까워지는 일정한 값</td>
+        </tr>
+        <tr>
+          <td><strong>필수 전제</strong></td>
+          <td>모든 근원사건이 <strong>같은 정도로 일어남</strong> (대칭성)</td>
+          <td>대칭성 불필요 (단, 동일한 조건에서 충분히 많이 반복해야 함)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 예시</strong></td>
+          <td>공정한 동전, 정육면체 주사위, 잘 섞인 제비뽑기</td>
+          <td>윷가락(도·개·걸·윷·모), 압정 뾰족한 면 위, 야구 타율, 불량률, 강수확률</td>
+        </tr>
+        <tr>
+          <td><strong>둘의 관계</strong></td>
+          <td colspan="2"><strong>큰 수의 법칙</strong>: 모든 경우가 같은 정도로 일어나는 시행에서는 시행 횟수 \(N\)이 한없이 커질수록 <strong>통계적 확률이 수학적 확률에 가까워진다!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>확률의 기본 성질과 여사건의 확률 (\(1 - p\))</h3>
+    <ul>
+      <li><strong>성질 ①</strong>: 어떤 사건 \(A\)가 일어날 확률 \(p\)는 항상 <strong>\(0 \le p \le 1\)</strong>이다. (확률이 \(1.2\)나 \(-0.3\)이 나오면 무조건 계산 오류!)</li>
+      <li><strong>성질 ②</strong>: <strong>반드시 일어나는 사건</strong>의 확률은 \(1\), <strong>절대 일어나지 않는 사건</strong>의 확률은 \(0\)이다. (예: 주사위 1개 던져 \(7\)의 눈이 나올 확률 \(= 0\), \(6\) 이하의 눈이 나올 확률 \(= 1\).)</li>
+      <li><strong>성질 ③ (여사건의 확률)</strong>: 사건 \(A\)가 일어날 확률이 \(p\)일 때, <strong>사건 \(A\)가 일어나지 않을 확률</strong>은
+        $$ P(A\text{가 일어나지 않음}) = 1 - p $$
+        <strong>실전 황금 키워드</strong>: 문제에 <strong>"적어도 하나는 ~", "~이 아닐 확률", "서로 다른 ~"</strong> 같은 문구가 보이면 직접 세지 말고 <strong>\(1 - (\text{반대 사건의 확률})\)</strong>을 먼저 떠올려라!
+      </li>
+    </ul>
+
+    <div class="example-box">
+      <strong>예제 4 · '적어도 하나는 앞면' 여사건 전략 (직접 세기 vs \(1-p\) 비교)</strong>
+      <p>동전 4개를 동시에 던질 때, <strong>적어도 1개는 앞면</strong>이 나올 확률을 구하시오.</p>
+      <p><strong>[풀이]</strong> 직접 세려면 (앞 1개)+(앞 2개)+(앞 3개)+(앞 4개)의 4가지 경우를 모두 구해 더해야 한다.
+      대신 반대 사건(여사건)인 <strong>"4개 모두 뒷면"</strong>은 오직 \((T,T,T,T)\) 1가지뿐이다! 전체 경우의 수는 \(2^4 = 16\)이므로,
+      $$ P(\text{적어도 1개 앞면}) = 1 - P(\text{모두 뒷면}) = 1 - \frac{1}{16} = \frac{15}{16} $$
+      </p>
+    </div>
+
+    <h2>확률의 덧셈과 곱셈 — 배반 · 독립 · 복원/비복원 추출</h2>
+    <p>
+      앞에서 배운 <strong>합의 법칙</strong>과 <strong>곱의 법칙</strong>을 전체 경우의 수로 나누면, 그대로 <strong>확률의 덧셈과 곱셈</strong> 법칙이 됩니다!
+    </p>
+    <ul>
+      <li><strong>확률의 덧셈 (또는 · 서로 배반)</strong>: 두 사건 \(A, B\)가 동시에 일어나지 않을 때,
+        $$ P(A \text{ 또는 } B) = P(A) + P(B) $$
+      </li>
+      <li><strong>확률의 곱셈 (동시에 / 잇달아 · 서로 영향 없음)</strong>: 두 사건 \(A, B\)가 서로 영향을 미치지 않을 때,
+        $$ P(A \text{ 그리고 } B) = P(A) \times P(B) $$
+      </li>
+    </ul>
+
+    <h3>연속 꺼내기 완벽 정복: 복원 추출(다시 넣음) vs 비복원 추출(다시 넣지 않음)</h3>
+    <p>
+      주머니에서 공을 2번 연속 꺼낼 때, 첫 번째 꺼낸 공을 <strong>다시 넣고 꺼내는지(복원 추출)</strong> 아니면 <strong>다시 넣지 않고 꺼내는지(비복원 추출)</strong>에 따라 2회차의 분모와 분자가 완전히 달라집니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 230" width="680" height="230" role="img" aria-label="흰 공 3개 검은 공 2개 주머니에서 복원 추출과 비복원 추출 확률 나무 비교">
+        <rect x="0" y="0" width="680" height="230" fill="#ffffff" />
+        <!-- Bag condition header -->
+        <text x="340" y="20" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#1e4e8c">주머니: 흰 공 3개(W), 검은 공 2개(B) [총 5개] — 2번 연속 꺼내 "모두 흰 공" 나올 확률</text>
+
+        <!-- Left: With Replacement -->
+        <g transform="translate(24, 38)">
+          <rect x="0" y="0" width="302" height="176" rx="8" fill="#f0f9ff" stroke="#2b6cb0" stroke-width="1.8" />
+          <text x="151" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e4e8c">① 복원 추출 (다시 넣음 · 독립)</text>
+          <!-- Tree -->
+          <circle cx="34" cy="82" r="14" fill="#fff" stroke="#2b6cb0" stroke-width="1.6" />
+          <text x="34" y="86" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#222">시작</text>
+          <line x1="48" y1="78" x2="112" y2="54" stroke="#2b6cb0" stroke-width="2.2" />
+          <line x1="48" y1="86" x2="112" y2="112" stroke="#aaa" stroke-width="1.4" />
+          <text x="78" y="57" font-size="11" font-weight="bold" fill="#2b6cb0">3/5</text>
+          <text x="78" y="112" font-size="10.5" fill="#777">2/5</text>
+          <circle cx="128" cy="52" r="14" fill="#fff" stroke="#2b6cb0" stroke-width="2" />
+          <text x="128" y="56" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e8c">1차 W</text>
+          <circle cx="128" cy="112" r="14" fill="#edf2f7" stroke="#aaa" stroke-width="1.4" />
+          <text x="128" y="116" font-size="10.5" text-anchor="middle" fill="#777">1차 B</text>
+          <!-- 2nd draw from W -->
+          <line x1="142" y1="48" x2="206" y2="42" stroke="#2b6cb0" stroke-width="2.2" />
+          <line x1="142" y1="56" x2="206" y2="74" stroke="#aaa" stroke-width="1.4" />
+          <text x="174" y="38" font-size="11" font-weight="bold" fill="#2b6cb0">3/5 (불변!)</text>
+          <text x="174" y="78" font-size="10.5" fill="#777">2/5</text>
+          <circle cx="222" cy="42" r="14" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2" />
+          <text x="222" y="46" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e4e8c">2차 W</text>
+          <text x="266" y="46" font-size="11.5" font-weight="bold" fill="#1e4e8c">9/25</text>
+          <text x="151" y="146" font-size="11.5" text-anchor="middle" fill="#222">2회차에도 주머니 상태 동일 (W 3, B 2)</text>
+          <text x="151" y="166" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e4e8c">P(W, W) = (3/5) × (3/5) = 9/25</text>
+        </g>
+
+        <!-- Right: Without Replacement -->
+        <g transform="translate(354, 38)">
+          <rect x="0" y="0" width="302" height="176" rx="8" fill="#fff5f5" stroke="#c53030" stroke-width="1.8" />
+          <text x="151" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="#c53030">② 비복원 추출 (다시 넣지 않음 · 종속)</text>
+          <!-- Tree -->
+          <circle cx="34" cy="82" r="14" fill="#fff" stroke="#c53030" stroke-width="1.6" />
+          <text x="34" y="86" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#222">시작</text>
+          <line x1="48" y1="78" x2="112" y2="54" stroke="#c53030" stroke-width="2.2" />
+          <line x1="48" y1="86" x2="112" y2="112" stroke="#aaa" stroke-width="1.4" />
+          <text x="78" y="57" font-size="11" font-weight="bold" fill="#c53030">3/5</text>
+          <text x="78" y="112" font-size="10.5" fill="#777">2/5</text>
+          <circle cx="128" cy="52" r="14" fill="#fff" stroke="#c53030" stroke-width="2" />
+          <text x="128" y="56" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">1차 W</text>
+          <circle cx="128" cy="112" r="14" fill="#edf2f7" stroke="#aaa" stroke-width="1.4" />
+          <text x="128" y="116" font-size="10.5" text-anchor="middle" fill="#777">1차 B</text>
+          <!-- 2nd draw from W -->
+          <line x1="142" y1="48" x2="206" y2="42" stroke="#c53030" stroke-width="2.2" />
+          <line x1="142" y1="56" x2="206" y2="74" stroke="#aaa" stroke-width="1.4" />
+          <text x="174" y="38" font-size="11" font-weight="bold" fill="#c53030">2/4 (감소!)</text>
+          <text x="174" y="78" font-size="10.5" fill="#777">2/4</text>
+          <circle cx="222" cy="42" r="14" fill="#fed7d7" stroke="#c53030" stroke-width="2" />
+          <text x="222" y="46" font-size="11" font-weight="bold" text-anchor="middle" fill="#c53030">2차 W</text>
+          <text x="266" y="46" font-size="11.5" font-weight="bold" fill="#c53030">3/10</text>
+          <text x="151" y="146" font-size="11.5" text-anchor="middle" fill="#222">2회차 주머니 변화: 총 4개 중 W 2개!</text>
+          <text x="151" y="166" font-size="12" font-weight="bold" text-anchor="middle" fill="#c53030">P(W, W) = (3/5) × (2/4) = 6/20 = 3/10</text>
+        </g>
+      </svg>
+      <div class="caption">복원 추출에서는 2회차 확률이 그대로 유지되지만, 비복원 추출에서는 1회차에 꺼낸 공이 사라져 전체 개수(분모)와 해당 색 개수(분자)가 1씩 줄어든다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>복원 추출 vs 비복원 추출 비교표 (흰 공 \(w\)개, 검은 공 \(b\)개, 총 \(N=w+b\)개)</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>복원 추출 (다시 넣음)</th>
+          <th>비복원 추출 (다시 넣지 않음)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1차 W, 2차 W</strong></td>
+          <td>\(\dfrac{w}{N} \times \dfrac{w}{N}\)</td>
+          <td>\(\dfrac{w}{N} \times \dfrac{w-1}{N-1}\)</td>
+        </tr>
+        <tr>
+          <td><strong>서로 다른 색 2개<br>(W·B 또는 B·W)</strong></td>
+          <td>\(\left(\dfrac{w}{N}\cdot\dfrac{b}{N}\right) + \left(\dfrac{b}{N}\cdot\dfrac{w}{N}\right) = \dfrac{2wb}{N^2}\)</td>
+          <td>\(\left(\dfrac{w}{N}\cdot\dfrac{b}{N-1}\right) + \left(\dfrac{b}{N}\cdot\dfrac{w}{N-1}\right) = \dfrac{2wb}{N(N-1)}\)</td>
+        </tr>
+        <tr>
+          <td><strong>동시에 2개 꺼내기</strong></td>
+          <td>—</td>
+          <td><strong>비복원 추출과 확률이 100% 같다!</strong> (대표 2명 뽑기 비율로 계산해도 동일)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>놀라운 정리 증명 · 비복원 제비뽑기, 먼저 뽑는 사람이 유리할까? (공정성 증명)</strong>
+      <p>총 \(10\)개의 제비 중 당첨 제비가 \(3\)개 있다. 갑이 먼저 1개를 뽑아 확인하고(다시 넣지 않음), 이어서 을이 1개를 뽑을 때 갑과 을의 당첨 확률을 비교하자.</p>
+      <ol>
+        <li><strong>갑의 당첨 확률</strong>: \(P(\text{갑 당첨}) = \dfrac{3}{10}\).</li>
+        <li><strong>을의 당첨 확률</strong> (갑이 당첨되거나 꽝이거나 2가지 배반 사건의 합!):
+          <ul>
+            <li>(갑 당첨, 을 당첨): \(\dfrac{3}{10} \times \dfrac{2}{9} = \dfrac{6}{90}\)</li>
+            <li>(갑 꽝, 을 당첨): \(\dfrac{7}{10} \times \dfrac{3}{9} = \dfrac{21}{90}\)</li>
+          </ul>
+          따라서 \(P(\text{을 당첨}) = \dfrac{6}{90} + \dfrac{21}{90} = \dfrac{27}{90} = \mathbf{\dfrac{3}{10}}\)!
+        </li>
+      </ol>
+      <p><strong>결론</strong>: 제비뽑기는 1번째로 뽑든, 2번째로 뽑든, 10번째로 뽑든 <strong>모두 똑같이 \(\frac{3}{10}\)으로 완벽히 공정</strong>하다! (직관적으로는 줄 서서 각자 눈감고 제비 1장씩 동시에 집어 드는 것과 완전히 같기 때문이다!)</p>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 5 · 명중률과 여사건 + 확률 곱셈의 결합 (단골 유형)</strong>
+      <p>두 양궁 선수 \(A, B\)가 과녁을 명중시킬 확률이 각각 \(\frac{2}{3}\), \(\frac{3}{4}\)이다. 두 사람이 동시에 화살을 1발씩 쏠 때:</p>
+      <ol>
+        <li><strong>두 사람 모두 명중</strong>시킬 확률: \(\frac{2}{3} \times \frac{3}{4} = \frac{1}{2}\)</li>
+        <li><strong>\(A\)만 명중</strong>(\(A\) 성공 그리고 \(B\) 실패)시킬 확률: \(\frac{2}{3} \times \left(1 - \frac{3}{4}\right) = \frac{2}{3} \times \frac{1}{4} = \frac{1}{6}\)</li>
+        <li><strong>적어도 한 명은 명중</strong>시킬 확률: \(1 - P(\text{둘 다 실패}) = 1 - \left(\frac{1}{3} \times \frac{1}{4}\right) = 1 - \frac{1}{12} = \frac{11}{12}\)</li>
+      </ol>
+      <strong>예제 6 · 도형(닮음 넓이비)과 확률의 융합</strong>
+      <p>반지름의 길이 비가 \(1 : 2 : 3\)인 동심원 3개로 이루어진 과녁에 화살을 쏘아 과녁 안에 반드시 맞힐 때, 화살이 가장 안쪽 원(반지름 \(1\))과 가장 바깥 고리(반지름 \(2\)와 \(3\) 사이)에 맞을 확률을 각각 구하시오.</p>
+      <p><strong>[풀이]</strong> 3단원 닮음 넓이비에 의해 세 원의 넓이 비는 \(1^2 : 2^2 : 3^2 = 1 : 4 : 9\)이다.
+      따라서 각 구역 넓이 비는 [안쪽 원 : 중간 고리 : 바깥 고리] \(= 1 : (4-1) : (9-4) = 1 : 3 : 5\) (합계 \(9\)).
+      그러므로 가장 안쪽 원 확률은 \(\frac{1}{9}\), 가장 바깥 고리 확률은 \(\frac{5}{9}\)이다!</p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 줄 세우기/대표 뽑기, 큰 수의 법칙, 여사건, 복원/비복원 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "4명 중 회장·부회장 뽑기는 12가지인데 청소 당번 2명 뽑기는 왜 6가지로 반 토막이 날까요? 그럼 청소 당번 3명을 뽑을 때는 3으로 나눠야 할까요, 6으로 나눠야 할까요?", "동전을 5번 던져서 우연히 앞면이 5번 연속 나왔습니다. 그럼 6번째 던질 때는 이제 뒷면이 나올 확률이 더 높아질까요?(도박사의 오류 교정!)", "제비뽑기에서 1번으로 뽑는 게 유리할까요, 2번으로 뽑는 게 유리할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>대표 3명 뽑기에서 \(6\) 대신 \(3\)으로 나누는 오류</strong>: 대표 2명일 때 2로 나누니 3명일 때 3으로 나누는 과잉 일반화입니다. 처방으로 \(\{A, B, C\}\) 세 글자 카드를 칠판에 직접 배열해 보여 주어 \((A,B,C), (A,C,B), (B,A,C), (B,C,A), (C,A,B), (C,B,A)\) 총 <strong>\(3 \times 2 \times 1 = 6\)개가 모두 하나의 팀으로 합쳐짐</strong>을 눈으로 확인시킵니다. ② <strong>도박사의 오류 (Gambler's Fallacy)</strong>: 동전이 5번 연속 앞면이 나왔으니 "큰 수의 법칙 때문에 다음엔 뒷면이 나와 균형을 맞출 것"이라 착각합니다. <em>"동전은 기억력이 없다!"</em>를 외치며, 큰 수의 법칙은 과거의 5번을 '보상'하는 게 아니라 앞으로 수천 번을 더 던지면서 처음 5번의 편차가 <strong>희석(묻힘)</strong>되어 \(0.5\)에 가까워지는 원리임을 설명해 주면 학생들이 무릎을 탁 칩니다. ③ <strong>"서로 다른 색 2개"에서 순서 2가지(\(W\to B\)와 \(B\to W\)) 중 하나만 계산하는 실수</strong>: 주머니에서 공을 2번 꺼내 흰 공 1개·검은 공 1개가 나올 확률을 \(\frac{3}{5} \times \frac{2}{4}\)로만 끝내 버립니다. "어? 첫 번째에 검은 공, 두 번째에 흰 공이 나오는 길도 있잖아!"라며 반드시 <strong>확률 나무(수형도)</strong>에서 해당 경로를 모두 형광펜으로 칠한 뒤 더하게 합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: <strong>제비뽑기 공정성(예제)</strong>은 교실에서 가장 호응이 폭발적인 소재입니다. 먼저 학생들에게 "1번 vs 2번 중 어디에 줄 설래?" 거수 투표를 시킨 뒤, 실제 확률 계산으로 둘 다 \(\frac{3}{10}\)이 딱 일치하는 순간 교실에 탄성이 터집니다! 이어서 "왜 그럴까?"를 복원 vs 비복원 트리와 연결하면 조건부확률의 씨앗까지 자연스럽게 심어집니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1-2 <strong>상대도수</strong>가 통계적 확률로 승화되며, 중2-2 3단원 <strong>닮음 넓이비(\(m^2:n^2\))</strong>가 기하적 확률(과녁 문제)로 결합됩니다. 후속으로 고등학교 <strong>확률과 통계</strong>의 조건부확률(비복원 추출의 정식 기호화 \(P(A \cap B) = P(A)P(B|A)\)), 독립시행의 확률, 통계적 추정의 직관적 기초가 완성됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 성취기준 해설에 명시되어 있듯, 중2에서 고교 순열·조합(\({}_n\mathrm{P}_r, {}_n\mathrm{C}_r\))이나 지나치게 복잡한 최단경로·지불금액 테크닉을 무리하게 출제하는 것은 지양해야 합니다. 대신 <strong>수형도·표로 근원사건을 동등 가능하게 구성하는 능력</strong>, <strong>합·곱의 법칙 선택 근거 설명</strong>, <strong>여사건과 복원/비복원의 차이 판별</strong>에 초점을 맞춰 평가하세요.</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

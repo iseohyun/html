@@ -1,14 +1,15 @@
 <!DOCTYPE html>
+<html lang="ko">
 
 <head>
   <meta charset="UTF-8" lang="ko">
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta keywords="iseohyun, 튜토리얼, 수학, 사인법칙, 증명, 유도, 반각공식, 배각공식">
+  <meta keywords="iseohyun, 튜토리얼, 수학, 삼각함수 덧셈정리, 증명, 유도, 배각공식, 반각공식, 3배각공식, 삼각함수 합성">
   <meta author="iseohyun">
 
   <!-- 페이지 타이틀 -->
-  <title>Sin반각/배각 법칙: 삼각함수 - iseohyun </title>
+  <title>삼각함수 덧셈정리·배각·반각: 삼각함수 - iseohyun</title>
   <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
 
   <!-- Google tag (gtag.js) -->
@@ -46,7 +47,6 @@
   <article>
     
     <h1>proof of the sine addition formula</h1>
-    <?xml version="1.0" encoding="utf-8"?>
     <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" class="graph">
       <marker id="ah1" markerWidth="20" markerHeight="20" viewBox="0 0 20 10" orient="auto">
         <path d="M0 4 L9 0 0 -4" style="fill:none; stroke:black" />
@@ -88,14 +88,43 @@
         </path>
       </g>
     </svg>
-    \[ \sin (A+B) = {\color{green} \sin A \cos B} + {\color{purple} \cos A \sin B}\]
+    $$\sin (A+B) = {\color{green} \sin A \cos B} + {\color{purple} \cos A \sin B}$$
+    <p>위 그림에서 빗변의 길이가 \(1\)인 직각삼각형을 각 \(B\)만큼 기울여 올려놓으면, 전체 높이 \(\sin(A+B)\)는 아래쪽 직각삼각형의 높이(\({\color{purple}\cos A \sin B}\))와 위쪽 직각삼각형의 세로 성분(\({\color{green}\sin A \cos B}\))의 <strong>합</strong>으로 정확히 분해됩니다. 또한 \(B\) 대신 \(-B\)를 대입하면 \(\cos(-B) = \cos B,\; \sin(-B) = -\sin B\)이므로 차공식 \(\sin(A-B)\)도 즉시 얻어집니다.</p>
     <blockquote>
-      \[ \sin (A+B) = \sin A \cos B + \cos A \sin B \]
-      \[ \sin (2A) = 2 \sin A \cos A \]
+      $$\sin (A+B) = \sin A \cos B + \cos A \sin B$$
+      $$\sin (A-B) = \sin A \cos B - \cos A \sin B$$
+      $$\sin (2A) = 2 \sin A \cos A$$
     </blockquote>
 
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 삼각함수 덧셈정리의 세 가지 증명 직관(기하·코사인법칙·회전변환)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "특수각 \(30^\circ, 45^\circ, 60^\circ\)의 삼각함수 값은 아는데, \(\sin 75^\circ = \sin(45^\circ + 30^\circ)\)는 그냥 \(\sin 45^\circ + \sin 30^\circ\)로 계산해도 될까? 실제로 더해보면 \(\frac{\sqrt{2}}{2} + \frac{1}{2} \approx 1.207 &gt; 1\)이 되는데, 왜 이런 모순이 생길까?"
+          2) "위 애니메이션 그림은 \(A, B\)가 예각이고 \(A+B &lt; 90^\circ\)일 때 한눈에 직관적이지만, \(A, B\)가 임의의 실수(둔각·음각 포함)일 때도 성립한다는 것을 어떻게 단 한 번에 증명할 수 있을까?"
+          3) "좌표평면 위의 점 \((1, 0)\)을 먼저 \(\alpha\)만큼 회전하고 이어서 \(\beta\)만큼 한 번 더 회전하는 것은, 한꺼번에 \(\alpha + \beta\)만큼 회전하는 것과 같을까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"\(\sin(\alpha + \beta) = \sin\alpha + \sin\beta\)처럼 분배법칙을 함부로 적용함"</em>: 함수 기호 \(\sin(\;\;)\)를 괄호 앞의 곱셈 계수처럼 취급하는 초보자의 가장 흔한 오류(Freshman's Dream). → <strong>처방</strong>: \(\alpha = \beta = 45^\circ\) 또는 \(30^\circ + 60^\circ = 90^\circ\)를 즉시 대입하게 하라! \(\sin 90^\circ = 1\)인데 \(\sin 30^\circ + \sin 60^\circ = \frac{1+\sqrt{3}}{2} \approx 1.366 &gt; 1\)이 되어 사인값 최댓값 \(1\)조차 넘어버리는 강렬한 반례로 선형성 착각을 영구 차단한다.
+          ② <em>"기하적 직각삼각형 증명을 보고 '예각일 때만 성립하는 공식인가요?'라고 혼란스러워함"</em>: 도형 분해는 직관이 뛰어나지만 \(0 &lt; A, B, A+B &lt; \frac{\pi}{2}\) 제약이 있음. → <strong>처방</strong>: 기하적 그림으로 <strong>'왜 이런 항들이 나오는가'</strong>의 직관을 먼저 열어준 뒤, 모든 실수 각으로 일반화하는 <strong>교과서 표준 증명(단위원 + 코사인법칙)</strong>을 반드시 연결해 논리적 완결성을 채워준다.
+          ③ <em>"\(\sin(\alpha + \beta)\)를 외울 때 '싸코코싸' 구호만 기억하고 앞뒤 각의 순서(\(\alpha, \beta\))를 뒤바꿔 뺄셈에서 부호가 틀림"</em>: 예컨대 \(\sin(\alpha - \beta)\)를 \(\cos\alpha\sin\beta - \sin\alpha\cos\beta\)로 거꾸로 씀. → <strong>처방</strong>: <strong>"각은 언제나 \((\alpha, \beta)\) 순서로 고정! 함수만 싸-코, 코-싸로 번갈아 쓴다"</strong>는 규칙과 \(\alpha = 90^\circ, \beta = 0^\circ\) 대입(\(\sin 90^\circ = 1\)) 1초 검산을 지도한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          수업 수준과 시간 배분에 따라 <strong>덧셈정리 3대 증명 관점</strong>을 연결해 판서하면 학생의 이해 깊이가 완전히 달라진다:
+          [관점 1 · 기하적 분해(위 SVG)] 빗변 \(1\)인 직각삼각형을 기울여 높이를 초록+보라로 쪼개기 → <em>직관 1위</em>(왜 \(\sin A\cos B + \cos A\sin B\)인지 눈으로 보임).
+          [관점 2 · 단위원 + 코사인법칙(교과서 정석)] 단위원 위 두 점 \(P(\cos\alpha, \sin\alpha),\; Q(\cos\beta, \sin\beta)\) 사이의 거리 제곱을 <strong>① 좌표 거리 공식</strong>과 <strong>② \(\triangle OPQ\)의 코사인법칙</strong> 두 가지로 계산해 등치하면 단 3줄 만에 모든 실수 각에 대해 \(\cos(\alpha-\beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta\)가 완벽히 증명되고, 여기서 \(\beta \to -\beta\)와 \(\alpha \to \frac{\pi}{2}-\alpha\)로 나머지 3개 공식이 도미노처럼 쏟아진다 → <em>논리적 일반성 1위</em>.
+          [관점 3 · 회전변환 직관(심화)] 단위벡터 \((1, 0)\)을 \(\beta\)만큼 회전한 기저 \((\cos\beta, \sin\beta)\)와 \((0, 1)\)을 \(\beta\)만큼 회전한 기저 \((-\sin\beta, \cos\beta)\)를 이용해 \((\cos\alpha, \sin\alpha)\)를 합성하면 \((\cos\alpha\cos\beta - \sin\alpha\sin\beta,\; \cos\alpha\sin\beta + \sin\alpha\cos\beta)\)가 곧 \((\cos(\alpha+\beta), \sin(\alpha+\beta))\) → <em>대학 선형대수·복소수(\(e^{i(\alpha+\beta)} = e^{i\alpha}e^{i\beta}\)) 직결</em>!
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          수학Ⅰ 단위원 정의 · 각 변환(\(\frac{\pi}{2}-\theta, -\theta\)) · 코사인법칙 ↔ <strong>[미적분 삼각함수의 덧셈정리]</strong> ↔ 미적분 삼각함수의 도함수(\(\lim_{h\to 0}\frac{\sin(x+h)-\sin x}{h}\) 전개에 필수!) ↔ 기하 회전변환 · 대학 복소지수함수(오일러 공식)·푸리에 해석.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          덧셈정리 도입 시 "미적분에서 왜 갑자기 이 공식을 배울까?"를 반드시 예고하라. 핵심 이유는 단 하나, <strong>\((\sin x)' = \cos x\)를 도함수의 정의로 증명하려면 \(\sin(x+h)\)를 전개해야 하기 때문</strong>이다! 이 맥락을 알고 배우면 공식 암기가 목적 있는 도구 학습으로 바뀐다. 기초 학생에게는 \(\sin 75^\circ, \sin 15^\circ\)처럼 \(45^\circ \pm 30^\circ\)로 쪼개는 계산부터 시작해 성공 경험을 제공하라.
+        </li>
+      </ul>
+    </details>
+
     <h1>proof of the cosine addition formula</h1>
-    <?xml version="1.0" encoding="utf-8"?>
     <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" class="graph">
       <marker id="ah1" markerWidth="20" markerHeight="20" viewBox="0 0 20 10" orient="auto">
         <path d="M0 4 L9 0 0 -4" style="fill:none; stroke:black" />
@@ -138,32 +167,161 @@
         </path>
       </g>
     </svg>
-    \[ \cos (A+B) = {\color{purple} \cos A \cos B} - {\color{green} \sin A \sin B} \]
+    $$\cos (A+B) = {\color{purple} \cos A \cos B} - {\color{green} \sin A \sin B}$$
+    <p>위 그림에서 보듯, 바닥 밑변 전체 길이 \({\color{purple}\cos A \cos B}\)에서 위쪽 직각삼각형이 왼쪽으로 되돌아간 가로 길이 \({\color{green}\sin A \sin B}\)를 <strong>빼야</strong> 최종 가로 좌표 \(\cos(A+B)\)가 됩니다. 이 기하적 구조 때문에 <strong>\(\cos\) 덧셈정리는 괄호 안의 부호(+)와 전개식의 부호(-)가 서로 반대</strong>가 됩니다. 또한 \(B\) 대신 \(-B\)를 대입해 \(\cos(A-B)\)를 얻고, \(\frac{\sin(A \pm B)}{\cos(A \pm B)}\)의 분자·분모를 \(\cos A \cos B\)로 나누면 탄젠트 덧셈정리까지 함께 완성됩니다.</p>
     <blockquote>
-      \[ \cos (A+B) = \cos A \cos B - \sin A \sin B \]
+      $$\cos (A+B) = \cos A \cos B - \sin A \sin B$$
+      $$\cos (A-B) = \cos A \cos B + \sin A \sin B$$
+      $$\tan (A+B) = \frac{\tan A + \tan B}{1 - \tan A \tan B}, \qquad \tan (A-B) = \frac{\tan A - \tan B}{1 + \tan A \tan B}$$
     </blockquote>
-    <h2>응용</h2>
-    <h3>반각</h3>
-    \[ \begin{aligned} \cos (\frac \theta 2+ \frac \theta 2) = \cos \theta  &= \cos ^2 \frac \theta 2 - \sin ^2 \frac \theta 2 \\
-    &= 2\cos ^2 \frac \theta 2 - 1 \\
-    &= 1 - 2\sin ^2 \frac \theta 2 \\
-    \end{aligned} \]
+    <p><strong>1초 부호 검산 팁 (특수각 \(\alpha = \beta = 45^\circ\) 대입)</strong>: 시험장에서 \(\cos(\alpha + \beta)\)의 가운데 부호가 \(+\)인지 \(-\)인지 헷갈릴 때는 즉시 \(\alpha = \beta = 45^\circ\)를 넣어 보십시오. 좌변은 \(\cos 90^\circ = 0\)이므로, 우변도 \(\cos 45^\circ\cos 45^\circ - \sin 45^\circ\sin 45^\circ = \frac{1}{2} - \frac{1}{2} = 0\)이 되어야 하므로 가운데 부호가 반드시 <strong>마이너스(\(-\))</strong>임을 1초 만에 확신할 수 있습니다.</p>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · \(\cos(\alpha+\beta)\) 부호 반대 함정과 특수각 대입 검산법</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "각 \(A\)에 예각 \(B\)를 더해서 \(A+B\)로 더 크게 돌리면, 단위원 위 점의 \(x\)좌표(\(\cos\))는 커질까, 작아질까? (1사분면에서 각이 커질수록 \(\cos\)은 감소한다!)"
+          2) "위 애니메이션 그림에서 \(\sin(A+B)\)는 초록 선분과 보라 선분을 위로 이어 <strong>더했는데</strong>, 왜 \(\cos(A+B)\)는 보라 선분에서 초록 선분을 왼쪽으로 <strong>빼야</strong> 할까?"
+          3) "만약 시험 도중 \(\cos(\alpha+\beta)\)와 \(\cos(\alpha-\beta)\)의 부호가 도저히 기억나지 않으면, 어떤 특수각 두 개를 대입해 보면 1초 만에 틀림없이 복구할 수 있을까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"\(\cos(\alpha + \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta\)로 부호를 '+'로 착각함"</em>: 삼각함수 덧셈정리 단원에서 전교생이 가장 빈번하게 범하는 1위 부호 함정(\(\sin\)의 부호 일치를 \(\cos\)에도 그대로 전이). → <strong>처방</strong>: <strong>① 기하적 직관</strong>(위 SVG에서 초록 막대가 왼쪽으로 꺾여 들어가므로 빼기 + \(0^\circ \to 90^\circ\)에서 \(\cos\)은 감소함수이므로 각을 더하면 값이 줄어들어야 함)과 <strong>② 특수각 1초 검산법</strong>(\(\alpha=\beta=45^\circ\) 대입: \(\cos 90^\circ = 0 = \frac{1}{2} - \frac{1}{2}\), 또는 \(\alpha=\beta=30^\circ\): \(\cos 60^\circ = \frac{1}{2} = \frac{3}{4} - \frac{1}{4}\))을 이중 안전장치로 체화시킨다.
+          ② <em>"\(\tan(\alpha + \beta)\)의 분자·분모 부호를 반대로 외워 \(\frac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta}\)로 혼동함"</em>: 분자와 분모의 부호 대응을 기계적으로 외우다 뒤섞임. → <strong>처방</strong>: \(\tan = \frac{\sin}{\cos}\) 구조를 떠올리게 하라! <strong>분자는 \(\sin\)을 닮아 부호가 그대로(\(+\)), 분모는 \(\cos\)을 닮아 부호가 반대(\(-\))</strong>라는 논리적 연결고리를 알려주고, \(\alpha=\beta=45^\circ\)에서 \(\tan 90^\circ\)가 발산(분모 \(1 - 1\cdot 1 = 0\))하는 검산으로 확인시킨다.
+          ③ <em>"두 직선이 이루는 예각 \(\theta\) 공식 \(\tan\theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right|\)에서 \(m_1 m_2 = -1\)일 때 당황함"</em>: 분모가 \(0\)이 되는 상황을 오류로 여김. → <strong>처방</strong>: 분모 \(1 + m_1 m_2 = 0 \iff m_1 m_2 = -1\)은 곧 <strong>두 직선이 수직(\(\theta = 90^\circ\))</strong>이어서 \(\tan 90^\circ\)가 정의되지 않는 상황임을 고1 직선의 방정식과 멋지게 연결해 준다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 칠판에 '사인 vs 코사인 성격 대조표'를 유머러스하게 작성: <strong>\(\sin\)은 협동형(싸-코 + 코-싸, 부호도 그대로!)</strong>, <strong>\(\cos\)은 끼리끼리·청개구리형(코-코 / 싸-싸끼리 뭉치고, 부호는 반대!)</strong> → [2단계] 유머로 그치지 않고 반드시 위 SVG의 '왼쪽으로 되돌아오는 초록 막대(\(-\sin A\sin B\))'와 '\(\alpha = \beta = 45^\circ\) 대입 검산'으로 수학적 필연성을 못 박는다 → [3단계] \(\tan(\alpha\pm\beta)\)는 따로 외우지 말고 \(\frac{\sin(\alpha\pm\beta)}{\cos(\alpha\pm\beta)}\)의 분자·분모를 \(\cos\alpha\cos\beta\)로 나누는 2줄 유도를 학생이 직접 손으로 1회 해보게 한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          고1 직선의 기울기와 수직 조건(\(m_1 m_2 = -1\)) · 수학Ⅰ \(\cos(\theta)\)의 감소성(\([0, \pi]\)) ↔ <strong>[미적분 코사인·탄젠트 덧셈정리]</strong> ↔ 두 직선이 이루는 예각(\(\tan(\alpha-\beta)\)) ↔ 배각·반각 공식(모두 \(\cos(\alpha+\beta)\)에서 파생!) ↔ 미적분 \((\cos x)' = -\sin x\) 증명.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          초반 형성평가에서 \(\cos(A+B)\) 단독 계산만 내지 말고, (가) \(\sin A = \frac{3}{5}\) (2사분면), \(\cos B = -\frac{5}{13}\) (3사분면)처럼 <strong>사분면 조건이 주어진 상황에서 나머지 삼각함수 부호를 정확히 구해 대입하는 문항</strong>, (나) 두 직선 \(y=2x+1,\; y=\frac{1}{3}x-2\)가 이루는 예각의 크기를 구하는 기하 연계 문항을 꼭 포함하라. 부진 학생에게는 시험지 여백에 먼저 \(\alpha=\beta=45^\circ\) 검산으로 덧셈정리 4줄을 적어두고 문제를 풀게 하는 전략이 실수 예방에 탁월하다.
+        </li>
+      </ul>
+    </details>
+
+    <h1>응용: 배각·반각·합성 공식과 파생 계보</h1>
+    <p>삼각함수의 배각, 반각, 3배각, 합성 공식은 모두 따로 외워야 하는 별개의 공식이 아니라, <strong>덧셈정리 단 두 줄(\(\sin(A+B),\; \cos(A+B)\))에서 가지처럼 뻗어 나오는 파생 공식</strong>입니다.</p>
+
+    <h2>배각 공식 (Double-Angle Formula)</h2>
+    <p>덧셈정리에서 \(B = A = \theta\)를 대입하고, \(\sin^2\theta + \cos^2\theta = 1\)을 이용하면 다음 배각 공식이 즉시 유도됩니다.</p>
+    $$\begin{aligned}
+    \sin 2\theta &= \sin(\theta + \theta) = 2\sin\theta\cos\theta \\
+    \cos 2\theta &= \cos(\theta + \theta) = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta \\
+    \tan 2\theta &= \tan(\theta + \theta) = \frac{2\tan\theta}{1 - \tan^2\theta}
+    \end{aligned}$$
     <blockquote>
-      \[ \sin ^2 \frac \theta 2 = \frac {1 - \cos \theta }2 \]
-      \[ \cos ^2 \frac \theta 2 = \frac {1 + \cos \theta }2 \]
+      $$\sin 2\theta = 2\sin\theta\cos\theta, \qquad \cos 2\theta = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta$$
     </blockquote>
-    <h3>3배각</h3>
-    \[ \begin{aligned}
-    \cos 3\theta & = \cos (2 \theta + \theta) \\
-    & = \cos 2 \theta \cos \theta - \sin 2 \theta \sin \theta \\
-    & = (2 \cos ^2 \theta -1) \cos \theta - (2 \sin \theta\cos \theta ) \sin \theta \\
-    & = 2 \cos ^3 \theta - \cos \theta - 2 \sin ^2 \theta \cos \theta \\
-    & = 2 \cos ^3 \theta - \cos \theta - 2 (1 - \cos ^2 \theta )\cos \theta \\
-    & = 4 \cos ^3 \theta -3 \cos \theta
-    \end{aligned} \]
+
+    <h2>반각 공식 (Half-Angle Formula)</h2>
+    $$\begin{aligned} \cos \left(\frac{\theta}{2} + \frac{\theta}{2}\right) = \cos \theta &= \cos^2 \frac{\theta}{2} - \sin^2 \frac{\theta}{2} \\
+    &= 2\cos^2 \frac{\theta}{2} - 1 \\
+    &= 1 - 2\sin^2 \frac{\theta}{2}
+    \end{aligned}$$
     <blockquote>
-      \[ \cos 3\theta = \cos (2 \theta + \theta) = 4 \cos ^3 \theta -3 \cos \theta \]
+      $$\sin^2 \frac{\theta}{2} = \frac{1 - \cos \theta}{2}, \qquad \cos^2 \frac{\theta}{2} = \frac{1 + \cos \theta}{2}, \qquad \tan^2 \frac{\theta}{2} = \frac{1 - \cos\theta}{1 + \cos\theta}$$
     </blockquote>
+
+    <h2>3배각 공식 (Triple-Angle Formula)</h2>
+    $$\begin{aligned}
+    \cos 3\theta &= \cos (2 \theta + \theta) \\
+    &= \cos 2 \theta \cos \theta - \sin 2 \theta \sin \theta \\
+    &= (2 \cos^2 \theta - 1) \cos \theta - (2 \sin \theta \cos \theta) \sin \theta \\
+    &= 2 \cos^3 \theta - \cos \theta - 2 \sin^2 \theta \cos \theta \\
+    &= 2 \cos^3 \theta - \cos \theta - 2 (1 - \cos^2 \theta)\cos \theta \\
+    &= 4 \cos^3 \theta - 3 \cos \theta
+    \end{aligned}$$
+    <blockquote>
+      $$\cos 3\theta = 4 \cos^3 \theta - 3 \cos \theta \qquad (\text{참고: } \sin 3\theta = 3\sin\theta - 4\sin^3\theta)$$
+    </blockquote>
+
+    <h2>삼각함수의 합성 (Harmonic Addition)</h2>
+    <p>같은 각 \(\theta\)를 가진 일차결합 \(a\sin\theta + b\cos\theta\) (\(a \neq 0,\; b \neq 0\))는 전체를 \(\sqrt{a^2 + b^2}\)로 묶어 <strong>사인 덧셈정리를 거꾸로 적용</strong>하면 하나의 삼각함수로 합칠 수 있습니다.</p>
+    $$a\sin\theta + b\cos\theta = \sqrt{a^2 + b^2}\left(\frac{a}{\sqrt{a^2 + b^2}}\sin\theta + \frac{b}{\sqrt{a^2 + b^2}}\cos\theta\right)$$
+    <p>좌표평면 위의 점 \(P(a, b)\)의 동경이 이루는 각을 \(\alpha\)라 하면 \(\displaystyle \cos\alpha = \frac{a}{\sqrt{a^2+b^2}},\; \sin\alpha = \frac{b}{\sqrt{a^2+b^2}}\)이므로 다음이 성립합니다.</p>
+    <blockquote>
+      $$a\sin\theta + b\cos\theta = \sqrt{a^2 + b^2}\,\sin(\theta + \alpha) \qquad \left(\text{단, } \cos\alpha = \frac{a}{\sqrt{a^2+b^2}},\; \sin\alpha = \frac{b}{\sqrt{a^2+b^2}}\right)$$
+    </blockquote>
+    <p><strong>대표 예제</strong>: \(\sin\theta + \sqrt{3}\cos\theta\)를 합성하면 \(a = 1,\; b = \sqrt{3} \implies \sqrt{1^2 + (\sqrt{3})^2} = 2\)이고 점 \((1, \sqrt{3})\)의 각 \(\alpha = \frac{\pi}{3}\)이므로 \(\displaystyle \sin\theta + \sqrt{3}\cos\theta = 2\left(\frac{1}{2}\sin\theta + \frac{\sqrt{3}}{2}\cos\theta\right) = 2\sin\left(\theta + \frac{\pi}{3}\right)\)가 되어 최댓값 \(2\), 최솟값 \(-2\)를 즉시 알 수 있습니다.</p>
+
+    <h2>덧셈정리 파생 계보도</h2>
+    <p>아래 표처럼 모든 삼각함수 항등식은 <strong>덧셈정리라는 단일 뿌리</strong>에서 간단한 대입·이항만으로 파생됩니다.</p>
+    <table class="striped">
+      <caption>삼각함수 덧셈정리로부터 뻗어 나가는 공식 파생 계보도</caption>
+      <thead>
+        <tr>
+          <th>단계</th>
+          <th>파생 공식</th>
+          <th>유도 열쇠 (변형 연산)</th>
+          <th>핵심 활용처</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>뿌리 (0단계)</strong></td>
+          <td>\(\cos(\alpha-\beta),\; \cos(\alpha+\beta),\; \sin(\alpha\pm\beta)\)</td>
+          <td>단위원 코사인법칙 + \(\beta \to -\beta\), \(\alpha \to \frac{\pi}{2}-\alpha\)</td>
+          <td>특수각 조합 계산, 도함수 \((\sin x)', (\cos x)'\) 증명</td>
+        </tr>
+        <tr>
+          <td><strong>1차 파생</strong></td>
+          <td>탄젠트 덧셈정리 \(\tan(\alpha \pm \beta)\)</td>
+          <td>\(\displaystyle \frac{\sin(\alpha\pm\beta)}{\cos(\alpha\pm\beta)}\)를 \(\cos\alpha\cos\beta\)로 나누기</td>
+          <td>두 직선이 이루는 예각(\(\tan\theta\)) 구하기</td>
+        </tr>
+        <tr>
+          <td><strong>1차 파생</strong></td>
+          <td><strong>배각 공식</strong> (\(\sin 2\theta,\; \cos 2\theta,\; \tan 2\theta\))</td>
+          <td>덧셈정리에 \(\alpha = \beta = \theta\) 대입</td>
+          <td>각 통일 방정식, \(\cos 2\theta\)의 3가지 형태 변형</td>
+        </tr>
+        <tr>
+          <td><strong>1차 파생 (역연산)</strong></td>
+          <td><strong>삼각함수의 합성</strong> \(a\sin\theta + b\cos\theta\)</td>
+          <td>\(\sqrt{a^2+b^2}\)로 묶어 \(\sin(\theta+\alpha)\)로 역전개</td>
+          <td>최댓값·최솟값(\(\pm\sqrt{a^2+b^2}\)), 파동 간섭 해석</td>
+        </tr>
+        <tr>
+          <td><strong>2차 파생</strong></td>
+          <td><strong>반각 공식</strong> (\(\sin^2\frac{\theta}{2},\; \cos^2\frac{\theta}{2}\))</td>
+          <td>\(\cos 2\theta\) 배각 공식에서 \(\theta \to \frac{\theta}{2}\) 대입 후 이항</td>
+          <td><strong>차수 낮추기</strong> (\(\int \sin^2 x\,dx,\; \int \cos^2 x\,dx\) 적분 핵심!)</td>
+        </tr>
+        <tr>
+          <td><strong>2차 파생</strong></td>
+          <td><strong>3배각 공식</strong> (\(\cos 3\theta,\; \sin 3\theta\))</td>
+          <td>\(3\theta = 2\theta + \theta\)에 덧셈정리 + 배각 공식 대입</td>
+          <td>고차 삼각방정식, 체비쇼프 다항식(심화)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 배각·반각·합성 공식의 파생 계보도와 미적분 연계</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "삼각함수 공식이 배각·반각·3배각·합성까지 합치면 15개가 넘는다. 이것을 전부 별개로 외워야 할까, 아니면 '부모 공식' 딱 두 개에서 10초 만에 뽑아 쓰는 가계도를 머리에 그려두는 게 나을까?"
+          2) "왜 \(\cos 2\theta\)만 형태가 3가지(\(\cos^2\theta-\sin^2\theta\), \(2\cos^2\theta-1\), \(1-2\sin^2\theta\))나 되고, 그중 뒤의 두 형태가 미적분 적분 단원에서 '구세주' 취급을 받을까?"
+          3) "\(\sin\theta + \cos\theta\)의 최댓값이 왜 \(1 + 1 = 2\)가 아니라 \(\sqrt{2}\)일까? (\(\sin\theta=1\)일 때 \(\cos\theta=0\)이므로 둘이 동시에 \(1\)이 될 수 없다!)"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"반각 공식 \(\sin^2\frac{\theta}{2} = \frac{1-\cos\theta}{2}\)와 \(\cos^2\frac{\theta}{2} = \frac{1+\cos\theta}{2}\)의 분자 부호(\(-\) vs \(+\))를 뒤바꿔 씀"</em>: 형태가 쌍둥이처럼 닮아 시험장에서 극도로 헷갈림. → <strong>처방</strong>: \(\theta = 0\) 대입 1초 검산! \(\sin^2 0 = 0\)이 되려면 분자가 \(1 - \cos 0 = 1 - 1 = 0\)이어야 하므로 <strong>\(\sin^2\)은 마이너스(\(-\))</strong>, \(\cos^2 0 = 1\)이 되려면 분자가 \(1 + \cos 0 = 2\)여야 하므로 <strong>\(\cos^2\)은 플러스(\(+\))</strong>로 100% 판별된다.
+          ② <em>"반각 공식을 쓸 때 제곱근 부호(\(\pm\))를 판단하지 않고 무조건 \(+\)만 붙이거나, 반각 \(\frac{\theta}{2}\)의 사분면을 원래 각 \(\theta\)의 사분면으로 착각함"</em>: 예컨대 \(\theta\)가 3사분면(\(180^\circ &lt; \theta &lt; 270^\circ\))이면 \(\frac{\theta}{2}\)는 2사분면(\(90^\circ &lt; \frac{\theta}{2} &lt; 135^\circ\))이므로 \(\cos\frac{\theta}{2} &lt; 0\)인데 \(+\)로 답함. → <strong>처방</strong>: 반드시 부등식 양변을 \(2\)로 나누어 <strong>\(\frac{\theta}{2}\)의 범위를 먼저 적고 부호를 확정</strong>하는 절차를 강조한다.
+          ③ <em>"삼각함수 합성 \(a\sin\theta + b\cos\theta = \sqrt{a^2+b^2}\sin(\theta+\alpha)\)에서 \((a, b)\) 대신 \((b, a)\)로 점 \(P\)를 잘못 찍어 \(\alpha\)를 틀림"</em>: \(\sin\)의 계수가 \(a\)(즉 \(\cos\alpha\)), \(\cos\)의 계수가 \(b\)(즉 \(\sin\alpha\))라는 대응을 헷갈림. → <strong>처방</strong>: 전개식 \(\sin(\theta+\alpha) = \sin\theta\cos\alpha + \cos\theta\sin\alpha\) 바로 아래에 \(a\sin\theta + b\cos\theta\)를 세로로 나란히 정렬해 <strong>"\(a \leftrightarrow \cos\alpha\) (\(x\)좌표), \(b \leftrightarrow \sin\alpha\) (\(y\)좌표) → 즉 점 \(P(a, b)\) 그대로!"</strong>라고 시각적으로 대응시켜 준다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 칠판 전체를 마인드맵(가계도)으로 펼쳐 맨 위에 <strong>[덧셈정리 \(\sin(\alpha\pm\beta), \cos(\alpha\pm\beta)\)]</strong>만 빨간 테두리로 강조하고, 아래로 화살표 4갈래(탄젠트 / 배각→반각·3배각 / 합성)를 뻗어 <strong>"외울 공식은 사실상 뿌리 2개뿐!"</strong>임을 선언 → [2단계] 특히 반각 공식은 '각을 반으로 줄이는 공식'으로만 보지 말고, 양변의 \(\theta\)를 \(2x\)로 바꾼 <strong>'차수 낮추기(Power-Reduction) 공식' \(\sin^2 x = \frac{1-\cos 2x}{2},\; \cos^2 x = \frac{1+\cos 2x}{2}\)</strong>로 나란히 판서해 두면 적분 단원(\(\int \sin^2 x\,dx\)) 진입 시 학생들이 단번에 연결한다 → [3단계] 합성은 \(\sin\theta + \cos\theta\)를 Desmos나 그래프 겹치기로 보여주고 "같은 주파수의 두 파동을 더하면 진폭만 \(\sqrt{a^2+b^2}\)로 커지고 위상만 \(\alpha\)만큼 밀린 <strong>똑같은 정현파 1개</strong>가 된다(파동의 중첩 원리)"로 마무리한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          수학Ⅰ 삼각함수 그래프의 진폭·위상·최대/최소 ↔ <strong>[미적분 배각·반각·삼각함수의 합성]</strong> ↔ 미적분 삼각함수의 적분(\(\sin^2 x, \cos^2 x\) 반각 치환 적분, \(\sin 2x = 2\sin x\cos x\) 치환적분) ↔ 공학·물리 교류회로 페이저(Phasor) 합성 및 푸리에 급수.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2015·2022 개정 교육과정에서 배각·반각·합성은 교육과정상 독립 공식 암기보다 <strong>"덧셈정리의 직접적 활용"</strong>으로 다루어지므로, 시험이나 과제에서도 공식 자체를 묻기보다 (가) 반각(차수 낮추기)을 이용해 \(\int_0^{\frac{\pi}{2}} \sin^2 x\,dx\)를 계산하게 하거나, (나) \(f(\theta) = \sin\theta + \sqrt{3}\cos\theta\)의 최댓값·최솟값과 그때의 \(\theta\)를 구하는 문항, (다) 도형에서 \(2\theta\) 각이 등장하는 극한(\(\lim_{\theta\to 0}\)) 문제에 배각 공식을 녹여 출제하는 것이 교육과정 취지에 가장 부합한다. 상위권 학생에게는 \(a\sin\theta + b\cos\theta\)를 코사인 합성 \(\sqrt{a^2+b^2}\cos(\theta-\beta)\)로도 유도해 보게 하고 두 표현이 위상차 \(\frac{\pi}{2}\)로 완전히 동치임을 확인시켜 보라.
+        </li>
+      </ul>
+    </details>
   </article>
 </body>
 

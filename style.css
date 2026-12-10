@@ -4367,3 +4367,77 @@ article .auto-overview-pages a:hover {
 :root:is([data-skin="dark"], [data-skin="navy"]) :is(.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-variable, .hljs-template-variable, .hljs-name, .hljs-selector-tag, .hljs-selector-class, .hljs-tag) { color: #f2a37f; }
 :root:is([data-skin="dark"], [data-skin="navy"]) :is(.hljs-comment, .hljs-quote, .hljs-meta, .hljs-deletion) { color: var(--muted); }
 :root:is([data-skin="dark"], [data-skin="navy"]) .hljs-ln-n { color: var(--muted); }
+
+/* 초임교사 지도 첨삭 블록 (<details class="teacher-note" open>) */
+article details.teacher-note {
+  box-sizing: border-box;
+  margin: 18px 0 26px;
+  padding: 10px 16px 12px;
+  border: 1px solid rgba(43, 108, 176, 0.24);
+  border-left: 4px solid #2b6cb0;
+  border-radius: 6px;
+  background-color: rgba(43, 108, 176, 0.05);
+  font-size: 0.93em;
+  line-height: 1.72;
+}
+
+article details.teacher-note:not([open]) {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+}
+
+article details.teacher-note > summary {
+  display: list-item;
+  list-style: disclosure-closed inside;
+  font-weight: 700;
+  color: #1e4e8c;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+article details.teacher-note[open] > summary {
+  list-style: disclosure-open inside;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(43, 108, 176, 0.25);
+}
+
+article details.teacher-note > summary:hover {
+  color: #153e75;
+  text-decoration: none;
+}
+
+article details.teacher-note > :not(summary) {
+  animation: none;
+}
+
+article details.teacher-note ul,
+article details.teacher-note ol {
+  margin: 6px 0;
+  padding-left: 1.35em;
+}
+
+article details.teacher-note li {
+  margin: 4px 0;
+}
+
+article details.teacher-note p {
+  margin: 6px 0;
+}
+
+:root:is([data-skin="dark"], [data-skin="navy"]) article details.teacher-note {
+  border-color: rgba(99, 179, 237, 0.28);
+  border-left-color: #63b3ed;
+  background-color: rgba(99, 179, 237, 0.09);
+  color: var(--fg);
+}
+
+:root:is([data-skin="dark"], [data-skin="navy"]) article details.teacher-note > summary {
+  color: #90cdf4;
+  border-bottom-color: rgba(99, 179, 237, 0.28);
+}
+
+:root:is([data-skin="dark"], [data-skin="navy"]) article details.teacher-note > summary:hover {
+  color: #bee3f8;
+}

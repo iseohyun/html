@@ -6,9 +6,10 @@
   <!-- 모바일 스케일 고정 -->
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta keywords="초등수학, iseohyun">
+  <meta keywords="초등수학, 3학년 2학기, 2022 개정 교육과정, 곱셈, 나눗셈, 원, 분수, 들이와 무게, 자료의 정리, 그림그래프, iseohyun">
   <meta author="iseohyun">
   <!-- 페이지 타이틀 -->
+  <title>3학년 2학기: 초등수학 - iseohyun</title>
   <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
   <!-- Google tag (gtag.js) -->
   <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
@@ -27,41 +28,414 @@
 
 <body>
   <article>
+    <style>
+      .m32-badge {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 4px;
+        font-size: 0.82em;
+        font-weight: 700;
+        border: 1px solid rgba(43, 108, 176, 0.35);
+        background-color: rgba(43, 108, 176, 0.08);
+        margin-right: 4px;
+      }
+
+      .m32-badge-warn {
+        border-color: rgba(220, 38, 38, 0.35);
+        background-color: rgba(220, 38, 38, 0.08);
+      }
+
+      .m32-example {
+        margin: 14px 10px;
+        padding: 12px 16px;
+        border: 1px solid rgba(128, 128, 128, 0.35);
+        border-left: 4px solid rgba(4, 120, 87, 0.7);
+        border-radius: 5px;
+        background-color: rgba(4, 120, 87, 0.04);
+      }
+
+      .m32-example-title {
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .m32-warn-box {
+        margin: 14px 10px;
+        padding: 10px 14px;
+        border: 1px solid rgba(220, 38, 38, 0.3);
+        border-left: 4px solid rgba(220, 38, 38, 0.75);
+        border-radius: 5px;
+        background-color: rgba(220, 38, 38, 0.04);
+      }
+
+      .m32-calc-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin: 12px 10px;
+        align-items: flex-start;
+      }
+
+      table.m32-vert {
+        margin: 4px 0;
+        border-collapse: collapse;
+        font-family: var(--font-monospace);
+      }
+
+      table.m32-vert th {
+        font-size: 0.78em;
+        padding: 2px 6px;
+      }
+
+      table.m32-vert td {
+        width: 30px;
+        padding: 2px 6px;
+        text-align: center;
+      }
+
+      table.m32-vert tr.m32-carry td {
+        font-size: 0.78em;
+        color: #dc2626;
+        border-bottom: none;
+      }
+
+      table.m32-vert tr.m32-line td {
+        border-top: 2px solid currentColor;
+        font-weight: 700;
+      }
+
+      table.m32-vert tr.m32-sub td {
+        border-top: 1px solid currentColor;
+      }
+
+      .m32-svg-wrap {
+        width: 100%;
+        max-width: 760px;
+        height: auto;
+      }
+
+      .m32-note-muted {
+        font-size: 0.9em;
+        opacity: 0.88;
+      }
+    </style>
+
+    <!-- ======================================================================
+         1단원. 곱셈
+         ====================================================================== -->
     <h1>곱셈</h1>
     <div class="simple-box">
       <span style="font:bold 1.2em 'times new roman'">이전 단원</span>
       <ul>
-        <li>두 자릿수 × 한 자릿수</li>
+        <li>두 자릿수 × 한 자릿수 (3-1 곱셈, 2-2 곱셈구구)</li>
       </ul>
     </div>
     <ul>
-      <li>세 자릿수 × 한 자릿수(받아올림 없음)</li>
-      <li>세 자릿수 × 한 자릿수</li>
-      <li>두 자릿수 × 두 자릿수</li>
+      <li>세 자릿수 × 한 자릿수(받아올림 없음): 예) \(213 \times 3 = (200 \times 3) + (10 \times 3) + (3 \times 3) = 639\)</li>
+      <li>세 자릿수 × 한 자릿수(받아올림 1~3회): 일의 자리부터 차례로 곱하여 올림수를 바로 왼쪽 자리의 곱에 더한다. 예) \(348 \times 6 = 2088\)</li>
+      <li>(몇십) × (몇십), (몇십몇) × (몇십): \(10\)배·\(100\)배의 원리로 계산한다. 예) \(30 \times 20 = 600\), \(24 \times 30 = 720\)</li>
+      <li>(한 자리 수) × (두 자리 수) 및 두 자릿수 × 두 자릿수: 곱하는 수의 일의 자리와 십의 자리를 따로 곱한 뒤 두 부분곱을 더한다.</li>
     </ul>
 
+    <h2>(세 자리 수) × (한 자리 수)와 중간 0 처리</h2>
+    <ul>
+      <li><strong>원리</strong>: 3-1에서 배운 자릿값 분해를 백의 자리까지 확장한다.
+        <blockquote>
+          $$348 \times 6 = (300 \times 6) + (40 \times 6) + (8 \times 6) = 1800 + 240 + 48 = 2088$$
+        </blockquote>
+      </li>
+      <li><strong>십의 자리가 \(0\)인 경우 주의</strong>: \(304 \times 5\)에서 일의 자리 \(4 \times 5 = 20\)의 올림수 \(2\)는 십의 자리 \(0 \times 5 = 0\)에 더해져 \(0 + 2 = 2\)가 되므로 결과는 \(1520\)이다. (\(0 \times 5 = 0\)이라 해서 올림수 \(2\)까지 없애면 안 된다!)</li>
+    </ul>
+
+    <h2>(두 자리 수) × (두 자리 수) — 넓이 모델과 부분곱 세로셈</h2>
+    <p>
+      두 자리 수끼리의 곱셈(예: \(34 \times 26\))은 직사각형을 <strong>십의 자리와 일의 자리로 4조각 나누어 넓이를 합하는 것</strong>과 완전히 같다. 이는 중학교 다항식 전개 \((a+b)(c+d) = ac + ad + bc + bd\)의 직관적 출발점이다.
+    </p>
+    <div class="img-box">
+      <svg class="m32-svg-wrap" viewBox="0 0 740 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="34 곱하기 26의 4분할 넓이 모델과 부분곱 2줄 연결">
+        <rect x="0" y="0" width="740" height="235" fill="#ffffff" rx="6"/>
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#111827">① 4분할 넓이 모델: 34 × 26 = (30 + 4) × (20 + 6)</text>
+
+        <!-- 가로 라벨 (30, 4) -->
+        <text x="175" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">30</text>
+        <text x="315" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">4</text>
+        <!-- 세로 라벨 (20, 6) -->
+        <text x="54" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">20</text>
+        <text x="54" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">6</text>
+
+        <!-- 4개 사각형 -->
+        <rect x="75" y="62" width="200" height="90" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+        <text x="175" y="102" text-anchor="middle" font-size="13" fill="#1e3a8a">30 × 20</text>
+        <text x="175" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">= 600</text>
+
+        <rect x="275" y="62" width="80" height="90" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>
+        <text x="315" y="102" text-anchor="middle" font-size="12.5" fill="#065f46">4 × 20</text>
+        <text x="315" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="#065f46">= 80</text>
+
+        <rect x="75" y="152" width="200" height="55" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+        <text x="175" y="176" text-anchor="middle" font-size="13" fill="#92400e">30 × 6</text>
+        <text x="175" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">= 180</text>
+
+        <rect x="275" y="152" width="80" height="55" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="315" y="176" text-anchor="middle" font-size="12.5" fill="#991b1b">4 × 6</text>
+        <text x="315" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b">= 24</text>
+
+        <!-- 오른쪽: 2줄 부분곱 연결 설명 -->
+        <rect x="392" y="50" width="328" height="162" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+        <text x="410" y="75" font-size="13.5" font-weight="700" fill="#111827">② 세로셈 2줄 부분곱과의 연결</text>
+        <text x="410" y="104" font-size="13" fill="#92400e" font-weight="700">첫째 줄 (34 × 6):  180 + 24 = 204</text>
+        <text x="410" y="132" font-size="13" fill="#1e3a8a" font-weight="700">둘째 줄 (34 × 20): 600 + 80 = 680</text>
+        <line x1="410" y1="146" x2="700" y2="146" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="410" y="170" font-size="14" font-weight="700" fill="#111827">합계: 204 + 680 = 884</text>
+        <text x="410" y="196" font-size="12" fill="#dc2626">※ 둘째 줄에 '68'을 한 칸 왼쪽에 쓰는 이유:</text>
+        <text x="424" y="209" font-size="11.5" fill="#475569">실제로는 68이 아니라 680(십의 자리 68개)이기 때문!</text>
+      </svg>
+      <span class="caption">두 자리 수 × 두 자리 수(34 × 26)의 넓이 모델과 세로셈 부분곱 연결</span>
+    </div>
+
+    <div class="m32-calc-row">
+      <table class="m32-vert">
+        <caption>세 자리 × 한 자리: \(348 \times 6\)</caption>
+        <thead>
+          <tr><th></th><th>천</th><th>백</th><th>십</th><th>일</th></tr>
+        </thead>
+        <tbody>
+          <tr class="m32-carry"><td></td><td></td><td>2</td><td>4</td><td></td></tr>
+          <tr><td></td><td></td><td>3</td><td>4</td><td>8</td></tr>
+          <tr><td>×</td><td></td><td></td><td></td><td>6</td></tr>
+          <tr class="m32-line"><td></td><td>2</td><td>0</td><td>8</td><td>8</td></tr>
+        </tbody>
+      </table>
+
+      <table class="m32-vert">
+        <caption>두 자리 × 두 자리: \(34 \times 26\)</caption>
+        <thead>
+          <tr><th></th><th>백</th><th>십</th><th>일</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td>3</td><td>4</td><td style="width:auto;text-align:left;font-size:0.82em"></td></tr>
+          <tr><td>×</td><td></td><td>2</td><td>6</td><td style="width:auto;text-align:left;font-size:0.82em"></td></tr>
+          <tr class="m32-line"><td></td><td>2</td><td>0</td><td>4</td><td style="width:auto;text-align:left;font-size:0.82em">← \(34 \times 6\)</td></tr>
+          <tr><td></td><td>6</td><td>8</td><td style="color:#9ca3af">0</td><td style="width:auto;text-align:left;font-size:0.82em">← \(34 \times 20\)</td></tr>
+          <tr class="m32-line"><td></td><td>8</td><td>8</td><td>4</td><td style="width:auto;text-align:left;font-size:0.82em">← 합계</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="m32-example">
+      <div class="m32-example-title">예제 1-1. 문장제와 어림으로 결과 점검하기</div>
+      <p><strong>문제</strong>: 한 상자에 귤이 \(28\)개씩 들어 있다. 모두 \(35\)상자를 샀다면 귤은 모두 몇 개인가?</p>
+      <ol>
+        <li><strong>어림 먼저 하기</strong>: \(28 \approx 30\), \(35\)는 \(30\)과 \(40\) 사이이므로 정답은 \(30 \times 30 = 900\)보다 크고 \(30 \times 40 = 1200\)보다 작아야 한다.</li>
+        <li><strong>부분곱 계산</strong>:
+          <ul>
+            <li>\(28 \times 5 = 140\)</li>
+            <li>\(28 \times 30 = 840\)</li>
+          </ul>
+        </li>
+        <li><strong>합산 및 검증</strong>: \(140 + 840 = \mathbf{980}\)개. 어림 범위(\(900 \sim 1200\)) 안에 들어오므로 타당하다! (다른 전략: \(28 \times 35 = (14 \times 2) \times 35 = 14 \times 70 = 980\))</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 곱셈 (세 자리 × 한 자리, 두 자리 × 두 자리 부분곱과 자리 밀기)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "\(34 \times 26\)을 세로로 계산할 때 둘째 줄 \(68\)을 왜 일의 자리 끝이 아니라 왼쪽으로 한 칸 밀어 쓸까? 한 칸 안 밀고 그대로 더하면 어떤 이상한 일이 벌어질까?"
+          2) "\(20 \times 50\)은 끝에 \(0\)이 \(2\)개 붙으니까 \(100\)일까, 아니면 \(1000\)일까? 왜 \(0\)이 하나 더 늘어났을까?"
+          3) "\(304 \times 5\)를 계산할 때 십의 자리가 \(0\)이니까 답의 십의 자리도 무조건 \(0\)이 될까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"둘째 줄 부분곱을 오른쪽 끝(일의 자리)에 맞춰 씀"</em>(\(34 \times 26 \Rightarrow 204 + 68 = 272\)): 자리 이동의 이유를 모른 채 암기만 해서 생기는 가장 흔한 오류. → <strong>처방</strong>: 처음 학습할 때는 둘째 줄 일의 자리의 \(0\)을 생략하지 말고 <strong>연한 색이나 점선으로 반드시 \(680\)이라 쓰게</strong> 한 뒤, 어림(\(34 \times 26 \approx 30 \times 30 = 900\))과 비교해 \(272\)가 터무니없이 작음을 스스로 깨닫게 한다.
+          ② <em>"\(20 \times 50 = 100\)처럼 끝자리 \(0\)의 개수 오류"</em>: "\(0\)의 개수만 세어 붙인다"는 편법만 기억해 \(2 \times 5 = 10\)에서 새로 생긴 \(0\)을 누락. → <strong>처방</strong>: \((2 \times 5) \times 100 = 10 \times 100 = 1000\)처럼 먼저 \(2 \times 5 = 10\)을 완전히 쓴 다음, 뒤에 원래 있던 \(0\) 두 개를 색깔 다르게 붙여 표시하게 한다.
+          ③ <em>"세 자리 × 한 자리에서 중간 \(0\)의 올림수 처리 오류"</em>: \(304 \times 5\)에서 \(4 \times 5 = 20\)의 올림수 \(2\)를 십의 자리 \(0\)에 더하지 않고 백의 자리로 넘기거나(\(1700\)) 버려버림(\(1500\)). → <strong>처방</strong>: "\(0 \times 5 = 0\)이고, 거기에 올라온 \(2\)를 더하니 \(0 + 2 = 2\)"를 말로 소리 내어 읊게 하며 자릿값 분해(\(300 \times 5 + 4 \times 5 = 1500 + 20\))로 즉시 검산시킨다.
+          ④ <em>"첫째 줄과 둘째 줄의 받아올림 숫자가 뒤섞임"</em>: 두 자리 × 두 자리에서 일의 자리 곱의 올림수를 안 지우고 십의 자리 곱할 때 또 더해 버림. → <strong>처방</strong>: 첫째 줄 계산이 끝나면 위의 올림수에 사선(/)을 긋거나, 아예 올림수를 1층(파랑)·2층(빨강)으로 층을 나눠 적는 습관을 들인다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 모눈종이(또는 색종이)로 \(34 \times 26\) 직사각형을 가로(\(30+4\))·세로(\(20+6\)) 4조각으로 잘라 각 조각의 넓이(\(600, 80, 180, 24\))를 구함 → [2단계] 칠판에 <strong>4줄 부분곱 → 2줄 부분곱(\(204\)와 \(680\)) → 0을 생략한 축약 세로셈</strong>을 나란히 연결 판서 → [3단계] 항상 계산 전 "대충 몇백쯤 나올까?" 3초 어림하기 루틴을 정착시킨다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          3-1 두 자리 × 한 자리 곱셈 ↔ <strong>[3-2 세 자리 × 한 자리 · 두 자리 × 두 자리 곱셈]</strong> ↔ 3-2 나눗셈 검산(\(\text{제수} \times \text{몫}\)) ↔ 4-1 세 자리 × 두 자리 곱셈 ↔ 5-2 소수의 곱셈(자연수 곱셈 후 소수점 위치 결정) ↔ 중1 다항식의 전개 \((a+b)(c+d)\).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          초임교사가 세로셈 알고리즘만 빠르게 주입하면 학생들은 \(34 \times 26\)을 풀면서도 왜 \(68\)을 왼쪽에 쓰는지 전혀 모른다. 형성평가에 "둘째 줄의 \(68\)이 실제로 나타내는 수는 얼마인가? (정답: \(680\))"라는 문항과, \(25 \times 16 = 25 \times 4 \times 4 = 100 \times 4 = 400\)처럼 결합·교환법칙을 직관적으로 쓰는 창의적 풀이 공유 시간을 꼭 마련하라. 부진 학생은 세로줄이 그어진 모눈 공책으로 일·십·백·천 자릿줄이 삐뚤어지지 않게 돕는 것이 가장 효과적이다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ======================================================================
+         2단원. 나눗셈
+         ====================================================================== -->
     <h1>나눗셈</h1>
     <div class="simple-box">
       <span style="font:bold 1.2em 'times new roman'">이전 단원</span>
       <ul>
-        <li>곱셈구구를 역순으로 풀이 할 수 있는 나머지 없는 나눗셈</li>
+        <li>곱셈구구를 역순으로 풀이할 수 있는 나머지 없는 나눗셈 (3-1 나눗셈)</li>
       </ul>
     </div>
     <ul>
-      <li>두 자릿수 ÷ 한 자릿수(내림 없는 경우)</li>
-      <li>세로셈</li>
-      <li>두 자릿수 ÷ 한 자릿수</li>
-      <li>두 자릿수 ÷ 한 자릿수(나머지 있음)</li>
-      <li>세 자릿수 ÷ 한 자릿수</li>
-      <li>검산: 제수 × 몫 + 나머지 = 피제수</li>
+      <li>두 자릿수 ÷ 한 자릿수(내림 없는 경우): 예) \(60 \div 3 = 20\), \(48 \div 2 = 24\) (십의 자리와 일의 자리가 각각 나누어떨어짐)</li>
+      <li>세로셈: 높은 자리(십의 자리·백의 자리)부터 차례대로 <strong>나누기 → 곱하기 → 빼기 → 내리기</strong> 4단계를 반복한다.</li>
+      <li>두 자릿수 ÷ 한 자릿수(내림 있는 경우): 십의 자리에서 남은 십 모형을 낱개(일 모형 \(10\)개)로 바꾸어 일의 자리와 합쳐 나눈다. 예) \(50 \div 2 = 25\), \(52 \div 4 = 13\)</li>
+      <li>두 자릿수 ÷ 한 자릿수(나머지 있음): 똑같이 나누고 남은 수(<strong>나머지</strong>)가 \(0\)보다 크고 <strong>나누는 수보다 작다</strong>. 예) \(47 \div 3 = 15 \cdots 2\)</li>
+      <li>세 자릿수 ÷ 한 자릿수: 몫이 세 자리인 경우(\(426 \div 2 = 213\), \(312 \div 3 = 104\))와 몫이 두 자리인 경우(\(254 \div 4 = 63 \cdots 2\))</li>
+      <li>검산: <strong>나누는 수(제수) × 몫 + 나머지 = 나누어지는 수(피제수)</strong></li>
     </ul>
 
+    <h2>나머지의 절대 조건과 세로셈 4단계</h2>
+    <div class="m32-warn-box">
+      <span class="m32-badge m32-badge-warn">절대 규칙</span>
+      <strong>\(0 \le \text{나머지} &lt; \text{나누는 수}\)</strong><br>
+      나머지는 언제나 <strong>나누는 수보다 작아야</strong> 한다. 나머지가 나누는 수와 같거나 크다면 아직 한 번 이상 더 나눌 수 있으므로 나눗셈이 끝나지 않은 것이다! 나머지가 \(0\)일 때 <strong>"나누어떨어진다"</strong>고 한다.
+    </div>
+
+    <div class="m32-calc-row">
+      <table class="m32-vert">
+        <caption>세로셈: \(74 \div 3 = 24 \cdots 2\)</caption>
+        <thead>
+          <tr><th></th><th></th><th>십</th><th>일</th><th>4단계 흐름</th></tr>
+        </thead>
+        <tbody>
+          <tr class="m32-carry"><td></td><td></td><td><strong>2</strong></td><td><strong>4</strong></td><td style="width:auto;text-align:left;font-size:0.8em;color:inherit">← 몫 \(24\)</td></tr>
+          <tr class="m32-line"><td>3</td><td>)</td><td>7</td><td>4</td><td style="width:auto;text-align:left;font-size:0.8em">① \(7 \div 3 \rightarrow 2\)</td></tr>
+          <tr><td></td><td></td><td>6</td><td></td><td style="width:auto;text-align:left;font-size:0.8em">② \(3 \times 2 = 6\)</td></tr>
+          <tr class="m32-sub"><td></td><td></td><td>1</td><td>4</td><td style="width:auto;text-align:left;font-size:0.8em">③ 빼기(\(1\)), ④ 내리기(\(4\))</td></tr>
+          <tr><td></td><td></td><td>1</td><td>2</td><td style="width:auto;text-align:left;font-size:0.8em">①② \(14 \div 3 \rightarrow 4\), \(3 \times 4 = 12\)</td></tr>
+          <tr class="m32-sub"><td></td><td></td><td></td><td><strong>2</strong></td><td style="width:auto;text-align:left;font-size:0.8em">← 나머지 \(2 &lt; 3\) ✓</td></tr>
+        </tbody>
+      </table>
+
+      <table class="m32-vert">
+        <caption>함정 유형: \(312 \div 3 = 104\)</caption>
+        <thead>
+          <tr><th></th><th></th><th>백</th><th>십</th><th>일</th><th>주의</th></tr>
+        </thead>
+        <tbody>
+          <tr class="m32-carry"><td></td><td></td><td><strong>1</strong></td><td><strong style="text-decoration:underline">0</strong></td><td><strong>4</strong></td><td style="width:auto;text-align:left;font-size:0.8em;color:#dc2626">← 십의 자리 0 필수!</td></tr>
+          <tr class="m32-line"><td>3</td><td>)</td><td>3</td><td>1</td><td>2</td><td style="width:auto;text-align:left;font-size:0.8em">백: \(3 \div 3 = 1\)</td></tr>
+          <tr><td></td><td></td><td>3</td><td></td><td></td><td style="width:auto;text-align:left;font-size:0.8em"></td></tr>
+          <tr class="m32-sub"><td></td><td></td><td></td><td>1</td><td>2</td><td style="width:auto;text-align:left;font-size:0.8em">십: \(1 &lt; 3 \Rightarrow\) 몫 0</td></tr>
+          <tr><td></td><td></td><td></td><td>1</td><td>2</td><td style="width:auto;text-align:left;font-size:0.8em">일: \(12 \div 3 = 4\)</td></tr>
+          <tr class="m32-sub"><td></td><td></td><td></td><td></td><td>0</td><td style="width:auto;text-align:left;font-size:0.8em">나누어떨어짐</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>자주 틀리는 세로셈 함정 유형 3가지</h2>
+    <table class="striped last-td-left">
+      <caption>초3 나눗셈 핵심 함정 유형 정리</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>대표 식</th>
+          <th>흔한 오답</th>
+          <th>바른 풀이와 핵심 이유</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>몫 끝자리가 \(0\)</td>
+          <td>\(62 \div 3\)</td>
+          <td>\(2 \cdots 2\)</td>
+          <td><strong>\(20 \cdots 2\)</strong> — 십의 자리 \(6 \div 3 = 2\)는 실제로 \(20\)이다. 일의 자리 \(2\)는 \(3\)으로 못 나누므로 몫의 일의 자리에 \(0\)을 채워야 한다. (검산: \(3 \times 20 + 2 = 62\))</td>
+        </tr>
+        <tr>
+          <td>몫 가운데가 \(0\)</td>
+          <td>\(312 \div 3\)</td>
+          <td>\(14\)</td>
+          <td><strong>\(104\)</strong> — 십의 자리 \(1\)을 내렸는데 \(3\)보다 작으면 몫의 십의 자리에 \(0\)을 적고 일의 자리 \(2\)를 이어 내려 \(12 \div 3 = 4\)로 계산한다.</td>
+        </tr>
+        <tr>
+          <td>몫이 두 자리인 세 자리 나눗셈</td>
+          <td>\(254 \div 4\)</td>
+          <td>몫을 백의 자리에 씀</td>
+          <td><strong>\(63 \cdots 2\)</strong> — 백의 자리 \(2\)는 \(4\)보다 작아 백의 자리 몫이 없으므로 십의 자리 \(25 \div 4 = 6\)부터 십의 자리 위에 적는다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>검산의 2단계와 문장제에서 나머지 처리하기</h2>
+    <ul>
+      <li><strong>검산(계산이 맞는지 확인하기)은 반드시 두 조건을 모두 확인한다</strong>:
+        <ol>
+          <li>\(\text{나누는 수} \times \text{몫} + \text{나머지} = \text{나누어지는 수}\)</li>
+          <li><strong>\(0 \le \text{나머지} &lt; \text{나누는 수}\)</strong> (예: \(17 \div 3 = 4 \cdots 5\)는 \(3 \times 4 + 5 = 17\)이 성립하지만, 나머지 \(5 &gt; 3\)이므로 <strong>오답</strong>! 바른 답은 \(5 \cdots 2\))</li>
+        </ol>
+      </li>
+      <li><strong>실생활 문장제에서 나머지는 상황에 따라 다르게 처리한다</strong>:
+        <table class="striped last-td-left">
+          <caption>문장제 나머지 처리 비교 (예: \(25 \div 4 = 6 \cdots 1\))</caption>
+          <thead>
+            <tr>
+              <th>상황 유형</th>
+              <th>문장제 예시</th>
+              <th>나머지 처리</th>
+              <th>정답</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>모두 태우기·담기 (올림)</td>
+              <td>학생 \(25\)명이 \(4\)인승 보트를 모두 타려면 보트가 최소 몇 대 필요한가?</td>
+              <td>남은 \(1\)명도 타야 하므로 보트 \(1\)대 추가</td>
+              <td>\(6 + 1 = \mathbf{7}\)대</td>
+            </tr>
+            <tr>
+              <td>완전한 묶음 만들기 (버림)</td>
+              <td>\(25\text{ cm}\) 리본을 \(4\text{ cm}\)씩 잘라 팔찌를 만들면 최대 몇 개 만들 수 있는가?</td>
+              <td>남은 \(1\text{ cm}\)로는 팔찌 \(1\)개를 못 만듦</td>
+              <td><strong>\(6\)개</strong> (남은 길이 \(1\text{ cm}\))</td>
+            </tr>
+          </tbody>
+        </table>
+      </li>
+    </ul>
+
+    <div class="m32-example">
+      <div class="m32-example-title">예제 2-1. 나머지 조건을 이용한 '가장 큰 나누어지는 수' 찾기</div>
+      <p><strong>문제</strong>: 어떤 수를 \(6\)으로 나누었더니 몫이 \(14\)이고 나머지가 생겼다. 나누어지는 수 중 <strong>가장 큰 수</strong>는 얼마인가?</p>
+      <ol>
+        <li><strong>검산식 세우기</strong>: \(\square \div 6 = 14 \cdots (\text{나머지}) \;\Longrightarrow\; \square = 6 \times 14 + (\text{나머지})\).</li>
+        <li><strong>나머지 조건 적용</strong>: 나누는 수가 \(6\)이므로 가능한 나머지는 \(1, 2, 3, 4, 5\)이다. (나머지가 \(0\)이면 나머지가 없는 것이고, \(6\) 이상은 불가능!)</li>
+        <li><strong>최댓값 계산</strong>: 나머지가 가장 클 때인 \(5\)를 넣으면 \(\square = 6 \times 14 + 5 = 84 + 5 = \mathbf{89}\).</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 나눗셈 (나머지 &lt; 나누는 수 조건, 검산, 세로셈 0 처리)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "사탕 \(17\)개를 친구 \(3\)명에게 똑같이 나누어 주는데, 민수가 '한 사람당 \(4\)개씩 주고 \(5\)개가 남았어! \(3 \times 4 + 5 = 17\)이니까 검산도 딱 맞네!'라고 자랑한다면, 무엇이 잘못되었을까?"
+          2) "덧셈·뺄셈·곱셈은 모두 일의 자리(오른쪽)부터 계산하는데, 왜 나눗셈만 높은 자리(왼쪽)부터 나누기 시작할까?"
+          3) "\(25 \div 4 = 6 \cdots 1\)인데, 왜 보트 문제에서는 답이 \(7\)대이고 리본 문제에서는 답이 \(6\)개일까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"나머지가 나누는 수보다 크거나 같은데도 그대로 정답 처리"</em>(\(17 \div 3 = 4 \cdots 5\), \(24 \div 6 = 3 \cdots 6\)): 검산식 \(3 \times 4 + 5 = 17\)이 맞아떨어지므로 맞았다고 확신함. → <strong>처방</strong>: 바둑돌 \(17\)개를 접시 \(3\)개에 \(4\)개씩 나누고 손에 \(5\)개를 남겨 보여 주며, "손에 \(5\)개나 남아 있는데 \(3\)명에게 \(1\)개씩 더 못 줄까?"라고 되물어 <strong>"나머지 확인 → 검산식 확인" 2단계 루틴</strong>을 필수화한다.
+          ② <em>"몫의 중간 \(0\) 또는 끝 \(0\) 생략 오류"</em>(\(312 \div 3 = 14\), \(62 \div 3 = 2 \cdots 2\)): 나눌 수 없을 때 몫 칸을 비워 둔 채 다음 숫자를 내려 버림. → <strong>처방</strong>: 나눗셈 시작 전에 피제수 자릿수 위에 미리 점선 방을 그려 두고, <strong>"숫자를 하나 내릴 때마다 몫 지붕에도 반드시 숫자 1개를 올린다(못 나누면 0!)"</strong> 규칙과 검산(\(3 \times 14 = 42 \neq 312\))으로 즉시 자가 교정시킨다.
+          ③ <em>"세로셈에서 빼고 난 뒤 아직 안 내린 숫자를 잊거나, 한꺼번에 2자리를 내려 몫 0을 건너뜀"</em>. → <strong>처방</strong>: 내릴 숫자 아래에 세로 화살표(↓)를 그려 한 번에 딱 한 자리씩만 내리는 시각적 장치를 사용한다.
+          ④ <em>"보트·승합차 문제에서 나머지를 무시하고 몫만 적음"</em>: 계산 결과를 실생활 맥락으로 되돌리지 못함. → <strong>처방</strong>: "남은 \(1\)명은 강가에 버리고 갈 건가요?" 같은 유머러스한 발문으로 문장제의 현실 맥락을 점검하는 습관을 심는다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] \(52 \div 4\)를 \(10\)원 동전 \(5\)개와 \(1\)원 동전 \(2\)개를 \(4\)명에게 나누어 주는 상황으로 도입 → 큰 돈(\(10\)원)부터 \(1\)개씩 나눠 주고 남은 \(10\)원 \(1\)개를 \(1\)원 \(10\)개로 환전해 기존 \(2\)원과 합쳐 \(12\)원을 나누는 과정이 곧 <strong>"왜 왼쪽(높은 자리)부터 나누는가?"</strong>의 완벽한 해답이 됨 → [2단계] 수 모형 나누기 옆에 세로셈을 1:1 병렬 판서하며 리듬 구호 <strong>"나(누고) · 곱(하고) · 빼(고) · (나머지 확인 후) 내(리고)"</strong> 정착 → [3단계] 검산식을 쓸 때 "검산 1호(나머지 &lt; 나누는 수) 통과 → 검산 2호(제수 × 몫 + 나머지 = 피제수) 통과" 도장을 찍듯 2중 검증한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          3-1 기초 나눗셈(등분제·포함제) ↔ <strong>[3-2 두·세 자리 ÷ 한 자리 세로셈·나머지 조건·검산]</strong> ↔ 3-2 4단원 가분수를 대분수로 바꾸기(\(\frac{11}{4} \Rightarrow 11 \div 4 = 2 \cdots 3 \Rightarrow 2\frac{3}{4}\)에 직결!) ↔ 4-1 세 자리 ÷ 두 자리 나눗셈 ↔ 5-1 약수와 배수(나누어떨어짐) ↔ 6-1 소수의 나눗셈 ↔ 고1 다항식의 나눗셈 항등식 \(A = BQ + R\;(\deg R &lt; \deg B)\).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          검산 단원은 단순히 "식을 맞게 썼는가"보다 <strong>자기가 푼 나눗셈이 맞는지 스스로 판단하는 메타인지 도구</strong>로 가르쳐야 한다. 특히 3-2 4단원 '분수'에서 가분수를 대분수로 고칠 때 이 단원의 몫·나머지 감각이 그대로 쓰이므로(\(\text{분자} \div \text{분모} = \text{자연수} \cdots \text{새 분자}\)), 지금 나눗셈과 검산을 탄탄히 다져 두면 4단원 수업이 절반 이상 쉬워진다. 심화 학생에게는 "나누는 수가 \(7\)일 때 나올 수 있는 나머지의 합은?"(\(1+2+3+4+5+6=21\)) 같은 구조 탐구 문제를 제시하라.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ======================================================================
+         3단원. 원
+         ====================================================================== -->
     <h1>원</h1>
     <div class="simple-box">
       <span style="font:bold 1.2em 'times new roman'">이전 단원</span>
       <ul>
-        <li>도형: 삼각형, 사각형, <em>원</em></li>
-        <li>평면 도형: 직선, <em>선분</em>, 직각, 직삼각형, 직사각형</li>
+        <li>도형: 삼각형, 사각형, <em>원</em> (2-1)</li>
+        <li>평면 도형: 직선, <em>선분</em>, 직각, 직각삼각형, 직사각형 (3-1)</li>
       </ul>
     </div>
     <div class="diameter">
@@ -87,52 +461,727 @@
       <div class="img-box">
         <img src="../common/diameter2.svg" />
         <span class="caption">지름은 원을 2등분</span>
-        <span class="description">"diameter.svg", iseohyun.com, CC-BY-SA</span>
+        <span class="description">"diameter2.svg", iseohyun.com, CC-BY-SA</span>
       </div>
       <div class="img-box">
         <img src="../common/diameter3.svg" />
         <span class="caption">지름은 중심을 지남</span>
-        <span class="description">"diameter.svg", iseohyun.com, CC-BY-SA</span>
+        <span class="description">"diameter3.svg", iseohyun.com, CC-BY-SA</span>
       </div>
       <div class="img-box">
         <img src="../common/diameter4.svg" />
-        <span class="caption">지름은 가장긴 선분</span>
-        <span class="description">"diameter.svg", iseohyun.com, CC-BY-SA</span>
+        <span class="caption">지름은 가장 긴 선분</span>
+        <span class="description">"diameter4.svg", iseohyun.com, CC-BY-SA</span>
       </div>
       <div class="img-box">
         <img src="../common/diameter5.svg" />
         <span class="caption">지름은 무수히 많음</span>
-        <span class="description">"diameter.svg", iseohyun.com, CC-BY-SA</span>
+        <span class="description">"diameter5.svg", iseohyun.com, CC-BY-SA</span>
       </div>
     </div>
     <ul>
-      <li>지름(반지름), 중심이 의미하는 바를 안다.</li>
+      <li>지름(반지름), 원의 중심이 의미하는 바를 안다.</li>
       <li>지름의 성질들을 안다.</li>
     </ul>
 
+    <h2>원의 구성 요소와 반지름·지름의 관계</h2>
+    <table class="striped last-td-left">
+      <caption>원의 중심 · 반지름 · 지름 핵심 정리</caption>
+      <thead>
+        <tr>
+          <th>용어</th>
+          <th>정의</th>
+          <th>핵심 성질과 관계식</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>원의 중심</strong></td>
+          <td>원을 그릴 때 고정되는 한 점 (컴퍼스 침을 꽂는 점)</td>
+          <td>한 원에 오직 \(1\)개뿐이며, 원 위의 모든 점까지의 거리가 같다. 종이 원을 반으로 두 번 접었을 때 접힌 선이 만나는 교점이 바로 원의 중심이다.</td>
+        </tr>
+        <tr>
+          <td><strong>반지름</strong></td>
+          <td>원의 중심과 원 위의 한 점을 이은 <strong>선분</strong></td>
+          <td>한 원에 무수히 많이 그을 수 있고, 그 길이는 <strong>모두 같다</strong>. \(\text{반지름} = \text{지름} \div 2\)</td>
+        </tr>
+        <tr>
+          <td><strong>지름</strong></td>
+          <td><strong>원의 중심을 지나도록</strong> 원 위의 두 점을 이은 <strong>선분</strong></td>
+          <td>반지름의 정확히 \(2\)배이다. \(\text{지름} = \text{반지름} \times 2\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>지름의 5가지 성질 (위 그림 정리)</h2>
+    <ol>
+      <li><strong>지름 = 반지름 × 2</strong>: 지름은 원의 중심을 지나 양쪽 원 위에 닿으므로 반지름 \(2\)개를 곧게 이어 붙인 것과 같다.</li>
+      <li><strong>원의 2등분</strong>: 지름을 따라 원을 접으면 양쪽이 완전히 겹친다(똑같이 둘로 나눔 → 5학년 선대칭도형의 출발점).</li>
+      <li><strong>원의 중심 통과</strong>: 지름은 반드시 원의 중심을 지난다. 거꾸로 두 지름이 만나는 점이 곧 원의 중심이다.</li>
+      <li><strong>원 안의 가장 긴 선분</strong>: 원 위의 두 점을 잇는 무수히 많은 선분 중 중심을 지나는 지름이 가장 길다.</li>
+      <li><strong>무수히 많고 길이가 모두 같음</strong>: 한 원에 지름은 끝없이 많이 그을 수 있으며, 어느 방향으로 그어도 길이가 모두 같다. 또한 반지름(또는 지름)이 길수록 원의 크기가 커진다.</li>
+    </ol>
+
+    <h2>컴퍼스로 원 그리기와 길이 옮기기</h2>
+    <ul>
+      <li><strong>컴퍼스로 원 그리는 4단계</strong>:
+        <ol>
+          <li>자의 눈금 \(0\)에 컴퍼스 침을 대고, 그리려는 원의 <strong>반지름만큼</strong> 컴퍼스를 벌린다. <span class="m32-badge m32-badge-warn">주의</span> 지름이 주어졌을 때는 반드시 \(\text{지름} \div 2 = \text{반지름}\)만큼 벌려야 한다!</li>
+          <li>원의 중심이 될 점에 컴퍼스의 침을 단단히 꽂는다.</li>
+          <li>컴퍼스의 다리가 아니라 맨 위 <strong>손잡이(꼭지)만 잡고</strong> 연필 쪽으로 살짝 기울여 한 바퀴 부드럽게 돌린다.</li>
+          <li>처음 출발한 점과 끝점이 정확히 만나 닫힌 원이 되었는지 확인한다.</li>
+        </ol>
+      </li>
+      <li><strong>컴퍼스로 선분의 길이 옮기기·비교하기</strong>: 자의 눈금을 읽지 않고도 컴퍼스를 선분의 양 끝만큼 벌려 다른 직선 위에 그대로 옮겨 찍으면 두 선분의 길이를 정확히 비교하거나 똑같은 길이의 선분을 그릴 수 있다.</li>
+      <li><strong>원을 이용한 무늬 그리기</strong>: 중심은 같고 반지름이 다른 원(동심원), 중심을 일정 간격으로 옮기며 그리는 연속 원·꽃무늬 등은 모두 중심의 위치와 반지름의 규칙으로 설계된다.</li>
+    </ul>
+
+    <div class="m32-example">
+      <div class="m32-example-title">예제 3-1. 컴퍼스 벌리기와 나란히 붙인 원의 길이 구하기</div>
+      <p><strong>문제</strong>: (1) 지름이 \(10\text{ cm}\)인 원을 그리려면 컴퍼스를 몇 \(\text{cm}\) 벌려야 하는가? (2) 반지름이 \(4\text{ cm}\)인 원 \(3\)개를 서로 겹치지 않게 한 줄로 딱 붙여 놓았을 때, 맨 왼쪽 끝에서 맨 오른쪽 끝까지의 전체 길이는 몇 \(\text{cm}\)인가?</p>
+      <ol>
+        <li><strong>(1) 컴퍼스 폭</strong>: 컴퍼스를 벌리는 길이는 <strong>반지름</strong>이다. \(\text{반지름} = 10 \div 2 = \mathbf{5\text{ cm}}\).</li>
+        <li><strong>(2) 원 3개의 전체 가로 길이</strong>: 원 \(1\)개의 지름은 \(4 \times 2 = 8\text{ cm}\). 같은 원 \(3\)개가 나란히 붙어 있으므로 전체 길이는 \(8 \times 3 = \mathbf{24\text{ cm}}\) (또는 반지름이 \(6\)개 이어지므로 \(4 \times 6 = 24\text{ cm}\)).</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 원 (컴퍼스로 원 그리기, 중심·반지름·지름 성질)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "운동장 한가운데에 커다란 원을 반듯하게 그려야 하는데, 초대형 컵도 없고 컴퍼스도 없다면 말뚝과 끈만으로 어떻게 완벽한 원을 그릴 수 있을까?"
+          2) "지름이 \(8\text{ cm}\)인 원을 그려 달라고 했더니 민수가 컴퍼스를 \(8\text{ cm}\) 벌려서 그렸어. 민수가 그린 원의 지름은 과연 몇 \(\text{cm}\)가 되었을까?"
+          3) "종이를 동그랗게 오렸는데 컴퍼스 침 자국이 사라져서 원의 중심을 찾을 수 없네? 자를 쓰지 않고 종이접기만으로 중심을 찾는 방법은 없을까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"지름의 길이만큼 컴퍼스를 벌리는 치명적 실수"</em> (초3 원 단원 최다 오답!): "지름이 \(6\text{ cm}\)인 원"에서 컴퍼스를 \(6\text{ cm}\) 벌려 지름 \(12\text{ cm}\) 원을 그림. → <strong>처방</strong>: 칠판에 크게 <strong>"컴퍼스 다리 사이 = 반지름!"</strong>을 고정 게시하고, 문제가 '지름'으로 주어지면 즉시 빨간 펜으로 동그라미 친 뒤 "\(\div 2\)"를 적어 반지름으로 환산하는 1초 습관을 훈련시킨다.
+          ② <em>"중심을 지나지 않는 긴 선분(현)을 지름으로 착각"</em>: 원 위의 두 점을 이었으니 지름이라고 오해. → <strong>처방</strong>: 위 그림 4(`diameter4.svg`)처럼 한 점에서 출발하는 여러 선분을 자로 재어 보며, <strong>"① 원 위의 두 점을 잇고 ② 반드시 원의 중심을 지나는 선분"</strong> 두 조건을 모두 만족해야 지름임을 검증시킨다.
+          ③ <em>"지름은 가로·세로 \(2\)개(또는 \(4\)개)뿐이라고 생각"</em>: 그림에 그려진 선분만 세는 오개념. → <strong>처방</strong>: 위 그림 5(`diameter5.svg`)와 바퀴살 비유로 "바퀴살을 더 촘촘하게, 머리카락보다 가늘게 계속 끼워 넣을 수 있으니 셀 수 없이(무수히) 많다"는 무한의 감각을 연다.
+          ④ <em>"컴퍼스 조작 미숙으로 원이 어긋남"</em>: 컴퍼스 양쪽 다리를 움켜쥐고 돌려 폭이 좁아지거나, 종이 아래가 딱딱해 침이 미끄러짐. → <strong>처방</strong>: 교과서나 공책 여러 장을 밑에 깔아 침이 얕게 박히게 하고, 엄지와 검지로 꼭지(손잡이)만 비틀어 돌리거나, 처음에는 종이를 천천히 돌려 원을 그리는 보조 기법도 허용해 성공 경험을 먼저 준다.
+          ⑤ <em>"정사각형 안에 꼭 맞는 원에서 한 변의 길이를 반지름으로 착각"</em>: 한 변이 \(10\text{ cm}\)인 정사각형 안에 꼭 맞게 그린 원의 반지름을 \(10\text{ cm}\)라 오답. → <strong>처방</strong>: 원의 중심을 통과하는 가로·세로 지름을 그려 정사각형 한 변 = <strong>지름(\(10\text{ cm}\))</strong>, 따라서 반지름은 \(5\text{ cm}\)임을 시각적으로 일치시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] '압정 + 실 + 연필' 또는 누름핀과 띠종이로 원을 직접 그리며 <strong>"원 = 중심에서 같은 거리에 있는 점들의 모임"</strong>이라는 기하학적 본질을 손으로 체험 → [2단계] 오린 종이 원을 반으로 2번 접어 펼치기 → 접힌 선 2개(지름)가 만나는 점이 '원의 중심', 중심에서 끝까지가 '반지름', 끝에서 끝까지가 '지름'임을 한 방에 도출 → [3단계] 컴퍼스로 반지름 재기 → 원 그리기 → 같은 반지름으로 꽃무늬·연속 원 그리기로 확장한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          2-1 여러 가지 도형(원의 직관적 인식) · 3-1 평면도형(선분) ↔ <strong>[3-2 원(중심·반지름·지름·컴퍼스)]</strong> ↔ 5-2 합동과 대칭(지름은 원의 무수히 많은 대칭축) ↔ 6-2 원의 넓이(\(\text{원주} = \text{지름} \times \pi\), \(\text{넓이} = \text{반지름} \times \text{반지름} \times \pi\)) · 원기둥·원뿔·구 ↔ 중3 원의 성질(현·접선·원주각) ↔ 고1 원의 방정식 \((x-a)^2 + (y-b)^2 = r^2\).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          컴퍼스 수업 전 반드시 <strong>안전 교육</strong>(침을 친구 쪽으로 향하지 않기, 뚜껑/보호캡 씌우기)과 <strong>도구 점검</strong>(나사가 헐거워 다리가 흔들리는 컴퍼스는 교사가 드라이버로 미리 조여 주기!)이 필수다. 평가에서는 단순 "\(\text{반지름}=3\)일 때 지름은?" 같은 계산만 내지 말고, ① 두 원이 일부 겹쳐 있을 때 두 중심 사이의 거리 구하기 ② 정사각형·직사각형 안에 꼭 맞게 들어간 원의 반지름·지름 추론하기 ③ 컴퍼스만으로 두 선분 중 어느 것이 더 긴지 비교해 설명하기 같은 공간 추론 문항을 포함하라.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ======================================================================
+         4단원. 분수
+         ====================================================================== -->
     <h1>분수</h1>
     <div class="simple-box">
       <span style="font:bold 1.2em 'times new roman'">이전 단원</span>
       <ul>
-        <li> </li>
+        <li>3-1 분수와 소수: 전체 \(1\)개(연속량)를 똑같이 나누기(등분할), 전체-부분 분수 \(\frac{a}{b}\), 단위분수 \(\frac{1}{n}\), 동분모·단위분수의 크기 비교</li>
+        <li>3-1·3-2 나눗셈: 똑같이 묶음으로 나누기(등분제), 몫과 나머지</li>
       </ul>
     </div>
 
+    <h2>이산량(묶음)의 분수: 전체의 분수만큼은 얼마인가?</h2>
+    <p>
+      3-1에서는 피자 \(1\)판이나 색종이 \(1\)장처럼 하나로 이어진 <strong>연속량</strong>을 등분할해 분수를 배웠다. 3-2에서는 사과 \(6\)개, 구슬 \(12\)개처럼 여러 개가 모여 전체를 이루는 <strong>이산량(묶음)</strong>을 똑같이 나누어 분수로 나타낸다.
+    </p>
+    <ul>
+      <li><strong>전체의 분수만큼 구하기</strong> (예: 사과 \(12\)개의 \(\frac{3}{4}\)은 몇 개인가?):
+        <ol>
+          <li><strong>1단계 (분모만큼 똑같이 묶기)</strong>: 전체 \(12\)개를 똑같이 \(4\)묶음으로 나누면, \(1\)묶음(전체의 \(\frac{1}{4}\))은 \(12 \div 4 = 3\)개이다.</li>
+          <li><strong>2단계 (분자만큼 묶음 선택하기)</strong>: \(\frac{3}{4}\)은 \(\frac{1}{4}\)이 \(3\)묶음이므로 \(3 \times 3 = \mathbf{9}\)개이다.</li>
+        </ol>
+      </li>
+      <li><strong>부분을 전체의 분수로 나타내기</strong>:
+        <ul>
+          <li>구슬 \(12\)개 중 \(9\)개는 \(3\)개씩 \(4\)묶음으로 나누었을 때 \(3\)묶음이므로 전체의 <strong>\(\frac{3}{4}\)</strong>이다. (또는 \(1\)개씩 \(12\)묶음으로 보면 \(\frac{9}{12}\) — 5학년 약분·동치분수의 직관적 씨앗!)</li>
+          <li>길이 \(8\text{ cm}\) 색테이프에서 \(6\text{ cm}\)는 \(2\text{ cm}\)씩 \(4\)등분했을 때 \(3\)칸이므로 전체의 \(\frac{3}{4}\)이다.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="img-box">
+      <svg class="m32-svg-wrap" viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이산량 분수: 사과 12개를 4묶음으로 나누어 4분의 3이 9개임을 시각화">
+        <rect x="0" y="0" width="740" height="165" fill="#ffffff" rx="6"/>
+        <text x="20" y="24" font-size="14" font-weight="700" fill="#111827">이산량의 분수: 사과 12개의 3/4 구하기 (전체를 4묶음으로 등분할 → 그중 3묶음)</text>
+
+        <!-- 4묶음 상자 (3묶음 선택 강조, 1묶음 미선택) -->
+        <rect x="24" y="40" width="150" height="82" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <circle cx="62" cy="76" r="14" fill="#ef4444"/><circle cx="99" cy="76" r="14" fill="#ef4444"/><circle cx="136" cy="76" r="14" fill="#ef4444"/>
+        <text x="99" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">1/4 (3개)</text>
+
+        <rect x="190" y="40" width="150" height="82" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <circle cx="228" cy="76" r="14" fill="#ef4444"/><circle cx="265" cy="76" r="14" fill="#ef4444"/><circle cx="302" cy="76" r="14" fill="#ef4444"/>
+        <text x="265" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">1/4 (3개)</text>
+
+        <rect x="356" y="40" width="150" height="82" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <circle cx="394" cy="76" r="14" fill="#ef4444"/><circle cx="431" cy="76" r="14" fill="#ef4444"/><circle cx="468" cy="76" r="14" fill="#ef4444"/>
+        <text x="431" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">1/4 (3개)</text>
+
+        <rect x="522" y="40" width="150" height="82" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="560" cy="76" r="14" fill="#fca5a5"/><circle cx="597" cy="76" r="14" fill="#fca5a5"/><circle cx="634" cy="76" r="14" fill="#fca5a5"/>
+        <text x="597" y="114" text-anchor="middle" font-size="12" fill="#6b7280">나머지 1/4 (3개)</text>
+
+        <!-- 하단 중괄호/요약 -->
+        <path d="M 28 130 L 28 138 L 502 138 L 502 130" fill="none" stroke="#b45309" stroke-width="2"/>
+        <text x="265" y="156" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">12의 3/4 = (12 ÷ 4) × 3 = 3 × 3 = 9개</text>
+      </svg>
+      <span class="caption">이산량(묶음)에서 분수만큼의 양 구하기: 12의 3/4 = 9</span>
+    </div>
+
+    <h2>진분수, 가분수, 자연수, 대분수의 분류</h2>
+    <table class="striped last-td-left">
+      <caption>분수의 종류와 핵심 구분 기준</caption>
+      <thead>
+        <tr>
+          <th>종류</th>
+          <th>정의</th>
+          <th>크기 범위</th>
+          <th>예시 및 읽기</th>
+          <th>필수 주의점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>진분수</strong></td>
+          <td>분자가 분모보다 <strong>작은</strong> 분수</td>
+          <td>\(1\)보다 작다 (\(&lt; 1\))</td>
+          <td>\(\frac{1}{4}, \frac{2}{4}, \frac{3}{4}\)</td>
+          <td>단위분수(\(\frac{1}{2}, \frac{1}{3}, \dots\))는 모두 진분수이다.</td>
+        </tr>
+        <tr>
+          <td><strong>가분수</strong></td>
+          <td>분자가 분모와 <strong>같거나 분모보다 큰</strong> 분수</td>
+          <td>\(1\) 이상 (\(\ge 1\))</td>
+          <td>\(\frac{4}{4}, \frac{5}{4}, \frac{8}{4}, \frac{11}{4}\)</td>
+          <td><strong>\(\frac{4}{4} = 1\), \(\frac{8}{4} = 2\)처럼 분자와 분모가 같거나 배수인 분수도 가분수</strong>이다!</td>
+        </tr>
+        <tr>
+          <td><strong>자연수</strong></td>
+          <td>\(1, 2, 3, \dots\)처럼 물건을 세는 수</td>
+          <td>\(1, 2, 3, \dots\)</td>
+          <td>\(1 (= \frac{4}{4}), \; 2 (= \frac{8}{4})\)</td>
+          <td>모든 자연수는 분모와 분자의 관계로 가분수 표기가 가능하다.</td>
+        </tr>
+        <tr>
+          <td><strong>대분수</strong></td>
+          <td><strong>자연수</strong>와 <strong>진분수</strong>의 합으로 이루어진 분수</td>
+          <td>\(1\)보다 크다 (\(&gt; 1\))</td>
+          <td>\(1\frac{3}{4}\) ('일과 사분의 삼')</td>
+          <td>\(1\frac{5}{4}\)처럼 자연수 뒤에 <strong>가분수</strong>가 붙은 형태는 대분수가 아니다! (\(2\frac{1}{4}\)로 고쳐야 대분수)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg class="m32-svg-wrap" viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="0부터 3까지 수직선 위쪽 가분수와 아래쪽 진분수·자연수·대분수의 1대1 대응">
+        <rect x="0" y="0" width="740" height="165" fill="#ffffff" rx="6"/>
+        <text x="20" y="22" font-size="13.5" font-weight="700" fill="#111827">수직선으로 한눈에 보는 진분수 · 가분수 · 자연수 · 대분수 (단위분수 1/4 간격)</text>
+
+        <!-- 수직선 본체: 0=40, 3=700 => 1당 220px, 1/4당 55px -->
+        <line x1="35" y1="90" x2="715" y2="90" stroke="#111827" stroke-width="2.4"/>
+
+        <!-- 진분수 영역 표시 -->
+        <rect x="40" y="84" width="220" height="12" fill="#dbeafe" opacity="0.7"/>
+        <!-- 가분수/대분수 영역 표시 -->
+        <rect x="260" y="84" width="440" height="12" fill="#d1fae5" opacity="0.65"/>
+
+        <!-- 눈금 0 ~ 12 (55px 간격) -->
+        <!-- 0, 1, 2, 3 큰 눈금 -->
+        <line x1="40" y1="74" x2="40" y2="106" stroke="#111827" stroke-width="2.5"/>
+        <line x1="260" y1="74" x2="260" y2="106" stroke="#dc2626" stroke-width="2.5"/>
+        <line x1="480" y1="74" x2="480" y2="106" stroke="#dc2626" stroke-width="2.5"/>
+        <line x1="700" y1="74" x2="700" y2="106" stroke="#dc2626" stroke-width="2.5"/>
+
+        <!-- 작은 눈금 -->
+        <line x1="95" y1="80" x2="95" y2="100" stroke="#4b5563" stroke-width="1.5"/>
+        <line x1="150" y1="80" x2="150" y2="100" stroke="#4b5563" stroke-width="1.5"/>
+        <line x1="205" y1="80" x2="205" y2="100" stroke="#4b5563" stroke-width="1.5"/>
+        <line x1="315" y1="80" x2="315" y2="100" stroke="#047857" stroke-width="1.5"/>
+        <line x1="370" y1="80" x2="370" y2="100" stroke="#047857" stroke-width="1.5"/>
+        <line x1="425" y1="80" x2="425" y2="100" stroke="#047857" stroke-width="1.5"/>
+        <line x1="535" y1="80" x2="535" y2="100" stroke="#047857" stroke-width="1.5"/>
+        <line x1="590" y1="80" x2="590" y2="100" stroke="#047857" stroke-width="1.5"/>
+        <line x1="645" y1="80" x2="645" y2="100" stroke="#047857" stroke-width="1.5"/>
+
+        <!-- 위쪽: 1/4의 개수 (진분수 & 가분수) -->
+        <text x="95" y="64" text-anchor="middle" font-size="11.5" fill="#1d4ed8">1/4</text>
+        <text x="150" y="64" text-anchor="middle" font-size="11.5" fill="#1d4ed8">2/4</text>
+        <text x="205" y="64" text-anchor="middle" font-size="11.5" fill="#1d4ed8">3/4</text>
+        <text x="260" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">4/4</text>
+        <text x="315" y="64" text-anchor="middle" font-size="11.5" fill="#047857">5/4</text>
+        <text x="370" y="64" text-anchor="middle" font-size="11.5" fill="#047857">6/4</text>
+        <text x="425" y="64" text-anchor="middle" font-size="11.5" fill="#047857">7/4</text>
+        <text x="480" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">8/4</text>
+        <text x="535" y="64" text-anchor="middle" font-size="11.5" fill="#047857">9/4</text>
+        <text x="590" y="64" text-anchor="middle" font-size="11.5" fill="#047857">10/4</text>
+        <text x="645" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">11/4</text>
+        <text x="700" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">12/4</text>
+
+        <!-- 아래쪽: 자연수 & 대분수 -->
+        <text x="40" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">0</text>
+        <text x="150" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">진분수 (&lt;1)</text>
+        <text x="260" y="124" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">1</text>
+        <text x="315" y="124" text-anchor="middle" font-size="11.5" fill="#047857">1과 1/4</text>
+        <text x="370" y="124" text-anchor="middle" font-size="11.5" fill="#047857">1과 2/4</text>
+        <text x="425" y="124" text-anchor="middle" font-size="11.5" fill="#047857">1과 3/4</text>
+        <text x="480" y="124" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">2</text>
+        <text x="535" y="124" text-anchor="middle" font-size="11.5" fill="#047857">2와 1/4</text>
+        <text x="590" y="124" text-anchor="middle" font-size="11.5" fill="#047857">2와 2/4</text>
+        <text x="645" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">2와 3/4</text>
+        <text x="700" y="124" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">3</text>
+
+        <!-- 강조 점 (11/4 = 2와 3/4) -->
+        <circle cx="645" cy="90" r="5.5" fill="#7c3aed"/>
+        <text x="480" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">가분수 11/4 = 대분수 2와 3/4 (11 ÷ 4 = 2 ··· 3 → 4/4가 2번 들어가고 3/4 남음)</text>
+      </svg>
+      <span class="caption">수직선에서 가분수와 자연수·대분수의 완벽한 1:1 대응</span>
+    </div>
+
+    <h2>대분수 ↔ 가분수 변환과 동분모 분수 크기 비교</h2>
+    <ul>
+      <li><strong>대분수 → 가분수 바꾸기</strong>: 자연수 \(1\)은 \(\frac{\text{분모}}{\text{분모}}\)이므로, 자연수 부분을 단위분수로 쪼개어 분자에 합한다.
+        <blockquote>
+          $$2\frac{3}{4} = \underbrace{\frac{4}{4} + \frac{4}{4}}_{2} + \frac{3}{4} = \frac{4 \times 2 + 3}{4} = \frac{11}{4}$$
+        </blockquote>
+      </li>
+      <li><strong>가분수 → 대분수(또는 자연수) 바꾸기</strong>: 2단원 나눗셈을 그대로 활용한다! 분자를 분모로 나누어 <strong>몫은 자연수</strong>, <strong>나머지는 새 분자</strong>가 된다.
+        <blockquote>
+          $$\frac{11}{4} \;\Longrightarrow\; 11 \div 4 = 2 \cdots 3 \;\Longrightarrow\; 2\frac{3}{4}, \qquad \frac{8}{4} \;\Longrightarrow\; 8 \div 4 = 2 \;\text{(자연수)}$$
+        </blockquote>
+      </li>
+      <li><strong>분모가 같은 분수의 크기 비교 (진분수·가분수·대분수 혼합)</strong>:
+        <ul>
+          <li>대분수끼리: 자연수 부분을 먼저 비교하고, 자연수가 같으면 진분수 부분의 분자를 비교한다. (예: \(2\frac{1}{5} &gt; 1\frac{4}{5}\), \(2\frac{3}{5} &gt; 2\frac{1}{5}\))</li>
+          <li>가분수와 대분수 비교: <strong>두 분수를 모두 가분수</strong>로 고치거나 <strong>모두 대분수</strong>로 통일한 뒤 비교한다. (예: \(\frac{11}{4}\) vs \(2\frac{1}{4}\) → \(\frac{11}{4} = 2\frac{3}{4} &gt; 2\frac{1}{4}\))</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="m32-example">
+      <div class="m32-example-title">예제 4-1. 이산량 분수 및 가분수·대분수 혼합 비교</div>
+      <p><strong>문제</strong>: (1) 딸기 \(15\)개 중 \(\frac{2}{5}\)를 먹었다면 남은 딸기는 몇 개인가? (2) \(\frac{13}{4}\), \(3\frac{2}{4}\), \(3\), \(\frac{11}{4}\)을 큰 수부터 차례대로 쓰시오.</p>
+      <ol>
+        <li><strong>(1) 이산량 분수 문장제</strong>: \(15\)를 \(5\)묶음으로 나누면 \(1\)묶음(\(\frac{1}{5}\))은 \(15 \div 5 = 3\)개. 먹은 양은 \(\frac{2}{5}\)이므로 \(3 \times 2 = 6\)개 → 남은 딸기는 \(15 - 6 = \mathbf{9}\)개. (또는 남은 부분이 전체의 \(\frac{3}{5}\)이므로 \(3 \times 3 = 9\)개!)</li>
+        <li><strong>(2) 대분수 통일 비교</strong>: \(\frac{13}{4} = 3\frac{1}{4}\), \(3\frac{2}{4}\), \(3 = \frac{12}{4}\), \(\frac{11}{4} = 2\frac{3}{4}\). 자연수와 진분수를 비교하면 큰 수부터 <strong>\(3\frac{2}{4} &gt; \frac{13}{4} &gt; 3 &gt; \frac{11}{4}\)</strong>.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 분수 (이산량 묶음, 단위분수, 가분수/대분수 변환)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "3-1에서는 피자 \(1\)판을 잘라 \(\frac{1}{4}\)을 만들었는데, 이번에는 귤이 \(12\)개나 있네? 귤을 칼로 자르지 않고도 \(12\)개의 \(\frac{1}{4}\)을 만들 수 있을까?"
+          2) "피자 \(1\)판을 \(4\)조각으로 나눈 \(\frac{1}{4}\) 조각이 \(5\)개 모이면 \(\frac{5}{4}\)가 되네! \(1\)보다 큰 수도 분수로 쓸 수 있을까? 그걸 '한 판과 \(\frac{1}{4}\)판'으로 말하면 어떻게 될까?"
+          3) "\(\frac{4}{4}\)는 자연수 \(1\)과 크기가 똑같은데, 진분수일까 가분수일까? \(1\frac{5}{4}\)은 대분수라고 부를 수 있을까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"이산량 분수에서 '전체의 \(\frac{1}{4}\)'을 무조건 '1개'로 착각"</em>: 사과 \(8\)개의 \(\frac{1}{4}\)을 \(1\)개라 답하거나, \(8\)개 중 \(2\)개를 색칠한 그림을 보고 색칠:비색칠로 \(\frac{2}{6}\)이라 오답. → <strong>처방</strong>: 바둑돌 \(8\)개를 먼저 \(4\)개의 점선 울타리로 똑같이 묶어 보게 한 뒤 "울타리 \(4\)개 중 \(1\)울타리 안에 몇 개가 들어 있나?(\(2\)개!)"를 체험시켜 <strong>'1개'와 '1묶음'을 분리</strong>시킨다.
+          ② <em>"\(\frac{4}{4}\)는 진분수도 가분수도 아니라고 생각"</em>: 가분수를 "분자가 분모보다 큰 수"로만 좁게 외움. → <strong>처방</strong>: 가분수 정의의 <strong>"같거나 큰"</strong>에 형광펜을 긋고, 수직선에서 \(1\)의 위치(\(\frac{4}{4}\))부터 오른쪽 전체가 가분수 영역임을 시각적으로 각인시킨다.
+          ③ <em>"대분수 → 가분수 변환 공식 오적용"</em>: \(2\frac{3}{4}\)을 \(\frac{2+3}{4} = \frac{5}{4}\) 또는 \(\frac{2 \times 3 + 4}{4}\)로 공식만 뒤섞어 외움. → <strong>처방</strong>: 공식(\(\text{분모}\times\text{자연수}+\text{분자}\))을 첫 차시부터 암기시키지 말고, 반드시 <strong>"피자 \(2\)판을 각각 \(4\)조각씩 자르면 몇 조각?(\(8\)조각!) 거기에 낱개 \(3\)조각 더하면 총 \(11\)조각!"</strong>이라는 그림·단위분수 세기를 3일 이상 충분히 거친 뒤 규칙으로 공식화한다.
+          ④ <em>"\(1\frac{5}{4}\)을 대분수로 인정"</em>: 자연수와 분수가 붙어 있으니 대분수라 착각. → <strong>처방</strong>: "대분수의 분수 자리는 반드시 \(1\)보다 작은 <strong>진분수</strong>만 들어갈 수 있다(\(\frac{5}{4}\) 안에 숨어 있는 \(1\)을 자연수 방으로 올려 보내 \(2\frac{1}{4}\)로 정리해야 한다!)"고 명확히 구분한다.
+          ⑤ <em>"\(12\)의 \(\frac{3}{4}\)을 구할 때 분모가 아니라 분자 \(3\)으로 나눔"</em>: \(12 \div 3 = 4\)로 잘못 시작. → <strong>처방</strong>: "분모 = 몇 묶음으로 나눌지 결정하는 수(\(\div 4\)), 분자 = 그중 몇 묶음을 가져갈지 결정하는 수(\(\times 3\))"의 역할을 매번 화살표로 표시하게 한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 바둑돌 묶음 나누기로 이산량 분수(\(12\)의 \(\frac{3}{4} = 9\))와 3-1 연속량 분수의 공통점('전체를 분모만큼 등분할') 연결 → [2단계] 칠판 가득 \(0 \sim 3\) 수직선을 길게 그리고, \(\frac{1}{4}\) 블록을 하나씩 오른쪽으로 붙이며 <strong>위쪽에는 \(\frac{1}{4}, \frac{2}{4}, \dots, \frac{12}{4}\)</strong>를, <strong>아래쪽에는 \(1, 1\frac{1}{4}, \dots, 3\)</strong>을 동시에 판서 → [3단계] 위아래 같은 지점에 서 있는 \(\frac{11}{4}\)과 \(2\frac{3}{4}\)을 가리키며 "같은 수의 두 가지 표현!"을 선언하고, 2단원 나눗셈(\(11 \div 4 = 2 \cdots 3\))과 직결시켜 대분수↔가분수 변환을 완성한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          3-1 분수(연속량 전체-부분, 단위분수) · 3-2 나눗셈(몫과 나머지) ↔ <strong>[3-2 분수(이산량 분수, 진·가·대분수 변환·비교)]</strong> ↔ 4-1 동분모 분수의 덧셈·뺄셈(대분수 받아올림·받아내림의 핵심 선수!) ↔ 5-1 약분과 통분 ↔ 5-2 분수의 곱셈(\(12 \times \frac{3}{4}\)은 바로 3-2 "\(12\)의 \(\frac{3}{4}\)"의 기호화!).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 3-2에서는 동분모 분수의 덧셈·뺄셈은 아직 다루지 않으므로(4-1로 연계), 연산을 선행하기보다 <strong>① 단위분수 세기(\(\frac{11}{4}\)은 \(\frac{1}{4}\)이 \(11\)개) ② 이산량 문장제("남은 양"을 묻는 2단계 문제 포함) ③ 수직선 위에 가분수와 대분수 함께 찍기</strong>를 깊이 다져라. 특히 "사탕 \(16\)개의 \(\frac{1}{4}\)과 사탕 \(20\)개의 \(\frac{1}{5}\) 중 어느 것이 더 많은가?"(둘 다 \(4\)개로 같다!) 같은 비교 문항은 전체가 다를 때 분수의 실제 양이 달라짐을 깨닫게 하는 최고의 사고력 문항이다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ======================================================================
+         5단원. 들이와 무게
+         ====================================================================== -->
     <h1>들이와 무게</h1>
     <div class="simple-box">
       <span style="font:bold 1.2em 'times new roman'">이전 단원</span>
       <ul>
-        <li> </li>
+        <li>1-1 비교하기: 많다/적다(들이 직관), 무겁다/가볍다(무게 직관) 직접 비교</li>
+        <li>2-1·2-2·3-1 길이 재기: 임의 단위 → 보편 단위(\(\text{mm}, \text{cm}, \text{m}, \text{km}\)), \(1\text{ km} = 1000\text{ m}\), 어림하기</li>
       </ul>
     </div>
 
+    <h2>들이의 개념, 단위(\(\text{L}\), \(\text{mL}\)), 덧셈과 뺄셈</h2>
+    <ul>
+      <li><strong>들이(Capacity)란?</strong>: 그릇 안에 물이나 주스 등을 <strong>가득 담을 수 있는 양</strong>. (그릇의 높이만 보고 판단할 수 없다 — 좁고 높은 병보다 넓고 낮은 냄비가 들이가 더 클 수 있다!)</li>
+      <li><strong>들이 비교의 3단계</strong>: ① 직접 비교(한 그릇에 가득 채운 물을 다른 그릇에 옮겨 붓기) → ② 임의 단위(같은 작은 컵으로 몇 번 담기는지 세기) → ③ 보편 단위(눈금이 있는 비커·눈금실린더로 측정).</li>
+      <li><strong>들이의 보편 단위</strong>:
+        <ul>
+          <li><strong>\(\text{L}\)(리터)</strong>와 <strong>\(\text{mL}\)(밀리리터)</strong>: <strong>\(1\text{ L} = 1000\text{ mL}\)</strong></li>
+          <li>단명수 ↔ 복명수 변환: \(2\text{ L } 350\text{ mL} = 2350\text{ mL}\), \(4080\text{ mL} = 4\text{ L } 80\text{ mL}\).</li>
+          <li><span class="m32-badge m32-badge-warn">0 누락 주의</span> \(1\text{ L } 50\text{ mL} = \mathbf{1050\text{ mL}}\) (\(150\text{ mL}\) 아님!), \(2\text{ L } 5\text{ mL} = \mathbf{2005\text{ mL}}\).</li>
+        </ul>
+      </li>
+      <li><strong>들이의 덧셈과 뺄셈</strong>: \(\text{L}\)는 \(\text{L}\)끼리, \(\text{mL}\)는 \(\text{mL}\)끼리 계산하며, <strong>\(1000\text{ mL} = 1\text{ L}\)</strong>로 받아올림·받아내림한다.
+        <blockquote>
+          $$1\text{ L } 700\text{ mL} + 2\text{ L } 600\text{ mL} = 3\text{ L } 1300\text{ mL} = 4\text{ L } 300\text{ mL}$$
+          $$3\text{ L } 200\text{ mL} - 1\text{ L } 500\text{ mL} = 2\text{ L } 1200\text{ mL} - 1\text{ L } 500\text{ mL} = 1\text{ L } 700\text{ mL}$$
+        </blockquote>
+      </li>
+    </ul>
+
+    <h2>무게의 개념, 단위(\(\text{g}\), \(\text{kg}\), \(\text{t}\)), 저울 눈금 읽기</h2>
+    <ul>
+      <li><strong>무게란?</strong>: 물체의 무거운 정도. <strong>겉보기 크기(부피)가 크다고 무조건 무거운 것이 아니다!</strong> (예: 큰 스티로폼 상자보다 작은 쇠구슬이 훨씬 무겁다.)</li>
+      <li><strong>무게의 보편 단위</strong>:
+        <ul>
+          <li><strong>\(\text{g}\)(그램)</strong>, <strong>\(\text{kg}\)(킬로그램)</strong>, <strong>\(\text{t}\)(톤)</strong></li>
+          <li>핵심 관계: <strong>\(1\text{ kg} = 1000\text{ g}\)</strong>, <strong>\(1\text{ t} = 1000\text{ kg}\)</strong></li>
+          <li>단명수 ↔ 복명수 변환: \(3\text{ kg } 40\text{ g} = 3040\text{ g}\), \(2500\text{ kg} = 2\text{ t } 500\text{ kg}\).</li>
+        </ul>
+      </li>
+      <li><strong>저울 눈금 읽기 절대 수칙</strong>:
+        <ol>
+          <li>바늘이 아무것도 올리지 않았을 때 <strong>\(0\)</strong>을 가리키는지(영점 조절) 먼저 확인한다.</li>
+          <li>큰 눈금 사이(예: \(0 \sim 1\text{ kg}\))가 몇 칸으로 나뉘어 있는지 세어 <strong>작은 눈금 \(1\)칸의 값</strong>을 먼저 구한다. (예: \(1000\text{ g}\)이 \(10\)칸이면 \(1\)칸 = \(100\text{ g}\), \(5\)칸이면 \(1\)칸 = \(200\text{ g}\), \(20\)칸이면 \(1\)칸 = \(50\text{ g}\))</li>
+          <li>바늘이 가리키는 눈금을 읽는다.</li>
+        </ol>
+      </li>
+      <li><strong>무게의 덧셈과 뺄셈</strong>: \(\text{kg}\)은 \(\text{kg}\)끼리, \(\text{g}\)은 \(\text{g}\)끼리 계산하며, <strong>\(1000\text{ g} = 1\text{ kg}\)</strong>로 받아올림·받아내림한다.
+        <blockquote>
+          $$2\text{ kg } 800\text{ g} + 1\text{ kg } 550\text{ g} = 3\text{ kg } 1350\text{ g} = 4\text{ kg } 350\text{ g}$$
+          $$4\text{ kg } 100\text{ g} - 1\text{ kg } 650\text{ g} = 3\text{ kg } 1100\text{ g} - 1\text{ kg } 650\text{ g} = 2\text{ kg } 450\text{ g}$$
+        </blockquote>
+      </li>
+    </ul>
+
+    <h2>생활 양감 기준물 &amp; 길이·들이·무게 1000진 단위 체계</h2>
+    <table class="striped last-td-left">
+      <caption>어림하기를 위한 들이(\(\text{L}, \text{mL}\))와 무게(\(\text{g}, \text{kg}, \text{t}\)) 생활 기준물</caption>
+      <thead>
+        <tr>
+          <th>영역</th>
+          <th>단위와 크기</th>
+          <th>생활 속 대표 기준물 (양감 앵커)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="3"><strong>들이</strong></td>
+          <td>\(1\text{ mL} \sim 10\text{ mL}\)</td>
+          <td>스포이드 \(1\)방울(약 \(0.05\text{ mL}\)), 약국 시럽 계량컵 눈금 \(5\text{ mL}\)(티스푼 \(1\)술)</td>
+        </tr>
+        <tr>
+          <td>\(65\text{ mL} \sim 500\text{ mL}\)</td>
+          <td>요구르트 \(1\)병(약 \(65\text{ mL}\)), 급식 작은 우유팩(\(200\text{ mL}\)), 작은 생수병(\(500\text{ mL}\))</td>
+        </tr>
+        <tr>
+          <td>\(1\text{ L} \sim 2\text{ L}\)</td>
+          <td>큰 우유팩(\(1\text{ L}\)), 큰 생수병(\(2\text{ L}\)), 찜통·냄비(\(3 \sim 5\text{ L}\))</td>
+        </tr>
+        <tr>
+          <td rowspan="4"><strong>무게</strong></td>
+          <td>\(1\text{ g} \sim 10\text{ g}\)</td>
+          <td>종이 클립 \(1\)개(약 \(1\text{ g}\)), \(100\)원 동전 \(1\)개(약 \(5.4\text{ g}\)), 연필 \(1\)자루(약 \(6\text{ g}\))</td>
+        </tr>
+        <tr>
+          <td>\(100\text{ g} \sim 500\text{ g}\)</td>
+          <td>귤·달걀 \(1\)개(약 \(60 \sim 100\text{ g}\)), 스마트폰(약 \(200\text{ g}\)), 수학 교과서(약 \(400 \sim 500\text{ g}\))</td>
+        </tr>
+        <tr>
+          <td>\(1\text{ kg} \sim 30\text{ kg}\)</td>
+          <td><strong>생수 \(1\text{ L}\)의 물 무게(약 \(1\text{ kg}\))</strong>, 쌀 한 포대(\(10\text{ kg}\) 또는 \(20\text{ kg}\)), 초등 3학년 몸무게(약 \(30\text{ kg}\))</td>
+        </tr>
+        <tr>
+          <td>\(1\text{ t}\) 이상</td>
+          <td>승용차 \(1\)대(약 \(1.5 \sim 2\text{ t}\)), 아프리카코끼리 \(1\)마리(약 \(5\text{ t}\)), 시내버스(약 \(10\text{ t}\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="striped">
+      <caption>3학년 단위 접두사 통합표: m(밀리 = 1/1000) · k(킬로 = 1000배)</caption>
+      <thead>
+        <tr>
+          <th>측정량</th>
+          <th>\(\frac{1}{1000}\) (m: 밀리)</th>
+          <th>기본 단위</th>
+          <th>\(1000\)배 (k: 킬로)</th>
+          <th>\(1000 \times 1000\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>길이 (3-1)</strong></td>
+          <td>\(\text{mm}\) (\(1000\text{ mm} = 1\text{ m}\))</td>
+          <td>\(\text{m}\)</td>
+          <td>\(\text{km}\) (\(1\text{ km} = 1000\text{ m}\))</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td><strong>들이 (3-2)</strong></td>
+          <td>\(\text{mL}\) (\(1000\text{ mL} = 1\text{ L}\))</td>
+          <td>\(\text{L}\)</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td><strong>무게 (3-2)</strong></td>
+          <td>-</td>
+          <td>\(\text{g}\)</td>
+          <td>\(\text{kg}\) (\(1\text{ kg} = 1000\text{ g}\))</td>
+          <td>\(\text{t}\) (\(1\text{ t} = 1000\text{ kg}\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="m32-example">
+      <div class="m32-example-title">예제 5-1. 그릇의 무게 빼기와 들이·무게 단위 변환 문장제</div>
+      <p><strong>문제</strong>: (1) 바구니에 사과를 담아 저울에 쟀더니 \(2\text{ kg } 150\text{ g}\)이 나왔다. 빈 바구니의 무게가 \(480\text{ g}\)이라면 사과만의 무게는 얼마인가? (2) \(2\text{ L}\) 물통에 든 물에서 \(350\text{ mL}\)짜리 컵으로 \(3\)컵을 따라 마셨다. 남은 물은 몇 \(\text{mL}\)인가?</p>
+      <ol>
+        <li><strong>(1) 사과만의 무게</strong>: \(2\text{ kg } 150\text{ g} - 480\text{ g}\). \(150\text{ g}\)에서 \(480\text{ g}\)을 못 빼므로 \(1\text{ kg} = 1000\text{ g}\)을 받아내리면 \(1\text{ kg } 1150\text{ g} - 480\text{ g} = \mathbf{1\text{ kg } 670\text{ g}}\) (\(= 1670\text{ g}\)).</li>
+        <li><strong>(2) 남은 물의 들이</strong>:
+          <ul>
+            <li>마신 물의 양: \(350 \times 3 = 1050\text{ mL}\) (\(= 1\text{ L } 50\text{ mL}\)).</li>
+            <li>남은 물의 양: \(2\text{ L} = 2000\text{ mL}\)이므로 \(2000 - 1050 = \mathbf{950\text{ mL}}\).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 들이와 무게 (L·mL, g·kg 양감 기르기와 단위 변환)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "여기에 키가 크고 날씬한 컵과 키가 작고 뚱뚱한 그릇이 있어. 겉보기엔 키 큰 컵이 더 많이 들어갈 것 같은데, 정말일까? 눈대중 말고 확실히 증명할 방법은?"
+          2) "커다란 빈 택배 상자(또는 스티로폼)와 조그마한 물병 중 어느 쪽이 더 무거울까? '크기가 크다 = 무겁다'는 언제 틀릴까?"
+          3) "3-1에서 \(1\text{ km} = 1000\text{ m}\)를 배웠는데, 오늘 배운 \(1\text{ kg} = 1000\text{ g}\), \(1\text{ L} = 1000\text{ mL}\)에서 알파벳 <code>k</code>와 <code>m</code>은 공통으로 어떤 비밀을 담고 있을까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"높이=들이, 크기=무게로 착각"</em>(피아제 보존 개념 잔여 오류): 좁고 높은 컵의 물이 더 많다고 보거나, 큰 물체가 무조건 더 무겁다고 단정. → <strong>처방</strong>: 색소 탄 물 \(200\text{ mL}\)를 좁은 실린더에서 넓은 비커로 직접 옮겨 붓는 시연과, 같은 크기의 두 불투명 통(한쪽은 솜, 한쪽은 쌀/모래)을 양손에 들어 보는 체험으로 '겉모양의 함정'을 단번에 깬다.
+          ② <em>"단위 변환 시 가운데 \(0\) 누락"</em>(\(1\text{ L } 50\text{ mL} = 150\text{ mL}\), \(3\text{ kg } 8\text{ g} = 38\text{ g}\)): 3-1의 `km→m`와 동일한 최고 빈출 실수! → <strong>처방</strong>: "\(\text{mL}\)와 \(\text{g}\) 방은 언제나 <strong>세 자리(\(\square\square\square\)) 방</strong>"임을 강조해 \(1\text{ L } \underline{050}\text{ mL} = 1050\text{ mL}\)처럼 빈 앞자리에 \(0\)을 먼저 채우는 습관을 들인다.
+          ③ <em>"저울 작은 눈금 \(1\)칸을 무조건 \(100\text{ g}\)(또는 \(10\text{ g}\))으로 고정 오독"</em>: 눈금 간격이 \(5\)칸(\(200\text{ g}\))이나 \(20\)칸(\(50\text{ g}\))인 저울에서 전부 틀림. → <strong>처방</strong>: 저울 문제를 풀기 전 <strong>"1단계: 0과 1 kg 사이에 몇 칸인지 세어 \(1000 \div \text{칸 수}\)를 먼저 적기"</strong>를 의무화한다.
+          ④ <em>"들이(\(\text{L}, \text{mL}\))와 부피(\(\text{cm}^3\))·무게(\(\text{g}, \text{kg}\)) 단위 혼용"</em>: "우유 \(200\text{ g}\)" 또는 "수박 \(5\text{ L}\)"처럼 부적절한 단위를 선택. → <strong>처방</strong>: 들이는 '그릇에 담기는 액체의 공간', 무게는 '지구(저울)가 아래로 잡아당기는 무거운 정도'로 구분하되, "순수한 물 \(1\text{ L}\)의 무게가 딱 \(1\text{ kg}\)"이라는 신기한 연결고리를 소개하면 두 양감이 함께 단단해진다!
+          ⑤ <em>"1000진 받아내림을 100진으로 착각"</em>(\(3\text{ kg } 200\text{ g} - 1\text{ kg } 500\text{ g}\)에서 \(1\text{ kg}\)을 \(100\text{ g}\)으로 내림). → <strong>처방</strong>: 시간(60진) vs 길이·들이·무게(1000진)의 받아내림 단위를 칠판 상단에 비교해 적어 혼동을 막는다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 교실에 실제 기준물 세트(급식 우유팩 \(200\text{ mL}\), 큰 우유팩 \(1\text{ L}\), 생수병 \(500\text{ mL}\)·\(2\text{ L}\), 클립 \(1\text{ g}\), \(1\text{ kg}\) 모래주머니/생수 \(1\text{ L}\))를 준비해 <strong>'어림(손·눈) → 실측(비커·저울) → 오차 확인' 3단계 양감 게임</strong> 진행 → [2단계] "내 몸 기준 양감 사전" 만들기(내 필통 약 \(300\text{ g}\), 내 물병 약 \(500\text{ mL}\)) → [3단계] 칠판에 \(\text{km-m-mm}\), \(\text{L-mL}\), \(\text{t-kg-g}\)를 3줄로 정렬해 <strong>\(1000\)배(k)·\(\frac{1}{1000}\)(m)의 국제 단위계 질서</strong>를 통찰하게 한 뒤 복명수 덧셈·뺄셈으로 마무리한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          3-1 길이(\(\text{mm}, \text{km}\))·시간 ↔ <strong>[3-2 들이(\(\text{L}, \text{mL}\))와 무게(\(\text{g}, \text{kg}, \text{t}\))]</strong> ↔ 4-2 소수(\(1.5\text{ L} = 1500\text{ mL}\), \(2.35\text{ kg} = 2350\text{ g}\)) ↔ 6-1 직육면체의 부피와 겉넓이(\(1\text{ cm}^3 = 1\text{ mL}\), \(1000\text{ cm}^3 = 1\text{ L}\)로 들이와 부피가 전격 통합!) ↔ 초등 과학(용수철저울·질량·밀도).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          들이와 무게 단원의 핵심 목표는 단위 변환 암기가 아니라 <strong>양감(Magnitude Sense)</strong>이다! 실물 체험 없이 교과서 그림만 보고 수업하면 학생들은 "코끼리 무게 = \(5\text{ g}\)", "욕조 들이 = \(200\text{ mL}\)" 같은 말도 안 되는 답을 써도 이상함을 못 느낀다. 최소 1차시는 반드시 물 붓기·저울 재기 실측 수업을 확보하고, 평가에도 ① 적절한 단위 고르기 ② 저울 눈금 읽기(1칸 값 변형) ③ 바구니/물병의 빈 그릇 무게 빼기 문장제를 균형 있게 출제하라. (참고: <code>L</code>는 숫자 <code>1</code>과의 혼동을 막기 위해 대문자 <code>L</code>로 쓰는 것이 교과서 표준이다.)
+        </li>
+      </ul>
+    </details>
+
+    <!-- ======================================================================
+         6단원. 자료의 정리
+         ====================================================================== -->
     <h1>자료의 정리</h1>
     <div class="simple-box">
-      <span style="font:bold 1.2em 'times new roman'">이전 단원</span>
+      <span style="font:bold 1.2em 'times new roman'">이전 단원 &amp; 2022 개정 단원명 안내</span>
       <ul>
-        <li> </li>
+        <li>2-1 분류하기: 기준을 정하여 사물을 분류하고 개수 세기</li>
+        <li>2-2 표와 그래프: 조사한 자료를 표로 정리하고, \(1\)명당 <code>○</code>를 \(1\)개씩(일대일 대응) 그리는 기초 그래프</li>
+        <li><span class="m32-badge">2022 개정</span> 2022 개정 교육과정에서는 3-2 6단원의 명칭이 <strong>'자료와 그림그래프'</strong>로 구체화되었으며, 단순 그래프 그리기를 넘어 <strong>질문 설정 → 자료 수집 → 표·그래프 정리 → 해석 및 의사결정</strong>의 통계적 문제해결 과정을 강조한다.</li>
       </ul>
     </div>
+
+    <h2>자료 수집과 표로 정리하기</h2>
+    <ul>
+      <li><strong>통계적 문제해결 5단계</strong>: ① 탐구 질문 정하기(무엇을 알고 싶은가?) → ② 자료 수집(설문, 붙임딱지, 관찰, 인터넷·문헌 조사) → ③ <strong>표로 정리</strong>(바를 정(正)자 등으로 빠짐·중복 없이 세기) → ④ <strong>그림그래프로 표현</strong> → ⑤ 자료 해석 및 의사결정.</li>
+      <li><strong>표 작성 시 필수 확인 — 합계 검산</strong>: 각 항목의 수를 모두 더한 <strong>합계</strong>가 처음 조사한 전체 인원(또는 자료 수)과 정확히 일치하는지 반드시 확인해야 누락이나 중복을 막을 수 있다.</li>
+    </ul>
+
+    <h2>그림그래프의 원리: 일대일 대응에서 다대일 대응(단위 묶음)으로</h2>
+    <ul>
+      <li><strong>왜 그림그래프가 필요한가?</strong>: 2학년 때 배운 <code>○</code> 그래프는 \(1\)명마다 동그라미를 \(1\)개씩 그렸기 때문에 \(34\)명, \(250\)명처럼 수가 커지면 그리기 어렵고 세기도 불편하다. <strong>그림그래프</strong>는 <strong>큰 그림(\(10\)명 또는 \(100\)개)과 작은 그림(\(1\)명 또는 \(10\)개)</strong>처럼 그림의 크기에 따라 나타내는 수를 다르게 약속하여 큰 자료도 한눈에 알아보기 쉽게 표현한다.</li>
+      <li><strong>그림그래프 읽기 1순위 수칙</strong>: 그래프를 보자마자 가장 먼저 <strong>범례(그림 \(1\)개가 나타내는 수)</strong>를 확인해야 한다! 그림의 '개수'만 세고 크기를 무시하면 대소 비교를 완전히 틀리게 된다.</li>
+      <li><strong>그림그래프 그리기 4단계</strong>:
+        <ol>
+          <li>표의 수 크기를 보고 적절한 그림 단위 결정 (예: 두 자리 수면 \(10\)과 \(1\), 세 자리 수면 \(100\)·\(10\)·\(1\) 또는 \(100\)과 \(10\)).</li>
+          <li>그래프 오른쪽(또는 아래)에 <strong>범례</strong>를 명확히 표시.</li>
+          <li>각 항목의 수에 맞게 <strong>큰 그림부터 차례로</strong> 일정한 크기와 간격으로 그리기. (작은 그림이 \(10\)개 이상 쌓이면 반드시 큰 그림 \(1\)개로 바꾸어 그린다!)</li>
+          <li>자료의 내용이 드러나는 <strong>제목</strong> 붙이기.</li>
+        </ol>
+      </li>
+    </ul>
+
+    <table class="striped">
+      <caption>표 예시: 3학년 반별 한 달 도서 대출 권수</caption>
+      <thead>
+        <tr>
+          <th>반</th>
+          <th>1반</th>
+          <th>2반</th>
+          <th>3반</th>
+          <th>4반</th>
+          <th>합계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>대출 권수(권)</strong></td>
+          <td>\(34\)</td>
+          <td>\(28\)</td>
+          <td>\(42\)</td>
+          <td>\(16\)</td>
+          <td><strong>\(120\)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg class="m32-svg-wrap" viewBox="0 0 740 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3학년 반별 한 달 도서 대출 권수 그림그래프 예시">
+        <rect x="0" y="0" width="740" height="265" fill="#ffffff" rx="6"/>
+        <text x="370" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">3학년 반별 한 달 도서 대출 권수 (그림그래프)</text>
+
+        <!-- 표 테두리 -->
+        <rect x="24" y="42" width="520" height="202" fill="none" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="104" y1="42" x2="104" y2="244" stroke="#64748b" stroke-width="1.5"/>
+        <!-- 헤더 줄 -->
+        <rect x="24" y="42" width="520" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="104" y1="42" x2="104" y2="72" stroke="#64748b" stroke-width="1.5"/>
+        <text x="64" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">반</text>
+        <text x="324" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">대출 권수</text>
+
+        <!-- 가로 구분선 -->
+        <line x1="24" y1="115" x2="544" y2="115" stroke="#cbd5e1" stroke-width="1.2"/>
+        <line x1="24" y1="158" x2="544" y2="158" stroke="#cbd5e1" stroke-width="1.2"/>
+        <line x1="24" y1="201" x2="544" y2="201" stroke="#cbd5e1" stroke-width="1.2"/>
+
+        <!-- 1반: 34권 (큰 책 3, 작은 책 4) -->
+        <text x="64" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">1반</text>
+        <g transform="translate(122,79)">
+          <rect x="0" y="0" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="6" y1="0" x2="6" y2="30" stroke="#93c5fd" stroke-width="1.5"/><text x="16" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+          <rect x="36" y="0" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="42" y1="0" x2="42" y2="30" stroke="#93c5fd" stroke-width="1.5"/><text x="52" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+          <rect x="72" y="0" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="78" y1="0" x2="78" y2="30" stroke="#93c5fd" stroke-width="1.5"/><text x="88" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+          <!-- 작은 책 4 -->
+          <rect x="114" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="122" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="136" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="144" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="158" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="166" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="180" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="188" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+        </g>
+
+        <!-- 2반: 28권 (큰 책 2, 작은 책 8) -->
+        <text x="64" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">2반</text>
+        <g transform="translate(122,122)">
+          <rect x="0" y="0" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="6" y1="0" x2="6" y2="30" stroke="#93c5fd" stroke-width="1.5"/><text x="16" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+          <rect x="36" y="0" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="42" y1="0" x2="42" y2="30" stroke="#93c5fd" stroke-width="1.5"/><text x="52" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+          <!-- 작은 책 8 -->
+          <rect x="78" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="86" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="100" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="108" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="122" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="130" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="144" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="152" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="166" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="174" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="188" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="196" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="210" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="218" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="232" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="240" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+        </g>
+
+        <!-- 3반: 42권 (큰 책 4, 작은 책 2) -->
+        <text x="64" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">3반</text>
+        <g transform="translate(122,165)">
+          <rect x="0" y="0" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="6" y1="0" x2="6" y2="30" stroke="#93c5fd" stroke-width="1.5"/><text x="16" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+          <rect x="36" y="0" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="42" y1="0" x2="42" y2="30" stroke="#93c5fd" stroke-width="1.5"/><text x="52" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+          <rect x="72" y="0" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="78" y1="0" x2="78" y2="30" stroke="#93c5fd" stroke-width="1.5"/><text x="88" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+          <rect x="108" y="0" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="114" y1="0" x2="114" y2="30" stroke="#93c5fd" stroke-width="1.5"/><text x="124" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+          <!-- 작은 책 2 -->
+          <rect x="150" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="158" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="172" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="180" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+        </g>
+
+        <!-- 4반: 16권 (큰 책 1, 작은 책 6) -->
+        <text x="64" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">4반</text>
+        <g transform="translate(122,208)">
+          <rect x="0" y="0" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="6" y1="0" x2="6" y2="30" stroke="#93c5fd" stroke-width="1.5"/><text x="16" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+          <!-- 작은 책 6 -->
+          <rect x="42" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="50" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="64" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="72" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="86" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="94" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="108" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="116" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="130" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="138" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+          <rect x="152" y="10" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="160" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+        </g>
+
+        <!-- 오른쪽 범례 박스 -->
+        <rect x="562" y="42" width="156" height="145" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+        <text x="640" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">범례 (단위)</text>
+        <line x1="576" y1="76" x2="704" y2="76" stroke="#cbd5e1" stroke-width="1"/>
+        <rect x="582" y="90" width="26" height="30" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/><line x1="588" y1="90" x2="588" y2="120" stroke="#93c5fd" stroke-width="1.5"/><text x="598" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">10</text>
+        <text x="622" y="110" font-size="13" font-weight="700" fill="#1e3a8a">= 10권</text>
+
+        <rect x="587" y="138" width="16" height="20" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.1"/><text x="595" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">1</text>
+        <text x="622" y="153" font-size="13" font-weight="700" fill="#065f46">= 1권</text>
+
+        <!-- 핵심 주의 메모 -->
+        <rect x="562" y="196" width="156" height="48" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+        <text x="640" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">※ 그림 개수 함정 주의!</text>
+        <text x="640" y="233" text-anchor="middle" font-size="10.5" fill="#7f1d1d">2반(10개) &lt; 3반(6개)!</text>
+      </svg>
+      <span class="caption">큰 그림(10권)과 작은 그림(1권)을 이용한 그림그래프 예시</span>
+    </div>
+
+    <h2>표와 그림그래프의 장단점 비교</h2>
+    <table class="striped last-td-left">
+      <caption>표 vs 그림그래프 특징 비교</caption>
+      <thead>
+        <tr>
+          <th>표현 방식</th>
+          <th>가장 큰 장점</th>
+          <th>상대적 한계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>표</strong></td>
+          <td>각 항목의 <strong>정확한 수치</strong>와 <strong>전체 합계</strong>를 한눈에 파악하고 계산하기 쉽다.</td>
+          <td>항목이 많아질수록 어느 항목이 얼마나 더 많고 적은지 시각적으로 비교하기 어렵다.</td>
+        </tr>
+        <tr>
+          <td><strong>그림그래프</strong></td>
+          <td>큰 그림의 개수만 보아도 <strong>수의 많고 적음을 직관적으로 비교</strong>할 수 있고, 주제가 그림으로 바로 드러난다.</td>
+          <td>전체 합계를 한눈에 알기 어렵고, 범례를 놓치면 그림 개수만 보고 오판할 수 있다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="m32-example">
+      <div class="m32-example-title">예제 6-1. 그림그래프 해석과 의사결정</div>
+      <p><strong>문제</strong>: 위 '3학년 반별 한 달 도서 대출 권수' 그림그래프를 보고 답하시오. (1) 2반은 그림이 \(10\)개이고 3반은 그림이 \(6\)개인데, 왜 3반이 더 많이 빌렸는가? (2) 3반과 4반의 대출 권수 차이는 몇 권인가? (3) 도서관 사서 선생님이 이 자료를 보고 내릴 수 있는 합리적인 제안을 한 가지 쓰시오.</p>
+      <ol>
+        <li><strong>(1) 범례 기반 해석</strong>: 큰 책은 \(10\)권, 작은 책은 \(1\)권을 나타낸다. 2반은 \(10 \times 2 + 1 \times 8 = 28\)권이고, 3반은 \(10 \times 4 + 1 \times 2 = 42\)권이므로 <strong>3반이 \(14\)권 더 많다</strong>. (그림의 총개수가 아니라 큰 그림과 작은 그림의 단위 값을 곱해 더해야 한다!)</li>
+        <li><strong>(2) 차이 계산</strong>: 3반 \(42\)권 \(-\) 4반 \(16\)권 \(= \mathbf{26}\)권.</li>
+        <li><strong>(3) 자료 기반 의사결정</strong>: "가장 많이 빌린 3반에 독서 모범상(또는 추천 도서 전시 기회)을 주고, 대출이 적은 4반을 위해 신간 도서 소개 시간이나 학급 문고 배달 이벤트를 운영하자."</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 자료의 정리 (그림그래프의 다대일 단위와 통계적 문제해결)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "우리 학교 3학년 \(120\)명이 좋아하는 급식 메뉴를 조사했는데, 2학년 때처럼 <code>○</code>를 \(120\)개 그리려니 종이도 모자라고 세기도 너무 힘드네? 그림 개수를 확 줄이면서도 정확한 수를 나타내는 아이디어가 있을까?"
+          2) "(위 그림그래프를 띄우며) 2반은 책 그림이 \(10\)개나 그려져 있고, 3반은 \(6\)개밖에 안 그려져 있네! 그럼 2반이 책을 더 많이 읽은 걸까?"
+          3) "우리가 힘들게 설문조사해서 표와 그림그래프를 완성했어. 여기서 끝내지 말고, 이 그래프를 교장 선생님이나 영양사 선생님께 보여 드린다면 어떤 부탁을 할 수 있을까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"범례를 무시하고 그림의 총개수(또는 가로 길이)만 보고 대소 판단"</em> (그림그래프 최고 빈출 함정!): 위 예시에서 2반(\(28\)권, 그림 10개로 줄이 가장 김!)이 3반(\(42\)권, 그림 6개)보다 많다고 오답! → <strong>처방</strong>: 일부러 <strong>2반(\(28\)) vs 3반(\(42\))처럼 '길이는 긴데 값은 작은' 역전 사례</strong>를 칠판에 띄워 인지 갈등을 일으킨 뒤, "그림그래프 비교의 제1원칙 = <strong>큰 그림 개수부터 비교</strong>(십의 자리 비교와 똑같다!)"를 자릿값 개념과 직결시킨다.
+          ② <em>"작은 그림을 \(10\)개 이상 나열"</em>: \(23\)명을 큰 그림 \(1\)개 + 작은 그림 \(13\)개로 그림. → <strong>처방</strong>: 수 모형(일 모형 \(10\)개 = 십 모형 \(1\)개)과 연결해 "작은 그림이 \(10\)개 모이면 무조건 큰 그림 \(1\)개로 환전한다!"고 규칙을 세운다.
+          ③ <em>"범례와 제목을 빠뜨리고 그림만 그림"</em>: 그린 본인만 알고 남이 못 읽는 그래프. → <strong>처방</strong>: "범례 없는 그림그래프는 가격표 없는 가게와 같다"며 옆 짝꿍이 내 그래프를 보고 숫자를 정확히 맞힐 수 있는지 상호 검토(Peer Review) 활동을 시킨다.
+          ④ <em>"표에서 합계를 확인하지 않아 조사 인원 누락·중복 발생"</em>: \(25\)명을 조사했는데 항목 합이 \(23\)명 또는 \(27\)명. → <strong>처방</strong>: 원자료에서 이름이나 항목을 하나 셀 때마다 사선(/)으로 지우며 바를 정(正)자를 기록하고, 마지막에 <strong>합계 칸 = 전체 인원</strong> 일치 검산을 의무화한다.
+          ⑤ <em>"단위가 \(100\)·\(10\)·\(1\)로 커졌을 때 \(10\)의 자리가 \(0\)인 수(\(205\))를 잘못 읽음"</em>: 큰 그림 \(2\)개(\(200\)) + 작은 그림 \(5\)개(\(5\))를 \(25\)로 오독. → <strong>처방</strong>: 그림 크기가 3단계(\(100, 10, 1\))일 때는 반드시 백·십·일 자릿값 표에 옮겨 적은 뒤 숫자를 읽게 한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] "전교생 \(240\)명 조사 결과를 2학년 방식으로 <code>○</code> 그리기" 시도 → 교사가 20개쯤 그리다 팔이 아프다며 중단해 <strong>단위 묶음(다대일 대응)의 필연성</strong>을 극적으로 동기 유발 → [2단계] "큰 그림 = 십 모형(\(10\)), 작은 그림 = 일 모형(\(1\))" 비유로 자릿값과 1:1 매칭 → [3단계] 표와 그림그래프를 칠판 좌우에 나란히 놓고 "합계를 1초 만에 보려면 어느 쪽?(표), 가장 많은 반을 1초 만에 보려면 어느 쪽?(그림그래프)"으로 목적에 따른 표현 선택을 정리한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          2-1 분류하기 · 2-2 표와 그래프(일대일 대응) ↔ <strong>[3-2 자료의 정리 / 자료와 그림그래프(다대일 대응)]</strong> ↔ 4-1 막대그래프(연속 눈금 축과 눈금 1칸의 크기 도입) ↔ 4-2 꺾은선그래프(시간에 따른 변화 추세) ↔ 5-2 평균과 가능성 ↔ 6-1 띠그래프·원그래프(비율 표현) ↔ 중1 줄기와 잎 그림·도수분포표·히스토그램.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 교육과정에서는 교실 속 실제 질문("우리 반 학급 문고에 어떤 분야 책을 가장 많이 사야 할까?", "체육대회 단체 종목 투표")으로 <strong>직접 조사 → 표 → 그림그래프 → 의사결정 발표</strong>까지 한 사이클을 완주하는 프로젝트형 수행평가를 강력히 권장한다. 주의할 점은 학생들에게 너무 복잡한 그림(사자, 햄버거 등)을 그리게 하면 미술 시간으로 변질되어 수학 핵심을 놓치므로, 도장·스티커 또는 단순한 기하 아이콘(큰 책/작은 책, 큰 사과/작은 사과)을 쓰게 하라. 또한 공학 도구(통그라미 등)를 활용해 같은 자료를 표와 그림그래프로 변환·해석하는 디지털 소양 활동을 곁들이면 2022 개정 취지에 완벽히 부합한다.
+        </li>
+      </ul>
+    </details>
   </article>
 </body>
 
