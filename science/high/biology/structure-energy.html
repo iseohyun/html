@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등학교 생명과학, 2022 개정 교육과정, 생물의 구조와 에너지, 세포 소기관, 세포 내 공생설, 유동 모자이크 모델, 물질대사, 효소, 활성화 에너지, ATP, 세포 호흡, 광합성, 기관계의 통합적 작용, 대사성 질환, iseohyun">
+  <meta keywords="생명과학, 생물의 구조와 에너지, 세포 소기관, 물질대사, ATP, 기관계, 대사성 질환, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>2. 생물의 구조와 에너지: 생명과학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <div class="prereq-title">2022 개정 교육과정 안내 · 고등학교 과학 일반 선택 《생명과학》 · 2. 생물의 구조와 에너지</div>
+      <ul>
+        <li><strong>교과 구분 및 성취기준</strong>: 2022 개정 교육과정 일반 선택 과목 <strong>생명과학</strong> (영역: 생명 시스템의 구성 · <var>12생과01-02</var>, <var>12생과01-03</var>, <var>12생과01-04</var>, <var>12생과01-05</var>).</li>
+        <li><strong>2028학년도 대입 수능 범위</strong>: <strong>2028 수능 출제 제외</strong> (2028학년도부터 수능 과학탐구는 공통 과목 <em>통합과학1·2</em>로 통합 출제됩니다). 본 단원은 고2~고3 내신 평가, 의약학·생명공학 계열 진로 선택 과목(<em>세포와 물질대사</em>, <em>생물의 유전</em>), 그리고 대학 일반생물학의 직결 기반입니다.</li>
+        <li><strong>2015 개정 교육과정 대비 핵심 개편 포인트</strong>: 2015 개정 <em>생명과학Ⅰ</em>의 '사람의 물질대사(ATP·기관계·대사성 질환)' 단원과 <em>생명과학Ⅱ</em> 기초('원핵·진핵세포', '세포 소기관과 세포 내 공생설', '세포막과 물질 출입', '광합성과 세포 호흡의 에너지 흐름')가 <strong>세포 구조 → 분자 에너지(효소·ATP) → 광합성·세포 호흡 → 다세포 기관계 통합</strong>이라는 하나의 일관된 서사로 재배치·통합되었습니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 <em>식물과 에너지</em>·<em>동물과 에너지</em>, 고1 <em>통합과학1 생명 시스템</em>(세포 소기관, 확산·삼투, 효소)이 직접 선수 단원이며, 이후 <em>생명과학</em> 3단원 <em>항상성과 몸의 조절</em> 및 진로 선택 <em>세포와 물질대사</em>(해당과정·TCA 회로·산화적 인산화, 명반응·캘빈 회로, 효소 반응 속도론)로 심화됩니다.</li>
+      </ul>
+    </div>
+
+    <p>
+      지구상의 모든 생명체는 무생물과 달리 외부에서 물질과 에너지를 끊임없이 받아들이고, 스스로의 정교한 구조를 유지하며 생명 활동을 이어 가는 <strong>열린계(Open System)</strong>입니다.
+      그렇다면 세포 하나의 미시 세계부터 수십조 개의 세포로 이루어진 사람의 거시 세계까지, 생물은 어떤 <strong>구조</strong>로 조직되어 있으며 어떻게 <strong>에너지</strong>를 전환하고 분배할까요?
+    </p>
+    <p>
+      본 단원의 네 축은 하나의 인과 사슬로 완벽히 맞물립니다.
+      <strong>① 생명체의 구성 체제와 세포의 구조</strong>에서 세포 소기관이라는 '공장 설비'와 세포막이라는 '출입 통제 시스템'을 파악하고,
+      <strong>② 물질대사와 효소·ATP</strong>에서 이 공장 안에서 일어나는 화학 반응의 속도 조절자(효소)와 에너지 화폐(ATP)의 작동 원리를 정립합니다.
+      이어서 <strong>③ 세포 호흡과 광합성의 에너지 흐름</strong>에서 엽록체와 미토콘드리아가 생태계의 물질을 순환시키고 태양 에너지를 일방향으로 흘려보내는 원리를 대비하며,
+      마지막으로 <strong>④ 기관계의 통합적 작용과 대사성 질환</strong>에서 인체의 소화·호흡·순환·배설계가 협동하여 세포 호흡을 뒷받침하는 기전과 대사 균형 붕괴에 따른 질환을 탐구합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 《생명과학》 2. 생물의 구조와 에너지 전체 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 탐구 원리</th>
+          <th>진로 선택(세포와 물질대사)·대학 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>생명체의 구성 체제와 세포의 구조</strong></td>
+          <td><var>12생과01-02</var></td>
+          <td>동물·식물 구성 단계, 원핵 vs 진핵세포, 단백질 분비 경로(핵→리보솜→소포체→골지체→세포막), 세포 내 공생설, 유동 모자이크 모델과 확산·삼투·능동 수송</td>
+          <td>세포 분획법, 세포골격, \(\text{Na}^+\)-\(\text{K}^+\) 펌프 정량 기전, 세포 내 섭취·외 배출</td>
+        </tr>
+        <tr>
+          <td><strong>물질대사와 효소·ATP</strong></td>
+          <td><var>12생과01-03</var></td>
+          <td>동화(흡열·합성) vs 이화(발열·분해), 효소의 활성화 에너지(\(E_a\)) 감소와 반응열(\(\Delta H\)) 불변, 기질 특이성·재사용·열변성, ATP 구조와 ATP–ADP 에너지 화폐 순환</td>
+          <td>미카엘리스-멘텐 속도론(\(K_m, V_{\max}\)), 경쟁적·비경쟁적 저해제, 자유 에너지 변화(\(\Delta G\))</td>
+        </tr>
+        <tr>
+          <td><strong>세포 호흡과 광합성의 에너지 흐름</strong></td>
+          <td><var>12생과01-03</var></td>
+          <td>미토콘드리아 세포 호흡(체외 연소와 대비), 효모 발효(퀴네 발효관·\(\text{KOH}\) 검증), 엽록체 광합성(명반응·탄소 고정 개관), 물질 순환 vs 에너지 일방향 흐름</td>
+          <td>해당과정·TCA 회로·산화적 인산화(화학삼투), 명반응(광계 I·II)과 캘빈 회로, \(\text{C}_3/\text{C}_4/\text{CAM}\) 식물</td>
+        </tr>
+        <tr>
+          <td><strong>기관계의 통합적 작용과 대사성 질환</strong></td>
+          <td><var>12생과01-04</var><br><var>12생과01-05</var></td>
+          <td>소화·호흡·순환·배설계 유기적 연결, 3대 영양소 노폐물과 암모니아→간(요소 합성)→콩팥 배설, 혈관별 농도 비교, 기초·활동 대사량 균형, 고혈압·당뇨병·고지혈증</td>
+          <td>네프론 여과·재흡수·분비 조절(ADH·알도스테론), 오르니틴 회로, 인슐린 신호 전달 경로</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1. 생명체의 구성 체제와 세포의 구조 -->
+    <!-- ===================================================================== -->
+    <h1>생명체의 구성 체제와 세포의 구조</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12생과01-02</var></span>
+      <ul>
+        <li><strong>고1 통합과학1 생명 시스템</strong>: 세포의 기본 소기관(핵, 리보솜, 소포체, 골지체, 미토콘드리아, 엽록체, 세포벽, 액포)과 세포막의 선택적 투과성(단순 확산, 촉진 확산, 삼투).</li>
+        <li><strong>고1 통합과학1 자연의 구성 물질</strong>: 생명체를 이루는 탄소 화합물(탄수화물, 지질, 단백질, 핵산)의 단위체와 결합 방식(펩타이드 결합, 인지질의 양친매성).</li>
+        <li><strong>중1 생물의 다양성</strong>: 단세포 생물과 다세포 생물, 동물 세포와 식물 세포의 현미경 관찰 기초.</li>
+      </ul>
+    </div>
+
+    <h2>생명체의 구성 단계와 동물·식물 체제 비교</h2>
+    <p>
+      생명 시스템은 가장 작은 구조적·기능적 단위인 <strong>세포(Cell)</strong>에서 출발하여 위계적으로 조직되며, 각 상위 단계로 올라갈수록 하위 구성 요소들의 단순한 합에서는 나타나지 않는 새로운 기능인 <strong>창발적 특성(Emergent Property)</strong>이 발현됩니다.
+      다세포 생물 중 동물과 식물은 생활 방식의 차이(이동성·외부 양분 섭취 vs 고착성·광합성) 때문에 중간 구성 단계에서 뚜렷한 차이를 보입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>생명 시스템의 위계적 구성 단계 (<var>12생과01-02</var>)</strong>
+      <ul>
+        <li><strong>동물체의 구성 단계</strong>: 세포 \(\longrightarrow\) 조직 \(\longrightarrow\) 기관 \(\longrightarrow\) <strong>기관계</strong> \(\longrightarrow\) 개체</li>
+        <li><strong>식물체의 구성 단계</strong>: 세포 \(\longrightarrow\) 조직 \(\longrightarrow\) <strong>조직계</strong> \(\longrightarrow\) 기관 \(\longrightarrow\) 개체</li>
+        <li><strong>생태계 수준으로의 확장</strong>: 개체 \(\longrightarrow\) 개체군(같은 종의 무리) \(\longrightarrow\) 군집(여러 개체군의 모임) \(\longrightarrow\) 생태계(군집 + 비생물적 환경 요인)</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>동물체와 식물체의 구성 단계 정밀 비교</caption>
+      <thead>
+        <tr>
+          <th>구성 단계</th>
+          <th>정의</th>
+          <th>동물체 예시 (사람)</th>
+          <th>식물체 예시 (속씨식물)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>세포</strong></td>
+          <td>생명체를 이루는 구조적·기능적 기본 단위</td>
+          <td>상피 세포, 근육 세포, 신경 세포(뉴런), 적혈구</td>
+          <td>표피 세포, 공변세포, 울타리 조직 세포, 물관 세포</td>
+        </tr>
+        <tr>
+          <td><strong>조직</strong></td>
+          <td>모양과 기능이 비슷한 세포들의 모임</td>
+          <td>상피 조직, 결합 조직(혈액·뼈·연골), 근육 조직, 신경 조직 (4대 조직)</td>
+          <td>분열 조직(생장점·형성층), 영구 조직(표피·유조직·통도·기계 조직)</td>
+        </tr>
+        <tr>
+          <td><strong>조직계</strong></td>
+          <td>여러 조직이 모여 식물체 전체를 관통하며 공통 기능 수행</td>
+          <td><em>없음</em></td>
+          <td><strong>표피 조직계</strong>(보호·기체 교환), <strong>관다발 조직계</strong>(물관·체관 물질 수송), <strong>기본 조직계</strong>(광합성·저장·지지)</td>
+        </tr>
+        <tr>
+          <td><strong>기관</strong></td>
+          <td>여러 조직(또는 조직계)이 모여 고유한 형태와 기능을 수행</td>
+          <td>위, 소장, 간, 심장, 폐, 콩팥, 뇌, 눈, 피부</td>
+          <td>영양 기관(<strong>뿌리, 줄기, 잎</strong>), 생식 기관(<strong>꽃, 열매</strong>)</td>
+        </tr>
+        <tr>
+          <td><strong>기관계</strong></td>
+          <td>서로 연관된 여러 기관이 모여 통합된 생명 활동 수행</td>
+          <td>소화계, 순환계, 호흡계, 배설계, 신경계, 내분비계, 면역계, 생식계</td>
+          <td><em>없음</em></td>
+        </tr>
+        <tr>
+          <td><strong>개체</strong></td>
+          <td>독립적으로 생명 활동을 영위하는 하나의 완전한 생물</td>
+          <td>사람 1명, 개구리 1마리</td>
+          <td>소나무 1그루, 강낭콩 1포기</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>원핵세포와 진핵세포, 그리고 동물세포와 식물세포의 비교</h2>
+    <p>
+      지구상의 모든 세포는 유전 물질(DNA)을 둘러싸는 <strong>핵막의 유무</strong>와 <strong>막성 세포 소기관의 유무</strong>에 따라 크게 <strong>원핵세포(Prokaryotic Cell)</strong>와 <strong>진핵세포(Eukaryotic Cell)</strong>로 나뉩니다.
+      원핵세포는 약 38억 년 전 지구에 먼저 출현한 단순하고 작은 구조(지름 약 \(1\text{--}5\;\mu\text{m}\))를 가지며 세균과 고세균이 이에 속합니다.
+      반면 진핵세포는 약 18~20억 년 전 출현하여 크기가 크고(지름 약 \(10\text{--}100\;\mu\text{m}\)) 막으로 구획화된 다양한 소기관을 통해 서로 다른 화학 반응(예: 단백질 합성과 단백질 분해, 산화 반응과 환원 반응)을 <strong>공간적으로 분리(구획화, Compartmentalization)</strong>하여 효율적으로 동시 수행합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>원핵세포와 진핵세포의 구조적·분자적 비교</caption>
+      <thead>
+        <tr>
+          <th>구분 기준</th>
+          <th>원핵세포 (세균·고세균)</th>
+          <th>진핵세포 (원생생물·균류·식물·동물)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>핵막 및 핵</strong></td>
+          <td>없음 (DNA가 세포질의 <strong>핵양체</strong> 구역에 노출)</td>
+          <td>이중막 구조의 <strong>핵막</strong>이 DNA를 감싸 뚜렷한 핵 형성</td>
+        </tr>
+        <tr>
+          <td><strong>DNA 형태와 히스톤</strong></td>
+          <td>주로 <strong>원형 DNA 1개</strong>(일부 플라스미드 추가), 세균은 히스톤 단백질 없음</td>
+          <td>여러 개의 <strong>선형 DNA</strong>가 <strong>히스톤 단백질</strong>에 감겨 염색사·염색체 형성</td>
+        </tr>
+        <tr>
+          <td><strong>막성 세포 소기관</strong></td>
+          <td><strong>없음</strong> (소포체·골지체·미토콘드리아·엽록체·리소좀 부재)</td>
+          <td><strong>있음</strong> (이중막·단일막 소기관으로 고도로 구획화됨)</td>
+        </tr>
+        <tr>
+          <td><strong>리보솜 (비막성)</strong></td>
+          <td><strong>있음</strong> (크기가 작은 <strong>70S 리보솜</strong>)</td>
+          <td><strong>있음</strong> (세포질에 큰 <strong>80S 리보솜</strong>; 단, 미토콘드리아·엽록체 내부는 70S!)</td>
+        </tr>
+        <tr>
+          <td><strong>세포 호흡·광합성 장소</strong></td>
+          <td>세포질 및 <strong>세포막(내부 함입 막)</strong>에서 수행</td>
+          <td>세포 호흡: 세포질·<strong>미토콘드리아</strong> / 광합성: <strong>엽록체</strong></td>
+        </tr>
+        <tr>
+          <td><strong>세포벽 성분</strong></td>
+          <td>세균: <strong>펩티도글리칸</strong> (고세균은 비펩티도글리칸 다당류·단백질)</td>
+          <td>식물: <strong>셀룰로스</strong> / 균류(곰팡이·효모): <strong>키틴</strong> / 동물: <strong>세포벽 없음</strong></td>
+        </tr>
+        <tr>
+          <td><strong>세포 분열 방식</strong></td>
+          <td>단순 이분법 (방추사 형성 없음)</td>
+          <td>유사 분열(체세포 분열) 및 감수 분열 (방추사 형성)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      진핵세포 가운데서도 <strong>동물세포</strong>와 <strong>식물세포</strong>는 진핵세포의 공통 소기관(핵, 리보솜, 소포체, 골지체, 미토콘드리아, 세포막)을 공유하면서도,
+      식물세포는 광합성과 고정된 생활에 특화된 <strong>엽록체, 셀룰로스 세포벽, 크게 발달한 중심 액포</strong>를 지니는 반면,
+      동물세포는 세포 분열 시 방추사 형성을 조직하는 <strong>중심체(중심립)</strong>와 세포 내 소화를 담당하는 <strong>리소좀</strong>이 발달해 있습니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 430" width="760" height="430" role="img" aria-label="동물세포와 식물세포의 소기관 구조 단면 비교">
+        <defs>
+          <marker id="svg1-dot" markerWidth="6" markerHeight="6" refX="3" refY="3">
+            <circle cx="3" cy="3" r="2.2" fill="#475569" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="430" fill="#ffffff" rx="8" />
+        <text x="380" y="25" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">동물세포 vs 식물세포 소기관 단면 비교</text>
+
+        <!-- Center divider -->
+        <line x1="380" y1="42" x2="380" y2="365" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4" />
+
+        <!-- ==================== LEFT: ANIMAL CELL ==================== -->
+        <rect x="108" y="38" width="164" height="24" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" />
+        <text x="190" y="54" font-size="12" font-weight="700" text-anchor="middle" fill="#1d4ed8">동물세포 (세포벽 X · 부정형)</text>
+
+        <!-- Plasma membrane -->
+        <ellipse cx="192" cy="204" rx="126" ry="104" fill="#f8fafc" stroke="#2563eb" stroke-width="3" />
+
+        <!-- Nucleus (double membrane) -->
+        <circle cx="164" cy="186" r="37" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.2" />
+        <circle cx="164" cy="186" r="32" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4,3" />
+        <circle cx="158" cy="182" r="11" fill="#8b5cf6" />
+        <text x="164" y="213" font-size="10.5" font-weight="700" text-anchor="middle" fill="#4c1d95">핵 · 핵인</text>
+
+        <!-- Rough ER around nucleus -->
+        <path d="M 199 162 C 216 164, 218 184, 206 196 C 224 198, 224 218, 204 224 C 194 227, 180 232, 165 227" fill="none" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" />
+        <path d="M 207 172 C 228 176, 228 205, 212 216" fill="none" stroke="#6366f1" stroke-width="3.5" stroke-linecap="round" />
+        <!-- Ribosome dots on Rough ER -->
+        <g fill="#1e293b">
+          <circle cx="206" cy="164" r="2" /><circle cx="215" cy="175" r="2" /><circle cx="212" cy="188" r="2" />
+          <circle cx="220" cy="204" r="2" /><circle cx="210" cy="221" r="2" /><circle cx="191" cy="228" r="2" />
+          <circle cx="176" cy="229" r="2" /><circle cx="118" cy="166" r="2" /><circle cx="128" cy="150" r="2" />
+          <circle cx="242" cy="196" r="2" /><circle cx="145" cy="248" r="2" />
+        </g>
+
+        <!-- Smooth ER -->
+        <path d="M 218 225 C 230 226, 232 238, 222 242 C 234 244, 236 254, 224 257" fill="none" stroke="#818cf8" stroke-width="3" stroke-linecap="round" />
+
+        <!-- Golgi Apparatus -->
+        <g stroke="#d97706" stroke-width="3.2" fill="none" stroke-linecap="round">
+          <path d="M 234 134 C 248 139, 255 151, 252 165" />
+          <path d="M 242 130 C 258 137, 265 152, 261 168" />
+          <path d="M 251 128 C 268 136, 275 153, 270 170" />
+        </g>
+        <circle cx="280" cy="144" r="4.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+        <circle cx="285" cy="160" r="3.8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+
+        <!-- Centrosome (Centrioles) -->
+        <rect x="148" y="121" width="14" height="6" rx="2" fill="#0284c7" />
+        <rect x="166" y="114" width="6" height="14" rx="2" fill="#0284c7" />
+
+        <!-- Mitochondria x2 (Animal) -->
+        <g transform="translate(116, 240) rotate(-22)">
+          <ellipse cx="0" cy="0" rx="25" ry="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+          <path d="M -18 0 L -12 -6 L -7 6 L -1 -6 L 5 6 L 11 -6 L 17 0" fill="none" stroke="#b91c1c" stroke-width="1.4" />
+        </g>
+        <g transform="translate(268, 226) rotate(28)">
+          <ellipse cx="0" cy="0" rx="23" ry="11" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+          <path d="M -16 0 L -11 -5 L -6 5 L 0 -5 L 6 5 L 11 -5 L 16 0" fill="none" stroke="#b91c1c" stroke-width="1.4" />
+        </g>
+
+        <!-- Lysosome -->
+        <circle cx="195" cy="272" r="14" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+        <circle cx="191" cy="269" r="1.8" fill="#047857" />
+        <circle cx="199" cy="271" r="1.8" fill="#047857" />
+        <circle cx="195" cy="277" r="1.8" fill="#047857" />
+
+        <!-- Animal callout lines & labels -->
+        <g font-size="10.5" fill="#1e293b">
+          <line x1="158" y1="117" x2="108" y2="85" stroke="#64748b" stroke-width="1" />
+          <text x="104" y="83" text-anchor="end" font-weight="700" fill="#0369a1">중심체(중심립)</text>
+
+          <line x1="256" y1="130" x2="305" y2="95" stroke="#64748b" stroke-width="1" />
+          <text x="309" y="98" text-anchor="start" fill="#b45309">골지체</text>
+
+          <line x1="286" y1="161" x2="328" y2="152" stroke="#64748b" stroke-width="1" />
+          <text x="332" y="155" text-anchor="start">분비 소낭</text>
+
+          <line x1="288" y1="234" x2="326" y2="255" stroke="#64748b" stroke-width="1" />
+          <text x="328" y="266" text-anchor="middle" fill="#b91c1c">미토콘드리아</text>
+
+          <line x1="195" y1="286" x2="195" y2="324" stroke="#64748b" stroke-width="1" />
+          <text x="195" y="337" text-anchor="middle" font-weight="700" fill="#047857">리소좀 (가수분해)</text>
+
+          <line x1="94" y1="248" x2="54" y2="274" stroke="#64748b" stroke-width="1" />
+          <text x="52" y="287" text-anchor="middle" fill="#b91c1c">미토콘드리아</text>
+
+          <line x1="76" y1="184" x2="46" y2="162" stroke="#64748b" stroke-width="1" />
+          <text x="44" y="158" text-anchor="middle" fill="#1d4ed8">세포막</text>
+
+          <line x1="118" y1="166" x2="52" y2="125" stroke="#64748b" stroke-width="1" />
+          <text x="50" y="120" text-anchor="middle">리보솜</text>
+
+          <line x1="226" y1="245" x2="296" y2="306" stroke="#64748b" stroke-width="1" />
+          <text x="304" y="319" text-anchor="middle" fill="#4338ca">소포체(거친·매끈)</text>
+        </g>
+
+        <!-- ==================== RIGHT: PLANT CELL ==================== -->
+        <rect x="480" y="38" width="184" height="24" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4" />
+        <text x="572" y="54" font-size="12" font-weight="700" text-anchor="middle" fill="#047857">식물세포 (세포벽 O · 다각형)</text>
+
+        <!-- Cell Wall (outer thick green frame) -->
+        <rect x="454" y="96" width="236" height="214" rx="22" fill="#dcfce7" stroke="#15803d" stroke-width="5.5" />
+        <!-- Inner Plasma Membrane -->
+        <rect x="464" y="106" width="216" height="194" rx="15" fill="#f0fdf4" stroke="#2563eb" stroke-width="2" />
+
+        <!-- Large Central Vacuole -->
+        <path d="M 526 168 C 526 148, 560 144, 608 148 C 652 152, 662 174, 660 218 C 658 256, 636 268, 586 266 C 538 264, 524 246, 526 168 Z"
+              fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+        <text x="593" y="205" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0369a1">큰 중심 액포</text>
+        <text x="593" y="221" font-size="9.5" text-anchor="middle" fill="#0369a1">(물·팽압·색소 저장)</text>
+
+        <!-- Nucleus (pushed aside) -->
+        <circle cx="504" cy="144" r="27" fill="#ede9fe" stroke="#6d28d9" stroke-width="2" />
+        <circle cx="504" cy="144" r="23" fill="none" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="3,2" />
+        <circle cx="500" cy="141" r="8" fill="#8b5cf6" />
+        <text x="504" y="164" font-size="9.5" font-weight="700" text-anchor="middle" fill="#4c1d95">핵</text>
+
+        <!-- Rough ER near nucleus -->
+        <path d="M 480 171 C 492 178, 514 179, 522 170" fill="none" stroke="#4f46e5" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M 483 180 C 497 187, 514 187, 520 181" fill="none" stroke="#6366f1" stroke-width="2.8" stroke-linecap="round" />
+        <g fill="#1e293b">
+          <circle cx="487" cy="174" r="1.7" /><circle cx="500" cy="178" r="1.7" /><circle cx="513" cy="176" r="1.7" />
+          <circle cx="493" cy="184" r="1.7" /><circle cx="508" cy="185" r="1.7" />
+        </g>
+
+        <!-- Golgi Apparatus (Plant) -->
+        <g stroke="#d97706" stroke-width="2.6" fill="none" stroke-linecap="round">
+          <path d="M 476 206 C 488 202, 502 204, 512 211" />
+          <path d="M 476 213 C 488 209, 502 211, 512 218" />
+          <path d="M 477 220 C 488 216, 501 218, 510 224" />
+        </g>
+
+        <!-- Chloroplasts x2 (with grana stacks) -->
+        <g transform="translate(632, 128) rotate(10)">
+          <ellipse cx="0" cy="0" rx="28" ry="13" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8" />
+          <g fill="#16a34a">
+            <rect x="-16" y="-6" width="8" height="3" rx="1" /><rect x="-16" y="-2" width="8" height="3" rx="1" /><rect x="-16" y="2" width="8" height="3" rx="1" />
+            <rect x="-3" y="-5" width="8" height="3" rx="1" /><rect x="-3" y="-1" width="8" height="3" rx="1" /><rect x="-3" y="3" width="8" height="3" rx="1" />
+            <rect x="10" y="-6" width="8" height="3" rx="1" /><rect x="10" y="-2" width="8" height="3" rx="1" /><rect x="10" y="2" width="8" height="3" rx="1" />
+          </g>
+        </g>
+        <g transform="translate(508, 276) rotate(-8)">
+          <ellipse cx="0" cy="0" rx="28" ry="13" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8" />
+          <g fill="#16a34a">
+            <rect x="-16" y="-6" width="8" height="3" rx="1" /><rect x="-16" y="-2" width="8" height="3" rx="1" /><rect x="-16" y="2" width="8" height="3" rx="1" />
+            <rect x="-3" y="-5" width="8" height="3" rx="1" /><rect x="-3" y="-1" width="8" height="3" rx="1" /><rect x="-3" y="3" width="8" height="3" rx="1" />
+            <rect x="10" y="-6" width="8" height="3" rx="1" /><rect x="10" y="-2" width="8" height="3" rx="1" /><rect x="10" y="2" width="8" height="3" rx="1" />
+          </g>
+        </g>
+
+        <!-- Mitochondria x2 (Plant — crucial!) -->
+        <g transform="translate(566, 124) rotate(-6)">
+          <ellipse cx="0" cy="0" rx="21" ry="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.7" />
+          <path d="M -14 0 L -9 -4 L -4 4 L 1 -4 L 6 4 L 11 -4 L 14 0" fill="none" stroke="#b91c1c" stroke-width="1.3" />
+        </g>
+        <g transform="translate(626, 281) rotate(5)">
+          <ellipse cx="0" cy="0" rx="22" ry="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.7" />
+          <path d="M -15 0 L -10 -4 L -5 4 L 0 -4 L 5 4 L 10 -4 L 15 0" fill="none" stroke="#b91c1c" stroke-width="1.3" />
+        </g>
+
+        <!-- Plant callout lines & labels -->
+        <g font-size="10.5" fill="#1e293b">
+          <line x1="454" y1="126" x2="418" y2="112" stroke="#64748b" stroke-width="1" />
+          <text x="415" y="108" text-anchor="middle" font-weight="700" fill="#15803d">세포벽</text>
+          <text x="415" y="121" text-anchor="middle" font-size="9.5" fill="#15803d">(셀룰로스)</text>
+
+          <line x1="464" y1="168" x2="418" y2="168" stroke="#64748b" stroke-width="1" />
+          <text x="415" y="164" text-anchor="middle" fill="#1d4ed8">세포막</text>
+
+          <line x1="476" y1="215" x2="418" y2="218" stroke="#64748b" stroke-width="1" />
+          <text x="415" y="222" text-anchor="middle" fill="#b45309">골지체</text>
+
+          <line x1="566" y1="113" x2="566" y2="83" stroke="#dc2626" stroke-width="1.1" />
+          <text x="566" y="79" text-anchor="middle" font-weight="700" fill="#b91c1c">미토콘드리아(식물도 보유!)</text>
+
+          <line x1="658" y1="128" x2="716" y2="116" stroke="#15803d" stroke-width="1.1" />
+          <text x="719" y="114" text-anchor="middle" font-weight="700" fill="#15803d">엽록체</text>
+          <text x="719" y="127" text-anchor="middle" font-size="9.5" fill="#15803d">(그라나)</text>
+
+          <line x1="508" y1="290" x2="492" y2="332" stroke="#15803d" stroke-width="1" />
+          <text x="492" y="346" text-anchor="middle" font-weight="700" fill="#15803d">엽록체 (광합성)</text>
+
+          <line x1="626" y1="292" x2="646" y2="332" stroke="#dc2626" stroke-width="1" />
+          <text x="650" y="346" text-anchor="middle" font-weight="700" fill="#b91c1c">미토콘드리아 (세포 호흡)</text>
+        </g>
+
+        <!-- Shared Summary Footer -->
+        <rect x="20" y="376" width="720" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="380" y="394" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">
+          공통 구조: 핵 · 세포막 · 세포질 · 리보솜 · 소포체 · 골지체 · <tspan fill="#b91c1c">미토콘드리아</tspan>
+        </text>
+        <text x="380" y="411" font-size="10.5" text-anchor="middle" fill="#475569">
+          동물 특유·발달: 중심체(중심립), 리소좀  |  식물 특유·발달: 세포벽(전투과성), 엽록체(광합성), 큰 중심 액포(팽압 유지)
+        </text>
+      </svg>
+      <div class="caption">동물세포와 식물세포의 단면 비교. 식물세포에도 24시간 세포 호흡을 수행하는 미토콘드리아가 반드시 존재하며, 성숙한 식물세포는 중심 액포가 세포 부피의 상당 부분을 차지해 핵이 가장자리로 밀려 있다.</div>
+    </div>
+
+    <h2>세포 소기관의 구조와 기능: 단백질 분비 경로와 세포 내 공생설</h2>
+    <p>
+      진핵세포의 소기관은 <strong>막의 수</strong>에 따라 세 집단으로 분류하면 출제 빈도가 높은 구조 문제를 한눈에 꿰뚫을 수 있습니다.
+    </p>
+    <ul>
+      <li><strong>이중막 소기관</strong>: <strong>핵</strong>(핵공 존재), <strong>미토콘드리아</strong>(매끈한 외막 + 주름진 내막 크리스타), <strong>엽록체</strong>(외막·내막 + 내부 틸라코이드 막).</li>
+      <li><strong>단일막 소기관(내막계 포함)</strong>: <strong>소포체</strong>(거친면·매끈면), <strong>골지체</strong>, <strong>리소좀</strong>, <strong>액포</strong>, 퍼옥시솜.</li>
+      <li><strong>비막성 소기관</strong>: <strong>리보솜</strong>(rRNA + 단백질로 구성, 막이 없어 원핵세포에도 존재!), <strong>중심체</strong>, 세포골격.</li>
+    </ul>
+
+    <h3>내막계와 분비 단백질의 합성·수송·분비 경로</h3>
+    <p>
+      이자 세포가 소화 효소(트립신·아밀레이스)나 호르몬(인슐린)을 만들어 세포 밖으로 내보내거나, 세포막에 박힐 막단백질을 제작할 때는
+      <strong>핵 → 리보솜 → 거친면 소포체 → 수송 소낭 → 골지체 → 분비 소낭 → 세포막</strong>으로 이어지는 <strong>내막계(Endomembrane System)</strong>의 연속 컨베이어 벨트가 가동됩니다.
+    </p>
+    <ol>
+      <li><strong>핵 (Nucleus)</strong>: 유전 정보(DNA)를 저장하며, 필요한 단백질 설계도를 <strong>mRNA로 전사</strong>하여 핵막의 <strong>핵공</strong>을 통해 세포질로 내보냅니다. (핵 속 <strong>핵인</strong>에서는 리보솜을 구성하는 rRNA가 합성됩니다.)</li>
+      <li><strong>리보솜 (Ribosome)</strong>: 세포질에 떠 있는 자유 리보솜(세포 내부에서 쓸 단백질 합성)과 <strong>거친면 소포체</strong> 표면에 부착된 부착 리보솜(분비 단백질·막단백질·리소좀 효소 합성)이 mRNA의 코돈을 <strong>번역</strong>해 폴리펩타이드를 합성합니다.</li>
+      <li><strong>거친면 소포체 (Rough ER)</strong>: 핵막의 외막과 물리적으로 연결되어 있으며, 부착 리보솜에서 만들어진 폴리펩타이드가 내강으로 들어가 3차원 입체 구조로 접히고 짧은 당 사슬이 붙는 등 1차 가공을 거친 뒤 <strong>수송 소낭</strong>에 싸여 골지체로 이동합니다. <em>(참고: 리보솜이 없는 <strong>매끈면 소포체</strong>는 인지질·스테로이드 호르몬 같은 <strong>지질 합성</strong>, 간세포에서의 약물·독성 물질 <strong>해독</strong>, 근육 세포에서의 \(\text{Ca}^{2+}\) 저장을 담당합니다.)</em></li>
+      <li><strong>골지체 (Golgi Apparatus)</strong>: 납작한 주머니(시스터나)가 독립적으로 겹쳐 쌓인 구조로, 소포체 쪽 <strong>시스면(cis face)</strong>으로 수송 소낭을 받아들여 단백질을 최종 변형·농축·분류한 뒤, 세포막 쪽 <strong>트랜스면(trans face)</strong>에서 목적지별로 포장하여 <strong>분비 소낭</strong>(세포 밖 배출)이나 <strong>리소좀</strong>(세포 내 소화)으로 내보냅니다.</li>
+      <li><strong>세포막 융합과 세포 외 배출 (Exocytosis)</strong>: 분비 소낭의 인지질 이중층이 세포막과 융합하면서 소낭 안의 단백질이 세포 밖으로 방출됩니다. 이때 소낭 막이 세포막에 합쳐지므로 세포막 표면적이 일시적으로 늘어납니다.</li>
+    </ol>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 335" width="760" height="335" role="img" aria-label="단백질 합성 및 분비 경로: 핵에서 리보솜, 소포체, 골지체를 거쳐 세포막 밖으로 분비되는 과정">
+        <defs>
+          <marker id="svg2-arrow-blue" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 Z" fill="#2563eb" />
+          </marker>
+          <marker id="svg2-arrow-amber" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 Z" fill="#d97706" />
+          </marker>
+          <marker id="svg2-arrow-green" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 Z" fill="#059669" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="335" fill="#ffffff" rx="8" />
+        <text x="380" y="25" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">분비 단백질의 합성·가공·수송·분비 경로 (핵 → 리보솜 → 소포체 → 골지체 → 세포막)</text>
+
+        <!-- Step 1: Nucleus -->
+        <rect x="20" y="48" width="126" height="162" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+        <rect x="27" y="55" width="112" height="148" rx="10" fill="none" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="6,4" />
+        <text x="83" y="75" font-size="12.5" font-weight="700" text-anchor="middle" fill="#5b21b6">① 핵 (Nucleus)</text>
+        <!-- DNA helix icon -->
+        <path d="M 48 96 Q 66 86, 84 96 T 118 96" fill="none" stroke="#6d28d9" stroke-width="2.4" />
+        <path d="M 48 106 Q 66 116, 84 106 T 118 106" fill="none" stroke="#a78bfa" stroke-width="2.4" />
+        <text x="83" y="128" font-size="10.5" font-weight="700" text-anchor="middle" fill="#4c1d95">DNA 유전 정보</text>
+        <text x="83" y="144" font-size="10" text-anchor="middle" fill="#6b21a8">↓ 전사 (Transcription)</text>
+        <path d="M 52 160 Q 68 153, 84 160 T 116 160" fill="none" stroke="#2563eb" stroke-width="2.4" />
+        <text x="83" y="177" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">mRNA 생성</text>
+        <text x="83" y="194" font-size="9.5" text-anchor="middle" fill="#475569">핵공으로 이동</text>
+
+        <!-- Arrow 1 -> 2 (mRNA through nuclear pore) -->
+        <line x1="148" y1="130" x2="178" y2="130" stroke="#2563eb" stroke-width="2.4" marker-end="url(#svg2-arrow-blue)" />
+        <text x="163" y="120" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">mRNA</text>
+
+        <!-- Step 2: Rough ER + Ribosome -->
+        <rect x="184" y="48" width="150" height="162" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+        <text x="259" y="72" font-size="12" font-weight="700" text-anchor="middle" fill="#3730a3">② 리보솜 · 거친면 소포체</text>
+        <!-- Folded ER sacs -->
+        <path d="M 204 94 H 314 A 8 8 0 0 1 314 110 H 214 A 8 8 0 0 0 214 126 H 314 A 8 8 0 0 1 314 142 H 204"
+              fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" />
+        <!-- Ribosomes on ER -->
+        <g fill="#1e293b">
+          <circle cx="218" cy="91" r="3" /><circle cx="242" cy="91" r="3" /><circle cx="268" cy="91" r="3" /><circle cx="294" cy="91" r="3" />
+          <circle cx="230" cy="113" r="3" /><circle cx="258" cy="113" r="3" /><circle cx="286" cy="113" r="3" />
+          <circle cx="222" cy="145" r="3" /><circle cx="252" cy="145" r="3" /><circle cx="282" cy="145" r="3" />
+        </g>
+        <!-- Polypeptide inside ER -->
+        <circle cx="236" cy="102" r="3" fill="#059669" />
+        <circle cx="264" cy="102" r="3" fill="#059669" />
+        <circle cx="254" cy="134" r="3.5" fill="#059669" />
+        <circle cx="292" cy="134" r="3.5" fill="#059669" />
+        <text x="259" y="168" font-size="10" font-weight="700" text-anchor="middle" fill="#312e81">부착 리보솜: 번역(합성)</text>
+        <text x="259" y="184" font-size="10" text-anchor="middle" fill="#4338ca">소포체 내강: 1차 접힘·가공</text>
+        <text x="259" y="199" font-size="9.5" text-anchor="middle" fill="#475569">→ 수송 소낭 출아</text>
+
+        <!-- Step 3: Transport Vesicle -->
+        <line x1="336" y1="130" x2="362" y2="130" stroke="#2563eb" stroke-width="2.2" marker-end="url(#svg2-arrow-blue)" />
+        <circle cx="382" cy="130" r="16" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+        <polygon points="382,123 388,134 376,134" fill="#059669" />
+        <text x="382" y="162" font-size="10" font-weight="700" text-anchor="middle" fill="#3730a3">③ 수송 소낭</text>
+        <line x1="400" y1="130" x2="424" y2="130" stroke="#2563eb" stroke-width="2.2" marker-end="url(#svg2-arrow-blue)" />
+
+        <!-- Step 4: Golgi Apparatus -->
+        <rect x="430" y="48" width="144" height="162" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+        <text x="502" y="72" font-size="12.5" font-weight="700" text-anchor="middle" fill="#92400e">④ 골지체 (Golgi)</text>
+        <!-- Cisternae stacks -->
+        <path d="M 454 96 C 464 114, 464 138, 454 156" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" />
+        <path d="M 476 92 C 488 114, 488 138, 476 160" fill="none" stroke="#d97706" stroke-width="7" stroke-linecap="round" />
+        <path d="M 500 92 C 512 114, 512 138, 500 160" fill="none" stroke="#b45309" stroke-width="7" stroke-linecap="round" />
+        <path d="M 524 96 C 534 114, 534 138, 524 156" fill="none" stroke="#92400e" stroke-width="7" stroke-linecap="round" />
+        <text x="454" y="177" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b45309">시스면</text>
+        <text x="536" y="177" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">트랜스면</text>
+        <text x="502" y="197" font-size="10" font-weight="700" text-anchor="middle" fill="#78350f">변형 · 농축 · 분류 · 포장</text>
+
+        <!-- Branch down to Lysosome -->
+        <line x1="502" y1="211" x2="502" y2="233" stroke="#059669" stroke-width="2" marker-end="url(#svg2-arrow-green)" />
+        <rect x="424" y="238" width="156" height="32" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+        <text x="502" y="258" font-size="10.5" font-weight="700" text-anchor="middle" fill="#047857">분기 → 리소좀(가수분해효소)</text>
+
+        <!-- Step 5: Secretory Vesicle -> Plasma Membrane Exocytosis -->
+        <line x1="576" y1="130" x2="598" y2="130" stroke="#d97706" stroke-width="2.2" marker-end="url(#svg2-arrow-amber)" />
+        <circle cx="620" cy="130" r="17" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+        <polygon points="620,122 627,134 613,134" fill="#059669" />
+        <text x="620" y="162" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">⑤ 분비 소낭</text>
+
+        <line x1="639" y1="130" x2="660" y2="130" stroke="#d97706" stroke-width="2.2" marker-end="url(#svg2-arrow-amber)" />
+
+        <!-- Plasma membrane fusion (Exocytosis) -->
+        <path d="M 672 52 V 108 C 672 118, 658 118, 658 130 C 658 142, 672 142, 672 152 V 214" fill="none" stroke="#2563eb" stroke-width="4" />
+        <path d="M 679 52 V 108 C 679 114, 675 117, 672 119 M 679 214 V 152 C 679 146, 675 143, 672 141" fill="none" stroke="#60a5fa" stroke-width="2.5" />
+        <!-- Released proteins -->
+        <polygon points="694,116 702,128 686,128" fill="#059669" />
+        <polygon points="712,132 720,144 704,144" fill="#059669" />
+        <polygon points="696,144 704,156 688,156" fill="#059669" />
+        <text x="706" y="72" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">⑥ 세포막 융합</text>
+        <text x="708" y="88" font-size="10" text-anchor="middle" fill="#047857">세포 외 배출</text>
+        <text x="708" y="176" font-size="9.5" text-anchor="middle" fill="#047857">(소화 효소·</text>
+        <text x="708" y="190" font-size="9.5" text-anchor="middle" fill="#047857">호르몬 분비)</text>
+
+        <!-- Bottom Palade Experiment Bar -->
+        <rect x="20" y="282" width="720" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="380" y="299" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">
+          팔라데(Palade) 방사성 동위원소(³H-류신) 펄스-체이스 추적 실험 결과
+        </text>
+        <text x="380" y="316" font-size="10.5" text-anchor="middle" fill="#475569">
+          투여 후 3분: <tspan font-weight="700" fill="#3730a3">거친면 소포체</tspan> 최대 → 20분: <tspan font-weight="700" fill="#b45309">골지체</tspan> 최대 → 120분: <tspan font-weight="700" fill="#047857">분비 소낭 및 세포 밖</tspan> 최대
+        </text>
+      </svg>
+      <div class="caption">내막계 협동에 의한 분비 단백질 이동 경로와 팔라데의 방사성 표지 아미노산 추적 실험 타임라인. 분비 소낭이 세포막과 융합하며 단백질을 세포 밖으로 방출한다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 원리 탐구 · 미토콘드리아와 엽록체의 이중막과 세포 내 공생설(Endosymbiotic Theory)</strong>
+      미토콘드리아와 엽록체는 다른 단일막 소기관(소포체·골지체·리소좀)과 전혀 다른 <strong>이중막</strong>과 독자적 유전 체계를 갖고 있습니다.
+      생물학자 린 마굴리스(Lynn Margulis, 1967)가 정립한 <strong>세포 내 공생설</strong>에 따르면, 원시 혐기성 진핵세포(숙주)가 산소 호흡을 하는 <strong>호기성 원핵생물(세균)</strong>을 식세포 작용으로 삼킨 뒤 소화하지 않고 공생하면서 <strong>미토콘드리아</strong>로 진화했고, 그 후 일부 진핵세포가 광합성을 하는 <strong>남세균(시아노박테리아)</strong>을 추가로 삼켜 공생하면서 <strong>엽록체</strong>로 진화했습니다.
+      <ol>
+        <li><strong>이중막 구조</strong>: <strong>내막</strong>은 과거 삼켜진 원핵생물의 세포막에서 유래(전자전달계 효소·세균 특유의 지질 카디오리핀 존재)하고, <strong>외막</strong>은 숙주 세포가 삼킬 때 감싼 세포막(식포막)에서 유래했습니다.</li>
+        <li><strong>자체 원형 DNA 보유</strong>: 진핵세포의 핵 DNA는 선형이지만, 미토콘드리아와 엽록체 내부에는 원핵생물과 똑같은 <strong>고리 모양의 원형 DNA</strong>(히스톤 없음)가 들어 있습니다.</li>
+        <li><strong>70S 리보솜 보유</strong>: 진핵세포 세포질의 80S 리보솜과 달리, 두 소기관 내부에는 세균과 동일한 크기의 <strong>70S 리보솜</strong>이 존재하여 일부 단백질을 자체 합성하며 세균 표적 항생제에 민감합니다.</li>
+        <li><strong>독립적 이분법 증식</strong>: 핵의 세포 주기와 별개로 세균처럼 스스로 DNA를 복제하고 <strong>이분법</strong>으로 분열·증식합니다.</li>
+        <li><strong>진화 순서 추론</strong>: 모든 진핵생물(동물·식물·균류·원생생물)이 미토콘드리아를 가지지만 엽록체는 광합성 진핵생물(식물·조류)만 가지므로, <strong>호기성 세균 공생(미토콘드리아)이 먼저</strong> 일어나고 <strong>광합성 세균 공생(엽록체)이 나중에</strong> 일어났음을 알 수 있습니다!</li>
+      </ol>
+    </div>
+
+    <h3>리소좀 · 액포 · 세포벽의 특화 기능</h3>
+    <table class="striped all-td-left">
+      <caption>진핵세포 주요 소기관의 막 구조와 핵심 기능 총정리</caption>
+      <thead>
+        <tr>
+          <th>세포 소기관</th>
+          <th>막 구조</th>
+          <th>핵심 구조 특징</th>
+          <th>주요 기능</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>핵</strong></td>
+          <td>이중막</td>
+          <td>핵막(핵공), 염색사(DNA+히스톤), 핵인</td>
+          <td>유전 정보 저장·복제·전사, 세포의 생명 활동 총괄 조절</td>
+        </tr>
+        <tr>
+          <td><strong>리보솜</strong></td>
+          <td><strong>비막성</strong></td>
+          <td>rRNA + 단백질(대·소 단위체), 원핵·진핵 공통</td>
+          <td>mRNA 유전 정보 번역 → <strong>단백질 합성</strong></td>
+        </tr>
+        <tr>
+          <td><strong>거친면 소포체</strong></td>
+          <td>단일막</td>
+          <td>핵막과 연결, 표면에 리보솜 부착</td>
+          <td>부착 리보솜에서 합성된 단백질의 1차 가공·접힘·수송</td>
+        </tr>
+        <tr>
+          <td><strong>매끈면 소포체</strong></td>
+          <td>단일막</td>
+          <td>리보솜 없음, 관 모양 막 네트워크</td>
+          <td>인지질·스테로이드 등 <strong>지질 합성</strong>, 독성 물질 해독, \(\text{Ca}^{2+}\) 저장</td>
+        </tr>
+        <tr>
+          <td><strong>골지체</strong></td>
+          <td>단일막</td>
+          <td>납작한 주머니(시스터나) 적층, 시스면/트랜스면</td>
+          <td>소포체에서 온 단백질·지질의 변형·분류·포장 및 분비(리소좀 형성)</td>
+        </tr>
+        <tr>
+          <td><strong>미토콘드리아</strong></td>
+          <td><strong>이중막</strong></td>
+          <td>외막 + 주름진 내막(<strong>크리스타</strong>), 기질, 자체 원형 DNA·70S 리보솜</td>
+          <td><strong>세포 호흡</strong>을 통해 유기물의 화학 에너지를 <strong>ATP</strong>로 전환 (동·식물 공통!)</td>
+        </tr>
+        <tr>
+          <td><strong>엽록체</strong></td>
+          <td><strong>이중막</strong></td>
+          <td>외막·내막 + <strong>틸라코이드(그라나)</strong> + <strong>스트로마</strong>, 자체 원형 DNA·70S 리보솜</td>
+          <td><strong>광합성</strong>으로 태양 빛에너지를 포도당의 화학 에너지로 고정 (식물·조류)</td>
+        </tr>
+        <tr>
+          <td><strong>리소좀</strong></td>
+          <td>단일막</td>
+          <td>골지체 유래, 내부 산성(pH 약 4.5~5) 가수분해효소</td>
+          <td>식세포로 삼킨 이물질·세균 분해 및 낡은 소기관 제거(<strong>자가포식</strong>, 세포 내 소화)</td>
+        </tr>
+        <tr>
+          <td><strong>액포</strong></td>
+          <td>단일막</td>
+          <td>성숙한 식물세포에서 부피 50~90% 차지 (액포막=토노플라스트)</td>
+          <td>물·양분·노폐물·<strong>안토시아닌 색소</strong> 저장, 삼투압 조절 및 <strong>팽압</strong>으로 식물 형태 유지</td>
+        </tr>
+        <tr>
+          <td><strong>세포벽</strong></td>
+          <td>비막성 외벽</td>
+          <td>세포막 바깥쪽, 식물 주성분은 <strong>셀룰로스</strong> (전투과성)</td>
+          <td>세포 모양 유지·기계적 보호, 저장액에서 과도한 수분 유입 시 <strong>세포 파열 방지</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>내신 최빈출 오개념 경보! · 세포 소기관 3대 함정</strong>
+      <ul>
+        <li><strong>함정 1: "식물세포에는 엽록체만 있고 미토콘드리아는 없다" (X)</strong> → 엽록체는 양분(포도당)을 생산하는 공장이고, 미토콘드리아는 양분을 분해해 당장 쓸 에너지(ATP)를 만드는 발전소입니다. 식물도 밤이나 뿌리 세포에서 살아가기 위해 24시간 세포 호흡을 해야 하므로 <strong>식물세포에는 엽록체와 미토콘드리아가 둘 다 존재</strong>합니다!</li>
+        <li><strong>함정 2: "세포벽이 세포 안팎의 물질 출입을 선택적으로 조절한다" (X)</strong> → 세포벽은 구멍이 커서 대부분의 물과 용질이 자유롭게 드나드는 <strong>전투과성</strong> 구조입니다. 물질 출입을 선택적으로 통제하는 것은 오직 <strong>세포막(선택적 투과성)</strong>입니다!</li>
+        <li><strong>함정 3: "리보솜은 단일막 소기관이다 / 원핵세포에는 리보솜이 없다" (X)</strong> → 리보솜은 인지질 막이 전혀 없는 <strong>비막성</strong> 구조이며, 모든 생물이 단백질을 합성해야 하므로 <strong>원핵세포와 진핵세포 모두</strong>에 존재합니다!</li>
+      </ul>
+    </div>
+
+    <h2>세포막의 유동 모자이크 모델과 물질 출입의 원리</h2>
+    <p>
+      세포막(Plasma Membrane)은 세포 내부를 외부 환경과 경계 짓고 물질의 출입을 정밀하게 통제하는 약 \(7\text{--}8\text{ nm}\) 두께의 얇은 막입니다.
+      싱어와 니콜슨(Singer &amp; Nicolson, 1972)이 제안한 <strong>유동 모자이크 모델(Fluid Mosaic Model)</strong>은 세포막의 구조를 두 가지 핵심 키워드로 설명합니다.
+    </p>
+    <ul>
+      <li><strong>인지질 이중층 (Phospholipid Bilayer)</strong>: 인지질은 극성의 <strong>친수성 머리(인산기 포함)</strong>와 무극성의 <strong>소수성 꼬리(지방산 2가닥)</strong>를 함께 지닌 양친매성 분자입니다. 세포 안(세포질)과 세포 밖(조직액)이 모두 물(수용액)이므로, 친수성 머리가 양 바깥면을 향하고 소수성 꼬리가 서로 마주 보며 막 내부로 숨은 <strong>이중층</strong>을 자발적으로 형성합니다.</li>
+      <li><strong>유동성 (Fluidity)과 모자이크(Mosaic)</strong>: 인지질과 그 사이에 박혀 있거나(내재성 단백질) 표면에 붙어 있는(표재성 단백질) <strong>막단백질</strong>은 고정된 벽돌이 아니라 수평 방향으로 자유롭게 이동할 수 있습니다. (인간 세포와 생쥐 세포의 막단백질에 각각 빨강·초록 형광을 표지해 융합시키면 약 40분 뒤 두 색의 막단백질이 막 전체에 골고루 섞이는 <strong>프라이와 에디딘의 세포 융합 실험</strong>이 결정적 증거입니다.) 동물세포 막에는 <strong>콜레스테롤</strong>이 끼어 있어 고온에서는 과도한 유동을 막고 저온에서는 막이 딱딱하게 굳는 것을 막는 유동성 완충제 역할을 합니다.</li>
+    </ul>
+
+    <h3>세포막을 통한 물질 출입 4대 메커니즘</h3>
+    <p>
+      세포막의 내부가 소수성 지방산 꼬리로 채워져 있기 때문에, 물질의 크기·극성·전하 여부 및 농도 기울기에 따라 통과 경로와 에너지(ATP) 사용 여부가 엄격히 달라집니다. 이를 세포막의 <strong>선택적 투과성(Selective Permeability)</strong>이라 합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>세포막을 통한 물질 이동 방식(단순 확산·촉진 확산·삼투·능동 수송) 완벽 비교</caption>
+      <thead>
+        <tr>
+          <th>이동 방식</th>
+          <th>이동 방향</th>
+          <th>ATP 소모</th>
+          <th>막단백질 이용</th>
+          <th>대표 이동 물질</th>
+          <th>농도 차–이동 속도 특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>단순 확산</strong><br>(수동 수송)</td>
+          <td>고농도 \(\to\) 저농도</td>
+          <td><strong>X</strong></td>
+          <td><strong>X</strong><br>(인지질 이중층 직접 통과)</td>
+          <td>크기가 작은 무극성 기체(\(\text{O}_2, \text{CO}_2\)), 지용성 물질(지방산, 스테로이드 호르몬)</td>
+          <td>농도 차가 커질수록 이동 속도가 <strong>직선으로 계속 증가</strong></td>
+        </tr>
+        <tr>
+          <td><strong>촉진 확산</strong><br>(수동 수송)</td>
+          <td>고농도 \(\to\) 저농도</td>
+          <td><strong>X</strong></td>
+          <td><strong>O</strong><br>(통로·운반체 단백질)</td>
+          <td>수용성 분자(포도당, 아미노산), 전하를 띤 이온(\(\text{Na}^+, \text{K}^+, \text{Cl}^-\)), 물(아쿠아포린)</td>
+          <td>초기에는 빠르나 <strong>막단백질이 포화</strong>되면 최대 속도(\(V_{\max}\))로 일정해짐</td>
+        </tr>
+        <tr>
+          <td><strong>삼투</strong><br>(물의 확산)</td>
+          <td>용질 <strong>저농도 \(\to\) 고농도</strong><br>(물이 많은 쪽 \(\to\) 적은 쪽)</td>
+          <td><strong>X</strong></td>
+          <td>일부 <strong>O</strong><br>(아쿠아포린 + 인지질 틈)</td>
+          <td><strong>용매(물 분자, \(\text{H}_2\text{O}\))</strong></td>
+          <td>용질 농도 차(삼투압 차)에 비례하여 순이동; 등장액에서 순이동량 = 0 (동적 평형)</td>
+        </tr>
+        <tr>
+          <td><strong>능동 수송</strong><br>(기초)</td>
+          <td><strong>저농도 \(\to\) 고농도</strong><br>(농도 기울기 역행!)</td>
+          <td><strong>O (필수!)</strong></td>
+          <td><strong>O</strong><br>(펌프 단백질)</td>
+          <td>\(\text{Na}^+-\text{K}^+\) 펌프(\(\text{Na}^+\) 3개 방출 / \(\text{K}^+\) 2개 유입), 소장 융털·콩팥 세뇨관 포도당 재흡수, 뿌리털 무기염류 흡수</td>
+          <td><strong>세포 호흡 저해제</strong>(ATP 생성 차단) 처리 시 즉시 중단됨!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="striped all-td-left">
+      <caption>삼투 현상: 외부 용액 농도에 따른 동물세포(적혈구)와 식물세포(양파 표피)의 변화</caption>
+      <thead>
+        <tr>
+          <th>외부 용액 (세포 내부 대비)</th>
+          <th>물의 순이동 방향</th>
+          <th>동물세포 (적혈구 · 세포벽 X)</th>
+          <th>식물세포 (양파 표피 · 세포벽 O)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>저장액</strong> (낮은 농도, 예: 증류수)</td>
+          <td>세포 밖 \(\longrightarrow\) <strong>세포 안</strong></td>
+          <td>부피 팽창 후 <strong>터짐 (용혈)</strong></td>
+          <td>세포벽이 버텨 터지지 않고 빵빵해짐 (<strong>팽윤 상태</strong>, 팽압 \(T\) 최대, 흡수력 \(S = P - T = 0\))</td>
+        </tr>
+        <tr>
+          <td><strong>등장액</strong> (같은 농도, 예: 0.9% 생리식염수)</td>
+          <td>유입량 = 유출량 (<strong>순이동 0</strong>, 동적 평형)</td>
+          <td>정상 형태 유지</td>
+          <td>정상 형태 유지 (한계 원형질 분리 직전·정상)</td>
+        </tr>
+        <tr>
+          <td><strong>고장액</strong> (높은 농도, 예: 진한 소금물)</td>
+          <td>세포 안 \(\longrightarrow\) <strong>세포 밖</strong></td>
+          <td>수분 손실로 <strong>쭈그러듦 (위축)</strong></td>
+          <td>세포벽은 형태 유지, 세포막이 오그라들어 세포벽에서 떨어짐 (<strong>원형질 분리</strong>, 팽압 \(T = 0\), 흡수력 \(S = P\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>탐구 예제 · 세포 소기관 방사성 추적 및 세포막 물질 이동 판독</strong>
+      <p><strong>[문제]</strong> 어떤 진핵세포에 방사성 동위원소(\(^{3}\text{H}\))로 표지된 아미노산(류신)을 짧은 시간 공급한 뒤 배양하며 세 세포 소기관 A, B, C에서 측정한 방사능의 상대적 비율이 시간에 따라 다음과 같이 변하였다.</p>
+      <ul>
+        <li>3분: A가 최대(72%) &nbsp;|&nbsp; 20분: B가 최대(58%) &nbsp;|&nbsp; 120분: C가 최대(66%)</li>
+      </ul>
+      <p>또한 이 세포의 세포막을 통한 두 물질 X, Y의 이동 속도를 세포 안팎의 농도 차에 따라 측정하고, 세포 호흡 저해제를 처리했을 때의 변화를 관찰하였다. 물질 X는 농도 차가 커져도 일정 속도에서 포화되었으며 호흡 저해제 처리 시 이동 속도에 변화가 없었다. 반면 물질 Y는 세포 안 농도가 밖보다 이미 10배 높은 상태에서도 안으로 유입되었고, 호흡 저해제 처리 시 이동이 멈추었다.</p>
+      <ol>
+        <li>소기관 A, B, C의 이름과 막 구조(이중막/단일막)를 각각 쓰시오.</li>
+        <li>물질 X와 Y의 이동 방식을 판별하고, X의 이동 속도가 일정 수준 이상 높아지지 않는 이유를 서술하시오.</li>
+        <li>만약 이 세포가 성숙한 식물세포라면, 15% 설탕물(고장액)에 넣었을 때 세포벽과 세포막 사이 공간에는 어떤 물질이 채워지게 되는지 쓰시오.</li>
+      </ol>
+      <p><strong>[풀이]</strong></p>
+      <ol>
+        <li>분비 단백질의 이동 경로는 <code>거친면 소포체 → 골지체 → 분비 소낭</code>이므로, <strong>A = 거친면 소포체</strong>, <strong>B = 골지체</strong>, <strong>C = 분비 소낭</strong>이며 세 구조 모두 <strong>단일막</strong>으로 이루어져 있다.</li>
+        <li>물질 X는 호흡 저해제(ATP 차단)에 영향을 받지 않으므로 수동 수송이고, 속도 포화 현상이 나타나므로 막단백질을 이용하는 <strong>촉진 확산</strong>이다. 속도가 포화되는 이유는 <strong>세포막에 존재하는 수송 단백질(막단백질)의 수가 유한하여, 일정 농도 이상에서 모든 막단백질이 물질 X의 수송에 동원(포화)되기 때문</strong>이다. 물질 Y는 농도 기울기를 거슬러(저→고농도) 이동하고 ATP 공급이 끊기면 중단되므로 <strong>능동 수송</strong>이다.</li>
+        <li>원형질 분리가 일어나 세포막이 세포벽에서 떨어지면, 세포벽은 <strong>전투과성</strong>이므로 외부 용액인 <strong>15% 설탕물</strong>이 세포벽을 그대로 통과해 세포벽과 세포막 사이의 빈 공간을 채운다! (<em>※ "진공이나 공기, 순수한 물이 찬다"고 답하면 오답!</em>)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 생명체의 구성 체제, 세포 소기관(단백질 분비·공생설), 세포막과 물질 출입</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "세균(원핵세포)은 방이 하나뿐인 원룸이고, 사람 세포(진핵세포)는 주방·침실·화장실·발전실이 벽(막)으로 나뉜 대저택과 같다. 방을 막으로 나누어 구획화하면 생명 활동에 어떤 결정적 이점이 생길까?" ② "식물세포는 엽록체로 포도당을 스스로 만드는데, 식물세포에도 미토콘드리아가 있을까?" ③ "배추에 소금을 뿌리면 물이 빠지고, 시든 상추를 찬물에 담그면 아삭해진다. 반대로 세포가 이미 많이 가지고 있는 칼륨 이온(\(\text{K}^+\))을 농도가 더 낮은 바깥에서 억지로 끌어들이려면 무엇이 필요할까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"원형질 분리 시 세포벽과 세포막 사이의 빈 공간은 비어 있거나 순수한 물로 찬다"</em> → <strong>전투과성 세포벽 핵심 오개념!</strong> 세포벽은 설탕 분자까지 모두 통과시키므로 외부 고장액(설탕물)이 그대로 들어와 채운다는 점을 붉은 양파 표피 실험과 함께 각인시킨다. ② <em>"촉진 확산은 막단백질이 도와주므로 ATP를 사용한다"</em> → 막단백질은 문(통로)이나 회전문(운반체)일 뿐이며 농도 기울기(고→저)를 따라 저절로 흐르므로 ATP를 쓰지 않는다. 오직 저→고농도로 역행하는 <strong>능동 수송</strong>만 ATP를 소모한다! ③ <em>"세포 내 공생설에서 엽록체가 미토콘드리아보다 먼저 공생했다"</em> → 미토콘드리아는 모든 진핵생물 공통, 엽록체는 식물·조류만 보유하므로 미토콘드리아(호기성 세균) 선행 공생이 논리적 귀결임을 계통수로 보여 준다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판 왼쪽에 <strong>[단백질 택배 공장 흐름도]</strong>(<code>핵[주문서] → 리보솜[제작] → 소포체[조립·1차 포장] → 골지체[송장 분류·최종 포장] → 분비 소낭[배송 트럭] → 세포막[출하]</code>)를, 오른쪽에 <strong>[막 수송 3곡선 그래프]</strong>(단순 확산 직선 / 촉진 확산 포화 곡선 / 능동 수송 호흡 저해제 투입 시 급락 선)를 나란히 판서한다. 실험실에서는 붉은 양파 표피를 증류수·0.9%·10% 설탕물에 담가 염색 없이 보라색 액포의 수축(원형질 분리)을 관찰하면 성공률이 매우 높다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 <em>통합과학1</em>에서 다룬 확산·삼투 기초 위에 2022 개정 <em>생명과학</em>에서는 원핵 vs 진핵, 세포 내 공생설, 능동 수송 기초까지 시야를 확장한다. 이는 3단원 <em>흥분의 전도(\(\text{Na}^+-\text{K}^+\) 펌프와 이온 통로)</em> 및 진로 선택 <em>세포와 물질대사</em>로 곧바로 이어진다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 최빈출 4대 유형: ① 세포 소기관 그림 기호 매칭 + 이중막/단일막/비막성 분류(리보솜 비막성, 식물세포 미토콘드리아 유무 주의!), ② 팔라데 방사성 동위원소 추적 시간별 그래프 해석, ③ 세포 내 공생설 증거 4~5가지 서술(이중막·원형 DNA·70S 리보솜·독립 이분법), ④ 단순 확산 vs 촉진 확산 그래프 비교 및 호흡 저해제 처리 시 능동 수송 변화 판독.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 물질대사와 효소·ATP -->
+    <!-- ===================================================================== -->
+    <h1>물질대사와 효소·ATP</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12생과01-03</var></span>
+      <ul>
+        <li><strong>고1 통합과학1 생명 시스템의 화학 반응</strong>: 동화·이화 작용의 개념, 효소(생체 촉매)의 활성화 에너지 감소, 카탈레이스 과산화수소 분해 실험.</li>
+        <li><strong>중2 동물과 에너지</strong>: 소화 효소(아밀레이스, 펩신, 트립신, 라이페이스)의 기질 특이성과 최적 온도·pH 기초.</li>
+        <li><strong>화학 기초</strong>: 발열 반응(\(\Delta H &lt; 0\))과 흡열 반응(\(\Delta H &gt; 0\)), 화학 결합의 형성과 절단에 따른 에너지 출입.</li>
+      </ul>
+    </div>
+
+    <h2>물질대사의 본질: 동화 작용과 이화 작용</h2>
+    <p>
+      <strong>물질대사(Metabolism)</strong>란 생명체 내부에서 생명을 유지하기 위해 일어나는 <strong>모든 화학 반응</strong>을 총칭합니다.
+      물질대사는 시험관 속의 일반 화학 반응과 구별되는 세 가지 본질적 특징을 지닙니다.
+    </p>
+    <ol>
+      <li><strong>반드시 에너지 출입이 동반된다</strong>: 화학 결합이 새로 만들어질 때 에너지를 흡수하거나(흡열), 기존 결합이 끊어지며 더 안정한 저분자가 될 때 에너지를 방출(발열)합니다.</li>
+      <li><strong>생체 촉매인 효소(Enzyme)가 관여한다</strong>: 효소가 반응의 활성화 에너지를 크게 낮추어 주므로, 체온(약 \(36.5\;^\circ\text{C}\))이라는 매우 낮은 온도에서도 생명 유지에 필요한 속도로 화학 반응이 일어납니다.</li>
+      <li><strong>단계적으로 진행된다</strong>: 한 번에 폭발적으로 반응하지 않고 여러 단계의 중간 대사 경로를 거치며, 각 단계마다 서로 다른 특이적 효소가 작용하여 에너지를 안전하고 효율적으로 관리합니다.</li>
+    </ol>
+
+    <table class="striped all-td-left">
+      <caption>동화 작용과 이화 작용의 정밀 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>동화 작용 (Anabolism)</th>
+          <th>이화 작용 (Catabolism)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>물질의 변화</strong></td>
+          <td><strong>저분자 물질 \(\longrightarrow\) 고분자 물질 (합성)</strong></td>
+          <td><strong>고분자 물질 \(\longrightarrow\) 저분자 물질 (분해)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>에너지 출입</strong></td>
+          <td><strong>에너지 흡수 (흡열 반응, \(\Delta H &gt; 0\))</strong></td>
+          <td><strong>에너지 방출 (발열 반응, \(\Delta H &lt; 0\))</strong></td>
+        </tr>
+        <tr>
+          <td><strong>반응물 vs 생성물 에너지</strong></td>
+          <td>반응물 에너지 <strong>&lt;</strong> 생성물 에너지</td>
+          <td>반응물 에너지 <strong>&gt;</strong> 생성물 에너지</td>
+        </tr>
+        <tr>
+          <td><strong>효소 관여 여부</strong></td>
+          <td>관여함 (O)</td>
+          <td>관여함 (O)</td>
+        </tr>
+        <tr>
+          <td><strong>ATP와의 관계</strong></td>
+          <td>주로 ATP 가수분해(또는 빛) 에너지를 <strong>소모</strong><br>(단, \(\text{ADP}+\text{P}_i \to \text{ATP}\) 합성 자체도 동화!)</td>
+          <td>방출된 에너지의 일부를 <strong>ATP 합성</strong>에 이용<br>(단, 소화·과산화수소 분해는 열만 방출, ATP 합성 X)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 예시</strong></td>
+          <td><strong>광합성</strong>(\(\text{CO}_2+\text{H}_2\text{O} \to \text{포도당}\)), <strong>단백질 합성</strong>(아미노산 \(\to\) 단백질), 글리코젠 합성, DNA 복제, 간에서의 <strong>요소 합성</strong></td>
+          <td><strong>세포 호흡</strong>(포도당 \(\to \text{CO}_2+\text{H}_2\text{O}\)), <strong>소화</strong>(녹말 \(\to\) 포도당, 단백질 \(\to\) 아미노산), 과산화수소 분해, <strong>ATP 분해</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>수능·내신 최빈출 구분! · "모든 이화 작용에서 ATP가 합성된다?" (X!)</strong>
+      <ul>
+        <li><strong>세포 호흡</strong>과 <strong>소화</strong>는 둘 다 고분자를 저분자로 분해하고 에너지를 방출하는 <strong>이화 작용</strong>입니다.</li>
+        <li>그러나 <strong>세포 호흡</strong>은 세포 내부(세포질·미토콘드리아)에서 일어나며 방출 에너지의 일부를 <strong>ATP로 저장</strong>하는 반면, <strong>소화</strong>는 세포 밖(입·위·소장의 소화관 내강)에서 일어나며 방출된 에너지는 <strong>ATP 합성에 쓰이지 않고 모두 열에너지로 방출</strong>됩니다!</li>
+        <li>마찬가지로 <strong>요소 합성</strong>(암모니아 \(\to\) 요소)과 <strong>ATP 합성</strong>(\(\text{ADP} + \text{P}_i \to \text{ATP}\))은 에너지를 흡수하여 더 큰 분자를 만드는 <strong>동화 작용</strong>임을 반드시 기억하십시오.</li>
+      </ul>
+    </div>
+
+    <h2>효소의 구조와 활성화 에너지 감소 원리</h2>
+    <p>
+      화학 반응이 일어나기 위해서는 반응물 분자들이 서로 충돌하여 기존 화학 결합이 느슨해지는 불안정한 중간 상태인 <strong>전이 상태(Transition State)</strong>를 거쳐야 합니다.
+      이때 반응물이 전이 상태에 도달하기 위해 넘어야 하는 최소한의 에너지 장벽을 <strong>활성화 에너지(\(E_a\), Activation Energy)</strong>라고 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>효소의 작용 원리와 절대 불변의 열역학 법칙</strong>
+      $$ \text{E (효소)} + \text{S (기질)} \rightleftharpoons \text{ES (효소-기질 복합체)} \longrightarrow \text{E (효소, 재사용)} + \text{P (생성물)} $$
+      <ul>
+        <li><strong>활성화 에너지 감소</strong>: 효소는 기질과 결합해 <strong>효소-기질 복합체(ES)</strong>를 형성함으로써, 반응이 훨씬 낮은 에너지 장벽을 넘어 진행되도록 <strong>활성화 에너지(\(E_a\))를 낮추어 반응 속도를 획기적으로 높입니다</strong> (\(E_{a,\text{효소 있음}} &lt; E_{a,\text{효소 없음}}\)).</li>
+        <li><strong>반응열(\(\Delta H\)) 절대 불변</strong>: 반응물과 생성물의 고유 에너지 준위는 효소의 유무와 무관하므로, <strong>반응열(\(\Delta H = E_{\text{생성물}} - E_{\text{반응물}}\))과 최종 생성물의 총량은 효소를 써도 절대 변하지 않습니다!</strong></li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 375" width="760" height="375" role="img" aria-label="이화 작용과 동화 작용의 에너지 도표, 효소에 의한 활성화 에너지 감소 및 효소-기질 복합체 재사용 모식도">
+        <defs>
+          <marker id="svg3-arr-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#334155" />
+          </marker>
+          <marker id="svg3-arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#dc2626" />
+          </marker>
+          <marker id="svg3-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#2563eb" />
+          </marker>
+          <marker id="svg3-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#059669" />
+          </marker>
+          <marker id="svg3-arr-rev-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto">
+            <path d="M7,0 L0,3 L7,6 Z" fill="#dc2626" />
+          </marker>
+          <marker id="svg3-arr-rev-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto">
+            <path d="M7,0 L0,3 L7,6 Z" fill="#2563eb" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="375" fill="#ffffff" rx="8" />
+        <text x="380" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">이화(발열) vs 동화(흡열) 에너지 도표와 효소의 활성화 에너지(Eₐ) 감소</text>
+
+        <!-- ==================== LEFT: CATABOLISM (EXERGONIC) ==================== -->
+        <rect x="20" y="38" width="350" height="222" rx="10" fill="#fafbfc" stroke="#e2e8f0" stroke-width="1.2" />
+        <text x="195" y="57" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b91c1c">이화 작용 (발열 · 분해 · ΔH &lt; 0)</text>
+
+        <!-- Axes -->
+        <line x1="56" y1="234" x2="56" y2="68" stroke="#334155" stroke-width="1.8" marker-end="url(#svg3-arr-dark)" />
+        <line x1="56" y1="234" x2="352" y2="234" stroke="#334155" stroke-width="1.8" marker-end="url(#svg3-arr-dark)" />
+        <text x="42" y="76" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">에너지</text>
+        <text x="336" y="250" font-size="10" text-anchor="middle" fill="#334155">반응 경로</text>
+
+        <!-- Dashed energy reference lines -->
+        <line x1="56" y1="142" x2="330" y2="142" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="56" y1="208" x2="330" y2="208" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="120" y1="78" x2="218" y2="78" stroke="#dc2626" stroke-width="1" stroke-dasharray="2,3" />
+        <line x1="158" y1="112" x2="218" y2="112" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,3" />
+
+        <!-- Curve without enzyme (solid red-brown) -->
+        <path d="M 66 142 H 104 C 138 142, 152 78, 184 78 C 216 78, 232 208, 266 208 H 326"
+              fill="none" stroke="#dc2626" stroke-width="2.6" />
+        <!-- Curve with enzyme (dashed blue) -->
+        <path d="M 104 142 C 138 142, 154 112, 184 112 C 214 112, 230 208, 266 208"
+              fill="none" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="6,4" />
+
+        <!-- Plateau labels -->
+        <text x="86" y="135" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">반응물</text>
+        <text x="86" y="156" font-size="9.5" text-anchor="middle" fill="#64748b">(고분자)</text>
+        <text x="298" y="201" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">생성물</text>
+        <text x="298" y="222" font-size="9.5" text-anchor="middle" fill="#64748b">(저분자)</text>
+
+        <!-- Interval Arrows: A (Ea1), B (Ea2), C (reduction), D (Delta H) -->
+        <line x1="134" y1="81" x2="134" y2="139" stroke="#dc2626" stroke-width="1.6" marker-start="url(#svg3-arr-rev-red)" marker-end="url(#svg3-arr-red)" />
+        <text x="122" y="114" font-size="10" font-weight="700" text-anchor="end" fill="#dc2626">A (Eₐ₁)</text>
+
+        <line x1="184" y1="115" x2="184" y2="139" stroke="#2563eb" stroke-width="1.6" marker-start="url(#svg3-arr-rev-blue)" marker-end="url(#svg3-arr-blue)" />
+        <text x="184" y="155" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1d4ed8">B (Eₐ₂)</text>
+
+        <line x1="210" y1="81" x2="210" y2="109" stroke="#059669" stroke-width="1.6" marker-end="url(#svg3-arr-green)" />
+        <text x="216" y="98" font-size="9.5" font-weight="700" text-anchor="start" fill="#047857">C (감소량)</text>
+
+        <line x1="286" y1="145" x2="286" y2="205" stroke="#334155" stroke-width="1.8" marker-end="url(#svg3-arr-dark)" />
+        <text x="292" y="172" font-size="10" font-weight="700" text-anchor="start" fill="#1e293b">D (ΔH)</text>
+        <text x="292" y="185" font-size="9" text-anchor="start" fill="#64748b">방출·불변!</text>
+
+        <!-- ==================== RIGHT: ANABOLISM (ENDERGONIC) ==================== -->
+        <rect x="390" y="38" width="350" height="222" rx="10" fill="#fafbfc" stroke="#e2e8f0" stroke-width="1.2" />
+        <text x="565" y="57" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">동화 작용 (흡열 · 합성 · ΔH &gt; 0)</text>
+
+        <!-- Axes -->
+        <line x1="426" y1="234" x2="426" y2="68" stroke="#334155" stroke-width="1.8" marker-end="url(#svg3-arr-dark)" />
+        <line x1="426" y1="234" x2="722" y2="234" stroke="#334155" stroke-width="1.8" marker-end="url(#svg3-arr-dark)" />
+        <text x="412" y="76" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">에너지</text>
+        <text x="706" y="250" font-size="10" text-anchor="middle" fill="#334155">반응 경로</text>
+
+        <!-- Reference lines -->
+        <line x1="426" y1="208" x2="700" y2="208" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="426" y1="150" x2="700" y2="150" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="488" y1="78" x2="585" y2="78" stroke="#dc2626" stroke-width="1" stroke-dasharray="2,3" />
+        <line x1="528" y1="115" x2="585" y2="115" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,3" />
+
+        <!-- Curve without enzyme (solid red) -->
+        <path d="M 436 208 H 474 C 508 208, 522 78, 554 78 C 586 78, 602 150, 636 150 H 696"
+              fill="none" stroke="#dc2626" stroke-width="2.6" />
+        <!-- Curve with enzyme (dashed blue) -->
+        <path d="M 474 208 C 508 208, 524 115, 554 115 C 584 115, 600 150, 636 150"
+              fill="none" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="6,4" />
+
+        <!-- Plateau labels -->
+        <text x="456" y="201" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">반응물</text>
+        <text x="456" y="222" font-size="9.5" text-anchor="middle" fill="#64748b">(저분자)</text>
+        <text x="668" y="143" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">생성물</text>
+        <text x="668" y="164" font-size="9.5" text-anchor="middle" fill="#64748b">(고분자)</text>
+
+        <!-- Interval Arrows -->
+        <line x1="498" y1="81" x2="498" y2="205" stroke="#dc2626" stroke-width="1.6" marker-start="url(#svg3-arr-rev-red)" marker-end="url(#svg3-arr-red)" />
+        <text x="492" y="138" font-size="10" font-weight="700" text-anchor="end" fill="#dc2626">Eₐ₁</text>
+        <text x="492" y="150" font-size="9" text-anchor="end" fill="#dc2626">(효소 X)</text>
+
+        <line x1="554" y1="118" x2="554" y2="205" stroke="#2563eb" stroke-width="1.6" marker-start="url(#svg3-arr-rev-blue)" marker-end="url(#svg3-arr-blue)" />
+        <text x="554" y="222" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1d4ed8">Eₐ₂ (효소 O)</text>
+
+        <line x1="658" y1="205" x2="658" y2="153" stroke="#334155" stroke-width="1.8" marker-end="url(#svg3-arr-dark)" />
+        <text x="664" y="180" font-size="10" font-weight="700" text-anchor="start" fill="#1e293b">ΔH</text>
+        <text x="664" y="193" font-size="9" text-anchor="start" fill="#64748b">흡수·불변!</text>
+
+        <!-- Legend pills -->
+        <line x1="594" y1="74" x2="622" y2="74" stroke="#dc2626" stroke-width="2.4" />
+        <text x="627" y="78" font-size="10" fill="#dc2626">효소 없을 때</text>
+        <line x1="594" y1="91" x2="622" y2="91" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="5,3" />
+        <text x="627" y="95" font-size="10" fill="#1d4ed8">효소 있을 때</text>
+
+        <!-- ==================== BOTTOM: ENZYME-SUBSTRATE MECHANISM ==================== -->
+        <rect x="20" y="272" width="720" height="92" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+        <text x="380" y="290" font-size="11.5" font-weight="700" text-anchor="middle" fill="#065f46">효소의 기질 특이성(활성 부위 입체 결합)과 재사용 메커니즘</text>
+
+        <!-- Stage 1: E + S -->
+        <path d="M 65 304 H 130 V 342 H 65 V 304 Z" fill="none" />
+        <path d="M 68 312 H 84 L 94 324 L 106 324 L 116 312 H 132 V 344 H 68 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+        <text x="100" y="339" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0369a1">효소 (E)</text>
+        <path d="M 152 310 H 184 L 174 323 H 162 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.6" />
+        <text x="168" y="338" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">기질 (S)</text>
+        <text x="142" y="328" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">+</text>
+
+        <!-- Arrow 1 -->
+        <line x1="196" y1="324" x2="238" y2="324" stroke="#059669" stroke-width="2" marker-end="url(#svg3-arr-green)" />
+
+        <!-- Stage 2: ES Complex -->
+        <path d="M 254 312 H 270 L 280 324 L 292 324 L 302 312 H 318 V 344 H 254 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+        <path d="M 270 310 H 302 L 292 323 H 280 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.6" />
+        <text x="286" y="339" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0369a1">ES 복합체</text>
+        <text x="382" y="317" font-size="9.5" font-weight="700" text-anchor="middle" fill="#047857">활성화 에너지 감소</text>
+        <line x1="332" y1="325" x2="432" y2="325" stroke="#059669" stroke-width="2" marker-end="url(#svg3-arr-green)" />
+
+        <!-- Stage 3: E + P1 + P2 -->
+        <path d="M 450 312 H 466 L 476 324 L 488 324 L 498 312 H 514 V 344 H 450 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+        <text x="482" y="339" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0369a1">효소 (E)</text>
+        <text x="528" y="328" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">+</text>
+        <polygon points="545,310 562,310 558,324 550,324" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5" />
+        <polygon points="570,310 587,310 582,324 574,324" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5" />
+        <text x="566" y="339" font-size="9.5" font-weight="700" text-anchor="middle" fill="#15803d">생성물 (P₁, P₂)</text>
+
+        <!-- Reuse loop -->
+        <path d="M 482 346 C 482 361, 100 361, 100 347" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#svg3-arr-blue)" />
+        <text x="290" y="361" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0369a1">효소는 반응 전후 변하지 않고 원상 복귀 → 새로운 기질과 결합하여 재사용!</text>
+      </svg>
+      <div class="caption">이화 작용(발열)과 동화 작용(흡열)에서 효소에 의한 활성화 에너지(Eₐ) 감소와 반응열(ΔH) 불변 원리, 그리고 효소-기질 복합체(ES) 형성 및 재사용 과정.</div>
+    </div>
+
+    <h3>효소의 4대 특성과 카탈레이스 검증 실험</h3>
+    <ul>
+      <li><strong>기질 특이성 (Substrate Specificity)</strong>: 효소는 주성분이 구형 단백질이며, 표면에 특정 기질과 입체적으로 꼭 맞는 움푹한 <strong>활성 부위(Active Site)</strong>를 가집니다. 고전적인 '열쇠-자물쇠 모형'을 넘어 현대에는 기질이 결합할 때 효소의 활성 부위가 미세하게 구조를 맞추어 꼭 감싸는 <strong>유도 적합 모형(Induced Fit Model)</strong>으로 설명합니다. 따라서 아밀레이스는 녹말만, 라이페이스는 중성 지방만, 카탈레이스는 과산화수소(\(\text{H}_2\text{O}_2\))만 분해합니다.</li>
+      <li><strong>재사용 (Reusability)</strong>: 생성물이 떨어져 나온 효소는 원래 입체 구조 그대로 남기 때문에, 새로운 기질을 공급하면 반응을 다시 촉매합니다.</li>
+      <li><strong>온도와 pH 민감성 (단백질 변성)</strong>: 체온 부근(약 \(35\text{--}40\;^\circ\text{C}\))에서 반응 속도가 최대(최적 온도)이며, 저온에서는 분자 운동이 둔화되어 일시적으로 활성이 낮아질 뿐 온도를 높이면 회복됩니다. 그러나 <strong>고온(끓는 물 등)</strong>이나 극단적 pH에서는 단백질의 입체 구조가 파괴되는 <strong>영구적 열변성(Denaturation)</strong>이 일어나 온도를 다시 낮추어도 활성이 회복되지 않습니다! (※ 무기 촉매인 \(\text{MnO}_2\)는 끓여도 변성되지 않습니다.) 또한 위 속 <strong>펩신</strong>은 최적 pH 약 2, 침 <strong>아밀레이스</strong>는 pH 7, 이자액 <strong>트립신</strong>은 pH 8로 작용 부위에 최적화되어 있습니다.</li>
+      <li><strong>기질 농도 포화</strong>: 효소 농도가 일정할 때 기질 농도를 높이면 초기 반응 속도가 증가하다가, 모든 효소의 활성 부위가 기질과 결합해 <strong>포화</strong>되면 최대 반응 속도(\(V_{\max}\))에 도달해 더 이상 빨라지지 않습니다.</li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>핵심 탐구 실험 · 생체 촉매 카탈레이스(Catalase)와 과산화수소 분해</strong>
+      세포 호흡 등의 과정에서 부산물로 생기는 유독한 과산화수소(\(\text{H}_2\text{O}_2\))를 생물의 간·감자·무 등에 풍부한 효소 <strong>카탈레이스</strong>가 빠르게 무해한 물과 산소로 분해합니다:
+      $$ 2\text{H}_2\text{O}_2 \xrightarrow{\text{카탈레이스}} 2\text{H}_2\text{O} + \text{O}_2 \uparrow $$
+      <ul>
+        <li><strong>시험관 A (3% \(\text{H}_2\text{O}_2\) + 증류수)</strong>: 음성 대조군 → 기포 거의 발생하지 않음(활성화 에너지가 높음).</li>
+        <li><strong>시험관 B (3% \(\text{H}_2\text{O}_2\) + \(\text{MnO}_2\) 가루)</strong>: 무기 촉매 대조군 → 기포 활발히 발생(가열해도 활성 유지).</li>
+        <li><strong>시험관 C (3% \(\text{H}_2\text{O}_2\) + 생감자즙 또는 생간)</strong>: 실험군 → 거품(<strong>\(\text{O}_2\)</strong>) 폭발적 발생! 꺼져가는 향불을 넣으면 다시 활활 타오름. 반응이 끝난 시험관 C에 <strong>\(\text{H}_2\text{O}_2\)를 새로 추가</strong>하면 기포가 다시 발생 → <strong>효소의 재사용 증명</strong>!</li>
+        <li><strong>시험관 D (3% \(\text{H}_2\text{O}_2\) + 끓인 감자즙)</strong>: 열변성 대조군 → 기포 발생 X → 효소의 주성분이 <strong>단백질</strong>이라 고온에서 입체 구조가 변성되었음을 증명!</li>
+      </ul>
+    </div>
+
+    <h2>생명체의 에너지 화폐: ATP의 구조와 ATP–ADP 순환</h2>
+    <p>
+      포도당 1몰이 완전히 산화되면 약 \(686\text{ kcal}\)라는 막대한 에너지가 방출됩니다.
+      만약 세포가 포도당을 통째로 한 번에 태워 생명 활동에 쓰려 한다면, 이는 마치 10만 원짜리 수표 한 장만 들고 500원짜리 자판기를 쓰려는 것과 같을 뿐 아니라 한꺼번에 쏟아진 열 때문에 세포 단백질이 모두 익어 버립니다.
+      따라서 모든 생명체는 영양소에서 얻은 큰 에너지를 소액의 범용 <strong>에너지 화폐</strong>인 <strong>ATP(아데노신 삼인산, Adenosine Triphosphate)</strong>로 나누어 충전해 두고, 필요할 때마다 즉시 쪼개어 사용합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>ATP의 분자 구성과 에너지 화폐 순환 반응식</strong>
+      <ul>
+        <li><strong>분자 구조</strong>: \(\text{ATP} = \underbrace{\text{아데닌(염기)} + \text{리보스(5탄당)}}_{\text{아데노신 (Adenosine)}} + \text{인산기 3개 } (-\text{P}\sim\text{P}\sim\text{P})\)</li>
+        <li><strong>인산기 수에 따른 명칭</strong>: 인산기 1개 = <strong>AMP</strong>(RNA 뉴클레오타이드와 동일!), 인산기 2개 = <strong>ADP</strong>, 인산기 3개 = <strong>ATP</strong>.</li>
+        <li><strong>가역적 순환 반응</strong>:
+          $$ \text{ATP} + \text{H}_2\text{O} \underset{\text{합성 (동화 · 에너지 흡수)}}{\overset{\text{가수분해 (이화 · 에너지 방출)}}{\rightleftharpoons}} \text{ADP} + \text{P}_i + \text{에너지}(\approx 7.3\text{ kcal/mol}) $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>대학 기초 심화 · 왜 '고에너지 인산 결합(\(\sim\))'을 끊을 때 큰 에너지가 방출될까?</strong>
+      종종 "고에너지 인산 결합이 유난히 단단하고 강한 결합이라서 끊어질 때 에너지가 많이 나온다"고 오해하지만, 화학 결합을 끊는 행위 자체는 언제나 에너지를 흡수합니다!
+      그럼에도 ATP 가수분해(\(\text{ATP} + \text{H}_2\text{O} \to \text{ADP} + \text{P}_i\))의 자유 에너지 변화가 \(\Delta G^\circ' \approx -7.3\text{ kcal/mol}\) (\(-30.5\text{ kJ/mol}\))로 매우 큰 음수(강한 발열·자발적 방출)인 이유는,
+      ① ATP의 인산기 3개가 모두 <strong>음전하(\(\text{O}^-\))를 띠고 좁은 공간에 밀집해 정전기적 반발력</strong>이 크므로 ATP 자체가 높은 에너지 상태(불안정)에 있고,
+      ② 말단 인산기가 떨어져 나온 <strong>\(\text{ADP}\)와 무기 인산(\(\text{P}_i\))이 공명 구조와 물 분자 수화를 통해 훨씬 더 안정한 저에너지 상태</strong>가 되기 때문입니다.
+      즉 '고에너지 결합'이란 결합력이 강하다는 뜻이 아니라, <strong>가수분해될 때 방출하는 자유 에너지가 크다</strong>는 생화학적 표현입니다!
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="ATP 분자 구조(아데닌, 리보스, 3개의 인산기와 고에너지 인산 결합) 및 ATP-ADP 에너지 화폐 순환도">
+        <defs>
+          <marker id="svg4-arr-blue" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 Z" fill="#2563eb" />
+          </marker>
+          <marker id="svg4-arr-red" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 Z" fill="#dc2626" />
+          </marker>
+          <marker id="svg4-arr-green" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 Z" fill="#059669" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="400" fill="#ffffff" rx="8" />
+        <text x="380" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">ATP의 분자 구조와 ATP ↔ ADP + Pᵢ 에너지 화폐 순환</text>
+
+        <!-- ==================== TOP: ATP STRUCTURE ==================== -->
+        <rect x="20" y="38" width="720" height="148" rx="10" fill="#fafbfc" stroke="#e2e8f0" stroke-width="1.2" />
+
+        <!-- Top Brackets: AMP, ADP, ATP -->
+        <path d="M 78 60 V 53 H 416 V 60" fill="none" stroke="#64748b" stroke-width="1.3" />
+        <text x="247" y="50" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">AMP (1인산)</text>
+
+        <path d="M 78 72 V 66 H 518 V 72" fill="none" stroke="#2563eb" stroke-width="1.4" />
+        <text x="466" y="62" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">ADP (2인산)</text>
+
+        <path d="M 78 84 V 78 H 620 V 84" fill="none" stroke="#dc2626" stroke-width="1.6" />
+        <text x="570" y="74" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">ATP (아데노신 삼인산)</text>
+
+        <!-- Adenine (Purine double ring) -->
+        <polygon points="94,102 124,94 148,106 148,132 124,144 94,132" fill="#ede9fe" stroke="#6d28d9" stroke-width="2" />
+        <polygon points="148,106 174,100 186,119 174,138 148,132" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2" />
+        <text x="136" y="123" font-size="11.5" font-weight="700" text-anchor="middle" fill="#4c1d95">아데닌 (염기)</text>
+
+        <!-- Bond Adenine -> Ribose -->
+        <line x1="186" y1="119" x2="220" y2="119" stroke="#475569" stroke-width="2.4" />
+
+        <!-- Ribose (Pentagon) -->
+        <polygon points="266,94 308,112 294,145 238,145 224,112" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+        <text x="266" y="120" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0369a1">리보스</text>
+        <text x="266" y="135" font-size="9.5" text-anchor="middle" fill="#0369a1">(5탄당)</text>
+
+        <!-- Adenosine Bottom Bracket -->
+        <path d="M 94 152 V 161 H 308 V 152" fill="none" stroke="#6d28d9" stroke-width="1.6" />
+        <text x="201" y="177" font-size="11" font-weight="700" text-anchor="middle" fill="#5b21b6">아데노신 (Adenosine)</text>
+
+        <!-- Ester bond Ribose -> P1 -->
+        <line x1="308" y1="119" x2="366" y2="119" stroke="#475569" stroke-width="2.4" />
+        <text x="337" y="111" font-size="9" text-anchor="middle" fill="#64748b">일반 결합</text>
+
+        <!-- P1 -->
+        <circle cx="392" cy="119" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" />
+        <text x="392" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#92400e">P</text>
+
+        <!-- High-energy wavy bond 1 -->
+        <path d="M 418 119 Q 427 109, 436 119 T 454 119 T 470 119" fill="none" stroke="#dc2626" stroke-width="3" />
+
+        <!-- P2 -->
+        <circle cx="496" cy="119" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" />
+        <text x="496" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#92400e">P</text>
+
+        <!-- High-energy wavy bond 2 (Primary hydrolysis site) -->
+        <path d="M 522 119 Q 531 109, 540 119 T 558 119 T 574 119" fill="none" stroke="#dc2626" stroke-width="3.2" />
+        <!-- Scissors / Break indicator -->
+        <line x1="548" y1="96" x2="548" y2="144" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2" />
+
+        <!-- P3 -->
+        <circle cx="600" cy="119" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4" />
+        <text x="600" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#991b1b">P</text>
+
+        <!-- Callout for high-energy bonds -->
+        <rect x="358" y="152" width="368" height="26" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+        <text x="542" y="169" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">고에너지 인산 결합 (~, 2곳): 말단 절단 시 약 7.3 kcal/mol 방출</text>
+
+        <!-- ==================== BOTTOM: ATP-ADP CYCLE ==================== -->
+        <!-- Left Box: Cellular Respiration -->
+        <rect x="20" y="206" width="194" height="176" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+        <text x="117" y="230" font-size="12.5" font-weight="700" text-anchor="middle" fill="#065f46">세포 호흡 (이화 · 발열)</text>
+        <text x="117" y="253" font-size="11" text-anchor="middle" fill="#1e293b">포도당 + O₂</text>
+        <text x="117" y="272" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">↓ 유기물 산화 분해</text>
+        <text x="117" y="292" font-size="11" text-anchor="middle" fill="#1e293b">CO₂ + H₂O</text>
+        <rect x="34" y="308" width="166" height="58" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" />
+        <text x="117" y="328" font-size="10.5" font-weight="700" text-anchor="middle" fill="#047857">방출 에너지 분배</text>
+        <text x="117" y="344" font-size="10" text-anchor="middle" fill="#1d4ed8">• 약 34% → ATP 충전</text>
+        <text x="117" y="359" font-size="10" text-anchor="middle" fill="#dc2626">• 약 66% → 열(체온 유지)</text>
+
+        <!-- Center Cycle: ATP (Top) <-> ADP + Pi (Bottom) -->
+        <rect x="312" y="208" width="136" height="44" rx="22" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4" />
+        <text x="380" y="229" font-size="14" font-weight="700" text-anchor="middle" fill="#991b1b">ATP</text>
+        <text x="380" y="244" font-size="9.5" text-anchor="middle" fill="#b91c1c">(에너지 충전 상태)</text>
+
+        <rect x="306" y="336" width="148" height="44" rx="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" />
+        <text x="380" y="357" font-size="14" font-weight="700" text-anchor="middle" fill="#1e40af">ADP + Pᵢ</text>
+        <text x="380" y="372" font-size="9.5" text-anchor="middle" fill="#1d4ed8">(에너지 방전 상태)</text>
+
+        <!-- Left upward arc: ADP + Pi -> ATP (Synthesis) -->
+        <path d="M 306 352 C 254 334, 254 256, 306 234" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#svg4-arr-blue)" />
+        <text x="275" y="286" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">ATP 합성</text>
+        <text x="275" y="301" font-size="9.5" text-anchor="middle" fill="#1e40af">(동화·흡수)</text>
+
+        <!-- Energy input arrow from Left box into synthesis arc -->
+        <path d="M 216 294 H 252" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#svg4-arr-green)" />
+
+        <!-- Right downward arc: ATP -> ADP + Pi (Hydrolysis) -->
+        <path d="M 454 234 C 506 256, 506 334, 454 352" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#svg4-arr-red)" />
+        <text x="485" y="286" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">ATP 분해</text>
+        <text x="485" y="301" font-size="9.5" text-anchor="middle" fill="#991b1b">(이화·방출)</text>
+
+        <!-- Energy output arrow from hydrolysis arc into Right box -->
+        <path d="M 504 294 H 540" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#svg4-arr-red)" />
+
+        <!-- Center badge -->
+        <text x="380" y="292" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">에너지 공역</text>
+        <text x="380" y="307" font-size="9.5" text-anchor="middle" fill="#64748b">(하루 수천 회 순환)</text>
+
+        <!-- Right Box: Life Activities -->
+        <rect x="546" y="206" width="194" height="176" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+        <text x="643" y="230" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">생명 활동에 에너지 이용</text>
+        <g font-size="10" fill="#1e293b">
+          <text x="556" y="256">• <tspan font-weight="700" fill="#1d4ed8">근육 수축</tspan> (기계적 운동)</text>
+          <text x="556" y="278">• <tspan font-weight="700" fill="#1d4ed8">능동 수송</tspan> (Na⁺-K⁺ 펌프)</text>
+          <text x="556" y="300">• <tspan font-weight="700" fill="#1d4ed8">물질 합성</tspan> (단백질·DNA·요소)</text>
+          <text x="556" y="322">• <tspan font-weight="700" fill="#1d4ed8">생장·발광·발전</tspan> (반딧불이 등)</text>
+          <text x="556" y="344">• <tspan font-weight="700" fill="#1d4ed8">정신 활동·체온 유지</tspan></text>
+        </g>
+        <text x="643" y="370" font-size="9.5" font-weight="700" text-anchor="middle" fill="#475569">→ 최종적으로 열에너지 방출</text>
+      </svg>
+      <div class="caption">ATP(아데노신 삼인산)의 분자 구조와 고에너지 인산 결합(2곳), 그리고 세포 호흡(이화)과 생명 활동(동화·운동·수송)을 매개하는 ATP–ADP 에너지 화폐 순환.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>탐구 예제 · 효소 활성화 에너지 그래프 판독 및 ATP 에너지 효율 계산</strong>
+      <p><strong>[문제]</strong> 그림 3의 왼쪽(이화 작용) 그래프에서 반응물의 에너지는 \(120\text{ kJ/mol}\), 생성물의 에너지는 \(50\text{ kJ/mol}\), 효소가 없을 때 전이 상태의 최고 에너지는 \(210\text{ kJ/mol}\), 효소가 있을 때 최고 에너지는 \(155\text{ kJ/mol}\)이다.</p>
+      <ol>
+        <li>효소가 없을 때의 활성화 에너지(\(A\)), 효소가 있을 때의 활성화 에너지(\(B\)), 효소에 의해 감소한 활성화 에너지(\(C\)), 그리고 반응열의 크기(\(D\))를 각각 구하시오.</li>
+        <li>이 반응에서 효소의 농도를 2배로 늘리면 \(B\)와 \(D\)의 값은 각각 어떻게 변하는가?</li>
+        <li>포도당 1몰이 세포 호흡으로 완전 산화될 때 총 \(686\text{ kcal}\)의 에너지가 방출되며, 이 과정에서 약 \(32\text{ mol}\)의 ATP가 합성된다. ATP 1몰의 가수분해 에너지를 \(7.3\text{ kcal}\)라 할 때, 포도당의 에너지가 ATP에 저장되는 효율(\(\%\))과 나머지 에너지의 행방을 구하시오.</li>
+      </ol>
+      <p><strong>[풀이]</strong></p>
+      <ol>
+        <li>활성화 에너지는 항상 <strong>반응물의 에너지</strong>에서 출발하여 전이 상태 최고점까지의 높이 차이다!
+          <ul>
+            <li>\(A = 210 - 120 = 90\text{ kJ/mol}\)</li>
+            <li>\(B = 155 - 120 = 35\text{ kJ/mol}\)</li>
+            <li>\(C = A - B = 90 - 35 = 55\text{ kJ/mol}\)</li>
+            <li>\(D = |50 - 120| = 70\text{ kJ/mol}\) (발열이므로 \(\Delta H = -70\text{ kJ/mol}\))</li>
+          </ul>
+        </li>
+        <li>효소 농도를 2배로 늘려도 효소 분자 1개가 낮추는 반응 경로 자체는 동일하므로 <strong>\(B\)와 \(D\)는 모두 변하지 않는다!</strong> 다만 단위 시간당 형성되는 효소-기질 복합체(ES) 수가 늘어 <strong>초기 반응 속도만 빨라질 뿐</strong>이다.</li>
+        <li>ATP 32몰에 저장된 화학 에너지는 \(32 \times 7.3 = 233.6\text{ kcal}\)이다. 따라서 에너지 저장 효율은
+          $$ \frac{233.6}{686} \times 100 \approx 34.1\% $$
+          이며, 나머지 약 <strong>\(65.9\%\)(\(\approx 452.4\text{ kcal}\))는 열에너지로 방출</strong>되어 정온 동물(사람 등)의 <strong>체온 유지</strong>에 쓰이거나 체외로 빠져나간다.
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 물질대사(동화·이화), 효소의 활성화 에너지 감소, ATP 구조와 에너지 화폐 순환</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "포도당에 성냥불을 붙이면 \(400\;^\circ\text{C}\) 넘게 달구어야 타는데, 우리 몸은 \(36.5\;^\circ\text{C}\)에서 어떻게 포도당을 분해해 살아갈까?" ② "효소를 넣으면 반응이 빨라진다. 그렇다면 반응이 끝났을 때 나오는 총 열량(반응열)도 더 많아질까?" ③ "왜 세포는 포도당을 근육 수축이나 신경 전달에 바로 쓰지 않고 굳이 ATP라는 중간 물질로 한 번 더 바꿀까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"ATP는 아데닌 + 디옥시리보스 + 인산 3개로 되어 있다"</em> → <strong>DNA와 RNA 혼동 최다 오답!</strong> ATP의 5탄당은 DNA의 디옥시리보스가 아니라 RNA와 같은 <strong>리보스</strong>이다(그래서 ATP에서 인산기 2개가 떨어지면 바로 RNA 단위체인 AMP 뉴클레오타이드가 된다!). ② <em>"ATP의 고에너지 인산 결합은 3개 모두이다"</em> → 리보스와 첫 번째 인산 사이의 결합은 일반 에스터 결합이고, <strong>고에너지 인산 결합은 인산기와 인산기 사이 2곳</strong>뿐이다! ③ <em>"효소는 동화 작용에서는 활성화 에너지를 높이고, 이화 작용에서만 낮춘다"</em> → <strong>치명적 오개념!</strong> 효소는 동화(흡열)든 이화(발열)든 <strong>항상 활성화 에너지(\(E_a\))를 낮추어</strong> 반응 속도를 높인다!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ATP 비유로는 <strong>'10만 원권 수표(포도당) → 은행 환전소(미토콘드리아) → 1,000원짜리 지폐/충전식 보조배터리(ATP)'</strong> 비유가 직관적이다. 특히 충전식 배터리 비유를 쓰면 <code>완충(ATP) ↔ 방전(ADP + Pᵢ)</code>이 하루에 체중과 맞먹는 양(성인 기준 약 50~70 kg 분량!)만큼 반복 재순환된다는 사실에 학생들이 강하게 몰입한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 통합과학 효소·카탈레이스 개념에 <strong>ATP 분자 구조(아데노신·리보스·고에너지 인산 결합)</strong>와 <strong>에너지 공역(이화–ATP–동화)</strong>을 정식으로 결합하는 핵심 단원이다. 후속 3단원 <em>근수축·흥분 전도</em>와 진로 선택 <em>세포와 물질대사(효소 저해제·미카엘리스-멘텐 곡선)</em>의 직접 전제가 된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 필수 출제 4대 포인트: ① 동화(흡열)·이화(발열) 그래프에서 \(E_{a1}, E_{a2}, \Delta E_a, \Delta H\) 구간 기호 정확히 읽기(특히 동화 그래프에서 \(E_a\)를 생성물 기준이 아닌 <strong>반응물 기준</strong>에서 재야 함!), ② ATP 구조 그림에서 <strong>아데닌·리보스·아데노신·AMP·ADP·고에너지 인산 결합 위치</strong> 묻기, ③ <code>ATP → ADP + Pᵢ</code>는 이화·발열, <code>ADP + Pᵢ → ATP</code>는 동화·흡열 구분, ④ 소화(ATP 생성 X) vs 세포 호흡(ATP 생성 O) 대비.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 세포 호흡과 광합성의 에너지 흐름 -->
+    <!-- ===================================================================== -->
+    <h1>세포 호흡과 광합성의 에너지 흐름</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12생과01-03</var></span>
+      <ul>
+        <li><strong>중2 식물과 에너지</strong>: 광합성의 재료(물·이산화탄소·빛에너지)와 산물(포도당·산소), 식물의 호흡(낮과 밤 24시간 내내 진행!).</li>
+        <li><strong>고1 통합과학2 생태계와 환경</strong>: 생산자(광합성)·소비자·분해자 사이의 탄소 순환과 생태계 에너지 피라미드(열에너지 손실).</li>
+        <li><strong>앞선 단원 연계</strong>: 미토콘드리아와 엽록체의 이중막 구조, 동화 vs 이화 작용, ATP 에너지 화폐 순환.</li>
+      </ul>
+    </div>
+
+    <h2>세포 호흡: 유기물의 단계적 산화와 ATP 생성</h2>
+    <p>
+      <strong>세포 호흡(Cellular Respiration)</strong>은 세포가 포도당과 같은 유기물을 효소의 촉매 작용으로 단계적으로 산화·분해하여 생명 활동에 필요한 <strong>ATP</strong>를 합성하는 대표적인 <strong>이화 작용(발열 반응)</strong>입니다.
+      진핵세포의 산소 호흡은 세포질에서 시작해 <strong>미토콘드리아</strong>에서 완결됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>산소 호흡(세포 호흡)의 전체 화학 반응식</strong>
+      $$ \text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2 + 6\text{H}_2\text{O} \xrightarrow{\text{효소, 세포질·미토콘드리아}} 6\text{CO}_2 + 12\text{H}_2\text{O} + \text{에너지}(\text{약 }32\text{ ATP} + \text{열}) $$
+      <p><em>(양변에서 물 \(6\text{H}_2\text{O}\)를 소거한 간략식: \(\text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2 \longrightarrow 6\text{CO}_2 + 6\text{H}_2\text{O} + \text{에너지}\). 실제 반응에서는 중간 단계에 물 6분자가 반응물로 들어가고 전자전달계 끝에서 물 12분자가 새로 생성됩니다.)</em></p>
+    </div>
+
+    <p>
+      일반 선택 《생명과학》에서는 세부 효소 이름을 모두 외울 필요는 없지만, 세포 호흡이 <strong>어디서 어떤 흐름으로 단계적 산화를 거치는지</strong> 큰 지도를 그려 두면 진로 선택 《세포와 물질대사》로 자연스럽게 연결됩니다.
+    </p>
+    <ol>
+      <li><strong>해당과정 (세포질)</strong>: 포도당(6탄당)이 산소 없이도 2분자의 피루브산(3탄당)으로 쪼개지며 소량의 ATP(순 2 ATP)와 고에너지 전자 운반체(NADH)를 생성합니다.</li>
+      <li><strong>피루브산 산화 및 TCA 회로 (미토콘드리아 기질)</strong>: 피루브산이 미토콘드리아 기질로 들어가 완전히 산화되면서 포도당의 탄소 6개가 모두 <strong>\(\text{CO}_2\)</strong>로 방출되고, 대량의 고에너지 전자(NADH, \(\text{FADH}_2\))와 소량의 ATP가 만들어집니다.</li>
+      <li><strong>산화적 인산화 (미토콘드리아 내막 크리스타)</strong>: 고에너지 전자가 내막의 전자전달계를 통과하며 방출하는 에너지로 막 사이 공간에 \(\text{H}^+\) 농도 기울기를 형성하고, \(\text{H}^+\)가 ATP 합성효소를 통과할 때 <strong>대량의 ATP(약 28 ATP)</strong>가 쏟아져 나오며 최종 전자 수용체인 <strong>\(\text{O}_2\)</strong>가 \(\text{H}^+\)와 결합해 <strong>\(\text{H}_2\text{O}\)</strong>를 형성합니다. <em>(미토콘드리아 내막이 <strong>크리스타</strong>로 주름진 이유가 바로 이 산화적 인산화 표면적을 극대화하기 위함입니다!)</em></li>
+    </ol>
+
+    <table class="striped all-td-left">
+      <caption>세포 호흡과 체외 연소(포도당 연소)의 결정적 차이</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>세포 호흡 (체내 산화)</th>
+          <th>연소 (체외 산화)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>반응물과 생성물</strong></td>
+          <td colspan="2">동일함 (\(\text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2 \to 6\text{CO}_2 + 6\text{H}_2\text{O}\)) 및 총 방출 에너지량(\(686\text{ kcal/mol}\))도 동일!</td>
+        </tr>
+        <tr>
+          <td><strong>반응 온도</strong></td>
+          <td><strong>낮은 온도</strong> (체온, 약 \(36.5\;^\circ\text{C}\))</td>
+          <td><strong>매우 높은 온도</strong> (발화점 \(400\;^\circ\text{C}\) 이상)</td>
+        </tr>
+        <tr>
+          <td><strong>효소 관여</strong></td>
+          <td><strong>O</strong> (여러 단계의 특이적 효소 관여)</td>
+          <td><strong>X</strong></td>
+        </tr>
+        <tr>
+          <td><strong>에너지 방출 방식</strong></td>
+          <td>여러 단계에 걸쳐 <strong>조금씩 단계적</strong> 방출</td>
+          <td>단숨에 <strong>한꺼번에 다량</strong> 방출</td>
+        </tr>
+        <tr>
+          <td><strong>방출 에너지 형태</strong></td>
+          <td><strong>ATP (약 34%) + 열에너지 (약 66%)</strong></td>
+          <td><strong>빛에너지 + 열에너지 (100%, ATP 합성 X)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>핵심 탐구 실험 · 효모의 발효(무산소 호흡)와 퀴네 발효관 실험</strong>
+      단세포 진핵 균류인 <strong>효모(Yeast)</strong>는 산소가 있을 때는 미토콘드리아에서 산소 호흡을 하지만, 산소가 부족해지면 세포질에서 <strong>알코올 발효</strong>를 수행하여 소량의 ATP를 얻습니다:
+      $$ \text{C}_6\text{H}_{12}\text{O}_6 \xrightarrow{\text{효모, 무산소 조건}} 2\text{C}_2\text{H}_5\text{OH (에탄올)} + 2\text{CO}_2 \uparrow + 2\text{ATP} $$
+      <ul>
+        <li><strong>실험 설계 (퀴네 발효관 4세트, 약 \(35\;^\circ\text{C}\) 항온 유지)</strong>:
+          발효관 A(증류수 + 효모액, <em>음성 대조군</em>), B(5% 포도당 용액 + 효모액), C(5% 설탕 용액 + 효모액), D(5% 녹말 용액 + 효모액)를 넣고 입구를 <strong>솜마개</strong>로 막은 뒤 <strong>맹관부(닫힌 관)에 모이는 기체 부피</strong>를 시간에 따라 측정합니다.</li>
+        <li><strong>핵심 결과 해석</strong>:
+          ① <strong>A(증류수)</strong>는 호흡 기질이 없어 기체가 거의 발생하지 않습니다.
+          ② <strong>B(포도당)</strong>와 <strong>C(설탕)</strong>에서는 효모가 이를 분해해 맹관부에 기체가 활발히 모입니다. (단, 설탕은 이당류라 가수분해 과정이 추가되거나 효모의 수크레이스 활성에 따라 반응 속도가 포도당과 차이를 보일 수 있으며, <strong>D(녹말)</strong>는 다당류로 효모에 녹말 분해 효소인 아밀레이스가 없으므로 기체가 거의 발생하지 않습니다!)</li>
+        <li><strong>발생 기체(\(\text{CO}_2\)) 확인 검증</strong>: 반응이 끝난 퀴네 발효관의 팽대부에 <strong>수산화 칼륨(\(\text{KOH}\)) 수용액</strong>(또는 \(\text{NaOH}\) 수용액)을 넣으면 맹관부의 수면이 급격히 상승하며 기체 부피가 크게 줄어듭니다. 이는 \(\text{KOH}\)가 이산화탄소를 흡수하기 때문이며(\(\text{CO}_2 + 2\text{KOH} \to \text{K}_2\text{CO}_3 + \text{H}_2\text{O}\)), 발생한 기체가 <strong>\(\text{CO}_2\)</strong>임을 입증합니다!</li>
+        <li><strong>솜마개의 기능</strong>: 외부 공기의 산소(\(\text{O}_2\)) 유입을 줄여 <strong>무산소 발효 조건</strong>을 유지하는 동시에, 내부에 \(\text{CO}_2\) 기체가 쌓여도 압력으로 용액이 터지지 않게 완충 역할을 합니다.</li>
+        <li><strong>발효 vs 산소 호흡</strong>: 발효는 포도당이 에탄올(또는 동물 근육의 젖산)까지만 <strong>불완전 분해</strong>되므로 산물 속에 여전히 많은 화학 에너지가 남아 있어 ATP 생성량(\(2\text{ ATP}\))이 산소 호흡(약 \(32\text{ ATP}\))보다 훨씬 적습니다.</li>
+      </ul>
+    </div>
+
+    <h2>광합성: 빛에너지의 화학에너지 고정</h2>
+    <p>
+      <strong>광합성(Photosynthesis)</strong>은 식물과 조류의 <strong>엽록체</strong>(및 남세균)가 태양의 <strong>빛에너지</strong>를 흡수하여 저에너지 무기물인 이산화탄소(\(\text{CO}_2\))와 물(\(\text{H}_2\text{O}\))로부터 고에너지 유기물인 포도당(\(\text{C}_6\text{H}_{12}\text{O}_6\))을 합성하는 대표적인 <strong>동화 작용(흡열 반응)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>광합성의 전체 화학 반응식과 2단계 개관</strong>
+      $$ 6\text{CO}_2 + 12\text{H}_2\text{O} \xrightarrow{\text{빛에너지, 엽록체}} \text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2 + 6\text{H}_2\text{O} $$
+      <ul>
+        <li><strong>1단계 · 명반응 (엽록체 틸라코이드 막 / 그라나)</strong>: 엽록소가 빛에너지를 흡수하여 <strong>물의 광분해</strong>(\(2\text{H}_2\text{O} \to 4\text{H}^+ + 4e^- + \text{O}_2\))를 일으키고, 이 과정에서 <strong>산소(\(\text{O}_2\))</strong>가 방출되며 다음 단계에 쓸 <strong>ATP</strong>와 환원력(<strong>NADPH</strong>)이 생성됩니다. <em>(※ 방사성 산소 동위원소 \(^{18}\text{O}\) 추적 실험 결과, 광합성으로 방출되는 \(\text{O}_2\)는 \(\text{CO}_2\)가 아니라 <strong>전부 물(\(\text{H}_2\text{O}\))</strong>에서 유래합니다!)</em></li>
+        <li><strong>2단계 · 탄소 고정 반응 / 캘빈 회로 (엽록체 스트로마)</strong>: 명반응에서 공급된 <strong>ATP와 NADPH</strong>의 화학 에너지를 사용하여, 기공을 통해 흡수한 <strong>\(\text{CO}_2\)</strong>를 고정·환원시켜 최종적으로 <strong>포도당(유기물)</strong>을 합성합니다.</li>
+      </ul>
+    </div>
+
+    <h2>미토콘드리아와 엽록체의 물질 순환 vs 에너지 일방향 흐름</h2>
+    <p>
+      지구 생명계의 두 거대 에너지 변환 엔진인 <strong>엽록체(광합성)</strong>와 <strong>미토콘드리아(세포 호흡)</strong>를 나란히 놓으면, 생태계와 세포를 지배하는 가장 위대한 자연 법칙 하나가 선명하게 드러납니다:
+      바로 <strong>"물질은 닫힌 고리로 순환하지만, 에너지는 순환하지 않고 한 방향으로 흐른다"</strong>는 원리입니다!
+    </p>
+    <ul>
+      <li><strong>물질의 순환 (Closed Cycle)</strong>: 엽록체가 만든 포도당(\(\text{C}_6\text{H}_{12}\text{O}_6\))과 \(\text{O}_2\)는 미토콘드리아의 반응물이 되고, 미토콘드리아가 내놓은 \(\text{CO}_2\)와 \(\text{H}_2\text{O}\)는 다시 엽록체의 재료로 재사용됩니다. 지구상의 탄소·수소·산소 원자는 수십억 년간 생명체와 환경을 오가며 끊임없이 순환합니다.</li>
+      <li><strong>에너지의 일방향 흐름 (One-Way Flow)</strong>: 에너지는 열역학 제1법칙에 따라 형태가 전환되지만(빛에너지 \(\to\) 포도당 화학에너지 \(\to\) ATP 화학에너지 \(\to\) 생명 활동), 모든 전환 단계마다 열역학 제2법칙(엔트로피 증가)에 따라 상당 부분이 <strong>열에너지</strong>로 빠져나갑니다. 한 번 흩어진 열에너지는 생명체가 다시 빛에너지나 포도당의 화학에너지로 되돌려 쓸 수 없으므로, <strong>생명계는 태양으로부터 빛에너지가 외부에서 계속 공급되어야만 유지</strong>될 수 있습니다!</li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 390" width="760" height="390" role="img" aria-label="엽록체(광합성)와 미토콘드리아(세포 호흡) 사이의 물질 순환과 에너지 일방향 흐름 연결도">
+        <defs>
+          <marker id="svg5-arr-amber" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 Z" fill="#d97706" />
+          </marker>
+          <marker id="svg5-arr-green" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 Z" fill="#15803d" />
+          </marker>
+          <marker id="svg5-arr-blue" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 Z" fill="#1d4ed8" />
+          </marker>
+          <marker id="svg5-arr-red" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 Z" fill="#dc2626" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="390" fill="#ffffff" rx="8" />
+        <text x="380" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">엽록체 ↔ 미토콘드리아: 물질의 순환과 에너지의 일방향 흐름</text>
+
+        <!-- ==================== TOP LEFT: SUN LIGHT ENERGY INPUT ==================== -->
+        <circle cx="155" cy="64" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.2" />
+        <g stroke="#eab308" stroke-width="2" stroke-linecap="round">
+          <line x1="155" y1="38" x2="155" y2="43" /><line x1="155" y1="85" x2="155" y2="90" />
+          <line x1="129" y1="64" x2="134" y2="64" /><line x1="176" y1="64" x2="181" y2="64" />
+          <line x1="137" y1="46" x2="141" y2="50" /><line x1="169" y1="78" x2="173" y2="82" />
+          <line x1="173" y1="46" x2="169" y2="50" /><line x1="141" y1="78" x2="137" y2="82" />
+        </g>
+        <text x="275" y="59" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">태양 빛에너지 (지속적 외부 유입)</text>
+        <text x="275" y="75" font-size="10" text-anchor="middle" fill="#92400e">생태계 에너지의 근원</text>
+        <line x1="155" y1="90" x2="155" y2="118" stroke="#d97706" stroke-width="3.2" marker-end="url(#svg5-arr-amber)" />
+
+        <!-- ==================== LEFT: CHLOROPLAST ==================== -->
+        <rect x="30" y="124" width="250" height="148" rx="42" fill="#dcfce7" stroke="#15803d" stroke-width="2.6" />
+        <rect x="39" y="133" width="232" height="130" rx="34" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.4" />
+        <text x="155" y="155" font-size="13.5" font-weight="700" text-anchor="middle" fill="#14532d">엽록체 (광합성)</text>
+        <text x="155" y="172" font-size="10.5" font-weight="700" text-anchor="middle" fill="#15803d">동화 작용 · 흡열 반응</text>
+        <!-- Grana icon -->
+        <g fill="#16a34a">
+          <rect x="66" y="186" width="28" height="6" rx="2" /><rect x="66" y="194" width="28" height="6" rx="2" /><rect x="66" y="202" width="28" height="6" rx="2" />
+          <rect x="116" y="190" width="28" height="6" rx="2" /><rect x="116" y="198" width="28" height="6" rx="2" /><rect x="116" y="206" width="28" height="6" rx="2" />
+        </g>
+        <line x1="94" y1="197" x2="116" y2="197" stroke="#15803d" stroke-width="1.6" />
+        <text x="202" y="196" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">그라나(명반응)</text>
+        <text x="202" y="211" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">스트로마(탄소 고정)</text>
+        <text x="155" y="246" font-size="10.5" font-weight="700" text-anchor="middle" fill="#065f46">빛에너지 → 포도당 화학에너지</text>
+
+        <!-- ==================== RIGHT: MITOCHONDRION ==================== -->
+        <rect x="480" y="124" width="250" height="148" rx="42" fill="#fee2e2" stroke="#dc2626" stroke-width="2.6" />
+        <!-- Inner folded cristae frame -->
+        <path d="M 505 136 H 705 C 718 136, 720 155, 720 198 C 720 241, 718 260, 705 260 H 505 C 492 260, 490 241, 490 198 C 490 155, 492 136, 505 136 Z"
+              fill="#fff5f5" stroke="#ef4444" stroke-width="1.5" />
+        <!-- Cristae folds -->
+        <path d="M 502 184 H 532 C 538 184, 538 194, 532 194 H 502 M 502 204 H 542 C 548 204, 548 214, 542 214 H 502" fill="none" stroke="#dc2626" stroke-width="1.6" />
+        <path d="M 708 184 H 676 C 670 184, 670 194, 676 194 H 708 M 708 204 H 668 C 662 204, 662 214, 668 214 H 708" fill="none" stroke="#dc2626" stroke-width="1.6" />
+        <text x="605" y="155" font-size="13.5" font-weight="700" text-anchor="middle" fill="#7f1d1d">미토콘드리아 (세포 호흡)</text>
+        <text x="605" y="172" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">이화 작용 · 발열 반응</text>
+        <text x="605" y="198" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">기질 (TCA 회로)</text>
+        <text x="605" y="214" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">내막 크리스타 (산화적 인산화)</text>
+        <text x="605" y="246" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">포도당 화학에너지 → ATP + 열</text>
+
+        <!-- ==================== CENTER: MATTER CYCLE ARROWS ==================== -->
+        <!-- Top arrow: Chloroplast -> Mitochondrion -->
+        <path d="M 284 156 Q 380 120, 474 156" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#svg5-arr-green)" />
+        <rect x="308" y="114" width="144" height="36" rx="8" fill="#ecfdf5" stroke="#86efac" stroke-width="1.2" />
+        <text x="380" y="130" font-size="11" font-weight="700" text-anchor="middle" fill="#14532d">포도당(C₆H₁₂O₆) + O₂</text>
+        <text x="380" y="144" font-size="9.5" text-anchor="middle" fill="#166534">(고에너지 유기물 + 산소)</text>
+
+        <!-- Center Cycle Badge -->
+        <rect x="315" y="182" width="130" height="34" rx="17" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" />
+        <text x="380" y="197" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">물질은 순환 (O)</text>
+        <text x="380" y="210" font-size="9" text-anchor="middle" fill="#475569">C · H · O 원자 재사용</text>
+
+        <!-- Bottom arrow: Mitochondrion -> Chloroplast -->
+        <path d="M 476 242 Q 380 278, 286 242" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#svg5-arr-blue)" />
+        <rect x="312" y="250" width="136" height="34" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="380" y="265" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">CO₂ + H₂O</text>
+        <text x="380" y="278" font-size="9.5" text-anchor="middle" fill="#1d4ed8">(저에너지 무기물)</text>
+
+        <!-- ==================== BOTTOM: ONE-WAY ENERGY FLOW ==================== -->
+        <line x1="605" y1="274" x2="605" y2="302" stroke="#dc2626" stroke-width="3" marker-end="url(#svg5-arr-red)" />
+
+        <rect x="480" y="308" width="250" height="68" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.6" />
+        <text x="605" y="328" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">ATP → 생명 활동 수행 → 열에너지 방출</text>
+        <text x="605" y="346" font-size="10" text-anchor="middle" fill="#7f1d1d">체온 유지 및 외부 환경(우주)으로 소실</text>
+        <text x="605" y="364" font-size="10" font-weight="700" text-anchor="middle" fill="#dc2626">에너지는 순환 불가 · 일방향 흐름!</text>
+
+        <!-- Red crossed-out arrow showing heat CANNOT recycle back to chloroplast -->
+        <path d="M 476 342 H 155 V 278" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4" />
+        <rect x="195" y="326" width="236" height="30" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4" />
+        <text x="313" y="345" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">✕ 열에너지는 빛/화학에너지로 재순환 불가</text>
+      </svg>
+      <div class="caption">엽록체(광합성)와 미토콘드리아(세포 호흡)의 물질 순환(C·H·O 재사용)과 에너지 일방향 흐름(빛 → 포도당 → ATP → 열 방출) 대비.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>광합성과 세포 호흡의 핵심 항목 완벽 대비표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>광합성 (Photosynthesis)</th>
+          <th>세포 호흡 (Cellular Respiration)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>일어나는 장소</strong></td>
+          <td><strong>엽록체</strong> (그라나·스트로마)</td>
+          <td>세포질 및 <strong>미토콘드리아</strong> (기질·크리스타)</td>
+        </tr>
+        <tr>
+          <td><strong>물질대사 유형</strong></td>
+          <td><strong>동화 작용</strong> (저분자 \(\to\) 고분자, 흡열)</td>
+          <td><strong>이화 작용</strong> (고분자 \(\to\) 저분자, 발열)</td>
+        </tr>
+        <tr>
+          <td><strong>반응물 \(\to\) 생성물</strong></td>
+          <td>\(\text{CO}_2 + \text{H}_2\text{O} \longrightarrow \text{C}_6\text{H}_{12}\text{O}_6 + \text{O}_2\)</td>
+          <td>\(\text{C}_6\text{H}_{12}\text{O}_6 + \text{O}_2 \longrightarrow \text{CO}_2 + \text{H}_2\text{O}\)</td>
+        </tr>
+        <tr>
+          <td><strong>에너지 전환</strong></td>
+          <td><strong>빛에너지 \(\longrightarrow\) 포도당의 화학에너지</strong></td>
+          <td><strong>포도당의 화학에너지 \(\longrightarrow\) ATP 화학에너지 + 열</strong></td>
+        </tr>
+        <tr>
+          <td><strong>일어나는 시각</strong></td>
+          <td><strong>빛이 있을 때</strong> (낮)</td>
+          <td><strong>빛의 유무와 무관하게 24시간 항상</strong> (낮과 밤 모두!)</td>
+        </tr>
+        <tr>
+          <td><strong>수행 생물</strong></td>
+          <td>식물, 조류, 광합성 세균(남세균 등)</td>
+          <td><strong>거의 모든 생물</strong> (동물·식물·균류·세균 공통!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>탐구 예제 · 효모 발효관 자료 해석 및 식물의 광합성–호흡 기체 교환 추론</strong>
+      <p><strong>[문제]</strong> 그림과 같은 퀴네 발효관 I~IV에 효모액 \(15\text{ mL}\)와 서로 다른 용액 \(20\text{ mL}\)를 각각 넣고 \(35\;^\circ\text{C}\)에서 30분간 방치한 뒤 맹관부에 모인 기체 부피를 측정하였다.</p>
+      <ul>
+        <li>발효관 I (증류수): \(0\text{ mL}\) &nbsp;|&nbsp; 발효관 II (5% 포도당 용액): \(8.4\text{ mL}\) &nbsp;|&nbsp; 발효관 III (10% 포도당 용액): \(13.2\text{ mL}\) &nbsp;|&nbsp; 발효관 IV (5% 포도당 용액 + 끓인 효모액): \(0\text{ mL}\)</li>
+      </ul>
+      <p>이후 발효관 III의 팽대부에 \(10\%\) \(\text{KOH}\) 수용액을 충분히 주입하였더니 맹관부의 기체 부피가 \(0.4\text{ mL}\)로 급감하였다.</p>
+      <ol>
+        <li>발효관 I과 IV를 설치한 실험적 목적(대조군 의의)을 각각 쓰시오.</li>
+        <li>\(\text{KOH}\) 수용액 주입 후 기체 부피가 급감한 이유를 화학 반응과 연결해 설명하고, 발효관 III의 용액에서 검출할 수 있는 유기 생성물 이름을 쓰시오.</li>
+        <li>어떤 녹색 식물이 빛의 세기가 강할 때는 시간당 \(\text{CO}_2\)를 \(12\text{ mg}\) 순흡수하고, 암실(빛 없음)에서는 시간당 \(\text{CO}_2\)를 \(3\text{ mg}\) 방출한다. (단, 호흡량은 빛의 세기와 무관하게 일정하다.) 빛이 강할 때 이 식물의 <strong>총광합성량</strong>(\(\text{CO}_2\) 기준)은 시간당 몇 \(\text{mg}\)인가?</li>
+      </ol>
+      <p><strong>[풀이]</strong></p>
+      <ol>
+        <li><strong>발효관 I(증류수)</strong>은 기질(포도당)이 없을 때 기체가 생기지 않음을 확인하여 발생 기체가 포도당 분해 산물임을 증명하는 대조군이고, <strong>발효관 IV(끓인 효모액)</strong>는 열변성된 효모에서는 반응이 일어나지 않음을 보여 살아 있는 효모의 <strong>효소 작용</strong>으로 일어난 생명 현상임을 검증하는 대조군이다.</li>
+        <li>\(\text{KOH}\) 수용액은 <strong>\(\text{CO}_2\) 기체를 선택적으로 흡수</strong>(\(\text{CO}_2 + 2\text{KOH} \to \text{K}_2\text{CO}_3 + \text{H}_2\text{O}\))하므로, 맹관부 기체의 대부분(\(12.8\text{ mL}\))이 <strong>이산화탄소(\(\text{CO}_2\))</strong>였음이 입증된다. 효모의 무산소 알코올 발효 산물이므로 용액 속에는 <strong>에탄올(\(\text{C}_2\text{H}_5\text{OH}\))</strong>이 축적되어 있다.</li>
+        <li>암실에서는 광합성이 \(0\)이고 호흡만 일어나므로 <strong>호흡량 = \(3\text{ mg/h}\)</strong>이다. 빛이 있을 때 식물은 호흡으로 만든 \(\text{CO}_2\) \(3\text{ mg/h}\)를 자체 소비하고도 모자라 외부에서 추가로 \(12\text{ mg/h}\)(순광합성량)를 흡수했으므로,
+          $$ \text{총광합성량} = \text{순광합성량} + \text{호흡량} = 12 + 3 = 15\text{ mg/h} $$
+          이다!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 세포 호흡, 효모 발효 실험, 광합성 및 물질 순환 vs 에너지 일방향 흐름</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "빵 반죽에 효모(이스트)와 설탕을 넣고 따뜻한 곳에 두면 왜 반죽이 빵빵하게 부풀어 오르고 은은한 술 냄새가 날까?" ② "지구 생태계의 탄소와 물은 40억 년 동안 끊임없이 재활용되는데, 만약 태양이 일주일 동안 꺼져 버린다면 지구 안에 이미 들어 있는 열에너지를 모아서 광합성을 계속할 수 있을까?" ③ "식물은 낮에는 광합성만 하고 밤에만 세포 호흡을 할까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"식물은 낮에 광합성만 하고 밤에 호흡한다"</em> → <strong>전 학년 최빈출 오개념!</strong> 식물의 살아 있는 세포는 낮에도 24시간 ATP가 필요하므로 낮에도 광합성과 세포 호흡이 <strong>동시에</strong> 일어나며, 다만 낮에는 광합성 속도가 호흡 속도보다 커서 겉보기에 \(\text{CO}_2\)를 흡수하고 \(\text{O}_2\)를 방출할 뿐임을 <strong>총광합성량 = 순광합성량 + 호흡량</strong> 식으로 명쾌히 정리한다. ② <em>"광합성으로 방출되는 \(\text{O}_2\)는 \(\text{CO}_2\)가 쪼개져서 나온 것이다"</em> → 닐(van Niel)과 루벤-카멘의 \(^{18}\text{O}\) 동위원소 추적 실험을 짧게 소개하여, 방출되는 \(\text{O}_2\)는 100% <strong>물(\(\text{H}_2\text{O}\))의 광분해</strong>에서 유래함을 짚어 준다. ③ <em>"생태계에서 물질과 에너지는 둘 다 순환한다"</em> → <strong>물질(원자) = 순환(O)</strong>, <strong>에너지 = 일방향 흐름(순환 X, 열로 소실)</strong>의 대비를 칠판 정중앙에 대문짝만하게 도식화한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 퀴네 발효관 실험은 유리 기구 파손과 기포 주입 실수가 잦으므로, 고등학교 교실에서는 <strong>주사기(또는 15 mL 코니컬 튜브 + 빨대/풍선)</strong>로 대체하거나 퀴네 발효관에 용액을 넣은 뒤 <strong>반드시 기울여 맹관부의 초기 공기를 완전히 빼낸 후</strong> 솜마개를 끼우는 시범을 먼저 보여 준다. 실험 후 \(\text{KOH}\)는 강염기이므로 보안경·장갑 착용을 엄격히 지도한다!</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 <em>식물과 에너지</em>와 고1 <em>통합과학 생태계 에너지 흐름</em>을 미토콘드리아·엽록체 세포 소기관 수준의 화학 반응으로 정밀화하는 가교 단원이다. 진로 선택 <em>세포와 물질대사</em>의 해당·TCA·산화적 인산화 및 광계·캘빈 회로 정량 분석으로 직접 이어진다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 필수 4대 문항: ① 세포 호흡 vs 체외 연소 비교표(총 방출 에너지량은 같다는 함정 주의!), ② 퀴네 발효관 <strong>\(\text{KOH}\) 수용액 주입 전후 부피 변화</strong> 및 솜마개·대조군(증류수·끓인 효모) 역할, ③ <strong>물질 순환 vs 에너지 일방향 흐름</strong> 판별 선지, ④ 빛의 세기–\(\text{CO}_2\) 흡수량 그래프에서 <strong>호흡량·광보상점·총광합성량</strong> 계산.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 기관계의 통합적 작용과 대사성 질환 -->
+    <!-- ===================================================================== -->
+    <h1>기관계의 통합적 작용과 대사성 질환</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12생과01-04</var> <var>12생과01-05</var></span>
+      <ul>
+        <li><strong>중2 동물과 에너지</strong>: 소화 효소와 소장 융털의 양분 흡수, 심장과 혈액 순환(폐순환·체순환), 폐포의 기체 교환, 콩팥 네프론의 오줌 생성 과정(여과·재흡수·분비).</li>
+        <li><strong>앞선 단원 연계</strong>: 조직 세포의 미토콘드리아에서 세포 호흡이 지속적으로 일어나려면 <strong>영양소(포도당·아미노산·지방산)와 산소(\(\text{O}_2\))</strong>가 끊임없이 공급되고 노폐물(\(\text{CO}_2, \text{H}_2\text{O}, \text{NH}_3\))이 제거되어야 한다.</li>
+      </ul>
+    </div>
+
+    <h2>소화계·호흡계·순환계·배설계의 유기적 연결</h2>
+    <p>
+      아메바나 짚신벌레 같은 단세포 생물은 세포막을 통해 외부 환경과 직접 양분·기체·노폐물을 교환할 수 있습니다.
+      그러나 약 \(30\text{조}\text{--}40\text{조}\) 개의 세포로 이루어진 사람은 체내 깊숙이 자리한 조직 세포들이 외부 환경과 직접 닿을 수 없으므로,
+      <strong>소화계·호흡계·순환계·배설계</strong>라는 4대 기관계가 정밀하게 분업·협동하여 모든 조직 세포의 세포 호흡을 뒷받침합니다.
+    </p>
+    <ul>
+      <li><strong>소화계 (입·식도·위·소장·대장·간·이자)</strong>: 음식물 속 고분자 영양소(녹말·단백질·지방)를 효소로 저분자(포도당·아미노산·지방산+모노글리세리드)로 분해하여 <strong>소장 융털</strong>에서 흡수합니다. 수용성 영양소(포도당·아미노산·무기염류·수용성 비타민)는 융털의 <strong>모세혈관 → 간문맥 → 간 → 간정맥 → 하대정맥 → 심장</strong>으로, 지용성 영양소(지방산·모노글리세리드·지용성 비타민)는 <strong>암죽관 → 림프관 → 쇄골하정맥 → 상대정맥 → 심장</strong>으로 운반됩니다.</li>
+      <li><strong>호흡계 (코·기관·기관지·폐)</strong>: 폐 속 수억 개의 <strong>폐포</strong>는 표면적을 극대화하여, 폐포 공기 중의 \(\text{O}_2\)를 혈액으로 받아들이고 혈액의 \(\text{CO}_2\)와 수증기(\(\text{H}_2\text{O}\))를 밖으로 내보냅니다. 기체 교환은 ATP를 쓰지 않고 <strong>분압 차에 따른 단순 확산</strong>으로 일어납니다. <em>(폐 자체에는 근육이 없으므로 갈비뼈 사이의 늑간근과 횡격막의 수축·이완에 따른 흉강 부피·압력 변화로 호흡 운동이 발생합니다.)</em></li>
+      <li><strong>순환계 (심장·혈관·혈액)</strong>: 4대 기관계와 온몸의 조직 세포를 하나로 연결하는 <strong>중앙 물류 고속도로</strong>입니다. 심장의 펌프질로 혈액을 폐순환(우심실 → 폐동맥 → 폐포 → 폐정맥 → 좌심방)과 체순환(좌심실 → 대동맥 → 온몸 조직 세포 → 대정맥 → 우심방)으로 순환시켜 영양소·\(\text{O}_2\)를 배달하고 노폐물을 회수합니다.</li>
+      <li><strong>배설계 (콩팥·오줌관·방광·요도)</strong>: 콩팥의 구조적·기능적 단위인 <strong>네프론(말피기소체[사구체+보먼주머니] + 세뇨관)</strong>에서 혈액 속 질소 노폐물인 <strong>요소</strong>와 과잉 물·무기염류를 <strong>여과 → 재흡수 → 분비</strong> 과정을 거쳐 오줌으로 배설합니다. 건강한 사람의 경우 사구체에서 여과된 <strong>포도당과 아미노산은 세뇨관에서 능동 수송으로 100% 재흡수</strong>되어 오줌으로 나오지 않습니다!</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>3대 영양소의 최종 분해 노폐물과 질소 노폐물(암모니아 → 요소) 처리 경로</strong>
+      <ul>
+        <li><strong>탄수화물 (\(\text{C, H, O}\)) · 지방 (\(\text{C, H, O}\))</strong> \(\xrightarrow{\text{세포 호흡}}\) 최종 노폐물: <strong>\(\text{CO}_2\)</strong>(호흡계 날숨), <strong>\(\text{H}_2\text{O}\)</strong>(배설계 오줌·땀 + 호흡계 날숨)</li>
+        <li><strong>단백질 (\(\text{C, H, O, N}\))</strong> \(\xrightarrow{\text{세포 호흡}}\) <strong>\(\text{CO}_2\)</strong> + <strong>\(\text{H}_2\text{O}\)</strong> + <strong>암모니아(\(\text{NH}_3\), 질소 노폐물!)</strong></li>
+        <li><strong>질소 노폐물 해독·배설 경로 (필수 암기!)</strong>:
+          $$ \text{조직 세포: 암모니아}(\text{NH}_3, \text{독성 매우 강}) \xrightarrow{\text{혈액(순환계)}} \mathbf{\text{간 (소화계!): 요소 전환 (동화 · ATP 소모)}} \xrightarrow{\text{혈액(순환계)}} \mathbf{\text{콩팥 (배설계!): 오줌 배설}} $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 445" width="760" height="445" role="img" aria-label="소화계, 호흡계, 순환계, 배설계 4대 기관계의 통합적 작용과 암모니아-요소 전환 및 노폐물 배설 모식도">
+        <defs>
+          <marker id="svg6-arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#dc2626" />
+          </marker>
+          <marker id="svg6-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#2563eb" />
+          </marker>
+          <marker id="svg6-arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#d97706" />
+          </marker>
+          <marker id="svg6-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#059669" />
+          </marker>
+          <marker id="svg6-arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#7c3aed" />
+          </marker>
+          <marker id="svg6-arr-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#475569" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="445" fill="#ffffff" rx="8" />
+        <text x="380" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">4대 기관계(소화·호흡·순환·배설계)의 통합적 작용과 물질 이동</text>
+
+        <!-- ==================== EXTERNAL TOP INPUT/OUTPUT ARROWS ==================== -->
+        <!-- Food in -->
+        <line x1="90" y1="36" x2="90" y2="62" stroke="#d97706" stroke-width="2.4" marker-end="url(#svg6-arr-amber)" />
+        <text x="100" y="51" font-size="10" font-weight="700" fill="#b45309">음식물(탄·단·지)</text>
+
+        <!-- Air in (O2) & Air out (CO2 + H2O) -->
+        <line x1="600" y1="36" x2="600" y2="62" stroke="#dc2626" stroke-width="2.4" marker-end="url(#svg6-arr-red)" />
+        <text x="592" y="51" font-size="10" font-weight="700" text-anchor="end" fill="#b91c1c">들숨(O₂)</text>
+        <line x1="650" y1="64" x2="650" y2="38" stroke="#2563eb" stroke-width="2.4" marker-end="url(#svg6-arr-blue)" />
+        <text x="658" y="51" font-size="10" font-weight="700" text-anchor="start" fill="#1d4ed8">날숨(CO₂·H₂O)</text>
+
+        <!-- ==================== TOP-LEFT: DIGESTIVE SYSTEM ==================== -->
+        <rect x="20" y="66" width="198" height="122" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.2" />
+        <text x="119" y="87" font-size="13" font-weight="700" text-anchor="middle" fill="#92400e">소화계 (소장 · 간)</text>
+        <text x="119" y="104" font-size="10" text-anchor="middle" fill="#78350f">고분자 영양소 소화 → 융털 흡수</text>
+        <!-- Liver conversion highlight box -->
+        <rect x="30" y="114" width="178" height="44" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+        <text x="119" y="131" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">간 (소화계 기관!)</text>
+        <text x="119" y="148" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">암모니아(NH₃) → 요소 합성</text>
+        <!-- Egestion note -->
+        <text x="119" y="177" font-size="9.5" text-anchor="middle" fill="#64748b">찌꺼기 → 대변 (배출 · ※배설 X)</text>
+
+        <!-- ==================== TOP-RIGHT: RESPIRATORY SYSTEM ==================== -->
+        <rect x="542" y="66" width="198" height="122" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" />
+        <text x="641" y="88" font-size="13" font-weight="700" text-anchor="middle" fill="#1e40af">호흡계 (폐 · 폐포)</text>
+        <text x="641" y="108" font-size="10.5" text-anchor="middle" fill="#1e3a8a">폐포–모세혈관 기체 교환</text>
+        <text x="641" y="126" font-size="10" text-anchor="middle" fill="#475569">(분압 차에 의한 단순 확산)</text>
+        <rect x="556" y="138" width="170" height="38" rx="7" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="641" y="154" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">외부 O₂ 흡수 → 혈액 전달</text>
+        <text x="641" y="169" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">혈액 CO₂·수증기 → 날숨 방출</text>
+
+        <!-- ==================== CENTER HUB: CIRCULATORY SYSTEM ==================== -->
+        <rect x="294" y="156" width="172" height="122" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="2.6" />
+        <text x="380" y="184" font-size="14" font-weight="700" text-anchor="middle" fill="#991b1b">순환계</text>
+        <text x="380" y="203" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">(심장 · 혈관 · 혈액)</text>
+        <line x1="316" y1="214" x2="444" y2="214" stroke="#fca5a5" stroke-width="1.2" />
+        <text x="380" y="232" font-size="10" text-anchor="middle" fill="#7f1d1d">폐순환 &amp; 체순환으로</text>
+        <text x="380" y="247" font-size="10" text-anchor="middle" fill="#7f1d1d">양분·O₂ 배달 및</text>
+        <text x="380" y="262" font-size="10" text-anchor="middle" fill="#7f1d1d">CO₂·NH₃·요소 운반</text>
+
+        <!-- ==================== BOTTOM-LEFT: TISSUE CELLS ==================== -->
+        <rect x="20" y="250" width="198" height="122" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2" />
+        <text x="119" y="272" font-size="13" font-weight="700" text-anchor="middle" fill="#5b21b6">조직 세포 (미토콘드리아)</text>
+        <text x="119" y="292" font-size="10.5" font-weight="700" text-anchor="middle" fill="#4c1d95">세포 호흡 (유기물 산화)</text>
+        <rect x="32" y="302" width="174" height="58" rx="7" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.2" />
+        <text x="119" y="319" font-size="10" font-weight="700" text-anchor="middle" fill="#5b21b6">영양소 + O₂ → ATP + 열</text>
+        <text x="119" y="336" font-size="9.8" text-anchor="middle" fill="#1e293b">노폐물 생성: CO₂, H₂O</text>
+        <text x="119" y="351" font-size="9.8" font-weight="700" text-anchor="middle" fill="#b91c1c">+ 암모니아(NH₃, 단백질 분해)</text>
+
+        <!-- ==================== BOTTOM-RIGHT: EXCRETORY SYSTEM ==================== -->
+        <rect x="542" y="250" width="198" height="122" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+        <text x="641" y="272" font-size="13" font-weight="700" text-anchor="middle" fill="#065f46">배설계 (콩팥 · 방광)</text>
+        <text x="641" y="292" font-size="10" text-anchor="middle" fill="#047857">네프론: 여과 → 재흡수 → 분비</text>
+        <rect x="554" y="302" width="174" height="58" rx="7" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="641" y="319" font-size="10" font-weight="700" text-anchor="middle" fill="#065f46">요소 · 과잉 물 · 무기염류 제거</text>
+        <text x="641" y="336" font-size="9.5" text-anchor="middle" fill="#047857">(포도당·아미노산 100% 재흡수)</text>
+        <text x="641" y="352" font-size="10" font-weight="700" text-anchor="middle" fill="#15803d">→ 오줌으로 체외 배설!</text>
+
+        <!-- Urine out arrow -->
+        <line x1="641" y1="372" x2="641" y2="394" stroke="#059669" stroke-width="2.4" marker-end="url(#svg6-arr-green)" />
+
+        <!-- ==================== CONNECTING ARROWS WITH CLEAN CHANNELS ==================== -->
+        <!-- TL (Digestive) <-> Center (Circulatory) -->
+        <path d="M 220 112 C 258 112, 266 172, 290 178" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#svg6-arr-amber)" />
+        <text x="256" y="104" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b45309">영양소·요소</text>
+
+        <path d="M 292 198 C 256 198, 254 148, 222 148" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="4,2" marker-end="url(#svg6-arr-purple)" />
+        <text x="254" y="185" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6d28d9">NH₃(간으로)</text>
+
+        <!-- TR (Respiratory) <-> Center (Circulatory) -->
+        <path d="M 540 112 C 502 112, 494 172, 470 178" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#svg6-arr-red)" />
+        <text x="504" y="104" font-size="9.8" font-weight="700" text-anchor="middle" fill="#b91c1c">O₂ 공급</text>
+
+        <path d="M 468 198 C 504 198, 506 148, 538 148" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#svg6-arr-blue)" />
+        <text x="506" y="185" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">CO₂ · H₂O</text>
+
+        <!-- Center (Circulatory) <-> BL (Tissue Cells) -->
+        <path d="M 292 238 C 258 242, 256 286, 222 288" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#svg6-arr-red)" />
+        <text x="256" y="253" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b91c1c">영양소·O₂</text>
+
+        <path d="M 220 330 C 262 330, 266 264, 290 258" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#svg6-arr-blue)" />
+        <text x="256" y="346" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">CO₂·H₂O·NH₃</text>
+
+        <!-- Center (Circulatory) -> BR (Excretory) -->
+        <path d="M 468 238 C 504 242, 504 294, 538 298" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#svg6-arr-green)" />
+        <text x="506" y="262" font-size="9.5" font-weight="700" text-anchor="middle" fill="#047857">요소·물</text>
+        <text x="506" y="275" font-size="9" text-anchor="middle" fill="#047857">무기염류</text>
+
+        <path d="M 540 332 C 502 332, 496 268, 470 262" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#svg6-arr-gray)" />
+        <text x="506" y="346" font-size="9" text-anchor="middle" fill="#475569">정화된 혈액</text>
+
+        <!-- ==================== BOTTOM SUMMARY STRIP ==================== -->
+        <rect x="20" y="398" width="720" height="36" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="380" y="420" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">
+          질소 노폐물 3단 계주: <tspan fill="#5b21b6">조직 세포(NH₃ 생성)</tspan> → <tspan fill="#b45309">간[소화계](요소 전환)</tspan> → <tspan fill="#047857">콩팥[배설계](오줌 배설)</tspan>
+        </text>
+      </svg>
+      <div class="caption">소화계·호흡계·순환계·배설계와 조직 세포 간의 통합적 물질 이동 모식도. 단백질 분해로 생성된 독성 암모니아(NH₃)는 순환계를 거쳐 간(소화계)에서 요소로 전환된 뒤 콩팥(배설계)으로 운반되어 오줌으로 배설된다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>기관계 통합 단원 3대 치명적 함정 경보!</strong>
+      <ul>
+        <li><strong>함정 1: "요소는 배설계(콩팥)에서 만들어진다" (X!)</strong> → 요소는 <strong>간(소화계)</strong>에서 암모니아로부터 합성(동화 작용)된 뒤 혈액을 타고 <strong>콩팥(배설계)</strong>으로 이동해 걸러질 뿐입니다!</li>
+        <li><strong>함정 2: "대변을 보는 것은 배설계의 작용이다" (X!)</strong> → 대변은 세포 안으로 흡수된 적조차 없는 음식물 찌꺼기가 소화관을 빠져나가는 <strong>배출(Egestion)</strong>이며, <strong>배설(Excretion)</strong>은 오직 세포 호흡의 결과 생성된 노폐물(\(\text{CO}_2\), 요소 등)을 체외로 내보내는 과정입니다!</li>
+        <li><strong>함정 3: "물(\(\text{H}_2\text{O}\))은 오직 배설계로만 나간다" (X!)</strong> → \(\text{CO}_2\)는 호흡계로만, 요소는 주로 배설계로 나가지만, <strong>물(\(\text{H}_2\text{O}\))은 호흡계(날숨 수증기)와 배설계(오줌·땀) 양쪽 모두</strong>로 나갑니다!</li>
+      </ul>
+    </div>
+
+    <h3>주요 혈관 쌍별 물질 농도 비교 (내신·탐구 킬러 정리)</h3>
+    <p>
+      각 기관을 <strong>들어가는 혈관</strong>과 <strong>나오는 혈관</strong>의 물질 농도를 비교하면 해당 기관이 수행한 대사 기능을 정확히 역추적할 수 있습니다.
+    </p>
+    <table class="striped all-td-left">
+      <caption>기관 통과 전후 혈관별 주요 물질 농도 비교</caption>
+      <thead>
+        <tr>
+          <th>비교 혈관 쌍</th>
+          <th>\(\text{O}_2\) 농도</th>
+          <th>\(\text{CO}_2\) 농도</th>
+          <th>요소 농도</th>
+          <th>포도당 농도 및 핵심 해석</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>폐동맥 vs 폐정맥</strong><br>(폐 통과 전/후)</td>
+          <td>폐동맥 <strong>&lt;</strong> 폐정맥</td>
+          <td>폐동맥 <strong>&gt;</strong> 폐정맥</td>
+          <td>거의 같음</td>
+          <td>폐동맥은 정맥혈, 폐정맥은 산소가 풍부한 <strong>동맥혈</strong>! (혈관 이름과 혈액 종류 혼동 주의)</td>
+        </tr>
+        <tr>
+          <td><strong>간문맥 vs 간정맥</strong><br>(소장→간→심장)</td>
+          <td>(간동맥 별도 유입)</td>
+          <td>간문맥 <strong>&lt;</strong> 간정맥</td>
+          <td>간문맥 <strong>&lt;</strong> <strong>간정맥</strong><br>(간에서 요소 합성!)</td>
+          <td><strong>식사 직후</strong>: 간문맥 <strong>&gt;</strong> 간정맥 (간이 잉여 포도당을 글리코젠으로 저장)<br><strong>공복 시</strong>: 간문맥 <strong>&lt;</strong> 간정맥 (간이 글리코젠을 포도당으로 분해·방출)</td>
+        </tr>
+        <tr>
+          <td><strong>콩팥동맥 vs 콩팥정맥</strong><br>(콩팥 통과 전/후)</td>
+          <td>콩팥동맥 <strong>&gt;</strong> 콩팥정맥</td>
+          <td>콩팥동맥 <strong>&lt;</strong> 콩팥정맥</td>
+          <td><strong>콩팥동맥 &gt; 콩팥정맥</strong><br>(요소가 오줌으로 배설!)</td>
+          <td>포도당은 세뇨관에서 100% 재흡수되므로 콩팥동맥과 콩팥정맥의 포도당 농도는 거의 같으나, 콩팥 세포 호흡 소모로 콩팥정맥이 미세하게 낮음</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 4대 기관계의 통합적 작용, 질소 노폐물 처리(간→콩팥), 혈관별 농도 추론</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "점심에 닭가슴살(단백질)을 먹고 달리기를 했다. 닭가슴살 속 질소(N) 원자가 우리 몸의 세포를 거쳐 최종적으로 화장실 변기로 나가기까지 어떤 장기들을 순서대로 여행할까?" ② "폐동맥에는 동맥혈이 흐를까, 정맥혈이 흐를까?" ③ "왜 4대 기관계 그림을 그릴 때 순환계를 항상 정중앙에 배치할까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"간이 암모니아를 요소로 바꾼다는 것은 알지만, 간이 배설계에 속한다고 착각"</em> → 간은 쓸개즙 생성·영양소 대사를 담당하는 <strong>소화계</strong> 기관임을 명확히 구분한다! ② <em>"식사 직후에도 간정맥의 포도당 농도가 간문맥보다 높다"</em> → <strong>혈당량 항상성 연계 핵심!</strong> 식사 직후 소장에서 올라온 간문맥 혈액은 포도당 농도가 매우 높고, 간이 인슐린의 신호를 받아 이를 글리코젠으로 저장해 내보내므로 <strong>식사 직후에는 간문맥 &gt; 간정맥</strong>, 반대로 <strong>공복 시에는 간문맥 &lt; 간정맥</strong>이 된다! ③ <em>"콩팥동맥과 콩팥정맥 중 요소 농도가 더 높은 곳은 콩팥정맥이다"</em> → 콩팥은 혈액에서 요소를 걸러 오줌으로 버리는 정수기이므로, <strong>들어가는 콩팥동맥이 더럽고(요소 높음), 나오는 콩팥정맥이 깨끗하다(요소 낮음)!</strong></li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>[도시 인프라 비유]</strong>로 4대 기관계를 매핑한다: 소화계 = <strong>식료품 수입항·공장(간=독성 폐기물 무해화 처리장)</strong>, 호흡계 = <strong>환기구·산소 공급소</strong>, 순환계 = <strong>고속도로·택배망</strong>, 배설계 = <strong>하수 종말 처리장(정수기)</strong>. 이어서 학생들에게 빈칸 4개(A~D)로 가린 기관계 연결도를 주고 "영양소·\(\text{O}_2\)·\(\text{CO}_2\)·요소 화살표 1개만 보고 A~D 기관계 이름 맞히기" 게임을 5분간 진행하면 기관계 판별력이 즉각 완성된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 <em>동물과 에너지</em>의 개별 기관계 지식을 '세포 호흡과 물질대사 지원'이라는 단일 관점으로 통합한다. 직후 3단원 <em>항상성과 몸의 조절</em>(인슐린·글루카곤 혈당 조절, ADH 수분 재흡수, 교감·부교감 신경의 심장 박동·호흡 조절)과 긴밀히 맞물린다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 필수 출제 4대 유형: ① 기관계(A~D)를 가리고 <strong>요소·\(\text{CO}_2\)·\(\text{H}_2\text{O}\)·대변(배출)</strong> 화살표로 기관계 식별하기, ② <strong>간문맥 vs 간정맥(식사 직후 vs 공복)</strong> 및 <strong>콩팥동맥 vs 콩팥정맥(요소·\(\text{O}_2\)·\(\text{CO}_2\))</strong> 농도 부등호 비교, ③ 단백질 분해 노폐물 3종(\(\text{CO}_2, \text{H}_2\text{O}, \text{NH}_3\)) 중 질소 포함 물질과 간·콩팥 역할 구분, ④ "포도당이 소장 융털과 콩팥 세뇨관에서 흡수·재흡수될 때 ATP(능동 수송)가 관여한다" 통합 선지.</li>
+      </ul>
+    </details>
+
+    <h2>에너지 대사 균형과 대사성 질환의 이해·예방</h2>
+    <p>
+      우리가 음식물로 섭취한 영양소의 화학 에너지는 세포 호흡을 거쳐 <strong>1일 대사량(에너지 소비량)</strong>으로 쓰입니다.
+      건강한 생명 유지를 위해서는 <strong>에너지 섭취량</strong>과 <strong>에너지 소비량</strong>이 균형을 이루어야 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>1일 대사량(총 에너지 소비량)의 구성과 에너지 균형</strong>
+      $$ \text{1일 대사량} = \text{기초 대사량 (약 }60\text{--}70\%\text{)} + \text{활동 대사량 (약 }20\text{--}30\%\text{)} + \text{음식물 소화·흡수 에너지 (약 }10\%\text{)} $$
+      <ul>
+        <li><strong>기초 대사량 (BMR, Basal Metabolic Rate)</strong>: 생명 현상을 유지하는 데 필요한 최소한의 에너지량(심장 박동, 호흡 운동, 체온 유지, 혈액 순환, 뇌 활동 등). 성별·연령·체중·<strong>근육량</strong>(근육량이 많을수록 높음)·갑상샘 호르몬(티록신) 분비량에 따라 달라집니다.</li>
+        <li><strong>활동 대사량</strong>: 기초 대사량 외에 공부·보행·운동 등 다양한 신체·정신 활동을 수행하는 데 추가로 소비되는 에너지량.</li>
+        <li><strong>에너지 불균형의 결과</strong>:
+          <ul>
+            <li><strong>섭취량 &gt; 소비량</strong>: 남은 에너지가 간·근육의 글리코젠으로 저장된 뒤 한도를 넘으면 지방 세포에 <strong>중성 지방</strong>으로 축적 \(\longrightarrow\) <strong>비만</strong> 및 대사성 질환 발병 위험 급증!</li>
+            <li><strong>섭취량 &lt; 소비량</strong>: 체내 저장된 글리코젠 \(\to\) 지방 \(\to\) 근육 단백질 순으로 분해 \(\longrightarrow\) 체중 감소, 영양실조, 면역력 저하, 근감소증.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h3>대사성 질환(고혈압·당뇨병·고지혈증)과 대사 증후군</h3>
+    <p>
+      <strong>대사성 질환(Metabolic Diseases)</strong>은 우리 몸의 물질대사 장애(특히 탄수화물·지질 대사 이상과 인슐린 저항성)로 인해 발생하는 만성 질환군입니다.
+      과도한 열량·나트륨·단순당 섭취, 운동 부족, 스트레스, 유전적 요인이 복합적으로 작용하며, 초기에는 뚜렷한 자각 증상이 없어 <strong>'침묵의 살인자'</strong>로 불리지만 방치할 경우 뇌졸중·심근경색·만성 신부전 같은 치명적 혈관 합병증으로 이어집니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>대표적인 대사성 질환 3종(고혈압·당뇨병·고지혈증)의 원인·기전·합병증·예방 비교</caption>
+      <thead>
+        <tr>
+          <th>질환명</th>
+          <th>정의 및 생리적 발병 기전</th>
+          <th>주요 위험 합병증</th>
+          <th>예방 및 생활 관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>고혈압</strong><br>(Hypertension)</td>
+          <td>혈압이 정상(\(120/80\text{ mmHg}\) 미만)보다 만성적으로 높은 상태(수축기 \(\ge 140\text{ mmHg}\) 또는 이완기 \(\ge 90\text{ mmHg}\)). 과도한 나트륨 섭취(체액량 증가), 혈관 탄력 저하·동맥경화, 교감신경 항진, 비만이 주요 원인.</td>
+          <td>혈관 내피 손상, <strong>뇌졸중(뇌출혈·뇌경색)</strong>, 심부전·심근경색, 만성 신장 질환, 망막 손상</td>
+          <td>저염식(나트륨 줄이기), 규칙적 유산소 운동, 체중 관리, 금연·절주</td>
+        </tr>
+        <tr>
+          <td><strong>당뇨병</strong><br>(Diabetes Mellitus)</td>
+          <td>혈당을 낮추는 호르몬 <strong>인슐린</strong>의 분비 부족(<strong>제1형</strong>: 이자 \(\beta\)세포 파괴) 또는 표적 세포가 인슐린에 제대로 반응하지 못하는 <strong>인슐린 저항성</strong>(<strong>제2형</strong>: 비만·생활습관 밀접, 전체의 90% 이상)으로 혈당이 만성적으로 높아져 콩팥 세뇨관의 포도당 재흡수 한계를 초과, <strong>오줌으로 포도당이 배설</strong>되는 질환.</td>
+          <td>당뇨병성 <strong>망막병증</strong>(실명 위험), 신장병증(투석), 말초 신경병증(족부 궤양), 심혈관 질환</td>
+          <td>단순당·정제 탄수화물 절제, 식이섬유 섭취, 근력·유산소 병행(근육의 포도당 흡수 촉진), 정기 혈당·당화혈색소(\(\text{HbA}_{1c}\)) 검사</td>
+        </tr>
+        <tr>
+          <td><strong>고지혈증</strong><br>(이상지질혈증)</td>
+          <td>혈액 속에 <strong>LDL 콜레스테롤</strong>(저밀도 지질단백질)이나 <strong>중성 지방</strong>이 과도하게 많거나, 혈관 청소를 돕는 <strong>HDL 콜레스테롤</strong>이 부족한 상태.</td>
+          <td>혈관 벽에 지질 플라크가 쌓여 좁아지고 굳어지는 <strong>죽상동맥경화증</strong> \(\to\) 협심증, 심근경색, 뇌경색</td>
+          <td>포화지방·트랜스지방 제한, 불포화지방(등푸른생선·견과류) 섭취, 유산소 운동(HDL 상승)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>임상 보건 기준 · 대사 증후군(Metabolic Syndrome) 5대 위험 인자</strong>
+      고혈압·고혈당·이상지질혈증·복부 비만은 따로따로 생기지 않고 <strong>내장 지방 축적과 인슐린 저항성</strong>이라는 하나의 뿌리에서 동시다발적으로 나타나는 경향이 강합니다.
+      아래 5가지 항목 중 <strong>3가지 이상</strong>에 해당하면 <strong>대사 증후군</strong>으로 진단하며, 심뇌혈관 질환 발생 위험이 일반인보다 2~4배 이상 급증합니다.
+      <ol>
+        <li><strong>복부 비만</strong>: 허리둘레 남성 \(\ge 90\text{ cm}\), 여성 \(\ge 85\text{ cm}\) (한국인 기준)</li>
+        <li><strong>높은 혈압</strong>: 수축기 \(\ge 130\text{ mmHg}\) 또는 이완기 \(\ge 85\text{ mmHg}\) (또는 고혈압약 복용)</li>
+        <li><strong>공복 혈당 장애</strong>: 공복 혈당 \(\ge 100\text{ mg/dL}\) (또는 당뇨약 복용)</li>
+        <li><strong>고중성지방혈증</strong>: 혈중 중성 지방 \(\ge 150\text{ mg/dL}\)</li>
+        <li><strong>저HDL 콜레스테롤혈증</strong>: 혈중 HDL 콜레스테롤 남성 \(&lt; 40\text{ mg/dL}\), 여성 \(&lt; 50\text{ mg/dL}\)</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>탐구 예제 · 기관계 통합 판독 및 1일 에너지 대사량 정량 분석</strong>
+      <p><strong>[문제]</strong> 체중이 \(60\text{ kg}\)인 고등학생 A의 시간당 기초 대사량은 \(1.0\text{ kcal/(kg}\cdot\text{h)}\)이다. A의 하루(24시간) 생활 시간표와 활동별 추가 에너지 소비율(활동 대사량 기준, 기초 대사량 제외)은 다음과 같다.</p>
+      <ul>
+        <li>수면 8시간: 추가 소비 \(0\text{ kcal/(kg}\cdot\text{h)}\)</li>
+        <li>수업·독서·휴식 13시간: 추가 소비 \(0.5\text{ kcal/(kg}\cdot\text{h)}\)</li>
+        <li>걷기·가벼운 활동 2시간: 추가 소비 \(2.0\text{ kcal/(kg}\cdot\text{h)}\)</li>
+        <li>농구(격렬한 운동) 1시간: 추가 소비 \(6.0\text{ kcal/(kg}\cdot\text{h)}\)</li>
+      </ul>
+      <p><em>(단, 음식물 소화·흡수에 쓰이는 에너지는 1일 기초 대사량과 활동 대사량 합의 \(10\%\)로 가정한다.)</em></p>
+      <ol>
+        <li>학생 A의 1일 기초 대사량, 1일 활동 대사량, 그리고 총 1일 대사량(에너지 소비량)을 각각 계산하시오.</li>
+        <li>학생 A가 하루 평균 \(3,100\text{ kcal}\)를 섭취하는 식습관을 매일 유지할 경우, 에너지 균형 상태와 장기적으로 증가할 대사성 질환 위험을 설명하시오.</li>
+        <li>학생 A가 농구 경기 직후 소변 검사를 받았을 때, 정상인이라면 오줌에서 <strong>요소</strong>는 검출되지만 <strong>포도당</strong>은 검출되지 않아야 한다. 각각의 생리적 이유를 간·콩팥의 기능과 연결해 서술하시오.</li>
+      </ol>
+      <p><strong>[풀이]</strong></p>
+      <ol>
+        <li>단계별 정량 계산:
+          <ul>
+            <li><strong>1일 기초 대사량</strong> \(= 1.0 \times 60\text{ kg} \times 24\text{ h} = \mathbf{1,440\text{ kcal}}\)</li>
+            <li><strong>1일 활동 대사량</strong> \(= 60 \times (8\times 0 + 13\times 0.5 + 2\times 2.0 + 1\times 6.0) = 60 \times (0 + 6.5 + 4.0 + 6.0) = 60 \times 16.5 = \mathbf{990\text{ kcal}}\)</li>
+            <li><strong>소화·흡수 에너지</strong> \(= (1,440 + 990) \times 0.10 = 243\text{ kcal}\)</li>
+            <li><strong>총 1일 대사량</strong> \(= 1,440 + 990 + 243 = \mathbf{2,673\text{ kcal}}\)</li>
+          </ul>
+        </li>
+        <li>하루 섭취량(\(3,100\text{ kcal}\))이 소비량(\(2,673\text{ kcal}\))보다 매일 약 \(427\text{ kcal}\) 초과하므로 <strong>에너지 과잉(양의 에너지 균형)</strong> 상태이다. 잉여 에너지가 중성 지방으로 축적되어 내장 비만으로 이어지며, 인슐린 저항성 증가와 혈관 지질 축적으로 <strong>제2형 당뇨병, 고혈압, 고지혈증(이상지질혈증)</strong> 위험이 높아진다. <em>(참고: 체지방 \(1\text{ kg}\)은 약 \(7,700\text{ kcal}\)에 해당하므로 매일 \(427\text{ kcal}\)가 남으면 약 18일마다 체지방이 \(1\text{ kg}\)씩 증가하는 셈이다!)</em></li>
+        <li>단백질 세포 호흡으로 생긴 암모니아는 <strong>간에서 독성이 약한 요소로 전환</strong>된 뒤 혈액을 타고 <strong>콩팥 네프론에서 여과되어 오줌으로 배설</strong>되므로 요소가 검출된다. 반면 사구체에서 여과된 <strong>포도당은 건강한 사람의 콩팥 세뇨관에서 100% 능동 재흡수</strong>되므로 오줌에서 검출되지 않으며, 만약 오줌에서 포도당이 검출된다면 당뇨병(고혈당으로 재흡수 한계 초과)이나 세뇨관 이상을 의심해야 한다.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 에너지 대사 균형(기초·활동 대사량)과 대사성 질환(고혈압·당뇨병·고지혈증) 탐구 프로젝트</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "하루 종일 침대에 누워 숨만 쉬고 있어도 왜 배가 고프고 하루 \(1,300\text{--}1,600\text{ kcal}\)나 소비될까? 반대로 근육량이 많은 사람은 똑같이 쉬고 있어도 왜 에너지를 더 많이 쓸까?" ② "당뇨병 환자의 오줌에 포도당이 섞여 나오는 이유는 콩팥이 망가져서일까, 아니면 혈액 속 포도당이 너무 많아서일까?" ③ "고혈압·당뇨병·고지혈증은 왜 한 사람에게 셋이 세트로 함께 찾아오는 경우가 많을까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"기초 대사량은 1일 대사량 중 아주 작은 비중(10~20%)이고, 운동(활동 대사량)이 대부분을 차지한다"</em> → <strong>생활 상식 반대 오개념!</strong> 일반인의 1일 총 에너지 소비량 중 <strong>기초 대사량이 무려 60~70%</strong>를 차지한다! 따라서 극단적 굶기 다이어트는 근육량을 줄여 기초 대사량을 떨어뜨리므로 요요 현상을 부른다는 과학적 처방으로 연결한다. ② <em>"당뇨병은 오직 단 음식을 많이 먹어서만 걸리는 단일 질환이다"</em> → <strong>제1형 당뇨병</strong>(인슐린 분비 세포인 이자 \(\beta\)세포 파괴 → 인슐린 투여 필수, 생활습관 탓으로 낙인찍지 않도록 인권·보건 감수성 지도!)과 <strong>제2형 당뇨병</strong>(인슐린 저항성, 비만·생활습관 밀접)을 명확히 구별하여 지도한다. ③ <em>"콜레스테롤은 무조건 몸에 해로운 독소이다"</em> → 콜레스테롤은 1단원에서 배운 <strong>동물세포막의 유동성 조절 성분</strong>이자 스테로이드 호르몬·쓸개즙의 필수 원료이며, 혈관에 쌓이는 <strong>LDL 과다</strong>와 혈관 벽을 청소하는 <strong>HDL 부족</strong>의 균형 문제임을 1단원과 통합 연결한다!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 성취기준 <var>12생과01-05</var>는 <strong>조사·토의 탐구 활동</strong>을 핵심으로 요구한다. 1차시 수행평가로 <strong>'나의 24시간 에너지 가계부(섭취 vs 소비) 및 급식·편의점 식품 영양성분표 분석'</strong> 활동을 운영하면, 학생들이 평소 즐겨 마시는 가당 음료 1병·라면 1봉지의 나트륨과 당류 함량이 1일 권장량의 몇 %인지 직접 계산하며 대사성 질환 예방 수칙을 내면화한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 앞선 1~3단원의 세포막 콜레스테롤·ATP 에너지 전환·세포 호흡이 인체 건강과 질병으로 수렴하는 단원이다. 곧바로 이어지는 3단원 <em>항상성과 몸의 조절(인슐린·글루카곤의 혈당량 조절 피드백, 티록신의 물질대사 촉진)</em>으로 자연스럽게 연결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 필수 출제 3대 포인트: ① <strong>기초 대사량 vs 활동 대사량</strong> 정량 계산(단위 \(\text{kcal/(kg}\cdot\text{h)}\)에서 체중과 시간을 빠뜨리지 않도록 주의! 수면 중에도 기초 대사량은 24시간 내내 소비됨을 강조!), ② <strong>제1형 vs 제2형 당뇨병</strong>의 인슐린 혈중 농도–혈당 변화 그래프 판별(포도당 투여 후 혈중 인슐린 농도가 거의 오르지 않으면 제1형, 인슐린은 정상 이상으로 분비되는데 혈당이 안 떨어지면 제2형!), ③ <strong>대사 증후군</strong>의 개념과 고혈압·고지혈증·당뇨병의 예방 수칙.</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

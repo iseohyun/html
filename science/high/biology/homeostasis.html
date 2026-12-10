@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="생명과학, 2022 개정 교육과정, 항상성과 몸의 조절, 뉴런, 흥분의 전도, 활동 전위, 시냅스, 골격근 수축, 활주설, 근절, 중추 신경계, 자율 신경계, 교감 신경, 부교감 신경, 호르몬, 음성 피드백, 혈당량 조절, 체온 조절, 삼투압 조절, 방어 작용, 면역, 혈액형, iseohyun">
+  <meta keywords="생명과학, 항상성과 몸의 조절, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>3. 항상성과 몸의 조절: 생명과학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 안내 · 고등학교 일반 선택 「생명과학」 · 대단원 3. 항상성과 몸의 조절</span>
+      <ul>
+        <li><strong>교과 구분 및 2028 수능 범위</strong>: 고등학교 과학과 <strong>일반 선택 과목(생명과학)</strong>의 핵심 생리학 단원입니다. 2028학년도 대입 수능 과학탐구는 고1 공통과목인 <em>통합과학1·2</em>만 출제되므로 본 과목은 <strong>2028 수능 직접 출제 범위에서는 제외</strong>됩니다. 그러나 고교 내신(5등급제 변별 핵심), 의약학·생명공학 계열 대학별 논술·구술 및 진로 선택(<em>세포와 물질대사</em>)의 결정적 토대입니다.</li>
+        <li><strong>2015 개정(생명과학Ⅰ) 대비 개편 포인트</strong>: 기존 「생명과학Ⅰ」 3단원의 핵심 축(흥분 전도·전달, 근수축 활주설, 신경계, 내분비계·항상성, 방어 작용)을 그대로 계승하되, 중학교와 중복되는 감각기관 세부 암기를 덜어내고 <strong>신호 전달의 물리·화학적 메커니즘, 정량적 자료 해석(전도 속도·근절 길이 변화·항체 농도), 약물·신경 질환·백신 원리</strong> 탐구를 강화했습니다. (<var>12생과03-01</var> ~ <var>12생과03-05</var>)</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 <em>동물과 에너지</em>(순환·배설), 중3 <em>자극과 반응</em>(뉴런·뇌·호르몬 기초), 고1 통합과학1 <em>생명 시스템</em>(세포막 선택적 투과성·막단백질·삼투), 생명과학 2단원 <em>사람의 물질대사</em>(ATP·세포호흡)를 기반으로 하며, 진로 선택 <em>세포와 물질대사</em> 및 대학 인체생리학·신경생물학·면역학으로 직결됩니다.</li>
+      </ul>
+    </div>
+
+    <p>
+      우리 몸은 약 \(37\text{ 조}\) 개의 세포로 이루어진 거대한 다세포 시스템입니다.
+      바깥 기온이 영하 \(10^\circ\text{C}\)에서 영상 \(35^\circ\text{C}\)로 요동치고, 밥을 먹거나 격렬하게 달리며, 수많은 세균과 바이러스가 침입하는 순간에도 인체는 체온 약 \(36.5^\circ\text{C}\), 혈당량 약 \(0.1\%\), 일정한 혈장 삼투압을 놀라울 만큼 정밀하게 지켜 냅니다.
+      이처럼 외부 및 내부 환경 변화에 대응하여 체내 환경을 일정 범위로 유지하는 성질을 <strong>항상성(Homeostasis)</strong>이라 합니다.
+    </p>
+    <p>
+      본 대단원은 인체가 항상성을 유지하고 외부 위협을 이겨 내는 다섯 가지 통합 전략을 하나의 서사로 연결합니다.
+      <strong>뉴런의 전기·화학적 신호 처리</strong>(흥분 전도·전달)로 정보를 초고속으로 보내고,
+      <strong>골격근의 활주설</strong>로 명령을 물리적 운동으로 실행하며,
+      <strong>중추·자율 신경계</strong>와 <strong>내분비계(호르몬·음성 피드백)</strong>가 3대 항상성(혈당·체온·삼투압)을 이중으로 제어하고,
+      마지막으로 <strong>선천·후천 면역계</strong>가 외부 병원체로부터 내부 환경의 무결성을 수호합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 생명과학 · 3. 항상성과 몸의 조절 전체 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 원리</th>
+          <th>정량·추론 핵심 평가 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>뉴런과 흥분의 전도 및 전달</strong></td>
+          <td><var>12생과03-01</var></td>
+          <td>말이집·민말이집, 분극(\(-70\text{ mV}\))→탈분극(\(+30\text{ mV}\))→재분극→과분극(\(-80\text{ mV}\)), 도약 전도, 시냅스 화학 전달·약물</td>
+          <td>\(t_{\text{총}} = \frac{d}{v} + t_{\text{변화}}\) 식을 이용한 지점별 막전위 역추적 및 전도 속도 \(v\) 산출</td>
+        </tr>
+        <tr>
+          <td><strong>골격근의 수축 원리 (활주설)</strong></td>
+          <td><var>12생과03-02</var></td>
+          <td>근육 원섬유 마디(Z선~Z선), A대·I대·H대·겹치는 구간, 마이오신-액틴 활주와 ATP 소비</td>
+          <td>\(\Delta X = -d\)일 때 A대 불변, I대 \(-d\), H대 \(-d\), 겹치는 구간 \(+d\) 및 불변량 항등식 적용</td>
+        </tr>
+        <tr>
+          <td><strong>신경계의 구성과 기능</strong></td>
+          <td><var>12생과03-03</var></td>
+          <td>중추 신경계(대뇌·소뇌·간뇌·뇌줄기·척수 반사)와 말초 신경계(체성 vs 자율: 교감·부교감 길항), 신경 질환</td>
+          <td>척수 전근/후근 손상 증상 추론, 교감 vs 부교감 신경절 위치·전달물질(ACh/NE) 구분</td>
+        </tr>
+        <tr>
+          <td><strong>내분비계와 항상성 유지</strong></td>
+          <td><var>12생과03-04</var></td>
+          <td>호르몬 특성, 음성 피드백(TRH-TSH-티록신), 길항 작용, 3대 조절 회로(혈당량·체온·삼투압)</td>
+          <td>갑상샘 결함 부위 역추적, 식후·운동 시 인슐린/글루카곤, 수분 섭취 시 ADH·오줌량·삼투압 그래프</td>
+        </tr>
+        <tr>
+          <td><strong>인체의 방어 작용 (면역)</strong></td>
+          <td><var>12생과03-05</var></td>
+          <td>병원체 5종, 1차 방어(염증·식세포) vs 2차 방어(보조 T·세포독성 T·B·형질·기억세포), 백신, ABO·Rh 혈액형</td>
+          <td>1차 vs 2차 면역 항체 농도 곡선 판독(항원 특이성), 혈청·기억세포 이식 실험, 혈액형 응집 매트릭스</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 대단원 1: 뉴런과 흥분의 전도 및 전달 -->
+    <!-- ===================================================================== -->
+    <h1>뉴런과 흥분의 전도 및 전달</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12생과03-01</var></span>
+      <ul>
+        <li><strong>고1 통합과학1 세포막의 선택적 투과성</strong>: \(\text{Na}^+, \text{K}^+\) 같은 전하를 띤 이온은 소수성 인지질 이중층을 직접 통과하지 못하고 반드시 <strong>막단백질(이온 통로·펌프)</strong>을 통해 이동합니다.</li>
+        <li><strong>확산(수동 수송) vs 능동 수송</strong>: 이온 통로를 통한 이동은 고농도에서 저농도로의 <strong>촉진 확산(ATP 미사용)</strong>이며, \(\text{Na}^+\)-\(\text{K}^+\) 펌프를 통한 이동은 농도 기울기를 거스르는 <strong>능동 수송(ATP 소비)</strong>입니다.</li>
+        <li><strong>중3 자극과 반응</strong>: 신경계를 이루는 기본 구조·기능 단위인 뉴런은 자극을 받아들이고 전기적 신호로 전달하는 특수화된 세포입니다.</li>
+      </ul>
+    </div>
+
+    <h2>뉴런의 구조와 기능적 분류</h2>
+    <p>
+      <strong>뉴런(Neuron, 신경 세포)</strong>은 자극을 수용하고 처리하여 다른 뉴런이나 반응기(근육·분비샘)로 신호를 보내는 세포입니다.
+      일반 체세포와 달리 신호를 멀리 빠르게 전달하기 위해 길게 뻗은 돌기 구조를 갖습니다.
+    </p>
+    <ul>
+      <li><strong>신경세포체(Cell body)</strong>: 핵과 미토콘드리아·소포체 등 대부분의 세포소기관이 모여 있어 뉴런의 <strong>물질대사와 생명 활동을 총괄</strong>합니다.</li>
+      <li><strong>가지돌기(Dendrite)</strong>: 신경세포체에서 나뭇가지처럼 여러 갈래로 뻗어 나와 다른 뉴런이나 감각기로부터 <strong>신호(흥분)를 받아들이는 입력부</strong>입니다.</li>
+      <li><strong>축삭돌기(Axon)</strong>: 신경세포체에서 길게 한 가닥으로 뻗어 나와 <strong>흥분을 다른 뉴런이나 반응기로 전도하는 출력부</strong>이며, 끝부분(축삭돌기 말단)에는 신경전달물질이 담긴 시냅스 소포가 밀집해 있습니다.</li>
+    </ul>
+
+    <p>
+      축삭돌기를 <strong>슈반 세포(Schwann cell)</strong>의 세포막(지질 성분)이 여러 겹 감싸 형성한 절연체 층을 <strong>말이집(Myelin sheath)</strong>이라 하며,
+      말이집과 말이집 사이에서 축삭돌기가 노출된 마디를 <strong>랑비에 결절(Node of Ranvier)</strong>이라 합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>말이집 신경 vs 민말이집 신경의 구조적·기능적 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>말이집 신경 (유수 신경)</th>
+          <th>민말이집 신경 (무수 신경)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>말이집 유무</strong></td>
+          <td>있음 (슈반 세포가 축삭돌기를 절연체로 감쌈)</td>
+          <td>없음 (축삭돌기 전체가 세포외액에 노출)</td>
+        </tr>
+        <tr>
+          <td><strong>랑비에 결절</strong></td>
+          <td>있음 (전압 의존성 \(\text{Na}^+/\text{K}^+\) 통로 밀집)</td>
+          <td>없음 (축삭 막 전체에 이온 통로 연속 분포)</td>
+        </tr>
+        <tr>
+          <td><strong>활동 전위 발생 부위</strong></td>
+          <td><strong>랑비에 결절에서만</strong> 발생 (말이집 부위는 절연)</td>
+          <td>축삭돌기 막 전체에서 연속적으로 발생</td>
+        </tr>
+        <tr>
+          <td><strong>흥분 전도 방식</strong></td>
+          <td><strong>도약 전도(Saltatory conduction)</strong></td>
+          <td>연속 전도</td>
+        </tr>
+        <tr>
+          <td><strong>흥분 전도 속도</strong></td>
+          <td>매우 빠름 (약 \(20\sim 120\text{ m/s}\))</td>
+          <td>상대적으로 느림 (약 \(0.5\sim 2\text{ m/s}\))</td>
+        </tr>
+        <tr>
+          <td><strong>에너지 효율 (ATP)</strong></td>
+          <td>높음 (랑비에 결절 부위만 이온 농도 복구)</td>
+          <td>상대적으로 낮음 (전 구간 펌프 가동)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 분포</strong></td>
+          <td>대부분의 체성 운동 뉴런, 빠른 감각 뉴런</td>
+          <td>자율 신경절 이후 뉴런, 대뇌·척수 내 연합 뉴런 다수</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="striped all-td-left">
+      <caption>기능에 따른 뉴런의 3가지 분류 (구심성 · 연합 · 원심성)</caption>
+      <thead>
+        <tr>
+          <th>분류</th>
+          <th>신호 전달 방향</th>
+          <th>구조적 식별 특징</th>
+          <th>주요 역할</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>구심성 뉴런</strong><br>(감각 뉴런)</td>
+          <td>감각기 → 중추 신경계</td>
+          <td><strong>신경세포체가 축삭돌기 중간 옆에 돌출</strong>해 있음 (말이집 신경 많음)</td>
+          <td>외부·내부 자극을 받아 중추 신경계(뇌·척수)로 전달</td>
+        </tr>
+        <tr>
+          <td><strong>연합 뉴런</strong></td>
+          <td>중추 신경계 내부<br>(구심성 → 원심성)</td>
+          <td>축삭돌기가 짧고 가지돌기가 매우 발달, 주로 <strong>민말이집 신경</strong></td>
+          <td>뇌와 척수를 구성하며 자극을 통합·판단하고 명령 생성</td>
+        </tr>
+        <tr>
+          <td><strong>원심성 뉴런</strong><br>(운동 뉴런)</td>
+          <td>중추 신경계 → 반응기</td>
+          <td>신경세포체가 크고 축삭돌기가 매우 김 (체성 운동은 굵은 <strong>말이집 신경</strong>)</td>
+          <td>중추의 명령을 근육·분비샘 등 반응기로 전달</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>활동 전위의 발생과 이온 통로 메커니즘</h2>
+    <p>
+      뉴런의 세포막을 경계로 안쪽과 바깥쪽 사이에는 전위차(전압)가 존재하며, 세포 밖을 \(0\text{ mV}\) 기준으로 삼았을 때 세포 안쪽의 상대적 전위를 <strong>막전위(Membrane potential)</strong>라 합니다.
+      흥분이 발생하고 복구되는 전 과정은 막단백질인 <strong>\(\text{Na}^+\)-\(\text{K}^+\) 펌프</strong>와 <strong>이온 통로(\(\text{Na}^+\) 통로, \(\text{K}^+\) 통로)</strong>의 정교한 협동으로 일어납니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>활동 전위(Action Potential) 4단계 메커니즘 요약</strong>
+      <ol>
+        <li><strong>분극 (휴지 전위, 약 \(-70\text{ mV}\))</strong>: 자극을 받지 않은 평상시 상태입니다. 세포 안쪽이 상대적으로 음(\(-\)), 바깥쪽이 양(\(+\))전하를 띱니다.
+          <ul>
+            <li><strong>\(\text{Na}^+\)-\(\text{K}^+\) 펌프</strong>가 ATP를 소비하며 \(\text{Na}^+\) 3개를 세포 밖으로 내보내고 \(\text{K}^+\) 2개를 세포 안으로 들여옵니다(능동 수송) → 항상 <strong>세포 밖은 \(\text{Na}^+\) 고농도, 세포 안은 \(\text{K}^+\) 고농도</strong> 유지!</li>
+            <li>휴지 상태에서 일부 열려 있는 <strong>\(\text{K}^+\) 누출 통로</strong>를 통해 \(\text{K}^+\)이 세포 밖으로 빠져나갑니다(촉진 확산). 반면 \(\text{Na}^+\) 통로는 대부분 닫혀 있어 막 투과도는 \(\text{K}^+\)이 \(\text{Na}^+\)보다 훨씬 큽니다.</li>
+            <li>세포 안쪽에 음전하를 띤 대형 단백질(\(\text{A}^-\))이 풍부하여 내부 음전위를 강화합니다.</li>
+          </ul>
+        </li>
+        <li><strong>탈분극 (역치 \(-55\text{ mV}\) 도달 → 최고점 \(+30\text{ mV}\))</strong>: <strong>역치 이상의 자극</strong>이 주어지면 전압 의존성 <strong>\(\text{Na}^+\) 통로</strong>가 급속히 열립니다. 농도 기울기와 전기적 인력에 의해 \(\text{Na}^+\)이 세포 밖에서 안으로 대량 <strong>유입(촉진 확산, ATP 미소비)</strong>되면서 막전위가 \(-70\text{ mV} \to +30\text{ mV}\)까지 급상승합니다.</li>
+        <li><strong>재분극 (\(+30\text{ mV} \to -70\text{ mV}\))</strong>: 막전위가 정점에 도달하면 \(\text{Na}^+\) 통로는 비활성화(닫힘)되고, 전압 의존성 <strong>\(\text{K}^+\) 통로</strong>가 열립니다. 세포 안에 고농도로 있던 \(\text{K}^+\)이 밖으로 대량 <strong>유출(촉진 확산)</strong>되면서 막전위가 급격히 하강합니다.</li>
+        <li><strong>과분극 (약 \(-80\text{ mV}\)) 및 휴지 전위 복귀</strong>: \(\text{K}^+\) 통로는 천천히 닫히기 때문에 \(\text{K}^+\)이 휴지 전위보다 다소 과도하게 유출되어 막전위가 잠시 \(-80\text{ mV}\)까지 떨어집니다(<strong>과분극</strong>). 이후 \(\text{K}^+\) 통로가 완전히 닫히고, 지속적으로 작동하는 <strong>\(\text{Na}^+\)-\(\text{K}^+\) 펌프</strong>와 누출 통로에 의해 \(-70\text{ mV}\)로 복귀합니다.</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 450" width="760" height="450" role="img" aria-label="활동전위 막전위-시간 곡선과 분극·탈분극·재분극·과분극 단계별 Na+ 및 K+ 이온 통로 개폐">
+        <defs>
+          <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#334155" />
+          </marker>
+          <marker id="arr-na" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#dc2626" />
+          </marker>
+          <marker id="arr-k" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#2563eb" />
+          </marker>
+          <marker id="arr-green" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#15803d" />
+          </marker>
+        </defs>
+
+        <!-- Background -->
+        <rect x="0" y="0" width="760" height="450" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+
+        <!-- Title -->
+        <text x="380" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">활동 전위 막전위–시간 곡선과 단계별 Na⁺/K⁺ 이온 통로·막투과도 변화</text>
+
+        <!-- Phase background bands (Top graph area: x=90..720, y=45..245) -->
+        <!-- x=90 (t=0), 1ms = 115px -> t=1:205, t=2:320, t=3:435, t=4:550, t=5:665 -->
+        <rect x="90" y="45" width="115" height="190" fill="#f8fafc" />
+        <rect x="205" y="45" width="115" height="190" fill="#fef2f2" />
+        <rect x="320" y="45" width="115" height="190" fill="#eff6ff" />
+        <rect x="435" y="45" width="115" height="190" fill="#f0fdf4" />
+        <rect x="550" y="45" width="170" height="190" fill="#f8fafc" />
+
+        <!-- Phase header badges -->
+        <text x="147" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">① 분극 (휴지)</text>
+        <text x="262" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">② 탈분극</text>
+        <text x="377" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">③ 재분극</text>
+        <text x="492" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">④ 과분극·복귀</text>
+        <text x="635" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">① 분극 회복</text>
+
+        <!-- Horizontal voltage guides: +30->y=80, 0->y=118, -55->y=188, -70->y=207, -80->y=220 -->
+        <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,3">
+          <line x1="90" y1="80" x2="720" y2="80" />
+          <line x1="90" y1="118" x2="720" y2="118" />
+          <line x1="90" y1="207" x2="720" y2="207" />
+          <line x1="90" y1="220" x2="720" y2="220" />
+        </g>
+        <!-- Threshold line (-55 mV) -->
+        <line x1="90" y1="188" x2="720" y2="188" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="6,4" />
+        <text x="716" y="184" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">역치 전위 (-55 mV)</text>
+
+        <!-- Axes -->
+        <line x1="90" y1="235" x2="726" y2="235" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)" />
+        <line x1="90" y1="235" x2="90" y2="42" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)" />
+
+        <!-- Y axis labels -->
+        <g font-size="11" fill="#334155" text-anchor="end">
+          <text x="84" y="84" font-weight="700" fill="#b91c1c">+30</text>
+          <text x="84" y="122">0</text>
+          <text x="84" y="192" fill="#b45309">-55</text>
+          <text x="84" y="211" font-weight="700">-70</text>
+          <text x="84" y="224" font-weight="700" fill="#15803d">-80</text>
+        </g>
+        <text x="28" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 28 140)">막전위 (mV)</text>
+
+        <!-- X axis ticks -->
+        <g font-size="11" fill="#334155" text-anchor="middle">
+          <line x1="90" y1="235" x2="90" y2="241" stroke="#334155" /><text x="90" y="254">0</text>
+          <line x1="205" y1="235" x2="205" y2="241" stroke="#334155" /><text x="205" y="254">1</text>
+          <line x1="320" y1="235" x2="320" y2="241" stroke="#334155" /><text x="320" y="254">2</text>
+          <line x1="435" y1="235" x2="435" y2="241" stroke="#334155" /><text x="435" y="254">3</text>
+          <line x1="550" y1="235" x2="550" y2="241" stroke="#334155" /><text x="550" y="254">4</text>
+          <line x1="665" y1="235" x2="665" y2="241" stroke="#334155" /><text x="665" y="254">5 (ms)</text>
+        </g>
+
+        <!-- Permeability curves (dashed overlays scaled inside graph) -->
+        <!-- Na+ permeability peaks near x=290 (just before +30 peak) -->
+        <path d="M 90 231 L 210 231 C 245 231, 268 115, 295 110 C 318 106, 338 228, 375 231 L 710 231"
+              fill="none" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,3" />
+        <!-- K+ permeability peaks during repolarization x=365 -->
+        <path d="M 90 227 L 250 227 C 295 227, 330 140, 368 135 C 405 130, 445 215, 520 227 L 710 227"
+              fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="3,3" />
+
+        <!-- Action potential solid curve -->
+        <path d="M 90 207 L 195 207 C 220 207, 232 195, 244 188 C 266 170, 292 80, 320 80 C 348 80, 385 182, 412 207 C 425 219, 430 220, 445 220 C 475 220, 505 207, 550 207 L 715 207"
+              fill="none" stroke="#0f172a" stroke-width="3" />
+
+        <!-- Key points -->
+        <circle cx="205" cy="205" r="3.5" fill="#f59e0b" />
+        <text x="196" y="196" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">자극</text>
+        <circle cx="320" cy="80" r="4.5" fill="#dc2626" />
+        <text x="320" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">활동 전위 정점 (+30 mV)</text>
+        <circle cx="442" cy="220" r="4" fill="#15803d" />
+        <text x="488" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">과분극 (-80 mV)</text>
+
+        <!-- Legend box top right -->
+        <rect x="558" y="72" width="154" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <line x1="568" y1="88" x2="594" y2="88" stroke="#0f172a" stroke-width="2.8" />
+        <text x="600" y="92" font-size="10.5" font-weight="700" fill="#0f172a">막전위 변화</text>
+        <line x1="568" y1="107" x2="594" y2="107" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5,3" />
+        <text x="600" y="111" font-size="10.5" fill="#b91c1c">Na⁺ 막 투과도</text>
+        <line x1="568" y1="126" x2="594" y2="126" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,3" />
+        <text x="600" y="130" font-size="10.5" fill="#1d4ed8">K⁺ 막 투과도</text>
+
+        <!-- Bottom 4 panels: Membrane & Ion Channels (y=272..434) -->
+        <!-- Panel 1: Polarization -->
+        <rect x="24" y="274" width="168" height="160" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+        <text x="108" y="292" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">① 분극 (-70 mV)</text>
+        <text x="108" y="307" text-anchor="middle" font-size="10" fill="#475569">밖 (+, Na⁺↑) / 안 (-, K⁺↑)</text>
+        <!-- Bilayer -->
+        <rect x="34" y="338" width="148" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8" />
+        <!-- Closed Na channel -->
+        <rect x="44" y="330" width="24" height="38" rx="4" fill="#fca5a5" stroke="#b91c1c" />
+        <line x1="48" y1="349" x2="64" y2="349" stroke="#7f1d1d" stroke-width="2.5" />
+        <text x="56" y="381" text-anchor="middle" font-size="9.5" fill="#b91c1c">Na⁺ 닫힘</text>
+        <!-- Closed voltage K channel -->
+        <rect x="84" y="330" width="24" height="38" rx="4" fill="#93c5fd" stroke="#1d4ed8" />
+        <line x1="88" y1="349" x2="104" y2="349" stroke="#1e3a8a" stroke-width="2.5" />
+        <text x="96" y="381" text-anchor="middle" font-size="9.5" fill="#1d4ed8">K⁺ 닫힘</text>
+        <!-- Pump always ON -->
+        <rect x="128" y="328" width="44" height="42" rx="8" fill="#bbf7d0" stroke="#15803d" stroke-width="1.3" />
+        <text x="150" y="346" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">펌프</text>
+        <text x="150" y="359" text-anchor="middle" font-size="8.5" fill="#14532d">ATP</text>
+        <line x1="142" y1="331" x2="142" y2="314" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr-na)" />
+        <line x1="158" y1="366" x2="158" y2="383" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-k)" />
+        <text x="108" y="405" text-anchor="middle" font-size="10" fill="#334155">펌프(3Na⁺ 밖, 2K⁺ 안) +</text>
+        <text x="108" y="421" text-anchor="middle" font-size="10" fill="#334155">K⁺ 누출 통로로 휴지 유지</text>
+
+        <!-- Panel 2: Depolarization -->
+        <rect x="206" y="274" width="168" height="160" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4" />
+        <text x="290" y="292" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">② 탈분극 (→ +30 mV)</text>
+        <text x="290" y="307" text-anchor="middle" font-size="10" fill="#991b1b">밖 (-) / 안 (+) 전위 역전</text>
+        <rect x="216" y="338" width="148" height="22" rx="4" fill="#fee2e2" stroke="#f87171" />
+        <!-- Open Na channel -->
+        <rect x="232" y="328" width="12" height="42" rx="3" fill="#ef4444" />
+        <rect x="256" y="328" width="12" height="42" rx="3" fill="#ef4444" />
+        <line x1="250" y1="313" x2="250" y2="384" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-na)" />
+        <text x="250" y="398" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Na⁺ 대량 유입</text>
+        <!-- Closed K channel -->
+        <rect x="302" y="330" width="26" height="38" rx="4" fill="#93c5fd" stroke="#1d4ed8" />
+        <line x1="306" y1="349" x2="324" y2="349" stroke="#1e3a8a" stroke-width="2.5" />
+        <text x="315" y="381" text-anchor="middle" font-size="9.5" fill="#1d4ed8">K⁺ 닫힘</text>
+        <text x="290" y="421" text-anchor="middle" font-size="10" fill="#7f1d1d">Na⁺ 통로 열림 (촉진 확산)</text>
+
+        <!-- Panel 3: Repolarization -->
+        <rect x="388" y="274" width="168" height="160" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" />
+        <text x="472" y="292" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">③ 재분극 (→ -70 mV)</text>
+        <text x="472" y="307" text-anchor="middle" font-size="10" fill="#1e40af">밖 (+) / 안 (-) 다시 회복</text>
+        <rect x="398" y="338" width="148" height="22" rx="4" fill="#dbeafe" stroke="#60a5fa" />
+        <!-- Closed Na channel -->
+        <rect x="414" y="330" width="26" height="38" rx="4" fill="#fca5a5" stroke="#b91c1c" />
+        <line x1="418" y1="349" x2="436" y2="349" stroke="#7f1d1d" stroke-width="2.5" />
+        <text x="427" y="381" text-anchor="middle" font-size="9.5" fill="#b91c1c">Na⁺ 닫힘</text>
+        <!-- Open K channel -->
+        <rect x="480" y="328" width="12" height="42" rx="3" fill="#2563eb" />
+        <rect x="504" y="328" width="12" height="42" rx="3" fill="#2563eb" />
+        <line x1="498" y1="384" x2="498" y2="313" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-k)" />
+        <text x="498" y="398" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">K⁺ 대량 유출</text>
+        <text x="472" y="421" text-anchor="middle" font-size="10" fill="#1e3a8a">K⁺ 통로 열림 (촉진 확산)</text>
+
+        <!-- Panel 4: Hyperpolarization & Reset -->
+        <rect x="570" y="274" width="168" height="160" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4" />
+        <text x="654" y="292" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">④ 과분극 (-80 mV)</text>
+        <text x="654" y="307" text-anchor="middle" font-size="10" fill="#166534">K⁺ 통로 천천히 닫힘</text>
+        <rect x="580" y="338" width="148" height="22" rx="4" fill="#dcfce7" stroke="#4ade80" />
+        <!-- Slowly closing K channel -->
+        <rect x="598" y="328" width="10" height="42" rx="3" fill="#60a5fa" />
+        <rect x="616" y="328" width="10" height="42" rx="3" fill="#60a5fa" />
+        <line x1="612" y1="378" x2="612" y2="318" stroke="#2563eb" stroke-width="1.7" stroke-dasharray="3,2" marker-end="url(#arr-k)" />
+        <text x="612" y="393" text-anchor="middle" font-size="9" fill="#1d4ed8">K⁺ 잔여 유출</text>
+        <!-- Pump restores -->
+        <rect x="656" y="328" width="54" height="42" rx="8" fill="#86efac" stroke="#15803d" stroke-width="1.4" />
+        <text x="683" y="346" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Na⁺-K⁺</text>
+        <text x="683" y="359" text-anchor="middle" font-size="9" fill="#14532d">펌프 복귀</text>
+        <text x="654" y="410" text-anchor="middle" font-size="9.5" fill="#166534">※ 펌프는 ①~④ 전 구간</text>
+        <text x="654" y="424" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">항상 작동 (이온 농도 불변!)</text>
+      </svg>
+      <div class="caption">활동 전위 곡선과 4단계 이온 이동 메커니즘. Na⁺ 막 투과도 정점은 탈분극 후반에, K⁺ 막 투과도 정점은 재분극 구간에 나타난다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>대학 기초 연계 · 네른스트 방정식(Nernst Equation)으로 보는 막전위의 물리적 범위</strong>
+      세포막이 특정 이온 하나에만 투과성을 가진다고 가정할 때, 농도 기울기에 의한 확산력과 전기적 인력이 평형을 이루는 전위를 <strong>평형 전위(\(E_{\text{ion}}\))</strong>라 하며 네른스트 방정식으로 계산합니다(\(37^\circ\text{C}\) 기준).
+      $$ E_{\text{ion}} = \frac{RT}{zF}\ln\frac{[\text{ion}]_{\text{out}}}{[\text{ion}]_{\text{in}}} \approx \frac{61.5\text{ mV}}{z}\log_{10}\frac{[\text{ion}]_{\text{out}}}{[\text{ion}]_{\text{in}}} $$
+      <ul>
+        <li>포유류 뉴런에서 \([\text{K}^+]_{\text{in}} \approx 140\text{ mM},\; [\text{K}^+]_{\text{out}} \approx 5\text{ mM}\)이므로 \(E_{\text{K}} \approx 61.5\log_{10}(5/140) \approx \mathbf{-89\text{ mV}}\)입니다.</li>
+        <li>반면 \([\text{Na}^+]_{\text{out}} \approx 145\text{ mM},\; [\text{Na}^+]_{\text{in}} \approx 15\text{ mM}\)이므로 \(E_{\text{Na}} \approx 61.5\log_{10}(145/15) \approx \mathbf{+61\text{ mV}}\)입니다.</li>
+        <li>따라서 휴지 상태(\(\text{K}^+\) 투과도 우세)에서는 막전위가 \(E_{\text{K}}\) 근처인 <strong>\(-70\text{ mV}\)</strong>(과분극 시 \(-80\text{ mV}\))에 머물고, 탈분극 시 \(\text{Na}^+\) 투과도가 폭증하면 \(E_{\text{Na}}\) 쪽으로 치솟아 <strong>\(+30\text{ mV}\)</strong>에 이릅니다!</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>활동 전위 4대 최다 오개념 경보!</strong>
+      <ul>
+        <li><strong>오개념 ① "탈분극(+30 mV)이 되면 세포 안의 \(\text{Na}^+\) 농도가 세포 밖보다 높아진다." → 절대 X!</strong> 활동 전위 1회 동안 출입하는 이온 수는 전체 이온 수의 \(0.01\%\)도 되지 않습니다. <strong>분극·탈분극·재분극·과분극 전 구간에서 언제나 세포 밖은 \(\text{Na}^+\) 고농도, 세포 안은 \(\text{K}^+\) 고농도</strong>입니다!</li>
+        <li><strong>오개념 ② "\(\text{Na}^+\)-\(\text{K}^+\) 펌프는 재분극이 끝난 뒤에만 작동한다." → X!</strong> \(\text{Na}^+\)-\(\text{K}^+\) 펌프는 휴지·탈분극·재분극·과분극 <strong>모든 시점에서 쉬지 않고 항상 작동</strong>합니다.</li>
+        <li><strong>오개념 ③ "자극의 세기가 2배 세지면 활동 전위 높이도 \(+60\text{ mV}\)로 2배 커진다." → X!</strong> 단일 뉴런에서는 역치 이상이면 활동 전위의 <strong>크기(진폭)는 항상 일정(실무율, All-or-none law)</strong>하며, 강한 자극은 단위 시간당 활동 전위의 <strong>발생 빈도(주파수) 증가</strong>로 부호화됩니다.</li>
+        <li><strong>오개념 ④ "재분극 때 \(\text{K}^+\)이 세포 밖으로 나가므로 능동 수송이다." → X!</strong> 세포 안 \(\text{K}^+\) 농도가 훨씬 높으므로 \(\text{K}^+\) 통로를 통한 유출은 <strong>촉진 확산(ATP 미소비)</strong>입니다. ATP를 쓰는 것은 오직 <strong>\(\text{Na}^+\)-\(\text{K}^+\) 펌프</strong>뿐입니다!</li>
+      </ul>
+    </div>
+
+    <h2>흥분의 전도, 도약 전도 및 전도 속도 정량 추론</h2>
+    <p>
+      축삭돌기의 한 지점에서 활동 전위가 발생하여 세포 안쪽이 양(\(+\))전하로 역전되면, 아직 음(\(-\))전하를 띤 인접 부위와의 전위차 때문에 축삭 내부로 <strong>국소 전류(Local current)</strong>가 흐릅니다.
+      이 전류가 인접 부위의 막전위를 역치(\(-55\text{ mV}\)) 이상으로 끌어올리면 그곳에서도 새로운 활동 전위가 연쇄 발생합니다. 이처럼 하나의 뉴런 안에서 흥분이 축삭돌기를 따라 이동하는 현상을 <strong>흥분의 전도(Conduction)</strong>라 합니다.
+    </p>
+    <ul>
+      <li><strong>전도 방향과 불응기</strong>: 인위적으로 축삭돌기 중간에 역치 이상의 자극을 주면 흥분은 <strong>양방향</strong>으로 전도됩니다. 그러나 한 번 통과한 직후의 부위는 전압 의존성 \(\text{Na}^+\) 통로가 일시적으로 열리지 않는 <strong>절대 불응기(Absolute refractory period)</strong> 상태에 놓이므로 흥분이 거꾸로 되돌아가지 못합니다.</li>
+      <li><strong>전도 속도를 결정하는 2가지 요인</strong>: ① <strong>말이집 유무</strong>(말이집이 있으면 랑비에 결절만 건너뛰는 <strong>도약 전도</strong>가 일어나 훨씬 빠름), ② <strong>축삭돌기의 지름(굵기)</strong>(축삭이 굵을수록 내부 전기 저항이 줄어 국소 전류가 멀리 빠르게 흐름).</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>흥분 전도 속도 계산과 지점별 막전위 역추적 4단계 전략</strong>
+      자극 지점 \(P\)에서 역치 이상의 자극을 준 뒤 총 시간 \(t_{\text{총}}\)이 지났을 때, \(P\)로부터 거리 \(d\) 떨어진 지점 \(Q\)의 막전위는 다음 시간 분해 방정식을 만족합니다.
+      $$ t_{\text{총}} = t_{\text{이동}} + t_{\text{막전위 변화}} = \frac{d}{v} + t_{\text{변화}} $$
+      <ol>
+        <li><strong>유일 대응 막전위 먼저 포착</strong>: 표준 활동 전위 그래프에서 <strong>\(-80\text{ mV}\)(과분극 최저점)</strong>과 <strong>\(+30\text{ mV}\)(탈분극 최고점)</strong>은 그래프 전체에서 오직 1개 시점(\(t_{\text{변화}}\))에만 대응하므로 최우선 기준점으로 삼습니다.</li>
+        <li><strong>거리–진행 단계 반비례 법칙</strong>: 같은 시각 \(t_{\text{총}}\)에 측정할 때, 자극 지점에 <strong>가까운 지점</strong>일수록 \(t_{\text{이동}}\)이 작고 <strong>\(t_{\text{변화}}\)가 크다</strong>(먼저 도착해 더 나중 단계인 재분극·과분극·복귀에 도달).</li>
+        <li><strong>\(-70\text{ mV}\)의 이중 정체 구분</strong>: \(-70\text{ mV}\)는 '아직 흥분이 도달하지 않음(\(t_{\text{이동}} \ge t_{\text{총}}\))'일 수도 있고, '흥분이 지나간 뒤 휴지 전위로 완전히 복귀함(\(t_{\text{변화}} \ge 4\text{ ms}\))'일 수도 있으므로 반드시 인접 지점의 상태와 대조합니다.</li>
+        <li><strong>속도 산출 공식</strong>: 같은 지점의 변화 시간 \(t_{\text{변화}}\)를 찾았으면 \(t_{\text{이동}} = t_{\text{총}} - t_{\text{변화}}\)로 이동 시간을 구한 뒤 \(v = \frac{d}{t_{\text{이동}}}\)으로 계산합니다.</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 정량 예제 · 지점별 막전위 표 역추적으로 전도 속도 \(v\) 및 이온 이동 판별하기</strong>
+      <p>
+        민말이집 신경 A와 B의 지점 \(d_1(0\text{ cm})\)에 동시에 역치 이상의 자극을 1회 주고, <strong>\(t = 4\text{ ms}\)가 지난 시점</strong>에 각 지점 \(d_1(0\text{ cm}),\; d_2(2\text{ cm}),\; d_3(4\text{ cm}),\; d_4(6\text{ cm})\)에서 측정한 막전위가 아래 표와 같았다.
+        (단, 두 신경의 활동 전위 그래프는 동일하며, 흥분 도착 후 경과 시간 \(t_{\text{변화}}\)에 따른 막전위는 \(0\text{ ms}: -70\text{ mV},\; 1\text{ ms}: -60\text{ mV}(\text{탈분극 중}),\; 2\text{ ms}: +30\text{ mV},\; 3\text{ ms}: -80\text{ mV},\; 4\text{ ms 이상}: -70\text{ mV}\)이다.)
+      </p>
+      <table class="striped">
+        <thead>
+          <tr>
+            <th>신경</th>
+            <th>\(d_1\ (0\text{ cm})\)</th>
+            <th>\(d_2\ (2\text{ cm})\)</th>
+            <th>\(d_3\ (4\text{ cm})\)</th>
+            <th>\(d_4\ (6\text{ cm})\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>신경 A</strong></td>
+            <td>\(-70\text{ mV}\)</td>
+            <td><strong>\(-80\text{ mV}\)</strong></td>
+            <td><strong>\(+30\text{ mV}\)</strong></td>
+            <td>\(-60\text{ mV}\)</td>
+          </tr>
+          <tr>
+            <td><strong>신경 B</strong></td>
+            <td>\(-70\text{ mV}\)</td>
+            <td><strong>\(+30\text{ mV}\)</strong></td>
+            <td>\(-70\text{ mV}\)</td>
+            <td>\(-70\text{ mV}\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>[풀이 단계]</strong></p>
+      <ol>
+        <li><strong>신경 A의 전도 속도 \(v_A\) 산출</strong>: 유일 대응 값인 \(d_2(2\text{ cm})\)의 \(-80\text{ mV}\)에 주목하면 \(t_{\text{변화}} = 3\text{ ms}\)입니다.
+          총 경과 시간 \(t_{\text{총}} = 4\text{ ms}\)이므로 \(d_1 \to d_2\) 이동 시간은 \(t_{\text{이동}} = 4 - 3 = 1\text{ ms}\).
+          $$ v_A = \frac{2\text{ cm}}{1\text{ ms}} = \mathbf{2\text{ cm/ms}} $$
+          <em>검산</em>: \(d_3(4\text{ cm})\)는 \(t_{\text{이동}} = \frac{4}{2} = 2\text{ ms} \Rightarrow t_{\text{변화}} = 2\text{ ms} \Rightarrow +30\text{ mV}\), \(d_4(6\text{ cm})\)는 \(t_{\text{이동}} = \frac{6}{2} = 3\text{ ms} \Rightarrow t_{\text{변화}} = 1\text{ ms} \Rightarrow -60\text{ mV}\)(탈분극 중). 모든 지점이 100% 일치합니다!
+        </li>
+        <li><strong>신경 B의 전도 속도 \(v_B\) 산출</strong>: \(d_2(2\text{ cm})\)의 막전위가 \(+30\text{ mV}\)이므로 \(t_{\text{변화}} = 2\text{ ms}\), 따라서 \(t_{\text{이동}} = 4 - 2 = 2\text{ ms}\).
+          $$ v_B = \frac{2\text{ cm}}{2\text{ ms}} = \mathbf{1\text{ cm/ms}} $$
+        </li>
+        <li><strong>\(-70\text{ mV}\) 지점의 생리적 상태 비교</strong>: 신경 A의 \(d_1\)은 \(t_{\text{변화}} = 4\text{ ms}\)로 활동 전위가 끝나 <strong>휴지 전위로 복귀한 상태</strong>이지만, 신경 B의 \(d_3(t_{\text{이동}}=4\text{ ms})\)과 \(d_4(t_{\text{이동}}=6\text{ ms} &gt; 4\text{ ms})\)는 <strong>아직 탈분극이 시작되지 않은 미도달 상태</strong>입니다.</li>
+        <li><strong>이온 이동 판별</strong>: \(t = 4\text{ ms}\)일 때 신경 A의 \(d_4\)(\(t_{\text{변화}}=1\text{ ms}\))는 탈분극 중이므로 <strong>\(\text{Na}^+\)이 세포 안으로 유입</strong>되고 있으며, \(d_2\)(\(t_{\text{변화}}=3\text{ ms}\))는 과분극에 도달해 <strong>\(\text{K}^+\) 통로가 닫혀 가는 단계</strong>입니다.</li>
+      </ol>
+    </div>
+
+    <h2>시냅스에서의 화학적 흥분 전달과 일방향성</h2>
+    <p>
+      한 뉴런의 축삭돌기 말단과 다음 뉴런의 가지돌기(또는 신경세포체)가 약 \(20\sim 40\text{ nm}\)의 좁은 틈을 두고 마주 보는 연결 부위를 <strong>시냅스(Synapse)</strong>라 합니다.
+      전기적 신호인 활동 전위는 시냅스 틈을 직접 뛰어넘지 못하므로, 시냅스에서는 <strong>신경전달물질(Neurotransmitter)</strong>이라는 화학 물질을 매개로 신호를 넘겨줍니다. 이를 <strong>흥분의 전달(Transmission)</strong>이라 합니다.
+    </p>
+    <ol>
+      <li><strong>활동 전위 도달 및 \(\text{Ca}^{2+}\) 유입</strong>: 시냅스 이전 뉴런의 축삭돌기 말단에 활동 전위가 도달하면 전압 의존성 \(\text{Ca}^{2+}\) 통로가 열려 \(\text{Ca}^{2+}\)이 말단 안으로 유입됩니다.</li>
+      <li><strong>시냅스 소포 융합 및 방출</strong>: \(\text{Ca}^{2+}\) 신호로 인해 신경전달물질(아세틸콜린, 도파민, 노르에피네프린 등)을 담은 <strong>시냅스 소포</strong>가 축삭 말단 세포막과 융합하여 시냅스 틈으로 내용물을 방출합니다(세포 외 배출).</li>
+      <li><strong>확산 및 수용체 결합</strong>: 방출된 신경전달물질이 시냅스 틈을 <strong>확산</strong>하여 시냅스 이후 뉴런의 세포막에 있는 특이적 <strong>수용체(리간드 개폐 이온 통로)</strong>에 결합합니다.</li>
+      <li><strong>시냅스 이후 뉴런의 막전위 변화</strong>: 흥분성 신경전달물질(예: 아세틸콜린)이 결합하면 \(\text{Na}^+\) 통로가 열려 탈분극(흥분성 시냅스 후 전위, EPSP)이 일어나고, 역치에 도달하면 활동 전위가 발생합니다. 반대로 억제성 신경전달물질(예: GABA)은 \(\text{Cl}^-\) 유입 또는 \(\text{K}^+\) 유출을 유도해 과분극(억제성 시냅스 후 전위, IPSP)을 일으켜 흥분을 억제합니다.</li>
+      <li><strong>신호 종료</strong>: 시냅스 틈에 남은 신경전달물질은 분해 효소(예: 아세틸콜린에스터레이스)에 의해 분해되거나 시냅스 이전 뉴런으로 재흡수되어 다음 신호를 받을 준비를 마칩니다.</li>
+    </ol>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 310" width="740" height="310" role="img" aria-label="시냅스 소포의 화학적 흥분 전달 메커니즘과 일방향성 원리">
+        <defs>
+          <marker id="syn-arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#1e40af" />
+          </marker>
+          <marker id="syn-red" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#dc2626" />
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="740" height="310" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="370" y="25" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">시냅스에서의 화학적 흥분 전달 과정과 일방향성 원리</text>
+
+        <!-- Presynaptic axon terminal (Left) -->
+        <path d="M 30 98 L 195 98 C 255 98, 295 62, 318 68 C 340 74, 344 125, 344 158 C 344 195, 338 242, 316 248 C 292 254, 255 218, 195 218 L 30 218 Z"
+              fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+        <text x="125" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">시냅스 이전 뉴런 (축삭돌기 말단)</text>
+
+        <!-- Action potential arrow entering -->
+        <line x1="48" y1="158" x2="145" y2="158" stroke="#1e40af" stroke-width="3" marker-end="url(#syn-arr)" />
+        <text x="96" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">① 활동 전위 도달</text>
+        <text x="96" y="176" text-anchor="middle" font-size="10" fill="#475569">(전기적 전도)</text>
+
+        <!-- Ca2+ channel & influx -->
+        <rect x="275" y="65" width="22" height="14" rx="3" fill="#fde047" stroke="#ca8a04" stroke-width="1.4" />
+        <line x1="286" y1="45" x2="286" y2="96" stroke="#ca8a04" stroke-width="2" marker-end="url(#syn-arr)" />
+        <text x="242" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a16207">② Ca²⁺ 유입</text>
+
+        <!-- Synaptic vesicles -->
+        <circle cx="212" cy="126" r="20" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+        <circle cx="206" cy="122" r="3.2" fill="#dc2626" /><circle cx="218" cy="124" r="3.2" fill="#dc2626" />
+        <circle cx="211" cy="133" r="3.2" fill="#dc2626" /><circle cx="220" cy="133" r="3.2" fill="#dc2626" />
+
+        <circle cx="246" cy="184" r="20" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+        <circle cx="240" cy="180" r="3.2" fill="#dc2626" /><circle cx="252" cy="182" r="3.2" fill="#dc2626" />
+        <circle cx="245" cy="191" r="3.2" fill="#dc2626" /><circle cx="254" cy="190" r="3.2" fill="#dc2626" />
+
+        <text x="206" y="212" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">시냅스 소포</text>
+
+        <!-- Fusing vesicle at terminal membrane -->
+        <path d="M 344 134 C 318 134, 314 148, 314 158 C 314 168, 318 182, 344 182" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+        <text x="275" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">③ 막 융합</text>
+        <text x="275" y="161" text-anchor="middle" font-size="10" fill="#b91c1c">및 방출</text>
+
+        <!-- Synaptic cleft -->
+        <rect x="346" y="64" width="76" height="188" fill="#fffbeb" stroke="none" />
+        <text x="384" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">시냅스 틈</text>
+        <text x="384" y="264" text-anchor="middle" font-size="10" fill="#92400e">(약 20~40 nm)</text>
+
+        <!-- Neurotransmitters diffusing across cleft -->
+        <g fill="#dc2626">
+          <circle cx="356" cy="148" r="3.8" />
+          <circle cx="368" cy="162" r="3.8" />
+          <circle cx="382" cy="142" r="3.8" />
+          <circle cx="394" cy="172" r="3.8" />
+          <circle cx="404" cy="122" r="3.8" />
+          <circle cx="404" cy="194" r="3.8" />
+          <circle cx="376" cy="186" r="3.8" />
+        </g>
+        <text x="384" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">신경전달물질</text>
+        <text x="384" y="249" text-anchor="middle" font-size="9.5" fill="#7f1d1d">(확산 이동)</text>
+
+        <!-- Postsynaptic dendrite (Right) -->
+        <path d="M 710 72 L 454 72 C 434 72, 424 102, 424 158 C 424 214, 434 244, 454 244 L 710 244 Z"
+              fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+        <text x="580" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">시냅스 이후 뉴런 (가지돌기 · 신경세포체)</text>
+
+        <!-- Receptor-coupled Na+ channels on postsynaptic membrane -->
+        <!-- Channel 1 (open with bound ligand) -->
+        <rect x="415" y="108" width="24" height="10" rx="2" fill="#16a34a" />
+        <rect x="415" y="128" width="24" height="10" rx="2" fill="#16a34a" />
+        <circle cx="417" cy="112" r="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8" />
+        <line x1="398" y1="123" x2="478" y2="123" stroke="#dc2626" stroke-width="2.2" marker-end="url(#syn-red)" />
+        <text x="512" y="127" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">Na⁺ 유입 → 탈분극</text>
+
+        <!-- Channel 2 (open with bound ligand) -->
+        <rect x="415" y="180" width="24" height="10" rx="2" fill="#16a34a" />
+        <rect x="415" y="200" width="24" height="10" rx="2" fill="#16a34a" />
+        <circle cx="417" cy="184" r="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8" />
+        <line x1="398" y1="195" x2="478" y2="195" stroke="#dc2626" stroke-width="2.2" marker-end="url(#syn-red)" />
+        <text x="512" y="199" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">Na⁺ 유입 → 탈분극</text>
+
+        <text x="488" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">④ 수용체 결합 · 통로 개방</text>
+
+        <!-- New action potential in postsynaptic neuron -->
+        <line x1="588" y1="158" x2="692" y2="158" stroke="#15803d" stroke-width="3" marker-end="url(#syn-arr)" />
+        <text x="640" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">⑤ 새 활동 전위</text>
+        <text x="640" y="176" text-anchor="middle" font-size="10" fill="#166534">발생 및 전도</text>
+
+        <!-- Unidirectional banner at bottom -->
+        <rect x="40" y="274" width="660" height="26" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" />
+        <text x="370" y="291" text-anchor="middle" font-size="11.5" fill="#0f172a">
+          <tspan font-weight="700" fill="#1e40af">일방향성 원리:</tspan> 시냅스 소포는 <tspan font-weight="700">축삭 말단에만</tspan>, 수용체는 <tspan font-weight="700">다음 뉴런 막에만</tspan> 존재 → 역방향 전달 <tspan font-weight="700" fill="#dc2626">불가능 (✕)</tspan>
+        </text>
+      </svg>
+      <div class="caption">시냅스의 화학적 흥분 전달과 일방향성. 하나의 뉴런 내부(전도)와 달리 시냅스(전달)에서는 화학 물질 확산 과정 때문에 시간이 더 걸리며(시냅스 지연) 오직 한 방향으로만 전달된다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>흥분의 전도 vs 흥분의 전달 핵심 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>흥분의 전도 (Conduction)</th>
+          <th>흥분의 전달 (Transmission)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>일어나는 장소</strong></td>
+          <td><strong>하나의 뉴런 내부</strong> (축삭돌기)</td>
+          <td><strong>서로 다른 두 뉴런 사이</strong> (시냅스)</td>
+        </tr>
+        <tr>
+          <td><strong>신호 전달 방식</strong></td>
+          <td>전기적 신호 (이온 이동 및 국소 전류)</td>
+          <td>화학적 신호 (신경전달물질의 분비·확산·수용체 결합)</td>
+        </tr>
+        <tr>
+          <td><strong>이동 속도</strong></td>
+          <td>매우 빠름 (특히 말이집 신경의 도약 전도)</td>
+          <td>전도에 비해 느림 (<strong>시냅스 지연</strong> 발생)</td>
+        </tr>
+        <tr>
+          <td><strong>이동 방향</strong></td>
+          <td>축삭 중간 자극 시 <strong>양방향 전도 가능</strong></td>
+          <td><strong>일방향 전달만 가능</strong> (축삭 말단 → 다음 뉴런 가지돌기·신경세포체)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>약물이 시냅스 흥분 전달에 미치는 영향</h3>
+    <p>
+      신경계에 작용하는 여러 약물은 시냅스에서 신경전달물질의 분비, 수용체 결합, 분해 또는 재흡수 과정을 교란하여 중추 신경의 흥분성을 비정상적으로 변화시키며, 반복 사용 시 내성과 중독을 유발합니다.
+    </p>
+    <ul>
+      <li><strong>진정제</strong> (알코올, 수면제, 프로포폴, 모르핀 등): 억제성 신경전달물질(GABA)의 작용을 강화하거나 흥분성 신호 전달을 방해하여 중추 신경계 활동을 둔화시키고 호흡 중추 억제의 위험을 초래합니다.</li>
+      <li><strong>각성제</strong> (카페인, 니코틴, 코카인, 암페타민 등): 흥분성 신경전달물질(도파민·노르에피네프린)의 분비를 과도하게 촉진하거나 <strong>시냅스 틈에서의 재흡수를 차단</strong>하여 신경을 지속 흥분시킵니다(심박수 증가, 불면, 심각한 의존성).</li>
+      <li><strong>환각제</strong> (대마초, LSD 등): 세로토닌 등 수용체에 결합해 감각 정보의 통합과 인지·판단 기능을 왜곡하여 환청·환시 및 시간 감각 마비를 일으킵니다.</li>
+    </ul>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 뉴런 구조, 활동 전위 이온 이동, 전도 속도 역추적 및 시냅스 일방향성</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "발끝을 바늘에 찔렸을 때 \(1.7\text{ m}\) 떨어진 뇌까지 통증 신호가 \(0.03\text{ 초}\)도 안 되어 도착합니다. 우리 몸에 구리 전선이 깔려 있는 것도 아닌데, 세포가 도대체 어떻게 전기 신호를 만들고 초고속으로 보낼까요?" ② "탈분극 시 \(\text{Na}^+\)이 세포 안으로 쏟아져 들어온다면, 정점(\(+30\text{ mV}\))에서는 세포 안이 밖보다 \(\text{Na}^+\) 농도가 더 높아질까요?" ③ "신경 A와 B 중 어디에서 먼저 흥분이 지나갔는지 막전위 숫자만 보고 탐정처럼 추리할 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"탈분극(+30 mV) 시 세포 안 \(\text{Na}^+\) 농도가 밖보다 높아진다"</em> → <strong>전 단원 통틀어 1위 오개념!</strong> 처방: 수영장 물(\(100\text{ 톤}\))에서 물 한 컵을 옆으로 퍼 나른다고 수위가 역전되지 않듯, 전위차를 바꾸는 데 필요한 이온은 극소량임을 강조하며 칠판 한쪽에 <code>항상 밖 Na⁺↑, 안 K⁺↑ (역전 절대 X!)</code>를 빨간 상자로 고정해 둡니다. ② <em>"전도 시 \(\text{Na}^+\) 통로 열림도 ATP를 쓴다 / 펌프는 과분극 뒤에만 켠다"</em> → <code>통로 = 문 열면 농도대로 자동 통과(촉진 확산, ATP X)</code>, <code>펌프 = 24시간 쉬지 않는 배수 펌프(능동 수송, ATP O)</code>로 대비합니다. ③ <em>"전도 속도 계산에서 막전위가 같으면 같은 진행 단계다"</em> → \(-70\text{ mV}\)의 양면성(미도달 vs 복귀 완료)과 \(-60\text{ mV}\)의 양면성(탈분극 중 vs 재분극 중)을 그래프 수평선으로 직접 그어 2개 교점을 보여 주고, 반드시 <strong>유일 대응 점(\(-80\text{ mV}, +30\text{ mV}\))</strong>부터 찾는 루틴을 훈련합니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>도미노 + 징검다리 비유</strong>: 민말이집 신경은 촘촘히 세운 도미노(연속 전도), 말이집 신경은 징검다리(랑비에 결절)를 껑충껑충 건너뛰는 도약 전도로 설명합니다. ② <strong>판서 핵심 축</strong>: <code>① 활동 전위 그래프</code> 바로 아래에 <code>② 막 투과도 곡선(\(\text{Na}^+\) 먼저, \(\text{K}^+\) 나중)</code>과 <code>③ 이온 통로 그림 4칸</code>을 수직으로 맞춰 그리면 인과관계가 한눈에 들어옵니다. ③ <strong>시냅스 모형 활동</strong>: 두 모둠이 책상 틈(시냅스 틈)을 두고 공(신경전달물질)을 한쪽에서만 던지고 반대쪽 바구니(수용체)로 받게 하여 일방향성과 시냅스 지연을 체감시킵니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 통합과학1 <em>세포막의 물질 수송(촉진 확산·막단백질)</em>의 가장 정교한 응용 사례이며, 바로 다음 단원 <em>골격근 수축(신경근 접합부 아세틸콜린 분비)</em> 및 <em>자율 신경계(절전/절후 뉴런의 ACh·NE 전달)</em>의 메커니즘으로 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: ① 내신·모의고사 1등급 변별 문항은 예외 없이 <strong>지점별 막전위 표 역추적(\(t_{\text{총}} = \frac{d}{v} + t_{\text{변화}}\))</strong>입니다. 자극 지점을 숨겨 두고 대칭성으로 자극 지점부터 찾게 하는 변형까지 2~3문항 연습시키세요. ② <strong>\(\text{Na}^+/\text{K}^+\) 막 투과도 그래프</strong>와 <strong>막전위 그래프</strong>의 정점 시점 차이(\(\text{Na}^+\) 투과도 정점이 \(+30\text{ mV}\)보다 약간 앞섬) 및 <strong>약물(시냅스 재흡수 억제제 등)이 시냅스 이후 뉴런의 활동 전위 빈도에 미치는 영향</strong>을 서술형으로 확인하면 완성도가 높습니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 대단원 2: 골격근의 수축 원리 (활주설) -->
+    <!-- ===================================================================== -->
+    <h1>골격근의 수축 원리 (활주설)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12생과03-02</var></span>
+      <ul>
+        <li><strong>생명과학 2단원 ATP와 에너지 전환</strong>: 골격근이 수축할 때 필요한 기계적 에너지는 세포호흡으로 생성된 <strong>ATP가 ADP와 무기 인산(\(\text{P}_i\))으로 가수분해</strong>되며 방출되는 화학 에너지에서 공급됩니다.</li>
+        <li><strong>앞 단원 시냅스 전달</strong>: 체성 운동 뉴런의 축삭돌기 말단이 골격근 섬유와 이루는 접합부(신경근 접합부)에서 <strong>아세틸콜린(ACh)</strong>이 분비되면 근육 세포막이 탈분극되어 근수축이 개시됩니다.</li>
+      </ul>
+    </div>
+
+    <h2>골격근의 계층적 구조와 근육 원섬유 마디 (근절)</h2>
+    <p>
+      뼈에 붙어 관절을 움직이는 <strong>골격근(Skeletal muscle)</strong>은 대뇌의 지배를 받는 <strong>수의근</strong>이며, 현미경으로 관찰하면 밝고 어두운 띠가 규칙적으로 반복되는 <strong>가로무늬근</strong>입니다.
+      골격근은 다음과 같은 정밀한 다발 구조로 이루어져 있습니다.
+    </p>
+    <p>
+      <strong>골격근(기관)</strong> → <strong>근육 섬유 다발</strong> → <strong>근육 섬유(근육 세포, 여러 개의 핵을 가진 다핵 세포!)</strong> → <strong>근육 원섬유(단백질 섬유 다발)</strong> → <strong>근육 원섬유 마디(근절, Sarcomere)</strong>.
+    </p>
+
+    <p>
+      근육 수축의 기본 기능 단위인 <strong>근육 원섬유 마디(근절, \(X\))</strong>는 인접한 두 <strong>Z선(Z line)</strong> 사이의 구간으로 정의되며, 굵은 <strong>마이오신 필라멘트</strong>와 가는 <strong>액틴 필라멘트</strong>의 규칙적인 배열에 따라 다음과 같은 구역으로 나뉩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>근육 원섬유 마디(근절)의 주요 구역과 전자현미경 횡단면 구조</caption>
+      <thead>
+        <tr>
+          <th>구역 명칭</th>
+          <th>구성 단백질 필라멘트</th>
+          <th>현미경 관찰 특징</th>
+          <th>근수축 시 길이 변화 (\(\Delta X = -d\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Z선 (Z line)</strong></td>
+          <td>액틴 필라멘트 고정 경계선</td>
+          <td>근절의 양 끝 경계 (Z선~Z선 = 근절 길이 \(X\))</td>
+          <td>양 Z선 사이 거리 \(X\)가 <strong>\(-d\)</strong>만큼 짧아짐</td>
+        </tr>
+        <tr>
+          <td><strong>A대 (암대)</strong></td>
+          <td><strong>마이오신 전체</strong> (+ 양쪽 끝 액틴 중첩)</td>
+          <td>빛이 덜 투과하여 어둡게 보임 (= 마이오신 길이)</td>
+          <td><strong>불변 (\(0\))</strong> — 가장 중요한 불변량!</td>
+        </tr>
+        <tr>
+          <td><strong>I대 (명대)</strong></td>
+          <td><strong>액틴 필라멘트만</strong> 존재</td>
+          <td>빛이 잘 투과하여 밝게 보임 (Z선 양쪽에 걸침)</td>
+          <td>전체 I대 <strong>\(-d\)</strong> (근절 내 한쪽 \(\frac{1}{2}\text{I대}\)는 <strong>\(-\frac{d}{2}\)</strong>)</td>
+        </tr>
+        <tr>
+          <td><strong>H대</strong></td>
+          <td><strong>마이오신 필라멘트만</strong> 존재</td>
+          <td>A대 정중앙의 상대적으로 밝은 구간 (중앙에 M선)</td>
+          <td><strong>\(-d\)</strong>만큼 짧아짐 (최대 수축 시 사라질 수 있음)</td>
+        </tr>
+        <tr>
+          <td><strong>겹치는 구간</strong></td>
+          <td><strong>마이오신 + 액틴 중첩</strong> (1:6 육각 배열)</td>
+          <td>A대 양쪽 끝에서 가장 어둡게 관찰되는 두 구간</td>
+          <td>양쪽 합 <strong>\(+d\)</strong> (한쪽 겹치는 구간은 <strong>\(+\frac{d}{2}\)</strong>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>활주설과 ATP의 역할</h2>
+    <p>
+      1954년 헉슬리(H. Huxley) 등이 제시한 <strong>활주설(Sliding filament theory)</strong>에 따르면, 근육이 수축할 때 액틴 필라멘트와 마이오신 필라멘트 <strong>자체의 길이는 전혀 줄어들지 않습니다</strong>.
+      대신 마이오신 필라멘트의 돌출부(마이오신 머리)가 <strong>ATP를 분해하며 얻은 에너지</strong>를 사용하여 액틴 필라멘트와 결합한 뒤 근절의 중앙(M선) 쪽으로 끌어당겨, 액틴 필라멘트가 마이오신 필라멘트 사이로 <strong>미끄러져 들어가면서(활주)</strong> 근육 원섬유 마디 전체가 짧아집니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>대학 기초 연계 · 십자교 주기(Cross-bridge Cycle)와 사후 경직(Rigor Mortis)</strong>
+      골격근 수축의 분자적 순환 과정은 다음과 같습니다.
+      <ol>
+        <li>운동 뉴런의 흥분으로 근육 세포 내 근소포체에서 <strong>\(\text{Ca}^{2+}\)</strong>이 방출되면, 액틴 위의 조절 단백질(트로포닌·트로포마이오신) 구조가 변해 마이오신 결합 부위가 노출됩니다.</li>
+        <li>이미 ATP를 가수분해해 장전된 마이오신 머리가 액틴에 결합(십자교 형성)한 뒤, \(\text{P}_i\)와 ADP를 방출하면서 액틴을 M선 쪽으로 끌어당깁니다(<strong>파워 스트로크</strong>).</li>
+        <li><strong>새로운 ATP 분자가 마이오신 머리에 결합해야만</strong> 마이오신이 액틴에서 <strong>분리</strong>됩니다! 이후 ATP가 다시 \(\text{ADP}+\text{P}_i\)로 분해되며 머리가 원위치로 재장전됩니다.</li>
+        <li><em>생물학적 함의</em>: 생물이 사망해 세포호흡이 중단되면 새 ATP가 공급되지 못하므로, 마이오신 머리가 액틴에서 떨어지지 못한 채 고정되어 근육이 뻣뻣하게 굳는 <strong>사후 경직</strong>이 일어납니다.</li>
+      </ol>
+    </div>
+
+    <h2>근수축 시 구간별 길이 변화 공식과 정량 추론</h2>
+    <p>
+      액틴과 마이오신 필라멘트 자체 길이가 불변이라는 기하학적 제약 조건 때문에, 근절 길이 \(X\)가 \(d\)만큼 수축(\(\Delta X = -d\))하면 나머지 모든 구간의 길이 변화량이 단 하나의 변수 \(d\)로 완벽하게 결정됩니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="골격근 근절 활주설 이완 상태와 수축 상태의 구간별 길이 변화 비교">
+        <defs>
+          <marker id="m-arr-l" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+            <path d="M7,0 L0,3.5 L7,7 z" fill="#334155" />
+          </marker>
+          <marker id="m-arr-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#334155" />
+          </marker>
+          <marker id="m-red-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#dc2626" />
+          </marker>
+          <marker id="m-red-l" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+            <path d="M7,0 L0,3.5 L7,7 z" fill="#dc2626" />
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="760" height="400" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="380" y="25" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">근절(Sarcomere) 활주설: 이완 상태 vs 수축 상태 (ΔX = -d = -0.6 μm) 기하 비교</text>
+
+        <!-- Vertical alignment guides for A-band (x=236 and x=524) and M-line (x=380) -->
+        <line x1="236" y1="45" x2="236" y2="338" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,4" />
+        <line x1="524" y1="45" x2="524" y2="338" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,4" />
+        <line x1="380" y1="45" x2="380" y2="338" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />
+
+        <!-- ==================== TOP: RELAXED (X = 3.0 um = 540px, Z: 110..650) ==================== -->
+        <text x="34" y="64" font-size="12" font-weight="700" fill="#1e40af">① 이완 상태</text>
+        <text x="34" y="80" font-size="10.5" fill="#475569">X = 3.0 μm</text>
+
+        <!-- Background zone highlights for relaxed -->
+        <rect x="110" y="88" width="126" height="84" fill="#eff6ff" />
+        <rect x="236" y="88" width="54" height="84" fill="#fef3c7" />
+        <rect x="290" y="88" width="180" height="84" fill="#f0fdf4" />
+        <rect x="470" y="88" width="54" height="84" fill="#fef3c7" />
+        <rect x="524" y="88" width="126" height="84" fill="#eff6ff" />
+
+        <!-- Top brackets for relaxed -->
+        <!-- 1/2 I -->
+        <line x1="112" y1="76" x2="234" y2="76" stroke="#2563eb" stroke-width="1.4" />
+        <text x="173" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">½I대 (㉠: 0.7)</text>
+        <!-- Overlap left -->
+        <line x1="238" y1="76" x2="288" y2="76" stroke="#d97706" stroke-width="1.4" />
+        <text x="263" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">㉡ 0.3</text>
+        <!-- H band -->
+        <line x1="292" y1="76" x2="468" y2="76" stroke="#16a34a" stroke-width="1.4" />
+        <text x="380" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">H대 (㉢: 1.0 μm)</text>
+        <!-- Overlap right -->
+        <line x1="472" y1="76" x2="522" y2="76" stroke="#d97706" stroke-width="1.4" />
+        <text x="497" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">㉡ 0.3</text>
+        <!-- 1/2 I right -->
+        <line x1="526" y1="76" x2="648" y2="76" stroke="#2563eb" stroke-width="1.4" />
+        <text x="587" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">½I대 (㉠: 0.7)</text>
+
+        <!-- A band bracket above -->
+        <line x1="236" y1="52" x2="524" y2="52" stroke="#0f172a" stroke-width="1.8" marker-start="url(#m-arr-l)" marker-end="url(#m-arr-r)" />
+        <text x="380" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">A대 = 마이오신 길이 = 1.6 μm (절대 불변!)</text>
+
+        <!-- Z lines (relaxed) -->
+        <line x1="110" y1="86" x2="110" y2="174" stroke="#0f172a" stroke-width="4" />
+        <line x1="650" y1="86" x2="650" y2="174" stroke="#0f172a" stroke-width="4" />
+        <text x="110" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Z선</text>
+        <text x="650" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Z선</text>
+
+        <!-- Actin filaments (relaxed: 110..290 and 470..650, length=180px) -->
+        <g stroke="#2563eb" stroke-width="2.6">
+          <line x1="110" y1="100" x2="290" y2="100" /><line x1="470" y1="100" x2="650" y2="100" />
+          <line x1="110" y1="120" x2="290" y2="120" /><line x1="470" y1="120" x2="650" y2="120" />
+          <line x1="110" y1="140" x2="290" y2="140" /><line x1="470" y1="140" x2="650" y2="140" />
+          <line x1="110" y1="160" x2="290" y2="160" /><line x1="470" y1="160" x2="650" y2="160" />
+        </g>
+
+        <!-- Myosin filaments (relaxed: 236..524, length=288px) -->
+        <g stroke="#dc2626" stroke-width="5.5" stroke-linecap="round">
+          <line x1="238" y1="110" x2="522" y2="110" />
+          <line x1="238" y1="130" x2="522" y2="130" />
+          <line x1="238" y1="150" x2="522" y2="150" />
+        </g>
+        <!-- M-line -->
+        <line x1="380" y1="96" x2="380" y2="164" stroke="#991b1b" stroke-width="2" />
+        <text x="380" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">M선</text>
+
+        <!-- Contraction arrows showing inward sliding -->
+        <line x1="120" y1="205" x2="162" y2="205" stroke="#dc2626" stroke-width="2.2" marker-end="url(#m-red-r)" />
+        <text x="142" y="199" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">수축 (+d/2 이동)</text>
+        <line x1="640" y1="205" x2="598" y2="205" stroke="#dc2626" stroke-width="2.2" marker-end="url(#m-red-l)" />
+        <text x="618" y="199" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">수축 (-d/2 이동)</text>
+        <text x="380" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">↓ ATP 분해 에너지 → 액틴 필라멘트가 M선 쪽으로 활주 ↓</text>
+
+        <!-- ==================== BOTTOM: CONTRACTED (X' = 2.4 um = 432px, Z: 164..596) ==================== -->
+        <text x="34" y="248" font-size="12" font-weight="700" fill="#b91c1c">② 수축 상태</text>
+        <text x="34" y="264" font-size="10.5" fill="#991b1b">X' = 2.4 μm</text>
+        <text x="34" y="280" font-size="10" font-weight="700" fill="#b91c1c">(ΔX = -0.6)</text>
+
+        <!-- Background zone highlights for contracted -->
+        <rect x="164" y="226" width="72" height="84" fill="#eff6ff" />
+        <rect x="236" y="226" width="108" height="84" fill="#fef3c7" />
+        <rect x="344" y="226" width="72" height="84" fill="#f0fdf4" />
+        <rect x="416" y="226" width="108" height="84" fill="#fef3c7" />
+        <rect x="524" y="226" width="72" height="84" fill="#eff6ff" />
+
+        <!-- Z lines (contracted) -->
+        <line x1="164" y1="224" x2="164" y2="312" stroke="#0f172a" stroke-width="4" />
+        <line x1="596" y1="224" x2="596" y2="312" stroke="#0f172a" stroke-width="4" />
+        <text x="164" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Z선</text>
+        <text x="596" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Z선</text>
+
+        <!-- Actin filaments (contracted: 164..344 and 416..596, STILL 180px!) -->
+        <g stroke="#2563eb" stroke-width="2.6">
+          <line x1="164" y1="238" x2="344" y2="238" /><line x1="416" y1="238" x2="596" y2="238" />
+          <line x1="164" y1="258" x2="344" y2="258" /><line x1="416" y1="258" x2="596" y2="258" />
+          <line x1="164" y1="278" x2="344" y2="278" /><line x1="416" y1="278" x2="596" y2="278" />
+          <line x1="164" y1="298" x2="344" y2="298" /><line x1="416" y1="298" x2="596" y2="298" />
+        </g>
+
+        <!-- Myosin filaments (contracted: STILL 236..524, 288px!) -->
+        <g stroke="#dc2626" stroke-width="5.5" stroke-linecap="round">
+          <line x1="238" y1="248" x2="522" y2="248" />
+          <line x1="238" y1="268" x2="522" y2="268" />
+          <line x1="238" y1="288" x2="522" y2="288" />
+        </g>
+        <line x1="380" y1="234" x2="380" y2="302" stroke="#991b1b" stroke-width="2" />
+
+        <!-- Bottom labels for contracted -->
+        <text x="200" y="326" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">0.4 (-d/2)</text>
+        <text x="290" y="326" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">겹침 0.6 (+d/2)</text>
+        <text x="380" y="326" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">H대 0.4 (-d)</text>
+        <text x="470" y="326" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">겹침 0.6 (+d/2)</text>
+        <text x="560" y="326" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">0.4 (-d/2)</text>
+
+        <!-- Legend & Summary Strip -->
+        <rect x="24" y="346" width="712" height="42" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+        <line x1="42" y1="360" x2="72" y2="360" stroke="#2563eb" stroke-width="3" />
+        <text x="78" y="364" font-size="10.5" fill="#1e40af"><tspan font-weight="700">액틴 필라멘트</tspan> (1.0 μm 불변)</text>
+        <line x1="250" y1="360" x2="280" y2="360" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round" />
+        <text x="288" y="364" font-size="10.5" fill="#b91c1c"><tspan font-weight="700">마이오신 필라멘트</tspan> (= A대 1.6 μm 불변)</text>
+        <text x="380" y="381" text-anchor="middle" font-size="11" fill="#0f172a">
+          <tspan font-weight="700" fill="#b91c1c">ΔX = -d (수축) 핵심 공식:</tspan>  A대 <tspan font-weight="700">불변(0)</tspan>  |  I대 <tspan font-weight="700" fill="#1d4ed8">-d</tspan> (½I대 -d/2)  |  H대 <tspan font-weight="700" fill="#15803d">-d</tspan>  |  전체 겹치는 구간 <tspan font-weight="700" fill="#b45309">+d</tspan> (한쪽 +d/2)
+        </text>
+      </svg>
+      <div class="caption">활주설에 따른 근절 길이 변화의 기하학적 대조. 수직 점선으로 표시된 A대 양 끝은 전혀 움직이지 않으며, 양쪽 Z선이 각각 d/2씩 중앙으로 끌려 들어오므로 I대와 H대는 각각 d만큼 줄고 겹치는 구간의 합은 d만큼 늘어난다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>근절 길이 변화 공식 &amp; 4대 불변 항등식 (정량 추론 필수 도구)</strong>
+      한 근절에서 한쪽 \(\frac{1}{2}\text{I대}\)의 길이를 <strong>㉠</strong>, 한쪽 겹치는 구간의 길이를 <strong>㉡</strong>, 중앙 H대의 길이를 <strong>㉢</strong>이라 하자.
+      근절의 전체 길이 \(X\)가 \(d\)만큼 수축(\(\Delta X = -d\))할 때:
+      $$ \Delta \text{A대} = 0, \qquad \Delta \text{I대} = -d\ \left(\Delta\text{㉠} = -\frac{d}{2}\right), \qquad \Delta \text{H대} = \Delta\text{㉢} = -d, \qquad \Delta(\text{전체 겹침}) = +d\ \left(\Delta\text{㉡} = +\frac{d}{2}\right) $$
+      그리고 수축·이완 여부와 무관하게 <strong>언제나 성립하는 4대 항등식</strong>은 다음과 같다.
+      <ol>
+        <li><strong>근절 전체 길이 분해</strong>: \( X = \text{A대} + \text{I대} = 2\text{㉠} + 2\text{㉡} + \text{㉢} \)</li>
+        <li><strong>A대(마이오신 길이) 불변식</strong>: \( \text{A대} = 2\text{㉡} + \text{㉢} = \text{일정} \)</li>
+        <li><strong>액틴 필라멘트 1개 길이 불변식</strong>: \( \text{㉠} + \text{㉡} = \text{액틴 필라멘트 1개 길이} = \text{일정} \)</li>
+        <li><strong>차(Difference) 불변식</strong>: \( \text{I대} - \text{H대} = 2\text{㉠} - \text{㉢} = \text{일정} \quad (\because \Delta(2\text{㉠}) = \Delta\text{㉢} = -d) \)</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>근수축 계산 3대 치명적 실수 경보!</strong>
+      <ul>
+        <li><strong>함정 ① "한쪽 구간(㉠, ㉡)인지, 양쪽 합(I대, 전체 겹침)인지 혼동!"</strong> → 그림에 표시된 ㉠이 근절 왼쪽의 <strong>\(\frac{1}{2}\text{I대}\)</strong>인지 전체 I대인지, ㉡이 <strong>한쪽 겹치는 구간</strong>인지 양쪽 합인지를 문제 풀기 전 1초 만에 먼저 체크해야 합니다! 한쪽 구간의 변화량은 항상 \(\pm\frac{d}{2}\)입니다.</li>
+        <li><strong>함정 ② "근육이 수축하면 액틴 필라멘트와 A대도 짧아진다" → 절대 X!</strong> 필라멘트 자체 길이(\(\text{㉠}+\text{㉡}\) 및 \(\text{A대}=2\text{㉡}+\text{㉢}\))는 수축·이완과 관계없이 항상 일정합니다.</li>
+        <li><strong>함정 ③ "수축할 때 \(\frac{\text{H대}}{\text{A대}}\)와 \(\frac{\text{겹치는 구간}}{\text{I대}}\)의 증감 방향"</strong> → 수축(\(\Delta X = -d\)) 시 분자 H대는 줄고 분모 A대는 불변이므로 \(\frac{\text{H대}}{\text{A대}}\)는 <strong>감소</strong>, 반면 겹치는 구간은 늘고 I대는 줄어드므로 \(\frac{\text{겹치는 구간}}{\text{I대}}\)는 <strong>크게 증가</strong>합니다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 정량 예제 · 시점 \(t_1, t_2\)의 근절 구간 길이 변화로 \(X, \text{A대}, \text{H대}\) 완전 복원하기</strong>
+      <p>
+        어떤 골격근의 근육 원섬유 마디 \(X\)는 좌우 대칭이며, <strong>㉠</strong>은 액틴 필라멘트만 있는 한쪽 구간(\(\frac{1}{2}\text{I대}\)), <strong>㉡</strong>은 액틴과 마이오신이 겹치는 한쪽 구간, <strong>㉢</strong>은 마이오신만 있는 구간(H대)이다.
+        근수축 과정의 두 시점 \(t_1, t_2\)에서 각 구간의 길이가 아래 표와 같을 때, 빈칸 (가)~(마)와 A대의 길이를 구하고 \(t_1 \to t_2\) 과정을 해석하시오.
+      </p>
+      <table class="striped">
+        <thead>
+          <tr>
+            <th>시점</th>
+            <th>\(X\) (\(\mu\text{m}\))</th>
+            <th>㉠ (\(\frac{1}{2}\text{I대}\))</th>
+            <th>㉡ (한쪽 겹침)</th>
+            <th>㉢ (H대)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>\(t_1\)</strong></td>
+            <td>\(3.0\)</td>
+            <td>\(0.7\)</td>
+            <td>(가)</td>
+            <td>\(1.0\)</td>
+          </tr>
+          <tr>
+            <td><strong>\(t_2\)</strong></td>
+            <td>(나)</td>
+            <td>(다)</td>
+            <td>\(0.6\)</td>
+            <td>(라)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>[풀이 단계]</strong></p>
+      <ol>
+        <li><strong>시점 \(t_1\)에서 (가)와 불변량 구하기</strong>:
+          근절 전체 길이 항등식 \(X = 2\text{㉠} + 2\text{㉡} + \text{㉢}\)에 \(t_1\) 값을 대입합니다.
+          $$ 3.0 = 2(0.7) + 2\text{㉡}_1 + 1.0 \implies 2\text{㉡}_1 = 0.6 \implies \text{(가)}\ \text{㉡}_1 = \mathbf{0.3\ \mu\text{m}} $$
+          따라서 두 불변량이 확정됩니다.
+          <ul>
+            <li><strong>A대 길이</strong> \(= 2\text{㉡}_1 + \text{㉢}_1 = 2(0.3) + 1.0 = \mathbf{1.6\ \mu\text{m}}\) (시점과 무관하게 불변!)</li>
+            <li><strong>액틴 1개 길이</strong> \(= \text{㉠}_1 + \text{㉡}_1 = 0.7 + 0.3 = \mathbf{1.0\ \mu\text{m}}\) (불변!)</li>
+          </ul>
+        </li>
+        <li><strong>\(t_1 \to t_2\)의 수축량 \(d\) 산출</strong>:
+          한쪽 겹치는 구간 ㉡이 \(0.3 \to 0.6\ \mu\text{m}\)로 <strong>\(+0.3\ \mu\text{m}\) 증가</strong>했습니다.
+          \(\Delta\text{㉡} = +\frac{d}{2} = +0.3\ \mu\text{m}\)이므로, \(t_1 \to t_2\)는 근절이 <strong>\(d = 0.6\ \mu\text{m}\)만큼 수축</strong>하는 과정(ATP 에너지 소비!)입니다.
+        </li>
+        <li><strong>시점 \(t_2\)의 모든 빈칸 복원</strong>:
+          <ul>
+            <li>(나) \(X_2 = X_1 - d = 3.0 - 0.6 = \mathbf{2.4\ \mu\text{m}}\)</li>
+            <li>(다) \(\text{㉠}_2 = \text{㉠}_1 - \frac{d}{2} = 0.7 - 0.3 = \mathbf{0.4\ \mu\text{m}}\) <em>(검산: \(\text{㉠}_2+\text{㉡}_2 = 0.4+0.6 = 1.0\ \mu\text{m}\) 불변!)</em></li>
+            <li>(라) \(\text{㉢}_2 = \text{㉢}_1 - d = 1.0 - 0.6 = \mathbf{0.4\ \mu\text{m}}\) <em>(검산: \(2\text{㉡}_2+\text{㉢}_2 = 1.2+0.4 = 1.6\ \mu\text{m} = \text{A대}\) 불변!)</em></li>
+          </ul>
+        </li>
+        <li><strong>심화 비율 판별</strong>: \(\frac{\text{㉢}}{\text{㉠}}\)의 값은 \(t_1\)에서 \(\frac{1.0}{0.7} \approx 1.43\)이었으나 \(t_2\)에서 \(\frac{0.4}{0.4} = 1.0\)으로 <strong>감소</strong>합니다. (분자 H대가 분모 \(\frac{1}{2}\text{I대}\)보다 2배 빠르게 줄어들기 때문입니다!)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 골격근 계층 구조, 활주설과 근절 길이 변화 공식</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "팔을 굽히면 이두박근이 짧고 굵게 불룩해집니다. 근육 속 단백질 실(액틴·마이오신) 자체가 고무줄처럼 줄어드는 걸까요, 아니면 책상 서랍처럼 서로 사이로 미끄러져 겹치는 걸까요?" ② "근육이 수축해 전체 길이 \(X\)가 \(0.6\ \mu\text{m}\) 짧아졌는데, 왜 어떤 구역(A대)은 길이가 \(0\ \mu\text{m}\)도 변하지 않고 어떤 구역(겹치는 구간)은 오히려 길어질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"근육 섬유 = 단백질 실 / 근육 원섬유 = 세포"</em> → 명칭 혼동이 극심합니다! 칠판에 <strong><code>근육 섬유 = 근육 세포(다핵 세포!)</code></strong>, <strong><code>근육 원섬유 = 세포 안에 들어 있는 단백질 섬유 다발</code></strong>을 큰 화살표로 대비해 각인합니다. ② <em>"한쪽 겹치는 구간 변화량을 \(+d\)로 계산"</em> → 근절은 M선을 중심으로 <strong>좌우 대칭</strong>이므로 양쪽에서 반씩(\(\frac{d}{2}\)) 밀고 들어온다는 사실을 손가락 깍지 시연으로 보여 주면 \(\Delta\text{㉠}=-\frac{d}{2},\; \Delta\text{㉡}=+\frac{d}{2},\; \Delta\text{㉢}=-d\) 계수 실수가 사라집니다. ③ <em>"근수축 때 ATP가 쓰이고, 이완할 때는 ATP가 전혀 필요 없다"</em> → 고교 수준에서는 수축 시 ATP 에너지 소비를 강조하되, 심화 질문 시 '마이오신 머리가 액틴에서 떨어지는 분리 단계에도 ATP 결합이 필요해 사후 경직이 일어난다'는 배경을 알려 주면 지적 호기심이 크게 올라갑니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>양손 손가락 깍지 시연(30초 최강 교구!)</strong>: 교사가 양손 손가락을 느슨하게 엇갈려 낀 상태에서 가운데 손가락 끝 사이 공간 = <strong>H대</strong>, 겹친 마디 = <strong>겹치는 구간</strong>, 손등 쪽 안 겹친 손가락 마디 = <strong>I대</strong>, 오른손 손가락 전체 길이 = <strong>A대</strong>로 지정한 뒤 양손을 안쪽으로 밀어 넣습니다! 손가락 자체 길이는 전혀 안 변했는데 겹침만 늘고 H대와 I대가 동시에 줄어드는 것이 즉각 눈으로 증명됩니다! ② <strong>불변량 표 판서</strong>: <code>X = 2㉠+2㉡+㉢</code>, <code>A대 = 2㉡+㉢ (불변)</code>, <code>액틴 = ㉠+㉡ (불변)</code> 3줄만 공식 상자에 적고 모든 예제를 이 3줄로 푸는 일관된 루틴을 보여 줍니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 앞 단원 <em>원심성(체성 운동) 뉴런의 아세틸콜린 분비</em>가 근육 수축을 개시하며, 2단원 <em>세포호흡(ATP 생성)</em> 및 뒤의 <em>체온 조절(저온 시 골격근 떨림으로 열 발생 증가)</em>과 자연스럽게 연결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·모의고사 1등급 문항은 ① <strong>㉠·㉡·㉢ 기호를 무작위 대응시켜 놓고 A·B·C가 어느 구간인지부터 찾게 하는 유형</strong>(\(\Delta\)의 부호와 크기 비 \(-1 : +1 : -2\)로 판별!), ② <strong>전자현미경 횡단면 사진 3종</strong>(가는 점만 = I대, 굵은 점만 = H대, 굵은 점+가는 점 = 겹치는 구간)을 표와 엮어 묻는 유형, ③ <strong>두 시점의 합/차(\(\text{㉠}+\text{㉡}\) 불변, \(2\text{㉠}-\text{㉢}\) 불변)</strong>를 조건으로 주는 유형입니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 대단원 3: 신경계의 구성과 기능 -->
+    <!-- ===================================================================== -->
+    <h1>신경계의 구성과 기능</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12생과03-03</var></span>
+      <ul>
+        <li><strong>중3 자극과 반응</strong>: 뇌(대뇌·소뇌·간뇌·중간뇌·연수)와 척수의 기본 역할, 의식적 반응과 무조건 반사의 개념을 고교 수준에서 <strong>뇌줄기(중간뇌·뇌교·연수), 척수 전근/후근, 체성 vs 자율 신경계(교감·부교감의 신경절·전달물질·길항 작용)</strong>로 정교화합니다.</li>
+        <li><strong>앞 단원 시냅스</strong>: 자율 신경계는 중추에서 반응기까지 시냅스(신경절)를 1회 거치며, 각 시냅스와 말단에서 분비되는 신경전달물질(아세틸콜린 vs 노르에피네프린)의 차이가 정밀한 생리 조절을 만듭니다.</li>
+      </ul>
+    </div>
+
+    <h2>중추 신경계: 뇌와 척수의 구조 및 반사 경로</h2>
+    <p>
+      사람의 신경계는 정보를 통합하고 명령을 내리는 <strong>중추 신경계(뇌와 척수)</strong>와, 중추와 온몸의 감각기·반응기를 연결하는 <strong>말초 신경계</strong>로 구성됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>중추 신경계(뇌와 척수) 각 부위의 구조적 특징과 핵심 기능</caption>
+      <thead>
+        <tr>
+          <th>부위</th>
+          <th>구조적 특징</th>
+          <th>핵심 기능 및 반사 중추</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>대뇌</strong></td>
+          <td>좌우 2개 반구, 주름 풍부.<br><strong>겉질 = 회색질</strong>(신경세포체 밀집),<br><strong>속질 = 백색질</strong>(축삭돌기 밀집)</td>
+          <td>감각령·연합령·운동령 분업. 기억·추리·언어·감정 등 <strong>고등 정신 활동</strong>과 <strong>수의 운동</strong>의 최고 중추 (좌우 반구가 몸의 반대쪽 교차 지배)</td>
+        </tr>
+        <tr>
+          <td><strong>소뇌</strong></td>
+          <td>대뇌 뒤쪽 아래, 좌우 2개 반구</td>
+          <td>대뇌와 협동하여 <strong>수의 운동을 정교하게 조절</strong>하고, 내이(전정기관·반고리관) 정보로 <strong>몸의 평형 유지</strong></td>
+        </tr>
+        <tr>
+          <td><strong>간뇌</strong></td>
+          <td>대뇌와 중간뇌 사이 (<strong>시상 + 시상하부</strong>)</td>
+          <td><strong>시상</strong>: 척수·뇌줄기의 감각 신호를 대뇌 겉질로 중계.<br><strong>시상하부</strong>: <strong>자율 신경계와 내분비계(뇌하수체) 조절의 최고 중추</strong> — 체온·혈당량·삼투압 등 <strong>항상성 유지</strong>!</td>
+        </tr>
+        <tr>
+          <td><strong>중간뇌</strong><br><em>(뇌줄기)</em></td>
+          <td>간뇌 아래, 가장 작은 뇌 부위</td>
+          <td>안구 운동 및 홍채 수축·이완 조절 — <strong>동공 반사(빛 반사)의 중추!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>뇌교</strong><br><em>(뇌줄기)</em></td>
+          <td>중간뇌와 연수 사이 볼록한 다리 구조</td>
+          <td>대뇌와 소뇌 사이의 정보 전달 중계, 연수와 함께 호흡 운동 조절 보조</td>
+        </tr>
+        <tr>
+          <td><strong>연수</strong><br><em>(뇌줄기)</em></td>
+          <td>뇌교와 척수 사이, 대뇌 신경의 <strong>좌우 교차</strong> 부위</td>
+          <td><strong>심장 박동, 호흡 운동, 소화 운동·소화액 분비</strong> 조절 (생명 유지 핵심!).<br><strong>기침·재채기·하품·눈물·침 분비·구토 반사</strong>의 중추!</td>
+        </tr>
+        <tr>
+          <td><strong>척수</strong></td>
+          <td>척추 속 위치. 대뇌와 반대로<br><strong>겉질 = 백색질</strong>(축삭),<br><strong>속질 = H자형 회색질</strong>(신경세포체)</td>
+          <td>뇌와 말초 사이 흥분 이동 통로.<br><strong>무릎 반사, 회피 반사(뜨거운 물체), 배변·배뇨 반사</strong>의 중추.<br><strong>후근(등쪽)</strong>: 구심성(감각) 뉴런 유입 / <strong>전근(배쪽)</strong>: 원심성(운동) 뉴런 유출!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      ※ <strong>뇌줄기(Brain stem)</strong>는 <strong>중간뇌 + 뇌교 + 연수</strong>를 묶어 이르는 용어이며, 심장 박동과 호흡 등 생존에 직결된 기능을 담당하므로 뇌줄기가 파괴되면 <strong>뇌사</strong> 상태에 빠집니다.
+    </p>
+
+    <h3>의식적 반응 vs 무조건 반사 (척수 반사 경로)</h3>
+    <ul>
+      <li><strong>의식적 반응</strong>: 감각기 → 구심성 뉴런 → 척수 → <strong>대뇌</strong>(판단·명령) → 척수 → 원심성 뉴런 → 반응기. (예: 날아오는 야구공을 보고 방망이로 친다.)</li>
+      <li><strong>무조건 반사 (척수 반사)</strong>: 감각기 → 구심성 뉴런(후근) → <strong>척수(중추)</strong> → 원심성 뉴런(전근) → 반응기. 대뇌를 거치지 않고 척수에서 즉각 명령을 내리므로 <strong>반응 경로가 짧아 매우 빠르며 위험으로부터 몸을 보호</strong>합니다.</li>
+      <li><strong>뜨거운 주전자에 손을 댔을 때의 순서</strong>: 척수를 통한 <strong>회피 반사로 손을 먼저 뗀 직후</strong>, 척수를 타고 대뇌 감각령까지 올라간 신호가 처리되면서 "앗 뜨거워!" 하고 통증을 느낍니다. (무릎 반사는 감각 뉴런과 운동 뉴런 사이에 연합 뉴런이 없는 단일 시냅스 반사로 특히 빠릅니다!)</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>척수 전근·후근 손상 판별 &amp; 대뇌·척수 겉질/속질 반전 경보!</strong>
+      <ul>
+        <li><strong>겉질·속질 위치 반전</strong>: <strong>대뇌</strong>는 겉질이 회색질(신경세포체)·속질이 백색질(축삭)이지만, <strong>척수</strong>는 정반대로 <strong>겉질이 백색질·속질(H자형)이 회색질</strong>입니다!</li>
+        <li><strong>후근(등쪽 뿌리, 구심성 뉴런) 손상 시</strong>: 피부 감각 신호가 척수로 들어오지 못하므로 <strong>감각 X, 척수 반사 X</strong>. 그러나 대뇌에서 전근으로 내려가는 경로는 멀쩡하므로 <strong>의식적으로 팔다리를 움직이는 것은 O!</strong></li>
+        <li><strong>전근(배쪽 뿌리, 원심성 뉴런) 손상 시</strong>: 감각 신호는 후근을 통해 척수·대뇌로 올라가므로 <strong>통증·감각은 O!</strong> 그러나 근육으로 나가는 명령 통로가 끊겨 <strong>척수 반사 X, 의식적 움직임도 X!</strong></li>
+      </ul>
+    </div>
+
+    <h2>말초 신경계: 체성 신경계 vs 자율 신경계 (교감·부교감)</h2>
+    <p>
+      말초 신경계는 해부학적으로는 <strong>뇌신경(12쌍)</strong>과 <strong>척수 신경(31쌍)</strong>으로 나뉘고, 기능적으로는 감각 정보를 중추로 보내는 <strong>구심성 신경</strong>과 중추의 명령을 반응기로 보내는 <strong>원심성 신경</strong>으로 나뉩니다.
+      이 중 원심성 신경은 다시 대뇌의 지배를 받아 골격근을 움직이는 <strong>체성 신경계</strong>와, 대뇌의 직접 지배 없이 간뇌(시상하부)·중간뇌·연수·척수의 조절로 내장 기관·심장근·분비샘을 자동 조절하는 <strong>자율 신경계</strong>로 구분됩니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 370" width="760" height="370" role="img" aria-label="체성 신경, 교감 신경, 부교감 신경의 신경절 위치와 뉴런 길이 및 신경전달물질(ACh/NE) 비교">
+        <defs>
+          <marker id="n-arr-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#475569" />
+          </marker>
+          <marker id="n-arr-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#dc2626" />
+          </marker>
+          <marker id="n-arr-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#2563eb" />
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="760" height="370" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="380" y="25" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">원심성 말초 신경 비교: 체성 신경 vs 교감 신경 vs 부교감 신경</text>
+
+        <!-- Column Headers -->
+        <text x="86" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">중추 출발 부위</text>
+        <text x="342" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">신경절 위치 · 뉴런 길이 · 신경전달물질</text>
+        <text x="646" y="49" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">반응기 및 주요 생리 작용</text>
+
+        <!-- ==================== ROW 1: SOMATIC ==================== -->
+        <rect x="20" y="58" width="720" height="74" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+        <rect x="30" y="68" width="112" height="54" rx="6" fill="#e2e8f0" stroke="#64748b" />
+        <text x="86" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">체성 운동 신경</text>
+        <text x="86" y="104" text-anchor="middle" font-size="10" fill="#475569">대뇌 지배 (척수 경유)</text>
+        <text x="86" y="117" text-anchor="middle" font-size="9.5" fill="#64748b">수의 운동</text>
+
+        <!-- Single long myelinated neuron -->
+        <circle cx="164" cy="95" r="8" fill="#475569" />
+        <line x1="172" y1="95" x2="520" y2="95" stroke="#475569" stroke-width="3" marker-end="url(#n-arr-g)" />
+        <!-- Myelin sheaths -->
+        <rect x="195" y="88" width="52" height="14" rx="6" fill="#cbd5e1" stroke="#64748b" />
+        <rect x="262" y="88" width="52" height="14" rx="6" fill="#cbd5e1" stroke="#64748b" />
+        <rect x="329" y="88" width="52" height="14" rx="6" fill="#cbd5e1" stroke="#64748b" />
+        <rect x="396" y="88" width="52" height="14" rx="6" fill="#cbd5e1" stroke="#64748b" />
+        <text x="330" y="81" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">신경절 없음 (뉴런 1개로 직결 · 굵은 말이집)</text>
+
+        <!-- Terminal ACh badge -->
+        <rect x="524" y="82" width="44" height="24" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+        <text x="546" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">ACh</text>
+
+        <!-- Effector: Skeletal muscle -->
+        <rect x="578" y="68" width="150" height="54" rx="6" fill="#ffffff" stroke="#64748b" />
+        <text x="653" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">골격근</text>
+        <text x="653" y="108" text-anchor="middle" font-size="10" fill="#475569">의식적 수축 · 운동</text>
+
+        <!-- ==================== ROW 2: SYMPATHETIC ==================== -->
+        <rect x="20" y="142" width="720" height="84" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.4" />
+        <rect x="30" y="154" width="112" height="60" rx="6" fill="#fee2e2" stroke="#dc2626" />
+        <text x="86" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">교감 신경</text>
+        <text x="86" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">척수 중간 부분</text>
+        <text x="86" y="205" text-anchor="middle" font-size="9.5" fill="#7f1d1d">(흉수 · 요수)</text>
+
+        <!-- Short preganglionic neuron -->
+        <circle cx="164" cy="184" r="7.5" fill="#dc2626" />
+        <line x1="172" y1="184" x2="236" y2="184" stroke="#dc2626" stroke-width="2.6" marker-end="url(#n-arr-r)" />
+        <text x="204" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">절전 뉴런</text>
+        <text x="204" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">(짧음!)</text>
+
+        <!-- Ganglion (ACh) near spinal cord -->
+        <ellipse cx="268" cy="184" rx="28" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3,2" />
+        <text x="268" y="181" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">신경절</text>
+        <text x="268" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">ACh</text>
+
+        <!-- Long postganglionic neuron -->
+        <circle cx="304" cy="184" r="7.5" fill="#dc2626" />
+        <line x1="312" y1="184" x2="518" y2="184" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,2" marker-end="url(#n-arr-r)" />
+        <text x="414" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">절후 뉴런 (매우 김! · 민말이집)</text>
+        <text x="414" y="204" text-anchor="middle" font-size="9.5" fill="#991b1b">긴장 · 위급(투쟁·도주) 반응 총괄</text>
+
+        <!-- Terminal NE badge -->
+        <rect x="522" y="171" width="48" height="26" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+        <text x="546" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">NE</text>
+        <text x="546" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">노르에피네프린</text>
+
+        <!-- Effectors: Sympathetic -->
+        <rect x="578" y="150" width="150" height="68" rx="6" fill="#ffffff" stroke="#f87171" />
+        <text x="653" y="167" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">동공 확대 · 심박 촉진</text>
+        <text x="653" y="183" text-anchor="middle" font-size="10" fill="#7f1d1d">기관지 확장 · 혈압 상승</text>
+        <text x="653" y="199" text-anchor="middle" font-size="10" fill="#7f1d1d">소화 억제 · 방광 이완</text>
+        <text x="653" y="213" text-anchor="middle" font-size="9.5" fill="#991b1b">간 글리코젠 분해 촉진</text>
+
+        <!-- ==================== ROW 3: PARASYMPATHETIC ==================== -->
+        <rect x="20" y="236" width="720" height="84" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4" />
+        <rect x="30" y="248" width="112" height="60" rx="6" fill="#dbeafe" stroke="#2563eb" />
+        <text x="86" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">부교감 신경</text>
+        <text x="86" y="285" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">중간뇌 · 연수</text>
+        <text x="86" y="299" text-anchor="middle" font-size="9.5" fill="#1e3a8a">척수 끝부분(천수)</text>
+
+        <!-- Long preganglionic neuron -->
+        <circle cx="164" cy="278" r="7.5" fill="#2563eb" />
+        <line x1="172" y1="278" x2="394" y2="278" stroke="#2563eb" stroke-width="2.6" marker-end="url(#n-arr-b)" />
+        <text x="282" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">절전 뉴런 (매우 김!)</text>
+        <text x="282" y="298" text-anchor="middle" font-size="9.5" fill="#1e40af">안정 · 휴식 · 에너지 저장(소화·흡수) 촉진</text>
+
+        <!-- Ganglion (ACh) near target organ -->
+        <ellipse cx="426" cy="278" rx="28" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3,2" />
+        <text x="426" y="275" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">신경절</text>
+        <text x="426" y="288" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">ACh</text>
+
+        <!-- Short postganglionic neuron -->
+        <circle cx="462" cy="278" r="7.5" fill="#2563eb" />
+        <line x1="470" y1="278" x2="518" y2="278" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="6,2" marker-end="url(#n-arr-b)" />
+        <text x="492" y="264" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">절후</text>
+        <text x="492" y="298" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">(짧음!)</text>
+
+        <!-- Terminal ACh badge -->
+        <rect x="524" y="265" width="44" height="26" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+        <text x="546" y="282" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">ACh</text>
+        <text x="546" y="304" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">아세틸콜린</text>
+
+        <!-- Effectors: Parasympathetic -->
+        <rect x="578" y="244" width="150" height="68" rx="6" fill="#ffffff" stroke="#60a5fa" />
+        <text x="653" y="261" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">동공 축소 · 심박 억제</text>
+        <text x="653" y="277" text-anchor="middle" font-size="10" fill="#1e3a8a">기관지 수축 · 혈압 하강</text>
+        <text x="653" y="293" text-anchor="middle" font-size="10" fill="#1e3a8a">소화 촉진 · 방광 수축</text>
+        <text x="653" y="307" text-anchor="middle" font-size="9.5" fill="#1e40af">이자 인슐린 분비 촉진</text>
+
+        <!-- Bottom Golden Rule bar -->
+        <rect x="20" y="330" width="720" height="28" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" />
+        <text x="380" y="348" text-anchor="middle" font-size="11" fill="#0f172a">
+          <tspan font-weight="700" fill="#b91c1c">암기 치트키:</tspan> 모든 말초 원심성 시냅스·말단 중 <tspan font-weight="700" fill="#dc2626">교감 신경절 이후 말단만 노르에피네프린(NE)</tspan>, 나머지는 모두 <tspan font-weight="700" fill="#15803d">아세틸콜린(ACh)</tspan>! (※ 부신 속질 교감은 절후 없이 ACh)
+        </text>
+      </svg>
+      <div class="caption">체성 운동 신경과 자율 신경(교감·부교감)의 구조·신경절 위치·신경전달물질 대조. 교감은 '짧고-길고-NE', 부교감은 '길고-짧고-ACh' 구조로 한눈에 구별된다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>교감 신경 vs 부교감 신경의 기관별 길항 작용 완벽 대조표</caption>
+      <thead>
+        <tr>
+          <th>표적 기관</th>
+          <th>교감 신경 흥분 시 (긴장 · 위기 대처)</th>
+          <th>부교감 신경 흥분 시 (안정 · 회복)</th>
+          <th>부교감 출발 중추</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>동공 (홍채)</strong></td>
+          <td>확대 (빛을 많이 받아 시야 확보)</td>
+          <td>축소</td>
+          <td><strong>중간뇌</strong></td>
+        </tr>
+        <tr>
+          <td><strong>침샘</strong></td>
+          <td>끈적하고 적은 침 분비 (분비 억제)</td>
+          <td>묽고 많은 침 분비 촉진</td>
+          <td><strong>연수</strong></td>
+        </tr>
+        <tr>
+          <td><strong>심장 박동</strong></td>
+          <td><strong>촉진</strong> (박동수·혈압 상승)</td>
+          <td><strong>억제</strong> (박동수·혈압 하강)</td>
+          <td><strong>연수</strong></td>
+        </tr>
+        <tr>
+          <td><strong>기관지</strong></td>
+          <td>확장 (호흡량·산소 공급 극대화)</td>
+          <td>수축</td>
+          <td><strong>연수</strong></td>
+        </tr>
+        <tr>
+          <td><strong>소화관 (위·장)</strong></td>
+          <td>운동 및 소화액 분비 <strong>억제</strong></td>
+          <td>운동 및 소화액 분비 <strong>촉진</strong></td>
+          <td><strong>연수</strong></td>
+        </tr>
+        <tr>
+          <td><strong>이자 (랑게르한스섬)</strong></td>
+          <td>\(\alpha\)세포 자극 → <strong>글루카곤</strong> 분비↑</td>
+          <td>\(\beta\)세포 자극 → <strong>인슐린</strong> 분비↑</td>
+          <td><strong>연수</strong></td>
+        </tr>
+        <tr>
+          <td><strong>방광</strong></td>
+          <td><strong>이완</strong> (소변 저장 — 도망갈 때 배뇨 억제!)</td>
+          <td><strong>수축</strong> (배뇨 촉진)</td>
+          <td><strong>척수 끝부분(천수)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>부신 속질 / 피부 혈관</strong></td>
+          <td>에피네프린 분비↑ / 피부 모세혈관 수축 (※ 교감 단독 지배)</td>
+          <td>분포하지 않음 (교감 흥분 완화로 조절!)</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>신경계 관련 주요 질환</h3>
+    <ul>
+      <li><strong>알츠하이머병</strong>: 대뇌 겉질 등에 비정상 단백질(베타 아밀로이드)이 축적되어 뉴런이 파괴되고 <strong>아세틸콜린</strong> 분비가 크게 줄어 기억력·인지 기능이 점진적으로 소실되는 퇴행성 뇌 질환입니다.</li>
+      <li><strong>파킨슨병</strong>: <strong>중간뇌 흑질</strong>의 신경세포가 손상되어 신경전달물질 <strong>도파민</strong> 분비가 부족해지면서 손발 떨림(진전), 근육 경직, 느린 움직임(서동증)이 나타납니다.</li>
+      <li><strong>근위축성 측삭 경화증 (ALS, 루게릭병)</strong>: 대뇌와 척수의 <strong>운동 뉴런만 선택적으로 파괴</strong>되어 골격근이 점차 위축·마비되지만, 감각 기능과 의식·인지 기능은 대개 유지됩니다.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 추론 예제 · 척수 전근/후근 손상 및 자율 신경 복합 추론</strong>
+      <p>
+        어떤 사람이 사고로 오른발과 연결된 척수 신경 뿌리 중 한 곳(A)이 절단되었다. 진찰 결과, 오른발에 날카로운 바늘을 찔렀을 때 <strong>통증은 또렷하게 느꼈으나</strong> 오른발을 움츠리는 회피 반사도 일어나지 않았고, 의사의 지시에 따라 <strong>스스로 오른발을 움직이지도 못하였다</strong>.
+        또한 심장과 방광에 연결된 자율 신경 ㉠(신경절 이전 뉴런이 길고 이후 뉴런이 짧음)과 ㉡(신경절 이전 뉴런이 짧고 이후 뉴런이 김)을 비교하시오.
+      </p>
+      <p><strong>[풀이 단계]</strong></p>
+      <ol>
+        <li><strong>절단 부위 A 판별</strong>: 바늘을 찔렀을 때 통증을 느꼈다는 것은 <code>피부 → 구심성 뉴런(후근) → 척수 → 대뇌</code> 경로가 정상임을 뜻합니다. 반면 반사와 의식적 운동이 모두 불가능하므로 척수에서 근육으로 나가는 <strong>원심성(운동) 뉴런 다발 = 전근(배쪽 뿌리)</strong>이 손상되었습니다!</li>
+        <li><strong>자율 신경 ㉠, ㉡ 판별</strong>:
+          <ul>
+            <li><strong>㉠ (절전 김, 절후 짧음) = 부교감 신경</strong>: 신경절과 말단 모두에서 <strong>아세틸콜린(ACh)</strong> 분비. 심장에 작용하는 부교감 신경의 중추는 <strong>연수</strong>(심박 억제), 방광에 작용하는 부교감 신경의 중추는 <strong>척수 끝부분</strong>(방광 수축)입니다.</li>
+            <li><strong>㉡ (절전 짧음, 절후 김) = 교감 신경</strong>: 출발 부위는 모두 <strong>척수 중간 부분</strong>, 신경절에서는 <strong>아세틸콜린</strong>, 말단에서는 <strong>노르에피네프린(NE)</strong> 분비. 심장 박동은 <strong>촉진</strong>, 방광은 <strong>이완</strong>시킵니다.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 중추 신경계 기능, 척수 전근/후근 및 교감·부교감 신경 비교</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "뜨거운 냄비를 만졌을 때 우리는 '뜨겁다!'고 느낀 뒤에 손을 뗄까요, 아니면 손을 먼저 뗀 직후에 뜨겁다고 느낄까요?" ② "산속에서 곰을 마주쳐 죽을힘을 다해 도망쳐야 하는 순간(교감 신경 폭발!), 심장·기관지·동공·위장·방광은 각각 어떻게 변하는 것이 생존에 유리할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"교감 신경은 무조건 모든 기관을 '촉진·수축'시키고, 부교감은 모두 '억제·이완'시킨다"</em> → <strong>가장 많이 틀리는 자율신경 함정!</strong> '곰 앞에서 도망치기(교감)' vs '밥 먹고 소파에서 쉬기(부교감)' 스토리로 이해시키면 <strong>소화관(교감 억제·부교감 촉진)</strong>과 <strong>방광(교감 이완·부교감 수축)</strong>의 방향이 단 한 번에 절대 안 헷갈립니다! ② <em>"교감 신경은 신경절과 말단 모두에서 노르에피네프린을 분비한다"</em> → <strong>X!</strong> 교감 신경도 <strong>신경절(절전→절후)에서는 아세틸콜린(ACh)</strong>을 분비하고, 오직 <strong>절후 뉴런 말단에서만 노르에피네프린(NE)</strong>을 분비합니다! ③ <em>"대뇌와 척수 모두 겉질이 회색질이다"</em> → 척수는 <strong>겉질 백색질 / 속질 H자형 회색질</strong>로 대뇌와 정반대임을 단면 그림 비교로 못 박아 둡니다. ④ <em>"부교감 신경은 모두 연수에서 나온다"</em> → <strong>동공(중간뇌) · 심장/소화(연수) · 방광(척수 끝부분)</strong> 3곳을 짝지어 기억시켜야 고난도 선지를 맞힙니다!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① 칠판에 <strong>[자동차 액셀(교감) vs 브레이크(부교감)]</strong>을 그리되, "소화 공장과 화장실(방광)은 도망칠 때 꺼야 하므로 부교감이 켠다"는 예외 주석을 크게 붙입니다. ② <strong>척수 단면 H자 그림</strong>을 그리고 등쪽(위)으로 화살표가 들어오는 <strong>후근(감각, 중간에 신경세포체 볼록!)</strong>, 배쪽(아래)으로 나가는 <strong>전근(운동)</strong>에 가위 표시(✂)를 번갈아 찍어 보며 '감각 O/X, 반사 O/X, 의식적 운동 O/X' 퀴즈를 즉석 진행하면 학생 집중도가 최고조에 달합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3 <em>자극과 반응</em>의 뇌·척수 개념을 해부·신경전달물질 수준으로 업그레이드하며, 바로 다음 4단원 <em>항상성 조절(시상하부 → 교감/부교감 → 이자·부신 속질·피부 혈관)</em>의 배선도 역할을 합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: ① 그림에서 <strong>신경절의 위치(척수 가까이 vs 표적 기관 가까이)</strong>만으로 교감/부교감을 판별한 뒤, 출발 중추(척수 중간 vs 중간뇌·연수·척수 끝)와 말단 물질(NE vs ACh) 및 방광·동공·심장 효과를 연쇄적으로 묻는 복합 문항이 내신·모의고사 부동의 단골입니다. ② <strong>뇌줄기 = 중간뇌 + 뇌교 + 연수</strong>(간뇌·소뇌 미포함!) 정의도 정확히 확인합니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 대단원 4: 내분비계와 항상성 유지 -->
+    <!-- ===================================================================== -->
+    <h1>내분비계와 항상성 유지</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12생과03-04</var></span>
+      <ul>
+        <li><strong>중3 자극과 반응</strong>: 내분비샘에서 분비되어 혈액으로 이동하는 호르몬의 기초 개념과 주요 호르몬 명칭(인슐린, 글루카곤, 티록신, 항이뇨 호르몬 등)을 <strong>음성 피드백·길항 작용·신경–내분비 통합 회로</strong>로 심화합니다.</li>
+        <li><strong>앞 단원 간뇌 시상하부와 자율 신경계</strong>: 시상하부는 자율 신경계(교감·부교감)와 뇌하수체(호르몬)를 동시에 지휘하여 혈당량·체온·삼투압을 정밀하게 유지하는 <strong>항상성 조절의 사령탑</strong>입니다.</li>
+      </ul>
+    </div>
+
+    <h2>호르몬의 특성 및 신경계 vs 내분비계 비교</h2>
+    <p>
+      <strong>내분비샘(Endocrine gland)</strong>은 땀샘·침샘·소화샘처럼 별도의 분비관(도관)을 가진 <strong>외분비샘</strong>과 달리 분비관이 없어, 생성한 <strong>호르몬(Hormone)</strong>을 주변 모세혈관(혈액)으로 직접 분비합니다.
+    </p>
+    <ul>
+      <li><strong>혈액 운반과 표적 기관 특이성</strong>: 호르몬은 혈액을 타고 온몸을 순환하지만, 그 호르몬과 결합하는 <strong>특이적 수용체</strong>를 지닌 <strong>표적 세포·표적 기관</strong>에만 작용합니다.</li>
+      <li><strong>미량 조절과 결핍증·과다증</strong>: 극미량(\(10^{-10}\sim 10^{-8}\text{ M}\))으로 강력한 생리 조절 효과를 내므로, 분비가 부족하면 <strong>결핍증</strong>, 과도하면 <strong>과다증</strong>이 나타납니다.</li>
+      <li><strong>종 특이성 없음</strong>: 척추동물 사이에서는 같은 호르몬의 화학 구조가 매우 유사하여 다른 종의 호르몬도 생리 작용을 나타냅니다(예: 돼지 인슐린의 사람 투여; 단, 면역 거부 반응을 줄이기 위해 현대에는 유전자 재조합 인간 인슐린을 사용합니다).</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>신경계(전기·시냅스) vs 내분비계(호르몬) 신호 전달 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>신경에 의한 조절</th>
+          <th>호르몬에 의한 조절</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>신호 전달 매체</strong></td>
+          <td>뉴런 (전기적 전도 + 시냅스 화학 전달)</td>
+          <td>혈액 (순환계를 통한 화학 물질 운반)</td>
+        </tr>
+        <tr>
+          <td><strong>전달 속도</strong></td>
+          <td><strong>매우 빠름</strong> (밀리초~초 단위)</td>
+          <td><strong>상대적으로 느림</strong> (초~분·시간 단위)</td>
+        </tr>
+        <tr>
+          <td><strong>작용 범위</strong></td>
+          <td>좁고 국소적 (시냅스로 연결된 특정 반응기)</td>
+          <td>넓음 (혈액을 따라 표적 수용체를 가진 모든 세포)</td>
+        </tr>
+        <tr>
+          <td><strong>효과의 지속성</strong></td>
+          <td>일시적 (신호가 멈추면 즉시 종료)</td>
+          <td><strong>지속적</strong> (혈중에서 분해될 때까지 장시간 유지)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="striped all-td-left">
+      <caption>인체 주요 내분비샘, 분비 호르몬, 핵심 기능 및 관련 질환 총정리</caption>
+      <thead>
+        <tr>
+          <th>내분비샘</th>
+          <th>주요 호르몬</th>
+          <th>표적 기관 및 핵심 기능</th>
+          <th>결핍증 / 과다증</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="3"><strong>뇌하수체 전엽</strong></td>
+          <td>생장 호르몬 (GH)</td>
+          <td>뼈·근육 생장 촉진, 단백질 합성 촉진</td>
+          <td>소인증 / 거인증·말단비대증</td>
+        </tr>
+        <tr>
+          <td>갑상샘 자극 호르몬 (TSH)</td>
+          <td>갑상샘 자극 → 티록신 분비 촉진</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>부신 겉질 자극 호르몬 (ACTH)</td>
+          <td>부신 겉질 자극 → 당질코르티코이드 분비 촉진</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>뇌하수체 후엽</strong><br><em>(시상하부 합성!)</em></td>
+          <td><strong>항이뇨 호르몬 (ADH)</strong><br>옥시토신</td>
+          <td>콩팥(집합관)의 <strong>수분 재흡수 촉진</strong><br>출산 시 자궁 수축 촉진</td>
+          <td>결핍: <strong>요붕증</strong> (묽은 오줌 다량 배설)</td>
+        </tr>
+        <tr>
+          <td><strong>갑상샘</strong></td>
+          <td><strong>티록신 (Thyroxine)</strong></td>
+          <td>온몸 조직 세포의 <strong>세포호흡(물질대사) 촉진</strong>, 열 발생↑</td>
+          <td>저하증(추위·체중↑) / 항진증(더위·체중↓·안구돌출)</td>
+        </tr>
+        <tr>
+          <td><strong>부신 겉질</strong></td>
+          <td><strong>당질코르티코이드</strong><br>무기질코르티코이드</td>
+          <td>단백질·지방 → 포도당 전환 촉진 (혈당↑)<br>콩팥에서 \(\text{Na}^+\) 재흡수 촉진</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>부신 속질</strong></td>
+          <td><strong>에피네프린</strong> (아드레날린)</td>
+          <td>심박 촉진, 간 글리코젠 → 포도당 분해 (혈당↑), 열 발생↑</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>이자</strong><br>(랑게르한스섬)</td>
+          <td><strong>인슐린</strong> (\(\beta\)세포)</td>
+          <td>간·근육 포도당 → 글리코젠 합성, 세포 포도당 흡수↑ (<strong>혈당↓</strong>)</td>
+          <td>결핍·저항성: <strong>당뇨병</strong></td>
+        </tr>
+        <tr>
+          <td><strong>글루카곤</strong> (\(\alpha\)세포)</td>
+          <td>간 글리코젠 → 포도당 분해 촉진 (<strong>혈당↑</strong>)</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>항상성 조절의 두 기둥: 음성 피드백과 길항 작용</h2>
+    <p>
+      항상성이 일정한 기준점(Set point)에서 벗어나지 않고 스스로 복원되는 원리는 두 가지 제어 공학적 메커니즘으로 요약됩니다.
+    </p>
+    <ul>
+      <li><strong>음성 피드백 (Negative feedback)</strong>: 어떤 과정의 <strong>결과(최종 산물)가 앞선 원인 단계를 억제</strong>하여 체내 상태를 일정 수준으로 되돌리는 자동 안정화 원리입니다. (예: 실내 온도가 설정값보다 높아지면 보일러가 꺼지는 원리; 인체에서는 <strong>티록신 분비 조절</strong>이 대표적입니다.)</li>
+      <li><strong>길항 작용 (Antagonism)</strong>: 하나의 표적 기관에 <strong>서로 반대 효과를 내는 두 요인</strong>(신경 또는 호르몬)이 동시에 작용하여 정밀하게 미세 조정하는 원리입니다. (예: 심장에 대한 교감 vs 부교감 신경, 간에 대한 인슐린 vs 글루카곤.)</li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>음성 피드백 정량 추론 · TRH – TSH – 티록신 축과 갑상샘 질환 역추적</strong>
+      시상하부(<strong>TRH</strong> 분비) → 뇌하수체 전엽(<strong>TSH</strong> 분비) → 갑상샘(<strong>티록신</strong> 분비)의 연쇄 축에서, 혈중 <strong>티록신</strong> 농도가 높아지면 티록신이 시상하부와 뇌하수체 전엽을 동시에 <strong>억제(\(-\))</strong>하여 TRH와 TSH 분비를 줄입니다. 이를 통해 환자의 호르몬 혈중 농도 패턴만으로 이상 부위를 진단할 수 있습니다.
+      <table class="striped all-td-left">
+        <thead>
+          <tr>
+            <th>질환(원인 부위)</th>
+            <th>TRH 농도</th>
+            <th>TSH 농도</th>
+            <th>티록신 농도</th>
+            <th>핵심 병태 생리 (피드백 논리)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 아이오딘 결핍 / 원발성 갑상샘 저하</strong></td>
+            <td><strong>매우 높음 (↑)</strong></td>
+            <td><strong>매우 높음 (↑)</strong></td>
+            <td><strong>낮음 (↓)</strong></td>
+            <td>티록신 부족 → 음성 피드백 약화 → TSH 과다 분비 → 갑상샘 과자극으로 <strong>갑상샘종(목 비대)</strong>!</td>
+          </tr>
+          <tr>
+            <td><strong>② 원발성 갑상샘 항진증 (갑상샘 종양 등)</strong></td>
+            <td><strong>낮음 (↓)</strong></td>
+            <td><strong>낮음 (↓)</strong></td>
+            <td><strong>매우 높음 (↑)</strong></td>
+            <td>갑상샘이 과다 분비한 티록신이 시상하부·뇌하수체를 강하게 억제!</td>
+          </tr>
+          <tr>
+            <td><strong>③ 뇌하수체 전엽 기능 저하 (속발성 저하)</strong></td>
+            <td><strong>높음 (↑)</strong></td>
+            <td><strong>낮음 (↓)</strong></td>
+            <td><strong>낮음 (↓)</strong></td>
+            <td>뇌하수체 이상으로 TSH↓ → 티록신↓ → 시상하부만 피드백 해제되어 TRH↑!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>혈당량 · 체온 · 삼투압의 3대 항상성 조절 회로</h2>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="혈당량, 체온, 삼투압의 음성 피드백 및 신경-호르몬 통합 조절 회로">
+        <defs>
+          <marker id="h-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#334155" />
+          </marker>
+          <marker id="h-red" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#dc2626" />
+          </marker>
+          <marker id="h-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#2563eb" />
+          </marker>
+          <marker id="h-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#15803d" />
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="760" height="420" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="380" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">간뇌 시상하부 중심의 3대 항상성 통합 조절 회로 (혈당량 · 체온 · 삼투압)</text>
+
+        <!-- Central Master Banner: Hypothalamus -->
+        <rect x="190" y="34" width="380" height="30" rx="15" fill="#1e293b" />
+        <text x="380" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">통합 사령탑: 간뇌 시상하부 (자율 신경계 + 내분비계 지휘)</text>
+
+        <!-- ==================== PANEL 1: BLOOD GLUCOSE (x=16..252) ==================== -->
+        <rect x="16" y="76" width="236" height="330" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4" />
+        <rect x="26" y="84" width="216" height="24" rx="5" fill="#15803d" />
+        <text x="134" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">① 혈당량 조절 (기준 약 0.1%)</text>
+
+        <!-- High Glucose path (left sub-column) -->
+        <rect x="26" y="116" width="102" height="30" rx="5" fill="#dcfce7" stroke="#16a34a" />
+        <text x="77" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">고혈당 (식후)</text>
+        <text x="77" y="142" text-anchor="middle" font-size="9" fill="#166534">부교감 · 이자 직접</text>
+        <line x1="77" y1="146" x2="77" y2="164" stroke="#15803d" stroke-width="1.8" marker-end="url(#h-green)" />
+
+        <rect x="26" y="167" width="102" height="38" rx="5" fill="#ffffff" stroke="#16a34a" />
+        <text x="77" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">이자 β세포</text>
+        <text x="77" y="197" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">인슐린 ↑</text>
+        <line x1="77" y1="205" x2="77" y2="223" stroke="#15803d" stroke-width="1.8" marker-end="url(#h-green)" />
+
+        <rect x="26" y="226" width="102" height="58" rx="5" fill="#ffffff" stroke="#86efac" />
+        <text x="77" y="241" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">간 · 근육:</text>
+        <text x="77" y="255" text-anchor="middle" font-size="9.5" fill="#334155">포도당→글리코젠</text>
+        <text x="77" y="269" text-anchor="middle" font-size="9.5" fill="#334155">세포 포도당 흡수↑</text>
+        <line x1="77" y1="284" x2="77" y2="302" stroke="#15803d" stroke-width="1.8" marker-end="url(#h-green)" />
+
+        <rect x="26" y="305" width="102" height="26" rx="5" fill="#bbf7d0" stroke="#15803d" />
+        <text x="77" y="322" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">혈당량 감소 ↓</text>
+
+        <!-- Low Glucose path (right sub-column) -->
+        <rect x="140" y="116" width="102" height="30" rx="5" fill="#ffedd5" stroke="#ea580c" />
+        <text x="191" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">저혈당 (공복·운동)</text>
+        <text x="191" y="142" text-anchor="middle" font-size="9" fill="#c2410c">교감 · 부신 경로</text>
+        <line x1="191" y1="146" x2="191" y2="164" stroke="#dc2626" stroke-width="1.8" marker-end="url(#h-red)" />
+
+        <rect x="140" y="167" width="102" height="46" rx="5" fill="#ffffff" stroke="#ea580c" />
+        <text x="191" y="181" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">이자 α: 글루카곤↑</text>
+        <text x="191" y="195" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">부신속질: 에피네프린↑</text>
+        <text x="191" y="208" text-anchor="middle" font-size="8.5" fill="#7c2d12">겉질: 당질코르티코이드↑</text>
+        <line x1="191" y1="213" x2="191" y2="225" stroke="#dc2626" stroke-width="1.8" marker-end="url(#h-red)" />
+
+        <rect x="140" y="228" width="102" height="56" rx="5" fill="#ffffff" stroke="#fdba74" />
+        <text x="191" y="243" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">간:</text>
+        <text x="191" y="257" text-anchor="middle" font-size="9.5" fill="#334155">글리코젠→포도당</text>
+        <text x="191" y="271" text-anchor="middle" font-size="9" fill="#334155">단백질·지방→포도당</text>
+        <line x1="191" y1="284" x2="191" y2="302" stroke="#dc2626" stroke-width="1.8" marker-end="url(#h-red)" />
+
+        <rect x="140" y="305" width="102" height="26" rx="5" fill="#fed7aa" stroke="#ea580c" />
+        <text x="191" y="322" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">혈당량 증가 ↑</text>
+
+        <!-- Bottom note for glucose -->
+        <rect x="26" y="342" width="216" height="54" rx="6" fill="#ffffff" stroke="#16a34a" stroke-dasharray="3,2" />
+        <text x="134" y="359" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">길항 작용 + 음성 피드백</text>
+        <text x="134" y="374" text-anchor="middle" font-size="9.5" fill="#334155">인슐린(↓)과 글루카곤(↑)이</text>
+        <text x="134" y="388" text-anchor="middle" font-size="9.5" fill="#334155">간에 반대 작용으로 0.1% 유지</text>
+
+        <!-- ==================== PANEL 2: BODY TEMP (x=262..498) ==================== -->
+        <rect x="262" y="76" width="236" height="330" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+        <rect x="272" y="84" width="216" height="24" rx="5" fill="#b91c1c" />
+        <text x="380" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">② 체온 조절 (저온 자극 · 기준 36.5°C)</text>
+
+        <!-- Cold sensor -->
+        <rect x="292" y="116" width="176" height="24" rx="5" fill="#fee2e2" stroke="#dc2626" />
+        <text x="380" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">저온 자극 → 시상하부 감지</text>
+
+        <!-- Split arrows -->
+        <line x1="330" y1="140" x2="322" y2="158" stroke="#dc2626" stroke-width="1.8" marker-end="url(#h-red)" />
+        <line x1="430" y1="140" x2="438" y2="158" stroke="#dc2626" stroke-width="1.8" marker-end="url(#h-red)" />
+
+        <!-- Left: Endocrine TRH-TSH-Thyroxine -->
+        <rect x="272" y="161" width="104" height="32" rx="5" fill="#ffffff" stroke="#dc2626" />
+        <text x="324" y="175" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">TRH → 전엽(TSH)</text>
+        <text x="324" y="188" text-anchor="middle" font-size="9" fill="#475569">→ 갑상샘 자극</text>
+        <line x1="324" y1="193" x2="324" y2="207" stroke="#dc2626" stroke-width="1.6" marker-end="url(#h-red)" />
+
+        <rect x="272" y="210" width="104" height="44" rx="5" fill="#fee2e2" stroke="#b91c1c" />
+        <text x="324" y="225" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">티록신 ↑</text>
+        <text x="324" y="238" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">+ 에피네프린 ↑</text>
+        <text x="324" y="250" text-anchor="middle" font-size="8.5" fill="#7f1d1d">(세포호흡 촉진)</text>
+        <!-- Negative feedback arrow from Thyroxine back to TRH/TSH -->
+        <path d="M 272 225 L 266 225 L 266 132 L 290 132" fill="none" stroke="#991b1b" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#h-red)" />
+        <text x="279" y="154" font-size="8.5" font-weight="700" fill="#991b1b">피드백(-)</text>
+
+        <line x1="324" y1="254" x2="324" y2="270" stroke="#dc2626" stroke-width="1.6" marker-end="url(#h-red)" />
+        <rect x="272" y="273" width="104" height="32" rx="5" fill="#fecaca" stroke="#b91c1c" />
+        <text x="324" y="287" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">열 발생량 ↑</text>
+        <text x="324" y="300" text-anchor="middle" font-size="8.5" fill="#7f1d1d">(+ 골격근 떨림)</text>
+
+        <!-- Right: Sympathetic nervous -->
+        <rect x="384" y="161" width="104" height="32" rx="5" fill="#ffffff" stroke="#dc2626" />
+        <text x="436" y="175" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">교감 신경 강화</text>
+        <text x="436" y="188" text-anchor="middle" font-size="9" fill="#475569">피부·입모근 전달</text>
+        <line x1="436" y1="193" x2="436" y2="207" stroke="#dc2626" stroke-width="1.6" marker-end="url(#h-red)" />
+
+        <rect x="384" y="210" width="104" height="44" rx="5" fill="#ffffff" stroke="#f87171" />
+        <text x="436" y="225" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">피부 혈관 수축</text>
+        <text x="436" y="238" text-anchor="middle" font-size="9.5" fill="#334155">입모근 수축</text>
+        <text x="436" y="250" text-anchor="middle" font-size="8.5" fill="#64748b">(혈류량 · 땀 ↓)</text>
+        <line x1="436" y1="254" x2="436" y2="270" stroke="#dc2626" stroke-width="1.6" marker-end="url(#h-red)" />
+
+        <rect x="384" y="273" width="104" height="32" rx="5" fill="#fecaca" stroke="#b91c1c" />
+        <text x="436" y="287" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">열 발산량 ↓</text>
+        <text x="436" y="300" text-anchor="middle" font-size="8.5" fill="#7f1d1d">(체온 상승 복귀)</text>
+
+        <!-- High temp contrast box -->
+        <rect x="272" y="318" width="216" height="78" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+        <text x="380" y="335" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">고온 자극 시 (더울 때)</text>
+        <text x="380" y="352" text-anchor="middle" font-size="9.5" fill="#1e3a8a">· 피부 혈관 지배 <tspan font-weight="700" fill="#dc2626">교감 신경 완화</tspan> → 혈관 확장!</text>
+        <text x="380" y="368" text-anchor="middle" font-size="9.5" fill="#1e3a8a">· 땀 분비 촉진(기화열) → <tspan font-weight="700">열 발산량 ↑</tspan></text>
+        <text x="380" y="384" text-anchor="middle" font-size="9.5" fill="#1e3a8a">· 티록신 분비 억제 → <tspan font-weight="700">열 발생량 ↓</tspan></text>
+
+        <!-- ==================== PANEL 3: OSMOTIC PRESSURE (x=508..744) ==================== -->
+        <rect x="508" y="76" width="236" height="330" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <rect x="518" y="84" width="216" height="24" rx="5" fill="#1d4ed8" />
+        <text x="626" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">③ 삼투압 조절 (수분량 유지)</text>
+
+        <!-- High osmotic pressure flow -->
+        <rect x="536" y="116" width="194" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" />
+        <text x="633" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">혈장 삼투압 상승 (↑)</text>
+        <text x="633" y="142" text-anchor="middle" font-size="9" fill="#1e40af">(짠 음식 섭취 · 땀 · 출혈)</text>
+        <line x1="633" y1="146" x2="633" y2="162" stroke="#2563eb" stroke-width="1.8" marker-end="url(#h-blue)" />
+
+        <rect x="536" y="165" width="194" height="34" rx="5" fill="#ffffff" stroke="#2563eb" />
+        <text x="633" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">시상하부 감지 → 뇌하수체 후엽</text>
+        <text x="633" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">항이뇨 호르몬 (ADH) 분비 ↑</text>
+        <line x1="633" y1="199" x2="633" y2="215" stroke="#2563eb" stroke-width="1.8" marker-end="url(#h-blue)" />
+
+        <rect x="536" y="218" width="194" height="36" rx="5" fill="#ffffff" stroke="#60a5fa" />
+        <text x="633" y="233" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">콩팥 (집합관) 수분 재흡수 ↑</text>
+        <text x="633" y="248" text-anchor="middle" font-size="9.5" fill="#334155">오줌 생성량 ↓ · 오줌 삼투압 ↑</text>
+        <line x1="633" y1="254" x2="633" y2="270" stroke="#2563eb" stroke-width="1.8" marker-end="url(#h-blue)" />
+
+        <rect x="536" y="273" width="194" height="30" rx="5" fill="#bfdbfe" stroke="#1d4ed8" />
+        <text x="633" y="287" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">혈장 삼투압 정상화 (↓)</text>
+        <text x="633" y="299" text-anchor="middle" font-size="8.5" fill="#1e40af">체내 수분량 증가</text>
+
+        <!-- Negative feedback loop arrow on left side of panel 3 -->
+        <path d="M 536 288 L 516 288 L 516 182 L 534 182" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#h-blue)" />
+        <text x="524" y="236" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8" transform="rotate(-90 524 236)">음성 피드백 (-)</text>
+
+        <!-- Low osmotic contrast box -->
+        <rect x="518" y="318" width="216" height="78" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-dasharray="3,2" />
+        <text x="626" y="335" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">물 과다 섭취 시 (혈장 삼투압 ↓)</text>
+        <text x="626" y="352" text-anchor="middle" font-size="9.5" fill="#334155">· 뇌하수체 후엽 <tspan font-weight="700" fill="#2563eb">ADH 분비 ↓</tspan></text>
+        <text x="626" y="368" text-anchor="middle" font-size="9.5" fill="#334155">· 콩팥 수분 재흡수량 ↓</text>
+        <text x="626" y="384" text-anchor="middle" font-size="9.5" fill="#334155">· <tspan font-weight="700">오줌량 ↑ · 오줌 삼투압 ↓</tspan> (묽은 오줌)</text>
+      </svg>
+      <div class="caption">간뇌 시상하부가 지휘하는 3대 항상성(혈당량·체온·삼투압) 조절 회로. 신경계(자율 신경)의 즉각적 반응과 내분비계(호르몬)의 지속적 음성 피드백이 긴밀히 협동한다.</div>
+    </div>
+
+    <h3>혈당량 조절과 제1형·제2형 당뇨병</h3>
+    <p>
+      혈액 \(100\text{ mL}\)당 포도당 농도(혈당량)는 정상적으로 약 \(70\sim 110\text{ mg/100 mL}\)(약 \(0.1\%\))로 유지됩니다.
+    </p>
+    <ul>
+      <li><strong>식사 후 고혈당</strong>: 시상하부의 명령이 <strong>부교감 신경</strong>을 통해 이자에 전달되고(또한 이자 \(\beta\)세포 자체가 혈당 상승을 직접 감지), 이자 \(\beta\)세포에서 <strong>인슐린</strong> 분비가 증가합니다. 인슐린은 ① 간과 근육에서 포도당을 <strong>글리코젠으로 합성·저장</strong>하고, ② 온몸 조직 세포로의 <strong>포도당 흡수와 세포호흡을 촉진</strong>해 혈당을 낮춥니다.</li>
+      <li><strong>공복·운동 시 저혈당</strong>: 시상하부 → <strong>교감 신경</strong> → 이자 \(\alpha\)세포에서 <strong>글루카곤</strong>, 부신 속질에서 <strong>에피네프린</strong> 분비가 증가하여 간에 저장된 글리코젠을 포도당으로 분해합니다. 또한 시상하부(CRH) → 뇌하수체 전엽(ACTH) → 부신 겉질에서 <strong>당질코르티코이드</strong>가 분비되어 단백질과 지방을 포도당으로 전환시켜 혈당을 높입니다.</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>제1형 당뇨병 vs 제2형 당뇨병의 발병 원인 및 치료법 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>제1형 당뇨병 (인슐린 의존성)</th>
+          <th>제2형 당뇨병 (인슐린 비의존성)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>주요 원인</strong></td>
+          <td>자가면역 반응 등으로 <strong>이자 \(\beta\)세포가 파괴</strong>되어 인슐린 자체를 거의 생성하지 못함</td>
+          <td>인슐린은 분비되나 표적 세포의 <strong>인슐린 수용체 반응성 저하(인슐린 저항성)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>식후 혈중 인슐린 농도</strong></td>
+          <td>정상인보다 <strong>매우 낮음</strong> (거의 증가하지 않음)</td>
+          <td>초기에는 정상인보다 <strong>오히려 높거나 비슷함</strong></td>
+        </tr>
+        <tr>
+          <td><strong>주요 치료 전략</strong></td>
+          <td>외부에서 <strong>인슐린 주사 투여</strong> 필수</td>
+          <td>식이 요법, 규칙적 운동, 인슐린 감수성 개선 약물 복용</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>체온 조절과 삼투압 조절의 핵심 포인트</h3>
+    <ul>
+      <li><strong>체온 조절 (열 발생량 vs 열 발산량의 균형)</strong>: 저온 자극 시에는 <strong>티록신·에피네프린</strong> 분비 증가와 <strong>골격근 떨림</strong>으로 <strong>열 발생량(화학적 조절)을 높이고</strong>, 피부 지배 교감 신경 강화로 <strong>피부 모세혈관 수축·입모근 수축</strong>을 일으켜 <strong>열 발산량(물리적 조절)을 줄입니다</strong>. 반대로 고온 자극 시에는 티록신 분비를 줄이고, <strong>피부 모세혈관 지배 교감 신경 작용을 완화</strong>하여 모세혈관을 확장하며 땀 분비를 늘려 기화열로 체온을 내립니다.</li>
+      <li><strong>삼투압 조절 (ADH와 수분 재흡수)</strong>: 짠 음식을 먹거나 땀을 많이 흘려 <strong>혈장 삼투압이 높아지거나</strong>, 다량의 출혈로 <strong>혈액량(혈압)이 감소</strong>하면 시상하부가 이를 감지하여 뇌하수체 후엽에서 <strong>항이뇨 호르몬(ADH)</strong> 분비를 늘립니다. ADH는 콩팥 세뇨관·집합관의 수분 통로(아쿠아포린) 배치를 늘려 <strong>수분 재흡수를 촉진</strong>하므로, <strong>오줌 생성량은 줄어들고 오줌 삼투압은 높아집니다</strong>.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>항상성 조절 4대 최빈출 함정 경보!</strong>
+      <ul>
+        <li><strong>함정 ① "더울 때 부교감 신경이 흥분하여 피부 모세혈관이 확장된다." → 절대 X!</strong> 피부 근처 모세혈관에는 부교감 신경이 분포하지 않습니다! 추울 때 교감 신경이 강하게 작용해 혈관이 수축하고, 더울 때는 <strong>교감 신경의 작용이 완화(억제)</strong>되면서 혈관이 확장됩니다.</li>
+        <li><strong>함정 ② "항이뇨 호르몬(ADH)은 뇌하수체 후엽에서 생성되어 분비된다." → X!</strong> ADH와 옥시토신은 <strong>간뇌 시상하부의 신경 분비 세포에서 합성</strong>되어 축삭을 따라 이동한 뒤 <strong>뇌하수체 후엽에서 혈액으로 분비</strong>됩니다!</li>
+        <li><strong>함정 ③ "혈장 삼투압이 높아지면 오줌 생성량과 오줌 삼투압이 모두 증가한다." → X!</strong> 혈장 삼투압↑ → ADH↑ → 콩팥 수분 재흡수↑ → 물이 혈액으로 많이 회수되므로 <strong>오줌 생성량은 감소(↓)</strong>하고, 남은 오줌은 진해지므로 <strong>오줌 삼투압은 증가(↑)</strong>합니다!</li>
+        <li><strong>함정 ④ "식사 후 혈당이 높을 때 글루카곤 농도는 0이 된다." → X!</strong> 인슐린과 글루카곤은 서로 반대 위상으로 증감할 뿐, 평상시에도 두 호르몬이 모두 일정 농도로 존재하며 비율이 조절됩니다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 추론 예제 · 수분 섭취 시 삼투압·ADH·오줌량 변화 및 갑상샘 이상 역추적</strong>
+      <p>
+        <strong>(1)</strong> 정상인이 \(t = 0\) 시점에 맹물 \(1\text{ L}\)를 한꺼번에 마셨을 때, 직후 \(30\sim 60\text{ 분}\) 동안 일어나는 <strong>① 혈장 삼투압, ② 혈중 ADH 농도, ③ 콩팥 수분 재흡수량, ④ 단위 시간당 오줌 생성량, ⑤ 오줌 삼투압</strong>의 변화 방향을 인과 순서대로 서술하시오.<br>
+        <strong>(2)</strong> 피로감과 추위를 심하게 타는 환자 P의 혈액 검사 결과 <strong>TRH 매우 높음, TSH 매우 높음, 티록신 매우 낮음</strong>으로 나타났다. 환자 P의 이상 부위와 목 앞쪽이 붓는(갑상샘종) 이유를 설명하시오.
+      </p>
+      <p><strong>[풀이 단계]</strong></p>
+      <ol>
+        <li><strong>맹물 \(1\text{ L}\) 섭취 후 인과 사슬</strong>:
+          다량의 수분이 소장·대장에서 혈액으로 흡수되면 <strong>① 혈장 삼투압이 감소(↓)</strong>합니다.
+          시상하부가 이를 감지하여 뇌하수체 후엽의 <strong>② ADH 분비를 억제(↓)</strong>합니다.
+          그 결과 콩팥의 <strong>③ 수분 재흡수량이 감소(↓)</strong>하여 체외로 빠져나가는 물이 많아지므로, <strong>④ 오줌 생성량은 급증(↑)</strong>하고 <strong>⑤ 오줌 삼투압은 감소(↓, 묽은 오줌)</strong>합니다. 이로써 혈장 삼투압이 다시 정상으로 회복됩니다!
+        </li>
+        <li><strong>환자 P의 갑상샘 피드백 역추적</strong>:
+          시상하부(TRH↑)와 뇌하수체 전엽(TSH↑)은 정상적으로 강하게 자극 신호를 보내고 있으나 최종 산물인 티록신이 낮으므로, 이상 부위는 <strong>갑상샘 자체(또는 티록신 원료인 아이오딘 결핍)</strong>입니다.
+          티록신 농도가 낮아 <strong>음성 피드백 억제가 풀리면서</strong> 뇌하수체 전엽이 <strong>TSH를 과도하게 분비</strong>하고, 이 과도한 TSH가 갑상샘 세포를 지속적으로 자극해 갑상샘이 비정상적으로 비대해집니다(갑상샘종).
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 호르몬 특성, 음성 피드백과 혈당량·체온·삼투압 조절</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "에어컨 희망 온도를 \(24^\circ\text{C}\)로 맞춰 두면 방이 시원해졌을 때 실외기가 저절로 꺼집니다. 우리 몸의 갑상샘과 시상하부도 똑같은 자동 스위치를 쓰고 있을까요?" ② "라면 국물을 잔뜩 먹고 난 뒤에는 왜 소변 양이 줄어들고 색이 짙어질까요? 반면 물을 \(1\text{ L}\) 벌컥벌컥 마시면 왜 \(30\text{ 분}\) 뒤에 투명한 소변이 쏟아질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"더울 때 부교감 신경이 피부 혈관을 확장한다"</em> → 자율신경 단원의 '교감↔부교감 길항' 도식을 기계적으로 적용하다 생기는 대표 오답! 칠판에 <strong><code>피부 혈관 = 교감 신경 단독 지배 (강화→수축 / 완화→확장)</code></strong>을 별도 박스로 강조합니다. ② <em>"혈장 삼투압 그래프와 오줌 삼투압 그래프의 부호 혼동"</em> → 핵심 규칙 1줄 암기: <strong><code>혈장 삼투압 ↔ ADH ↔ 수분 재흡수 ↔ 오줌 삼투압</code>은 모두 같은 방향(비례)! 오직 <code>오줌 생성량</code>만 혼자 정반대 방향!</strong> 이 규칙 하나로 삼투압 그래프 문항 오답률이 90% 줄어듭니다. ③ <em>"혈액량 감소(출혈) 시 삼투압이 안 변했으니 ADH 변화 없음"</em> → 시상하부·심방 압력 수용기가 <strong>혈액량(혈압) 감소</strong>도 감지해 ADH 분비를 늘린다는 기출 그래프(정상 vs 출혈 시 삼투압-ADH 곡선 위로 이동!)까지 반드시 연결해 지도합니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>3단 병렬 회로도</strong>를 그려 [혈당량 / 체온 / 삼투압]의 공통 분모인 <strong>시상하부(감지·통합)</strong>를 맨 위에 하나만 크게 놓고 세 갈래로 뻗어 내리면 학생들이 '각각 외워야 할 3개 단원'이 아니라 '하나의 통합 제어 원리'로 인식합니다. 식사 후 시간별 혈당량·인슐린·글루카곤 이중 그래프와, 갑상샘 절제 생쥐에게 티록신 주사 시 TSH 변화를 예측하는 탐구 활동지를 함께 진행하면 효과적입니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 앞선 3단원 <em>간뇌 시상하부·자율 신경계</em>가 배선이라면, 4단원 <em>내분비계</em>는 그 배선 위를 흐르는 화학적 피드백 프로그램입니다. 대학 생리학의 시상하부-뇌하수체 축(HPA/HPT axis) 및 신장 생리학(아쿠아포린-2 이동)으로 곧장 연결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: ① <strong>제1형 vs 제2형 당뇨병</strong> 포도당 섭취 후 혈중 인슐린·혈당 농도 그래프 비교(제2형은 인슐린이 높은데도 혈당이 안 내려감!), ② <strong>체온 조절에서 정상인의 저온/고온 노출 시 열 발생량과 열 발산량 변화 그래프</strong>(발열이 시작될 때는 일시적으로 열 발생량 &gt; 열 발산량, 안정된 저온 환경에서는 열 발생량 = 열 발산량이 평소보다 높은 수준에서 균형!), ③ <strong>소금물 주사 vs 맹물 섭취 시 ADH와 오줌 삼투압 곡선 판독</strong>이 최고 빈출 3대 문항입니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 대단원 5: 인체의 방어 작용 (면역) -->
+    <!-- ===================================================================== -->
+    <h1>인체의 방어 작용 (면역)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12생과03-05</var></span>
+      <ul>
+        <li><strong>고1 통합과학1 생명 시스템과 세포</strong>: 원핵세포(세균)와 진핵세포의 구조 차이, 바이러스의 비세포적 특성(숙주 세포 의존 증식)을 바탕으로 5대 병원체를 구분하고 적절한 치료제를 연결합니다.</li>
+        <li><strong>생명과학 2단원 혈액의 구성</strong>: 혈액은 혈장(항체·응집소 존재)과 혈구(적혈구·백혈구·혈소판)로 구성되며, 백혈구의 식세포 작용과 림프구의 특이적 방어가 인체 면역계의 핵심입니다.</li>
+      </ul>
+    </div>
+
+    <h2>질병의 구분과 주요 병원체 비교</h2>
+    <p>
+      질병은 병원체에 의해 다른 개체로 전염되는 <strong>감염성 질병</strong>과, 유전·생활 습관·대사 이상 등으로 발생하며 병원체 없이 전염되지 않는 <strong>비감염성 질병</strong>(당뇨병, 고혈압, 혈우병, 암 등)으로 구분됩니다.
+      감염성 질병을 일으키는 5대 병원체의 구조적 특성에 따라 치료제 선택이 완전히 달라집니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>감염성 질병을 일으키는 5대 병원체 구조 · 치료제 · 대표 질환 비교표</caption>
+      <thead>
+        <tr>
+          <th>병원체</th>
+          <th>세포 구조 및 특징</th>
+          <th>핵산·독자 물질대사</th>
+          <th>주요 치료제</th>
+          <th>대표 질병</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>세균 (박테리아)</strong></td>
+          <td><strong>원핵세포</strong> (핵막 X, <strong>세포벽 O</strong>, 리보솜 O)</td>
+          <td>DNA 있음 · 독자적 물질대사·분열 O</td>
+          <td><strong>항생제</strong> (세포벽 합성 저해 등)</td>
+          <td>결핵, 파상풍, 콜레라, 세균성 식중독</td>
+        </tr>
+        <tr>
+          <td><strong>바이러스</strong></td>
+          <td><strong>비세포 구조</strong> (핵산 + 단백질 껍질만 존재)</td>
+          <td>DNA 또는 RNA · <strong>숙주 세포 내에서만 증식</strong></td>
+          <td><strong>항바이러스제</strong> (항생제 무효!)</td>
+          <td>독감(인플루엔자), 코로나19, 홍역, AIDS</td>
+        </tr>
+        <tr>
+          <td><strong>원생생물</strong></td>
+          <td><strong>진핵 단세포</strong> 생물 (핵막 O, 세포소기관 O)</td>
+          <td>DNA 있음 · 독자적 물질대사 O</td>
+          <td>항원충제</td>
+          <td><strong>말라리아</strong>(모기 매개), 수면병, 아메바성 이질</td>
+        </tr>
+        <tr>
+          <td><strong>곰팡이 (균류)</strong></td>
+          <td><strong>진핵 생물</strong> (세포벽 O, 균사·포자 번식)</td>
+          <td>DNA 있음 · 독자적 물질대사 O</td>
+          <td><strong>항진균제</strong></td>
+          <td><strong>무좀</strong>, 칸디다증, 만성 폐 아스페르길루스증</td>
+        </tr>
+        <tr>
+          <td><strong>변형 프라이온</strong></td>
+          <td><strong>비세포 · 감염성 변형 단백질</strong> (핵산 없음!)</td>
+          <td><strong>핵산 X</strong> · 정상 프라이온을 변형시켜 증식</td>
+          <td>확립된 치료제 없음</td>
+          <td>광우병(소 해면상 뇌증), 크로이츠펠트-야코프병</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>비특이적 방어 작용 (1차 방어 · 선천성 면역)</h2>
+    <p>
+      <strong>비특이적 방어 작용(1차 방어, 선천성 면역)</strong>은 침입한 병원체의 종류를 가리지 않고 태어날 때부터 갖추어진 방어 수단으로 즉각 대응하는 시스템입니다.
+    </p>
+    <ul>
+      <li><strong>외부 물리적·화학적 장벽</strong>:
+        <ul>
+          <li><strong>피부</strong>: 단단한 각질층이 병원체 침입을 물리적으로 차단하고, 땀과 피지의 약산성 성분이 세균 증식을 억제합니다.</li>
+          <li><strong>점막과 분비물</strong>: 호흡기·소화기·생식기 점막의 점액과 섬모 운동이 이물질을 포집·배출하며, 눈물·침·콧물 속 <strong>라이소자임(Lysozyme)</strong> 효소가 세균의 세포벽을 분해합니다. 위의 강한 염산(\(\text{pH} \approx 2\))은 음식물 속 병원체를 살균합니다.</li>
+        </ul>
+      </li>
+      <li><strong>내부 비특이적 방어 (식세포 작용 및 염증 반응)</strong>:
+        <ul>
+          <li><strong>식세포 작용(식균 작용)</strong>: 피부 장벽을 뚫고 들어온 병원체를 <strong>대식세포</strong>나 호중구 같은 백혈구가 세포 내로 삼켜 리소좀의 가수분해 효소로 분해합니다.</li>
+          <li><strong>염증 반응(Inflammation)</strong>: 상처 부위의 손상 세포나 <strong>비만 세포(Mast cell)</strong>가 <strong>히스타민(Histamine)</strong>을 분비 → 주변 모세혈관이 <strong>확장</strong>되고 혈관 벽의 <strong>투과성이 증가</strong> → 혈장과 백혈구(식세포)가 손상 조직으로 대량 빠져나와 병원체를 집중 제거합니다. 이 과정에서 <strong>발적(붉어짐), 부종(부어오름), 발열, 통증</strong>의 4대 증상이 나타납니다.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>특이적 방어 작용 (2차 방어 · 후천성 면역): 세포성 vs 체액성 면역</h2>
+    <p>
+      1차 방어를 뚫고 들어온 특정 병원체(<strong>항원, Antigen</strong>)를 정밀하게 식별하여 맞춤형으로 제거하고 기억까지 남기는 방어 체계를 <strong>특이적 방어 작용(2차 방어, 후천성 면역)</strong>이라 합니다.
+      핵심 주역인 <strong>B 림프구</strong>와 <strong>T 림프구</strong>는 모두 <strong>골수</strong>에서 생성되지만, <strong>B 림프구는 골수(Bone marrow)에서 성숙</strong>하고, <strong>T 림프구는 가슴샘(Thymus)으로 이동해 성숙</strong>합니다.
+    </p>
+    <ol>
+      <li><strong>항원 인식 및 제시</strong>: 대식세포(항원 제시 세포)가 병원체를 식세포 작용으로 분해한 뒤, 그 <strong>항원 조각을 세포 표면에 제시</strong>합니다. 이 항원에 특이적으로 결합하는 수용체를 가진 <strong>보조 T 림프구(\(\text{T}_\text{H}\))</strong>가 이를 인식하여 활성화됩니다.</li>
+      <li><strong>세포성 면역 (Cell-mediated immunity)</strong>: 활성화된 보조 T 림프구의 신호(사이토카인)를 받아 <strong>세포독성 T 림프구(\(\text{T}_\text{C}\))</strong>가 증식·활성화됩니다. 세포독성 T 림프구는 바이러스에 감염된 숙주 세포나 암세포를 직접 인식·공격하여 파괴(세포 사멸 유도)합니다.</li>
+      <li><strong>체액성 면역 (Humoral immunity)</strong>: 활성화된 보조 T 림프구의 자극을 받은 <strong>B 림프구</strong>가 증식하여 두 종류의 세포로 분화합니다.
+        <ul>
+          <li><strong>형질 세포 (Plasma cell)</strong>: 해당 항원과 특이적으로 결합하는 <strong>항체(Antibody, Y자형 면역글로불린 단백질)</strong>를 대량 생산·분비합니다. 항체가 항원의 결합 부위에 딱 맞게 결합(<strong>항원-항체 반응의 특이성</strong>)하면 독소 중화·응집·침전이 일어나 대식세포가 쉽게 잡아먹을 수 있게 됩니다.</li>
+          <li><strong>기억 세포 (Memory cell)</strong>: 항원이 제거된 뒤에도 체내에 장기간 남아, <strong>동일한 항원이 재침입할 때</strong> 즉각 대량의 형질 세포와 새로운 기억 세포로 초고속 분화하여 강력한 2차 면역을 일으킵니다.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <table class="striped all-td-left">
+      <caption>1차 방어(비특이적) vs 2차 방어(특이적: 세포성 · 체액성) 핵심 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>1차 방어 (비특이적 · 선천 면역)</th>
+          <th>2차 방어 · 세포성 면역</th>
+          <th>2차 방어 · 체액성 면역</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>항원 특이성 / 기억</strong></td>
+          <td>없음 (모든 병원체에 동일 대응)</td>
+          <td><strong>있음</strong> (특정 항원 제시 세포만 공격)</td>
+          <td><strong>있음</strong> (특정 항원용 항체·기억 세포 형성)</td>
+        </tr>
+        <tr>
+          <td><strong>핵심 참여 세포</strong></td>
+          <td>피부·점막, 비만 세포, <strong>대식세포</strong>·호중구</td>
+          <td>보조 T 림프구 → <strong>세포독성 T 림프구</strong></td>
+          <td>보조 T 림프구 → <strong>B 림프구 → 형질 세포·기억 세포</strong></td>
+        </tr>
+        <tr>
+          <td><strong>주요 공격 수단</strong></td>
+          <td>물리·화학적 장벽, 히스타민 염증, 식세포 작용</td>
+          <td>감염된 세포·암세포를 <strong>직접 파괴</strong></td>
+          <td>형질 세포가 분비한 <strong>항체</strong>로 체액 속 항원 무력화</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>항체 농도 곡선: 1차 면역 vs 2차 면역 반응과 백신의 원리</h2>
+    <p>
+      특정 항원 X가 처음 침입했을 때 일어나는 체액성 면역을 <strong>1차 면역 반응</strong>, 기억 세포가 형성된 상태에서 동일 항원 X가 다시 침입했을 때 일어나는 반응을 <strong>2차 면역 반응</strong>이라 합니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="1차 면역 반응과 2차 면역 반응의 혈중 항체 농도 변화 곡선 및 항원 특이성 비교">
+        <defs>
+          <marker id="im-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#334155" />
+          </marker>
+          <marker id="im-red" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#dc2626" />
+          </marker>
+          <marker id="im-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#2563eb" />
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="760" height="340" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="380" y="25" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">1차 면역 vs 2차 면역 반응 항체 농도 곡선과 항원 특이성 (항원 X 재침입 · 항원 Y 신규 침입)</text>
+
+        <!-- Graph plot area: x=90..710, y=50..255 -->
+        <!-- Shaded region for 1st vs 2nd immune response -->
+        <rect x="115" y="50" width="265" height="205" fill="#f8fafc" />
+        <rect x="380" y="50" width="320" height="205" fill="#fef2f2" fill-opacity="0.45" />
+
+        <!-- Horizontal log gridlines -->
+        <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,3">
+          <line x1="90" y1="75" x2="705" y2="75" />
+          <line x1="90" y1="135" x2="705" y2="135" />
+          <line x1="90" y1="195" x2="705" y2="195" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="90" y1="255" x2="718" y2="255" stroke="#334155" stroke-width="1.8" marker-end="url(#im-arr)" />
+        <line x1="90" y1="255" x2="90" y2="44" stroke="#334155" stroke-width="1.8" marker-end="url(#im-arr)" />
+
+        <!-- Y axis labels -->
+        <g font-size="10.5" fill="#334155" text-anchor="end">
+          <text x="84" y="79" font-weight="700">10³</text>
+          <text x="84" y="139">10²</text>
+          <text x="84" y="199">10¹</text>
+          <text x="84" y="257">10⁰</text>
+        </g>
+        <text x="28" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" transform="rotate(-90 28 152)">혈중 항체 농도 (상댓값)</text>
+
+        <!-- X axis ticks (10px = 1 day, t=0 at x=115 -> t=7:185, t=14:255, t=28:395, t=35:465, t=42:535, t=56:675) -->
+        <g font-size="10.5" fill="#334155" text-anchor="middle">
+          <line x1="115" y1="255" x2="115" y2="261" stroke="#334155" /><text x="115" y="274">0</text>
+          <line x1="185" y1="255" x2="185" y2="261" stroke="#334155" /><text x="185" y="274">7</text>
+          <line x1="255" y1="255" x2="255" y2="261" stroke="#334155" /><text x="255" y="274">14</text>
+          <line x1="395" y1="255" x2="395" y2="261" stroke="#334155" /><text x="395" y="274" font-weight="700">28</text>
+          <line x1="465" y1="255" x2="465" y2="261" stroke="#334155" /><text x="465" y="274">35</text>
+          <line x1="535" y1="255" x2="535" y2="261" stroke="#334155" /><text x="535" y="274">42</text>
+          <line x1="675" y1="255" x2="675" y2="261" stroke="#334155" /><text x="675" y="274">56 (일)</text>
+        </g>
+
+        <!-- Injection markers -->
+        <line x1="115" y1="255" x2="115" y2="55" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3" />
+        <rect x="96" y="280" width="106" height="22" rx="4" fill="#fee2e2" stroke="#dc2626" />
+        <text x="149" y="295" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">항원 X 1차 주사</text>
+
+        <line x1="395" y1="255" x2="395" y2="55" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4,3" />
+        <rect x="330" y="280" width="150" height="22" rx="4" fill="#ede9fe" stroke="#7c3aed" />
+        <text x="405" y="295" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">항원 X (2차) + 항원 Y (1차)</text>
+
+        <!-- Antibody X Curve (Red solid) -->
+        <!-- 1st response: latent 0..6d (x=115..175), rises to peak at x=255 (y=188), declines slowly to y=232 at x=395 -->
+        <!-- 2nd response: very short latent 28..30d (x=395..415), explodes to peak at x=475 (y=68), stays high to x=695 (y=115) -->
+        <path d="M 115 253 L 172 253 C 202 253, 224 188, 255 188 C 288 188, 330 228, 395 234 L 412 232 C 430 218, 444 74, 478 68 C 522 61, 610 88, 695 112"
+              fill="none" stroke="#dc2626" stroke-width="3" />
+
+        <!-- Antibody Y Curve (Blue dashed) -->
+        <!-- 1st response to Y: latent 28..34d (x=395..455), rises to peak at x=535 (y=190), declines to x=695 (y=234) -->
+        <path d="M 395 253 L 452 253 C 482 253, 504 190, 535 190 C 568 190, 625 224, 695 236"
+              fill="none" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="6,3" />
+
+        <!-- Annotations on graph -->
+        <!-- Latent period 1 -->
+        <line x1="117" y1="242" x2="170" y2="242" stroke="#475569" stroke-width="1.4" />
+        <text x="144" y="236" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">긴 잠복기</text>
+        <text x="255" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">항체 X (1차 면역)</text>
+        <text x="255" y="158" text-anchor="middle" font-size="9.5" fill="#475569">소량 생성 · 기억 세포 X 형성!</text>
+
+        <!-- 2nd response burst annotation -->
+        <circle cx="478" cy="68" r="4" fill="#dc2626" />
+        <text x="568" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">항체 X 폭발적 생성 (2차 면역)</text>
+        <text x="580" y="130" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">기억 세포 X → 형질 세포 급속 분화</text>
+        <text x="580" y="144" text-anchor="middle" font-size="9.5" fill="#7f1d1d">(짧은 잠복기 · 고농도 · 장기간 유지)</text>
+
+        <!-- Antibody Y annotation -->
+        <circle cx="535" cy="190" r="3.8" fill="#2563eb" />
+        <text x="595" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">항체 Y (1차 면역!)</text>
+        <text x="605" y="200" text-anchor="middle" font-size="9.5" fill="#1e40af">기억 세포 X는 항원 Y 인식 불가</text>
+
+        <!-- Legend box top-left inside plot -->
+        <rect x="128" y="58" width="234" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <line x1="138" y1="74" x2="168" y2="74" stroke="#dc2626" stroke-width="3" />
+        <text x="174" y="78" font-size="10.5" font-weight="700" fill="#b91c1c">항원 X에 대한 항체 X 농도</text>
+        <line x1="138" y1="95" x2="168" y2="95" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="6,3" />
+        <text x="174" y="99" font-size="10.5" font-weight="700" fill="#1d4ed8">항원 Y에 대한 항체 Y 농도</text>
+
+        <!-- Bottom Vaccine principle bar -->
+        <rect x="24" y="308" width="712" height="24" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" />
+        <text x="380" y="324" text-anchor="middle" font-size="10.8" fill="#0f172a">
+          <tspan font-weight="700" fill="#1e40af">백신의 원리:</tspan> 약독화·사멸 항원(또는 mRNA)으로 발병 없이 <tspan font-weight="700">1차 면역(기억 세포)</tspan>을 미리 유도 → 실제 병원체 침입 시 즉시 <tspan font-weight="700" fill="#b91c1c">2차 면역</tspan> 발동!
+        </text>
+      </svg>
+      <div class="caption">1차 면역 반응과 2차 면역 반응의 항체 농도 곡선 대조. 28일째 항원 X와 Y를 동시에 주사했을 때 항체 X만 폭발적으로 급증하고 항체 Y는 긴 잠복기의 1차 면역을 보임으로써 항원 특이성과 면역 기억을 동시에 증명한다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>면역 단원 4대 최빈출 함정 경보!</strong>
+      <ul>
+        <li><strong>함정 ① "2차 면역에서 기억 세포가 직접 항체를 대량 분비한다." → 절대 X!</strong> 기억 세포는 항체를 직접 분비하는 공장이 아니라, 동일 항원 재침입 시 빠르게 <strong>형질 세포로 분화</strong>하여 그 <strong>형질 세포가 항체를 대량 분비</strong>합니다!</li>
+        <li><strong>함정 ② "혈청(항체만 포함)을 주사받은 생쥐는 나중에 동일 항원이 들어오면 2차 면역을 일으킨다." → X!</strong> 다른 개체에서 추출한 혈청에는 <strong>항체</strong>만 들어 있고 <strong>기억 세포가 없으므로</strong>(수동 면역), 항체가 사라진 뒤 항원이 재침입하면 2차 면역이 일어나지 않습니다!</li>
+        <li><strong>함정 ③ "2차 방어(특이적 면역)가 시작되면 1차 방어(대식세포 식균)는 멈춘다." → X!</strong> 1차 방어는 2차 방어가 작동하는 동안에도 쉬지 않고 함께 작동하며, 항체가 결합해 응집된 항원을 최종 제거하는 주체도 대식세포입니다!</li>
+        <li><strong>함정 ④ "보조 T 림프구가 파괴되어도 B 림프구는 혼자 정상적으로 체액성 면역을 수행한다." → X!</strong> 보조 T 림프구는 세포성 면역(\(\text{T}_\text{C}\))과 체액성 면역(B 림프구) <strong>둘 다를 활성화하는 사령관</strong>이므로, HIV에 의해 보조 T 림프구가 파괴되면 두 면역이 모두 붕괴(AIDS)합니다!</li>
+      </ul>
+    </div>
+
+    <h2>ABO식 · Rh식 혈액형과 응집 반응</h2>
+    <p>
+      사람의 혈액형은 적혈구 세포막 표면에 존재하는 항원인 <strong>응집원(Agglutinogen)</strong>과, 혈장 속에 녹아 있는 항체인 <strong>응집소(Agglutinin)</strong> 사이의 특이적 항원-항체 반응(<strong>응집 반응</strong>)으로 판정합니다.
+      응집원 A는 응집소 \(\alpha\)(항A 혈청)와, 응집원 B는 응집소 \(\beta\)(항B 혈청)와 결합하여 적혈구 덩어리를 만듭니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>ABO식 혈액형별 응집원 · 응집소 · 혈청 반응 및 수혈 관계</caption>
+      <thead>
+        <tr>
+          <th>혈액형</th>
+          <th>적혈구 응집원</th>
+          <th>혈장 응집소</th>
+          <th>항A 혈청 (응집소 \(\alpha\))</th>
+          <th>항B 혈청 (응집소 \(\beta\))</th>
+          <th>수혈 관계 (소량 기준)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>A형</strong></td>
+          <td>응집원 A</td>
+          <td>응집소 \(\beta\)</td>
+          <td><strong>응집 (+)</strong></td>
+          <td>응집 안 함 (\(-\))</td>
+          <td>A, AB형에게 제공 / A, O형으로부터 수혈</td>
+        </tr>
+        <tr>
+          <td><strong>B형</strong></td>
+          <td>응집원 B</td>
+          <td>응집소 \(\alpha\)</td>
+          <td>응집 안 함 (\(-\))</td>
+          <td><strong>응집 (+)</strong></td>
+          <td>B, AB형에게 제공 / B, O형으로부터 수혈</td>
+        </tr>
+        <tr>
+          <td><strong>AB형</strong></td>
+          <td>응집원 A, B</td>
+          <td><strong>없음</strong></td>
+          <td><strong>응집 (+)</strong></td>
+          <td><strong>응집 (+)</strong></td>
+          <td>AB형에게만 제공 / 모든 혈액형으로부터 수혈</td>
+        </tr>
+        <tr>
+          <td><strong>O형</strong></td>
+          <td><strong>없음</strong></td>
+          <td>응집소 \(\alpha,\; \beta\)</td>
+          <td>응집 안 함 (\(-\))</td>
+          <td>응집 안 함 (\(-\))</td>
+          <td>모든 혈액형에게 제공 / O형으로부터만 수혈</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li><strong>수혈의 대원칙</strong>: <strong>주는 사람의 적혈구(응집원)</strong>와 <strong>받는 사람의 혈장(응집소)</strong> 사이에 응집 반응이 일어나지 않아야 합니다. (다량 수혈 시에는 주는 사람의 혈장 속 응집소도 문제를 일으키므로 반드시 <strong>같은 혈액형끼리 수혈</strong>하는 것이 원칙입니다.)</li>
+      <li><strong>Rh식 혈액형과 적아세포증</strong>: 붉은털원숭이(Rhesus)의 적혈구를 토끼에게 주사해 얻은 <strong>항Rh 혈청(Rh 응집소 포함)</strong>에 사람 혈액을 섞어 응집하면 <strong>\(\text{Rh}^+\)형(Rh 응집원 보유)</strong>, 응집하지 않으면 <strong>\(\text{Rh}^-\)형(Rh 응집원 없음)</strong>입니다.
+        <ul>
+          <li><strong>ABO식과의 결정적 차이</strong>: \(\text{Rh}^-\)형 사람은 태어날 때부터 Rh 응집소를 갖고 있지 않으며, <strong>\(\text{Rh}^+\) 혈액에 처음 노출된 뒤에야</strong> 체내에서 Rh 응집소와 기억 세포를 생성합니다!</li>
+          <li><strong>적아세포증 (신생아 용혈성 질환)</strong>: \(\text{Rh}^-\)형 어머니가 첫째로 \(\text{Rh}^+\)형 아이를 출산할 때 태아 혈액이 모체로 유입되어 어머니 몸에 <strong>Rh 응집소와 기억 세포</strong>가 형성됩니다(1차 면역). 이후 둘째로 다시 \(\text{Rh}^+\)형 태아를 임신하면 어머니의 <strong>2차 면역</strong>으로 대량 생성된 Rh 응집소가 태반을 통과해 태아의 적혈구를 파괴(용혈)합니다. (예방: 첫째 출산 직후 항Rh 항체 주사를 투여해 모체로 유입된 태아 적혈구를 신속히 제거함으로써 기억 세포 형성을 원천 차단합니다.)</li>
+        </ul>
+      </li>
+      <li><strong>면역 관련 질환</strong>: ① <strong>알레르기</strong>(꽃가루·땅콩 등 무해한 항원에 대한 과민 반응 — 비만 세포의 히스타민 과다 분비), ② <strong>자가 면역 질환</strong>(면역계가 자기 정상 세포를 항원으로 오인해 공격 — 류머티즘 관절염, 제1형 당뇨병), ③ <strong>면역 결핍증</strong>(AIDS — HIV가 보조 T 림프구를 파괴).</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 추론 예제 · 생쥐 기억 세포·혈청 이식 실험 및 미지 혈액형 4인방 추론</strong>
+      <p>
+        <strong>(1) [면역 이식 실험]</strong> 유전적으로 동일한 생쥐 A에게 병원체 X를 주사하여 면역이 형성된 뒤, A로부터 <strong>㉠ 혈청(항체 X 포함)</strong>과 <strong>㉡ 기억 세포 X</strong>를 각각 분리하여 병원체 X에 노출된 적이 없는 생쥐 B(㉠ 주사)와 C(㉡ 주사)에게 주사하였다. 4주 후(㉠의 항체는 모두 분해됨) 생쥐 B와 C에게 병원체 X를 주사했을 때 <strong>2차 면역 반응이 일어나는 생쥐</strong>를 고르고 이유를 설명하시오.<br>
+        <strong>(2) [ABO 혈액형 매트릭스 추론]</strong> ABO식 혈액형이 모두 다른 네 사람 철수·영희·민수·지수의 적혈구와 혈장을 교차 반응시킨 결과, ① <strong>철수의 혈장</strong>은 나머지 세 사람의 적혈구와 <strong>모두 응집</strong>하였고, ② <strong>민수의 혈장</strong>은 나머지 세 사람의 적혈구 중 <strong>어느 것과도 응집하지 않았으며</strong>, ③ <strong>영희의 적혈구</strong>는 항A 혈청과 응집하였다. 네 사람의 혈액형을 모두 판별하고, <strong>지수의 혈장</strong>과 응집하는 적혈구를 가진 사람을 모두 고르시오.
+      </p>
+      <p><strong>[풀이 단계]</strong></p>
+      <ol>
+        <li><strong>생쥐 B vs C 판별</strong>:
+          <ul>
+            <li>생쥐 B에게 주사한 ㉠ 혈청에는 <strong>항체</strong>만 있고 <strong>기억 세포가 없으므로</strong> 4주 뒤 항체가 소실된 상태에서 X를 맞으면 <strong>1차 면역</strong>만 일어납니다(수동 면역의 한계).</li>
+            <li>반면 생쥐 C는 <strong>㉡ 기억 세포 X</strong>를 직접 이식받았으므로, 4주 뒤 X가 침입하면 기억 세포가 즉각 대량의 <strong>형질 세포로 분화</strong>하여 강력한 <strong>2차 면역 반응</strong>을 일으킵니다! (정답: <strong>생쥐 C</strong>)</li>
+          </ul>
+        </li>
+        <li><strong>ABO 혈액형 4인방 판별</strong>:
+          <ul>
+            <li>① <strong>철수의 혈장</strong>이 다른 3명(A, B, AB형)의 적혈구와 모두 응집하려면 응집소 \(\alpha,\; \beta\)를 <strong>모두</strong> 가져야 합니다 → <strong>철수 = O형</strong>!</li>
+            <li>② <strong>민수의 혈장</strong>이 다른 3명의 적혈구와 단 하나도 응집하지 않으려면 혈장에 <strong>응집소가 없어야</strong> 합니다 → <strong>민수 = AB형</strong>!</li>
+            <li>③ 남은 영희·지수는 각각 A형과 B형 중 하나인데, 영희의 적혈구가 항A 혈청(응집소 \(\alpha\))과 응집하므로 응집원 A를 보유합니다 → <strong>영희 = A형</strong>, 따라서 자동으로 <strong>지수 = B형</strong>!</li>
+            <li><strong>지수의 혈장(응집소 \(\alpha\) 보유)</strong>과 응집하려면 적혈구에 <strong>응집원 A</strong>가 있어야 하므로, 정답은 <strong>영희(A형)와 민수(AB형)</strong> 2명입니다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 병원체 5종, 1차/2차 방어, 항체 농도 곡선 및 ABO·Rh 혈액형</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "감기(바이러스)에 걸렸을 때 세균을 죽이는 항생제를 먹어도 왜 감기 바이러스가 죽지 않을까요?" ② "어릴 때 수두를 한 번 앓거나 예방 접종(백신)을 맞으면 평생 다시 걸리지 않는 이유는 우리 몸속에 어떤 세포가 남기 때문일까요?" ③ "수혈을 할 때 왜 주는 사람의 혈장이 아니라 '주는 사람의 적혈구(응집원)'와 '받는 사람의 혈장(응집소)'이 만나는지를 최우선으로 따질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"기억 세포가 직접 항체를 만든다 / 백신은 항체를 넣어 주는 주사다"</em> → <strong>면역 단원 부동의 1위 오개념!</strong> 칠판에 <strong><code>백신 = 약화·사멸 항원 주사(능동 면역 → 기억 세포 생성!)</code></strong> vs <strong><code>항혈청 = 이미 만들어진 항체 주사(수동 면역 → 즉각 치료, 기억 세포 X!)</code></strong>를 표로 크게 대비하고, <strong><code>기억 세포 → (재침입 시 분화) → 형질 세포 → 항체 분비</code></strong>의 2단계 화살표를 색 분필로 강조합니다. ② <em>"바이러스도 세균처럼 세포벽·리보솜이 있어서 항생제로 치료한다"</em> → 5대 병원체 비교표에서 <strong>원핵(세균) / 진핵(원생생물·곰팡이) / 비세포(바이러스·프라이온)</strong>의 경계선을 굵게 긋고, <strong>핵산 유무</strong>(프라이온만 핵산 X!)까지 구분시킵니다. ③ <em>"항A 혈청에는 응집원 A가 들어 있다"</em> → 단어 앞의 <strong>'항(抗, Anti-)' = '대항하는 항체(응집소)'</strong>임을 번역해 주면 <code>항A 혈청 = 응집소 α</code>, <code>항B 혈청 = 응집소 β</code>를 다시는 혼동하지 않습니다!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>국가 안보 3중 방어선 비유</strong>: <code>국경 성벽·검문소 = 피부·점막·라이소자임(1차 방어)</code> → <code>지역 경찰 출동 = 히스타민 염증·대식세포 식균(1차 방어)</code> → <code>현장 지휘관 = 보조 T 림프구</code> → <code>특수부대 직접 타격 = 세포독성 T(세포성)</code> + <code>맞춤 유도 미사일 공장 = B→형질 세포·항체(체액성)</code> + <code>수배 전단 데이터베이스 = 기억 세포</code>! ② <strong>혈액형 응집 매트릭스 탐구</strong>: 4×4 응집 표를 칠판에 그린 뒤, 가로줄(혈장)의 '+' 개수가 <code>3개 = O형, 2개 = A/B형, 0개 = AB형</code>이고 세로줄(적혈구)의 '+' 개수는 정반대로 <code>3개 = AB형, 2개 = A/B형, 0개 = O형</code>이 되는 대칭 구조를 발견하게 하면 학생들이 수학 퍼즐처럼 즐거워합니다!</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 <em>세포의 구조·바이러스·단백질 입체 구조</em>와 3단원 앞부분의 <em>신호 수용체 특이성</em>이 항원-항체 반응의 특이성으로 완결되며, 생명공학의 <strong>단일클론 항체(임신·코로나19 신속항원 진단키트)</strong> 및 mRNA 백신 기술로 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: ① <strong>항원 X·Y 동시 주사 항체 농도 그래프</strong>에서 구간별 세포 분화(B→형질 vs 기억→형질)와 1차·2차 면역 구별이 수능·내신 필수 출제 1순위입니다. ② <strong>생쥐 혈청·기억 세포 이식 실험</strong>과 <strong>ABO + Rh 복합 혈액형 추론</strong>(특히 Rh<sup>−</sup> 어머니의 첫째 vs 둘째 적아세포증에서 1차·2차 면역 개념을 결합해 출제!)을 꼭 다루어 대단원 전체의 통합 사고력을 완성하세요.</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

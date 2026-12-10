@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등물리, 물리학, 2022 개정 교육과정, 힘과 에너지, 등가속도 직선 운동, 뉴턴 운동 법칙, 자유물체도, 작용 반작용, 운동량 보존, 충격량, 일과 에너지, 역학적 에너지 보존, 열역학 제1법칙, 열역학 제2법칙, 열기관, 특수 상대성 이론, 질량 에너지 동등성, iseohyun">
+  <meta keywords="고등물리, 물리학, 힘과 에너지, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>1. 힘과 에너지: 물리학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 안내 · 고등학교 일반 선택 《물리학》 · 1. 힘과 에너지</span>
+      <ul>
+        <li><strong>교육과정 구분 및 과목 위상</strong>: 2022 개정 과학과 교육과정 <strong>일반 선택 《물리학》</strong>의 첫 번째 대단원(<em>1. 힘과 에너지</em>)으로, 고등학교 물리 교과 체계의 출발점이자 핵심 뼈대입니다.</li>
+        <li><strong>2028학년도 대입 수능 범위</strong>: 2028 수능부터 과학탐구는 선택과목 구분 없이 고1 공통과목인 <strong>통합과학1·2</strong>로 통합 출제되므로 일반 선택 <strong>《물리학》은 수능 직접 출제 범위에서 제외</strong>됩니다. 다만 고교학점제 내신(5등급 상대평가·절대평가 병기)의 핵심 과목이자, 이공계·의약계·반도체·기계·항공우주 진학 시 세특·구술면접·대학 일반물리학(역학·열역학·현대물리)의 절대적 토대가 됩니다.</li>
+        <li><strong>2015 개정 물리학Ⅰ·Ⅱ 대비 개편 포인트</strong>: 2015 개정의 <em>물리학Ⅰ·Ⅱ</em>를 일반 선택 <strong>《물리학》</strong>과 진로 선택 <strong>《역학과 에너지》·《전자기와 양자》</strong>로 통합·재구성하였습니다. 2022 개정 《물리학》 1단원은 <var>12물리01-01</var>(알짜힘과 돌림힘의 평형)부터 <var>12물리01-06</var>(열효율과 영구기관의 불가능성)에 집중하며, 기존 물리학Ⅰ에 포함되었던 <strong>이상기체 4대 열역학 과정(P-V 정량 분석)</strong>과 <strong>특수 상대성 이론·질량-에너지 동등성</strong>은 진로 선택 《역학과 에너지》로 연계·심화되었습니다. 본 문서는 역학에서 열역학·특수 상대론까지 끊김 없는 물리학 대서사를 한 번에 마스터할 수 있도록 일반 선택 핵심과 연계 심화 내용을 5개 장으로 통합 수록합니다.</li>
+        <li><strong>선수 단원 연계</strong>: 중1 <em>여러 가지 힘</em>(중력·탄성력·마찰력·힘의 평형) · 중3 <em>운동과 에너지</em>(등속·자유낙하 그래프, 일과 역학적 에너지) · 고1 <em>통합과학1 역학적 시스템</em>(수평 투사·관성·운동량과 충격량) · 수학(일차·이차함수 기울기와 넓이, 삼각비 \(\sin\theta, \cos\theta\), 피타고라스 정리, 벡터 합·분해).</li>
+      </ul>
+    </div>
+
+    <p>
+      고전 역학에서 열역학, 그리고 아인슈타인의 특수 상대성 이론에 이르기까지 물리학이 묻는 단 하나의 근본 질문은 <strong>"물체는 왜 그렇게 움직이며, 상호작용 속에서 무엇이 변하고 무엇이 끝까지 보존되는가?"</strong>입니다.
+      뉴턴은 힘(\(\vec{F}\))과 가속도(\(\vec{a}\))의 언어로 운동의 인과를 열어젖혔고, 그 힘의 <strong>시간 누적</strong>은 <strong>충격량과 운동량 보존</strong>으로, 힘의 <strong>거리 누적</strong>은 <strong>일과 역학적 에너지 보존</strong>으로 발전했습니다.
+    </p>
+    <p>
+      마찰과 충돌로 사라진 것처럼 보였던 역학적 에너지는 분자들의 무질서한 운동인 <strong>열에너지(내부에너지)</strong>로 모습을 바꿀 뿐 총량은 보존된다는 <strong>열역학 제1법칙</strong>으로 확장되었고,
+      에너지 전환에는 되돌릴 수 없는 방향이 존재한다는 <strong>열역학 제2법칙</strong>이 열기관 효율의 절대적 상한을 규정했습니다.
+      마침내 빛의 속력(\(c\))에 가까운 영역에서는 시간과 공간마저 절대적이지 않으며 질량 자체가 응축된 에너지(\(E = mc^2\))라는 <strong>특수 상대성 이론</strong>에 도달함으로써, 힘·운동·에너지·시공간이 하나의 거대한 물리 법칙으로 통합됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>1. 힘과 에너지 전체 학습 로드맵 및 교육과정 연계표</caption>
+      <thead>
+        <tr>
+          <th>장</th>
+          <th>핵심 물리량 및 법칙</th>
+          <th>2022 성취기준 / 연계</th>
+          <th>핵심 도해·분석 기법</th>
+          <th>후속 진로 선택·대학 일반물리 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>운동의 기술과 뉴턴의 운동 법칙</strong></td>
+          <td>변위·속도·가속도, 등가속도 3공식, 관성·\(\vec{F}=m\vec{a}\)·작용-반작용, 돌림힘 평형</td>
+          <td><var>12물리01-01</var> <var>12물리01-02</var></td>
+          <td>\(v\text{-}t\) 그래프 기울기·넓이, 자유물체도(FBD), 계(system) 가속도와 장력 풀이</td>
+          <td>2차원 포물선·원운동, 비관성계와 관성력, 강체 회전 동역학(\(\tau = I\alpha\))</td>
+        </tr>
+        <tr>
+          <td><strong>운동량과 충격량</strong></td>
+          <td>\(\vec{p}=m\vec{v}\), \(\vec{I}=\vec{F}\Delta t=\Delta\vec{p}\), 운동량 보존 법칙</td>
+          <td><var>12물리01-03</var></td>
+          <td>\(F\text{-}t\) 그래프 넓이 비교, 작용-반작용 유도, 탄성·비탄성 충돌 및 폭발 분석</td>
+          <td>2차원 비스듬한 충돌, 질량 중심 좌표계, 로켓 추력 방정식(치올콥스키)</td>
+        </tr>
+        <tr>
+          <td><strong>일과 역학적 에너지 보존</strong></td>
+          <td>\(W=Fs\cos\theta\), \(W_{\text{알짜}}=\Delta E_k\), \(mgh\), \(\frac{1}{2}kx^2\), \(W_{\text{비보존}}=\Delta E\)</td>
+          <td><var>12물리01-04</var></td>
+          <td>\(F\text{-}s\) 그래프 넓이, 용수철 에너지 변환 곡선, 연결 계의 장력 일 소거</td>
+          <td>선적분 일(\(\int \vec{F}\cdot d\vec{r}\)), 만유인력 퍼텐셜 에너지, 단진동(SHM) 미분방정식</td>
+        </tr>
+        <tr>
+          <td><strong>열역학 법칙과 열기관</strong></td>
+          <td>\(W=P\Delta V\), \(U \propto nT\), \(Q=\Delta U+W\), \(\Delta S \ge 0\), \(e = 1 - \frac{Q_2}{Q_1} &lt; 1\)</td>
+          <td><var>12물리01-05</var> <var>12물리01-06</var><br>(역학과 에너지 심화 연계)</td>
+          <td>\(P\text{-}V\) 4대 과정(등적·등압·등온·단열) 순환도, 카르노 효율, 영구기관 논증</td>
+          <td>기체 분자 운동론(맥스웰-볼츠만 분포), 정적·정압 몰비열(\(C_P - C_V = R\)), 통계역학</td>
+        </tr>
+        <tr>
+          <td><strong>특수 상대성 이론과 질량-에너지 동등성</strong></td>
+          <td>상대성·광속 불변 원리, \(\Delta t = \gamma \Delta t_0\), \(L = L_0/\gamma\), \(\Delta E = \Delta m c^2\)</td>
+          <td>역학과 에너지 연계<br>(2015 물리학Ⅰ 핵심 계승)</td>
+          <td>빛시계 피타고라스 증명, 뮤온 쌍대 해석, 핵분열·핵융합 반응식 질량 결손</td>
+          <td>로런츠 변환, 민코프스키 시공간 도표, 상대론적 에너지-운동량(\(E^2=(pc)^2+(m_0 c^2)^2\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1장: 운동의 기술과 뉴턴의 운동 법칙 -->
+    <!-- ===================================================================== -->
+    <h1>운동의 기술과 뉴턴의 운동 법칙</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12물리01-01</var> <var>12물리01-02</var></span>
+      <ul>
+        <li><strong>중3 운동과 에너지</strong>: 속력 \(v = \frac{s}{t}\), 등속 직선 운동(\(v\) 일정, \(s \propto t\)), 자유 낙하 운동(중력 가속도 \(g \approx 9.8\text{ m/s}^2\), \(v = gt\)).</li>
+        <li><strong>고1 통합과학1 역학적 시스템</strong>: 수평 투사 운동의 독립성(수평 등속 + 연직 자유 낙하), 관성의 정의(운동 상태 유지 성질, 질량이 클수록 큼).</li>
+        <li><strong>수학 연계 도구</strong>: 일차함수 직선의 기울기(\(\frac{\Delta y}{\Delta x}\))와 사다리꼴·삼각형 넓이, 직각삼각형의 삼각비(\(\sin\theta, \cos\theta\))를 이용한 힘의 성분 분해.</li>
+      </ul>
+    </div>
+
+    <h2>변위, 속도, 가속도와 그래프 해석</h2>
+    <p>
+      물리학에서 운동을 정밀하게 기술하려면 크기만 갖는 <strong>스칼라(scalar)</strong>와 크기와 방향을 함께 갖는 <strong>벡터(vector)</strong>를 엄격히 구별해야 합니다.
+      1차원 직선 운동에서는 기준 방향을 양(\(+\)), 반대 방향을 음(\(-\))으로 정하여 벡터의 방향을 부호로 표현합니다.
+    </p>
+    <ul>
+      <li><strong>이동 거리(\(s\)) vs 변위(\(\Delta x\))</strong>: 이동 거리는 물체가 실제로 지나온 경로의 총 길이(스칼라, 항상 \(s \ge 0\))이고, 변위는 처음 위치 \(x_1\)에서 나중 위치 \(x_2\)까지의 직선 위치 변화량(\(\Delta x = x_2 - x_1\), 벡터)입니다. 왕복하여 제자리로 돌아오면 이동 거리는 \(0\)이 아니지만 변위는 \(\Delta x = 0\)입니다. 운동 방향이 한 번도 바뀌지 않는 직선 운동에서만 \(|\Delta x| = s\)가 성립합니다.</li>
+      <li><strong>평균 속력 vs 평균 속도</strong>: 걸린 시간 \(\Delta t\) 동안 \(\text{평균 속력} = \frac{\text{이동 거리}}{\Delta t}\) (스칼라), \(\text{평균 속도}\;\bar{v} = \frac{\Delta x}{\Delta t} = \frac{x_2 - x_1}{t_2 - t_1}\) (벡터)입니다.</li>
+      <li><strong>순간 속도(\(v\))</strong>: 시간 간격 \(\Delta t\)를 한없이 \(0\)에 가깝게 줄였을 때의 평균 속도로, 위치-시간(\(x\text{-}t\)) 그래프에서 그 시각의 <strong>접선의 기울기</strong>(\(v = \lim_{\Delta t \to 0}\frac{\Delta x}{\Delta t} = \frac{dx}{dt}\))입니다.</li>
+      <li><strong>가속도(\(a\))</strong>: 단위 시간당 속도의 변화량으로, 평균 가속도 \(\bar{a} = \frac{\Delta v}{\Delta t} = \frac{v_2 - v_1}{t_2 - t_1}\), 순간 가속도 \(a = \lim_{\Delta t \to 0}\frac{\Delta v}{\Delta t} = \frac{dv}{dt}\) (단위: \(\text{m/s}^2\))이며, 속도-시간(\(v\text{-}t\)) 그래프의 <strong>기울기</strong>입니다.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>최다 오개념 경고 · "가속도가 음수(\(a &lt; 0\))이면 무조건 속력이 느려진다?" (거짓!)</strong>
+      <p>
+        속력의 증감은 가속도 부호 단독이 아니라 <strong>속도 \(v\)와 가속도 \(a\)의 부호 일치 여부</strong>로 결정됩니다.
+      </p>
+      <ul>
+        <li><strong>\(v\)와 \(a\)의 방향이 같을 때(\(v \cdot a &gt; 0\))</strong>: 속력이 <strong>증가</strong>합니다. (예: \(v = -4\text{ m/s}\), \(a = -2\text{ m/s}^2\)이면 1초 뒤 \(v = -6\text{ m/s}\)로 왼쪽으로 더 빨라집니다!)</li>
+        <li><strong>\(v\)와 \(a\)의 방향이 반대일 때(\(v \cdot a &lt; 0\))</strong>: 속력이 <strong>감소</strong>합니다. (예: 위로 던져 올린 공은 상승하는 동안 \(v &gt; 0\), 중력 가속도 \(a = -g &lt; 0\)이므로 느려지다가 최고점에서 \(v = 0\)이 된 뒤, 하강할 때는 \(v &lt; 0, a = -g &lt; 0\)으로 같은 방향이 되어 다시 빨라집니다!)</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>운동학 3대 그래프(\(x\text{-}t\), \(v\text{-}t\), \(a\text{-}t\))의 기울기·넓이 물리적 의미 비교</caption>
+      <thead>
+        <tr>
+          <th>그래프 종류</th>
+          <th>세로축 값</th>
+          <th>기울기 (미분)</th>
+          <th>그래프 아래 넓이 (적분)</th>
+          <th>등가속도 운동(\(a = \text{일정} \neq 0\)) 시 개형</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>위치-시간 (\(x\text{-}t\))</strong></td>
+          <td>위치 \(x\)</td>
+          <td><strong>속도 \(v\)</strong> (접선: 순간 속도, 할선: 평균 속도)</td>
+          <td>물리적 의미 없음</td>
+          <td>포물선(\(x = x_0 + v_0 t + \frac{1}{2}at^2\)), 꼭짓점에서 운동 방향 전환(\(v=0\))</td>
+        </tr>
+        <tr>
+          <td><strong>속도-시간 (\(v\text{-}t\))</strong></td>
+          <td>속도 \(v\)</td>
+          <td><strong>가속도 \(a\)</strong></td>
+          <td><strong>변위 \(\Delta x\)</strong> (부호 포함 넓이 합; 절댓값 합 = 이동 거리 \(s\))</td>
+          <td>기울기 \(a\)인 직선(\(v = v_0 + at\)), 시간축 교점에서 운동 방향 전환</td>
+        </tr>
+        <tr>
+          <td><strong>가속도-시간 (\(a\text{-}t\))</strong></td>
+          <td>가속도 \(a\)</td>
+          <td>가속도 변화율(저크, 고교 범위 외)</td>
+          <td><strong>속도 변화량 \(\Delta v = v - v_0\)</strong> (주의: 나중 속도 \(v\) 자체가 아니라 변화량!)</td>
+          <td>시간축에 평행한 수평 직선(\(a = \text{상수}\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 등가속도 직선 운동 3대 공식 (가속도 \(a\) 일정)</strong>
+      <p>처음 속도 \(v_0\), 나중 속도 \(v\), 가속도 \(a\), 경과 시간 \(t\), 변위 \(s(=\Delta x)\)에 대하여 다음 세 식과 평균 속도 관계가 성립합니다.</p>
+      $$
+      \begin{aligned}
+      (1)\quad &amp; v = v_0 + at &amp;&amp; (\text{변위 } s \text{가 없을 때}) \\
+      (2)\quad &amp; s = v_0 t + \frac{1}{2}at^2 = \bar{v}t = \left(\frac{v_0 + v}{2}\right)t &amp;&amp; (\text{나중 속도 } v \text{ 또는 } a \text{가 없을 때}) \\
+      (3)\quad &amp; 2as = v^2 - v_0^2 &amp;&amp; (\text{시간 } t \text{가 주어지지 않았을 때 — 최빈출!})
+      \end{aligned}
+      $$
+    </div>
+
+    <div class="proof-box">
+      <strong>원리 유도 · \(v\text{-}t\) 그래프 넓이와 대수 소거를 통한 등가속도 3공식 유도</strong>
+      <ol>
+        <li><strong>제1공식</strong>: 가속도가 일정하므로 평균 가속도 = 순간 가속도 \(a = \frac{v - v_0}{t}\)에서 양변에 \(t\)를 곱하면 \(v = v_0 + at\)입니다.</li>
+        <li><strong>제2공식</strong>: \(v\text{-}t\) 그래프에서 시각 \(0\)부터 \(t\)까지 직선 아래 사다리꼴 넓이가 변위 \(s\)입니다.
+          $$s = \frac{1}{2}(v_0 + v)t = \left(\frac{v_0 + v}{2}\right)t$$
+          여기에 제1공식 \(v = v_0 + at\)를 대입하면 직사각형(\(v_0 t\)) + 삼각형(\(\frac{1}{2}t \cdot at\))의 합으로 정리됩니다.
+          $$s = \frac{1}{2}(v_0 + v_0 + at)t = v_0 t + \frac{1}{2}at^2$$
+          <strong>핵심 통찰</strong>: 등가속도 운동에서 구간 평균 속도 \(\bar{v} = \frac{v_0 + v}{2}\)는 정확히 <strong>구간 중간 시각(\(t/2\))의 순간 속도</strong>와 같습니다! (반면 구간 중간 <em>위치</em>(\(s/2\))의 속도는 \(\sqrt{\frac{v_0^2 + v^2}{2}}\)로 \(\bar{v}\)보다 항상 큽니다.)</li>
+        <li><strong>제3공식</strong>: 제1공식에서 \(t = \frac{v - v_0}{a}\)를 구해 사다리꼴 공식 \(s = \frac{v_0 + v}{2}t\)에 대입하면 합차 공식에 의해 시간 \(t\)가 깔끔히 소거됩니다.
+          $$s = \frac{v + v_0}{2}\cdot\frac{v - v_0}{a} = \frac{v^2 - v_0^2}{2a} \implies 2as = v^2 - v_0^2$$
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 320" width="700" height="320" role="img" aria-label="등가속도 직선 운동의 v-t 그래프 기울기와 넓이 및 방향 전환 해석">
+        <rect x="0" y="0" width="700" height="320" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">v-t 그래프의 기하학적 해석: 기울기 = 가속도(a), 넓이 = 변위(Δx)</text>
+
+        <!-- Left panel: Uniform acceleration v0 -> v -->
+        <rect x="16" y="42" width="328" height="262" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="180" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">(가) 등가속도 가속 운동 (a &gt; 0)</text>
+
+        <!-- Shaded areas -->
+        <rect x="64" y="182" width="210" height="70" fill="rgba(43,108,176,0.16)" />
+        <polygon points="64,182 274,182 274,98" fill="rgba(47,133,90,0.20)" />
+
+        <!-- Axes -->
+        <line x1="64" y1="252" x2="318" y2="252" stroke="#334155" stroke-width="2" />
+        <polygon points="322,252 313,247 313,257" fill="#334155" />
+        <line x1="64" y1="264" x2="64" y2="82" stroke="#334155" stroke-width="2" />
+        <polygon points="64,78 59,87 69,87" fill="#334155" />
+        <text x="316" y="272" font-size="12" font-weight="700" text-anchor="end" fill="#334155">시간 t</text>
+        <text x="54" y="88" font-size="12" font-weight="700" text-anchor="end" fill="#334155">v</text>
+        <text x="54" y="266" font-size="11" text-anchor="end" fill="#475569">0</text>
+
+        <!-- Dashed guidelines -->
+        <line x1="64" y1="182" x2="274" y2="182" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
+        <line x1="64" y1="98" x2="274" y2="98" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
+        <line x1="274" y1="98" x2="274" y2="252" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
+        <line x1="169" y1="140" x2="169" y2="252" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,3" />
+
+        <!-- Main velocity line -->
+        <line x1="64" y1="182" x2="274" y2="98" stroke="#1d4ed8" stroke-width="3" />
+        <circle cx="64" cy="182" r="4" fill="#1d4ed8" />
+        <circle cx="274" cy="98" r="4" fill="#1d4ed8" />
+        <circle cx="169" cy="140" r="4" fill="#d97706" />
+
+        <!-- Axis labels -->
+        <text x="56" y="186" font-size="12" font-weight="700" text-anchor="end" fill="#1e4e8c">v₀</text>
+        <text x="56" y="102" font-size="12" font-weight="700" text-anchor="end" fill="#1e4e8c">v</text>
+        <text x="274" y="268" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">t</text>
+        <text x="169" y="268" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">t/2</text>
+
+        <!-- Area and slope annotations -->
+        <text x="169" y="222" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">직사각형 넓이 = v₀t</text>
+        <text x="215" y="160" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">삼각형 = ½at²</text>
+        <text x="282" y="144" font-size="11" font-weight="700" fill="#166534">Δv = at</text>
+        <text x="150" y="114" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">기울기 = Δv/t = a</text>
+        <text x="180" y="294" font-size="11.5" text-anchor="middle" fill="#334155">전체 넓이 s = v₀t + ½at² = <tspan font-weight="700" fill="#b45309">v̄·t (중간 시각 속도)</tspan></text>
+
+        <!-- Right panel: Direction reversal -->
+        <rect x="356" y="42" width="328" height="262" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="520" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#991b1b">(나) 감속 후 운동 방향 전환 (a &lt; 0)</text>
+
+        <!-- Positive & negative areas -->
+        <polygon points="404,174 404,96 524,174" fill="rgba(37,99,235,0.18)" />
+        <polygon points="524,174 624,174 624,239" fill="rgba(220,38,38,0.18)" />
+
+        <!-- Axes -->
+        <line x1="404" y1="174" x2="658" y2="174" stroke="#334155" stroke-width="2" />
+        <polygon points="662,174 653,169 653,179" fill="#334155" />
+        <line x1="404" y1="264" x2="404" y2="82" stroke="#334155" stroke-width="2" />
+        <polygon points="404,78 399,87 409,87" fill="#334155" />
+        <text x="660" y="192" font-size="12" font-weight="700" text-anchor="end" fill="#334155">t</text>
+        <text x="394" y="88" font-size="12" font-weight="700" text-anchor="end" fill="#334155">v</text>
+        <text x="394" y="178" font-size="11" text-anchor="end" fill="#475569">0</text>
+
+        <!-- Velocity line crossing zero -->
+        <line x1="404" y1="96" x2="624" y2="239" stroke="#dc2626" stroke-width="3" />
+        <circle cx="524" cy="174" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="624" y1="174" x2="624" y2="239" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
+
+        <!-- Annotations -->
+        <text x="396" y="100" font-size="11.5" font-weight="700" text-anchor="end" fill="#1d4ed8">+v₀</text>
+        <text x="448" y="154" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">+S₁</text>
+        <text x="590" y="200" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">-S₂</text>
+        <text x="530" y="122" font-size="11" font-weight="700" fill="#991b1b">v = 0 (방향 전환!)</text>
+        <line x1="538" y1="128" x2="526" y2="167" stroke="#991b1b" stroke-width="1.3" />
+        <text x="524" y="191" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">t₁</text>
+        <text x="624" y="166" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">t₂</text>
+        <text x="520" y="268" font-size="11.5" text-anchor="middle" fill="#1e293b"><tspan font-weight="700" fill="#1e40af">변위</tspan> Δx = S₁ - S₂  |  <tspan font-weight="700" fill="#991b1b">이동 거리</tspan> s = S₁ + S₂</text>
+        <text x="520" y="290" font-size="11" text-anchor="middle" fill="#475569">t &gt; t₁ 구간: v &lt; 0, a &lt; 0 (부호 일치 → 반대 방향 가속!)</text>
+      </svg>
+      <div class="caption">\(v\text{-}t\) 그래프의 기울기는 가속도, 시간축과 둘러싸인 넓이는 변위이다. 그래프가 시간축을 가로지르는 순간(\(v = 0\)) 운동 방향이 반대로 바뀌며, 시간축 아래 넓이는 음의 변위를 뜻한다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 자동차 정지 거리(교통안전)와 연직 상방 투사 운동</strong>
+      <p>
+        <strong>(1)</strong> 직선 도로를 \(v_0 = 20\text{ m/s}\) (\(72\text{ km/h}\))로 달리던 자동차의 운전자가 장애물을 발견하고 반응 시간 \(t_r = 0.5\text{ s}\) 뒤에 브레이크를 밟아 크기 \(a = 5\text{ m/s}^2\)의 일정한 가속도로 감속하여 정지했다. 정지 거리(공주 거리 + 제동 거리)를 구하고, 처음 속력이 2배(\(40\text{ m/s}\))가 되면 제동 거리가 몇 배가 되는지 구하시오.
+      </p>
+      <ol>
+        <li><strong>공주 거리(반응 시간 동안 등속 운동)</strong>: \(s_1 = v_0 t_r = 20 \times 0.5 = 10\text{ m}\).</li>
+        <li><strong>제동 거리(브레이크 감속 등가속도 운동)</strong>: \(v = 0,\; a = -5\text{ m/s}^2\)를 \(2as_2 = v^2 - v_0^2\)에 대입하면
+          $$2(-5)s_2 = 0^2 - 20^2 \implies s_2 = \frac{400}{10} = 40\text{ m}$$</li>
+        <li><strong>전체 정지 거리</strong>: \(s_{\text{총}} = s_1 + s_2 = 10 + 40 = 50\text{ m}\).</li>
+        <li><strong>속력 2배 효과</strong>: 제동 거리 \(s_2 = \frac{v_0^2}{2|a|} \propto v_0^2\)이므로, 처음 속력이 2배가 되면 제동 거리는 <strong>4배(\(160\text{ m}\))</strong>로 급증합니다! (도심 제한속도를 \(60\text{ km/h} \to 50\text{ km/h}\)로 낮추는 안전속도 5030 정책의 물리적 근거!)</li>
+      </ol>
+      <p>
+        <strong>(2)</strong> 지면에서 공을 연직 위쪽으로 \(v_0 = 20\text{ m/s}\)로 던졌을 때(\(g = 10\text{ m/s}^2\)), \(3\text{ s}\) 후 공의 속도, 변위, 이동 거리를 구하시오.
+      </p>
+      <ol>
+        <li>위쪽을 \((+)\)로 잡으면 \(a = -10\text{ m/s}^2\). 최고점 도달 시각은 \(v = 20 - 10t_1 = 0 \Rightarrow t_1 = 2\text{ s}\), 최고 높이 \(h_{\max} = \frac{20+0}{2}\times 2 = 20\text{ m}\).</li>
+        <li>\(t = 3\text{ s}\)일 때 속도 \(v = 20 - 10(3) = -10\text{ m/s}\) (아래쪽 \(10\text{ m/s}\)), 변위 \(\Delta y = 20(3) + \frac{1}{2}(-10)(3^2) = 60 - 45 = +15\text{ m}\) (지면 위 \(15\text{ m}\)).</li>
+        <li>이동 거리 \(s\): 상승 \(20\text{ m}\) + \(2\sim 3\text{ s}\) 하강 \(5\text{ m}\) = <strong>\(25\text{ m}\)</strong> (변위 \(15\text{ m}\)와 구별!).</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 운동학 3대 그래프 해석과 등가속도 공식(평균 속도 활용) 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "운동장 400 m 트랙을 정확히 한 바퀴 돌아 제자리에 50초 만에 들어온 육상 선수의 평균 속력은 8 m/s이지만, 평균 속도는 얼마일까요?" ② "자동차가 후진 기어를 넣고 점점 빠르게 뒤로 가고 있습니다. 가속도 부호는 음수(-)인데 속력은 빨라지고 있습니다. 가속도가 음수이면 항상 느려지는 걸까요?" ③ "제한 속도가 30 km/h인 스쿨존에서 60 km/h로 두 배 빠르게 달리면 브레이크를 밟고 멈추는 제동 거리는 두 배만 늘어날까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>등가속도 3공식을 맹목적으로 암기하다가 기호를 잘못 대입하거나, 모든 운동에 \(s = vt\)를 써 버림</em> → 등가속도 공식은 오직 <strong>가속도 \(a\)가 일정할 때만</strong> 성립함을 강조하고, 암기보다 <strong>"\(v\text{-}t\) 그래프를 먼저 스케치하고 넓이(사다리꼴)와 기울기로 푸는 습관"</strong>을 들이면 공식 혼동이 80% 이상 사라집니다. ② <em>\(x\text{-}t\) 그래프가 꺾이거나 휘어진 모양을 물체의 실제 이동 경로(궤적)로 착각함</em> → 1차원 직선 운동에서 \(x\text{-}t\) 포물선은 산을 넘고 있는 것이 아니라 직선 위를 앞으로 갔다가 뒤로 돌아오는 운동임을 교실 앞 직선 걸음 시범과 실시간 초음파 운동 센서 그래프로 동시에 보여 줍니다. ③ <em>\(a\text{-}t\) 그래프의 넓이를 곧바로 나중 속도 \(v\)로 읽음</em> → 넓이는 <strong>속도 변화량 \(\Delta v\)</strong>이므로 반드시 <strong>처음 속도 \(v_0\)를 더해 \(v = v_0 + \Delta v\)</strong>로 계산하게 반복 훈련합니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판 상단에 <strong>\([x\text{-}t] \xrightarrow{\text{기울기}} [v\text{-}t] \xrightarrow{\text{기울기}} [a\text{-}t]\)</strong>와 아래 방향 역화살표 <strong>\([a\text{-}t] \xrightarrow{\text{넓이}=\Delta v} [v\text{-}t] \xrightarrow{\text{넓이}=\Delta x} [x\text{-}t]\)</strong> 변환 사다리를 고정 판서합니다. 실험은 <strong>스마트폰 슬로모션 촬영 + Tracker 영상 분석(또는 빗면 수레 + 초음파 거리 센서)</strong>으로 등가속도 운동의 \(x\text{-}t\) 포물선과 \(v\text{-}t\) 직선을 직접 뽑아내고, 연속 시간 간격(\(1\text{ s}, 2\text{ s}, 3\text{ s}\)) 이동 거리 비가 <strong>\(1 : 3 : 5\)</strong>(갈릴레이 홀수 법칙)임을 확인시킵니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3 <em>자유 낙하와 등속 운동</em>에서 다룬 \(v\text{-}t\) 그래프를 일반화된 등가속도 직선 운동으로 통합하는 단계입니다. 수학 Ⅱ <em>다항함수의 미분법·정적분(속도와 거리)</em>과 완벽히 동형이며, 바로 뒤 <em>뉴턴 제2법칙(\(a = F/m\))</em> 및 <em>일-운동에너지 정리(\(2as = v^2 - v_0^2\)에 \(\frac{1}{2}m\) 곱하기!)</em>로 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·모의고사 킬러 단골은 <strong>"구간 평균 속도 \(\bar{v} = \frac{v_0 + v}{2}\) = 구간 중앙 시각의 순간 속도"</strong>를 써서 복잡한 연립방정식 없이 10초 만에 \(a\)를 구하는 문제와, <strong>\(v\text{-}t\) 그래프가 시간축을 통과할 때 변위 vs 이동 거리 구분</strong>입니다. 또한 2022 개정 성취기준 <var>12물리01-02</var>가 명시적으로 요구하는 <strong>교통안전(공주 거리 + 제동 거리 \(\propto v_0^2\), 빗길 마찰 계수 저하에 따른 \(|a|\) 감소)</strong> 탐구 논술 평가를 꼭 포함하세요.</li>
+      </ul>
+    </details>
+
+    <h2>자유물체도(FBD)와 뉴턴의 운동 법칙</h2>
+    <p>
+      운동학이 "어떻게 움직이는가"를 서술했다면, 동역학(뉴턴 역학)은 <strong>"왜 그렇게 움직이는가"</strong>를 <strong>힘(Force)</strong>으로 설명합니다.
+      힘은 물체의 모양이나 운동 상태(속도의 크기 또는 방향)를 변화시키는 원인으로, 크기·방향·작용점을 가진 벡터량이며 SI 단위는 \(\text{N}\) (\(1\text{ N} = 1\text{ kg}\cdot\text{m/s}^2\))입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 법칙 · 뉴턴의 운동 3법칙</strong>
+      <ol>
+        <li><strong>제1법칙 (관성의 법칙)</strong>: 물체에 작용하는 알짜힘(합력)이 \(0\)이면(\(\sum \vec{F} = \vec{0}\)), 정지한 물체는 계속 정지해 있고 운동하던 물체는 원래의 속도로 <strong>등속 직선 운동</strong>을 계속한다. 관성의 크기는 오직 <strong>질량(\(m\))</strong>에만 비례한다.</li>
+        <li><strong>제2법칙 (가속도의 법칙)</strong>: 물체의 가속도 \(\vec{a}\)는 물체에 작용하는 알짜힘 \(\sum \vec{F}\)에 비례하고 질량 \(m\)에 반비례한다.
+          $$\vec{a} = \frac{\sum \vec{F}}{m} \iff \sum \vec{F} = m\vec{a}$$</li>
+        <li><strong>제3법칙 (작용-반작용의 법칙)</strong>: 물체 \(A\)가 물체 \(B\)에 힘 \(\vec{F}_{A \to B}\)를 작용하면, 동시에 물체 \(B\)도 물체 \(A\)에 크기가 같고 방향이 반대인 힘 \(\vec{F}_{B \to A}\)를 작용한다.
+          $$\vec{F}_{A \to B} = -\vec{F}_{B \to A}$$</li>
+      </ol>
+    </div>
+
+    <h3>자유물체도(Free-Body Diagram, FBD) 작성 4단계 표준 절차</h3>
+    <p>
+      역학 문제 풀이의 성패는 식을 세우기 전 <strong>자유물체도(FBD)</strong>를 얼마나 정확히 그리느냐에 달려 있습니다.
+    </p>
+    <ol>
+      <li><strong>관심 물체(계) 분리</strong>: 분석 대상 물체 하나(또는 묶인 계 전체)를 주변 환경으로부터 마음속으로 잘라내어 점이나 상자로 그립니다.</li>
+      <li><strong>'그 물체가 받는 힘'만 모두 표시</strong>: 물체가 남에게 <em>가하는</em> 힘은 절대 그리지 않습니다! ① <strong>원격력</strong>(지구가 당기는 중력 \(mg\), 전기력·자기력) → ② <strong>접촉력</strong>(접촉면이 수직으로 미는 수직항력 \(N\), 실이 잡아당기는 장력 \(T\), 접촉면에 나란한 마찰력 \(f\), 용수철 탄성력 \(kx\)) 순으로 빠짐없이 화살표를 그립니다.</li>
+      <li><strong>좌표축 설정</strong>: 예상 가속도 방향을 \(+x\)축, 그에 수직한 방향을 \(y\)축으로 잡습니다(빗면에서는 빗면 나란한 축과 수직 축이 압도적으로 유리합니다!).</li>
+      <li><strong>성분 분해 및 운동 방정식 수립</strong>: 각 축별로 \(\sum F_x = ma_x\), \(\sum F_y = ma_y\)를 세웁니다.</li>
+    </ol>
+
+    <h3>힘의 평형 vs 작용-반작용 완벽 구분 (물리학 1순위 개념 분기점)</h3>
+    <p>
+      두 힘의 크기가 같고 방향이 반대라는 겉모습 때문에 학생들이 가장 자주 혼동하는 두 개념은 <strong>"힘을 받는 주체(작용점)가 몇 개인가?"</strong>로 단칼에 갈라집니다.
+      예를 들어 수평 책상 위에 질량 \(m\)인 책이 정지해 있을 때, 지구가 책을 당기는 중력(\(F_1\)), 책상이 책을 떠받치는 수직항력(\(F_2\)), 책이 책상을 누르는 힘(\(F_3\)), 책이 지구를 당기는 만유인력(\(F_4\))을 살펴봅시다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>힘의 평형과 작용-반작용의 결정적 차이 비교</caption>
+      <thead>
+        <tr>
+          <th>비교 기준</th>
+          <th>힘의 평형 (Equilibrium)</th>
+          <th>작용-반작용 (Action-Reaction)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>작용 대상(작용점)</strong></td>
+          <td><strong>한 물체</strong>에 동시에 작용하는 두 힘</td>
+          <td><strong>서로 다른 두 물체</strong>에 각각 하나씩 작용하는 두 힘</td>
+        </tr>
+        <tr>
+          <td><strong>주어·목적어 구조</strong></td>
+          <td>"\(B\)가 <strong>\(A\)를</strong>" &amp; "\(C\)가 <strong>\(A\)를</strong>" (목적어가 같음!)</td>
+          <td>"<strong>\(A\)가 \(B\)를</strong>" &amp; "<strong>\(B\)가 \(A\)를</strong>" (주어와 목적어가 맞바뀜!)</td>
+        </tr>
+        <tr>
+          <td><strong>두 힘의 합성 여부</strong></td>
+          <td>같은 물체에 작용하므로 <strong>합성 가능</strong> (\(\vec{F}_1 + \vec{F}_2 = \vec{0}\))</td>
+          <td>작용 대상이 다르므로 <strong>절대 합성(상쇄) 불가!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>힘의 종류 및 성립 조건</strong></td>
+          <td>서로 다른 종류의 힘도 가능(예: 중력과 수직항력). <strong>가속 중이면 깨질 수 있음</strong>(엘리베이터 가속 시 \(N \neq mg\))</td>
+          <td>항상 <strong>같은 종류의 상호작용</strong>(중력↔중력, 접촉력↔접촉력). 정지·가속·충돌 여부와 무관하게 <strong>언제나 절대 성립!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>책상 위 책 예시</strong></td>
+          <td>지구가 책을 당기는 중력(\(F_1\)) ↔ 책상이 책을 미는 수직항력(\(F_2\))</td>
+          <td>① 책상이 책을 미는 힘(\(F_2\)) ↔ 책이 책상을 누르는 힘(\(F_3\))<br>② 지구가 책을 당기는 힘(\(F_1\)) ↔ 책이 지구를 당기는 힘(\(F_4\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>알짜힘·돌림힘 평형과 구조물의 안정성 (<var>12물리01-01</var> 연계)</h3>
+    <p>
+      2022 개정 《물리학》의 첫 성취기준(<var>12물리01-01</var>)은 점입자를 넘어 크기와 모양이 있는 물체(강체)가 쓰러지거나 회전하지 않고 정지 상태를 유지하는 조건을 다룹니다.
+      회전축으로부터 작용점까지의 거리(지렛대 팔) \(r\)에 수직인 힘 성분 \(F\sin\theta\)가 물체를 회전시키는 능력을 <strong>돌림힘(토크, torque)</strong> \(\tau = r F \sin\theta\) (단위: \(\text{N}\cdot\text{m}\))이라 합니다.
+    </p>
+    <ul>
+      <li><strong>강체의 역학적 평형 2조건</strong>: ① 병진 평형(알짜힘 = 0): \(\sum \vec{F} = \vec{0}\), ② 회전 평형(알짜 돌림힘 = 0): \(\sum \tau = \sum \tau_{\text{반시계}} - \sum \tau_{\text{시계}} = 0\).</li>
+      <li><strong>구조물의 안정성</strong>: 시소·타워크레인·교량 등이 넘어지지 않으려면 <strong>무게중심에서 내린 연직선이 받침면(바닥 접촉 영역) 내부</strong>에 놓여야 하며, 무게중심이 낮고 바닥 면적이 넓을수록 안정성이 높아집니다.</li>
+    </ul>
+
+    <h2>연결된 물체와 빗면의 계(System) 풀이 전략</h2>
+    <p>
+      실이나 막대로 연결되어 함께 움직이는 여러 물체(두 상자, 도르래, 빗면 연결계)는 모든 물체가 <strong>같은 크기의 가속도 \(a\)</strong>로 움직입니다(팽팽한 실이 늘어나지 않는 이상적 조건).
+      개별 방정식을 일일이 연립하기보다 <strong>① 전체 계(System)로 공통 가속도 \(a\) 산출 → ② 개별 물체 FBD로 내력(장력 \(T\) 또는 접촉력 \(f\)) 산출</strong>의 2단계 전략을 쓰면 계산이 절반 이하로 줄어듭니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 풀이 알고리즘 · 연결 물체 2단계 계(System) 분석법</strong>
+      <ol>
+        <li><strong>1단계 (전체 계 하나로 묶기)</strong>: 물체 \(A, B\)와 실을 하나의 전체 계(총질량 \(M = m_A + m_B\))로 봅니다. 실의 양쪽 끝 장력 \(T\)는 계 내부의 작용-반작용 쌍이므로 합하면 자동으로 상쇄(\(+T - T = 0\))됩니다! 따라서 전체 계를 가속시키는 <strong>외력만의 알짜합</strong>으로 공통 가속도 \(a\)를 바로 구합니다.
+          $$a = \frac{\sum F_{\text{외력, 운동방향}}}{m_A + m_B}$$</li>
+        <li><strong>2단계 (개별 물체 하나만 떼어내기)</strong>: 1단계에서 구한 \(a\)를 알기 때문에, 힘이 가장 적게 작용하는 물체 하나(\(A\) 또는 \(B\))의 FBD에 \(\sum F_i = m_i a\)를 적용하면 장력 \(T\)가 1줄로 풀립니다!</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>대표 3대 연결 물체 및 빗면 유형별 가속도(\(a\))와 장력(\(T\)) 공식 요약 (마찰·도르래 질량 무시)</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>계 외력 합 (\(\sum F_{\text{외}}\))</th>
+          <th>공통 가속도 (\(a\))</th>
+          <th>장력(\(T\)) 또는 상호 접촉력(\(f\))</th>
+          <th>핵심 물리적 통찰</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>수평면 두 물체</strong><br>(오른쪽 힘 \(F\)로 당김·밈)</td>
+          <td>\(F\)</td>
+          <td>\(a = \dfrac{F}{m_A + m_B}\)</td>
+          <td>뒤 물체(\(m_A\))만 끌 때:<br>\(T = m_A a = \dfrac{m_A}{m_A + m_B}F\)</td>
+          <td>외력 \(F\)가 두 물체의 <strong>질량비(\(m_A : m_B\))</strong>대로 알짜힘을 분배함!</td>
+        </tr>
+        <tr>
+          <td><strong>수평면(\(A\)) + 도르래 + 매달린(\(B\))</strong></td>
+          <td>\(m_B g\)</td>
+          <td>\(a = \dfrac{m_B}{m_A + m_B}g\)</td>
+          <td>\(T = m_A a = \dfrac{m_A m_B}{m_A + m_B}g\)</td>
+          <td>항상 \(a &lt; g\)이고, \(T = m_B(g - a) &lt; m_B g\)! (정지 시 \(T = m_B g\)와 대조!)</td>
+        </tr>
+        <tr>
+          <td><strong>고정 도르래 양쪽 매달림</strong><br>(애트우드 기계, \(m_B &gt; m_A\))</td>
+          <td>\((m_B - m_A)g\)</td>
+          <td>\(a = \dfrac{m_B - m_A}{m_A + m_B}g\)</td>
+          <td>\(T = \dfrac{2 m_A m_B}{m_A + m_B}g\)</td>
+          <td>가벼운 \(A\)는 \(T &gt; m_A g\), 무거운 \(B\)는 \(T &lt; m_B g\) (\(m_A g &lt; T &lt; m_B g\))!</td>
+        </tr>
+        <tr>
+          <td><strong>마찰 없는 경사각 \(\theta\) 빗면</strong><br>(단일 물체 \(m\))</td>
+          <td>\(mg\sin\theta\)</td>
+          <td>\(a = g\sin\theta\)</td>
+          <td>수직항력 \(N = mg\cos\theta\)</td>
+          <td>빗면 가속도는 <strong>질량 \(m\)과 무관</strong>하며 경사각 \(\theta\)에만 의존!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 325" width="700" height="325" role="img" aria-label="고정 도르래로 연결된 두 물체의 전체 계와 개별 자유물체도 FBD">
+        <rect x="0" y="0" width="700" height="325" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">도르래 연결 물체의 2단계 계(System) 풀이: 전체 계로 a 구하고, 개별 FBD로 장력 T 구하기</text>
+
+        <!-- Left panel: Whole System -->
+        <rect x="16" y="42" width="356" height="268" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="194" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">1단계: 전체 계 (m_A + m_B) 설정</text>
+
+        <!-- Table -->
+        <rect x="36" y="156" width="234" height="130" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+        <line x1="36" y1="156" x2="270" y2="156" stroke="#475569" stroke-width="2.5" />
+        <text x="148" y="182" font-size="11" text-anchor="middle" fill="#475569">마찰 없는 수평면</text>
+
+        <!-- Pulley -->
+        <line x1="270" y1="156" x2="288" y2="138" stroke="#475569" stroke-width="3" />
+        <circle cx="288" cy="138" r="14" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+        <circle cx="288" cy="138" r="3.5" fill="#334155" />
+
+        <!-- String -->
+        <line x1="154" y1="124" x2="288" y2="124" stroke="#0f172a" stroke-width="2" />
+        <line x1="302" y1="138" x2="302" y2="210" stroke="#0f172a" stroke-width="2" />
+
+        <!-- Block A -->
+        <rect x="94" y="106" width="60" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" rx="4" />
+        <text x="124" y="128" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">A</text>
+        <text x="124" y="145" font-size="11" text-anchor="middle" fill="#1e3a8a">m_A</text>
+
+        <!-- Block B -->
+        <rect x="276" y="210" width="52" height="46" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="4" />
+        <text x="302" y="230" font-size="12.5" font-weight="700" text-anchor="middle" fill="#991b1b">B</text>
+        <text x="302" y="246" font-size="11" text-anchor="middle" fill="#991b1b">m_B</text>
+
+        <!-- Dashed system boundary -->
+        <path d="M 86 96 L 296 96 Q 338 96 338 138 L 338 264 L 266 264 L 266 164 L 86 164 Z" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6,4" />
+        <text x="190" y="90" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">전체 계 (장력 T는 내력 → 상쇄!)</text>
+
+        <!-- External driving force m_B g -->
+        <line x1="302" y1="256" x2="302" y2="294" stroke="#dc2626" stroke-width="2.6" />
+        <polygon points="302,300 296,290 308,290" fill="#dc2626" />
+        <text x="314" y="287" font-size="12" font-weight="700" fill="#dc2626">m_B g</text>
+
+        <!-- Acceleration arrows -->
+        <line x1="168" y1="112" x2="212" y2="112" stroke="#16a34a" stroke-width="2.2" />
+        <polygon points="218,112 208,107 208,117" fill="#16a34a" />
+        <text x="190" y="106" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">a</text>
+
+        <line x1="348" y1="176" x2="348" y2="216" stroke="#16a34a" stroke-width="2.2" />
+        <polygon points="348,222 343,212 353,212" fill="#16a34a" />
+        <text x="360" y="202" font-size="11" font-weight="700" fill="#166534">a</text>
+
+        <!-- Equation box inside left -->
+        <rect x="48" y="206" width="206" height="66" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="5" />
+        <text x="151" y="227" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">외력 합 = (m_A + m_B)a</text>
+        <text x="151" y="246" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">a = m_B g / (m_A + m_B)</text>
+        <text x="151" y="263" font-size="10.5" text-anchor="middle" fill="#64748b">(수직항력 N과 m_A g는 수직 평형)</text>
+
+        <!-- Right panel: Individual FBDs -->
+        <rect x="384" y="42" width="300" height="268" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="534" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#991b1b">2단계: 개별 자유물체도(FBD)로 T 계산</text>
+
+        <!-- FBD A -->
+        <text x="458" y="90" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">[물체 A의 FBD]</text>
+        <rect x="434" y="138" width="48" height="40" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" rx="4" />
+        <text x="458" y="163" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">A</text>
+        <!-- N up -->
+        <line x1="458" y1="138" x2="458" y2="104" stroke="#64748b" stroke-width="2" />
+        <polygon points="458,98 453,107 463,107" fill="#64748b" />
+        <text x="468" y="114" font-size="11" font-weight="700" fill="#475569">N</text>
+        <!-- m_A g down -->
+        <line x1="458" y1="178" x2="458" y2="212" stroke="#64748b" stroke-width="2" />
+        <polygon points="458,218 453,209 463,209" fill="#64748b" />
+        <text x="468" y="212" font-size="11" font-weight="700" fill="#475569">m_A g</text>
+        <!-- T right -->
+        <line x1="482" y1="158" x2="526" y2="158" stroke="#d97706" stroke-width="2.6" />
+        <polygon points="532,158 522,153 522,163" fill="#d97706" />
+        <text x="510" y="148" font-size="12" font-weight="700" fill="#b45309">T</text>
+        <text x="458" y="246" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">T = m_A a</text>
+        <text x="458" y="264" font-size="10.5" text-anchor="middle" fill="#475569">N = m_A g (평형)</text>
+
+        <!-- Divider -->
+        <line x1="544" y1="86" x2="544" y2="288" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3" />
+
+        <!-- FBD B -->
+        <text x="614" y="90" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">[물체 B의 FBD]</text>
+        <rect x="590" y="144" width="48" height="40" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="4" />
+        <text x="614" y="169" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">B</text>
+        <!-- T up (shorter than m_B g!) -->
+        <line x1="614" y1="144" x2="614" y2="114" stroke="#d97706" stroke-width="2.6" />
+        <polygon points="614,108 609,117 619,117" fill="#d97706" />
+        <text x="626" y="122" font-size="12" font-weight="700" fill="#b45309">T</text>
+        <!-- m_B g down (longer!) -->
+        <line x1="614" y1="184" x2="614" y2="230" stroke="#dc2626" stroke-width="2.6" />
+        <polygon points="614,236 609,227 619,227" fill="#dc2626" />
+        <text x="626" y="222" font-size="11.5" font-weight="700" fill="#dc2626">m_B g</text>
+        <text x="614" y="258" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">m_B g - T = m_B a</text>
+        <text x="614" y="276" font-size="10.5" text-anchor="middle" fill="#b45309">⇒ T &lt; m_B g (핵심!)</text>
+
+        <text x="534" y="300" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">실의 양쪽 장력 T의 크기는 동일 (질량 없는 실·마찰 없는 도르래)</text>
+      </svg>
+      <div class="caption">도르래로 연결된 두 물체는 전체 계(1단계)로 장력을 소거해 공통 가속도 \(a\)를 먼저 구하고, 개별 자유물체도(2단계)로 장력 \(T\)를 산출한다. 가속 하강 중인 \(B\)의 장력 \(T\)는 항상 무게 \(m_B g\)보다 작다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 경사각 \(30^\circ\) 빗면과 도르래 연결 물체 (실 끊어짐 포함)</strong>
+      <p>
+        경사각 \(\theta = 30^\circ\)인 마찰 없는 빗면에 놓인 질량 \(m_A = 4\text{ kg}\)인 물체 \(A\)와 도르래 너머로 연직 매달린 질량 \(m_B = 6\text{ kg}\)인 물체 \(B\)를 가벼운 실로 연결하고 가만히 놓았다(\(g = 10\text{ m/s}^2\), \(\sin 30^\circ = \frac{1}{2}\)).
+        <strong>(1)</strong> 두 물체의 가속도 크기 \(a\)와 실의 장력 \(T\)를 구하시오.
+        <strong>(2)</strong> 출발 후 \(2\text{ s}\) 만에 실이 끊어졌다면, 그 직후 \(A\)가 빗면 위쪽으로 더 올라가는 거리를 구하시오.
+      </p>
+      <ol>
+        <li><strong>외력 비교 및 방향 판정</strong>: \(B\)를 아래로 당기는 중력은 \(m_B g = 60\text{ N}\), \(A\)를 빗면 아래로 당기는 중력 성분은 \(m_A g \sin 30^\circ = 4 \times 10 \times \frac{1}{2} = 20\text{ N}\). \(60\text{ N} &gt; 20\text{ N}\)이므로 \(B\)는 아래로, \(A\)는 빗면 위쪽으로 가속합니다.</li>
+        <li><strong>1단계 (전체 계 가속도)</strong>:
+          $$a = \frac{m_B g - m_A g \sin 30^\circ}{m_A + m_B} = \frac{60 - 20}{4 + 6} = \frac{40}{10} = 4\text{ m/s}^2$$</li>
+        <li><strong>2단계 (장력 \(T\))</strong>: \(B\)의 FBD에서 \(m_B g - T = m_B a \implies T = 60 - 6(4) = 36\text{ N}\). (검산 — \(A\)의 FBD: \(T - 20 = 4(4) \Rightarrow T = 36\text{ N}\) 일치!)</li>
+        <li><strong>실 끊어진 직후 \(A\)의 추가 상승 거리</strong>: \(t = 2\text{ s}\)일 때 \(A\)의 속력은 \(v_1 = at = 4 \times 2 = 8\text{ m/s}\) (빗면 위쪽). 실이 끊어지면 장력 \(T=0\)이 되고 빗면 아래 방향 중력 성분만 남으므로 새 가속도는 \(a' = -g\sin 30^\circ = -5\text{ m/s}^2\). 정지(\(v=0\))까지 거리 \(d\)는
+          $$2(-5)d = 0^2 - 8^2 \implies d = 6.4\text{ m}$$</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 자유물체도(FBD), 힘의 평형 vs 작용-반작용, 연결 물체 계 풀이 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "모기 한 마리가 고속도로를 달리는 시속 100 km 대형 트럭의 앞유리에 부딪혔습니다. 트럭이 모기에 가한 힘과 모기가 트럭에 가한 힘 중 어느 쪽이 더 클까요?" ② "도르래에 매달린 6 kg 추가 아래로 가속하며 내려가고 있습니다. 이때 실에 매달린 용수철저울 눈금은 60 N일까요, 60 N보다 작을까요?" ③ "작용과 반작용은 크기가 같고 방향이 반대인데, 그럼 말이 마차를 끌 때 마차도 말을 똑같은 힘으로 뒤로 당기니까 영원히 못 움직여야 하는 것 아닐까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>트럭이 모기에 훨씬 큰 힘을 가한다(작용-반작용 부정)</em> → 두 물체가 주고받는 <strong>힘의 크기는 완벽히 같고</strong>, 결과(가속도 \(a = F/m\))가 극단적으로 다른 이유는 <strong>질량 \(m\)의 차이</strong> 때문임을 수식으로 즉석 해소합니다! ② <em>말과 마차의 패러독스(작용-반작용을 같은 물체에 합성해 버리는 오류)</em> → <strong>마차만의 FBD</strong>를 칠판에 그려 "마차를 앞으로 끄는 것은 말이 마차를 당기는 힘이고, 마차가 말을 당기는 반작용은 '말'에게 작용하므로 마차의 운동 방정식에 넣으면 안 된다(말은 발로 땅을 밀어 땅으로부터 받는 정지마찰력으로 전진!)"고 FBD의 위력을 체험시킵니다. ③ <em>도르래 매달린 추의 장력을 습관적으로 \(T = mg\)로 놓는 오류</em> → "만약 \(T = mg\)라면 알짜힘이 \(0\)이므로 추는 가속하지 못하고 정지하거나 등속 운동해야 한다! 아래로 가속하므로 반드시 \(mg &gt; T\)"임을 부등호로 못 박습니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>'주어-목적어 바꾸기 테스트'</strong>를 도입합니다: 어떤 힘 "\(X\)가 \(Y\)를 당기는 힘"의 반작용을 찾을 때는 무조건 단어 순서만 뒤집어 "\(Y\)가 \(X\)를 당기는 힘"으로 기계적으로 쓰게 하면 평형과 작용-반작용을 100% 구별합니다. 실험으로는 <strong>힘 센서(또는 용수철저울) 2개를 서로 걸고</strong> 정지·가속·밀기·당기기 모든 상황에서 두 그래프가 정확히 거울 대칭(\(F_1 = -F_2\))으로 겹치는 것을 실시간 투사하면 교실의 오개념이 단번에 정리됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1 <em>힘의 평형</em>과 고1 통합과학 <em>관성</em>을 3대 운동 법칙으로 완결하는 핵심 절이며, 바로 다음 장 <em>운동량 보존 법칙(작용-반작용으로 유도)</em>과 <em>연결 계의 역학적 에너지 보존</em>, 진로 선택 <em>역학과 에너지(2차원 원운동·포물선·관성력)</em>의 모든 방정식이 이 FBD 절차에서 출발합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수행평가에서는 <strong>① 실이 끊어진 직후의 가속도·장력 변화 추적</strong>, <strong>② 엘리베이터 내부 체중계 눈금(수직항력 \(N = m(g \pm a)\)) 해석</strong>, <strong>③ 2022 개정 <var>12물리01-01</var> 돌림힘 평형(받침대 두 개 위 막대의 수직항력 분배)</strong>이 핵심입니다. 서술형 채점 시 "정답 숫자만 맞는 것"보다 <strong>자유물체도 화살표 정확성(작용 대상·힘 이름·길이 비)</strong>에 배점을 부여하면 학생들의 물리적 사고력이 급성장합니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2장: 운동량과 충격량 -->
+    <!-- ===================================================================== -->
+    <h1>운동량과 충격량</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12물리01-03</var></span>
+      <ul>
+        <li><strong>앞 장(뉴턴 제2·3법칙)</strong>: \(\vec{F} = m\vec{a} = m\frac{\Delta\vec{v}}{\Delta t}\)와 작용-반작용(\(\vec{F}_{A \to B} = -\vec{F}_{B \to A}\))이 운동량·충격량과 운동량 보존 법칙의 직접적 출발점입니다.</li>
+        <li><strong>고1 통합과학1 역학적 시스템</strong>: 운동량 \(p = mv\), 충격량 \(I = F\Delta t = \Delta p\), 달걀 낙하·에어백의 충돌 시간 연장 원리를 정량적 벡터 연산과 충돌·폭발 보존 법칙으로 확장합니다.</li>
+      </ul>
+    </div>
+
+    <h2>운동량, 충격량과 F-t 그래프 해석</h2>
+    <p>
+      똑같은 속력으로 달려오더라도 탁구공은 손바닥으로 가볍게 멈출 수 있지만, 화물 트럭은 거대한 제동력이 필요합니다.
+      물체의 운동 상태를 유지하려는 역학적 위력을 정량화한 물리량이 <strong>운동량(momentum)</strong>이며, 힘이 일정 시간 동안 물체에 작용하여 누적된 효과가 <strong>충격량(impulse)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 운동량, 충격량 및 충격량-운동량 정리</strong>
+      $$
+      \begin{aligned}
+      \text{운동량:}\quad &amp; \vec{p} = m\vec{v} \qquad (\text{단위: } \text{kg}\cdot\text{m/s},\;\text{속도와 같은 방향의 벡터}) \\
+      \text{충격량:}\quad &amp; \vec{I} = \vec{F}_{\text{평균}}\Delta t = \int_{t_1}^{t_2} \vec{F}(t)\,dt \qquad (\text{단위: } \text{N}\cdot\text{s} = \text{kg}\cdot\text{m/s},\;\text{힘과 같은 방향의 벡터}) \\
+      \text{충격량-운동량 정리:}\quad &amp; \vec{I} = \Delta \vec{p} = \vec{p}_{\text{나중}} - \vec{p}_{\text{처음}} = m\vec{v} - m\vec{v}_0
+      \end{aligned}
+      $$
+    </div>
+
+    <div class="proof-box">
+      <strong>원리 유도 · 뉴턴 제2법칙에서 충격량-운동량 정리 도출</strong>
+      <p>
+        질량 \(m\)이 일정한 물체에 시간 \(\Delta t\) 동안 평균 알짜힘 \(\vec{F}_{\text{평균}}\)이 작용하여 속도가 \(\vec{v}_0\)에서 \(\vec{v}\)로 변할 때, 뉴턴 제2법칙의 양변에 \(\Delta t\)를 곱합니다.
+      </p>
+      $$\vec{F}_{\text{평균}} = m\vec{a}_{\text{평균}} = m\frac{\vec{v} - \vec{v}_0}{\Delta t} = \frac{m\vec{v} - m\vec{v}_0}{\Delta t} = \frac{\Delta \vec{p}}{\Delta t} \implies \vec{F}_{\text{평균}}\Delta t = \Delta \vec{p}$$
+      <p>
+        힘이 시간에 따라 변하더라도 시간 간격을 미소 구간 \(dt\)로 잘게 나누어 합산하면, <strong>힘-시간(\(F\text{-}t\)) 그래프와 시간축 사이의 넓이</strong>가 곧 총 충격량 \(I\)이자 운동량 변화량 \(\Delta p\)가 됩니다. 또한 총 충격량 \(I\)를 접촉 시간 \(\Delta t\)로 나눈 값 \(F_{\text{평균}} = \frac{I}{\Delta t}\)이 충돌 과정의 평균 충격력입니다.
+      </p>
+    </div>
+
+    <div class="warn-box">
+      <strong>최다 실수 경고 · 벡터 부호 함정(벽 정지 vs 탄성 반사)과 차원 구분</strong>
+      <ul>
+        <li><strong>벽에 부딪혀 튕겨 나올 때 충격량은 2배!</strong>: 오른쪽(\(+\))으로 속력 \(v\)로 날아가던 질량 \(m\)인 공이 벽에 부딪혀 ① <em>그대로 정지</em>하면 \(\Delta p = 0 - (+mv) = -mv\) (크기 \(mv\))이지만, ② <em>같은 속력으로 반사(\(-v\))</em>하면 \(\Delta p = (-mv) - (+mv) = -2mv\)로 충격량 크기가 <strong>\(2mv\)</strong>(2배!)가 됩니다. 방향 부호를 생략하고 \(mv - mv = 0\)이라 쓰는 것이 시험 최다 오답입니다.</li>
+        <li><strong>충격량(\(F\Delta t\)) vs 일(\(Fs\))</strong>: 충격량은 힘의 <strong>시간</strong> 누적(\(\Delta p\), 벡터, \(\text{N}\cdot\text{s}\))이고, 일은 힘의 <strong>거리</strong> 누적(\(\Delta E_k\), 스칼라, \(\text{J} = \text{N}\cdot\text{m}\))입니다.</li>
+      </ul>
+    </div>
+
+    <h2>충돌 시간 연장과 안전장치·스포츠 원리</h2>
+    <p>
+      충격량-운동량 정리 \(I = F_{\text{평균}}\Delta t = \Delta p\)는 일상생활의 안전 공학과 스포츠 과학을 지배하는 두 가지 정반대 전략을 제시합니다.
+      <strong>"충돌 시간 \(\Delta t\)를 늘린다"</strong>는 동작은 같아 보이지만, 무엇이 일정한지에 따라 목적이 정반대로 갈립니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>충돌 시간(\(\Delta t\)) 연장 전략의 2가지 상반된 물리적 메커니즘 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>전략 ①: 충격량(\(I = \Delta p\)) 일정 → 충격력(\(F_{\text{평균}}\)) 감소</th>
+          <th>전략 ②: 힘(\(F\)) 유지·증대 → 충격량(\(I = \Delta p\)) 극대화</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>핵심 수식 관계</strong></td>
+          <td>\(I = \Delta p = \text{일정} \implies F_{\text{평균}} = \dfrac{I}{\Delta t} \propto \dfrac{1}{\Delta t}\)</td>
+          <td>\(F \approx \text{일정} \implies I = \Delta p = F\Delta t \propto \Delta t\)</td>
+        </tr>
+        <tr>
+          <td><strong>물리적 목표</strong></td>
+          <td>정지할 때까지의 운동량 변화는 정해져 있으므로, <strong>최대·평균 힘(파괴력)을 줄여 보호</strong></td>
+          <td>같은 힘으로 더 오래 밀어 주어 <strong>발사 속력·비거리(운동량 변화)를 극대화</strong></td>
+        </tr>
+        <tr>
+          <td><strong>\(F\text{-}t\) 그래프 특징</strong></td>
+          <td>곡선 아래 <strong>넓이(\(I\))는 동일</strong>하고, 폭(\(\Delta t\))은 넓어지며 높이(\(F\))는 낮아짐</td>
+          <td>높이(\(F\))를 유지한 채 폭(\(\Delta t\))이 길어져 <strong>넓이(\(I\)) 자체가 커짐</strong></td>
+        </tr>
+        <tr>
+          <td><strong>대표 실생활·스포츠 사례</strong></td>
+          <td>자동차 <strong>에어백·크럼플존(범퍼)</strong>, 포수가 공을 받으며 <strong>글러브를 뒤로 빼는 동작</strong>, 체육관 매트, 푹신한 방석 위 달걀 낙하, 점프 착지 시 무릎 굽히기, 번지점프 탄성 줄</td>
+          <td>야구 타자·골프·테니스의 <strong>팔로우스루(follow-through)</strong>, 대포·소총의 <strong>긴 포신(총열)</strong>, 긴 빨대로 면봉 불기, 양궁 활시위를 끝까지 당겨 밀어주기</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 305" width="700" height="305" role="img" aria-label="F-t 그래프 넓이 비교: 에어백 충돌 시간 연장과 긴 포신 충격량 증가 대비">
+        <rect x="0" y="0" width="700" height="305" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">F-t 그래프 충격량(넓이) 비교: 안전장치(충격량 일정) vs 발사체·스포츠(충격량 증가)</text>
+
+        <!-- Left panel: Same impulse I, different delta t -->
+        <rect x="16" y="42" width="328" height="248" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="180" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">(가) 안전장치 원리: 넓이(I = Δp) 동일</text>
+
+        <!-- Axes -->
+        <line x1="56" y1="224" x2="320" y2="224" stroke="#334155" stroke-width="2" />
+        <polygon points="324,224 315,219 315,229" fill="#334155" />
+        <line x1="56" y1="234" x2="56" y2="82" stroke="#334155" stroke-width="2" />
+        <polygon points="56,78 51,87 61,87" fill="#334155" />
+        <text x="318" y="242" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">시간 t</text>
+        <text x="46" y="88" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">F</text>
+
+        <!-- Hard surface curve A: sharp, high -->
+        <path d="M 68 224 Q 98 70 128 224 Z" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.5" />
+        <!-- Soft airbag/cushion curve B: wide, low (same area!) -->
+        <path d="M 68 224 Q 178 158 288 224 Z" fill="rgba(37,99,235,0.20)" stroke="#1d4ed8" stroke-width="2.5" />
+
+        <!-- Average force dashed lines -->
+        <line x1="56" y1="146" x2="132" y2="146" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3" />
+        <text x="136" y="140" font-size="10.5" font-weight="700" fill="#991b1b">A: 시멘트(짧은 Δt₁, 큰 F_A)</text>
+
+        <line x1="56" y1="191" x2="288" y2="191" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3" />
+        <text x="184" y="180" font-size="10.5" font-weight="700" fill="#1e40af">B: 에어백·방석(긴 Δt₂, 작은 F_B)</text>
+
+        <!-- Time brackets -->
+        <line x1="68" y1="234" x2="128" y2="234" stroke="#dc2626" stroke-width="2" />
+        <text x="98" y="248" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">Δt₁</text>
+        <line x1="68" y1="255" x2="288" y2="255" stroke="#1d4ed8" stroke-width="2" />
+        <text x="178" y="269" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">Δt₂ (충돌 시간 연장!)</text>
+        <text x="180" y="284" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">넓이 S_A = S_B (충격량 불변!) ⇒ F_B &lt; F_A</text>
+
+        <!-- Right panel: Same F, longer delta t -> larger impulse -->
+        <rect x="356" y="42" width="328" height="248" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="520" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">(나) 발사체·팔로우스루: 힘(F) 유지 → 넓이(I) 증가</text>
+
+        <!-- Axes -->
+        <line x1="396" y1="224" x2="660" y2="224" stroke="#334155" stroke-width="2" />
+        <polygon points="664,224 655,219 655,229" fill="#334155" />
+        <line x1="396" y1="234" x2="396" y2="82" stroke="#334155" stroke-width="2" />
+        <polygon points="396,78 391,87 401,87" fill="#334155" />
+        <text x="658" y="242" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">시간 t</text>
+        <text x="386" y="88" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">F</text>
+
+        <!-- Short barrel area -->
+        <rect x="408" y="132" width="84" height="92" fill="rgba(100,116,139,0.22)" stroke="#475569" stroke-width="2" />
+        <!-- Extended barrel extra area -->
+        <rect x="492" y="132" width="126" height="92" fill="rgba(22,163,74,0.22)" stroke="#16a34a" stroke-width="2" />
+
+        <text x="390" y="136" font-size="11" font-weight="700" text-anchor="end" fill="#166534">F₀</text>
+        <text x="450" y="174" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">짧은 포신</text>
+        <text x="450" y="191" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">I₁ = F₀Δt₁</text>
+        <text x="555" y="174" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">긴 포신 추가 구간</text>
+        <text x="555" y="191" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">+ΔI (속력 증가!)</text>
+
+        <text x="492" y="242" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">Δt₁</text>
+        <text x="618" y="242" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">Δt₂</text>
+        <text x="520" y="266" font-size="11" text-anchor="middle" fill="#334155">예: 긴 빨대 면봉 불기, 대포 포신, 야구 스윙</text>
+        <text x="520" y="284" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">F 일정 + Δt 증가 ⇒ 충격량 I = Δp 자체가 커짐!</text>
+      </svg>
+      <div class="caption">(가) 에어백과 포수 글러브는 충격량(넓이)을 줄이는 것이 아니라 충돌 시간 \(\Delta t\)를 늘려 평균 충격력을 줄인다. (나) 반대로 긴 포신이나 팔로우스루는 힘을 오래 가해 충격량 자체를 키운다.</div>
+    </div>
+
+    <h2>작용-반작용과 운동량 보존 법칙</h2>
+    <p>
+      두 물체가 충돌하거나 한 물체가 둘로 폭발·분리될 때, 외부에서 계 전체에 작용하는 알짜힘이 \(0\)이라면 충돌·폭발의 세부 과정(변형, 마찰열, 소리 발생 여부)과 무관하게 <strong>계 전체의 운동량 총합은 언제나 완벽하게 보존</strong>됩니다.
+      이것이 물리학에서 에너지 보존과 더불어 가장 강력한 기본 대칭 원리인 <strong>운동량 보존 법칙</strong>입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>엄밀 유도 · 뉴턴 제3법칙(작용-반작용)에서 운동량 보존 법칙 증명</strong>
+      <p>
+        외력이 작용하지 않는 직선 위에서 질량 \(m_A, m_B\), 처음 속도 \(\vec{v}_A, \vec{v}_B\)인 두 물체 \(A, B\)가 시간 \(\Delta t\) 동안 충돌한 뒤 나중 속도가 \(\vec{v}_A', \vec{v}_B'\)이 되었다고 합시다.
+      </p>
+      <ol>
+        <li><strong>작용-반작용의 법칙</strong>: 충돌하는 매 순간 \(A\)가 \(B\)에 가하는 힘 \(\vec{F}_{A \to B}\)와 \(B\)가 \(A\)에 가하는 힘 \(\vec{F}_{B \to A}\)는 크기가 같고 방향이 반대입니다.
+          $$\vec{F}_{B \to A} = -\vec{F}_{A \to B}$$</li>
+        <li><strong>접촉 시간의 동일성</strong>: 두 물체가 서로 힘을 주고받는 시간 \(\Delta t\)는 완벽히 같으므로, 양변에 \(\Delta t\)를 곱하면 두 물체가 받은 <strong>충격량은 크기가 같고 방향이 반대</strong>입니다.
+          $$\vec{I}_A = \vec{F}_{B \to A}\Delta t = -\vec{F}_{A \to B}\Delta t = -\vec{I}_B \implies \vec{I}_A + \vec{I}_B = \vec{0}$$</li>
+        <li><strong>충격량-운동량 정리 대입</strong>: \(\vec{I}_A = \Delta\vec{p}_A\), \(\vec{I}_B = \Delta\vec{p}_B\)이므로
+          $$\Delta\vec{p}_A + \Delta\vec{p}_B = (m_A\vec{v}_A' - m_A\vec{v}_A) + (m_B\vec{v}_B' - m_B\vec{v}_B) = \vec{0}$$</li>
+        <li><strong>이항하여 정리</strong>: 충돌 전 총운동량 = 충돌 후 총운동량!
+          $$m_A\vec{v}_A + m_B\vec{v}_B = m_A\vec{v}_A' + m_B\vec{v}_B'$$</li>
+      </ol>
+      <p>
+        <strong>중요 포인트</strong>: 유도 과정에서 운동 에너지가 보존된다는 가정을 전혀 쓰지 않았습니다! 따라서 충돌 중 열·소리·변형으로 운동 에너지가 아무리 손실되어도, <strong>외력만 \(0\)이면 운동량은 무조건 보존</strong>됩니다.
+      </p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>충돌 및 폭발 4대 유형별 운동량·운동에너지 보존 비교 (외력 = 0)</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>총운동량 (\(\sum \vec{p}\))</th>
+          <th>총운동에너지 (\(\sum E_k\))</th>
+          <th>반발 계수 (\(e = \frac{v_B' - v_A'}{v_A - v_B}\))</th>
+          <th>대표 특징 및 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>완전 탄성 충돌</strong></td>
+          <td><strong>보존</strong></td>
+          <td><strong>보존</strong> (\(\Delta E_k = 0\))</td>
+          <td>\(e = 1\)</td>
+          <td>충돌 전후 <strong>상대 속력 크기 불변</strong>. 질량이 같은 두 구(\(m_A = m_B\))가 정면 탄성 충돌하면 <strong>속도를 정확히 교환</strong>(\(v_A' = v_B,\; v_B' = v_A\)) — <em>뉴턴의 요람, 이상기체 분자 충돌</em></td>
+        </tr>
+        <tr>
+          <td><strong>비탄성 충돌</strong></td>
+          <td><strong>보존</strong></td>
+          <td><strong>감소</strong> (\(\Delta E_k &lt; 0\))</td>
+          <td>\(0 &lt; e &lt; 1\)</td>
+          <td>일부 운동 에너지가 열·소리·영구 변형 에너지로 전환. 일상 속 대부분의 충돌(야구공·당구공)</td>
+        </tr>
+        <tr>
+          <td><strong>완전 비탄성 충돌</strong><br>(합체·융합)</td>
+          <td><strong>보존</strong></td>
+          <td><strong>최대 감소</strong> (\(\Delta E_k &lt; 0\))</td>
+          <td>\(e = 0\)</td>
+          <td>충돌 후 한 덩어리로 붙어 같은 속도 \(V = \frac{m_A v_A + m_B v_B}{m_A + m_B}\)로 운동 — <em>찰흙 충돌, 탄도 진자, 열차 연결</em></td>
+        </tr>
+        <tr>
+          <td><strong>폭발·분리</strong><br>(반작용 추진)</td>
+          <td><strong>보존</strong></td>
+          <td><strong>증가</strong> (\(\Delta E_k &gt; 0\))</td>
+          <td>해당 없음</td>
+          <td>압축된 용수철 탄성 에너지나 화약 화학 에너지가 운동 에너지로 방출! 정지 상태에서 분리 시 \(m_A v_A' + m_B v_B' = 0 \Rightarrow |v_A'| : |v_B'| = m_B : m_A\) (가벼운 쪽이 빠르고 운동 에너지도 더 큼!) — <em>우주 로켓 추진, 대포 반동</em></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 정면 합체 충돌과 압축 용수철 분리(폭발) 정량 분석</strong>
+      <p>
+        <strong>(1) [완전 비탄성 충돌]</strong> 마찰 없는 수평 직선 위에서 질량 \(m_A = 2\text{ kg}\)인 수레 \(A\)가 오른쪽으로 \(v_A = 6\text{ m/s}\), 질량 \(m_B = 4\text{ kg}\)인 수레 \(B\)가 왼쪽으로 \(v_B = -3\text{ m/s}\)로 마주 보고 달려와 정면충돌 후 한 덩어리로 합체하였다.
+        합체 후 속도 \(V\), 충돌 동안 \(A\)가 \(B\)로부터 받은 충격량 \(I_A\), 그리고 손실된 운동 에너지 \(\Delta E_k\)를 구하시오.
+      </p>
+      <ol>
+        <li><strong>운동량 보존 (오른쪽을 \(+\))</strong>:
+          $$m_A v_A + m_B v_B = (m_A + m_B)V \implies (2)(+6) + (4)(-3) = (2+4)V \implies 12 - 12 = 6V \implies V = 0\text{ m/s}$$
+          (두 수레는 충돌 직후 그 자리에 완벽히 정지합니다!)</li>
+        <li><strong>\(A\)가 받은 충격량</strong>: \(I_A = \Delta p_A = m_A(V - v_A) = 2(0 - 6) = -12\text{ N}\cdot\text{s}\) (왼쪽으로 \(12\text{ N}\cdot\text{s}\)). 동시에 \(B\)가 받은 충격량은 \(I_B = 4(0 - (-3)) = +12\text{ N}\cdot\text{s}\)로 정확히 크기 동일·방향 반대!</li>
+        <li><strong>손실 운동 에너지</strong>: 충돌 전 \(E_{k,\text{전}} = \frac{1}{2}(2)(6^2) + \frac{1}{2}(4)(-3)^2 = 36 + 18 = 54\text{ J}\), 충돌 후 \(E_{k,\text{후}} = 0\text{ J}\) → <strong>\(54\text{ J}\) 전부가 열·소리·변형 에너지로 전환</strong>되었습니다!</li>
+      </ol>
+      <p>
+        <strong>(2) [용수철 분리]</strong> 정지해 있던 질량 \(1\text{ kg}\)인 수레 \(A\)와 \(3\text{ kg}\)인 수레 \(B\) 사이에 압축된 용수철(탄성 퍼텐셜 에너지 \(E_{p,s} = 24\text{ J}\))을 묶어 두었다가 실을 끊었다. 분리 직후 두 수레의 속력과 각자의 운동 에너지를 구하시오.
+      </p>
+      <ol>
+        <li><strong>운동량 보존</strong>: 처음 총운동량 \(= 0\)이므로 \(1 \cdot v_A' + 3 \cdot v_B' = 0 \Rightarrow |v_A'| = 3|v_B'|\) (속력 비 \(3 : 1\)).</li>
+        <li><strong>운동 에너지 분배</strong>: \(E_{kA} = \frac{p^2}{2m_A}\), \(E_{kB} = \frac{p^2}{2m_B}\)이므로 두 수레의 운동량 크기가 같을 때 <strong>운동 에너지는 질량에 반비례</strong>(\(E_{kA} : E_{kB} = 3 : 1\))합니다!</li>
+        <li>따라서 총 \(24\text{ J}\)이 \(E_{kA} = 18\text{ J}\), \(E_{kB} = 6\text{ J}\)로 분배되며, \(|v_A'| = \sqrt{\frac{2 \times 18}{1}} = 6\text{ m/s}\), \(|v_B'| = \sqrt{\frac{2 \times 6}{3}} = 2\text{ m/s}\)입니다. (검산: \(p_A = -6\), \(p_B = +6\), 합 \(0\)!)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 에어백 '충격량 감소' 오개념 처방과 운동량 보존의 작용-반작용 유도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "진공 우주 공간에는 밀어낼 공기가 전혀 없는데, 로켓은 도대체 무엇을 밀고 앞으로 날아가는 걸까요?" ② "같은 높이에서 달걀 두 개를 하나는 콘크리트 바닥에, 하나는 두꺼운 스펀지 위에 떨어뜨렸습니다. 두 달걀이 바닥으로부터 받은 '충격량'의 크기는 누가 더 클까요?" ③ "질량이 1 kg인 가벼운 수레와 3 kg인 무거운 수레가 압축 용수철에 밀려 반대 방향으로 튀어 나갑니다. 두 수레 중 어느 쪽이 더 큰 운동량과 운동 에너지를 가질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"에어백은 운전자가 받는 충격량을 줄여 준다"</em> → 통합과학부터 물리학까지 <strong>부동의 1위 오답 선지</strong>! 충돌 직전 속도와 정지 후 속도가 같으므로 \(\Delta p = I\)는 불변이고, 에어백은 <strong>충돌 시간 \(\Delta t\)를 늘려 평균 충격력 \(F_{\text{평균}}\)을 줄인다</strong>는 점을 \(F\text{-}t\) 그래프 동일 넓이 비교로 완벽히 각인시킵니다. ② <em>"우주 로켓은 배기가스가 뒤쪽 공기를 밀어 그 반작용으로 날아간다"</em> → 달 착륙선도 공기가 0인 진공에서 엔진을 분사해 착지·이륙했습니다! 로켓은 공기를 미는 것이 아니라 <strong>로켓 본체가 연소 가스를 뒤로 내뿜고(작용), 연소 가스가 로켓을 앞으로 미는(반작용)</strong> 내부 운동량 보존(\(M\Delta v + \Delta m \cdot v_{\text{배기}} = 0\))임을 바퀴 달린 의자 위에서 소화기(또는 무거운 공 던지기) 시연으로 설명합니다. ③ <em>"충돌할 때 무거운 물체가 가벼운 물체에 더 큰 충격량을 준다"</em> → 작용-반작용(\(F_{A \to B} = -F_{B \to A}\))과 동일 접촉 시간 \(\Delta t\) 때문에 <strong>두 물체가 주고받은 충격량 크기는 질량과 무관하게 항상 같다!</strong> 속도 변화량(\(\Delta v = I/m\))만 가벼운 쪽이 더 클 뿐입니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>\(E_k = \frac{p^2}{2m}\)</strong> 보조 공식을 적어 주면, 정지 폭발(\(|p_A| = |p_B|\)) 문제에서 "운동량 크기는 같지만 운동 에너지는 가벼운 쪽이 질량 반비례로 훨씬 많이 가져간다(그래서 대포알이 포신보다 압도적으로 파괴력이 크다!)"를 10초 만에 납득시킬 수 있습니다. 실험은 <strong>에어트랙(또는 저마찰 역학 수레 + 포토게이트·자석 범퍼/찍찍이 벨크로)</strong>으로 탄성 충돌(자석 반발)과 완전 비탄성 충돌(벨크로 합체)의 충돌 전후 속도를 측정해 \(\sum mv\)가 오차 5% 이내로 보존됨을 직접 확인시킵니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 앞 장의 <em>뉴턴 제2·3법칙</em>이 수학적으로 결합된 결정체이며, 바로 다음 장 <em>일과 역학적 에너지</em>에서 <strong>충돌 시 운동량 보존 + 충돌 후 상승/압축 시 역학적 에너지 보존</strong>을 결합하는 복합 문항(탄도 진자·용수철 충돌)으로 이어집니다. 나아가 현대물리 <em>광자의 운동량(\(p = h/\lambda\), 콤프턴 산란)</em>까지 보존 법칙이 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 최빈출 킬러 패턴은 ① <strong>2차원처럼 보이지만 1차원 부호 함정</strong>(충돌 후 A가 반대로 튕겨 나가는 경우 \(v_A' &lt; 0\) 부호 빠뜨림!), ② <strong>질량 \(m_A, m_B\) 미지수 추론형</strong>(\(x\text{-}t\) 또는 \(v\text{-}t\) 그래프에서 충돌 전후 속도 변화량 비 \(|\Delta v_A| : |\Delta v_B| = m_B : m_A\) 역산!), ③ <strong>외력이 있는 경우와의 구별</strong>(예: 빗면 위 충돌 순간에는 매우 짧은 \(\Delta t\) 동안 내력 충격력이 중력보다 압도적으로 커서 '충돌 직전·직후'에는 운동량이 근사 보존되지만, 충돌 후 빗면을 미끄러질 때는 외력 \(mg\sin\theta\) 때문에 운동량이 보존되지 않음!).</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3장: 일과 역학적 에너지 보존 -->
+    <!-- ===================================================================== -->
+    <h1>일과 역학적 에너지 보존</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12물리01-04</var></span>
+      <ul>
+        <li><strong>중3 일과 에너지</strong>: \(W = Fs\), 운동 에너지 \(E_k = \frac{1}{2}mv^2\), 중력 위치 에너지 \(E_p = mgh\) (중학교에서는 \(9.8mh\)), 자유 낙하 시 역학적 에너지 전환.</li>
+        <li><strong>앞 장(등가속도 3공식 &amp; 뉴턴 제2법칙)</strong>: \(2as = v^2 - v_0^2\)과 \(F = ma\)를 결합하면 일-운동에너지 정리가 단 2줄로 유도됩니다.</li>
+      </ul>
+    </div>
+
+    <h2>물리학의 일과 일-운동에너지 정리</h2>
+    <p>
+      물리학에서 <strong>일(Work, \(W\))</strong>은 물체에 힘 \(\vec{F}\)가 작용하여 물체가 변위 \(\vec{s}\)만큼 이동할 때, <strong>힘의 이동 방향 성분과 이동 거리의 곱</strong>으로 정의되는 <strong>스칼라량</strong>(단위: \(\text{J} = \text{N}\cdot\text{m}\))입니다.
+      힘과 변위가 이루는 각도를 \(\theta\)라 하면 다음과 같습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 일의 정의, 일률 및 일-운동에너지 정리</strong>
+      $$
+      \begin{aligned}
+      \text{일정한 힘이 한 일:}\quad &amp; W = F s \cos\theta \qquad (\text{변하는 힘: } W = \int F(s)\,ds = F\text{-}s \text{ 그래프 넓이}) \\
+      \text{일률(단위 시간당 한 일):}\quad &amp; P = \frac{W}{t} = Fv\cos\theta \qquad (\text{단위: } \text{W} = \text{J/s}) \\
+      \text{일-운동에너지 정리:}\quad &amp; W_{\text{알짜}} = \Delta E_k = \frac{1}{2}mv^2 - \frac{1}{2}mv_0^2
+      \end{aligned}
+      $$
+    </div>
+
+    <ul>
+      <li><strong>양의 일(\(W &gt; 0\), \(0^\circ \le \theta &lt; 90^\circ\))</strong>: 힘이 운동 방향으로 작용하여 물체에 에너지를 공급합니다(가속).</li>
+      <li><strong>일이 \(0\)인 3가지 경우(\(W = 0\))</strong>: ① 힘이 \(0\)(\(F=0\), 관성 등속 운동), ② 이동 거리가 \(0\)(\(s=0\), 무거운 벽을 힘껏 밀어도 안 움직임), ③ <strong>힘과 이동 방향이 수직(\(\theta = 90^\circ,\; \cos 90^\circ = 0\))</strong> — 가방을 들고 수평으로 걸을 때 중력·손이 받치는 힘, 수평면의 수직항력 \(N\), 등속 원운동의 구심력(인공위성에 작용하는 중력)!</li>
+      <li><strong>음의 일(\(W &lt; 0\), \(90^\circ &lt; \theta \le 180^\circ\))</strong>: 힘이 운동 반대 방향으로 작용하여 물체의 운동 에너지를 빼앗습니다(예: 마찰력이 한 일 \(W_f = -fs\), 브레이크 제동, 위로 던진 공에 중력이 한 일 \(-mgh\)).</li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>원리 유도 · 일-운동에너지 정리 (\(W_{\text{알짜}} = \Delta E_k\))</strong>
+      <p>
+        직선 위에서 질량 \(m\)인 물체에 일정한 알짜힘 \(F_{\text{알짜}}\)가 거리 \(s\)만큼 작용하여 속도가 \(v_0\)에서 \(v\)로 변할 때, 등가속도 제3공식 \(2as = v^2 - v_0^2\)의 양변에 \(\frac{1}{2}m\)을 곱하고 뉴턴 제2법칙 \(ma = F_{\text{알짜}}\)를 대입합니다.
+      </p>
+      $$(ma)s = \frac{1}{2}mv^2 - \frac{1}{2}mv_0^2 \implies W_{\text{알짜}} = E_k - E_{k0} = \Delta E_k$$
+      <p>
+        <strong>중요 확장</strong>: 알짜힘이 일정하지 않더라도 미소 변위 \(ds\)에 대해 \(F_{\text{알짜}}\,ds = m\frac{dv}{dt}ds = mv\,dv\)를 적분하면 언제나 \(W_{\text{알짜}} = \Delta E_k\)가 성립합니다! 즉 <strong>알짜힘이 한 일은 마찰력·외력 유무와 무관하게 언제나 운동 에너지 변화량과 같습니다.</strong>
+      </p>
+    </div>
+
+    <h2>퍼텐셜 에너지와 보존력·비보존력</h2>
+    <p>
+      물체가 특정 위치나 변형 상태에 놓여 있음으로써 잠재적으로 저장한 에너지를 <strong>퍼텐셜 에너지(위치 에너지, \(E_p\))</strong>라고 합니다.
+      퍼텐셜 에너지는 오직 <strong>보존력(Conservative Force)</strong>에 대해서만 정의할 수 있습니다.
+    </p>
+    <ul>
+      <li><strong>중력 퍼텐셜 에너지</strong>: 기준면으로부터 높이 \(h\)에 있는 질량 \(m\)인 물체를 일정 속력으로 들어 올릴 때 외력이 중력에 거슬러 해 준 일 \(W = mgh\)가 저장됩니다.
+        $$E_{p,g} = mgh \qquad (\Delta E_{p,g} = mg\Delta h = -W_{\text{중력}})$$
+        기준면(\(h=0\))을 바닥·책상·천장 어디로 잡느냐에 따라 \(E_{p,g}\)의 값과 부호(\(-\)도 가능!)는 달라지지만, 물리적으로 의미 있는 <strong>변화량 \(\Delta E_{p,g} = mg(h_2 - h_1)\)는 기준면 선택과 무관하게 항상 일정</strong>합니다.</li>
+      <li><strong>탄성 퍼텐셜 에너지</strong>: 용수철 상수 \(k\)인 용수철을 평형 위치(\(x=0\))에서 길이 \(x\)만큼 늘이거나 압축할 때, 탄성력의 크기는 훅의 법칙(Hooke's law) \(F = kx\)로 길이에 비례하여 커집니다. 따라서 \(F\text{-}x\) 그래프의 직각삼각형 넓이가 외력이 해 준 일이자 저장된 탄성 퍼텐셜 에너지입니다.
+        $$E_{p,s} = \text{삼각형 넓이} = \frac{1}{2} \cdot x \cdot (kx) = \frac{1}{2}kx^2$$</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>보존력(Conservative Force) vs 비보존력(Non-conservative Force) 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>보존력 (중력, 탄성력, 전기력, 만유인력)</th>
+          <th>비보존력 (마찰력, 공기 저항력, 장력, 사람이 미는 외력)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>경로 의존성</strong></td>
+          <td>출발점과 도착점만 같으면 <strong>이동 경로에 무관하게 한 일이 동일</strong> (예: 수직 낙하나 굽은 미끄럼틀이나 중력이 한 일은 \(mgh\)로 동일!)</td>
+          <td><strong>이동 경로가 길수록 한 일이 달라짐</strong> (예: 거친 바닥을 빙 돌아 끌면 마찰력이 한 음의 일이 더 커짐)</td>
+        </tr>
+        <tr>
+          <td><strong>폐곡선(왕복) 순일</strong></td>
+          <td>제자리로 돌아오면 한 일의 총합이 항상 <strong>\(0\)</strong></td>
+          <td>왕복해도 한 일이 \(0\)이 아님 (마찰력은 왕복 내내 음의 일 수행)</td>
+        </tr>
+        <tr>
+          <td><strong>퍼텐셜 에너지 정의</strong></td>
+          <td><strong>가능</strong> (\(W_{\text{보존}} = -\Delta E_p\))</td>
+          <td><strong>불가능</strong> (열·소리 등으로 산일되거나 외부에서 에너지 출입)</td>
+        </tr>
+        <tr>
+          <td><strong>역학적 에너지(\(E\))</strong></td>
+          <td>보존력만 일할 때 \(E = E_k + E_p\) <strong>보존</strong> (\(\Delta E = 0\))</td>
+          <td>비보존력이 한 일만큼 역학적 에너지가 변함 (<strong>\(W_{\text{비보존}} = \Delta E\)</strong>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>역학적 에너지 보존 법칙과 비보존력의 일</h2>
+    <p>
+      물체의 운동 에너지 \(E_k\)와 퍼텐셜 에너지 \(E_p\)의 합을 <strong>역학적 에너지(\(E = E_k + E_p\))</strong>라고 합니다.
+      일-운동에너지 정리에서 알짜힘이 한 일을 보존력의 일과 비보존력의 일로 분해하면 물리학 역학의 가장 강력한 만능 방정식이 탄생합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>원리 유도 · 역학적 에너지 보존 및 일-에너지 정리(비보존력 포함)</strong>
+      <p>
+        \(W_{\text{알짜}} = W_{\text{보존}} + W_{\text{비보존}} = \Delta E_k\)에 보존력의 일 \(W_{\text{보존}} = -\Delta E_p\)를 대입하여 이항합니다.
+      </p>
+      $$-\Delta E_p + W_{\text{비보존}} = \Delta E_k \implies W_{\text{비보존}} = \Delta E_k + \Delta E_p = \Delta E$$
+      <ul>
+        <li><strong>보존력장 (\(W_{\text{비보존}} = 0\))</strong>: \(\Delta E_k + \Delta E_p = 0 \iff E_k + E_{p,g} + E_{p,s} = \text{일정}\) (줄어든 퍼텐셜 에너지 = 늘어난 운동 에너지!).</li>
+        <li><strong>비보존력 작용 (\(W_{\text{비보존}} \neq 0\))</strong>: 마찰력이 한 음의 일(\(-fs\))만큼 역학적 에너지가 감소하여 열에너지로 전환되고, 외력이 한 양의 일(\(+Fs\))만큼 역학적 에너지가 증가합니다.</li>
+      </ul>
+    </div>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 역학적 에너지 보존과 비보존력의 일</strong>
+      $$
+      \begin{aligned}
+      \text{역학적 에너지 보존 } (W_{\text{비보존}} = 0):\quad &amp; \frac{1}{2}mv_1^2 + mgh_1 + \frac{1}{2}kx_1^2 = \frac{1}{2}mv_2^2 + mgh_2 + \frac{1}{2}kx_2^2 \\
+      \text{일반화된 에너지 변화 } (W_{\text{비보존}} \neq 0):\quad &amp; W_{\text{외력}} + W_{\text{마찰}} = \Delta E_k + \Delta E_{p,g} + \Delta E_{p,s} = \Delta E
+      \end{aligned}
+      $$
+    </div>
+
+    <div class="warn-box">
+      <strong>내신·모의고사 1급 킬러 원리 · 도르래 연결 물체에서 "개별 물체 vs 전체 계"의 역학적 에너지 보존!</strong>
+      <p>
+        마찰 없는 도르래에 실로 연결된 두 물체 \(A\)(수평면 또는 빗면)와 \(B\)(연직 하강)가 거리 \(h\)만큼 이동할 때, <strong>장력 \(T\)는 비보존력</strong>입니다!
+      </p>
+      <ul>
+        <li><strong>개별 물체 \(A\)</strong>: 장력이 운동 방향으로 양의 일(\(+Th\))을 하므로 <strong>\(A\)의 역학적 에너지는 증가</strong>합니다 (\(\Delta E_A = +Th &gt; 0\)).</li>
+        <li><strong>개별 물체 \(B\)</strong>: 장력이 운동 반대 방향으로 음의 일(\(-Th\))을 하므로 <strong>\(B\)의 역학적 에너지는 감소</strong>합니다 (\(\Delta E_B = -Th &lt; 0\)).</li>
+        <li><strong>전체 계(\(A+B\))</strong>: 계 전체에 장력이 한 일의 합은 \(+Th + (-Th) = 0\)으로 완벽히 상쇄됩니다! 따라서 <strong>\(A\)와 \(B\) 전체 계의 역학적 에너지는 보존</strong>(\(\Delta E_A + \Delta E_B = 0\))되며, "\(B\)가 잃은 중력 퍼텐셜 에너지 = \(A, B\)의 운동 에너지 증가량 합(+ \(A\)의 위치 에너지 증가량)"으로 1줄 만에 속력을 구할 수 있습니다!</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 325" width="700" height="325" role="img" aria-label="수평 용수철 진자의 변위별 운동 에너지와 탄성 퍼텐셜 에너지 변환 그래프 및 모식도">
+        <rect x="0" y="0" width="700" height="325" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">용수철 진자의 역학적 에너지 보존: E_k + E_p,s = ½mv² + ½kx² = ½kA² (일정)</text>
+
+        <!-- Left panel: Energy vs x parabola graph -->
+        <rect x="16" y="42" width="356" height="268" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="194" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">(가) 변위(x)에 따른 에너지 변환 곡선</text>
+
+        <!-- Axes -->
+        <line x1="42" y1="246" x2="346" y2="246" stroke="#334155" stroke-width="2" />
+        <polygon points="350,246 341,241 341,251" fill="#334155" />
+        <line x1="194" y1="258" x2="194" y2="82" stroke="#334155" stroke-width="2" />
+        <polygon points="194,78 189,87 199,87" fill="#334155" />
+        <text x="348" y="264" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">변위 x</text>
+        <text x="206" y="88" font-size="11.5" font-weight="700" fill="#334155">에너지 E</text>
+
+        <!-- Total mechanical energy line E = 1/2 k A^2 at y=106 -->
+        <line x1="74" y1="106" x2="314" y2="106" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6,3" />
+        <text x="266" y="99" font-size="11.5" font-weight="700" fill="#0f172a">총 역학적 E = ½kA²</text>
+
+        <!-- Elastic potential energy parabola E_p = 1/2 k x^2: x from -120..+120 (74..314), y = 246 - 140*(dx/120)^2 -->
+        <path d="M 74 106 Q 194 386 314 106" fill="none" stroke="#dc2626" stroke-width="2.8" />
+        <!-- Wait: exact quadratic bezier for y = 246 - 140*((x-194)/120)^2 has control point at (194, 386)! Let's verify: at t=0.5, y = 0.25*106 + 0.5*386 + 0.25*106 = 53 + 193 = 246! Exact parabola! -->
+
+        <!-- Kinetic energy inverted parabola E_k = E - E_p: endpoints (74,246),(314,246), vertex (194,106) -> control point (194, -34)! Check t=0.5: 0.25*246 + 0.5*(-34) + 0.25*246 = 123 - 17 = 106! Exact! -->
+        <path d="M 74 246 Q 194 -34 314 246" fill="none" stroke="#1d4ed8" stroke-width="2.8" />
+
+        <!-- Intersection points where E_k = E_p (x = ±A/√2 ≈ ±84.85px -> x=109.1, 278.9, y=176) -->
+        <circle cx="109.1" cy="176" r="4.5" fill="#7c3aed" />
+        <circle cx="278.9" cy="176" r="4.5" fill="#7c3aed" />
+        <line x1="278.9" y1="176" x2="278.9" y2="246" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3,3" />
+        <text x="279" y="262" font-size="10.5" font-weight="700" text-anchor="middle" fill="#6d28d9">A/√2</text>
+        <text x="296" y="170" font-size="10" font-weight="700" fill="#6d28d9">E_k = E_p</text>
+
+        <!-- Vertical dashed lines at -A, +A -->
+        <line x1="74" y1="106" x2="74" y2="246" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+        <line x1="314" y1="106" x2="314" y2="246" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+
+        <!-- X ticks -->
+        <text x="74" y="262" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">-A</text>
+        <text x="194" y="262" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">0 (평형점)</text>
+        <text x="314" y="262" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">+A</text>
+
+        <!-- Curve labels -->
+        <text x="142" y="138" font-size="11.5" font-weight="700" fill="#1d4ed8">E_k (운동)</text>
+        <text x="112" y="218" font-size="11.5" font-weight="700" fill="#dc2626">E_p,s (탄성)</text>
+        <text x="194" y="294" font-size="11" text-anchor="middle" fill="#334155">마찰이 없으면 모든 위치에서 <tspan font-weight="700" fill="#1d4ed8">E_k</tspan> + <tspan font-weight="700" fill="#dc2626">E_p,s</tspan> 높이 합이 동일</text>
+
+        <!-- Right panel: 3 physical snapshots & energy bars -->
+        <rect x="384" y="42" width="300" height="268" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="534" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">(나) 위치별 용수철 상태와 에너지 막대</text>
+
+        <!-- Row 1: x = -A (compressed) -->
+        <text x="398" y="92" font-size="11" font-weight="700" fill="#991b1b">① 최대 압축 (x = -A, v = 0)</text>
+        <line x1="402" y1="100" x2="402" y2="132" stroke="#334155" stroke-width="3" />
+        <line x1="402" y1="132" x2="554" y2="132" stroke="#64748b" stroke-width="1.5" />
+        <polyline points="402,116 410,108 416,124 422,108 428,124 434,108 440,116" fill="none" stroke="#475569" stroke-width="2" />
+        <rect x="440" y="102" width="28" height="30" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" rx="3" />
+        <text x="454" y="121" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">m</text>
+        <!-- Bar 1: 100% Ep -->
+        <rect x="572" y="104" width="96" height="16" fill="#dc2626" rx="2" />
+        <text x="620" y="116" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">E_p 100%</text>
+        <text x="620" y="132" font-size="9.5" text-anchor="middle" fill="#475569">E_k = 0, F_탄성 최대</text>
+
+        <!-- Row 2: x = 0 (equilibrium, v_max) -->
+        <text x="398" y="164" font-size="11" font-weight="700" fill="#1d4ed8">② 평형점 통과 (x = 0, v = v_max)</text>
+        <line x1="402" y1="172" x2="402" y2="204" stroke="#334155" stroke-width="3" />
+        <line x1="402" y1="204" x2="554" y2="204" stroke="#64748b" stroke-width="1.5" />
+        <polyline points="402,188 416,180 428,196 440,180 452,196 464,180 476,188" fill="none" stroke="#475569" stroke-width="2" />
+        <rect x="476" y="174" width="28" height="30" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" rx="3" />
+        <text x="490" y="193" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">m</text>
+        <line x1="504" y1="189" x2="534" y2="189" stroke="#1d4ed8" stroke-width="2.4" />
+        <polygon points="540,189 531,184 531,194" fill="#1d4ed8" />
+        <!-- Bar 2: 100% Ek -->
+        <rect x="572" y="176" width="96" height="16" fill="#1d4ed8" rx="2" />
+        <text x="620" y="188" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">E_k 100%</text>
+        <text x="620" y="204" font-size="9.5" text-anchor="middle" fill="#475569">E_p = 0, 속력 최대!</text>
+
+        <!-- Row 3: x = +A (stretched) -->
+        <text x="398" y="236" font-size="11" font-weight="700" fill="#991b1b">③ 최대 인장 (x = +A, v = 0)</text>
+        <line x1="402" y1="244" x2="402" y2="276" stroke="#334155" stroke-width="3" />
+        <line x1="402" y1="276" x2="554" y2="276" stroke="#64748b" stroke-width="1.5" />
+        <polyline points="402,260 422,253 442,267 462,253 482,267 502,253 516,260" fill="none" stroke="#475569" stroke-width="2" />
+        <rect x="516" y="246" width="28" height="30" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" rx="3" />
+        <text x="530" y="265" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">m</text>
+        <!-- Bar 3: 100% Ep -->
+        <rect x="572" y="248" width="96" height="16" fill="#dc2626" rx="2" />
+        <text x="620" y="260" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">E_p 100%</text>
+        <text x="620" y="276" font-size="9.5" text-anchor="middle" fill="#475569">E_k = 0, 반대 복원력 최대</text>
+
+        <text x="534" y="298" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">참고: 연직 용수철은 평형 위치(mg = kx₀)에서 속력 최대!</text>
+      </svg>
+      <div class="caption">수평 용수철 진자에서 탄성 퍼텐셜 에너지(붉은 포물선)와 운동 에너지(파란 포물선)는 변위에 따라 서로 전환되지만, 두 에너지의 합은 모든 위치에서 \(\frac{1}{2}kA^2\)으로 보존된다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 빗면 + 마찰 구간 + 용수철 압축 복합 에너지 풀이</strong>
+      <p>
+        높이 \(h = 5\text{ m}\)인 마찰 없는 곡면 빗면 꼭대기에서 질량 \(m = 2\text{ kg}\)인 물체를 가만히 놓았다(\(g = 10\text{ m/s}^2\)).
+        물체는 수평 바닥에 도달한 뒤 길이 \(d = 4\text{ m}\)인 거친 마찰 구간(일정한 운동 마찰력 \(f = 15\text{ N}\))을 통과하고, 이어서 마찰 없는 수평면 끝에 고정된 용수철(용수철 상수 \(k = 200\text{ N/m}\))을 압축하며 순간 정지하였다.
+        <strong>(1)</strong> 마찰 구간 진입 직전 속력 \(v_1\), <strong>(2)</strong> 마찰 구간 통과 직후 속력 \(v_2\), <strong>(3)</strong> 용수철 최대 압축 길이 \(x_{\max}\)를 구하시오.
+      </p>
+      <ol>
+        <li><strong>빗면 구간 (보존력장 → 역학적 에너지 보존)</strong>: 초기 \(E_0 = mgh = 2 \times 10 \times 5 = 100\text{ J}\). 바닥에서 \(E_{p,g} = 0\)이므로
+          $$\frac{1}{2}mv_1^2 = 100 \implies \frac{1}{2}(2)v_1^2 = 100 \implies v_1 = 10\text{ m/s}$$</li>
+        <li><strong>마찰 구간 (비보존력의 일 \(W_f = \Delta E\))</strong>: 마찰력이 한 음의 일은 \(W_f = -f \cdot d = -15 \times 4 = -60\text{ J}\). 따라서 마찰 구간 통과 후 남은 운동 에너지는
+          $$E_2 = E_0 + W_f = 100 - 60 = 40\text{ J} = \frac{1}{2}(2)v_2^2 \implies v_2 = \sqrt{40} = 2\sqrt{10}\text{ m/s}$$</li>
+        <li><strong>용수철 압축 구간 (보존력장 → 남은 운동 에너지 전부가 탄성 에너지로 전환)</strong>: 최대 압축 순간 \(v = 0\)이므로
+          $$\frac{1}{2}k x_{\max}^2 = 40 \implies \frac{1}{2}(200) x_{\max}^2 = 40 \implies x_{\max}^2 = 0.4 \implies x_{\max} = \sqrt{0.4} = \frac{\sqrt{10}}{5} \approx 0.63\text{ m}$$</li>
+        <li><strong>통합 검증 (처음과 끝만 한 번에!)</strong>: \(E_{\text{처음}} + W_{\text{마찰}} = E_{\text{끝}} \implies 100 - 60 = \frac{1}{2}(200)x_{\max}^2 \implies x_{\max} = \sqrt{0.4}\text{ m}\). 곡면의 모양이나 중간 시간 \(t\)를 전혀 몰라도 단 1줄로 풀리는 것이 에너지 법칙의 압도적 위력입니다!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 일의 0 조건, 일-운동에너지 정리, 연결 물체 장력의 일과 용수철 속력 최대점</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "헬스장에서 100 kg 바벨을 머리 위로 들고 1분 동안 땀을 뻘뻘 흘리며 버티면 근육은 터질 듯 힘들지만, 물리학에서 내가 바벨에 한 일은 왜 정확히 0 J일까요?" ② "높이가 똑같은 미끄럼틀 A(완만한 직선)와 미끄럼틀 B(가파른 구불구불 곡선)에서 마찰 없이 내려올 때, 바닥에서의 속력은 누가 더 빠를까요?" ③ "천장에 매단 용수철에 추를 매달고 자연 길이(\(x=0\))에서 가만히 놓아 떨어뜨릴 때, 추의 속력이 최대가 되는 지점은 자연 길이일까요, 맨 아래쪽일까요, 아니면 중간 어딘가일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"연직 용수철에 매달린 추는 원래 자연 길이(\(x=0\))를 지날 때 속력이 최대다"</em> → <strong>물리학 역학 최다 오답 함정!</strong> 수평 용수철은 알짜힘이 \(0\)인 지점이 \(x=0\)이지만, 연직(또는 빗면) 용수철은 <strong>중력(\(mg\))과 탄성력(\(kx_0\))이 평형을 이루어 알짜힘이 \(0\)이 되는 지점(\(x_0 = mg/k\))</strong>에서 가속도가 \(0\)이 되어 <strong>속력이 최대</strong>가 됩니다! ② <em>"중력 퍼텐셜 에너지는 음수(-)가 될 수 없다"</em> → 기준면보다 아래로 내려가면 \(h &lt; 0\)이므로 \(mgh &lt; 0\)이 얼마든지 가능하며, 물리적 의미는 오직 두 높이의 <strong>차이 \(\Delta E_p\)</strong>에 있음을 보여 줍니다. ③ <em>"도르래에 연결된 두 물체 각각도 마찰이 없으니 역학적 에너지가 보존된다"</em> → 장력 \(T\)가 \(A\)에는 양의 일(\(+Th\)), \(B\)에는 음의 일(\(-Th\))을 하므로 <strong>개별 물체의 역학적 에너지는 변하지만, 두 물체를 합친 계 전체의 역학적 에너지는 보존</strong>됨을 붉은 테두리로 대조 판서합니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 역학적 에너지 보존을 <strong>'은행 계좌 이체(운동 계좌 ↔ 중력 계좌 ↔ 탄성 계좌)'</strong>로 비유합니다. 계좌끼리 이체(보존력)할 때는 총 잔고(\(E\))가 불변이지만, 카드 수수료(마찰력)가 빠져나가거나 월급 입금(외력)이 들어오면 총 잔고가 \(W_{\text{비보존}}\)만큼 바뀝니다! 실험으로는 <strong>레일 롤러코스터(루프 트랙) 구슬 굴리기</strong>와 <strong>용수철 + 스마트폰 힘/가속도 센서</strong>를 통해 빗면 기울기와 무관하게 같은 낙하 높이에서 포토게이트 속력이 동일함을 실증합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3 <em>일과 에너지 전환</em>을 <strong>각도 \(\cos\theta\), 탄성 퍼텐셜 에너지(\(\frac{1}{2}kx^2\)), 비보존력의 일(\(W_{\text{비보존}} = \Delta E\))</strong>로 일반화하는 단원입니다. 바로 다음 장 <em>열역학 제1법칙</em>에서 "마찰로 사라진 역학적 에너지가 바로 열에너지(분자 내부에너지)로 보존된다"는 에너지 보존 대통합(<var>12물리01-05</var>)으로 매끄럽게 연결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 킬러 3대 빈출 유형은 ① <strong>용수철 최대 압축 시 속력 최대점(\(mg\sin\theta = kx_0\)) vs 최대 압축점(\(v=0\)) 구분</strong>, ② <strong>힘-거리(\(F\text{-}s\)) 그래프에서 넓이 = 운동 에너지 변화량(알짜힘일 때) vs 역학적 에너지 변화량(외력일 때)</strong> 구별, ③ <strong>도르래 연결 물체에서 빗면 \(A\)와 매달린 \(B\)의 \(\Delta E_k, \Delta E_p\) 부호와 크기 비교</strong>(예: "\(B\)의 중력 퍼텐셜 에너지 감소량 &gt; \(A\)의 역학적 에너지 증가량" — 왜냐하면 \(B\) 자신의 운동 에너지 증가량도 포함되므로!)입니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4장: 열역학 법칙과 열기관 -->
+    <!-- ===================================================================== -->
+    <h1>열역학 법칙과 열기관</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12물리01-05</var> <var>12물리01-06</var> (진로 선택 《역학과 에너지》 심화 연계)</span>
+      <ul>
+        <li><strong>중2 열과 우리 생활</strong>: 온도(입자 운동의 활발한 정도), 열평형, 비열 \(Q = cm\Delta T\), 열전달(전도·대류·복사).</li>
+        <li><strong>앞 장(일과 역학적 에너지)</strong>: 마찰력으로 감소한 역학적 에너지는 사라지는 것이 아니라 분자들의 열에너지로 전환되어 <strong>전체 에너지 총량은 보존</strong>됩니다(<var>12물리01-05</var>).</li>
+        <li><strong>교육과정 연계 안내</strong>: 일반 선택 《물리학》은 에너지 총량 보존과 열효율·영구기관 불가능성(<var>12물리01-06</var>)을 핵심으로 다루며, 아래 수록된 <strong>이상기체 4대 열역학 과정(\(P\text{-}V\) 정량 분석)</strong>과 카르노 기관은 진로 선택 《역학과 에너지》 및 2015 물리학Ⅰ 심화 연계 내용입니다.</li>
+      </ul>
+    </div>
+
+    <h2>기체가 한 일과 이상기체의 내부에너지</h2>
+    <p>
+      실린더 안에 갇힌 기체에 열을 가하면 기체가 팽창하여 피스톤을 밀어내며 역학적 일을 수행합니다(증기 기관·내연 기관의 원리).
+      기체 분자 자체의 부피와 분자 간 인력을 무시하고 모든 충돌이 완전 탄성 충돌인 이상적 모형을 <strong>이상기체(Ideal Gas)</strong>라 하며, 압력 \(P\), 부피 \(V\), 몰수 \(n\), 절대온도 \(T\) (단위: \(\text{K} = {}^\circ\text{C} + 273.15\)) 사이에 <strong>이상기체 상태 방정식</strong> \(PV = nRT\) (\(R \approx 8.31\text{ J/(mol}\cdot\text{K)}\))가 성립합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>원리 유도 · 기체가 외부에 한 일 (\(W = P\Delta V\))과 \(P\text{-}V\) 그래프 넓이</strong>
+      <p>
+        단면적이 \(A\)인 피스톤을 기체가 일정한 압력 \(P\)로 밀어 거리 \(\Delta x\)만큼 팽창시켰다고 합시다. 기체가 피스톤에 가한 힘은 \(F = PA\)이고, 늘어난 부피는 \(\Delta V = A\Delta x\)입니다.
+      </p>
+      $$W = F\Delta x = (PA)\Delta x = P(A\Delta x) = P\Delta V$$
+      <ul>
+        <li><strong>부피 팽창(\(\Delta V &gt; 0\))</strong>: 기체가 외부에 <strong>양의 일(\(W &gt; 0\))</strong>을 함.</li>
+        <li><strong>부피 압축(\(\Delta V &lt; 0\))</strong>: 기체가 외부로부터 일을 받음(기체가 한 일은 <strong>음수, \(W &lt; 0\)</strong>).</li>
+        <li><strong>압력이 변하는 일반 과정</strong>: \(W = \int_{V_1}^{V_2} P\,dV\)로, <strong>압력-부피(\(P\text{-}V\)) 그래프 아래 넓이</strong>가 곧 기체가 한 일입니다!</li>
+      </ul>
+    </div>
+
+    <h3>이상기체의 내부에너지 (\(U \propto nT\))</h3>
+    <p>
+      기체 계를 구성하는 모든 분자들의 운동 에너지와 분자 간 퍼텐셜 에너지의 총합을 <strong>내부에너지(\(U\))</strong>라고 합니다.
+      이상기체는 분자 간 인력이 없으므로 퍼텐셜 에너지가 \(0\)이며, 기체 분자 운동론에 의해 단원자 이상기체(He, Ne, Ar 등)의 내부에너지는 오직 <strong>몰수 \(n\)과 절대온도 \(T\)만의 함수</strong>입니다.
+    </p>
+    $$U = N \cdot \bar{E}_k = N \cdot \frac{3}{2}k_B T = \frac{3}{2}nRT = \frac{3}{2}PV \propto nT$$
+    <p>
+      따라서 기체의 몰수 \(n\)이 일정할 때 <strong>절대온도 \(T\)가 올라가면 \(\Delta U &gt; 0\), 일정하면 \(\Delta U = 0\), 내려가면 \(\Delta U &lt; 0\)</strong>입니다.
+      또한 \(PV = nRT\)이므로 \(P\text{-}V\) 그래프에서 <strong>\(P \times V\) 곱이 클수록(등온선이 원점에서 멀수록) 절대온도 \(T\)와 내부에너지 \(U\)가 높습니다!</strong>
+    </p>
+
+    <h2>열역학 제1법칙과 4대 열역학 과정</h2>
+    <p>
+      기체에 외부로부터 열량 \(Q\)를 공급하면, 그 에너지는 기체의 온도를 높여 내부에너지를 증가(\(\Delta U\))시키거나 피스톤을 밀어 외부에 일(\(W\))을 하는 데 쓰입니다.
+      이것이 열 현상까지 포함하여 확장한 <strong>에너지 보존 법칙</strong>, 곧 <strong>열역학 제1법칙</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 법칙 · 열역학 제1법칙 (물리학 표준 부호 규약)</strong>
+      $$Q = \Delta U + W \qquad (\text{단원자 이상기체: } \Delta U = \frac{3}{2}nR\Delta T = \frac{3}{2}\Delta(PV))$$
+      <ul>
+        <li>\(Q &gt; 0\): 기체가 열을 <strong>흡수</strong> / \(Q &lt; 0\): 기체가 열을 <strong>방출</strong></li>
+        <li>\(\Delta U &gt; 0\): 절대온도 \(T\) <strong>상승</strong> / \(\Delta U &lt; 0\): 절대온도 \(T\) <strong>하강</strong></li>
+        <li>\(W &gt; 0\): 부피 <strong>팽창</strong>(기체가 외부에 일함) / \(W &lt; 0\): 부피 <strong>압축</strong>(외부에서 기체에 일함)</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>교과 간 부호 규약 주의 · 물리학(\(Q = \Delta U + W\)) vs 화학(\(\Delta U = q + w\))</strong>
+      <p>
+        물리학(열기관 관점)에서는 기체가 외부에 <em>한</em> 일을 \(+W\)로 정의해 \(Q = \Delta U + W\)로 쓰는 반면, 일반화학에서는 기체가 외부로부터 <em>받은</em> 일을 \(+w(= -P\Delta V)\)로 정의해 \(\Delta U = q + w\)로 씁니다.
+        표현식 부호만 다를 뿐 <strong>"기체가 팽창하면 내부에너지를 소모하고, 압축되면 내부에너지가 증가한다"</strong>는 물리적 실체는 100% 동일합니다.
+      </p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>이상기체의 4대 열역학 과정 완벽 비교표 (기체 몰수 \(n\) 일정, 팽창·가열 기준)</caption>
+      <thead>
+        <tr>
+          <th>열역학 과정</th>
+          <th>고정 조건</th>
+          <th>제1법칙 식</th>
+          <th>\(Q,\;\Delta U,\;W\) 관계 (가열·팽창 시)</th>
+          <th>\(P\text{-}V\) 그래프 특징 및 대표 현상</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>등적(정적) 과정</strong><br>(Isochoric)</td>
+          <td>\(V = \text{일정}\)<br>(\(\Delta V = 0\))</td>
+          <td>\(Q = \Delta U\)<br>(\(W = 0\))</td>
+          <td>흡수한 열이 <strong>전부 내부에너지 증가</strong>(\(T \uparrow, P \uparrow\))에 쓰임</td>
+          <td>부피축에 수직인 직선. 밀폐 강철 용기 가열, 압력솥 내부 온도 상승</td>
+        </tr>
+        <tr>
+          <td><strong>등압 과정</strong><br>(Isobaric)</td>
+          <td>\(P = \text{일정}\)<br>(\(\Delta P = 0\))</td>
+          <td>\(Q = \Delta U + P\Delta V\)</td>
+          <td>흡수한 열이 <strong>내부에너지 증가 + 외부 일</strong>로 나뉨 (\(V \uparrow \Rightarrow T \uparrow\))<br>(단원자 기체: \(\Delta U : W : Q = 3 : 2 : 5\)!)</td>
+          <td>부피축에 평행한 수평 직선. 대기압 아래 자유 피스톤 실린더 가열, 열기구 팽창</td>
+        </tr>
+        <tr>
+          <td><strong>등온 과정</strong><br>(Isothermal)</td>
+          <td>\(T = \text{일정}\)<br>(\(\Delta U = 0\))</td>
+          <td>\(Q = W\)<br>(\(\Delta U = 0\))</td>
+          <td>흡수한 열이 <strong>전부 외부 일</strong>에 쓰임 (\(PV = \text{일정}\), 보일 법칙)</td>
+          <td>반비례 쌍곡선(\(P \propto 1/V\)). 열저장고와 접촉한 채 매우 천천히 팽창·압축</td>
+        </tr>
+        <tr>
+          <td><strong>단열 과정</strong><br>(Adiabatic)</td>
+          <td>\(Q = 0\)<br>(열출입 차단)</td>
+          <td>\(\Delta U = -W\)</td>
+          <td><strong>단열 팽창(\(W &gt; 0\))</strong>: \(\Delta U &lt; 0\) (<strong>온도 하강!</strong>)<br><strong>단열 압축(\(W &lt; 0\))</strong>: \(\Delta U &gt; 0\) (<strong>온도 상승!</strong>)</td>
+          <td>등온선보다 <strong>기울기가 더 가파른 곡선</strong>(\(PV^\gamma = \text{일정}\)). 상승 기류 <strong>구름 생성</strong>·스프레이 냉각(단열 팽창), <strong>디젤 엔진 발화·푄 현상</strong>(단열 압축)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 325" width="700" height="325" role="img" aria-label="P-V 그래프 4대 열역학 과정 기울기 비교와 열기관 시계 방향 순환도">
+        <rect x="0" y="0" width="700" height="325" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">P-V 그래프 해석: 4대 열역학 과정 곡선 비교 및 열기관 순환 과정의 알짜 일</text>
+
+        <!-- Left panel: 4 processes from A -->
+        <rect x="16" y="42" width="328" height="268" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="180" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">(가) 상태 A에서 출발하는 4대 과정 비교</text>
+
+        <!-- Axes -->
+        <line x1="60" y1="248" x2="320" y2="248" stroke="#334155" stroke-width="2" />
+        <polygon points="324,248 315,243 315,253" fill="#334155" />
+        <line x1="60" y1="258" x2="60" y2="82" stroke="#334155" stroke-width="2" />
+        <polygon points="60,78 55,87 65,87" fill="#334155" />
+        <text x="318" y="266" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">부피 V</text>
+        <text x="50" y="88" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">P</text>
+
+        <!-- Faint background isotherms -->
+        <path d="M 88 86 Q 134 150 296 196" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="3,3" />
+        <path d="M 74 146 Q 124 204 290 236" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="3,3" />
+
+        <!-- 1. Isochoric (up) from (126,138) to (126,88) -->
+        <line x1="126" y1="138" x2="126" y2="92" stroke="#1d4ed8" stroke-width="2.6" />
+        <polygon points="126,86 121,95 131,95" fill="#1d4ed8" />
+        <text x="134" y="98" font-size="11" font-weight="700" fill="#1d4ed8">등적 (W=0, Q=ΔU)</text>
+
+        <!-- 2. Isobaric (right) from (126,138) to (278,138) -->
+        <line x1="126" y1="138" x2="274" y2="138" stroke="#16a34a" stroke-width="2.6" />
+        <polygon points="280,138 271,133 271,143" fill="#16a34a" />
+        <text x="206" y="130" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">등압 (P 일정, T↑)</text>
+
+        <!-- 3. Isothermal (hyperbola) from (126,138) to (278,186) -->
+        <path d="M 126 138 Q 188 172 274 186" fill="none" stroke="#d97706" stroke-width="2.6" />
+        <polygon points="280,187 270,181 271,191" fill="#d97706" />
+        <text x="252" y="176" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">등온 (ΔU=0)</text>
+
+        <!-- 4. Adiabatic (steeper) from (126,138) to (258,224) -->
+        <path d="M 126 138 Q 168 198 254 222" fill="none" stroke="#dc2626" stroke-width="2.6" />
+        <polygon points="260,224 250,217 252,227" fill="#dc2626" />
+        <text x="208" y="236" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">단열 (Q=0, T↓ 더 가파름!)</text>
+
+        <!-- Point A -->
+        <circle cx="126" cy="138" r="4.8" fill="#0f172a" />
+        <text x="114" y="144" font-size="12" font-weight="700" text-anchor="end" fill="#0f172a">A</text>
+
+        <text x="180" y="294" font-size="11" text-anchor="middle" fill="#334155">같은 부피 팽창 시 한 일: <tspan font-weight="700" fill="#166534">등압</tspan> &gt; <tspan font-weight="700" fill="#b45309">등온</tspan> &gt; <tspan font-weight="700" fill="#dc2626">단열</tspan></text>
+
+        <!-- Right panel: Heat engine clockwise cycle -->
+        <rect x="356" y="42" width="328" height="268" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="520" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">(나) 열기관의 시계 방향 순환 (A→B→C→D→A)</text>
+
+        <!-- Axes -->
+        <line x1="400" y1="248" x2="660" y2="248" stroke="#334155" stroke-width="2" />
+        <polygon points="664,248 655,243 655,253" fill="#334155" />
+        <line x1="400" y1="258" x2="400" y2="82" stroke="#334155" stroke-width="2" />
+        <polygon points="400,78 395,87 405,87" fill="#334155" />
+        <text x="658" y="266" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">부피 V</text>
+        <text x="390" y="88" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">P</text>
+
+        <!-- Shaded net work rectangle -->
+        <rect x="458" y="114" width="152" height="88" fill="rgba(47,133,90,0.18)" />
+
+        <!-- Dashed projections -->
+        <line x1="400" y1="114" x2="458" y2="114" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+        <line x1="400" y1="202" x2="458" y2="202" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+        <line x1="458" y1="202" x2="458" y2="248" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+        <line x1="610" y1="202" x2="610" y2="248" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+
+        <!-- Axis values -->
+        <text x="394" y="118" font-size="11" font-weight="700" text-anchor="end" fill="#334155">P₂</text>
+        <text x="394" y="206" font-size="11" font-weight="700" text-anchor="end" fill="#334155">P₁</text>
+        <text x="458" y="263" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">V₁</text>
+        <text x="610" y="263" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">V₂</text>
+
+        <!-- Cycle arrows -->
+        <!-- D->A (up, absorb Q) -->
+        <line x1="458" y1="202" x2="458" y2="120" stroke="#dc2626" stroke-width="2.6" />
+        <polygon points="458,114 453,123 463,123" fill="#dc2626" />
+        <!-- A->B (right, absorb Q) -->
+        <line x1="458" y1="114" x2="604" y2="114" stroke="#dc2626" stroke-width="2.6" />
+        <polygon points="610,114 601,109 601,119" fill="#dc2626" />
+        <!-- B->C (down, release Q) -->
+        <line x1="610" y1="114" x2="610" y2="196" stroke="#2563eb" stroke-width="2.6" />
+        <polygon points="610,202 605,193 615,193" fill="#2563eb" />
+        <!-- C->D (left, release Q) -->
+        <line x1="610" y1="202" x2="464" y2="202" stroke="#2563eb" stroke-width="2.6" />
+        <polygon points="458,202 467,197 467,207" fill="#2563eb" />
+
+        <!-- Vertices -->
+        <circle cx="458" cy="114" r="4" fill="#0f172a" />
+        <circle cx="610" cy="114" r="4" fill="#0f172a" />
+        <circle cx="610" cy="202" r="4" fill="#0f172a" />
+        <circle cx="458" cy="202" r="4" fill="#0f172a" />
+        <text x="448" y="106" font-size="11.5" font-weight="700" fill="#0f172a">A</text>
+        <text x="618" y="108" font-size="11.5" font-weight="700" fill="#0f172a">B (최고 T)</text>
+        <text x="618" y="216" font-size="11.5" font-weight="700" fill="#0f172a">C</text>
+        <text x="444" y="216" font-size="11.5" font-weight="700" fill="#0f172a">D</text>
+
+        <!-- Heat arrows and Net Work label -->
+        <text x="534" y="104" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">열 흡수 구간 (Q₁: D→A→B)</text>
+        <text x="534" y="220" font-size="11" font-weight="700" text-anchor="middle" fill="#2563eb">열 방출 구간 (Q₂: B→C→D)</text>
+        <text x="534" y="152" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">닫힌 넓이 = 알짜 일</text>
+        <text x="534" y="170" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">W_알짜 = Q₁ - Q₂</text>
+        <text x="534" y="187" font-size="10.5" text-anchor="middle" fill="#475569">(1순환 후 ΔU_총 = 0)</text>
+
+        <text x="520" y="294" font-size="11" text-anchor="middle" fill="#334155">열효율 e = W_알짜 / Q₁ = 1 - Q₂/Q₁ &lt; 1</text>
+      </svg>
+      <div class="caption">(가) \(P\text{-}V\) 그래프에서 단열 곡선은 온도 하강 때문에 등온 곡선보다 항상 가파르다. (나) 1회 순환 후 처음 상태 \(A\)로 돌아오면 총 내부에너지 변화 \(\Delta U_{\text{총}} = 0\)이므로 닫힌 도형의 넓이가 곧 알짜 일 \(W = Q_1 - Q_2\)이다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · \(P\text{-}V\) 직사각형 순환 과정의 열역학 제1법칙과 열효율 정량 계산</strong>
+      <p>
+        단원자 이상기체가 위 그림 (나)처럼 \(P_1 = P_0,\; P_2 = 2P_0,\; V_1 = V_0,\; V_2 = 3V_0\)인 직사각형 순환 과정 \(D(P_0, V_0) \to A(2P_0, V_0) \to B(2P_0, 3V_0) \to C(P_0, 3V_0) \to D(P_0, V_0)\)를 1회 완주하였다.
+        단원자 이상기체의 내부에너지 \(U = \frac{3}{2}PV\)를 이용하여 각 구간별 \(W, \Delta U, Q\)와 이 열기관의 열효율 \(e\)를 구하시오.
+      </p>
+      <ol>
+        <li><strong>구간 \(D \to A\) (등적 가열)</strong>: \(\Delta V = 0 \Rightarrow W_{DA} = 0\). \(\Delta U_{DA} = \frac{3}{2}(2P_0 V_0 - P_0 V_0) = +\frac{3}{2}P_0 V_0\). 따라서 \(Q_{DA} = +\frac{3}{2}P_0 V_0\) (열 흡수).</li>
+        <li><strong>구간 \(A \to B\) (등압 팽창)</strong>: \(W_{AB} = 2P_0(3V_0 - V_0) = +4P_0 V_0\). \(\Delta U_{AB} = \frac{3}{2}(6P_0 V_0 - 2P_0 V_0) = +6P_0 V_0\). 따라서 \(Q_{AB} = 6 + 4 = +10P_0 V_0\) (열 흡수).</li>
+        <li><strong>구간 \(B \to C\) (등적 냉각)</strong>: \(W_{BC} = 0\), \(\Delta U_{BC} = \frac{3}{2}(3P_0 V_0 - 6P_0 V_0) = -\frac{9}{2}P_0 V_0 \Rightarrow Q_{BC} = -\frac{9}{2}P_0 V_0\) (열 방출).</li>
+        <li><strong>구간 \(C \to D\) (등압 압축)</strong>: \(W_{CD} = P_0(V_0 - 3V_0) = -2P_0 V_0\), \(\Delta U_{CD} = \frac{3}{2}(P_0 V_0 - 3P_0 V_0) = -3P_0 V_0 \Rightarrow Q_{CD} = -5P_0 V_0\) (열 방출).</li>
+        <li><strong>총 흡수열 \(Q_1\), 알짜 일 \(W_{\text{알짜}}\), 열효율 \(e\)</strong>:
+          <ul>
+            <li>고열원에서 <strong>흡수한 총열량</strong> \(Q_1 = Q_{DA} + Q_{AB} = \frac{3}{2}P_0 V_0 + 10P_0 V_0 = \frac{23}{2}P_0 V_0 = 11.5\,P_0 V_0\).</li>
+            <li>1순환 <strong>알짜 일</strong> \(W_{\text{알짜}} = W_{AB} + W_{CD} = 4P_0 V_0 - 2P_0 V_0 = 2P_0 V_0\) (= 직사각형 넓이 \((2P_0 - P_0)(3V_0 - V_0) = 2P_0 V_0\)). (검산: \(\Delta U_{\text{총}} = \frac{3}{2} + 6 - \frac{9}{2} - 3 = 0\)!)</li>
+            <li><strong>열효율</strong>: \(e = \dfrac{W_{\text{알짜}}}{Q_1} = \dfrac{2P_0 V_0}{11.5\,P_0 V_0} = \dfrac{4}{23} \approx 17.4\%\). (주의: 분모에 알짜열 \(Q_1 - Q_2\)가 아니라 반드시 <strong>흡수한 열 \(Q_1\)만</strong> 넣어야 합니다!)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>열역학 제2법칙, 엔트로피와 열기관의 효율 한계</h2>
+    <p>
+      뜨거운 커피가 식으며 방 안의 공기를 데우는 현상은 에너지 보존(제1법칙)을 만족하지만, 거꾸로 미지근한 공기가 스스로 열을 모아 커피를 다시 끓게 만드는 일은 우주에서 결코 일어나지 않습니다.
+      이처럼 자연계에서 자발적으로 일어나는 과정에는 되돌아갈 수 없는 한 방향성(<strong>비가역성, irreversibility</strong>)이 존재하며, 이를 규정한 자연의 절대 법칙이 <strong>열역학 제2법칙</strong>입니다.
+    </p>
+    <ul>
+      <li><strong>클라우지우스 진술 (열의 방향성)</strong>: 외부에서 일을 해 주지 않고서는 열이 저온 물체에서 고온 물체로 스스로 이동할 수 없다.</li>
+      <li><strong>켈빈-플랑크 진술 (열기관의 한계)</strong>: 고열원에서 흡수한 열을 저열원으로 전혀 방출하지 않고 100% 일로 전환하는 순환 열기관은 만들 수 없다(\(e &lt; 1\)).</li>
+      <li><strong>엔트로피 진술 (통계역학적 해석)</strong>: 계의 무질서도(미시적 경우의 수 \(\Omega\)에 비례, 볼츠만 식 \(S = k_B \ln\Omega\))를 나타내는 물리량을 <strong>엔트로피(Entropy, \(S\))</strong>라 하며, <strong>고립계에서 자발적인 자연 현상은 항상 엔트로피가 증가하는 방향(\(\Delta S_{\text{고립}} \ge 0\))으로 진행</strong>한다. (주의: 냉장고 내부나 생명체처럼 <em>국소적인 열린계</em>는 외부 에너지를 써서 엔트로피를 줄일 수 있지만, 주변 환경의 엔트로피가 그보다 더 크게 증가하여 <strong>우주 전체의 엔트로피는 항상 증가</strong>합니다!)</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 열기관의 열효율과 카르노 기관의 이론적 한계</strong>
+      <p>고열원(절대온도 \(T_1\))에서 열 \(Q_1\)을 흡수하여 일 \(W\)를 하고 저열원(절대온도 \(T_2\))으로 열 \(Q_2\)를 방출하는 열기관에 대하여:</p>
+      $$
+      \begin{aligned}
+      \text{에너지 보존(제1법칙):}\quad &amp; W = Q_1 - Q_2 \\
+      \text{열기관의 열효율:}\quad &amp; e = \frac{W}{Q_1} = \frac{Q_1 - Q_2}{Q_1} = 1 - \frac{Q_2}{Q_1} &lt; 1 \qquad (\text{항상 } Q_2 &gt; 0) \\
+      \text{카르노 기관(이론적 최대 효율):}\quad &amp; e_{\text{Carnot}} = 1 - \frac{T_2}{T_1} \qquad (\text{반드시 절대온도 } \text{K} \text{ 대입!})
+      \end{aligned}
+      $$
+      <p>
+        카르노 기관은 두 개의 등온 과정과 두 개의 단열 과정으로만 이루어진 이상적 가역 열기관입니다.
+        고열원 온도 \(T_1\)이 높고 저열원 온도 \(T_2\)가 낮을수록 최대 효율이 높아지지만, 절대 영도(\(T_2 = 0\text{ K}\))에 도달하는 것이 불가능하므로 어떠한 열기관도 열효율 \(100\%\)(\(e = 1\))에 도달할 수 없습니다.
+      </p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>영구기관이 불가능한 물리적 이유 (<var>12물리01-06</var> 과학적 논증 핵심 비교)</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>제1종 영구기관</th>
+          <th>제2종 영구기관</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>작동 주장</strong></td>
+          <td>외부 에너지 공급 없이 스스로 에너지를 만들어 내며 영구히 일을 하는 장치 (예: 자석 회전 바퀴, 자기 물레방아)</td>
+          <td>단일 열원(예: 바닷물·대기)의 열에너지를 흡수해 저열원 방출 없이 100% 일로 바꾸어 움직이는 배·기관</td>
+        </tr>
+        <tr>
+          <td><strong>위배하는 법칙</strong></td>
+          <td><strong>열역학 제1법칙 (에너지 보존 법칙) 위배</strong></td>
+          <td>에너지 총량은 보존되지만 <strong>열역학 제2법칙 (엔트로피 증가·\(e &lt; 1\)) 위배</strong></td>
+        </tr>
+        <tr>
+          <td><strong>불가능 논증 핵심</strong></td>
+          <td>에너지는 무에서 창조될 수 없으며, 실제 장치에서는 마찰열로 역학적 에너지가 계속 소모되어 반드시 멈춘다.</td>
+          <td>열기관이 순환하며 계속 일을 하려면 반드시 고열원과 저열원 사이의 온도 차가 필요하며, 필연적으로 \(Q_2 &gt; 0\)을 저열원으로 방출해야 한다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 열역학 제1법칙 부호, 단열·등온 구분, 엔트로피 및 영구기관 논증 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "물통에 담긴 뜨거운 물 1컵과 차가운 물 1컵을 섞으면 미지근해집니다. 반대로 미지근한 물이 저절로 왼쪽은 뜨겁고 오른쪽은 차갑게 갈라진다면, 에너지 총량은 똑같은데 왜 자연에서는 절대 안 일어날까요?" ② "자전거 타이어에 펌프질을 빠르게 하면 펌프 몸통이 뜨거워지고, 반대로 압축 공기 스프레이를 길게 분사하면 캔이 얼음처럼 차가워집니다. 불을 대거나 얼음을 댄 것도 아닌데 왜 온도가 변할까요?" ③ "태평양 바닷물에는 인류가 수천 년 쓸 열에너지가 들어 있습니다. 바닷물에서 열을 뽑아 프로펠러를 돌리고 차가워진 얼음물을 뒤로 버리며 항해하는 '무연료 선박'은 에너지 보존 법칙을 어기지 않는데 왜 못 만들까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"등온 팽창할 때 온도 변화가 없으니 열 출입도 없다(\(Q = 0\)?)"</em> → 가장 흔한 등온 vs 단열 혼동! <strong>등온</strong>은 \(\Delta T = 0 \Rightarrow \Delta U = 0\)이지만 팽창 일(\(W &gt; 0\))을 하기 위해 외부로부터 정확히 \(Q = W\)만큼 <strong>열을 흡수해야만</strong> 온도가 유지됩니다! 반대로 <strong>단열</strong>은 열 출입만 \(Q = 0\)일 뿐, 팽창할 때 자신의 내부에너지를 깎아 일을 하므로(\(\Delta U = -W &lt; 0\)) <strong>온도가 뚝 떨어집니다</strong>! ② <em>"카르노 효율 \(e = 1 - T_2/T_1\)에 섭씨 온도(\({}^\circ\text{C}\))를 그대로 대입함"</em> → 예: \(T_1 = 227^\circ\text{C}, T_2 = 27^\circ\text{C}\)일 때 섭씨를 넣으면 \(1 - 27/227 \approx 88\%\)라는 엉터리 값이 나오고, 절대온도(\(500\text{ K}, 300\text{ K}\))를 넣어야 정확한 \(1 - 300/500 = 40\%\)가 나옴을 첫 수업에서 충격 요법으로 비교해 줍니다. ③ <em>"냉장고나 생물은 질서를 만드니 열역학 제2법칙에 위배된다"</em> → 열역학 제2법칙은 <strong>고립계(전체 우주)</strong>에 대한 법칙입니다! 냉장고 뒷면 방열판에서 방출되는 열이 실내를 더 크게 데우므로, 냉장고+방 전체의 엔트로피는 분명히 증가합니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 열역학 제1법칙을 <strong>'용돈 기입장(\(Q\)[받은 용돈] = \(\Delta U\)[저금통 잔고 변화] + \(W\)[지출])'</strong>으로 비유하면 4대 과정이 1분 만에 직관화됩니다(등적 = 지출 0이라 용돈 전부 저금, 등온 = 저금 변동 0이라 용돈 전부 지출, 단열 = 용돈 0인데 지출하면 저금통이 줄어듦!). 실험으로는 <strong>압축 발화기(불 피스톤)</strong>로 솜을 순식간에 점화시키는 단열 압축 시연과, <strong>페트병 탄산펌프(간이 구름 생성기)</strong>에서 뚜껑을 펑 여는 순간 단열 팽창으로 하얀 안개가 피어오르는 시연을 병행하면 반응이 폭발적입니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 3장의 <em>마찰에 의한 역학적 에너지 감소</em>를 열에너지 보존(<var>12물리01-05</var>)으로 완결하며, 지구과학 <em>단열 감률과 구름 생성·푄 현상</em>, 화학 <em>엔탈피·엔트로피·자발성(\(\Delta G\))</em>, 진로 선택 <em>역학과 에너지(기체 분자 운동론)</em>와 다학제적으로 연결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 <var>12물리01-06</var> 평가에서는 영구기관 그림을 제시하고 <strong>"제1종(제1법칙 위배)인지 제2종(제2법칙 위배)인지 판정하고 과학적으로 반박하는 논증 서술형"</strong>이 핵심입니다. 심화 내신에서는 \(P\text{-}V\) 순환 그래프에서 ① <strong>열을 흡수하는 구간과 방출하는 구간을 \(\Delta U\)와 \(W\)의 부호로 판별</strong>하고, ② <strong>열효율 분모에 반드시 흡수열 \(Q_1\)만 합산</strong>하는 훈련을 철저히 점검하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 5장: 특수 상대성 이론과 질량-에너지 동등성 -->
+    <!-- ===================================================================== -->
+    <h1>특수 상대성 이론과 질량-에너지 동등성</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 교육과정 연계 · 진로 선택 《역학과 에너지》 및 현대 물리학 입문</span>
+      <ul>
+        <li><strong>선수 개념</strong>: 상대 속도(관성 좌표계에서의 속도 덧셈), 파동의 전파와 간섭(빛의 파동성), 피타고라스 정리(\(a^2 + b^2 = c^2\)), 통합과학1 <em>태양 에너지 생성(수소 핵융합)</em>.</li>
+        <li><strong>단원의 의의</strong>: 2022 개정에서는 진로 선택 《역학과 에너지》로 심화 편제되었으나, 2015 개정 물리학Ⅰ '1. 역학과 에너지'의 대미를 장식하며 고전 역학(절대 시공간)에서 현대 물리학(시공간 통합 및 \(E = mc^2\))으로 도약하는 가장 상징적인 관문입니다.</li>
+      </ul>
+    </div>
+
+    <h2>마이컬슨-몰리 실험과 특수 상대성 이론의 두 가설</h2>
+    <p>
+      19세기 말 물리학자들은 소리나 물결에 매질이 있듯이 빛(전자기파)을 전달하는 보이지 않는 매질 <strong>에테르(ether)</strong>가 우주 공간 전체에 정지해 있다고 믿었습니다.
+      만약 에테르가 존재한다면 지구가 태양 주위를 초속 약 \(30\text{ km/s}\)로 공전할 때 마치 달리는 차 창밖으로 바람이 부는 것처럼 <strong>'에테르 바람'</strong>이 불어, 공전 방향과 나란히 왕복하는 빛과 수직으로 왕복하는 빛의 왕복 시간에 미세한 차이가 생겨야 합니다.
+    </p>
+    <ul>
+      <li><strong>마이컬슨-몰리 실험 (1887)</strong>: 정밀한 빛 간섭계로 수직인 두 경로를 왕복한 빛의 간섭무늬를 측정하고 장치를 \(90^\circ\) 회전시켜 시간 차를 탐색했으나, <strong>어떠한 방향이나 계절에서도 간섭무늬 이동이 전혀 관측되지 않았습니다(Null result)</strong>.</li>
+      <li><strong>역사적 결론</strong>: 빛을 나르는 절대 정지 매질인 <strong>에테르는 존재하지 않으며</strong>, 진공 속 빛의 속력 \(c\)는 지구의 공전 속도나 광원의 움직임과 무관하게 항상 일정합니다!</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>핵심 원리 · 아인슈타인의 특수 상대성 이론 두 가설 (1905)</strong>
+      <ol>
+        <li><strong>상대성 원리 (Principle of Relativity)</strong>: 서로 일정한 속도로 움직이는 모든 <strong>관성 좌표계</strong>에서 역학 법칙뿐 아니라 전자기학 등 <strong>모든 물리 법칙은 동일한 형태로 성립</strong>한다. (어느 관성계가 '절대 정지' 상태인지 가려낼 물리 실험은 존재하지 않는다!)</li>
+        <li><strong>광속 불변 원리 (Constancy of the Speed of Light)</strong>: 진공 중에서 빛의 속력 \(c \approx 3.0 \times 10^8\text{ m/s}\)는 광원이나 관찰자의 운동 상태에 관계없이 <strong>모든 관성 좌표계에서 항상 같은 값 \(c\)로 측정</strong>된다.</li>
+      </ol>
+    </div>
+
+    <p>
+      광속 불변 원리는 일상적인 갈릴레이 속도 덧셈을 정면으로 뒤집습니다.
+      \(0.6c\)로 달리는 우주선의 전조등에서 앞쪽으로 빛을 쏘아도 지상의 관찰자가 측정한 빛의 속력은 \(1.6c\)가 아니라 정확히 <strong>\(c\)</strong>이며, 빛이 우주선을 향해 정면으로 다가와도 우주선 안 관찰자가 측정한 속력 역시 정확히 <strong>\(c\)</strong>입니다!
+      빛의 속력 \(c = \frac{\text{거리}}{\text{시간}}\)이 모든 관찰자에게 절대 불변이라면, 그 대가로 우리가 절대적이라 믿었던 <strong>시간과 공간(거리)이 관찰자의 운동 상태에 따라 상대적으로 변해야만 합니다.</strong>
+    </p>
+
+    <h2>동시성의 상대성, 시간 팽창과 길이 수축</h2>
+
+    <h3>동시성의 상대성 (Relativity of Simultaneity)</h3>
+    <p>
+      오른쪽으로 빠른 등속도 \(v\)로 날아가는 우주선의 정중앙 광원에서 양쪽 끝 검출기 \(A\)(뒤쪽 벽)와 \(B\)(앞쪽 벽)를 향해 빛을 동시에 발사했다고 합시다.
+    </p>
+    <ul>
+      <li><strong>우주선 안 관찰자</strong>: 자신은 정지해 있고 중앙에서 \(A\)와 \(B\)까지 거리가 같으며 양쪽 빛의 속력도 \(c\)로 같으므로, <strong>두 빛은 \(A\)와 \(B\)에 동시에 도달</strong>합니다.</li>
+      <li><strong>지상의 정지 관찰자</strong>: 빛이 발사된 뒤에도 우주선이 오른쪽으로 계속 이동하므로, <strong>뒤쪽 벽 \(A\)는 왼쪽으로 가는 빛을 마중 나가고 앞쪽 벽 \(B\)는 오른쪽으로 가는 빛으로부터 도망</strong>갑니다. 양쪽 빛의 속력은 지면 기준에서도 똑같이 \(c\)이므로, 지상 관찰자에게는 <strong>빛이 뒤쪽 벽 \(A\)에 먼저 도달하고 앞쪽 벽 \(B\)에 나중에 도달</strong>합니다!</li>
+      <li><strong>결론</strong>: 서로 떨어진 두 장소에서 일어난 두 사건이 한 관성계에서 동시라 하더라도, 그에 대해 움직이는 다른 관성계에서는 동시가 아닙니다. (단, <em>같은 한 장소</em>에서 동시에 일어난 사건은 모든 관성계에서 동시입니다!)</li>
+    </ul>
+
+    <h3>시간 팽창 (Time Dilation) — 빛시계 피타고라스 정리 엄밀 유도</h3>
+    <div class="proof-box">
+      <strong>엄밀 유도 · 빛시계(Light Clock)와 로런츠 인자 \(\gamma\)</strong>
+      <p>
+        간격이 \(L\)인 위아래 두 거울 사이를 빛이 수직 왕복할 때마다 1초씩 똑딱이는 <strong>빛시계</strong>가 속력 \(v\)로 등속 비행하는 우주선에 실려 있다고 합시다.
+      </p>
+      <ol>
+        <li><strong>우주선 안 관찰자(고유 시간 \(\Delta t_0\))</strong>: 빛이 같은 장소(광원)에서 출발해 수직으로 왕복(거리 \(2L\))하므로 걸린 시간은 <strong>고유 시간(proper time)</strong>입니다.
+          $$\Delta t_0 = \frac{2L}{c} \implies L = \frac{1}{2}c\Delta t_0$$</li>
+        <li><strong>지상 정지 관찰자(팽창 시간 \(\Delta t\))</strong>: 빛이 올라갔다 내려오는 시간 \(\Delta t\) 동안 거울 전체가 오른쪽으로 거리 \(v\Delta t\)만큼 이동하므로, 빛은 빗변을 따라 지그재그 경로(총길이 \(c\Delta t\))로 이동합니다. 편도 직각삼각형에 피타고라스 정리를 적용하면:
+          $$\left(\frac{1}{2}c\Delta t\right)^2 = L^2 + \left(\frac{1}{2}v\Delta t\right)^2 = \left(\frac{1}{2}c\Delta t_0\right)^2 + \left(\frac{1}{2}v\Delta t\right)^2$$</li>
+        <li><strong>\(\Delta t\)에 대해 정리</strong>: 양변에 \(4\)를 곱하고 \(\Delta t^2\) 항을 좌변으로 모읍니다.
+          $$(c^2 - v^2)\Delta t^2 = c^2 \Delta t_0^2 \implies \Delta t^2 = \frac{\Delta t_0^2}{1 - (v/c)^2} \implies \Delta t = \frac{\Delta t_0}{\sqrt{1 - (v/c)^2}} = \gamma \Delta t_0$$</li>
+      </ol>
+      <p>
+        여기서 <strong>로런츠 인자(Lorentz factor)</strong> \(\gamma = \dfrac{1}{\sqrt{1 - (v/c)^2}}\)는 \(0 &lt; v &lt; c\)일 때 항상 <strong>\(\gamma &gt; 1\)</strong>입니다.
+        따라서 지상 관찰자가 측정한 시간 \(\Delta t\)는 우주선 고유 시간 \(\Delta t_0\)보다 항상 깁니다(\(\Delta t &gt; \Delta t_0\)) — 즉 <strong>"움직이는 시계는 정지한 관찰자가 보기에 느리게 간다!"</strong>
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 325" width="700" height="325" role="img" aria-label="빛시계를 이용한 특수 상대성 이론의 시간 팽창 피타고라스 정리 기하학적 증명">
+        <rect x="0" y="0" width="700" height="325" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">빛시계(Light Clock) 시간 팽창 유도: 광속 불변(c) + 피타고라스 정리 ⇒ Δt = γΔt₀</text>
+
+        <!-- Left panel: Inside spaceship (Proper time) -->
+        <rect x="16" y="42" width="290" height="268" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="161" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">(가) 우주선 내부 관찰자 (고유 시간 Δt₀)</text>
+
+        <!-- Spaceship frame -->
+        <rect x="78" y="84" width="166" height="156" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" rx="8" />
+        <!-- Top & bottom mirrors -->
+        <rect x="116" y="94" width="90" height="8" fill="#64748b" rx="2" />
+        <rect x="116" y="222" width="90" height="8" fill="#64748b" rx="2" />
+        <text x="161" y="90" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">위쪽 거울</text>
+        <text x="161" y="246" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">광원 · 검출기 (같은 위치!)</text>
+
+        <!-- Light beam vertical up & down -->
+        <line x1="156" y1="222" x2="156" y2="108" stroke="#ea580c" stroke-width="2.6" />
+        <polygon points="156,102 151,111 161,111" fill="#ea580c" />
+        <line x1="166" y1="102" x2="166" y2="216" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="4,2" />
+        <polygon points="166,222 161,213 171,213" fill="#f59e0b" />
+
+        <!-- Dimension L -->
+        <line x1="100" y1="102" x2="100" y2="222" stroke="#1d4ed8" stroke-width="1.5" />
+        <line x1="95" y1="102" x2="105" y2="102" stroke="#1d4ed8" stroke-width="1.5" />
+        <line x1="95" y1="222" x2="105" y2="222" stroke="#1d4ed8" stroke-width="1.5" />
+        <text x="90" y="166" font-size="12" font-weight="700" text-anchor="end" fill="#1d4ed8">L</text>
+
+        <text x="161" y="272" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">왕복 거리 2L = cΔt₀</text>
+        <text x="161" y="294" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">⇒ L = ½cΔt₀</text>
+
+        <!-- Right panel: Ground observer (Dilated time) -->
+        <rect x="318" y="42" width="366" height="268" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6" />
+        <text x="501" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">(나) 지상 정지 관찰자 (팽창 시간 Δt)</text>
+
+        <!-- Velocity arrow -->
+        <line x1="452" y1="78" x2="544" y2="78" stroke="#16a34a" stroke-width="2.2" />
+        <polygon points="550,78 541,73 541,83" fill="#16a34a" />
+        <text x="501" y="74" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">우주선 이동 속력 v</text>
+
+        <!-- Shaded right triangle (left half) -->
+        <polygon points="384,222 504,222 504,102" fill="rgba(37,99,235,0.13)" />
+        <!-- Right-angle marker at (504, 222) -->
+        <polyline points="492,222 492,210 504,210" fill="none" stroke="#1d4ed8" stroke-width="1.5" />
+
+        <!-- Three mirror snapshots -->
+        <rect x="358" y="222" width="52" height="7" fill="#64748b" rx="2" />
+        <rect x="478" y="95" width="52" height="7" fill="#64748b" rx="2" />
+        <rect x="598" y="222" width="52" height="7" fill="#64748b" rx="2" />
+        <!-- Dashed faint companion mirrors -->
+        <rect x="358" y="95" width="52" height="6" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,2" />
+        <rect x="598" y="95" width="52" height="6" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,2" />
+
+        <!-- Vertical height line L -->
+        <line x1="504" y1="102" x2="504" y2="222" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4,3" />
+        <text x="512" y="166" font-size="11.5" font-weight="700" fill="#1d4ed8">L = ½cΔt₀</text>
+
+        <!-- Diagonal light paths -->
+        <line x1="384" y1="222" x2="499" y2="107" stroke="#ea580c" stroke-width="2.8" />
+        <polygon points="504,102 494,106 500,112" fill="#ea580c" />
+        <line x1="504" y1="102" x2="619" y2="217" stroke="#f59e0b" stroke-width="2.8" />
+        <polygon points="624,222 614,218 620,212" fill="#f59e0b" />
+
+        <!-- Side labels -->
+        <text x="424" y="152" font-size="12" font-weight="700" text-anchor="end" fill="#c2410c">½cΔt</text>
+        <text x="576" y="152" font-size="12" font-weight="700" fill="#b45309">½cΔt</text>
+
+        <!-- Horizontal base labels -->
+        <line x1="384" y1="238" x2="504" y2="238" stroke="#16a34a" stroke-width="1.8" />
+        <text x="444" y="253" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">½vΔt</text>
+        <line x1="504" y1="238" x2="624" y2="238" stroke="#16a34a" stroke-width="1.8" />
+        <text x="564" y="253" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">½vΔt</text>
+
+        <text x="384" y="216" font-size="10" text-anchor="end" fill="#475569">t=0</text>
+        <text x="654" y="216" font-size="10" fill="#475569">t=Δt</text>
+
+        <!-- Summary formula box -->
+        <rect x="334" y="264" width="334" height="36" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="5" />
+        <text x="501" y="280" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">(½cΔt)² = (½cΔt₀)² + (½vΔt)²</text>
+        <text x="501" y="295" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">⇒ Δt = Δt₀ / √(1 - v²/c²) = γΔt₀ &gt; Δt₀</text>
+      </svg>
+      <div class="caption">광속 불변 원리 때문에 지상 관찰자가 본 빛도 똑같은 속력 \(c\)로 빗변을 달린다. 빗변이 수직 높이보다 길므로 왕복 시간 \(\Delta t\)는 우주선 고유 시간 \(\Delta t_0\)보다 항상 \(\gamma\)배 길어진다(시간 팽창).</div>
+    </div>
+
+    <h3>길이 수축 (Length Contraction)과 우주선 뮤온(Muon) 관측 증거</h3>
+    <p>
+      시간이 팽창하면 공간의 길이도 함께 변해야만 두 관찰자가 측정하는 상대 속력 \(v\)가 모순 없이 일치합니다.
+      관찰자에 대해 <strong>정지해 있는 물체(또는 두 지점 사이)의 길이를 고유 길이(\(L_0\))</strong>라 할 때, 속력 \(v\)로 움직이는 물체의 길이를 측정하면 <strong>운동 방향과 나란한 길이만 \(\frac{1}{\gamma}\)배로 짧아집니다</strong> (운동 방향에 <em>수직인</em> 폭·높이는 전혀 수축하지 않습니다!).
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 시간 팽창과 길이 수축 (로런츠 인자 \(\gamma = \dfrac{1}{\sqrt{1 - v^2/c^2}} &gt; 1\))</strong>
+      $$
+      \text{시간 팽창:}\quad \Delta t = \gamma \Delta t_0 &gt; \Delta t_0, \qquad\qquad
+      \text{길이 수축:}\quad L = \frac{L_0}{\gamma} = L_0\sqrt{1 - \frac{v^2}{c^2}} &lt; L_0
+      $$
+      <p>
+        자주 출제되는 피타고라스 로런츠 인자 쌍:
+        \(v = 0.6c \implies \gamma = \frac{5}{4} = 1.25\) (\(\frac{1}{\gamma} = 0.8\)),
+        \(v = 0.8c \implies \gamma = \frac{5}{3} \approx 1.67\) (\(\frac{1}{\gamma} = 0.6\)).
+      </p>
+    </div>
+
+    <p>
+      시간 팽창과 길이 수축이 단순한 사고실험이 아니라 실제 자연 현상임을 가장 극적으로 입증한 실험적 증거가 바로 <strong>우주선(Cosmic Ray) 뮤온(\(\mu\))의 수명 관측</strong>입니다.
+      지표면 상공 약 \(L_0 \approx 10\text{ km}\) 대기권에서 생성된 뮤온은 속력 \(v \approx 0.995c\) (\(\gamma \approx 10\))로 지면을 향해 떨어지는데, 실험실에서 정지한 뮤온의 평균 수명(고유 수명)은 불과 \(\Delta t_0 \approx 2.2\ \mu\text{s}\) (\(2.2 \times 10^{-6}\text{ s}\))뿐입니다.
+      고전 역학대로라면 뮤온은 고작 \(v\Delta t_0 \approx 3\times 10^8 \times 2.2\times 10^{-6} \approx 660\text{ m}\)밖에 날지 못하고 상공에서 전부 붕괴해야 하지만, 실제로는 지표면 검출기에서 수많은 뮤온이 관측됩니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>우주선 뮤온의 지표면 도달에 대한 두 관성계의 완벽한 쌍대(Dual) 해석</caption>
+      <thead>
+        <tr>
+          <th>물리량 / 해석 기준</th>
+          <th>지상 정지 관찰자 좌표계</th>
+          <th>뮤온과 함께 움직이는 좌표계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>누가 움직이는가?</strong></td>
+          <td>뮤온이 \(v \approx 0.995c\)로 지면을 향해 하강</td>
+          <td>뮤온은 정지해 있고, <strong>지구와 대기권이 \(v \approx 0.995c\)로 뮤온을 향해 돌진</strong></td>
+        </tr>
+        <tr>
+          <td><strong>대기권 두께(거리)</strong></td>
+          <td><strong>고유 길이</strong> \(L_0 \approx 10\text{ km}\) (대기가 지상에 정지!)</td>
+          <td><strong>길이 수축</strong> \(L = \dfrac{L_0}{\gamma} \approx \dfrac{10\text{ km}}{10} = 1\text{ km}\) 이하로 짧아짐!</td>
+        </tr>
+        <tr>
+          <td><strong>뮤온의 수명(시간)</strong></td>
+          <td><strong>시간 팽창</strong> \(\Delta t = \gamma \Delta t_0 \approx 10 \times 2.2\ \mu\text{s} = 22\ \mu\text{s}\)로 늘어남!</td>
+          <td><strong>고유 시간</strong> \(\Delta t_0 \approx 2.2\ \mu\text{s}\) (뮤온 입장에선 자기 시계가 정상 속도!)</td>
+        </tr>
+        <tr>
+          <td><strong>지표면 도달 설명</strong></td>
+          <td>수명이 10배 길어져 약 \(6.6\text{ km}\) 이상 비행 가능 → <strong>시간 팽창</strong>으로 설명!</td>
+          <td>대기권 두께 자체가 \(1\text{ km}\) 수준으로 얇아져 \(2.2\ \mu\text{s}\) 만에 통과 → <strong>길이 수축</strong>으로 설명!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>핵심 함정 경고 · "고유 시간·고유 길이 판별 공식"과 쌍둥이 역설의 해법</strong>
+      <ul>
+        <li><strong>고유 시간(\(\Delta t_0\)) 판별법</strong>: 두 사건(시작·끝)이 <strong>같은 한 장소</strong>에서 일어나는 좌표계의 시간이 고유 시간이며, 모든 관성계 중 <strong>가장 짧은 시간</strong>입니다. (뮤온의 탄생과 소멸은 뮤온 자신의 위치에서 일어나므로 뮤온의 시간이 고유 시간!)</li>
+        <li><strong>고유 길이(\(L_0\)) 판별법</strong>: 측정 대상(막대·행성 사이 거리)이 <strong>정지해 있는</strong> 좌표계의 길이가 고유 길이이며, 모든 관성계 중 <strong>가장 긴 길이</strong>입니다.</li>
+        <li><strong>시간 팽창은 상호 대칭! (쌍둥이 역설)</strong>: 두 우주선이 서로 등속으로 스쳐 지나갈 때는 \(A\)가 보기에 \(B\)의 시계가 느리게 가고, 동시에 \(B\)가 보기에 \(A\)의 시계도 느리게 갑니다(서로 대칭!). 그런데 지구에 남은 형과 우주여행 후 <strong>돌아온</strong> 동생이 재회했을 때 동생만 실제로 더 젊은 이유는, 동생이 반환점에서 <strong>방향을 바꾸기 위해 감속·가속(비관성계 전환)을 겪어 대칭이 깨졌기 때문</strong>입니다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 5-1 · \(0.8c\) 우주선의 지구-행성 여행 (고유 길이와 고유 시간 계산)</strong>
+      <p>
+        지구에 대해 정지해 있는 어떤 외계 행성까지의 고유 거리가 \(L_0 = 8\text{ 광년(ly)}\)이다. 우주선이 지구에서 이 행성까지 일정한 속력 \(v = 0.8c\)로 비행한다.
+        <strong>(1)</strong> 지상 관찰자가 측정한 우주선의 비행 시간 \(\Delta t\),
+        <strong>(2)</strong> 우주선 안 비행사가 측정한 지구-행성 사이 거리 \(L\),
+        <strong>(3)</strong> 우주선 안 비행사가 측정한 비행 시간(비행사가 먹은 나이) \(\Delta t_0\)을 구하시오.
+      </p>
+      <ol>
+        <li><strong>로런츠 인자 계산</strong>: \(\gamma = \dfrac{1}{\sqrt{1 - (0.8)^2}} = \dfrac{1}{\sqrt{1 - 0.64}} = \dfrac{1}{\sqrt{0.36}} = \dfrac{1}{0.6} = \dfrac{5}{3}\).</li>
+        <li><strong>(1) 지상 관찰자의 시간 \(\Delta t\)</strong>: 지상에서는 고유 거리 \(8\text{ 광년}\)을 \(0.8c\)로 날아가므로 \(\Delta t = \dfrac{L_0}{v} = \dfrac{8\text{ ly}}{0.8c} = 10\text{ 년}\).</li>
+        <li><strong>(2) 우주선 비행사가 측정한 거리 \(L\)</strong>: 행성과 지구가 비행사를 향해 \(0.8c\)로 움직이므로 길이 수축이 일어나
+          $$L = \frac{L_0}{\gamma} = 8 \times \frac{3}{5} = 4.8\text{ 광년}$$</li>
+        <li><strong>(3) 우주선 비행사의 시간(고유 시간 \(\Delta t_0\))</strong>: 출발과 도착이 모두 우주선 내부(같은 장소)에서 일어나므로 비행사 시간이 고유 시간입니다!
+          $$\Delta t_0 = \frac{\Delta t}{\gamma} = 10 \times \frac{3}{5} = 6\text{ 년}$$
+          (교차 검산: 비행사 입장에서는 수축된 거리 \(4.8\text{ 광년}\)을 속력 \(0.8c\)로 통과하므로 \(\Delta t_0 = \frac{4.8}{0.8} = 6\text{ 년}\)으로 완벽히 일치합니다!)</li>
+      </ol>
+    </div>
+
+    <h2>질량-에너지 동등성과 핵반응</h2>
+    <p>
+      특수 상대성 이론을 역학의 운동량과 에너지로 확장한 아인슈타인은, 정지해 있는 질량 \(m_0\)인 물체조차 그 자체로 어마어마한 에너지인 <strong>정지 에너지(\(E_0\))</strong>를 품고 있다는 혁명적 결론에 도달했습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 질량-에너지 동등성 (Mass-Energy Equivalence)</strong>
+      $$E_0 = m_0 c^2, \qquad\qquad \Delta E = \Delta m \cdot c^2$$
+      <p>
+        질량과 에너지는 서로 독립된 실체가 아니라 변환 가능한 동등한 물리량입니다!
+        광속의 제곱 \(c^2 \approx 9 \times 10^{16}\text{ m}^2/\text{s}^2\)이 극도로 크므로, 단 \(1\text{ g}\) (\(10^{-3}\text{ kg}\))의 질량이 에너지로 전환되어도 \(\Delta E = 10^{-3} \times 9\times 10^{16} = 9 \times 10^{13}\text{ J}\) (석탄 약 \(3{,}000\text{ 톤}\) 연소열에 필적!)이 방출됩니다.
+      </p>
+    </div>
+
+    <h3>질량 결손(Mass Defect)과 핵반응 보존 법칙</h3>
+    <p>
+      원자핵을 이루는 양성자와 중성자(핵자)가 강한 핵력으로 결합해 원자핵을 만들면, 결합된 원자핵의 질량은 낱개 핵자들의 질량 합보다 살짝 작습니다. 이 줄어든 질량 차이를 <strong>질량 결손(\(\Delta m\))</strong>이라 하며, 정확히 \(\Delta E = \Delta m c^2\)만큼의 에너지(결합 에너지)가 방출됩니다.
+      모든 핵반응에서는 <strong>① 질량수(핵자 수, 위 첨자)의 합 보존</strong>과 <strong>② 전하량(원자 번호, 아래 첨자)의 합 보존</strong>이 성립하면서도, 반응 전 총질량이 반응 후 총질량보다 커서 그 질량 결손 \(\Delta m\)이 막대한 핵에너지로 쏟아져 나옵니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>핵분열(원자력 발전) vs 핵융합(태양·인공태양) 정밀 비교</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>핵분열 (Nuclear Fission)</th>
+          <th>핵융합 (Nuclear Fusion)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>반응 원리</strong></td>
+          <td>무거운 원자핵(우라늄-235)이 느린 중성자를 흡수해 가벼운 두 원자핵과 2~3개의 중성자로 쪼개짐</td>
+          <td>가벼운 원자핵(수소·중수소·삼중수소)이 초고온·초고압에서 결합해 더 무거운 헬륨 원자핵 생성</td>
+        </tr>
+        <tr>
+          <td><strong>대표 핵반응식</strong></td>
+          <td>\({}^{235}_{92}\text{U} + {}^{1}_{0}\text{n} \longrightarrow {}^{141}_{56}\text{Ba} + {}^{92}_{36}\text{Kr} + 3\,{}^{1}_{0}\text{n} + \text{약 } 200\text{ MeV}\)</td>
+          <td>\({}^{2}_{1}\text{H} + {}^{3}_{1}\text{H} \longrightarrow {}^{4}_{2}\text{He} + {}^{1}_{0}\text{n} + 17.6\text{ MeV}\)<br>(태양 내부: \(4\,{}^{1}_{1}\text{H} \longrightarrow {}^{4}_{2}\text{He} + 2e^+ + 2\nu_e + 26.7\text{ MeV}\))</td>
+        </tr>
+        <tr>
+          <td><strong>질량 관계 및 에너지원</strong></td>
+          <td><strong>반응 전 총질량 &gt; 반응 후 총질량</strong> (질량 결손 \(\Delta m \to \Delta m c^2\) 방출)</td>
+          <td><strong>반응 전 총질량 &gt; 반응 후 총질량</strong> (질량 결손 \(\Delta m \to \Delta m c^2\) 방출; 단위 질량당 방출 에너지는 핵분열의 수 배!)</td>
+        </tr>
+        <tr>
+          <td><strong>제어 및 구현 조건</strong></td>
+          <td><strong>연쇄 반응</strong> 제어 필수: <strong>감속재</strong>(물·흑연, 빠른 중성자를 느리게!) + <strong>제어봉</strong>(카드뮴·붕소, 여분 중성자 흡수!)</td>
+          <td>원자핵 간 강한 전기적 반발력을 뚫기 위해 <strong>수억 \(\text{K}\) 초고온 플라스마</strong>와 토카막(자기장 가둠, KSTAR·ITER) 필요</td>
+        </tr>
+        <tr>
+          <td><strong>장점과 과제</strong></td>
+          <td>현재 상용화 완료, 대용량 무탄소 기저 발전 / 고준위 방사성 폐기물 처리 및 원전 안전 관리 과제</td>
+          <td>바닷물(중수소) 무한 연료, 폭발 위험 극소, 고준위 폐기물 거의 없음 / 상용 발전로 기술 개발 진행 중</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 5-2 · 핵반응식 미지 입자 완성 및 질량 결손 에너지 계산</strong>
+      <p>
+        인공태양(핵융합로)의 핵심 반응인 중수소(\({}^{2}_{1}\text{H}\))와 삼중수소(\({}^{3}_{1}\text{H}\))의 융합 반응식이 다음과 같다.
+        $${}^{2}_{1}\text{H} + {}^{3}_{1}\text{H} \longrightarrow {}^{4}_{2}\text{He} + X + \Delta E$$
+        <strong>(1)</strong> 질량수와 전하량 보존 법칙을 적용하여 입자 \(X\)의 정체를 밝히시오.
+        <strong>(2)</strong> 이 반응에서 질량 결손이 \(\Delta m = 3.1 \times 10^{-29}\text{ kg}\)일 때, 1회 반응당 방출되는 에너지 \(\Delta E\)를 \(\text{J}\) 단위로 구하시오(\(c = 3.0 \times 10^8\text{ m/s}\)).
+      </p>
+      <ol>
+        <li><strong>입자 \(X\) 결정</strong>: 입자 \(X\)를 \({}^{A}_{Z}X\)라 두면
+          <ul>
+            <li>질량수 보존(위 첨자): \(2 + 3 = 4 + A \implies A = 1\)</li>
+            <li>전하량 보존(아래 첨자): \(1 + 1 = 2 + Z \implies Z = 0\)</li>
+          </ul>
+          질량수가 \(1\)이고 전하량이 \(0\)인 입자는 <strong>중성자(\({}^{1}_{0}\text{n}\))</strong>입니다!</li>
+        <li><strong>방출 에너지 \(\Delta E\) 계산</strong>:
+          $$\Delta E = \Delta m \cdot c^2 = (3.1 \times 10^{-29}\text{ kg}) \times (3.0 \times 10^8\text{ m/s})^2 = 3.1 \times 10^{-29} \times 9.0 \times 10^{16} = 2.79 \times 10^{-12}\text{ J}$$
+          (참고: \(1\text{ eV} \approx 1.6 \times 10^{-19}\text{ J}\)로 환산하면 약 \(17.4\text{ MeV}\)로, 화학 반응 1회당 에너지(수 \(\text{eV}\))의 약 수백만 배에 달합니다!)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 광속 불변의 직관 극복, 고유 시간·길이 판별, 뮤온 쌍대 해석, 질량 결손 오개념 교정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "시속 100 km로 달리는 KTX 안에서 앞으로 시속 20 km로 공을 던지면 플랫폼에서 본 공의 속력은 120 km/h입니다. 그렇다면 KTX 앞에서 켠 손전등 빛의 속력도 플랫폼에서 보면 \(c + 100\text{ km/h}\)일까요?" ② "대기권 10 km 상공에서 태어난 뮤온은 빛의 속도로 날아도 수명 동안 고작 660 m밖에 못 갑니다. 그런데 왜 우리가 서 있는 교실 바닥에서도 매초 수백 개의 뮤온이 검출될까요?" ③ "우라늄 핵분열이든 태양 핵융합이든 반응 전후 질량수(양성자+중성자 개수)의 합은 정확히 똑같은데, 도대체 '사라진 질량(\(\Delta m\))'은 어디서 빠져나온 걸까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"우주선 안에서 날아가는 비행사는 자기 시계가 천천히 가고 자기 몸이 얇게 찌그러진 것을 느낀다"</em> → <strong>특수 상대론 최다 오개념!</strong> 상대성 원리에 의해 등속 우주선 내부는 지극히 정상적인 관성계이므로, 비행사 자신은 맥박도 시계도 우주선 길이도 <strong>아무런 이상을 느끼지 못합니다</strong>! 시간 팽창과 길이 수축은 오직 <strong>상대적으로 움직이는 대상을 바라볼 때</strong> 측정되는 시공간 효과입니다. ② <em>"질량수 합이 보존되므로 반응 전후 총질량도 보존된다(질량 결손 부정)"</em> → <strong>'질량수(정수 개수)'와 '실제 질량(kg)'은 다릅니다!</strong> 양성자·중성자 개수는 같지만, 핵자들이 더 단단하게 결합할수록(결합 에너지 증가) 핵자 1개당 실제 질량이 미세하게 줄어들며 그 차이 \(\Delta m\)이 \(E = \Delta m c^2\)로 방출됩니다! (주의: 화학 연소 반응에서도 극미량의 질량 결손 \(\Delta m = \Delta E / c^2\)은 원리적으로 존재하지만 \(10^{-10}\) 수준이라 저울로 측정되지 않을 뿐입니다.) ③ <em>"핵분열은 무거운 핵이 쪼개지니까 질량이 줄고, 핵융합은 합쳐지니까 질량이 늘어난다?"</em> → <strong>둘 다 에너지를 방출하는 반응이므로 둘 다 '반응 전 총질량 &gt; 반응 후 총질량'</strong>입니다! 철(\({}^{56}\text{Fe}\)) 원자핵이 핵자당 질량이 가장 작고 안정하므로, 철보다 무거운 핵은 쪼개질 때, 철보다 가벼운 핵은 합쳐질 때 모두 질량이 줄어듭니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 판서 핵심은 <strong>'고유 시간(\(\Delta t_0\)) = 최소 시간(한 장소 사건) / 고유 길이(\(L_0\)) = 최대 길이(정지 대상)'</strong> 2줄 요약표입니다! 특히 뮤온 표를 좌우 2열로 대칭 판서해 "지상 관찰자 = 시간 팽창 / 뮤온 관찰자 = 길이 수축"이라는 <strong>하나의 물리적 사건에 대한 두 관성계의 완벽한 일치</strong>를 강조하면 학생들의 탄성이 터져 나옵니다. 또한 일상 생활 응용으로 <strong>GPS 위성 시계 보정</strong>(특수 상대론 고속 운동에 의한 하루 \(-7\ \mu\text{s}\) 느려짐 + 일반 상대론 약한 중력장에 의한 하루 \(+45\ \mu\text{s}\) 빨라짐 → 순 보정 \(+38\ \mu\text{s/일}\), 미보정 시 하루 11 km 위치 오차!)을 소개하면 상대성 이론이 먼 우주가 아니라 스마트폰 내비게이션 속에 살아 있음을 체감시킬 수 있습니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 통합과학 <em>태양의 수소 핵융합</em>에 \(E = \Delta m c^2\)의 정량적 근거를 제공하며, 진로 선택 <em>역학과 에너지(일반 상대성 이론·등가 원리·중력 렌즈·블랙홀)</em> 및 <em>빛과 물질(광자의 에너지와 운동량, 쌍생성·쌍소멸)</em>로 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·모의고사 최빈출 3대 문항은 ① <strong>동시성의 상대성</strong>(우주선 중앙에서 빛을 쏠 때 외부 관찰자에게는 <strong>진행 방향 뒤쪽 벽에 먼저 도달</strong> — 앞/뒤 헷갈리지 않게 "뒤쪽 벽이 빛을 마중 나간다"로 기억!), ② <strong>같은 장소 사건 판별</strong>(우주선 내부 시계 vs 두 행성 사이 통과 시간 중 누가 고유 시간을 재는가), ③ <strong>우라늄 핵분열 반응식에서 감속재(속력 감소) vs 제어봉(중성자 흡수) 역할 구분</strong> 및 미지 원소 질량수·원자번호 채우기입니다.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>1. 힘과 에너지 전체 조망 · 뉴턴 역학에서 열역학·특수 상대성 이론까지의 대통합</strong><br>
+      ① <strong>운동의 기술과 뉴턴 법칙</strong>에서 \(v\text{-}t\) 그래프와 자유물체도(FBD)·계(system) 분석으로 모든 직선 운동의 인과(\(\vec{F}=m\vec{a}\))를 정복하고,<br>
+      ② <strong>운동량과 충격량</strong>에서 힘의 시간 누적(\(\vec{I}=\vec{F}\Delta t=\Delta\vec{p}\))과 작용-반작용을 결합해 충돌·폭발의 절대 규칙인 운동량 보존 법칙을 유도했으며,<br>
+      ③ <strong>일과 역학적 에너지 보존</strong>에서 힘의 거리 누적(\(W=Fs\cos\theta\))으로 보존력장의 역학적 에너지 보존(\(\Delta E_k + \Delta E_p = 0\))과 비보존력의 일(\(W_{\text{비보존}}=\Delta E\))을 통합했습니다.<br>
+      ④ <strong>열역학 법칙과 열기관</strong>에서 마찰로 흩어진 에너지까지 내부에너지로 포괄하는 제1법칙(\(Q=\Delta U+W\))과 비가역성·엔트로피 증가·열효율 한계(\(e &lt; 1\))를 규명한 뒤,<br>
+      ⑤ <strong>특수 상대성 이론과 질량-에너지 동등성</strong>에서 광속 불변 원리로부터 시간 팽창(\(\Delta t = \gamma \Delta t_0\)), 길이 수축(\(L = L_0/\gamma\)), 그리고 질량과 에너지의 궁극적 통일(\(E = mc^2\))에 도달했습니다.<br>
+      이 역학과 에너지의 언어는 곧바로 일반 선택 《물리학》의 다음 대단원 <strong>2. 전기와 자기</strong>(전기장·자기장 속 힘과 에너지)와 <strong>3. 빛과 물질</strong>(양자역학), 그리고 진로 선택 <strong>《역학과 에너지》</strong>로 확장되는 물리학 전체의 초석입니다.
+    </div>
+  </article>
+</body>
+
+</html>

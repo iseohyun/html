@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 공통수학2, 함수와 그래프, 일대일대응, 합성함수, 역함수, 유리함수, 무리함수, 점근선, 2022 개정 교육과정, 2028 수능, iseohyun">
+  <meta keywords="고등수학, 공통수학2, 함수와 그래프, 유리함수, 무리함수, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>3. 함수와 그래프: 공통수학2 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <div class="prereq-title">2022 개정 교육과정 · 고등학교 공통 과목 · 공통수학2 · 대단원 3. 함수와 그래프</div>
+      <ul>
+        <li><strong>교과 구분 및 성취기준</strong>: 고1 2학기 공통 과목 <strong>공통수학2</strong>의 3번째 대단원 (<var>10공수2-03-01</var> 함수의 뜻과 그래프, <var>10공수2-03-02</var> 합성함수, <var>10공수2-03-03</var> 역함수, <var>10공수2-03-04</var> 유리함수, <var>10공수2-03-05</var> 무리함수).</li>
+        <li><strong>2028 수능 범위 및 개편 핵심 포인트</strong>: 2028학년도 통합형 수능 수학의 직접 출제 범위는 <em>대수·미적분Ⅰ·확률과 통계</em>이며, <strong>공통수학2는 간접 출제 범위</strong>입니다. 그러나 본 단원의 <strong>일대일대응·합성함수 해석·역함수의 대칭성과 교점·점근선·정의역 제한</strong>은 대수(지수·로그·삼각함수의 역함수와 그래프)와 미적분Ⅰ(함수의 극한·연속·도함수 활용 킬러 문항)을 지배하는 핵심 도구입니다. 2015 개정 <em>수학(하)</em>의 2단원이 2022 개정에서 <strong>공통수학2의 3단원</strong>으로 재편되었습니다.</li>
+        <li><strong>선수 단원 연계</strong>: 중학교 일차함수·반비례(\(y=\frac{a}{x}\))·제곱근과 무리수·이차함수, 공통수학1의 다항식 나눗셈·이차방정식 판별식·이차부등식·경우의 수(순열·조합), 공통수학2의 <strong>1. 도형의 방정식(평행이동·대칭이동)</strong>과 <strong>2. 집합과 명제(집합·대우·필요충분조건)</strong>를 집대성하여 함수 이론으로 승격시킵니다.</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교에서 우리는 함수를 "\(x\)의 값이 변함에 따라 \(y\)의 값이 하나씩 정해지는 관계"라는 직관적인 표현으로 배웠습니다.
+      그러나 고등학교 <strong>공통수학2 · 함수와 그래프</strong>에서는 앞서 배운 <strong>집합과 명제</strong>의 언어를 빌려 함수를 두 집합 사이의 엄밀한 <strong>대응(mapping)</strong>으로 재정의합니다.
+      이 추상화 덕분에 우리는 함수를 마치 숫자처럼 결합하는 <strong>합성함수</strong>와, 출력을 입력으로 되돌리는 <strong>역함수</strong>를 다룰 수 있게 됩니다.
+    </p>
+    <p>
+      이어서 다항함수(일차·이차함수)의 울타리를 넘어 분모에 미지수가 들어간 <strong>유리함수</strong>(점근선과 대칭성의 세계)와 근호 안에 미지수가 들어간 <strong>무리함수</strong>(시작점과 정의역 제한의 세계)로 함수의 지평을 넓힙니다.
+      특히 이 단원은 <em>"식으로만 밀어붙이면 함정에 빠지고, 그래프로 먼저 구조를 보아야 안전하게 풀린다"</em>는 고교 해석학의 황금률을 최초로 체득하는 결정적 관문입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 공통수학2 · 3. 함수와 그래프 전체 학습 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 도구</th>
+          <th>내신·수능 최다 함정 포인트</th>
+          <th>대수·미적분Ⅰ 직결 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 함수의 뜻과 여러 가지 함수</strong></td>
+          <td><var>10공수2-03-01</var></td>
+          <td>대응, 정의역·공역·치역, 수직선·수평선 판정법, 서로 같은 함수, 일대일함수 vs 일대일대응, 항등·상수함수, 함수의 개수</td>
+          <td>공역과 치역의 혼동, 일대일함수와 일대일대응의 차이(치역=공역), 구간별 함수의 일대일대응 경계 조건</td>
+          <td>경우의 수(순열·조합·중복조합), 함수의 연속·증가/감소 판정</td>
+        </tr>
+        <tr>
+          <td><strong>2. 합성함수와 역함수</strong></td>
+          <td><var>10공수2-03-02</var><br><var>10공수2-03-03</var></td>
+          <td>\((g \circ f)(x) = g(f(x))\), 교환법칙 불성립·결합법칙 성립, 합성함수 그래프 그리기, \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\), \(y=x\) 대칭</td>
+          <td>합성 순서 뒤바뀜, <strong>감소함수에서 \(y=f(x)\)와 \(y=f^{-1}(x)\)의 교점이 \(y=x\) 밖에서 쌍으로 발생</strong></td>
+          <td>지수함수↔로그함수 역함수 관계, 합성함수의 극한·연속·미분</td>
+        </tr>
+        <tr>
+          <td><strong>3. 유리식과 유리함수</strong></td>
+          <td><var>10공수2-03-04</var></td>
+          <td>부분분수 분해, 번분수, 표준형 \(y=\frac{k}{x-p}+q\), 일반형 \(y=\frac{ax+b}{cx+d}\), 점근선·대칭점·대칭직선, 역함수 공식</td>
+          <td>\(c \neq 1\)일 때 표준형 계수 \(k\) 실수(평행이동 합동 판별), 점근선이 포함된 구간에서 양 끝점만 대입하는 실수</td>
+          <td>대수 수열의 합(망원급수 부분분수), 미적분Ⅰ 극한·무한대 점근선</td>
+        </tr>
+        <tr>
+          <td><strong>4. 무리식과 무리함수</strong></td>
+          <td><var>10공수2-03-05</var></td>
+          <td>근호 안 \(\ge 0\)·분모 \(\neq 0\), 분모 유리화, \(y=\pm\sqrt{a(x-p)}+q\) 시작점과 4방향, 직선 위치 관계, 이차함수 반쪽 역함수</td>
+          <td><strong>직선과의 교점을 판별식 \(D=0\)만으로 판정(시작점 통과 경계와 무연근 무시!)</strong>, 역함수 정의역 누락</td>
+          <td>이차함수 역함수 변환, 무리식 극한 유리화, 제곱근 미분·적분</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 함수의 뜻과 여러 가지 함수 -->
+    <!-- ===================================================================== -->
+    <h1>함수의 뜻과 여러 가지 함수</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수2-03-01</var></div>
+      <ul>
+        <li><strong>공통수학2 · 집합과 명제</strong>: 집합의 원소(\(x \in X\)), 부분집합(\(A \subset B\)), 원소의 개수 \(n(X)\), 명제 \(p \to q\)와 그 <strong>대우 \(\sim q \to \sim p\)</strong>의 참·거짓 동치.</li>
+        <li><strong>공통수학1 · 경우의 수</strong>: 곱의 법칙, 순열 \({}_n\mathrm{P}_r = \frac{n!}{(n-r)!}\), 조합 \({}_n\mathrm{C}_r\) (함수의 개수 공식의 직접적인 토대!).</li>
+        <li><strong>중1~중3 함수 기초</strong>: 순서쌍 \((x, y)\)와 좌표평면, 일차함수 직선의 기울기, 이차함수의 꼭짓점과 대칭축.</li>
+      </ul>
+    </div>
+
+    <h2>대응과 함수의 조건 — 정의역·공역·치역과 수직선 판정법</h2>
+    <p>
+      공집합이 아닌 두 집합 \(X, Y\)에 대하여 \(X\)의 원소에 \(Y\)의 원소를 짝 지어 주는 것을 <strong>\(X\)에서 \(Y\)로의 대응</strong>이라 합니다.
+      이때 모든 대응이 함수가 되는 것은 아닙니다. 수학에서 <strong>함수(Function)</strong>로 인정받으려면 자판기처럼 <em>"버튼을 눌렀을 때(입력) 반드시 하나의 음료가(출력) 결정되는"</em> 두 가지 절대 규칙을 통과해야 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>함수의 엄밀한 정의와 세 집합</strong>
+      공집합이 아닌 두 집합 \(X, Y\)에 대하여 \(X\)의 <strong>모든 원소</strong>가 \(Y\)의 원소에 <strong>오직 하나씩</strong> 대응할 때, 이 대응 \(f\)를 <strong>\(X\)에서 \(Y\)로의 함수</strong>라 하며 기호로
+      $$ f: X \to Y $$
+      로 나타낸다. 원소 \(x \in X\)에 대응하는 \(Y\)의 원소를 \(f(x)\)라 쓰고, \(x\)에서의 <strong>함숫값</strong>이라 한다.
+      <ul>
+        <li><strong>정의역(Domain)</strong>: 입력값이 모여 있는 집합 \(X\). (별도의 언급이 없으면 함숫값이 실수로 정의되는 실수 전체의 부분집합을 자연 정의역으로 본다.)</li>
+        <li><strong>공역(Codomain)</strong>: 출력 후보들이 모여 있는 집합 \(Y\).</li>
+        <li><strong>치역(Range)</strong>: 실제로 선택받은 함숫값 전체의 집합 \(f(X) = \{ f(x) \mid x \in X \}\). 항상 <strong>치역 \(\subset\) 공역</strong>(\(f(X) \subset Y\))이 성립한다.</li>
+      </ul>
+    </div>
+
+    <p>
+      함수의 두 조건을 기억할 때는 <strong>활쏘기 비유</strong>가 가장 확실합니다.
+      정의역 \(X\)의 각 원소를 '궁수', 공역 \(Y\)의 각 원소를 '과녁'이라고 할 때, 다음 두 가지 중 하나라도 어기면 함수에서 즉시 탈락합니다.
+    </p>
+    <ul>
+      <li><strong>탈락 사유 ① (존재성 위반 — 안 쏘면 탈락)</strong>: 정의역 \(X\)에 화살을 한 발도 쏘지 않은 원소가 남아 있는 경우.</li>
+      <li><strong>탈락 사유 ② (유일성 위반 — 두 발 이상 쏘면 탈락)</strong>: 정의역 \(X\)의 어떤 원소가 서로 다른 두 개 이상의 \(Y\) 원소에 화살을 쏜 경우.</li>
+      <li><strong>허용되는 상황 (오해 금지!)</strong>: 서로 다른 두 궁수가 같은 과녁을 맞히는 것(다대일)이나, 과녁(공역 \(Y\))에 화살을 한 발도 맞지 않은 원소가 남아 있는 것은 <strong>함수로서 100% 정상</strong>입니다!</li>
+    </ul>
+
+    <h3>함수의 그래프와 수직선 판정법(Vertical Line Test)</h3>
+    <p>
+      함수 \(f: X \to Y\)에서 정의역의 원소 \(x\)와 그 함숫값 \(f(x)\)의 순서쌍 \((x, f(x))\) 전체의 집합
+      $$ G_f = \{ (x, f(x)) \mid x \in X \} $$
+      을 함수 \(f\)의 <strong>그래프</strong>라고 합니다. 좌표평면에 그려진 어떤 도형이 함수의 그래프인지 판별할 때는 정의역의 각 원소 \(a \in X\)에 대하여 <strong>\(y\)축에 평행한 수직선 \(x = a\)</strong>를 그어 봅니다.
+    </p>
+    <ul>
+      <li><strong>수직선 판정법</strong>: 정의역의 모든 \(a\)에 대해 직선 \(x = a\)가 도형과 <strong>오직 한 점</strong>에서만 만나면 함수의 그래프이다.</li>
+      <li>예를 들어 원 \(x^2 + y^2 = 1\)이나 옆으로 누운 포물선 \(y^2 = x\)는 \(x = 0.5\) 같은 수직선과 <strong>2점</strong>에서 만나므로(하나의 \(x\)에 \(y\)가 2개 대응) 함수의 그래프가 아니다.</li>
+    </ul>
+
+    <h2>서로 같은 함수 — 식이 달라도 같은 함수가 될 수 있다!</h2>
+
+    <div class="formula-box">
+      <strong>서로 같은 함수의 조건 (\(f = g\))</strong>
+      두 함수 \(f: X \to Y\), \(g: X' \to Y'\)에 대하여 다음 두 조건을 <strong>모두</strong> 만족할 때, 두 함수 \(f\)와 \(g\)는 서로 같다고 하며 \(f = g\)로 나타낸다.
+      <ol>
+        <li><strong>정의역이 같다</strong>: \(X = X'\) (엄밀하게는 공역도 \(Y = Y'\)를 전제한다).</li>
+        <li><strong>정의역의 모든 원소 \(x \in X\)에 대하여 함숫값이 같다</strong>: \(f(x) = g(x)\).</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>내신 최다 함정 · "식이 다르니까 다른 함수다?" (절대 오개념!)</strong>
+      두 함수 \(f(x) = x\)와 \(g(x) = x^3\)은 대수식 모양이 완전히 다르지만, 정의역이 \(X = \{-1, 0, 1\}\)로 주어지면:
+      $$ f(-1) = -1 = g(-1), \quad f(0) = 0 = g(0), \quad f(1) = 1 = g(1) $$
+      이므로 <strong>\(f = g\) (서로 같은 함수)</strong>이다!
+      반대로 \(f(x) = \frac{x^2 - 1}{x - 1}\)과 \(g(x) = x + 1\)은 약분하면 식이 같아 보이지만, \(f\)는 분모가 \(0\)인 \(x = 1\)이 정의역에서 제외(\(X = \mathbb{R} \setminus \{1\}\))되고 \(g\)는 \(x = 1\)이 포함(\(X' = \mathbb{R}\))되므로 <strong>서로 다른 함수(\(f \neq g\))</strong>이다!
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 두 함수가 서로 같아지도록 하는 공집합이 아닌 정의역 \(X\)의 개수</strong>
+      <p>두 함수 \(f(x) = x^2 - 2x\)와 \(g(x) = 3x - 6\)에 대하여 \(f = g\)가 성립하도록 하는 공집합이 아닌 정의역 \(X\)의 개수를 구하시오.</p>
+      <ol>
+        <li>함숫값이 같아지는 원소 \(x\)를 방정식 \(f(x) = g(x)\)로 모두 찾는다:
+          $$ x^2 - 2x = 3x - 6 \implies x^2 - 5x + 6 = 0 \implies (x-2)(x-3) = 0 \implies x = 2 \text{ 또는 } x = 3 $$
+        </li>
+        <li>정의역 \(X\)는 \(\{2, 3\}\)의 <strong>부분집합</strong>이어야만 \(X\)의 모든 원소에서 \(f(x) = g(x)\)가 성립한다.</li>
+        <li>함수의 정의역은 <strong>공집합이 아니어야</strong> 하므로, 가능한 \(X\)는 \(\{2\}, \{3\}, \{2, 3\}\)으로 총
+          $$ 2^2 - 1 = \mathbf{3\text{개}} $$
+          이다. <em>(주의: 공집합 \(\varnothing\)을 빼는 \(-1\)을 누락해 \(4\)개로 쓰는 실수가 매우 많다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <h2>여러 가지 함수 — 일대일함수, 일대일대응, 항등함수, 상수함수</h2>
+    <p>
+      함수는 대응의 형태에 따라 크게 네 가지 핵심 유형으로 분류됩니다. 그중에서도 <strong>일대일함수</strong>와 <strong>일대일대응</strong>의 차이는 바로 다음 단원 <em>역함수의 존재 조건</em>과 직결되므로 단 한 글자도 흐리게 넘어가면 안 됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>일대일함수 vs 일대일대응의 엄밀한 정의</strong>
+      <ul>
+        <li><strong>일대일함수(단사함수, Injection)</strong>: 정의역 \(X\)의 임의의 두 원소 \(x_1, x_2\)에 대하여
+          $$ x_1 \neq x_2 \implies f(x_1) \neq f(x_2) $$
+          (대우 명제와 완벽히 동치: \(f(x_1) = f(x_2) \implies x_1 = x_2\). 즉, 서로 다른 입력은 반드시 서로 다른 출력으로 가야 한다!)
+        </li>
+        <li><strong>일대일대응(전단사함수, Bijection)</strong>: 다음 두 조건을 <strong>모두</strong> 만족하는 함수
+          <ol>
+            <li>\(f\)는 <strong>일대일함수</strong>이다. (\(x_1 \neq x_2 \implies f(x_1) \neq f(x_2)\))</li>
+            <li><strong>치역과 공역이 같다</strong>. (\(f(X) = Y\), 즉 공역에 선택받지 못하고 남는 원소가 단 하나도 없다!)</li>
+          </ol>
+        </li>
+        <li><strong>항등함수(Identity Function, \(I\))</strong>: 정의역과 공역이 같은 집합 \(X\)이고, 모든 \(x \in X\)에 대하여 <strong>\(f(x) = x\)</strong> (자기 자신에게 대응).</li>
+        <li><strong>상수함수(Constant Function)</strong>: 정의역 \(X\)의 모든 원소 \(x\)가 공역 \(Y\)의 단 하나의 원소 \(c\)에 대응하는 함수, 즉 <strong>\(f(x) = c\)</strong> (치역의 원소가 1개).</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 285" width="760" height="285" role="img" aria-label="함수 아님, 일반 함수, 일대일함수, 일대일대응 4종 화살표 다이어그램 비교">
+        <defs>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030" />
+          </marker>
+          <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+          </marker>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0" />
+          </marker>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="285" fill="#ffffff" rx="8" />
+
+        <!-- Panel 1: 함수 아님 -->
+        <rect x="10" y="12" width="176" height="260" rx="8" fill="#fff5f5" stroke="#feb2b2" stroke-width="1.5" />
+        <text x="98" y="34" font-size="13" font-weight="700" text-anchor="middle" fill="#c53030">① 함수 아님 (탈락)</text>
+        <ellipse cx="52" cy="138" rx="28" ry="68" fill="#ffffff" stroke="#e53e3e" stroke-width="1.5" />
+        <ellipse cx="144" cy="138" rx="28" ry="68" fill="#ffffff" stroke="#e53e3e" stroke-width="1.5" />
+        <text x="52" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">X</text>
+        <text x="144" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">Y</text>
+        <g font-size="13" text-anchor="middle" fill="#1e293b">
+          <text x="48" y="102">1</text>
+          <text x="48" y="142" fill="#c53030" font-weight="700">2</text>
+          <text x="48" y="182">3</text>
+          <text x="148" y="102">a</text>
+          <text x="148" y="142">b</text>
+          <text x="148" y="182">c</text>
+        </g>
+        <circle cx="62" cy="98" r="3" fill="#c53030" />
+        <circle cx="62" cy="138" r="3" fill="#c53030" />
+        <circle cx="62" cy="178" r="3" fill="#475569" />
+        <circle cx="134" cy="98" r="3" fill="#475569" />
+        <circle cx="134" cy="138" r="3" fill="#475569" />
+        <circle cx="134" cy="178" r="3" fill="#475569" />
+        <line x1="65" y1="98" x2="128" y2="98" stroke="#c53030" stroke-width="1.8" marker-end="url(#arr-red)" />
+        <line x1="65" y1="100" x2="128" y2="135" stroke="#c53030" stroke-width="1.8" marker-end="url(#arr-red)" />
+        <line x1="65" y1="178" x2="128" y2="178" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-gray)" />
+        <text x="92" y="143" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">미대응!</text>
+        <text x="98" y="232" font-size="11" text-anchor="middle" fill="#9b2c2c"><tspan font-weight="700">1</tspan>은 두 발 쏘기 (위반)</text>
+        <text x="98" y="250" font-size="11" text-anchor="middle" fill="#9b2c2c"><tspan font-weight="700">2</tspan>는 화살 안 쏨 (위반)</text>
+
+        <!-- Panel 2: 일반 함수 -->
+        <rect x="198" y="12" width="176" height="260" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+        <text x="286" y="34" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">② 일반 함수 (다대일)</text>
+        <ellipse cx="240" cy="138" rx="28" ry="68" fill="#ffffff" stroke="#64748b" stroke-width="1.5" />
+        <ellipse cx="332" cy="138" rx="28" ry="68" fill="#ffffff" stroke="#64748b" stroke-width="1.5" />
+        <text x="240" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">X</text>
+        <text x="332" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">Y</text>
+        <g font-size="13" text-anchor="middle" fill="#1e293b">
+          <text x="236" y="102">1</text>
+          <text x="236" y="142">2</text>
+          <text x="236" y="182">3</text>
+          <text x="336" y="102">a</text>
+          <text x="336" y="142">b</text>
+          <text x="336" y="182" fill="#94a3b8">c</text>
+        </g>
+        <circle cx="250" cy="98" r="3" fill="#475569" />
+        <circle cx="250" cy="138" r="3" fill="#475569" />
+        <circle cx="250" cy="178" r="3" fill="#475569" />
+        <circle cx="322" cy="98" r="3" fill="#475569" />
+        <circle cx="322" cy="138" r="3" fill="#475569" />
+        <circle cx="322" cy="178" r="3" fill="#cbd5e1" />
+        <line x1="253" y1="98" x2="316" y2="98" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-gray)" />
+        <line x1="253" y1="138" x2="316" y2="101" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-gray)" />
+        <line x1="253" y1="178" x2="316" y2="141" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-gray)" />
+        <text x="286" y="232" font-size="11" text-anchor="middle" fill="#334155">함수 조건 <tspan font-weight="700">100% 통과</tspan></text>
+        <text x="286" y="250" font-size="11" text-anchor="middle" fill="#64748b">f(1)=f(2)=a → 일대일 ×</text>
+
+        <!-- Panel 3: 일대일함수 -->
+        <rect x="386" y="12" width="176" height="260" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+        <text x="474" y="34" font-size="13" font-weight="700" text-anchor="middle" fill="#1e4e8c">③ 일대일함수 (단사)</text>
+        <ellipse cx="428" cy="138" rx="28" ry="68" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5" />
+        <ellipse cx="520" cy="138" rx="28" ry="68" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5" />
+        <text x="428" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">X</text>
+        <text x="520" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">Y</text>
+        <g font-size="13" text-anchor="middle" fill="#1e293b">
+          <text x="424" y="116">1</text>
+          <text x="424" y="166">2</text>
+          <text x="524" y="102">a</text>
+          <text x="524" y="142" fill="#d97706" font-weight="700">b</text>
+          <text x="524" y="182">c</text>
+        </g>
+        <circle cx="438" cy="112" r="3" fill="#2b6cb0" />
+        <circle cx="438" cy="162" r="3" fill="#2b6cb0" />
+        <circle cx="510" cy="98" r="3" fill="#2b6cb0" />
+        <circle cx="510" cy="138" r="3" fill="#f59e0b" />
+        <circle cx="510" cy="178" r="3" fill="#2b6cb0" />
+        <line x1="441" y1="112" x2="504" y2="99" stroke="#2b6cb0" stroke-width="1.8" marker-end="url(#arr-blue)" />
+        <line x1="441" y1="162" x2="504" y2="176" stroke="#2b6cb0" stroke-width="1.8" marker-end="url(#arr-blue)" />
+        <text x="480" y="142" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">남음!</text>
+        <text x="474" y="232" font-size="11" text-anchor="middle" fill="#1e4e8c">겹침 없음 (n(X) ≤ n(Y))</text>
+        <text x="474" y="250" font-size="11" text-anchor="middle" fill="#b45309">치역 {a,c} ≠ 공역 {a,b,c}</text>
+
+        <!-- Panel 4: 일대일대응 -->
+        <rect x="574" y="12" width="176" height="260" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+        <text x="662" y="34" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">④ 일대일대응 (전단사)</text>
+        <ellipse cx="616" cy="138" rx="28" ry="68" fill="#ffffff" stroke="#2f855a" stroke-width="1.5" />
+        <ellipse cx="708" cy="138" rx="28" ry="68" fill="#ffffff" stroke="#2f855a" stroke-width="1.5" />
+        <text x="616" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">X</text>
+        <text x="708" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">Y</text>
+        <g font-size="13" text-anchor="middle" fill="#1e293b">
+          <text x="612" y="102">1</text>
+          <text x="612" y="142">2</text>
+          <text x="612" y="182">3</text>
+          <text x="712" y="102">a</text>
+          <text x="712" y="142">b</text>
+          <text x="712" y="182">c</text>
+        </g>
+        <circle cx="626" cy="98" r="3" fill="#2f855a" />
+        <circle cx="626" cy="138" r="3" fill="#2f855a" />
+        <circle cx="626" cy="178" r="3" fill="#2f855a" />
+        <circle cx="698" cy="98" r="3" fill="#2f855a" />
+        <circle cx="698" cy="138" r="3" fill="#2f855a" />
+        <circle cx="698" cy="178" r="3" fill="#2f855a" />
+        <line x1="629" y1="98" x2="692" y2="135" stroke="#2f855a" stroke-width="1.8" marker-end="url(#arr-green)" />
+        <line x1="629" y1="138" x2="692" y2="101" stroke="#2f855a" stroke-width="1.8" marker-end="url(#arr-green)" />
+        <line x1="629" y1="178" x2="692" y2="178" stroke="#2f855a" stroke-width="1.8" marker-end="url(#arr-green)" />
+        <text x="662" y="232" font-size="11" text-anchor="middle" fill="#166534"><tspan font-weight="700">일대일 + 치역=공역</tspan></text>
+        <text x="662" y="250" font-size="11" text-anchor="middle" fill="#15803d">역함수 존재 필요충분조건!</text>
+      </svg>
+      <div class="caption">함수의 4단계 분류: ① 함수 탈락 → ② 일반 함수 → ③ 일대일함수(겹침 금지) → ④ 일대일대응(겹침 금지 + 남는 원소 없음).</div>
+    </div>
+
+    <h3>그래프에서의 수평선 판정법(Horizontal Line Test)과 연속함수의 단조성</h3>
+    <p>
+      실수에서 실수로의 함수 \(y = f(x)\)의 그래프에서 <strong>\(x\)축에 평행한 수평선 \(y = k\)</strong>를 위아래로 훑어 내리면 일대일 여부를 1초 만에 판별할 수 있습니다.
+    </p>
+    <ul>
+      <li><strong>일대일함수 판정</strong>: 공역의 모든 \(k\)에 대하여 수평선 \(y = k\)와의 교점이 <strong>최대 1개 (0개 또는 1개)</strong>이다. (예: 지수함수 \(y = 2^x\)는 공역이 실수 전체 \(\mathbb{R}\)일 때 \(k \le 0\)에서 교점이 \(0\)개이므로 일대일함수이지만 일대일대응은 아니다!)</li>
+      <li><strong>일대일대응 판정</strong>: 공역의 모든 \(k\)에 대하여 수평선 \(y = k\)와의 교점이 <strong>정확히 1개</strong>이다.</li>
+      <li><strong>연속함수에서의 기하적 특징</strong>: 그래프가 끊어지지 않은 연속함수(일차·구간별 선형·이차·삼차 등)가 실수 전체에서 일대일대응이 되려면, 방향을 꺾지 않고 <strong>계속 증가(순증가)</strong>하거나 <strong>계속 감소(순감소)</strong>해야 하며 치역이 공역 전체를 덮어야 한다.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 구간별 일차함수가 실수 전체에서 일대일대응일 조건</strong>
+      <p>실수 전체의 집합 \(\mathbb{R}\)에서 \(\mathbb{R}\)로의 함수
+        $$ f(x) = \begin{cases} (a+1)x + 2 & (x \ge 1) \\ (3-a)x + b & (x &lt; 1) \end{cases} $$
+        가 <strong>일대일대응</strong>이 되도록 하는 실수 \(a\)의 값의 범위와 상수 \(b\)의 값을 구하시오.
+      </p>
+      <ol>
+        <li><strong>조건 ① 경계 \(x = 1\)에서 이어져야 함 (빈틈도 겹침도 없어야 함!)</strong>:
+          만약 경계에서 끊어지면 치역에 빈 구간이 생겨(치역 \(\neq\) 공역) 탈락하거나, 겹치는 구간이 생겨(수평선 교점 2개) 탈락한다.
+          따라서 \(x = 1\)을 두 식에 대입한 값이 같아야 한다:
+          $$ (a+1)\cdot 1 + 2 = (3-a)\cdot 1 + b \implies a + 3 = 3 - a + b \implies \mathbf{b = 2a} $$
+        </li>
+        <li><strong>조건 ② 양쪽 직선의 기울기 부호가 같아야 함 (계속 증가 또는 계속 감소!)</strong>:
+          한쪽은 올라가고 한쪽은 내려가면 V자 또는 \(\wedge\)자 형태가 되어 수평선과 2점에서 만난다. 따라서 두 기울기의 곱이 양수여야 한다:
+          $$ (a+1)(3-a) &gt; 0 \implies (a+1)(a-3) &lt; 0 \implies \mathbf{-1 &lt; a &lt; 3} $$
+          <em>(참고: \(x \ge 1\)과 \(x &lt; 1\)이 끊어진 불연속 함수라도 특정 특수한 경우엔 일대일대응이 될 수 있으나, 두 구간이 모두 반직선(일차함수)일 때는 경계에서 값이 일치하지 않으면 반드시 공백 또는 겹침이 발생한다.)</em>
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 제한된 정의역·공역에서의 일대일대응 (사각형 박스 대각선 전략!)</strong>
+      <p>정의역 \(X = \{x \mid -1 \le x \le 2\}\)에서 공역 \(Y = \{y \mid 1 \le y \le 7\}\)로의 일차함수 \(f(x) = ax + b\) (\(a &lt; 0\))가 일대일대응일 때, 상수 \(a, b\)를 구하시오.</p>
+      <ol>
+        <li>정의역 \(X\)와 공역 \(Y\)가 만드는 좌표평면 위의 <strong>직사각형 영역 \([-1, 2] \times [1, 7]\)</strong>을 떠올린다.</li>
+        <li>직선이 이 사각형에서 일대일대응이 되려면, 직선이 사각형의 <strong>양쪽 대각선 끝점</strong>을 정확히 관통해야 한다.</li>
+        <li>\(a &lt; 0\) (감소함수)이므로 <strong>왼쪽 위 \((-1, 7)\)</strong>에서 출발해 <strong>오른쪽 아래 \((2, 1)\)</strong>로 도착해야 한다:
+          $$ \begin{cases} f(-1) = -a + b = 7 \\ f(2) = 2a + b = 1 \end{cases} \implies 3a = -6 \implies \mathbf{a = -2,\; b = 5} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>함수의 개수 총정리 — 경우의 수와의 완벽한 연결</h2>
+    <p>
+      유한집합 \(X\) (\(n(X) = m\))에서 유한집합 \(Y\) (\(n(Y) = n\))로 가는 함수의 개수는 <strong>"궁수 \(m\)명이 순서대로 과녁 \(n\)개 중 하나를 고르는 경우의 수"</strong>로 번역하면 공식을 외우지 않고도 100% 유도할 수 있습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>유한집합 \(X\) (\(n(X)=m\))에서 \(Y\) (\(n(Y)=n\))로의 함수 개수 총정리표</caption>
+      <thead>
+        <tr>
+          <th>함수의 종류</th>
+          <th>존재 조건</th>
+          <th>개수 공식</th>
+          <th>경우의 수 해석 (활쏘기 비유)</th>
+          <th>예시 (\(m=3, n=4\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>전체 함수</strong></td>
+          <td>항상 존재</td>
+          <td>\(n^m\)</td>
+          <td>궁수 \(m\)명 각자가 \(n\)개 과녁 중 자유롭게 선택 (중복순열 \({}_n\Pi_m\))</td>
+          <td>\(4^3 = 64\)</td>
+        </tr>
+        <tr>
+          <td><strong>일대일함수</strong></td>
+          <td>\(m \le n\)</td>
+          <td>\({}_n\mathrm{P}_m = \dfrac{n!}{(n-m)!}\)</td>
+          <td>이미 맞힌 과녁 제외: \(n \times (n-1) \times \cdots \times (n-m+1)\)</td>
+          <td>\({}_4\mathrm{P}_3 = 24\)</td>
+        </tr>
+        <tr>
+          <td><strong>일대일대응</strong></td>
+          <td>\(m = n\)</td>
+          <td>\(n!\)</td>
+          <td>\(n\)명과 \(n\)개 과녁의 1:1 짝짓기 (순열 \({}_n\mathrm{P}_n\))</td>
+          <td>\(m \neq n\) → \(0\)개<br>(\(m=n=3\)이면 \(3!=6\))</td>
+        </tr>
+        <tr>
+          <td><strong>상수함수</strong></td>
+          <td>항상 존재</td>
+          <td>\(n\)</td>
+          <td>전원이 함께 맞힐 단 하나의 과녁 선택</td>
+          <td>\(4\)</td>
+        </tr>
+        <tr>
+          <td><strong>항등함수</strong></td>
+          <td>\(X = Y\)</td>
+          <td>\(1\)</td>
+          <td>각자 자기 이름 적힌 과녁만 맞힘 (유일)</td>
+          <td>\(X=Y\)일 때 \(1\)개</td>
+        </tr>
+        <tr>
+          <td><strong>순증가(또는 순감소) 함수</strong><br>\(x_1 &lt; x_2 \Rightarrow f(x_1) &lt; f(x_2)\)</td>
+          <td>\(m \le n\)</td>
+          <td>\({}_n\mathrm{C}_m\)</td>
+          <td>\(n\)개 과녁 중 \(m\)개만 <strong>뽑아 놓으면</strong> 크기순 배정은 자동 결정!</td>
+          <td>\({}_4\mathrm{C}_3 = 4\)</td>
+        </tr>
+        <tr>
+          <td><strong>단조비감소 함수</strong> (확통 심화)<br>\(x_1 &lt; x_2 \Rightarrow f(x_1) \le f(x_2)\)</td>
+          <td>항상 존재</td>
+          <td>\({}_n\mathrm{H}_m = {}_{n+m-1}\mathrm{C}_m\)</td>
+          <td>중복을 허용해 \(m\)개 과녁을 뽑은 뒤 크기순 자동 배정</td>
+          <td>\({}_4\mathrm{H}_3 = {}_6\mathrm{C}_3 = 20\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>핵심 원리 확인 · 왜 \(x_1 &lt; x_2 \implies f(x_1) &lt; f(x_2)\)의 개수가 순열이 아니라 조합 \({}_n\mathrm{C}_m\)인가?</strong>
+      \(X = \{1, 2, 3\}\), \(Y = \{1, 2, 3, 4, 5\}\)에서 조건 \(f(1) &lt; f(2) &lt; f(3)\)을 만족하는 함수를 만든다고 하자.
+      공역 \(Y\)에서 서로 다른 원소 3개, 예를 들어 \(\{2, 4, 5\}\)를 <strong>순서 없이 뽑기만 하면</strong>, 가장 작은 \(2\)는 반드시 \(f(1)\), 중간 \(4\)는 반드시 \(f(2)\), 가장 큰 \(5\)는 반드시 \(f(3)\)으로 <strong>배열 방법이 단 1가지로 강제</strong>된다.
+      따라서 순서 배열을 곱하지 않는 조합 \({}_5\mathrm{C}_3 = 10\)개가 정확한 개수이다. \(\blacksquare\)
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 함수의 엄밀한 정의, 일대일대응 판별, 함수의 개수</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "중학교에서는 \(y = 2x+1\)처럼 '식'이 있어야 함수라고 생각했습니다. 그렇다면 '우리 반 학생 각자에게 자신의 생일(월)을 연결하는 규칙'도 함수일까요? 식이 없는데도 왜 함수일까요?" (식 중심 관점에서 집합 간 대응 관점으로 패러다임 전환)
+          ② "정의역의 두 학생이 같은 생일(예: 5월)을 갖는 것은 괜찮을까요? 반대로 한 학생이 생일이 두 개이거나 생일이 아예 없다면 어떻게 될까요?" (함수의 두 조건 직관 도출)
+          ③ "실수 전체에서 실수 전체로 가는 함수 \(f(x) = x^2\)은 일대일대응이 아닙니다. 그렇다면 정의역과 공역을 어떻게 '잘라 주면' \(f(x) = x^2\)도 일대일대응으로 변신시킬 수 있을까요?" (무리함수 역함수 단원까지 이어지는 핵심 복선!)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>공역과 치역을 같은 것으로 착각</strong>: "어차피 \(y\)값 집합 아닌가요?"라고 질문한다. 칠판에 \(f(x)=x^2\) (\(f:\mathbb{R}\to\mathbb{R}\))을 적고 "공역은 수직선 전체(\(\mathbb{R}\))라는 큰 과녁판이고, 치역은 실제 화살이 꽂힌 \(y \ge 0\) 구역"이라고 시각화한다. 특히 일대일함수(과녁 빈칸 허용)와 일대일대응(과녁 빈칸 0개)을 구분하는 유일한 열쇠가 '공역 vs 치역'임을 강조한다.
+          ② <strong>\(n^m\)과 \(m^n\) 혼동</strong>: 함수의 개수 공식에서 밑과 지수를 거꾸로 대입하는 실수가 절반에 육박한다. 공식을 암기시키지 말고, <strong>"화살을 쏘는 정의역 원소 밑에 밑줄(\(\underline{\phantom{x}} \times \underline{\phantom{x}} \times \underline{\phantom{x}}\))을 원소 개수(\(m\)개)만큼 긋고, 각 칸에 선택지 개수(\(n\))를 써넣어라"</strong>라는 루틴을 훈련시키면 \(n^m\)과 \({}_n\mathrm{P}_m\) 실수가 0%로 수렴한다.
+          ③ <strong>수직선 판정법과 수평선 판정법의 뒤바뀜</strong>: "세로선으로 긋는 게 일대일인가요, 함수인가요?"로 혼동한다. <code>세로선(x=a) = x 하나에 y 몇 개?(함수 자격)</code>, <code>가로선(y=k) = y 하나를 맞힌 x 몇 개?(일대일 자격)</code>으로 입력축(\(x\))과 출력축(\(y\))의 의미에 연결해 정착시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 화살표 다이어그램 4패널 비교</strong>(비함수 → 일반함수 → 일대일함수 → 일대일대응)를 칠판 상단에 고정 → <strong>② 대우 명제 연결</strong>(\(x_1 \neq x_2 \Rightarrow f(x_1) \neq f(x_2)\)는 직접 증명하기 까다로우므로 실제 문제에서는 대우 \(f(x_1)=f(x_2) \Rightarrow x_1=x_2\)를 주로 사용함을 2단원 명제와 연결) → <strong>③ 제한된 구간 일대일대응</strong>(사각형 박스의 대각선 두 끝점 통과 기법) → <strong>④ 함수의 개수 5종 세트</strong>(밑줄 곱의 법칙으로 유도).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          바로 앞 단원 '집합과 명제'(부분집합, 대우 명제) 및 공통수학1 '경우의 수'(순열·조합)가 이 절에서 최초로 융합된다. 후속으로 2절 '역함수'(일대일대응 = 역함수 존재조건), 대수 '지수·로그함수'(공역을 양의 실수로 제한해 일대일대응 확보), 확률과 통계 '중복순열·중복조합'(단조함수 개수)으로 직결된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          단순히 "다음 중 일대일대응인 것은?" 수준의 그래프 찾기 문항만 출제하면 공역의 역할을 놓치기 쉽다. 반드시 <strong>같은 식 \(f(x) = x^2 - 2x\)에 정의역·공역을 서로 다르게 주어 일대일대응 여부를 판정하게 하는 문항</strong>과, <strong>구간별 일차함수의 일대일대응 조건</strong>(기울기 곱 \(&gt;0\) + 경계값 일치)을 포함해 개념의 본질을 평가하라.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 합성함수와 역함수 -->
+    <!-- ===================================================================== -->
+    <h1>합성함수와 역함수</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수2-03-02</var> <var>10공수2-03-03</var></div>
+      <ul>
+        <li><strong>앞 절 '함수의 뜻과 여러 가지 함수'</strong>: 정의역·공역·치역, 일대일대응(일대일 + 치역=공역), 항등함수 \(I(x)=x\).</li>
+        <li><strong>공통수학2 · 도형의 이동</strong>: 점 \((a, b)\)와 도형 \(f(x, y)=0\)을 직선 <strong>\(y = x\)에 대하여 대칭이동</strong>하면 \(x\)와 \(y\)의 자리가 바뀐다 (\((b, a)\), \(f(y, x)=0\)).</li>
+        <li><strong>공통수학1 · 방정식과 다항식</strong>: 치환을 이용한 방정식 풀이, 일차·이차식의 정리.</li>
+      </ul>
+    </div>
+
+    <h2>합성함수 \((g \circ f)(x) = g(f(x))\)의 정의와 성질</h2>
+    <p>
+      공장에서 원자재 \(x\)를 1차 기계 \(f\)에 넣어 중간 부품 \(f(x)\)를 만들고, 그 부품을 곧바로 2차 기계 \(g\)에 넣어 완제품 \(g(f(x))\)를 생산하는 공정을 생각해 봅시다.
+      이처럼 두 함수를 연쇄적으로 연결하여 하나의 새로운 함수로 묶어 낸 것이 바로 <strong>합성함수(Composite Function)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>합성함수의 정의 및 성립 조건</strong>
+      두 함수 \(f: X \to Y\), \(g: Y \to Z\)가 주어졌을 때, \(X\)의 각 원소 \(x\)에 \(Z\)의 원소 \(g(f(x))\)를 대응시키는 새로운 함수를 \(f\)와 \(g\)의 <strong>합성함수</strong>라 하며 기호로
+      $$ g \circ f: X \to Z, \qquad (g \circ f)(x) = g(f(x)) $$
+      로 나타낸다.
+      <ul>
+        <li><strong>합성함수 정의 조건</strong>: 1차 함수 \(f\)의 출력이 2차 함수 \(g\)의 입력으로 들어갈 수 있어야 하므로, <strong>(\(f\)의 치역) \(\subset\) (\(g\)의 정의역)</strong>이어야 한다.</li>
+        <li><strong>적용 방향 절대 주의</strong>: 기호 \(g \circ f\)는 왼쪽에서 오른쪽이 아니라, <strong>\(x\)에 가까운 오른쪽 \(f\)부터 먼저 적용</strong>한다! (\(x \xrightarrow{\;f\;} f(x) \xrightarrow{\;g\;} g(f(x))\))</li>
+      </ul>
+    </div>
+
+    <h3>합성함수의 3대 대수적 성질</h3>
+    <table class="striped all-td-left">
+      <caption>합성함수의 연산 법칙 요약 — 되는 것과 안 되는 것의 정확한 구분</caption>
+      <thead>
+        <tr>
+          <th>법칙</th>
+          <th>성립 여부</th>
+          <th>수식 표현</th>
+          <th>핵심 해설 및 대표 반례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>교환법칙</strong></td>
+          <td><strong>불성립 (일반적으로 ×)</strong></td>
+          <td>\(g \circ f \neq f \circ g\)</td>
+          <td>반례: \(f(x) = x + 1,\; g(x) = x^2\)일 때,<br>\((g \circ f)(x) = (x+1)^2 = x^2 + 2x + 1\)<br>\((f \circ g)(x) = x^2 + 1\) (서로 다름! <em>단, 특수한 경우에만 우연히 같아질 수 있다.</em>)</td>
+        </tr>
+        <tr>
+          <td><strong>결합법칙</strong></td>
+          <td><strong>항상 성립 (○)</strong></td>
+          <td>\((h \circ g) \circ f = h \circ (g \circ f)\)</td>
+          <td>괄호 위치에 관계없이 모두 \(h(g(f(x)))\)로 같으므로 괄호 없이 \(h \circ g \circ f\)로 쓴다.</td>
+        </tr>
+        <tr>
+          <td><strong>항등함수와의 합성</strong></td>
+          <td><strong>항상 성립 (○)</strong></td>
+          <td>\(f \circ I_X = f,\quad I_Y \circ f = f\)</td>
+          <td>항등함수 \(I(x)=x\)는 곱셈의 숫자 \(1\)처럼 합성에서 아무 변화도 일으키지 않는다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>증명 · 합성함수의 결합법칙 \((h \circ g) \circ f = h \circ (g \circ f)\)</strong>
+      세 함수 \(f: X \to Y\), \(g: Y \to Z\), \(h: Z \to W\)에 대하여, 임의의 원소 \(x \in X\)에서의 함숫값을 각각 계산하자.
+      <ul>
+        <li>좌변: \(\big((h \circ g) \circ f\big)(x) = (h \circ g)\big(f(x)\big) = h\big(g(f(x))\big)\)</li>
+        <li>우변: \(\big(h \circ (g \circ f)\big)(x) = h\big((g \circ f)(x)\big) = h\big(g(f(x))\big)\)</li>
+      </ul>
+      두 합성함수는 정의역이 모두 \(X\)로 같고, 모든 \(x \in X\)에 대해 함숫값이 일치하므로 \((h \circ g) \circ f = h \circ (g \circ f)\)이다. \(\blacksquare\)
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 합성함수 방정식 풀기와 반복 합성 \(f^n(x)\)의 규칙 찾기</strong>
+      <p><strong>(1)</strong> 두 함수 \(f(x) = 2x - 1\), \(g(x) = 3x + 2\)에 대하여 \((h \circ f)(x) = g(x)\)를 만족하는 일차함수 \(h(x)\)를 구하시오.<br>
+      <strong>(2)</strong> 함수 \(f(x) = \frac{1}{1 - x}\) (\(x \neq 0, 1\))에 대하여 \(f^1 = f\), \(f^{n+1} = f \circ f^n\)이라 할 때, \(f^{100}(2)\)의 값을 구하시오.</p>
+      <ol>
+        <li><strong>(1) 치환 전략</strong>: \(h(f(x)) = g(x)\)에서 \(h(2x - 1) = 3x + 2\).
+          괄호 안을 \(t = 2x - 1\)로 치환하면 \(x = \frac{t + 1}{2}\)이므로:
+          $$ h(t) = 3\left(\frac{t+1}{2}\right) + 2 = \frac{3}{2}t + \frac{7}{2} \implies \mathbf{h(x) = \frac{3}{2}x + \frac{7}{2}} $$
+        </li>
+        <li><strong>(2) 반복 합성의 주기 발견</strong>: \(x = 2\)부터 차례로 대입해 본다:
+          $$ f^1(2) = \frac{1}{1-2} = -1, \quad f^2(2) = f(-1) = \frac{1}{1-(-1)} = \frac{1}{2}, \quad f^3(2) = f\left(\frac{1}{2}\right) = \frac{1}{1-\frac{1}{2}} = 2 $$
+          <strong>3번 합성하면 원래 값으로 되돌아오는 주기 3</strong>이다! (\(f^3 = I\)).
+          \(100 = 3 \times 33 + 1\)이므로:
+          $$ f^{100}(2) = f^1(2) = \mathbf{-1} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>합성함수 \(y = (g \circ f)(x)\)의 그래프 그리기 — 3단계 실전 프로토콜</h2>
+    <p>
+      내신 서술형과 모의고사 준킬러에서 빠지지 않고 출제되는 주제가 바로 두 그래프 \(y = f(x)\)와 \(y = g(x)\)를 보고 <strong>합성함수 \(y = g(f(x))\)의 그래프를 직접 그리는 문제</strong>입니다.
+      식을 전부 구간별로 구해서 대입하는 방법도 가능하지만, 꺾이는 점이 많아지면 계산이 폭발합니다. 대신 다음의 <strong>기하적 추적 3단계</strong>를 익히면 어떤 구간별 선형 합성함수도 30초 안에 그릴 수 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>합성함수 \(y = g(f(x))\) 그래프 그리기 3단계 전략</strong>
+      <ol>
+        <li><strong>1단계 (구간 분할점 찾기)</strong>: 다음 두 종류의 \(x\)값을 모두 표시하여 \(x\)축을 구간으로 나눈다.
+          <ul>
+            <li>속함수 \(f(x)\)의 그래프가 <strong>꺾이거나 방향이 바뀌는 \(x\)값</strong>.</li>
+            <li>겉함수 \(g(t)\)가 꺾이는 값 \(t = c\)에 대하여, <strong>\(f(x) = c\)가 되는 모든 \(x\)값</strong> (속함수 그래프에 수평선 \(y = c\)를 그어 교점의 \(x\)좌표를 읽는다!).</li>
+          </ul>
+        </li>
+        <li><strong>2단계 (속함수의 이동 방향 추적)</strong>: 각 분할 구간에서 \(x\)가 왼쪽에서 오른쪽으로 변할 때, 중간 변수 \(t = f(x)\)가 <strong>어디서 어디로 이동하는지</strong>(예: \(0 \to 1\), \(1 \to 2\), \(2 \to 1\)) 화살표로 적는다.</li>
+        <li><strong>3단계 (겉함수 모양 복사·압축)</strong>: \(t\)의 이동 구간 동안 겉함수 \(g(t)\)의 그래프 모양을 그대로 복사해서 해당 \(x\) 구간에 맞춘다. (만약 \(t\)가 거꾸로 <em>감소</em>하면 \(g(t)\) 그래프를 좌우 반전해 그려 넣는다!)</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 285" width="740" height="285" role="img" aria-label="속함수 f(x)와 겉함수 g(t)로부터 합성함수 g(f(x))의 그래프를 그리는 3단계 시각화">
+        <defs>
+          <marker id="arr-comp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="285" fill="#ffffff" rx="8" />
+        <text x="370" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">합성함수 y = g(f(x)) 그래프 그리기: 겉함수의 꺾임값 t=1을 속함수에 수평선으로 절단!</text>
+
+        <!-- Panel 1: f(x) -->
+        <rect x="14" y="38" width="214" height="232" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="121" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#1e4e8c">① 속함수 t = f(x)</text>
+        <!-- Grid (origin 52, 206; unit = 64px) -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="84" y1="74" x2="84" y2="206" />
+          <line x1="116" y1="74" x2="116" y2="206" />
+          <line x1="148" y1="74" x2="148" y2="206" />
+          <line x1="180" y1="74" x2="180" y2="206" />
+          <line x1="52" y1="142" x2="196" y2="142" />
+          <line x1="52" y1="78" x2="196" y2="78" />
+        </g>
+        <!-- Axes -->
+        <line x1="40" y1="206" x2="206" y2="206" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-comp)" />
+        <line x1="52" y1="216" x2="52" y2="68" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-comp)" />
+        <text x="208" y="210" font-size="11" font-weight="700" fill="#334155">x</text>
+        <text x="44" y="72" font-size="11" font-weight="700" fill="#334155">t</text>
+        <!-- Horizontal cut t=1 -->
+        <line x1="52" y1="142" x2="192" y2="142" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3" />
+        <text x="195" y="138" font-size="10.5" font-weight="700" fill="#b45309">t=1</text>
+        <!-- Vertical split markers x=0.5, x=1.5 -->
+        <line x1="84" y1="142" x2="84" y2="206" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,3" />
+        <line x1="148" y1="142" x2="148" y2="206" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,3" />
+        <!-- Tent curve (0,0)-(1,2)-(2,0) -->
+        <polyline points="52,206 116,78 180,206" fill="none" stroke="#2b6cb0" stroke-width="2.6" />
+        <circle cx="84" cy="142" r="3.8" fill="#d97706" />
+        <circle cx="148" cy="142" r="3.8" fill="#d97706" />
+        <circle cx="116" cy="78" r="3.5" fill="#2b6cb0" />
+        <g font-size="10.5" fill="#334155" text-anchor="middle">
+          <text x="44" y="220">0</text>
+          <text x="84" y="221" fill="#b45309" font-weight="700">1/2</text>
+          <text x="116" y="221">1</text>
+          <text x="148" y="221" fill="#b45309" font-weight="700">3/2</text>
+          <text x="180" y="221">2</text>
+          <text x="41" y="146">1</text>
+          <text x="41" y="82">2</text>
+        </g>
+        <text x="121" y="244" font-size="10.5" text-anchor="middle" fill="#1e4e8c">0→1/2: t는 0→1 | 1/2→3/2: t∈[1,2]</text>
+        <text x="121" y="260" font-size="10.5" text-anchor="middle" fill="#1e4e8c">3/2→2: t는 1→0</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="234" y1="152" x2="256" y2="152" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-comp)" />
+
+        <!-- Panel 2: g(t) -->
+        <rect x="263" y="38" width="214" height="232" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3" />
+        <text x="370" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">② 겉함수 y = g(t)</text>
+        <g stroke="#dcfce7" stroke-width="1">
+          <line x1="365" y1="74" x2="365" y2="206" />
+          <line x1="429" y1="74" x2="429" y2="206" />
+          <line x1="301" y1="142" x2="445" y2="142" />
+          <line x1="301" y1="78" x2="445" y2="78" />
+        </g>
+        <line x1="289" y1="206" x2="455" y2="206" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-comp)" />
+        <line x1="301" y1="216" x2="301" y2="68" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-comp)" />
+        <text x="457" y="210" font-size="11" font-weight="700" fill="#334155">t</text>
+        <text x="293" y="72" font-size="11" font-weight="700" fill="#334155">y</text>
+        <!-- g(t): (0,0)-(1,1)-(2,1) -->
+        <polyline points="301,206 365,142 429,142" fill="none" stroke="#2f855a" stroke-width="2.6" />
+        <circle cx="365" cy="142" r="4" fill="#d97706" />
+        <text x="374" y="128" font-size="10.5" font-weight="700" fill="#b45309">꺾임점 t=1</text>
+        <g font-size="10.5" fill="#334155" text-anchor="middle">
+          <text x="293" y="220">0</text>
+          <text x="365" y="221" fill="#b45309" font-weight="700">1</text>
+          <text x="429" y="221">2</text>
+          <text x="290" y="146">1</text>
+          <text x="290" y="82">2</text>
+        </g>
+        <text x="370" y="244" font-size="10.5" text-anchor="middle" fill="#166534">0≤t≤1: 그대로 y=t 상승</text>
+        <text x="370" y="260" font-size="10.5" text-anchor="middle" fill="#166534">1≤t≤2: 항상 y=1 수평 유지!</text>
+
+        <!-- Arrow 2->3 -->
+        <line x1="483" y1="152" x2="505" y2="152" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-comp)" />
+
+        <!-- Panel 3: (g o f)(x) -->
+        <rect x="512" y="38" width="214" height="232" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.3" />
+        <text x="619" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#b91c1c">③ 완성: y = (g∘f)(x)</text>
+        <g stroke="#fee2e2" stroke-width="1">
+          <line x1="582" y1="74" x2="582" y2="206" />
+          <line x1="614" y1="74" x2="614" y2="206" />
+          <line x1="646" y1="74" x2="646" y2="206" />
+          <line x1="678" y1="74" x2="678" y2="206" />
+          <line x1="550" y1="142" x2="694" y2="142" />
+          <line x1="550" y1="78" x2="694" y2="78" />
+        </g>
+        <line x1="538" y1="206" x2="704" y2="206" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-comp)" />
+        <line x1="550" y1="216" x2="550" y2="68" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-comp)" />
+        <text x="706" y="210" font-size="11" font-weight="700" fill="#334155">x</text>
+        <text x="542" y="72" font-size="11" font-weight="700" fill="#334155">y</text>
+        <!-- Trapezoid (0,0)-(0.5,1)-(1.5,1)-(2,0) -->
+        <polyline points="550,206 582,142 646,142 678,206" fill="none" stroke="#dc2626" stroke-width="2.8" />
+        <circle cx="582" cy="142" r="3.8" fill="#dc2626" />
+        <circle cx="646" cy="142" r="3.8" fill="#dc2626" />
+        <g font-size="10.5" fill="#334155" text-anchor="middle">
+          <text x="542" y="220">0</text>
+          <text x="582" y="221" fill="#b91c1c" font-weight="700">1/2</text>
+          <text x="614" y="221">1</text>
+          <text x="646" y="221" fill="#b91c1c" font-weight="700">3/2</text>
+          <text x="678" y="221">2</text>
+          <text x="539" y="146">1</text>
+          <text x="539" y="82">2</text>
+        </g>
+        <text x="619" y="244" font-size="10.5" text-anchor="middle" fill="#991b1b"><tspan font-weight="700">[1/2, 3/2]</tspan>에서 t≥1 → 평평한 지붕!</text>
+        <text x="619" y="260" font-size="10.5" text-anchor="middle" fill="#991b1b">사다리꼴 완성 (식 대입 없이 즉시 작도)</text>
+      </svg>
+      <div class="caption">합성함수 그래프 작도: 겉함수 g(t)가 t=1에서 꺾이므로 속함수 f(x)를 y=1로 잘라 x=1/2, 3/2를 경계로 삼으면 사다리꼴 그래프가 즉시 완성된다.</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 합성함수의 순서, 교환법칙 불성립, 합성함수 그래프 그리기</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "쇼핑몰에서 '10% 할인 쿠폰'과 '5,000원 즉시 할인 쿠폰' 두 장이 있을 때, 둘을 어떤 순서로 적용해도 최종 결제 금액이 같을까요?" (일상생활 속 합성함수 순서와 교환법칙 불성립 \(g \circ f \neq f \circ g\)의 즉각적 직관!)
+          ② "기호 \((g \circ f)(x)\)는 영어처럼 왼쪽에서 오른쪽으로 읽히는데, 왜 계산은 오른쪽에 있는 \(f\)부터 먼저 할까요?" (괄호 표기 \(g(f(x))\)에서 안쪽부터 계산하는 대수 원리 연결)
+          ③ "두 그래프가 모두 선분으로 꺾여 있을 때, 합성함수 \(g(f(x))\)는 왜 \(f(x)\)가 꺾이는 점뿐 아니라 \(f(x) = (\text{g의 꺾임점})\)에서도 새로 꺾일까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>합성 순서를 왼쪽부터 적용하는 오류</strong>: \((g \circ f)(2)\)를 \(f(g(2))\)로 계산하는 실수가 초반에 빈번하다. 처방으로 기호 \(\circ\)를 지우고 바로 괄호로 바꾸는 <strong>"동그라미(\(\circ\))를 여는 괄호로 벌려 \(g(\;f(x)\;)\)로 먼저 고쳐 쓴 뒤 대입"</strong> 습관을 첫 1주일간 강제한다.
+          ② <strong>\(f(g(x)) = 2x+1\)에서 \(f(x)\)를 구할 때 치환 부호·역산 오류</strong>: \(f(x-1) = x^2\)에서 \(f(x) = (x-1)^2\)로 거꾸로 대입하는 학생이 많다. "괄호 안을 \(t\)로 두고 \(x = t+1\)을 반드시 한 줄 적어서 대입"하도록 강제하고, 마지막에 \(x=1\) 같은 숫자 검산(\(f(0) = 1^2 = 1\) 일치 확인)을 습관화시킨다.
+          ③ <strong>합성함수 그래프에서 \(t = f(x)\)가 감소할 때 겉함수를 그대로 그려 넣는 실수</strong>: 예를 들어 \(x\)가 \(1 \to 2\)일 때 \(t = f(x)\)가 \(2 \to 0\)으로 거꾸로 가면, \(g(t)\)의 그래프를 오른쪽 끝(\(t=2\))에서 왼쪽 끝(\(t=0\)) 방향으로 읽으며 <strong>좌우 뒤집어서</strong> 옮겨야 한다. 칠판에 \(g(t)\)의 \(t\)축 위를 손가락으로 거꾸로 짚어 주며 보여주면 단번에 이해한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 할인 쿠폰 2장 비교</strong>(\(f(x)=0.9x,\; g(x)=x-5000 \Rightarrow g(f(x))=0.9x-5000\) vs \(f(g(x))=0.9x-4500\), 500원 차이!) → <strong>② 화살표 3집합 파이프라인 \(X \xrightarrow{f} Y \xrightarrow{g} Z\)</strong> 판서 → <strong>③ 교환× / 결합○ / 항등○</strong> 정리 → <strong>④ 3단계 표(<code>x 구간</code> / <code>t=f(x) 화살표</code> / <code>y=g(t) 변화</code>)</strong>를 칠판에 나란히 적어 합성함수 그래프 작도 시범.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          다항식의 치환·대입(선수) ↔ 바로 뒤 '역함수'의 핵심 성질 \((f^{-1} \circ f)(x) = x\)와 \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\), 미적분Ⅰ의 합성함수 극한·연속성 판정(내부 함수가 좌극한/우극한/함숫값 중 어느 방향으로 수렴하는지 추적하는 것이 바로 위의 2단계 화살표 기술과 100% 동일!), 미적분Ⅱ의 연쇄법칙(Chain Rule)으로 직결된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          합성함수 그래프는 대수식 전개(구간별 식 세우기)와 기하적 추적 두 방법을 모두 보여 주되, 내신 서술형에서는 <strong>구간별 식을 정확히 쓰게 하고</strong>, 객관식·수능 대비에서는 <strong>3단계 기하 추적 + 방정식 \(g(f(x)) = k\)의 실근 개수 세기</strong>로 발전시키면 학습 효율이 극대화된다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>역함수의 존재 조건, 구하기 및 성질</h2>
+    <p>
+      함수 \(f: X \to Y\)가 \(X\)에서 \(Y\)로 가는 '정방향 화살표'라면, 그 화살표 방향을 정반대로 뒤집어 \(Y\)에서 \(X\)로 되돌려 보내는 대응을 <strong>역함수(Inverse Function, \(f^{-1}\))</strong>라고 합니다.
+      그런데 모든 함수가 화살표를 거꾸로 뒤집었을 때 다시 함수가 될까요?
+    </p>
+
+    <div class="formula-box">
+      <strong>역함수의 정의와 존재 필요충분조건</strong>
+      함수 \(f: X \to Y\)가 <strong>일대일대응</strong>일 때, \(Y\)의 각 원소 \(y\)에 대하여 \(f(x) = y\)인 \(X\)의 원소 \(x\)가 <strong>오직 하나씩</strong> 존재한다. 이때 \(y\)에 \(x\)를 대응시키는 함수 \(Y \to X\)를 \(f\)의 <strong>역함수</strong>라 하고 기호로 \(f^{-1}\)로 나타낸다.
+      $$ y = f(x) \iff x = f^{-1}(y) $$
+      <ul>
+        <li><strong>존재 필요충분조건</strong>: 함수 \(f\)의 역함수 \(f^{-1}\)가 존재한다 \(\iff\) <strong>\(f\)는 일대일대응이다!</strong></li>
+        <li><strong>정의역과 치역의 맞교환</strong>: \(f^{-1}\)의 정의역 \(=\) \(f\)의 치역(=공역 \(Y\)), \(f^{-1}\)의 치역 \(=\) \(f\)의 정의역 \(X\).</li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>왜 반드시 '일대일대응'이어야만 역함수가 존재하는가?</strong>
+      \(f: X \to Y\)의 화살표를 모두 반대로 뒤집은 대응을 \(f^{-1}: Y \to X\)라 하자. \(f^{-1}\)가 함수의 두 조건을 통과하려면:
+      <ol>
+        <li><strong>\(Y\)의 어떤 원소도 두 발을 쏘면 안 된다</strong> \(\iff\) 원래 \(f\)에서 \(Y\)의 한 원소에 화살이 2개 이상 꽂혀 있지 않아야 함 \(\iff\) <strong>\(f\)는 일대일함수(단사)</strong>!</li>
+        <li><strong>\(Y\)의 모든 원소가 화살을 쏘아야 한다</strong> \(\iff\) 원래 \(f\)에서 \(Y\)에 화살을 못 맞고 남은 원소가 없어야 함 \(\iff\) <strong>치역 = 공역(전사)</strong>!</li>
+      </ol>
+      따라서 ①과 ②를 동시에 만족하는 <strong>일대일대응</strong>이 역함수 존재의 필요충분조건이다. \(\blacksquare\)
+    </div>
+
+    <h3>역함수 구하는 3단계 절차와 역함수의 4대 성질</h3>
+    <ol>
+      <li><strong>1단계 (자격·범위 확인)</strong>: \(y = f(x)\)가 일대일대응인지 확인하고, 원래 함수의 <strong>정의역과 치역</strong>을 반드시 적어 둔다.</li>
+      <li><strong>2단계 (\(x\)에 관하여 풀기)</strong>: \(y = f(x)\)를 변형하여 \(x = f^{-1}(y)\) 꼴로 정리한다.</li>
+      <li><strong>3단계 (문자 교환 및 새 정의역 명시)</strong>: 함수의 관례상 입력 변수를 \(x\), 출력 변수를 \(y\)로 쓰기 위해 \(x\)와 \(y\)를 서로 바꾸어 \(y = f^{-1}(x)\)로 적고, <strong>원래 함수의 치역을 새 정의역으로 명시</strong>한다!</li>
+    </ol>
+
+    <div class="formula-box">
+      <strong>역함수의 4대 핵심 성질</strong> (단, \(f: X \to Y\), \(g: Y \to Z\)는 모두 일대일대응)
+      <ol>
+        <li><strong>이중 역함수</strong>: \((f^{-1})^{-1} = f\)</li>
+        <li><strong>역함수와의 합성 = 항등함수</strong>: \((f^{-1} \circ f)(x) = x\) (\(x \in X\)), \(\quad (f \circ f^{-1})(y) = y\) (\(y \in Y\))</li>
+        <li><strong>역함수 판별법</strong>: \(g \circ f = I_X\)이고 \(f \circ g = I_Y\)이면 \(g = f^{-1}\)이다.</li>
+        <li><strong>합성함수의 역함수 (양말-신발 법칙!)</strong>:
+          $$ (g \circ f)^{-1} = f^{-1} \circ g^{-1} $$
+          <em>(세 함수 이상도 순서가 완전히 뒤집힌다: \((h \circ g \circ f)^{-1} = f^{-1} \circ g^{-1} \circ h^{-1}\))</em>
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 왜 \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\)처럼 순서가 뒤집히는가?</strong>
+      아침에 ① 양말(\(f\))을 먼저 신고 ② 신발(\(g\))을 신었다면(\(g \circ f\)), 저녁에 되돌릴 때는 반드시 ① 신발을 먼저 벗고(\(g^{-1}\)) ② 양말을 벗어야(\(f^{-1}\)) 한다(\(f^{-1} \circ g^{-1}\))!
+      이를 결합법칙으로 엄밀히 확인하면:
+      $$ (f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ I_Y \circ f = f^{-1} \circ f = I_X $$
+      마찬가지로 \((g \circ f) \circ (f^{-1} \circ g^{-1}) = g \circ (f \circ f^{-1}) \circ g^{-1} = g \circ I_Y \circ g^{-1} = I_Z\)이므로, 역함수의 유일성에 의해 \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\)이다. \(\blacksquare\)
+    </div>
+
+    <h2>\(y = f(x)\)와 \(y = f^{-1}(x)\)의 그래프 대칭과 치명적 교점 함정!</h2>
+    <p>
+      역함수를 구하는 3단계에서 \(x\)와 \(y\)의 자리를 바꾸므로, 점 \((a, b)\)가 \(y = f(x)\) 위의 점이면 대칭점 \((b, a)\)는 반드시 \(y = f^{-1}(x)\) 위의 점입니다.
+      따라서 <strong>함수 \(y = f(x)\)와 그 역함수 \(y = f^{-1}(x)\)의 그래프는 직선 \(y = x\)에 대하여 완벽히 선대칭</strong>입니다.
+    </p>
+    <p>
+      여기서 대한민국 고등학생의 90%가 한 번쯤 반드시 걸려 넘어지는 <strong>역대급 함정 명제</strong>를 정면으로 해부해 봅시다:
+      <em>"원함수 \(y = f(x)\)와 역함수 \(y = f^{-1}(x)\)의 교점은 항상 직선 \(y = x\) 위에만 존재하는가?"</em>
+      정답은 단호히 <strong>"거짓(NO!)"</strong>입니다!
+    </p>
+
+    <div class="warn-box">
+      <strong>수능·내신 역대급 킬러 함정 · 감소함수는 직선 \(y = x\) 밖에서도 교점이 생긴다!</strong>
+      <ul>
+        <li><strong>증가함수일 때 (안전 구역)</strong>: \(f\)가 순증가 함수이면, \(y = f(x)\)와 \(y = f^{-1}(x)\)의 모든 교점은 <strong>반드시 직선 \(y = x\) 위에만 존재</strong>한다. 따라서 방정식 \(f(x) = f^{-1}(x)\)를 \(f(x) = x\)로 바꾸어 풀어도 100% 정확하다!</li>
+        <li><strong>감소함수일 때 (함정 구역!)</strong>: \(f\)가 순감소 함수이면, 직선 \(y = x\) 위의 교점(최대 1개) 외에도 <strong>직선 \(y = x\)에 대칭인 쌍 \((a, b)\)와 \((b, a)\) (\(a \neq b\))</strong>에서 교점이 추가로 발생할 수 있다!</li>
+        <li><strong>판정 원리</strong>: 점 \((a, b)\)가 두 그래프 모두의 위에 있으려면 \(f(a) = b\)이고 \(f^{-1}(a) = b \iff f(b) = a\)여야 한다. 즉 <strong>\(f(f(a)) = a\)</strong>를 만족하는 모든 \(a\)가 교점의 \(x\)좌표이다! (이중에서 \(f(a)=a\)인 해는 \(y=x\) 위의 교점, \(f(a)=b \neq a\)이고 \(f(b)=a\)인 쌍은 \(y=x\) 밖의 교점!)</li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀 증명 · 왜 증가함수에서는 \(y = x\) 밖 교점이 불가능한가? (귀류법)</strong>
+      \(f\)가 순증가 함수(\(x_1 &lt; x_2 \implies f(x_1) &lt; f(x_2)\))라고 하자.
+      만약 \(y = f(x)\)와 \(y = f^{-1}(x)\)가 직선 \(y = x\) 밖의 점 \((a, b)\) (\(a \neq b\))에서 만난다고 가정하면,
+      \(f(a) = b\)이고 \(f(b) = a\)가 동시에 성립한다.
+      <ul>
+        <li><strong>경우 1 (\(a &lt; b\))</strong>: 순증가이므로 \(f(a) &lt; f(b)\)여야 하는데, 대입하면 \(b &lt; a\)가 되어 \(a &lt; b\)와 <strong>모순</strong>!</li>
+        <li><strong>경우 2 (\(a &gt; b\))</strong>: 순증가이므로 \(f(a) &gt; f(b)\)여야 하는데, 대입하면 \(b &gt; a\)가 되어 \(a &gt; b\)와 <strong>모순</strong>!</li>
+      </ul>
+      따라서 증가함수에서는 \(a \neq b\)인 교점이 존재할 수 없으며, 모든 교점은 \(a = b\) 즉 직선 \(y = x\) 위에 있다.
+      반면 <strong>감소함수</strong>에서는 \(a &lt; b \implies f(a) &gt; f(b) \iff b &gt; a\)가 되어 <strong>부등호 방향이 완벽히 모순 없이 일치</strong>하므로 \(y = x\) 밖 교점 쌍이 얼마든지 존재할 수 있다! \(\blacksquare\)
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 345" width="720" height="345" role="img" aria-label="증가함수 f(x)=x^3과 감소함수 반례 f(x)=-x^3의 역함수 그래프 교점 비교">
+        <defs>
+          <marker id="arr-inv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="720" height="345" fill="#ffffff" rx="8" />
+        <text x="360" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">y = f(x)와 y = f⁻¹(x)의 교점 비교: 증가함수(안전) vs 감소함수(y=x 밖 교점 반례!)</text>
+
+        <!-- Left Panel: f(x) = x^3 (Origin 180, 178; scale 52px) -->
+        <rect x="14" y="38" width="336" height="295" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="182" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">① 증가함수: f(x) = x³ (교점 3개 모두 y=x 위)</text>
+        <!-- Grid -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="76" y1="74" x2="76" y2="282" />
+          <line x1="128" y1="74" x2="128" y2="282" />
+          <line x1="232" y1="74" x2="232" y2="282" />
+          <line x1="284" y1="74" x2="284" y2="282" />
+          <line x1="56" y1="126" x2="304" y2="126" />
+          <line x1="56" y1="230" x2="304" y2="230" />
+        </g>
+        <!-- Axes -->
+        <line x1="48" y1="178" x2="314" y2="178" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-inv)" />
+        <line x1="180" y1="292" x2="180" y2="68" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-inv)" />
+        <text x="318" y="182" font-size="11" font-weight="700" fill="#334155">x</text>
+        <text x="187" y="74" font-size="11" font-weight="700" fill="#334155">y</text>
+        <!-- y=x line -->
+        <line x1="76" y1="282" x2="284" y2="74" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="278" y="92" font-size="11" font-weight="700" fill="#64748b">y=x</text>
+        <!-- f(x) = x^3 -->
+        <polyline points="112.4,292.2 117.6,267.9 128,230 138.4,204.6 148.8,189.2 159.2,181.3 169.6,178.4 180,178 190.4,177.6 200.8,174.7 211.2,166.8 221.6,151.4 232,126 242.4,88.1 247.6,63.8" fill="none" stroke="#2b6cb0" stroke-width="2.4" />
+        <!-- f^-1(x) = cbrt(x) -->
+        <polyline points="65.8,245.6 90.1,240.4 128,230 153.4,219.6 168.8,209.2 176.7,198.8 179.6,188.4 180,178 180.4,167.6 183.3,157.2 191.2,146.8 206.6,136.4 232,126 269.9,115.6 294.2,110.4" fill="none" stroke="#2f855a" stroke-width="2.4" />
+        <!-- Intersections (-1,-1), (0,0), (1,1) -->
+        <circle cx="128" cy="230" r="4.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5" />
+        <circle cx="180" cy="178" r="4.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5" />
+        <circle cx="232" cy="126" r="4.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5" />
+        <text x="100" y="226" font-size="10.5" font-weight="700" fill="#166534">(-1,-1)</text>
+        <text x="193" y="191" font-size="10.5" font-weight="700" fill="#166534">(0,0)</text>
+        <text x="242" y="136" font-size="10.5" font-weight="700" fill="#166534">(1,1)</text>
+        <text x="220" y="84" font-size="11" font-weight="700" fill="#2b6cb0">y=x³</text>
+        <text x="274" y="128" font-size="11" font-weight="700" fill="#2f855a">y=∛x</text>
+        <text x="182" y="317" font-size="11.5" text-anchor="middle" fill="#166534"><tspan font-weight="700">f(x) = f⁻¹(x) ⇔ f(x) = x</tspan> 완벽 성립!</text>
+
+        <!-- Right Panel: f(x) = -x^3 (Origin 540, 178; scale 52px) -->
+        <rect x="370" y="38" width="336" height="295" rx="8" fill="#fff5f5" stroke="#feb2b2" stroke-width="1.3" />
+        <text x="538" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#c53030">② 감소함수 반례: f(x) = -x³ (y=x 밖 교점 2개 추가!)</text>
+        <!-- Grid -->
+        <g stroke="#fee2e2" stroke-width="1">
+          <line x1="436" y1="74" x2="436" y2="282" />
+          <line x1="488" y1="74" x2="488" y2="282" />
+          <line x1="592" y1="74" x2="592" y2="282" />
+          <line x1="644" y1="74" x2="644" y2="282" />
+          <line x1="416" y1="126" x2="664" y2="126" />
+          <line x1="416" y1="230" x2="664" y2="230" />
+        </g>
+        <!-- Axes -->
+        <line x1="408" y1="178" x2="674" y2="178" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-inv)" />
+        <line x1="540" y1="292" x2="540" y2="68" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-inv)" />
+        <text x="678" y="182" font-size="11" font-weight="700" fill="#334155">x</text>
+        <text x="547" y="74" font-size="11" font-weight="700" fill="#334155">y</text>
+        <!-- y=x line -->
+        <line x1="436" y1="282" x2="644" y2="74" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="638" y="92" font-size="11" font-weight="700" fill="#64748b">y=x</text>
+        <!-- Symmetry connector between (-1,1) and (1,-1) -->
+        <line x1="488" y1="126" x2="592" y2="230" stroke="#e53e3e" stroke-width="1.2" stroke-dasharray="3,3" />
+        <!-- f(x) = -x^3 -->
+        <polyline points="472.4,63.8 477.6,88.1 488,126 498.4,151.4 508.8,166.8 519.2,174.7 529.6,177.6 540,178 550.4,178.4 560.8,181.3 571.2,189.2 581.6,204.6 592,230 602.4,267.9 607.6,292.2" fill="none" stroke="#2b6cb0" stroke-width="2.4" />
+        <!-- f^-1(x) = -cbrt(x) -->
+        <polyline points="654.2,245.6 629.9,240.4 592,230 566.6,219.6 551.2,209.2 543.3,198.8 540.4,188.4 540,178 539.6,167.6 536.7,157.2 528.8,146.8 513.4,136.4 488,126 450.1,115.6 425.8,110.4" fill="none" stroke="#ea580c" stroke-width="2.4" />
+        <!-- Intersections -->
+        <circle cx="540" cy="178" r="4.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5" />
+        <circle cx="488" cy="126" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8" />
+        <circle cx="592" cy="230" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8" />
+        <text x="553" y="172" font-size="10.5" font-weight="700" fill="#166534">(0,0)</text>
+        <text x="456" y="102" font-size="11" font-weight="700" fill="#dc2626">(-1, 1) 밖!</text>
+        <text x="602" y="226" font-size="11" font-weight="700" fill="#dc2626">(1, -1) 밖!</text>
+        <text x="488" y="80" font-size="11" font-weight="700" fill="#2b6cb0">y=-x³</text>
+        <text x="628" y="260" font-size="11" font-weight="700" fill="#ea580c">y=-∛x</text>
+        <text x="538" y="317" font-size="11.5" text-anchor="middle" fill="#9b2c2c">y=x 위는 (0,0) 1개뿐, 실제 교점은 <tspan font-weight="700">총 3개!</tspan></text>
+      </svg>
+      <div class="caption">증가함수 f(x)=x³는 교점이 모두 y=x 위에 있지만, 감소함수 f(x)=-x³는 y=x에 대칭인 쌍 (-1,1)과 (1,-1)에서도 교차한다!</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>감소함수에서 \(y = f(x)\)와 \(y = f^{-1}(x)\)가 \(y = x\) 밖에서 만나는 대표 반례 3선</caption>
+      <thead>
+        <tr>
+          <th>감소함수 \(f(x)\)</th>
+          <th>역함수 \(f^{-1}(x)\)</th>
+          <th>\(y = x\) 위의 교점</th>
+          <th>\(y = x\) 밖의 교점 (대칭 쌍!)</th>
+          <th>총 교점 개수</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(f(x) = -x^3\)</td>
+          <td>\(f^{-1}(x) = -\sqrt[3]{x}\)</td>
+          <td>\((0, 0)\)</td>
+          <td>\((-1, 1),\; (1, -1)\)</td>
+          <td><strong>3개</strong></td>
+        </tr>
+        <tr>
+          <td>\(f(x) = -x + 2\)</td>
+          <td>\(f^{-1}(x) = -x + 2\) (자기 역함수!)</td>
+          <td>\((1, 1)\)</td>
+          <td>직선 \(y = -x+2\) 위의 모든 점 \((t, 2-t)\)</td>
+          <td><strong>무수히 많음</strong></td>
+        </tr>
+        <tr>
+          <td>구간선형: \(f(x) = \begin{cases} -4x + 2 & (x \le 0) \\ -\frac{1}{2}x + 2 & (x &gt; 0) \end{cases}\)</td>
+          <td>\(f^{-1}(x) = \begin{cases} -2x + 4 & (x &lt; 2) \\ -\frac{1}{4}x + \frac{1}{2} & (x \ge 2) \end{cases}\)</td>
+          <td>\(\left(\dfrac{4}{3}, \dfrac{4}{3}\right)\)</td>
+          <td>\((-1, 6),\; (6, -1)\)</td>
+          <td><strong>3개</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 역함수를 직접 구하지 않고 합성·역함숫값 계산하기</strong>
+      <p>두 함수 \(f(x) = 3x - 2\), \(g(x) = -2x + 5\)에 대하여 \(\big(f \circ (g \circ f)^{-1} \circ f\big)(3)\)의 값을 구하시오.</p>
+      <ol>
+        <li>먼저 역함수 성질 \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\)을 전개한다 (순서 뒤집기 주의!):
+          $$ f \circ (g \circ f)^{-1} \circ f = f \circ (f^{-1} \circ g^{-1}) \circ f = (f \circ f^{-1}) \circ g^{-1} \circ f = g^{-1} \circ f $$
+        </li>
+        <li>따라서 구하는 값은 \((g^{-1} \circ f)(3) = g^{-1}(f(3))\)이다!</li>
+        <li>\(f(3) = 3(3) - 2 = 7\)이므로 \(g^{-1}(7) = k\)로 놓는다.</li>
+        <li>역함수를 구하지 말고 정의 \(g(k) = 7\)을 바로 푼다:
+          $$ -2k + 5 = 7 \implies -2k = 2 \implies \mathbf{k = -1} $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-3 · 감소함수에서 \(y=f(x)\)와 \(y=f^{-1}(x)\)의 모든 교점 구하기 (함정 격파!)</strong>
+      <p>실수 전체에서 정의된 순감소 일대일대응 함수
+        $$ f(x) = \begin{cases} -4x + 2 & (x \le 0) \\ -\frac{1}{2}x + 2 & (x &gt; 0) \end{cases} $$
+        에 대하여 \(y = f(x)\)와 \(y = f^{-1}(x)\)의 교점을 <strong>모두</strong> 구하시오.
+      </p>
+      <ol>
+        <li><strong>주의</strong>: \(f(x)\)는 양쪽 기울기가 모두 음수(\(-4, -\frac{1}{2}\))인 <strong>감소함수</strong>이므로 \(f(x) = x\)만 풀면 2개의 교점을 놓친다! 역함수 \(f^{-1}(x)\)를 직접 구해 구간별로 연립한다.</li>
+        <li><strong>역함수 구하기</strong>:
+          <ul>
+            <li>\(x \le 0\)이면 \(y = -4x+2 \ge 2 \iff x = -\frac{1}{4}y + \frac{1}{2}\) \(\implies\) \(f^{-1}(x) = -\frac{1}{4}x + \frac{1}{2}\) (\(x \ge 2\))</li>
+            <li>\(x &gt; 0\)이면 \(y = -\frac{1}{2}x+2 &lt; 2 \iff x = -2y + 4\) \(\implies\) \(f^{-1}(x) = -2x + 4\) (\(x &lt; 2\))</li>
+          </ul>
+        </li>
+        <li><strong>구간별 교점 풀이 (\(x = 0\)과 \(x = 2\)로 3구간 분할)</strong>:
+          <ul>
+            <li><strong>① \(x \le 0\)</strong>: \(-4x + 2 = -2x + 4 \implies -2x = 2 \implies x = -1\) (\(x \le 0\) 충족!) \(\implies\) <strong>교점 \((-1, 6)\)</strong></li>
+            <li><strong>② \(0 &lt; x &lt; 2\)</strong>: \(-\frac{1}{2}x + 2 = -2x + 4 \implies \frac{3}{2}x = 2 \implies x = \frac{4}{3}\) (충족!) \(\implies\) <strong>교점 \(\left(\frac{4}{3}, \frac{4}{3}\right)\)</strong> (\(y = x\) 위)</li>
+            <li><strong>③ \(x \ge 2\)</strong>: \(-\frac{1}{2}x + 2 = -\frac{1}{4}x + \frac{1}{2} \implies \frac{1}{4}x = \frac{3}{2} \implies x = 6\) (충족!) \(\implies\) <strong>교점 \((6, -1)\)</strong></li>
+          </ul>
+        </li>
+        <li><strong>결론</strong>: \(y = x\) 위의 교점은 \(\left(\frac{4}{3}, \frac{4}{3}\right)\) 단 1개뿐이지만, \(y = x\) 밖에서 대칭 쌍 <strong>\((-1, 6)\)과 \((6, -1)\)</strong>이 추가로 발생하여 교점은 <strong>총 3개</strong>이다! (검산: \(f(-1) = 6,\; f(6) = -1\) 완벽 일치!)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 역함수 존재조건, 양말-신발 법칙, 감소함수 교점 함정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "암호화 함수 \(f\)로 'HELLO'를 보냈더니 'KHOOR'가 되었고, 'WORLD'를 보냈는데도 똑같이 'KHOOR'가 되어 버렸습니다. 수신자가 'KHOOR'를 받았을 때 원래 메시지를 100% 복원(역함수)할 수 있을까요?" (일대일 조건의 필연성 직관 도입)
+          ② "아침에 양말을 먼저 신고 신발을 신었습니다. 저녁에 벗을 때는 무엇부터 벗어야 할까요? 그럼 합성함수 \((g \circ f)^{-1}\)는 \(g^{-1} \circ f^{-1}\)일까요, \(f^{-1} \circ g^{-1}\)일까요?"
+          ③ "참고서에 '원함수와 역함수의 교점은 \(y=x\)와의 교점을 구하면 된다'고 적혀 있는 경우가 많습니다. 이 말이 <strong>거짓이 되는 단 하나의 함수</strong>를 찾아볼까요? 기울기가 \(-1\)인 직선 \(y = -x + 2\)의 역함수는 무엇인가요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>역함수 기호 \(f^{-1}(x)\)를 역수 \(\frac{1}{f(x)}\)로 혼동</strong>: 지수 법칙 \(a^{-1} = \frac{1}{a}\)과 헷갈려 \(f^{-1}(2) = \frac{1}{f(2)}\)로 계산한다. "수의 곱셈 항등원은 \(1\)이라 역원이 역수(\(a^{-1}\))이지만, 함수의 <strong>합성</strong> 항등원은 \(I\)이므로 합성의 역원이 역함수(\(f^{-1}\))"라고 개념적 뿌리를 비교하고, \(f(x)=2x\)에서 역함수는 \(\frac{1}{2}x\), 역수는 \(\frac{1}{2x}\)임을 대조 판서한다.
+          ② <strong>\(f^{-1}(a)\)를 구할 때 굳이 역함수 식을 전부 구하려다 계산 실수</strong>: 특히 복잡한 다항·유리·무리식에서 역함수 식을 구하지 말고, <strong>"\(f^{-1}(a) = k \iff f(k) = a\)로 번역해서 방정식만 푼다!"</strong>는 1순위 원칙을 모든 예제에서 반복 시연한다.
+          ③ <strong>"교점은 무조건 \(y=x\) 위!"라는 위험한 맹신</strong>: 시중 문제집에서 증가함수만 주로 다루다 보니 학생들이 절대 공식처럼 암기한다. 위 SVG의 <strong>\(y = -x^3\)과 \(y = -\sqrt[3]{x}\)</strong>, 그리고 중학생도 즉시 납득하는 <strong>\(y = -x + 2\)</strong> 두 반례를 칠판에 직접 그려 보여 주고, <strong>"증가함수일 때만 \(f(x)=x\), 감소함수면 반드시 그래프와 \(y=x\) 대칭 쌍 \((a,b), (b,a)\) 확인!"</strong>을 붉은 분필로 못 박아 두어야 한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 화살표 역방향 뒤집기</strong>(단사 탈락 시 '두 발', 전사 탈락 시 '미대응' → 일대일대응 필수!) → <strong>② \(f(a)=b \iff f^{-1}(b)=a\)</strong>(역함수 식 안 구하기 팁) → <strong>③ 양말-신발 법칙 \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\)</strong> → <strong>④ 종이접기(\(y=x\) 대칭)</strong> + <strong>⑤ 증가 vs 감소 교점 비교표</strong>(귀류법 증명 3줄 포함).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          도형의 이동(\(y=x\) 대칭)과 명제의 귀류법(선수) ↔ 3절 유리함수 역함수 공식(\(a, d\) 자리·부호 교환), 4절 무리함수↔이차함수 반쪽 역함수, 대수의 지수함수 \(y=a^x\)와 로그함수 \(y=\log_a x\)의 교점 문제(특히 \(0 &lt; a &lt; 1\)인 <strong>감소 지수·로그함수</strong>에서 \(y=x\) 밖 교점이 생기는 고난도 수능 기출과 100% 직결!), 미적분Ⅱ 역함수 미분법.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          지필평가에서 \(y = f(x)\)와 \(y = f^{-1}(x)\)의 교점 문항을 출제할 때는 출제자 스스로도 감소함수 반례에 걸리지 않도록 정의역·증감 여부를 철저히 검산해야 한다. 특히 구간선형 감소함수에서 3개의 교점(\(y=x\) 위 1개 + 밖의 대칭 쌍 2개)을 묻는 문항은 최상위권 개념 이해도를 가르는 명품 변별 문항이다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 유리식과 유리함수 -->
+    <!-- ===================================================================== -->
+    <h1>유리식과 유리함수</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수2-03-04</var></div>
+      <ul>
+        <li><strong>중1 반비례 관계</strong>: \(y = \frac{a}{x}\) (\(a \neq 0\))의 그래프는 원점에 대칭인 한 쌍의 매끄러운 곡선(직각쌍곡선)이며, 축에 한없이 가까워지지만 만나지 않는다.</li>
+        <li><strong>공통수학1 · 다항식의 나눗셈</strong>: 다항식 \(A\)를 \(B\)로 나눈 몫 \(Q\)와 나머지 \(R\)에 대하여 \(A = BQ + R \iff \frac{A}{B} = Q + \frac{R}{B}\).</li>
+        <li><strong>공통수학2 · 도형의 이동 &amp; 명제</strong>: 그래프의 평행이동(\(x \to x-p,\; y \to y-q\)), 산술평균·기하평균 부등식(\(a &gt; 0, b &gt; 0 \implies a + b \ge 2\sqrt{ab}\)).</li>
+      </ul>
+    </div>
+
+    <h2>유리식의 연산, 부분분수 분해 및 번분수</h2>
+    <p>
+      두 다항식 \(A, B\) (\(B \neq 0\))에 대하여 \(\frac{A}{B}\) 꼴로 나타내어지는 식을 <strong>유리식(Rational Expression)</strong>이라 합니다.
+      분모 \(B\)가 \(0\)이 아닌 상수이면 <strong>다항식</strong>, 분모에 문자가 포함되어 있으면 <strong>분수식</strong>(다항식이 아닌 유리식)이라 구분합니다.
+      유리식의 사칙연산은 초·중학교 분수 연산과 완벽히 동일한 원리(통분·약분·역수 곱셈)를 따르되, 항상 <strong>분모가 \(0\)이 되지 않는 범위</strong>에서 다룹니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>특수한 유리식 변형 4대 필살기</strong>
+      <ol>
+        <li><strong>분자의 차수 낮추기 (가분수 → 대분수 꼴)</strong>: (분자의 차수) \(\ge\) (분모의 차수)이면 통분하기 전에 먼저 나눗셈으로 몫과 나머지를 분리한다!
+          $$ \frac{x + 2}{x + 1} - \frac{x + 4}{x + 3} = \left(1 + \frac{1}{x+1}\right) - \left(1 + \frac{1}{x+3}\right) = \frac{1}{x+1} - \frac{1}{x+3} = \frac{2}{(x+1)(x+3)} $$
+        </li>
+        <li><strong>부분분수 분해 (Partial Fraction Decomposition — 망원 소거 핵심!)</strong>: \(A \neq B\)일 때
+          $$ \frac{1}{AB} = \frac{1}{B - A}\left(\frac{1}{A} - \frac{1}{B}\right), \qquad \frac{C}{AB} = \frac{C}{B - A}\left(\frac{1}{A} - \frac{1}{B}\right) $$
+        </li>
+        <li><strong>번분수 식</strong>: 분모 또는 분자에 다시 분수식이 들어 있는 식. <strong>가장 안쪽 분모부터</strong> 정리하거나, 큰 분자·분모에 <strong>작은 분모들의 최소공배수를 동시에 곱해</strong> 한 번에 정리한다:
+          $$ \frac{\;\dfrac{a}{b}\;}{\;\dfrac{c}{d}\;} = \frac{ad}{bc} \quad (\text{안쪽 곱은 분모, 바깥쪽 곱은 분자!}) $$
+        </li>
+        <li><strong>비례식 \(k\) 치환법</strong>: \(\frac{x}{a} = \frac{y}{b} = \frac{z}{c} = k\) (\(k \neq 0\))로 놓으면 \(x = ak,\; y = bk,\; z = ck\)로 대입하여 모든 동차분수식의 \(k\)가 약분된다.</li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 · 부분분수 공식이 성립하는 이유</strong>
+      우변의 괄호 안을 통분하면:
+      $$ \frac{1}{A} - \frac{1}{B} = \frac{B - A}{AB} $$
+      양변을 \(B - A\) (\(A \neq B\))로 나누면 곧바로 \(\frac{1}{AB} = \frac{1}{B - A}\left(\frac{1}{A} - \frac{1}{B}\right)\)를 얻는다. (<em>팁: 항상 \(B - A &gt; 0\)이 되도록 작은 인수를 \(A\), 큰 인수를 \(B\)에 배치하면 부호 실수가 사라진다!</em>) \(\blacksquare\)
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 부분분수 분해의 망원 소거와 번분수 정리</strong>
+      <p><strong>(1)</strong> 다음 유리식의 합을 간단히 하시오:
+        $$ \frac{1}{x(x+1)} + \frac{1}{(x+1)(x+2)} + \frac{1}{(x+2)(x+3)} + \frac{1}{(x+3)(x+4)} $$
+        <strong>(2)</strong> 번분수 \(\dfrac{1}{1 - \dfrac{1}{1 - \dfrac{1}{x}}}\) (\(x \neq 0, 1\))을 간단히 하시오.
+      </p>
+      <ol>
+        <li><strong>(1) 부분분수 분해</strong>: 각 항에서 \(B - A = 1\)이므로 곧바로 차로 쪼개진다:
+          $$ \left(\frac{1}{x} - \frac{1}{x+1}\right) + \left(\frac{1}{x+1} - \frac{1}{x+2}\right) + \left(\frac{1}{x+2} - \frac{1}{x+3}\right) + \left(\frac{1}{x+3} - \frac{1}{x+4}\right) $$
+          이웃한 항들이 도미노처럼 연쇄 소거되어 맨 앞과 맨 뒤만 남는다:
+          $$ = \frac{1}{x} - \frac{1}{x+4} = \mathbf{\frac{4}{x(x+4)}} $$
+        </li>
+        <li><strong>(2) 안쪽부터 차례로 분자·분모에 곱하기</strong>:
+          <ul>
+            <li>맨 아래 분수: \(1 - \frac{1}{x} = \frac{x - 1}{x}\)</li>
+            <li>중간 역수: \(\frac{1}{\frac{x-1}{x}} = \frac{x}{x-1}\), 따라서 \(1 - \frac{x}{x-1} = \frac{(x-1) - x}{x-1} = \frac{-1}{x-1}\)</li>
+            <li>마지막 역수: \(\dfrac{1}{\frac{-1}{x-1}} = -(x - 1) = \mathbf{1 - x}\)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>유리함수 \(y = \frac{k}{x}\)와 표준형 \(y = \frac{k}{x-p} + q\)</h2>
+    <p>
+      함수 \(y = f(x)\)에서 \(f(x)\)가 \(x\)에 대한 유리식인 함수를 <strong>유리함수(Rational Function)</strong>라 하고, 그중 분모에 \(x\)가 포함된 분수함수를 중점적으로 다룹니다.
+      유리함수의 그래프를 지배하는 가장 중요한 뼈대는 그래프가 영원히 다가가지만 결코 닿지 않는 안내선, 바로 <strong>점근선(Asymptote)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>유리함수 표준형 \(y = \dfrac{k}{x - p} + q\) (\(k \neq 0\))의 6대 완벽 분석</strong>
+      기본형 \(y = \frac{k}{x}\)의 그래프를 \(x\)축 방향으로 \(p\)만큼, \(y\)축 방향으로 \(q\)만큼 평행이동한 그래프이다.
+      <ol>
+        <li><strong>정의역과 치역</strong>: 정의역 \(\{x \mid x \neq p\}\), 치역 \(\{y \mid y \neq q\}\).</li>
+        <li><strong>두 점근선의 방정식</strong>: 수직 점근선 <strong>\(x = p\)</strong> (분모 \(= 0\)), 수평 점근선 <strong>\(y = q\)</strong> (분수 부분이 \(0\)이 될 수 없음).</li>
+        <li><strong>그래프의 위치(분면)</strong>: 점근선 \(x=p, y=q\)를 새 좌표축으로 볼 때, \(k &gt; 0\)이면 <strong>제1·3사분면 방향</strong>, \(k &lt; 0\)이면 <strong>제2·4사분면 방향</strong>에 그려진다.</li>
+        <li><strong>\(|k|\)의 기하적 의미</strong>: \(|k|\)가 클수록 대칭점 \((p, q)\)에서 멀어지며, 그래프 위의 임의의 점 \(P(x, y)\)에서 두 점근선에 내린 수선으로 만든 <strong>직사각형의 넓이는 항상 \(|x-p|\cdot|y-q| = |k|\)로 일정</strong>하다!</li>
+        <li><strong>점대칭성 (대칭점)</strong>: 두 점근선의 교점 <strong>\((p, q)\)</strong>에 대하여 대칭이다!</li>
+        <li><strong>선대칭성 (대칭직선 2개)</strong>: 대칭점 \((p, q)\)를 지나고 기울기가 <strong>\(+1\)과 \(-1\)</strong>인 두 직선
+          $$ y - q = +(x - p) \quad \text{및} \quad y - q = -(x - p) $$
+          에 대하여 각각 선대칭이다!
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 370" width="700" height="370" role="img" aria-label="유리함수 y = 2/(x-2) + 1의 점근선, 대칭점, 두 대칭직선 및 직사각형 넓이 |k| 시각화">
+        <defs>
+          <marker id="arr-rat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="700" height="370" fill="#ffffff" rx="8" />
+        <text x="350" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">유리함수 y = 2/(x-2) + 1 의 점근선 · 대칭점 · 대칭직선 2개 · 넓이 |k| 구조</text>
+
+        <!-- Plot area background -->
+        <rect x="44" y="40" width="442" height="310" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+
+        <!-- Grid (Origin 200, 225; scale 40px) -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="80" y1="45" x2="80" y2="345" />
+          <line x1="120" y1="45" x2="120" y2="345" />
+          <line x1="160" y1="45" x2="160" y2="345" />
+          <line x1="240" y1="45" x2="240" y2="345" />
+          <line x1="320" y1="45" x2="320" y2="345" />
+          <line x1="360" y1="45" x2="360" y2="345" />
+          <line x1="400" y1="45" x2="400" y2="345" />
+          <line x1="440" y1="45" x2="440" y2="345" />
+          <line x1="50" y1="65" x2="480" y2="65" />
+          <line x1="50" y1="105" x2="480" y2="105" />
+          <line x1="50" y1="145" x2="480" y2="145" />
+          <line x1="50" y1="265" x2="480" y2="265" />
+          <line x1="50" y1="305" x2="480" y2="305" />
+        </g>
+
+        <!-- Area |k|=2 rectangle: (2,1)-(4,2) => (280,185)-(360,145) -->
+        <rect x="280" y="145" width="80" height="40" fill="rgba(43,108,176,0.16)" stroke="#2b6cb0" stroke-width="1.3" stroke-dasharray="3,2" />
+        <text x="320" y="169" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">넓이=|k|=2</text>
+
+        <!-- Coordinate Axes -->
+        <line x1="50" y1="225" x2="478" y2="225" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-rat)" />
+        <line x1="200" y1="344" x2="200" y2="48" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-rat)" />
+        <text x="480" y="229" font-size="11" font-weight="700" fill="#334155">x</text>
+        <text x="207" y="54" font-size="11" font-weight="700" fill="#334155">y</text>
+
+        <!-- Asymptotes x=2 (280), y=1 (185) -->
+        <line x1="280" y1="45" x2="280" y2="345" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4" />
+        <line x1="50" y1="185" x2="480" y2="185" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4" />
+        <text x="285" y="59" font-size="11.5" font-weight="700" fill="#dc2626">점근선 x=2</text>
+        <text x="58" y="179" font-size="11.5" font-weight="700" fill="#dc2626">점근선 y=1</text>
+
+        <!-- Two Symmetry Lines -->
+        <line x1="140" y1="325" x2="420" y2="45" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4,4" />
+        <text x="424" y="60" font-size="10.5" font-weight="700" fill="#15803d">y-1 = +(x-2)</text>
+        <line x1="140" y1="45" x2="420" y2="325" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,4" />
+        <text x="408" y="338" font-size="10.5" font-weight="700" fill="#7c3aed">y-1 = -(x-2)</text>
+
+        <!-- Hyperbola Right Branch -->
+        <polyline points="303.2,47.1 308.0,70.7 314.0,90.9 320.0,105.0 330.0,121.0 340.0,131.7 360.0,145.0 380.0,153.0 400.0,158.3 440.0,165.0 472.0,168.3" fill="none" stroke="#1d4ed8" stroke-width="2.8" />
+        <!-- Hyperbola Left Branch -->
+        <polyline points="80.0,201.0 120.0,205.0 160.0,211.7 200.0,225.0 220.0,238.3 240.0,265.0 250.0,291.7 256.0,318.3 259.2,338.8" fill="none" stroke="#1d4ed8" stroke-width="2.8" />
+
+        <!-- Key Points -->
+        <circle cx="280" cy="185" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.6" />
+        <text x="275" y="203" font-size="11" font-weight="700" text-anchor="end" fill="#dc2626">대칭점 (2, 1)</text>
+        <circle cx="360" cy="145" r="4" fill="#1d4ed8" />
+        <text x="366" y="139" font-size="10.5" font-weight="700" fill="#1d4ed8">P(4, 2)</text>
+        <circle cx="200" cy="225" r="3.8" fill="#1d4ed8" />
+        <text x="193" y="239" font-size="10.5" text-anchor="end" fill="#334155">O(0,0)</text>
+
+        <!-- Axis Ticks -->
+        <g font-size="10" fill="#475569" text-anchor="middle">
+          <text x="280" y="239">2</text>
+          <text x="360" y="239">4</text>
+          <text x="190" y="189">1</text>
+          <text x="190" y="149">2</text>
+        </g>
+
+        <!-- Right Summary Card -->
+        <rect x="498" y="42" width="190" height="306" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3" />
+        <text x="593" y="66" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">핵심 성질 1초 판독</text>
+        <line x1="512" y1="76" x2="674" y2="76" stroke="#bfdbfe" stroke-width="1.2" />
+
+        <text x="512" y="100" font-size="11.5" font-weight="700" fill="#dc2626">① 점근선 (가장 먼저!)</text>
+        <text x="518" y="118" font-size="11" fill="#334155">• 수직: x = p = 2</text>
+        <text x="518" y="135" font-size="11" fill="#334155">• 수평: y = q = 1</text>
+
+        <text x="512" y="164" font-size="11.5" font-weight="700" fill="#1e40af">② 대칭점 (점대칭)</text>
+        <text x="518" y="182" font-size="11" fill="#334155">• (p, q) = (2, 1)</text>
+        <text x="518" y="199" font-size="10.5" fill="#475569">→ 두 점근선의 교점!</text>
+
+        <text x="512" y="228" font-size="11.5" font-weight="700" fill="#15803d">③ 대칭직선 2개 (선대칭)</text>
+        <text x="518" y="246" font-size="11" fill="#15803d">• 기울기 +1: y = x - 1</text>
+        <text x="518" y="263" font-size="11" fill="#7c3aed">• 기울기 -1: y = -x + 3</text>
+
+        <text x="512" y="292" font-size="11.5" font-weight="700" fill="#1e3a8a">④ k = 2 &gt; 0 의 의미</text>
+        <text x="518" y="310" font-size="10.5" fill="#334155">• 점근선 기준 1·3분면</text>
+        <text x="518" y="327" font-size="10.5" fill="#334155">• 점근선 직사각형 넓이 = 2</text>
+      </svg>
+      <div class="caption">유리함수는 점근선 두 개(x=p, y=q)를 먼저 십자 점선으로 그으면 대칭점(p,q), 대칭직선(기울기 ±1), 그래프 개형이 한 번에 결정된다.</div>
+    </div>
+
+    <h2>일반형 \(y = \frac{ax+b}{cx+d}\) 완전 분석 &amp; 유리함수의 역함수 공식</h2>
+    <p>
+      시험에서는 표준형보다 일반형 <strong>\(y = \frac{ax+b}{cx+d}\) (\(c \neq 0,\; ad - bc \neq 0\))</strong>이 훨씬 자주 등장합니다.
+      일반형을 표준형으로 변형하는 원리와 1초 만에 점근선·역함수를 읽어 내는 공식을 완벽히 정리합시다.
+    </p>
+
+    <div class="formula-box">
+      <strong>일반형 \(y = \dfrac{ax + b}{cx + d}\) (\(c \neq 0,\; ad - bc \neq 0\)) 핵심 공식 총집합</strong>
+      <ul>
+        <li><strong>점근선 1초 공식</strong>:
+          $$ \text{수직 점근선: } x = -\frac{d}{c} \;\;(\text{분모}=0), \qquad \text{수평 점근선: } y = \frac{a}{c} \;\;(\text{\(x\) 계수비!}) $$
+        </li>
+        <li><strong>대칭점</strong>: \(\left(-\dfrac{d}{c},\; \dfrac{a}{c}\right)\)</li>
+        <li><strong>표준형 변환 결과</strong>:
+          $$ y = \frac{ax+b}{cx+d} = \frac{\;\dfrac{bc - ad}{c^2}\;}{x + \dfrac{d}{c}} + \frac{a}{c} \quad \left(\text{즉 } p = -\frac{d}{c},\;\; q = \frac{a}{c},\;\; k = \frac{bc - ad}{c^2}\right) $$
+        </li>
+        <li><strong>왜 \(ad - bc \neq 0\) 조건이 필수인가?</strong>: 만약 \(ad - bc = 0\)이면 \(\frac{a}{c} = \frac{b}{d}\)가 되어 분자가 분모의 상수배로 약분된다. 즉 그래프가 직각쌍곡선이 아니라 구멍이 하나 뚫린 상수함수 직선 \(y = \frac{a}{c}\) (\(x \neq -\frac{d}{c}\))로 퇴화해 버린다!</li>
+        <li><strong>유리함수의 역함수 공식 (주대각선 교환 + 부호 반전!)</strong>:
+          $$ f(x) = \frac{ax + b}{cx + d} \iff \mathbf{f^{-1}(x) = \frac{-dx + b}{cx - a}} $$
+          <em>(기억법: \(\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\)에서 <strong>\(a\)와 \(d\)는 자리 바꾸고 마이너스 붙이고, \(b\)와 \(c\)는 그대로!</strong>)</em>
+        </li>
+        <li><strong>자기 자신이 역함수가 되는 조건 (\(f = f^{-1}\))</strong>:
+          $$ f = f^{-1} \iff \mathbf{a + d = 0} \iff \text{대칭점 } \left(-\frac{d}{c}, \frac{a}{c}\right)\text{이 직선 } y = x \text{ 위에 있다!} $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 유리함수의 역함수 공식 \(f^{-1}(x) = \dfrac{-dx + b}{cx - a}\) 유도</strong>
+      \(y = \frac{ax+b}{cx+d}\) (\(x \neq -\frac{d}{c},\; y \neq \frac{a}{c}\))에서 양변에 \(cx + d\)를 곱해 \(x\)에 대해 정리하자:
+      $$ y(cx + d) = ax + b \implies cxy + dy = ax + b \implies (cy - a)x = -dy + b $$
+      \(y \neq \frac{a}{c}\)이므로 \(cy - a \neq 0\)으로 나눌 수 있다:
+      $$ x = \frac{-dy + b}{cy - a} $$
+      마지막으로 \(x\)와 \(y\)를 교환하면 \(f^{-1}(x) = \dfrac{-dx + b}{cx - a}\) (정의역 \(x \neq \frac{a}{c}\))가 얻어진다!
+      또한 \(f(x) = f^{-1}(x)\)가 되려면 두 식의 계수 비교에서 \(a = -d \iff a + d = 0\)이면 충분하며, 이는 수직 점근선 \(x = -\frac{d}{c}\)와 수평 점근선 \(y = \frac{a}{c}\)가 같아져 대칭점이 \(y = x\) 위에 놓이는 기하적 조건과 100% 일치한다! \(\blacksquare\)
+    </div>
+
+    <div class="warn-box">
+      <strong>내신 최다 함정 · 평행이동으로 겹쳐지는 유리함수 판별 시 \(c \neq 1\) 주의!</strong>
+      두 유리함수 \(y = \frac{2x + 3}{x + 1}\)과 \(y = \frac{4x + 5}{2x + 1}\)이 평행이동으로 서로 겹쳐질 수 있을까?
+      <ul>
+        <li>앞 식: \(y = \frac{2(x+1) + 1}{x+1} = \frac{\mathbf{1}}{x+1} + 2\) → \(k_1 = \mathbf{1}\).</li>
+        <li>뒷 식: \(y = \frac{2(2x+1) + 3}{2x+1} = \frac{3}{2x+1} + 2\) → 여기서 분자 숫자 <strong>\(3\)을 그대로 \(k\)로 읽으면 치명적 오답!</strong> 반드시 분모의 \(x\) 계수 \(2\)를 묶어 내야 한다:
+          $$ y = \frac{\;\mathbf{\frac{3}{2}}\;}{x + \frac{1}{2}} + 2 \implies k_2 = \mathbf{\frac{3}{2}} \neq 1 $$
+        </li>
+      </ul>
+      따라서 두 그래프는 <strong>평행이동으로 겹쳐질 수 없다!</strong> (만약 대칭이동까지 허용한다면 \(|k_1| = |k_2|\)를 비교한다.)
+    </div>
+
+    <h2>정의역이 제한된 유리함수의 최대·최소와 산술-기하 연계</h2>
+    <p>
+      유리함수 \(y = \frac{k}{x-p} + q\)의 그래프는 점근선 \(x = p\)를 제외한 두 구간 \((-\infty, p)\)와 \((p, \infty)\) 각각에서 방향을 바꾸지 않고 <strong>단조감소(\(k &gt; 0\))</strong> 또는 <strong>단조증가(\(k &lt; 0\))</strong>합니다.
+    </p>
+    <ul>
+      <li><strong>원칙 ① 점근선 위치부터 확인</strong>: 제한된 닫힌구간 \([m, n]\) 안에 <strong>점근선 \(x = p\)가 포함되지 않아야</strong>(\(p &lt; m\) 또는 \(p &gt; n\)) 최댓값과 최솟값이 모두 존재한다.</li>
+      <li><strong>원칙 ② 양 끝점 판정</strong>: 구간 \([m, n]\)이 점근선의 한쪽에만 놓이면, 그래프가 한 방향으로만 움직이므로 <strong>양 끝점 \(f(m), f(n)\) 중 큰 값이 최댓값, 작은 값이 최솟값</strong>이다!</li>
+      <li><strong>심화 ③ 그래프 위 점과 점근선 사이 거리 합의 최솟값</strong>: \((x - p) + \frac{k}{x - p}\) 꼴은 반드시 <strong>산술-기하 평균 부등식</strong>으로 푼다!</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 유리함수의 대칭성, 정의역 제한 최대·최소, 산술-기하 최솟값 종합</strong>
+      <p>유리함수 \(f(x) = \dfrac{3x - 5}{x - 2}\)에 대하여 다음 물음에 답하시오.<br>
+      <strong>(1)</strong> 그래프가 대칭인 점과 두 대칭직선의 방정식을 구하시오.<br>
+      <strong>(2)</strong> 정의역이 \(3 \le x \le 6\)일 때 최댓값과 최솟값을 구하시오.<br>
+      <strong>(3)</strong> \(x &gt; 2\)인 그래프 위의 점 \(P(x, y)\)에서 두 점근선에 내린 수선의 발을 각각 \(Q, R\)이라 할 때, 선분 길이의 합 \(\overline{PQ} + \overline{PR}\)의 최솟값을 구하시오.</p>
+      <ol>
+        <li><strong>표준형 변환</strong>:
+          $$ f(x) = \frac{3(x - 2) + 1}{x - 2} = \frac{1}{x - 2} + 3 $$
+          수직 점근선 \(x = 2\), 수평 점근선 \(y = 3\), \(k = 1 &gt; 0\).</li>
+        <li><strong>(1) 대칭점과 대칭직선</strong>:
+          대칭점은 <strong>\((2, 3)\)</strong>. 이 점을 지나고 기울기가 \(\pm 1\)인 두 직선은
+          $$ y - 3 = (x - 2) \implies \mathbf{y = x + 1}, \qquad y - 3 = -(x - 2) \implies \mathbf{y = -x + 5} $$
+        </li>
+        <li><strong>(2) 구간 \([3, 6]\) 최대·최소</strong>:
+          점근선 \(x = 2\)가 구간 \([3, 6]\)의 왼쪽 바깥에 있고 \(k = 1 &gt; 0\)이므로 \([3, 6]\)에서 순감소한다.
+          따라서:
+          $$ \text{최댓값 } M = f(3) = \frac{1}{3-2} + 3 = \mathbf{4}, \qquad \text{최솟값 } m = f(6) = \frac{1}{6-2} + 3 = \mathbf{\frac{13}{4}} $$
+        </li>
+        <li><strong>(3) 산술-기하 평균 최솟값</strong>:
+          \(x &gt; 2\)이면 \(y = \frac{1}{x-2} + 3 &gt; 3\)이므로, 두 점근선까지의 거리는 \(\overline{PQ} = x - 2 &gt; 0\), \(\overline{PR} = y - 3 = \frac{1}{x - 2} &gt; 0\)이다.
+          산술-기하 평균 부등식에 의해:
+          $$ \overline{PQ} + \overline{PR} = (x - 2) + \frac{1}{x - 2} \ge 2\sqrt{(x - 2)\cdot \frac{1}{x - 2}} = \mathbf{2} $$
+          (단, 등호는 \(x - 2 = \frac{1}{x - 2} \iff x = 3,\; P(3, 4)\)일 때 성립! 기하적으로 대칭직선 \(y = x + 1\)과의 교점이다!)
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 유리식 부분분수, 유리함수 점근선·대칭성, 역함수 공식</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "중1 때 배운 반비례 그래프 \(y = \frac{2}{x}\)가 \(x\)축과 \(y\)축에 아무리 가까이 가도 왜 절대 닿지 못할까요? 그럼 이 그래프를 오른쪽으로 2칸, 위로 1칸 통째로 밀면 \(x\)축과 \(y\)축 역할을 대신하던 '접근 금지선'은 어디로 이사 갈까요?" (평행이동으로 점근선 자연 도입)
+          ② "분수식 \(\frac{1}{1\cdot 2} + \frac{1}{2\cdot 3} + \cdots + \frac{1}{99\cdot 100}\)을 통분해서 풀면 오늘 안에 끝날까요? 어떻게 쪼개면 중간 항들이 마법처럼 사라질까요?" (부분분수 분해의 필요성 동기 부여)
+          ③ "유리함수 \(y = \frac{2}{x-2} + 1\)은 대칭점 \((2,1)\)에 대해 점대칭이고, 기울기 \(\pm 1\)인 두 직선에 선대칭입니다. 그렇다면 유리함수가 <strong>자기 자신과 역함수가 완전히 일치</strong>하려면 대칭점 \((p, q)\)가 어디 위에 놓여 있어야 할까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>일반형 \(y = \frac{ax+b}{cx+d}\)에서 점근선을 \(x = \frac{d}{c}\)로 부호 실수하거나, \(y = \frac{b}{d}\)로 상수항 비를 읽는 오류</strong>: 암기 대신 원리를 1줄로 고정한다 — "수직 점근선은 <strong>분모가 0이 되는 \(x\)</strong>(\(cx+d=0\)), 수평 점근선은 <strong>\(x\)가 엄청 클 때 상수항 \(b, d\)를 무시한 \(x\) 계수비 \(\frac{a}{c}\)</strong>!"
+          ② <strong>그래프를 그릴 때 \(y\)절편(또는 정수점 1개)을 확인하지 않아 지나는 사분면을 틀리는 실수</strong>: 내신 최다 출제 유형인 "그래프가 모든 사분면을 지나도록 하는 \(k\)의 범위"에서 점근선만 보고 대충 그리면 100% 틀린다! <strong>"① 점근선 2개 긋기 → ② \(k\) 부호로 분면 방향 확인 → ③ 반드시 \(y\)절편 \(f(0)\)의 부호 찍기"</strong> 3단계 그리기 루틴을 의무화한다.
+          ③ <strong>\(c \neq 1\)인 일반형에서 분자 나머지를 그대로 \(k\)로 착각해 평행이동 합동 문제를 틀림</strong>: 예로 \(y = \frac{2}{2x-1} = \frac{1}{x - \frac{1}{2}}\)을 칠판에 크게 비교해 "항상 분모의 \(x\) 계수를 1로 만든 뒤의 분자가 진짜 \(k\)"임을 각인시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 부분분수 도미노 소거</strong>(대수 수열 \(\sum\) 예고편!) → <strong>② 기본형 \(y = \frac{k}{x}\) 복습</strong>(넓이 \(|k|\) 직사각형 + 대칭 3종: 원점, \(y=x\), \(y=-x\)) → <strong>③ 평행이동 십자가 점근선 판서</strong>(색 분필로 \(x=p, y=q\) 먼저 긋고 곡선 얹기) → <strong>④ 일반형 3초 해독표</strong>(점근선·대칭점·역함수 주대각선 교환 공식) → <strong>⑤ 제한 구간 최대·최소 + 산술-기하 최솟값</strong>(대칭직선 교점이 곧 최소점!).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중1 반비례·공통수학1 다항식 나눗셈·공통수학2 도형의 이동과 산술-기하 부등식(선수) ↔ 대수 '수열의 합'(부분분수 망원급수 \(\sum \frac{1}{k(k+1)}\)), 미적분Ⅰ '함수의 극한'(수평 점근선 \(\lim_{x\to\pm\infty} \frac{ax+b}{cx+d} = \frac{a}{c}\), 수직 점근선 \(\lim_{x\to p^\pm} f(x) = \pm\infty\))으로 직결된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 교육과정 성취기준 해설상 유리식은 <strong>유리함수의 그래프를 다루는 데 필요한 수준</strong>의 기본 연산에 집중하고 지나치게 복잡한 다변수 항등식·가비의 리 같은 과도한 기교 계산은 지양하도록 권장한다. 대신 <strong>그래프의 점근선·대칭성 해석, 그래프가 특정 사분면을 지날/안 지날 조건(\(y\)절편 부호), 역함수와의 합성 및 \(f=f^{-1}\) 조건</strong> 등 함수 본연의 개념 문항에 비중을 두어야 한다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 무리식과 무리함수 -->
+    <!-- ===================================================================== -->
+    <h1>무리식과 무리함수</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수2-03-05</var></div>
+      <ul>
+        <li><strong>중3 제곱근과 실수</strong>: \(\sqrt{A^2} = |A|\) (부호 판별 필수!), 켤레식을 곱한 분모의 유리화 \(\frac{1}{\sqrt{a}+\sqrt{b}} = \frac{\sqrt{a}-\sqrt{b}}{a-b}\).</li>
+        <li><strong>공통수학1 · 복소수와 이차방정식</strong>: 이차방정식의 판별식 \(D = b^2 - 4ac\), 음수의 제곱근 성질(\(\sqrt{a}\sqrt{b} = -\sqrt{ab} \iff a &lt; 0, b &lt; 0\)).</li>
+        <li><strong>공통수학2 · 도형의 이동 &amp; 역함수</strong>: \(x\)축·\(y\)축·원점·\(y=x\) 대칭이동, 이차함수의 정의역을 대칭축 기준으로 반쪽만 자르면 일대일대응이 되어 역함수가 존재한다!</li>
+      </ul>
+    </div>
+
+    <h2>무리식의 실수 조건과 분모의 유리화</h2>
+    <p>
+      근호(\(\sqrt{\phantom{a}}\)) 안에 문자가 포함되어 있는 식 중에서 유리식으로 나타낼 수 없는 식을 <strong>무리식(Irrational Expression)</strong>이라 합니다.
+      함수와 그래프는 실수 좌표평면 위에서 다루므로, 무리식의 값이 <strong>실수</strong>가 되기 위한 조건이 곧 무리함수의 정의역을 결정합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>무리식의 값이 실수가 되기 위한 필수 2대 조건</strong>
+      <ol>
+        <li><strong>(근호 안의 식) \(\ge 0\)</strong>: 실수 범위에서 음수의 제곱근은 존재하지 않는다.</li>
+        <li><strong>(분모) \(\neq 0\)</strong>: 특히 분모 전체가 단일 근호 \(\frac{1}{\sqrt{A}}\) 꼴이라면, \(A \ge 0\)과 \(A \neq 0\)을 합쳐 <strong>\(A &gt; 0\) (등호 제외!)</strong>이어야 한다!</li>
+      </ol>
+    </div>
+
+    <h3>무리식 핵심 변형 도구 2종: \(\sqrt{A^2} = |A|\)와 켤레 유리화</h3>
+    <ul>
+      <li><strong>절댓값 변환 주의</strong>: \(\sqrt{A^2} = |A| = \begin{cases} A & (A \ge 0) \\ -A & (A &lt; 0) \end{cases}\). 문자 \(x\)의 범위가 주어졌을 때 부호를 확인하지 않고 근호와 제곱을 그냥 지우면 부호가 반대로 틀린다!</li>
+      <li><strong>분모의 유리화 (합차 공식 \((a+b)(a-b) = a^2 - b^2\))</strong>:
+        $$ \frac{1}{\sqrt{A} + \sqrt{B}} = \frac{\sqrt{A} - \sqrt{B}}{A - B}, \qquad \frac{1}{\sqrt{A} - \sqrt{B}} = \frac{\sqrt{A} + \sqrt{B}}{A - B} \quad (A \ge 0,\; B \ge 0,\; A \neq B) $$
+      </li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 무리식의 실수 조건, 절댓값 정리 및 유리화 망원합</strong>
+      <p><strong>(1)</strong> 무리식 \(\dfrac{\sqrt{4 - x}}{\sqrt{x + 1}}\)의 값이 실수가 되도록 하는 실수 \(x\)의 값의 범위를 구하고, 이 범위에서 \(\sqrt{(x - 5)^2} + \sqrt{(x + 2)^2}\)을 간단히 하시오.<br>
+      <strong>(2)</strong> \(\dfrac{1}{\sqrt{1} + \sqrt{2}} + \dfrac{1}{\sqrt{2} + \sqrt{3}} + \cdots + \dfrac{1}{\sqrt{15} + \sqrt{16}}\)의 값을 구하시오.</p>
+      <ol>
+        <li><strong>(1) 실수 조건</strong>: 분자 근호 안 \(4 - x \ge 0 \iff x \le 4\), 분모 근호 안 \(x + 1 &gt; 0\) (분모 \(\neq 0\)이므로 등호 제외!) \(\iff x &gt; -1\).
+          따라서 범위는 <strong>\(-1 &lt; x \le 4\)</strong>이다.
+          이 범위에서 \(x - 5 &lt; 0\)이고 \(x + 2 &gt; 0\)이므로:
+          $$ \sqrt{(x - 5)^2} + \sqrt{(x + 2)^2} = |x - 5| + |x + 2| = -(x - 5) + (x + 2) = \mathbf{7} $$
+        </li>
+        <li><strong>(2) 유리화 후 망원 소거</strong>: 각 항의 분모에서 큰 수를 앞에 두어 유리화하면 음수 부호가 생기지 않는다:
+          $$ \frac{1}{\sqrt{k+1} + \sqrt{k}} = \frac{\sqrt{k+1} - \sqrt{k}}{(k+1) - k} = \sqrt{k+1} - \sqrt{k} $$
+          따라서 구하는 합은:
+          $$ (\sqrt{2} - \sqrt{1}) + (\sqrt{3} - \sqrt{2}) + \cdots + (\sqrt{16} - \sqrt{15}) = \sqrt{16} - \sqrt{1} = 4 - 1 = \mathbf{3} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>무리함수 \(y = \pm\sqrt{a(x-p)} + q\)의 시작점과 4사분면 방향 그래프</h2>
+    <p>
+      무리함수의 그래프는 중학교에서 배운 이차함수 포물선을 옆으로 90° 눕힌 뒤, 수직선 판정법을 통과시키기 위해 <strong>위쪽 반쪽(\(+\sqrt{\phantom{x}}\)) 또는 아래쪽 반쪽(\(-\sqrt{\phantom{x}}\))만 남긴 반포물선</strong>입니다.
+      따라서 유리함수의 생명이 '점근선'이라면, 무리함수의 생명은 단연코 <strong>시작점 \((p, q)\)</strong>과 <strong>뻗어 나가는 방향(4사분면 중 하나)</strong>입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>무리함수 표준형 \(y = \pm\sqrt{a(x - p)} + q\) (\(a \neq 0\)) 1초 해독법</strong>
+      일반형 \(y = \pm\sqrt{ax + b} + c\)가 주어지면 반드시 \(x\)의 계수 \(a\)로 묶어 \(y = \pm\sqrt{a\left(x + \frac{b}{a}\right)} + c\)로 고친다!
+      <ul>
+        <li><strong>시작점 (출발 꼭짓점)</strong>: 근호 안이 \(0\)이 되는 \(x\)좌표와 뒤의 상수항 \(\implies\) <strong>\((p, q) = \left(-\dfrac{b}{a},\; c\right)\)</strong>.</li>
+        <li><strong>좌·우 방향 (정의역) = 근호 안 \(a\)의 부호</strong>:
+          \(a &gt; 0 \implies\) 오른쪽(\(x \ge p\)), \(\quad a &lt; 0 \implies\) 왼쪽(\(x \le p\)).
+        </li>
+        <li><strong>상·하 방향 (치역) = 근호 앞의 부호</strong>:
+          앞이 \(+\) \(\implies\) 위쪽(\(y \ge q\)), \(\quad\) 앞이 \(-\) \(\implies\) 아래쪽(\(y \le q\)).
+        </li>
+        <li><strong>\(|a|\)의 의미</strong>: \(|a|\)가 클수록 시작점에서부터 \(x\)축(가로선 \(y=q\))에서 더 빠르게 멀어진다(폭이 더 가파르게 벌어짐).</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>무리함수 \(y = \pm\sqrt{a(x-p)} + q\) 4가지 부호 조합별 완전 비교표</caption>
+      <thead>
+        <tr>
+          <th>유형 (부호 조합)</th>
+          <th>표준형 식</th>
+          <th>정의역</th>
+          <th>치역</th>
+          <th>시작점 기준 방향</th>
+          <th>기본형 \(y = \sqrt{ax}\) (\(a&gt;0\)) 대비 대칭</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① \(a &gt; 0\), 근호 앞 \(+\)</strong></td>
+          <td>\(y = +\sqrt{a(x-p)} + q\)</td>
+          <td>\(\{x \mid x \ge p\}\)</td>
+          <td>\(\{y \mid y \ge q\}\)</td>
+          <td><strong>오른쪽 위</strong> (제1사분면 방향)</td>
+          <td>기준 (평행이동만 적용)</td>
+        </tr>
+        <tr>
+          <td><strong>② \(a &lt; 0\), 근호 앞 \(+\)</strong></td>
+          <td>\(y = +\sqrt{a(x-p)} + q\)</td>
+          <td>\(\{x \mid x \le p\}\)</td>
+          <td>\(\{y \mid y \ge q\}\)</td>
+          <td><strong>왼쪽 위</strong> (제2사분면 방향)</td>
+          <td>\(y\)축 대칭이동 후 평행이동</td>
+        </tr>
+        <tr>
+          <td><strong>③ \(a &lt; 0\), 근호 앞 \(-\)</strong></td>
+          <td>\(y = -\sqrt{a(x-p)} + q\)</td>
+          <td>\(\{x \mid x \le p\}\)</td>
+          <td>\(\{y \mid y \le q\}\)</td>
+          <td><strong>왼쪽 아래</strong> (제3사분면 방향)</td>
+          <td>원점 대칭이동 후 평행이동</td>
+        </tr>
+        <tr>
+          <td><strong>④ \(a &gt; 0\), 근호 앞 \(-\)</strong></td>
+          <td>\(y = -\sqrt{a(x-p)} + q\)</td>
+          <td>\(\{x \mid x \ge p\}\)</td>
+          <td>\(\{y \mid y \le q\}\)</td>
+          <td><strong>오른쪽 아래</strong> (제4사분면 방향)</td>
+          <td>\(x\)축 대칭이동 후 평행이동</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 355" width="680" height="355" role="img" aria-label="무리함수 y = ±√(a(x-p)) + q의 시작점 (p,q) 기준 4사분면 방향 그래프">
+        <defs>
+          <marker id="arr-m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0" />
+          </marker>
+          <marker id="arr-m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a" />
+          </marker>
+          <marker id="arr-m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b46c1" />
+          </marker>
+          <marker id="arr-m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="680" height="355" fill="#ffffff" rx="8" />
+        <text x="340" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">무리함수 y = ±√(a(x-p)) + q 의 시작점 (p, q)과 4사분면 방향 완전 지도</text>
+
+        <!-- Cross guide lines x=p, y=q centered at (340, 190) -->
+        <line x1="340" y1="42" x2="340" y2="338" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" />
+        <line x1="110" y1="190" x2="570" y2="190" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="346" y="56" font-size="11.5" font-weight="700" fill="#64748b">x = p</text>
+        <text x="576" y="194" font-size="11.5" font-weight="700" fill="#64748b">y = q</text>
+
+        <!-- 4 Direction Curves -->
+        <!-- Q1 (Right-Up, Blue) -->
+        <polyline points="340,190 346.8,172.6 358,161.5 376,149.8 398.5,138.7 430,126.4 466,114.7 502,104.6 520,100" fill="none" stroke="#2b6cb0" stroke-width="2.8" marker-end="url(#arr-m1)" />
+        <!-- Q2 (Left-Up, Green) -->
+        <polyline points="340,190 333.2,172.6 322,161.5 304,149.8 281.5,138.7 250,126.4 214,114.7 178,104.6 160,100" fill="none" stroke="#2f855a" stroke-width="2.8" marker-end="url(#arr-m2)" />
+        <!-- Q3 (Left-Down, Purple) -->
+        <polyline points="340,190 333.2,207.4 322,218.5 304,230.2 281.5,241.3 250,253.6 214,265.3 178,275.4 160,280" fill="none" stroke="#6b46c1" stroke-width="2.8" marker-end="url(#arr-m3)" />
+        <!-- Q4 (Right-Down, Red) -->
+        <polyline points="340,190 346.8,207.4 358,218.5 376,230.2 398.5,241.3 430,253.6 466,265.3 502,275.4 520,280" fill="none" stroke="#c53030" stroke-width="2.8" marker-end="url(#arr-m4)" />
+
+        <!-- Start point (p, q) -->
+        <circle cx="340" cy="190" r="6" fill="#0f172a" stroke="#ffffff" stroke-width="2" />
+        <rect x="292" y="198" width="96" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="340" y="213" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">시작점 (p, q)</text>
+
+        <!-- Q1 Label Box -->
+        <rect x="466" y="42" width="198" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="565" y="61" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">① 제1방향 (a &gt; 0, 앞 +)</text>
+        <text x="565" y="78" font-size="11" text-anchor="middle" fill="#1e3a8a">y = +√(a(x-p)) + q | x≥p, y≥q</text>
+
+        <!-- Q2 Label Box -->
+        <rect x="16" y="42" width="198" height="52" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+        <text x="115" y="61" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">② 제2방향 (a &lt; 0, 앞 +)</text>
+        <text x="115" y="78" font-size="11" text-anchor="middle" fill="#15803d">y = +√(a(x-p)) + q | x≤p, y≥q</text>
+
+        <!-- Q3 Label Box -->
+        <rect x="16" y="286" width="198" height="52" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3" />
+        <text x="115" y="305" font-size="12" font-weight="700" text-anchor="middle" fill="#5b21b6">③ 제3방향 (a &lt; 0, 앞 -)</text>
+        <text x="115" y="322" font-size="11" text-anchor="middle" fill="#6b46c1">y = -√(a(x-p)) + q | x≤p, y≤q</text>
+
+        <!-- Q4 Label Box -->
+        <rect x="466" y="286" width="198" height="52" rx="6" fill="#fff5f5" stroke="#feb2b2" stroke-width="1.3" />
+        <text x="565" y="305" font-size="12" font-weight="700" text-anchor="middle" fill="#9b2c2c">④ 제4방향 (a &gt; 0, 앞 -)</text>
+        <text x="565" y="322" font-size="11" text-anchor="middle" fill="#c53030">y = -√(a(x-p)) + q | x≥p, y≤q</text>
+
+        <!-- Sign Cheat Caption -->
+        <text x="340" y="348" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">암기 1초 규칙: 근호 안 x계수 부호 = 좌(−)/우(+), 근호 앞 부호 = 하(−)/상(+)</text>
+      </svg>
+      <div class="caption">무리함수는 시작점 (p, q)를 먼저 찍고, 근호 안 부호(좌/우)와 근호 앞 부호(상/하)의 조합으로 4사분면 중 어느 방향으로 뻗는지 즉시 결정한다.</div>
+    </div>
+
+    <h2>무리함수와 직선의 위치 관계 — 판별식 \(D = 0\) 함정 완벽 격파!</h2>
+    <p>
+      공통수학2 기말고사에서 오답률 1위를 다투는 부동의 킬러 주제가 바로 <strong>무리함수 \(y = \sqrt{a(x-p)} + q\)와 직선 \(y = mx + k\)의 교점 개수</strong>입니다.
+      학생들이 중·고교에서 익힌 습관대로 두 식을 연립하고 <em>양변을 제곱한 뒤 이차방정식의 판별식 \(D &gt; 0\)</em>만 풀면 왜 무조건 틀릴까요?
+    </p>
+
+    <div class="warn-box">
+      <strong>치명적 경보! · 무리함수와 직선의 위치 관계는 절대 판별식 \(D\)만으로 풀면 안 된다!</strong>
+      \(y = \sqrt{x - 1}\)과 \(y = x + k\)를 연립하여 양변을 제곱하면:
+      $$ \sqrt{x - 1} = x + k \implies x - 1 = (x + k)^2 $$
+      이 제곱 방정식은 원래의 무리함수(\(y = +\sqrt{x-1}\), 윗쪽 반포물선)뿐 아니라, <strong>실제로는 존재하지 않는 아랫쪽 반포물선 \(y = -\sqrt{x-1}\)까지 포함한 완전한 포물선 \((y)^2 = x - 1\)</strong>과 직선의 교점을 모두 구해 버린다!
+      <ul>
+        <li>따라서 판별식 \(D &gt; 0\)이라고 해도, 두 근 중 하나(또는 둘 다)가 아랫쪽 허구 반포물선과의 교점(<strong>무연근, Extraneous Root</strong>)일 수 있다!</li>
+        <li><strong>유일한 정답 해법 (2대 경계 법칙)</strong>: 반드시 그래프를 그려 다음 <strong>두 경계선</strong>을 먼저 찾는다!
+          <ol>
+            <li><strong>경계 ① (접선 경계)</strong>: 제곱한 이차방정식의 판별식 <strong>\(D = 0\)</strong> (단, 그 접점이 실제 무리함수의 정의역·치역에 속하는지 반드시 검산!)</li>
+            <li><strong>경계 ② (시작점 통과 경계)</strong>: 직선이 무리함수의 <strong>시작점 \((p, q)\)</strong>를 정확히 지나갈 때의 \(k\) (또는 기울기 \(m\)) 값!</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 365" width="720" height="365" role="img" aria-label="무리함수 y=√(x-1)과 직선 y=x+k의 교점 개수 변화: 접선 D=0 경계, 시작점 통과 경계, 무연근 시각화">
+        <defs>
+          <marker id="arr-ir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="720" height="365" fill="#ffffff" rx="8" />
+        <text x="360" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">무리함수 y = √(x-1) 과 직선 y = x + k 의 위치 관계 — 왜 시작점 경계가 필수인가?</text>
+
+        <!-- Plot area -->
+        <rect x="42" y="40" width="420" height="310" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+
+        <!-- Grid (Origin 135, 215; scale 60px) -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="75" y1="45" x2="75" y2="345" />
+          <line x1="195" y1="45" x2="195" y2="345" />
+          <line x1="255" y1="45" x2="255" y2="345" />
+          <line x1="315" y1="45" x2="315" y2="345" />
+          <line x1="375" y1="45" x2="375" y2="345" />
+          <line x1="435" y1="45" x2="435" y2="345" />
+          <line x1="48" y1="95" x2="456" y2="95" />
+          <line x1="48" y1="155" x2="456" y2="155" />
+          <line x1="48" y1="275" x2="456" y2="275" />
+          <line x1="48" y1="335" x2="456" y2="335" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="48" y1="215" x2="454" y2="215" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-ir)" />
+        <line x1="135" y1="344" x2="135" y2="48" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-ir)" />
+        <text x="456" y="219" font-size="11" font-weight="700" fill="#334155">x</text>
+        <text x="142" y="54" font-size="11" font-weight="700" fill="#334155">y</text>
+
+        <!-- Phantom lower half parabola y = -sqrt(x-1) -->
+        <polyline points="195,215 198.6,229.7 204.0,238.2 210.0,245.0 225.0,257.4 255.0,275.0 315.0,299.8 375.0,318.9" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" />
+        <text x="315" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748b">허구 영역 y=-√(x-1) (제곱 시 유입!)</text>
+
+        <!-- Real irrational function y = +sqrt(x-1) -->
+        <polyline points="195,215 198.6,200.3 204.0,191.8 210.0,185.0 225.0,172.6 255.0,155.0 285.0,141.5 315.0,130.2 375.0,111.1 435.0,95.0" fill="none" stroke="#1d4ed8" stroke-width="3" />
+        <text x="405" y="88" font-size="12" font-weight="700" fill="#1d4ed8">y = √(x-1)</text>
+
+        <!-- Line 1: k = 0 (0 intersections) -->
+        <line x1="75" y1="275" x2="285" y2="65" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+        <text x="275" y="60" font-size="10.5" font-weight="700" fill="#64748b">① k&gt;-3/4 (0개)</text>
+
+        <!-- Line 2: k = -3/4 (tangent, 1 intersection) -->
+        <line x1="87" y1="308" x2="327" y2="68" stroke="#dc2626" stroke-width="2" />
+        <text x="330" y="66" font-size="10.5" font-weight="700" fill="#dc2626">② k=-3/4 (접선)</text>
+
+        <!-- Line 3: k = -1 (passes start point (1,0) and (2,1), 2 intersections!) -->
+        <line x1="99" y1="311" x2="345" y2="65" stroke="#15803d" stroke-width="2" />
+        <text x="366" y="76" font-size="10.5" font-weight="700" fill="#15803d">③ k=-1 (시작점)</text>
+
+        <!-- Line 4: k = -7/4 (1 real intersection at (3.25,1.5) + 1 extraneous at (1.25,-0.5)) -->
+        <line x1="147" y1="308" x2="387" y2="68" stroke="#ea580c" stroke-width="2" />
+        <text x="418" y="135" font-size="10.5" font-weight="700" fill="#ea580c">④ k&lt;-1</text>
+        <text x="418" y="149" font-size="10" fill="#ea580c">(실제 1개!)</text>
+
+        <!-- Intersection Markers -->
+        <!-- Tangent point (5/4, 1/2) = (210, 185) -->
+        <circle cx="210" cy="185" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.4" />
+        <!-- Start point (1, 0) = (195, 215) & (2, 1) = (255, 155) -->
+        <circle cx="195" cy="215" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.5" />
+        <circle cx="255" cy="155" r="4.5" fill="#15803d" stroke="#ffffff" stroke-width="1.4" />
+        <!-- Real root for k=-1.75: (3.25, 1.5) = (330, 125) -->
+        <circle cx="330" cy="125" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.4" />
+        <!-- Extraneous root for k=-1.75: (1.25, -0.5) = (210, 245) -->
+        <circle cx="210" cy="245" r="5" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+        <line x1="206" y1="241" x2="214" y2="249" stroke="#dc2626" stroke-width="1.8" />
+        <line x1="214" y1="241" x2="206" y2="249" stroke="#dc2626" stroke-width="1.8" />
+        <text x="220" y="253" font-size="10.5" font-weight="700" fill="#dc2626">무연근(가짜!)</text>
+
+        <!-- Axis Labels -->
+        <g font-size="10" fill="#475569" text-anchor="middle">
+          <text x="125" y="229">0</text>
+          <text x="195" y="232" font-weight="700" fill="#15803d">1</text>
+          <text x="255" y="229">2</text>
+          <text x="315" y="229">3</text>
+          <text x="375" y="229">4</text>
+          <text x="124" y="159">1</text>
+          <text x="124" y="99">2</text>
+        </g>
+
+        <!-- Right Analysis Box -->
+        <rect x="476" y="42" width="232" height="306" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4" />
+        <text x="592" y="66" font-size="13" font-weight="700" text-anchor="middle" fill="#92400e">k 값에 따른 실제 교점 개수</text>
+        <line x1="490" y1="76" x2="694" y2="76" stroke="#fcd34d" stroke-width="1.2" />
+
+        <text x="490" y="102" font-size="11.5" font-weight="700" fill="#64748b">① k &gt; -3/4  (D &lt; 0)</text>
+        <text x="500" y="119" font-size="11" fill="#334155">→ 교점 <tspan font-weight="700">0개</tspan> (안 만남)</text>
+
+        <text x="490" y="148" font-size="11.5" font-weight="700" fill="#dc2626">② k = -3/4  (접선, D = 0)</text>
+        <text x="500" y="165" font-size="11" fill="#334155">→ 교점 <tspan font-weight="700" fill="#dc2626">1개</tspan> (접점 (5/4, 1/2))</text>
+
+        <text x="490" y="194" font-size="11.5" font-weight="700" fill="#15803d">③ -1 ≤ k &lt; -3/4  (경계 포함!)</text>
+        <text x="500" y="211" font-size="11" fill="#334155">→ 교점 <tspan font-weight="700" fill="#15803d">2개</tspan> (시작점 k=-1 포함!)</text>
+
+        <text x="490" y="240" font-size="11.5" font-weight="700" fill="#ea580c">④ k &lt; -1  (함정 구간!)</text>
+        <text x="500" y="257" font-size="11" fill="#334155">→ D &gt; 0 이지만 실제 교점 <tspan font-weight="700" fill="#ea580c">1개</tspan>!</text>
+        <text x="500" y="273" font-size="10.5" fill="#9b2c2c">(나머지 1근은 아랫쪽 점선 무연근)</text>
+
+        <rect x="488" y="290" width="208" height="46" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+        <text x="592" y="309" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">절대 공식: 서로 다른 두 교점</text>
+        <text x="592" y="326" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">⇔ 시작점 통과 ≤ k &lt; 접선(D=0)</text>
+      </svg>
+      <div class="caption">y = √(x-1)과 y = x+k에서 k &lt; -1일 때는 제곱 방정식의 판별식이 D &gt; 0이지만, 두 근 중 하나는 아랫쪽 점선(허구 영역) 위의 무연근이므로 실제 교점은 1개뿐이다!</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-2 · 무리함수 \(y = \sqrt{2x - 4} + 1\)과 직선 \(y = x + k\)의 교점 개수 완전 분류</strong>
+      <p>무리함수 \(y = \sqrt{2x - 4} + 1\)의 그래프와 직선 \(y = x + k\)가 <strong>서로 다른 두 점</strong>에서 만나도록 하는 실수 \(k\)의 값의 범위를 구하시오.</p>
+      <ol>
+        <li><strong>시작점과 방향 파악</strong>: \(y = \sqrt{2(x - 2)} + 1\)이므로 <strong>시작점 \((2, 1)\)</strong>에서 오른쪽 위(제1방향)로 뻗는 그래프이다.</li>
+        <li><strong>경계 ① 접선 (\(D = 0\)) 구하기</strong>:
+          \(\sqrt{2x - 4} + 1 = x + k \implies \sqrt{2x - 4} = x + (k - 1)\).
+          양변 제곱 (단, 우변 \(x + k - 1 \ge 0\) 조건을 기억!):
+          $$ 2x - 4 = x^2 + 2(k-1)x + (k-1)^2 \implies x^2 + (2k - 4)x + (k^2 - 2k + 5) = 0 $$
+          짝수 판별식 \(\frac{D}{4} = (k - 2)^2 - (k^2 - 2k + 5) = -2k - 1 = 0 \implies \mathbf{k = -\frac{1}{2}}\).
+          (접점 검산: \(x = -(k-2) = \frac{5}{2} \ge 2\), \(y = \frac{5}{2} - \frac{1}{2} = 2 \ge 1\)로 실제 곡선 위 확인 완료!)</li>
+        <li><strong>경계 ② 시작점 \((2, 1)\) 통과할 때</strong>:
+          직선 \(y = x + k\)에 \((2, 1)\) 대입:
+          $$ 1 = 2 + k \implies \mathbf{k = -1} $$
+          (이때 \((2, 1)\)과 \((4, 3)\) 두 점에서 실제로 만난다!)</li>
+        <li><strong>최종 결론</strong>: 서로 다른 두 점에서 만나려면 직선이 시작점 통과(\(k=-1\), 포함!)와 접선(\(k=-\frac{1}{2}\), 제외!) 사이에 있어야 하므로:
+          $$ \mathbf{-1 \le k &lt; -\frac{1}{2}} $$
+          <em>(보너스: 교점이 1개일 조건을 물으면 접선 \(k = -\frac{1}{2}\) <strong>또는</strong> 시작점 아래 \(k &lt; -1\) 두 구간을 모두 적어야 정답이다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <h2>무리함수와 역함수 — 이차함수의 '반쪽'과의 쌍둥이 관계</h2>
+    <p>
+      이차함수 \(y = a(x - p)^2 + q\)는 대칭축 \(x = p\)를 기준으로 좌우 대칭이므로 실수 전체에서는 일대일대응이 아니어서 역함수가 존재하지 않습니다.
+      그러나 <strong>정의역을 대칭축 기준 한쪽(\(x \ge p\) 또는 \(x \le p\))으로 자르면</strong> 완벽한 일대일대응이 되며, 바로 그 역함수가 <strong>무리함수</strong>입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>무리함수 \(\longleftrightarrow\) 반쪽 이차함수 역함수 변환 규칙</strong>
+      무리함수 \(f(x) = \sqrt{a(x - p)} + q\) (\(a &gt; 0\))의 정의역은 \(x \ge p\), 치역은 \(y \ge q\)이다.
+      <ol>
+        <li>\(y - q = \sqrt{a(x - p)}\) (단, \(y \ge q\))의 양변을 제곱: \((y - q)^2 = a(x - p)\).</li>
+        <li>\(x\)에 대해 정리: \(x = \dfrac{1}{a}(y - q)^2 + p\).</li>
+        <li>\(x, y\) 자리 교환 및 <strong>원래 치역(\(y \ge q\))을 새 정의역(\(x \ge q\))으로 반드시 명시!</strong>
+          $$ f^{-1}(x) = \frac{1}{a}(x - q)^2 + p \qquad \mathbf{(x \ge q)} $$
+        </li>
+      </ol>
+      <em>(핵심 대응: 무리함수의 <strong>시작점 \((p, q)\)</strong> \(\longleftrightarrow\) 역함수 반쪽 이차함수의 <strong>꼭짓점 \((q, p)\)</strong>!)</em>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-3 · 무리함수와 그 역함수 그래프의 교점 구하기 (정의역 필터링!)</strong>
+      <p>무리함수 \(f(x) = \sqrt{x + 2} + 1\)의 그래프와 그 역함수 \(y = f^{-1}(x)\)의 그래프의 교점 좌표를 구하시오.</p>
+      <ol>
+        <li><strong>증가/감소 판별 (필수 습관!)</strong>: \(f(x) = \sqrt{x + 2} + 1\)은 정의역 \(x \ge -2\), 치역 \(y \ge 1\)에서 <strong>순증가 함수</strong>이다!</li>
+        <li>증가함수이므로 \(y = f(x)\)와 \(y = f^{-1}(x)\)의 모든 교점은 <strong>직선 \(y = x\) 위</strong>에 있다! (역함수를 구할 필요 없이 \(f(x) = x\)를 푼다.)</li>
+        <li>방정식 풀이:
+          $$ \sqrt{x + 2} + 1 = x \implies \sqrt{x + 2} = x - 1 $$
+          여기서 좌변 \(\sqrt{x+2} \ge 0\)이므로 반드시 <strong>\(x - 1 \ge 0 \iff x \ge 1\)</strong> (치역 조건!)이 만족되어야 한다.</li>
+        <li>양변 제곱:
+          $$ x + 2 = (x - 1)^2 = x^2 - 2x + 1 \implies x^2 - 3x - 1 = 0 $$
+          근의 공식: \(x = \dfrac{3 \pm \sqrt{13}}{2}\).</li>
+        <li><strong>무연근 제거 (\(x \ge 1\) 필터링!)</strong>: \(\sqrt{13} \approx 3.606\)이므로 \(\frac{3 - \sqrt{13}}{2} \approx -0.30 &lt; 1\)은 탈락(무연근)!
+          따라서 유일한 교점은:
+          $$ \mathbf{\left(\frac{3 + \sqrt{13}}{2},\; \frac{3 + \sqrt{13}}{2}\right)} $$
+          <em>(경고: 만약 \(f(x) = \sqrt{2 - x}\)처럼 <strong>감소하는 무리함수</strong>가 나오면 \(y = x\) 밖에서도 교점이 생길 수 있는지 반드시 그래프와 \(f(f(x)) = x\)로 확인해야 한다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 무리식 실수조건, 4방향 그래프, 직선 위치관계(\(D=0\) 함정), 반쪽 이차함수</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "포물선 \(y = x^2\)을 옆으로 90° 눕혀서 \(x = y^2\)을 만들었습니다. 이 그래프는 함수일까요? 왜 함수가 아닐까요? 그럼 이것을 함수로 살려 내기 위해 어디를 가위로 잘라 내야 할까요?" (이차함수 역함수 → 무리함수 탄생 서사!)
+          ② "방정식 \(\sqrt{x - 1} = x - 2\)의 양변을 제곱해서 풀면 \(x = 1\)과 \(x = 5\)가 나옵니다. 그런데 \(x = 1\)을 원래 식에 대입하면 \(0 = -1\)이라는 말도 안 되는 식이 나옵니다. 이 가짜 해 \(x = 1\)은 대체 어디서 기어 들어온 걸까요?" (제곱 시 허구 영역 \(y = -\sqrt{x-1}\) 유입의 완벽한 동기 부여!)
+          ③ "무리함수 \(y = \sqrt{x-1}\)과 직선 \(y = x + k\)가 두 점에서 만날 조건을 풀 때, 왜 이차방정식 판별식 \(D &gt; 0\)만 쓰면 오답이 될까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>\(y = \sqrt{-2x + 4} + 1\)의 시작점을 \((4, 1)\)이나 \((-2, 1)\)로 오독</strong>: \(x\)의 계수 \(-2\)로 묶지 않고 상수항만 보고 평행이동을 읽는 실수가 가장 흔하다. "무조건 <strong>근호 안을 \(0\)으로 만드는 \(x\)값이 시작점의 \(x\)좌표</strong>! (\(-2x+4=0 \Rightarrow x=2\))"를 1단계 공식으로 고정하면 100% 예방된다.
+          ② <strong>무리함수와 직선의 위치 관계에서 \(D &gt; 0\)만 적고 끝내는 최다 오답</strong>: 칠판에 반드시 <strong>윗쪽 실선(\(+\sqrt{\phantom{x}}\))과 아랫쪽 점선(\(-\sqrt{\phantom{x}}\))을 동시에</strong> 그린 뒤, 자(직선)를 위에서 아래로 천천히 평행이동시켜 내려오며 학생들과 함께 교점 개수를 소리 내어 세어 보게 한다 (<code>0개 → [접선: 1개] → 2개 → [시작점: 아직 2개!] → 1개(점선에 가짜 교점!)</code>). 이 30초 시연 한 번이 문제 50개보다 강력하다!
+          ③ <strong>무리함수의 역함수를 구할 때 새 정의역(\(x \ge q\))을 빼먹고 이차함수 식만 적는 감점</strong>: 서술형에서 가장 억울한 감점 요인이다. 역함수 작성 루틴 마지막에 <code>(단, x ≥ 치역 경계)</code> 괄호를 빨간 펜으로 쓰는 체크리스트를 습관화한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 무리식 실수조건(\(\ge 0\), 분모 \(&gt; 0\)) + 유리화 망원합</strong> → <strong>② 시작점 \((p, q)\) + 부호 4사분면 나침반</strong>(근호 안 = 좌우, 근호 앞 = 상하) → <strong>③ 자(직선) 이동 실험으로 2대 경계(\(D=0\) 접선 vs 시작점 통과) 도출</strong> → <strong>④ 이차함수 반쪽 \(\leftrightarrow\) 무리함수 대칭 쌍둥이</strong>(시작점 \((p, q) \leftrightarrow\) 꼭짓점 \((q, p)\)).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3 제곱근·유리화, 공통수학1 이차함수·판별식, 공통수학2 역함수(선수) ↔ 대수 '거듭제곱근과 지수함수'(유리수 지수 \(x^{1/2} = \sqrt{x}\)), 미적분Ⅰ '무리식의 극한(\(\infty - \infty\) 꼴 켤레 유리화)', 미적분Ⅱ '무리함수의 미분과 치환적분'으로 자연스럽게 확장된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          직선과 무리함수의 위치 관계는 <strong>기울기 고정·\(y\)절편 변화(\(y = mx + k\))</strong> 유형뿐 아니라, <strong>정점 통과·기울기 변화(\(y = m(x - a) + b\))</strong> 유형(직선이 정점을 중심으로 시계/반시계 회전!)까지 한 번은 비교 지도해야 한다. 두 유형 모두 원리는 동일하게 <strong>"접할 때(\(D=0\))와 시작점을 지날 때 두 경계를 그래프로 확인한다"</strong>로 통합 정리해 주면 학생들의 전이 능력이 극대화된다.
+        </li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>공통수학2 · 3. 함수와 그래프 전체 조망 — 추상적 대응에서 기하적 그래프 해석까지</strong><br>
+      ① <strong>함수의 뜻과 여러 가지 함수</strong>에서 함수를 집합 간 대응으로 엄밀화하고, <strong>일대일대응</strong>(일대일 + 치역=공역)과 함수의 개수 공식을 확립했습니다.<br>
+      ② <strong>합성함수와 역함수</strong>에서 순서가 중요한 합성(\(g \circ f \neq f \circ g\)), 양말-신발 법칙(\((g \circ f)^{-1} = f^{-1} \circ g^{-1}\)), 그리고 <strong>감소함수에서 \(y=x\) 밖 교점 쌍</strong>이라는 결정적 통찰을 익혔습니다.<br>
+      ③ <strong>유리함수</strong>에서는 두 <strong>점근선(\(x=p, y=q\))과 대칭점·대칭직선</strong>, ④ <strong>무리함수</strong>에서는 <strong>시작점·4방향·직선과의 2대 경계(\(D=0\) vs 시작점 통과)</strong>를 통해 <em>"식보다 그래프가 먼저!"</em>라는 고교 수학의 핵심 원칙을 완성했습니다.<br>
+      이 단원에서 길러낸 함수 해석력은 고2 <strong>대수</strong>(지수·로그·삼각함수)와 <strong>미적분Ⅰ</strong>(극한·연속·미분 활용)의 모든 심화 문항을 꿰뚫는 가장 강력한 엔진이 됩니다.
+    </div>
+  </article>
+</body>
+
+</html>

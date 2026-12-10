@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="통합과학2, 과학과 미래 사회, 2022 개정 교육과정, 2028 수능, 감염병, 기초감염재생산수, PCR, 신속항원검사, 집단면역, 빅데이터, 인공지능, 사물인터넷, 자율주행, 유전자 가위, CRISPR, 연구 윤리, ELSI, 탄소중립, CCUS, 스마트팜, 순환경제, 적정기술, SDGs, iseohyun">
+  <meta keywords="통합과학2, 과학과 미래 사회, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>3. 과학과 미래 사회: 통합과학2 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <div class="prereq-title">2022 개정 교육과정 안내 · 고등학교 1학년 공통 「통합과학2」 대단원 3. 과학과 미래 사회</div>
+      <ul>
+        <li><strong>교과 구분 및 수능 범위</strong>: 고등학교 1학년 공통 필수 과목 <strong>통합과학2</strong> · 대단원 <strong>3. 과학과 미래 사회</strong> (<strong>2028학년도 대학수학능력시험 통합과학 공통 출제 범위</strong>).</li>
+        <li><strong>2015 개정 교육과정 대비 핵심 개편 포인트</strong>: 2015 개정 통합과학에는 존재하지 않았던 <strong>완전 신설 대단원</strong>입니다. 코로나19 팬데믹, 생성형 인공지능(AI)·빅데이터 혁명, 기후위기와 탄소중립이라는 21세기 인류 공동 과제를 통합과학의 피날레로 배치하여, 단순 지식 암기를 넘어 <strong>과학적 자료 해석·정량적 모형화(\(R_0\), 진단 지표, 탄소 수지)·윤리적·사회적 의사결정(ELSI)</strong> 역량을 평가합니다.</li>
+        <li><strong>선수·연계 단원</strong>: 통합과학1 <a href="../integrated1/lifes.html">생명 시스템</a>(DNA→RNA→단백질 중심원리·효소), <a href="../integrated1/earth.html">지구 시스템</a>(탄소 순환), 통합과학2 <a href="chemistry.html">화학 변화</a>(산화·환원·중화), <a href="biodiversity.html">생물다양성과 유지</a>(변이와 자연선택·항생제 내성), <a href="ecosystem.html">생태계와 환경</a>(기후변화·생태계 평형), <a href="energy.html">발전과 신재생 에너지</a>(재생에너지·수소 연료전지)의 원리를 모두 통합 적용합니다.</li>
+      </ul>
+    </div>
+
+    <p>
+      앞선 통합과학1과 통합과학2의 앞 단원들에서 우리는 우주와 물질의 기원, 역학·지구·생명 시스템의 작동 법칙, 그리고 생태계와 에너지 전환의 물리·화학적 원리를 탐구했습니다.
+      이제 마지막 대단원 <strong>「과학과 미래 사회」</strong>에서는 그 기초 과학 지식이 실제 인류의 생존과 번영을 좌우하는 네 가지 최전선—<strong>① 감염병 대응과 방역 과학</strong>, <strong>② 빅데이터·AI·사물인터넷·로봇</strong>, <strong>③ 과학기술의 윤리와 사회적 쟁점(ELSI)</strong>, <strong>④ 탄소중립·순환경제·적정기술 기반의 지속가능한 미래</strong>—에서 어떻게 작동하고 어떤 선택을 요구하는지 깊이 있게 살펴봅니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 통합과학2 「3. 과학과 미래 사회」 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 정량·탐구 원리</th>
+          <th>2028 수능·내신 출제 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>감염병과 과학적 진단·추적·방역</strong></td>
+          <td><var>10통과2-03-01</var></td>
+          <td>4대 병원체 구조 차이, 전파 경로, 기초감염재생산수(\(R_0\))와 집단면역 임계치(\(p_c = 1 - 1/R_0\)), RT-qPCR(핵산 증폭·Ct값) vs 신속항원검사(면역크로마토그래피), 백신·치료제</td>
+          <td>병원체별 항생제 적용 여부, \(R_0\)·백신 효능 기반 접종률 계산, PCR Ct값 해석 및 키트 C/T선 판독</td>
+        </tr>
+        <tr>
+          <td><strong>빅데이터, 인공지능, 사물인터넷과 미래 과학기술</strong></td>
+          <td><var>10통과2-03-02</var></td>
+          <td>IoT 센서·네트워크·클라우드 4계층, 빅데이터 3V/5V, 기계학습(지도·비지도·강화)과 딥러닝 가중치 최적화, AlphaFold·신약·기상·천문 활용, 자율주행 인지–판단–제어 루프</td>
+          <td>상관관계 vs 인과관계 함정, LiDAR 거리(\(d = c\Delta t/2\)) 및 센서 융합 비교, AI 분류 성능(민감도·정밀도) 자료 해석</td>
+        </tr>
+        <tr>
+          <td><strong>과학기술의 혜택과 윤리적·사회적 쟁점</strong></td>
+          <td><var>10통과2-03-03</var></td>
+          <td>CRISPR 유전자 가위(체세포 vs 생식세포), AI 편향·딥페이크, 개인정보·감시, 자율주행 트롤리 딜레마, 원자력·기후공학, 연구 윤리(위조·변조·표절), ELSI 다차원 평가 틀</td>
+          <td>연구 부정행위(FFP) 사례 판별, 과학적 사실과 가치 판단 구분, ELSI 3축 기반 균형적 대안 논증</td>
+        </tr>
+        <tr>
+          <td><strong>지속가능한 미래와 과학의 역할</strong></td>
+          <td><var>10통과2-03-04</var></td>
+          <td>탄소중립 수지, CCUS(포집·활용·저장)와 DAC, 스마트팜·수직농장·대체 단백질, 순환경제·전 과정 평가(LCA), 적정기술의 과학 원리, UN SDGs와 과학적 소양 시민</td>
+          <td>탄소 수지 정량 계산, 선형경제 vs 순환경제 비교, 적정기술 사례별 물리·화학·생물 원리 매칭</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 01. 감염병과 과학적 진단·추적·방역 -->
+    <!-- ===================================================================== -->
+    <h1>감염병과 과학적 진단·추적·방역</h1>
+
+    <p>
+      인류의 역사는 곧 감염병과의 투쟁사였습니다. 14세기 유럽 인구의 약 3분의 1을 앗아간 흑사병(페스트균), 1918년 스페인 독감(인플루엔자 바이러스), 그리고 21세기 세계를 멈춰 세운 코로나19(SARS-CoV-2)에 이르기까지, 교통망의 초연결성과 도시화·기후변화·야생 서식지 파괴는 신·변종 감염병의 출현 주기를 점점 짧게 만들고 있습니다.
+      과거 인류가 감염병 앞에서 속수무책이었다면, 현대 사회는 <strong>병원체 분자생물학, 수리역학(\(R_0\)), 분자진단(PCR)·면역진단(신속항원검사), 백신 플랫폼 공학</strong>이라는 과학적 무기로 대응합니다.
+    </p>
+
+    <h2>병원체의 종류와 구조·생물학적 특성 차이</h2>
+    <p>
+      질병은 크게 유전적 요인·생활 습관·환경 요인 등으로 발병해 타인에게 옮지 않는 <strong>비감염성 질병</strong>(고혈압, 당뇨병, 혈우병, 대부분의 암)과, 외부의 병원체가 숙주 체내로 침입·증식하여 발병하고 다른 개체로 전파될 수 있는 <strong>감염성 질병(감염병)</strong>으로 나뉩니다.
+      감염병을 정확히 진단하고 치료하려면 가장 먼저 침입한 <strong>병원체(Pathogen)</strong>가 어떤 생물학적 구조를 가졌는지 구분해야 합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>주요 병원체 4종(및 변형 단백질 프라이온)의 구조·생물학적 특성과 치료법 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>세균 (Bacteria)</th>
+          <th>바이러스 (Virus)</th>
+          <th>원생생물 (Protozoa)</th>
+          <th>곰팡이 (Fungi)</th>
+          <th>심화: 프라이온 (Prion)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>세포 구조</strong></td>
+          <td><strong>단세포 원핵생물</strong><br>(핵막 X, 세포벽 O, 리보솜 O)</td>
+          <td><strong>비세포성 입자</strong><br>(세포막·세포소기관 X, 단백질 껍질 + 핵산)</td>
+          <td><strong>단세포 진핵생물</strong><br>(핵막 O, 막성 세포소기관 O)</td>
+          <td><strong>단세포·다세포 진핵생물</strong><br>(핵막 O, 키틴 세포벽 O)</td>
+          <td><strong>비세포성 변형 단백질</strong><br>(핵산 DNA/RNA조차 없음!)</td>
+        </tr>
+        <tr>
+          <td><strong>유전물질</strong></td>
+          <td>원형 이중가닥 DNA</td>
+          <td>DNA 또는 RNA 중 1종</td>
+          <td>선형 DNA (핵 내부)</td>
+          <td>선형 DNA (핵 내부)</td>
+          <td>없음 (정상 단백질 입체구조 변형 유도)</td>
+        </tr>
+        <tr>
+          <td><strong>독자적 물질대사</strong></td>
+          <td><strong>가능</strong> (자체 효소·리보솜으로 분열·증식)</td>
+          <td><strong>불가능</strong> (반드시 살아 있는 숙주 세포의 효소·리보솜 이용)</td>
+          <td><strong>가능</strong> (숙주 체내·매개체에서 복잡한 생활사)</td>
+          <td><strong>가능</strong> (포자 형성, 영양분 흡수·분해)</td>
+          <td><strong>불가능</strong> (단백질 접힘 연쇄 변형)</td>
+        </tr>
+        <tr>
+          <td><strong>전형적 크기</strong></td>
+          <td>약 \(0.5 \sim 5\ \mu\text{m}\)</td>
+          <td>약 \(20 \sim 300\ \text{nm}\)<br>(세균의 \(\frac{1}{10}\sim\frac{1}{100}\))</td>
+          <td>약 \(10 \sim 100\ \mu\text{m}\)</td>
+          <td>수 \(\mu\text{m}\) ~ 육안 균사</td>
+          <td>수 \(\text{nm}\) (단백질 분자)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 감염병</strong></td>
+          <td>결핵, 콜레라, 탄저병, 폐렴구균 폐렴, 파상풍, 식중독</td>
+          <td>감기, 독감(인플루엔자), 코로나19, 홍역, 에이즈(HIV), B형 간염</td>
+          <td>말라리아(모기 매개), 수면병(체체파리 매개), 아메바성 이질</td>
+          <td>무좀, 백선, 칸디다증, 아스페르길루스증</td>
+          <td>광우병(BSE), 크로이츠펠트-야코프병(vCJD)</td>
+        </tr>
+        <tr>
+          <td><strong>표적 치료제</strong></td>
+          <td><strong>항생제</strong> (페니실린 등: 세포벽 합성·원핵 리보솜 억제)</td>
+          <td><strong>항바이러스제</strong> (바이러스 복제·방출 효소 선택적 억제)</td>
+          <td><strong>항원충제</strong> (아르테미시닌, 클로로퀸 등)</td>
+          <td><strong>항진균제</strong> (진균 세포막 에르고스테롤 합성 억제)</td>
+          <td>현재 근본 치료제 없음 (열·소독에도 매우 안정)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>핵심 오개념 주의 · 감기나 독감에 항생제를 복용하면 왜 안 될까?</strong>
+      <p>
+        감기와 독감, 코로나19의 병원체는 <strong>바이러스</strong>입니다. 반면 페니실린·아목시실린 같은 <strong>항생제(Antibiotics)</strong>는 세균의 펩티도글리칸 세포벽 합성을 방해하거나 세균 특유의 70S 리보솜을 표적으로 삼아 세균을 사멸·억제합니다.
+        바이러스에는 세포벽도 리보솜도 없으므로 항생제는 바이러스에 <strong>전혀 효과가 없습니다</strong>.
+        오히려 불필요한 항생제를 남용하면 인체 내 유익균이 파괴되고, 통합과학2 <a href="biodiversity.html">생물다양성과 유지</a>에서 배운 <strong>자연선택</strong> 원리에 따라 우연히 내성 유전자를 가진 소수의 세균만 살아남아 번식하면서 치명적인 <strong>항생제 내성균(슈퍼박테리아, 예: MRSA·CRE)</strong>의 출현을 가속합니다.
+      </p>
+    </div>
+
+    <h2>감염병의 전파 경로와 기초감염재생산수(\(R_0\))의 수학적 직관</h2>
+    <p>
+      병원체가 숙주에서 다른 숙주로 이동하는 경로를 차단하는 것이 방역의 첫걸음입니다. 주요 전파 경로는 크게 다섯 가지로 나뉩니다.
+    </p>
+    <ul>
+      <li><strong>비말(침방울) 전파</strong>: 기침·재채기·대화 시 튀는 지름 \(5\ \mu\text{m}\) 이상의 침방울을 통해 주로 \(1 \sim 2\ \text{m}\) 이내 근거리로 전파 (독감, 코로나19, 백일해). 마스크 착용과 거리두기가 핵심입니다.</li>
+      <li><strong>공기(에어로졸) 전파</strong>: 수분이 증발한 \(5\ \mu\text{m}\) 미만의 미세 입자가 공기 중에 장시간 부유하며 원거리로 확산 (홍역, 수두, 결핵). 음압 격리실과 환기, 고효율 필터(KF94/N95)가 필수입니다.</li>
+      <li><strong>직접·간접 접촉 전파</strong>: 피부·체액의 직접 접촉 또는 오염된 문손잡이·의료기구(매개물)를 통한 전파 (노로바이러스, 피부 사상균 무좀, 에볼라). 손 씻기와 표면 소독이 효과적입니다.</li>
+      <li><strong>수인성·식품 매개 전파</strong>: 병원체에 오염된 물이나 덜 익힌 음식 섭취로 전파 (콜레라, 장티푸스, A형 간염). 상하수도 위생 관리와 가열 조리가 차단책입니다.</li>
+      <li><strong>매개체(Vector) 전파</strong>: 모기·진드기·벼룩 등 절지동물이 병원체를 옮기는 경로 (말라리아–얼룩날개모기, 뎅기열–숲모기, 쯔쯔가무시병–털진드기). 매개체 서식지 방제와 기후변화 감시가 중요합니다.</li>
+    </ul>
+
+    <p>
+      그렇다면 어떤 감염병이 지역사회에서 폭발적으로 유행할지, 아니면 자연히 사라질지는 어떻게 정량적으로 예측할 수 있을까요?
+      역학(Epidemiology)에서는 <strong>기초감염재생산수(\(R_0\), Basic Reproduction Number)</strong>라는 무차원 지표를 핵심 도구로 사용합니다.
+      \(R_0\)는 <strong>모든 구성원이 면역력이 없는 감수성(Susceptible) 집단</strong>에 감염자 1명이 처음 유입되었을 때, 그 감염자가 전염 가능 기간 동안 평균적으로 감염시키는 2차 감염자 수입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>감염병 확산의 수리적 핵심 공식: \(R_0\), \(R_t\), 그리고 집단면역 임계치(\(p_c\))</strong>
+      <ol>
+        <li><strong>기초감염재생산수(\(R_0\))의 3요소 분해</strong>:
+          $$ R_0 = \beta \times c \times D $$
+          여기서 \(\beta\)는 1회 접촉당 전파 확률(병원체 전염력·마스크 여부에 의존), \(c\)는 단위 시간당 평균 접촉자 수(인구 밀도·거리두기에 의존), \(D\)는 감염자가 타인을 전염시킬 수 있는 평균 기간(조기 진단·격리·치료제에 의존)입니다.
+        </li>
+        <li><strong>세대별 지수적 확산 모형</strong> (초기 감염자 \(I_0\)명, \(n\)세대 경과 후 신규 감염자 \(I_n\)):
+          $$ I_n = I_0 \cdot (R_0)^n $$
+          <ul>
+            <li>\(R_0 &gt; 1\): 매 세대마다 감염자 수가 기하급수적으로 증가하여 <strong>유행(Epidemic) 발생</strong></li>
+            <li>\(R_0 = 1\): 감염자 수가 일정하게 유지되는 <strong>풍토병(Endemic) 평형 상태</strong></li>
+            <li>\(R_0 &lt; 1\): 감염자 수가 세대를 거듭하며 감소하여 <strong>유행 종식(소멸)</strong></li>
+          </ul>
+        </li>
+        <li><strong>유효감염재생산수(\(R_t\))와 집단면역 임계치(\(p_c\), Herd Immunity Threshold)</strong>:
+          전체 인구 중 면역력을 가진 비율이 \(p\)(\(0 \le p \le 1\))일 때, 감수성 인구 비율은 \((1 - p)\)이므로 실제 평균 전파 수 \(R_t\)는 다음과 같습니다.
+          $$ R_t = R_0 (1 - p) $$
+          유행을 멈추려면 \(R_t &lt; 1\)이어야 하므로, 최소 면역 인구 비율인 <strong>집단면역 임계치 \(p_c\)</strong>는 다음과 같이 도출됩니다.
+          $$ p_c = 1 - \frac{1}{R_0} $$
+          또한 백신의 감염 예방 효능(Efficacy)이 \(E\)(\(0 &lt; E \le 1\))일 때, 집단면역에 도달하기 위한 최소 백신 접종률 \(V_c\)는 다음과 같습니다.
+          $$ V_c = \frac{p_c}{E} = \frac{1 - \frac{1}{R_0}}{E} $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>원리 유도 · 왜 \(p_c = 1 - \frac{1}{R_0}\)이며, 방역 수칙은 곡선을 어떻게 평탄화하는가?</strong>
+      <p>
+        감염자 1명이 면역이 전혀 없는 사회에서 평균 \(R_0\)명에게 병원체를 옮긴다고 합시다.
+        이제 사회 구성원 중 비율 \(p\)가 백신 접종이나 자연 감염을 통해 완전한 면역을 획득했다면, 감염자가 만나는 사람 중 비율 \(p\)는 감염되지 않고(전파 차단), 오직 면역이 없는 비율 \((1 - p)\)만 새로 감염될 수 있습니다.
+        따라서 실질적인 2차 감염자 수인 유효감염재생산수는 \(R_t = R_0(1 - p)\)가 됩니다.
+      </p>
+      <p>
+        유행이 꺾이려면 감염자 1명이 다음 세대에 1명 미만을 감염시켜야 하므로 조건은 다음과 같습니다.
+      </p>
+      $$ R_0(1 - p) &lt; 1 \iff 1 - p &lt; \frac{1}{R_0} \iff p &gt; 1 - \frac{1}{R_0} = p_c $$
+      <p>
+        예를 들어 \(R_0 = 4\)인 감염병은 \(p_c = 1 - \frac{1}{4} = 0.75\ (75\%)\) 이상이 면역을 가져야 4명 중 3명이 전파 사슬을 끊어 주고 1명 이하로만 전파되어 유행이 잦아듭니다.
+        반면 홍역처럼 전파력이 극도로 높은 감염병(\(R_0 \approx 15\))은 \(p_c = 1 - \frac{1}{15} \approx 93.3\%\)의 초고율 면역이 필요합니다.
+        또한 백신이 없더라도 <strong>마스크 착용(\(\beta \downarrow\))</strong>, <strong>사회적 거리두기(\(c \downarrow\))</strong>, <strong>신속 진단과 격리(\(D \downarrow\))</strong>는 \(R_t\)를 직접 낮추어 유행 정점(Peak)을 의료 체계 수용 한계선 아래로 끌어내리는 <strong>유행 곡선 평탄화(Flattening the Curve)</strong> 효과를 냅니다.
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 380" width="740" height="380" role="img" aria-label="기초감염재생산수 R0별 확산 곡선과 집단면역 임계치 그래프">
+        <rect x="0" y="0" width="740" height="380" rx="8" fill="#ffffff" />
+        <text x="370" y="26" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">기초감염재생산수(R₀)에 따른 감염 확산 양상과 집단면역 임계치(p_c = 1 − 1/R₀)</text>
+
+        <!-- Left Panel: Epidemic Curve & Flattening the Curve -->
+        <rect x="18" y="42" width="346" height="318" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="191" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">(가) R₀·방역 개입에 따른 감염자 수 추이</text>
+
+        <!-- Left Axes -->
+        <line x1="60" y1="295" x2="342" y2="295" stroke="#334155" stroke-width="1.6" />
+        <line x1="60" y1="84" x2="60" y2="295" stroke="#334155" stroke-width="1.6" />
+        <polygon points="342,295 334,291 334,299" fill="#334155" />
+        <polygon points="60,84 56,92 64,92" fill="#334155" />
+        <text x="336" y="313" font-size="11" text-anchor="end" fill="#334155">시간(세대)</text>
+        <text x="48" y="96" font-size="10.5" text-anchor="end" fill="#334155">감염자</text>
+        <text x="48" y="109" font-size="10.5" text-anchor="end" fill="#334155">수(I)</text>
+
+        <!-- Medical Capacity Line -->
+        <line x1="60" y1="185" x2="338" y2="185" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,4" />
+        <text x="334" y="179" font-size="10.5" font-weight="700" text-anchor="end" fill="#b91c1c">의료 시스템 수용 한계</text>
+
+        <!-- High R0 = 3.0 Unmitigated Peak -->
+        <path d="M 60 286 C 92 282, 114 235, 135 122 C 150 96, 162 96, 178 135 C 198 205, 222 276, 280 293" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="2.5" />
+        <text x="155" y="92" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">R₀ = 3.0 (방역 없음)</text>
+
+        <!-- Moderate R0 = 1.5 Flattened Curve -->
+        <path d="M 60 286 C 110 284, 155 245, 200 205 C 228 190, 248 192, 275 220 C 302 250, 320 278, 336 289" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2.4" />
+        <text x="242" y="216" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">R_t = 1.5 (곡선 평탄화)</text>
+
+        <!-- Endemic R_t = 1.0 -->
+        <line x1="60" y1="256" x2="332" y2="256" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3" />
+        <text x="292" y="250" font-size="10" font-weight="700" text-anchor="middle" fill="#b45309">R_t = 1.0 (유지)</text>
+
+        <!-- Decay R_t = 0.7 -->
+        <path d="M 60 256 C 95 270, 140 284, 215 292" fill="none" stroke="#15803d" stroke-width="2.2" />
+        <text x="122" y="286" font-size="10" font-weight="700" fill="#15803d">R_t &lt; 1 (종식)</text>
+
+        <!-- Legend note inside Left Panel -->
+        <rect x="30" y="322" width="322" height="28" rx="5" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+        <text x="191" y="340" font-size="9.6" text-anchor="middle" fill="#1e3a8a">마스크(β↓)·거리두기(c↓)·격리(D↓)로 정점을 수용 한계 아래로 억제</text>
+
+        <!-- Right Panel: Herd Immunity Threshold Curve -->
+        <rect x="376" y="42" width="346" height="318" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="549" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#065f46">(나) R₀에 따른 집단면역 임계치 p_c (%)</text>
+
+        <!-- Grid lines (x: R0 from 1 to 16 -> x=425 to 705, scale: 18.67px per unit; y: 0% to 100% -> y=295 to 95, scale: 2px per %) -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="425" y1="95" x2="705" y2="95" />
+          <line x1="425" y1="145" x2="705" y2="145" />
+          <line x1="425" y1="195" x2="705" y2="195" />
+          <line x1="425" y1="245" x2="705" y2="245" />
+          <line x1="481" y1="95" x2="481" y2="295" />
+          <line x1="537" y1="95" x2="537" y2="295" />
+          <line x1="612" y1="95" x2="612" y2="295" />
+          <line x1="686" y1="95" x2="686" y2="295" />
+        </g>
+
+        <!-- Safe Zone (above p_c curve) -->
+        <!-- Points: R0=1 (425,295), R0=1.5 (434,228), R0=2 (444,195), R0=3 (462,162), R0=4 (481,145), R0=6 (518,128), R0=10 (593,115), R0=15 (686,108), R0=16 (705,107.5) -->
+        <path d="M 425 95 L 705 95 L 705 107.5 L 686 108.3 L 593 115 L 518 128.3 L 481 145 L 462 161.7 L 444 195 L 434 228.3 L 425 295 Z" fill="rgba(21,128,61,0.12)" stroke="none" />
+        <text x="585" y="109" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">집단면역 달성 안전 구간 (p &gt; p_c)</text>
+
+        <!-- Axes -->
+        <line x1="425" y1="295" x2="710" y2="295" stroke="#334155" stroke-width="1.6" />
+        <line x1="425" y1="84" x2="425" y2="295" stroke="#334155" stroke-width="1.6" />
+        <polygon points="710,295 702,291 702,299" fill="#334155" />
+        <polygon points="425,84 421,92 429,92" fill="#334155" />
+
+        <!-- Y ticks -->
+        <g font-size="10" text-anchor="end" fill="#475569">
+          <text x="419" y="99">100%</text>
+          <text x="419" y="149">75%</text>
+          <text x="419" y="199">50%</text>
+          <text x="419" y="249">25%</text>
+          <text x="419" y="299">0%</text>
+        </g>
+        <!-- X ticks -->
+        <g font-size="10" text-anchor="middle" fill="#475569">
+          <text x="425" y="311">1</text>
+          <text x="481" y="311">4</text>
+          <text x="537" y="311">7</text>
+          <text x="612" y="311">11</text>
+          <text x="686" y="311">15</text>
+          <text x="705" y="311">R₀</text>
+        </g>
+
+        <!-- Curve p_c = 1 - 1/R0 -->
+        <path d="M 425 295 L 434 228.3 L 444 195 L 462 161.7 L 481 145 L 518 128.3 L 593 115 L 686 108.3 L 705 107.5" fill="none" stroke="#0f766e" stroke-width="2.6" />
+
+        <!-- Disease Data Points -->
+        <!-- Flu R0=1.5, 33% -> (434, 228.3) -->
+        <circle cx="434" cy="228" r="4.5" fill="#2563eb" />
+        <text x="444" y="236" font-size="10" font-weight="700" fill="#1e40af">독감(R₀≈1.5, 33%)</text>
+
+        <!-- COVID-19 initial R0=3, 67% -> (462, 161.7) -->
+        <circle cx="462" cy="162" r="4.5" fill="#d97706" />
+        <text x="472" y="176" font-size="10" font-weight="700" fill="#b45309">코로나 초기(R₀≈3, 67%)</text>
+
+        <!-- Polio/Delta R0=6, 83% -> (518, 128.3) -->
+        <circle cx="518" cy="128" r="4.5" fill="#7c3aed" />
+        <text x="526" y="148" font-size="10" font-weight="700" fill="#6d28d9">소아마비·델타(R₀≈6, 83%)</text>
+
+        <!-- Measles R0=15, 93.3% -> (686, 108.3) -->
+        <circle cx="686" cy="108" r="4.8" fill="#dc2626" />
+        <text x="676" y="130" font-size="10" font-weight="700" text-anchor="end" fill="#b91c1c">홍역(R₀≈15, 93.3%)</text>
+
+        <!-- Bottom note inside Right Panel -->
+        <rect x="388" y="322" width="322" height="28" rx="5" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
+        <text x="549" y="340" font-size="10.5" text-anchor="middle" fill="#065f46">R₀가 클수록 임계치 p_c가 급격히 상승해 100%에 점근</text>
+      </svg>
+      <div class="caption">기초감염재생산수(\(R_0\))에 따른 감염 확산 곡선의 평탄화 원리와 질환별 집단면역 임계치(\(p_c = 1 - 1/R_0\)) 분포.</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 병원체 4종 비교, 기초감염재생산수(\(R_0\))와 집단면역 임계치(\(p_c\))</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "감기에 걸려 병원에 갔는데 의사가 항생제를 처방하지 않는 경우가 많다. 세균과 바이러스의 구조 중 어떤 결정적 차이 때문에 항생제가 바이러스에 통하지 않을까?" ② "똑같이 감염자 1명에서 시작했는데, 독감은 전체 인구의 약 3분의 1만 면역이어도 잦아드는 반면 홍역은 93% 이상이 예방접종을 맞아야 유행이 멈춘다. 이 차이를 숫자 하나로 설명할 수 있을까?" ③ "백신이 아직 개발되지 않은 신종 감염병 초기에 마스크·손 씻기·거리두기를 강조하는 이유는 감염자를 0명으로 당장 없애기 위해서일까, 아니면 유행 곡선의 모양을 바꾸기 위해서일까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>바이러스도 세균처럼 하나의 작은 세포이며 스스로 분열한다</em> → <strong>핵심 처방!</strong> 바이러스는 세포막·세포질·리보솜이 없는 <strong>비세포성 입자(단백질 껍질 + DNA/RNA)</strong>로, 살아 있는 숙주 세포의 효소와 리보솜을 탈취해야만 증식할 수 있다. 이 구조 차이가 곧 항생제 무효와 항바이러스제 개발 난이도의 근원임을 연결한다. ② <em>\(R_0\)는 바이러스가 타고난 절대 불변의 물리 상수이다</em> → \(R_0 = \beta \cdot c \cdot D\)는 병원체의 생물학적 전염력뿐 아니라 <strong>인구 밀도·생활 문화·위생 환경(접촉률 \(c\))</strong>에 따라 지역·시대별로 달라질 수 있으며, 방역·백신이 적용된 실시간 전파 지표는 <strong>유효감염재생산수(\(R_t\))</strong>로 구분한다. ③ <em>집단면역에 도달하면 미접종자 개인의 몸속에 항체가 저절로 생긴다</em> → 집단면역은 개인에게 항체가 생기는 현상이 아니라, 주변의 다수 면역자가 <strong>전파 사슬을 물리적으로 차단하는 '방화벽'</strong> 역할을 해 주어 면역저하자·영유아 같은 취약계층이 병원체와 만날 확률 자체를 낮추는 <strong>집단적 보호 효과</strong>임을 비유로 분명히 짚는다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>도미노(또는 산불 방화선) 집단면역 모의 실험</strong>: 칠판에 16개의 점을 찍고 \(R_0 = 2\)로 가지를 뻗어 \(1 \to 2 \to 4 \to 8\) 기하급수 확산을 보여 준 뒤, 무작위로 50%(8개)의 점에 '면역(X)' 표시를 해 전파 사슬이 어떻게 뚝뚝 끊기는지(평균 1명 이하로 축소) 학생들이 직접 선을 그으며 체험하게 한다. ② <strong>판서 3단 공식 박스</strong>: <code>R₀ = β · c · D</code> 아래에 <code>마스크(β↓)</code>, <code>거리두기(c↓)</code>, <code>조기진단·격리(D↓)</code>를 세로로 연결하고, 오른쪽에 <code>R_t = R₀(1 − p) &lt; 1  ⇒  p_c = 1 − 1/R₀</code>를 배치하면 한 판에 전체 역학 구조가 정리된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1 <a href="../../middle/first/taxonomy.html">생물의 다양성</a>(원핵·진핵·바이러스 경계), 통합과학2 <a href="biodiversity.html">생물다양성과 유지</a>(항생제 내성균의 자연선택)와 직결되며, 고2~3 생명과학 <em>인체의 방어 작용(특이적·비특이적 면역)</em> 및 수학 <em>지수함수와 로그</em> 단원과 완벽한 융합 소재를 이룬다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2028 수능 및 내신 서술형에서는 ① <strong>\(R_0\) 값만 주고 집단면역 임계치 \(p_c\) 또는 백신 효능 \(E\)를 반영한 최소 접종률 \(V_c = p_c / E\) 계산하기</strong>(주의: \(V_c &gt; 100\%\)가 나오면 해당 백신만으로는 완전한 집단면역 달성이 불가하므로 거리두기·추가 접종이 병행되어야 한다는 해석까지!), ② <strong>병원체 4종의 세포벽·핵막·독립 물질대사 O/X 표 완성</strong>이 단골 출제된다.</li>
+      </ul>
+    </details>
+
+    <h2>과학적 진단 기술의 원리: PCR 핵산 증폭 vs 신속항원검사</h2>
+    <p>
+      감염병의 확산을 초기에 차단하려면 <strong>추적(역학조사)</strong>과 <strong>정확한 진단</strong>이 맞물려야 합니다.
+      현대 역학조사에서는 확진자 동선·접촉자 추적뿐만 아니라, 도시 하수 속 바이러스 유전자 농도를 측정해 무증상 확산 추세를 선제 포착하는 <strong>하수 기반 역학(Wastewater Epidemiology)</strong>, 그리고 확진자 검체의 염기서열을 해독해 돌연변이 계통수를 그리는 <strong>유전체 역학(Genomic Epidemiology)</strong>이 활용됩니다.
+      개인의 감염 여부를 가리는 과학적 진단 기술의 양대 기둥은 <strong>중합효소 연쇄반응(PCR)</strong>과 <strong>신속항원검사(면역크로마토그래피)</strong>입니다.
+    </p>
+
+    <h3>실시간 역전사 중합효소 연쇄반응(RT-qPCR)의 원리와 Ct값 해석</h3>
+    <p>
+      <strong>PCR(Polymerase Chain Reaction)</strong>은 검체 속에 극미량만 존재하는 병원체 특유의 <strong>핵산(DNA)</strong> 특정 구간을 시험관 안에서 수억~수십억 배로 증폭해 검출하는 분자진단 기술입니다.
+      코로나19나 인플루엔자처럼 유전물질이 <strong>RNA</strong>인 바이러스는 먼저 <strong>역전사효소(Reverse Transcriptase)</strong>를 이용해 RNA를 상보적 DNA(cDNA)로 변환하는 <strong>역전사(RT)</strong> 과정을 거친 뒤 PCR을 수행합니다.
+    </p>
+    <ol>
+      <li><strong>1단계 · 변성(Denaturation, 약 \(94\sim 95^\circ\text{C}\))</strong>: 고온으로 가열하여 이중가닥 DNA의 염기쌍 사이 <strong>수소 결합</strong>을 끊고 두 개의 단일가닥으로 분리합니다.</li>
+      <li><strong>2단계 · 결합/어닐링(Annealing, 약 \(55\sim 60^\circ\text{C}\))</strong>: 온도를 낮추면 병원체 특이 염기서열에만 상보적으로 달라붙도록 설계된 짧은 단일가닥 DNA 조각인 <strong>프라이머(Primer)</strong>가 표적 부위 양끝에 결합합니다. (이 단계가 검사의 <strong>높은 특이도</strong>를 결정합니다!)</li>
+      <li><strong>3단계 · 신장/중합(Extension, 약 \(72^\circ\text{C}\))</strong>: 고온에서도 변성되지 않는 <strong>내열성 DNA 중합효소(<em>Taq</em> polymerase)</strong>가 프라이머 뒤쪽부터 4종 뉴클레오타이드(dNTP)를 상보적으로 연결해 새로운 DNA 가닥을 합성합니다.</li>
+    </ol>
+
+    <div class="formula-box">
+      <strong>PCR 지수 증폭 공식과 역치 사이클(Ct값) 해석 원리</strong>
+      <ul>
+        <li><strong>이론적 DNA 증폭량</strong> (초기 표적 분자 수 \(N_0\), 순환 횟수 \(n\)회):
+          $$ N_n = N_0 \cdot 2^n $$
+          1사이클마다 2배씩 늘어나므로, \(n = 20\)회면 \(2^{20} \approx 10^6\)배(약 100만 배), \(n = 30\)회면 \(2^{30} \approx 1.07 \times 10^9\)배(약 10억 배)로 폭발 증폭됩니다.
+        </li>
+        <li><strong>Ct값(Cycle Threshold)과 초기 바이러스 농도의 반비례 관계</strong>: 실시간 정량 PCR(qPCR)에서는 DNA가 증폭될 때마다 형광 신호가 증가하며, 형광 세기가 기준선(역치, Threshold)을 처음 돌파하는 사이클 수를 <strong>Ct값</strong>이라 합니다.
+          <ul>
+            <li>초기 바이러스 농도가 <strong>높을수록</strong> 적은 횟수만 돌려도 역치에 도달 ⇒ <strong>Ct값이 작다</strong>!</li>
+            <li>두 검체 A, B의 Ct값 차이가 \(\Delta \text{Ct} = \text{Ct}_B - \text{Ct}_A\)일 때, 이상적 증폭 효율(100%) 하에서 초기 농도비는 다음과 같습니다.
+              $$ \frac{N_{0,A}}{N_{0,B}} = 2^{\text{Ct}_B - \text{Ct}_A} $$
+              <em>(예: Ct가 10만큼 작으면 초기 바이러스 양이 \(2^{10} = 1,024\)배 더 많다는 뜻입니다!)</em>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h3>신속항원검사(RAT)와 측면유동 면역크로마토그래피(LFA)</h3>
+    <p>
+      <strong>신속항원검사(Rapid Antigen Test)</strong>는 병원체 유전자를 증폭하는 대신, 병원체 표면이나 내부의 <strong>특정 단백질(항원)</strong>을 <strong>항원–항체 특이적 결합</strong>으로 직접 포착해 15분 만에 눈으로 판독하는 <strong>면역크로마토그래피(Lateral Flow Assay)</strong> 기술을 사용합니다.
+    </p>
+    <ol>
+      <li><strong>검체 점적</strong>: 면봉으로 채취한 검체를 추출 용액에 풀어 검체 패드에 떨어뜨립니다.</li>
+      <li><strong>표지 항체 결합(접합 패드)</strong>: 용액이 모세관 현상으로 멤브레인을 따라 이동하며, 금 나노입자(붉은색 발색)가 붙은 <strong>검출용 항체</strong>가 바이러스 항원과 먼저 결합합니다.</li>
+      <li><strong>검사선(T선, Test Line) 포획</strong>: 바이러스 항원의 다른 부위에 특이적으로 결합하는 포획 항체가 T선에 고정되어 있어, 검체에 바이러스가 있으면 <strong>[고정 항체 – 바이러스 항원 – 금 나노입자 항체] 샌드위치 복합체</strong>가 형성되어 붉은 선이 나타납니다.</li>
+      <li><strong>대조선(C선, Control Line) 검증</strong>: 항원과 결합하지 못하고 지나간 여분의 금 나노입자 항체가 C선에 고정된 2차 항체와 결합해 붉은 선을 띄웁니다. 따라서 <strong>C선은 검체 이동과 키트 정상 작동의 필수 확인선</strong>입니다.</li>
+    </ol>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 430" width="740" height="430" role="img" aria-label="PCR 핵산 증폭 원리와 신속항원검사 면역크로마토그래피 작동 원리 비교도">
+        <rect x="0" y="0" width="740" height="430" rx="8" fill="#ffffff" />
+        <text x="370" y="25" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">감염병 과학적 진단 양대 원리 비교: RT-qPCR(핵산 증폭) vs 신속항원검사(면역크로마토그래피)</text>
+
+        <!-- TOP PANEL: RT-qPCR -->
+        <rect x="18" y="38" width="704" height="178" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.4" />
+        <text x="32" y="58" font-size="12.5" font-weight="700" fill="#1d4ed8">① 분자진단: RT-qPCR (표적 = 바이러스 핵산 RNA/DNA · 고감도 · 2~6시간)</text>
+
+        <!-- Step 1: RT -->
+        <rect x="30" y="70" width="110" height="72" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+        <text x="85" y="88" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">역전사 (RT)</text>
+        <path d="M 48 106 Q 60 98 72 106 T 96 106 T 120 106" fill="none" stroke="#dc2626" stroke-width="2" />
+        <text x="85" y="121" font-size="9.5" text-anchor="middle" fill="#475569">바이러스 RNA</text>
+        <text x="85" y="135" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">→ cDNA 합성</text>
+
+        <!-- Arrow -->
+        <line x1="142" y1="106" x2="162" y2="106" stroke="#475569" stroke-width="1.8" />
+        <polygon points="165,106 157,102 157,110" fill="#475569" />
+
+        <!-- Step 2: 3-stage Thermal Cycling -->
+        <rect x="167" y="68" width="295" height="104" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2" />
+        <text x="314" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">온도 순환 3단계 (n회 반복 → 2ⁿ배 증폭)</text>
+
+        <!-- Sub-box 1: 95C -->
+        <rect x="176" y="92" width="84" height="70" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <text x="218" y="107" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">1. 변성(95℃)</text>
+        <line x1="188" y1="120" x2="248" y2="120" stroke="#2563eb" stroke-width="2" />
+        <line x1="188" y1="136" x2="248" y2="136" stroke="#2563eb" stroke-width="2" />
+        <text x="218" y="153" font-size="9" text-anchor="middle" fill="#7f1d1d">이중가닥 분리</text>
+
+        <!-- Sub-box 2: 58C -->
+        <rect x="272" y="92" width="84" height="70" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" />
+        <text x="314" y="107" font-size="10" font-weight="700" text-anchor="middle" fill="#b45309">2. 결합(58℃)</text>
+        <line x1="284" y1="119" x2="344" y2="119" stroke="#2563eb" stroke-width="2" />
+        <line x1="284" y1="125" x2="306" y2="125" stroke="#ea580c" stroke-width="2.5" />
+        <line x1="322" y1="132" x2="344" y2="132" stroke="#ea580c" stroke-width="2.5" />
+        <line x1="284" y1="138" x2="344" y2="138" stroke="#2563eb" stroke-width="2" />
+        <text x="314" y="153" font-size="9" text-anchor="middle" fill="#92400e">프라이머 결합</text>
+
+        <!-- Sub-box 3: 72C -->
+        <rect x="368" y="92" width="86" height="70" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1" />
+        <text x="411" y="107" font-size="10" font-weight="700" text-anchor="middle" fill="#065f46">3. 신장(72℃)</text>
+        <line x1="380" y1="118" x2="442" y2="118" stroke="#2563eb" stroke-width="2" />
+        <line x1="380" y1="123" x2="442" y2="123" stroke="#16a34a" stroke-width="2" />
+        <line x1="380" y1="133" x2="442" y2="133" stroke="#16a34a" stroke-width="2" />
+        <line x1="380" y1="138" x2="442" y2="138" stroke="#2563eb" stroke-width="2" />
+        <text x="411" y="153" font-size="9" text-anchor="middle" fill="#065f46">Taq 효소 복제</text>
+
+        <!-- Arrow to Ct Graph -->
+        <line x1="464" y1="118" x2="484" y2="118" stroke="#475569" stroke-width="1.8" />
+        <polygon points="487,118 479,114 479,122" fill="#475569" />
+
+        <!-- Step 3: Real-time Ct Curve -->
+        <rect x="490" y="68" width="220" height="136" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2" />
+        <text x="600" y="84" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">실시간 형광 증폭 곡선 (Ct값)</text>
+        <!-- Mini axes -->
+        <line x1="514" y1="176" x2="696" y2="176" stroke="#334155" stroke-width="1.3" />
+        <line x1="514" y1="96" x2="514" y2="176" stroke="#334155" stroke-width="1.3" />
+        <text x="694" y="191" font-size="9" text-anchor="end" fill="#475569">사이클(n)</text>
+        <text x="510" y="106" font-size="9" text-anchor="end" fill="#475569">형광</text>
+        <!-- Threshold line -->
+        <line x1="514" y1="150" x2="692" y2="150" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="692" y="146" font-size="8.5" text-anchor="end" fill="#64748b">역치(Threshold)</text>
+        <!-- High viral load (low Ct = 18) -->
+        <path d="M 516 173 L 548 172 C 562 170, 570 154, 582 120 C 590 104, 606 102, 686 102" fill="none" stroke="#dc2626" stroke-width="2.2" />
+        <circle cx="570" cy="150" r="3.5" fill="#dc2626" />
+        <text x="562" y="114" font-size="9.2" font-weight="700" fill="#b91c1c">고농도(Ct=18)</text>
+        <!-- Low viral load (high Ct = 28) -->
+        <path d="M 516 173 L 598 172 C 612 170, 622 154, 634 124 C 642 108, 658 106, 686 106" fill="none" stroke="#2563eb" stroke-width="2.2" />
+        <circle cx="622" cy="150" r="3.5" fill="#2563eb" />
+        <text x="650" y="136" font-size="9.2" font-weight="700" text-anchor="middle" fill="#1d4ed8">저농도(Ct=28)</text>
+        <!-- Negative -->
+        <line x1="516" y1="173" x2="686" y2="173" stroke="#64748b" stroke-width="1.6" stroke-dasharray="3,2" />
+        <text x="656" y="168" font-size="8.5" fill="#475569">음성(미검출)</text>
+
+        <text x="248" y="198" font-size="10" text-anchor="middle" fill="#334155">핵심: 1→2→4→8→…→2ⁿ 증폭 덕분에 극미량 바이러스도 검출(높은 민감도)</text>
+
+        <!-- BOTTOM PANEL: Rapid Antigen Test (LFA) -->
+        <rect x="18" y="228" width="704" height="186" rx="8" fill="#f8fafc" stroke="#6ee7b7" stroke-width="1.4" />
+        <text x="32" y="248" font-size="12.5" font-weight="700" fill="#065f46">② 면역진단: 신속항원검사 (표적 = 바이러스 단백질 항원 · 모세관 이동 · 15분)</text>
+
+        <!-- Strip Diagram -->
+        <rect x="30" y="264" width="442" height="114" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" />
+        <!-- Pads -->
+        <rect x="42" y="308" width="76" height="34" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+        <text x="80" y="329" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">검체 패드</text>
+
+        <rect x="118" y="308" width="90" height="34" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+        <text x="163" y="323" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">접합 패드</text>
+        <text x="163" y="336" font-size="8.5" text-anchor="middle" fill="#92400e">(금표지 항체)</text>
+
+        <rect x="208" y="308" width="184" height="34" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+        <!-- T Line -->
+        <rect x="260" y="308" width="10" height="34" fill="#ef4444" opacity="0.85" />
+        <text x="265" y="299" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">T선(검사선)</text>
+        <!-- C Line -->
+        <rect x="338" y="308" width="10" height="34" fill="#dc2626" opacity="0.85" />
+        <text x="343" y="299" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">C선(대조선)</text>
+
+        <rect x="392" y="308" width="68" height="34" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+        <text x="426" y="329" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">흡수 패드</text>
+
+        <!-- Sample droplet & flow arrow -->
+        <circle cx="80" cy="285" r="7" fill="#3b82f6" opacity="0.75" />
+        <line x1="80" y1="292" x2="80" y2="305" stroke="#2563eb" stroke-width="1.6" />
+        <text x="80" y="274" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">검체 점적</text>
+
+        <line x1="124" y1="357" x2="386" y2="357" stroke="#0f766e" stroke-width="2" />
+        <polygon points="390,357 381,353 381,361" fill="#0f766e" />
+        <text x="255" y="371" font-size="9.8" font-weight="700" text-anchor="middle" fill="#0f766e">모세관 현상에 의한 용액 이동 (항원–항체 특이적 결합)</text>
+
+        <!-- Mini sandwich labels -->
+        <text x="265" y="284" font-size="8.5" text-anchor="middle" fill="#64748b">항원 포획(샌드위치)</text>
+        <text x="343" y="284" font-size="8.5" text-anchor="middle" fill="#64748b">키트 정상 작동</text>
+
+        <!-- Result Interpretation Cards -->
+        <rect x="486" y="264" width="224" height="136" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" />
+        <text x="598" y="282" font-size="11" font-weight="700" text-anchor="middle" fill="#065f46">결과 판독 3유형</text>
+
+        <!-- Positive -->
+        <rect x="500" y="292" width="196" height="28" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <rect x="510" y="298" width="46" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+        <line x1="525" y1="299" x2="525" y2="313" stroke="#dc2626" stroke-width="3" />
+        <line x1="542" y1="299" x2="542" y2="313" stroke="#dc2626" stroke-width="3" />
+        <text x="566" y="310" font-size="10" font-weight="700" fill="#b91c1c">양성 (C·T 모두 발색)</text>
+
+        <!-- Negative -->
+        <rect x="500" y="326" width="196" height="28" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <rect x="510" y="332" width="46" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+        <line x1="542" y1="333" x2="542" y2="347" stroke="#dc2626" stroke-width="3" />
+        <text x="566" y="344" font-size="10" font-weight="700" fill="#1d4ed8">음성 (C선만 발색)</text>
+
+        <!-- Invalid -->
+        <rect x="500" y="360" width="196" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+        <rect x="510" y="366" width="46" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+        <line x1="525" y1="367" x2="525" y2="381" stroke="#dc2626" stroke-width="3" />
+        <text x="566" y="378" font-size="10" font-weight="700" fill="#475569">무효 (C선 미발색 → 재검사)</text>
+
+        <text x="251" y="399" font-size="10" text-anchor="middle" fill="#334155">핵심: 증폭 과정이 없어 빠르고 저렴하지만, 초기 바이러스 양이 적으면 위음성 가능</text>
+      </svg>
+      <div class="caption">RT-qPCR(핵산 지수 증폭 및 실시간 Ct값 측정)과 신속항원검사(면역크로마토그래피 T선·C선 발색)의 작동 원리 비교.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>감염병 3대 과학적 진단 기법 비교 (PCR vs 신속항원검사 vs 항체검사)</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>RT-qPCR (분자진단)</th>
+          <th>신속항원검사 (면역진단)</th>
+          <th>항체검사 (혈청진단)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>검출 표적</strong></td>
+          <td>병원체의 <strong>핵산(DNA/RNA)</strong></td>
+          <td>병원체 표면·내부 <strong>단백질(항원)</strong></td>
+          <td>숙주가 생성한 <strong>면역 항체(IgM·IgG)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>핵심 과학 원리</strong></td>
+          <td>염기 상보적 결합 + 온도 순환 DNA 지수 증폭(\(2^n\))</td>
+          <td>항원–항체 특이적 결합 + 모세관 면역크로마토그래피</td>
+          <td>항원–항체 특이적 결합(혈액 속 항체 포착)</td>
+        </tr>
+        <tr>
+          <td><strong>소요 시간·장비</strong></td>
+          <td>2~6시간 / 전문 열순환기·실험실 필수</td>
+          <td>약 15분 / 자가검사 키트로 현장 즉시 판독</td>
+          <td>15분~수 시간 / 소량 채혈 필요</td>
+        </tr>
+        <tr>
+          <td><strong>민감도·정확도</strong></td>
+          <td><strong>매우 높음</strong> (극미량 검출, 확진 표준)</td>
+          <td>중간 (바이러스 배출 정점기에 높음, 초기·말기 위음성 주의)</td>
+          <td>초기 감염 진단에 부적합 (항체 형성에 1~2주 소요)</td>
+        </tr>
+        <tr>
+          <td><strong>주요 활용 목적</strong></td>
+          <td>조기 확진, 무증상 감염 판별, 변이 유전자 분석</td>
+          <td>대규모 신속 선별, 자가 격리 판단</td>
+          <td>과거 감염 이력 조사, 백신 면역 형성 여부 확인</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>백신·치료제 개발과 집단면역의 원리</h2>
+    <p>
+      진단과 격리가 감염의 '확산 속도'를 늦추는 방패라면, <strong>백신(Vaccine)</strong>과 <strong>치료제</strong>는 질병 자체를 예방하고 치명률을 낮추는 창과 갑옷입니다.
+      인체의 방어 작용은 피부·점막·식세포가 병원체 종류를 가리지 않고 막아 내는 <strong>비특이적(선천) 면역</strong>과, 림프구(B세포·T세포)가 특정 항원을 정밀 인식해 항체를 만들고 <strong>기억 세포(Memory Cell)</strong>를 남기는 <strong>특이적(후천) 면역</strong>으로 구성됩니다.
+    </p>
+    <p>
+      <strong>백신</strong>은 질병을 일으키지 않을 정도로 약화시키거나 조각낸 병원체(또는 항원 설계도)를 미리 체내에 주입해 <strong>1차 면역 반응</strong>을 안전하게 유도함으로써 <strong>기억 세포</strong>를 형성해 두는 원리입니다.
+      이후 실제 병원체가 침입하면 기억 세포가 즉시 형질세포로 분화해 훨씬 빠르고 대량의 항체를 쏟아내는 <strong>2차 면역 반응</strong>을 일으켜 발병이나 중증화를 막습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>현대 백신 4대 플랫폼의 과학적 원리와 장단점 비교</caption>
+      <thead>
+        <tr>
+          <th>백신 플랫폼</th>
+          <th>체내 주입 성분 및 작동 원리</th>
+          <th>대표 사례</th>
+          <th>장점</th>
+          <th>한계 및 주의점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>약독화 생백신</strong></td>
+          <td>독성을 약화시킨 살아 있는 병원체 주입 → 약한 감염 모사</td>
+          <td>홍역·볼거리·풍진(MMR), 수두, BCG</td>
+          <td>강력하고 장기적인 면역 유도(소량·적은 접종 횟수)</td>
+          <td>면역저하자 접종 제한, 극히 드물게 병원성 복귀 위험</td>
+        </tr>
+        <tr>
+          <td><strong>불활성화 사백신</strong></td>
+          <td>열·화학물질로 죽인 병원체 주입 → 증식 불가</td>
+          <td>A형 간염, 소아마비(주사), 일부 독감 백신</td>
+          <td>안전성 높음, 냉장 보관 용이</td>
+          <td>생백신보다 면역 지속력 약해 추가 접종·면역증강제 필요</td>
+        </tr>
+        <tr>
+          <td><strong>재조합 단백질 백신</strong></td>
+          <td>유전자 재조합으로 만든 병원체 표면 항원 단백질만 정제 주입</td>
+          <td>B형 간염, 자궁경부암(HPV), 노바백스</td>
+          <td>병원체 자체가 없어 부작용 적고 안전함</td>
+          <td>항원 단백질 대량 생산·정제 공정 개발에 시간 소요</td>
+        </tr>
+        <tr>
+          <td><strong>mRNA·바이러스 벡터 백신</strong></td>
+          <td>항원 단백질의 유전 정보(mRNA를 지질나노입자 LNP에 포장) 전달 → <strong>우리 세포의 리보솜이 직접 항원 합성</strong>(중심원리!)</td>
+          <td>코로나19 mRNA 백신(화이자·모더나), 아스트라제네카(벡터)</td>
+          <td>염기서열만 알면 <strong>신속한 설계·변이 대응</strong> 가능</td>
+          <td>mRNA가 불안정해 초저온 보관(콜드체인) 필요</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>탐구·자료해석 예제 1 · 기초감염재생산수(\(R_0\)), 백신 접종률 및 RT-qPCR Ct값 정량 분석</strong>
+      <p><strong>[자료]</strong> 신종 호흡기 바이러스 X에 대해 역학조사팀과 진단검사실이 아래 자료를 확보하였다.</p>
+      <ul>
+        <li>바이러스 X의 기초감염재생산수는 \(R_0 = 4.0\)이다.</li>
+        <li>새로 개발된 mRNA 백신의 감염 예방 효능은 \(E = 80\%\ (0.8)\)이다.</li>
+        <li>같은 날 채취한 환자 A와 환자 B의 비인두 도말 검체를 RT-qPCR(이상적 증폭 효율 100%, 1사이클당 2배 증폭)로 검사한 결과, 환자 A는 \(\text{Ct} = 18\), 환자 B는 \(\text{Ct} = 28\)을 기록하였다. 한편 환자 B는 같은 날 시행한 신속항원검사에서 C선만 붉게 나타나고 T선은 나타나지 않았다.</li>
+      </ul>
+      <p><strong>[물음]</strong></p>
+      <ol>
+        <li>바이러스 X의 집단면역 임계치(\(p_c\))를 구하고, 효능 80% 백신만으로 집단면역에 도달하려면 전체 인구의 최소 몇 %가 접종해야 하는지 계산하시오.</li>
+        <li>환자 A의 검체에 들어 있는 초기 바이러스 RNA 농도는 환자 B의 몇 배인지 계산하시오.</li>
+        <li>환자 B의 RT-qPCR 결과(양성)와 신속항원검사 결과(음성)가 서로 다르게 나온 과학적 원인을 설명하시오.</li>
+      </ol>
+      <p><strong>[단계별 풀이]</strong></p>
+      <ol>
+        <li><strong>집단면역 임계치 및 최소 접종률 계산</strong>:
+          $$ p_c = 1 - \frac{1}{R_0} = 1 - \frac{1}{4.0} = 0.75\ (75\%) $$
+          백신 효능 \(E = 0.8\)을 고려하면 실질 면역 인구 비율은 \(p = E \cdot V\)이므로, \(0.8 V \ge 0.75\)를 만족해야 합니다.
+          $$ V_c = \frac{0.75}{0.8} = 0.9375 = \mathbf{93.75\%} $$
+          <em>(해석: 만약 \(R_0 = 6\), \(E = 0.8\)이라면 \(p_c \approx 83.3\%\), \(V_c = 83.3\% / 0.8 \approx 104.2\% &gt; 100\%\)가 되어 전 국민이 접종해도 백신만으로는 완전 차단이 불가능하므로 마스크·환기 등 비약물적 방역이 병행되어야 합니다!)</em>
+        </li>
+        <li><strong>Ct값 차이를 이용한 초기 바이러스 농도비 계산</strong>:
+          환자 A가 B보다 \(\Delta \text{Ct} = 28 - 18 = 10\)사이클 일찍 형광 역치에 도달했습니다.
+          1사이클당 2배씩 증폭되므로 초기 바이러스 농도비는 다음과 같습니다.
+          $$ \frac{N_{0,A}}{N_{0,B}} = 2^{28 - 18} = 2^{10} = \mathbf{1,024\text{배}} $$
+          따라서 환자 A의 초기 바이러스 농도가 환자 B보다 약 <strong>1,024배 높으며</strong>, 타인에 대한 전파력도 훨씬 강합니다.
+        </li>
+        <li><strong>진단 결과 불일치(위음성)의 과학적 원인</strong>:
+          환자 B의 신속항원검사에서 C선이 나타났으므로 키트 자체는 정상 작동했습니다. 그러나 신속항원검사는 핵산 증폭 과정 없이 검체 내 항원 단백질을 직접 결합·발색시키므로 일정 농도 이상의 바이러스가 필요합니다. 환자 B는 Ct=28로 체내 바이러스 농도가 낮아, \(2^{28}\)배(약 2억 7천만 배) 증폭을 거치는 RT-qPCR에서는 검출되었으나 신속항원검사의 검출 한계 미만이어서 <strong>위음성(거짓 음성)</strong>이 나타난 것입니다.
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · RT-qPCR(Ct값) vs 신속항원검사(C/T선) 및 mRNA 백신 중심원리 연계</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "코로나19 자가검사 키트(신속항원검사)는 15분 만에 결과가 나오는데, 왜 보건소 PCR 검사는 몇 시간이나 걸리면서도 최종 확진 기준으로 쓰일까?" ② "PCR 검사 결과지에서 환자 A는 Ct=17, 환자 B는 Ct=30이라고 적혀 있다. 숫자가 더 큰 환자 B의 몸에 바이러스가 더 많을까, 아니면 정반대일까?" ③ "mRNA 백신을 맞으면 우리 몸의 유전자(DNA)가 영구적으로 변형된다는 소문은 생명과학의 '중심원리'에 비추어 볼 때 사실일까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>Ct값이 클수록 바이러스 농도가 높다</em> → <strong>수능·내신 1순위 오답 함정!</strong> "Ct값은 <strong>복사기(2배 증폭 버튼)를 몇 번이나 눌러야 겨우 눈에 보일 만큼 쌓였는가</strong>"에 비유한다! 처음부터 바이러스가 바글바글하면(고농도) 18번만 복사해도 기준선을 넘지만(낮은 Ct), 바이러스가 몇 개 없으면(저농도) 28~30번이나 복사해야 겨우 보인다(높은 Ct)! ② <em>신속항원검사에서 C선에 빨간 줄이 떴으니 감염(양성)이다</em> → <strong>C(Control, 대조선)</strong>는 검체가 정상적으로 끝까지 흘러갔음을 보증하는 '정상 작동 확인선'이고, 실제 바이러스 항원 존재 여부는 <strong>T(Test, 검사선)</strong>다! C선이 안 뜨면 T선 유무와 상관없이 무조건 <strong>무효(재검사)</strong>임을 표와 그림으로 못 박는다. ③ <em>mRNA 백신이 핵 속 DNA로 들어가 유전자를 바꾼다</em> → 통합과학1 <a href="../integrated1/lifes.html">생명 시스템</a>의 <strong>중심원리(DNA → mRNA → 단백질)</strong>를 소환해 처방한다! 백신 mRNA는 세포핵 안으로 들어가지 않고 <strong>세포질의 리보솜</strong>에서 잠시 스파이크 단백질(항원)을 합성하는 '일회용 레시피'로 쓰인 뒤 수일 내 세포 효소에 의해 분해된다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>PCR = '분자 복사기' vs 신속항원검사 = '자석 낚싯대(열쇠-자물쇠)'</strong> 대비 판서: PCR은 95℃(지퍼 열기)–58℃(책갈피 프라이머 꽂기)–72℃(<em>Taq</em> 복사기 가동)의 3박자 순환으로 \(1 \to 2 \to 4 \to \dots \to 2^{30}\)배 불려 찾고, 신속항원검사는 거름종이 모세관 흐름 위에서 금가루 달린 항체가 항원을 샌드위치로 잡아 T선에 걸리게 한다. ② <strong>교실 간이 활동</strong>: 종이 크로마토그래피(사인펜 색소 분리)로 모세관 이동을 떠올리게 한 뒤, 학생들에게 4장의 가상 키트 그림(C+T, C만, T만, 없음)을 보여 주고 10초 안에 양성/음성/무효를 분류하게 한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 통합과학1 <em>생명 시스템(핵산 염기 상보적 결합 A-T, G-C · 단백질 합성 중심원리 · 효소의 최적 온도)</em>을 완벽히 복습하는 단원이며(왜 일반 인체 DNA 중합효소 대신 온천 세균 유래 내열성 <em>Taq</em> 효소를 쓰는지 효소 열변성과 연결!), 고2~3 생명과학 <em>생명공학 기술(PCR·전기영동)</em>로 직결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수능 문항에서는 ① <strong>PCR 각 온도 단계(변성·결합·신장)에서 일어나는 분자 사건 매칭</strong>, ② <strong>감염 초기–증상 발현기–회복기 시간축 그래프 위에서 PCR·항원·항체(IgM/IgG) 검출 구간 비교</strong>, ③ <strong>Ct값 차이를 \(2^{\Delta \text{Ct}}\) 배수로 환산하는 정량 문항</strong>이 핵심이다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 02. 빅데이터, 인공지능, 사물인터넷과 미래 과학기술 -->
+    <!-- ===================================================================== -->
+    <h1>빅데이터, 인공지능, 사물인터넷과 미래 과학기술</h1>
+
+    <p>
+      현대 과학 연구는 실험실 비커와 망원경 렌즈를 넘어, 지구 곳곳의 센서가 실시간으로 쏟아내는 방대한 데이터 속에서 인공지능이 숨겨진 패턴과 자연 법칙을 찾아내는 <strong>데이터 집약적 과학(제4의 패러다임)</strong> 시대로 진입했습니다.
+      <strong>사물인터넷(IoT)</strong>이 물리 세계의 감각 기관이라면, <strong>빅데이터</strong>는 기억 저장소이고, <strong>인공지능(AI)</strong>은 추론하는 두뇌이며, <strong>로봇·자율주행</strong>은 다시 물리 세계에 작용하는 손발에 해당합니다.
+    </p>
+
+    <h2>사물인터넷(IoT) 센서와 빅데이터의 수집·저장·분석(3V에서 5V로)</h2>
+    <p>
+      <strong>사물인터넷(IoT, Internet of Things)</strong>은 가전제품·자동차·농장·기상 관측소·웨어러블 기기 등 각종 사물에 <strong>센서(Sensor)</strong>와 통신 모듈을 내장해 인터넷으로 연결하고, 사람의 직접 개입 없이도 실시간으로 데이터를 주고받으며 자동 제어하는 기술 체계입니다.
+      모든 IoT 시스템은 물리적·화학적 자극을 전기 신호(전압·전류·저항 변화)로 바꾸는 <strong>트랜스듀서(센서)</strong>에서 출발하여 4단계 계층으로 작동합니다.
+    </p>
+    <ul>
+      <li><strong>감지 계층(Perception Layer)</strong>: 온도(서미스터)·습도·조도(광전 효과 포토다이오드)·압력(압전 소자)·가스(\(\text{CO}_2\)/미세먼지)·생체(심박·혈당) 센서가 자연계의 아날로그 신호를 측정해 디지털 데이터(ADC)로 변환합니다.</li>
+      <li><strong>네트워크 계층(Network Layer)</strong>: 수집된 데이터를 Wi-Fi, 블루투스, 5G 이동통신, 저전력 장거리 통신(LoRaWAN) 등을 통해 서버로 전송합니다.</li>
+      <li><strong>플랫폼·저장 계층(Storage &amp; Computing)</strong>: 대용량 클라우드 서버에 분산 저장하거나, 지연 시간을 줄이기 위해 현장 기기 가까이에서 즉시 연산하는 <strong>엣지 컴퓨팅(Edge Computing)</strong>을 수행합니다.</li>
+      <li><strong>응용 서비스 계층(Application Layer)</strong>: 스마트 홈, 스마트 시티 교통 제어, 지진·홍수 조기경보, 원격 헬스케어 등 사용자 맞춤형 서비스를 제공합니다.</li>
+    </ul>
+
+    <p>
+      IoT 센서, 인공위성, 유전체 해독기, 거대 입자가속기(LHC), SNS 등에서 폭발적으로 생성되어 기존 데이터베이스 도구로는 처리하기 어려운 초거대 데이터를 <strong>빅데이터(Big Data)</strong>라 부릅니다.
+      빅데이터는 전통적인 <strong>3V</strong> 특성에서 출발하여, 과학적·산업적 활용 신뢰도를 포함하는 <strong>5V</strong> 특성으로 확장됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>빅데이터의 핵심 특성 5V(기본 3V + 확장 2V)와 과학·일상 사례</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>특성 (영문)</th>
+          <th>핵심 의미</th>
+          <th>과학·사회 활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="3"><strong>기본 3V</strong></td>
+          <td><strong>규모 (Volume)</strong></td>
+          <td>테라바이트(TB)·페타바이트(PB)·제타바이트(ZB) 단위의 방대한 데이터 양</td>
+          <td>제임스 웹 우주망원경 영상, 전 지구 기상 관측·위성 아카이브, 인간 유전체 데이터베이스</td>
+        </tr>
+        <tr>
+          <td><strong>속도 (Velocity)</strong></td>
+          <td>데이터가 실시간(밀리초~초 단위)으로 생성·수집·분석되는 빠른 유입 및 처리 속도</td>
+          <td>지진파 조기경보(P파 감지 후 수 초 내 경보), 자율주행 센서 스트리밍, 실시간 교통 흐름 제어</td>
+        </tr>
+        <tr>
+          <td><strong>다양성 (Variety)</strong></td>
+          <td>표 형태의 <strong>정형 데이터</strong>뿐 아니라 텍스트·영상·음성·센서 파형 등 <strong>비정형·반정형 데이터</strong> 혼재</td>
+          <td>의료 MRI 영상(비정형) + 혈액검사 수치(정형) + 진료 기록(텍스트) 통합 분석</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>확장 2V</strong></td>
+          <td><strong>정확성·신뢰성 (Veracity)</strong></td>
+          <td>센서 오작동·결측치·이상치·허위정보(노이즈)를 걸러낸 데이터의 품질과 타당성</td>
+          <td>고장 난 미세먼지 센서 이상값 제거, 편향 없는 임상시험 표본 확보(전처리 필수!)</td>
+        </tr>
+        <tr>
+          <td><strong>가치 (Value)</strong></td>
+          <td>단순 축적을 넘어 분석을 통해 새로운 과학적 통찰·예측·사회적 효용을 창출하는 능력</td>
+          <td>감염병 유행 조기 예측, 신약 후보 물질 도출, 도시 전력 수요 최적화로 탄소 감축</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>데이터 과학의 핵심 경계 · 상관관계(Correlation)는 인과관계(Causation)가 아니다!</strong>
+      <p>
+        빅데이터 분석에서 흔히 빠지는 치명적 함정은 두 변수 A와 B가 함께 증가한다는 통계적 <strong>상관관계</strong>를 보고 곧바로 "A가 B의 원인이다"라는 <strong>인과관계</strong>로 단정하는 오류입니다.
+        예를 들어 여름철에 <strong>아이스크림 판매량</strong>과 <strong>해수욕장 익사 사고 건수</strong>는 매우 강한 양(+)의 상관관계를 보이지만, 아이스크림이 익사를 유발하는 것이 아니라 <strong>높은 기온(여름)</strong>이라는 숨겨진 제3의 <strong>교란 변수(Confounding Variable)</strong>가 둘 다를 동시에 증가시킨 것입니다.
+        따라서 빅데이터와 AI가 발견한 패턴은 반드시 <strong>과학적 가설 설정 → 대조 실험·물리/생물학적 기작 검증</strong>을 거쳐야 진정한 과학 지식으로 인정받습니다.
+      </p>
+    </div>
+
+    <h2>기계학습·딥러닝의 작동 원리와 첨단 과학 연구 혁신</h2>
+    <p>
+      <strong>인공지능(AI)</strong>은 인간의 인지·추론·학습 능력을 컴퓨터로 구현하는 가장 넓은 개념입니다.
+      그 하위 분야인 <strong>기계학습(Machine Learning)</strong>은 사람이 모든 판단 규칙(if–else)을 일일이 코딩하는 대신, 컴퓨터가 대량의 데이터로부터 스스로 규칙(함수)을 찾아내도록 하는 방법론입니다.
+      더 나아가 뇌의 뉴런 연결망을 모방한 <strong>인공신경망(ANN)</strong>을 여러 은닉층(Hidden Layer)으로 깊게 쌓아 영상·음성·분자 구조처럼 복잡한 비정형 특징까지 스스로 추출하는 기술이 <strong>딥러닝(Deep Learning)</strong>입니다(\(\text{인공지능} \supset \text{기계학습} \supset \text{딥러닝}\)).
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>기계학습의 3대 학습 패러다임 비교</caption>
+      <thead>
+        <tr>
+          <th>학습 유형</th>
+          <th>정답(레이블) 유무</th>
+          <th>핵심 작동 원리</th>
+          <th>대표 문제 유형 및 과학·기술 적용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>지도학습<br>(Supervised)</strong></td>
+          <td><strong>있음</strong> (입력 \(x\)와 정답 \(y\) 쌍 제공)</td>
+          <td>예측값 \(\hat{y}\)과 실제 정답 \(y\)의 오차(손실)를 최소화하도록 모델 매개변수 조정</td>
+          <td><strong>분류</strong>(암 조직 영상 판독, 스팸 필터, 은하 형태 분류) · <strong>회귀</strong>(기온·전력 수요·단백질 결합력 예측)</td>
+        </tr>
+        <tr>
+          <td><strong>비지도학습<br>(Unsupervised)</strong></td>
+          <td><strong>없음</strong> (입력 \(x\)만 제공)</td>
+          <td>정답 없이 데이터 자체의 유사도·밀도·잠재 구조를 스스로 탐색하여 묶거나 압축</td>
+          <td><strong>군집화</strong>(단일세포 유전자 발현 유사 세포군 분류, 이상 징후 탐지) · <strong>차원 축소</strong>(고차원 스펙트럼 시각화)</td>
+        </tr>
+        <tr>
+          <td><strong>강화학습<br>(Reinforcement)</strong></td>
+          <td>정답 대신 <strong>보상(Reward)</strong> 제공</td>
+          <td>에이전트가 환경과 상호작용하며 시행착오를 통해 누적 보상을 최대화하는 행동 정책 학습</td>
+          <td>알파고(바둑), 핵융합 토카막 플라스마 자기장 실시간 제어, 로봇 보행·자율주행 경로 최적화</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>인공뉴런(퍼셉트론)과 딥러닝 '학습'의 수학적 직관</strong>
+      <p>
+        딥러닝이 데이터를 "학습한다"는 말은 마법이 아니라, 입력 특성 \(x_1, x_2, \dots, x_n\)에 각각의 중요도인 <strong>가중치(\(w_i\))</strong>와 편향(\(b\))을 곱해 더한 뒤 비선형 활성화 함수 \(\sigma\)를 통과시켜 예측값 \(\hat{y}\)을 내놓고,
+        정답 \(y\)와의 오차를 재는 <strong>손실 함수 \(L\)</strong>이 가장 작아지는 내리막 방향(기울기 반대 방향)으로 가중치를 수만~수억 번 미세 조정하는 <strong>경사하강법(Gradient Descent)</strong>입니다.
+      </p>
+      $$ z = \sum_{i=1}^{n} w_i x_i + b, \qquad \hat{y} = \sigma(z), \qquad w_{\text{new}} = w_{\text{old}} - \eta \frac{\partial L}{\partial w} $$
+      <p>
+        여기서 \(\eta\)는 한 번에 이동하는 보폭인 <strong>학습률(Learning Rate)</strong>입니다.
+        학습 데이터에만 지나치게 맞춰져 새로운 데이터에서 예측력이 떨어지는 현상을 <strong>과적합(Overfitting)</strong>이라 하며, 이를 막기 위해 훈련 데이터와 별도로 <strong>검증·테스트 데이터</strong>로 일반화 성능을 평가합니다.
+      </p>
+    </div>
+
+    <h3>인공지능이 바꾼 현대 과학 연구 4대 혁신 사례</h3>
+    <table class="striped all-td-left">
+      <caption>기계학습·딥러닝의 핵심 과학 분야별 혁신 사례</caption>
+      <thead>
+        <tr>
+          <th>과학 분야</th>
+          <th>기존 연구의 병목(한계)</th>
+          <th>AI·딥러닝의 과학적 돌파구</th>
+          <th>대표 성과 및 의의</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>구조생물학<br>(단백질 접힘)</strong></td>
+          <td>아미노산 서열에서 3차원 단백질 구조를 밝히려면 X선 결정학·Cryo-EM 실험에 수개월~수년 소요</td>
+          <td>진화적 다중서열정렬과 기하 딥러닝으로 <strong>아미노산 서열만으로 3D 입체구조를 원자 단위 정확도로 예측</strong></td>
+          <td><strong>AlphaFold 2·3</strong> (2024 노벨 화학상): 알려진 2억 개 이상 단백질 구조 데이터베이스 공개, 생명과학 연구 가속</td>
+        </tr>
+        <tr>
+          <td><strong>신약 후보 물질 탐색</strong></td>
+          <td>신약 1종 개발에 평균 10~15년, 막대한 비용 소요(수만 개 후보 물질을 실험실 합성·시험)</td>
+          <td>표적 단백질과 결합할 분자 구조를 생성 AI로 설계하고 독성·흡수율(ADMET)을 가상 선별</td>
+          <td>전임상 후보 도출 기간을 수년에서 수개월로 단축, 희귀질환·항생제 내성 대응 신물질 발굴</td>
+        </tr>
+        <tr>
+          <td><strong>기상·기후 예측</strong></td>
+          <td>대기 유체역학 편미분 방정식을 격자별로 계산하는 수치예보 모델은 막대한 슈퍼컴퓨터 시간·전력 소모</td>
+          <td>수십 년간의 재분석 기상 빅데이터를 그래프 신경망(GNN) 등으로 학습해 초고속 대기 상태 예측</td>
+          <td><strong>GraphCast·FourCastNet</strong> 등: 10일 중기 예보·태풍 경로·극한 호우 예측을 수 분 내 고해상도로 산출</td>
+        </tr>
+        <tr>
+          <td><strong>천문학·우주 영상 분석</strong></td>
+          <td>대형 망원경이 하룻밤에 테라바이트급 은하·별빛 영상을 생산해 인간 천문학자가 전수 판독 불가</td>
+          <td>합성곱 신경망(CNN)으로 미세한 광도 주기 감소를 포착하고 희소한 전파 간섭 데이터에서 영상 복원</td>
+          <td>케플러·TESS 망원경 데이터에서 <strong>신규 외계행성(통과법)</strong> 자동 탐지, <strong>사건지평선망원경(EHT)</strong> 블랙홀 영상 정밀화</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>로봇과 자율주행의 인지–판단–제어 루프</h2>
+    <p>
+      자율주행 자동차, 산업용 협동 로봇, 재난 구조 드론처럼 물리 공간에서 스스로 행동하는 지능형 시스템은 모두 <strong>인지(Perception) → 판단(Decision) → 제어(Control)</strong>의 3단계 실시간 폐루프(Closed-loop)를 초당 수십 회 이상 반복합니다.
+      특히 자율주행에서 단일 센서에만 의존하면 안개·역광·사각지대에서 치명적 오류가 발생하므로, 서로 물리적 원리가 다른 여러 센서의 장점을 결합하는 <strong>센서 융합(Sensor Fusion)</strong>이 핵심입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 375" width="740" height="375" role="img" aria-label="IoT 빅데이터 AI 과학 연구 파이프라인과 자율주행 인지 판단 제어 폐루프 도식">
+        <rect x="0" y="0" width="740" height="375" rx="8" fill="#ffffff" />
+        <text x="370" y="25" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">IoT–빅데이터–AI 과학 연구 파이프라인과 자율주행·로봇의 인지–판단–제어 루프</text>
+
+        <!-- TOP PANEL: Science Pipeline -->
+        <rect x="18" y="38" width="704" height="170" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="32" y="58" font-size="12" font-weight="700" fill="#1e3a8a">(가) 데이터 집약적 첨단 과학 연구 파이프라인 (IoT → 빅데이터 → AI → 과학 발견)</text>
+
+        <!-- Stage 1 -->
+        <rect x="30" y="72" width="146" height="90" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" />
+        <text x="103" y="92" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">1. 데이터 수집 (IoT)</text>
+        <text x="103" y="111" font-size="9.5" text-anchor="middle" fill="#334155">기상·바이오·광학·위성 센서</text>
+        <text x="103" y="126" font-size="9.5" text-anchor="middle" fill="#334155">물리·화학량 → 전기 신호</text>
+        <text x="103" y="146" font-size="9" font-weight="700" text-anchor="middle" fill="#2563eb">실시간 아날로그→디지털</text>
+
+        <line x1="176" y1="117" x2="196" y2="117" stroke="#475569" stroke-width="2" />
+        <polygon points="200,117 191,112 191,122" fill="#475569" />
+
+        <!-- Stage 2 -->
+        <rect x="202" y="72" width="152" height="90" rx="7" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.4" />
+        <text x="278" y="92" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">2. 빅데이터 저장·전처리</text>
+        <text x="278" y="111" font-size="9.5" text-anchor="middle" fill="#334155">5V(규모·속도·다양·정확·가치)</text>
+        <text x="278" y="126" font-size="9.5" text-anchor="middle" fill="#334155">결측치·이상치·노이즈 정제</text>
+        <text x="278" y="146" font-size="9" font-weight="700" text-anchor="middle" fill="#15803d">클라우드 · 엣지 컴퓨팅</text>
+
+        <line x1="354" y1="117" x2="374" y2="117" stroke="#475569" stroke-width="2" />
+        <polygon points="378,117 369,112 369,122" fill="#475569" />
+
+        <!-- Stage 3 -->
+        <rect x="380" y="72" width="154" height="90" rx="7" fill="#faf5ff" stroke="#a855f7" stroke-width="1.4" />
+        <text x="457" y="92" font-size="11" font-weight="700" text-anchor="middle" fill="#6b21a8">3. AI·딥러닝 학습</text>
+        <text x="457" y="111" font-size="9.5" text-anchor="middle" fill="#334155">지도 · 비지도 · 강화학습</text>
+        <text x="457" y="126" font-size="9.5" text-anchor="middle" fill="#334155">오차 최소화 가중치(w) 갱신</text>
+        <text x="457" y="146" font-size="9" font-weight="700" text-anchor="middle" fill="#7e22ce">과적합 방지·교차 검증</text>
+
+        <line x1="534" y1="117" x2="554" y2="117" stroke="#475569" stroke-width="2" />
+        <polygon points="558,117 549,112 549,122" fill="#475569" />
+
+        <!-- Stage 4 -->
+        <rect x="560" y="72" width="150" height="90" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4" />
+        <text x="635" y="92" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">4. 과학 발견·예측</text>
+        <text x="635" y="111" font-size="9.5" text-anchor="middle" fill="#334155">AlphaFold 단백질 3D 구조</text>
+        <text x="635" y="126" font-size="9.5" text-anchor="middle" fill="#334155">신약 탐색 · 초고속 기상예보</text>
+        <text x="635" y="146" font-size="9" font-weight="700" text-anchor="middle" fill="#d97706">천문·외계행성 영상 분석</text>
+
+        <!-- Feedback Loop Top -->
+        <path d="M 635 162 L 635 190 L 103 190 L 103 166" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,3" />
+        <polygon points="103,163 99,171 107,171" fill="#64748b" />
+        <rect x="242" y="179" width="256" height="20" rx="4" fill="#f8fafc" />
+        <text x="370" y="193" font-size="9.8" font-weight="700" text-anchor="middle" fill="#475569">실험·관측으로 인과 검증 후 모델 재학습 피드백</text>
+
+        <!-- BOTTOM PANEL: Autonomous Driving Loop -->
+        <rect x="18" y="220" width="704" height="142" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="32" y="240" font-size="12" font-weight="700" fill="#0f766e">(나) 자율주행·로봇의 실시간 인지–판단–제어 폐루프 (Closed-Loop Control)</text>
+
+        <!-- Perception -->
+        <rect x="36" y="253" width="202" height="72" rx="7" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5" />
+        <text x="137" y="272" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0e7490">① 인지 (Perception)</text>
+        <text x="137" y="290" font-size="9.5" text-anchor="middle" fill="#334155">카메라(색·표지) + LiDAR(3D 거리)</text>
+        <text x="137" y="305" font-size="9.5" text-anchor="middle" fill="#334155">+ Radar(상대속도·악천후) 센서 융합</text>
+
+        <line x1="238" y1="289" x2="266" y2="289" stroke="#0f766e" stroke-width="2.2" />
+        <polygon points="270,289 261,284 261,294" fill="#0f766e" />
+
+        <!-- Decision -->
+        <rect x="272" y="253" width="200" height="72" rx="7" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5" />
+        <text x="372" y="272" font-size="11.5" font-weight="700" text-anchor="middle" fill="#3730a3">② 판단 (Decision · AI)</text>
+        <text x="372" y="290" font-size="9.5" text-anchor="middle" fill="#334155">보행자·차량 인식 및 궤적 예측</text>
+        <text x="372" y="305" font-size="9.5" text-anchor="middle" fill="#334155">안전 경로 계획·충돌 회피 의사결정</text>
+
+        <line x1="472" y1="289" x2="500" y2="289" stroke="#0f766e" stroke-width="2.2" />
+        <polygon points="504,289 495,284 495,294" fill="#0f766e" />
+
+        <!-- Control -->
+        <rect x="506" y="253" width="198" height="72" rx="7" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
+        <text x="605" y="272" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">③ 제어 (Control · 구동)</text>
+        <text x="605" y="290" font-size="9.5" text-anchor="middle" fill="#334155">조향(핸들) · 제동(브레이크)</text>
+        <text x="605" y="305" font-size="9.5" text-anchor="middle" fill="#334155">가속 모터 액추에이터 정밀 작동</text>
+
+        <!-- Closed Loop Feedback Bottom -->
+        <path d="M 605 325 L 605 348 L 137 348 L 137 329" fill="none" stroke="#0f766e" stroke-width="1.8" />
+        <polygon points="137,326 133,334 141,334" fill="#0f766e" />
+        <rect x="230" y="337" width="280" height="19" rx="4" fill="#f8fafc" />
+        <text x="370" y="350" font-size="9.8" font-weight="700" text-anchor="middle" fill="#0f766e">주행 결과로 변한 도로 환경을 실시간 재인지 (초당 수십 회)</text>
+      </svg>
+      <div class="caption">IoT–빅데이터–AI로 이어지는 현대 과학 연구 파이프라인과 자율주행·로봇의 인지–판단–제어 실시간 피드백 루프.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>자율주행 핵심 4대 센서의 물리 원리와 상호 보완(센서 융합) 특성 비교</caption>
+      <thead>
+        <tr>
+          <th>센서 종류</th>
+          <th>사용 파동·물리 원리</th>
+          <th>핵심 강점</th>
+          <th>물리적 한계(취약점)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>카메라 (RGB 광학)</strong></td>
+          <td>가시광선 수동 수광 + 딥러닝 영상 인식</td>
+          <td>신호등 색상, 차선, 도로 표지판 글자, 보행자 자세 판독에 독보적; 저렴함</td>
+          <td>야간 저조도·터널 역광·폭우에 취약; 단일 카메라는 정밀 거리 측정 한계</td>
+        </tr>
+        <tr>
+          <td><strong>라이다 (LiDAR)</strong></td>
+          <td>근적외선 레이저 펄스 비행시간(ToF, \(d = \frac{c\Delta t}{2}\))</td>
+          <td>파장이 매우 짧아(약 \(905\sim 1550\text{ nm}\)) 수 cm급 고정밀 3D 점군(Point Cloud) 지도 생성</td>
+          <td>폭우·짙은 안개·눈 입자에 레이저가 산란·감쇠됨; 색상 판독 불가; 상대적 고비용</td>
+        </tr>
+        <tr>
+          <td><strong>레이더 (Radar)</strong></td>
+          <td>밀리미터파(전파, \(77\text{ GHz}\)) 반사 및 도플러 효과</td>
+          <td>파장이 길어(약 \(4\text{ mm}\)) <strong>비·안개·야간을 투과</strong>; 도플러 편이로 상대 속도 정밀 측정</td>
+          <td>공간 해상도가 낮아 작은 정지 물체나 보행자 윤곽 정밀 구분이 어려움</td>
+        </tr>
+        <tr>
+          <td><strong>초음파 센서</strong></td>
+          <td>가청 주파수 이상의 음파(\(&gt;20\text{ kHz}\)) 왕복 시간</td>
+          <td>저렴하고 투명 유리벽 등 근거리(\(0.2\sim 5\text{ m}\)) 장애물 감지에 유리(자동 주차)</td>
+          <td>전달 속도가 느리고(음속 약 \(340\text{ m/s}\)) 장거리·고속 주행 감지 불가</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>물리 원리 연계 · 왜 센서 융합(Sensor Fusion)이 파동 물리학적으로 필수인가?</strong>
+      <p>
+        전자기파는 <strong>파장이 짧을수록</strong> 회절이 적어 세밀한 물체의 윤곽을 또렷하게 구별하는 <strong>분해능(해상도)이 높아지지만</strong>, 공기 중의 빗방울·안개 입자에 부딪혀 쉽게 산란·흡수됩니다(카메라·라이다의 장단점).
+        반면 <strong>파장이 길수록</strong> 빗방울이나 안개를 회절하며 잘 통과하는 <strong>투과력이 뛰어나지만</strong> 세밀한 형상 분해능은 낮아집니다(밀리미터파 레이더의 장단점).
+        즉, 단일 전자기파 대역으로는 '높은 해상도'와 '전천후 투과력'을 동시에 극대화할 수 없으므로, 자율주행은 서로 다른 파장 대역의 센서를 결합하는 <strong>센서 융합</strong>으로 안전성을 확보합니다.
+      </p>
+      <p>
+        참고로 미국자동차공학회(SAE)는 자율주행 자동화 수준을 <strong>레벨 0(비자동화) ~ 레벨 5(완전 자동화)</strong>로 구분하며, 운전 주체와 사고 책임의 결정적 경계는 <strong>레벨 2(부분 자동화: 운전자가 상시 전방 주시 및 책임)</strong>와 <strong>레벨 3(조건부 자동화: 지정 구간에서 시스템이 주행·감시, 비상 요청 시 운전자 개입)</strong> 사이입니다.
+      </p>
+    </div>
+
+    <div class="example-box">
+      <strong>탐구·자료해석 예제 2 · 자율주행 LiDAR 거리 계산, 센서 융합 판단 및 AI 진단 모델 성능 해석</strong>
+      <p><strong>[문제 A] 자율주행 센서 정량·상황 분석</strong><br>
+        자율주행 차량의 라이다(LiDAR) 센서가 전방으로 레이저 펄스를 발사한 뒤 전방 차량에 반사되어 돌아오기까지 걸린 시간(왕복 시간)이 \(\Delta t = 4.0 \times 10^{-7}\text{ s}\ (400\text{ ns})\)로 측정되었다. (단, 공기 중 빛의 속력은 \(c = 3.0 \times 10^8\text{ m/s}\)이다.)</p>
+      <ol>
+        <li>전방 차량까지의 거리 \(d\)를 구하시오.</li>
+        <li>갑자기 짙은 안개와 폭우가 쏟아질 때, 카메라·라이다·밀리미터파 레이더 중 전방 차량의 거리와 상대 속도를 가장 안정적으로 유지할 수 있는 센서와 그 물리적 이유를 서술하시오.</li>
+      </ol>
+      <p><strong>[문제 B] 감염병 선별 AI 모델의 혼동행렬(Confusion Matrix) 자료 해석</strong><br>
+        흉부 X선 영상으로 폐렴 환자를 자동 선별하는 AI 모델 A와 B를 실제 환자 100명, 정상인 900명(총 1,000명)에 대해 시험한 결과는 다음과 같다.</p>
+      <ul>
+        <li><strong>모델 A</strong>: 실제 환자 100명 중 96명을 양성으로 판정(4명 놓침 = 위음성 FN 4), 정상인 900명 중 144명을 양성으로 오판(위양성 FP 144).</li>
+        <li><strong>모델 B</strong>: 실제 환자 100명 중 60명을 양성으로 판정(40명 놓침 = 위음성 FN 40), 정상인 900명 중 6명을 양성으로 오판(위양성 FP 6).</li>
+      </ul>
+      <p>두 모델의 <strong>정확도(Accuracy)</strong>와 <strong>재현율(민감도, Recall)</strong>을 각각 계산하고, 1차 응급 선별 검사에 어느 모델이 더 적합한지 근거를 들어 설명하시오.</p>
+
+      <p><strong>[단계별 풀이]</strong></p>
+      <ul>
+        <li><strong>문제 A 풀이</strong>:
+          <ol>
+            <li>레이저 펄스는 차량까지 갔다가 <strong>왕복(\(2d\))</strong>하므로 거리는 다음과 같습니다.
+              $$ d = \frac{c \cdot \Delta t}{2} = \frac{(3.0 \times 10^8\text{ m/s}) \times (4.0 \times 10^{-7}\text{ s})}{2} = \frac{120\text{ m}}{2} = \mathbf{60\text{ m}} $$
+            </li>
+            <li><strong>밀리미터파 레이더(Radar)</strong>가 가장 안정적입니다. 카메라(가시광선)와 라이다(근적외선)는 파장이 수백 \(\text{nm}\)~약 \(1\ \mu\text{m}\)로 매우 짧아 안개·빗방울에 의해 심하게 산란되지만, 밀리미터파 레이더는 파장이 수 \(\text{mm}\)로 길어 악천후를 잘 투과하며 반사파의 도플러 편이를 이용해 상대 속도까지 직접 측정할 수 있기 때문입니다.</li>
+          </ol>
+        </li>
+        <li><strong>문제 B 풀이</strong>:
+          <ul>
+            <li><strong>모델 A</strong>: 전체 정확도 \(= \frac{96 + (900 - 144)}{1000} = \frac{852}{1000} = \mathbf{85.2\%}\), 재현율(민감도) \(= \frac{96}{100} = \mathbf{96.0\%}\).</li>
+            <li><strong>모델 B</strong>: 전체 정확도 \(= \frac{60 + (900 - 6)}{1000} = \frac{954}{1000} = \mathbf{95.4\%}\), 재현율(민감도) \(= \frac{60}{100} = \mathbf{60.0\%}\).</li>
+            <li><strong>결론</strong>: 단순 전체 정확도는 모델 B(95.4%)가 더 높아 보이지만, 이는 정상인이 압도적으로 많은 <strong>데이터 불균형</strong> 때문에 생긴 착시입니다! 모델 B는 실제 폐렴 환자 100명 중 40명을 정상으로 놓치므로(위음성 치명적), 1차 선별 검사에서는 <strong>재현율(민감도)이 96.0%로 월등히 높은 모델 A</strong>로 환자를 빠짐없이 가려낸 뒤 2차 정밀 검사로 위양성을 걸러내는 전략이 의학적으로 타당합니다.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 빅데이터 5V, 기계학습·딥러닝(AlphaFold) 및 자율주행 센서 융합 수업 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "스마트폰 지도가 지금 이 순간 어느 도로가 막히는지 어떻게 귀신같이 알아맞힐까? 눈에 보이지 않는 어떤 센서와 데이터가 연결되어 있을까?" ② "통계 분석 결과 '아이스크림이 많이 팔린 날일수록 해수욕장 익사 사고가 많다'는 뚜렷한 그래프가 나왔다. 이 데이터를 근거로 해수욕장에서 아이스크림 판매를 금지하면 익사 사고가 줄어들까?" ③ "자율주행 자동차에 가장 비싼 라이다(LiDAR) 센서 하나만 달지 않고, 굳이 카메라·레이더·초음파를 주렁주렁 함께 다는 물리학적 이유는 무엇일까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>인공지능(AI)은 사람처럼 스스로 의식과 감정을 가지고 '이해'하며, 데이터만 많이 넣으면 무조건 100% 정확해진다</em> → AI의 학습은 의식적 이해가 아니라 <strong>데이터 패턴에 맞춰 가중치(\(w\))의 손실 오차를 줄이는 수학적 최적화</strong>임을 강조한다! 따라서 <strong>편향되거나 오류가 섞인 데이터(Garbage In, Garbage Out)</strong>를 넣으면 AI도 편향된 오답을 학습하며, 훈련 데이터만 달달 외워 새 문제에 약해지는 <strong>과적합(Overfitting)</strong>과 그럴듯한 거짓말을 지어내는 <strong>환각(Hallucination)</strong> 한계를 반드시 짚는다. ② <em>전체 정확도(Accuracy) 95%인 AI 모델은 언제나 85%인 모델보다 우수하다</em> → 예제 2-B의 <strong>데이터 불균형 착시</strong>(정상인 99% 집단에서 무조건 "정상!"만 외치는 바보 AI도 정확도가 99%가 된다!)를 칠판에 즉석 시연하면 학생들이 정밀도·재현율과 과학적 데이터 해석의 중요성을 단번에 깨닫는다. ③ <em>라이다(LiDAR)와 레이더(Radar)는 이름만 다르고 같은 전파 센서다</em> → <strong>LiDAR = Light(빛·레이저, 고해상도 3D, 안개 취약)</strong> vs <strong>Radar = Radio(전파, 악천후 투과·속도 측정, 저해상도)</strong>를 영문 어원(Light vs Radio)과 전자기파 스펙트럼 파장 차이로 명쾌히 구분한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>인체–첨단기술 1:1 대응 판서</strong>: <code>눈·귀·피부(감각기) = IoT 센서</code>, <code>기억 창고 = 빅데이터(5V)</code>, <code>대뇌 추론 = 인공지능(딥러닝)</code>, <code>근육·팔다리 = 로봇·자율주행 액추에이터</code>. ② <strong>교실 5분 실습(티처블 머신 또는 손 계산 퍼셉트론)</strong>: 웹 기반 이미지 분류기(Teachable Machine)로 가위·바위·보 또는 정상 잎/병든 잎을 학습시켜 조명·배경이 달라질 때 인식률이 어떻게 떨어지는지(데이터 다양성·편향·과적합!) 직접 체험시키면 수업 몰입도가 최고조에 이른다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2·중3 <a href="../../middle/third/nervous.html">자극과 반응</a>(감각기→중추→운동기 반사/반응 경로), 통합과학1 <a href="../integrated1/lifes.html">생명 시스템</a>(단백질 아미노산 서열과 입체 구조 → AlphaFold 연계!), 물리학 전자기파 스펙트럼과 직결되며, 고2~3 <em>인공지능 기초·데이터 과학</em> 선택과목의 토대가 된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수능 자료해석에서는 ① <strong>빅데이터 5V 사례 매칭(특히 정형 vs 비정형 데이터 구분)</strong>, ② <strong>지도/비지도/강화학습 구분</strong>, ③ <strong>자율주행 LiDAR 왕복 거리 계산(\(\frac{1}{2}\) 누락 주의!) 및 악천후 시 센서 융합 판단</strong>, ④ <strong>상관관계와 인과관계 구분(교란 변수 찾기)</strong>이 핵심 평가 요소다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 03. 과학기술의 혜택과 윤리적·사회적 쟁점 -->
+    <!-- ===================================================================== -->
+    <h1>과학기술의 혜택과 윤리적·사회적 쟁점</h1>
+
+    <p>
+      과학기술은 평균 수명을 두 배 이상 늘리고, 기아와 감염병을 통제하며, 시공간을 초월한 지식 연결을 가능하게 했습니다.
+      그러나 같은 핵물리학 지식이 원자력 발전소와 핵무기로 갈라졌듯, 모든 첨단 과학기술은 인류에게 거대한 혜택을 주는 동시에 예기치 못한 위험·불평등·윤리적 갈등을 동반하는 <strong>양면성(이중 용도, Dual-use)</strong>을 지닙니다.
+      따라서 미래 사회의 과학자와 시민에게는 "기술적으로 할 수 있는가(Can we?)"를 넘어 <strong>"윤리적·사회적으로 해도 되는가, 어떻게 통제할 것인가(Should we?)"</strong>를 판단하는 역량이 필수입니다.
+    </p>
+
+    <h2>첨단 과학기술 발전의 양면성과 핵심 과학 관련 사회적 쟁점(SSI)</h2>
+    <p>
+      과학기술의 발전 과정에서 과학적 사실만으로는 단 하나의 정답을 내릴 수 없고 윤리적·법적·경제적 가치 판단이 충돌하는 문제를 <strong>과학 관련 사회적 쟁점(SSI, Socio-Scientific Issues)</strong>이라고 합니다.
+      통합과학2에서 반드시 짚어야 할 5대 핵심 SSI의 혜택과 쟁점은 다음과 같습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>현대 첨단 과학기술 5대 분야의 혜택과 윤리적·사회적 쟁점 비교</caption>
+      <thead>
+        <tr>
+          <th>첨단 과학기술</th>
+          <th>기대되는 혜택 (유용성)</th>
+          <th>핵심 윤리적·사회적·법적 쟁점</th>
+          <th>과학적·사회적 안전장치 및 경계선</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>유전자 가위<br>(CRISPR-Cas9)</strong></td>
+          <td>겸상적혈구빈혈 등 난치성 유전질환 치료, 병충해·가뭄 저항성 작물 육종, 말라리아 매개 모기 억제</td>
+          <td><strong>생식세포·배아 편집</strong> 시 변형이 후손에게 영구 유전(비가역성!), 표적 외 부위 절단(오프타깃 돌연변이), 맞춤형 아기(우생학) 및 빈부 유전 격차</td>
+          <td><strong>체세포 치료(당대 한정)</strong>는 엄격한 임상 승인 하에 허용하되, <strong>인간 배아·생식세포 유전자 편집</strong>은 국제적 모라토리엄(금지·규제) 유지</td>
+        </tr>
+        <tr>
+          <td><strong>인공지능 편향·딥페이크</strong></td>
+          <td>질병 조기 진단, 개인 맞춤형 교육·번역, 창작 보조, 위험 노동 자동화</td>
+          <td>편향된 과거 데이터 학습으로 성별·인종·연령 차별 증폭, 딥페이크 허위 영상으로 사기·선거 조작·인권 침해, 저작권 분쟁, 블랙박스 판단 불투명성</td>
+          <td>AI 기본법·워터마크(생성물 표시 의무), 학습 데이터 편향 감사, 판단 근거를 제시하는 <strong>설명 가능한 AI(XAI)</strong> 개발</td>
+        </tr>
+        <tr>
+          <td><strong>개인정보·빅데이터 감시</strong></td>
+          <td>감염병 확진자 신속 동선 추적, 범죄 예방, 개인 유전체 기반 정밀 의료</td>
+          <td>사생활·위치·생체정보 과도 수집, 데이터 유출·상업적 오남용, 국가·기업의 정보 독점과 감시사회화(프라이버시 패러독스)</td>
+          <td>최소 수집·목적 제한·파기 원칙, 개인 식별 불가 처리(익명화·가명화·분산형 블루투스 노출 알림·차등 프라이버시)</td>
+        </tr>
+        <tr>
+          <td><strong>자율주행 트롤리 딜레마</strong></td>
+          <td>인간 졸음·음주 운전 제거로 교통사고 대폭 감소, 고령자·장애인 이동권 확대</td>
+          <td>사고 회피가 불가능한 순간 누구(탑승자 vs 보행자, 다수 vs 소수)를 우선 보호할 것인가의 알고리즘 윤리(MIT 모럴 머신 문화권 차이), 사고 시 법적 책임 귀속(운전자·제조사·소프트웨어 개발자)</td>
+          <td>운행기록장치(DSSAD) 의무화, 차별 기준(나이·성별 등) 금지 및 충돌 에너지 최소화·법규 준수 원칙 명문화, 자동화 단계별 책임 보험 체계</td>
+        </tr>
+        <tr>
+          <td><strong>원자력 및 기후공학(지구공학)</strong></td>
+          <td><strong>원자력</strong>: 발전 중 탄소 배출 극소, 안정적 대용량 기저전원<br><strong>기후공학</strong>: 성층권 에어로졸 주입(SAI) 등으로 지구 기온 급상승 일시 지연</td>
+          <td><strong>원자력</strong>: 고준위 방사성 폐기물 수만 년 관리, 원전 사고 시 광역 피해, 발전소 입지 지역 간 불형평(환경 정의)<br><strong>기후공학</strong>: 강수·몬순 패턴 교란, 중단 시 급격한 기온 폭등(종료 충격), 온실가스 감축 의지 약화(도덕적 해이)</td>
+          <td>원전 다중 안전설비·방폐장 공론화·소형모듈원전(SMR) 안전 검증; 기후공학은 <strong>근본적 탄소 감축을 대체할 수 없음</strong>을 명확히 하고 국제 거버넌스 통제</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>연구 윤리(위조·변조·표절)와 과학자의 사회적 책임</h2>
+    <p>
+      과학 지식의 힘은 '누구든 같은 조건으로 실험하면 같은 결과가 재현된다'는 <strong>객관성과 신뢰성</strong>에서 나옵니다.
+      단 한 건의 조작된 논문이라도 수많은 후속 연구자와 의료·공학 현장에 막대한 시간·비용·인명 피해를 끼칩니다.
+      따라서 과학계는 연구 수행과 논문 발표 전 과정에서 반드시 지켜야 할 <strong>연구 윤리(Research Ethics)</strong>를 엄격히 규정하며, 가장 중대한 3대 연구 부정행위를 영문 머리글자를 따 <strong>FFP</strong>라고 부릅니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>3대 연구 부정행위(FFP) 및 확장 연구 윤리 기준 정리</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>정확한 정의</th>
+          <th>대표적 위반 사례</th>
+          <th>구별 핵심 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>위조<br>(Fabrication)</strong></td>
+          <td><strong>존재하지 않는</strong> 데이터나 연구 결과를 허위로 만들어 내어 기록·보고하는 행위</td>
+          <td>실제로는 수행하지 않은 실험의 측정값을 표에 임의로 지어내어 작성; 가짜 설문 응답지 생성</td>
+          <td><strong>무(無)에서 유(有)를 창조</strong> (원래 데이터 자체가 없음!)</td>
+        </tr>
+        <tr>
+          <td><strong>변조<br>(Falsification)</strong></td>
+          <td>연구 재료·장비·과정을 인위적으로 조작하거나, 실제 데이터를 <strong>임의로 변형·삭제</strong>하여 연구 내용을 왜곡하는 행위</td>
+          <td>가설과 맞지 않는 실험 이상치 데이터 3개를 근거 없이 삭제해 그래프 추세선에 맞춤; 현미경 사진을 포토샵으로 보정·복제</td>
+          <td><strong>실제 실험/데이터를 왜곡·삭제</strong> (데이터는 있었으나 고의로 손댐!)</td>
+        </tr>
+        <tr>
+          <td><strong>표절<br>(Plagiarism)</strong></td>
+          <td>타인의 아이디어, 연구 내용·결과, 문장·도표 등을 <strong>정당한 출처 표기나 승인 없이</strong> 자신의 것처럼 도용하는 행위</td>
+          <td>다른 논문이나 보고서의 문단·그래프를 출처 표시 없이 복사해 넣음; 타인의 독창적 실험 설계를 자기 아이디어처럼 발표</td>
+          <td><strong>남의 성과를 출처 없이 도용</strong> (참고문헌·인용 부호 누락!)</td>
+        </tr>
+        <tr>
+          <td><strong>기타 연구 윤리<br>(저자·생명 윤리)</strong></td>
+          <td>부당한 저자 표시(기여 없는 명예 저자 등재·기여자 누락), 중복 게재(자기 표절), 인간·동물 대상 연구 윤리 위반</td>
+          <td>실험에 참여하지 않은 지인을 공동저자에 올림; 피험자 사전 동의(IRB) 없는 임상시험; 불필요한 동물 학대</td>
+          <td>인간 연구는 <strong>IRB(기관생명윤리위원회)</strong> 승인, 동물실험은 <strong>3R 원칙(대체·감소·개선)</strong> 준수</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>시험 단골 함정 · '위조' vs '변조' vs '정당한 통계 처리' 구별법!</strong>
+      <p>
+        학생들이 가장 많이 헷갈리는 지점은 <strong>위조</strong>와 <strong>변조</strong>의 경계입니다.
+        "실험을 하지 않고 숫자를 지어냈다"면 <strong>위조(Fabrication)</strong>이고, "실험은 실제로 했는데 원하는 결론이 안 나와서 일부 측정값을 지우거나 숫자를 고쳤다"면 <strong>변조(Falsification)</strong>입니다.
+        단, 명백한 기기 고장·오염 등 <strong>객관적 사유가 기록된 오류 데이터를 투명하게 밝히고 제외</strong>하거나, 연구 목적에 맞게 보정한 과정을 논문에 정직하게 공개하는 것은 연구 부정행위가 아닙니다. 핵심은 <strong>투명성과 재현 가능성</strong>입니다!
+      </p>
+    </div>
+
+    <p>
+      연구 윤리가 연구실 내부의 정직성을 다루는 <strong>과학자의 내적 책임</strong>이라면, 연구 결과가 사회와 인류에 미칠 파급효과를 성찰하고 악용을 경계하며 대중과 투명하게 소통하는 것은 <strong>과학자의 외적(사회적) 책임</strong>입니다.
+      역사적으로 제2차 세계대전 이후 핵무기의 파국적 위력을 경고한 <strong>러셀–아인슈타인 선언(1955)</strong>이나, 유전자 재조합 기술 초창기에 과학자들이 스스로 연구를 일시 중단하고 안전 지침을 수립한 <strong>아실로마(Asilomar) 회의(1975)</strong>는 과학자 공동체의 자율적 사회적 책임을 보여 주는 대표적 모범 사례입니다.
+    </p>
+
+    <h2>ELSI 평가 틀과 과학적 의사결정 방법론</h2>
+    <p>
+      첨단 과학기술의 도입 여부를 단순한 찬반 감정싸움이 아니라 체계적이고 합리적으로 검토하기 위해 현대 사회가 사용하는 대표적 프레임워크가 <strong>ELSI(엘시)</strong>입니다.
+      ELSI는 1990년 인간 게놈 프로젝트(Human Genome Project) 출범 당시, 유전체 해독이 불러올 파장을 선제적으로 연구하기 위해 전체 예산의 3~5%를 의무 배정하면서 확립된 <strong>윤리적(Ethical)·법적(Legal)·사회적(Social) 함의(Implications)</strong> 평가 틀입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 400" width="740" height="400" role="img" aria-label="과학기술 ELSI 다차원 평가 레이더 차트 및 쟁점 매트릭스">
+        <rect x="0" y="0" width="740" height="400" rx="8" fill="#ffffff" />
+        <text x="370" y="25" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">과학기술 ELSI 다차원 평가 레이더 차트 및 의사결정 매트릭스</text>
+
+        <!-- LEFT PANEL: 5-axis ELSI Radar Chart -->
+        <rect x="18" y="40" width="372" height="344" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="204" y="61" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">(가) 3대 첨단기술 다차원 프로파일 비교 (예시)</text>
+
+        <!-- Radar Grid Pentagons (center 204, 212; R = 92, 61, 31) -->
+        <!-- Outer R=92: (204,120), (291.5,183.6), (258.1,286.4), (149.9,286.4), (116.5,183.6) -->
+        <polygon points="204,120 291.5,183.6 258.1,286.4 149.9,286.4 116.5,183.6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <!-- Mid R=61: (204,151), (262.0,193.1), (239.9,261.3), (168.1,261.3), (146.0,193.1) -->
+        <polygon points="204,151 262.0,193.1 239.9,261.3 168.1,261.3 146.0,193.1" fill="none" stroke="#e2e8f0" stroke-width="1" />
+        <!-- Inner R=31: (204,181), (233.5,202.4), (222.2,237.1), (185.8,237.1), (174.5,202.4) -->
+        <polygon points="204,181 233.5,202.4 222.2,237.1 185.8,237.1 174.5,202.4" fill="none" stroke="#e2e8f0" stroke-width="1" />
+
+        <!-- Axes spokes -->
+        <g stroke="#cbd5e1" stroke-width="1">
+          <line x1="204" y1="212" x2="204" y2="120" />
+          <line x1="204" y1="212" x2="291.5" y2="183.6" />
+          <line x1="204" y1="212" x2="258.1" y2="286.4" />
+          <line x1="204" y1="212" x2="149.9" y2="286.4" />
+          <line x1="204" y1="212" x2="116.5" y2="183.6" />
+        </g>
+
+        <!-- Tech 1: Renewable & Smart Grid (Green: 0.88, 0.90, 0.80, 0.82, 0.86) -->
+        <polygon points="204,131.0 282.7,186.4 247.3,271.5 159.6,273.0 128.7,187.5" fill="rgba(22,163,74,0.16)" stroke="#15803d" stroke-width="2" />
+
+        <!-- Tech 2: AI Medical Diagnosis (Blue: 0.92, 0.68, 0.56, 0.62, 0.72) -->
+        <polygon points="204,127.4 263.5,192.7 234.3,253.7 170.5,258.1 141.0,191.5" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="2" />
+
+        <!-- Tech 3: CRISPR Human Embryo Editing (Red: 0.86, 0.24, 0.28, 0.30, 0.20) -->
+        <polygon points="204,132.9 225.0,205.2 219.1,232.8 187.8,234.3 186.5,206.3" fill="rgba(220,38,38,0.20)" stroke="#dc2626" stroke-width="2.2" />
+
+        <!-- Axis Labels (generous margin so zero clipping) -->
+        <text x="204" y="108" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">기술적 유용성</text>
+        <text x="297" y="182" font-size="10" font-weight="700" text-anchor="start" fill="#991b1b">윤리적 수용성</text>
+        <text x="297" y="195" font-size="9" text-anchor="start" fill="#64748b">(E: 존엄·자율)</text>
+        <text x="262" y="303" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">법·제도 정비도</text>
+        <text x="262" y="315" font-size="9" text-anchor="middle" fill="#64748b">(L: 책임·규제)</text>
+        <text x="146" y="303" font-size="10" font-weight="700" text-anchor="middle" fill="#065f46">사회적 형평성</text>
+        <text x="146" y="315" font-size="9" text-anchor="middle" fill="#64748b">(S: 격차·합의)</text>
+        <text x="111" y="182" font-size="10" font-weight="700" text-anchor="end" fill="#6b21a8">안전·가역성</text>
+        <text x="111" y="195" font-size="9" text-anchor="end" fill="#64748b">(되돌림 가능)</text>
+
+        <!-- Legend -->
+        <rect x="30" y="330" width="348" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <line x1="42" y1="345" x2="62" y2="345" stroke="#15803d" stroke-width="2.5" />
+        <text x="68" y="349" font-size="9.5" font-weight="700" fill="#15803d">스마트그리드·재생에너지</text>
+        <line x1="205" y1="345" x2="225" y2="345" stroke="#2563eb" stroke-width="2.5" />
+        <text x="231" y="349" font-size="9.5" font-weight="700" fill="#1d4ed8">AI 의료 영상 진단</text>
+        <line x1="42" y1="364" x2="62" y2="364" stroke="#dc2626" stroke-width="2.5" />
+        <text x="68" y="368" font-size="9.2" font-weight="700" fill="#b91c1c">CRISPR 배아 편집 (유용성↑ · 윤리/가역성 극저 → 엄격 규제)</text>
+
+        <!-- RIGHT PANEL: ELSI 3 Pillars + Governance Principles -->
+        <rect x="402" y="40" width="320" height="344" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="562" y="61" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">(나) ELSI 3대 평가 축 및 위험 관리 원칙</text>
+
+        <!-- E Card -->
+        <rect x="416" y="74" width="292" height="68" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+        <text x="428" y="93" font-size="11" font-weight="700" fill="#991b1b">E · Ethical (윤리적 함의)</text>
+        <text x="428" y="111" font-size="9.5" fill="#334155">• 인간의 존엄성·자율성·생명권을 침해하지 않는가?</text>
+        <text x="428" y="127" font-size="9.5" fill="#334155">• 알고리즘 차별·우생학·동물 학대 우려는 없는가?</text>
+
+        <!-- L Card -->
+        <rect x="416" y="152" width="292" height="68" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="428" y="171" font-size="11" font-weight="700" fill="#1e40af">L · Legal (법적 함의)</text>
+        <text x="428" y="189" font-size="9.5" fill="#334155">• 오작동·사고 시 법적 책임 주체가 명확한가?</text>
+        <text x="428" y="205" font-size="9.5" fill="#334155">• 개인정보·저작권·안전 규제 법령이 갖춰졌는가?</text>
+
+        <!-- S Card -->
+        <rect x="416" y="230" width="292" height="68" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="428" y="249" font-size="11" font-weight="700" fill="#065f46">S · Social (사회적 함의)</text>
+        <text x="428" y="267" font-size="9.5" fill="#334155">• 혜택과 위험이 계층·지역·세대 간 공정한가?</text>
+        <text x="428" y="283" font-size="9.5" fill="#334155">• 노동 시장 변화와 사회적 합의를 거쳤는가?</text>
+
+        <!-- 3 Governance Principles -->
+        <rect x="416" y="308" width="292" height="64" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2" />
+        <text x="562" y="326" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400e">과학기술 위험 관리 3대 원칙</text>
+        <text x="426" y="344" font-size="9" fill="#475569"><tspan font-weight="700" fill="#b45309">① 사전예방</tspan>: 비가역 피해 우려 시 불확실해도 선제 통제</text>
+        <text x="426" y="360" font-size="9" fill="#475569"><tspan font-weight="700" fill="#b45309">② 비례·투명성</tspan>: 공익·기본권 균형 + 시민 숙의 합의</text>
+      </svg>
+      <div class="caption">첨단 과학기술의 다차원 ELSI 레이더 평가 프로파일과 윤리적(E)·법적(L)·사회적(S) 점검 매트릭스.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>과학 관련 사회적 쟁점(SSI)의 합리적 의사결정 5단계 프로토콜</strong>
+      <ol>
+        <li><strong>쟁점 명료화 및 사실·가치 분리</strong>: 논쟁 속에서 객관적 <em>과학적 사실(데이터·불확실성 범위)</em>과 서로 충돌하는 <em>가치 판단(안전·효율·자유·형평성)</em>을 명확히 구분한다.</li>
+        <li><strong>이해관계자 분석</strong>: 기술 개발자, 소비자, 취약계층, 지역 주민, 미래 세대 등 다양한 주체의 입장과 이해득실을 파악한다.</li>
+        <li><strong>ELSI 다차원 평가</strong>: 윤리적(E)·법적(L)·사회적(S) 위험과 편익, 그리고 피해의 <strong>비가역성(되돌릴 수 있는가?)</strong>을 검토한다.</li>
+        <li><strong>절충 대안 및 기술적·제도적 안전장치 설계</strong>: 단순한 "전면 허용 vs 전면 금지" 이분법을 넘어, 위험을 줄이면서 혜택을 살리는 조건부 허용·익명화·감독 기구 등 보완책을 모색한다.</li>
+        <li><strong>근거 기반 논증(주장–근거–반론 고려–재반박)</strong>: 과학적 데이터와 윤리 원칙을 연결해 설득력 있는 결론을 도출하고 사회적 합의에 참여한다.</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>탐구·자료해석 예제 3 · 연구 부정행위(FFP) 사례 판별 및 감염병 추적 앱 ELSI 평가</strong>
+      <p><strong>[문제 A]</strong> 다음 연구 활동 (가)~(라) 중 연구 부정행위에 해당하는 것을 고르고, 각각 위조·변조·표절 중 어디에 해당하는지 판단하시오.</p>
+      <ul>
+        <li>(가) 학생 A는 기온과 용해도 실험에서 5번 측정한 값 중 이론 곡선에서 크게 벗어난 2번 데이터를 이유 없이 삭제하고, 나머지 3개 값만으로 완벽한 직선 그래프를 그려 보고서에 제출했다.</li>
+        <li>(나) 학생 B는 실험 시간이 부족하자 60℃, 80℃ 구간의 실험을 아예 생략한 채 교과서 공식으로 계산한 가상의 숫자를 실제 측정값인 것처럼 표에 적었다.</li>
+        <li>(다) 학생 C는 선행 논문의 핵심 실험 도식과 결론 문단을 출처 표시 없이 그대로 복사해 자신의 탐구 보고서 서론에 넣었다.</li>
+        <li>(라) 학생 D는 2회차 측정 당시 온도계 센서가 접촉 불량으로 \(-99^\circ\text{C}\)를 기록한 사실을 실험 노트에 그대로 기록하고, 보고서에 "기기 오류로 2회차 데이터를 제외하고 재측정함"이라고 투명하게 명시했다.</li>
+      </ul>
+      <p><strong>[문제 B]</strong> 신종 감염병 확산 초기에 정부가 확진자의 상세 이동 경로(거주지·방문 매장·신용카드 결제 내역)를 실시간 공개하는 방안을 검토 중이다. 이를 ELSI 틀로 분석하고, 방역 공익과 개인정보 기본권의 충돌을 완화할 수 있는 과학기술적 대안을 제시하시오.</p>
+
+      <p><strong>[풀이]</strong></p>
+      <ul>
+        <li><strong>문제 A</strong>: (가) 실제 측정 데이터를 임의로 삭제해 결과를 왜곡했으므로 <strong>변조(Falsification)</strong>, (나) 수행하지 않은 실험 데이터를 허위로 창작했으므로 <strong>위조(Fabrication)</strong>, (다) 타인의 저작물을 출처 없이 도용했으므로 <strong>표절(Plagiarism)</strong>입니다. 반면 (라)는 객관적 기기 오류와 제외 근거를 투명하게 공개했으므로 <strong>정당한 연구 수행</strong>입니다.</li>
+        <li><strong>문제 B</strong>:
+          <ul>
+            <li><strong>윤리적(E)·법적(L)·사회적(S) 진단</strong>: 초기 확산 차단이라는 공익(생명권 보호)은 크지만, 확진자 신원 특정에 따른 사회적 낙인·차별(E), 영장 없는 위치·금융정보 수집 및 목적 외 오남용 우려(L), 특정 방문 매장 소상공인 피해 및 디지털 소외계층 격차(S)가 심각합니다.</li>
+            <li><strong>균형적 과학기술 대안</strong>: 중앙 서버에 개인 위치(GPS)를 모으는 대신, 스마트폰 간 근거리 <strong>블루투스 익명 난수 키</strong>만 교환해 확진 판정 시 밀접 접촉 기기에만 자동으로 노출 알림을 보내는 <strong>분산형 익명 노출 알림(Exposure Notification)</strong> 방식을 도입하고, 법적으로 수집 정보의 최소 수집·자동 파기 기한(예: 14일)을 강제하는 것이 비례성 원칙에 부합하는 해법입니다.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 과학기술의 양면성, 연구 윤리(FFP) 및 ELSI 기반 SSI 토론 수업 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "유전자 가위(CRISPR)로 치명적인 희귀 유전병을 앓는 환자의 혈액 세포를 고치는 것(체세포 편집)과, 아직 태어나지 않은 수정란의 키·지능·외모 유전자를 바꾸는 것(생식세포·배아 편집) 사이에는 어떤 결정적인 과학적·윤리적 경계선이 있을까?" ② "실험을 아예 안 하고 숫자를 지어낸 학생(위조)과, 실험은 했는데 가설과 안 맞는 데이터 2개만 몰래 지운 학생(변조) 중 어느 쪽이 더 나쁠까? 둘 다 왜 치명적 연구 부정일까?" ③ "자율주행 자동차가 브레이크 고장으로 피할 수 없는 충돌 직전에 놓였다면, 차 안의 탑승자 1명과 횡단보도의 보행자 5명 중 누구를 보호하도록 프로그래밍해야 할까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>과학기술은 그 자체로 가치 중립적이라 과학자는 연구만 하면 되고 사회적 결과에는 책임이 없다</em> → 지식 자체의 객관성과 기술의 사회적 파급은 다르다! 핵무기(오펜하이머·아인슈타인)와 아실로마 생명공학 회의 사례를 통해, 기술의 잠재 위험을 가장 먼저 파악할 수 있는 과학자 집단에는 <strong>내적 책임(연구 진실성) + 외적 책임(사회적 경고·자율 규제·소통)</strong>이 모두 요구됨을 분명히 짚는다. ② <em>위조와 변조를 구별하지 못하고, "원하는 결과와 안 맞는 이상치는 무조건 버리는 게 좋은 실험이다"라고 착각한다</em> → 수행평가 탐구 보고서 지도 시 가장 많이 발생하는 실제 연구 윤리 위반이다! <strong>"이상치를 발견했을 때 몰래 삭제하면 변조, 왜 오차가 났는지 원인을 기록·분석하면 훌륭한 과학 탐구"</strong>라는 원칙을 교실 실험 규범으로 정착시킨다. ③ <em>SSI 토론은 '찬성 vs 반대' 중 어느 한쪽이 이기는 게임이다</em> → SSI 평가의 핵심은 찬반 결론 자체가 아니라, <strong>ELSI 3축을 고루 점검하고 상대 입장의 타당한 우려를 수용해 조건부 안전장치(대안)를 설계하는 숙의 역량</strong>임을 루브릭으로 사전 안내한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>CRISPR 경계선 2단 비교 판서</strong>: <code>체세포 편집(환자 본인 한정·다음 세대 유전 X → 엄격 임상 하 치료 허용)</code> vs <code>생식세포/배아 편집(모든 자손에게 영구 유전·비가역성 → 국제적 금지·규제)</code>. ② <strong>교실 15분 역할극·신호등 토론</strong>: "AI 채용 면접 전면 도입" 또는 "기후공학(성층권 에어로졸 살포) 시행" 주제를 놓고 모둠을 4역할(과학기술자·법률가·윤리학자·시민/미래세대)로 나누어 ELSI 매트릭스 포스트잇을 채운 뒤, '전면 찬성(초록)–조건부 허용(노랑)–전면 금지(빨강)' 신호등 투표를 실시하면 깊은 숙의가 살아난다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 통합과학1 <a href="../integrated1/lifes.html">생명 시스템</a>(DNA 유전정보 발현), 통합과학2 <a href="energy.html">발전과 신재생 에너지</a>(원자력 장단점)와 직접 연결되며, 통합사회 <em>인권·정의·과학기술 윤리</em> 및 고2~3 <em>생활과 윤리·융합과학</em>과 교과 간 프로젝트 수업으로 확장하기 가장 좋은 단원이다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수능 객관식에서는 ① <strong>위조·변조·표절 사례 정확 매칭</strong>, ② <strong>체세포 vs 생식세포 유전자 편집의 유전 여부 구분</strong>, ③ <strong>ELSI 각 항목(윤리/법/사회)에 해당하는 쟁점 분류</strong>가 핵심이며, 논술형에서는 "과학적 사실 근거 1가지 이상 + 상반된 가치 1가지 이상 고려 + 보완책 제시" 3요소를 채점 기준으로 삼는다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 04. 지속가능한 미래와 과학의 역할 -->
+    <!-- ===================================================================== -->
+    <h1>지속가능한 미래와 과학의 역할</h1>
+
+    <p>
+      산업혁명 이후 화석연료 기반의 대량생산·대량소비 문명은 물질적 풍요를 이루었지만, 대기 중 이산화탄소 농도를 산업화 이전 약 \(280\text{ ppm}\)에서 \(420\text{ ppm}\) 이상으로 끌어올려 전 지구적 기후위기, 자원 고갈, 물 부족, 식량 안보 위기를 초래했습니다.
+      이제 과학기술의 최우선 사명은 자연을 정복하는 것이 아니라, 앞선 단원(<a href="ecosystem.html">생태계와 환경</a>, <a href="energy.html">발전과 신재생 에너지</a>)에서 배운 지구 에너지·물질 순환 원리에 맞추어 인류 문명을 <strong>지속가능한 궤도</strong>로 재설계하는 데 있습니다.
+    </p>
+
+    <h2>기후위기·탄소중립과 탄소 포집·활용·저장(CCUS) 기술</h2>
+    <p>
+      <strong>탄소중립(Carbon Neutrality, Net-Zero)</strong>이란 인간 활동으로 배출하는 온실가스(\(\text{CO}_2, \text{CH}_4, \text{N}_2\text{O}\) 등) 배출량을 최대한 줄이고, 불가피하게 남는 배출량은 산림·해양 같은 자연 흡수원과 기술적 탄소 제거로 상쇄하여 <strong>순배출량을 0으로 만드는 상태</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>탄소중립(Net-Zero) 수지 방정식과 3대 해법 축</strong>
+      $$ E_{\text{net}} = E_{\text{emission}} - \left( S_{\text{natural}} + S_{\text{tech}} \right) = 0 $$
+      <ul>
+        <li><strong>배출 감축(\(E_{\text{emission}} \downarrow\)) — 1순위 핵심</strong>: 재생에너지(태양광·풍력) 확대, 에너지 효율 향상, 수송·난방 전기화, 그린 수소 제철 등으로 화석연료 연소 자체를 줄입니다.</li>
+        <li><strong>자연 흡수원 확충(\(S_{\text{natural}} \uparrow\))</strong>: 산림 조림·보전(그린 카본)과 갯벌·맹그로브·염습지·해초숲(<strong>블루 카본</strong>) 복원으로 생태계의 탄소 격리량을 늘립니다.</li>
+        <li><strong>기술적 제거(\(S_{\text{tech}} \uparrow\))</strong>: 철강·시멘트·석유화학처럼 공정상 탄소 배출을 완전히 없애기 어려운 난감축(Hard-to-abate) 산업에서 <strong>CCUS</strong>와 <strong>직접 공기 포집(DAC)</strong>으로 \(\text{CO}_2\)를 제거합니다.</li>
+      </ul>
+    </div>
+
+    <h3>CCUS(탄소 포집·활용·저장) 3단계 과학 원리</h3>
+    <table class="striped all-td-left">
+      <caption>CCUS(Carbon Capture, Utilization and Storage) 단계별 과학 원리와 기술 특징</caption>
+      <thead>
+        <tr>
+          <th>단계</th>
+          <th>세부 기술</th>
+          <th>핵심 물리·화학 원리</th>
+          <th>장점 및 해결 과제</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2"><strong>포집<br>(Capture)</strong></td>
+          <td><strong>배출원 포집</strong><br>(연소 후·연소 전·순산소)</td>
+          <td>발전소·공장 굴뚝 배기가스(고농도 \(\text{CO}_2\) 약 \(10\sim 15\%\))를 아민(Amine) 흡수액과 가역적 산–염기 반응시켜 선택 포집 후 가열 재생</td>
+          <td>고농도라 효율이 높으나 흡수액 재생 과정에 열에너지(에너지 페널티) 소모</td>
+        </tr>
+        <tr>
+          <td><strong>직접 공기 포집<br>(DAC)</strong></td>
+          <td>대기 중 약 \(420\text{ ppm}\)(\(0.042\%\))의 극저농도 \(\text{CO}_2\)를 고체 흡착제·알칼리 용액으로 직접 포집(음의 배출 가능)</td>
+          <td>입지 제약이 적으나 농도가 매우 낮아 열역학적 분리 에너지·비용이 크므로 재생에너지 연계 필수</td>
+        </tr>
+        <tr>
+          <td><strong>활용<br>(Utilization)</strong></td>
+          <td><strong>광물 탄산화 · e-Fuel 합성</strong></td>
+          <td>① 산화칼슘·산화마그네슘과 반응시켜 탄산염 광물(\(\text{CaCO}_3\))로 영구 고정(친환경 시멘트·골재)<br>② 그린 수소와 촉매 반응시켜 합성 메탄올·항공유 제조: \(\text{CO}_2 + 3\text{H}_2 \to \text{CH}_3\text{OH} + \text{H}_2\text{O}\)</td>
+          <td>탄소를 부가가치 자원으로 전환; 단 e-Fuel은 연소 시 다시 \(\text{CO}_2\)가 방출되므로 '탄소 순환' 효과(영구 격리 아님)</td>
+        </tr>
+        <tr>
+          <td><strong>저장<br>(Storage)</strong></td>
+          <td><strong>지중 영구 저장</strong></td>
+          <td>\(\text{CO}_2\)를 임계점(\(T &gt; 31.1^\circ\text{C}, P &gt; 73.8\text{ bar}\)) 이상으로 압축해 액체처럼 밀도가 높은 <strong>초임계 유체</strong>로 만들어 지하 \(800\text{ m}\) 이하 심부 염수층·고갈 유가스전에 주입</td>
+          <td>대규모 영구 격리 가능; 불투수성 덮개암(Caprock) 확보, 미소 지진·누출 장기 모니터링 필수</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>핵심 주의 · CCUS는 화석연료 계속 사용의 면죄부가 아니다!</strong>
+      <p>
+        \(\text{CO}_2\)를 포집·압축·수송·주입하는 전 과정에도 상당한 전기에너지와 열에너지(약 \(15\sim 30\%\)의 에너지 페널티)가 소비됩니다.
+        만약 그 에너지를 다시 석탄·가스 화력발전으로 충당한다면 순감축 효과가 크게 떨어집니다.
+        따라서 탄소중립의 과학적 우선순위는 <strong>① 에너지 절약·효율화 및 재생에너지 전환(배출 자체 축소)</strong>을 최우선으로 두고, <strong>② 불가피한 잔여 배출을 CCUS와 자연 흡수원으로 상쇄</strong>하는 조합입니다.
+      </p>
+    </div>
+
+    <h2>식량 안보·자원 고갈 대응: 스마트팜, 순환경제, 적정기술</h2>
+    <p>
+      기후변화로 인한 극한 가뭄·폭우와 세계 인구 증가, 경작지 감소는 <strong>식량 안보</strong>를 위협하며, 희토류·리튬·화석연료의 무분별한 채굴은 <strong>자원 고갈과 폐기물 위기</strong>를 심화시킵니다.
+      과학기술은 세 가지 서로 다른 스펙트럼—<strong>첨단 정밀농업(스마트팜)</strong>, <strong>산업 생태계 재설계(순환경제)</strong>, <strong>지역 맞춤형 나눔 기술(적정기술)</strong>—에서 해법을 제시합니다.
+    </p>
+
+    <h3>식량 안보와 애그테크: 스마트팜·수직농장·대체 단백질</h3>
+    <ul>
+      <li><strong>스마트팜(Smart Farm)과 수직농장(식물공장)</strong>: 온실이나 다단 실내 재배 시설에 IoT 센서(온도·습도·광량·\(\text{CO}_2\) 농도·양액의 pH 및 전기전도도 EC)와 AI 자동 제어기를 결합합니다. 특히 식물 엽록소가 광합성에 가장 효율적으로 흡수하는 <strong>청색광(약 \(450\text{ nm}\))과 적색광(약 \(660\text{ nm}\)) 맞춤형 LED</strong>를 비추고, 순환식 수경·분무 재배를 적용하여 노지 농업 대비 <strong>물 사용량을 \(90\%\) 이상 절감</strong>하며 농약 없이 연중 안정 생산이 가능합니다. (과제: 조명·공조 전력 소비가 크므로 재생에너지·폐열 연계가 핵심!)</li>
+      <li><strong>대체 단백질과 저탄소 식량</strong>: 반추동물(소·양) 축산업은 막대한 토지·물 소비와 함께 지구온난화지수(GWP)가 \(\text{CO}_2\)보다 약 28배 높은 <strong>메테인(\(\text{CH}_4\))</strong>을 배출합니다. 콩·미세조류 기반 식물성 단백질, 동물 줄기세포를 생물반응기에서 증식하는 <strong>배양육(세포 농업)</strong>, 사료 효율이 높은 식용 곤충 단백질은 식량 공급과 온실가스 감축을 동시에 모색합니다.</li>
+    </ul>
+
+    <h3>선형경제에서 순환경제(Circular Economy)로</h3>
+    <p>
+      기존 산업 모델인 <strong>선형경제(Linear Economy)</strong>는 <em>채굴(Take) → 제조(Make) → 사용(Use) → 폐기(Dispose)</em>의 일방향 구조로, 자원은 빠르게 고갈되고 플라스틱·전자 폐기물과 탄소 배출은 무한히 누적됩니다.
+      이에 반해 <strong>순환경제(Circular Economy)</strong>는 자연 생태계의 물질 순환(생산자–소비자–분해자)을 산업 시스템에 이식하여, 제품 설계 단계부터 수명 연장·수리 용이성·단일 소재 분해 가능성을 반영하고(<strong>에코 디자인</strong>), 사용 후 폐기물을 다시 원료로 되돌리는 <strong>닫힌 순환 고리(Closed-loop)</strong>를 구축합니다.
+    </p>
+    <ul>
+      <li><strong>전 과정 평가(LCA, Life Cycle Assessment)</strong>: 제품의 원료 채굴부터 제조·수송·사용·폐기·재활용에 이르는 모든 단계('요람에서 무덤까지' 또는 순환경제에서는 '요람에서 요람까지')의 에너지 소비와 탄소 배출을 정량 합산해 친환경성을 객관적으로 판정합니다.</li>
+      <li><strong>핵심 순환 기술</strong>: 전기차 폐배터리에서 리튬·니켈·코발트를 습식/건식 제련으로 회수하는 <strong>도시광산(Urban Mining)</strong>, 열분해·해중합으로 폐플라스틱을 원래 단량체 원료로 되돌리는 <strong>화학적 재활용</strong>, 미생물에 의해 분해되는 <strong>바이오 플라스틱(PLA·PHA)</strong> 등이 대표적입니다.</li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 400" width="740" height="400" role="img" aria-label="선형경제와 순환경제 탄소 에너지 자원 통합 순환도">
+        <rect x="0" y="0" width="740" height="400" rx="8" fill="#ffffff" />
+        <text x="370" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">선형경제의 한계 vs 탄소중립·순환경제(Circular Economy) 통합 순환 구조</text>
+
+        <!-- TOP BAND: Linear Economy -->
+        <rect x="18" y="36" width="704" height="68" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3" />
+        <text x="32" y="54" font-size="11.5" font-weight="700" fill="#991b1b">(가) 기존 선형경제 (Linear Economy) — 일방향 자원 소모 및 탄소·폐기물 누적</text>
+
+        <rect x="34" y="62" width="118" height="32" rx="5" fill="#ffffff" stroke="#ef4444" stroke-width="1.2" />
+        <text x="93" y="82" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7f1d1d">자원·화석연료 채굴</text>
+        <line x1="152" y1="78" x2="180" y2="78" stroke="#dc2626" stroke-width="2" />
+        <polygon points="184,78 175,74 175,82" fill="#dc2626" />
+
+        <rect x="186" y="62" width="112" height="32" rx="5" fill="#ffffff" stroke="#ef4444" stroke-width="1.2" />
+        <text x="242" y="82" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7f1d1d">대량 제조·생산</text>
+        <line x1="298" y1="78" x2="326" y2="78" stroke="#dc2626" stroke-width="2" />
+        <polygon points="330,78 321,74 321,82" fill="#dc2626" />
+
+        <rect x="332" y="62" width="112" height="32" rx="5" fill="#ffffff" stroke="#ef4444" stroke-width="1.2" />
+        <text x="388" y="82" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7f1d1d">일회성 소비·사용</text>
+        <line x1="444" y1="78" x2="472" y2="78" stroke="#dc2626" stroke-width="2" />
+        <polygon points="476,78 467,74 467,82" fill="#dc2626" />
+
+        <rect x="478" y="62" width="228" height="32" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+        <text x="592" y="82" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">매립·소각 폐기 + CO₂ 대량 배출 (단절!)</text>
+
+        <!-- BOTTOM MAIN: Circular Economy + Net-Zero -->
+        <rect x="18" y="114" width="704" height="272" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+        <text x="32" y="134" font-size="11.5" font-weight="700" fill="#166534">(나) 지속가능한 순환경제 &amp; 탄소중립(Net-Zero) 통합 순환 루프</text>
+
+        <!-- Left Energy Input Box -->
+        <rect x="30" y="156" width="128" height="198" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4" />
+        <text x="94" y="178" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">청정 에너지 동력</text>
+        <rect x="42" y="190" width="104" height="38" rx="5" fill="#ffffff" stroke="#fbbf24" stroke-width="1" />
+        <text x="94" y="207" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">태양광 · 풍력</text>
+        <text x="94" y="220" font-size="8.8" text-anchor="middle" fill="#64748b">스마트그리드·ESS</text>
+        <rect x="42" y="238" width="104" height="38" rx="5" fill="#ffffff" stroke="#fbbf24" stroke-width="1" />
+        <text x="94" y="255" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">그린 수소 (H₂)</text>
+        <text x="94" y="268" font-size="8.8" text-anchor="middle" fill="#64748b">무탄소 열·연료전지</text>
+        <rect x="42" y="286" width="104" height="52" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" />
+        <text x="94" y="303" font-size="9.2" font-weight="700" text-anchor="middle" fill="#92400e">화석연료 대체</text>
+        <text x="94" y="317" font-size="8.8" text-anchor="middle" fill="#78350f">배출 자체 감축</text>
+        <text x="94" y="330" font-size="8.8" font-weight="700" text-anchor="middle" fill="#b45309">(1순위 핵심!)</text>
+
+        <!-- Arrows from Energy to Circular Loop -->
+        <line x1="158" y1="210" x2="188" y2="210" stroke="#d97706" stroke-width="2" />
+        <polygon points="192,210 183,205 183,215" fill="#d97706" />
+
+        <!-- Center Circular Loop Area -->
+        <!-- Node 1: Top (Eco-design & Production) -->
+        <rect x="234" y="148" width="206" height="50" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.6" />
+        <text x="337" y="169" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">① 친환경 설계 · 저탄소 제조</text>
+        <text x="337" y="186" font-size="9.2" text-anchor="middle" fill="#475569">에코디자인 · 단일소재 · LCA 전과정 평가</text>
+
+        <!-- Node 2: Right-Middle (Use & Smart Farm) -->
+        <rect x="366" y="226" width="136" height="56" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+        <text x="434" y="247" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e40af">② 공유 · 지속 사용</text>
+        <text x="434" y="263" font-size="9" text-anchor="middle" fill="#334155">스마트팜(물 90% 순환)</text>
+        <text x="434" y="275" font-size="9" text-anchor="middle" fill="#334155">수명 연장 · 수리권</text>
+
+        <!-- Node 3: Bottom (Reuse & Recycle) -->
+        <rect x="200" y="314" width="276" height="56" rx="7" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6" />
+        <text x="338" y="334" font-size="10.8" font-weight="700" text-anchor="middle" fill="#065f46">③ 재사용 · 재제조 · 화학적 재활용</text>
+        <text x="338" y="350" font-size="9.2" text-anchor="middle" fill="#334155">폐배터리 도시광산(Li·Ni·Co) · 플라스틱 해중합</text>
+        <text x="338" y="363" font-size="9" font-weight="700" text-anchor="middle" fill="#0f766e">→ 재생 원료로 제조 공정에 재투입 (Closed-Loop)</text>
+
+        <!-- Node 4: Left-Middle (Inner Small Loop: Repair/Share) -->
+        <rect x="196" y="226" width="142" height="56" rx="7" fill="#ffffff" stroke="#15803d" stroke-width="1.4" stroke-dasharray="4,2" />
+        <text x="267" y="246" font-size="10.2" font-weight="700" text-anchor="middle" fill="#15803d">내부 소순환 (최우선)</text>
+        <text x="267" y="262" font-size="9" text-anchor="middle" fill="#334155">수리 · 부품 교체 · 중고 공유</text>
+        <text x="267" y="275" font-size="8.8" text-anchor="middle" fill="#166534">(재활용보다 에너지 절감!)</text>
+
+        <!-- Circular Arrows -->
+        <!-- 1 -> 2 -->
+        <path d="M 412 198 C 430 206, 436 212, 436 222" fill="none" stroke="#15803d" stroke-width="2" />
+        <polygon points="436,225 432,217 440,217" fill="#15803d" />
+        <!-- 2 -> 3 -->
+        <path d="M 434 282 C 434 298, 424 306, 408 312" fill="none" stroke="#0f766e" stroke-width="2" />
+        <polygon points="405,313 414,314 411,306" fill="#0f766e" />
+        <!-- 2 -> 4 (inner repair loop) -->
+        <line x1="366" y1="254" x2="342" y2="254" stroke="#15803d" stroke-width="1.8" stroke-dasharray="3,2" />
+        <polygon points="339,254 347,250 347,258" fill="#15803d" />
+        <!-- 3 -> 1 (left arc returning recycled material) -->
+        <path d="M 200 342 C 174 342, 174 173, 230 173" fill="none" stroke="#0f766e" stroke-width="2.2" />
+        <polygon points="233,173 224,169 224,177" fill="#0f766e" />
+        <!-- 4 -> 1 -->
+        <path d="M 267 226 L 267 202" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="3,2" />
+        <polygon points="267,199 263,207 271,207" fill="#15803d" />
+
+        <!-- RIGHT PANEL: Carbon Capture & Sink (CCUS + Natural) -->
+        <rect x="524" y="148" width="186" height="222" rx="7" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4" />
+        <text x="617" y="168" font-size="10.8" font-weight="700" text-anchor="middle" fill="#3730a3">잔여 CO₂ 상쇄 (Net-Zero)</text>
+
+        <!-- Arrow from Production to CCUS -->
+        <line x1="440" y1="173" x2="520" y2="173" stroke="#6366f1" stroke-width="1.8" />
+        <polygon points="523,173 514,169 514,177" fill="#6366f1" />
+        <text x="482" y="167" font-size="8.5" font-weight="700" text-anchor="middle" fill="#4338ca">잔여 CO₂</text>
+
+        <rect x="536" y="180" width="162" height="44" rx="5" fill="#ffffff" stroke="#818cf8" stroke-width="1.1" />
+        <text x="617" y="197" font-size="9.8" font-weight="700" text-anchor="middle" fill="#3730a3">CCUS 포집 · DAC</text>
+        <text x="617" y="213" font-size="8.6" text-anchor="middle" fill="#475569">굴뚝 포집 + 직접 공기 포집</text>
+
+        <rect x="536" y="232" width="162" height="44" rx="5" fill="#ffffff" stroke="#818cf8" stroke-width="1.1" />
+        <text x="617" y="249" font-size="9.8" font-weight="700" text-anchor="middle" fill="#3730a3">활용(U) · 지중 저장(S)</text>
+        <text x="617" y="265" font-size="8.6" text-anchor="middle" fill="#475569">광물 탄산화·e-Fuel·심부 저장</text>
+
+        <rect x="536" y="284" width="162" height="42" rx="5" fill="#ecfdf5" stroke="#34d399" stroke-width="1.1" />
+        <text x="617" y="301" font-size="9.8" font-weight="700" text-anchor="middle" fill="#065f46">자연 흡수원 확대</text>
+        <text x="617" y="317" font-size="8.6" text-anchor="middle" fill="#475569">산림 · 갯벌(블루카본) 복원</text>
+
+        <rect x="536" y="334" width="162" height="26" rx="5" fill="#3730a3" />
+        <text x="617" y="351" font-size="10.2" font-weight="700" text-anchor="middle" fill="#ffffff">순배출량 E_net = 0 달성!</text>
+      </svg>
+      <div class="caption">일방향 선형경제와 대비되는 순환경제(내부 수리 소순환 + 재활용 대순환) 및 청정에너지·CCUS 기반 탄소중립 통합 순환도.</div>
+    </div>
+
+    <h3>적정기술(Appropriate Technology): 지역과 사람을 향한 과학</h3>
+    <p>
+      최첨단 과학기술은 고가의 장비와 안정적인 전력망·전문 인력을 전제로 하므로, 개발도상국이나 재난 지역 주민들에게는 당장 그림의 떡이 되기 쉽습니다.
+      <strong>적정기술(Appropriate Technology)</strong>은 해당 공동체의 기후·자원·경제·문화 조건에 알맞게 설계되어 <strong>① 저렴한 비용</strong>, <strong>② 현지 재료 활용</strong>, <strong>③ 전기·인프라 비의존(또는 소규모 재생에너지)</strong>, <strong>④ 현지 주민이 직접 제작·수리·유지 가능</strong>이라는 네 조건을 충족하는 지속가능한 과학기술입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>대표 적정기술 5종의 작동 구조와 숨겨진 기초 과학 원리</caption>
+      <thead>
+        <tr>
+          <th>적정기술 사례</th>
+          <th>해결하는 지역 문제</th>
+          <th>핵심 기초 과학 원리 (물리·화학·생물)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>라이프스트로우<br>(LifeStraw)</strong></td>
+          <td>오염된 식수로 인한 수인성 감염병(콜레라·이질) 예방</td>
+          <td><strong>막 여과(한외여과)</strong>: 빨대 내부 중공사막의 미세 기공(약 \(0.02\sim 0.1\ \mu\text{m}\))이 물 분자는 통과시키고 기공보다 큰 세균(\(0.5\sim 5\ \mu\text{m}\))·원생생물을 물리적으로 걸러 냄(전기 불필요).</td>
+        </tr>
+        <tr>
+          <td><strong>항아리 냉장고<br>(Pot-in-Pot / Zeer Pot)</strong></td>
+          <td>전기 없는 건조 사막 지역에서 농산물 부패 방지</td>
+          <td><strong>상태 변화와 기화열 흡수</strong>: 큰 토기와 작은 토기 사이에 채운 젖은 모래의 물이 외부로 <strong>증발(기화)</strong>하면서 안쪽 토기의 열에너지를 빼앗아 내부 온도를 \(10\sim 15^\circ\text{C}\) 낮춤.</td>
+        </tr>
+        <tr>
+          <td><strong>큐드럼<br>(Q-Drum)</strong></td>
+          <td>원거리 식수 운반에 따른 어린이·여성의 척추 손상과 노동 부담</td>
+          <td><strong>마찰력 전환(구름 마찰)</strong>: 도넛형 원통에 줄을 연결해 굴림으로써 물통을 들거나 끌 때의 중력·미끄럼 마찰 부담을 훨씬 작은 구름 마찰로 줄여 \(50\sim 75\text{ L}\) 식수를 쉽게 운반.</td>
+        </tr>
+        <tr>
+          <td><strong>페트병 전구<br>(Liter of Light)</strong></td>
+          <td>전력망이 없는 빈민가 창문 없는 실내의 낮 시간 조명</td>
+          <td><strong>빛의 굴절·전반사·산란</strong>: 지붕에 꽂은 물+소량 표백제(조류 번식 방지) 페트병이 햇빛을 사방으로 굴절·산란시켜 전기 없이 약 \(40\sim 60\text{ W}\) 백열등 밝기로 실내를 비춤.</td>
+        </tr>
+        <tr>
+          <td><strong>와카워터<br>(Warka Water)</strong></td>
+          <td>강수량이 극히 적은 고산·사막 지대의 식수 확보</td>
+          <td><strong>수증기의 응결(액화)과 중력 집수</strong>: 일교차가 큰 새벽에 대나무 골격의 미세 그물망 표면 온도가 이슬점 이하로 내려가면 공기 중 수증기·안개가 물방울로 응결해 아래 수조로 모임.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>UN 지속가능발전목표(SDGs)와 과학적 소양을 갖춘 시민의 의사결정</h2>
+    <p>
+      1987년 유엔 브룬트란트 보고서가 제시한 <strong>지속가능발전(Sustainable Development)</strong>은 <em>"미래 세대가 자신들의 필요를 충족할 능력을 저해하지 않으면서 현세대의 필요를 충족하는 발전"</em>을 뜻합니다.
+      국제연합(UN)은 이를 구체화하여 2015년 <strong>지속가능발전목표(SDGs, Sustainable Development Goals)</strong> 17개 목표(2030 의제)를 채택했습니다.
+      특히 환경·사회·경제 세 영역은 동등한 세 원이 아니라, <strong>건강한 지구 생물권(환경)</strong>이라는 토대 위에 <strong>인간 사회</strong>가 서고, 그 위에 <strong>지속가능한 경제</strong>가 작동하는 위계적 구조(웨딩 케이크 모델)를 이룹니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 355" width="740" height="355" role="img" aria-label="UN 지속가능발전목표 웨딩 케이크 모델과 통합과학2 과학기술 연계 지도">
+        <rect x="0" y="0" width="740" height="355" rx="8" fill="#ffffff" />
+        <text x="370" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">UN SDGs 3층 위계(생물권–사회–경제)와 통합과학2 미래 과학기술 연계 지도</text>
+
+        <!-- Top Crown: SDG 17 -->
+        <rect x="215" y="38" width="310" height="42" rx="21" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6" />
+        <text x="370" y="56" font-size="11" font-weight="700" text-anchor="middle" fill="#5b21b6">SDG 17 · 글로벌 파트너십 &amp; 과학적 소양 시민</text>
+        <text x="370" y="71" font-size="9.2" text-anchor="middle" fill="#6b21a8">근거 기반 의사결정 · ELSI 숙의 · 세대 간 연대</text>
+
+        <!-- Vertical Spine Arrow -->
+        <line x1="370" y1="80" x2="370" y2="96" stroke="#7c3aed" stroke-width="1.8" />
+
+        <!-- Tier 3 (Top Cake): Economy -->
+        <rect x="240" y="96" width="260" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+        <text x="370" y="116" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b45309">경제 (Economy · 책임 생산과 혁신)</text>
+        <text x="370" y="134" font-size="9.5" text-anchor="middle" fill="#78350f">SDG 8(양질 일자리) · SDG 9(산업·혁신·인프라)</text>
+        <text x="370" y="149" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">SDG 12(책임 있는 소비와 생산 · 순환경제)</text>
+
+        <!-- Tier 2 (Mid Cake): Society -->
+        <rect x="195" y="172" width="350" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+        <text x="370" y="192" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e40af">사회 (Society · 인간 건강·식량·에너지·정의)</text>
+        <text x="370" y="210" font-size="9.5" text-anchor="middle" fill="#1e3a8a">SDG 2(기아 종식·식량) · SDG 3(건강과 웰빙·방역)</text>
+        <text x="370" y="226" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">SDG 7(깨끗한 에너지) · SDG 10·11(불평등 완화·지속가능 도시)</text>
+
+        <!-- Tier 1 (Base Cake): Biosphere -->
+        <rect x="150" y="252" width="440" height="72" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />
+        <text x="370" y="273" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">생물권 (Biosphere · 지구 환경과 생태계 토대)</text>
+        <text x="370" y="292" font-size="9.8" text-anchor="middle" fill="#14532d">SDG 6(깨끗한 물과 위생) · SDG 13(기후변화 대응)</text>
+        <text x="370" y="309" font-size="9.8" font-weight="700" text-anchor="middle" fill="#15803d">SDG 14(해양생태계 보전) · SDG 15(육상생태계·생물다양성 보전)</text>
+
+        <!-- Left Callouts -->
+        <rect x="16" y="102" width="160" height="52" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="96" y="121" font-size="10" font-weight="700" text-anchor="middle" fill="#b45309">AI·IoT·순환경제(LCA)</text>
+        <text x="96" y="137" font-size="8.8" text-anchor="middle" fill="#475569">자원 최적화·도시광산·로봇</text>
+        <line x1="176" y1="128" x2="236" y2="128" stroke="#d97706" stroke-width="1.6" />
+        <polygon points="239,128 231,124 231,132" fill="#d97706" />
+
+        <rect x="16" y="180" width="146" height="52" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="89" y="199" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">방역·스마트팜·적정기술</text>
+        <text x="89" y="215" font-size="8.8" text-anchor="middle" fill="#475569">PCR·백신·수직농장·식수</text>
+        <line x1="162" y1="206" x2="191" y2="206" stroke="#2563eb" stroke-width="1.6" />
+        <polygon points="194,206 186,202 186,210" fill="#2563eb" />
+
+        <!-- Right Callouts -->
+        <rect x="564" y="102" width="160" height="52" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="644" y="121" font-size="10" font-weight="700" text-anchor="middle" fill="#6b21a8">ELSI 평가·연구 윤리</text>
+        <text x="644" y="137" font-size="8.8" text-anchor="middle" fill="#475569">FFP 방지·안전 규제·형평성</text>
+        <line x1="564" y1="128" x2="504" y2="128" stroke="#7c3aed" stroke-width="1.6" />
+        <polygon points="501,128 509,124 509,132" fill="#7c3aed" />
+
+        <rect x="578" y="180" width="146" height="52" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="651" y="199" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">청정에너지·CCUS</text>
+        <text x="651" y="215" font-size="8.8" text-anchor="middle" fill="#475569">태양광·그린수소·탄소포집</text>
+        <line x1="578" y1="206" x2="549" y2="206" stroke="#0f766e" stroke-width="1.6" />
+        <polygon points="546,206 554,202 554,210" fill="#0f766e" />
+
+        <!-- Bottom note -->
+        <text x="370" y="344" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">핵심 통찰: 바닥층 '생물권(기후·물·생태계)'이 무너지면 그 위의 사회와 경제도 함께 붕괴한다!</text>
+      </svg>
+      <div class="caption">생물권 토대 위에 사회와 경제가 존속하는 UN SDGs 웨딩 케이크 모델과 통합과학2 미래 과학기술 해법의 연결.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>주요 UN 지속가능발전목표(SDGs)와 통합과학2 과학기술·시민 실천 매핑</caption>
+      <thead>
+        <tr>
+          <th>SDG 목표</th>
+          <th>핵심 해결 과제</th>
+          <th>연계 과학기술 해법</th>
+          <th>과학적 소양 시민의 실천</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SDG 2 · 기아 종식</strong></td>
+          <td>기후위기 속 안정적 식량 공급</td>
+          <td>스마트팜·수직농장, 내건성 유전자교정 작물, 대체 단백질</td>
+          <td>음식물 쓰레기 감축, 저탄소·제철 식단 선택</td>
+        </tr>
+        <tr>
+          <td><strong>SDG 3 · 건강과 웰빙</strong></td>
+          <td>신·변종 감염병 통제와 보건 형평성</td>
+          <td>RT-qPCR·신속진단, mRNA 백신, AI 영상 진단·신약 탐색</td>
+          <td>근거 기반 예방접종 참여, 항생제 처방 준수(내성 예방)</td>
+        </tr>
+        <tr>
+          <td><strong>SDG 6 · 깨끗한 물</strong></td>
+          <td>전 세계 안전 식수·위생 접근성 확보</td>
+          <td>라이프스트로우 한외여과, 와카워터, 해수 담수화, 하수 재이용</td>
+          <td>절수 습관, 수질 오염 물질(폐의약품·폐식용유) 적정 배출</td>
+        </tr>
+        <tr>
+          <td><strong>SDG 7 · 깨끗한 에너지</strong></td>
+          <td>화석연료 탈피와 무탄소 전력망</td>
+          <td>태양광·풍력, 그린 수소·연료전지, ESS, AI 스마트그리드</td>
+          <td>에너지 소비효율 1등급 선택, 대기전력 차단, 대중교통 이용</td>
+        </tr>
+        <tr>
+          <td><strong>SDG 12 · 책임 소비·생산</strong></td>
+          <td>자원 고갈 방지와 폐기물 제로</td>
+          <td>순환경제, LCA 전 과정 평가, 도시광산, 화학적 재활용</td>
+          <td>다회용기 사용, 수리·재사용 우선, 정확한 분리배출</td>
+        </tr>
+        <tr>
+          <td><strong>SDG 13 · 기후변화 대응</strong></td>
+          <td>지구 평균 기온 상승 \(1.5^\circ\text{C}\) 억제</td>
+          <td>기후 예측 AI, CCUS·DAC, 블루카본·산림 복원</td>
+          <td>탄소발자국 점검, 기후·에너지 정책 숙의 및 투표 참여</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>과학적 소양(Scientific Literacy)을 갖춘 미래 시민의 4대 역량</h3>
+    <ol>
+      <li><strong>비판적 정보 판별력</strong>: 미디어와 SNS에 넘치는 과학·건강·기후 정보 중 동료 심사와 통계적 근거를 갖춘 과학적 사실과, 표본이 왜곡되었거나 상관관계를 인과관계로 둔갑시킨 유사과학·가짜뉴스를 구별합니다.</li>
+      <li><strong>정량적 위험·편익 이해</strong>: "위험 0%"라는 비현실적 기대 대신, \(R_0\)·백신 효능·탄소 예산·전 과정 평가(LCA)처럼 확률과 수치를 바탕으로 최선의 선택지를 비교합니다.</li>
+      <li><strong>ELSI 기반의 민주적 참여</strong>: 원전·방폐장 입지, AI 규제, 유전자 편집 허용 범위, 탄소세 도입처럼 과학적 사실과 가치가 교차하는 공공 정책에서 공청회·토론·투표에 합리적으로 참여합니다.</li>
+      <li><strong>글로벌 연대와 세대 간 책임</strong>: 기후위기와 감염병에는 국경이 없음을 인식하고, 백신 접근성 격차 해소·적정기술 나눔·미래 세대의 환경권 보전에 연대합니다.</li>
+    </ol>
+
+    <div class="example-box">
+      <strong>탐구·자료해석 예제 4 · 국가 탄소중립 수지 계산 및 적정기술 과학 원리 매칭</strong>
+      <p><strong>[문제 A] 가상 국가 K의 2050 탄소중립 시나리오 정량 분석</strong><br>
+        국가 K의 기준 연도(2020년) 연간 온실가스 총배출량은 \(600\text{ MtCO}_2\text{eq}\)(백만 톤 이산화탄소 환산량)이다. 국가 K는 2050년까지 다음 계획을 추진한다.</p>
+      <ul>
+        <li>① 재생에너지 전환·산업 효율화·수송 전기화를 통해 기준 연도 배출량의 <strong>\(65\%\)를 직접 감축</strong>한다.</li>
+        <li>② 산림 조림과 갯벌(블루카본) 복원 등 <strong>자연 흡수원(\(S_{\text{natural}}\))</strong>으로 연간 \(85\text{ MtCO}_2\text{eq}\)를 흡수한다.</li>
+        <li>③ 나머지 잔여 배출량은 <strong>CCUS 및 직접 공기 포집(DAC)</strong>으로 제거하여 탄소중립(\(E_{\text{net}} = 0\))을 달성한다.</li>
+      </ul>
+      <p>2050년 국가 K가 탄소중립을 달성하기 위해 CCUS·DAC로 제거해야 하는 연간 최소 \(\text{CO}_2\) 양(\(S_{\text{tech}}\))을 구하고, 만약 재생에너지 전환 감축률이 \(65\%\)가 아닌 \(45\%\)에 그친다면 기술적 제거 부담이 몇 배로 커지는지 비교하시오.</p>
+
+      <p><strong>[문제 B] 적정기술 판별과 기초 과학 원리 연결</strong><br>
+        다음 설명 (가)~(다)에 해당하는 적정기술을 적고, 보기 (라)가 적정기술의 조건에 부합하지 않는 이유를 서술하시오.</p>
+      <ul>
+        <li>(가) 두 토기 사이 젖은 모래의 물이 증발할 때 열을 흡수하는 원리를 이용해 전기 없이 채소를 신선하게 보관한다.</li>
+        <li>(나) 물과 소량의 표백제를 채운 페트병을 지붕에 설치해 햇빛의 굴절·산란으로 어두운 실내를 밝힌다.</li>
+        <li>(다) 미세 기공을 가진 중공사막을 통과시켜 전기 없이 병원성 세균과 원생생물을 물리적으로 걸러 낸다.</li>
+        <li>(라) 전력망이 없는 아프리카 오지 마을에 해외에서 수입한 초고압 대형 해수 담수화 설비를 설치했으나, 고가의 필터 교체와 전문 정비 인력이 없어 6개월 만에 방치되었다.</li>
+      </ul>
+
+      <p><strong>[단계별 풀이]</strong></p>
+      <ul>
+        <li><strong>문제 A 풀이</strong>:
+          <ol>
+            <li>감축률 \(65\%\) 달성 시 2050년 잔여 배출량은 다음과 같습니다.
+              $$ E_{\text{2050}} = 600 \times (1 - 0.65) = 600 \times 0.35 = \mathbf{210\text{ MtCO}_2\text{eq}} $$
+            </li>
+            <li>탄소중립 조건 \(E_{\text{net}} = E_{\text{2050}} - (S_{\text{natural}} + S_{\text{tech}}) = 0\)에 대입하면:
+              $$ S_{\text{tech}} = 210 - 85 = \mathbf{125\text{ MtCO}_2\text{eq}} $$
+            </li>
+            <li>만약 직접 감축률이 \(45\%\)에 그치면 잔여 배출량은 \(600 \times 0.55 = 330\text{ MtCO}_2\text{eq}\)가 되어, 필요한 기술적 제거량은 \(S'_{\text{tech}} = 330 - 85 = \mathbf{245\text{ MtCO}_2\text{eq}}\)로 약 <strong>\(1.96\text{배}\)</strong>(거의 2배!) 급증합니다. 이는 CCUS만 믿고 배출 감축을 미루면 기술적·경제적 부담이 감당 불가능하게 커짐을 수치로 입증합니다.</li>
+          </ol>
+        </li>
+        <li><strong>문제 B 풀이</strong>:
+          <ul>
+            <li>(가) <strong>항아리 냉장고(Zeer Pot)</strong> — 기화열 흡수(상태 변화)</li>
+            <li>(나) <strong>페트병 전구(Liter of Light)</strong> — 빛의 굴절·전반사·산란</li>
+            <li>(다) <strong>라이프스트로우(LifeStraw)</strong> — 막 여과(한외여과, 기공 크기 차)</li>
+            <li>(라) 부적합 이유: 적정기술은 현지 인프라·경제력에 맞고 <strong>현지 주민이 스스로 유지·보수할 수 있어야</strong> 합니다. (라)처럼 외부 고가 부품과 중앙 전력·전문 인력에 의존해 현지 자립 운용이 불가능한 설비는 아무리 최첨단이어도 지속가능한 적정기술이 아닙니다.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 탄소중립(CCUS), 순환경제(LCA), 적정기술 및 UN SDGs 통합 수업 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "우리나라가 2050년 탄소중립(Net-Zero)을 선언했다. 그렇다면 2050년에는 이산화탄소를 단 1그램도 배출하지 않는다는 뜻일까, 아니면 배출량과 흡수·제거량의 합이 0이라는 뜻일까?" ② "전기 콘센트도 없는 아프리카 사막 마을에서 토기 항아리 두 개와 젖은 모래만으로 채소를 일주일 넘게 보관하는 냉장고를 만들 수 있다. 어떤 중학교 과학 원리가 숨어 있을까?" ③ "재사용(수리·공유)과 재활용(녹여서 새 제품 만들기) 중 에너지와 탄소를 더 적게 쓰는 순환 고리는 어느 쪽일까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>탄소중립 = 탄소 배출량 절대 0 / 또는 CCUS만 대량 설치하면 석탄 화력발전을 계속해도 탄소중립이 된다</em> → <strong>두 극단 오개념을 수식 <code>E_net = E_emission − (S_natural + S_tech) = 0</code>으로 동시 교정!</strong> 첫째, 탄소중립은 절대 배출 0이 아니라 <strong>순배출량 0</strong>이다. 둘째, 예제 4-A 계산처럼 직접 배출을 줄이지 않으면 CCUS 에너지 페널티와 비용이 폭증하므로 <strong>배출 감축이 1순위, CCUS는 난감축 잔여 배출 상쇄용</strong>임을 수치로 납득시킨다. ② <em>적정기술 = 수준이 낮고 낡은 구식 기술이다</em> → 적정기술은 '낮은 기술'이 아니라 <strong>기초 과학 원리(기화열·광학 산란·나노 중공사막·구름 마찰)를 현지의 환경·경제·문화 제약 조건에 극한으로 최적화한 고도의 창의적 설계 기술</strong>임을 5대 사례의 과학 원리 분석으로 뒤집어 준다. ③ <em>스마트팜·수직농장은 물을 90% 아끼고 농약을 안 쓰니 무조건 100% 친환경이다</em> → 수직농장은 태양빛 대신 <strong>인공 LED 조명과 냉난방 공조에 막대한 전력을 소모</strong>한다! 만약 그 전기가 석탄 화력발전에서 온다면 LCA(전 과정 평가) 관점에서 탄소발자국이 클 수 있으므로, 반드시 <strong>재생에너지·폐열 연계</strong>와 함께 평가하는 균형 시각(비판적 사고!)을 길러 준다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>욕조 물 수위 비유(탄소 예산 &amp; Net-Zero)</strong>: 욕조에 수도꼭지(탄소 배출)로 물이 쏟아지는데 배수구(자연 흡수 + CCUS)가 작으면 물이 넘친다(기후위기). 배수구를 조금 넓히기(CCUS) 전에 먼저 <strong>수도꼭지를 확 잠그는 것(배출 감축)</strong>이 우선임을 직관화한다! ② <strong>교실 적정기술 미니 체험(10분)</strong>: 알코올 솜(또는 젖은 거즈)을 온도계 구부에 감고 부채질할 때 온도가 뚝 떨어지는 <strong>기화열 냉각 시연</strong>(항아리 냉장고 원리) + 물 채운 투명 페트병에 스마트폰 손전등을 수직으로 비추어 옆면 전체가 환하게 빛나는 <strong>굴절·산란 시연</strong>(페트병 전구 원리)을 직접 보여 주면 학생들의 감탄이 터진다. ③ <strong>SDGs 웨딩 케이크 프로젝트</strong>: 모둠별로 UN SDGs 17개 목표 중 하나를 뽑아, 통합과학1·2 전체에서 배운 과학 원리를 연결한 "우리 지역 지속가능 문제 해결 포스터(원리 + ELSI 점검 + 시민 실천)"를 제작·발표하며 1년간의 통합과학 여정을 완성한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 통합과학1 <a href="../integrated1/earth.html">지구 시스템</a>(탄소 순환), 통합과학2 <a href="ecosystem.html">생태계와 환경</a>(온실효과·기후변화·생물다양성), <a href="energy.html">발전과 신재생 에너지</a>(재생에너지·그린수소)의 완결편이며, 고2~3 <em>기후변화와 환경생태·지구과학·화학·융합과학</em>으로 자연스럽게 확장된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2028 수능·내신 핵심 평가 유형은 ① <strong>국가·기업 탄소 수지 표를 주고 Net-Zero 달성 조건 계산</strong>, ② <strong>CCUS의 포집(C)·활용(U)·저장(S) 중 e-Fuel 활용(재배출 순환) vs 광물 탄산화·지중 저장(영구 격리) 구분</strong>, ③ <strong>적정기술 5종과 기초 과학 원리(상태 변화·광학·막 여과·역학) 매칭 및 적정기술 조건 판별</strong>, ④ <strong>선형경제 vs 순환경제(내부 수리 소순환 우선 + LCA) 비교</strong>다.</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

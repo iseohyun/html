@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 확률과 통계, 확률, 수학적 확률, 통계적 확률, 확률의 덧셈정리, 여사건, 조건부확률, 확률의 곱셈정리, 베이즈 정리, 사건의 독립과 종속, 배반사건, 독립시행의 확률, 랜덤워크, 2022 개정 교육과정, 2028 수능, iseohyun">
+  <meta keywords="고등수학, 확률과 통계, 확률, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>2. 확률: 확률과 통계 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 일반 선택 「확률과 통계」 · 2. 확률 (2028 수능 공통 출제 범위)</span>
+      <ul>
+        <li><strong>교과 구분 및 성취기준</strong>: 일반 선택 과목 <strong>확률과 통계</strong> · 대단원 <strong>Ⅱ. 확률</strong> (<var>12확통02-01</var> ~ <var>12확통02-06</var>).</li>
+        <li><strong>2028 수능 개편 핵심 포인트</strong>: 2028학년도 수능부터 수학 선택과목이 폐지되어 <strong>대수 · 미적분Ⅰ · 확률과 통계</strong>가 모든 수험생의 <strong>공통 출제 범위</strong>로 통합된다. 2022 개정에서는 수학적·통계적 확률과 기본 성질이 통합 정비되었고, 실생활 맥락의 <strong>조건부확률·베이즈적 추론</strong>, <strong>배반과 독립의 엄밀한 판별</strong>, 공학 도구 기반 <strong>큰 수의 법칙 탐구</strong>가 한층 강조된다.</li>
+        <li><strong>선수 단원 연계</strong>: <a href="/math/middle/2-2.html">중2 경우의 수와 확률</a>(기초 확률과 합·곱의 법칙), 고1 공통수학1 경우의 수(순열 \({}_n\mathrm{P}_r\)·조합 \({}_n\mathrm{C}_r\)), <a href="/math/high/common2/set.html">고1 공통수학2 집합</a>(합집합·교집합·여집합·드모르간 법칙·포함-배제 원리), 확률과 통계 1단원 경우의 수(중복순열·같은 것이 있는 순열·중복조합·이항정리).</li>
+        <li><strong>후속 단원 직결</strong>: 확률과 통계 3단원 <strong>통계</strong>(확률변수와 확률분포, 독립시행이 그대로 분포가 되는 <strong>이항분포 \(B(n, p)\)</strong>, 큰 수의 법칙 정식화, 정규분포 근사 및 통계적 추정).</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교 2학년에서 만났던 확률이 "전체 경우의 수 분의 해당 경우의 수"라는 소박한 분수 계산이었다면, 고등학교 <strong>확률과 통계 · 2. 확률</strong>은 불확실한 현실 세계를 <strong>집합론적 엄밀성</strong>과 <strong>정보 갱신의 논리</strong>로 재구성하는 단원입니다.
+      세 개의 대단원은 하나의 매끄러운 서사로 이어집니다.
+      <strong>① 확률의 뜻과 기본 성질</strong>에서는 집합의 언어로 표본공간과 사건을 세우고 '동등 가능성'이라는 확률의 첫 단추와 덧셈·여사건 전략을 다집니다.
+      <strong>② 조건부확률과 곱셈정리</strong>에서는 새로운 정보(\(A\)의 발생)가 들어왔을 때 전체 우주가 어떻게 축소되는지, 그리고 관측된 결과로부터 숨겨진 원인을 역추적하는 <strong>베이즈 정리</strong>의 힘을 익힙니다.
+      마지막으로 <strong>③ 사건의 독립과 종속, 독립시행의 확률</strong>에서는 정보의 유무가 확률을 전혀 바꾸지 않는 '독립'의 본질을 '배반'과 날카롭게 분리하고, 동일한 독립시행을 \(n\)번 반복하는 <strong>이항 구조(\({}_n\mathrm{C}_r p^r (1-p)^{n-r}\))</strong>를 완성하여 곧바로 3단원 통계(이항분포)의 문을 엽니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 확률과 통계 · 2. 확률 전체 로드맵</caption>
+      <thead>
+        <tr>
+          <th>대단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 공식</th>
+          <th>수능 · 내신 최다 빈출 및 핵심 함정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 확률의 뜻과 기본 성질</strong></td>
+          <td><var>12확통02-01</var><br><var>12확통02-02</var><br><var>12확통02-03</var></td>
+          <td>표본공간·사건·배반·여사건, 수학적·통계적·기하적 확률, \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\), \(P(A^c)=1-P(A)\)</td>
+          <td>구별 안 되는 공에 번호 붙이기(동등 가능성), 도박사의 오류, '적어도 하나' 여사건 전략, 경우의 수(중복조합·함수 개수) 결합 확률</td>
+        </tr>
+        <tr>
+          <td><strong>2. 조건부확률과 곱셈정리</strong></td>
+          <td><var>12확통02-04</var><br><var>12확통02-06</var></td>
+          <td>\(P(B \mid A)=\frac{P(A\cap B)}{P(A)}\), \(P(A\cap B)=P(A)P(B \mid A)\), 전체확률의 법칙, 베이즈 정리</td>
+          <td>\(P(A\cap B)\) vs \(P(B \mid A)\) vs \(P(A \mid B)\) 혼동, 비복원 추출과 제비뽑기 공정성, 질병 위양성 역설·공장 불량품 역추적(분할표 해법)</td>
+        </tr>
+        <tr>
+          <td><strong>3. 사건의 독립과 종속, 독립시행의 확률</strong></td>
+          <td><var>12확통02-05</var><br><var>12확통02-06</var></td>
+          <td>독립 정의 \(P(A\cap B)=P(A)P(B)\), 여사건 독립 보존, 독립시행 \(P={}_n\mathrm{C}_r p^r (1-p)^{n-r}\)</td>
+          <td><strong>배반 vs 독립 치명적 오개념</strong>, 단일 시행 내 독립성 식 판별, 수직선 랜덤워크 연립방정식, 경기 조기 종료(먼저 \(k\)승) 함정</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 확률의 뜻과 기본 성질 -->
+    <!-- ===================================================================== -->
+    <h1>확률의 뜻과 기본 성질</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12확통02-01</var> <var>12확통02-02</var> <var>12확통02-03</var></span>
+      <ul>
+        <li><strong><a href="/math/high/common2/set.html">고1 집합 연산</a></strong>: 전체집합 \(U\), 공집합 \(\emptyset\), 합집합 \(A \cup B\), 교집합 \(A \cap B\), 여집합 \(A^c\), 서로소(\(A \cap B = \emptyset\)), 포함-배제 원리 \(n(A \cup B) = n(A) + n(B) - n(A \cap B)\), 드모르간 법칙 \((A \cup B)^c = A^c \cap B^c\), \((A \cap B)^c = A^c \cup B^c\).</li>
+        <li><strong>경우의 수 도구</strong>: 합의 법칙(동시에 일어나지 않을 때), 곱의 법칙(잇달아 일어날 때), 순열 \({}_n\mathrm{P}_r\), 조합 \({}_n\mathrm{C}_r\), 같은 것이 있는 순열, 중복조합 \({}_n\mathrm{H}_r\).</li>
+        <li><strong>성취기준 핵심</strong>: 확률의 개념(수학적·통계적 확률)과 기본 성질을 설명하고, 확률의 덧셈정리와 여사건의 확률을 활용하여 문제를 해결할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h2>시행과 사건 — 확률을 집합의 언어로 번역하기</h2>
+    <p>
+      확률론이 근대 수학으로 도약할 수 있었던 결정적 계기는 러시아 수학자 콜모고로프(A. Kolmogorov, 1933)가 우연한 현상을 <strong>집합(Set)</strong> 위에 올려놓았기 때문입니다.
+      고교 확률 단원의 모든 용어는 <a href="/math/high/common2/set.html">고1 집합 단원</a>의 개념과 정확히 1:1로 대응합니다.
+    </p>
+
+    <ul>
+      <li><strong>시행(Trial)</strong>: 주사위나 동전을 던지는 것처럼 <strong>같은 조건에서 여러 번 반복할 수 있고, 그 결과가 우연에 의하여 결정되는</strong> 실험이나 관찰.</li>
+      <li><strong>표본공간(Sample Space, \(S\))</strong>: 어떤 시행에서 일어날 수 있는 <strong>모든 결과의 집합</strong>. (예: 한 개의 주사위를 던질 때 \(S = \{1, 2, 3, 4, 5, 6\}\)).</li>
+      <li><strong>사건(Event, \(A, B, \dots\))</strong>: 표본공간 \(S\)의 <strong>부분집합</strong>. 특히 시행 결과로 반드시 일어나는 \(S\) 자신을 <strong>전사건</strong>, 절대로 일어나지 않는 \(\emptyset\)을 <strong>공사건</strong>이라 한다.</li>
+      <li><strong>근원사건(Elementary Event)</strong>: 표본공간 \(S\)의 부분집합 중 <strong>원소 1개로 이루어진 사건</strong>. (예: \(\{1\}, \{2\}, \dots, \{6\}\)). <em>주의: 원소 \(1\) 자체는 '결과'이고, 중괄호로 감싼 \(\{1\}\)이 '근원사건'이다.</em></li>
+      <li><strong>합사건(\(A \cup B\))과 곱사건(\(A \cap B\))</strong>: \(A\) 또는 \(B\)가 일어나는 사건이 \(A \cup B\), \(A\)와 \(B\)가 <strong>동시에</strong> 일어나는 사건이 \(A \cap B\)이다.</li>
+      <li><strong>배반사건(Mutually Exclusive Events)</strong>: 두 사건 \(A, B\)가 동시에 일어날 수 없을 때, 즉 <strong>\(A \cap B = \emptyset\)</strong>일 때 두 사건은 <strong>서로 배반</strong>이라고 한다.</li>
+      <li><strong>여사건(Complementary Event, \(A^c\))</strong>: 사건 \(A\)가 일어나지 않는 사건(\(A^c = S - A\)). 정의상 <strong>\(A \cap A^c = \emptyset\)</strong>(항상 배반)이고 <strong>\(A \cup A^c = S\)</strong>이다.</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>집합 용어 ↔ 확률 용어 1:1 번역표</caption>
+      <thead>
+        <tr>
+          <th>확률 용어</th>
+          <th>기호</th>
+          <th>대응하는 집합 개념</th>
+          <th>주사위 1개 시행(\(S=\{1,2,3,4,5,6\}\)) 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>표본공간 (전사건)</strong></td>
+          <td>\(S\)</td>
+          <td>전체집합 \(U\)</td>
+          <td>\(\{1, 2, 3, 4, 5, 6\}\)</td>
+        </tr>
+        <tr>
+          <td><strong>사건 / 공사건</strong></td>
+          <td>\(A \subset S\), \(\emptyset\)</td>
+          <td>부분집합 / 공집합</td>
+          <td>짝수의 눈 \(A=\{2, 4, 6\}\) / \(7\)의 눈 \(\emptyset\)</td>
+        </tr>
+        <tr>
+          <td><strong>근원사건</strong></td>
+          <td>\(\{e\}\)</td>
+          <td>원소 1개인 부분집합</td>
+          <td>\(\{1\}, \{2\}, \{3\}, \{4\}, \{5\}, \{6\}\) (총 6개)</td>
+        </tr>
+        <tr>
+          <td><strong>합사건 / 곱사건</strong></td>
+          <td>\(A \cup B\), \(A \cap B\)</td>
+          <td>합집합 / 교집합</td>
+          <td>\(B=\{2,3,5\}\)일 때 \(A\cup B=\{2,3,4,5,6\}\), \(A\cap B=\{2\}\)</td>
+        </tr>
+        <tr>
+          <td><strong>배반사건</strong></td>
+          <td>\(A \cap B = \emptyset\)</td>
+          <td>서로소인 두 집합</td>
+          <td>짝수 \(\{2,4,6\}\)과 홀수 \(\{1,3,5\}\) (또는 \(\{1,2\}\)와 \(\{5,6\}\))</td>
+        </tr>
+        <tr>
+          <td><strong>여사건</strong></td>
+          <td>\(A^c\)</td>
+          <td>여집합</td>
+          <td>짝수의 여사건 \(A^c = \{1, 3, 5\}\) (항상 \(A\)와 배반!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>핵심 주의 · '배반사건'과 '여사건'의 포함 관계 혼동 금지!</strong>
+      <p>
+        여사건 \(A\)와 \(A^c\)는 항상 \(A \cap A^c = \emptyset\)이므로 <strong>언제나 배반사건</strong>이지만, 그 역은 성립하지 않는다!
+        예를 들어 주사위에서 \(A = \{1, 2\}\)와 \(B = \{5, 6\}\)은 \(A \cap B = \emptyset\)이므로 <strong>배반사건</strong>이지만, \(A \cup B = \{1, 2, 5, 6\} \neq S\)이므로 <strong>여사건은 아니다</strong>.
+        즉, <strong>여사건은 '배반(\(A \cap B = \emptyset\)) + 빈틈없는 분할(\(A \cup B = S\))'</strong>의 두 조건을 모두 만족하는 가장 특수한 배반사건이다.
+      </p>
+    </div>
+
+    <h2>수학적 확률과 '동등 가능성' — 구별 안 되는 공에도 반드시 번호를 붙여야 하는 이유!</h2>
+
+    <div class="formula-box">
+      <strong>수학적 확률(라플라스 확률)의 정의와 대전제</strong>
+      <p>
+        어떤 시행의 표본공간 \(S\)가 유한 개의 근원사건으로 이루어져 있고, <strong>각 근원사건이 일어날 가능성이 모두 같을 때(동등 가능성, Equally Likely Outcomes)</strong>, 사건 \(A\)가 일어날 <strong>수학적 확률</strong> \(P(A)\)는 다음과 같이 정의한다.
+      </p>
+      $$ P(A) = \frac{n(A)}{n(S)} = \frac{(\text{사건 } A\text{가 일어나는 경우의 수})}{(\text{일어날 수 있는 모든 경우의 수})} $$
+    </div>
+
+    <p>
+      수학적 확률 공식은 겉보기에 중학교 공식과 똑같아 보이지만, 고등학교에서 학생들의 정답률을 가장 잔인하게 가르는 숨은 지뢰가 바로 <strong>"각 근원사건이 일어날 가능성이 모두 같을 때"</strong>라는 단서 조항입니다.
+      이 전제가 깨진 표본공간 위에서 \(\frac{n(A)}{n(S)}\)을 계산하면 공식은 100% 틀린 답을 뱉어냅니다.
+    </p>
+
+    <div class="warn-box">
+      <strong>확률 단원 최대의 함정 · "구별되지 않는 공도 확률에서는 반드시 서로 다른 공으로 번호를 붙여 세어라!"</strong>
+      <p>
+        주머니에 모양과 크기가 완전히 똑같은 <strong>흰 공 2개와 검은 공 1개</strong>가 들어 있다. 이 주머니에서 임의로 공 2개를 동시에 꺼낼 때, <strong>모두 흰 공이 나올 확률</strong>은 얼마인가?
+      </p>
+      <ul>
+        <li><strong>치명적 오답 (\(\frac{1}{2}\))</strong>: "흰 공 2개는 구별이 안 되니까 나올 수 있는 결과는 \(\{\text{흰, 흰}\}\)과 \(\{\text{흰, 검}\}\)의 2가지뿐! 그중 1가지니까 확률은 \(\frac{1}{2}\)이다." → <strong>완전한 오류!</strong></li>
+        <li><strong>왜 틀렸는가?</strong>: 눈으로 보기에 흰 공 2개가 똑같아 보일 뿐, 물리적 현실 속에서 주머니 안의 세 공은 서로 다른 공간을 차지하는 <strong>3개의 별개 실체</strong>다! 손이 주머니에 들어가 어떤 공을 잡을지는 공의 색깔이 아니라 각 공의 개별 존재에 의해 결정된다. 따라서 흰 공 두 개에 보이지 않는 이름표 \(W_1, W_2\)를 붙이고 검은 공을 \(B\)라 해야 비로소 3개의 조합 \(\{W_1, W_2\}\), \(\{W_1, B\}\), \(\{W_2, B\}\)가 <strong>모두 동일한 가능성(\(\frac{1}{3}\)씩)</strong>을 갖는다!</li>
+        <li><strong>올바른 정답 (\(\frac{1}{3}\))</strong>: \(\{\text{흰, 검}\}\)은 실제로는 \(\{W_1, B\}\)와 \(\{W_2, B\}\) <strong>2가지 근원사건이 합쳐진 사건</strong>(발생 가능성 \(\frac{2}{3}\))이고, \(\{\text{흰, 흰}\}\)은 \(\{W_1, W_2\}\) <strong>1가지 근원사건</strong>(발생 가능성 \(\frac{1}{3}\))이다. 따라서 정답은
+          $$ P(\text{모두 흰 공}) = \frac{{}_2\mathrm{C}_2}{{}_3\mathrm{C}_2} = \frac{1}{3} $$
+        </li>
+        <li><strong>역사적 명오류 — 달랑베르(d'Alembert)의 동전 2개 착각</strong>: 18세기 프랑스의 대수학자 달랑베르조차 "동전 2개를 동시에 던지면 결과는 \(\{\text{앞앞}, \text{앞뒤}, \text{뒤뒤}\}\)의 3가지이므로 적어도 하나 앞면일 확률은 \(\frac{2}{3}\)"라고 백과전서에 잘못 적었다! 동전 2개가 똑같이 생겼더라도 1번 동전과 2번 동전을 구분해 \((H,H), (H,T), (T,H), (T,T)\) <strong>4가지 동등 근원사건</strong>으로 세어야 올바른 확률 \(\frac{3}{4}\)이 나온다.</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 320" width="700" height="320" style="max-width: 100%; height: auto;" role="img" aria-label="구별 안 되는 공에 번호를 붙여 동등 가능성을 확보하는 원리와 확률의 덧셈정리·기하적 확률 비교 도식">
+        <rect x="0" y="0" width="700" height="320" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">수학적 확률의 생명선: '동등 가능성' 확보(구별 안 되는 공 → 번호 부여)와 포함-배제 직관</text>
+
+        <!-- Left panel: Wrong vs Right for indistinguishable balls -->
+        <rect x="18" y="42" width="388" height="262" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="32" y="64" font-size="13" font-weight="700" fill="#0f172a">주머니: 흰 공 2개, 검은 공 1개 → 2개 동시 추출</text>
+
+        <!-- Wrong sub-box -->
+        <rect x="32" y="76" width="360" height="84" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+        <text x="44" y="95" font-size="12" font-weight="700" fill="#b91c1c">✗ 잘못된 표본공간 (구별 무시 → 동등 가능성 파괴!)</text>
+        <!-- Outcome 1: W W -->
+        <rect x="46" y="106" width="110" height="42" rx="6" fill="#ffffff" stroke="#f87171" stroke-width="1.2" />
+        <circle cx="80" cy="127" r="11" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+        <circle cx="116" cy="127" r="11" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+        <!-- Outcome 2: W B -->
+        <rect x="172" y="106" width="110" height="42" rx="6" fill="#ffffff" stroke="#f87171" stroke-width="1.2" />
+        <circle cx="206" cy="127" r="11" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+        <circle cx="242" cy="127" r="11" fill="#1e293b" stroke="#0f172a" stroke-width="1.8" />
+        <text x="294" y="122" font-size="11.5" font-weight="700" fill="#b91c1c">2가지로 착각</text>
+        <text x="294" y="139" font-size="11" fill="#991b1b">P = 1/2 (오답!)</text>
+
+        <!-- Right sub-box -->
+        <rect x="32" y="172" width="360" height="120" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="44" y="191" font-size="12" font-weight="700" fill="#047857">✓ 올바른 표본공간 (번호 W₁, W₂, B 부여 → 3가지 모두 1/3씩 동등!)</text>
+        <!-- Pair 1: W1 W2 -->
+        <rect x="44" y="203" width="104" height="54" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <circle cx="76" cy="225" r="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" />
+        <text x="76" y="229" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">W₁</text>
+        <circle cx="114" cy="225" r="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" />
+        <text x="114" y="229" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">W₂</text>
+        <text x="96" y="251" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e40af">1/3 (모두 흰)</text>
+
+        <!-- Pair 2: W1 B -->
+        <rect x="160" y="203" width="104" height="54" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="1.4" />
+        <circle cx="192" cy="225" r="12" fill="#ffffff" stroke="#334155" stroke-width="1.8" />
+        <text x="192" y="229" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">W₁</text>
+        <circle cx="230" cy="225" r="12" fill="#1e293b" stroke="#0f172a" stroke-width="1.8" />
+        <text x="230" y="229" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">B</text>
+        <text x="212" y="251" font-size="10.5" text-anchor="middle" fill="#065f46">1/3 (흰+검)</text>
+
+        <!-- Pair 3: W2 B -->
+        <rect x="276" y="203" width="104" height="54" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="1.4" />
+        <circle cx="308" cy="225" r="12" fill="#ffffff" stroke="#334155" stroke-width="1.8" />
+        <text x="308" y="229" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">W₂</text>
+        <circle cx="346" cy="225" r="12" fill="#1e293b" stroke="#0f172a" stroke-width="1.8" />
+        <text x="346" y="229" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">B</text>
+        <text x="328" y="251" font-size="10.5" text-anchor="middle" fill="#065f46">1/3 (흰+검)</text>
+
+        <text x="212" y="280" font-size="11.5" font-weight="700" text-anchor="middle" fill="#047857">따라서 P(모두 흰) = 1/3,  P(흰1·검1) = 2/3 (합 = 1)</text>
+
+        <!-- Right panel: Addition rule Venn diagram (Inclusion-Exclusion) -->
+        <rect x="420" y="42" width="262" height="262" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="434" y="64" font-size="13" font-weight="700" fill="#0f172a">확률의 덧셈정리 (포함-배제)</text>
+        <!-- Sample space S -->
+        <rect x="438" y="78" width="226" height="156" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" />
+        <text x="447" y="96" font-size="12" font-weight="700" fill="#475569">S  (P(S) = 1)</text>
+        <!-- Circle A -->
+        <circle cx="520" cy="158" r="56" fill="rgba(37, 99, 235, 0.22)" stroke="#2563eb" stroke-width="2" />
+        <!-- Circle B -->
+        <circle cx="582" cy="158" r="56" fill="rgba(220, 38, 38, 0.20)" stroke="#dc2626" stroke-width="2" />
+        <!-- Overlap label -->
+        <text x="488" y="156" font-size="13" font-weight="700" text-anchor="middle" fill="#1d4ed8">A</text>
+        <text x="614" y="156" font-size="13" font-weight="700" text-anchor="middle" fill="#b91c1c">B</text>
+        <text x="551" y="153" font-size="11" font-weight="700" text-anchor="middle" fill="#581c87">A∩B</text>
+        <text x="551" y="168" font-size="10" text-anchor="middle" fill="#6b21a8">(2번 셈!)</text>
+        <text x="656" y="226" font-size="10.5" text-anchor="end" fill="#475569">(A∪B)ᶜ = Aᶜ∩Bᶜ</text>
+
+        <!-- Formula footer in right box -->
+        <rect x="434" y="244" width="234" height="48" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="551" y="263" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">P(A∪B) = P(A) + P(B) - P(A∩B)</text>
+        <text x="551" y="281" font-size="10.5" text-anchor="middle" fill="#1e40af">배반(A∩B=∅)이면 P(A∩B)=0 → 단순 합!</text>
+      </svg>
+      <div class="caption">좌: 구별되지 않는 공도 번호를 붙여 동등 가능한 근원사건을 만들어야 정확한 수학적 확률을 얻는다. 우: 확률의 덧셈정리는 교집합 A∩B의 중복 계산을 한 번 빼는 포함-배제 원리다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 구별 안 되는 공 vs 경우의 수(조합) 확률 계산의 핵심 원칙</strong>
+      <p>모양과 크기가 같은 빨간 공 4개와 파란 공 3개가 들어 있는 주머니에서 임의로 3개의 공을 동시에 꺼낼 때, 빨간 공 2개와 파란 공 1개가 나올 확률을 구하시오.</p>
+      <ol>
+        <li><strong>1단계 (번호 부여하여 동등 가능한 표본공간 구성)</strong>: 빨간 공 4개를 \(R_1, R_2, R_3, R_4\), 파란 공 3개를 \(B_1, B_2, B_3\)로 모두 구별한다. 총 7개의 서로 다른 공에서 3개를 꺼내는 모든 경우의 수는:
+          $$ n(S) = {}_7\mathrm{C}_3 = \frac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35 $$
+        </li>
+        <li><strong>2단계 (사건의 경우의 수)</strong>: 빨간 공 4개 중 2개, 파란 공 3개 중 1개를 택하는 경우의 수는:
+          $$ n(A) = {}_4\mathrm{C}_2 \times {}_3\mathrm{C}_1 = 6 \times 3 = 18 $$
+        </li>
+        <li><strong>3단계 (확률 계산)</strong>: \(P(A) = \mathbf{\frac{18}{35}}\).
+          <em>(체크: 만약 같은 색 공을 구별하지 않고 '빨3, 빨2파1, 빨1파2, 파3'의 4가지 결과로 세어 \(\frac{1}{4}\)이라 답했다면 동등 가능성을 위배한 치명적 오답이다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>수능 필수 연결 · '경우의 수' 단원의 중복조합(\({}_n\mathrm{H}_r\))과 확률의 만남 주의!</strong>
+      <p>
+        확률 문제에서 "구별되지 않는 공 5개를 서로 다른 상자 A, B, C에 넣는다"는 문장이 나오면 조심해야 한다.
+        <strong>경우의 수</strong>만 물으면 중복조합 \({}_3\mathrm{H}_5 = 21\)가지가 맞지만, <strong>"각 공을 임의로 상자 A, B, C 중 하나에 넣을 때의 확률"</strong>을 물으면 5개의 공은 각각 독립적으로 3개 상자 중 하나를 선택하므로 <strong>중복순열 \(3^5 = 243\)가지</strong>가 동등 가능한 표본공간이다!
+        단, 문제에서 명시적으로 <em>"만들어진 21가지 경우 중 하나를 임의로 택할 때"</em>라고 표본공간 자체를 지정해 준 경우에만 분모가 \({}_3\mathrm{H}_5 = 21\)이 된다. 문장의 시행 주체가 <strong>'공을 던지는가'</strong> vs <strong>'배열 결과를 뽑는가'</strong>를 반드시 구분하라!
+      </p>
+    </div>
+
+    <h2>통계적 확률(큰 수의 법칙 직관)과 기하적 확률 맛보기</h2>
+    <p>
+      현실 세계에는 수학적 확률 공식 \(P(A) = \frac{n(A)}{n(S)}\)을 적용할 수 없는 대상이 훨씬 많습니다.
+      예를 들어 <strong>압정을 던졌을 때 침이 위를 향할 확률</strong>, <strong>내년 프로야구 타자의 안타 확률</strong>, <strong>40대 남성의 1년 내 교통사고 확률</strong>은 각 근원사건이 대칭적이지 않아 수학적으로 미리 계산할 수 없습니다.
+      이때 등장하는 것이 실제 실험 데이터에 기반한 <strong>통계적 확률(경험적 확률)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>통계적 확률과 큰 수의 법칙(Law of Large Numbers) 직관</strong>
+      <p>
+        같은 시행을 \(n\)번 반복했을 때 사건 \(A\)가 일어난 횟수를 \(r_n\)이라 하면, <strong>상대도수 \(\frac{r_n}{n}\)</strong>는 시행 횟수 \(n\)이 한없이 커짐에 따라 일정한 값 \(p\)에 가까워지는 성질을 보인다(<strong>큰 수의 법칙</strong>). 이때의 일정한 값 \(p\)를 사건 \(A\)의 <strong>통계적 확률</strong>이라 한다.
+      </p>
+      <p>
+        현실에서는 무한 번 시행할 수 없으므로, 충분히 큰 \(n\)에 대하여 상대도수 \(\frac{r_n}{n}\)을 확률의 근삿값으로 사용한다.
+        한편 수학적 확률이 \(p\)인 시행(예: 공정한 주사위에서 1의 눈, \(p = \frac{1}{6}\))을 수만 번 반복하면 상대도수 \(\frac{r_n}{n}\)은 거의 확실하게 수학적 확률 \(p\)에 수렴한다.
+      </p>
+    </div>
+
+    <div class="warn-box">
+      <strong>흔한 오개념 격파 · '도박사의 오류(Gambler's Fallacy)' vs 진짜 큰 수의 법칙</strong>
+      <p>
+        "공정한 동전을 던져 <strong>앞면이 10번 연속</strong> 나왔다. 큰 수의 법칙에 따라 앞·뒤 비율이 \(50\%\)로 맞춰져야 하니까, 11번째에는 뒷면이 나올 확률이 더 높지 않을까?"
+      </p>
+      <ul>
+        <li><strong>완전한 착각!</strong> 동전은 기억 장치가 없다. 11번째 던지기에서 뒷면이 나올 확률은 여전히 정확히 \(\frac{1}{2}\)이다.</li>
+        <li><strong>큰 수의 법칙의 진짜 메커니즘 (희석 효과, Dilution)</strong>: 큰 수의 법칙은 <em>"앞면이 10번 많았으니 앞으로 뒷면이 10번 더 나와서 개수 차이(\(|r_n - \frac{n}{2}|\))를 \(0\)으로 복구한다"</em>는 법칙이 <strong>절대 아니다!</strong>
+          오히려 초기의 10번 편차가 그대로 유지되더라도, 이후 \(n = 100,000\)번을 더 던져 반반(\(50,000\)씩) 나오면 상대도수가 \(\frac{50,010}{100,010} \approx 0.50005\)로 <strong>큰 분모 \(n\)에 의해 초기 편차가 희석되어 \(\frac{1}{2}\)에 수렴</strong>하는 것이다!</li>
+      </ul>
+    </div>
+
+    <h3>기하적 확률(Geometric Probability) 맛보기</h3>
+    <p>
+      표본공간의 원소가 유한 개가 아니라 선분·평면도형·입체도형처럼 <strong>연속적인 무한 집합</strong>일 때는 원소의 개수를 셀 수 없습니다.
+      이처럼 점의 위치가 영역 전체에 고르게(균일하게) 놓일 때, 개수 대신 <strong>길이 · 넓이 · 부피의 비</strong>로 정의하는 확률을 <strong>기하적 확률</strong>이라 합니다.
+      (2022 개정 교육과정에서는 공식 암기보다 탐구·심화 소재로 다루어지며, 도형과 결합한 내신·모의고사 문항으로 자주 출제됩니다.)
+    </p>
+    $$ P(A) = \frac{(\text{사건 } A\text{에 해당하는 영역의 길이, 넓이 또는 부피})}{(\text{표본공간 } S\text{에 해당하는 전체 영역의 길이, 넓이 또는 부피})} $$
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 기하적 확률의 고전: 두 친구의 '만남의 문제'</strong>
+      <p>민수와 지수가 오후 2시부터 3시(60분) 사이에 임의의 시각에 도서관 앞에서 만나기로 했다. 먼저 도착한 사람은 상대방을 <strong>15분만 기다리고</strong> 오지 않으면 그냥 떠난다고 할 때, 두 사람이 만날 확률을 구하시오.</p>
+      <ol>
+        <li><strong>1단계 (좌표화 및 표본공간 넓이)</strong>: 2시 이후 민수와 지수의 도착 시각(분)을 각각 \(x, y\)라 하면 \(0 \le x \le 60\), \(0 \le y \le 60\). 전체 표본공간 \(S\)는 한 변의 길이가 \(60\)인 정사각형이므로 전체 넓이는 \(60^2 = 3600\).</li>
+        <li><strong>2단계 (만나는 조건을 부등식 영역으로 번역)</strong>: 두 사람의 도착 시각 차이가 15분 이하이면 만나므로 \(|x - y| \le 15\), 즉 \(x - 15 \le y \le x + 15\).</li>
+        <li><strong>3단계 (여사건 넓이 활용)</strong>: 만나지 못하는 영역은 직선 \(y = x + 15\) 위쪽과 \(y = x - 15\) 아래쪽의 합동인 두 직각이등변삼각형이다. 각 삼각형의 밑변과 높이는 \(60 - 15 = 45\)이므로, 못 만나는 영역의 넓이 합은:
+          $$ 2 \times \left(\frac{1}{2} \times 45 \times 45\right) = 45^2 = 2025 $$
+        </li>
+        <li><strong>4단계 (확률 계산)</strong>:
+          $$ P(\text{만남}) = 1 - \frac{45^2}{60^2} = 1 - \left(\frac{3}{4}\right)^2 = 1 - \frac{9}{16} = \mathbf{\frac{7}{16}} \quad (43.75\%) $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 동등 가능성(구별 안 되는 공 번호 붙이기)과 통계적 확률(도박사의 오류 교정)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "주머니에 똑같이 생긴 흰 공 2개와 검은 공 1개가 있습니다. 2개를 꺼내면 색깔 조합은 (흰, 흰) 아니면 (흰, 검) 2가지뿐인데, 왜 모두 흰 공이 나올 확률이 \(\frac{1}{2}\)이 아닐까요?" ② "동전을 10번 던져 10번 다 앞면이 나왔습니다. 11번째에는 뒷면이 나올 차례일까요? 그렇다면 동전이 방금 전까지 앞면이 10번 나왔다는 걸 기억하고 있다는 뜻인가요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>구별 안 되는 공의 표본공간 축소 오류</em>: 말로만 "구별해야 해"라고 하면 학생들이 납득하지 못합니다. 흰 공 두 개 중 하나에 교사가 형광펜으로 몰래 아주 작은 점(번호)을 찍거나, 아예 <strong>색깔은 같지만 번호가 1, 2 적힌 탁구공</strong>으로 교실에서 30회 실험해 보세요. \((W_1, B), (W_2, B)\)가 \((W_1, W_2)\)의 두 배 빈도로 쏟아지는 것을 눈으로 본 순간 동등 가능성 개념이 영구 각인됩니다. ② <em>도박사의 오류</em>: 큰 수의 법칙을 '개수 균형 복구'로 오해하는 학생에게 "초기 10연속 앞면 이후 10,000번을 반반(5,000 : 5,000) 던졌을 때의 비율 \(\frac{5010}{10010} \approx 0.5005\)"을 직접 계산기로 두드려 보게 하면 '복구'가 아니라 '희석'임을 즉시 깨닫습니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 판서 최상단에 <strong>"확률의 제1계명: 똑같이 생겼어도 현실에서 따로 만질 수 있으면 모두 번호표(\(W_1, W_2\))를 붙인다!"</strong>를 박스로 고정합니다. 이어서 <strong>수학적 확률(이론·대칭성)</strong> ↔ <strong>통계적 확률(실험·상대도수 극한)</strong> ↔ <strong>기하적 확률(연속·넓이비)</strong>의 3축 확장도를 한눈에 정리합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 1단원 '경우의 수' 직후에 배우기 때문에 학생들이 같은 것이 있는 순열·중복조합을 무작정 확률 분모에 넣는 전이 오류가 매우 잦습니다. "경우의 수는 눈으로 보이는 무늬의 개수, 확률의 분모는 손이 만지는 개별 실체의 동등한 선택 수"로 두 단원의 시선 차이를 분명히 선 그어 주세요. 통계적 확률의 수렴은 3단원 통계의 '큰 수의 법칙(이항분포에서의 체비쇼프/시뮬레이션 탐구)'으로 직접 이어집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 교육과정에서는 공학 도구(스프레드시트·파이썬·통그라미 등)를 이용해 주사위나 동전 던지기 시행 횟수 \(n = 10, 100, 1000, 10000\)에 따른 상대도수 꺾은선 그래프의 수렴 과정을 직접 관찰하는 탐구 활동이 권장됩니다. 기하적 확률에서는 원의 현의 길이처럼 '임의'의 정의 방식에 따라 확률이 달라질 수 있는 베르트랑 역설은 심화 흥미 소재로만 가볍게 언급하고, 평가에는 균일 넓이비가 명확한 다트판·만남의 문제 수준을 출제하세요.</li>
+      </ul>
+    </details>
+
+    <h2>확률의 기본 성질, 덧셈정리, 그리고 여사건('적어도 하나') 전략</h2>
+
+    <div class="formula-box">
+      <strong>확률의 기본 성질 · 덧셈정리 · 여사건의 확률 핵심 공식 모음</strong>
+      <ol>
+        <li><strong>확률의 기본 성질</strong>: 임의의 사건 \(A\)에 대하여
+          $$ 0 \le P(A) \le 1, \qquad P(S) = 1, \qquad P(\emptyset) = 0 $$
+        </li>
+        <li><strong>확률의 덧셈정리 (일반형)</strong>: 두 사건 \(A, B\)에 대하여
+          $$ P(A \cup B) = P(A) + P(B) - P(A \cap B) $$
+          특히 \(A, B\)가 <strong>서로 배반사건(\(A \cap B = \emptyset\))</strong>이면 \(P(A \cap B) = 0\)이므로:
+          $$ P(A \cup B) = P(A) + P(B) $$
+        </li>
+        <li><strong>세 사건으로의 확장 (포함-배제 원리)</strong>:
+          $$ P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(C \cap A) + P(A \cap B \cap C) $$
+        </li>
+        <li><strong>여사건의 확률</strong>:
+          $$ P(A^c) = 1 - P(A) $$
+        </li>
+        <li><strong>드모르간 법칙 결합 공식 (실전 단골!)</strong>:
+          $$ P(A^c \cap B^c) = P((A \cup B)^c) = 1 - P(A \cup B), \qquad P(A^c \cup B^c) = P((A \cap B)^c) = 1 - P(A \cap B) $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 유도 · 확률의 기본 성질, 덧셈정리, 여사건의 확률 증명</strong>
+      <p>유한 표본공간 \(S\) (\(n(S) &gt; 0\))에서 모든 근원사건이 동등 가능할 때:</p>
+      <ol>
+        <li><strong>기본 성질</strong>: 임의의 사건 \(A\)는 \(\emptyset \subset A \subset S\)이므로 원소의 개수 사이에 \(0 \le n(A) \le n(S)\)가 성립한다. 각 변을 양수 \(n(S)\)로 나누면:
+          $$ 0 \le \frac{n(A)}{n(S)} \le 1 \implies 0 \le P(A) \le 1 $$
+          또한 \(P(S) = \frac{n(S)}{n(S)} = 1\), \(P(\emptyset) = \frac{0}{n(S)} = 0\).
+        </li>
+        <li><strong>확률의 덧셈정리</strong>: 집합의 원소 개수 공식(포함-배제 원리) \(n(A \cup B) = n(A) + n(B) - n(A \cap B)\)의 양변을 \(n(S)\)로 나누면:
+          $$ \frac{n(A \cup B)}{n(S)} = \frac{n(A)}{n(S)} + \frac{n(B)}{n(S)} - \frac{n(A \cap B)}{n(S)} \implies P(A \cup B) = P(A) + P(B) - P(A \cap B) $$
+        </li>
+        <li><strong>여사건의 확률</strong>: 사건 \(A\)와 여사건 \(A^c\)는 서로 배반(\(A \cap A^c = \emptyset\))이고 \(A \cup A^c = S\)이므로, 배반사건의 덧셈정리에 의해:
+          $$ 1 = P(S) = P(A \cup A^c) = P(A) + P(A^c) \implies P(A^c) = 1 - P(A) \qquad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <h3>여사건 전략을 발동해야 하는 4가지 실전 신호어</h3>
+    <p>
+      사건 \(A\)를 직접 구하려면 케이스를 4~5개 이상 쪼개야 하는데, 정반대 사건 \(A^c\)는 단 1~2가지 케이스로 깔끔하게 끝나는 경우가 매우 많습니다.
+      문제 문장 속에 다음 신호어가 보이면 곧바로 <strong>"\(1 - P(\text{여사건})\)"</strong>부터 검토하세요!
+    </p>
+    <ul>
+      <li><strong>신호 ① "적어도 하나(하나 이상)는 ~이다"</strong> ↔ 여사건: <strong>"모두 ~이 아니다"</strong></li>
+      <li><strong>신호 ② "곱이 짝수이다"</strong> ↔ 여사건: <strong>"모두 홀수이다"</strong> (반대로 "곱이 3의 배수이다" ↔ 여사건: "모두 3의 배수가 아니다")</li>
+      <li><strong>신호 ③ "서로 같은 것이 적어도 한 쌍 있다"</strong> (예: 생일 역설, 같은 색 양말) ↔ 여사건: <strong>"모두 서로 다르다"</strong></li>
+      <li><strong>신호 ④ "차이가 ~이상이다 / 최대값이 ~이하가 아니다"</strong> 등 부등식의 여집합이 훨씬 단순할 때.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 확률의 덧셈정리(배반 여부 점검)와 여사건 전략</strong>
+      <p><strong>[문제 A · 덧셈정리와 드모르간]</strong> \(1\)부터 \(30\)까지의 자연수가 하나씩 적힌 30장의 카드에서 임의로 1장을 뽑을 때, 적힌 수가 <strong>3의 배수 또는 4의 배수</strong>일 확률과 <strong>3의 배수도 아니고 4의 배수도 아닐</strong> 확률을 구하시오.</p>
+      <ul>
+        <li>3의 배수 사건 \(A\): \(n(A) = 10\), 4의 배수 사건 \(B\): \(n(B) = 7\).</li>
+        <li><strong>교집합 확인 필수!</strong> \(A \cap B\)는 3과 4의 공배수 = <strong>12의 배수</strong> \(\{12, 24\}\)이므로 \(n(A \cap B) = 2\) (배반이 아니다!).</li>
+        <li>3의 배수 또는 4의 배수일 확률:
+          $$ P(A \cup B) = \frac{10}{30} + \frac{7}{30} - \frac{2}{30} = \frac{15}{30} = \mathbf{\frac{1}{2}} $$
+        </li>
+        <li>3의 배수도 4의 배수도 아닐 확률:
+          $$ P(A^c \cap B^c) = P((A \cup B)^c) = 1 - P(A \cup B) = 1 - \frac{1}{2} = \mathbf{\frac{1}{2}} $$
+        </li>
+      </ul>
+
+      <p><strong>[문제 B · 여사건 '적어도 하나'와 곱의 패리티]</strong></p>
+      <ol>
+        <li>흰 공 4개, 검은 공 3개가 들어 있는 주머니에서 임의로 3개를 동시에 꺼낼 때, <strong>적어도 1개가 흰 공</strong>일 확률:
+          <ul>
+            <li>여사건 = "3개 모두 검은 공". 전체 경우의 수 \({}_7\mathrm{C}_3 = 35\), 여사건 \({}_3\mathrm{C}_3 = 1\).</li>
+            <li>답: \(1 - \frac{1}{35} = \mathbf{\frac{34}{35}}\).</li>
+          </ul>
+        </li>
+        <li>서로 다른 주사위 3개를 동시에 던질 때, 나온 세 눈의 <strong>곱이 짝수</strong>일 확률:
+          <ul>
+            <li>곱이 짝수 \(\iff\) 세 눈 중 적어도 하나가 짝수 \(\iff\) 여사건: <strong>세 눈이 모두 홀수</strong>(\(1, 3, 5\)).</li>
+            <li>답: \(1 - \frac{3^3}{6^3} = 1 - \left(\frac{1}{2}\right)^3 = 1 - \frac{1}{8} = \mathbf{\frac{7}{8}}\).</li>
+          </ul>
+        </li>
+        <li><strong>(보너스 · 생일 역설 맛보기)</strong> 한 반에 \(n\)명의 학생이 있을 때, <strong>생일이 같은 두 학생이 적어도 한 쌍</strong> 있을 확률은? (1년 = 365일, 균일 가정)
+          $$ P(\text{적어도 한 쌍 일치}) = 1 - P(\text{모두 생일이 다름}) = 1 - \frac{{}_{365}\mathrm{P}_n}{365^n} $$
+          놀랍게도 단 <strong>\(n = 23\)명</strong>만 모여도 \(P \approx 0.507 &gt; 50\%\)를 넘고, \(n = 50\)명이면 \(P \approx 97.0\%\)에 달한다! (비둘기집 원리와 여사건 곱셈의 위력!)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 확률의 덧셈정리(배반 확인 습관)와 여사건('적어도 하나' 부정 번역 훈련)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "1부터 30까지 숫자 중 3의 배수일 확률은 \(\frac{10}{30}\), 4의 배수일 확률은 \(\frac{7}{30}\)입니다. 그럼 3의 배수 또는 4의 배수일 확률은 그냥 둘을 더한 \(\frac{17}{30}\)일까요? 혹시 두 번 불린 억울한 숫자가 있지 않나요?" ② "흰 공 4개, 검은 공 3개에서 3개를 꺼낼 때 '흰 공이 적어도 1개'를 직접 세려면 (흰1검2)+(흰2검1)+(흰3검0) 세 번 계산해야 합니다. 단 한 번의 계산으로 끝내는 지름길이 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>교집합 \(P(A\cap B)\) 빼기 누락</em>: "또는"만 보면 무조건 \(P(A)+P(B)\)로 더하는 학생이 많습니다. 풀기 전 반드시 <strong>"둘이 동시에 일어날 수 있는가? (배반 체크!)"</strong>를 1단계 체크박스로 습관화시키세요. ② <em>여사건 문장의 부정 오류</em>: "적어도 2개가 흰 공"의 여사건을 "모두 검은 공(흰 공 0개)"으로만 적고 <strong>"흰 공 1개"를 빠뜨리는 오류</strong>가 최다 빈출입니다! 반드시 수직선 표 <code>[0개 | 1개 | 2개 | 3개]</code>를 그려 '2개 이상'의 반대편이 '0개 또는 1개'임을 눈으로 가른 뒤 식을 세우게 하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판에 <strong>벤다이어그램 4영역 분할법</strong>(\(A-B\), \(A\cap B\), \(B-A\), \((A\cup B)^c\))을 크게 그리고, 문장으로 주어지는 모든 조건("A도 아니고 B도 아니다", "A만 일어난다", "둘 중 하나만 일어난다")을 4영역 중 어느 조각에 해당하는지 색칠하며 드모르간 법칙과 연결합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 공통수학2 '명제의 부정'(모든 ↔ 어떤, 그리고 ↔ 또는)과 '집합의 연산(드모르간 법칙)'이 여사건 번역의 직접 토대입니다. 후속으로 2단원 조건부확률에서 \(P(A^c \mid B) = 1 - P(A \mid B)\) 성질, 3단원 독립시행에서 "적어도 1회 성공" 확률 계산으로 그대로 이어집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "적어도 하나"라는 문구가 없다고 해서 여사건을 못 쓰는 게 아닙니다. "두 수의 곱이 짝수", "최댓값이 4 이상", "합이 5 이상"처럼 <strong>부정 문장이 더 간결한 상황</strong>을 스스로 판별하게 하는 비교 문항(직접 풀이 vs 여사건 풀이 시간 비교)을 수업 중 활동으로 넣으면 전략적 문제 해결력이 크게 향상됩니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 조건부확률과 곱셈정리 -->
+    <!-- ===================================================================== -->
+    <h1>조건부확률과 곱셈정리</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12확통02-04</var> <var>12확통02-06</var></span>
+      <ul>
+        <li><strong>선수 개념</strong>: 확률의 정의 \(P(A) = \frac{n(A)}{n(S)}\), 배반사건의 덧셈정리, 표본공간의 분할(\(A \cup A^c = S,\; A \cap A^c = \emptyset\)), 중2 이원분류표(도수분포표) 해석.</li>
+        <li><strong>성취기준 핵심</strong>: 조건부확률을 '표본공간의 축소'와 '정보에 의한 확률 갱신'으로 이해하고 실생활 문제(의학 진단·품질 검사 등)를 해결하며, 확률의 곱셈정리를 활용해 비복원 추출 및 복합 사건의 확률을 구할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h2>조건부확률의 뜻과 '표본공간 축소' 직관</h2>
+    <p>
+      우리에게 <strong>새로운 정보</strong>가 주어지면 확률은 즉시 바뀝니다.
+      예를 들어 한 개의 주사위를 던져 나온 눈이 무엇인지 모를 때 '소수의 눈'이 나올 확률은 \(\frac{3}{6} = \frac{1}{2}\)입니다.
+      그런데 친구가 결과를 살짝 훔쳐보고 <em>"방금 나온 눈은 짝수야!"</em>라고 힌트를 주었다면 어떨까요?
+      그 순간 홀수 \(\{1, 3, 5\}\)는 완전히 불가능해져 세상에서 사라지고, 가능한 우주는 오직 <strong>짝수 \(\{2, 4, 6\}\) 3개</strong>로 줄어듭니다.
+      이 좁아진 우주 안에서 소수는 \(2\) 단 하나뿐이므로, 확률은 \(\frac{1}{2}\)에서 <strong>\(\frac{1}{3}\)</strong>로 갱신됩니다!
+      이것이 바로 <strong>조건부확률(Conditional Probability)</strong>의 본질인 <strong>표본공간의 축소(Sample Space Reduction)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>조건부확률의 정의 (표본공간 \(S \longrightarrow A\)로의 축소)</strong>
+      <p>
+        확률이 \(0\)이 아닌 사건 \(A\) (\(P(A) &gt; 0\))가 일어났다고 가정할 때, 사건 \(B\)가 일어날 확률을 <strong>사건 \(A\)가 일어났을 때의 사건 \(B\)의 조건부확률</strong>이라 하고 기호로 <strong>\(P(B \mid A)\)</strong>라 쓴다.
+      </p>
+      $$ P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{n(A \cap B)}{n(A)} \qquad (P(A) &gt; 0) $$
+      <p>
+        <em>읽는 법과 기호 주의</em>: 막대기 \(|\)의 <strong>오른쪽(\(A\))이 이미 일어난 조건(새 분모 = 축소된 표본공간)</strong>이고, <strong>왼쪽(\(B\))이 확률을 구하려는 목표 사건</strong>이다!
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 285" width="700" height="285" style="max-width: 100%; height: auto;" role="img" aria-label="조건부확률의 표본공간 축소 벤다이어그램: 전체 표본공간 S에서 사건 A로 축소되는 과정">
+        <rect x="0" y="0" width="700" height="285" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">조건부확률의 핵심 직관: 정보 "A가 일어났다" → 표본공간 S가 A로 축소된다!</text>
+        <text x="20" y="44" font-size="11.5" fill="#475569">예시: 주사위 1개 · S = {1,2,3,4,5,6},  A = {1,2,3,4} (4 이하, 4개),  B = {4,5,6} (4 이상, 3개),  A∩B = {4} (1개)</text>
+
+        <!-- Left panel: Original sample space S -->
+        <rect x="20" y="58" width="286" height="175" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" />
+        <text x="32" y="77" font-size="12.5" font-weight="700" fill="#334155">① 정보 획득 전: 전체 우주 S (n = 6)</text>
+
+        <!-- Circle A -->
+        <circle cx="128" cy="150" r="62" fill="rgba(37, 99, 235, 0.18)" stroke="#2563eb" stroke-width="2" />
+        <!-- Circle B -->
+        <circle cx="212" cy="150" r="62" fill="rgba(220, 38, 38, 0.16)" stroke="#dc2626" stroke-width="2" />
+
+        <text x="90" y="122" font-size="12.5" font-weight="700" fill="#1d4ed8">A</text>
+        <text x="108" y="154" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">1, 2, 3</text>
+        <text x="170" y="144" font-size="11" font-weight="700" text-anchor="middle" fill="#6b21a8">A∩B</text>
+        <text x="170" y="162" font-size="13" font-weight="700" text-anchor="middle" fill="#581c87">4</text>
+        <text x="248" y="122" font-size="12.5" font-weight="700" fill="#b91c1c">B</text>
+        <text x="232" y="154" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">5, 6</text>
+
+        <rect x="20" y="240" width="286" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2" />
+        <text x="163" y="261" font-size="11.2" font-weight="700" text-anchor="middle" fill="#1e3a8a">P(B) = n(B)/n(S) = 3/6 = 1/2  |  P(A∩B) = 1/6</text>
+
+        <!-- Center Arrow -->
+        <line x1="316" y1="145" x2="380" y2="145" stroke="#0f766e" stroke-width="3" />
+        <polygon points="384,145 372,138 372,152" fill="#0f766e" />
+        <text x="348" y="120" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f766e">사건 A 발생!</text>
+        <text x="348" y="135" font-size="10.5" text-anchor="middle" fill="#115e59">(Aᶜ = {5,6} 소거)</text>
+        <text x="348" y="167" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">분모 교체</text>
+        <text x="348" y="182" font-size="10.5" text-anchor="middle" fill="#115e59">S → A</text>
+
+        <!-- Right panel: Reduced sample space A -->
+        <rect x="394" y="58" width="286" height="175" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8" />
+        <text x="406" y="77" font-size="12.5" font-weight="700" fill="#115e59">② 정보 획득 후: 축소된 새 우주 A (n = 4)</text>
+
+        <!-- Ghosted outer S & B-A -->
+        <circle cx="586" cy="150" r="62" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5,4" />
+        <text x="610" y="152" font-size="11.5" text-anchor="middle" fill="#94a3b8">5, 6 (삭제됨)</text>
+
+        <!-- Solid new universe A -->
+        <circle cx="502" cy="150" r="62" fill="rgba(37, 99, 235, 0.16)" stroke="#1d4ed8" stroke-width="2.6" />
+
+        <!-- Highlight lens A∩B (intersection of circles at (502,150) r=62 and (586,150) r=62) -->
+        <!-- d = 84, midpoint x = 544, dx = 42, dy = sqrt(62^2 - 42^2) = sqrt(3844 - 1764) = sqrt(2080) = 45.6 -->
+        <path d="M 544 104.4 A 62 62 0 0 1 544 195.6 A 62 62 0 0 1 544 104.4 Z" fill="rgba(147, 51, 234, 0.34)" stroke="#7e22ce" stroke-width="2.2" />
+
+        <text x="478" y="154" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">1, 2, 3</text>
+        <text x="544" y="144" font-size="11" font-weight="700" text-anchor="middle" fill="#581c87">A∩B</text>
+        <text x="544" y="162" font-size="13" font-weight="700" text-anchor="middle" fill="#581c87">4</text>
+        <text x="442" y="96" font-size="11" font-weight="700" fill="#1d4ed8">새 전체 = A</text>
+
+        <rect x="394" y="240" width="286" height="34" rx="6" fill="#f3e8ff" stroke="#c084fc" stroke-width="1.2" />
+        <text x="537" y="261" font-size="11.2" font-weight="700" text-anchor="middle" fill="#581c87">P(B | A) = n(A∩B)/n(A) = 1/4  (≠ P(A | B) = 1/3!)</text>
+      </svg>
+      <div class="caption">조건부확률 P(B | A)는 전체 표본공간 S를 조건 A로 축소한 뒤, 그 A 안에서 B와 겹치는 부분(A∩B)이 차지하는 비율이다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>수능 최다 실수 3종 구별법 · \(P(A \cap B)\) vs \(P(B \mid A)\) vs \(P(A \mid B)\)</strong>
+      <p>문장을 읽을 때 <strong>"누구 중에서(분모) 누구를(분자) 묻는가?"</strong>를 밑줄 치며 번역해야 한다.</p>
+      <ul>
+        <li><strong>\(P(A \cap B)\) (곱사건, 분모 = 전체 \(S\))</strong>: "전교생 중에서 임의로 1명을 택했을 때, <strong>안경을 쓴 남학생</strong>일 확률" = \(\frac{n(A \cap B)}{n(S)}\).</li>
+        <li><strong>\(P(B \mid A)\) (조건부, 분모 = \(A\))</strong>: "임의로 택한 1명이 <strong>남학생이었을 때</strong>, 그 학생이 안경을 썼을 확률" = \(\frac{n(A \cap B)}{n(A)}\).</li>
+        <li><strong>\(P(A \mid B)\) (역전된 조건부, 분모 = \(B\))</strong>: "임의로 택한 1명이 <strong>안경을 쓴 학생이었을 때</strong>, 그 학생이 남학생일 확률" = \(\frac{n(A \cap B)}{n(B)}\).</li>
+      </ul>
+      <p>
+        특히 <strong>\(P(B \mid A) \neq P(A \mid B)\)</strong>임을 절대 잊지 마라! (예: "임신한 사람이 여성일 확률 \(P(\text{여성} \mid \text{임신}) = 100\%\)"이지만, "여성이 임신했을 확률 \(P(\text{임신} \mid \text{여성})\)은 몇 \(\%\)에 불과"하다. 이 둘을 혼동하는 논리 오류를 법정·통계학에서는 <strong>검사자의 오류(Prosecutor's Fallacy)</strong>라 부른다!)
+      </p>
+    </div>
+
+    <div class="formula-box">
+      <strong>조건부확률도 '진짜 확률'이다! (고정된 조건 \(A\) 아래에서 모든 확률 성질 그대로 성립)</strong>
+      <p>조건 \(A\) (\(P(A) &gt; 0\))를 고정해 두면 \(P(\,\cdot \mid A)\) 역시 축소된 표본공간 \(A\) 위의 정식 확률이므로 다음이 항상 성립한다:</p>
+      <ul>
+        <li>\(0 \le P(B \mid A) \le 1\), \(\quad P(A \mid A) = 1\), \(\quad P(\emptyset \mid A) = 0\).</li>
+        <li><strong>조건부 여사건</strong>: \(P(B^c \mid A) = 1 - P(B \mid A)\). <em>(주의: \(P(B \mid A^c) \neq 1 - P(B \mid A)\)! 조건 쪽을 뒤집는 게 아니라 왼쪽 목표 사건을 뒤집어야 합이 \(1\)이다!)</em></li>
+        <li><strong>조건부 덧셈정리</strong>: \(P(B \cup C \mid A) = P(B \mid A) + P(C \mid A) - P(B \cap C \mid A)\).</li>
+      </ul>
+    </div>
+
+    <h2>확률의 곱셈정리와 비복원 추출 · 제비뽑기 공정성 증명</h2>
+    <p>
+      조건부확률의 정의식 \(P(B \mid A) = \frac{P(A \cap B)}{P(A)}\)과 \(P(A \mid B) = \frac{P(A \cap B)}{P(B)}\)의 양변에 각각 분모를 곱하면, 두 사건이 <strong>잇달아(동시에)</strong> 일어날 확률을 단계별로 계산하는 <strong>확률의 곱셈정리</strong>를 얻습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>확률의 곱셈정리 (Multiplication Rule &amp; Chain Rule)</strong>
+      <p>\(P(A) &gt; 0,\; P(B) &gt; 0\)일 때:</p>
+      $$ P(A \cap B) = P(A)\,P(B \mid A) = P(B)\,P(A \mid B) $$
+      <p><strong>세 사건 연쇄 법칙 (Chain Rule)</strong>: \(P(A \cap B) &gt; 0\)일 때</p>
+      $$ P(A \cap B \cap C) = P(A)\,P(B \mid A)\,P(C \mid A \cap B) $$
+    </div>
+
+    <p>
+      곱셈정리가 가장 빛나는 무대가 바로 꺼낸 공을 다시 넣지 않는 <strong>비복원 추출(Sampling without Replacement)</strong>입니다.
+      꺼낸 공을 다시 넣는 <strong>복원 추출</strong>과 비교하면, 비복원 추출에서는 첫 번째 시행 결과가 주머니 속 구성을 바꾸어 두 번째 시행의 조건부확률을 변화시킵니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>복원 추출 vs 비복원 추출 핵심 비교표 (흰 공 \(w\)개, 검은 공 \(b\)개, 총 \(N = w+b\)개)</caption>
+      <thead>
+        <tr>
+          <th>구분 기준</th>
+          <th>복원 추출 (다시 넣음)</th>
+          <th>비복원 추출 (다시 넣지 않음)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>표본공간 변화</strong></td>
+          <td>매 시행마다 주머니 상태가 완전히 동일 (\(N\)개 유지)</td>
+          <td>시행할 때마다 공이 1개씩 줄어듦 (\(N \to N-1 \to \cdots\))</td>
+        </tr>
+        <tr>
+          <td><strong>1회·2회 사건 관계</strong></td>
+          <td><strong>서로 독립</strong> (\(P(B \mid A) = P(B)\))</td>
+          <td><strong>서로 종속</strong> (\(P(B \mid A) \neq P(B)\))</td>
+        </tr>
+        <tr>
+          <td><strong>둘 다 흰 공 확률</strong></td>
+          <td>\(\dfrac{w}{N} \times \dfrac{w}{N} = \left(\dfrac{w}{N}\right)^2\)</td>
+          <td>\(\dfrac{w}{N} \times \dfrac{w-1}{N-1} = \dfrac{{}_w\mathrm{C}_2}{{}_N\mathrm{C}_2}\)</td>
+        </tr>
+        <tr>
+          <td><strong>2번째만 흰 공일<br>무조건 확률 \(P(W_2)\)</strong></td>
+          <td>\(\dfrac{w}{N}\)</td>
+          <td><strong>놀랍게도 동일하게 \(\dfrac{w}{N}\)!</strong> (제비뽑기 공정성!)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 활용 단원</strong></td>
+          <td>독립시행의 확률 · 이항분포 \(B(n, p)\)</td>
+          <td>조건부확률 · 곱셈정리 · 제비뽑기 · 카드 분배</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>핵심 증명 · 제비뽑기는 먼저 뽑든 나중에 뽑든 완전히 공정하다!</strong>
+      <p>
+        전체 \(N\)개의 제비 중에 당첨 제비가 \(m\)개 (\(1 \le m \le N\)) 들어 있다. 갑(1번째)과 을(2번째)이 제비를 한 개씩 <strong>비복원 추출</strong>로 차례대로 뽑을 때, 갑이 당첨되는 사건을 \(A_1\), 을이 당첨되는 사건을 \(A_2\)라 하자.
+      </p>
+      <ol>
+        <li><strong>갑(1번째)이 당첨될 확률</strong>:
+          $$ P(A_1) = \frac{m}{N} $$
+        </li>
+        <li><strong>을(2번째)이 당첨될 확률</strong>: 을이 당첨되는 경우는 <strong>① 갑도 당첨되고 을도 당첨(\(A_1 \cap A_2\))</strong>과 <strong>② 갑은 꽝이고 을이 당첨(\(A_1^c \cap A_2\))</strong>의 두 서로 배반인 사건으로 나뉜다. 곱셈정리를 적용하면:
+          $$ \begin{aligned}
+          P(A_2) &= P(A_1 \cap A_2) + P(A_1^c \cap A_2) \\
+          &= P(A_1)\,P(A_2 \mid A_1) + P(A_1^c)\,P(A_2 \mid A_1^c) \\
+          &= \frac{m}{N} \cdot \frac{m - 1}{N - 1} + \frac{N - m}{N} \cdot \frac{m}{N - 1} \\
+          &= \frac{m\{(m - 1) + (N - m)\}}{N(N - 1)} = \frac{m(N - 1)}{N(N - 1)} = \mathbf{\frac{m}{N}}
+          \end{aligned} $$
+        </li>
+        <li><strong>\(k\)번째 사람으로의 일반화 (대칭성 통찰)</strong>: \(N\)개의 제비를 눈을 감고 일렬로 쫙 늘어놓은 뒤 \(1\)번부터 \(N\)번까지 자리 번호를 매겼다고 상상해 보자. 모든 순열 \(N!\)가지가 동등 가능하므로, \(k\)번째 자리에 당첨 제비 \(m\)개 중 하나가 놓일 확률은 대칭성에 의해 <strong>\(k\)에 상관없이 항상 \(\frac{m}{N}\)</strong>이다! \(\blacksquare\)</li>
+      </ol>
+      <p>
+        <strong>※ 오해 방지 포인트</strong>: "그럼 앞 사람이 꽝을 뽑는 걸 보고 나면 내가 유리해지잖아?" → 맞다! 그것은 <strong>사후 조건부확률</strong> \(P(A_2 \mid A_1^c) = \frac{m}{N-1} &gt; \frac{m}{N}\)이다. 반대로 앞 사람이 당첨되는 걸 보면 \(P(A_2 \mid A_1) = \frac{m-1}{N-1} &lt; \frac{m}{N}\)로 불리해진다. 뽑기 시작 <strong>전</strong>의 기대(사전 확률)는 이 유리함과 불리함이 정확히 상쇄되어 모든 순번이 완벽히 공정하다!
+      </p>
+    </div>
+
+    <h2>전체확률의 법칙과 베이즈 정리(Bayes' Theorem) 직관</h2>
+    <p>
+      제비뽑기 증명에서 이미 사용한 \(P(B) = P(A \cap B) + P(A^c \cap B)\)를 일반화하면 <strong>전체확률의 법칙</strong>이 되고, 이를 거꾸로 뒤집어 <strong>"결과 \(B\)를 관측했을 때, 그 원인이 \(A\)였을 확률"</strong>을 역추적하는 공식이 바로 현대 인공지능·의학·스팸 필터의 심장인 <strong>베이즈 정리(Bayes' Theorem)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>전체확률의 법칙과 베이즈 정리 (원인 역추적 공식)</strong>
+      <p>표본공간 \(S\)가 서로 배반인 사건들 \(A_1, A_2, \dots, A_k\)로 빈틈없이 분할(\(A_1 \cup \cdots \cup A_k = S\), \(P(A_i) &gt; 0\))되어 있을 때:</p>
+      <ol>
+        <li><strong>전체확률의 법칙 (Law of Total Probability)</strong>: 결과 \(B\)가 일어날 전체 확률은 각 원인 경로의 합이다.
+          $$ P(B) = \sum_{i=1}^{k} P(A_i \cap B) = \sum_{i=1}^{k} P(A_i)\,P(B \mid A_i) $$
+          특히 원인 두 개(\(A\)와 \(A^c\))일 때:
+          $$ P(B) = P(A)\,P(B \mid A) + P(A^c)\,P(B \mid A^c) $$
+        </li>
+        <li><strong>베이즈 정리 (Bayes' Theorem)</strong>: 결과 \(B\) (\(P(B) &gt; 0\))가 관측되었을 때, 그 원인이 \(A\)였을 사후확률은:
+          $$ P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{P(A)\,P(B \mid A)}{P(A)\,P(B \mid A) + P(A^c)\,P(B \mid A^c)} $$
+          <ul>
+            <li>\(P(A)\): <strong>사전확률(Prior)</strong> — 검사를 받기 전 원래 알고 있던 원인의 비율(기저율).</li>
+            <li>\(P(B \mid A)\): <strong>가능도(Likelihood)</strong> — 원인 \(A\)가 참일 때 결과 \(B\)가 관측될 확률(검사 정확도).</li>
+            <li>\(P(A \mid B)\): <strong>사후확률(Posterior)</strong> — 결과 \(B\)라는 증거를 본 뒤 갱신된 원인의 확률!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h3>질병 진단 검사 위양성 역설 — 10,000명 자연빈도 분할표로 단번에 꿰뚫기!</h3>
+    <p>
+      베이즈 정리가 인간의 직관을 얼마나 극적으로 뒤흔드는지 가장 유명한 의학 사례로 체험해 봅시다.
+    </p>
+    <div class="example-box">
+      <strong>핵심 탐구 · 정확도 99% 암 진단 키트에서 양성이 나왔는데, 실제 환자일 확률은 겨우 16.7%?</strong>
+      <p>
+        어떤 희귀 질병의 유병률(전체 인구 중 환자 비율)이 <strong>\(1\%\)</strong>이다. 이 병을 진단하는 검사 키트의 성능은 다음과 같다.
+      </p>
+      <ul>
+        <li>실제 환자를 양성(+)으로 정확히 판정할 확률 (민감도): \(P(+ \mid D) = \mathbf{99\%}\)</li>
+        <li>건강한 사람을 음성(-)으로 정확히 판정할 확률 (특이도): \(P(- \mid D^c) = \mathbf{95\%}\) \(\implies\) 건강한 사람을 잘못 양성 판정할 <strong>위양성률</strong> \(P(+ \mid D^c) = \mathbf{5\%}\)</li>
+      </ul>
+      <p>
+        <strong>질문</strong>: 무작위로 검진을 받은 사람이 <strong>양성(+) 판정</strong>을 받았다. 이 사람이 실제로 이 질병에 걸렸을 확률 \(P(D \mid +)\)는 얼마인가?
+      </p>
+      <p>
+        <strong>직관의 함정</strong>: 대부분의 사람(심지어 상당수 의사들까지!)은 "검사 정확도가 95~99%나 되니 당연히 90% 이상 환자겠지!"라고 답한다.
+        이제 복잡한 소수 공식 대신, <strong>가상의 시민 10,000명</strong>을 데려다 2×2 자연빈도 분할표에 채워 넣어 보자!
+      </p>
+    </div>
+
+    <table class="striped">
+      <caption>질병 진단 검사 10,000명 자연빈도 2×2 분할표 (유병률 1%, 민감도 99%, 위양성률 5%)</caption>
+      <thead>
+        <tr>
+          <th>실제 상태 \ 검사 결과</th>
+          <th>양성 판정 (\(+\))</th>
+          <th>음성 판정 (\(-\))</th>
+          <th>합계 (사전 모집단)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>실제 환자 (\(D\), 1%)</strong></td>
+          <td><strong>99명</strong> (진양성, \(100 \times 0.99\))</td>
+          <td>1명 (위음성, \(100 \times 0.01\))</td>
+          <td><strong>100명</strong></td>
+        </tr>
+        <tr>
+          <td><strong>건강한 사람 (\(D^c\), 99%)</strong></td>
+          <td><strong>495명</strong> (위양성, \(9900 \times 0.05\))</td>
+          <td>9,405명 (진음성, \(9900 \times 0.95\))</td>
+          <td><strong>9,900명</strong></td>
+        </tr>
+        <tr>
+          <td><strong>합계 (관측 결과)</strong></td>
+          <td><strong>594명</strong> (축소된 표본공간!)</td>
+          <td>9,406명</td>
+          <td><strong>10,000명</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      표를 보는 순간 복잡한 수식 없이도 정답이 눈앞에 드러납니다!
+      양성 판정을 받은 사람은 총 <strong>\(594\)명</strong>(\(99 + 495\))인데, 그중 진짜 환자는 <strong>\(99\)명</strong>뿐이고 나머지 <strong>\(495\)명은 건강한데도 오진(위양성)을 받은 사람</strong>입니다!
+    </p>
+    $$ P(D \mid +) = \frac{99}{99 + 495} = \frac{99}{594} = \mathbf{\frac{1}{6}} \approx \mathbf{16.7\%} $$
+    <p>
+      왜 이런 역설이 생길까요? 건강한 사람(9,900명)이 실제 환자(100명)보다 <strong>99배나 압도적으로 많기 때문</strong>입니다.
+      아무리 위양성률이 \(5\%\)로 작더라도, 거대한 건강한 집단 9,900명의 \(5\%\)인 495명이 진짜 환자 99명보다 무려 5배나 많이 양성 그룹으로 쏟아져 들어옵니다!
+      이처럼 사전확률(기저율 \(1\%\))의 거대한 비율 차이를 무시하고 검사 정확도(\(99\%\))만 쳐다보는 착각을 <strong>기저율 무시 오류(Base-rate Fallacy)</strong>라 합니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 320" width="700" height="320" style="max-width: 100%; height: auto;" role="img" aria-label="질병 진단 위양성 역설 10,000명 자연빈도 2x2 분할표 및 조건부확률 면적도">
+        <rect x="0" y="0" width="700" height="320" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">베이즈 정리의 시각화: 10,000명 자연빈도 분할표 &amp; 면적도 (질병 위양성 역설)</text>
+
+        <!-- Left: Natural Frequency Tree + 2x2 Breakdown -->
+        <rect x="18" y="40" width="334" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="30" y="60" font-size="12.5" font-weight="700" fill="#0f172a">① 10,000명 자연빈도 분기 흐름</text>
+
+        <!-- Root box -->
+        <rect x="120" y="72" width="130" height="30" rx="6" fill="#1e293b" />
+        <text x="185" y="91" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">전체 시민 10,000명</text>
+
+        <!-- Branches to D and Dc -->
+        <line x1="155" y1="102" x2="95" y2="138" stroke="#dc2626" stroke-width="2" />
+        <line x1="215" y1="102" x2="275" y2="138" stroke="#2563eb" stroke-width="2" />
+        <text x="106" y="124" font-size="10.5" font-weight="700" fill="#b91c1c">1%</text>
+        <text x="256" y="124" font-size="10.5" font-weight="700" fill="#1d4ed8">99%</text>
+
+        <!-- D box -->
+        <rect x="34" y="138" width="122" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+        <text x="95" y="153" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">실제 환자 (D)</text>
+        <text x="95" y="167" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">100명</text>
+
+        <!-- Dc box -->
+        <rect x="206" y="138" width="134" height="34" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+        <text x="273" y="153" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">건강한 사람 (Dᶜ)</text>
+        <text x="273" y="167" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">9,900명</text>
+
+        <!-- Sub-branches from D -->
+        <line x1="72" y1="172" x2="62" y2="212" stroke="#dc2626" stroke-width="2" />
+        <line x1="118" y1="172" x2="134" y2="212" stroke="#94a3b8" stroke-width="1.4" />
+        <text x="47" y="198" font-size="10" font-weight="700" fill="#b91c1c">99%</text>
+        <text x="132" y="198" font-size="10" fill="#64748b">1%</text>
+
+        <!-- Sub-branches from Dc -->
+        <line x1="248" y1="172" x2="225" y2="212" stroke="#ea580c" stroke-width="2" />
+        <line x1="296" y1="172" x2="306" y2="212" stroke="#94a3b8" stroke-width="1.4" />
+        <text x="216" y="198" font-size="10" font-weight="700" fill="#c2410c">5%</text>
+        <text x="311" y="198" font-size="10" fill="#64748b">95%</text>
+
+        <!-- Leaves -->
+        <rect x="26" y="212" width="76" height="44" rx="6" fill="#dc2626" />
+        <text x="64" y="231" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">진양성 (+)</text>
+        <text x="64" y="247" font-size="12" font-weight="700" text-anchor="middle" fill="#fef08a">99명</text>
+
+        <rect x="108" y="212" width="58" height="44" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="137" y="231" font-size="10" text-anchor="middle" fill="#475569">위음성 (-)</text>
+        <text x="137" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">1명</text>
+
+        <rect x="180" y="212" width="84" height="44" rx="6" fill="#ea580c" />
+        <text x="222" y="231" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">위양성 (+)</text>
+        <text x="222" y="247" font-size="12" font-weight="700" text-anchor="middle" fill="#fef08a">495명</text>
+
+        <rect x="270" y="212" width="72" height="44" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="306" y="231" font-size="10" text-anchor="middle" fill="#475569">진음성 (-)</text>
+        <text x="306" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">9,405명</text>
+
+        <!-- Highlight bracket for + group -->
+        <path d="M 64 260 L 64 270 L 222 270 L 222 260" fill="none" stroke="#991b1b" stroke-width="1.8" />
+        <text x="185" y="290" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">전체 양성(+) = 99 + 495 = 594명</text>
+
+        <!-- Right: Area Diagram (Unit Square / Mosaic + Zoomed Positive Bar) -->
+        <rect x="366" y="40" width="316" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="378" y="60" font-size="12.5" font-weight="700" fill="#0f172a">② 면적도 (기저율 차이가 만드는 압도적 위양성)</text>
+
+        <!-- Schematic Mosaic Area Box (width=272, height=120, x=388, y=82) -->
+        <!-- Left column D (exaggerated slightly for legibility with label "1% 폭") width=28, Right column Dc width=244 -->
+        <text x="402" y="76" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">D (1%)</text>
+        <text x="538" y="76" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">건강한 사람 Dᶜ (99% — 99배 넓음!)</text>
+
+        <!-- D column: top 99% True Positive (red), bottom 1% False Negative -->
+        <rect x="388" y="82" width="28" height="114" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" />
+        <rect x="388" y="196" width="28" height="6" fill="#94a3b8" stroke="#64748b" stroke-width="1" />
+
+        <!-- Dc column: top 5% False Positive (orange, height=18 schematic), bottom 95% True Negative (light blue) -->
+        <rect x="416" y="82" width="244" height="24" fill="#fb923c" stroke="#c2410c" stroke-width="1.2" />
+        <rect x="416" y="106" width="244" height="96" fill="#e0f2fe" stroke="#3b82f6" stroke-width="1.2" />
+
+        <!-- Labels inside mosaic -->
+        <text x="402" y="143" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">99</text>
+        <text x="538" y="98" font-size="11" font-weight="700" text-anchor="middle" fill="#7c2d12">위양성(+) 495명  (99% × 5%)</text>
+        <text x="538" y="158" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">진음성(-) 9,405명</text>
+        <text x="538" y="175" font-size="10.5" text-anchor="middle" fill="#3b82f6">(양성 판정 시 즉시 표본공간에서 제외)</text>
+
+        <!-- Zoomed proportional bar of Positive(+) = 594 people (Exact ratio 1:5!) -->
+        <text x="388" y="226" font-size="11.5" font-weight="700" fill="#0f172a">양성(+) 594명만 모아 실제 비율(1 : 5)로 비교:</text>
+        <!-- Total width 270px: 1/6 = 45px (red), 5/6 = 225px (orange) -->
+        <rect x="388" y="236" width="45" height="32" fill="#dc2626" stroke="#991b1b" stroke-width="1.3" />
+        <text x="410.5" y="256" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">99</text>
+        <rect x="433" y="236" width="225" height="32" fill="#fb923c" stroke="#c2410c" stroke-width="1.3" />
+        <text x="545.5" y="256" font-size="11.5" font-weight="700" text-anchor="middle" fill="#7c2d12">위양성 495명 (5/6 ≈ 83.3%)</text>
+
+        <text x="523" y="290" font-size="12" font-weight="700" text-anchor="middle" fill="#b91c1c">P(D | +) = 99 / 594 = 1/6 ≈ 16.7% !</text>
+      </svg>
+      <div class="caption">10,000명 자연빈도로 변환하면 희귀병(1%)에서는 검사 정확도가 99%여도 양성 판정자 6명 중 5명이 건강한 위양성임을 한눈에 파악할 수 있다. (단, 독립적인 2차 재검사에서도 양성이 나오면 사전확률이 1/6로 올라가 사후확률이 99/124 ≈ 79.8%로 급등한다!)</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 수능 최다 빈출 베이즈 유형: 두 공장 A, B의 불량품 역추적</strong>
+      <p>어느 공장에서 전체 생산량의 \(60\%\)는 기계 A가, \(40\%\)는 기계 B가 생산한다. 기계 A의 불량률은 \(2\%\), 기계 B의 불량률은 \(5\%\)이다. 생산된 제품 중 임의로 1개를 택했더니 <strong>불량품</strong>이었다. 이 제품이 <strong>기계 A에서 생산되었을 확률</strong>을 구하시오.</p>
+      <ol>
+        <li><strong>사건 설정</strong>: 기계 A 생산 \(A\), 기계 B 생산 \(B\), 불량품 \(E\).
+          $$ P(A) = 0.6,\quad P(B) = 0.4,\quad P(E \mid A) = 0.02,\quad P(E \mid B) = 0.05 $$
+        </li>
+        <li><strong>분자 (기계 A이면서 불량품)</strong>: \(P(A \cap E) = P(A)P(E \mid A) = 0.6 \times 0.02 = 0.012\).</li>
+        <li><strong>전체 불량 확률 (전체확률의 법칙)</strong>:
+          $$ P(E) = P(A \cap E) + P(B \cap E) = (0.6 \times 0.02) + (0.4 \times 0.05) = 0.012 + 0.020 = 0.032 $$
+        </li>
+        <li><strong>베이즈 역추적</strong>:
+          $$ P(A \mid E) = \frac{P(A \cap E)}{P(E)} = \frac{0.012}{0.032} = \frac{12}{32} = \mathbf{\frac{3}{8}} $$
+          <em>(자연빈도 10,000개 검산: 기계 A 6,000개 중 불량 120개, 기계 B 4,000개 중 불량 200개 → 전체 불량 320개 중 A의 몫 \(= \frac{120}{320} = \frac{3}{8}\)!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 조건부확률(표본공간 축소), 제비뽑기 공정성, 베이즈 자연빈도 지도법</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "반 전체 30명 중 안경 쓴 남학생 비율과, 남학생만 교실 앞으로 불러 세운 뒤 그중 안경 쓴 학생 비율은 같은 숫자일까요? 분모가 어떻게 달라졌나요?" ② "당첨 제비 3개, 꽝 7개가 있습니다. 1등으로 뽑는 게 유리할까요, 마지막에 남는 걸 뽑는 게 유리할까요?" ③ "정확도 99% 질병 검사에서 양성 판정이 나왔습니다. 내가 진짜 환자일 확률이 99%가 아니라 16.7%라면 믿어지나요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>\(P(A \cap B)\)와 \(P(B \mid A)\)의 문장 해석 혼동</em>: 문장을 두 조각으로 슬래시(<code>/</code>) 긋는 훈련을 시키세요. <code>"~일 때 / ~일 확률"</code>에서 슬래시 앞이 <strong>분모(새 표본공간)</strong>, 뒤가 <strong>분자(앞과 뒤의 교집합)</strong>입니다! ② <em>베이즈 공식 \(P(A \mid B) = \frac{P(A)P(B \mid A)}{\cdots}\)의 기계적 암기 실패</em>: 소수점 곱셈 공식으로만 가르치면 분자·분모 기호가 뒤섞여 오답률이 폭증합니다. <strong>반드시 "10,000명(또는 1,000개)을 넣은 2×2 자연빈도 분할표"를 먼저 채우게 하세요!</strong> 심리학자 게르트 기거렌처(G. Gigerenzer)의 연구에서도 자연빈도 표를 쓰면 베이즈 정답률이 20%대에서 80% 이상으로 4배 폭등함이 입증되어 있습니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판에 벤다이어그램을 그린 뒤, 조건 \(A\)가 주어지는 순간 지우개로 <strong>\(A\) 바깥쪽을 과감히 쓱 지워 버리는 퍼포먼스</strong>를 보여 주세요! 남은 동그라미 \(A\)가 곧 새로운 \(100\%\) 우주임을 체감시키는 최고의 판서입니다. 이어서 비복원 제비뽑기의 공정성은 <code>[10개 중 당첨 3개]</code> 구체 숫자로 먼저 계산해 \(\frac{3}{10} = \frac{3}{10}\)의 놀라움을 맛보게 한 뒤 문자 \(N, m\)으로 일반화하세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2에서 다룬 이원분류표(도수표) 읽기가 2×2 조건부확률 표의 직결 선수입니다. 후속으로 바로 다음 대단원인 '사건의 독립(\(P(B \mid A) = P(B)\))'의 정의에 직결되며, 현대 AI(나이브 베이즈 스팸 필터)·의학 통계(민감도·특이도·양성예측도)·생명과학 교과 융합 세특 주제로도 최상급 연계성을 갖습니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "병원이 1차 양성 환자에게 왜 곧바로 큰 수술을 하지 않고 2차 정밀 검사를 하는지"를 베이즈 갱신(1차 사후확률 \(\frac{1}{6}\) → 2차 사전확률 대입 → 2차 사후확률 \(\approx 79.8\%\))으로 연결해 주면 학생들의 수학적 효용감이 폭발합니다. 단, 평가에서는 표나 수형도를 작성하는 과정을 서술형 루브릭에 넣어 공식 찍기를 방지하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 사건의 독립과 종속, 독립시행의 확률 -->
+    <!-- ===================================================================== -->
+    <h1>사건의 독립과 종속, 독립시행의 확률</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12확통02-05</var> <var>12확통02-06</var></span>
+      <ul>
+        <li><strong>선수 개념</strong>: 조건부확률 \(P(B \mid A) = \frac{P(A \cap B)}{P(A)}\), 확률의 곱셈정리 \(P(A \cap B) = P(A)P(B \mid A)\), 1단원 <strong>이항정리</strong> \((a+b)^n = \sum_{r=0}^{n} {}_n\mathrm{C}_r a^r b^{n-r}\) 및 조합 \({}_n\mathrm{C}_r\).</li>
+        <li><strong>성취기준 핵심</strong>: 사건의 독립과 종속을 수식 \(P(A \cap B) = P(A)P(B)\)로 엄밀히 판별하고, 배반사건과의 본질적 차이를 설명하며, 독립시행의 확률 \({}_n\mathrm{C}_r p^r (1-p)^{n-r}\)을 다양한 문제(성공 횟수·좌표 이동·승부)에 활용할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h2>사건의 독립과 종속의 수학적 정의</h2>
+    <p>
+      조건부확률에서 우리는 보통 사건 \(A\)가 일어났다는 정보를 들으면 사건 \(B\)의 확률이 변한다(\(P(B \mid A) \neq P(B)\))는 것을 보았습니다.
+      그런데 어떤 두 사건은 <strong>\(A\)가 일어났는지 아닌지를 아무리 알려 주어도 \(B\)의 확률이 미동도 하지 않습니다</strong>.
+      즉, \(A\)의 발생 여부가 \(B\)의 확률에 아무런 정보도 주지 못하는 상태 — 이것이 바로 <strong>독립(Independence)</strong>입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>사건의 독립과 종속의 정의 및 동치 조건</strong>
+      <p>
+        두 사건 \(A, B\)에 대하여 사건 \(A\)가 일어나든 일어나지 않든 사건 \(B\)가 일어날 확률에 영향을 주지 않을 때, 즉
+        $$ P(B \mid A) = P(B \mid A^c) = P(B) $$
+        일 때, 두 사건 \(A\)와 \(B\)는 <strong>서로 독립(Independent)</strong>이라 한다.
+      </p>
+      <p>
+        확률의 곱셈정리 \(P(A \cap B) = P(A)P(B \mid A)\)에 \(P(B \mid A) = P(B)\)를 대입하면, \(P(A) = 0\)인 경우까지 모두 포괄하는 가장 대칭적이고 보편적인 <strong>독립의 필요충분조건</strong>을 얻는다:
+      </p>
+      $$ \text{두 사건 } A, B\text{가 서로 독립} \iff \mathbf{P(A \cap B) = P(A)P(B)} $$
+      <p>
+        반대로 \(P(A \cap B) \neq P(A)P(B)\)이면 두 사건 \(A, B\)는 <strong>서로 종속(Dependent)</strong>이라 한다.
+      </p>
+      <p>
+        <em>\(P(A) &gt; 0,\; P(B) &gt; 0\)일 때 모두 동치인 4가지 표현</em>:
+        $$ P(A \cap B) = P(A)P(B) \iff P(B \mid A) = P(B) \iff P(A \mid B) = P(A) \iff P(B \mid A) = P(B \mid A^c) $$
+      </p>
+    </div>
+
+    <div class="warn-box">
+      <strong>직관만으로 독립을 찍지 마라! — 단일 시행 안에서도 두 사건은 독립일 수 있다!</strong>
+      <p>
+        많은 학생이 "동전 두 개를 따로 던질 때처럼 물리적으로 떨어진 두 시행만 독립이다"라고 오해한다.
+        <strong>절대 그렇지 않다!</strong> 한 개의 주사위를 <strong>단 한 번</strong> 던지는 시행(\(S = \{1,2,3,4,5,6\}\))에서도 세 사건
+        $$ A = \{2, 4, 6\}\;(\text{짝수}), \qquad B = \{1, 2\}\;(2\text{ 이하}), \qquad C = \{1, 2, 3\}\;(3\text{ 이하}) $$
+        을 비교해 보자.
+      </p>
+      <ul>
+        <li><strong>\(A\)와 \(B\) 판별</strong>: \(P(A) = \frac{1}{2}\), \(P(B) = \frac{1}{3}\), \(A \cap B = \{2\} \Rightarrow P(A \cap B) = \frac{1}{6}\).
+          여기서 \(P(A)P(B) = \frac{1}{2} \times \frac{1}{3} = \frac{1}{6} = P(A \cap B)\)이므로 <strong>\(A\)와 \(B\)는 완벽한 독립사건!</strong>
+          (실제로 전체 6개 중 2 이하의 비율 \(\frac{2}{6} = \frac{1}{3}\)과, 짝수 3개 중 2 이하의 비율 \(\frac{1}{3}\)이 정확히 같다!)</li>
+        <li><strong>\(A\)와 \(C\) 판별</strong>: \(P(A) = \frac{1}{2}\), \(P(C) = \frac{1}{2}\), \(A \cap C = \{2\} \Rightarrow P(A \cap C) = \frac{1}{6}\).
+          그런데 \(P(A)P(C) = \frac{1}{4} \neq \frac{1}{6}\)이므로 <strong>\(A\)와 \(C\)는 종속사건!</strong></li>
+      </ul>
+      <p><strong>교훈</strong>: 두 사건의 독립·종속 여부는 느낌이나 말장난이 아니라 오직 <strong>\(P(A \cap B) \stackrel{?}{=} P(A)P(B)\)</strong> 등식 계산으로만 판정한다!</p>
+    </div>
+
+    <h2>배반사건 vs 독립사건의 치명적 오개념 완전 해부</h2>
+    <p>
+      고등학교 확률과 통계 전체를 통틀어 학생들이 가장 많이, 그리고 가장 깊게 혼동하는 1순위 오개념이 바로 <strong>배반사건(Mutually Exclusive)</strong>과 <strong>독립사건(Independent)</strong>입니다.
+      일상어에서 "서로 겹치지 않고 딱 떨어져 있다(배반)"는 이미지가 "서로 남남이라 상관없다(독립)"는 느낌과 교묘하게 겹치기 때문입니다.
+      하지만 수학적 진실은 <strong>정반대</strong>입니다!
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 정리 및 증명 · \(P(A) &gt; 0,\; P(B) &gt; 0\)이면 배반사건은 결코 독립이 될 수 없다!</strong>
+      <p><strong>명제</strong>: 두 사건 \(A, B\)가 \(P(A) &gt; 0,\; P(B) &gt; 0\)을 만족할 때:</p>
+      <ol>
+        <li><strong>\(A, B\)가 서로 배반이면 반드시 서로 종속이다. (결코 독립일 수 없다!)</strong>
+          <ul>
+            <li><em>증명</em>: \(A, B\)가 서로 배반이므로 \(A \cap B = \emptyset\), 따라서 \(P(A \cap B) = 0\).
+              한편 가정에 의해 \(P(A) &gt; 0\)이고 \(P(B) &gt; 0\)이므로 두 양수의 곱은 반드시 \(P(A)P(B) &gt; 0\)이다.
+              그러므로 \(P(A \cap B) = 0 \neq P(A)P(B)\)이며, 두 사건은 반드시 <strong>종속</strong>이다. \(\blacksquare\)</li>
+          </ul>
+        </li>
+        <li><strong>(대우) \(A, B\)가 서로 독립이면 결코 서로 배반일 수 없다! (반드시 겹친다!)</strong>
+          <ul>
+            <li><em>증명</em>: \(A, B\)가 독립이면 \(P(A \cap B) = P(A)P(B) &gt; 0\)이므로 \(A \cap B \neq \emptyset\)이다. \(\blacksquare\)</li>
+          </ul>
+        </li>
+      </ol>
+      <p>
+        <strong>직관적 통찰 — 왜 배반은 최강의 종속인가?</strong><br>
+        배반사건이란 <em>"\(A\)가 일어나면 \(B\)는 절대로 일어날 수 없다!"</em>는 뜻이다.
+        원래 일어날 확률이 양수(\(P(B) &gt; 0\))였던 사건 \(B\)의 확률을, 사건 \(A\)의 발생 단 한 번으로 즉시 <strong>\(P(B \mid A) = 0\)으로 궤멸시켜 버리는 관계</strong>다!
+        서로 무관하기는커녕 <strong>서로의 숨통을 끊는 가장 극단적인 부정적 종속(영향력 최대) 관계</strong>가 바로 배반사건이다!
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 300" width="700" height="300" style="max-width: 100%; height: auto;" role="img" aria-label="배반사건과 독립사건의 벤다이어그램 및 면적 비율 보존 완전 대비">
+        <rect x="0" y="0" width="700" height="300" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">배반사건 vs 독립사건 완전 대비 (P(A) &gt; 0, P(B) &gt; 0일 때 절대 양립 불가!)</text>
+
+        <!-- Left panel: Mutually Exclusive (Disjoint = Extreme Dependence) -->
+        <rect x="18" y="40" width="320" height="244" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+        <text x="178" y="62" font-size="13" font-weight="700" text-anchor="middle" fill="#991b1b">① 배반사건 (Mutually Exclusive)</text>
+        <text x="178" y="79" font-size="11" text-anchor="middle" fill="#b91c1c">집합의 관계: A∩B = ∅  →  반드시 종속!</text>
+
+        <!-- Sample space S -->
+        <rect x="38" y="90" width="280" height="128" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" />
+        <text x="48" y="107" font-size="11.5" font-weight="700" fill="#475569">S</text>
+
+        <!-- Disjoint Circles A and B -->
+        <circle cx="114" cy="154" r="46" fill="rgba(37, 99, 235, 0.22)" stroke="#2563eb" stroke-width="2" />
+        <circle cx="242" cy="154" r="46" fill="rgba(220, 38, 38, 0.22)" stroke="#dc2626" stroke-width="2" />
+        <text x="114" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="#1d4ed8">A</text>
+        <text x="114" y="167" font-size="10.5" text-anchor="middle" fill="#1e40af">P(A) &gt; 0</text>
+        <text x="242" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="#b91c1c">B</text>
+        <text x="242" y="167" font-size="10.5" text-anchor="middle" fill="#991b1b">P(B) &gt; 0</text>
+
+        <!-- Barrier line between A and B -->
+        <line x1="178" y1="106" x2="178" y2="202" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" />
+        <text x="178" y="213" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">교집합 = ∅</text>
+
+        <!-- Key takeaway box -->
+        <rect x="34" y="226" width="288" height="48" rx="6" fill="#ffffff" stroke="#f87171" stroke-width="1.2" />
+        <text x="178" y="245" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">P(A∩B) = 0 ≠ P(A)P(B)  →  P(B | A) = 0</text>
+        <text x="178" y="264" font-size="10.5" text-anchor="middle" fill="#7f1d1d">"A가 일어나면 B는 즉시 소멸!" (최강의 부정적 종속)</text>
+
+        <!-- Right panel: Independent Events (Orthogonal Area Ratio Preservation) -->
+        <rect x="362" y="40" width="320" height="244" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" />
+        <text x="522" y="62" font-size="13" font-weight="700" text-anchor="middle" fill="#065f46">② 독립사건 (Independent)</text>
+        <text x="522" y="79" font-size="11" text-anchor="middle" fill="#047857">확률 비율의 관계: P(A∩B) = P(A)P(B)  →  반드시 겹침!</text>
+
+        <!-- Orthogonal Area Square S (width=240, height=110, x=412, y=98) -->
+        <!-- A = left half (P(A)=1/2 -> width 120), B = top 1/3 (P(B)=1/3 -> height 38) -->
+        <rect x="412" y="98" width="240" height="110" fill="#ffffff" stroke="#475569" stroke-width="1.6" />
+        <!-- A region (left half) -->
+        <rect x="412" y="98" width="120" height="110" fill="rgba(37, 99, 235, 0.16)" stroke="#2563eb" stroke-width="1.5" />
+        <!-- B region (top 1/3) -->
+        <rect x="412" y="98" width="240" height="37" fill="rgba(16, 185, 129, 0.24)" stroke="#059669" stroke-width="1.5" />
+        <!-- Intersection A∩B -->
+        <rect x="412" y="98" width="120" height="37" fill="rgba(124, 58, 237, 0.30)" stroke="#6d28d9" stroke-width="2" />
+
+        <!-- Axis labels -->
+        <text x="472" y="92" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">A (P=1/2)</text>
+        <text x="592" y="92" font-size="11" text-anchor="middle" fill="#64748b">Aᶜ (P=1/2)</text>
+        <text x="394" y="121" font-size="11" font-weight="700" text-anchor="middle" fill="#047857">B</text>
+        <text x="394" y="133" font-size="9.5" text-anchor="middle" fill="#047857">(1/3)</text>
+        <text x="394" y="176" font-size="11" text-anchor="middle" fill="#64748b">Bᶜ</text>
+
+        <!-- Region labels -->
+        <text x="472" y="121" font-size="11.5" font-weight="700" text-anchor="middle" fill="#4c1d95">A∩B (1/6)</text>
+        <text x="592" y="121" font-size="11" font-weight="700" text-anchor="middle" fill="#065f46">Aᶜ∩B (1/6)</text>
+        <text x="472" y="175" font-size="11" text-anchor="middle" fill="#1e40af">A∩Bᶜ (1/3)</text>
+        <text x="592" y="175" font-size="11" text-anchor="middle" fill="#475569">Aᶜ∩Bᶜ (1/3)</text>
+
+        <!-- Key takeaway box -->
+        <rect x="378" y="226" width="288" height="48" rx="6" fill="#ffffff" stroke="#34d399" stroke-width="1.2" />
+        <text x="522" y="245" font-size="10.8" font-weight="700" text-anchor="middle" fill="#065f46">P(B | A) = (1/6)/(1/2) = 1/3 = P(B | Aᶜ) = P(B)</text>
+        <text x="522" y="264" font-size="10.2" text-anchor="middle" fill="#047857">A 안에서도, Aᶜ 안에서도, 전체에서도 B의 비율 1/3 완벽 보존!</text>
+      </svg>
+      <div class="caption">배반사건은 집합이 완전히 분리되어 있어 한쪽이 일어나면 다른 쪽 확률이 0이 되는 극단적 종속 관계이고, 독립사건은 직교 면적도처럼 반드시 교집합을 가지며 조건부 비율이 전체 비율과 정확히 일치하는 관계다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>배반사건 vs 독립사건 완벽 비교표 (전제: \(P(A) &gt; 0,\; P(B) &gt; 0\))</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>배반사건 (Mutually Exclusive)</th>
+          <th>독립사건 (Independent)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>개념의 차원</strong></td>
+          <td><strong>집합(원소) 차원</strong>의 관계 (시각적으로 바로 확인 가능)</td>
+          <td><strong>확률(비율) 차원</strong>의 관계 (수식 계산으로만 확인 가능)</td>
+        </tr>
+        <tr>
+          <td><strong>정의(필요충분조건)</strong></td>
+          <td>\(A \cap B = \emptyset\) \(\;\;(\Rightarrow P(A \cap B) = 0)\)</td>
+          <td>\(P(A \cap B) = P(A)P(B)\)</td>
+        </tr>
+        <tr>
+          <td><strong>조건부확률 \(P(B \mid A)\)</strong></td>
+          <td>\(P(B \mid A) = 0\) (완전 차단!)</td>
+          <td>\(P(B \mid A) = P(B)\) (영향 없음!)</td>
+        </tr>
+        <tr>
+          <td><strong>확률의 덧셈정리</strong></td>
+          <td>\(P(A \cup B) = P(A) + P(B)\)</td>
+          <td>\(P(A \cup B) = P(A) + P(B) - P(A)P(B)\)</td>
+        </tr>
+        <tr>
+          <td><strong>벤다이어그램 특징</strong></td>
+          <td>두 영역이 완전히 떨어져 있음 (교집합 0)</td>
+          <td><strong>반드시 겹쳐야 함</strong> (\(P(A \cap B) &gt; 0\)), 비율 비례</td>
+        </tr>
+        <tr>
+          <td><strong>양립 가능 여부</strong></td>
+          <td colspan="2">\(P(A) &gt; 0,\; P(B) &gt; 0\)이면 <strong>절대 동시 성립 불가!</strong> (배반 \(\Rightarrow\) 종속, 독립 \(\Rightarrow\) 배반 아님)<br><em>※ 극단 예외: \(P(A)=0\) 또는 \(P(B)=0\)인 공사건 포함 시에만 배반이면서 독립(\(0 = 0 \cdot P(B)\)) 가능!</em></td>
+        </tr>
+        <tr>
+          <td><strong>주사위 1개 예시</strong></td>
+          <td>짝수 \(\{2,4,6\}\)과 홀수 \(\{1,3,5\}\)</td>
+          <td>짝수 \(\{2,4,6\}\)과 2 이하 \(\{1,2\}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>독립의 여사건 보존 증명과 실전 활용</h2>
+    <p>
+      두 사건 \(A\)와 \(B\)가 서로 영향을 주지 않는다면, "\(A\)가 일어나지 않는 사건(\(A^c\))" 역시 \(B\)나 \(B^c\)에 영향을 주지 않는 것이 자연스럽습니다.
+      이 직관을 집합 연산과 드모르간 법칙으로 엄밀하게 증명해 둡시다. (내신 서술형 최단골 증명 문항!)
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 증명 · \(A, B\)가 서로 독립이면 \((A, B^c)\), \((A^c, B)\), \((A^c, B^c)\)도 모두 서로 독립이다!</strong>
+      <p><strong>가정</strong>: \(A\)와 \(B\)가 서로 독립이므로 \(P(A \cap B) = P(A)P(B)\)가 성립한다.</p>
+      <ol>
+        <li><strong>\(A\)와 \(B^c\)의 독립 증명</strong>:
+          사건 \(A\)는 서로 배반인 두 사건 \(A \cap B\)와 \(A \cap B^c\)의 합사건(\(A = (A \cap B) \cup (A \cap B^c)\))이므로 \(P(A) = P(A \cap B) + P(A \cap B^c)\). 따라서:
+          $$ \begin{aligned}
+          P(A \cap B^c) &= P(A) - P(A \cap B) \\
+          &= P(A) - P(A)P(B) \qquad (\because A, B\text{ 독립}) \\
+          &= P(A)\{1 - P(B)\} = P(A)P(B^c)
+          \end{aligned} $$
+          따라서 \(A\)와 \(B^c\)는 서로 독립이다!
+        </li>
+        <li><strong>\(A^c\)와 \(B\)의 독립 증명</strong>:
+          위 ①에서 \(A\)와 \(B\)의 역할을 바꾸면 동일하게 \(P(A^c \cap B) = P(B) - P(A \cap B) = P(B)\{1 - P(A)\} = P(A^c)P(B)\)이므로 \(A^c\)와 \(B\)도 서로 독립이다!
+        </li>
+        <li><strong>\(A^c\)와 \(B^c\)의 독립 증명 (드모르간 법칙 + 인수분해!)</strong>:
+          $$ \begin{aligned}
+          P(A^c \cap B^c) &= P((A \cup B)^c) = 1 - P(A \cup B) \\
+          &= 1 - \{P(A) + P(B) - P(A \cap B)\} \\
+          &= 1 - P(A) - P(B) + P(A)P(B) \qquad (\because A, B\text{ 독립}) \\
+          &= \{1 - P(A)\}\{1 - P(B)\} \\
+          &= P(A^c)P(B^c)
+          \end{aligned} $$
+          <em>(또는 ①에서 \(A, B^c\)가 독립임을 보였으므로, 다시 ②의 논리를 \((A, B^c)\) 쌍에 적용해 한 줄 만에 \(A^c\)와 \(B^c\)의 독립을 이끌어 낼 수도 있다!)</em> \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 독립성 판별 및 여사건 독립 활용 (사격 명중 &amp; 회로 신뢰도)</strong>
+      <p>두 사수 A, B가 과녁을 명중시킬 확률이 각각 \(\frac{3}{4}\), \(\frac{2}{3}\)이고, 두 사람의 사격 결과는 서로 독립이다. 두 사수가 각각 1발씩 쏠 때 다음 확률을 구하시오.</p>
+      <ol>
+        <li><strong>두 사람 모두 명중</strong>: \(P(A \cap B) = P(A)P(B) = \frac{3}{4} \times \frac{2}{3} = \mathbf{\frac{1}{2}}\).</li>
+        <li><strong>A만 명중하고 B는 빗나감</strong>: \(A\)와 \(B^c\)도 독립이므로 \(P(A \cap B^c) = P(A)P(B^c) = \frac{3}{4} \times \left(1 - \frac{2}{3}\right) = \frac{3}{4} \times \frac{1}{3} = \mathbf{\frac{1}{4}}\).</li>
+        <li><strong>적어도 한 명이 명중</strong>: \(A^c\)와 \(B^c\)도 독립이므로 여사건 전략을 적용하면:
+          $$ P(A \cup B) = 1 - P(A^c \cap B^c) = 1 - P(A^c)P(B^c) = 1 - \left(\frac{1}{4} \times \frac{1}{3}\right) = 1 - \frac{1}{12} = \mathbf{\frac{11}{12}} $$
+          <em>(덧셈정리 검산: \(\frac{3}{4} + \frac{2}{3} - \frac{1}{2} = \frac{9 + 8 - 6}{12} = \frac{11}{12}\) 완벽 일치!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>심화 주의 · 세 사건의 '쌍별 독립'은 '상호 독립'을 보장하지 않는다!</strong>
+      <p>
+        동전 2개를 던질 때(\(S = \{HH, HT, TH, TT\}\)), 사건 \(A\): "1번 동전이 앞면"(\(\{HH, HT\}\)), \(B\): "2번 동전이 앞면"(\(\{HH, TH\}\)), \(C\): "두 동전의 면이 같음"(\(\{HH, TT\}\))을 생각해 보자.
+        \(P(A) = P(B) = P(C) = \frac{1}{2}\)이고, 둘씩 짝지으면 \(P(A\cap B) = P(B\cap C) = P(C\cap A) = \frac{1}{4}\)로 <strong>모든 쌍이 독립</strong>이다.
+        그러나 세 사건의 교집합은 \(A \cap B \cap C = \{HH\}\)이므로 \(P(A \cap B \cap C) = \frac{1}{4} \neq \frac{1}{2}\cdot\frac{1}{2}\cdot\frac{1}{2} = \frac{1}{8}\)이다! (앞의 두 사건 \(A, B\)가 일어나면 \(C\)는 \(100\%\) 자동으로 결정되기 때문!)
+        따라서 세 사건 \(A, B, C\)가 상호 독립이려면 쌍별 독립 3식 외에 <strong>\(P(A\cap B\cap C) = P(A)P(B)P(C)\)</strong>까지 총 4개 등식이 모두 성립해야 한다.
+      </p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 배반 vs 독립 치명적 오개념 완전 해부와 독립성 판별 수업 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "남학생이면서 동시에 여학생일 수는 없으므로 '남학생'과 '여학생'은 배반사건입니다. 그렇다면 두 사건은 서로 아무 상관이 없는 '독립'일까요? 만약 내가 '방금 뽑힌 사람이 남학생이다'라고 알려 주면 그 사람이 여학생일 확률은 변하나요, 안 변하나요?" ② "주사위를 딱 한 번만 던졌는데도 그 안에서 서로 독립인 두 사건을 찾을 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"배반 = 떨어져 있음 = 남남 = 독립"이라는 언어적 함정</em>: 수업 초반에 <strong>"배반은 독립의 친구가 아니라, 서로를 \(0\)으로 죽이는 최강의 종속(적)이다!"</strong>라는 강렬한 대조 문장을 칠판 중앙에 적고, \(P(B \mid A) = 0 \neq P(B)\)를 반드시 숫자로 확인시켜야 합니다. ② <em>"독립이면 \(P(A \cup B) = P(A) + P(B)\)"로 잘못 적용하는 오류</em>: 배반 공식과 독립 공식을 섞어 쓰는 실수입니다. <strong>배반은 덧셈정리를 단순화(\(P(A\cap B) = 0\))</strong>하고, <strong>독립은 곱셈정리를 단순화(\(P(A\cap B) = P(A)P(B)\))</strong>한다는 기능별 매칭 표로 분리 암기시키세요!</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 직사각형 도화지(단위정사각형 면적도)를 가로로 자른 \(A\)와 세로로 자른 \(B\)를 겹쳐 그려 보여 주면, 왜 독립사건이 '반드시 겹쳐야 하고', '어느 세로줄 안을 봐도 \(B\)의 높이 비율이 일정한지'가 시각적으로 단박에 납득됩니다. \(A^c, B^c\)의 독립 증명 역시 이 직사각형의 4분면 넓이가 \((1-p)(1-q)\)로 인수분해되는 그림을 옆에 띄워 두고 대수 증명을 진행하면 암기 부담이 절반으로 줄어듭니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 앞 단원의 조건부확률 \(P(B \mid A)\)가 독립의 직관적 출발점이며, \(A^c, B^c\) 독립 증명은 고1 인수분해 \(1 - a - b + ab = (1-a)(1-b)\)와 드모르간 법칙의 완벽한 복습 무대입니다. 후속으로 독립시행의 확률과 통계 단원의 '독립 표본' 개념의 뼈대가 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 참·거짓(ㄱ, ㄴ, ㄷ) 합답형 문항에서 <em>"\(P(A) &gt; 0, P(B) &gt; 0\) 조건이 빠져 있는 명제(예: 두 사건이 배반이면 종속이다)"</em>는 공사건(\(P(A)=0\)) 반례로 인해 거짓이 될 수 있는 까다로운 함정이 있습니다. 수업 중 양수 조건의 역할을 한 번 짚어 주고, 출제 시에는 학생에게 불필요한 트릭이 되지 않도록 \(P(A)&gt;0, P(B)&gt;0\) 조건을 명확히 명시하는 것이 바람직합니다.</li>
+      </ul>
+    </details>
+
+    <h2>독립시행의 확률과 수직선 랜덤워크(Random Walk)</h2>
+    <p>
+      동전 던지기, 주사위 던지기, 복원 추출, 자유투 반복처럼 <strong>매 시행의 결과가 다른 시행의 결과에 아무런 영향을 주지 않는 동일한 시행을 여러 번 반복</strong>하는 것을 <strong>독립시행(Independent Trials)</strong>이라 합니다.
+      독립시행의 확률 공식은 확률과 통계 1단원의 <strong>조합(이항정리)</strong>과 2단원의 <strong>독립 곱셈</strong>이 하나로 합쳐지는 결정체이자, 3단원 <strong>이항분포 \(B(n, p)\)</strong>의 직접적인 공식입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>독립시행의 확률 공식 (Binomial Probability)</strong>
+      <p>
+        1회의 시행에서 사건 \(A\)가 일어날 확률이 \(p\) (\(0 &lt; p &lt; 1\))이고 일어나지 않을 확률이 \(q = 1 - p\)일 때, 이 시행을 <strong>\(n\)회 독립 반복</strong>하여 사건 \(A\)가 <strong>정확히 \(r\)회</strong> (\(r = 0, 1, 2, \dots, n\)) 일어날 확률은 다음과 같다:
+      </p>
+      $$ P(r\text{회 성공}) = \mathbf{{}_n\mathrm{C}_r \, p^r (1 - p)^{n-r}} \qquad (r = 0, 1, 2, \dots, n) $$
+      <p>
+        <strong>구조 분해 (외우지 말고 뜻을 읽어라!)</strong>:
+      </p>
+      $$ \underbrace{{}_n\mathrm{C}_r}_{\text{성공할 } r\text{개 회차를 고르는 경우의 수 (서로 배반인 경로 수)}} \times \underbrace{p^r (1-p)^{n-r}}_{\text{특정 순서 1개 경로가 일어날 확률 (독립 곱셈)}} $$
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 및 전체 확률의 합이 \(1\)임의 검증 (이항정리 직결!)</strong>
+      <ol>
+        <li><strong>1단계 (특정 1개 경로의 확률)</strong>: \(n\)회 중 예를 들어 처음 \(r\)번은 모두 성공(\(O\)), 나머지 \(n-r\)번은 모두 실패(\(X\))하는 특정 순서 \(\underbrace{O O \cdots O}_{r\text{개}}\underbrace{X X \cdots X}_{n-r\text{개}}\)가 일어날 확률은, 매 회차가 서로 독립이고 여사건도 독립이므로:
+          $$ \underbrace{p \cdot p \cdots p}_{r\text{개}} \cdot \underbrace{(1-p)\cdots(1-p)}_{n-r\text{개}} = p^r (1-p)^{n-r} $$
+          성공 \(r\)번, 실패 \(n-r\)번이 어떤 순서로 섞여 있더라도 곱셈의 교환법칙에 의해 <strong>모든 개별 경로의 확률은 동일하게 \(p^r (1-p)^{n-r}\)</strong>이다!
+        </li>
+        <li><strong>2단계 (경로의 개수 세기)</strong>: \(O\)를 \(r\)개, \(X\)를 \(n-r\)개 일렬로 나열하는 경우의 수(또는 \(n\)개 자리 중 \(O\)가 들어갈 \(r\)개 자리를 고르는 경우의 수)는 \(\frac{n!}{r!(n-r)!} = {}_n\mathrm{C}_r\)가지이며, 이 경로들은 서로 <strong>배반</strong>이다.</li>
+        <li><strong>3단계 (배반사건의 덧셈정리)</strong>: 똑같은 확률 \(p^r(1-p)^{n-r}\)을 \({}_n\mathrm{C}_r\)번 더하면 \({}_n\mathrm{C}_r p^r (1-p)^{n-r}\)을 얻는다.</li>
+        <li><strong>이항정리 검산</strong>: \(r = 0\)부터 \(n\)까지 모든 확률을 다 더하면 이항정리에 의해 정확히 \(1\)이 된다!
+          $$ \sum_{r=0}^{n} {}_n\mathrm{C}_r \, p^r (1-p)^{n-r} = \{p + (1-p)\}^n = 1^n = 1 \qquad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 330" width="700" height="330" style="max-width: 100%; height: auto;" role="img" aria-label="독립시행 n=3 이항트리와 성공 횟수 r별 경로 묶음 구조">
+        <rect x="0" y="0" width="700" height="330" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">독립시행 이항트리 (n = 3): '경로 1개 확률 pʳq³⁻ʳ' × '서로 배반인 경로 수 ₃Cᵣ'</text>
+
+        <!-- Column Headers -->
+        <text x="58" y="50" font-size="11.5" font-weight="700" text-anchor="middle" fill="#475569">출발</text>
+        <text x="155" y="50" font-size="11.5" font-weight="700" text-anchor="middle" fill="#475569">1회차</text>
+        <text x="255" y="50" font-size="11.5" font-weight="700" text-anchor="middle" fill="#475569">2회차</text>
+        <text x="360" y="50" font-size="11.5" font-weight="700" text-anchor="middle" fill="#475569">3회차 (8경로)</text>
+        <text x="565" y="50" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">성공 횟수 r별 합산 (q = 1 - p)</text>
+
+        <!-- Tree edges: Root (58, 188) -->
+        <!-- Level 1 nodes: (155, 118) [O], (155, 258) [X] -->
+        <line x1="66" y1="188" x2="147" y2="118" stroke="#2563eb" stroke-width="2" />
+        <line x1="66" y1="188" x2="147" y2="258" stroke="#dc2626" stroke-width="2" />
+        <text x="102" y="146" font-size="11" font-weight="700" fill="#1d4ed8">p</text>
+        <text x="102" y="236" font-size="11" font-weight="700" fill="#b91c1c">q</text>
+
+        <!-- Level 2 nodes: (255, 84), (255, 152), (255, 224), (255, 292) -->
+        <line x1="163" y1="118" x2="247" y2="84" stroke="#2563eb" stroke-width="1.8" />
+        <line x1="163" y1="118" x2="247" y2="152" stroke="#dc2626" stroke-width="1.8" />
+        <line x1="163" y1="258" x2="247" y2="224" stroke="#2563eb" stroke-width="1.8" />
+        <line x1="163" y1="258" x2="247" y2="292" stroke="#dc2626" stroke-width="1.8" />
+        <text x="204" y="96" font-size="10.5" font-weight="700" fill="#1d4ed8">p</text>
+        <text x="204" y="145" font-size="10.5" font-weight="700" fill="#b91c1c">q</text>
+        <text x="204" y="236" font-size="10.5" font-weight="700" fill="#1d4ed8">p</text>
+        <text x="204" y="286" font-size="10.5" font-weight="700" fill="#b91c1c">q</text>
+
+        <!-- Level 3 nodes (8 leaves at x=355, y=68, 102, 136, 170, 206, 240, 274, 308) -->
+        <g stroke-width="1.6">
+          <line x1="263" y1="84" x2="345" y2="68" stroke="#2563eb" />
+          <line x1="263" y1="84" x2="345" y2="102" stroke="#dc2626" />
+          <line x1="263" y1="152" x2="345" y2="136" stroke="#2563eb" />
+          <line x1="263" y1="152" x2="345" y2="170" stroke="#dc2626" />
+          <line x1="263" y1="224" x2="345" y2="206" stroke="#2563eb" />
+          <line x1="263" y1="224" x2="345" y2="240" stroke="#dc2626" />
+          <line x1="263" y1="292" x2="345" y2="274" stroke="#2563eb" />
+          <line x1="263" y1="292" x2="345" y2="308" stroke="#dc2626" />
+        </g>
+
+        <!-- Nodes circles -->
+        <circle cx="58" cy="188" r="8" fill="#1e293b" />
+        <circle cx="155" cy="118" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+        <text x="155" y="122" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">O</text>
+        <circle cx="155" cy="258" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+        <text x="155" y="262" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">X</text>
+
+        <circle cx="255" cy="84" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <text x="255" y="88" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">O</text>
+        <circle cx="255" cy="152" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+        <text x="255" y="156" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">X</text>
+        <circle cx="255" cy="224" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <text x="255" y="228" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">O</text>
+        <circle cx="255" cy="292" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+        <text x="255" y="296" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">X</text>
+
+        <!-- 8 Leaf badges (colored by r: r=3 indigo, r=2 blue, r=1 teal, r=0 rose) -->
+        <rect x="346" y="57" width="84" height="22" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2" />
+        <text x="388" y="72" font-size="10.5" font-weight="700" text-anchor="middle" fill="#3730a3">OOO  (p³)</text>
+
+        <rect x="346" y="91" width="84" height="22" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+        <text x="388" y="106" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e40af">OOX  (p²q)</text>
+
+        <rect x="346" y="125" width="84" height="22" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+        <text x="388" y="140" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e40af">OXO  (p²q)</text>
+
+        <rect x="346" y="159" width="84" height="22" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" />
+        <text x="388" y="174" font-size="10.5" font-weight="700" text-anchor="middle" fill="#115e59">OXX  (pq²)</text>
+
+        <rect x="346" y="195" width="84" height="22" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+        <text x="388" y="210" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e40af">XOO  (p²q)</text>
+
+        <rect x="346" y="229" width="84" height="22" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" />
+        <text x="388" y="244" font-size="10.5" font-weight="700" text-anchor="middle" fill="#115e59">XOX  (pq²)</text>
+
+        <rect x="346" y="263" width="84" height="22" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" />
+        <text x="388" y="278" font-size="10.5" font-weight="700" text-anchor="middle" fill="#115e59">XXO  (pq²)</text>
+
+        <rect x="346" y="297" width="84" height="22" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+        <text x="388" y="312" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">XXX  (q³)</text>
+
+        <!-- Summary grouped boxes on right -->
+        <rect x="444" y="57" width="242" height="48" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="1.3" />
+        <text x="456" y="76" font-size="10.8" font-weight="700" fill="#3730a3">r = 3 (성공 3회): 1경로 (OOO)</text>
+        <text x="456" y="95" font-size="11" font-weight="700" fill="#4338ca">P = ₃C₃ · p³q⁰ = 1 · p³</text>
+
+        <rect x="444" y="116" width="242" height="58" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+        <text x="456" y="135" font-size="10.8" font-weight="700" fill="#1e40af">r = 2 (성공 2회): 3경로 (OOX, OXO, XOO)</text>
+        <text x="456" y="153" font-size="11" font-weight="700" fill="#1d4ed8">P = ₃C₂ · p²q¹ = 3 p²q</text>
+        <text x="456" y="167" font-size="9.8" fill="#3b82f6">← 파란색 3개 경로가 각각 p²q로 동일!</text>
+
+        <rect x="444" y="185" width="242" height="58" rx="6" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5" />
+        <text x="456" y="204" font-size="10.8" font-weight="700" fill="#115e59">r = 1 (성공 1회): 3경로 (OXX, XOX, XXO)</text>
+        <text x="456" y="222" font-size="11" font-weight="700" fill="#0f766e">P = ₃C₁ · p¹q² = 3 pq²</text>
+        <text x="456" y="236" font-size="9.8" fill="#0d9488">← 청록색 3개 경로가 각각 pq²로 동일!</text>
+
+        <rect x="444" y="254" width="242" height="58" rx="6" fill="#fef2f2" stroke="#f87171" stroke-width="1.3" />
+        <text x="456" y="273" font-size="10.8" font-weight="700" fill="#991b1b">r = 0 (성공 0회): 1경로 (XXX)</text>
+        <text x="456" y="291" font-size="11" font-weight="700" fill="#b91c1c">P = ₃C₀ · p⁰q³ = 1 · q³</text>
+        <text x="456" y="305" font-size="9.8" font-weight="700" fill="#7f1d1d">합계 = (p + q)³ = 1³ = 1</text>
+      </svg>
+      <div class="caption">n=3 독립시행 이항트리: 같은 색 말단 경로들은 성공 횟수 r이 같으므로 순서와 무관하게 확률이 pʳq³⁻ʳ로 똑같고, 그 개수가 정확히 조합 ₃Cᵣ이다.</div>
+    </div>
+
+    <h3>수직선 랜덤워크(Random Walk) 좌표 이동 문제 완벽 공략법</h3>
+    <p>
+      수능과 모의고사에서 독립시행의 확률을 가장 세련되게 포장해 출제하는 단골 소재가 바로 <strong>수직선 위 점의 좌표 이동(랜덤워크, Random Walk)</strong>입니다.
+      원점 \(0\)에서 출발한 점 \(P\)가 매 시행마다 성공(확률 \(p\))이면 양의 방향으로 \(+a\)만큼, 실패(확률 \(1-p\))이면 음의 방향으로 \(-b\)만큼 이동할 때, <strong>\(n\)회 시행 후 점 \(P\)가 좌표 \(k\)에 도달할 확률</strong>은 다음 2단계 기계적 알고리즘으로 단번에 풀립니다.
+    </p>
+    <ol>
+      <li><strong>1단계 (횟수 연립방정식 세우기)</strong>: 성공 횟수를 \(r\), 실패 횟수를 \(n - r\)로 놓으면 최종 좌표 방정식은:
+        $$ a \cdot r - b \cdot (n - r) = k \implies (a + b)r = k + bn \implies r = \frac{k + bn}{a + b} $$
+      </li>
+      <li><strong>2단계 (정수해·범위 검증 후 독립시행 공식 대입)</strong>:
+        <ul>
+          <li>구한 \(r\)이 <strong>\(0 \le r \le n\)인 정수</strong>이면: 정답 \(= {}_n\mathrm{C}_r \, p^r (1-p)^{n-r}\)!</li>
+          <li>구한 \(r\)이 정수가 아니거나 범위를 벗어나면: <strong>도달 불가능 → 확률 \(0\)!</strong> (예: \(+1, -1\) 이동에서 \(n\)이 짝수면 최종 좌표 \(2r - n\)은 무조건 짝수이므로 홀수 좌표는 절대 도달 불가!)</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 338" width="700" height="338" style="max-width: 100%; height: auto;" role="img" aria-label="수직선 랜덤워크 n=4 좌표 이동 격자 경로 및 도달 확률 분포 도식">
+        <rect x="0" y="0" width="700" height="338" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">수직선 랜덤워크 (n = 4): 성공(+2, p = 1/3) / 실패(-1, q = 2/3) 좌표 이동과 경로 분포</text>
+
+        <!-- Axes and Grid (t=0..4 at x=76, 162, 248, 334, 420, step=86) -->
+        <!-- Horizontal guide lines -->
+        <g stroke="#f1f5f9" stroke-width="1">
+          <line x1="60" y1="62" x2="434" y2="62" />
+          <line x1="60" y1="117.5" x2="434" y2="117.5" />
+          <line x1="60" y1="173" x2="434" y2="173" />
+          <line x1="60" y1="210" x2="434" y2="210" stroke="#cbd5e1" stroke-dasharray="4,3" />
+          <line x1="60" y1="228.5" x2="434" y2="228.5" />
+          <line x1="60" y1="284" x2="434" y2="284" />
+        </g>
+
+        <!-- Vertical axis (coordinate x) -->
+        <line x1="60" y1="48" x2="60" y2="296" stroke="#334155" stroke-width="1.8" />
+        <polygon points="60,45 55,54 65,54" fill="#334155" />
+        <text x="38" y="54" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">좌표 x</text>
+
+        <!-- Horizontal axis (step t) -->
+        <line x1="60" y1="296" x2="440" y2="296" stroke="#334155" stroke-width="1.8" />
+        <polygon points="444,296 435,291 435,301" fill="#334155" />
+        <text x="248" y="330" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">시행 횟수 (t)</text>
+
+        <!-- Y ticks -->
+        <g font-size="10.5" text-anchor="end" fill="#475569">
+          <text x="53" y="66">+8</text>
+          <text x="53" y="121">+5</text>
+          <text x="53" y="177" font-weight="700" fill="#1d4ed8">+2</text>
+          <text x="53" y="214" font-weight="700" fill="#0f172a">0</text>
+          <text x="53" y="232">-1</text>
+          <text x="53" y="288">-4</text>
+        </g>
+
+        <!-- X ticks -->
+        <g font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">
+          <text x="76" y="313">t = 0</text>
+          <text x="162" y="313">t = 1</text>
+          <text x="248" y="313">t = 2</text>
+          <text x="334" y="313">t = 3</text>
+          <text x="420" y="313">t = 4</text>
+        </g>
+
+        <!-- All gray background edges of lattice -->
+        <g stroke="#cbd5e1" stroke-width="1.5">
+          <line x1="76" y1="210" x2="162" y2="173" />
+          <line x1="76" y1="210" x2="162" y2="228.5" />
+          <line x1="162" y1="173" x2="248" y2="136" />
+          <line x1="162" y1="173" x2="248" y2="191.5" />
+          <line x1="162" y1="228.5" x2="248" y2="191.5" />
+          <line x1="162" y1="228.5" x2="248" y2="247" />
+          <line x1="248" y1="136" x2="334" y2="99" />
+          <line x1="248" y1="136" x2="334" y2="154.5" />
+          <line x1="248" y1="191.5" x2="334" y2="154.5" />
+          <line x1="248" y1="191.5" x2="334" y2="210" />
+          <line x1="248" y1="247" x2="334" y2="210" />
+          <line x1="248" y1="247" x2="334" y2="265.5" />
+          <line x1="334" y1="99" x2="420" y2="62" />
+          <line x1="334" y1="99" x2="420" y2="117.5" />
+          <line x1="334" y1="154.5" x2="420" y2="117.5" />
+          <line x1="334" y1="154.5" x2="420" y2="173" />
+          <line x1="334" y1="210" x2="420" y2="173" />
+          <line x1="334" y1="210" x2="420" y2="228.5" />
+          <line x1="334" y1="265.5" x2="420" y2="228.5" />
+          <line x1="334" y1="265.5" x2="420" y2="284" />
+        </g>
+
+        <!-- Highlighted diamond of all 6 paths reaching (t=4, x=+2) [r=2, n-r=2] -->
+        <g stroke="#2563eb" stroke-width="2.6">
+          <line x1="76" y1="210" x2="162" y2="173" />
+          <line x1="76" y1="210" x2="162" y2="228.5" />
+          <line x1="162" y1="173" x2="248" y2="136" />
+          <line x1="162" y1="173" x2="248" y2="191.5" />
+          <line x1="162" y1="228.5" x2="248" y2="191.5" />
+          <line x1="162" y1="228.5" x2="248" y2="247" />
+          <line x1="248" y1="136" x2="334" y2="154.5" />
+          <line x1="248" y1="191.5" x2="334" y2="154.5" />
+          <line x1="248" y1="191.5" x2="334" y2="210" />
+          <line x1="248" y1="247" x2="334" y2="210" />
+          <line x1="334" y1="154.5" x2="420" y2="173" />
+          <line x1="334" y1="210" x2="420" y2="173" />
+        </g>
+
+        <!-- Step legend arrows on first edges -->
+        <text x="112" y="182" font-size="10.5" font-weight="700" fill="#1d4ed8">+2 (p)</text>
+        <text x="116" y="233" font-size="10.5" font-weight="700" fill="#dc2626">-1 (q)</text>
+
+        <!-- Intermediate lattice nodes -->
+        <circle cx="76" cy="210" r="5.5" fill="#0f172a" />
+        <circle cx="162" cy="173" r="4.5" fill="#2563eb" />
+        <circle cx="162" cy="228.5" r="4.5" fill="#2563eb" />
+        <circle cx="248" cy="136" r="4.5" fill="#2563eb" />
+        <circle cx="248" cy="191.5" r="4.5" fill="#2563eb" />
+        <circle cx="248" cy="247" r="4.5" fill="#2563eb" />
+        <circle cx="334" cy="99" r="3.5" fill="#94a3b8" />
+        <circle cx="334" cy="154.5" r="4.5" fill="#2563eb" />
+        <circle cx="334" cy="210" r="4.5" fill="#2563eb" />
+        <circle cx="334" cy="265.5" r="3.5" fill="#94a3b8" />
+
+        <!-- Terminal nodes at t=4 -->
+        <circle cx="420" cy="62" r="4.5" fill="#64748b" />
+        <circle cx="420" cy="117.5" r="4.5" fill="#64748b" />
+        <circle cx="420" cy="173" r="7" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+        <circle cx="420" cy="228.5" r="4.5" fill="#64748b" />
+        <circle cx="420" cy="284" r="4.5" fill="#64748b" />
+
+        <!-- Right side probability table aligned to t=4 endpoints -->
+        <rect x="454" y="45" width="232" height="252" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="570" y="65" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">t = 4 도달 좌표별 확률 (합 = 1)</text>
+
+        <text x="466" y="88" font-size="11" fill="#475569">x = +8 (r=4): ₄C₄(1/3)⁴ = 1/81</text>
+        <text x="466" y="122" font-size="11" fill="#475569">x = +5 (r=3): ₄C₃(1/3)³(2/3) = 8/81</text>
+
+        <rect x="462" y="148" width="216" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <text x="472" y="167" font-size="11.5" font-weight="700" fill="#1e3a8a">★ x = +2 (r=2, 6경로)</text>
+        <text x="472" y="186" font-size="11.5" font-weight="700" fill="#1d4ed8">₄C₂(1/3)²(2/3)² = 24/81 = 8/27</text>
+
+        <text x="466" y="232" font-size="11" fill="#475569">x = -1 (r=1): ₄C₁(1/3)(2/3)³ = 32/81</text>
+        <text x="466" y="264" font-size="11" fill="#475569">x = -4 (r=0): ₄C₀(2/3)⁴ = 16/81</text>
+        <text x="570" y="287" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">※ x = 0, 1 등은 정수 r 없음 → 확률 0!</text>
+      </svg>
+      <div class="caption">수직선 랜덤워크 격자: 원점에서 출발해 +2(p=1/3), -1(q=2/3)로 4회 이동할 때 좌표 x=+2에 도달하는 6개 경로(파란색 다이아몬드)는 모두 성공 2회·실패 2회로 구성되어 확률이 ₄C₂(1/3)²(2/3)² = 8/27이다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 독립시행의 3대 핵심 유형 (성공 횟수 · 랜덤워크 · 승부 종료 함정)</strong>
+      <p><strong>[문제 A · 기본 및 '이상' 유형]</strong> 한 개의 주사위를 5번 던질 때, 3의 배수의 눈이 ① 정확히 2번 나올 확률, ② 4번 이상 나올 확률을 구하시오.</p>
+      <ul>
+        <li>1회 시행에서 3의 배수(\(\{3, 6\}\)) 확률 \(p = \frac{2}{6} = \frac{1}{3}\), 여사건 \(q = \frac{2}{3}\).</li>
+        <li>① 정확히 2번: \({}_5\mathrm{C}_2 \left(\frac{1}{3}\right)^2 \left(\frac{2}{3}\right)^3 = 10 \times \frac{8}{243} = \mathbf{\frac{80}{243}}\).</li>
+        <li>② 4번 이상 (4번 또는 5번 — 서로 배반!):
+          $$ {}_5\mathrm{C}_4 \left(\frac{1}{3}\right)^4 \left(\frac{2}{3}\right)^1 + {}_5\mathrm{C}_5 \left(\frac{1}{3}\right)^5 = \frac{10}{243} + \frac{1}{243} = \mathbf{\frac{11}{243}} $$
+        </li>
+      </ul>
+
+      <p><strong>[문제 B · 수직선 랜덤워크]</strong> 수직선 원점 \(0\)에 놓인 점 \(P\)를, 주사위 1개를 던져 3의 배수가 나오면 \(+2\), 그 외의 눈이 나오면 \(-1\)만큼 이동한다. 4번 시행 후 점 \(P\)의 좌표가 ① \(2\)일 확률, ② \(0\)일 확률을 구하시오.</p>
+      <ul>
+        <li>3의 배수가 나온 횟수를 \(r\), 그 외의 횟수를 \(4 - r\)이라 하면 최종 좌표는 \(2r - (4 - r) = 3r - 4\).</li>
+        <li>① \(3r - 4 = 2 \implies r = 2\) (정수, OK!). 따라서 \(P = {}_4\mathrm{C}_2 \left(\frac{1}{3}\right)^2 \left(\frac{2}{3}\right)^2 = 6 \times \frac{4}{81} = \mathbf{\frac{8}{27}}\).</li>
+        <li>② \(3r - 4 = 0 \implies r = \frac{4}{3}\) (정수가 아님!). 4번 시행으로는 절대 원점 \(0\)에 돌아올 수 없으므로 확률은 <strong>\(0\)</strong>.</li>
+      </ul>
+
+      <p><strong>[문제 C · 최다 함정! 5전 3선승제 승부 종료 조건]</strong> 실력이 다른 A, B 두 팀이 5전 3선승제 경기를 한다. 매 경기 A팀이 이길 확률은 \(\frac{2}{3}\), B팀이 이길 확률은 \(\frac{1}{3}\)(무승부 없음)일 때, <strong>4번째 경기에서 A팀의 우승이 확정될 확률</strong>을 구하시오.</p>
+      <ul>
+        <li><strong>치명적 오답</strong>: \({}_4\mathrm{C}_3 \left(\frac{2}{3}\right)^3 \left(\frac{1}{3}\right)^1 = \frac{32}{81}\) → <strong>틀림!</strong> 여기에는 <code>A-A-A-B</code>처럼 3차전에서 이미 우승이 끝나 4차전 자체가 열리지 않는 가짜 경로가 포함되어 있다!</li>
+        <li><strong>올바른 풀이 (마지막 경기 고정!)</strong>: 4차전에 우승이 확정되려면 <strong>① 1~3차전까지 A가 2승 1패</strong>를 기록하고, <strong>② 4차전에서 반드시 A가 승리</strong>해야 한다!
+          $$ P = \left\{{}_3\mathrm{C}_2 \left(\frac{2}{3}\right)^2 \left(\frac{1}{3}\right)^1\right\} \times \frac{2}{3} = \left(3 \times \frac{4}{27}\right) \times \frac{2}{3} = \mathbf{\frac{8}{27}} $$
+          <em>(검산: 오답 \(\frac{32}{81}\)에서 가짜 경로 <code>AAAB</code>의 확률 \(\left(\frac{2}{3}\right)^3 \left(\frac{1}{3}\right) = \frac{8}{81}\)을 빼면 \(\frac{24}{81} = \frac{8}{27}\) 정확히 일치!)</em>
+        </li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>고난도 킬러 주의 · "도중 조건(흡수 경계 · 최초 도달)"이 붙으면 단순 \({}_n\mathrm{C}_r\) 금지!</strong>
+      <p>
+        랜덤워크나 독립시행 문제에 <strong>"도중에 원점에 도달하면 멈춘다"</strong>, <strong>"4회째에 <em>처음으로</em> 좌표 \(2\)에 도달한다"</strong>, <strong>"승부가 결정되면 경기를 중단한다"</strong>처럼 <strong>경로의 순서 제약</strong>이 붙어 있으면, \({}_n\mathrm{C}_r\)로 묶인 경로 중 일부가 도중 규칙을 위반해 탈락한다!
+        이때는 반드시 ① 마지막 회차 결과를 먼저 고정하고, ② 격자 그림이나 짧은 수형도로 <strong>규칙 위반 경로를 직접 세어 빼거나</strong> 유효 경로만 카운트해야 한다.
+      </p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 독립시행의 확률(조합×확률 구조), 랜덤워크 연립방정식, 경기 종료 함정 지도법</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "주사위를 3번 던져 1의 눈이 정확히 1번 나올 확률이 그냥 \(\frac{1}{6} \times \frac{5}{6} \times \frac{5}{6}\)이라면 무엇이 빠졌을까요? 그 1의 눈이 몇 번째에 나올 수 있죠?" ② "5전 3선승제 야구 한국시리즈에서 4차전에 A팀이 우승할 확률을 구할 때, 왜 \({}_4\mathrm{C}_3 p^3 q\)라고 쓰면 경기 규칙을 위반하는 걸까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>앞 계수 \({}_n\mathrm{C}_r\) 누락 오류</em>: "성공 2번, 실패 3번"만 보고 \(p^2 q^3\)만 곱해 끝내는 실수가 가장 잦습니다. 이항트리 그림에서 <code>OOX, OXO, XOO</code> 세 줄에 같은 색 형광펜을 칠하며 <strong>"[몇 가지 순서가 있는가: \({}_n\mathrm{C}_r\)] × [한 줄 확률: \(p^r q^{n-r}\)]"</strong>의 2칸 틀을 항상 먼저 그리게 하세요. ② <em>5전 3선승제·최초 도달에서 전체 조합 사용 오류</em>: <code>AAAB</code>처럼 3차전에 이미 끝난 경기표를 칠판에 크게 적고 "우승 트로피 이미 들었는데 4차전 하러 경기장에 또 나가나요?"라고 유머러스하게 짚어 주면 '마지막 1회 고정 + 앞 \((n-1)\)회 독립시행' 전략이 평생 기억에 남습니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 1단원 <strong>이항정리 \((p+q)^n\)의 일반항 \({}_n\mathrm{C}_r p^r q^{n-r}\)</strong>과 독립시행 공식을 나란히 판서하여, \(p+q=1\)을 대입했을 때 전개의 각 항이 곧 '성공 \(r\)회 확률'이고 전체 합이 \(1^n = 1\)이 됨을 연결해 주세요. 랜덤워크는 반드시 <strong>(성공 횟수 \(r\), 실패 횟수 \(n-r\)) → 좌표 방정식 → 정수 \(r\) 확인 → 독립시행 공식 대입</strong>의 4단 화살표로 정형화합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 1단원 이항정리·같은 것이 있는 순열의 직접 응용이며, 바로 이어지는 <strong>3단원 통계의 이항분포 \(B(n, p)\)</strong>의 확률질량함수 \(P(X=r) = {}_n\mathrm{C}_r p^r (1-p)^{n-r}\)와 글자 하나 안 틀리고 100% 동일한 식입니다! 여기서 독립시행의 구조와 '실행 횟수 \(n\), 성공 확률 \(p\)' 파라미터 감각을 탄탄히 잡아 두면 3단원 이항분포의 평균 \(np\), 분산 \(npq\)와 정규분포 근사가 물 흐르듯 연결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "확률의 곱셈정리는 두 사건이 종속일 때도 쓰는 일반 공식이고, 독립시행은 그중 매 시행이 독립·동일 확률일 때의 특수 공식"이라는 위계를 분명히 해 주세요. 평가 문항에서는 단순 숫자 대입보다 <strong>조건부확률 + 독립시행 복합형</strong>(예: "4회 시행 후 점 \(P\)가 양의 좌표에 있었을 때, 1회째에 성공했을 조건부확률")을 한 문항 포함하면 2단원 전체의 통합 이해도를 정확히 변별할 수 있습니다.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>확률과 통계 · 2. 확률 전체 조망 · 집합 위의 측도에서 정보 갱신과 이항 구조까지</strong><br>
+      ① <strong>확률의 뜻과 기본 성질</strong>: 구별되지 않는 대상에도 번호를 붙여 <em>동등 가능성</em>을 세우고, 집합의 포함-배제 원리(\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\))와 여사건('적어도 하나' 전략)으로 복잡한 사건을 정복했다.<br>
+      ② <strong>조건부확률과 곱셈정리</strong>: 정보 \(A\)가 주어지면 표본공간이 \(A\)로 축소되며(\(P(B \mid A)=\frac{P(A\cap B)}{P(A)}\)), 비복원 추출의 제비뽑기는 대칭성에 의해 항상 공정하고, <strong>베이즈 정리</strong>는 10,000명 자연빈도 분할표로 기저율의 위력을 꿰뚫어 원인을 역추적한다.<br>
+      ③ <strong>독립·종속과 독립시행</strong>: \(P(A)&gt;0, P(B)&gt;0\)일 때 <em>배반은 결코 독립이 될 수 없는 최강의 종속</em>이며, 독립성 판별은 오직 \(P(A\cap B)=P(A)P(B)\)로 한다. 동일한 독립시행을 \(n\)번 반복한 <strong>\({}_n\mathrm{C}_r p^r (1-p)^{n-r}\)</strong> 구조는 수직선 랜덤워크를 넘어 곧바로 <strong>3단원 통계의 이항분포 \(B(n, p)\)</strong>로 이어진다.
+    </div>
+  </article>
+</body>
+
+</html>

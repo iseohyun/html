@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 미적분Ⅱ, 미분법, 무리수 e, 자연로그, 삼각함수의 극한, 몫의 미분법, 합성함수의 미분법, 연쇄법칙, 로그미분법, 매개변수 미분법, 음함수 미분법, 역함수 미분법, 이계도함수, 변곡점, 볼록, 초월함수 그래프, 평면운동, 속도와 가속도, 2022 개정 교육과정, iseohyun">
+  <meta keywords="고등수학, 미적분Ⅱ, 미분법, 초월함수 미분, 여러 가지 미분법, 도함수의 활용, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>2-2. 미분법: 미적분Ⅱ - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 진로 선택 · 미적분Ⅱ · Ⅱ. 미분법 · 2-2. 미분법</span>
+      <ul>
+        <li><strong>교과 구분 및 성취기준</strong>: 2022 개정 교육과정 진로 선택 과목 <strong>미적분Ⅱ</strong> · 대단원 <strong>Ⅱ. 미분법</strong> (<var>12미적Ⅱ02-02</var> ~ <var>12미적Ⅱ02-13</var>).</li>
+        <li><strong>2028학년도 수능 범위 및 개편 핵심 포인트</strong>: 2028 수능 수학 영역의 공통 출제 범위(대수 · 미적분Ⅰ · 확률과 통계)에서는 <strong>제외</strong>됩니다. 그러나 이공계·자연과학·의약학·AI/데이터 계열 진학 시 대학 미적분학·물리학·공학 해석의 절대적 기반이며, 고교 진로선택 내신·수리논술·교과 세특에서 가장 핵심적인 변별력을 갖는 단원입니다. 기존 2015 개정 「미적분」의 'Ⅱ. 미분법' 체계를 그대로 계승하되 초월함수 모델링과 이계도함수·평면운동 해석 역량이 강조되었습니다.</li>
+        <li><strong>선수 단원 연계</strong>:
+          <ul>
+            <li>바로 앞 단원: <a href="trig-addition.html">2-1. 삼각함수의 덧셈정리·배각·반각·합성</a> (\(\sin(x+h),\; \cos(x+h)\) 전개와 \(1-\cos x = 2\sin^2\frac{x}{2}\) 변형에 직결!)</li>
+            <li>미적분 기초: <a href="../calculus1/overview.html">미적분Ⅰ 개론</a> (함수의 극한·연속, 미분계수·도함수의 정의, 곱의 미분법, 다항함수의 접선·증감·극값·수직선 운동)</li>
+            <li>초월함수 기초: <a href="../algebra/exponent.html">대수 · 지수함수</a>, <a href="../algebra/log.html">대수 · 로그함수</a>, <a href="../algebra/trig/index.html">대수 · 삼각함수와 호도법(라디안)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>미적분Ⅰ</strong>이 다항함수(\(x^n\))라는 '단정한 온실 속 세계'에서 극한과 미분의 문법을 익히는 과정이었다면,
+      <strong>미적분Ⅱ의 미분법</strong>은 그 도구를 자연계와 공학을 지배하는 모든 <strong>초월함수(지수·로그·삼각함수)</strong>와
+      <strong>합성·매개·음함수·역함수</strong>로 전면 확장하는 결정적 도약입니다.
+      방사성 붕괴와 복리 성장(\(e^x\)), 음향·전자기파의 진동(\(\sin x,\; \cos x\)), 감쇠 진동(\(e^{-x}\sin x\)), 정보 엔트로피(\(-x\ln x\)),
+      행성과 투사체의 2차원 궤도(\((x(t), y(t))\))가 모두 이 단원의 세 기둥 위에서 하나로 통합됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>미적분Ⅱ · 2-2. 미분법 전체 구조와 학습 로드맵</caption>
+      <thead>
+        <tr>
+          <th>장(대주제)</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 도구</th>
+          <th>반드시 연결해야 할 원리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 지수·로그·삼각함수의 극한 및 미분</strong></td>
+          <td><var>12미적Ⅱ02-02</var> <var>12미적Ⅱ02-03</var><br><var>12미적Ⅱ02-04</var> <var>12미적Ⅱ02-05</var></td>
+          <td>무리수 \(e\), 자연로그 \(\ln x\), \(\frac{\ln(1+x)}{x}\to 1\), \(\frac{e^x-1}{x}\to 1\), \(\frac{\sin x}{x}\to 1\), \(\frac{1-\cos x}{x^2}\to\frac{1}{2}\), 초월함수 6종+지수·로그 도함수</td>
+          <td>복리 극한으로 탄생한 \(e\)가 왜 \((e^x)'=e^x\)를 만드는가, 그리고 \(\lim_{x\to 0}\frac{\sin x}{x}=1\)이 왜 <strong>라디안</strong>에서만 성립하는가</td>
+        </tr>
+        <tr>
+          <td><strong>2. 여러 가지 미분법</strong></td>
+          <td><var>12미적Ⅱ02-06</var> <var>12미적Ⅱ02-07</var><br><var>12미적Ⅱ02-08</var> <var>12미적Ⅱ02-09</var></td>
+          <td>몫의 미분법(\(x^n\) 확장), 합성함수 미분법(연쇄법칙), 로그미분법(\(x^x\)), 매개변수·음함수·역함수 미분법, 이계도함수 \(f''(x)\)</td>
+          <td>여섯 가지 미분법은 별개 공식이 아니라 <strong>연쇄법칙(Chain Rule)</strong>을 서로 다른 함수 표현식에 적용한 통일 체계</td>
+        </tr>
+        <tr>
+          <td><strong>3. 도함수의 활용과 평면운동</strong></td>
+          <td><var>12미적Ⅱ02-10</var> <var>12미적Ⅱ02-11</var><br><var>12미적Ⅱ02-12</var> <var>12미적Ⅱ02-13</var></td>
+          <td>매개·음함수 접선, \(f''\) 부호와 볼록성·변곡점, 초월함수 그래프 6단계(\(x e^{-x},\; \frac{\ln x}{x}\)), 방정식·부등식, 2차원 속도·속력·가속도</td>
+          <td>\(f'\)은 '올라감/내려감(기울기)', \(f''\)은 '휘는 방향(볼록성)', 점근선은 '무한 끝점의 거동' — 셋이 합쳐져 곡선의 전모가 드러남</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1장: 지수·로그함수와 삼각함수의 극한 및 미분 -->
+    <!-- ===================================================================== -->
+    <h1>지수·로그함수와 삼각함수의 극한 및 미분</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12미적Ⅱ02-02</var> ~ <var>12미적Ⅱ02-05</var></span>
+      <ul>
+        <li><strong>대수 · 지수함수와 로그함수</strong>: \(a &gt; 0,\; a \neq 1\)일 때 \(y = a^x\)는 모든 실수에서 연속이고 치역은 \((0, \infty)\), \(y = \log_a x\)는 \(x &gt; 0\)에서 연속이며 밑변환 공식 \(\log_a b = \frac{\log_c b}{\log_c a}\)이 성립한다. (<a href="../algebra/exponent.html">지수함수</a> · <a href="../algebra/log.html">로그함수</a>)</li>
+        <li><strong>대수 · 호도법(라디안)</strong>: 반지름 \(r\), 중심각 \(\theta\) (라디안)인 부채꼴에서 호의 길이는 \(l = r\theta\), 넓이는 \(S = \frac{1}{2}r^2\theta\)이다. (<a href="../algebra/trig/index.html">삼각함수</a>)</li>
+        <li><strong>미적분Ⅱ · 2-1. 삼각함수의 덧셈정리</strong>: \(\sin(x+h) = \sin x\cos h + \cos x\sin h\), \(\cos(x+h) = \cos x\cos h - \sin x\sin h\), 반각공식 \(1 - \cos x = 2\sin^2\frac{x}{2}\). (<a href="trig-addition.html">2-1. 삼각함수의 덧셈정리</a>)</li>
+        <li><strong>미적분Ⅰ · 극한의 대소 관계(샌드위치 정리)와 도함수의 정의</strong>: \(g(x) \le f(x) \le h(x)\)이고 \(\lim g(x) = \lim h(x) = L\)이면 \(\lim f(x) = L\); \(f'(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h}\). (<a href="../calculus1/overview.html">미적분Ⅰ 개론</a>)</li>
+      </ul>
+    </div>
+
+    <h2>무리수 \(e\)의 정의(복리 극한 직관)와 자연로그 \(\ln x\)</h2>
+    <p>
+      원금 \(1\)원을 연이율 \(100\%\)(\(=1\))로 \(1\)년간 은행에 예금한다고 상상해 봅시다.
+      이자를 1년에 한 번만 계산하면 \(1 + 1 = 2\)원이 됩니다.
+      그런데 은행이 이자를 <strong>1년에 \(n\)번</strong>으로 쪼개어 매 회차마다 이율 \(\frac{1}{n}\)씩 <strong>복리(이자에 이자가 붙는 방식)</strong>로 지급한다면 \(1\)년 뒤 원리합계는 다음과 같습니다.
+    </p>
+    $$ A(n) = \left(1 + \frac{1}{n}\right)^n $$
+    <p>
+      이자를 매달(\(n=12\)), 매일(\(n=365\)), 매초(\(n=31{,}536{,}000\))로 잘게 쪼개면 돈이 무한대로 불어날까요?
+      놀랍게도 <strong>횟수 \(n\)이 커질수록 1회당 이율 \(\frac{1}{n}\)도 동시에 작아지므로</strong> 원리합계는 무한대로 발산하지 않고
+      \(2.7182818284\cdots\)라는 하나의 무리수 상한에 한없이 수렴합니다.
+      스위스 수학자 오일러(Leonhard Euler)가 이 자연 성장의 한계 상수에 붙인 이름이 바로 <strong>무리수 \(e\)</strong>입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 310" width="680" height="310" role="img" aria-label="연속 복리 극한 (1 + 1/n)^n 이 무리수 e로 수렴하는 과정">
+        <rect x="0" y="0" width="680" height="310" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">연속 복리의 극한과 무리수 e의 탄생: A(n) = (1 + 1/n)^n → e ≈ 2.71828</text>
+
+        <!-- Horizontal grid lines: y(v) = 255 - 70*v -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="68" y1="185" x2="462" y2="185" />
+          <line x1="68" y1="115" x2="462" y2="115" />
+          <line x1="68" y1="45" x2="462" y2="45" />
+        </g>
+
+        <!-- Asymptote y = e (2.71828 -> y = 64.7) -->
+        <line x1="68" y1="64.7" x2="468" y2="64.7" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+        <rect x="336" y="45" width="128" height="17" rx="3" fill="#fef2f2" />
+        <text x="400" y="57" font-size="11.5" font-weight="700" text-anchor="middle" fill="#dc2626">점근선 y = e ≈ 2.7183</text>
+
+        <!-- Axes -->
+        <line x1="68" y1="255" x2="468" y2="255" stroke="#334155" stroke-width="2" />
+        <line x1="68" y1="255" x2="68" y2="38" stroke="#334155" stroke-width="2" />
+        <polygon points="468,255 460,251 460,259" fill="#334155" />
+        <polygon points="68,38 64,46 72,46" fill="#334155" />
+
+        <!-- Y-axis labels -->
+        <g font-size="11.5" fill="#475569" text-anchor="end">
+          <text x="60" y="259">0</text>
+          <text x="60" y="189">1.0</text>
+          <text x="60" y="119">2.0</text>
+          <text x="60" y="69" font-weight="700" fill="#dc2626">e</text>
+          <text x="60" y="49">3.0</text>
+        </g>
+
+        <!-- Bars: n=1 (2.000, y=115), n=2 (2.250, y=97.5), n=4 (2.441, y=84.1), n=12 (2.613, y=72.1), n=365 (2.715, y=65.0), n->inf (2.718, y=64.7) -->
+        <rect x="92" y="115" width="38" height="140" rx="3" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" />
+        <text x="111" y="109" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">2.000</text>
+        <text x="111" y="272" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">n = 1</text>
+        <text x="111" y="287" font-size="10" text-anchor="middle" fill="#64748b">(연 1회)</text>
+
+        <rect x="152" y="97.5" width="38" height="157.5" rx="3" fill="#60a5fa" stroke="#2563eb" stroke-width="1.2" />
+        <text x="171" y="91.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">2.250</text>
+        <text x="171" y="272" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">n = 2</text>
+        <text x="171" y="287" font-size="10" text-anchor="middle" fill="#64748b">(반기)</text>
+
+        <rect x="212" y="84.1" width="38" height="170.9" rx="3" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2" />
+        <text x="231" y="78" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">2.441</text>
+        <text x="231" y="272" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">n = 4</text>
+        <text x="231" y="287" font-size="10" text-anchor="middle" fill="#64748b">(분기)</text>
+
+        <rect x="272" y="72.1" width="38" height="182.9" rx="3" fill="#2563eb" stroke="#1e40af" stroke-width="1.2" />
+        <text x="291" y="90" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">2.613</text>
+        <text x="291" y="272" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">n = 12</text>
+        <text x="291" y="287" font-size="10" text-anchor="middle" fill="#64748b">(월복리)</text>
+
+        <rect x="332" y="65.0" width="38" height="190.0" rx="3" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.2" />
+        <text x="351" y="84" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">2.715</text>
+        <text x="351" y="272" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">n = 365</text>
+        <text x="351" y="287" font-size="10" text-anchor="middle" fill="#64748b">(일복리)</text>
+
+        <rect x="392" y="64.7" width="44" height="190.3" rx="3" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="2" />
+        <text x="414" y="84" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">e</text>
+        <text x="414" y="100" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">2.718...</text>
+        <text x="414" y="272" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">n → ∞</text>
+        <text x="414" y="287" font-size="10" text-anchor="middle" fill="#dc2626">(연속복리)</text>
+
+        <!-- Convergence curve connecting tops -->
+        <path d="M 111 115 Q 171 95 231 84 T 351 65 L 414 64.7" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="3,2" />
+        <circle cx="111" cy="115" r="3" fill="#0f172a" />
+        <circle cx="171" cy="97.5" r="3" fill="#0f172a" />
+        <circle cx="231" cy="84.1" r="3" fill="#0f172a" />
+        <circle cx="291" cy="72.1" r="3" fill="#0f172a" />
+        <circle cx="351" cy="65.0" r="3" fill="#0f172a" />
+        <circle cx="414" cy="64.7" r="3.8" fill="#dc2626" />
+
+        <!-- Right summary card -->
+        <rect x="484" y="45" width="180" height="242" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="574" y="69" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">무리수 e의 두 동치 정의</text>
+        <line x1="498" y1="78" x2="650" y2="78" stroke="#cbd5e1" stroke-width="1" />
+
+        <rect x="496" y="88" width="156" height="44" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="574" y="106" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">① x → 0 꼴 (미분용)</text>
+        <text x="574" y="124" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">e = lim (1 + x)^(1/x)</text>
+
+        <rect x="496" y="142" width="156" height="44" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <text x="574" y="160" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">② t → ∞ 꼴 (복리용)</text>
+        <text x="574" y="178" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">e = lim (1 + 1/t)^t</text>
+
+        <text x="574" y="206" font-size="11" text-anchor="middle" fill="#475569">t = 1/x 치환으로 완벽히 동치!</text>
+        <line x1="498" y1="216" x2="650" y2="216" stroke="#cbd5e1" stroke-width="1" />
+        <text x="574" y="236" font-size="11.5" font-weight="700" text-anchor="middle" fill="#059669">핵심 짝맞춤 규칙</text>
+        <text x="574" y="254" font-size="11" text-anchor="middle" fill="#334155">(1 + □)^(1/□) → e</text>
+        <text x="574" y="272" font-size="10.5" text-anchor="middle" fill="#64748b">(단, □ → 0 이고 지수는 역수!)</text>
+      </svg>
+      <div class="caption">연이율 100%를 n회 복리 계산할 때 원리합계 (1+1/n)^n은 n이 커져도 무한히 발산하지 않고 무리수 e ≈ 2.7182818284...에 수렴한다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>무리수 \(e\)의 정의와 자연로그 \(\ln x\)</strong>
+      <ol>
+        <li><strong>무리수 \(e\)의 두 가지 동치 정의</strong> (\(t = \frac{1}{x}\) 치환, \(x \to 0^-\)일 때도 동일하게 수렴):
+          $$ e = \lim_{x \to 0} (1 + x)^{\frac{1}{x}} = \lim_{t \to \infty} \left(1 + \frac{1}{t}\right)^t \approx 2.7182818284\cdots $$
+        </li>
+        <li><strong>자연로그(Natural Logarithm)</strong>: 무리수 \(e\)를 밑으로 하는 로그 \(\log_e x\)를 <strong>\(\ln x\)</strong>라 쓴다 (\(x &gt; 0\)).
+          $$ y = \ln x \iff x = e^y \qquad (\ln 1 = 0,\quad \ln e = 1,\quad e^{\ln x} = x,\quad \ln(e^x) = x) $$
+        </li>
+        <li><strong>일반 밑 \(a\) (\(a &gt; 0,\; a \neq 1\))의 자연밑 변환</strong>:
+          $$ \log_a x = \frac{\ln x}{\ln a}, \qquad a^x = e^{x\ln a} $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>최다 함정 경고 · "\(1^\infty\) 꼴 부정형은 절대로 \(1\)이 아니다!"</strong>
+      <p>
+        \(\lim_{x\to 0}(1 + 3x)^{\frac{1}{x}}\)에서 \(x \to 0\)을 괄호 안에만 먼저 넣어 \(1^\infty = 1\)이라고 답하는 실수가 매우 잦습니다.
+        밑이 '정확히 \(1\)'이 아니라 '\(1\)에 한없이 가까워지는 수'이고 지수가 \(\infty\)로 발산하므로, 반드시 <strong>\((1 + \square)^{\frac{1}{\square}} \to e\)의 역수 짝맞춤</strong>으로 변형해야 합니다!
+      </p>
+      $$ \lim_{x\to 0}(1 + 3x)^{\frac{1}{x}} = \lim_{x\to 0}\left\{(1 + 3x)^{\frac{1}{3x}}\right\}^3 = e^3, \qquad \lim_{x\to\infty}\left(1 + \frac{2}{x}\right)^{3x} = \lim_{x\to\infty}\left\{\left(1 + \frac{2}{x}\right)^{\frac{x}{2}}\right\}^6 = e^6 $$
+    </div>
+
+    <h2>지수·로그함수의 핵심 극한과 도함수 유도</h2>
+    <p>
+      지수함수와 로그함수의 도함수를 구하려면 결국 \(x = 0\) 근처에서의 변화율 극한을 알아야 합니다.
+      무리수 \(e\)의 정의 단 하나에서 다음 <strong>4대 핵심 극한</strong>이 도미노처럼 연쇄 유도됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>지수·로그함수의 4대 핵심 극한 (\(a &gt; 0,\; a \neq 1\))</strong>
+      $$ \lim_{x \to 0} \frac{\ln(1+x)}{x} = 1, \qquad \lim_{x \to 0} \frac{e^x - 1}{x} = 1 $$
+      $$ \lim_{x \to 0} \frac{\log_a(1+x)}{x} = \frac{1}{\ln a}, \qquad \lim_{x \to 0} \frac{a^x - 1}{x} = \ln a $$
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 연쇄 증명 · 지수·로그함수의 4대 극한</strong>
+      <ol>
+        <li><strong>\(\displaystyle \lim_{x\to 0} \frac{\ln(1+x)}{x} = 1\)</strong>:
+          로그의 성질과 로그함수 \(y = \ln u\)의 연속성을 이용하면,
+          $$ \lim_{x\to 0} \frac{\ln(1+x)}{x} = \lim_{x\to 0} \ln\left\{(1+x)^{\frac{1}{x}}\right\} = \ln\left\{\lim_{x\to 0}(1+x)^{\frac{1}{x}}\right\} = \ln e = 1 $$
+        </li>
+        <li><strong>\(\displaystyle \lim_{x\to 0} \frac{e^x - 1}{x} = 1\)</strong>:
+          \(e^x - 1 = t\)라 치환하면 \(e^x = 1 + t \iff x = \ln(1+t)\)이고, \(x \to 0\)일 때 \(t \to 0\)이므로 ①의 결과에 의해
+          $$ \lim_{x\to 0} \frac{e^x - 1}{x} = \lim_{t\to 0} \frac{t}{\ln(1+t)} = \frac{1}{\displaystyle\lim_{t\to 0}\frac{\ln(1+t)}{t}} = \frac{1}{1} = 1 $$
+        </li>
+        <li><strong>\(\displaystyle \lim_{x\to 0} \frac{\log_a(1+x)}{x} = \frac{1}{\ln a}\)</strong>:
+          밑변환 공식 \(\log_a(1+x) = \frac{\ln(1+x)}{\ln a}\)을 대입하면
+          $$ \lim_{x\to 0} \frac{\log_a(1+x)}{x} = \frac{1}{\ln a} \lim_{x\to 0} \frac{\ln(1+x)}{x} = \frac{1}{\ln a} $$
+        </li>
+        <li><strong>\(\displaystyle \lim_{x\to 0} \frac{a^x - 1}{x} = \ln a\)</strong>:
+          \(a^x - 1 = t\)로 치환하면 \(x = \log_a(1+t)\)이고 \(x \to 0 \implies t \to 0\)이므로 ③의 역수에 의해
+          $$ \lim_{x\to 0} \frac{a^x - 1}{x} = \lim_{t\to 0} \frac{t}{\log_a(1+t)} = \frac{1}{\frac{1}{\ln a}} = \ln a \qquad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <h3>지수함수와 로그함수의 도함수 유도 — 왜 \(e\)를 '자연밑'이라 부르는가?</h3>
+    <p>
+      이제 도함수의 정의 \(f'(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h}\)에 방금 증명한 4대 극한을 그대로 꽂아 넣어 봅시다.
+    </p>
+
+    <div class="proof-box">
+      <strong>도함수 유도 · \((e^x)'\), \((a^x)'\), \((\ln x)'\), \((\ln|x|)'\), \((\log_a x)'\)</strong>
+      <ol>
+        <li><strong>\(y = e^x\)의 도함수</strong>:
+          $$ (e^x)' = \lim_{h\to 0} \frac{e^{x+h} - e^x}{h} = e^x \lim_{h\to 0} \frac{e^h - 1}{h} = e^x \cdot 1 = e^x $$
+          <em>놀라운 본질</em>: 미분해도 추가 계수가 전혀 붙지 않고 <strong>자기 자신이 그대로 돌아오는 유일한 기준 지수함수</strong>가 바로 \(e^x\)입니다! 이것이 수학자들이 \(2\)나 \(10\) 대신 무리수 \(e\)를 '자연밑(Natural Base)'으로 택한 궁극적 이유입니다.
+        </li>
+        <li><strong>\(y = a^x\) (\(a &gt; 0,\; a \neq 1\))의 도함수</strong>:
+          $$ (a^x)' = \lim_{h\to 0} \frac{a^{x+h} - a^x}{h} = a^x \lim_{h\to 0} \frac{a^h - 1}{h} = a^x \ln a $$
+          (기하적 해석: 곡선 \(y = a^x\)의 \(y\)절편 \((0, 1)\)에서의 접선 기울기가 정확히 \(\ln a\)이며, 특히 \(a = e\)일 때 기울기가 정확히 \(1\)이 된다!)
+        </li>
+        <li><strong>\(y = \ln x\) (\(x &gt; 0\))의 도함수</strong>:
+          \(\frac{h}{x} = t\)라 놓으면 \(h = xt\)이고 \(h \to 0 \implies t \to 0\)이므로
+          $$ (\ln x)' = \lim_{h\to 0} \frac{\ln(x+h) - \ln x}{h} = \lim_{h\to 0} \frac{1}{h}\ln\!\left(1 + \frac{h}{x}\right) = \frac{1}{x} \lim_{t\to 0} \frac{\ln(1+t)}{t} = \frac{1}{x} $$
+        </li>
+        <li><strong>중요 확장 · \(y = \ln|x|\) (\(x \neq 0\))의 도함수</strong>:
+          <ul>
+            <li>\(x &gt; 0\)일 때: \(\ln|x| = \ln x \implies (\ln|x|)' = \frac{1}{x}\).</li>
+            <li>\(x &lt; 0\)일 때: \(|x| = -x &gt; 0\)이므로 \(\ln|x| = \ln(-x)\). 연쇄법칙(또는 \(\frac{-h}{-x}\) 치환)에 의해
+              $$ \{\ln(-x)\}' = \frac{1}{-x} \cdot (-1) = \frac{1}{x} $$
+            </li>
+          </ul>
+          따라서 \(x\)의 부호에 관계없이 \(x \neq 0\)인 모든 실수에서 <strong>\((\ln|x|)' = \frac{1}{x}\)</strong>이 성립한다! (적분법에서 \(\int \frac{1}{x}\,dx = \ln|x| + C\)의 근거!)
+        </li>
+        <li><strong>\(y = \log_a x\) (\(x &gt; 0\))의 도함수</strong>:
+          \(\log_a x = \frac{\ln x}{\ln a}\)이므로
+          $$ (\log_a x)' = \frac{1}{x \ln a}, \qquad (\log_a |x|)' = \frac{1}{x \ln a} \quad (x \neq 0) \qquad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 지수·로그함수의 극한 변형과 도함수 계산</strong>
+      <p>다음 극한값과 도함수를 구하시오.</p>
+      <ol>
+        <li>\(\displaystyle \lim_{x\to 0} \frac{e^{3x} - e^{-2x}}{5x}\)
+          <ul>
+            <li>분자에 \(-1 + 1\)을 끼워 넣어 \(0\)에서의 표준 극한으로 분리한다:
+              $$ \frac{e^{3x} - e^{-2x}}{5x} = \frac{1}{5}\left(\frac{e^{3x}-1}{x} - \frac{e^{-2x}-1}{x}\right) = \frac{1}{5}\left(3\cdot\frac{e^{3x}-1}{3x} + 2\cdot\frac{e^{-2x}-1}{-2x}\right) $$
+            </li>
+            <li>\(x \to 0\)일 때 \(\frac{1}{5}(3 \cdot 1 + 2 \cdot 1) = \mathbf{1}\). <em>(또는 \(e^{-2x}\cdot\frac{e^{5x}-1}{5x} \to 1 \cdot 1 = 1\)로 한 줄 처리!)</em></li>
+          </ul>
+        </li>
+        <li>\(\displaystyle \lim_{x\to 1} \frac{\ln x}{x - 1}\)
+          <ul>
+            <li>\(x - 1 = t\)로 치환하면 \(x = 1 + t\)이고 \(x \to 1 \implies t \to 0\):
+              $$ \lim_{t\to 0} \frac{\ln(1+t)}{t} = \mathbf{1} $$
+            </li>
+            <li><em>미분계수 해석</em>: \(f(x) = \ln x\)라 하면 \(\lim_{x\to 1}\frac{\ln x - \ln 1}{x-1} = f'(1) = \frac{1}{1} = 1\)!</li>
+          </ul>
+        </li>
+        <li>\(\displaystyle \lim_{x\to 0} \frac{2^x - 3^x}{x}\)
+          <ul>
+            <li>\(-1 + 1\)을 삽입하면 \(\displaystyle \lim_{x\to 0}\left(\frac{2^x - 1}{x} - \frac{3^x - 1}{x}\right) = \ln 2 - \ln 3 = \mathbf{\ln\frac{2}{3}}\).</li>
+          </ul>
+        </li>
+        <li>\(f(x) = x^2 e^x + 3^x \log_2 x\)의 도함수 \(f'(x)\) (\(x &gt; 0\)):
+          <ul>
+            <li>곱의 미분법을 각 항에 적용하면:
+              $$ f'(x) = (2x e^x + x^2 e^x) + \left(3^x \ln 3 \cdot \log_2 x + 3^x \cdot \frac{1}{x \ln 2}\right) = x(x+2)e^x + 3^x\left(\ln 3 \cdot \log_2 x + \frac{1}{x \ln 2}\right) $$
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>삼각함수의 극한: \(\lim_{x\to 0}\frac{\sin x}{x} = 1\)과 라디안의 필연성</h2>
+    <p>
+      삼각함수의 미분을 여는 열쇠는 단 하나의 극한 <strong>\(\displaystyle \lim_{x\to 0}\frac{\sin x}{x} = 1\)</strong>입니다.
+      \(x \to 0\)일 때 분자 \(\sin x \to 0\), 분모 \(x \to 0\)인 \(\frac{0}{0}\) 부정형이지만, 다항식처럼 인수분해로 약분할 수 없습니다.
+      그래서 미적분학에서는 <strong>단위원 위의 두 삼각형과 부채꼴의 넓이 대소 관계</strong>를 이용해 \(\frac{\sin x}{x}\)를 양쪽에서 조여 잡는 <strong>샌드위치 정리</strong>로 증명합니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="단위원에서 삼각형 OAB, 부채꼴 OAB, 직각삼각형 OAT의 넓이 비교를 통한 sin x &lt; x &lt; tan x 증명">
+        <rect x="0" y="0" width="680" height="340" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">단위원 넓이 샌드위치 증명: △OAB &lt; 부채꼴 OAB &lt; △OAT (0 &lt; x &lt; π/2, 라디안)</text>
+
+        <!-- Axes -->
+        <line x1="65" y1="275" x2="340" y2="275" stroke="#334155" stroke-width="1.8" />
+        <line x1="110" y1="305" x2="110" y2="62" stroke="#334155" stroke-width="1.8" />
+        <polygon points="340,275 332,271 332,279" fill="#334155" />
+        <polygon points="110,62 106,70 114,70" fill="#334155" />
+
+        <!-- Outer Triangle OAT fill (red tint) -->
+        <polygon points="110,275 290,275 290,134.4" fill="#ef4444" fill-opacity="0.10" />
+        <!-- Sector OAB fill (blue tint) -->
+        <path d="M 110 275 L 290 275 A 180 180 0 0 0 251.8 164.2 Z" fill="#3b82f6" fill-opacity="0.14" />
+        <!-- Inner Triangle OAB fill (green tint) -->
+        <polygon points="110,275 290,275 251.8,164.2" fill="#10b981" fill-opacity="0.20" />
+
+        <!-- Quarter unit circle -->
+        <path d="M 290 275 A 180 180 0 0 0 110 95" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+
+        <!-- Highlighted Arc AB (length x) -->
+        <path d="M 290 275 A 180 180 0 0 0 251.8 164.2" fill="none" stroke="#2563eb" stroke-width="3.2" />
+
+        <!-- Ray O -> B -> T -->
+        <line x1="110" y1="275" x2="290" y2="134.4" stroke="#1e293b" stroke-width="2" />
+        <!-- Chord AB -->
+        <line x1="251.8" y1="164.2" x2="290" y2="275" stroke="#059669" stroke-width="2" />
+        <!-- Height BH = sin x -->
+        <line x1="251.8" y1="164.2" x2="251.8" y2="275" stroke="#059669" stroke-width="2.2" stroke-dasharray="5,3" />
+        <!-- Tangent AT = tan x -->
+        <line x1="290" y1="275" x2="290" y2="134.4" stroke="#dc2626" stroke-width="2.6" />
+
+        <!-- Right angle markers at H and A -->
+        <polyline points="241.8,275 241.8,265 251.8,265" fill="none" stroke="#059669" stroke-width="1.3" />
+        <polyline points="280,275 280,265 290,265" fill="none" stroke="#dc2626" stroke-width="1.3" />
+
+        <!-- Angle arc x at O -->
+        <path d="M 155 275 A 45 45 0 0 0 145.5 247.3" fill="none" stroke="#7c3aed" stroke-width="2.2" />
+        <text x="163" y="264" font-size="13.5" font-weight="700" fill="#7c3aed">x</text>
+
+        <!-- Points -->
+        <circle cx="110" cy="275" r="3.5" fill="#1e293b" />
+        <circle cx="290" cy="275" r="3.8" fill="#1e293b" />
+        <circle cx="251.8" cy="164.2" r="4" fill="#059669" />
+        <circle cx="290" cy="134.4" r="4" fill="#dc2626" />
+        <circle cx="251.8" cy="275" r="3" fill="#059669" />
+
+        <!-- Point & length labels -->
+        <text x="95" y="293" font-size="12.5" font-weight="700" fill="#1e293b">O(0,0)</text>
+        <text x="290" y="294" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">A(1,0)</text>
+        <text x="249" y="293" font-size="11.5" font-weight="700" text-anchor="middle" fill="#059669">H</text>
+        <text x="234" y="152" font-size="12" font-weight="700" text-anchor="end" fill="#059669">B(cos x, sin x)</text>
+        <text x="297" y="129" font-size="12" font-weight="700" fill="#dc2626">T(1, tan x)</text>
+        <text x="195" y="295" font-size="11.5" text-anchor="middle" fill="#475569">반지름 OA = 1</text>
+
+        <!-- Segment length labels -->
+        <text x="244" y="226" font-size="12" font-weight="700" text-anchor="end" fill="#059669">sin x</text>
+        <text x="282" y="210" font-size="11.5" font-weight="700" text-anchor="end" fill="#2563eb">호 x</text>
+        <text x="298" y="210" font-size="12.5" font-weight="700" fill="#dc2626">tan x</text>
+        <text x="100" y="100" font-size="11.5" text-anchor="end" fill="#64748b">(0, 1)</text>
+
+        <!-- Right side comparison cards -->
+        <rect x="374" y="54" width="286" height="62" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4" />
+        <text x="388" y="76" font-size="12.5" font-weight="700" fill="#047857">① 안쪽 삼각형 △OAB</text>
+        <text x="388" y="96" font-size="12" fill="#1e293b">넓이 = (1/2) · OA · BH = <tspan font-weight="700" fill="#047857">(1/2) sin x</tspan></text>
+        <text x="388" y="110" font-size="10.5" fill="#475569">밑변 1, 높이 sin x</text>
+
+        <text x="517" y="131" font-size="14" font-weight="700" text-anchor="middle" fill="#475569">∧  (엄격히 작다)</text>
+
+        <rect x="374" y="139" width="286" height="62" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="388" y="161" font-size="12.5" font-weight="700" fill="#1d4ed8">② 부채꼴 OAB (라디안 필수!)</text>
+        <text x="388" y="181" font-size="12" fill="#1e293b">넓이 = (1/2) · 1² · x = <tspan font-weight="700" fill="#1d4ed8">(1/2) x</tspan></text>
+        <text x="388" y="195" font-size="10.5" fill="#1e40af">※ S = (1/2)r²x 공식은 x가 라디안일 때만 성립!</text>
+
+        <text x="517" y="216" font-size="14" font-weight="700" text-anchor="middle" fill="#475569">∧  (엄격히 작다)</text>
+
+        <rect x="374" y="224" width="286" height="58" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+        <text x="388" y="246" font-size="12.5" font-weight="700" fill="#b91c1c">③ 바깥 직각삼각형 △OAT</text>
+        <text x="388" y="266" font-size="12" fill="#1e293b">넓이 = (1/2) · OA · AT = <tspan font-weight="700" fill="#b91c1c">(1/2) tan x</tspan></text>
+
+        <!-- Final squeeze bar -->
+        <rect x="374" y="292" width="286" height="34" rx="6" fill="#1e293b" />
+        <text x="517" y="314" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">cos x &lt; (sin x)/x &lt; 1  ⇒  lim (sin x)/x = 1</text>
+      </svg>
+      <div class="caption">반지름 1인 단위원에서 0 &lt; x &lt; π/2일 때 세 도형의 포함 관계 △OAB ⊂ 부채꼴 OAB ⊂ △OAT로부터 부등식 sin x &lt; x &lt; tan x가 즉시 얻어진다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 증명 · \(\displaystyle \lim_{x\to 0} \frac{\sin x}{x} = 1\) (샌드위치 정리, 좌·우극한 완결판)</strong>
+      <ol>
+        <li><strong>[우극한: \(0 &lt; x &lt; \frac{\pi}{2}\)]</strong> 위 그림의 단위원에서 세 도형의 넓이는 다음 대소 관계를 만족한다.
+          $$ \triangle OAB &lt; \text{부채꼴 } OAB &lt; \triangle OAT $$
+          각 넓이를 라디안 공식으로 쓰면 (\(r = 1\)):
+          $$ \frac{1}{2}\sin x &lt; \frac{1}{2}x &lt; \frac{1}{2}\tan x \implies \sin x &lt; x &lt; \frac{\sin x}{\cos x} $$
+        </li>
+        <li><strong>[양변을 \(\sin x &gt; 0\)으로 나누고 역수 취하기]</strong> \(0 &lt; x &lt; \frac{\pi}{2}\)에서 \(\sin x &gt; 0\)이므로 나누어도 부등호 방향이 유지되고, 양수의 역수를 취하면 부등호 방향이 반대로 뒤집힌다.
+          $$ 1 &lt; \frac{x}{\sin x} &lt; \frac{1}{\cos x} \implies \cos x &lt; \frac{\sin x}{x} &lt; 1 $$
+        </li>
+        <li><strong>[샌드위치 정리 적용]</strong> \(\displaystyle \lim_{x\to 0^+} \cos x = \cos 0 = 1\)이고 \(\displaystyle \lim_{x\to 0^+} 1 = 1\)이므로, 양쪽에서 \(1\)로 조여져
+          $$ \lim_{x\to 0^+} \frac{\sin x}{x} = 1 $$
+        </li>
+        <li><strong>[좌극한: \(-\frac{\pi}{2} &lt; x &lt; 0\)]</strong> \(x = -t\)로 치환하면 \(t \to 0^+\)이고 \(\sin(-t) = -\sin t\) (기함수!)이므로
+          $$ \lim_{x\to 0^-} \frac{\sin x}{x} = \lim_{t\to 0^+} \frac{\sin(-t)}{-t} = \lim_{t\to 0^+} \frac{-\sin t}{-t} = \lim_{t\to 0^+} \frac{\sin t}{t} = 1 $$
+        </li>
+        <li><strong>[결론]</strong> 좌극한과 우극한이 모두 \(1\)로 같으므로 \(\displaystyle \lim_{x\to 0}\frac{\sin x}{x} = 1\). \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>왜 각 \(x\)는 반드시 라디안(호도법)이어야 하는가?</strong>
+      <p>
+        위 증명의 핵심 단계인 '부채꼴의 넓이 \(= \frac{1}{2}r^2 x\)' 자체가 <strong>호의 길이를 반지름으로 나눈 비(라디안)</strong>로 각을 정의했기 때문에 성립하는 공식입니다!
+        만약 일상에서 쓰는 <strong>육십분법(\(x^\circ\))</strong>을 그대로 미적분에 쓰면 \(x^\circ = \frac{\pi}{180} x\) (rad)이므로
+      </p>
+      $$ \lim_{x\to 0} \frac{\sin x^\circ}{x} = \lim_{x\to 0} \frac{\sin\!\left(\frac{\pi}{180}x\right)}{x} = \frac{\pi}{180} \approx 0.01745 \neq 1 $$
+      <p>
+        이 되어 버리고, 도함수도 \((\sin x^\circ)' = \frac{\pi}{180}\cos x^\circ\)처럼 미분할 때마다 지저분한 계수 \(\frac{\pi}{180}\)이 계속 튀어나옵니다.
+        <strong>미적분에서 기호 \(^\circ\)가 없는 모든 삼각함수의 각은 예외 없이 라디안</strong>이며, 시험에서 \(\lim_{x\to 0}\frac{\sin x^\circ}{x}\)가 나오면 반드시 \(\frac{\pi}{180}\)으로 환산해야 합니다!
+      </p>
+    </div>
+
+    <h3>삼각함수의 핵심 파생 극한과 \(\displaystyle \lim_{x\to 0}\frac{1-\cos x}{x^2} = \frac{1}{2}\)</h3>
+    <div class="formula-box">
+      <strong>삼각함수의 필수 극한 4종 (\(a, b \neq 0\))</strong>
+      $$ \lim_{x\to 0} \frac{\sin x}{x} = 1, \qquad \lim_{x\to 0} \frac{\tan x}{x} = 1, \qquad \lim_{x\to 0} \frac{1 - \cos x}{x} = 0, \qquad \lim_{x\to 0} \frac{1 - \cos x}{x^2} = \frac{1}{2} $$
+      $$ \text{계수 확장: }\quad \lim_{x\to 0} \frac{\sin ax}{bx} = \frac{a}{b}, \qquad \lim_{x\to 0} \frac{\tan ax}{bx} = \frac{a}{b}, \qquad \lim_{x\to 0} \frac{1 - \cos(ax)}{x^2} = \frac{a^2}{2} $$
+    </div>
+
+    <div class="proof-box">
+      <strong>파생 극한 3종의 두 가지 증명 (켤레 곱셈 vs 반각공식)</strong>
+      <ol>
+        <li><strong>\(\displaystyle \lim_{x\to 0}\frac{\tan x}{x} = 1\)</strong>:
+          \(\displaystyle \lim_{x\to 0}\frac{\tan x}{x} = \lim_{x\to 0}\left(\frac{\sin x}{x} \cdot \frac{1}{\cos x}\right) = 1 \cdot \frac{1}{1} = 1\).
+        </li>
+        <li><strong>\(\displaystyle \lim_{x\to 0}\frac{1 - \cos x}{x^2} = \frac{1}{2}\) — [방법 A: 분자·분모에 \(1+\cos x\) 곱하기]</strong>
+          $$ \lim_{x\to 0} \frac{1 - \cos x}{x^2} = \lim_{x\to 0} \frac{(1 - \cos x)(1 + \cos x)}{x^2(1 + \cos x)} = \lim_{x\to 0} \left(\frac{\sin x}{x}\right)^2 \cdot \frac{1}{1 + \cos x} = 1^2 \cdot \frac{1}{1+1} = \frac{1}{2} $$
+          <strong>[방법 B: <a href="trig-addition.html">2-1 반각공식</a> \(1 - \cos x = 2\sin^2\frac{x}{2}\) 활용]</strong>
+          $$ \lim_{x\to 0} \frac{1 - \cos x}{x^2} = \lim_{x\to 0} \frac{2\sin^2\frac{x}{2}}{x^2} = \lim_{x\to 0} \frac{1}{2}\left(\frac{\sin\frac{x}{2}}{\frac{x}{2}}\right)^2 = \frac{1}{2}\cdot 1^2 = \frac{1}{2} $$
+        </li>
+        <li><strong>\(\displaystyle \lim_{x\to 0}\frac{1 - \cos x}{x} = 0\)</strong>:
+          \(\displaystyle \lim_{x\to 0}\frac{1 - \cos x}{x} = \lim_{x\to 0}\left(\frac{1 - \cos x}{x^2} \cdot x\right) = \frac{1}{2} \cdot 0 = 0\). \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <p>
+      <strong>검산용 국소 근사 직관 (\(x \approx 0\)일 때)</strong>:
+      지금까지 증명한 초월함수 극한을 한눈에 요약하면, \(x\)가 \(0\)에 아주 가까울 때
+      \(\sin x \approx x\), \(\tan x \approx x\), \(1 - \cos x \approx \frac{1}{2}x^2\), \(e^x - 1 \approx x\), \(\ln(1+x) \approx x\)처럼 다항식과 같은 속도로 \(0\)에 접근합니다.
+      객관식·도형 극한 검산에 매우 강력하지만, <strong>서술형 답안에서는 반드시 표준 극한 형태로 변형하여 논증</strong>해야 하며 덧셈·뺄셈으로 최고차항이 상쇄되는 경우(\(\tan x - \sin x \approx \frac{1}{2}x^3\) 등)에는 1차 근사를 함부로 쓰면 오답이 나므로 주의해야 합니다!
+    </p>
+
+    <h2>6종 삼각함수의 도함수 유도와 초월함수 미분 총정리표</h2>
+    <p>
+      미적분Ⅱ에서는 기본 3종(\(\sin x, \cos x, \tan x\))의 역수로 정의되는 세 삼각함수
+      <strong>코시컨트(\(\csc x = \frac{1}{\sin x}\))</strong>, <strong>시컨트(\(\sec x = \frac{1}{\cos x}\))</strong>, <strong>코탄젠트(\(\cot x = \frac{1}{\tan x} = \frac{\cos x}{\sin x}\))</strong>를 함께 다룹니다.
+      피타고라스 항등식 \(\sin^2 x + \cos^2 x = 1\)의 양변을 각각 \(\cos^2 x\)와 \(\sin^2 x\)로 나누면 다음 두 항등식이 얻어집니다.
+    </p>
+    $$ 1 + \tan^2 x = \sec^2 x, \qquad 1 + \cot^2 x = \csc^2 x $$
+
+    <div class="proof-box">
+      <strong>도함수 유도 · \((\sin x)' = \cos x\), \((\cos x)' = -\sin x\)와 나머지 4종 삼각함수</strong>
+      <ol>
+        <li><strong>\((\sin x)' = \cos x\)</strong> (<a href="trig-addition.html">2-1 사인 덧셈정리</a> 사용!):
+          $$ \begin{aligned} (\sin x)' &= \lim_{h\to 0} \frac{\sin(x+h) - \sin x}{h} = \lim_{h\to 0} \frac{\sin x \cos h + \cos x \sin h - \sin x}{h} \\ &= \sin x \lim_{h\to 0}\frac{\cos h - 1}{h} + \cos x \lim_{h\to 0}\frac{\sin h}{h} = \sin x \cdot 0 + \cos x \cdot 1 = \cos x \end{aligned} $$
+        </li>
+        <li><strong>\((\cos x)' = -\sin x\)</strong> (<a href="trig-addition.html">2-1 코사인 덧셈정리</a> 사용!):
+          $$ \begin{aligned} (\cos x)' &= \lim_{h\to 0} \frac{\cos(x+h) - \cos x}{h} = \lim_{h\to 0} \frac{\cos x \cos h - \sin x \sin h - \cos x}{h} \\ &= \cos x \lim_{h\to 0}\frac{\cos h - 1}{h} - \sin x \lim_{h\to 0}\frac{\sin h}{h} = \cos x \cdot 0 - \sin x \cdot 1 = -\sin x \end{aligned} $$
+        </li>
+        <li><strong>나머지 4종(\(\tan, \sec, \cot, \csc\))</strong> — 2장에서 정식 증명하는 <strong>몫의 미분법</strong> \(\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}\)을 적용하면:
+          <ul>
+            <li>\(\displaystyle (\tan x)' = \left(\frac{\sin x}{\cos x}\right)' = \frac{\cos x \cdot \cos x - \sin x \cdot (-\sin x)}{\cos^2 x} = \frac{\cos^2 x + \sin^2 x}{\cos^2 x} = \frac{1}{\cos^2 x} = \sec^2 x\)</li>
+            <li>\(\displaystyle (\sec x)' = \left(\frac{1}{\cos x}\right)' = -\frac{-\sin x}{\cos^2 x} = \frac{1}{\cos x}\cdot\frac{\sin x}{\cos x} = \sec x \tan x\)</li>
+            <li>\(\displaystyle (\cot x)' = \left(\frac{\cos x}{\sin x}\right)' = \frac{-\sin^2 x - \cos^2 x}{\sin^2 x} = -\frac{1}{\sin^2 x} = -\csc^2 x\)</li>
+            <li>\(\displaystyle (\csc x)' = \left(\frac{1}{\sin x}\right)' = -\frac{\cos x}{\sin^2 x} = -\frac{1}{\sin x}\cdot\frac{\cos x}{\sin x} = -\csc x \cot x\) \(\blacksquare\)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>초월함수(지수·로그·6종 삼각함수) 극한 및 도함수 총정리표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>함수 \(f(x)\)</th>
+          <th>정의역</th>
+          <th>도함수 \(f'(x)\)</th>
+          <th>부호·암기 패턴 및 유도 핵심</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2"><strong>지수함수</strong></td>
+          <td>\(e^x\)</td>
+          <td>실수 전체</td>
+          <td><strong>\(e^x\)</strong></td>
+          <td>미분해도 불변! \(\lim_{h\to 0}\frac{e^h-1}{h}=1\)</td>
+        </tr>
+        <tr>
+          <td>\(a^x\) (\(a &gt; 0, a \neq 1\))</td>
+          <td>실수 전체</td>
+          <td><strong>\(a^x \ln a\)</strong></td>
+          <td>밑이 \(e\)가 아니면 \(\ln a\)가 곱해짐</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>로그함수</strong></td>
+          <td>\(\ln x\) (확장: \(\ln|x|\))</td>
+          <td>\(x &gt; 0\) (\(x \neq 0\))</td>
+          <td><strong>\(\frac{1}{x}\)</strong></td>
+          <td>초월함수의 도함수가 유리함수로 바뀜!</td>
+        </tr>
+        <tr>
+          <td>\(\log_a x\) (확장: \(\log_a|x|\))</td>
+          <td>\(x &gt; 0\) (\(x \neq 0\))</td>
+          <td><strong>\(\frac{1}{x \ln a}\)</strong></td>
+          <td>밑변환 \(\frac{\ln x}{\ln a}\)로 분모에 \(\ln a\) 등장</td>
+        </tr>
+        <tr>
+          <td rowspan="6"><strong>6종<br>삼각함수</strong></td>
+          <td>\(\sin x\)</td>
+          <td>실수 전체</td>
+          <td><strong>\(\cos x\)</strong></td>
+          <td>덧셈정리 + \(\lim\frac{\sin h}{h}=1\)</td>
+        </tr>
+        <tr>
+          <td>\(\cos x\)</td>
+          <td>실수 전체</td>
+          <td><strong>\(-\sin x\)</strong></td>
+          <td><strong>'co-' 시작 → 음수(\(-\)) 부호!</strong></td>
+        </tr>
+        <tr>
+          <td>\(\tan x = \frac{\sin x}{\cos x}\)</td>
+          <td>\(x \neq n\pi + \frac{\pi}{2}\)</td>
+          <td><strong>\(\sec^2 x\)</strong></td>
+          <td>\(\tan \leftrightarrow \sec\) 짝, 항상 양수(\(&gt;0\))</td>
+        </tr>
+        <tr>
+          <td>\(\sec x = \frac{1}{\cos x}\)</td>
+          <td>\(x \neq n\pi + \frac{\pi}{2}\)</td>
+          <td><strong>\(\sec x \tan x\)</strong></td>
+          <td>자기 자신 \(\sec x\)에 짝 \(\tan x\)가 곱해짐</td>
+        </tr>
+        <tr>
+          <td>\(\cot x = \frac{\cos x}{\sin x}\)</td>
+          <td>\(x \neq n\pi\)</td>
+          <td><strong>\(-\csc^2 x\)</strong></td>
+          <td><strong>'co-' 시작 → 음수(\(-\))!</strong> \(\cot \leftrightarrow \csc\) 짝</td>
+        </tr>
+        <tr>
+          <td>\(\csc x = \frac{1}{\sin x}\)</td>
+          <td>\(x \neq n\pi\)</td>
+          <td><strong>\(-\csc x \cot x\)</strong></td>
+          <td><strong>'co-' 시작 → 음수(\(-\))!</strong> 자기 자신 \(\csc x\)×짝 \(\cot x\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 삼각함수 극한 치환과 6종 도함수 적용</strong>
+      <ol>
+        <li>\(\displaystyle \lim_{x\to 0} \frac{1 - \cos 3x}{x \sin 2x}\)를 구하시오.
+          <ul>
+            <li>분모·분자를 \(x^2\)으로 나누어 표준 극한으로 분리한다:
+              $$ \lim_{x\to 0} \frac{\frac{1 - \cos 3x}{(3x)^2} \cdot 9}{\frac{\sin 2x}{2x} \cdot 2} = \frac{\frac{1}{2} \cdot 9}{1 \cdot 2} = \mathbf{\frac{9}{4}} $$
+            </li>
+          </ul>
+        </li>
+        <li>\(\displaystyle \lim_{x\to \frac{\pi}{2}} \frac{\cos x}{x - \frac{\pi}{2}}\)를 구하시오.
+          <ul>
+            <li>\(x \to 0\)이 아니므로 반드시 \(t = x - \frac{\pi}{2}\)로 치환한다! (\(x = \frac{\pi}{2} + t,\; t \to 0\))</li>
+            <li>\(\cos\!\left(\frac{\pi}{2} + t\right) = -\sin t\)이므로
+              $$ \lim_{t\to 0} \frac{-\sin t}{t} = \mathbf{-1} $$
+            </li>
+            <li><em>교차 검증</em>: \(f(x)=\cos x\)의 \(x=\frac{\pi}{2}\)에서의 미분계수 \(f'\!\left(\frac{\pi}{2}\right) = -\sin\frac{\pi}{2} = -1\)과 정확히 일치!</li>
+          </ul>
+        </li>
+        <li>\(f(x) = \sec x - 2\cot x\)일 때 \(f'\!\left(\frac{\pi}{4}\right)\)의 값을 구하시오.
+          <ul>
+            <li>\(f'(x) = \sec x \tan x - 2(-\csc^2 x) = \sec x \tan x + 2\csc^2 x\).</li>
+            <li>\(x = \frac{\pi}{4}\)에서 \(\sec\frac{\pi}{4} = \sqrt{2},\; \tan\frac{\pi}{4} = 1,\; \csc\frac{\pi}{4} = \sqrt{2}\)이므로 \(f'\!\left(\frac{\pi}{4}\right) = \sqrt{2}\cdot 1 + 2(\sqrt{2})^2 = \mathbf{4 + \sqrt{2}}\).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 무리수 e의 복리 직관과 (sin x)/x = 1 증명의 라디안 필연성</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "연이율 \(100\%\)를 1년에 1번, 12번, 365번, 1초마다 복리로 쪼개 주면 내 돈 1원은 무한대가 될까, 아니면 어떤 천장(상한)에 막힐까?"
+          ② "다항함수 \(x^n\)은 미분할수록 차수가 줄어들다 \(0\)으로 사라집니다. 그렇다면 '미분해도 형태가 전혀 바뀌지 않는 불사조 같은 함수'가 존재할까요?"
+          ③ "공학용 계산기를 <strong>DEG(도)</strong> 모드와 <strong>RAD(라디안)</strong> 모드로 번갈아 놓고 \(\frac{\sin(0.001)}{0.001}\)을 눌러 봅시다. 왜 DEG 모드에서는 \(0.01745\)가 나오고 RAD 모드에서만 정확히 \(1.00000\)이 나올까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"\(\lim_{x\to 0}(1+x)^{1/x}\)에서 \(x\to 0\)이니 \(1^\infty = 1\) 아닌가요?"</em> → <strong>처방</strong>: "밑이 \(1\)로 작아지는 힘(수축)과 지수가 \(\infty\)로 커지는 힘(팽창)의 <strong>줄다리기</strong>"로 비유하고, 실제로 \(n=10, 100, 1000\)일 때 \((1+\frac{1}{n})^n\)의 수치(\(2.594 \to 2.705 \to 2.717\))를 직접 계산시켜 \(1\)이 아니라 \(2.718\cdots\)로 수렴함을 눈으로 확인시킵니다.
+          ② <em>"\(\lim_{x\to\infty} \frac{\sin x}{x} = 1\)로 착각함!"</em> → <strong>원인</strong>: 극한 변수가 \(x \to 0\)인지 \(x \to \infty\)인지 확인하지 않고 모양만 보고 \(1\)을 적음. → <strong>처방</strong>: \(x \to \infty\)이면 \(-\frac{1}{x} \le \frac{\sin x}{x} \le \frac{1}{x}\)이므로 극한값은 <strong>\(0\)</strong>! "삼각함수 극한을 보면 <strong>\(x \to 0\)인지 \(x \to \infty\)인지부터 빨간 동그라미!</strong>"를 습관화하세요.
+          ③ <em>"6종 삼각함수 도함수의 마이너스(\(-\)) 부호와 \(\sec/\csc\) 짝을 뒤섞음"</em> → <strong>처방</strong>: 영어 철자 <strong>'co-'로 시작하는 3총사(\(\cos, \cot, \csc\))는 예외 없이 마이너스(\(-\))</strong>가 붙는다는 규칙과, 항등식 \(1+\tan^2=\sec^2\)(\(\tan\)과 \(\sec\)이 가족), \(1+\cot^2=\csc^2\)(\(\cot\)과 \(\csc\)이 가족)의 2가족 대칭표를 칠판에 나란히 적어 주세요.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 연이율 \(100\%\) 복리 표(\(n=1,2,4,12,365\)) → \(e\) 정의 → \(\frac{\ln(1+x)}{x} \to 1\) → \(\frac{e^x-1}{x}\to 1\) → \((e^x)'=e^x\)까지의 <strong>5단 도미노 화살표</strong>를 칠판 상단에 일렬로 판서하여 '모든 지수·로그 미분의 뿌리는 \(e\) 하나'임을 각인시킵니다.
+          [2단계] 단위원에서 \(\triangle OAB \subset \text{부채꼴 } OAB \subset \triangle OAT\) 그림을 색분필 3색(초록·파랑·빨강)으로 겹쳐 그리고, 부채꼴 넓이 \(\frac{1}{2}x\)를 쓰는 바로 그 순간 멈추어 <strong>"여기서 라디안이 아니면 \(\frac{\pi}{180}\)이 끼어든다!"</strong>를 극적으로 강조하세요.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          대수(지수·로그·호도법) 및 <a href="trig-addition.html">2-1. 삼각함수의 덧셈정리</a> ↔ <strong>[초월함수의 극한과 미분]</strong> ↔ 2장 여러 가지 미분법(몫·합성·로그미분) ↔ 3장 초월함수 그래프(\(xe^{-x},\; \frac{\ln x}{x}\)) ↔ 적분법(치환·부분적분, \(\int \frac{1}{x}\,dx = \ln|x|+C\)) ↔ 대학 테일러 급수(\(\sin x = x - \frac{x^3}{6} + \cdots\)).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          \(\lim_{x\to 0}\frac{\sin x}{x} = 1\) 증명에서 <strong>좌극한(\(x \to 0^-\)) 확인을 생략하지 마세요</strong>(기함수 대칭 치환 \(x=-t\)까지 마무리해야 논리적 완결!). 또한 선행 학습 학생이 \(\lim_{x\to 0}\frac{\sin x}{x}\)를 로피탈 정리로 \(\frac{\cos 0}{1}=1\)이라 푸는 것은 <strong>순환논리</strong>(\((\sin x)'=\cos x\) 자체가 이 극한을 써서 증명됨!)임을 짚어 주면 수학적 엄밀성에 대한 안목이 크게 성장합니다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2장: 여러 가지 미분법 -->
+    <!-- ===================================================================== -->
+    <h1>여러 가지 미분법</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12미적Ⅱ02-06</var> ~ <var>12미적Ⅱ02-09</var></span>
+      <ul>
+        <li><strong>미적분Ⅰ · 미분법의 기본 성질과 곱의 미분법</strong>: \(\{cf(x)\}' = cf'(x)\), \(\{f(x) \pm g(x)\}' = f'(x) \pm g'(x)\), \(\{f(x)g(x)\}' = f'(x)g(x) + f(x)g'(x)\). (<a href="../calculus1/overview.html">미적분Ⅰ 개론</a>)</li>
+        <li><strong>공통수학2 · 합성함수와 역함수</strong>: \((f \circ g)(x) = f(g(x))\), 일대일대응일 때 역함수 \(f^{-1}\)이 존재하며 \(y = f(x) \iff x = f^{-1}(y)\), \(f(f^{-1}(x)) = x\), 두 그래프는 직선 \(y = x\)에 대하여 대칭.</li>
+        <li><strong>본 단원 1장 · 초월함수 기본 도함수</strong>: \((e^x)'=e^x,\; (\ln|x|)'=\frac{1}{x},\; (\sin x)'=\cos x,\; (\cos x)'=-\sin x\).</li>
+      </ul>
+    </div>
+
+    <p>
+      1장에서 기본 초월함수의 도함수를 모두 구했지만, 실제 자연현상과 시험에 등장하는 함수들은
+      분수 꼴(\(\frac{e^x}{x^2+1}\)), 여러 겹의 합성(\(\sin^3(2x^2+1)\)), 밑과 지수에 모두 변수가 있는 꼴(\(x^x\)),
+      매개변수로 표현된 궤적(\(x = t-\sin t,\; y = 1-\cos t\)), 원이나 타원 같은 음함수(\(x^2 + y^2 = r^2\)), 그리고 역함수(\(f^{-1}\)) 형태로 얽혀 있습니다.
+      이 장에서는 이 모든 형태를 단숨에 돌파하는 <strong>6대 미분법</strong>과 곡선의 휘어짐을 재는 <strong>이계도함수 \(f''(x)\)</strong>를 정복합니다.
+    </p>
+
+    <h2>몫의 미분법과 \(x^n\)의 정수·실수 지수 확장</h2>
+
+    <div class="formula-box">
+      <strong>몫의 미분법 (Quotient Rule)</strong>
+      <p>두 함수 \(f(x),\; g(x)\)가 미분가능하고 \(g(x) \neq 0\)일 때:</p>
+      $$ \left(\frac{1}{g(x)}\right)' = -\frac{g'(x)}{\{g(x)\}^2}, \qquad \left(\frac{f(x)}{g(x)}\right)' = \frac{f'(x)g(x) - f(x)g'(x)}{\{g(x)\}^2} $$
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 몫의 미분법과 음의 정수 지수 \((x^n)' = n x^{n-1}\) 확장</strong>
+      <ol>
+        <li><strong>\(\left(\frac{1}{g(x)}\right)'\) 증명</strong>: \(g(x)\)가 미분가능하므로 연속(\(\lim_{h\to 0}g(x+h) = g(x)\))임을 이용하면,
+          $$ \left(\frac{1}{g(x)}\right)' = \lim_{h\to 0} \frac{\frac{1}{g(x+h)} - \frac{1}{g(x)}}{h} = \lim_{h\to 0} \frac{-\{g(x+h)-g(x)\}}{h \cdot g(x+h)g(x)} = -\frac{g'(x)}{\{g(x)\}^2} $$
+        </li>
+        <li><strong>\(\left(\frac{f(x)}{g(x)}\right)'\) 증명</strong>: \(\frac{f(x)}{g(x)} = f(x) \cdot \frac{1}{g(x)}\)에 곱의 미분법과 ①을 적용하면
+          $$ \left(\frac{f(x)}{g(x)}\right)' = f'(x)\cdot\frac{1}{g(x)} + f(x)\cdot\left(-\frac{g'(x)}{\{g(x)\}^2}\right) = \frac{f'(x)g(x) - f(x)g'(x)}{\{g(x)\}^2} $$
+        </li>
+        <li><strong>\(n\)이 음의 정수일 때 \((x^n)' = n x^{n-1}\) 확장 (\(x \neq 0\))</strong>:
+          \(n = -m\) (\(m\)은 자연수)이라 놓으면 \(x^n = x^{-m} = \frac{1}{x^m}\)이므로 ①에 의해
+          $$ (x^n)' = \left(\frac{1}{x^m}\right)' = -\frac{m x^{m-1}}{(x^m)^2} = -m x^{-m-1} = n x^{n-1} $$
+          (참고: \(n=0\)일 때도 \((x^0)' = (1)' = 0 = 0\cdot x^{-1}\)이 성립하므로, 이제 <strong>모든 정수 \(n\)</strong>에 대해 \((x^n)' = n x^{n-1}\)이 성립한다!) \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>부호 함정 주의 · 분자의 뺄셈 순서!</strong>
+      <p>
+        곱의 미분법은 덧셈이라 순서가 바뀌어도 되지만, 몫의 미분법은 분자가 <strong>뺄셈(\(f'g - fg'\))</strong>이므로 순서가 뒤바뀌면 부호가 통째로 틀립니다!
+        반드시 <strong>"분자 먼저 미분(미·그) 빼기 분모 미분(그·미), 나누기 분모 제곱"</strong> 순서를 고정하고,
+        분자가 상수 \(c\)인 \(\frac{c}{g(x)}\) 꼴은 몫의 미분법 전체를 쓰지 말고 곧바로 \(-\frac{c\, g'(x)}{\{g(x)\}^2}\)로 간결하게 계산하세요.
+      </p>
+    </div>
+
+    <h2>합성함수의 미분법 (연쇄법칙, Chain Rule)</h2>
+    <p>
+      여러 가지 미분법 전체를 관통하는 <strong>단 하나의 절대 엔진</strong>이 바로 <strong>합성함수의 미분법(연쇄법칙)</strong>입니다.
+      톱니바퀴 3개가 물려 있다고 상상해 보세요. \(x\)축이 1바퀴 돌 때 중간 축 \(u\)가 \(3\)바퀴 돌고(\(\frac{du}{dx} = 3\)),
+      중간 축 \(u\)가 1바퀴 돌 때 출력 축 \(y\)가 \(5\)바퀴 돈다면(\(\frac{dy}{du} = 5\)),
+      \(x\)축이 1바퀴 돌 때 출력 축 \(y\)는 \(5 \times 3 = 15\)바퀴 돕니다! 변화율의 연쇄는 곧 <strong>기어비의 곱셈</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>합성함수의 미분법 (연쇄법칙, Chain Rule)</strong>
+      <p>두 함수 \(y = f(u),\; u = g(x)\)가 각각 미분가능할 때, 합성함수 \(y = f(g(x))\)도 미분가능하며 다음이 성립한다.</p>
+      $$ \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}, \qquad \{f(g(x))\}' = \underbrace{f'(g(x))}_{\text{겉미분 (속함수 유지)}} \cdot \underbrace{g'(x)}_{\text{속미분!}} $$
+      <p><strong>초월함수·거듭제곱 즉시 확장 공식</strong>:</p>
+      $$ \left(\{f(x)\}^n\right)' = n\{f(x)\}^{n-1} f'(x), \qquad \left(e^{f(x)}\right)' = e^{f(x)} f'(x), \qquad \left(\ln|f(x)|\right)' = \frac{f'(x)}{f(x)} $$
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 증명 · 연쇄법칙 (\(\Delta u = 0\)인 경우까지 보완한 완전판)</strong>
+      <p>
+        직관적으로는 \(\frac{\Delta y}{\Delta x} = \frac{\Delta y}{\Delta u} \cdot \frac{\Delta u}{\Delta x}\)에서 \(\Delta x \to 0\)을 취하면 될 것 같지만,
+        \(g(x)\)가 상수함수이거나 진동할 때 \(\Delta x \neq 0\)이어도 \(\Delta u = g(x+\Delta x)-g(x) = 0\)이 되어 분모가 \(0\)이 될 위험이 있습니다. 이를 보완하는 표준 증명은 다음과 같습니다.
+      </p>
+      <ol>
+        <li>\(y = f(u)\)가 \(u = g(x)\)에서 미분가능하므로, 오차함수 \(\varepsilon(\Delta u)\)를 다음과 같이 정의한다:
+          $$ \varepsilon(\Delta u) = \begin{cases} \dfrac{f(u+\Delta u) - f(u)}{\Delta u} - f'(u) & (\Delta u \neq 0) \\ 0 & (\Delta u = 0) \end{cases} $$
+          그러면 \(\Delta u \to 0\)일 때 \(\varepsilon(\Delta u) \to 0\) (연속!)이고, \(\Delta u = 0\)일 때도 포함하여 항상
+          $$ \Delta y = f(u + \Delta u) - f(u) = \left\{f'(u) + \varepsilon(\Delta u)\right\}\Delta u $$
+        </li>
+        <li>양변을 \(\Delta x \neq 0\)으로 나누고 \(\Delta x \to 0\)의 극한을 취하면, \(g\)가 연속이므로 \(\Delta u \to 0 \implies \varepsilon(\Delta u) \to 0\)이다. 따라서
+          $$ \frac{dy}{dx} = \lim_{\Delta x\to 0} \frac{\Delta y}{\Delta x} = \lim_{\Delta x\to 0} \left\{f'(u) + \varepsilon(\Delta u)\right\}\frac{\Delta u}{\Delta x} = f'(u)\cdot g'(x) = f'(g(x))g'(x) \qquad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 양파 껍질 벗기기(다중 합성함수 미분)</strong>
+      <p>다음 함수를 미분하시오. (바깥 함수부터 한 겹씩 미분하며 매 겹마다 속미분을 곱한다!)</p>
+      <ol>
+        <li>\(y = \sin^3(2x^2 + 1) = \left[\sin(2x^2 + 1)\right]^3\) (3겹 합성: \((\;\;)^3 \leftarrow \sin(\;\;) \leftarrow 2x^2+1\))
+          $$ y' = 3\sin^2(2x^2+1) \cdot \cos(2x^2+1) \cdot (4x) = \mathbf{12x\sin^2(2x^2+1)\cos(2x^2+1)} $$
+        </li>
+        <li>\(y = \ln\left|x + \sqrt{x^2 + 1}\right|\) (초월함수 대표 명품 미분!)
+          <ul>
+            <li>\(\{\ln|f(x)|\}' = \frac{f'(x)}{f(x)}\)를 적용하면 \(f(x) = x + (x^2+1)^{1/2}\)이고 \(f'(x) = 1 + \frac{1}{2}(x^2+1)^{-1/2}\cdot 2x = 1 + \frac{x}{\sqrt{x^2+1}} = \frac{\sqrt{x^2+1} + x}{\sqrt{x^2+1}}\).</li>
+            <li>따라서 분자와 분모의 \(x + \sqrt{x^2+1}\)이 통째로 약분되어 놀랍도록 깔끔한 결과가 나온다!
+              $$ y' = \frac{\frac{x + \sqrt{x^2+1}}{\sqrt{x^2+1}}}{x + \sqrt{x^2+1}} = \mathbf{\frac{1}{\sqrt{x^2 + 1}}} $$
+            </li>
+          </ul>
+        </li>
+        <li>\(y = e^{\cos(3x)}\):
+          $$ y' = e^{\cos(3x)} \cdot \{-\sin(3x)\} \cdot 3 = \mathbf{-3\sin(3x)\, e^{\cos(3x)}} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>로그미분법(\(x^x\) 및 복잡한 곱·분수)과 실수 지수 \((x^\alpha)'\)</h2>
+    <p>
+      로그의 핵심 마법은 <strong>거듭제곱을 곱셈으로 끌어내리고, 곱셈·나눗셈을 덧셈·뺄셈으로 분해</strong>한다는 점입니다.
+      특히 다음 두 가지 상황에서는 양변에 자연로그 \(\ln|\;\;|\)를 취한 뒤 연쇄법칙 \(\{\ln|y|\}' = \frac{y'}{y}\)를 적용하는 <strong>로그미분법(Logarithmic Differentiation)</strong>이 압도적으로 위력적입니다.
+    </p>
+    <ul>
+      <li><strong>상황 ①</strong> 밑과 지수에 <strong>모두 변수 \(x\)</strong>가 들어 있는 함수: \(y = x^x,\; y = (\sin x)^x,\; y = x^{\ln x}\) 등.</li>
+      <li><strong>상황 ②</strong> 여러 인수의 거듭제곱·곱·분수가 복잡하게 얽힌 함수: \(\displaystyle y = \frac{(x+1)^3 \sqrt{x-2}}{(2x+3)^4}\) 등.</li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>로그미분법의 대표 유도 2선 · \((x^x)'\)과 모든 실수 지수 \((x^\alpha)' = \alpha x^{\alpha-1}\)</strong>
+      <ol>
+        <li><strong>\(y = x^x\) (\(x &gt; 0\))의 도함수</strong>:
+          양변에 자연로그를 취하면 \(\ln y = x \ln x\). 양변을 \(x\)에 대하여 미분하면(좌변은 연쇄법칙, 우변은 곱의 미분법):
+          $$ \frac{y'}{y} = 1 \cdot \ln x + x \cdot \frac{1}{x} = \ln x + 1 \implies y' = y(\ln x + 1) = \mathbf{x^x(\ln x + 1)} $$
+        </li>
+        <li><strong>임의의 실수 \(\alpha\)에 대한 멱함수 \(y = x^\alpha\) (\(x &gt; 0\))의 도함수 최종 확장</strong>:
+          양변에 자연로그를 취하면 \(\ln y = \alpha \ln x\). 양변을 \(x\)에 대하여 미분하면
+          $$ \frac{y'}{y} = \alpha \cdot \frac{1}{x} \implies y' = \frac{\alpha}{x} \cdot x^\alpha = \mathbf{\alpha x^{\alpha - 1}} $$
+          이로써 미적분Ⅰ의 자연수 지수에서 출발한 멱의 미분법 \((x^\alpha)' = \alpha x^{\alpha-1}\)이 <strong>정수 → 유리수 → 무리수(\(\sqrt{2}, \pi\) 등)를 포함한 모든 실수 지수 \(\alpha\)</strong>로 완벽히 일반화되었다! \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>치명적 오개념 · \((x^x)'\)에 다항·지수 공식을 함부로 쓰지 마라!</strong>
+      <p>
+        \(y = x^x\)를 보고 다항함수처럼 \(x \cdot x^{x-1} = x^x\)라고 쓰거나, 지수함수처럼 \(x^x \ln x\)라고 쓰는 오류가 매우 흔합니다.
+        다항함수 공식 \((x^n)' = n x^{n-1}\)은 <strong>지수가 상수</strong>일 때만, 지수함수 공식 \((a^x)' = a^x \ln a\)는 <strong>밑이 상수</strong>일 때만 성립합니다!
+        흥미롭게도 실제 정답 \(x^x(\ln x + 1) = \underbrace{x\cdot x^{x-1}}_{\text{지수 고정}} + \underbrace{x^x\ln x}_{\text{밑 고정}}\)은 두 부분 미분의 <strong>합</strong>과 같습니다.
+      </p>
+    </div>
+
+    <h2>매개변수 미분법과 음함수 미분법</h2>
+
+    <h3>(1) 매개변수(Parametric)로 나타낸 함수의 미분법</h3>
+    <p>
+      평면 위를 움직이는 점의 궤적이나 사이클로이드, 타원처럼 \(x\)와 \(y\)가 제3의 변수(보통 시각 \(t\)나 각도 \(\theta\))에 의해
+      \(x = f(t),\; y = g(t)\)로 함께 주어질 때, 매개변수 \(t\)를 굳이 소거하지 않고도 곡선의 접선 기울기 \(\frac{dy}{dx}\)를 즉시 구할 수 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>매개변수 미분법과 이계도함수 주의 공식</strong>
+      <p>\(x = f(t),\; y = g(t)\)가 \(t\)에 대하여 미분가능하고 \(f'(t) \neq 0\)일 때:</p>
+      $$ \frac{dy}{dx} = \frac{\dfrac{dy}{dt}}{\dfrac{dx}{dt}} = \frac{g'(t)}{f'(t)} $$
+      <p><strong>매개변수 곡선의 이계도함수</strong> (반드시 \(\frac{dy}{dx}\)를 \(t\)로 미분한 뒤 <strong>\(\frac{dx}{dt}\)로 한 번 더 나눈다!</strong>):</p>
+      $$ \frac{d^2 y}{dx^2} = \frac{d}{dx}\!\left(\frac{dy}{dx}\right) = \frac{\dfrac{d}{dt}\!\left(\dfrac{dy}{dx}\right)}{\dfrac{dx}{dt}} \qquad \left(\text{절대 주의: } \frac{d^2 y}{dx^2} \neq \frac{g''(t)}{f''(t)}\text{!}\right) $$
+    </div>
+
+    <p>
+      예를 들어 반지름 \(r\)인 원이 직선 위를 미끄러지지 않고 굴러갈 때 원 위의 한 점이 그리는 <strong>사이클로이드(Cycloid)</strong>
+      \(x = r(t - \sin t),\; y = r(1 - \cos t)\) (\(0 &lt; t &lt; 2\pi\))에서
+      \(\frac{dx}{dt} = r(1 - \cos t),\; \frac{dy}{dt} = r\sin t\)이므로
+      $$ \frac{dy}{dx} = \frac{r\sin t}{r(1-\cos t)} = \frac{2\sin\frac{t}{2}\cos\frac{t}{2}}{2\sin^2\frac{t}{2}} = \cot\frac{t}{2} $$
+      가 되어 \(t = \pi\) (꼭대기)에서 기울기가 \(0\), \(t \to 0^+\) (바닥 뾰족점)에서 기울기가 \(+\infty\)로 수직 상승함을 우아하게 보여 줍니다.
+    </p>
+
+    <h3>(2) 음함수(Implicit Function)의 미분법</h3>
+    <p>
+      원 \(x^2 + y^2 = r^2\)이나 타원 \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\), 데카르트 엽선 \(x^3 + y^3 = 3xy\)처럼
+      \(y = f(x)\) 꼴(양함수)로 깔끔하게 정리되지 않는 방정식 \(F(x, y) = 0\)에서,
+      국소적으로 <strong>\(y\)를 \(x\)의 미분가능한 함수 \(y(x)\)</strong>로 보고 양변을 그대로 \(x\)에 대해 미분하는 기법이 <strong>음함수 미분법</strong>입니다.
+      핵심 규칙은 단 하나 — <strong>\(y\)가 포함된 항을 미분할 때마다 연쇄법칙에 의해 \(\frac{dy}{dx}\)를 곱해 준다!</strong>
+    </p>
+    $$ \frac{d}{dx}(y^n) = n y^{n-1} \frac{dy}{dx}, \qquad \frac{d}{dx}(xy) = 1\cdot y + x\cdot\frac{dy}{dx}, \qquad \frac{d}{dx}(\sin y) = \cos y \cdot \frac{dy}{dx} $$
+    <p>
+      예컨대 원 \(x^2 + y^2 = r^2\)의 양변을 \(x\)로 미분하면 \(2x + 2y\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{x}{y}\) (\(y \neq 0\))입니다.
+      이는 원의 중심 \((0, 0)\)과 원 위의 점 \((x, y)\)를 잇는 반지름의 기울기 \(\frac{y}{x}\)와 곱하면 \(-1\)이 되므로,
+      <strong>"원의 접선은 반지름과 항상 수직이다"</strong>라는 중등 기하의 명제를 미적분 단 한 줄로 재증명한 것입니다!
+    </p>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 합성함수 연쇄법칙('속미분' 누락)과 매개·음함수 미분의 본질</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "\(y = (2x+1)^2\)을 전개해서 미분하면 \(8x+4 = 4(2x+1)\)인데, 만약 \(2(2x+1)\)이라고만 쓰면 왜 \(2\)배가 모자랄까요? 그럼 \(y = (2x+1)^{100}\)을 전개하지 않고 미분하려면 무엇을 곱해야 할까요?"
+          ② "원 \(x^2 + y^2 = 25\)를 \(y = \pm\sqrt{25 - x^2}\)로 억지로 풀어서 미분하는 것과, 풀지 않고 \(2x + 2y\frac{dy}{dx} = 0\)으로 바로 미분하는 것 중 어느 쪽이 더 간결하고 일반적일까요?"
+          ③ "매개변수 곡선에서 \(\frac{dy}{dx} = \frac{y'(t)}{x'(t)}\)였으니, 이계도함수 \(\frac{d^2y}{dx^2}\)도 그냥 \(\frac{y''(t)}{x''(t)}\)로 구해도 될까요? \(x=t^2,\; y=t^2\) (직선 \(y=x\), 이계도함수 \(0\)!)을 대입해 확인해 봅시다!"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"합성함수 미분에서 겉미분만 하고 '속미분'을 빠뜨리거나, 겉미분 안에 이미 미분된 속함수를 집어넣음"</em> (예: \((\sin(3x^2))' = \cos(6x)\)라는 치명적 오류!). → <strong>처방</strong>: <strong>"속함수 \(g(x)\)는 겉껍질을 벗기는 동안 네모 상자(\(\square\))로 봉인해 절대 건드리지 말고, 껍질 밖에 나가서야 비로소 \(\square'\)을 곱한다!"</strong>는 '네모 상자 봉인법'을 훈련시키세요: \(\{\sin(\square)\}' = \cos(\square) \cdot \square'\).
+          ② <em>"음함수 미분에서 \(\frac{d}{dx}(y^2)\)을 그냥 \(2y\)라고 쓰거나, \(\frac{d}{dx}(xy)\)에서 곱의 미분법을 빼먹음"</em> → <strong>처방</strong>: 미분 변수 \(x\)와 글자가 <strong>다르면(\(y\)) 무조건 꼬리표 \(\frac{dy}{dx}\)가 달라붙는다</strong>고 강조하고, 처음 1주일은 \(y\) 대신 \(y(x)\)라고 직접 써서 \(\{y(x)^2\}' = 2y(x)y'(x)\)로 연쇄법칙과의 동일성을 체감하게 하세요.
+          ③ <em>"매개변수 이계도함수를 \(\frac{y''(t)}{x''(t)}\)로 계산하는 함정"</em> → <strong>처방</strong>: 위 발문의 반례 \(x=t^2,\; y=t^2\) (\(t &gt; 0\))을 칠판에 적어 주세요! 실제 식은 직선 \(y=x\)이므로 \(\frac{d^2y}{dx^2} = 0\)인데, \(\frac{y''(t)}{x''(t)} = \frac{2}{2} = 1\)이라는 터무니없는 오답이 나옵니다. 이 강렬한 반례 한 번이면 학생이 평생 잊지 않습니다!
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [연쇄법칙] '자전거 기어(페달 \(x\) → 앞기어 \(u\) → 뒷바퀴 \(y\))' 비유와 '러시아 마트료시카 인형(바깥부터 한 겹씩 열되 안쪽 인형은 그대로 두고 꺼내서 곱하기)' 비유를 병행합니다.
+          [통합 판서] 칠판 중앙에 <strong>연쇄법칙 \(\frac{dy}{dx} = \frac{dy}{du}\frac{du}{dx}\)</strong>을 크게 써 두고, 사방으로 화살표를 뻗어 ① 로그미분법(\(\frac{d}{dx}\ln y = \frac{1}{y}\frac{dy}{dx}\)), ② 음함수 미분법(\(\frac{d}{dx}y^n = ny^{n-1}\frac{dy}{dx}\)), ③ 매개변수 미분법(\(\frac{dy}{dt} = \frac{dy}{dx}\frac{dx}{dt}\)), ④ 역함수 미분법(\(\frac{dy}{dx}\frac{dx}{dy} = 1\))이 <strong>전부 연쇄법칙의 변주곡</strong>임을 한 장의 지도로 보여 주세요.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          공통수학2 합성함수 · 미적분Ⅰ 곱의 미분법 ↔ <strong>[몫·합성·로그·매개·음함수 미분법]</strong> ↔ 3장 매개·음함수 접선과 평면운동(\((x'(t), y'(t))\)) ↔ 적분법의 치환적분법(연쇄법칙의 완벽한 역과정!).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          로그미분법은 학생이 무조건 \(\ln y\)만 써서 \(y &lt; 0\)인 구간에서 정의역 오류를 내기 쉬우므로, 일반적인 복잡한 유리·무리식에서는 <strong>\(\ln|y|\)</strong>를 취하는 습관을 가르치세요. 또한 \(y = x^x\)처럼 밑·지수에 모두 \(x\)가 있는 문제는 로그미분법 외에 \(x^x = e^{x\ln x}\)로 고쳐 연쇄법칙으로 푸는 방법도 함께 비교해 주면 이해가 훨씬 탄탄해집니다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>역함수 미분법과 이계도함수 \(f''(x)\)</h2>
+
+    <h3>(1) 역함수 미분법 — 기하적 대칭 기울기의 역수!</h3>
+    <p>
+      역함수 \(y = f^{-1}(x)\)는 원래 함수 \(y = f(x)\)의 그래프를 직선 <strong>\(y = x\)에 대하여 대칭이동</strong>한 그래프입니다.
+      \(y = x\)에 대칭이동하면 모든 좌표 \((x, y)\)가 \((y, x)\)로 바뀌므로, 접선의 <strong>가로 변화량(\(\Delta x\))과 세로 변화량(\(\Delta y\))도 서로 맞바뀝니다</strong>!
+      따라서 원래 곡선의 점 \(P(a, b)\)에서의 접선 기울기가 \(m = \frac{\Delta y}{\Delta x} = f'(a)\)라면,
+      대칭점 \(Q(b, a)\)에서의 역함수 접선 기울기는 정확히 그 역수인 \(\frac{\Delta x}{\Delta y} = \frac{1}{m} = \frac{1}{f'(a)}\)가 됩니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="y=x 대칭에 의해 역함수의 접선 기울기가 원래 함수 접선 기울기의 역수 1/f'(a)가 되는 기하적 원리">
+        <rect x="0" y="0" width="680" height="340" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">역함수 미분법의 기하적 본질: y = x 대칭으로 가로(Δx) ↔ 세로(Δy)가 맞바뀌어 기울기가 역수!</text>
+
+        <!-- Axes: Origin O = (90, 290), scale = 52 px/unit -->
+        <line x1="65" y1="290" x2="350" y2="290" stroke="#334155" stroke-width="1.8" />
+        <line x1="90" y1="312" x2="90" y2="48" stroke="#334155" stroke-width="1.8" />
+        <polygon points="350,290 342,286 342,294" fill="#334155" />
+        <polygon points="90,48 86,56 94,56" fill="#334155" />
+        <text x="348" y="307" font-size="12" font-weight="700" fill="#334155">x</text>
+        <text x="76" y="56" font-size="12" font-weight="700" fill="#334155">y</text>
+        <text x="76" y="305" font-size="11.5" fill="#475569">O</text>
+
+        <!-- Symmetry axis y = x -->
+        <line x1="90" y1="290" x2="328" y2="52" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,4" />
+        <text x="308" y="64" font-size="12" font-weight="700" fill="#64748b">y = x</text>
+
+        <!-- Curve y = f(x) = x^2 (x>=0): exact quadratic Bezier from (0,0) to (2.1, 4.41), ctrl at (1.05, 0) -->
+        <!-- (0,0)->(90,290), ctrl(1.05,0)->(144.6,290), end(2.1,4.41)->(199.2,60.7) -->
+        <path d="M 90 290 Q 144.6 290 199.2 60.7" fill="none" stroke="#2563eb" stroke-width="2.8" />
+        <text x="150" y="66" font-size="12.5" font-weight="700" fill="#2563eb">y = f(x)</text>
+
+        <!-- Curve y = f^{-1}(x) = sqrt(x): reflection of Bezier (90,290), ctrl(0,1.05)->(90,235.4), end(4.41,2.1)->(319.3,180.8) -->
+        <path d="M 90 290 Q 90 235.4 319.3 180.8" fill="none" stroke="#dc2626" stroke-width="2.8" />
+        <text x="315" y="170" font-size="12.5" font-weight="700" text-anchor="end" fill="#dc2626">y = f⁻¹(x)</text>
+
+        <!-- Tangent at P(1.5, 2.25) -> (168, 173), slope = 3: (136.8, 266.6) to (201.8, 71.6) -->
+        <line x1="136.8" y1="266.6" x2="201.8" y2="71.6" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5,3" />
+        <!-- Slope triangle at P: (168,173) -> (194,173) -> (194,95) -->
+        <polygon points="168,173 194,173 194,95" fill="#2563eb" fill-opacity="0.14" stroke="#1d4ed8" stroke-width="1.3" />
+        <text x="181" y="186" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">Δx</text>
+        <text x="200" y="138" font-size="10.5" font-weight="700" fill="#1d4ed8">Δy</text>
+
+        <!-- Tangent at Q(2.25, 1.5) -> (207, 212), slope = 1/3: (113.4, 243.2) to (308.4, 178.2) -->
+        <line x1="113.4" y1="243.2" x2="308.4" y2="178.2" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="5,3" />
+        <!-- Slope triangle at Q: (207,212) -> (285,212) -> (285,186) -->
+        <polygon points="207,212 285,212 285,186" fill="#dc2626" fill-opacity="0.14" stroke="#b91c1c" stroke-width="1.3" />
+        <text x="246" y="226" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">Δy</text>
+        <text x="291" y="203" font-size="10.5" font-weight="700" fill="#b91c1c">Δx</text>
+
+        <!-- Symmetry dashed connector P <-> Q -->
+        <line x1="168" y1="173" x2="207" y2="212" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3,2" />
+
+        <!-- Coordinate projection lines for P(a,b) and Q(b,a) -->
+        <line x1="168" y1="173" x2="168" y2="290" stroke="#93c5fd" stroke-width="1" stroke-dasharray="2,2" />
+        <line x1="90" y1="173" x2="168" y2="173" stroke="#93c5fd" stroke-width="1" stroke-dasharray="2,2" />
+        <line x1="207" y1="212" x2="207" y2="290" stroke="#fca5a5" stroke-width="1" stroke-dasharray="2,2" />
+        <line x1="90" y1="212" x2="207" y2="212" stroke="#fca5a5" stroke-width="1" stroke-dasharray="2,2" />
+
+        <!-- Axis ticks a, b -->
+        <text x="168" y="305" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">a</text>
+        <text x="207" y="305" font-size="11.5" font-weight="700" text-anchor="middle" fill="#dc2626">b</text>
+        <text x="80" y="177" font-size="11.5" font-weight="700" text-anchor="end" fill="#1d4ed8">b</text>
+        <text x="80" y="216" font-size="11.5" font-weight="700" text-anchor="end" fill="#dc2626">a</text>
+
+        <!-- Points P and Q -->
+        <circle cx="168" cy="173" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3" />
+        <circle cx="207" cy="212" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.3" />
+        <text x="160" y="164" font-size="12" font-weight="700" text-anchor="end" fill="#1d4ed8">P(a, b)</text>
+        <text x="210" y="242" font-size="12" font-weight="700" fill="#dc2626">Q(b, a)</text>
+
+        <!-- Right explanation panel -->
+        <rect x="372" y="48" width="290" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="517" y="73" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">대칭점 기울기 역수 관계</text>
+        <line x1="388" y1="83" x2="646" y2="83" stroke="#cbd5e1" stroke-width="1" />
+
+        <rect x="386" y="94" width="262" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="398" y="114" font-size="12" font-weight="700" fill="#1d4ed8">① 원래 함수 y = f(x)의 점 P(a, b)</text>
+        <text x="398" y="134" font-size="12" fill="#0f172a">접선 기울기 = Δy / Δx = <tspan font-weight="700" fill="#1d4ed8">f'(a) = m</tspan></text>
+
+        <text x="517" y="164" font-size="12" font-weight="700" text-anchor="middle" fill="#7c3aed">⇅  직선 y = x 대칭 (Δx ↔ Δy 교환!)</text>
+
+        <rect x="386" y="174" width="262" height="54" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <text x="398" y="194" font-size="12" font-weight="700" fill="#b91c1c">② 역함수 y = f⁻¹(x)의 점 Q(b, a)</text>
+        <text x="398" y="215" font-size="12" fill="#0f172a">접선 기울기 = Δx / Δy = <tspan font-weight="700" fill="#b91c1c">(f⁻¹)'(b) = 1 / f'(a)</tspan></text>
+
+        <rect x="386" y="242" width="262" height="62" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.3" />
+        <text x="398" y="262" font-size="11.5" font-weight="700" fill="#b45309">⚠ 핵심 함정 주의!</text>
+        <text x="398" y="280" font-size="11" fill="#1e293b">절대로 1 / f'(b)가 아니다! 반드시</text>
+        <text x="398" y="296" font-size="11" font-weight="700" fill="#b45309">f(a) = b 인 a부터 먼저 구한 뒤 1 / f'(a)!</text>
+      </svg>
+      <div class="caption">y = f(x) 위 점 P(a, b)의 기울기 삼각형(가로 Δx, 세로 Δy)이 y = x 대칭을 거치면 Q(b, a)에서 (가로 Δy, 세로 Δx)로 뒤집혀 기울기가 정확히 역수 1/f'(a)가 된다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>역함수 미분법 (Inverse Function Derivative)</strong>
+      <p>미분가능한 함수 \(y = f(x)\)의 역함수 \(g(x) = f^{-1}(x)\)가 존재하고, \(f(a) = b\)이며 <strong>\(f'(a) \neq 0\)</strong>일 때:</p>
+      $$ \frac{dy}{dx} = \frac{1}{\dfrac{dx}{dy}} \quad \left(\frac{dx}{dy} \neq 0\right), \qquad (f^{-1})'(b) = g'(b) = \frac{1}{f'(a)} = \frac{1}{f'(f^{-1}(b))} $$
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 연쇄법칙 2줄 증명과 미분불가능 예외(\(f'(a) = 0\))</strong>
+      <p>역함수의 정의에 의해 항등식 \(f(g(x)) = x\)가 성립한다. 양변을 \(x\)에 대하여 연쇄법칙으로 미분하면:</p>
+      $$ f'(g(x)) \cdot g'(x) = 1 \implies g'(x) = \frac{1}{f'(g(x))} $$
+      <p>
+        여기에 \(x = b\)를 대입하고 \(g(b) = f^{-1}(b) = a\)임을 쓰면 \(g'(b) = \frac{1}{f'(a)}\)가 즉시 증명된다.
+        단, <strong>\(f'(a) = 0\)이면</strong> 원래 곡선이 \(P(a, b)\)에서 <strong>수평접선</strong>을 가지므로 \(y = x\) 대칭 후 역함수 곡선은 \(Q(b, a)\)에서 <strong>수직접선(기울기 무한대)</strong>을 가져 <strong>미분불가능</strong>하다! (예: \(f(x)=x^3\)은 \(f'(0)=0\)이므로 역함수 \(f^{-1}(x)=x^{1/3}\)은 \(x=0\)에서 미분불가능.) \(\blacksquare\)
+      </p>
+    </div>
+
+    <h3>(2) 이계도함수 \(f''(x)\) (Second Derivative)</h3>
+    <p>
+      함수 \(f(x)\)의 도함수 \(f'(x)\)가 다시 미분가능할 때, \(f'(x)\)를 한 번 더 미분하여 얻은 함수를 \(f(x)\)의 <strong>이계도함수</strong>라 하고 다음과 같이 나타냅니다.
+    </p>
+    $$ f''(x), \qquad y'', \qquad \frac{d^2 y}{dx^2} = \frac{d}{dx}\!\left(\frac{dy}{dx}\right), \qquad \frac{d^2}{dx^2}f(x) $$
+    <p>
+      표기 \(\frac{d^2 y}{dx^2}\)에서 분자는 연산자 \(d\)가 두 번 작용했다는 뜻의 \(d^2 y\)이고, 분모는 \((dx)^2\)을 줄여 쓴 \(dx^2\)입니다.
+      대표적인 이계도함수를 계산해 두면 3장의 곡선 볼록성·변곡점 분석이 매우 빨라집니다:
+    </p>
+    <ul>
+      <li>\((e^x)'' = e^x &gt; 0\) (모든 실수에서 아래로 볼록!)</li>
+      <li>\((\ln x)'' = \left(\frac{1}{x}\right)' = -\frac{1}{x^2} &lt; 0\) (\(x &gt; 0\) 전체에서 위로 볼록!)</li>
+      <li>\((\sin x)'' = (\cos x)' = -\sin x\), \((\cos x)'' = (-\sin x)' = -\cos x\) — <strong>\(y'' = -y\) (단진동 미분방정식!)</strong></li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>6대 미분법 한눈에 선택하기 비교표</caption>
+      <thead>
+        <tr>
+          <th>미분법</th>
+          <th>언제 쓰는가? (인식 신호)</th>
+          <th>핵심 공식</th>
+          <th>대표 예시</th>
+          <th>최다 실수 · 함정 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 몫의 미분법</strong></td>
+          <td>분수 꼴 \(\frac{f(x)}{g(x)}\)</td>
+          <td>\(\dfrac{f'g - fg'}{g^2}\)</td>
+          <td>\(\tan x = \frac{\sin x}{\cos x}\), \(\frac{x}{x^2+1}\)</td>
+          <td>분자 뺄셈 순서 \(f'g - fg'\) 뒤바꿈</td>
+        </tr>
+        <tr>
+          <td><strong>2. 합성함수<br>(연쇄법칙)</strong></td>
+          <td>괄호 안에 \(x\) 아닌 식 \(f(g(x))\)</td>
+          <td>\(f'(g(x)) \cdot g'(x)\)</td>
+          <td>\(\sin^3(2x^2+1)\), \(e^{\cos 3x}\)</td>
+          <td>속미분 \(g'(x)\) 누락 또는 겉미분 안에 \(g'(x)\) 삽입</td>
+        </tr>
+        <tr>
+          <td><strong>3. 로그미분법</strong></td>
+          <td>밑·지수 모두 변수(\(x^x\)), 또는 복잡한 곱·분수</td>
+          <td>\(\ln|y|\) 취한 뒤 \(\frac{y'}{y} = \cdots\)</td>
+          <td>\(y = x^x\), \(y = \frac{(x+1)^3\sqrt{x-2}}{(2x+3)^4}\)</td>
+          <td>마지막에 양변에 \(y\)를 다시 곱하는 단계 누락</td>
+        </tr>
+        <tr>
+          <td><strong>4. 매개변수 미분법</strong></td>
+          <td>\(x = f(t),\; y = g(t)\)</td>
+          <td>\(\dfrac{dy}{dx} = \dfrac{g'(t)}{f'(t)}\)</td>
+          <td>사이클로이드, 타원, 평면운동</td>
+          <td>\(\frac{d^2y}{dx^2}\)을 \(\frac{g''(t)}{f''(t)}\)로 착각 (\(\frac{dx}{dt}\)로 한 번 더 나눠야 함!)</td>
+        </tr>
+        <tr>
+          <td><strong>5. 음함수 미분법</strong></td>
+          <td>방정식 \(F(x, y) = 0\)</td>
+          <td>양변 \(x\) 미분, \(y\)항마다 \(\frac{dy}{dx}\) 부착</td>
+          <td>\(x^2+y^2=r^2\), \(x^3+y^3=3xy\)</td>
+          <td>\(xy\) 항에서 곱의 미분법 누락, \(y\) 미분 시 \(\frac{dy}{dx}\) 누락</td>
+        </tr>
+        <tr>
+          <td><strong>6. 역함수 미분법</strong></td>
+          <td>역함수 \(f^{-1}(x)\)의 미분계수</td>
+          <td>\((f^{-1})'(b) = \dfrac{1}{f'(a)}\) (\(f(a)=b\))</td>
+          <td>\(f(x)=x^3+2x+e^{x-1}\)의 \((f^{-1})'(4)\)</td>
+          <td>\(f(a)=b\) 안 풀고 \(\frac{1}{f'(b)}\)로 잘못 대입!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 역함수 · 음함수 · 매개변수(이계도함수 포함) 핵심 실전</strong>
+      <ol>
+        <li><strong>[역함수 미분법]</strong> \(f(x) = x^3 + 2x + e^{x-1}\)의 역함수를 \(g(x)\)라 할 때, \(g'(4)\)의 값을 구하시오.
+          <ul>
+            <li>1단계(\(f(a)=4\) 탐색): \(f'(x) = 3x^2 + 2 + e^{x-1} &gt; 0\)이므로 순증가(역함수 존재!). \(x = 1\)을 대입하면 \(f(1) = 1 + 2 + e^0 = 4 \implies g(4) = 1\).</li>
+            <li>2단계(역수 계산): \(f'(1) = 3(1)^2 + 2 + e^0 = 6\)이므로 \(\displaystyle g'(4) = \frac{1}{f'(1)} = \mathbf{\frac{1}{6}}\).</li>
+          </ul>
+        </li>
+        <li><strong>[음함수 미분법]</strong> 곡선 \(x^2 + xy + y^2 = 7\) 위의 점 \((1, 2)\)에서의 \(\frac{dy}{dx}\)를 구하시오.
+          <ul>
+            <li>양변을 \(x\)에 대해 미분: \(\displaystyle 2x + \left(1\cdot y + x\frac{dy}{dx}\right) + 2y\frac{dy}{dx} = 0\).</li>
+            <li>\((1, 2)\)를 바로 대입하면 \(2(1) + 2 + 1\cdot\frac{dy}{dx} + 4\frac{dy}{dx} = 0 \implies 5\frac{dy}{dx} = -4 \implies \displaystyle \frac{dy}{dx} = \mathbf{-\frac{4}{5}}\).</li>
+          </ul>
+        </li>
+        <li><strong>[매개변수 1·2계도함수]</strong> \(x = t^2 + 1,\; y = t^3 - 3t\)에서 \(t = 2\)일 때 \(\frac{dy}{dx}\)와 \(\frac{d^2y}{dx^2}\)을 구하시오.
+          <ul>
+            <li>\(\frac{dx}{dt} = 2t\), \(\frac{dy}{dt} = 3t^2 - 3\)이므로 \(\displaystyle \frac{dy}{dx} = \frac{3t^2 - 3}{2t} = \frac{3}{2}\left(t - \frac{1}{t}\right)\). 따라서 \(t = 2\)일 때 \(\displaystyle \frac{dy}{dx} = \frac{12 - 3}{4} = \mathbf{\frac{9}{4}}\).</li>
+            <li>이계도함수(반드시 \(\frac{dx}{dt}\)로 한 번 더 나눈다!):
+              $$ \frac{d^2y}{dx^2} = \frac{\dfrac{d}{dt}\!\left\{\frac{3}{2}\left(t - t^{-1}\right)\right\}}{\dfrac{dx}{dt}} = \frac{\frac{3}{2}\left(1 + \frac{1}{t^2}\right)}{2t} = \frac{3(t^2 + 1)}{4t^3} $$
+              따라서 \(t = 2\)일 때 \(\displaystyle \frac{d^2y}{dx^2} = \frac{3(4+1)}{4 \cdot 8} = \mathbf{\frac{15}{32}}\). <em>(오답 주의: \(\frac{y''(2)}{x''(2)} = \frac{12}{2} = 6\)은 완전히 틀림!)</em>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 역함수 미분법의 대칭 기하 직관과 f(a)=b 탐색 실수 처방</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "함수 \(f(x) = x^3 + 2x + e^{x-1}\)의 역함수 식 \(y = f^{-1}(x)\)를 우리가 직접 \(x\)에 관한 식으로 풀어낼 수 있을까요? 역함수 식을 구할 수 없는데도 점 \((4, 1)\)에서의 접선 기울기만은 정확히 \(\frac{1}{6}\)이라고 알아낼 수 있는 비결이 무엇일까요?"
+          ② "투명 필름에 \(y = f(x)\) 곡선과 접선(기울기 \(3\))을 그린 뒤, 직선 \(y = x\)를 축으로 필름을 뒤집으면 접선의 기울기는 얼마로 보일까요?"
+          ③ "원래 함수 \(y = x^3\)은 \(x = 0\)에서 매끄럽게 미분가능(\(f'(0) = 0\))한데, 왜 그 역함수 \(y = \sqrt[3]{x}\)는 \(x = 0\)에서 미분불가능할까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"\((f^{-1})'(4)\)를 구하라고 했는데 \(f'(4)\)의 역수 \(\frac{1}{f'(4)}\)를 구함!"</em> → 역함수 미분 단원 오답률 압도적 1위! <strong>처방</strong>: 문제의 숫자 \(4\) 위에 크게 <strong>"이건 \(f\)의 \(y\)값(\(b\))이다!"</strong>라고 적고, 반드시 <strong>[Step 1] \(f(\square) = 4\)의 해 \(a\) 찾기 → [Step 2] \(\frac{1}{f'(a)}\) 계산</strong>의 2칸 박스를 채우게 하세요.
+          ② <em>"함수의 역수 \(\frac{1}{f(x)}\)의 도함수와 역함수 \(f^{-1}(x)\)의 도함수를 혼동함"</em> → <strong>처방</strong>: 지수 표기 \(^{-1}\)의 이중 의미를 명쾌히 구분해 줍니다: \(\{f(x)\}^{-1} = \frac{1}{f(x)}\) (함숫값의 역수) vs \(f^{-1}(x)\) (대응 방향의 역전).
+          ③ <em>"복잡한 \(f(a) = b\) 방정식을 대수적으로 못 풀겠다며 당황함"</em> → <strong>처방</strong>: 고교 미적분Ⅱ의 역함수 미분 문항은 순증가/순감소 일대일대응이므로 해가 <strong>유일</strong>하며, 거의 항상 간단한 특수값(\(a = 0, \pm 1, \pm 2, \frac{\pi}{6}, \frac{\pi}{4}, e\) 등)을 대입 관찰(Inspection)로 찾도록 설계됨을 알려 주어 심리적 장벽을 없애 주세요.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 투명 OHP 필름 또는 종이에 \(y=x^2\) (\(x\ge 0\))과 점 \((1.5, 2.25)\)의 기울기 직각삼각형(\(\Delta x=0.5,\; \Delta y=1.5\))을 그린 뒤 \(y=x\) 대각선으로 접어 비춰 보여 줍니다 → 가로·세로가 맞바뀌어 기울기가 \(3 \to \frac{1}{3}\)이 되는 순간 학생들의 탄성이 나옵니다!
+          [2단계] 대수 증명 \(f(f^{-1}(x))=x\) 양변 미분 2줄로 논리를 닫고, 즉시 [3단계] \(f(x)=x^3\)의 수평접선(\(0\))이 수직접선(\(\infty\))으로 뒤집혀 미분불가능해지는 예외 조건 \(f'(a) \neq 0\)을 연결합니다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          공통수학2 역함수와 \(y=x\) 대칭 ↔ <strong>[역함수 미분법과 이계도함수]</strong> ↔ 정적분에서 역함수의 정적분(넓이 합 공식 \(\int_a^b f(x)\,dx + \int_{f(a)}^{f(b)} f^{-1}(y)\,dy = bf(b) - af(a)\)) ↔ 대학 역삼각함수 도함수(\((\arcsin x)' = \frac{1}{\sqrt{1-x^2}},\; (\arctan x)' = \frac{1}{1+x^2}\))!
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          심화 학습자나 이공계 진로 학생에게는 방금 배운 역함수 미분법으로 대학 미적분 핵심 공식인 \((\arctan x)' = \frac{1}{1+x^2}\)을 \(x = \tan y \implies \frac{dx}{dy} = \sec^2 y = 1 + \tan^2 y = 1 + x^2 \implies \frac{dy}{dx} = \frac{1}{1+x^2}\) 단 2줄로 유도해 보여 주면 역함수 미분법의 진가를 깊이 체감합니다!
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3장: 도함수의 활용: 곡선의 볼록·변곡점·그래프 개형과 평면운동 -->
+    <!-- ===================================================================== -->
+    <h1>도함수의 활용: 곡선의 볼록·변곡점·그래프 개형과 평면운동</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12미적Ⅱ02-10</var> ~ <var>12미적Ⅱ02-13</var></span>
+      <ul>
+        <li><strong>미적분Ⅰ · 도함수의 활용</strong>: 접선의 방정식 \(y - f(a) = f'(a)(x - a)\), 평균값 정리, \(f'(x) &gt; 0\)이면 증가 / \(f'(x) &lt; 0\)이면 감소, \(f'(x)\)의 부호 변화에 따른 극대·극소, 수직선 위 운동의 속도 \(v(t) = x'(t)\)와 가속도 \(a(t) = v'(t)\). (<a href="../calculus1/overview.html">미적분Ⅰ 개론</a>)</li>
+        <li><strong>본 단원 1·2장</strong>: 초월함수 극한과 도함수, 6대 미분법, 이계도함수 \(f''(x)\).</li>
+      </ul>
+    </div>
+
+    <h2>접선의 방정식 (초월함수 · 매개변수 · 음함수 접선)</h2>
+    <p>
+      곡선 \(y = f(x)\) 위의 점 \((a, f(a))\)에서의 접선의 방정식 \(y - f(a) = f'(a)(x - a)\)는 초월함수에서도 그대로 적용되며,
+      매개변수 곡선과 음함수 곡선에서는 각각 2장에서 구한 \(\left.\frac{dy}{dx}\right|_{t=t_0}\) 또는 \(\left.\frac{dy}{dx}\right|_{(x_1, y_1)}\)을 기울기로 대입하기만 하면 됩니다.
+    </p>
+    <ul>
+      <li><strong>유형 ① 접점 \((a, f(a))\)가 주어진 경우</strong>: 기울기 \(m = f'(a)\)를 구해 바로 공식 대입.</li>
+      <li><strong>유형 ② 기울기 \(m\)이 주어진 경우</strong>: 방정식 \(f'(a) = m\)을 풀어 접점의 \(x\)좌표 \(a\)를 먼저 찾음.</li>
+      <li><strong>유형 ③ 곡선 밖의 점 \((x_1, y_1)\)에서 그은 접선</strong>: 접점을 미지수 \((t, f(t))\)로 놓고 접선 식 \(y - f(t) = f'(t)(x - t)\)에 \((x_1, y_1)\)을 대입하여 \(t\)에 관한 방정식을 푼다! (서로 다른 실근 \(t\)의 개수 = 그을 수 있는 접선의 개수!)</li>
+      <li><strong>공통접선 조건</strong>: 두 곡선 \(y = f(x),\; y = g(x)\)가 \(x = a\)에서 접할 조건 \(\iff f(a) = g(a)\) <strong>이고</strong> \(f'(a) = g'(a)\).</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 곡선 밖 점에서의 초월함수 접선과 타원의 음함수 접선</strong>
+      <ol>
+        <li><strong>[곡선 밖 점]</strong> 원점 \((0, 0)\)에서 곡선 \(y = e^{2x}\)에 그은 접선의 방정식을 구하시오.
+          <ul>
+            <li>접점을 \((t, e^{2t})\)라 두면 \(y' = 2e^{2x}\)이므로 접선: \(y - e^{2t} = 2e^{2t}(x - t)\).</li>
+            <li>원점 \((0, 0)\)을 대입하면 \(-e^{2t} = -2t e^{2t}\). \(e^{2t} &gt; 0\)으로 양변을 나누면 \(1 = 2t \implies t = \frac{1}{2}\).</li>
+            <li>따라서 접점은 \(\left(\frac{1}{2}, e\right)\), 기울기는 \(2e\)이므로 접선의 방정식은 <strong>\(y = 2ex\)</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>[음함수 접선]</strong> 타원 \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\) 위의 점 \((x_1, y_1)\)에서의 접선의 방정식을 유도하시오.
+          <ul>
+            <li>양변을 \(x\)로 음함수 미분: \(\dfrac{2x}{a^2} + \dfrac{2y}{b^2}\dfrac{dy}{dx} = 0 \implies \left.\dfrac{dy}{dx}\right|_{(x_1, y_1)} = -\dfrac{b^2 x_1}{a^2 y_1}\) (\(y_1 \neq 0\)).</li>
+            <li>접선 식 \(y - y_1 = -\dfrac{b^2 x_1}{a^2 y_1}(x - x_1)\)의 양변을 \(b^2\)으로 나누고 정리한 뒤 \(\dfrac{x_1^2}{a^2} + \dfrac{y_1^2}{b^2} = 1\)을 대입하면:
+              $$ \frac{x_1 x}{a^2} + \frac{y_1 y}{b^2} = 1 $$
+              (\(y_1 = 0\)일 때도 \(x = \pm a\)로 성립하므로 타원 위의 모든 점에서 성립하는 완벽한 접선 공식!)
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>이계도함수 부호와 곡선의 볼록성 · 변곡점 · 극값 판정</h2>
+    <p>
+      일계도함수 \(f'(x)\)만으로는 곡선이 '올라가는지 내려가는지'만 알 수 있을 뿐,
+      <strong>위로 볼록하게(∩) 휘며 올라가는지, 아래로 볼록하게(∪) 휘며 올라가는지</strong>는 알 수 없습니다.
+      이 '휘어짐의 방향(곡률의 부호)'을 결정하는 것이 바로 <strong>이계도함수 \(f''(x) = (f'(x))'\)</strong>입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>이계도함수 \(f''(x)\)에 의한 볼록성 · 변곡점 · 극값 판정</strong>
+      <ol>
+        <li><strong>곡선의 볼록성 (Convexity / Concavity)</strong> — 어떤 구간에서:
+          <ul>
+            <li><strong>\(f''(x) &gt; 0\)</strong> \(\implies\) 접선 기울기 \(f'(x)\)가 증가 \(\implies\) 곡선은 <strong>아래로 볼록 (∪, 위로 오목)</strong>! (곡선이 접선 위에, 두 점을 이은 현 아래에 놓임)</li>
+            <li><strong>\(f''(x) &lt; 0\)</strong> \(\implies\) 접선 기울기 \(f'(x)\)가 감소 \(\implies\) 곡선은 <strong>위로 볼록 (∩, 아래로 오목)</strong>! (곡선이 접선 아래에, 현 위에 놓임)</li>
+          </ul>
+        </li>
+        <li><strong>변곡점 (Inflection Point)</strong>:
+          곡선 \(y = f(x)\) 위의 점 \((c, f(c))\)의 좌우에서 곡선의 오목과 볼록이 바뀔 때, 즉 <strong>\(f''(x)\)의 부호가 \(+\to -\) 또는 \(-\to +\)로 바뀔 때</strong> 점 \((c, f(c))\)를 변곡점이라 한다.
+          (이계도함수가 연속이면 변곡점에서 반드시 \(f''(c) = 0\)이며, 기하적으로 <strong>변곡점의 접선은 곡선을 관통</strong>한다!)
+        </li>
+        <li><strong>이계도함수를 이용한 극대·극소 판정법</strong>: \(f'(a) = 0\)이고 \(f''(x)\)가 연속일 때,
+          <ul>
+            <li><strong>\(f''(a) &gt; 0\)</strong> (아래로 볼록 ∪의 바닥) \(\implies\) \(x = a\)에서 <strong>극소</strong>!</li>
+            <li><strong>\(f''(a) &lt; 0\)</strong> (위로 볼록 ∩의 꼭대기) \(\implies\) \(x = a\)에서 <strong>극대</strong>!</li>
+            <li>\(f''(a) = 0\) \(\implies\) 판정 불가! (\(f'(x)\)의 부호 변화를 직접 조사해야 함.)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 310" width="680" height="310" role="img" aria-label="이계도함수 부호에 따른 위로 볼록(f''&lt;0), 아래로 볼록(f''&gt;0)과 변곡점의 기하적 구조">
+        <rect x="0" y="0" width="680" height="310" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">이계도함수 f''(x)의 부호와 곡선의 볼록성 · 변곡점 (접선의 위치와 회전 방향)</text>
+
+        <!-- Left region (f'' < 0, concave down) & Right region (f'' > 0, concave up) -->
+        <rect x="44" y="42" width="296" height="248" rx="4" fill="#ef4444" fill-opacity="0.05" />
+        <rect x="340" y="42" width="296" height="248" rx="4" fill="#2563eb" fill-opacity="0.05" />
+        <!-- Dividing vertical line at inflection point x = 340 -->
+        <line x1="340" y1="42" x2="340" y2="290" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5,4" />
+
+        <!-- Region banners -->
+        <rect x="64" y="48" width="256" height="24" rx="4" fill="#fee2e2" />
+        <text x="192" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#b91c1c">f''(x) &lt; 0 : 위로 볼록 (∩) · 접선이 곡선 위</text>
+
+        <rect x="360" y="48" width="256" height="24" rx="4" fill="#dbeafe" />
+        <text x="488" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#1d4ed8">f''(x) &gt; 0 : 아래로 볼록 (∪) · 접선이 곡선 아래</text>
+
+        <!-- Exact cubic curve y(u) = 0.2u^3 - 0.9u mapped via x=340+95u, y=165-65y(u) -->
+        <!-- Left half u in [-2.5, 0] (concave down, red) -->
+        <path d="M 102.5 221.9 C 181.7 67.5, 260.8 116.25, 340 165" fill="none" stroke="#dc2626" stroke-width="3.2" />
+        <!-- Right half u in [0, 2.5] (concave up, blue) -->
+        <path d="M 340 165 C 419.2 213.75, 498.3 262.5, 577.5 108.1" fill="none" stroke="#2563eb" stroke-width="3.2" />
+
+        <!-- Tangent 1 (left rising, u=-1.9: x=159.5, y=143.0, slope_px = -1.266 * 65/95 = -0.866) -->
+        <line x1="115" y1="181.6" x2="205" y2="103.6" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2" />
+        <circle cx="159.5" cy="143.0" r="3.5" fill="#b91c1c" />
+
+        <!-- Tangent 2 (local max, u=-1.225: x=223.6, y=117.2, horizontal!) -->
+        <line x1="176" y1="117.2" x2="272" y2="117.2" stroke="#b91c1c" stroke-width="1.8" />
+        <circle cx="223.6" cy="117.2" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" />
+        <text x="223.6" y="106" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">극대 (f'=0, f''&lt;0)</text>
+
+        <!-- Tangent 3 (inflection point u=0: x=340, y=165, slope_px = +0.9 * 65/95 = +0.616) — PIERCES CURVE! -->
+        <line x1="275" y1="125" x2="405" y2="205" stroke="#7c3aed" stroke-width="2.2" />
+        <circle cx="340" cy="165" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.6" />
+        <rect x="278" y="232" width="124" height="44" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3" />
+        <text x="340" y="250" font-size="12" font-weight="700" text-anchor="middle" fill="#6d28d9">변곡점 (f''=0)</text>
+        <text x="340" y="267" font-size="10.5" text-anchor="middle" fill="#5b21b6">접선이 곡선을 관통!</text>
+        <line x1="340" y1="232" x2="340" y2="173" stroke="#7c3aed" stroke-width="1.2" />
+
+        <!-- Tangent 4 (local min, u=+1.225: x=456.4, y=212.8, horizontal!) -->
+        <line x1="408" y1="212.8" x2="504" y2="212.8" stroke="#1d4ed8" stroke-width="1.8" />
+        <circle cx="456.4" cy="212.8" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" />
+        <text x="456.4" y="232" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">극소 (f'=0, f''&gt;0)</text>
+
+        <!-- Tangent 5 (right rising, u=+1.9: x=520.5, y=187.0, slope_px = -0.866) -->
+        <line x1="476" y1="225.5" x2="566" y2="147.6" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,2" />
+        <circle cx="520.5" cy="187.0" r="3.5" fill="#1d4ed8" />
+
+        <!-- Bottom explanatory captions inside left/right panels -->
+        <text x="160" y="264" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">접선 기울기 f' 감소 (+ → 0 → -)</text>
+        <text x="160" y="280" font-size="10.5" text-anchor="middle" fill="#7f1d1d">접선이 시계 방향으로 회전</text>
+
+        <text x="520" y="264" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">접선 기울기 f' 증가 (- → 0 → +)</text>
+        <text x="520" y="280" font-size="10.5" text-anchor="middle" fill="#1e3a8a">접선이 반시계 방향으로 회전</text>
+      </svg>
+      <div class="caption">f''(x) &lt; 0 구간(빨강)에서는 접선 기울기가 감소하며 접선이 곡선 위에 놓이고(위로 볼록), f''(x) &gt; 0 구간(파랑)에서는 접선 기울기가 증가하며 접선이 곡선 아래에 놓인다(아래로 볼록). 두 구간이 만나는 변곡점(보라)에서는 접선이 곡선을 뚫고 지나간다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>최다 함정 경고 · "\(f''(c) = 0\)이라고 무조건 변곡점이 아니다!"</strong>
+      <p>
+        \(f'(c) = 0\)이어도 \(x^3\)이 \(x = 0\)에서 극값이 아닌 것과 완전히 같은 논리로,
+        <strong>\(f''(c) = 0\)은 변곡점의 필요조건일 뿐 충분조건이 아닙니다!</strong>
+      </p>
+      <ul>
+        <li><strong>결정적 반례</strong>: \(f(x) = x^4 \implies f'(x) = 4x^3 \implies f''(x) = 12x^2 \ge 0\).</li>
+        <li>\(x = 0\)에서 \(f''(0) = 0\)이지만, \(x = 0\) 좌우에서 \(f''(x)\)가 모두 양수(\(+\to +\))로 <strong>부호가 변하지 않으므로</strong> \((0, 0)\)은 변곡점이 아니라 <strong>극소점(전체 아래로 볼록)</strong>입니다!</li>
+        <li>반드시 \(f''(x) = 0\)인 점 좌우에서 <strong>\(f''(x)\)의 부호 변화(\(+\leftrightarrow -\))</strong>를 확인하세요.</li>
+      </ul>
+    </div>
+
+    <h2>초월함수 그래프 개형 6단계 분석과 대표 곡선 완전 정복</h2>
+    <p>
+      다항함수와 달리 초월함수는 <strong>정의역의 제약</strong>(\(x &gt; 0\), 분모 \(\neq 0\)), <strong>수직·수평 점근선</strong>, 그리고 <strong>변곡점</strong>이 그래프의 생김새를 완전히 바꿉니다.
+      어떤 초월함수가 나와도 흔들리지 않고 완벽히 그리는 <strong>표준 6단계 프로토콜</strong>을 체화합시다.
+    </p>
+
+    <div class="formula-box">
+      <strong>초월함수 그래프 개형 6단계 분석 절차</strong>
+      <ol>
+        <li><strong>1단계 · 정의역(Domain)</strong>: 분모 \(\neq 0\), 로그 진수 \(&gt; 0\), 짝수 근호 안 \(\ge 0\)을 최우선으로 확보한다.</li>
+        <li><strong>2단계 · 대칭성과 주기성</strong>: \(f(-x)=f(x)\) (\(y\)축 대칭), \(f(-x)=-f(x)\) (원점 대칭), 주기성 \(f(x+p)=f(x)\) 확인.</li>
+        <li><strong>3단계 · 좌표축과의 교점(절편)</strong>: \(x=0\) 대입(\(y\)절편)과 \(f(x)=0\) 풀기(\(x\)절편).</li>
+        <li><strong>4단계 · 끝점 극한과 점근선(Asymptotes)</strong>: \(x \to \pm\infty\) 및 정의역 경계(\(x \to 0^+\), 분모 \(=0\)인 점)에서의 극한을 조사한다.
+          <br><em>초월함수 성장 속도 위계(필수 기억!)</em>: \(x \to +\infty\)일 때 <strong>\(\ln x \ll x^n \ll e^x\)</strong> (\(n &gt; 0\)), 즉
+          $$ \lim_{x\to\infty}\frac{x^n}{e^x} = 0, \qquad \lim_{x\to\infty}\frac{\ln x}{x^n} = 0, \qquad \lim_{x\to 0^+} x^n \ln x = 0 $$
+        </li>
+        <li><strong>5단계 · 일계도함수 \(f'(x)\)</strong>: \(f'(x)=0\)인 점과 부호 변화 → 증가·감소 구간과 극대·극소.</li>
+        <li><strong>6단계 · 이계도함수 \(f''(x)\)</strong>: \(f''(x)=0\)인 점과 부호 변화 → 볼록성과 변곡점 → 통합표 작성 후 개형 완성!</li>
+      </ol>
+    </div>
+
+    <h3>대표 곡선 완전 분석 ①: \(\displaystyle f(x) = x e^{-x}\)</h3>
+    <ol>
+      <li><strong>정의역 · 대칭성 · 절편</strong>: 정의역은 실수 전체; 대칭성 없음; 원점 \((0, 0)\)이 유일한 절편(\(x &lt; 0\)이면 음수, \(x &gt; 0\)이면 양수).</li>
+      <li><strong>끝점 극한과 점근선</strong>:
+        <ul>
+          <li>\(\displaystyle \lim_{x\to -\infty} x e^{-x} = (-\infty)\cdot(+\infty) = -\infty\) (왼쪽 아래로 급강하).</li>
+          <li>\(\displaystyle \lim_{x\to +\infty} \frac{x}{e^x} = 0^+\) → <strong>직선 \(y = 0\)(\(x\)축 양의 방향)이 수평 점근선!</strong></li>
+        </ul>
+      </li>
+      <li><strong>일계도함수 \(f'(x)\)</strong>: \(f'(x) = e^{-x} - x e^{-x} = (1 - x)e^{-x}\). \(e^{-x} &gt; 0\)이므로 부호는 \(1 - x\)가 결정 → \(x = 1\)에서 \(+\to -\)로 바뀌므로 <strong>극댓값(이자 최댓값) \(f(1) = \frac{1}{e}\)</strong>!</li>
+      <li><strong>이계도함수 \(f''(x)\)</strong>: \(f''(x) = -e^{-x} - (1-x)e^{-x} = (x - 2)e^{-x}\). \(x = 2\)에서 \(-\to +\)로 부호가 바뀌므로 <strong>변곡점 \(\left(2,\; \frac{2}{e^2}\right)\)</strong>!</li>
+    </ol>
+
+    <table class="striped">
+      <caption>곡선 \(f(x) = x e^{-x}\)의 증감·볼록 통합표</caption>
+      <thead>
+        <tr>
+          <th>\(x\)</th>
+          <th>\((-\infty,\; 1)\)</th>
+          <th>\(1\)</th>
+          <th>\((1,\; 2)\)</th>
+          <th>\(2\)</th>
+          <th>\((2,\; +\infty)\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(f'(x) = (1-x)e^{-x}\)</strong></td>
+          <td>\(+\)</td>
+          <td>\(0\)</td>
+          <td>\(-\)</td>
+          <td>\(-\)</td>
+          <td>\(-\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(f''(x) = (x-2)e^{-x}\)</strong></td>
+          <td>\(-\)</td>
+          <td>\(-\)</td>
+          <td>\(-\)</td>
+          <td>\(0\)</td>
+          <td>\(+\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(f(x) = x e^{-x}\)</strong></td>
+          <td>증가 · 위로 볼록</td>
+          <td><strong>극대 \(\frac{1}{e}\)</strong></td>
+          <td>감소 · 위로 볼록</td>
+          <td><strong>변곡점 \(\frac{2}{e^2}\)</strong></td>
+          <td>감소 · 아래로 볼록 \(\to 0^+\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>대표 곡선 완전 분석 ②: \(\displaystyle g(x) = \frac{\ln x}{x}\)</h3>
+    <ol>
+      <li><strong>정의역 · 절편</strong>: 진수 조건에 의해 정의역은 <strong>\(x &gt; 0\)</strong>! \(g(x) = 0 \iff \ln x = 0 \iff x = 1\), 즉 \((1, 0)\)이 유일한 \(x\)절편.</li>
+      <li><strong>끝점 극한과 점근선 (수직·수평 점근선 모두 존재!)</strong>:
+        <ul>
+          <li>\(\displaystyle \lim_{x\to 0^+} \frac{\ln x}{x} = \frac{-\infty}{0^+} = -\infty\) → <strong>직선 \(x = 0\)(\(y\)축)이 수직 점근선!</strong></li>
+          <li>\(\displaystyle \lim_{x\to +\infty} \frac{\ln x}{x} = 0^+\) → <strong>직선 \(y = 0\)(\(x\)축)이 수평 점근선!</strong></li>
+        </ul>
+      </li>
+      <li><strong>일계도함수 \(g'(x)\)</strong>:
+        $$ g'(x) = \frac{\frac{1}{x}\cdot x - (\ln x)\cdot 1}{x^2} = \frac{1 - \ln x}{x^2} $$
+        \(x^2 &gt; 0\)이므로 \(1 - \ln x = 0 \iff x = e\)에서 \(+\to -\)로 바뀌며 <strong>극댓값(이자 최댓값) \(g(e) = \frac{1}{e}\)</strong>!
+      </li>
+      <li><strong>이계도함수 \(g''(x)\)</strong>:
+        $$ g''(x) = \frac{\left(-\frac{1}{x}\right)x^2 - (1-\ln x)(2x)}{x^4} = \frac{-x - 2x + 2x\ln x}{x^4} = \frac{2\ln x - 3}{x^3} $$
+        \(x^3 &gt; 0\)이므로 \(2\ln x - 3 = 0 \iff \ln x = \frac{3}{2} \iff x = e^{\frac{3}{2}} = e\sqrt{e}\)에서 \(-\to +\)로 부호가 바뀌며 <strong>변곡점 \(\left(e^{\frac{3}{2}},\; \frac{3}{2}e^{-\frac{3}{2}}\right)\)</strong>!
+      </li>
+    </ol>
+
+    <table class="striped">
+      <caption>곡선 \(g(x) = \frac{\ln x}{x}\) (\(x &gt; 0\))의 증감·볼록 통합표</caption>
+      <thead>
+        <tr>
+          <th>\(x\)</th>
+          <th>\((0,\; e)\)</th>
+          <th>\(e\)</th>
+          <th>\((e,\; e^{3/2})\)</th>
+          <th>\(e^{3/2}\)</th>
+          <th>\((e^{3/2},\; +\infty)\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(g'(x) = \frac{1-\ln x}{x^2}\)</strong></td>
+          <td>\(+\)</td>
+          <td>\(0\)</td>
+          <td>\(-\)</td>
+          <td>\(-\)</td>
+          <td>\(-\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(g''(x) = \frac{2\ln x - 3}{x^3}\)</strong></td>
+          <td>\(-\)</td>
+          <td>\(-\)</td>
+          <td>\(-\)</td>
+          <td>\(0\)</td>
+          <td>\(+\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(g(x) = \frac{\ln x}{x}\)</strong></td>
+          <td>\(-\infty\)에서 증가 · 위로 볼록</td>
+          <td><strong>극대 \(\frac{1}{e}\)</strong></td>
+          <td>감소 · 위로 볼록</td>
+          <td><strong>변곡점 \(\frac{3}{2}e^{-3/2}\)</strong></td>
+          <td>감소 · 아래로 볼록 \(\to 0^+\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="대표 초월함수 y = x e^(-x)와 y = (ln x)/x의 극대점, 변곡점, 점근선을 포함한 완결 그래프 개형">
+        <rect x="0" y="0" width="680" height="320" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <text x="20" y="24" font-size="14" font-weight="700" fill="#1e293b">초월함수 완결 그래프 개형 2대 대표작: y = x e⁻ˣ vs y = (ln x) / x</text>
+
+        <!-- ================= LEFT PANEL: y = x e^(-x) ================= -->
+        <rect x="14" y="36" width="320" height="270" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="174" y="56" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">① y = x e⁻ˣ (정의역: 실수 전체)</text>
+
+        <!-- Axes: O=(115, 205), Sx=44, Sy=200 -->
+        <!-- Horizontal asymptote highlight on x>0 -->
+        <line x1="115" y1="205" x2="324" y2="205" stroke="#10b981" stroke-width="2.4" stroke-dasharray="5,3" />
+        <line x1="40" y1="205" x2="324" y2="205" stroke="#334155" stroke-width="1.5" />
+        <line x1="115" y1="296" x2="115" y2="70" stroke="#334155" stroke-width="1.5" />
+        <polygon points="324,205 317,201.5 317,208.5" fill="#334155" />
+        <polygon points="115,70 111.5,77 118.5,77" fill="#334155" />
+        <text x="320" y="220" font-size="11" font-weight="700" fill="#334155">x</text>
+        <text x="104" y="78" font-size="11" font-weight="700" fill="#334155">y</text>
+        <text x="105" y="219" font-size="10.5" fill="#475569">O</text>
+
+        <!-- Curve y = x e^(-x): concave down (x <= 2, red), concave up (x >= 2, blue) -->
+        <!-- Sampled exact points: (-0.32,293.2), (-0.2,253.8), (0,205), (0.3,160.6), (0.6,139.1), (1,131.4), (1.5,138.1), (2,150.9) -->
+        <path d="M 100.9 293.2 L 106.2 253.8 L 115 205 L 128.2 160.6 L 141.4 139.1 L 159 131.4 L 181 138.1 L 203 150.9" fill="none" stroke="#dc2626" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+        <!-- Concave up x >= 2: (2,150.9), (2.5,164.0), (3,175.1), (3.5,183.9), (4,190.3), (4.6,195.8) -->
+        <path d="M 203 150.9 L 225 164.0 L 247 175.1 L 269 183.9 L 291 190.3 L 317.4 195.8" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+
+        <!-- Projection guides -->
+        <line x1="159" y1="131.4" x2="159" y2="205" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+        <line x1="115" y1="131.4" x2="159" y2="131.4" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+        <line x1="203" y1="150.9" x2="203" y2="205" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+
+        <!-- Key points -->
+        <circle cx="115" cy="205" r="3" fill="#1e293b" />
+        <circle cx="159" cy="131.4" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" />
+        <circle cx="203" cy="150.9" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2" />
+
+        <!-- Annotations -->
+        <text x="159" y="219" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">1</text>
+        <text x="203" y="219" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">2</text>
+        <text x="109" y="135" font-size="10.5" font-weight="700" text-anchor="end" fill="#dc2626">1/e</text>
+
+        <text x="172" y="102" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">극대 (1, 1/e)</text>
+        <line x1="164" y1="107" x2="160" y2="126" stroke="#dc2626" stroke-width="1" />
+
+        <text x="256" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">변곡점 (2, 2/e²)</text>
+        <line x1="226" y1="133" x2="207" y2="147" stroke="#7c3aed" stroke-width="1" />
+
+        <text x="276" y="220" font-size="10.5" font-weight="700" text-anchor="middle" fill="#059669">점근선 y = 0</text>
+        <text x="64" y="268" font-size="10.5" text-anchor="middle" fill="#dc2626">x→-∞</text>
+        <text x="64" y="282" font-size="10.5" text-anchor="middle" fill="#dc2626">y→-∞</text>
+
+        <!-- Concavity legend left -->
+        <text x="174" y="295" font-size="10.5" text-anchor="middle" fill="#475569">
+          <tspan font-weight="700" fill="#dc2626">빨강: 위로 볼록 (x&lt;2)</tspan>  |  <tspan font-weight="700" fill="#2563eb">파랑: 아래로 볼록 (x&gt;2)</tspan>
+        </text>
+
+        <!-- ================= RIGHT PANEL: y = (ln x) / x ================= -->
+        <rect x="346" y="36" width="320" height="270" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="506" y="56" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">② y = (ln x) / x (정의역: x &gt; 0)</text>
+
+        <!-- Axes: O=(390, 205), Sx=32, Sy=200 -->
+        <!-- Vertical asymptote x=0 -->
+        <line x1="390" y1="296" x2="390" y2="70" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="5,3" />
+        <!-- Horizontal asymptote y=0 -->
+        <line x1="390" y1="205" x2="656" y2="205" stroke="#10b981" stroke-width="2.2" stroke-dasharray="5,3" />
+        <line x1="364" y1="205" x2="656" y2="205" stroke="#334155" stroke-width="1.5" />
+        <polygon points="656,205 649,201.5 649,208.5" fill="#334155" />
+        <polygon points="390,70 386.5,77 393.5,77" fill="#334155" />
+        <text x="652" y="220" font-size="11" font-weight="700" fill="#334155">x</text>
+        <text x="379" y="78" font-size="11" font-weight="700" fill="#334155">y</text>
+        <text x="380" y="219" font-size="10.5" fill="#475569">O</text>
+
+        <!-- Curve y = (ln x)/x: concave down (0 < x <= e^1.5 ≈ 4.482, red), concave up (x >= 4.482, blue) -->
+        <!-- Points: (0.72,296.2), (0.8,260.8), (0.9,228.4), (1,205), (1.3,164.6), (1.7,142.6), (2.2,133.3), (2.718,131.4), (3.5,133.4), (4.482,138.1) -->
+        <path d="M 413.0 296.2 L 415.6 260.8 L 418.8 228.4 L 422 205 L 431.6 164.6 L 444.4 142.6 L 460.4 133.3 L 477.0 131.4 L 502.0 133.4 L 533.4 138.1" fill="none" stroke="#dc2626" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+        <!-- Concave up x >= 4.482: (4.482,138.1), (5.5,143.0), (6.5,147.4), (7.5,151.3), (8.2,153.7) -->
+        <path d="M 533.4 138.1 L 566.0 143.0 L 598.0 147.4 L 630.0 151.3 L 652.4 153.7" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+
+        <!-- Projection guides -->
+        <line x1="477.0" y1="131.4" x2="477.0" y2="205" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+        <line x1="390" y1="131.4" x2="477.0" y2="131.4" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+        <line x1="533.4" y1="138.1" x2="533.4" y2="205" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+        <!-- pi comparison line -->
+        <line x1="490.5" y1="132.1" x2="490.5" y2="205" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="2,2" />
+
+        <!-- Key points -->
+        <circle cx="422" cy="205" r="3.5" fill="#1e293b" />
+        <circle cx="477.0" cy="131.4" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" />
+        <circle cx="490.5" cy="132.1" r="3.3" fill="#d97706" />
+        <circle cx="533.4" cy="138.1" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2" />
+
+        <!-- Annotations -->
+        <text x="422" y="219" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">1</text>
+        <text x="474" y="219" font-size="11.5" font-weight="700" text-anchor="middle" fill="#dc2626">e</text>
+        <text x="493" y="219" font-size="11" font-weight="700" text-anchor="middle" fill="#d97706">π</text>
+        <text x="536" y="219" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">e³/²</text>
+        <text x="385" y="135" font-size="10.5" font-weight="700" text-anchor="end" fill="#dc2626">1/e</text>
+
+        <text x="477" y="96" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">극대 (e, 1/e)</text>
+        <line x1="477" y1="101" x2="477" y2="126" stroke="#dc2626" stroke-width="1" />
+
+        <text x="588" y="106" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">변곡점 (e³/², 3/2e³/²)</text>
+        <line x1="556" y1="111" x2="537" y2="134" stroke="#7c3aed" stroke-width="1" />
+
+        <text x="438" y="274" font-size="10.5" font-weight="700" fill="#dc2626">수직 점근선 x=0</text>
+        <text x="608" y="196" font-size="10.5" font-weight="700" text-anchor="middle" fill="#059669">수평 점근선 y=0</text>
+        <text x="568" y="250" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">e &lt; π ⇒ (ln e)/e &gt; (ln π)/π</text>
+        <text x="568" y="266" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">∴ e^π &gt; π^e !</text>
+
+        <!-- Concavity legend right -->
+        <text x="506" y="295" font-size="10.5" text-anchor="middle" fill="#475569">
+          <tspan font-weight="700" fill="#dc2626">빨강: 위로 볼록</tspan>  |  <tspan font-weight="700" fill="#2563eb">파랑: 아래로 볼록</tspan>
+        </text>
+      </svg>
+      <div class="caption">미적분Ⅱ의 두 대표 곡선 y = x e^(-x)와 y = (ln x)/x. 둘 다 극댓값 1/e을 가지지만, y = (ln x)/x는 x=0 수직 점근선을 동반하며 g(e) &gt; g(π)로부터 e^π &gt; π^e를 단번에 증명한다.</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 이계도함수 볼록성·변곡점 오개념과 초월함수 그래프 6단계 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "어제 배운 일계도함수 \(f'\)만 보고 증감표를 그리면, 두 점 \((0,0)\)과 \((1,1)\)을 잇는 곡선이 아래로 배불뚝하게(∪) 올라가는지 위로 볼록하게(∩) 올라가는지 구별할 수 있을까요? 자동차 운전대를 왼쪽으로 꺾느냐 오른쪽으로 꺾느냐를 수학적으로 알려주는 도구는 무엇일까요?"
+          ② "\(y = x e^{-x}\)에서 \(x \to +\infty\)일 때 분자 \(x\)도 \(\infty\)로 커지고 분모 \(e^x\)도 \(\infty\)로 커집니다. 둘이 달리기 시합을 하면 누가 압도적으로 이길까요? 그리고 \(y = 0\)에 가까워질 때 그래프가 위로 볼록한 채로 \(x\)축에 닿지 않고 버틸 수 있을까요?"
+          ③ "계산기 없이 \(e^\pi\)와 \(\pi^e\) 중 어느 수가 더 큰지 단 3줄로 증명할 수 있을까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"\(f''(c) = 0\)만 풀면 바로 변곡점이라고 단정함"</em> → <strong>처방</strong>: \(f(x) = x^4\)의 \(x=0\) 반례를 \(f(x) = x^3\)의 극값 반례(\(f'(0)=0\)이지만 극값 아님)와 2단 대조표로 붙여 보여 주세요. <strong>"극값은 \(f'\) 부호 변화, 변곡점은 \(f''\) 부호 변화!"</strong>라는 완벽한 대칭 문장을 구호화합니다.
+          ② <em>"'아래로 볼록'과 '위로 볼록'의 한국어 용어를 그림과 반대로 외움"</em> → <strong>처방</strong>: "<strong>배가 어디로 불룩 튀어나왔는가</strong>"로 직관을 고정시키세요! 배가 아래로 불룩(\(\cup\)) = <strong>아래로 볼록</strong>(\(f'' &gt; 0\), 웃는 입꼬리 ◡ = 플러스!), 배가 위로 불룩(\(\cap\)) = <strong>위로 볼록</strong>(\(f'' &lt; 0\), 우는 입꼬리 ◠ = 마이너스!). 웃는 얼굴/우는 얼굴 비유는 단 한 번도 헷갈리지 않는 최고의 처방입니다!
+          ③ <em>"초월함수 그래프에서 점근선과 정의역(\(x &gt; 0\))을 빼먹고 다항함수처럼 양끝을 발산시켜 그림"</em> → <strong>처방</strong>: 그래프 그리기 전에 <strong>"1단계 정의역 벽 세우기(금지 구역 빗금!) + 4단계 점근선 점선 긋기"</strong>를 먼저 완료한 뒤 곡선을 그리게 하세요. 특히 \(y = x e^{-x}\)가 \(x=1\) 극대 이후 \(y=0\) 점근선에 부드럽게 안착하려면 <strong>반드시 도중에 위로 볼록→아래로 볼록으로 꺾이는 변곡점(\(x=2\))이 생길 수밖에 없다</strong>는 기하적 필연성을 짚어 주면 학생의 통찰력이 폭발합니다!
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] '운전대(핸들) 비유': 곡선 도로를 따라 왼쪽에서 오른쪽으로 운전할 때, 핸들을 <strong>왼쪽(반시계)</strong>으로 돌리고 있으면 \(f'' &gt; 0\) (아래로 볼록 ∪), <strong>오른쪽(시계)</strong>으로 돌리고 있으면 \(f'' &lt; 0\) (위로 볼록 ∩), 핸들을 잠깐 똑바로 풀고 방향을 바꾸는 지점이 바로 <strong>변곡점</strong>!
+          [2단계] 칠판을 좌우로 나눠 왼쪽에 \(y = x e^{-x}\), 오른쪽에 \(y = \frac{\ln x}{x}\)를 6단계 프로토콜에 따라 동시에 전개하여 두 곡선의 놀라운 유사점(극댓값 \(\frac{1}{e}\), 변곡점 존재, 수평 점근선 \(y=0\))과 결정적 차이점(정의역 및 수직 점근선 \(x=0\) 유무)을 대비시키세요.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          미적분Ⅰ 다항함수 증감·극값 ↔ <strong>[이계도함수 볼록성·변곡점·초월함수 그래프]</strong> ↔ 4절 초월방정식 실근 개수(수평선 \(y=k\)와 점근선 경계 판별!) ↔ 확률과 통계 정규분포 곡선(\(f(x) = \frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-m)^2}{2\sigma^2}}\)의 변곡점이 정확히 \(x = m \pm \sigma\)!).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          실제 시험에서는 모든 문제에서 매번 \(f''(x)\)를 복잡하게 계산할 필요가 없습니다. 실근 개수나 최대·최소만 물을 때는 <strong>정의역 + 점근선(극한) + \(f'(x)\)의 증감</strong>만으로도 개형이 90% 완성되며, 변곡점·접선 개수(곡선 밖 점에서 그을 수 있는 접선 개수 경계!)·볼록 부등식(젠센 부등식형)이 핵심일 때 \(f''(x)\)를 정밀 계산하는 <strong>전략적 완급 조절</strong>을 지도하세요.
+        </li>
+      </ul>
+    </details>
+
+    <h2>방정식과 부등식에의 활용</h2>
+    <p>
+      초월방정식(예: \(x e^{-x} = k\), \(k x = \ln x\))은 대수적인 근의 공식이 존재하지 않습니다.
+      대신 <strong>미지수 상수 \(k\)를 한쪽으로 분리</strong>하여 곡선 \(y = f(x)\)와 수평직선 \(y = k\)의 교점 개수로 실근의 개수를 완벽히 판별할 수 있습니다.
+      이때 다항함수와 가장 크게 다른 핵심 포인트는 <strong>점근선 값(\(y = 0\) 등)이 실근 개수가 바뀌는 결정적 경계선</strong>이 된다는 점입니다!
+    </p>
+    <ul>
+      <li><strong>방정식 실근 개수</strong>: \(f(x) = k\)의 서로 다른 실근의 개수 = \(y = f(x)\)와 \(y = k\)의 교점 개수. (예: \(x e^{-x} = k\)는 \(k \le 0\)에서 1개, \(0 &lt; k &lt; \frac{1}{e}\)에서 <strong>2개</strong>, \(k = \frac{1}{e}\)에서 1개, \(k &gt; \frac{1}{e}\)에서 0개!)</li>
+      <li><strong>초월부등식 증명</strong>: 구간 \(I\)에서 \(f(x) \ge g(x)\)임을 증명하려면 \(h(x) = f(x) - g(x)\)로 두고 구간 \(I\)에서의 <strong>\(h(x)\)의 최솟값 \(\ge 0\)</strong> (또는 경계값 \(\ge 0\)이면서 \(h'(x) \ge 0\))임을 보인다.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 초월방정식 실근 개수와 명품 부등식 \(e^\pi &gt; \pi^e\) 증명</strong>
+      <ol>
+        <li><strong>[실근의 개수]</strong> \(x &gt; 0\)에서 방정식 \(k x = \ln x\)가 서로 다른 두 실근을 갖도록 하는 실수 \(k\)의 값의 범위를 구하시오.
+          <ul>
+            <li>\(x &gt; 0\)이므로 양변을 \(x\)로 나누어 상수 \(k\)를 분리한다: \(\displaystyle k = \frac{\ln x}{x}\).</li>
+            <li>3절에서 완성한 \(g(x) = \frac{\ln x}{x}\)의 그래프를 보면: \(x \to 0^+\)일 때 \(-\infty\), \(x = e\)에서 극대이자 최대 \(\frac{1}{e}\), \(x \to +\infty\)일 때 \(0^+\) (점근선 \(y = 0\)).</li>
+            <li>따라서 수평직선 \(y = k\)가 곡선과 서로 다른 두 점에서 만나는 범위는 점근선 \(0\)보다 크고 극댓값 \(\frac{1}{e}\)보다 작을 때: <strong>\(0 &lt; k &lt; \dfrac{1}{e}\)</strong>!</li>
+          </ul>
+        </li>
+        <li><strong>[유명한 초월부등식 ①]</strong> 모든 실수 \(x\)에 대하여 \(e^x \ge 1 + x\)임을 증명하시오. (단, 등호는 \(x = 0\)일 때만 성립)
+          <ul>
+            <li>\(h(x) = e^x - 1 - x\)라 하면 \(h'(x) = e^x - 1\).</li>
+            <li>\(x &lt; 0\)이면 \(h'(x) &lt; 0\) (감소), \(x &gt; 0\)이면 \(h'(x) &gt; 0\) (증가)이므로 \(x = 0\)에서 유일한 극소이자 최솟값 \(h(0) = e^0 - 1 - 0 = 0\)을 갖는다.</li>
+            <li>따라서 모든 실수 \(x\)에 대해 \(h(x) \ge 0 \implies \mathbf{e^x \ge 1 + x}\)! (기하적으로 곡선 \(y = e^x\)가 아래로 볼록하므로 \((0,1)\)의 접선 \(y = x+1\) 위에 항상 놓인다는 사실과 정확히 일치!)</li>
+          </ul>
+        </li>
+        <li><strong>[유명한 초월부등식 ②]</strong> \(e^\pi\)와 \(\pi^e\)의 대소를 비교하시오.
+          <ul>
+            <li>양변에 자연로그를 취해 비교하면 \(\pi \ln e\) vs \(e \ln \pi \iff \dfrac{\ln e}{e}\) vs \(\dfrac{\ln \pi}{\pi}\), 즉 \(g(e)\)와 \(g(\pi)\)의 비교이다!</li>
+            <li>\(g(x) = \frac{\ln x}{x}\)는 \(x \ge e\)에서 순감소하고 \(e \approx 2.718 &lt; \pi \approx 3.142\)이므로 \(g(e) &gt; g(\pi)\).</li>
+            <li>따라서 \(\dfrac{\ln e}{e} &gt; \dfrac{\ln \pi}{\pi} \implies \pi \ln e &gt; e \ln \pi \implies \mathbf{e^\pi &gt; \pi^e}\)!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>평면 위를 움직이는 점의 속도 · 속력과 가속도</h2>
+    <p>
+      미적분Ⅰ에서는 점이 수직선(1차원) 위만 앞뒤로 움직였기 때문에 속도가 부호 있는 하나의 실수 \(v(t) = x'(t)\)로 충분했습니다.
+      이제 미적분Ⅱ에서는 점이 좌표평면(2차원) 위의 곡선을 따라 자유롭게 움직이므로, 시각 \(t\)에서의 위치가 <strong>매개변수 좌표 \(P(x(t),\; y(t))\)</strong>로 주어지며,
+      속도와 가속도 역시 \(x\)성분과 \(y\)성분을 모두 가진 <strong>평면 벡터(순서쌍)</strong>로 확장됩니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>평면 위를 움직이는 점 \(P(x(t),\; y(t))\)의 속도 · 속력 · 가속도</strong>
+      <ul>
+        <li><strong>속도 (Velocity, 벡터)</strong>: 궤적 곡선의 <strong>접선 방향</strong>을 가리킴!
+          $$ \vec{v} = \left(\frac{dx}{dt},\; \frac{dy}{dt}\right) = \left(x'(t),\; y'(t)\right) $$
+        </li>
+        <li><strong>속력 (Speed, 스칼라 = 속도의 크기)</strong>: 피타고라스 정리로 구한 속도 벡터의 길이!
+          $$ |\vec{v}| = \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2} = \sqrt{\{x'(t)\}^2 + \{y'(t)\}^2} $$
+        </li>
+        <li><strong>가속도 (Acceleration, 벡터)</strong>: 속도 벡터의 순간 변화율(곡선이 휘는 안쪽 방향 성분을 포함)!
+          $$ \vec{a} = \left(\frac{d^2 x}{dt^2},\; \frac{d^2 y}{dt^2}\right) = \left(x''(t),\; y''(t)\right) $$
+        </li>
+        <li><strong>가속도의 크기 (Magnitude of Acceleration)</strong>:
+          $$ |\vec{a}| = \sqrt{\left(\frac{d^2 x}{dt^2}\right)^2 + \left(\frac{d^2 y}{dt^2}\right)^2} = \sqrt{\{x''(t)\}^2 + \{y''(t)\}^2} $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="평면곡선 궤적 (x(t), y(t)) 위 점 P에서의 접선 속도벡터, 직교성분, 속력과 가속도벡터">
+        <defs>
+          <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+            <path d="M 0 0 L 9 4 L 0 8 z" fill="#2563eb" />
+          </marker>
+          <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+            <path d="M 0 0 L 9 4 L 0 8 z" fill="#dc2626" />
+          </marker>
+          <marker id="arr-green" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M 0 0 L 8 3.5 L 0 7 z" fill="#059669" />
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="680" height="320" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">평면 위를 움직이는 점 P(x(t), y(t)): 접선 속도벡터 v, 속력 |v|, 안쪽 가속도벡터 a</text>
+
+        <!-- Axes -->
+        <line x1="42" y1="278" x2="424" y2="278" stroke="#334155" stroke-width="1.8" />
+        <line x1="64" y1="296" x2="64" y2="52" stroke="#334155" stroke-width="1.8" />
+        <polygon points="424,278 416,274 416,282" fill="#334155" />
+        <polygon points="64,52 60,60 68,60" fill="#334155" />
+        <text x="418" y="296" font-size="12" font-weight="700" fill="#334155">x</text>
+        <text x="50" y="60" font-size="12" font-weight="700" fill="#334155">y</text>
+        <text x="50" y="294" font-size="11.5" fill="#475569">O</text>
+
+        <!-- Trajectory curve: Q Bezier M 85 245 Q 200 70 390 195 -->
+        <path d="M 85 245 Q 200 70 390 195" fill="none" stroke="#475569" stroke-width="2.6" />
+        <!-- Motion direction arrow near start -->
+        <text x="96" y="255" font-size="11" font-weight="700" fill="#475569">운동 궤적 C: (x(t), y(t))</text>
+
+        <!-- Point P at t=0.45: (203.7, 148.3) -->
+        <!-- Velocity arrow scaled: (203.7, 148.3) -> (328.7, 114.7) -->
+        <!-- Component triangle -->
+        <polygon points="203.7,148.3 328.7,148.3 328.7,114.7" fill="#10b981" fill-opacity="0.10" />
+        <line x1="203.7" y1="148.3" x2="323" y2="148.3" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-green)" />
+        <line x1="328.7" y1="148.3" x2="328.7" y2="120" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-green)" />
+        <polyline points="318.7,148.3 318.7,138.3 328.7,138.3" fill="none" stroke="#059669" stroke-width="1.2" />
+
+        <!-- Velocity vector (blue, tangent) -->
+        <line x1="203.7" y1="148.3" x2="324" y2="116" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)" />
+
+        <!-- Acceleration vector (red, inward): (203.7, 148.3) -> (229.2, 248) -->
+        <line x1="203.7" y1="148.3" x2="227.5" y2="242" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-red)" />
+
+        <!-- Point P -->
+        <circle cx="203.7" cy="148.3" r="5" fill="#1e293b" stroke="#ffffff" stroke-width="1.5" />
+        <text x="195" y="138" font-size="12" font-weight="700" text-anchor="end" fill="#1e293b">P(x(t), y(t))</text>
+
+        <!-- Vector Labels -->
+        <text x="274" y="114" font-size="12" font-weight="700" text-anchor="middle" fill="#1d4ed8">속도 v = (x'(t), y'(t))</text>
+        <text x="274" y="99" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2563eb">(궤적의 접선 방향!)</text>
+        <text x="268" y="164" font-size="11" font-weight="700" text-anchor="middle" fill="#047857">dx/dt = x'(t)</text>
+        <text x="336" y="135" font-size="11" font-weight="700" fill="#047857">dy/dt = y'(t)</text>
+
+        <text x="236" y="230" font-size="12" font-weight="700" fill="#dc2626">가속도 a = (x''(t), y''(t))</text>
+        <text x="236" y="246" font-size="10.5" fill="#b91c1c">(곡선이 휘는 안쪽 방향)</text>
+
+        <!-- Right summary panel -->
+        <rect x="444" y="46" width="220" height="254" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="554" y="70" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">평면운동 핵심 공식 요약</text>
+        <line x1="458" y1="80" x2="650" y2="80" stroke="#cbd5e1" stroke-width="1" />
+
+        <rect x="456" y="90" width="196" height="46" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="466" y="108" font-size="11.5" font-weight="700" fill="#1d4ed8">① 속도 (벡터 · 접선 방향)</text>
+        <text x="466" y="126" font-size="11.5" fill="#0f172a">v = (x'(t), y'(t))</text>
+
+        <rect x="456" y="144" width="196" height="48" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1" />
+        <text x="466" y="162" font-size="11.5" font-weight="700" fill="#047857">② 속력 (스칼라 · 빗변 길이)</text>
+        <text x="466" y="181" font-size="11.5" font-weight="700" fill="#0f172a">|v| = √(x'(t)² + y'(t)²)</text>
+
+        <rect x="456" y="200" width="196" height="46" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <text x="466" y="218" font-size="11.5" font-weight="700" fill="#b91c1c">③ 가속도 (벡터 · 크기 |a|)</text>
+        <text x="466" y="236" font-size="11.5" fill="#0f172a">a = (x''(t), y''(t))</text>
+
+        <text x="554" y="268" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">⚠ |v|가 일정해도 방향이 휘면</text>
+        <text x="554" y="284" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">가속도 a ≠ (0, 0) (예: 등속원운동!)</text>
+      </svg>
+      <div class="caption">평면곡선 위의 점 P(x(t), y(t))에서 속도벡터 v는 항상 궤적의 접선 방향이며, 속력 |v|는 가로·세로 속도성분 (x', y')이 이루는 직각삼각형의 빗변 길이이다. 가속도벡터 a는 곡선이 휘어 들어가는 오목한 안쪽을 향한다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>물리·수학 공통 최다 오개념 · "속력이 일정해도 가속도는 \(0\)이 아니다!"</strong>
+      <p>
+        1차원 직선운동에서는 속력이 일정하면 가속도가 \(0\)이었지만, <strong>2차원 평면운동에서는 빠르기(속력 \(|\vec{v}|\))가 일정해도 운동 방향이 휘면 가속도 \(\vec{a} \neq (0, 0)\)</strong>입니다!
+        가장 대표적인 사례가 <strong>등속 원운동</strong> \(x(t) = r\cos\omega t,\; y(t) = r\sin\omega t\)입니다.
+        속력은 \(|\vec{v}| = r\omega\)로 완벽히 일정하지만, 가속도는 \(\vec{a} = -\omega^2(x(t), y(t))\)로서 원의 중심을 향해 크기 \(r\omega^2\)으로 계속 잡아당깁니다(구심가속도!).
+        따라서 평면운동에서는 일반적으로 <strong>\(\displaystyle |\vec{a}| \neq \left|\frac{d}{dt}|\vec{v}|\right|\)</strong>임을 절대 잊지 마세요!
+      </p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-3 · 등속 원운동과 사이클로이드의 속도 · 속력 · 가속도</strong>
+      <ol>
+        <li><strong>[등속 원운동]</strong> 좌표평면 위를 움직이는 점 \(P\)의 시각 \(t\)에서의 위치가 \(x = 2\cos 3t,\; y = 2\sin 3t\)일 때, 속도, 속력, 가속도, 가속도의 크기를 구하시오.
+          <ul>
+            <li>속도: \(\vec{v} = (x'(t),\; y'(t)) = \mathbf{(-6\sin 3t,\; 6\cos 3t)}\).</li>
+            <li>속력: \(|\vec{v}| = \sqrt{(-6\sin 3t)^2 + (6\cos 3t)^2} = \sqrt{36(\sin^2 3t + \cos^2 3t)} = \mathbf{6}\) (항상 일정!).</li>
+            <li>가속도: \(\vec{a} = (x''(t),\; y''(t)) = \mathbf{(-18\cos 3t,\; -18\sin 3t)}\).</li>
+            <li>가속도의 크기: \(|\vec{a}| = \sqrt{324(\cos^2 3t + \sin^2 3t)} = \mathbf{18}\) (속력은 일정하지만 가속도의 크기는 \(0\)이 아니라 \(18\)!).</li>
+            <li><em>기하 확인</em>: 내적 \(\vec{v}\cdot\vec{a} = (-6\sin 3t)(-18\cos 3t) + (6\cos 3t)(-18\sin 3t) = 0 \implies \vec{v} \perp \vec{a}\) (속도는 원의 접선, 가속도는 중심 방향!).</li>
+          </ul>
+        </li>
+        <li><strong>[사이클로이드 운동]</strong> \(x(t) = t - \sin t,\; y(t) = 1 - \cos t\)에서 시각 \(t = \frac{\pi}{2}\)와 \(t = \pi\)일 때 점 \(P\)의 속력과 가속도의 크기를 각각 구하시오.
+          <ul>
+            <li>속도: \(\vec{v}(t) = (1 - \cos t,\; \sin t)\), 속력:
+              $$ |\vec{v}(t)| = \sqrt{(1-\cos t)^2 + \sin^2 t} = \sqrt{2 - 2\cos t} = \sqrt{4\sin^2\frac{t}{2}} = 2\left|\sin\frac{t}{2}\right| $$
+              따라서 \(t = \frac{\pi}{2}\)에서 속력은 \(2\sin\frac{\pi}{4} = \mathbf{\sqrt{2}}\), 꼭대기 \(t = \pi\)에서 속력은 \(2\sin\frac{\pi}{2} = \mathbf{2}\) (최대 속력!).
+            </li>
+            <li>가속도: \(\vec{a}(t) = (\sin t,\; \cos t) \implies\) 가속도의 크기는 모든 시각 \(t\)에서 \(|\vec{a}(t)| = \sqrt{\sin^2 t + \cos^2 t} = \mathbf{1}\)로 일정!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 1차원 직선운동에서 2차원 평면운동(벡터 속도·속력·구심가속도)으로의 확장</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "자동차가 원형 로터리를 시속 \(40\,\text{km}\)로 일정하게 빙글빙글 돌고 있습니다. 계기판 바늘(속력)은 꼼짝도 안 하는데, 차 안에 탄 승객은 왜 바깥쪽으로 쏠리는 힘(가속도)을 느낄까요? 속력이 변하지 않는데도 가속도가 \(0\)이 아닐 수 있을까요?"
+          ② "수직선에서는 속도가 \(+5\)냐 \(-5\)냐 부호 하나만 있으면 방향을 다 표현했습니다. 그런데 평면 위에서는 동서남북과 대각선까지 무한한 방향이 있습니다. 점의 속도를 숫자 몇 개로 표현해야 할까요?"
+          ③ "점 \(P\)가 가로로 초속 \(3\,\text{m}\), 세로로 초속 \(4\,\text{m}\)로 동시에 움직이면, 실제 대각선 빠르기(속력)는 \(3 + 4 = 7\,\text{m/s}\)일까요, 아니면 \(\sqrt{3^2+4^2} = 5\,\text{m/s}\)일까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"속도를 구하라고 했는데 속력 \(\sqrt{(x')^2+(y')^2}\)을 답으로 적거나, 반대로 속력을 구하라고 했는데 순서쌍 \((x', y')\)을 적음"</em> → <strong>처방</strong>: 칠판에 <strong>'속도(度) = 방향 포함 짝꿍 좌표 \((x', y')\), 속력(力) = 빠르기 크기 스칼라 \(\sqrt{(x')^2+(y')^2}\)'</strong>을 굵은 네모로 대비시키고, 문제지를 읽을 때 '속도'인지 '속력'인지, '가속도'인지 '가속도의 크기'인지 밑줄 긋는 습관을 훈련시키세요.
+          ② <em>"속력 \(|\vec{v}(t)|\)을 구한 뒤 그것을 \(t\)로 미분해서 가속도의 크기 \(|\vec{a}(t)|\)를 구함!"</em> → 2차원 평면운동 최다 치명 오류! <strong>처방</strong>: 대표 예제 3-3의 등속 원운동 \((2\cos 3t, 2\sin 3t)\)을 즉시 들이대세요! \(|\vec{v}(t)| = 6\)을 미분하면 \(0\)이 되지만 실제 가속도 크기는 \(18\)입니다. <strong>"먼저 각 성분을 두 번 미분해 \(\vec{a} = (x'', y'')\)를 만든 뒤에 마지막에 피타고라스(\(\sqrt{\;\;}\))를 씌워라!"</strong>는 순서를 철칙으로 못 박으세요.
+          ③ <em>"사이클로이드에서 \(\sqrt{4\sin^2\frac{t}{2}}\)을 절댓값 없이 무조건 \(2\sin\frac{t}{2}\)로 꺼냄"</em> → <strong>처방</strong>: 중3 \(\sqrt{A^2} = |A|\) 원칙을 소환해 \(t\)의 범위가 \(2\pi &lt; t &lt; 4\pi\)이면 \(\sin\frac{t}{2} &lt; 0\)이므로 반드시 <strong>\(2\left|\sin\frac{t}{2}\right|\)</strong>로 쓰고 구간 부호를 확인하게 하세요.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 미적분Ⅰ 1차원 수직선(\(x(t) \to x'(t) \to x''(t)\))과 미적분Ⅱ 2차원 평면(\((x(t),y(t)) \to (x'(t),y'(t)) \to (x''(t),y''(t))\))을 나란히 표로 비교하여 '독립적인 1차원 운동 두 개를 가로·세로로 동시에 돌린 것'임을 직관화합니다.
+          [2단계] 물방울이 묻은 우산을 돌릴 때 물방울이 <strong>접선 방향</strong>으로 튀어 나가는 현상으로 속도벡터의 접선성을 설명하고, <strong>속력 = 빗변 길이</strong>를 피타고라스 직각삼각형으로 연결합니다.
+          [3단계] 마지막으로 등속 원운동에서 \(\vec{v} \perp \vec{a}\)를 확인하며 물리학Ⅰ/Ⅱ의 구심가속도 \(a = r\omega^2 = \frac{v^2}{r}\)과 융합 연결하면 이공계 진로 학생들의 몰입도가 최고조에 달합니다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          미적분Ⅰ 수직선 위 속도와 가속도 · 본 단원 2장 매개변수 미분법 ↔ <strong>[평면 위 운동의 속도·속력·가속도]</strong> ↔ 미적분Ⅱ 적분법의 <strong>평면 위 점의 이동 거리와 곡선의 길이</strong>(\(s = \int_a^b \sqrt{\{x'(t)\}^2 + \{y'(t)\}^2}\,dt\)) ↔ 기하 평면벡터 · 물리학 포물선/원운동 역학!
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          평면운동의 속력 공식 \(|\vec{v}(t)| = \sqrt{\{x'(t)\}^2 + \{y'(t)\}^2}\)은 곧바로 다음 대단원 적분법에서 <strong>'움직인 거리 \(= \int_a^b |\vec{v}(t)|\,dt\)'</strong>와 <strong>'곡선의 길이'</strong> 공식의 피적분함수로 그대로 재등장합니다! 이번 차시 끝에 "속력을 적분하면 점 \(P\)가 실제로 밟고 지나간 곡선 길이가 된다"는 한 줄 예고를 남겨 두면 미분과 적분의 대통합 서사가 매끄럽게 이어집니다.
+        </li>
+      </ul>
+    </details>
+
+    <hr>
+    <div class="simple-box">
+      <span class="prereq-title">단원 마무리 및 전후 연계 안내</span>
+      <ul>
+        <li><strong>선수 단원 되짚기</strong>: <a href="trig-addition.html">2-1. 삼각함수의 덧셈정리·배각·반각·합성</a> · <a href="../calculus1/overview.html">미적분Ⅰ 개론</a></li>
+        <li><strong>핵심 체크리스트</strong>: ① \(e = \lim_{x\to 0}(1+x)^{1/x}\)에서 4대 지수·로그 극한과 도함수를 스스로 유도할 수 있는가? ② \(\lim_{x\to 0}\frac{\sin x}{x} = 1\)의 넓이 샌드위치 증명과 라디안 필연성을 설명할 수 있는가? ③ 6대 미분법(몫·합성·로그·매개·음함수·역함수)의 선택 기준과 함정을 구분할 수 있는가? ④ \(y = x e^{-x}\)와 \(y = \frac{\ln x}{x}\)의 극값·변곡점·점근선을 6단계로 완결할 수 있는가? ⑤ 평면운동에서 속도벡터·속력·가속도벡터의 차이를 구별할 수 있는가?</li>
+        <li><strong>후속 학습</strong>: 본 단원의 초월함수 도함수와 연쇄법칙·평면 속력은 곧바로 <strong>Ⅲ. 적분법</strong>(여러 가지 함수의 부정적분, 치환적분법, 부분적분법, 정적분과 급수, 넓이·부피·평면 이동 거리 및 곡선의 길이)의 역연산 엔진으로 이어집니다.</li>
+      </ul>
+    </div>
+  </article>
+</body>
+
+</html>

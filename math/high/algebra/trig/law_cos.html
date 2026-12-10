@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 튜토리얼, 수학, 코사인법칙, 증명, 유도, 피타고라스 정리, 예각, 둔각, 사인법칙 비교">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>코사인법칙: 대수 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 수식 -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .graph {
+      width: 300px;
+      min-width: 40vw;
+      padding: 30px;
+      margin: 10px auto;
+      display: block;
+      border: 1px solid #eee;
+      border-radius: 10px;
+    }
+
+    .formula-steps {
+      line-height: 3.5em;
+    }
+  </style>
+</head>
+
+<body>
+  
+  
+  <article>
+    <h1>코사인법칙 증명</h1>
+    <h2>유도하는 과정</h2>
+    <ul>
+      <li><u>cos <em>B</em></u>를 구하고 싶습니다. cos B가 들어간 방정식을 만들어 봅니다.</li>
+      <li><em>?</em>에 sin B를 사용하면 항등식으로 흘러가니<del>(큰 의미 없는 결과가 나오니)</del>, 다른 방법을 모색해봅니다.</li>
+    </ul>
+    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" class="graph">
+      <marker id="ah1" markerWidth="20" markerHeight="20" viewBox="0 0 20 10" orient="auto">
+        <path d="M0 4 L9 0 0 -4" style="fill:none; stroke:black" />
+      </marker>
+      <!-- (50, 350) (450, 350) (150, 100) -->
+      <g style="stroke: #000;fill:none">
+        <path d="M0 350 h500"></path>
+        <path d="M150 100 v250" style="stroke-dasharray: 5;" />
+        <path d="M150 330 h20 v20" />
+
+        <g style="stroke-dasharray: 5;stroke:#aaa">
+          <path d="M150 350 Q300 300 450 350" />
+          <path d="M150 100 Q340 185 450 350" />
+          <path d="M150 100 Q190 225 150 350" />
+        </g>
+        <path d="M177 245 h48" style="stroke:#aaa" />
+
+        <path d="M420 350 A30 30 0 0 1 427 331" style="stroke:red" />
+        <path style="stroke-width:3px" d="M50 350 h400 L150 100z" />
+      </g>
+      <g style="font-family:'times new roman';font-size: 16.4px;font-style:italic">
+        <g style="font-size:20px">
+          <text x="25" y="370">A</text>
+          <text x="450" y="370">B</text>
+          <text x="140" y="90">C</text>
+        </g>
+        <text x="180" y="230" style="font-size:30px;fill:red">?</text>
+        <text x="180" y="250 " style="fill:#aaa">a sinB</text>
+        <text x="270" y="320">a cosB</text>
+        <text x="330" y="200">a</text>
+      </g>
+    </svg>
+    <h2>높이를 위한 피타고라스 정리</h2>
+    <ul>
+      <li>붉은색 삼각형을 주목합니다.</li>
+      <li>밑변의 길이는 \(c\)에서 \(a \cos B\)를 뺀 값으로 구할 수 있습니다.</li>
+      <li>붉은색 삼각형에 피타고라스 정리를 이용해서 높이를 구할 수 있습니다.
+        $$높이^2 = 빗변^2 - 밑변^2$$
+      </li>
+      <li>\( ? = \sqrt{b^2 - (c - a\cos B)^2}\)</li>
+    </ul>
+    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" class="graph">
+      <marker id="ah1" markerWidth="20" markerHeight="20" viewBox="0 0 20 10" orient="auto">
+        <path d="M0 4 L9 0 0 -4" style="fill:none; stroke:black" />
+      </marker>
+      <!-- (50, 350) (450, 350) (150, 100) -->
+      <g style="stroke: #000;fill:none">
+        <path d="M0 350 h500"></path>
+        <path d="M150 330 h20 v20" />
+
+        <g style="stroke-dasharray: 5;stroke:#aaa">
+          <path d="M150 350 Q300 300 450 350" /> <!-- a cosB -->
+          <path d="M50 350 Q50 205 150 100" /> <!-- b -->
+          <!-- <path d="M150 100 Q340 185 450 350" /> -->
+          <path d="M150 100 Q190 225 150 350" />
+          <path d="M50 350 Q100 380 150 350" />
+        </g>
+
+        <path d="M420 350 A30 30 0 0 1 427 331" style="stroke:red" />
+        <path style="fill:#fee" d="M50 350 h100 L150 100z" />
+        <path style="stroke-width:3px" d="M50 350 h400 L150 100z" />
+      </g>
+      <g style="font-family:'times new roman';font-size: 16.4px;font-style:italic">
+        <g style="font-size:20px">
+          <text x="25" y="370">A</text>
+          <text x="450" y="370">B</text>
+          <text x="140" y="90">C</text>
+        </g>
+
+        <path d="M175 245 l3 7 2 -20 h 110" style="stroke:#F88;fill:none" />
+        <text x="180" y="220" style="font-size:30px;fill:red">?= </text>
+        <g style="fill:#F88">
+          <text x="184" y="250"> b - (c - a cosB)</text>
+          <text x="192" y="241" style="font-size:12px">2</text>
+          <text x="282" y="241" style="font-size:12px">2</text>
+        </g>
+        <text x="270" y="320">a cosB</text>
+        <text x="100" y="380">c - a cosB</text>
+        <text x="50" y="220">b</text>
+      </g>
+    </svg>
+
+    <h2>완성</h2>
+    <ul>
+      <li>푸른색 삼각형을 주목합니다.</li>
+      <li>피타고라스 정리로 식을 완성합니다.<br>
+        \( \left(\sqrt{b^2 - (c - a\cos B)^2}\right)^2 + (a \cos B)^2 = a^2 \)</li>
+      <li>식을 정리합니다.<br>
+        <p class="formula-steps">
+          \( b^2 - c^2 + 2ac\cos B - \cancel{(a\cos B)^2} + \cancel{(a\cos B)^2} = a^2 \)<br>
+          \( 2ac \cos B = a^2 + c^2 - b^2 \)<br>
+          \( \displaystyle \cos B = \frac{a^2 + c^2 - b^2}{2ac} \)
+        </p>
+      </li>
+    </ul>
+    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" class="graph">
+      <marker id="ah1" markerWidth="20" markerHeight="20" viewBox="0 0 20 10" orient="auto">
+        <path d="M0 4 L9 0 0 -4" style="fill:none; stroke:black" />
+      </marker>
+      <!-- (50, 350) (450, 350) (150, 100) -->
+      <g style="stroke: #000;fill:none">
+        <path d="M0 350 h500"></path>
+        <path d="M150 330 h20 v20" />
+        <path style="fill:#eef" d="M150 100 v250 h300z" />
+
+        <g style="stroke-dasharray: 5;stroke:#aaa">
+          <path d="M150 350 Q300 390 450 350" /> <!-- a cosB -->
+          <path d="M150 100 Q340 185 450 350" />
+          <path d="M150 100 Q120 225 150 350" />
+        </g>
+
+        <path d="M420 350 A30 30 0 0 1 427 331" style="stroke:red" />
+        <path style="stroke-width:3px" d="M50 350 h400 L150 100z" />
+      </g>
+      <g style="font-family:'times new roman';font-size: 16.4px;font-style:italic">
+        <g style="font-size:20px">
+          <text x="25" y="370">A</text>
+          <text x="450" y="370">B</text>
+          <text x="140" y="90">C</text>
+        </g>
+
+        <path d="M155 245 l3 7 2 -20 h 110" style="stroke:#F88;fill:none" />
+        <g style="fill:#F88">
+          <text x="164" y="250"> b - (c - a cosB)</text>
+          <text x="172" y="241" style="font-size:12px">2</text>
+          <text x="262" y="241" style="font-size:12px">2</text>
+        </g>
+        <text x="270" y="390">a cosB</text>
+        <text x="330" y="200">a</text>
+      </g>
+    </svg>
+    <blockquote>
+      $$\cos B = \frac{a^2 + c^2 - b^2}{2ac}$$
+    </blockquote>
+    <p>참고로, 위 그림은 \(B\)가 예각인 경우를 보였지만 <strong>\(B = 90^\circ\)</strong>일 때는 \(\cos 90^\circ = 0\)으로 피타고라스 정리 \(b^2 = a^2 + c^2\) 그 자체가 되며, <strong>\(B\)가 둔각(\(90^\circ &lt; B &lt; 180^\circ\))</strong>일 때는 수선의 발이 변 \(AB\)의 연장선 위에 놓여 밑변이 \(c + a\cos(180^\circ - B) = c - a\cos B\)(\(\cos B &lt; 0\))로 표현되므로 대수적 식이 <strong>세 경우 모두 완벽히 동일</strong>하게 성립합니다.</p>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 코사인법칙 증명과 피타고라스 정리의 일반화</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "피타고라스 정리 \(c^2 = a^2 + b^2\)은 \(C = 90^\circ\)일 때만 성립한다. 만약 두 변 \(a, b\)의 길이는 그대로 두고 끼인각 \(C\)를 \(90^\circ\)보다 좁히거나(\(C &lt; 90^\circ\)) 벌리면(\(C &gt; 90^\circ\)), 대변 \(c^2\)은 \(a^2 + b^2\)보다 얼마나 작아지고 얼마나 커질까?"
+          2) "위 증명에서 높이 \(h\)를 좌·우 두 직각삼각형에 대해 피타고라스 정리로 연결하는 대신, 꼭짓점 \(B\)를 원점 \((0, 0)\), 변 \(BA\)를 \(x\)축 양의 방향으로 놓으면 점 \(C\)의 좌표는 \((a\cos B, a\sin B)\)가 된다. 두 점 \(A(c, 0)\)과 \(C(a\cos B, a\sin B)\) 사이의 거리 공식으로 계산하면 어떤 놀라운 일이 벌어질까?"
+          3) "왜 \(\cos B\)가 둔각일 때 음수(\(\cos B &lt; 0\))가 되는 성질이 증명에서 '별도 부호 공식'을 없애주는 결정적 역할을 할까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"코사인법칙 \(c^2 = a^2 + b^2 - 2ab\cos C\)의 부호를 \(+2ab\cos C\)로 헷갈리거나 완전제곱식 \((a-b)^2\)와 혼동함"</em>: 특히 \(C\)가 둔각이면 길이가 커져야 하는데 식에 마이너스(\(-\))가 보여서 직관과 충돌한다고 느낌. → <strong>처방</strong>: <strong>"각 \(C\)가 둔각이면 \(\cos C &lt; 0\)이므로 \(-2ab\cos C\) 전체가 양수(+)로 변해 \(a^2 + b^2\)에 더해진다!"</strong>를 특수각 3종(\(C = 60^\circ, 90^\circ, 120^\circ\))으로 즉시 대입 검증시킨다: \(C = 0^\circ\)로 접으면 \(c^2 = a^2+b^2-2ab = (a-b)^2\)(\(c=|a-b|\)), \(C = 180^\circ\)로 펼치면 \(c^2 = a^2+b^2+2ab = (a+b)^2\)(\(c=a+b\))가 되어 삼각형 부등식 양 끝과 완벽히 일치함을 보여주면 부호는 평생 안 틀린다!
+          ② <em>"변형식 \(b^2 = a^2 + c^2 - 2ac\cos B\)에서 이항 실수나 대변-대각 짝짓기 오류"</em>: 좌변에 \(b^2\)을 쓰고 우변 코사인에 \(\cos A\)나 \(\cos C\)를 적는 실수. → <strong>처방</strong>: <strong>"양 끝 맞춤 법칙(좌변에 혼자 서 있는 변 \(b\)와 우변 맨 끝 각 \(B\)가 반드시 마주보는 한 쌍!)"</strong>을 색깔 분필로 묶어 각인시킨다.
+          ③ <em>"좌변의 제곱(\(c^2\))을 구해 놓고 루트(\(\sqrt{\;\;}\))를 안 씌워 그대로 답으로 적음"</em>: 계산이 길어지다 보니 \(c^2 = 19\)에서 멈춰 \(c = 19\)로 쓰는 빈출 실수. → <strong>처방</strong>: 식을 쓸 때 항상 왼쪽 끝에 \(c^2 = \dots\)를 생략하지 않고 적고, 마지막 줄에 화살표(\(\implies c = \sqrt{19}\))와 '가장 긴 변 &lt; 나머지 두 변의 합' 크기 어림 검산을 습관화시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 두 개의 자(또는 팔)로 \(90^\circ\) 직각을 만든 뒤, 경첩(끼인각 \(C\))을 조였다 폈다 하며 대변 \(c\)가 줄어들고 늘어나는 모습을 시연 → [2단계] <strong>"코사인법칙 = 피타고라스 정리 + 각도 보정항(\(-2ab\cos C\))"</strong>이라는 핵심 프레임을 칠판 상단에 크게 적고, \(C = 90^\circ \implies \cos 90^\circ = 0 \implies c^2 = a^2 + b^2\)을 10초 만에 확인 → [3단계] 본문의 수선 내리기 증명(기하적 직관)과 좌표평면 거리 증명(\(b^2 = (a\cos B - c)^2 + (a\sin B - 0)^2 = a^2(\cos^2 B + \sin^2 B) + c^2 - 2ac\cos B\))을 비교 제시한다. 특히 좌표 증명은 예각·직각·둔각을 나눌 필요 없이 <strong>단 2줄</strong>로 모든 각을 동시 증명하는 단위원 정의의 위력을 체감시켜 준다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중2 피타고라스 정리 · 고1 두 점 사이의 거리 · 수학Ⅰ \(\sin^2\theta + \cos^2\theta = 1\) ↔ <strong>[수학Ⅰ 코사인법칙]</strong> ↔ 미적분 삼각함수 덧셈정리(\(\cos(\alpha - \beta)\)를 단위원 위 두 점 사이 거리에 코사인법칙을 적용해 유도!) ↔ 기하 벡터 내적(\(|\vec{a} - \vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 - 2\vec{a}\cdot\vec{b}\)).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          증명을 가르칠 때 예각 그림만 보여주고 지나가면 상위권 학생이 "둔각이면 수선이 밖에 떨어지는데 왜 식이 똑같죠?"라고 질문한다. 이때 좌표 증명 한 줄을 병행하거나, 수선 증명에서 \(B &gt; 90^\circ\)일 때 \(a\cos B &lt; 0\)이므로 \(-a\cos B &gt; 0\)이 되어 연장선 길이와 정확히 일치함을 짚어주라. 서술형에서는 공식 암기 여부보다 "주어진 도형에서 어떤 삼각형에 코사인법칙을 적용할 것인가(보조선 긋기·내접사각형 대각 \(\cos(\pi-\theta)=-\cos\theta\) 연립)"를 평가하는 것이 바람직하다.
+        </li>
+      </ul>
+    </details>
+
+    <h1>응용</h1>
+    <h2>제1 코사인 법칙</h2>
+    다음을 정리합니다.<br>
+    $$\begin{aligned}
+    a \cos B + b \cos A &= \cancel{a} \frac{a^2 + c^2 - b^2}{2 \cancel{a} c} + \cancel{b} \frac{b^2 + c^2 - a^2}{2 \cancel{b} c} \\
+    &= \frac{\cancel{a^2} + c^2 - \cancel{b^2} + \cancel{b^2} + c^2 - \cancel{a^2}}{2c} \\
+    &= \frac{\cancel{2} c^{\cancel{2}}}{\cancel{2}\cancel{c}} = c
+    \end{aligned}$$
+    <blockquote>
+      $$c = a \cos B + b \cos A$$
+    </blockquote>
+
+    <h2>코사인 법칙 변형</h2>
+    <p class="formula-steps">
+      \( \displaystyle \cos B = \frac{a^2 + c^2 - b^2}{2ac} \)<br>
+      \( 2ac \cos B = a^2 + c^2 - b^2 \)<br>
+      \( b^2 = a^2 + c^2 - 2ac \cos B \)
+    </p>
+    <blockquote>
+      $$a^2 = b^2 + c^2 - 2bc \cos A, \qquad b^2 = c^2 + a^2 - 2ca \cos B, \qquad c^2 = a^2 + b^2 - 2ab \cos C$$
+      $$\cos A = \frac{b^2 + c^2 - a^2}{2bc}, \qquad \cos B = \frac{c^2 + a^2 - b^2}{2ca}, \qquad \cos C = \frac{a^2 + b^2 - c^2}{2ab}$$
+    </blockquote>
+
+    <h2>피타고라스 정리의 일반화와 각의 크기(예각 · 직각 · 둔각) 판별</h2>
+    <p>코사인법칙 \(c^2 = a^2 + b^2 - 2ab\cos C\)에서 \(C = 90^\circ\)이면 \(\cos 90^\circ = 0\)이므로 피타고라스 정리 \(c^2 = a^2 + b^2\)이 됩니다. 더 나아가 변형식 \(\displaystyle \cos C = \frac{a^2 + b^2 - c^2}{2ab}\)에서 분모 \(2ab &gt; 0\)이므로, <strong>분자 \(a^2 + b^2 - c^2\)의 부호</strong>만으로 각 \(C\)가 예각·직각·둔각 중 어느 것인지 즉시 판별할 수 있습니다.</p>
+    <table class="striped">
+      <caption>세 변의 길이로 각 \(C\) 및 삼각형의 종류 판별하기</caption>
+      <thead>
+        <tr>
+          <th>변의 제곱 관계</th>
+          <th>\(\cos C\)의 부호</th>
+          <th>각 \(C\)의 크기</th>
+          <th>삼각형의 판별 (단, \(c\)가 가장 긴 변일 때)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(a^2 + b^2 &gt; c^2\)</td>
+          <td>\(\cos C &gt; 0\)</td>
+          <td>\(0^\circ &lt; C &lt; 90^\circ\) (예각)</td>
+          <td><strong>예각삼각형</strong> (최대각이 예각이면 세 각 모두 예각)</td>
+        </tr>
+        <tr>
+          <td>\(a^2 + b^2 = c^2\)</td>
+          <td>\(\cos C = 0\)</td>
+          <td>\(C = 90^\circ\) (직각)</td>
+          <td><strong>직각삼각형</strong> (\(\angle C = 90^\circ\))</td>
+        </tr>
+        <tr>
+          <td>\(a^2 + b^2 &lt; c^2\)</td>
+          <td>\(\cos C &lt; 0\)</td>
+          <td>\(90^\circ &lt; C &lt; 180^\circ\) (둔각)</td>
+          <td><strong>둔각삼각형</strong> (\(\angle C\)가 둔각)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 각의 크기(예각·직각·둔각) 판별과 변형 공식 활용</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "중2 때 '세 변이 \(a, b, c\)(\(c\)가 최장변)일 때 \(a^2 + b^2 &lt; c^2\)이면 둔각삼각형'이라고 배웠다. 코사인법칙 \(\cos C = \frac{a^2 + b^2 - c^2}{2ab}\)를 보면 왜 그 부등식이 성립하는지 한 줄로 설명할 수 있을까?"
+          2) "세 변이 \(3, 5, 7\)인 삼각형에서 어느 각을 먼저 조사해야 이 삼각형이 예각인지 둔각인지 단 한 번에 알 수 있을까? 왜 가장 짧은 변(\(3\))의 대각을 조사하면 안 될까?"
+          3) "사인의 값 \(\sin C\)만으로는 \(C\)가 예각인지 둔각인지 알 수 없지만(\(\sin 60^\circ = \sin 120^\circ\)), 코사인의 값 \(\cos C\)는 왜 \(0^\circ &lt; C &lt; 180^\circ\) 범위에서 각 \(C\)를 단 하나로 유일하게 결정해 줄까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"가장 긴 변이 아닌 임의의 변으로 \(a^2 + b^2 &gt; c^2\)을 확인하고 '예각삼각형!'이라고 단정함"</em>: 예컨대 세 변이 \(3, 5, 7\)일 때 \(5^2 + 7^2 &gt; 3^2\)이므로 \(\angle A\)가 예각일 뿐인데 삼각형 전체가 예각삼각형이라고 착각! → <strong>처방</strong>: "삼각형은 둔각을 최대 1개만 가질 수 있으며, 둔각이 있다면 그것은 <strong>반드시 가장 긴 변과 마주보는 최대각</strong>이다"라는 원칙을 강조한다. 따라서 삼각형 판별은 무조건 <strong>최장변 찾기 → 최장변 대각의 \(\cos\) 부호 확인</strong> 2단계로 고정한다.
+          ② <em>"세 변이 삼각부등식(\(a + b &gt; c\))을 만족하는지 확인하지 않고 코사인법칙만 계산함"</em>: 예컨대 \(2, 3, 6\)에 코사인법칙을 넣으면 \(\cos C = \frac{4+9-36}{12} = -\frac{23}{12} &lt; -1\)이 나오는데, 이를 '둔각삼각형'이라고 오답 처리! → <strong>처방</strong>: \(|\cos C| &lt; 1\) 조건이 곧 <strong>삼각형 결정 조건(\(|a-b| &lt; c &lt; a+b\))</strong>과 대수적으로 동치임을 직접 전개해 보여준다(\(a^2+b^2-c^2 &gt; -2ab \iff (a+b)^2 &gt; c^2 \iff a+b &gt; c\)).
+          ③ <em>"제1 코사인법칙 \(c = a\cos B + b\cos A\)에서 각과 변을 같은 알파벳(\(a\cos A + b\cos B\))으로 오기"</em>: 시각적 대칭에 속아 변과 인접각을 잘못 짝지음. → <strong>처방</strong>: 꼭짓점 \(C\)에서 변 \(AB\)에 수선을 내려 \(AB = BH + HA = a\cos B + b\cos A\)라는 그림자(정사영) 그림으로 5초 만에 직관적 의미를 확인시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] \(0^\circ &lt; \theta &lt; 180^\circ\)에서 \(\sin\theta\) 그래프(대칭 돔 모양 → 같은 값에 각 2개)와 \(\cos\theta\) 그래프(단조감소 → 일대일대응!)를 나란히 판서 → <strong>"\(\cos\)은 예각(+), 직각(0), 둔각(-)을 거짓말 없이 감별하는 리트머스 시험지!"</strong> 비유 제시 → [2단계] 세 변 \((3, 5, 7)\) 예시로 최장변 \(7\)에 대해 \(\cos C = \frac{9+25-49}{30} = -\frac{1}{2} \implies C = 120^\circ\)를 계산해 '둔각 판별 + 정확한 각 크기'를 동시에 구하는 위력을 시연한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중2 피타고라스 정리와 삼각형의 변·각 관계 · 중1 삼각형 결정 조건(\(a+b &gt; c\)) ↔ <strong>[수학Ⅰ 코사인법칙 변형·각 판별]</strong> ↔ 수학Ⅰ 삼각형 넓이(\(\cos C \to \sin C = \sqrt{1-\cos^2 C} \to S = \frac{1}{2}ab\sin C\), 헤론의 공식 유도) ↔ 수능 원에 내접하는 사각형에서 대각 \(\cos(\pi-\theta) = -\cos\theta\)를 활용한 연립 코사인법칙(공통 대각선 길이 등치).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          세 변의 길이가 주어졌을 때 넓이를 구하는 문항에서 헤론의 공식을 기계적으로 암기시키기보다, <strong>SSS → 코사인법칙으로 \(\cos C\) → \(\sin C = \sqrt{1-\cos^2 C}\) → \(S = \frac{1}{2}ab\sin C\)</strong> 흐름을 반드시 먼저 체득시켜라. 특히 내접사각형 \(ABCD\)에서 대각선 \(BD\)를 긋고 \(\triangle ABD\)와 \(\triangle BCD\)에 각각 코사인법칙을 써서 \(\cos C = -\cos A\)로 연립하는 유형은 내신·수능 핵심 변별 문항이므로 반드시 연습시켜야 한다.
+        </li>
+      </ul>
+    </details>
+
+    <h1>사인법칙 vs 코사인법칙 선택 기준</h1>
+    <p>삼각형 활용 문제에서 학생들이 가장 많이 멈칫하는 지점은 "이 문제에 사인법칙을 쓸까, 코사인법칙을 쓸까?"를 고르는 순간입니다. 주어진 조건(변 \(S\), 각 \(A\), 외접원 반지름 \(R\))에 따른 판단 기준은 다음 표로 명쾌하게 정리됩니다.</p>
+    <table class="striped">
+      <caption>주어진 조건에 따른 사인법칙 vs 코사인법칙 선택 판단 기준표</caption>
+      <thead>
+        <tr>
+          <th>주어진 조건</th>
+          <th>기호 유형</th>
+          <th>1순위 선택 법칙</th>
+          <th>핵심 이유 및 풀이 전략</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>두 각과 한 변</strong></td>
+          <td>ASA / AAS</td>
+          <td><strong>사인법칙</strong></td>
+          <td>나머지 한 각을 \(180^\circ\)에서 빼서 즉시 구하면 <strong>한 변과 대각의 쌍</strong>이 완성됨</td>
+        </tr>
+        <tr>
+          <td><strong>두 변과 그중 한 변의 대각</strong></td>
+          <td>SSA</td>
+          <td><strong>사인법칙</strong> (또는 코사인법칙 이차식)</td>
+          <td>마주보는 쌍이 있어 사인법칙으로 다른 각 \(\sin B\) 계산 (단, 둔각 해 2개 가능성 주의!)</td>
+        </tr>
+        <tr>
+          <td><strong>외접원의 반지름 \(R\) 언급</strong></td>
+          <td>\(R\) 포함</td>
+          <td><strong>사인법칙</strong></td>
+          <td>\(2R\)이 직접 등장하는 유일한 공식 (\(\frac{a}{\sin A} = 2R\))</td>
+        </tr>
+        <tr>
+          <td><strong>두 변과 그 끼인각</strong></td>
+          <td>SAS</td>
+          <td><strong>코사인법칙</strong></td>
+          <td>마주보는 쌍이 없으므로 \(c^2 = a^2 + b^2 - 2ab\cos C\)로 대변 \(c\)를 먼저 구함</td>
+        </tr>
+        <tr>
+          <td><strong>세 변의 길이 (또는 변의 비)</strong></td>
+          <td>SSS</td>
+          <td><strong>코사인법칙 (변형)</strong></td>
+          <td>각이 하나도 없으므로 \(\cos A = \frac{b^2+c^2-a^2}{2bc}\)로 원하는 각(보통 최대각)의 코사인값 계산</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>대표 예제: 조건에 맞는 법칙 골라 풀기</h2>
+    <ul>
+      <li><strong>예제 1 (SAS 조건 → 코사인법칙)</strong>: \(\triangle ABC\)에서 \(a = 4,\; b = 5,\; C = 60^\circ\)일 때 변 \(c\)의 길이를 구하시오.<br>
+        → 두 변과 끼인각(SAS)이므로 코사인법칙 적용:
+        $$c^2 = 4^2 + 5^2 - 2 \cdot 4 \cdot 5 \cdot \cos 60^\circ = 16 + 25 - 40 \cdot \frac{1}{2} = 21 \implies c = \sqrt{21}$$
+      </li>
+      <li><strong>예제 2 (SSS 조건 → 코사인법칙 변형 &amp; 최대각 판별)</strong>: \(\triangle ABC\)의 세 변의 길이가 \(a = 3,\; b = 5,\; c = 7\)일 때, 가장 큰 내각의 크기와 외접원의 반지름 \(R\)을 구하시오.<br>
+        → 세 변(SSS)이므로 최장변 \(c = 7\)의 대각 \(C\)에 코사인법칙 변형 적용:
+        $$\cos C = \frac{3^2 + 5^2 - 7^2}{2 \cdot 3 \cdot 5} = \frac{9 + 25 - 49}{30} = -\frac{15}{30} = -\frac{1}{2} \implies C = 120^\circ \text{ (둔각삼각형)}$$
+        → 이어서 대각과 대변 쌍(\(c=7, C=120^\circ\))이 완성되었으므로 <strong>사인법칙으로 바통 터치</strong>:
+        $$2R = \frac{7}{\sin 120^\circ} = \frac{7}{\frac{\sqrt{3}}{2}} = \frac{14}{\sqrt{3}} \implies R = \frac{7\sqrt{3}}{3}$$
+      </li>
+    </ul>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 사인법칙 vs 코사인법칙 선택 판단 기준 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "실전 시험지에는 '사인법칙으로 푸시오', '코사인법칙으로 푸시오'라는 제목이 안 적혀 있다. 도형에 주어진 숫자를 보자마자 3초 안에 어떤 도구를 꺼낼지 결정하는 단 하나의 기준은 무엇일까?"
+          2) "예제 2처럼 처음에는 코사인법칙을 써야 하지만, 중간에 외접원 반지름 \(R\)을 구할 때는 왜 사인법칙으로 갈아타야 할까?"
+          3) "만약 SAS 조건(\(a, b, C\))이 주어졌을 때 무작정 사인법칙 \(\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}\)을 써보면 어떤 일이 벌어질까? (어느 분수에도 분자·분모가 둘 다 알려진 쌍이 없다!)"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"삼각형이 나오면 무조건 사인법칙부터 대입하다가 미지수가 2개 이상 남아 막혀버림"</em>: 조건 유형(SAS·SSS vs AAS·ASA) 분류 없이 습관적으로 식을 세움. → <strong>처방</strong>: 문제 풀이 1단계로 반드시 <strong>"삼각형 대충 그리고 알려진 변·각에 동그라미 표시 → '마주보는 한 쌍(변+대각)'이 있으면 사인, 없으면 코사인!"</strong>이라는 3초 의사결정 규칙을 훈련시킨다.
+          ② <em>"코사인법칙으로 변을 구한 뒤, 다음 각을 구할 때 사인법칙으로 넘어가면서 둔각 가능성을 놓침"</em>: 예컨대 세 변 \(3, 5, 7\)에서 \(C = 120^\circ\)를 먼저 구하지 않고 예각 \(A\)를 먼저 구한 뒤, 사인법칙으로 \(\sin C = \frac{\sqrt{3}}{2}\)을 얻어 \(C = 60^\circ\)로 오답 처리! → <strong>처방</strong>: <strong>"코사인법칙으로 각을 구할 때는 항상 가장 긴 변의 대각(최대각)을 먼저 구하거나, 사인법칙으로 각을 구할 때는 짧은 변의 예각부터 구하라"</strong>는 실전 안전 수칙을 지도한다.
+          ③ <em>"외접원 \(R\)을 구하라고 했는데 코사인법칙으로 각만 구하고 멈춤"</em>: 두 법칙을 별개 단원으로 분절해서 기억. → <strong>처방</strong>: "<strong>코사인법칙으로 한 각을 뚫고(\(\cos C \to \sin C\)), 사인법칙으로 외접원 \(R\)을 마무리하는 콤보(SSS → Cos → Sin → R)</strong>"를 대표 연계 패턴으로 도식화한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 칠판 중앙에 공구함 비유를 그린다: <strong>사인법칙 = '마주보는 쌍(대변–대각) &amp; 외접원 \(R\) 전용 드라이버'</strong>, <strong>코사인법칙 = '세 변(SSS) &amp; 끼인각(SAS) 전용 렌치'</strong> → [2단계] 5개 삼각형 미니 카드(ASA, AAS, SSA, SAS, SSS)를 칠판에 띄우고 학생들에게 3초 만에 "사인!" / "코사인!"을 합창으로 외치게 하는 <strong>'법칙 선택 스피드 퀴즈'</strong>를 3분간 진행(계산 없이 선택만!) → [3단계] 예제 2처럼 코사인법칙과 사인법칙을 이어 쓰는 2단계 연계 문제로 수업의 정점을 찍는다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중1 삼각형 합동 조건(SSS·SAS·ASA) ↔ <strong>[수학Ⅰ 사인·코사인법칙 통합 선택 전략]</strong> ↔ 수능 공통과목 수학Ⅰ 도형(원·삼각형·사각형 결합) 준킬러 문항(원주각으로 각 옮기기 → 코사인법칙으로 변 찾기 → 사인법칙으로 외접원 반지름 구하기).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          단원 마무리 형성평가에서는 계산량이 많은 문제 2개보다, <strong>조건만 다른 6개 삼각형을 제시하고 '첫 단계에 쓸 법칙과 그 이유(1문장)'만 적게 하는 메타인지 평가</strong>가 초보 학습자의 전략적 사고를 기르는 데 훨씬 효과적이다. 부진 학생에게는 위 선택 기준표를 포스트잇 요약 카드로 제공해 풀이 전 반드시 확인하게 하고, 심화 학생에게는 원에 내접하는 사각형이나 각의 이등분선(넓이 합 = 전체 넓이)이 결합된 복합 도형에서 '어느 보조 삼각형에 어느 법칙을 적용할지' 설계하는 과제를 부여하라.
+        </li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

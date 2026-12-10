@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="확률과 통계, 통계, 2022 개정 교육과정, 2028 수능, 이산확률변수, 기댓값, 분산, 이항분포, 큰 수의 법칙, 연속확률변수, 정규분포, 표준정규분포, 이항분포의 정규근사, 표본평균, 중심극한정리, 모평균의 추정, 신뢰구간, 모비율의 추정, 표본비율, 여론조사 표본오차, iseohyun">
+  <meta keywords="확률과 통계, 통계, 2022 개정 교육과정, 모비율의 추정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>3. 통계: 확률과 통계 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 일반 선택 〈확률과 통계〉 · 3. 통계</span>
+      <ul>
+        <li><strong>2028학년도 대입(수능) 출제 위상</strong>: 2028 수능부터 수학 영역 선택과목 체제가 폐지되고, <strong>〈대수〉 · 〈미적분Ⅰ〉 · 〈확률과 통계〉</strong> 3개 일반 선택 과목이 <strong>전 수험생 공통 출제 범위</strong>로 통합된다. 그중 〈확률과 통계〉 3단원 '통계'는 개념 이해와 정형화된 계산이 결합된 핵심 득점원이자 실생활 데이터 문해력의 정점이다.</li>
+        <li><strong>2022 개정 핵심 개편 포인트</strong>: 2015 개정 교육과정에서 제외되었던 <strong>「모비율의 추정(표본비율 \(\hat{p}\)의 분포 및 모비율 \(p\)의 신뢰구간)」</strong>이 2022 개정 교육과정에서 <strong>전격 부활</strong>하여 성취기준 <var>12확통03-06</var>, <var>12확통03-07</var>에 명시되었다. 또한 공학 도구를 활용한 모평균·모비율 추정과 실생활 결과 해석이 강화되었다.</li>
+        <li><strong>선수 단원 연계</strong>: 중1 도수분포표·상대도수 → 중2 경우의 수와 확률 → <a href="/math/middle/3-2.html">중3-2 대푯값과 산포도(평균·분산·표준편차)</a> → 고1 공통수학1 경우의 수(순열·조합) → 확률과 통계 1~2단원(이항정리, 독립시행의 확률) → (보조 이해) <a href="/math/high/calculus1/overview.html">미적분Ⅰ</a> 정적분과 넓이 직관.</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교 통계가 이미 손에 쥐어진 자료를 표와 그래프로 정리하고 평균·표준편차를 계산하는 <strong>기술통계(Descriptive Statistics)</strong>였다면,
+      고등학교 〈확률과 통계〉의 3단원 '통계'는 우연이 지배하는 세계를 수학 함수(확률분포)로 모델링하고,
+      그 모델의 힘을 빌려 전체 모집단의 일부(표본)만 보고도 전체의 참값(모평균·모비율)을 과학적으로 역추적하는 <strong>추론통계(Inferential Statistics)</strong>로의 위대한 도약입니다.
+    </p>
+    <p>
+      이 단원의 네 대주제는 한 줄의 완벽한 논리 사슬로 이어집니다.
+      <strong>① 이산확률변수와 이항분포</strong>에서 '횟수'의 평균·분산과 선형변환 법칙을 확립하면,
+      <strong>② 연속확률변수와 정규분포</strong>에서 종 모양 곡선과 표준화(\(Z\))를 거쳐 큰 이항분포까지 정규분포로 흡수합니다.
+      이어 <strong>③ 표본평균과 모평균의 추정</strong>에서 표본의 크기 \(n\)이 오차를 \(\frac{1}{\sqrt{n}}\)로 줄이는 원리와 신뢰구간을 세운 뒤,
+      마지막 <strong>④ 모비율의 추정(2022 개정 부활!)</strong>에서 이항분포의 정규근사와 추정 논리를 완벽히 결합하여 뉴스 여론조사의 '95% 신뢰수준, 표본오차 \(\pm 3.1\%\text{p}\)'까지 스스로 증명해 냅니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 〈확률과 통계〉 3. 통계 단원 로드맵 및 성취기준</caption>
+      <thead>
+        <tr>
+          <th>대주제</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 공식</th>
+          <th>수능·내신 핵심 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 이산확률변수와 이항분포</strong></td>
+          <td><var>12확통03-01</var><br><var>12확통03-02</var><br><var>12확통03-03</var></td>
+          <td>확률질량함수, \(V(X)=E(X^2)-\{E(X)\}^2\), \(E(aX+b), V(aX+b), \sigma(aX+b)\), \(B(n,p)\) 평균 \(np\)·분산 \(npq\), 큰 수의 법칙</td>
+          <td>\(\sigma(aX+b)=|a|\sigma(X)\) 절댓값 함정, 이항계수 구조에서 \(B(n,p)\) 즉시 간파하기</td>
+        </tr>
+        <tr>
+          <td><strong>2. 연속확률변수와 정규분포</strong></td>
+          <td><var>12확통03-04</var></td>
+          <td>확률밀도함수(\(P(X=a)=0\), 넓이\(=1\)), 정규분포 \(N(m,\sigma^2)\), 표준화 \(Z=\frac{X-m}{\sigma}\), 이항분포 정규근사 \(B(n,p)\approx N(np,npq)\)</td>
+          <td>\(m, \sigma\) 변화에 따른 종 모양 변형, 표준정규분포표 대칭 읽기, \(np \ge 5, nq \ge 5\) 확인</td>
+        </tr>
+        <tr>
+          <td><strong>3. 표본평균과 모평균의 추정</strong></td>
+          <td><var>12확통03-05</var><br><var>12확통03-06</var><br><var>12확통03-07</var></td>
+          <td>복원 임의추출, \(\bar{X}\sim N\!\left(m,\frac{\sigma^2}{n}\right)\), 중심극한정리, 모평균 신뢰구간 \(\bar{x}\pm k\frac{\sigma}{\sqrt{n}}\), 신뢰도 95%의 의미</td>
+          <td>표본크기 \(n\)이 4배일 때 신뢰구간 길이 \(\frac{1}{2}\)배, 95% 신뢰도 오개념 판별</td>
+        </tr>
+        <tr>
+          <td><strong>4. 모비율의 추정 (2022 추가!)</strong></td>
+          <td><var>12확통03-06</var><br><var>12확통03-07</var></td>
+          <td>표본비율 \(\hat{p}=\frac{X}{n}\), 근사분포 \(\hat{p}\sim N\!\left(p,\frac{pq}{n}\right)\), 모비율 신뢰구간 \(\hat{p}\pm k\sqrt{\frac{\hat{p}\hat{q}}{n}}\), 최대표본오차 \(\frac{0.98}{\sqrt{n}}\)</td>
+          <td>근호 안에 \(p\) 대신 \(\hat{p}\) 쓰는 이유, \(\hat{p}\hat{q}\le \frac{1}{4}\) 상한, 여론조사 \(\pm 3.1\%\text{p}\) 해석</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 확률분포: 이산확률변수와 이항분포 -->
+    <!-- ===================================================================== -->
+    <h1>확률분포: 이산확률변수와 이항분포</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12확통03-01</var> <var>12확통03-02</var> <var>12확통03-03</var></span>
+      <ul>
+        <li><strong>중3-2 대푯값과 산포도</strong>: 편차\(=(\text{변량})-(\text{평균})\), 편차의 총합은 항상 \(0\), 분산\(=\)편차 제곱의 평균, 표준편차\(=\sqrt{\text{분산}}\).</li>
+        <li><strong>확률과 통계 1단원 이항정리</strong>: \((a+b)^n = \sum_{r=0}^{n} {}_{n}\mathrm{C}_{r} a^r b^{n-r}\) — 이항분포 확률 합이 \(1\)임과 평균·분산 유도의 핵심 엔진!</li>
+        <li><strong>확률과 통계 2단원 독립시행의 확률</strong>: 한 번의 시행에서 사건 \(A\)가 일어날 확률이 \(p\)일 때, \(n\)번 독립 반복하여 \(r\)번 일어날 확률은 \({}_{n}\mathrm{C}_{r} p^r (1-p)^{n-r}\).</li>
+      </ul>
+    </div>
+
+    <h2>확률변수와 이산확률변수의 확률질량함수(PMF)</h2>
+    <p>
+      동전을 \(2\)번 던지는 시행의 표본공간은 \(S = \{\text{HH}, \text{HT}, \text{TH}, \text{TT}\}\)입니다.
+      문자 기호 그대로는 평균을 내거나 그래프를 그리기 어렵습니다. 그래서 표본공간의 각 결과에 '앞면이 나온 횟수'라는 실수를 하나씩 붙여 주면
+      \(\text{TT} \mapsto 0\), \(\text{HT}, \text{TH} \mapsto 1\), \(\text{HH} \mapsto 2\)가 됩니다.
+      이처럼 <strong>표본공간 \(S\)의 각 원소에 단 하나의 실수를 대응시키는 함수 \(X: S \to \mathbb{R}\)</strong>를 <strong>확률변수(Random Variable)</strong>라고 합니다.
+    </p>
+    <p>
+      이름에 '변수'가 들어가지만 수학적 본질은 '함수'이며, 시행을 해 보기 전까지는 어떤 값이 나올지 확정되지 않는다는 점이 핵심입니다.
+      관례상 <strong>확률변수 자체는 대문자 \(X, Y, Z\)</strong>로 쓰고, 그 확률변수가 실제로 취할 수 있는 <strong>구체적인 실숫값은 소문자 \(x_1, x_2, \dots, x_n\)</strong>으로 엄격히 구별합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>이산확률변수 vs 연속확률변수 핵심 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>이산확률변수 (Discrete RV)</th>
+          <th>연속확률변수 (Continuous RV)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>취하는 값의 성질</strong></td>
+          <td>유한개이거나 자연수처럼 하나씩 셀 수 있는 값 (띄엄띄엄 떨어짐)</td>
+          <td>어떤 실수 구간 \([\alpha, \beta]\)의 모든 실수 값 (끊김 없이 이어짐)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 예시</strong></td>
+          <td>동전 앞면 횟수, 불량품 개수, 주사위 눈의 합, 당첨 제비 개수</td>
+          <td>학생의 키·몸무게, 전구의 수명, 통학 시간, 시험 점수(근사)</td>
+        </tr>
+        <tr>
+          <td><strong>확률 표현 함수</strong></td>
+          <td><strong>확률질량함수(PMF)</strong>: \(p_i = P(X = x_i)\)</td>
+          <td><strong>확률밀도함수(PDF)</strong>: \(y = f(x)\) (곡선 아래 넓이)</td>
+        </tr>
+        <tr>
+          <td><strong>한 점의 확률 \(P(X=a)\)</strong></td>
+          <td>\(0\)보다 클 수 있음 (막대의 높이 자체가 확률)</td>
+          <td><strong>항상 \(0\)</strong> (구간의 넓이로만 확률을 정의)</td>
+        </tr>
+        <tr>
+          <td><strong>전체 합 = 1</strong></td>
+          <td>시그마 합 \(\sum_{i=1}^{n} p_i = 1\)</td>
+          <td>곡선 아래 전체 넓이 \(\int_{\alpha}^{\beta} f(x)\,dx = 1\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>확률질량함수(PMF)의 정의와 3대 기본 성질</strong>
+      이산확률변수 \(X\)가 취하는 값이 \(x_1, x_2, \dots, x_n\)이고, 각 값을 취할 확률이 \(P(X = x_i) = p_i\) (\(i = 1, 2, \dots, n\))일 때,
+      \(x_i\)와 \(p_i\)의 대응 관계를 \(X\)의 <strong>확률분포</strong>라 하고 함수 \(P(X = x_i) = p_i\)를 <strong>확률질량함수(Probability Mass Function)</strong>라 한다.
+      <ol>
+        <li><strong>확률의 비음성 및 상한</strong>: \(0 \le p_i \le 1\) (\(i = 1, 2, \dots, n\))</li>
+        <li><strong>확률의 총합은 1</strong>: \(p_1 + p_2 + \cdots + p_n = \displaystyle\sum_{i=1}^{n} p_i = 1\)</li>
+        <li><strong>구간 확률은 해당 점 확률의 합</strong>: \(P(x_i \le X \le x_j) = p_i + p_{i+1} + \cdots + p_j = \displaystyle\sum_{k=i}^{j} p_k\) (\(1 \le i \le j \le n\))</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 확률질량함수 작성과 미정계수 결정</strong>
+      <p>흰 공 \(3\)개와 검은 공 \(4\)개가 들어 있는 주머니에서 임의로 \(3\)개의 공을 동시에 꺼낼 때, 나오는 흰 공의 개수를 확률변수 \(X\)라 하자.</p>
+      <ol>
+        <li><strong>\(X\)가 취할 수 있는 값과 확률질량함수</strong>:
+          전체 \(7\)개에서 \(3\)개를 뽑는 경우의 수는 \({}_{7}\mathrm{C}_{3} = 35\).
+          흰 공은 \(0, 1, 2, 3\)개 나올 수 있으므로 확률질량함수는
+          $$ P(X = x) = \frac{{}_{3}\mathrm{C}_{x} \cdot {}_{4}\mathrm{C}_{3-x}}{{}_{7}\mathrm{C}_{3}} \quad (x = 0, 1, 2, 3) $$
+        </li>
+        <li><strong>확률분포표 완성 및 총합 검산</strong>:
+          <ul>
+            <li>\(P(X=0) = \frac{1 \times 4}{35} = \frac{4}{35}\), \(\quad P(X=1) = \frac{3 \times 6}{35} = \frac{18}{35}\)</li>
+            <li>\(P(X=2) = \frac{3 \times 4}{35} = \frac{12}{35}\), \(\quad P(X=3) = \frac{1 \times 1}{35} = \frac{1}{35}\)</li>
+            <li>검산: \(\frac{4 + 18 + 12 + 1}{35} = \frac{35}{35} = 1\) (완벽 일치!)</li>
+          </ul>
+        </li>
+        <li><strong>구간 확률</strong>: 흰 공이 \(2\)개 이상 나올 확률은
+          $$ P(X \ge 2) = P(X=2) + P(X=3) = \frac{12}{35} + \frac{1}{35} = \mathbf{\frac{13}{35}} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>이산확률변수의 기댓값(평균), 분산, 표준편차와 선형변환</h2>
+    <p>
+      중학교 3학년에서 배운 도수분포표의 평균은 각 계급값에 <strong>상대도수</strong>를 곱해 모두 더한 값이었습니다.
+      이제 상대도수를 <strong>확률 \(p_i\)</strong>로 바꾸기만 하면, 이산확률변수의 <strong>기댓값(Expected Value, 평균)</strong>이 됩니다.
+      물리학에 비유하면 수직선 위의 점 \(x_i\)에 질량 \(p_i\)짜리 추를 매달았을 때 저울이 수평을 이루는 <strong>무게중심</strong>이 바로 기댓값 \(E(X)\)이며,
+      추들이 무게중심에서 평균적으로 얼마나 멀리 흩어져 있는지를 재는 지표가 <strong>분산 \(V(X)\)</strong>과 <strong>표준편차 \(\sigma(X)\)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>이산확률변수의 기댓값 · 분산 · 표준편차 핵심 공식</strong>
+      확률변수 \(X\)의 확률질량함수가 \(P(X = x_i) = p_i\) (\(i = 1, 2, \dots, n\))일 때:
+      <ul>
+        <li><strong>기댓값(평균)</strong>:
+          $$ E(X) = m = \sum_{i=1}^{n} x_i p_i = x_1 p_1 + x_2 p_2 + \cdots + x_n p_n $$
+        </li>
+        <li><strong>분산의 정의</strong> (편차 제곱의 기댓값):
+          $$ V(X) = E\!\left((X - m)^2\right) = \sum_{i=1}^{n} (x_i - m)^2 p_i $$
+        </li>
+        <li><strong>분산의 실전 계산 공식 (제곱의 평균 \(-\) 평균의 제곱)</strong>:
+          $$ V(X) = E(X^2) - \{E(X)\}^2 = \sum_{i=1}^{n} x_i^2 p_i - m^2 $$
+          <em>(수능 단골 역변형: \(E(X^2) = V(X) + \{E(X)\}^2\) — 분산과 평균만 알면 제곱의 기댓값을 즉시 구한다!)</em>
+        </li>
+        <li><strong>표준편차</strong> (분산의 양의 제곱근, 원래 변수 \(X\)와 단위가 일치):
+          $$ \sigma(X) = \sqrt{V(X)} \ge 0 $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 1-1 · 분산의 간편 공식 \(V(X) = E(X^2) - \{E(X)\}^2\) 유도</strong>
+      \(E(X) = m\), \(\sum_{i=1}^{n} p_i = 1\), \(\sum_{i=1}^{n} x_i p_i = m\)임을 이용하여 분산의 정의를 전개한다.
+      $$ \begin{aligned}
+      V(X) &= \sum_{i=1}^{n} (x_i - m)^2 p_i \\
+           &= \sum_{i=1}^{n} (x_i^2 - 2mx_i + m^2) p_i \\
+           &= \sum_{i=1}^{n} x_i^2 p_i - 2m \sum_{i=1}^{n} x_i p_i + m^2 \sum_{i=1}^{n} p_i \\
+           &= E(X^2) - 2m \cdot m + m^2 \cdot 1 \\
+           &= E(X^2) - m^2 = E(X^2) - \{E(X)\}^2 \quad \blacksquare
+      \end{aligned} $$
+      <em>핵심 의의:</em> 평균 \(m\)이 분수(예: \(\frac{9}{7}\))로 떨어질 때 정의식 \(\sum (x_i - \frac{9}{7})^2 p_i\)은 계산이 지옥이 되지만, \(E(X^2) - \{E(X)\}^2\)을 쓰면 깔끔한 정수 제곱 \(x_i^2\)의 합으로 실수 없이 계산할 수 있다.
+    </div>
+
+    <h3>확률변수의 선형변환 \(Y = aX + b\)</h3>
+    <p>
+      시험 점수가 너무 낮아 전교생의 점수를 \(2\)배로 늘린 뒤 \(10\)점을 더해 주었다고 상상해 봅시다(\(Y = 2X + 10\)).
+      모든 점수를 일괄적으로 \(+10\)점 평행이동시키면 평균도 정확히 \(+10\)점 올라가지만, 학생들 사이의 점수 격차(흩어진 정도)는 전혀 변하지 않습니다.
+      반면 모든 점수를 \(2\)배(\(a\)배)로 잡아 늘리면 평균도 \(2\)배, 표준편차도 \(2\)배가 되고, 편차를 <strong>제곱</strong>해서 만드는 분산은 \(2^2 = 4\)배(\(a^2\)배)로 커집니다!
+      만약 \(a\)가 음수(\(a &lt; 0\), 예: \(Y = -2X + 10\))라면 분포가 좌우로 뒤집힐 뿐 퍼진 폭은 여전히 양수 \(|-2| = 2\)배입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>선형변환 \(aX + b\)의 평균 · 분산 · 표준편차 (임의의 상수 \(a, b\), 단 \(a \neq 0\))</strong>
+      $$ E(aX + b) = a E(X) + b $$
+      $$ V(aX + b) = a^2 V(X) $$
+      $$ \sigma(aX + b) = |a| \sigma(X) $$
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 1-2 · \(E(aX+b)\), \(V(aX+b)\), \(\sigma(aX+b)\)의 엄밀한 유도</strong>
+      \(X\)의 평균을 \(m = E(X)\)라 두고, \(Y = aX + b\)가 취하는 값을 \(y_i = ax_i + b\) (확률은 그대로 \(p_i\))라 하자.
+      <ol>
+        <li><strong>평균 \(E(aX+b)\)</strong>:
+          $$ E(aX+b) = \sum_{i=1}^{n} (ax_i + b) p_i = a\sum_{i=1}^{n} x_i p_i + b\sum_{i=1}^{n} p_i = aE(X) + b \cdot 1 = aE(X) + b $$
+        </li>
+        <li><strong>분산 \(V(aX+b)\)</strong>:
+          새로운 편차는 \(y_i - E(Y) = (ax_i + b) - (am + b) = a(x_i - m)\)이므로 상수 \(b\)가 완벽히 소거된다!
+          $$ V(aX+b) = \sum_{i=1}^{n} \{a(x_i - m)\}^2 p_i = a^2 \sum_{i=1}^{n} (x_i - m)^2 p_i = a^2 V(X) $$
+        </li>
+        <li><strong>표준편차 \(\sigma(aX+b)\)</strong>:
+          임의의 실수 \(a\)에 대해 \(\sqrt{a^2} = |a|\) (중3 제곱근 성질!)이므로:
+          $$ \sigma(aX+b) = \sqrt{V(aX+b)} = \sqrt{a^2 V(X)} = \sqrt{a^2}\sqrt{V(X)} = |a|\sigma(X) \quad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>내신·수능 최다 실수 경보 3종!</strong>
+      <ul>
+        <li><strong>함정 ① 음수 계수 절댓값 누락</strong>: \(\sigma(X) = 4\)일 때 \(\sigma(-3X + 5)\)는 \(-12\)가 아니라 <strong>\(|-3| \times 4 = 12\)</strong>이다! 표준편차와 분산은 절대 음수가 될 수 없다.</li>
+        <li><strong>함정 ② \(V(aX + b)\)에 상수 \(b\)를 더하는 실수</strong>: \(V(3X + 10) \neq 9V(X) + 10\). 상수 \(b\)는 평행이동일 뿐 퍼짐 정도를 바꾸지 않으므로 분산·표준편차 계산에서 <strong>완전히 사라진다</strong>.</li>
+        <li><strong>함정 ③ \(E(X^2)\)와 \(\{E(X)\}^2\) 혼동</strong>: \(E(X^2) = \{E(X)\}^2\)은 \(V(X) = 0\)인 상수 변수일 때만 성립한다. 일반적으로 \(V(X) \ge 0\)이므로 언제나 <strong>\(E(X^2) \ge \{E(X)\}^2\)</strong>이다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 분산 계산, 선형변환, 그리고 공정 게임의 기댓값</strong>
+      <p>확률변수 \(X\)의 확률분포가 다음과 같을 때, \(E(X), V(X), \sigma(X)\)와 \(Y = -5X + 12\)의 평균·분산·표준편차를 구하시오.</p>
+      <table class="striped">
+        <thead>
+          <tr><th>\(X\)</th><th>\(0\)</th><th>\(1\)</th><th>\(2\)</th><th>\(3\)</th><th>합계</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>\(P(X=x)\)</td><td>\(\frac{1}{8}\)</td><td>\(\frac{3}{8}\)</td><td>\(a\)</td><td>\(\frac{1}{8}\)</td><td>\(1\)</td></tr>
+        </tbody>
+      </table>
+      <ol>
+        <li><strong>미지수 \(a\) 구하기</strong>: 확률 총합 \(= 1 \implies \frac{1}{8} + \frac{3}{8} + a + \frac{1}{8} = 1 \implies \mathbf{a = \frac{3}{8}}\).</li>
+        <li><strong>기댓값 \(E(X)\)</strong>:
+          $$ E(X) = 0\cdot\frac{1}{8} + 1\cdot\frac{3}{8} + 2\cdot\frac{3}{8} + 3\cdot\frac{1}{8} = \frac{0 + 3 + 6 + 3}{8} = \frac{12}{8} = \mathbf{\frac{3}{2}} $$
+        </li>
+        <li><strong>제곱의 기댓값 \(E(X^2)\) 및 분산 \(V(X)\)</strong>:
+          $$ E(X^2) = 0^2\cdot\frac{1}{8} + 1^2\cdot\frac{3}{8} + 2^2\cdot\frac{3}{8} + 3^2\cdot\frac{1}{8} = \frac{0 + 3 + 12 + 9}{8} = \frac{24}{8} = 3 $$
+          $$ V(X) = E(X^2) - \{E(X)\}^2 = 3 - \left(\frac{3}{2}\right)^2 = 3 - \frac{9}{4} = \mathbf{\frac{3}{4}}, \qquad \sigma(X) = \sqrt{\frac{3}{4}} = \mathbf{\frac{\sqrt{3}}{2}} $$
+        </li>
+        <li><strong>선형변환 \(Y = -5X + 12\)</strong>:
+          <ul>
+            <li>\(E(Y) = -5 E(X) + 12 = -5\cdot\frac{3}{2} + 12 = \mathbf{\frac{9}{2}}\)</li>
+            <li>\(V(Y) = (-5)^2 V(X) = 25 \cdot \frac{3}{4} = \mathbf{\frac{75}{4}}\)</li>
+            <li>\(\sigma(Y) = |-5|\sigma(X) = 5 \cdot \frac{\sqrt{3}}{2} = \mathbf{\frac{5\sqrt{3}}{2}}\) <em>(부호 양수 확인!)</em></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 이산확률변수의 정체성, 분산 간편 공식과 선형변환(\(|a|\) 함정)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "1등 상금 10만 원(확률 \(\frac{1}{100}\)), 2등 상금 1만 원(확률 \(\frac{1}{10}\)), 꽝 0원인 복권이 있습니다. 이 복권 가격이 2,500원이라면 사는 게 이득일까요, 손해일까요?", "우리 반 수학 시험 점수를 전원 10점씩 올려 주면 반 평균은 10점 오르는데, 1등과 꼴찌의 격차(표준편차)도 커질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"기댓값 \(E(X)\)는 실제로 나올 가능성이 가장 높은 값(최빈값)이다"</strong>: 주사위 눈의 기댓값은 \(3.5\)인데 주사위에 \(3.5\)라는 면은 아예 존재하지 않음을 바로 짚어 주어, 기댓값은 '한 번 던져 나오는 값'이 아니라 '수없이 반복했을 때의 장기 평균(무게중심)'임을 각인시킵니다. ② <strong>"\(\sigma(-2X+3) = -2\sigma(X)\)"</strong>: 중3에서 배운 \(\sqrt{a^2} = |a|\)를 판서 한쪽에 크게 소환하고, 표준편차는 '평균으로부터의 평균 거리'이므로 음수 거리가 존재할 수 없음을 강조합니다. ③ <strong>"\(E(X^2) = \{E(X)\}^2\)"</strong>: \(X \in \{-1, 1\}\) (각 확률 \(\frac{1}{2}\)) 반례로 \(E(X)=0\)이지만 \(E(X^2)=1\)임을 3초 만에 보여 주면 오개념이 즉시 해소됩니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 수직선 자(Ruler) 위에 동전을 쌓는 '시소(무게중심) 모델'로 시작합니다. 자 전체를 오른쪽으로 \(b\)만큼 밀면(\(+b\)) 무게중심도 \(b\)만큼 이동하지만 동전 간격(분산)은 불변이고, 고무줄 자를 \(a\)배 늘리면(\(\times a\)) 간격도 \(|a|\)배, 간격 제곱인 분산은 \(a^2\)배가 됨을 몸동작으로 시연하세요. 판서는 <code>정의식 V(X)=E((X-m)²) → 간편식 E(X²)-{E(X)}² → 역변형 E(X²)=V(X)+{E(X)}²</code>의 3단 박스로 정리합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3-2 산포도 단원의 '변량 \(x_i\)에 상수 곱하고 더하기'가 확률분포 언어로 일반화된 것입니다. 여기서 증명한 선형변환 공식은 2단원 <strong>정규분포 표준화(\(Z = \frac{1}{\sigma}X - \frac{m}{\sigma}\))</strong>와 4단원 <strong>표본비율(\(\hat{p} = \frac{1}{n}X\))</strong>의 평균·분산 유도에 그대로 쓰이는 전 단원 최강의 만능 열쇠입니다!</li>
+        <li><strong>수업·평가 주의점</strong>: 단순 계산 반복 대신 \(E(X)\)와 \(V(X)\)가 주어졌을 때 \(E(2X^2 - 3X + 1) = 2E(X^2) - 3E(X) + 1\)처럼 기댓값의 선형성과 \(E(X^2)=V(X)+\{E(X)\}^2\)을 결합하는 문항, 또는 "같은 기댓값을 가진 두 투자안 A, B 중 어느 쪽이 위험(표준편차)이 적은가?" 같은 의사결정형 수행평가를 활용하면 교육과정 취지에 완벽히 부합합니다.</li>
+      </ul>
+    </details>
+
+    <h2>이항분포 \(B(n, p)\)와 평균·분산의 유도</h2>
+    <p>
+      한 번의 시행에서 결과가 '성공(사건 \(A\) 발생, 확률 \(p\))' 아니면 '실패(여사건 \(A^c\), 확률 \(q = 1 - p\))' 딱 두 가지뿐인 시행을 <strong>베르누이 시행(Bernoulli Trial)</strong>이라 합니다.
+      예를 들어 자유투 성공 여부, 제품 양품/불량품 판정, 객관식 찍기 정답 여부, 동전 앞면/뒷면 등이 모두 베르누이 시행입니다.
+      이러한 시행을 매번 동일한 확률 \(p\)로 <strong>\(n\)회 독립 반복</strong>했을 때 사건 \(A\)가 일어나는 <strong>성공 횟수 \(X\)</strong>가 따르는 확률분포가 바로 <strong>이항분포(Binomial Distribution)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>이항분포 \(B(n, p)\)의 정의와 평균 · 분산 · 표준편차</strong>
+      한 번의 시행에서 사건 \(A\)가 일어날 확률이 \(p\)(\(0 &lt; p &lt; 1\), \(q = 1-p\))일 때, \(n\)회의 독립시행에서 사건 \(A\)가 일어나는 횟수를 \(X\)라 하면:
+      <ul>
+        <li><strong>기호</strong>: \(X \sim B(n, p)\) <em>(\(B\)는 Binomial의 첫 글자, 순서쌍은 반드시 (시행횟수 \(n\), 성공확률 \(p\))!)</em></li>
+        <li><strong>확률질량함수(PMF)</strong>:
+          $$ P(X = r) = {}_{n}\mathrm{C}_{r} p^r q^{n-r} \quad (r = 0, 1, 2, \dots, n) $$
+          <em>(이항정리에 의해 \(\sum_{r=0}^{n} {}_{n}\mathrm{C}_{r} p^r q^{n-r} = (p + q)^n = 1^n = 1\)!)</em>
+        </li>
+        <li><strong>평균 · 분산 · 표준편차</strong>:
+          $$ E(X) = np, \qquad V(X) = npq, \qquad \sigma(X) = \sqrt{npq} \quad (q = 1 - p) $$
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      주사위를 \(60\)번 던졌을 때 \(1\)의 눈이 나오는 횟수는 직관적으로 \(60 \times \frac{1}{6} = 10\)번쯤 될 것 같습니다(\(E(X) = np\)).
+      그렇다면 분산이 왜 깔끔하게 \(V(X) = npq\)로 떨어질까요? 교과서 표준 대수적 유도(이항정리 + 조합 항등식)와 대학·심화 수준의 직관적 유도(독립 베르누이 합) 두 가지를 모두 확인해 봅시다.
+    </p>
+
+    <div class="proof-box">
+      <strong>증명 1-3 · 이항분포 \(B(n, p)\)의 평균 \(np\) · 분산 \(npq\) 엄밀한 유도</strong>
+      <p><strong>[방법 1 · 교과서 표준 대수적 유도 — 조합 흡수항등식 활용]</strong></p>
+      핵심 조합 항등식 두 가지를 먼저 확인한다 (\(n \ge 2\)):
+      $$ r \cdot {}_{n}\mathrm{C}_{r} = r \cdot \frac{n!}{r!(n-r)!} = n \cdot \frac{(n-1)!}{(r-1)!\{(n-1)-(r-1)\}!} = n \cdot {}_{n-1}\mathrm{C}_{r-1} \quad (r \ge 1) $$
+      $$ r(r-1) \cdot {}_{n}\mathrm{C}_{r} = n(n-1) \cdot {}_{n-2}\mathrm{C}_{r-2} \quad (r \ge 2) $$
+      <ol>
+        <li><strong>평균 \(E(X) = np\)</strong>: \(r = 0\)인 항은 \(0\)이므로 \(r = 1\)부터 합산하고 \(k = r - 1\)로 치환한다.
+          $$ \begin{aligned}
+          E(X) &= \sum_{r=0}^{n} r \cdot {}_{n}\mathrm{C}_{r} p^r q^{n-r} = \sum_{r=1}^{n} n \cdot {}_{n-1}\mathrm{C}_{r-1} p^r q^{n-r} \\
+               &= np \sum_{r=1}^{n} {}_{n-1}\mathrm{C}_{r-1} p^{r-1} q^{(n-1)-(r-1)} \\
+               &= np \sum_{k=0}^{n-1} {}_{n-1}\mathrm{C}_{k} p^{k} q^{(n-1)-k} = np (p + q)^{n-1} = np \cdot 1^{n-1} = \mathbf{np}
+          \end{aligned} $$
+        </li>
+        <li><strong>계승모멘트 \(E(X(X-1)) = n(n-1)p^2\)</strong>: \(r=0, 1\)인 항은 \(0\)이므로 \(r=2\)부터 합산하고 \(j = r - 2\)로 치환한다.
+          $$ \begin{aligned}
+          E(X(X-1)) &= \sum_{r=2}^{n} r(r-1) {}_{n}\mathrm{C}_{r} p^r q^{n-r} = n(n-1)p^2 \sum_{r=2}^{n} {}_{n-2}\mathrm{C}_{r-2} p^{r-2} q^{(n-2)-(r-2)} \\
+                    &= n(n-1)p^2 \sum_{j=0}^{n-2} {}_{n-2}\mathrm{C}_{j} p^j q^{(n-2)-j} = n(n-1)p^2 (p+q)^{n-2} = \mathbf{n(n-1)p^2}
+          \end{aligned} $$
+        </li>
+        <li><strong>분산 \(V(X) = npq\)</strong>: \(X^2 = X(X-1) + X\)이므로 \(E(X^2) = E(X(X-1)) + E(X) = n(n-1)p^2 + np\). 따라서:
+          $$ \begin{aligned}
+          V(X) &= E(X^2) - \{E(X)\}^2 = \{n(n-1)p^2 + np\} - (np)^2 \\
+               &= n^2 p^2 - np^2 + np - n^2 p^2 = np(1 - p) = \mathbf{npq} \quad \blacksquare
+          \end{aligned} $$
+        </li>
+      </ol>
+      <p><strong>[방법 2 · 초간결 직관 유도 — 독립 베르누이 변수의 합]</strong></p>
+      \(i\)번째 시행에서 성공하면 \(1\), 실패하면 \(0\)인 지시확률변수 \(X_i \sim B(1, p)\)를 잡으면 \(X = X_1 + X_2 + \cdots + X_n\)이다.
+      단일 시행의 평균은 \(E(X_i) = 0\cdot q + 1\cdot p = p\), 분산은 \(V(X_i) = E(X_i^2) - \{E(X_i)\}^2 = p - p^2 = p(1-p) = pq\)이다.
+      \(X_1, \dots, X_n\)이 서로 독립이므로 평균과 분산이 그대로 더해져 \(E(X) = np\), \(V(X) = npq\)가 1초 만에 설명된다!
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 이항분포 역추적과 수능형 식 판독</strong>
+      <p>확률변수 \(X\)가 이항분포 \(B(n, p)\)를 따르고 \(E(X) = 12\), \(V(X) = 8\)일 때, 다음을 구하시오.</p>
+      <ol>
+        <li><strong>\(n\)과 \(p\)의 값</strong>:
+          \(E(X) = np = 12\), \(V(X) = npq = 8\)이므로 변변 나누면
+          $$ q = \frac{V(X)}{E(X)} = \frac{8}{12} = \frac{2}{3} \implies \mathbf{p = 1 - q = \frac{1}{3}} $$
+          \(np = n \cdot \frac{1}{3} = 12 \implies \mathbf{n = 36}\). 즉 \(X \sim B\!\left(36, \frac{1}{3}\right)\).
+        </li>
+        <li><strong>\(E(X^2)\) 및 시그마 식 해석</strong>:
+          \(E(X^2) = V(X) + \{E(X)\}^2 = 8 + 12^2 = \mathbf{152}\).
+          따라서 수능에서 자주 등장하는 시그마 표현
+          $$ \sum_{r=0}^{36} r^2 \cdot {}_{36}\mathrm{C}_{r} \left(\frac{1}{3}\right)^r \left(\frac{2}{3}\right)^{36-r} $$
+          를 보자마자 "아, \(X \sim B\!\left(36, \frac{1}{3}\right)\)의 \(E(X^2)\)를 묻는구나!" 하고 곧바로 \(\mathbf{152}\)를 도출할 수 있다!
+        </li>
+      </ol>
+    </div>
+
+    <h2>큰 수의 법칙 (Law of Large Numbers)</h2>
+    <p>
+      2단원 '확률'에서 우리는 주사위를 던져 \(1\)의 눈이 나올 <strong>수학적 확률</strong>이 \(\frac{1}{6}\)이라고 배웠습니다.
+      그런데 실제로 주사위를 \(6\)번 던져 보면 \(1\)의 눈이 \(0\)번 나올 수도, \(3\)번 나올 수도 있습니다.
+      그렇다면 수학적 확률 \(p\)와 실제 실험에서 얻는 <strong>상대도수(통계적 확률) \(\frac{X}{n}\)</strong>는 어떤 관계일까요?
+      그 둘을 단단히 묶어 주는 통계학의 근본 정리가 바로 야코프 베르누이가 증명한 <strong>큰 수의 법칙</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>큰 수의 법칙 (Law of Large Numbers)</strong>
+      한 번의 시행에서 사건 \(A\)가 일어날 확률이 \(p\)일 때, \(n\)회의 독립시행에서 사건 \(A\)가 일어나는 횟수 \(X \sim B(n, p)\)에 대하여
+      아무리 작은 양수 \(h &gt; 0\)를 택하더라도 다음이 성립한다:
+      $$ \lim_{n \to \infty} P\!\left(\left|\frac{X}{n} - p\right| &lt; h\right) = 1 $$
+      <em>즉, 시행 횟수 \(n\)이 한없이 커지면 상대도수 \(\frac{X}{n}\)가 수학적 확률 \(p\)에 한없이 가까워질 확률이 \(1\)에 수렴한다.</em>
+    </div>
+
+    <div class="proof-box">
+      <strong>직관적 통찰 · 왜 \(\frac{X}{n}\)은 \(p\)로 수렴하는가? (4단원 모비율 추정의 복선!)</strong>
+      상대도수 \(\frac{X}{n}\)에 선형변환 공식을 적용해 보자 (\(a = \frac{1}{n}, b = 0\)):
+      $$ E\!\left(\frac{X}{n}\right) = \frac{1}{n}E(X) = \frac{np}{n} = p, \qquad V\!\left(\frac{X}{n}\right) = \frac{1}{n^2}V(X) = \frac{npq}{n^2} = \frac{pq}{n} $$
+      시행 횟수 \(n\)이 커질수록 평균은 언제나 \(p\)에 고정된 채, <strong>분산 \(\frac{pq}{n}\)이 \(0\)으로 쪼그라든다!</strong>
+      분산이 \(0\)에 한없이 가까워지므로 \(\frac{X}{n}\)의 값들이 평균 \(p\) 주변으로 점점 빽빽하게 모여들게 된다.
+      <em>(이 상대도수 \(\frac{X}{n}\)가 바로 4단원에서 배우는 <strong>표본비율 \(\hat{p}\)</strong> 그 자체이다!)</em>
+    </div>
+
+    <div class="warn-box">
+      <strong>큰 수의 법칙 최다 오개념 — 도박사의 오류 (Gambler's Fallacy)!</strong>
+      <ul>
+        <li><strong>잘못된 믿음</strong>: "공정한 동전을 10번 던져 10번 연속 앞면이 나왔다. 큰 수의 법칙에 따라 결국 앞·뒤가 반반이 되어야 하므로 11번째에는 뒷면이 나올 확률이 훨씬 높다!"</li>
+        <li><strong>진실</strong>: <strong>절대 아니다!</strong> 동전에는 기억력이 없다(독립시행). 11번째에 뒷면이 나올 확률은 여전히 정확히 \(\frac{1}{2}\)이다.</li>
+        <li><strong>큰 수의 법칙의 진짜 메커니즘</strong>: 앞선 10번의 '앞면 쏠림(+10회)'을 미래의 뒷면이 보상(상쇄)해 주는 것이 아니라, 앞으로 10,000번을 더 던져 앞면 5,000번·뒷면 5,000번쯤 나오면 전체 상대도수가 \(\frac{5010}{10010} \approx 0.5005\)로 <strong>초기 오차가 거대한 분모 \(n\)에 희석(압도)되어 비율이 \(0.5\)로 수렴</strong>하는 것이다! (실제로 앞면 횟수와 뒷면 횟수의 절대 차이 \(|X - np|\)는 \(n\)이 커질수록 오히려 \(\sqrt{n}\)에 비례해 커진다!)</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 이항분포 \(B(n,p)\) 판별·유도 및 큰 수의 법칙(도박사의 오류 처방)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "자유투 성공률이 70%인 농구선수가 100번을 던질 때 성공 횟수 \(X\)의 확률분포표를 손으로 그려서 평균과 분산을 구하려면 몇 칸짜리 표를 그려야 할까요?(101칸!) 표를 그리지 않고도 1초 만에 평균과 분산을 구하는 비결이 있을까요?", "동전이 10번 연속 앞면이 나왔습니다. 11번째에 뒷면에 전 재산을 걸어야 할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>비복원 추출(초기하분포)을 이항분포로 착각</strong>: "흰 공 3개, 검은 공 4개 중 3개를 <em>동시에</em> 꺼낼 때 흰 공 개수 \(X\)"에 무턱대고 \(B\!\left(3, \frac{3}{7}\right)\)을 적용해 \(V(X)=3\cdot\frac{3}{7}\cdot\frac{4}{7}\)이라고 오답을 씁니다! 반드시 <strong>"매 시행마다 확률 \(p\)가 변하지 않는 독립(복원)시행인가?"</strong>를 체크리스트 1번으로 확인시키세요. ② <strong>확률분포표를 보지 않고 시그마 합으로 된 수능 문항에서 \(B(n,p)\)를 못 읽음</strong>: \(\sum_{r=0}^{n} r^2 {}_{n}\mathrm{C}_{r} p^r q^{n-r}\) 패턴을 보고 \({}_{n}\mathrm{C}_{r} p^r q^{n-r}\)에 형광펜 네모를 치고 "이 덩어리가 \(P(X=r)\)이다!"라고 번역하는 훈련을 3문제 연속 시켜 주세요. ③ <strong>도박사의 오류</strong>: "큰 수의 법칙은 '오차 상쇄의 법칙'이 아니라 '분모 희석의 법칙'"이라는 한 문장으로 정리해 주면 평생 잊지 않습니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: \(E(X)=np\), \(V(X)=npq\) 유도 시, 교과서의 \(r\cdot {}_{n}\mathrm{C}_{r} = n\cdot {}_{n-1}\mathrm{C}_{r-1}\) 대수 유도를 먼저 정석으로 보여 준 뒤, 칠판 오른편에 "\(n=1\)일 때 동전 1개: 평균 \(p\), 분산 \(pq\) → 똑같은 독립 동전 \(n\)개 합치면 평균 \(np\), 분산 \(npq\)!"라는 직관 요약 도식을 나란히 띄워 두면 상위권과 중하위권 모두 완벽히 납득합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 1단원 이항정리와 2단원 독립시행의 확률이 이항분포로 하나로 합쳐집니다. 후속으로 2단원 말미의 <strong>이항분포의 정규근사 \(B(n,p) \approx N(np, npq)\)</strong>로 직결되며, 큰 수의 법칙에서 본 \(\frac{X}{n}\)의 분산 \(\frac{pq}{n}\)은 4단원 <strong>모비율의 추정(표본비율 \(\hat{p}\))</strong>의 출발점이 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 큰 수의 법칙은 증명 과정(체비쇼프 부등식)이 교육과정 외이므로, 공학 도구(엑셀·파이썬·AlgeoMath)로 주사위/동전 모의실험을 \(n = 10 \to 100 \to 1000 \to 10000\)회로 늘려 가며 상대도수 꺾은선 그래프가 수평선 \(y = p\)로 수렴하는 장면을 직접 눈으로 관찰하게 하는 1차시 탐구 활동이 매우 효과적입니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 연속확률변수와 정규분포 -->
+    <!-- ===================================================================== -->
+    <h1>연속확률변수와 정규분포</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12확통03-04</var></span>
+      <ul>
+        <li><strong>중1 히스토그램과 도수분포다각형</strong>: 계급의 폭을 점점 좁히고 자료 수를 무한히 늘리면 상대도수 히스토그램의 윗면이 매끄러운 곡선으로 수렴하며, 전체 막대 넓이의 합은 항상 \(1\)이다.</li>
+        <li><strong>미적분Ⅰ 정적분과 넓이(직관 연결)</strong>: \(f(x) \ge 0\)일 때 구간 \([a, b]\)에서 곡선 \(y=f(x)\)와 \(x\)축 사이의 넓이는 \(\int_a^b f(x)\,dx\)이다. (단, 2022 〈확률과 통계〉에서는 직선·삼각형·사다리꼴 넓이 또는 표준정규분포표로 확률을 구하므로 복잡한 초월함수 적분은 요구하지 않는다.)</li>
+        <li><strong>앞 단원 연결</strong>: 선형변환 \(E(aX+b), V(aX+b)\)와 이항분포 \(B(n, p)\)의 평균 \(np\)·분산 \(npq\).</li>
+      </ul>
+    </div>
+
+    <h2>연속확률변수와 확률밀도함수(PDF)</h2>
+    <p>
+      버스 정류장에 도착해 \(0\)분에서 \(10\)분 사이에 오는 버스를 기다리는 시간 \(X\)를 생각해 봅시다.
+      기다리는 시간은 \(3.141592\cdots\)분처럼 구간 \([0, 10]\) 안의 <strong>무수히 많은 실수 값</strong>을 모두 취할 수 있습니다.
+      그렇다면 버스를 <em>정확히 소수점 아래 끝까지</em> 딱 \(3.000000\cdots\)분 기다릴 확률은 얼마일까요?
+      무한히 많은 점 중 단 한 점에 맞을 확률은 \(0\)입니다! 즉 연속확률변수에서는 특정 한 점의 확률이 아니라 <strong>'구간 \([a, b]\)에 속할 확률'을 곡선 아래의 넓이</strong>로 정의합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>확률밀도함수(PDF)의 정의와 3대 성질</strong>
+      구간 \([\alpha, \beta]\)의 모든 실수 값을 취하는 연속확률변수 \(X\)에 대하여 정의된 함수 \(y = f(x)\)가 다음 3가지 성질을 만족할 때, \(f(x)\)를 \(X\)의 <strong>확률밀도함수(Probability Density Function)</strong>라 한다.
+      <ol>
+        <li><strong>비음성</strong>: 구간 \([\alpha, \beta]\)의 모든 \(x\)에 대하여 \(f(x) \ge 0\)</li>
+        <li><strong>전체 넓이 \(= 1\)</strong>: 곡선 \(y = f(x)\)와 \(x\)축 및 두 직선 \(x = \alpha,\; x = \beta\)로 둘러싸인 부분의 넓이는 \(1\)이다.
+          $$ P(\alpha \le X \le \beta) = \int_{\alpha}^{\beta} f(x)\,dx = 1 $$
+        </li>
+        <li><strong>구간 확률 \(=\) 넓이</strong>: 임의의 \(a, b\) (\(\alpha \le a \le b \le \beta\))에 대하여 확률 \(P(a \le X \le b)\)는 곡선 \(y=f(x)\)와 \(x\)축, \(x=a,\; x=b\)로 둘러싸인 넓이와 같다.
+          $$ P(a \le X \le b) = \int_{a}^{b} f(x)\,dx $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>연속확률변수 핵심 성질 &amp; 단골 O/X 함정 2가지!</strong>
+      <ul>
+        <li><strong>성질 ① 한 점의 확률은 \(0\) (\(P(X = a) = 0\))</strong>: 직선 \(x = a\) 위의 세로 선분은 가로 폭이 \(0\)이므로 넓이도 \(0\)이다. 따라서 연속확률변수에서는 <strong>등호의 유무가 확률을 전혀 바꾸지 않는다!</strong>
+          $$ P(a \le X \le b) = P(a &lt; X \le b) = P(a \le X &lt; b) = P(a &lt; X &lt; b) $$
+          <em>(주의: 이산확률변수에서는 \(P(X \le 3)\)과 \(P(X &lt; 3)\)이 완전히 다르므로 절대 혼동 금지!)</em>
+        </li>
+        <li><strong>성질 ② \(f(x) &gt; 1\)이어도 전혀 문제없다!</strong>: 학생들은 흔히 "\(f(x)\)도 확률이니까 \(0 \le f(x) \le 1\)이어야 한다"고 착각한다. 하지만 \(f(x)\)는 확률이 아니라 <strong>확률 밀도(단위 길이당 확률)</strong>이다! 예를 들어 구간 \(\left[0, \frac{1}{2}\right]\)에서 \(f(x) = 2\)인 직사각형은 가로 \(\frac{1}{2} \times\) 세로 \(2 = 1\)이므로 완벽한 확률밀도함수다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 삼각형 모양 확률밀도함수의 미정계수와 구간 확률</strong>
+      <p>구간 \([0, 4]\)에서 정의된 연속확률변수 \(X\)의 확률밀도함수가 \(f(x) = kx\) (\(0 \le x \le 4\))일 때, 상수 \(k\)와 \(P(1 \le X \le 3)\)을 구하시오.</p>
+      <ol>
+        <li><strong>전체 넓이 \(= 1\) 이용</strong>: \(y = kx\)는 원점 \((0,0)\)과 점 \((4, 4k)\)를 잇는 직선이므로 밑변 \(4\), 높이 \(4k\)인 직각삼각형을 이룬다.
+          $$ \frac{1}{2} \times 4 \times 4k = 8k = 1 \implies \mathbf{k = \frac{1}{8}} $$
+        </li>
+        <li><strong>구간 \([1, 3]\)의 넓이 (사다리꼴 넓이 공식)</strong>: \(f(1) = \frac{1}{8}\), \(f(3) = \frac{3}{8}\), 높이(구간 길이) \(= 3 - 1 = 2\)이므로:
+          $$ P(1 \le X \le 3) = \frac{1}{2}\left(\frac{1}{8} + \frac{3}{8}\right) \times 2 = \mathbf{\frac{1}{2}} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>정규분포 \(N(m, \sigma^2)\)의 뜻과 종 모양 곡선의 성질</h2>
+    <p>
+      자연 현상과 사회 현상에서 측정되는 수많은 연속 자료 — 성인의 신장, 시험 점수, 공장 제품의 미세한 길이 오차, 농작물의 무게 — 의 히스토그램을 그려 보면 놀랍게도 대부분 평균 주변에 가장 많이 몰려 있고 양옆으로 갈수록 부드럽게 낮아지는 좌우 대칭의 <strong>종 모양(Bell Curve)</strong>을 띱니다.
+      가우스(Gauss)가 천체 관측 오차를 연구하며 확립한 이 분포를 <strong>정규분포(Normal Distribution)</strong>라 하며, 기호로 <strong>\(N(m, \sigma^2)\)</strong>이라 씁니다.
+      <em>(주의: 두 번째 자리는 표준편차 \(\sigma\)가 아니라 <strong>분산 \(\sigma^2\)</strong>을 적는다! 예: 표준편차가 \(3\)이면 \(N(50, 3^2)\) 또는 \(N(50, 9)\)!)</em>
+    </p>
+
+    <div class="formula-box">
+      <strong>정규분포 \(N(m, \sigma^2)\)의 확률밀도함수와 5대 핵심 성질</strong>
+      실수 전체의 집합 \((-\infty, \infty)\)에서 평균이 \(m\), 표준편차가 \(\sigma\)(\(\sigma &gt; 0\))인 정규분포의 확률밀도함수는 다음과 같다 (교과서 참고용, 암기·직접적분 불필요):
+      $$ f(x) = \frac{1}{\sqrt{2\pi}\sigma} e^{-\frac{(x-m)^2}{2\sigma^2}} $$
+      <ol>
+        <li><strong>대칭성과 최댓값</strong>: 직선 \(x = m\)에 대하여 좌우 대칭인 종 모양 곡선이며, \(x = m\)에서 최댓값 \(\dfrac{1}{\sqrt{2\pi}\sigma}\)를 갖는다.</li>
+        <li><strong>점근선과 전체 넓이</strong>: \(x\)축을 점근선으로 가지며(\(f(x) &gt; 0\)), 곡선과 \(x\)축 사이의 전체 넓이는 \(1\)이다. 대칭성에 의해 \(P(X \le m) = P(X \ge m) = 0.5\).</li>
+        <li><strong>평균 \(m\)의 역할 (\(\sigma\) 일정)</strong>: 곡선의 모양(폭과 높이)은 그대로 유지된 채, 대칭축의 위치만 좌우로 <strong>평행이동</strong>한다.</li>
+        <li><strong>표준편차 \(\sigma\)의 역할 (\(m\) 일정)</strong>: 전체 넓이가 항상 \(1\)로 보존되어야 하므로,
+          <ul>
+            <li><strong>\(\sigma\)가 작을수록</strong> 자료가 평균에 밀집 → 가운데가 <strong>높고 뾰족</strong>해진다!</li>
+            <li><strong>\(\sigma\)가 클수록</strong> 자료가 넓게 흩어짐 → 가운데가 <strong>낮고 넓게 퍼진다</strong>!</li>
+          </ul>
+        </li>
+        <li><strong>경험적 법칙 (68-95-99.7 법칙)</strong>: 어떤 정규분포이든 평균에서 \(\pm 1\sigma\) 이내에 약 \(68.3\%\), \(\pm 2\sigma\) 이내에 약 \(95.4\%\), \(\pm 3\sigma\) 이내에 약 \(99.7\%\)의 자료가 들어간다.</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 670 275" width="670" height="275" role="img" aria-label="정규분포에서 평균 m과 표준편차 sigma 변화에 따른 곡선 비교">
+        <rect x="0" y="0" width="670" height="275" rx="6" fill="#ffffff" />
+        <text x="335" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="#1a202c">정규분포 N(m, σ²)의 모수 변화에 따른 확률밀도함수 곡선 비교</text>
+
+        <!-- Left Panel: m changes, sigma=1 fixed -->
+        <rect x="14" y="34" width="314" height="226" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+        <text x="171" y="54" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">(가) σ 일정(σ = 1), 평균 m만 변화 → 평행이동</text>
+        <!-- x-axis left -->
+        <line x1="25" y1="210" x2="318" y2="210" stroke="#2d3748" stroke-width="1.6" />
+        <polygon points="318,210 311,206 311,214" fill="#2d3748" />
+        <text x="321" y="214" font-size="11" fill="#2d3748">x</text>
+        <!-- symmetry dashed lines: m=-1 (x=126.5), m=0 (x=155.5), m=2 (x=213.5) -->
+        <line x1="126.5" y1="92" x2="126.5" y2="210" stroke="#2f855a" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="155.5" y1="92" x2="155.5" y2="210" stroke="#2b6cb0" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="213.5" y1="92" x2="213.5" y2="210" stroke="#c53030" stroke-width="1" stroke-dasharray="3,3" />
+        <!-- exact curves left -->
+        <polyline fill="none" stroke="#2f855a" stroke-width="2.2"
+          points="25.0,209.7 30.8,209.5 36.6,209.1 42.4,208.3 48.2,207.0 54.0,204.9 59.8,201.8 65.6,197.2 71.4,191.0 77.2,182.7 83.0,172.4 88.8,160.3 94.6,146.8 100.4,132.8 106.2,119.4 112.0,107.9 117.8,99.4 123.6,94.9 129.4,94.9 135.2,99.4 141.0,107.9 146.8,119.4 152.6,132.8 158.4,146.8 164.2,160.3 170.0,172.4 175.8,182.7 181.6,191.0 187.4,197.2 193.2,201.8 199.0,204.9 204.8,207.0 210.6,208.3 216.4,209.1 222.2,209.5 228.0,209.7 233.8,209.9 239.6,209.9 245.4,210.0 251.2,210.0 257.0,210.0 262.8,210.0 268.6,210.0 274.4,210.0 280.2,210.0 286.0,210.0 291.8,210.0 297.6,210.0 303.4,210.0 309.2,210.0 315.0,210.0" />
+        <polyline fill="none" stroke="#2b6cb0" stroke-width="2.4"
+          points="25.0,210.0 30.8,210.0 36.6,210.0 42.4,209.9 48.2,209.9 54.0,209.7 59.8,209.5 65.6,209.1 71.4,208.3 77.2,207.0 83.0,204.9 88.8,201.8 94.6,197.2 100.4,191.0 106.2,182.7 112.0,172.4 117.8,160.3 123.6,146.8 129.4,132.8 135.2,119.4 141.0,107.9 146.8,99.4 152.6,94.9 158.4,94.9 164.2,99.4 170.0,107.9 175.8,119.4 181.6,132.8 187.4,146.8 193.2,160.3 199.0,172.4 204.8,182.7 210.6,191.0 216.4,197.2 222.2,201.8 228.0,204.9 233.8,207.0 239.6,208.3 245.4,209.1 251.2,209.5 257.0,209.7 262.8,209.9 268.6,209.9 274.4,210.0 280.2,210.0 286.0,210.0 291.8,210.0 297.6,210.0 303.4,210.0 309.2,210.0 315.0,210.0" />
+        <polyline fill="none" stroke="#c53030" stroke-width="2.2"
+          points="25.0,210.0 30.8,210.0 36.6,210.0 42.4,210.0 48.2,210.0 54.0,210.0 59.8,210.0 65.6,210.0 71.4,210.0 77.2,210.0 83.0,210.0 88.8,210.0 94.6,210.0 100.4,209.9 106.2,209.9 112.0,209.7 117.8,209.5 123.6,209.1 129.4,208.3 135.2,207.0 141.0,204.9 146.8,201.8 152.6,197.2 158.4,191.0 164.2,182.7 170.0,172.4 175.8,160.3 181.6,146.8 187.4,132.8 193.2,119.4 199.0,107.9 204.8,99.4 210.6,94.9 216.4,94.9 222.2,99.4 228.0,107.9 233.8,119.4 239.6,132.8 245.4,146.8 251.2,160.3 257.0,172.4 262.8,182.7 268.6,191.0 274.4,197.2 280.2,201.8 286.0,204.9 291.8,207.0 297.6,208.3 303.4,209.1 309.2,209.5 315.0,209.7" />
+        <!-- labels left -->
+        <text x="120" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="#2f855a">m=-1</text>
+        <text x="160" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="#2b6cb0">m=0</text>
+        <text x="218" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">m=2</text>
+        <text x="126.5" y="226" font-size="11" text-anchor="middle" fill="#2f855a">-1</text>
+        <text x="155.5" y="226" font-size="11" font-weight="700" text-anchor="middle" fill="#2b6cb0">0</text>
+        <text x="213.5" y="226" font-size="11" text-anchor="middle" fill="#c53030">2</text>
+        <text x="171" y="248" font-size="11" text-anchor="middle" fill="#4a5568">모양(폭·높이) 동일, 대칭축만 좌우 이동</text>
+
+        <!-- Right Panel: m=0 fixed, sigma changes -->
+        <rect x="342" y="34" width="314" height="226" rx="6" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1.2" />
+        <text x="499" y="54" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">(나) m = 0 고정, 표준편차 σ만 변화 → 모양 변형</text>
+        <!-- x-axis right -->
+        <line x1="355" y1="210" x2="648" y2="210" stroke="#2d3748" stroke-width="1.6" />
+        <polygon points="648,210 641,206 641,214" fill="#2d3748" />
+        <text x="651" y="214" font-size="11" fill="#2d3748">x</text>
+        <line x1="500" y1="66" x2="500" y2="210" stroke="#718096" stroke-width="1" stroke-dasharray="3,3" />
+        <!-- exact curves right -->
+        <polyline fill="none" stroke="#c53030" stroke-width="2.3"
+          points="355.0,210.0 360.8,210.0 366.6,210.0 372.4,210.0 378.2,210.0 384.0,210.0 389.8,210.0 395.6,210.0 401.4,210.0 407.2,210.0 413.0,210.0 418.8,210.0 424.6,209.9 430.4,209.8 436.2,209.4 442.0,208.4 447.8,206.4 453.6,202.2 459.4,194.6 465.2,182.4 471.0,164.7 476.8,142.0 482.6,116.9 488.4,93.4 494.2,76.5 500.0,70.4 505.8,76.5 511.6,93.4 517.4,116.9 523.2,142.0 529.0,164.7 534.8,182.4 540.6,194.6 546.4,202.2 552.2,206.4 558.0,208.4 563.8,209.4 569.6,209.8 575.4,209.9 581.2,210.0 587.0,210.0 592.8,210.0 598.6,210.0 604.4,210.0 610.2,210.0 616.0,210.0 621.8,210.0 627.6,210.0 633.4,210.0 639.2,210.0 645.0,210.0" />
+        <polyline fill="none" stroke="#2b6cb0" stroke-width="2.3"
+          points="355.0,210.0 360.8,210.0 366.6,210.0 372.4,210.0 378.2,209.9 384.0,209.9 389.8,209.8 395.6,209.6 401.4,209.2 407.2,208.7 413.0,207.8 418.8,206.5 424.6,204.6 430.4,201.9 436.2,198.2 442.0,193.4 447.8,187.4 453.6,180.3 459.4,172.1 465.2,163.2 471.0,154.1 476.8,145.4 482.6,137.6 488.4,131.5 494.2,127.6 500.0,126.2 505.8,127.6 511.6,131.5 517.4,137.6 523.2,145.4 529.0,154.1 534.8,163.2 540.6,172.1 546.4,180.3 552.2,187.4 558.0,193.4 563.8,198.2 569.6,201.9 575.4,204.6 581.2,206.5 587.0,207.8 592.8,208.7 598.6,209.2 604.4,209.6 610.2,209.8 616.0,209.9 621.8,209.9 627.6,210.0 633.4,210.0 639.2,210.0 645.0,210.0" />
+        <polyline fill="none" stroke="#2f855a" stroke-width="2.3"
+          points="355.0,208.0 360.8,207.4 366.6,206.7 372.4,205.9 378.2,204.9 384.0,203.7 389.8,202.3 395.6,200.8 401.4,199.0 407.2,197.1 413.0,194.9 418.8,192.5 424.6,190.0 430.4,187.3 436.2,184.6 442.0,181.8 447.8,179.0 453.6,176.2 459.4,173.6 465.2,171.1 471.0,168.9 476.8,167.0 482.6,165.5 488.4,164.4 494.2,163.7 500.0,163.5 505.8,163.7 511.6,164.4 517.4,165.5 523.2,167.0 529.0,168.9 534.8,171.1 540.6,173.6 546.4,176.2 552.2,179.0 558.0,181.8 563.8,184.6 569.6,187.3 575.4,190.0 581.2,192.5 587.0,194.9 592.8,197.1 598.6,199.0 604.4,200.8 610.2,202.3 616.0,203.7 621.8,204.9 627.6,205.9 633.4,206.7 639.2,207.4 645.0,208.0" />
+        <!-- labels right -->
+        <text x="536" y="84" font-size="10.5" font-weight="700" fill="#c53030">σ = 0.6 (높고 뾰족)</text>
+        <text x="536" y="130" font-size="10.5" font-weight="700" fill="#2b6cb0">σ = 1.0 (표준)</text>
+        <text x="536" y="176" font-size="10.5" font-weight="700" fill="#2f855a">σ = 1.8 (낮고 넓음)</text>
+        <text x="500" y="226" font-size="11" font-weight="700" text-anchor="middle" fill="#2d3748">m = 0</text>
+        <text x="499" y="248" font-size="11" text-anchor="middle" fill="#4a5568">세 곡선의 전체 넓이는 모두 1로 동일! (최댓값 ∝ 1/σ)</text>
+      </svg>
+      <div class="caption">정규분포 곡선의 모양은 오직 표준편차 σ가 결정하고, 위치는 평균 m이 결정한다. 전체 넓이 1이 보존되므로 σ가 작아질수록 꼭대기가 높아진다.</div>
+    </div>
+
+    <h2>표준정규분포 \(N(0, 1)\)와 표준화 \(Z = \dfrac{X - m}{\sigma}\)</h2>
+    <p>
+      정규분포의 확률밀도함수는 초등함수로 부정적분을 구할 수 없습니다. 게다가 \((m, \sigma)\)의 조합은 무한히 많으므로 모든 정규분포마다 넓이 표를 만들 수도 없습니다.
+      이 문제를 단번에 해결하는 천재적인 아이디어가 바로 <strong>표준화(Standardization)</strong>입니다.
+      어떤 정규분포 \(X \sim N(m, \sigma^2)\)이든 평균 \(m\)을 빼서 중심을 \(0\)으로 옮기고, 표준편차 \(\sigma\)로 나누어 폭을 \(1\)로 맞추면 단 하나의 기준 분포인 <strong>표준정규분포 \(Z \sim N(0, 1)\)</strong>으로 완벽히 포개집니다!
+    </p>
+
+    <div class="proof-box">
+      <strong>증명 2-1 · 표준화 변수 \(Z = \dfrac{X - m}{\sigma}\)가 \(N(0, 1)\)을 따르는 이유</strong>
+      \(X \sim N(m, \sigma^2)\)일 때, 새로운 확률변수 \(Z = \frac{X - m}{\sigma} = \frac{1}{\sigma}X - \frac{m}{\sigma}\)에 선형변환 성질을 적용한다.
+      $$ E(Z) = \frac{1}{\sigma} E(X) - \frac{m}{\sigma} = \frac{m}{\sigma} - \frac{m}{\sigma} = \mathbf{0} $$
+      $$ V(Z) = \left(\frac{1}{\sigma}\right)^2 V(X) = \frac{1}{\sigma^2} \cdot \sigma^2 = \mathbf{1} $$
+      정규분포에 일차 선형변환을 취해도 정규분포가 유지되므로, \(Z \sim N(0, 1)\)이며 다음 등식이 성립한다:
+      $$ P(a \le X \le b) = P\!\left(\frac{a - m}{\sigma} \le Z \le \frac{b - m}{\sigma}\right) \quad \blacksquare $$
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 295" width="660" height="295" role="img" aria-label="표준정규분포 Z ~ N(0,1)의 대칭성과 넓이 읽기 도해">
+        <rect x="0" y="0" width="660" height="295" rx="6" fill="#ffffff" />
+        <text x="330" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="#1a202c">표준정규분포 Z ~ N(0, 1)의 대칭성과 표준정규분포표 넓이 읽기</text>
+
+        <!-- Shaded regions -->
+        <polygon fill="rgba(43,108,176,0.28)" stroke="none"
+          points="330.0,210.0 330.0,70.4 337.8,71.1 345.6,73.1 353.3,76.5 361.1,81.1 368.9,86.8 376.7,93.4 384.4,100.7 392.2,108.6 400.0,116.9 407.8,125.3 415.6,133.8 423.3,142.0 431.1,150.0 438.9,157.6 446.7,164.7 446.7,210.0" />
+        <polygon fill="rgba(197,48,48,0.22)" stroke="none"
+          points="446.7,210.0 446.7,164.7 458.3,174.2 470.0,182.4 481.7,189.1 493.3,194.6 505.0,198.9 516.7,202.2 528.3,204.6 540.0,206.4 551.7,207.6 563.3,208.4 575.0,209.0 586.7,209.4 598.3,209.6 610.0,209.8 610.0,210.0" />
+        <polygon fill="rgba(197,48,48,0.22)" stroke="none"
+          points="50.0,210.0 50.0,209.8 61.7,209.6 73.3,209.4 85.0,209.0 96.7,208.4 108.3,207.6 120.0,206.4 131.7,204.6 143.3,202.2 155.0,198.9 166.7,194.6 178.3,189.1 190.0,182.4 201.7,174.2 213.3,164.7 213.3,210.0" />
+
+        <!-- Vertical landmark lines -->
+        <line x1="330" y1="54" x2="330" y2="210" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="4,3" />
+        <line x1="213.3" y1="164.7" x2="213.3" y2="210" stroke="#c53030" stroke-width="1.5" />
+        <line x1="446.7" y1="164.7" x2="446.7" y2="210" stroke="#2b6cb0" stroke-width="1.5" />
+        <line x1="177.6" y1="189.5" x2="177.6" y2="215" stroke="#2f855a" stroke-width="1.2" stroke-dasharray="2,2" />
+        <line x1="482.4" y1="189.5" x2="482.4" y2="215" stroke="#2f855a" stroke-width="1.2" stroke-dasharray="2,2" />
+        <line x1="129.3" y1="205.0" x2="129.3" y2="215" stroke="#6b46c1" stroke-width="1.2" stroke-dasharray="2,2" />
+        <line x1="530.7" y1="205.0" x2="530.7" y2="215" stroke="#6b46c1" stroke-width="1.2" stroke-dasharray="2,2" />
+
+        <!-- Curve -->
+        <polyline fill="none" stroke="#1e4e8c" stroke-width="2.5"
+          points="50.0,209.8 59.3,209.7 68.7,209.5 78.0,209.3 87.3,208.9 96.7,208.4 106.0,207.8 115.3,206.9 124.7,205.7 134.0,204.2 143.3,202.2 152.7,199.6 162.0,196.5 171.3,192.6 180.7,187.9 190.0,182.4 199.3,176.0 208.7,168.6 218.0,160.5 227.3,151.6 236.7,142.0 246.0,132.1 255.3,121.9 264.7,111.9 274.0,102.3 283.3,93.4 292.7,85.6 302.0,79.1 311.3,74.3 320.7,71.4 330.0,70.4 339.3,71.4 348.7,74.3 358.0,79.1 367.3,85.6 376.7,93.4 386.0,102.3 395.3,111.9 404.7,121.9 414.0,132.1 423.3,142.0 432.7,151.6 442.0,160.5 451.3,168.6 460.7,176.0 470.0,182.4 479.3,187.9 488.7,192.6 498.0,196.5 507.3,199.6 516.7,202.2 526.0,204.2 535.3,205.7 544.7,206.9 554.0,207.8 563.3,208.4 572.7,208.9 582.0,209.3 591.3,209.5 600.7,209.7 610.0,209.8" />
+
+        <!-- x-axis -->
+        <line x1="40" y1="210" x2="625" y2="210" stroke="#222" stroke-width="1.8" />
+        <polygon points="625,210 617,206 617,214" fill="#222" />
+        <text x="633" y="214" font-size="12" font-weight="700" fill="#222">z</text>
+
+        <!-- Axis labels -->
+        <text x="129.3" y="229" font-size="10.5" text-anchor="middle" fill="#6b46c1">-2.58</text>
+        <text x="177.6" y="229" font-size="10.5" text-anchor="middle" fill="#2f855a">-1.96</text>
+        <text x="213.3" y="229" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">-z</text>
+        <text x="330.0" y="229" font-size="12" font-weight="700" text-anchor="middle" fill="#1a202c">0</text>
+        <text x="446.7" y="229" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b6cb0">+z</text>
+        <text x="482.4" y="229" font-size="10.5" text-anchor="middle" fill="#2f855a">+1.96</text>
+        <text x="530.7" y="229" font-size="10.5" text-anchor="middle" fill="#6b46c1">+2.58</text>
+
+        <!-- Callout annotations -->
+        <text x="382" y="152" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">표에서 직접 읽기</text>
+        <text x="382" y="168" font-size="11" text-anchor="middle" fill="#1e4e8c">P(0 ≤ Z ≤ z)</text>
+
+        <text x="538" y="150" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">오른쪽 꼬리 = 0.5 - P(0 ≤ Z ≤ z)</text>
+        <line x1="502" y1="156" x2="480" y2="195" stroke="#c53030" stroke-width="1.2" />
+
+        <text x="130" y="150" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">대칭: P(Z ≤ -z) = P(Z ≥ z)</text>
+        <line x1="158" y1="156" x2="180" y2="195" stroke="#c53030" stroke-width="1.2" />
+
+        <text x="270" y="122" font-size="11" text-anchor="middle" fill="#4a5568">왼쪽 절반 넓이 = 0.5</text>
+        <text x="330" y="48" font-size="11" font-weight="700" text-anchor="middle" fill="#2d3748">대칭축 z = 0</text>
+
+        <!-- Confidence interval brackets at bottom -->
+        <line x1="177.6" y1="248" x2="482.4" y2="248" stroke="#2f855a" stroke-width="2" />
+        <line x1="177.6" y1="243" x2="177.6" y2="253" stroke="#2f855a" stroke-width="2" />
+        <line x1="482.4" y1="243" x2="482.4" y2="253" stroke="#2f855a" stroke-width="2" />
+        <rect x="255" y="238" width="150" height="18" rx="3" fill="#ffffff" />
+        <text x="330" y="251" font-size="11" font-weight="700" text-anchor="middle" fill="#2f855a">P(|Z| ≤ 1.96) = 0.95 (95%)</text>
+
+        <line x1="129.3" y1="274" x2="530.7" y2="274" stroke="#6b46c1" stroke-width="2" />
+        <line x1="129.3" y1="269" x2="129.3" y2="279" stroke="#6b46c1" stroke-width="2" />
+        <line x1="530.7" y1="269" x2="530.7" y2="279" stroke="#6b46c1" stroke-width="2" />
+        <rect x="250" y="264" width="160" height="18" rx="3" fill="#ffffff" />
+        <text x="330" y="277" font-size="11" font-weight="700" text-anchor="middle" fill="#6b46c1">P(|Z| ≤ 2.58) = 0.99 (99%)</text>
+      </svg>
+      <div class="caption">대한민국 교과서 표준정규분포표는 항상 중심 0부터 양수 z까지의 넓이 P(0 ≤ Z ≤ z)를 제공한다. 반쪽 넓이 0.5와 좌우 대칭성을 조합하면 모든 구간 확률을 구할 수 있다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>표준정규분포표 핵심 값 및 4대 구간 확률 계산 공식 (단, \(0 &lt; z_1 &lt; z_2\))</caption>
+      <thead>
+        <tr>
+          <th>구간 유형</th>
+          <th>계산 공식</th>
+          <th>핵심 \(z\) 기준값 (\(P(0 \le Z \le z)\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 대칭 구간</strong></td>
+          <td>\(P(-z \le Z \le 0) = P(0 \le Z \le z)\)<br>\(P(-z \le Z \le z) = 2\,P(0 \le Z \le z)\)</td>
+          <td>\(z = 0.5 \Rightarrow 0.1915\)<br>\(z = 1.0 \Rightarrow 0.3413\) (양쪽 \(\approx 68.3\%\))</td>
+        </tr>
+        <tr>
+          <td><strong>② 한쪽 꼬리</strong></td>
+          <td>\(P(Z \ge z) = P(Z \le -z) = 0.5 - P(0 \le Z \le z)\)</td>
+          <td>\(z = 1.5 \Rightarrow 0.4332\)<br>\(z = 1.645 \Rightarrow 0.4500\) (양쪽 \(90\%\))</td>
+        </tr>
+        <tr>
+          <td><strong>③ 절반 이상 누적</strong></td>
+          <td>\(P(Z \le z) = P(Z \ge -z) = 0.5 + P(0 \le Z \le z)\)</td>
+          <td><strong>\(z = 1.96 \Rightarrow 0.4750\) (양쪽 \(95\%\))</strong><br>\(z = 2.0 \Rightarrow 0.4772\) (양쪽 \(\approx 95.4\%\))</td>
+        </tr>
+        <tr>
+          <td><strong>④ 두 수 사이</strong></td>
+          <td>같은 부호: \(P(z_1 \le Z \le z_2) = P(0 \le Z \le z_2) - P(0 \le Z \le z_1)\) (<strong>빼기</strong>)<br>다른 부호: \(P(-z_1 \le Z \le z_2) = P(0 \le Z \le z_1) + P(0 \le Z \le z_2)\) (<strong>더하기</strong>)</td>
+          <td>\(z = 2.5 \Rightarrow 0.4938\)<br><strong>\(z = 2.58 \Rightarrow 0.4950\) (양쪽 \(99\%\))</strong><br>\(z = 3.0 \Rightarrow 0.4987\) (양쪽 \(\approx 99.7\%\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 표준화를 이용한 상대적 성취도 비교와 합격 최저점(커트라인)</strong>
+      <p>어느 고등학교 수험생 \(1,000\)명의 수학 점수가 정규분포 \(N(70, 8^2)\)을 따를 때, 다음을 구하시오. (단, \(P(0 \le Z \le 1.5) = 0.4332\), \(P(0 \le Z \le 1.65) = 0.4500\)으로 계산한다.)</p>
+      <ol>
+        <li><strong>점수가 \(58\)점 이상 \(82\)점 이하인 학생 수</strong>:
+          $$ P(58 \le X \le 82) = P\!\left(\frac{58-70}{8} \le Z \le \frac{82-70}{8}\right) = P(-1.5 \le Z \le 1.5) = 2 \times 0.4332 = 0.8664 $$
+          따라서 해당 학생 수는 \(1000 \times 0.8664 \approx \mathbf{866\text{명}}\).
+        </li>
+        <li><strong>상위 \(50\)명(상위 \(5\%\)) 안에 들기 위한 최저 점수 \(c\)</strong>:
+          \(P(X \ge c) = 0.05 \iff P\!\left(Z \ge \frac{c - 70}{8}\right) = 0.05\).
+          오른쪽 꼬리가 \(0.05\)이므로 중심에서 \(\frac{c-70}{8}\)까지의 넓이는 \(0.5 - 0.05 = 0.4500\)!
+          표에서 \(P(0 \le Z \le 1.65) = 0.4500\)이므로
+          $$ \frac{c - 70}{8} = 1.65 \implies c = 70 + 8 \times 1.65 = \mathbf{83.2\text{점}} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>이항분포와 정규분포의 관계 (이항분포의 정규근사)</h2>
+    <p>
+      1단원의 이산 세계 대표 주자 <strong>이항분포 \(B(n, p)\)</strong>와 2단원의 연속 세계 대표 주자 <strong>정규분포 \(N(m, \sigma^2)\)</strong>는 전혀 다른 세상에 사는 것처럼 보입니다.
+      그러나 \(B(n, p)\)에서 시행 횟수 \(n\)을 \(5 \to 10 \to 20 \to 50\)으로 점점 키우며 확률 막대그래프를 그려 보면,
+      계단 모양의 막대들이 놀랍게도 매끄러운 <strong>정규분포 종 모양 곡선</strong>에 완벽히 밀착합니다!
+      이를 18세기 수학자 드무아브르(De Moivre)와 라플라스(Laplace)가 증명한 <strong>이항분포의 정규근사</strong>라고 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>이항분포의 정규근사 (드무아브르–라플라스 정리)</strong>
+      확률변수 \(X\)가 이항분포 \(B(n, p)\)를 따를 때, \(n\)이 충분히 크면(실용 기준: <strong>\(np \ge 5\)이고 \(nq \ge 5\)</strong>, 단 \(q = 1 - p\)), \(X\)는 근사적으로 정규분포
+      $$ X \approx N(np,\; npq) $$
+      을 따른다. 즉, 표준화 변수
+      $$ Z = \frac{X - np}{\sqrt{npq}} $$
+      는 근사적으로 표준정규분포 \(N(0, 1)\)을 따른다!
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 285" width="660" height="285" role="img" aria-label="이항분포 B(20, 0.5) 히스토그램과 근사 정규분포 N(10, 5) 곡선 중첩 도해">
+        <rect x="0" y="0" width="660" height="285" rx="6" fill="#ffffff" />
+        <text x="330" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="#1a202c">이항분포의 정규근사: B(20, 0.5) 막대그래프와 N(10, (√5)²) 곡선의 완벽한 밀착</text>
+        <text x="330" y="42" font-size="11.5" text-anchor="middle" fill="#4a5568">조건 확인: np = 20 × 0.5 = 10 ≥ 5, nq = 10 ≥ 5  ⇒  평균 m = 10, 표준편차 σ = √5 ≈ 2.24</text>
+
+        <!-- Horizontal grid lines -->
+        <g stroke="#edf2f7" stroke-width="1">
+          <line x1="65" y1="80" x2="600" y2="80" />
+          <line x1="65" y1="130" x2="600" y2="130" />
+          <line x1="65" y1="180" x2="600" y2="180" />
+        </g>
+
+        <!-- Exact Binomial B(20, 0.5) bars (k=3..17) -->
+        <g fill="rgba(43,108,176,0.28)" stroke="#2b6cb0" stroke-width="1.2">
+          <rect x="88.0" y="229.1" width="29" height="0.9" />
+          <rect x="120.5" y="226.1" width="29" height="3.9" />
+          <rect x="153.0" y="217.4" width="29" height="12.6" />
+          <rect x="185.5" y="198.6" width="29" height="31.4" />
+          <rect x="218.0" y="167.2" width="29" height="62.8" />
+          <rect x="250.5" y="127.9" width="29" height="102.1" />
+          <rect x="283.0" y="93.8" width="29" height="136.2" />
+          <rect x="315.5" y="80.2" width="29" height="149.8" fill="rgba(43,108,176,0.42)" />
+          <rect x="348.0" y="93.8" width="29" height="136.2" />
+          <rect x="380.5" y="127.9" width="29" height="102.1" />
+          <rect x="413.0" y="167.2" width="29" height="62.8" />
+          <rect x="445.5" y="198.6" width="29" height="31.4" />
+          <rect x="478.0" y="217.4" width="29" height="12.6" />
+          <rect x="510.5" y="226.1" width="29" height="3.9" />
+          <rect x="543.0" y="229.1" width="29" height="0.9" />
+        </g>
+
+        <!-- Overlaid exact N(10, 5) curve -->
+        <polyline fill="none" stroke="#c53030" stroke-width="2.6"
+          points="70.0,229.7 78.1,229.6 86.2,229.5 94.4,229.2 102.5,228.9 110.6,228.4 118.8,227.8 126.9,226.9 135.0,225.9 143.1,224.4 151.2,222.6 159.4,220.4 167.5,217.6 175.6,214.1 183.8,210.0 191.9,205.1 200.0,199.4 208.1,192.8 216.2,185.5 224.4,177.3 232.5,168.3 240.6,158.8 248.8,148.8 256.9,138.6 265.0,128.3 273.1,118.4 281.2,108.9 289.4,100.3 297.5,92.8 305.6,86.6 313.8,82.1 321.9,79.3 330.0,78.3 338.1,79.3 346.2,82.1 354.4,86.6 362.5,92.8 370.6,100.3 378.8,108.9 386.9,118.4 395.0,128.3 403.1,138.6 411.2,148.8 419.4,158.8 427.5,168.3 435.6,177.3 443.8,185.5 451.9,192.8 460.0,199.4 468.1,205.1 476.2,210.0 484.4,214.1 492.5,217.6 500.6,220.4 508.8,222.6 516.9,224.4 525.0,225.9 533.1,226.9 541.2,227.8 549.4,228.4 557.5,228.9 565.6,229.2 573.8,229.5 581.9,229.6 590.0,229.7" />
+
+        <!-- Axes -->
+        <line x1="60" y1="230" x2="612" y2="230" stroke="#222" stroke-width="1.8" />
+        <polygon points="612,230 604,226 604,234" fill="#222" />
+        <line x1="65" y1="64" x2="65" y2="230" stroke="#222" stroke-width="1.6" />
+        <polygon points="65,64 61,72 69,72" fill="#222" />
+        <text x="58" y="64" font-size="11" text-anchor="end" fill="#222">P</text>
+        <text x="622" y="234" font-size="12" font-weight="700" fill="#222">k</text>
+
+        <!-- Center axis -->
+        <line x1="330" y1="66" x2="330" y2="230" stroke="#c53030" stroke-width="1.2" stroke-dasharray="4,3" />
+
+        <!-- x-axis ticks -->
+        <g font-size="10.5" text-anchor="middle" fill="#2d3748">
+          <text x="102.5" y="246">3</text>
+          <text x="167.5" y="246">5</text>
+          <text x="232.5" y="246">7</text>
+          <text x="297.5" y="246">9</text>
+          <text x="330.0" y="246" font-weight="700" fill="#c53030">10</text>
+          <text x="362.5" y="246">11</text>
+          <text x="427.5" y="246">13</text>
+          <text x="492.5" y="246">15</text>
+          <text x="557.5" y="246">17</text>
+        </g>
+
+        <!-- Legend box -->
+        <rect x="448" y="64" width="188" height="58" rx="5" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1" />
+        <rect x="458" y="76" width="16" height="11" fill="rgba(43,108,176,0.35)" stroke="#2b6cb0" stroke-width="1.2" />
+        <text x="480" y="85" font-size="11" fill="#1e4e8c">이항분포 B(20, 0.5) 막대</text>
+        <line x1="458" y1="106" x2="474" y2="106" stroke="#c53030" stroke-width="2.6" />
+        <text x="480" y="110" font-size="11" font-weight="700" fill="#c53030">근사 정규분포 N(10, 5)</text>
+
+        <text x="330" y="272" font-size="11" text-anchor="middle" fill="#4a5568">n = 20만 되어도 이산 막대의 윗면이 정규분포 곡선과 거의 완벽하게 일치한다!</text>
+      </svg>
+      <div class="caption">이항분포 B(n, p)에서 np ≥ 5, nq ≥ 5를 만족하면 수많은 조합 계수 합을 직접 계산하는 대신 정규분포 N(np, npq)의 넓이로 간편하고 정확하게 근사할 수 있다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>이항분포 정규근사 주의점!</strong>
+      <ul>
+        <li><strong>한쪽 조건만 크면 안 된다!</strong> \(n = 100\)으로 커 보여도 \(p = 0.01\)이면 \(np = 1 &lt; 5\)이므로 분포가 \(0\) 쪽으로 극심하게 치우쳐 정규근사가 부정확하다. 반드시 <strong>\(np \ge 5\)와 \(nq \ge 5\) 두 조건을 모두</strong> 만족해야 한다.</li>
+        <li><strong>분산 자리에 \(npq\)가 아니라 표준편차 \(\sqrt{npq}\)로 나누기!</strong> \(B(720, \frac{1}{6}) \approx N(120, 100)\)에서 표준화할 때 분모에 \(100\)이 아니라 반드시 \(\sqrt{100} = 10\)을 넣어야 한다.</li>
+        <li><em>(참고 · 연속성 수정)</em> 대학 통계학에서는 이산 구간 \([a, b]\)를 연속 구간 \([a-0.5, b+0.5]\)로 보정하지만, 대한민국 고등학교 교육과정과 수능에서는 연속성 수정 없이 그대로 \(P(a \le X \le b)\)를 표준화한다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-3 · 이항분포의 정규근사 실전 풀이</strong>
+      <p>한 개의 주사위를 \(720\)번 던질 때, \(1\)의 눈이 나오는 횟수 \(X\)가 \(105\)번 이상 \(130\)번 이하일 확률을 구하시오. (단, \(P(0 \le Z \le 1) = 0.3413\), \(P(0 \le Z \le 1.5) = 0.4332\))</p>
+      <ol>
+        <li><strong>이항분포 설정</strong>: 한 번 던져 \(1\)의 눈이 나올 확률 \(p = \frac{1}{6}\), \(q = \frac{5}{6}\)이므로 \(X \sim B\!\left(720, \frac{1}{6}\right)\).</li>
+        <li><strong>평균·분산 계산 및 정규근사 조건 확인</strong>:
+          $$ E(X) = np = 720 \times \frac{1}{6} = 120 \ge 5, \qquad nq = 600 \ge 5 $$
+          $$ V(X) = npq = 120 \times \frac{5}{6} = 100 = 10^2 \implies X \approx N(120, 10^2) $$
+        </li>
+        <li><strong>표준화 및 넓이 계산</strong>:
+          $$ \begin{aligned}
+          P(105 \le X \le 130) &\approx P\!\left(\frac{105 - 120}{10} \le Z \le \frac{130 - 120}{10}\right) = P(-1.5 \le Z \le 1) \\
+          &= P(0 \le Z \le 1.5) + P(0 \le Z \le 1) = 0.4332 + 0.3413 = \mathbf{0.7745}
+          \end{aligned} $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 연속확률변수(\(P(X=a)=0\), \(f(x) &gt; 1\)), 정규분포 표준화, 이항분포 정규근사</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "다트판의 정중앙 수학적 한 점(면적 0)에 정확히 꽂힐 확률은 얼마일까요? 그런데 다트는 어딘가에는 반드시 꽂히잖아요(전체 확률 1)! 모순이 아닌 이유는 무엇일까요?", "A반은 평균 70점·표준편차 10점인데 85점을 받았고, B반은 평균 60점·표준편차 5점인데 72점을 받았습니다. 누가 더 상대적으로 잘 본 시험일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"표준편차 \(\sigma\)가 크면 그래프가 위로 더 높게 솟는다!"</strong>: '\(\sigma\)가 크다 = 크니까 높이도 크다'는 언어 연상 오류입니다! 밀가루 반죽(전체 넓이 1)을 양옆으로 넓게 밀면(\(\sigma\) 증가) 높이가 낮아지고, 가운데로 모으면(\(\sigma\) 감소) 봉우리가 높아진다는 <strong>'밀가루 반죽(넓이=1 보존) 비유'</strong>로 한 번에 교정하세요. ② <strong>표준정규분포표에서 두 \(z\)값의 넓이를 더할지 뺄지 헷갈림</strong>: 공식을 암기시키지 말고, 문제마다 <strong>손톱 크기 종 모양 그림을 먼저 그려 \(0\)을 사이에 끼고 있으면 더하기(+), \(0\)의 같은 편에 있으면 빼기(-)</strong>를 눈으로 확인하는 습관을 강제하세요. ③ <strong>\(N(m, \sigma^2)\)의 두 번째 숫자를 \(\sigma\)로 착각</strong>: \(N(100, 16)\)을 보자마자 칠판에서 \(N(100, 4^2)\)로 고쳐 쓰는 습관을 들이면 분모 실수가 90% 사라집니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 표준화 \(Z = \frac{X - m}{\sigma}\)는 <strong>'국제 환율 환산기(또는 표준점수 변환기)'</strong>로 소개합니다. 원화·달러·엔화(서로 다른 \(m, \sigma\))를 비교하려면 하나의 기준 통화(\(Z \sim N(0,1)\))로 바꿔야 하며, "\(Z = +1.5\)는 평균보다 표준편차 \(1.5\)칸 위에 있다"는 직관적 번역을 반복시켜 주세요. 이항분포 정규근사 차시에는 Galton Board(갈톤 보드, 구슬 떨어뜨리기 시뮬레이터)를 띄워 이산 구슬이 종 모양을 만드는 장면을 보여 주면 몰입도가 폭발합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1 히스토그램의 상대도수 넓이 합 \(= 1\)이 PDF로 완성되었으며, 이 절에서 익힌 표준화와 정규근사는 곧바로 <strong>3단원 표본평균의 분포 \(\bar{X} \sim N(m, \sigma^2/n)\)</strong> 및 <strong>4단원 표본비율의 분포 \(\hat{p} \sim N(p, pq/n)\)</strong>의 직통 토대가 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수능에서 두 정규분포 곡선을 한 좌표평면에 겹쳐 놓고 평균·표준편차 대소와 특정 구간 확률을 비교하는 문항이 최고 빈출입니다. 또한 \(P(X \le a) = P(Y \ge b)\) 꼴은 표준화했을 때 \(z_1 + z_2 = 0\) (대칭!)임을 즉시 이용하는 풀이를 지도하면 시간 단축에 매우 효과적입니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 통계적 추정: 표본평균과 모평균의 추정 -->
+    <!-- ===================================================================== -->
+    <h1>통계적 추정: 표본평균과 모평균의 추정</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12확통03-05</var> <var>12확통03-06</var> <var>12확통03-07</var></span>
+      <ul>
+        <li><strong>앞 단원 핵심 연결</strong>: 정규분포 \(N(m, \sigma^2)\)의 성질, 표준화 \(Z = \frac{X-m}{\sigma} \sim N(0,1)\), 표준정규분포의 양쪽 95% 기준값(\(1.96\))과 99% 기준값(\(2.58\)).</li>
+        <li><strong>이 단원의 대전환</strong>: 1~2단원이 '모집단의 분포를 알 때 표본이 나올 확률'을 구하는 <em>연역(확률)</em>이었다면, 3~4단원은 '뽑힌 표본의 결과를 보고 모르는 모집단의 참값(\(m, p\))을 역추적'하는 <em>귀납(통계적 추정)</em>이다!</li>
+      </ul>
+    </div>
+
+    <h2>모집단과 표본, 전수조사 vs 표본조사, 복원 임의추출</h2>
+    <p>
+      공장에서 하루에 생산되는 스마트폰 배터리 \(100\)만 개의 평균 수명을 알고 싶다고 합시다.
+      \(100\)만 개를 모두 방전시켜 수명을 재 버리면 팔 물건이 하나도 남지 않습니다!
+      또 전국 유권자 \(4,400\)만 명 전원의 지지 후보를 매주 조사하는 것은 천문학적인 시간과 비용이 듭니다.
+      그래서 조사 대상 전체 집단인 <strong>모집단(Population)</strong>에서 일부인 <strong>표본(Sample)</strong>만 뽑아 조사하고, 그 결과를 바탕으로 모집단의 성질을 과학적으로 추론합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>전수조사 vs 표본조사 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>전수조사 (Census)</th>
+          <th>표본조사 (Sample Survey)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>조사 대상</strong></td>
+          <td>모집단 전체의 모든 개체를 빠짐없이 조사</td>
+          <td>모집단에서 추출한 일부(크기 \(n\)인 표본)만 조사</td>
+        </tr>
+        <tr>
+          <td><strong>장점</strong></td>
+          <td>표본오차가 \(0\)이며 모집단의 정확한 참값 파악 가능</td>
+          <td>시간·비용·인력 대폭 절감, <strong>파괴 검사</strong> 가능, 신속한 결과 산출</td>
+        </tr>
+        <tr>
+          <td><strong>단점</strong></td>
+          <td>막대한 비용·시간 소요, 모집단이 무한하거나 파괴 검사일 때 불가능</td>
+          <td>표본 선택에 따른 <strong>표본오차</strong> 필연적 발생 (편향 추출 시 왜곡)</td>
+        </tr>
+        <tr>
+          <td><strong>적합 사례</strong></td>
+          <td>인구주택총조사(5년 주기), 학교 학생 신체검사, 선거 본투표 개표</td>
+          <td>전구·배터리 수명 테스트, 식품 품질·혈액 검사, TV 시청률, 선거 여론조사</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>임의추출과 복원추출의 수학적 역할</h3>
+    <p>
+      표본이 모집단을 편향 없이 대표하려면 모집단의 모든 개체가 뽑힐 확률이 똑같아야 합니다. 이를 <strong>임의추출(Random Sampling)</strong>이라 합니다.
+      이론적 통계학에서는 한 개를 뽑아 값을 기록한 뒤 다시 모집단에 돌려놓고 다음 개체를 뽑는 <strong>복원추출(Sampling with Replacement)</strong>을 기본으로 합니다.
+      복원추출을 해야 추출된 \(n\)개의 확률변수 \(X_1, X_2, \dots, X_n\)이 <strong>서로 독립</strong>이면서 동시에 <strong>모집단과 완전히 동일한 분포</strong>를 따르기 때문입니다(i.i.d. 조건).
+      <em>(실생활에서는 비복원추출을 쓰더라도, 전국 유권자 \(4,400\)만 명 중 \(1,000\)명처럼 모집단 크기가 표본 크기보다 압도적으로 크면 복원추출과 수학적으로 거의 차이가 없다!)</em>
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>모수(상수) vs 표본통계량(확률변수) 기호 완벽 구별표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>모집단의 특성값 (<strong>모수 · 고정된 상수</strong>)</th>
+          <th>표본에서 계산한 값 (<strong>통계량 · 확률변수</strong>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>평균</strong></td>
+          <td>모평균 \(m\) (또는 \(\mu\))</td>
+          <td>표본평균 \(\bar{X} = \dfrac{X_1 + X_2 + \cdots + X_n}{n}\)</td>
+        </tr>
+        <tr>
+          <td><strong>분산</strong></td>
+          <td>모분산 \(\sigma^2\)</td>
+          <td>표본분산 \(S^2 = \dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n} (X_i - \bar{X})^2\) <em>(자유도 \(n-1\)!)</em></td>
+        </tr>
+        <tr>
+          <td><strong>표준편차</strong></td>
+          <td>모표준편차 \(\sigma\)</td>
+          <td>표본표준편차 \(S = \sqrt{S^2}\)</td>
+        </tr>
+        <tr>
+          <td><strong>성격 주의!</strong></td>
+          <td>모집단이 정해지면 단 하나의 <strong>변하지 않는 상수</strong></td>
+          <td>표본을 뽑을 때마다 값이 달라지는 <strong>확률변수</strong>! (관측된 구체 숫자는 소문자 \(\bar{x}, s\))</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <em>(보충 상식 · 표본분산은 왜 \(n\)이 아니라 \(n-1\)로 나누는가?)</em>
+      표본의 편차 \(X_i - \bar{X}\)들은 합이 항상 \(0\)이 되도록 묶여 있어 자유롭게 변할 수 있는 개수가 \(n-1\)개뿐입니다.
+      만약 \(n\)으로 나누면 표본평균 \(\bar{X}\)가 진짜 모평균 \(m\)보다 표본 점들에 더 가깝게 위치하기 때문에 모분산 \(\sigma^2\)을 체계적으로 과소평가하게 됩니다.
+      분모를 \(n-1\)로 살짝 줄여 보정하면 비로소 \(E(S^2) = \sigma^2\)이라는 완벽한 <strong>불편추정량(Unbiased Estimator)</strong>이 됩니다!
+    </p>
+
+    <h2>표본평균 \(\bar{X}\)의 분포와 중심극한정리(CLT)</h2>
+    <p>
+      통계적 추정의 심장부는 단 하나의 깨달음에서 시작됩니다: <strong>"표본평균 \(\bar{X}\)는 고정된 숫자 하나가 아니라, 크기 \(n\)인 표본을 뽑을 때마다 값이 바뀌는 새로운 확률변수다!"</strong>
+      그렇다면 이 확률변수 \(\bar{X}\) 자체의 평균과 분산, 그리고 분포 모양은 원래 모집단 \(X\)와 어떤 관계가 있을까요?
+    </p>
+
+    <div class="formula-box">
+      <strong>표본평균 \(\bar{X}\)의 평균 · 분산 · 표준편차와 중심극한정리</strong>
+      모평균이 \(m\), 모표준편차가 \(\sigma\)인 모집단에서 크기가 \(n\)인 표본을 임의추출(복원추출)할 때, 표본평균 \(\bar{X}\)에 대하여:
+      <ol>
+        <li><strong>평균과 분산 (모집단 분포 모양과 무관하게 항상 성립!)</strong>:
+          $$ E(\bar{X}) = m, \qquad V(\bar{X}) = \frac{\sigma^2}{n}, \qquad \sigma(\bar{X}) = \frac{\sigma}{\sqrt{n}} $$
+        </li>
+        <li><strong>정규 모집단의 표본평균 분포</strong>: 모집단이 정규분포 \(N(m, \sigma^2)\)을 따르면, 표본 크기 \(n\)에 <strong>관계없이</strong> 정확히
+          $$ \bar{X} \sim N\!\left(m,\; \frac{\sigma^2}{n}\right) $$
+        </li>
+        <li><strong>중심극한정리 (Central Limit Theorem, CLT)</strong>: 모집단이 정규분포가 <strong>아니더라도</strong>(심지어 주사위처럼 평평하거나 한쪽으로 치우친 분포여도!), 표본 크기 \(n\)이 충분히 크면(통상 \(n \ge 30\)) 표본평균 \(\bar{X}\)는 근사적으로 정규분포
+          $$ \bar{X} \approx N\!\left(m,\; \frac{\sigma^2}{n}\right) $$
+          을 따른다!
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>검증 및 유도 3-1 · 왜 \(E(\bar{X}) = m\)이고 \(V(\bar{X}) = \dfrac{\sigma^2}{n}\)인가?</strong>
+      <p><strong>[① 작은 모집단 직접 확인]</strong> 숫자 \(\{1, 3, 5\}\)가 적힌 공 3개가 들어 있는 주머니(모집단 \(X\))에서 크기 \(n = 2\)인 표본을 복원추출하자.</p>
+      <ul>
+        <li><strong>모집단 \(X\)</strong>: 각 값의 확률이 \(\frac{1}{3}\)이므로 모평균 \(m = \frac{1+3+5}{3} = \mathbf{3}\), 모분산 \(\sigma^2 = \frac{(-2)^2+0^2+2^2}{3} = \mathbf{\frac{8}{3}}\).</li>
+        <li><strong>크기 \(n=2\)인 모든 표본 9쌍과 표본평균 \(\bar{X}\)</strong>:
+          \((1,1)\!\to\!1\), \((1,3),(3,1)\!\to\!2\), \((1,5),(3,3),(5,1)\!\to\!3\), \((3,5),(5,3)\!\to\!4\), \((5,5)\!\to\!5\).
+          따라서 \(\bar{X}\)의 확률분포는 \(1\left(\frac{1}{9}\right),\; 2\left(\frac{2}{9}\right),\; 3\left(\frac{3}{9}\right),\; 4\left(\frac{2}{9}\right),\; 5\left(\frac{1}{9}\right)\)이다.
+        </li>
+        <li><strong>\(\bar{X}\)의 평균과 분산 계산</strong>:
+          $$ E(\bar{X}) = \frac{1\cdot 1 + 2\cdot 2 + 3\cdot 3 + 4\cdot 2 + 5\cdot 1}{9} = \frac{27}{9} = \mathbf{3} = m $$
+          $$ V(\bar{X}) = \frac{(-2)^2\cdot 1 + (-1)^2\cdot 2 + 0^2\cdot 3 + 1^2\cdot 2 + 2^2\cdot 1}{9} = \frac{12}{9} = \mathbf{\frac{4}{3}} = \frac{8/3}{2} = \frac{\sigma^2}{n} $$
+        </li>
+      </ul>
+      <p><strong>[② 일반 크기 \(n\)에 대한 대수 유도]</strong> 복원추출된 \(X_1, X_2, \dots, X_n\)은 서로 독립이며 모두 \(E(X_i) = m\), \(V(X_i) = \sigma^2\)이므로:</p>
+      $$ E(\bar{X}) = E\!\left(\frac{X_1 + \cdots + X_n}{n}\right) = \frac{1}{n}\left(E(X_1) + \cdots + E(X_n)\right) = \frac{nm}{n} = \mathbf{m} $$
+      $$ V(\bar{X}) = V\!\left(\frac{X_1 + \cdots + X_n}{n}\right) = \frac{1}{n^2}\left(V(X_1) + \cdots + V(X_n)\right) = \frac{n\sigma^2}{n^2} = \mathbf{\frac{\sigma^2}{n}} \quad \blacksquare $$
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 285" width="660" height="285" role="img" aria-label="모집단 분포와 표본 크기 n=4, n=9일 때 표본평균 분포의 폭 1/sqrt(n) 비교">
+        <rect x="0" y="0" width="660" height="285" rx="6" fill="#ffffff" />
+        <text x="330" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="#1a202c">표본 크기 n이 커질수록 표본평균 X̄의 분포는 모평균 m 주위로 뾰족하게 응집한다!</text>
+        <text x="330" y="41" font-size="11.5" text-anchor="middle" fill="#4a5568">중심 E(X̄) = m은 불변 · 표준편차(표준오차) σ(X̄) = σ / √n 으로 축소</text>
+
+        <!-- Vertical center line -->
+        <line x1="330" y1="52" x2="330" y2="225" stroke="#2d3748" stroke-width="1.4" stroke-dasharray="4,3" />
+
+        <!-- n=1 (Population X, sigma) -->
+        <polyline fill="none" stroke="#718096" stroke-width="2.2" stroke-dasharray="6,3"
+          points="60.0,224.9 67.7,224.8 75.4,224.8 83.2,224.7 90.9,224.6 98.6,224.4 106.3,224.2 114.0,223.9 121.7,223.6 129.4,223.2 137.2,222.6 144.9,222.0 152.6,221.2 160.3,220.2 168.0,219.1 175.7,217.7 183.4,216.1 191.1,214.3 198.9,212.3 206.6,210.0 214.3,207.5 222.0,204.8 229.7,201.9 237.4,198.8 245.1,195.6 252.9,192.3 260.6,189.1 268.3,185.9 276.0,182.8 283.7,180.0 291.4,177.5 299.1,175.3 306.9,173.5 314.6,172.2 322.3,171.4 330.0,171.1 337.7,171.4 345.4,172.2 353.1,173.5 360.9,175.3 368.6,177.5 376.3,180.0 384.0,182.8 391.7,185.9 399.4,189.1 407.1,192.3 414.9,195.6 422.6,198.8 430.3,201.9 438.0,204.8 445.7,207.5 453.4,210.0 461.1,212.3 468.9,214.3 476.6,216.1 484.3,217.7 492.0,219.1 499.7,220.2 507.4,221.2 515.1,222.0 522.9,222.6 530.6,223.2 538.3,223.6 546.0,223.9 553.7,224.2 561.4,224.4 569.1,224.6 576.8,224.7 584.6,224.8 592.3,224.8 600.0,224.9" />
+
+        <!-- n=4 (sigma/2) -->
+        <polyline fill="none" stroke="#2b6cb0" stroke-width="2.4"
+          points="60.0,225.0 67.7,225.0 75.4,225.0 83.2,225.0 90.9,225.0 98.6,225.0 106.3,225.0 114.0,225.0 121.7,225.0 129.4,225.0 137.2,225.0 144.9,225.0 152.6,225.0 160.3,225.0 168.0,225.0 175.7,225.0 183.4,224.9 191.1,224.8 198.9,224.7 206.6,224.4 214.3,223.8 222.0,222.9 229.7,221.3 237.4,219.0 245.1,215.4 252.9,210.4 260.6,203.7 268.3,195.1 276.0,184.6 283.7,172.6 291.4,159.7 299.1,146.8 306.9,135.0 314.6,125.6 322.3,119.4 330.0,117.3 337.7,119.4 345.4,125.6 353.1,135.0 360.9,146.8 368.6,159.7 376.3,172.6 384.0,184.6 391.7,195.1 399.4,203.7 407.1,210.4 414.9,215.4 422.6,219.0 430.3,221.3 438.0,222.9 445.7,223.8 453.4,224.4 461.1,224.7 468.9,224.8 476.6,224.9 484.3,225.0 492.0,225.0 499.7,225.0 507.4,225.0 515.1,225.0 522.9,225.0 530.6,225.0 538.3,225.0 546.0,225.0 553.7,225.0 561.4,225.0 569.1,225.0 576.8,225.0 584.6,225.0 592.3,225.0 600.0,225.0" />
+
+        <!-- n=9 (sigma/3) -->
+        <polyline fill="none" stroke="#c53030" stroke-width="2.6"
+          points="60.0,225.0 67.7,225.0 75.4,225.0 83.2,225.0 90.9,225.0 98.6,225.0 106.3,225.0 114.0,225.0 121.7,225.0 129.4,225.0 137.2,225.0 144.9,225.0 152.6,225.0 160.3,225.0 168.0,225.0 175.7,225.0 183.4,225.0 191.1,225.0 198.9,225.0 206.6,225.0 214.3,225.0 222.0,225.0 229.7,224.9 237.4,224.8 245.1,224.3 252.9,223.2 260.6,220.8 268.3,215.9 276.0,207.2 283.7,193.0 291.4,172.5 299.1,146.4 306.9,117.2 314.6,90.0 322.3,70.5 330.0,63.4 337.7,70.5 345.4,90.0 353.1,117.2 360.9,146.4 368.6,172.5 376.3,193.0 384.0,207.2 391.7,215.9 399.4,220.8 407.1,223.2 414.9,224.3 422.6,224.8 430.3,224.9 438.0,225.0 445.7,225.0 453.4,225.0 461.1,225.0 468.9,225.0 476.6,225.0 484.3,225.0 492.0,225.0 499.7,225.0 507.4,225.0 515.1,225.0 522.9,225.0 530.6,225.0 538.3,225.0 546.0,225.0 553.7,225.0 561.4,225.0 569.1,225.0 576.8,225.0 584.6,225.0 592.3,225.0 600.0,225.0" />
+
+        <!-- x-axis -->
+        <line x1="48" y1="225" x2="616" y2="225" stroke="#222" stroke-width="1.8" />
+        <polygon points="616,225 608,221 608,229" fill="#222" />
+
+        <!-- Standard deviation ticks -->
+        <g font-size="10.5" text-anchor="middle" fill="#4a5568">
+          <line x1="175.7" y1="221" x2="175.7" y2="229" stroke="#718096" stroke-width="1.2" /><text x="175.7" y="242">m - 2σ</text>
+          <line x1="252.9" y1="221" x2="252.9" y2="229" stroke="#718096" stroke-width="1.2" /><text x="252.9" y="242">m - σ</text>
+          <line x1="330.0" y1="220" x2="330.0" y2="230" stroke="#1a202c" stroke-width="1.8" /><text x="330.0" y="243" font-size="12" font-weight="700" fill="#1a202c">m</text>
+          <line x1="407.1" y1="221" x2="407.1" y2="229" stroke="#718096" stroke-width="1.2" /><text x="407.1" y="242">m + σ</text>
+          <line x1="484.3" y1="221" x2="484.3" y2="229" stroke="#718096" stroke-width="1.2" /><text x="484.3" y="242">m + 2σ</text>
+        </g>
+
+        <!-- Callout labels with leader lines -->
+        <text x="396" y="76" font-size="11" font-weight="700" fill="#c53030">n = 9: σ(X̄) = σ/3 (폭 1/3, 높이 3배!)</text>
+        <line x1="391" y1="74" x2="345" y2="88" stroke="#c53030" stroke-width="1.2" />
+
+        <text x="396" y="124" font-size="11" font-weight="700" fill="#2b6cb0">n = 4: σ(X̄) = σ/2 (폭 1/2, 높이 2배)</text>
+        <line x1="391" y1="122" x2="364" y2="146" stroke="#2b6cb0" stroke-width="1.2" />
+
+        <text x="462" y="182" font-size="11.5" font-weight="700" fill="#4a5568">모집단 X (n = 1): σ(X) = σ</text>
+        <line x1="458" y1="184" x2="428" y2="202" stroke="#718096" stroke-width="1.2" />
+
+        <text x="330" y="270" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">핵심 직관: 오차 폭을 절반(1/2)으로 줄이려면 표본 크기 n은 2배가 아니라 4배가 필요하다!</text>
+      </svg>
+      <div class="caption">표본 크기 n이 커질수록 극단값이 평균 안에서 서로 상쇄되므로 표본평균 X̄의 표준편차가 1/√n 비율로 급격히 줄어들며 모평균 m 주변에 밀집한다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 모집단 확률 \(P(X)\) vs 표본평균 확률 \(P(\bar{X})\) 핵심 구분</strong>
+      <p>어느 과수원 사과의 무게 \(X\)가 정규분포 \(N(300, 20^2)\text{ (g)}\)을 따른다. 이 과수원에서 임의로 추출한 사과 \(16\)개의 무게 평균을 \(\bar{X}\)라 할 때, 다음을 비교하시오. (단, \(P(0 \le Z \le 0.5) = 0.1915\), \(P(0 \le Z \le 2.0) = 0.4772\))</p>
+      <ol>
+        <li><strong>사과 1개의 무게 \(X\)가 \(290\text{ g}\) 이상 \(310\text{ g}\) 이하일 확률</strong>:
+          \(X \sim N(300, 20^2)\)이므로 표준편차는 \(20\).
+          $$ P(290 \le X \le 310) = P\!\left(\frac{290-300}{20} \le Z \le \frac{310-300}{20}\right) = P(-0.5 \le Z \le 0.5) = 2 \times 0.1915 = \mathbf{0.3830} $$
+        </li>
+        <li><strong>사과 16개의 평균 무게 \(\bar{X}\)가 \(290\text{ g}\) 이상 \(310\text{ g}\) 이하일 확률</strong>:
+          \(\bar{X} \sim N\!\left(300,\; \left(\frac{20}{\sqrt{16}}\right)^2\right) = N(300, 5^2)\)이므로 <strong>표준편차가 \(5\)로 4분의 1 축소!</strong>
+          $$ P(290 \le \bar{X} \le 310) = P\!\left(\frac{290-300}{5} \le Z \le \frac{310-300}{5}\right) = P(-2.0 \le Z \le 2.0) = 2 \times 0.4772 = \mathbf{0.9544} $$
+          <em>관찰:</em> 사과 1개는 \(300 \pm 10\text{ g}\) 안에 들 확률이 겨우 \(38.3\%\)지만, \(16\)개의 평균 \(\bar{X}\)는 무려 \(95.4\%\) 확률로 모평균 \(300\text{ g}\) 근처에 들어온다!
+        </li>
+      </ol>
+    </div>
+
+    <h2>모평균 \(m\)의 추정과 신뢰구간</h2>
+    <p>
+      이제 본게임입니다! 우리는 모평균 \(m\)을 <strong>모릅니다</strong>.
+      표본 \(n\)개를 뽑아 표본평균 \(\bar{x} = 170.0\)을 얻었다면 "모평균은 정확히 \(170.0\)이다"라고 한 점만 찍어 말하는 것(점추정)은 어떨까요?
+      연속확률변수에서 단 한 점이 진짜 참값 \(m\)과 소수점 끝까지 일치할 확률은 \(0\)입니다!
+      그래서 우리는 점 하나가 아니라 <strong>"모평균 \(m\)이 이 구간 \([a, b]\) 안에 들어 있을 것이다"라고 여유 폭을 준 구간(신뢰구간, Confidence Interval)</strong>을 제시합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>증명 3-2 · 모평균 \(m\)의 신뢰도 95% · 99% 신뢰구간 유도</strong>
+      정규분포 \(N(m, \sigma^2)\)을 따르는 모집단에서 크기 \(n\)인 표본을 추출하면 \(\bar{X} \sim N\!\left(m, \frac{\sigma^2}{n}\right)\)이므로,
+      $$ Z = \frac{\bar{X} - m}{\sigma / \sqrt{n}} \sim N(0, 1) $$
+      표준정규분포표에서 \(P(|Z| \le 1.96) = 0.95\)이므로:
+      $$ P\!\left(\left|\frac{\bar{X} - m}{\sigma / \sqrt{n}}\right| \le 1.96\right) = 0.95 \iff P\!\left(-1.96\frac{\sigma}{\sqrt{n}} \le \bar{X} - m \le 1.96\frac{\sigma}{\sqrt{n}}\right) = 0.95 $$
+      가운데 항을 \(m\)만 남도록 부등식을 동치 변형(\(\bar{X}\)를 빼고 양변에 \(-1\) 곱하기)하면:
+      $$ P\!\left(\bar{X} - 1.96\frac{\sigma}{\sqrt{n}} \le m \le \bar{X} + 1.96\frac{\sigma}{\sqrt{n}}\right) = 0.95 $$
+      이제 실제로 관측된 표본평균의 값 \(\bar{x}\)를 대입하면 모평균 \(m\)에 대한 <strong>신뢰도 \(95\%\) 신뢰구간</strong>이 완성된다!
+      똑같은 과정에 \(P(|Z| \le 2.58) = 0.99\)를 대입하면 신뢰도 \(99\%\) 신뢰구간을 얻는다. \(\blacksquare\)
+    </div>
+
+    <div class="formula-box">
+      <strong>모평균 \(m\)의 신뢰구간 공식 (모집단 \(N(m, \sigma^2)\), 표본 크기 \(n\), 표본평균 \(\bar{x}\))</strong>
+      <ul>
+        <li><strong>신뢰도 \(95\%\) 신뢰구간</strong> (\(P(|Z| \le 1.96) = 0.95\)):
+          $$ \bar{x} - 1.96\frac{\sigma}{\sqrt{n}} \le m \le \bar{x} + 1.96\frac{\sigma}{\sqrt{n}} $$
+        </li>
+        <li><strong>신뢰도 \(99\%\) 신뢰구간</strong> (\(P(|Z| \le 2.58) = 0.99\)):
+          $$ \bar{x} - 2.58\frac{\sigma}{\sqrt{n}} \le m \le \bar{x} + 2.58\frac{\sigma}{\sqrt{n}} $$
+        </li>
+        <li><strong>일반 신뢰도 \(100(1-\alpha)\%\) 신뢰구간</strong> (\(P(|Z| \le k) = 1-\alpha\)):
+          $$ \bar{x} - k\frac{\sigma}{\sqrt{n}} \le m \le \bar{x} + k\frac{\sigma}{\sqrt{n}} $$
+        </li>
+        <li><em>실전 참고 (모표준편차 \(\sigma\)를 모를 때)</em>: 표본 크기 \(n\)이 충분히 크면(통상 \(n \ge 30\)), 모표준편차 \(\sigma\) 자리에 표본에서 구한 <strong>표본표준편차 \(s\)</strong>를 대신 넣어 추정한다.</li>
+        <li><em>시험 주의</em>: 문제 단서에서 \(P(0 \le Z \le 2) = 0.475\)처럼 근사값을 주면 \(1.96\) 대신 반드시 문제에서 제시한 \(k = 2\)를 사용해야 한다!</li>
+      </ul>
+    </div>
+
+    <h2>신뢰도 95%의 정확한 의미와 신뢰구간의 길이</h2>
+    <p>
+      통계학을 처음 배우는 학생은 물론 심지어 언론 기사에서도 가장 흔히 저지르는 치명적인 오개념이 바로 <strong>"신뢰도 95%"의 해석</strong>입니다.
+    </p>
+
+    <div class="warn-box">
+      <strong>통계학 최대 오개념 타파! · "모평균이 이 구간에 들어갈 확률이 95%다"는 틀렸다!</strong>
+      <ul>
+        <li><strong>잘못된 해석 (X)</strong>: 표본을 뽑아 \(95\%\) 신뢰구간 \([168.2,\; 171.8]\)을 얻었을 때, <em>"진짜 모평균 \(m\)이 \(168.2\)와 \(171.8\) 사이에 들어 있을 확률이 \(95\%\)이다."</em></li>
+        <li><strong>왜 틀렸는가?</strong>: 모평균 \(m\)은 <strong>이미 고정되어 움직이지 않는 상수</strong>이고, 이미 계산해 낸 숫자 \(168.2\)와 \(171.8\)도 고정된 상수다! 따라서 \(m\)은 그 구간 안에 <strong>이미 들어 있거나(100%) 아예 들어 있지 않거나(0%)</strong> 둘 중 하나이지, \(95\%\) 확률로 들락날락하지 않는다!</li>
+        <li><strong>정확한 해석 (O)</strong>: <em>"같은 크기 \(n\)의 표본을 무수히 여러 번(예: 100번) 반복 임의추출하여 매번 같은 공식으로 신뢰구간을 만들면, <strong>그렇게 만들어진 수많은 구간들 중 약 \(95\%\)(95개)가 진짜 모평균 \(m\)을 포함(포획)한다!</strong>"</em></li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 325" width="660" height="325" role="img" aria-label="20개의 95% 신뢰구간 중 19개가 고정된 모평균 m을 포획하고 1개가 놓치는 시뮬레이션 도해">
+        <rect x="0" y="0" width="660" height="325" rx="6" fill="#ffffff" />
+        <text x="330" y="22" font-size="14" font-weight="700" text-anchor="middle" fill="#1a202c">신뢰도 95%의 참된 의미: 20번 반복 추출 시 약 19개(95%)의 구간이 모평균 m을 포획!</text>
+
+        <!-- Background plot frame -->
+        <rect x="110" y="36" width="440" height="246" rx="5" fill="#f8fafc" stroke="#cbd5e0" stroke-width="1" />
+
+        <!-- Fixed true mean m line -->
+        <line x1="330" y1="42" x2="330" y2="282" stroke="#1a202c" stroke-width="2.2" stroke-dasharray="5,3" />
+        <rect x="275" y="33" width="110" height="18" rx="3" fill="#1a202c" />
+        <text x="330" y="46" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">고정된 참값 m</text>
+
+        <!-- 20 confidence intervals (half-width = 52px, step = 11px starting y=62) -->
+        <!-- Hits: 1..13, 15..20 in blue #2b6cb0; Miss: #14 at cx=404 [352,456] in red #c53030 -->
+        <g stroke="#2b6cb0" stroke-width="2">
+          <line x1="264" y1="62" x2="368" y2="62" /><circle cx="316" cy="62" r="2.8" fill="#2b6cb0" />
+          <line x1="293" y1="73" x2="397" y2="73" /><circle cx="345" cy="73" r="2.8" fill="#2b6cb0" />
+          <line x1="246" y1="84" x2="350" y2="84" /><circle cx="298" cy="84" r="2.8" fill="#2b6cb0" />
+          <line x1="282" y1="95" x2="386" y2="95" /><circle cx="334" cy="95" r="2.8" fill="#2b6cb0" />
+          <line x1="310" y1="106" x2="414" y2="106" /><circle cx="362" cy="106" r="2.8" fill="#2b6cb0" />
+          <line x1="270" y1="117" x2="374" y2="117" /><circle cx="322" cy="117" r="2.8" fill="#2b6cb0" />
+          <line x1="234" y1="128" x2="338" y2="128" /><circle cx="286" cy="128" r="2.8" fill="#2b6cb0" />
+          <line x1="288" y1="139" x2="392" y2="139" /><circle cx="340" cy="139" r="2.8" fill="#2b6cb0" />
+          <line x1="258" y1="150" x2="362" y2="150" /><circle cx="310" cy="150" r="2.8" fill="#2b6cb0" />
+          <line x1="304" y1="161" x2="408" y2="161" /><circle cx="356" cy="161" r="2.8" fill="#2b6cb0" />
+          <line x1="276" y1="172" x2="380" y2="172" /><circle cx="328" cy="172" r="2.8" fill="#2b6cb0" />
+          <line x1="242" y1="183" x2="346" y2="183" /><circle cx="294" cy="183" r="2.8" fill="#2b6cb0" />
+          <line x1="296" y1="194" x2="400" y2="194" /><circle cx="348" cy="194" r="2.8" fill="#2b6cb0" />
+          <line x1="267" y1="216" x2="371" y2="216" /><circle cx="319" cy="216" r="2.8" fill="#2b6cb0" />
+          <line x1="316" y1="227" x2="420" y2="227" /><circle cx="368" cy="227" r="2.8" fill="#2b6cb0" />
+          <line x1="253" y1="238" x2="357" y2="238" /><circle cx="305" cy="238" r="2.8" fill="#2b6cb0" />
+          <line x1="285" y1="249" x2="389" y2="249" /><circle cx="337" cy="249" r="2.8" fill="#2b6cb0" />
+          <line x1="236" y1="260" x2="340" y2="260" /><circle cx="288" cy="260" r="2.8" fill="#2b6cb0" />
+          <line x1="273" y1="271" x2="377" y2="271" /><circle cx="325" cy="271" r="2.8" fill="#2b6cb0" />
+        </g>
+
+        <!-- #14 MISS in crimson -->
+        <rect x="348" y="199" width="112" height="12" rx="3" fill="rgba(197,48,48,0.14)" />
+        <line x1="352" y1="205" x2="456" y2="205" stroke="#c53030" stroke-width="2.6" />
+        <line x1="352" y1="201" x2="352" y2="209" stroke="#c53030" stroke-width="2" />
+        <line x1="456" y1="201" x2="456" y2="209" stroke="#c53030" stroke-width="2" />
+        <circle cx="404" cy="205" r="3.2" fill="#c53030" />
+
+        <!-- Sample index labels (left) -->
+        <g font-size="9.5" text-anchor="end" fill="#4a5568">
+          <text x="103" y="65">표본 #1</text>
+          <text x="103" y="109">표본 #5</text>
+          <text x="103" y="164">표본 #10</text>
+          <text x="103" y="208" font-weight="700" fill="#c53030">표본 #14</text>
+          <text x="103" y="274">표본 #20</text>
+        </g>
+
+        <!-- Right-side summary & miss callout -->
+        <rect x="558" y="54" width="94" height="58" rx="5" fill="#ebf8ff" stroke="#90cdf4" stroke-width="1" />
+        <text x="605" y="72" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">포획 성공</text>
+        <text x="605" y="90" font-size="13" font-weight="700" text-anchor="middle" fill="#2b6cb0">19 / 20</text>
+        <text x="605" y="105" font-size="10.5" text-anchor="middle" fill="#2b6cb0">(95%)</text>
+
+        <rect x="558" y="182" width="94" height="52" rx="5" fill="#fff5f5" stroke="#feb2b2" stroke-width="1" />
+        <text x="605" y="199" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">포획 실패!</text>
+        <text x="605" y="216" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">1 / 20 (5%)</text>
+        <text x="605" y="229" font-size="9.5" text-anchor="middle" fill="#9b2c2c">m이 구간 밖!</text>
+        <line x1="558" y1="205" x2="462" y2="205" stroke="#c53030" stroke-width="1.3" stroke-dasharray="3,2" />
+
+        <!-- Legend note at bottom -->
+        <text x="330" y="303" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1a202c">핵심: 모평균 m은 고정된 과녁이고, 표본을 뽑을 때마다 움직이는 것은 신뢰구간(그물)이다!</text>
+        <text x="330" y="319" font-size="10.5" text-anchor="middle" fill="#4a5568">각 파란 점은 표본평균 x̄ᵢ, 가로 막대는 [x̄ᵢ - 1.96σ/√n, x̄ᵢ + 1.96σ/√n] (모든 막대 길이는 동일)</text>
+      </svg>
+      <div class="caption">고정된 모평균 m을 향해 20번 표본을 추출해 95% 신뢰구간을 그렸을 때, 평균적으로 19개는 m을 통과(포획)하고 1개는 m을 비껴간다.</div>
+    </div>
+
+    <h3>신뢰구간의 길이 \(L\)과 표본 크기 \(n\) · 신뢰도의 관계</h3>
+    <p>
+      신뢰구간 \(\left[\bar{x} - k\frac{\sigma}{\sqrt{n}},\; \bar{x} + k\frac{\sigma}{\sqrt{n}}\right]\)에서 최댓값에서 최솟값을 뺀 <strong>신뢰구간의 길이 \(L\)</strong>과 <strong>최대허용오차(구간 반폭) \(E\)</strong>는 다음과 같습니다:
+    </p>
+    $$ L = 2k\frac{\sigma}{\sqrt{n}}, \qquad |\bar{x} - m| \le E = k\frac{\sigma}{\sqrt{n}} = \frac{L}{2} $$
+    <ul>
+      <li><strong>신뢰도를 높이면 (\(95\% \to 99\%\), 즉 \(k: 1.96 \to 2.58\))</strong>: 신뢰구간의 길이 \(L\)은 <strong>길어진다</strong>!
+        <em>(직관: 물고기를 놓치지 않을 확률을 높이려면 더 넓은 그물을 던져야 하듯, 신뢰도를 높이면 추정의 정밀도는 오히려 떨어진다!)</em>
+      </li>
+      <li><strong>표본의 크기 \(n\)을 키우면</strong>: 분모 \(\sqrt{n}\)이 커지므로 신뢰구간의 길이 \(L\)은 <strong>짧아진다</strong> (신뢰도를 유지하면서도 정밀도 상승!).</li>
+      <li><strong>수능 필수 비율 공식</strong>: 같은 신뢰도에서 신뢰구간의 길이를 <strong>\(\frac{1}{2}\)배로 줄이려면</strong> 표본 크기 \(n\)을 2배가 아니라 <strong>\(2^2 = 4\)배</strong>로 늘려야 하며, \(\frac{1}{3}\)배로 줄이려면 <strong>\(9\)배</strong>로 늘려야 한다!</li>
+      <li><strong>표본평균 \(\bar{x}\)는 길이에 영향을 주지 않는다!</strong> \(\bar{x}\)는 신뢰구간의 '중심 위치'만 결정할 뿐, 구간의 길이 \(L = 2k\frac{\sigma}{\sqrt{n}}\)에는 전혀 등장하지 않는다.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 모평균의 95% 신뢰구간과 신뢰구간 길이 축소 문제</strong>
+      <p>어느 공장에서 생산되는 음료수 1병의 용량은 모표준편차가 \(\sigma = 10\text{ mL}\)인 정규분포를 따른다. 이 중 \(n = 100\)병을 임의추출하여 조사한 표본평균이 \(\bar{x} = 502\text{ mL}\)였다. (단, \(P(|Z| \le 1.96) = 0.95\))</p>
+      <ol>
+        <li><strong>모평균 \(m\)의 신뢰도 \(95\%\) 신뢰구간</strong>:
+          표준오차 \(\frac{\sigma}{\sqrt{n}} = \frac{10}{\sqrt{100}} = 1\)이므로, 오차한계는 \(1.96 \times 1 = 1.96\).
+          $$ 502 - 1.96 \le m \le 502 + 1.96 \implies \mathbf{500.04 \le m \le 503.96} $$
+          이 신뢰구간의 길이는 \(L = 2 \times 1.96 = 3.92\text{ mL}\)이다.
+        </li>
+        <li><strong>신뢰도 \(95\%\)를 유지하면서 신뢰구간의 길이를 \(1.96\text{ mL}\) 이하로 줄이려면 최소 몇 병을 조사해야 하는가?</strong>
+          $$ L = 2 \times 1.96 \times \frac{10}{\sqrt{n}} \le 1.96 \iff \frac{20}{\sqrt{n}} \le 1 \iff \sqrt{n} \ge 20 \implies \mathbf{n \ge 400} $$
+          <em>검산:</em> 길이를 \(3.92 \to 1.96\)으로 절반(\(\frac{1}{2}\)배) 줄이려니, 표본 크기가 \(100 \to 400\)으로 정확히 <strong>\(4\)배</strong> 필요했다!
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 표본평균 \(\bar{X}\)의 확률변수화, 중심극한정리, 95% 신뢰도 오개념 교정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "국 냄비의 간을 볼 때 국을 한 그릇 다 마시지 않고 숟가락으로 한 숟갈만 떠서 맛봅니다(표본조사). 이때 국을 잘 젓지 않고 위쪽 기름만 뜨면 왜 실패할까요?(임의추출의 필요성)", "신뢰도 95%와 99% 중 무조건 99%가 더 좋은 걸까요? '내일 서울 기온은 \(-50^\circ\text{C}\)에서 \(+50^\circ\text{C}\) 사이입니다(신뢰도 100%!)'라는 일기예보가 쓸모없는 이유는 무엇일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"\(\bar{X}\)가 모집단의 평균 \(m\)을 뜻한다" 또는 "\(X\)와 \(\bar{X}\)를 구분 못해 표준화할 때 \(\sqrt{n}\)을 빼먹는다"</strong>: 문장을 읽을 때 <strong>"1개 뽑은 값(\(X\))은 \(\sigma\)로, \(n\)개 뽑아 낸 평균(\(\bar{X}\))은 \(\frac{\sigma}{\sqrt{n}}\)으로 나눈다!"</strong>를 짝지어 소리 내어 읽히세요. ② <strong>"신뢰구간 \([168, 172]\)에 \(m\)이 들어갈 확률이 95%"</strong>: 동전을 던져 손바닥으로 덮어 놓고 "지금 내 손 아래 동전이 앞면일 확률은?"이라 물은 뒤, 신뢰구간은 <strong>'고정된 말뚝(\(m\))에 링(신뢰구간)을 던지는 게임'</strong>임을 비유하세요! 링 100개를 던지면 95개가 말뚝에 걸리지만, 이미 바닥에 떨어진 링 하나는 걸렸거나(100%) 안 걸렸거나(0%) 둘 중 하나입니다. ③ <strong>"신뢰구간 길이를 절반으로 줄이려면 표본을 2배 뽑으면 된다"</strong>: 공식의 분모가 \(n\)이 아니라 \(\sqrt{n}\)임을 빨간 원으로 강조하고, \(n: 4\text{배} \Rightarrow \text{오차 } \frac{1}{2}\text{배}\)를 짝표로 암기시킵니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 수업 도입에 공학 도구(통그라미, Desmos, 또는 엑셀 시뮬레이터)로 주사위 1개(평평한 일양분포) → 2개 평균(삼각형) → 10개 평균 → 30개 평균(매끄러운 종 모양!)으로 변신하는 <strong>중심극한정리(CLT)</strong>를 직접 보여 주면 학생들이 경탄합니다. 이어 20개 신뢰구간 시뮬레이션(위 그림)을 판서와 연계하여 '고정된 \(m\) vs 움직이는 \(\bar{X}_i\)'를 시각적으로 고정하세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 2단원 정규분포 표준화가 표본평균 \(\bar{X}\)에 적용되어 통계적 추정의 첫 기둥을 세웠습니다. 여기서 확립한 <code>추정량 ± k × (표준오차)</code> 구조는 곧바로 4단원 <strong>모비율의 추정(2022 개정 부활!)</strong>의 <code>p̂ ± k × √(p̂q̂/n)</code>으로 100% 그대로 복제됩니다!</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 교육과정 성취기준 해설에 따라 고교 모평균 추정에서는 모집단이 정규분포인 경우를 기본으로 다루며, 모표준편차 \(\sigma\)가 미지이고 \(n\)이 큰 경우 표본표준편차 \(s\)를 활용하는 실생활 자료(공학 도구 활용)를 탐구하도록 권장합니다. 지필평가에서는 <code>신뢰구간 끝점 합 = 2x̄</code>(중심이 \(\bar{x}\)!), <code>끝점 차 = L = 2kσ/√n</code>의 대칭 구조를 이용한 연립 방정식 문항이 최고 빈출입니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 모비율의 추정 (2022 개정 추가!) -->
+    <!-- ===================================================================== -->
+    <h1>모비율의 추정 (2022 개정 추가!)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 핵심 부활 단원 · 성취기준 <var>12확통03-06</var> <var>12확통03-07</var></span>
+      <ul>
+        <li><strong>왜 2022 개정에서 부활했는가?</strong>: '모비율의 추정'은 2009 개정 교육과정까지 출제되다가 2015 개정에서 학습 부담 경감을 이유로 삭제되었다. 그러나 선거 여론조사 지지율, 신약 임상시험 치료율, 공장 불량률, 방송 시청률 등 현대 사회의 핵심 통계 뉴스는 대부분 '평균'이 아니라 <strong>'비율(%)'</strong>로 보고된다! 이에 데이터·미디어 리터러시 강화를 위해 <strong>2022 개정 〈확률과 통계〉에서 전격 부활</strong>하였으며, <strong>2028 수능 공통 출제 범위</strong>에 정식 포함된다.</li>
+        <li><strong>선수 단원 완벽 통합</strong>: 1단원 이항분포 \(B(n,p)\) &amp; 큰 수의 법칙(\(\frac{X}{n}\)) + 2단원 이항분포의 정규근사 \(N(np, npq)\) + 3단원 신뢰구간 원리 = <strong>4단원 모비율의 추정!</strong> (새로운 암기가 아니라 앞선 3개 단원의 총결산이다!)</li>
+      </ul>
+    </div>
+
+    <h2>모비율 \(p\)와 표본비율 \(\hat{p}\)의 뜻</h2>
+    <p>
+      모평균의 추정이 '키, 몸무게, 수명'처럼 <strong>수치(양적 자료)의 평균</strong>을 추정하는 것이었다면,
+      <strong>모비율의 추정</strong>은 '찬성/반대, 지지/비지지, 불량/양품, 시청/미시청'처럼 어떤 특정 성질을 가진 개체가 전체에서 차지하는 <strong>비율(질적·범주형 자료)</strong>을 추정합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>모비율 \(p\)와 표본비율 \(\hat{p}\) ('p-hat')의 정의</strong>
+      <ul>
+        <li><strong>모비율 (Population Proportion) \(p\)</strong>: 모집단 전체에서 어떤 특정 사건(성질)을 가지는 개체의 비율 (\(0 &lt; p &lt; 1\), 알고자 하는 <strong>고정된 상수</strong>).</li>
+        <li><strong>표본비율 (Sample Proportion) \(\hat{p}\)</strong>: 모집단에서 크기 \(n\)인 표본을 임의추출했을 때 그 사건을 가지는 개체의 수(확률변수)를 \(X\)라 하면,
+          $$ \hat{p} = \frac{X}{n} $$
+          <em>(읽는 법: 기호 위의 삿갓 <code>^</code>을 'hat(햇)'이라 하며, \(\hat{p}\)는 '피 햇(p-hat)'이라 읽는다. 표본을 뽑을 때마다 값이 달라지는 <strong>확률변수</strong>다!)</em>
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>놀라운 구조적 통찰!</strong>
+      모집단의 각 개체가 특정 성질을 가지면 숫자 \(1\), 가지지 않으면 숫자 \(0\)을 부여한 베르누이 변수 \(Y_i \in \{0, 1\}\)로 코딩해 보세요.
+      그러면 \(1\)이 나올 확률이 \(p\), \(0\)이 나올 확률이 \(q = 1 - p\)이므로, 이 모집단의 모평균은 \(m = p\), 모분산은 \(\sigma^2 = pq\)입니다.
+      이때 크기 \(n\)인 표본의 합이 \(X = Y_1 + \cdots + Y_n\)이므로, <strong>표본비율 \(\hat{p} = \frac{X}{n} = \frac{Y_1 + \cdots + Y_n}{n} = \bar{Y}\)는 사실상 '0과 1로 이루어진 모집단의 표본평균'과 완벽히 동일</strong>합니다!
+      즉 모평균 추정의 모든 공식에 \(m \to p\), \(\sigma^2 \to pq\), \(\bar{X} \to \hat{p}\)만 대입하면 모비율의 모든 공식이 단 한 줄의 예외도 없이 자동 완성됩니다!
+    </p>
+
+    <h2>표본비율 \(\hat{p}\)의 근사분포 유도 (이항분포 정규근사에서 바로 도출!)</h2>
+    <p>
+      교과서에서는 1~2단원에서 배운 <strong>이항분포 \(B(n, p)\)와 정규근사</strong>를 이용해 표본비율 \(\hat{p}\)의 분포를 가장 명쾌하게 유도합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>증명 4-1 · 표본비율 \(\hat{p} = \dfrac{X}{n}\)의 평균 · 분산 및 근사 정규분포 유도</strong>
+      모비율이 \(p\)인 모집단에서 크기가 \(n\)인 표본을 복원 임의추출할 때 특정 성질을 가진 개체의 수 \(X\)는 <strong>이항분포 \(B(n, p)\)</strong>를 따른다.
+      <ol>
+        <li><strong>평균과 분산 (선형변환 \(\hat{p} = \frac{1}{n}X\) 적용)</strong>:
+          \(E(X) = np\), \(V(X) = npq\) (단, \(q = 1 - p\))이므로,
+          $$ E(\hat{p}) = E\!\left(\frac{1}{n}X\right) = \frac{1}{n} E(X) = \frac{1}{n}(np) = \mathbf{p} $$
+          $$ V(\hat{p}) = V\!\left(\frac{1}{n}X\right) = \frac{1}{n^2} V(X) = \frac{1}{n^2}(npq) = \mathbf{\frac{pq}{n}} $$
+          $$ \sigma(\hat{p}) = \mathbf{\sqrt{\frac{pq}{n}}} $$
+        </li>
+        <li><strong>근사 정규분포 도출 (\(n\)이 충분히 클 때: \(np \ge 5,\; nq \ge 5\))</strong>:
+          2단원의 <strong>이항분포 정규근사</strong>에 의해 \(X \approx N(np,\; npq)\)이다.
+          정규분포에 양의 상수 \(\frac{1}{n}\)을 곱해도 정규분포가 유지되므로, \(\hat{p} = \frac{X}{n}\)은 근사적으로 다음 정규분포를 따른다:
+          $$ \hat{p} \sim N\!\left(p,\; \frac{pq}{n}\right) \qquad (\text{단, } q = 1 - p) $$
+          따라서 표준화 확률변수는:
+          $$ Z = \frac{\hat{p} - p}{\sqrt{\dfrac{pq}{n}}} \sim N(0, 1) \quad (\text{근사}) \quad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="formula-box">
+      <strong>표본비율 \(\hat{p}\)의 분포 핵심 공식 (표본 크기 \(n\)이 충분히 클 때)</strong>
+      $$ E(\hat{p}) = p, \qquad V(\hat{p}) = \frac{pq}{n}, \qquad \sigma(\hat{p}) = \sqrt{\frac{pq}{n}} \qquad (q = 1 - p) $$
+      $$ \hat{p} \approx N\!\left(p,\; \frac{pq}{n}\right) \implies Z = \frac{\hat{p} - p}{\sqrt{\frac{pq}{n}}} \approx N(0, 1) $$
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 표본비율 \(\hat{p}\)의 확률 계산</strong>
+      <p>어느 반도체 공장에서 생산되는 칩의 불량률(모비율)이 \(p = 0.1\)(\(10\%\))이라고 한다. 이 공장에서 칩 \(n = 900\)개를 임의추출할 때, 표본불량률 \(\hat{p}\)가 \(0.08\) 이상 \(0.11\) 이하일 확률을 구하시오. (단, \(P(0 \le Z \le 1) = 0.3413\), \(P(0 \le Z \le 2) = 0.4772\))</p>
+      <ol>
+        <li><strong>조건 확인 및 \(\hat{p}\)의 분포 구하기</strong>:
+          \(np = 90 \ge 5\), \(nq = 810 \ge 5\)로 \(n\)이 충분히 크다.
+          $$ E(\hat{p}) = p = 0.1, \qquad \sigma(\hat{p}) = \sqrt{\frac{pq}{n}} = \sqrt{\frac{0.1 \times 0.9}{900}} = \sqrt{\frac{0.09}{900}} = \sqrt{0.0001} = 0.01 $$
+          따라서 \(\hat{p} \approx N(0.1,\; 0.01^2)\).
+        </li>
+        <li><strong>표준화 및 확률 계산</strong>:
+          $$ \begin{aligned}
+          P(0.08 \le \hat{p} \le 0.11) &\approx P\!\left(\frac{0.08 - 0.1}{0.01} \le Z \le \frac{0.11 - 0.1}{0.01}\right) = P(-2 \le Z \le 1) \\
+          &= P(0 \le Z \le 2) + P(0 \le Z \le 1) = 0.4772 + 0.3413 = \mathbf{0.8185}
+          \end{aligned} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>모비율 \(p\)의 신뢰구간 — 왜 근호 안에 \(p\) 대신 \(\hat{p}\)를 쓰는가?</h2>
+    <p>
+      이제 표본비율 \(\hat{p}\)의 분포를 거꾸로 뒤집어 미지의 <strong>모비율 \(p\)의 신뢰구간</strong>을 유도해 봅시다.
+      그런데 이 과정에서 모평균 추정 때는 겪지 않았던 아주 흥미로운 딜레마 하나가 나타납니다!
+    </p>
+
+    <div class="proof-box">
+      <strong>증명 4-2 · 모비율 \(p\)의 신뢰구간 유도 및 '\(p \to \hat{p}\) 치환'의 수학적 정당화</strong>
+      \(n\)이 충분히 클 때 \(Z = \frac{\hat{p} - p}{\sqrt{pq/n}} \approx N(0, 1)\)이므로, 신뢰도 \(95\%\) (\(k = 1.96\))에 대하여:
+      $$ P\!\left(\left|\frac{\hat{p} - p}{\sqrt{pq/n}}\right| \le 1.96\right) \approx 0.95 \iff P\!\left(\hat{p} - 1.96\sqrt{\frac{pq}{n}} \le p \le \hat{p} + 1.96\sqrt{\frac{pq}{n}}\right) \approx 0.95 $$
+      <p><strong>[결정적 딜레마!]</strong></p>
+      부등식의 가운데에 있는 <strong>\(p\)를 추정하려고 만든 식인데, 양쪽 끝의 근호 안 \(\sqrt{\frac{pq}{n}}\)에 정작 우리가 모르는 \(p\)와 \(q = 1 - p\)가 들어 있다!</strong>
+      모르는 \(p\)를 알아야 구간을 계산할 수 있는 순환 모순처럼 보인다!
+      <p><strong>[왜 근호 안의 \(p, q\)를 관측된 표본비율 \(\hat{p}, \hat{q}\)로 바꿔 써도 되는가?]</strong></p>
+      <ol>
+        <li><strong>큰 수의 법칙(일치성)</strong>: 표본 크기 \(n\)이 충분히 크면, 표본비율 \(\hat{p}\)은 높은 확률로 모비율 \(p\)에 매우 가까워진다(\(\hat{p} \approx p,\; \hat{q} = 1 - \hat{p} \approx q\)).</li>
+        <li><strong>함수 \(g(p) = \sqrt{p(1-p)}\)의 극단적 완만함 (수치적 안정성!)</strong>:
+          \(g(p) = \sqrt{p(1-p)}\)는 반원 모양 곡선으로 \(p = 0.5\)에서 최댓값 \(0.5\)를 가지며, \(0.3 \le p \le 0.7\) 구간에서는 기울기가 거의 평평하다!
+          예를 들어 진짜 모비율이 \(p = 0.50\)인데 표본비율이 꽤 크게 어긋나 \(\hat{p} = 0.55\)가 나왔다고 해 보자:
+          $$ \sqrt{pq} = \sqrt{0.50 \times 0.50} = 0.5000, \qquad \sqrt{\hat{p}\hat{q}} = \sqrt{0.55 \times 0.45} \approx 0.4975 $$
+          표본비율이 \(5\%\text{p}\)나 빗나갔는데도 표준오차 분자 \(\sqrt{\hat{p}\hat{q}}\)의 상대 오차는 고작 <strong>\(0.5\%\) 미만</strong>에 불과하다!
+        </li>
+      </ol>
+      따라서 \(n\)이 충분히 클 때 근호 안의 \(p, q\)를 \(\hat{p}, \hat{q}\)로 대체해도 신뢰수준의 정확도가 거의 손상되지 않는다. \(\blacksquare\)
+    </div>
+
+    <div class="formula-box">
+      <strong>모비율 \(p\)의 신뢰구간 공식 (표본 크기 \(n\)이 충분히 크고, 관측 표본비율이 \(\hat{p}\), \(\hat{q} = 1 - \hat{p}\)일 때)</strong>
+      <ul>
+        <li><strong>신뢰도 \(95\%\) 신뢰구간</strong> (\(k = 1.96\)):
+          $$ \hat{p} - 1.96\sqrt{\frac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + 1.96\sqrt{\frac{\hat{p}\hat{q}}{n}} $$
+        </li>
+        <li><strong>신뢰도 \(99\%\) 신뢰구간</strong> (\(k = 2.58\)):
+          $$ \hat{p} - 2.58\sqrt{\frac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + 2.58\sqrt{\frac{\hat{p}\hat{q}}{n}} $$
+        </li>
+        <li><strong>일반 신뢰도 \(100(1-\alpha)\%\) 신뢰구간</strong> (\(P(|Z| \le k) = 1-\alpha\)):
+          $$ \hat{p} - k\sqrt{\frac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + k\sqrt{\frac{\hat{p}\hat{q}}{n}} $$
+        </li>
+      </ul>
+    </div>
+
+    <h2>신뢰구간의 길이, 오차한계, 그리고 여론조사 표본오차 \(\pm 3.1\%\text{p}\)의 비밀!</h2>
+    <p>
+      뉴스나 신문의 정치·사회 여론조사 그래프 아래에는 약속이나 한 듯 늘 이런 문구가 따라붙습니다:
+      <strong>"전국 만 18세 이상 남녀 1,000명 대상, 95% 신뢰수준에서 표본오차 \(\pm 3.1\%\text{p}\)."</strong>
+      도대체 왜 하필 \(1,000\)명을 조사할까? 그리고 왜 지지율이 \(52\%\)든 \(30\%\)든 뉴스에서는 똑같이 \(\pm 3.1\%\text{p}\)라고 발표할까?
+      지금 우리가 유도한 모비율 신뢰구간 공식과 고1 이차함수의 최댓값이 만나 그 비밀을 100% 풀어냅니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>모비율 신뢰구간 길이 \(L\), 표본오차(오차한계) \(E\), 그리고 최대 표본오차 \(E_{\max}\)</strong>
+      <ul>
+        <li><strong>신뢰구간의 길이</strong>: \(L = 2k\sqrt{\dfrac{\hat{p}\hat{q}}{n}}\)</li>
+        <li><strong>오차한계 (표본오차, 최대허용오차)</strong>: \(|\hat{p} - p| \le E = k\sqrt{\dfrac{\hat{p}\hat{q}}{n}} = \dfrac{L}{2}\)</li>
+        <li><strong>보수적 최대 표본오차 (이차함수 최댓값 적용!)</strong>:
+          \(\hat{p}\hat{q} = \hat{p}(1 - \hat{p}) = -\left(\hat{p} - \frac{1}{2}\right)^2 + \frac{1}{4} \le \frac{1}{4}\) (등호는 \(\hat{p} = 0.5\)일 때 성립!)이므로,
+          $$ \sqrt{\hat{p}\hat{q}} \le \frac{1}{2} = 0.5 $$
+          따라서 어떤 표본비율 \(\hat{p}\)가 나오더라도 신뢰도 \(95\%\)(\(k = 1.96\))에서의 표본오차는 다음 상한을 절대 넘지 않는다:
+          $$ E_{\max} = 1.96 \times \frac{0.5}{\sqrt{n}} = \mathbf{\frac{0.98}{\sqrt{n}}} $$
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      이제 이 공식에 뉴스 여론조사의 표준 표본 크기 <strong>\(n = 1,000\)</strong>을 대입해 봅시다:
+    </p>
+    $$ E_{\max} = \frac{0.98}{\sqrt{1000}} \approx \frac{0.98}{31.6228} \approx 0.03099 \approx \mathbf{0.031 = 3.1\%\text{p}} $$
+    <p>
+      바로 이것이 대한민국 모든 여론조사 방송 자막에 매일 등장하는 <strong>"95% 신뢰수준, 표본오차 \(\pm 3.1\%\text{p}\)"</strong>의 정확한 수학적 탄생 비밀입니다!
+      표본 크기 \(n\)에 따라 최대 표본오차가 어떻게 줄어드는지 아래 표로 확인해 보세요.
+    </p>
+
+    <table class="striped">
+      <caption>표본 크기 \(n\)에 따른 95% 신뢰수준 최대 표본오차 \(E_{\max} = \frac{0.98}{\sqrt{n}}\) 변화표</caption>
+      <thead>
+        <tr>
+          <th>표본 크기 \(n\)</th>
+          <th>\(250\)명</th>
+          <th>\(500\)명</th>
+          <th><strong>\(1,000\)명 (표준)</strong></th>
+          <th>\(2,000\)명</th>
+          <th>\(4,000\)명</th>
+          <th>\(10,000\)명</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>95% 최대 표본오차 (\(\pm\))</strong></td>
+          <td>\(\pm 6.2\%\text{p}\)</td>
+          <td>\(\pm 4.4\%\text{p}\)</td>
+          <td><strong>\(\pm 3.1\%\text{p}\)</strong></td>
+          <td>\(\pm 2.2\%\text{p}\)</td>
+          <td>\(\pm 1.55\%\text{p}\)</td>
+          <td>\(\pm 0.98\%\text{p}\)</td>
+        </tr>
+        <tr>
+          <td><strong>비용 대비 효율 비고</strong></td>
+          <td>오차 과다</td>
+          <td>지역구 약식 조사</td>
+          <td><strong>가성비 최적점!</strong></td>
+          <td>2배 비용 → \(0.9\%\text{p}\) 개선</td>
+          <td>4배 비용 → 오차 절반(\(1/2\))</td>
+          <td>10배 비용 → \(\pm 1\%\text{p}\) 돌파</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 660 320" width="660" height="320" role="img" aria-label="n=1000 여론조사에서 A후보 52.0%와 B후보 48.0%의 95% 모비율 신뢰구간 및 오차범위 내 접전 시각화">
+        <rect x="0" y="0" width="660" height="320" rx="6" fill="#ffffff" />
+        <text x="330" y="22" font-size="14" font-weight="700" text-anchor="middle" fill="#1a202c">실제 여론조사(n = 1,000명)의 모비율 95% 신뢰구간과 '오차범위 내 접전'</text>
+        <text x="330" y="40" font-size="10.8" text-anchor="middle" fill="#4a5568">A후보 p̂ = 520/1000 = 52.0% · 표준오차 √(0.52×0.48/1000) ≈ 1.58%p · 95% 표본오차 ±3.1%p</text>
+
+        <!-- Shaded 95% region of A candidate bell curve -->
+        <polygon fill="rgba(43,108,176,0.22)" stroke="none"
+          points="267.0,155.0 267.0,142.5 274.4,138.2 281.9,132.9 289.3,126.8 296.8,119.7 304.2,112.1 311.6,104.0 319.1,95.9 326.5,88.1 334.0,81.2 341.4,75.5 348.8,71.5 356.3,69.4 363.7,69.4 371.2,71.5 378.6,75.5 386.0,81.2 393.5,88.1 400.9,95.9 408.4,104.0 415.8,112.1 423.2,119.7 430.7,126.8 438.1,132.9 445.6,138.2 453.0,142.5 453.0,155.0" />
+
+        <!-- Exact normal curve for p_hat ~ N(52.0%, 1.58%^2) -->
+        <polyline fill="none" stroke="#2b6cb0" stroke-width="2.4"
+          points="60.0,155.0 67.5,155.0 75.0,155.0 82.5,155.0 90.0,155.0 97.5,155.0 105.0,155.0 112.5,155.0 120.0,155.0 127.5,155.0 135.0,155.0 142.5,155.0 150.0,155.0 157.5,155.0 165.0,155.0 172.5,155.0 180.0,154.9 187.5,154.9 195.0,154.8 202.5,154.7 210.0,154.4 217.5,154.1 225.0,153.5 232.5,152.7 240.0,151.5 247.5,149.9 255.0,147.6 262.5,144.6 270.0,140.8 277.5,136.1 285.0,130.4 292.5,123.9 300.0,116.5 307.5,108.5 315.0,100.3 322.5,92.2 330.0,84.7 337.5,78.3 345.0,73.3 352.5,70.2 360.0,69.2 367.5,70.2 375.0,73.3 382.5,78.3 390.0,84.7 397.5,92.2 405.0,100.3 412.5,108.5 420.0,116.5 427.5,123.9 435.0,130.4 442.5,136.1 450.0,140.8 457.5,144.6 465.0,147.6 472.5,149.9 480.0,151.5 487.5,152.7 495.0,153.5 502.5,154.1 510.0,154.4 517.5,154.7 525.0,154.8 532.5,154.9 540.0,154.9 547.5,155.0 555.0,155.0 562.5,155.0 570.0,155.0 577.5,155.0 585.0,155.0 592.5,155.0 600.0,155.0" />
+
+        <!-- Overlap vertical highlight band between 48.9% (x=267) and 51.1% (x=333) -->
+        <rect x="267" y="184" width="66" height="86" fill="rgba(197,48,48,0.12)" stroke="#feb2b2" stroke-width="1" stroke-dasharray="3,2" />
+
+        <!-- Vertical dashed lines -->
+        <line x1="360" y1="62" x2="360" y2="212" stroke="#2b6cb0" stroke-width="1.3" stroke-dasharray="3,3" />
+        <line x1="300" y1="62" x2="300" y2="274" stroke="#718096" stroke-width="1.2" stroke-dasharray="4,3" />
+
+        <!-- Axis -->
+        <line x1="55" y1="155" x2="615" y2="155" stroke="#222" stroke-width="1.8" />
+        <polygon points="615,155 607,151 607,159" fill="#222" />
+        <text x="625" y="159" font-size="11" font-weight="700" fill="#222">%</text>
+
+        <!-- Axis Ticks (42%..60% every 2% = 60px) -->
+        <g font-size="10.5" text-anchor="middle" fill="#4a5568">
+          <line x1="120" y1="151" x2="120" y2="159" stroke="#222" /><text x="120" y="172">44%</text>
+          <line x1="180" y1="151" x2="180" y2="159" stroke="#222" /><text x="180" y="172">46%</text>
+          <line x1="240" y1="151" x2="240" y2="159" stroke="#222" /><text x="240" y="172">48%</text>
+          <line x1="300" y1="150" x2="300" y2="160" stroke="#222" stroke-width="1.5" /><text x="300" y="172" font-weight="700" fill="#1a202c">50%</text>
+          <line x1="360" y1="151" x2="360" y2="159" stroke="#2b6cb0" stroke-width="1.5" /><text x="360" y="172" font-weight="700" fill="#2b6cb0">52%</text>
+          <line x1="420" y1="151" x2="420" y2="159" stroke="#222" /><text x="420" y="172">54%</text>
+          <line x1="480" y1="151" x2="480" y2="159" stroke="#222" /><text x="480" y="172">56%</text>
+          <line x1="540" y1="151" x2="540" y2="159" stroke="#222" /><text x="540" y="172">58%</text>
+        </g>
+
+        <!-- Bell curve annotation -->
+        <text x="360" y="128" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">95% 구간</text>
+        <text x="360" y="143" font-size="10.5" text-anchor="middle" fill="#1e4e8c">52.0% ± 3.1%p</text>
+        <text x="546" y="96" font-size="10.8" font-weight="700" text-anchor="middle" fill="#1e4e8c">A후보 모비율 p의 95% 신뢰구간</text>
+        <text x="546" y="112" font-size="11" text-anchor="middle" fill="#2b6cb0">[ 48.9%,  55.1% ]</text>
+
+        <!-- Candidate A interval bar -->
+        <text x="46" y="210" font-size="11.5" font-weight="700" fill="#2b6cb0">A후보 (52.0%)</text>
+        <line x1="267" y1="206" x2="453" y2="206" stroke="#2b6cb0" stroke-width="3.2" />
+        <line x1="267" y1="199" x2="267" y2="213" stroke="#2b6cb0" stroke-width="2.2" />
+        <line x1="453" y1="199" x2="453" y2="213" stroke="#2b6cb0" stroke-width="2.2" />
+        <circle cx="360" cy="206" r="5" fill="#2b6cb0" stroke="#ffffff" stroke-width="1.5" />
+        <text x="267" y="195" font-size="10" font-weight="700" text-anchor="middle" fill="#2b6cb0">48.9%</text>
+        <text x="453" y="195" font-size="10" font-weight="700" text-anchor="middle" fill="#2b6cb0">55.1%</text>
+
+        <!-- Candidate B interval bar -->
+        <text x="46" y="250" font-size="11.5" font-weight="700" fill="#2f855a">B후보 (48.0%)</text>
+        <line x1="147" y1="246" x2="333" y2="246" stroke="#2f855a" stroke-width="3.2" />
+        <line x1="147" y1="239" x2="147" y2="253" stroke="#2f855a" stroke-width="2.2" />
+        <line x1="333" y1="239" x2="333" y2="253" stroke="#2f855a" stroke-width="2.2" />
+        <circle cx="240" cy="246" r="5" fill="#2f855a" stroke="#ffffff" stroke-width="1.5" />
+        <text x="147" y="266" font-size="10" font-weight="700" text-anchor="middle" fill="#2f855a">44.9%</text>
+        <text x="333" y="266" font-size="10" font-weight="700" text-anchor="middle" fill="#2f855a">51.1%</text>
+
+        <!-- Overlap callout -->
+        <text x="495" y="238" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">구간 겹침 (48.9% ~ 51.1%)</text>
+        <text x="495" y="254" font-size="11" text-anchor="middle" fill="#9b2c2c">4.0%p 앞서도 '오차범위 내 접전'!</text>
+        <line x1="406" y1="242" x2="338" y2="232" stroke="#c53030" stroke-width="1.3" />
+
+        <!-- Bottom summary ribbon -->
+        <rect x="46" y="284" width="568" height="24" rx="4" fill="#edf2f7" stroke="#cbd5e0" stroke-width="1" />
+        <text x="330" y="300" font-size="11" font-weight="700" text-anchor="middle" fill="#1a202c">보수적 최대 표본오차(p̂ = 0.5 기준): E_max = 1.96 × 0.5 / √1000 = ±3.10%p (95% 신뢰수준)</text>
+      </svg>
+      <div class="caption">A후보(52.0%)가 B후보(48.0%)보다 4.0%p 높게 나와도, 두 후보의 95% 신뢰구간 [48.9%, 55.1%]과 [44.9%, 51.1%]가 겹치므로 통계적으로 우열을 단정할 수 없는 '오차범위 내 접전'이다!</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>뉴스 여론조사 문해력 경보 3가지!</strong>
+      <ul>
+        <li><strong>함정 ① <code>%</code>와 <code>%p</code>(퍼센트포인트) 혼동</strong>: 지지율 \(52\%\)에서 표본오차 \(\pm 3.1\%\text{p}\)는 \(52 - 3.1 = 48.9\%\)에서 \(52 + 3.1 = 55.1\%\)까지를 뜻한다 (\(52\)의 \(3.1\%\)인 \(\pm 1.61\)을 더하고 빼는 게 아니다!).</li>
+        <li><strong>함정 ② "표본오차 \(\pm 3.1\%\text{p}\)니까 1·2위 격차가 \(3.2\%\text{p}\)면 오차범위 밖 우세?" → 절대 아니다!</strong>
+          단일 후보의 신뢰구간 폭이 양쪽으로 \(\pm 3.1\%\text{p}\)이므로, 두 후보의 구간이 겹치지 않고 확실히 벌어지려면 격차가 최소 <strong>\(2 \times 3.1 = 6.2\%\text{p}\)</strong> 이상 나야 한다! (\(4.0\%\text{p}\) 차이는 명백한 오차범위 내 접전!)</li>
+        <li><strong>함정 ③ 비표본오차(표본 편향)</strong>: 표본오차 공식 \(\pm \frac{0.98}{\sqrt{n}}\)은 완벽한 <strong>임의추출</strong>을 전제한다. 유도 질문, 극도로 낮은 응답률(\(2 \sim 3\%\)), 특정 연령층만 응답하는 유선전화 편향 등이 개입하면 표본이 \(10\)만 명이어도 결과는 크게 왜곡된다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-2 · 모비율의 95% 신뢰구간 및 목표 오차한계 달성을 위한 최소 표본 크기</strong>
+      <p>어느 도시 유권자 중 임의로 추출한 \(n = 400\)명에게 정책 A에 대한 찬반을 물었더니 \(240\)명이 찬성하였다. (단, \(P(|Z| \le 1.96) = 0.95\))</p>
+      <ol>
+        <li><strong>전체 유권자의 정책 A 찬성률(모비율 \(p\))에 대한 신뢰도 \(95\%\) 신뢰구간</strong>:
+          표본비율 \(\hat{p} = \frac{240}{400} = 0.6\), \(\hat{q} = 1 - 0.6 = 0.4\).
+          표준오차는
+          $$ \sqrt{\frac{\hat{p}\hat{q}}{n}} = \sqrt{\frac{0.6 \times 0.4}{400}} = \sqrt{\frac{0.24}{400}} = \frac{\sqrt{0.24}}{20} \approx \frac{0.4899}{20} \approx 0.0245 $$
+          오차한계는 \(1.96 \times 0.0245 \approx 0.0480\) (\(4.8\%\text{p}\))이므로, 모비율 \(p\)의 \(95\%\) 신뢰구간은
+          $$ 0.6 - 0.048 \le p \le 0.6 + 0.048 \implies \mathbf{0.552 \le p \le 0.648} \quad (55.2\% \sim 64.8\%) $$
+        </li>
+        <li><strong>모비율의 추정 오차 \(|\hat{p} - p|\)를 신뢰도 \(95\%\)에서 \(\hat{p}\) 값에 관계없이 항상 \(0.02\)(\(2\%\text{p}\)) 이하로 만들려면 최소 몇 명을 조사해야 하는가?</strong>
+          최대 표본오차 조건 \(\hat{p}\hat{q} \le \frac{1}{4}\) (\(\sqrt{\hat{p}\hat{q}} \le 0.5\))을 적용한다:
+          $$ 1.96 \times \frac{0.5}{\sqrt{n}} \le 0.02 \iff \frac{0.98}{\sqrt{n}} \le 0.02 \iff \sqrt{n} \ge 49 \implies n \ge 49^2 = \mathbf{2,401\text{명}} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>대통합 완전 대비표 — 모평균의 추정 vs 모비율의 추정</h2>
+    <p>
+      3단원(모평균의 추정)과 4단원(모비율의 추정)은 겉모습 기호만 다를 뿐, 본질적으로 <strong>동일한 통계적 추론 엔진</strong>에서 작동합니다.
+      아래 대비표를 한 번에 조망하면 두 단원의 공식·조건·함정을 단 하나의 혼동도 없이 완벽히 마스터할 수 있습니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>모평균의 추정 vs 모비율의 추정 (2022 개정 부활) 완전 대비표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>모평균의 추정 (3단원)</th>
+          <th>모비율의 추정 (4단원 · 2022 개정 추가!)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>자료의 성격</strong></td>
+          <td>양적 자료 (키, 무게, 점수, 수명 등 수치 측정값)</td>
+          <td>질적·범주형 자료 (찬성/반대, 지지/비지지, 양품/불량품)</td>
+        </tr>
+        <tr>
+          <td><strong>추정 대상 (모수 · 상수)</strong></td>
+          <td>모평균 \(m\) (모표준편차 \(\sigma\))</td>
+          <td>모비율 \(p\) (\(q = 1 - p\))</td>
+        </tr>
+        <tr>
+          <td><strong>추정량 (통계량 · 확률변수)</strong></td>
+          <td>표본평균 \(\bar{X} = \dfrac{X_1 + \cdots + X_n}{n}\)</td>
+          <td>표본비율 \(\hat{p} = \dfrac{X}{n}\) (단, \(X \sim B(n, p)\))</td>
+        </tr>
+        <tr>
+          <td><strong>추정량의 기댓값</strong></td>
+          <td>\(E(\bar{X}) = m\)</td>
+          <td>\(E(\hat{p}) = p\)</td>
+        </tr>
+        <tr>
+          <td><strong>추정량의 분산</strong></td>
+          <td>\(V(\bar{X}) = \dfrac{\sigma^2}{n}\)</td>
+          <td>\(V(\hat{p}) = \dfrac{pq}{n}\)</td>
+        </tr>
+        <tr>
+          <td><strong>표준오차 (추정량의 표준편차)</strong></td>
+          <td>\(\sigma(\bar{X}) = \dfrac{\sigma}{\sqrt{n}}\)</td>
+          <td>\(\sigma(\hat{p}) = \sqrt{\dfrac{pq}{n}}\)</td>
+        </tr>
+        <tr>
+          <td><strong>정규분포 성립 조건</strong></td>
+          <td>모집단이 정규분포이면 <strong>모든 \(n\)</strong>에서 정확히 성립<br>(비정규 모집단은 \(n\)이 충분히 클 때 중심극한정리)</td>
+          <td><strong>\(n\)이 충분히 클 때</strong> (\(np \ge 5,\; nq \ge 5\))<br>이항분포의 정규근사로 근사 성립</td>
+        </tr>
+        <tr>
+          <td><strong>표준화 변수 \(Z \sim N(0,1)\)</strong></td>
+          <td>\(Z = \dfrac{\bar{X} - m}{\sigma / \sqrt{n}}\)</td>
+          <td>\(Z = \dfrac{\hat{p} - p}{\sqrt{pq / n}}\)</td>
+        </tr>
+        <tr>
+          <td><strong>95% 신뢰구간 (\(k = 1.96\))</strong></td>
+          <td>\(\bar{x} - 1.96\dfrac{\sigma}{\sqrt{n}} \le m \le \bar{x} + 1.96\dfrac{\sigma}{\sqrt{n}}\)</td>
+          <td>\(\hat{p} - 1.96\sqrt{\dfrac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + 1.96\sqrt{\dfrac{\hat{p}\hat{q}}{n}}\)</td>
+        </tr>
+        <tr>
+          <td><strong>99% 신뢰구간 (\(k = 2.58\))</strong></td>
+          <td>\(\bar{x} - 2.58\dfrac{\sigma}{\sqrt{n}} \le m \le \bar{x} + 2.58\dfrac{\sigma}{\sqrt{n}}\)</td>
+          <td>\(\hat{p} - 2.58\sqrt{\dfrac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + 2.58\sqrt{\dfrac{\hat{p}\hat{q}}{n}}\)</td>
+        </tr>
+        <tr>
+          <td><strong>신뢰구간의 길이 \(L\)</strong></td>
+          <td>\(L = 2k\dfrac{\sigma}{\sqrt{n}}\) (표본평균 \(\bar{x}\)에 무관!)</td>
+          <td>\(L = 2k\sqrt{\dfrac{\hat{p}\hat{q}}{n}}\) (표본비율 \(\hat{p}\)에 <strong>의존</strong>! 최대는 \(\hat{p}=0.5\)일 때)</td>
+        </tr>
+        <tr>
+          <td><strong>미지 표준오차 대체 원리</strong></td>
+          <td>\(\sigma\)를 모르고 \(n\)이 크면 <strong>표본표준편차 \(s\)</strong>로 대체</td>
+          <td>\(p\)를 구하는 중이므로 \(n\)이 클 때 <strong>표본비율 \(\hat{p}, \hat{q}\)</strong>로 대체</td>
+        </tr>
+        <tr>
+          <td><strong>대표 실생활 활용</strong></td>
+          <td>신제품 배터리 평균 수명, 전국 학생 평균 신장·점수</td>
+          <td>선거 여론조사 지지율(\(\pm 3.1\%\text{p}\)), 신약 치료율, 공장 불량률</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 2022 개정 부활 '모비율의 추정', \(\hat{p}\) 대입 정당화 및 여론조사 문해력 수업</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "대통령 선거 때 유권자 4,400만 명 중 겨우 1,000명(0.002%!)에게만 전화해서 뽑은 여론조사인데, 방송국들은 왜 늘 '표본오차 \(\pm 3.1\%\text{p}\)'라고 자신 있게 자막을 띄울까요? 그 \(3.1\)이라는 마법의 숫자는 어디서 나왔을까요?", "모비율 \(p\)를 모르니까 추정하려는 건데, 신뢰구간 공식 \(\sqrt{\frac{pq}{n}}\) 안에 정작 모르는 \(p\)가 들어 있습니다. 이 모순을 어떻게 빠져나갈 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"모평균 추정 공식과 모비율 추정 공식을 완전히 별개의 암기 과목으로 느낀다"</strong>: <code>성질 있음 = 1, 없음 = 0</code> 코딩을 칠판에 적어 "표본비율 \(\hat{p}\)는 0과 1의 표본평균 \(\bar{X}\)이고, \(m=p\), \(\sigma^2=pq\)일 뿐!"임을 1분만 보여 주면 학생들이 두 단원이 완전히 같은 뼈대임을 단번에 깨닫고 암기 부담이 절반으로 줍니다. ② <strong>모평균처럼 모비율 신뢰구간 길이도 \(\hat{p}\)와 무관하다고 착각!</strong>: 모평균은 \(L = 2k\frac{\sigma}{\sqrt{n}}\)이라 \(\bar{x}\)가 빠지지만, 모비율은 \(L = 2k\sqrt{\frac{\hat{p}\hat{q}}{n}}\) 안에 \(\hat{p}\hat{q}\)가 살아 있으므로 \(\hat{p}=0.5\)일 때 길이가 최대(\(\hat{p}=0.1\)이면 훨씬 짧아짐!)임을 대비표로 꼭 짚어 주세요. ③ <strong>"지지율 격차 4%p &gt; 표본오차 3.1%p이므로 A후보가 오차범위 밖 우세!"</strong>: 위 SVG처럼 A후보와 B후보의 수직선 신뢰구간 막대 두 개를 나란히 겹쳐 그리면 왜 \(2 \times 3.1 = 6.2\%\text{p}\)가 기준인지 3초 만에 직관적으로 이해합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 1차시에는 실제 최근 언론 여론조사 기사(또는 학교 급식 메뉴 선호도 조사) 캡처 화면을 띄워 놓고 "오늘 수업이 끝나면 저 자막의 <code>95% 신뢰수준, ±3.1%p</code>를 계산기 하나로 직접 검증한다!"는 목표로 동기유발을 걸어 주세요. 판서는 <code>B(n,p) → (÷n) → p̂ ~ N(p, pq/n) → p̂ ± k√(p̂q̂/n) → p̂q̂ ≤ 1/4 → 0.98/√1000 ≈ 3.1%p</code>의 5단계 화살표로 한 판에 완결하면 최고의 명강의 흐름이 됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 이차함수의 최댓값(\(\hat{p}(1-\hat{p}) \le \frac{1}{4}\))이 여론조사 최대 표본오차 유도에 멋지게 재등장합니다! 또한 1단원 큰 수의 법칙(\(V(\frac{X}{n})=\frac{pq}{n} \to 0\))과 2단원 이항분포 정규근사(\(np \ge 5, nq \ge 5\))가 이 절에서 모두 회수됩니다. 후속으로 대학 통계학의 비율 가설검정(Z-test), A/B 테스트(웹·앱 전환율 차이 검정)로 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2015 개정 시기에 만들어진 기출문제집에는 '모비율의 추정' 문항이 통째로 빠져 있으므로, 교사는 <strong>2009 개정 시절(2016~2020학년도 수능·평가원) 기출 문항과 2022 개정 교과서 신유형</strong>을 반드시 별도로 선별해 보충해야 합니다! 수행평가로 "언론 여론조사 기사 1건을 골라 표본 크기 \(n\)으로 표본오차를 직접 검산하고, '오차범위 내/외' 보도 표현의 적절성과 비표본오차 가능성을 비평하는 리포트"를 운영하면 성취기준 <var>12확통03-07</var>의 취지를 완벽히 달성할 수 있습니다.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>2022 개정 〈확률과 통계〉 3. 통계 전체 조망 · 확률분포에서 모평균·모비율 추정까지의 대서사</strong><br>
+      ① <strong>이산확률변수와 이항분포</strong>에서 확률의 무게중심 \(E(X)\), 퍼짐 \(V(X)=E(X^2)-\{E(X)\}^2\), 선형변환(\(\sigma(aX+b)=|a|\sigma(X)\)), 이항분포 \(B(n,p)\)의 \(np, npq\), 큰 수의 법칙을 확립하고,<br>
+      ② <strong>연속확률변수와 정규분포</strong>에서 넓이 기반 확률(\(P(X=a)=0\)), 종 모양 곡선 \(N(m,\sigma^2)\), 표준화 \(Z=\frac{X-m}{\sigma}\)을 거쳐 큰 이항분포까지 정규분포 \(N(np, npq)\)로 통합하며,<br>
+      ③ <strong>표본평균과 모평균의 추정</strong>에서 \(\bar{X} \sim N\!\left(m, \frac{\sigma^2}{n}\right)\)과 중심극한정리를 토대로 모평균 신뢰구간과 신뢰도 95%의 참된 빈도론적 의미('움직이는 그물')를 정립한 뒤,<br>
+      ④ <strong>모비율의 추정(2022 개정 부활!)</strong>에서 이항분포 정규근사와 추정 원리를 하나로 융합해 표본비율 \(\hat{p} \sim N\!\left(p, \frac{pq}{n}\right)\)과 모비율 신뢰구간 \(\hat{p} \pm k\sqrt{\frac{\hat{p}\hat{q}}{n}}\), 그리고 뉴스 여론조사 \(\pm 3.1\%\text{p}\)의 수학적 비밀까지 완벽하게 관통합니다.
+    </div>
+  </article>
+</body>
+
+</html>

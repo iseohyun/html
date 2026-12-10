@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 대수, 수학1, 삼각함수, 삼각방정식, 삼각부등식, 삼각함수 최대 최소, 대칭축, 실근의 합, 단위원, 2022 개정 교육과정, 2028 수능, iseohyun">
+  <meta keywords="고등수학, 대수, 삼각방정식, 삼각부등식, 삼각함수 그래프, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>삼각방정식과 부등식: 대수 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 일반선택 「대수」 · 2. 삼각함수 &gt; 삼각방정식과 부등식</span>
+      <ul>
+        <li><strong>교과 위치 및 성취기준</strong>: 2022 개정 교육과정 일반선택 <strong>대수</strong>(구 2015 개정 「수학Ⅰ」) 2단원 <strong>삼각함수</strong> · 성취기준 <var>12대수02-02</var> (<em>"삼각함수의 뜻을 알고, 사인함수, 코사인함수, 탄젠트함수의 그래프를 그릴 수 있다 — 삼각함수의 그래프를 활용하여 간단한 삼각방정식과 삼각부등식을 해결한다"</em>).</li>
+        <li><strong>2028 수능 범위 및 개편 핵심 포인트</strong>: 2028학년도 수능부터 선택과목이 폐지되고 전 수험생 공통 범위(<strong>대수 · 미적분Ⅰ · 확률과 통계</strong>)로 통합됩니다. 「미적분Ⅱ」의 삼각함수 덧셈정리·배각공식이 수능 직접 범위에서 제외되는 대신, <strong>대수 삼각함수 그래프의 주기성·대칭성, 각 변환, \(t = \sin x \in [-1, 1]\) 치환 제한구간 판정, 직선과의 교점 개수 및 모든 실근의 합</strong>을 묻는 핵심 준킬러 문항 비중이 더욱 강화됩니다.</li>
+        <li><strong>동일 단원 및 선수·후속 연계</strong>:
+          <a href="./index.html">삼각함수 정의·호도법·기본 그래프·각의 변환</a>(선수 필수) → <strong>[현재 문서: 그래프 대칭성·최대최소·삼각방정식과 부등식]</strong> → <a href="./law_sin.html">사인법칙</a> · <a href="./law_cos.html">코사인법칙</a>(삼각형 활용) ↔ 고1 공통수학1(이차함수 제한구간 최대·최소, 이차부등식, 유리함수) ↔ 후속 <a href="../../calculus2/trig-addition.html">미적분Ⅱ 삼각함수의 덧셈정리·합성</a>.
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      삼각함수의 정의와 호도법, 기본 그래프와 각의 변환(<a href="./index.html">삼각함수 기본</a>)이 <strong>악보와 음계를 익히는 단계</strong>라면,
+      이 문서에서 다루는 <strong>그래프의 대칭성·최대최소·삼각방정식·삼각부등식</strong>은 실제로 삼각함수라는 파동을 자유자재로 조종하고 해독하는 <strong>연주와 해석의 핵심 단계</strong>입니다.
+      특히 다항방정식과 달리 삼각함수는 <strong>① 주기성(끝없이 반복)</strong>, <strong>② 강한 대칭성(선대칭·점대칭)</strong>, <strong>③ 유계성(\(-1 \le \sin x, \cos x \le 1\))</strong>이라는 세 가지 고유한 성질을 동시에 가지므로,
+      이 세 기둥을 하나의 통일된 시선으로 꿰뚫는 순간 모든 방정식·부등식·최대최소 문제가 놀라울 정도로 명쾌하게 풀립니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>대수 · 2. 삼각함수(삼각방정식과 부등식) 전체 학습 로드맵</caption>
+      <thead>
+        <tr>
+          <th>대주제</th>
+          <th>핵심 개념 및 도구</th>
+          <th>수능·내신 1순위 출제 유형</th>
+          <th>최다 감점 함정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 그래프의 대칭성과 최대·최소</strong></td>
+          <td>\(y = a\sin(bx+c)+d\)의 진폭·주기·대칭축·대칭점, \(\sin^2 x + \cos^2 x = 1\) 통일, 이차·유리함수 치환</td>
+          <td>그래프에서 미정계수 \(a,b,c,d\) 역추적, 이차식·분수식 꼴 치환 최대·최소, 절댓값 그래프 주기 판별</td>
+          <td>\(a &lt; 0\) 부호 무시, \(b\)로 안 묶은 평행이동, 치환 후 \(-1 \le t \le 1\) 변역 누락</td>
+        </tr>
+        <tr>
+          <td><strong>2. 삼각방정식의 해법</strong></td>
+          <td>단위원 풀이 vs 그래프 대칭성 풀이, 대칭축 기반 실근의 합, 치환형 \(bx+c=t\), 이차형·동차형(\(\tan x\))</td>
+          <td>특수각 아닌 방정식의 <strong>모든 실근의 합</strong>, 치환형 실근 개수·합, \(\cos^2 x\) 변형 이차방정식</td>
+          <td>치환 시 \(t\) 변역 미변환, 근의 합을 \(x\)로 환원 누락, 곱꼴에서 \(\sin x\) 함부로 약분</td>
+        </tr>
+        <tr>
+          <td><strong>3. 삼각부등식·교점 개수·항상 성립</strong></td>
+          <td>점근선 분할 부등식, \(\sin x &gt; \cos x\) 비교, 제한구간 \([-1,1]\) 이차부등식, \(\sin x = ax\) 교점 수</td>
+          <td>\(\tan x\) 점근선 경계 처리, 모든 실수 \(x\)에 대한 이차 삼각부등식, 초월방정식 실근 개수 세기</td>
+          <td>점근선에 등호(\(\le\)) 포함, \(\cos x\) 부호 무시 나눗셈, <strong>단순 판별식 \(D &lt; 0\) 오용</strong>, \(\cos x = ax\) 대칭 착각</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 삼각함수 그래프의 대칭성과 최대·최소 -->
+    <!-- ===================================================================== -->
+    <h1>삼각함수 그래프의 대칭성과 최대·최소</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12대수02-02</var></span>
+      <ul>
+        <li><strong><a href="./index.html">삼각함수 기본</a></strong>: 단위원 정의 \(P(\cos\theta, \sin\theta)\), 기본 항등식 \(\sin^2\theta + \cos^2\theta = 1\), \(\tan\theta = \frac{\sin\theta}{\cos\theta}\), 각 변환 공식 \(\frac{\pi}{2}\times n \pm \theta\).</li>
+        <li><strong>고1 공통수학1 · 이차함수의 최대·최소</strong>: 제한된 범위 \(\alpha \le t \le \beta\)에서 이차함수 \(f(t) = a(t-p)^2 + q\)는 꼭짓점(대칭축 \(t=p\))이 구간 안에 있는지 밖에 있는지에 따라 최댓값·최솟값 위치가 달라진다.</li>
+        <li><strong>고1 공통수학2 · 유리함수와 도형의 이동</strong>: 유리함수 \(y = \frac{k}{t - p} + q\)는 점근선 \(t = p\)를 제외한 각 구간에서 순증가 또는 순감소(단조)하며, \(y = f(bx + c) + d = f\!\left(b\left(x + \frac{c}{b}\right)\right) + d\)의 평행이동 규칙을 따른다.</li>
+      </ul>
+    </div>
+
+    <h2>\(y = a\sin(bx + c) + d\)의 주기·진폭·평행이동과 대칭축·대칭점</h2>
+    <p>
+      삼각함수의 그래프를 단순히 "물결 모양"으로만 기억하면 방정식과 부등식 단계에서 반드시 한계에 부딪힙니다.
+      일반형 삼각함수 \(y = a\sin(bx + c) + d\) (\(a \neq 0,\; b \neq 0\))는 반드시 \(x\)의 계수 \(b\)로 먼저 묶은 <strong>표준형</strong>으로 읽어야 하며,
+      파동의 네 요소(진폭·주기·평행이동·중심선)와 더불어 <strong>선대칭축과 점대칭점의 위치</strong>를 즉각 읽어낼 수 있어야 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>일반형 삼각함수 \(y = a\sin(bx+c)+d,\; y = a\cos(bx+c)+d,\; y = a\tan(bx+c)+d\) 핵심 공식 (\(a \neq 0,\; b \neq 0\))</strong>
+      <p>먼저 \(x\)의 계수 \(b\)로 묶어 표준형 \(y = a\sin\!\left(b\left(x + \frac{c}{b}\right)\right) + d\) 꼴로 변형한다.</p>
+      <ol>
+        <li><strong>최댓값·최솟값과 중심선(\(\sin, \cos\))</strong>: 모든 실수 \(x\)에 대하여 \(-1 \le \sin(bx+c) \le 1\)이므로
+          $$ \text{중심선: } y = d, \qquad \text{진폭: } |a|, \qquad \text{최댓값 } M = |a| + d, \qquad \text{최솟값 } m = -|a| + d $$
+          <em>(반대로 그래프에서 \(M, m\)이 주어지면 \(d = \frac{M + m}{2}\), \(|a| = \frac{M - m}{2}\)로 즉시 역산한다!)</em>
+        </li>
+        <li><strong>주기 \(T\)</strong>: \(\sin, \cos\)은 \(T = \displaystyle\frac{2\pi}{|b|}\), \(\tan\)는 \(T = \displaystyle\frac{\pi}{|b|}\). <em>(평행이동 \(c, d\)와 진폭 \(a\)는 주기에 전혀 영향을 주지 않는다!)</em></li>
+        <li><strong>평행이동</strong>: 기본형 \(y = a\sin(bx)\)의 그래프를 \(x\)축 방향으로 \(-\frac{c}{b}\), \(y\)축 방향으로 \(d\)만큼 평행이동.</li>
+        <li><strong>대칭축(선대칭)과 대칭점(점대칭) (\(n \in \mathbb{Z}\))</strong>: 위상각 \(u = bx + c\)를 기준으로 판정한다!
+          <ul>
+            <li><strong>\(y = a\sin(bx+c)+d\)</strong>:
+              <ul>
+                <li>대칭축(극대·극소 통과): \(bx + c = \frac{\pi}{2} + n\pi \iff x = \frac{1}{b}\left(\frac{\pi}{2} + n\pi - c\right)\)</li>
+                <li>대칭점(중심선 교점): \(bx + c = n\pi\)일 때의 점 \(\left(\frac{n\pi - c}{b},\; d\right)\)</li>
+              </ul>
+            </li>
+            <li><strong>\(y = a\cos(bx+c)+d\)</strong>:
+              <ul>
+                <li>대칭축(극대·극소 통과): \(bx + c = n\pi \iff x = \frac{n\pi - c}{b}\)</li>
+                <li>대칭점(중심선 교점): \(bx + c = \frac{\pi}{2} + n\pi\)일 때의 점 \(\left(\frac{1}{b}\left(\frac{\pi}{2} + n\pi - c\right),\; d\right)\)</li>
+              </ul>
+            </li>
+            <li><strong>\(y = a\tan(bx+c)+d\)</strong>:
+              <ul>
+                <li><strong>선대칭축 없음!</strong> (어느 수직선으로 접어도 겹치지 않는다)</li>
+                <li>대칭점: \(bx + c = \frac{n\pi}{2}\)일 때의 점 \(\left(\frac{n\pi/2 - c}{b},\; d\right)\) — <em>중심선 교점(\(n\) 짝수)뿐 아니라 점근선과 중심선의 교점(\(n\) 홀수)에도 점대칭!</em></li>
+                <li>점근선 방정식: \(bx + c = \frac{\pi}{2} + n\pi \iff x = \frac{1}{b}\left(\frac{\pi}{2} + n\pi - c\right)\)</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 유도 · 왜 \(y = a\sin(bx+c)+d\)는 극대·극소 직선에 선대칭이고 중심선 교점에 점대칭인가?</strong>
+      <p>함수 \(f(x) = a\sin(bx+c) + d\)에 대하여 두 대칭 항등식 \(f(2p - x) = f(x)\)(직선 \(x = p\) 대칭)와 \(f(2q - x) + f(x) = 2d\)(점 \((q, d)\) 대칭)를 직접 검증하자.</p>
+      <ol>
+        <li><strong>선대칭축 유도</strong>: \(bp + c = \frac{\pi}{2} + n\pi\) (\(n \in \mathbb{Z}\))라 하면 \(2bp + 2c = (2n+1)\pi\)이다. 따라서
+          $$ b(2p - x) + c = (2bp + 2c) - (bx + c) = (2n+1)\pi - (bx + c) $$
+          각 변환 공식 \(\sin\!\big((2n+1)\pi - \theta\big) = \sin(\pi - \theta) = \sin\theta\)에 의해
+          $$ f(2p - x) = a\sin\!\big((2n+1)\pi - (bx + c)\big) + d = a\sin(bx + c) + d = f(x) $$
+          가 모든 실수 \(x\)에서 항등적으로 성립한다. 즉 <strong>극댓값·극솟값을 취하는 모든 수직선 \(x = p\)가 정확히 그래프의 대칭축</strong>이다!
+        </li>
+        <li><strong>점대칭점 유도</strong>: \(bq + c = n\pi\) (\(n \in \mathbb{Z}\))라 하면 \(2bq + 2c = 2n\pi\)이다. 따라서
+          $$ b(2q - x) + c = 2n\pi - (bx + c) $$
+          각 변환 공식 \(\sin(2n\pi - \theta) = \sin(-\theta) = -\sin\theta\)에 의해
+          $$ f(2q - x) + f(x) = \big(-a\sin(bx+c) + d\big) + \big(a\sin(bx+c) + d\big) = 2d $$
+          가 모든 실수 \(x\)에서 성립한다. 즉 <strong>곡선이 중심선 \(y = d\)와 만나는 모든 점 \((q, d)\)가 그래프의 대칭점</strong>이다! \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>\(\sin,\; \cos,\; \tan\) 기본형 및 절댓값 변형 그래프의 주기·치역·대칭성 완벽 비교표</caption>
+      <thead>
+        <tr>
+          <th>함수식</th>
+          <th>치역 (최댓값 / 최솟값)</th>
+          <th>기본 주기 \(T\)</th>
+          <th>선대칭축 (\(n \in \mathbb{Z}\))</th>
+          <th>점대칭점 / 점근선</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(y = \sin x\)</td>
+          <td>\([-1,\, 1]\)</td>
+          <td>\(2\pi\)</td>
+          <td>\(x = \frac{\pi}{2} + n\pi\)</td>
+          <td>대칭점 \((n\pi,\, 0)\)</td>
+        </tr>
+        <tr>
+          <td>\(y = \cos x\)</td>
+          <td>\([-1,\, 1]\)</td>
+          <td>\(2\pi\)</td>
+          <td>\(x = n\pi\)</td>
+          <td>대칭점 \(\left(\frac{\pi}{2}+n\pi,\, 0\right)\)</td>
+        </tr>
+        <tr>
+          <td>\(y = \tan x\)</td>
+          <td>실수 전체 (최대·최소 없음)</td>
+          <td>\(\pi\)</td>
+          <td>없음</td>
+          <td>대칭점 \(\left(\frac{n\pi}{2},\, 0\right)\), 점근선 \(x = \frac{\pi}{2} + n\pi\)</td>
+        </tr>
+        <tr>
+          <td>\(y = |\sin x|\)</td>
+          <td>\([0,\, 1]\)</td>
+          <td><strong>\(\pi\) (절반!)</strong></td>
+          <td>\(x = \frac{n\pi}{2}\)</td>
+          <td>\(x\)축 아래를 접어 올림 → 점대칭 사라짐</td>
+        </tr>
+        <tr>
+          <td>\(y = |\cos x|\)</td>
+          <td>\([0,\, 1]\)</td>
+          <td><strong>\(\pi\) (절반!)</strong></td>
+          <td>\(x = \frac{n\pi}{2}\)</td>
+          <td>\(x\)축 아래를 접어 올림 → 우함수 유지</td>
+        </tr>
+        <tr>
+          <td>\(y = |\tan x|\)</td>
+          <td>\([0,\, \infty)\)</td>
+          <td><strong>\(\pi\) (유지!)</strong></td>
+          <td>\(x = \frac{n\pi}{2}\)</td>
+          <td>점근선 \(x = \frac{\pi}{2}+n\pi\) (주기가 줄지 않음 주의!)</td>
+        </tr>
+        <tr>
+          <td>\(y = \sin|x|\)</td>
+          <td>\([-1,\, 1]\)</td>
+          <td><strong>주기함수 아님!</strong></td>
+          <td>\(x = 0\) (\(y\)축 대칭만)</td>
+          <td>\(x \ge 0\) 부분을 \(y\)축 대칭 복사 (원점 뾰족점)</td>
+        </tr>
+        <tr>
+          <td>\(y = \cos|x|\)</td>
+          <td>\([-1,\, 1]\)</td>
+          <td><strong>\(2\pi\) (원래와 동일!)</strong></td>
+          <td>\(x = n\pi\)</td>
+          <td>\(\cos(-x)=\cos x\)이므로 \(y = \cos x\)와 완전히 일치!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>그래프 변형 3대 최다 함정 주의보!</strong>
+      <ol>
+        <li><strong>\(a &lt; 0\)일 때 최댓값 오답</strong>: \(y = -2\sin 3x + 5\)에서 최댓값은 \(-2 + 5 = 3\)이 아니라 \(|-2| + 5 = \mathbf{7}\), 최솟값은 \(-|-2| + 5 = \mathbf{3}\)이다! \(a &lt; 0\)은 진폭이 음수라는 뜻이 아니라 <strong>\(x\)축 대칭(상하 반전)</strong>을 의미한다.</li>
+        <li><strong>평행이동에서 \(b\)를 안 묶고 읽기</strong>: \(y = \sin\!\left(2x - \frac{\pi}{3}\right)\)의 \(x\)축 평행이동은 \(+\frac{\pi}{3}\)이 아니라 \(y = \sin\!\left(2\left(x - \frac{\pi}{6}\right)\right)\)이므로 <strong>\(+\frac{\pi}{6}\)</strong>이다.</li>
+        <li><strong>\(y = |\sin x + k|\) (\(k \neq 0\))의 주기 반감 착각</strong>: \(y = |\sin x|\)는 양의 봉우리와 음의 골짜기가 대칭이라 접어 올리면 주기가 \(\pi\)로 절반이 되지만, \(y = \left|\sin x - \frac{1}{2}\right|\)처럼 중심선이 \(0\)이 아닌 경우 큰 봉우리(높이 \(\frac{3}{2}\))와 작은 봉우리(높이 \(\frac{1}{2}\))가 번갈아 나타나므로 <strong>주기가 \(\pi\)가 아니라 원래 그대로 \(2\pi\)</strong>이다!</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 그래프 성질에서 미정계수 \(a, b, c, d\) 역추적하기</strong>
+      <p>함수 \(f(x) = a\cos(bx + c) + d\) (\(a &gt; 0,\; b &gt; 0,\; 0 &lt; c &lt; \pi\))가 다음 조건을 모두 만족시킬 때, 상수 \(a, b, c, d\)의 값을 구하시오.</p>
+      <ul>
+        <li>(가) 최댓값은 \(5\), 최솟값은 \(-1\)이다.</li>
+        <li>(나) 주기는 \(\pi\)이다.</li>
+        <li>(다) 곡선 \(y = f(x)\)는 직선 \(x = \frac{\pi}{6}\)에 대하여 대칭이고, 최솟값 \(f\!\left(\frac{\pi}{6}\right) = -1\)을 갖는다.</li>
+      </ul>
+      <p><strong>[단계별 풀이]</strong></p>
+      <ol>
+        <li><strong>조건 (가) → \(a, d\) 결정</strong>: \(a &gt; 0\)이므로 최댓값 \(a + d = 5\), 최솟값 \(-a + d = -1\). 두 식을 연립하면
+          $$ d = \frac{5 + (-1)}{2} = \mathbf{2}, \qquad a = \frac{5 - (-1)}{2} = \mathbf{3} $$
+        </li>
+        <li><strong>조건 (나) → \(b\) 결정</strong>: \(b &gt; 0\)이고 코사인 함수의 주기가 \(\frac{2\pi}{b} = \pi\)이므로 \(b = \mathbf{2}\).</li>
+        <li><strong>조건 (다) → 한 점 대입으로 \(c\) 결정 (평행이동 눈대중보다 안전!)</strong>: \(f(x) = 3\cos(2x + c) + 2\)에 \(x = \frac{\pi}{6}\)을 대입하면 최솟값 \(-1\)이므로
+          $$ 3\cos\!\left(\frac{\pi}{3} + c\right) + 2 = -1 \implies \cos\!\left(\frac{\pi}{3} + c\right) = -1 $$
+          \(\cos\theta = -1 \iff \theta = (2n + 1)\pi\) (\(n \in \mathbb{Z}\))이므로 \(\frac{\pi}{3} + c = 2n\pi + \pi \implies c = 2n\pi + \frac{2\pi}{3}\).
+          주어진 범위 \(0 &lt; c &lt; \pi\)를 만족하는 정수 \(n\)은 \(n = 0\)뿐이므로 \(c = \mathbf{\frac{2\pi}{3}}\)이다.
+        </li>
+      </ol>
+      <p>따라서 \(a = \mathbf{3},\; b = \mathbf{2},\; c = \mathbf{\frac{2\pi}{3}},\; d = \mathbf{2}\)이다. <em>(검산: \(f\!\left(\frac{\pi}{6}\right) = 3\cos\pi + 2 = -1\), 대칭축 \(2x + \frac{2\pi}{3} = \pi \implies x = \frac{\pi}{6}\) 완벽 일치! 이처럼 마지막에 일반각 \(2n\pi\)를 붙여 \(c\)의 범위 조건에 맞는 정수 \(n\)을 고르는 습관이 부호·위상 오답을 100% 막아준다.)</em></p>
+    </div>
+
+    <h2>이차식 꼴 삼각함수의 최대·최소 (\(\sin^2 x + \cos^2 x = 1\) 변환 + \(t \in [-1, 1]\))</h2>
+    <p>
+      \(\sin x\)와 \(\cos x\)가 이차식 형태로 뒤섞인 함수의 최댓값과 최솟값을 구하는 문제는 내신과 수능의 단골 필수 유형입니다.
+      핵심은 <strong>"각 통일 → 함수 종류 통일 → 치환과 변역 강제 → 제한구간 이차함수 최대·최소"</strong>의 4단계 파이프라인을 한 치의 누락 없이 밟는 것입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>이차식 꼴 삼각함수 최대·최소 4단계 표준 알고리즘</strong>
+      <ol>
+        <li><strong>1단계 (각 통일)</strong>: \(\sin\!\left(x + \frac{\pi}{2}\right) = \cos x\), \(\cos(\pi - x) = -\cos x\) 등 각 변환 공식을 써서 모든 삼각함수의 괄호 안 각을 하나의 변수(보통 \(x\))로 맞춘다.</li>
+        <li><strong>2단계 (함수 종류 통일 — 일차항 기준!)</strong>: 항등식 \(\sin^2 x + \cos^2 x = 1\)을 사용하여 <strong>일차항에 맞추어 이차항을 바꾼다</strong>.
+          <ul>
+            <li>일차항이 \(\sin x\)이면 \(\cos^2 x = 1 - \sin^2 x\) 대입</li>
+            <li>일차항이 \(\cos x\)이면 \(\sin^2 x = 1 - \cos^2 x\) 대입</li>
+          </ul>
+          <em>(일차항 \(\sin x\)를 \(\pm\sqrt{1 - \cos^2 x}\)로 바꾸면 무리식이 되어 풀이가 망가지므로 반드시 제곱항을 바꾼다!)</em>
+        </li>
+        <li><strong>3단계 (치환 및 변역 확정)</strong>: \(t = \sin x\) (또는 \(t = \cos x\))로 치환하고 <strong>\(t\)의 변역</strong>을 적는다.
+          <ul>
+            <li>\(x\)가 모든 실수(또는 한 주기 이상 \([0, 2\pi)\))이면: <strong>\(-1 \le t \le 1\)</strong></li>
+            <li>\(x\)의 범위가 일부 구간으로 제한되어 있으면(예: \(\frac{\pi}{6} \le x \le \frac{5\pi}{6}\)): 반드시 그래프를 그려 <strong>해당 구간에서의 실제 최솟값과 최댓값</strong>을 \(t\)의 범위로 잡는다!</li>
+          </ul>
+        </li>
+        <li><strong>4단계 (제한구간 이차함수 표준형)</strong>: \(y = A(t - p)^2 + q\)로 완전제곱식 변형 후, 대칭축 \(t = p\)와 구간 \([\alpha, \beta]\)의 위치 관계를 따져 최댓값·최솟값을 구한다.</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>치환 최대·최소 2대 치명적 실수!</strong>
+      <ul>
+        <li><strong>함정 ① 변역 \(-1 \le t \le 1\)을 까먹고 꼭짓점에서 답 구하기</strong>: \(y = (t - 2)^2 + 1\)에서 최솟값을 \(t = 2\)일 때 \(1\)이라고 쓰면 즉시 오답! \(\sin x = 2\)가 되는 실수 \(x\)는 존재하지 않으므로, 실제 최솟값은 구간 \([-1, 1]\)에서 축 \(t = 2\)에 가장 가까운 경계 <strong>\(t = 1\)일 때 \((1-2)^2 + 1 = 2\)</strong>이다.</li>
+        <li><strong>함정 ② \(x\)의 범위가 제한될 때 양 끝점만 대입해 \(t\) 범위 잡기</strong>: \(\frac{\pi}{6} \le x \le \frac{5\pi}{6}\)일 때 양 끝에서 \(\sin\frac{\pi}{6} = \frac{1}{2}\), \(\sin\frac{5\pi}{6} = \frac{1}{2}\)이지만 구간 한가운데 \(x = \frac{\pi}{2}\)에서 \(\sin\frac{\pi}{2} = 1\)을 찍는다! 따라서 \(t = \sin x\)의 변역은 \(\left[\frac{1}{2},\, 1\right]\)이다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 각 변환 + 이차식 통일 + 제한구간 \(t \in [-1, 1]\) 최대·최소</strong>
+      <p><strong>[문제 A · 축이 구간 내부]</strong> \(0 \le x &lt; 2\pi\)에서 함수 \(y = 2\cos^2 x + 2\sin\!\left(x - \pi\right) + 1\)의 최댓값 \(M\), 최솟값 \(m\)과 그때의 \(x\)의 값을 구하시오.</p>
+      <ol>
+        <li><strong>각 통일</strong>: \(\sin(x - \pi) = -\sin(\pi - x) = -\sin x\). 따라서 \(y = 2\cos^2 x - 2\sin x + 1\).</li>
+        <li><strong>함수 통일 (\(\cos^2 x = 1 - \sin^2 x\))</strong>:
+          $$ y = 2(1 - \sin^2 x) - 2\sin x + 1 = -2\sin^2 x - 2\sin x + 3 $$
+        </li>
+        <li><strong>치환 및 표준형</strong>: \(t = \sin x\)로 놓으면 \(0 \le x &lt; 2\pi\)이므로 <strong>\(-1 \le t \le 1\)</strong>.
+          $$ y = -2t^2 - 2t + 3 = -2\!\left(t + \frac{1}{2}\right)^2 + \frac{7}{2} $$
+        </li>
+        <li><strong>최대·최소 및 \(x\) 복원</strong>: 위로 볼록한 포물선의 축 \(t = -\frac{1}{2}\)이 구간 \([-1, 1]\) <strong>안</strong>에 들어 있다!
+          <ul>
+            <li>최댓값: 축 \(t = -\frac{1}{2}\)에서 \(M = \mathbf{\frac{7}{2}}\). 이때 \(\sin x = -\frac{1}{2}\)이므로 \(x = \mathbf{\frac{7\pi}{6},\; \frac{11\pi}{6}}\).</li>
+            <li>최솟값: 축 \(t = -\frac{1}{2}\)에서 가장 먼 끝점 \(t = 1\)에서 \(m = -2(1)^2 - 2(1) + 3 = \mathbf{-1}\). 이때 \(\sin x = 1\)이므로 \(x = \mathbf{\frac{\pi}{2}}\).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <p><strong>[문제 B · 축이 구간 외부]</strong> 함수 \(y = \sin^2 x - 4\cos\!\left(\frac{\pi}{2} - x\right) + 5\)의 최댓값과 최솟값을 구하시오.</p>
+      <ul>
+        <li>\(\cos\!\left(\frac{\pi}{2} - x\right) = \sin x\)이므로 \(y = \sin^2 x - 4\sin x + 5\).</li>
+        <li>\(t = \sin x \in [-1, 1]\)로 치환하면 \(y = t^2 - 4t + 5 = (t - 2)^2 + 1\).</li>
+        <li>아래로 볼록하고 축 \(t = 2\)가 구간 \([-1, 1]\)의 <strong>오른쪽 바깥</strong>에 있으므로, 구간 \([-1, 1]\)에서 순감소한다!</li>
+        <li>따라서 \(t = -1\)일 때 최댓값 \(M = (-3)^2 + 1 = \mathbf{10}\), \(t = 1\)일 때 최솟값 \(m = (-1)^2 + 1 = \mathbf{2}\)이다. <em>(주의: 꼭짓점 값 \(1\)은 절대 최솟값이 아니다!)</em></li>
+      </ul>
+    </div>
+
+    <h2>유리함수 꼴 삼각함수의 최대·최소 (치환 + 분수함수 단조성)</h2>
+    <p>
+      분자와 분모가 모두 \(\sin x\) (또는 \(\cos x\))의 일차식으로 이루어진 유리함수 꼴
+      $$ y = \frac{p\sin x + q}{r\sin x + s} \qquad (r \neq 0,\; ps - qr \neq 0) $$
+      역시 \(t = \sin x \in [-1, 1]\)로 치환하면 고1 과정에서 배운 유리함수 \(f(t) = \frac{pt + q}{rt + s}\)의 제한구간 최대·최소 문제로 단번에 바뀝니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 성질 증명 · 분모의 수직점근선이 \([-1, 1]\) 바깥이면 양 끝점(\(t = \pm 1\))이 곧 최대·최소!</strong>
+      <p>유리함수 \(f(t) = \frac{pt + q}{rt + s}\) (\(r \neq 0,\; ps - qr \neq 0\))을 표준형으로 변형하면 다음과 같다.</p>
+      $$ f(t) = \frac{\frac{p}{r}(rt + s) + \left(q - \frac{ps}{r}\right)}{rt + s} = \frac{p}{r} + \frac{qr - ps}{r^2\left(t + \frac{s}{r}\right)} $$
+      <p>분모가 \(0\)이 되는 수직점근선 \(t = -\frac{s}{r}\)이 닫힌구간 \([-1, 1]\) 바깥에 있다면(즉 \(\left|-\frac{s}{r}\right| &gt; 1 \iff |s| &gt; |r|\)), 구간 \([-1, 1]\) 전체에서 \(t + \frac{s}{r}\)의 부호가 일정하게 유지되면서 연속적으로 증가한다.</p>
+      <ul>
+        <li>비례상수 \(k = \frac{qr - ps}{r^2} &gt; 0\)이면 \(f(t)\)는 \([-1, 1]\)에서 <strong>엄격하게 감소</strong> → \(t = -1\)에서 최대, \(t = 1\)에서 최소!</li>
+        <li>비례상수 \(k = \frac{qr - ps}{r^2} &lt; 0\)이면 \(f(t)\)는 \([-1, 1]\)에서 <strong>엄격하게 증가</strong> → \(t = 1\)에서 최대, \(t = -1\)에서 최소!</li>
+      </ul>
+      <p>따라서 <strong>점근선 \(t = -\frac{s}{r} \notin [-1, 1]\)임만 확인하면</strong>, 함수 \(f(t)\)는 중간에 극값을 가질 수 없으므로 반드시 <strong>\(f(-1)\)과 \(f(1)\) 중 큰 값이 최댓값, 작은 값이 최솟값</strong>이 된다! 반대로 \(-\frac{s}{r} \in [-1, 1]\)이면 구간 안에서 분모가 \(0\)이 되어 \(f(t) \to \pm\infty\)로 발산하므로 최댓값·최솟값이 존재하지 않는다. \(\blacksquare\)</p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 유리함수 꼴 및 절댓값 혼합 삼각함수의 최대·최소</strong>
+      <p><strong>[문제 A]</strong> 함수 \(y = \displaystyle\frac{2\sin x + 5}{\sin x + 2}\)의 최댓값 \(M\)과 최솟값 \(m\)을 구하시오.</p>
+      <ol>
+        <li>\(t = \sin x\)로 치환하면 \(-1 \le t \le 1\)이고 \(f(t) = \frac{2t + 5}{t + 2} = \frac{2(t + 2) + 1}{t + 2} = 2 + \frac{1}{t + 2}\).</li>
+        <li>수직점근선 \(t = -2\)는 구간 \([-1, 1]\)의 왼쪽 바깥에 있고, 분자 \(k = 1 &gt; 0\)이므로 \([-1, 1]\)에서 <strong>순감소</strong>한다.</li>
+        <li>따라서
+          <ul>
+            <li>\(t = -1\) (즉 \(\sin x = -1\))일 때 최댓값 \(M = 2 + \frac{1}{-1 + 2} = \mathbf{3}\)</li>
+            <li>\(t = 1\) (즉 \(\sin x = 1\))일 때 최솟값 \(m = 2 + \frac{1}{1 + 2} = \mathbf{\frac{7}{3}}\)</li>
+          </ul>
+        </li>
+      </ol>
+
+      <p><strong>[문제 B · 주의! 분모에 절댓값이 들어간 경우]</strong> 함수 \(y = \displaystyle\frac{2}{|\cos x - \frac{1}{2}| + 1}\)의 최댓값과 최솟값을 구하시오.</p>
+      <ul>
+        <li>\(t = \cos x \in [-1, 1]\)로 놓으면 분모 \(g(t) = \left|t - \frac{1}{2}\right| + 1\)은 단조함수가 아니라 <strong>\(t = \frac{1}{2}\)에서 V자 꼭짓점(최솟값)</strong>을 가진다!</li>
+        <li>분모 \(g(t)\)의 최솟값은 \(t = \frac{1}{2}\)일 때 \(0 + 1 = 1\), 최댓값은 \(t = \frac{1}{2}\)에서 가장 먼 \(t = -1\)일 때 \(\left|-1 - \frac{1}{2}\right| + 1 = \frac{5}{2}\).</li>
+        <li>분자가 양수 \(2\)이므로 분모가 최소일 때 전체가 최대, 분모가 최대일 때 전체가 최소:
+          $$ M = \frac{2}{1} = \mathbf{2}, \qquad m = \frac{2}{5/2} = \mathbf{\frac{4}{5}} $$
+        </li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 삼각함수 그래프의 대칭성(축·점)과 치환 최대·최소(\(t \in [-1, 1]\) 변역 관리)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "직선 \(x = \frac{\pi}{2}\)는 \(y = \sin x\)의 거울(대칭축)입니다. 그렇다면 \(\sin x = 0.37\)처럼 특수각이 아닌 방정식의 두 근은 각자 몇 도인지 모르는데도, 두 근의 <em>합</em>은 왜 정확히 \(\pi\)라고 1초 만에 확신할 수 있을까요?"
+          ② "\(y = \sin^2 x - 4\sin x + 5\)를 \(t = \sin x\)로 바꾸면 \(y = (t - 2)^2 + 1\)이 됩니다. 포물선 꼭짓점은 \((2, 1)\)인데, 왜 이 함수의 최솟값이 \(1\)이 아니라 \(2\)일까요?"
+          ③ "유리함수 \(y = \frac{2\sin x + 5}{\sin x + 2}\)에서 점근선 \(t = -2\)는 구간 \([-1, 1]\) 밖에 있습니다. 그렇다면 점근선이 없는 구간에서 분수함수 그래프는 꺾일 수 있을까요, 아니면 한 방향으로만 오르거나 내릴까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>치환 후 변역 \([-1, 1]\) 증발 오류</strong>: \(t = \sin x\)라고 써 놓고 바로 다음 줄부터 고1 포물선처럼 전 실수에서 꼭짓점 최솟값을 구하는 최다 실수. → <strong>처방</strong>: 칠판에 <strong>"치환은 호랑이를 우리에 가두는 것 — \(t = \sin x\)를 쓰는 순간 바로 옆에 괄호로 \((-1 \le t \le 1)\)을 붙이지 않으면 0점!"</strong>이라는 '치환-범위 동시 기입 규칙'을 훈련한다.
+          ② <strong>\(y = |\sin x + d|\) (\(d \neq 0\))의 주기를 무조건 절반(\(\pi\))으로 착각</strong>: \(y = |\sin x|\)의 주기 \(\pi\)만 기계적으로 암기해 \(y = |\sin x - \frac{1}{2}|\)도 주기가 \(\pi\)라고 답한다. → <strong>처방</strong>: \(y = \sin x - \frac{1}{2}\)의 그래프를 먼저 그리고 \(x\)축 아래를 빨간 분필로 접어 올려 <strong>'큰 언덕 – 작은 언덕'이 번갈아 나오는 그림</strong>을 보여 주면 한 번에 영구 교정된다.
+          ③ <strong>그래프 미정계수 역추적 시 \(c\)를 평행이동 눈대중으로 구하다 부호·주기 오류</strong>: \(\sin(bx+c)\)에서 \(b\)로 안 묶고 \(x\)절편을 그대로 \(c\)에 대입한다. → <strong>처방</strong>: <strong>① \(M, m\)으로 \(d, |a|\) 확정 → ② 마루–마루(또는 마루–골×2) 거리로 \(b\) 확정 → ③ 그래프 위 가장 깔끔한 점(최댓값 점 또는 \(y\)절편) 1개 직접 대입해 \(c\) 확정</strong>이라는 3단계 표준 루틴을 정착시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 칠판 왼쪽에 \(y = \sin x\) 한 주기를 크게 그리고 <strong>극대·극소 봉우리에 세로 점선(대칭축, 빨강)</strong>, <strong>중심선 교점에 굵은 점(대칭점, 파랑)</strong>을 찍어 "삼각함수 파동은 세로 거울과 회전 나사가 반 주기마다 교대하는 완벽한 대칭 구조"임을 선언 → [2단계] 이차 치환에서 \(t \in [-1, 1]\) 구간만 <strong>형광색 창문(Window)</strong>으로 오려 내어, 꼭짓점이 창문 안일 때와 밖일 때를 나란히 비교 → [3단계] 유리함수 치환은 "창문 \([-1, 1]\) 안에 점근선(절벽)이 없으면 미끄럼틀(단조)이므로 양 끝 두 값만 재면 끝!"으로 직관 정리.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          고1 공통수학1 이차함수 제한구간 최대·최소 · 공통수학2 유리함수 그래프 ↔ <strong>[대수 삼각함수 대칭성과 치환 최대·최소]</strong> ↔ 바로 뒤의 삼각방정식 모든 실근의 합 및 제한구간 이차 삼각부등식(\(D &lt; 0\) 함정) ↔ 미적분Ⅱ 삼각함수 합성 최대·최소(\(a\sin x + b\cos x = \sqrt{a^2+b^2}\sin(x+\alpha)\)).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          이차 치환 문제에서 "최댓값·최솟값"만 묻고 끝내지 말고 <strong>"그때의 \(x\)의 값도 구하라"</strong>는 꼬리 질문을 반드시 포함하라. \(t = -\frac{1}{2}\)에서 멈추지 않고 \(\sin x = -\frac{1}{2}\)을 풀어 \(x = \frac{7\pi}{6}, \frac{11\pi}{6}\)까지 복원하는 경험이 곧바로 다음 대단원 '삼각방정식'의 가장 자연스러운 징검다리가 된다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 삼각방정식의 해법 -->
+    <!-- ===================================================================== -->
+    <h1>삼각방정식의 해법</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12대수02-02</var></span>
+      <ul>
+        <li><strong>특수각 호도법 암산표</strong>: \(\frac{\pi}{6}(30^\circ),\; \frac{\pi}{4}(45^\circ),\; \frac{\pi}{3}(60^\circ)\)의 \(\sin, \cos, \tan\) 값과 2·3·4사분면 대응각(\(\pi - \alpha,\; \pi + \alpha,\; 2\pi - \alpha\)) 즉시 환산.</li>
+        <li><strong>단위원 좌표 해석</strong>: 단위원 \(x^2 + y^2 = 1\) 위 점 \(P(\cos x, \sin x)\)에서 \(\sin x = k\)는 <strong>수평선 \(y = k\)와의 교점</strong>, \(\cos x = k\)는 <strong>수직선 \(x = k\)와의 교점</strong>, \(\tan x = k\)는 <strong>기울기 \(k\)인 원점 직선 \(y = kx\)와의 교점</strong>이다!</li>
+      </ul>
+    </div>
+
+    <h2>기본형 삼각방정식: 단위원 풀이 vs 그래프 대칭성 풀이</h2>
+    <p>
+      가장 기초가 되는 삼각방정식은 \(\sin x = k\), \(\cos x = k\), \(\tan x = k\) 꼴입니다.
+      먼저 해의 존재 조건부터 확인해야 합니다: \(\sin x = k\)와 \(\cos x = k\)는 <strong>\(|k| \le 1\)일 때만 실근이 존재</strong>하고 \(|k| &gt; 1\)이면 실근이 없습니다. 반면 \(\tan x = k\)는 치역이 실수 전체이므로 <strong>모든 실수 \(k\)에 대해 매 주기 \(\pi\)마다 정확히 1개의 실근</strong>을 가집니다.
+    </p>
+    <p>
+      기본 삼각방정식을 푸는 도구는 크게 <strong>① 단위원(기하적 회전) 풀이</strong>와 <strong>② 삼각함수 그래프(대칭성) 풀이</strong> 두 가지가 있습니다.
+      실력 있는 학습자는 둘 중 하나만 고집하지 않고, <strong>단위원과 그래프가 사실 똑같은 교점을 두 가지 시점으로 보여 준다</strong>는 연동 구조를 깨우친 뒤 문제 유형에 따라 유리한 도구를 꺼내 씁니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 290" width="680" height="290" role="img" aria-label="단위원과 사인 그래프를 수평 투영으로 연동하여 삼각방정식 sin x = 1/2과 sin x = -1/2의 해를 찾는 도식">
+        <rect x="0" y="0" width="680" height="290" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">단위원(y = k 교점)과 사인 그래프(y = sin x) 연동 해 찾기 · 0 ≤ x &lt; 2π</text>
+
+        <!-- Section labels -->
+        <text x="128" y="47" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b6cb0">[1] 단위원 x² + y² = 1 (y = sin x)</text>
+        <text x="455" y="47" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b6cb0">[2] 그래프 y = sin x 와 직선 y = k 의 교점</text>
+
+        <!-- Horizontal projection guidelines across both panels -->
+        <line x1="25" y1="112.5" x2="652" y2="112.5" stroke="#2b6cb0" stroke-width="1.4" stroke-dasharray="5,4" />
+        <line x1="25" y1="197.5" x2="652" y2="197.5" stroke="#c53030" stroke-width="1.4" stroke-dasharray="5,4" />
+
+        <!-- LEFT PANEL: Unit circle cx=125, cy=155, r=85 -->
+        <line x1="24" y1="155" x2="232" y2="155" stroke="#4b5563" stroke-width="1.5" />
+        <line x1="125" y1="56" x2="125" y2="256" stroke="#4b5563" stroke-width="1.5" />
+        <polygon points="232,155 224,151 224,159" fill="#4b5563" />
+        <polygon points="125,56 121,64 129,64" fill="#4b5563" />
+        <circle cx="125" cy="155" r="85" fill="none" stroke="#374151" stroke-width="2" />
+
+        <!-- Rays from center to 4 points -->
+        <line x1="125" y1="155" x2="198.6" y2="112.5" stroke="#2b6cb0" stroke-width="2" />
+        <line x1="125" y1="155" x2="51.4" y2="112.5" stroke="#2b6cb0" stroke-width="2" />
+        <line x1="125" y1="155" x2="51.4" y2="197.5" stroke="#c53030" stroke-width="2" />
+        <line x1="125" y1="155" x2="198.6" y2="197.5" stroke="#c53030" stroke-width="2" />
+
+        <!-- Angle arcs -->
+        <path d="M 155 155 A 30 30 0 0 0 151.0 140.0" fill="none" stroke="#2b6cb0" stroke-width="1.6" />
+        <text x="160" y="147" font-size="11" font-weight="700" fill="#1e4e8c">π/6</text>
+
+        <!-- Circle intersection points -->
+        <circle cx="198.6" cy="112.5" r="4.5" fill="#2b6cb0" />
+        <circle cx="51.4" cy="112.5" r="4.5" fill="#2b6cb0" />
+        <circle cx="51.4" cy="197.5" r="4.5" fill="#c53030" />
+        <circle cx="198.6" cy="197.5" r="4.5" fill="#c53030" />
+
+        <!-- Circle labels -->
+        <text x="205" y="106" font-size="11" font-weight="700" fill="#1e4e8c">π/6</text>
+        <text x="18" y="106" font-size="11" font-weight="700" fill="#1e4e8c">5π/6</text>
+        <text x="14" y="214" font-size="11" font-weight="700" fill="#c53030">7π/6</text>
+        <text x="200" y="214" font-size="11" font-weight="700" fill="#c53030">11π/6</text>
+        <text x="131" y="68" font-size="11" fill="#4b5563">1</text>
+        <text x="131" y="252" font-size="11" fill="#4b5563">-1</text>
+        <text x="130" y="108" font-size="10.5" font-weight="700" fill="#2b6cb0">y = 1/2</text>
+        <text x="130" y="212" font-size="10.5" font-weight="700" fill="#c53030">y = -1/2</text>
+
+        <!-- RIGHT PANEL: Sine graph x0=275, w=360, cy=155, amp=85 -->
+        <!-- Vertical grid at pi/2, pi, 3pi/2, 2pi -->
+        <g stroke="#e5e7eb" stroke-width="1">
+          <line x1="365" y1="65" x2="365" y2="248" />
+          <line x1="455" y1="65" x2="455" y2="248" />
+          <line x1="545" y1="65" x2="545" y2="248" />
+          <line x1="635" y1="65" x2="635" y2="248" />
+          <line x1="275" y1="70" x2="645" y2="70" stroke-dasharray="3,3" />
+          <line x1="275" y1="240" x2="645" y2="240" stroke-dasharray="3,3" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="265" y1="155" x2="660" y2="155" stroke="#374151" stroke-width="1.8" />
+        <line x1="275" y1="58" x2="275" y2="255" stroke="#374151" stroke-width="1.8" />
+        <polygon points="660,155 652,151 652,159" fill="#374151" />
+        <polygon points="275,58 271,66 279,66" fill="#374151" />
+
+        <!-- Sine curve -->
+        <path d="M 275.0 155.0 L 280.6 146.7 L 286.2 138.4 L 291.9 130.3 L 297.5 122.5 L 303.1 114.9 L 308.8 107.8 L 314.4 101.1 L 320.0 94.9 L 325.6 89.3 L 331.2 84.3 L 336.9 80.0 L 342.5 76.5 L 348.1 73.7 L 353.8 71.6 L 359.4 70.4 L 365.0 70.0 L 370.6 70.4 L 376.2 71.6 L 381.9 73.7 L 387.5 76.5 L 393.1 80.0 L 398.8 84.3 L 404.4 89.3 L 410.0 94.9 L 415.6 101.1 L 421.2 107.8 L 426.9 114.9 L 432.5 122.5 L 438.1 130.3 L 443.8 138.4 L 449.4 146.7 L 455.0 155.0 L 460.6 163.3 L 466.2 171.6 L 471.9 179.7 L 477.5 187.5 L 483.1 195.1 L 488.8 202.2 L 494.4 208.9 L 500.0 215.1 L 505.6 220.7 L 511.2 225.7 L 516.9 230.0 L 522.5 233.5 L 528.1 236.3 L 533.8 238.4 L 539.4 239.6 L 545.0 240.0 L 550.6 239.6 L 556.2 238.4 L 561.9 236.3 L 567.5 233.5 L 573.1 230.0 L 578.8 225.7 L 584.4 220.7 L 590.0 215.1 L 595.6 208.9 L 601.2 202.2 L 606.9 195.1 L 612.5 187.5 L 618.1 179.7 L 623.8 171.6 L 629.4 163.3 L 635.0 155.0" fill="none" stroke="#1f2937" stroke-width="2.4" />
+
+        <!-- Drop lines to x-axis -->
+        <g stroke-width="1.3" stroke-dasharray="3,3">
+          <line x1="305" y1="112.5" x2="305" y2="155" stroke="#2b6cb0" />
+          <line x1="425" y1="112.5" x2="425" y2="155" stroke="#2b6cb0" />
+          <line x1="485" y1="197.5" x2="485" y2="155" stroke="#c53030" />
+          <line x1="605" y1="197.5" x2="605" y2="155" stroke="#c53030" />
+        </g>
+
+        <!-- Graph intersection dots -->
+        <circle cx="305" cy="112.5" r="4.8" fill="#2b6cb0" />
+        <circle cx="425" cy="112.5" r="4.8" fill="#2b6cb0" />
+        <circle cx="485" cy="197.5" r="4.8" fill="#c53030" />
+        <circle cx="605" cy="197.5" r="4.8" fill="#c53030" />
+        <!-- Open circle at 2pi -->
+        <circle cx="635" cy="155" r="3.8" fill="#ffffff" stroke="#1f2937" stroke-width="1.8" />
+
+        <!-- Axis & root labels -->
+        <text x="262" y="74" font-size="11" text-anchor="end" fill="#4b5563">1</text>
+        <text x="262" y="244" font-size="11" text-anchor="end" fill="#4b5563">-1</text>
+        <text x="266" y="170" font-size="11" fill="#4b5563">0</text>
+        <text x="365" y="262" font-size="11" text-anchor="middle" fill="#6b7280">π/2</text>
+        <text x="455" y="262" font-size="11" text-anchor="middle" fill="#6b7280">π</text>
+        <text x="545" y="262" font-size="11" text-anchor="middle" fill="#6b7280">3π/2</text>
+        <text x="635" y="262" font-size="11" text-anchor="middle" fill="#6b7280">2π</text>
+
+        <text x="305" y="172" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">π/6</text>
+        <text x="425" y="172" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">5π/6</text>
+        <text x="485" y="148" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">7π/6</text>
+        <text x="605" y="148" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">11π/6</text>
+        <text x="662" y="116" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="end">y=1/2</text>
+        <text x="665" y="201" font-size="11" font-weight="700" fill="#c53030" text-anchor="end">y=-1/2</text>
+
+        <text x="340" y="281" font-size="11.5" text-anchor="middle" fill="#374151">
+          <tspan font-weight="700" fill="#2b6cb0">sin x = 1/2</tspan> → x = π/6, 5π/6 (1·2사분면)  |  <tspan font-weight="700" fill="#c53030">sin x = -1/2</tspan> → x = 7π/6, 11π/6 (3·4사분면)
+        </text>
+      </svg>
+      <div class="caption">단위원에서 수평선 y = k와 만나는 두 동경의 각도가 오른쪽 y = sin x 그래프의 두 교점 x좌표와 정확히 1:1로 대응한다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>기본 삼각방정식: 단위원 풀이 vs 그래프 대칭성 풀이 전략 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>단위원 풀이 (회전·좌표 관점)</th>
+          <th>그래프 대칭성 풀이 (함수·파동 관점)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>작동 원리</strong></td>
+          <td>\(\sin x = k \to\) 수평선 \(y = k\), \(\cos x = k \to\) 수직선 \(x = k\), \(\tan x = k \to\) 직선 \(y = kx\)와 단위원의 교점 각도 읽기</td>
+          <td>\(y = \sin x, \cos x, \tan x\) 곡선과 수평선 \(y = k\)의 교점 좌표를 기준 예각 \(\alpha\)와 대칭축(\(\frac{\pi}{2}, \pi, \frac{3\pi}{2}\))으로 읽기</td>
+        </tr>
+        <tr>
+          <td><strong>압도적 강점</strong></td>
+          <td>① 특수각 기본 방정식 <strong>암산 속도 최강</strong><br>② \(\sin x &gt; \cos x\)처럼 두 함수 동시 비교 및 복합 부등식 직관화<br>③ 1·2·3·4사분면 부호 실수 원천 차단</td>
+          <td>① <strong>모든 실근의 합</strong>(특수각 아닐 때도 3초 만에 계산)<br>② \(0 \le x &lt; 6\pi\)처럼 <strong>여러 주기가 반복</strong>될 때 근의 개수 파악<br>③ 직선 \(y = ax\)와의 교점 개수 판별</td>
+        </tr>
+        <tr>
+          <td><strong>약점·주의점</strong></td>
+          <td>범위가 \([-2\pi, 4\pi]\)처럼 여러 바퀴를 돌면 동경이 겹쳐 세기 헷갈림</td>
+          <td>\(\sin, \cos\) 두 곡선을 동시에 그리면 부등식 구간 경계가 복잡해질 수 있음</td>
+        </tr>
+        <tr>
+          <td><strong>실전 추천 전략</strong></td>
+          <td><strong>단일 주기 \([0, 2\pi)\) 특수각 방정식 · 복합 부등식</strong>의 1순위 무기!</td>
+          <td><strong>실근의 합 · 실근 개수 · 주기 확장(\(\sin bx = k\)) · 이차 치환</strong>의 1순위 무기!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 기본 삼각방정식 3종 (단위원 + 그래프 이중 검산)</strong>
+      <p>\(0 \le x &lt; 2\pi\)일 때, 다음 방정식의 해를 구하시오.</p>
+      <ol>
+        <li><strong>\(\sin x = -\frac{\sqrt{3}}{2}\)</strong>:
+          <ul>
+            <li>기준 예각: \(\sin\alpha = \frac{\sqrt{3}}{2} \implies \alpha = \frac{\pi}{3}\).</li>
+            <li>\(\sin x &lt; 0\)인 사분면은 <strong>3·4사분면</strong>이므로 단위원에서 \(\pi + \frac{\pi}{3} = \mathbf{\frac{4\pi}{3}}\), \(2\pi - \frac{\pi}{3} = \mathbf{\frac{5\pi}{3}}\).</li>
+            <li><em>(그래프 대칭 검산: 두 근의 합 \(\frac{4\pi}{3} + \frac{5\pi}{3} = 3\pi = 2 \times \frac{3\pi}{2}\) — 대칭축 \(\frac{3\pi}{2}\) 완벽 일치!)</em></li>
+          </ul>
+        </li>
+        <li><strong>\(\cos x = -\frac{\sqrt{2}}{2}\)</strong>:
+          <ul>
+            <li>기준 예각: \(\cos\alpha = \frac{\sqrt{2}}{2} \implies \alpha = \frac{\pi}{4}\).</li>
+            <li>\(\cos x &lt; 0\)인 사분면은 <strong>2·3사분면</strong>이므로 단위원에서 \(\pi - \frac{\pi}{4} = \mathbf{\frac{3\pi}{4}}\), \(\pi + \frac{\pi}{4} = \mathbf{\frac{5\pi}{4}}\).</li>
+            <li><em>(그래프 대칭 검산: 두 근의 합 \(\frac{3\pi}{4} + \frac{5\pi}{4} = 2\pi = 2 \times \pi\) — 대칭축 \(\pi\) 완벽 일치!)</em></li>
+          </ul>
+        </li>
+        <li><strong>\(\tan x = -\sqrt{3}\)</strong>:
+          <ul>
+            <li>기준 예각: \(\tan\alpha = \sqrt{3} \implies \alpha = \frac{\pi}{3}\).</li>
+            <li>\(\tan x &lt; 0\)인 사분면은 <strong>2·4사분면</strong>이므로 단위원에서 \(\pi - \frac{\pi}{3} = \mathbf{\frac{2\pi}{3}}\), \(2\pi - \frac{\pi}{3} = \mathbf{\frac{5\pi}{3}}\). <em>(주기 \(\pi\) 차이 확인: \(\frac{2\pi}{3} + \pi = \frac{5\pi}{3}\)!)</em></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>모든 실근의 합 고속 전략 — 개별 근을 구하지 않고 대칭축으로 직행!</h2>
+    <p>
+      수능과 모의고사에서 가장 사랑받는 고효율 유형이 바로 <strong>"\(\sin x = \frac{1}{3}\)의 모든 실근의 합을 구하시오"</strong>입니다.
+      \(\frac{1}{3}\)은 특수각의 삼각함수 값이 아니므로 개별 근 \(\alpha, \beta\)를 호도법(\(\pi\))으로 쓸 수조차 없습니다.
+      그러나 <strong>두 근이 대칭축 \(x = p\)에 선대칭이면 \(\frac{\alpha + \beta}{2} = p \implies \alpha + \beta = 2p\)</strong>라는 단 한 줄의 기하 원리를 쓰면,
+      개별 근을 단 하나도 구하지 않고 모든 실근의 합을 3초 만에 정확히 계산할 수 있습니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 305" width="680" height="305" role="img" aria-label="y = sin x 그래프에서 대칭축 x = pi/2와 x = 3pi/2, 대칭점 (pi, 0)을 이용해 모든 실근의 합을 구하는 도식">
+        <rect x="0" y="0" width="680" height="305" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">개별 근을 몰라도 3초 컷! · 대칭축(x = π/2, 3π/2)과 대칭점(π, 0) 기반 실근의 합</text>
+
+        <!-- Axes -->
+        <line x1="42" y1="160" x2="652" y2="160" stroke="#374151" stroke-width="2" />
+        <line x1="60" y1="48" x2="60" y2="270" stroke="#374151" stroke-width="2" />
+        <polygon points="652,160 644,156 644,164" fill="#374151" />
+        <polygon points="60,48 56,56 64,56" fill="#374151" />
+
+        <!-- Symmetry axes x=pi/2 (200) and x=3pi/2 (480) -->
+        <line x1="200" y1="50" x2="200" y2="265" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="6,4" />
+        <line x1="480" y1="50" x2="480" y2="265" stroke="#c53030" stroke-width="2" stroke-dasharray="6,4" />
+
+        <!-- Bounds y=1 and y=-1 -->
+        <line x1="60" y1="65" x2="628" y2="65" stroke="#e5e7eb" stroke-width="1.2" stroke-dasharray="3,3" />
+        <line x1="60" y1="255" x2="628" y2="255" stroke="#e5e7eb" stroke-width="1.2" stroke-dasharray="3,3" />
+
+        <!-- Horizontal lines y=k1 > 0 (y=98.2) and y=k2 < 0 (y=212.2) -->
+        <line x1="60" y1="98.2" x2="632" y2="98.2" stroke="#2b6cb0" stroke-width="1.6" />
+        <line x1="60" y1="212.2" x2="632" y2="212.2" stroke="#c53030" stroke-width="1.6" />
+
+        <!-- Sine curve -->
+        <path d="M 60.0 160.0 L 67.8 151.7 L 75.6 143.5 L 83.3 135.4 L 91.1 127.5 L 98.9 119.9 L 106.7 112.5 L 114.4 105.5 L 122.2 98.9 L 130.0 92.8 L 137.8 87.2 L 145.6 82.2 L 153.3 77.7 L 161.1 73.9 L 168.9 70.7 L 176.7 68.2 L 184.4 66.4 L 192.2 65.4 L 200.0 65.0 L 207.8 65.4 L 215.6 66.4 L 223.3 68.2 L 231.1 70.7 L 238.9 73.9 L 246.7 77.7 L 254.4 82.2 L 262.2 87.2 L 270.0 92.8 L 277.8 98.9 L 285.6 105.5 L 293.3 112.5 L 301.1 119.9 L 308.9 127.5 L 316.7 135.4 L 324.4 143.5 L 332.2 151.7 L 340.0 160.0 L 347.8 168.3 L 355.6 176.5 L 363.3 184.6 L 371.1 192.5 L 378.9 200.1 L 386.7 207.5 L 394.4 214.5 L 402.2 221.1 L 410.0 227.2 L 417.8 232.8 L 425.6 237.8 L 433.3 242.3 L 441.1 246.1 L 448.9 249.3 L 456.7 251.8 L 464.4 253.6 L 472.2 254.6 L 480.0 255.0 L 487.8 254.6 L 495.6 253.6 L 503.3 251.8 L 511.1 249.3 L 518.9 246.1 L 526.7 242.3 L 534.4 237.8 L 542.2 232.8 L 550.0 227.2 L 557.8 221.1 L 565.6 214.5 L 573.3 207.5 L 581.1 200.1 L 588.9 192.5 L 596.7 184.6 L 604.4 176.5 L 612.2 168.3 L 620.0 160.0" fill="none" stroke="#1f2937" stroke-width="2.5" />
+
+        <!-- Drop lines for roots -->
+        <g stroke-width="1.4" stroke-dasharray="3,3">
+          <line x1="123.1" y1="98.2" x2="123.1" y2="160" stroke="#2b6cb0" />
+          <line x1="276.9" y1="98.2" x2="276.9" y2="160" stroke="#2b6cb0" />
+          <line x1="391.9" y1="212.2" x2="391.9" y2="160" stroke="#c53030" />
+          <line x1="568.1" y1="212.2" x2="568.1" y2="160" stroke="#c53030" />
+        </g>
+
+        <!-- Equal distance brackets for k1 > 0 -->
+        <line x1="123.1" y1="126" x2="198" y2="126" stroke="#2b6cb0" stroke-width="1.8" />
+        <line x1="202" y1="126" x2="276.9" y2="126" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="161" y="121" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">거리 d₁</text>
+        <text x="239" y="121" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">거리 d₁</text>
+
+        <!-- Equal distance brackets for k2 < 0 -->
+        <line x1="391.9" y1="191" x2="478" y2="191" stroke="#c53030" stroke-width="1.8" />
+        <line x1="482" y1="191" x2="568.1" y2="191" stroke="#c53030" stroke-width="1.8" />
+        <text x="435" y="186" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">거리 d₂</text>
+        <text x="524" y="186" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">거리 d₂</text>
+
+        <!-- Point symmetry center (pi, 0) -->
+        <circle cx="340" cy="160" r="5.5" fill="#2f855a" stroke="#ffffff" stroke-width="1.5" />
+
+        <!-- Intersection dots -->
+        <circle cx="123.1" cy="98.2" r="5" fill="#2b6cb0" />
+        <circle cx="276.9" cy="98.2" r="5" fill="#2b6cb0" />
+        <circle cx="391.9" cy="212.2" r="5" fill="#c53030" />
+        <circle cx="568.1" cy="212.2" r="5" fill="#c53030" />
+
+        <!-- Callout boxes -->
+        <rect x="86" y="42" width="228" height="22" rx="4" fill="#eff6ff" stroke="#2b6cb0" stroke-width="1.2" />
+        <text x="200" y="57" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">대칭축 x = π/2 → x₁ + x₂ = 2·(π/2) = π</text>
+
+        <rect x="355" y="266" width="250" height="22" rx="4" fill="#fef2f2" stroke="#c53030" stroke-width="1.2" />
+        <text x="480" y="281" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">대칭축 x = 3π/2 → x₃ + x₄ = 2·(3π/2) = 3π</text>
+
+        <!-- Root & axis labels -->
+        <text x="52" y="69" font-size="11" text-anchor="end" fill="#4b5563">1</text>
+        <text x="52" y="259" font-size="11" text-anchor="end" fill="#4b5563">-1</text>
+        <text x="52" y="174" font-size="11" text-anchor="end" fill="#4b5563">0</text>
+        <text x="123.1" y="176" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">x₁</text>
+        <text x="276.9" y="176" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">x₂</text>
+        <text x="391.9" y="152" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">x₃</text>
+        <text x="568.1" y="152" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">x₄</text>
+        <text x="340" y="148" font-size="11" font-weight="700" text-anchor="middle" fill="#2f855a">대칭점 (π, 0)</text>
+        <text x="200" y="176" font-size="11" font-weight="700" text-anchor="middle" fill="#2b6cb0">π/2</text>
+        <text x="480" y="152" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">3π/2</text>
+        <text x="620" y="176" font-size="11" text-anchor="middle" fill="#4b5563">2π</text>
+
+        <text x="670" y="92" font-size="11" font-weight="700" text-anchor="end" fill="#2b6cb0">y = k₁ &gt; 0</text>
+        <text x="670" y="206" font-size="11" font-weight="700" text-anchor="end" fill="#c53030">y = k₂ &lt; 0</text>
+      </svg>
+      <div class="caption">y = sin x 그래프에서 k₁ &gt; 0일 때 두 근은 x = π/2에 대칭(합 = π), k₂ &lt; 0일 때 두 근은 x = 3π/2에 대칭(합 = 3π)이며, k₁ = -k₂이면 점 (π, 0) 대칭으로 x₁ + x₄ = 2π도 성립한다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 원리 증명 · 대칭축 기반 '모든 실근의 합' 공식</strong>
+      <ul>
+        <li><strong>선대칭 쌍</strong>: 두 근 \(x_1, x_2\)가 대칭축 \(x = p\)로부터 좌우 같은 거리 \(d\)만큼 떨어져 있으면 \(x_1 = p - d,\; x_2 = p + d\)이므로
+          $$ x_1 + x_2 = (p - d) + (p + d) = \mathbf{2p} $$
+          (즉, <strong>대칭 쌍 하나당 합 = \(2 \times \text{대칭축}\)</strong>!)
+        </li>
+        <li><strong>점대칭 쌍</strong>: \(|f(x)| = k\)처럼 \(y = +k\)와 \(y = -k\)를 동시에 풀 때, 대칭점 \((q, 0)\)을 사이에 둔 두 근 \(x_1 = q - d,\; x_4 = q + d\)의 합 역시
+          $$ x_1 + x_4 = \mathbf{2q} $$
+        </li>
+        <li><strong>여러 주기 확장 공식</strong>: \(0 \le x &lt; 2\pi\)에서 \(\sin(nx) = k\) (\(0 &lt; k &lt; 1\))를 풀면 한 주기 \(\frac{2\pi}{n}\)마다 대칭축 \(p_m = \frac{1}{n}\left(\frac{\pi}{2} + 2(m-1)\pi\right)\) (\(m = 1, 2, \dots, n\))이 \(n\)개 생기므로, 각 쌍의 합 \(2p_m\)을 등차수열의 합으로 묶어 즉시 계산할 수 있다! \(\blacksquare\)</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>구간 \(0 \le x &lt; 2\pi\)에서 \(k\)의 부호·경계별 실근 개수와 모든 실근의 합 총정리표</caption>
+      <thead>
+        <tr>
+          <th>방정식</th>
+          <th>\(k\)의 범위</th>
+          <th>실근 개수</th>
+          <th>기준 대칭축 / 주기</th>
+          <th>모든 실근의 합 (\(0 \le x &lt; 2\pi\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="5"><strong>\(\sin x = k\)</strong></td>
+          <td>\(k = 1\)</td>
+          <td>1개 (접점)</td>
+          <td>\(x = \frac{\pi}{2}\)</td>
+          <td>\(\mathbf{\frac{\pi}{2}}\) <em>(주의: \(\pi\)가 아님!)</em></td>
+        </tr>
+        <tr>
+          <td>\(0 &lt; k &lt; 1\)</td>
+          <td>2개</td>
+          <td>대칭축 \(x = \frac{\pi}{2}\)</td>
+          <td>\(2 \cdot \frac{\pi}{2} = \mathbf{\pi}\)</td>
+        </tr>
+        <tr>
+          <td>\(k = 0\)</td>
+          <td>2개 (\(0, \pi\))</td>
+          <td>끝점 \(2\pi\) 제외 주의!</td>
+          <td>\(0 + \pi = \mathbf{\pi}\) <em>(만약 \(0 \le x \le 2\pi\)이면 \(3\pi\)!)</em></td>
+        </tr>
+        <tr>
+          <td>\(-1 &lt; k &lt; 0\)</td>
+          <td>2개</td>
+          <td>대칭축 \(x = \frac{3\pi}{2}\)</td>
+          <td>\(2 \cdot \frac{3\pi}{2} = \mathbf{3\pi}\)</td>
+        </tr>
+        <tr>
+          <td>\(k = -1\)</td>
+          <td>1개 (접점)</td>
+          <td>\(x = \frac{3\pi}{2}\)</td>
+          <td>\(\mathbf{\frac{3\pi}{2}}\)</td>
+        </tr>
+        <tr>
+          <td rowspan="4"><strong>\(\cos x = k\)</strong></td>
+          <td>\(k = 1\)</td>
+          <td>1개 (\(0\))</td>
+          <td>끝점 \(2\pi\) 제외!</td>
+          <td>\(\mathbf{0}\) <em>(\(0 \le x \le 2\pi\)이면 \(0 + 2\pi = 2\pi\)!)</em></td>
+        </tr>
+        <tr>
+          <td>\(-1 &lt; k &lt; 1\)</td>
+          <td><strong>2개 (부호 무관!)</strong></td>
+          <td><strong>대칭축 \(x = \pi\)</strong></td>
+          <td><strong>항상 \(2 \cdot \pi = 2\pi\)!</strong> (\(k=0\)일 때도 \(\frac{\pi}{2}+\frac{3\pi}{2}=2\pi\))</td>
+        </tr>
+        <tr>
+          <td>\(k = -1\)</td>
+          <td>1개 (접점)</td>
+          <td>\(x = \pi\)</td>
+          <td>\(\mathbf{\pi}\)</td>
+        </tr>
+        <tr>
+          <td>\(|k| &gt; 1\)</td>
+          <td>0개</td>
+          <td>교점 없음</td>
+          <td>해당 없음</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>\(\tan x = k\)</strong></td>
+          <td>\(k &gt; 0\)</td>
+          <td>2개 (\(\alpha,\, \alpha + \pi\))</td>
+          <td>주기 \(\pi\)</td>
+          <td>\(2\alpha + \pi\) (개별 각 \(\alpha\)에 의존!)</td>
+        </tr>
+        <tr>
+          <td>\(k = 0\)</td>
+          <td>2개 (\(0, \pi\))</td>
+          <td>끝점 \(2\pi\) 제외!</td>
+          <td>\(\mathbf{\pi}\) <em>(\(0 \le x \le 2\pi\)이면 \(3\pi\))</em></td>
+        </tr>
+        <tr>
+          <td>\(k &lt; 0\)</td>
+          <td>2개 (\(\pi-\alpha,\, 2\pi-\alpha\))</td>
+          <td>주기 \(\pi\)</td>
+          <td>\(3\pi - 2\alpha\) (개별 각 \(\alpha\)에 의존!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 대칭축 고속 전략으로 특수각 아닌 방정식의 모든 실근의 합 구하기</strong>
+      <p><strong>[문제 A]</strong> \(0 \le x &lt; 2\pi\)에서 방정식 \(\sin 3x = \frac{1}{4}\)의 모든 실근의 합을 구하시오.</p>
+      <ol>
+        <li>\(y = \sin 3x\)의 주기는 \(\frac{2\pi}{3}\)이므로 구간 \([0, 2\pi)\)에 정확히 <strong>3개의 완전한 주기</strong>가 들어간다.</li>
+        <li>각 주기에서 \(y = \frac{1}{4} &gt; 0\)과 만나는 두 근은 각 산봉우리의 대칭축에 대칭이다!
+          <ul>
+            <li>1번째 산 대칭축: \(3x = \frac{\pi}{2} \implies x = \frac{\pi}{6}\) → 두 근의 합 \(= 2 \cdot \frac{\pi}{6} = \frac{\pi}{3}\)</li>
+            <li>2번째 산 대칭축: \(x = \frac{\pi}{6} + \frac{2\pi}{3} = \frac{5\pi}{6}\) → 두 근의 합 \(= 2 \cdot \frac{5\pi}{6} = \frac{5\pi}{3}\)</li>
+            <li>3번째 산 대칭축: \(x = \frac{\pi}{6} + \frac{4\pi}{3} = \frac{9\pi}{6} = \frac{3\pi}{2}\) → 두 근의 합 \(= 2 \cdot \frac{3\pi}{2} = \frac{9\pi}{3}\)</li>
+          </ul>
+        </li>
+        <li>따라서 총 6개 실근의 합은 \(\frac{\pi + 5\pi + 9\pi}{3} = \frac{15\pi}{3} = \mathbf{5\pi}\)이다!</li>
+      </ol>
+
+      <p><strong>[문제 B]</strong> \(0 \le x &lt; 2\pi\)에서 이차 삼각방정식 \(3\cos^2 x - \cos x - 1 = 0\)의 모든 실근의 합을 구하시오.</p>
+      <ol>
+        <li>\(t = \cos x\)로 놓으면 \(3t^2 - t - 1 = 0\)의 두 실근은 \(t = \frac{1 \pm \sqrt{13}}{6}\)이다.</li>
+        <li><strong>필수 변역 검산 (\(-1 \le t \le 1\))</strong>: \(\sqrt{13} \approx 3.606\)이므로
+          $$ t_1 = \frac{1 + \sqrt{13}}{6} \approx 0.768 \in (-1, 1), \qquad t_2 = \frac{1 - \sqrt{13}}{6} \approx -0.434 \in (-1, 1) $$
+          두 값 모두 \((-1, 1)\) 안에 들어간다! <em>(만약 한 근이 \(|t| &gt; 1\)이라면 그 근은 실근을 만들지 못하므로 반드시 먼저 걸러야 한다!)</em>
+        </li>
+        <li>\(\cos x = t_1\)의 두 실근의 합은 대칭축 \(x = \pi\)에 의해 \(2\pi\), \(\cos x = t_2\)의 두 실근의 합도 대칭축 \(x = \pi\)에 의해 \(2\pi\).</li>
+        <li>따라서 전체 4개 실근의 합은 \(2\pi + 2\pi = \mathbf{4\pi}\)이다!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 기본 삼각방정식(단위원 vs 그래프)과 대칭축 기반 '모든 실근의 합' 고속 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "방정식 \(\sin x = \frac{1}{2}\)의 해는 \(\frac{\pi}{6}, \frac{5\pi}{6}\)로 구할 수 있는데, 만약 \(\sin x = \frac{1}{3}\)의 모든 실근의 합을 구하라고 하면 특수각이 아니라서 근을 못 구합니다. 과연 이 문제는 출제 오류일까요?"
+          ② "\(0 \le x &lt; 2\pi\)에서 \(\cos x = k\) (\(-1 &lt; k &lt; 1\))의 두 근의 합은 \(k\)가 양수이든 음수이든 항상 \(2\pi\)인데, 왜 \(\sin x = k\)는 \(k &gt; 0\)일 때 \(\pi\), \(k &lt; 0\)일 때 \(3\pi\)로 달라질까요?"
+          ③ "구간이 \(0 \le x &lt; 2\pi\)일 때와 \(0 \le x \le 2\pi\)일 때, \(\sin x = 0\)이나 \(\cos x = 1\)의 모든 실근의 합은 같을까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>이차 삼각방정식 실근의 합에서 \(|t| &gt; 1\) 근을 거르지 않고 무조건 \(2\pi\)를 더함</strong>: 예컨대 \(2\cos^2 x - 3\cos x - 2 = 0\)을 \((2\cos x + 1)(\cos x - 2) = 0\)으로 인수분해해 놓고 두 인수가 각각 \(2\pi\)를 준다고 착각해 \(4\pi\)라고 오답! → <strong>처방</strong>: \(\cos x = 2\)는 <strong>해가 0개</strong>이므로 정답은 \(2\pi\)뿐! 근의 공식으로 무리수 \(t\)가 나올 때도 반드시 \(-1 \le t \le 1\) 부등식 판정(또는 \(f(-1), f(1)\) 부호 확인)을 1번 체크박스로 강제한다.
+          ② <strong>\(k = \pm 1\) 접점(중근 1개)에서도 습관적으로 \(2 \times \text{대칭축}\)을 곱함</strong>: \(\sin x = 1\)의 실근이 \(x = \frac{\pi}{2}\) 하나뿐인데 대칭축에 2를 곱해 \(\pi\)라고 쓰는 실수. → <strong>처방</strong>: "대칭축 공식 \(2p\)는 <strong>좌우 두 근이 쌍을 이룰 때만</strong> 쓴다! 산꼭대기(\(k=1\))와 골짜기 바닥(\(k=-1\))은 점 1개뿐이므로 그냥 \(p\) 자체!"라고 못 박는다.
+          ③ <strong>구간 끝점 \(2\pi\)의 등호 포함 여부(\(&lt; 2\pi\) vs \(\le 2\pi\)) 간과</strong>: \(\cos x = 1\)은 \(0 \le x &lt; 2\pi\)에서는 \(x = 0\) 하나뿐이지만, \(0 \le x \le 2\pi\)에서는 \(x = 2\pi\)가 추가되어 합이 \(2\pi\)로 뛴다. 문제의 정의역 부등호에 동그라미를 치는 습관을 들인다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 칠판 왼쪽에 단위원, 오른쪽에 \(y = \sin x\) 그래프를 나란히 그리고 <strong>수평 빨간 줄(\(y = \frac{1}{2}\))을 왼쪽 원에서 오른쪽 곡선까지 한 번에 쭉 긋는 퍼포먼스</strong>(위 [그림1]) → 두 풀이가 한 몸임을 직관 각인 → [2단계] 특수각 아닌 \(y = \frac{1}{3}\)을 그어 "각각의 \(x_1, x_2\)는 몰라도 시소 받침점(대칭축 \(\frac{\pi}{2}\))이 한가운데이므로 무게중심 공식 \(\frac{x_1 + x_2}{2} = \frac{\pi}{2} \implies x_1 + x_2 = \pi\)!" 비유로 고속 전략 도입 → [3단계] \(\sin\)(\(\pi\) vs \(3\pi\))과 \(\cos\)(항상 \(2\pi\))의 대칭축 위치 차이를 칠판에 나란히 대조한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3·고1 이차방정식 근과 계수의 관계(개별 근 없이 합 구하기) · 삼각함수 그래프의 대칭성 ↔ <strong>[대수 삼각방정식과 실근의 합]</strong> ↔ 바로 뒤 치환형 실근의 합 환원(\(\sum x_i = \frac{\sum t_i - nc}{b}\)) ↔ 수능 공통문항 삼각함수 그래프와 직선 교점의 대칭 합산 준킬러.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          단위원 풀이에 익숙한 학생이 그래프 대칭성을 외면하거나, 반대로 그래프만 그리다 기본 특수각 \(\cos x = -\frac{1}{2}\)에서도 30초씩 허비하는 양극화가 흔하다. 형성평가에서는 [문항 1] 기본 특수각 3종(단위원 5초 컷)과 [문항 2] \(\sin 2x = -\frac{1}{5}\) 실근의 합(그래프 대칭축 5초 컷)을 짝지어 출제해 <strong>두 도구의 적재적소 전환 능력</strong>을 길러 주어야 한다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>치환형 삼각방정식 (\(bx + c = t\)): 변역 변환 절대 수칙!</h2>
+    <p>
+      \(\cos\!\left(2x - \frac{\pi}{3}\right) = -\frac{1}{2}\)처럼 삼각함수 괄호 안이 단순한 \(x\)가 아니라 일차식 \(bx + c\)인 경우에는,
+      그래프를 억지로 평행이동해서 그리지 말고 <strong>괄호 안 전체를 \(t = bx + c\)로 치환</strong>하여 기본형 방정식으로 환원하는 것이 정석이자 최단 경로입니다.
+      이때 단 하나의 절대 철칙이 있습니다: <strong>치환하는 순간, \(x\)의 범위를 \(t\)의 범위로 반드시 먼저 변환해야 합니다!</strong>
+    </p>
+
+    <div class="formula-box">
+      <strong>치환형 삼각방정식 \(a\sin(bx + c) = k\) 4단계 완벽 프로토콜</strong>
+      <ol>
+        <li><strong>1단계 (치환 선언)</strong>: 괄호 안의 일차식을 통째로 \(t = bx + c\)로 놓는다.</li>
+        <li><strong>2단계 (변역 선형 변환 — 절대 생략 금지!)</strong>: 주어진 범위 \(\alpha \le x &lt; \beta\)의 각 변에 \(b\)를 곱하고 \(c\)를 더해 \(t\)의 정확한 범위를 구한다.
+          <ul>
+            <li>\(b &gt; 0\)일 때: \(b\alpha + c \le t &lt; b\beta + c\)</li>
+            <li>\(b &lt; 0\)일 때: 부등호 방향 반전! \(b\beta + c &lt; t \le b\alpha + c\) <em>(또는 먼저 음각 공식 \(\sin(-\theta) = -\sin\theta,\; \cos(-\theta) = \cos\theta\)로 \(b &gt; 0\)으로 바꾼 뒤 치환하면 부호 실수를 완전히 없앨 수 있다!)</em></li>
+          </ul>
+        </li>
+        <li><strong>3단계 (기본형 풀이)</strong>: 변환된 \(t\)의 구간에서 \(\sin t = \frac{k}{a}\)의 모든 해 \(t_1, t_2, \dots, t_n\)을 구한다.</li>
+        <li><strong>4단계 (원래 변수 \(x\) 복원)</strong>: \(x_i = \displaystyle\frac{t_i - c}{b}\)로 되돌린다.</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>치환형에서 실근의 합을 구할 때의 치명적 환원 공식!</strong>
+      <p>\(t = bx + c\)의 해가 \(n\)개이고 그 합이 \(t_1 + t_2 + \cdots + t_n = S\)일 때, 원래 방정식의 해 \(x_1 + x_2 + \cdots + x_n\)은 \(\frac{S - c}{b}\)가 <strong>아니다!</strong></p>
+      $$ t_1 + t_2 + \cdots + t_n = (bx_1 + c) + (bx_2 + c) + \cdots + (bx_n + c) = b(x_1 + x_2 + \cdots + x_n) + \mathbf{n}c $$
+      $$ \Longrightarrow \qquad x_1 + x_2 + \cdots + x_n = \frac{S - \mathbf{n}c}{b} $$
+      <p>상수 \(c\)는 <strong>실근의 개수 \(n\)번</strong> 더해졌으므로 반드시 \(c\)가 아니라 <strong>\(nc\)</strong>를 빼고 \(b\)로 나누어야 한다! (따라서 \(t\)의 해의 합뿐 아니라 <strong>해의 개수 \(n\)</strong>도 정확히 세어야 한다!)</p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-3 · 치환형 삼각방정식의 모든 실근과 합 구하기</strong>
+      <p>\(0 \le x &lt; 2\pi\)일 때, 방정식 \(\cos\!\left(2x - \frac{\pi}{3}\right) = -\frac{1}{2}\)의 모든 실근과 그 합을 구하시오.</p>
+      <ol>
+        <li><strong>치환과 변역 변환</strong>: \(t = 2x - \frac{\pi}{3}\)으로 놓으면, \(0 \le x &lt; 2\pi\)의 각 변에 \(2\)를 곱하고 \(\frac{\pi}{3}\)을 빼어
+          $$ -\frac{\pi}{3} \le t &lt; 4\pi - \frac{\pi}{3} = \frac{11\pi}{3} $$
+        </li>
+        <li><strong>기본형 \(\cos t = -\frac{1}{2}\)의 해 구하기</strong>:
+          <ul>
+            <li>기본 주기 \([0, 2\pi)\)에서 \(\cos t = -\frac{1}{2}\)의 해는 2·3사분면의 \(\frac{2\pi}{3},\; \frac{4\pi}{3}\).</li>
+            <li>구간 \(\left[-\frac{\pi}{3},\, \frac{11\pi}{3}\right)\)은 길이가 정확히 \(4\pi\)(두 주기)이다!
+              <ul>
+                <li>음수 쪽 \(\left[-\frac{\pi}{3}, 0\right)\)에서는 \(\cos t \ge \frac{1}{2} &gt; 0\)이므로 해 없음.</li>
+                <li>첫 주기 \([0, 2\pi)\): \(t = \frac{2\pi}{3},\; \frac{4\pi}{3}\).</li>
+                <li>둘째 주기 \(\left[2\pi, \frac{11\pi}{3}\right)\): 각각 \(2\pi\)를 더하면 \(t = \frac{8\pi}{3},\; \frac{10\pi}{3}\) (둘 다 \(\frac{11\pi}{3}\)보다 작으므로 모두 합격!).</li>
+              </ul>
+            </li>
+            <li>따라서 \(t = \frac{2\pi}{3},\; \frac{4\pi}{3},\; \frac{8\pi}{3},\; \frac{10\pi}{3}\) (총 <strong>4개</strong>!).</li>
+          </ul>
+        </li>
+        <li><strong>원래 변수 \(x = \frac{t + \pi/3}{2}\) 복원</strong>:
+          $$ x = \frac{\pi}{2},\quad \frac{5\pi}{6},\quad \frac{3\pi}{2},\quad \frac{11\pi}{6} $$
+        </li>
+        <li><strong>모든 실근의 합 검산 (2가지 방법 일치 확인!)</strong>:
+          <ul>
+            <li>직접 합산: \(\frac{\pi}{2} + \frac{5\pi}{6} + \frac{3\pi}{2} + \frac{11\pi}{6} = 2\pi + \frac{16\pi}{6} = \mathbf{\frac{14\pi}{3}}\).</li>
+            <li>환원 공식 검산: \(t\)의 합 \(S = \frac{2 + 4 + 8 + 10}{3}\pi = 8\pi\), 개수 \(n = 4\), \(b = 2,\; c = -\frac{\pi}{3}\)이므로
+              $$ \sum x_i = \frac{S - nc}{b} = \frac{8\pi - 4\left(-\frac{\pi}{3}\right)}{2} = \frac{8\pi + \frac{4\pi}{3}}{2} = \mathbf{\frac{14\pi}{3}} \quad (\text{완벽 일치!}) $$
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>이차형 · 동차형(\(a\sin x + b\cos x = 0\)) · 곱꼴 삼각방정식</h2>
+    <p>
+      실전 문제에서는 단일 삼각함수보다 \(\sin x\)와 \(\cos x\)가 섞인 방정식이 훨씬 자주 출제됩니다.
+      식의 구조에 따라 다음 <strong>4대 정석 변형 패턴</strong>을 즉시 구분할 수 있어야 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>혼합 삼각방정식 4대 유형별 해법 매뉴얼</strong>
+      <ol>
+        <li><strong>유형 A · 이차형 (\(a\cos^2 x + b\sin x + c = 0\))</strong>:
+          \(\sin^2 x + \cos^2 x = 1\)을 써서 일차항에 맞춰 한 함수로 통일 → 이차방정식 인수분해 → <strong>\(-1 \le t \le 1\)인 근만 선별</strong> 후 기본형 풀이!
+        </li>
+        <li><strong>유형 B · 일차 동차형 (\(a\sin x + b\cos x = 0,\; a \neq 0\))</strong>:
+          먼저 \(\cos x = 0\)이면 \(\sin x = \pm 1\)이 되어 좌변이 \(\pm a \neq 0\)이므로 \(\cos x = 0\)은 해가 아님을 확인!
+          따라서 안전하게 양변을 \(\cos x\)로 나누어 <strong>\(\tan x = -\frac{b}{a}\)</strong>로 즉시 전환한다!
+        </li>
+        <li><strong>유형 C · 이차 동차형 (\(a\sin^2 x + b\sin x\cos x + c\cos^2 x = 0\))</strong>:
+          \(\cos x = 0\) 대입해 성립 여부(\(a = 0\)이면 해, \(a \neq 0\)이면 해 아님)를 먼저 점검한 뒤, 양변을 \(\cos^2 x\)로 나누어
+          $$ a\tan^2 x + b\tan x + c = 0 $$
+          을 푼다! <em>(보너스 팁: 우변이 \(0\)이 아니라 상수 \(d\)인 \(a\sin^2 x + b\sin x\cos x + c\cos^2 x = d\)는 \(d = d(\sin^2 x + \cos^2 x)\)로 바꾸어 좌변으로 넘기면 즉시 이차 동차형이 된다!)</em>
+        </li>
+        <li><strong>유형 D · 곱꼴 (\(\sin x \cos x = k\sin x\) 등)</strong>:
+          <strong>절대 양변을 \(\sin x\)로 약분하지 말 것!</strong> 반드시 좌변으로 이항하여 \(\sin x(\cos x - k) = 0\)으로 인수분해한 뒤 \(\sin x = 0\) 또는 \(\cos x = k\)를 모두 구한다.
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-4 · 이차형·동차형·곱꼴 혼합 삼각방정식</strong>
+      <p>\(0 \le x &lt; 2\pi\)일 때, 다음 방정식을 푸시오.</p>
+      <ol>
+        <li><strong>[이차형] \(2\cos^2 x + 3\sin x - 3 = 0\)</strong>:
+          <ul>
+            <li>\(\cos^2 x = 1 - \sin^2 x\) 대입: \(2(1 - \sin^2 x) + 3\sin x - 3 = 0 \implies 2\sin^2 x - 3\sin x + 1 = 0\).</li>
+            <li>인수분해: \((2\sin x - 1)(\sin x - 1) = 0 \implies \sin x = \frac{1}{2}\) 또는 \(\sin x = 1\). (둘 다 \([-1, 1]\) 합격!)</li>
+            <li>해: \(x = \mathbf{\frac{\pi}{6},\; \frac{\pi}{2},\; \frac{5\pi}{6}}\).</li>
+          </ul>
+        </li>
+        <li><strong>[일차 동차형] \(\sqrt{3}\sin x + \cos x = 0\)</strong>:
+          <ul>
+            <li>\(\cos x = 0\)이면 \(\sin x = \pm 1 \implies \pm\sqrt{3} \neq 0\)이므로 \(\cos x \neq 0\).</li>
+            <li>양변을 \(\cos x\)로 나누면 \(\sqrt{3}\tan x + 1 = 0 \implies \tan x = -\frac{1}{\sqrt{3}}\).</li>
+            <li>2·4사분면 해: \(x = \mathbf{\frac{5\pi}{6},\; \frac{11\pi}{6}}\).</li>
+          </ul>
+        </li>
+        <li><strong>[이차 동차형] \(2\sin^2 x - 3\sin x\cos x + \cos^2 x = 0\)</strong>:
+          <ul>
+            <li>\(\cos x = 0\)이면 \(2(\pm 1)^2 = 2 \neq 0\)이므로 \(\cos x \neq 0\). 양변을 \(\cos^2 x\)로 나누면 \(2\tan^2 x - 3\tan x + 1 = 0\).</li>
+            <li>\((2\tan x - 1)(\tan x - 1) = 0 \implies \tan x = 1\) (해: \(\frac{\pi}{4}, \frac{5\pi}{4}\)) 또는 \(\tan x = \frac{1}{2}\) (특수각 아니므로 두 해 \(\alpha, \alpha + \pi\)).</li>
+            <li><em>(이처럼 특수각이 안 나오는 방정식은 보통 "모든 실근의 합"이나 "서로 다른 실근의 개수 = 4개"를 묻는다!)</em></li>
+          </ul>
+        </li>
+        <li><strong>[곱꼴 약분 함정] \(2\sin x\cos x = \sin x\)</strong>:
+          <ul>
+            <li>이항 후 인수분해: \(\sin x(2\cos x - 1) = 0 \implies \sin x = 0\) (\(x = 0, \pi\)) 또는 \(\cos x = \frac{1}{2}\) (\(x = \frac{\pi}{3}, \frac{5\pi}{3}\)).</li>
+            <li>따라서 해는 총 4개: \(x = \mathbf{0,\; \frac{\pi}{3},\; \pi,\; \frac{5\pi}{3}}\). <em>(\(\sin x\)로 약분하면 \(0, \pi\) 두 근이 증발해 오답!)</em></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 치환형 변역 변환, 이차형 \(|t| \le 1\) 탈락 검산, 동차형 나눗셈 안전 조건</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "\(\cos\!\left(2x - \frac{\pi}{3}\right) = -\frac{1}{2}\)에서 \(t = 2x - \frac{\pi}{3}\)으로 바꿨는데, \(x\)가 \(0\)부터 \(2\pi\)까지 한 바퀴 돌면 \(t\)는 몇 바퀴를 돌까요? 그리고 출발점은 어디일까요?"
+          ② "\(2\sin x\cos x = \sin x\)의 양변을 \(\sin x\)로 약분해서 \(\cos x = \frac{1}{2}\)만 풀면 무엇이 사라질까요? 그렇다면 \(\sqrt{3}\sin x + \cos x = 0\)의 양변을 \(\cos x\)로 나누는 것은 왜 괜찮을까요?" (<strong>약분 금지 vs 동차형 나눗셈 허용의 논리적 차이</strong>를 가르는 명품 발문!)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>치환형 실근의 합에서 \(c\)를 한 번만 빼는 실수</strong>: \(t_1 + t_2 + t_3 + t_4 = 8\pi\)에서 \(2x - \frac{\pi}{3} = t\)를 환원할 때 \(\frac{8\pi + \pi/3}{2}\)로 계산해 버린다. → <strong>처방</strong>: \(t_1 + t_2 + t_3 + t_4 = (2x_1 - \frac{\pi}{3}) + (2x_2 - \frac{\pi}{3}) + (2x_3 - \frac{\pi}{3}) + (2x_4 - \frac{\pi}{3})\)을 칠판에 한 번만 직접 펼쳐 써서 <strong>"\(-\frac{\pi}{3}\)이 근의 개수 4개만큼 네 번 따라붙는다!"</strong>를 눈으로 각인시킨다.
+          ② <strong>동차형 나눗셈에서 \(\cos x = 0\) 확인 생략</strong>: 서술형 평가에서 \(\cos x \neq 0\)임을 한 줄도 밝히지 않고 대뜸 \(\cos x\)로 나누어 감점당하거나, 심지어 \(0\cdot\sin^2 x + \sin x\cos x = 0\) 같은 식을 \(\cos^2 x\)로 나누어 \(\cos x = 0\) 해를 통째로 날려 버린다. → <strong>처방</strong>: <strong>"분모로 보낼 식이 0일 때를 1초만 대입해 보고 '성립 안 함 확인 완료!' 도장 찍은 뒤 나누기"</strong>를 습관화한다.
+          ③ <strong>치환 범위의 음수 구간(\(-\frac{\pi}{3} \le t &lt; 0\)) 처리 혼란</strong>: 음각 영역에서 \(\sin t\)나 \(\cos t\) 교점을 놓치는 경우가 많다. → <strong>처방</strong>: 치환 후 \(t\)의 구간을 그릴 때 왼쪽 음수 꼬리 \(\left[-\frac{\pi}{3}, 0\right)\)과 오른쪽 꼬리 \(\left[4\pi - \frac{\pi}{3}, 4\pi\right)\)가 <strong>주기로 정확히 이어 붙어 전체 길이 \(4\pi\)를 이룬다</strong>는 '잘라 붙이기(Cut &amp; Paste)' 직관을 활용하라!
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 치환형 변역 변환을 <strong>"시계 바늘 2배속(\(2x\)) + 시차 적용(\(-\frac{\pi}{3}\))"</strong>으로 비유하며 수직선 위에 원래 구간 \([0, 2\pi)\)와 변환 구간 \(\left[-\frac{\pi}{3}, \frac{11\pi}{3}\right)\)을 위아래로 나란히 그림 → [2단계] 혼합 방정식 4유형(이차·일차동차·이차동차·곱꼴)을 4분할 판서 표로 제시하되, 특히 <strong>'왜 \(a\sin x + b\cos x = 0\) (\(a \neq 0\))에서는 \(\cos x = 0\)이 절대 해가 될 수 없는가?'</strong>(\(\sin^2 x + \cos^2 x = 1\) 때문에 둘이 동시에 0이 될 수 없다!)라는 결정적 이유를 빨간색으로 강조한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3·고1 이차방정식 인수분해(\(AB=0\) 논리, 미지수 약분 금지) · 다항식 치환 ↔ <strong>[대수 치환형·이차형·동차형 삼각방정식]</strong> ↔ 바로 뒤의 치환형·이차형 삼각부등식 ↔ 미적분Ⅱ 삼각함수 합성(\(a\sin x + b\cos x = c\)) 방정식.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          치환형에서 \(b &lt; 0\)인 예(예: \(\sin\!\left(\frac{\pi}{3} - 2x\right) = \frac{1}{2}\))는 부등호 반전 실수가 속출하므로, 수업 시간에 <strong>"치환하기 전에 무조건 각 변환으로 \(x\)의 계수를 양수로 만든다: \(\sin\!\left(\frac{\pi}{3} - 2x\right) = -\sin\!\left(2x - \frac{\pi}{3}\right)\)"</strong>는 안전 습관을 반드시 지도하라.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 삼각부등식과 실근 개수·항상 성립 조건 -->
+    <!-- ===================================================================== -->
+    <h1>삼각부등식과 실근 개수·항상 성립 조건</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12대수02-02</var></span>
+      <ul>
+        <li><strong>고1 공통수학1 · 이차부등식과 제한구간</strong>: 모든 실수 \(t\)에서 \(at^2+bt+c &gt; 0\)일 조건(\(a &gt; 0,\; D &lt; 0\))과, <strong>제한된 구간 \([\alpha, \beta]\)에서 항상 \(f(t) &gt; 0\)일 조건(구간 내 최솟값 \(&gt; 0\))은 전혀 다르다!</strong></li>
+        <li><strong>탄젠트 함수의 불연속성</strong>: \(y = \tan x\)는 \(x = \frac{\pi}{2} + n\pi\)에서 정의되지 않으며 점근선을 경계로 \(+\infty\)에서 \(-\infty\)로 부호가 뒤집힌다.</li>
+      </ul>
+    </div>
+
+    <h2>기본 삼각부등식과 탄젠트 점근선 주의 수칙</h2>
+    <p>
+      삼각부등식 \(\sin x &gt; k\), \(\cos x \le k\), \(\tan x \ge k\)의 해는 <strong>"그래프에서 곡선이 수평선 \(y = k\)보다 위(또는 아래)에 있는 \(x\)의 구간"</strong>입니다.
+      방정식보다 실수가 3배 이상 많이 발생하는 이유는 <strong>① 경계점의 등호 포함(\(\le\)) vs 제외(\(&lt;\))</strong>, <strong>② 정의역 끝점(\(0, 2\pi\)) 포함 여부</strong>, <strong>③ 탄젠트의 점근선 단절</strong>이라는 세 겹의 경계 함정이 숨어 있기 때문입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>삼각부등식 4단계 무결점 해법 및 탄젠트 점근선 절대 규칙</strong>
+      <ol>
+        <li><strong>1단계 (경계 방정식 풀기)</strong>: 부등호를 등호(\(=\))로 바꾼 경계 방정식의 모든 교점 좌표를 먼저 구한다.</li>
+        <li><strong>2단계 (그래프 위·아래 영역 색칠)</strong>: 주어진 정의역 안에서 곡선이 직선 \(y = k\)보다 위(\(&gt;\))인지 아래(\(&lt;\))인지 굵게 표시하고, \(x\)축 위로 수직 투영해 구간을 읽는다.</li>
+        <li><strong>3단계 (경계점 ● vs ○ 정밀 검사)</strong>:
+          <ul>
+            <li>원래 부등호가 \(\ge, \le\)이면 교점은 <strong>채운 원(●, 등호 포함)</strong>, \(&gt;, &lt;\)이면 <strong>빈 원(○, 등호 제외)</strong>.</li>
+            <li>단, <strong>주어진 정의역 자체가 \(0 \le x &lt; 2\pi\)이면 \(x = 2\pi\)는 곡선이 조건을 만족하더라도 무조건 제외(\(&lt; 2\pi\))</strong>해야 한다!</li>
+          </ul>
+        </li>
+        <li><strong>4단계 (탄젠트 점근선 절대 규칙!)</strong>: \(\tan x\)는 점근선 \(x = \frac{\pi}{2},\; \frac{3\pi}{2}\)에서 값이 아예 존재하지 않으므로
+          <ul>
+            <li><strong>점근선 위치에는 부등식이 \(\ge, \le\)이더라도 절대 등호를 붙이지 않는다! (무조건 열린 부등호 \(&lt;\), 빈 원 ○!)</strong></li>
+            <li>구간을 쓸 때 절대로 점근선을 가로질러 묶지 말고 <strong>점근선을 벽으로 삼아 구간을 쪼개어</strong> 적는다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 315" width="680" height="315" role="img" aria-label="0에서 2pi 사이에서 y = tan x 그래프와 점근선 x = pi/2, 3pi/2 및 부등식 tan x ≥ 1의 해 영역을 나타낸 도식">
+        <rect x="0" y="0" width="680" height="315" fill="#ffffff" />
+        <text x="18" y="24" font-size="13.5" font-weight="700" fill="#1f2937">탄젠트 부등식 tan x ≥ 1 (0 ≤ x &lt; 2π) · 점근선(빈 원 ○)과 교점(채운 원 ●)의 차이</text>
+
+        <!-- Shaded solution strips on graph: [pi/4, pi/2) = [130, 200] and [5pi/4, 3pi/2) = [410, 480] -->
+        <rect x="130" y="48" width="70" height="232" fill="rgba(47,133,90,0.12)" />
+        <rect x="410" y="48" width="70" height="232" fill="rgba(47,133,90,0.12)" />
+
+        <!-- Axes -->
+        <line x1="42" y1="165" x2="654" y2="165" stroke="#374151" stroke-width="2" />
+        <line x1="60" y1="45" x2="60" y2="282" stroke="#374151" stroke-width="2" />
+        <polygon points="654,165 646,161 646,169" fill="#374151" />
+        <polygon points="60,45 56,53 64,53" fill="#374151" />
+
+        <!-- Asymptotes x = pi/2 (200) and x = 3pi/2 (480) -->
+        <line x1="200" y1="45" x2="200" y2="282" stroke="#c53030" stroke-width="2.2" stroke-dasharray="6,4" />
+        <line x1="480" y1="45" x2="480" y2="282" stroke="#c53030" stroke-width="2.2" stroke-dasharray="6,4" />
+
+        <!-- Horizontal line y = 1 (y = 129) -->
+        <line x1="60" y1="129" x2="635" y2="129" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,4" />
+
+        <!-- Tangent branches (neutral) -->
+        <path d="M 60.0 165.0 L 64.7 163.1 L 69.4 161.2 L 74.1 159.3 L 78.8 157.3 L 83.5 155.3 L 88.2 153.2 L 92.8 151.1 L 97.5 148.9 L 102.2 146.5 L 106.9 144.1 L 111.6 141.5 L 116.3 138.7 L 121.0 135.6 L 125.7 132.3 L 130.4 128.7 L 135.1 124.7 L 139.8 120.1 L 144.5 114.9 L 149.1 108.9 L 153.8 101.8 L 158.5 93.3 L 163.2 82.8 L 167.9 69.4 L 172.6 51.6" fill="none" stroke="#6b7280" stroke-width="2" />
+        <path d="M 227.4 278.4 L 233.0 257.7 L 238.7 242.7 L 244.3 231.4 L 249.9 222.4 L 255.5 215.1 L 261.2 208.9 L 266.8 203.7 L 272.4 199.1 L 278.1 195.0 L 283.7 191.3 L 289.3 188.0 L 295.0 184.9 L 300.6 182.0 L 306.2 179.3 L 311.8 176.8 L 317.5 174.3 L 323.1 171.9 L 328.7 169.6 L 334.4 167.3 L 340.0 165.0 L 345.6 162.7 L 351.3 160.4 L 356.9 158.1 L 362.5 155.7 L 368.2 153.2 L 373.8 150.7 L 379.4 148.0 L 385.0 145.1 L 390.7 142.0 L 396.3 138.7 L 401.9 135.0 L 407.6 130.9 L 413.2 126.3 L 418.8 121.1 L 424.5 114.9 L 430.1 107.6 L 435.7 98.6 L 441.3 87.3 L 447.0 72.3 L 452.6 51.6" fill="none" stroke="#6b7280" stroke-width="2" />
+        <path d="M 507.4 278.4 L 512.1 260.6 L 516.8 247.2 L 521.5 236.7 L 526.2 228.2 L 530.9 221.1 L 535.5 215.1 L 540.2 209.9 L 544.9 205.3 L 549.6 201.3 L 554.3 197.7 L 559.0 194.4 L 563.7 191.3 L 568.4 188.5 L 573.1 185.9 L 577.8 183.5 L 582.5 181.1 L 587.2 178.9 L 591.8 176.8 L 596.5 174.7 L 601.2 172.7 L 605.9 170.7 L 610.6 168.8 L 615.3 166.9 L 620.0 165.0" fill="none" stroke="#6b7280" stroke-width="2" />
+
+        <!-- Highlighted curve segments where tan x >= 1 -->
+        <path d="M 130.0 129.0 L 132.7 126.8 L 135.3 124.4 L 138.0 121.9 L 140.7 119.2 L 143.3 116.2 L 146.0 113.1 L 148.6 109.6 L 151.3 105.8 L 154.0 101.6 L 156.6 97.0 L 159.3 91.7 L 162.0 85.9 L 164.6 79.1 L 167.3 71.4 L 169.9 62.3 L 172.6 51.6" fill="none" stroke="#2f855a" stroke-width="3.6" />
+        <path d="M 410.0 129.0 L 412.7 126.8 L 415.3 124.4 L 418.0 121.9 L 420.7 119.2 L 423.3 116.2 L 426.0 113.1 L 428.6 109.6 L 431.3 105.8 L 434.0 101.6 L 436.6 97.0 L 439.3 91.7 L 442.0 85.9 L 444.6 79.1 L 447.3 71.4 L 449.9 62.3 L 452.6 51.6" fill="none" stroke="#2f855a" stroke-width="3.6" />
+
+        <!-- Drop lines from intersections -->
+        <line x1="130" y1="129" x2="130" y2="165" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="3,3" />
+        <line x1="410" y1="129" x2="410" y2="165" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="3,3" />
+
+        <!-- Solution interval thick bars on x-axis -->
+        <line x1="130" y1="165" x2="200" y2="165" stroke="#2f855a" stroke-width="5" />
+        <line x1="410" y1="165" x2="480" y2="165" stroke="#2f855a" stroke-width="5" />
+
+        <!-- Solid circles at intersections (included) -->
+        <circle cx="130" cy="129" r="4.8" fill="#2f855a" />
+        <circle cx="410" cy="129" r="4.8" fill="#2f855a" />
+        <circle cx="130" cy="165" r="5" fill="#2f855a" />
+        <circle cx="410" cy="165" r="5" fill="#2f855a" />
+
+        <!-- Open circles at asymptotes (NEVER included!) -->
+        <circle cx="200" cy="165" r="5" fill="#ffffff" stroke="#c53030" stroke-width="2.4" />
+        <circle cx="480" cy="165" r="5" fill="#ffffff" stroke="#c53030" stroke-width="2.4" />
+        <circle cx="620" cy="165" r="4" fill="#ffffff" stroke="#374151" stroke-width="1.8" />
+
+        <!-- Labels -->
+        <text x="52" y="133" font-size="11.5" font-weight="700" text-anchor="end" fill="#2b6cb0">1</text>
+        <text x="52" y="179" font-size="11" text-anchor="end" fill="#4b5563">0</text>
+        <text x="130" y="185" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">π/4 (●)</text>
+        <text x="200" y="185" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">π/2 (○)</text>
+        <text x="340" y="183" font-size="11" text-anchor="middle" fill="#4b5563">π</text>
+        <text x="410" y="185" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">5π/4 (●)</text>
+        <text x="480" y="185" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">3π/2 (○)</text>
+        <text x="620" y="183" font-size="11" text-anchor="middle" fill="#4b5563">2π</text>
+
+        <text x="200" y="41" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">점근선 x = π/2</text>
+        <text x="480" y="41" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">점근선 x = 3π/2</text>
+        <text x="640" y="123" font-size="11.5" font-weight="700" text-anchor="end" fill="#2b6cb0">y = 1</text>
+
+        <!-- Bottom summary bar -->
+        <rect x="65" y="286" width="550" height="22" rx="4" fill="#ecfdf5" stroke="#2f855a" stroke-width="1.2" />
+        <text x="340" y="301" font-size="12" font-weight="700" text-anchor="middle" fill="#1b5e3d">
+          정답:  π/4 ≤ x &lt; π/2  또는  5π/4 ≤ x &lt; 3π/2   (점근선에는 절대 ≤ 를 쓰지 않는다!)
+        </text>
+      </svg>
+      <div class="caption">tan x ≥ 1 부등식에서 y = 1과의 교점(π/4, 5π/4)은 등호가 포함(●)되지만, 점근선(π/2, 3π/2)은 함수값이 정의되지 않으므로 반드시 제외(○, 열린 부등호)해야 한다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>탄젠트 부등식 2대 최다 감점 실수!</strong>
+      <ul>
+        <li><strong>실수 ① 점근선에 등호 포함</strong>: \(\tan x \ge 1\)의 해를 \(\frac{\pi}{4} \le x \le \frac{\pi}{2}\)라고 적으면 점근선 \(x = \frac{\pi}{2}\)가 포함되어 즉시 오답!</li>
+        <li><strong>실수 ② \(\tan x &lt; 1\)에서 뒤쪽 가지 누락</strong>: \(0 \le x &lt; 2\pi\)에서 \(\tan x &lt; 1\)을 풀면 \(0 \le x &lt; \frac{\pi}{4}\)만 적고 끝내는 경우가 매우 흔하다. 점근선 뒤의 2번째·3번째 가지까지 모두 훑어
+          $$ 0 \le x &lt; \frac{\pi}{4} \quad \text{또는} \quad \frac{\pi}{2} &lt; x &lt; \frac{5\pi}{4} \quad \text{또는} \quad \frac{3\pi}{2} &lt; x &lt; 2\pi $$
+          세 조각을 빠짐없이 적어야 한다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 치환형 코사인 부등식과 이중 탄젠트 부등식</strong>
+      <p>\(0 \le x &lt; 2\pi\)일 때, 다음 부등식을 푸시오.</p>
+      <ol>
+        <li><strong>[치환형] \(2\cos\!\left(x - \frac{\pi}{6}\right) \le \sqrt{3}\)</strong>:
+          <ul>
+            <li>정리하면 \(\cos\!\left(x - \frac{\pi}{6}\right) \le \frac{\sqrt{3}}{2}\).</li>
+            <li>\(t = x - \frac{\pi}{6}\)으로 치환하면 변역은 <strong>\(-\frac{\pi}{6} \le t &lt; \frac{11\pi}{6}\)</strong>.</li>
+            <li>경계 방정식 \(\cos t = \frac{\sqrt{3}}{2}\)의 해는 \(t = -\frac{\pi}{6},\; \frac{\pi}{6}\) (그리고 \(t = \frac{11\pi}{6}\)은 열린 끝점이므로 제외!).</li>
+            <li>\(y = \cos t\) 그래프에서 \(\cos t \le \frac{\sqrt{3}}{2}\)인 구간을 읽으면:
+              <ul>
+                <li>\(t = -\frac{\pi}{6}\)에서 정확히 등호 성립! (고립된 점 1개 — <em>최다 누락 함정!</em>)</li>
+                <li>그리고 \(\frac{\pi}{6} \le t &lt; \frac{11\pi}{6}\).</li>
+              </ul>
+            </li>
+            <li>원래 변수 \(x = t + \frac{\pi}{6}\)으로 복원하면:
+              $$ \mathbf{x = 0 \quad \text{또는} \quad \frac{\pi}{3} \le x &lt; 2\pi} $$
+              <em>(검산: \(x = 0\)을 직접 대입하면 \(2\cos(-\frac{\pi}{6}) = \sqrt{3} \le \sqrt{3}\) 참! \(x = 0\)을 놓치지 않도록 끝점 대입 검산이 필수다!)</em>
+            </li>
+          </ul>
+        </li>
+        <li><strong>[이중 탄젠트 부등식] \(-\sqrt{3} &lt; \tan x \le 1\)</strong>:
+          <ul>
+            <li>\(y = \tan x\) 그래프에서 \(y = -\sqrt{3}\) (점선, ○)과 \(y = 1\) (실선, ●) 사이의 띠에 들어오는 세 가지를 차례로 읽는다:
+              <ul>
+                <li>1번째 가지 \(\left[0, \frac{\pi}{2}\right)\): \(0 \le x \le \frac{\pi}{4}\)</li>
+                <li>2번째 가지 \(\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)\): \(\frac{2\pi}{3} &lt; x \le \frac{5\pi}{4}\)</li>
+                <li>3번째 가지 \(\left(\frac{3\pi}{2}, 2\pi\right)\): \(\frac{5\pi}{3} &lt; x &lt; 2\pi\)</li>
+              </ul>
+            </li>
+            <li>정답: \(\mathbf{0 \le x \le \frac{\pi}{4}}\) 또는 \(\mathbf{\frac{2\pi}{3} &lt; x \le \frac{5\pi}{4}}\) 또는 \(\mathbf{\frac{5\pi}{3} &lt; x &lt; 2\pi}\).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>\(\sin x &gt; \cos x\) 비교 부등식: 단위원과 그래프 동시 해독</h2>
+    <p>
+      부등식 \(\sin x &gt; \cos x\)를 보고 무의식적으로 양변을 \(\cos x\)로 나누어 \(\tan x &gt; 1\)로 바꾸는 것은 삼각부등식에서 가장 치명적인 실수 중 하나입니다.
+      <strong>\(\cos x\)는 1·4사분면에서 양수이지만 2·3사분면에서 음수</strong>이므로, 음수로 나누는 순간 부등호 방향이 뒤집혀야 하며 \(\cos x = 0\)인 \(x = \frac{\pi}{2}, \frac{3\pi}{2}\)도 별도 판정해야 합니다.
+      이처럼 나눗셈으로 경우를 3개로 쪼개느니, <strong>단위원의 직선 \(y = x\)</strong> 또는 <strong>두 그래프 겹쳐 그리기</strong>를 쓰면 단 3초 만에 단 한 번의 실수도 없이 해를 읽을 수 있습니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="부등식 sin x &gt; cos x의 해 영역을 왼쪽 단위원(y &gt; x 반평면)과 오른쪽 sin/cos 동시 그래프로 비교하는 도식">
+        <rect x="0" y="0" width="680" height="300" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">sin x &gt; cos x (0 ≤ x &lt; 2π) · 단위원(직선 y = x 위쪽)과 두 그래프 동시 비교</text>
+
+        <text x="135" y="48" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">[1] 단위원: y &gt; x 영역 (sin x &gt; cos x)</text>
+        <text x="475" y="48" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">[2] 그래프: y = sin x 가 y = cos x 보다 위</text>
+
+        <!-- LEFT PANEL: Unit circle cx=135, cy=165, r=85 -->
+        <!-- Shaded half-plane y > x clipped softly to circle bounding box -->
+        <polygon points="35,65 235,65 35,265" fill="rgba(47,133,90,0.08)" />
+        <!-- Axes -->
+        <line x1="32" y1="165" x2="244" y2="165" stroke="#4b5563" stroke-width="1.5" />
+        <line x1="135" y1="62" x2="135" y2="268" stroke="#4b5563" stroke-width="1.5" />
+        <polygon points="244,165 236,161 236,169" fill="#4b5563" />
+        <polygon points="135,62 131,70 139,70" fill="#4b5563" />
+
+        <!-- Full unit circle -->
+        <circle cx="135" cy="165" r="85" fill="none" stroke="#9ca3af" stroke-width="2" />
+        <!-- Highlighted arc from pi/4 (195.1, 104.9) CCW through pi (50, 165) to 5pi/4 (74.9, 225.1) -->
+        <path d="M 195.1 104.9 A 85 85 0 0 0 50.0 165.0 A 85 85 0 0 0 74.9 225.1" fill="none" stroke="#2f855a" stroke-width="4.5" />
+
+        <!-- Line y = x (screen slope -1 through (135,165)) -->
+        <line x1="48" y1="252" x2="222" y2="78" stroke="#6b46c1" stroke-width="1.8" stroke-dasharray="5,4" />
+        <text x="218" y="75" font-size="11.5" font-weight="700" fill="#6b46c1">y = x</text>
+
+        <!-- Open circles at pi/4 and 5pi/4 -->
+        <circle cx="195.1" cy="104.9" r="5" fill="#ffffff" stroke="#2f855a" stroke-width="2.4" />
+        <circle cx="74.9" cy="225.1" r="5" fill="#ffffff" stroke="#2f855a" stroke-width="2.4" />
+
+        <text x="205" y="106" font-size="11.5" font-weight="700" fill="#2f855a">π/4 (○)</text>
+        <text x="36" y="236" font-size="11.5" font-weight="700" fill="#2f855a">5π/4 (○)</text>
+        <text x="72" y="104" font-size="11.5" font-weight="700" fill="#1b5e3d">y &gt; x</text>
+        <text x="58" y="119" font-size="10.5" fill="#1b5e3d">(sin x &gt; cos x)</text>
+        <text x="165" y="230" font-size="10.5" fill="#6b7280">sin x &lt; cos x</text>
+
+        <!-- RIGHT PANEL: Graph x0=295, w=360, cy=165, amp=85 -->
+        <!-- Vertical guides -->
+        <g stroke="#e5e7eb" stroke-width="1">
+          <line x1="385" y1="74" x2="385" y2="255" />
+          <line x1="475" y1="74" x2="475" y2="255" />
+          <line x1="565" y1="74" x2="565" y2="255" />
+          <line x1="655" y1="74" x2="655" y2="255" />
+        </g>
+
+        <!-- Shaded region between sin and cos on [pi/4, 5pi/4] -->
+        <path d="M 340.0 104.9 L 345.6 99.3 L 351.2 94.3 L 356.9 90.0 L 362.5 86.5 L 368.1 83.7 L 373.8 81.6 L 379.4 80.4 L 385.0 80.0 L 390.6 80.4 L 396.2 81.6 L 401.9 83.7 L 407.5 86.5 L 413.1 90.0 L 418.8 94.3 L 424.4 99.3 L 430.0 104.9 L 435.6 111.1 L 441.2 117.8 L 446.9 124.9 L 452.5 132.5 L 458.1 140.3 L 463.8 148.4 L 469.4 156.7 L 475.0 165.0 L 480.6 173.3 L 486.2 181.6 L 491.9 189.7 L 497.5 197.5 L 503.1 205.1 L 508.8 212.2 L 514.4 218.9 L 520.0 225.1 L 520.0 225.1 L 514.4 230.7 L 508.8 235.7 L 503.1 240.0 L 497.5 243.5 L 491.9 246.3 L 486.2 248.4 L 480.6 249.6 L 475.0 250.0 L 469.4 249.6 L 463.8 248.4 L 458.1 246.3 L 452.5 243.5 L 446.9 240.0 L 441.2 235.7 L 435.6 230.7 L 430.0 225.1 L 424.4 218.9 L 418.8 212.2 L 413.1 205.1 L 407.5 197.5 L 401.9 189.7 L 396.2 181.6 L 390.6 173.3 L 385.0 165.0 L 379.4 156.7 L 373.8 148.4 L 368.1 140.3 L 362.5 132.5 L 356.9 124.9 L 351.2 117.8 L 345.6 111.1 L 340.0 104.9 Z" fill="rgba(47,133,90,0.18)" />
+
+        <!-- Axes -->
+        <line x1="283" y1="165" x2="668" y2="165" stroke="#374151" stroke-width="1.8" />
+        <line x1="295" y1="62" x2="295" y2="264" stroke="#374151" stroke-width="1.8" />
+        <polygon points="668,165 660,161 660,169" fill="#374151" />
+        <polygon points="295,62 291,70 299,70" fill="#374151" />
+
+        <!-- Curves -->
+        <path d="M 295.0 165.0 L 300.6 156.7 L 306.2 148.4 L 311.9 140.3 L 317.5 132.5 L 323.1 124.9 L 328.8 117.8 L 334.4 111.1 L 340.0 104.9 L 345.6 99.3 L 351.2 94.3 L 356.9 90.0 L 362.5 86.5 L 368.1 83.7 L 373.8 81.6 L 379.4 80.4 L 385.0 80.0 L 390.6 80.4 L 396.2 81.6 L 401.9 83.7 L 407.5 86.5 L 413.1 90.0 L 418.8 94.3 L 424.4 99.3 L 430.0 104.9 L 435.6 111.1 L 441.2 117.8 L 446.9 124.9 L 452.5 132.5 L 458.1 140.3 L 463.8 148.4 L 469.4 156.7 L 475.0 165.0 L 480.6 173.3 L 486.2 181.6 L 491.9 189.7 L 497.5 197.5 L 503.1 205.1 L 508.8 212.2 L 514.4 218.9 L 520.0 225.1 L 525.6 230.7 L 531.2 235.7 L 536.9 240.0 L 542.5 243.5 L 548.1 246.3 L 553.8 248.4 L 559.4 249.6 L 565.0 250.0 L 570.6 249.6 L 576.2 248.4 L 581.9 246.3 L 587.5 243.5 L 593.1 240.0 L 598.8 235.7 L 604.4 230.7 L 610.0 225.1 L 615.6 218.9 L 621.2 212.2 L 626.9 205.1 L 632.5 197.5 L 638.1 189.7 L 643.8 181.6 L 649.4 173.3 L 655.0 165.0" fill="none" stroke="#2b6cb0" stroke-width="2.5" />
+        <path d="M 295.0 80.0 L 300.6 80.4 L 306.2 81.6 L 311.9 83.7 L 317.5 86.5 L 323.1 90.0 L 328.8 94.3 L 334.4 99.3 L 340.0 104.9 L 345.6 111.1 L 351.2 117.8 L 356.9 124.9 L 362.5 132.5 L 368.1 140.3 L 373.8 148.4 L 379.4 156.7 L 385.0 165.0 L 390.6 173.3 L 396.2 181.6 L 401.9 189.7 L 407.5 197.5 L 413.1 205.1 L 418.8 212.2 L 424.4 218.9 L 430.0 225.1 L 435.6 230.7 L 441.2 235.7 L 446.9 240.0 L 452.5 243.5 L 458.1 246.3 L 463.8 248.4 L 469.4 249.6 L 475.0 250.0 L 480.6 249.6 L 486.2 248.4 L 491.9 246.3 L 497.5 243.5 L 503.1 240.0 L 508.8 235.7 L 514.4 230.7 L 520.0 225.1 L 525.6 218.9 L 531.2 212.2 L 536.9 205.1 L 542.5 197.5 L 548.1 189.7 L 553.8 181.6 L 559.4 173.3 L 565.0 165.0 L 570.6 156.7 L 576.2 148.4 L 581.9 140.3 L 587.5 132.5 L 593.1 124.9 L 598.8 117.8 L 604.4 111.1 L 610.0 104.9 L 615.6 99.3 L 621.2 94.3 L 626.9 90.0 L 632.5 86.5 L 638.1 83.7 L 643.8 81.6 L 649.4 80.4 L 655.0 80.0" fill="none" stroke="#c53030" stroke-width="2.2" stroke-dasharray="6,3" />
+
+        <!-- Drop lines & thick interval on x-axis -->
+        <line x1="340" y1="104.9" x2="340" y2="165" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="3,3" />
+        <line x1="520" y1="225.1" x2="520" y2="165" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="3,3" />
+        <line x1="340" y1="165" x2="520" y2="165" stroke="#2f855a" stroke-width="5" />
+
+        <!-- Open circles at intersections & on x-axis -->
+        <circle cx="340" cy="104.9" r="4.5" fill="#ffffff" stroke="#2f855a" stroke-width="2.2" />
+        <circle cx="520" cy="225.1" r="4.5" fill="#ffffff" stroke="#2f855a" stroke-width="2.2" />
+        <circle cx="340" cy="165" r="4.5" fill="#ffffff" stroke="#2f855a" stroke-width="2.2" />
+        <circle cx="520" cy="165" r="4.5" fill="#ffffff" stroke="#2f855a" stroke-width="2.2" />
+
+        <!-- Legend & Labels -->
+        <text x="392" y="75" font-size="11.5" font-weight="700" fill="#2b6cb0">y = sin x (실선)</text>
+        <text x="668" y="75" font-size="11.5" font-weight="700" text-anchor="end" fill="#c53030">y = cos x (점선)</text>
+        <text x="430" y="156" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1b5e3d">π/4 &lt; x &lt; 5π/4</text>
+        <text x="340" y="183" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">π/4</text>
+        <text x="520" y="154" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">5π/4</text>
+        <text x="475" y="266" font-size="11" text-anchor="middle" fill="#6b7280">π</text>
+        <text x="655" y="182" font-size="11" text-anchor="middle" fill="#6b7280">2π</text>
+        <text x="285" y="84" font-size="11" text-anchor="end" fill="#4b5563">1</text>
+        <text x="285" y="254" font-size="11" text-anchor="end" fill="#4b5563">-1</text>
+
+        <text x="340" y="290" font-size="11.5" text-anchor="middle" fill="#374151">
+          <tspan font-weight="700" fill="#c53030">주의!</tspan> 양변을 cos x로 나누어 tan x &gt; 1로 풀면 2·3사분면(cos x &lt; 0)에서 부등호가 뒤집혀 오답이 된다!
+        </text>
+      </svg>
+      <div class="caption">단위원 위에서 sin x &gt; cos x는 직선 y = x의 왼쪽 위 영역이며, 두 그래프에서는 파란 실선(sin x)이 빨간 점선(cos x)보다 위인 구간 π/4 &lt; x &lt; 5π/4와 완벽히 일치한다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · \(\sin x\)와 \(\cos x\)의 대소 비교 변형 부등식</strong>
+      <p>\(0 \le x &lt; 2\pi\)일 때, 다음 부등식을 푸시오.</p>
+      <ol>
+        <li><strong>\(\sin x \le -\cos x\)</strong>:
+          <ul>
+            <li>단위원 해석: 점 \((\cos x, \sin x)\)가 직선 \(y = -x\)의 <strong>아래쪽(또는 직선 위)</strong>에 있어야 한다!</li>
+            <li>직선 \(y = -x\)와 단위원의 교점은 2사분면 \(\frac{3\pi}{4}\)와 4사분면 \(\frac{7\pi}{4}\).</li>
+            <li>직선 \(y = -x\)의 아래쪽 호는 3사분면 전체와 2·4사분면의 아래 절반이므로:
+              $$ \mathbf{\frac{3\pi}{4} \le x \le \frac{7\pi}{4}} $$
+              <em>(검산: \(x = \pi\) 대입 시 \(\sin\pi = 0 \le -\cos\pi = 1\) 참! \(x = 0\) 대입 시 \(0 \le -1\) 거짓!)</em>
+            </li>
+          </ul>
+        </li>
+        <li><strong>\(\sin^2 x &gt; \cos^2 x\)</strong>:
+          <ul>
+            <li>방법 ① 항등식 통일: \(\sin^2 x &gt; 1 - \sin^2 x \implies \sin^2 x &gt; \frac{1}{2} \implies \sin x &gt; \frac{\sqrt{2}}{2}\) 또는 \(\sin x &lt; -\frac{\sqrt{2}}{2}\).</li>
+            <li>방법 ② 단위원 기하 해석: \(|\sin x| &gt; |\cos x| \iff |y| &gt; |x|\) (두 대각선 \(y = \pm x\) 사이의 위쪽·아래쪽 부채꼴!).</li>
+            <li>어느 방법으로 풀어도 해는 정확히 일치한다:
+              $$ \mathbf{\frac{\pi}{4} &lt; x &lt; \frac{3\pi}{4} \quad \text{또는} \quad \frac{5\pi}{4} &lt; x &lt; \frac{7\pi}{4}} $$
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 탄젠트 점근선 분할과 \(\sin x &gt; \cos x\) 나눗셈 부호 반전 오류</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "부등식 \(\tan x \ge 1\)에는 등호(\(=\))가 들어 있습니다. 그런데 왜 정답 \(\frac{\pi}{4} \le x &lt; \frac{\pi}{2}\)의 오른쪽 끝 \(\frac{\pi}{2}\)에는 등호를 빼야 할까요?"
+          ② "부등식 \(\sin x &gt; \cos x\)의 양변을 \(\cos x\)로 나누어 \(\tan x &gt; 1\)로 풀었더니 \(\frac{\pi}{4} &lt; x &lt; \frac{\pi}{2}\)와 \(\frac{5\pi}{4} &lt; x &lt; \frac{3\pi}{2}\)가 나왔습니다. \(x = \pi\)를 원래 부등식에 직접 넣어 봅시다(\(0 &gt; -1\), 참!). 왜 \(\tan x &gt; 1\) 풀이에서는 멀쩡한 해 \(x = \pi\)가 통째로 사라졌을까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>\(\sin x &gt; \cos x \implies \tan x &gt; 1\) 무단 나눗셈 오류</strong>: 바로 앞 단원 동차방정식 \(\sin x = \cos x \implies \tan x = 1\)의 습관이 부등식에 그대로 전이되어 발생하는 전형적 오류. → <strong>처방</strong>: <strong>"방정식은 0만 아니면 나눠도 되지만, 부등식은 부호가 바뀌는 변수로 절대 나누지 않는다!"</strong>를 대원칙으로 선언하고, \(x = \pi\) 반례와 단위원 직선 \(y = x\) 그림([그림4])을 동시에 보여 주어 근본 치유한다.
+          ② <strong>치환형 부등식에서 고립된 끝점 해 누락</strong>: 예제 3-1(1)의 \(x = 0\)처럼 평행이동된 구간 끝에서 딱 등호만 성립하는 1개 점을 놓친다. → <strong>처방</strong>: 부등식 답을 적고 마지막 3초 동안 <strong>"정의역 시작점 \(x = 0\)을 원래 식에 대입해 성립 여부 최종 체크!"</strong> 루틴을 습관화한다.
+          ③ <strong>탄젠트 부등식 \(\tan x &lt; k\)에서 첫 번째 가지와 끝 가지만 쓰거나 점근선을 뛰어넘어 합쳐 씀</strong>: \(0 \le x &lt; \frac{5\pi}{4}\)처럼 점근선 \(\frac{\pi}{2}\)를 뚫고 이어 적는 실수. → <strong>처방</strong>: 탄젠트 그래프를 그릴 때 <strong>점근선 \(x = \frac{\pi}{2}, \frac{3\pi}{2}\)를 빨간색 굵은 벽(금지 구역)</strong>으로 먼저 세워 두고, 절대로 빨간 벽을 넘어서 구간을 연결하지 못하게 시각적으로 차단한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] \(\tan x\) 그래프에 빨간 점선 기둥 두 개(\(\frac{\pi}{2}, \frac{3\pi}{2}\))를 먼저 세워 <strong>"전기 철조망(절대 닿을 수 없는 빈 원 ○)"</strong> 비유 제시 → [2단계] \(\sin x &gt; \cos x\)는 왼쪽에 단위원+\(y=x\) 대각선, 오른쪽에 두 파동 겹침 그래프를 나란히 판서하여, 특히 <strong>2사분면(\(\frac{\pi}{2} &lt; x &lt; \pi\))에서는 \(\sin &gt; 0 &gt; \cos\)이라 당연히 성립하고 4사분면에서는 반대</strong>임을 사분면 부호로도 이중 확인시켜 준다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중2 일차부등식(음수 나눗셈 시 부등호 반전) · 고1 직선의 영역(\(y &gt; x\)) ↔ <strong>[대수 기본·비교 삼각부등식]</strong> ↔ 미적분Ⅱ 삼각함수 합성(\(\sqrt{2}\sin(x-\frac{\pi}{4}) &gt; 0\)으로 한 번에 풀리는 우아한 후속 해법 예고!).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          \(\sin x &gt; \cos x\) 수업 말미에 \(\sin x &gt; \sqrt{3}\cos x\)를 도전 과제로 던져 보라. 단위원 위 직선 \(y = \sqrt{3}x\)(기울기 \(\tan\frac{\pi}{3}\))의 왼쪽 위 반평면(\(\frac{\pi}{3} &lt; x &lt; \frac{4\pi}{3}\))을 스스로 읽어내는 순간, 학생들은 미적분Ⅱ의 '합성 공식'을 배우지 않고도 단위원만으로 모든 선형 삼각부등식을 정복하는 짜릿한 성취감을 맛본다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>이차 삼각부등식의 항상 성립 조건 — \(t \in [-1, 1]\) 제한구간 판정과 \(D &lt; 0\) 함정 집중 분석!</h2>
+    <p>
+      <strong>"모든 실수 \(x\)에 대하여 부등식 \(a\sin^2 x + b\sin x + c &gt; 0\)이 항상 성립하도록 하는 실수 \(k\)의 값의 범위를 구하시오."</strong>
+      이 유형은 내신 서술형과 수능 기출에서 <strong>오답률 1위</strong>를 다투는 절대 핵심 주제입니다.
+      그 이유는 단 하나, 고1 이차부등식에서 몸에 밴 <strong>"항상 양수 \(\iff a &gt; 0,\; D &lt; 0\)"</strong> 공식을 치환된 변수 \(t \in [-1, 1]\)에 무심코 그대로 갖다 쓰기 때문입니다!
+    </p>
+
+    <div class="warn-box">
+      <strong>수능·내신 최다 오답 경보! · 왜 단순 판별식 \(D &lt; 0\)으로 풀면 틀리는가?</strong>
+      <p>원래 문제의 \(x\)는 '모든 실수 \((-\infty, \infty)\)'이지만, \(t = \sin x\) (또는 \(\cos x\))로 치환하는 순간 <strong>\(t\)는 모든 실수가 아니라 오직 닫힌구간 \([-1, 1]\) 안에 갇힌 변수</strong>가 된다!</p>
+      <ul>
+        <li>따라서 포물선 \(f(t) = at^2 + bt + c\)가 <strong>구간 \([-1, 1]\) 바깥</strong>(예: \(t = 2\) 부근)에서 \(t\)축 아래로 뚫고 내려가 <strong>판별식 \(D &gt; 0\)이 되더라도</strong>, 우리가 실제로 사용하는 창문 <strong>\(-1 \le t \le 1\) 안에서만 \(f(t) &gt; 0\)이면 모든 실수 \(x\)에 대해 부등식이 완벽히 성립</strong>한다!</li>
+        <li>결론: <strong>\(D &lt; 0\)은 충분조건일 뿐 필요충분조건이 아니다!</strong> (대칭축이 \([-1, 1]\) 바깥에 있을 때 \(D &lt; 0\)을 쓰면 진짜 정답 범위의 상당 부분을 잘라 먹어 오답이 된다!)</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 690 295" width="690" height="295" role="img" aria-label="제한구간 t in [-1, 1]에서 아래로 볼록한 이차함수 f(t) &gt; 0이 항상 성립할 세 가지 경우(축이 왼쪽 밖, 구간 내부, 오른쪽 밖)를 비교한 도식">
+        <rect x="0" y="0" width="690" height="295" fill="#ffffff" />
+        <text x="16" y="24" font-size="13.5" font-weight="700" fill="#1f2937">제한구간 t ∈ [-1, 1]에서 f(t) &gt; 0 (a &gt; 0) 항상 성립 판정 · 대칭축 p의 위치 분류</text>
+
+        <!-- Three panels background borders -->
+        <rect x="12" y="38" width="212" height="244" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2" />
+        <rect x="239" y="38" width="212" height="244" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2" />
+        <rect x="466" y="38" width="212" height="244" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2" />
+
+        <!-- Panel Titles -->
+        <text x="118" y="57" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">[Case 1] 축 p &lt; -1 (왼쪽 밖)</text>
+        <text x="345" y="57" font-size="12" font-weight="700" text-anchor="middle" fill="#1b5e3d">[Case 2] -1 ≤ p ≤ 1 (구간 안)</text>
+        <text x="572" y="57" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">[Case 3] 축 p &gt; 1 (오른쪽 밖)</text>
+
+        <!-- Window [-1, 1] shaded strips: panel centers 115, 345, 575, half-width=30 -->
+        <rect x="85" y="66" width="60" height="162" fill="rgba(43,108,176,0.13)" />
+        <rect x="315" y="66" width="60" height="162" fill="rgba(47,133,90,0.13)" />
+        <rect x="545" y="66" width="60" height="162" fill="rgba(43,108,176,0.13)" />
+
+        <!-- Window boundary lines t = -1, t = 1 -->
+        <g stroke="#6b7280" stroke-width="1" stroke-dasharray="3,3">
+          <line x1="85" y1="66" x2="85" y2="228" /><line x1="145" y1="66" x2="145" y2="228" />
+          <line x1="315" y1="66" x2="315" y2="228" /><line x1="375" y1="66" x2="375" y2="228" />
+          <line x1="545" y1="66" x2="545" y2="228" /><line x1="605" y1="66" x2="605" y2="228" />
+        </g>
+
+        <!-- Horizontal t-axes at y=190 -->
+        <line x1="20" y1="190" x2="215" y2="190" stroke="#374151" stroke-width="1.6" />
+        <line x1="247" y1="190" x2="442" y2="190" stroke="#374151" stroke-width="1.6" />
+        <line x1="474" y1="190" x2="669" y2="190" stroke="#374151" stroke-width="1.6" />
+        <text x="214" y="185" font-size="10.5" font-weight="700" fill="#374151">t</text>
+        <text x="441" y="185" font-size="10.5" font-weight="700" fill="#374151">t</text>
+        <text x="668" y="185" font-size="10.5" font-weight="700" fill="#374151">t</text>
+
+        <!-- Ticks -1 and 1 -->
+        <g font-size="10.5" font-weight="700" text-anchor="middle" fill="#374151">
+          <text x="85" y="204">-1</text><text x="145" y="204">1</text>
+          <text x="315" y="204">-1</text><text x="375" y="204">1</text>
+          <text x="545" y="204">-1</text><text x="605" y="204">1</text>
+        </g>
+
+        <!-- CASE 1 Parabola (D > 0 outside, yet f(-1) > 0 OK!) -->
+        <line x1="59.5" y1="72" x2="59.5" y2="224" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3" />
+        <path d="M 22.0 123.6 L 24.5 134.4 L 27.0 144.4 L 29.4 153.7 L 31.9 162.3 L 34.4 170.1 L 36.8 177.2 L 39.3 183.6 L 41.8 189.2 L 44.3 194.1 L 46.7 198.2 L 49.2 201.7 L 51.7 204.3 L 54.2 206.3 L 56.6 207.5 L 59.1 208.0 L 61.6 207.7 L 64.1 206.7 L 66.5 205.0 L 69.0 202.6 L 71.5 199.4 L 74.0 195.4 L 76.5 190.8 L 78.9 185.4 L 81.4 179.2 L 83.9 172.4 L 86.4 164.7 L 88.8 156.4 L 91.3 147.3 L 93.8 137.5 L 96.3 127.0 L 98.7 115.7 L 101.2 103.7 L 103.7 90.9 L 106.2 77.4" fill="none" stroke="#2b6cb0" stroke-width="2.5" />
+        <circle cx="59.5" cy="208.0" r="3.8" fill="#c53030" />
+        <circle cx="85.0" cy="169.0" r="4.8" fill="#2f855a" />
+        <text x="58" y="222" font-size="10" font-weight="700" text-anchor="middle" fill="#c53030">D &gt; 0 (창문 밖!)</text>
+        <text x="128" y="166" font-size="10.5" font-weight="700" fill="#1b5e3d">f(-1) &gt; 0</text>
+        <text x="118" y="246" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">조건: f(-1) &gt; 0</text>
+        <text x="118" y="264" font-size="10.5" text-anchor="middle" fill="#4b5563">구간 내 증가 → 최솟값 f(-1)</text>
+        <text x="118" y="278" font-size="10" font-weight="700" text-anchor="middle" fill="#c53030">※ D &lt; 0 필요 없음!</text>
+
+        <!-- CASE 2 Parabolas (OK: vertex > 0, NO: vertex < 0) -->
+        <line x1="351.0" y1="72" x2="351.0" y2="224" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3" />
+        <path d="M 302.6 68.8 L 305.4 80.4 L 308.2 91.3 L 311.1 101.5 L 313.9 111.0 L 316.8 119.8 L 319.6 127.9 L 322.5 135.3 L 325.4 142.0 L 328.2 148.0 L 331.1 153.3 L 333.9 157.8 L 336.8 161.7 L 339.6 164.9 L 342.4 167.3 L 345.3 169.1 L 348.2 170.1 L 351.0 170.5 L 353.9 170.1 L 356.7 169.1 L 359.6 167.3 L 362.4 164.9 L 365.2 161.7 L 368.1 157.8 L 370.9 153.3 L 373.8 148.0 L 376.6 142.0 L 379.5 135.3 L 382.4 127.9 L 385.2 119.8 L 388.1 111.0 L 390.9 101.5 L 393.8 91.3 L 396.6 80.4 L 399.4 68.8" fill="none" stroke="#2f855a" stroke-width="2.5" />
+        <path d="M 294.3 70.2 L 297.4 85.2 L 300.6 99.4 L 303.8 112.8 L 306.9 125.2 L 310.1 136.8 L 313.2 147.6 L 316.4 157.5 L 319.5 166.5 L 322.6 174.7 L 325.8 182.0 L 328.9 188.4 L 332.1 194.0 L 335.2 198.8 L 338.4 202.6 L 341.6 205.6 L 344.7 207.8 L 347.8 209.1 L 351.0 209.5 L 354.1 209.1 L 357.3 207.8 L 360.4 205.6 L 363.6 202.6 L 366.8 198.8 L 369.9 194.0 L 373.1 188.4 L 376.2 182.0 L 379.3 174.7 L 382.5 166.5 L 385.6 157.5 L 388.8 147.6 L 391.9 136.8 L 395.1 125.2 L 398.2 112.8 L 401.4 99.4 L 404.5 85.2 L 407.7 70.2" fill="none" stroke="#c53030" stroke-width="1.7" stroke-dasharray="5,3" />
+        <circle cx="351.0" cy="170.5" r="4.8" fill="#2f855a" />
+        <circle cx="351.0" cy="209.5" r="3.8" fill="#c53030" />
+        <text x="351" y="158" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1b5e3d">f(p) &gt; 0 (O)</text>
+        <text x="351" y="223" font-size="10" font-weight="700" text-anchor="middle" fill="#c53030">f(p) ≤ 0 (X)</text>
+        <text x="345" y="246" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1b5e3d">조건: f(p) &gt; 0 (⇔ D &lt; 0)</text>
+        <text x="345" y="264" font-size="10.5" text-anchor="middle" fill="#4b5563">꼭짓점이 구간 안 → 최솟값 f(p)</text>
+        <text x="345" y="278" font-size="10" font-weight="700" text-anchor="middle" fill="#1b5e3d">※ 오직 이 경우만 D &lt; 0과 동치!</text>
+
+        <!-- CASE 3 Parabola (D > 0 outside, yet f(1) > 0 OK!) -->
+        <line x1="630.5" y1="72" x2="630.5" y2="224" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3" />
+        <path d="M 583.9 77.4 L 586.3 90.9 L 588.8 103.7 L 591.3 115.7 L 593.8 127.0 L 596.2 137.5 L 598.7 147.3 L 601.2 156.4 L 603.6 164.7 L 606.1 172.4 L 608.6 179.2 L 611.1 185.4 L 613.5 190.8 L 616.0 195.4 L 618.5 199.4 L 621.0 202.6 L 623.5 205.0 L 625.9 206.7 L 628.4 207.7 L 630.9 208.0 L 633.4 207.5 L 635.8 206.3 L 638.3 204.3 L 640.8 201.7 L 643.2 198.2 L 645.7 194.1 L 648.2 189.2 L 650.7 183.6 L 653.1 177.2 L 655.6 170.1 L 658.1 162.3 L 660.6 153.7 L 663.0 144.4 L 665.5 134.4 L 668.0 123.6" fill="none" stroke="#2b6cb0" stroke-width="2.5" />
+        <circle cx="630.5" cy="208.0" r="3.8" fill="#c53030" />
+        <circle cx="605.0" cy="169.0" r="4.8" fill="#2f855a" />
+        <text x="630" y="222" font-size="10" font-weight="700" text-anchor="middle" fill="#c53030">D &gt; 0 (창문 밖!)</text>
+        <text x="568" y="166" font-size="10.5" font-weight="700" fill="#1b5e3d">f(1) &gt; 0</text>
+        <text x="572" y="246" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">조건: f(1) &gt; 0</text>
+        <text x="572" y="264" font-size="10.5" text-anchor="middle" fill="#4b5563">구간 내 감소 → 최솟값 f(1)</text>
+        <text x="572" y="278" font-size="10" font-weight="700" text-anchor="middle" fill="#c53030">※ D &lt; 0 필요 없음!</text>
+      </svg>
+      <div class="caption">닫힌구간 [-1, 1](음영 창문)에서 f(t) &gt; 0의 필요충분조건은 '창문 안의 최솟값 &gt; 0'이다. Case 1과 Case 3처럼 축이 창문 밖이면 꼭짓점이 t축 아래(D &gt; 0)라도 창문 안에서 양수이므로 완벽히 성립한다!</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>대원칙: 닫힌구간 \([-1, 1]\)에서 이차함수 \(f(t) = at^2 + bt + c\)가 항상 \(f(t) &gt; 0\)일 필요충분조건</strong>
+      $$ \text{구간 } [-1, 1]\text{에서 항상 } f(t) &gt; 0 \quad \Longleftrightarrow \quad \mathbf{[-1, 1]\text{에서의 } f(t)\text{의 최솟값 } m &gt; 0} $$
+      <em>(부등호가 \(f(t) \ge 0\)이면 \(m \ge 0\), 항상 \(f(t) &lt; 0\)이면 최댓값 \(M &lt; 0\)으로 바꾼다!)</em>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>최고차항 부호(\(a &gt; 0\) vs \(a &lt; 0\))에 따른 \([-1, 1]\) 항상 성립(\(f(t) &gt; 0\)) 판정표</caption>
+      <thead>
+        <tr>
+          <th>포물선 모양</th>
+          <th>대칭축 \(p = -\frac{b}{2a}\) 위치</th>
+          <th>\([-1, 1]\)에서의 최솟값 위치</th>
+          <th>필요충분조건 (\(f(t) &gt; 0\))</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="3"><strong>\(a &gt; 0\)<br>(아래로 볼록)</strong></td>
+          <td>\(p &lt; -1\) (왼쪽 밖)</td>
+          <td>왼쪽 끝 \(t = -1\)</td>
+          <td><strong>\(f(-1) &gt; 0\)</strong></td>
+          <td>\(D &gt; 0\)이어도 성립 가능!</td>
+        </tr>
+        <tr>
+          <td>\(-1 \le p \le 1\) (구간 안)</td>
+          <td>꼭짓점 \(t = p\)</td>
+          <td><strong>\(f(p) &gt; 0\)</strong> (\(\iff D &lt; 0\))</td>
+          <td>유일하게 판별식과 동치인 경우</td>
+        </tr>
+        <tr>
+          <td>\(p &gt; 1\) (오른쪽 밖)</td>
+          <td>오른쪽 끝 \(t = 1\)</td>
+          <td><strong>\(f(1) &gt; 0\)</strong></td>
+          <td>\(D &gt; 0\)이어도 성립 가능!</td>
+        </tr>
+        <tr>
+          <td><strong>\(a &lt; 0\)<br>(위로 볼록!)</strong></td>
+          <td><strong>축 위치 분류 불필요!</strong></td>
+          <td>양 끝점 \(t = -1\) 또는 \(t = 1\) 중 작은 쪽</td>
+          <td><strong>\(f(-1) &gt; 0\) 이고 \(f(1) &gt; 0\)</strong></td>
+          <td>위로 볼록 곡선은 양 끝만 \(t\)축 위면 중간은 무조건 더 위! (초고속 꿀팁!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 3-3 · 제한구간 \([-1, 1]\) 이차 삼각부등식 3단계 정복 (고정축 · 위로 볼록 · 미지수 축)</strong>
+      <p><strong>[문제 A · 고정축이 구간 밖 — \(D &lt; 0\) 함정 직격!]</strong> 모든 실수 \(x\)에 대하여 \(2\sin^2 x - 6\sin x + k &gt; 0\)이 항상 성립할 실수 \(k\)의 범위를 구하시오.</p>
+      <ul>
+        <li>\(t = \sin x \in [-1, 1]\)로 놓으면 \(f(t) = 2t^2 - 6t + k = 2\!\left(t - \frac{3}{2}\right)^2 + k - \frac{9}{2}\).</li>
+        <li><strong>오답 풀이 (X)</strong>: 단순 판별식 \(\frac{D}{4} = 9 - 2k &lt; 0 \implies k &gt; \frac{9}{2}\) (틀림! 예컨대 \(k = 4.2\)는 조건을 만족하는데 누락됨!).</li>
+        <li><strong>정답 풀이 (O)</strong>: 대칭축 \(p = \frac{3}{2} &gt; 1\)이 구간 \([-1, 1]\)의 오른쪽 바깥이므로, \([-1, 1]\)에서 최솟값은 \(f(1) = 2 - 6 + k = k - 4\). 따라서
+          $$ f(1) = k - 4 &gt; 0 \implies \mathbf{k &gt; 4} $$
+        </li>
+      </ul>
+
+      <p><strong>[문제 B · 위로 볼록 초고속 해법!]</strong> 모든 실수 \(x\)에 대하여 \(\cos^2 x + 2\sin x + k &gt; 0\)이 항상 성립할 실수 \(k\)의 범위를 구하시오.</p>
+      <ul>
+        <li>\(\cos^2 x = 1 - \sin^2 x\) 대입 후 \(t = \sin x \in [-1, 1]\)로 치환하면 \(f(t) = -t^2 + 2t + 1 + k &gt; 0\).</li>
+        <li>최고차항 계수가 \(-1 &lt; 0\) (<strong>위로 볼록!</strong>)이므로 구간 \([-1, 1]\)에서 최솟값은 반드시 양 끝점 중 하나!</li>
+        <li>양 끝 조건 동시 확인:
+          $$ f(-1) = -1 - 2 + 1 + k = k - 2 &gt; 0 \quad (\Rightarrow k &gt; 2), \qquad f(1) = -1 + 2 + 1 + k = k + 2 &gt; 0 \quad (\Rightarrow k &gt; -2) $$
+          두 조건의 공통 범위는 <strong>\(k &gt; 2\)</strong>! <em>(만약 \(-1\)을 곱해 아래로 볼록 \(t^2 - 2t - 1 - k &lt; 0\)으로 바꿔도 최댓값 \(g(-1) &lt; 0\)에서 똑같이 \(k &gt; 2\)가 나온다!)</em>
+        </li>
+      </ul>
+
+      <p><strong>[문제 C · 심화: 대칭축에 미지수가 있을 때]</strong> 모든 실수 \(x\)에 대하여 \(\sin^2 x - 2a\sin x + 2a + 1 \ge 0\)이 항상 성립하도록 하는 실수 \(a\)의 값의 범위를 구하시오.</p>
+      <ol>
+        <li>\(t = \sin x \in [-1, 1]\)로 놓으면 \(f(t) = t^2 - 2at + 2a + 1 = (t - a)^2 - a^2 + 2a + 1\) (아래로 볼록, 대칭축 \(p = a\)).</li>
+        <li>축 \(a\)의 위치에 따라 3가지로 나눈다:
+          <ul>
+            <li><strong>(i) \(a &lt; -1\)</strong>: 최솟값 \(f(-1) = 1 + 2a + 2a + 1 = 4a + 2 \ge 0 \implies a \ge -\frac{1}{2}\). 전제 \(a &lt; -1\)과 공통 범위 없음!</li>
+            <li><strong>(ii) \(-1 \le a \le 1\)</strong>: 최솟값 \(f(a) = -a^2 + 2a + 1 \ge 0 \implies a^2 - 2a - 1 \le 0 \implies 1 - \sqrt{2} \le a \le 1 + \sqrt{2}\). 전제 \([-1, 1]\)과의 교집합은 <strong>\(1 - \sqrt{2} \le a \le 1\)</strong>.</li>
+            <li><strong>(iii) \(a &gt; 1\)</strong>: 최솟값 \(f(1) = 1 - 2a + 2a + 1 = 2 \ge 0\) (항상 참!). 따라서 전제 <strong>\(a &gt; 1\) 전체 합격!</strong></li>
+          </ul>
+        </li>
+        <li>(i), (ii), (iii)의 합집합을 구하면 최종 정답은 <strong>\(a \ge 1 - \sqrt{2}\)</strong>! <em>(만약 단순 \(D \le 0\)만 썼다면 \(a &gt; 1 + \sqrt{2}\) 영역을 전부 잘라 먹어 오답이 되었을 것이다!)</em></li>
+      </ol>
+    </div>
+
+    <h2>삼각함수와 직선(\(y = ax\))의 교점 개수 (초월방정식 \(\sin x = ax\)의 실근 개수)</h2>
+    <p>
+      방정식 \(\sin x = \frac{1}{3\pi}x\)처럼 삼각함수와 다항함수가 섞인 식은 대수적 공식으로 근을 구할 수 없는 <strong>초월방정식</strong>입니다.
+      그러나 두 그래프 \(y = \sin x\)와 원점을 지나는 직선 \(y = ax\)를 같은 좌표평면에 그리면, <strong>교점의 개수 = 서로 다른 실근의 개수</strong>를 단 한 치의 오차도 없이 정확히 셀 수 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>삼각함수와 직선 \(y = ax\) 교점 개수 판별 3대 핵심 원리 (\(a &gt; 0\) 기준)</strong>
+      <ol>
+        <li><strong>치역 경계 \(y = \pm 1\) 도달점 \(x = \pm\frac{1}{a}\)</strong>:
+          \(\sin x, \cos x\)는 \(-1 \le y \le 1\) 띠 안에 갇혀 있으므로, 직선 \(y = ax\)가 \(y = 1\)을 뚫고 나가는 <strong>\(x = \frac{1}{a}\)보다 오른쪽(\(x &gt; \frac{1}{a}\))</strong>과 \(y = -1\) 아래로 내려가는 <strong>\(x = -\frac{1}{a}\)보다 왼쪽(\(x &lt; -\frac{1}{a}\))에서는 교점이 절대 생기지 않는다!</strong>
+        </li>
+        <li><strong>기함수 대칭 vs 우함수 비대칭</strong>:
+          <ul>
+            <li><strong>\(\sin x = ax\) (기함수 = 기함수)</strong>: 두 그래프 모두 <strong>원점 대칭</strong>이므로 \(x &gt; 0\)의 교점 개수와 \(x &lt; 0\)의 교점 개수가 항상 같다! 원점 \((0, 0)\)을 포함해 전체 실근 개수는 <strong>\(2 \times (\text{양의 실근 개수}) + 1\) (항상 홀수!)</strong></li>
+            <li><strong>\(\cos x = ax\) (우함수 = 기함수)</strong>: 대칭이 깨지므로 <strong>반드시 \(x \ge 0\)과 \(x &lt; 0\) 구간을 따로 그려서</strong> 각각 세어야 한다! (원점은 교점이 아니며, 전체 개수가 짝수가 될 수 있다!)</li>
+          </ul>
+        </li>
+        <li><strong>원점 접선 기울기 \(1\) 판정 (\(\sin x = ax\))</strong>:
+          \(y = \sin x\)는 원점 \((0, 0)\)에서 접선의 기울기가 정확히 \(1\)이고 \(0 &lt; x &lt; \pi\)에서 위로 볼록하므로, 모든 \(x &gt; 0\)에서 \(\sin x &lt; x\)가 성립한다.
+          따라서 <strong>\(a \ge 1\)이면 교점은 오직 원점 \((0, 0)\) 1개뿐</strong>이고, \(0 &lt; a &lt; 1\)이면 첫 번째 산 \((0, \pi)\)에서 원점 외에 반드시 양의 실근 1개가 생긴다!
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="y = sin x와 직선 y = x/(3pi)의 교점이 원점 대칭으로 총 7개임을 보여주는 정밀 그래프">
+        <rect x="0" y="0" width="680" height="300" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">방정식 sin x = x / (3π) 의 실근 개수 = 7개 (양수 3개 + 원점 1개 + 음수 대칭 3개)</text>
+
+        <!-- Range band -1 <= y <= 1: cy=160, amp=76 => y in [84, 236] -->
+        <rect x="44" y="84" width="592" height="152" fill="rgba(43,108,176,0.05)" />
+        <line x1="44" y1="84" x2="636" y2="84" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3" />
+        <line x1="44" y1="236" x2="636" y2="236" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3" />
+
+        <!-- Vertical pi-grid: cx=340, pi=84px => -3pi=88, -2pi=172, -pi=256, 0=340, pi=424, 2pi=508, 3pi=592 -->
+        <g stroke="#e5e7eb" stroke-width="1">
+          <line x1="88" y1="62" x2="88" y2="262" />
+          <line x1="172" y1="62" x2="172" y2="262" />
+          <line x1="256" y1="62" x2="256" y2="262" />
+          <line x1="424" y1="62" x2="424" y2="262" />
+          <line x1="508" y1="62" x2="508" y2="262" />
+          <line x1="592" y1="62" x2="592" y2="262" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="36" y1="160" x2="656" y2="160" stroke="#374151" stroke-width="1.8" />
+        <line x1="340" y1="48" x2="340" y2="270" stroke="#374151" stroke-width="1.8" />
+        <polygon points="656,160 648,156 648,164" fill="#374151" />
+        <polygon points="340,48 336,56 344,56" fill="#374151" />
+
+        <!-- Tangent line y = x at origin (slope 76/84*pi = 2.84px/px -> from (308,251) to (372,69)) -->
+        <line x1="308" y1="251" x2="372" y2="69" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="4,4" />
+        <text x="376" y="71" font-size="10.5" fill="#6b7280">y = x (기울기 1 접선)</text>
+
+        <!-- Sine curve on [-3.4pi, 3.4pi] -->
+        <path d="M 54.4 87.7 L 59.2 93.0 L 63.9 100.4 L 68.7 109.7 L 73.4 120.6 L 78.2 132.8 L 83.0 145.8 L 87.7 159.2 L 92.5 172.7 L 97.2 185.7 L 102.0 198.0 L 106.8 209.1 L 111.5 218.6 L 116.3 226.2 L 121.0 231.8 L 125.8 235.1 L 130.6 236.0 L 135.3 234.5 L 140.1 230.7 L 144.8 224.6 L 149.6 216.5 L 154.4 206.6 L 159.1 195.2 L 163.9 182.7 L 168.6 169.5 L 173.4 156.0 L 178.2 142.6 L 182.9 129.8 L 187.7 117.9 L 192.4 107.4 L 197.2 98.5 L 202.0 91.6 L 206.7 86.8 L 211.5 84.3 L 216.2 84.3 L 221.0 86.6 L 225.8 91.2 L 230.5 98.1 L 235.3 106.8 L 240.0 117.3 L 244.8 129.1 L 249.6 141.9 L 254.3 155.2 L 259.1 168.7 L 263.8 182.0 L 268.6 194.5 L 273.4 205.9 L 278.1 215.9 L 282.9 224.2 L 287.6 230.4 L 292.4 234.3 L 297.2 236.0 L 301.9 235.2 L 306.7 232.0 L 311.4 226.6 L 316.2 219.1 L 321.0 209.7 L 325.7 198.7 L 330.5 186.5 L 335.2 173.5 L 340.0 160.0 L 344.8 146.5 L 349.5 133.5 L 354.3 121.3 L 359.0 110.3 L 363.8 100.9 L 368.6 93.4 L 373.3 88.0 L 378.1 84.8 L 382.8 84.0 L 387.6 85.7 L 392.4 89.6 L 397.1 95.8 L 401.9 104.1 L 406.6 114.1 L 411.4 125.5 L 416.2 138.0 L 420.9 151.3 L 425.7 164.8 L 430.4 178.1 L 435.2 190.9 L 440.0 202.7 L 444.7 213.2 L 449.5 221.9 L 454.2 228.8 L 459.0 233.4 L 463.8 235.7 L 468.5 235.7 L 473.3 233.2 L 478.0 228.4 L 482.8 221.5 L 487.6 212.6 L 492.3 202.1 L 497.1 190.2 L 501.8 177.4 L 506.6 164.0 L 511.4 150.5 L 516.1 137.3 L 520.9 124.8 L 525.6 113.4 L 530.4 103.5 L 535.2 95.4 L 539.9 89.3 L 544.7 85.5 L 549.4 84.0 L 554.2 84.9 L 559.0 88.2 L 563.7 93.8 L 568.5 101.4 L 573.2 110.9 L 578.0 122.0 L 582.8 134.3 L 587.5 147.3 L 592.3 160.8 L 597.0 174.2 L 601.8 187.2 L 606.6 199.4 L 611.3 210.3 L 616.1 219.6 L 620.8 227.0 L 625.6 232.3" fill="none" stroke="#2b6cb0" stroke-width="2.3" />
+
+        <!-- Line y = x/(3pi): passes through (-3pi, -1)=(88,236), (0,0)=(340,160), (3pi, 1)=(592,84) -->
+        <line x1="48" y1="248.1" x2="632" y2="71.9" stroke="#c53030" stroke-width="2.3" />
+        <text x="618" y="65" font-size="11.5" font-weight="700" text-anchor="end" fill="#c53030">y = x / (3π)</text>
+
+        <!-- Boundary reference dots (3pi, 1) and (-3pi, -1) -->
+        <circle cx="592" cy="84" r="3.5" fill="#ffffff" stroke="#c53030" stroke-width="1.8" />
+        <circle cx="88" cy="236" r="3.5" fill="#ffffff" stroke="#c53030" stroke-width="1.8" />
+        <text x="672" y="106" font-size="10.5" font-weight="700" text-anchor="end" fill="#c53030">(3π, 1) 돌파 → 이후 0개</text>
+
+        <!-- Exact 7 intersection points -->
+        <circle cx="117.0" cy="227.2" r="4.8" fill="#c53030" />
+        <circle cx="149.0" cy="217.6" r="4.8" fill="#c53030" />
+        <circle cx="264.2" cy="182.9" r="4.8" fill="#c53030" />
+        <circle cx="340.0" cy="160.0" r="5.2" fill="#2f855a" stroke="#ffffff" stroke-width="1.2" />
+        <circle cx="415.8" cy="137.1" r="4.8" fill="#c53030" />
+        <circle cx="531.0" cy="102.4" r="4.8" fill="#c53030" />
+        <circle cx="563.0" cy="92.8" r="4.8" fill="#c53030" />
+
+        <!-- Count badges -->
+        <text x="415.8" y="128" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c53030">①</text>
+        <text x="528" y="95" font-size="10.5" font-weight="700" text-anchor="end" fill="#c53030">②</text>
+        <text x="568" y="88" font-size="10.5" font-weight="700" text-anchor="start" fill="#c53030">③</text>
+
+        <!-- Axis labels -->
+        <g font-size="10.5" text-anchor="middle" fill="#4b5563">
+          <text x="88" y="176">-3π</text>
+          <text x="172" y="176">-2π</text>
+          <text x="256" y="176">-π</text>
+          <text x="331" y="175" font-weight="700">0</text>
+          <text x="424" y="176">π</text>
+          <text x="508" y="176">2π</text>
+          <text x="592" y="176">3π</text>
+        </g>
+        <text x="332" y="88" font-size="11" text-anchor="end" fill="#4b5563">1</text>
+        <text x="332" y="240" font-size="11" text-anchor="end" fill="#4b5563">-1</text>
+
+        <text x="340" y="286" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1f2937">
+          x &gt; 0: (0, π)에서 1개 + (2π, 3π)에서 2개 = 3개  ⇒  원점 대칭으로 총 3 + 1 + 3 = 7개!
+        </text>
+      </svg>
+      <div class="caption">y = sin x는 [-1, 1] 띠 안에 갇혀 있으므로 y = x/(3π)가 (3π, 1)을 돌파한 뒤에는 더 이상 만날 수 없다. 원점 대칭성 덕분에 x &gt; 0 구간만 정밀하게 세어 2배하고 원점 1개를 더하면 끝난다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-4 · 초월방정식 실근 개수 대조 (\(\sin x = ax\) 대칭 vs \(\cos x = ax\) 비대칭!)</strong>
+      <p><strong>[문제 A · 대칭형]</strong> 방정식 \(\sin x = \frac{1}{3\pi}x\)의 서로 다른 실근의 개수를 구하시오.</p>
+      <ol>
+        <li><strong>\(y = 1\) 도달점</strong>: \(\frac{1}{3\pi}x = 1 \implies x = 3\pi\). 따라서 \(x &gt; 3\pi\)에서는 교점 \(0\)개.</li>
+        <li><strong>\(x &gt; 0\) 구간 정밀 카운트</strong>:
+          <ul>
+            <li>\((0, \pi)\): 원점에서 직선 기울기 \(\frac{1}{3\pi} &lt; 1\)이므로 원점 직후 \(\sin x &gt; \frac{x}{3\pi}\)이고, \(x = \pi\)에서 \(0 &lt; \frac{1}{3}\)이므로 교점 <strong>1개</strong>.</li>
+            <li>\([\pi, 2\pi]\): \(\sin x \le 0 &lt; \frac{x}{3\pi}\)이므로 교점 <strong>0개</strong>.</li>
+            <li>\((2\pi, 3\pi)\): 꼭대기 \(x = \frac{5\pi}{2}\)에서 \(\sin\frac{5\pi}{2} = 1 &gt; \frac{5\pi/2}{3\pi} = \frac{5}{6}\)이고, 양 끝 \(2\pi, 3\pi\)에서 \(\sin = 0\)이므로 올라갈 때 1번, 내려갈 때 1번 총 <strong>2개</strong>.</li>
+            <li>\(x = 3\pi\): \(\sin 3\pi = 0 \neq 1\)이므로 교점 0개.</li>
+          </ul>
+        </li>
+        <li><strong>원점 대칭 합산</strong>: 양의 실근 \(1 + 2 = 3\)개, 원점 \(1\)개, 음의 실근 \(3\)개 → 총 <strong>7개</strong>!</li>
+      </ol>
+
+      <p><strong>[문제 B · 비대칭 + 극대점 기울기 함정!]</strong> 방정식 \(\cos x = \frac{1}{2\pi}x\)의 서로 다른 실근의 개수를 구하시오.</p>
+      <ol>
+        <li><strong>주의!</strong> \(\cos x\)는 우함수, \(\frac{1}{2\pi}x\)는 기함수이므로 <strong>원점 대칭이 아니다!</strong> 반드시 \(x \ge 0\)과 \(x &lt; 0\)을 따로 나누어 센다.</li>
+        <li><strong>\(x \ge 0\) 구간 (도달점 \(x = 2\pi\))</strong>:
+          <ul>
+            <li>\(\left(0, \frac{\pi}{2}\right)\): \(x = 0\)에서 \(\cos 0 = 1 &gt; 0\), \(x = \frac{\pi}{2}\)에서 \(\cos\frac{\pi}{2} = 0 &lt; \frac{1}{4}\)이므로 교점 <strong>1개</strong>.</li>
+            <li>\(\left[\frac{\pi}{2}, \frac{3\pi}{2}\right]\): \(\cos x \le 0 &lt; \frac{x}{2\pi}\)이므로 교점 <strong>0개</strong>.</li>
+            <li><strong>\(\left(\frac{3\pi}{2}, 2\pi\right]\) (고난도 기울기 판정!)</strong>:
+              <ul>
+                <li>먼저 \(x = 2\pi\)에서 \(\cos 2\pi = 1 = \frac{2\pi}{2\pi}\)이므로 산꼭대기 \((2\pi, 1)\)에서 <strong>1개</strong> 만난다.</li>
+                <li>그런데 꼭대기 \((2\pi, 1)\)에서 \(y = \cos x\)의 접선 기울기는 \(0\)이고 직선 \(y = \frac{1}{2\pi}x\)의 기울기는 양수 \(\frac{1}{2\pi}\)이다! 따라서 \(2\pi\) 바로 직전(\(x = 2\pi - \varepsilon\))에서는 곡선이 직선보다 <strong>위</strong>에 있다(\(\cos(2\pi - \varepsilon) \approx 1 - \frac{\varepsilon^2}{2} &gt; 1 - \frac{\varepsilon}{2\pi}\)).</li>
+                <li>반면 \(x = \frac{7\pi}{4}\)를 대입하면 \(\cos\frac{7\pi}{4} = \frac{\sqrt{2}}{2} \approx 0.707 &lt; \frac{7\pi/4}{2\pi} = 0.875\)로 곡선이 직선보다 <strong>아래</strong>에 있다!</li>
+                <li>따라서 구간 \(\left(\frac{7\pi}{4},\, 2\pi\right)\) 안에서도 반드시 <strong>1개 더 교차</strong>(실제 근 \(x \approx 1.898\pi\))하므로, 이 봉우리에서 총 <strong>2개</strong> 만난다!</li>
+              </ul>
+            </li>
+            <li>\(x &gt; 2\pi\): 직선값이 \(1\)을 초과하므로 교점 <strong>0개</strong>. → 종합 \(x \ge 0\)에서 총 <strong>3개</strong>!</li>
+          </ul>
+        </li>
+        <li><strong>\(x &lt; 0\) 구간 (도달점 \(x = -2\pi\))</strong>:
+          <ul>
+            <li>\(\left[-\frac{\pi}{2}, 0\right)\): \(\cos x \ge 0 &gt; \frac{x}{2\pi}\) → <strong>0개</strong>.</li>
+            <li>\(\left(-\frac{3\pi}{2}, -\frac{\pi}{2}\right)\): \(x = -\pi\)에서 \(\cos(-\pi) = -1 &lt; -\frac{1}{2}\)이고 양 끝에서 \(\cos = 0 &gt; \text{직선}\)이므로 내려갈 때 1개, 올라갈 때 1개 = <strong>2개</strong>.</li>
+            <li>\(\left[-2\pi, -\frac{3\pi}{2}\right]\) 및 \(x &lt; -2\pi\): 교점 <strong>0개</strong>. → 종합 \(x &lt; 0\)에서 총 <strong>2개</strong>!</li>
+          </ul>
+        </li>
+        <li><strong>결론</strong>: \(\cos x = \frac{1}{2\pi}x\)의 서로 다른 실근의 개수는 \(3 + 2 = \mathbf{5}\)개이다! <em>(산꼭대기 \((2\pi, 1)\)에서 접한다고 착각하면 4개라고 오답을 내기 쉽지만, 꼭대기의 접선 기울기는 \(0\)이고 직선 기울기는 양수이므로 직선이 산꼭대기를 지나면 반드시 왼쪽에서 한 번 더 뚫고 지나간다!)</em></li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 제한구간 \([-1, 1]\) 이차부등식 \(D &lt; 0\) 함정과 초월방정식 교점 개수</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "모든 실수 \(x\)에 대하여 \(2\sin^2 x - 6\sin x + 4.2 &gt; 0\)이 참일까요, 거짓일까요? \(t = \sin x\)로 바꾼 이차식 \(2t^2 - 6t + 4.2\)의 판별식은 \(D &gt; 0\)인데도 왜 이 부등식은 모든 실수 \(x\)에서 참일까요?"
+          ② "위로 볼록한 포물선 \(f(t) = -t^2 + bt + c\)가 구간 \([-1, 1]\)에서 항상 \(0\)보다 크려면, 축의 위치를 3가지로 나눌 필요가 있을까요? 양 끝점 \(f(-1)\)과 \(f(1)\)만 확인하면 왜 무조건 충분할까요?"
+          ③ "직선 \(y = \frac{1}{2\pi}x\)가 코사인 곡선의 꼭대기 \((2\pi, 1)\)을 정확히 지납니다. 꼭대기에서 코사인 곡선의 접선은 수평(기울기 \(0\))이고, 직선은 오른쪽 위로 올라가고 있습니다. 그렇다면 \((2\pi, 1)\) 바로 왼쪽에서는 누가 더 위에 있을까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>치명적 오개념 — "모든 실수 \(x\)"라는 문구만 보고 \(D &lt; 0\) 자동 반사</strong>: 내신·수능에서 상위권조차 실수하는 대표 덫. → <strong>처방</strong>: 칠판에 <strong>"문제의 '모든 실수 \(x\)'는 치환 순간 '창문 \([-1, 1]\) 안의 \(t\)'로 축소된다!"</strong>를 크게 판서하고, [그림5]처럼 <strong>창문 밖에서는 포물선이 땅 아래로 푹 꺼져도 상관없다</strong>는 시각 이미지를 각인시킨다.
+          ② <strong>\(\cos x = ax\) 교점 개수를 \(\sin x = ax\)처럼 원점 대칭으로 2배+1 계산</strong>: \(\cos 0 = 1 \neq 0\)이므로 원점을 지나지도 않고 좌우 교점 개수도 다르다! → <strong>처방</strong>: 교점 개수를 세기 전에 <strong>"① 원점 대칭인가?(\(\sin\): O / \(\cos\): X) → ② \(y = \pm 1\) 도달점 \(x = \pm\frac{1}{a}\) 찍기 → ③ 극대/극소 점 지날 때 기울기 비교"</strong> 3단계 체크리스트를 적용한다.
+          ③ <strong>직선이 산꼭대기 \((2k\pi + \frac{\pi}{2}, 1)\)나 \((2\pi, 1)\)을 지날 때 접한다고 착각해 교점 1개 누락</strong>: 예제 3-4(B)에서 보듯, 극대점의 접선 기울기는 \(0\)이고 원점 직선의 기울기는 \(a &gt; 0\)이므로 직선이 꼭대기를 통과하면 <strong>바로 직전 왼쪽에서 곡선이 직선 위로 불룩 솟아 나와 교점이 1개 더 생긴다</strong>! (실제로 \(\sin x = ax\)나 \(\cos x = ax\)가 꼭대기를 지날 때 그 산에서 만나는 교점은 1개가 아니라 <strong>2개</strong>이다!) 이 기하적 통찰 하나만 짚어 주어도 고난도 교점 개수 문항의 변별력을 완벽히 장악할 수 있다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 제한구간 이차부등식을 <strong>"커튼 창문 비유"</strong>로 설명: 포물선 전체 중 커튼을 열어 놓은 \([-1, 1]\) 창문만 보이므로, 창문 밖이 지하(\(y &lt; 0\))에 내려가 있어도 창문 안만 지상(\(y &gt; 0\))이면 합격! → [2단계] 아래로 볼록(축 3분류) vs 위로 볼록(양 끝 \(f(-1), f(1)\)만 확인!)의 우아한 대비 표 판서 → [3단계] 초월방정식 교점 개수에서는 \(y = \pm 1\) 천장과 바닥 선을 먼저 긋고, <strong>"레이저 빔(\(y = ax\))이 천장 \(y = 1\)을 뚫고 우주로 나가기 전까지 몇 개의 파도 봉우리를 관통하는가"</strong>를 세는 그림으로 마무리한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          고1 이차함수의 최대·최소와 이차부등식 · 함수의 우함수/기함수 ↔ <strong>[대수 제한구간 이차 삼각부등식 · 초월방정식 교점 개수]</strong> ↔ 미적분Ⅰ 사잇값 정리·도함수를 이용한 방정식 실근 개수 판별(접선의 기울기로 정밀 접점 위치 계산) ↔ 수능 공통 수학 킬러·준킬러 그래프 해석 문항.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          제한구간 이차 삼각부등식은 [1단계] 고정축(\(2t^2 - 6t + k &gt; 0\)) → [2단계] 위로 볼록(\(-t^2 + 2t + k &gt; 0\)) → [3단계] 미지수 축(\(t^2 - 2at + 2a + 1 \ge 0\))의 3단계 난이도 사다리로 구성하면 중하위권도 포기하지 않고 상위권까지 자연스럽게 끌어올릴 수 있다. 또한 초월방정식 교점 개수를 평가할 때는 꼭대기를 정확히 지나 기울기 비교가 필요한 문항(\(\cos x = \frac{x}{2\pi}\))과 그렇지 않은 문항(\(\sin x = \frac{x}{3\pi}\))의 난이도 차이를 명확히 인지하고 출제하라.
+        </li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

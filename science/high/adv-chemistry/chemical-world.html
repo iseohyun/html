@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="화학 반응의 세계, 화학 심화, 진로 선택, 2022 개정 교육과정, 반응 속도식, 반감기, 아레니우스 방정식, 속도 결정 단계, 화학 평형, ICE 표, 용해도곱 상수, 깁스 자유 에너지, 산 염기 평형, 가수분해, 완충 용액, 헨더슨 하셀발흐 식, 적정 곡선, 표준 환원 전위, 패러데이 법칙, iseohyun">
+  <meta keywords="화학 반응의 세계, 화학 심화, 진로 선택, 반응 속도론, 화학 평형, 산염기 평형, 완충 용액, 전기화학, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>화학 반응의 세계 (심화): 화학 심화(진로 선택) - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 안내 · 고등학교 과학과 진로 선택 「화학 반응의 세계」 (심화)</span>
+      <ul>
+        <li><strong>교과 구분 및 과목 위상</strong>: 2022 개정 고등학교 과학과 <strong>진로 선택</strong> 과목으로, 2015 개정 「화학Ⅱ」의 두 기둥 가운데 <strong>반응 속도론 · 화학 평형 · 산-염기 평형 · 전기화학</strong>을 독립·심화 개편한 정량 화학 과목입니다. (기체·액체·고체·용액의 총괄성·엔탈피와 헤스 법칙은 쌍둥이 진로 선택 과목 <strong>「물질과 에너지」</strong>로 분리 배치되었습니다.)</li>
+        <li><strong>대단원 구성</strong>: ① 반응 속도론과 반응 메커니즘 → ② 화학 평형의 정량적 해석과 자발성 → ③ 산-염기 평형, 염의 가수분해와 완충 용액 → ④ 전기화학 정량 분석(전극 전위와 패러데이 법칙).</li>
+        <li><strong>2028 수능 범위 및 개편 포인트</strong>: 2028학년도 대입 수능 과학탐구 영역은 공통과목 「통합과학1·2」 중심으로 전환되어 본 과목은 수능 직접 출제 범위에서 제외되나, <strong>이공계·의약학·화공·생명과학 계열 내신·학생부 세특·과학 논술 및 대학 일반화학Ⅰ·Ⅱ</strong>의 핵심 관문입니다. 단순 정성 암기를 넘어 <em>적분 속도식과 반감기, ICE 표 평형 계산, 깁스 자유 에너지(\(\Delta G\)), 헨더슨-하셀발흐 완충식, 표준 환원 전위(\(E^\circ\))와 패러데이 법칙</em>을 수리적으로 완결하는 것이 2022 개정의 핵심입니다.</li>
+        <li><strong>선수 단원 연계</strong>: <a href="../integrated2/chemistry.html">통합과학2 화학 변화</a>(산화·환원, 산·염기 중화), 일반 선택 「화학」(몰과 양적 관계, 동적 평형과 \(\text{pH}\), 산화수, 반응열), 진로 선택 「물질과 에너지」(이상 기체 방정식 \(PV = nRT\), 반응 엔탈피 \(\Delta H\)), 고교 수학(상용·자연로그 \(\log, \ln\) 및 기초 적분 \(\int \frac{dx}{x} = \ln x\)).</li>
+      </ul>
+    </div>
+
+    <p>
+      화학 반응을 이해하는 일은 본질적으로 두 가지 거대한 질문에 정량적으로 답하는 과정입니다.
+      첫 번째 질문은 <strong>"이 반응은 얼마나 빠르게 진행되는가?"(화학 반응 속도론, Chemical Kinetics)</strong>이고,
+      두 번째 질문은 <strong>"이 반응은 어느 방향으로, 얼마나 끝까지 진행될 것인가?"(화학 열역학·평형·전기화학, Chemical Thermodynamics &amp; Equilibrium)</strong>입니다.
+      다이아몬드가 흑연으로 변하는 반응은 열역학적으로 자발적(\(\Delta G^\circ &lt; 0\))이지만 활성화 에너지가 너무 커서 상온에서는 수억 년이 지나도 일어나지 않듯, <strong>속도(경로의 높이)</strong>와 <strong>자발성·평형(출발점과 도착점의 높이 차)</strong>은 반드시 구분하여 동시에 해석해야 합니다.
+    </p>
+    <p>
+      본 문서의 네 대단원은 서로 독립된 조각이 아니라 하나의 유기적 논리 체계로 연결됩니다.
+      <strong>반응 속도론</strong>에서 정반응 속도와 역반응 속도가 같아지는 순간이 곧 <strong>화학 평형</strong>(\(K = k_f / k_r\))을 탄생시키고,
+      그 화학 평형 원리를 수용액 속 양성자(\(\text{H}^+\)) 이동에 정밀 적용한 것이 <strong>산-염기 평형과 완충 용액</strong>이며,
+      전자(\(\text{e}^-\)) 이동에 적용하여 자유 에너지(\(\Delta G^\circ\))를 전압(\(E^\circ\))으로 직접 측정하는 분야가 바로 <strong>전기화학</strong>입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 「화학 반응의 세계」 전체 대단원 정량 로드맵</caption>
+      <thead>
+        <tr>
+          <th>대단원</th>
+          <th>핵심 질문</th>
+          <th>필수 정량 공식·법칙</th>
+          <th>주요 그래프·도해</th>
+          <th>대학 일반화학·전공 직결</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>반응 속도론과 반응 메커니즘</strong></td>
+          <td>얼마나 빨리, 어떤 경로로 일어나는가?</td>
+          <td>\(v = k[\text{A}]^m[\text{B}]^n\), 0·1·2차 적분식과 \(t_{1/2}\), \(k = A e^{-E_a/RT}\)</td>
+          <td>차수별 농도-시간·선형화 플롯, 다단계 에너지 도표(RDS)</td>
+          <td>물리화학 반응속도론, 효소 속도론(미카엘리스-멘텐), 촉매 공학</td>
+        </tr>
+        <tr>
+          <td><strong>화학 평형의 정량적 해석과 자발성</strong></td>
+          <td>어느 방향으로, 어디까지 진행되는가?</td>
+          <td>\(K_p = K_c(RT)^{\Delta n}\), \(Q\) vs \(K\), \(K_{sp}\), \(\Delta G = \Delta H - T\Delta S = -RT\ln K\)</td>
+          <td>ICE 표 정량 흐름, \(\Delta G\) 자발성 4사분면과 교차 온도 \(T^*\)</td>
+          <td>화학 열역학, 상평형과 분리 공정, 침전·착이온 평형</td>
+        </tr>
+        <tr>
+          <td><strong>산-염기 평형, 염의 가수분해와 완충 용액</strong></td>
+          <td>수용액의 \(\text{pH}\)는 어떻게 결정되고 유지되는가?</td>
+          <td>\(K_a K_b = K_w\), \(\alpha \approx \sqrt{K_a/C}\), \(\text{pH} = \text{p}K_a + \log\frac{[\text{A}^-]}{[\text{HA}]}\)</td>
+          <td>혈액 탄산 완충계 르샤틀리에 도해, 강산 vs 약산 적정 곡선</td>
+          <td>분석화학 적정 이론, 생화학 아미노산 등전점·생체 항상성</td>
+        </tr>
+        <tr>
+          <td><strong>전기화학 정량 분석</strong></td>
+          <td>전자 이동을 전압과 전하량으로 어떻게 측정하는가?</td>
+          <td>\(E^\circ_{\text{cell}} = E^\circ_{\text{환원}} - E^\circ_{\text{산화}}\), \(\Delta G^\circ = -nFE^\circ\), \(Q = It = n_{\text{e}^-}F\)</td>
+          <td>표준 환원 전위 수직선, 다니엘 전지(+1.10 V) 구조도</td>
+          <td>이차전지(리튬이온)·연료전지, 부식 방지, 전기 도금·전해 제련</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 대단원 1: 반응 속도론과 반응 메커니즘 -->
+    <!-- ===================================================================== -->
+    <h1>반응 속도론과 반응 메커니즘</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · 반응 속도론 출발점</span>
+      <ul>
+        <li><strong>일반 선택 「화학」</strong>: 몰 농도(\(M = \text{mol/L}\)), 화학 반응식의 계수비 = 반응 몰수비, 발열/흡열 반응의 에너지 도표.</li>
+        <li><strong>수학(미적분·지수로그)</strong>: 곡선 위 한 점에서의 접선의 기울기(순간 변화율 \(\frac{dy}{dx}\)), 자연로그 \(\ln x = \log_e x\)의 성질(\(\ln 2 \approx 0.693\)), 기본 부정적분 \(\int x^n dx\) 및 \(\int \frac{1}{x} dx = \ln|x| + C\).</li>
+      </ul>
+    </div>
+
+    <h2>평균 반응 속도와 순간 반응 속도, 화학량론적 관계</h2>
+
+    <p>
+      화학 반응의 빠르기인 <strong>반응 속도(reaction rate, \(v\))</strong>는 단위 시간당 반응물의 농도 감소량 또는 생성물의 농도 증가량으로 정의하며, 항상 <strong>양수(\(v &gt; 0\))</strong>가 되도록 반응물 앞에는 음(-)의 부호를 붙입니다.
+      일반 반응 \(a\text{A} + b\text{B} \to c\text{C} + d\text{D}\)에서 각 물질의 농도 변화 속도는 화학 반응식의 계수에 비례하므로, 어떤 물질을 기준으로 삼더라도 동일한 고유 반응 속도를 얻으려면 각 변화율을 계수로 나누어 정규화합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 정의 · 평균 반응 속도와 순간 반응 속도</strong>
+      $$v_{\text{평균}} = -\frac{1}{a}\frac{\Delta [\text{A}]}{\Delta t} = -\frac{1}{b}\frac{\Delta [\text{B}]}{\Delta t} = +\frac{1}{c}\frac{\Delta [\text{C}]}{\Delta t} = +\frac{1}{d}\frac{\Delta [\text{D}]}{\Delta t}$$
+      $$v_{\text{순간}} = -\frac{1}{a}\frac{d[\text{A}]}{dt} = +\frac{1}{c}\frac{d[\text{C}]}{dt} \quad \left(\text{단위: } \text{M}\cdot\text{s}^{-1} = \text{mol}\cdot\text{L}^{-1}\cdot\text{s}^{-1}\right)$$
+      <ul>
+        <li><strong>평균 반응 속도</strong>: 시간 구간 \(t_1 \sim t_2\)에서 농도-시간 그래프의 두 점을 잇는 <strong>할선의 기울기</strong>(부호 보정).</li>
+        <li><strong>순간 반응 속도</strong>: 특정 시각 \(t\)에서 농도-시간 그래프에 그은 <strong>접선의 기울기</strong>. 특히 \(t = 0\)에서의 순간 반응 속도를 <strong>초기 반응 속도(\(v_0\))</strong>라 하며, 생성물에 의한 역반응 간섭이 전혀 없으므로 반응 속도식 결정에 표준으로 사용합니다.</li>
+        <li><strong>실험적 측정 지표</strong>: 기체 발생량(부피·압력 측정, 예: \(\text{CaCO}_3 + 2\text{HCl}\)), 열린 용기의 전체 질량 감소, 비색법(흡광도 측정, 예: 적갈색 \(\text{Br}_2\) 또는 \(\text{NO}_2\)), 전기 전도도 또는 \(\text{pH}\) 변화.</li>
+      </ul>
+    </div>
+
+    <h2>반응 속도식과 초기 속도법으로 반응 차수 결정하기</h2>
+
+    <p>
+      일정한 온도에서 반응 속도가 반응물의 몰 농도에 어떻게 의존하는지를 나타낸 실험식을 <strong>반응 속도식(rate law)</strong>이라 합니다.
+      일반 반응 \(a\text{A} + b\text{B} \to c\text{C} + d\text{D}\)의 반응 속도식은 다음과 같이 표현됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 반응 속도식(미분 속도식)</strong>
+      $$v = k[\text{A}]^m[\text{B}]^n$$
+      <ul>
+        <li><strong>\(k\) (반응 속도 상수, rate constant)</strong>: 농도와 무관하며, <strong>온도(\(T\))와 촉매(활성화 에너지 \(E_a\))에만 의존</strong>하는 비례 상수.</li>
+        <li><strong>\(m, n\) (반응 차수, reaction order)</strong>: 각각 물질 \(\text{A}, \text{B}\)에 대한 반응 차수이며, <strong>전체 반응 차수</strong>는 \(m + n\)입니다. 반응 차수는 \(0, 1, 2\) 같은 정수뿐 아니라 분수(\(\frac{1}{2}, \frac{3}{2}\))나 음수(\(-1\))도 될 수 있습니다.</li>
+        <li><strong>속도 상수 \(k\)의 단위 일반식</strong>: 전체 차수가 \(N = m + n\)일 때, \([k] = \text{M}^{1-N}\cdot\text{s}^{-1}\).
+          (0차: \(\text{M}\cdot\text{s}^{-1}\), 1차: \(\text{s}^{-1}\), 2차: \(\text{M}^{-1}\cdot\text{s}^{-1}\), 3차: \(\text{M}^{-2}\cdot\text{s}^{-1}\))</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>오개념 경보 · 화학 반응식의 계수(\(a, b\))와 반응 차수(\(m, n\))는 원칙적으로 다르다!</strong>
+      학생들이 가장 자주 저지르는 치명적 실수는 전체 화학 반응식 \(a\text{A} + b\text{B} \to c\text{C}\)만 보고 곧바로 \(v = k[\text{A}]^a[\text{B}]^b\)라고 적는 것입니다.
+      대부분의 반응은 여러 단계를 거쳐 진행되므로 <strong>반응 차수 \(m, n\)은 반드시 실험 자료(초기 속도법 또는 적분 속도식 피팅)로만 결정</strong>해야 합니다.
+      계수가 그대로 차수가 되는 경우는 오직 반응이 더 이상 쪼개지지 않는 <strong>단일 단계 반응(elementary step)</strong>일 때뿐입니다.
+    </div>
+
+    <p>
+      <strong>초기 속도법(method of initial rates)</strong>은 다른 반응물의 초기 농도를 모두 고정하고 단 하나의 반응물 초기 농도만 변화시키면서 초기 반응 속도 \(v_0\)의 비율을 비교하여 반응 차수를 구하는 표준 기법입니다.
+      예를 들어 \([\text{B}]_0\)를 일정하게 두고 \([\text{A}]_0\)만 \(r\)배로 늘렸을 때 초기 속도가 \(r^m\)배가 되면, \(\frac{v_2}{v_1} = \left(\frac{[\text{A}]_2}{[\text{A}]_1}\right)^m\)으로부터 \(m\)을 즉시 확정할 수 있습니다.
+    </p>
+
+    <div class="example-box">
+      <strong>예제 1 · 초기 속도법으로 반응 차수, 반응 속도식 및 속도 상수 \(k\) 결정하기</strong>
+      \(800^\circ\text{C}\)에서 진행되는 반응 \(2\text{NO}(g) + 2\text{H}_2(g) \to \text{N}_2(g) + 2\text{H}_2\text{O}(g)\)에 대하여 초기 농도와 초기 반응 속도(\(v_0 = +\frac{d[\text{N}_2]}{dt}\) 기준)를 측정한 결과는 다음과 같다.
+      <table class="striped">
+        <thead>
+          <tr>
+            <th>실험</th>
+            <th>초기 \([\text{NO}]_0\) (\(\text{M}\))</th>
+            <th>초기 \([\text{H}_2]_0\) (\(\text{M}\))</th>
+            <th>초기 반응 속도 \(v_0\) (\(\text{M}\cdot\text{s}^{-1}\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ⅰ</td>
+            <td>\(0.10\)</td>
+            <td>\(0.10\)</td>
+            <td>\(1.2 \times 10^{-3}\)</td>
+          </tr>
+          <tr>
+            <td>Ⅱ</td>
+            <td>\(0.20\)</td>
+            <td>\(0.10\)</td>
+            <td>\(4.8 \times 10^{-3}\)</td>
+          </tr>
+          <tr>
+            <td>Ⅲ</td>
+            <td>\(0.20\)</td>
+            <td>\(0.30\)</td>
+            <td>\(1.44 \times 10^{-2}\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>[풀이]</strong> 속도식을 \(v = k[\text{NO}]^m[\text{H}_2]^n\)으로 놓는다.</p>
+      <ol>
+        <li><strong>\(\text{NO}\)에 대한 차수 \(m\) 결정 (실험 Ⅰ vs Ⅱ)</strong>: \([\text{H}_2]_0 = 0.10\text{ M}\)으로 일정할 때 \([\text{NO}]_0\)가 2배(\(0.10 \to 0.20\)) 되자 속도는 \(\frac{4.8 \times 10^{-3}}{1.2 \times 10^{-3}} = 4\)배가 되었다.
+          $$2^m = 4 \implies m = 2$$</li>
+        <li><strong>\(\text{H}_2\)에 대한 차수 \(n\) 결정 (실험 Ⅱ vs Ⅲ)</strong>: \([\text{NO}]_0 = 0.20\text{ M}\)으로 일정할 때 \([\text{H}_2]_0\)가 3배(\(0.10 \to 0.30\)) 되자 속도는 \(\frac{1.44 \times 10^{-2}}{4.8 \times 10^{-3}} = 3\)배가 되었다.
+          $$3^n = 3 \implies n = 1$$</li>
+        <li><strong>반응 속도식과 전체 차수</strong>: \(v = k[\text{NO}]^2[\text{H}_2]\) (전체 3차 반응). 전체 반응식에서 \(\text{H}_2\)의 계수는 \(2\)이지만 실제 반응 차수는 \(1\)임에 주목하라!</li>
+        <li><strong>속도 상수 \(k\)와 단위 (실험 Ⅰ 대입)</strong>:
+          $$k = \frac{v_0}{[\text{NO}]_0^2 [\text{H}_2]_0} = \frac{1.2 \times 10^{-3}\text{ M}\cdot\text{s}^{-1}}{(0.10\text{ M})^2 (0.10\text{ M})} = 1.2\text{ M}^{-2}\cdot\text{s}^{-1}$$</li>
+        <li><strong>응용 예측</strong>: 같은 온도에서 \([\text{NO}] = 0.30\text{ M},\; [\text{H}_2] = 0.20\text{ M}\)일 때의 반응 속도는
+          $$v = (1.2\text{ M}^{-2}\cdot\text{s}^{-1})(0.30\text{ M})^2(0.20\text{ M}) = 2.16 \times 10^{-2}\text{ M}\cdot\text{s}^{-1}$$</li>
+      </ol>
+    </div>
+
+    <h2>반응 차수(0차·1차·2차)별 적분 속도식과 반감기</h2>
+
+    <p>
+      미분 속도식 \(v = -\frac{d[\text{A}]}{dt} = k[\text{A}]^n\)은 특정 농도에서의 순간 빠르기만 알려 줍니다.
+      임의의 시간 \(t\)가 흐른 뒤에 반응물 \(\text{A}\)가 얼마나 남아 있는지, 또는 처음 농도의 절반이 줄어드는 데 걸리는 시간인 <strong>반감기(half-life, \(t_{1/2}\))</strong>를 구하려면 미분 속도식을 시간 \(0\)부터 \(t\)까지 적분한 <strong>적분 속도식(integrated rate law)</strong>이 필요합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>원리 유도 · 0차 · 1차 · 2차 반응의 적분 속도식과 반감기</strong>
+      <p>단일 반응물 \(\text{A} \to \text{생성물}\)에 대해 \(t = 0\)일 때 농도를 \([\text{A}]_0\), 시각 \(t\)일 때 농도를 \([\text{A}]_t\)라 두고 변수분리 후 정적분한다.</p>
+      <ol>
+        <li><strong>0차 반응</strong> (\(-\frac{d[\text{A}]}{dt} = k\)):
+          $$\int_{[\text{A}]_0}^{[\text{A}]_t} d[\text{A}] = -\int_0^t k\,dt \implies [\text{A}]_t = [\text{A}]_0 - kt$$
+          반감기(\([\text{A}]_{t_{1/2}} = \frac{1}{2}[\text{A}]_0\)) 대입: \(\frac{1}{2}[\text{A}]_0 = [\text{A}]_0 - k t_{1/2} \implies \mathbf{t_{1/2} = \frac{[\text{A}]_0}{2k}}\) (초기 농도에 정비례, 매 반감기마다 절반으로 줄어듦!).</li>
+        <li><strong>1차 반응</strong> (\(-\frac{d[\text{A}]}{dt} = k[\text{A}]\)):
+          $$\int_{[\text{A}]_0}^{[\text{A}]_t} \frac{d[\text{A}]}{[\text{A}]} = -\int_0^t k\,dt \implies \ln\frac{[\text{A}]_t}{[\text{A}]_0} = -kt \iff \ln[\text{A}]_t = \ln[\text{A}]_0 - kt \iff [\text{A}]_t = [\text{A}]_0 e^{-kt}$$
+          반감기 대입: \(\ln\frac{1}{2} = -k t_{1/2} \implies \mathbf{t_{1/2} = \frac{\ln 2}{k} \approx \frac{0.693}{k}}\). <strong>오직 1차 반응만 반감기가 초기 농도 \([\text{A}]_0\)와 무관하게 항상 일정하다!</strong></li>
+        <li><strong>2차 반응</strong> (\(-\frac{d[\text{A}]}{dt} = k[\text{A}]^2\)):
+          $$\int_{[\text{A}]_0}^{[\text{A}]_t} \frac{d[\text{A}]}{[\text{A}]^2} = -\int_0^t k\,dt \implies \left[-\frac{1}{[\text{A}]}\right]_{[\text{A}]_0}^{[\text{A}]_t} = -kt \implies \frac{1}{[\text{A}]_t} = \frac{1}{[\text{A}]_0} + kt$$
+          반감기 대입: \(\frac{2}{[\text{A}]_0} = \frac{1}{[\text{A}]_0} + k t_{1/2} \implies \mathbf{t_{1/2} = \frac{1}{k[\text{A}]_0}}\) (초기 농도에 반비례, 농도가 반으로 줄면 다음 반감기는 2배로 길어짐!).</li>
+      </ol>
+    </div>
+
+    <table class="striped">
+      <caption>0차 · 1차 · 2차 반응의 속도식 · 선형화 그래프 · 반감기 총정리</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>0차 반응</th>
+          <th>1차 반응 (최빈출!)</th>
+          <th>2차 반응</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>미분 속도식</strong></td>
+          <td>\(v = k\)</td>
+          <td>\(v = k[\text{A}]\)</td>
+          <td>\(v = k[\text{A}]^2\)</td>
+        </tr>
+        <tr>
+          <td><strong>적분 속도식</strong></td>
+          <td>\([\text{A}]_t = [\text{A}]_0 - kt\)</td>
+          <td>\(\ln[\text{A}]_t = \ln[\text{A}]_0 - kt\)<br>(\([\text{A}]_t = [\text{A}]_0 e^{-kt}\))</td>
+          <td>\(\dfrac{1}{[\text{A}]_t} = \dfrac{1}{[\text{A}]_0} + kt\)</td>
+        </tr>
+        <tr>
+          <td><strong>직선 그래프 (\(y\) vs \(t\))</strong></td>
+          <td>\([\text{A}]_t\) vs \(t\)</td>
+          <td>\(\ln[\text{A}]_t\) vs \(t\)</td>
+          <td>\(1/[\text{A}]_t\) vs \(t\)</td>
+        </tr>
+        <tr>
+          <td><strong>직선의 기울기 / \(y\)절편</strong></td>
+          <td>\(-k\) / \([\text{A}]_0\)</td>
+          <td>\(-k\) / \(\ln[\text{A}]_0\)</td>
+          <td>\(+k\) / \(1/[\text{A}]_0\)</td>
+        </tr>
+        <tr>
+          <td><strong>반감기 \(t_{1/2}\)</strong></td>
+          <td>\(\dfrac{[\text{A}]_0}{2k}\) (농도에 비례)</td>
+          <td>\(\dfrac{\ln 2}{k} \approx \dfrac{0.693}{k}\) (<strong>농도 무관 일정!</strong>)</td>
+          <td>\(\dfrac{1}{k[\text{A}]_0}\) (농도에 반비례)</td>
+        </tr>
+        <tr>
+          <td><strong>연속 반감기 비</strong><br>(\(1 \to \frac{1}{2} \to \frac{1}{4} \to \frac{1}{8}\))</td>
+          <td>\(1 : \dfrac{1}{2} : \dfrac{1}{4}\) (점점 짧아짐)</td>
+          <td><strong>\(1 : 1 : 1\) (항상 같음)</strong></td>
+          <td>\(1 : 2 : 4\) (매번 2배로 길어짐)</td>
+        </tr>
+        <tr>
+          <td><strong>속도 상수 \(k\)의 단위</strong></td>
+          <td>\(\text{M}\cdot\text{s}^{-1}\)</td>
+          <td>\(\text{s}^{-1}\)</td>
+          <td>\(\text{M}^{-1}\cdot\text{s}^{-1}\)</td>
+        </tr>
+        <tr>
+          <td><strong>대표적 예시</strong></td>
+          <td>고온 백금 촉매 표면의 \(\text{NH}_3\) 분해, 기질 포화 효소 반응</td>
+          <td>\(\text{N}_2\text{O}_5\) 분해, \(\text{H}_2\text{O}_2\) 분해, 방사성 동위원소(\({}^{14}\text{C}\)) 붕괴</td>
+          <td>\(2\text{NO}_2 \to 2\text{NO} + \text{O}_2\), \(2\text{HI} \to \text{H}_2 + \text{I}_2\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="0차, 1차, 2차 반응의 농도-시간 곡선 및 연속 반감기와 선형화 그래프 비교">
+        <defs>
+          <marker id="arr-k1" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#334155" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="320" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">0차 · 1차 · 2차 반응의 농도-시간 변화, 연속 반감기 및 직선 판별 플롯</text>
+
+        <!-- Left Panel: Concentration vs Time (same first t_1/2 = T) -->
+        <rect x="16" y="38" width="386" height="266" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="209" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">초기 반감기(T)가 같을 때의 [A]/[A]₀ vs 시간 곡선</text>
+
+        <!-- Grid & Axes: Origin (66, 250), x-scale: 1T = 82px (0 to 3.6T -> 66..361), y-scale: 1.0 = 160px (250 to 90) -->
+        <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3">
+          <line x1="66" y1="90" x2="366" y2="90" />
+          <line x1="66" y1="170" x2="366" y2="170" />
+          <line x1="66" y1="210" x2="366" y2="210" />
+          <line x1="66" y1="230" x2="366" y2="230" />
+          <line x1="148" y1="76" x2="148" y2="250" />
+          <line x1="230" y1="76" x2="230" y2="250" />
+          <line x1="312" y1="76" x2="312" y2="250" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="66" y1="256" x2="66" y2="72" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-k1)" />
+        <line x1="60" y1="250" x2="378" y2="250" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-k1)" />
+
+        <!-- Y ticks -->
+        <g font-size="10.5" fill="#475569" text-anchor="end">
+          <text x="59" y="94">1.0</text>
+          <text x="59" y="174">0.5</text>
+          <text x="59" y="214">0.25</text>
+          <text x="59" y="234">0.125</text>
+          <text x="59" y="254">0</text>
+        </g>
+        <text x="36" y="165" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle" transform="rotate(-90 36 165)">[A] / [A]₀</text>
+
+        <!-- X ticks -->
+        <g font-size="10.5" fill="#475569" text-anchor="middle">
+          <text x="148" y="266">1T</text>
+          <text x="230" y="266">2T</text>
+          <text x="312" y="266">3T</text>
+          <text x="368" y="266">시간 t</text>
+        </g>
+
+        <!-- 0th order line: (0,1)->(66,90), (1T,0.5)->(148,170), (1.5T,0.25)->(189,210), (2T,0)->(230,250) -->
+        <line x1="66" y1="90" x2="230" y2="250" stroke="#dc2626" stroke-width="2.4" />
+        <!-- 1st order curve: y = 2^(-t/T): (0,90), (0.5T,136.9), (1T,170), (1.5T,193.4), (2T,210), (2.5T,221.7), (3T,230), (3.5T,235.9) -->
+        <path d="M 66 90 C 96 127, 122 153, 148 170 C 175 188, 202 200, 230 210 C 258 220, 285 225, 312 230 C 332 234, 348 236, 360 237.5"
+              fill="none" stroke="#2563eb" stroke-width="2.6" />
+        <!-- 2nd order curve: y = 1/(1+t/T): (0,90), (0.5T,143.3), (1T,170), (1.5T,186), (2T,196.7), (3T,210), (3.6T,215.2) -->
+        <path d="M 66 90 C 90 128, 118 156, 148 170 C 178 184, 205 192, 230 196.7 C 260 202.5, 286 206.5, 312 210 C 330 212.4, 348 214.2, 360 215.2"
+              fill="none" stroke="#16a34a" stroke-width="2.4" />
+
+        <!-- Highlight key half-life points -->
+        <circle cx="148" cy="170" r="4.5" fill="#0f172a" />
+        <circle cx="189" cy="210" r="3.8" fill="#dc2626" />
+        <circle cx="230" cy="210" r="3.8" fill="#2563eb" />
+        <circle cx="312" cy="210" r="3.8" fill="#16a34a" />
+        <circle cx="312" cy="230" r="3.8" fill="#2563eb" />
+
+        <!-- Labels on curves -->
+        <text x="166" y="156" font-size="10.5" font-weight="700" fill="#0f172a">공통 1차 반감기 (T)</text>
+        <text x="235" y="246" font-size="10.5" font-weight="700" fill="#dc2626">0차 (2T에 완결)</text>
+        <text x="320" y="236" font-size="10.5" font-weight="700" fill="#2563eb">1차</text>
+        <text x="298" y="196" font-size="10.5" font-weight="700" fill="#16a34a">2차 (3T에 0.25)</text>
+
+        <!-- Half-life comparison pill at bottom -->
+        <rect x="26" y="275" width="366" height="22" rx="4" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" />
+        <text x="209" y="290" text-anchor="middle" font-size="10.5" fill="#1e293b">
+          연속 반감기: <tspan font-weight="700" fill="#dc2626">0차 1:0.5:0.25</tspan> · <tspan font-weight="700" fill="#2563eb">1차 1:1:1(일정!)</tspan> · <tspan font-weight="700" fill="#16a34a">2차 1:2:4</tspan>
+        </text>
+
+        <!-- Right Panel: 3 Linearizing Plots -->
+        <rect x="414" y="38" width="330" height="266" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="579" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">실험 데이터 차수 판별용 직선(선형화) 플롯</text>
+
+        <!-- Sub-box 1: 0th Order -->
+        <g transform="translate(428, 68)">
+          <rect x="0" y="0" width="302" height="68" rx="5" fill="#ffffff" stroke="#fecaca" stroke-width="1.2" />
+          <text x="12" y="18" font-size="11.5" font-weight="700" fill="#dc2626">0차 반응: [A] vs t → 직선</text>
+          <text x="12" y="36" font-size="10.5" fill="#334155">[A]ₜ = [A]₀ - kt  (기울기 = -k)</text>
+          <text x="12" y="54" font-size="10.5" fill="#475569">t₁/₂ = [A]₀ / (2k)</text>
+          <!-- Mini plot -->
+          <line x1="215" y1="56" x2="215" y2="12" stroke="#64748b" stroke-width="1.2" />
+          <line x1="215" y1="56" x2="290" y2="56" stroke="#64748b" stroke-width="1.2" />
+          <line x1="218" y1="18" x2="282" y2="54" stroke="#dc2626" stroke-width="2.2" />
+          <text x="209" y="18" font-size="9.5" text-anchor="end" fill="#475569">[A]</text>
+          <text x="292" y="59" font-size="9.5" fill="#475569">t</text>
+        </g>
+
+        <!-- Sub-box 2: 1st Order -->
+        <g transform="translate(428, 145)">
+          <rect x="0" y="0" width="302" height="68" rx="5" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4" />
+          <text x="12" y="18" font-size="11.5" font-weight="700" fill="#2563eb">1차 반응: ln[A] vs t → 직선</text>
+          <text x="12" y="36" font-size="10.5" fill="#334155">ln[A]ₜ = ln[A]₀ - kt  (기울기 = -k)</text>
+          <text x="12" y="54" font-size="10.5" font-weight="700" fill="#1d4ed8">t₁/₂ = ln 2 / k ≈ 0.693 / k</text>
+          <!-- Mini plot -->
+          <line x1="215" y1="56" x2="215" y2="12" stroke="#64748b" stroke-width="1.2" />
+          <line x1="215" y1="56" x2="290" y2="56" stroke="#64748b" stroke-width="1.2" />
+          <line x1="218" y1="18" x2="285" y2="50" stroke="#2563eb" stroke-width="2.2" />
+          <text x="209" y="18" font-size="9.5" text-anchor="end" fill="#475569">ln[A]</text>
+          <text x="292" y="59" font-size="9.5" fill="#475569">t</text>
+        </g>
+
+        <!-- Sub-box 3: 2nd Order -->
+        <g transform="translate(428, 222)">
+          <rect x="0" y="0" width="302" height="68" rx="5" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2" />
+          <text x="12" y="18" font-size="11.5" font-weight="700" fill="#16a34a">2차 반응: 1/[A] vs t → 우상향 직선!</text>
+          <text x="12" y="36" font-size="10.5" fill="#334155">1/[A]ₜ = 1/[A]₀ + kt  (기울기 = +k)</text>
+          <text x="12" y="54" font-size="10.5" fill="#475569">t₁/₂ = 1 / (k[A]₀)</text>
+          <!-- Mini plot -->
+          <line x1="215" y1="56" x2="215" y2="12" stroke="#64748b" stroke-width="1.2" />
+          <line x1="215" y1="56" x2="290" y2="56" stroke="#64748b" stroke-width="1.2" />
+          <line x1="218" y1="48" x2="285" y2="15" stroke="#16a34a" stroke-width="2.2" />
+          <text x="209" y="18" font-size="9.5" text-anchor="end" fill="#475569">1/[A]</text>
+          <text x="292" y="59" font-size="9.5" fill="#475569">t</text>
+        </g>
+      </svg>
+      <div class="caption">0차·1차·2차 반응의 농도-시간 감쇠 곡선(초기 반감기 \(T\) 동일 조건)과 차수 판별 직선 플롯</div>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 2 · 반감기와 적분 속도식을 이용한 반응 차수 판별 및 잔류 농도 계산</strong>
+      \(45^\circ\text{C}\)에서 오산화 이질소(\(\text{N}_2\text{O}_5\))의 분해 반응 \(2\text{N}_2\text{O}_5(g) \to 4\text{NO}_2(g) + \text{O}_2(g)\)은 1차 반응이며, 반응 속도 상수는 \(k = 6.93 \times 10^{-4}\text{ s}^{-1}\)이다. 초기 농도가 \([\text{N}_2\text{O}_5]_0 = 0.80\text{ M}\)일 때 다음 물음에 답하라. (단, \(\ln 2 = 0.693\))
+      <ol>
+        <li><strong>반감기 \(t_{1/2}\)</strong>:
+          $$t_{1/2} = \frac{\ln 2}{k} = \frac{0.693}{6.93 \times 10^{-4}\text{ s}^{-1}} = 1000\text{ s}$$</li>
+        <li><strong>\(3000\text{ s}\) 후 남은 \(\text{N}_2\text{O}_5\) 농도</strong>: \(3000\text{ s} = 3\,t_{1/2}\)이므로 반감기가 3회 경과하였다.
+          $$[\text{N}_2\text{O}_5]_{3000} = 0.80 \times \left(\frac{1}{2}\right)^3 = 0.10\text{ M}$$</li>
+        <li><strong>초기 농도의 \(75\%\)가 분해되는 데 걸리는 시간(차수별 비교!)</strong>:
+          \(75\%\) 분해 = \(25\%\)(\(\frac{1}{4}\)) 잔류 = 반감기 2회 경과.
+          <ul>
+            <li>본 반응(<strong>1차 반응</strong>): \(t = 1000 + 1000 = \mathbf{2000\text{ s}}\).</li>
+            <li>만약 첫 반감기가 똑같이 \(1000\text{ s}\)인 <strong>0차 반응</strong>이었다면? 두 번째 반감기는 절반인 \(500\text{ s}\) → 총 \(1500\text{ s}\).</li>
+            <li>만약 첫 반감기가 똑같이 \(1000\text{ s}\)인 <strong>2차 반응</strong>이었다면? 두 번째 반감기는 2배인 \(2000\text{ s}\) → 총 \(3000\text{ s}\).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>충돌 모형, 아레니우스 방정식과 촉매</h2>
+
+    <p>
+      반응물 분자들이 부딪힌다고 해서 모두 생성물이 되는 것은 아닙니다. <strong>충돌 모형(collision theory)</strong>에 따르면 화학 반응이 일어나는 <strong>유효 충돌(effective collision)</strong>이 되려면 두 조건을 동시에 만족해야 합니다:
+      ① 분자들이 결합을 끊고 재배열할 수 있는 최소 운동 에너지인 <strong>활성화 에너지(\(E_a\), activation energy)</strong> 이상의 에너지를 가져야 하며,
+      ② 충돌하는 순간 반응 부위가 서로 마주 보는 <strong>적합한 입체 배향(proper orientation)</strong>을 가져야 합니다.
+    </p>
+    <p>
+      온도 \(T\)를 높이면 분자 평균 속력이 빨라져 충돌 횟수도 소폭 증가하지만, 반응 속도가 폭발적으로 빨라지는 결정적 이유는 <strong>맥스웰-볼츠만 에너지 분포 곡선이 고에너지 쪽으로 이동하면서 \(E \ge E_a\)인 분자 분율(\(e^{-E_a/RT}\))이 지수적으로 급증</strong>하기 때문입니다.
+      이 관계를 정량화한 식이 바로 <strong>아레니우스 방정식(Arrhenius equation)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 아레니우스 방정식 (지수형 · 선형 직선형 · 두 온도 비교형)</strong>
+      $$k = A e^{-\frac{E_a}{RT}}$$
+      $$\ln k = -\frac{E_a}{R}\left(\frac{1}{T}\right) + \ln A \qquad \text{(}\ln k \text{ vs } \frac{1}{T} \text{ 직선의 기울기} = -\frac{E_a}{R}\text{)}$$
+      $$\ln\frac{k_2}{k_1} = \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right) = \frac{E_a}{R}\left(\frac{T_2 - T_1}{T_1 T_2}\right)$$
+      <ul>
+        <li><strong>\(A\) (빈도 인자, frequency factor)</strong>: 단위 시간당 총 충돌 빈도(\(Z\))와 입체 배향 인자(\(p\))의 곱(\(A = pZ\)).</li>
+        <li><strong>\(e^{-E_a/RT}\)</strong>: 절대 온도 \(T\)에서 활성화 에너지 \(E_a\) 이상의 에너지를 갖는 분자 충돌의 분율 (\(0 &lt; e^{-E_a/RT} &lt; 1\)).</li>
+        <li><strong>주의! 기체 상수 \(R\)의 단위</strong>: \(E_a\)가 보통 \(\text{kJ/mol}\) 또는 \(\text{J/mol}\)이므로 반드시 <strong>\(R = 8.314\text{ J/(mol}\cdot\text{K)}\)</strong>를 사용하고 \(E_a\)를 \(\text{J/mol}\)로 환산하여 대입합니다! (\(0.082\text{ atm}\cdot\text{L/(mol}\cdot\text{K)}\)를 쓰면 오답!)</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 3 · 아레니우스 방정식으로 활성화 에너지 \(E_a\) 계산하기</strong>
+      어떤 1차 반응의 반응 속도 상수가 \(300\text{ K}\)에서 \(k_1 = 2.0 \times 10^{-4}\text{ s}^{-1}\), \(330\text{ K}\)에서 \(k_2 = 1.6 \times 10^{-3}\text{ s}^{-1}\)이었다. 이 반응의 활성화 에너지 \(E_a\)(\(\text{kJ/mol}\))를 구하라. (단, \(R = 8.314\text{ J/(mol}\cdot\text{K)},\; \ln 2 = 0.693\))
+      <p><strong>[풀이]</strong></p>
+      $$\ln\frac{k_2}{k_1} = \ln\frac{1.6 \times 10^{-3}}{2.0 \times 10^{-4}} = \ln 8 = 3\ln 2 = 2.079$$
+      $$\frac{1}{T_1} - \frac{1}{T_2} = \frac{1}{300} - \frac{1}{330} = \frac{30}{300 \times 330} = \frac{1}{3300}\text{ K}^{-1}$$
+      $$E_a = \frac{R \ln(k_2/k_1)}{\frac{1}{T_1} - \frac{1}{T_2}} = 8.314 \times 2.079 \times 3300 \approx 57{,}040\text{ J/mol} \approx \mathbf{57.0\text{ kJ/mol}}$$
+      <p><em>해석</em>: 활성화 에너지가 약 \(57\text{ kJ/mol}\)이면 실온 부근에서 온도를 \(10\text{ K}\) 높일 때마다 반응 속도가 대략 2배씩 증가(\(30\text{ K}\) 상승 → \(2^3 = 8\)배)함을 확인할 수 있다.</p>
+    </div>
+
+    <p>
+      <strong>촉매(catalyst)</strong>는 자신은 반응 전후에 질량과 화학적 성질이 변하지 않으면서 <strong>활성화 에너지가 더 낮은 새로운 반응 경로(메커니즘)</strong>를 제공하여 반응 속도를 바꾸는 물질입니다.
+      정촉매(활성화 에너지 감소 → 속도 증가)와 부촉매(활성화 에너지 증가 → 속도 감소)가 있으며, 반응물과의 상(phase) 일치 여부에 따라 <strong>균일 촉매</strong>(예: 수용액 \(\text{I}^-\) 촉매에 의한 \(\text{H}_2\text{O}_2\) 분해), <strong>불균일 촉매</strong>(예: 고체 \(\text{MnO}_2\) 표면, 하버-보슈법의 철 촉매, 자동차 삼원촉매 변환기의 백금·로듐), <strong>생체 촉매(효소)</strong>로 분류합니다.
+      촉매는 정반응과 역반응의 활성화 에너지를 <strong>정확히 같은 크기만큼</strong> 낮추므로, <strong>반응 엔탈피(\(\Delta H\))와 평형 상수(\(K\)), 최종 평형 수득률은 전혀 변화시키지 않고 평형에 도달하는 시간만 단축</strong>합니다.
+    </p>
+
+    <h2>다단계 반응 메커니즘, 속도 결정 단계(RDS)와 중간체 vs 촉매</h2>
+
+    <p>
+      전체 화학 반응식은 출발 물질과 최종 생성물의 총합만 보여 줄 뿐, 분자들이 실제로 어떤 순서로 충돌하여 결합을 끊고 새로 만드는지는 알려 주지 않습니다.
+      전체 반응을 이루는 일련의 <strong>단일 단계 반응(elementary step)</strong>들의 구체적 순서를 <strong>반응 메커니즘(reaction mechanism)</strong>이라 합니다.
+      타당한 반응 메커니즘은 반드시 두 가지 기준을 통과해야 합니다:
+      ① 모든 단일 단계 반응식을 더했을 때 <strong>전체 화학 반응식</strong>과 정확히 일치해야 하며,
+      ② 메커니즘으로부터 유도한 이론 속도식이 <strong>실험으로 구한 반응 속도식</strong>과 일치해야 합니다.
+    </p>
+    <p>
+      다단계 반응에서 전체 반응 속도는 여러 단계 중 <strong>가장 느린 단일 단계(가장 높은 활성화 에너지 장벽을 넘는 단계)</strong>에 의해 지배됩니다.
+      마치 4차선 고속도로 한가운데에 1차선 공사 구간(병목)이 있으면 전체 차량 통과 속도가 그 1차선 구간에 의해 결정되는 것과 같으며, 이 단계를 <strong>속도 결정 단계(Rate-Determining Step, RDS)</strong>라고 부릅니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>메커니즘으로 반응 속도식 유도하기 · 2가지 핵심 유형</strong>
+      <ol>
+        <li><strong>유형 A — 첫 번째 단계가 느린 경우 (직접 대입)</strong><br>
+          전체 반응: \(\text{NO}_2(g) + \text{CO}(g) \to \text{NO}(g) + \text{CO}_2(g)\) (실험 속도식: \(v = k[\text{NO}_2]^2\))
+          <ul>
+            <li>1단계(<strong>느림, RDS</strong>): \(\text{NO}_2 + \text{NO}_2 \xrightarrow{k_1} \text{NO}_3 + \text{NO}\)</li>
+            <li>2단계(빠름): \(\text{NO}_3 + \text{CO} \xrightarrow{k_2} \text{NO}_2 + \text{CO}_2\)</li>
+          </ul>
+          1단계가 단일 단계 반응이므로 분자도(2분자 충돌)가 곧 차수가 되어 \(v = v_1 = k_1[\text{NO}_2]^2\)이 되며, \(\text{CO}\)는 RDS 이후 단계에만 참여하므로 속도식에 나타나지 않는다(0차)! 여기서 \(\text{NO}_3\)는 1단계에서 생성되어 2단계에서 소모되는 <strong>반응 중간체</strong>이다.
+        </li>
+        <li><strong>유형 B — 빠른 가역 평형(선행 평형) 뒤 느린 2단계가 오는 경우 (중간체 소거!)</strong><br>
+          전체 반응: \(2\text{NO}(g) + \text{Br}_2(g) \to 2\text{NOBr}(g)\) (실험 속도식: \(v = k[\text{NO}]^2[\text{Br}_2]\))
+          <ul>
+            <li>1단계(빠름, 가역 평형): \(\text{NO} + \text{Br}_2 \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} \text{NOBr}_2\)</li>
+            <li>2단계(<strong>느림, RDS</strong>): \(\text{NOBr}_2 + \text{NO} \xrightarrow{k_2} 2\text{NOBr}\)</li>
+          </ul>
+          RDS 속도식은 \(v = k_2[\text{NOBr}_2][\text{NO}]\)이지만, 반응 속도식에는 불안정한 <strong>반응 중간체(\(\text{NOBr}_2\))를 그대로 남겨 둘 수 없다!</strong>
+          1단계가 빠른 평형에 있으므로 정반응 속도 = 역반응 속도:
+          $$k_1[\text{NO}][\text{Br}_2] = k_{-1}[\text{NOBr}_2] \implies [\text{NOBr}_2] = \frac{k_1}{k_{-1}}[\text{NO}][\text{Br}_2]$$
+          이를 2단계 식에 대입하면 \(v = k_2\frac{k_1}{k_{-1}}[\text{NO}]^2[\text{Br}_2] = k_{\text{obs}}[\text{NO}]^2[\text{Br}_2]\)이 되어 실험 속도식과 완벽히 일치한다! (세 분자가 동시에 한 점에서 충돌하는 삼분자 단일 단계는 확률적으로 극히 희박하므로, 3차 반응의 대부분은 이처럼 2분자 선행 평형 + 2분자 RDS로 일어난다.)
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>반응 중간체(Intermediate) vs 촉매(Catalyst) 정밀 구분</caption>
+      <thead>
+        <tr>
+          <th>비교 기준</th>
+          <th>반응 중간체 (Reaction Intermediate)</th>
+          <th>촉매 (Catalyst)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>메커니즘 내 출현 순서</strong></td>
+          <td>앞 단계에서 <strong>생성</strong> → 뒤 단계에서 <strong>소모</strong></td>
+          <td>앞 단계에서 <strong>소모(투입)</strong> → 뒤 단계에서 <strong>재생</strong></td>
+        </tr>
+        <tr>
+          <td><strong>전체 화학 반응식 표시</strong></td>
+          <td>양변에서 소거되어 나타나지 않음</td>
+          <td>양변에서 소거되어 나타나지 않음(화살표 위 표기)</td>
+        </tr>
+        <tr>
+          <td><strong>에너지 도표 위치</strong></td>
+          <td>두 전이 상태(봉우리) 사이의 <strong>국소 에너지 골짜기(극솟값)</strong></td>
+          <td>반응물과 함께 출발하여 전체 <strong>활성화 에너지 봉우리를 낮춤</strong></td>
+        </tr>
+        <tr>
+          <td><strong>예시 (\(\text{I}^-\) 촉매 \(\text{H}_2\text{O}_2\) 분해)</strong></td>
+          <td>\(\text{IO}^-\) (1단계 생성 → 2단계 소모)</td>
+          <td>\(\text{I}^-\) (1단계 소모 → 2단계 재생)</td>
+        </tr>
+        <tr>
+          <td><strong>반응 속도식 포함 여부</strong></td>
+          <td>최종 실험 속도식에 나타나지 않도록 소거함</td>
+          <td>촉매 농도 \([\text{I}^-]\)가 RDS에 참여하면 속도식에 <strong>포함될 수 있음</strong> (\(v = k[\text{H}_2\text{O}_2][\text{I}^-]\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 330" width="760" height="330" role="img" aria-label="다단계 반응의 에너지 도표: 전이 상태, 반응 중간체, 속도 결정 단계(RDS) 및 촉매 경로 비교">
+        <defs>
+          <marker id="arr-e2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#334155" />
+          </marker>
+          <marker id="arr-e2-red" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L6,3.5 L0,7 z" fill="#dc2626" />
+          </marker>
+          <marker id="arr-e2-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L6,3.5 L0,7 z" fill="#2563eb" />
+          </marker>
+          <marker id="arr-e2-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L6,3.5 L0,7 z" fill="#16a34a" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="330" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">다단계 반응의 퍼텐셜 에너지 도표: 속도 결정 단계(RDS), 중간체, 촉매 경로 비교</text>
+
+        <!-- Axes -->
+        <line x1="68" y1="286" x2="68" y2="48" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-e2)" />
+        <line x1="62" y1="280" x2="725" y2="280" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-e2)" />
+        <text x="36" y="168" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle" transform="rotate(-90 36 168)">퍼텐셜 에너지 (E)</text>
+        <text x="695" y="302" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">반응 경로</text>
+
+        <!-- Reference horizontal lines: Reactant y=195, Intermediate y=170, Product y=242 -->
+        <line x1="68" y1="195" x2="640" y2="195" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4" />
+        <line x1="330" y1="172" x2="455" y2="172" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="560" y1="242" x2="690" y2="242" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4" />
+
+        <!-- Uncatalyzed 2-step curve (solid navy/red emphasis) -->
+        <!-- Reactants (82..145, y=195) -> TS1 peak (245, y=72) -> Intermediate valley (365, y=172) -> TS2 peak (475, y=122) -> Products (585..680, y=242) -->
+        <path d="M 80 195 L 140 195 C 185 195, 200 72, 245 72 C 292 72, 315 172, 365 172 C 412 172, 432 122, 475 122 C 520 122, 542 242, 595 242 L 685 242"
+              fill="none" stroke="#1e293b" stroke-width="3" />
+
+        <!-- Catalyzed alternative pathway (dashed green, lower peaks) -->
+        <path d="M 140 195 C 185 195, 205 130, 255 130 C 300 130, 325 186, 368 186 C 415 186, 440 152, 485 152 C 530 152, 550 242, 595 242"
+              fill="none" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="7 5" />
+
+        <!-- Key points -->
+        <circle cx="245" cy="72" r="5" fill="#dc2626" />
+        <circle cx="365" cy="172" r="5" fill="#7c3aed" />
+        <circle cx="475" cy="122" r="5" fill="#2563eb" />
+
+        <!-- Labels for Reactants, TS1, Intermediate, TS2, Products -->
+        <rect x="82" y="203" width="66" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" />
+        <text x="115" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">반응물 (R)</text>
+
+        <rect x="605" y="248" width="76" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" />
+        <text x="643" y="263" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">생성물 (P)</text>
+
+        <!-- TS1 Callout -->
+        <rect x="165" y="42" width="166" height="22" rx="4" fill="#fef2f2" stroke="#fca5a5" />
+        <text x="248" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">전이 상태 1 (TS1 · 가장 높음)</text>
+
+        <!-- Intermediate Callout -->
+        <rect x="312" y="198" width="112" height="36" rx="4" fill="#f5f3ff" stroke="#c4b5fd" />
+        <text x="368" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">반응 중간체 (I)</text>
+        <text x="368" y="228" text-anchor="middle" font-size="9.5" fill="#5b21b6">국소 에너지 극솟값</text>
+        <line x1="365" y1="198" x2="365" y2="179" stroke="#7c3aed" stroke-width="1.4" />
+
+        <!-- TS2 Callout -->
+        <rect x="422" y="90" width="114" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd" />
+        <text x="479" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">전이 상태 2 (TS2)</text>
+
+        <!-- Vertical Arrows for Ea1, Ea2, Delta H -->
+        <!-- Ea1 (RDS) -->
+        <line x1="245" y1="193" x2="245" y2="80" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-e2-red)" />
+        <text x="253" y="114" font-size="11" font-weight="700" fill="#dc2626">Eₐ₁ (가장 큼)</text>
+        <text x="253" y="128" font-size="10" font-weight="700" fill="#b91c1c">→ 1단계가 RDS!</text>
+
+        <!-- Ea2 -->
+        <line x1="475" y1="170" x2="475" y2="130" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-e2-blue)" />
+        <text x="483" y="152" font-size="10.5" font-weight="700" fill="#2563eb">Eₐ₂ (작음, 빠름)</text>
+
+        <!-- Delta H (unchanged!) -->
+        <line x1="630" y1="196" x2="630" y2="236" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-e2)" />
+        <text x="640" y="218" font-size="11" font-weight="700" fill="#0f172a">ΔH &lt; 0</text>
+        <text x="640" y="232" font-size="9.5" fill="#475569">(발열 · 촉매 무관!)</text>
+
+        <!-- Legend box top right -->
+        <rect x="556" y="44" width="188" height="62" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+        <line x1="568" y1="62" x2="598" y2="62" stroke="#1e293b" stroke-width="2.8" />
+        <text x="605" y="66" font-size="10.5" font-weight="700" fill="#1e293b">촉매 없는 경로 (2단계)</text>
+        <line x1="568" y1="84" x2="598" y2="84" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="6 4" />
+        <text x="605" y="88" font-size="10.5" font-weight="700" fill="#15803d">정촉매 경로 (Eₐ 감소)</text>
+        <text x="568" y="101" font-size="9.2" fill="#475569">※ 반응열 ΔH · 평형 상수 K 불변</text>
+      </svg>
+      <div class="caption">다단계 반응 에너지 도표: 전이 상태(봉우리), 중간체(골짜기), 속도 결정 단계(RDS) 및 정촉매의 역할</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 반응 속도식, 반감기 직관화 및 속도 결정 단계(RDS)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "다이아몬드는 흑연보다 에너지가 높아 열역학적으로 흑연으로 변하는 것이 자연스럽습니다. 그런데 왜 여러분의 다이아몬드 반지는 수백 년이 지나도 연필심으로 변하지 않을까요?"
+          ② "화학 반응식 \(2\text{NO} + 2\text{H}_2 \to \text{N}_2 + 2\text{H}_2\text{O}\)의 계수가 모두 2인데, 실험해 보니 속도는 \([\text{NO}]^2[\text{H}_2]^1\)에 비례합니다. \(\text{H}_2\) 분자 1개는 도대체 어디로 갔을까요?"
+          ③ "농도가 절반으로 줄어드는 시간(반감기)은 원래 농도가 진할수록 길어질까요, 짧아질까요, 아니면 똑같을까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"모든 반응의 반감기는 농도와 무관하게 일정하다"</em> → 중·고교에서 방사성 붕괴(1차 반응)만 접했기 때문에 생기는 강력한 오개념입니다! <strong>0차(절반씩 감소: \(T \to \frac{1}{2}T\)), 1차(일정: \(T \to T\)), 2차(2배씩 증가: \(T \to 2T\))</strong>를 한 그래프(그림 1)에 나란히 그려 비교하고, "농도가 묽어질수록 분자 두 개가 만나 충돌할 확률(\([\text{A}]^2\))이 급격히 떨어지므로 2차 반응은 뒤로 갈수록 반감기가 확 길어진다"는 물리적 직관을 심어 줍니다.
+          ② <em>"촉매를 넣으면 정반응 속도만 빨라지고 생성물이 더 많이 생긴다"</em> → 에너지 도표에서 <strong>정반응 \(E_a\)와 역반응 \(E_a'\)가 동시에 똑같은 높이만큼 낮아짐</strong>을 손가락으로 양쪽을 함께 짚어 보여 주며, 평형 이동이 아니라 '도달 시간 단축'임을 각인시킵니다.
+          ③ <em>"반응 중간체와 전이 상태(활성화 복합체)는 같은 것이다"</em> → 전이 상태는 결합이 반쯤 끊어지고 반쯤 형성된 <strong>찰나의 에너지 꼭대기(\(\sim 10^{-13}\text{ s}\), 분리 불가)</strong>이고, 반응 중간체는 온전한 화학 결합을 가진 <strong>골짜기 속 실제 분자·이온(분광학적으로 검출·분리 가능)</strong>임을 대조합니다.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          속도 결정 단계(RDS)는 <strong>'놀이공원 인기 어트랙션의 3단계 통과(매표소 1분 → 탑승 줄 서기 50분 → 안전바 착용 1분)'</strong>나 <strong>'4차선 고속도로의 1차선 요금소 병목'</strong>에 비유하면 즉각 이해됩니다. 전체 처리 속도를 높이려면 1분짜리 매표소를 아무리 늘려도 소용없고, 오직 50분짜리 병목 구간(RDS)을 개선해야 합니다!
+          실험 흐름: 요오드 시계 반응(\(\text{S}_2\text{O}_8^{2-} + 2\text{I}^-\))으로 초기 속도법 차수 측정 → \(\text{H}_2\text{O}_2\) 분해 시 \(\text{KI}\) 첨가(균일 촉매, 중간체 \(\text{IO}^-\))와 \(\text{MnO}_2\) 첨가(불균일 촉매) 비교 시범 → \(\ln[\text{A}]\) vs \(t\) 스프레드시트 선형 회귀 실습.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          미적분의 도함수·정적분(\(\int x^{-1}dx = \ln x\)) 및 지수·로그함수와 완벽히 교과 융합되며, 다음 대단원 <strong>화학 평형</strong>에서 \(k_f[\text{A}]^a = k_r[\text{C}]^c \Rightarrow K_c = k_f / k_r\)로 곧바로 이어집니다. 생명과학의 효소-기질 복합체(미카엘리스-멘텐 속도론)와도 직접 연결됩니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          내신·서술형 최빈출 함정은 ① <strong>아레니우스 식에서 \(R = 0.082\) 오용 및 \(\text{kJ} \leftrightarrow \text{J}\) 단위 불일치</strong>, ② <strong>2단계가 RDS인 메커니즘에서 중간체를 소거하지 않고 그대로 속도식에 남기는 오류</strong>, ③ <strong>2차 반응 선형화 직선(\(1/[\text{A}]\) vs \(t\))의 기울기가 \(-k\)가 아니라 \(+k\)</strong>임을 놓치는 실수입니다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 대단원 2: 화학 평형의 정량적 해석과 자발성 -->
+    <!-- ===================================================================== -->
+    <h1>화학 평형의 정량적 해석과 자발성</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · 화학 평형과 열역학의 연결</span>
+      <ul>
+        <li><strong>일반 선택 「화학」</strong>: 가역 반응과 동적 평형(정반응 속도 = 역반응 속도), 르샤틀리에의 원리(정성적 예측).</li>
+        <li><strong>진로 선택 「물질과 에너지」</strong>: 이상 기체 상태 방정식 \(PV = nRT\) (\(R = 0.082\text{ atm}\cdot\text{L/(mol}\cdot\text{K)}\)), 부분 압력(\(P_i = X_i P_{\text{tot}}\)), 반응 엔탈피(\(\Delta H\))와 헤스 법칙.</li>
+      </ul>
+    </div>
+
+    <h2>농도 평형 상수(\(K_c\))와 압력 평형 상수(\(K_p\))</h2>
+
+    <p>
+      밀폐된 용기 안에서 가역 반응 \(a\text{A}(g) + b\text{B}(g) \rightleftharpoons c\text{C}(g) + d\text{D}(g)\)가 진행되어 정반응 속도와 역반응 속도가 같아지면 겉보기 농도와 압력이 더 이상 변하지 않는 <strong>동적 평형(dynamic equilibrium)</strong>에 도달합니다.
+      이때 평형 상태의 생성물과 반응물 농도(또는 부분 압력)의 거듭제곱 비는 초기 농도와 무관하게 <strong>일정한 온도에서 항상 일정한 상수</strong>가 되며, 이를 <strong>화학 평형의 법칙(질량 작용의 법칙)</strong>이라 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 농도 평형 상수 \(K_c\), 압력 평형 상수 \(K_p\) 및 상호 관계</strong>
+      $$K_c = \frac{[\text{C}]^c [\text{D}]^d}{[\text{A}]^a [\text{B}]^b}, \qquad K_p = \frac{(P_{\text{C}})^c (P_{\text{D}})^d}{(P_{\text{A}})^a (P_{\text{B}})^b}$$
+      $$K_p = K_c (RT)^{\Delta n}, \qquad \Delta n = (c + d) - (a + b) \quad (\text{기체 물질만의 계수 변화!})$$
+      <ul>
+        <li><strong>불균일 평형에서 순수한 고체(\(s\))와 순수한 액체(\(l\)) 제외</strong>: 순수한 고체와 액체는 온도·압력이 일정할 때 밀도(단위 부피당 몰수)가 변하지 않아 <strong>활동도(activity)가 \(1\)</strong>이므로 \(K_c, K_p\) 식에 포함하지 않습니다.
+          예: \(\text{CaCO}_3(s) \rightleftharpoons \text{CaO}(s) + \text{CO}_2(g)\) → \(K_c = [\text{CO}_2],\; K_p = P_{\text{CO}_2}\).</li>
+        <li><strong>화학 반응식 조작과 \(K\)의 변환</strong>:
+          ① 역반응: \(K_{\text{역}} = \dfrac{1}{K}\) ·
+          ② 계수를 \(n\)배: \(K' = K^n\) ·
+          ③ 두 반응식의 합: \(K_{\text{합}} = K_1 \times K_2\).</li>
+        <li><strong>온도 의존성</strong>: 평형 상수 \(K\)는 농도·압력·촉매에 의해 변하지 않으며 <strong>오직 온도(\(T\))에 의해서만</strong> 변합니다. (발열 반응 \(\Delta H &lt; 0\): \(T\uparrow \Rightarrow K\downarrow\); 흡열 반응 \(\Delta H &gt; 0\): \(T\uparrow \Rightarrow K\uparrow\).)</li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>공식 유도 · \(K_p = K_c (RT)^{\Delta n}\)</strong>
+      이상 기체 상태 방정식 \(P_i V = n_i RT\)에서 기체 \(i\)의 부분 압력은 \(P_i = \frac{n_i}{V}RT = [i]RT\)이다. 이를 \(K_p\) 정의식에 대입하면:
+      $$K_p = \frac{([\text{C}]RT)^c ([\text{D}]RT)^d}{([\text{A}]RT)^a ([\text{B}]RT)^b} = \frac{[\text{C}]^c [\text{D}]^d}{[\text{A}]^a [\text{B}]^b} (RT)^{(c+d)-(a+b)} = K_c (RT)^{\Delta n}$$
+      <ul>
+        <li>기체 분자 수의 변화 \(\Delta n = 0\)이면 (예: \(\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)\)), \(K_p = K_c\)가 된다.</li>
+        <li>부분 압력을 \(\text{atm}\) 단위로 사용할 때 \(R = 0.08206\text{ atm}\cdot\text{L/(mol}\cdot\text{K)}\)를 대입한다. (엄밀한 열역학 평형 상수 \(K\)는 표준 농도 \(1\text{ M}\) 또는 표준 압력 \(1\text{ bar}\)로 나눈 무차원 활동도의 비이므로 단위를 쓰지 않는다.)</li>
+      </ul>
+    </div>
+
+    <h2>반응 지수(\(Q\))와 ICE 표를 이용한 정량적 평형 계산</h2>
+
+    <p>
+      반응이 아직 평형에 도달하지 않은 임의의 순간에도 평형 상수식과 똑같은 형식으로 현재의 농도(또는 압력)를 대입해 계산한 값을 <strong>반응 지수(reaction quotient, \(Q_c\) 또는 \(Q_p\))</strong>라 합니다.
+      \(Q\)와 \(K\)의 대소 비교는 반응의 진행 방향을 100% 정량적으로 판정하는 나침반 역할을 합니다.
+    </p>
+
+    <table class="striped">
+      <caption>반응 지수 \(Q\)와 평형 상수 \(K\)의 비교 및 르샤틀리에 원리의 정량 재해석</caption>
+      <thead>
+        <tr>
+          <th>조건</th>
+          <th>평형 대비 현재 상태</th>
+          <th>자발적 진행 방향</th>
+          <th>열역학 자유 에너지 (\(\Delta G = RT\ln(Q/K)\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(Q &lt; K\)</strong></td>
+          <td>생성물 부족 · 반응물 과다</td>
+          <td><strong>정반응 우세</strong> (반응물 → 생성물)</td>
+          <td>\(\Delta G &lt; 0\) (정반응 자발적)</td>
+        </tr>
+        <tr>
+          <td><strong>\(Q = K\)</strong></td>
+          <td><strong>동적 평형 상태</strong></td>
+          <td>알짜 이동 없음 (\(v_{\text{정}} = v_{\text{역}}\))</td>
+          <td>\(\Delta G = 0\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(Q &gt; K\)</strong></td>
+          <td>생성물 과다 · 반응물 부족</td>
+          <td><strong>역반응 우세</strong> (생성물 → 반응물)</td>
+          <td>\(\Delta G &gt; 0\) (역반응 자발적)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>르샤틀리에 원리 최빈출 함정 · 비활성 기체(\(\text{He}, \text{Ar}\)) 첨가 효과!</strong>
+      평형 상태의 기체 반응에 반응하지 않는 비활성 기체를 넣을 때는 <strong>조건(부피 일정 vs 압력 일정)</strong>을 반드시 구분해야 합니다.
+      <ul>
+        <li><strong>일정한 부피(\(V\) 일정)에서 비활성 기체 첨가</strong>: 전체 압력은 커지지만 각 반응 기체의 몰 농도(\(n_i/V\))와 부분 압력(\(P_i\))은 전혀 변하지 않으므로 \(Q = K\) 유지 → <strong>평형 이동 없음!</strong></li>
+        <li><strong>일정한 전체 압력(\(P_{\text{tot}}\) 일정, 실린더 피스톤)에서 비활성 기체 첨가</strong>: 전체 부피 \(V\)가 팽창하여 모든 반응 기체의 부분 압력과 몰 농도가 감소 → <strong>기체 분자 수가 증가하는 방향</strong>으로 평형 이동!</li>
+      </ul>
+    </div>
+
+    <p>
+      초기 조건과 \(K\)로부터 최종 평형 농도를 정량적으로 구할 때는 <strong>ICE 표(Initial 초기 · Change 변화 · Equilibrium 평형)</strong>를 작성하는 것이 표준 해법입니다.
+      ① 반응물의 계수비에 맞추어 변화량을 \(-ax, -bx, +cx, +dx\)로 기입하고,
+      ② 평형 행의 식을 \(K\) 정의식에 대입하여 \(x\)에 관한 방정식을 세웁니다.
+      ③ 양변이 완전제곱꼴이면 바로 제곱근을 취하고, \(K\)가 매우 작아(\(K \ll [\text{A}]_0\)) 변화량이 미미할 때는 <strong>5% 근사법</strong>(\(x / [\text{A}]_0 &lt; 0.05\)인지 사후 검증!)으로 이차방정식을 단순화하며, 근사가 성립하지 않으면 근의 공식으로 정확한 해를 구합니다.
+    </p>
+
+    <div class="example-box">
+      <strong>예제 4 · ICE 표 평형 농도 계산, \(K_c \leftrightarrow K_p\) 변환 및 부피 압축에 따른 \(Q\) 판정</strong>
+      <p><strong>(1) ICE 표 정량 계산</strong>: \(450^\circ\text{C}\)에서 반응 \(\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)\)의 \(K_c = 64\)이다. \(1.0\text{ L}\) 강철 용기에 \(\text{H}_2\) \(0.50\text{ mol}\)과 \(\text{I}_2\) \(0.50\text{ mol}\)을 넣고 평형에 도달시켰을 때 각 기체의 평형 몰 농도와 \(K_p\)를 구하라.</p>
+      <table class="striped">
+        <thead>
+          <tr>
+            <th>단계 (단위: \(\text{M}\))</th>
+            <th>\(\text{H}_2(g)\)</th>
+            <th>\(\text{I}_2(g)\)</th>
+            <th>\(2\text{HI}(g)\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>I (초기)</strong></td>
+            <td>\(0.50\)</td>
+            <td>\(0.50\)</td>
+            <td>\(0\)</td>
+          </tr>
+          <tr>
+            <td><strong>C (변화)</strong></td>
+            <td>\(-x\)</td>
+            <td>\(-x\)</td>
+            <td>\(+2x\)</td>
+          </tr>
+          <tr>
+            <td><strong>E (평형)</strong></td>
+            <td>\(0.50 - x\)</td>
+            <td>\(0.50 - x\)</td>
+            <td>\(2x\)</td>
+          </tr>
+        </tbody>
+      </table>
+      $$K_c = \frac{[\text{HI}]^2}{[\text{H}_2][\text{I}_2]} = \frac{(2x)^2}{(0.50 - x)^2} = 64 \implies \frac{2x}{0.50 - x} = 8 \quad (0 &lt; x &lt; 0.50)$$
+      $$2x = 4.0 - 8x \implies 10x = 4.0 \implies x = 0.40\text{ M}$$
+      <ul>
+        <li>평형 농도: \([\text{H}_2] = [\text{I}_2] = \mathbf{0.10\text{ M}}\), \([\text{HI}] = \mathbf{0.80\text{ M}}\). (검산: \(0.80^2 / (0.10 \times 0.10) = 64\))</li>
+        <li>\(\Delta n = 2 - (1 + 1) = 0\)이므로 \(K_p = K_c(RT)^0 = \mathbf{64}\).</li>
+      </ul>
+      <p><strong>(2) \(K_p\) 변환과 \(Q\) 판정</strong>: \(298\text{ K}\)에서 \(\text{N}_2\text{O}_4(g) \rightleftharpoons 2\text{NO}_2(g)\)의 \(K_c = 4.6 \times 10^{-3}\)일 때, \(K_p\)를 구하고 평형 상태에서 부피를 \(\frac{1}{2}\)로 압축할 때의 이동 방향을 \(Q_c\)로 설명하라.</p>
+      <ul>
+        <li>\(\Delta n = 2 - 1 = +1\)이므로 \(K_p = K_c(RT)^1 = (4.6 \times 10^{-3})(0.08206 \times 298) \approx \mathbf{0.112}\) (\(\text{atm}\) 기준).</li>
+        <li>부피를 \(\frac{1}{2}\)로 줄이면 두 기체의 농도가 즉시 \(2\)배가 되어:
+          $$Q_c = \frac{(2[\text{NO}_2]_{\text{eq}})^2}{2[\text{N}_2\text{O}_4]_{\text{eq}}} = 2\frac{[\text{NO}_2]_{\text{eq}}^2}{[\text{N}_2\text{O}_4]_{\text{eq}}} = 2K_c &gt; K_c$$
+          따라서 <strong>역반응(\(\text{NO}_2 \to \text{N}_2\text{O}_4\), 기체 분자 수 감소 방향)</strong>이 진행되어 순간적으로 짙어졌던 적갈색이 다시 옅어진다.</li>
+      </ul>
+    </div>
+
+    <h2>상평형과 용해도곱 상수(\(K_{sp}\)), 공통 이온 효과</h2>
+
+    <p>
+      화학 평형은 화학 반응뿐 아니라 <strong>상평형(phase equilibrium)</strong>과 <strong>용해 평형(solubility equilibrium)</strong>에도 그대로 적용됩니다.
+      밀폐 용기 속 액체와 증기가 동적 평형을 이루는 증발 평형 \(\text{H}_2\text{O}(l) \rightleftharpoons \text{H}_2\text{O}(g)\)의 압력 평형 상수는 곧 그 온도에서의 포화 증기압(\(K_p = P_{\text{H}_2\text{O}}\))이며, 고체-액체-기체 세 상이 공존하는 <strong>삼중점(triple point)</strong>과 액체·기체 경계가 사라지는 <strong>임계점(critical point)</strong>을 상평형 그림으로 해석합니다. (물은 고체 얼음의 밀도가 액체 물보다 작아 융해 곡선의 기울기가 음(-)인 반면, \(\text{CO}_2\) 등 대부분 물질은 양(+)의 기울기를 가집니다.)
+    </p>
+    <p>
+      한편 물에 매우 적게 녹는 난용성 이온 결합 고체(앙금) \(\text{M}_p\text{X}_q(s)\)가 포화 수용액 속에서 해리되는 동적 평형은 다음과 같이 나타냅니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 용해도곱 상수(\(K_{sp}\))와 이온곱(\(Q_{sp}\)) 판정</strong>
+      $$\text{M}_p\text{X}_q(s) \rightleftharpoons p\text{M}^{q+}(aq) + q\text{X}^{p-}(aq) \implies K_{sp} = [\text{M}^{q+}]^p [\text{X}^{p-}]^q$$
+      <ul>
+        <li>순수한 고체 \(\text{M}_p\text{X}_q(s)\)는 활동도가 \(1\)이므로 분모에 쓰지 않으며, \(K_{sp}\) 역시 <strong>온도에만 의존</strong>합니다.</li>
+        <li>순수한 물에서의 몰 용해도를 \(s\)(\(\text{mol/L}\))라 하면 \([\text{M}^{q+}] = ps,\; [\text{X}^{p-}] = qs\)이므로:
+          <ul>
+            <li>1:1 형 (\(\text{AgCl}, \text{BaSO}_4\)): \(K_{sp} = s^2 \implies s = \sqrt{K_{sp}}\)</li>
+            <li>1:2 또는 2:1 형 (\(\text{PbI}_2, \text{CaF}_2, \text{Ag}_2\text{CrO}_4\)): \(K_{sp} = (s)(2s)^2 = 4s^3 \implies s = \sqrt[3]{K_{sp}/4}\)</li>
+            <li>1:3 형 (\(\text{Fe(OH)}_3\)): \(K_{sp} = (s)(3s)^3 = 27s^4\) · 3:2 형 (\(\text{Ca}_3(\text{PO}_4)_2\)): \(K_{sp} = (3s)^3(2s)^2 = 108s^5\)</li>
+          </ul>
+        </li>
+        <li><strong>앙금 생성 판정 (\(Q_{sp}\) vs \(K_{sp}\))</strong>:
+          \(Q_{sp} &lt; K_{sp}\)(불포화, 추가 용해 가능) · \(Q_{sp} = K_{sp}\)(포화 평형) · <strong>\(Q_{sp} &gt; K_{sp}\)(과포화 → 앙금 석출!)</strong>.</li>
+        <li><strong>공통 이온 효과(common ion effect)</strong>: 난용성 염을 구성하는 이온 중 하나가 이미 녹아 있는 수용액에 넣으면, 르샤틀리에 원리에 의해 <strong>용해 평형이 역반응(고체 석출 방향)으로 이동하여 몰 용해도 \(s\)가 극적으로 감소</strong>합니다(단, \(K_{sp}\) 자체는 불변!).</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>주의 · \(K_{sp}\) 크기만으로 용해도를 직접 비교하면 안 된다!</strong>
+      \(25^\circ\text{C}\)에서 \(\text{Ag}_2\text{CrO}_4\)의 \(K_{sp} = 1.1 \times 10^{-12}\)은 \(\text{AgCl}\)의 \(K_{sp} = 1.8 \times 10^{-10}\)보다 약 160배 작습니다.
+      그렇다면 \(\text{Ag}_2\text{CrO}_4\)가 덜 녹을까요? 실제 몰 용해도 \(s\)를 계산해 보면:
+      <ul>
+        <li>\(\text{AgCl}\) (1:1형): \(s = \sqrt{1.8 \times 10^{-10}} = 1.34 \times 10^{-5}\text{ M}\)</li>
+        <li>\(\text{Ag}_2\text{CrO}_4\) (2:1형): \(s = \sqrt[3]{\frac{1.1 \times 10^{-12}}{4}} = 6.50 \times 10^{-5}\text{ M}\) (<strong>오히려 약 5배 더 잘 녹음!</strong>)</li>
+      </ul>
+      따라서 <strong>이온 화학량론 유형(1:1, 1:2 등)이 같을 때만 \(K_{sp}\) 값으로 용해도를 직접 비교</strong>할 수 있습니다.
+    </div>
+
+    <div class="example-box">
+      <strong>예제 5 · 공통 이온 효과가 \(\text{AgCl}\) 용해도에 미치는 정량적 영향</strong>
+      \(25^\circ\text{C}\)에서 \(\text{AgCl}\)의 \(K_{sp} = 1.8 \times 10^{-10}\)이다. 순수한 물과 \(0.10\text{ M NaCl}\) 수용액에서의 \(\text{AgCl}\) 몰 용해도를 비교하라.
+      <ol>
+        <li><strong>순수한 물</strong>: \(s_0^2 = 1.8 \times 10^{-10} \implies s_0 = \mathbf{1.34 \times 10^{-5}\text{ M}}\).</li>
+        <li><strong>\(0.10\text{ M NaCl}\) 수용액 (공통 이온 \(\text{Cl}^-\) 존재)</strong>: \(\text{NaCl}\)은 강전해질이므로 초기 \([\text{Cl}^-] = 0.10\text{ M}\)이다. \(\text{AgCl}\)이 \(s\text{ M}\) 녹으면 \([\text{Ag}^+] = s,\; [\text{Cl}^-] = 0.10 + s\).
+          $$K_{sp} = s(0.10 + s) \approx 0.10\,s = 1.8 \times 10^{-10} \implies s = \mathbf{1.8 \times 10^{-9}\text{ M}}$$
+          (\(s \ll 0.10\)이므로 근사 완벽 타당!)</li>
+        <li><strong>비교 결론</strong>: \(0.10\text{ M NaCl}\) 속에서는 순수한 물보다 \(\text{AgCl}\)의 용해도가 \(\dfrac{1.34 \times 10^{-5}}{1.8 \times 10^{-9}} \approx \mathbf{7{,}440\text{배}}\)나 급감한다! (이 원리는 분석화학에서 혼합 이온 중 한 종류만 먼저 침전시키는 <strong>분별 침전</strong>에 핵심적으로 활용된다.)</li>
+      </ol>
+    </div>
+
+    <h2>엔탈피(\(\Delta H\)), 엔트로피(\(\Delta S\))와 깁스 자유 에너지(\(\Delta G\))로 보는 자발성</h2>
+
+    <p>
+      물체가 높은 곳에서 낮은 곳으로 떨어지듯 발열 반응(\(\Delta H &lt; 0\))만 자발적으로 일어날 것처럼 보이지만, 실제로는 얼음이 상온에서 녹거나(\(\Delta H &gt; 0\)) 질산 암모늄(\(\text{NH}_4\text{NO}_3\))이 물에 녹아 냉찜질팩이 차가워지는 <strong>흡열 반응도 자발적으로 일어납니다</strong>.
+      반응의 자발성(spontaneity)을 결정하는 두 번째 추진력이 바로 <strong>엔트로피(entropy, \(S\))</strong>이기 때문입니다.
+    </p>
+    <p>
+      엔트로피 \(S\)는 통계역학적으로 계가 가질 수 있는 미시 상태의 수(\(W\))에 로그를 취한 <strong>\(S = k_B \ln W\)</strong>로 정의되며, 직관적으로는 <strong>입자와 에너지가 더 많은 상태로 퍼져 나가는 정도(무질서도)</strong>를 뜻합니다.
+      일반적으로 ① 상태 변화: \(S(\text{고체}) &lt; S(\text{액체}) \ll S(\text{기체})\), ② 기체 분자 수 증가(\(\Delta n_{\text{gas}} &gt; 0 \Rightarrow \Delta S &gt; 0\)), ③ 온도 상승·부피 팽창·혼합/용해 시 엔트로피가 증가합니다.
+      <strong>열역학 제2법칙</strong>에 따르면 모든 자발적 과정에서 <strong>우주 전체의 엔트로피(\(\Delta S_{\text{우주}} = \Delta S_{\text{계}} + \Delta S_{\text{주위}}\))는 반드시 증가(\(\Delta S_{\text{우주}} &gt; 0\))</strong>합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>열역학 제2법칙에서 깁스 자유 에너지(\(\Delta G\)) 유도하기</strong>
+      일정한 온도(\(T\))와 압력(\(P\)) 조건에서 계가 흡수한 열량은 \(q_p = \Delta H_{\text{계}}\)이고, 주위가 받은 열량은 \(-q_p = -\Delta H_{\text{계}}\)이므로 주위의 엔트로피 변화는 \(\Delta S_{\text{주위}} = -\dfrac{\Delta H_{\text{계}}}{T}\)이다. 이를 열역학 제2법칙에 대입하면:
+      $$\Delta S_{\text{우주}} = \Delta S_{\text{계}} + \Delta S_{\text{주위}} = \Delta S_{\text{계}} - \frac{\Delta H_{\text{계}}}{T}$$
+      양변에 \(-T\)를 곱하고 <strong>깁스 자유 에너지 변화 \(\Delta G \equiv -T\Delta S_{\text{우주}}\)</strong>로 정의하면, 주위를 매번 계산하지 않고 <strong>계(system)의 물리량만으로 자발성을 판정</strong>하는 마스터 공식이 탄생한다!
+      $$\Delta G = \Delta H - T\Delta S$$
+      <ul>
+        <li><strong>\(\Delta G &lt; 0\)</strong> (\(\Delta S_{\text{우주}} &gt; 0\)): <strong>정반응 자발적</strong> (외부 에너지 공급 없이 진행, 일 추출 가능).</li>
+        <li><strong>\(\Delta G = 0\)</strong> (\(\Delta S_{\text{우주}} = 0\)): <strong>동적 평형 상태</strong> (예: 녹는점·끓는점 \(T_{\text{eq}} = \Delta H / \Delta S\)).</li>
+        <li><strong>\(\Delta G &gt; 0\)</strong> (\(\Delta S_{\text{우주}} &lt; 0\)): <strong>정반응 비자발적</strong> (대신 역반응이 자발적!).</li>
+      </ul>
+      <p><strong>열역학과 평형 상수 \(K\)의 대통합</strong>: 임의 조성에서의 자유 에너지는 \(\Delta G = \Delta G^\circ + RT\ln Q\)이며, 평형 상태(\(\Delta G = 0,\; Q = K\))를 대입하면 다음 핵심 관계식을 얻는다.</p>
+      $$\Delta G^\circ = -RT \ln K \iff K = e^{-\Delta G^\circ / (RT)}$$
+      <p>(\(\Delta G^\circ &lt; 0 \Leftrightarrow K &gt; 1\): 생성물 우세 · \(\Delta G^\circ = 0 \Leftrightarrow K = 1\) · \(\Delta G^\circ &gt; 0 \Leftrightarrow K &lt; 1\): 반응물 우세)</p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>\(\Delta H\)와 \(\Delta S\)의 부호 조합에 따른 자발성 4사분면 (\(\Delta G = \Delta H - T\Delta S\))</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>\(\Delta H\)</th>
+          <th>\(\Delta S\)</th>
+          <th>\(\Delta G = \Delta H - T\Delta S\)</th>
+          <th>자발성 조건</th>
+          <th>대표 화학 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ⅰ. 모든 온도 자발</strong></td>
+          <td>\(&lt; 0\) (발열)</td>
+          <td>\(&gt; 0\) (증가)</td>
+          <td>항상 \(&lt; 0\)</td>
+          <td><strong>모든 온도에서 자발적</strong></td>
+          <td>연소 반응, \(2\text{H}_2\text{O}_2(l) \to 2\text{H}_2\text{O}(l) + \text{O}_2(g)\)</td>
+        </tr>
+        <tr>
+          <td><strong>Ⅱ. 저온 자발</strong></td>
+          <td>\(&lt; 0\) (발열)</td>
+          <td>\(&lt; 0\) (감소)</td>
+          <td>\(T &lt; T^*\)일 때 \(&lt; 0\)</td>
+          <td><strong>낮은 온도에서 자발적</strong> (엔탈피 지배)</td>
+          <td>물의 응고, \(\text{N}_2 + 3\text{H}_2 \rightleftharpoons 2\text{NH}_3\) (하버법)</td>
+        </tr>
+        <tr>
+          <td><strong>Ⅲ. 고온 자발</strong></td>
+          <td>\(&gt; 0\) (흡열)</td>
+          <td>\(&gt; 0\) (증가)</td>
+          <td>\(T &gt; T^*\)일 때 \(&lt; 0\)</td>
+          <td><strong>높은 온도에서 자발적</strong> (엔트로피 지배)</td>
+          <td>얼음 융해, \(\text{CaCO}_3(s) \to \text{CaO}(s) + \text{CO}_2(g)\)</td>
+        </tr>
+        <tr>
+          <td><strong>Ⅳ. 모든 온도 비자발</strong></td>
+          <td>\(&gt; 0\) (흡열)</td>
+          <td>\(&lt; 0\) (감소)</td>
+          <td>항상 \(&gt; 0\)</td>
+          <td><strong>모든 온도에서 비자발적</strong> (역반응 항상 자발)</td>
+          <td>\(3\text{O}_2(g) \to 2\text{O}_3(g)\), 광합성(빛 에너지 필요)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 330" width="760" height="330" role="img" aria-label="깁스 자유 에너지 ΔG = ΔH - TΔS의 자발성 4사분면과 온도 변화에 따른 ΔG 직선 그래프">
+        <defs>
+          <marker id="arr-g3" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#334155" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="330" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">깁스 자유 에너지 (ΔG = ΔH - TΔS): 자발성 4사분면과 온도 교차점 T* = ΔH / ΔS</text>
+
+        <!-- Left Panel: 4-Quadrant Matrix (ΔH vs ΔS) -->
+        <rect x="16" y="40" width="380" height="274" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+        <text x="206" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">ΔH · ΔS 부호에 따른 자발성 4사분면</text>
+
+        <!-- Quadrant backgrounds (center at x=212, y=184) -->
+        <!-- Q2 (top-left): ΔH < 0, ΔS > 0 -> ALWAYS SPONTANEOUS -->
+        <rect x="44" y="80" width="166" height="102" rx="4" fill="#dcfce7" stroke="#86efac" />
+        <text x="127" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">ΔH &lt; 0, ΔS &gt; 0</text>
+        <text x="127" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">항상 자발적 (ΔG &lt; 0)</text>
+        <text x="127" y="142" text-anchor="middle" font-size="10" fill="#14532d">발열 + 무질서도 증가</text>
+        <text x="127" y="160" text-anchor="middle" font-size="10" fill="#166534">예: 연소, H₂O₂ 분해</text>
+
+        <!-- Q1 (top-right): ΔH > 0, ΔS > 0 -> HIGH T SPONTANEOUS -->
+        <rect x="214" y="80" width="166" height="102" rx="4" fill="#fef3c7" stroke="#fcd34d" />
+        <text x="297" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">ΔH &gt; 0, ΔS &gt; 0</text>
+        <text x="297" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">고온에서 자발적 (T &gt; T*)</text>
+        <text x="297" y="142" text-anchor="middle" font-size="10" fill="#78350f">엔트로피(-TΔS)가 지배</text>
+        <text x="297" y="160" text-anchor="middle" font-size="10" fill="#92400e">예: 얼음 융해, CaCO₃ 열분해</text>
+
+        <!-- Q3 (bottom-left): ΔH < 0, ΔS < 0 -> LOW T SPONTANEOUS -->
+        <rect x="44" y="186" width="166" height="102" rx="4" fill="#dbeafe" stroke="#93c5fd" />
+        <text x="127" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">ΔH &lt; 0, ΔS &lt; 0</text>
+        <text x="127" y="228" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">저온에서 자발적 (T &lt; T*)</text>
+        <text x="127" y="248" text-anchor="middle" font-size="10" fill="#1e3a8a">엔탈피(ΔH)가 지배</text>
+        <text x="127" y="266" text-anchor="middle" font-size="10" fill="#1e40af">예: 물 응고, NH₃ 합성</text>
+
+        <!-- Q4 (bottom-right): ΔH > 0, ΔS < 0 -> NEVER SPONTANEOUS -->
+        <rect x="214" y="186" width="166" height="102" rx="4" fill="#fee2e2" stroke="#fca5a5" />
+        <text x="297" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">ΔH &gt; 0, ΔS &lt; 0</text>
+        <text x="297" y="228" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">항상 비자발적 (ΔG &gt; 0)</text>
+        <text x="297" y="248" text-anchor="middle" font-size="10" fill="#7f1d1d">흡열 + 무질서도 감소</text>
+        <text x="297" y="266" text-anchor="middle" font-size="10" fill="#991b1b">예: 3O₂ → 2O₃ (역반응 자발)</text>
+
+        <!-- Center Axes for Matrix -->
+        <line x1="212" y1="296" x2="212" y2="68" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-g3)" />
+        <line x1="34" y1="184" x2="390" y2="184" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-g3)" />
+        <text x="222" y="75" font-size="11" font-weight="700" fill="#0f172a">+ΔS</text>
+        <text x="222" y="305" font-size="11" font-weight="700" fill="#0f172a">-ΔS</text>
+        <text x="380" y="177" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">+ΔH</text>
+        <text x="38" y="177" font-size="11" font-weight="700" fill="#0f172a">-ΔH</text>
+
+        <!-- Right Panel: ΔG vs T Linear Plot -->
+        <rect x="410" y="40" width="334" height="274" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+        <text x="577" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">온도(T)에 따른 ΔG = ΔH - TΔS 직선 해석</text>
+
+        <!-- Shaded spontaneous zone (ΔG < 0: y from 184 to 292) -->
+        <rect x="454" y="184" width="270" height="106" fill="#ecfdf5" opacity="0.85" />
+        <text x="716" y="282" text-anchor="end" font-size="10.5" font-weight="700" fill="#047857">자발적 영역 (ΔG &lt; 0)</text>
+        <text x="716" y="92" text-anchor="end" font-size="10.5" font-weight="700" fill="#b91c1c">비자발적 영역 (ΔG &gt; 0)</text>
+
+        <!-- Axes: Origin (454, 184) -->
+        <line x1="454" y1="296" x2="454" y2="74" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-g3)" />
+        <line x1="448" y1="184" x2="730" y2="184" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-g3)" />
+        <text x="442" y="84" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">ΔG</text>
+        <text x="444" y="188" text-anchor="end" font-size="10.5" fill="#475569">0</text>
+        <text x="722" y="200" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">T (K)</text>
+
+        <!-- Line 1 (Low T spontaneous): ΔH < 0 (y=244), ΔS < 0 (slope = -ΔS > 0) -> crosses y=184 at x=574 -->
+        <line x1="454" y1="244" x2="674" y2="134" stroke="#2563eb" stroke-width="2.5" />
+        <!-- Line 2 (High T spontaneous): ΔH > 0 (y=124), ΔS > 0 (slope = -ΔS < 0) -> crosses y=184 at x=574 -->
+        <line x1="454" y1="124" x2="674" y2="234" stroke="#d97706" stroke-width="2.5" />
+
+        <!-- Crossover point T* at (574, 184) -->
+        <circle cx="574" cy="184" r="5" fill="#0f172a" />
+        <line x1="574" y1="184" x2="574" y2="294" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3" />
+        <rect x="526" y="294" width="102" height="18" rx="3" fill="#0f172a" />
+        <text x="577" y="307" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">T* = ΔH / ΔS</text>
+
+        <!-- Line labels -->
+        <text x="462" y="116" font-size="10.5" font-weight="700" fill="#b45309">y절편 = +ΔH</text>
+        <text x="678" y="238" font-size="10.5" font-weight="700" fill="#b45309">고온 자발</text>
+        <text x="678" y="252" font-size="9.5" fill="#92400e">(기울기 -ΔS &lt; 0)</text>
+
+        <text x="462" y="260" font-size="10.5" font-weight="700" fill="#1d4ed8">y절편 = -|ΔH|</text>
+        <text x="678" y="130" font-size="10.5" font-weight="700" fill="#1d4ed8">저온 자발</text>
+        <text x="678" y="144" font-size="9.5" fill="#1e40af">(기울기 -ΔS &gt; 0)</text>
+      </svg>
+      <div class="caption">깁스 자유 에너지 \(\Delta G = \Delta H - T\Delta S\)의 자발성 4사분면과 온도 교차점 \(T^* = \Delta H / \Delta S\) 그래프</div>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 6 · 하버-보슈법(암모니아 합성)의 열역학 vs 속도론 딜레마 정량 해석</strong>
+      암모니아 합성 반응 \(\text{N}_2(g) + 3\text{H}_2(g) \rightleftharpoons 2\text{NH}_3(g)\)의 표준 값은 \(\Delta H^\circ = -92.4\text{ kJ}\), \(\Delta S^\circ = -198.8\text{ J/K}\)이다. (\(\Delta H^\circ, \Delta S^\circ\)는 온도에 무관하다고 가정한다.)
+      <ol>
+        <li><strong>\(298\text{ K}\)에서의 \(\Delta G^\circ\)</strong> (반드시 \(\Delta S^\circ = -0.1988\text{ kJ/K}\)로 단위 통일!):
+          $$\Delta G^\circ_{298} = -92.4 - (298)(-0.1988) = -92.4 + 59.2 = \mathbf{-33.2\text{ kJ}} &lt; 0 \quad (\text{자발적!})$$</li>
+        <li><strong>자발성이 역전되는 교차 온도 \(T^*\)</strong>:
+          $$T^* = \frac{\Delta H^\circ}{\Delta S^\circ} = \frac{-92{,}400\text{ J}}{-198.8\text{ J/K}} \approx \mathbf{465\text{ K}\;(192^\circ\text{C})}$$</li>
+        <li><strong>\(700\text{ K}\;(427^\circ\text{C})\)에서의 \(\Delta G^\circ\)</strong>:
+          $$\Delta G^\circ_{700} = -92.4 - (700)(-0.1988) = -92.4 + 139.2 = \mathbf{+46.8\text{ kJ}} &gt; 0 \quad (K_p &lt; 1)$$</li>
+        <li><strong>공학적 해석 (열역학 vs 속도론의 타협)</strong>:
+          열역학적으로는 \(192^\circ\text{C}\) 이하의 저온이 유리하지만, \(\text{N}\equiv\text{N}\) 삼중 결합의 활성화 에너지가 매우 커서 상온에서는 반응 속도가 사실상 \(0\)이다.
+          따라서 실제 공업 공정에서는 ① <strong>철(Fe) 촉매</strong>로 \(E_a\)를 낮추고, ② 속도를 확보하기 위해 약 <strong>\(400 \sim 500^\circ\text{C}\)</strong>로 가열하되, ③ 불리해진 평형을 정반응(\(\Delta n = -2\)) 쪽으로 강하게 밀기 위해 <strong>\(200\text{ atm}\) 이상의 고압</strong>을 걸고 생성된 \(\text{NH}_3\)를 액화 분리한다!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 화학 평형 정량 계산, \(K_{sp}\) 및 깁스 자유 에너지(\(\Delta G\))</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "평형 상수 \(K\)가 변하지 않는다면, 반응물을 추가로 넣었을 때 왜 평형이 오른쪽으로 이동할까요? '그냥 방해해서'라는 말 대신 수식 \(Q\)와 \(K\)로 설명해 볼 수 있을까요?"
+          ② "소금물(\(\text{NaCl}\))에 난용성 염인 염화 은(\(\text{AgCl}\))을 넣으면 순수한 물에 넣을 때보다 무려 7,000배 넘게 덜 녹습니다. 소금이 \(\text{AgCl}\)과 반응하는 것도 아닌데 왜 그럴까요?"
+          ③ "얼음이 상온에서 녹는 것은 열을 흡수하는 흡열(\(\Delta H &gt; 0\)) 과정인데 왜 저절로 녹고, 영하에서는 왜 다시 저절로 얼까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"평형 이동이 일어나면 평형 상수 \(K\) 값도 바뀐다"</em> → 농도·압력 변화는 <strong>현재 상태인 \(Q\)만 바꿀 뿐 \(K\)는 불변</strong>이며, \(Q\)가 다시 원래의 \(K\) 값에 맞춰질 때까지 이동하는 것임을 수직선 위 \(Q \to K\) 화살표로 시각화합니다. 오직 <strong>온도 변화만 \(K\) 자체를 이동</strong>시킵니다!
+          ② <em>"엔트로피는 항상 증가해야 하므로 물이 어는 반응(\(\Delta S_{\text{계}} &lt; 0\))은 열역학 제2법칙 위반이다"</em> → <strong>계(\(\text{sys}\))와 우주(\(\text{univ}\))의 혼동!</strong> 물이 얼 때 계의 엔트로피는 감소하지만, 방출된 응고열(\(-\Delta H\))이 주위 공기의 엔트로피를 더 크게 증가(\(\Delta S_{\text{주위}} = -\Delta H / T &gt; |\Delta S_{\text{계}}|\))시키므로 \(\Delta S_{\text{우주}} &gt; 0\)이 성립함을 영하 조건 숫자로 확인시켜 줍니다.
+          ③ <em>"\(\Delta G = \Delta H - T\Delta S\) 계산 시 단위 혼동"</em> → 교과서 표의 \(\Delta H^\circ\)는 \(\text{kJ/mol}\), \(\Delta S^\circ\)는 \(\text{J/(mol}\cdot\text{K)}\)로 주어져 <strong>1,000배 차이 함정</strong>이 숨어 있음을 빨간 분필로 강조하고, 계산 전 반드시 \(\Delta S^\circ\)에 \(10^{-3}\)을 곱해 \(\text{kJ/K}\)로 맞추는 습관을 들입니다.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          \(\Delta G = \Delta H - T\Delta S\)는 <strong>'회사의 순손익 = (고정비 지출 \(\Delta H\)) - (온도 \(T\) × 자유도 보너스 \(\Delta S\))'</strong>로 비유하면 \(T\)가 '엔트로피 항에 곱해지는 가중치(스피커 볼륨)'라는 본질이 단번에 잡힙니다.
+          판서 흐름: \(K_c \xrightarrow{PV=nRT} K_p = K_c(RT)^{\Delta n}\) → \(Q\) vs \(K\) 판정 → ICE 표 3단계 → \(K_{sp}\)와 공통 이온 효과 → \(\Delta S_{\text{우주}} &gt; 0 \xrightarrow{\times (-T)} \Delta G = \Delta H - T\Delta S\) 4사분면 → \(\Delta G^\circ = -RT\ln K\) 통합.
+          시범 실험: 밀봉된 \(\text{NO}_2 / \text{N}_2\text{O}_4\) 유리관의 얼음물(무색화) vs 뜨거운 물(진한 적갈색화) 가역 색 변화 + \(\text{AgNO}_3\) + \(\text{NaCl}\) 앙금 침전.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          ICE 표와 \(K\) 조작 규칙은 바로 이어지는 <strong>약산·약염기 이온화 평형(\(K_a, K_b\))</strong>의 토대이며, \(\Delta G^\circ = -RT\ln K\)는 4단원 전기화학의 <strong>\(\Delta G^\circ = -nFE^\circ\)</strong>와 결합하여 화학 열역학-평형-전기화학 삼각 대통합을 이룹니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          수능형·내신 심화 문항 단골 함정은 ① <strong>\(K_p = K_c(RT)^{\Delta n}\)에서 고체·액체 계수를 \(\Delta n\)에 포함시키는 실수</strong>, ② <strong>\(K_{sp}\) 비교 시 1:1 염과 1:2 염을 \(s\)로 환산하지 않고 비교하는 실수</strong>, ③ <strong>\(\Delta G^\circ &gt; 0\)이면 어떤 조건에서도 정반응이 절대 진행될 수 없다는 오개념</strong>(\(\Delta G^\circ &gt; 0\)은 표준 상태 \(Q=1\)일 때 비자발적이라는 뜻이며, \(Q &lt; K\)이면 \(\Delta G = \Delta G^\circ + RT\ln Q &lt; 0\)으로 정반응이 진행된다!).
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 대단원 3: 산-염기 평형, 염의 가수분해와 완충 용액 -->
+    <!-- ===================================================================== -->
+    <h1>산-염기 평형, 염의 가수분해와 완충 용액</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · 산-염기 평형 출발점</span>
+      <ul>
+        <li><strong>통합과학2 · 일반 선택 「화학」</strong>: 아레니우스·브뢴스테드-로리 산-염기 정의, 물의 자동 이온화(\(K_w = [\text{H}_3\text{O}^+][\text{OH}^-] = 1.0 \times 10^{-14}\), \(25^\circ\text{C}\)), \(\text{pH} = -\log[\text{H}_3\text{O}^+]\), 강산-강염기 중화 적정 양적 관계(\(nMV = n'M'V'\)).</li>
+        <li><strong>2단원 연계</strong>: 평형 상수식 작성, ICE 표 및 5% 근사 계산, 르샤틀리에 원리.</li>
+      </ul>
+    </div>
+
+    <h2>브뢴스테드-로리 산·염기, 이온화 상수(\(K_a, K_b\))와 짝산-짝염기 관계</h2>
+
+    <p>
+      강산(\(\text{HCl}, \text{HNO}_3, \text{H}_2\text{SO}_4\) 등)과 강염기(\(\text{NaOH}, \text{KOH}, \text{Ba(OH)}_2\) 등)는 수용액에서 \(100\%\) 가까이 이온화되므로 초기 농도가 곧 \([\text{H}_3\text{O}^+]\)나 \([\text{OH}^-]\)가 됩니다.
+      반면 아세트산(\(\text{CH}_3\text{COOH}\)), 플루오린화 수소산(\(\text{HF}\)), 탄산(\(\text{H}_2\text{CO}_3\)), 암모니아(\(\text{NH}_3\)) 같은 <strong>약산과 약염기</strong>는 일부만 이온화되어 분자와 이온 사이에 <strong>동적 평형</strong>을 이룹니다.
+      브뢴스테드-로리 정의(산 = \(\text{H}^+\) 주개, 염기 = \(\text{H}^+\) 받개)에 따라 약산 \(\text{HA}\)와 약염기 \(\text{B}\)의 이온화 평형 상수를 각각 <strong>산 이온화 상수(\(K_a\))</strong>와 <strong>염기 이온화 상수(\(K_b\))</strong>로 정의합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · \(K_a, K_b\), 짝산-짝염기 곱 관계 및 약산의 이온화도(\(\alpha\)) 근사식</strong>
+      $$\text{HA}(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{H}_3\text{O}^+(aq) + \text{A}^-(aq) \implies K_a = \frac{[\text{H}_3\text{O}^+][\text{A}^-]}{[\text{HA}]}, \quad \text{p}K_a = -\log K_a$$
+      $$\text{B}(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{BH}^+(aq) + \text{OH}^-(aq) \implies K_b = \frac{[\text{BH}^+][\text{OH}^-]}{[\text{B}]}, \quad \text{p}K_b = -\log K_b$$
+      $$K_a \cdot K_b = K_w = 1.0 \times 10^{-14} \iff \text{p}K_a + \text{p}K_b = \text{p}K_w = 14.00 \quad (\text{짝산-짝염기 쌍, } 25^\circ\text{C})$$
+      <ul>
+        <li><strong>세기와 \(K_a, \text{p}K_a\)</strong>: \(K_a\)가 클수록(<strong>\(\text{p}K_a\)가 작을수록</strong>) 더 강한 산! 그리고 짝산이 강할수록 그 짝염기는 약합니다(\(K_a \uparrow \implies K_b \downarrow\)).</li>
+        <li><strong>이온화도(\(\alpha\))와 오스트발트 희석 법칙</strong>: 초기 농도 \(C\)인 약산 \(\text{HA}\)의 이온화도를 \(\alpha = \dfrac{[\text{H}_3\text{O}^+]_{\text{eq}}}{C}\)라 하면:
+          $$K_a = \frac{(C\alpha)(C\alpha)}{C(1 - \alpha)} = \frac{C\alpha^2}{1 - \alpha}$$
+          \(\alpha &lt; 0.05\) (보통 \(C / K_a &gt; 400\))이면 \(1 - \alpha \approx 1\)로 근사할 수 있어 다음 초고속 공식이 성립합니다.
+          $$\alpha \approx \sqrt{\frac{K_a}{C}}, \qquad [\text{H}_3\text{O}^+] = C\alpha \approx \sqrt{K_a C}$$
+          (약염기도 대칭적으로 \(\alpha \approx \sqrt{K_b / C},\; [\text{OH}^-] \approx \sqrt{K_b C}\)!)</li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>공식 증명 · 짝산-짝염기 쌍의 \(K_a \cdot K_b = K_w\)</strong>
+      약산 \(\text{HA}\)의 이온화 반응과 그 짝염기 \(\text{A}^-\)의 가수분해(염기 이온화) 반응을 더해 보자:
+      <ul>
+        <li>(1) \(\text{HA}(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{H}_3\text{O}^+(aq) + \text{A}^-(aq)\) &nbsp;→&nbsp; \(K_a = \dfrac{[\text{H}_3\text{O}^+][\text{A}^-]}{[\text{HA}]}\)</li>
+        <li>(2) \(\text{A}^-(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{HA}(aq) + \text{OH}^-(aq)\) &nbsp;→&nbsp; \(K_b = \dfrac{[\text{HA}][\text{OH}^-]}{[\text{A}^-]}\)</li>
+      </ul>
+      (1) + (2)를 더하면 \(\text{HA}\)와 \(\text{A}^-\)가 소거되어 물의 자동 이온화 반응 \(2\text{H}_2\text{O}(l) \rightleftharpoons \text{H}_3\text{O}^+(aq) + \text{OH}^-(aq)\)가 되므로:
+      $$K_a \cdot K_b = \frac{[\text{H}_3\text{O}^+][\text{A}^-]}{[\text{HA}]} \cdot \frac{[\text{HA}][\text{OH}^-]}{[\text{A}^-]} = [\text{H}_3\text{O}^+][\text{OH}^-] = K_w$$
+      양변에 \(-\log\)를 취하면 \(\text{p}K_a + \text{p}K_b = \text{p}K_w = 14.00\) (\(25^\circ\text{C}\))가 증명된다.
+    </div>
+
+    <div class="warn-box">
+      <strong>주의 · 약산 희석의 역설(오스트발트 희석 법칙) &amp; 물의 자동 이온화와 온도</strong>
+      <ul>
+        <li><strong>희석의 역설</strong>: 아세트산 수용액에 물을 부어 묽히면(\(C \downarrow\)) 수소 이온 농도 \([\text{H}_3\text{O}^+] \approx \sqrt{K_a C}\)는 <strong>감소(\(\text{pH}\) 증가)</strong>하지만, 이온화도 \(\alpha \approx \sqrt{K_a / C}\)는 오히려 <strong>증가</strong>합니다! (부피가 커지면 \(Q_c &lt; K_a\)가 되어 이온 수가 늘어나는 정반응 쪽으로 평형이 이동하기 때문!)</li>
+        <li><strong>온도와 중성 \(\text{pH}\)</strong>: 물의 자동 이온화는 <strong>흡열 반응</strong>(\(\Delta H &gt; 0\))이므로 온도가 높아지면 \(K_w\)가 커집니다(예: \(37^\circ\text{C}\) 체온에서 \(K_w \approx 2.4 \times 10^{-14}\), 중성 \(\text{pH} \approx 6.81\)). 중성의 정의는 '\(\text{pH} = 7\)'이 아니라 항상 <strong>'\([\text{H}_3\text{O}^+] = [\text{OH}^-]\)'</strong>입니다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 7 · 약산(\(\text{CH}_3\text{COOH}\)) 수용액의 이온화도 \(\alpha\)와 \(\text{pH}\) 근사 계산</strong>
+      \(25^\circ\text{C}\)에서 \(0.10\text{ M}\) 아세트산(\(\text{CH}_3\text{COOH},\; K_a = 1.8 \times 10^{-5}\)) 수용액의 이온화도 \(\alpha\), \([\text{H}_3\text{O}^+]\), \(\text{pH}\)를 구하라. (단, \(\log 1.34 = 0.13\))
+      <ol>
+        <li><strong>근사 조건 점검</strong>: \(\dfrac{C}{K_a} = \dfrac{0.10}{1.8 \times 10^{-5}} \approx 5556 &gt; 400\) → \(1 - \alpha \approx 1\) 근사 가능!</li>
+        <li><strong>\([\text{H}_3\text{O}^+]\)와 \(\alpha\) 계산</strong>:
+          $$[\text{H}_3\text{O}^+] \approx \sqrt{K_a C} = \sqrt{(1.8 \times 10^{-5})(0.10)} = \sqrt{1.8 \times 10^{-6}} \approx \mathbf{1.34 \times 10^{-3}\text{ M}}$$
+          $$\alpha = \frac{1.34 \times 10^{-3}}{0.10} = \mathbf{0.0134\;(1.34\%)}$$
+          (\(\alpha = 1.34\% &lt; 5\%\)이므로 근사 타당성 완벽 검증!)</li>
+        <li><strong>\(\text{pH}\) 계산</strong>:
+          $$\text{pH} = -\log(1.34 \times 10^{-3}) = 3 - 0.13 = \mathbf{2.87}$$
+          (같은 \(0.10\text{ M}\) 강산 \(\text{HCl}\)의 \(\text{pH} = 1.00\)에 비해 훨씬 높다!)</li>
+      </ol>
+    </div>
+
+    <h2>염의 가수분해와 수용액의 액성 판정</h2>
+
+    <p>
+      산과 염기가 중화 반응하여 생성된 이온 결합 화합물인 <strong>염(salt)</strong>을 물에 녹이면 항상 중성이 될까요? 결코 그렇지 않습니다!
+      강산의 짝염기(\(\text{Cl}^-, \text{NO}_3^-, \text{ClO}_4^-\))와 강염기의 짝산 금속 양이온(\(\text{Na}^+, \text{K}^+, \text{Ca}^{2+}\))은 물과 반응하지 않는 구경꾼 이온이지만,
+      <strong>약산의 짝염기(음이온)</strong>나 <strong>약염기의 짝산(양이온)</strong>은 물과 브뢴스테드-로리 산-염기 반응을 일으켜 \(\text{H}_3\text{O}^+\) 또는 \(\text{OH}^-\)를 만들어 냅니다.
+      이 현상을 <strong>염의 가수분해(salt hydrolysis)</strong>라 합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>염의 기원에 따른 4가지 유형과 가수분해 액성 판정</caption>
+      <thead>
+        <tr>
+          <th>염의 생성 조합</th>
+          <th>대표 예시</th>
+          <th>가수분해 참여 이온 및 반응식</th>
+          <th>가수분해 상수 \(K_h\)</th>
+          <th>수용액 액성</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>강산 + 강염기</strong></td>
+          <td>\(\text{NaCl}, \text{KNO}_3, \text{KI}\)</td>
+          <td>없음 (두 이온 모두 물과 반응 안 함)</td>
+          <td>—</td>
+          <td><strong>중성</strong> (\(\text{pH} = 7\))</td>
+        </tr>
+        <tr>
+          <td><strong>강산 + 약염기</strong></td>
+          <td>\(\text{NH}_4\text{Cl}, \text{NH}_4\text{NO}_3\)</td>
+          <td><strong>양이온</strong> 가수분해:<br>\(\text{NH}_4^+ + \text{H}_2\text{O} \rightleftharpoons \text{NH}_3 + \text{H}_3\text{O}^+\)</td>
+          <td>\(K_a(\text{NH}_4^+) = \dfrac{K_w}{K_b(\text{NH}_3)}\)</td>
+          <td><strong>산성</strong> (\(\text{pH} &lt; 7\))</td>
+        </tr>
+        <tr>
+          <td><strong>약산 + 강염기</strong></td>
+          <td>\(\text{CH}_3\text{COONa}, \text{NaF}, \text{NaCN}\)</td>
+          <td><strong>음이온</strong> 가수분해:<br>\(\text{CH}_3\text{COO}^- + \text{H}_2\text{O} \rightleftharpoons \text{CH}_3\text{COOH} + \text{OH}^-\)</td>
+          <td>\(K_b(\text{A}^-) = \dfrac{K_w}{K_a(\text{HA})}\)</td>
+          <td><strong>염기성</strong> (\(\text{pH} &gt; 7\))</td>
+        </tr>
+        <tr>
+          <td><strong>약산 + 약염기</strong></td>
+          <td>\(\text{CH}_3\text{COONH}_4, \text{NH}_4\text{CN}\)</td>
+          <td>양이온·음이온 <strong>모두</strong> 가수분해</td>
+          <td>\(K_a\)(양이온) vs \(K_b\)(음이온) 비교</td>
+          <td>\(K_a &gt; K_b\): 산성<br>\(K_a = K_b\): 중성<br>\(K_a &lt; K_b\): 염기성</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>예제 8 · 염 수용액(\(0.10\text{ M CH}_3\text{COONa}\))의 가수분해 \(\text{pH}\) 정량 계산</strong>
+      \(25^\circ\text{C}\)에서 \(0.10\text{ M}\) 아세트산 나트륨(\(\text{CH}_3\text{COONa}\)) 수용액의 \(\text{pH}\)를 구하라. (단, \(\text{CH}_3\text{COOH}\)의 \(K_a = 1.8 \times 10^{-5},\; \log 7.45 = 0.87\))
+      <ol>
+        <li><strong>완전 해리 및 가수분해 주체 확인</strong>: \(\text{Na}^+\)는 구경꾼 이온이고, 약산의 짝염기인 \(\text{CH}_3\text{COO}^-\)(\(0.10\text{ M}\))가 물과 반응한다.
+          $$\text{CH}_3\text{COO}^-(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{CH}_3\text{COOH}(aq) + \text{OH}^-(aq)$$</li>
+        <li><strong>짝염기의 \(K_b\) 구하기</strong>:
+          $$K_b = \frac{K_w}{K_a} = \frac{1.0 \times 10^{-14}}{1.8 \times 10^{-5}} = 5.56 \times 10^{-10}$$</li>
+        <li><strong>\([\text{OH}^-]\) 및 \(\text{pH}\) 계산</strong>:
+          $$[\text{OH}^-] \approx \sqrt{K_b C} = \sqrt{(5.56 \times 10^{-10})(0.10)} = \sqrt{5.56 \times 10^{-11}} \approx 7.45 \times 10^{-6}\text{ M}$$
+          $$\text{pOH} = -\log(7.45 \times 10^{-6}) = 6 - 0.87 = 5.13 \implies \text{pH} = 14.00 - 5.13 = \mathbf{8.87} &gt; 7$$</li>
+      </ol>
+    </div>
+
+    <h2>완충 용액, 헨더슨-하셀발흐 식과 혈액 탄산 완충계</h2>
+
+    <p>
+      순수한 물 \(1.0\text{ L}\)(\(\text{pH} = 7.0\))에 진한 염산(\(\text{HCl}\))을 단 \(0.01\text{ mol}\)만 떨어뜨려도 \(\text{pH}\)가 \(2.0\)으로 무려 5단위나 급락합니다.
+      그러나 우리 몸의 혈액은 격렬한 운동으로 젖산이 쏟아져 들어와도 \(\text{pH}\; 7.35 \sim 7.45\) 범위를 기적처럼 유지합니다.
+      이처럼 외부에서 소량의 강산이나 강염기가 가해져도 <strong>\(\text{pH}\) 변화에 강하게 저항하는 용액</strong>을 <strong>완충 용액(buffer solution)</strong>이라 합니다.
+    </p>
+    <p>
+      완충 용액이 작동하려면 용액 안에 <strong>들어온 강염기(\(\text{OH}^-\))를 잡아먹을 약산(\(\text{HA}\))</strong>과 <strong>들어온 강산(\(\text{H}_3\text{O}^+\))을 잡아먹을 그 짝염기(\(\text{A}^-\))</strong>가 <strong>비슷한 농도로 함께 공존</strong>해야 합니다.
+      (또는 약염기 \(\text{B}\) + 짝산 \(\text{BH}^+\) 염, 예: \(\text{NH}_3 / \text{NH}_4\text{Cl}\); 혹은 약산 과량에 강염기를 절반 정도 섞어 부분 중화시켜 만들 수도 있습니다!)
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 공식 유도 · 헨더슨-하셀발흐 식 (Henderson-Hasselbalch Equation)</strong>
+      약산 \(\text{HA}\)의 이온화 상수 \(K_a = \dfrac{[\text{H}_3\text{O}^+][\text{A}^-]}{[\text{HA}]}\)를 \([\text{H}_3\text{O}^+]\)에 대해 정리하면:
+      $$[\text{H}_3\text{O}^+] = K_a \frac{[\text{HA}]}{[\text{A}^-]}$$
+      양변에 \(-\log\)를 취하면 완충 용액의 만능 공식이 유도된다!
+      $$\text{pH} = \text{p}K_a + \log\frac{[\text{A}^-]}{[\text{HA}]} = \text{p}K_a + \log\frac{n_{\text{짝염기}}}{n_{\text{약산}}}$$
+      (약염기/짝산 완충 용액은 \(\text{pOH} = \text{p}K_b + \log\dfrac{[\text{BH}^+]}{[\text{B}]}\), 또는 \(\text{BH}^+\)의 \(\text{p}K_a = 14 - \text{p}K_b\)로 바로 계산!)
+      <ul>
+        <li><strong>부피 소거의 편리함</strong>: \([\text{A}^-]\)와 \([\text{HA}]\)가 같은 용액 속에 있으므로 부피 \(V\)가 약분되어 <strong>몰수비(\(n_{\text{A}^-} / n_{\text{HA}}\))</strong>를 그대로 넣어도 되며, 따라서 완충 용액을 적절히 물로 묽혀도 \(\text{pH}\)는 거의 변하지 않는다!</li>
+        <li><strong>최적 완충 조건과 완충 용량(buffer capacity)</strong>:
+          ① <strong>\([\text{A}^-] = [\text{HA}]\)일 때 \(\text{pH} = \text{p}K_a\)</strong>에서 산과 염기 양쪽 공격에 대한 완충 능력이 최대가 된다.
+          ② 유효 완충 범위는 일반적으로 <strong>\(\text{pH} = \text{p}K_a \pm 1\)</strong> (\(0.1 \le \frac{[\text{A}^-]}{[\text{HA}]} \le 10\))이다.
+          ③ 비율이 같더라도 절대 농도(\([\text{HA}], [\text{A}^-]\))가 높을수록 더 많은 강산·강염기를 버틸 수 있다(완충 용량 증가).</li>
+      </ul>
+    </div>
+
+    <p>
+      자연계에서 가장 정교한 완충 용액은 인간의 <strong>혈액 탄산-탄산수소 이온 완충계(\(\text{H}_2\text{CO}_3 / \text{HCO}_3^-\))</strong>입니다.
+      \(37^\circ\text{C}\) 혈장에서 \(\text{CO}_2(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{H}_2\text{CO}_3(aq) \rightleftharpoons \text{H}^+(aq) + \text{HCO}_3^-(aq)\)의 겉보기 \(\text{p}K_{a1} \approx 6.1\)이므로, 정상 동맥혈 \(\text{pH} = 7.4\)를 헨더슨-하셀발흐 식에 대입하면:
+      $$\log\frac{[\text{HCO}_3^-]}{[\text{H}_2\text{CO}_3]} = 7.4 - 6.1 = 1.3 \implies \frac{[\text{HCO}_3^-]}{[\text{H}_2\text{CO}_3]} \approx 20 : 1$$
+      언뜻 보면 \(\text{p}K_a \pm 1\) 경계를 살짝 벗어난 \(20 : 1\) 비율이 불리해 보이지만, 여기에는 두 가지 놀라운 생리학적 비밀이 숨어 있습니다:
+      ① 인체 대사(세포 호흡·젖산·케톤산)는 염기보다 <strong>산을 압도적으로 많이 생산</strong>하므로 산을 중화할 염기 저장고(\(\text{HCO}_3^-\))를 20배나 넉넉히 비축해 둔 것이며,
+      ② 혈액은 닫힌 비커가 아니라 <strong>폐(호흡으로 \(\text{CO}_2\) 농도를 수 초 내에 실시간 배출 조절!)</strong>와 <strong>신장(오줌으로 \(\text{HCO}_3^-\)와 \(\text{H}^+\) 배설 조절!)</strong>에 연결된 <strong>열린 생체 평형계</strong>이기 때문입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 325" width="760" height="325" role="img" aria-label="혈액 탄산 완충계의 르샤틀리에 평형 이동 및 폐와 신장에 의한 항상성 조절 도해">
+        <defs>
+          <marker id="arr-b4" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#334155" />
+          </marker>
+          <marker id="arr-b4-red" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#dc2626" />
+          </marker>
+          <marker id="arr-b4-blue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#2563eb" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="325" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">혈액 탄산 완충계 (pH 7.35 ~ 7.45)의 르샤틀리에 평형 이동과 폐 · 신장 조절</text>
+
+        <!-- Central Equilibrium Banner -->
+        <rect x="24" y="102" width="712" height="68" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+
+        <!-- Node 1: CO2(g) in Lungs -->
+        <rect x="38" y="114" width="128" height="44" rx="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.4" />
+        <text x="102" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">CO₂(g) [폐]</text>
+        <text x="102" y="150" text-anchor="middle" font-size="10" fill="#0284c7">호흡 속도로 즉각 조절</text>
+
+        <!-- Double arrow 1 -->
+        <text x="188" y="141" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">⇌</text>
+
+        <!-- Node 2: CO2(aq) + H2O -->
+        <rect x="210" y="114" width="142" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4" />
+        <text x="281" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">CO₂(aq) + H₂O(l)</text>
+        <text x="281" y="150" text-anchor="middle" font-size="9.5" fill="#475569">탄산탈수효소 촉매</text>
+
+        <!-- Double arrow 2 -->
+        <text x="374" y="141" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">⇌</text>
+
+        <!-- Node 3: H2CO3 -->
+        <rect x="396" y="114" width="122" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+        <text x="457" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">H₂CO₃(aq)</text>
+        <text x="457" y="150" text-anchor="middle" font-size="10" fill="#b45309">약산 (비율 1)</text>
+
+        <!-- Double arrow 3 -->
+        <text x="540" y="141" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">⇌</text>
+
+        <!-- Node 4: H+ + HCO3- -->
+        <rect x="562" y="114" width="160" height="44" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.4" />
+        <text x="642" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">H⁺(aq) + HCO₃⁻(aq)</text>
+        <text x="642" y="150" text-anchor="middle" font-size="10" fill="#15803d">짝염기 (비율 20 · 신장 조절)</text>
+
+        <!-- TOP PATHWAY: Acid stress (Acidosis defense) -->
+        <rect x="24" y="40" width="712" height="46" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+        <text x="38" y="59" font-size="11.5" font-weight="700" fill="#b91c1c">① 산 증가 (격렬한 운동 → 젖산 · H⁺ 유입, 산증 위험)</text>
+        <text x="38" y="76" font-size="10.5" fill="#7f1d1d">
+          HCO₃⁻가 H⁺ 흡수 → <tspan font-weight="700" fill="#dc2626">← 역반응(왼쪽)으로 평형 이동!</tspan> → CO₂ 생성 → 호흡 가빠짐(폐로 CO₂ 신속 배출) → pH 7.4 회복
+        </text>
+        <!-- Red leftward shift arrow between top box and center -->
+        <line x1="600" y1="95" x2="145" y2="95" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-b4-red)" />
+        <text x="372" y="92" text-anchor="middle" font-size="9.8" font-weight="700" fill="#dc2626">H⁺ 유입 시 왼쪽(←) 이동 · CO₂ 날숨 배출 증가</text>
+
+        <!-- BOTTOM PATHWAY: Base stress / Hyperventilation -->
+        <line x1="145" y1="181" x2="600" y2="181" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-b4-blue)" />
+        <text x="372" y="194" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d4ed8">OH⁻ 유입(H⁺ 소모) 시 오른쪽(→) 이동 · H₂CO₃ 해리로 H⁺ 보충</text>
+
+        <rect x="24" y="202" width="350" height="60" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="36" y="220" font-size="11.5" font-weight="700" fill="#1d4ed8">② 염기 증가 (OH⁻ 유입, 알칼리증 방어)</text>
+        <text x="36" y="237" font-size="10.2" fill="#1e3a8a">OH⁻가 H⁺ 소모 → <tspan font-weight="700">→ 정반응(오른쪽)</tspan> 이동</text>
+        <text x="36" y="253" font-size="10.2" fill="#1e3a8a">H₂CO₃가 해리해 H⁺ 보충 + 호흡 둔화(CO₂ 보존)</text>
+
+        <rect x="386" y="202" width="350" height="60" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2" />
+        <text x="398" y="220" font-size="11.5" font-weight="700" fill="#6d28d9">③ 과호흡 증후군 (호흡성 알칼리증)</text>
+        <text x="398" y="237" font-size="10.2" fill="#4c1d95">CO₂ 과다 배출 → 왼쪽(←) 이동으로 H⁺ 고갈 (pH &gt; 7.45)</text>
+        <text x="398" y="253" font-size="10.2" fill="#4c1d95">처치: 종이봉투 호흡으로 CO₂ 재흡입 → 오른쪽(→) 복구!</text>
+
+        <!-- Bottom Formula Bar -->
+        <rect x="24" y="274" width="712" height="38" rx="6" fill="#0f172a" />
+        <text x="380" y="298" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">
+          헨더슨-하셀발흐 적용 (37°C):  pH = 6.1 + log([HCO₃⁻] / [H₂CO₃]) = 6.1 + log(20 / 1) ≈ 7.40
+        </text>
+      </svg>
+      <div class="caption">혈액 탄산 완충계(\(\text{H}_2\text{CO}_3 / \text{HCO}_3^-\))의 르샤틀리에 평형 이동 및 폐·신장 연동 항상성</div>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 9 · 완충 용액 vs 순수한 물에 강산(\(\text{HCl}\))을 가했을 때의 \(\text{pH}\) 변화 비교</strong>
+      \(25^\circ\text{C}\)에서 \(0.10\text{ M CH}_3\text{COOH}\)과 \(0.10\text{ M CH}_3\text{COONa}\)가 혼합된 완충 용액 \(1.0\text{ L}\)(\(\text{p}K_a = 4.74\))에 강산 \(\text{HCl}\) \(0.010\text{ mol}\)을 첨가하였다(부피 변화 무시). 완충 용액과 순수한 물 \(1.0\text{ L}\)의 \(\text{pH}\) 변화를 비교하라. (단, \(\log(9/11) = -0.09\))
+      <ol>
+        <li><strong>완충 용액의 초기 \(\text{pH}\)</strong>:
+          $$\text{pH}_0 = \text{p}K_a + \log\frac{0.10}{0.10} = 4.74 + 0 = \mathbf{4.74}$$</li>
+        <li><strong>\(\text{HCl}\) \(0.010\text{ mol}\) 첨가 후 양적 반응 (강산이 짝염기와 100% 반응!)</strong>:
+          \(\text{CH}_3\text{COO}^- + \text{H}_3\text{O}^+ \to \text{CH}_3\text{COOH} + \text{H}_2\text{O}\)
+          <ul>
+            <li>남은 짝염기: \(n(\text{CH}_3\text{COO}^-) = 0.100 - 0.010 = 0.090\text{ mol}\)</li>
+            <li>늘어난 약산: \(n(\text{CH}_3\text{COOH}) = 0.100 + 0.010 = 0.110\text{ mol}\)</li>
+          </ul>
+          $$\text{pH} = 4.74 + \log\frac{0.090}{0.110} = 4.74 - 0.09 = \mathbf{4.65} \quad (\Delta\text{pH} = \mathbf{-0.09})$$</li>
+        <li><strong>순수한 물 \(1.0\text{ L}\)에 같은 \(\text{HCl}\) \(0.010\text{ mol}\) 첨가 시</strong>:
+          \([\text{H}_3\text{O}^+] = 0.010\text{ M} \implies \text{pH} = -\log(10^{-2}) = \mathbf{2.00}\) (\(\Delta\text{pH} = 2.00 - 7.00 = \mathbf{-5.00}\)).</li>
+        <li><strong>결론</strong>: 완충 용액은 순수한 물보다 \(\text{pH}\) 변동 폭을 <strong>50분의 1 이하</strong>로 억제하였다!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 약산 이온화 평형, 염의 가수분해와 완충 용액</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "같은 \(0.1\text{ M}\)인데 염산(\(\text{HCl}\))은 \(\text{pH} = 1\)이고 아세트산(\(\text{CH}_3\text{COOH}\))은 \(\text{pH} = 2.87\)입니다. 두 산을 각각 \(0.1\text{ M NaOH}\)로 완전히 중화할 때 필요한 \(\text{NaOH}\) 부피도 염산이 더 클까요?"
+          ② "아세트산 나트륨(\(\text{CH}_3\text{COONa}\)) 분자식에는 \(\text{OH}\)가 눈을 씻고 찾아봐도 없는데, 물에 녹이면 왜 BTB 용액이 파란색(염기성)으로 변할까요?"
+          ③ "격렬하게 달리기를 해서 근육에서 젖산이 쏟아져 나오면 숨이 헐떡거리며 빨라집니다. 단순히 산소가 모자라서만 숨을 빨리 쉬는 걸까요, 아니면 혈액 \(\text{pH}\)를 지키기 위한 화학 평형 조절일까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"약산은 강산보다 \(\text{H}^+\)가 적으므로 중화하는 데 필요한 강염기(\(\text{NaOH}\)) 양도 적다"</em> → <strong>최악의 단골 오개념!</strong> \(\text{NaOH}\)가 소량의 \(\text{H}_3\text{O}^+\)를 제거하는 즉시 르샤틀리에 원리에 따라 남은 \(\text{CH}_3\text{COOH}\) 분자가 끝까지 추가 이온화되므로, <strong>같은 몰수의 일가 산이라면 강산이든 약산이든 당량점까지의 \(\text{NaOH}\) 부피는 정확히 같다!</strong>
+          ② <em>"완충 용액은 \(\text{pH}\)가 무조건 7 근처로 고정되는 용액이다"</em> → 완충 용액의 \(\text{pH}\)는 7이 아니라 <strong>선택한 약산의 \(\text{p}K_a\) 근처</strong>로 고정됩니다! 아세트산 완충계는 \(\text{pH} \approx 4.74\)(산성 완충!), 암모니아 완충계는 \(\text{pH} \approx 9.25\)(염기성 완충!)로 유지됨을 명시합니다.
+          ③ <em>"약산을 물로 묽히면 이온화도(\(\alpha\))가 줄어든다"</em> → \(\alpha \approx \sqrt{K_a / C}\) 공식과 반응물(1개) → 생성물(2개) 입자 수 증가를 연결해, 부피가 늘어날수록 입자 수가 많아지는 쪽(이온화 방향)으로 평형이 이동함을 직관적으로 증명합니다.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          완충 용액은 <strong>'충격 흡수 댐퍼(쇼크 업소버)가 양쪽에 달린 저수지'</strong> 또는 <strong>'강산(\(\text{H}^+\)) 방패(\(\text{A}^-\))와 강염기(\(\text{OH}^-\)) 방패(\(\text{HA}\))를 양손에 쥔 수문장'</strong>으로 비유합니다. 한쪽 방패만 있으면 반대편 공격에 무너집니다!
+          실험 흐름: \(0.1\text{ M HCl}\), \(\text{CH}_3\text{COOH}\), \(\text{NaCl}\), \(\text{NH}_4\text{Cl}\), \(\text{CH}_3\text{COONa}\)의 \(\text{pH}\) 미터 측정(가수분해 실측!) → 증류수 vs 아세트산 완충 용액에 \(0.1\text{ M HCl}\)/\(\text{NaOH}\) 한 방울씩 떨어뜨리며 \(\text{pH}\) 변화 비교 그래프 실시간 플로팅.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          생명과학Ⅱ·생화학의 <strong>아미노산 양쪽성 이온과 등전점(\(\text{pI}\))</strong>, 인체 호흡·배설계의 산-염기 항상성과 직결되며, 바로 다음 절의 <strong>약산-강염기 중화 적정 곡선</strong>에서 완충 영역과 당량점(\(\text{pH} &gt; 7\)) 계산으로 완벽히 합쳐집니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          서술형·계산 문제에서 ① <strong>완충 용액에 강산/강염기를 넣을 때 먼저 화학량론적(100% 중화) 몰수 변화를 계산한 뒤, 그 결과를 헨더슨-하셀발흐 식에 대입하는 2단계 절차</strong>를 반드시 훈련해야 하며, ② 염의 가수분해 반응식에서 <strong>구경꾼 이온(\(\text{Na}^+, \text{Cl}^-\))을 빼고 알짜 이온 반응식만 쓰는 연습</strong>을 시켜야 감점을 막을 수 있습니다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>산-염기 중화 적정 곡선: 강산-강염기 vs 약산-강염기</h2>
+
+    <p>
+      일정한 부피의 산 수용액에 염기 표준 용액을 조금씩 가하면서 \(\text{pH}\) 변화를 기록한 그래프를 <strong>적정 곡선(titration curve)</strong>이라 합니다.
+      강산(\(\text{HCl}\))을 강염기(\(\text{NaOH}\))로 적정할 때와 약산(\(\text{CH}_3\text{COOH}\))을 강염기(\(\text{NaOH}\))로 적정할 때를 같은 좌표계에 겹쳐 그리면, <strong>네 개의 특징적 영역</strong>에서 극명한 차이가 드러납니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>강산-강염기(\(\text{HCl} + \text{NaOH}\)) vs 약산-강염기(\(\text{CH}_3\text{COOH} + \text{NaOH}\)) 적정 곡선 정밀 비교</caption>
+      <thead>
+        <tr>
+          <th>적정 구간</th>
+          <th>강산 + 강염기 (\(\text{HCl} + \text{NaOH}\))</th>
+          <th>약산 + 강염기 (\(\text{CH}_3\text{COOH} + \text{NaOH}\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 시작점 (\(V = 0\))</strong></td>
+          <td>완전 이온화 → 매우 낮은 초기 \(\text{pH}\)<br>(예: \(0.10\text{ M} \Rightarrow \text{pH} = 1.00\))</td>
+          <td>부분 이온화(\([\text{H}_3\text{O}^+] \approx \sqrt{K_a C}\)) → 더 높은 초기 \(\text{pH}\)<br>(예: \(0.10\text{ M} \Rightarrow \text{pH} = 2.87\))</td>
+        </tr>
+        <tr>
+          <td><strong>② 완충 영역 (\(0 &lt; V &lt; V_{\text{eq}}\))</strong></td>
+          <td>완충 효과 없음, 남은 강산 희석으로 완만히 상승</td>
+          <td>초반 소폭 급상승 후 <strong>\(\text{HA}/\text{A}^-\) 완충 영역</strong> 형성!<br><strong>반당량점(\(V = \frac{1}{2}V_{\text{eq}}\)): \([\text{HA}] = [\text{A}^-] \implies \text{pH} = \text{p}K_a\)!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>③ 당량점 (\(V = V_{\text{eq}}\))</strong></td>
+          <td>생성 염(\(\text{NaCl}\)) 가수분해 없음 → <strong>\(\text{pH} = 7.00\)</strong><br>수직 급변 구간 매우 넓음(\(\text{pH}\; 4 \sim 10\))</td>
+          <td>짝염기(\(\text{CH}_3\text{COO}^-\)) 가수분해 → <strong>\(\text{pH} &gt; 7\)</strong> (예: \(8.72\))<br>수직 급변 구간이 좁고 염기성 쪽으로 치우침(\(\text{pH}\; 7 \sim 10\))</td>
+        </tr>
+        <tr>
+          <td><strong>④ 당량점 이후 (\(V &gt; V_{\text{eq}}\))</strong></td>
+          <td>과량의 강염기(\(\text{OH}^-\))가 지배</td>
+          <td>과량의 강염기(\(\text{OH}^-\))가 지배 → <strong>강산 곡선과 완전히 합류!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>적합한 지시약</strong></td>
+          <td>메틸 오렌지(\(3.1 \sim 4.4\)), BTB(\(6.0 \sim 7.6\)), 페놀프탈레인(\(8.2 \sim 10.0\)) <strong>모두 가능</strong></td>
+          <td><strong>페놀프탈레인(\(8.2 \sim 10.0\)) 적합!</strong><br>(메틸 오렌지는 완충 영역에서 미리 변색되어 <strong>사용 불가!</strong>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      대칭적으로 <strong>약염기(\(\text{NH}_3\))를 강산(\(\text{HCl}\))으로 적정</strong>하면 반당량점에서 \(\text{pOH} = \text{p}K_b\)(\(\text{pH} = 14 - \text{p}K_b = 9.25\))가 되고, 당량점에서는 생성된 짝산 \(\text{NH}_4^+\)의 가수분해 때문에 <strong>당량점 \(\text{pH} &lt; 7\)</strong>(약 \(5.28\))이 되므로 <strong>메틸 레드 또는 메틸 오렌지</strong>가 적합한 지시약이 됩니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 365" width="760" height="365" role="img" aria-label="강산-강염기(HCl+NaOH)와 약산-강염기(CH3COOH+NaOH) 중화 적정 곡선 비교">
+        <defs>
+          <marker id="arr-t5" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#334155" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="365" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#0f172a">강산-강염기(HCl) vs 약산-강염기(CH₃COOH) 적정 곡선 (0.10 M 산 25.0 mL + 0.10 M NaOH)</text>
+
+        <!-- Plot area: x=75..515 (0 to 40 mL -> 11px/mL, 25mL = 350, 12.5mL = 212.5); y=318 (pH 0) to 52 (pH 14) -> 19px per pH unit -->
+        <!-- Indicator bands -->
+        <!-- Phenolphthalein pH 8.2..10.0 -> y = 318 - 10*19 = 128 to 318 - 8.2*19 = 162.2 -->
+        <rect x="75" y="128" width="440" height="34.2" fill="#fce7f3" opacity="0.85" />
+        <text x="510" y="148" text-anchor="end" font-size="10" font-weight="700" fill="#be185d">페놀프탈레인 변색 (8.2~10.0)</text>
+
+        <!-- Methyl Orange pH 3.1..4.4 -> y = 318 - 4.4*19 = 234.4 to 318 - 3.1*19 = 259.1 -->
+        <rect x="75" y="234.4" width="440" height="24.7" fill="#ffedd5" opacity="0.85" />
+        <text x="510" y="250" text-anchor="end" font-size="10" font-weight="700" fill="#c2410c">메틸 오렌지 변색 (3.1~4.4)</text>
+
+        <!-- Buffer zone highlight (V=4..21 mL -> x=119..306) -->
+        <rect x="119" y="196" width="187" height="46" rx="6" fill="#dbeafe" opacity="0.45" stroke="#60a5fa" stroke-dasharray="4 3" />
+        <text x="212" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">완충 영역 (pKₐ ± 1)</text>
+
+        <!-- Grid lines -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="75" y1="185" x2="515" y2="185" stroke="#94a3b8" stroke-dasharray="4 4" /> <!-- pH 7 -->
+          <line x1="212.5" y1="52" x2="212.5" y2="318" stroke="#93c5fd" stroke-dasharray="3 3" /> <!-- 12.5 mL -->
+          <line x1="350" y1="52" x2="350" y2="318" stroke="#94a3b8" stroke-dasharray="4 4" /> <!-- 25.0 mL -->
+        </g>
+
+        <!-- Axes -->
+        <line x1="75" y1="324" x2="75" y2="44" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-t5)" />
+        <line x1="69" y1="318" x2="526" y2="318" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-t5)" />
+
+        <!-- Y-axis ticks (pH 0, 2, 4, 7, 10, 12, 14) -->
+        <g font-size="10.5" fill="#475569" text-anchor="end">
+          <text x="67" y="56">14</text>
+          <text x="67" y="94">12</text>
+          <text x="67" y="132">10</text>
+          <text x="67" y="156" font-weight="700" fill="#2563eb">8.72</text>
+          <text x="67" y="189" font-weight="700" fill="#0f172a">7.0</text>
+          <text x="67" y="232" font-weight="700" fill="#1d4ed8">4.74</text>
+          <text x="67" y="267">2.87</text>
+          <text x="67" y="303">1.0</text>
+          <text x="67" y="322">0</text>
+        </g>
+        <text x="26" y="185" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle" transform="rotate(-90 26 185)">pH</text>
+
+        <!-- X-axis ticks (0, 12.5, 25.0, 35) -->
+        <g font-size="10.5" fill="#475569" text-anchor="middle">
+          <text x="75" y="335">0</text>
+          <text x="212.5" y="335" font-weight="700" fill="#1d4ed8">12.5 mL</text>
+          <text x="212.5" y="349" font-size="9.5" fill="#1d4ed8">(반당량점)</text>
+          <text x="350" y="335" font-weight="700" fill="#0f172a">25.0 mL</text>
+          <text x="350" y="349" font-size="9.5" fill="#0f172a">(당량점)</text>
+          <text x="460" y="335">35.0 mL</text>
+          <text x="505" y="352" font-size="10.5" font-weight="700" fill="#1e293b">가한 NaOH 부피</text>
+        </g>
+
+        <!-- Strong Acid + Strong Base Curve (HCl + NaOH, dashed slate/red) -->
+        <!-- Points (mL, pH) -> (x=75+11*V, y=318-19*pH):
+             (0,1.0)->(75,299), (10,1.37)->(185,292), (20,1.95)->(295,281), (24,2.69)->(339,266.9),
+             (24.9,3.70)->(348.9,247.7), (25.0,7.0)->(350,185), (25.1,10.3)->(351.1,122.3),
+             (26,11.3)->(361,103.3), (30,11.96)->(405,90.8), (38,12.31)->(493,84.1) -->
+        <path d="M 75 299 C 160 294, 250 288, 305 278 C 336 272, 347 262, 349 235 L 350 185 L 351 124 C 354 105, 370 95, 405 90.8 C 440 86.5, 470 85, 505 83"
+              fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 4" />
+
+        <!-- Weak Acid + Strong Base Curve (CH3COOH + NaOH, solid blue) -->
+        <!-- Points:
+             (0,2.87)->(75,263.5), (2.5,3.79)->(102.5,246), (5,4.14)->(130,239.3), (12.5,4.74)->(212.5,227.9),
+             (20,5.34)->(295,216.5), (24,6.12)->(339,201.7), (24.8,6.83)->(347.8,188.2),
+             (25.0,8.72)->(350,152.3), (25.2,10.6)->(352.2,116.6), (26,11.3)->(361,103.3), (30,11.96)->(405,90.8), (38,12.31)->(493,84.1) -->
+        <path d="M 75 263.5 C 88 248, 108 242, 140 237 C 180 231, 245 224, 295 216.5 C 330 210, 346 202, 349 175 L 350 152.3 L 352 118 C 356 105, 372 95, 405 90.8 C 440 86.5, 470 85, 505 83"
+              fill="none" stroke="#2563eb" stroke-width="2.8" />
+
+        <!-- Key dots -->
+        <!-- Half-equivalence point -->
+        <circle cx="212.5" cy="227.9" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />
+        <!-- Weak acid equivalence point (pH 8.72) -->
+        <circle cx="350" cy="152.3" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+        <!-- Strong acid equivalence point (pH 7.0) -->
+        <circle cx="350" cy="185" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+
+        <!-- Callout lines to right panel -->
+        <line x1="212.5" y1="227.9" x2="75" y2="227.9" stroke="#2563eb" stroke-width="1" stroke-dasharray="2 2" />
+        <line x1="350" y1="152.3" x2="75" y2="152.3" stroke="#2563eb" stroke-width="1" stroke-dasharray="2 2" />
+
+        <!-- Right Explanatory Panel -->
+        <rect x="536" y="44" width="208" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+        <text x="640" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">적정 곡선 핵심 체크포인트</text>
+
+        <!-- Legend -->
+        <line x1="550" y1="84" x2="582" y2="84" stroke="#2563eb" stroke-width="2.8" />
+        <text x="588" y="88" font-size="10.5" font-weight="700" fill="#1d4ed8">약산(CH₃COOH) + NaOH</text>
+        <line x1="550" y1="104" x2="582" y2="104" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 4" />
+        <text x="588" y="108" font-size="10.5" font-weight="700" fill="#dc2626">강산(HCl) + NaOH</text>
+
+        <!-- Point 1 -->
+        <rect x="548" y="122" width="184" height="58" rx="5" fill="#eff6ff" stroke="#93c5fd" />
+        <text x="556" y="139" font-size="10.8" font-weight="700" fill="#1e40af">① 반당량점 (12.5 mL)</text>
+        <text x="556" y="155" font-size="10" fill="#1e3a8a">[HA] = [A⁻] 공존 (최대 완충)</text>
+        <text x="556" y="170" font-size="10.5" font-weight="700" fill="#1d4ed8">pH = pKₐ = 4.74 (Kₐ 실측!)</text>
+
+        <!-- Point 2 -->
+        <rect x="548" y="190" width="184" height="68" rx="5" fill="#fdf2f8" stroke="#f9a8d4" />
+        <text x="556" y="207" font-size="10.8" font-weight="700" fill="#9d174d">② 당량점 (25.0 mL 동일!)</text>
+        <text x="556" y="223" font-size="10" fill="#831843">강산: pH = 7.00 (중성)</text>
+        <text x="556" y="238" font-size="10" font-weight="700" fill="#be185d">약산: pH = 8.72 &gt; 7 (염기성)</text>
+        <text x="556" y="252" font-size="9.3" fill="#831843">→ CH₃COO⁻ 가수분해 · 페놀프탈레인</text>
+
+        <!-- Point 3 -->
+        <rect x="548" y="268" width="184" height="60" rx="5" fill="#f1f5f9" stroke="#cbd5e1" />
+        <text x="556" y="285" font-size="10.8" font-weight="700" fill="#334155">③ 당량점 이후 (&gt; 25 mL)</text>
+        <text x="556" y="301" font-size="10" fill="#475569">과량의 강염기 NaOH가 지배</text>
+        <text x="556" y="316" font-size="10" fill="#475569">→ 두 곡선이 하나로 합류!</text>
+      </svg>
+      <div class="caption">\(0.10\text{ M}\) 강산(\(\text{HCl}\)) vs 약산(\(\text{CH}_3\text{COOH}\)) \(25.0\text{ mL}\)의 \(0.10\text{ M NaOH}\) 적정 곡선과 지시약 변색 범위</div>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 10 · 약산-강염기 중화 적정 4개 핵심 지점의 \(\text{pH}\) 정량 계산</strong>
+      \(25^\circ\text{C}\)에서 \(0.100\text{ M CH}_3\text{COOH}\) (\(K_a = 1.8 \times 10^{-5},\; \text{p}K_a = 4.74\)) \(25.0\text{ mL}\) (\(2.50\text{ mmol}\))를 \(0.100\text{ M NaOH}\) 표준 용액으로 적정할 때, 가한 \(\text{NaOH}\) 부피별 \(\text{pH}\)를 구하라.
+      <ol>
+        <li><strong>\(V = 0\text{ mL}\) (시작점 — 순수 약산 평형)</strong>:
+          예제 7과 동일하게 \([\text{H}_3\text{O}^+] = \sqrt{1.8 \times 10^{-5} \times 0.100} = 1.34 \times 10^{-3}\text{ M} \implies \text{pH} = \mathbf{2.87}\).</li>
+        <li><strong>\(V = 12.5\text{ mL}\) (반당량점 — 최대 완충 지점)</strong>:
+          가한 \(\text{OH}^- = 1.25\text{ mmol}\) → 남은 \(\text{HA} = 1.25\text{ mmol}\), 생성된 \(\text{A}^- = 1.25\text{ mmol}\).
+          $$\text{pH} = \text{p}K_a + \log\frac{1.25}{1.25} = \mathbf{4.74}$$</li>
+        <li><strong>\(V = 25.0\text{ mL}\) (당량점 — 생성 염의 가수분해! 부피 희석 주의!)</strong>:
+          \(\text{HA}\)가 모두 \(\text{A}^-\) \(2.50\text{ mmol}\)로 전환되었고, <strong>전체 용액 부피는 \(25.0 + 25.0 = 50.0\text{ mL}\)로 2배가 되었다!</strong>
+          $$[\text{CH}_3\text{COO}^-] = \frac{2.50\text{ mmol}}{50.0\text{ mL}} = 0.0500\text{ M}$$
+          \(K_b = \frac{1.0 \times 10^{-14}}{1.8 \times 10^{-5}} = 5.56 \times 10^{-10}\)이므로:
+          $$[\text{OH}^-] = \sqrt{(5.56 \times 10^{-10})(0.0500)} = 5.27 \times 10^{-6}\text{ M} \implies \text{pOH} = 5.28 \implies \text{pH} = \mathbf{8.72}$$</li>
+        <li><strong>\(V = 30.0\text{ mL}\) (당량점 이후 — 과량 강염기 지배)</strong>:
+          남은 과량 \(\text{OH}^- = (30.0 - 25.0)\text{ mL} \times 0.100\text{ M} = 0.50\text{ mmol}\), 전체 부피 \(= 55.0\text{ mL}\).
+          $$[\text{OH}^-] = \frac{0.50\text{ mmol}}{55.0\text{ mL}} = 9.09 \times 10^{-3}\text{ M} \implies \text{pOH} = 2.04 \implies \text{pH} = \mathbf{11.96}$$</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 산-염기 적정 곡선 4단계 해부, 반당량점 및 지시약 선택</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "식초 속 아세트산을 \(\text{NaOH}\)로 적정해 종말점을 찾으려는데, 실험실에 메틸 오렌지와 페놀프탈레인 두 가지 지시약이 있습니다. 아무거나 넣어도 정확한 당량점을 찾을 수 있을까요?"
+          ② "미지의 약산이 어떤 산인지(\(K_a\) 값)를 알아내려면, 적정 곡선에서 단 하나의 특별한 지점만 읽으면 됩니다. 그 '황금 지점'은 어디일까요?"
+          ③ "당량점에서는 분명히 산과 염기가 1:1로 정확히 반응해 중화가 끝났는데, 왜 \(\text{pH}\) 미터 숫자는 \(7.0\)이 아니라 \(8.72\)를 가리킬까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"당량점은 언제나 \(\text{pH} = 7\)이다"</em> → <strong>'당량점 = 화학량론적 완전 중화 지점'</strong>이지 '중성(\(\text{pH} = 7\)) 지점'이 아님을 분명히 구분합니다! 강산+강염기만 \(\text{pH} = 7\)이고, 약산+강염기는 \(\text{pH} &gt; 7\), 약염기+강산은 \(\text{pH} &lt; 7\)입니다.
+          ② <em>"당량점 \(\text{pH}\) 계산 시 생성된 짝염기 농도를 초기 산 농도(\(0.100\text{ M}\)) 그대로 대입한다"</em> → <strong>부피 합산 누락 실수!</strong> \(25\text{ mL}\) 산 + \(25\text{ mL}\) 염기가 섞여 전체 부피가 \(50\text{ mL}\)가 되므로 짝염기 농도가 <strong>절반(\(0.050\text{ M}\))</strong>으로 희석됨을 반드시 짚어 줍니다. (예제 8의 \(8.87\)과 예제 10 당량점의 \(8.72\) 차이를 비교해 주면 절대 잊지 않습니다!)
+          ③ <em>"지시약은 당량점 \(\text{pH}\)와 정확히 0.1 단위까지 일치해야만 쓸 수 있다"</em> → 강산+강염기 적정에서는 당량점 전후 단 한 방울(\(0.05\text{ mL}\))로 \(\text{pH}\)가 \(4\)에서 \(10\)까지 수직 급변하므로 변색 구간이 그 수직 절벽 안에 들어오기만 하면 메틸 오렌지·BTB·페놀프탈레인 모두 오차가 \(0.1\%\) 미만으로 정확합니다.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          적정 곡선 4구간을 <strong>'화학종의 주연 배우 교체 드라마'</strong>로 판서합니다:
+          ① \(V=0\): 약산 \(\text{HA}\) 단독 주연(\(\sqrt{K_a C}\)) →
+          ② \(0 &lt; V &lt; V_{\text{eq}}\): \(\text{HA}\) + \(\text{A}^-\) 공동 주연(완충, 헨더슨 식! \(V = \frac{1}{2}V_{\text{eq}}\)에서 \(\text{pH} = \text{p}K_a\)) →
+          ③ \(V = V_{\text{eq}}\): 짝염기 \(\text{A}^-\) 단독 주연(가수분해 \(\sqrt{K_b C_{\text{희석}}}\)) →
+          ④ \(V &gt; V_{\text{eq}}\): 과량 \(\text{OH}^-\) 단독 주연!
+          이렇게 '각 지점에 누가 남아 있는가'만 확인하면 4가지 공식이 억지 암기가 아니라 필연적 선택으로 정리됩니다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          일반 선택 「화학」의 중화 적정(\(nMV = n'M'V'\))을 정밀하게 심화한 정점이며, 대학 분석화학의 <strong>다양성자산(\(\text{H}_2\text{CO}_3, \text{H}_3\text{PO}_4\)) 다단계 적정 곡선</strong>과 <strong>아미노산 적정 곡선</strong>으로 확장됩니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          지필·수행평가 핵심 변별 문항은 ① 그래프만 주고 <strong>초기 \(\text{pH}\)·반당량점 \(\text{pH}\)·당량점 부피·당량점 \(\text{pH}\)를 읽어 미지 산의 몰 농도와 \(K_a\) 역산하기</strong>, ② <strong>적정 구간별 수용액 속 이온 농도 대소 비교</strong>(예: 반당량점에서 \([\text{Na}^+] \approx [\text{CH}_3\text{COO}^-] \approx [\text{CH}_3\text{COOH}] \gg [\text{H}_3\text{O}^+] &gt; [\text{OH}^-]\), 당량점에서 \([\text{Na}^+] &gt; [\text{CH}_3\text{COO}^-] \gg [\text{OH}^-] &gt; [\text{H}_3\text{O}^+]\)!)입니다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 대단원 4: 전기화학 정량 분석 -->
+    <!-- ===================================================================== -->
+    <h1>전기화학 정량 분석: 전극 전위와 패러데이 법칙</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · 전기화학 출발점</span>
+      <ul>
+        <li><strong>통합과학2 · 일반 선택 「화학」</strong>: <a href="../integrated2/chemistry.html">산화·환원 반응</a>(전자 잃음 = 산화, 전자 얻음 = 환원), 산화수 규칙, 산화·환원 반응식 계수 맞추기(반쪽 반응법).</li>
+        <li><strong>2단원 연계</strong>: 깁스 자유 에너지 \(\Delta G = \Delta G^\circ + RT\ln Q\) 및 자발성 판정(\(\Delta G &lt; 0\)), 물리학 기초 전하량 \(Q = It\) 및 전기 일 \(W = qV\).</li>
+      </ul>
+    </div>
+
+    <h2>갈바니(볼타) 전지와 표준 환원 전위(\(E^\circ\))</h2>
+
+    <p>
+      <strong>전기화학(electrochemistry)</strong>은 화학 에너지와 전기 에너지 사이의 상호 전환을 다루는 분야로, 크게 두 장치로 나뉩니다.
+      ① <strong>갈바니 전지(화학 전지, Galvanic/Voltaic cell)</strong>는 자발적 산화-환원 반응(\(\Delta G &lt; 0\))에서 나오는 에너지를 외부 도선의 전류로 뽑아내는 장치(건전지·리튬이온전지 방전)이고,
+      ② <strong>전해 전지(전기분해 장치, Electrolytic cell)</strong>는 외부 전원으로 전기 에너지를 강제 공급하여 비자발적 산화-환원 반응(\(\Delta G &gt; 0\))을 일으키는 장치(물 전기분해·전기 도금·이차전지 충전)입니다.
+    </p>
+    <p>
+      두 장치에서 (+)극과 (-)극의 부호는 정반대로 바뀌지만, <strong>전극의 화학적 정의만큼은 절대 불변</strong>입니다:
+      <strong>산화 전극(Anode) = 언제나 산화가 일어나는 전극</strong>, <strong>환원 전극(Cathode) = 언제나 환원이 일어나는 전극</strong>!
+      전자는 갈바니 전지이든 전해 전지이든 <strong>외부 도선을 따라 항상 산화 전극(Anode)에서 환원 전극(Cathode)으로</strong> 이동합니다.
+    </p>
+    <p>
+      대표적인 <strong>다니엘 전지(Daniell cell)</strong>는 아연(\(\text{Zn}\)) 반쪽 전지와 구리(\(\text{Cu}\)) 반쪽 전지를 도선과 <strong>염다리(salt bridge, \(\text{KNO}_3\) 등 불활성 전해질)</strong>로 연결하여 구성합니다.
+      표기법은 왼쪽에 산화 전극, 가운데 이중선(\(\parallel\))은 염다리, 오른쪽에 환원 전극을 적는 국제 표준 전지 표기를 따릅니다:
+      $$\text{Zn}(s) \mid \text{Zn}^{2+}(1\text{ M}) \parallel \text{Cu}^{2+}(1\text{ M}) \mid \text{Cu}(s)$$
+      염다리가 없으면 산화 전극 쪽에는 \(\text{Zn}^{2+}\) 양이온이 쌓여 (+)전하를 띠고 환원 전극 쪽에는 \(\text{Cu}^{2+}\)가 소모되어 (-)전하를 띠므로 즉시 전류가 멈춥니다.
+      염다리 속 <strong>음이온(\(\text{NO}_3^-\))은 산화 전극 쪽으로, 양이온(\(\text{K}^+\))은 환원 전극 쪽으로</strong> 이동하여 두 반쪽 전지의 전기적 중성을 유지해 줍니다!
+    </p>
+    <p>
+      단일 반쪽 전지의 절대 전위는 측정할 수 없으므로, \(25^\circ\text{C}\)에서 \(1.0\text{ M H}^+(aq)\) 수용액과 \(1\text{ atm}\) 수소 기체(\(\text{H}_2\))가 백금(\(\text{Pt}\)) 전극 표면에서 평형을 이루는 <strong>표준 수소 전극(Standard Hydrogen Electrode, SHE)</strong>의 전위를 국제 기준으로 <strong>정확히 \(0.00\text{ V}\)</strong>로 정의합니다.
+      $$2\text{H}^+(aq, 1\text{ M}) + 2\text{e}^- \rightleftharpoons \text{H}_2(g, 1\text{ atm}), \qquad E^\circ \equiv 0.00\text{ V}$$
+      임의의 반쪽 전지를 SHE와 연결했을 때 측정되는 상대적인 환원 경향 값을 <strong>표준 환원 전위(\(E^\circ\), Standard Reduction Potential)</strong>라 합니다.
+    </p>
+
+    <table class="striped">
+      <caption>주요 반쪽 반응의 표준 환원 전위(\(E^\circ\), \(25^\circ\text{C}\), \(1\text{ M}\), \(1\text{ atm}\))</caption>
+      <thead>
+        <tr>
+          <th>환원 반쪽 반응식 (왼쪽: 산화제 · 오른쪽: 환원제)</th>
+          <th>\(E^\circ\) (\(\text{V}\))</th>
+          <th>화학적 경향성 해석</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(\text{F}_2(g) + 2\text{e}^- \to 2\text{F}^-(aq)\)</td>
+          <td>\(+2.87\)</td>
+          <td>최강의 산화제 (환원 경향 최대)</td>
+        </tr>
+        <tr>
+          <td>\(\text{Au}^{3+}(aq) + 3\text{e}^- \to \text{Au}(s)\)</td>
+          <td>\(+1.50\)</td>
+          <td>귀금속 (산화되기 매우 어려움)</td>
+        </tr>
+        <tr>
+          <td>\(\text{Cl}_2(g) + 2\text{e}^- \to 2\text{Cl}^-(aq)\)</td>
+          <td>\(+1.36\)</td>
+          <td>강한 산화제 (염수 전기분해 경합)</td>
+        </tr>
+        <tr>
+          <td>\(\text{O}_2(g) + 4\text{H}^+(aq) + 4\text{e}^- \to 2\text{H}_2\text{O}(l)\)</td>
+          <td>\(+1.23\)</td>
+          <td>산성 조건 산소 환원 (중성 \(\text{pH 7}\): \(+0.82\text{ V}\))</td>
+        </tr>
+        <tr>
+          <td>\(\text{Ag}^+(aq) + \text{e}^- \to \text{Ag}(s)\)</td>
+          <td>\(+0.80\)</td>
+          <td>구리보다 환원되기 쉬움</td>
+        </tr>
+        <tr>
+          <td>\(\text{Cu}^{2+}(aq) + 2\text{e}^- \to \text{Cu}(s)\)</td>
+          <td>\(+0.34\)</td>
+          <td>다니엘 전지 환원 전극(+), 묽은 염산과 반응 안 함</td>
+        </tr>
+        <tr>
+          <td><strong>\(2\text{H}^+(aq) + 2\text{e}^- \to \text{H}_2(g)\)</strong></td>
+          <td><strong>\(0.00\)</strong></td>
+          <td><strong>표준 수소 전극 (SHE 기준점)</strong></td>
+        </tr>
+        <tr>
+          <td>\(\text{Fe}^{2+}(aq) + 2\text{e}^- \to \text{Fe}(s)\)</td>
+          <td>\(-0.44\)</td>
+          <td>산과 반응해 \(\text{H}_2\) 기체 발생</td>
+        </tr>
+        <tr>
+          <td>\(\text{Zn}^{2+}(aq) + 2\text{e}^- \to \text{Zn}(s)\)</td>
+          <td>\(-0.76\)</td>
+          <td>다니엘 전지 산화 전극(-), 철의 음극화 보호(희생 양극)</td>
+        </tr>
+        <tr>
+          <td>\(2\text{H}_2\text{O}(l) + 2\text{e}^- \to \text{H}_2(g) + 2\text{OH}^-(aq)\)</td>
+          <td>\(-0.83\)</td>
+          <td>염기성 물 환원 (중성 \(\text{pH 7}\): \(-0.41\text{ V}\))</td>
+        </tr>
+        <tr>
+          <td>\(\text{Al}^{3+}(aq) + 3\text{e}^- \to \text{Al}(s)\)</td>
+          <td>\(-1.66\)</td>
+          <td>수용액 전기분해 불가 → 용융 제련(홀-에루 공정)</td>
+        </tr>
+        <tr>
+          <td>\(\text{Mg}^{2+}(aq) + 2\text{e}^- \to \text{Mg}(s)\)</td>
+          <td>\(-2.37\)</td>
+          <td>매우 강한 환원제</td>
+        </tr>
+        <tr>
+          <td>\(\text{Na}^+(aq) + \text{e}^- \to \text{Na}(s)\)</td>
+          <td>\(-2.71\)</td>
+          <td>물과 격렬히 반응 (수용액에서 환원 불가)</td>
+        </tr>
+        <tr>
+          <td>\(\text{Li}^+(aq) + \text{e}^- \to \text{Li}(s)\)</td>
+          <td>\(-3.04\)</td>
+          <td>최강의 환원제 (리튬이온전지 고전압 원천!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>표준 전지 전위(\(E^\circ_{\text{cell}}\))와 자발성 판정(\(\Delta G^\circ = -nFE^\circ\))</h2>
+
+    <p>
+      두 반쪽 전지를 연결하면 <strong>표준 환원 전위 \(E^\circ\)가 더 큰 쪽이 환원 전극(Cathode)</strong>이 되어 전자를 받아들이고, <strong>\(E^\circ\)가 더 작은 쪽이 산화 전극(Anode)</strong>이 되어 전자를 내놓습니다.
+      이때 표준 전지 기전력(\(E^\circ_{\text{cell}}\))은 두 전극의 표준 환원 전위 차이로 계산하며, \(E^\circ_{\text{cell}} &gt; 0\)이면 정반응이 자발적입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 표준 전지 전위, 깁스 자유 에너지 및 평형 상수의 삼각 대통합</strong>
+      $$E^\circ_{\text{cell}} = E^\circ_{\text{환원(cathode)}} - E^\circ_{\text{산화(anode)}}$$
+      $$\Delta G^\circ = -n F E^\circ_{\text{cell}} = -RT \ln K$$
+      $$E^\circ_{\text{cell}} = \frac{RT}{nF}\ln K = \frac{0.0592\text{ V}}{n}\log K \quad (25^\circ\text{C})$$
+      <ul>
+        <li><strong>\(n\)</strong>: 균형 잡힌 전체 산화-환원 반응식에서 이동하는 전자의 몰수 (\(\text{mol e}^-\)).</li>
+        <li><strong>\(F\) (패러데이 상수, Faraday constant)</strong>: 전자 \(1\text{ mol}\)이 지니는 총 전하량!
+          $$F = N_A \cdot e = (6.022 \times 10^{23}\text{ mol}^{-1})(1.602 \times 10^{-19}\text{ C}) \approx \mathbf{96{,}485\text{ C/mol e}^-}$$</li>
+        <li><strong>자발성 3중 동치 조건</strong>: <strong>\(E^\circ_{\text{cell}} &gt; 0 \iff \Delta G^\circ &lt; 0 \iff K &gt; 1\)</strong> (표준 상태에서 정반응 자발적!).</li>
+        <li><strong>심화 연결 — 네른스트 식(Nernst equation)</strong>: 비표준 농도(\(Q \neq 1\))에서 전지 전압은
+          $$E_{\text{cell}} = E^\circ_{\text{cell}} - \frac{0.0592}{n}\log Q \quad (25^\circ\text{C})$$
+          전지가 방전될수록 반응물이 소모되고 생성물이 늘어나 \(Q\)가 커지므로 \(E_{\text{cell}}\)이 점점 떨어지다가, 마침내 <strong>\(Q = K\)가 되면 \(E_{\text{cell}} = 0\text{ V}\)</strong>가 되어 전지가 완전히 방전(동적 평형 도달!)된다.</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>최빈출 함정 · 표준 환원 전위 \(E^\circ\)는 세기 성질(intensive property)이다!</strong>
+      반쪽 반응식의 계수를 \(2\)배, \(3\)배 하더라도 <strong>절대로 \(E^\circ\) 값에 \(2\)나 \(3\)을 곱하면 안 됩니다!</strong>
+      예를 들어 \(\text{Zn}(s) + 2\text{Ag}^+(aq) \to \text{Zn}^{2+}(aq) + 2\text{Ag}(s)\)에서 \(\text{Ag}^+ + \text{e}^- \to \text{Ag}\)에 \(2\)를 곱해 전자 수를 맞추더라도, \(E^\circ(\text{Ag}^+/\text{Ag})\)는 그대로 \(+0.80\text{ V}\)입니다.
+      전위(전압, \(\text{V} = \text{J/C}\))는 <strong>단위 전하당 에너지</strong>이므로 전자 몰수 \(n\)이 2배가 되면 전체 에너지(\(\Delta G^\circ = -nFE^\circ\))와 총 전하량(\(nF\))이 동시에 2배가 되어 그 비율인 \(E^\circ = -\Delta G^\circ / (nF)\)는 변하지 않기 때문입니다! (반면 반응식 방향을 뒤집어 산화 전위로 쓸 때만 부호를 반대로 바꿉니다.)
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 355" width="760" height="355" role="img" aria-label="표준 환원 전위(E°) 수직선과 다니엘 전지(Zn-Cu) 기전력 +1.10 V 및 전자·이온 이동 도해">
+        <defs>
+          <marker id="arr-c6" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#334155" />
+          </marker>
+          <marker id="arr-c6-red" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#dc2626" />
+          </marker>
+          <marker id="arr-c6-blue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#2563eb" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="355" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#0f172a">표준 환원 전위(E°) 수직선과 다니엘 전지(Zn-Cu)의 기전력 E°cell = +1.10 V</text>
+
+        <!-- LEFT PANEL: Vertical E° Ladder -->
+        <rect x="16" y="38" width="268" height="304" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+        <text x="150" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">표준 환원 전위 수직선 (E°, V)</text>
+
+        <!-- Vertical Axis: x=106, y=72 (+2.87V) to y=322 (-3.04V) -->
+        <line x1="106" y1="322" x2="106" y2="68" stroke="#334155" stroke-width="2" marker-end="url(#arr-c6)" />
+
+        <!-- Side Strength Arrows -->
+        <line x1="36" y1="160" x2="36" y2="82" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-c6-red)" />
+        <text x="36" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">환원↑</text>
+        <text x="36" y="176" text-anchor="middle" font-size="9" fill="#991b1b">산화제↑</text>
+
+        <line x1="36" y1="215" x2="36" y2="305" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-c6-blue)" />
+        <text x="36" y="320" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">산화↑</text>
+        <text x="36" y="206" text-anchor="middle" font-size="9" fill="#1e40af">환원제↑</text>
+
+        <!-- Ticks & Values (y = 195 - 40*E approximately, visually well-spaced) -->
+        <!-- F2 +2.87 -> y=84 -->
+        <line x1="100" y1="84" x2="112" y2="84" stroke="#334155" stroke-width="1.5" />
+        <text x="95" y="88" text-anchor="end" font-size="10" font-weight="700" fill="#dc2626">+2.87</text>
+        <text x="118" y="88" font-size="10.2" fill="#334155">F₂ / F⁻ (최강 산화제)</text>
+
+        <!-- Cl2 +1.36 -> y=114 -->
+        <line x1="100" y1="114" x2="112" y2="114" stroke="#334155" stroke-width="1.5" />
+        <text x="95" y="118" text-anchor="end" font-size="10" fill="#475569">+1.36</text>
+        <text x="118" y="118" font-size="10.2" fill="#334155">Cl₂ / Cl⁻</text>
+
+        <!-- Ag+ +0.80 -> y=140 -->
+        <line x1="100" y1="140" x2="112" y2="140" stroke="#334155" stroke-width="1.5" />
+        <text x="95" y="144" text-anchor="end" font-size="10" fill="#475569">+0.80</text>
+        <text x="118" y="144" font-size="10.2" fill="#334155">Ag⁺ / Ag</text>
+
+        <!-- Cu2+ +0.34 -> y=166 (HIGHLIGHTED!) -->
+        <rect x="114" y="155" width="160" height="21" rx="4" fill="#fee2e2" stroke="#fca5a5" />
+        <circle cx="106" cy="166" r="4.5" fill="#dc2626" />
+        <text x="95" y="170" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">+0.34</text>
+        <text x="120" y="169" font-size="10.5" font-weight="700" fill="#b91c1c">Cu²⁺ / Cu (환원극 +)</text>
+
+        <!-- SHE 0.00 -> y=194 -->
+        <line x1="98" y1="194" x2="114" y2="194" stroke="#0f172a" stroke-width="2" />
+        <text x="93" y="198" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">0.00</text>
+        <text x="118" y="198" font-size="10.5" font-weight="700" fill="#0f172a">2H⁺ / H₂ (SHE)</text>
+
+        <!-- Fe2+ -0.44 -> y=220 -->
+        <line x1="100" y1="220" x2="112" y2="220" stroke="#334155" stroke-width="1.5" />
+        <text x="95" y="224" text-anchor="end" font-size="10" fill="#475569">-0.44</text>
+        <text x="118" y="224" font-size="10.2" fill="#334155">Fe²⁺ / Fe</text>
+
+        <!-- Zn2+ -0.76 -> y=246 (HIGHLIGHTED!) -->
+        <rect x="114" y="235" width="160" height="21" rx="4" fill="#dbeafe" stroke="#93c5fd" />
+        <circle cx="106" cy="246" r="4.5" fill="#2563eb" />
+        <text x="95" y="250" text-anchor="end" font-size="10.5" font-weight="700" fill="#2563eb">-0.76</text>
+        <text x="120" y="249" font-size="10.5" font-weight="700" fill="#1d4ed8">Zn²⁺ / Zn (산화극 -)</text>
+
+        <!-- Span bracket for +1.10 V -->
+        <path d="M 272 166 L 278 166 L 278 246 L 272 246" fill="none" stroke="#0f172a" stroke-width="1.8" />
+        <rect x="198" y="207" width="76" height="19" rx="3" fill="#0f172a" />
+        <text x="236" y="220" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">ΔE° = 1.10V</text>
+
+        <!-- Na+ -2.71 -> y=282 -->
+        <line x1="100" y1="282" x2="112" y2="282" stroke="#334155" stroke-width="1.5" />
+        <text x="95" y="286" text-anchor="end" font-size="10" fill="#475569">-2.71</text>
+        <text x="118" y="286" font-size="10.2" fill="#334155">Na⁺ / Na</text>
+
+        <!-- Li+ -3.04 -> y=312 -->
+        <line x1="100" y1="312" x2="112" y2="312" stroke="#334155" stroke-width="1.5" />
+        <text x="95" y="316" text-anchor="end" font-size="10" font-weight="700" fill="#2563eb">-3.04</text>
+        <text x="118" y="316" font-size="10.2" fill="#334155">Li⁺ / Li (최강 환원제)</text>
+
+        <!-- RIGHT PANEL: Daniell Cell Diagram -->
+        <rect x="296" y="38" width="448" height="304" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+        <text x="520" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">다니엘 전지: Zn(s) | Zn²⁺(1 M) || Cu²⁺(1 M) | Cu(s)</text>
+
+        <!-- External wire & Voltmeter -->
+        <path d="M 380 142 L 380 86 L 496 86" fill="none" stroke="#1e293b" stroke-width="2.2" />
+        <path d="M 544 86 L 660 86 L 660 142" fill="none" stroke="#1e293b" stroke-width="2.2" />
+        <!-- Voltmeter circle -->
+        <circle cx="520" cy="86" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+        <text x="520" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">V</text>
+        <text x="520" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16a34a">+1.10 V</text>
+
+        <!-- Electron flow arrows -->
+        <line x1="400" y1="74" x2="466" y2="74" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-c6-blue)" />
+        <text x="433" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">e⁻ 이동 방향</text>
+        <line x1="572" y1="74" x2="638" y2="74" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-c6-blue)" />
+        <text x="605" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">e⁻ 이동</text>
+
+        <!-- Left Beaker (ZnSO4) -->
+        <rect x="318" y="168" width="150" height="106" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.8" />
+        <rect x="320" y="196" width="146" height="76" fill="#f1f5f9" />
+        <!-- Zn Electrode (Anode -) -->
+        <rect x="366" y="142" width="28" height="114" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="1.4" />
+        <text x="380" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Zn</text>
+        <rect x="316" y="114" width="114" height="22" rx="4" fill="#dbeafe" stroke="#93c5fd" />
+        <text x="373" y="129" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">(-) 산화 전극 (Anode)</text>
+
+        <!-- Zn dissolution arrow -->
+        <line x1="396" y1="224" x2="424" y2="236" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-c6-blue)" />
+        <text x="442" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">Zn²⁺ 증가</text>
+        <text x="393" y="266" text-anchor="middle" font-size="9.8" fill="#475569">1.0 M ZnSO₄(aq)</text>
+
+        <!-- Right Beaker (CuSO4) -->
+        <rect x="572" y="168" width="150" height="106" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.8" />
+        <rect x="574" y="196" width="146" height="76" fill="#bae6fd" opacity="0.65" />
+        <!-- Cu Electrode (Cathode +) -->
+        <rect x="646" y="142" width="28" height="114" rx="2" fill="#ea580c" stroke="#9a3412" stroke-width="1.4" />
+        <text x="660" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Cu</text>
+        <rect x="612" y="114" width="118" height="22" rx="4" fill="#fee2e2" stroke="#fca5a5" />
+        <text x="671" y="129" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">(+) 환원 전극 (Cathode)</text>
+
+        <!-- Cu deposition arrow -->
+        <line x1="616" y1="236" x2="642" y2="224" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-c6-red)" />
+        <text x="598" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Cu²⁺ 석출</text>
+        <text x="647" y="266" text-anchor="middle" font-size="9.8" fill="#0369a1">1.0 M CuSO₄(aq)</text>
+
+        <!-- Salt Bridge (U-tube connecting x=448 to x=592) -->
+        <path d="M 442 216 L 442 150 Q 442 136 456 136 L 584 136 Q 598 136 598 150 L 598 216"
+              fill="none" stroke="#f59e0b" stroke-width="16" stroke-linecap="round" opacity="0.35" />
+        <path d="M 442 216 L 442 150 Q 442 136 456 136 L 584 136 Q 598 136 598 150 L 598 216"
+              fill="none" stroke="#d97706" stroke-width="1.6" />
+        <text x="520" y="131" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">염다리 (KNO₃)</text>
+        <text x="484" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">← NO₃⁻</text>
+        <text x="558" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">K⁺ →</text>
+
+        <!-- Half-reaction summaries at bottom -->
+        <rect x="312" y="282" width="198" height="48" rx="5" fill="#eff6ff" stroke="#93c5fd" />
+        <text x="411" y="299" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">산화: Zn(s) → Zn²⁺ + 2e⁻</text>
+        <text x="411" y="317" text-anchor="middle" font-size="9.8" fill="#1e3a8a">질량 감소 · E°(Zn²⁺/Zn) = -0.76 V</text>
+
+        <rect x="528" y="282" width="204" height="48" rx="5" fill="#fef2f2" stroke="#fca5a5" />
+        <text x="630" y="299" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">환원: Cu²⁺ + 2e⁻ → Cu(s)</text>
+        <text x="630" y="317" text-anchor="middle" font-size="9.8" fill="#991b1b">질량 증가 · E°(Cu²⁺/Cu) = +0.34 V</text>
+      </svg>
+      <div class="caption">표준 환원 전위(\(E^\circ\)) 수직선과 다니엘 전지(\(\text{Zn}-\text{Cu}\))의 기전력 \(+1.10\text{ V}\) 및 전자·염다리 이온 이동</div>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 11 · 아연-은 갈바니 전지의 \(E^\circ_{\text{cell}},\; \Delta G^\circ,\; K\) 정량 계산</strong>
+      \(25^\circ\text{C}\)에서 아연 반쪽 전지(\(E^\circ(\text{Zn}^{2+}/\text{Zn}) = -0.76\text{ V}\))와 은 반쪽 전지(\(E^\circ(\text{Ag}^+/\text{Ag}) = +0.80\text{ V}\))로 갈바니 전지를 구성하였다. 전체 반응식, \(E^\circ_{\text{cell}}\), \(\Delta G^\circ\), 그리고 \(K\)를 구하라.
+      <ol>
+        <li><strong>전극 결정 및 전체 반응식</strong>: \(E^\circ\)가 큰 \(\text{Ag}^+/\text{Ag}\)가 환원 전극(+), 작은 \(\text{Zn}^{2+}/\text{Zn}\)이 산화 전극(-).
+          <ul>
+            <li>산화(-): \(\text{Zn}(s) \to \text{Zn}^{2+}(aq) + 2\text{e}^-\)</li>
+            <li>환원(+): \(2\text{Ag}^+(aq) + 2\text{e}^- \to 2\text{Ag}(s)\) (계수 2배지만 \(E^\circ = +0.80\text{ V}\) 불변!)</li>
+            <li>전체 반응 (\(n = 2\)): \(\text{Zn}(s) + 2\text{Ag}^+(aq) \to \text{Zn}^{2+}(aq) + 2\text{Ag}(s)\)</li>
+          </ul>
+        </li>
+        <li><strong>표준 전지 전위 \(E^\circ_{\text{cell}}\)</strong>:
+          $$E^\circ_{\text{cell}} = E^\circ_{\text{환원}} - E^\circ_{\text{산화}} = (+0.80) - (-0.76) = \mathbf{+1.56\text{ V}} &gt; 0$$</li>
+        <li><strong>표준 깁스 자유 에너지 변화 \(\Delta G^\circ\)</strong>:
+          $$\Delta G^\circ = -n F E^\circ_{\text{cell}} = -(2\text{ mol})(96{,}485\text{ C/mol})(1.56\text{ J/C}) = -301{,}033\text{ J} \approx \mathbf{-301\text{ kJ}}$$</li>
+        <li><strong>평형 상수 \(K\)</strong>:
+          $$\log K = \frac{n E^\circ_{\text{cell}}}{0.0592} = \frac{2 \times 1.56}{0.0592} \approx 52.7 \implies K \approx \mathbf{5 \times 10^{52}}$$
+          (\(K\)가 천문학적으로 크므로 반응이 사실상 \(100\%\) 정반응으로 완결됨을 알 수 있다!)</li>
+      </ol>
+    </div>
+
+    <h2>전기분해와 수용액에서의 산화·환원 경쟁</h2>
+
+    <p>
+      <strong>전기분해(electrolysis)</strong>는 외부 직류 전원으로 \(|E^\circ_{\text{cell}}|\)보다 큰 역전압을 걸어 비자발적 산화-환원 반응을 강제로 진행시키는 과정입니다.
+      전원의 (-)극에 연결된 전극은 전자를 공급받아 <strong>환원 전극(Cathode)</strong>이 되고, 전원의 (+)극에 연결된 전극은 전자를 빼앗겨 <strong>산화 전극(Anode)</strong>이 됩니다.
+    </p>
+
+    <table class="striped">
+      <caption>갈바니 전지(화학 전지) vs 전해 전지(전기분해) 핵심 비교</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>갈바니 전지 (방전)</th>
+          <th>전해 전지 (전기분해 · 충전)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>에너지 전환 · 자발성</strong></td>
+          <td>화학 에너지 → 전기 에너지 (\(\Delta G &lt; 0\), 자발적)</td>
+          <td>전기 에너지 → 화학 에너지 (\(\Delta G &gt; 0\), 비자발적)</td>
+        </tr>
+        <tr>
+          <td><strong>산화 전극 (Anode) 부호</strong></td>
+          <td><strong>(-)극</strong> (전자 방출원)</td>
+          <td><strong>(+)극</strong> (외부 전원 (+)극에 연결)</td>
+        </tr>
+        <tr>
+          <td><strong>환원 전극 (Cathode) 부호</strong></td>
+          <td><strong>(+)극</strong> (전자 도착지)</td>
+          <td><strong>(-)극</strong> (외부 전원 (-)극에 연결)</td>
+        </tr>
+        <tr>
+          <td><strong>불변의 대원칙</strong></td>
+          <td colspan="2"><strong>어느 전지이든 산화는 산화 전극(Anode), 환원은 환원 전극(Cathode), 외부 전자는 산화극 → 환원극!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      용융 염(예: 녹인 \(\text{NaCl}(l)\))을 전기분해하면 오직 \(\text{Na}^+\)와 \(\text{Cl}^-\)뿐이므로 각각 \(\text{Na}(l)\)과 \(\text{Cl}_2(g)\)가 생성됩니다.
+      그러나 <strong>수용액 전기분해</strong>에서는 전해질 이온뿐만 아니라 <strong>용매인 물(\(\text{H}_2\text{O}\)) 자체가 산화·환원 경쟁에 참여</strong>하므로, 각 전극에서 표준 환원 전위를 비교해 <strong>더 유리한 물질이 우선 반응</strong>합니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>수용액 전기분해 우선순위 규칙 (비활성 백금·탄소 전극 기준)</strong>
+      <ul>
+        <li><strong>(-)극 (환원 전극) 경쟁 — 표준 환원 전위 \(E^\circ\)가 더 큰 물질이 먼저 환원!</strong>
+          <ul>
+            <li>물의 환원 (\(\text{pH 7}\)): \(2\text{H}_2\text{O}(l) + 2\text{e}^- \to \text{H}_2(g) + 2\text{OH}^-(aq)\) (\(E_{\text{pH 7}} = -0.41\text{ V}\), 표준 \(-0.83\text{ V}\))</li>
+            <li>\(\text{Cu}^{2+}(+0.34\text{ V}),\; \text{Ag}^+(+0.80\text{ V})\)처럼 물보다 환원되기 쉬운 금속 이온 → <strong>금속 석출</strong>!</li>
+            <li>\(\text{K}^+, \text{Na}^+(-2.71\text{ V}), \text{Mg}^{2+}, \text{Al}^{3+}(-1.66\text{ V})\)처럼 \(E^\circ\)가 매우 낮은 이온 → 금속 대신 <strong>물이 환원되어 \(\text{H}_2(g)\) 발생 &amp; (-)극 주변 염기성화(\(\text{OH}^-\) 생성)</strong>!</li>
+          </ul>
+        </li>
+        <li><strong>(+)극 (산화 전극) 경쟁 — 표준 환원 전위 \(E^\circ\)가 더 작은(산화되기 쉬운) 물질이 먼저 산화!</strong>
+          <ul>
+            <li>물의 산화 (\(\text{pH 7}\)): \(2\text{H}_2\text{O}(l) \to \text{O}_2(g) + 4\text{H}^+(aq) + 4\text{e}^-\) (\(E_{\text{pH 7}} = +0.82\text{ V}\), 표준 \(+1.23\text{ V}\))</li>
+            <li>\(\text{I}^-(+0.54\text{ V}),\; \text{Br}^-(+1.07\text{ V})\) 및 진한 \(\text{Cl}^-\) → <strong>할로젠 분자(\(\text{I}_2, \text{Br}_2, \text{Cl}_2\)) 생성</strong>!</li>
+            <li>\(\text{F}^-(+2.87\text{ V})\)와 이미 중심 원자가 최고 산화수에 도달한 다원자 산소산 음이온(\(\text{SO}_4^{2-}, \text{NO}_3^-, \text{PO}_4^{3-}\)) → 음이온 대신 <strong>물이 산화되어 \(\text{O}_2(g)\) 발생 &amp; (+)극 주변 산성화(\(\text{H}^+\) 생성)</strong>!</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>중요 예외 · 진한 염화 나트륨 수용액(\(\text{NaCl}(aq)\)) 전기분해와 산소 과전압(Overpotential)</strong>
+      표준 환원 전위만 보면 \(E^\circ(\text{O}_2/\text{H}_2\text{O}) = +1.23\text{ V}\)가 \(E^\circ(\text{Cl}_2/\text{Cl}^-) = +1.36\text{ V}\)보다 작으므로 (+)극에서 물이 산화되어 \(\text{O}_2\)가 나와야 할 것 같습니다.
+      그러나 실제로 물이 산화되어 \(\text{O}_2\) 기체를 만드는 과정은 활성화 에너지 장벽이 매우 커서 추가 전압인 <strong>과전압(overpotential, 약 \(+0.4 \sim +0.6\text{ V}\))</strong>이 필요합니다.
+      따라서 진한 \(\text{NaCl}(aq)\) 전기분해에서는 (+)극에서 <strong>염소 기체(\(\text{Cl}_2\))가 우선 발생</strong>하고, (-)극에서는 <strong>수소 기체(\(\text{H}_2\))와 \(\text{OH}^-\)</strong>가 생성되어 공업적으로 매우 중요한 \(\text{NaOH}\)를 생산합니다(클로르-알칼리 공정: \(2\text{NaCl}(aq) + 2\text{H}_2\text{O}(l) \to 2\text{NaOH}(aq) + \text{H}_2(g) + \text{Cl}_2(g)\))!
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>대표적인 전기분해 4가지 사례와 양극 생성물 총정리</caption>
+      <thead>
+        <tr>
+          <th>전해질 및 전극</th>
+          <th>(-)극 (환원 전극) 생성물</th>
+          <th>(+)극 (산화 전극) 생성물</th>
+          <th>핵심 특징 및 응용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(\text{NaCl}(l)\) 용융액 (C 전극)</strong></td>
+          <td>\(\text{Na}(l)\) 석출</td>
+          <td>\(\text{Cl}_2(g)\) 발생</td>
+          <td>물이 없으므로 금속 나트륨 직접 제련 (다운스 공정)</td>
+        </tr>
+        <tr>
+          <td><strong>진한 \(\text{NaCl}(aq)\) (Pt 전극)</strong></td>
+          <td>\(\text{H}_2(g) + 2\text{OH}^-\) (물 환원)</td>
+          <td>\(\text{Cl}_2(g)\) (과전압으로 \(\text{Cl}^-\) 산화)</td>
+          <td>용액 전체가 염기성(\(\text{NaOH}\) 생산, 클로르-알칼리 공정)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{CuSO}_4(aq)\) (Pt 비활성 전극)</strong></td>
+          <td>\(\text{Cu}(s)\) 석출 (\(\text{Cu}^{2+}\) 환원)</td>
+          <td>\(\text{O}_2(g) + 4\text{H}^+\) (물 산화)</td>
+          <td>푸른색 옅어짐 + \(\text{H}^+\) 누적으로 용액 산성화</td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{CuSO}_4(aq)\) (Cu 활성 전극)</strong></td>
+          <td>\(\text{Cu}(s)\) 석출 (순수 구리)</td>
+          <td>\(\text{Cu}(s) \to \text{Cu}^{2+} + 2\text{e}^-\) (전극 용해!)</td>
+          <td>\([\text{Cu}^{2+}]\) 농도 일정 유지 → <strong>구리의 전해 정련 · 전기 도금</strong></td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{Na}_2\text{SO}_4(aq)\) (Pt 전극)</strong></td>
+          <td>\(\text{H}_2(g) + 2\text{OH}^-\) (부피비 <strong>2</strong>)</td>
+          <td>\(\text{O}_2(g) + 4\text{H}^+\) (부피비 <strong>1</strong>)</td>
+          <td>순수한 <strong>물의 전기분해</strong> (\(\text{Na}_2\text{SO}_4\)는 전류 통하게 하는 전해질 역할만!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>패러데이의 전기분해 법칙과 정량 계산</h2>
+
+    <p>
+      마이클 패러데이(Michael Faraday)는 전기분해에서 전극에 석출되거나 발생하는 물질의 양이 <strong>통과한 총 전기량(\(Q\))에 정비례(제1법칙)</strong>하고, 같은 전기량을 흘렸을 때 여러 물질이 석출되는 몰수는 <strong>이온 1몰당 필요한 전자 수(\(z\))에 반비례(제2법칙)</strong>함을 발견했습니다.
+      오늘날 이 두 법칙은 전자 \(1\text{ mol}\)의 전하량인 <strong>패러데이 상수 \(F = 96{,}485\text{ C/mol}\)</strong>을 다리 삼아 하나의 직관적인 화학량론 사슬로 통합됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 패러데이 전기분해 정량 계산 4단계 사슬</strong>
+      $$Q = I \cdot t \quad\Longrightarrow\quad n_{\text{e}^-} = \frac{Q}{F} = \frac{I \cdot t}{96{,}485} \quad\Longrightarrow\quad n_{\text{물질}} = \frac{n_{\text{e}^-}}{z} \quad\Longrightarrow\quad m = n_{\text{물질}} \cdot M = \frac{M \cdot I \cdot t}{z \cdot F}$$
+      <ul>
+        <li>\(I\): 전류의 세기 (\(\text{A} = \text{C/s}\)), \(t\): 통전 시간 (<strong>반드시 초(\(\text{s}\))로 환산!</strong>), \(Q\): 총 전하량 (\(\text{C}\)).</li>
+        <li>\(z\): 물질 \(1\text{ mol}\)이 석출·발생할 때 관여하는 전자의 몰수 (\(\text{Ag}^+ \to \text{Ag}\): \(z=1\), \(\text{Cu}^{2+} \to \text{Cu}\): \(z=2\), \(\text{Al}^{3+} \to \text{Al}\): \(z=3\), \(\text{H}_2(g)\): \(z=2\), <strong>\(\text{O}_2(g)\): \(z=4\)</strong>!).</li>
+        <li><strong>직렬 연결된 전해조</strong>: 모든 전해조에 똑같은 전류 \(I\)와 시간 \(t\)가 흐르므로 <strong>모든 전극을 통과하는 전자의 몰수 \(n_{\text{e}^-}\)가 정확히 같다!</strong>
+          따라서 석출되는 금속 몰수비는 \(n_{\text{Ag}} : n_{\text{Cu}} : n_{\text{Al}} = \dfrac{1}{1} : \dfrac{1}{2} : \dfrac{1}{3} = \mathbf{6 : 3 : 2}\).</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>예제 12 · 패러데이 전기분해 정량 계산 (단일 전해조 &amp; 직렬 전해조)</strong>
+      <p><strong>(1) \(\text{CuSO}_4(aq)\) 전기분해 정량</strong>: 비활성 백금 전극을 사용하여 \(\text{CuSO}_4\) 수용액에 \(5.00\text{ A}\)의 전류를 \(32\text{분 } 10\text{초}\) 동안 흘려주었다. (-)극에 석출되는 구리(\(\text{Cu}\), 원자량 \(63.55\))의 질량과 (+)극에서 발생하는 \(\text{O}_2\) 기체의 몰수(및 \(0^\circ\text{C}, 1\text{ atm}\) 부피)를 구하라. (단, \(F = 96{,}500\text{ C/mol}\)로 근사한다.)</p>
+      <ol>
+        <li><strong>전하량 \(Q\)와 전자 몰수 \(n_{\text{e}^-}\)</strong>:
+          \(t = 32 \times 60 + 10 = 1930\text{ s}\)
+          $$Q = I \cdot t = 5.00\text{ A} \times 1930\text{ s} = 9{,}650\text{ C} \implies n_{\text{e}^-} = \frac{9{,}650}{96{,}500} = \mathbf{0.100\text{ mol e}^-}$$</li>
+        <li><strong>(-)극 구리 석출 (\(\text{Cu}^{2+} + 2\text{e}^- \to \text{Cu},\; z = 2\))</strong>:
+          $$n_{\text{Cu}} = \frac{0.100}{2} = 0.0500\text{ mol} \implies m_{\text{Cu}} = 0.0500 \times 63.55 = \mathbf{3.18\text{ g}}$$</li>
+        <li><strong>(+)극 산소 발생 (\(2\text{H}_2\text{O} \to \text{O}_2 + 4\text{H}^+ + 4\text{e}^-,\; z = 4\))</strong>:
+          $$n_{\text{O}_2} = \frac{0.100}{4} = \mathbf{0.0250\text{ mol}} \quad (\text{STP 부피: } 0.0250 \times 22.4 = \mathbf{0.560\text{ L}})$$
+          (동시에 용액 속에는 \(\text{H}^+\) \(0.100\text{ mol}\)이 새로 생성되어 용액이 강산성으로 변한다!)</li>
+      </ol>
+      <p><strong>(2) 직렬 연결 전해조 비교</strong>: \(\text{AgNO}_3(aq)\), \(\text{CuSO}_4(aq)\), 용융 \(\text{AlCl}_3(l)\) 세 전해조를 직렬 연결하여 전자 \(0.60\text{ mol}\)을 통과시켰을 때 각 (-)극에 석출되는 금속의 몰수비를 구하라.</p>
+      $$n(\text{Ag}) = \frac{0.60}{1} = 0.60\text{ mol}, \quad n(\text{Cu}) = \frac{0.60}{2} = 0.30\text{ mol}, \quad n(\text{Al}) = \frac{0.60}{3} = 0.20\text{ mol} \implies \mathbf{6 : 3 : 2}$$
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 표준 환원 전위, 전지 기전력, 수용액 전기분해와 패러데이 법칙</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "아연판과 구리판을 그냥 한 비커의 황산 구리 수용액에 넣어도 반응은 일어나지만 전구에 불은 켜지지 않습니다. 왜 두 반쪽 전지를 따로 분리하고 '염다리'로 연결해야만 \(+1.10\text{ V}\)의 전기를 뽑아 쓸 수 있을까요?"
+          ② "소금(\(\text{NaCl}\))을 녹인 액체를 전기분해하면 금속 나트륨(\(\text{Na}\))이 나오는데, 소금물(\(\text{NaCl}\) 수용액)을 전기분해하면 왜 나트륨이 단 \(1\text{ mg}\)도 안 나오고 대신 수소 기체(\(\text{H}_2\))가 뽀글뽀글 올라올까요?"
+          ③ "전류계 바늘이 \(5\text{ A}\)를 가리키고 초시계가 돌아갈 때, 우리는 눈에 보이지도 않는 '전자의 몰수'를 어떻게 저울에 단 것처럼 정확히 셀 수 있을까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"갈바니 전지에서는 (-)극이 산화극이니, 전기분해에서도 (-)극이 산화극이다"</em> → <strong>전극 부호와 산화/환원의 혼동!</strong> 영어 암기 팁 <strong>"An Ox (Anode = Oxidation), Red Cat (Reduction = Cathode)"</strong>을 칠판 구석에 고정해 두고, "(+)/(-) 부호는 전지냐 전기분해냐에 따라 뒤집히지만 Anode=산화, Cathode=환원은 우주 불변의 법칙"임을 매 시간 10초씩 확인합니다.
+          ② <em>"반쪽 반응 계수를 2배 하면 \(E^\circ\)도 2배 해야 한다"</em> → <strong>세기 성질 vs 크기 성질 오류!</strong> 폭포의 낙차(전압 \(E^\circ\))는 떨어지는 물의 양(전자 몰수 \(n\))이 2배가 되어도 높이가 2배가 되지 않으며, 오직 전체 위치 에너지(\(\Delta G^\circ = -nFE^\circ\))만 2배가 된다는 '폭포 낙차 비유'로 완전히 교정합니다.
+          ③ <em>"염다리를 통해 전자가 이동하여 회로를 닫는다"</em> → <strong>절대 오개념!</strong> 전자는 오직 <strong>외부 금속 도선</strong>으로만 이동하고, 염다리(전해질 수용액) 속에서는 <strong>오직 양이온과 음이온만 이동</strong>하여 전하 균형을 맞춤을 그림 6에서 색깔을 달리해 강조합니다.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          표준 환원 전위 표는 <strong>'전자를 잡아당기는 줄다리기 파워 랭킹표'</strong>(위쪽 \(\text{F}_2\): 전자 쟁탈전 최강자, 아래쪽 \(\text{Li}\): 전자를 제일 잘 내주는 최강 환원제)로, 다니엘 전지는 <strong>'전위 높이 \(+0.34\text{ V}\)와 \(-0.76\text{ V}\) 사이의 \(1.10\text{ V}\) 전자 폭포'</strong>로 시각화합니다.
+          실험 흐름: ① \(\text{Zn}-\text{Cu}\) 갈바니 전지 제작 및 염다리 제거 시 전압 \(0\text{ V}\) 급락 관찰 → ② 페놀프탈레인·녹말-KI를 넣은 \(\text{NaCl}(aq)\) 및 \(\text{Na}_2\text{SO}_4(aq)\) 페트리 접시 마이크로 전기분해 ((-)극 붉은색 염기성화, (+)극 갈색 \(\text{I}_2\) 또는 기포 색 변화 즉각 확인!) → ③ 구리 도금 전후 전극 질량 변화 측정으로 패러데이 상수 \(F\) 및 아보가드로 수 \(N_A\) 역산 탐구(최상급 학생부 세특 주제!).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          <a href="../integrated2/chemistry.html">통합과학2 산화·환원 반응</a>과 일반 선택 「화학」의 산화수·금속 반응성 서열을 정량적 전압(\(E^\circ\))으로 완전히 통합하며, 2단원 열역학(\(\Delta G^\circ = -RT\ln K\))과 결합하여 고교 화학 심화의 최종 정점을 찍습니다. 후속으로 리튬이온 이차전지, 수소 연료전지(\(\text{H}_2/\text{O}_2,\; E^\circ = 1.23\text{ V}\)), 철의 음극화 보호(희생 양극) 등 현대 에너지·재료 공학으로 직결됩니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          내신·논술 최빈출 킬러 포인트는 ① <strong>\(\text{CuSO}_4(aq)\) 전기분해에서 비활성 백금 전극 vs 활성 구리 전극의 (+)극 반응 차이</strong>(백금은 물 산화로 \(\text{O}_2\) 발생 및 산성화, 구리 전극은 구리 자체 산화로 \([\text{Cu}^{2+}]\) 불변!), ② <strong>패러데이 계산 시 분(min)·시간(h)을 초(s)로 바꾸지 않는 단위 실수</strong> 및 <strong>\(\text{O}_2\) 1몰당 전자 \(z = 4\) 대신 \(2\)를 넣는 실수</strong>, ③ <strong>직렬 전해조에서 석출 질량비 vs 몰수비 구분</strong>입니다.
+        </li>
+      </ul>
+    </details>
+
+  </article>
+</body>
+
+</html>

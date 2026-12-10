@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="통합과학1, 과학의 기초, 2022 개정 교육과정, 2028 수능, 시간과 공간 규모, SI 기본단위, 2019 SI 재정의, 차원 분석, 측정 표준, 정확도와 정밀도, 오차, 유효숫자, 페르미 추정, 아날로그 신호, 디지털 신호, 센서, iseohyun">
+  <meta keywords="통합과학1, 과학의 기초, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>1. 과학의 기초: 통합과학1 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 공통 과목 통합과학1 · Ⅰ. 과학의 기초 (2028 수능 공통 출제 범위)</span>
+      <ul>
+        <li><strong>교과·단원 위치</strong>: 고등학교 1학년 공통 과목 <strong>통합과학1</strong> 대단원 1. 과학의 기초 · 성취기준 <var>10통과1-01-01</var> <var>10통과1-01-02</var> <var>10통과1-01-03</var> <var>10통과1-01-04</var>.</li>
+        <li><strong>2015 개정 대비 핵심 개편 포인트 (신설 단원!)</strong>: 2015 개정 통합과학이 곧바로 '빅뱅과 원소의 생성'으로 시작했던 것과 달리, 2022 개정 교육과정에서는 <strong>'과학의 기초' 대단원이 전면 신설</strong>되었다. 물리·화학·생명과학·지구과학을 관통하는 공통 정량 언어인 <strong>시공간 규모, 7대 SI 기본량과 2019년 기본 상수 재정의, 측정 표준·오차·어림, 센서와 디지털 신호 변환</strong>을 먼저 체계화한다.</li>
+        <li><strong>2028 대입 수능 연계</strong>: 2028학년도 수능부터 문·이과 구분 없이 모든 수험생이 <strong>통합과학1·2 공통</strong>에 응시한다. 단순 공식 암기보다 로그 스케일 크기 비교, SI 단위 환산과 차원 검산, 정확도·정밀도 자료 해석, 표본화·양자화와 센서 융합 탐구 문항이 핵심 변별 지점이 된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중학교 과학(거듭제곱 표기, 속력·밀도·힘·전류·온도 단위, 파동, 감각 기관)에서 출발해, 통합과학1 <em>물질과 규칙성·시스템과 상호작용</em>, 통합과학2 <em>변화와 다양성·환경과 에너지</em>, 그리고 고2~3 일반·진로 선택 과목(물리학·화학·생명과학·지구과학·정보) 전체의 측정·탐구 방법론으로 직결된다.</li>
+      </ul>
+    </div>
+
+    <p>
+      현대 과학은 "크다, 빠르다, 뜨겁다"와 같은 주관적 감각을 넘어, 자연 현상을 <strong>누구나 똑같이 재현하고 검증할 수 있는 숫자와 단위</strong>로 번역하는 데서 출발합니다.
+      원자핵 속 쿼크(\(10^{-18}\text{ m}\))와 관측 가능한 우주(\(10^{26}\text{ m}\))는 크기 차이가 무려 \(10^{44}\)배에 달하며, 화학 결합이 끊어지는 펨토초(\(10^{-15}\text{ s}\))와 우주의 나이(\(10^{17}\text{ s}\))는 시간 척도가 \(10^{32}\)배나 벌어집니다.
+    </p>
+    <p>
+      이 단원은 이처럼 광대한 자연을 인간의 감각 너머까지 정밀하게 탐구하기 위해 인류가 구축한 네 가지 기초 기둥 — <strong>① 시간·공간 규모와 과학적 탐구, ② 7대 SI 기본량과 차원 분석, ③ 측정 표준·오차·어림·유효숫자, ④ 아날로그-디지털 신호 변환과 현대 센서</strong> — 을 하나의 일관된 서사로 연결합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 통합과학1 · Ⅰ. 과학의 기초 전체 학습 로드맵</caption>
+      <thead>
+        <tr>
+          <th>핵심 주제</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 정량 도구</th>
+          <th>내신·2028 수능 핵심 출제 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>자연의 시간·공간 규모와 과학적 탐구</strong></td>
+          <td><var>10통과1-01-01</var></td>
+          <td>\(10^n\) 로그 스케일(미시~거시), 레이저 거리·원자시계·연대 측정, 귀납·연역 탐구와 변인 통제</td>
+          <td>규모 자릿수 비교(\(10^a / 10^b\)), 규모별 적합한 측정 기기 매칭, 조작·통제·종속 변인 구분</td>
+        </tr>
+        <tr>
+          <td><strong>기본량과 SI 단위계, 차원 분석</strong></td>
+          <td><var>10통과1-01-02</var></td>
+          <td>7대 SI 기본량(\(\text{m, kg, s, A, K, mol, cd}\)), 2019 기본 상수 재정의, 유도 단위(\(\text{N, J, W, Pa}\)), 접두어(\(\text{f}\sim\text{T}\)), 차원 분석</td>
+          <td>유도 단위의 기본 단위 전개, 2019년 인공 원기 폐지 의의, 차원 동차성을 이용한 물리 공식 검산</td>
+        </tr>
+        <tr>
+          <td><strong>측정과 어림, 오차와 유효숫자</strong></td>
+          <td><var>10통과1-01-03</var></td>
+          <td>측정 표준과 소급성, 정확도(계통 오차) vs 정밀도(우연 오차), 페르미 추정, 최소 눈금과 유효숫자</td>
+          <td>표적·측정표에서 정확도·정밀도 판별, 반복 측정 평균 시 줄어드는 오차 구분, 합리적 어림 계산</td>
+        </tr>
+        <tr>
+          <td><strong>신호와 정보, 디지털 센서와 자연 탐구</strong></td>
+          <td><var>10통과1-01-04</var></td>
+          <td>신호 vs 정보, 아날로그 vs 디지털, 표본화·양자화·부호화(ADC), 광·소리·온도·압전·홀 센서</td>
+          <td>디지털 신호의 잡음 내성·복원 원리, 표본화 간격·양자화 비트 변화 효과, 센서-감각기관-활용 사례 연계</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1. 자연의 시간·공간 규모와 과학적 탐구 -->
+    <!-- ===================================================================== -->
+    <h1>자연의 시간·공간 규모와 과학적 탐구</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>10통과1-01-01</var></span>
+      <ul>
+        <li><strong>성취기준</strong>: 자연을 시간과 공간에서 기술할 수 있음을 알고, 길이와 시간 측정의 현대적 방법과 다양한 규모의 측정 사례를 조사할 수 있다.</li>
+        <li><strong>중등 수학 연계(지수법칙과 거듭제곱)</strong>: \(10^m \times 10^n = 10^{m+n}\), \(\frac{10^m}{10^n} = 10^{m-n}\), \(10^{-n} = \frac{1}{10^n}\) (예: \(10^6 \div 10^{-9} = 10^{15}\)).</li>
+        <li><strong>중등 과학 연계</strong>: 원자와 분자(중2), 세포와 현미경(중1·중3), 태양계와 별까지의 거리·연주시차(중2·중3), 지질 시대와 화석(중1).</li>
+      </ul>
+    </div>
+
+    <p>
+      자연 현상을 기술하는 가장 근본적인 무대는 <strong>공간(어디에서, 얼마나 크게 일어나는가)</strong>과 <strong>시간(언제, 얼마나 빠르게 또는 오래 일어나는가)</strong>입니다.
+      인간이 맨눈으로 구분할 수 있는 최소 크기는 약 \(0.1\text{ mm} = 10^{-4}\text{ m}\)이고, 눈을 한 번 깜빡이는 데 걸리는 시간은 약 \(0.1\text{ s} = 10^{-1}\text{ s}\)입니다.
+      하지만 자연은 인간의 생물학적 감각 영역 바깥으로 상상을 초월할 만큼 넓게 펼쳐져 있습니다.
+    </p>
+
+    <h2>미시 세계에서 거시 세계까지: 10의 거듭제곱 척도</h2>
+
+    <p>
+      양성자의 지름은 약 \(0.000\,000\,000\,000\,001\,7\text{ m}\)이고, 지구에서 태양까지의 거리는 약 \(149\,600\,000\,000\text{ m}\)입니다.
+      0을 일일이 늘어놓으면 읽기 어렵고 자릿수 실수가 잦기 때문에, 과학에서는 모든 물리량을 <strong>과학적 표기법(Scientific Notation)</strong>과 <strong>10의 거듭제곱 척도(Order of Magnitude, 크기 자릿수)</strong>로 나타냅니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>과학적 표기법과 크기 자릿수(Order of Magnitude) 비교</strong>
+      임의의 양수 \(X\)를
+      $$ X = a \times 10^n \qquad (1 \le a &lt; 10,\quad n\text{은 정수}) $$
+      꼴로 표기한다. 두 대상의 크기 \(X_1 = a_1 \times 10^{n_1}\)과 \(X_2 = a_2 \times 10^{n_2}\)의 비율은
+      $$ \frac{X_2}{X_1} = \frac{a_2}{a_1} \times 10^{n_2 - n_1} $$
+      이므로, 지수의 차 \(n_2 - n_1\)가 곧 두 대상의 <strong>자릿수 차이</strong>가 된다.
+      <em>(참고: 기준값 \(10^{0.5} \approx 3.16\)을 기준으로 \(a &lt; 3.16\)이면 \(10^n\) 척도, \(a \ge 3.16\)이면 \(10^{n+1}\) 척도로 반올림해 자릿수를 어림하기도 한다.)</em>
+    </div>
+
+    <p>
+      만약 양성자(\(10^{-15}\text{ m}\))부터 우리은하(\(10^{21}\text{ m}\))까지를 일반 자(선형 눈금) 위에 그리려 하면, 우리은하 길이를 지구 지름만큼 크게 그려도 원자 이하의 모든 대상은 원점 1픽셀 속에 겹쳐 보이지 않게 됩니다.
+      이를 해결하기 위해 눈금 한 칸이 올라갈 때마다 값이 <strong>10배씩 커지는 로그 스케일(Logarithmic Scale, 상용로그 눈금)</strong>을 사용합니다.
+      로그 스케일에서는 \(10^{-15}\text{ m}\)(원자핵)와 \(10^{-10}\text{ m}\)(원자) 사이의 간격(\(5\)칸 \(= 10^5\)배)이, \(10^{0}\text{ m}\)(사람)와 \(10^{5}\text{ m}\)(약 \(100\text{ km}\), 서울~대전 구간) 사이의 간격과 정확히 똑같이 표현됩니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 390" width="740" height="390" role="img" aria-label="미시 세계에서 거시 세계까지의 10의 거듭제곱 로그 스케일 자와 관측 기기">
+        <rect x="0" y="0" width="740" height="390" rx="8" fill="#ffffff" />
+        <text x="24" y="28" font-size="14.5" font-weight="700" fill="#1a202c">자연의 공간 규모 로그 스케일(Power of Ten): 눈금 1칸(×10³) = 길이 1,000배!</text>
+        <text x="24" y="46" font-size="11.5" fill="#4a5568">미시 세계(쿼크·원자·세포)부터 거시 세계(지구·태양계·우주)까지 45자릿수(10⁴⁵배) 스펙트럼과 현대적 관측 도구</text>
+
+        <!-- Color-coded domain bands (x range: 45 to 705 -> 660px for 45 orders: -18 to +27, so 14.67 px per order) -->
+        <!-- x(exp) = 45 + (exp + 18) * (660 / 45) = 45 + (exp + 18) * 14.6667 -->
+        <!-- Band 1: Subatomic (-18 to -10): 45 to 162.3 -->
+        <rect x="45" y="72" width="117.3" height="26" rx="4" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1" />
+        <text x="103.6" y="89" font-size="11" font-weight="700" text-anchor="middle" fill="#5b21b6">아원자·입자</text>
+
+        <!-- Band 2: Atomic & Molecular (-10 to -6): 162.3 to 221 -->
+        <rect x="164" y="72" width="57" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1" />
+        <text x="192.5" y="89" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">원자·나노</text>
+
+        <!-- Band 3: Cellular & Daily (-6 to +3): 222.7 to 353 -->
+        <rect x="223" y="72" width="130" height="26" rx="4" fill="#dcfce7" stroke="#22c55e" stroke-width="1" />
+        <text x="288" y="89" font-size="11" font-weight="700" text-anchor="middle" fill="#15803d">세포·생명·일상</text>
+
+        <!-- Band 4: Planetary & Solar (+3 to +13): 355 to 499.7 -->
+        <rect x="355" y="72" width="144.7" height="26" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" />
+        <text x="427.3" y="89" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">행성·태양계</text>
+
+        <!-- Band 5: Galactic & Cosmic (+13 to +27): 501.7 to 705 -->
+        <rect x="502" y="72" width="203" height="26" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1" />
+        <text x="603.5" y="89" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">항성간·은하·우주</text>
+
+        <!-- Main horizontal ruler axis at y=200 -->
+        <line x1="36" y1="200" x2="718" y2="200" stroke="#1e293b" stroke-width="2.5" />
+        <polygon points="718,200 708,195 708,205" fill="#1e293b" />
+        <polygon points="36,200 46,195 46,205" fill="#1e293b" />
+
+        <!-- Major ticks every 3 orders of magnitude from -18 to +27 -->
+        <g stroke="#334155" stroke-width="1.4" font-size="10.5" text-anchor="middle" fill="#1e293b">
+          <!-- -18: x=45 -->
+          <line x1="45" y1="193" x2="45" y2="207" /><text x="45" y="222" stroke="none">10⁻¹⁸</text>
+          <!-- -15: x=89 -->
+          <line x1="89" y1="193" x2="89" y2="207" /><text x="89" y="222" stroke="none">10⁻¹⁵</text>
+          <!-- -12: x=133 -->
+          <line x1="133" y1="195" x2="133" y2="205" /><text x="133" y="222" stroke="none" fill="#64748b">10⁻¹²</text>
+          <!-- -9: x=177 -->
+          <line x1="177" y1="193" x2="177" y2="207" /><text x="177" y="222" stroke="none">10⁻⁹</text>
+          <!-- -6: x=221 -->
+          <line x1="221" y1="193" x2="221" y2="207" /><text x="221" y="222" stroke="none">10⁻⁶</text>
+          <!-- -3: x=265 -->
+          <line x1="265" y1="195" x2="265" y2="205" /><text x="265" y="222" stroke="none" fill="#64748b">10⁻³</text>
+          <!-- 0: x=309 -->
+          <line x1="309" y1="191" x2="309" y2="209" stroke="#15803d" stroke-width="2.4" /><text x="309" y="222" stroke="none" font-weight="700" fill="#15803d">10⁰ m</text>
+          <!-- +3: x=353 -->
+          <line x1="353" y1="195" x2="353" y2="205" /><text x="353" y="222" stroke="none" fill="#64748b">10³</text>
+          <!-- +6: x=397 -->
+          <line x1="397" y1="193" x2="397" y2="207" /><text x="397" y="222" stroke="none">10⁶</text>
+          <!-- +9: x=441 -->
+          <line x1="441" y1="195" x2="441" y2="205" /><text x="441" y="222" stroke="none" fill="#64748b">10⁹</text>
+          <!-- +12: x=485 -->
+          <line x1="485" y1="193" x2="485" y2="207" /><text x="485" y="222" stroke="none">10¹²</text>
+          <!-- +15: x=529 -->
+          <line x1="529" y1="195" x2="529" y2="205" /><text x="529" y="222" stroke="none" fill="#64748b">10¹⁵</text>
+          <!-- +18: x=573 -->
+          <line x1="573" y1="195" x2="573" y2="205" /><text x="573" y="222" stroke="none" fill="#64748b">10¹⁸</text>
+          <!-- +21: x=617 -->
+          <line x1="617" y1="193" x2="617" y2="207" /><text x="617" y="222" stroke="none">10²¹</text>
+          <!-- +24: x=661 -->
+          <line x1="661" y1="195" x2="661" y2="205" /><text x="661" y="222" stroke="none" fill="#64748b">10²⁴</text>
+          <!-- +27: x=705 -->
+          <line x1="705" y1="193" x2="705" y2="207" /><text x="705" y="222" stroke="none">10²⁷</text>
+        </g>
+
+        <!-- Object callouts above ruler (staggered heights to prevent overlap) -->
+        <!-- Quark: -18 (x=45) -->
+        <circle cx="45" cy="200" r="4" fill="#7c3aed" />
+        <line x1="45" y1="196" x2="45" y2="128" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="45" y="122" font-size="10.5" font-weight="700" text-anchor="middle" fill="#5b21b6">쿼크 상한</text>
+
+        <!-- Nucleus: -15 (x=89) -->
+        <circle cx="89" cy="200" r="4" fill="#7c3aed" />
+        <line x1="89" y1="196" x2="89" y2="162" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="89" y="156" font-size="10.5" font-weight="700" text-anchor="middle" fill="#5b21b6">원자핵(양성자)</text>
+
+        <!-- Atom: -10 (x=162) -->
+        <circle cx="162" cy="200" r="4" fill="#2563eb" />
+        <line x1="162" y1="196" x2="162" y2="128" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="162" y="122" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">수소 원자</text>
+
+        <!-- DNA / Virus: -8 (x=192) -->
+        <circle cx="192" cy="200" r="4" fill="#2563eb" />
+        <line x1="192" y1="196" x2="192" y2="162" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="192" y="156" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">DNA·바이러스</text>
+
+        <!-- Cell: -5 (x=236) -->
+        <circle cx="236" cy="200" r="4" fill="#16a34a" />
+        <line x1="236" y1="196" x2="236" y2="128" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="236" y="122" font-size="10.5" font-weight="700" text-anchor="middle" fill="#15803d">진핵세포</text>
+
+        <!-- Human: 0 (x=309) -->
+        <circle cx="309" cy="200" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="309" y1="195" x2="309" y2="158" stroke="#15803d" stroke-width="1.5" />
+        <text x="309" y="152" font-size="11" font-weight="700" text-anchor="middle" fill="#15803d">인간 (~1.7 m)</text>
+
+        <!-- Earth: +7 (x=412) -->
+        <circle cx="412" cy="200" r="4" fill="#d97706" />
+        <line x1="412" y1="196" x2="412" y2="128" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="412" y="122" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">지구 지름 (~1.3×10⁷)</text>
+
+        <!-- 1 AU / Solar System: +11.2 (x=473) -->
+        <circle cx="473" cy="200" r="4" fill="#d97706" />
+        <line x1="473" y1="196" x2="473" y2="162" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="473" y="156" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">태양~지구 (1 AU)</text>
+
+        <!-- 1 Light-Year: +16 (x=543) -->
+        <circle cx="543" cy="200" r="4" fill="#dc2626" />
+        <line x1="543" y1="196" x2="543" y2="128" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="543" y="122" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">1 광년 (~10¹⁶)</text>
+
+        <!-- Milky Way: +21 (x=617) -->
+        <circle cx="617" cy="200" r="4" fill="#dc2626" />
+        <line x1="617" y1="196" x2="617" y2="162" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="617" y="156" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">우리은하 (~10만 ly)</text>
+
+        <!-- Observable Universe: +26.9 (x=703) -->
+        <circle cx="703" cy="200" r="4.5" fill="#991b1b" />
+        <line x1="703" y1="196" x2="703" y2="128" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="2,2" />
+        <text x="676" y="122" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">관측 가능 우주</text>
+
+        <!-- Measurement tool bars underneath (y=246 to 360) -->
+        <text x="24" y="250" font-size="11.5" font-weight="700" fill="#334155">규모별 핵심 관측·측정 도구</text>
+
+        <!-- Particle accelerator: -18 to -13 (45 to 118) -->
+        <rect x="45" y="262" width="88" height="24" rx="4" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.2" />
+        <text x="89" y="278" font-size="10" text-anchor="middle" fill="#5b21b6">입자가속기(LHC)</text>
+
+        <!-- Electron Microscope (TEM/STM): -11 to -6 (148 to 221) -->
+        <rect x="138" y="262" width="90" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+        <text x="183" y="278" font-size="10" text-anchor="middle" fill="#1d4ed8">전자·주사터널현미경</text>
+
+        <!-- Optical Microscope: -7 to -3 (206 to 265) -->
+        <rect x="206" y="294" width="76" height="24" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2" />
+        <text x="244" y="310" font-size="10" text-anchor="middle" fill="#047857">광학 현미경</text>
+
+        <!-- Human eye & Ruler / Vernier / Laser: -4 to +5 (250 to 382) -->
+        <rect x="255" y="262" width="118" height="24" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" />
+        <text x="314" y="278" font-size="10" text-anchor="middle" fill="#15803d">맨눈 · 자 · 레이저 거리계</text>
+
+        <!-- Radar / GPS / Satellite: +4 to +12 (367 to 485) -->
+        <rect x="378" y="262" width="118" height="24" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+        <text x="437" y="278" font-size="10" text-anchor="middle" fill="#b45309">GPS · 전파 레이더</text>
+
+        <!-- Parallax & Space Telescope: +15 to +27 (529 to 705) -->
+        <rect x="504" y="262" width="201" height="24" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+        <text x="604.5" y="278" font-size="10" text-anchor="middle" fill="#b91c1c">연주시차 · 우주망원경(JWST) · 적색편이</text>
+
+        <!-- Bottom note highlighting key intuition -->
+        <rect x="45" y="330" width="660" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="60" y="348" font-size="11" fill="#1e293b"><tspan font-weight="700" fill="#1d4ed8">직관 포인트:</tspan> 수소 원자(10⁻¹⁰ m)와 원자핵(10⁻¹⁵ m)의 크기 차이는 10⁵배(10만 배) — 원자를 잠실야구장(100 m)으로</text>
+        <text x="60" y="365" font-size="11" fill="#1e293b">확대하면 원자핵은 마운드 위의 1 mm 모래알 크기이다. 반대로 사람(10⁰ m)은 원자와 태양 지름(10⁹ m)의 거의 기하학적 한가운데!</text>
+      </svg>
+      <div class="caption">미시 세계에서 거시 세계까지의 공간 로그 스케일 자. 선형 축에서는 한 화면에 담을 수 없는 45자릿수의 자연 대상을 10의 거듭제곱으로 정렬하고 각 영역의 대표 측정 도구를 대응시켰다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>공간의 규모별 대표 대상과 현대적 길이·거리 측정 방법</caption>
+      <thead>
+        <tr>
+          <th>규모 구분</th>
+          <th>대표 대상</th>
+          <th>대략적 크기 (\(\text{m}\))</th>
+          <th>현대적 측정 원리 및 도구</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>초미시(입자)</strong></td>
+          <td>쿼크 상한 / 양성자(원자핵)</td>
+          <td>\(&lt; 10^{-18}\) / \(1.7 \times 10^{-15}\)</td>
+          <td>고에너지 <strong>입자가속기(LHC)</strong> 충돌 산란 실험 — 드브로이 파장이 매우 짧은 입자빔으로 내부 구조 탐사</td>
+        </tr>
+        <tr>
+          <td><strong>미시(원자·분자)</strong></td>
+          <td>수소 원자 / DNA 이중나선 폭</td>
+          <td>\(1 \times 10^{-10}\) / \(2 \times 10^{-9}\)</td>
+          <td><strong>투과전자현미경(TEM)</strong>, <strong>주사터널링현미경(STM)</strong>, X선 회절 분석</td>
+        </tr>
+        <tr>
+          <td><strong>미시(생물)</strong></td>
+          <td>바이러스 / 세균 / 진핵세포</td>
+          <td>\(10^{-7}\) / \(10^{-6}\) / \(10^{-5}\)</td>
+          <td>전자현미경(바이러스), <strong>광학현미경</strong>(가시광선 회절 한계 약 \(200\text{ nm}\) 이상인 세포 관찰)</td>
+        </tr>
+        <tr>
+          <td><strong>거시(일상·지구)</strong></td>
+          <td>인간 / 에베레스트 / 지구 반지름</td>
+          <td>\(1.7 \times 10^{0}\) / \(8.8 \times 10^{3}\) / \(6.4 \times 10^{6}\)</td>
+          <td>버니어 캘리퍼스·마이크로미터, <strong>레이저 거리 측정기</strong>, <strong>GPS</strong> 및 인공위성 측지</td>
+        </tr>
+        <tr>
+          <td><strong>초거시(태양계)</strong></td>
+          <td>지구~달 / 지구~태양(\(1\text{ AU}\))</td>
+          <td>\(3.84 \times 10^{8}\) / \(1.50 \times 10^{11}\)</td>
+          <td>달 표면 반사경 <strong>레이저 왕복 시간 측정</strong>(밀리미터 정밀도!), 행성 전파 <strong>레이더</strong> 반사</td>
+        </tr>
+        <tr>
+          <td><strong>초거시(우주)</strong></td>
+          <td>우리은하 지름 / 관측 가능 우주</td>
+          <td>\(10^{21}\) (\(10^5\text{ ly}\)) / \(8.8 \times 10^{26}\) (\(9.3 \times 10^{10}\text{ ly}\))</td>
+          <td><strong>연주시차</strong>(가까운 별), <strong>세페이드 변광성·Ia형 초신성</strong>(표준촛불), 우주망원경 <strong>적색편이(허블 법칙)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>시간의 규모와 현대적 시간 측정</h2>
+
+    <p>
+      자연의 변화 속도 역시 공간 못지않게 극단적인 스펙트럼을 보입니다.
+      분자 속에서 화학 결합이 진동하고 끊어지는 시간은 <strong>펨토초(\(1\text{ fs} = 10^{-15}\text{ s}\))</strong> 수준인 반면, 대륙판이 수천 \(\text{km}\)를 이동하는 지질 시간은 수억 년(\(\sim 10^{15}\text{ s}\)), 우주의 나이는 약 <strong>138억 년(\(\approx 4.35 \times 10^{17}\text{ s}\))</strong>에 이릅니다.
+      인류는 태양의 그림자(해시계)와 진자시계에서 출발해, 오늘날에는 원자의 고유한 진동을 세는 <strong>원자시계</strong>와 <strong>방사성 동위원소 반감기</strong>로 찰나와 영겁을 모두 정밀하게 측정합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>시간의 규모별 대표 현상과 현대적 측정 원리</caption>
+      <thead>
+        <tr>
+          <th>시간 척도 (\(\text{s}\))</th>
+          <th>대표 자연·기술 현상</th>
+          <th>현대적 측정 도구 및 원리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(10^{-18} \sim 10^{-15}\text{ s}\)</td>
+          <td>원자 내 전자 전이(아토초), 분자 진동·화학 결합 절단(펨토초)</td>
+          <td><strong>초고속 펨토초·아토초 레이저</strong> 펌프-프로브(Pump-Probe) 분광법</td>
+        </tr>
+        <tr>
+          <td>\(10^{-10} \sim 10^{-9}\text{ s}\)</td>
+          <td>세슘-133 원자 진동 1주기(\(\sim 1.09 \times 10^{-10}\text{ s}\)), CPU 1클럭(\(3\text{ GHz} \approx 3.3 \times 10^{-10}\text{ s}\))</td>
+          <td><strong>세슘 원자시계</strong>(1억 년에 오차 1초 미만), 차세대 <strong>스트론튬·이터븀 광격자 시계</strong>(우주 나이 동안 오차 1초 미만!)</td>
+        </tr>
+        <tr>
+          <td>\(10^{-3} \sim 10^{0}\text{ s}\)</td>
+          <td>고속 카메라 프레임(\(10^{-3}\text{ s}\)), 눈 깜빡임(\(0.1\text{ s}\)), 성인 심장 박동(\(\sim 1\text{ s}\))</td>
+          <td>수정 진동자(Quartz) 전자시계, 초고속 CMOS 카메라, 생체 전위 센서</td>
+        </tr>
+        <tr>
+          <td>\(10^{4} \sim 10^{7}\text{ s}\)</td>
+          <td>지구 자전 1일(\(8.64 \times 10^4\text{ s}\)), 지구 공전 1년(\(3.156 \times 10^7\text{ s}\))</td>
+          <td>천문 관측 + 국제원자시(TAI) 및 협정세계시(UTC) 윤초 보정</td>
+        </tr>
+        <tr>
+          <td>\(10^{11} \sim 10^{17}\text{ s}\)</td>
+          <td>고대 유물 연대(수천~수만 년), 공룡 멸종(\(6.6 \times 10^7\text{ yr}\)), 지구 나이(\(4.6 \times 10^9\text{ yr}\)), 우주 나이(\(1.38 \times 10^{10}\text{ yr}\))</td>
+          <td><strong>방사성 동위원소 연대 측정</strong>(\(^{14}\text{C}\) 반감기 5,730년 / \(^{238}\text{U}\) 반감기 45억 년), 우주 배경 복사·허블 상수 역산</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>빛의 속력과 시공간 측정의 통합 (레이저·레이더 거리 측정 &amp; 천문 단위)</strong>
+      진공에서 빛의 속력 \(c = 299\,792\,458\text{ m/s} \approx 3.0 \times 10^8\text{ m/s}\)는 우주에서 불변이므로, <strong>정밀한 시간 측정이 곧 정밀한 길이 측정</strong>이 된다.
+      <ul>
+        <li><strong>레이저·레이더 왕복 거리 측정 (TOF, Time of Flight)</strong>: 빛이나 전파가 목표물에 반사되어 돌아오는 데 걸린 왕복 시간이 \(\Delta t\)일 때, 편도 거리 \(d\)는
+          $$ d = \frac{1}{2} c \Delta t $$
+        </li>
+        <li><strong>천문단위(\(\text{AU}\))와 광년(\(\text{ly}\))</strong>:
+          $$ 1\text{ AU} \approx 1.496 \times 10^{11}\text{ m} \;\;(\text{빛으로 약 8분 19초}), \qquad 1\text{ ly} = c \times (1\text{ yr}) \approx 9.46 \times 10^{15}\text{ m} $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>심화 연결 · GPS에서 1 나노초(\(10^{-9}\text{ s}\)) 시계 오차가 30 cm 위치 오차를 만드는 이유</strong>
+      <p>스마트폰 내비게이션이 사용하는 GPS는 고도 약 \(20\,200\text{ km}\) 상공의 위성 4대 이상이 보내는 전파의 <strong>도달 시각 차이(\(\Delta t\))</strong>를 측정해 거리를 계산한다.</p>
+      <ol>
+        <li>전파는 빛의 속력 \(c \approx 3.0 \times 10^8\text{ m/s}\)로 이동하므로, 위성과 수신기 시계에 단 \(1\text{ ns} = 10^{-9}\text{ s}\)만 오차가 생겨도 거리 오차는
+          $$ \Delta d = c \Delta t = (3.0 \times 10^8\text{ m/s}) \times (10^{-9}\text{ s}) = 0.30\text{ m} = 30\text{ cm} $$
+          가 발생한다!</li>
+        <li>게다가 아인슈타인의 상대성 이론에 따라 GPS 위성은 빠르게 공전하므로 <strong>특수 상대성 효과</strong>로 시계가 하루에 약 \(7\,\mu\text{s}\) 느리게 가고, 지구 중력이 약한 높은 곳에 있으므로 <strong>일반 상대성 효과</strong>로 하루에 약 \(45\,\mu\text{s}\) 빠르게 간다.</li>
+        <li>두 효과를 합하면 위성 시계는 지상보다 하루에 약 \(+38\,\mu\text{s}\)(\(3.8 \times 10^{-5}\text{ s}\)) 앞서가게 된다. 만약 이를 원자시계 주파수 설계로 보정하지 않으면 하루 만에
+          $$ \Delta d = (3.0 \times 10^8\text{ m/s}) \times (3.8 \times 10^{-5}\text{ s}) \approx 11\,400\text{ m} = 11.4\text{ km} $$
+          의 치명적 오차가 누적되어 GPS는 단 하루 만에 무용지물이 된다!</li>
+      </ol>
+    </div>
+
+    <h2>과학적 탐구 과정과 변인 통제</h2>
+
+    <p>
+      다양한 시공간 규모의 자연 현상에서 보편적 법칙을 이끌어내는 절차가 바로 <strong>과학적 탐구 과정</strong>입니다.
+      과학적 탐구는 크게 자연의 관찰 사실들을 축적해 일반 원리를 뽑아내는 <strong>귀납적 탐구 방법</strong>과, 잠정적 답(가설)을 먼저 세운 뒤 통제된 실험으로 검증하는 <strong>연역적 탐구 방법</strong>으로 나뉘며, 실제 과학 연구에서는 두 방법이 서로 맞물려 작동합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>귀납적 탐구 방법 vs 연역적 탐구 방법 비교 및 변인 통제 구조</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>귀납적 탐구 방법 (Inductive)</th>
+          <th>연역적 탐구 방법 (Deductive / 가설-연역)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>탐구 흐름</strong></td>
+          <td>자연 현상 관찰 → 문제 인식 → 관찰·자료 수집 → 자료 분석·규칙성 발견 → 일반화(결론)</td>
+          <td>관찰·문제 인식 → <strong>가설 설정</strong> → 탐구 설계·수행(<strong>대조 실험·변인 통제</strong>) → 결과 해석 → 가설 검증(기각 시 수정) → 일반화</td>
+        </tr>
+        <tr>
+          <td><strong>가설 설정 및 대조 실험</strong></td>
+          <td>가설 없이 광범위한 관찰·분류에서 출발 (대조 실험이 불가능한 천문·지질·진화 연구에 핵심)</td>
+          <td>검증 가능한 잠정적 결론(가설)을 세우고 <strong>실험군과 대조군</strong>을 비교해 인과관계를 엄밀히 판정</td>
+        </tr>
+        <tr>
+          <td><strong>대표 과학사 사례</strong></td>
+          <td>찰스 다윈의 갈라파고스 핀치 부리 관찰(자연선택설), 멘델레예프의 원소 주기율표, 세포설 확립</td>
+          <td>파스퇴르의 백조목 플라스크(생물속생설), 플레밍의 페니실린 발견, 에이크만의 각기병(비타민 B₁) 실험</td>
+        </tr>
+        <tr>
+          <td><strong>변인 통제 핵심</strong></td>
+          <td colspan="2">
+            <ul>
+              <li><strong>조작 변인 (독립 변인 중 변화시키는 요인)</strong>: 가설을 검증하기 위해 실험자가 <strong>의도적으로 다르게 설정하는 단 하나의 조건</strong> (원인).</li>
+              <li><strong>통제 변인 (독립 변인 중 일정하게 유지하는 요인)</strong>: 실험 결과에 영향을 줄 수 있으므로 실험군과 대조군에서 <strong>똑같이 고정해야 하는 나머지 모든 조건</strong>.</li>
+              <li><strong>종속 변인</strong>: 조작 변인의 변화에 따라 <strong>측정되어 나타나는 결과 값</strong>.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>과학 탐구 2대 치명적 오개념 경보 · '이론 vs 법칙' &amp; '상관관계 vs 인과관계'</strong>
+      <ul>
+        <li><strong>오개념 ① "가설이 증명되면 이론이 되고, 이론이 완벽히 증명되면 법칙이 된다?" (X!)</strong>:
+          <strong>법칙(Law)</strong>은 자연 현상 사이의 규칙적 관계를 간결하게 기술하는 명제(예: 만유인력의 법칙 \(F=G\frac{Mm}{r^2}\) — <em>'무엇이 일어나는가'</em>)이고, <strong>이론(Theory)</strong>은 수많은 실험·관찰 증거로 지지받으며 그 법칙이 왜 성립하는지 메커니즘을 설명하는 포괄적 체계(예: 일반 상대성 이론, 진화론, 판 구조론 — <em>'왜 일어나는가'</em>)이다. 이론은 법칙보다 열등한 미완성 단계가 아니라 <strong>서로 역할이 다른 독립된 과학 지식</strong>이다!</li>
+        <li><strong>오개념 ② "두 변량이 함께 커지므로 A가 B의 원인이다?" (X!)</strong>:
+          여름철 아이스크림 판매량과 익사 사고 건수는 강한 양의 상관관계를 보이지만, 아이스크림이 익사의 원인이 아니다(제3의 숨은 변수인 '기온 상승'이 공통 원인!). 상관관계에서 <strong>인과관계</strong>를 입증하려면 반드시 <strong>변인 통제와 대조 실험</strong>이 필요하다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 시공간 로그 스케일 비교, 레이저 거리 측정 및 변인 통제 설계</strong>
+      <p><strong>[문제 A · 공간 규모 자릿수 비교]</strong> 수소 원자의 지름은 약 \(1.0 \times 10^{-10}\text{ m}\), 적혈구의 지름은 약 \(8.0 \times 10^{-6}\text{ m}\), 지구의 지름은 약 \(1.3 \times 10^{7}\text{ m}\)이다. 적혈구는 수소 원자의 약 몇 배이며, 지구는 적혈구의 약 몇 배인지 계산하시오.</p>
+      <ul>
+        <li>적혈구 / 수소 원자: \(\dfrac{8.0 \times 10^{-6}\text{ m}}{1.0 \times 10^{-10}\text{ m}} = 8.0 \times 10^{4}\)배 (약 \(10^5\)배).</li>
+        <li>지구 / 적혈구: \(\dfrac{1.3 \times 10^{7}\text{ m}}{8.0 \times 10^{-6}\text{ m}} = 0.1625 \times 10^{13} \approx \mathbf{1.6 \times 10^{12}}\)배 (약 1조 6천억 배!).</li>
+      </ul>
+
+      <p><strong>[문제 B · 달까지의 레이저 거리 측정]</strong> 지구 천문대에서 달 표면에 설치된 아폴로 반사경으로 레이저 펄스를 발사했더니, 반사되어 되돌아오는 데 \(2.56\text{ s}\)가 걸렸다. 진공 중 빛의 속력을 \(c = 3.00 \times 10^8\text{ m/s}\)라 할 때, 이 시각 지구에서 달까지의 거리를 구하시오.</p>
+      <ul>
+        <li>왕복 시간 \(\Delta t = 2.56\text{ s}\)이므로 편도 시간은 \(\frac{1}{2}\Delta t = 1.28\text{ s}\).</li>
+        <li>$$ d = \frac{1}{2} c \Delta t = \frac{1}{2} \times (3.00 \times 10^8\text{ m/s}) \times 2.56\text{ s} = \mathbf{3.84 \times 10^8\text{ m}} = 384\,000\text{ km} $$
+          <em>(주의: \(\frac{1}{2}\)을 빠뜨려 왕복 거리 \(7.68 \times 10^8\text{ m}\)로 답하는 실수가 내신 최다 오답이다!)</em></li>
+      </ul>
+
+      <p><strong>[문제 C · 변인 통제 탐구 분석]</strong> 학생 민수는 "온도가 높을수록 효모의 발효 속도가 빨라질 것이다"라는 가설을 검증하기 위해, 같은 양의 \(5\%\) 설탕물과 같은 질량의 효모액을 넣은 발효관 A(\(15^\circ\text{C}\)), B(\(30^\circ\text{C}\)), C(\(45^\circ\text{C}\))에서 10분간 발생한 \(\text{CO}_2\) 기체 부피를 측정하였다.</p>
+      <ul>
+        <li><strong>조작 변인</strong>: 발효관의 <strong>온도</strong>(\(15^\circ\text{C}, 30^\circ\text{C}, 45^\circ\text{C}\)).</li>
+        <li><strong>통제 변인</strong>: 설탕물 농도(\(5\%\))와 부피, 효모액의 종류와 질량, 측정 시간(10분), 용기 종류 등.</li>
+        <li><strong>종속 변인</strong>: 10분간 발생한 <strong>\(\text{CO}_2\) 기체의 부피</strong>.</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 시공간 로그 스케일 감각 형성과 과학적 탐구(변인 통제·이론 vs 법칙)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "세상에서 가장 작은 원자핵(\(10^{-15}\text{ m}\))과 가장 큰 관측 가능 우주(\(10^{26}\text{ m}\)) 사이에서, 키가 \(1.7\text{ m}\)(\(10^0\text{ m}\))인 인간은 작은 쪽에 가까울까요, 아니면 중간쯤에 있을까요?" ② "광학현미경 배율을 100만 배로 무한정 키우면 원자를 볼 수 있을까요, 왜 굳이 전자현미경을 써야 할까요?" ③ "아인슈타인의 일반 상대성 이론은 100년 넘게 수많은 실험을 통과했는데 왜 아직도 '법칙'이 아니라 '이론'이라고 부를까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"지수 차이가 2이면 크기가 2배 크다(\(10^6\)은 \(10^4\)보다 2배 크다)"</em> → 로그 스케일 도입 시 가장 잦은 산술-로그 혼동! 처방: "지수의 뺄셈(+1)은 덧셈이 아니라 <strong>곱하기 10배</strong>"임을 칠판에 크게 적고, 지진 규모 5.0과 7.0의 에너지 차이(약 1,000배), pH 4와 pH 6의 수소 이온 농도 차이(100배) 등 실생활 로그 척도를 나란히 연결해 체감시킨다. ② <em>"레이저 거리 측정 공식에서 \(\frac{1}{2}\)을 잊고 \(d = c\Delta t\)로 계산함"</em> → 빛이 <strong>갔다가 돌아오는 왕복 화살표</strong> 그림을 먼저 그리게 하면 실수가 즉각 사라진다. ③ <em>"종속 변인과 통제 변인의 용어 혼동"</em> → <strong>조작</strong> = 내가 손을 대서 바꾸는 원인, <strong>통제</strong> = 딴짓 못 하게 꽉 붙잡아 똑같이 고정하는 조건, <strong>종속</strong> = 원인에 따라 자동으로 딸려 나오는 결과(측정값)로 어원을 풀이해 준다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 찰스·레이 임스의 고전 단편 영상 <em>Powers of Ten</em>(또는 웹 시뮬레이션 <em>Scale of the Universe</em>)을 도입 3분간 함께 넘기며 "10배씩 확대·축소할 때마다 지배적인 물리 법칙과 측정 기기가 어떻게 바뀌는지"를 관찰하게 한다. 칠판 중앙에 가로로 긴 로그 수직선(\(10^{-15} \sim 10^{26}\text{ m}\))을 긋고, 모둠별로 10장의 자연 대상 카드를 자릿수에 맞게 자석으로 붙이는 분류 활동 후, 각 구간 아래에 '측정 도구 띠'를 덧붙여 판서를 완성한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중학교 지수법칙과 현미경·연주시차 지식을 통합해 정량화하는 첫 관문이다. 여기서 익힌 \(10^n\) 척도와 광년·원자 크기 감각은 바로 다음 대단원인 통합과학1 <em>Ⅱ. 물질과 규칙성(빅뱅 우주 팽창 시간표, 원자핵과 전자 크기, 주기율표)</em>과 지구과학 <em>우주 거리 사다리·절대 연령 측정</em>으로 직결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수능에서는 특정 수치 자체를 맹목적으로 암기시키기보다 <strong>표나 로그 축 자료를 주고 두 대상의 크기 비율(\(10^a / 10^b\))을 계산하거나, 주어진 크기에 가장 적합한 관측 기기를 고르는 문항</strong>을 출제한다(예: \(100\text{ nm}\) 바이러스는 가시광선 파장 \(400\sim 700\text{ nm}\)보다 작아 광학현미경으로 볼 수 없으므로 전자현미경 필요!). 또한 레이저 왕복 시간 계산과 GPS 상대성 시간 오차 계산은 서술형 단골 소재이므로 단위 소거 과정을 꼭 쓰게 지도한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 기본량과 SI 단위계, 차원 분석 -->
+    <!-- ===================================================================== -->
+    <h1>기본량과 SI 단위계, 차원 분석</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>10통과1-01-02</var></span>
+      <ul>
+        <li><strong>성취기준</strong>: 과학 탐구에서 중요한 기본량의 의미를 알고, 자연 현상을 기술하는 데 단위가 가지는 의미와 적용 사례를 설명할 수 있다.</li>
+        <li><strong>중등 과학 연계</strong>: 밀도(\(\text{g/cm}^3\)), 속력(\(\text{m/s, km/h}\)), 힘과 무게(\(\text{N}\)), 압력(\(\text{Pa}\)), 일과 에너지(\(\text{J}\)), 전류(\(\text{A}\))·전압(\(\text{V}\))·저항(\(\Omega\)), 섭씨온도(\(^\circ\text{C}\)).</li>
+      </ul>
+    </div>
+
+    <p>
+      1999년 9월, 미 항공우주국(NASA)의 화성 기후 궤도선(Mars Climate Orbiter)은 화성 궤도 진입 직전 대기권에 너무 낮게 진입해 불타 사라졌습니다.
+      원인은 첨단 장비의 고장이 아니라 허무하게도 <strong>단위 불일치</strong>였습니다.
+      지상 제작사가 야드·파운드법의 추력 단위(\(\text{lbf}\cdot\text{s}\))로 보낸 데이터를 NASA 관제팀이 국제단위계의 뉴턴-초(\(\text{N}\cdot\text{s}\))로 해석해 버리면서 약 \(4.45\)배의 궤도 오차가 누적되어 1억 2,500만 달러짜리 탐사선이 파괴된 것입니다.
+      물리량은 언제나 <strong>수치(숫자)와 단위(Unit)</strong>가 결합해야 비로소 완전한 의미를 갖습니다.
+    </p>
+
+    <h2>SI 기본량(7대 기본 단위)과 2019년 기본 상수 재정의</h2>
+
+    <p>
+      자연계에는 속력, 힘, 압력, 에너지, 전압, 밀도 등 수백 가지 물리량이 존재하지만, 이들을 모두 독립적으로 정의할 필요는 없습니다.
+      국제도량형총회(CGPM)는 서로 독립적인 단 <strong>7개의 기본량(Base Quantities)</strong>과 그에 대응하는 <strong>7개의 SI 기본 단위(SI Base Units)</strong>를 정해 두고, 세상의 모든 다른 물리량을 이들의 곱과 나눗셈으로 조립하는 <strong>국제단위계(SI, Système International d'Unités)</strong>를 채택하고 있습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>국제단위계(SI) 7대 기본량, 기본 단위 및 2019년 재정의 기준 상수</caption>
+      <thead>
+        <tr>
+          <th>기본량</th>
+          <th>차원 기호</th>
+          <th>SI 기본 단위 (기호)</th>
+          <th>2019년 확정 자연 기본 상수 (오차 없는 참값)</th>
+          <th>정의의 물리적 의미</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>시간</strong> (time)</td>
+          <td>\([\text{T}]\)</td>
+          <td>초 (<strong>\(\text{s}\)</strong>)</td>
+          <td>세슘-133 초미세 전이 진동수<br>\(\Delta\nu_{\text{Cs}} = 9\,192\,631\,770\text{ Hz}\)</td>
+          <td>세슘-133 원자가 방출하는 특정 마이크로파가 \(9\,192\,631\,770\)번 진동하는 데 걸리는 시간</td>
+        </tr>
+        <tr>
+          <td><strong>길이</strong> (length)</td>
+          <td>\([\text{L}]\)</td>
+          <td>미터 (<strong>\(\text{m}\)</strong>)</td>
+          <td>진공 중 빛의 속력<br>\(c = 299\,792\,458\text{ m/s}\)</td>
+          <td>빛이 진공에서 \(\dfrac{1}{299\,792\,458}\text{ s}\) 동안 진행하는 경로의 길이</td>
+        </tr>
+        <tr>
+          <td><strong>질량</strong> (mass)</td>
+          <td>\([\text{M}]\)</td>
+          <td>킬로그램 (<strong>\(\text{kg}\)</strong>)</td>
+          <td>플랑크 상수<br>\(h = 6.626\,070\,15 \times 10^{-34}\text{ J}\cdot\text{s}\)</td>
+          <td>\(\text{J}\cdot\text{s} = \text{kg}\cdot\text{m}^2\cdot\text{s}^{-1}\)이므로 고정된 \(h, c, \Delta\nu_{\text{Cs}}\)로부터 \(\text{kg}\)을 정밀 구현(키블 저울)</td>
+        </tr>
+        <tr>
+          <td><strong>전류</strong> (electric current)</td>
+          <td>\([\text{I}]\)</td>
+          <td>암페어 (<strong>\(\text{A}\)</strong>)</td>
+          <td>기본 전하량<br>\(e = 1.602\,176\,634 \times 10^{-19}\text{ C}\)</td>
+          <td>\(1\text{ s}\) 동안 도선 단면을 \(\dfrac{1}{1.602\,176\,634 \times 10^{-19}}\)개의 기본 전하가 통과하는 전류</td>
+        </tr>
+        <tr>
+          <td><strong>열역학적 온도</strong> (temperature)</td>
+          <td>\([\Theta]\)</td>
+          <td>켈빈 (<strong>\(\text{K}\)</strong>)</td>
+          <td>볼츠만 상수<br>\(k_B = 1.380\,649 \times 10^{-23}\text{ J/K}\)</td>
+          <td>입자의 평균 열에너지와 온도를 잇는 \(k_B\)를 고정하여 절대영도(\(0\text{ K}\))부터 온도를 정의</td>
+        </tr>
+        <tr>
+          <td><strong>물질량</strong> (amount of substance)</td>
+          <td>\([\text{N}]\)</td>
+          <td>몰 (<strong>\(\text{mol}\)</strong>)</td>
+          <td>아보가드로 상수<br>\(N_A = 6.022\,140\,76 \times 10^{23}\text{ mol}^{-1}\)</td>
+          <td>지정된 기본 입자(원자·분자·이온 등)가 정확히 \(6.022\,140\,76 \times 10^{23}\)개 모인 양</td>
+        </tr>
+        <tr>
+          <td><strong>광도</strong> (luminous intensity)</td>
+          <td>\([\text{J}]\)</td>
+          <td>칸델라 (<strong>\(\text{cd}\)</strong>)</td>
+          <td>단색 복사 시감 효능 (\(540\text{ THz}\))<br>\(K_{\text{cd}} = 683\text{ lm/W}\)</td>
+          <td>인간 눈이 가장 민감한 연두색 빛(\(555\text{ nm}\)) 기준, 단위 입체각당 방출되는 빛의 밝기</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>2019년 5월 20일 SI 대재정의의 과학사적 혁명 · 왜 '국제 킬로그램 원기'를 퇴역시켰을까?</strong>
+      <ol>
+        <li><strong>인공 유물(Artifact)의 치명적 한계</strong>: 1889년부터 130년 동안 \(1\text{ kg}\)의 정의는 프랑스 파리 국제도량형국(BIPM)의 삼중 유리종 안에 보관된 백금(\(90\%\))-이리듐(\(10\%\)) 합금 원기둥 <strong>'국제 킬로그램 원기(IPK)'</strong>의 질량 자체였다. 그러나 각국에 배포된 복제품들과 정밀 비교한 결과, 공기 흡착·표면 산화·세척 과정에서 약 <strong>\(50\,\mu\text{g}\)</strong>(눈썹 한 올 정도)의 질량 차이가 벌어졌다는 사실이 드러났다. 기준 자체가 흔들리면 전 세계의 힘(\(\text{N}\)), 에너지(\(\text{J}\)), 전류(\(\text{A}\)) 정밀도가 모두 흔들린다!</li>
+        <li><strong>자연 기본 상수로의 완전한 전환</strong>: 2019년 '세계 측정의 날(5월 20일)'을 기점으로, 인류는 마지막 인공 기준물인 킬로그램 원기마저 역사 속으로 보내고 <strong>\(\text{kg}, \text{A}, \text{K}, \text{mol}\)을 포함한 7대 기본 단위 전체를 우주 어디서나 영원히 변하지 않는 7개 자연 기본 상수의 고정된 참값</strong>으로 재정의하였다.</li>
+        <li><strong>키블 저울(Kibble Balance)의 원리</strong>: 질량 \(m\)의 중력 \(mg\)를 전자기력 \(BIL\)로 정확히 평형시키고, 양자 홀 효과와 조지프슨 효과를 이용해 전류·전압을 플랑크 상수 \(h\)로 측정하면, 파리에 가지 않고도 지구(심지어 화성!)의 어느 실험실에서나 \(1\text{ kg}\)을 완벽하게 재현할 수 있다.</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>SI 기본 단위 최빈출 함정 3가지!</strong>
+      <ul>
+        <li><strong>질량의 기본 단위는 그램(\(\text{g}\))이 아니라 킬로그램(\(\text{kg}\))!</strong>: 7개 SI 기본 단위 중 유일하게 접두어 <code>k</code>(킬로)가 붙은 채로 기본 단위가 되었다. 따라서 \(1\text{ N} = 1\text{ kg}\cdot\text{m/s}^2\), \(1\text{ J} = 1\text{ kg}\cdot\text{m}^2/\text{s}^2\)처럼 모든 역학 공식은 반드시 \(\text{kg}\)을 대입해야 한다.</li>
+        <li><strong>온도의 SI 기본 단위는 섭씨(\(^\circ\text{C}\))가 아니라 켈빈(\(\text{K}\))!</strong>: 켈빈은 도 기호(\(^\circ\))를 붙이지 않고 <code>300 K</code>처럼 쓴다. 변환 공식은 \(T(\text{K}) = t(^\circ\text{C}) + 273.15\)이며, 온도 <em>변화량(간격)</em>은 \(\Delta T(\text{K}) = \Delta t(^\circ\text{C})\)로 똑같다.</li>
+        <li><strong>전하량(\(\text{C}\))과 전압(\(\text{V}\))은 기본 단위가 아니라 유도 단위!</strong>: 전기 분야의 SI 기본 단위는 전하량(\(\text{C}\))이 아니라 <strong>전류(\(\text{A}\))</strong>이다! (\(1\text{ C} = 1\text{ A}\cdot\text{s}\)) 내신 객관식에서 "기본량에 해당하지 않는 것은?"으로 가장 자주 출제되는 함정이다.</li>
+      </ul>
+    </div>
+
+    <h2>유도량·유도 단위와 SI 접두어</h2>
+
+    <p>
+      7대 기본량을 곱하거나 나누어 만들어지는 모든 물리량을 <strong>유도량(Derived Quantities)</strong>, 그 단위를 <strong>유도 단위(Derived Units)</strong>라고 합니다.
+      예를 들어 속력은 길이와 시간의 비(\(\text{m/s}\)), 힘은 질량과 가속도의 곱(\(\text{N} = \text{kg}\cdot\text{m/s}^2\)), 일·에너지는 힘과 거리의 곱(\(\text{J} = \text{N}\cdot\text{m} = \text{kg}\cdot\text{m}^2/\text{s}^2\))입니다.
+      아래 연결망은 7개의 기본 단위가 어떻게 거대한 물리·화학·공학의 유도 단위 체계로 뻗어 나가는지 한눈에 보여줍니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 425" width="740" height="425" role="img" aria-label="7대 SI 기본 단위와 핵심 유도 단위의 연결망">
+        <defs>
+          <marker id="arr-si" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#64748b" />
+          </marker>
+          <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb" />
+          </marker>
+          <marker id="arr-red" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="425" rx="8" fill="#ffffff" />
+        <text x="24" y="28" font-size="14.5" font-weight="700" fill="#1a202c">7대 SI 기본 단위와 핵심 유도 단위의 조립 연결망 (2019년 기본 상수 기준)</text>
+        <text x="24" y="46" font-size="11.5" fill="#4a5568">상단 7개 기본 단위의 곱셈·나눗셈만으로 역학·전자기학·열역학·화학의 모든 유도 단위가 만들어진다.</text>
+
+        <!-- Tier Labels -->
+        <text x="20" y="65" font-size="10.5" font-weight="700" fill="#1d4ed8">① 7대 SI 기본 단위 (Base Units) + 정의 상수</text>
+
+        <!-- 7 Base Unit Boxes (y=72, h=64, w=92, gap=10, start x=18) -->
+        <!-- 1. s (cx=64) -->
+        <rect x="18" y="72" width="92" height="64" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <text x="64" y="95" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">s</text>
+        <text x="64" y="112" font-size="10.5" text-anchor="middle" fill="#1e40af">시간 (초)</text>
+        <text x="64" y="128" font-size="9.5" text-anchor="middle" fill="#475569">Δν_Cs</text>
+
+        <!-- 2. m (cx=166) -->
+        <rect x="120" y="72" width="92" height="64" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <text x="166" y="95" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">m</text>
+        <text x="166" y="112" font-size="10.5" text-anchor="middle" fill="#1e40af">길이 (미터)</text>
+        <text x="166" y="128" font-size="9.5" text-anchor="middle" fill="#475569">광속 c</text>
+
+        <!-- 3. kg (cx=268) -->
+        <rect x="222" y="72" width="92" height="64" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <text x="268" y="95" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">kg</text>
+        <text x="268" y="112" font-size="10.5" text-anchor="middle" fill="#1e40af">질량 (킬로그램)</text>
+        <text x="268" y="128" font-size="9.5" text-anchor="middle" fill="#475569">플랑크 상수 h</text>
+
+        <!-- 4. A (cx=370) -->
+        <rect x="324" y="72" width="92" height="64" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <text x="370" y="95" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">A</text>
+        <text x="370" y="112" font-size="10.5" text-anchor="middle" fill="#1e40af">전류 (암페어)</text>
+        <text x="370" y="128" font-size="9.5" text-anchor="middle" fill="#475569">기본 전하 e</text>
+
+        <!-- 5. K (cx=472) -->
+        <rect x="426" y="72" width="92" height="64" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <text x="472" y="95" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">K</text>
+        <text x="472" y="112" font-size="10.5" text-anchor="middle" fill="#1e40af">온도 (켈빈)</text>
+        <text x="472" y="128" font-size="9.5" text-anchor="middle" fill="#475569">볼츠만 상수 k_B</text>
+
+        <!-- 6. mol (cx=574) -->
+        <rect x="528" y="72" width="92" height="64" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <text x="574" y="95" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">mol</text>
+        <text x="574" y="112" font-size="10.5" text-anchor="middle" fill="#1e40af">물질량 (몰)</text>
+        <text x="574" y="128" font-size="9.5" text-anchor="middle" fill="#475569">아보가드로 N_A</text>
+
+        <!-- 7. cd (cx=676) -->
+        <rect x="630" y="72" width="92" height="64" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <text x="676" y="95" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">cd</text>
+        <text x="676" y="112" font-size="10.5" text-anchor="middle" fill="#1e40af">광도 (칸델라)</text>
+        <text x="676" y="128" font-size="9.5" text-anchor="middle" fill="#475569">시감효능 K_cd</text>
+
+        <!-- Connectors: Base -> Tier 1 Derived -->
+        <!-- s -> Hz -->
+        <path d="M56,136 L56,188" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-blue)" />
+        <!-- s -> m/s -->
+        <path d="M84,136 C84,162 152,162 162,188" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-si)" />
+        <!-- m -> m/s -->
+        <path d="M166,136 L176,188" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-si)" />
+        <!-- m -> N -->
+        <path d="M192,136 C215,164 282,164 300,188" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-blue)" />
+        <!-- kg -> N -->
+        <path d="M268,136 C268,162 318,162 325,188" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-blue)" />
+        <!-- s -> N (subtle top arch) -->
+        <path d="M98,136 C125,154 275,154 312,188" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-si)" />
+        <!-- A -> C -->
+        <path d="M378,136 C392,164 436,164 452,188" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-blue)" />
+        <!-- s -> C (dashed) -->
+        <path d="M104,136 C175,148 410,148 440,188" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-si)" />
+        <!-- K & mol -> R / Concentration -->
+        <path d="M478,136 C492,164 562,164 578,188" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-si)" />
+        <path d="M574,136 L598,188" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-si)" />
+        <!-- cd -> lx -->
+        <path d="M676,136 L676,188" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-si)" />
+
+        <!-- Tier 1 Derived Units (y=192, h=58) -->
+        <text x="20" y="184" font-size="10.5" font-weight="700" fill="#047857">② 1차 유도 단위</text>
+
+        <!-- Hz -->
+        <rect x="18" y="192" width="90" height="58" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+        <text x="63" y="213" font-size="13" font-weight="700" text-anchor="middle" fill="#065f46">Hz (진동수)</text>
+        <text x="63" y="232" font-size="10.5" text-anchor="middle" fill="#047857">s⁻¹</text>
+
+        <!-- v, a -->
+        <rect x="122" y="192" width="126" height="58" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+        <text x="185" y="213" font-size="12.5" font-weight="700" text-anchor="middle" fill="#065f46">속력 · 가속도</text>
+        <text x="185" y="232" font-size="10.5" text-anchor="middle" fill="#047857">m·s⁻¹ / m·s⁻²</text>
+
+        <!-- N (Force) -->
+        <rect x="262" y="192" width="136" height="58" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+        <text x="330" y="213" font-size="13.5" font-weight="700" text-anchor="middle" fill="#92400e">N (힘 · 뉴턴)</text>
+        <text x="330" y="232" font-size="10.5" text-anchor="middle" fill="#b45309">kg·m·s⁻²</text>
+
+        <!-- C (Charge) -->
+        <rect x="412" y="192" width="112" height="58" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+        <text x="468" y="213" font-size="13" font-weight="700" text-anchor="middle" fill="#065f46">C (전하량)</text>
+        <text x="468" y="232" font-size="10.5" text-anchor="middle" fill="#047857">A·s</text>
+
+        <!-- Thermal / Molar -->
+        <rect x="538" y="192" width="104" height="58" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+        <text x="590" y="213" font-size="12" font-weight="700" text-anchor="middle" fill="#065f46">몰농도·열량</text>
+        <text x="590" y="232" font-size="10" text-anchor="middle" fill="#047857">mol/m³, J/K</text>
+
+        <!-- Lux -->
+        <rect x="652" y="192" width="70" height="58" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+        <text x="687" y="213" font-size="12.5" font-weight="700" text-anchor="middle" fill="#065f46">lx (조도)</text>
+        <text x="687" y="232" font-size="10" text-anchor="middle" fill="#047857">cd·sr/m²</text>
+
+        <!-- Connectors: Tier 1 -> Tier 2 Derived -->
+        <!-- N -> Pa -->
+        <path d="M294,250 C250,278 158,278 130,300" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-red)" />
+        <text x="195" y="274" font-size="9.5" fill="#b91c1c" text-anchor="middle">÷ m²</text>
+
+        <!-- N -> J -->
+        <path d="M330,250 L306,300" fill="none" stroke="#dc2626" stroke-width="1.7" marker-end="url(#arr-red)" />
+        <text x="334" y="278" font-size="9.5" fill="#b91c1c">× m</text>
+
+        <!-- J -> W (horizontal right arrow at y=332) -->
+        <path d="M388,332 L426,332" fill="none" stroke="#dc2626" stroke-width="1.7" marker-end="url(#arr-red)" />
+        <text x="407" y="324" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">÷ s</text>
+
+        <!-- C -> V -->
+        <path d="M482,250 C520,278 608,278 632,300" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-blue)" />
+        <text x="572" y="274" font-size="9.5" fill="#1d4ed8" text-anchor="middle">J ÷ C (또는 W ÷ A)</text>
+
+        <!-- W -> V (horizontal right arrow) -->
+        <path d="M566,332 L592,332" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-red)" />
+
+        <!-- Tier 2 Derived Units (y=302, h=62) -->
+        <text x="20" y="294" font-size="10.5" font-weight="700" fill="#b91c1c">③ 고차 핵심 유도 단위 (수능·내신 최빈출 전개식)</text>
+
+        <!-- Pa -->
+        <rect x="24" y="302" width="168" height="62" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+        <text x="108" y="323" font-size="13" font-weight="700" text-anchor="middle" fill="#991b1b">Pa (압력 · 파스칼)</text>
+        <text x="108" y="340" font-size="10.5" text-anchor="middle" fill="#b91c1c">N/m² = kg·m⁻¹·s⁻²</text>
+        <text x="108" y="355" font-size="9.5" text-anchor="middle" fill="#64748b">1 atm ≈ 101,325 Pa</text>
+
+        <!-- J -->
+        <rect x="212" y="302" width="176" height="62" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+        <text x="300" y="323" font-size="13" font-weight="700" text-anchor="middle" fill="#991b1b">J (일·에너지 · 줄)</text>
+        <text x="300" y="340" font-size="10.5" text-anchor="middle" fill="#b91c1c">N·m = kg·m²·s⁻²</text>
+        <text x="300" y="355" font-size="9.5" text-anchor="middle" fill="#64748b">운동·위치·열·전기에너지 공통</text>
+
+        <!-- W -->
+        <rect x="430" y="302" width="136" height="62" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+        <text x="498" y="323" font-size="13" font-weight="700" text-anchor="middle" fill="#991b1b">W (일률 · 와트)</text>
+        <text x="498" y="340" font-size="10.5" text-anchor="middle" fill="#b91c1c">J/s = kg·m²·s⁻³</text>
+        <text x="498" y="355" font-size="9.5" text-anchor="middle" fill="#64748b">1초당 소비 에너지</text>
+
+        <!-- V -->
+        <rect x="596" y="302" width="126" height="62" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+        <text x="659" y="323" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">V (전압 · 볼트)</text>
+        <text x="659" y="340" font-size="10.5" text-anchor="middle" fill="#1d4ed8">J/C = W/A</text>
+        <text x="659" y="355" font-size="9.5" text-anchor="middle" fill="#475569">kg·m²·s⁻³·A⁻¹</text>
+
+        <!-- Bottom note -->
+        <rect x="24" y="378" width="698" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="373" y="398" font-size="11" text-anchor="middle" fill="#1e293b"><tspan font-weight="700" fill="#92400e">암기 팁:</tspan> 힘(1 N = kg·m/s²) → ×m 하면 에너지(1 J) → ÷s 하면 일률(1 W) → ÷A 하면 전압(1 V)으로 연쇄 도출된다!</text>
+      </svg>
+      <div class="caption">7대 SI 기본 단위에서 출발해 역학(N, Pa, J, W)과 전자기학(C, V) 핵심 유도 단위가 연쇄적으로 조립되는 구조.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>필수 SI 접두어 정리표 (펨토 f ~ 테라 T)</caption>
+      <thead>
+        <tr>
+          <th>접두어</th>
+          <th>기호</th>
+          <th>배수</th>
+          <th>과학·일상 대표 활용 사례</th>
+          <th>접두어</th>
+          <th>기호</th>
+          <th>배수</th>
+          <th>과학·일상 대표 활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>테라</strong> (tera)</td>
+          <td><code>T</code></td>
+          <td>\(10^{12}\)</td>
+          <td>하드디스크 용량(\(2\text{ TB}\)), 연두색 빛 진동수(\(540\text{ THz}\))</td>
+          <td><strong>밀리</strong> (milli)</td>
+          <td><code>m</code></td>
+          <td>\(10^{-3}\)</td>
+          <td>눈금자 최소 눈금(\(1\text{ mm}\)), 강수량, 전류(\(10\text{ mA}\))</td>
+        </tr>
+        <tr>
+          <td><strong>기가</strong> (giga)</td>
+          <td><code>G</code></td>
+          <td>\(10^{9}\)</td>
+          <td>CPU 클럭(\(3.5\text{ GHz}\)), 발전소 출력(\(1\text{ GW}\))</td>
+          <td><strong>마이크로</strong> (micro)</td>
+          <td><code>μ</code></td>
+          <td>\(10^{-6}\)</td>
+          <td>진핵세포 지름(\(10\,\mu\text{m}\)), 미세먼지(\(\text{PM}_{2.5}\))</td>
+        </tr>
+        <tr>
+          <td><strong>메가</strong> (mega)</td>
+          <td><code>M</code></td>
+          <td>\(10^{6}\)</td>
+          <td>FM 라디오 주파수(\(95.9\text{ MHz}\)), 대기압(\(0.1\text{ MPa}\))</td>
+          <td><strong>나노</strong> (nano)</td>
+          <td><code>n</code></td>
+          <td>\(10^{-9}\)</td>
+          <td>가시광선 파장(\(400\sim 700\text{ nm}\)), 반도체 선폭(\(2\text{ nm}\))</td>
+        </tr>
+        <tr>
+          <td><strong>킬로</strong> (kilo)</td>
+          <td><code>k</code></td>
+          <td>\(10^{3}\)</td>
+          <td>거리(\(1\text{ km}\)), 질량(\(1\text{ kg}\)), 전력량(\(1\text{ kWh}\))</td>
+          <td><strong>피코</strong> (pico)</td>
+          <td><code>p</code></td>
+          <td>\(10^{-12}\)</td>
+          <td>원자 반지름(\(53\text{ pm}\)), 소형 축전기(\(100\text{ pF}\))</td>
+        </tr>
+        <tr>
+          <td><strong>데시·센티</strong></td>
+          <td><code>d, c</code></td>
+          <td>\(10^{-1}, 10^{-2}\)</td>
+          <td>소리 크기(\(\text{dB}\)), 키·길이(\(\text{cm}\)) — <em>대소문자 엄격 구분!</em></td>
+          <td><strong>펨토</strong> (femto)</td>
+          <td><code>f</code></td>
+          <td>\(10^{-15}\)</td>
+          <td>원자핵 반지름(\(\sim 1\text{ fm}\)), 화학 결합 절단(\(10\text{ fs}\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>차원 분석으로 물리 공식 검산하고 유도하기</h2>
+
+    <p>
+      <strong>차원(Dimension)</strong>이란 단위의 종류(\(\text{m}, \text{cm}, \text{km}\))를 초월하여 그 물리량이 본질적으로 어떤 기본량들의 조합인지를 나타낸 것입니다.
+      길이 차원은 \([\text{L}]\), 질량 차원은 \([\text{M}]\), 시간 차원은 \([\text{T}]\), 전류 차원은 \([\text{I}]\)로 씁니다.
+      예를 들어 속력의 차원은 \([v] = [\text{L}\text{T}^{-1}]\), 가속도는 \([a] = [\text{L}\text{T}^{-2}]\), 힘은 \([F] = [\text{M}\text{L}\text{T}^{-2}]\), 에너지는 \([E] = [\text{M}\text{L}^2\text{T}^{-2}]\)입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>차원 분석(Dimensional Analysis)의 3대 대원칙과 한계</strong>
+      <ol>
+        <li><strong>차원 동차성의 원리</strong>: 물리적으로 옳은 등식에서 <strong>좌변과 우변의 차원은 반드시 일치</strong>해야 한다.</li>
+        <li><strong>덧셈·뺄셈 제한 원칙</strong>: 오직 <strong>차원이 같은 항끼리만</strong> 더하거나 뺄 수 있다. (예: \(s = v_0 t + \frac{1}{2}at^2\)에서 세 항의 차원은 모두 \([\text{L}]\)로 같다! 길이와 속력을 더하는 식은 즉시 탈락!)</li>
+        <li><strong>초월함수 무차원 원칙</strong>: 삼각함수(\(\sin\theta\)), 지수함수(\(e^x\)), 로그함수(\(\ln x\))의 괄호 안 인수는 반드시 <strong>차원이 없는 순수한 수(무차원량, \([1]\))</strong>여야 한다.</li>
+      </ol>
+      <em>한계 주의: 차원 분석은 공식의 <strong>필요조건</strong>을 검증할 뿐 충분조건은 아니다! 예컨대 \(E_k = mv^2\)과 \(E_k = \frac{1}{2}mv^2\)은 차원이 모두 \([\text{M}\text{L}^2\text{T}^{-2}]\)로 같으므로, \(\frac{1}{2}\)이나 \(2\pi\) 같은 <strong>무차원 비례상수</strong>는 차원 분석만으로 구할 수 없고 실험이나 미적분 유도로 확정해야 한다.</em>
+    </div>
+
+    <div class="proof-box">
+      <strong>차원 분석의 위력 · 단진자의 주기 공식 \(T = k\sqrt{\dfrac{\ell}{g}}\) 순수 차원만으로 유도하기</strong>
+      <p>실의 길이 \(\ell\), 추의 질량 \(m\), 중력가속도 \(g\)가 주어졌을 때, 단진자가 한 번 왕복하는 주기 \(T\)가 다음 꼴로 비례한다고 가정하자 (\(k\)는 무차원 상수):</p>
+      $$ T = k \, m^{\alpha} \, \ell^{\beta} \, g^{\gamma} $$
+      <ol>
+        <li><strong>양변의 차원 대입</strong>: \([T] = [\text{T}^1]\), \([m] = [\text{M}]\), \([\ell] = [\text{L}]\), \([g] = [\text{L}\text{T}^{-2}]\)이므로
+          $$ [\text{M}^0 \text{L}^0 \text{T}^1] = [\text{M}]^{\alpha} [\text{L}]^{\beta} [\text{L}\text{T}^{-2}]^{\gamma} = [\text{M}^{\alpha} \text{L}^{\beta + \gamma} \text{T}^{-2\gamma}] $$
+        </li>
+        <li><strong>지수 비교(연립방정식)</strong>:
+          <ul>
+            <li>질량 \([\text{M}]\): \(\alpha = \mathbf{0}\) → <em>놀랍게도 단진자의 주기는 추의 질량 \(m\)과 전혀 무관하다(진자의 등시성)!</em></li>
+            <li>시간 \([\text{T}]\): \(-2\gamma = 1 \implies \gamma = -\dfrac{1}{2}\)</li>
+            <li>길이 \([\text{L}]\): \(\beta + \gamma = 0 \implies \beta = -\gamma = +\dfrac{1}{2}\)</li>
+          </ul>
+        </li>
+        <li><strong>결론 도출</strong>: 따라서 \(T = k \, \ell^{1/2} g^{-1/2} = k\sqrt{\dfrac{\ell}{g}}\)이다. (실제 역학 유도 결과 \(k = 2\pi\)이므로 \(T = 2\pi\sqrt{\dfrac{\ell}{g}}\)!)</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · SI 단위 환산, 공식 차원 검산 및 만유인력 상수 \(G\)의 단위 도출</strong>
+      <p><strong>[문제 A · 단위 환산(속력과 밀도)]</strong> (1) 시속 \(72\text{ km/h}\)를 \(\text{m/s}\)로, (2) 물의 밀도 \(1.0\text{ g/cm}^3\)를 SI 기본 단위인 \(\text{kg/m}^3\)로 환산하시오.</p>
+      <ul>
+        <li>(1) \(72\,\dfrac{\text{km}}{\text{h}} = 72 \times \dfrac{1\,000\text{ m}}{3\,600\text{ s}} = \mathbf{20\text{ m/s}}\). <em>(실전 팁: \(\text{km/h} \to \text{m/s}\)는 \(3.6\)으로 나눈다!)</em></li>
+        <li>(2) \(1.0\,\dfrac{\text{g}}{\text{cm}^3} = 1.0 \times \dfrac{10^{-3}\text{ kg}}{(10^{-2}\text{ m})^3} = \dfrac{10^{-3}\text{ kg}}{10^{-6}\text{ m}^3} = \mathbf{1\,000\text{ kg/m}^3}\). <em>(주의: \((10^{-2})^3 = 10^{-6}\)의 세제곱을 빠뜨려 \(0.1\)로 쓰는 실수 경계!)</em></li>
+      </ul>
+
+      <p><strong>[문제 B · 물리 공식 차원 검산]</strong> 한 학생이 원운동 구심력 공식을 기억이 가물가물해 ① \(F = \frac{mv}{r}\) ② \(F = \frac{mv^2}{r}\) ③ \(F = \frac{mv^2}{r^2}\) 중 하나로 적었다. 차원 분석으로 올바른 식을 판별하시오.</p>
+      <ul>
+        <li>힘의 목표 차원: \([F] = [ma] = [\text{M}\text{L}\text{T}^{-2}]\).</li>
+        <li>① \(\left[\frac{mv}{r}\right] = \frac{\text{M}\cdot\text{L}\text{T}^{-1}}{\text{L}} = [\text{M}\text{T}^{-1}]\) (탈락!)</li>
+        <li>② \(\left[\frac{mv^2}{r}\right] = \frac{\text{M}\cdot(\text{L}\text{T}^{-1})^2}{\text{L}} = \mathbf{[\text{M}\text{L}\text{T}^{-2}]}\) (<strong>차원 일치! 정답 ②</strong>)</li>
+        <li>③ \(\left[\frac{mv^2}{r^2}\right] = [\text{M}\text{T}^{-2}]\) (탈락!)</li>
+      </ul>
+
+      <p><strong>[문제 C · 만유인력 상수 \(G\)의 SI 기본 단위 표현]</strong> 만유인력 법칙 \(F = G\dfrac{m_1 m_2}{r^2}\)에서 상수 \(G\)의 단위를 SI 기본 단위(\(\text{kg, m, s}\))만으로 나타내시오.</p>
+      <ul>
+        <li>\(G = \dfrac{F r^2}{m_1 m_2}\)이므로 단위는 \(\dfrac{\text{N}\cdot\text{m}^2}{\text{kg}^2} = \dfrac{(\text{kg}\cdot\text{m}\cdot\text{s}^{-2})\cdot\text{m}^2}{\text{kg}^2} = \mathbf{\text{m}^3\cdot\text{kg}^{-1}\cdot\text{s}^{-2}}\).</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · SI 기본 단위(2019년 재정의), 접두어 환산, 차원 분석 수업 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "프랑스 파리 금고 안에 모셔 둔 쇠덩이(킬로그램 원기)가 100년 동안 먼지가 붙거나 깎여서 \(0.05\text{ mg}\) 무거워졌다면, 전 세계 사람들의 몸무게는 일제히 가벼워진 걸까요?" ② "만약 외계 문명과 전파로 통신하면서 '우리 별의 \(1\text{ m}\)와 \(1\text{ kg}\)의 크기'를 실물을 보내지 않고 설명하려면 무엇을 기준으로 알려주어야 할까요?" ③ "전류(\(\text{A}\))와 전하량(\(\text{C}\)) 중 어느 쪽이 SI 기본 단위일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"질량의 기본 단위는 그램(\(\text{g}\)), 온도의 기본 단위는 섭씨(\(^\circ\text{C}\))라고 답함"</em> → 7대 기본 단위 카드를 칠판에 붙일 때 <strong><code>kg</code>의 <code>k</code>와 <code>K</code>(도 기호 없음!)</strong>에만 붉은색 동그라미를 쳐 예외 포인트로 각인시킨다. ② <em>"면적(\(\text{cm}^2 \to \text{m}^2\))이나 부피(\(\text{cm}^3 \to \text{m}^3\)) 환산 시 지수를 제곱·세제곱하지 않음"</em> → \(1\text{ m} = 100\text{ cm}\)의 양변을 괄호째 세제곱하는 과정 \((1\text{ m})^3 = (100\text{ cm})^3 = 10^6\text{ cm}^3\)을 반드시 1줄 쓰게 한다. ③ <em>"차원 분석을 통과하면 그 공식은 100% 맞다고 믿음"</em> → 반례 \(E_k = 100mv^2\)을 즉석 제시해 "차원 검산은 <strong>틀린 식을 걸러내는 방화벽</strong>이지, \(\frac{1}{2}\) 같은 무차원 상수까지 맞춰 주는 마법은 아니다"를 명확히 한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 7대 기본 단위를 <strong>'레고 기본 블록 7종'</strong>에 비유하고, 유도 단위를 '레고 조립품(자동차=힘, 집=에너지)'으로 판서한다. 이어서 NASA 화성 기후 궤도선 사고(1999)와 에어캐나다 '김리 글라이더(1983, 파운드↔킬로그램 연료 오계산)' 일화를 2분 브리핑하면 단위 통일의 중요성이 단숨에 와닿는다. 심화반에서는 2019년 SI 재정의 7대 상수 포스터(BIPM)를 띄워 놓고 "우주 공통 언어로서의 기본 상수" 토론으로 확장한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중학교에서 흩어져 배운 \(\text{m/s, N, J, W, Pa, A, V}\)를 단 하나의 체계로 묶는 결정적 단원이다. 후속으로 통합과학1 <em>역학적 시스템(\(F=ma, I=F\Delta t, W=Fs\))</em>, 통합과학2 <em>전기 에너지·효율(\(P=VI\))</em>, 화학 <em>몰(\(\text{mol}\))과 아보가드로 수</em>, 물리학 <em>열역학·전자기학</em> 전 단원에서 단위 검산 습관이 실수를 획기적으로 줄여 준다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·2028 수능에서는 2019년 재정의의 세부 양자 물리학 수식(조지프슨·양자 홀 수식)을 묻지 않으며, <strong>"인공 원기(유물)의 시공간적 변화 한계를 극복하고 불변의 자연 기본 상수로 재정의했다"</strong>는 과학적 의의와 <strong>7대 기본량 vs 유도량 구분, 유도 단위의 기본 단위 전개(예: \(\text{J} = \text{kg}\cdot\text{m}^2/\text{s}^2\)), 차원 검산</strong>을 핵심 평가 요소로 삼아야 한다. 또한 SI 기호 대소문자 구분(\(\text{m}\) 밀리 vs \(\text{M}\) 메가, \(\text{s}\) 초 vs \(\text{S}\) 지멘스, \(\text{K}\) 켈빈 vs \(\text{k}\) 킬로) 감점 주의사항을 사전에 안내한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 측정과 어림, 오차와 유효숫자 -->
+    <!-- ===================================================================== -->
+    <h1>측정과 어림, 오차와 유효숫자</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>10통과1-01-03</var></span>
+      <ul>
+        <li><strong>성취기준</strong>: 과학 탐구에서 측정과 어림의 의미를 알고, 일상생활의 여러 가지 상황에서 측정 표준의 유용성과 필요성을 논증할 수 있다.</li>
+        <li><strong>중등 수학·과학 연계</strong>: 반올림과 어림값, 대푯값(평균)과 산포도(편차·표준편차), 눈금실린더·전자저울·온도계 눈금 읽기.</li>
+      </ul>
+    </div>
+
+    <p>
+      과학 탐구에서 자연의 물리량을 정량화하는 두 가지 핵심 방법은 도구를 사용해 정밀한 값을 얻는 <strong>측정(Measurement)</strong>과, 합리적 근거와 비례 추론을 바탕으로 대략적인 자릿수와 크기를 가늠하는 <strong>어림(Estimation)</strong>입니다.
+      측정이 정밀한 결론을 보장한다면, 어림은 복잡한 문제의 규모를 빠르게 파악하고 측정 결과가 터무니없이 틀리지 않았는지 걸러내는 나침반 역할을 합니다.
+    </p>
+
+    <h2>측정 표준의 중요성과 소급성 체계</h2>
+
+    <p>
+      고대에는 팔꿈치에서 중지 끝까지의 길이(큐빗, cubit)나 왕의 발 길이(피트, foot)처럼 사람의 신체를 길이 기준으로 삼았습니다.
+      하지만 지역과 시대마다 기준이 제각각이었기 때문에 세금 징수, 상거래, 건축 부품 호환에서 끊임없는 분쟁이 벌어졌습니다.
+      오늘날 전 세계가 단일 기준에 합의해 유지하는 <strong>측정 표준(Measurement Standard)</strong>은 과학 연구뿐 아니라 현대 문명의 신뢰 인프라 자체입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>일상·산업·과학 분야별 측정 표준의 유용성과 부재 시 위험 사례</caption>
+      <thead>
+        <tr>
+          <th>분야</th>
+          <th>측정 표준 적용 사례</th>
+          <th>표준이 무너질 경우 발생하는 문제</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>의료·보건</strong></td>
+          <td>혈압계(\(\text{mmHg}\)), 혈당 측정기(\(\text{mg/dL}\)), 암 방사선 치료 선량(\(\text{Gy}\))의 국가 표준 교정</td>
+          <td>병원마다 혈당·혈압 수치가 달라 오진 발생; 방사선량 수% 오차로 암세포 미제거 또는 정상 조직 손상</td>
+        </tr>
+        <tr>
+          <td><strong>첨단 산업·제조</strong></td>
+          <td>반도체 나노 선폭 계측, 항공기·자동차 글로벌 부품 공차(\(\mu\text{m}\) 단위) 규격</td>
+          <td>한국에서 만든 엔진 볼트가 유럽 기체에 맞지 않아 조립 불가, 대량 리콜 및 안전 사고 유발</td>
+        </tr>
+        <tr>
+          <td><strong>공정 거래·소비</strong></td>
+          <td>주유소 유량계, 마트 전자저울, 가정용 전기·수도·가스 계량기의 법정 정기 검정</td>
+          <td>계량 조작과 정량 미달로 소비자 피해 및 시장 거래 신뢰 붕괴</td>
+        </tr>
+        <tr>
+          <td><strong>기후·환경·우주</strong></td>
+          <td>전 지구 평균 기온, 대기 중 \(\text{CO}_2\) 농도(\(\text{ppm}\)), 미세먼지(\(\mu\text{g/m}^3\)), 국제 원자시(UTC) 동기화</td>
+          <td>국가별 관측 데이터를 합산·비교할 수 없어 기후 변화 추세 판정 및 국제 위성·금융망 동기화 불가능</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      현대 측정 체계는 최상위 국제 기준(국제도량형국, BIPM) → 각국 국가측정표준기관(한국표준과학연구원, KRISS) → 교정 기관 → 병원·공장·학교 실험실의 계측기로 이어지는 끊김 없는 교정 사슬, 즉 <strong>측정 소급성(Metrological Traceability)</strong>을 통해 어느 곳에서 측정하든 동일한 신뢰도를 보장합니다.
+    </p>
+
+    <h2>정확도 vs 정밀도, 계통 오차 vs 우연 오차</h2>
+
+    <p>
+      아무리 정교한 측정 기기를 사용하더라도 모든 측정에는 <strong>참값(True Value)</strong>과 <strong>측정값(Measured Value)</strong> 사이의 차이인 <strong>오차(Error)</strong>가 필연적으로 존재합니다.
+      일상에서는 '정확하다'와 '정밀하다'를 섞어 쓰지만, 과학에서는 두 개념이 원인과 해결책까지 완전히 다른 독립적 지표입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>오차, 상대 오차 및 정확도·정밀도의 엄밀한 정의</strong>
+      $$ \text{오차(절대 오차)} = \text{측정값} - \text{참값}, \qquad \text{상대 오차(\%)} = \frac{|\text{측정값} - \text{참값}|}{|\text{참값}|} \times 100\% $$
+      <ul>
+        <li><strong>정확도 (Accuracy)</strong>: 측정값(또는 여러 측정값의 <strong>평균</strong>)이 <strong>참값(표적 중심)</strong>에 얼마나 가까운가? → <em>편향(Bias)이 작을수록 높음!</em></li>
+        <li><strong>정밀도 (Precision)</strong>: 같은 대상을 여러 번 반복 측정했을 때 측정값들이 <strong>서로 얼마나 좁게 뭉쳐(재현성 있게)</strong> 나오는가? → <em>산포도(표준편차)가 작을수록 높음!</em></li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 465" width="700" height="465" role="img" aria-label="정확도와 정밀도의 관계를 나타낸 과녁 4분면 비교도">
+        <defs>
+          <marker id="arr-err" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L6,3.5 L0,7 Z" fill="#dc2626" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="700" height="465" rx="8" fill="#ffffff" />
+        <text x="24" y="27" font-size="14.5" font-weight="700" fill="#1a202c">정확도(Accuracy) vs 정밀도(Precision) 과녁 4분면 진단도</text>
+        <text x="24" y="45" font-size="11.5" fill="#4a5568">과녁 중심(빨간 점) = 참값 · 파란 점 = 각 측정값 · 초록 × = 측정값들의 평균</text>
+
+        <!-- ===== Card 1: High Accuracy, High Precision (Top-Left) ===== -->
+        <rect x="24" y="58" width="316" height="190" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+        <text x="182" y="79" font-size="12.5" font-weight="700" text-anchor="middle" fill="#15803d">① 높은 정확도 · 높은 정밀도 (이상적 측정)</text>
+        <!-- Target centered at (182, 144) -->
+        <circle cx="182" cy="144" r="50" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+        <circle cx="182" cy="144" r="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+        <circle cx="182" cy="144" r="18" fill="#fef2f2" stroke="#f87171" stroke-width="1.2" />
+        <circle cx="182" cy="144" r="5" fill="#dc2626" />
+        <!-- Clustered shots on bullseye -->
+        <circle cx="179" cy="141" r="3.4" fill="#2563eb" />
+        <circle cx="185" cy="143" r="3.4" fill="#2563eb" />
+        <circle cx="181" cy="148" r="3.4" fill="#2563eb" />
+        <circle cx="186" cy="147" r="3.4" fill="#2563eb" />
+        <circle cx="178" cy="146" r="3.4" fill="#2563eb" />
+        <circle cx="183" cy="139" r="3.4" fill="#2563eb" />
+        <!-- Mean cross -->
+        <path d="M178,140 L186,148 M186,140 L178,148" stroke="#15803d" stroke-width="2" />
+        <text x="182" y="216" font-size="11" text-anchor="middle" fill="#1e293b">계통 오차 <tspan font-weight="700" fill="#15803d">작음</tspan> · 우연 오차 <tspan font-weight="700" fill="#15803d">작음</tspan></text>
+        <text x="182" y="234" font-size="10.5" text-anchor="middle" fill="#475569">참값 근처에 촘촘히 모여 신뢰도가 가장 높음</text>
+
+        <!-- ===== Card 2: Low Accuracy, High Precision (Top-Right) ===== -->
+        <rect x="360" y="58" width="316" height="190" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+        <text x="518" y="79" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b45309">② 낮은 정확도 · 높은 정밀도 (영점 이탈!)</text>
+        <!-- Target centered at (518, 144) -->
+        <circle cx="518" cy="144" r="50" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+        <circle cx="518" cy="144" r="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+        <circle cx="518" cy="144" r="18" fill="#fef2f2" stroke="#f87171" stroke-width="1.2" />
+        <circle cx="518" cy="144" r="5" fill="#dc2626" />
+        <!-- Tight cluster offset to upper-right around (546, 118) -->
+        <circle cx="543" cy="115" r="3.4" fill="#2563eb" />
+        <circle cx="549" cy="116" r="3.4" fill="#2563eb" />
+        <circle cx="545" cy="121" r="3.4" fill="#2563eb" />
+        <circle cx="551" cy="120" r="3.4" fill="#2563eb" />
+        <circle cx="541" cy="120" r="3.4" fill="#2563eb" />
+        <circle cx="547" cy="113" r="3.4" fill="#2563eb" />
+        <!-- Systematic error arrow -->
+        <line x1="521" y1="141" x2="541" y2="122" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arr-err)" />
+        <text x="580" y="142" font-size="10" font-weight="700" fill="#dc2626">계통 오차</text>
+        <text x="580" y="155" font-size="9.5" fill="#b91c1c">(일정한 치우침)</text>
+        <text x="518" y="216" font-size="11" text-anchor="middle" fill="#1e293b">계통 오차 <tspan font-weight="700" fill="#dc2626">큼</tspan> · 우연 오차 <tspan font-weight="700" fill="#15803d">작음</tspan></text>
+        <text x="518" y="234" font-size="10.5" text-anchor="middle" fill="#475569">반복 평균해도 해결 불가 → 영점 보정(교정) 필수!</text>
+
+        <!-- ===== Card 3: High Accuracy, Low Precision (Bottom-Left) ===== -->
+        <rect x="24" y="262" width="316" height="190" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+        <text x="182" y="283" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">③ 높은 정확도 · 낮은 정밀도 (큰 산포)</text>
+        <!-- Target centered at (182, 348) -->
+        <circle cx="182" cy="348" r="50" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+        <circle cx="182" cy="348" r="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+        <circle cx="182" cy="348" r="18" fill="#fef2f2" stroke="#f87171" stroke-width="1.2" />
+        <circle cx="182" cy="348" r="5" fill="#dc2626" />
+        <!-- Wide symmetric scatter around (182, 348) -->
+        <circle cx="152" cy="328" r="3.4" fill="#2563eb" />
+        <circle cx="212" cy="330" r="3.4" fill="#2563eb" />
+        <circle cx="156" cy="374" r="3.4" fill="#2563eb" />
+        <circle cx="208" cy="368" r="3.4" fill="#2563eb" />
+        <circle cx="180" cy="312" r="3.4" fill="#2563eb" />
+        <circle cx="184" cy="382" r="3.4" fill="#2563eb" />
+        <!-- Mean cross right near center -->
+        <path d="M177,343 L187,353 M187,343 L177,353" stroke="#15803d" stroke-width="2.2" />
+        <text x="182" y="420" font-size="11" text-anchor="middle" fill="#1e293b">계통 오차 <tspan font-weight="700" fill="#15803d">작음</tspan> · 우연 오차 <tspan font-weight="700" fill="#dc2626">큼</tspan></text>
+        <text x="182" y="438" font-size="10.5" text-anchor="middle" fill="#475569">개별 값은 흩어지나 반복 측정 평균은 참값에 근접</text>
+
+        <!-- ===== Card 4: Low Accuracy, Low Precision (Bottom-Right) ===== -->
+        <rect x="360" y="262" width="316" height="190" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+        <text x="518" y="283" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b91c1c">④ 낮은 정확도 · 낮은 정밀도 (신뢰 불가)</text>
+        <!-- Target centered at (518, 348) -->
+        <circle cx="518" cy="348" r="50" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+        <circle cx="518" cy="348" r="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+        <circle cx="518" cy="348" r="18" fill="#fef2f2" stroke="#f87171" stroke-width="1.2" />
+        <circle cx="518" cy="348" r="5" fill="#dc2626" />
+        <!-- Wide off-center scatter around (488, 326) -->
+        <circle cx="476" cy="316" r="3.4" fill="#2563eb" />
+        <circle cx="508" cy="304" r="3.4" fill="#2563eb" />
+        <circle cx="474" cy="356" r="3.4" fill="#2563eb" />
+        <circle cx="516" cy="330" r="3.4" fill="#2563eb" />
+        <circle cx="496" cy="364" r="3.4" fill="#2563eb" />
+        <circle cx="484" cy="336" r="3.4" fill="#2563eb" />
+        <!-- Mean cross off-center -->
+        <path d="M488,330 L498,340 M498,330 L488,340" stroke="#15803d" stroke-width="2.2" />
+        <text x="518" y="420" font-size="11" text-anchor="middle" fill="#1e293b">계통 오차 <tspan font-weight="700" fill="#dc2626">큼</tspan> · 우연 오차 <tspan font-weight="700" fill="#dc2626">큼</tspan></text>
+        <text x="518" y="438" font-size="10.5" text-anchor="middle" fill="#475569">측정 기기 교체 및 실험 절차 전면 재설계 필요</text>
+      </svg>
+      <div class="caption">정확도(참값과의 근접성, 계통 오차 지배)와 정밀도(측정값 간 뭉침, 우연 오차 지배)의 4가지 조합 비교. ②번은 정밀해 보이지만 숨은 영점 오차 때문에 가장 위험한 함정이다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>계통 오차(Systematic Error) vs 우연 오차(Random Error) 완벽 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>계통 오차 (Systematic Error)</th>
+          <th>우연 오차 (Random Error)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>오차의 방향성</strong></td>
+          <td>참값에 대해 항상 <strong>한쪽 방향(+ 또는 -)으로 일정하게 치우침</strong></td>
+          <td>참값 주변에서 <strong>무작위로 양(+)·음(-) 방향에 고르게 흩어짐</strong></td>
+        </tr>
+        <tr>
+          <td><strong>주로 낮추는 지표</strong></td>
+          <td><strong>정확도 (Accuracy)</strong> 저하</td>
+          <td><strong>정밀도 (Precision)</strong> 저하</td>
+        </tr>
+        <tr>
+          <td><strong>주요 발생 원인</strong></td>
+          <td>저울 영점 불량, 열팽창으로 늘어난 쇠자, 측정자의 시차(눈금을 비스듬히 읽는 습관), 이론 모델의 마찰력 무시</td>
+          <td>미세한 공기 흐름·진동, 온도·전압의 무작위 요동, 스톱워치 반응 속도의 미세한 흔들림, 눈금 어림의 변동</td>
+        </tr>
+        <tr>
+          <td><strong>반복 측정 평균 시 변화</strong></td>
+          <td><strong>절대 줄어들지 않는다!</strong> (1,000번 재어 평균 내도 똑같이 치우침)</td>
+          <td>반복 횟수 \(N\)이 늘수록 평균의 불확도가 <strong>\(\dfrac{1}{\sqrt{N}}\)에 비례해 감소!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>해결·저감 대책</strong></td>
+          <td>표준 물질로 <strong>기기 교정(Calibration)</strong>, 영점 재설정, 시차 제거, 실험 방법 개선</td>
+          <td><strong>반복 측정 후 평균값 채택</strong>, 더 정밀한 계측기 사용, 환경 진동·온도 안정화</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>내신·수능 최빈출 경보 · "측정 횟수를 100번으로 늘리면 모든 오차가 0에 가까워진다?" (X!)</strong>
+      <p>
+        영점이 \(+2\text{ g}\)으로 밀린 전자저울로 참값 \(50.0\text{ g}\)인 분동을 100번 측정하면 \(52.01\text{ g}, 51.99\text{ g}, 52.00\text{ g}, \dots\)이 얻어진다.
+        평균값 \(52.00\text{ g}\)은 <strong>정밀도는 극도로 높지만 정확도는 여전히 \(+2.00\text{ g}\)만큼 틀려 있다!</strong>
+        반복 측정 평균은 오직 <strong>우연 오차만</strong> 상쇄하며, <strong>계통 오차는 기기 교정과 영점 보정으로만 제거할 수 있다</strong>는 점을 반드시 구분해야 한다.
+      </p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 측정 표준의 가치 논증과 정확도·정밀도(오차) 지도 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "우리 반 학생 30명이 각자 자기 '한 뼘'으로 교실 책상 가로 길이를 재어 칠판에 적으면 왜 숫자가 제각각 나올까요? 만약 목수에게 '내 4뼘 길이로 책상을 짜 주세요'라고 주문하면 어떤 일이 벌어질까요?" ② "참값이 \(100\text{ g}\)인 물체를 재었더니 저울 B는 5번 내내 \(95.0, 95.1, 94.9, 95.0, 95.0\text{ g}\)이 나왔습니다. 이 저울은 고장 난 걸까요, 아니면 쓸 만한 걸까요?" ③ "저울 B로 100번 더 재서 평균을 내면 \(100\text{ g}\)에 가까워질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"정확도와 정밀도를 동의어로 쓰며, 값이 매번 똑같이 나오는 저울 B를 '정확하다'고 답함"</em> → 과녁 4분면 그림에서 <strong>정확도 = 중심(참값) 적중 여부</strong>, <strong>정밀도 = 탄착군(점들끼리) 뭉침 정도</strong>로 시각적 앵커를 먼저 박아 준다. ② <em>"계통 오차도 측정 횟수를 늘리면 줄어든다"</em> → 교실 전자저울 위에 100원짜리 동전을 올려둔 채(영점 버튼을 누르지 않고) 5명에게 차례로 물체 질량을 재어 평균을 내게 하는 <strong>1분 영점 함정 시연</strong>을 하면 백 마디 설명보다 강력하게 각인된다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 양궁 선수 비유를 판서한다: <strong>정확도</strong>는 "과녁 정중앙(10점)을 맞히는 능력(조준경 영점 상태)", <strong>정밀도</strong>는 "팔이 흔들리지 않고 화살 6발을 동전 크기 안에 몰아 쏘는 능력(사격 일관성)". 조준경이 오른쪽으로 틀어진 국가대표 선수는 ②번(정밀도↑, 정확도↓)이 되며, 조준경 나사만 돌리면(교정!) 즉시 ①번으로 바뀐다는 서사가 학생들의 직관을 완벽히 열어 준다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중학교 통계(평균·표준편차) 개념을 실제 과학 실험 데이터 분석으로 끌어올리는 핵심 지점이다. 이후 고1 <em>과학탐구실험</em>의 모든 정량 보고서 작성, 물리학·화학 실험의 오차 원인 분석("이 오차는 공기 저항이라는 계통 오차인가, 초시계 반응이라는 우연 오차인가?")에서 매 차시 반복 활용된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 성취기준 <var>10통과1-01-03</var>은 단순 용어 암기보다 <strong>일상생활 속 측정 표준의 필요성을 근거를 들어 논증하는 수행·서술형 평가</strong>를 강조한다. 예컨대 "병원 혈당기·주유소 계량기·국제 기후 관측 중 하나를 골라 측정 표준이 없을 때의 문제점과 해결 체계를 논술하시오" 같은 문항이 2022 개정 교육과정 취지에 가장 부합한다.</li>
+      </ul>
+    </details>
+
+    <h2>페르미 추정(어림하기)과 합리적 근사</h2>
+
+    <p>
+      노벨 물리학상 수상자 엔리코 페르미(Enrico Fermi)는 1945년 최초의 핵실험 현장에서 폭풍이 지나갈 때 손에서 종잇조각을 떨어뜨려 날아간 거리만으로 폭발 에너지를 단 수십 초 만에 어림해 냈고, 이후 정밀 계측 결과와 자릿수가 놀랍도록 일치했습니다.
+      이처럼 직접 측정하기 어렵거나 자료가 부족한 대상을 기초 상식과 논리적 분해만으로 <strong>10의 거듭제곱 자릿수(Order of Magnitude) 수준에서 빠르게 추정하는 기법</strong>을 <strong>페르미 추정(Fermi Estimation)</strong>이라고 합니다.
+    </p>
+
+    <h3>페르미 추정 4단계 절차와 기하평균 전략</h3>
+    <ol>
+      <li><strong>1단계 (모델 분해)</strong>: 구하려는 거대한 값을 일상적으로 가늠할 수 있는 3~5개 하위 요소의 곱·나눗셈 식으로 쪼갠다.</li>
+      <li><strong>2단계 (구간 어림과 기하평균)</strong>: 어떤 값이 최소 \(a\) 이상이고 최대 \(b\) 이하라고 확신할 수 있다면, 산술평균 \(\frac{a+b}{2}\) 대신 <strong>기하평균 \(\sqrt{ab}\)</strong>를 대푯값으로 잡는다. (예: \(10 \sim 1\,000\) 사이로 짐작되면 \(\sqrt{10 \times 1\,000} = 100\)!)</li>
+      <li><strong>3단계 (오차 상쇄 효과)</strong>: 여러 독립 요소를 곱할 때 일부는 약간 크게, 일부는 약간 작게 어림하므로 통계적으로 <strong>과대·과소 오차가 서로 상쇄</strong>되어 최종 자릿수는 놀라울 만큼 참값에 근접한다.</li>
+      <li><strong>4단계 (차원 및 상식 검산)</strong>: 최종 식의 단위가 목표 물리량과 일치하는지 확인하고, 결과를 알려진 기준치와 비교해 터무니없는 비약이 없는지 점검한다.</li>
+    </ol>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 페르미 추정 실전 2제 (평생 심장 박동 수 &amp; 서울의 피아노 조율사 수)</strong>
+      <p><strong>[문제 A · 인간의 평생 심장 박동 수]</strong> 건강한 사람이 평생(약 80년) 동안 뛰는 심장 박동 총횟수를 10의 거듭제곱으로 어림하시오.</p>
+      <ul>
+        <li>1단계(분해): \(\text{총 박동 수} = (\text{분당 박동 수}) \times (\text{1시간 분}) \times (\text{1일 시간}) \times (\text{1년 일수}) \times (\text{평균 수명})\).</li>
+        <li>2단계(수치 어림): 안정 시 맥박 약 \(70\text{ 회/분}\), 1년 \(\approx 365\text{ 일} \times 24\text{ 시간} \times 60\text{ 분} \approx 5.26 \times 10^5\text{ 분}\), 수명 약 \(80\text{ 년}\).</li>
+        <li>3단계(계산): \(70 \times (5.26 \times 10^5) \times 80 \approx 2.95 \times 10^9 \approx \mathbf{3 \times 10^9\text{ 회}}\) (약 <strong>30억 회</strong>, 자릿수 \(10^9\) 척도!).</li>
+      </ul>
+
+      <p><strong>[문제 B · 서울시에 일하는 피아노 조율사 수 (페르미 고전 문제 한국판)]</strong> 인구 약 \(1\,000\text{만 명}\)(\(10^7\text{ 명}\))인 서울시에 전업 피아노 조율사는 대략 몇 명쯤 있을까?</p>
+      <ol>
+        <li><strong>서울시 가구 수</strong>: 평균 가구원 약 \(2.5\text{ 명}\) → \(10^7 \div 2.5 = 4 \times 10^6\text{ 가구}\).</li>
+        <li><strong>조율이 필요한 어쿠스틱 피아노 대수</strong>: 약 20가구 중 1가구(\(5\%\))가 조율 대상 피아노 보유(학교·학원·공연장 포함) → \(4 \times 10^6 \times 0.05 = 2 \times 10^5\text{ 대}\).</li>
+        <li><strong>연간 총 조율 수요</strong>: 피아노 1대당 평균 2년에 1번 조율(\(0.5\text{ 회/년}\)) → 연간 총 \(2 \times 10^5 \times 0.5 = 1 \times 10^5\text{ 회/년}\).</li>
+        <li><strong>조율사 1명의 연간 처리량</strong>: 이동 포함 1일 2대 × 연 250일 근무 = \(500\text{ 회/년}\).</li>
+        <li><strong>최종 추정</strong>:
+          $$ \text{피아노 조율사 수} = \frac{1 \times 10^5\text{ 회/년}}{500\text{ 회/(년}\cdot\text{명)}} = \mathbf{200\text{ 명}} \;\;(\text{약 수백 명, } 10^2\text{ 척도!}) $$
+          <em>(실제 국내 등록·활동 피아노 조율사 중 수도권 전업 인력도 수백 명 규모로, 자릿수가 놀랍게 일치한다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <h2>측정 도구의 최소 눈금과 유효숫자의 직관</h2>
+
+    <p>
+      아날로그 눈금자나 눈금실린더로 길이나 부피를 읽을 때는 <strong>확실하게 읽을 수 있는 최소 눈금 자리</strong>에 더해, 눈금 사이를 눈대중으로 어림한 <strong>최소 눈금의 \(\dfrac{1}{10}\) 자리 1개</strong>까지 함께 기록하는 것이 과학적 측정의 약속입니다.
+      이렇게 측정값에서 신뢰할 수 있는 자릿수(확실한 숫자 전부 + 마지막 어림 숫자 1개)를 통틀어 <strong>유효숫자(Significant Figures)</strong>라고 합니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 305" width="720" height="305" role="img" aria-label="1 cm 자와 1 mm 자로 같은 막대를 잴 때의 최소 눈금과 유효숫자 판독 비교">
+        <rect x="0" y="0" width="720" height="305" rx="8" fill="#ffffff" />
+        <text x="24" y="27" font-size="14.5" font-weight="700" fill="#1a202c">측정 도구의 최소 눈금과 유효숫자 직관: 같은 막대라도 4.3 cm ≠ 4.35 cm!</text>
+        <text x="24" y="45" font-size="11.5" fill="#4a5568">아날로그 계측기 판독 원칙 = [최소 눈금까지 확실한 숫자] + [최소 눈금의 1/10 어림 숫자 1자리]</text>
+
+        <!-- ===== Panel A: 1 cm Ruler (y=60..158) ===== -->
+        <text x="24" y="68" font-size="11.5" font-weight="700" fill="#1e40af">[도구 A] 최소 눈금이 1 cm인 자</text>
+
+        <!-- Metal rod: 0 to 4.35 cm (x=46 to 46 + 4.35*82 = 402.7) -->
+        <rect x="46" y="76" width="356.7" height="22" rx="3" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+        <text x="224" y="91" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">측정 대상 금속 막대 (실제 길이 4.35 cm)</text>
+
+        <!-- Ruler A body: 0 to 6 cm (x=46 to 538, step=82px per cm) -->
+        <rect x="46" y="102" width="492" height="36" fill="#fefce8" stroke="#ca8a04" stroke-width="1.4" />
+        <g stroke="#713f12" stroke-width="1.5" font-size="11" text-anchor="middle" fill="#713f12">
+          <line x1="46" y1="102" x2="46" y2="120" /><text x="46" y="133" stroke="none">0</text>
+          <line x1="128" y1="102" x2="128" y2="120" /><text x="128" y="133" stroke="none">1</text>
+          <line x1="210" y1="102" x2="210" y2="120" /><text x="210" y="133" stroke="none">2</text>
+          <line x1="292" y1="102" x2="292" y2="120" /><text x="292" y="133" stroke="none">3</text>
+          <line x1="374" y1="102" x2="374" y2="120" /><text x="374" y="133" stroke="none" font-weight="700">4</text>
+          <line x1="456" y1="102" x2="456" y2="120" /><text x="456" y="133" stroke="none" font-weight="700">5</text>
+          <line x1="538" y1="102" x2="538" y2="120" /><text x="538" y="133" stroke="none">6 cm</text>
+        </g>
+        <!-- Guide line at 4.35 cm (x=402.7) -->
+        <line x1="402.7" y1="74" x2="402.7" y2="146" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,2" />
+        <text x="403" y="158" font-size="10" font-weight="700" text-anchor="middle" fill="#dc2626">4와 5 사이 → 0.3 정도 어림</text>
+
+        <!-- Result Box A -->
+        <rect x="556" y="70" width="144" height="78" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" />
+        <text x="628" y="90" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">판독: 4.<tspan fill="#dc2626">3</tspan> cm</text>
+        <text x="628" y="109" font-size="10.5" text-anchor="middle" fill="#1e293b">확실한 숫자: <tspan font-weight="700">4</tspan></text>
+        <text x="628" y="125" font-size="10.5" text-anchor="middle" fill="#dc2626">어림한 숫자: <tspan font-weight="700">3</tspan> (불확실)</text>
+        <text x="628" y="141" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">→ 유효숫자 2자리</text>
+
+        <!-- ===== Panel B: 1 mm Ruler (y=176..270) ===== -->
+        <text x="24" y="182" font-size="11.5" font-weight="700" fill="#047857">[도구 B] 최소 눈금이 1 mm (0.1 cm)인 자</text>
+
+        <!-- Same Metal rod -->
+        <rect x="46" y="190" width="356.7" height="22" rx="3" fill="#86efac" stroke="#15803d" stroke-width="1.5" />
+        <text x="224" y="205" font-size="11" font-weight="700" text-anchor="middle" fill="#14532d">동일한 금속 막대 (실제 길이 4.35 cm)</text>
+
+        <!-- Ruler B body -->
+        <rect x="46" y="216" width="492" height="36" fill="#fefce8" stroke="#ca8a04" stroke-width="1.4" />
+        <!-- 1 mm ticks (8.2px step across 0..6 cm) -->
+        <path d="M54.2,216 v7 M62.4,216 v7 M70.6,216 v7 M78.8,216 v7 M87.0,216 v12 M95.2,216 v7 M103.4,216 v7 M111.6,216 v7 M119.8,216 v7 M136.2,216 v7 M144.4,216 v7 M152.6,216 v7 M160.8,216 v7 M169.0,216 v12 M177.2,216 v7 M185.4,216 v7 M193.6,216 v7 M201.8,216 v7 M218.2,216 v7 M226.4,216 v7 M234.6,216 v7 M242.8,216 v7 M251.0,216 v12 M259.2,216 v7 M267.4,216 v7 M275.6,216 v7 M283.8,216 v7 M300.2,216 v7 M308.4,216 v7 M316.6,216 v7 M324.8,216 v7 M333.0,216 v12 M341.2,216 v7 M349.4,216 v7 M357.6,216 v7 M365.8,216 v7 M382.2,216 v7 M390.4,216 v7 M398.6,216 v7 M406.8,216 v7 M415.0,216 v12 M423.2,216 v7 M431.4,216 v7 M439.6,216 v7 M447.8,216 v7 M464.2,216 v7 M472.4,216 v7 M480.6,216 v7 M488.8,216 v7 M497.0,216 v12 M505.2,216 v7 M513.4,216 v7 M521.6,216 v7 M529.8,216 v7"
+          stroke="#92400e" stroke-width="0.9" fill="none" />
+        <g stroke="#713f12" stroke-width="1.5" font-size="11" text-anchor="middle" fill="#713f12">
+          <line x1="46" y1="216" x2="46" y2="234" /><text x="46" y="247" stroke="none">0</text>
+          <line x1="128" y1="216" x2="128" y2="234" /><text x="128" y="247" stroke="none">1</text>
+          <line x1="210" y1="216" x2="210" y2="234" /><text x="210" y="247" stroke="none">2</text>
+          <line x1="292" y1="216" x2="292" y2="234" /><text x="292" y="247" stroke="none">3</text>
+          <line x1="374" y1="216" x2="374" y2="234" /><text x="374" y="247" stroke="none" font-weight="700">4</text>
+          <line x1="456" y1="216" x2="456" y2="234" /><text x="456" y="247" stroke="none" font-weight="700">5</text>
+          <line x1="538" y1="216" x2="538" y2="234" /><text x="538" y="247" stroke="none">6 cm</text>
+        </g>
+        <!-- Guide line at 4.35 cm (x=402.7, exactly midway between 4.3 (398.6) and 4.4 (406.8)) -->
+        <line x1="402.7" y1="188" x2="402.7" y2="260" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,2" />
+        <text x="403" y="272" font-size="10" font-weight="700" text-anchor="middle" fill="#dc2626">4.3과 4.4 정중앙 → 0.05 어림</text>
+
+        <!-- Result Box B -->
+        <rect x="556" y="184" width="144" height="78" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4" />
+        <text x="628" y="204" font-size="13" font-weight="700" text-anchor="middle" fill="#065f46">판독: 4.3<tspan fill="#dc2626">5</tspan> cm</text>
+        <text x="628" y="223" font-size="10.5" text-anchor="middle" fill="#1e293b">확실한 숫자: <tspan font-weight="700">4, 3</tspan></text>
+        <text x="628" y="239" font-size="10.5" text-anchor="middle" fill="#dc2626">어림한 숫자: <tspan font-weight="700">5</tspan> (불확실)</text>
+        <text x="628" y="255" font-size="10.5" font-weight="700" text-anchor="middle" fill="#047857">→ 유효숫자 3자리</text>
+
+        <!-- Bottom Takeaway -->
+        <text x="360" y="294" font-size="11" text-anchor="middle" fill="#334155"><tspan font-weight="700" fill="#b91c1c">핵심 결론:</tspan> 수학에서 4.3과 4.30은 같은 수이지만, 과학에서 4.30 cm는 4.3 cm보다 10배 더 정밀한 도구로 쟀음을 뜻한다!</text>
+      </svg>
+      <div class="caption">최소 눈금이 1 cm인 자와 1 mm인 자로 같은 막대를 측정한 비교. 유효숫자의 개수는 측정값의 크기가 아니라 측정 기기의 정밀도를 그대로 반영한다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>유효숫자 판별 4대 규칙 및 사칙연산 반올림 원칙</strong>
+      <ul>
+        <li><strong>규칙 ① 0이 아닌 모든 숫자</strong>는 유효숫자이다. (예: \(24.8 \to 3\)자리)</li>
+        <li><strong>규칙 ② 0이 아닌 숫자 사이에 끼인 0</strong>은 유효숫자이다. (예: \(1005 \to 4\)자리, \(3.02 \to 3\)자리)</li>
+        <li><strong>규칙 ③ 맨 앞에 자리만 채우는 선행 0</strong>은 유효숫자가 <strong>아니다</strong>. (예: \(0.0045 \to 2\)자리, 과학적 표기 \(4.5 \times 10^{-3}\)과 동일)</li>
+        <li><strong>규칙 ④ 소수점 아래 끝의 후행 0</strong>은 정밀도를 나타내므로 유효숫자이다. (예: \(2.50 \to 3\)자리, \(0.0400 \to 3\)자리)
+          <em>정수 끝의 0(예: \(1500\))은 모호하므로 과학적 표기법 \(1.5 \times 10^3\)(2자리), \(1.50 \times 10^3\)(3자리)로 명확히 적는다!</em></li>
+        <li><strong>덧셈·뺄셈 연산</strong>: 계산 후 <strong>소수점 아래 자릿수가 가장 적은 측정값</strong>의 자리에 맞추어 반올림한다. (예: \(12.34 + 1.2 = 13.54 \to \mathbf{13.5}\))</li>
+        <li><strong>곱셈·나눗셈 연산</strong>: 계산 후 <strong>유효숫자 개수가 가장 적은 측정값</strong>의 개수에 맞추어 반올림한다. (예: \(4.35 \times 2.1 = 9.135 \to \mathbf{9.1}\), 유효숫자 2자리)</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 실험 데이터 정확도·정밀도 진단 및 유효숫자 연산</strong>
+      <p><strong>[문제 A · 정확도와 정밀도 데이터 해석]</strong> 참값이 \(10.00\text{ g}\)인 표준 분동을 세 학생 A, B, C가 각자 다른 저울로 4회씩 측정하여 다음 표를 얻었다.</p>
+      <table class="striped">
+        <thead>
+          <tr><th>학생</th><th>1회 (\(\text{g}\))</th><th>2회 (\(\text{g}\))</th><th>3회 (\(\text{g}\))</th><th>4회 (\(\text{g}\))</th><th>평균 (\(\text{g}\))</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>\(10.01\)</td><td>\(9.99\)</td><td>\(10.00\)</td><td>\(10.00\)</td><td>\(10.00\)</td></tr>
+          <tr><td><strong>B</strong></td><td>\(9.51\)</td><td>\(9.50\)</td><td>\(9.49\)</td><td>\(9.50\)</td><td>\(9.50\)</td></tr>
+          <tr><td><strong>C</strong></td><td>\(9.60\)</td><td>\(10.42\)</td><td>\(9.75\)</td><td>\(10.23\)</td><td>\(10.00\)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>학생 A</strong>: 평균이 참값(\(10.00\text{ g}\))과 일치하고 흩어짐(\(\pm 0.01\text{ g}\))도 매우 작다 → <strong>정확도 높음 · 정밀도 높음</strong>.</li>
+        <li><strong>학생 B</strong>: 값들이 \(9.50\text{ g}\)에 매우 촘촘히 모여 <strong>정밀도는 매우 높으나</strong>, 참값보다 일관되게 \(-0.50\text{ g}\) 치우쳐 <strong>정확도가 낮다</strong> (상대 오차 \(\frac{|-0.50|}{10.00}\times 100\% = \mathbf{5.0\%}\)). 원인: 저울의 영점이 \(-0.50\text{ g}\) 밀린 <strong>계통 오차</strong>!</li>
+        <li><strong>학생 C</strong>: 4회 평균은 \(10.00\text{ g}\)으로 참값과 같아 <strong>평균의 정확도는 높지만</strong>, 개별 측정값이 \(9.60\sim 10.42\text{ g}\)로 크게 흩어져 <strong>정밀도가 매우 낮다</strong> (큰 <strong>우연 오차</strong> 존재!).</li>
+      </ul>
+
+      <p><strong>[문제 B · 유효숫자 판별과 넓이 계산]</strong> 가로 \(4.35\text{ cm}\), 세로 \(2.4\text{ cm}\)인 직사각형 금속판의 넓이를 유효숫자에 맞게 구하시오.</p>
+      <ul>
+        <li>계산기 값: \(4.35 \times 2.4 = 10.44\text{ cm}^2\).</li>
+        <li>유효숫자 개수: \(4.35\)(3자리), \(2.4\)(2자리) → 곱셈이므로 적은 쪽인 <strong>2자리</strong>에 맞춰 반올림하면 <strong>\(10\text{ cm}^2\)</strong> (명확히 쓰면 <strong>\(1.0 \times 10^1\text{ cm}^2\)</strong>)!</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 페르미 추정 탐구 수업 운영과 유효숫자 개념 과부하 방지법</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "우리 학교 전교생이 1년 동안 학교 화장실에서 쓰는 휴지를 일렬로 이으면 서울에서 부산까지 닿을까요?" ② "계산기에 \(4.35 \div 2.1\)을 치면 \(2.0714285714\cdots\)가 뜹니다. 보고서에 소수점 10자리까지 다 적으면 더 과학적으로 보일까요, 아니면 거짓말을 한 걸까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"어림(페르미 추정)은 대충 찍는 비과학적인 감(찍기)이다"</em> → "찍기는 근거 없이 한 번에 답을 부르는 것이고, <strong>페르미 추정은 모르는 거대한 양을 내가 아는 작은 양들의 곱으로 쪼개 논리적으로 자릿수를 좁히는 과학적 모델링</strong>"임을 강조한다. ② <em>"소수점 아래 숫자를 많이 쓸수록 무조건 정확하다"</em> → "최소 눈금이 \(1\text{ mm}\)인 자로 잰 값을 이용해 \(2.07142857\text{ cm}\)라고 쓰는 것은, 내 자가 원자 크기(\(10^{-8}\text{ cm}\))까지 잴 수 있다고 허위 보고하는 것과 같다"는 직관적 비유로 유효숫자의 존재 이유를 설득한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: <strong>모둠별 15분 페르미 추정 챌린지</strong>("우리 교실에 탁구공이 몇 개 들어갈까?" 또는 "전교생이 1년 동안 마시는 우유·음료 페트병을 쌓으면 에베레스트산보다 높을까?")를 운영한다. 정답 숫자의 일치가 아니라 <strong>① 합리적 분해 식, ② 각 가정의 출처·근거, ③ 단위 소거와 \(10^n\) 계산 정확성</strong> 3가지를 루브릭으로 평가하면 수학을 어려워하는 학생도 폭발적으로 몰입한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 유효숫자는 고2 <em>화학(몰농도·적정 실험)</em>과 <em>물리학(중력가속도 측정)</em>, 대학 일반물리·일반화학 실험의 필수 문법이다. 통합과학1 단계에서는 지나치게 복잡한 반올림 예외 규칙(짝수 반올림 등)보다 <strong>최소 눈금의 \(\frac{1}{10}\) 판독과 과학적 표기법(\(a \times 10^n\))의 연계</strong>를 확실히 잡아 주는 것이 최선이다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 통합과학1 교육과정은 고1 학생에게 복잡한 유효숫자 연산 규칙을 과도하게 암기·계산시키는 것을 지양하도록 안내한다. 따라서 지필평가에서는 "눈금이 다른 두 자의 측정값 \(4.3\text{ cm}\)와 \(4.35\text{ cm}\)가 의미하는 정밀도 차이"와 "기초적인 과학적 표기법·자릿수 어림" 중심으로 출제하고, 심화 연산 규칙은 탐구 보고서 지도나 심화 코너로 구분해 제시하는 것이 바람직하다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 신호와 정보, 디지털 센서와 자연 탐구 -->
+    <!-- ===================================================================== -->
+    <h1>신호와 정보, 디지털 센서와 자연 탐구</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>10통과1-01-04</var></span>
+      <ul>
+        <li><strong>성취기준</strong>: 자연에서 일어나는 다양한 변화를 측정·분석하여 정보를 산출함을 알고, 이러한 정보를 디지털로 변환하는 기술을 정보 통신에 활용하여 현대 문명에 미친 영향을 인식한다.</li>
+        <li><strong>중등 과학·정보 연계</strong>: 빛의 스펙트럼과 소리 파동(중1), 전류·전압·저항과 전자기력(중2), 인체 감각 기관과 자극 전달(중3), 이진수 표현(중등 정보).</li>
+      </ul>
+    </div>
+
+    <p>
+      우리 눈은 가시광선(\(400\sim 700\text{ nm}\))만 볼 수 있고, 귀는 \(20\sim 20\,000\text{ Hz}\) 소리만 들을 수 있으며, 피부는 지구의 자기장이나 미세한 방사선을 전혀 느끼지 못합니다.
+      현대 과학은 <strong>센서(Sensor)</strong>로 인간 감각의 한계를 뛰어넘는 자연의 미세한 변화를 전기 신호로 포착하고, 이를 <strong>디지털 신호(0과 1)</strong>로 변환하여 지구 반대편은 물론 우주 끝까지 손실 없이 전송·분석함으로써 현대 정보 문명을 열었습니다.
+    </p>
+
+    <h2>신호와 정보의 관계, 아날로그와 디지털</h2>
+
+    <p>
+      자연계에서 일어나는 온도 변화, 공기의 진동(소리), 별빛의 밝기 변화, 지진파의 떨림처럼 물리량의 변화가 전달되는 형태를 <strong>신호(Signal)</strong>라고 합니다.
+      반면 <strong>정보(Information)</strong>는 이 신호를 측정·수집·분석하고 해석하여 인간이나 시스템이 판단과 의사결정에 활용할 수 있는 <strong>의미 있는 지식</strong>으로 산출한 결과물입니다.
+      예를 들어 지진계가 기록한 구불구불한 진동 파형 자체는 <em>신호</em>이고, P파와 S파의 도달 시각 차이를 분석해 도출한 "규모 5.4, 진원 깊이 12 km, 15초 후 흔들림 도달 예정"이라는 경보는 <em>정보</em>입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>아날로그 신호(Analog) vs 디지털 신호(Digital) 종합 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>아날로그 신호 (Analog Signal)</th>
+          <th>디지털 신호 (Digital Signal)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>신호의 형태</strong></td>
+          <td>시간과 크기(진폭)가 <strong>연속적으로 변하는 파형</strong> (자연계의 원래 모습)</td>
+          <td>시간과 크기를 불연속적으로 잘라 <strong>0과 1의 이진수(이산값)</strong>로 표현</td>
+        </tr>
+        <tr>
+          <td><strong>일상·과학 예시</strong></td>
+          <td>실제 목소리, 수은 온도계 눈금, 바늘 시계, LP 레코드판 홈</td>
+          <td>MP3/WAV 음원, 디지털 체온계, 스마트폰 사진 픽셀, 컴퓨터·광통신 데이터</td>
+        </tr>
+        <tr>
+          <td><strong>잡음(Noise) 내성</strong></td>
+          <td>전송·복사 중 잡음이 섞이면 <strong>원신호와 잡음을 분리할 수 없어 영구 손상</strong></td>
+          <td>어느 정도 잡음이 섞여도 임계값 기준으로 <strong>0과 1을 완벽하게 복원</strong> 가능!</td>
+        </tr>
+        <tr>
+          <td><strong>저장·가공·전송</strong></td>
+          <td>복사할수록 화질·음질 열화, 대용량 압축·암호화·편집이 매우 어려움</td>
+          <td>무한 복제해도 열화 없음, 압축·오류 정정·암호화·AI 분석·초고속 통신 최적화</td>
+        </tr>
+        <tr>
+          <td><strong>본질적 한계와 극복</strong></td>
+          <td>연속 정보 자체는 완벽하나 물리적 보존·전달에 취약</td>
+          <td>변환 시 <strong>양자화 오차</strong> 발생 → 표본화 진동수(\(f_s\))와 비트 수(\(n\))를 높여 극복!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>아날로그-디지털 변환(ADC)의 3단계 핵심 원리</h3>
+    <ol>
+      <li><strong>1단계 · 표본화 (Sampling)</strong>: 연속적으로 흐르는 시간 축을 일정한 시간 간격 \(\Delta t\)마다 잘라 그 순간의 신호 크기(표본값)를 추출한다. 1초당 표본을 뽑는 횟수를 <strong>표본화 진동수(Sampling Rate, \(f_s = \frac{1}{\Delta t}\))</strong>라 한다.
+        <em>(나이퀴스트-섀넌 표본화 정리: 원래 신호에 포함된 최대 진동수 \(f_{\max}\)의 <strong>2배 이상</strong>, 즉 \(f_s \ge 2 f_{\max}\)로 표본화해야 원신호 왜곡 없이 복원할 수 있다! 인간의 최대 가청 진동수가 \(20\text{ kHz}\)이므로 음악 CD의 표준 표본화율이 여유를 둔 \(44.1\text{ kHz}\)로 정해졌다.)</em></li>
+      <li><strong>2단계 · 양자화 (Quantization)</strong>: 추출된 연속적인 진폭 값을 미리 정해 둔 유한 개의 이산 눈금(레벨) 중 가장 가까운 값으로 반올림해 맞춘다. 비트 수가 \(n\text{ bit}\)이면 구분할 수 있는 단계 수는 <strong>\(2^n\)단계</strong>가 된다(예: \(3\text{ bit} \to 8\)단계, \(8\text{ bit} \to 256\)단계, \(16\text{ bit} \to 65\,536\)단계). 이때 원래 표본값과 반올림된 양자화 값 사이의 필연적 차이를 <strong>양자화 오차(Quantization Error)</strong>라 한다.</li>
+      <li><strong>3단계 · 부호화 (Encoding)</strong>: 양자화된 각 단계의 정수를 컴퓨터와 통신망이 처리할 수 있는 <strong>이진수(\(0\)과 \(1\)의 비트열)</strong>로 대응시켜 디지털 데이터 스트림을 완성한다.</li>
+    </ol>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 375" width="740" height="375" role="img" aria-label="아날로그 신호가 표본화, 양자화, 부호화를 거쳐 디지털 이진 신호로 변환되는 과정">
+        <rect x="0" y="0" width="740" height="375" rx="8" fill="#ffffff" />
+        <text x="24" y="27" font-size="14.5" font-weight="700" fill="#1a202c">아날로그 → 디지털 변환(ADC) 3단계: 표본화(시간 분할) → 양자화(크기 분할) → 부호화(0·1 변환)</text>
+        <text x="24" y="45" font-size="11.5" fill="#4a5568">파란 곡선 = 원래 아날로그 신호 · 빨간 계단 = 3비트(2³=8단계) 양자화 신호 · 하단 = 부호화된 0·1 비트열</text>
+
+        <!-- Graph plot frame: x=76..698, y=68..228 -->
+        <rect x="76" y="68" width="622" height="164" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+
+        <!-- 8 Horizontal Quantization Level Lines (k=7 at y=80 to k=0 at y=220, step=20px) -->
+        <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+          <line x1="76" y1="80" x2="698" y2="80" />
+          <line x1="76" y1="100" x2="698" y2="100" />
+          <line x1="76" y1="120" x2="698" y2="120" />
+          <line x1="76" y1="140" x2="698" y2="140" />
+          <line x1="76" y1="160" x2="698" y2="160" />
+          <line x1="76" y1="180" x2="698" y2="180" />
+          <line x1="76" y1="200" x2="698" y2="200" />
+          <line x1="76" y1="220" x2="698" y2="220" />
+        </g>
+
+        <!-- Y-axis Binary Level Labels -->
+        <g font-size="10.5" font-family="monospace" text-anchor="end" fill="#475569">
+          <text x="69" y="84">7 (111)</text>
+          <text x="69" y="104">6 (110)</text>
+          <text x="69" y="124">5 (101)</text>
+          <text x="69" y="144">4 (100)</text>
+          <text x="69" y="164">3 (011)</text>
+          <text x="69" y="184">2 (010)</text>
+          <text x="69" y="204">1 (001)</text>
+          <text x="69" y="224">0 (000)</text>
+        </g>
+
+        <!-- Axes -->
+        <line x1="76" y1="64" x2="76" y2="232" stroke="#1e293b" stroke-width="1.8" />
+        <line x1="76" y1="232" x2="708" y2="232" stroke="#1e293b" stroke-width="1.8" />
+        <polygon points="708,232 699,228 699,236" fill="#1e293b" />
+        <text x="712" y="236" font-size="11" font-weight="700" fill="#1e293b">t</text>
+
+        <!-- Vertical Sampling Stems at x = 96, 168, 240, 312, 384, 456, 528, 600, 672 (step = 72px) -->
+        <g stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2,2">
+          <line x1="96" y1="156" x2="96" y2="232" />
+          <line x1="168" y1="96" x2="168" y2="232" />
+          <line x1="240" y1="84" x2="240" y2="232" />
+          <line x1="312" y1="128" x2="312" y2="232" />
+          <line x1="384" y1="186" x2="384" y2="232" />
+          <line x1="456" y1="204" x2="456" y2="232" />
+          <line x1="528" y1="164" x2="528" y2="232" />
+          <line x1="600" y1="114" x2="600" y2="232" />
+          <line x1="672" y1="102" x2="672" y2="232" />
+        </g>
+
+        <!-- Sampling Period Bracket Δt -->
+        <line x1="96" y1="244" x2="168" y2="244" stroke="#0f766e" stroke-width="1.5" />
+        <line x1="96" y1="239" x2="96" y2="249" stroke="#0f766e" stroke-width="1.5" />
+        <line x1="168" y1="239" x2="168" y2="249" stroke="#0f766e" stroke-width="1.5" />
+        <text x="132" y="258" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">표본화 간격 Δt</text>
+
+        <!-- Quantized Staircase Wave (Red) -->
+        <path d="M96,160 H168 V100 H240 V80 H312 V120 H384 V180 H456 V200 H528 V160 H600 V120 H672 V100 H696"
+          fill="none" stroke="#dc2626" stroke-width="2" />
+
+        <!-- Original Continuous Analog Wave (Blue smooth cubic path) -->
+        <path d="M78,176 C84,168 90,162 96,156 C122,130 144,108 168,96 C192,84 216,80 240,84 C266,88 288,106 312,128 C338,152 360,174 384,186 C408,198 432,208 456,204 C482,200 504,182 528,164 C554,144 576,124 600,114 C624,104 648,100 672,102 C682,103 690,106 698,110"
+          fill="none" stroke="#2563eb" stroke-width="2.6" />
+
+        <!-- Highlight Quantization Error at t3 (x=312: analog y=128 vs quantized y=120) -->
+        <line x1="312" y1="120" x2="312" y2="128" stroke="#f59e0b" stroke-width="3.2" />
+        <line x1="316" y1="124" x2="346" y2="112" stroke="#b45309" stroke-width="1.1" />
+        <rect x="346" y="96" width="84" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+        <text x="388" y="111" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">양자화 오차</text>
+
+        <!-- Sample Points: Blue hollow = exact analog sample, Red solid = quantized level -->
+        <g fill="#ffffff" stroke="#2563eb" stroke-width="1.8">
+          <circle cx="96" cy="156" r="3.6" />
+          <circle cx="168" cy="96" r="3.6" />
+          <circle cx="240" cy="84" r="3.6" />
+          <circle cx="312" cy="128" r="3.6" />
+          <circle cx="384" cy="186" r="3.6" />
+          <circle cx="456" cy="204" r="3.6" />
+          <circle cx="528" cy="164" r="3.6" />
+          <circle cx="600" cy="114" r="3.6" />
+          <circle cx="672" cy="102" r="3.6" />
+        </g>
+        <g fill="#dc2626">
+          <circle cx="96" cy="160" r="3.4" />
+          <circle cx="168" cy="100" r="3.4" />
+          <circle cx="240" cy="80" r="3.4" />
+          <circle cx="312" cy="120" r="3.4" />
+          <circle cx="384" cy="180" r="3.4" />
+          <circle cx="456" cy="200" r="3.4" />
+          <circle cx="528" cy="160" r="3.4" />
+          <circle cx="600" cy="120" r="3.4" />
+          <circle cx="672" cy="100" r="3.4" />
+        </g>
+
+        <!-- Step 3: Binary Encoded Bit Boxes -->
+        <text x="24" y="287" font-size="11" font-weight="700" fill="#1e3a8a">③ 부호화</text>
+        <text x="24" y="302" font-size="10" fill="#475569">(3-bit)</text>
+
+        <g font-family="monospace" font-size="11.5" font-weight="700" text-anchor="middle">
+          <rect x="74" y="274" width="44" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+          <text x="96" y="292" fill="#1e3a8a">011</text>
+
+          <rect x="146" y="274" width="44" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+          <text x="168" y="292" fill="#1e3a8a">110</text>
+
+          <rect x="218" y="274" width="44" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+          <text x="240" y="292" fill="#1e3a8a">111</text>
+
+          <rect x="290" y="274" width="44" height="28" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+          <text x="312" y="292" fill="#92400e">101</text>
+
+          <rect x="362" y="274" width="44" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+          <text x="384" y="292" fill="#1e3a8a">010</text>
+
+          <rect x="434" y="274" width="44" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+          <text x="456" y="292" fill="#1e3a8a">001</text>
+
+          <rect x="506" y="274" width="44" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+          <text x="528" y="292" fill="#1e3a8a">011</text>
+
+          <rect x="578" y="274" width="44" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+          <text x="600" y="292" fill="#1e3a8a">101</text>
+
+          <rect x="650" y="274" width="44" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+          <text x="672" y="292" fill="#1e3a8a">110</text>
+        </g>
+
+        <!-- Bottom Insight Bar -->
+        <rect x="24" y="320" width="692" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="370" y="337" font-size="11" text-anchor="middle" fill="#1e293b"><tspan font-weight="700" fill="#1d4ed8">고품질 디지털 변환 조건:</tspan> 표본화 간격 Δt를 좁히고(f_s ↑) 양자화 비트 수 n을 늘릴수록(2ⁿ 단계 ↑) 원신호에 정밀하게 근접한다.</text>
+        <text x="370" y="353" font-size="10.5" text-anchor="middle" fill="#475569">단, 초당 전송·저장해야 하는 데이터량(Bit Rate = f_s × n × 채널 수)도 함께 증가하는 트레이드오프가 존재한다!</text>
+      </svg>
+      <div class="caption">아날로그 파형의 디지털 변환(ADC) 3단계 도식. 표본화로 시간 축을 쪼개고, 양자화로 진폭 축을 2ⁿ 단계에 맞춘 뒤, 부호화로 0과 1의 비트열을 생성한다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>정량 원리 · 디지털 신호의 잡음 복원 원리 &amp; CD 음원 데이터량 계산</strong>
+      <ol>
+        <li><strong>잡음(Noise)이 섞여도 완벽 복원되는 이유 (임계값 판별)</strong>:
+          전압 \(0\text{ V}\)를 <code>0</code>, \(5\text{ V}\)를 <code>1</code>로 약속하고 임계값(Threshold)을 \(2.5\text{ V}\)로 설정하자. 장거리 전송 중 전자기 잡음으로 전압이 \(0\text{ V} \to 0.8\text{ V}\), \(5\text{ V} \to 4.1\text{ V}\)로 흔들려 도착하더라도, 수신기는 \(2.5\text{ V}\) 미만은 깔끔히 <code>0</code>, \(2.5\text{ V}\) 이상은 <code>1</code>로 판정해 잡음을 <strong>100% 털어낸 깨끗한 펄스로 재생성(Regeneration)</strong>한다.</li>
+        <li><strong>음악 CD(44.1 kHz · 16 bit · 스테레오 2채널) 1초당 데이터 전송률 계산</strong>:
+          $$ \text{비트율(Bit Rate)} = (44\,100\text{ 회/s}) \times (16\text{ bit/회}) \times (2\text{ 채널}) = 1\,411\,200\text{ bit/s} \approx \mathbf{1.41\text{ Mbps}} $$
+          바이트(\(1\text{ Byte} = 8\text{ bit}\))로 바꾸면 초당 약 \(176.4\text{ KB}\), 3분(\(180\text{ s}\))짜리 무압축 WAV 노래 1곡은 약 <strong>\(31.8\text{ MB}\)</strong>가 된다! (MP3·AAC는 인간 귀가 잘 듣지 못하는 주파수 성분을 덜어내어 이를 약 \(\frac{1}{10}\)로 압축한다.)</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>디지털 신호와 정보에 관한 흔한 오개념 2가지</strong>
+      <ul>
+        <li><strong>오개념 ① "디지털 신호는 아날로그 신호보다 원래 정보량이 더 많다?" (X!)</strong>:
+          자연의 원래 모습인 아날로그 신호는 시간과 크기가 무한히 연속적이다. 이를 디지털로 바꿀 때는 표본화 사이 구간과 양자화 반올림 과정에서 <strong>미세한 정보 손실(양자화 오차)</strong>이 반드시 발생한다. 다만 표본화율과 비트 수를 인간 감각의 분해능보다 훨씬 높게 잡으면 완벽히 구분 불가능할 만큼 정밀하게 재현할 수 있고, <strong>보존·전송·복사·가공 측면에서 압도적 우위</strong>를 갖는 것이다!</li>
+        <li><strong>오개념 ② "신호와 정보는 같은 말이다?" (X!)</strong>:
+          신호는 물리적 변화 그 자체(예: 포토다이오드의 전류 변화)이며, 이 신호를 보정·분석·해석해 의미를 부여했을 때(예: "앞 30 m 지점에 보행자 출현, 긴급 제동 필요") 비로소 <strong>정보</strong>가 된다.</li>
+      </ul>
+    </div>
+
+    <h2>센서의 원리와 자연 탐구·현대 문명 활용</h2>
+
+    <p>
+      자연의 다양한 물리·화학적 변화(빛, 소리, 온도, 압력, 가속도, 자기장, 가스 농도)를 감지하여 컴퓨터가 다룰 수 있는 <strong>전기 신호(전압·전류·저항·정전용량 변화)</strong>로 바꾸어 주는 핵심 변환 장치가 바로 <strong>센서(Sensor / Transducer)</strong>입니다.
+      인간의 눈·귀·피부·코가 외부 자극을 신경 세포의 전기 펄스(활동전위)로 바꾸어 대뇌로 보내듯, 현대의 전자 기기와 우주 관측 장비는 아래 블록도의 5단계를 거쳐 자연의 신호를 디지털 정보로 바꿉니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 284" width="740" height="284" role="img" aria-label="자연 신호가 센서, 신호 조절, ADC를 거쳐 디지털 정보로 변환되는 블록도와 인체 감각 시스템 비교">
+        <defs>
+          <marker id="arr-blk" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#334155" />
+          </marker>
+          <marker id="arr-bio" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L6,3.5 L0,7 Z" fill="#0f766e" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="284" rx="8" fill="#ffffff" />
+        <text x="24" y="27" font-size="14.5" font-weight="700" fill="#1a202c">자연 신호 → 센서 → 디지털 정보 변환 블록도 (인체 감각 시스템과의 대응)</text>
+        <text x="24" y="45" font-size="11.5" fill="#4a5568">센서는 자연계의 비전기적 물리량을 전기 신호로 바꾸는 '전자 감각 기관'이며, ADC가 이를 0·1 데이터로 번역한다.</text>
+
+        <!-- ===== Top Pipeline: 5 Blocks (w=124, gap=21, y=64, h=124) ===== -->
+        <!-- Block 1: x=18..142 (cx=80) -->
+        <rect x="18" y="64" width="124" height="124" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+        <rect x="18" y="64" width="124" height="26" rx="7" fill="#d97706" />
+        <text x="80" y="81" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">① 자연계 자극</text>
+        <text x="80" y="109" font-size="10.5" text-anchor="middle" fill="#78350f">· 빛 (가시광·적외선)</text>
+        <text x="80" y="126" font-size="10.5" text-anchor="middle" fill="#78350f">· 소리 · 진동</text>
+        <text x="80" y="143" font-size="10.5" text-anchor="middle" fill="#78350f">· 온도 · 압력 · 힘</text>
+        <text x="80" y="160" font-size="10.5" text-anchor="middle" fill="#78350f">· 자기장 · 기체 농도</text>
+        <text x="80" y="179" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b45309">(연속 아날로그)</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="142" y1="126" x2="161" y2="126" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-blk)" />
+
+        <!-- Block 2: x=163..287 (cx=225) -->
+        <rect x="163" y="64" width="124" height="124" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+        <rect x="163" y="64" width="124" height="26" rx="7" fill="#2563eb" />
+        <text x="225" y="81" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">② 센서 (변환기)</text>
+        <text x="225" y="109" font-size="10.5" text-anchor="middle" fill="#1e3a8a">· 포토다이오드·CMOS</text>
+        <text x="225" y="126" font-size="10.5" text-anchor="middle" fill="#1e3a8a">· 콘덴서·MEMS 마이크</text>
+        <text x="225" y="143" font-size="10.5" text-anchor="middle" fill="#1e3a8a">· 서미스터 · 압전소자</text>
+        <text x="225" y="160" font-size="10.5" text-anchor="middle" fill="#1e3a8a">· 홀 센서 · 가스 센서</text>
+        <text x="225" y="179" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">→ 미약한 전기 신호</text>
+
+        <!-- Arrow 2->3 -->
+        <line x1="287" y1="126" x2="306" y2="126" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-blk)" />
+
+        <!-- Block 3: x=308..432 (cx=370) -->
+        <rect x="308" y="64" width="124" height="124" rx="7" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6" />
+        <rect x="308" y="64" width="124" height="26" rx="7" fill="#7c3aed" />
+        <text x="370" y="81" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">③ 신호 조절</text>
+        <text x="370" y="112" font-size="10.5" text-anchor="middle" fill="#4c1d95">· 미약 전압 증폭</text>
+        <text x="370" y="130" font-size="10.5" text-anchor="middle" fill="#4c1d95">  (OP-Amp 증폭기)</text>
+        <text x="370" y="150" font-size="10.5" text-anchor="middle" fill="#4c1d95">· 잡음 제거 필터링</text>
+        <text x="370" y="179" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6d28d9">→ 정제 아날로그 전압</text>
+
+        <!-- Arrow 3->4 -->
+        <line x1="432" y1="126" x2="451" y2="126" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-blk)" />
+
+        <!-- Block 4: x=453..577 (cx=515) -->
+        <rect x="453" y="64" width="124" height="124" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+        <rect x="453" y="64" width="124" height="26" rx="7" fill="#dc2626" />
+        <text x="515" y="81" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">④ ADC 변환기</text>
+        <text x="515" y="111" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">1. 표본화 (Sampling)</text>
+        <text x="515" y="131" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">2. 양자화 (2ⁿ 단계)</text>
+        <text x="515" y="151" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">3. 부호화 (0 · 1)</text>
+        <text x="515" y="179" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b91c1c">→ 이진 디지털 비트열</text>
+
+        <!-- Arrow 4->5 -->
+        <line x1="577" y1="126" x2="596" y2="126" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-blk)" />
+
+        <!-- Block 5: x=598..722 (cx=660) -->
+        <rect x="598" y="64" width="124" height="124" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6" />
+        <rect x="598" y="64" width="124" height="26" rx="7" fill="#16a34a" />
+        <text x="660" y="81" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">⑤ 정보 산출·통신</text>
+        <text x="660" y="109" font-size="10.5" text-anchor="middle" fill="#14532d">· 연산·AI 분석·시각화</text>
+        <text x="660" y="126" font-size="10.5" text-anchor="middle" fill="#14532d">· 스마트폰 · 자율주행</text>
+        <text x="660" y="143" font-size="10.5" text-anchor="middle" fill="#14532d">· 의료 진단 · 기상 예보</text>
+        <text x="660" y="160" font-size="10.5" text-anchor="middle" fill="#14532d">· 우주망원경 영상 전송</text>
+        <text x="660" y="179" font-size="9.5" font-weight="700" text-anchor="middle" fill="#15803d">(유의미한 정보 활용)</text>
+
+        <!-- ===== Bottom Parallel Row: Human Sensory System (y=212..264) ===== -->
+        <text x="20" y="206" font-size="10.5" font-weight="700" fill="#0f766e">생체 대응 비교 · 인체의 감각·신경 정보 처리 경로</text>
+
+        <rect x="18" y="214" width="124" height="50" rx="6" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.3" />
+        <text x="80" y="235" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">외부 자극</text>
+        <text x="80" y="252" font-size="10" text-anchor="middle" fill="#115e59">빛 · 음파 · 열 · 압력</text>
+
+        <line x1="142" y1="239" x2="161" y2="239" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-bio)" />
+
+        <rect x="163" y="214" width="124" height="50" rx="6" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.3" />
+        <text x="225" y="235" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">감각 기관(수용기)</text>
+        <text x="225" y="252" font-size="10" text-anchor="middle" fill="#115e59">망막 · 달팽이관 · 피부</text>
+
+        <line x1="287" y1="239" x2="306" y2="239" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-bio)" />
+
+        <rect x="308" y="214" width="269" height="50" rx="6" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.3" />
+        <text x="442.5" y="235" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">감각 신경 (뉴런 활동전위 펄스 전달)</text>
+        <text x="442.5" y="252" font-size="10" text-anchor="middle" fill="#115e59">실무율(All-or-None)에 따라 디지털 펄스처럼 잡음 없이 전달!</text>
+
+        <line x1="577" y1="239" x2="596" y2="239" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-bio)" />
+
+        <rect x="598" y="214" width="124" height="50" rx="6" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.3" />
+        <text x="660" y="235" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">대뇌 (중추 처리)</text>
+        <text x="660" y="252" font-size="10" text-anchor="middle" fill="#115e59">통합 해석 · 지각 · 판단</text>
+      </svg>
+      <div class="caption">자연의 물리적 자극이 센서와 ADC를 거쳐 디지털 정보로 변환되는 5단계 흐름과 인체 감각 기관·신경계의 구조적 대응.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>자연의 물리량을 전기 신호로 바꾸는 6대 핵심 디지털 센서 원리와 활용</caption>
+      <thead>
+        <tr>
+          <th>센서 종류 (인체 대응)</th>
+          <th>감지 물리량</th>
+          <th>핵심 작동 원리 (물리·화학 변환)</th>
+          <th>스마트 기기·첨단 과학 탐구 활용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>광센서</strong><br>(포토다이오드 · CCD/CMOS)<br><em>[눈 대응]</em></td>
+          <td>빛의 세기·파장 (자외선·가시광·적외선)</td>
+          <td>반도체 p-n 접합에 빛(광자)이 닿으면 <strong>광전 효과</strong>로 전자-양공 쌍이 생성되어 빛의 세기에 비례하는 <strong>광전류</strong> 발생</td>
+          <td>스마트폰 카메라·자동 밝기 조절, 자율주행 라이다(LiDAR), <strong>제임스 웹 우주망원경(JWST) 적외선 검출기</strong>, LIGO 중력파 레이저 간섭계</td>
+        </tr>
+        <tr>
+          <td><strong>소리 센서</strong><br>(콘덴서 · MEMS 마이크)<br><em>[귀 대응]</em></td>
+          <td>음파(공기 압력 진동)</td>
+          <td>음파가 초박막 진동판을 떨게 하면 두 전극 사이 거리가 변하면서 <strong>정전용량(커패시턴스)</strong> 또는 전압이 진동에 비례해 변화</td>
+          <td>스마트폰 통화·음성 인식 AI, 노이즈 캔슬링 이어폰, 의료 초음파 진단기, 해양 수중 음파 탐지기(소나)</td>
+        </tr>
+        <tr>
+          <td><strong>온도 센서</strong><br>(서미스터 · 적외선 볼로미터)<br><em>[피부 온냉점 대응]</em></td>
+          <td>온도 및 적외선 열복사</td>
+          <td>반도체 <strong>NTC 서미스터</strong>는 온도가 올라갈수록 자유 전자가 급증해 <strong>전기 저항이 급감</strong>; 열화상 센서는 물체의 적외선 복사열 감지</td>
+          <td>비접촉 적외선 체온계, 전기차 배터리 열관리(BMS), 스마트 에어컨·냉장고, 기상 위성 해수면 온도 관측</td>
+        </tr>
+        <tr>
+          <td><strong>압력·가속도 센서</strong><br>(압전 센서 · MEMS 가속도계)<br><em>[피부 압점·전정기관 대응]</em></td>
+          <td>압력, 충격, 기울기, 가속도</td>
+          <td>수정·세라믹 결정에 압력을 가해 변형시키면 표면에 전하가 생기는 <strong>압전 효과</strong>, 또는 미세 실리콘 추의 관성 변위로 정전용량 변화</td>
+          <td>스마트폰 화면 자동 회전·만보기, <strong>자동차 에어백 충돌 감지</strong>, 지진계, 전자 체중계, 터치 압력 감지</td>
+        </tr>
+        <tr>
+          <td><strong>자기장 센서</strong><br>(홀 센서, Hall Sensor)<br><em>[철새 자기감각 대응]</em></td>
+          <td>자기장의 세기와 방향</td>
+          <td>전류가 흐르는 반도체 판에 수직으로 자기장이 걸리면 로런츠 힘으로 전하가 한쪽으로 쏠려 수직 방향 <strong>홀 전압</strong> 발생</td>
+          <td><strong>스마트폰 전자 나침반(지자기 센서)</strong>, 노트북 덮개·스마트폰 플립 커버 자동 화면 꺼짐, 전기차 모터 회전수 감지</td>
+        </tr>
+        <tr>
+          <td><strong>화학·바이오 센서</strong><br>(반도체 가스·효소 센서)<br><em>[코·혀 대응]</em></td>
+          <td>특정 기체·이온·생체 분자 농도</td>
+          <td>금속산화물 표면에 기체가 흡착할 때 <strong>전기전도도 변화</strong>, 또는 효소가 포도당을 산화시킬 때 발생하는 <strong>미세 전류</strong> 측정</td>
+          <td>일산화탄소·가스 누출 경보기, 음주 측정기, <strong>연속 혈당 측정기(CGM)</strong>, 스마트 워치 혈중 산소포화도·심전도 모니터링</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>인간 감각의 한계를 돌파한 현대 과학 탐구와 정보 문명</h3>
+    <ul>
+      <li><strong>심우주 관측 — 제임스 웹 우주망원경(JWST)</strong>: 초기 우주 은하가 팽창하며 방출한 빛은 적색편이로 인해 인간 눈에 전혀 보이지 않는 <strong>적외선</strong> 영역으로 밀려나 있다. JWST는 극저온(\(-230^\circ\text{C}\) 이하)으로 냉각된 초고감도 적외선 반도체 이미지 센서로 이 미약한 광자를 디지털 데이터로 변환해 지구로부터 \(150\text{만 km}\) 떨어진 곳에서 전파로 전송한다.</li>
+      <li><strong>스마트폰 속 초소형 과학 실험실</strong>: 우리가 매일 주머니에 넣고 다니는 스마트폰 한 대에는 이미 10여 종의 초소형 센서(CMOS 카메라, MEMS 마이크, 3축 가속도계, 자이로스코프, 지자기 홀 센서, 기압계, 조도·근접 센서, GPS 수신기)가 집적되어 있어, 고등학교 물리 실험실의 가속도·자기장·조도·음파 진동수 측정기로 그대로 활용할 수 있다.</li>
+      <li><strong>디지털 정보 통신과 사회 변화</strong>: 센서와 디지털 변환 기술은 인터넷·무선 통신(5G)·인공지능과 결합하여 원격 정밀 의료, 실시간 지진 조기 경보, 자율주행 안전 제어, 전 지구 기후 변화 감시 등 현대 문명의 핵심 동력으로 작동하고 있다.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · ADC 표본화·양자화 정량 비교, 잡음 복원 및 센서 매칭 탐구</strong>
+      <p><strong>[문제 A · 양자화 비트 수와 표본화율 변화]</strong> 어떤 아날로그 소리 신호를 조건 (가)에서는 표본화 진동수 \(10\text{ kHz}\), 양자화 \(4\text{ bit}\)로, 조건 (나)에서는 표본화 진동수 \(40\text{ kHz}\), 양자화 \(8\text{ bit}\)로 디지털 변환하였다.</p>
+      <ol>
+        <li>조건 (가)와 (나)에서 신호의 크기를 구분할 수 있는 양자화 단계 수는 각각 몇 단계인가?
+          <ul>
+            <li>(가): \(2^4 = \mathbf{16\text{ 단계}}\), &nbsp; (나): \(2^8 = \mathbf{256\text{ 단계}}\) (진폭 분해능이 \(16\)배 정밀해져 양자화 오차가 대폭 감소!).</li>
+          </ul>
+        </li>
+        <li>1초 동안 생성되는 데이터량(비트 수)은 (나)가 (가)의 몇 배인가?
+          <ul>
+            <li>(가): \(10\,000\text{ 회/s} \times 4\text{ bit} = 40\,000\text{ bit/s}\).</li>
+            <li>(나): \(40\,000\text{ 회/s} \times 8\text{ bit} = 320\,000\text{ bit/s}\).</li>
+            <li>따라서 (나)는 (가)의 \(\dfrac{320\,000}{40\,000} = \mathbf{8\text{ 배}}\)의 데이터를 생성한다 (표본화율 \(4\)배 × 비트 수 \(2\)배 = \(8\)배!).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <p><strong>[문제 B · 디지털 신호 잡음 복원 판정]</strong> \(0\text{ V}\)를 <code>0</code>, \(5\text{ V}\)를 <code>1</code>로 전송하는 디지털 통신에서 수신 임계값이 \(2.5\text{ V}\)이다. 잡음이 섞여 도착한 전압이 차례로 \(0.4\text{ V},\; 4.3\text{ V},\; 3.8\text{ V},\; 1.1\text{ V},\; 4.9\text{ V},\; 0.7\text{ V}\)일 때, 복원되는 원래 이진 신호를 구하시오.</p>
+      <ul>
+        <li>각 전압을 임계값 \(2.5\text{ V}\)와 비교: \(0.4(&lt;2.5) \to 0\), \(4.3(&gt;2.5) \to 1\), \(3.8(&gt;2.5) \to 1\), \(1.1(&lt;2.5) \to 0\), \(4.9(&gt;2.5) \to 1\), \(0.7(&lt;2.5) \to 0\).</li>
+        <li>복원된 디지털 신호: <strong><code>011010</code></strong> (잡음이 크게 섞였어도 단 1비트의 오류도 없이 완벽 복원!).</li>
+      </ul>
+
+      <p><strong>[문제 C · 일상 장치와 핵심 센서 매칭]</strong> 다음 상황에서 작동하는 핵심 센서를 짝지으시오.</p>
+      <ul>
+        <li>어두운 터널에 들어가면 자동차 전조등이 자동으로 켜진다 → <strong>광센서(포토다이오드·조도 센서)</strong>.</li>
+        <li>스마트폰 지도 앱에서 내가 바라보는 동서남북 방향 화살표가 회전한다 → <strong>자기장 센서(홀 센서·지자기 센서)</strong>.</li>
+        <li>차량 급충돌 순간 \(0.03\text{ s}\) 안에 에어백이 전개된다 → <strong>가속도·충격 센서(MEMS 가속도계·압전 센서)</strong>.</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 아날로그-디지털 변환(ADC)과 센서 융합 탐구 수업 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "LP 레코드판이나 카세트테이프를 10번 연속 복사하면 지지직거리는 잡음이 점점 커지는데, 스마트폰으로 찍은 사진이나 MP3 파일은 친구에게 100만 번 전송해도 왜 원본과 단 1픽셀도 안 달라질까요?" ② "스마트폰을 세로에서 가로로 돌리면 화면이 돌아가고, 전화할 때 귀에 대면 화면이 꺼지며, 지도에서 북쪽을 찾아냅니다. 손바닥만 한 기계 안에 사람의 어떤 감각 기관들이 숨어 있을까요?" ③ "자연계의 소리는 부드러운 연속 곡선인데, 컴퓨터는 0과 1밖에 모릅니다. 어떻게 끊어진 숫자로 베토벤 교향곡을 감쪽같이 재현할 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"디지털 신호는 아날로그보다 원래 정보량이 더 많고, 변환 과정에서 오차가 전혀 없다"</em> → 칠판에 그려 둔 아날로그 곡선과 3비트 계단 곡선 사이의 빈틈(양자화 오차)을 색분필로 빗금 쳐 보이며 "디지털은 정보를 무한히 담는 것이 아니라 <strong>인간 감각이 눈치채지 못할 만큼 촘촘히 쪼개어(고표본화·고비트) 잡음 내성과 복사·통신 효율을 얻는 공학적 선택</strong>"임을 정확히 짚어 준다. ② <em>"빛 센서·온도 센서 등이 자연의 물리량을 곧바로 0과 1로 내보낸다"</em> → <strong>센서의 출력은 대부분 연속적인 아날로그 전기 신호(전압·저항 변화)</strong>이고, 그 뒤에 붙은 <strong>ADC 회로</strong>가 표본화·양자화·부호화를 거쳐 비로소 <code>0·1</code>로 바꾼다는 2단계 분리를 블록도로 명확히 구분해 준다. ③ <em>"표본화율을 2배, 비트 수를 2배 늘리면 해상도나 데이터량이 어떻게 변하는가 혼동"</em> → <strong>양자화 단계 수는 지수(\(2^n\))로 증가</strong>하고(4비트→8비트는 2배가 아니라 <strong>16배</strong>!), <strong>데이터량(비트율)은 선형(\(f_s \times n\))으로 증가</strong>함을 예제 계산으로 대비시킨다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 무료 스마트폰 센서 앱(<em>Phyphox</em> 또는 <em>Physics Toolbox Sensor Suite</em>)을 학생들 폰에 띄우고 <strong>10분 교실 미니 탐구</strong>를 진행하면 수업 몰입도가 최고조에 달한다! ① 교실 불을 껐다 켤 때 조도 센서(\(\text{lx}\)) 그래프 실시간 확인, ② 손바닥으로 박수를 치며 마이크 음파 파형과 진동수 스펙트럼 관찰, ③ 막대자석을 스마트폰 가까이 가져가며 지자기 홀 센서(\(\mu\text{T}\)) 급변 포착! 체험 직후 칠판에 <code>자연 자극 → 센서(전기 신호) → ADC(표본화·양자화·부호화) → 정보 활용</code> 블록도를 인체 감각 경로와 나란히 정리한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중학교 감각 기관·전기와 자기·이진수 개념을 통합하여 4차 산업혁명 시대의 과학 탐구 방법론으로 연결한다. 후속으로 고2~3 <em>물리학(광전 효과·반도체·전자기 유도)</em>, <em>생명과학(뉴런의 흥분 전도 실무율)</em>, <em>정보(데이터 표현·압축·피지컬 컴퓨팅)</em>와 완벽하게 맞물린다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 교육과정 성취기준 해설에 따르면 <strong><var>10통과1-01-04</var>에서는 포토다이오드·서미스터·홀 센서 내부의 심화된 반도체 양자 물성 수식을 암기·평가하지 않도록 명시</strong>되어 있다. 지필평가에서는 <strong>① 신호 vs 정보 구분, ② 아날로그 vs 디지털 장단점과 잡음 복원 원리, ③ 표본화 간격·양자화 비트 변화가 재현 정밀도 및 데이터량에 미치는 영향, ④ 일상·첨단 사례에서 감지 물리량과 센서 연결</strong>에 초점을 맞추고, 반도체 내부 원리는 흥미 유발 및 심화 연계 배경지식으로 활용하는 것이 바람직하다.</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

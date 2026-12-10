@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 대수, 수열의 합, 시그마, Σ, 자연수의 거듭제곱의 합, 부분분수, 유리화, 망원급수, 소거형, 2022 개정 교육과정, 2028 수능, iseohyun">
+  <meta keywords="iseohyun, 수학, 증명, 유도, 수열의 합">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>수열의 합: 대수 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 수식 -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+
+    <h1>수열의 합</h1>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 시그마(Σ) 기호의 본질: 합 변수(k)와 상수(n) 구분 및 선형성</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "식 \(\sum_{k=1}^{n} k\)와 \(\sum_{k=1}^{n} n\)은 글자 하나만 다릅니다. 두 식의 결과는 같을까요, 다를까요? 직접 1항부터 \(n\)항까지 풀어 써 볼까요?" (<strong>합 변수 \(k\)와 상수 \(n\) 구분</strong>의 결정적 첫 질문!)
+          ② "\(\sum_{k=1}^{5} k^2\)과 \(\sum_{i=1}^{5} i^2\)과 \(\sum_{m=1}^{5} m^2\)은 서로 다른 값일까요, 완전히 같은 값일까요?" (더미 변수(dummy variable)의 본질 깨우기)
+          ③ "\(\sum_{k=1}^{n} (a_k + b_k) = \sum_{k=1}^{n} a_k + \sum_{k=1}^{n} b_k\)가 성립한다면, 곱셈도 \(\sum_{k=1}^{n} (a_k b_k) = \left(\sum_{k=1}^{n} a_k\right)\left(\sum_{k=1}^{n} b_k\right)\)가 성립할까요? \(n = 2\)로 실험해 봅시다!" (선형성 한계 자가 발견)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>합 변수(\(k\))와 상수(\(n\))의 혼동</strong>: \(\sum_{k=1}^{n} n\)을 \(\frac{n(n+1)}{2}\)로 적거나, \(\sum_{k=1}^{n} (k + n)\)에서 \(n\)까지 변수처럼 다루고, 반대로 이중 시그마 \(\sum_{i=1}^{n}\left(\sum_{k=1}^{i} k\right)\)에서 어느 문자가 변하는지 길을 잃는다. 처방으로 <strong>"시그마 아래(\(k = 1\))에 이름표가 걸린 문자 \(k\)만 1씩 자라며 변하는 주인공(변수)이고, 나머지 모든 문자(\(n, m, x, c\))는 덧셈이 끝날 때까지 꼼짝 않는 고정 상수!"</strong>라는 원칙을 색깔 분필(변수 빨강, 상수 파랑)로 판서하고, \(\sum_{k=1}^{n} n = \underbrace{n + n + \dots + n}_{n\text{개}} = n^2\)과 \(\sum_{k=1}^{n} nk = n\sum_{k=1}^{n} k\)를 반드시 나란히 비교 연습시킨다.
+          ② <strong>상수항의 합에서 항의 개수 누락 및 시작 인덱스 오판</strong>: \(\sum_{k=1}^{n} 3 = 3\)으로 쓰거나(\(3n\)이 정답), \(\sum_{k=0}^{n} 2 = 2n\)(\(2(n+1)\)이 정답), \(\sum_{k=3}^{10} 1 = 7\)(\(10 - 3 + 1 = 8\)이 정답)으로 틀린다. 처방으로 <strong>"시그마가 헷갈리면 무조건 처음 2항과 마지막 항을 '+'로 직접 펼쳐 쓴다"</strong>와 <strong>"항의 개수 = (끝 번호) \(-\) (시작 번호) \(+ 1\)"</strong>을 100% 체크 루틴으로 정착시킨다.
+          ③ <strong>시그마의 곱셈·제곱 불법 분배</strong>: \(\sum_{k=1}^{n} k(k+1) = \left(\sum_{k=1}^{n} k\right)\left(\sum_{k=1}^{n} (k+1)\right)\) 또는 \(\sum_{k=1}^{n} a_k^2 = \left(\sum_{k=1}^{n} a_k\right)^2\)로 전개한다. 즉각 \(n = 2\) 반례(\(1^2 + 2^2 = 5 \ne (1 + 2)^2 = 9\))를 보여 주고, <strong>"시그마는 오직 덧셈·뺄셈과 상수배만 쪼갤 수 있다(선형성). 곱해진 식은 반드시 먼저 전개(\(k(k+1) = k^2 + k\))한 뒤 시그마를 분배하라!"</strong>고 못 박는다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 프로그래밍 <code>for</code> 루프 비유</strong>: \(\sum_{k=1}^{n} a_k\)는 컴퓨터의 <code>for (k = 1; k &lt;= n; k++) sum += a_k;</code>를 한 글자로 압축한 기호임을 보여 주면, 왜 \(k\)는 루프 안에서만 바뀌는 지역 변수(더미 변수)이고 \(n\)은 루프 밖에서 정해진 상수인지 직관적으로 100% 이해된다! → <strong>② 시그마 해부도 판서</strong>(아래=출발 번호, 위=도착 번호, 오른쪽=일반항, 항 개수=\(\text{위}-\text{아래}+1\)) → <strong>③ 성질 O/X 판별표</strong>(덧셈·뺄셈·상수배 O / 곱셈·나눗셈·거듭제곱 X) → <strong>④ 등비수열 시그마 주의</strong>: \(\sum_{k=1}^{n} 3 \cdot 2^{k-1}\)은 자연수 거듭제곱 공식이 아니라 <em>등비수열의 합 공식</em>을 써야 함을 반드시 대조(첫째항 \(a_1 = 3\), 공비 \(r = 2\), 항수 \(n\)을 직접 대입해 확인!).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          등차수열·등비수열의 일반항과 합 \(S_n\)(선수) ↔ 바로 뒤의 자연수 거듭제곱 합(\(\sum k, \sum k^2, \sum k^3\))·망원급수, 미적분의 급수(\(\sum_{n=1}^{\infty} a_n\))와 구분구적법(정적분 기호 \(\int\)은 사실 시그마 \(\Sigma\)의 연속 확장!), 확률과 통계의 기댓값 \(E(X) = \sum x_i p_i\)·분산, 컴퓨터과학의 반복문과 시간복잡도 합산(후속·실무).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          기초 학력 학생은 \(\sum\) 기호 자체의 압박감 때문에 멈추므로, 첫 시간의 절반은 <strong>'합을 \(\sum\)로 압축하기 ↔ \(\sum\)를 풀어서 나열하기' 양방향 번역 훈련</strong>에 투자할 것. 평가 시 \(\sum_{k=1}^{n} (2k - 1)\) 같은 단순 계산만 묻지 말고, \(\sum_{k=1}^{n} (k + n)\)처럼 변수와 상수가 공존하는 식이나 \(\sum_{k=2}^{n+1} (a_{k-1} + 3)\)처럼 인덱스 평행이동이 필요한 문항을 포함하면 진짜 개념 이해도를 정확히 측정할 수 있다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>1차 수열의 합</h2>
+    <blockquote>
+      \[ \sum_{i=1}^{n} i = \frac{n(n+1)}2\]
+    </blockquote>
+
+    \[\begin{array}{llllllll} \underset {i=1}{ \overset {n}{\sum}}i + \underset {i=n}{ \overset {1}{\sum}} i &= 1 &+ 2
+    &+ 3 &+ ~ ... ~ &+ (n - 2) &+ (n - 1) &+ n \\
+    &~~+ n &+ (n - 1) &+ (n - 2) &+ ~ ... ~ &+ 3 &+ 2 &+ 1 \\
+    &= (n + 1) &+(n + 1) &+(n + 1) &+ ~ ... ~ &+(n + 1) &+(n + 1) &+(n + 1) \\
+    2 \underset {i=1}{ \overset {n}{\sum}}i &= n(n+1)
+    \end{array}\]
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · Σk 유도(가우스 짝짓기)와 Sₙ에서 aₙ 구하기(n=1 별도 검증 필수!)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "1부터 100까지 더할 때 가우스처럼 \((1+100), (2+99), \dots\)로 짝을 지으면 50쌍이 됩니다. 그런데 만약 1부터 99처럼 <em>홀수 개</em>를 더할 때는 한가운데 50이 짝 없이 남는데, 그래도 \(\frac{n(n+1)}{2}\) 공식이 그대로 통하는 이유는 무엇일까요?" (거꾸로 한 줄 더 써서 2배 만든 뒤 나누기 2의 위력 체감)
+          ② "어떤 수열의 첫째항부터 제\(n\)항까지의 합이 \(S_n = n^2 + 2n + 3\)으로 주어졌습니다. 학생 A는 \(a_n = S_n - S_{n-1} = 2n + 1\)이므로 \(a_1 = 3\)이라고 답했고, 학생 B는 \(a_1 = S_1 = 1^2 + 2 + 3 = 6\)이라고 답했습니다. 누구의 답이 맞고, 왜 두 값이 달라졌을까요?" (<strong>\(S_n\)에서 \(a_n\) 구할 때 \(n=1\) 별도 검증 필수!</strong> 핵심 도입 발문)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>치명적 오개념 — \(a_n = S_n - S_{n-1}\)을 \(n = 1\)에도 무조건 적용함</strong>: 내신과 수능에서 가장 빈번한 감점 1순위! 원인은 \(S_n - S_{n-1}\)을 대수적 항등식처럼만 계산하고, \(n = 1\)을 넣었을 때 등장하는 \(S_0\)가 수열에서 정의되지 않은 항이라는 제약(\(n \ge 2\))을 망각하기 때문이다. 처방으로 다음 <strong>「\(S_n \to a_n\) 3단계 안전 프로토콜」</strong>을 모든 풀이에 의무화한다:
+          $$a_1 = S_1 \quad\text{(별도 계산)}, \qquad a_n = S_n - S_{n-1} \;\;(n \ge 2)$$
+          그리고 3단계로 <strong>"\(n \ge 2\)에서 얻은 식에 \(n = 1\)을 대입한 값과 \(S_1\)이 같으면 한 식으로 통합, 다르면 반드시 \(a_1\)과 \(a_n\;(n \ge 2)\)를 두 줄로 분리!"</strong>
+          구체적 대비 사례로 \(S_n = n^2 + 2n\)(상수항 \(0 \Rightarrow S_0 = 0 \Rightarrow a_1 = 3\) 일치 \(\Rightarrow\) 첫째항부터 등차수열 \(a_n = 2n + 1\))과 \(S_n = n^2 + 2n + 3\)(상수항 \(3 \ne 0 \Rightarrow a_1 = S_1 = 6,\; a_n = 2n + 1\;(n \ge 2)\) 불일치 \(\Rightarrow\) 둘째항부터만 등차수열!)을 칠판에 나란히 비교하고, "특히 \(a_1 + a_5\)를 묻는 문제는 100% 이 함정을 노린 것!"이라고 경보등을 울려 준다.
+          ② <strong>\(S_{n-1}\) 대입 시 괄호 누락 및 부호 실수</strong>: \(S_n = n^2 - 3n\)에서 \(S_{n-1}\)을 \(n^2 - 1 - 3n - 1\)로 잘못 치환하거나, \(S_n - S_{n-1}\)에서 빼기 괄호를 안 쳐 부호가 꼬인다. 처방으로 모든 \(n\) 자리에 통째로 \((n-1)\) 괄호를 씌워 대입(\((n-1)^2 - 3(n-1)\))하고, 반드시 대괄호 \(S_n - [\,S_{n-1}\,]\)로 빼는 습관을 들이게 한다.
+          ③ <strong>본문 역순 시그마 표기 보충</strong>: 본문 44행의 \(\sum_{i=n}^{1} i\)는 '거꾸로 더한다'는 직관을 살린 비형식 표기이지만, 표준 수학 표기에서는 항상 하한 \(\le\) 상한을 지키므로 정식 서술형에서는 \(\sum_{i=1}^{n} (n + 1 - i)\)로 쓴다는 점을 교사가 부드럽게 보충해 준다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 계단 블록 합체 시각화</strong>: 높이가 \(1, 2, \dots, n\)인 계단 블록 한 세트를 똑같이 복사해 180도 뒤집어 포개면, 홀수 \(n\)이든 짝수 \(n\)이든 예외 없이 <strong>가로 \(n\), 세로 \(n + 1\)인 완벽한 직사각형</strong>이 만들어진다! 따라서 넓이의 절반이 \(\frac{n(n+1)}{2}\)임을 한눈에 납득시킨다. → <strong>② 누적 저금통 비유(\(S_n \to a_n\))</strong>: \(S_n\)은 \(n\)일째까지 저금통에 쌓인 '총액'이고 \(a_n\)은 \(n\)일째에 새로 넣은 '그날의 용돈'이다. 어제까지의 총액(\(S_{n-1}\))을 빼면 오늘 넣은 돈(\(a_n\))이 나오지만, <strong>첫날(\(n=1\))은 어제라는 날(\(S_0\))이 없으므로 그날 총액 \(S_1\) 자체가 첫날 입금액</strong>(만약 처음부터 저금통에 비상금 3원이 들어 있었다면(\(C=3\)), 첫날 총액만 3원만큼 튀는 이유!)이라는 비유로 \(C \ne 0\) 현상을 완벽히 납득시킨다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          등차수열의 합 \(S_n = \frac{n(a_1 + a_n)}{2}\)(선수) ↔ 바로 뒤의 \(\sum k^2, \sum k^3\) 유도(이미 구한 \(\sum k\)를 재료로 사용), 일반화된 합-일반항 관계(\(\sum_{k=1}^{n} k a_k = S_n \Rightarrow n a_n = S_n - S_{n-1}\)), 미적분의 기본정리(\(F(x) = \int_a^x f(t)\,dt \Rightarrow F'(x) = f(x)\)는 \(a_n = S_n - S_{n-1}\)의 연속 버전!)(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          등차수열의 합 \(S_n = An^2 + Bn + C\)에서 \(C = 0 \iff a_1\)부터 등차수열(공차 \(d = 2A\)), 등비수열의 합 \(S_n = A r^n + B\)에서 \(A + B = 0\)(즉 \(S_0 = 0\)) \(\iff a_1\)부터 등비수열이라는 성질은 중·상위권에게 엄청난 검산 무기가 되지만, <strong>반드시 \(S_n - S_{n-1}\)의 원리를 먼저 체득한 뒤에 빠른 확인 도구로만 제공</strong>할 것. 서술형 평가에서는 \(n \ge 2\) 조건 명시 여부와 \(n = 1\) 대입 검증 문장 유무를 반드시 배점 항목에 넣어 감점 방어 습관을 길러 주어야 한다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>제곱 수열의 합</h2>
+    <blockquote>
+      \[ \therefore \sum_{i=1}^{n} {i^2} = \frac{n(n+1)(2n+1)}{6} \]
+    </blockquote>
+    <ol>
+      <li>다음 수열의 합을 나열하여 도출합니다.<br>
+        \[\begin{align} \sum_{i=1}^{n} \{ i^3 - (i+1)^3 \} &= (1 -\cancel{2^3}) + (\cancel{2^3} - \cancel{3^3}) + ... +
+        (\cancel{n^3} - (n+1)^3)
+        \\ &= 1 - (n+1)^3
+        \\ &= \cancel 1 -n^3 -3n^2 -3n - \cancel 1
+        \end{align}\]
+      </li>
+      <li>
+        위 수열의 합을 다시 교환, 결합법칙을 이용하여 정리합니다.
+        \[\begin{aligned} \sum_{i=1}^{n} \{ i^3 - (i+1)^3 \} &= \sum_{i=1}^{n} \{ -3i^2 - 3i - 1 \}
+        \\ &= - 3 \sum_{i=1}^{n} {i^2} - 3 \sum_{i=1}^{n} i - \sum_{i=1}^{n} 1
+        \\ &= - 3 \sum_{i=1}^{n} {i^2} - 3 \frac{n(n+1)}{2} - n = -n^3 -3n^2 -3n
+        \end{aligned}\]
+      </li>
+      <li>
+        위 두 결론을 결합하여 정리합니다.<br>
+        \[\begin{array}{lll} 3 \underset {i=1}{ \overset {n}{\sum}} {i^2} &+ 3 \displaystyle{\frac{n(n+1)}{2}} + n
+        &= n^3 +3n^2 +3n
+        \\ 6 \underset {i=1}{ \overset {n}{\sum}} {i^2} &+ 3 {n(n+1)} + 2n &= 2n^3 +6n^2 +6n
+        \\ 6 \underset {i=1}{ \overset {n}{\sum}} {i^2}& &= 2n^3 +6n^2 +6n -3n^2 - 3n - 2n
+        \\ & &= 2n^3 + 3n^2 + n
+        \\ & &= n(n+1)(2n+1)
+        \end{array}\]
+      </li>
+    </ol>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · Σk² 항등식 망원급수 유도와 부분분수·무리식 소거 패턴의 대칭성</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "1차 합 \(\sum k\)는 거꾸로 더해 짝지으면 끝났는데, 제곱의 합 \(1^2 + 2^2 + \dots + n^2\)은 거꾸로 더해도 합이 일정하지 않습니다. 그렇다면 왜 갑자기 한 차수 높은 세제곱 항등식 \((k+1)^3 - k^3\)을 꺼내 왔을까요?" (항등식 망원급수의 착상 동기)
+          ② "분수 합 \(\frac{1}{1 \cdot 2} + \frac{1}{2 \cdot 3} + \dots + \frac{1}{n(n+1)}\)을 통분하지 않고 5초 만에 계산하는 방법이 있을까요?" (부분분수 망원급수 도입)
+          ③ "항의 간격이 1인 \(\sum_{k=1}^{n}\left(\frac{1}{k} - \frac{1}{k+1}\right)\)에서는 맨 앞 1개와 맨 뒤 1개가 남습니다. 그렇다면 간격이 2인 \(\sum_{k=1}^{n}\left(\frac{1}{k} - \frac{1}{k+2}\right)\)에서는 앞과 뒤에 각각 몇 개씩 남을까요?" (<strong>망원급수 남는 항의 대칭성</strong> 핵심 발문!)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>항등식 망원급수 유도를 '천재가 외워 온 마법'으로 포기</strong>: 왜 \((i+1)^3 - i^3\)(또는 본문의 \(i^3 - (i+1)^3\))을 쓰는지 납득 못 하고 유도 과정을 통째로 외우려다 중간 부호에서 무너진다. 처방으로 <strong>"구하려는 게 \(i^2\)이면 한 차수 높은 \((i+1)^3 - i^3\)을 전개했을 때 최고차항 \(i^3\)이 사라지고 바로 \(3i^2\)이 등장하며, 동시에 좌변은 이웃 항이 연쇄 소거된다!"</strong>는 일석이조 전략을 선언한다(본문처럼 \(i^3 - (i+1)^3\)으로 하면 음수가 많이 나와 부호 실수 위험이 있으므로, 수업 판서에서는 양수가 나오는 \((k+1)^3 - k^3 = 3k^2 + 3k + 1\)을 주력으로 쓰되 본문 방식과 결과가 같음을 비교해 주면 좋다!).
+          ② <strong>부분분수 계수 \(\frac{1}{B-A}\) 누락 및 무리식 유리화 부호 혼동</strong>: \(\frac{1}{k(k+2)} = \frac{1}{k} - \frac{1}{k+2}\)로 앞의 \(\frac{1}{2}\)을 통째로 빠뜨리거나, \(\frac{1}{\sqrt{k} + \sqrt{k+1}}\)을 유리화할 때 분모가 \(k - (k+1) = -1\)이 되어 음수가 쏟아져 실수한다. 처방으로 부분분수는 <strong>"\(\frac{1}{AB} = \frac{1}{B - A}\left(\frac{1}{A} - \frac{1}{B}\right)\) — 두 분모의 차이(\(B-A\))를 먼저 앞에 분수로 꺼낸 뒤 작은 것 분의 1 빼기 큰 것 분의 1!"</strong>, 무리식은 <strong>"유리화하기 전에 무조건 큰 루트를 앞으로 자리를 바꾼다: \(\frac{1}{\sqrt{k+d}+\sqrt{k}} = \frac{1}{d}(\sqrt{k+d}-\sqrt{k})\)"</strong>를 철칙으로 훈련시킨다.
+          ③ <strong>치명적 실수 — 간격 \(d \ge 2\)인 망원급수에서 앞뒤 1개씩만 남기고 지워버림</strong>: \(\sum_{k=1}^{n}\left(\frac{1}{k} - \frac{1}{k+2}\right)\)를 \(\frac{1}{1} - \frac{1}{n+2}\)로 오답 처리한다! 처방으로 <strong>「남는 항 대칭성 법칙」</strong>을 각인시킨다: 일반항이 \(f(k) - f(k+d)\) 꼴이면 <strong>앞에서 \(d\)개(\(f(1)+\dots+f(d)\))가 살아남으면, 뒤에서도 정확히 대칭 위치의 \(d\)개(\(-f(n+1)-\dots-f(n+d)\))가 살아남는다!</strong> 간격이 2 이상이면 절대 암산하지 말고 <strong>앞 3줄(\(k=1,2,3\))과 뒤 2줄(\(k=n-1,n\))을 세로로 정렬해 대각선 빗금</strong>으로 지우는 습관을 강제한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 접이식 망원경(Telescope) 비유</strong>: 중간 마디들이 서로 부호가 반대라 착착 접혀 들어가고 맨 앞 렌즈와 맨 끝 렌즈만 남는 원리! → <strong>② \(\sum k^2\) 3단계 판서</strong>(① 좌변 망원경 소거 결과 \(= (n+1)^3 - 1\), ② 우변 전개 선형 분배 \(= 3\sum k^2 + 3\sum k + \sum 1\), ③ 등치 후 정리해 \(\frac{n(n+1)(2n+1)}{6}\) 도출) → <strong>③ 망원급수 3대 대표 유형 + 대칭성 비교표 판서</strong>:
+          $$\text{부분분수}(d=1):\;\sum_{k=1}^{n}\frac{1}{k(k+1)} = \sum_{k=1}^{n}\left(\frac{1}{k} - \frac{1}{k+1}\right) = 1 - \frac{1}{n+1}$$
+          $$\text{부분분수}(d=2):\;\sum_{k=1}^{n}\frac{1}{k(k+2)} = \frac{1}{2}\sum_{k=1}^{n}\left(\frac{1}{k} - \frac{1}{k+2}\right) = \frac{1}{2}\left(1 + \frac{1}{2} - \frac{1}{n+1} - \frac{1}{n+2}\right)$$
+          $$\text{무리식}(d=1):\;\sum_{k=1}^{n}\frac{1}{\sqrt{k+1}+\sqrt{k}} = \sum_{k=1}^{n}\left(\sqrt{k+1} - \sqrt{k}\right) = \sqrt{n+1} - 1$$
+          $$\text{로그}(d=1):\;\sum_{k=1}^{n}\log\frac{k+1}{k} = \sum_{k=1}^{n}\left\{\log(k+1) - \log k\right\} = \log(n+1)$$
+          특히 모든 식에서 <strong>'앞에 남은 항의 개수 \(=\) 뒤에 남은 항의 개수'</strong>와 <strong>'앞에 남은 항의 부호(\(+\)/\(-\)) \(\leftrightarrow\) 뒤에 남은 항의 부호(\(-\)/\(+\))가 정확히 정반대'</strong>라는 대칭 체크법을 강조한다!
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          다항식의 곱셈공식 \((k+1)^3\), 유리식의 통분, 분모의 유리화, 로그의 성질(선수) ↔ 바로 뒤의 \(\sum k^3\) 유도, 미적분의 급수 합 계산(\(\sum_{n=1}^{\infty}\frac{1}{n(n+2)} = \frac{3}{4}\) — \(n \to \infty\) 극한 취하면 뒤쪽 대칭 항들이 0으로 사라짐!), 차분방정식(이산 미적분학)(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          \(\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}\)은 본문 유도 후 반드시 <strong>기하학적 검증(\(n=1 \to 1, n=2 \to 5, n=3 \to 14\))</strong>으로 공식을 스스로 확인시키면 분모 6과 \((2n+1)\) 암기 오류가 급감한다. 또한 망원급수 평가에서 \(d = 1\)짜리 단순 유형만 내면 기계적 암기 학생을 거르지 못하므로, <strong>\(d = 2\) 부분분수(\(\frac{1}{(2k-1)(2k+3)}\) 등)나 홀짝 교대 무리식</strong>을 출제해 세로 나열 소거와 대칭성 검증 능력을 평가하는 것이 훌륭한 변별 전략이다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>3제곱 수열의 합</h2>
+    <blockquote>
+      \[ \sum_{i=1}^{n} {i^3} = \left({\frac {n(n+1)}2}\right)^2 \]
+    </blockquote>
+    \[\begin{aligned} \sum_{i=1}^{n} \{ (i+1)^4 - i^4 \} &= n^4 + 4n^3 + 6n^2 + 4n
+    \\ &= 4 \sum_{i=1}^{n} {i^3} + 6 \sum_{i=1}^{n} {i^2} + 4 \sum_{i=1}^{n} i + \sum_{i=1}^{n} 1
+    \\ &= 4 \sum_{i=1}^{n} {i^3} + n(n+1)(2n+1) + 2n(n+1) + n
+    \\ 4 \sum_{i=1}^{n} {i^3} &= n^4 + (4-2)n^3 + (6-3-2)n^2 + (4 -1 -2 -1)n
+    \\ &= n^4 + 2n^3 + n^2
+    \\ \sum_{i=1}^{n} {i^3} &= \left({\frac {n(n+1)}2}\right)^2
+    \end{aligned}\]
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · Σk³ = (Σk)²의 구조적 아름다움과 거듭제곱 합 공식·미적분 연계</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "직접 계산해 봅시다: \(1^3 = 1 = 1^2\), \(1^3 + 2^3 = 9 = 3^2\), \(1^3 + 2^3 + 3^3 = 36 = 6^2\), \(1^3 + 2^3 + 3^3 + 4^3 = 100 = 10^2\)입니다. 우변 제곱 안의 수 \(1, 3, 6, 10\)은 어디서 본 수열인가요?" (니코마코스 정리 \(\sum k^3 = (\sum k)^2\)의 놀라움 발견!)
+          ② "\(\sum k^2\)을 구할 때 \((i+1)^3 - i^3\)을 썼고, \(\sum k^3\)을 구할 때 \((i+1)^4 - i^4\)을 썼습니다. 그렇다면 만약 누군가 \(\sum_{k=1}^{n} k^4\)을 구하라고 시킨다면, 어떤 항등식에서 출발하면 될까요?" (망원급수 알고리즘의 일반화 통찰)
+          ③ "세 공식 \(\sum k \approx \frac{1}{2}n^2\), \(\sum k^2 \approx \frac{1}{3}n^3\), \(\sum k^3 \approx \frac{1}{4}n^4\)의 최고차항 계수가 왜 정확히 \(\frac{1}{2}, \frac{1}{3}, \frac{1}{4}\)일까요?" (미적분 정적분과의 숨은 연결고리 자극)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>상한이 \(n\)이 아닌 변형 시그마(\(\sum_{k=1}^{n-1} k^2\), \(\sum_{k=1}^{2n} k^3\)) 대입 오류</strong>: \(\sum_{k=1}^{n-1} k^2\)에서 \(2n+1\) 자리에 \(2n - 1\) 대신 \(2n\)이나 \(2n - 2\)를 적는 실수가 매우 잦다. 처방으로 공식의 \(n\)을 문자가 아니라 <strong>'네모 칸(\(\square\))'</strong>으로 기억하게 한다: \(\sum_{k=1}^{\square} k^2 = \frac{\square(\square+1)(2\square+1)}{6}\). \(\square\) 자리에 \((n-1)\)을 괄호 채로 통째로 넣은 뒤 전개(\(2(n-1)+1 = 2n-1\))하면 오답률이 급락한다.
+          ② <strong>하한이 1이 아닌 시그마(\(\sum_{k=4}^{10} k^3\))에서 빼기 범위 실수</strong>: \(\sum_{k=1}^{10} k^3 - \sum_{k=1}^{4} k^3\)처럼 4항까지 빼 버려 4항을 증발시킨다. 처방으로 <strong>"1~10 중에서 4~10만 남기려면 버려야 할 앞부분은 1~3까지!"</strong>를 수직선 구슬 그림으로 확인시키고, \(\sum_{k=m}^{n} a_k = \sum_{k=1}^{n} a_k - \sum_{k=1}^{m-1} a_k\)를 적용하게 한다.
+          ③ <strong>\(\sum k^3\) 공식의 제곱 누락 및 \(\sum k^2\)와의 혼동</strong>: \(\sum_{k=1}^{n} k^3 = \frac{n(n+1)}{2}\)로 제곱을 빼먹거나, 분모 4 대신 2를 써 버린다. 처방으로 <strong>'차수 체크 + \(n=2\) 대입 검산'</strong> 2중 방어막을 세운다: \(k^3\)을 \(n\)번 더하면 결과는 반드시 <strong>\(n\)에 대한 4차식</strong>(최고차항 \(\frac{1}{4}n^4\))이어야 하고, \(n = 2\)일 때 \(1^3 + 2^3 = 9\)가 나오는지를 2초 만에 확인시킨다!
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 니코마코스 정사각형 타일링 시각화</strong>: 칠판에 \(1+2+3=6\)짜리 정사각형 격자(\(6 \times 6\))를 그리고, 좌상단에 \(1 \times 1\) 정사각형 1개(\(1^3\)) → 그 바깥 L자 띠에 \(2 \times 2\) 정사각형 2개(\(2^3\), 겹치는 칸 1개와 빈 칸 1개가 정확히 상쇄!) → 그 바깥 L자 띠에 \(3 \times 3\) 정사각형 3개(\(3^3\))를 색칠해 채우면, 대수적 증명을 넘어 <strong>"왜 세제곱의 합이 자연수 합의 제곱인가"</strong>가 평생 잊히지 않는 그림으로 각인된다! → <strong>② 거듭제곱 합 3대 공식 + 최고차항 비교표 판서</strong>:
+          $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2} \sim \frac{1}{2}n^2, \qquad \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6} \sim \frac{1}{3}n^3, \qquad \sum_{k=1}^{n} k^3 = \left\{\frac{n(n+1)}{2}\right\}^2 \sim \frac{1}{4}n^4$$
+          → <strong>③ 자주 나오는 연속곱 변형 보너스</strong>: \(\sum_{k=1}^{n} k(k+1) = \frac{n(n+1)(n+2)}{3}\)은 전개해서 \(\sum k^2 + \sum k\)로 구할 수도 있지만, \(k(k+1) = \frac{1}{3}\{k(k+1)(k+2) - (k-1)k(k+1)\}\) 망원급수로 한 방에 유도됨을 심화 팁으로 제시하면 학생들의 시야가 확 트인다!
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          이항정리·다항식 전개 \((i+1)^4\), 앞 절의 \(\sum k\)와 \(\sum k^2\)(선수) ↔ 미적분의 구분구적법과 정적분(\(\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\left(\frac{k}{n}\right)^p = \int_0^1 x^p\,dx = \frac{1}{p+1}\)), 수학적 귀납법(세 공식을 귀납법으로 재증명하는 대표 단골 예제!), 이산수학의 파울하버(Faulhaber) 공식과 베르누이 수(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          <strong>부진·중위권</strong>에게는 \((i+1)^4 - i^4\)의 긴 전개 계산을 억지로 외우게 하기보다 "앞의 \(\sum k^2\)와 정확히 같은 망원급수 원리에서 나온다"는 구조만 이해시키고, <strong>공식 3종을 정확히 선택·변형 적용(\(\sum_{k=1}^{n} (2k^3 - 3k^2 + k - 5)\) 등)</strong>하는 데 시간을 집중할 것. <strong>심화반</strong>에서는 \(\sum_{k=1}^{n} k(k+1)(k+2) = \frac{n(n+1)(n+2)(n+3)}{4}\)의 망원급수 증명과 수학적 귀납법 증명을 비교하게 하면 수준 높은 수학적 사고를 이끌어 낼 수 있다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2022 개정 대수 필수 보강: 시그마의 성질과 여러 가지 수열의 합 -->
+    <!-- ===================================================================== -->
+    <h1>시그마(Σ)의 성질과 여러 가지 수열의 합(부분분수·유리화·소거형)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 일반 선택 「대수」 · 3. 수열 &gt; 수열의 합</span>
+      <ul>
+        <li><strong>성취기준</strong>: <var>12대수03-04</var> 합의 기호 \(\Sigma\)의 뜻과 성질 이해 및 활용 · <var>12대수03-05</var> 여러 가지 수열의 첫째항부터 제\(n\)항까지의 합 구하기</li>
+        <li><strong>2028 수능 범위 및 핵심 포인트</strong>: 2028학년도 수능 공통 과목 「대수」의 핵심 단원입니다. 자연수의 거듭제곱 합(\(\sum k,\; \sum k^2,\; \sum k^3\))뿐 아니라 <strong>시그마의 선형성(덧셈·뺄셈·상수배) 및 상수항 \(c\) 처리</strong>, 그리고 일반항을 \(f(k) - f(k+d)\) 꼴로 변형해 중간 항을 연쇄 상쇄하는 <strong>망원급수(부분분수·무리식 분모 유리화·로그 합)</strong>가 내신·수능의 필수 출제 유형입니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: [선수] <a href="/math/high/algebra/sequence.html">등차수열과 등비수열</a>, 다항식·유리식·무리식 연산, 로그의 성질 ↔ [후속] 수학적 귀납법, 미적분Ⅰ 정적분의 정의(구분구적법), 미적분Ⅱ 급수의 합.</li>
+      </ul>
+    </div>
+
+    <h2>합의 기호 \(\Sigma\)의 기본 성질 — 선형성과 상수항 \(c\) 주의</h2>
+    <p>
+      수열 \(\{a_n\}\)의 제\(m\)항부터 제\(n\)항까지의 합(\(m \le n\))을 그리스 대문자 <strong>시그마(\(\Sigma\))</strong>를 사용하여 다음과 같이 압축 표기합니다.
+    </p>
+    $$ \sum_{k=m}^{n} a_k = a_m + a_{m+1} + a_{m+2} + \cdots + a_n \qquad (\text{항의 개수} = n - m + 1) $$
+    <p>
+      여기서 시그마 아래 \(k = m\)에 명시된 문자 \(k\)만 \(m\)에서 \(n\)까지 \(1\)씩 증가하는 <strong>합 변수(더미 변수, dummy variable)</strong>이며,
+      \(k\) 이외의 모든 문자(\(c,\; n,\; x\) 등)는 이 덧셈이 진행되는 동안 값이 변하지 않는 <strong>고정 상수</strong>로 취급합니다.
+      따라서 \(\sum_{k=1}^{n} a_k = \sum_{i=1}^{n} a_i = \sum_{j=1}^{n} a_j\)처럼 합 변수의 이름만 바꾸어도 합계는 완전히 같습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>합의 기호 \(\Sigma\)의 4대 기본 성질 (선형성과 상수항)</strong>
+      두 수열 \(\{a_n\},\; \{b_n\}\)과 \(k\)에 무관한 상수 \(c\)에 대하여:
+      <ol>
+        <li><strong>덧셈 분배</strong>: \(\displaystyle \sum_{k=1}^{n} (a_k + b_k) = \sum_{k=1}^{n} a_k + \sum_{k=1}^{n} b_k\)</li>
+        <li><strong>뺄셈 분배</strong>: \(\displaystyle \sum_{k=1}^{n} (a_k - b_k) = \sum_{k=1}^{n} a_k - \sum_{k=1}^{n} b_k\)</li>
+        <li><strong>상수배 꺼내기</strong>: \(\displaystyle \sum_{k=1}^{n} c\, a_k = c \sum_{k=1}^{n} a_k\) (합쳐서 선형성: \(\sum (p a_k + q b_k) = p\sum a_k + q\sum b_k\))</li>
+        <li><strong>상수항의 합 (항의 개수 곱하기!)</strong>:
+          $$ \sum_{k=1}^{n} c = \underbrace{c + c + \cdots + c}_{n\text{개}} = c\,n, \qquad \text{일반적으로 } \sum_{k=m}^{n} c = c(n - m + 1) $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>시그마(\(\Sigma\)) 3대 치명적 오개념 경보!</strong>
+      <ol>
+        <li><strong>상수항 \(c\)와 변수 \(n\) 혼동</strong>: \(\sum_{k=1}^{n} 5 = 5\)가 아니라 <strong>\(5n\)</strong>이고, \(\sum_{k=1}^{n} n = \frac{n(n+1)}{2}\)가 아니라 \(n\)이 \(k\)에 대해 상수이므로 <strong>\(n \times n = n^2\)</strong>이다! 또한 시작 번호가 \(1\)이 아닐 때 \(\sum_{k=0}^{n} 3 = 3(n+1)\), \(\sum_{k=3}^{10} 2 = 2(10 - 3 + 1) = 16\)처럼 반드시 <strong>항의 개수 \((\text{끝} - \text{시작} + 1)\)</strong>를 곱한다!</li>
+        <li><strong>곱셈·나눗셈·거듭제곱의 불법 분배 금지!</strong>: 시그마는 덧셈의 축약 기호이므로 분배법칙이 통하는 <em>덧셈·뺄셈·상수배</em>만 쪼갤 수 있다.
+          $$ \sum_{k=1}^{n} (a_k b_k) \ne \left(\sum_{k=1}^{n} a_k\right)\left(\sum_{k=1}^{n} b_k\right), \qquad \sum_{k=1}^{n} a_k^2 \ne \left(\sum_{k=1}^{n} a_k\right)^2 $$
+          곱해진 다항식 \(\sum_{k=1}^{n} k(k+2)\)는 반드시 <strong>먼저 전개(\(\sum (k^2 + 2k)\))</strong>한 뒤 시그마를 분배해야 한다!</li>
+        <li><strong>합칠 때는 하한·상한 통일 필수</strong>: \(\sum_{k=1}^{n} a_k - \sum_{k=2}^{n} b_k\)는 범위가 다르므로 바로 합칠 수 없다. 첫째항 \(a_1\)을 밖으로 분리하여 \(a_1 + \sum_{k=2}^{n} (a_k - b_k)\)처럼 <strong>시작과 끝 번호를 맞춘 뒤</strong> 합친다.</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>시그마(\(\Sigma\)) 연산 성질 O/X 판별 체크표</caption>
+      <thead>
+        <tr>
+          <th>식의 변형</th>
+          <th>성립 여부</th>
+          <th>이유 및 결정적 반례 / 교정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(\sum_{k=1}^{n} (3a_k - 2b_k + 4) = 3\sum_{k=1}^{n} a_k - 2\sum_{k=1}^{n} b_k + 4n\)</td>
+          <td><strong>O (참)</strong></td>
+          <td>선형성 + 상수항 \(4\)를 \(n\)번 더하면 \(4n\)</td>
+        </tr>
+        <tr>
+          <td>\(\sum_{k=1}^{n} (2k + n) = 2 \cdot \frac{n(n+1)}{2} + n^2 = 2n^2 + n\)</td>
+          <td><strong>O (참)</strong></td>
+          <td>\(k\)는 변수, \(n\)은 상수(\(\sum_{k=1}^{n} n = n^2\))</td>
+        </tr>
+        <tr>
+          <td>\(\sum_{k=1}^{n} k(k+1) = \left(\sum_{k=1}^{n} k\right)\left(\sum_{k=1}^{n} (k+1)\right)\)</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>\(n=2\) 반례: 좌변 \(2 + 6 = 8\), 우변 \((1+2)(2+3) = 15\)</td>
+        </tr>
+        <tr>
+          <td>\(\sum_{k=1}^{n} \frac{a_k}{b_k} = \frac{\sum_{k=1}^{n} a_k}{\sum_{k=1}^{n} b_k}\)</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>분수의 합은 분자 합 ÷ 분모 합이 아님 (\(\frac{1}{2}+\frac{1}{3} \ne \frac{2}{5}\))</td>
+        </tr>
+        <tr>
+          <td>\(\sum_{k=1}^{n} 2^{k-1} = 2^n - 1\)</td>
+          <td><strong>O (참)</strong></td>
+          <td>지수 꼴은 거듭제곱 공식이 아니라 <strong>등비수열 합</strong> \(\frac{1(2^n-1)}{2-1}\) 적용!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 · 시그마 선형성·상수항 \(c\)·등비수열 혼합 계산</strong>
+      <p>다음 값을 구하시오.</p>
+      <ol>
+        <li>\(\displaystyle \sum_{k=1}^{10} (3k^2 - 4k + 5)\):
+          $$ 3\sum_{k=1}^{10} k^2 - 4\sum_{k=1}^{10} k + \sum_{k=1}^{10} 5 = 3 \cdot \frac{10 \cdot 11 \cdot 21}{6} - 4 \cdot \frac{10 \cdot 11}{2} + 5 \cdot 10 = 1155 - 220 + 50 = \mathbf{985} $$
+        </li>
+        <li>\(\displaystyle \sum_{k=1}^{n} (2k + 3n - 1)\) (\(k\)가 변수, \(n\)은 상수!):
+          $$ 2 \cdot \frac{n(n+1)}{2} + (3n - 1) \cdot n = (n^2 + n) + (3n^2 - n) = \mathbf{4n^2} $$
+        </li>
+        <li>\(\displaystyle \sum_{k=1}^{6} (3 \cdot 2^{k-1} + 2k)\): 등비수열 합과 등차수열 합을 선형성으로 분리!
+          $$ 3 \cdot \frac{2^6 - 1}{2 - 1} + 2 \cdot \frac{6 \cdot 7}{2} = 3(63) + 42 = 189 + 42 = \mathbf{231} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>망원급수(소거형 합)의 원리와 3대 핵심 유형</h2>
+    <p>
+      등차·등비수열도 아니고 다항식(\(\sum k^p\))도 아닌 분수식·무리식·로그식의 합을 구할 때 가장 강력한 무기가 바로 <strong>망원급수(Telescoping Sum, 소거형 합)</strong>입니다.
+      핵심 아이디어는 단 하나입니다: <strong>일반항 \(a_k\)를 어떤 식 \(f(k)\)의 차 \(f(k) - f(k+d)\) (또는 \(f(k+d) - f(k)\)) 꼴로 쪼개면, 덧셈을 펼쳤을 때 중간 항들이 접이식 망원경처럼 줄줄이 상쇄되고 맨 앞 \(d\)개와 맨 뒤 \(d\)개만 대칭으로 살아남는다!</strong>
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 330" width="700" height="330" role="img" aria-label="망원급수 소거 패턴 비교: 간격 d=1과 간격 d=2에서의 대각선 상쇄와 앞뒤 대칭 생존 법칙">
+        <rect x="0" y="0" width="700" height="330" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#222222">망원급수(Telescoping Sum) 소거 패턴: 간격 d에 따라 앞뒤 정확히 d개씩 대칭 생존!</text>
+
+        <!-- TOP PANEL: d = 1 (y: 38..154) -->
+        <rect x="15" y="38" width="670" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="28" y="59" font-size="12.5" font-weight="700" fill="#1e4e8c">① 간격 d = 1 · Σ [ 1/k - 1/(k+1) ]  (바로 이웃한 다음 항과 즉각 소거 → 앞 1개 + 뒤 1개 생존)</text>
+
+        <!-- Row of pairs for d=1 -->
+        <!-- k=1: (+1/1, -1/2) -->
+        <rect x="30" y="72" width="52" height="30" rx="5" fill="#dcfce7" stroke="#2f855a" stroke-width="2" />
+        <text x="56" y="92" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">+1/1</text>
+        <rect x="86" y="72" width="52" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+        <text x="112" y="92" font-size="11.5" fill="#64748b" text-anchor="middle">-1/2</text>
+
+        <text x="148" y="92" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">+</text>
+
+        <!-- k=2: (+1/2, -1/3) -->
+        <rect x="158" y="72" width="52" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+        <text x="184" y="92" font-size="11.5" fill="#64748b" text-anchor="middle">+1/2</text>
+        <rect x="214" y="72" width="52" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+        <text x="240" y="92" font-size="11.5" fill="#64748b" text-anchor="middle">-1/3</text>
+
+        <text x="276" y="92" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">+</text>
+
+        <!-- k=3: (+1/3, -1/4) -->
+        <rect x="286" y="72" width="52" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+        <text x="312" y="92" font-size="11.5" fill="#64748b" text-anchor="middle">+1/3</text>
+        <rect x="342" y="72" width="52" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+        <text x="368" y="92" font-size="11.5" fill="#64748b" text-anchor="middle">-1/4</text>
+
+        <text x="424" y="92" font-size="14" font-weight="700" fill="#64748b" text-anchor="middle">+ · · · +</text>
+
+        <!-- k=n: (+1/n, -1/(n+1)) -->
+        <rect x="456" y="72" width="56" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+        <text x="484" y="92" font-size="11.5" fill="#64748b" text-anchor="middle">+1/n</text>
+        <rect x="516" y="72" width="68" height="30" rx="5" fill="#dbeafe" stroke="#2b6cb0" stroke-width="2" />
+        <text x="550" y="92" font-size="11.5" font-weight="700" fill="#1e4e8c" text-anchor="middle">-1/(n+1)</text>
+
+        <!-- Cancellation arcs & slashes for d=1 -->
+        <g stroke="#c53030" stroke-width="1.8">
+          <line x1="92" y1="98" x2="132" y2="76" />
+          <line x1="164" y1="98" x2="204" y2="76" />
+          <path d="M 112 103 Q 148 122 184 103" fill="none" stroke-dasharray="3,2" />
+
+          <line x1="220" y1="98" x2="260" y2="76" />
+          <line x1="292" y1="98" x2="332" y2="76" />
+          <path d="M 240 103 Q 276 122 312 103" fill="none" stroke-dasharray="3,2" />
+
+          <line x1="348" y1="98" x2="388" y2="76" />
+          <line x1="462" y1="98" x2="506" y2="76" />
+        </g>
+
+        <!-- Result pill d=1 -->
+        <rect x="594" y="69" width="80" height="36" rx="6" fill="#eff6ff" stroke="#2b6cb0" stroke-width="1.5" />
+        <text x="634" y="84" font-size="10" font-weight="700" fill="#1e4e8c" text-anchor="middle">생존 결과</text>
+        <text x="634" y="99" font-size="11" font-weight="700" fill="#1e4e8c" text-anchor="middle">1 - 1/(n+1)</text>
+
+        <text x="56" y="122" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">앞 1개(+)</text>
+        <text x="276" y="138" font-size="10.5" font-weight="700" fill="#c53030" text-anchor="middle">인접 항끼리 연쇄 0 소거!</text>
+        <text x="550" y="122" font-size="10.5" font-weight="700" fill="#1e4e8c" text-anchor="middle">뒤 1개(-)</text>
+
+        <!-- BOTTOM PANEL: d = 2 (y: 162..320) -->
+        <rect x="15" y="162" width="670" height="156" rx="8" fill="#fffaf5" stroke="#fdba74" stroke-width="1.2" />
+        <text x="28" y="183" font-size="12.5" font-weight="700" fill="#c05621">② 간격 d = 2 · Σ [ 1/k - 1/(k+2) ]  (한 칸 건너뛰어 소거 → 반드시 앞 2개 + 뒤 2개 대칭 생존!)</text>
+
+        <!-- Vertical rows stacked cleanly for d=2 (left side k=1,2,3, right side k=n-1,n) -->
+        <!-- Left column rows (k=1,2,3) -->
+        <g font-size="11.5" text-anchor="middle">
+          <!-- k=1 -->
+          <text x="42" y="213" font-size="10.5" font-weight="700" fill="#64748b">k=1</text>
+          <rect x="64" y="196" width="54" height="24" rx="4" fill="#dcfce7" stroke="#2f855a" stroke-width="2" />
+          <text x="91" y="212" font-weight="700" fill="#166534">+1/1</text>
+          <rect x="128" y="196" width="54" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="155" y="212" fill="#64748b">-1/3</text>
+
+          <!-- k=2 -->
+          <text x="42" y="245" font-size="10.5" font-weight="700" fill="#64748b">k=2</text>
+          <rect x="64" y="228" width="54" height="24" rx="4" fill="#dcfce7" stroke="#2f855a" stroke-width="2" />
+          <text x="91" y="244" font-weight="700" fill="#166534">+1/2</text>
+          <rect x="128" y="228" width="54" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="155" y="244" fill="#64748b">-1/4</text>
+
+          <!-- k=3 -->
+          <text x="42" y="277" font-size="10.5" font-weight="700" fill="#64748b">k=3</text>
+          <rect x="64" y="260" width="54" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="91" y="276" fill="#64748b">+1/3</text>
+          <rect x="128" y="260" width="54" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="155" y="276" fill="#64748b">-1/5</text>
+        </g>
+
+        <!-- Diagonal cancel arrow from k=1 (-1/3 at 155,208) to k=3 (+1/3 at 91,272) -->
+        <line x1="146" y1="216" x2="100" y2="262" stroke="#c53030" stroke-width="2" />
+        <line x1="136" y1="216" x2="174" y2="200" stroke="#c53030" stroke-width="1.6" />
+        <line x1="72" y1="280" x2="110" y2="264" stroke="#c53030" stroke-width="1.6" />
+        <!-- Cancel hint for -1/4 going down -->
+        <line x1="146" y1="248" x2="114" y2="288" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,2" />
+        <line x1="136" y1="248" x2="174" y2="232" stroke="#c53030" stroke-width="1.6" />
+
+        <text x="218" y="245" font-size="12" font-weight="700" fill="#c53030" text-anchor="middle">2줄 건너</text>
+        <text x="218" y="262" font-size="12" font-weight="700" fill="#c53030" text-anchor="middle">대각선 소거!</text>
+        <text x="278" y="245" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">· · ·</text>
+
+        <!-- Right column rows (k=n-2, n-1, n) -->
+        <g font-size="11" text-anchor="middle">
+          <!-- k=n-2 -->
+          <text x="320" y="213" font-size="10" font-weight="700" fill="#64748b">k=n-2</text>
+          <rect x="346" y="196" width="66" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="379" y="212" fill="#64748b">+1/(n-2)</text>
+          <rect x="422" y="196" width="66" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="455" y="212" fill="#64748b">-1/n</text>
+
+          <!-- k=n-1 -->
+          <text x="320" y="245" font-size="10" font-weight="700" fill="#64748b">k=n-1</text>
+          <rect x="346" y="228" width="66" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="379" y="244" fill="#64748b">+1/(n-1)</text>
+          <rect x="422" y="228" width="66" height="24" rx="4" fill="#dbeafe" stroke="#2b6cb0" stroke-width="2" />
+          <text x="455" y="244" font-weight="700" fill="#1e4e8c">-1/(n+1)</text>
+
+          <!-- k=n -->
+          <text x="320" y="277" font-size="10" font-weight="700" fill="#64748b">k=n</text>
+          <rect x="346" y="260" width="66" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="379" y="276" fill="#64748b">+1/n</text>
+          <rect x="422" y="260" width="66" height="24" rx="4" fill="#dbeafe" stroke="#2b6cb0" stroke-width="2" />
+          <text x="455" y="276" font-weight="700" fill="#1e4e8c">-1/(n+2)</text>
+        </g>
+
+        <!-- Diagonal cancel arrow from k=n-2 (-1/n at 455,208) to k=n (+1/n at 379,272) -->
+        <line x1="444" y1="216" x2="390" y2="262" stroke="#c53030" stroke-width="2" />
+        <line x1="432" y1="216" x2="478" y2="200" stroke="#c53030" stroke-width="1.6" />
+        <line x1="356" y1="280" x2="402" y2="264" stroke="#c53030" stroke-width="1.6" />
+        <!-- Also slash +1/(n-1) and +1/(n-2) cancelled by earlier rows -->
+        <line x1="356" y1="248" x2="402" y2="232" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,2" />
+        <line x1="356" y1="216" x2="402" y2="200" stroke="#c53030" stroke-width="1.5" stroke-dasharray="3,2" />
+
+        <!-- Right Summary Box for d=2 -->
+        <rect x="502" y="196" width="172" height="92" rx="6" fill="#ffffff" stroke="#c05621" stroke-width="1.5" />
+        <text x="588" y="216" font-size="11.5" font-weight="700" fill="#c05621" text-anchor="middle">앞 2개(+) + 뒤 2개(-)</text>
+        <text x="588" y="236" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">+ 1/1 + 1/2</text>
+        <text x="588" y="255" font-size="11" font-weight="700" fill="#1e4e8c" text-anchor="middle">- 1/(n+1) - 1/(n+2)</text>
+        <line x1="516" y1="264" x2="660" y2="264" stroke="#e2e8f0" stroke-width="1" />
+        <text x="588" y="280" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">항상 (앞 개수) = (뒤 개수) 대칭!</text>
+
+        <text x="350" y="308" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">대칭성 검증 법칙: 앞에서 (+) 부호로 d개가 남으면, 뒤에서도 반드시 (-) 부호로 대칭 위치 d개가 살아남는다!</text>
+      </svg>
+      <div class="caption">망원급수 소거 패턴 비교: 간격이 1이면 맨 앞 1개와 맨 뒤 1개가 남고, 간격이 2이면 반드시 세로로 앞 3줄·뒤 2줄을 적어 앞 2개와 뒤 2개의 대칭 생존을 확인해야 한다.</div>
+    </div>
+
+    <h3>유형 ① 부분분수 분해 망원급수 (분모가 두 식의 곱인 분수 합)</h3>
+    <div class="proof-box">
+      <strong>유도 · 부분분수 분해 항등식</strong>
+      통분 \(\dfrac{1}{A} - \dfrac{1}{B} = \dfrac{B - A}{AB}\)의 양변을 \((B - A)\)로 나누면 (\(A \ne B\)):
+      $$ \frac{1}{AB} = \frac{1}{B - A}\left(\frac{1}{A} - \frac{1}{B}\right) $$
+      <em>(보너스 3항 곱 분해: \(\dfrac{1}{ABC} = \dfrac{1}{C - A}\left(\dfrac{1}{AB} - \dfrac{1}{BC}\right)\))</em> \(\blacksquare\)
+    </div>
+
+    <div class="warn-box">
+      <strong>부분분수 핵심 구분! · \((B - A)\)의 크기 \(\neq\) 소거 간격 \(d\)!</strong>
+      학생들이 가장 자주 혼동하는 지점이다.
+      <ul>
+        <li>\(\displaystyle \sum_{k=1}^{n} \frac{1}{k(k+2)} = \frac{1}{2}\sum_{k=1}^{n}\left(\frac{1}{k} - \frac{1}{k+2}\right)\): \(f(k) = \frac{1}{k}\)이므로 \(f(k) - f(k+2)\) 꼴 → <strong>간격 \(d = 2\)</strong> (앞 2개, 뒤 2개 생존!).</li>
+        <li>\(\displaystyle \sum_{k=1}^{n} \frac{1}{(2k-1)(2k+1)} = \frac{1}{2}\sum_{k=1}^{n}\left(\frac{1}{2k-1} - \frac{1}{2k+1}\right)\): 분모의 차 \(B - A = 2\)여서 앞에 \(\frac{1}{2}\)이 붙지만, \(f(k) = \frac{1}{2k-1}\)로 놓으면 \(f(k+1) = \frac{1}{2(k+1)-1} = \frac{1}{2k+1}\)이다! 즉 \(f(k) - f(k+1)\) 꼴이므로 <strong>인접항 소거(\(d = 1\))</strong>이며 <strong>앞 1개, 뒤 1개만 남는다</strong>!</li>
+      </ul>
+    </div>
+
+    <h3>유형 ② 무리식 분모 유리화 망원급수</h3>
+    <p>
+      분모에 근호의 덧셈 \(\sqrt{A} + \sqrt{B}\)가 들어 있는 수열의 합은 합차공식 \((\sqrt{B} + \sqrt{A})(\sqrt{B} - \sqrt{A}) = B - A\)으로 분모를 유리화하면 즉시 뺄셈 망원급수로 변신합니다.
+    </p>
+    <div class="formula-box">
+      <strong>부호 실수 0% 유리화 철칙 — 큰 루트를 앞으로!</strong>
+      \(B &gt; A \ge 0\)일 때, 분모의 덧셈 순서를 <strong>큰 루트가 앞에 오도록 바꾼 뒤</strong> 켤레식을 곱한다:
+      $$ \frac{1}{\sqrt{A} + \sqrt{B}} = \frac{1}{\sqrt{B} + \sqrt{A}} = \frac{\sqrt{B} - \sqrt{A}}{B - A} $$
+      <ul>
+        <li>대표 \(d = 1\) 꼴: \(\displaystyle \sum_{k=1}^{n} \frac{1}{\sqrt{k+1} + \sqrt{k}} = \sum_{k=1}^{n} (\sqrt{k+1} - \sqrt{k}) = \sqrt{n+1} - \sqrt{1} = \sqrt{n+1} - 1\)</li>
+        <li>대표 \(d = 2\) 꼴: \(\displaystyle \sum_{k=1}^{n} \frac{1}{\sqrt{k+2} + \sqrt{k}} = \frac{1}{2}\sum_{k=1}^{n} (\sqrt{k+2} - \sqrt{k}) = \frac{1}{2}\left(\sqrt{n+2} + \sqrt{n+1} - \sqrt{2} - 1\right)\)</li>
+      </ul>
+    </div>
+
+    <h3>유형 ③ 로그의 합 망원급수 (진수의 곱셈 연쇄 약분)</h3>
+    <p>
+      로그의 덧셈은 진수의 곱셈(\(\log X + \log Y = \log XY\))으로 바뀌고, 분수의 로그는 뺄셈(\(\log \frac{Y}{X} = \log Y - \log X\))으로 바뀝니다.
+      따라서 로그가 포함된 합은 <strong>① 진수를 인수분해해 곱셈 약분</strong>하거나 <strong>② 뺄셈 망원급수로 분해</strong>하는 두 가지 모두 완벽히 동일한 소거 구조를 갖습니다.
+    </p>
+    <div class="formula-box">
+      <strong>로그 망원급수 대표 2대 패턴</strong>
+      <ol>
+        <li><strong>기본 분수형</strong>:
+          $$ \sum_{k=1}^{n} \log \frac{k+1}{k} = \log\left(\frac{2}{1} \cdot \frac{3}{2} \cdot \frac{4}{3} \cdots \frac{n+1}{n}\right) = \log(n+1) $$
+        </li>
+        <li><strong>제곱차 인수분해형 (내신·수능 단골!)</strong>: \(k = 2\)부터 시작함에 주의!
+          $$ \sum_{k=2}^{n} \log\left(1 - \frac{1}{k^2}\right) = \sum_{k=2}^{n} \log \frac{(k-1)(k+1)}{k \cdot k} = \log\left(\frac{1 \cdot 3}{2 \cdot 2} \cdot \frac{2 \cdot 4}{3 \cdot 3} \cdot \frac{3 \cdot 5}{4 \cdot 4} \cdots \frac{(n-1)(n+1)}{n \cdot n}\right) = \log \frac{n+1}{2n} $$
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>망원급수(소거형 합) 3대 핵심 유형 한눈에 비교표</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>변형 핵심 도구</th>
+          <th>대표 일반항 \(a_k\)</th>
+          <th>소거 후 결과 (\(\sum_{k=1}^{n} a_k\))</th>
+          <th>최다 실수 주의점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>부분분수 (\(d=1\))</strong></td>
+          <td>\(\frac{1}{AB} = \frac{1}{B-A}(\frac{1}{A}-\frac{1}{B})\)</td>
+          <td>\(\dfrac{1}{(2k-1)(2k+1)}\)</td>
+          <td>\(\dfrac{1}{2}\left(1 - \dfrac{1}{2n+1}\right) = \dfrac{n}{2n+1}\)</td>
+          <td>앞의 계수 \(\frac{1}{B-A} = \frac{1}{2}\) 누락 주의!</td>
+        </tr>
+        <tr>
+          <td><strong>부분분수 (\(d=2\))</strong></td>
+          <td>부분분수 + 앞 3줄·뒤 2줄 나열</td>
+          <td>\(\dfrac{1}{k(k+2)}\)</td>
+          <td>\(\dfrac{1}{2}\left(1 + \dfrac{1}{2} - \dfrac{1}{n+1} - \dfrac{1}{n+2}\right)\)</td>
+          <td>앞뒤 2개씩 남아야 하는데 1개씩만 남김!</td>
+        </tr>
+        <tr>
+          <td><strong>무리식 유리화</strong></td>
+          <td>큰 루트 앞으로 + 켤레 유리화</td>
+          <td>\(\dfrac{1}{\sqrt{k+1}+\sqrt{k}}\)</td>
+          <td>\(\sqrt{n+1} - 1\)</td>
+          <td>\(\sqrt{k}-\sqrt{k+1}\)로 두어 분모 \(-1\) 부호 꼬임!</td>
+        </tr>
+        <tr>
+          <td><strong>로그 합 소거</strong></td>
+          <td>진수 통분·인수분해 후 곱셈 약분</td>
+          <td>\(\log\left(1 - \dfrac{1}{k^2}\right)\;(k \ge 2)\)</td>
+          <td>\(\log \dfrac{n+1}{2n}\)</td>
+          <td>\(\frac{k^2-1}{k^2}\)를 \(\frac{(k-1)(k+1)}{k \cdot k}\)로 쪼개지 않음!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 · 부분분수·무리식 유리화·로그 합 망원급수 종합 풀이</strong>
+      <p><strong>[문제 A · 부분분수]</strong> \(\displaystyle \sum_{k=1}^{10} \frac{1}{(2k-1)(2k+1)}\)과 \(\displaystyle \sum_{k=1}^{8} \frac{1}{k(k+2)}\)를 각각 구하시오.</p>
+      <ul>
+        <li>① \(\dfrac{1}{(2k-1)(2k+1)} = \dfrac{1}{2}\left(\dfrac{1}{2k-1} - \dfrac{1}{2k+1}\right)\). 인접항 소거(\(d=1\))이므로:
+          $$ \frac{1}{2}\left\{\left(\frac{1}{1} - \frac{1}{3}\right) + \left(\frac{1}{3} - \frac{1}{5}\right) + \cdots + \left(\frac{1}{19} - \frac{1}{21}\right)\right\} = \frac{1}{2}\left(1 - \frac{1}{21}\right) = \mathbf{\frac{10}{21}} $$
+        </li>
+        <li>② \(\dfrac{1}{k(k+2)} = \dfrac{1}{2}\left(\dfrac{1}{k} - \dfrac{1}{k+2}\right)\). 간격 \(d=2\)이므로 앞 2개와 뒤 2개가 대칭 생존한다:
+          $$ \frac{1}{2}\left(1 + \frac{1}{2} - \frac{1}{9} - \frac{1}{10}\right) = \frac{1}{2}\left(\frac{3}{2} - \frac{19}{90}\right) = \frac{1}{2} \cdot \frac{116}{90} = \mathbf{\frac{29}{45}} $$
+        </li>
+      </ul>
+      <p><strong>[문제 B · 무리식 유리화]</strong> \(\displaystyle \sum_{k=1}^{24} \frac{1}{\sqrt{k} + \sqrt{k+1}}\)의 값을 구하시오.</p>
+      <ul>
+        <li>큰 루트를 앞으로 바꿔 유리화: \(\dfrac{1}{\sqrt{k+1}+\sqrt{k}} = \sqrt{k+1} - \sqrt{k}\).</li>
+        <li>\(k = 1\)부터 \(24\)까지 펼치면 \((\sqrt{2} - \sqrt{1}) + (\sqrt{3} - \sqrt{2}) + \cdots + (\sqrt{25} - \sqrt{24}) = \sqrt{25} - \sqrt{1} = 5 - 1 = \mathbf{4}\).</li>
+      </ul>
+      <p><strong>[문제 C · 로그 합 소거]</strong> \(\displaystyle \sum_{k=2}^{9} \log_2 \left(1 - \frac{1}{k^2}\right)\)의 값을 구하시오.</p>
+      <ul>
+        <li>진수 통분 및 인수분해: \(1 - \dfrac{1}{k^2} = \dfrac{k^2 - 1}{k^2} = \dfrac{(k-1)(k+1)}{k \cdot k}\).</li>
+        <li>로그의 합을 진수의 곱으로 합쳐 대각선 약분:
+          $$ \log_2 \left(\frac{1 \cdot 3}{2 \cdot 2} \cdot \frac{2 \cdot 4}{3 \cdot 3} \cdot \frac{3 \cdot 5}{4 \cdot 4} \cdots \frac{8 \cdot 10}{9 \cdot 9}\right) = \log_2 \left(\frac{1}{2} \cdot \frac{10}{9}\right) = \mathbf{\log_2 \frac{5}{9}} $$
+        </li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 부분분수·무리식 유리화·로그 망원급수 종합 지도와 소거 실수 방어 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "분모의 차이가 둘 다 \(2\)인데, 왜 \(\sum \frac{1}{k(k+2)}\)에서는 앞뒤 2개씩 남고 \(\sum \frac{1}{(2k-1)(2k+1)}\)에서는 앞뒤 1개씩만 남을까요?", "로그의 합 \(\sum_{k=2}^{n} \log\left(1 - \frac{1}{k^2}\right)\)에서 \(1 - \frac{1}{k^2}\)을 그대로 두면 막히는데, 어떤 대수적 변형을 하는 순간 모든 분자가 분모와 연쇄 약분될까요?", "어떤 시그마 문제를 만났을 때 ① 등차·등비 공식, ② 거듭제곱 공식(\(\sum k^p\)), ③ 망원급수 소거 중 무엇을 써야 하는지 3초 만에 판별하는 기준은 무엇일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>분모의 차 \((B - A)\)와 소거 간격 \(d\)의 혼동</strong>: \(\frac{1}{(2k-1)(2k+1)}\)을 보고 "\(B-A=2\)니까 앞뒤 2개씩 남는다"고 오판하거나, 반대로 \(\frac{1}{k(k+2)}\)에서 1개씩만 남깁니다. 처방으로 <strong>"앞에 곱하는 계수는 두 식의 차 \(\frac{1}{B-A}\)이지만, 몇 개가 살아남는지는 '몇 번째 다음 항에서 같은 분모가 다시 나타나는가'(\(k=1, 2, 3\)을 직접 써 보기!)로만 판정하라"</strong>는 철칙을 세워 주면 두 개념이 절대 섞이지 않습니다. ② <strong>\(\sum_{k=2}^{n} \log\left(1 - \frac{1}{k^2}\right)\)에서 약분 잔여 항 누락</strong>: 분자 \((k-1)(k+1)\)을 한 줄에 뭉뚱그려 적으면 무엇이 남는지 놓칩니다. 처방으로 진수를 두 분수의 곱 <strong>\(\left(\frac{k-1}{k}\right)\left(\frac{k+1}{k}\right)\)</strong>로 쪼개 두 덩어리로 따로 약분(\(\frac{1}{2}\cdot\frac{2}{3}\cdots\frac{n-1}{n} = \frac{1}{n}\)과 \(\frac{3}{2}\cdot\frac{4}{3}\cdots\frac{n+1}{n} = \frac{n+1}{2}\))하게 지도하면 단 한 명의 실수도 없이 \(\frac{n+1}{2n}\)을 얻습니다!</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판에 <strong>「시그마 문제 풀이 3갈래 의사결정 트리」</strong>를 그려 둡니다 — [갈래 ① 일반항이 \(k\)에 대한 다항식(1·2·3차) \(\to\) 거듭제곱 합 공식 \(\sum k, \sum k^2, \sum k^3\)] / [갈래 ② 일반항이 \(r^k\) 지수 꼴 \(\to\) 등비수열 합 공식!] / [갈래 ③ 일반항이 분수곱·무리식·로그 꼴 \(\to\) 망원급수(\(f(k)-f(k+d)\))로 변형 후 세로 3줄 나열 소거!]. 이 의사결정 트리 하나만 교실 벽에 띄워 두어도 학생들이 시그마 단원에서 길을 잃는 비율이 급격히 줄어듭니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 본 문서 상단의 자연수 거듭제곱 합(\(\sum k^2\) 유도 자체도 \((k+1)^3 - k^3\) 망원급수!)과 같은 원리임을 연결해 주면 단원 전체가 하나로 통합됩니다. 후속으로 미적분Ⅱ 급수의 수렴 판정(\(\sum_{n=1}^{\infty} \frac{1}{n(n+2)} = \lim_{n\to\infty} S_n = \frac{3}{4}\))에서 부분합 \(S_n\)을 구하는 핵심 단계로 재등장합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수능에서 일반항이 \(a_k = \frac{1}{S_k}\) (예: \(S_k = \frac{k(k+1)}{2} \Rightarrow a_k = \frac{2}{k(k+1)}\))처럼 등차합과 부분분수를 결합하거나, 근호 안에 완전제곱·분수 변형을 숨긴 융합 문항이 자주 출제됩니다. 평가 문항 설계 시 단순 공식 대입보다 <strong>일반항 \(a_k\)를 학생이 직접 세운 뒤 망원급수로 연결하는 2단계 문항</strong>을 배치하면 사고력을 정확히 변별할 수 있습니다.</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

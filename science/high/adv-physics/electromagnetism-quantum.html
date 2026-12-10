@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="전자기와 양자, 2022 개정 교육과정, 고등학교 물리 심화, 진로 선택, 전기장, 전위, 축전기, 유전체, 로렌츠 힘, 질량분석기, RLC 교류 회로, 전자기파, 편광, 이중 슬릿 간섭, 회절 격자, 렌즈 방정식, 도플러 효과, 콤프턴 산란, 불확정성 원리, 슈뢰딩거 파동함수, 무한 퍼텐셜 우물, 양자 터널링, STM, 레이저, 큐비트, 양자 컴퓨터, iseohyun">
+  <meta keywords="전자기와 양자, 물리 심화, 진로 선택, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>전자기와 양자: 물리 심화(진로 선택) - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 안내 · 고등학교 과학과 진로 선택 · 전자기와 양자</span>
+      <ul>
+        <li><strong>교과 구분 및 과목명</strong>: 고등학교 과학과 <strong>진로 선택</strong> 과목 — <strong>전자기와 양자</strong> (구 2015 개정 「물리학Ⅱ」의 전자기·파동광학·양자역학 심화 영역이 2022 개정에서 「역학과 에너지」와 「전자기와 양자」로 전문 분화됨)</li>
+        <li><strong>대단원 구성</strong>: ① 전기장, 전위와 축전기 · ② 자기장과 로렌츠 힘, 교류 회로와 전자기파 · ③ 빛의 간섭·회절과 도플러 효과 · ④ 양자역학의 기초와 불확정성 원리 · ⑤ 양자 터널링과 첨단 양자 기술</li>
+        <li><strong>2028 대입(수능) 범위 및 진로 위상</strong>: 2028학년도 수능 과학탐구는 고1 공통과목 「통합과학1·2」로 통합 출제되므로 「전자기와 양자」는 수능 직접 출제 범위에는 포함되지 않습니다. 그러나 <strong>물리·전기전자·반도체·컴퓨터·신소재·기계·항공우주 등 이공계 진학 시 내신 성취도·학생부 심화 탐구(세특)·구술면접 및 대학 일반물리학Ⅱ·기초 전자기학·양자역학의 결정적 교량</strong> 역할을 합니다.</li>
+        <li><strong>2015 개정 대비 개편 포인트</strong>: 구 「물리학Ⅱ」의 2차원 포물선·강체·열역학은 「역학과 에너지」로 분리되었고, 본 과목에서는 <strong>전기장·전위·축전기·로렌츠 힘·자체/상호 유도·RLC 교류 공명·전자기파·파동광학·도플러 효과</strong>를 정량적으로 정립한 뒤, <strong>콤프턴 산란·불확정성 원리·슈뢰딩거 파동함수·1차원 무한 퍼텐셜 우물·양자 터널링(STM·플래시 메모리)·레이저·큐비트와 양자 컴퓨터</strong>까지 현대 양자과학기술 중심으로 대폭 강화되었습니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: <a href="/science/middle/second/electron.html">중2 전기와 자기</a> · <a href="/science/middle/first/light.html">중1 빛과 파동</a> → <a href="/science/high/integrated2/energy.html">고1 통합과학(발전·송전·전자기 유도)</a> → 고2 일반 선택 <strong>물리학</strong>(전기력·자기장·전자기 유도·빛과 물질의 이중성·보어 원자 모형) → 진로 선택 <strong>전자기와 양자</strong> → 대학 <strong>일반물리학Ⅱ · 전자기학 · 광학 · 양자역학 · 반도체물리학</strong>.</li>
+      </ul>
+    </div>
+
+    <p>
+      고전 물리학의 두 기둥 가운데 하나인 <strong>전자기학(Electromagnetism)</strong>과 20세기 인류 문명의 패러다임을 뒤바꾼 <strong>양자역학(Quantum Mechanics)</strong>은 현대 과학기술의 심장입니다.
+      우리가 손에 쥔 스마트폰의 CPU(나노미터 트랜지스터와 양자 터널링), SSD(플래시 메모리), Wi-Fi·5G 안테나(RLC 공명과 전자기파), 디스플레이(편광판·양자점), 광통신(레이저와 회절), 그리고 미래 산업을 좌우할 양자 컴퓨터까지 모두 이 한 과목의 원리 위에 서 있습니다.
+    </p>
+    <p>
+      다섯 개의 대단원은 <strong>장(Field) → 파동(Wave) → 양자(Quantum) → 첨단 기술(Quantum Tech)</strong>이라는 하나의 장대한 물리학 서사로 연결됩니다.
+      ① 정적인 <strong>전기장·전위·축전기</strong>에서 공간에 저장된 전기 에너지를 이해하고, ② 움직이는 전하의 <strong>자기장·로렌츠 힘·RLC 교류 공명</strong>이 어떻게 진공을 가로지르는 <strong>전자기파(빛)</strong>를 낳는지 확인한 뒤, ③ 빛의 <strong>간섭·회절·결상·도플러 효과</strong>로 파동성의 극치를 정량화합니다.
+      이어 ④ 고전 파동·입자 틀이 무너지는 지점에서 <strong>광자 운동량·불확정성 원리·슈뢰딩거 파동함수·에너지 양자화</strong>로 도약하여, ⑤ 마침내 고전 장벽을 뚫는 <strong>양자 터널링·레이저·큐비트</strong>까지 완결합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 진로 선택 「전자기와 양자」 전체 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>대단원</th>
+          <th>핵심 물리 개념</th>
+          <th>필수 정량 공식</th>
+          <th>대표 응용 및 대학 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>전기장, 전위와 축전기</strong></td>
+          <td>전기장·전기력선, 등전위면 직교성, 점전하 전위·균일 전기장, 평행판 축전기, 유전체 삽입(전원 연결 vs 분리), 직·병렬 연결과 에너지</td>
+          <td>\(\vec{E}=\frac{\vec{F}}{q}\), \(V=k\frac{Q}{r}\), \(V=Ed\), \(C=\varepsilon\frac{A}{d}\), \(U=\frac{1}{2}CV^2\)</td>
+          <td>터치스크린, DRAM 캐패시터, 정전기 차폐, 대학 전자기학(가우스 법칙·전위론)</td>
+        </tr>
+        <tr>
+          <td><strong>자기장과 로렌츠 힘, 교류 회로와 전자기파</strong></td>
+          <td>로렌츠 힘·원운동, 속도선택기·질량분석기·사이클로트론, 도선 자기력, 자체·상호 유도, RLC 리액턴스·공명, 맥스웰 직관·편광</td>
+          <td>\(F=qvB\sin\theta\), \(r=\frac{mv}{qB}\), \(F=BIL\), \(X_L=\omega L\), \(X_C=\frac{1}{\omega C}\), \(f_0=\frac{1}{2\pi\sqrt{LC}}\)</td>
+          <td>입자가속기, MRI, 무선통신 튜너, 변압기·무선충전, LCD 편광, 맥스웰 전자기학</td>
+        </tr>
+        <tr>
+          <td><strong>빛의 간섭·회절과 도플러 효과</strong></td>
+          <td>영의 이중 슬릿 간섭, 단일 슬릿 회절, 회절 격자 분광, 얇은 렌즈 결상·배율, 음원/관측자 이동 도플러 효과, 빛의 적색편이</td>
+          <td>\(\Delta x=\frac{L\lambda}{d}\), \(a\sin\theta=m\lambda\), \(\frac{1}{a}+\frac{1}{b}=\frac{1}{f}\), \(f=\frac{v\pm v_o}{v\mp v_s}f_0\)</td>
+          <td>원자 분광기, 무반사 코팅, 광학 현미경·카메라, 도플러 레이더·허블 법칙, 파동광학</td>
+        </tr>
+        <tr>
+          <td><strong>양자역학의 기초와 불확정성 원리</strong></td>
+          <td>플랑크 흑체복사, 콤프턴 산란(광자 운동량), 하이젠베르크 불확정성 원리, 슈뢰딩거 파동함수·확률 밀도, 1차원 무한 퍼텐셜 우물</td>
+          <td>\(p=\frac{h}{\lambda}\), \(\Delta\lambda=\frac{h}{m_ec}(1-\cos\theta)\), \(\Delta x\Delta p\ge\frac{\hbar}{2}\), \(E_n=\frac{n^2h^2}{8mL^2}\)</td>
+          <td>양자점(QLED), 전자현미경, 원자 분광 선폭, 대학 양자역학(파동역학·연산자)</td>
+        </tr>
+        <tr>
+          <td><strong>양자 터널링과 첨단 양자 기술</strong></td>
+          <td>유한 장벽 지수 감쇠와 양자 터널링, STM·알파 붕괴·플래시 메모리, 유도 방출·밀도 반전·레이저, 큐비트(중첩·얽힘)·양자 컴퓨팅</td>
+          <td>\(T\approx e^{-2\kappa d}\), \(\kappa=\frac{\sqrt{2m(U_0-E)}}{\hbar}\), \(|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\)</td>
+          <td>주사 터널링 현미경, NAND SSD, 핵융합, 광통신 레이저, 양자 컴퓨터·양자 암호(QKD)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 전기장, 전위와 축전기 -->
+    <!-- ===================================================================== -->
+    <h1>전기장, 전위와 축전기</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 핵심 연결</span>
+      <ul>
+        <li><strong>고2 물리학 — 쿨롱의 법칙</strong>: 진공 중 거리 \(r\)만큼 떨어진 두 점전하 \(q_1, q_2\) 사이에 작용하는 정전기력의 크기는 \(F = k\frac{|q_1 q_2|}{r^2}\) (\(k = \frac{1}{4\pi\varepsilon_0} \approx 8.99 \times 10^9\;\text{N}\cdot\text{m}^2/\text{C}^2\), 진공 유전율 \(\varepsilon_0 \approx 8.85 \times 10^{-12}\;\text{C}^2/(\text{N}\cdot\text{m}^2) = \text{F/m}\)).</li>
+        <li><strong>고1·고2 역학 — 일과 퍼텐셜 에너지</strong>: 보존력이 한 일은 퍼텐셜 에너지 감소량과 같다(\(W_{\text{보존력}} = -\Delta U\)). 정전기력(쿨롱 힘) 역시 중력과 같은 역제곱 중심력이므로 완전한 <strong>보존력</strong>이며, 경로에 무관하게 퍼텐셜 에너지 \(U\)를 정의할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h2>전기장과 전기력선, 등전위면의 직교성</h2>
+    <p>
+      멀리 떨어진 두 전하가 진공을 사이에 두고 어떻게 서로 힘을 주고받을까? 패러데이(M. Faraday)는 '원격 작용' 대신 공간 자체가 전기적 성질을 띠게 된다는 <strong>전기장(Electric Field)</strong> 개념을 도입했습니다.
+      원천 전하 \(Q\)가 주변 공간에 전기장 \(\vec{E}\)를 형성하면, 그 공간에 놓인 시험 전하 \(q\)가 전기장으로부터 전기력 \(\vec{F} = q\vec{E}\)를 직접 받는다는 것입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 전기장의 정의와 점전하·평행판의 전기장</strong>
+      <ul>
+        <li><strong>전기장의 정의</strong>: 공간의 한 점에 단위 양전하(\(+1\;\text{C}\))를 놓았을 때 받는 전기력 (벡터량!)
+          $$\vec{E} = \frac{\vec{F}}{q} \quad \left(\text{단위: } \text{N/C} = \text{V/m}\right)$$
+          ※ 시험 전하 \(q &gt; 0\)이면 \(\vec{F}\)는 \(\vec{E}\)와 같은 방향, \(q &lt; 0\)이면 \(\vec{F}\)는 \(\vec{E}\)와 <strong>반대 방향</strong>!
+        </li>
+        <li><strong>점전하 \(Q\)가 거리 \(r\)에 만드는 전기장</strong>:
+          $$E = k\frac{|Q|}{r^2} = \frac{1}{4\pi\varepsilon_0}\frac{|Q|}{r^2}$$
+          (\(Q &gt; 0\)이면 바깥쪽 방사형, \(Q &lt; 0\)이면 안쪽 수렴형; 여러 전하가 있을 때는 <strong>중첩의 원리</strong>로 벡터합 \(\vec{E}_{\text{합}} = \vec{E}_1 + \vec{E}_2 + \cdots\)).
+        </li>
+        <li><strong>넓은 평행 금속판 사이의 균일 전기장</strong> (표면 전하 밀도 \(\sigma = Q/A\)): 한 판이 만드는 전기장 \(E_1 = \frac{\sigma}{2\varepsilon_0}\)가 양극(+)과 음극(−) 사이에서 같은 방향으로 더해져
+          $$E = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 A} \quad (\text{극판 외부에서는 서로 상쇄되어 } E = 0)$$
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      전기장을 눈으로 시각화한 것이 <strong>전기력선(Electric field line)</strong>이고, 전위가 같은 점들을 연결한 곡면(2차원에서는 곡선)이 <strong>등전위면(Equipotential surface)</strong>입니다.
+      전기력선과 등전위면 사이에는 전자기학 전체를 관통하는 절대적인 기하학적 법칙, 즉 <strong>직교성(\(\vec{E} \perp \text{등전위면}\))</strong>이 성립합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 원리 증명 · 왜 전기장 \(\vec{E}\)는 항상 등전위면과 수직인가?</strong>
+      <ol>
+        <li>등전위면 위의 임의의 한 점에서 면을 따라 미소 변위 \(d\vec{l}\)만큼 시험 전하 \(q\)를 이동시킨다고 하자.</li>
+        <li>등전위면 위의 모든 점은 전위 \(V\)가 같으므로 전위차 \(\Delta V = 0\)이며, 전기력이 한 일 \(dW = -q\,dV = 0\)이다.</li>
+        <li>한편 일의 정의에 의해 \(dW = \vec{F} \cdot d\vec{l} = q\vec{E} \cdot d\vec{l} = qE\,dl\cos\theta = 0\)이다.</li>
+        <li>전기장이 \(0\)이 아닌 영역에서 등전위면 위의 임의의 접선 방향 \(d\vec{l}\)에 대해 항상 \(\cos\theta = 0 \implies \theta = 90^\circ\)가 되어야 한다!</li>
+        <li>따라서 <strong>전기력선은 모든 교차점에서 등전위면과 반드시 수직(\(90^\circ\))으로 만나며</strong>, 전기장은 전위가 높은 등전위면에서 낮은 등전위면 쪽으로 향한다(\(E_s = -\frac{\partial V}{\partial s}\)). 만약 등전위면에 평행한 전기장 성분이 존재했다면 전하가 저절로 미끄러지며 일을 받아 에너지가 증가할 것이므로 모순이다.</li>
+      </ol>
+    </div>
+
+    <ul>
+      <li><strong>전기력선의 4대 성질</strong>: ① 양(+)전하에서 출발하여 음(−)전하(또는 무한원)에서 끝난다. ② 전기력선 위의 한 점에서 그은 접선 방향이 그 점의 전기장 \(\vec{E}\) 방향이다. ③ 전기력선에 수직한 단위 면적을 통과하는 선의 개수(밀도)가 전기장 세기 \(E\)에 비례한다. ④ 한 점에서 전기장 방향은 유일하므로 전기력선은 서로 <strong>절대 교차하거나 도중에 갈라지지 않는다</strong>.</li>
+      <li><strong>등전위면의 3대 성질</strong>: ① 등전위면 간격 \(\Delta V\)를 일정하게 그렸을 때, <strong>등전위면이 조밀할수록(간격 \(\Delta s\)가 좁을수록) 전기장 \(E = |\Delta V / \Delta s|\)가 세다</strong>(지도의 등고선이 빽빽할수록 경사가 급한 것과 완벽히 동일!). ② 서로 다른 전위의 등전위면은 절대 교차하지 않는다. ③ 정전기 평형 상태의 <strong>도체 내부는 \(\vec{E}=0\)이므로 도체 전체(내부와 표면)가 하나의 등전위체</strong>이며, 도체 표면 바로 바깥의 전기력선은 항상 표면에 수직이다.</li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 310" width="720" height="310" role="img" aria-label="점전하·쌍극자 및 평행판 균일 전기장에서 전기력선과 등전위면의 직교 관계">
+        <defs>
+          <marker id="arr-e1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#c53030" />
+          </marker>
+          <marker id="arr-e1b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#2b6cb0" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="720" height="310" rx="8" fill="#ffffff" stroke="#d4d8df" stroke-width="1.2" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">전기력선(실선·빨강)과 등전위면(점선·파랑)의 90° 직교성</text>
+
+        <!-- Panel 1: Point charge +Q -->
+        <rect x="16" y="40" width="215" height="252" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="123" y="60" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">(가) 단독 양전하 (+Q)</text>
+        <!-- Equipotential circles (spacing increases outward because V ~ 1/r) -->
+        <circle cx="123" cy="158" r="28" fill="none" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="5,3" />
+        <circle cx="123" cy="158" r="46" fill="none" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="5,3" />
+        <circle cx="123" cy="158" r="74" fill="none" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="5,3" />
+        <!-- Radial E-field lines -->
+        <g stroke="#c53030" stroke-width="1.6" marker-end="url(#arr-e1)">
+          <line x1="123" y1="144" x2="123" y2="74" />
+          <line x1="123" y1="172" x2="123" y2="242" />
+          <line x1="137" y1="158" x2="208" y2="158" />
+          <line x1="109" y1="158" x2="38" y2="158" />
+          <line x1="133" y1="148" x2="183" y2="98" />
+          <line x1="113" y1="148" x2="63" y2="98" />
+          <line x1="133" y1="168" x2="183" y2="218" />
+          <line x1="113" y1="168" x2="63" y2="218" />
+        </g>
+        <!-- 90 degree symbol -->
+        <polyline points="169,158 169,151 176,151" fill="none" stroke="#0f766e" stroke-width="1.6" />
+        <text x="180" y="149" font-size="10" font-weight="700" fill="#0f766e">90°</text>
+        <!-- Center +Q -->
+        <circle cx="123" cy="158" r="13" fill="#c53030" />
+        <text x="123" y="163" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">+Q</text>
+        <!-- Labels -->
+        <text x="123" y="264" font-size="11" text-anchor="middle" fill="#334155">동심구면 등전위 (V = kQ/r)</text>
+        <text x="123" y="280" font-size="10.5" text-anchor="middle" fill="#2b6cb0">안쪽일수록 조밀 → E 세기↑</text>
+
+        <!-- Panel 2: Dipole -->
+        <rect x="245" y="40" width="232" height="252" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="361" y="60" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">(나) 전기 쌍극자 (+q, −q)</text>
+        <!-- V=0 bisector -->
+        <line x1="361" y1="74" x2="361" y2="244" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3" />
+        <text x="361" y="258" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">수직이등분선: V = 0 (단, E ≠ 0!)</text>
+        <!-- Equipotential ovals around +q and -q -->
+        <ellipse cx="305" cy="158" rx="22" ry="26" fill="none" stroke="#2b6cb0" stroke-width="1.4" stroke-dasharray="4,3" />
+        <ellipse cx="297" cy="158" rx="40" ry="50" fill="none" stroke="#2b6cb0" stroke-width="1.4" stroke-dasharray="4,3" />
+        <ellipse cx="417" cy="158" rx="22" ry="26" fill="none" stroke="#2b6cb0" stroke-width="1.4" stroke-dasharray="4,3" />
+        <ellipse cx="425" cy="158" rx="40" ry="50" fill="none" stroke="#2b6cb0" stroke-width="1.4" stroke-dasharray="4,3" />
+        <!-- Dipole E-field lines -->
+        <line x1="322" y1="158" x2="399" y2="158" stroke="#c53030" stroke-width="1.7" marker-end="url(#arr-e1)" />
+        <path d="M 316 147 Q 361 102 406 147" fill="none" stroke="#c53030" stroke-width="1.6" marker-end="url(#arr-e1)" />
+        <path d="M 316 169 Q 361 214 406 169" fill="none" stroke="#c53030" stroke-width="1.6" marker-end="url(#arr-e1)" />
+        <path d="M 310 144 Q 361 68 412 144" fill="none" stroke="#c53030" stroke-width="1.5" marker-end="url(#arr-e1)" />
+        <path d="M 310 172 Q 361 248 412 172" fill="none" stroke="#c53030" stroke-width="1.5" marker-end="url(#arr-e1)" />
+        <!-- 90 degree marker on V=0 line -->
+        <polyline points="361,158 361,151 368,151" fill="none" stroke="#0f766e" stroke-width="1.6" />
+        <!-- Charges -->
+        <circle cx="309" cy="158" r="12" fill="#c53030" />
+        <text x="309" y="162" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">+q</text>
+        <circle cx="413" cy="158" r="12" fill="#2b6cb0" />
+        <text x="413" y="162" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">−q</text>
+        <text x="361" y="278" font-size="10.5" text-anchor="middle" fill="#334155">모든 전기력선이 V=0 평면을 수직 통과</text>
+
+        <!-- Panel 3: Uniform E-field between parallel plates -->
+        <rect x="491" y="40" width="213" height="252" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="597" y="60" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">(다) 평행판 균일 전기장</text>
+        <!-- Left + plate & Right - plate -->
+        <rect x="515" y="84" width="12" height="136" fill="#fca5a5" stroke="#c53030" stroke-width="1.5" />
+        <rect x="667" y="84" width="12" height="136" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1.5" />
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <text x="521" y="102" fill="#991b1b">+</text>
+          <text x="521" y="128" fill="#991b1b">+</text>
+          <text x="521" y="156" fill="#991b1b">+</text>
+          <text x="521" y="184" fill="#991b1b">+</text>
+          <text x="521" y="210" fill="#991b1b">+</text>
+          <text x="673" y="102" fill="#1e3a8a">−</text>
+          <text x="673" y="128" fill="#1e3a8a">−</text>
+          <text x="673" y="156" fill="#1e3a8a">−</text>
+          <text x="673" y="184" fill="#1e3a8a">−</text>
+          <text x="673" y="210" fill="#1e3a8a">−</text>
+        </g>
+        <!-- Uniform E arrows -->
+        <g stroke="#c53030" stroke-width="1.7" marker-end="url(#arr-e1)">
+          <line x1="531" y1="104" x2="660" y2="104" />
+          <line x1="531" y1="136" x2="660" y2="136" />
+          <line x1="531" y1="168" x2="660" y2="168" />
+          <line x1="531" y1="200" x2="660" y2="200" />
+        </g>
+        <!-- Equipotential vertical planes -->
+        <g stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="5,3">
+          <line x1="562" y1="82" x2="562" y2="224" />
+          <line x1="597" y1="82" x2="597" y2="224" />
+          <line x1="632" y1="82" x2="632" y2="224" />
+        </g>
+        <polyline points="597,136 597,129 604,129" fill="none" stroke="#0f766e" stroke-width="1.6" />
+        <text x="606" y="127" font-size="10" font-weight="700" fill="#0f766e">90°</text>
+        <text x="521" y="238" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">V₀</text>
+        <text x="562" y="238" font-size="10" text-anchor="middle" fill="#1e4e8c">¾V₀</text>
+        <text x="597" y="238" font-size="10" text-anchor="middle" fill="#1e4e8c">½V₀</text>
+        <text x="632" y="238" font-size="10" text-anchor="middle" fill="#1e4e8c">¼V₀</text>
+        <text x="673" y="238" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">0 V</text>
+        <text x="597" y="262" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">등간격 등전위면 · E = V₀ / d</text>
+        <text x="597" y="279" font-size="10.5" text-anchor="middle" fill="#334155">E 방향 = 전위가 감소하는 방향</text>
+      </svg>
+      <div class="caption">전기력선과 등전위면은 모든 점에서 90°로 직교한다. 특히 쌍극자의 수직이등분선은 전위 V = 0이지만 전기장 E ≠ 0임을 주목하자.</div>
+    </div>
+
+    <h2>점전하의 전위와 균일 전기장의 전위차</h2>
+    <p>
+      중력장에서 질량 \(m\)의 높이를 \(h\)로 기술하듯, 전기장에서는 시험 전하 \(q\)의 단위 전하당 전기적 퍼텐셜 에너지를 <strong>전위(Electric Potential, \(V\))</strong>로 정의합니다.
+      전기장 \(\vec{E}\)가 방향을 가진 벡터라면, 전위 \(V\)는 크기와 부호만 가진 <strong>스칼라(Scalar)</strong>이므로 여러 전하가 만든 합성 전위를 구할 때 벡터 분해 없이 단순 대수합으로 계산할 수 있어 압도적으로 편리합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 전위, 전기적 퍼텐셜 에너지, 일-에너지 정리</strong>
+      <ul>
+        <li><strong>전위의 정의</strong> (기준점 \(V(\infty) = 0\)):
+          $$V = \frac{U}{q} \quad \left(\text{단위: } \text{V} = \text{J/C}\right)$$
+        </li>
+        <li><strong>점전하 \(Q\)로부터 거리 \(r\) 떨어진 지점의 전위와 퍼텐셜 에너지</strong>:
+          $$V(r) = k\frac{Q}{r}, \qquad U(r) = qV(r) = k\frac{Qq}{r}$$
+          ※ \(Q, q\)의 <strong>부호(+, −)를 그대로 대입</strong>한다! 같은 부호끼리는 \(U &gt; 0\)(가까울수록 불안정), 다른 부호끼리는 \(U &lt; 0\)(속박 상태).
+        </li>
+        <li><strong>균일 전기장 \(E\)에서의 전위차</strong> (전기장 방향 거리 \(d\)):
+          $$V = Ed \iff E = \frac{V}{d} \quad \left(\text{일반 미분형: } E_x = -\frac{dV}{dx}\right)$$
+        </li>
+        <li><strong>전위차 \(V_{AB} = V_A - V_B\)와 운동에너지 변화</strong>: 전하 \(q\)가 정지 상태에서 전위차 \(\Delta V\)로 가속될 때,
+          $$W_{\text{전기력}} = q(V_A - V_B) = -q\Delta V = \Delta E_k = \frac{1}{2}mv^2$$
+          ※ 원자·입자 물리 에너지 단위: <strong>\(1\;\text{eV} = 1.602 \times 10^{-19}\;\text{J}\)</strong> (전자 1개가 \(1\;\text{V}\) 전위차로 가속될 때 얻는 운동에너지).
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>미적분 유도 · 쿨롱 힘으로부터 점전하의 전위 \(V(r) = kQ/r\) 도출</strong>
+      <p>
+        무한원(\(\infty\))에서 거리 \(r\) 지점까지 시험 전하 \(q\)를 정속으로 이동시키는 데 외부 힘이 한 일 \(W_{\text{외}} = -\int_{\infty}^{r} \vec{F}_{\text{전기}} \cdot d\vec{r}\)가 곧 전기적 퍼텐셜 에너지 \(U(r)\)이다.
+      </p>
+      $$U(r) = -\int_{\infty}^{r} \left(k\frac{Qq}{r'^2}\right) dr' = -kQq \left[-\frac{1}{r'}\right]_{\infty}^{r} = k\frac{Qq}{r}$$
+      <p>
+        양변을 \(q\)로 나누면 \(V(r) = \frac{U(r)}{q} = k\frac{Q}{r}\)를 얻으며, 거꾸로 \(r\)에 대해 미분하면 \(-\frac{dV}{dr} = -\frac{d}{dr}\left(k\frac{Q}{r}\right) = k\frac{Q}{r^2} = E(r)\)가 성립함을 확인할 수 있다.
+      </p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>정전기학 4대 핵심 물리량(\(\vec{F}, \vec{E}, U, V\)) 완벽 비교</caption>
+      <thead>
+        <tr>
+          <th>물리량</th>
+          <th>기호 · 단위</th>
+          <th>벡터 / 스칼라</th>
+          <th>점전하 공식</th>
+          <th>거리 의존성</th>
+          <th>핵심 관계식</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>전기력</strong></td>
+          <td>\(\vec{F}\) [\(\text{N}\)]</td>
+          <td>벡터 (방향 있음)</td>
+          <td>\(k\frac{|Qq|}{r^2}\)</td>
+          <td>\(\propto 1/r^2\)</td>
+          <td>\(\vec{F} = q\vec{E} = -\nabla U\)</td>
+        </tr>
+        <tr>
+          <td><strong>전기장</strong></td>
+          <td>\(\vec{E}\) [\(\text{N/C} = \text{V/m}\)]</td>
+          <td>벡터 (방향 있음)</td>
+          <td>\(k\frac{|Q|}{r^2}\)</td>
+          <td>\(\propto 1/r^2\)</td>
+          <td>\(\vec{E} = \frac{\vec{F}}{q},\; E_x = -\frac{dV}{dx}\)</td>
+        </tr>
+        <tr>
+          <td><strong>전기 퍼텐셜 에너지</strong></td>
+          <td>\(U\) [\(\text{J}\) 또는 \(\text{eV}\)]</td>
+          <td>스칼라 (부호 포함)</td>
+          <td>\(k\frac{Qq}{r}\)</td>
+          <td>\(\propto 1/r\)</td>
+          <td>\(U = qV,\; W_{\text{전기}} = -\Delta U\)</td>
+        </tr>
+        <tr>
+          <td><strong>전위</strong></td>
+          <td>\(V\) [\(\text{V} = \text{J/C}\)]</td>
+          <td>스칼라 (부호 포함)</td>
+          <td>\(k\frac{Q}{r}\)</td>
+          <td>\(\propto 1/r\)</td>
+          <td>\(V = \frac{U}{q},\; V_{\text{균일}} = Ed\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>평행판 축전기와 유전체 삽입(전원 연결 vs 분리 완벽 비교)</h2>
+    <p>
+      <strong>축전기(Capacitor, 콘덴서)</strong>는 두 도체 극판을 절연체를 사이에 두고 마주 보게 배치하여 전하와 전기 에너지를 저장하는 핵심 전자 소자입니다.
+      두 극판 사이에 전위차 \(V\)를 걸면 \(+Q\)와 \(-Q\)의 전하가 대전되며, 이때 단위 전압당 저장할 수 있는 전하량의 비율을 <strong>전기용량(Capacitance, \(C\))</strong>이라 정의합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 평행판 축전기의 전기용량과 유전체 효과</strong>
+      $$C = \frac{Q}{V} \quad (\text{단위: } \text{F} = \text{C/V}, \text{ 패럿})$$
+      <ul>
+        <li><strong>진공 평행판 축전기</strong> (극판 넓이 \(A\), 간격 \(d\)): \(E = \frac{Q}{\varepsilon_0 A}\), \(V = Ed = \frac{Qd}{\varepsilon_0 A}\)이므로
+          $$C_0 = \varepsilon_0 \frac{A}{d}$$
+          ※ \(C\)는 걸어 준 전압 \(V\)나 전하량 \(Q\)에 의존하지 않고 오직 <strong>기하학적 구조(\(A, d\))와 내부 물질(\(\varepsilon\))</strong>만으로 결정된다!
+        </li>
+        <li><strong>비유전율(유전상수) \(\kappa\)인 유전체(절연체)를 가득 채웠을 때</strong> (\(\varepsilon = \kappa\varepsilon_0\), \(\kappa &gt; 1\)):
+          $$C = \varepsilon \frac{A}{d} = \kappa \varepsilon_0 \frac{A}{d} = \kappa C_0$$
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      왜 절연체인 <strong>유전체(Dielectric)</strong>를 극판 사이에 넣으면 전기용량이 \(\kappa\)배나 커질까요?
+      외부 전기장 \(\vec{E}_0\) 속에 놓인 유전체 내부에서는 극성 분자의 정렬 또는 무극성 분자의 전자 구름 치우침으로 <strong>유전 분극(Dielectric polarization)</strong>이 일어납니다.
+      그 결과 유전체 양 표면에 극판과 반대 부호의 속박 전하(\(\sigma_b\))가 유도되어, 내부에 외부 전기장을 거스르는 반대 방향의 유도 전기장 \(\vec{E}_{\text{유도}}\)를 만듭니다.
+      따라서 극판 사이 알짜 전기장이 \(E = E_0 - E_{\text{유도}} = \frac{E_0}{\kappa}\)로 약해지며, 같은 전하량 \(Q\)를 유지하는 데 필요한 전압 \(V = Ed\)가 \(\frac{1}{\kappa}\)배로 줄어 전기용량 \(C = Q/V\)가 \(\kappa\)배로 증가합니다.
+      실무적으로는 유전체 삽입이 ① <strong>전기용량 \(\kappa\)배 증대</strong>, ② <strong>극판 간 좁은 간격의 기계적 지지</strong>, ③ <strong>절연 파괴(스파크) 전압 상향</strong>이라는 3대 이점을 동시에 제공합니다.
+    </p>
+
+    <p>
+      내신과 대학 일반물리 시험에서 가장 출제 빈도가 높고 변별력이 큰 핵심 주제가 바로 <strong>"전원을 연결한 상태(\(V\) 일정) vs 전원을 분리한 상태(\(Q\) 일정)에서 유전체를 삽입하거나 극판 간격 \(d\)를 변화시킬 때 \(C, Q, V, E, U\)가 어떻게 변하는가?"</strong>입니다.
+      반드시 <strong>불변량(\(V\) 고정 vs \(Q\) 고정)을 먼저 못 박은 뒤</strong> 모든 물리량을 차례로 유도해야 실수가 없습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>평행판 축전기 유전체 삽입(\(\kappa &gt; 1\)) 및 극판 간격 확대(\(d \to \alpha d,\; \alpha &gt; 1\)) 완벽 비교</caption>
+      <thead>
+        <tr>
+          <th>물리량</th>
+          <th>[유전체 삽입] 전원 연결 유지 (\(V\) 일정)</th>
+          <th>[유전체 삽입] 전원 분리 후 삽입 (\(Q\) 일정)</th>
+          <th>[간격 \(\alpha\)배 확대] 전원 연결 (\(V\) 일정)</th>
+          <th>[간격 \(\alpha\)배 확대] 전원 분리 (\(Q\) 일정)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>불변량</strong></td>
+          <td>전압 <strong>\(V = V_0\) 일정</strong></td>
+          <td>전하량 <strong>\(Q = Q_0\) 일정</strong></td>
+          <td>전압 <strong>\(V = V_0\) 일정</strong></td>
+          <td>전하량 <strong>\(Q = Q_0\) 일정</strong></td>
+        </tr>
+        <tr>
+          <td><strong>전기용량 \(C\)</strong></td>
+          <td><strong>\(\kappa\)배 증가</strong> (\(C = \kappa C_0\))</td>
+          <td><strong>\(\kappa\)배 증가</strong> (\(C = \kappa C_0\))</td>
+          <td><strong>\(1/\alpha\)배 감소</strong> (\(C = C_0/\alpha\))</td>
+          <td><strong>\(1/\alpha\)배 감소</strong> (\(C = C_0/\alpha\))</td>
+        </tr>
+        <tr>
+          <td><strong>전하량 \(Q\)</strong></td>
+          <td><strong>\(\kappa\)배 증가</strong> (\(Q = CV = \kappa Q_0\))</td>
+          <td><strong>불변</strong> (\(Q = Q_0\))</td>
+          <td><strong>\(1/\alpha\)배 감소</strong> (\(Q = Q_0/\alpha\))</td>
+          <td><strong>불변</strong> (\(Q = Q_0\))</td>
+        </tr>
+        <tr>
+          <td><strong>극판 전압 \(V\)</strong></td>
+          <td><strong>불변</strong> (\(V = V_0\))</td>
+          <td><strong>\(1/\kappa\)배 감소</strong> (\(V = Q/C = V_0/\kappa\))</td>
+          <td><strong>불변</strong> (\(V = V_0\))</td>
+          <td><strong>\(\alpha\)배 증가</strong> (\(V = \alpha V_0\))</td>
+        </tr>
+        <tr>
+          <td><strong>내부 전기장 \(E\)</strong></td>
+          <td><strong>불변!</strong> (\(E = V_0/d = E_0\))</td>
+          <td><strong>\(1/\kappa\)배 감소</strong> (\(E = V/d = E_0/\kappa\))</td>
+          <td><strong>\(1/\alpha\)배 감소</strong> (\(E = V_0/(\alpha d)\))</td>
+          <td><strong>불변!</strong> (\(E = \frac{Q_0}{\varepsilon_0 A} = E_0\))</td>
+        </tr>
+        <tr>
+          <td><strong>저장 에너지 \(U\)</strong></td>
+          <td><strong>\(\kappa\)배 증가</strong> (\(U = \frac{1}{2}CV^2 = \kappa U_0\))</td>
+          <td><strong>\(1/\kappa\)배 감소</strong> (\(U = \frac{Q^2}{2C} = U_0/\kappa\))</td>
+          <td><strong>\(1/\alpha\)배 감소</strong> (\(U = U_0/\alpha\))</td>
+          <td><strong>\(\alpha\)배 증가</strong> (\(U = \alpha U_0\))</td>
+        </tr>
+        <tr>
+          <td><strong>에너지 변화의 물리적 이유</strong></td>
+          <td>전원이 추가 전하를 공급하며 \(W_{\text{전원}} = (\kappa-1)Q_0 V_0 = 2\Delta U\)의 일을 함(절반은 저장, 절반은 유전체 흡인 일·열).</td>
+          <td>축전기가 유전체를 극판 안쪽으로 <strong>스스로 빨아들이는 정전기적 일</strong>을 하여 저장 에너지 \(U\)가 감소!</td>
+          <td>극판을 벌리며 전하가 전원으로 역류하고, 외부 힘과 전원의 에너지 수지 결과 \(U\) 감소.</td>
+          <td>서로 끌어당기는 극판을 외부 힘이 <strong>강제로 벌리며 양(+)의 일</strong>을 해 주었으므로 그 일만큼 \(U\) 증가!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="평행판 축전기 전원 연결 유지와 전원 분리 상태에서 유전체 삽입 시 물리량 변화 비교">
+        <defs>
+          <marker id="arr-c2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#c53030" />
+          </marker>
+          <marker id="arr-c2g" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#2f855a" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="720" height="320" rx="8" fill="#ffffff" stroke="#d4d8df" stroke-width="1.2" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">유전체(유전상수 κ &gt; 1) 삽입 비교: 전원 연결(V 일정) vs 전원 분리(Q 일정)</text>
+
+        <!-- Left panel: Battery connected (V constant) -->
+        <rect x="18" y="40" width="336" height="264" rx="6" fill="#f8fafc" stroke="#2b6cb0" stroke-width="1.4" />
+        <rect x="18" y="40" width="336" height="28" rx="6" fill="#dbeafe" />
+        <text x="186" y="59" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">① 전원 연결 유지 (V = V₀ 일정)</text>
+
+        <!-- Circuit wires + battery -->
+        <polyline points="62,135 62,88 154,88" fill="none" stroke="#334155" stroke-width="2" />
+        <polyline points="62,163 62,210 154,210" fill="none" stroke="#334155" stroke-width="2" />
+        <!-- Battery symbol -->
+        <line x1="46" y1="135" x2="78" y2="135" stroke="#c53030" stroke-width="3" />
+        <line x1="53" y1="145" x2="71" y2="145" stroke="#1e293b" stroke-width="2" />
+        <line x1="46" y1="153" x2="78" y2="153" stroke="#c53030" stroke-width="3" />
+        <line x1="53" y1="163" x2="71" y2="163" stroke="#1e293b" stroke-width="2" />
+        <text x="34" y="153" font-size="11.5" font-weight="700" fill="#1e293b">V₀</text>
+        <!-- Extra charge flow arrow -->
+        <line x1="92" y1="81" x2="132" y2="81" stroke="#2f855a" stroke-width="1.8" marker-end="url(#arr-c2g)" />
+        <text x="112" y="76" font-size="10" font-weight="700" text-anchor="middle" fill="#2f855a">추가 전하 유입</text>
+
+        <!-- Capacitor plates (Left) -->
+        <rect x="148" y="88" width="160" height="10" fill="#fca5a5" stroke="#c53030" stroke-width="1.3" />
+        <rect x="148" y="200" width="160" height="10" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1.3" />
+        <text x="228" y="96" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">+  +  +  +  +  +  +  + (+κQ₀)</text>
+        <text x="228" y="208" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">−  −  −  −  −  −  −  − (−κQ₀)</text>
+
+        <!-- Dielectric block -->
+        <rect x="158" y="106" width="140" height="86" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        <text x="228" y="119" font-size="10" font-weight="700" text-anchor="middle" fill="#1e4e8c">−   −   −   −   −  (속박전하)</text>
+        <text x="228" y="187" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">+   +   +   +   +  (속박전하)</text>
+        <!-- E field arrows (unchanged strength = 3 thick arrows) -->
+        <g stroke="#c53030" stroke-width="2" marker-end="url(#arr-c2)">
+          <line x1="184" y1="126" x2="184" y2="170" />
+          <line x1="228" y1="126" x2="228" y2="170" />
+          <line x1="272" y1="126" x2="272" y2="170" />
+        </g>
+        <text x="316" y="153" font-size="11" font-weight="700" fill="#c53030">E = E₀</text>
+
+        <!-- Summary badges (Left) -->
+        <rect x="30" y="224" width="312" height="68" rx="5" fill="#ffffff" stroke="#bfdbfe" stroke-width="1" />
+        <text x="42" y="244" font-size="11.5" fill="#1e293b">
+          <tspan font-weight="700" fill="#2b6cb0">C = κC₀ (↑)</tspan>  |  <tspan font-weight="700" fill="#2f855a">Q = κQ₀ (↑)</tspan>  |  <tspan font-weight="700" fill="#475569">V = V₀ (일정)</tspan>
+        </text>
+        <text x="42" y="264" font-size="11.5" fill="#1e293b">
+          <tspan font-weight="700" fill="#475569">E = V₀/d = E₀ (불변!)</tspan>  |  <tspan font-weight="700" fill="#c53030">U = ½CV² = κU₀ (↑)</tspan>
+        </text>
+        <text x="42" y="282" font-size="10.2" fill="#475569">※ 유전 분극 상쇄분을 전원이 추가 전하로 채워 E 유지</text>
+
+        <!-- Right panel: Battery disconnected (Q constant) -->
+        <rect x="366" y="40" width="336" height="264" rx="6" fill="#f8fafc" stroke="#c53030" stroke-width="1.4" />
+        <rect x="366" y="40" width="336" height="28" rx="6" fill="#fee2e2" />
+        <text x="534" y="59" font-size="12.5" font-weight="700" text-anchor="middle" fill="#991b1b">② 전원 분리 후 삽입 (Q = Q₀ 일정)</text>
+
+        <!-- Open switch / disconnected wires -->
+        <polyline points="414,126 414,88 498,88" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3" />
+        <polyline points="414,172 414,210 498,210" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3" />
+        <circle cx="414" cy="126" r="3.5" fill="#64748b" />
+        <circle cx="414" cy="172" r="3.5" fill="#64748b" />
+        <line x1="414" y1="126" x2="432" y2="160" stroke="#c53030" stroke-width="2.2" />
+        <text x="414" y="154" font-size="10.5" font-weight="700" text-anchor="end" fill="#c53030">스위치 열림 </text>
+        <text x="456" y="80" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">전하 고립(이동 불가)</text>
+
+        <!-- Capacitor plates (Right) -->
+        <rect x="498" y="88" width="160" height="10" fill="#fca5a5" stroke="#c53030" stroke-width="1.3" />
+        <rect x="498" y="200" width="160" height="10" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1.3" />
+        <text x="578" y="96" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">+    +    +    + (+Q₀)</text>
+        <text x="578" y="208" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">−    −    −    − (−Q₀)</text>
+
+        <!-- Dielectric block (Right) -->
+        <rect x="508" y="106" width="140" height="86" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        <text x="578" y="119" font-size="10" font-weight="700" text-anchor="middle" fill="#1e4e8c">−    −    −    −  (속박전하)</text>
+        <text x="578" y="187" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">+    +    +    +  (속박전하)</text>
+        <!-- Weakened E field arrows (1 thin arrow) -->
+        <line x1="578" y1="128" x2="578" y2="168" stroke="#c53030" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-c2)" />
+        <text x="660" y="148" font-size="11" font-weight="700" fill="#c53030">E =</text>
+        <text x="660" y="163" font-size="11" font-weight="700" fill="#c53030">E₀/κ</text>
+
+        <!-- Summary badges (Right) -->
+        <rect x="378" y="224" width="312" height="68" rx="5" fill="#ffffff" stroke="#fecaca" stroke-width="1" />
+        <text x="390" y="244" font-size="11.5" fill="#1e293b">
+          <tspan font-weight="700" fill="#2b6cb0">C = κC₀ (↑)</tspan>  |  <tspan font-weight="700" fill="#475569">Q = Q₀ (일정)</tspan>  |  <tspan font-weight="700" fill="#c53030">V = V₀/κ (↓)</tspan>
+        </text>
+        <text x="390" y="264" font-size="11.5" fill="#1e293b">
+          <tspan font-weight="700" fill="#c53030">E = E₀/κ (↓)</tspan>  |  <tspan font-weight="700" fill="#c53030">U = Q²/(2C) = U₀/κ (↓)</tspan>
+        </text>
+        <text x="390" y="282" font-size="10.2" fill="#475569">※ 유전체를 빨아들이는 정전기적 일 수행 → 내부 U 감소</text>
+      </svg>
+      <div class="caption">전원 연결 유지 시에는 V가 고정이므로 E = V/d가 불변이고 에너지 U가 κ배 증가하지만, 전원 분리 시에는 Q가 고정이므로 E와 V, U가 모두 1/κ배로 감소한다.</div>
+    </div>
+
+    <h2>축전기의 직렬·병렬 연결과 저장 에너지</h2>
+    <p>
+      여러 개의 축전기를 조합하면 원하는 등가 전기용량과 내압(견딜 수 있는 최대 전압)을 설계할 수 있습니다.
+      주의할 점은 축전기의 합성 전기용량 공식이 <strong>저항(\(R\))의 직렬·병렬 공식과 정반대 형태</strong>라는 것입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 축전기 연결법 및 저장 에너지·에너지 밀도</strong>
+      <ul>
+        <li><strong>병렬 연결</strong> (모든 축전기에 <strong>전압 \(V\) 동일</strong>, 총 전하 \(Q = Q_1 + Q_2\)):
+          $$C_{\text{병렬}} = C_1 + C_2 + \cdots, \qquad Q_1 : Q_2 = C_1 : C_2$$
+          ※ 극판 넓이 \(A\)를 넓히는 효과이므로 합성 용량이 <strong>커진다</strong>.
+        </li>
+        <li><strong>직렬 연결</strong> (정전기 유도에 의해 모든 축전기에 <strong>전하량 \(Q\) 동일</strong>, 총 전압 \(V = V_1 + V_2\)):
+          $$\frac{1}{C_{\text{직렬}}} = \frac{1}{C_1} + \frac{1}{C_2} + \cdots, \qquad V_1 : V_2 = \frac{1}{C_1} : \frac{1}{C_2}$$
+          ※ 극판 간격 \(d\)를 늘리는 효과이므로 합성 용량이 개별 최소 용량보다도 <strong>작아진다</strong>. (단, 전압이 분배되어 높은 전압에 견딜 수 있다!)
+        </li>
+        <li><strong>축전기 저장 에너지 \(U\)</strong>:
+          $$U = \frac{1}{2}QV = \frac{1}{2}CV^2 = \frac{Q^2}{2C}$$
+        </li>
+        <li><strong>전기장 에너지 밀도(단위 부피당 저장 에너지) \(u_E\)</strong>:
+          $$u_E = \frac{U}{Ad} = \frac{\frac{1}{2}(\varepsilon A/d)(Ed)^2}{Ad} = \frac{1}{2}\varepsilon E^2$$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 유도 · 왜 저장 에너지가 \(QV\)가 아니라 \(\frac{1}{2}QV\)인가? (충전 과정의 절반 손실!)</strong>
+      <p>
+        축전기가 충전되는 동안 극판 사이의 전압 \(v(q) = \frac{q}{C}\)는 처음 \(0\)에서 최종 \(V\)까지 <strong>선형적으로 증가</strong>한다.
+        이미 \(q\)만큼 충전된 상태에서 미소 전하 \(dq\)를 추가로 옮기는 데 필요한 일은 \(dW = v\,dq = \frac{q}{C}\,dq\)이므로, \(0\)에서 \(Q\)까지 적분하면 \(q\)-\(v\) 그래프 아래의 <strong>삼각형 넓이</strong>가 된다.
+      </p>
+      $$U = \int_0^Q \frac{q}{C}\,dq = \frac{Q^2}{2C} = \frac{1}{2}QV = \frac{1}{2}CV^2$$
+      <p>
+        <strong>심화 통찰 (배터리 일의 50%는 어디로 갔는가?)</strong>: 일정 전압 \(V\)의 전원이 전하 \(Q\)를 밀어 올리며 한 총 일은 \(W_{\text{전원}} = QV\)이지만 축전기에는 절반(\(\frac{1}{2}QV\))만 저장된다!
+        나머지 \(\frac{1}{2}QV\)는 도선과 내부 저항 \(R\)을 통과하는 충전 전류 \(I(t) = \frac{V}{R}e^{-t/(RC)}\) (시정수 \(\tau = RC\))가 발생시키는 <strong>줄 열(\(\int_0^\infty I^2 R\,dt = \frac{1}{2}CV^2\))</strong>과 전자기파 복사로 방출된다. 놀랍게도 이 손실량 \(\frac{1}{2}CV^2\)은 저항 \(R\)의 크기와 무관하다!
+      </p>
+    </div>
+
+    <div class="warn-box">
+      <strong>최빈출 오개념 경고 · 정전기·축전기 단골 함정 3선</strong>
+      <ul>
+        <li><strong>오개념 1: "전위가 \(0\)인 점은 전기장도 \(0\)이다"</strong> → <strong>거짓!</strong> 전기 쌍극자(\(+q, -q\))의 수직이등분선에서는 두 전하가 만든 전위가 \(+kq/r + (-kq/r) = 0\)으로 상쇄되지만, 전기장 벡터는 모두 \(+q \to -q\) 방향으로 같은 성분을 더해 \(E \neq 0\)이다! 반대로 정전기 평형 도체 구 내부는 \(E = 0\)이지만 전위는 표면 전위 \(V = kQ/R \neq 0\)으로 일정하다.</li>
+        <li><strong>오개념 2: "축전기를 직렬 연결하면 용량이 큰 축전기에 전압이 더 많이 걸린다"</strong> → <strong>정반대!</strong> 직렬 연결에서는 전하량 \(Q\)가 같으므로 \(V = Q/C\)에 의해 <strong>전기용량 \(C\)가 작은 축전기에 더 큰 전압</strong>이 걸린다!</li>
+        <li><strong>오개념 3: "충전된 축전기 A를 미충전 축전기 B에 병렬 연결하면 총 에너지가 보존된다"</strong> → <strong>보존되지 않는다!</strong> 총 <strong>전하량(\(Q_{\text{총}} = Q_A\))</strong>은 보존되지만, 전하가 재분배되며 도선을 흐르는 동안 저항 열손실·방사가 발생해 최종 총 저장 에너지 \(U_f = \frac{Q_A^2}{2(C_A+C_B)} = \frac{C_A}{C_A+C_B}U_i\)는 항상 초기 에너지보다 <strong>작아진다</strong>!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>정량 예제 · 평행판 축전기 유전체 삽입 및 전하 재분배</strong>
+      <p>
+        진공 상태에서 전기용량이 \(C_0 = 4\;\mu\text{F}\)인 평행판 축전기 A에 \(V_0 = 100\;\text{V}\) 직류 전원을 연결해 완전히 충전하였다.
+        (1) 전원을 <strong>분리한 뒤</strong> 비유전율 \(\kappa = 4\)인 유전체를 가득 채웠을 때 A의 전하량 \(Q_1\), 전압 \(V_1\), 저장 에너지 \(U_1\)을 구하라.
+        (2) 이어서 유전체가 든 축전기 A에, 충전되지 않은 진공 축전기 B(\(C_B = 4\;\mu\text{F}\))를 병렬로 연결했을 때 평형 전압 \(V_f\)와 손실된 에너지를 구하라.
+      </p>
+      <p><strong>풀이:</strong></p>
+      <ol>
+        <li>초기 상태: \(Q_0 = C_0 V_0 = (4 \times 10^{-6}\;\text{F})(100\;\text{V}) = 400\;\mu\text{C}\), 초기 에너지 \(U_0 = \frac{1}{2}C_0 V_0^2 = \frac{1}{2}(4 \times 10^{-6})(10^4) = 0.02\;\text{J} = 20\;\text{mJ}\).</li>
+        <li>전원 분리 후 유전체(\(\kappa=4\)) 삽입:
+          <ul>
+            <li>전기용량: \(C_1 = \kappa C_0 = 4 \times 4\;\mu\text{F} = 16\;\mu\text{F}\).</li>
+            <li>전하량(불변): \(Q_1 = Q_0 = 400\;\mu\text{C}\).</li>
+            <li>전압: \(V_1 = \frac{Q_1}{C_1} = \frac{400\;\mu\text{C}}{16\;\mu\text{F}} = 25\;\text{V}\) (\(V_0/4\)).</li>
+            <li>저장 에너지: \(U_1 = \frac{1}{2}Q_1 V_1 = \frac{1}{2}(400 \times 10^{-6})(25) = 5\;\text{mJ}\) (\(U_0/4\); 감소한 \(15\;\text{mJ}\)는 유전체를 극판 안으로 흡인하는 일로 전환!).</li>
+          </ul>
+        </li>
+        <li>미충전 축전기 B(\(C_B = 4\;\mu\text{F}\))와 병렬 연결:
+          <ul>
+            <li>총 전하량 보존: \(Q_{\text{총}} = Q_1 = 400\;\mu\text{C}\), 합성 전기용량 \(C_{\text{병렬}} = C_1 + C_B = 16 + 4 = 20\;\mu\text{F}\).</li>
+            <li>평형 전압: \(V_f = \frac{Q_{\text{총}}}{C_{\text{병렬}}} = \frac{400\;\mu\text{C}}{20\;\mu\text{F}} = 20\;\text{V}\).</li>
+            <li>최종 총 에너지: \(U_f = \frac{1}{2}C_{\text{병렬}}V_f^2 = \frac{1}{2}(20 \times 10^{-6})(400) = 4\;\text{mJ}\).</li>
+            <li>따라서 재분배 과정에서 <strong>\(U_1 - U_f = 5 - 4 = 1\;\text{mJ}\)</strong>의 에너지가 도선 열 및 전자기파로 손실된다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 전기장-등전위면 직교성과 축전기 유전체 비교 수업 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "등산 지도의 등고선이 빽빽한 곳과 듬성듬성한 곳 중 어디가 더 가파른가? 빗방울이 굴러 떨어지는 방향은 등고선과 몇 도를 이룰까?" (등고선 = 등전위면, 빗방울 경로 = 전기력선!) ② "절연체(전기가 안 통하는 고무·세라믹)를 축전기 극판 사이에 넣으면 오히려 전기가 막힐 것 같은데, 왜 저장 능력(전기용량)이 몇 배씩 커질까?" ③ "전원을 꽂아 둔 채로 유전체를 넣을 때와 뽑아 둔 채로 넣을 때, 왜 저장 에너지의 증가·감소 방향이 정반대로 갈릴까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>\(V=0 \iff E=0\) 혼동</em> → 칠판에 1차원 \(V(x)\) 그래프를 그리고 "함수값 \(V\)가 \(0\)인 것(\(x\)절편)과 기울기 \(-dV/dx = E\)가 \(0\)인 것(극값)은 전혀 다르다!"고 수학 미분 개념과 즉시 연결한다. ② <em>유전체 삽입 시 무조건 \(E\)가 줄어든다</em> → 전원 연결 시 \(E = V_0/d\)이므로 극판에 추가 전하가 유입되어 내부 알짜 전기장 \(E\)는 변하지 않고 유지됨을 SVG 도식처럼 '화살표 개수 비교'로 대비시킨다. ③ <em>\(U = \frac{1}{2}CV^2\)만 외워 전원 분리 상황에서도 \(C\uparrow \Rightarrow U\uparrow\)로 오답</em> → <strong>"불변량이 들어 있는 공식 골라 쓰기"</strong> 규칙을 훈련한다: 전원 연결(\(V\) 고정) ⇒ \(U = \frac{1}{2}CV^2 \propto C\), 전원 분리(\(Q\) 고정) ⇒ \(U = \frac{Q^2}{2C} \propto \frac{1}{C}\)!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>등전위선 작도 실험(전도성 종이·전압계 또는 PhET 'Charges and Fields' 시뮬레이션)</strong>으로 학생들이 직접 전위가 같은 점을 이어 보고, 전기장 화살표가 모든 교점에서 \(90^\circ\)로 꽂히는 것을 눈으로 확인시킨다. ② <strong>축전기 2×2 변인 통제 표 판서</strong>: 행은 '유전체 삽입 / 간격 확대', 열은 '전원 연결(\(V\) 일정) / 전원 분리(\(Q\) 일정)'로 두고, 첫 줄에 불변량에 동그라미를 친 뒤 \(C \to (Q, V) \to E \to U\) 순서로 화살표를 따라 채우는 4단계 루틴을 정착시킨다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 옴의 법칙·고2 쿨롱의 법칙에서 확장된 정전기장 이론이며, 본 단원의 전기장 에너지 밀도 \(u_E = \frac{1}{2}\varepsilon_0 E^2\)는 2단원의 자기장 에너지 밀도 \(u_B = \frac{B^2}{2\mu_0}\) 및 전자기파 에너지 수송, 그리고 RLC 교류 회로의 용량 리액턴스 \(X_C = 1/(\omega C)\)로 곧바로 이어진다.</li>
+        <li><strong>수업·평가 주의점</strong>: 유전체가 극판 면적의 절반만 채우거나(병렬 합성!), 간격의 절반만 채우는(직렬 합성!) 변형 문항이 내신 상위권 변별 문항으로 자주 출제된다. "유전체 경계면이 극판과 평행하면 직렬(\(d\) 분할), 수직이면 병렬(\(A\) 분할)"이라는 판별 기준을 예제로 다뤄 주면 좋다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 자기장과 로렌츠 힘, 교류 회로와 전자기파 -->
+    <!-- ===================================================================== -->
+    <h1>자기장과 로렌츠 힘, 교류 회로와 전자기파</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 핵심 연결</span>
+      <ul>
+        <li><strong>고2 물리학 — 전류에 의한 자기장</strong>: 직선 도선 \(B = \frac{\mu_0 I}{2\pi r}\), 원형 도선 중심 \(B = \frac{\mu_0 I}{2r}\), 솔레노이드 내부 \(B = \mu_0 n I\) (진공 투자율 \(\mu_0 = 4\pi \times 10^{-7}\;\text{T}\cdot\text{m/A}\)).</li>
+        <li><strong>고1·고2 — 전자기 유도</strong>: 패러데이 법칙 \(\mathcal{E} = -N\frac{\Delta\Phi_B}{\Delta t}\)와 렌츠의 법칙(자기선속 변화를 방해하는 방향).</li>
+      </ul>
+    </div>
+
+    <h2>로렌츠 힘과 하전 입자의 등속 원운동(속도선택기·질량분석기·사이클로트론)</h2>
+    <p>
+      정지해 있는 전하는 자기장으로부터 아무런 힘을 받지 않지만, 속도 \(\vec{v}\)로 움직이는 전하 \(q\)는 자기장 \(\vec{B}\)로부터 속도 벡터와 자기장 벡터 모두에 수직인 힘, 즉 <strong>자기력(로렌츠 힘, Lorentz Force)</strong>을 받습니다.
+      전기장과 자기장이 동시에 존재하는 공간에서 전하 \(q\)가 받는 알짜 힘은 다음과 같습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 로렌츠 힘과 하전 입자의 등속 원운동</strong>
+      <ul>
+        <li><strong>일반 로렌츠 힘</strong>:
+          $$\vec{F} = q(\vec{E} + \vec{v} \times \vec{B}), \qquad F_{\text{자기}} = |q|vB\sin\theta$$
+          ※ 방향: 오른손 법칙(엄지 \(\vec{v}\), 검지 \(\vec{B}\), 중지 또는 손바닥 \(\vec{F}\) — <strong>양전하 기준! 음전하(\(q &lt; 0\))는 정확히 반대 방향!</strong>).
+        </li>
+        <li><strong>자기력이 한 일은 항상 \(0\)</strong>: \(\vec{F}_{\text{자기}} \perp \vec{v} \implies dW = \vec{F}_{\text{자기}} \cdot \vec{v}\,dt = 0\). 따라서 균일 자기장만 있는 공간에서 하전 입자의 <strong>속력 \(v\)와 운동에너지 \(E_k\)는 절대 변하지 않고 운동 방향만 바뀐다!</strong></li>
+        <li><strong>균일 자기장에 수직 입사(\(\theta = 90^\circ\)) 시 등속 원운동</strong> (\(qvB = m\frac{v^2}{r}\)):
+          $$r = \frac{mv}{|q|B}, \qquad T = \frac{2\pi r}{v} = \frac{2\pi m}{|q|B}, \qquad f_c = \frac{1}{T} = \frac{|q|B}{2\pi m}$$
+          ※ <strong>결정적 성질</strong>: 원운동의 주기 \(T\)와 사이클로트론 진동수 \(f_c\)는 입자의 <strong>속력 \(v\)와 반지름 \(r\)에 무관</strong>하며, 오직 비전하 \(|q|/m\)과 자기장 \(B\)에만 의존한다!
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      만약 하전 입자가 자기장과 각 \(\theta\)(\(0^\circ &lt; \theta &lt; 90^\circ\))를 이루며 비스듬히 입사하면, 자기장에 평행한 성분 \(v_{\parallel} = v\cos\theta\)는 등속 직선 운동을 하고 수직 성분 \(v_{\perp} = v\sin\theta\)는 등속 원운동을 하여 <strong>나선(Helix) 궤도</strong>를 그립니다. 지구 자기장에 포획된 태양풍 입자가 극지방으로 나선 하강하며 일으키는 오로라(Aurora)가 대표적 자연 현상입니다.
+      로렌츠 힘과 등속 원운동은 현대 실험물리학의 3대 핵심 장치로 구현됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>로렌츠 힘 3대 핵심 응용 장치 완벽 비교</caption>
+      <thead>
+        <tr>
+          <th>장치명</th>
+          <th>장(Field) 구성</th>
+          <th>핵심 물리 조건식</th>
+          <th>기능 및 핵심 특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>속도 선택기<br>(Velocity Selector)</strong></td>
+          <td>균일 전기장 \(\vec{E}\)와 균일 자기장 \(\vec{B}\)가 서로 수직(\(\vec{E} \perp \vec{B} \perp \vec{v}\))</td>
+          <td>\(qE = qvB \implies v = \frac{E}{B}\)</td>
+          <td>입자의 질량 \(m\)이나 전하량 \(q\)(심지어 부호까지!)에 무관하게 <strong>오직 속력 \(v = E/B\)인 입자만 직진 통과</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>질량 분석기<br>(Mass Spectrometer)</strong></td>
+          <td>속도 선택기(또는 가속 전압 \(V\)) + 분석실 균일 자기장 \(B_0\)</td>
+          <td>속도선택기형: \(r = \frac{mv}{qB_0} = \frac{mE}{qBB_0}\)<br>전압가속형: \(r = \frac{1}{B_0}\sqrt{\frac{2mV}{q}}\)</td>
+          <td>같은 전하량 \(q\)를 띤 동위원소(예: \(^{12}\text{C}, ^{14}\text{C}\) 또는 \(^{235}\text{U}, ^{238}\text{U}\))의 반원 지름 \(2r\) 차이로 <strong>질량 정밀 측정·분리</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>사이클로트론<br>(Cyclotron)</strong></td>
+          <td>두 반원형 금속 D전극(Dee) 내부 균일 \(B\) + 틈새 고주파 교류 전기장</td>
+          <td>교류 진동수 동기화: \(f_{\text{AC}} = f_c = \frac{qB}{2\pi m}\)<br>최대 에너지: \(K_{\max} = \frac{q^2 B^2 R^2}{2m}\)</td>
+          <td>반원을 돌 때마다 틈새에서 가속되어 \(r\)이 커져도 <strong>주기 \(T\)가 일정</strong>해 교류와 계속 동기화됨! (초고속 시 상대론적 질량 증가 한계 → 싱크로트론).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="속도 선택기와 균일 자기장 원궤도를 결합한 질량 분석기 원리도">
+        <defs>
+          <marker id="arr-m3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b" />
+          </marker>
+          <marker id="arr-m3r" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#c53030" />
+          </marker>
+          <marker id="arr-m3b" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#2b6cb0" />
+          </marker>
+          <marker id="arr-m3g" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#0f766e" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="720" height="320" rx="8" fill="#ffffff" stroke="#d4d8df" stroke-width="1.2" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">로렌츠 힘 원궤도와 질량 분석기(속도 선택기 + 분석실 자기장 ⊗ B₀)</text>
+
+        <!-- Top-left explanation card -->
+        <rect x="18" y="42" width="276" height="96" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="30" y="62" font-size="12" font-weight="700" fill="#1e3a8a">① 속도 선택기 직진 조건 (E ⊥ B)</text>
+        <text x="30" y="82" font-size="11" fill="#1e293b">전기력(아래) = 자기력(위): <tspan font-weight="700" fill="#c53030">qE = qvB</tspan></text>
+        <text x="30" y="101" font-size="11.5" font-weight="700" fill="#1e4e8c">⇒ 통과 속력 v = E / B</text>
+        <text x="30" y="120" font-size="10.2" fill="#475569">질량 m·전하량 q에 무관하게 같은 v만 슬릿 통과</text>
+
+        <!-- Ion Source -->
+        <rect x="18" y="198" width="54" height="50" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" />
+        <text x="45" y="220" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">이온원</text>
+        <text x="45" y="236" font-size="10" text-anchor="middle" fill="#475569">(+q)</text>
+
+        <!-- Velocity Selector Box -->
+        <rect x="86" y="154" width="208" height="146" rx="5" fill="#f8fafc" stroke="#2b6cb0" stroke-width="1.4" />
+        <rect x="98" y="164" width="184" height="11" fill="#fca5a5" stroke="#c53030" stroke-width="1" />
+        <rect x="98" y="271" width="184" height="11" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1" />
+        <text x="190" y="173" font-size="9.5" font-weight="700" text-anchor="middle" fill="#991b1b">+  +  +  +  +  +  + (+극판)</text>
+        <text x="190" y="280" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">−  −  −  −  −  −  − (−극판)</text>
+        <!-- E field arrow -->
+        <line x1="118" y1="179" x2="118" y2="207" stroke="#c53030" stroke-width="1.5" marker-end="url(#arr-m3r)" />
+        <text x="108" y="197" font-size="10.5" font-weight="700" fill="#c53030">E</text>
+        <!-- B into page -->
+        <g font-size="12" fill="#2b6cb0" text-anchor="middle">
+          <text x="150" y="195">⊗</text><text x="234" y="195">⊗</text><text x="268" y="195">⊗</text>
+          <text x="150" y="260">⊗</text><text x="234" y="260">⊗</text><text x="268" y="260">⊗</text>
+        </g>
+        <text x="268" y="213" font-size="10" font-weight="700" text-anchor="middle" fill="#1e4e8c">⊗ B</text>
+
+        <!-- Ion beam straight line -->
+        <line x1="72" y1="223" x2="318" y2="223" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-m3)" />
+        <!-- Particle & balanced forces -->
+        <circle cx="188" cy="223" r="5" fill="#c53030" />
+        <line x1="188" y1="217" x2="188" y2="188" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arr-m3b)" />
+        <text x="194" y="197" font-size="10" font-weight="700" fill="#1e4e8c">F_B=qvB</text>
+        <line x1="188" y1="229" x2="188" y2="258" stroke="#c53030" stroke-width="2" marker-end="url(#arr-m3r)" />
+        <text x="194" y="254" font-size="10" font-weight="700" fill="#c53030">F_E=qE</text>
+        <text x="190" y="295" font-size="10" font-weight="700" text-anchor="middle" fill="#1e4e8c">속도 선택 영역</text>
+
+        <!-- Slit barrier -->
+        <rect x="304" y="42" width="12" height="173" fill="#475569" />
+        <rect x="304" y="231" width="12" height="72" fill="#475569" />
+        <text x="301" y="212" font-size="9.5" text-anchor="end" fill="#475569">슬릿</text>
+
+        <!-- Mass Analyzer Chamber -->
+        <rect x="316" y="42" width="386" height="261" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" />
+        <text x="510" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">② 질량 분석실 (균일 자기장 ⊗ B₀ · 등속 원운동)</text>
+
+        <!-- B0 grid -->
+        <g font-size="12" fill="#cbd5e1" text-anchor="middle">
+          <text x="352" y="92">⊗</text><text x="405" y="92">⊗</text><text x="458" y="92">⊗</text>
+          <text x="352" y="148">⊗</text><text x="405" y="148">⊗</text><text x="458" y="148">⊗</text>
+          <text x="352" y="204">⊗</text><text x="405" y="204">⊗</text><text x="458" y="204">⊗</text>
+          <text x="352" y="264">⊗</text><text x="405" y="264">⊗</text><text x="458" y="264">⊗</text>
+        </g>
+
+        <!-- Detector plate -->
+        <rect x="317" y="68" width="9" height="142" fill="#fde68a" stroke="#b45309" stroke-width="1.2" />
+        <text x="331" y="72" font-size="9.5" font-weight="700" fill="#92400e">검출기(사진건판)</text>
+
+        <!-- Semicircle 1: lighter mass m1, r1 = 44, center (316, 179), top (316, 135) -->
+        <path d="M 316 223 A 44 44 0 0 0 316 135" fill="none" stroke="#0f766e" stroke-width="2.4" />
+        <circle cx="322" cy="135" r="4.2" fill="#0f766e" />
+        <text x="350" y="139" font-size="10.5" font-weight="700" fill="#0f766e">m₁ (r₁)</text>
+
+        <!-- Semicircle 2: heavier mass m2, r2 = 74, center (316, 149), top (316, 75) -->
+        <path d="M 316 223 A 74 74 0 0 0 316 75" fill="none" stroke="#c53030" stroke-width="2.4" />
+        <circle cx="322" cy="75" r="4.2" fill="#c53030" />
+        <text x="366" y="88" font-size="10.5" font-weight="700" fill="#c53030">m₂ &gt; m₁ (r₂)</text>
+
+        <!-- Centripetal Lorentz force & velocity vector on outer trajectory at rightmost point (390, 149) -->
+        <circle cx="390" cy="149" r="4.5" fill="#c53030" />
+        <line x1="390" y1="145" x2="390" y2="112" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-m3)" />
+        <text x="396" y="122" font-size="10.5" font-weight="700" fill="#1e293b">v</text>
+        <line x1="385" y1="149" x2="352" y2="149" stroke="#2b6cb0" stroke-width="1.8" marker-end="url(#arr-m3b)" />
+        <text x="368" y="164" font-size="10" font-weight="700" text-anchor="middle" fill="#1e4e8c">F_B (구심력)</text>
+
+        <!-- Diameter difference brace on detector -->
+        <line x1="322" y1="223" x2="322" y2="256" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
+        <text x="326" y="274" font-size="10" fill="#475569">입사점 (+q, 속력 v)</text>
+        <text x="326" y="290" font-size="10" font-weight="700" fill="#0f766e">도달 위치 = 입사점 위 2r</text>
+
+        <!-- Formula & Comparison panel on right -->
+        <rect x="476" y="82" width="212" height="202" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="488" y="103" font-size="11.5" font-weight="700" fill="#1e293b">등속 원운동 정량 관계</text>
+        <line x1="488" y1="111" x2="676" y2="111" stroke="#e2e8f0" stroke-width="1" />
+        <text x="488" y="131" font-size="11" fill="#334155">구심력: qvB₀ = mv² / r</text>
+        <text x="488" y="153" font-size="12" font-weight="700" fill="#c53030">궤도 반지름: r = mv / (qB₀)</text>
+        <text x="488" y="173" font-size="10.5" fill="#334155">· 같은 q, v, B₀일 때 <tspan font-weight="700">r ∝ m</tspan></text>
+        <text x="488" y="191" font-size="10.5" fill="#334155">· 검출기 간격: Δy = 2(r₂ − r₁)</text>
+        <text x="488" y="207" font-size="10.5" fill="#334155">  = 2v(m₂ − m₁) / (qB₀)</text>
+        <line x1="488" y1="220" x2="676" y2="220" stroke="#e2e8f0" stroke-width="1" />
+        <text x="488" y="240" font-size="11.5" font-weight="700" fill="#1e4e8c">주기 T = 2πm / (qB₀)</text>
+        <text x="488" y="258" font-size="10.2" fill="#475569">속력 v·반지름 r과 무관!</text>
+        <text x="488" y="274" font-size="10.2" fill="#475569">(→ 사이클로트론 동기화의 핵심)</text>
+      </svg>
+      <div class="caption">속도 선택기에서 v = E/B로 걸러진 양이온(+q)이 분석실 자기장 ⊗ B₀에 수직 입사하면 로렌츠 힘을 구심력으로 등속 원운동한다. 질량이 큰 동위원소 m₂일수록 반지름 r = mv/(qB₀)가 커져 검출기 위쪽에 도달한다.</div>
+    </div>
+
+    <h2>도선이 받는 자기력과 전자기 유도(자체 유도·상호 유도)</h2>
+    <p>
+      전류는 도선 내부를 흐르는 수많은 자유 전자들의 집단적인 이동이므로, 자기장 속에 놓인 전류 도선은 개별 전하들이 받는 로렌츠 힘의 합만큼 거시적인 자기력을 받습니다.
+      이는 직류·교류 전동기(모터)와 스피커가 전기 에너지를 역학적 에너지로 바꾸는 근본 원리입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 유도 · 로렌츠 힘으로부터 도선이 받는 자기력 \(F = BIL\sin\theta\) 도출</strong>
+      <p>
+        단면적 \(A\), 길이 \(L\)인 직선 도선 내부에 단위 부피당 자유 전하 수밀도가 \(n\), 각 전하량이 \(q\), 평균 유동 속도가 \(v_d\)일 때, 도선에 흐르는 전류는 \(I = nqAv_d\)이다.
+        도선 전체에 포함된 총 이동 전하 수는 \(N = nAL\)개이므로, 자기장 \(\vec{B}\)와 각 \(\theta\)를 이루는 도선이 받는 총 자기력의 크기는
+      </p>
+      $$F = N \cdot (qv_d B\sin\theta) = (nAL)(qv_d B\sin\theta) = (nqAv_d)BL\sin\theta = BIL\sin\theta$$
+      <p>
+        벡터 형식으로 쓰면 <strong>\(\vec{F} = I(\vec{L} \times \vec{B})\)</strong>이다 (전류 방향을 \(\vec{L}\)로 취함).
+        나아가 거리 \(d\)만큼 나란히 놓인 두 무한 직선 도선(전류 \(I_1, I_2\))은 상대 도선이 만든 자기장 \(B_1 = \frac{\mu_0 I_1}{2\pi d}\)에 의해 단위 길이당 <strong>\(\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi d}\)</strong>의 힘을 주고받는다(<strong>같은 방향 전류 → 인력, 반대 방향 전류 → 척력!</strong>).
+      </p>
+    </div>
+
+    <p>
+      이제 방향을 뒤집어, 자기장 속을 움직이는 도선이나 전류가 변하는 코일에서 일어나는 <strong>전자기 유도</strong>를 심화 회로 소자(인덕터·변압기)로 확장해 봅시다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 자체 유도(인덕터 \(L\)), 자기 에너지, 상호 유도(변압기)</strong>
+      <ul>
+        <li><strong>자체 유도(Self-Induction)</strong>: 코일(인덕터) 자신에 흐르는 전류 \(I\)가 변하면 코일 내부의 자기선속 \(\Phi_B\)가 변하여, <strong>자신의 전류 변화를 방해하는 방향</strong>으로 유도 기전력(역기전력)이 발생한다.
+          $$N\Phi_B = L I \implies \mathcal{E}_L = -N\frac{d\Phi_B}{dt} = -L\frac{dI}{dt}$$
+          여기서 비례 상수 <strong>\(L\)</strong>은 <strong>자체 유도 계수(인덕턴스, Inductance)</strong>이며 단위는 <strong>헨리(\(\text{H} = \text{V}\cdot\text{s/A} = \Omega\cdot\text{s}\))</strong>이다.
+        </li>
+        <li><strong>이상적 솔레노이드의 자체 유도 계수</strong> (길이 \(l\), 단면적 \(A\), 총 감은 수 \(N\), 단위 길이당 감은 수 \(n = N/l\), 투자율 \(\mu\)):
+          $$L = \mu n^2 A l = \mu \frac{N^2 A}{l}$$
+          ※ 축전기의 \(C = \varepsilon A/d\)처럼, \(L\) 역시 전류와 무관하게 <strong>코일의 기하 구조(\(N, A, l\))와 내부 철심의 투자율(\(\mu\))</strong>만으로 결정된다!
+        </li>
+        <li><strong>인덕터에 저장된 자기 에너지 \(U_B\)와 자기장 에너지 밀도 \(u_B\)</strong>:
+          $$U_B = \int_0^I Li\,di = \frac{1}{2}LI^2, \qquad u_B = \frac{U_B}{Al} = \frac{B^2}{2\mu_0}$$
+          ※ 전기장 에너지 밀도 \(u_E = \frac{1}{2}\varepsilon_0 E^2\)와 완벽한 대칭을 이룬다!
+        </li>
+        <li><strong>상호 유도(Mutual Induction)와 변압기</strong>: 1차 코일의 전류 \(I_1\)이 변하면 인접한 2차 코일에 기전력이 유도된다.
+          $$\mathcal{E}_2 = -M\frac{dI_1}{dt} \quad (M\text{: 상호 유도 계수, 단위 }\text{H})$$
+          철심으로 자기선속 누설이 없는 이상적 교류 변압기에서는 \(\frac{d\Phi_B}{dt}\)가 양쪽 코일에서 동일하므로
+          $$\frac{V_2}{V_1} = \frac{N_2}{N_1} = \frac{I_1}{I_2} \qquad (P_1 = V_1 I_1 = V_2 I_2 = P_2)$$
+        </li>
+      </ul>
+    </div>
+
+    <h2>RLC 직렬 교류 회로와 공명</h2>
+    <p>
+      시간에 따라 크기와 방향이 사인 함수로 주기적으로 변하는 <strong>교류(AC)</strong> 전압 \(v(t) = V_0 \sin(\omega t)\) (\(\omega = 2\pi f\))을 저항(\(R\)), 인덕터(\(L\)), 축전기(\(C\))에 연결하면, 각 소자는 교류 진동수 \(f\)에 따라 전혀 다른 저항 효과와 <strong>위상차(Phase difference)</strong>를 나타냅니다.
+      교류의 크기를 기술할 때는 같은 평균 전력을 내는 직류 등가값인 <strong>실효값(RMS)</strong> \(V_{\text{rms}} = \frac{V_0}{\sqrt{2}}\), \(I_{\text{rms}} = \frac{I_0}{\sqrt{2}}\)을 사용합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>교류 회로 3대 기본 소자(\(R, L, C\))의 반응 특성 완벽 비교</caption>
+      <thead>
+        <tr>
+          <th>소자</th>
+          <th>교류 저항(리액턴스)</th>
+          <th>진동수 \(f\) 증가 시</th>
+          <th>직류(\(f=0\)) 정상 상태</th>
+          <th>전압-전류 위상 관계</th>
+          <th>평균 소비 전력</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>저항 (\(R\))</strong></td>
+          <td>저항 \(R\) [\(\Omega\)]</td>
+          <td>불변</td>
+          <td>\(I = V/R\)</td>
+          <td><strong>동위상</strong> (\(\Delta\phi = 0\))</td>
+          <td>\(P = I_{\text{rms}}^2 R &gt; 0\) (열 발산)</td>
+        </tr>
+        <tr>
+          <td><strong>인덕터 (\(L\))</strong></td>
+          <td>유도 리액턴스<br><strong>\(X_L = \omega L = 2\pi f L\)</strong></td>
+          <td><strong>비례 증가</strong><br>(고주파 차단, 저주파 통과)</td>
+          <td>\(X_L = 0\) (단락 도선처럼 통과)</td>
+          <td><strong>전압이 전류보다 \(\frac{\pi}{2}\)(\(90^\circ\)) 앞섬</strong><br>(기억법: <code>ELI</code>)</td>
+          <td>\(0\) (자기 에너지 왕복 저장)</td>
+        </tr>
+        <tr>
+          <td><strong>축전기 (\(C\))</strong></td>
+          <td>용량 리액턴스<br><strong>\(X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C}\)</strong></td>
+          <td><strong>반비례 감소</strong><br>(저주파 차단, 고주파 통과)</td>
+          <td>\(X_C \to \infty\) (직류 완전 차단!)</td>
+          <td><strong>전류가 전압보다 \(\frac{\pi}{2}\)(\(90^\circ\)) 앞섬</strong><br>(기억법: <code>ICE</code>)</td>
+          <td>\(0\) (전기 에너지 왕복 저장)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>위상자(Phasor) 유도 · RLC 직렬 회로의 임피던스 \(Z\)와 공명 진동수 \(f_0\)</strong>
+      <ol>
+        <li>RLC 직렬 회로에서는 세 소자에 <strong>동일한 순시 전류 \(i(t) = I_0 \sin(\omega t)\)</strong>가 흐른다.</li>
+        <li>각 소자 양단의 순시 전압은 위상이 서로 다르므로 단순 대수합이 아닌 <strong>위상자(회전 벡터) 합</strong>으로 구해야 한다:
+          <ul>
+            <li>저항 전압 \(v_R(t) = I_0 R \sin(\omega t)\) → 위상 \(0^\circ\) (기준축)</li>
+            <li>인덕터 전압 \(v_L(t) = I_0 X_L \sin(\omega t + 90^\circ)\) → 위상 \(+90^\circ\)</li>
+            <li>축전기 전압 \(v_C(t) = I_0 X_C \sin(\omega t - 90^\circ)\) → 위상 \(-90^\circ\) (\(v_L\)과 정확히 \(180^\circ\) 반대 위상!)</li>
+          </ul>
+        </li>
+        <li>피타고라스 정리로 전체 전원 전압의 진폭 \(V_0\)(또는 실효값 \(V_{\text{rms}}\))을 합성하면:
+          $$V = \sqrt{V_R^2 + (V_L - V_C)^2} = I \sqrt{R^2 + (X_L - X_C)^2} = I Z$$
+        </li>
+        <li>따라서 교류 회로의 합성 저항인 <strong>임피던스(Impedance, \(Z\))</strong>와 전체 전압-전류 위상각 \(\phi\)는:
+          $$Z = \sqrt{R^2 + (X_L - X_C)^2} = \sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}, \qquad \tan\phi = \frac{X_L - X_C}{R}$$
+        </li>
+        <li><strong>공명(Resonance) 조건</strong>: \(X_L = X_C \iff \omega_0 L = \frac{1}{\omega_0 C}\)일 때 인덕터 전압과 축전기 전압이 크기가 같고 위상이 반대여서 <strong>완벽히 상쇄</strong>된다!
+          $$\omega_0 = \frac{1}{\sqrt{LC}} \implies f_0 = \frac{1}{2\pi\sqrt{LC}}$$
+          공명 진동수 \(f_0\)에서 <strong>임피던스 최소(\(Z_{\min} = R\))</strong>, <strong>전류 최대(\(I_{\max} = \frac{V}{R}\))</strong>, <strong>위상차 \(\phi = 0\)</strong>, <strong>역률 \(\cos\phi = 1\)</strong>이 되어 전원에서 회로로 전달되는 평균 전력 \(P = V_{\text{rms}} I_{\text{rms}} \cos\phi\)가 극대화된다!
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="RLC 직렬 교류 회로의 리액턴스와 임피던스 그래프 및 저항 크기에 따른 공명 전류 곡선">
+        <defs>
+          <marker id="arr-r4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#334155" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="720" height="320" rx="8" fill="#ffffff" stroke="#d4d8df" stroke-width="1.2" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">RLC 직렬 교류 회로: 리액턴스·임피던스 Z(f) 및 공명 전류 I(f) 곡선</text>
+
+        <!-- Left Graph: X_L, X_C, R, Z vs f -->
+        <rect x="18" y="40" width="334" height="264" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="185" y="60" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">(가) 진동수에 따른 X_L, X_C, Z 변화</text>
+
+        <!-- Axes Left -->
+        <line x1="62" y1="260" x2="334" y2="260" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-r4)" />
+        <line x1="62" y1="260" x2="62" y2="74" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-r4)" />
+        <text x="332" y="278" font-size="11" font-weight="700" text-anchor="end" fill="#334155">진동수 f</text>
+        <text x="54" y="82" font-size="10.5" font-weight="700" text-anchor="end" fill="#334155">Ω</text>
+
+        <!-- Resonance vertical line f0 at x=182 -->
+        <line x1="182" y1="84" x2="182" y2="260" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3" />
+        <text x="182" y="276" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">f₀</text>
+
+        <!-- R horizontal line at y=224 -->
+        <line x1="62" y1="224" x2="326" y2="224" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,3" />
+        <text x="56" y="228" font-size="10.5" font-weight="700" text-anchor="end" fill="#475569">R</text>
+
+        <!-- X_L linear line: (62,260) -> (182,188) -> (302,116) -->
+        <line x1="62" y1="260" x2="314" y2="109" stroke="#2b6cb0" stroke-width="2" />
+        <text x="278" y="106" font-size="10.5" font-weight="700" fill="#2b6cb0">X_L = 2πfL</text>
+
+        <!-- X_C hyperbola: 1/f -->
+        <path d="M 102 86 Q 124 144 158 170 T 218 205 T 326 227" fill="none" stroke="#0f766e" stroke-width="2" />
+        <text x="112" y="96" font-size="10.5" font-weight="700" fill="#0f766e">X_C = 1/(2πfC)</text>
+
+        <!-- Impedance Z(f) bold red curve -->
+        <path d="M 110 112 Q 134 185 158 211 Q 170 223 182 224 Q 198 223 218 207 Q 256 180 314 136" fill="none" stroke="#c53030" stroke-width="2.6" />
+        <text x="242" y="160" font-size="11.5" font-weight="700" fill="#c53030">임피던스 Z</text>
+
+        <!-- Key intersection & minimum markers -->
+        <circle cx="182" cy="188" r="4" fill="#1e293b" />
+        <text x="190" y="185" font-size="9.5" font-weight="700" fill="#1e293b">X_L = X_C</text>
+        <circle cx="182" cy="224" r="4.5" fill="#c53030" />
+        <text x="190" y="242" font-size="10" font-weight="700" fill="#c53030">Z_min = R</text>
+        <text x="122" y="295" font-size="9.8" text-anchor="middle" fill="#0f766e">용량성(X_C &gt; X_L)</text>
+        <text x="255" y="295" font-size="9.8" text-anchor="middle" fill="#2b6cb0">유도성(X_L &gt; X_C)</text>
+
+        <!-- Right Graph: Resonance Current I_rms(f) -->
+        <rect x="366" y="40" width="336" height="264" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="534" y="60" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">(나) 공명 전류 곡선 I_rms(f) = V_rms / Z</text>
+
+        <!-- Axes Right -->
+        <line x1="410" y1="260" x2="686" y2="260" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-r4)" />
+        <line x1="410" y1="260" x2="410" y2="74" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-r4)" />
+        <text x="684" y="278" font-size="11" font-weight="700" text-anchor="end" fill="#334155">진동수 f</text>
+        <text x="403" y="84" font-size="10.5" font-weight="700" text-anchor="end" fill="#334155">I</text>
+
+        <!-- Resonance vertical line f0 at x=538 -->
+        <line x1="538" y1="84" x2="538" y2="260" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3" />
+        <text x="538" y="276" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">f₀ = 1 / (2π√(LC))</text>
+
+        <!-- Curve 1: Small R (sharp high peak) -->
+        <path d="M 418 258 C 455 245, 488 215, 512 168 C 524 140, 531 100, 538 100 C 545 100, 552 140, 565 166 C 588 205, 625 224, 672 232" fill="none" stroke="#c53030" stroke-width="2.5" />
+        <circle cx="538" cy="100" r="4.5" fill="#c53030" />
+        <text x="550" y="98" font-size="10.5" font-weight="700" fill="#c53030">작은 저항 R₁ (날카로운 공명!)</text>
+        <text x="550" y="113" font-size="9.8" fill="#991b1b">I_max = V / R₁ (선택도↑)</text>
+
+        <!-- Curve 2: Large R (broad low peak) -->
+        <path d="M 418 258 C 455 248, 492 218, 516 193 C 527 183, 532 180, 538 180 C 544 180, 552 183, 566 194 C 594 214, 628 228, 672 235" fill="none" stroke="#2b6cb0" stroke-width="2.2" stroke-dasharray="6,3" />
+        <circle cx="538" cy="180" r="4" fill="#2b6cb0" />
+        <text x="574" y="176" font-size="10.5" font-weight="700" fill="#1e4e8c">큰 저항 R₂ (2R₁)</text>
+        <text x="574" y="191" font-size="9.8" fill="#334155">완만한 피크 · f₀는 불변</text>
+
+        <!-- Bottom note -->
+        <text x="534" y="295" font-size="10" text-anchor="middle" fill="#475569">※ 저항 R을 바꿔도 공명 진동수 f₀는 변하지 않고 피크 높이와 폭만 변함</text>
+      </svg>
+      <div class="caption">RLC 직렬 회로에서 공명 진동수 f₀ = 1/(2π√(LC))일 때 X_L = X_C가 상쇄되어 임피던스 Z가 최소(R)가 되고 공명 전류 I가 최대(V/R)에 도달한다.</div>
+    </div>
+
+    <h2>맥스웰 방정식의 직관과 전자기파의 성질·편광</h2>
+    <p>
+      19세기 중엽 제임스 클러크 맥스웰(J. C. Maxwell)은 전기와 자기에 관한 네 개의 실험 법칙을 통합하던 중, 축전기가 충전되는 공간에서 <strong>전류가 흐르지 않는 진공 틈새에서도 변하는 전기장이 자기장을 만들어 낸다</strong>는 <strong>변위 전류(\(I_d = \varepsilon_0 \frac{d\Phi_E}{dt}\))</strong>를 도입해 전자기학의 4대 방정식을 완성했습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>맥스웰 방정식 4대 법칙의 물리적 직관</caption>
+      <thead>
+        <tr>
+          <th>법칙명</th>
+          <th>핵심 물리적 의미 (직관)</th>
+          <th>전자기파 생성에서의 역할</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 전기 가우스 법칙</strong></td>
+          <td>전하 \(Q\)가 전기장 \(\vec{E}\)의 원천(\(\Phi_E = Q/\varepsilon_0\))이다.</td>
+          <td>정적 전기력선의 발원/수렴 결정</td>
+        </tr>
+        <tr>
+          <td><strong>② 자기 가우스 법칙</strong></td>
+          <td>단독 자기 홀극(N극·S극 단독)은 존재하지 않으며, 자기력선은 항상 닫힌 고리(\(\Phi_B = 0\))를 이룬다.</td>
+          <td>자기장의 회전(닫힌 고리) 구조 보장</td>
+        </tr>
+        <tr>
+          <td><strong>③ 패러데이 유도 법칙</strong></td>
+          <td><strong>시간에 따라 변하는 자기장(\(\frac{\partial \vec{B}}{\partial t}\))이 회전하는 전기장(\(\vec{E}\))을 유도</strong>한다.</td>
+          <td>자기장 진동 → 전기장 재생성</td>
+        </tr>
+        <tr>
+          <td><strong>④ 앙페르-맥스웰 법칙</strong></td>
+          <td>전류 \(I\)뿐만 아니라 <strong>시간에 따라 변하는 전기장(\(\frac{\partial \vec{E}}{\partial t}\), 변위전류)도 회전하는 자기장(\(\vec{B}\))을 유도</strong>한다!</td>
+          <td>전기장 진동 → 자기장 재생성 (자체 전파 완성!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      ③과 ④가 결합하면, 가속 운동하는 전하(예: LC 진동 회로에 연결된 안테나)가 방출한 전기장 변화가 자기장을 만들고, 그 자기장 변화가 다시 전기장을 만드는 연쇄 도미노가 일어나 매질 없이 진공 속을 스스로 퍼져 나가는 <strong>전자기파(Electromagnetic Wave)</strong>가 탄생합니다.
+      맥스웰이 방정식에서 도출한 전자기파의 진공 속력은 놀랍게도 실험으로 알려진 빛의 속력과 완벽히 일치했습니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 전자기파의 속력, 횡파 조건, 말뤼스의 편광 법칙</strong>
+      <ul>
+        <li><strong>진공 중 전자기파 속력(광속)</strong>:
+          $$c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}} \approx 2.998 \times 10^8\;\text{m/s} \qquad (\text{파동 기본식: } c = f\lambda)$$
+        </li>
+        <li><strong>횡파 직교성과 크기 비</strong>: 전기장 \(\vec{E}\), 자기장 \(\vec{B}\), 진행 방향 \(\vec{v}\)는 서로 <strong>수직(\(\vec{E} \perp \vec{B} \perp \vec{v}\))</strong>이며, 진행 방향은 오른손 법칙 \(\vec{E} \times \vec{B}\) 방향이다. 진공에서 \(\vec{E}\)와 \(\vec{B}\)는 동위상으로 진동하며 크기 비는 항상 <strong>\(E = cB\)</strong>이다.</li>
+        <li><strong>편광(Polarization)과 말뤼스의 법칙(Malus's Law)</strong>: 진동 방향이 진행 방향에 수직인 <strong>횡파에서만</strong> 나타나는 현상(음파 같은 종파는 편광 불가!).
+          <ul>
+            <li>자연광(비편광, 세기 \(I_0\))이 첫 편광판을 통과하면 세기가 절반인 선편광(\(I_1 = \frac{1}{2}I_0\))이 된다.</li>
+            <li>편광 축이 각 \(\theta\)를 이루는 두 번째 편광판(검광자)을 통과한 빛의 세기:
+              $$I = I_1 \cos^2\theta$$
+            </li>
+            <li>\(\theta = 90^\circ\)이면 완전히 차단(\(I = 0\))되지만, 그 사이에 \(45^\circ\) 편광판을 끼워 넣으면 \(I = I_1 \cos^2 45^\circ \cdot \cos^2 45^\circ = \frac{1}{4}I_1 &gt; 0\)으로 빛이 다시 통과한다! (LCD 화면, 편광 선글라스, 3D 영화관의 핵심 원리)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>최빈출 오개념 경고 · 로렌츠 힘·RLC 교류 회로 단골 함정 3선</strong>
+      <ul>
+        <li><strong>오개념 1: "자기장 속에서 하전 입자가 로렌츠 힘을 받아 가속되므로 속력이 빨라진다"</strong> → <strong>거짓!</strong> 로렌츠 힘은 항상 속도와 수직이어서 <strong>구심 가속도(방향 변화)</strong>만 일으킬 뿐, 접선 가속도와 일(\(W=0\))은 \(0\)이므로 속력은 절대 변하지 않는다! 입자의 속력을 높이는 것은 언제나 <strong>전기장</strong>(예: 사이클로트론 D전극 틈새의 교류 전기장)이다.</li>
+        <li><strong>오개념 2: "RLC 직렬 회로에서 \(V_{\text{전원}} = V_R + V_L + V_C\)이다"</strong> → <strong>거짓!</strong> 위상이 다르므로 반드시 \(V_{\text{전원}} = \sqrt{V_R^2 + (V_L - V_C)^2}\)를 써야 한다. 심지어 <strong>공명 상태에서는 \(V_L = V_C\)가 전원 전압 \(V_{\text{전원}}\)보다 몇 배 더 커지는 현상(전압 공진)</strong>도 실제로 일어난다!</li>
+        <li><strong>오개념 3: "RLC 공명 진동수 \(f_0\)를 높이려면 저항 \(R\)을 줄이면 된다"</strong> → <strong>거짓!</strong> \(f_0 = \frac{1}{2\pi\sqrt{LC}}\)이므로 공명 진동수는 오직 \(L\)과 \(C\)만으로 결정된다. 저항 \(R\)을 줄이면 \(f_0\) 위치는 그대로이고 <strong>공명 전류 최댓값 \(I_{\max} = V/R\)이 커지며 봉우리가 날카로워질(주파수 선택도 상승)</strong> 뿐이다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>정량 예제 · (1) 질량 분석기 동위원소 분리 · (2) RLC 직렬 교류 회로 해석</strong>
+      <p>
+        <strong>[문제 1]</strong> 속도 선택기의 전기장이 \(E = 2.0 \times 10^4\;\text{V/m}\), 자기장이 \(B = 0.10\;\text{T}\)이다. 이를 직진 통과한 \(+1\)가 양이온(\(q = 1.6 \times 10^{-19}\;\text{C}\)) 두 동위원소 A(\(m_A = 2.0 \times 10^{-26}\;\text{kg}\))와 B(\(m_B = 2.4 \times 10^{-26}\;\text{kg}\))가 \(B_0 = 0.25\;\text{T}\)의 분석실 자기장에 수직 입사할 때, 검출기 위 두 충돌 지점 사이의 거리 \(\Delta y\)를 구하라.<br>
+        <strong>[문제 2]</strong> 저항 \(R = 30\;\Omega\), 인덕터 \(L = \frac{0.2}{\pi}\;\text{H}\), 축전기 \(C = \frac{1}{2000\pi}\;\text{F}\)가 직렬 연결된 회로에 실효 전압 \(V_{\text{rms}} = 100\;\text{V}\), 진동수 \(f = 100\;\text{Hz}\) 교류 전원을 연결했다. (a) \(X_L, X_C, Z, I_{\text{rms}}\)를 구하고, (b) 공명 진동수 \(f_0\)와 공명 시 전류를 구하라.
+      </p>
+      <p><strong>풀이:</strong></p>
+      <ol>
+        <li><strong>[문제 1]</strong>
+          <ul>
+            <li>속도 선택기 통과 속력: \(v = \frac{E}{B} = \frac{2.0 \times 10^4}{0.10} = 2.0 \times 10^5\;\text{m/s}\).</li>
+            <li>각 궤도 반지름 \(r = \frac{mv}{qB_0}\):
+              $$r_A = \frac{(2.0 \times 10^{-26})(2.0 \times 10^5)}{(1.6 \times 10^{-19})(0.25)} = 0.10\;\text{m}, \qquad r_B = \frac{2.4}{2.0} \times 0.10 = 0.12\;\text{m}$$
+            </li>
+            <li>검출기 도달 지점은 입사점으로부터 <strong>지름 \(2r\)</strong>만큼 떨어지므로, 두 충돌점 간격은 \(\Delta y = 2(r_B - r_A) = 2(0.12 - 0.10) = \mathbf{0.04\;\text{m} = 4.0\;\text{cm}}\)이다. (반지름 차이가 아니라 <strong>지름 차이 \(2\Delta r\)</strong>임을 주의!)</li>
+          </ul>
+        </li>
+        <li><strong>[문제 2]</strong>
+          <ul>
+            <li>(a) \(\omega = 2\pi f = 200\pi\;\text{rad/s}\)이므로:
+              $$X_L = \omega L = (200\pi)\left(\frac{0.2}{\pi}\right) = 40\;\Omega, \qquad X_C = \frac{1}{\omega C} = \frac{1}{(200\pi)\left(\frac{1}{2000\pi}\right)} = 10\;\Omega$$
+              임피던스 \(Z = \sqrt{R^2 + (X_L - X_C)^2} = \sqrt{30^2 + (40 - 10)^2} = \sqrt{900 + 900} = 30\sqrt{2}\;\Omega \approx 42.4\;\Omega\).
+              실효 전류 \(I_{\text{rms}} = \frac{V_{\text{rms}}}{Z} = \frac{100}{30\sqrt{2}} = \frac{5\sqrt{2}}{3}\;\text{A} \approx 2.36\;\text{A}\). (\(X_L &gt; X_C\)이므로 유도성, 전압이 전류보다 \(45^\circ\) 앞섬!)
+            </li>
+            <li>(b) 공명 진동수:
+              $$f_0 = \frac{1}{2\pi\sqrt{LC}} = \frac{1}{2\pi\sqrt{\frac{0.2}{\pi}\cdot\frac{1}{2000\pi}}} = \frac{1}{2\pi \cdot \frac{1}{100\pi}} = \mathbf{50\;\text{Hz}}$$
+              공명 시 \(X_L = X_C = 20\;\Omega\)이 되어 \(Z_{\min} = R = 30\;\Omega\), 공명 전류 \(I_{\max} = \frac{100}{30} \approx \mathbf{3.33\;\text{A}}\)!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 로렌츠 힘 원궤도, RLC 교류 위상자 및 전자기파 지도 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "질량이 아주 미세하게 다른 우라늄-235와 우라늄-238은 화학적 성질이 완전히 똑같은데, 과학자들은 손으로 만질 수도 없는 이 두 원자를 어떻게 갈라낼까?" ② "스마트폰은 공중에 수백 개의 Wi-Fi·LTE·라디오 전파가 뒤섞여 날아다니는데, 어떻게 내가 원하는 채널의 신호만 콕 집어서 증폭할까?" ③ "직교한 두 편광판 사이에 빛이 완전히 막혀 깜깜한데, 그 한가운데 편광판을 하나 '더' 끼웠더니 오히려 밝아졌다! 장애물을 추가했는데 왜 빛이 통과했을까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>음전하(전자)의 로렌츠 힘 방향 실수</em> → "무조건 오른손으로 양전하 기준 방향을 먼저 찾은 뒤, 마지막 단계에서 전자(\(-\))면 손등을 뒤집어라(180° 반전)!"라는 2단계 절차를 습관화한다(왼손·오른손을 섞어 쓰면 시험장에서 100% 헷갈린다). ② <em>RLC 회로에서 축전기와 코일을 직류 회로의 단순 저항처럼 생각</em> → <code>X_L = 2πfL</code>(코일은 전류 변화에 뻗대는 '전기적 관성' → 빨리 흔들수록(고주파) 저항↑) vs <code>X_C = 1/(2πfC)</code>(축전기는 전하를 채우는 '전기적 댐' → 빨리 흔들수록(고주파) 꽉 차기 전에 방향이 바뀌어 술술 통과, 저항↓)라는 물리적 직관을 먼저 심어 주어야 공식을 거꾸로 외우지 않는다. ③ <em>질량 분석기 충돌 간격을 \(\Delta r\)로 계산</em> → 반원을 그리므로 입사점으로부터의 거리는 지름 \(2r\)임을 SVG 도식에서 강조한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>RLC 공명 = 그네 밀기(역학적 공진) 대응 판서</strong>: 용수철-질량 계의 고유 진동수 \(f_0 = \frac{1}{2\pi}\sqrt{\frac{k}{m}}\)와 LC 회로의 고유 진동수 \(f_0 = \frac{1}{2\pi}\sqrt{\frac{1/C}{L}}\)을 나란히 적으면, 인덕턴스 \(L\)이 질량(관성) \(m\), 전기용량의 역수 \(1/C\)이 용수철 상수(탄성) \(k\), 저항 \(R\)이 공기 마찰(감쇠)에 정확히 1:1 대응함을 학생들이 무릎을 치며 깨닫는다! ② <strong>편광판 3장 실시간 시연(30초)</strong>: 교실 OHP/스마트폰 화면 앞에서 편광 필름 2장을 직교시켜 깜깜하게 만든 뒤 3번째 필름을 \(45^\circ\)로 끼워 빛이 환하게 살아나는 장면을 보여 주면 몰입도가 극대화된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 통합과학의 변압기·전자기 유도와 고2 물리학의 전류 자기장을 정량 통합하며, 3단원의 빛의 파동광학(전자기파의 간섭·회절)과 5단원의 초전도 LC 공진기 기반 양자 컴퓨터(초전도 큐비트 마이크로파 제어)로 직결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 평가에서는 ① 같은 운동에너지(전압 \(V\)로 가속)로 입사한 입자(\(r = \frac{1}{B}\sqrt{\frac{2mV}{q}} \propto \sqrt{m/q}\)) vs 같은 속력(속도 선택기 통과)으로 입사한 입자(\(r = \frac{mv}{qB} \propto m/q\))의 반지름 비를 혼동하게 만드는 문항이 단골 출제된다! ② RLC 회로에서 전원 진동수 \(f\)를 바꿀 때 저항·코일·축전기 각 양단 전압 \(V_R, V_L, V_C\)의 대소 변화와 소비 전력 최대 조건(\(f = f_0\))을 반드시 연계 출제한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 빛의 간섭·회절과 도플러 효과 -->
+    <!-- ===================================================================== -->
+    <h1>빛의 간섭·회절과 도플러 효과</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 핵심 연결</span>
+      <ul>
+        <li><strong>고2 물리학 — 파동의 기본 성질과 간섭</strong>: 파동 속력 \(v = f\lambda\), 굴절률 \(n = \frac{c}{v} = \frac{\lambda_0}{\lambda}\) (매질이 바뀌어도 <strong>진동수 \(f\)는 불변</strong>, 속력 \(v\)와 파장 \(\lambda\)만 \(1/n\)배로 변화!). 두 파원의 경로차가 반파장의 짝수배(\(m\lambda\))이면 보강 간섭, 홀수배(\((m+\frac{1}{2})\lambda\))이면 상쇄 간섭.</li>
+        <li><strong>중1 빛과 파동 — 볼록·오목 렌즈의 정성적 상</strong>: 촛불과 볼록 렌즈의 거리에 따라 상이 커지거나 뒤집히던 정성적 관찰을, 본 단원에서 <strong>렌즈 결상 방정식</strong>으로 정량 완성한다.</li>
+      </ul>
+    </div>
+
+    <h2>영의 이중 슬릿 정량 간섭</h2>
+    <p>
+      1801년 토머스 영(T. Young)은 단일 슬릿 \(S_0\)를 통과해 위상이 맞춰진(<strong>결맞음, Coherent</strong>) 단색광을 간격 \(d\)인 두 좁은 슬릿 \(S_1, S_2\)에 비추어 스크린 위에 밝고 어두운 간섭 무늬가 규칙적으로 번갈아 나타남을 보임으로써, 뉴턴의 입자설을 뒤집고 <strong>빛의 파동성</strong>을 정량적으로 증명했습니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>기하 유도 · 이중 슬릿 경로차 \(\Delta r \approx d\frac{x}{L}\)와 무늬 간격 \(\Delta x = \frac{L\lambda}{d}\)</strong>
+      <ol>
+        <li>슬릿 간격 \(d\)에 비해 슬릿과 스크린 사이 거리 \(L\)이 매우 멀 때(\(L \gg d\), 프라운호퍼 근사), \(S_1\)과 \(S_2\)에서 스크린 위의 점 \(P\)(중앙 \(O\)로부터 거리 \(x\))로 향하는 두 광선은 거의 평행하게 각 \(\theta\)를 이루며 진행한다.</li>
+        <li>\(S_1\)에서 광선 \(S_2 P\)에 수선을 내리면 직각삼각형에서 경로차는 \(\Delta r = |S_2 P - S_1 P| \approx d\sin\theta\)이다.</li>
+        <li>각 \(\theta\)가 매우 작을 때(\(\theta \ll 1\;\text{rad}\)), 근사식 \(\sin\theta \approx \tan\theta = \frac{x}{L}\)이 성립하므로:
+          $$\Delta r \approx d\sin\theta \approx d\frac{x}{L}$$
+        </li>
+        <li><strong>보강 간섭(밝은 무늬)</strong>: \(\Delta r = m\lambda \implies x_m = m\frac{L\lambda}{d} \quad (m = 0, \pm 1, \pm 2, \dots)\)</li>
+        <li><strong>상쇄 간섭(어두운 무늬)</strong>: \(\Delta r = \left(m + \frac{1}{2}\right)\lambda \implies x'_m = \left(m + \frac{1}{2}\right)\frac{L\lambda}{d}\)</li>
+        <li>따라서 이웃한 밝은 무늬(또는 어두운 무늬) 사이의 간격은 차수 \(m\)에 무관하게 일정하다:
+          $$\Delta x = x_{m+1} - x_m = \frac{L\lambda}{d}$$
+        </li>
+      </ol>
+    </div>
+
+    <ul>
+      <li><strong>무늬 간격 \(\Delta x = \frac{L\lambda}{d}\)의 변인 통제</strong>: ① 파장 \(\lambda\)가 길수록(빨간색 &gt; 초록색 &gt; 보라색) 무늬 간격이 넓어진다. ② 스크린 거리 \(L\)이 멀수록 넓어진다. ③ 슬릿 간격 \(d\)가 <strong>좁을수록</strong> 넓어진다. ④ 실험 장치 전체를 굴절률 \(n\)인 액체(물 등) 속에 잠그면 빛의 파장이 \(\lambda' = \frac{\lambda}{n}\)으로 짧아지므로 무늬 간격도 <strong>\(\Delta x' = \frac{\Delta x}{n}\)</strong>로 좁아진다!</li>
+      <li><strong>백색광 입사 시 무늬</strong>: 중앙(\(m=0\))은 경로차가 \(0\)이므로 모든 색이 보강 간섭하여 <strong>흰색</strong>으로 빛나고, 바깥쪽(\(m = \pm 1, \pm 2, \dots\))에서는 파장이 짧은 보라색이 안쪽, 파장이 긴 빨간색이 바깥쪽에 놓이는 무지개 스펙트럼이 펼쳐진다.</li>
+      <li><strong>심화 연계 — 얇은 막 간섭</strong>: 비눗방울이나 물 위 기름막, 카메라 렌즈의 무반사(AR) 코팅(두께 \(t = \frac{\lambda}{4n}\))은 윗면과 아랫면에서 반사된 두 빛의 광경로차 \(2nt\)와 굴절률이 큰 매질 경계에서의 <strong>고정단 반사 위상 반전(\(\pi\), 반파장 \(\frac{\lambda}{2}\) 추가)</strong>을 함께 고려해 보강·상쇄를 판별한다.</li>
+    </ul>
+
+    <h2>단일 슬릿 회절과 회절 격자</h2>
+    <p>
+      파동이 좁은 틈이나 장애물 모서리를 지나면서 기하학적 그림자 영역으로 휘어져 퍼지는 현상을 <strong>회절(Diffraction)</strong>이라 합니다.
+      하위헌스 원리에 따라 폭 \(a\)인 <strong>단일 슬릿(Single Slit)</strong> 내부의 모든 점이 2차 파원으로 작용하여 서로 간섭을 일으키며, 이것이 실제 이중 슬릿 간섭 무늬 전체의 밝기 포락선(Envelope)을 결정합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 단일 슬릿 회절과 회절 격자</strong>
+      <ul>
+        <li><strong>단일 슬릿 회절의 어두운 무늬(상쇄) 조건</strong> (슬릿 폭 \(a\)):
+          $$a\sin\theta = m\lambda \quad (m = \pm 1, \pm 2, \pm 3, \dots \;\; \text{※ } m = 0\text{ 제외!})$$
+          <ul>
+            <li>슬릿 폭 \(a\)를 반으로 나누어 위쪽 점과 아래쪽 점(\(\frac{a}{2}\) 간격)이 짝을 지어 \(\frac{a}{2}\sin\theta = \frac{\lambda}{2}\)로 상쇄될 때 첫 번째 어두운 무늬(\(m=\pm 1\))가 생긴다!</li>
+            <li><strong>중앙 밝은 무늬의 폭</strong>: 첫 번째 어두운 무늬 \(x_1 = +\frac{L\lambda}{a}\)와 \(x_{-1} = -\frac{L\lambda}{a}\) 사이의 거리이므로
+              $$W_0 = \frac{2L\lambda}{a}$$
+              으로, 옆의 밝은 무늬 폭(\(\frac{L\lambda}{a}\))보다 정확히 <strong>2배 넓고</strong> 빛 에너지의 대부분이 중앙에 집중된다!</li>
+            <li>슬릿 폭 \(a\)가 좁을수록 회절이 심해져 중앙 밝은 무늬 폭 \(W_0\)가 넓어진다.</li>
+          </ul>
+        </li>
+        <li><strong>회절 격자(Diffraction Grating)의 밝은 무늬(주극대) 조건</strong> (격자 상수 \(d = \frac{1}{N}\), 단위 길이당 슬릿 수 \(N\)):
+          $$d\sin\theta = m\lambda \quad (m = 0, \pm 1, \pm 2, \dots)$$
+          ※ 이중 슬릿의 보강 조건과 식은 같지만, 수천 개의 슬릿에서 나온 파동이 동시에 간섭하므로 조건에서 아주 조금만 벗어나도 완전히 상쇄된다! 결과적으로 <strong>극도로 날카롭고 밝은 선 무늬</strong>가 형성되어 분광기(Spectrometer)로 별빛이나 기체 방전관의 파장을 정밀 측정하는 데 쓰인다.</li>
+        <li><strong>심화 — 광학 기기의 레일리 분해능 한계</strong>: 지름 \(D\)인 원형 구경(망원경·동공)을 통과한 빛의 회절 때문에 두 별을 구별할 수 있는 최소 각분해능은 \(\theta_{\min} = 1.22\frac{\lambda}{D}\)이다(구경 \(D\)가 크고 파장 \(\lambda\)가 짧을수록 분해능 우수!).</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>이중 슬릿 간섭 vs 단일 슬릿 회절 vs 회절 격자 3종 완벽 대조표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>영의 이중 슬릿</th>
+          <th>단일 슬릿 회절</th>
+          <th>회절 격자 (\(N\)개 다중 슬릿)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>핵심 기하 변수</strong></td>
+          <td>두 슬릿 사이 간격 \(d\)</td>
+          <td>한 슬릿의 폭 \(a\)</td>
+          <td>격자 상수 \(d\) (이웃 슬릿 간격)</td>
+        </tr>
+        <tr>
+          <td><strong>\(m\lambda\) 공식의 의미</strong></td>
+          <td>\(d\sin\theta = m\lambda\) ⇒ <strong>밝은 무늬(보강)</strong></td>
+          <td>\(a\sin\theta = m\lambda\) (\(m\neq 0\)) ⇒ <strong>어두운 무늬(상쇄!)</strong></td>
+          <td>\(d\sin\theta = m\lambda\) ⇒ <strong>매우 날카로운 밝은 선(주극대)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>중앙 밝은 무늬 폭</strong></td>
+          <td>옆 무늬와 동일 (\(\Delta x = \frac{L\lambda}{d}\))</td>
+          <td>옆 무늬의 <strong>2배</strong> (\(W_0 = \frac{2L\lambda}{a}\))</td>
+          <td>극도로 좁고 선명한 선(슬릿 수 \(N\uparrow \Rightarrow\) 선폭\(\downarrow\))</td>
+        </tr>
+        <tr>
+          <td><strong>대표 활용</strong></td>
+          <td>빛의 파동성 증명, 파장 측정</td>
+          <td>회절 한계, 불확정성 원리 사고실험</td>
+          <td>고정밀 분광기(원자 선스펙트럼·CD/DVD 무지개 반사)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>렌즈의 결상 방정식과 배율</h2>
+    <p>
+      렌즈는 빛의 굴절을 이용해 물체의 광선을 모으거나(볼록 렌즈) 퍼뜨려(오목 렌즈) 상(Image)을 맺는 광학 기기의 핵심입니다.
+      얇은 렌즈에서 광축에 가까운 근축 광선의 3대 작도 원리(① 광축에 평행한 빛 → 초점 통과, ② 렌즈 중심 통과 빛 → 직진, ③ 초점 통과 빛 → 광축에 평행)를 닮은 삼각형에 적용하면 모든 결상 위치와 크기를 정확히 예측하는 <strong>렌즈 방정식</strong>을 얻습니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>기하 유도 · 얇은 볼록 렌즈의 결상 방정식 \(\frac{1}{a} + \frac{1}{b} = \frac{1}{f}\)</strong>
+      <ol>
+        <li>높이 \(h\)인 물체가 렌즈 중심 \(O\)에서 거리 \(a\)에 놓여 있고, 반대편 거리 \(b\)에 높이 \(h'\)인 도립 실상이 맺혔다고 하자(초점 거리 \(f\)).</li>
+        <li>렌즈 중심 \(O\)를 지나는 직진 광선이 만드는 두 직각삼각형의 닮음에서:
+          $$\frac{h'}{h} = \frac{b}{a} \quad \cdots \text{(① 배율 식)}$$
+        </li>
+        <li>광축에 평행하게 입사해 뒤쪽 초점 \(F\)를 지나는 광선이 만드는 두 직각삼각형의 닮음에서:
+          $$\frac{h'}{h} = \frac{b - f}{f} \quad \cdots \text{(②)}$$
+        </li>
+        <li>①과 ②를 등치하면 \(\frac{b}{a} = \frac{b - f}{f} = \frac{b}{f} - 1\). 양변을 \(b\)로 나누고 정리하면:
+          $$\frac{1}{a} + \frac{1}{b} = \frac{1}{f}$$
+        </li>
+      </ol>
+    </div>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 얇은 렌즈의 결상 방정식, 배율 및 부호 규약</strong>
+      $$\frac{1}{a} + \frac{1}{b} = \frac{1}{f}, \qquad \text{배율 } m = \left|\frac{b}{a}\right| = \frac{h'}{h} \quad \left(\text{부호 포함 횡배율: } M = -\frac{b}{a}\right)$$
+      <ul>
+        <li><strong>물체 거리 \(a\)</strong>: 실물체이면 항상 <strong>\(a &gt; 0\)</strong>.</li>
+        <li><strong>초점 거리 \(f\)</strong>: <strong>볼록 렌즈(수렴) \(f &gt; 0\)</strong>, <strong>오목 렌즈(발산) \(f &lt; 0\)</strong>.</li>
+        <li><strong>상 거리 \(b\)</strong>: <strong>실상(\(b &gt; 0\))</strong> — 렌즈 반대편에 실제로 빛이 모여 스크린에 맺힘(도립, \(M &lt; 0\)); <strong>허상(\(b &lt; 0\))</strong> — 물체와 같은 쪽에서 빛이 퍼져 나오는 것처럼 보임(정립, \(M &gt; 0\), 스크린 투영 불가).</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>렌즈 종류 및 물체 위치(\(a\))에 따른 상의 위치(\(b\))·배율(\(m\))·종류 총정리</caption>
+      <thead>
+        <tr>
+          <th>렌즈 종류</th>
+          <th>물체 위치 \(a\)</th>
+          <th>상 위치 \(b\)</th>
+          <th>배율 \(m = |b/a|\)</th>
+          <th>상의 특징 및 대표 활용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="5"><strong>볼록 렌즈<br>(\(f &gt; 0\))</strong></td>
+          <td>\(a &gt; 2f\)</td>
+          <td>\(f &lt; b &lt; 2f\) (\(b &gt; 0\))</td>
+          <td>\(m &lt; 1\) (축소)</td>
+          <td><strong>축소 도립 실상</strong> (카메라, 사람의 눈)</td>
+        </tr>
+        <tr>
+          <td>\(a = 2f\)</td>
+          <td>\(b = 2f\) (\(b &gt; 0\))</td>
+          <td>\(m = 1\) (등배)</td>
+          <td><strong>같은 크기 도립 실상</strong> (1:1 복사기)</td>
+        </tr>
+        <tr>
+          <td>\(f &lt; a &lt; 2f\)</td>
+          <td>\(b &gt; 2f\) (\(b &gt; 0\))</td>
+          <td>\(m &gt; 1\) (확대)</td>
+          <td><strong>확대 도립 실상</strong> (빔프로젝터, 현미경 대물렌즈)</td>
+        </tr>
+        <tr>
+          <td>\(a = f\)</td>
+          <td>\(b \to \infty\)</td>
+          <td>상 안 맺힘</td>
+          <td>평행 광선 출사 (탐조등, 손전등)</td>
+        </tr>
+        <tr>
+          <td>\(0 &lt; a &lt; f\)</td>
+          <td>\(b &lt; 0\) (\(|b| &gt; a\))</td>
+          <td>\(m &gt; 1\) (확대)</td>
+          <td><strong>확대 정립 허상</strong> (돋보기, 현미경 접안렌즈, 원시 안경)</td>
+        </tr>
+        <tr>
+          <td><strong>오목 렌즈<br>(\(f &lt; 0\))</strong></td>
+          <td>모든 위치 (\(a &gt; 0\))</td>
+          <td>\(-|f| &lt; b &lt; 0\)</td>
+          <td>\(m &lt; 1\) (항상 축소)</td>
+          <td><strong>축소 정립 허상</strong> (근시 교정 안경, 현관문 투시경)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>파동의 도플러 효과(음원 이동 vs 관측자 이동)</h2>
+    <p>
+      구급차가 사이렌을 울리며 나에게 다가올 때는 높은 음으로 들리다가, 나를 스쳐 멀어지는 순간 갑자기 낮은 음으로 뚝 떨어집니다.
+      파원(음원)이나 관측자가 움직일 때 관측되는 진동수가 변하는 현상을 <strong>도플러 효과(Doppler Effect)</strong>라 합니다.
+      핵심은 <strong>음원이 움직일 때와 관측자가 움직일 때의 물리적 메커니즘이 서로 다르다</strong>는 점입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 음파의 도플러 효과와 빛의 도플러 효과</strong>
+      <ul>
+        <li><strong>① 음원이 속력 \(v_s\)로 이동 (관측자 정지, 매질 속 음속 \(v\))</strong>: 음원이 1주기 \(T_0 = 1/f_0\) 동안 거리 \(v_s T_0\)만큼 따라붙거나 멀어지므로 <strong>공기 중 파장 \(\lambda\) 자체가 변화</strong>한다! (음속 \(v\)는 매질 고유의 값이므로 불변!)
+          $$\lambda' = \frac{v \mp v_s}{f_0} \implies f = \frac{v}{\lambda'} = \frac{v}{v \mp v_s}f_0 \quad (\text{접근: } -,\; \text{후퇴: } +)$$
+        </li>
+        <li><strong>② 관측자가 속력 \(v_o\)로 이동 (음원 정지)</strong>: 공기 중 파장 \(\lambda_0 = \frac{v}{f_0}\)는 변하지 않지만, 관측자가 파면을 가로지르는 <strong>상대 속력이 \(v' = v \pm v_o\)로 변화</strong>한다!
+          $$f = \frac{v \pm v_o}{\lambda_0} = \frac{v \pm v_o}{v}f_0 \quad (\text{접근: } +,\; \text{후퇴: } -)$$
+        </li>
+        <li><strong>음파 도플러 통합 공식</strong>:
+          $$f = \frac{v \pm v_o}{v \mp v_s}f_0$$
+          ※ <strong>실수 0 부호 규칙</strong>: 분자 = 관측자(\(o\)), 분모 = 음원(\(s\)). <strong>"서로 가까워지는 방향이면 진동수 증가(분자 +, 분모 −), 멀어지는 방향이면 진동수 감소(분자 −, 분모 +)!"</strong>
+        </li>
+        <li><strong>빛(전자기파)의 도플러 효과</strong>: 빛은 매질이 없고 진공 광속 \(c\)가 관측자 운동에 무관하므로 오직 <strong>상대 속력 \(u\)</strong>에만 의존한다(상대론적 대칭성!). \(u \ll c\)일 때:
+          $$f = f_0\sqrt{\frac{c \pm u}{c \mp u}} \approx f_0\left(1 \pm \frac{u}{c}\right) \implies \frac{\Delta \lambda}{\lambda_0} = \frac{\lambda - \lambda_0}{\lambda_0} \approx \frac{u}{c}$$
+          (멀어짐 → 파장 증가: <strong>적색편이</strong>, 가까워짐 → 파장 감소: <strong>청색편이</strong>! 은하 후퇴·허블-르메트르 법칙·외계행성 탐사·과속 단속 레이더·도플러 초음파 혈류계의 원리)
+        </li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>도플러 효과 3가지 상황의 물리량 변화 완벽 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>매질 속 파동 속력</th>
+          <th>매질 속 파장 \(\lambda\)</th>
+          <th>관측 진동수 \(f\)</th>
+          <th>특이 현상 및 비대칭성</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>음원 이동 (\(v_s\))</strong></td>
+          <td>불변 (\(v\))</td>
+          <td><strong>변함</strong> (\(\lambda' = \frac{v \mp v_s}{f_0}\))</td>
+          <td>\(\frac{v}{v \mp v_s}f_0\)</td>
+          <td>\(v_s \ge v\) (초음속) 시 파면 중첩 → <strong>충격파(소닉 붐·마하콘)</strong>!</td>
+        </tr>
+        <tr>
+          <td><strong>관측자 이동 (\(v_o\))</strong></td>
+          <td>상대 속력 변함 (\(v \pm v_o\))</td>
+          <td><strong>불변</strong> (\(\lambda_0 = \frac{v}{f_0}\))</td>
+          <td>\(\frac{v \pm v_o}{v}f_0\)</td>
+          <td>같은 속력 \(u\)로 접근해도 \(\frac{v}{v-u} &gt; \frac{v+u}{v}\) ⇒ <strong>음원 접근이 더 높은 음!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>빛의 도플러 (\(u\))</strong></td>
+          <td>항상 <strong>\(c\) 불변</strong></td>
+          <td>관측 파장 변함 (\(\frac{\Delta\lambda}{\lambda_0} \approx \frac{u}{c}\))</td>
+          <td>\(f_0\sqrt{\frac{c\pm u}{c\mp u}}\)</td>
+          <td>매질 없음 → 광원 이동과 관측자 이동이 <strong>완벽히 대칭(구별 불가)!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>최빈출 오개념 경고 · 파동광학·렌즈·도플러 단골 함정 3선</strong>
+      <ul>
+        <li><strong>오개념 1: "단일 슬릿에서 \(a\sin\theta = m\lambda\)는 밝은 무늬 조건이다"</strong> → <strong>거짓!</strong> 이중 슬릿(\(d\sin\theta = m\lambda\))과 회절 격자에서는 <strong>밝은 무늬(보강)</strong>이지만, <strong>단일 슬릿에서는 어두운 무늬(상쇄)</strong> 조건이다! 시험 직전 반드시 한 번 더 확인해야 할 최고 빈도 함정이다.</li>
+        <li><strong>오개념 2: "볼록 렌즈의 위쪽 절반을 검은 종이로 가리면 스크린에 맺힌 상의 절반이 잘려 안 보인다"</strong> → <strong>거짓!</strong> 물체의 모든 점에서 나온 광선은 렌즈의 <em>전 면적</em>을 통과해 상의 한 점에 모인다. 따라서 렌즈 절반을 가려도 <strong>온전한 전체 상이 그대로 유지되며, 통과하는 빛의 양이 줄어 상의 밝기만 절반으로 어두워진다!</strong></li>
+        <li><strong>오개념 3: "음원이 다가올수록 점점 더 높은 음으로 계속 올라간다"</strong> → <strong>거짓!</strong> 음원이 <strong>일정한 속력 \(v_s\)</strong>로 직선 접근하는 동안 관측되는 진동수 \(f = \frac{v}{v-v_s}f_0\)는 <strong>원래보다 높은 일정한 음높이</strong>를 유지한다(가까워져 커지는 것은 진동수가 아니라 소리의 <em>세기(진폭)</em>이다!). 다만 바로 옆을 스쳐 지나갈 때 시선 방향 속도 성분 \(v_s\cos\theta\)가 \(+v_s\)에서 \(-v_s\)로 급변하며 음높이가 뚝 떨어진다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>정량 예제 · (1) 이중 슬릿 &amp; 볼록 렌즈 · (2) 도플러 효과</strong>
+      <p>
+        <strong>[문제 1]</strong> 슬릿 간격 \(d = 0.20\;\text{mm}\), 스크린 거리 \(L = 2.0\;\text{m}\)인 영의 이중 슬릿에 단색광을 비추었더니 이웃한 밝은 무늬 간격이 \(\Delta x = 6.0\;\text{mm}\)였다. (a) 빛의 파장 \(\lambda\)를 구하고, (b) 이 장치를 굴절률 \(n = 1.5\)인 액체에 담갔을 때 무늬 간격을 구하라. (c) 초점 거리 \(f = 20\;\text{cm}\)인 볼록 렌즈 앞 \(a = 15\;\text{cm}\)에 놓인 물체의 상 위치 \(b\), 배율, 상의 종류를 구하라.<br>
+        <strong>[문제 2]</strong> 공기 중 음속이 \(v = 340\;\text{m/s}\)일 때, \(f_0 = 640\;\text{Hz}\) 사이렌을 울리며 \(v_s = 20\;\text{m/s}\)로 달리는 구급차를 향해 \(v_o = 10\;\text{m/s}\)로 마주 오는 자전거 운전자가 듣는 진동수와, 서로 스쳐 멀어질 때 듣는 진동수를 구하라.
+      </p>
+      <p><strong>풀이:</strong></p>
+      <ol>
+        <li><strong>[문제 1]</strong>
+          <ul>
+            <li>(a) \(\Delta x = \frac{L\lambda}{d} \implies \lambda = \frac{d \cdot \Delta x}{L} = \frac{(2.0 \times 10^{-4}\;\text{m})(6.0 \times 10^{-3}\;\text{m})}{2.0\;\text{m}} = 6.0 \times 10^{-7}\;\text{m} = \mathbf{600\;\text{nm}}\) (주황색 빛).</li>
+            <li>(b) 굴절률 \(n = 1.5\) 액체 속에서는 \(\lambda' = \lambda/1.5\)이므로 \(\Delta x' = \frac{\Delta x}{n} = \frac{6.0\;\text{mm}}{1.5} = \mathbf{4.0\;\text{mm}}\).</li>
+            <li>(c) \(\frac{1}{15} + \frac{1}{b} = \frac{1}{20} \implies \frac{1}{b} = \frac{1}{20} - \frac{1}{15} = \frac{3 - 4}{60} = -\frac{1}{60} \implies \mathbf{b = -60\;\text{cm}}\).
+              \(b &lt; 0\)이므로 물체와 같은 쪽 \(60\;\text{cm}\) 거리에 맺히는 <strong>허상</strong>, 배율 \(m = \left|\frac{-60}{15}\right| = \mathbf{4}\)배의 <strong>확대 정립 허상</strong>(돋보기 상태!).</li>
+          </ul>
+        </li>
+        <li><strong>[문제 2]</strong>
+          <ul>
+            <li>마주 보고 접근할 때(둘 다 진동수 ↑ 방향: 분자 +, 분모 −):
+              $$f_{\text{접근}} = \frac{v + v_o}{v - v_s}f_0 = \frac{340 + 10}{340 - 20} \times 640 = \frac{350}{320} \times 640 = \mathbf{700\;\text{Hz}}$$
+            </li>
+            <li>스쳐 지나 멀어질 때(둘 다 진동수 ↓ 방향: 분자 −, 분모 +):
+              $$f_{\text{후퇴}} = \frac{v - v_o}{v + v_s}f_0 = \frac{340 - 10}{340 + 20} \times 640 = \frac{330}{360} \times 640 = \mathbf{586.7\;\text{Hz}}$$
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 빛의 간섭·회절 구별, 렌즈 부호 규약 및 도플러 비대칭성 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "레이저 포인터 빛을 머리카락 한 올에 쏘았더니, 머리카락 그림자가 생기는 대신 벽에 가로로 길게 점선 무늬가 펼쳐졌다! 빛이 직진만 한다면 불가능한 이 무늬는 왜 생겼을까?" ② "볼록 렌즈 하나로 멀리 있는 풍경은 거꾸로 축소해 찍고(카메라), 가까이 있는 글씨는 똑바로 확대해서 본다(돋보기). 같은 렌즈인데 어느 선을 넘어가면 세상이 뒤집힐까?" ③ "기차가 100 km/h로 내게 다가올 때와 내가 100 km/h로 정지한 기차에 다가갈 때, 상대 속력은 똑같은데 왜 사이렌 소리의 높낮이가 미세하게 다를까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>이중 슬릿(\(d\))과 단일 슬릿(\(a\)) 조건 혼동</em> → 두 식을 나란히 적어 놓고 <strong>"이중 슬릿의 \(m=0\)은 중앙 밝은 무늬(보강식), 단일 슬릿은 \(m=0\)이 빠져 있으니 어두운 무늬(상쇄식)!"</strong>으로 조건의 \(m\) 범위를 통해 즉각 구별시킨다. ② <em>렌즈 공식에서 오목 렌즈의 \(f\)에 양수를 대입하거나 \(b &lt; 0\)의 의미를 모름</em> → \(f\)의 부호는 렌즈의 성질(볼록 +, 오목 −), \(b\)의 부호는 상의 정체(실상 +, 허상 −)로 명확히 코드화하고, 부호 규약을 10초 안에 검증하는 법("오목 렌즈는 \(\frac{1}{b} = \frac{1}{f} - \frac{1}{a}\)에서 둘 다 음수이므로 \(b\)는 무조건 음수 → 100% 허상!")을 알려 준다. ③ <em>도플러 효과에서 음원 이동 시 음속이 \(v + v_s\)로 빨라진다고 오해</em> → "총알은 달리는 차에서 쏘면 빨라지지만, 파동의 속력은 <strong>오직 매질(공기)의 성질</strong>로만 결정된다!"고 입자 vs 파동의 결정적 차이를 각인시킨다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>레이저 + 회절 격자 / 샤프심·머리카락 회절 교실 실험(3분)</strong>: 저렴한 적색·녹색 레이저 포인터와 회절 격자 필름(또는 CD 표면)을 비추어 빨강과 초록 중 파장이 긴 빨강 무늬 간격이 더 넓음을 즉석에서 검증시킨다. ② <strong>볼록 렌즈 절반 가리기 시연</strong>: 촛불(또는 스마트폰 화면)의 도립 실상을 스크린에 맺어 놓은 뒤, 학생들에게 "위쪽 반을 종이로 가리면 어떻게 될까?" 예측 투표(대부분 "위쪽이 잘린다" 선택) 후 실제로 가려 전체 상이 어두워지기만 하는 인지 갈등으로 깊은 이해를 유도한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 본 단원의 단일 슬릿 회절 폭 \(a\sin\theta = \lambda\)는 곧바로 4단원의 <strong>하이젠베르크 불확정성 원리(\(\Delta y \Delta p_y \ge \hbar/2\))</strong>를 도출하는 결정적 사고실험 도구가 되며, 파동의 중첩·간섭 원리는 5단원의 <strong>양자 컴퓨터 간섭 알고리즘(정답 진폭 보강·오답 진폭 상쇄)</strong>으로 그대로 계승된다!</li>
+        <li><strong>수업·평가 주의점</strong>: 내신에서는 ① 이중 슬릿 한쪽 앞에 굴절률 \(n\), 두께 \(t\)인 얇은 유리판을 끼울 때 중앙 밝은 무늬가 <strong>유리판을 낀 쪽으로 이동</strong>하는 심화 원리(광경로차 \((n-1)t\) 추가), ② 물체와 스크린 사이 거리 \(D\)가 고정일 때 볼록 렌즈를 이동시켜 선명한 상을 두 번 맺는 <strong>베셀법(\(D &gt; 4f\), \(m_1 m_2 = 1\))</strong>, ③ 벽에 반사되어 돌아오는 도플러 효과(벽을 1차 관측자이자 2차 음원으로 2단계 계산!)가 고난도 단골 유형이다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 양자역학의 기초와 불확정성 원리 -->
+    <!-- ===================================================================== -->
+    <h1>양자역학의 기초와 불확정성 원리</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 핵심 연결</span>
+      <ul>
+        <li><strong>고2 물리학 — 광전 효과와 물질파</strong>: 아인슈타인의 광양자설 \(E = hf = \frac{hc}{\lambda}\) (플랑크 상수 \(h = 6.626 \times 10^{-34}\;\text{J}\cdot\text{s}\), 환산 플랑크 상수 \(\hbar = \frac{h}{2\pi} \approx 1.055 \times 10^{-34}\;\text{J}\cdot\text{s}\)), 광전자 최대 운동에너지 \(E_{k,\max} = hf - W\), 드브로이 물질파 파장 \(\lambda = \frac{h}{p} = \frac{h}{mv}\).</li>
+        <li><strong>고2 물리학 — 보어 원자 모형</strong>: 수소 원자 에너지 준위 \(E_n = -\frac{13.6}{n^2}\;\text{eV}\) (정상파 조건 \(2\pi r = n\lambda\)로 설명했으나, 왜 원형 궤도를 돌며 전자기파를 내지 않는지·다전자 원자를 어떻게 설명할지는 한계가 있었다 → 슈뢰딩거 양자역학으로 도약!).</li>
+      </ul>
+    </div>
+
+    <h2>플랑크의 흑체복사와 콤프턴 산란(광자의 운동량)</h2>
+    <p>
+      19세기 말 물리학자들은 뜨거운 물체가 방출하는 열복사 스펙트럼인 <strong>흑체복사(Blackbody radiation)</strong>를 고전 전자기학과 통계역학으로 계산했다가 충격적인 모순에 부딪혔습니다.
+      레일리-진스 법칙에 따르면 파장이 짧은 자외선 영역으로 갈수록 복사 세기가 \(\lambda^{-4}\)에 비례해 무한대로 발산하는 <strong>자외선 파탄(Ultraviolet catastrophe)</strong>이 예측되었으나, 실제 실험에서는 짧은 파장에서 세기가 \(0\)으로 급격히 떨어졌기 때문입니다.
+    </p>
+    <p>
+      1900년 막스 플랑크(M. Planck)는 흑체 벽면 진동자의 에너지가 연속적인 값을 가질 수 없고 오직 진동수 \(f\)에 비례하는 최소 단위(\(hf\))의 정수배로만 띄엄띄엄 존재한다는 <strong>에너지 양자화 가설(\(E_n = nhf\))</strong>을 제시하여 흑체복사 곡선을 완벽히 설명했고, 이것이 양자역학의 탄생을 알리는 첫 신호탄이 되었습니다.
+      이어 아인슈타인(1905)은 빛 자체가 에너지 \(E = hf\)를 가진 입자(<strong>광자, Photon</strong>)라고 제안해 광전 효과를 설명했으나, 당시 많은 물리학자들은 여전히 빛이 '운동량까지 지닌 진짜 입자'라는 사실을 의심했습니다.
+      그 의심을 완전히 종식시킨 결정적 실험이 바로 1923년 아서 콤프턴(A. Compton)의 <strong>콤프턴 산란(Compton Scattering)</strong>입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 원리 유도 · 광자의 운동량 \(p = \frac{h}{\lambda}\)와 콤프턴 산란 공식</strong>
+      <ol>
+        <li>특수상대성 이론의 에너지-운동량 관계식 \(E^2 = (pc)^2 + (m_0 c^2)^2\)에서 정지 질량이 \(m_0 = 0\)인 광자는 에너지와 운동량이 \(E = pc\)로 연결된다.</li>
+        <li>여기에 플랑크-아인슈타인 식 \(E = hf = \frac{hc}{\lambda}\)를 대입하면 <strong>광자 1개의 운동량</strong>을 얻는다:
+          $$p = \frac{E}{c} = \frac{hf}{c} = \frac{h}{\lambda}$$
+        </li>
+        <li>파장 \(\lambda\)인 X선 광자가 정지한 자유 전자(질량 \(m_e\))와 당구공처럼 <strong>완전 탄성 충돌</strong>하여 각 \(\theta\)로 산란되었다고 하자.</li>
+        <li>고전 전자기파 이론이라면 전자 진동수가 입사 파동과 같아 산란파의 파장 \(\lambda' = \lambda\)여야 하지만, 광자-전자 충돌에서는 광자가 에너지와 운동량 일부를 반동 전자에 넘겨주므로 산란 광자의 에너지가 줄고 파장이 길어진다(\(\lambda' &gt; \lambda\)).</li>
+        <li>상대론적 에너지 보존(\(hc/\lambda + m_e c^2 = hc/\lambda' + \sqrt{p_e^2 c^2 + m_e^2 c^4}\))과 2차원 운동량 보존(\(\vec{p}_{\gamma} = \vec{p}'_{\gamma} + \vec{p}_e\))을 연립해 \(p_e\)를 소거하면 <strong>콤프턴 파장 이동 공식</strong>이 정확히 도출된다:
+          $$\Delta \lambda = \lambda' - \lambda = \frac{h}{m_e c}(1 - \cos\theta) = \lambda_C (1 - \cos\theta)$$
+        </li>
+      </ol>
+    </div>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 콤프턴 파장과 산란각에 따른 파장 변화</strong>
+      $$\Delta\lambda = \lambda' - \lambda = \lambda_C (1 - \cos\theta), \qquad \lambda_C = \frac{h}{m_e c} \approx 2.426 \times 10^{-12}\;\text{m} = 0.00243\;\text{nm}$$
+      <ul>
+        <li><strong>입사 파장 \(\lambda\)나 표적 물질의 종류와 무관</strong>하게 오직 산란각 \(\theta\)만으로 \(\Delta\lambda\)가 결정된다!</li>
+        <li>\(\theta = 0^\circ\)(직진) → \(\Delta\lambda = 0\); \(\theta = 90^\circ\) → \(\Delta\lambda = \lambda_C\); \(\theta = 180^\circ\)(정면 역산란) → <strong>최대 이동 \(\Delta\lambda_{\max} = 2\lambda_C \approx 0.00485\;\text{nm}\)</strong> (반동 전자의 운동에너지 최대!).</li>
+        <li><strong>왜 가시광선에서는 콤프턴 효과를 관찰하기 어렵고 X선을 쓰는가?</strong> 가시광선(\(\lambda \approx 500\;\text{nm}\))에 비해 \(\lambda_C \approx 0.00243\;\text{nm}\)는 약 \(0.0005\%\)에 불과해 검출 불가하지만, X선(\(\lambda \approx 0.05\text{–}0.1\;\text{nm}\))에서는 변화율이 수 \(\%\)에 달해 뚜렷이 측정된다!</li>
+      </ul>
+    </div>
+
+    <h2>하이젠베르크 불확정성 원리</h2>
+    <p>
+      고전 뉴턴 역학에서는 어떤 입자의 현재 위치 \(x\)와 운동량 \(p_x\)를 동시에 무한한 정밀도로 알면, 뉴턴 운동방정식을 풀어 과거와 미래의 모든 궤적을 100% 결정할 수 있다고 믿었습니다.
+      그러나 1927년 베르너 하이젠베르크(W. Heisenberg)는 물질이 파동성(드브로이 물질파)을 지니는 이상, <strong>위치와 운동량을 동시에 임의로 정확하게 결정하는 것은 원리적으로 불가능</strong>하다는 <strong>불확정성 원리(Uncertainty Principle)</strong>를 밝혀냈습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 하이젠베르크 불확정성 원리 2종</strong>
+      <ul>
+        <li><strong>위치-운동량 불확정성 원리</strong> (같은 좌표 성분끼리 짝을 이룸!):
+          $$\Delta x \, \Delta p_x \ge \frac{\hbar}{2} \qquad \left(\frac{\hbar}{2} = \frac{h}{4\pi} \approx 5.27 \times 10^{-35}\;\text{J}\cdot\text{s}\right)$$
+          ※ 위치의 불확정성 \(\Delta x\)를 작게 좁힐수록 운동량의 불확정성 \(\Delta p_x\)는 필연적으로 커진다! (단, 서로 다른 축인 \(\Delta x\)와 \(\Delta p_y\)는 동시에 정확히 측정 가능.)
+        </li>
+        <li><strong>에너지-시간 불확정성 원리</strong>:
+          $$\Delta E \, \Delta t \ge \frac{\hbar}{2}$$
+          ※ 어떤 양자 상태가 지속되는 수명(\(\Delta t\))이 짧을수록 그 상태의 에너지 폭(\(\Delta E\))이 넓어진다! (들뜬 원자의 스펙트럼 자연 선폭, 불안정 소립자의 질량 폭, 진공 양자 요동의 물리적 근원)
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>사고실험 직관 · 단일 슬릿 전자 회절과 파동 다발(Wave Packet)</strong>
+      <ol>
+        <li><strong>단일 슬릿 회절 사고실험</strong>: \(x\)축을 따라 운동량 \(p\)로 진행하는 전자(물질파 \(\lambda = h/p\))를 \(y\)축 폭이 \(a\)인 좁은 단일 슬릿에 통과시키자. 전자가 슬릿을 지나는 순간 \(y\)방향 위치의 불확정성은 \(\Delta y \approx a\)로 제한된다.</li>
+        <li>그런데 슬릿을 통과한 전자파는 회절을 일으켜, 대부분이 첫 번째 어두운 무늬(\(a\sin\theta = \lambda\)) 사이의 각도 범위 \((-\theta, +\theta)\)로 퍼져 나간다.</li>
+        <li>따라서 전자가 회절로 인해 새로 얻게 된 \(y\)방향 운동량의 퍼짐은 \(\Delta p_y \approx p\sin\theta = \frac{h}{\lambda}\cdot\frac{\lambda}{a} = \frac{h}{a}\)이다!</li>
+        <li>두 불확정성을 곱하면 슬릿 폭 \(a\)가 완벽히 약분되며:
+          $$\Delta y \, \Delta p_y \approx a \cdot \frac{h}{a} = h &gt; \frac{\hbar}{2}$$
+          슬릿 폭 \(a\)를 좁혀 위치를 정밀하게 알수록(\(\Delta y \downarrow\)), 회절각이 넓어져 운동량이 더 사방으로 퍼진다(\(\Delta p_y \uparrow\))!
+        </li>
+        <li><strong>파동 다발(푸리에 합성) 관점</strong>: 단일 파장 \(\lambda\)의 순수 사인파는 운동량 \(p = h/\lambda\)이 완벽히 확정(\(\Delta p = 0\))되지만 우주 끝에서 끝까지 퍼져 있어 위치를 전혀 알 수 없다(\(\Delta x = \infty\)). 반대로 입자를 좁은 공간 \(\Delta x\)에 가둔 국소 파동 다발을 만들려면 수많은 파장(운동량)의 파동을 중첩해야 하므로 \(\Delta p\)가 본질적으로 커진다!</li>
+      </ol>
+    </div>
+
+    <ul>
+      <li><strong>왜 원자는 붕괴하지 않는가?</strong> 고전 전자기학에서는 원자핵 주위를 도는 전자가 전자기파를 내고 \(10^{-11}\)초 만에 핵으로 추락해야 하지만, 전자가 핵 크기(\(\Delta x \sim 10^{-15}\;\text{m}\))로 갇히면 불확정성 원리에 의해 운동량 \(\Delta p \sim \hbar/\Delta x\)와 운동에너지가 수백 \(\text{MeV}\)로 폭증해 전기 인력을 압도한다! 따라서 전자는 운동에너지 증가와 전기 퍼텐셜 에너지 감소가 균형을 이루는 최소 에너지 반지름(보어 반지름 \(r_1 \approx 0.053\;\text{nm}\))에서 안정된 바닥상태를 유지한다.</li>
+      <li><strong>왜 야구공에서는 불확정성을 느끼지 못하는가?</strong> \(\hbar \sim 10^{-34}\;\text{J}\cdot\text{s}\)가 거시 질량(\(m \sim 0.1\;\text{kg}\))에 비해 극도로 작아, 야구공의 위치를 원자 크기(\(10^{-10}\;\text{m}\))로 정해도 속력 불확정성은 \(\Delta v \sim 10^{-24}\;\text{m/s}\)로 측정 불가능할 만큼 0에 가깝다.</li>
+    </ul>
+
+    <h2>슈뢰딩거 방정식, 파동함수와 확률 밀도</h2>
+    <p>
+      1926년 에르빈 슈뢰딩거(E. Schrödinger)는 물질파의 공간·시간적 거동을 기술하는 양자역학의 핵심 운동방정식인 <strong>슈뢰딩거 방정식(Schrödinger Equation)</strong>을 세웠고, 같은 해 막스 보른(M. Born)은 슈뢰딩거의 <strong>파동함수(Wavefunction, \(\psi\))</strong>에 대해 현대 양자역학의 근간이 되는 <strong>확률 해석(Born Rule)</strong>을 제시했습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 · 1차원 시간 무관 슈뢰딩거 방정식과 보른의 확률 해석</strong>
+      <ul>
+        <li><strong>1차원 시간 무관 슈뢰딩거 방정식 (TISE)</strong>: 퍼텐셜 에너지 \(U(x)\) 속에서 총 에너지 \(E\)를 갖는 질량 \(m\)인 입자의 정상 상태 파동함수 \(\psi(x)\)는 다음 미분방정식을 만족한다.
+          $$-\frac{\hbar^2}{2m}\frac{d^2\psi(x)}{dx^2} + U(x)\psi(x) = E\psi(x)$$
+          ※ 고전 에너지 식 \(\frac{p^2}{2m} + U(x) = E\)에 양자 운동량 연산자 \(\hat{p} = -i\hbar\frac{d}{dx}\)를 대응시킨 방정식이다! \(\frac{d^2\psi}{dx^2}\)는 파동함수의 곡률(휘어짐 정도)이므로, 운동에너지 \(K = E - U(x)\)가 클수록 파동함수가 더 짧고 빠르게 진동한다.
+        </li>
+        <li><strong>보른의 확률 해석 (확률 밀도)</strong>: 파동함수 \(\psi(x)\) 자체는 음수나 복소수가 될 수 있어 직접 관측되는 물리량이 아니며, 그 절댓값의 제곱인
+          $$P(x) = |\psi(x)|^2 = \psi^*(x)\psi(x)$$
+          가 위치 \(x\)에서의 <strong>확률 밀도(단위 길이당 입자 발견 확률)</strong>이다! 구간 \([a, b]\)에서 입자를 발견할 확률은:
+          $$\text{Prob}(a \le x \le b) = \int_a^b |\psi(x)|^2 \, dx$$
+        </li>
+        <li><strong>규격화 조건(Normalization)</strong>: 입자는 전 공간 어딘가에는 반드시 존재하므로 전체 확률의 합은 \(1\)이어야 한다.
+          $$\int_{-\infty}^{\infty} |\psi(x)|^2 \, dx = 1$$
+        </li>
+      </ul>
+    </div>
+
+    <h2>무한 퍼텐셜 우물(1차원 상자 속 입자)과 에너지 양자화</h2>
+    <p>
+      양자역학에서 왜 속박된 입자의 에너지가 연속적이지 않고 띄엄띄엄 <strong>양자화(Quantized)</strong>되는지를 가장 명쾌하게 보여 주는 표준 모델이 바로 <strong>1차원 무한 퍼텐셜 우물(상자 속 입자, Particle in a 1D Box)</strong>입니다.
+      질량 \(m\)인 입자가 \(0 &lt; x &lt; L\) 구간에서는 자유롭게 움직이고(\(U(x) = 0\)), 양쪽 벽(\(x \le 0,\; x \ge L\))에서는 퍼텐셜이 무한대(\(U = \infty\))여서 절대 벽 밖으로 나갈 수 없는 상황입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 유도 · 1차원 무한 퍼텐셜 우물의 파동함수와 에너지 준위 \(E_n \propto \frac{n^2}{L^2}\)</strong>
+      <ol>
+        <li>우물 밖(\(x \le 0,\; x \ge L\))에서는 \(U = \infty\)이므로 입자가 존재할 수 없어 \(\psi(x) = 0\)이다.</li>
+        <li>우물 내부(\(0 &lt; x &lt; L\))에서는 \(U(x) = 0\)이므로 슈뢰딩거 방정식이 단진동 방정식 \(\frac{d^2\psi}{dx^2} = -k^2\psi\) (단, \(k = \frac{\sqrt{2mE}}{\hbar}\))가 되며, 일반해는 \(\psi(x) = A\sin(kx) + B\cos(kx)\)이다.</li>
+        <li>파동함수의 연속성에 따른 <strong>경계 조건</strong>을 적용하자:
+          <ul>
+            <li>\(\psi(0) = 0 \implies B = 0 \implies \psi(x) = A\sin(kx)\)</li>
+            <li>\(\psi(L) = 0 \implies A\sin(kL) = 0\). \(A=0\)이면 입자가 없으므로 반드시 <strong>\(kL = n\pi\) (\(n = 1, 2, 3, \dots\))</strong>!</li>
+          </ul>
+          ※ 이는 양끝이 고정된 기타 줄의 정상파 조건(\(L = n\frac{\lambda_n}{2}\))과 수학적으로 100% 동일하다!
+        </li>
+        <li>규격화 조건 \(\int_0^L A^2 \sin^2\left(\frac{n\pi x}{L}\right)dx = A^2 \cdot \frac{L}{2} = 1\)에서 \(A = \sqrt{\frac{2}{L}}\)을 얻고, \(k_n = \frac{n\pi}{L} = \frac{\sqrt{2mE_n}}{\hbar}\)를 \(E_n\)에 대해 풀면:
+          $$\psi_n(x) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right), \qquad E_n = \frac{n^2 \pi^2 \hbar^2}{2mL^2} = \frac{n^2 h^2}{8mL^2} = n^2 E_1 \quad (n = 1, 2, 3, \dots)$$
+        </li>
+      </ol>
+    </div>
+
+    <ul>
+      <li><strong>영점 에너지(Zero-Point Energy, \(E_1 &gt; 0\))</strong>: 양자수 \(n=0\)이면 \(\psi_0(x) \equiv 0\)으로 입자 자체가 사라지므로 허용되지 않는다! 따라서 우물 속 입자의 최소 에너지는 \(0\)이 아니라 <strong>\(E_1 = \frac{h^2}{8mL^2} &gt; 0\)</strong>이며, 이는 불확정성 원리(\(\Delta x \le L \implies \Delta p &gt; 0 \implies E &gt; 0\))의 직접적 귀결이다.</li>
+      <li><strong>에너지 간격과 양자 구속 효과(Quantum Confinement)</strong>: \(E_1 : E_2 : E_3 = 1 : 4 : 9\)이므로 양자수 \(n\)이 커질수록 인접 준위 간격 \(\Delta E = E_{n+1} - E_n = (2n+1)E_1\)이 점점 넓어진다. 또한 <strong>우물 폭 \(L\)이 좁아질수록 \(E_n \propto 1/L^2\)로 에너지 간격이 급격히 커지는데</strong>, 나노미터 크기 반도체 결정인 <strong>양자점(Quantum Dot, QLED 디스플레이 — 2023 노벨 화학상)</strong>에서 입자 지름이 작을수록 파란색(고에너지·단파장), 클수록 빨간색(저에너지·장파장) 빛을 내는 원리가 바로 이것이다!</li>
+      <li><strong>확률 밀도의 마디(Node)와 대응 원리</strong>: \(n\)번째 상태의 확률 밀도 \(|\psi_n(x)|^2 = \frac{2}{L}\sin^2\left(\frac{n\pi x}{L}\right)\)은 양끝을 제외하고 내부에 <strong>\((n-1)\)개의 마디(발견 확률 \(0\)인 지점)</strong>와 <strong>\(n\)개의 배(극대점)</strong>를 가진다. \(n=1\)일 때는 중앙(\(x=L/2\))에서 발견 확률이 최대이지만, \(n=2\)일 때는 오히려 중앙에서 발견 확률이 \(0\)이다! 반면 \(n\)이 매우 커지면 마디가 촘촘해져 공간 평균 확률 밀도가 고전적 균일 확률 \(1/L\)에 수렴한다(보어의 <strong>대응 원리</strong>).</li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 350" width="720" height="350" role="img" aria-label="1차원 무한 퍼텐셜 우물에서 양자수 n=1, 2, 3의 에너지 준위, 파동함수 및 확률 밀도 비교">
+        <defs>
+          <pattern id="wall-q5" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2" />
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="720" height="350" rx="8" fill="#ffffff" stroke="#d4d8df" stroke-width="1.2" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">1차원 무한 퍼텐셜 우물 (0 &lt; x &lt; L): 파동함수 ψₙ(x)와 확률 밀도 |ψₙ(x)|²</text>
+
+        <!-- LEFT PANEL: Wavefunctions psi_n(x) -->
+        <rect x="16" y="38" width="338" height="296" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="185" y="57" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">(가) 파동함수 ψₙ(x) = √(2/L) sin(nπx/L)</text>
+
+        <!-- Infinite walls Left -->
+        <rect x="76" y="72" width="16" height="226" fill="url(#wall-q5)" stroke="#475569" stroke-width="1.2" />
+        <rect x="308" y="72" width="16" height="226" fill="url(#wall-q5)" stroke="#475569" stroke-width="1.2" />
+        <line x1="92" y1="72" x2="92" y2="298" stroke="#1e293b" stroke-width="2.2" />
+        <line x1="308" y1="72" x2="308" y2="298" stroke="#1e293b" stroke-width="2.2" />
+        <line x1="92" y1="298" x2="308" y2="298" stroke="#1e293b" stroke-width="2.2" />
+        <text x="84" y="68" font-size="9.5" font-weight="700" text-anchor="middle" fill="#475569">U=∞</text>
+        <text x="316" y="68" font-size="9.5" font-weight="700" text-anchor="middle" fill="#475569">U=∞</text>
+        <text x="92" y="314" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">x=0</text>
+        <text x="200" y="314" font-size="10.5" text-anchor="middle" fill="#64748b">L/2</text>
+        <text x="308" y="314" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">x=L</text>
+        <line x1="200" y1="76" x2="200" y2="298" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+
+        <!-- n=1 baseline (y=266) -->
+        <line x1="92" y1="266" x2="308" y2="266" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="70" y="264" font-size="11" font-weight="700" text-anchor="end" fill="#2b6cb0">n=1</text>
+        <text x="70" y="278" font-size="10" font-weight="700" text-anchor="end" fill="#1e4e8c">E₁</text>
+        <path d="M 92 266 C 146 229, 254 229, 308 266" fill="none" stroke="#2b6cb0" stroke-width="2.5" />
+        <text x="200" y="255" font-size="10" font-weight="700" text-anchor="middle" fill="#2b6cb0">ψ₁ (+)</text>
+
+        <!-- n=2 baseline (y=194) -->
+        <line x1="92" y1="194" x2="308" y2="194" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="70" y="191" font-size="11" font-weight="700" text-anchor="end" fill="#0f766e">n=2</text>
+        <text x="70" y="205" font-size="10" font-weight="700" text-anchor="end" fill="#0f766e">4E₁</text>
+        <path d="M 92 194 C 119 157, 173 157, 200 194 C 227 231, 281 231, 308 194" fill="none" stroke="#0f766e" stroke-width="2.5" />
+        <circle cx="200" cy="194" r="3.8" fill="#ffffff" stroke="#c53030" stroke-width="1.8" />
+        <text x="146" y="184" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">+</text>
+        <text x="254" y="213" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">−</text>
+
+        <!-- n=3 baseline (y=114) -->
+        <line x1="92" y1="114" x2="308" y2="114" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="70" y="111" font-size="11" font-weight="700" text-anchor="end" fill="#c53030">n=3</text>
+        <text x="70" y="125" font-size="10" font-weight="700" text-anchor="end" fill="#c53030">9E₁</text>
+        <path d="M 92 114 C 110 77, 146 77, 164 114 C 182 151, 218 151, 236 114 C 254 77, 290 77, 308 114" fill="none" stroke="#c53030" stroke-width="2.5" />
+        <circle cx="164" cy="114" r="3.6" fill="#ffffff" stroke="#c53030" stroke-width="1.8" />
+        <circle cx="236" cy="114" r="3.6" fill="#ffffff" stroke="#c53030" stroke-width="1.8" />
+        <text x="200" y="328" font-size="9.8" text-anchor="middle" fill="#475569">영점 에너지 E₁ = h²/(8mL²) &gt; 0 · 내부 마디 (n−1)개</text>
+
+        <!-- RIGHT PANEL: Probability densities |psi_n(x)|^2 -->
+        <rect x="366" y="38" width="338" height="296" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="535" y="57" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">(나) 확률 밀도 |ψₙ(x)|² = (2/L) sin²(nπx/L) ≥ 0</text>
+
+        <!-- Infinite walls Right -->
+        <rect x="420" y="72" width="16" height="226" fill="url(#wall-q5)" stroke="#475569" stroke-width="1.2" />
+        <rect x="652" y="72" width="16" height="226" fill="url(#wall-q5)" stroke="#475569" stroke-width="1.2" />
+        <line x1="436" y1="72" x2="436" y2="298" stroke="#1e293b" stroke-width="2.2" />
+        <line x1="652" y1="72" x2="652" y2="298" stroke="#1e293b" stroke-width="2.2" />
+        <line x1="436" y1="298" x2="652" y2="298" stroke="#1e293b" stroke-width="2.2" />
+        <text x="436" y="314" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">x=0</text>
+        <text x="544" y="314" font-size="10.5" text-anchor="middle" fill="#64748b">L/2</text>
+        <text x="652" y="314" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">x=L</text>
+        <line x1="544" y1="76" x2="544" y2="298" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+
+        <!-- n=1 |psi|^2 (y0=266, H=38) -->
+        <line x1="436" y1="266" x2="652" y2="266" stroke="#94a3b8" stroke-width="1.2" />
+        <path d="M 436 266 C 496 266, 501 228, 544 228 C 587 228, 592 266, 652 266 Z" fill="rgba(43,108,176,0.22)" stroke="#2b6cb0" stroke-width="2.2" />
+        <text x="414" y="264" font-size="10.5" font-weight="700" text-anchor="end" fill="#2b6cb0">|ψ₁|²</text>
+        <text x="544" y="254" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1e3a8a">중앙 L/2 최대!</text>
+
+        <!-- n=2 |psi|^2 (y0=194, H=38) -->
+        <line x1="436" y1="194" x2="652" y2="194" stroke="#94a3b8" stroke-width="1.2" />
+        <path d="M 436 194 C 466 194, 468 156, 490 156 C 512 156, 514 194, 544 194 C 574 194, 576 156, 598 156 C 620 156, 622 194, 652 194 Z" fill="rgba(15,118,110,0.22)" stroke="#0f766e" stroke-width="2.2" />
+        <circle cx="544" cy="194" r="3.8" fill="#ffffff" stroke="#c53030" stroke-width="1.8" />
+        <text x="414" y="191" font-size="10.5" font-weight="700" text-anchor="end" fill="#0f766e">|ψ₂|²</text>
+        <text x="544" y="210" font-size="9.5" font-weight="700" text-anchor="middle" fill="#c53030">중앙 마디(확률 0!)</text>
+
+        <!-- n=3 |psi|^2 (y0=114, H=38) -->
+        <line x1="436" y1="114" x2="652" y2="114" stroke="#94a3b8" stroke-width="1.2" />
+        <path d="M 436 114 C 456 114, 458 76, 472 76 C 486 76, 488 114, 508 114 C 528 114, 530 76, 544 76 C 558 76, 560 114, 580 114 C 600 114, 602 76, 616 76 C 630 76, 632 114, 652 114 Z" fill="rgba(197,48,48,0.20)" stroke="#c53030" stroke-width="2.2" />
+        <!-- Classical average 1/L line on n=3 -->
+        <line x1="436" y1="95" x2="652" y2="95" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="649" y="88" font-size="9.2" font-weight="700" text-anchor="end" fill="#475569">고전 1/L</text>
+        <text x="414" y="111" font-size="10.5" font-weight="700" text-anchor="end" fill="#c53030">|ψ₃|²</text>
+        <text x="544" y="328" font-size="9.8" text-anchor="middle" fill="#475569">각 곡선 아래 전체 넓이 = ∫|ψₙ|²dx = 1 (규격화)</text>
+      </svg>
+      <div class="caption">1차원 무한 퍼텐셜 우물에서 양자수 n = 1, 2, 3의 파동함수 ψₙ(x)와 확률 밀도 |ψₙ(x)|². ψₙ은 음수 영역을 갖지만 |ψₙ|²은 항상 0 이상이며, n이 커질수록 고전적 균일 확률 1/L에 수렴한다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>1차원 무한 퍼텐셜 우물 vs 보어 수소 원자 모형 핵심 비교</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>1차원 무한 퍼텐셜 우물</th>
+          <th>수소 원자 (쿨롱 퍼텐셜)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>에너지 준위 공식</strong></td>
+          <td>\(E_n = \frac{n^2 h^2}{8mL^2} = n^2 E_1 &gt; 0\)</td>
+          <td>\(E_n = -\frac{13.6}{n^2}\;\text{eV} &lt; 0\) (속박 상태)</td>
+        </tr>
+        <tr>
+          <td><strong>양자수 \(n\) 증가 시 간격</strong></td>
+          <td><strong>점점 넓어짐</strong> (\(\Delta E \propto 2n+1\))</td>
+          <td><strong>점점 좁아짐</strong> (\(n \to \infty\)에서 \(0\)에 수렴)</td>
+        </tr>
+        <tr>
+          <td><strong>비율 (\(n=1:2:3\))</strong></td>
+          <td>\(1 : 4 : 9\)</td>
+          <td>\(-1 : -\frac{1}{4} : -\frac{1}{9}\)</td>
+        </tr>
+        <tr>
+          <td><strong>양자화의 물리적 원인</strong></td>
+          <td>벽 경계 조건 \(\psi(0)=\psi(L)=0\) (고정단 정상파)</td>
+          <td>원자핵 주변 닫힌 구면 파동함수의 단일가·유한성 조건</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>최빈출 오개념 경고 · 양자역학 기초 단골 함정 3선</strong>
+      <ul>
+        <li><strong>오개념 1: "불확정성 원리는 현미경·센서 기술이 아직 부족해서 생기는 측정 오차다"</strong> → <strong>거짓!</strong> 아무리 완벽한 미래의 측정 장치를 만들어도 \(\Delta x \Delta p_x \ge \hbar/2\)는 깨지지 않는다. 이는 측정 기기의 한계가 아니라 <strong>입자가 파동(파동 다발)으로 존재하기 때문에 발생하는 자연 본연의 내재적 성질</strong>이다!</li>
+        <li><strong>오개념 2: "\(n=2\) 상태의 파동함수 \(\psi_2(x)\)가 \(L/2 &lt; x &lt; L\) 구간에서 음수이므로 입자가 존재할 확률이 음수다"</strong> → <strong>거짓!</strong> 확률 밀도는 \(\psi\)가 아니라 <strong>\(|\psi|^2 \ge 0\)</strong>이므로 왼쪽 절반과 오른쪽 절반에서 입자를 발견할 확률은 똑같이 \(50\%\)씩이다!</li>
+        <li><strong>오개념 3: "\(n=2\) 상태에서 중앙 \(x=L/2\)의 확률이 \(0\)인데, 전자는 왼쪽에서 오른쪽으로 어떻게 건너가는가?"</strong> → 전자는 상자 안을 좌우로 굴러다니는 당구공(고전 궤적)이 아니라 <strong>상자 전체에 동시에 펼쳐진 정상파 상태</strong>다! 양자역학에서 측정 전의 입자에 '확정된 궤적'을 묻는 것 자체가 잘못된 고전적 질문이다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>정량 예제 · (1) 콤프턴 산란 &amp; 불확정성 원리 · (2) 1차원 무한 퍼텐셜 우물</strong>
+      <p>
+        <strong>[문제 1]</strong> 파장 \(\lambda = 0.0500\;\text{nm}\)인 X선이 자유 전자와 충돌해 \(\theta = 90^\circ\) 방향으로 산란되었다. 산란 X선의 파장 \(\lambda'\)과 반동 전자가 얻은 운동에너지의 근사 비율을 구하라. (단, \(\lambda_C = 0.00243\;\text{nm}\))<br>
+        <strong>[문제 2]</strong> 폭이 \(L = 0.20\;\text{nm}\)인 1차원 무한 퍼텐셜 우물에 갇힌 전자(\(m_e = 9.11 \times 10^{-31}\;\text{kg}\), \(h = 6.63 \times 10^{-34}\;\text{J}\cdot\text{s}\), \(1\;\text{eV} = 1.60 \times 10^{-19}\;\text{J}\))에 대해 (a) 바닥상태 에너지 \(E_1\)을 \(\text{eV}\) 단위로 구하고, (b) \(n=2 \to n=1\) 전이 시 방출되는 광자의 에너지와 파장을 구하며, (c) \(n=2\) 상태에서 \(0 \le x \le L/4\) 구간에서 전자를 발견할 확률을 구하라.
+      </p>
+      <p><strong>풀이:</strong></p>
+      <ol>
+        <li><strong>[문제 1]</strong>
+          <ul>
+            <li>\(\Delta \lambda = \lambda_C(1 - \cos 90^\circ) = 0.00243 \times (1 - 0) = 0.00243\;\text{nm}\).</li>
+            <li>산란 파장: \(\lambda' = \lambda + \Delta\lambda = 0.0500 + 0.00243 = \mathbf{0.05243\;\text{nm}}\).</li>
+            <li>반동 전자가 얻은 운동에너지 분율: \(\frac{K_e}{E_\gamma} = \frac{hc/\lambda - hc/\lambda'}{hc/\lambda} = 1 - \frac{\lambda}{\lambda'} = \frac{\Delta\lambda}{\lambda'} = \frac{0.00243}{0.05243} \approx \mathbf{4.63\%}\).</li>
+          </ul>
+        </li>
+        <li><strong>[문제 2]</strong>
+          <ul>
+            <li>(a) 바닥상태(영점) 에너지:
+              $$E_1 = \frac{h^2}{8 m_e L^2} = \frac{(6.63 \times 10^{-34})^2}{8(9.11 \times 10^{-31})(2.0 \times 10^{-10})^2} \approx 1.508 \times 10^{-18}\;\text{J} = \frac{1.508 \times 10^{-18}}{1.60 \times 10^{-19}} \approx \mathbf{9.43\;\text{eV}}$$
+            </li>
+            <li>(b) \(E_2 = 2^2 E_1 = 4 E_1\)이므로 방출 광자 에너지는 \(\Delta E = E_2 - E_1 = 3E_1 \approx \mathbf{28.3\;\text{eV}}\) (\(\approx 4.52 \times 10^{-18}\;\text{J}\)).
+              방출 파장은 \(\lambda = \frac{hc}{\Delta E} \approx \frac{1240\;\text{eV}\cdot\text{nm}}{28.3\;\text{eV}} \approx \mathbf{43.8\;\text{nm}}\) (극자외선 영역!).</li>
+            <li>(c) 대칭성 활용(적분 없이 3초 풀이!): \(n=2\) 상태의 \(|\psi_2(x)|^2\)는 \(0 \sim L/2\)와 \(L/2 \sim L\)에 완전히 대칭인 두 봉우리로 나뉘고(각각 \(1/2\)), 왼쪽 봉우리(\(0 \sim L/2\)) 역시 \(x = L/4\)를 중심으로 좌우 대칭이다! 따라서 \(0 \le x \le L/4\) 구간 확률은 정확히 <strong>\(\frac{1}{4} = 25\%\)</strong>이다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 불확정성 원리, 파동함수 확률 해석 및 무한 우물 양자화 수업 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "기타 줄을 튕길 때 왜 아무 진동수나 나지 않고 도·레·미 같은 정해진 음(배음)만 날까? 전자도 파동이라면 좁은 상자 안에 갇혔을 때 똑같은 일이 벌어지지 않을까?" ② "빛이 정말 입자라면 당구공처럼 전자와 부딪혀 튕겨 나갈 때 에너지 일부를 뺏길 것이다. 빛은 속력 \(c\)가 줄어들 수 없는데, 에너지를 잃으면 빛의 무엇이 변할까?" ③ "절대영도(\(0\;\text{K}\))가 되면 원자 속 모든 움직임이 완전히 멈춘다고 배웠는데, 상자 속 전자는 절대영도에서도 멈출 수 없다! 왜일까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>광자 에너지 감소 = 빛의 속력 \(c\) 감소 오해</em> → "진공 속 광자는 속력이 항상 \(c\)로 고정이므로, 에너지를 잃으면 느려지는 대신 <strong>진동수 \(f\)가 줄고 파장 \(\lambda\)가 길어진다(적색 쪽 이동)</strong>"고 콤프턴 산란의 본질을 정확히 짚어 준다. ② <em>불확정성 원리를 '측정 방해(관찰자 효과)'로만 축소 이해</em> → 감마선 현미경 비유가 직관에는 좋지만 학생이 "측정만 안 하면 위치와 운동량이 정해져 있다"는 숨은 변수 오개념에 빠질 수 있다. 반드시 <strong>"파동 다발 자체의 수학적 성질(단일 음표는 길게 울려야 음정이 정확하고, 뚝 끊긴 박수 소리는 수많은 진동수가 섞여 있다!)"</strong>이라는 음향 파동 비유를 함께 제시한다. ③ <em>무한 우물 에너지 비를 수소 원자와 혼동</em> → "무한 우물은 \(n^2\) (위로 갈수록 듬성듬성: \(1, 4, 9\)), 수소 원자는 \(-1/n^2\) (위로 갈수록 촘촘: \(-1, -1/4, -1/9\))"을 칠판 좌우 에너지 준위 계단 그림으로 나란히 비교한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>줄 정상파 시연(용수철/고무줄) → 무한 우물 직결 판서</strong>: 교실 앞에서 학생 2명이 고무줄을 잡고 1배 진동(\(n=1\)), 2배 진동(\(n=2\)), 3배 진동(\(n=3\))을 만든 뒤, 그 모양 그대로 칠판에 그려 넣고 "제곱해서 위로 접어 올리면(\(|\psi|^2\)) 그게 바로 전자 발견 확률 지도!"라고 연결하면 고등학생도 슈뢰딩거 방정식의 결과를 단번에 직관한다. ② <strong>양자점(QLED) 시연 영상 연계</strong>: 크기만 다른 CdSe 양자점 용액에 자외선을 비추면 작은 입자는 파랑, 큰 입자는 빨강으로 빛나는 장면을 보여 주며 \(E_n \propto 1/L^2\) 공식이 곧 TV 화질 기술임을 체감시킨다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 3단원의 단일 슬릿 회절(\(a\sin\theta=\lambda\))이 불확정성 원리의 직접 증거로 회수되며, 본 단원의 슈뢰딩거 방정식과 무한 우물 경계 조건은 5단원의 <strong>유한 퍼텐셜 장벽과 양자 터널링</strong> 및 <strong>2준위 큐비트 중첩</strong>으로 즉시 확장된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·구술면접에서는 ① \(|\psi_n(x)|^2\) 그래프에서 <strong>대칭성을 이용해 특정 구간(\([0, L/2]\), \([0, L/4]\), \([L/4, 3L/4]\))의 확률을 적분 없이 구하는 문항</strong>, ② 우물 폭 \(L\)이 \(2\)배 커질 때 바닥상태 에너지(\(1/4\)배)와 전이 방출 광자 파장(\(4\)배 증가) 변화를 묻는 비례 문항이 매우 자주 출제된다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 5단원: 양자 터널링과 첨단 양자 기술 -->
+    <!-- ===================================================================== -->
+    <h1>양자 터널링과 첨단 양자 기술</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 핵심 연결</span>
+      <ul>
+        <li><strong>4단원 — 슈뢰딩거 방정식과 불확정성 원리</strong>: \(-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + U(x)\psi = E\psi\), 확률 밀도 \(|\psi|^2\), 에너지-시간 불확정성 \(\Delta E \Delta t \ge \hbar/2\).</li>
+        <li><strong>고2 물리학 — 원자 에너지 준위와 반도체</strong>: 전자의 에너지 준위 전이(광자 흡수·방출), MOSFET 반도체 트랜지스터 및 초전도체 기초.</li>
+      </ul>
+    </div>
+
+    <h2>고전 장벽을 뚫는 양자 터널링 효과</h2>
+    <p>
+      운동에너지가 부족한 공을 높은 언덕 위로 굴리면 공은 정상에 오르지 못하고 반드시 중간에서 굴러 내려옵니다.
+      고전 역학에서 입자의 총 에너지 \(E\)가 높이 \(U_0\)인 퍼텐셜 장벽보다 작을 때(\(E &lt; U_0\)), 장벽 내부는 운동에너지 \(K = E - U_0 &lt; 0\)인 <strong>고전적 금지 영역</strong>이므로 입자의 투과 확률은 정확히 \(0\%\)입니다.
+    </p>
+    <p>
+      그러나 미시 세계의 양자 입자는 다릅니다! 4단원의 무한 퍼텐셜 우물(\(U_0 = \infty\))과 달리, 현실의 <strong>유한한 높이 \(U_0\)와 얇은 두께 \(d\)를 가진 장벽</strong>에서는 파동함수 \(\psi(x)\)가 벽 경계에서 갑자기 \(0\)이 되지 않고 장벽 내부로 스며들어 <strong>지수적으로 감쇠</strong>합니다.
+      만약 장벽의 두께 \(d\)가 충분히 얇아 반대편 경계에 도달할 때까지 파동함수가 \(0\)으로 죽지 않고 살아남으면, 입자는 장벽 너머 영역에서 다시 진동하는 자유 파동으로 빠져나와 <strong>고전적으로 넘을 수 없는 장벽을 뚫고 반대편에서 발견</strong>됩니다! 이 경이로운 현상이 바로 <strong>양자 터널링(Quantum Tunneling)</strong>입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 원리 · 장벽 내부(\(E &lt; U_0\)) 슈뢰딩거 방정식의 지수 감쇠 해와 투과 확률</strong>
+      <ol>
+        <li>장벽 바깥(영역 I, III: \(U = 0\))에서는 \(E &gt; U\)이므로 \(\frac{d^2\psi}{dx^2} = -k^2\psi\) (\(k = \frac{\sqrt{2mE}}{\hbar}\))가 되어 <strong>진동하는 사인/코사인 파동</strong>이 형성된다.</li>
+        <li>장벽 내부(영역 II: \(0 &lt; x &lt; d\), \(U = U_0 &gt; E\))에서는 \(U_0 - E &gt; 0\)이므로 슈뢰딩거 방정식의 부호가 바뀐다:
+          $$\frac{d^2\psi}{dx^2} = +\kappa^2 \psi \qquad \left(\text{감쇠 상수 } \kappa = \frac{\sqrt{2m(U_0 - E)}}{\hbar}\right)$$
+        </li>
+        <li>이 미분방정식의 해는 진동 함수가 아니라 <strong>실수 지수 감쇠 함수</strong> \(\psi_{\text{II}}(x) = A e^{-\kappa x} + B e^{\kappa x}\)이다!</li>
+        <li>장벽 경계 \(x=0\)과 \(x=d\)에서 \(\psi\)와 \(\frac{d\psi}{dx}\)의 연속 조건을 풀면, 입자가 장벽을 뚫고 투과할 확률(<strong>투과 계수, \(T\)</strong>)은 \(\kappa d \gg 1\)일 때 지수적으로 결정된다:
+          $$T \approx e^{-2\kappa d} = \exp\left(-\frac{2d}{\hbar}\sqrt{2m(U_0 - E)}\right)$$
+        </li>
+        <li><strong>매우 중요한 보존 성질</strong>: 장벽을 투과해 영역 III으로 나온 입자의 총 에너지 \(E\)는 입사 전과 <strong>완벽히 동일</strong>하다(\(U = 0\)이므로 운동에너지 \(K = E\)도 동일!). 따라서 투과파의 <strong>물질파 파장 \(\lambda = h/\sqrt{2mE}\)와 진동수는 입사파와 100% 같고, 오직 파동함수의 진폭(발견 확률)만 줄어든다!</strong></li>
+      </ol>
+    </div>
+
+    <div class="formula-box">
+      <strong>핵심 정리 · 양자 터널링 투과 확률 \(T \approx e^{-2\kappa d}\)를 지배하는 3대 변수</strong>
+      <ul>
+        <li><strong>① 장벽 두께 \(d\)</strong>: 지수 위에 선형으로 들어가므로 <strong>\(d\)가 조금만 얇아져도 투과 확률이 폭발적으로 증가</strong>한다! (예: STM에서 탐침-시료 거리 \(d\)가 원자 지름의 절반인 \(0.1\;\text{nm}\)만 변해도 터널링 전류가 약 \(10\)배 변한다!)</li>
+        <li><strong>② 장벽 높이 초과분 \((U_0 - E)\)</strong>: 장벽이 낮거나 입자 에너지 \(E\)가 클수록 투과 확률 급증.</li>
+        <li><strong>③ 입자의 질량 \(m\)</strong>: 질량이 매우 작은 <strong>전자(\(m_e\))</strong>는 터널링이 활발하지만, 양성자(\(1836\,m_e\))나 거시 물체는 \(\kappa\)가 천문학적으로 커져 터널링 확률이 사실상 \(0\)이다.</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="유한 퍼텐셜 장벽을 지수 감쇠하며 투과하는 양자 터널링 파동함수와 주사 터널링 현미경 원리">
+        <defs>
+          <marker id="arr-t6" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b" />
+          </marker>
+          <marker id="arr-t6r" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#c53030" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="720" height="330" rx="8" fill="#ffffff" stroke="#d4d8df" stroke-width="1.2" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">양자 터널링 (E &lt; U₀): 장벽 내부 지수 감쇠 투과 및 STM 응용</text>
+
+        <!-- Main Tunneling Diagram Box -->
+        <rect x="18" y="38" width="684" height="202" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+
+        <!-- Region labels -->
+        <text x="168" y="57" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">영역 I (입사파 + 반사파)</text>
+        <text x="354" y="57" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b45309">영역 II (퍼텐셜 장벽 U₀)</text>
+        <text x="556" y="57" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f766e">영역 III (투과파: E·λ 불변!)</text>
+
+        <!-- Axes -->
+        <line x1="46" y1="214" x2="684" y2="214" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-t6)" />
+        <line x1="46" y1="214" x2="46" y2="62" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-t6)" />
+        <text x="38" y="72" font-size="10.5" font-weight="700" text-anchor="end" fill="#334155">U</text>
+        <text x="682" y="229" font-size="11" font-weight="700" text-anchor="end" fill="#334155">위치 x</text>
+
+        <!-- Potential Barrier U0 (x=290..418, y=76..214) -->
+        <rect x="290" y="76" width="128" height="138" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+        <text x="354" y="94" font-size="11" font-weight="700" text-anchor="middle" fill="#92400e">U₀ &gt; E (고전적 금지 영역)</text>
+        <!-- Barrier thickness d arrow -->
+        <line x1="294" y1="200" x2="414" y2="200" stroke="#92400e" stroke-width="1.3" />
+        <line x1="294" y1="195" x2="294" y2="205" stroke="#92400e" stroke-width="1.3" />
+        <line x1="414" y1="195" x2="414" y2="205" stroke="#92400e" stroke-width="1.3" />
+        <text x="354" y="196" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400e">장벽 두께 d</text>
+        <text x="290" y="228" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">0</text>
+        <text x="418" y="228" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">d</text>
+
+        <!-- Energy baseline E (y=148) -->
+        <line x1="46" y1="148" x2="676" y2="148" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,3" />
+        <text x="40" y="152" font-size="11" font-weight="700" text-anchor="end" fill="#1e4e8c">E</text>
+
+        <!-- Region I: Incident + reflected wave (wavelength 60px, amp 34px around y=148) -->
+        <path d="M 50 114 C 61 114, 69 182, 80 182 C 91 182, 99 114, 110 114 C 121 114, 129 182, 140 182 C 151 182, 159 114, 170 114 C 181 114, 189 182, 200 182 C 211 182, 219 114, 230 114 C 241 114, 249 182, 260 182 C 271 182, 279 114, 290 114" fill="none" stroke="#2b6cb0" stroke-width="2.4" />
+
+        <!-- Wavelength marker in Region I (x=110..170) -->
+        <line x1="110" y1="102" x2="170" y2="102" stroke="#1e4e8c" stroke-width="1.3" />
+        <line x1="110" y1="98" x2="110" y2="106" stroke="#1e4e8c" stroke-width="1.3" />
+        <line x1="170" y1="98" x2="170" y2="106" stroke="#1e4e8c" stroke-width="1.3" />
+        <text x="140" y="96" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">λ</text>
+        <text x="168" y="201" font-size="10.2" text-anchor="middle" fill="#1e4e8c">큰 진폭 (대부분 반사)</text>
+
+        <!-- Region II: Exponential decay curve from (290,114) to (418,138) -->
+        <path d="M 290 114 Q 344 134, 418 138" fill="none" stroke="#c53030" stroke-width="2.8" />
+        <text x="354" y="121" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">ψ ∝ e^(−κx)</text>
+        <text x="354" y="168" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">지수적 감쇠</text>
+
+        <!-- Region III: Transmitted wave (EXACT SAME wavelength 60px, smaller amp 10px around y=148) -->
+        <path d="M 418 138 C 429 138, 437 158, 448 158 C 459 158, 467 138, 478 138 C 489 138, 497 158, 508 158 C 519 158, 527 138, 538 138 C 549 138, 557 158, 568 158 C 579 158, 587 138, 598 138 C 609 138, 617 158, 628 158 C 639 158, 647 138, 658 138" fill="none" stroke="#0f766e" stroke-width="2.4" />
+
+        <!-- Wavelength marker in Region III (x=538..598) -->
+        <line x1="538" y1="126" x2="598" y2="126" stroke="#0f766e" stroke-width="1.3" />
+        <line x1="538" y1="122" x2="538" y2="130" stroke="#0f766e" stroke-width="1.3" />
+        <line x1="598" y1="122" x2="598" y2="130" stroke="#0f766e" stroke-width="1.3" />
+        <text x="568" y="120" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">λ' = λ (동일!)</text>
+        <text x="556" y="182" font-size="10.2" font-weight="700" text-anchor="middle" fill="#0f766e">진폭↓ (확률 감소) · 에너지 E 불변!</text>
+
+        <!-- Bottom Left Card: Formula & key insight -->
+        <rect x="18" y="250" width="336" height="68" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="30" y="269" font-size="11.5" font-weight="700" fill="#1e3a8a">투과 확률 근사식: T ≈ e^(−2κd)</text>
+        <text x="30" y="287" font-size="10.5" fill="#1e293b">감쇠 상수 κ = √(2m(U₀ − E)) / ħ</text>
+        <text x="30" y="305" font-size="10.2" fill="#475569">→ 장벽 두께 d↓, (U₀−E)↓, 질량 m↓ 일수록 투과율 T 급증!</text>
+
+        <!-- Bottom Right Card: STM Mini Diagram -->
+        <rect x="366" y="250" width="336" height="68" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+        <text x="378" y="269" font-size="11.5" font-weight="700" fill="#166534">대표 응용: 주사 터널링 현미경(STM)</text>
+        <!-- Mini STM tip + atoms -->
+        <polygon points="402,274 418,274 410,291" fill="#475569" />
+        <line x1="410" y1="292" x2="410" y2="303" stroke="#c53030" stroke-width="1.8" stroke-dasharray="2,2" />
+        <circle cx="388" cy="307" r="6" fill="#38bdf8" stroke="#0284c7" stroke-width="1" />
+        <circle cx="402" cy="307" r="6" fill="#38bdf8" stroke="#0284c7" stroke-width="1" />
+        <circle cx="416" cy="305" r="6" fill="#f59e0b" stroke="#b45309" stroke-width="1" />
+        <circle cx="430" cy="307" r="6" fill="#38bdf8" stroke="#0284c7" stroke-width="1" />
+        <text x="444" y="287" font-size="9.8" fill="#1e293b">진공 틈새 d (~0.5 nm) 터널링 전류 I ∝ e^(−2κd)</text>
+        <text x="444" y="304" font-size="9.8" fill="#166534">Δd = 0.1 nm 변화 → 전류 약 10배 (원자 영상화!)</text>
+      </svg>
+      <div class="caption">총 에너지 E &lt; U₀인 입자의 파동함수가 유한 장벽 내부에서 e^(−κx)로 지수 감쇠한 뒤, 반대편에서 원래와 같은 파장 λ·작아진 진폭으로 투과한다. 우측 하단은 이 원리를 이용한 주사 터널링 현미경(STM) 모식도이다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>양자 터널링의 4대 자연 현상 및 첨단 기술 응용 완벽 정리</caption>
+      <thead>
+        <tr>
+          <th>응용 분야</th>
+          <th>퍼텐셜 장벽의 정체</th>
+          <th>터널링하는 입자</th>
+          <th>작동 원리 및 의의</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>주사 터널링 현미경 (STM)</strong></td>
+          <td>탐침 끝과 도체 시료 사이 나노미터 진공 틈새</td>
+          <td>전도 전자</td>
+          <td>미세 전압 인가 시 \(I \propto e^{-2\kappa d}\)를 일정하게 유지하도록 탐침 높이를 조절해 <strong>개별 원자 배열 영상화 및 원자 조작</strong>(1986 노벨상).</td>
+        </tr>
+        <tr>
+          <td><strong>원자핵 \(\alpha\) 붕괴 &amp; 태양 핵융합</strong></td>
+          <td>핵자 간 강한 핵력 우물 바깥의 쿨롱 전기 척력 장벽</td>
+          <td>\(\alpha\) 입자(\(^4\text{He}\) 핵) / 양성자</td>
+          <td>우라늄 핵 속 \(\alpha\) 입자(\(4\text{–}9\;\text{MeV}\))가 \(25\;\text{MeV}\) 장벽을 뚫고 탈출(가모프 이론). 태양 중심부 양성자도 쿨롱 장벽을 터널링해 핵융합 지속!</td>
+        </tr>
+        <tr>
+          <td><strong>플래시 메모리 (NAND SSD) &amp; 반도체</strong></td>
+          <td>게이트와 채널 사이의 극박 절연 산화막(\(\text{SiO}_2\))</td>
+          <td>전자</td>
+          <td>고전압으로 전자를 터널링시켜 전하 트랩층에 가두면(쓰기) 전원 꺼져도 데이터 유지(비휘발성). 반면 \(2\text{–}3\;\text{nm}\) 초미세 칩에서는 원치 않는 <strong>누설 전류</strong> 원인이 되어 GAA 구조로 억제.</td>
+        </tr>
+        <tr>
+          <td><strong>조셉슨 접합 (Josephson Junction)</strong></td>
+          <td>두 초전도체 사이의 수 \(\text{nm}\) 절연층</td>
+          <td>쿠퍼쌍(전자쌍)</td>
+          <td>전압 없이도 초전도 터널링 전류 흐름 → 초고감도 자기장 센서(SQUID) 및 <strong>초전도 큐비트</strong>의 핵심 비선형 소자!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>유도 방출과 레이저(LASER)의 원리</h2>
+    <p>
+      <strong>레이저(LASER)</strong>는 <em>Light Amplification by Stimulated Emission of Radiation</em>(복사의 유도 방출에 의한 빛의 증폭)의 머리글자입니다.
+      1917년 아인슈타인은 원자와 광자의 상호작용에 <strong>흡수</strong>와 <strong>자발 방출</strong>뿐 아니라 제3의 과정인 <strong>유도 방출(Stimulated Emission)</strong>이 반드시 존재함을 이론적으로 예언했습니다.
+    </p>
+
+    <ul>
+      <li><strong>① 흡수(Absorption)</strong>: 바닥상태(\(E_1\))의 원자가 에너지 \(hf = E_2 - E_1\)인 광자를 흡수해 들뜬상태(\(E_2\))로 전이한다.</li>
+      <li><strong>② 자발 방출(Spontaneous Emission)</strong>: 들뜬상태(\(E_2\))의 원자가 외부 자극 없이 무작위 시점에 바닥상태(\(E_1\))로 떨어지며 <strong>무작위 방향·위상·편광</strong>의 광자를 방출한다(백열등·형광등·LED의 발광 원리 — 결맞음 없음!).</li>
+      <li><strong>③ 유도 방출(Stimulated Emission)</strong>: 들뜬상태(\(E_2\))에 머물러 있는 원자에 정확히 에너지 \(hf = E_2 - E_1\)인 외부 광자가 스쳐 지나가면, 원자가 자극을 받아 바닥상태로 떨어지며 입사 광자와 <strong>진동수(파장)·위상·진행 방향·편광이 100% 똑같은 '복제 광자' 1개</strong>를 추가로 방출한다! (광자 \(1\)개 → 완벽히 결맞은 쌍둥이 광자 \(2\)개 → \(4\)개 → \(8\)개 눈사태 증폭!)</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>핵심 조건 · 레이저 발진의 3대 필수 요건</strong>
+      <ol>
+        <li><strong>밀도 반전(Population Inversion, \(N_2 &gt; N_1\))</strong>: 일반적인 열평형 상태(볼츠만 분포)에서는 항상 낮은 준위의 원자 수가 훨씬 많아(\(N_1 \gg N_2\)) 빛을 쪼여도 유도 방출보다 <em>흡수</em>가 압도적으로 많이 일어나 빛이 약해진다. 빛을 증폭시키려면 외부 에너지 공급(<strong>펌핑, Pumping</strong> — 광펌핑·전기방전·전류 주입)을 통해 높은 에너지 준위 원자 수가 더 많은 <strong>밀도 반전(\(N_2 &gt; N_1\))</strong> 상태를 인위적으로 만들어야 한다!</li>
+        <li><strong>준안정 상태(Metastable State)와 3준위·4준위 계</strong>: 2준위 계만으로는 펌핑을 아무리 세게 해도 흡수와 유도 방출 확률이 같아 최대 \(N_2 = N_1\)까지만 도달할 뿐 밀도 반전이 불가능하다! 따라서 원자를 높은 준위 \(E_3\)로 끌어올린 뒤, 복사 없이 빠르게 떨어져 수명이 수천~수만 배 긴(\(\sim 10^{-3}\;\text{s}\)) <strong>준안정 상태 \(E_2\)</strong>에 전자들을 쌓아 두는 <strong>3준위(루비 레이저) 또는 4준위 계(He-Ne·반도체 레이저)</strong>가 필수적이다.</li>
+        <li><strong>광 공진기(Optical Cavity)</strong>: 이득 매질 양끝에 <strong>완전 반사 거울(반사율 100%)</strong>과 <strong>부분 반사 거울(반사율 95~99%)</strong>을 마주 세워 두면, 축 방향 광자만 거울 사이를 수만 번 왕복하며 정상파 조건(\(L = m\frac{\lambda}{2}\))을 만족하는 빛이 기하급수적으로 증폭되어 부분 반사 거울을 통해 강력한 레이저 빔으로 방출된다!</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>일반 광원(백열등·LED) vs 레이저(LASER) 4대 광학 특성 비교</caption>
+      <thead>
+        <tr>
+          <th>특성</th>
+          <th>일반 광원 (자발 방출 위주)</th>
+          <th>레이저 (유도 방출 + 공진기)</th>
+          <th>대표 활용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>단색성</strong></td>
+          <td>넓은 파장 대역 혼합 (백열등 연속, LED 수십 \(\text{nm}\))</td>
+          <td>극도로 좁은 단일 파장(\(\Delta\lambda \ll 1\;\text{nm}\))</td>
+          <td>초고속 광섬유 통신(파장 분할 다중화), 정밀 분광</td>
+        </tr>
+        <tr>
+          <td><strong>결맞음(가간섭성)</strong></td>
+          <td>파동들의 위상이 무작위로 뒤섞임 (비결맞음)</td>
+          <td>모든 광자의 위상이 완벽히 일치(시공간 결맞음)</td>
+          <td>홀로그래피, 중력파 간섭계(LIGO), 이중 슬릿 정밀 간섭</td>
+        </tr>
+        <tr>
+          <td><strong>지향성</strong></td>
+          <td>사방으로 넓게 퍼짐 (거리 제곱 반비례 급감)</td>
+          <td>평행에 가깝게 직진 (지구→달 거리 측정 가능!)</td>
+          <td>라이다(LiDAR), 자율주행 거리 측정, 레이저 측량</td>
+        </tr>
+        <tr>
+          <td><strong>고출력 집중</strong></td>
+          <td>에너지 밀도 낮음</td>
+          <td>초미세 점에 막대한 에너지 집중 (펨토초 펄스)</td>
+          <td>반도체 노광·절단, 라식 안과 수술, 핵융합 점화(NIF)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>큐비트(중첩·얽힘)와 양자 컴퓨터·양자 기술의 미래</h2>
+    <p>
+      20세기의 1차 양자 혁명이 트랜지스터·레이저·MRI처럼 양자역학의 집단 현상을 활용한 시대였다면, 21세기의 <strong>2차 양자 혁명</strong>은 개별 원자·광자·초전도 회로 같은 단일 양자 상태를 직접 제어해 정보를 처리하는 <strong>양자 정보 과학(Quantum Information Science)</strong>의 시대입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 원리 · 큐비트(Qubit)의 중첩(Superposition)과 얽힘(Entanglement)</strong>
+      <ul>
+        <li><strong>고전 비트(Bit) vs 양자 비트(Qubit)</strong>: 고전 컴퓨터의 비트는 어느 순간 \(0\) 또는 \(1\) 중 한 값만 갖지만, 큐비트(광자 편광, 전자 스핀, 초전도 조셉슨 회로, 이온 트랩 등 2준위 양자계)는 측정 전까지 \(|0\rangle\)과 \(|1\rangle\)의 <strong>양자 중첩(Superposition)</strong> 상태에 존재한다:
+          $$|\psi\rangle = \alpha |0\rangle + \beta |1\rangle \qquad \left(\alpha, \beta \in \mathbb{C},\;\; |\alpha|^2 + |\beta|^2 = 1\right)$$
+          측정하는 순간 상태가 붕괴(수축)하여 확률 <strong>\(|\alpha|^2\)로 \(0\)</strong>, 확률 <strong>\(|\beta|^2\)로 \(1\)</strong>이 관측된다!
+        </li>
+        <li><strong>상태 공간의 지수적 확장</strong>: \(n\)개의 큐비트는 동시에 \(2^n\)개의 기저 상태(\(|00\cdots 0\rangle \sim |11\cdots 1\rangle\))의 복소 확률 진폭을 담는다! (불과 \(n = 50\) 큐비트만 되어도 \(2^{50} \approx 1.13 \times 10^{15}\)개의 복소 진폭 — 슈퍼컴퓨터 메모리 한계 육박; \(n = 300\)이면 관측 가능 우주의 원자 수보다 많다!)</li>
+        <li><strong>양자 얽힘(Quantum Entanglement)</strong>: 두 큐비트가 각각의 독립된 상태의 곱으로 분해될 수 없는 비고전적 상관 상태! 대표 예인 <strong>벨 상태(Bell State)</strong>:
+          $$|\Phi^+\rangle = \frac{1}{\sqrt{2}}\left(|00\rangle + |11\rangle\right)$$
+          두 입자가 은하계 반대편까지 멀어져 있어도 A를 측정해 \(|0\rangle\)이 나오면 B는 100% \(|0\rangle\), A가 \(|1\rangle\)이면 B도 100% \(|1\rangle\)로 즉각 상관된다! (아인슈타인이 "유령 같은 원격 작용"이라 의심했으나, <strong>벨 부등식 위배 실험</strong> — 2022 노벨 물리학상 — 으로 양자역학의 완전한 승리가 입증되었다.)</li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>양자 컴퓨터는 도대체 어떻게 빠른가? ("무한 병렬 계산" 오개념 바로잡기!)</strong>
+      흔히 "큐비트가 \(2^n\)개 답을 한 번에 계산해서 다 보여 준다"고 오해하지만, 최종 측정 순간에는 어차피 \(2^n\)개 중 <strong>단 1개의 상태만 확률적으로 튀어나옵니다</strong>!
+      양자 컴퓨터의 진짜 비결은 파동의 <strong>보강·상쇄 간섭(Quantum Interference)</strong>입니다.
+      <strong>양자 게이트(Quantum Gate, 유니터리 행렬 변환)</strong>를 정교하게 설계해 <strong>틀린 답으로 가는 경로들의 복소 확률 진폭은 서로 상쇄 간섭으로 \(0\)이 되게 지워 버리고, 정답으로 가는 경로의 확률 진폭만 보강 간섭으로 \(1\)에 가깝게 증폭</strong>시킨 뒤 측정하는 것입니다!
+      이 원리로 큰 수의 소인수분해를 지수적으로 가속하는 <strong>쇼어 알고리즘(Shor's Algorithm — 현행 RSA 공개키 암호 위협)</strong>과 비정렬 데이터베이스를 \(\sqrt{N}\) 만에 찾는 <strong>그로버 알고리즘(Grover's Algorithm)</strong>이 작동합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>첨단 양자 기술 3대 핵심 분야와 기술적 과제 비교</caption>
+      <thead>
+        <tr>
+          <th>분야</th>
+          <th>활용하는 핵심 양자 원리</th>
+          <th>혁신 응용 분야</th>
+          <th>핵심 과제 및 현재 구현 방식</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>양자 컴퓨팅<br>(Quantum Computing)</strong></td>
+          <td>중첩, 얽힘, 양자 간섭 게이트</td>
+          <td>신약·배터리 촉매 분자 시뮬레이션, 금융·물류 조합 최적화, 암호 해독</td>
+          <td>외부 열·전자기 잡음으로 양자 성질이 깨지는 <strong>결어긋남(Decoherence)</strong> 극복, 극저온(\(\sim 10\;\text{mK}\)) 초전도·이온트랩·중성원자·광자 큐비트 및 <strong>양자 오류 정정(QEC)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>양자 암호 통신<br>(QKD / 양자 네트워크)</strong></td>
+          <td>양자 상태 복제 불가 정리(No-Cloning), 측정에 의한 상태 교란</td>
+          <td>도청이 물리 법칙상 원천 불가능한 국방·금융·국가 기간망 보안(BB84 프로토콜)</td>
+          <td>광섬유 장거리 손실 극복을 위한 <strong>양자 중계기(Quantum Repeater)</strong> 및 위성 기반 양자 통신</td>
+        </tr>
+        <tr>
+          <td><strong>양자 센싱·계측<br>(Quantum Sensing)</strong></td>
+          <td>원자 에너지 준위 초정밀 공명, 양자 얽힘, 조셉슨 터널링</td>
+          <td>GPS 없는 양자 항법(중력·가속도계), 광격자 원자 시계, 암·뇌신경 초고감도 자기장 영상(NV 센터·SQUID)</td>
+          <td>상온 소형화·집적화(다이아몬드 질소-공극 NV 센터 등 상용화 가장 빠름)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>최빈출 오개념 경고 · 양자 터널링·레이저·양자 컴퓨팅 단골 함정 3선</strong>
+      <ul>
+        <li><strong>오개념 1: "장벽을 뚫고 터널링한 전자는 벽을 뚫느라 힘을 썼으므로 통과 후 에너지와 속력이 줄어든다"</strong> → <strong>거짓!</strong> 장벽이 에너지를 흡수하지 않는 탄성 퍼텐셜 장벽이므로, 통과에 성공한 전자의 에너지 \(E\), 속력 \(v\), 드브로이 파장 \(\lambda\)는 <strong>입사 전과 완벽히 동일</strong>하다! 줄어드는 것은 에너지가 아니라 <strong>통과에 성공하는 입자의 비율(확률 밀도 \(|\psi|^2\))</strong>이다.</li>
+        <li><strong>오개념 2: "양자 얽힘으로 한쪽을 측정하면 반대편 상태가 즉시 결정되므로, 빛보다 빠른 초광속 통신이 가능하다"</strong> → <strong>거짓!</strong> A가 측정해 \(0\)을 얻을지 \(1\)을 얻을지는 <strong>본질적으로 완전 무작위(\(50\%:50\%\))</strong>여서 A가 원하는 비트 메시지를 실어 보낼 수 없다! B 쪽에서 단독으로 측정하면 그저 무작위 난수만 보이며, 둘의 상관을 확인하려면 결국 광속 이하의 <strong>고전 통신 채널</strong>로 측정 결과를 대조해야 하므로 특수상대성 이론(인과율)을 절대 위배하지 않는다!</li>
+        <li><strong>오개념 3: "양자 컴퓨터가 상용화되면 스마트폰 게임·문서 작성 등 모든 작업이 기존 컴퓨터보다 수억 배 빨라진다"</strong> → <strong>거짓!</strong> 양자 가속은 소인수분해·양자 화학 시뮬레이션·특정 탐색/최적화처럼 <strong>양자 간섭으로 정답 진폭을 증폭시킬 수 있는 수학적 구조를 가진 특수 문제</strong>에서만 발휘되며, 일반 산술·웹 브라우징·영상 처리 등은 기존 실리콘 CPU/GPU와 협력하는 하이브리드 구조로 쓰인다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>정량·탐구 예제 · (1) STM 터널링 민감도 계산 · (2) 큐비트 중첩 확률과 얽힘 분석</strong>
+      <p>
+        <strong>[문제 1]</strong> 주사 터널링 현미경(STM)에서 금속 탐침과 시료 표면 사이의 유효 일함수(장벽 초과 높이)가 \(U_0 - E = 4.0\;\text{eV}\)일 때, 감쇠 상수 \(\kappa = \frac{\sqrt{2m_e(U_0 - E)}}{\hbar}\)를 구하고, 탐침과 시료 사이 거리가 원자 반지름 정도인 \(\Delta d = 0.10\;\text{nm}\)만큼 멀어졌을 때 터널링 전류가 몇 분의 \(1\)로 감소하는지 계산하라. (단, \(m_e = 9.11 \times 10^{-31}\;\text{kg}\), \(\hbar = 1.055 \times 10^{-34}\;\text{J}\cdot\text{s}\), \(e \approx 2.718\))<br>
+        <strong>[문제 2]</strong> 단일 큐비트 상태가 \(|\psi\rangle = \frac{1}{\sqrt{3}}|0\rangle + c\,e^{i\pi/4}|1\rangle\) (\(c &gt; 0\) 실수)로 주어졌다. (a) 규격화 조건을 만족하는 \(c\)와 \(|0\rangle, |1\rangle\) 측정 확률을 구하라. (b) 두 큐비트가 얽힘 상태 \(|\Psi^-\rangle = \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)\)에 있을 때, 첫 번째 큐비트를 측정해 \(|0\rangle\)이 나왔다면 두 번째 큐비트의 측정 결과와 확률은 어떻게 되는가?
+      </p>
+      <p><strong>풀이:</strong></p>
+      <ol>
+        <li><strong>[문제 1]</strong>
+          <ul>
+            <li>\(U_0 - E = 4.0 \times 1.602 \times 10^{-19}\;\text{J} = 6.408 \times 10^{-19}\;\text{J}\).</li>
+            <li>감쇠 상수:
+              $$\kappa = \frac{\sqrt{2(9.11 \times 10^{-31})(6.408 \times 10^{-19})}}{1.055 \times 10^{-34}} \approx \frac{1.080 \times 10^{-24}}{1.055 \times 10^{-34}} \approx \mathbf{1.02 \times 10^{10}\;\text{m}^{-1} = 10.2\;\text{nm}^{-1}}$$
+            </li>
+            <li>거리가 \(\Delta d = 0.10\;\text{nm}\) 증가할 때 터널링 전류 비:
+              $$\frac{I(d + \Delta d)}{I(d)} = \frac{e^{-2\kappa(d + \Delta d)}}{e^{-2\kappa d}} = e^{-2\kappa \Delta d} = e^{-2(10.2)(0.10)} = e^{-2.04} \approx \mathbf{0.130 \approx \frac{1}{7.7}}$$
+              단 \(0.10\;\text{nm}\)(원자 한 층의 절반 미만!)만 멀어져도 전류가 약 <strong>\(8\)분의 \(1\) 수준으로 급감</strong>한다! 이것이 STM이 원자 하나의 울퉁불퉁함을 선명히 읽어내는 초고분해능의 비밀이다.</li>
+          </ul>
+        </li>
+        <li><strong>[문제 2]</strong>
+          <ul>
+            <li>(a) 복소 위상 인자 \(|e^{i\pi/4}| = 1\)이므로 규격화 조건은:
+              $$\left|\frac{1}{\sqrt{3}}\right|^2 + |c\,e^{i\pi/4}|^2 = \frac{1}{3} + c^2 = 1 \implies c^2 = \frac{2}{3} \implies \mathbf{c = \sqrt{\frac{2}{3}}}$$
+              따라서 측정 시 \(|0\rangle\)이 나올 확률은 <strong>\(\frac{1}{3}\) (\(33.3\%\))</strong>, \(|1\rangle\)이 나올 확률은 <strong>\(\frac{2}{3}\) (\(66.7\%\))</strong>이다!</li>
+            <li>(b) \(|\Psi^-\rangle = \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)\)에서 첫 번째 큐비트가 \(|0\rangle\)으로 측정되면 전체 상태는 즉시 \(|01\rangle\)로 투영(붕괴)된다. 따라서 두 번째 큐비트는 거리에 무관하게 <strong>\(100\%\) 확률로 \(|1\rangle\)</strong>로 측정된다! (반대 스핀 완벽 상관!)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 양자 터널링, 레이저 밀도 반전 및 큐비트·양자 컴퓨팅 지도 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "우리 태양의 중심 온도는 약 1,500만 K인데, 고전 물리학으로 계산해 보면 양성자 두 개가 전기적 반발력을 이기고 충돌해 핵융합하려면 10억 K 이상이 필요하다! 고전 역학대로라면 태양은 꺼져 있어야 하는데, 왜 지금도 빛나고 있을까?" ② "USB 메모리나 스마트폰의 SSD는 전원을 완전히 뽑아도 사진과 파일이 몇 년씩 안 지워진다. 전기를 막아 놓은 절연체 감옥 안에 전자를 도대체 어떻게 집어넣고 또 어떻게 꺼낼까?" ③ "양자 컴퓨터는 \(0\)과 \(1\)을 동시에 겹쳐서 계산한다는데, 그렇다면 결과를 화면에 띄울 때 \(0\)과 \(1\)이 겹친 글자가 나올까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>터널링 후 파장이 길어진다(에너지 손실) 오개념</em> → SVG 도식의 영역 I과 영역 III 파장 \(\lambda\)를 자로 재어 보게 하며 <strong>"벽을 통과하며 줄어든 건 '키(진폭 = 확률)'이지 '보폭(파장 = 에너지)'이 아니다!"</strong>라는 한 줄 암기 구호를 정착시킨다. ② <em>레이저를 '매우 강한 전구' 정도로만 인식</em> → 일반 \(100\;\text{W}\) 전구와 \(0.005\;\text{W}\)(\(5\;\text{mW}\)) 레이저 포인터를 비교하며, 출력은 2만 분의 1에 불과한 레이저가 왜 눈에 훨씬 위험하고 수 km 밖까지 점을 찍는지(<strong>유도 방출에 의한 결맞음·단색성·지향성</strong>) 대비시킨다. ③ <em>큐비트의 중첩을 "동전이 앞면인지 뒷면인지 손으로 덮어 놓아 내가 모를 뿐"인 고전 확률과 혼동</em> → 고전 동전은 간섭을 일으킬 수 없지만, 큐비트의 복소 진폭(\(\alpha, \beta\))은 부호와 위상을 가져 <strong>두 경로가 만나 서로 지워지는 상쇄 간섭</strong>이 일어난다는 점이 본질적 차이임을 강조한다!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>전반사 감쇠파(광학 터널링) 직관 연결</strong>: 고2에서 배운 빛의 전반사 때 프리즘 바로 바깥에 아주 얇은 감쇠파(Evanescent wave)가 스며 나오는데, 다른 프리즘을 파장 이하 간격으로 바짝 갖다 대면 빛이 공기 틈을 건너뛰어 통과한다(좌절된 전반사, FTIR)! 이는 수학적으로 전자 터널링과 100% 동일한 파동 현상임을 연결하면 학생들의 이해가 폭발적으로 깊어진다. ② <strong>레이저 3준위 밀도 반전 계단 판서</strong>: 1층(바닥 \(E_1\)) → 펌핑 엘리베이터로 3층(\(E_3\)) 직행 → 미끄럼틀 타고 2층 준안정 대기실(\(E_2\))에 승객 수천 명 대기(\(N_2 &gt; N_1\)) → 안내원(광자 1개) 신호에 맞춰 전원 동시 1층 낙하(유도 방출 눈사태)! ③ <strong>큐비트 시뮬레이션 탐구 활동</strong>: IBM Quantum Composer나 PhET 양자 터널링 시뮬레이터로 장벽 폭 \(d\) 슬라이더 변화에 따른 투과율 급변과 아다마르(Hadamard)·CNOT 게이트로 벨 상태 얽힘을 직접 만들어 보는 1차시 탐구 수업을 권장한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 본 단원은 고등학교 물리학 전체 교육과정의 대미를 장식하는 현대물리·양자기술 정점이며, 대학 전자공학(반도체 소자물리·광전자공학), 물리학(양자역학·응집물질물리), 컴퓨터공학(양자 알고리즘·양자 암호) 전공 기초와 직접 연결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 「전자기와 양자」에서 새롭게 대폭 강화된 <strong>양자 터널링(STM·플래시 메모리)·레이저·양자 컴퓨팅(중첩·얽힘·결어긋남)</strong> 영역은 내신 서술형 및 학생부 세특 심화 보고서(예: '2 nm GAA 반도체에서 터널링 누설 전류 제어 원리', 'BB84 양자 암호 프로토콜과 벨 부등식', '초전도 큐비트의 LC 공진과 조셉슨 접합')의 핵심 주제이다. 복잡한 미분방정식 암기보다 <strong>물리적 인과(왜 지수 감쇠인가, 왜 밀도 반전이 필요한가, 왜 양자 간섭이 가속의 핵심인가)</strong>를 정확히 서술할 수 있도록 평가 문항을 설계한다.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>「전자기와 양자」 전체 조망 · 고전 장(Field)의 완성에서 현대 양자 기술의 최전선까지</strong><br>
+      ① <strong>전기장, 전위와 축전기</strong>에서 등전위면과 직교하는 전기장 및 유전체 축전기에 저장된 공간 에너지(\(u_E = \frac{1}{2}\varepsilon E^2\))를 정립하고,<br>
+      ② <strong>자기장과 로렌츠 힘, 교류 회로와 전자기파</strong>에서 하전 입자의 원궤도(\(r = mv/(qB)\)), RLC 공명(\(f_0 = \frac{1}{2\pi\sqrt{LC}}\)), 그리고 변하는 전기장·자기장이 스스로 퍼져 나가는 전자기파(\(c = 1/\sqrt{\mu_0\varepsilon_0}\))와 편광으로 고전 전자기학을 완결했습니다.<br>
+      ③ <strong>빛의 간섭·회절과 도플러 효과</strong>에서 이중·단일 슬릿·회절 격자·렌즈 결상(\(\frac{1}{a}+\frac{1}{b}=\frac{1}{f}\))·도플러 효과로 파동광학의 정점을 밟은 뒤,<br>
+      ④ <strong>양자역학의 기초와 불확정성 원리</strong>에서 흑체복사·콤프턴 산란(\(p = h/\lambda\))·불확정성 원리(\(\Delta x\Delta p \ge \hbar/2\))·슈뢰딩거 파동함수와 무한 퍼텐셜 우물(\(E_n \propto n^2/L^2\))로 미시 세계의 새로운 법칙을 열었습니다.<br>
+      ⑤ 마지막으로 <strong>양자 터널링과 첨단 양자 기술</strong>에서 지수 감쇠 장벽 투과(\(T \approx e^{-2\kappa d}\))·STM·플래시 메모리·유도 방출 레이저·큐비트(중첩·얽힘·양자 간섭)까지 연결하며, 물리학이 곧 오늘과 내일의 첨단 과학기술을 창조하는 언어임을 확인했습니다.
+    </div>
+  </article>
+</body>
+
+</html>

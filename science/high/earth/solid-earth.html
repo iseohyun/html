@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등학교 지구과학, 고체 지구, 판 구조론, 플룸 구조론, 열점, 마그마 생성, 화성암, 퇴적암, 퇴적 구조, 지질 구조, 지사학 법칙, 절대 연령, 반감기, 지질 시대, 2022 개정 교육과정, iseohyun">
+  <meta keywords="고등학교 지구과학, 고체 지구, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>1. 고체 지구: 지구과학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 안내 · 고등학교 일반 선택 〈지구과학〉 · 1. 고체 지구</span>
+      <ul>
+        <li><strong>교과 구분 및 과목 위상</strong>: 2022 개정 교육과정 고등학교 과학과 <strong>일반 선택 과목 〈지구과학〉</strong>의 첫 번째 대단원입니다. 기존 2015 개정 교육과정의 <em>지구과학Ⅰ</em>과 <em>지구과학Ⅱ</em> 내용을 핵심 개념 중심으로 통합·재구성하여, 지구 내부 동역학부터 지질 시대 복원까지 일관된 서사로 학습합니다.</li>
+        <li><strong>2028학년도 수능 범위 및 개편 포인트</strong>: 2028 대입 개편에 따라 수능 과학탐구는 고1 공통과목인 <strong>통합과학1·2</strong>로 일원화되어 일반 선택 〈지구과학〉은 <strong>2028 수능 출제 범위에서 제외</strong>됩니다. 그러나 고교학점제 이공계·지구환경·자원·토목·해양·대기·우주 계열 진학 학생의 핵심 내신 과목이자, 진로 선택 〈지구시스템과학〉·〈행성우주과학〉 및 대학 <em>일반지구과학</em>으로 직결되는 필수 기초입니다. 2015 개정 대비 지엽적 암기보다는 <strong>고지자기·음향 측심·P-T 상평형 그래프·지질 단면도·방사성 반감기 정량 자료 해석</strong> 비중이 한층 강화되었습니다.</li>
+        <li><strong>선수 단원 연계</strong>: 중1 <a href="#/science/middle/first/geosphere.html">지권의 변화</a>(지각·맨틀·외핵·내핵, 화성암·퇴적암·변성암 기초, 대륙 이동설), 고1 통합과학1 <a href="#/science/high/integrated1/earth.html">지구 시스템</a>(판의 경계와 지각 변동), 고1 통합과학2 <a href="#/science/high/integrated2/biodiversity.html">생물 다양성과 유지</a>(지질 시대와 대멸종).</li>
+      </ul>
+    </div>
+
+    <p>
+      우리가 딛고 서 있는 단단한 암석의 세계는 결코 멈춰 있지 않습니다.
+      지구 내부의 방대한 열에너지는 수억 년에 걸쳐 초대륙을 쪼개고 다시 합치며, 깊은 맨틀에서는 거대한 <strong>플룸(plume)</strong>이 승강하여 해령·해구·열점에 불을 지핍니다.
+      그 불길 속에서 암석이 녹아 <strong>마그마와 화성암</strong>이 태어나고, 지표로 드러난 암석은 물과 바람에 깎여 <strong>퇴적암과 퇴적 구조</strong>로 차곡차곡 쌓이며, 지각 변동의 압력을 받아 <strong>습곡·단층·부정합</strong>이라는 지질의 상처를 남깁니다.
+      그리고 마침내 지질학자들은 지층 속에 담긴 <strong>화석과 방사성 동위원소 시계</strong>를 해독하여 46억 년 지구의 역사를 한 권의 연대기로 복원해 냅니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 고등학교 〈지구과학〉 1. 고체 지구 전체 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준(요지)</th>
+          <th>핵심 원리·그래프·정량 도구</th>
+          <th>후속·대학 기초 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>판 구조론의 정립과 플룸 구조론</strong></td>
+          <td><var>12지과01-01</var><br><var>12지과01-02</var></td>
+          <td>베게너→홈스→헤스·디츠→판 구조론, 음향 측심(\(d=\frac{1}{2}vt\)), 고지자기 줄무늬 대칭, 변환 단층, 섭입대 잡아당김 vs 해령 밀어냄, 차가운/뜨거운 플룸과 열점(하와이)</td>
+          <td>지구시스템과학(지진파 토모그래피·지구 내부 구조), 구조지질학, 지구물리학</td>
+        </tr>
+        <tr>
+          <td><strong>마그마의 생성과 화성암</strong></td>
+          <td><var>12지과01-03</var></td>
+          <td>지하 온도 곡선 vs 용융 곡선(\(P\text{-}T\) 그래프) 3대 경로(감압·물 유입·가열) + 혼합, \(\text{SiO}_2\) 함량×냉각 속도 6대 화성암, 보웬 반응 계열, 한반도 판상·주상 절리</td>
+          <td>지구시스템과학(편광 현미경·광물학), 암석학(화성암 성인론)</td>
+        </tr>
+        <tr>
+          <td><strong>퇴적암과 지질 구조</strong></td>
+          <td><var>12지과01-04</var></td>
+          <td>육상·연안·해양 퇴적 환경, 속성 작용(다짐·교결), 쇄설성·화학적·유기적 퇴적암, 4대 퇴적 구조(사층리·점이층리·연흔·건열) 역전 판별, 습곡·단층·부정합·관입·포획</td>
+          <td>퇴적학, 층서학, 지질도 해석(주향과 경사 — 지구시스템과학)</td>
+        </tr>
+        <tr>
+          <td><strong>지구의 역사와 지질 시대</strong></td>
+          <td><var>12지과01-05</var></td>
+          <td>지사학 5대 법칙, 복합 지질 단면 상대 연령 추론, 방사성 동위원소 반감기 \(N = N_0\left(\frac{1}{2}\right)^{t/T}\) 정량 계산, 표준 vs 시상 화석, 5대 대멸종과 지질 시대 변천</td>
+          <td>지구과학 2단원(기후 변화), 고생물학, 동위원소 지질연대학</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1. 판 구조론의 정립과 플룸 구조론 -->
+    <!-- ===================================================================== -->
+    <h1>판 구조론의 정립과 플룸 구조론</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · 중1 지권의 변화 &amp; 고1 통합과학1 지구 시스템</span>
+      <ul>
+        <li><strong>지구 내부 층상 구조</strong>: 지각(대륙 지각 평균 약 35 km, 해양 지각 평균 약 5 km) → 맨틀(깊이 약 2900 km까지, 지구 부피의 약 80%, <strong>고체 상태</strong>) → 외핵(깊이 2900~5100 km, 액체 철·니켈 대류로 지구 자기장 형성) → 내핵(깊이 5100~6400 km, 고체).</li>
+        <li><strong>판(Plate)의 정의</strong>: 지각만 뜻하는 것이 아니라 <strong>지각 + 상부 맨틀의 최상부(단단한 암석권, 평균 두께 약 100 km)</strong>를 합쳐서 판이라 부른다. 판은 그 아래 부분 용융된 <strong>연약권(깊이 약 100~400 km)</strong> 위를 떠서 이동한다.</li>
+      </ul>
+    </div>
+
+    <h2>대륙 이동설에서 판 구조론까지의 발전사</h2>
+
+    <p>
+      현대 지질학의 통합 패러다임인 <strong>판 구조론(Plate Tectonics)</strong>은 어느 날 갑자기 탄생한 이론이 아닙니다.
+      1912년 베게너가 제기한 대담한 가설이 반세기 동안 무시당하다가, 제2차 세계대전 이후 급격히 발달한 <strong>음향 측심·고지자기 측정·심해저 시추·전 지구 지진 관측망</strong>이라는 지구물리학적 기술 혁신을 만나 극적으로 부활하고 완성된 과학사의 대표적 혁명입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>판 구조론 정립 4단계 이론의 핵심 주장·증거·한계 비교</caption>
+      <thead>
+        <tr>
+          <th>이론 (제창자·연도)</th>
+          <th>핵심 주장</th>
+          <th>제시된 결정적 증거</th>
+          <th>당대의 한계와 돌파구</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>대륙 이동설</strong><br>(베게너, 1912)</td>
+          <td>고생대 말 하나의 초대륙 <strong>판게아(Pangaea)</strong>가 중생대 초부터 분리·이동하여 현재의 대륙 분포가 됨</td>
+          <td>① 남미 동해안·아프리카 서해안의 <strong>해안선 일치</strong><br>② 멀리 떨어진 대륙의 <strong>동일 화석 분포</strong>(메소사우루스, 글로소프테리스, 리스트로사우루스)<br>③ 북미 애팔래치아·북유럽 칼레도니아 <strong>산맥(지질 구조)의 연속성</strong><br>④ 남반구 대륙(남미·아프리카·인도·호주·남극)의 <strong>고생대 말 빙하 퇴적층 및 빙하 이동 흔적</strong>(남극 중심으로 모으면 방사상 일치!)</td>
+          <td>대륙 이동의 <strong>원동력</strong>을 지구 자전 원심력과 달의 조석력으로 설명했으나, 단단한 해양 지각을 뚫고 대륙을 밀기엔 에너지가 수백만 배 부족하여 당대 주류 학계(지구수축설·육교설)로부터 기각됨</td>
+        </tr>
+        <tr>
+          <td><strong>맨틀 대류설</strong><br>(홈스, 1928~1929)</td>
+          <td>맨틀 내 방사성 원소 붕괴열과 심부 열원으로 <strong>느린 열대류</strong>가 일어나고, 그 위에 얹힌 대륙이 컨베이어 벨트처럼 운반됨</td>
+          <td>맨틀 대류 상승부에서 대륙이 갈라져 새로운 바다가 열리고, 하강부에서 지각이 압축되어 산맥이 형성된다는 이론적 모델 제시</td>
+          <td>당시 해양저 탐사 기술이 전무하여 맨틀 대류의 상승부(해령)와 하강부(해구)를 입증할 <strong>관측 증거 부재</strong></td>
+        </tr>
+        <tr>
+          <td><strong>해저 확장설</strong><br>(헤스·디츠, 1962)</td>
+          <td>맨틀 대류 상승부인 <strong>해령</strong>에서 마그마가 분출해 새로운 해양 지각을 만들고 양쪽으로 확장하며, 오래된 해양 지각은 <strong>해구</strong>에서 맨틀로 소멸함</td>
+          <td>① <strong>음향 측심</strong>으로 발견된 중앙 해령·열곡·해구 지형<br>② <strong>고지자기 줄무늬의 해령 축 대칭</strong>(바인·매튜스, 1963)<br>③ 해령에서 멀어질수록 <strong>해양 지각 연령↑ · 퇴적물 두께↑ · 수심↑</strong><br>④ 해령 어긋난 구간의 <strong>변환 단층</strong>(윌슨, 1965)과 천발 지진<br>⑤ 해구~대륙 쪽 <strong>베니오프대(심발 지진대)</strong></td>
+          <td>해양저 확장과 섭입의 메커니즘을 확립했으나, 대륙 이동·해양 확장·조산 운동·지진·화산을 하나의 구면 기하학으로 통합할 필요 제기</td>
+        </tr>
+        <tr>
+          <td><strong>판 구조론</strong><br>(모건·매켄지·르피숑 등, 1967~1968)</td>
+          <td>지구 겉부분(암석권)이 약 10여 개의 크고 작은 <strong>판(Plate)</strong>으로 나뉘어 연약권 위를 상대 운동하며, <strong>판의 경계</strong>에서 지진·화산·조산 운동이 집중됨</td>
+          <td>해저 확장설의 모든 증거 + 전 지구 지진 진앙 분포가 판의 경계와 정확히 일치 + 현대 <strong>GPS·VLBI 정밀 측지</strong>로 판의 연간 이동 속도(수 cm/년) 직접 측정!</td>
+          <td>판 경계가 아닌 <strong>판 내부 화산(열점: 하와이 등)</strong>과 하부 맨틀까지 이어지는 거대 순환을 설명하지 못함 → <strong>플룸 구조론</strong>으로 확장!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>해저 지형 탐사(음향 측심법)와 판의 확장 속도 정량 공식</strong>
+      <ol>
+        <li><strong>음향 측심법(Echo Sounding)</strong>: 탐사선에서 해저면으로 초음파를 발사해 반사되어 돌아오는 <strong>왕복 시간 \(t\)</strong>를 측정하여 수심 \(d\)를 구한다. 해수 중 음파의 평균 속력 \(v \approx 1500\text{ m/s}\)이다.
+          $$ d = \frac{1}{2} v t $$
+          <em>(주의: \(t\)는 해저까지 갔다가 돌아온 <strong>왕복 시간</strong>이므로 반드시 \(\frac{1}{2}\)을 곱해야 한다!)</em>
+        </li>
+        <li><strong>고지자기 줄무늬를 이용한 판의 이동(확장) 속도</strong>: 해령 축으로부터 거리 \(x\) 떨어진 지점의 해양 지각 연령이 \(T\)라면, <strong>한쪽 판</strong>이 해령으로부터 멀어지는 평균 이동 속력 \(v_{\text{한쪽}}\)은 다음과 같다.
+          $$ v_{\text{한쪽}} = \frac{x}{T} $$
+          이때 해령 양쪽으로 두 판이 대칭적으로 멀어진다면, <strong>두 판 사이의 상대 확장 속력(전체 확장률)</strong>은 \(v_{\text{전체}} = 2 v_{\text{한쪽}}\) (또는 양쪽 지점 사이 거리 \(\Delta X\)를 연령 \(T\)로 나눈 값)이다. 단위 환산(\(1\text{ km} = 10^5\text{ cm}\), \(1\text{ Ma} = 10^6\text{ 년}\))을 활용하면:
+          $$ 1\text{ km/Ma} = \frac{10^5\text{ cm}}{10^6\text{ yr}} = 0.1\text{ cm/yr} \quad \Longleftrightarrow \quad 10\text{ km/Ma} = 1\text{ cm/yr} $$
+        </li>
+      </ol>
+    </div>
+
+    <p>
+      해저 확장설을 의심의 여지 없는 정설로 못 박은 결정타는 <strong>고지자기 줄무늬의 대칭성</strong>과 <strong>변환 단층의 진앙 분포</strong>입니다.
+      해령에서 뿜어져 나온 현무암질 마그마가 식어 <strong>퀴리 온도(Curie temperature, 자철석 약 \(580^\circ\text{C}\))</strong> 아래로 떨어지는 순간, 암석 속 자성 광물들이 <strong>당시 지구 자기장의 방향</strong>으로 자화되어 화석처럼 영구 기록됩니다.
+      지구 자기장은 수십만~수백만 년 간격으로 N극과 S극이 뒤바뀌는 <strong>지자기 역전(Geomagnetic reversal)</strong>을 반복해 왔기 때문에, 해령에서 새로 생긴 해양 지각이 양쪽으로 갈라져 나가면 해령 축을 중심으로 <strong>정자극기(현재와 같은 방향, 지자기 이상 \(+\))</strong>와 <strong>역자극기(현재와 반대 방향, 지자기 이상 \(-\))</strong>의 줄무늬가 완벽한 거울 대칭을 이루게 됩니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 415" width="740" height="415" role="img" aria-label="해령의 고지자기 줄무늬 대칭, 해양 지각 연령과 퇴적물 두께 분포, 변환 단층과 진앙 분포">
+        <defs>
+          <marker id="arr-red1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#c53030" />
+          </marker>
+          <marker id="arr-blue1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#1d4ed8" />
+          </marker>
+          <marker id="arr-gray1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#475569" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="415" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">해저 확장설의 결정적 증거: 고지자기 줄무늬 대칭 · 변환 단층 · 해양 지각 연령 분포</text>
+
+        <!-- ===== UPPER PANEL: TOP VIEW (TRANSFORM FAULT & STRIPES) ===== -->
+        <rect x="18" y="38" width="704" height="162" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="30" y="56" font-size="11.5" font-weight="700" fill="#1e40af">[위에서 본 평면도] 어긋난 해령과 변환 단층(천발 지진 집중 구간)</text>
+
+        <!-- Upper ridge stripes (centered at x=250, y=64..122) -->
+        <g opacity="0.92">
+          <!-- Normal/Reversed stripes left & right of x=250 -->
+          <rect x="70"  y="64" width="32" height="58" fill="#1e3a5f" />
+          <rect x="102" y="64" width="34" height="58" fill="#dbeafe" />
+          <rect x="136" y="64" width="28" height="58" fill="#1e3a5f" />
+          <rect x="164" y="64" width="32" height="58" fill="#dbeafe" />
+          <rect x="196" y="64" width="26" height="58" fill="#1e3a5f" />
+          <rect x="222" y="64" width="16" height="58" fill="#dbeafe" />
+          <rect x="238" y="64" width="24" height="58" fill="#1e3a5f" />
+          <rect x="262" y="64" width="16" height="58" fill="#dbeafe" />
+          <rect x="278" y="64" width="26" height="58" fill="#1e3a5f" />
+          <rect x="304" y="64" width="32" height="58" fill="#dbeafe" />
+          <rect x="336" y="64" width="28" height="58" fill="#1e3a5f" />
+          <rect x="364" y="64" width="34" height="58" fill="#dbeafe" />
+          <rect x="398" y="64" width="32" height="58" fill="#1e3a5f" />
+          <rect x="430" y="64" width="130" height="58" fill="#e2e8f0" />
+        </g>
+
+        <!-- Lower ridge stripes (centered at x=430, y=122..180) -->
+        <g opacity="0.92">
+          <rect x="70"  y="122" width="180" height="58" fill="#e2e8f0" />
+          <rect x="250" y="122" width="32" height="58" fill="#1e3a5f" />
+          <rect x="282" y="122" width="34" height="58" fill="#dbeafe" />
+          <rect x="316" y="122" width="28" height="58" fill="#1e3a5f" />
+          <rect x="344" y="122" width="32" height="58" fill="#dbeafe" />
+          <rect x="376" y="122" width="26" height="58" fill="#1e3a5f" />
+          <rect x="402" y="122" width="16" height="58" fill="#dbeafe" />
+          <rect x="418" y="122" width="24" height="58" fill="#1e3a5f" />
+          <rect x="442" y="122" width="16" height="58" fill="#dbeafe" />
+          <rect x="458" y="122" width="26" height="58" fill="#1e3a5f" />
+          <rect x="484" y="122" width="32" height="58" fill="#dbeafe" />
+          <rect x="516" y="122" width="28" height="58" fill="#1e3a5f" />
+          <rect x="544" y="122" width="16" height="58" fill="#dbeafe" />
+        </g>
+
+        <!-- Ridge double axes -->
+        <line x1="247" y1="64" x2="247" y2="122" stroke="#dc2626" stroke-width="2.5" />
+        <line x1="253" y1="64" x2="253" y2="122" stroke="#dc2626" stroke-width="2.5" />
+        <line x1="427" y1="122" x2="427" y2="180" stroke="#dc2626" stroke-width="2.5" />
+        <line x1="433" y1="122" x2="433" y2="180" stroke="#dc2626" stroke-width="2.5" />
+
+        <!-- Fracture zone & Transform fault -->
+        <line x1="70" y1="122" x2="250" y2="122" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" />
+        <line x1="430" y1="122" x2="560" y2="122" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" />
+        <line x1="250" y1="122" x2="430" y2="122" stroke="#dc2626" stroke-width="3.6" />
+
+        <!-- Earthquake epicenter stars along transform fault -->
+        <circle cx="285" cy="122" r="5" fill="#facc15" stroke="#b91c1c" stroke-width="1.4" />
+        <circle cx="322" cy="122" r="5" fill="#facc15" stroke="#b91c1c" stroke-width="1.4" />
+        <circle cx="360" cy="122" r="5" fill="#facc15" stroke="#b91c1c" stroke-width="1.4" />
+        <circle cx="398" cy="122" r="5" fill="#facc15" stroke="#b91c1c" stroke-width="1.4" />
+
+        <!-- Motion arrows in top view -->
+        <!-- Left of upper ridge: moving left (both sides of fracture zone move left!) -->
+        <line x1="175" y1="106" x2="128" y2="106" stroke="#ffffff" stroke-width="3.6" />
+        <line x1="175" y1="106" x2="125" y2="106" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-gray1)" />
+        <line x1="175" y1="138" x2="128" y2="138" stroke="#ffffff" stroke-width="3.6" />
+        <line x1="175" y1="138" x2="125" y2="138" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-gray1)" />
+        <!-- Inside transform fault: opposite directions! -->
+        <line x1="305" y1="104" x2="362" y2="104" stroke="#ffffff" stroke-width="4" />
+        <line x1="305" y1="104" x2="365" y2="104" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red1)" />
+        <line x1="375" y1="140" x2="318" y2="140" stroke="#ffffff" stroke-width="4" />
+        <line x1="375" y1="140" x2="315" y2="140" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red1)" />
+        <!-- Right of lower ridge: moving right (both sides move right!) -->
+        <line x1="470" y1="106" x2="517" y2="106" stroke="#ffffff" stroke-width="3.6" />
+        <line x1="470" y1="106" x2="520" y2="106" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-gray1)" />
+        <line x1="470" y1="138" x2="517" y2="138" stroke="#ffffff" stroke-width="3.6" />
+        <line x1="470" y1="138" x2="520" y2="138" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-gray1)" />
+
+        <!-- Labels on top view -->
+        <rect x="218" y="66" width="64" height="17" rx="3" fill="#ffffff" fill-opacity="0.9" />
+        <text x="250" y="78" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">해령 축</text>
+        <rect x="398" y="160" width="64" height="17" rx="3" fill="#ffffff" fill-opacity="0.9" />
+        <text x="430" y="172" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">해령 축</text>
+
+        <rect x="282" y="80" width="116" height="17" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="0.9" />
+        <text x="340" y="92" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">변환 단층 (반대 이동)</text>
+        <rect x="82" y="150" width="130" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.9" />
+        <text x="147" y="162" font-size="9.5" text-anchor="middle" fill="#334155">단열대 (같은 방향 · 지진 X)</text>
+
+        <!-- Right legend box for top view -->
+        <rect x="574" y="62" width="138" height="124" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="584" y="79" font-size="10.5" font-weight="700" fill="#0f172a">범례 (평면·단면 공통)</text>
+        <rect x="584" y="88" width="16" height="11" fill="#1e3a5f" />
+        <text x="606" y="97" font-size="10" fill="#1e293b">정자극기 (+)</text>
+        <rect x="584" y="106" width="16" height="11" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8" />
+        <text x="606" y="115" font-size="10" fill="#1e293b">역자극기 (-)</text>
+        <line x1="584" y1="130" x2="600" y2="130" stroke="#dc2626" stroke-width="3" />
+        <text x="606" y="133" font-size="10" fill="#991b1b">해령 / 변환 단층</text>
+        <circle cx="592" cy="148" r="4.5" fill="#facc15" stroke="#b91c1c" stroke-width="1.2" />
+        <text x="606" y="152" font-size="10" fill="#1e293b">천발 지진 진앙</text>
+        <rect x="584" y="162" width="16" height="11" fill="#fde68a" stroke="#d97706" stroke-width="0.8" />
+        <text x="606" y="171" font-size="10" fill="#1e293b">심해저 퇴적물</text>
+
+        <!-- ===== LOWER PANEL: CROSS SECTION ===== -->
+        <rect x="18" y="210" width="704" height="194" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="30" y="228" font-size="11.5" font-weight="700" fill="#1e40af">[단면도] 해령을 축으로 한 고지자기 대칭 · 연령 · 수심 · 퇴적물 두께 변화</text>
+
+        <!-- Ocean water fill -->
+        <rect x="34" y="238" width="672" height="86" fill="#eff6ff" />
+        <line x1="34" y1="238" x2="706" y2="238" stroke="#3b82f6" stroke-width="1.4" />
+        <text x="42" y="250" font-size="9.5" fill="#1d4ed8">해수면</text>
+
+        <!-- Asthenosphere background below oceanic crust -->
+        <path d="M34,306 Q200,295 352,262 L370,270 L388,262 Q540,295 706,306 L706,360 L34,360 Z" fill="#fed7aa" />
+
+        <!-- Symmetric striped oceanic crust (upper surface to lower surface ~24px) -->
+        <!-- Center ridge rift valley at x=370 -->
+        <g stroke="#334155" stroke-width="0.6">
+          <!-- Center normal (+): 348..392 -->
+          <polygon points="348,258 362,256 370,264 378,256 392,258 392,282 370,287 348,282" fill="#1e3a5f" />
+          <!-- Reversed (-) 1: left 316..348, right 392..424 -->
+          <polygon points="316,265 348,258 348,282 316,289" fill="#dbeafe" />
+          <polygon points="392,258 424,265 424,289 392,282" fill="#dbeafe" />
+          <!-- Normal (+) 2: left 268..316, right 424..472 -->
+          <polygon points="268,274 316,265 316,289 268,298" fill="#1e3a5f" />
+          <polygon points="424,265 472,274 472,298 424,289" fill="#1e3a5f" />
+          <!-- Reversed (-) 3: left 208..268, right 472..532 -->
+          <polygon points="208,282 268,274 268,298 208,306" fill="#dbeafe" />
+          <polygon points="472,274 532,282 532,306 472,298" fill="#dbeafe" />
+          <!-- Normal (+) 4: left 130..208, right 532..610 -->
+          <polygon points="130,290 208,282 208,306 130,314" fill="#1e3a5f" />
+          <polygon points="532,282 610,290 610,314 532,306" fill="#1e3a5f" />
+          <!-- Reversed (-) 5: left 34..130, right 610..706 -->
+          <polygon points="34,296 130,290 130,314 34,320" fill="#dbeafe" />
+          <polygon points="610,290 706,296 706,320 610,314" fill="#dbeafe" />
+        </g>
+
+        <!-- Deep-sea sediment wedges (0 thickness at ridge, thick away from ridge) -->
+        <polygon points="348,258 268,274 130,290 34,296 34,280 130,278 268,268 348,258" fill="#fde68a" stroke="#b45309" stroke-width="0.9" />
+        <polygon points="392,258 472,274 610,290 706,296 706,280 610,278 472,268 392,258" fill="#fde68a" stroke="#b45309" stroke-width="0.9" />
+
+        <!-- Magma upwelling & convection arrows -->
+        <path d="M362,354 L362,310 Q362,298 345,298 L292,306" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red1)" />
+        <path d="M378,354 L378,310 Q378,298 395,298 L448,306" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red1)" />
+        <polygon points="364,288 370,263 376,288" fill="#ef4444" />
+
+        <!-- Polarity signs on crust -->
+        <text x="370" y="278" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">+</text>
+        <text x="332" y="279" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a5f">-</text>
+        <text x="408" y="279" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a5f">-</text>
+        <text x="292" y="287" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">+</text>
+        <text x="448" y="287" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">+</text>
+        <text x="238" y="295" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a5f">-</text>
+        <text x="502" y="295" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a5f">-</text>
+        <text x="169" y="303" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">+</text>
+        <text x="571" y="303" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">+</text>
+
+        <!-- Ridge callout at top -->
+        <text x="370" y="250" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">해령 (열곡 · 0 Ma)</text>
+        <text x="370" y="352" font-size="10.5" font-weight="700" text-anchor="middle" fill="#9a3412">맨틀 대류 상승부 (마그마 분출)</text>
+
+        <!-- Bottom summary arrows & trends -->
+        <line x1="300" y1="376" x2="54" y2="376" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue1)" />
+        <line x1="440" y1="376" x2="686" y2="376" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue1)" />
+        <text x="176" y="393" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">멀어질수록: 연령 ↑ · 수심 ↑ · 퇴적물 두께 ↑ · 열류량 ↓</text>
+        <text x="564" y="393" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">멀어질수록: 연령 ↑ · 수심 ↑ · 퇴적물 두께 ↑ · 열류량 ↓</text>
+      </svg>
+      <span class="caption">해령을 축으로 한 고지자기 줄무늬 대칭, 변환 단층의 반대 방향 상대 운동, 해양 지각 연령·퇴적물 두께·수심 분포</span>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 · 음향 측심 수심 및 고지자기 줄무늬를 이용한 판의 확장 속도 계산</strong>
+      <p><strong>[문제]</strong> 어느 해령을 횡단하며 음향 측심과 고지자기 탐사를 수행한 결과 다음 자료를 얻었다.</p>
+      <ul>
+        <li>해령 정상부 A 지점의 음파 왕복 시간은 \(4.0\text{ s}\), 해령에서 서쪽으로 \(240\text{ km}\) 떨어진 B 지점의 음파 왕복 시간은 \(6.0\text{ s}\)이었다. (해수 중 음파 속력 \(v = 1500\text{ m/s}\))</li>
+        <li>B 지점 해양 지각의 연령은 \(600\text{만 년}(6.0\text{ Ma})\)이며, 해령 양쪽 판은 대칭적으로 같은 속력으로 확장한다.</li>
+      </ul>
+      <p><strong>[풀이]</strong></p>
+      <ol>
+        <li><strong>A, B 지점의 수심 비교</strong>:
+          $$ d_A = \frac{1}{2} \times 1500 \times 4.0 = \mathbf{3000\text{ m}}, \qquad d_B = \frac{1}{2} \times 1500 \times 6.0 = \mathbf{4500\text{ m}} $$
+          해령(A)에서 멀어질수록 해양 지각이 냉각되어 밀도가 커지므로 수심이 \(1500\text{ m}\) 더 깊어졌음을 확인할 수 있다.</li>
+        <li><strong>서쪽 판의 평균 이동 속력(\(v_{\text{한쪽}}\))과 양쪽 판의 상대 확장 속력(\(v_{\text{전체}}\))</strong>:
+          $$ v_{\text{한쪽}} = \frac{240\text{ km}}{6.0\text{ Ma}} = \frac{240 \times 10^5\text{ cm}}{6.0 \times 10^6\text{ yr}} = \mathbf{4.0\text{ cm/yr}} $$
+          양쪽 판이 대칭적으로 멀어지므로 두 판 사이의 전체 확장 속력은 \(v_{\text{전체}} = 2 \times 4.0 = \mathbf{8.0\text{ cm/yr}}\)이다.</li>
+      </ol>
+    </div>
+
+    <h2>판의 경계, 구조와 이동 원동력</h2>
+
+    <p>
+      지구 표면은 유라시아판·태평양판·북아메리카판·인도-호주판·아프리카판·남아메리카판·남극판 등 약 10여 개의 크고 작은 판으로 덮여 있습니다.
+      판의 경계는 두 판이 서로 벌어지느냐(발산형), 가까워지느냐(수렴형), 스쳐 지나가느냐(보존형)에 따라 응력·단층·지진 깊이·화산 활동이 뚜렷하게 달라집니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>판의 3대 경계와 지각 변동·지형 완벽 비교</caption>
+      <thead>
+        <tr>
+          <th>경계 유형</th>
+          <th>세부 구분</th>
+          <th>작용하는 힘 · 단층</th>
+          <th>지진 깊이</th>
+          <th>화산 활동</th>
+          <th>대표 지형 및 지역</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2"><strong>발산형 경계</strong><br>(판 생성)</td>
+          <td>해양판 ↔ 해양판</td>
+          <td rowspan="2"><strong>장력</strong> (양쪽으로 잡아당김)<br>→ <strong>정단층</strong></td>
+          <td rowspan="2">천발 지진</td>
+          <td rowspan="2">활발 (현무암질 마그마)</td>
+          <td>해령·열곡 (대서양 중앙 해령, 동태평양 해령, 아이슬란드)</td>
+        </tr>
+        <tr>
+          <td>대륙판 ↔ 대륙판</td>
+          <td>대륙 열곡대 (동아프리카 열곡대 → 미래의 새 해양!)</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>수렴형 경계</strong><br>(판 소멸·충돌)</td>
+          <td>섭입형: 해양판 → 대륙판<br>(밀도: 해양판 &gt; 대륙판)</td>
+          <td rowspan="3"><strong>횡압력</strong> (양쪽에서 밀어 누름)<br>→ <strong>역단층</strong> · 습곡</td>
+          <td rowspan="2">천발 · 중발 · <strong>심발 지진</strong><br>(베니오프대)</td>
+          <td rowspan="2">활발 (안산암질·현무암질·유문암질)</td>
+          <td>해구 + 호상 열도(일본 해구·일본 열도)<br>해구 + 습곡 산맥(페루-칠레 해구·안데스 산맥)</td>
+        </tr>
+        <tr>
+          <td>섭입형: 해양판 → 해양판<br>(밀도 큰 늙은 해양판 섭입)</td>
+          <td>해구 + 호상 열도 (마리아나 해구·마리아나 제도, 알류샨 열도)</td>
+        </tr>
+        <tr>
+          <td>충돌형: 대륙판 ↔ 대륙판<br>(밀도 비슷해 섭입 곤란)</td>
+          <td>천발 · 중발 지진<br>(심발 거의 X)</td>
+          <td><strong>거의 없음</strong><br>(마그마 생성 미약)</td>
+          <td>거대 습곡 산맥 (히말라야 산맥, 알프스 산맥)</td>
+        </tr>
+        <tr>
+          <td><strong>보존형 경계</strong><br>(생성·소멸 X)</td>
+          <td>수평 엇갈림</td>
+          <td><strong>전단력</strong><br>→ <strong>주향이동 단층</strong></td>
+          <td>천발 지진</td>
+          <td><strong>거의 없음</strong></td>
+          <td>변환 단층 (해령 어긋난 구간, 미국 산안드레아스 단층)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>핵심 원리 · 판 이동의 3대 원동력: 왜 '섭입대 잡아당김'이 가장 강력한가?</strong>
+      <p>과거에는 맨틀 대류가 판 바닥을 문지르며 끌고 가는 힘(기저 항력)만 강조했으나, 현대 지구동역학에서는 판 자체의 밀도 차이와 중력에 의해 발생하는 두 힘의 기여가 훨씬 크다는 사실이 밝혀졌습니다.</p>
+      <ol>
+        <li><strong>섭입대에서 판이 잡아당기는 힘 (Slab pull, 가장 지배적!)</strong>: 해령에서 멀어진 오래된 해양판은 식어서 밀도가 아래의 연약권보다 커진다. 이 차갑고 무거운 해양판이 해구에서 연약권 속으로 가라앉으면서(에클로자이트 상변이로 밀도 더욱 증가!), 뒤따라오는 판 전체를 강한 중력으로 끌어당긴다. 실제로 <strong>섭입대 경계 비율이 높은 태평양판·나스카판·코코스판은 연 7~10 cm로 매우 빠르게 이동</strong>하는 반면, 섭입대가 거의 없는 유라시아판·아프리카판·남극판은 연 1~2 cm로 느리다!</li>
+        <li><strong>해령에서 판을 밀어내는 힘 (Ridge push)</strong>: 해령은 뜨거운 맨틀 상승으로 주변 심해 평원보다 2~3 km 높게 솟아 있다. 이 경사진 사면을 따라 냉각된 암석권이 중력에 의해 양옆으로 미끄러져 내려가며 판을 밀어낸다.</li>
+        <li><strong>맨틀 대류에 의한 기저 항력 (Mantle drag)</strong>: 연약권의 흐름과 판의 운동 방향이 같으면 추진력이 되지만, 판이 연약권보다 빠르게 움직일 때는 오히려 저항력으로 작용하기도 한다.</li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>심화 연계 · 고지자기 복각(\(I\))과 고위도(\(\phi\)), 겉보기 극 이동 경로(APWP)</strong>
+      <p>지구를 중심에 막대자석(지축과 거의 일치하는 쌍극자 자기장)이 놓인 구체로 근사하면, 암석이 생성된 당시의 위도 \(\phi\)와 암석에 기록된 고지자기 <strong>복각(지표면과 자기력선이 이루는 각) \(I\)</strong> 사이에는 다음 관계식이 성립한다.</p>
+      $$ \tan I = 2 \tan \phi $$
+      <ul>
+        <li>북반구에서는 자기력선이 지표면을 뚫고 들어가므로 <strong>복각 \(I &gt; 0\) (\(+\))</strong>, 적도에서는 수평이므로 <strong>\(I = 0^\circ\)</strong>, 남반구에서는 뚫고 나오므로 <strong>복각 \(I &lt; 0\) (\(-\))</strong>이다. (예: 인도 대륙 암석의 복각이 고생대 말 음(-)에서 현재 양(+)으로 변했다면, 인도 대륙이 남반구에서 적도를 넘어 북반구로 북상했음을 정량 입증!)</li>
+        <li><strong>겉보기 극 이동 경로(Apparent Polar Wander Path)</strong>: 유럽 대륙과 북아메리카 대륙의 시대별 암석으로 복원한 '지자기 북극의 이동 경로'가 서로 다른 곡선으로 나타난다. 지구의 지자기 북극은 언제나 1개뿐이므로, 두 곡선을 포개어 일치시키면 두 대륙이 과거에 하나로 붙어 있다가 대서양이 열리며 갈라졌음이 독립적으로 증명된다!</li>
+      </ul>
+    </div>
+
+    <h2>플룸 구조론과 열점 화산 활동</h2>
+
+    <p>
+      판 구조론은 지진과 화산의 90% 이상을 명쾌하게 설명했지만, 두 가지 결정적 수수께끼를 남겼습니다.
+      첫째, 태평양 한가운데(판 경계에서 수천 km 떨어진 판 내부)에 놓인 <strong>하와이 제도</strong>나 북아메리카 대륙 내부의 <strong>옐로스톤</strong>에서는 왜 수천만 년 동안 거대한 화산 활동이 계속되는가?
+      둘째, 해구에서 섭입한 해양판은 깊이 660 km의 상부·하부 맨틀 경계에서 멈추는가, 아니면 외핵 경계(2900 km)까지 내려가는가?
+      이 질문에 답하며 등장한 전 지구 규모 지구 내부 동역학 모델이 바로 <strong>플룸 구조론(Plume Tectonics)</strong>입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>차가운 하강 플룸 vs 뜨거운 상승 플룸 핵심 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>차가운 하강 플룸 (Cold Plume)</th>
+          <th>뜨거운 상승 플룸 (Hot Plume)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>생성 원인과 위치</strong></td>
+          <td>수렴형 경계(해구)에서 섭입한 차가운 해양판이 깊이 약 660 km 경계에 축적되다가, 임계 질량을 넘으면 무거워져 <strong>외핵-맨틀 경계(약 2900 km)</strong>까지 수직 하강</td>
+          <td>차가운 플룸이 외핵 경계에 도달해 교란을 일으키면, 외핵의 열을 공급받아 뜨겁고 가벼워진 맨틀 물질이 <strong>외핵 경계(2900 km)에서 지표 부근</strong>까지 기둥 모양으로 수직 상승</td>
+        </tr>
+        <tr>
+          <td><strong>온도 · 밀도</strong></td>
+          <td>주변 맨틀보다 <strong>온도 낮음 · 밀도 큼</strong></td>
+          <td>주변 맨틀보다 <strong>온도 높음 · 밀도 작음</strong></td>
+        </tr>
+        <tr>
+          <td><strong>지진파 속도 편차</strong><br>(토모그래피)</td>
+          <td>단단하고 밀도·탄성계수가 커서 지진파 속도 <strong>빠름 (양(+) 편차, 청색 표시)</strong></td>
+          <td>고온·부분 용융 경향으로 지진파 속도 <strong>느림 (음(-) 편차, 적색 표시)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>대표 분포 지역</strong></td>
+          <td><strong>아시아 대륙 동부</strong>(일본 해구·마리아나 해구 하부), 남아메리카 서부 하부</td>
+          <td><strong>남태평양 중앙부</strong>(하와이·타히티 열점), <strong>아프리카 대륙 하부</strong>(동아프리카 열곡대), 아이슬란드 하부</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      뜨거운 상승 플룸이 암석권 바로 아래에 도달해 고정된 마그마 공급원을 형성한 곳을 <strong>열점(Hot Spot)</strong>이라 합니다.
+      열점은 하부 맨틀에 뿌리를 두고 있어 <strong>위치가 거의 고정</strong>되어 있는 반면, 그 위의 <strong>판은 계속 이동</strong>합니다.
+      마치 고정된 촛불(열점) 위로 종이(판)를 천천히 밀고 지나가면 종이 위에 일렬로 그을음이 남는 것처럼, 열점 위를 지나간 판 위에는 <strong>화산섬과 해산(해저 화산)이 일렬로 늘어선 열도</strong>가 형성됩니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 420" width="740" height="420" role="img" aria-label="전 맨틀 차가운 플룸과 뜨거운 플룸 단면 및 하와이-엠퍼러 열점 화산섬 배열">
+        <defs>
+          <marker id="arr-cold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#1d4ed8" />
+          </marker>
+          <marker id="arr-hot" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#dc2626" />
+          </marker>
+          <marker id="arr-blk" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#0f172a" />
+          </marker>
+          <linearGradient id="hotGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#dc2626" />
+            <stop offset="60%" stop-color="#f97316" />
+            <stop offset="100%" stop-color="#ef4444" />
+          </linearGradient>
+          <linearGradient id="coldGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d4ed8" />
+            <stop offset="100%" stop-color="#3b82f6" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="740" height="420" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">플룸 구조론(전 맨틀 승강)과 열점 화산섬 배열(하와이-엠퍼러 해산열)</text>
+
+        <!-- ===== LEFT PANEL: WHOLE-MANTLE PLUME CROSS-SECTION ===== -->
+        <rect x="18" y="38" width="424" height="368" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="30" y="56" font-size="11.5" font-weight="700" fill="#1e40af">[단면도] 차가운 하강 플룸과 뜨거운 상승 플룸 (지진파 토모그래피 모델)</text>
+
+        <!-- Depth zones (x=66..428) -->
+        <!-- Sky / ocean strip -->
+        <rect x="66" y="70" width="362" height="22" fill="#e0f2fe" />
+        <!-- Upper mantle (y=92..182) -->
+        <rect x="66" y="92" width="362" height="90" fill="#fef3c7" />
+        <!-- Lower mantle (y=182..334) -->
+        <rect x="66" y="182" width="362" height="152" fill="#fed7aa" />
+        <!-- Outer core (y=334..392) -->
+        <rect x="66" y="334" width="362" height="58" fill="#f59e0b" />
+        <text x="247" y="370" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">외핵 (액체 철·니켈, 초고온 열원)</text>
+
+        <!-- 660 km and 2900 km boundaries -->
+        <line x1="66" y1="182" x2="428" y2="182" stroke="#92400e" stroke-width="1.3" stroke-dasharray="5,4" />
+        <line x1="66" y1="334" x2="428" y2="334" stroke="#7c2d12" stroke-width="1.8" />
+
+        <!-- Depth axis labels -->
+        <text x="61" y="96" font-size="9.5" text-anchor="end" fill="#334155">0 km</text>
+        <text x="61" y="180" font-size="9.5" font-weight="700" text-anchor="end" fill="#92400e">660</text>
+        <text x="61" y="191" font-size="9" text-anchor="end" fill="#92400e">km</text>
+        <text x="61" y="332" font-size="9.5" font-weight="700" text-anchor="end" fill="#7c2d12">2900</text>
+        <text x="61" y="343" font-size="9" text-anchor="end" fill="#7c2d12">km</text>
+        <text x="422" y="138" font-size="9.5" text-anchor="end" fill="#92400e">상부 맨틀</text>
+        <text x="422" y="258" font-size="9.5" text-anchor="end" fill="#9a3412">하부 맨틀</text>
+
+        <!-- Lithosphere plates -->
+        <!-- Left continental/overriding plate -->
+        <rect x="66" y="84" width="110" height="18" fill="#94a3b8" stroke="#475569" stroke-width="1" />
+        <!-- Right oceanic plate moving left toward trench & over hot spot -->
+        <rect x="178" y="88" width="250" height="12" fill="#475569" stroke="#1e293b" stroke-width="1" />
+        <!-- Trench notch -->
+        <polygon points="172,88 182,88 176,97" fill="#0284c7" />
+        <text x="176" y="79" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0369a1">해구</text>
+
+        <!-- Subducting slab & Cold Plume sinking to CMB -->
+        <path d="M180,92 Q158,125 148,162 Q142,178 122,182 Q152,190 158,210 L166,315 Q168,334 198,334 L132,334 Q146,320 144,295 L136,204 Q112,192 108,180 Q132,172 138,154 Q148,120 168,94 Z" fill="url(#coldGrad)" opacity="0.88" />
+        <line x1="154" y1="264" x2="156" y2="316" stroke="#ffffff" stroke-width="2.4" marker-end="url(#arr-cold)" />
+        <rect x="72" y="212" width="118" height="44" rx="4" fill="#eff6ff" fill-opacity="0.95" stroke="#3b82f6" stroke-width="1" />
+        <text x="131" y="227" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">차가운 하강 플룸</text>
+        <text x="131" y="240" font-size="9" text-anchor="middle" fill="#1e40af">온도 ↓ · 밀도 ↑</text>
+        <text x="131" y="251" font-size="9" text-anchor="middle" fill="#1e40af">지진파 속도 빠름 (+)</text>
+
+        <!-- CMB thermal disturbance arrow from cold plume to hot plume -->
+        <path d="M204,327 Q254,320 296,327" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-hot)" />
+        <text x="252" y="317" font-size="9" font-weight="700" text-anchor="middle" fill="#991b1b">외핵 경계 교란·열 공급</text>
+
+        <!-- Hot Plume rising from CMB to Hot Spot -->
+        <path d="M294,334 Q314,316 322,272 L326,158 Q312,140 310,124 Q310,104 344,100 Q378,104 378,124 Q376,140 362,158 L366,272 Q374,316 394,334 Z" fill="url(#hotGrad)" opacity="0.9" />
+        <line x1="344" y1="208" x2="344" y2="132" stroke="#fef08a" stroke-width="2.4" marker-end="url(#arr-hot)" />
+
+        <rect x="278" y="216" width="128" height="44" rx="4" fill="#fef2f2" fill-opacity="0.95" stroke="#dc2626" stroke-width="1" />
+        <text x="342" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">뜨거운 상승 플룸</text>
+        <text x="342" y="244" font-size="9" text-anchor="middle" fill="#b91c1c">온도 ↑ · 밀도 ↓</text>
+        <text x="342" y="255" font-size="9" text-anchor="middle" fill="#b91c1c">지진파 속도 느림 (-)</text>
+
+        <!-- Hot spot volcanoes on moving plate -->
+        <!-- Active volcano at x=344 -->
+        <polygon points="334,88 344,72 354,88" fill="#dc2626" stroke="#7f1d1d" stroke-width="1" />
+        <!-- Older extinct volcanoes to the left -->
+        <polygon points="296,88 304,76 312,88" fill="#64748b" />
+        <polygon points="260,88 266,80 272,88" fill="#94a3b8" />
+        <polygon points="228,88 233,83 238,88" fill="#94a3b8" />
+        <!-- Plate movement arrow -->
+        <line x1="322" y1="68" x2="256" y2="68" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-blk)" />
+        <text x="288" y="64" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f172a">판 이동 방향</text>
+        <text x="378" y="81" font-size="10" font-weight="700" fill="#b91c1c">열점 (고정)</text>
+
+        <!-- ===== RIGHT PANEL: HAWAII-EMPEROR SEAMOUNT CHAIN ===== -->
+        <rect x="454" y="38" width="268" height="368" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="466" y="56" font-size="11.5" font-weight="700" fill="#1e40af">[평면 지도] 하와이-엠퍼러 해산열</text>
+
+        <!-- Ocean map area -->
+        <rect x="466" y="66" width="244" height="252" rx="4" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1" />
+
+        <!-- Compass -->
+        <line x1="686" y1="100" x2="686" y2="78" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-blk)" />
+        <text x="686" y="75" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e293b">N</text>
+
+        <!-- Chain track line -->
+        <polyline points="676,274 646,258 614,242 578,224 542,205 524,166 510,130 496,94" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3" />
+
+        <!-- Emperor seamounts (older, NNW) -->
+        <circle cx="496" cy="94" r="5" fill="#475569" />
+        <text x="506" y="97" font-size="9.5" fill="#1e293b">메이지 해산 (~82 Ma)</text>
+        <circle cx="510" cy="130" r="5" fill="#475569" />
+        <text x="520" y="133" font-size="9.5" fill="#1e293b">수이코 해산 (~65 Ma)</text>
+
+        <!-- Bend (~43-47 Ma) -->
+        <circle cx="542" cy="205" r="6" fill="#f59e0b" stroke="#92400e" stroke-width="1.4" />
+        <rect x="554" y="182" width="144" height="28" rx="4" fill="#fffbeb" stroke="#f59e0b" stroke-width="1" />
+        <text x="626" y="194" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">꺾임 (약 4300~4700만 년 전)</text>
+        <text x="626" y="205" font-size="8.8" text-anchor="middle" fill="#78350f">판 이동 방향: 북북서 → 서북서</text>
+
+        <!-- Hawaiian islands (younger, WNW) -->
+        <circle cx="578" cy="224" r="5" fill="#64748b" />
+        <text x="568" y="242" font-size="9" text-anchor="end" fill="#334155">미드웨이 (~28 Ma)</text>
+        <circle cx="614" cy="242" r="5.5" fill="#475569" />
+        <text x="608" y="261" font-size="9" text-anchor="end" fill="#334155">카우아이 (~5 Ma)</text>
+        <circle cx="646" cy="258" r="6" fill="#334155" />
+        <text x="646" y="280" font-size="9" text-anchor="middle" fill="#334155">오아후·마우이</text>
+
+        <!-- Current Hot Spot: Hawaii Big Island -->
+        <circle cx="676" cy="274" r="8" fill="#dc2626" stroke="#fef08a" stroke-width="2" />
+        <text x="676" y="298" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">하와이섬 (0 Ma)</text>
+        <text x="676" y="310" font-size="9" text-anchor="middle" fill="#b91c1c">현재 열점·활화산</text>
+
+        <!-- Direction vectors -->
+        <line x1="518" y1="196" x2="484" y2="122" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr-cold)" />
+        <text x="469" y="182" font-size="8.8" font-weight="700" fill="#1d4ed8">① NNW</text>
+        <line x1="658" y1="242" x2="584" y2="206" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-hot)" />
+        <text x="642" y="227" font-size="8.8" font-weight="700" fill="#b91c1c">② WNW</text>
+
+        <!-- Summary rule box -->
+        <rect x="466" y="326" width="244" height="70" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="476" y="344" font-size="10.5" font-weight="700" fill="#0f172a">열점 화산섬 판독 공식</text>
+        <text x="476" y="361" font-size="9.5" fill="#1e293b">• <tspan font-weight="700" fill="#b91c1c">판 이동 방향</tspan> = 현재 열점(젊음) → 오래된 섬</text>
+        <text x="476" y="376" font-size="9.5" fill="#1e293b">• 판 속력 = 두 섬 사이 거리 ÷ 연령 차이</text>
+        <text x="476" y="391" font-size="9.5" fill="#1e293b">• 멀어질수록 <tspan font-weight="700">연령 ↑ · 침식·침강 ↑</tspan> (해산)</text>
+      </svg>
+      <span class="caption">전 맨틀 규모의 차가운/뜨거운 플룸 구조와 하와이-엠퍼러 해산열을 통한 태평양판 이동 방향·속력 복원</span>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 · 하와이 열도 자료를 이용한 태평양판의 이동 방향과 속력 계산</strong>
+      <p><strong>[문제]</strong> 하와이 빅아일랜드(연령 \(0\text{ Ma}\))로부터 북서쪽으로 \(500\text{ km}\) 떨어진 카우아이섬의 화산암 연령은 \(5.0\text{ Ma}\)이고, 같은 방향으로 \(2800\text{ km}\) 떨어진 미드웨이섬의 연령은 \(28.0\text{ Ma}\)이다. 한편 미드웨이섬 너머 약 \(45\text{ Ma}\) 지점에서 해산열은 북북서 방향으로 급격히 꺾인다.</p>
+      <ol>
+        <li><strong>최근 500만 년 동안 태평양판의 이동 방향과 평균 속력</strong>:
+          현재 열점(하와이 빅아일랜드, \(0\text{ Ma}\))에서 오래된 섬(카우아이섬, \(5.0\text{ Ma}\))으로 향하는 방향이 곧 판의 이동 방향이므로 <strong>서북서(북서) 방향</strong>이다.
+          $$ v = \frac{500\text{ km}}{5.0\text{ Ma}} = \frac{500 \times 10^5\text{ cm}}{5.0 \times 10^6\text{ yr}} = \mathbf{10.0\text{ cm/yr}} $$
+          <em>(검산: 미드웨이섬 기준 \(\frac{2800\text{ km}}{28.0\text{ Ma}} = 10.0\text{ cm/yr}\)로 일치!)</em>
+        </li>
+        <li><strong>약 4500만 년 전 꺾임의 지질학적 의미</strong>:
+          열점은 고정되어 있으므로, 태평양판의 이동 방향이 약 4500만 년 전에 <strong>북북서(NNW) 방향에서 서북서(WNW) 방향으로 급변</strong>했음을 의미한다.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 판 구조론 정립사, 고지자기 대칭·변환 단층, 플룸 구조론과 열점 판독</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "베게너는 해안선·화석·산맥·빙하라는 완벽한 증거를 4개나 제시했는데, 왜 당대 과학자들은 50년 동안 그를 무시했을까요?" ② "해령이 어긋난 구간에서 변환 단층을 따라 지진이 나는데, 어긋난 바깥쪽 연장선(단열대)에서는 왜 지진이 거의 나지 않을까요?" ③ "판의 경계가 아닌 태평양 한가운데 하와이에서는 왜 매일 붉은 용암이 흘러나오며, 하와이섬 옆의 섬들은 왜 나이가 다 다를까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"변환 단층에서 해령과 해령 사이의 거리가 점점 멀어진다"</em> → <strong>최다 오답 1순위!</strong> 두 개의 책상(또는 색종이 두 장)을 어긋나게 놓고 가운데 틈(해령)에서 새 종이가 양쪽으로 밀려 나오게 시연하면, <strong>어긋난 두 해령 사이의 거리는 항상 일정</strong>하고 오직 두 해령 사이 구간에서만 양쪽 판이 반대 방향으로 스쳐 지나간다는 사실이 10초 만에 납득된다. ② <em>"열점이 이동하면서 화산섬을 찍어 낸다"</em> → <strong>정반대 오개념!</strong> 촛불(열점)은 책상 위에 고정하고 A4 종이(판)를 천천히 당겨서 그을음 궤적을 상상하게 한다. 그러면 <strong>'판의 이동 방향 = 젊은 섬(현재 열점) → 오래된 섬'</strong> 공식을 거꾸로 외우는 실수가 사라진다. ③ <em>"플룸 구조론은 판 구조론을 폐기한 대체 이론이다"</em> → 판 구조론(상부 암석권의 수평 운동)과 플룸 구조론(전 맨틀의 수직 승강 운동)은 <strong>서로 보완하여 지구의 거대 열 순환을 완성하는 통합 체계</strong>임을 분명히 강조한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>'베게너(원동력 부재) → 홈스(관측 증거 부재) → 헤스·디츠(해저 탐사 4대 증거) → 판 구조론(판 내부 화산 미해결) → 플룸 구조론(토모그래피 전 맨틀 모델)'</strong>의 과학사 질문-한계-돌파 사슬을 한 줄 타임라인으로 판서한다. 고지자기 대칭 활동으로는 검정/흰색 색띠 테이프 두 줄을 책상 틈(해령) 아래에서 위로 뽑아 양옆으로 벌리며 "정자극기-역자극기"를 교대로 칠하는 3분 모형 실험이 압도적으로 효과적이다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1 <em>대륙 이동설</em>과 고1 통합과학1 <em>판의 경계</em>를 지구물리학적 증거(고지자기·음향 측심·토모그래피)로 격상시키는 단원이다. 바로 다음 절의 <strong>해령·섭입대·열점별 마그마 생성 조건</strong>과 4단원의 <strong>고지자기 복각·초대륙 판게아 형성과 대멸종</strong>으로 직접 연결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 계산 문항에서는 ① 음향 측심 왕복 시간의 \(\frac{1}{2}\) 누락, ② 판 확장 속도에서 <strong>한쪽 판 속력 vs 양쪽 판 상대 확장 속력(2배 차이!)</strong>, ③ 단위 환산(\(10\text{ km/Ma} = 1\text{ cm/yr}\))을 집중 점검해야 한다. 변환 단층 문제에서는 화살표를 먼저 <strong>각 해령 축에서 양쪽 수직 바깥 방향으로</strong> 그린 뒤 경계면 양쪽 화살표의 방향이 반대인지 같은지 판정하는 절차를 반복 훈련시킨다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 마그마의 생성과 화성암 -->
+    <!-- ===================================================================== -->
+    <h1>마그마의 생성과 화성암</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · 중1 화성암 &amp; 고1 물질의 결합(규산염 사면체)</span>
+      <ul>
+        <li><strong>마그마와 용암의 차이</strong>: 지하 깊은 곳에서 암석이 녹아 화산 가스(\(\text{H}_2\text{O}, \text{CO}_2\) 등)를 품고 있는 규산염 용융체는 <strong>마그마</strong>, 지표로 분출하여 화산 가스가 대부분 빠져나간 상태는 <strong>용암</strong>이다.</li>
+        <li><strong>규산염 사면체(\(\text{SiO}_4^{4-}\))</strong>: 지각의 90% 이상을 이루는 규산염 광물의 기본 단위. 마그마 속 \(\text{SiO}_2\) 함량이 높을수록 사면체들이 산소를 공유하며 길게 사슬·망상 구조를 이루어 <strong>점성이 매우 커진다</strong>!</li>
+      </ul>
+    </div>
+
+    <h2>지하 온도 곡선과 마그마의 생성 조건</h2>
+
+    <p>
+      많은 사람들이 "지하 깊은 맨틀은 원래 녹아 있는 붉은 마그마 바다일 것"이라고 오해합니다.
+      그러나 지진파 S파가 외핵 경계(2900 km)까지 뚜렷이 통과한다는 사실이 증명하듯, <strong>정상적인 맨틀은 거의 대부분 단단한 고체 상태</strong>입니다.
+      그 이유는 깊어질수록 지하 온도가 올라가는 속도보다 <strong>압력 증가에 따른 맨틀 암석(감람암)의 용융점 상승 속도</strong>가 더 빠르기 때문입니다.
+      따라서 고체 암석이 녹아 마그마가 생성되려면, 정상 지하 온도 곡선 위의 암석이 어떤 지질학적 메커니즘을 통해 <strong>용융 곡선의 오른쪽(고온·액체 영역)</strong>으로 넘어가야 합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 물리화학 원리 · 왜 3개의 용융 곡선은 기울기가 서로 다른가?</strong>
+      <ol>
+        <li><strong>물(\(\text{H}_2\text{O}\))이 없는 맨틀(건조 감람암) 용융 곡선 — 우하향(깊어질수록 용융점 상승)</strong>: 고체 규산염이 액체로 녹을 때는 부피가 팽창한다(\(\Delta V &gt; 0\)). 클라우지우스-클라페이롱 관계(\(\frac{dT_m}{dP} = \frac{T_m \Delta V}{\Delta H} &gt; 0\))에 따라, 깊은 곳일수록 강한 압력이 부피 팽창을 방해하므로 <strong>더 높은 온도</strong>가 되어야 녹는다.</li>
+        <li><strong>물이 포함된 맨틀(함수 감람암) 용융 곡선 — 좌측 이동(용융점 대폭 하강)</strong>: 물 분자(\(\text{H}_2\text{O}\))가 규산염의 강한 공유 결합(\(\text{Si-O-Si}\)) 사이로 끼어들어 결합을 끊어 버린다(\(\text{Si-O-Si} + \text{H}_2\text{O} \to 2\,\text{Si-OH}\)). 결합이 약해진 암석은 훨씬 낮은 온도에서도 쉽게 녹는다!</li>
+        <li><strong>물이 포함된 대륙 지각(화강암질) 용융 곡선 — 좌하향(압력 증가 시 용융점 하강)</strong>: 화강암질 암석은 원래 맨틀보다 용융점이 낮을 뿐 아니라(석영·장석 위주), 지하 \(0\sim 50\text{ km}\) 구간에서는 압력이 높을수록 물이 규산염 용융체에 더 많이 녹아 들어가므로 <strong>깊어질수록 오히려 용융점이 낮아져</strong> 약 \(650\sim 750^\circ\text{C}\)에서도 부분 용융이 시작된다!</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 420" width="740" height="420" role="img" aria-label="지하 온도 곡선과 암석 용융 곡선 P-T 그래프 및 마그마 생성 3대 경로">
+        <defs>
+          <marker id="arr-A" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#dc2626" />
+          </marker>
+          <marker id="arr-B" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#2563eb" />
+          </marker>
+          <marker id="arr-C" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#7c3aed" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="420" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">지하 온도 곡선과 암석 용융 곡선(P-T 그래프) · 3대 마그마 생성 경로</text>
+
+        <!-- Plot area: x=86..486 (0..2000°C, 20px/100°C), y=68..368 (0..200km, 1.5px/km) -->
+        <rect x="86" y="68" width="400" height="300" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+
+        <!-- Subtle molten shading to the right of dry mantle solidus -->
+        <polygon points="306,68 486,68 486,368 466,368 426,293 386,218 346,143" fill="#fee2e2" opacity="0.45" />
+        <text x="430" y="100" font-size="10.5" font-weight="700" fill="#b91c1c">맨틀 용융</text>
+        <text x="430" y="114" font-size="10.5" font-weight="700" fill="#b91c1c">(액체 영역)</text>
+
+        <!-- Grid lines -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="186" y1="68" x2="186" y2="368" />
+          <line x1="286" y1="68" x2="286" y2="368" />
+          <line x1="386" y1="68" x2="386" y2="368" />
+          <line x1="86" y1="143" x2="486" y2="143" />
+          <line x1="86" y1="218" x2="486" y2="218" />
+          <line x1="86" y1="293" x2="486" y2="293" />
+        </g>
+
+        <!-- Top Temperature Axis (X) -->
+        <line x1="86" y1="68" x2="486" y2="68" stroke="#1e293b" stroke-width="1.8" />
+        <text x="286" y="47" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">온도 T (°C)</text>
+        <text x="86" y="62" font-size="10" text-anchor="middle" fill="#334155">0</text>
+        <text x="186" y="62" font-size="10" text-anchor="middle" fill="#334155">500</text>
+        <text x="286" y="62" font-size="10" text-anchor="middle" fill="#334155">1000</text>
+        <text x="386" y="62" font-size="10" text-anchor="middle" fill="#334155">1500</text>
+        <text x="486" y="62" font-size="10" text-anchor="middle" fill="#334155">2000</text>
+
+        <!-- Left Depth / Pressure Axis (Y) -->
+        <line x1="86" y1="68" x2="86" y2="368" stroke="#1e293b" stroke-width="1.8" />
+        <text x="79" y="72" font-size="10" text-anchor="end" fill="#334155">0</text>
+        <text x="79" y="147" font-size="10" text-anchor="end" fill="#334155">50</text>
+        <text x="79" y="222" font-size="10" text-anchor="end" fill="#334155">100</text>
+        <text x="79" y="297" font-size="10" text-anchor="end" fill="#334155">150</text>
+        <text x="79" y="370" font-size="10" text-anchor="end" fill="#334155">200</text>
+        <text x="32" y="218" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 32 218)">← 깊이 (km) · 압력 P 증가</text>
+
+        <!-- Crust / Mantle boundary hint at ~35 km (y=120) -->
+        <line x1="86" y1="120" x2="274" y2="120" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+        <text x="92" y="116" font-size="9" fill="#475569">대륙 지각 하부 (~35 km)</text>
+
+        <!-- Curve 1: Geothermal gradient (Normal Geotherm) -->
+        <path d="M86,68 Q170,98 228,136 T346,218 Q372,285 394,368" fill="none" stroke="#0f172a" stroke-width="2.6" />
+        <text x="398" y="362" font-size="10" font-weight="700" fill="#0f172a">지하 온도 곡선</text>
+
+        <!-- Curve 2: Dry mantle (peridotite) solidus -->
+        <path d="M306,68 L346,143 L386,218 L426,293 L466,368" fill="none" stroke="#dc2626" stroke-width="2.5" />
+        <text x="418" y="252" font-size="9.5" font-weight="700" fill="#b91c1c" transform="rotate(62 418 252)">물 없는 맨틀 용융 곡선</text>
+
+        <!-- Curve 3: Wet mantle (H2O-bearing peridotite) solidus -->
+        <path d="M306,68 Q276,108 286,162 Q296,204 318,236 Q356,294 388,368" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6,4" />
+        <text x="272" y="286" font-size="9.5" font-weight="700" fill="#1d4ed8">물 포함된 맨틀</text>
+        <text x="272" y="298" font-size="9.5" font-weight="700" fill="#1d4ed8">용융 곡선</text>
+
+        <!-- Curve 4: Wet granite (continental crust) solidus -->
+        <path d="M284,68 Q226,95 214,132 Q210,162 215,196" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="7,3,2,3" />
+        <text x="148" y="185" font-size="9.5" font-weight="700" fill="#6d28d9">물 포함된 화강암</text>
+        <text x="148" y="197" font-size="9.5" font-weight="700" fill="#6d28d9">용융 곡선</text>
+
+        <!-- ===== 3 MAGMA GENERATION PATHS ===== -->
+        <!-- Path A: Decompression melting (Ridge / Hot Spot) -->
+        <circle cx="366" cy="268" r="4.5" fill="#dc2626" />
+        <line x1="366" y1="264" x2="366" y2="112" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-A)" />
+        <circle cx="386" cy="150" r="11" fill="#dc2626" />
+        <text x="386" y="154" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">A</text>
+
+        <!-- Path B: Water addition lowering melting point (Subduction Zone) -->
+        <circle cx="346" cy="218" r="4.5" fill="#0f172a" />
+        <line x1="382" y1="218" x2="318" y2="218" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-B)" />
+        <circle cx="340" cy="197" r="11" fill="#2563eb" />
+        <text x="340" y="201" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">B</text>
+
+        <!-- Path C: Temperature rise at lower continental crust -->
+        <circle cx="198" cy="120" r="4.5" fill="#7c3aed" />
+        <line x1="202" y1="120" x2="262" y2="120" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr-C)" />
+        <circle cx="242" cy="103" r="11" fill="#7c3aed" />
+        <text x="242" y="107" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">C</text>
+
+        <!-- ===== RIGHT EXPLANATION PANEL ===== -->
+        <rect x="502" y="42" width="222" height="360" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="514" y="62" font-size="11.5" font-weight="700" fill="#0f172a">마그마 생성 3대 경로 + 혼합</text>
+
+        <!-- Card A -->
+        <rect x="512" y="74" width="202" height="76" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <circle cx="527" cy="90" r="9" fill="#dc2626" />
+        <text x="527" y="94" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">A</text>
+        <text x="541" y="94" font-size="10.5" font-weight="700" fill="#991b1b">압력 감소 (감압 용융)</text>
+        <text x="520" y="111" font-size="9.5" fill="#1e293b">• 장소: <tspan font-weight="700">해령 · 열점</tspan> (맨틀 상승)</text>
+        <text x="520" y="126" font-size="9.5" fill="#1e293b">• 원리: 단열 상승으로 압력 급감</text>
+        <text x="520" y="141" font-size="9.5" font-weight="700" fill="#b91c1c">→ 현무암질 마그마 생성</text>
+
+        <!-- Card B -->
+        <rect x="512" y="158" width="202" height="76" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <circle cx="527" cy="174" r="9" fill="#2563eb" />
+        <text x="527" y="178" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">B</text>
+        <text x="541" y="178" font-size="10.5" font-weight="700" fill="#1e3a8a">물 유입 (용융점 하강)</text>
+        <text x="520" y="195" font-size="9.5" fill="#1e293b">• 장소: <tspan font-weight="700">섭입대</tspan> (해양판 탈수)</text>
+        <text x="520" y="210" font-size="9.5" fill="#1e293b">• 원리: 맨틀에 H₂O 공급 → Tₘ ↓</text>
+        <text x="520" y="225" font-size="9.5" font-weight="700" fill="#1d4ed8">→ 현무암질 마그마 생성</text>
+
+        <!-- Card C -->
+        <rect x="512" y="242" width="202" height="76" rx="5" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" />
+        <circle cx="527" cy="258" r="9" fill="#7c3aed" />
+        <text x="527" y="262" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">C</text>
+        <text x="541" y="262" font-size="10.5" font-weight="700" fill="#5b21b6">온도 상승 (지각 가열)</text>
+        <text x="520" y="279" font-size="9.5" fill="#1e293b">• 장소: <tspan font-weight="700">섭입대 대륙 지각 하부</tspan></text>
+        <text x="520" y="294" font-size="9.5" fill="#1e293b">• 원리: B 마그마가 지각 가열</text>
+        <text x="520" y="309" font-size="9.5" font-weight="700" fill="#6d28d9">→ 유문암질 마그마 생성</text>
+
+        <!-- Card D: Mixing -->
+        <rect x="512" y="326" width="202" height="66" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" />
+        <text x="520" y="344" font-size="10.5" font-weight="700" fill="#92400e">＋ 마그마 혼합 · 분별 결정</text>
+        <text x="520" y="361" font-size="9.5" fill="#1e293b">현무암질(B) ＋ 유문암질(C) 혼합</text>
+        <text x="520" y="378" font-size="9.5" font-weight="700" fill="#b45309">→ 안산암질 마그마 (호상열도·안데스)</text>
+
+        <!-- Bottom foot note -->
+        <text x="286" y="394" font-size="10" text-anchor="middle" fill="#475569">※ 정상 지하 온도 곡선은 모든 깊이에서 건조 맨틀 용융 곡선보다 왼쪽(고체)에 놓인다.</text>
+      </svg>
+      <span class="caption">깊이(압력)-온도 그래프 상의 4대 곡선과 해령·열점(A), 섭입대 맨틀(B), 대륙 지각 하부(C) 마그마 생성 경로</span>
+    </div>
+
+    <div class="warn-box">
+      <strong>수능·내신 최다 함정 경보 · 섭입대에서 마그마는 '해양판 자체'가 녹아 생기는 것이 아니다!</strong>
+      <ul>
+        <li>많은 학생이 "섭입하는 해양판이 마찰열로 직접 녹아 현무암질 마그마가 된다"고 잘못 암기한다.</li>
+        <li>실제 핵심 메커니즘: 섭입하는 해양 지각 속 <strong>함수 광물(각섬석·점토광물 등)</strong>이 깊이 약 100 km에서 고온·고압에 의해 <strong>탈수 작용</strong>을 일으켜 물(\(\text{H}_2\text{O}\))을 방출 → 이 물이 바로 위에 놓인 <strong>연약권 맨틀 쐐기(감람암)</strong>로 올라가 용융점을 낮춤 → <strong>연약권 맨틀이 부분 용융</strong>되어 현무암질 마그마(B)가 탄생한다!</li>
+        <li>그 후 이 뜨거운 현무암질 마그마가 상승하여 대륙 지각 하부에 열을 공급하면 대륙 지각(화강암질)이 녹아 <strong>유문암질 마그마(C)</strong>가 생기고, 둘이 섞여 지표로 분출하는 주력이 바로 일본 열도·안데스 산맥의 <strong>안산암질 마그마</strong>이다!</li>
+      </ul>
+    </div>
+
+    <h2>화성암의 분류와 광물 조성</h2>
+
+    <p>
+      마그마가 식어 굳어 만들어진 <strong>화성암(Igneous rock)</strong>은 두 가지 직교하는 기준 — <strong>① 화학 조성(\(\text{SiO}_2\) 함량)</strong>과 <strong>② 산출 상태(냉각 속도 → 광물 결정 크기, 즉 조직)</strong> — 으로 체계적으로 분류됩니다.
+      지표 부근에서 급랭한 <strong>화산암(분출암)</strong>은 광물이 자랄 시간이 부족해 결정이 매우 작은 <strong>세립질</strong>(또는 유리질·반상 조직)을 띠며, 지하 깊은 곳에서 수십만~수백만 년에 걸쳐 천천히 식은 <strong>심성암(관입암)</strong>은 결정이 크게 자란 <strong>조립질</strong>을 띱니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>\(\text{SiO}_2\) 함량 × 냉각 속도에 따른 6대 화성암 및 마그마 물리적 성질 총정리</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>염기성암 (고철질)</th>
+          <th>중성암</th>
+          <th>산성암 (규장질)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(\text{SiO}_2\) 함량 (질량비)</strong></td>
+          <td><strong>\(52\%\) 이하</strong></td>
+          <td><strong>\(52\% \sim 63\%\)</strong></td>
+          <td><strong>\(63\%\) 이상</strong></td>
+        </tr>
+        <tr>
+          <td><strong>화산암 (세립질 · 급랭)</strong></td>
+          <td><strong>현무암</strong> (Basalt)</td>
+          <td><strong>안산암</strong> (Andesite)</td>
+          <td><strong>유문암</strong> (Rhyolite)</td>
+        </tr>
+        <tr>
+          <td><strong>심성암 (조립질 · 서랭)</strong></td>
+          <td><strong>반려암</strong> (Gabbro)</td>
+          <td><strong>섬록암</strong> (Diorite)</td>
+          <td><strong>화강암</strong> (Granite)</td>
+        </tr>
+        <tr>
+          <td><strong>색깔 · 밀도</strong></td>
+          <td>어두움 (유색 광물 많음)<br>밀도 큼 (\(\approx 3.0\text{ g/cm}^3\))</td>
+          <td>중간 (회색 계열)<br>밀도 중간 (\(\approx 2.8\text{ g/cm}^3\))</td>
+          <td>밝음 (무색 광물 많음)<br>밀도 작음 (\(\approx 2.65\text{ g/cm}^3\))</td>
+        </tr>
+        <tr>
+          <td><strong>주요 조암 광물</strong></td>
+          <td><strong>감람석 · 휘석</strong> · Ca 풍부 사장석 (유색 광물↑)</td>
+          <td>사장석 · <strong>각섬석</strong> · 흑운모 · 휘석</td>
+          <td><strong>석영 · 정장석</strong> · Na 풍부 사장석 · 흑운모/백운모 (무색 광물↑)</td>
+        </tr>
+        <tr>
+          <td><strong>풍부한 화학 원소</strong></td>
+          <td>\(\text{Fe}, \text{Mg}, \text{Ca}\) 풍부</td>
+          <td>중간</td>
+          <td>\(\text{Si}, \text{Al}, \text{K}, \text{Na}\) 풍부</td>
+        </tr>
+        <tr>
+          <td><strong>마그마 온도 · 점성 · 가스</strong></td>
+          <td>온도 <strong>높음</strong>(\(1000\sim 1200^\circ\text{C}\))<br>점성 <strong>작음</strong> · 가스 적음</td>
+          <td>온도 중간(\(800\sim 1000^\circ\text{C}\))<br>점성 중간 · 가스 중간</td>
+          <td>온도 <strong>낮음</strong>(\(700\sim 850^\circ\text{C}\))<br>점성 <strong>매우 큼</strong> · 가스 많음</td>
+        </tr>
+        <tr>
+          <td><strong>분출 양상 · 화산체 형태</strong></td>
+          <td>조용한 용암 유출<br><strong>순상 화산</strong>(완만, 하와이·한라산 하부) · 용암 대지</td>
+          <td>용암 + 화산 쇄설물 교대<br><strong>성층 화산</strong>(원뿔, 후지산·안데스)</td>
+          <td>격렬한 폭발 분출<br><strong>종상 화산</strong>(급경사, 산방산) · 칼데라</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>심화 원리 · 보웬의 반응 계열(Bowen's Reaction Series)과 마그마 분화</strong>
+      <p>하나의 고온 현무암질 마그마가 지하에서 서서히 식을 때, 모든 광물이 동시에 굳지 않고 <strong>정출 온도가 높은 광물부터 차례대로</strong> 결정으로 석출된다.</p>
+      <ul>
+        <li><strong>불연속 반응 계열 (유색 광물)</strong>: 고온 <strong>감람석</strong> → <strong>휘석</strong> → <strong>각섬석</strong> → 저온 <strong>흑운모</strong> (결정 구조가 독립 사면체 → 단사슬 → 복사슬 → 판상 구조로 단계적 변화)</li>
+        <li><strong>연속 반응 계열 (사장석)</strong>: 고온 <strong>\(\text{Ca}\) 풍부 사장석</strong> → 중간 사장석 → 저온 <strong>\(\text{Na}\) 풍부 사장석</strong></li>
+        <li><strong>최후 잔류 광물 (저온)</strong>: <strong>정장석(칼륨 장석)</strong> → <strong>백운모</strong> → <strong>석영(\(\text{SiO}_2\))</strong></li>
+      </ul>
+      <p>초기에 \(\text{Fe}, \text{Mg}\)이 풍부하고 \(\text{SiO}_2\) 비율이 낮은 감람석·휘석이 먼저 굳어 가라앉아 분리되면(<strong>분별 결정 작용</strong>), 남은 액체 마그마는 점점 \(\text{SiO}_2\) 함량이 높아져 안산암질 → 유문암질로 진화한다! 또한 이 계열 덕분에 <strong>고온 광물(감람석)과 최후 저온 광물(석영)은 같은 화성암 안에서 거의 공존하지 않는다</strong>는 사실도 자연스럽게 이해된다.</p>
+    </div>
+
+    <h2>한반도의 화성암 지형과 절리</h2>
+
+    <p>
+      한반도는 지질학적으로 매우 극적인 화성암 박물관입니다.
+      <strong>중생대</strong>(쥐라기 대보 조산 운동 · 백악기 불국사 변동)에는 지하 깊은 곳에 거대한 <strong>화강암</strong> 마그마가 관입한 뒤 수천만 년의 융기와 침식을 거쳐 오늘날 서울·강원권의 웅장한 바위산을 이루었고, <strong>신생대 제4기</strong>에는 지표로 현무암질·조면암질 용암이 분출하여 제주도·철원·울릉도·독도의 화산 지형을 만들었습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>한반도 대표 화성암 지형과 주상 절리 vs 판상 절리 완벽 대조</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>판상 절리 (Sheet Joint) · 화강암 지형</th>
+          <th>주상 절리 (Columnar Joint) · 화산암 지형</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>대표 암석 · 생성 시대</strong></td>
+          <td><strong>화강암</strong> (산성 심성암, 조립질) · 주로 <strong>중생대</strong> 관입</td>
+          <td><strong>현무암</strong>(·안산암·조면암, 화산암, 세립질) · 주로 <strong>신생대</strong> 분출</td>
+        </tr>
+        <tr>
+          <td><strong>절리 형성 메커니즘</strong></td>
+          <td>지하 심부에서 높은 상부 압력을 받으며 굳은 화강암체가 융기 및 상부 지층 침식으로 지표에 노출될 때, <strong>압력 감소(제하 작용)로 암석이 팽창</strong>하면서 지표면과 평행한 양파 껍질 모양의 틈 발달!</td>
+          <td>지표로 분출한 고온의 용암이 대기·물과 만나 <strong>급격히 냉각·수축</strong>하면서 냉각면에 수직한 방향으로 오각형·육각형 기둥 모양의 수축 틈 발달! (응력 최소 해소 기하학 = \(120^\circ\) 정육각형)</td>
+        </tr>
+        <tr>
+          <td><strong>한반도 대표 명소</strong></td>
+          <td><strong>북한산(인수봉)</strong>, <strong>설악산(울산바위)</strong>, 불암산, 월출산, 속리산 (둥근 화강암 돔 지형 발달)</td>
+          <td><strong>제주도(중문 대포 주상절리대·한라산·만장굴)</strong>, <strong>철원 한탄강(용암 대지·직탕폭포)</strong>, <strong>울릉도·독도</strong>, 무등산 입석대(중생대 말 안산암질 응회암)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 · \(P\text{-}T\) 그래프 해석과 한반도 화성암 매칭</strong>
+      <p><strong>[문제]</strong> 암석 A는 밝은 색 조립질로 석영·정장석이 풍부하며 판상 절리가 발달한 북한산 인수봉을 이룬다. 암석 B는 어두운 색 세립질로 감람석·휘석이 포함되고 주상 절리가 발달한 제주도 해안을 이룬다.</p>
+      <ol>
+        <li><strong>암석 A, B의 명칭 및 생성 깊이·냉각 속도 비교</strong>:
+          A는 <strong>화강암</strong>(산성 심성암, 지하 심부 서랭 → 결정 큼), B는 <strong>현무암</strong>(염기성 화산암, 지표 급랭 → 결정 작음).</li>
+        <li><strong>\(\text{SiO}_2\) 함량, 밀도, 유색 광물 비율 비교</strong>:
+          \(\text{SiO}_2\) 함량은 <strong>A &gt; B</strong>, 밀도와 유색 광물 비율은 <strong>B &gt; A</strong>.</li>
+        <li><strong>B를 만든 마그마의 생성 경로</strong>:
+          제주도는 열점(또는 상부 맨틀 상승부)과 연관된 현무암질 마그마가 분출한 지역으로, \(P\text{-}T\) 그래프에서 맨틀 물질의 <strong>압력 감소(경로 A, 감압 용융)</strong>에 의해 생성된 마그마가 분출한 것이다.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 마그마 생성 \(P\text{-}T\) 곡선 3경로, 화성암 6분류, 한반도 절리 지형</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "지하 100 km는 온도가 \(1300^\circ\text{C}\)나 되는데, 왜 그곳의 맨틀은 녹지 않고 단단한 고체로 버티고 있을까요?" ② "얼음 위에 소금을 뿌리면 영하에서도 녹듯, 섭입대 맨틀에 '어떤 물질'이 들어가면 암석이 평소보다 훨씬 낮은 온도에서 녹기 시작할까요?" ③ "북한산 바위는 양파 껍질처럼 둥글게 벗겨지고, 제주도 바위는 연필 다발처럼 육각 기둥으로 쪼개져 있습니다. 두 암석이 겪은 물리적 힘(팽창 vs 수축)은 어떻게 달랐을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"섭입대에서 내려가는 해양판이 직접 녹아 마그마가 된다"</em> → <strong>단원 최다 오개념!</strong> 칠판 단면도에서 해양판(물 주머니)에서 파란 물방울 화살표(\(\text{H}_2\text{O}\))가 위쪽 연약권 맨틀 쐐기로 올라가 녹색/붉은색으로 녹는 그림을 단계별로 그리며, <strong>'물을 공급하는 쪽 = 해양판, 실제로 녹는 쪽 = 그 위의 연약권 맨틀'</strong>을 철저히 분리한다. ② <em>"압력이 높으면 항상 용융점이 올라간다"</em> → 건조 맨틀은 맞지만, <strong>물이 포함된 대륙 지각(화강암)은 얕은 깊이에서 압력이 커질수록 물 용해도 증가로 용융점이 내려간다(좌하향)</strong>는 그래프 모양을 직접 손가락으로 짚어 확인시킨다. ③ <em>"현무암질 마그마는 점성이 커서 폭발적으로 분출한다"</em> → <strong>완전 반대!</strong> \(\text{SiO}_2\) 함량(꿀·물엿의 당도)이 높을수록 끈적끈적한 <strong>유문암질</strong>이 가스를 가두어 대폭발(종상 화산)을 일으키고, \(\text{SiO}_2\)가 적은 <strong>현무암질</strong>은 물처럼 묽어 멀리 흘러가는 순상 화산·용암 대지를 만든다는 인과 사슬을 연결한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 화성암 6분류표는 칠판에 <strong>2행(화산암/심성암) × 3열(염기성/중성/산성)</strong> 격자로 고정 판서하고, <em>"현-안-유 / 반-섬-화"</em> 순서와 함께 양옆에 <strong>왼쪽(어둡고 무겁고 고온·저점성) ↔ 오른쪽(밝고 가볍고 저온·고점성)</strong> 화살표를 표시한다. 실제 암석 표본(현무암·화강암·반려암)을 돋보기로 관찰하여 세립질 vs 조립질, 유색 vs 무색 광물 비율을 직접 스케치하는 15분 관찰 활동이 개념 정착에 매우 효과적이다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 앞 단원의 <em>해령·섭입대·열점</em>이 정확히 \(P\text{-}T\) 그래프의 <em>경로 A·B·C</em>로 대응되며, 화강암의 관입과 융기·노출 개념은 다음 단원의 <strong>난정합·관입·포획암 판별</strong> 및 4단원의 <strong>화성암 절대 연령 측정</strong>으로 바로 이어진다.</li>
+        <li><strong>수업·평가 주의점</strong>: \(P\text{-}T\) 그래프 문항에서 세로축(깊이/압력)이 <strong>위에서 아래로 증가</strong>한다는 점을 놓쳐 경로 A(위로 향하는 화살표 = 압력 감소)를 압력 증가로 착각하는 학생이 많다. 또한 <strong>'화산암(세립질)이 모두 어둡다'</strong>거나 <strong>'심성암(조립질)이 모두 밝다'</strong>는 오답 선지(반려암은 어두운 조립질, 유문암은 밝은 세립질!)가 단골 함정이므로 두 축의 독립성을 반드시 확인시킨다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 퇴적암과 지질 구조 -->
+    <!-- ===================================================================== -->
+    <h1>퇴적암과 지질 구조</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · 중1 퇴적암의 생성과 지각 변동</span>
+      <ul>
+        <li><strong>지표의 외적 작용</strong>: 암석이 물·공기·생물에 의해 부서지는 <strong>풍화</strong> → 깎여 나가는 <strong>침식</strong> → 유수·바람·빙하로 옮겨지는 <strong>운반</strong> → 유속이 줄어 가라앉는 <strong>퇴적</strong>.</li>
+        <li><strong>운반 거리와 입자의 변화</strong>: 퇴적물이 멀리 운반될수록 서로 부딪혀 모서리가 둥글어지고(<strong>원마도 증가</strong>), 비슷한 크기의 입자끼리 잘 골라져 모이며(<strong>분급 양호</strong>), 평균 입자 크기는 <strong>작아진다</strong>.</li>
+      </ul>
+    </div>
+
+    <h2>퇴적 환경과 속성 작용, 퇴적암의 분류</h2>
+
+    <p>
+      호수·강·바다 바닥에 헐겁게 쌓인 퇴적물이 단단한 <strong>퇴적암(Sedimentary rock)</strong>으로 변하는 전 과정을 <strong>속성 작용(Diagenesis)</strong>이라 합니다.
+      속성 작용은 두 가지 물리·화학적 단계로 진행됩니다.
+    </p>
+    <ul>
+      <li><strong>다짐 작용(Compaction)</strong>: 위에 계속 쌓이는 퇴적물의 무게(압력)에 의해 아래쪽 입자들이 빽빽하게 눌리면서 입자 사이의 빈 공간(<strong>공극</strong>)과 물이 빠져나간다. 그 결과 <strong>퇴적층의 부피와 공극률은 감소</strong>하고, <strong>밀도는 증가</strong>한다.</li>
+      <li><strong>교결 작용(Cementation)</strong>: 지하수에 녹아 있던 탄산 칼슘(\(\text{CaCO}_3\)), 규질(\(\text{SiO}_2\)), 산화 철(\(\text{Fe}_2\text{O}_3\)) 등의 <strong>교결 물질</strong>이 공극 사이에 침전하여 퇴적 입자들을 접착제처럼 단단하게 결합시킨다.</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>퇴적 환경 3대 구분(육상 · 연안 · 해양)과 특징적 퇴적물·퇴적 구조</caption>
+      <thead>
+        <tr>
+          <th>대분류</th>
+          <th>세부 퇴적 환경</th>
+          <th>퇴적 메커니즘과 특징</th>
+          <th>대표 퇴적암 · 퇴적 구조 · 화석</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="4"><strong>육상 환경</strong></td>
+          <td>선상지</td>
+          <td>산간 계곡에서 평지로 나오며 경사·유속 급감 (분급·원마도 불량)</td>
+          <td>역암·각력암·조립 사암</td>
+        </tr>
+        <tr>
+          <td>하천 · 범람원</td>
+          <td>흐르는 물에 의한 운반·분급, 홍수 시 범람원에 세립질 퇴적</td>
+          <td>사암·이암·셰일, 비대칭 연흔·사층리·건열</td>
+        </tr>
+        <tr>
+          <td>호수</td>
+          <td>유속이 매우 느려 세립질 입자 침전, 건조 시 호숫가 노출</td>
+          <td>셰일·이암, 연흔·건열, 담수 생물·공룡 발자국</td>
+        </tr>
+        <tr>
+          <td>사막 · 빙하</td>
+          <td>사막: 바람(원마도·분급 매우 양호) / 빙하: 얼음 운반(분급 극히 불량)</td>
+          <td>사막: 대규모 사층리 사암 / 빙하: 빙퇴석(틸라이트)</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>연안(전이) 환경</strong></td>
+          <td>삼각주</td>
+          <td>강물이 바다로 흘러들며 유속 급감, 육상·해양 성질 공존</td>
+          <td>사암·이암·셰일, 사층리 (하부 세립→상부 조립 경향)</td>
+        </tr>
+        <tr>
+          <td>해빈 · 갯벌</td>
+          <td>파랑 작용(분급 양호) · 조석 간만(주기적 노출과 침수)</td>
+          <td>사암(해빈)·이암(갯벌), 대칭 연흔·건열·생흔 화석</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>해양 환경</strong></td>
+          <td>대륙붕</td>
+          <td>수심 \(200\text{ m}\) 이내 얕은 바다, 빛이 투과하여 해양 생물 풍부</td>
+          <td>석회암(산호·조개)·사암·셰일, 얕은 바다 화석</td>
+        </tr>
+        <tr>
+          <td>대륙 사면 · 대륙대</td>
+          <td>경사면을 따라 퇴적물이 물과 섞여 쏟아져 내리는 <strong>저탁류</strong> 발생</td>
+          <td><strong>점이층리</strong> 발달(터비다이트 사암·셰일 교호)</td>
+        </tr>
+        <tr>
+          <td>심해저</td>
+          <td>육지 쇄설물 유입 극소, 플랑크톤 유해(연니)와 점토가 극히 느리게 축적</td>
+          <td>심해 셰일, 처트(방산충·규조류), 석회질 연니</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="striped all-td-left">
+      <caption>퇴적암의 기원별 3대 분류 (쇄설성 · 화학적 · 유기적)</caption>
+      <thead>
+        <tr>
+          <th>분류</th>
+          <th>생성 기원</th>
+          <th>세부 기준 / 성분</th>
+          <th>대표 퇴적암</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2"><strong>쇄설성 퇴적암</strong></td>
+          <td>기존 암석의 풍화·침식 파편</td>
+          <td>자갈(\(\ge 2\text{ mm}\)) / 모래(\(\frac{1}{16}\sim 2\text{ mm}\)) / 점토(\(&lt;\frac{1}{16}\text{ mm}\))</td>
+          <td><strong>역암</strong>(둥근 자갈)·각력암 / <strong>사암</strong> / <strong>셰일</strong>(층리·쪼개짐 뚜렷)·이암</td>
+        </tr>
+        <tr>
+          <td>화산 분출 쇄설물</td>
+          <td>화산재(\(&lt;2\text{ mm}\)) / 화산력 / 화산암괴·화산탄</td>
+          <td><strong>응회암</strong>(화산재) / 라필리응회암 / <strong>집괴암</strong>·화산각력암</td>
+        </tr>
+        <tr>
+          <td><strong>화학적 퇴적암</strong></td>
+          <td>물에 녹아 있던 성분의 무기적 침전 또는 증발</td>
+          <td>\(\text{CaCO}_3\) 침전 / \(\text{SiO}_2\) 침전 / \(\text{NaCl}\) 증발 / \(\text{CaSO}_4\cdot 2\text{H}_2\text{O}\) 증발</td>
+          <td><strong>석회암</strong>(종유석·석순 포함), <strong>처트</strong>, <strong>암염</strong>, <strong>석고</strong></td>
+        </tr>
+        <tr>
+          <td><strong>유기적 퇴적암</strong></td>
+          <td>동·식물의 유해(골격·껍질·유기물)가 쌓여 굳어짐</td>
+          <td>산호·조개·유공충(\(\text{CaCO}_3\)) / 방산충·규조류(\(\text{SiO}_2\)) / 육상 식물(탄소)</td>
+          <td><strong>석회암</strong>, <strong>처트</strong>(규조토), <strong>석탄</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      한반도에서도 시대별 퇴적 환경을 생생하게 관찰할 수 있습니다.
+      <strong>강원 태백 구문소</strong>는 고생대 얕은 바다에서 쌓인 해성층 <strong>석회암</strong>과 연흔·건열이, <strong>전북 부안 채석강</strong>과 <strong>경남 고성 덕명리</strong>는 중생대 백악기 호수·하천(육성층)의 <strong>셰일·사암·역암</strong>과 공룡 발자국·건열이, <strong>전북 진안 마이산</strong>은 백악기 호숫가 <strong>역암</strong>과 풍화혈(타포니)이, <strong>제주 수월봉</strong>은 신생대 화산 폭발로 쌓인 화산 쇄설성 <strong>응회암</strong>과 화산탄 탄낭 구조가 대표적입니다.
+    </p>
+
+    <h2>주요 퇴적 구조와 지층의 역전 판별</h2>
+
+    <p>
+      퇴적암 내부나 층리면에 보존된 독특한 기하학적 무늬를 <strong>퇴적 구조(Sedimentary structure)</strong>라 합니다.
+      퇴적 구조는 <strong>① 당시의 퇴적 환경과 물·바람의 이동 방향(고유향)</strong>을 알려 줄 뿐 아니라, 지각 변동으로 지층이 180° 뒤집혔는지를 판별하는 <strong>② 지층의 상하(역전 여부) 판별 기준</strong>으로 절대적인 역할을 합니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 432" width="740" height="432" role="img" aria-label="4대 퇴적 구조 사층리, 점이층리, 연흔, 건열의 정상 지층과 역전 지층 판별 대조">
+        <defs>
+          <marker id="arr-flow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="432" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">4대 퇴적 구조로 보는 과거 퇴적 환경과 지층 역전(상하) 판별</text>
+
+        <!-- ===== CARD 1: CROSS-BEDDING (TOP-LEFT) ===== -->
+        <g transform="translate(18, 40)">
+          <rect x="0" y="0" width="346" height="182" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="12" y="20" font-size="11.5" font-weight="700" fill="#0f172a">① 사층리 (Cross-bedding)</text>
+          <text x="334" y="20" font-size="9.5" text-anchor="end" fill="#475569">얕은 물 · 바람 (고유향 지시)</text>
+
+          <!-- Normal (Left) -->
+          <rect x="14" y="30" width="152" height="106" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+          <rect x="14" y="30" width="152" height="20" rx="4" fill="#dcfce7" />
+          <text x="90" y="44" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">정상 (Normal)</text>
+          <!-- Cross-bedding layers: truncated at top, asymptotic at bottom -->
+          <rect x="26" y="64" width="128" height="58" fill="#fef3c7" stroke="#92400e" stroke-width="1.2" />
+          <line x1="26" y1="93" x2="154" y2="93" stroke="#92400e" stroke-width="1.3" />
+          <!-- Top bed laminae (concave up, tangent to y=93, truncated at y=64) -->
+          <g stroke="#b45309" stroke-width="1.3" fill="none">
+            <path d="M36,64 Q44,88 64,93" />
+            <path d="M58,64 Q66,88 86,93" />
+            <path d="M80,64 Q88,88 108,93" />
+            <path d="M102,64 Q110,88 130,93" />
+            <path d="M124,64 Q132,88 150,93" />
+            <!-- Bottom bed -->
+            <path d="M36,93 Q44,117 64,122" />
+            <path d="M58,93 Q66,117 86,122" />
+            <path d="M80,93 Q88,117 108,122" />
+            <path d="M102,93 Q110,117 130,122" />
+            <path d="M124,93 Q132,117 150,122" />
+          </g>
+          <line x1="56" y1="57" x2="124" y2="57" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-flow)" />
+          <text x="90" y="133" font-size="9" text-anchor="middle" fill="#166534">위쪽 절단 · 아래쪽 완만(접선)</text>
+
+          <!-- Overturned (Right) -->
+          <rect x="180" y="30" width="152" height="106" rx="4" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+          <rect x="180" y="30" width="152" height="20" rx="4" fill="#fee2e2" />
+          <text x="256" y="44" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">역전 (Overturned)</text>
+          <rect x="192" y="64" width="128" height="58" fill="#fef3c7" stroke="#92400e" stroke-width="1.2" />
+          <line x1="192" y1="93" x2="320" y2="93" stroke="#92400e" stroke-width="1.3" />
+          <!-- Inverted laminae: tangent at TOP, truncated at BOTTOM -->
+          <g stroke="#b45309" stroke-width="1.3" fill="none">
+            <path d="M202,93 Q210,69 230,64" />
+            <path d="M224,93 Q232,69 252,64" />
+            <path d="M246,93 Q254,69 274,64" />
+            <path d="M268,93 Q276,69 296,64" />
+            <path d="M290,93 Q298,69 316,64" />
+            <path d="M202,122 Q210,98 230,93" />
+            <path d="M224,122 Q232,98 252,93" />
+            <path d="M246,122 Q254,98 274,93" />
+            <path d="M268,122 Q276,98 296,93" />
+            <path d="M290,122 Q298,98 316,93" />
+          </g>
+          <text x="256" y="133" font-size="9" text-anchor="middle" fill="#991b1b">위로 볼록 · 아래쪽 절단 (뒤집힘!)</text>
+
+          <text x="173" y="156" font-size="9.5" text-anchor="middle" fill="#1e293b"><tspan font-weight="700">고유향</tspan>: 층리가 기울어 내려가는 방향(파란 화살표) = 물·바람 흐름 방향</text>
+          <text x="173" y="172" font-size="9" text-anchor="middle" fill="#475569">대표 환경: 사막 사구, 하천, 삼각주, 얕은 해안</text>
+        </g>
+
+        <!-- ===== CARD 2: GRADED BEDDING (TOP-RIGHT) ===== -->
+        <g transform="translate(376, 40)">
+          <rect x="0" y="0" width="346" height="182" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="12" y="20" font-size="11.5" font-weight="700" fill="#0f172a">② 점이층리 (Graded bedding)</text>
+          <text x="334" y="20" font-size="9.5" text-anchor="end" fill="#475569">대륙 사면 저탁류 · 깊은 호수</text>
+
+          <!-- Normal (Left) -->
+          <rect x="14" y="30" width="152" height="106" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+          <rect x="14" y="30" width="152" height="20" rx="4" fill="#dcfce7" />
+          <text x="90" y="44" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">정상 (Normal)</text>
+          <rect x="28" y="56" width="124" height="64" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" />
+          <!-- Fine dots at top -->
+          <g fill="#475569">
+            <circle cx="38" cy="64" r="1.4" /><circle cx="52" cy="62" r="1.4" /><circle cx="68" cy="65" r="1.4" /><circle cx="84" cy="63" r="1.4" /><circle cx="100" cy="65" r="1.4" /><circle cx="116" cy="62" r="1.4" /><circle cx="132" cy="64" r="1.4" /><circle cx="144" cy="63" r="1.4" />
+            <circle cx="44" cy="73" r="2.1" /><circle cx="62" cy="74" r="2.1" /><circle cx="80" cy="72" r="2.1" /><circle cx="98" cy="74" r="2.1" /><circle cx="114" cy="72" r="2.1" /><circle cx="130" cy="74" r="2.1" /><circle cx="142" cy="73" r="2.1" />
+          </g>
+          <!-- Medium pebbles middle -->
+          <g fill="#94a3b8" stroke="#475569" stroke-width="0.7">
+            <circle cx="40" cy="87" r="3.6" /><circle cx="58" cy="88" r="3.8" /><circle cx="78" cy="86" r="3.6" /><circle cx="96" cy="88" r="3.8" /><circle cx="116" cy="87" r="3.6" /><circle cx="136" cy="88" r="3.8" />
+          </g>
+          <!-- Coarse cobbles bottom -->
+          <g fill="#cbd5e1" stroke="#334155" stroke-width="0.9">
+            <ellipse cx="42" cy="108" rx="8.5" ry="6.5" /><ellipse cx="66" cy="109" rx="9" ry="6.5" /><ellipse cx="90" cy="108" rx="8.5" ry="6.5" /><ellipse cx="114" cy="109" rx="9" ry="6.5" /><ellipse cx="138" cy="108" rx="8.5" ry="6.5" />
+          </g>
+          <text x="90" y="133" font-size="9" text-anchor="middle" fill="#166534">아래: 조립(큰 입자) → 위: 세립</text>
+
+          <!-- Overturned (Right) -->
+          <rect x="180" y="30" width="152" height="106" rx="4" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+          <rect x="180" y="30" width="152" height="20" rx="4" fill="#fee2e2" />
+          <text x="256" y="44" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">역전 (Overturned)</text>
+          <rect x="194" y="56" width="124" height="64" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" />
+          <!-- Coarse at top -->
+          <g fill="#cbd5e1" stroke="#334155" stroke-width="0.9">
+            <ellipse cx="208" cy="68" rx="8.5" ry="6.5" /><ellipse cx="232" cy="67" rx="9" ry="6.5" /><ellipse cx="256" cy="68" rx="8.5" ry="6.5" /><ellipse cx="280" cy="67" rx="9" ry="6.5" /><ellipse cx="304" cy="68" rx="8.5" ry="6.5" />
+          </g>
+          <!-- Medium middle -->
+          <g fill="#94a3b8" stroke="#475569" stroke-width="0.7">
+            <circle cx="206" cy="89" r="3.6" /><circle cx="224" cy="88" r="3.8" /><circle cx="244" cy="90" r="3.6" /><circle cx="262" cy="88" r="3.8" /><circle cx="282" cy="89" r="3.6" /><circle cx="302" cy="88" r="3.8" />
+          </g>
+          <!-- Fine at bottom -->
+          <g fill="#475569">
+            <circle cx="210" cy="104" r="2.1" /><circle cx="228" cy="103" r="2.1" /><circle cx="246" cy="105" r="2.1" /><circle cx="264" cy="103" r="2.1" /><circle cx="280" cy="105" r="2.1" /><circle cx="296" cy="103" r="2.1" /><circle cx="308" cy="104" r="2.1" />
+            <circle cx="204" cy="113" r="1.4" /><circle cx="218" cy="115" r="1.4" /><circle cx="234" cy="112" r="1.4" /><circle cx="250" cy="114" r="1.4" /><circle cx="266" cy="112" r="1.4" /><circle cx="282" cy="115" r="1.4" /><circle cx="298" cy="113" r="1.4" /><circle cx="310" cy="114" r="1.4" />
+          </g>
+          <text x="256" y="133" font-size="9" text-anchor="middle" fill="#991b1b">위: 조립 → 아래: 세립 (역전!)</text>
+
+          <text x="173" y="156" font-size="9.5" text-anchor="middle" fill="#1e293b"><tspan font-weight="700">원리</tspan>: 크고 무거운 입자가 먼저 가라앉고 작은 입자가 천천히 침전</text>
+          <text x="173" y="172" font-size="9" text-anchor="middle" fill="#475569">대표 환경: 대륙 사면~대륙대(저탁류), 수심 깊은 호수</text>
+        </g>
+
+        <!-- ===== CARD 3: RIPPLE MARK (BOTTOM-LEFT) ===== -->
+        <g transform="translate(18, 234)">
+          <rect x="0" y="0" width="346" height="182" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="12" y="20" font-size="11.5" font-weight="700" fill="#0f172a">③ 연흔 (Ripple mark)</text>
+          <text x="334" y="20" font-size="9.5" text-anchor="end" fill="#475569">얕은 수심 · 물결(파랑) / 유수</text>
+
+          <!-- Normal (Left) -->
+          <rect x="14" y="30" width="152" height="106" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+          <rect x="14" y="30" width="152" height="20" rx="4" fill="#dcfce7" />
+          <text x="90" y="44" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">정상 (Normal)</text>
+          <!-- Upper layer covering ripples -->
+          <rect x="26" y="60" width="128" height="60" fill="#e0f2fe" stroke="#64748b" stroke-width="1.1" />
+          <!-- Ripple bed: sharp crests UP, rounded troughs DOWN -->
+          <path d="M26,90 Q42,102 58,84 Q74,102 90,84 Q106,102 122,84 Q138,102 154,84 L154,120 L26,120 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+          <!-- Small indicator dots at sharp crests -->
+          <circle cx="58" cy="84" r="2.5" fill="#166534" />
+          <circle cx="90" cy="84" r="2.5" fill="#166534" />
+          <circle cx="122" cy="84" r="2.5" fill="#166534" />
+          <text x="90" y="133" font-size="9" text-anchor="middle" fill="#166534">뾰족한 마루가 위쪽 · 둥근 골 아래</text>
+
+          <!-- Overturned (Right) -->
+          <rect x="180" y="30" width="152" height="106" rx="4" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+          <rect x="180" y="30" width="152" height="20" rx="4" fill="#fee2e2" />
+          <text x="256" y="44" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">역전 (Overturned)</text>
+          <rect x="192" y="60" width="128" height="60" fill="#e0f2fe" stroke="#64748b" stroke-width="1.1" />
+          <!-- Inverted ripples: sharp crests pointing DOWN -->
+          <path d="M192,90 Q208,78 224,96 Q240,78 256,96 Q272,78 288,96 Q304,78 320,96 L320,60 L192,60 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+          <circle cx="224" cy="96" r="2.5" fill="#b91c1c" />
+          <circle cx="256" cy="96" r="2.5" fill="#b91c1c" />
+          <circle cx="288" cy="96" r="2.5" fill="#b91c1c" />
+          <text x="256" y="133" font-size="9" text-anchor="middle" fill="#991b1b">뾰족한 마루가 아래쪽 (역전!)</text>
+
+          <text x="173" y="156" font-size="9.5" text-anchor="middle" fill="#1e293b"><tspan font-weight="700">파랑 vs 유수</tspan>: 왕복 파랑 → 대칭 연흔 / 한 방향 흐름 → 비대칭 연흔</text>
+          <text x="173" y="172" font-size="9" text-anchor="middle" fill="#475569">대표 환경: 얕은 해빈, 갯벌, 얕은 호숫가, 하천</text>
+        </g>
+
+        <!-- ===== CARD 4: MUD CRACK (BOTTOM-RIGHT) ===== -->
+        <g transform="translate(376, 234)">
+          <rect x="0" y="0" width="346" height="182" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="12" y="20" font-size="11.5" font-weight="700" fill="#0f172a">④ 건열 (Mud crack)</text>
+          <text x="334" y="20" font-size="9.5" text-anchor="end" fill="#475569">수면 노출 · 건조 환경(점토질)</text>
+
+          <!-- Normal (Left) -->
+          <rect x="14" y="30" width="152" height="106" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+          <rect x="14" y="30" width="152" height="20" rx="4" fill="#dcfce7" />
+          <text x="90" y="44" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">정상 (Normal)</text>
+          <!-- Upper filling sand -->
+          <rect x="26" y="60" width="128" height="22" fill="#fde68a" stroke="#92400e" stroke-width="1" />
+          <!-- Mud layer with V-cracks pointing DOWN -->
+          <polygon points="26,82 46,82 52,114 58,82 84,82 90,116 96,82 122,82 128,113 134,82 154,82 154,120 26,120" fill="#a8a29e" stroke="#44403c" stroke-width="1.2" />
+          <!-- Sand filling V-cracks -->
+          <polygon points="46,82 52,114 58,82" fill="#fde68a" stroke="#78350f" stroke-width="0.8" />
+          <polygon points="84,82 90,116 96,82" fill="#fde68a" stroke="#78350f" stroke-width="0.8" />
+          <polygon points="122,82 128,113 134,82" fill="#fde68a" stroke="#78350f" stroke-width="0.8" />
+          <text x="90" y="133" font-size="9" text-anchor="middle" fill="#166534">V자 틈: 위쪽 넓고 아래로 뾰족</text>
+
+          <!-- Overturned (Right) -->
+          <rect x="180" y="30" width="152" height="106" rx="4" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+          <rect x="180" y="30" width="152" height="20" rx="4" fill="#fee2e2" />
+          <text x="256" y="44" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">역전 (Overturned)</text>
+          <!-- Lower sand layer (originally top) -->
+          <rect x="192" y="98" width="128" height="22" fill="#fde68a" stroke="#92400e" stroke-width="1" />
+          <!-- Inverted mud layer with inverted-V cracks pointing UP -->
+          <polygon points="192,60 320,60 320,98 300,98 294,67 288,98 262,98 256,64 250,98 224,98 218,66 212,98 192,98" fill="#a8a29e" stroke="#44403c" stroke-width="1.2" />
+          <polygon points="212,98 218,66 224,98" fill="#fde68a" stroke="#78350f" stroke-width="0.8" />
+          <polygon points="250,98 256,64 262,98" fill="#fde68a" stroke="#78350f" stroke-width="0.8" />
+          <polygon points="288,98 294,67 300,98" fill="#fde68a" stroke="#78350f" stroke-width="0.8" />
+          <text x="256" y="133" font-size="9" text-anchor="middle" fill="#991b1b">역V자(∧) 틈: 위로 뾰족 (역전!)</text>
+
+          <text x="173" y="156" font-size="9.5" text-anchor="middle" fill="#1e293b"><tspan font-weight="700">원리</tspan>: 물에 젖은 점토가 건조·수축하며 윗면부터 다각형 균열</text>
+          <text x="173" y="172" font-size="9" text-anchor="middle" fill="#475569">대표 환경: 건조 기후의 호숫가, 갯벌, 하천 범람원 (사막 모래 X!)</text>
+        </g>
+      </svg>
+      <span class="caption">4대 퇴적 구조(사층리·점이층리·연흔·건열)의 퇴적 환경 지시 및 정상·역전 지층 판별 기준</span>
+    </div>
+
+    <div class="warn-box">
+      <strong>퇴적 구조 매칭 최다 오개념 경보</strong>
+      <ul>
+        <li><strong>"건열은 사막에서 만들어진다" (✗)</strong>: 사막의 모래는 점토 광물이 없어 말라도 갈라지지 않는다! 건열은 <strong>물이 있던 진흙(점토) 바닥이 수면 위로 노출되어 마를 때</strong>(호숫가·갯벌·범람원) 형성된다. 사막의 대표 퇴적 구조는 <strong>대규모 사층리</strong>이다.</li>
+        <li><strong>"연흔과 건열이 함께 발견되면 깊은 바다다" (✗)</strong>: 연흔은 얕은 물결, 건열은 수면 위 건조 노출을 뜻하므로, 두 구조가 교대로 나오면 <strong>수심이 매우 얕아 물에 잠겼다 말랐다를 반복한 환경(갯벌·호숫가)</strong>이다.</li>
+      </ul>
+    </div>
+
+    <h2>지질 구조 — 습곡, 단층, 부정합, 관입과 포획</h2>
+
+    <p>
+      지층이 퇴적된 이후 지각 변동에 의해 <strong>횡압력(양쪽에서 미는 힘), 장력(양쪽으로 당기는 힘), 전단력(어긋나게 미는 힘)</strong>을 받으면 암석이 휘어지거나 끊어지고, 융기·침식이나 마그마 관입을 겪으며 다양한 <strong>지질 구조(Geologic structure)</strong>가 새겨집니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>주요 지질 구조의 형성 원리·힘의 종류·판별 핵심 비교</caption>
+      <thead>
+        <tr>
+          <th>지질 구조</th>
+          <th>세부 유형</th>
+          <th>작용 힘 · 조건</th>
+          <th>구조적 특징 및 판별 핵심</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2"><strong>습곡</strong><br>(연성 변형)</td>
+          <td>배사 / 향사</td>
+          <td rowspan="2"><strong>횡압력</strong><br>(지하 고온·고압에서 서서히 변형)</td>
+          <td><strong>배사</strong>: 위로 볼록(침식 후 중심부에 오래된 지층 노출)<br><strong>향사</strong>: 아래로 오목(침식 후 중심부에 젊은 지층 노출)</td>
+        </tr>
+        <tr>
+          <td>정습곡 / 경사습곡 / <strong>횡와습곡</strong></td>
+          <td>습곡축면이 수직이면 정습곡, 기울면 경사습곡, 거의 수평으로 누우면 <strong>횡와습곡(한쪽 날개에서 지층 역전 발생!)</strong></td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>단층</strong><br>(취성 변형,<br>변위 O)</td>
+          <td><strong>정단층</strong></td>
+          <td><strong>장력</strong> (발산형 경계)</td>
+          <td>경사진 단층면 위쪽 블록(<strong>상반</strong>)이 아래로 내려감 (지층 수평 길이 늘어남)</td>
+        </tr>
+        <tr>
+          <td><strong>역단층</strong></td>
+          <td><strong>횡압력</strong> (수렴형 경계)</td>
+          <td><strong>상반</strong>이 단층면을 따라 위로 올라감 (지층 수평 길이 줄어듦; 경사 \(45^\circ\) 이하는 충상단층/오버스러스트)</td>
+        </tr>
+        <tr>
+          <td><strong>주향이동 단층</strong></td>
+          <td><strong>전단력</strong> (보존형 경계)</td>
+          <td>단층면을 따라 양쪽 지괴가 수평 이동 (수직 상하 이동 거의 없음)</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>부정합</strong><br>(시간 공백)</td>
+          <td><strong>평행 부정합</strong></td>
+          <td rowspan="3"><strong>퇴적 → 융기 → 풍화·침식 → 침강 → 퇴적</strong></td>
+          <td>부정합면 상·하부 지층의 층리가 서로 나란함 (지층이 수평 융기·침식 후 재퇴적)</td>
+        </tr>
+        <tr>
+          <td><strong>경사 부정합</strong></td>
+          <td>하부 지층이 습곡·경사된 뒤 침식되고 그 위에 상부 지층이 수평 퇴적 (상·하부 층리가 경사각을 이룸)</td>
+        </tr>
+        <tr>
+          <td><strong>난정합</strong></td>
+          <td>부정합면 아래가 <strong>심성암(화강암) 또는 변성암</strong>이고, 위에 퇴적암(기저 역암 포함)이 쌓임</td>
+        </tr>
+        <tr>
+          <td><strong>관입 · 포획</strong></td>
+          <td>암맥 · 암상 · 저반</td>
+          <td>마그마가 기존 암석 틈을 뚫고 들어와 고결</td>
+          <td>경계 주변 기존 암석에 <strong>접촉 변성대</strong> 형성, 관입암 내부에 기존 암석 조각인 <strong>포획암</strong> 존재</td>
+        </tr>
+        <tr>
+          <td><strong>절리</strong></td>
+          <td>주상 절리 · 판상 절리</td>
+          <td>냉각 수축(화산암) · 압력 감소 팽창(심성암)</td>
+          <td>암석에 갈라진 틈이지만 단층과 달리 양쪽 지괴의 <strong>상대적 이동(변위)이 없음</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>지질 단면 해석 최빈출 킬러 판별 · '난정합(부정합)' vs '관입' 1초 구분법!</strong>
+      <p>단면도에서 <strong>아래쪽에 화강암(심성암), 위쪽에 퇴적암</strong>이 맞닿아 있을 때, 둘 중 무엇이 먼저 생겼는지는 오직 경계면의 두 증거로 판정한다.</p>
+      <table class="striped all-td-left">
+        <thead>
+          <tr>
+            <th>판별 증거</th>
+            <th>경우 ①: 난정합 (부정합)</th>
+            <th>경우 ②: 화강암의 관입</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>생성 순서</strong></td>
+            <td><strong>화강암 먼저</strong> → 융기·침식 → <strong>퇴적암 나중</strong></td>
+            <td><strong>퇴적암 먼저</strong> → 마그마 침투 → <strong>화강암 나중</strong></td>
+          </tr>
+          <tr>
+            <td><strong>퇴적암 최하부 자갈</strong></td>
+            <td>화강암 성분의 <strong>기저 역암 존재 (O)</strong></td>
+            <td>기저 역암 없음 (X)</td>
+          </tr>
+          <tr>
+            <td><strong>경계면 접촉 변성대</strong></td>
+            <td>퇴적암에 변성 흔적 <strong>없음 (X)</strong> (식은 뒤 쌓였으므로)</td>
+            <td>상부 퇴적암 경계에 <strong>열변성(접촉 변성대) 존재 (O)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>화강암 내부 조각</strong></td>
+            <td>상부 퇴적암의 포획암 없음 (X)</td>
+            <td>화강암 속에 상부 퇴적암 성분의 <strong>포획암 존재 (O)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 퇴적 환경, 4대 퇴적 구조 역전 판별, 상반·하반 및 난정합 vs 관입</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "히말라야 산맥 꼭대기에서 물결 자국(연흔)과 조개 화석이 발견되었고, 어떤 지층에서는 큰 자갈이 위쪽에, 고운 진흙이 아래쪽에 놓여 있습니다. 이 땅에는 과거에 어떤 극적인 사건이 일어났을까요?" ② "화강암 위에 사암이 얹혀 있을 때, '화강암이 식은 뒤 사암이 쌓인 것'인지, '사암이 쌓인 뒤 아래에서 마그마가 뚫고 올라온 것'인지 어떻게 구별할 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"정단층과 역단층을 단층선 기울기(좌하향/우하향) 모양으로 암기"</em> → 단층선이 좌우 반전되면 100% 틀린다! <strong>처방</strong>: 단층선 위에 작은 졸라맨(광부)을 세워 <strong>'머리가 닿는 천장 쪽 = 상반, 발이 딛는 바닥 쪽 = 하반'</strong>을 먼저 표시한 뒤, 상반이 아래로 미끄러졌으면 정단층, 위로 밀려 올라갔으면 역단층으로 판독하는 시각 절차를 체화시킨다. ② <em>"부정합면이 수평 직선이면 정합이다"</em> → <strong>평행 부정합</strong>의 존재를 놓치는 함정! 층리가 나란해도 <strong>기저 역암</strong>이 있거나 지질 시대 화석이 불연속적으로 건너뛰면 부정합임을 강조한다. ③ <em>"포획암은 나중에 관입한 암석이다"</em> → '포획(사로잡힘)'의 국어적 뜻 그대로, <strong>관입하는 마그마에게 뜯겨 사로잡힌 기존 암석 조각 = 포획암(더 오래됨!)</strong>임을 어휘로 각인시킨다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 투명 아크릴 수조나 페트병에 자갈·모래·진흙과 물을 넣고 세게 흔든 뒤 세워 두면 10초 만에 <strong>점이층리</strong>가 완성되는 실물 시연을 추천한다. 단층 수업에서는 스펀지 블록 2개를 비스듬히 자른 교구를 양손으로 당기고(정단층) 밀며(역단층) 상반이 오르내리는 움직임을 직접 보여 주면 장력·횡압력 연결이 완벽해진다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 2단원의 <em>화강암 관입·융기</em>와 결합하여 난정합/관입 판별을 이루며, 4단원의 <strong>지사학 5대 법칙(부정합·관입·역전 여부 판단)</strong>과 진로 선택 〈지구시스템과학〉의 <strong>지질도(주향·경사) 해석</strong>으로 직결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 사층리 역전 문제에서 '위쪽이 뾰족하게 잘리고 아래쪽이 바닥면에 완만히 접하는 곡선'을 그릴 줄 아는 학생은 어떤 변형 그림도 풀 수 있다. 시험지 단면도에서 <strong>횡와 습곡</strong>을 제시하고 "A 지점에서는 퇴적 구조가 역전되어 나타난다"는 고난도 선지를 반드시 한 번 다루어 두어야 한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 지구의 역사와 지질 시대 -->
+    <!-- ===================================================================== -->
+    <h1>지구의 역사와 지질 시대</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · 고1 통합과학2 지질 시대와 생물 다양성 &amp; 중2 동위원소</span>
+      <ul>
+        <li><strong>동일 과정의 원리 (제임스 허턴 · 찰스 라이엘)</strong>: "현재 일어나고 있는 자연 법칙과 지질 작용(풍화·퇴적·화산·판 운동)은 과거에도 동일하게 일어났다 — <em>현재는 과거를 여는 열쇠이다</em>."</li>
+        <li><strong>동위원소</strong>: 양성자수(원자 번호)는 같지만 중성자수가 달라 질량수가 다른 원소(예: \({}^{12}\text{C}, {}^{14}\text{C}\)). 이 중 원자핵이 불안정해 방사선을 내며 다른 원소로 붕괴하는 것이 <strong>방사성 동위원소</strong>이다.</li>
+      </ul>
+    </div>
+
+    <h2>지사학 5대 법칙과 상대 연령 결정</h2>
+
+    <p>
+      지층과 암석이 <strong>"어느 것이 먼저 생겼고 어느 것이 나중인지만"</strong> 선후 관계로 밝히는 것을 <strong>상대 연령(Relative age)</strong> 결정이라 합니다.
+      지질학자들은 지층 단면도에서 다음 <strong>지사학 5대 법칙</strong>을 논리적으로 조합하여 수억 년의 지질사를 한 치의 모순 없이 복원합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>지사학 5대 법칙 (상대 연령 결정의 5대 논리 도구)</strong>
+      <ol>
+        <li><strong>수평 퇴적의 법칙</strong>: 퇴적물은 중력에 의해 원래 수평면에 나란하게 쌓인다. 따라서 지층이 기울어져 있거나 습곡되어 있다면 퇴적 이후 지각 변동을 받은 것이다.</li>
+        <li><strong>지층 누중의 법칙</strong>: 지층이 뒤집히지 않았다면(역전 X), 아래쪽 지층이 먼저, 위쪽 지층이 나중에 쌓였다. <em>(단, 지층 사이를 파고든 관입암상이나 역전 지층에는 단순 적용 금지!)</em></li>
+        <li><strong>동물군 천이의 법칙</strong>: 지질 시대가 지날수록 생물이 진화·변천하므로, 지층 속 화석의 종류를 비교하면 멀리 떨어진 지역 지층의 상대 연령을 <strong>대비(Correlation)</strong>할 수 있다. <em>(근거리 대비에는 응회암·석탄층 같은 <strong>건층(열쇠층)</strong>을 이용하는 암상 대비도 활용!)</em></li>
+        <li><strong>관입의 법칙 (및 절단의 법칙 · 포획암의 법칙)</strong>: 마그마가 관입한 화성암이나 지층을 끊은 단층은, 관입당한(또는 잘린) 기존 암석보다 <strong>항상 나중에</strong> 생성되었다. 또한 포획된 암석 조각(포획암)은 그것을 감싸는 관입암보다 <strong>항상 먼저</strong> 생성되었다.</li>
+        <li><strong>부정합의 법칙</strong>: 부정합면을 경계로 상부 지층과 하부 지층 사이에는 융기·풍화·침식·침강을 거친 <strong>긴 시간적 공백</strong>이 존재한다.</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 406" width="740" height="406" role="img" aria-label="지사학 5대 법칙을 모두 적용해 지질 사건 순서를 추론하는 복합 지질 단면도">
+        <defs>
+          <clipPath id="geoClip">
+            <rect x="24" y="48" width="444" height="332" />
+          </clipPath>
+        </defs>
+        <rect x="0" y="0" width="740" height="406" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">복합 지질 단면도: 지사학 5대 법칙으로 지질 사건 순서 완벽 추론</text>
+
+        <!-- Cross-section frame -->
+        <rect x="24" y="48" width="444" height="332" fill="#f8fafc" stroke="#334155" stroke-width="1.6" />
+
+        <g clip-path="url(#geoClip)">
+          <!-- ===== LEFT SIDE OF FAULT f2 (FOOTWALL, x=24..342 at top, 382 at bottom) ===== -->
+          <!-- Layer F (top horizontal sandstone, y=58..100) -->
+          <polygon points="24,58 334,58 340,100 24,100" fill="#fef3c7" stroke="#92400e" stroke-width="1" />
+          <!-- Basal conglomerate pebbles of P above U2 -->
+          <g fill="#f87171" stroke="#7f1d1d" stroke-width="0.8">
+            <ellipse cx="186" cy="95" rx="5" ry="3.2" /><ellipse cx="204" cy="94" rx="5.5" ry="3.2" /><ellipse cx="222" cy="95" rx="4.8" ry="3" /><ellipse cx="242" cy="94" rx="5.5" ry="3.2" /><ellipse cx="262" cy="95" rx="5" ry="3" />
+          </g>
+
+          <!-- Layer E (mudstone, y=100..156) -->
+          <polygon points="24,100 340,100 349,156 24,156" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+          <!-- Layer D (sandstone, y=156..218) -->
+          <polygon points="24,156 349,156 359,218 24,218" fill="#fde68a" stroke="#b45309" stroke-width="1" />
+          <!-- Basal conglomerate pebbles above U1 -->
+          <g fill="#94a3b8" stroke="#334155" stroke-width="0.8">
+            <ellipse cx="44" cy="212" rx="5" ry="3.2" /><ellipse cx="68" cy="211" rx="5.5" ry="3.2" /><ellipse cx="96" cy="212" rx="5" ry="3" /><ellipse cx="126" cy="211" rx="5.5" ry="3.2" /><ellipse cx="154" cy="212" rx="5" ry="3" /><ellipse cx="294" cy="212" rx="5.5" ry="3.2" /><ellipse cx="322" cy="211" rx="5" ry="3" />
+          </g>
+
+          <!-- Lower tilted beds A, B, C dipping down-right (slope +0.14) cut by reverse fault f1 (116,218 -> 168,380) -->
+          <!-- Left of f1 (footwall, LOWER): C/B at (24,270)-(138,286), B/A at (24,326)-(157,345) -->
+          <polygon points="24,218 116,218 138,286 24,270" fill="#bfdbfe" stroke="#1e40af" stroke-width="0.9" /><!-- C -->
+          <polygon points="24,270 138,286 157,345 24,326" fill="#bbf7d0" stroke="#166534" stroke-width="0.9" /><!-- B -->
+          <polygon points="24,326 157,345 168,380 24,380" fill="#ddd6fe" stroke="#5b21b6" stroke-width="0.9" /><!-- A -->
+
+          <!-- Right of f1 (hanging wall pushed UP by 30px, same dip +0.14!): C/B at (128,255)-(368,288), B/A at (147,313)-(378,345) -->
+          <polygon points="116,218 359,218 368,288 128,255" fill="#bfdbfe" stroke="#1e40af" stroke-width="0.9" /><!-- C pushed UP -->
+          <polygon points="128,255 368,288 378,345 147,313" fill="#bbf7d0" stroke="#166534" stroke-width="0.9" /><!-- B pushed UP -->
+          <polygon points="147,313 378,345 385,380 168,380" fill="#ddd6fe" stroke="#5b21b6" stroke-width="0.9" /><!-- A pushed UP -->
+
+          <!-- Reverse fault f1 line (stops cleanly at U1!) -->
+          <line x1="116" y1="218" x2="168" y2="380" stroke="#0f172a" stroke-width="2.4" />
+          <!-- Small f1 slip arrows (right hanging wall UP, left footwall DOWN) -->
+          <line x1="149" y1="300" x2="141" y2="275" stroke="#b91c1c" stroke-width="1.8" />
+          <polygon points="141,271 137,279 145,278" fill="#b91c1c" />
+          <line x1="129" y1="278" x2="137" y2="303" stroke="#b91c1c" stroke-width="1.8" />
+          <polygon points="137,307 133,299 141,300" fill="#b91c1c" />
+
+          <!-- Granite Intrusion P (cuts A, B, C, U1, D, E; truncated at U2 y=100!) -->
+          <path d="M180,380 Q192,288 188,204 Q186,142 198,100 L256,100 Q266,146 264,212 Q262,296 278,380 Z" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.6" />
+          <!-- Granite plus-sign texture -->
+          <g fill="#991b1b" font-size="11" font-weight="700" text-anchor="middle">
+            <text x="212" y="130">+</text><text x="240" y="142">+</text>
+            <text x="214" y="178">+</text><text x="242" y="192">+</text>
+            <text x="212" y="242">+</text><text x="244" y="256">+</text>
+            <text x="210" y="314">+</text><text x="248" y="328">+</text>
+          </g>
+          <!-- Contact metamorphism tick marks along P edges in D and E -->
+          <g stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2">
+            <path d="M182,216 Q180,152 192,102" fill="none" />
+            <path d="M270,216 Q272,152 262,102" fill="none" />
+          </g>
+          <!-- Xenoliths (포획암) of E/D inside P -->
+          <polygon points="218,146 232,143 230,156 215,155" fill="#cbd5e1" stroke="#334155" stroke-width="1" />
+          <polygon points="224,196 236,194 234,204 221,202" fill="#fde68a" stroke="#92400e" stroke-width="1" />
+
+          <!-- ===== RIGHT SIDE OF FAULT f2 (HANGING WALL DROPPED DOWN BY 24px!) ===== -->
+          <!-- Fault f2 line: (334,58) down-right to (385,380) -->
+          <g transform="translate(0, 24)">
+            <!-- Layer F shifted down -->
+            <polygon points="334,58 468,58 468,100 340,100" fill="#fef3c7" stroke="#92400e" stroke-width="1" />
+            <!-- Layer E shifted down -->
+            <polygon points="340,100 468,100 468,156 349,156" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
+            <!-- Layer D shifted down -->
+            <polygon points="349,156 468,156 468,218 359,218" fill="#fde68a" stroke="#b45309" stroke-width="1" />
+            <!-- Basal conglomerate above U1 right side -->
+            <g fill="#94a3b8" stroke="#334155" stroke-width="0.8">
+              <ellipse cx="384" cy="212" rx="5" ry="3.2" /><ellipse cx="412" cy="211" rx="5.5" ry="3.2" /><ellipse cx="442" cy="212" rx="5" ry="3" />
+            </g>
+            <!-- Lower tilted beds C, B, A shifted down cleanly matching slope +0.14 -->
+            <polygon points="359,218 468,218 468,302 368,288" fill="#bfdbfe" stroke="#1e40af" stroke-width="0.9" />
+            <polygon points="368,288 468,302 468,358 378,345" fill="#bbf7d0" stroke="#166534" stroke-width="0.9" />
+            <polygon points="378,345 468,358 468,380 385,380" fill="#ddd6fe" stroke="#5b21b6" stroke-width="0.9" />
+            <!-- U2 wavy line right side -->
+            <path d="M340,100 Q356,95 372,100 T404,100 T436,100 T468,100" fill="none" stroke="#7c2d12" stroke-width="2.4" />
+            <!-- U1 wavy line right side -->
+            <path d="M359,218 Q376,213 393,218 T427,218 T468,218" fill="none" stroke="#7c2d12" stroke-width="2.4" />
+          </g>
+
+          <!-- Unconformity wavy lines U1 and U2 (left of f2) -->
+          <path d="M24,100 Q44,95 64,100 T104,100 T144,100 T184,100 T224,100 T264,100 T304,100 T340,100" fill="none" stroke="#7c2d12" stroke-width="2.5" />
+          <path d="M24,218 Q44,213 64,218 T104,218 T144,218 T188,218" fill="none" stroke="#7c2d12" stroke-width="2.5" />
+          <path d="M264,218 Q284,213 304,218 T344,218 L359,218" fill="none" stroke="#7c2d12" stroke-width="2.5" />
+
+          <!-- Normal fault f2 line cutting EVERYTHING including F! -->
+          <line x1="331" y1="48" x2="386" y2="380" stroke="#0f172a" stroke-width="2.8" />
+          <!-- f2 slip arrows: right hanging wall DOWN, left footwall UP -->
+          <line x1="354" y1="126" x2="358" y2="152" stroke="#1d4ed8" stroke-width="2" />
+          <polygon points="359,156 353,149 362,148" fill="#1d4ed8" />
+          <line x1="336" y1="152" x2="332" y2="126" stroke="#1d4ed8" stroke-width="2" />
+          <polygon points="331,122 328,130 337,129" fill="#1d4ed8" />
+
+          <!-- Labels on strata -->
+          <g font-size="12" font-weight="700" text-anchor="middle">
+            <text x="68" y="83" fill="#78350f">F</text>
+            <text x="68" y="132" fill="#1e293b">E</text>
+            <text x="68" y="190" fill="#92400e">D</text>
+            <text x="68" y="250" fill="#1e3a8a">C</text>
+            <text x="68" y="308" fill="#166534">B</text>
+            <text x="68" y="362" fill="#5b21b6">A</text>
+            <text x="226" y="284" font-size="14" fill="#991b1b">P</text>
+            <text x="434" y="106" fill="#78350f">F</text>
+            <text x="434" y="156" fill="#1e293b">E</text>
+            <text x="434" y="214" fill="#92400e">D</text>
+            <text x="434" y="286" fill="#1e3a8a">C</text>
+            <text x="434" y="346" fill="#166534">B</text>
+            <text x="434" y="376" fill="#5b21b6">A</text>
+          </g>
+
+          <!-- Feature callouts inside cross-section -->
+          <rect x="276" y="104" width="38" height="16" rx="3" fill="#ffffff" fill-opacity="0.92" />
+          <text x="295" y="116" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7c2d12">U₂</text>
+          <rect x="282" y="222" width="38" height="16" rx="3" fill="#ffffff" fill-opacity="0.92" />
+          <text x="301" y="234" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7c2d12">U₁</text>
+          <rect x="116" y="344" width="30" height="16" rx="3" fill="#ffffff" fill-opacity="0.92" />
+          <text x="131" y="356" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">f₁</text>
+          <rect x="364" y="64" width="30" height="16" rx="3" fill="#ffffff" fill-opacity="0.92" />
+          <text x="379" y="76" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">f₂</text>
+        </g>
+
+        <!-- ===== RIGHT PANEL: LEGEND & DEDUCTION STEPS ===== -->
+        <rect x="484" y="48" width="238" height="332" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="496" y="68" font-size="11.5" font-weight="700" fill="#0f172a">단면 기호 범례</text>
+
+        <g font-size="9.5" fill="#1e293b">
+          <rect x="496" y="78" width="14" height="10" fill="#ddd6fe" stroke="#5b21b6" stroke-width="0.8" />
+          <text x="515" y="87">A (셰일)</text>
+          <rect x="572" y="78" width="14" height="10" fill="#bbf7d0" stroke="#166534" stroke-width="0.8" />
+          <text x="591" y="87">B (사암)</text>
+          <rect x="644" y="78" width="14" height="10" fill="#bfdbfe" stroke="#1e40af" stroke-width="0.8" />
+          <text x="663" y="87">C (석회암)</text>
+
+          <rect x="496" y="96" width="14" height="10" fill="#fde68a" stroke="#b45309" stroke-width="0.8" />
+          <text x="515" y="105">D (사암)</text>
+          <rect x="572" y="96" width="14" height="10" fill="#cbd5e1" stroke="#475569" stroke-width="0.8" />
+          <text x="591" y="105">E (이암)</text>
+          <rect x="644" y="96" width="14" height="10" fill="#fef3c7" stroke="#92400e" stroke-width="0.8" />
+          <text x="663" y="105">F (사암)</text>
+
+          <rect x="496" y="114" width="14" height="10" fill="#fca5a5" stroke="#b91c1c" stroke-width="0.8" />
+          <text x="515" y="123">P 화강암 (점선: 변성대 / 내부: 포획암)</text>
+          <path d="M496,138 Q503,134 510,138" fill="none" stroke="#7c2d12" stroke-width="2.2" />
+          <text x="515" y="141">U₁(경사 부정합), U₂(평행·난정합)</text>
+          <line x1="496" y1="156" x2="510" y2="156" stroke="#0f172a" stroke-width="2.2" />
+          <text x="515" y="159">f₁ (역단층), f₂ (정단층)</text>
+        </g>
+
+        <!-- Deduction order card -->
+        <rect x="494" y="172" width="218" height="196" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="504" y="191" font-size="11" font-weight="700" fill="#1e40af">추론된 지질 사건 순서 (오래됨 → 최근)</text>
+        <g font-size="9.6" fill="#1e293b">
+          <text x="504" y="210">① <tspan font-weight="700">A → B → C</tspan> 순차 퇴적 (지층 누중)</text>
+          <text x="504" y="227">② 경사 변동 ＋ <tspan font-weight="700" fill="#b91c1c">역단층 f₁</tspan> (횡압력)</text>
+          <text x="504" y="244">③ 1차 융기·침식·침강 (<tspan font-weight="700" fill="#7c2d12">부정합 U₁</tspan>)</text>
+          <text x="504" y="261">④ 기저 역암 포함 <tspan font-weight="700">D → E</tspan> 퇴적</text>
+          <text x="504" y="278">⑤ <tspan font-weight="700" fill="#b91c1c">화강암 P 관입</tspan> (D·E 변성·포획암)</text>
+          <text x="504" y="295">⑥ 2차 융기·침식·침강 (<tspan font-weight="700" fill="#7c2d12">부정합 U₂</tspan>)</text>
+          <text x="504" y="312">⑦ P 성분 기저 역암 포함 <tspan font-weight="700">F</tspan> 퇴적</text>
+          <text x="504" y="329">⑧ <tspan font-weight="700" fill="#1d4ed8">정단층 f₂</tspan> (장력 · F까지 절단)</text>
+          <text x="504" y="346">⑨ 3차 융기·현재 지표 노출</text>
+          <text x="504" y="362" font-size="9.2" font-weight="700" fill="#0f766e">⇒ 최소 융기 횟수 = 부정합 2 + 현재 1 = 3회</text>
+        </g>
+
+        <text x="246" y="396" font-size="9.8" text-anchor="middle" fill="#475569">※ 역단층 f₁은 U₁에서 잘려 멈췄으므로 U₁ 이전 사건, 정단층 f₂는 F까지 잘랐으므로 F 이후 사건!</text>
+      </svg>
+      <span class="caption">지사학 5대 법칙(누중·수평·관입·포획·부정합)과 단층 선후 관계를 모두 적용하는 복합 지질 단면도</span>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 · 복합 지질 단면도 논리 증명과 최소 융기 횟수 산출</strong>
+      <p><strong>[문제]</strong> 위 그림의 지질 단면도에서 다음 질문에 근거 법칙을 밝혀 답하시오.</p>
+      <ol>
+        <li><strong>역단층 \(f_1\)과 경사 부정합 \(U_1\) 중 어느 것이 먼저 발생했는가?</strong>
+          \(f_1\)이 A, B, C를 끊고 올라오다가 \(U_1\) 면에서 깔끔하게 잘려 D층으로 이어지지 않는다. 따라서 <strong>\(f_1\)이 먼저 형성되고 이후 침식으로 \(U_1\)이 만들어졌다</strong>. (단층면 오른쪽 상반이 위로 올라갔으므로 <strong>역단층 · 횡압력</strong>!)</li>
+        <li><strong>화강암 P는 D·E보다 나중이지만 F보다 먼저임을 어떻게 증명하는가?</strong>
+          ① P가 \(U_1\)과 D·E를 뚫고 올라오며 경계에 <strong>접촉 변성대</strong>를 만들고 내부에 D·E의 <strong>포획암</strong>을 품고 있으므로 <em>관입·포획암의 법칙</em>에 의해 <strong>D, E → P</strong> 순서이다.
+          ② 반면 P의 꼭대기가 \(U_2\)에 의해 평탄하게 깎여 있고, F층 최하부에 P 성분의 붉은 <strong>기저 역암</strong>이 놓여 있으며 F에 변성대가 없으므로 <em>부정합의 법칙</em>에 의해 <strong>P → \(U_2\) → F</strong> 순서이다!</li>
+        <li><strong>이 지역이 겪은 최소 융기 횟수와 최소 침강 횟수는?</strong>
+          부정합이 2회(\(U_1, U_2\)) 형성되었고, 최종 퇴적층 F가 현재 육지 지표에 드러나 있으므로:
+          <ul>
+            <li><strong>최소 융기 횟수</strong> = 부정합 개수(2) + 현재 지표 노출(1) = <strong>최소 3회</strong></li>
+            <li><strong>최소 침강(퇴적 시작) 횟수</strong> = A~C 퇴적(1) + D~E 퇴적(1) + F 퇴적(1) = <strong>최소 3회</strong> (부정합 이후마다 최소 1회 침강).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 지사학 5대 법칙, 복합 지질 단면 순서 추론과 최소 융기 횟수</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "오래된 아파트 벽지가 여러 겹 발라져 있고, 그 위로 못이 박힌 뒤 페인트가 칠해져 있다면, 우리는 작업 순서를 어떻게 거꾸로 맞출 수 있을까요?" ② "지질 단면도에서 단층선이 어떤 지층은 끊고, 그 위의 지층은 끊지 못한 채 멈춰 있다면, 이 단층은 정확히 언제 발생한 것일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"최소 융기 횟수 = 부정합 개수"라고 답해서 1회를 빠뜨리는 실수</em> → <strong>내신·수능 최빈출 오답!</strong> 최상부 퇴적층(F)이 물속에서 쌓였다가 현재 우리가 밟고 서 있는 지표면으로 드러나려면 <strong>마지막에 1회 더 융기</strong>해야 함을 반드시 확인시킨다(<code>최소 융기 횟수 = 부정합 수 + 1</code>, 단 최상부가 현재 해저면이라면 <code>+ 0</code>). ② <em>"관입암이 아래에 있으니 지층 누중의 법칙으로 관입암이 제일 오래되었다"</em> → <strong>지층 누중의 법칙은 오직 '역전되지 않은 퇴적층'끼리만 적용</strong>되며, 관입암은 무조건 자신이 뚫고 들어간 모든 지층보다 나중임을 강조한다. ③ <em>"포획암이 화강암 안에 있으니 화강암이 먼저다"</em> → 초코칩 쿠키 비유("반죽을 굽기 전에 이미 초코칩이 존재해야 반죽 속에 박힐 수 있다")로 포획암이 더 오래됨을 즉각 납득시킨다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 단면도 풀이의 황금 알고리즘 4단계를 칠판 상단에 고정한다 — <strong>[1단계] 부정합면(\(U\)) 찾아 지층을 시대 블록으로 쪼개기 → [2단계] 각 블록 내부는 지층 누중 적용(퇴적 구조로 역전 여부 체크!) → [3단계] 관입암·단층이 '어디까지 자르고 어디서 멈췄는지'로 사이사이에 끼워 넣기 → [4단계] 기저 역암·변성대·포획암으로 경계 최종 검산!</strong></li>
+        <li><strong>선수·후속 단원 연계</strong>: 3단원의 <em>4대 퇴적 구조(역전 판별)·단층 상하반·난정합 vs 관입</em>을 총동원하는 종합 응용 절이며, 바로 다음 절의 <strong>화성암 절대 연령(방사성 반감기)과 퇴적층 연대 샌드위치 추정</strong>으로 직결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 복합 단면도에서 <strong>횡압력(역단층·습곡)과 장력(정단층)이 시간 차이를 두고 번갈아 작용</strong>하는 시나리오(예: \(f_1\) 역단층 → \(f_2\) 정단층)를 자주 출제하여 지체 구조 응력장 변화까지 함께 묻는다. "단층이 관입암을 잘랐는가, 관입암이 단층을 잘랐는가"의 교차점을 확대해서 확인하는 습관을 길러 주어야 한다.</li>
+      </ul>
+    </details>
+
+    <h2>절대 연령과 방사성 동위원소의 반감기 계산</h2>
+
+    <p>
+      상대 연령으로는 "A가 B보다 오래되었다"는 순서만 알 수 있을 뿐, 정확히 몇억 년 전 암석인지는 알 수 없습니다.
+      암석의 생성 시기를 정확한 수치(년, Ma, Ga)로 측정하는 <strong>절대 연령(Absolute age)</strong>은 암석 속 광물에 포함된 <strong>방사성 동위원소(모원소, \(P\))</strong>가 붕괴하여 <strong>안정한 동위원소(자원소, \(D\))</strong>로 변하는 속도를 이용합니다.
+      방사성 원소의 절반이 붕괴하는 데 걸리는 시간인 <strong>반감기(\(T\))</strong>는 주변의 온도·압력·화학적 결합 상태에 <strong>전혀 영향을 받지 않고 우주 어디서나 일정</strong>하므로, 지구 역사에서 가장 정밀한 절대 시계가 됩니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>방사성 동위원소 붕괴 법칙과 반감기 정량 공식</strong>
+      <p>초기(\(t = 0\)) 모원소의 양을 \(N_0\), 반감기를 \(T\), 경과 시간을 \(t\)라 하고, 경과한 반감기 횟수를 \(n = \frac{t}{T}\)라 하면, 시각 \(t\)에 남아 있는 모원소의 양 \(P\)와 새로 생성된 자원소의 양 \(D\) (초기 자원소 \(D_0 = 0\)일 때 \(P + D = N_0\))는 다음과 같다.</p>
+      $$ P = N_0 \left(\frac{1}{2}\right)^{\frac{t}{T}} = N_0 \left(\frac{1}{2}\right)^n, \qquad D = N_0 - P = N_0 \left\{1 - \left(\frac{1}{2}\right)^n\right\} $$
+      <p>문제에서 가장 자주 주어지는 두 비율 지표 — <strong>모원소 잔존 비율</strong>과 <strong>자원소/모원소 비(\(\frac{D}{P}\))</strong> — 는 다음과 같이 즉시 변환한다.</p>
+      $$ \frac{P}{P + D} = \frac{P}{N_0} = \left(\frac{1}{2}\right)^n, \qquad \frac{D}{P} = \frac{1 - (1/2)^n}{(1/2)^n} = 2^n - 1 \quad \Longleftrightarrow \quad t = T \cdot \log_2\!\left(1 + \frac{D}{P}\right) $$
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 374" width="740" height="374" role="img" aria-label="방사성 동위원소 반감기에 따른 모원소 지수 감소와 자원소 증가 곡선">
+        <rect x="0" y="0" width="740" height="374" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">방사성 동위원소 붕괴 반감기 지수 곡선: 모원소(P) 감소 · 자원소(D) 증가</text>
+
+        <!-- Plot area: x=76..476 (n=0..4, 100px per T), y=56..306 (0..100%, 2.5px per %) -->
+        <rect x="76" y="56" width="400" height="250" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+
+        <!-- Horizontal grid lines (100, 87.5, 75, 50, 25, 12.5, 0) -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="76" y1="87.25" x2="476" y2="87.25" stroke-dasharray="3,3" />
+          <line x1="76" y1="118.5" x2="476" y2="118.5" />
+          <line x1="76" y1="181" x2="476" y2="181" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5,4" />
+          <line x1="76" y1="243.5" x2="476" y2="243.5" />
+          <line x1="76" y1="274.75" x2="476" y2="274.75" stroke-dasharray="3,3" />
+        </g>
+
+        <!-- Vertical grid lines at n=1, 2, 3 -->
+        <g stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="4,4">
+          <line x1="176" y1="56" x2="176" y2="306" />
+          <line x1="276" y1="56" x2="276" y2="306" />
+          <line x1="376" y1="56" x2="376" y2="306" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="76" y1="56" x2="76" y2="306" stroke="#1e293b" stroke-width="1.8" />
+        <line x1="76" y1="306" x2="484" y2="306" stroke="#1e293b" stroke-width="1.8" />
+
+        <!-- Y-axis ticks & labels -->
+        <g font-size="9.5" text-anchor="end" fill="#334155">
+          <text x="69" y="60">100%</text>
+          <text x="69" y="91" fill="#b91c1c">87.5%</text>
+          <text x="69" y="122">75%</text>
+          <text x="69" y="185" font-weight="700" fill="#0f172a">50%</text>
+          <text x="69" y="247">25%</text>
+          <text x="69" y="278" fill="#1d4ed8">12.5%</text>
+          <text x="69" y="310">0%</text>
+        </g>
+        <text x="22" y="181" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 22 181)">동위원소 함량 비율 (%)</text>
+
+        <!-- X-axis ticks & labels -->
+        <g font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">
+          <text x="76" y="324">0</text>
+          <text x="176" y="324">1T</text>
+          <text x="276" y="324">2T</text>
+          <text x="376" y="324">3T</text>
+          <text x="476" y="324">4T</text>
+        </g>
+        <text x="276" y="346" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">경과 시간 (반감기 T의 배수, n = t / T)</text>
+
+        <!-- Parent curve P(n) = 100 * 0.5^n (sampled finely every 0.25T: y = 306 - 250 * 0.5^n) -->
+        <!-- n=0:56, 0.25:95.77, 0.5:129.22, 0.75:157.35, 1:181, 1.25:200.89, 1.5:217.61, 1.75:231.67, 2:243.5, 2.25:253.44, 2.5:261.81, 2.75:268.84, 3:274.75, 3.25:279.72, 3.5:283.90, 3.75:287.42, 4:290.375 -->
+        <polyline points="76,56 101,95.8 126,129.2 151,157.4 176,181 201,200.9 226,217.6 251,231.7 276,243.5 301,253.4 326,261.8 351,268.8 376,274.8 401,279.7 426,283.9 451,287.4 476,290.4"
+          fill="none" stroke="#2563eb" stroke-width="2.8" />
+
+        <!-- Daughter curve D(n) = 100 - P(n) (y = 56 + 250 * 0.5^n) -->
+        <!-- n=0:306, 0.25:266.2, 0.5:232.8, 0.75:204.6, 1:181, 1.25:161.1, 1.5:144.4, 1.75:130.3, 2:118.5, 2.25:108.6, 2.5:100.2, 2.75:93.2, 3:87.25, 3.25:82.3, 3.5:78.1, 3.75:74.6, 4:71.6 -->
+        <polyline points="76,306 101,266.2 126,232.8 151,204.6 176,181 201,161.1 226,144.4 251,130.3 276,118.5 301,108.6 326,100.2 351,93.2 376,87.3 401,82.3 426,78.1 451,74.6 476,71.6"
+          fill="none" stroke="#dc2626" stroke-width="2.8" />
+
+        <!-- Curve labels -->
+        <rect x="294" y="218" width="128" height="20" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.9" />
+        <text x="358" y="232" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">모원소 P = 100·(1/2)ⁿ</text>
+
+        <rect x="294" y="124" width="136" height="20" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="0.9" />
+        <text x="362" y="138" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">자원소 D = 100 - P</text>
+
+        <!-- Data dots on Parent curve -->
+        <circle cx="76" cy="56" r="4" fill="#2563eb" />
+        <circle cx="276" cy="243.5" r="4" fill="#2563eb" />
+        <circle cx="376" cy="274.8" r="4" fill="#2563eb" />
+        <circle cx="476" cy="290.4" r="4" fill="#2563eb" />
+
+        <!-- Data dots on Daughter curve -->
+        <circle cx="76" cy="306" r="4" fill="#dc2626" />
+        <circle cx="276" cy="118.5" r="4" fill="#dc2626" />
+        <circle cx="376" cy="87.3" r="4" fill="#dc2626" />
+        <circle cx="476" cy="71.6" r="4" fill="#dc2626" />
+
+        <!-- Intersection point at t = 1T -->
+        <circle cx="176" cy="181" r="6" fill="#facc15" stroke="#0f172a" stroke-width="1.8" />
+        <rect x="190" y="167" width="114" height="28" rx="4" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1" />
+        <text x="247" y="179" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">교차점: t = 1T</text>
+        <text x="247" y="191" font-size="9" text-anchor="middle" fill="#78350f">P = D = 50% (D/P = 1)</text>
+
+        <!-- Exact value tags -->
+        <text x="276" y="258" font-size="9" font-weight="700" text-anchor="middle" fill="#1d4ed8">25%</text>
+        <text x="376" y="290" font-size="9" font-weight="700" text-anchor="middle" fill="#1d4ed8">12.5%</text>
+        <text x="462" y="302" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">6.25%</text>
+        <text x="276" y="111" font-size="9" font-weight="700" text-anchor="middle" fill="#b91c1c">75%</text>
+        <text x="376" y="80" font-size="9" font-weight="700" text-anchor="middle" fill="#b91c1c">87.5%</text>
+        <text x="460" y="67" font-size="8.5" font-weight="700" text-anchor="middle" fill="#b91c1c">93.75%</text>
+
+        <!-- ===== RIGHT REFERENCE TABLE CARD ===== -->
+        <rect x="498" y="48" width="224" height="310" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="610" y="69" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">반감기 횟수별 암기 핵심표</text>
+
+        <!-- Mini table header -->
+        <rect x="508" y="80" width="204" height="24" rx="3" fill="#1e3a5f" />
+        <g font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <text x="530" y="96">n</text>
+          <text x="576" y="96">P (%)</text>
+          <text x="626" y="96">D (%)</text>
+          <text x="682" y="96">D/P</text>
+        </g>
+
+        <!-- Rows -->
+        <g font-size="9.8" text-anchor="middle" fill="#1e293b">
+          <rect x="508" y="104" width="204" height="24" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8" />
+          <text x="530" y="120" font-weight="700">0</text><text x="576" y="120" fill="#1d4ed8">100</text><text x="626" y="120" fill="#b91c1c">0</text><text x="682" y="120" font-weight="700">0</text>
+
+          <rect x="508" y="128" width="204" height="24" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8" />
+          <text x="530" y="144" font-weight="700">1</text><text x="576" y="144" fill="#1d4ed8">50</text><text x="626" y="144" fill="#b91c1c">50</text><text x="682" y="144" font-weight="700">1</text>
+
+          <rect x="508" y="152" width="204" height="24" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8" />
+          <text x="530" y="168" font-weight="700">2</text><text x="576" y="168" fill="#1d4ed8">25</text><text x="626" y="168" fill="#b91c1c">75</text><text x="682" y="168" font-weight="700">3</text>
+
+          <rect x="508" y="176" width="204" height="24" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8" />
+          <text x="530" y="192" font-weight="700">3</text><text x="576" y="192" fill="#1d4ed8">12.5</text><text x="626" y="192" fill="#b91c1c">87.5</text><text x="682" y="192" font-weight="700">7</text>
+
+          <rect x="508" y="200" width="204" height="24" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8" />
+          <text x="530" y="216" font-weight="700">4</text><text x="576" y="216" fill="#1d4ed8">6.25</text><text x="626" y="216" fill="#b91c1c">93.75</text><text x="682" y="216" font-weight="700">15</text>
+        </g>
+
+        <!-- Key Trap Callout -->
+        <rect x="508" y="236" width="204" height="112" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <text x="518" y="254" font-size="10.2" font-weight="700" fill="#991b1b">핵심 주의사항 3가지</text>
+        <text x="518" y="272" font-size="9.3" fill="#1e293b">① <tspan font-weight="700">P + D = N₀ (항상 일정)</tspan></text>
+        <text x="518" y="288" font-size="9.3" fill="#1e293b">② <tspan font-weight="700" fill="#b91c1c">D/P = 7</tspan> 이면 n = 3 (7회 X!)</text>
+        <text x="518" y="304" font-size="9.3" fill="#1e293b">   (1 + D/P = 8 = 2³ → 3회 경과)</text>
+        <text x="518" y="322" font-size="9.3" fill="#1e293b">③ 반감기 T는 온도·압력·화학적</text>
+        <text x="518" y="336" font-size="9.3" fill="#1e293b">   상태에 <tspan font-weight="700">무관하게 항상 일정!</tspan></text>
+      </svg>
+      <span class="caption">반감기 횟수(n)에 따른 모원소(P) 지수 감소 · 자원소(D) 증가 곡선 및 D/P 비 대응표</span>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>절대 연령 측정에 사용되는 주요 방사성 동위원소 비교</caption>
+      <thead>
+        <tr>
+          <th>모원소 → 자원소</th>
+          <th>반감기 (\(T\))</th>
+          <th>적합한 측정 대상과 연령 범위</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\({}^{14}\text{C} \to {}^{14}\text{N}\)</strong></td>
+          <td>약 <strong>5,730년</strong></td>
+          <td>신생대 제4기 유기물(목재·뼈·조개껍질·숯), 수백~약 5만 년 이내</td>
+          <td>반감기가 매우 짧아 고생대·중생대 암석 측정 불가!</td>
+        </tr>
+        <tr>
+          <td><strong>\({}^{40}\text{K} \to {}^{40}\text{Ar}\)</strong></td>
+          <td>약 <strong>12.5억~13억 년</strong></td>
+          <td>칼륨 함유 화산암·심성암(장석·운모), 수십만~수십억 년</td>
+          <td>화산재(응회암)·현무암 연대 측정에 광범위 활용</td>
+        </tr>
+        <tr>
+          <td><strong>\({}^{235}\text{U} \to {}^{207}\text{Pb}\)</strong></td>
+          <td>약 <strong>7.0억 년</strong></td>
+          <td rowspan="2">화강암·변성암 속 <strong>지르콘(\(\text{ZrSiO}_4\))</strong>, 지구 최고령 암석·운석(46억 년)</td>
+          <td rowspan="2">두 우라늄 계열을 동시에 교차 검산(U-Pb 일치곡선) 가능!</td>
+        </tr>
+        <tr>
+          <td><strong>\({}^{238}\text{U} \to {}^{206}\text{Pb}\)</strong></td>
+          <td>약 <strong>44.7억 년</strong></td>
+        </tr>
+        <tr>
+          <td><strong>\({}^{87}\text{Rb} \to {}^{87}\text{Sr}\)</strong></td>
+          <td>약 <strong>488억 년</strong></td>
+          <td>선캄브리아 시대 초고대 화성암·변성암, 수억~수십억 년</td>
+          <td>반감기가 매우 길어 신생대 젊은 암석에는 오차 큼</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>절대 연령 측정의 치명적 원리 함정 · 왜 퇴적암(사암·역암)은 직접 측정하면 안 되는가?</strong>
+      <ul>
+        <li>사암이나 역암을 이루는 석영·장석 모래 알갱이는 <strong>원래 있던 오래된 화성암이 풍화되어 깎여 온 파편</strong>이다. 따라서 모래 알갱이의 방사성 동위원소를 측정하면 <em>퇴적된 시기가 아니라 원래 기원 화성암이 마그마에서 굳은 시기(훨씬 더 오래된 나이!)</em>가 나온다.</li>
+        <li>반면 <strong>화성암(관입암·용암·응회암 화산재)</strong>은 마그마가 식어 광물이 새로 정출되는 순간 방사성 시계가 \(t = 0\)으로 맞춰진다. 따라서 퇴적층의 절대 연령은 <strong>퇴적층 위아래에 끼어 있는 응회암·용암 또는 퇴적층을 뚫은 관입암의 절대 연령을 구해 상한·하한 범위(부등식)로 좁혀서</strong> 결정한다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 · 방사성 동위원소 다중 반감기 정량 계산 및 지질 단면 연대 샌드위치</strong>
+      <p><strong>[문제 A]</strong> 어떤 화성암 시료에 포함된 방사성 동위원소 X(반감기 \(T_X = 1.0\text{억 년}\))와 Y(반감기 \(T_Y = 2.0\text{억 년}\))를 분석한 결과, X의 자원소와 모원소 함량 비가 \(\frac{D_X}{P_X} = 7\)이었다. (초기 자원소는 \(0\)이다.)</p>
+      <ol>
+        <li><strong>화성암의 절대 연령 \(t\)</strong>:
+          \(\frac{D_X}{P_X} = 2^{n_X} - 1 = 7 \implies 2^{n_X} = 8 = 2^3 \implies n_X = 3\)회 경과!
+          따라서 \(t = 3 \times T_X = 3 \times 1.0\text{억 년} = \mathbf{3.0\text{억 년}}\) (고생대 석탄기 말!).</li>
+        <li><strong>이 시료에서 동위원소 Y의 모원소 잔존 비율 \(\frac{P_Y}{N_{0,Y}}\) 및 \(1\text{억 년}\) 후의 \(\frac{D_Y}{P_Y}\)</strong>:
+          현재(\(t = 3.0\text{억 년}\)) Y의 반감기 경과 횟수는 \(n_Y = \frac{3.0}{2.0} = 1.5\)회이므로, 잔존 비율은 \(\left(\frac{1}{2}\right)^{1.5} = \frac{1}{2\sqrt{2}} \approx \mathbf{35.4\%}\)이다.
+          한편 앞으로 \(1.0\text{억 년}\)이 더 지나면 총 경과 시간은 \(4.0\text{억 년}\)(\(n_Y = 2\)회)이 되므로, \(\frac{D_Y}{P_Y} = 2^2 - 1 = \mathbf{3}\)이 된다!</li>
+      </ol>
+      <p><strong>[문제 B]</strong> 앞의 복합 지질 단면도에서 화강암 P의 절대 연령이 \(1.8\text{억 년}\)(중생대 쥐라기), 최상부 퇴적층 F 속에 협재된 얇은 응회암층의 절대 연령이 \(0.9\text{억 년}\)(중생대 백악기)이라면, 퇴적층 E와 부정합 \(U_2\)의 생성 시기는 어떻게 제한되는가?</p>
+      <ul>
+        <li>상대 연령 순서가 <strong>E → P 관입(\(1.8\text{억 년}\)) → \(U_2\) → F(\(0.9\text{억 년}\))</strong>이므로,</li>
+        <li>퇴적층 E는 <strong>\(1.8\text{억 년}\) 이전</strong>에 퇴적되었고, 부정합 \(U_2\)는 <strong>\(1.8\text{억 년}\) 전과 \(0.9\text{억 년}\) 전 사이(중생대)</strong>에 형성되었다!</li>
+      </ul>
+    </div>
+
+    <h2>화석과 지질 시대의 환경·생물 변천사</h2>
+
+    <p>
+      지질 시대의 지층 속에 보존된 과거 생물의 유해(뼈·껍질·잎)나 생활 흔적(발자국·기어간 자국·배설물)을 <strong>화석(Fossil)</strong>이라 합니다.
+      화석이 잘 만들어지려면 <strong>① 개체수가 많고, ② 뼈·껍질 같은 단단한 부분이 있으며, ③ 분해되기 전에 퇴적물에 빠르게 매몰되고, ④ 이후 심한 변성 작용이나 지각 변동을 받지 않아야</strong> 합니다.
+      화석은 용도에 따라 지층의 <strong>생성 시대</strong>를 알려 주는 <strong>표준 화석</strong>과 <strong>과거 퇴적 환경</strong>을 알려 주는 <strong>시상 화석</strong>으로 나뉩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>표준 화석 vs 시상 화석 완벽 대조표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>표준 화석 (Index Fossil)</th>
+          <th>시상 화석 (Facies Fossil)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>알려 주는 정보</strong></td>
+          <td>지층의 <strong>생성 시대</strong> (및 원거리 지층 대비)</td>
+          <td>과거 지층 생성 당시의 <strong>자연 환경(기후·수심)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>생존 기간</strong></td>
+          <td><strong>짧음</strong> (특정 시대에만 폭발적 번성 후 절멸)</td>
+          <td><strong>매우 김</strong> (과거부터 현재까지 큰 변화 없이 생존)</td>
+        </tr>
+        <tr>
+          <td><strong>분포 면적</strong></td>
+          <td><strong>매우 넓음</strong> (전 지구 여러 대륙에 동시 분포)</td>
+          <td><strong>좁음</strong> (특정 환경 조건에만 국한되어 서식)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 예시</strong></td>
+          <td>• 고생대: <strong>삼엽충, 필석, 갑주어, 방추충(푸줄리나)</strong><br>• 중생대: <strong>암모나이트, 공룡, 시조새</strong><br>• 신생대: <strong>화폐석, 매머드</strong></td>
+          <td>• <strong>산호</strong>: 따뜻하고 얕으며 맑은 바다 (수온·염분 민감)<br>• <strong>고사리</strong>: 온난 습윤한 육지 환경<br>• <strong>조개류</strong>: 얕은 바다 또는 갯벌</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      지질 시대는 주로 <strong>생물계의 급격한 변화(대멸종과 대규모 진화)</strong>와 대규모 지각 변동(부정합)을 기준으로 구분합니다.
+      약 46억 년 지구 역사에서 <strong>선캄브리아 시대(명왕·시생·원생 누대)가 전체의 약 88%</strong>를 차지하며, 생물 화석이 폭발적으로 나타나는 <strong>현생 누대(고생대·중생대·신생대)</strong>는 최근 약 5억 3900만 년(전체의 약 12%)에 해당합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>지질 시대별 대기 · 수륙 분포 · 기후 · 생물 변천사 대종합 연표</caption>
+      <thead>
+        <tr>
+          <th>지질 시대 (기간 · 비중)</th>
+          <th>대기 · 기후 · 빙하기</th>
+          <th>수륙 분포 · 지각 변동</th>
+          <th>대표 생물 진화 및 핵심 사건</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>선캄브리아 시대</strong><br>46억 ~ 5.39억 년 전<br>(약 <strong>88.3%</strong>)<br><em>명왕·시생·원생 누대</em></td>
+          <td>• 초기 무산소 대기(\(\text{CO}_2, \text{N}_2, \text{H}_2\text{O}\))<br>• <strong>남세균 광합성</strong>으로 약 24억 년 전 <strong>대기 산소 급증</strong>(호상철광층 형성)<br>• 원생 누대 말 대규모 빙하기(눈덩이 지구)</td>
+          <td>최초 지각·원시 해양 형성, 원생 누대 초대륙 <strong>로디니아(Rodinia)</strong> 형성 및 분리</td>
+          <td>• 최초 생명체(원핵생물) → 남세균(<strong>스트로마톨라이트</strong>) → 진핵생물 → 말기 다세포 연체 생물(<strong>에디아카라 동물군</strong>)<br>• 화석이 극히 드문 이유: 개체수 적음, 단단한 골격 X, 오랜 지각 변동·변성</td>
+        </tr>
+        <tr>
+          <td><strong>고생대</strong><br>5.39억 ~ 2.52억 년 전<br>(약 <strong>6.2%</strong>)<br><em>캄·오·실·데·석·페</em></td>
+          <td>• 전반적으로 온난하나 <strong>오르도비스기 말 · 석탄기 말~페름기 초</strong> 빙하기 존재<br>• <strong>실루리아기 오존층 완성</strong> → 유해 자외선 차단!</td>
+          <td>• 대륙들이 모여 <strong>페름기 말 초대륙 판게아(Pangaea) 완성</strong>!<br>• 애팔래치아·우랄 산맥 형성</td>
+          <td>• 캄브리아기 대폭발(<strong>삼엽충</strong>·완족류) → 오르도비스기(필석·최초 어류) → <strong>실루리아기(최초 육상 식물·동물 상륙!)</strong> → 데본기(어류 전성·양서류 등장) → 석탄기(거대 <strong>양치식물</strong> 석탄층·파충류 등장) → 페름기(<strong>방추충</strong>)<br>• <strong>페름기 말 3차 대멸종</strong>(사상 최대, 해양 생물 종 약 90~96% 절멸!)</td>
+        </tr>
+        <tr>
+          <td><strong>중생대</strong><br>2.52억 ~ 0.66억 년 전<br>(약 <strong>4.1%</strong>)<br><em>트라이아스·쥐라·백악기</em></td>
+          <td>• <strong>전 기간 빙하기 없음!</strong> (높은 \(\text{CO}_2\) 농도로 지구 역사상 가장 온난 습윤한 온실 기후)</td>
+          <td>• <strong>판게아 분리 시작</strong> → <strong>대서양·인도양 형성 시작</strong><br>• 로키·안데스 산맥 조산 운동 시작<br>• 한반도 대보·불국사 화강암 관입</td>
+          <td>• <strong>겉씨식물</strong>(소철·은행·침엽수) 번성, <strong>파충류(공룡) · 암모나이트</strong> 전성기<br>• 트라이아스기 포유류 조상 등장 → 쥐라기 <strong>시조새</strong> → 백악기 <strong>속씨식물</strong> 등장<br>• <strong>백악기 말 5차 대멸종</strong>(소행성 충돌·이리듐 이상층 + 데칸 트랩 → 비조류 공룡·암모나이트 멸종!)</td>
+        </tr>
+        <tr>
+          <td><strong>신생대</strong><br>0.66억 년 전 ~ 현재<br>(약 <strong>1.4%</strong>)<br><em>팔레오기·네오기·제4기</em></td>
+          <td>• 초기 온난 → 후기(제4기) 한랭화되어 <strong>4회의 빙기와 간빙기 반복</strong></td>
+          <td>• 대서양 확장, <strong>인도판-유라시아판 충돌(히말라야 산맥)</strong>, 알프스 산맥 형성 → <strong>현재 수륙 분포 완성</strong><br>• 한반도 제주·울릉·독도 화산 형성</td>
+          <td>• <strong>속씨식물</strong>(단풍·참나무·초원) 및 <strong>포유류</strong> 대번성<br>• 팔레오기 <strong>화폐석</strong>(해양), 제4기 <strong>매머드</strong> 및 <strong>인류의 조상</strong> 출현·진화</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>핵심 정리 · 현생 누대 5대 대멸종과 지구 시스템의 대격변</strong>
+      <p>대멸종은 생물권만의 사건이 아니라 판 운동(초대륙 형성·해령 활동 변화)·거대 화산 분출·기후 급변·소행성 충돌이라는 <strong>지구 시스템 전체의 상호작용</strong> 결과이며, 대멸종 직후 빈 생태적 지위를 차지하며 새로운 생물군이 폭발적으로 진화하는 전환점이 되었다.</p>
+      <ul>
+        <li><strong>1차 (오르도비스기 말)</strong> · <strong>2차 (데본기 후기)</strong>: 급격한 빙하기·해수면 하강 및 해양 무산소화.</li>
+        <li><strong>3차 (페름기 말, 2.52억 년 전 — 지구 역사상 최대 규모!)</strong>: 초대륙 <strong>판게아 형성</strong>으로 대륙붕 서식지 급감 + <strong>시베리아 트랩</strong> 초대규모 화산 분출(온실가스 폭증·산성비·해양 산소 고갈) → 삼엽충·방추충 등 해양 생물 과의 절반 이상, 종의 90% 이상 절멸!</li>
+        <li><strong>4차 (트라이아스기 말)</strong>: 판게아 분리 초기 중앙 대서양 거대 화산 분출 → 이후 공룡이 육상 지배자로 등극!</li>
+        <li><strong>5차 (백악기 말, 0.66억 년 전)</strong>: 멕시코 유카탄 반도 <strong>칙술루브 소행성 충돌</strong>(전 세계 K-Pg 경계 점토층의 <strong>이리듐(Ir) 고농도 이상층</strong>이 결정적 증거!) + 인도 <strong>데칸 트랩</strong> 화산 분출 → 먼지·황산 에어로졸로 햇빛 차단(충돌 겨울) → 비조류 공룡·암모나이트 멸종, 이후 <strong>포유류 시대 개막</strong>!</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 방사성 반감기 정량 계산(\(D/P\) 함정), 표준·시상 화석 및 지질 시대 대멸종</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "방사성 원소의 반감기가 1억 년이라면, 2억 년이 지나면 원래 양의 100%가 다 사라질까요, 아니면 얼마나 남을까요?" ② "공룡 화석의 나이를 잴 때 고고학에서 유명한 탄소-14(\({}^{14}\text{C}\)) 연대 측정법을 쓸 수 있을까요? 왜 안 될까요?" ③ "선캄브리아 시대는 지구 역사의 무려 88%나 차지하는데, 왜 교과서 지질 연표에서는 고생대·중생대·신생대보다 훨씬 짧은 한 칸으로 다루어질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"반감기 2회 = 100% 소멸" 또는 "\(D/P = 7\)이면 반감기 7회 경과"</em> → <strong>단원 최다 계산 실수!</strong> 칠판에 피자 한 판을 매 반감기마다 <strong>남은 조각의 절반씩</strong> 먹는 그림(\(1 \to \frac{1}{2} \to \frac{1}{4} \to \frac{1}{8}\))을 그리고, 먹어 치운 조각(\(D\))과 남은 조각(\(P\))의 비를 <code>1:1(1), 3:1(3), 7:1(7), 15:1(15)</code>으로 손으로 직접 세게 한 뒤 <strong>\(1 + \frac{D}{P} = 2^n\)</strong> 공식을 도출하면 오답률이 급감한다. ② <em>"퇴적암의 모래에서 방사성 동위원소를 측정하면 그 지층의 퇴적 시기가 나온다"</em> → "오래된 헌 벽돌(화강암 풍화물)로 어제 지은 집의 나이를 벽돌 제조 날짜로 측정하면 틀린다!"는 비유로 <strong>화성암(관입암·응회암)만 \(t=0\) 리셋 가능</strong>함을 명쾌히 각인시킨다. ③ <em>"육상 생물은 캄브리아기에 등장했다"</em> → 캄브리아기 대폭발은 <strong>해양 무척추동물</strong>의 폭발이고, 최초 육상 진출은 대기 산소가 쌓여 <strong>오존층이 완성된 실루리아기</strong>임을 인과 관계(남세균 광합성 → 산소 축적 → 오존층 형성 → 자외선 차단 → 육상 상륙!)로 묶어 기억시킨다. ④ <em>"공룡과 매머드, 혹은 삼엽충과 암모나이트가 같은 시대에 살았다"</em> → 표준 화석 시대 매칭 카드를 고·중·신 3줄로 정렬하는 3분 퀴즈로 확실히 분리한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 동전 64개(또는 주사위 100개)를 던져 앞면이 나온 동전을 모원소에서 자원소로 빼내는 <strong>방사성 붕괴 모의실험(10분)</strong>을 실시해 모둠별 데이터를 모으면 교과서의 지수 감소 곡선과 교차점(\(1T, 50\%\))이 그대로 그려진다. 지질 시대 시간 감각은 <strong>'46억 년을 24시간 하루 시계(또는 4.6 m 줄자)로 환산하기'</strong> 활동(오후 9시 10분까지 선캄브리아, 오후 11시 59분 58초에 현생 인류 출현!)으로 제시하면 학생들의 몰입도가 폭발한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 통합과학2 <em>지질 시대와 생물 다양성</em>에 <strong>방사성 동위원소 반감기 정량 계산과 지질 단면 연대 샌드위치 추론</strong>을 결합하여 과학적 정밀도를 끌어올린 단원이다. 이어지는 〈지구과학〉 2단원(대기와 해양의 변화)의 <strong>고지자기·빙하 코어를 이용한 고기후 복원</strong>과 유기적으로 연결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 반감기 문제에서 그래프의 세로축이 <strong>'모원소의 함량(%)'</strong>인지, <strong>'자원소의 함량(%)'</strong>인지, 아니면 <strong>'자원소/모원소 비(\(D/P\))'</strong>인지를 읽지 않고 기계적으로 대입하는 실수가 가장 잦다. 또한 대멸종 그래프(해양 생물 과의 수 변화 곡선)에서는 <strong>가장 낙폭이 큰 골짜기 = 페름기 말(3차)</strong>, <strong>가장 오른쪽 큰 골짜기 = 백악기 말(5차)</strong> 위치를 그래프 축에서 즉시 찾아내는 시각 훈련을 병행한다.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>1. 고체 지구 전체 조망 · 지구 내부 동역학에서 46억 년 지구의 연대기까지</strong><br>
+      ① <strong>판 구조론과 플룸 구조론</strong>은 해령의 고지자기 대칭·변환 단층·섭입대 잡아당김에서 전 맨틀의 차가운/뜨거운 플룸과 열점(하와이)까지 지구를 움직이는 거대 열기관의 구조를 밝혔고,<br>
+      ② <strong>마그마와 화성암</strong>은 \(P\text{-}T\) 용융 곡선의 3대 경로(감압·물 유입·가열)와 혼합을 통해 변동대마다 다른 화성암과 한반도 절리 지형이 탄생하는 물리화학적 원리를 설명했으며,<br>
+      ③ <strong>퇴적암과 지질 구조</strong>는 속성 작용·4대 퇴적 구조의 역전 판별·습곡/단층/부정합/관입의 흔적으로 과거 환경과 지각 변동의 역학을 해독하고,<br>
+      ④ <strong>지구의 역사와 지질 시대</strong>는 지사학 5대 법칙(상대 연령)과 방사성 동위원소 반감기(절대 연령), 표준·시상 화석을 결합해 46억 년 지구 시스템의 진화사를 완성했습니다.
+    </div>
+  </article>
+</body>
+
+</html>

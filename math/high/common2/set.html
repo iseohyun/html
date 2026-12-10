@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="iseohyun, 튜토리얼, 수학, 집합, 공통수학2, 2022 개정 교육과정, 집합과 명제, 충분조건, 필요조건, 절대부등식">
+  <meta keywords="iseohyun, 튜토리얼, 수학, 집합, 공통수학2, 2022 개정 교육과정, 집합과 명제, 충분조건, 필요조건, 절대부등식">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 페이지 타이틀 -->
+  <title>2. 집합과 명제: 공통수학2 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 수식 -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 공통과목 · 공통수학2 · 2. 집합과 명제</span>
+      <ul>
+        <li><strong>교육과정 구분 및 단원 성취기준</strong>: 고등학교 1학년 공통과목 <strong>공통수학2</strong> 대단원 <strong>Ⅱ. 집합과 명제</strong> (<var>10공수2-02-01</var>~<var>10공수2-02-08</var>). 집합의 개념·포함 관계·연산에서 출발하여 명제와 조건, '모든/어떤' 명제의 부정, 역·대우와 대우·귀류법 증명, 충분·필요조건, 절대부등식(산술·기하평균 등)까지 논리적 추론의 기초를 완성합니다.</li>
+        <li><strong>2028 수능 범위 및 개편 핵심 포인트</strong>: 2028학년도 수능부터 선택과목이 폐지되어 <strong>대수·미적분Ⅰ·확률과 통계</strong> 통합 체제로 개편되며, <strong>공통수학2는 직접 출제 범위는 아니지만 모든 문항의 논리적 전제가 되는 간접 출제 범위</strong>입니다. 합답형(ㄱ·ㄴ·ㄷ) 반례 판별, 함수의 연속·미분가능성(충분·필요조건), 지수·로그·도형 최적화(산술·기하평균), 사건의 연산과 포함-배제 원리에 직접 결합됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중학교 약수·배수, 방정식과 부등식의 해, 무리수(\(\sqrt{2}\))와 피타고라스 정리, 사각형의 포함 관계, <strong>공통수학1</strong> 이차부등식·실수 체계(선수) ↔ 공통수학2 <strong>3. 함수와 그래프</strong>(정의역·치역·일대일대응), <strong>대수</strong>·<strong>미적분Ⅰ</strong>·<strong>확률과 통계</strong>(후속).</li>
+      </ul>
+    </div>
+
+    <div id="subtitle">오늘의 주제: 1 + 1은 반드시 2일까?</div>
+
+    <div class="double_column">
+      &nbsp;수학은 때때로 "<span class="hl1">현실에서 아무 쓸모 없다. 또는 일부 특수한 사람들만 사용하는 도구이다.</span>"라는 인식을 줍니다. 이렇게 생각하게 된
+      이유는 (개인적인 의견입니다만) <span class="highlight2">중·고등학교의 수학이 대수학(미지수를 활용한 수학)에 과도하게 치우쳐져 있습니다. 그래서 일부는 <font color=red>
+          \(x\)를 구하는 것이 수학이라고 오해</font>하고 있습니다.</span> 하지만 <span class="highlight1">수학은 현실을 기호로 간단하게
+        기록하기 위한 학문</span>이지, 덧셈 뺄셈을 빠르고, 틀리지 않게 하는 학문이 아니라는 것입니다. <span class="highlight2">아무리 정교하고 빨라도 계산기와
+        컴퓨터를 이길
+        수 없으며, 우리가 원하는 인재는 그런 사람이 아닙니다.</span><br>
+      &nbsp;현실에서 덧셈과 뺄셈으로 모든 것을 해결 할 수 없습니다. 예를 들어보겠습니다. "물"과 "물"을 더하면 무엇이 될까요? 그것은 "물"이 됩니다. 그렇다면, "민수"와 "예은"을
+      합치면
+      "2명"이 되는 것이 아니고 "민수와 예은"이 됩니다. 아니면 하나의 가정을 이루어 "민수네" 또는 "예은이네"라고 불리울 수도 있습니다. 이것이 현실입니다. 그렇다면, 수학적으론 어떻게 표현
+      할까요?<br>
+      &nbsp;집합<span class="sub">set</span>단원에서는 이러한 상황을 어떻게 수학적 기호로 나타낼 수 있는지 다룹니다. 또한 프로그래밍의 다른 자료형인 리스트<span
+        class="sub">list</span>, 튜플<span class="sub">tuple</span>, 맵<span class="sub">map, dictionary</span>과
+      비교해보면서
+      집합<span class="sub">set</span>의 개념을 명확히 해봅시다.
+    </div>
+
+    <h1>특징</h1>
+    &nbsp; 집합은 말 그대로 어떤 것들의 모음입니다. 우리는 그 어떤 것을 원소<span class=sub>element</span> 또는 구성원<span class=sub>member</span>라고
+    합니다. 모든 것이 원소가 될 수 있습니다. 그것은 숫자가 될 수도 있고, 사람이 될 수도 있고, 개념이 될 수도 있고, 심지어는 <span class="highlight2">또 다른 집합이 집합의
+      원소가 될
+      수도 있습니다.</span> 집합은 <span class="highlight1">중괄호({ }) 안에 원소를 쉼표로 구분하여 나열</span>하도록 합니다.
+    $$ 개나리반 = \{ 김민수, 이예은, 박찬구, 최아람\} $$
+    $$ 사람 = \{ 측은지심, 수오지심, 사양지심, 시비지심 \} $$
+    $$ 소풍명단 = \{ 개나리반, 장미반, 신짱구, 송지원\} $$
+
+    <br>
+    &nbsp; <span class=highlight1>집합의 가장 큰 특징은 중복을 허용하지 않는다</span>는 것입니다. 그렇다면 중복이란 무엇이며, 허용한다는 것은 무엇을 의미할까요?
+    &nbsp; 우선 가장 간단하게 떠올릴 수 있는 쇼핑리스트를 생각해봅시다. 나의 쇼핑리스트에 지우개와 펜이 있고, 친구의 쇼핑리스트에 펜과 자가 있습니다.
+    $$ 쇼핑리스트_{나} = [지우개, 펜]$$
+    $$ 쇼핑리스트_{친구} = [펜, 자]$$
+    $$ 쇼핑리스트_{나} + 쇼핑리스트_{친구} = [지우개, 펜, 펜, 자]$$
+
+    <br>
+    &nbsp; 리스트<span class="sub">list</span>는 배열<span class="sub">array</span>의 가장 단순한 형태입니다. <span class=highlight1>리스트는
+      중복을 허용합니다.</span> 무언가 추가되면 리스트의 가장 아래에 내용을 추가하면 됩니다. 단, 집합과 혼용되는 것을 막기 위해 대괄호([ ])로 표시하는 것이 일반적입니다. 같은 예를
+    집합에
+    적용해 보겠습니다.
+    $$ 선호과목_{수학} = \{재이, 찬민, 예찬\}$$
+    $$ 선호과목_{과학} = \{예찬, 태웅\}$$
+    $$ 선호과목_{수학} + 선호과목_{과학} = \{재이, 찬민, 예찬, 태웅\}$$
+
+    &nbsp; 당연하게도 수학과 과학을 좋아하는 아이들을 열거할 때, 예찬x2가 되지 않습니다. <del>다중우주에서 예찬이를 가져오지 않습니다. 넣어둡니다.</del> 쇼핑리스트, 버킷리스트,
+    Todo리스트
+    등 우리가 실생활에서 많은 리스트를 사용합니다. <del>물론, 버킷리스트는 엄밀히 말하면 버킷세트입니다만...</del> 대부분의 경우 리스트내 원소들간의 지위는 동일합니다. 무슨 의미냐면,
+    <span class=highlight1>순서가 뒤바뀌어도 구성원이 같다면 같은 그룹으로 인정한다</span>는 의미입니다. 예를 들면:
+
+    $$ 선호과목_{수학} = \{재이, 찬민, 예찬\} = \{찬민, 예찬, 재이\}$$
+
+    <p class="summary">
+      배열 <span class=sub>array</span>: 순서 ○, 중복 ○, ( )<br>
+      리스트 <span class=sub>list</span>: 순서 ×, 중복 ○, [ ]<br>
+      집합 <span class=sub>set</span>: 순서 ×, 중복 ×, { }<br>
+    </p>
+
+    &nbsp; 깜짝 질문! <span class=highlight2>로또 번호는 배열인가요? 리스트인가요? 집합인가요?</span><br><br>
+    &nbsp; 이제 프로그램으로 구현한다고 할 때, 고려해야 할 것을 알아봅시다. <span class=highlight2>실생활에서 순서를 고려하지 않는 리스트를 만든다는 것은 불가능</span> 할
+    것입니다. 실제로도 컴퓨터에 구성된 리스트는 모두 순서를 가지고 있습니다. 다만 수학적으로 순서가 다르더라도 구성원이 같다면 같은 리스트(집합)으로 간주한다는 것을 의미합니다.<br>
+    &nbsp; 배열의 가장 흔한 예시는 좌표계나 순서쌍을 들 수 있습니다. 직교좌표계에서는 (3, 4), 3차원 좌표계에서는 (4, 5, 6) 등으로 표현합니다.
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 집합의 뜻과 기호(∈ vs ⊂, ∅ vs {∅})</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "'우리 반에서 키가 큰 학생들의 모임'과 '우리 반에서 키가 175cm 이상인 학생들의 모임' 중, 반 친구 모두가 똑같은 명단을 적어낼 수 있는 쪽은 어느 쪽일까요?" (대상의 객관적 명확성, well-defined 도입)
+          ② "아무것도 들어 있지 않은 빈 택배 상자와, 그 안에 빈 봉투가 하나 들어 있는 택배 상자는 내용물의 개수가 같을까요?" (\(\varnothing\)과 \(\{\varnothing\}\)의 차이 직관 유도)
+          ③ "본문의 깜짝 질문: 로또 추첨 번호 6개는 왜 배열이나 리스트가 아니라 '집합'일까요? 뽑는 순서가 바뀌어도 당첨 여부가 같고 같은 공이 두 번 나올 수 없기 때문입니다. 그렇다면 '보너스 번호'까지 포함하면 어떻게 표현해야 할까요?" (순서와 중복의 유무 판별)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>원소 기호(\(\in\))와 부분집합 기호(\(\subset\))의 혼동</strong>: \(A = \{1, 2, \{3\}\}\)일 때 \(1 \subset A\), \(\{1\} \in A\), \(\{3\} \subset A\)처럼 오답을 양산한다. 원인은 두 기호를 모두 막연히 "들어 있다"라는 한국어로만 번역해 암기하기 때문이다. 처방으로 <strong>"기호의 왼쪽과 오른쪽에 올 수 있는 '계급(타입)'이 다르다"</strong>를 강조한다. \(\in\)은 <strong>'원소(개인) \(\in\) 집합(동아리)'</strong>으로서 오른쪽 중괄호를 한 겹 벗겨낸 목록에 왼쪽 모양이 <em>그대로</em> 있는지 확인하고, \(\subset\)은 <strong>'집합(소모임) \(\subset\) 집합(동아리)'</strong>으로서 왼쪽의 바깥 중괄호를 한 겹 벗긴 알맹이들이 모두 오른쪽의 원소인지 확인하도록 판별 루틴을 훈련시킨다.
+          ② <strong>공집합 \(\varnothing\)과 \(\{\varnothing\}\)의 혼동</strong>: \(n(\{\varnothing\}) = 0\)이라 답하거나 \(\varnothing = \{\varnothing\}\)로 오해한다. 원인은 \(\varnothing\)를 '비어 있음'이라는 상태나 숫자 0으로만 인식하기 때문이다. \(n(\varnothing) = 0\), \(n(\{0\}) = 1\), \(n(\{\varnothing\}) = 1\)을 한 줄에 비교 판서하고, 반례로 \(A = \{\varnothing, 1, \{1, 2\}\}\)에서 6문항 O/X(\(\varnothing \in A\) [O], \(\varnothing \subset A\) [O], \(\{\varnothing\} \subset A\) [O], \(\{1\} \subset A\) [O], \(\{1, 2\} \in A\) [O], \(\{1, 2\} \subset A\) [X, \(2 \notin A\)이므로])를 함께 검증하면 오개념이 단번에 교정된다.
+          ③ <strong>부분집합에서 공집합과 자기 자신 누락</strong>: "부분이니까 전체보다 작고 뭔가는 있어야 하지 않나요?"라는 언어적 오개념. 원소 \(n\)개에 대해 '넣는다(O) / 안 넣는다(X)' 2지선다 투표표로 \(2^n\)개의 부분집합을 직접 만들어 보면 '전부 X'가 \(\varnothing\), '전부 O'가 자기 자신 \(A\)임이 자연스럽게 수용된다(진부분집합은 자기 자신 1개만 뺀 \(2^n - 1\)개).
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 명확성 분류</strong>("예쁜 꽃" × vs "꽃잎이 5장인 꽃" ○) → <strong>② 중괄호 = 투명 상자 비유</strong>(\(\varnothing\)은 내용물 0개인 빈 상자, \(\{\varnothing\}\)은 빈 상자 1개를 넣은 더 큰 상자, 본문의 <code>소풍명단 = {개나리반, 장미반, 신짱구, 송지원}</code>처럼 '반(집합)' 자체가 하나의 원소가 될 수 있음 연결) → <strong>③ 기호 계급표 판서</strong>(<code>알맹이 ∈ 상자</code> / <code>상자 ⊂ 상자</code> / <code>상자 = 상자</code>) → <strong>④ 부분집합 개수 \(2^n\)과 특정 원소 포함/제외(\(2^{n-k}\))</strong>를 '참석 여부 투표권(이미 결정된 원소는 선택권 1가지, 남은 원소만 2가지)'으로 시각화한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          초·중학교의 약수·배수 모임, 부등식의 해, 자료 분류(선수) ↔ 바로 뒤의 집합의 연산·진리집합·필요충분조건, 경우의 수(부분집합의 개수와 곱의 법칙 \(2^n\)), 확률과 통계의 표본공간과 사건(후속), 파이썬 <code>set</code>/<code>list</code>/<code>tuple</code> 자료형 및 데이터베이스 집합 이론(실무 확장).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          첫 차시부터 \(\{\varnothing, \{\varnothing\}\}\) 같은 고난도 멱집합형 함정을 던지면 중하위권 학생의 수학 불안이 급증한다. <strong>기초 단계</strong>에서는 숫자 원소만으로 \(\in\)과 \(\subset\)을 완벽히 구분하게 한 뒤, <strong>중·상위권 심화</strong>에서 '집합을 원소로 갖는 집합'으로 확장할 것. 좋은 평가 문항은 "원소가 5개인 집합의 부분집합 개수는?" 같은 공식 대입형이 아니라, "\(\{1, 2, 3, 4, 5\}\)의 부분집합 중 1은 포함하고 5는 포함하지 않으며 원소의 합이 짝수인 집합의 개수는?"처럼 조건 해석과 경우의 수를 연결하는 문항이다.
+        </li>
+      </ul>
+    </details>
+
+    <h2> 연산<sub>operator</sub> </h2>
+    &nbsp; 중복을 허용하지 않는다는 룰 때문에 더하기 연산 결과물에 차이가 난다는 것을 배웠습니다. 마찬가지로 <span class=highlight1>세트의 덧셈(∪), 뺄셈(-), 곱셈(∩)에
+      대해서
+      공부해 봅시다.</span><br>
+    &nbsp; 물론 덧셈기호를 그대로 사용해도 의미가 통합니다. 심지어 코딩에서는 당연하게 덧셈기호를 사용합니다. 이는 개념적으로도 직관적으로도 (그리고 타이핑 하기에도) +가 유리하다는 뜻입니다.
+    개인적으로는
+    고리타분한 수학 때문에 합기호(∪)를 사용한다고 생각합니다. 덧셈을 ∪으로표현하는구나, 교집합=곱셈을 ∩으로 표현하는 구나하고 넘어가시면 됩니다.(교집합이 왜 곱셈인지는 나중에 나옵니다.) 식으로
+    표현하면
+    다음과 같습니다.
+    $$ A = \{1, 2, 3\} $$
+    $$ B = \{3, 4, 5\} $$
+    $$ A∪B = \{1, 2, 3, 4, 5\} $$
+    $$ A∩B = \{3\} $$
+    뺄셈 연산은 있는 것들만 빼주면 됩니다.
+    $$ A-B = \{1, 2\} $$
+
+    &nbsp; 이외에 여집합연산이 있습니다. 여집합<span class="sub">complement set</span>의 기호는 C를 윗첨자로 사용합니다. 여집합은 전체집합 중 해당집합의 원소가
+    아닌것들의
+    집합입니다.
+    $$ U = \{1, 2, 3, 4, 5\} $$
+    $$ A = \{1, 2, 3\} $$
+    $$ A^c = \{4, 5\} $$
+
+    <h2> 벤다이어그램<sub>Venn diagram</sub> </h2>
+    <p>
+      벤다이어그램은 앞서 언급했던 집합의 형태를 그림으로 보여줍니다.
+      각 연산 결과는 음영으로 표시합니다.
+      오른쪽 버튼을 눌러서 어떤 결과를 가져오는지 직접 시험해봅시다.
+    </p>
+    <iframe src="vanndiag.html" width="100%" height="330px"></iframe>
+    <a href="vanndiag.html" download><button>파일 다운로드</button></a>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 집합의 연산, 드모르간 법칙 직관과 포함-배제 원리</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "'수학도 좋아하고 과학도 좋아하는 학생은 아니다'라는 말에 해당하는 학생을 모두 골라 봅시다. '둘 다 싫어하는 학생'만 해당할까요, '하나만 좋아하는 학생'도 해당할까요?" (드모르간 법칙 \((A \cap B)^c = A^c \cup B^c\)의 언어적·시각적 직관 도입)
+          ② "우리 반 전체가 30명인데 수학 선호가 20명, 과학 선호가 18명이면 합쳐서 38명이 됩니다. 유령 학생 8명은 왜 생겼을까요?" (포함-배제 원리의 필요성 자극)
+          ③ "차집합 \(A - B\)는 '순수하게 \(A\)만'이라는 뜻입니다. 이를 전체집합 \(U\) 안에서 교집합(\(\cap\))과 여집합(\(^c\))만으로 어떻게 번역할 수 있을까요?" (\(A - B = A \cap B^c\) 도출)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>드모르간 법칙에서 연산 기호 반전 누락</strong>: \((A \cup B)^c = A^c \cup B^c\) 또는 \((A \cap B)^c = A^c \cap B^c\)로 잘못 전개한다. 원인은 다항식의 지수법칙 \((ab)^2 = a^2 b^2\)처럼 윗첨자 \(^c\)만 괄호 안에 분배하면 된다고 기계적으로 유추하기 때문이다. 처방으로 <strong>벤다이어그램 4영역 번호 매기기</strong>(① \(A-B\), ② \(A \cap B\), ③ \(B-A\), ④ 바깥 영역)를 도입해 좌변 \((A \cup B)^c = \{④\}\)와 우변 \(A^c \cap B^c = \{③, ④\} \cap \{①, ④\} = \{④\}\)가 정확히 일치함을 눈으로 확인시키고, 일상 언어("피자 <em>또는</em> 치킨을 시키지 않았다" = "피자도 안 시키고 <em>그리고</em> 치킨도 안 시켰다")로 직관을 고정한다.
+          ② <strong>포함-배제 원리에서 교집합 중복·누락 실수</strong>: 2집합에서 \(n(A \cup B) = n(A) + n(B)\)로 교집합을 빼먹거나, 3집합 \(n(A \cup B \cup C)\)에서 마지막 항 \(+n(A \cap B \cap C)\)의 부호를 음수로 틀린다. 처방으로 3집합 벤다이어그램의 <strong>정중앙(\(A \cap B \cap C\)) 영역에 카운트 표시</strong>를 해 보게 한다. ① \(n(A)+n(B)+n(C)\)를 하면 정중앙이 <strong>3번</strong> 더해지고 → ② \(-n(A \cap B) - n(B \cap C) - n(C \cap A)\)를 하면 정중앙이 <strong>3번</strong> 빠져 <strong>0번</strong>이 되므로 → ③ 마지막에 \(+n(A \cap B \cap C)\)를 한 번 더해야 비로소 모든 영역이 정확히 1번씩 세어진다는 원리를 시각적으로 체득시킨다.
+          ③ <strong>결합법칙과 분배법칙의 혼동</strong>: \(A \cup (B \cap C) = (A \cup B) \cap C\)로 괄호만 옮겨 적는다. 연산자가 <em>같을 때</em>만 괄호를 옮기는 결합법칙이 성립하고, 연산자가 <em>다를 때</em>는 곱셈의 분배법칙 \(a \times (b+c) = (a \times b) + (a \times c)\)처럼 괄호 밖의 연산이 안쪽 두 집합에 모두 분배됨을 대비시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 인터랙티브 탐색</strong>(위 벤다이어그램 도구에서 학생이 음영을 먼저 예상하고 버튼을 눌러 즉시 검증) → <strong>② 핵심 변환 공식 3종 정리</strong>(\(A - B = A \cap B^c\), \(A \subset B \iff A \cap B = A \iff A \cup B = B \iff A - B = \varnothing \iff B^c \subset A^c\)) → <strong>③ 드모르간 법칙 2단 색칠 비교</strong>(여집합 \(^c\)은 '부정 폭탄'이라 집합에도, 가운데 연산자 \(\cup \leftrightarrow \cap\)에도 모두 작용!) → <strong>④ 포함-배제 원리와 교집합의 최대·최소</strong>:
+          $$n(A \cup B) = n(A) + n(B) - n(A \cap B)$$
+          $$n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(B \cap C) - n(C \cap A) + n(A \cap B \cap C)$$
+          특히 \(n(A \cap B)\)의 최댓값(\(\min(n(A), n(B))\): 작은 원이 큰 원에 쏙 들어갈 때)과 최솟값(\(\max(0,\, n(A)+n(B)-n(U))\): 두 원이 전체 상자 벽에 닿도록 최대한 벌어질 때)을 손동작·칠판 두 원 이동으로 직관화한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중학교 수의 교환·결합·분배법칙 및 배수의 개수 세기(선수) ↔ 확률의 덧셈정리 \(P(A \cup B) = P(A)+P(B)-P(A \cap B)\), 여사건의 확률 \(P(A^c) = 1 - P(A)\), 배반사건(\(A \cap B = \varnothing\)), 경우의 수의 포함-배제 원리(교란순열·전사함수 개수), 디지털 공학의 불 대수와 NAND/NOR 게이트 간소화(후속·실무).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          복잡한 집합 연산식 정리 문제에서 대수 법칙만 강요하면 하위권 학생이 쉽게 좌절한다. <strong>1단계로 벤다이어그램(또는 4영역 번호법)으로 답의 모양을 먼저 확인하고, 2단계로 \(A-B=A \cap B^c\)와 드모르간·분배법칙으로 서술 증명</strong>하는 이중 전략을 지도할 것. 평가 시 단순 2집합 대입 문제보다는 "전체 40명 중 A 신청 25명, B 신청 22명일 때 둘 다 신청한 인원의 최댓값과 최솟값"처럼 \(n(A \cup B) \le n(U)\) 경계 조건을 해석하는 문항이 사고력 평가에 훨씬 적합하다.
+        </li>
+      </ul>
+    </details>
+
+    <h1>조건</h1>
+
+    <p>
+      여기까지 알아본바로 정리하자면, 1 + 1 = 2 가 맞습니다만,
+      세트의 경우 {1} + {1} = {1} 이고, 이것도 엄연한 수학의 영역입니다.
+      알아본 김에 세트의 표기법에 대해서 좀 더 알아보겠습니다.
+    </p>
+    &nbsp; 집합을 서술하고자 할 때, 원소를 단순히 나열하는 것만으로도 충분합니다. 하지만, <span class=highlight1>간결하게 표현하고 싶을 때 조건을 나열</span>함으로써 해결
+    할 수
+    있습니다. 예를 들어보겠습니다.
+    $$ 체육대회참가자명단 = \{ 민준, 서준, 도윤, 예준, ... , 지후\}
+    \\ = \{ 참가자 | 참가자=100m달리기 기록이 15초 이하인 사람\} $$
+    $$ B = \{ x | x &lt; 15\} $$ 아마 이해가 빠른 분들 중에서는 <span class=highlight2>배열(순서쌍)을 원소로 하는 배열도 존재하겠는데?</span>라는 의문을 가지실
+      것입니다. 맞습니다. 예를 들어보겠습니다.<br><br>
+
+      원이란 무엇이냐? 원은 중심이 있고 동그란 도형입니다. 중심에서 도형까지의 거리는 언제나 같습니다. 좀 더 정확한 정의로는 <span class=highlight1>원이란 어떤 점으로부터 거리가
+        같은
+        점들의 <font color=red>'집합'</font></span>입니다. '거리'? 거리라면 피타고라스 정리를 이용해야겠군요. 원점 (0, 0)으로부터 거리가 1인 원을
+      그려보겠습니다.
+      $$ 원 = \{(x, y)| x^2+y^2=1\} $$
+
+      조건을 서술하기 위한 또 다른 표현 방법으로는 :(콜론)을 이용한 표현 방법입니다.
+      $$ p : -3 &lt; x &lt; 4 $$ $$ P=\{x | -3 &lt; x &lt; 4\} $$ <span class=highlight1>윗 줄의 소문자 p는 명제라 하고, 아랫 줄의 대문자 P는 p의
+        진리집합이라고 합니다.</span> 명제란 참 또는 거짓이 될 수 있는 개념이고, 그 명제에서 참인 부분만 모아놓은 것이 진리 집합이라고 할 수 있습니다.<br>
+        사람은 동물이다. 그러므로 동물은 사람이다. 이 말에 어떻게 반박해야 할까요? 취향을 존중해 달라고 했더니, 취향존중을 강요하지 말라고 합니다. 한 번쯤 당해보았던 빡침의 순간들을
+        수학적으로
+        반박 할 수 있습니다. 어찌 구미가 좀 당기십니까? 명제의 세상으로 떠나 봅시다.
+
+        <details class="teacher-note" open>
+          <summary>초임교사 지도 노트 · 조건제시법의 문법과 '조건 vs 명제', 진리집합</summary>
+          <ul>
+            <li><strong>핵심 발문(수업 도입)</strong>:
+              ① "집합 \(\{x^2 \mid x \in \{-2, -1, 0, 1, 2\}\}\)의 원소는 모두 몇 개일까요? 세로선(\(|\))의 왼쪽과 오른쪽은 각각 어떤 역할을 하나요?" (조건제시법의 대표원소 구조 점검)
+              ② "문장 '\(-3 &lt; x &lt; 4\)'는 지금 당장 '참'인가요, '거짓'인가요? 왜 곧바로 O/X를 말할 수 없을까요?" (조건과 명제의 엄밀한 구분 유도)
+              ③ "본문에서 원을 \(\{(x, y) \mid x^2 + y^2 = 1\}\)로 적었습니다. 그렇다면 \(x^2 + y^2 \le 1\)로 부등호를 바꾸면 도형이 어떻게 달라질까요?" (도형 = 점의 진리집합 확장)
+            </li>
+            <li><strong>학생 흔한 오개념과 처방</strong>:
+              ① <strong>'조건'과 '명제'의 용어 혼동(교과서 정합성 보충 필수)</strong>: 본문에서는 이해를 돕기 위해 \(p : -3 &lt; x &lt; 4\)를 소문자 '명제'로 친숙하게 소개하지만, <strong>고등학교 수학 교과에서는 변수 \(x\)의 값에 따라 참·거짓이 달라지는 문장은 '조건(condition)'</strong>이라 하고, 참·거짓이 확정된 문장만 '명제(proposition)'라 엄밀히 구분한다. 교사는 이 지점에서 "변수가 살아 있어 참·거짓이 미정인 문장이 <em>조건</em> \(p(x)\), 그 조건을 참이 되게 하는 \(x\)만 전체집합 \(U\)에서 걸러낸 상자가 <em>진리집합</em> \(P\)"라고 명확히 보충해 주어야 시험 용어 혼선을 막을 수 있다.
+              ② <strong>조건제시법에서 세로선 왼쪽(대표원소) 무시</strong>: \(\{2x + 1 \mid x \in \{1, 2, 3\}\}\)을 \(\{1, 2, 3\}\)으로 읽거나, \(\{x + y \mid x \in A,\; y \in B\}\)를 순서쌍 집합 \(\{(x, y)\}\)로 착각한다. 처방으로 <strong>'세로선 왼쪽 = 최종 출력 모양(가공품), 세로선 오른쪽 = 입력 재료와 필터 조건'</strong>이라는 자판기·공장 비유를 사용하고, 세로선 왼쪽만 바꾼 세 집합(\(\{x \mid \dots\}\), \(\{x^2 \mid \dots\}\), \(\{(x, x^2) \mid \dots\}\))을 나란히 풀어 비교한다.
+              ③ <strong>연립부등식 조건의 부정 오류</strong>: \(-3 &lt; x &lt; 4\)의 부정을 \(-3 \ge x \ge 4\)로 적는 치명적 실수가 매우 잦다. 원인은 연립부등식에 숨어 있는 '그리고(AND)'를 보지 못하기 때문이다. 반드시 \((-3 &lt; x) \text{ 그리고 } (x &lt; 4)\)로 분리한 뒤 드모르간 원리로 \((x \le -3) \text{ 또는 } (x \ge 4)\)가 됨을 수직선의 여집합 색칠(안쪽 구간의 바깥쪽 = 양 날개)로 교정한다.
+            </li>
+            <li><strong>직관적 비유·판서 흐름</strong>:
+              <strong>① 조건제시법 해부도</strong>(<code>{ [나오는 모양] | [통과 규칙] }</code>) 판서 → <strong>② 전체집합 \(U\)의 중요성 체감</strong>(같은 조건 \(x^2 = 2\)라도 \(U = \mathbb{Q}\)이면 진리집합은 \(\varnothing\), \(U = \mathbb{R}\)이면 \(\{-\sqrt{2}, \sqrt{2}\}\)) → <strong>③ 조건과 진리집합 번역표</strong>(\(\sim p \leftrightarrow P^c\), \(p\text{ 또는 }q \leftrightarrow P \cup Q\), \(p\text{ 그리고 }q \leftrightarrow P \cap Q\))를 칠판 한쪽에 고정해 두고 다음 단원 명제로 연결한다.
+            </li>
+            <li><strong>선수·후속 단원 연계</strong>:
+              중학교 방정식·부등식의 해, 일차함수와 직선의 방정식(선수) ↔ 바로 다음 단원 명제의 참·거짓 및 필요충분조건, 도형의 방정식(자취의 방정식 = 조건을 만족하는 점 \((x, y)\)들의 집합), 함수의 정의역·치역 표기, 프로그래밍의 조건제시형 문법(Python Set/List Comprehension, SQL <code>SELECT ... WHERE ...</code>)(후속·실무).
+            </li>
+            <li><strong>수업·평가 주의점</strong>:
+              기초 학생에게는 원소나열법 ↔ 조건제시법 양방향 번역(특히 '6의 양의 약수' ↔ \(\{1, 2, 3, 6\}\))을 충분히 연습시키고, 심화 학생에게는 두 집합의 원소 합 집합 \(A \oplus B = \{a+b \mid a \in A,\; b \in B\}\)에서 중복 제거 원소 개수 구하기(최소·최대 원소 개수)로 확장한다. 평가 시 "전체집합 \(U\)가 자연수일 때와 실수일 때 진리집합의 차이를 비교하라"는 문항이 조건제시법의 본질을 정확히 짚는다.
+            </li>
+          </ul>
+        </details>
+
+        <h1>명제</h1>
+        <span class=highlight1>명제란 참<span class="sub">true,T</span> 또는 거짓<span class="sub">false,F</span>을 판단할 수
+          있는
+          문장</span>을 말합니다.
+        <table align="center">
+          <tr class="firstline">
+            <td>명칭</td>
+            <td>기호</td>
+            <td>읽는 법</td>
+            <td>비고</td>
+          </tr>
+          <tr class="row">
+            <td>부정</td>
+            <td>~p</td>
+            <td colspan="2">not p</td>
+          </tr>
+          <tr class="row">
+            <td>논리곱</td>
+            <td>p∧q</td>
+            <td>p and q</td>
+            <td>
+              <font color=red>×, 그리고</font>
+            </td>
+          </tr>
+          <tr class="row">
+            <td>논리합</td>
+            <td>p∨q</td>
+            <td>p or q</td>
+            <td>
+              <font color=red>＋, 또는</font>
+            </td>
+          </tr>
+          <tr class="row">
+            <td>조건</td>
+            <td>p→q</td>
+            <td colspan="2">if p, then q</td>
+          </tr>
+          <tr class="row">
+            <td>쌍조건</td>
+            <td>p↔q</td>
+            <td colspan="2">p if and only if q(p iff q)</td>
+          </tr>
+          <tr class="row">
+            <td>배타적논리합</td>
+            <td>p⊕q</td>
+            <td colspan="2">p xor q</td>
+          </tr>
+        </table>
+        우선 우리가 주목해 보아야 할 부분은 합, 곱에 대해서 입니다.<br>
+        왜 <span class=highlight1>"곱하기 = 그리고"이고, "더하기 = 또는"인지</span> 이해하기 어려울 것입니다. 우선 <span class=highlight2>"있다"와
+          "없다"부터 차근차근 가보겠습니다.</span> "없다"라는 것은 0입니다. 반대로 "있다"라는 것은 "0이 아닌 것, 즉 1 이상인 것(\(\ge 1\))"을 의미할 것입니다.<br>
+        <table>
+          <tr class="firstline">
+            <td>경우의 수</td>
+            <td>1번 명제</td>
+            <td>2번 명제</td>
+            <td>곱하기, 그리고</td>
+            <td>더하기, 또는</td>
+          </tr>
+          <tr class="row">
+            <td align="center">1</td>
+            <td>없다=0</td>
+            <td>없다=0</td>
+            <td>0x0=0 없다</td>
+            <td>0+0=0 없다</td>
+          </tr>
+          <tr class="row">
+            <td align="center">2</td>
+            <td>없다=0</td>
+            <td style="color:#00d">있다=1</td>
+            <td>0x1=0 없다</td>
+            <td style="color:#00d">0+1=1 있다</td>
+          </tr>
+          <tr class="row">
+            <td align="center">3</td>
+            <td style="color:#00d">있다=1</td>
+            <td>없다=0</td>
+            <td>1x0=0 없다</td>
+            <td style="color:#00d">1+0=1 있다</td>
+          </tr>
+          <tr class="row">
+            <td align="center">4</td>
+            <td style="color:#00d">있다=1</td>
+            <td style="color:#00d">있다=1</td>
+            <td style="color:#00d">1x1=1 있다</td>
+            <td bgcolor=#fdd>1+1=2 있다</td>
+          </tr>
+        </table>
+        &nbsp; 위 표를 진리표<span class="sub">truth table</span>이라고 합니다. 이 진리표는 우리의 언어와 동일한 결과를 가져옵니다. 예를 들어:<br>
+
+        <blockquote>
+          명제A : "현재 날씨는 비가 온다. <font color=red>그리고</font> 현재 날씨는 맑다."<br>
+          명제B : "현재 날씨는 비가 온다. <font color=red>또는</font> 맑다. <font color=red>또는</font> 흐리다. <font color=red>또는
+          </font> 눈이 온다."
+        </blockquote>
+
+        &nbsp; 명제A는 틀린 말임을 직감적으로 알 수 있습니다. 왜냐하면 동시에 둘 다 만족할 수는 없기 때문입니다. 명제B의 경우 "또는"으로 연결된 명제 중 하나만 맞아도 참인 문장이
+        됩니다.
+        따라서 "<u>곱하기 = 모두 참(1)이어야 결과가 참 = 그리고</u>", "<u>더하기 = 하나라도 참(1)이면 결과가 참 = 또는</u>"이 됩니다.<br>
+        &nbsp; 이러한 내용들을 종합하여 논리표로 그리면 아래와 같은 결과가 나옵니다.
+
+        <table align="center">
+          <tr class="firstline">
+            <td rowspan="3">p</td>
+            <td rowspan="3">q</td>
+            <td>Logical</td>
+            <td>Not</td>
+            <td>And</td>
+            <td>Or</td>
+            <td>Xor</td>
+            <td>If</td>
+            <td>Iff</td>
+          </tr>
+          <tr class="firstline">
+            <td>Mathematics</td>
+            <td>~p</td>
+            <td>p ∧ q</td>
+            <td>p ∨ q</td>
+            <td>p ⊕ q</td>
+            <td>p → q<sup>*</sup></td>
+            <td>p ↔ q</td>
+          </tr>
+          <tr class="firstline">
+            <td>Programmers</td>
+            <td>!p</td>
+            <td>p &amp; q</td>
+            <td>p | q</td>
+            <td>p ^ q</td>
+            <td>-</td>
+            <td>p == q</td>
+          </tr>
+          <tr class="row">
+            <td>F</td>
+            <td>F</td>
+            <td rowspan="5"></td>
+            <td rowspan="2">T</td>
+            <td>F</td>
+            <td>F</td>
+            <td>F</td>
+            <td>T</td>
+            <td>T</td>
+          </tr>
+          <tr class="row">
+            <td>F</td>
+            <td>T</td>
+            <td>F</td>
+            <td>T</td>
+            <td>T</td>
+            <td>T</td>
+            <td>F</td>
+          </tr>
+          <tr class="row">
+            <td>T</td>
+            <td>F</td>
+            <td rowspan="2">F</td>
+            <td>F</td>
+            <td>T</td>
+            <td>T</td>
+            <td>F</td>
+            <td>F</td>
+          </tr>
+          <tr class="row">
+            <td>T</td>
+            <td>T</td>
+            <td>T</td>
+            <td>T</td>
+            <td>F</td>
+            <td>T</td>
+            <td>T</td>
+          </tr>
+          <tr class="firstline">
+            <td colspan="2">비고</td>
+            <td>
+              <font size="0.5em">p가 아님</font>
+            </td>
+            <td>
+              <font size="0.5em">모두T면 T</font>
+            </td>
+            <td>
+              <font size="0.5em">하나라도T면 T</font>
+            </td>
+            <td>
+              <font size="0.5em">T가 홀수면 T</font>
+            </td>
+            <td>
+              <font size="0.5em">p⊂q가 성립하면 T</font>
+            </td>
+            <td>
+              <font size="0.5em">p=q가 성립하면 T</font>
+            </td>
+          </tr>
+        </table>
+
+        &nbsp; 아마도 가장 부자연스러운 부분은 p → q(p이면 q이다.) 일 것 같습니다.
+
+        <blockquote>
+          명제C : "사람이면 동물이다."<br>
+          명제D : "x는 5보다 작다. 그렇다면 x는 10보다 작다."
+        </blockquote>
+        &nbsp; <span class="highlight1">'~이다.' 는 언어를 불문하고(is, です... )의 고질적 문제라면 포함관계임에도 불구하고 동등한 관계로 오해하기 쉽다는데
+          있습니다.</span> 명제C는 '사람', '동물'이라는 개념이 들어가 있고, 명제D는 작은 명제들로 이루어진 복합명제입니다. 명제든 명사든 개념으로써 그 범위가 존재하고 어려운
+        말로는
+        외연이라고 합니다.
+
+        <h2>재정의</h2>
+        &nbsp; 수에서 합은 +, 명제에서 합은 ∨, 집합에서 합은 ∪기호를 씁니다. 다만 언어로써 우리는 모두 '합'이라고 하고, 다른 표현으로 "더하기", "또는"을 사용합니다. 우리가
+        구두로
+        '합'이라고 말하면 이후 연산을 숫자인지, 명제인지, 집합인지(또는 리스트인지)에 따라서 알아서 연산합니다. 이를 개발자들은 연산자의 재정의라고 합니다.
+
+        <details class="teacher-note" open>
+          <summary>초임교사 지도 노트 · 명제의 참·거짓, 필요·충분조건과 진리집합 포함관계 연계</summary>
+          <ul>
+            <li><strong>핵심 발문(수업 도입)</strong>:
+              ① "친구가 '내일 비가 오면 내가 우산을 사줄게'라고 약속했는데, 다음 날 비가 안 왔고 우산도 사주지 않았습니다. 친구는 약속을 어긴(거짓말한) 걸까요?" (조건명제 \(p \to q\)에서 전제 \(p\)가 거짓일 때 명제가 참이 되는 '공허한 참'의 직관)
+              ② "'정사각형이면 직사각형이다'는 참이지만 '직사각형이면 정사각형이다'는 거짓입니다. 두 도형의 진리집합을 벤다이어그램으로 그리면 어느 쪽 원이 안쪽에 들어갈까요?" (\(p \Rightarrow q \iff P \subset Q\) 직관 연결)
+              ③ "\(x = 2\)는 \(x^2 = 4\)이기 위한 무슨 조건일까요? 반대로 \(x^2 = 4\)는 \(x = 2\)이기 위한 무슨 조건일까요? 두 문장의 차이는 무엇인가요?" (필요조건·충분조건의 방향성 도입)
+            </li>
+            <li><strong>학생 흔한 오개념과 처방</strong>:
+              ① <strong>필요조건과 충분조건의 방향 혼동 및 주어 착각</strong>: \(p \Rightarrow q\)일 때 \(p\)를 필요조건으로 거꾸로 적거나, "'q는 p이기 위한 ~조건'"처럼 주어가 뒤바뀐 문장에 낚인다. 단순 구호("쏘면 충분, 맞으면 필요")만 암기시키면 문장 어순이 꼬일 때 무너진다. 처방으로 <strong>'진리집합 포함관계 기반 2단계 판별법'</strong>을 정착시킨다: 1단계로 주어와 목적어의 진리집합 \(P, Q\)를 구해 포함관계 \(P \subset Q\)를 확인하고, 2단계로 <strong>'서울시민(\(P\)) \(\subset\) 대한민국 국민(\(Q\))'</strong> 비유를 떠올리게 한다. 서울시민이면 한국인임이 <em>충분히 보장</em>되므로 \(p\)는 충분조건, 서울시민이 되려면 일단 한국인 울타리 안에 들어와 있는 것이 <em>반드시 필요</em>하므로 \(q\)는 필요조건이다.
+              ② <strong>\(p \to q\)의 거짓 조건 오해와 반례 찾기 실패</strong>: 가정 \(p\)가 거짓이면 명제 전체가 거짓이라 생각하거나, 반례를 어디서 찾아야 할지 모른다. 본문 진리표에서 \(p \to q\)는 <strong>오직 \(p = T,\; q = F\)일 때만 거짓(약속 위반)</strong>임을 짚고, 명제 \(p \to q\)가 거짓임을 밝히는 <strong>반례는 정확히 차집합 \(P - Q\)의 원소</strong>(가정은 만족하지만 결론은 만족하지 않는 단 하나의 예)임을 벤다이어그램으로 각인시킨다.
+              ③ <strong>'모든 / 어떤' 명제의 부정과 역·대우 혼동</strong>: "모든 실수 \(x\)에 대하여 \(x^2 &gt; 0\)이다"의 부정을 "모든 실수 \(x\)에 대하여 \(x^2 \le 0\)이다"로 잘못 적는다. "우리 반 <em>모든</em> 학생이 숙제를 해 왔다"를 반박하려면 전원이 안 해 올 필요 없이 <em>숙제를 안 해 온 어떤 학생 단 1명</em>만 찾으면 된다는 교실 상황극으로 '모든 \(\leftrightarrow\) 어떤' 전환을 직관화한다.
+            </li>
+            <li><strong>직관적 비유·판서 흐름</strong>:
+              <strong>① 언어의 함정 짚기</strong>(본문의 명제 C "사람이면 동물이다"를 <code>사람(P) ⊂ 동물(Q)</code>로 그리며 '~이다'는 등호 <code>=</code>가 아니라 포함 <code>⊂</code>임을 강조) → <strong>② 진리집합과 필요·충분조건 통합도 판서</strong>:
+              $$P \subset Q \;\Longleftrightarrow\; (p \Rightarrow q) \;\Longleftrightarrow\; \text{「}p\text{는 }q\text{이기 위한 충분조건, }q\text{는 }p\text{이기 위한 필요조건」}$$
+              $$P = Q \;\Longleftrightarrow\; (p \Leftrightarrow q) \;\Longleftrightarrow\; \text{「필요충분조건(동치)」}$$
+              → <strong>③ 원명제·역·대우 4각 관계도</strong>에서 \(P \subset Q \iff Q^c \subset P^c\) 벤다이어그램을 나란히 그려 <strong>원명제(\(p \to q\))와 대우(\(\sim q \to \sim p\))의 진릿값이 항상 같다</strong>는 사실을 시각적으로 증명 → <strong>④ 대우증명법과 귀류법</strong>(\(n^2\)이 짝수이면 \(n\)이 짝수, \(\sqrt{2}\)가 무리수)을 실제 3줄 증명으로 시연한다.
+            </li>
+            <li><strong>선수·후속 단원 연계</strong>:
+              중학교 사각형의 포함관계(정사각형 \(\subset\) 직사각형/마름모 \(\subset\) 평행사변형), 삼각형의 합동·닮음 조건(선수) ↔ 고등 수학의 절대부등식(산술·기하평균 등호 조건), 미적분의 '미분가능 \(\Rightarrow\) 연속'(충분조건, 역은 \(|x|\)가 반례), '극값 존재 \(\Rightarrow f'(a)=0\)'(미분가능 전제 필요조건), 논리회로 및 프로그래밍 조건문(<code>if-else</code> 단락 평가·연산자 재정의)(후속·실무).
+            </li>
+            <li><strong>수업·평가 주의점</strong>:
+              필요·충분조건 평가에서 학생들이 가장 자주 틀리는 패턴은 ① 주어가 \(q\)로 바뀐 문장, ② 조건에 <strong>실수/정수/0이 아닌 수</strong> 같은 전제가 숨어 있는 경우(예: \(ac = bc \iff a = b\)는 \(c = 0\)이 반례, \(a^2 + b^2 = 0 \iff a = b = 0\)은 실수 조건에서만 참이고 복소수 \(a=1, b=i\)에서는 거짓!). 서술형 평가에서는 "충분조건이다"만 적지 말고, <strong>진리집합 \(P, Q\)를 구해 \(P \subset Q\)임을 보인 뒤 \(Q - P\)에 속하는 반례 1개를 명시</strong>하게 채점 기준을 세우면 찍기 답안을 완전히 걸러낼 수 있다.
+            </li>
+          </ul>
+        </details>
+
+        <!-- ===================================================================== -->
+        <!-- 2022 개정 공통수학2 보강 단원 1: 명제의 역·대우와 증명법 -->
+        <!-- ===================================================================== -->
+        <h1>명제의 역·대우와 증명법</h1>
+
+        <div class="simple-box">
+          <span class="prereq-title">단원 학습 목표 및 성취기준 · <var>10공수2-02-04</var> <var>10공수2-02-05</var> <var>10공수2-02-07</var></span>
+          <ul>
+            <li>'모든(\(\forall\))'이나 '어떤(\(\exists\))'을 포함한 명제의 참·거짓을 진리집합으로 판별하고, 그 부정을 정확하게 표현한다.</li>
+            <li>명제 \(p \to q\)의 <strong>역(\(q \to p\))</strong>과 <strong>대우(\(\sim q \to \sim p\))</strong>를 구하고, <strong>원명제와 대우의 참·거짓이 항상 일치함</strong>을 진리집합과 진리표로 증명한다.</li>
+            <li>직접 증명이 까다로운 명제에 <strong>대우를 이용한 증명법</strong>과 <strong>귀류법</strong>(\(\sqrt{2}\)는 무리수 등)을 적용하여 논리적 결론을 도출한다.</li>
+          </ul>
+        </div>
+
+        <p>
+          앞 단원에서 명제 \(p \to q\)가 참이라는 것은 진리집합의 포함 관계 \(P \subset Q\)와 같다는 사실을 확인했습니다.
+          그런데 수학 문제를 풀다 보면 원래 명제를 그대로 증명하기 막막하거나, "모든 실수에 대하여", "어떤 자연수에 대하여"처럼 대상을 한정하는 문장을 부정해야 하는 상황을 끊임없이 마주하게 됩니다.
+          이 장에서는 <strong>한정 기호('모든'과 '어떤')의 논리</strong>, <strong>역·대우의 동치성</strong>, 그리고 수학적 증명의 양대 간접 무기인 <strong>대우 증명법과 귀류법</strong>을 체계적으로 정리합니다.
+        </p>
+
+        <h2>'모든'과 '어떤'이 들어 있는 명제와 그 부정</h2>
+        <p>
+          조건 \(p(x)\) 자체는 변수 \(x\)의 값에 따라 참·거짓이 달라지므로 명제가 아닙니다.
+          그러나 조건 앞에 <strong>'모든(\(\forall\), for all)'</strong>이나 <strong>'어떤(\(\exists\), there exists)'</strong>을 붙이면 전체집합 \(U\) 위에서 참·거짓이 하나로 확정되는 <strong>완전한 명제</strong>가 됩니다.
+          이때 참·거짓의 판별은 진리집합 \(P = \{x \in U \mid p(x)\}\)를 전체집합 \(U\) 및 공집합 \(\varnothing\)과 비교하는 것만으로 단번에 끝납니다.
+        </p>
+
+        <div class="formula-box">
+          <strong>'모든'과 '어떤' 명제의 참·거짓 판별 및 부정 법칙</strong>
+          전체집합 \(U\)에서 조건 \(p(x)\)의 진리집합을 \(P\)라 할 때:
+          <ul>
+            <li><strong>「모든 \(x\)에 대하여 \(p(x)\)이다」 (\(\forall x \in U,\; p(x)\))</strong>
+              <ul>
+                <li>참 \(\iff P = U\) (단 하나의 예외도 없이 전부 성립!)</li>
+                <li>거짓 \(\iff P \neq U\) (만족하지 않는 <strong>반례가 단 1개라도 존재</strong>!)</li>
+              </ul>
+            </li>
+            <li><strong>「어떤 \(x\)에 대하여 \(p(x)\)이다」 (\(\exists x \in U,\; p(x)\))</strong>
+              <ul>
+                <li>참 \(\iff P \neq \varnothing\) (만족하는 원소가 <strong>단 1개라도 존재</strong>!)</li>
+                <li>거짓 \(\iff P = \varnothing\) (만족하는 원소가 단 1개도 없음!)</li>
+              </ul>
+            </li>
+            <li><strong>부정(Negation)의 쌍대 법칙</strong>:
+              $$ \sim\!\bigl(\text{모든 } x\text{에 대하여 } p(x)\text{이다}\bigr) \;\equiv\; \text{어떤 } x\text{에 대하여 } \sim p(x)\text{이다} $$
+              $$ \sim\!\bigl(\text{어떤 } x\text{에 대하여 } p(x)\text{이다}\bigr) \;\equiv\; \text{모든 } x\text{에 대하여 } \sim p(x)\text{이다} $$
+            </li>
+          </ul>
+        </div>
+
+        <p>
+          왜 '모든'을 부정하면 '어떤'으로 바뀔까요? 드모르간 법칙과 정확히 같은 원리입니다.
+          전체집합 \(U = \{x_1, x_2, \dots, x_n\}\)에 대해 "모든 \(x\)가 \(p(x)\)"는 거대한 논리곱 \(p(x_1) \wedge p(x_2) \wedge \cdots \wedge p(x_n)\)이고,
+          "어떤 \(x\)가 \(p(x)\)"는 거대한 논리합 \(p(x_1) \vee p(x_2) \vee \cdots \vee p(x_n)\)이기 때문입니다.
+          따라서 앞에 부정(\(\sim\))을 씌우면 <strong>'그리고(\(\wedge\)) \(\leftrightarrow\) 또는(\(\vee\))'</strong>가 뒤집히듯 <strong>'모든(\(\forall\)) \(\leftrightarrow\) 어떤(\(\exists\))'</strong>이 동시에 뒤집히며, 뒤의 조건 \(p(x)\)도 함께 부정(\(\sim p(x)\))됩니다.
+        </p>
+
+        <table class="striped all-td-left">
+          <caption>시험에 빈출되는 조건·명제의 부정 변환 완벽 대조표</caption>
+          <thead>
+            <tr>
+              <th>원래 표현 (\(p\))</th>
+              <th>올바른 부정 (\(\sim p\))</th>
+              <th>자주 틀리는 오답 (X)</th>
+              <th>핵심 원리</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>모든</strong> \(x\)에 대하여 \(p(x)\)이다</td>
+              <td><strong>어떤</strong> \(x\)에 대하여 \(\sim p(x)\)이다</td>
+              <td>모든 \(x\)에 대하여 \(\sim p(x)\)이다</td>
+              <td>\(\forall\)도 함께 \(\exists\)로 전환</td>
+            </tr>
+            <tr>
+              <td><strong>어떤</strong> \(x\)에 대하여 \(p(x)\)이다</td>
+              <td><strong>모든</strong> \(x\)에 대하여 \(\sim p(x)\)이다</td>
+              <td>어떤 \(x\)에 대하여 \(\sim p(x)\)이다</td>
+              <td>\(\exists\)도 함께 \(\forall\)로 전환</td>
+            </tr>
+            <tr>
+              <td>\(p\) <strong>이고(그리고)</strong> \(q\)</td>
+              <td>\(\sim p\) <strong>또는</strong> \(\sim q\)</td>
+              <td>\(\sim p\) 이고 \(\sim q\)</td>
+              <td>드모르간: \((P \cap Q)^c = P^c \cup Q^c\)</td>
+            </tr>
+            <tr>
+              <td>\(p\) <strong>또는</strong> \(q\)</td>
+              <td>\(\sim p\) <strong>이고(그리고)</strong> \(\sim q\)</td>
+              <td>\(\sim p\) 또는 \(\sim q\)</td>
+              <td>드모르간: \((P \cup Q)^c = P^c \cap Q^c\)</td>
+            </tr>
+            <tr>
+              <td>\(a &lt; x &lt; b\)</td>
+              <td>\(x \le a\) <strong>또는</strong> \(x \ge b\)</td>
+              <td>\(a \ge x \ge b\)</td>
+              <td>\((a &lt; x) \wedge (x &lt; b)\)로 분해 후 부정</td>
+            </tr>
+            <tr>
+              <td>\(a = b = 0\) (\(a, b\) 모두 \(0\))</td>
+              <td>\(a \neq 0\) <strong>또는</strong> \(b \neq 0\) (적어도 하나는 \(0\)이 아님)</td>
+              <td>\(a \neq 0\) 이고 \(b \neq 0\)</td>
+              <td>\((a=0) \wedge (b=0)\)의 부정</td>
+            </tr>
+            <tr>
+              <td>\(a, b, c\) 중 <strong>적어도 하나는</strong> 짝수이다</td>
+              <td>\(a, b, c\)가 <strong>모두</strong> 홀수이다</td>
+              <td>적어도 하나는 홀수이다</td>
+              <td>'적어도 하나' = '어떤'(\(\exists\))의 일상어</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="warn-box">
+          <strong>치명적 함정 경보 · 전체집합 \(U\)를 읽지 않고 참·거짓 판정하기!</strong>
+          <ul>
+            <li>명제 <strong>「어떤 \(x\)에 대하여 \(x^2 = 2\)이다」</strong>는 전체집합 \(U\)가 <strong>실수 전체(\(\mathbb{R}\))</strong>이면 \(x = \sqrt{2}\)가 존재하므로 <strong>참</strong>이지만, 전체집합 \(U\)가 <strong>유리수 전체(\(\mathbb{Q}\))</strong>이면 진리집합이 \(\varnothing\)이므로 <strong>거짓</strong>입니다!</li>
+            <li>명제 <strong>「모든 실수 \(x\)에 대하여 \(x^2 &gt; 0\)이다」</strong>는 \(x = 0\)이라는 단 하나의 반례(\(0^2 = 0\)) 때문에 <strong>거짓</strong>입니다! (\(x^2 \ge 0\)이어야 참!)</li>
+            <li>'어떤' 명제가 거짓임을 보이려면 원소 하나만 안 된다고 해서는 안 되고, <strong>모든 원소가 안 됨(\(P = \varnothing\))</strong>을 보여야 합니다.</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <strong>대표 예제 1-1 · '모든/어떤' 명제의 참·거짓 판별과 부정 구하기</strong>
+          <p>전체집합 \(U = \{-2, -1, 0, 1, 2\}\)일 때, 다음 명제의 참·거짓을 판별하고 각각의 부정을 말하시오.</p>
+          <ol>
+            <li><strong>[명제 A]</strong> 모든 \(x \in U\)에 대하여 \(x^2 &lt; 5\)이다.
+              <ul>
+                <li><strong>판별</strong>: \(U\)의 원소를 제곱하면 \(\{0, 1, 4\}\)뿐이므로 모든 원소가 \(5\)보다 작다(\(P = U\)). 따라서 <strong>참</strong>!</li>
+                <li><strong>부정</strong>: 「<strong>어떤</strong> \(x \in U\)에 대하여 \(x^2 \ge 5\)이다」 (원명제가 참이므로 부정은 당연히 <strong>거짓</strong>).</li>
+              </ul>
+            </li>
+            <li><strong>[명제 B]</strong> 어떤 \(x \in U\)에 대하여 \(x^2 - 3x + 2 = 0\)이다.
+              <ul>
+                <li><strong>판별</strong>: \((x-1)(x-2) = 0\)의 해는 \(x = 1, 2\)이며 둘 다 \(U\)에 속한다(\(P = \{1, 2\} \neq \varnothing\)). 단 1개만 있어도 되므로 <strong>참</strong>!</li>
+                <li><strong>부정</strong>: 「<strong>모든</strong> \(x \in U\)에 대하여 \(x^2 - 3x + 2 \neq 0\)이다」 (<strong>거짓</strong>).</li>
+              </ul>
+            </li>
+            <li><strong>[명제 C — 고난도 부등식]</strong> 「어떤 실수 \(x\)에 대하여 \(x^2 - 4x + k \le 0\)이다」의 부정이 <strong>참</strong>이 되도록 하는 실수 \(k\)의 값의 범위를 구하시오.
+              <ul>
+                <li><strong>1단계(부정 변환)</strong>: 주어진 명제의 부정은 「<strong>모든</strong> 실수 \(x\)에 대하여 \(x^2 - 4x + k &gt; 0\)이다」이다.</li>
+                <li><strong>2단계(이차부등식 절대 성립)</strong>: 아래로 볼록한 이차함수 \(y = x^2 - 4x + k\)가 모든 실수 \(x\)에서 항상 \(x\)축 위에 떠 있으려면 판별식 \(D &lt; 0\)이어야 한다.
+                  $$ \frac{D}{4} = (-2)^2 - k = 4 - k &lt; 0 \implies \mathbf{k &gt; 4} $$
+                </li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <h2>명제의 역과 대우 — 원명제와 대우의 동치성</h2>
+        <p>
+          조건명제 \(p \to q\)에서 가정 \(p\)와 결론 \(q\)의 자리를 바꾸거나 부정하면 새로운 명제를 얻을 수 있습니다.
+          고등학교 2022 개정 교육과정에서는 이 가운데 <strong>역(converse)</strong>과 <strong>대우(contrapositive)</strong>를 핵심적으로 다룹니다.
+        </p>
+
+        <div class="formula-box">
+          <strong>명제 \(p \to q\)의 역과 대우 정의</strong>
+          <ul>
+            <li><strong>원명제</strong>: \(p \to q\) (「\(p\)이면 \(q\)이다」)</li>
+            <li><strong>역 (Converse)</strong>: \(q \to p\) — 가정과 결론의 <strong>위치만 맞바꾼</strong> 명제</li>
+            <li><strong>대우 (Contrapositive)</strong>: \(\sim q \to \sim p\) — 가정과 결론을 <strong>각각 부정하고 위치도 맞바꾼</strong> 명제</li>
+            <li><em>(참고 · 이, Inverse)</em>: \(\sim p \to \sim q\) — 가정과 결론을 자리 그대로 부정한 명제. 이는 역(\(q \to p\))의 대우이므로 <strong>역과 이의 참·거짓은 항상 같다</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="img-box">
+          <svg viewBox="0 0 700 310" width="700" height="310" role="img" aria-label="명제의 역과 대우 관계도 및 진리집합 동치성 벤다이어그램">
+            <rect x="0" y="0" width="700" height="310" fill="#ffffff" />
+            <text x="20" y="26" font-size="14" font-weight="700" fill="#222222">명제의 역·대우 관계도와 진리집합 동치성 (P ⊂ Q ⇔ Qᶜ ⊂ Pᶜ)</text>
+
+            <defs>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0" />
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b7791f" />
+              </marker>
+            </defs>
+
+            <!-- Left Panel: 4-corner diagram -->
+            <rect x="18" y="42" width="380" height="254" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+            <text x="208" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">명제 사이의 논리 관계도</text>
+
+            <!-- Box 1: Original p -> q -->
+            <rect x="34" y="74" width="134" height="56" rx="7" fill="#eff6ff" stroke="#2b6cb0" stroke-width="2" />
+            <text x="101" y="96" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">원명제</text>
+            <text x="101" y="118" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">p → q</text>
+
+            <!-- Box 2: Converse q -> p -->
+            <rect x="248" y="74" width="134" height="56" rx="7" fill="#fefce8" stroke="#b7791f" stroke-width="2" />
+            <text x="315" y="96" font-size="12" font-weight="700" text-anchor="middle" fill="#975a16">역 (Converse)</text>
+            <text x="315" y="118" font-size="15" font-weight="700" text-anchor="middle" fill="#744210">q → p</text>
+
+            <!-- Box 3: Inverse ~p -> ~q (reference) -->
+            <rect x="34" y="212" width="134" height="56" rx="7" fill="#fefce8" stroke="#b7791f" stroke-width="1.5" stroke-dasharray="4,3" />
+            <text x="101" y="234" font-size="11" text-anchor="middle" fill="#975a16">참고: 이 (Inverse)</text>
+            <text x="101" y="255" font-size="14" font-weight="700" text-anchor="middle" fill="#744210">~p → ~q</text>
+
+            <!-- Box 4: Contrapositive ~q -> ~p -->
+            <rect x="248" y="212" width="134" height="56" rx="7" fill="#eff6ff" stroke="#2b6cb0" stroke-width="2" />
+            <text x="315" y="234" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">대우 (Contrapositive)</text>
+            <text x="315" y="255" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">~q → ~p</text>
+
+            <!-- Horizontal arrows (Converse) -->
+            <line x1="173" y1="102" x2="243" y2="102" stroke="#b7791f" stroke-width="1.8" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+            <text x="208" y="94" font-size="11" font-weight="700" text-anchor="middle" fill="#975a16">역 (진위 무관)</text>
+
+            <line x1="173" y1="240" x2="243" y2="240" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="4,3" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+            <text x="208" y="233" font-size="10.5" text-anchor="middle" fill="#975a16">역</text>
+
+            <!-- Secondary diagonal (Converse <-> Inverse) -->
+            <line x1="254" y1="133" x2="162" y2="209" stroke="#d69e2e" stroke-width="1.6" stroke-dasharray="5,3" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+
+            <!-- Primary diagonal (Original <-> Contrapositive) -->
+            <line x1="162" y1="133" x2="254" y2="209" stroke="#2b6cb0" stroke-width="2.6" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)" />
+
+            <!-- Center pill badge -->
+            <rect x="130" y="156" width="156" height="28" rx="14" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6" />
+            <text x="208" y="174" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">대우: 참·거짓 항상 일치!</text>
+
+            <text x="208" y="286" font-size="11" text-anchor="middle" fill="#475569">같은 색 대각선끼리 논리적 동치 (p→q ≡ ~q→~p)</text>
+
+            <!-- Right Panel: Venn diagram proof -->
+            <rect x="412" y="42" width="270" height="254" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+            <text x="547" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">진리집합 증명: P ⊂ Q ⇔ Qᶜ ⊂ Pᶜ</text>
+
+            <!-- Universal set U shaded as Q^c -->
+            <rect x="432" y="74" width="230" height="154" rx="6" fill="#fef2f2" stroke="#475569" stroke-width="1.6" />
+            <text x="444" y="92" font-size="12" font-weight="700" fill="#334155">U</text>
+            <text x="644" y="95" font-size="13" font-weight="700" text-anchor="end" fill="#c53030">Qᶜ (빨간 영역)</text>
+
+            <!-- Outer ellipse Q -->
+            <ellipse cx="545" cy="156" rx="76" ry="54" fill="#e0f2fe" stroke="#2b6cb0" stroke-width="2" />
+            <text x="545" y="121" font-size="13" font-weight="700" text-anchor="middle" fill="#1e4e8c">Q</text>
+
+            <!-- Inner ellipse P -->
+            <ellipse cx="545" cy="166" rx="38" ry="28" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2" />
+            <text x="545" y="171" font-size="14" font-weight="700" text-anchor="middle" fill="#1e3a8a">P</text>
+
+            <!-- Explanatory footer in right panel -->
+            <text x="547" y="248" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">Q의 바깥(Qᶜ)은 P의 바깥(Pᶜ)에 포함!</text>
+            <text x="547" y="268" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">P ⊂ Q  ⇔  Qᶜ ⊂ Pᶜ  (원명제 ≡ 대우)</text>
+            <text x="547" y="286" font-size="10" text-anchor="middle" fill="#64748b">(Pᶜ = 빨간 영역 + 연한 파란 고리 영역)</text>
+          </svg>
+          <div class="caption">원명제와 대우의 동치성: 벤다이어그램에서 작은 원 \(P\)가 큰 원 \(Q\) 안에 쏙 들어가면, 큰 원의 바깥(\(Q^c\))은 언제나 작은 원의 바깥(\(P^c\)) 안에 포함된다.</div>
+        </div>
+
+        <div class="proof-box">
+          <strong>핵심 증명 · 원명제 \(p \to q\)와 대우 \(\sim q \to \sim p\)의 진리집합 동치 증명</strong>
+          <p>전체집합 \(U\)에서 두 조건 \(p, q\)의 진리집합을 각각 \(P, Q\)라 하자. 그러면 \(\sim p, \sim q\)의 진리집합은 각각 여집합 \(P^c, Q^c\)이다.</p>
+          <ol>
+            <li><strong>(\(\Longrightarrow\)) \(P \subset Q\)이면 \(Q^c \subset P^c\)임을 증명</strong>:
+              임의의 원소 \(x \in Q^c\)를 택하자. 여집합의 정의에 의해 \(x \notin Q\)이다.
+              만약 \(x \in P\)라면 가정 \(P \subset Q\)에 의해 \(x \in Q\)가 되어 모순이므로, 반드시 \(x \notin P\), 즉 \(x \in P^c\)이어야 한다.
+              따라서 <strong>\(Q^c \subset P^c\)</strong>이다.
+            </li>
+            <li><strong>(\(\Longleftarrow\)) \(Q^c \subset P^c\)이면 \(P \subset Q\)임을 증명</strong>:
+              위 1단계 결과를 \(Q^c, P^c\)에 그대로 적용하면 \((P^c)^c \subset (Q^c)^c\)이다.
+              여집합의 성질 \((A^c)^c = A\)에 의해 곧바로 <strong>\(P \subset Q\)</strong>를 얻는다.
+            </li>
+            <li><strong>결론</strong>:
+              $$ (p \to q\text{가 참}) \;\Longleftrightarrow\; (P \subset Q) \;\Longleftrightarrow\; (Q^c \subset P^c) \;\Longleftrightarrow\; (\sim q \to \sim p\text{가 참}) $$
+              따라서 원명제와 그 대우는 참·거짓이 <strong>언제나 일치</strong>한다. \(\blacksquare\)
+            </li>
+          </ol>
+        </div>
+
+        <p>
+          같은 사실을 진리표로도 100% 교차 검증할 수 있습니다. 아래 표에서 <strong>원명제(\(p \to q\)) 열과 대우(\(\sim q \to \sim p\)) 열의 T/F 배열이 4가지 경우 모두 완전히 동일</strong>하지만, 역(\(q \to p\)) 열은 2행과 3행에서 달라짐을 확인할 수 있습니다.
+        </p>
+
+        <table class="striped">
+          <caption>원명제 · 역 · 대우의 진리표 비교</caption>
+          <thead>
+            <tr>
+              <th>\(p\)</th>
+              <th>\(q\)</th>
+              <th>\(\sim p\)</th>
+              <th>\(\sim q\)</th>
+              <th>원명제 (\(p \to q\))</th>
+              <th>역 (\(q \to p\))</th>
+              <th>대우 (\(\sim q \to \sim p\))</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>T</td>
+              <td>T</td>
+              <td>F</td>
+              <td>F</td>
+              <td><strong>T</strong></td>
+              <td>T</td>
+              <td><strong>T</strong></td>
+            </tr>
+            <tr>
+              <td>T</td>
+              <td>F</td>
+              <td>F</td>
+              <td>T</td>
+              <td><strong>F</strong></td>
+              <td>T</td>
+              <td><strong>F</strong></td>
+            </tr>
+            <tr>
+              <td>F</td>
+              <td>T</td>
+              <td>T</td>
+              <td>F</td>
+              <td><strong>T</strong></td>
+              <td>F</td>
+              <td><strong>T</strong></td>
+            </tr>
+            <tr>
+              <td>F</td>
+              <td>F</td>
+              <td>T</td>
+              <td>T</td>
+              <td><strong>T</strong></td>
+              <td>T</td>
+              <td><strong>T</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="formula-box">
+          <strong>삼단논법 (Syllogism)과 대우의 연쇄 결합</strong>
+          세 조건 \(p, q, r\)에 대하여
+          $$ (p \Rightarrow q) \;\text{이고}\; (q \Rightarrow r) \quad\Longrightarrow\quad (p \Rightarrow r) $$
+          <em>(진리집합 해석: \(P \subset Q\)이고 \(Q \subset R\)이면 \(P \subset R\).)</em>
+          실전에서는 주어진 명제들의 <strong>대우까지 함께 화살표로 적어 놓으면</strong> 숨어 있던 연결 고리가 드러난다!
+          예: \(p \Rightarrow q\)와 \(\sim r \Rightarrow \sim q\)가 참이면, 둘째 명제의 대우 \(q \Rightarrow r\)을 통해 \(p \Rightarrow q \Rightarrow r\) 및 \(\sim r \Rightarrow \sim q \Rightarrow \sim p\)를 한꺼번에 얻는다.
+        </div>
+
+        <div class="warn-box">
+          <strong>흔한 오개념 경보 · "원명제가 참이면 역은 무조건 거짓이다?" (X)</strong>
+          원명제와 역의 참·거짓은 <strong>서로 독립적</strong>입니다!
+          <ul>
+            <li>원명제 참, 역 <strong>거짓</strong>인 예: 「\(x = 2\)이면 \(x^2 = 4\)이다」 (역의 반례: \(x = -2\)).</li>
+            <li>원명제 참, 역도 <strong>참</strong>인 예: 「\(x = 2\)이면 \(2x = 4\)이다」 (둘 다 참 = 필요충분조건!).</li>
+            <li>원명제 거짓, 역도 <strong>거짓</strong>인 예: 「\(x &gt; 0\)이면 \(x &lt; 5\)이다」 (반례 \(x=6\), 역의 반례 \(x=-1\)).</li>
+          </ul>
+          즉, 원명제가 참이라고 해서 역이 자동 거짓이 되는 것이 절대 아니므로 역의 진위는 <strong>반드시 별도로 판정</strong>해야 합니다!
+        </div>
+
+        <div class="example-box">
+          <strong>대표 예제 1-2 · 대우를 이용해 부정이 잔뜩 들어간 명제 단숨에 풀기</strong>
+          <p><strong>[문제]</strong> 두 실수 \(x, y\)에 대하여 명제 「\(x + y \neq 5\)이면 \(x \neq 2\) 또는 \(y \neq a\)이다」가 참이 되도록 하는 실수 \(a\)의 값을 구하시오.</p>
+          <ul>
+            <li><strong>왜 원명제가 불편한가?</strong> '\(\neq\)'와 '또는'이 섞여 있어 경우의 수가 너무 많다!</li>
+            <li><strong>1단계(대우 취하기 — \(\neq \to =\), 또는 \(\to\) 그리고)</strong>:
+              $$ \text{대우: 「} x = 2 \;\mathbf{\text{이고}}\; y = a \text{이면 } x + y = 5 \text{이다」} $$
+            </li>
+            <li><strong>2단계(대입 및 해 구하기)</strong>: \(x = 2,\; y = a\)를 \(x + y = 5\)에 대입하면 \(2 + a = 5 \implies \mathbf{a = 3}\).</li>
+            <li><strong>핵심 교훈</strong>: 가정·결론에 <strong>'\(\neq\)'나 '또는'이 보이면 0.5초 만에 대우로 뒤집어 '='와 '그리고'로 바꾸는 것</strong>이 실전 최강 테크닉이다!</li>
+          </ul>
+        </div>
+
+        <h2>대우를 이용한 증명과 귀류법</h2>
+        <p>
+          명제 \(p \to q\)를 직접 증명하기 어려울 때 수학자들은 크게 두 가지 <strong>간접 증명법</strong>을 사용합니다.
+          첫째는 동치인 대우 \(\sim q \to \sim p\)를 직접 증명하는 <strong>대우 증명법</strong>, 둘째는 결론을 부정(\(\sim q\))해 가정 \(p\)와 함께 출발한 뒤 피할 수 없는 <strong>모순(contradiction)</strong>을 이끌어내는 <strong>귀류법(배리법)</strong>입니다.
+        </p>
+
+        <div class="img-box">
+          <svg viewBox="0 0 700 266" width="700" height="266" role="img" aria-label="직접 증명, 대우 증명, 귀류법의 논리 흐름 비교 도식">
+            <rect x="0" y="0" width="700" height="266" fill="#ffffff" />
+            <text x="20" y="26" font-size="14" font-weight="700" fill="#222222">명제 p → q 의 3대 증명 전략 비교 (직접 증명 · 대우 증명 · 귀류법)</text>
+
+            <defs>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <!-- Lane 1: Direct Proof -->
+            <rect x="18" y="44" width="112" height="54" rx="7" fill="#eff6ff" stroke="#2b6cb0" stroke-width="1.8" />
+            <text x="74" y="67" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">직접 증명</text>
+            <text x="74" y="85" font-size="10.5" text-anchor="middle" fill="#3b82f6">Direct Proof</text>
+
+            <rect x="148" y="48" width="132" height="46" rx="6" fill="#dbeafe" stroke="#2b6cb0" stroke-width="1.6" />
+            <text x="214" y="75" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">가정 p 를 참이라 놓음</text>
+
+            <line x1="280" y1="71" x2="310" y2="71" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)" />
+
+            <rect x="314" y="48" width="178" height="46" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+            <text x="403" y="68" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">정의 · 정리 · 대수 변형</text>
+            <text x="403" y="84" font-size="10.5" text-anchor="middle" fill="#64748b">단계별 연역 추론</text>
+
+            <line x1="492" y1="71" x2="522" y2="71" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)" />
+
+            <rect x="526" y="48" width="156" height="46" rx="6" fill="#dcfce7" stroke="#2f855a" stroke-width="1.8" />
+            <text x="604" y="75" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">결론 q 도달 (증명 끝)</text>
+
+            <!-- Lane 2: Contrapositive Proof -->
+            <rect x="18" y="114" width="112" height="54" rx="7" fill="#f0fdf4" stroke="#2f855a" stroke-width="1.8" />
+            <text x="74" y="137" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">대우 증명</text>
+            <text x="74" y="155" font-size="10.5" text-anchor="middle" fill="#2f855a">Contrapositive</text>
+
+            <rect x="148" y="118" width="132" height="46" rx="6" fill="#dcfce7" stroke="#2f855a" stroke-width="1.6" />
+            <text x="214" y="145" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">결론의 부정 ~q 가정</text>
+
+            <line x1="280" y1="141" x2="310" y2="141" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)" />
+
+            <rect x="314" y="118" width="178" height="46" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+            <text x="403" y="138" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">직접 연역 추론</text>
+            <text x="403" y="154" font-size="10.5" text-anchor="middle" fill="#2f855a">원명제와 대우는 동치!</text>
+
+            <line x1="492" y1="141" x2="522" y2="141" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)" />
+
+            <rect x="526" y="118" width="156" height="46" rx="6" fill="#dcfce7" stroke="#2f855a" stroke-width="1.8" />
+            <text x="604" y="138" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">~p 도달 확인</text>
+            <text x="604" y="154" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">∴ 원명제 p → q 참</text>
+
+            <!-- Lane 3: Proof by Contradiction -->
+            <rect x="18" y="184" width="112" height="54" rx="7" fill="#fef2f2" stroke="#c53030" stroke-width="1.8" />
+            <text x="74" y="207" font-size="12.5" font-weight="700" text-anchor="middle" fill="#9b2c2c">귀류법</text>
+            <text x="74" y="225" font-size="10.5" text-anchor="middle" fill="#c53030">Contradiction</text>
+
+            <rect x="148" y="188" width="132" height="46" rx="6" fill="#fee2e2" stroke="#c53030" stroke-width="1.6" />
+            <text x="214" y="208" font-size="12" font-weight="700" text-anchor="middle" fill="#9b2c2c">p 이고 ~q 가정</text>
+            <text x="214" y="224" font-size="10.5" text-anchor="middle" fill="#b91c1c">(결론이 거짓이라 가정)</text>
+
+            <line x1="280" y1="211" x2="310" y2="211" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)" />
+
+            <rect x="314" y="188" width="178" height="46" rx="6" fill="#fff1f2" stroke="#c53030" stroke-width="1.8" />
+            <text x="403" y="208" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">논리적 모순(!) 도출</text>
+            <text x="403" y="224" font-size="10.5" text-anchor="middle" fill="#9b2c2c">가정·정의·기지 사실과 충돌</text>
+
+            <line x1="492" y1="211" x2="522" y2="211" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)" />
+
+            <rect x="526" y="188" width="156" height="46" rx="6" fill="#dcfce7" stroke="#2f855a" stroke-width="1.8" />
+            <text x="604" y="208" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">~q 가정이 거짓!</text>
+            <text x="604" y="224" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">∴ 결론 q 가 참</text>
+
+            <text x="350" y="256" font-size="11" text-anchor="middle" fill="#64748b">핵심 구분: 대우 증명은 ~q에서 출발해 정확히 ~p를 겨냥하고, 귀류법은 p와 ~q를 모두 써서 어디서든 모순을 잡아낸다.</text>
+          </svg>
+          <div class="caption">세 가지 증명법의 논리 구조 비교: 대우 증명은 목표가 \(\sim p\)로 명확히 정해져 있고, 귀류법은 가정 \(p\)와 정의·기존 정리 등 어떤 사실과 충돌하더라도 모순만 이끌어내면 증명이 완료된다.</div>
+        </div>
+
+        <table class="striped all-td-left">
+          <caption>직접 증명 vs 대우 증명 vs 귀류법 선택 가이드</caption>
+          <thead>
+            <tr>
+              <th>증명 방법</th>
+              <th>출발 가정</th>
+              <th>증명 완료 조건</th>
+              <th>가장 유리한 문제 신호</th>
+              <th>대표 교과서 정리</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>직접 증명</strong></td>
+              <td>\(p\)</td>
+              <td>\(q\) 도출</td>
+              <td>가정의 차수가 결론보다 낮거나 식 대입이 단순할 때</td>
+              <td>\(n\)이 짝수이면 \(n^2\)도 짝수이다</td>
+            </tr>
+            <tr>
+              <td><strong>대우 증명</strong></td>
+              <td>\(\sim q\)</td>
+              <td>\(\sim p\) 도출</td>
+              <td>가정의 차수가 더 높거나(\(n^2 \to n\)), 결론에 <strong>'또는', '적어도 하나', '\(\neq\)'</strong>가 있을 때</td>
+              <td>\(n^2\)이 짝수이면 \(n\)도 짝수이다; \(ab\)가 짝수이면 \(a\) 또는 \(b\)가 짝수이다</td>
+            </tr>
+            <tr>
+              <td><strong>귀류법</strong></td>
+              <td>\(p\) 그리고 \(\sim q\)</td>
+              <td>어떠한 <strong>모순</strong>이든 1개 도출</td>
+              <td>결론이 <strong>'~이 아니다(무리수)', '무한히 많다', '유일하다'</strong>처럼 부정했을 때 훨씬 구체적인 식(분수 \(\frac{p}{q}\), 유한 개 목록)을 쓸 수 있을 때</td>
+              <td>\(\sqrt{2}\)는 무리수이다; 소수는 무수히 많다</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="proof-box">
+          <strong>대우를 이용한 대표 증명 · 자연수 \(n\)에 대하여 \(n^2\)이 짝수이면 \(n\)도 짝수이다</strong>
+          <p>가정이 \(n^2\)이고 결론이 \(n\)이므로, 직접 증명하려면 \(n = \sqrt{2k}\)에 근호가 생겨 정수론적 취급이 어렵다. <strong>대우</strong>를 취하자!</p>
+          <ol>
+            <li><strong>[대우 명제 설정]</strong> 자연수 \(n\)에 대하여 「<strong>\(n\)이 홀수이면 \(n^2\)도 홀수이다</strong>」임을 보이면 충분하다.</li>
+            <li><strong>[가정 표현]</strong> \(n\)이 홀수이므로 \(n = 2k - 1\) (\(k\)는 자연수)로 놓을 수 있다.</li>
+            <li><strong>[제곱 전개]</strong> 양변을 제곱하여 정리하면:
+              $$ n^2 = (2k - 1)^2 = 4k^2 - 4k + 1 = 2(2k^2 - 2k) + 1 $$
+            </li>
+            <li><strong>[결론 도출]</strong> \(2k^2 - 2k\)는 정수이므로 \(n^2\)은 \(2 \times (\text{정수}) + 1\) 꼴, 즉 <strong>홀수</strong>이다.</li>
+            <li><strong>[마무리]</strong> 대우 명제가 참이므로 원래 명제 「\(n^2\)이 짝수이면 \(n\)도 짝수이다」도 참이다. \(\blacksquare\)</li>
+          </ol>
+          <p><em>(확장 확인: 「\(n^2\)이 \(3\)의 배수이면 \(n\)도 \(3\)의 배수이다」의 대우는 「\(n\)이 \(3\)의 배수가 아니면 \(n^2\)도 \(3\)의 배수가 아니다」이며, \(n = 3k - 2\)와 \(n = 3k - 1\) 두 경우를 모두 제곱해 \(3(\cdots) + 1\) 꼴임을 보이면 완벽히 증명된다!)</em></p>
+        </div>
+
+        <div class="proof-box">
+          <strong>귀류법의 결정판 · \(\sqrt{2}\)는 무리수이다</strong>
+          <p>'무리수이다'는 '유리수가 아니다'라는 부정적 성질이므로 직접 식으로 쓰기 어렵다. 결론을 부정하여 '유리수'로 두면 기약분수라는 강력한 대수식을 쓸 수 있다!</p>
+          <ol>
+            <li><strong>[결론 부정 가정]</strong> \(\sqrt{2}\)가 무리수가 아니라고, 즉 <strong>유리수라고 가정하자</strong>.
+              그러면 \(\sqrt{2}\)는 기약분수로 나타낼 수 있으므로
+              $$ \sqrt{2} = \frac{p}{q} \quad (p,\; q\text{는 서로소인 자연수}) $$
+              를 만족시키는 두 자연수 \(p, q\)가 존재한다.
+            </li>
+            <li><strong>[양변 제곱]</strong> 양변을 제곱하고 양변에 \(q^2\)을 곱하면:
+              $$ 2 = \frac{p^2}{q^2} \implies p^2 = 2q^2 \quad \cdots\text{ ①} $$
+            </li>
+            <li><strong>[\(p\)가 짝수임을 도출]</strong> ①에서 우변 \(2q^2\)이 짝수이므로 \(p^2\)도 짝수이다.
+              앞선 대우 증명 정리에 의해 <strong>\(p\)도 짝수</strong>이므로, \(p = 2k\) (\(k\)는 자연수)로 놓을 수 있다.
+            </li>
+            <li><strong>[\(q\)도 짝수임을 도출]</strong> \(p = 2k\)를 ①에 대입하면:
+              $$ (2k)^2 = 2q^2 \implies 4k^2 = 2q^2 \implies q^2 = 2k^2 $$
+              따라서 \(q^2\)이 짝수이므로 같은 정리로 <strong>\(q\)도 짝수</strong>이다.
+            </li>
+            <li><strong>[모순 발견 및 결론]</strong> \(p\)와 \(q\)가 모두 짝수이므로 \(2\)를 공약수로 갖는다.
+              이는 1단계에서 <strong>「\(p, q\)는 서로소(공약수가 \(1\)뿐)」</strong>라고 가정한 것에 정면으로 <strong>모순</strong>된다!
+              따라서 처음의 가정("\(\sqrt{2}\)가 유리수")이 거짓이며, <strong>\(\sqrt{2}\)는 무리수</strong>이다. \(\blacksquare\)
+            </li>
+          </ol>
+        </div>
+
+        <div class="example-box">
+          <strong>대표 예제 1-3 · 대우 증명 &amp; 귀류법 실전 서술 연습</strong>
+          <p><strong>[문제 A · 대우 증명]</strong> 두 자연수 \(a, b\)에 대하여 \(ab\)가 짝수이면 \(a\) 또는 \(b\)는 짝수임을 증명하시오.</p>
+          <ul>
+            <li><strong>대우 명제</strong>: 두 자연수 \(a, b\)에 대하여 <strong>\(a\)와 \(b\)가 모두 홀수</strong>이면 \(ab\)도 홀수이다. <em>('또는'의 부정은 '그리고'!)</em></li>
+            <li><strong>증명</strong>: \(a = 2m - 1,\; b = 2n - 1\) (\(m, n\)은 자연수)이라 하면
+              $$ ab = (2m-1)(2n-1) = 4mn - 2m - 2n + 1 = 2(2mn - m - n) + 1 $$
+              이므로 \(ab\)는 홀수이다. 대우가 참이므로 원래 명제도 참이다. \(\blacksquare\)
+            </li>
+          </ul>
+          <p><strong>[문제 B · 귀류법]</strong> \(\sqrt{2}\)가 무리수임을 이용하여 \(1 + 3\sqrt{2}\)가 무리수임을 증명하시오.</p>
+          <ul>
+            <li><strong>결론 부정 가정</strong>: \(1 + 3\sqrt{2}\)가 유리수라고 가정하고 그 값을 유리수 \(r\)이라 하자(\(1 + 3\sqrt{2} = r\)).</li>
+            <li><strong>식 정리</strong>: \(\sqrt{2}\)에 관하여 풀면
+              $$ \sqrt{2} = \frac{r - 1}{3} $$
+            </li>
+            <li><strong>모순 발견</strong>: 유리수는 사칙연산(\(0\)으로 나누기 제외)에 대하여 닫혀 있으므로, \(r\)이 유리수이면 \(\frac{r-1}{3}\)도 <strong>유리수</strong>이다.
+              따라서 좌변 \(\sqrt{2}\)가 유리수가 되어, <strong>\(\sqrt{2}\)가 무리수라는 기지 사실에 모순</strong>된다!
+              그러므로 \(1 + 3\sqrt{2}\)는 무리수이다. \(\blacksquare\)
+            </li>
+          </ul>
+        </div>
+
+        <details class="teacher-note" open>
+          <summary>초임교사 지도 노트 · 명제의 역·대우, '모든/어떤' 부정과 대우·귀류법 지도</summary>
+          <ul>
+            <li><strong>핵심 발문(수업 도입)</strong>:
+              ① "'우리 반 모든 학생이 안경을 썼다'는 말이 거짓임을 증명하려면, 반 친구 30명이 전부 안경을 안 써야 할까요? 최소 몇 명만 데려오면 반박이 끝날까요?" ('모든'의 부정이 '어떤 ~아니다'임을 일상 경험으로 즉각 체감)
+              ② "'정사각형이면 네 변의 길이가 같다'와 '네 변의 길이가 같지 않으면 정사각형이 아니다' 중, 하나만 참이고 다른 하나가 거짓인 도형이 존재할 수 있을까요?" (원명제와 대우의 동치성 직관 자극)
+              ③ "\(\sqrt{2}\)가 끝없는 비순환소수임을 소수점 아래를 끝까지 계산해서 보일 수 있을까요? 평생 계산해도 못 끝낸다면 어떤 역발상을 쓸 수 있을까요?" (귀류법의 필연성 도입)
+            </li>
+            <li><strong>학생 흔한 오개념과 처방</strong>:
+              ① <strong>'모든/어떤' 부정 시 수량사 고정 오류</strong>: "모든 실수 \(x\)에 대하여 \(x^2 &gt; 0\)"의 부정을 "모든 실수 \(x\)에 대하여 \(x^2 \le 0\)"으로 적는 오답률이 압도적으로 높다. 처방으로 부정 기호 \(\sim\)을 문장 맨 앞에 붙인 뒤 <strong>'수량사(\(\forall \leftrightarrow \exists\)) 1번, 뒤 조건(\(p \to \sim p\)) 1번, 총 2곳을 반드시 손가락으로 짚어 뒤집기'</strong> 루틴을 훈련시킨다.
+              ② <strong>대우 증명과 귀류법의 서술 혼동</strong>: 대우 증명인데 마지막에 갑자기 "모순이다"를 쓰거나, 귀류법인데 가정 \(p\)를 부정해 버린다. 처방으로 칠판에 <strong>[대우 = \(\sim q\)만 들고 \(\sim p\) 도착 / 귀류 = \(p\)와 \(\sim q\) 양손에 들고 폭발(!)시키기]</strong> 두 줄 슬로건을 대비시켜 서술형 첫 문장과 마지막 문장의 템플릿을 고정한다.
+              ③ <strong>\(\sqrt{2}\) 귀류법에서 '서로소(기약분수)' 조건 누락</strong>: \(\sqrt{2} = \frac{p}{q}\) (\(p, q\)는 자연수)로만 적으면 \(p, q\)가 둘 다 짝수라는 사실이 모순이 되지 않는다! "분수는 항상 약분 끝낸 <strong>기약분수(서로소)</strong>로 세팅해야 마지막에 '약분이 또 되네?!'라는 모순 폭탄이 터진다"는 스토리텔링으로 핵심 전제를 각인시킨다.
+            </li>
+            <li><strong>직관적 비유·판서 흐름</strong>:
+              <strong>① 교실 반박 게임</strong>('모든 \(\leftrightarrow\) 어떤' + '그리고 \(\leftrightarrow\) 또는' 쌍대표 판서) → <strong>② 벤다이어그램 \(P \subset Q \iff Q^c \subset P^c\) 색칠</strong>로 원명제=대우 동치성 10초 증명 → <strong>③ 역은 동치가 아님</strong>(정사각형 \(\Rightarrow\) 직사각형 반례) 확인 → <strong>④ 대우 증명 시연</strong>(\(n^2\) 짝수 \(\Rightarrow n\) 짝수) → <strong>⑤ 그 결과를 바로 부품(보조정리)으로 끼워 넣어 \(\sqrt{2}\) 귀류법 완성</strong>! 4단계와 5단계를 한 호흡으로 연결하면 학생들이 증명의 연쇄 구조에 깊은 감탄을 느낀다.
+            </li>
+            <li><strong>선수·후속 단원 연계</strong>:
+              중3 제곱근과 무리수(\(\sqrt{2}\)가 유리수가 아님 맛보기), 공통수학1 이차부등식 절대 성립 조건(\(D &lt; 0\))(선수) ↔ 바로 다음 단원 <strong>충분·필요조건</strong>(부정 조건 \(\sim p, \sim q\) 판별 시 대우 변환 필수!), 수열의 귀납적 정의와 수학적 귀납법, 미적분Ⅰ 사잇값 정리·롤의 정리·평균값 정리의 논리적 증명 및 합답형 반례 찾기(후속).
+            </li>
+            <li><strong>수업·평가 주의점</strong>:
+              서술형 평가에서 빈칸 추론(①~⑤ 채우기)으로 먼저 논리 뼈대를 익히게 한 뒤, 전체 서술 문항에서는 <strong>① 대우 명제 정확히 쓰기(또는 결론 부정 가정 + 서로소 명시), ② \(2k-1\) 또는 \(3k-1, 3k-2\) 경우 빠짐없이 전개, ③ 모순 지점 명확히 지목</strong>의 3요소를 채점 루브릭으로 사전 공개하면 서술형 공포를 크게 낮출 수 있다.
+            </li>
+          </ul>
+        </details>
+
+        <!-- ===================================================================== -->
+        <!-- 2022 개정 공통수학2 보강 단원 2: 충분조건과 필요조건 -->
+        <!-- ===================================================================== -->
+        <h1>충분조건과 필요조건</h1>
+
+        <div class="simple-box">
+          <span class="prereq-title">단원 학습 목표 및 성취기준 · <var>10공수2-02-06</var></span>
+          <ul>
+            <li>명제 \(p \to q\)가 참일 때 기호 \(p \Rightarrow q\)와 진리집합의 포함 관계 \(P \subset Q\)를 정확히 대응시킨다.</li>
+            <li>두 조건 \(p, q\) 사이의 관계를 <strong>충분조건</strong>, <strong>필요조건</strong>, <strong>필요충분조건(동치)</strong>으로 판별하고 반례를 제시한다.</li>
+            <li>주어가 뒤바뀐 문장, 수 체계(실수/복소수) 전제, 부정 조건(\(\sim p, \sim q\)), 수직선 경계 등호(\(\circ\) vs \(\bullet\)) 등 실전 최다 감점 함정을 완벽히 격파한다.</li>
+          </ul>
+        </div>
+
+        <p>
+          수학과 과학, 그리고 일상 논리에서 "이 조건만 있으면 충분하다"와 "최소한 이 조건은 반드시 필요하다"는 완전히 다른 방향의 논리 관계입니다.
+          예를 들어 <strong>「정사각형이면 직사각형이다」</strong>는 참이지만 그 역은 거짓입니다.
+          어떤 도형이 직사각형임을 보장하려면 정사각형이라는 사실만으로 <strong>충분</strong>하지만(충분조건), 반대로 정사각형이 되려면 일단 직사각형이라는 자격을 갖추는 것이 <strong>반드시 필요</strong>합니다(필요조건).
+          이처럼 참인 명제 \(p \Rightarrow q\)의 양쪽 조건에 붙이는 정확한 논리적 역할 이름이 바로 <strong>충분조건</strong>과 <strong>필요조건</strong>입니다.
+        </p>
+
+        <h2>\(p \Rightarrow q\)와 진리집합 \(P \subset Q\)의 완벽 대응</h2>
+
+        <div class="formula-box">
+          <strong>충분조건 · 필요조건 · 필요충분조건의 정의와 진리집합 동치 표현</strong>
+          전체집합 \(U\)에서 두 조건 \(p, q\)의 진리집합을 각각 \(P, Q\)라 할 때:
+          <ol>
+            <li><strong>\(p \Rightarrow q\) (참) \(\;\Longleftrightarrow\; P \subset Q\)</strong>
+              <ul>
+                <li><strong>\(p\)는 \(q\)이기 위한 충분조건</strong> (sufficient condition: \(p\)만 만족하면 \(q\)가 되기에 충분하다!)</li>
+                <li><strong>\(q\)는 \(p\)이기 위한 필요조건</strong> (necessary condition: \(p\)가 되려면 \(q\)가 반드시 필요하다!)</li>
+              </ul>
+            </li>
+            <li><strong>\(p \Leftrightarrow q\) (\(p \Rightarrow q\)이고 \(q \Rightarrow p\)) \(\;\Longleftrightarrow\; P = Q\)</strong>
+              <ul>
+                <li><strong>\(p\)는 \(q\)이기 위한 필요충분조건</strong> (necessary and sufficient condition, 동치, iff)</li>
+                <li>동시에 <strong>\(q\)도 \(p\)이기 위한 필요충분조건</strong>이다.</li>
+              </ul>
+            </li>
+            <li><strong>\(p \nRightarrow q\)이고 \(q \nRightarrow p\) \(\;\Longleftrightarrow\; P \not\subset Q\)이고 \(Q \not\subset P\)</strong>
+              <ul>
+                <li><strong>충분조건도 필요조건도 아니다</strong> (두 방향 모두 반례가 존재: \(P - Q \neq \varnothing,\; Q - P \neq \varnothing\)).</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <p>
+          용어가 헷갈릴 때는 <strong>「화살표의 방향」</strong>과 <strong>「진리집합의 크기(포함 관계)」</strong>를 동시에 연결해 기억하면 절대 흔들리지 않습니다.
+          화살표를 <strong>쏘는 쪽(작은 집합 \(P\))이 충분조건</strong>이고, 화살표를 <strong>맞는 쪽(큰 집합 \(Q\))이 필요조건</strong>입니다.
+          서울시민(\(P\)) \(\subset\) 대한민국 국민(\(Q\)) 비유로 검증해 봅시다.
+          서울시민(\(p\))이라는 사실은 한국인(\(q\))임을 보장하기에 <em>충분</em>하므로 \(p\)는 충분조건이고, 서울시민(\(p\))이 되려면 일단 한국인(\(q\)) 울타리 안에 들어와 있는 것이 <em>필수(필요)</em>하므로 \(q\)는 필요조건입니다!
+        </p>
+
+        <div class="img-box">
+          <svg viewBox="0 0 700 296" width="700" height="296" role="img" aria-label="충분조건, 필요조건, 필요충분조건의 화살표와 진리집합 포함관계 시각화">
+            <rect x="0" y="0" width="700" height="296" fill="#ffffff" />
+            <text x="20" y="26" font-size="14" font-weight="700" fill="#222222">충분조건 · 필요조건 · 필요충분조건: 화살표와 진리집합 포함관계 통합 도식</text>
+
+            <defs>
+              <marker id="arr-cond-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0" />
+              </marker>
+              <marker id="arr-cond-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a" />
+              </marker>
+            </defs>
+
+            <!-- Card 1: Sufficient / Necessary -->
+            <rect x="18" y="42" width="224" height="242" rx="8" fill="#f8fafc" stroke="#2b6cb0" stroke-width="1.6" />
+            <text x="130" y="63" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">① 충분조건 / 필요조건</text>
+            <text x="130" y="83" font-size="13" font-weight="700" text-anchor="middle" fill="#1d4ed8">p ⇒ q   <tspan fill="#c53030">(q ⇏ p)</tspan></text>
+            <text x="130" y="100" font-size="11.5" text-anchor="middle" fill="#475569">진리집합: <tspan font-weight="700" fill="#1e3a8a">P ⊂ Q</tspan> (P ≠ Q)</text>
+
+            <!-- Concentric Venn P subset Q -->
+            <circle cx="130" cy="166" r="54" fill="#e0f2fe" stroke="#2b6cb0" stroke-width="2" />
+            <circle cx="114" cy="172" r="27" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2" />
+            <text x="114" y="177" font-size="14" font-weight="700" text-anchor="middle" fill="#1e3a8a">P</text>
+            <text x="158" y="138" font-size="13" font-weight="700" text-anchor="middle" fill="#1e4e8c">Q</text>
+            <!-- Counterexample dot in Q - P -->
+            <circle cx="164" cy="174" r="3.5" fill="#c53030" />
+            <text x="164" y="191" font-size="10" font-weight="700" text-anchor="middle" fill="#c53030">역의 반례</text>
+
+            <text x="130" y="240" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">p는 q이기 위한 충분조건 (작은 집합)</text>
+            <text x="130" y="257" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">q는 p이기 위한 필요조건 (큰 집합)</text>
+            <text x="130" y="274" font-size="10.5" text-anchor="middle" fill="#64748b">예: 정사각형(P) ⊂ 직사각형(Q)</text>
+
+            <!-- Card 2: Necessary and Sufficient (iff) -->
+            <rect x="252" y="42" width="210" height="242" rx="8" fill="#f8fafc" stroke="#2f855a" stroke-width="1.6" />
+            <text x="357" y="63" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">② 필요충분조건 (동치)</text>
+            <text x="357" y="83" font-size="13.5" font-weight="700" text-anchor="middle" fill="#166534">p ⇔ q</text>
+            <text x="357" y="100" font-size="11.5" text-anchor="middle" fill="#475569">진리집합: <tspan font-weight="700" fill="#166534">P = Q</tspan></text>
+
+            <!-- Coincident circle P = Q -->
+            <circle cx="357" cy="166" r="48" fill="#dcfce7" stroke="#2f855a" stroke-width="2.4" />
+            <circle cx="357" cy="166" r="42" fill="none" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5,3" />
+            <text x="357" y="171" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">P = Q</text>
+
+            <text x="357" y="240" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">양방향 화살표 모두 참!</text>
+            <text x="357" y="257" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">서로 필요충분조건 (논리 동치)</text>
+            <text x="357" y="274" font-size="10.5" text-anchor="middle" fill="#64748b">예: x = 2 ⇔ 2x = 4</text>
+
+            <!-- Card 3: Neither -->
+            <rect x="472" y="42" width="210" height="242" rx="8" fill="#f8fafc" stroke="#c53030" stroke-width="1.6" />
+            <text x="577" y="63" font-size="12.5" font-weight="700" text-anchor="middle" fill="#9b2c2c">③ 아무 조건도 아님</text>
+            <text x="577" y="83" font-size="13" font-weight="700" text-anchor="middle" fill="#c53030">p ⇏ q   이고   q ⇏ p</text>
+            <text x="577" y="100" font-size="11.5" text-anchor="middle" fill="#475569">진리집합: <tspan font-weight="700" fill="#c53030">P ⊄ Q, Q ⊄ P</tspan></text>
+
+            <!-- Overlapping circles P and Q -->
+            <circle cx="549" cy="166" r="42" fill="rgba(43,108,176,0.14)" stroke="#2b6cb0" stroke-width="1.8" />
+            <circle cx="605" cy="166" r="42" fill="rgba(197,48,48,0.12)" stroke="#c53030" stroke-width="1.8" />
+            <text x="530" y="156" font-size="13" font-weight="700" text-anchor="middle" fill="#1e4e8c">P</text>
+            <text x="624" y="156" font-size="13" font-weight="700" text-anchor="middle" fill="#c53030">Q</text>
+            <circle cx="530" cy="176" r="3.5" fill="#c53030" />
+            <circle cx="624" cy="176" r="3.5" fill="#c53030" />
+            <text x="577" y="220" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c53030">양쪽 차집합에 모두 반례 존재</text>
+
+            <text x="577" y="240" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9b2c2c">충분조건도 필요조건도 아님</text>
+            <text x="577" y="257" font-size="11" text-anchor="middle" fill="#64748b">어느 한쪽이 다른 쪽을 품지 못함</text>
+            <text x="577" y="274" font-size="10.5" text-anchor="middle" fill="#64748b">예: x &gt; 0  vs  x &lt; 5</text>
+          </svg>
+          <div class="caption">충분·필요·필요충분조건의 3가지 위상: 조건을 판별할 때 직관에만 기대지 말고 진리집합 \(P, Q\)의 포함 관계(작은 원 \(\subset\) 큰 원)를 그려 보면 100% 정확하게 결정된다.</div>
+        </div>
+
+        <h2>확실한 3단계 판별 루틴과 빈출 함정 완벽 분석</h2>
+        <p>
+          내신과 모의고사에서 충분·필요조건 문항의 오답은 개념 부족보다 <strong>'문장 어순 착각'</strong>과 <strong>'숨겨진 수 체계·0·경계 등호 함정'</strong>에서 발생합니다.
+          아래의 <strong>3단계 판별 루틴</strong>을 기계처럼 적용하면 어떤 변형 문항에도 흔들리지 않습니다.
+        </p>
+
+        <ol>
+          <li><strong>1단계 · 주어(\(S\))와 기준(\(O\)) 먼저 밑줄 긋기</strong>: 문장 형태가 「\(p\)는 \(q\)이기 위한 ~조건」이든 「\(q\)이기 위한 \(p\)의 조건」이든, <strong>조사 '은/는/이/가'가 붙은 조건이 주인공(주어 \(S\))</strong>이고 <strong>'~이기 위한' 앞의 조건이 기준(\(O\))</strong>이다!</li>
+          <li><strong>2단계 · 양방향 진위(\(S \to O\), \(O \to S\))를 진리집합으로 검사</strong>:
+            <ul>
+              <li>\(S \Rightarrow O\)만 참(\(S \subsetneq O\)): <strong>충분조건</strong> (필요조건은 아님)</li>
+              <li>\(O \Rightarrow S\)만 참(\(O \subsetneq S\)): <strong>필요조건</strong> (충분조건은 아님)</li>
+              <li>\(S \Leftrightarrow O\) 둘 다 참(\(S = O\)): <strong>필요충분조건</strong></li>
+              <li>둘 다 거짓: <strong>충분조건도 필요조건도 아니다</strong></li>
+            </ul>
+          </li>
+          <li><strong>3단계 · 거짓으로 판정한 방향에 구체적 반례 1개 직접 대입</strong>: 반례(\(0\), 음수, 같은 수, 복소수 등)를 직접 확인하지 않으면 함정에 걸리기 쉽다!</li>
+        </ol>
+
+        <table class="striped all-td-left">
+          <caption>내신·수능 빈출 조건 10쌍 충분·필요·필요충분 판별표 (단, 문자는 실수)</caption>
+          <thead>
+            <tr>
+              <th>주어 조건 \(p\)</th>
+              <th>기준 조건 \(q\)</th>
+              <th>\(p \to q\)</th>
+              <th>\(q \to p\)</th>
+              <th>\(p\)는 \(q\)이기 위한</th>
+              <th>핵심 근거 / 거짓 방향 반례</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\(x = 2\)</td>
+              <td>\(x^2 = 4\)</td>
+              <td><strong>참</strong></td>
+              <td>거짓</td>
+              <td><strong>충분조건</strong></td>
+              <td>\(\{2\} \subset \{-2, 2\}\), 역의 반례 \(x = -2\)</td>
+            </tr>
+            <tr>
+              <td>\(xy = 0\)</td>
+              <td>\(x^2 + y^2 = 0\)</td>
+              <td>거짓</td>
+              <td><strong>참</strong></td>
+              <td><strong>필요조건</strong></td>
+              <td>\(p\): \(x=0\) 또는 \(y=0\), \(q\): \(x=0\) 그리고 \(y=0\). 반례 \((0, 1)\)</td>
+            </tr>
+            <tr>
+              <td>\(|x| + |y| = 0\)</td>
+              <td>\(x^2 + y^2 = 0\)</td>
+              <td><strong>참</strong></td>
+              <td><strong>참</strong></td>
+              <td><strong>필요충분조건</strong></td>
+              <td>실수 범위에서 둘 다 \(x = y = 0\)과 동치!</td>
+            </tr>
+            <tr>
+              <td>\(ac = bc\)</td>
+              <td>\(a = b\)</td>
+              <td>거짓</td>
+              <td><strong>참</strong></td>
+              <td><strong>필요조건</strong></td>
+              <td>\(ac = bc \iff c(a-b)=0 \iff a=b\) 또는 \(c=0\). 반례 \(a=1, b=2, c=0\)</td>
+            </tr>
+            <tr>
+              <td>\(x &gt; 0\) 이고 \(y &gt; 0\)</td>
+              <td>\(xy &gt; 0\)</td>
+              <td><strong>참</strong></td>
+              <td>거짓</td>
+              <td><strong>충분조건</strong></td>
+              <td>\(xy &gt; 0\)은 둘 다 음수일 때도 성립! 역의 반례 \(x=-1, y=-2\)</td>
+            </tr>
+            <tr>
+              <td>\(x + y &gt; 0\) 이고 \(xy &gt; 0\)</td>
+              <td>\(x &gt; 0\) 이고 \(y &gt; 0\)</td>
+              <td><strong>참</strong></td>
+              <td><strong>참</strong></td>
+              <td><strong>필요충분조건</strong></td>
+              <td>곱이 양수(동부호) + 합이 양수 \(\iff\) 둘 다 양수!</td>
+            </tr>
+            <tr>
+              <td>\(|a + b| = |a| + |b|\)</td>
+              <td>\(ab &gt; 0\)</td>
+              <td>거짓</td>
+              <td><strong>참</strong></td>
+              <td><strong>필요조건</strong></td>
+              <td>\(|a+b|=|a|+|b| \iff ab \ge 0\)! 반례 \(a = 0, b = 1\) (등호 \(0\) 함정!)</td>
+            </tr>
+            <tr>
+              <td>\(a &gt; b\)</td>
+              <td>\(a^2 &gt; b^2\)</td>
+              <td>거짓</td>
+              <td>거짓</td>
+              <td><strong>아무 조건도 아님</strong></td>
+              <td>\(p \to q\) 반례 \(a=1, b=-2\); \(q \to p\) 반례 \(a=-3, b=2\)</td>
+            </tr>
+            <tr>
+              <td>\(A \cup B = B\)</td>
+              <td>\(A \cap B = A\)</td>
+              <td><strong>참</strong></td>
+              <td><strong>참</strong></td>
+              <td><strong>필요충분조건</strong></td>
+              <td>둘 다 \(A \subset B\)와 동치! (\(A - B = \varnothing,\; B^c \subset A^c\)도 동치)</td>
+            </tr>
+            <tr>
+              <td>사각형 ABCD는 정사각형</td>
+              <td>두 대각선이 서로 수직이등분</td>
+              <td><strong>참</strong></td>
+              <td>거짓</td>
+              <td><strong>충분조건</strong></td>
+              <td>두 대각선이 수직이등분인 사각형은 <strong>마름모</strong>! (정사각형 \(\subset\) 마름모)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="warn-box">
+          <strong>내신·수능 5대 헷갈리는 함정 주의보!</strong>
+          <ol>
+            <li><strong>주어 뒤집기 함정</strong>: 「\(q\)는 \(p\)이기 위한 ~조건」처럼 알파벳 순서를 비틀어 묻는 경우가 절반 이상이다. 습관적으로 왼쪽을 \(p\)로 읽지 말고 반드시 <strong>주어('~은/는')를 왼쪽에 세워</strong> 화살표를 그려라!</li>
+            <li><strong>수 체계 전제 함정 (실수 vs 복소수)</strong>: \(a^2 + b^2 = 0 \iff a = b = 0\)은 오직 <strong>\(a, b\)가 실수</strong>일 때만 필요충분조건이다. 복소수 범위에서는 \(a = 1,\; b = i\)일 때 \(1^2 + i^2 = 0\)이므로 필요조건으로 바뀐다!</li>
+            <li><strong>\(0\)의 등호 함정</strong>: \(|a + b| = |a| + |b|\)의 필요충분조건은 \(ab &gt; 0\)이 아니라 <strong>\(ab \ge 0\)</strong>이다. 마찬가지로 \(|a + b| = |a - b|\)의 필요충분조건은 양변을 제곱해 얻는 <strong>\(ab = 0\)</strong> (\(a = 0\) 또는 \(b = 0\))이다!</li>
+            <li><strong>부정 조건(\(\sim p, \sim q\)) 함정</strong>: 「\(\sim p\)는 \(\sim q\)이기 위한 필요조건이다」가 나오면 당황하지 말고 화살표로 적은 뒤 <strong>즉시 대우</strong>를 취한다:
+              $$ \sim q \Rightarrow \sim p \;\Longleftrightarrow\; \text{(대우!) }\; p \Rightarrow q \;\Longleftrightarrow\; P \subset Q $$
+            </li>
+            <li><strong>부등식 진리집합 경계 등호(\(\circ\) vs \(\bullet\))와 공집합(\(P = \varnothing\)) 함정</strong>: 미지수가 포함된 부등식 충분·필요조건 문제에서는 반드시 <strong>Case 1: \(P = \varnothing\)</strong>을 먼저 체크하고, 경계점이 겹칠 때는 아래 도식의 4가지 판정법을 적용해야 한다!</li>
+          </ol>
+        </div>
+
+        <div class="img-box">
+          <svg viewBox="0 0 700 264" width="700" height="264" role="img" aria-label="수직선 위 진리집합 포함관계 P subset Q의 경계 등호 4가지 판정법">
+            <rect x="0" y="0" width="700" height="264" fill="#ffffff" />
+            <text x="20" y="25" font-size="14" font-weight="700" fill="#222222">수직선 포함관계 P ⊂ Q 경계 등호(=) 4가지 판정표 (a = c 순간 대입법)</text>
+
+            <!-- Box 1: Top-Left (○ ⊂ ○) -->
+            <rect x="18" y="40" width="324" height="98" rx="7" fill="#f8fafc" stroke="#2f855a" stroke-width="1.5" />
+            <text x="32" y="60" font-size="12" font-weight="700" fill="#166534">① 열린 점 ⊂ 열린 점  (○ ⊂ ○)</text>
+            <rect x="234" y="46" width="96" height="20" rx="10" fill="#dcfce7" stroke="#2f855a" stroke-width="1" />
+            <text x="282" y="60" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a = c 가능 (O)</text>
+            <!-- Number line 1 -->
+            <line x1="34" y1="112" x2="326" y2="112" stroke="#475569" stroke-width="1.6" />
+            <!-- Q outer (green) -->
+            <polyline points="98,112 98,74 316,74" fill="none" stroke="#2f855a" stroke-width="2.2" />
+            <!-- P inner (blue) -->
+            <polyline points="146,112 146,90 316,90" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+            <circle cx="98" cy="112" r="4.5" fill="#ffffff" stroke="#2f855a" stroke-width="2" />
+            <circle cx="146" cy="112" r="4.5" fill="#ffffff" stroke="#2b6cb0" stroke-width="2" />
+            <text x="98" y="130" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">c</text>
+            <text x="146" y="130" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">a</text>
+            <text x="166" y="85" font-size="10.5" font-weight="700" fill="#166534">Q: x &gt; c</text>
+            <text x="166" y="104" font-size="10.5" font-weight="700" fill="#1d4ed8">P: x &gt; a  ⇒  c ≤ a</text>
+
+            <!-- Box 2: Top-Right (○ ⊂ ●) -->
+            <rect x="358" y="40" width="324" height="98" rx="7" fill="#f8fafc" stroke="#2f855a" stroke-width="1.5" />
+            <text x="372" y="60" font-size="12" font-weight="700" fill="#166534">② 열린 점 ⊂ 닫힌 점  (○ ⊂ ●)</text>
+            <rect x="574" y="46" width="96" height="20" rx="10" fill="#dcfce7" stroke="#2f855a" stroke-width="1" />
+            <text x="622" y="60" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a = c 가능 (O)</text>
+            <!-- Number line 2 -->
+            <line x1="374" y1="112" x2="666" y2="112" stroke="#475569" stroke-width="1.6" />
+            <polyline points="438,112 438,74 656,74" fill="none" stroke="#2f855a" stroke-width="2.2" />
+            <polyline points="486,112 486,90 656,90" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+            <circle cx="438" cy="112" r="4.5" fill="#2f855a" stroke="#2f855a" stroke-width="2" />
+            <circle cx="486" cy="112" r="4.5" fill="#ffffff" stroke="#2b6cb0" stroke-width="2" />
+            <text x="438" y="130" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">c</text>
+            <text x="486" y="130" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">a</text>
+            <text x="506" y="85" font-size="10.5" font-weight="700" fill="#166534">Q: x ≥ c</text>
+            <text x="506" y="104" font-size="10.5" font-weight="700" fill="#1d4ed8">P: x &gt; a  ⇒  c ≤ a</text>
+
+            <!-- Box 3: Bottom-Left (● ⊂ ●) -->
+            <rect x="18" y="150" width="324" height="98" rx="7" fill="#f8fafc" stroke="#2f855a" stroke-width="1.5" />
+            <text x="32" y="170" font-size="12" font-weight="700" fill="#166534">③ 닫힌 점 ⊂ 닫힌 점  (● ⊂ ●)</text>
+            <rect x="234" y="156" width="96" height="20" rx="10" fill="#dcfce7" stroke="#2f855a" stroke-width="1" />
+            <text x="282" y="170" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a = c 가능 (O)</text>
+            <!-- Number line 3 -->
+            <line x1="34" y1="222" x2="326" y2="222" stroke="#475569" stroke-width="1.6" />
+            <polyline points="98,222 98,184 316,184" fill="none" stroke="#2f855a" stroke-width="2.2" />
+            <polyline points="146,222 146,200 316,200" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+            <circle cx="98" cy="222" r="4.5" fill="#2f855a" stroke="#2f855a" stroke-width="2" />
+            <circle cx="146" cy="222" r="4.5" fill="#2b6cb0" stroke="#2b6cb0" stroke-width="2" />
+            <text x="98" y="240" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">c</text>
+            <text x="146" y="240" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">a</text>
+            <text x="166" y="195" font-size="10.5" font-weight="700" fill="#166534">Q: x ≥ c</text>
+            <text x="166" y="214" font-size="10.5" font-weight="700" fill="#1d4ed8">P: x ≥ a  ⇒  c ≤ a</text>
+
+            <!-- Box 4: Bottom-Right (● ⊂ ○ — FORBIDDEN!) -->
+            <rect x="358" y="150" width="324" height="98" rx="7" fill="#fef2f2" stroke="#c53030" stroke-width="2" />
+            <text x="372" y="170" font-size="12" font-weight="700" fill="#9b2c2c">④ 닫힌 점 ⊂ 열린 점  (● ⊂ ○)</text>
+            <rect x="556" y="156" width="116" height="20" rx="10" fill="#fee2e2" stroke="#c53030" stroke-width="1.2" />
+            <text x="614" y="170" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c53030">등호 불가 (X)!</text>
+            <!-- Number line 4 -->
+            <line x1="374" y1="222" x2="666" y2="222" stroke="#475569" stroke-width="1.6" />
+            <polyline points="438,222 438,184 656,184" fill="none" stroke="#c53030" stroke-width="2.2" />
+            <polyline points="486,222 486,200 656,200" fill="none" stroke="#2b6cb0" stroke-width="2.2" />
+            <circle cx="438" cy="222" r="4.5" fill="#ffffff" stroke="#c53030" stroke-width="2.2" />
+            <circle cx="486" cy="222" r="4.5" fill="#2b6cb0" stroke="#2b6cb0" stroke-width="2" />
+            <text x="438" y="240" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">c</text>
+            <text x="486" y="240" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">a</text>
+            <text x="504" y="195" font-size="10.5" font-weight="700" fill="#c53030">Q: x &gt; c (c 없음!)</text>
+            <text x="504" y="214" font-size="10.5" font-weight="700" fill="#9b2c2c">P: x ≥ a ⇒ <tspan fill="#c53030">c &lt; a (등호 X!)</tspan></text>
+          </svg>
+          <div class="caption">수직선 경계 등호 판정의 절대 규칙: 4가지 조합 중 오직 <strong>「안쪽이 닫힌 점(\(\bullet\))이고 바깥쪽이 열린 점(\(\circ\))」</strong>인 4번 경우만 경계가 겹치는 순간 \(P\)의 원소가 \(Q\) 밖으로 삐져나오므로 등호를 빼야 한다!</div>
+        </div>
+
+        <div class="example-box">
+          <strong>대표 예제 2-1 · 헷갈리는 충분·필요조건 함정 4문항 정밀 판별</strong>
+          <p>두 실수 \(a, b\)에 대하여 조건 \(p\)가 조건 \(q\)이기 위한 무슨 조건인지 판별하시오.</p>
+          <ol>
+            <li><strong>[문항 A]</strong> \(p : |a + b| = |a - b|,\quad q : ab = 0\)
+              <ul>
+                <li>양변이 모두 \(0\) 이상이므로 제곱하여 동치 변형:
+                  $$ |a + b|^2 = |a - b|^2 \iff a^2 + 2ab + b^2 = a^2 - 2ab + b^2 \iff 4ab = 0 \iff ab = 0 $$
+                </li>
+                <li>진리집합이 완전히 일치(\(P = Q\))하므로 <strong>필요충분조건</strong>!</li>
+              </ul>
+            </li>
+            <li><strong>[문항 B]</strong> \(p : a &gt; b,\quad q : a^3 &gt; b^3\)
+              <ul>
+                <li>\(a^3 - b^3 = (a - b)(a^2 + ab + b^2)\). 여기서 \(a^2 + ab + b^2 = \left(a + \frac{b}{2}\right)^2 + \frac{3}{4}b^2 \ge 0\)이고, \(a \neq b\)이면 항상 양수!</li>
+                <li>따라서 \(a^3 - b^3 &gt; 0 \iff a - b &gt; 0\) (실수 세제곱 함수 \(y = x^3\)은 엄격 증가!). 그러므로 <strong>필요충분조건</strong>! <em>(\(a^2 &gt; b^2\)과 혼동 주의!)</em></li>
+              </ul>
+            </li>
+            <li><strong>[문항 C — 주어 뒤집기 + 대우]</strong> \(p : x^2 - 3x + 2 \neq 0,\quad q : x \neq 2\)일 때, <strong>\(q\)는 \(p\)이기 위한</strong> 무슨 조건인가?
+              <ul>
+                <li><strong>주어 확인</strong>: 주인공은 \(q\)! 즉 \(q \to p\)와 \(p \to q\)를 따진다.</li>
+                <li>\(\neq\)가 불편하므로 <strong>대우</strong>로 진리집합 비교: \(\sim p : x \in \{1, 2\}\), \(\sim q : x \in \{2\}\).</li>
+                <li>\(\sim q \Rightarrow \sim p\)는 참(\(\{2\} \subset \{1, 2\}\))이므로 대우인 <strong>\(p \Rightarrow q\)가 참</strong>! 역 \(q \Rightarrow p\)는 \(x = 1\)이 반례로 거짓.</li>
+                <li>따라서 \(q\)는 화살표를 맞는 쪽이므로 \(q\)는 \(p\)이기 위한 <strong>필요조건</strong>(충분조건은 아님)!</li>
+              </ul>
+            </li>
+            <li><strong>[문항 D — 삼단논법 사슬]</strong> 네 조건 \(p, q, r, s\)에 대하여 \(p\)는 \(q\)이기 위한 충분조건, \(\sim s\)는 \(\sim q\)이기 위한 충분조건, \(r\)은 \(s\)이기 위한 필요조건일 때, \(p\)는 \(r\)이기 위한 무슨 조건인가?
+              <ul>
+                <li>화살표 번역: ① \(p \Rightarrow q\), ② \(\sim s \Rightarrow \sim q \iff\) (대우!) \(q \Rightarrow s\), ③ \(s \Rightarrow r\).</li>
+                <li>연쇄 결합: \(p \Rightarrow q \Rightarrow s \Rightarrow r\), 즉 \(p \Rightarrow r\)이 항상 참! 따라서 \(p\)는 \(r\)이기 위한 <strong>충분조건</strong>이다.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="example-box">
+          <strong>대표 예제 2-2 · 부등식 진리집합 충분조건 (경계 등호 + 공집합 케이스!)</strong>
+          <p><strong>[문제]</strong> 두 조건 \(p : k + 1 \le x \le 2k - 3\)과 \(q : -2 &lt; x &lt; 9\)에 대하여, \(p\)가 \(q\)이기 위한 <strong>충분조건</strong>이 되도록 하는 실수 \(k\)의 값의 범위를 구하시오.</p>
+          <ol>
+            <li><strong>진리집합 번역</strong>: \(p \Rightarrow q \iff P \subset Q\). 여기서 \(P = \{x \mid k+1 \le x \le 2k-3\}\), \(Q = \{x \mid -2 &lt; x &lt; 9\}\).</li>
+            <li><strong>Case 1 · \(P = \varnothing\)인 경우 (절대 누락 금지!)</strong>:
+              공집합은 모든 집합의 부분집합(\(\varnothing \subset Q\))이므로 \(P\)가 비어 있으면 조건이 무조건 성립한다!
+              $$ k + 1 &gt; 2k - 3 \implies \mathbf{k &lt; 4} $$
+            </li>
+            <li><strong>Case 2 · \(P \neq \varnothing\)인 경우 (\(k + 1 \le 2k - 3 \iff k \ge 4\))</strong>:
+              수직선에서 닫힌 구간 \(P\)가 열린 구간 \(Q\) 안에 쏙 들어가야 한다.
+              양쪽 끝점 모두 <strong>닫힌 점(\(\bullet\)) \(\subset\) 열린 점(\(\circ\))</strong>이므로 <strong>등호 불가!</strong>
+              $$ -2 &lt; k + 1 \quad\text{이고}\quad 2k - 3 &lt; 9 $$
+              $$ \implies -3 &lt; k \quad\text{이고}\quad k &lt; 6 $$
+              \(k \ge 4\)와 연립하면 \(\mathbf{4 \le k &lt; 6}\).
+            </li>
+            <li><strong>최종 합집합 (Case 1 \(\cup\) Case 2)</strong>:
+              \((k &lt; 4) \cup (4 \le k &lt; 6) \implies \mathbf{k &lt; 6}\)!
+              <em>(만약 Case 1인 공집합을 놓쳤다면 \(4 \le k &lt; 6\)으로 오답이 되어 버린다!)</em>
+            </li>
+          </ol>
+        </div>
+
+        <details class="teacher-note" open>
+          <summary>초임교사 지도 노트 · 충분·필요조건 언어 함정 격파와 수직선 경계 지도</summary>
+          <ul>
+            <li><strong>핵심 발문(수업 도입)</strong>:
+              ① "운전면허증을 따기 위해 '만 18세 이상'인 것은 충분조건일까요, 필요조건일까요? 만 18세만 넘으면 자동으로 면허증이 나오나요, 아니면 시험을 보기 위한 최소한의 필수 자격인가요?" (일상 언어로 충분과 필요의 의미 본능적 분리)
+              ② "명제 '\(p \Rightarrow q\)'를 칠판에 써 놓고, 'p는 q이기 위한 충분조건'과 'q는 p이기 위한 필요조건' 두 문장이 사실 똑같은 그림(\(P \subset Q\))을 주어만 바꿔서 읽은 것임을 확인해 볼까요?" (주어 도치에 흔들리지 않는 시각적 앵커 구축)
+              ③ "부등식 \(a \le x \le b\)가 \(-2 &lt; x &lt; 9\)의 부분집합이 되려면 \(a\)가 \(-2\)와 같아도 될까요? 만약 \(a &gt; b\)라서 집합이 텅 비어 버리면(\(\varnothing\)) 부분집합이 될까요?" (공집합과 경계 등호 두 가지 킬러 함정 동시 자극)
+            </li>
+            <li><strong>학생 흔한 오개념과 처방</strong>:
+              ① <strong>'총을 쏘면 충분(피 흘리면 필요)' 암기법의 부작용</strong>: 기계적 구호만 외운 학생은 문장 주어가 \(q\)로 바뀌거나 "q이기 위한 충분조건은 p이다" 같은 변형 어순에서 50% 확률로 거꾸로 답한다. 처방으로 항상 <strong>[주어('~은/는')를 왼쪽, '~이기 위한'을 오른쪽에 배치]</strong>하는 '주어 좌측 정렬 습관'을 1단계로 강제하고, 그 위에서 \(P \subset Q\) 포함 관계를 확인하게 한다.
+              ② <strong>\(P = \varnothing\) 케이스 상습 누락</strong>: 예제 2-2처럼 양 끝점이 모두 미지수 \(k\)로 표현된 부등식에서 학생 10명 중 8명이 \(k \ge 4\) 조건과 \(P = \varnothing\)(\(k &lt; 4\))을 빠뜨린다. 처방으로 시험지 여백에 <strong>"미지수 부등식 \(P \subset Q\) = ① \(P = \varnothing\) 먼저! ② \(P \neq \varnothing\) 수직선!"</strong>을 공식처럼 2줄 프레임으로 고정시킨다.
+              ③ <strong>\(|a+b|=|a|+|b|\)와 \(ab &gt; 0\)을 필요충분으로 착각</strong>: "둘 다 부호가 같을 때잖아요!"라고 대답하며 \(0\)을 빼먹는다. 판서에 \(a=0, b=3\)을 대입해 \(|0+3| = |0|+|3|\)이 참임을 보여 주고, "실수 부등식 반례 체크리스트 1순위 = <strong>\(0\), 음수, 같은 수</strong>"를 항상 대입하도록 훈련한다.
+            </li>
+            <li><strong>직관적 비유·판서 흐름</strong>:
+              <strong>① 일상 비유(서울시민 \(\subset\) 한국인 / 정사각형 \(\subset\) 직사각형)</strong> → <strong>② 3칸 위상도(충분·필요 / 필요충분 / 아무것도 아님)</strong> → <strong>③ 빈출 10쌍 스피드 O/X 퀴즈</strong>(특히 \(ac=bc\), \(xy=0\), \(|a+b|=|a|+|b|\) 집중 공략) → <strong>④ 수직선 경계 등호 4칸 판정표</strong>(\(\bullet \subset \circ\)만 빨간 X!) → <strong>⑤ 삼단논법 화살표 지도 그리기</strong> 순으로 전개하면 한 차시에 개념과 실전 함정이 완벽히 정리된다.
+            </li>
+            <li><strong>선수·후속 단원 연계</strong>:
+              중2 사각형의 성질과 포함 관계, 공통수학1 이차방정식·이차부등식·복소수(선수) ↔ 바로 다음 단원 <strong>절대부등식</strong>(등호 성립의 필요충분조건), 공통수학2 함수의 일대일대응과 역함수 존재의 필요충분조건, 미적분Ⅰ의 <strong>'미분가능 \(\Rightarrow\) 연속'(충분조건)</strong> 및 <strong>'미분가능 함수가 \(x=a\)에서 극값 \(\Rightarrow f'(a)=0\)'(필요조건)</strong>(후속·수능 직결!).
+            </li>
+            <li><strong>수업·평가 주의점</strong>:
+              객관식 5지선다로만 평가하면 찍기 정답률이 높아 이해도를 판별하기 어렵다. 수행평가나 서술형에서는 반드시 <strong>"주어진 조건이 충분·필요·필요충분 중 무엇인지 쓰고, 진리집합의 포함 관계와 거짓인 방향의 구체적 반례 1개를 명시하시오"</strong>로 출제해야 진짜 논리력을 측정할 수 있다.
+            </li>
+          </ul>
+        </details>
+
+        <!-- ===================================================================== -->
+        <!-- 2022 개정 공통수학2 보강 단원 3: 절대부등식 -->
+        <!-- ===================================================================== -->
+        <h1>절대부등식</h1>
+
+        <div class="simple-box">
+          <span class="prereq-title">단원 학습 목표 및 성취기준 · <var>10공수2-02-08</var></span>
+          <ul>
+            <li>절대부등식의 뜻을 이해하고, 실수의 기본 성질(차·제곱의 차·비)을 이용하여 간단한 절대부등식을 엄밀하게 증명한다.</li>
+            <li><strong>산술평균-기하평균 부등식</strong>(\(\frac{a+b}{2} \ge \sqrt{ab}\))의 대수적·기하학적 증명을 이해하고, <strong>양수 조건과 등호 성립 조건(\(a = b\))</strong>을 검증하며 최댓값·최솟값 문제에 활용한다.</li>
+            <li><em>(심화·내신 빈출)</em> <strong>코시-슈바르츠 부등식</strong>(\((a^2+b^2)(x^2+y^2) \ge (ax+by)^2\))과 등호 성립 조건(\(ay = bx\), 즉 \(\frac{x}{a} = \frac{y}{b}\))을 이해하고 실수 범위의 최대·최소 문제에 적용한다.</li>
+          </ul>
+        </div>
+
+        <p>
+          방정식 가운데 \(x\)에 어떤 값을 대입해도 항상 성립하는 식을 <strong>항등식</strong>이라 불렀듯,
+          부등식 가운데 문자에 <strong>주어진 범위(실수 전체 또는 양수 전체)의 어떤 값을 대입해도 항상 성립하는 부등식</strong>을 <strong>절대부등식(absolute inequality)</strong>이라고 합니다.
+          예를 들어 \(x - 2 &gt; 0\)은 \(x &gt; 2\)일 때만 성립하는 <em>조건부등식</em>이지만, \(x^2 + 1 &gt; 0\)이나 \((a - b)^2 \ge 0\)은 모든 실수에 대하여 항상 참인 <strong>절대부등식</strong>입니다.
+          절대부등식은 단순한 증명을 넘어, 미분을 쓰지 않고도 식과 도형의 <strong>최댓값·최솟값을 단숨에 찾아내는 최강의 최적화 도구</strong>입니다.
+        </p>
+
+        <h2>대소 비교 3대 기본 전략과 기초 절대부등식</h2>
+
+        <div class="formula-box">
+          <strong>절대부등식 증명의 토대 — 실수의 기본 성질 (\(a, b\)는 실수)</strong>
+          <ol>
+            <li>\(a &gt; b \;\Longleftrightarrow\; a - b &gt; 0\)</li>
+            <li>\(a^2 \ge 0\), &nbsp; \(a^2 + b^2 \ge 0\) &nbsp; <em>(등호는 각각 \(a = 0\), \(a = b = 0\)일 때 성립)</em></li>
+            <li>\(a^2 + b^2 = 0 \;\Longleftrightarrow\; a = 0 \text{ 이고 } b = 0\)</li>
+            <li>\(|a|^2 = a^2\), &nbsp; \(|ab| = |a||b|\), &nbsp; \(|a| \ge a\), &nbsp; \(|a| \ge -a\)</li>
+            <li><strong>\(a \ge 0,\; b \ge 0\)일 때</strong>: \(a &gt; b \;\Longleftrightarrow\; a^2 &gt; b^2 \;\Longleftrightarrow\; \sqrt{a} &gt; \sqrt{b}\)</li>
+          </ol>
+        </div>
+
+        <table class="striped all-td-left">
+          <caption>두 실수(또는 두 식) \(A, B\)의 대소 비교 3대 기본 전략</caption>
+          <thead>
+            <tr>
+              <th>전략</th>
+              <th>판정 공식</th>
+              <th>필수 전제 조건</th>
+              <th>가장 효과적인 식의 형태</th>
+              <th>대표 적용 예시</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>① 차 이용</strong></td>
+              <td>\(A - B &gt; 0 \iff A &gt; B\)</td>
+              <td>모든 실수 (제약 없음)</td>
+              <td>다항식, 분수식, 완전제곱식 변형 가능 꼴</td>
+              <td>\((a^2 + b^2) - 2ab = (a - b)^2 \ge 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>② 제곱의 차 이용</strong></td>
+              <td>\(A^2 - B^2 &gt; 0 \iff A &gt; B\)</td>
+              <td><strong>반드시 \(A \ge 0,\; B \ge 0\) 확인!</strong></td>
+              <td><strong>근호(\(\sqrt{\phantom{a}}\))</strong> 또는 <strong>절댓값(\(|\phantom{a}|\))</strong> 포함 식</td>
+              <td>\((|a| + |b|)^2 - |a + b|^2 = 2(|ab| - ab) \ge 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>③ 비(나눗셈) 이용</strong></td>
+              <td>\(\dfrac{A}{B} &gt; 1 \iff A &gt; B\)</td>
+              <td><strong>반드시 \(A &gt; 0,\; B &gt; 0\) 확인!</strong></td>
+              <td><strong>거듭제곱(지수)</strong> 꼴, 곱셈·팩토리얼 꼴</td>
+              <td>\(\dfrac{2^{30}}{3^{20}} = \left(\dfrac{2^3}{3^2}\right)^{10} = \left(\dfrac{8}{9}\right)^{10} &lt; 1 \Rightarrow 2^{30} &lt; 3^{20}\)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="proof-box">
+          <strong>필수 기초 절대부등식 3종 증명 (모두 실수 \(a, b, c\))</strong>
+          <ol>
+            <li><strong>\(a^2 \pm ab + b^2 \ge 0\)</strong> (차의 완전제곱식 변형):
+              $$ a^2 \pm ab + b^2 = \left(a \pm \frac{b}{2}\right)^2 + \frac{3}{4}b^2 \ge 0 $$
+              실수의 제곱의 합은 \(0\) 이상이므로 항상 성립하며, 등호는 \(a \pm \frac{b}{2} = 0\)이고 \(b = 0\), 즉 <strong>\(a = b = 0\)</strong>일 때만 성립한다! \(\blacksquare\)
+            </li>
+            <li><strong>\(a^2 + b^2 + c^2 \ge ab + bc + ca\)</strong> (2배 후 완전제곱식 3개 분해):
+              $$ a^2 + b^2 + c^2 - ab - bc - ca = \frac{1}{2}\Bigl\{(a - b)^2 + (b - c)^2 + (c - a)^2\Bigr\} \ge 0 $$
+              등호는 \(a - b = b - c = c - a = 0\), 즉 <strong>\(a = b = c\)</strong>일 때 성립한다! \(\blacksquare\)
+            </li>
+            <li><strong>삼각부등식 \(|a| + |b| \ge |a + b|\)</strong> (제곱의 차 이용):
+              양변이 모두 \(0\) 이상(\(|a| + |b| \ge 0,\; |a + b| \ge 0\))이므로 제곱의 차를 계산하면:
+              $$ (|a| + |b|)^2 - |a + b|^2 = (a^2 + 2|ab| + b^2) - (a^2 + 2ab + b^2) = 2\bigl(|ab| - ab\bigr) \ge 0 $$
+              (임의의 실수 \(ab\)에 대해 \(|ab| \ge ab\)이므로!) 따라서 \(|a| + |b| \ge |a + b|\)가 항상 성립하며, 등호는 \(|ab| = ab \iff \mathbf{ab \ge 0}\)일 때 성립한다! \(\blacksquare\)
+            </li>
+          </ol>
+        </div>
+
+        <h2>산술평균과 기하평균의 관계 (AM–GM 부등식)</h2>
+        <p>
+          고등학교 전 과정(공통수학2, 대수, 미적분Ⅰ, 도형의 방정식)을 통틀어 <strong>가장 자주 출제되는 절대부등식 1위</strong>가 바로 산술평균과 기하평균의 관계입니다.
+          두 양수 \(a, b\)에 대하여 덧셈의 중심인 <strong>산술평균(Arithmetic Mean) \(\frac{a+b}{2}\)</strong>는 곱셈의 중심인 <strong>기하평균(Geometric Mean) \(\sqrt{ab}\)</strong>보다 언제나 크거나 같습니다.
+        </p>
+
+        <div class="formula-box">
+          <strong>산술평균과 기하평균의 관계 (AM–GM 부등식)</strong>
+          <strong>\(a &gt; 0,\; b &gt; 0\) (양수 조건 필수!)</strong>일 때,
+          $$ \frac{a + b}{2} \ge \sqrt{ab} \quad \Longleftrightarrow \quad a + b \ge 2\sqrt{ab} \quad \left(\text{단, 등호는 } \mathbf{a = b}\text{일 때 성립}\right) $$
+          <ul>
+            <li><strong>패턴 ① 곱이 일정할 때(\(ab = k\))</strong>: \(a + b \ge 2\sqrt{k}\) \(\implies\) <strong>합 \(a + b\)의 최솟값은 \(2\sqrt{k}\)</strong> (등호 \(a = b = \sqrt{k}\)).</li>
+            <li><strong>패턴 ② 합이 일정할 때(\(a + b = s\))</strong>: \(ab \le \left(\dfrac{s}{2}\right)^2 = \dfrac{s^2}{4}\) \(\implies\) <strong>곱 \(ab\)의 최댓값은 \(\dfrac{s^2}{4}\)</strong> (등호 \(a = b = \dfrac{s}{2}\)).</li>
+            <li><em>(참고 · 조화평균 확장)</em> 역수의 산술평균의 역수인 <strong>조화평균(HM) \(\dfrac{2ab}{a+b}\)</strong>까지 포함하면
+              $$ \frac{a + b}{2} \;\ge\; \sqrt{ab} \;\ge\; \frac{2ab}{a + b} \quad (\text{등호는 모두 } a = b) $$
+              (예: 갈 때 시속 \(a\), 올 때 시속 \(b\)로 같은 거리를 왕복할 때 평균 속력은 산술평균이 아니라 조화평균 \(\frac{2ab}{a+b}\)!)
+            </li>
+          </ul>
+        </div>
+
+        <div class="proof-box">
+          <strong>대수적 증명 · 산술평균-기하평균 부등식 (\(\frac{a+b}{2} \ge \sqrt{ab}\))</strong>
+          <p>\(a &gt; 0,\; b &gt; 0\)이므로 \(\sqrt{a}\)와 \(\sqrt{b}\)는 모두 양의 실수이다. 두 식의 차를 계산하면:</p>
+          $$ \frac{a + b}{2} - \sqrt{ab} = \frac{a - 2\sqrt{ab} + b}{2} = \frac{\bigl(\sqrt{a}\bigr)^2 - 2\sqrt{a}\sqrt{b} + \bigl(\sqrt{b}\bigr)^2}{2} = \frac{\bigl(\sqrt{a} - \sqrt{b}\bigr)^2}{2} \ge 0 $$
+          <p>
+            따라서 <strong>\(\dfrac{a + b}{2} \ge \sqrt{ab}\)</strong>가 항상 성립한다.
+            등호가 성립할 필요충분조건은 \(\sqrt{a} - \sqrt{b} = 0 \iff \sqrt{a} = \sqrt{b} \iff \mathbf{a = b}\)이다. \(\blacksquare\)
+          </p>
+        </div>
+
+        <p>
+          이 부등식은 대수식 없이 <strong>반원 하나</strong>만으로도 눈으로 완벽하게 증명할 수 있습니다!
+          지름의 길이가 \(a + b\)인 반원에서 지름을 \(a : b\)로 내분하는 점 \(H\)를 잡고 수선 \(PH\)를 세우면, 반원의 반지름 \(OP\)가 산술평균, 수선 \(PH\)가 기하평균이 되어 <strong>직각삼각형의 빗변은 항상 높이보다 길거나 같다</strong>는 기하학의 자명한 사실로 귀결됩니다.
+        </p>
+
+        <div class="img-box">
+          <svg viewBox="0 0 700 326" width="700" height="326" role="img" aria-label="반원을 이용한 산술평균, 기하평균, 조화평균 부등식의 기하학적 증명">
+            <rect x="0" y="0" width="700" height="326" fill="#ffffff" />
+            <text x="20" y="26" font-size="14" font-weight="700" fill="#222222">산술평균 · 기하평균 (· 조화평균) 부등식의 기하학적 반원 증명</text>
+
+            <!-- Semicircle: Center O=(240,250), Radius R=180, A=(60,250), B=(420,250), H=(348,250), P=(348,106), K=(278.9,198.2) -->
+            <path d="M 60 250 A 180 180 0 0 1 420 250 Z" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+
+            <!-- Inscribed right triangle APB (subtle) -->
+            <line x1="60" y1="250" x2="348" y2="106" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,3" />
+            <line x1="420" y1="250" x2="348" y2="106" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,3" />
+
+            <!-- Right triangle OHP fill -->
+            <polygon points="240,250 348,250 348,106" fill="rgba(43,108,176,0.08)" />
+
+            <!-- Right angle mark at H -->
+            <polyline points="336,250 336,238 348,238" fill="none" stroke="#2f855a" stroke-width="1.5" />
+
+            <!-- Altitude HK perpendicular to OP (for Harmonic Mean PK) -->
+            <line x1="348" y1="250" x2="278.9" y2="198.2" stroke="#9333ea" stroke-width="1.6" stroke-dasharray="4,3" />
+            <!-- Small right-angle tick at K -->
+            <polyline points="286.1,188.6 295.7,195.8 288.5,205.4" fill="none" stroke="#9333ea" stroke-width="1.3" />
+
+            <!-- Radius OP (AM = (a+b)/2) -->
+            <line x1="240" y1="250" x2="348" y2="106" stroke="#2b6cb0" stroke-width="3" />
+            <!-- Segment PK overlay (HM = 2ab/(a+b)) slightly highlighted -->
+            <line x1="278.9" y1="198.2" x2="348" y2="106" stroke="#7e22ce" stroke-width="3.6" stroke-dasharray="7,4" />
+
+            <!-- Vertical chord PH (GM = sqrt(ab)) -->
+            <line x1="348" y1="250" x2="348" y2="106" stroke="#2f855a" stroke-width="3" />
+
+            <!-- Diameter AB -->
+            <line x1="60" y1="250" x2="420" y2="250" stroke="#1e293b" stroke-width="2.2" />
+
+            <!-- Key points -->
+            <circle cx="60" cy="250" r="3.8" fill="#1e293b" />
+            <circle cx="240" cy="250" r="4" fill="#2b6cb0" />
+            <circle cx="348" cy="250" r="4" fill="#2f855a" />
+            <circle cx="420" cy="250" r="3.8" fill="#1e293b" />
+            <circle cx="348" cy="106" r="4.5" fill="#c53030" />
+            <circle cx="278.9" cy="198.2" r="3.5" fill="#7e22ce" />
+
+            <!-- Point labels -->
+            <text x="50" y="266" font-size="12" font-weight="700" fill="#1e293b">A</text>
+            <text x="240" y="267" font-size="12" font-weight="700" text-anchor="middle" fill="#2b6cb0">O (중심)</text>
+            <text x="348" y="267" font-size="12" font-weight="700" text-anchor="middle" fill="#2f855a">H</text>
+            <text x="425" y="266" font-size="12" font-weight="700" fill="#1e293b">B</text>
+            <text x="358" y="99" font-size="13" font-weight="700" fill="#c53030">P (∠APB = 90°)</text>
+            <text x="266" y="194" font-size="11.5" font-weight="700" text-anchor="end" fill="#7e22ce">K</text>
+
+            <!-- Segment labels on figure -->
+            <text x="268" y="154" font-size="11.5" font-weight="700" text-anchor="end" fill="#1d4ed8">OP = (a+b)/2</text>
+            <text x="268" y="168" font-size="10.5" font-weight="700" text-anchor="end" fill="#7e22ce">(점선 PK = HM)</text>
+            <text x="356" y="182" font-size="12" font-weight="700" fill="#166534">PH = √(ab)</text>
+            <text x="356" y="197" font-size="10.5" fill="#166534">(기하평균)</text>
+
+            <!-- Bottom brackets for a and b -->
+            <path d="M 62 278 L 62 288 L 346 288 L 346 278" fill="none" stroke="#475569" stroke-width="1.4" />
+            <text x="204" y="306" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">a (AH)</text>
+            <path d="M 350 278 L 350 288 L 418 288 L 418 278" fill="none" stroke="#475569" stroke-width="1.4" />
+            <text x="384" y="306" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">b (HB)</text>
+
+            <!-- Right-side Proof Summary Panel -->
+            <rect x="448" y="44" width="234" height="266" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+            <text x="565" y="66" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">반원 속 3가지 평균의 길이</text>
+
+            <rect x="462" y="78" width="206" height="44" rx="5" fill="#eff6ff" stroke="#2b6cb0" stroke-width="1.2" />
+            <text x="472" y="96" font-size="11.5" font-weight="700" fill="#1e4e8c">① 산술평균 AM = 반지름 OP</text>
+            <text x="472" y="113" font-size="11" fill="#1e3a8a">지름이 a + b ⇒ 반지름 = (a + b) / 2</text>
+
+            <rect x="462" y="130" width="206" height="44" rx="5" fill="#f0fdf4" stroke="#2f855a" stroke-width="1.2" />
+            <text x="472" y="148" font-size="11.5" font-weight="700" fill="#166534">② 기하평균 GM = 수선 PH</text>
+            <text x="472" y="165" font-size="11" fill="#166534">△AHP ∽ △PHB ⇒ PH² = ab</text>
+
+            <rect x="462" y="182" width="206" height="44" rx="5" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.2" />
+            <text x="472" y="200" font-size="11.5" font-weight="700" fill="#6b21a8">③ 조화평균 HM = 선분 PK</text>
+            <text x="472" y="217" font-size="11" fill="#6b21a8">△OHP ∽ △HKP ⇒ PK = 2ab/(a+b)</text>
+
+            <line x1="462" y1="238" x2="668" y2="238" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="565" y="258" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">직각삼각형 빗변 ≥ 높이 규칙:</text>
+            <text x="565" y="278" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c53030">OP ≥ PH ≥ PK  (AM ≥ GM ≥ HM)</text>
+            <text x="565" y="298" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">등호 성립 ⇔ H = O ⇔ a = b</text>
+          </svg>
+          <div class="caption">지름이 \(a+b\)인 반원 하나에서 직각삼각형 \(\triangle OHP\)와 \(\triangle PKH\)의 빗변-높이 관계로 \(\frac{a+b}{2} \ge \sqrt{ab} \ge \frac{2ab}{a+b}\)가 한눈에 증명되며, 점 \(H\)가 중심 \(O\)와 일치하는 순간(\(a = b\)) 세 선분이 반지름으로 포개지며 등호가 성립한다.</div>
+        </div>
+
+        <div class="warn-box">
+          <strong>산술·기하평균 최다 감점 3대 함정 (시험장 필수 체크리스트!)</strong>
+          <ol>
+            <li><strong>함정 ① 양수 조건 미확인 (\(x &lt; 0\)일 때 부호 폭사!)</strong>:
+              \(x &lt; 0\)인데 무심코 \(x + \frac{4}{x} \ge 2\sqrt{4} = 4\)라 쓰면 완전 오답!
+              음수일 때는 <strong>\(-x &gt; 0\)으로 양수 변환</strong>해야 한다:
+              $$ x + \frac{4}{x} = -\left\{(-x) + \frac{4}{(-x)}\right\} \le -2\sqrt{(-x)\cdot\frac{4}{-x}} = \mathbf{-4} \quad (\text{등호: } -x = \frac{4}{-x} \iff x = -2) $$
+              즉 \(x &lt; 0\)일 때는 최솟값이 아니라 <strong>최댓값 \(-4\)</strong>가 나온다!
+            </li>
+            <li><strong>함정 ② 두 괄호에 산술·기하를 따로 적용하여 등호 조건 충돌! (내신 1순위 킬러 함정!)</strong>:
+              \(a &gt; 0,\; b &gt; 0\)일 때 \((a + b)\!\left(\frac{1}{a} + \frac{4}{b}\right)\)의 최솟값을 구해 보자.
+              <ul>
+                <li><strong>❌ 잘못된 풀이</strong>: \(a + b \ge 2\sqrt{ab}\) (등호: \(a = b\))와 \(\frac{1}{a} + \frac{4}{b} \ge 2\sqrt{\frac{4}{ab}}\) (등호: \(\frac{1}{a} = \frac{4}{b} \iff b = 4a\))를 따로 곱해 최솟값을 \(2\sqrt{ab} \cdot \frac{4}{\sqrt{ab}} = 8\)이라 답함!
+                  <strong>치명적 결함</strong>: \(a = b\)와 \(b = 4a\)를 동시에 만족하는 양수 \(a, b\)는 존재하지 않으므로 값이 \(8\)에 <strong>절대 도달할 수 없다</strong>!</li>
+                <li><strong>✅ 올바른 풀이 (반드시 먼저 전개!)</strong>:
+                  $$ (a + b)\!\left(\frac{1}{a} + \frac{4}{b}\right) = 1 + \frac{4a}{b} + \frac{b}{a} + 4 = 5 + \left(\frac{4a}{b} + \frac{b}{a}\right) \ge 5 + 2\sqrt{\frac{4a}{b} \cdot \frac{b}{a}} = 5 + 4 = \mathbf{9} $$
+                  등호 검증: \(\frac{4a}{b} = \frac{b}{a} \iff b^2 = 4a^2 \iff b = 2a\) (\(a &gt; 0, b &gt; 0\)) — 실제로 존재하므로 진짜 최솟값은 <strong>\(9\)</strong>!</li>
+              </ul>
+            </li>
+            <li><strong>함정 ③ 우변이 상수가 아닌데 최솟값으로 착각 &amp; 등호 성립점이 정의역 밖!</strong>:
+              <ul>
+                <li>\(x &gt; -1\)일 때 \(x + \frac{4}{x+1}\)을 변형하지 않고 \(2\sqrt{\frac{4x}{x+1}}\)로 쓰면 우변에 변수 \(x\)가 살아 있으므로 최솟값이 아니다! 반드시 분모 모양을 맞춰 \((x+1) + \frac{4}{x+1} - 1 \ge 2\sqrt{4} - 1 = 3\)으로 <strong>곱이 상수가 되게 변형</strong>해야 한다.</li>
+                <li><strong>\(x \ge 2\)일 때</strong> \(x + \frac{1}{x}\)의 최솟값을 산술·기하로 \(2\)라 쓰면 오답! 등호 조건 \(x = \frac{1}{x} \iff x = 1\)은 주어진 범위 \(x \ge 2\)에 <strong>속하지 않는다</strong>! 구간 \(x \ge 2\)에서 \(f(x) = x + \frac{1}{x}\)는 증가하므로 실제 최솟값은 \(x = 2\)일 때 \(\mathbf{\frac{5}{2}}\)이다!</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="example-box">
+          <strong>대표 예제 3-1 · 산술·기하평균 실전 4대 유형 완전 정복</strong>
+          <ol>
+            <li><strong>[유형 A · 분모 맞추기 변형]</strong> \(x &gt; 1\)일 때, \(4x + \dfrac{9}{x - 1}\)의 최솟값과 그때의 \(x\)를 구하시오.
+              <ul>
+                <li>\(x - 1 &gt; 0\)이므로 \(4x = 4(x - 1) + 4\)로 분모 \((x - 1)\) 모양을 강제로 만든다:
+                  $$ 4(x - 1) + \frac{9}{x - 1} + 4 \ge 2\sqrt{4(x - 1) \cdot \frac{9}{x - 1}} + 4 = 2 \cdot 6 + 4 = \mathbf{16} $$
+                </li>
+                <li>등호 조건: \(4(x - 1) = \dfrac{9}{x - 1} \iff (x - 1)^2 = \dfrac{9}{4} \iff x - 1 = \dfrac{3}{2}\) (\(x &gt; 1\)) \(\implies \mathbf{x = \dfrac{5}{2}}\).</li>
+              </ul>
+            </li>
+            <li><strong>[유형 B · 합이 일정할 때 곱의 최대]</strong> \(a &gt; 0,\; b &gt; 0\)이고 \(2a + 3b = 12\)일 때, \(ab\)의 최댓값과 그때의 \(a, b\)를 구하시오.
+              <ul>
+                <li>\(2a &gt; 0,\; 3b &gt; 0\)에 산술·기하 적용:
+                  $$ 12 = 2a + 3b \ge 2\sqrt{6ab} \implies 6 \ge \sqrt{6ab} \implies 36 \ge 6ab \implies ab \le \mathbf{6} $$
+                </li>
+                <li>등호 조건: \(2a = 3b\)이고 \(2a + 3b = 12\)이므로 \(2a = 3b = 6 \implies \mathbf{a = 3,\; b = 2}\).</li>
+              </ul>
+            </li>
+            <li><strong>[유형 C · 도형 활용 — 벽면 울타리 넓이 최대]</strong> 길이가 \(20\text{ m}\)인 철망으로 기존 벽면에 붙여 직사각형 모양의 텃밭을 만들 때, 텃밭 넓이의 최댓값을 구하시오. (벽면 쪽에는 철망을 치지 않는다.)
+              <ul>
+                <li>벽면에 수직인 세로 변을 \(x\), 평행한 가로 변을 \(y\)라 하면 철망 길이 조건은 \(2x + y = 20\) (\(x &gt; 0,\; y &gt; 0\)), 넓이는 \(S = xy\).</li>
+                <li>산술·기하 적용: \(20 = 2x + y \ge 2\sqrt{2xy} \implies 10 \ge \sqrt{2S} \implies 100 \ge 2S \implies S \le \mathbf{50\text{ m}^2}\) (등호: \(2x = y = 10 \implies x = 5,\; y = 10\)).</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <h2>코시-슈바르츠 부등식 (Cauchy–Schwarz Inequality)</h2>
+        <p>
+          산술·기하평균 부등식은 문자가 반드시 <strong>양수</strong>여야 하고 식이 <strong>합과 곱</strong>으로 얽혀 있어야 쓸 수 있습니다.
+          반면 실수 \(x, y\)에 대하여 <strong>\(x^2 + y^2\) (제곱의 합)</strong>과 <strong>\(ax + by\) (일차식)</strong> 사이의 최댓값·최솟값을 물을 때,
+          음수까지 포함한 <strong>모든 실수</strong>에서 제약 없이 작동하는 초강력 절대부등식이 바로 <strong>코시-슈바르츠 부등식</strong>입니다.
+        </p>
+
+        <div class="formula-box">
+          <strong>코시-슈바르츠 부등식 (모든 실수에서 성립!)</strong>
+          \(a, b, x, y\)가 <strong>임의의 실수</strong>일 때,
+          $$ (a^2 + b^2)(x^2 + y^2) \ge (ax + by)^2 $$
+          <ul>
+            <li><strong>등호 성립 조건</strong>: \(\mathbf{ay = bx}\) &nbsp; (단, \(a \neq 0,\; b \neq 0\)일 때 \(\mathbf{\dfrac{x}{a} = \dfrac{y}{b}}\), 즉 \((x, y)\)와 \((a, b)\)가 같은 비율!)</li>
+            <li><strong>3변수 확장</strong>: 임의의 실수 \(a, b, c, x, y, z\)에 대하여
+              $$ (a^2 + b^2 + c^2)(x^2 + y^2 + z^2) \ge (ax + by + cz)^2 \quad \left(\text{등호: } \frac{x}{a} = \frac{y}{b} = \frac{z}{c}\right) $$
+            </li>
+          </ul>
+        </div>
+
+        <div class="proof-box">
+          <strong>두 가지 엄밀한 증명 · 코시-슈바르츠 부등식</strong>
+          <p><strong>[증명 1 · 차의 완전제곱식 (라그랑주 항등식)]</strong> 좌변에서 우변을 빼서 전개하면:</p>
+          $$ \begin{aligned} (a^2 + b^2)(x^2 + y^2) - (ax + by)^2 &= (a^2 x^2 + a^2 y^2 + b^2 x^2 + b^2 y^2) - (a^2 x^2 + 2abxy + b^2 y^2) \\ &= a^2 y^2 - 2abxy + b^2 x^2 \\ &= (ay - bx)^2 \ge 0 \end{aligned} $$
+          <p>\(a, b, x, y\)가 모두 실수이므로 \((ay - bx)^2 \ge 0\)이 항상 성립한다. 등호는 \(ay - bx = 0 \iff ay = bx\) (\(a, b \neq 0\)이면 \(\frac{x}{a} = \frac{y}{b}\))일 때 성립한다. \(\blacksquare\)</p>
+
+          <p><strong>[증명 2 · 이차함수의 판별식 \(D \le 0\) (임의의 \(n\)변수로 즉시 확장 가능!)]</strong></p>
+          <p>모든 실수 \(t\)에 대하여 다음 식은 실수 제곱의 합이므로 항상 \(0\) 이상이다:</p>
+          $$ f(t) = (at - x)^2 + (bt - y)^2 = (a^2 + b^2)t^2 - 2(ax + by)t + (x^2 + y^2) \ge 0 $$
+          <p>\(a^2 + b^2 = 0\)이면 \(a = b = 0\)으로 양변이 \(0 = 0\)이 되어 자명하게 성립하고, \(a^2 + b^2 &gt; 0\)이면 \(f(t)\)는 모든 실수 \(t\)에서 \(0\) 이상인 이차함수이므로 판별식 \(D \le 0\)이어야 한다:</p>
+          $$ \frac{D}{4} = (ax + by)^2 - (a^2 + b^2)(x^2 + y^2) \le 0 \implies (a^2 + b^2)(x^2 + y^2) \ge (ax + by)^2 \quad \blacksquare $$
+          <p><em>(등호 \(D = 0\)은 \(f(t) = 0\)이 실근 \(t_0\)를 갖는 순간, 즉 \(at_0 = x,\; bt_0 = y \iff \frac{x}{a} = \frac{y}{b} = t_0\)일 때 정확히 성립한다!)</em></p>
+        </div>
+
+        <div class="img-box">
+          <svg viewBox="0 0 700 296" width="700" height="296" role="img" aria-label="코시-슈바르츠 부등식의 기하학적 해석: 원과 접선 및 벡터 내적">
+            <rect x="0" y="0" width="700" height="296" fill="#ffffff" />
+            <text x="20" y="26" font-size="14" font-weight="700" fill="#222222">코시-슈바르츠 부등식의 기하학적 해석: 원·접선(공통수학2) &amp; 벡터 내적(기하)</text>
+
+            <defs>
+              <marker id="arr-cs-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0" />
+              </marker>
+              <marker id="arr-cs-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a" />
+              </marker>
+              <marker id="arr-cs-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030" />
+              </marker>
+            </defs>
+
+            <!-- Left Panel: Circle x^2+y^2=r^2 and tangent lines ax+by=k -->
+            <rect x="18" y="42" width="352" height="242" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+            <text x="194" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">① 원 x² + y² = r² 과 직선 ax + by = k</text>
+
+            <!-- Axes centered at (176, 166) -->
+            <line x1="62" y1="166" x2="294" y2="166" stroke="#94a3b8" stroke-width="1.3" />
+            <line x1="176" y1="74" x2="176" y2="254" stroke="#94a3b8" stroke-width="1.3" />
+            <text x="298" y="170" font-size="11" fill="#64748b">x</text>
+            <text x="181" y="82" font-size="11" fill="#64748b">y</text>
+            <text x="166" y="180" font-size="11" fill="#64748b">O</text>
+
+            <!-- Circle radius r = 60 -->
+            <circle cx="176" cy="166" r="60" fill="rgba(43,108,176,0.08)" stroke="#2b6cb0" stroke-width="2" />
+
+            <!-- Normal direction (0.6, -0.8): T+ = (176+36, 166-48) = (212, 118), T- = (140, 214) -->
+            <!-- Upper tangent line through (212,118) with direction (0.8, 0.6) -->
+            <line x1="156" y1="76" x2="268" y2="160" stroke="#c53030" stroke-width="2.2" />
+            <!-- Lower tangent line through (140,214) -->
+            <line x1="84" y1="172" x2="196" y2="256" stroke="#c53030" stroke-width="2.2" />
+            <!-- Middle secant line through (194,142) -->
+            <line x1="128" y1="92" x2="256" y2="188" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
+
+            <!-- Normal radius vector O -> T+ -->
+            <line x1="176" y1="166" x2="210" y2="120.7" stroke="#c53030" stroke-width="2" marker-end="url(#arr-cs-r)" />
+            <circle cx="212" cy="118" r="4" fill="#c53030" />
+            <circle cx="140" cy="214" r="4" fill="#c53030" />
+
+            <text x="220" y="106" font-size="11" font-weight="700" fill="#c53030">최대 접점 T₊ (x/a = y/b)</text>
+            <text x="242" y="122" font-size="10.5" fill="#9b2c2c">k = +r√(a²+b²)</text>
+            <text x="198" y="246" font-size="10.5" font-weight="700" fill="#c53030">최소 접점: k = −r√(a²+b²)</text>
+            <text x="194" y="274" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">교점 조건: |k| / √(a²+b²) ≤ r ⇔ (ax+by)² ≤ (a²+b²)r²</text>
+
+            <!-- Right Panel: Vector dot product interpretation -->
+            <rect x="384" y="42" width="298" height="242" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+            <text x="533" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">② 벡터 내적 직관 (심화 연계)</text>
+
+            <!-- Origin O'=(426,184) -->
+            <circle cx="426" cy="184" r="3.5" fill="#334155" />
+            <!-- Vector u = (a, b) -->
+            <line x1="426" y1="184" x2="634" y2="150" stroke="#2b6cb0" stroke-width="2.6" marker-end="url(#arr-cs-b)" />
+            <text x="576" y="176" font-size="12" font-weight="700" fill="#1e4e8c">u = (a, b)</text>
+
+            <!-- Vector v = (x, y) -->
+            <line x1="426" y1="184" x2="574" y2="92" stroke="#2f855a" stroke-width="2.6" marker-end="url(#arr-cs-g)" />
+            <text x="518" y="102" font-size="12" font-weight="700" fill="#166534">v = (x, y)</text>
+
+            <!-- Angle arc theta between u and v -->
+            <path d="M 484 174.5 A 59 59 0 0 0 476 153" fill="none" stroke="#c53030" stroke-width="1.8" />
+            <text x="494" y="160" font-size="13" font-weight="700" fill="#c53030">θ</text>
+
+            <!-- Formula breakdown box inside right panel -->
+            <rect x="398" y="200" width="270" height="74" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="533" y="220" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">u · v = ax + by = |u| |v| cos θ</text>
+            <text x="533" y="241" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">cos²θ ≤ 1  ⇒  (ax + by)² ≤ (a²+b²)(x²+y²)</text>
+            <text x="533" y="262" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">등호 ⇔ θ = 0° 또는 180° (평행: x/a = y/b)</text>
+          </svg>
+          <div class="caption">코시-슈바르츠 부등식의 기하학적 본질: 원 위의 점 \((x, y)\)에 대해 일차식 \(ax+by\)의 최댓값·최솟값은 법선벡터 \((a, b)\)와 반지름 방향이 일치하는 <strong>두 접점(\(\frac{x}{a} = \frac{y}{b}\))</strong>에서 정확히 달성된다.</div>
+        </div>
+
+        <table class="striped all-td-left">
+          <caption>산술·기하평균 vs 코시-슈바르츠 부등식 선택 기준 한눈에 비교</caption>
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>산술·기하평균 부등식 (AM–GM)</th>
+              <th>코시-슈바르츠 부등식 (Cauchy–Schwarz)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>공식</strong></td>
+              <td>\(a + b \ge 2\sqrt{ab}\)</td>
+              <td>\((a^2 + b^2)(x^2 + y^2) \ge (ax + by)^2\)</td>
+            </tr>
+            <tr>
+              <td><strong>문자 전제 조건</strong></td>
+              <td><strong>양수 조건 필수!</strong> (\(a &gt; 0,\; b &gt; 0\))</td>
+              <td><strong>모든 실수</strong> (음수·\(0\) 모두 가능!)</td>
+            </tr>
+            <tr>
+              <td><strong>주어지는 식의 신호</strong></td>
+              <td><strong>합과 곱</strong>, <strong>역수 꼴</strong>(\(x + \frac{k}{x}\)), 둘레와 넓이</td>
+              <td><strong>제곱의 합(\(x^2 + y^2\))</strong>과 <strong>일차식(\(ax + by\))</strong></td>
+            </tr>
+            <tr>
+              <td><strong>등호 성립 조건</strong></td>
+              <td>\(a = b\)</td>
+              <td>\(ay = bx\) &nbsp;(\(a, b \neq 0\)이면 \(\dfrac{x}{a} = \dfrac{y}{b}\))</td>
+            </tr>
+            <tr>
+              <td><strong>고등·수능 주 연계</strong></td>
+              <td>지수·로그함수 최대·최소(\(a^x + a^{-x}\)), 도형 넓이</td>
+              <td>원과 직선의 위치 관계, 벡터 내적, 통계 상관계수(\(|r| \le 1\))</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="example-box">
+          <strong>대표 예제 3-2 · 코시-슈바르츠 부등식 3단계 활용 (및 산술·기하와 통합 통찰!)</strong>
+          <ol>
+            <li><strong>[유형 A · 제곱의 합 일정 \(\to\) 일차식의 최대·최소]</strong> 실수 \(x, y\)가 \(x^2 + y^2 = 5\)를 만족시킬 때, \(x + 2y\)의 최댓값과 최솟값, 그리고 최댓값을 가질 때의 \(x, y\)를 구하시오.
+              <ul>
+                <li>일차식 \(1 \cdot x + 2 \cdot y\)의 계수 \((a, b) = (1, 2)\)를 짝지어 코시-슈바르츠 적용:
+                  $$ (1^2 + 2^2)(x^2 + y^2) \ge (x + 2y)^2 \implies 5 \cdot 5 \ge (x + 2y)^2 \implies -5 \le x + 2y \le 5 $$
+                </li>
+                <li>따라서 <strong>최댓값 \(5\), 최솟값 \(-5\)</strong>!</li>
+                <li>최댓값(\(x + 2y = 5\))일 때 등호 조건: \(\dfrac{x}{1} = \dfrac{y}{2} = k\)라 놓으면 \(x = k,\; y = 2k\).
+                  \(k + 4k = 5 \implies k = 1\)이므로 \(\mathbf{x = 1,\; y = 2}\)!</li>
+              </ul>
+            </li>
+            <li><strong>[유형 B · 일차식 일정 \(\to\) 제곱의 합의 최소]</strong> 실수 \(x, y\)가 \(3x + 4y = 10\)을 만족시킬 때, \(x^2 + y^2\)의 최솟값을 구하시오.
+              <ul>
+                <li>코시-슈바르츠 적용:
+                  $$ (3^2 + 4^2)(x^2 + y^2) \ge (3x + 4y)^2 \implies 25(x^2 + y^2) \ge 100 \implies x^2 + y^2 \ge \mathbf{4} $$
+                </li>
+                <li>등호 조건: \(\dfrac{x}{3} = \dfrac{y}{4}\)이고 \(3x + 4y = 10\) \(\implies x = \dfrac{6}{5},\; y = \dfrac{8}{5}\). <em>(기하 해석: 원점에서 직선 \(3x + 4y - 10 = 0\)까지 거리의 제곱 \(\left(\frac{10}{5}\right)^2 = 4\)와 완벽히 일치!)</em></li>
+              </ul>
+            </li>
+            <li><strong>[유형 C · 산술·기하 함정 문제를 코시-슈바르츠 한 줄로 해결!]</strong> \(a &gt; 0,\; b &gt; 0\)일 때 \((a + b)\!\left(\dfrac{1}{a} + \dfrac{4}{b}\right)\)의 최솟값을 코시-슈바르츠로 구하시오.
+              <ul>
+                <li>\(a = (\sqrt{a})^2,\; b = (\sqrt{b})^2,\; \frac{1}{a} = \left(\frac{1}{\sqrt{a}}\right)^2,\; \frac{4}{b} = \left(\frac{2}{\sqrt{b}}\right)^2\)로 보면:
+                  $$ \left\{\bigl(\sqrt{a}\bigr)^2 + \bigl(\sqrt{b}\bigr)^2\right\}\left\{\left(\frac{1}{\sqrt{a}}\right)^2 + \left(\frac{2}{\sqrt{b}}\right)^2\right\} \ge \left(\sqrt{a}\cdot\frac{1}{\sqrt{a}} + \sqrt{b}\cdot\frac{2}{\sqrt{b}}\right)^2 = (1 + 2)^2 = \mathbf{9} $$
+                </li>
+                <li>등호 조건: \(\sqrt{a} \cdot \dfrac{2}{\sqrt{b}} = \sqrt{b} \cdot \dfrac{1}{\sqrt{a}} \iff 2a = b\)! 앞에서 전개해 풀었던 산술·기하 답 \(9\)와 단 한 치의 오차도 없이 일치한다!</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <details class="teacher-note" open>
+          <summary>초임교사 지도 노트 · 절대부등식(산술·기하평균 &amp; 코시-슈바르츠) 등호 조건과 함정 지도</summary>
+          <ul>
+            <li><strong>핵심 발문(수업 도입)</strong>:
+              ① "둘레가 \(20\text{ m}\)인 울타리로 직사각형 밭을 만들 때 가로와 세로를 어떻게 잡아야 넓이가 가장 넓어질까요? (\(1 \times 9 = 9\), \(3 \times 7 = 21\), \(5 \times 5 = 25\)) 합이 일정할 때 왜 항상 '두 수가 같아지는 정사각형'에서 곱이 최대가 될까요?" (산술·기하평균과 등호 조건 \(a = b\)의 직관 도입)
+              ② "학생 A가 \((a+b)\left(\frac{1}{a}+\frac{4}{b}\right)\)의 최솟값을 구하면서 두 괄호에 산술·기하를 각각 써서 \(8\)을 얻었습니다. 그런데 실제로 어떤 양수 \(a, b\)를 넣어도 절대 \(8\)이 나오지 않고 \(9\) 이상만 나옵니다. 대체 어디서 논리가 깨졌을까요?" (등호 성립 조건 검증의 절대적 필요성 각인)
+              ③ "실수 \(x, y\)가 \(x^2 + y^2 = 5\)를 만족할 때 \(x + 2y\)의 최댓값을 구하려 합니다. \(x, y\)가 음수일 수도 있는데 산술·기하평균을 쓸 수 있을까요? 대신 어떤 부등식이나 도형(원·직선)을 떠올릴 수 있을까요?" (코시-슈바르츠 부등식의 등장 배경 연결)
+            </li>
+            <li><strong>학생 흔한 오개념과 처방</strong>:
+              ① <strong>등호 성립 조건(\(a = b\)) 미검증 습관</strong>: 부등호 \(A \ge k\)만 도출하면 무조건 최솟값이 \(k\)라고 단정 짓는다. 처방으로 <strong>"부등호로 최솟값을 찾았다면, 실제로 그 값 \(k\)를 만드는 변수 값이 정의역 안에 존재하는지(등호 조건)를 확인하기 전까지는 절대 답이 아니다!"</strong>를 붉은 글씨로 강조하고, \((a+b)\left(\frac{1}{a}+\frac{4}{b}\right)\) 오답 사례(\(8\) vs \(9\))와 \(x \ge 2\)일 때 \(x + \frac{1}{x}\)의 최솟값(\(2\) vs \(\frac{5}{2}\)) 두 반례를 나란히 판서해 충격을 준다.
+              ② <strong>\(x &lt; 0\) 조건 무시 및 분모 변형 실수</strong>: 음수 범위에서 부등호 방향을 그대로 쓰거나, \(x + \frac{4}{x-1}\)을 \((x-1) + \frac{4}{x-1} + 1\)로 상수 보정하지 않고 \(+1\)을 빼먹는다. 처방으로 산술·기하 적용 전 <strong>3초 체크리스트: [① 두 항 모두 양수인가? ② 곱하면 문자가 사라져 상수가 되는가? ③ 두 항이 같아지는 값이 범위에 있는가?]</strong>를 모든 문제 옆에 체크 표시하게 지도한다.
+              ③ <strong>코시-슈바르츠 등호 조건을 \(ax = by\)로 거꾸로 암기</strong>: \(a, x\)가 곱해지니 등호도 \(ax = by\)라고 착각한다. 처방으로 <strong>"곱할 때는 짝끼리(\(ax + by\)), 등호는 '비율이 같다'(\(\frac{x}{a} = \frac{y}{b} \iff ay = bx\))!"</strong>로 구별시키고, 대각선 크로스 곱셈 \(ay - bx = 0\)을 증명식 \((ay - bx)^2 \ge 0\)과 연결해 기억하게 한다.
+            </li>
+            <li><strong>직관적 비유·판서 흐름</strong>:
+              <strong>① 대소 비교 3종 도구표(차·제곱의 차·비)</strong> → <strong>② 산술·기하 대수 증명(\((\sqrt{a}-\sqrt{b})^2 \ge 0\))과 반원 기하 증명 나란히 판서</strong>(수선 \(PH\)가 중심 \(O\)로 다가갈수록 길어져 \(H = O\)에서 최대 반지름 \(R\) 도달!) → <strong>③ 최다 감점 3대 함정 집중 훈련</strong>(전개 필수형·분모 맞춤형·정의역 이탈형) → <strong>④ 코시-슈바르츠 라그랑주 항등식 증명 + 원과 접선 시각화</strong> → <strong>⑤ AM–GM vs Cauchy–Schwarz 선택 비교표</strong>로 단원 전체를 통합한다.
+            </li>
+            <li><strong>선수·후속 단원 연계</strong>:
+              중3 완전제곱식과 원주각(지름에 대한 원주각 \(= 90^\circ\))·직각삼각형 닮음, 공통수학1 이차함수 판별식 \(D \le 0\), 공통수학2 원과 직선의 위치 관계(점과 직선 사이 거리)(선수) ↔ 고2 <strong>대수</strong>의 지수·로그함수 최대·최소(\(2^x + 2^{-x} \ge 2\), \(\log_a b + \log_b a \ge 2\)), <strong>미적분Ⅰ</strong> 함수의 극대·극소와 비교, <strong>기하</strong>의 벡터 내적 \(|\vec{u}\cdot\vec{v}| \le |\vec{u}||\vec{v}|\), 대학 선형대수학·통계학의 피어슨 상관계수 \(|r| \le 1\)(후속·수능 직결!).
+            </li>
+            <li><strong>수업·평가 주의점</strong>:
+              2022 개정 교육과정 성취기준 해설에서 코시-슈바르츠 부등식은 필수 평가 요소가 아닌 심화·확장 주제로 다루어지는 경우가 많으므로, 학교 시험 출제 시 교육과정 범위와 난이도를 학생들에게 명확히 안내해야 한다. 서술형 채점 시에는 <strong>'양수 조건 명시(또는 실수 조건 명시)'와 '단, 등호는 ~일 때 성립' 문구</strong>에 반드시 부분 배점(예: 각 1~2점)을 부여해 학생들의 논리적 완결성을 길러 주는 것이 효과적이다.
+            </li>
+          </ul>
+        </details>
+
+        <h1>수능 출제의 취향</h1>
+        <details class="teacher-note" open>
+          <summary>초임교사 지도 노트 · 수능·모의고사 집합과 명제 출제 경향과 고난도 함정</summary>
+          <ul>
+            <li><strong>핵심 발문(수업 도입)</strong>:
+              ① "수능 시험지를 펼쳐 보면 '집합' 단독 문항은 의외로 잘 보이지 않습니다. 그렇다면 집합과 명제는 수능에서 어떤 단원과 결합해 출제될까요?" (수능의 도구 단원 성격 인식)
+              ② "부등식 \(|x - a| &lt; 2\)가 \(x^2 - 5x + 4 &lt; 0\)이기 위한 충분조건이 되도록 하는 정수 \(a\)를 구할 때, 수직선의 양 끝점이 겹치는 경우(등호 \(=\))는 허용될까요, 안 될까요?" (내신·모의고사 최다 감점 포인트 도입)
+            </li>
+            <li><strong>학생 흔한 오개념과 처방</strong>:
+              ① <strong>부등식 진리집합 포함관계에서 경계 등호(\(=\)) 판정 실수</strong>: \(P = \{x \mid a &lt; x &lt; b\} \subset Q = \{x \mid c \le x \le d\}\)와 반대의 경우(\(P\)가 닫힌 구간, \(Q\)가 열린 구간)에서 등호 포함 여부를 감으로 찍어 오답이 난다. 처방으로 <strong>'경계 일치 대입법' 3초 루틴</strong>을 훈련한다. 즉 경계가 같아지는 순간(\(a = c\))을 직접 넣어 보고, 안쪽 집합 \(P\)가 바깥쪽 집합 \(Q\)에는 없는 점(닫힌 점 ●)을 가져 삐져나오는지 검사한다(열린 점 ○ \(\subset\) 닫힌 점 ●은 성립, 닫힌 점 ● \(\subset\) 열린 점 ○은 불성립!).
+              ② <strong>공집합(\(P = \varnothing\)) 케이스 누락</strong>: 미지수 \(k\)가 포함된 부등식 \(P = \{x \mid k+1 &lt; x &lt; 2k-3\}\)에 대해 \(P \subset Q\)를 풀 때 \(k+1 \ge 2k-3\) 즉 \(P = \varnothing\)인 범위를 빠뜨려 오답이 난다. 처방으로 미지수 포함 진리집합 문제는 무조건 <strong>Case 1: \(P = \varnothing\) / Case 2: \(P \ne \varnothing\)</strong>을 답안지 첫 줄에 틀처럼 먼저 적는 습관을 들인다.
+              ③ <strong>짝짓기 조건 부분집합에서의 개별 카운팅 오류</strong>: "원소 \(k \in A\)이면 \(8 - k \in A\)"(자연수 부분집합) 문제에서 1과 7을 따로 세다가 중복·누락이 발생한다. 처방으로 운명을 함께하는 쌍 \(\{1, 7\}, \{2, 6\}, \{3, 5\}, \{4\}\)를 <strong>'묶음 카드 4장'</strong>으로 치환해 \(2^4 - 1 = 15\)개(공집합 제외)로 단숨에 모델링하는 사고법을 지도한다.
+            </li>
+            <li><strong>직관적 비유·판서 흐름</strong>:
+              수능·평가원 출제 4대 핵심 축을 한 판에 구조화한다: <strong>① 수직선 경계 등호 판정표</strong>(○⊂○, ○⊂●, ●⊂● 가능 / ●⊂○만 불가) → <strong>② 특수 조건 부분집합 개수 및 모든 부분집합 원소의 총합</strong>(원소 \(a_i\)가 전체 부분집합 중 정확히 \(2^{n-1}\)번 등장함을 대칭성으로 설명) → <strong>③ 대칭차집합 \(A \triangle B = (A - B) \cup (B - A)\)</strong>의 구조(교환·결합 성립, 홀수 번 겹치는 영역만 남는 XOR 직관!) → <strong>④ 합답형(ㄱ·ㄴ·ㄷ) 명제 진위 판별</strong>(참은 일반 증명, 거짓은 \(0\), 음수, 같은 값, 극단값 반례 설계 전략).
+            </li>
+            <li><strong>선수·후속 단원 연계</strong>:
+              고1 이차부등식·절댓값 부등식·이차함수의 그래프(선수) ↔ 수능 수학Ⅰ·Ⅱ의 함수의 연속·미분가능·극값 조건 해석, 함수의 개수와 대응 조건, 확률과 통계의 조건부 확률(축소된 표본공간)과 배반·독립사건 구분(후속).
+            </li>
+            <li><strong>수업·평가 주의점</strong>:
+              내신 대비 시 지나치게 기교적인 기호 변형 암기 문제보다, <strong>'조건을 집합으로 번역 → 수직선·벤다이어그램 시각화 → 공집합·경계 예외 점검'</strong>의 사고 과정을 평가할 것. 상위권 심화 수업에서는 "원소의 합이 최대·최소가 되도록 집합 \(A, B\)의 원소를 배분하는 최적화 문제"나 "필요충분조건으로 결합된 함수·방정식 합답형"을 다루어 수능 문해력을 키우는 것이 효과적이다.
+            </li>
+          </ul>
+        </details>
+
+        <h1>구현</h1>
+        &nbsp; 이를 구현할 때, 가장 문제가 되는 것은 얼마나 큰 도화지를 준비해야 하는지, 또는 새로 추가하는 원소가 중복이 되는 지를 확인하는 작업일 것입니다. 가장 확실한 방법은 새로
+        추가할 때마다 확인하는 방법이 확실합니다만 실제로는 이미 구현된 라이브러리를 가져와 사용합니다. <br>
+
+        <details class="teacher-note" open>
+          <summary>초임교사 지도 노트 · 집합의 컴퓨팅 구현(해시셋·비트마스크)과 수학적 확장</summary>
+          <ul>
+            <li><strong>핵심 발문(수업 도입)</strong>:
+              ① "회원 100만 명의 아이디 목록에서 새 가입자 아이디가 중복인지 확인할 때, 리스트처럼 처음부터 하나씩 다 비교하면 최대 100만 번 확인해야 합니다. 컴퓨터의 집합(Set) 자료구조는 어떻게 눈 깜짝할 사이에 중복을 찾아낼까요?" (해시 함수 직관 도입)
+              ② "원소가 5개인 집합 \(\{a, b, c, d, e\}\)의 부분집합 \(\{a, c, e\}\)를 컴퓨터의 0과 1 다섯 자리로 암호화한다면 어떤 이진수가 될까요?" (부분집합 \(\leftrightarrow\) 비트마스크 일대일 대응)
+            </li>
+            <li><strong>학생 흔한 오개념과 처방</strong>:
+              ① <strong>수학적 집합과 프로그래밍 <code>Set</code>의 혼동</strong>: 파이썬이나 자바에서 <code>Set</code>을 출력할 때 일정한 순서가 찍히는 것을 보고 "집합도 순서가 있다"고 오해하거나, 반대로 \(\{x \mid x &lt; 15\}\) 같은 무한집합도 메모리에 그대로 담을 수 있다고 착각한다. 처방으로 컴퓨터 메모리의 <code>Set</code>은 원소나열식 <strong>유한집합</strong>을 저장하는 구조이며, 무한집합은 조건제시법처럼 원소를 넣었을 때 참·거짓을 반환하는 <strong>판별 함수(predicate)</strong>로 구현된다는 차이를 짚어 준다.
+              ② <strong>비트 연산자와 집합 연산자의 대응 혼동</strong>: 일상어 "합친다"에 끌려 <code>&amp;</code>(AND)를 합집합으로, <code>|</code>(OR)를 교집합으로 거꾸로 연결한다. 처방으로 5비트 예제 <code>A = 10110</code>(\(\{1, 3, 4\}\)), <code>B = 01110</code>(\(\{2, 3, 4\}\))을 세로로 정렬해 <code>A | B = 11110</code>(하나라도 1이면 1 = 합집합), <code>A &amp; B = 00110</code>(둘 다 1이면 1 = 교집합), <code>A ^ B = 11000</code>(다를 때만 1 = 대칭차집합)을 직접 계산시켜 앞의 진리표 단원과 완벽히 통합한다.
+            </li>
+            <li><strong>직관적 비유·판서 흐름</strong>:
+              <strong>① 도서관 사서 비유</strong>: 리스트 중복 검사(1번 서가부터 전수 조사, \(O(N)\)) vs 해시셋(제목으로 서가 번호를 즉시 계산해 해당 칸만 확인, 평균 \(O(1)\)) → <strong>② \(n\)자리 이진수와 부분집합의 일대일 대응표</strong>(<code>000</code>=\(\varnothing\) ~ <code>111</code>=\(\{a,b,c\}\), 총 \(2^3 = 8\)개) → <strong>③ 수학 기호와 비트 연산 매칭표</strong>(\(\cup \leftrightarrow\) <code>|</code>, \(\cap \leftrightarrow\) <code>&amp;</code>, \(^c \leftrightarrow\) <code>~</code>, \(\triangle \leftrightarrow\) <code>^</code>)로 추상 수학이 실제 컴퓨터 하드웨어 연산과 똑같은 구조임을 보여 준다.
+            </li>
+            <li><strong>선수·후속 단원 연계</strong>:
+              부분집합의 개수 \(2^n\)과 명제의 진리표(선수) ↔ 고등학교 정보(자료구조 <code>HashSet</code>·<code>TreeSet</code>, 비트마스킹 동적계획법), 데이터베이스 SQL 집합 질의(<code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code>), 이산수학의 불 대수(Boolean Algebra)(후속·실무).
+            </li>
+            <li><strong>수업·평가 주의점</strong>:
+              수학과 정보 교과의 융합 수업이나 학생부 세특(세부능력 및 특기사항) 심화 탐구 주제로 활용도가 매우 높다. 수학에 흥미가 낮은 학생에게도 파이썬 <code>set</code>으로 두 동아리 명단의 합집합·교집합·차집합을 3줄 코드로 구하는 시연을 5분만 보여 주면 집합의 실용성을 즉각 체감한다. 평가 시에는 프로그래밍 문법 암기를 묻지 말고, "원소가 \(n\)개인 집합의 부분집합이 \(2^n\)개임을 이진수 대응으로 설명하라" 같은 수학적 본질 중심의 수행 과제로 설계할 것.
+            </li>
+          </ul>
+        </details>
+  </article>
+</body>
+
+</html>

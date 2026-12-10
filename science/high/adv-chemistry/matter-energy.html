@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="물질과 에너지, 화학 심화, 진로 선택, 2022 개정 교육과정, 이상 기체 방정식, 돌턴의 부분 압력 법칙, 그레이엄의 확산 법칙, 분자 간 상호 작용, 수소 결합, 상평형 그림, 결정성 고체, 단위 세포, 용액의 총괄성, 몰랄 농도, 라울의 법칙, 삼투압, 반트호프 인자, 반응 엔탈피, 헤스 법칙, 결합 에너지, iseohyun">
+  <meta keywords="물질과 에너지, 화학 심화, 진로 선택, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>물질과 에너지: 화학 심화(진로 선택) - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 안내 · 고등학교 과학 진로 선택 〈물질과 에너지〉</span>
+      <ul>
+        <li><strong>교과 구분 · 과목명 · 핵심 영역</strong>: 고등학교 과학 진로 선택 과목 <strong>물질과 에너지</strong> (성취기준 <var>12물에01-01</var> ~ <var>12물에03-02</var> 중심: 기체·액체·고체 상태, 용액의 총괄성, 반응 엔탈피와 헤스 법칙). 교과 전체의 후속 축인 엔트로피·자발성(<var>12물에03-03</var>)과 반응 속도(<var>12물에04-01</var>~<var>04-04</var>)로 자연스럽게 연결됩니다.</li>
+        <li><strong>2028 수능 범위 및 2015 개정(화학Ⅱ) 대비 개편 포인트</strong>: 2028학년도 대입 수능 과학탐구는 공통 과목 <strong>통합과학</strong> 단일 체계로 출제되므로, 진로 선택 과목인 〈물질과 에너지〉는 수능 직접 출제 범위에는 포함되지 않으나 <strong>고교 내신·학점제 전공 적합성 평가·이공계(화학·화공·신소재·의약학·생명) 대학 일반화학 직결 핵심 과목</strong>입니다. 2015 개정 〈화학Ⅱ〉가 2022 개정에서 <strong>〈물질과 에너지〉</strong>(물질의 상태·용액·엔탈피·자발성·반응 속도)와 <strong>〈화학 반응의 세계〉</strong>(화학 평형·산염기 평형·전기 화학)로 전문 분화되면서, 본 과목은 물리화학적 상태 방정식·분자 간 힘·열화학의 정량적 사고력을 집중 강화합니다.</li>
+        <li><strong>선수 단원 연계</strong>:
+          중1 <a href="../../middle/first/gas.html">기체의 성질</a>(보일·샤를 법칙 정성·비례 이해),
+          중1 <a href="../../middle/first/matter.html">물질의 상태 변화</a>(증발·끓음·상태 변화 열에너지),
+          중2 <a href="../../middle/second/substance.html">물질의 특성</a>(밀도·끓는점·어는점·용해도),
+          중3 <a href="../../middle/third/equation.html">화학 반응의 규칙과 에너지 변화</a>(몰·화학 반응식·발열/흡열 기초),
+          고1 통합과학 <a href="../integrated1/universe.html">물질의 규칙성과 결합</a>(이온·공유·금속 결합),
+          고1 통합과학 <a href="../integrated2/chemistry.html">화학 변화</a> 및 일반 선택 〈화학〉(몰과 아보가드로수, 전기 음성도, 분자의 극성, 화학 반응에서의 열 출입).
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      일반 선택 〈화학〉이 원자 한 개와 분자 한 개의 미시적 결합·구조(루이스 구조, 분자 기하, 극성)에 초점을 맞추었다면,
+      진로 선택 <strong>〈물질과 에너지〉</strong>는 수조(몰, \(10^{23}\)개) 단위의 입자들이 집단으로 모였을 때 나타나는
+      <strong>거시적 상태(기체·액체·고체·용액)와 에너지 출입(엔탈피)</strong>을 수학적으로 통합해 해석하는 물리화학의 관문입니다.
+    </p>
+    <p>
+      이 문서의 네 대단원은 하나의 일관된 에너지 서사로 연결됩니다.
+      <strong>기체</strong>에서는 분자 간 인력을 0으로 이상화하여 \(PV = nRT\)와 부분 압력을 정복하고,
+      <strong>액체·고체</strong>에서는 비로소 분자 간 상호 작용(쌍극자·분산력·수소 결합)과 결정 격자를 도입하여 끓는점·상평형·단위 세포를 설명하며,
+      <strong>용액</strong>에서는 용질 입자가 섞일 때 증기 압력이 내려가며 끓는점·어는점·삼투압이 연쇄적으로 이동하는 총괄성을 정량화하고,
+      <strong>반응 엔탈피와 헤스 법칙</strong>에서는 화학 결합의 절단과 형성에 수반되는 열에너지를 상태 함수 원리로 완벽히 계산합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 〈물질과 에너지〉 핵심 4대 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>대단원</th>
+          <th>관련 성취기준</th>
+          <th>핵심 공식 및 정량 원리</th>
+          <th>대학 일반화학·전공 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>기체의 성질과 이상 기체 방정식</strong></td>
+          <td><var>12물에01-01</var><br><var>12물에01-02</var></td>
+          <td>\(PV = nRT\), \(d = \dfrac{PM}{RT}\), \(P_i = X_i P_{\text{total}}\), \(\dfrac{v_A}{v_B} = \sqrt{\dfrac{M_B}{M_A}}\), 실제 기체 편차(\(Z\))</td>
+          <td>기체 분자 운동론, 반데르발스 상태 방정식, 화학공학 공정 설계</td>
+        </tr>
+        <tr>
+          <td><strong>분자 간 상호 작용과 액체·고체의 구조</strong></td>
+          <td><var>12물에01-03</var><br><var>12물에01-04</var><br><var>12물에02-01</var></td>
+          <td>쌍극자-쌍극자 힘, 분산력(분자량·표면적), 수소 결합(\(\text{F, O, N}\)), 증기 압력·상평형(\(\text{H}_2\text{O}\) vs \(\text{CO}_2\)), SC·BCC·FCC 단위 세포</td>
+          <td>응집 물질 물리·신소재 결정학(XRD, 브래그 법칙), 생화학 수소 결합</td>
+        </tr>
+        <tr>
+          <td><strong>용액의 농도와 총괄성</strong></td>
+          <td><var>12물에02-02</var><br><var>12물에02-03</var></td>
+          <td>\(\% \leftrightarrow M \leftrightarrow m \leftrightarrow X\) 변환, \(\Delta P = P_0 X_{\text{용질}}\), \(\Delta T_b = i K_b m\), \(\Delta T_f = i K_f m\), \(\Pi = i M R T\)</td>
+          <td>화학 퍼텐셜과 상평형 열역학, 고분자 분자량 분석, 생리학 삼투 조절</td>
+        </tr>
+        <tr>
+          <td><strong>반응 엔탈피와 헤스 법칙</strong></td>
+          <td><var>12물에03-01</var><br><var>12물에03-02</var></td>
+          <td>열화학 반응식, \(\Delta H_{\text{rxn}}^\circ = \sum \Delta H_f^\circ(\text{생성물}) - \sum \Delta H_f^\circ(\text{반응물})\), 헤스 법칙, \(\Delta H \approx \sum E_{\text{반응물 결합}} - \sum E_{\text{생성물 결합}}\)</td>
+          <td>열역학 제1·2법칙, 깁스 자유 에너지(\(\Delta G = \Delta H - T\Delta S\)), 본-하버 순환</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 기체의 성질과 이상 기체 방정식 -->
+    <!-- ===================================================================== -->
+    <h1>기체의 성질과 이상 기체 방정식</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · <var>12물에01-01</var> <var>12물에01-02</var></span>
+      <ul>
+        <li><strong>압력의 단위 환산</strong>: \(1\text{ atm} = 760\text{ mmHg} = 760\text{ Torr} = 101{,}325\text{ Pa} = 101.325\text{ kPa} \approx 1.013\text{ bar}\).</li>
+        <li><strong>절대 온도(켈빈, K)</strong>: \(T(\text{K}) = t(^\circ\text{C}) + 273.15\) (고교 계산에서는 주로 \(t + 273\) 사용). 모든 기체 법칙의 온도 \(T\)는 예외 없이 <strong>절대 온도(K)</strong>로 대입해야 합니다!</li>
+        <li><strong>몰(mol)과 화학식량</strong>: \(n = \dfrac{w}{M} = \dfrac{N}{N_A}\) (\(N_A \approx 6.02 \times 10^{23}\text{ mol}^{-1}\)). 표준 상태(\(0^\circ\text{C}, 1\text{ atm}\), STP)에서 이상 기체 \(1\text{ mol}\)의 부피는 \(22.4\text{ L}\)입니다.</li>
+      </ul>
+    </div>
+
+    <h2>보일·샤를·아보가드로 법칙의 통합과 이상 기체 방정식</h2>
+    <p>
+      기체 시료의 거시적 상태는 단 네 가지 상태 변수 — <strong>압력(\(P\)), 부피(\(V\)), 절대 온도(\(T\)), 몰수(\(n\))</strong> — 로 완전히 결정됩니다.
+      17~19세기에 개별적으로 발견된 세 가지 실험 법칙은 기체의 분자 자체 부피와 분자 간 인력을 무시한 <strong>이상 기체(Ideal Gas)</strong> 모형 아래 하나의 상태 방정식으로 완벽히 통합됩니다.
+    </p>
+
+    <ul>
+      <li><strong>보일 법칙 (Boyle's Law, \(n, T\) 일정)</strong>: 일정한 온도와 양의 기체에서 부피는 압력에 반비례한다.
+        \(V \propto \dfrac{1}{P} \iff P_1 V_1 = P_2 V_2 = \text{일정}\).</li>
+      <li><strong>샤를 법칙 (Charles's Law, \(n, P\) 일정)</strong>: 일정한 압력과 양의 기체에서 부피는 절대 온도에 비례한다.
+        \(V \propto T \iff \dfrac{V_1}{T_1} = \dfrac{V_2}{T_2} = \text{일정}\) (섭씨 \(1^\circ\text{C}\) 상승마다 \(0^\circ\text{C}\) 부피의 \(\dfrac{1}{273}\)씩 팽창).</li>
+      <li><strong>아보가드로 법칙 (Avogadro's Law, \(T, P\) 일정)</strong>: 같은 온도와 압력에서 기체의 부피는 종류에 관계없이 몰수에 비례한다.
+        \(V \propto n \iff \dfrac{V_1}{n_1} = \dfrac{V_2}{n_2} = \text{일정}\).</li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>핵심 유도 · 세 실험 법칙에서 이상 기체 방정식 \(PV = nRT\) 도출</strong>
+      <p>
+        세 비례 관계 \(V \propto \dfrac{1}{P}\) (\(n, T\) 일정), \(V \propto T\) (\(n, P\) 일정), \(V \propto n\) (\(T, P\) 일정)을 동시에 결합하면
+        $$V \propto \frac{nT}{P}$$
+        가 됩니다. 여기에 기체의 종류와 무관한 보편 비례 상수인 <strong>기체 상수 \(R\)</strong>을 도입하면
+        $$PV = nRT$$
+        를 얻습니다. \(0^\circ\text{C}\)(\(273.15\text{ K}\)), \(1\text{ atm}\)에서 이상 기체 \(1\text{ mol}\)이 차지하는 부피 \(V = 22.414\text{ L}\)를 대입하면 기체 상수 \(R\)의 수치가 결정됩니다.
+        $$R = \frac{PV}{nT} = \frac{1.000\text{ atm} \times 22.414\text{ L}}{1.000\text{ mol} \times 273.15\text{ K}} \approx 0.08206\text{ atm}\cdot\text{L/(mol}\cdot\text{K)} \approx 0.082\text{ atm}\cdot\text{L/(mol}\cdot\text{K)}$$
+        SI 기본 단위(\(P\)는 \(\text{Pa} = \text{N/m}^2\), \(V\)는 \(\text{m}^3\))로 환산하면 \(1\text{ atm}\cdot\text{L} = 101{,}325\text{ Pa} \times 10^{-3}\text{ m}^3 = 101.325\text{ J}\)이므로
+        $$R = 0.08206 \times 101.325 \approx 8.314\text{ J/(mol}\cdot\text{K)}$$
+        이 됩니다. 기체 상태 방정식 계산에는 \(0.082\text{ atm}\cdot\text{L/(mol}\cdot\text{K)}\)을, 에너지·열역학·속력 계산에는 \(8.314\text{ J/(mol}\cdot\text{K)}\)을 구분해 사용합니다.
+      </p>
+    </div>
+
+    <div class="formula-box">
+      <strong>핵심 공식 1-1 · 이상 기체 방정식과 밀도·분자량 관계식</strong>
+      $$PV = nRT = \frac{w}{M}RT \quad \Longleftrightarrow \quad d = \frac{w}{V} = \frac{PM}{RT}, \quad M = \frac{wRT}{PV} = \frac{dRT}{P}$$
+      <ul>
+        <li><strong>보일-샤를 통합 식</strong> (몰수 \(n\) 일정): \(\dfrac{P_1 V_1}{T_1} = \dfrac{P_2 V_2}{T_2}\)</li>
+        <li><strong>동일 \(T, P\) 조건 밀도비</strong>: \(d = \dfrac{PM}{RT}\)에서 \(T, P\)가 같으면 <strong>기체의 밀도비 = 분자량비</strong>(\(d_A : d_B = M_A : M_B\))!</li>
+        <li><strong>듀마(Dumas) 법</strong>: 휘발성 액체를 작은 구멍이 뚫린 플라스크에 넣고 중탕으로 완전히 기화시킨 뒤 냉각하여 응축된 질량 \(w\)와 플라스크 부피 \(V\), 대기압 \(P\), 중탕 온도 \(T\)로부터 분자량 \(M = \dfrac{wRT}{PV}\)를 구합니다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 이상 기체 방정식을 이용한 기체의 분자량과 밀도 계산</strong>
+      <p>
+        어떤 미지 기체 \(1.10\text{ g}\)을 \(27^\circ\text{C}\), \(1.0\text{ atm}\)에서 측정하였더니 부피가 \(0.615\text{ L}\)였다.
+        이 기체의 분자량 \(M\)과 이 조건에서의 밀도 \(d\)(\(\text{g/L}\))를 구하시오. (단, \(R = 0.082\text{ atm}\cdot\text{L/(mol}\cdot\text{K)}\), \(T(\text{K}) = t + 273\))
+      </p>
+      <ol>
+        <li><strong>절대 온도 변환</strong>: \(T = 27 + 273 = 300\text{ K}\). 따라서 \(RT = 0.082 \times 300 = 24.6\text{ atm}\cdot\text{L/mol}\).</li>
+        <li><strong>분자량 \(M\) 계산</strong>:
+          $$M = \frac{wRT}{PV} = \frac{1.10\text{ g} \times 24.6\text{ atm}\cdot\text{L/mol}}{1.0\text{ atm} \times 0.615\text{ L}} = 1.10 \times 40.0 = 44.0\text{ g/mol}$$
+          (분자량 44인 대표 기체: \(\text{CO}_2\), \(\text{N}_2\text{O}\), \(\text{C}_3\text{H}_8\)).
+        </li>
+        <li><strong>밀도 \(d\) 검증 (두 가지 방법)</strong>:
+          \(d = \dfrac{w}{V} = \dfrac{1.10\text{ g}}{0.615\text{ L}} \approx 1.79\text{ g/L}\),
+          공식 검산: \(d = \dfrac{PM}{RT} = \dfrac{1.0 \times 44.0}{24.6} \approx 1.79\text{ g/L}\). 일치합니다!
+        </li>
+      </ol>
+    </div>
+
+    <h2>돌턴의 부분 압력 법칙과 콕 개방 혼합 기체 계산</h2>
+    <p>
+      서로 화학 반응하지 않는 두 종류 이상의 이상 기체가 같은 용기(부피 \(V\), 온도 \(T\))에 섞여 있을 때,
+      이상 기체는 분자 간 상호 작용이 전혀 없으므로 각 기체 성분 \(i\)는 마치 <strong>다른 기체가 존재하지 않는 것처럼 독립적으로</strong> 용기 벽에 충돌하여 압력을 가합니다.
+      이때 성분 기체 \(i\)가 단독으로 전체 부피 \(V\)를 차지할 때 나타내는 압력을 <strong>부분 압력(분압, \(P_i\))</strong>이라 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 1-2 · 돌턴의 부분 압력 법칙 (Dalton's Law of Partial Pressures)</strong>
+      $$P_{\text{total}} = P_1 + P_2 + \cdots + P_k = \frac{(n_1 + n_2 + \cdots + n_k)RT}{V} = \frac{n_{\text{total}}RT}{V}$$
+      $$P_i = X_i P_{\text{total}} \qquad \left(\text{단, 몰 분율 } X_i = \frac{n_i}{n_{\text{total}}}, \quad \sum_{i=1}^{k} X_i = 1\right)$$
+      <ul>
+        <li><strong>핵심 비례 관계</strong>: 같은 용기(\(V, T\) 동일) 안의 혼합 기체에서는 <strong>부분 압력비 = 몰수비 = 몰 분율비</strong> (\(P_A : P_B = n_A : n_B = X_A : X_B\)).</li>
+        <li><strong>콕(밸브) 개방 공식 (\(T\) 일정, 반응 없음)</strong>: 두 강철 용기 A(\(P_A, V_A\))와 B(\(P_B, V_B\)) 사이의 콕을 열면 각 기체의 몰수 \(n \propto PV\)가 보존되므로
+          $$P_A' = \frac{P_A V_A}{V_A + V_B}, \qquad P_B' = \frac{P_B V_B}{V_A + V_B}, \qquad P_{\text{total}} = \frac{P_A V_A + P_B V_B}{V_A + V_B}$$
+        </li>
+        <li><strong>수상 치환 포집 시 수증기압 보정</strong>: 물 위에서 포집한 기체 속에는 그 온도의 포화 수증기(\(P_{\text{H}_2\text{O}}\))가 반드시 섞여 있으므로, 순수 기체의 압력은 \(P_{\text{기체}} = P_{\text{전체}} - P_{\text{H}_2\text{O}}\)로 구합니다!</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 330" width="740" height="330" role="img" aria-label="콕 개방 전후 혼합 기체의 부분 압력과 전체 압력 계산 모식도">
+        <rect x="0" y="0" width="740" height="330" rx="8" fill="#ffffff" />
+        <text x="20" y="28" font-size="15" font-weight="700" fill="#1e293b">돌턴의 부분 압력 법칙: 콕(밸브) 개방 시 혼합 기체 압력 계산 (온도 T 일정, 연결관 부피 무시)</text>
+
+        <!-- Left Box: Before opening -->
+        <rect x="18" y="44" width="320" height="218" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+        <text x="178" y="66" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">[콕 개방 전] 독립된 두 용기</text>
+
+        <!-- Bulb A (left) -->
+        <circle cx="98" cy="148" r="54" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" />
+        <!-- He particles -->
+        <circle cx="76" cy="122" r="4" fill="#2563eb" />
+        <circle cx="116" cy="120" r="4" fill="#2563eb" />
+        <circle cx="84" cy="176" r="4" fill="#2563eb" />
+        <circle cx="124" cy="166" r="4" fill="#2563eb" />
+        <circle cx="62" cy="152" r="4" fill="#2563eb" />
+        <circle cx="134" cy="140" r="4" fill="#2563eb" />
+        <rect x="70" y="135" width="56" height="22" rx="6" fill="#ffffff" fill-opacity="0.88" />
+        <text x="98" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="#1e40af">He (A)</text>
+        <text x="98" y="219" font-size="11.5" text-anchor="middle" fill="#1e3a8a">P_A = 2.0 atm, V_A = 3.0 L</text>
+        <text x="98" y="236" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">P_A·V_A = 6.0 (∝ n_A)</text>
+
+        <!-- Connecting tube & closed stopcock -->
+        <rect x="151" y="143" width="54" height="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4" />
+        <rect x="173" y="131" width="10" height="34" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2" />
+        <text x="178" y="124" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">콕 닫힘</text>
+
+        <!-- Bulb B (right) -->
+        <circle cx="256" cy="148" r="46" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2" />
+        <!-- N2 particles -->
+        <circle cx="236" cy="122" r="4.2" fill="#dc2626" />
+        <circle cx="268" cy="118" r="4.2" fill="#dc2626" />
+        <circle cx="288" cy="138" r="4.2" fill="#dc2626" />
+        <circle cx="224" cy="154" r="4.2" fill="#dc2626" />
+        <circle cx="248" cy="180" r="4.2" fill="#dc2626" />
+        <circle cx="274" cy="174" r="4.2" fill="#dc2626" />
+        <circle cx="286" cy="160" r="4.2" fill="#dc2626" />
+        <circle cx="252" cy="114" r="4.2" fill="#dc2626" />
+        <rect x="230" y="137" width="52" height="22" rx="6" fill="#ffffff" fill-opacity="0.88" />
+        <text x="256" y="152" font-size="13" font-weight="700" text-anchor="middle" fill="#991b1b">N₂ (B)</text>
+        <text x="256" y="219" font-size="11.5" text-anchor="middle" fill="#991b1b">P_B = 4.0 atm, V_B = 2.0 L</text>
+        <text x="256" y="236" font-size="11.5" font-weight="700" text-anchor="middle" fill="#dc2626">P_B·V_B = 8.0 (∝ n_B)</text>
+
+        <!-- Middle Arrow -->
+        <line x1="344" y1="148" x2="390" y2="148" stroke="#0f172a" stroke-width="2.6" />
+        <polygon points="396,148 384,141 384,155" fill="#0f172a" />
+        <text x="369" y="136" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">콕 개방</text>
+        <text x="369" y="168" font-size="10.5" text-anchor="middle" fill="#475569">확산·혼합</text>
+
+        <!-- Right Box: After opening -->
+        <rect x="402" y="44" width="320" height="218" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+        <text x="562" y="66" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">[콕 개방 후] 균일 혼합 (V_total = 5.0 L)</text>
+
+        <!-- Connected bulbs filled with mixed tint -->
+        <circle cx="482" cy="148" r="54" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.2" />
+        <circle cx="640" cy="148" r="46" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.2" />
+        <rect x="534" y="143" width="60" height="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6" />
+        <line x1="534" y1="144" x2="534" y2="152" stroke="#f5f3ff" stroke-width="3" />
+        <line x1="594" y1="144" x2="594" y2="152" stroke="#f5f3ff" stroke-width="3" />
+        <!-- Open stopcock handle horizontal -->
+        <rect x="551" y="134" width="24" height="7" rx="2" fill="#059669" stroke="#065f46" stroke-width="1.2" />
+        <text x="563" y="128" font-size="10.5" font-weight="700" text-anchor="middle" fill="#047857">콕 열림</text>
+
+        <!-- Mixed particles in Left bulb -->
+        <circle cx="456" cy="126" r="4" fill="#2563eb" />
+        <circle cx="496" cy="122" r="4.5" fill="#dc2626" />
+        <circle cx="468" cy="168" r="4.5" fill="#dc2626" />
+        <circle cx="508" cy="158" r="4" fill="#2563eb" />
+        <circle cx="450" cy="150" r="4.5" fill="#dc2626" />
+        <circle cx="482" cy="146" r="4" fill="#2563eb" />
+        <circle cx="494" cy="176" r="4.5" fill="#dc2626" />
+        <circle cx="476" cy="118" r="4.5" fill="#dc2626" />
+
+        <!-- Mixed particles in Right bulb -->
+        <circle cx="622" cy="130" r="4" fill="#2563eb" />
+        <circle cx="654" cy="126" r="4.5" fill="#dc2626" />
+        <circle cx="662" cy="154" r="4" fill="#2563eb" />
+        <circle cx="618" cy="160" r="4.5" fill="#dc2626" />
+        <circle cx="640" cy="172" r="4.5" fill="#dc2626" />
+        <circle cx="642" cy="144" r="4" fill="#2563eb" />
+
+        <text x="562" y="218" font-size="11.5" text-anchor="middle" fill="#1d4ed8">P'_He = (2.0×3.0)/5.0 = <tspan font-weight="700">1.2 atm</tspan> (X_He = 3/7)</text>
+        <text x="562" y="236" font-size="11.5" text-anchor="middle" fill="#dc2626">P'_N₂ = (4.0×2.0)/5.0 = <tspan font-weight="700">1.6 atm</tspan> (X_N₂ = 4/7)</text>
+        <text x="562" y="254" font-size="12" font-weight="700" text-anchor="middle" fill="#5b21b6">P_total = 1.2 + 1.6 = 2.8 atm (양쪽 어디서나 동일!)</text>
+
+        <!-- Bottom Summary Strip -->
+        <rect x="18" y="274" width="704" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="370" y="293" font-size="11.5" text-anchor="middle" fill="#1e3a8a">
+          <tspan font-weight="700">핵심 원리:</tspan> 온도 일정 시 각 기체의 PV(= nRT) 보존! 전체 압력은 산술평균(3.0 atm)이 아니라
+        </text>
+        <text x="370" y="310" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">
+          부피 가중 평균 (P_A V_A + P_B V_B) / (V_A + V_B) = (6.0 + 8.0) / 5.0 = 2.8 atm 이 된다!
+        </text>
+      </svg>
+      <div class="caption">콕을 열면 각 기체는 전체 부피(V_A + V_B)로 독립적으로 보일 법칙을 따라 팽창하며, 최종 전체 압력은 각 부분 압력의 합으로 결정된다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 콕 개방 시 화학 반응이 동반되는 혼합 기체와 수상 치환 보정</strong>
+      <p>
+        <strong>(1) 반응 동반 콕 개방</strong>: \(25^\circ\text{C}\)에서 \(2.0\text{ L}\) 플라스크에 \(\text{NH}_3(g)\) \(3.0\text{ atm}\), \(3.0\text{ L}\) 플라스크에 \(\text{HCl}(g)\) \(1.0\text{ atm}\)이 들어 있다.
+        콕을 열어 다음 반응이 완결된 후(\(25^\circ\text{C}\) 유지), 용기 안의 최종 압력을 구하시오. (단, 생성된 고체 \(\text{NH}_4\text{Cl}(s)\)의 부피는 무시한다.)
+        $$\text{NH}_3(g) + \text{HCl}(g) \to \text{NH}_4\text{Cl}(s)$$
+      </p>
+      <ol>
+        <li><strong>몰수 대용량(\(PV\)) 비교</strong>: 온도 \(T\)가 일정하므로 \(n \propto PV\).
+          초기 \(\text{NH}_3\): \(PV = 3.0 \times 2.0 = 6.0\text{ atm}\cdot\text{L}\),
+          초기 \(\text{HCl}\): \(PV = 1.0 \times 3.0 = 3.0\text{ atm}\cdot\text{L}\).</li>
+        <li><strong>한계 반응물 판별 및 소모</strong>: 계수비가 \(1 : 1\)이므로 \(\text{HCl}\)(\(3.0\))이 전부 소모되고, \(\text{NH}_3\)가 \(6.0 - 3.0 = 3.0\text{ atm}\cdot\text{L}\)만큼 남습니다. 생성물 \(\text{NH}_4\text{Cl}(s)\)는 고체이므로 기체 압력에 기여하지 않습니다!</li>
+        <li><strong>최종 압력</strong>: 남은 \(\text{NH}_3(g)\)가 전체 부피 \(V_{\text{total}} = 2.0 + 3.0 = 5.0\text{ L}\)를 채우므로
+          $$P_{\text{최종}} = \frac{3.0\text{ atm}\cdot\text{L}}{5.0\text{ L}} = 0.60\text{ atm}$$
+        </li>
+      </ol>
+      <p>
+        <strong>(2) 수상 치환 보정</strong>: \(25^\circ\text{C}\), 대기압 \(760\text{ mmHg}\) 조건에서 수면 높이를 일치시켜 수상 치환으로 포집한 산소 기체(\(\text{O}_2\))의 부피가 \(246\text{ mL}\)였다.
+        \(25^\circ\text{C}\)에서 물의 포화 수증기압이 \(24\text{ mmHg}\)일 때, 포집된 순수 \(\text{O}_2\)의 부분 압력은
+        $$P_{\text{O}_2} = 760 - 24 = 736\text{ mmHg} = \frac{736}{760}\text{ atm} \approx 0.968\text{ atm}$$
+        이며, 반드시 이 값(\(736\text{ mmHg}\))을 \(PV = nRT\)에 대입해야 \(\text{O}_2\)의 정확한 몰수를 얻습니다.
+      </p>
+    </div>
+
+    <h2>기체 분자 운동론과 그레이엄의 확산 속도 법칙</h2>
+    <p>
+      이상 기체 방정식이 거시적 법칙이라면, <strong>기체 분자 운동론(Kinetic Molecular Theory)</strong>은 그 미시적 원인을 설명합니다.
+      절대 온도 \(T\)는 기체 종류에 무관하게 <strong>기체 분자 \(1\text{ mol}\)의 평균 병진 운동 에너지(\(\overline{E_k}\))</strong>에 정비례합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 유도 · 평균 운동 에너지에서 그레이엄의 확산 법칙 도출</strong>
+      <p>
+        같은 온도 \(T\)에 있는 두 이상 기체 A(분자량 \(M_A\))와 B(분자량 \(M_B\))는 분자의 종류가 달라도 <strong>평균 운동 에너지가 완전히 같습니다</strong>.
+        $$\overline{E_k} = \frac{3}{2}RT = \frac{1}{2} M_A v_{\text{rms},A}^2 = \frac{1}{2} M_B v_{\text{rms},B}^2$$
+        따라서 제곱평균제곱근 속력(root-mean-square speed)은
+        $$v_{\text{rms}} = \sqrt{\frac{3RT}{M}}$$
+        이 되며, 같은 온도에서 두 기체의 확산(diffusion)·분출(effusion) 속도비는 분자량(또는 같은 \(T, P\)에서의 밀도 \(d\))의 제곱근에 반비례합니다.
+        $$\frac{v_A}{v_B} = \sqrt{\frac{M_B}{M_A}} = \sqrt{\frac{d_B}{d_A}}$$
+      </p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 그레이엄의 확산 법칙: 유리관 속 \(\text{NH}_3\)와 \(\text{HCl}\) 흰 연기 실험</strong>
+      <p>
+        길이 \(100\text{ cm}\)의 유리관 양쪽 끝에 각각 진한 암모니아수(\(\text{NH}_3\), \(M = 17.0\))와 진한 염산(\(\text{HCl}\), \(M = 36.5\))을 적신 솜을 동시에 넣었을 때,
+        흰 연기(\(\text{NH}_4\text{Cl}(s)\))가 생기는 위치는 \(\text{NH}_3\) 쪽 끝에서 몇 \(\text{cm}\) 떨어진 곳인가?
+      </p>
+      <ol>
+        <li><strong>확산 속도비 계산</strong>:
+          $$\frac{v_{\text{NH}_3}}{v_{\text{HCl}}} = \sqrt{\frac{M_{\text{HCl}}}{M_{\text{NH}_3}}} = \sqrt{\frac{36.5}{17.0}} \approx \sqrt{2.147} \approx 1.465$$
+        </li>
+        <li><strong>만나는 위치 계산</strong>: 같은 시간 동안 이동한 거리비는 속도비와 같으므로 \(\text{NH}_3\) 쪽에서 떨어진 거리를 \(x\)라 하면
+          $$\frac{x}{100 - x} = 1.465 \implies x = \frac{1.465}{1 + 1.465} \times 100 \approx 59.4\text{ cm}$$
+          가벼운 \(\text{NH}_3\)가 더 빨리 이동하므로 흰 연기는 무거운 <strong>\(\text{HCl}\) 쪽에 더 가까이</strong>(\(\text{HCl}\) 쪽에서 약 \(40.6\text{ cm}\)) 생성됩니다!
+        </li>
+      </ol>
+    </div>
+
+    <h2>실제 기체의 이상 기체 편차: 고압·저온과 반데르발스 보정</h2>
+    <p>
+      이상 기체는 ① <strong>기체 분자 자체의 부피 \(= 0\)</strong>, ② <strong>분자 간 인력·반발력 \(= 0\)</strong>이라는 두 가지 이상적 가정을 전제로 합니다.
+      그러나 실제 기체(Real Gas)는 분자 자체에 유한한 크기가 있고 분자 사이에 인력이 작용하므로, 특히 <strong>고압(분자 간 거리가 좁아짐)</strong>과 <strong>저온(운동 에너지가 작아 인력의 영향이 커짐)</strong>에서 이상 기체 방정식으로부터 크게 벗어납니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>압축 인자 \(Z = \dfrac{PV}{nRT}\)로 해석하는 실제 기체의 편차 (이상 기체는 모든 조건에서 \(Z = 1\))</caption>
+      <thead>
+        <tr>
+          <th>편차 영역</th>
+          <th>주된 원인</th>
+          <th>\(Z = \dfrac{PV}{nRT}\) 부호</th>
+          <th>물리적 해석 및 대표 기체</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>저압 · 고온</strong></td>
+          <td>분자 간 거리가 매우 멀고 운동 에너지가 커서 크기·인력 모두 무시 가능</td>
+          <td>\(Z \approx 1\)</td>
+          <td>실제 기체가 이상 기체에 가장 가깝게 행동함 (\(\text{He, H}_2\)는 특히 넓은 범위에서 이상 기체에 근접).</td>
+        </tr>
+        <tr>
+          <td><strong>중간 압력 · 저온</strong></td>
+          <td><strong>분자 간 인력</strong> 우세</td>
+          <td>\(Z &lt; 1\)</td>
+          <td>분자들이 서로 끌어당겨 벽 충돌 세기가 약해지고(\(P_{\text{실제}} &lt; P_{\text{이상}}\)), 실제 부피가 이상 기체보다 작아짐. 분자량이 크거나 극성인 \(\text{CO}_2, \text{NH}_3, \text{CH}_4\)에서 뚜렷함.</td>
+        </tr>
+        <tr>
+          <td><strong>매우 높은 압력</strong></td>
+          <td><strong>분자 자체의 부피(배제 부피)</strong> 우세</td>
+          <td>\(Z &gt; 1\)</td>
+          <td>분자가 자유롭게 움직일 빈 공간이 줄어 압축이 어려워지고(\(V_{\text{실제}} &gt; V_{\text{이상}}\)), 반발력이 작용함. 모든 기체는 충분히 높은 압력에서 \(Z &gt; 1\)로 상승!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>심화 연결 · 반데르발스 상태 방정식 (van der Waals Equation)</strong>
+      $$\left(P + a\frac{n^2}{V^2}\right)(V - nb) = nRT$$
+      <ul>
+        <li><strong>인력 보정항 \(+a\dfrac{n^2}{V^2}\)</strong>: 인력 때문에 측정 압력 \(P\)가 이상 기체 압력보다 작아진 만큼을 보상합니다. 분자 간 인력이 강할수록 상수 \(a\)가 큽니다(\(\text{H}_2\text{O}, \text{NH}_3 &gt; \text{CO}_2 &gt; \text{N}_2 &gt; \text{He}\)).</li>
+        <li><strong>분자 부피 보정항 \(-nb\)</strong>: 분자 자체가 차지해 다른 분자가 들어갈 수 없는 배제 부피를 뺍니다. 분자 크기가 클수록 상수 \(b\)가 큽니다.</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>최다 실수 경보 · 기체 단원 3대 함정</strong>
+      <ol>
+        <li><strong>섭씨 온도(\(^\circ\text{C}\)) 그대로 대입</strong>: "\(20^\circ\text{C}\)에서 \(40^\circ\text{C}\)로 올리면 부피가 2배 된다"(×)! 절대 온도비는 \(\dfrac{313\text{ K}}{293\text{ K}} \approx 1.07\)배에 불과합니다.</li>
+        <li><strong>혼합 기체 전체 압력을 단순 평균으로 착각</strong>: \(2\text{ atm}\)과 \(4\text{ atm}\)을 섞으면 무조건 \(3\text{ atm}\)이 아닙니다! 부피가 다르면 반드시 \(P_{\text{total}} = \dfrac{P_A V_A + P_B V_B}{V_A + V_B}\)로 <strong>부피 가중 평균</strong>해야 합니다.</li>
+        <li><strong>"같은 온도에서 무거운 기체가 운동 에너지가 크다"(×)</strong>: 평균 병진 운동 에너지는 오직 온도만의 함수(\(\overline{E_k} = \frac{3}{2}RT\))이므로 질량에 무관하게 같습니다! 무거운 기체는 대신 <strong>평균 속력(\(v \propto 1/\sqrt{M}\))이 느립니다</strong>.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 이상 기체 방정식 통합, 콕 개방 분압 전략, 실제 기체 편차 시각화</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          "중학교 때 배운 보일 법칙(\(PV=\text{일정}\))과 샤를 법칙(\(V/T=\text{일정}\))만으로는 '헬륨 풍선에 헬륨을 더 불어넣으면서 산 위로 올라가 온도와 압력이 동시에 바뀔 때'를 풀 수 없습니다. 네 변수 \(P, V, T, n\)을 한 줄의 법칙으로 묶을 수 있을까요?",
+          "콕으로 막혀 있던 두 유리구(A: \(2\text{ atm}, 3\text{ L}\), B: \(4\text{ atm}, 2\text{ L}\))의 콕을 열면 전체 압력은 정확히 \(3\text{ atm}\)일까요, 아니면 \(3\text{ atm}\)보다 작을까요 클까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>기체 상수 \(R\) 단위 혼동</strong>: \(0.082\)를 쓸 때 압력은 \(\text{atm}\), 부피는 \(\text{L}\)여야 하는데 \(\text{mL}\)나 \(\text{mmHg}\)를 그대로 넣어 자릿수가 \(1000\)배 틀리는 실수가 속출합니다. 칠판 오른쪽 상단에 <strong>단위 체크박스 <code>[atm · L · mol · K → R=0.082]</code></strong>를 단원 내내 고정해 두세요.
+          ② <strong>콕 개방 후 각 기체가 원래 용기에 더 많이 남아 있다는 착각</strong>: "콕을 열면 A 기체는 A 쪽에, B 기체는 B 쪽에 조금 더 몰려 있지 않을까요?" → 평형에 도달하면 확산에 의해 <strong>어느 지점을 찍어도 조성이 완전히 균일</strong>하며, 단 <strong>각 용기에 들어 있는 전체 몰수는 부피비(\(V_A : V_B\))</strong>로 나누어진다는 점을 구슬 그림으로 확인시켜 주세요.
+          ③ <strong>고압에서 \(Z &lt; 1\)인지 \(Z &gt; 1\)인지 암기 혼동</strong>: "압력이 올라가면 처음엔 적당히 가까워져 서로 잡아당겨 <strong>오그라들고(\(Z &lt; 1\))</strong>, 너무 꽉 누르면 몸뚱이끼리 부딪혀 더 안 줄어드니 <strong>버틴다(\(Z &gt; 1\))</strong>"는 2단계 시나리오로 설명하면 \(Z\) 그래프의 U자형 꺾임이 단번에 이해됩니다.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          <strong>'지하철 객차 비유'</strong>로 실제 기체를 설명해 보세요: 승객이 텅 빈 첫차(저압·고온) = 이상 기체; 출근길에 적당히 타서 친구끼리 뭉쳐 서 있는 상태(중간 압력, 인력 우세) = \(Z &lt; 1\); 만원 지하철에서 사람 몸피 때문에 더 이상 못 밀어 넣는 상태(초고압, 분자 자체 부피 우세) = \(Z &gt; 1\)!
+          실험 및 판서 흐름: ① 주사기·압력 센서로 \(PV\) 일정 확인 → ② \(PV=nRT\) 유도 및 듀마 법(에탄올/아세톤 분자량 측정 시범) → ③ <strong>\(PV = \text{상대 몰수}\) 치환 풀이법</strong>으로 콕 개방 문제(반응 없는 경우 → 반응 있는 경우 → 피스톤 연결 확장) 단계별 훈련 → ④ 유리관 양끝 \(\text{NH}_3/\text{HCl}\) 흰 연기 영상·시범으로 그레이엄 법칙 마무리.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중1 <a href="../../middle/first/gas.html">기체의 성질</a>의 보일·샤를 그래프가 수학적 통합 방정식으로 격상되는 자리이며, 곧바로 이어지는 2단원(분자 간 인력이 실제 기체의 \(a\) 상수와 액화 조건을 결정)과 3단원(삼투압 \(\Pi = MRT\)가 이상 기체 방정식 \(P = (n/V)RT\)와 완벽히 동형!)의 초석이 됩니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          내신·모의고사 킬러 문항은 <strong>'고정된 콕' 대신 '자유롭게 움직이는 피스톤'</strong>으로 두 기체를 나눈 장치입니다! 피스톤이 정지하면 양쪽의 <strong>압력이 같아지고(\(P_A = P_B\)) 부피비 = 몰수비(\(V_A : V_B = n_A : n_B\))</strong>가 된다는 점을 콕 개방(\(V\) 고정, 압력 합산)과 정면 비교하는 문항을 반드시 한 세트 다루어 주세요. 서술형 핵심어: <em>절대 온도(K), 독립적 충돌, 몰 분율(\(X_i\)), 분자 간 인력 vs 분자 자체 부피</em>.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 분자 간 상호 작용과 액체·고체의 구조 -->
+    <!-- ===================================================================== -->
+    <h1>분자 간 상호 작용과 액체·고체의 구조</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · <var>12물에01-03</var> <var>12물에01-04</var> <var>12물에02-01</var></span>
+      <ul>
+        <li><strong>전기 음성도와 극성 분자</strong>: 공유 결합에서 전자를 끌어당기는 상대적 세기(\(\text{F} \approx 4.0 &gt; \text{O} \approx 3.5 &gt; \text{N} \approx 3.0 \approx \text{Cl} &gt; \text{C} \approx 2.5 &gt; \text{H} \approx 2.1\)). 결합의 쌍극자 모멘트 벡터 합이 \(0\)이 아니면 <strong>극성 분자</strong>(\(\text{H}_2\text{O, NH}_3, \text{HCl}\)), 대칭으로 상쇄되어 \(0\)이면 <strong>무극성 분자</strong>(\(\text{CO}_2, \text{CH}_4, \text{BF}_3\))입니다.</li>
+        <li><strong>분자 내 결합 vs 분자 간 힘</strong>: 물이 끓어 수증기가 될 때 끊어지는 것은 분자 안의 공유 결합(\(\text{O}-\text{H}\), 약 \(463\text{ kJ/mol}\))이 아니라, 이웃한 물 분자 사이의 <strong>분자 간 인력</strong>(수소 결합, 약 \(20\text{ kJ/mol}\))입니다!</li>
+      </ul>
+    </div>
+
+    <h2>분자 간 상호 작용: 쌍극자-쌍극자 힘, 분산력, 수소 결합</h2>
+    <p>
+      만약 분자 사이에 아무런 인력이 없다면 이 세상의 모든 물질은 절대 영도 바로 위에서도 기체로만 존재할 것입니다.
+      물질이 액체나 고체로 응축되고 고유한 끓는점·녹는점·점성을 갖는 이유는 분자들 사이에 작용하는 정전기적 인력인 <strong>분자 간 상호 작용(Intermolecular Forces, IMF)</strong> 때문입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>분자 간 상호 작용 3대 유형과 화학 결합의 세기 비교</caption>
+      <thead>
+        <tr>
+          <th>상호 작용 유형</th>
+          <th>작용 대상</th>
+          <th>발생 원리</th>
+          <th>세기를 결정하는 핵심 요인</th>
+          <th>대표 에너지 (kJ/mol)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>분산력<br>(런던 힘, London Dispersion)</strong></td>
+          <td><strong>모든 분자·원자</strong><br>(무극성 분자에서는 유일한 힘!)</td>
+          <td>전자 구름의 순간적 치우침(순간 쌍극자)이 이웃 분자에 유발 쌍극자를 유도하여 정전기적 인력 형성</td>
+          <td>① <strong>분자량(총 전자 수·편극률)</strong>이 클수록 강함<br>② 분자량이 비슷하면 <strong>접촉 표면적</strong>이 넓을수록 강함 (직선형 &gt; 가지형!)</td>
+          <td>\(0.05 \sim 40\)<br>(고분자에서는 매우 커짐)</td>
+        </tr>
+        <tr>
+          <td><strong>쌍극자-쌍극자 힘<br>(Dipole-Dipole)</strong></td>
+          <td><strong>극성 분자</strong> 사이</td>
+          <td>영구 쌍극자의 부분 양전하(\(\delta^+\))와 이웃 분자의 부분 음전하(\(\delta^-\)) 사이의 정전기적 인력</td>
+          <td>분자량이 비슷할 때 <strong>쌍극자 모멘트(\(\mu\))</strong>가 클수록 강함 (예: \(\text{HCl}\) vs \(\text{F}_2\), 아세톤 vs 아이소뷰테인)</td>
+          <td>\(5 \sim 25\)</td>
+        </tr>
+        <tr>
+          <td><strong>수소 결합<br>(Hydrogen Bonding)</strong></td>
+          <td><strong>\(\text{F, O, N}\)에 직접 결합한 \(\text{H}\)</strong>가 있는 분자 사이</td>
+          <td>전기 음성도가 매우 크고 크기가 작은 \(\text{F, O, N}\)에 결합해 양전하 밀도가 극대화된 \(\text{H}^{\delta+}\)와 이웃 분자 \(\text{F, O, N}\)의 <strong>비공유 전자쌍</strong> 사이의 초강력 쌍극자 인력</td>
+          <td>① 결합 원소의 전기 음성도(\(\text{F} &gt; \text{O} &gt; \text{N}\))<br>② <strong>분자당 형성 가능한 수소 결합 수</strong> (\(\text{H}_2\text{O}\): 평균 2개/분자 &gt; \(\text{HF, NH}_3\): 평균 1개/분자!)</td>
+          <td>\(10 \sim 40\)<br>(일반 쌍극자 힘보다 훨씬 강함)</td>
+        </tr>
+        <tr>
+          <td><em>(비교) 공유·이온 결합</em></td>
+          <td>분자 내부 원자 / 이온 격자</td>
+          <td>전자쌍 공유 또는 완전 전하 간 쿨롱 인력</td>
+          <td>결합 차수, 원자 반지름, 이온 전하량</td>
+          <td>\(150 \sim 1000+\)<br>(분자 간 힘의 약 10~50배)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>분산력의 두 얼굴: 분자량 효과 vs 표면적(구조 이성질체) 효과</h3>
+    <ul>
+      <li><strong>할로젠 원소(\(\text{F}_2 \to \text{Cl}_2 \to \text{Br}_2 \to \text{I}_2\))의 상온 상태 변화</strong>: 모두 무극성 분자이므로 분산력만 작용하지만, 원자 번호(전자 수·분자량)가 커질수록 전자 구름이 쉽게 찌그러져(편극률 증가) 분산력이 급격히 강해집니다. 그 결과 상온에서 \(\text{F}_2, \text{Cl}_2\)는 <strong>기체</strong>, \(\text{Br}_2\)는 <strong>액체</strong>, \(\text{I}_2\)는 <strong>고체</strong>로 존재합니다!</li>
+      <li><strong>표면적 의존성 (탄소수 5개 이성질체 \(\text{C}_5\text{H}_{12}\))</strong>: 분자량이 \(72\)로 완전히 같아도 길쭉한 사슬 모양의 <strong>n-펜테인</strong>(끓는점 \(36.1^\circ\text{C}\))이 공처럼 뭉친 <strong>네오펜테인</strong>(2,2-다이메틸프로페인, 끓는점 \(9.5^\circ\text{C}\))보다 이웃 분자와의 접촉 면적이 훨씬 넓어 분산력이 크고 끓는점이 무려 \(26.6^\circ\text{C}\)나 높습니다!</li>
+      <li><strong>극성 vs 분산력 역전 현상</strong>: 할로젠화 수소 \(\text{HCl}(-85.1^\circ\text{C}) &lt; \text{HBr}(-66.8^\circ\text{C}) &lt; \text{HI}(-35.4^\circ\text{C})\)에서 전기 음성도 차이와 쌍극자 모멘트는 \(\text{HCl}\)이 가장 크지만, 끓는점은 오히려 \(\text{HI}\)가 가장 높습니다! 이유는 \(\text{I}\) 원자의 전자 수가 압도적으로 많아 <strong>분산력 증가 폭이 쌍극자-쌍극자 힘 감소 폭을 압도</strong>하기 때문입니다.</li>
+    </ul>
+
+    <h3>수소 결합과 14~17족 수소화물의 끓는점 이상 현상</h3>
+    <p>
+      14족 수소화물(\(\text{CH}_4, \text{SiH}_4, \text{GeH}_4, \text{SnH}_4\))은 모두 정사면체 무극성 분자이므로 주기가 커질수록 분자량과 분산력이 증가해 끓는점이 매끄러운 직선 형태로 상승합니다.
+      그러나 15, 16, 17족의 2주기 수소화물인 <strong>\(\text{NH}_3, \text{H}_2\text{O}, \text{HF}\)</strong>는 같은 족의 무거운 3~5주기 수소화물보다 분자량이 훨씬 작음에도 불구하고 <strong>끓는점이 비정상적으로 치솟는 점프 현상</strong>을 보입니다. 바로 <strong>수소 결합</strong> 때문입니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 390" width="760" height="390" role="img" aria-label="14족에서 17족 수소화물의 주기별 끓는점 그래프와 물, 플루오린화 수소, 암모니아의 수소 결합 점프">
+        <rect x="0" y="0" width="760" height="390" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14.5" font-weight="700" fill="#1e293b">14~17족 수소화물의 끓는점 비교: H₂O · HF · NH₃의 수소 결합(Hydrogen Bond) 점프</text>
+
+        <!-- Plot area: x in [95, 555], y in [50, 350] => y(T) = 170 - T -->
+        <!-- Highlight zone for hydrogen bonding -->
+        <rect x="102" y="54" width="72" height="162" rx="10" fill="#fef3c7" fill-opacity="0.55" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3" />
+        <text x="138" y="47" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">수소 결합 점프 영역</text>
+
+        <!-- Horizontal grid lines -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="95" y1="70" x2="555" y2="70" />   <!-- +100 -->
+          <line x1="95" y1="120" x2="555" y2="120" /> <!-- +50 -->
+          <line x1="95" y1="220" x2="555" y2="220" /> <!-- -50 -->
+          <line x1="95" y1="270" x2="555" y2="270" /> <!-- -100 -->
+          <line x1="95" y1="320" x2="555" y2="320" /> <!-- -150 -->
+        </g>
+        <!-- 0°C reference line -->
+        <line x1="95" y1="170" x2="555" y2="170" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4" />
+
+        <!-- Axes -->
+        <line x1="95" y1="45" x2="95" y2="352" stroke="#1e293b" stroke-width="2" />
+        <line x1="95" y1="352" x2="565" y2="352" stroke="#1e293b" stroke-width="2" />
+
+        <!-- Y-axis ticks & labels -->
+        <g font-size="11" text-anchor="end" fill="#475569">
+          <text x="87" y="74">+100</text>
+          <text x="87" y="124">+50</text>
+          <text x="87" y="174" font-weight="700" fill="#0f172a">0</text>
+          <text x="87" y="224">-50</text>
+          <text x="87" y="274">-100</text>
+          <text x="87" y="324">-150</text>
+        </g>
+        <text x="32" y="200" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b" transform="rotate(-90 32 200)">끓는점 (°C)</text>
+
+        <!-- X-axis ticks & labels (Period 2=138, 3=270, 4=402, 5=534) -->
+        <g font-size="12" font-weight="700" text-anchor="middle" fill="#334155">
+          <line x1="138" y1="352" x2="138" y2="358" stroke="#1e293b" stroke-width="1.5" />
+          <text x="138" y="374">2주기</text>
+          <line x1="270" y1="352" x2="270" y2="358" stroke="#1e293b" stroke-width="1.5" />
+          <text x="270" y="374">3주기</text>
+          <line x1="402" y1="352" x2="402" y2="358" stroke="#1e293b" stroke-width="1.5" />
+          <text x="402" y="374">4주기</text>
+          <line x1="534" y1="352" x2="534" y2="358" stroke="#1e293b" stroke-width="1.5" />
+          <text x="534" y="374">5주기 (분자량 증가 →)</text>
+        </g>
+
+        <!-- Expected H2O without H-bond (extrapolation dashed) -->
+        <line x1="270" y1="230.3" x2="138" y2="252" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3" />
+        <circle cx="138" cy="252" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+        <line x1="126" y1="248" x2="126" y2="76" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" />
+        <polygon points="126,71 122,80 130,80" fill="#dc2626" />
+        <text x="116" y="138" font-size="10.5" font-weight="700" text-anchor="end" fill="#dc2626">약 +180°C</text>
+        <text x="116" y="151" font-size="10.5" font-weight="700" text-anchor="end" fill="#dc2626">도약!</text>
+
+        <!-- Group 16 (Blue): H2O(100->70), H2S(-60.3->230.3), H2Se(-41.3->211.3), H2Te(-2.2->172.2) -->
+        <polyline points="138,70 270,230.3 402,211.3 534,172.2" fill="none" stroke="#2563eb" stroke-width="2.6" />
+        <circle cx="138" cy="70" r="5" fill="#2563eb" />
+        <circle cx="270" cy="230.3" r="4.5" fill="#2563eb" />
+        <circle cx="402" cy="211.3" r="4.5" fill="#2563eb" />
+        <circle cx="534" cy="172.2" r="4.5" fill="#2563eb" />
+
+        <!-- Group 17 (Red): HF(19.5->150.5), HCl(-85.1->255.1), HBr(-66.8->236.8), HI(-35.4->205.4) -->
+        <polyline points="138,150.5 270,255.1 402,236.8 534,205.4" fill="none" stroke="#dc2626" stroke-width="2.4" />
+        <circle cx="138" cy="150.5" r="5" fill="#dc2626" />
+        <circle cx="270" cy="255.1" r="4.5" fill="#dc2626" />
+        <circle cx="402" cy="236.8" r="4.5" fill="#dc2626" />
+        <circle cx="534" cy="205.4" r="4.5" fill="#dc2626" />
+
+        <!-- Group 15 (Green): NH3(-33.3->203.3), PH3(-87.7->257.7), AsH3(-62.5->232.5), SbH3(-17.1->187.1) -->
+        <polyline points="138,203.3 270,257.7 402,232.5 534,187.1" fill="none" stroke="#059669" stroke-width="2.4" />
+        <circle cx="138" cy="203.3" r="5" fill="#059669" />
+        <circle cx="270" cy="257.7" r="4.5" fill="#059669" />
+        <circle cx="402" cy="232.5" r="4.5" fill="#059669" />
+        <circle cx="534" cy="187.1" r="4.5" fill="#059669" />
+
+        <!-- Group 14 (Slate): CH4(-161.5->331.5), SiH4(-111.9->281.9), GeH4(-88.5->258.5), SnH4(-52->222) -->
+        <polyline points="138,331.5 270,281.9 402,258.5 534,222" fill="none" stroke="#64748b" stroke-width="2.4" />
+        <circle cx="138" cy="331.5" r="4.5" fill="#64748b" />
+        <circle cx="270" cy="281.9" r="4.5" fill="#64748b" />
+        <circle cx="402" cy="258.5" r="4.5" fill="#64748b" />
+        <circle cx="534" cy="222" r="4.5" fill="#64748b" />
+
+        <!-- Data Labels (carefully offset to avoid overlap) -->
+        <text x="150" y="74" font-size="12" font-weight="700" fill="#1d4ed8">H₂O (+100°C)</text>
+        <text x="150" y="154" font-size="12" font-weight="700" fill="#b91c1c">HF (+19.5°C)</text>
+        <text x="150" y="207" font-size="12" font-weight="700" fill="#047857">NH₃ (-33.3°C)</text>
+        <text x="150" y="335" font-size="11.5" font-weight="700" fill="#475569">CH₄ (-161.5°C)</text>
+
+        <text x="276" y="224" font-size="11" fill="#1d4ed8">H₂S</text>
+        <text x="282" y="253" font-size="11" fill="#b91c1c">HCl</text>
+        <text x="258" y="272" font-size="11" text-anchor="end" fill="#047857">PH₃</text>
+        <text x="278" y="294" font-size="11" fill="#475569">SiH₄</text>
+
+        <text x="404" y="204" font-size="11" text-anchor="middle" fill="#1d4ed8">H₂Se</text>
+        <text x="412" y="232" font-size="11" fill="#047857">AsH₃</text>
+        <text x="394" y="248" font-size="11" text-anchor="end" fill="#b91c1c">HBr</text>
+        <text x="408" y="272" font-size="11" fill="#475569">GeH₄</text>
+
+        <text x="544" y="175" font-size="11" font-weight="700" fill="#1d4ed8">H₂Te</text>
+        <text x="544" y="191" font-size="11" font-weight="700" fill="#047857">SbH₃</text>
+        <text x="544" y="209" font-size="11" font-weight="700" fill="#b91c1c">HI</text>
+        <text x="544" y="226" font-size="11" font-weight="700" fill="#475569">SnH₄</text>
+
+        <!-- Right Legend & Key Insight Card -->
+        <rect x="578" y="54" width="168" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="662" y="75" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">족별 범례</text>
+        <line x1="590" y1="92" x2="618" y2="92" stroke="#2563eb" stroke-width="2.8" />
+        <text x="626" y="96" font-size="11.5" font-weight="700" fill="#1d4ed8">16족 (H₂X)</text>
+        <line x1="590" y1="114" x2="618" y2="114" stroke="#dc2626" stroke-width="2.6" />
+        <text x="626" y="118" font-size="11.5" font-weight="700" fill="#b91c1c">17족 (HX)</text>
+        <line x1="590" y1="136" x2="618" y2="136" stroke="#059669" stroke-width="2.6" />
+        <text x="626" y="140" font-size="11.5" font-weight="700" fill="#047857">15족 (XH₃)</text>
+        <line x1="590" y1="158" x2="618" y2="158" stroke="#64748b" stroke-width="2.6" />
+        <text x="626" y="162" font-size="11.5" font-weight="700" fill="#475569">14족 (XH₄)</text>
+
+        <line x1="588" y1="178" x2="736" y2="178" stroke="#cbd5e1" stroke-width="1" />
+        <text x="662" y="198" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">왜 H₂O &gt; HF &gt; NH₃?</text>
+        <text x="588" y="218" font-size="10.5" fill="#1e3a8a">• H₂O: H 2 + 비공유 2쌍</text>
+        <text x="594" y="233" font-size="10.5" font-weight="700" fill="#1d4ed8">→ 평균 2개/분자 (3D 망)</text>
+        <text x="588" y="254" font-size="10.5" fill="#991b1b">• HF: H 1 + 비공유 3쌍</text>
+        <text x="594" y="269" font-size="10.5" font-weight="700" fill="#b91c1c">→ 평균 1개/분자 (사슬)</text>
+        <text x="588" y="290" font-size="10.5" fill="#065f46">• NH₃: H 3 + 비공유 1쌍</text>
+        <text x="594" y="305" font-size="10.5" font-weight="700" fill="#047857">→ 평균 1개/분자 (약함)</text>
+        <text x="588" y="328" font-size="10" fill="#475569">※ 3~5주기는 분자량↑에 따른</text>
+        <text x="594" y="341" font-size="10" font-weight="700" fill="#334155">분산력 증가가 지배적!</text>
+      </svg>
+      <div class="caption">14~17족 수소화물의 끓는점 분포. 14족은 분산력만 작용해 단조 증가하지만, H₂O·HF·NH₃는 수소 결합 덕분에 끓는점이 극적으로 높아지며 특히 3차원 수소 결합망을 이루는 H₂O가 100°C로 압도적이다.</div>
+    </div>
+
+    <h3>물의 독특한 성질: 수소 결합이 빚어낸 생명의 기적</h3>
+    <ul>
+      <li><strong>얼음의 밀도가 액체 물보다 작다 (\(d_{\text{얼음}} \approx 0.917 &lt; d_{\text{물}} \approx 1.00\text{ g/cm}^3\))</strong>: 물이 얼 때 물 분자 1개는 이웃한 4개의 물 분자와 정사면체 방향의 규칙적인 <strong>수소 결합</strong>을 이루어 <strong>육각 고리 형태의 넓은 빈 공간</strong>을 형성합니다. 얼음이 녹으면 일부 수소 결합이 끊어지며 빈 공간으로 물 분자가 밀려 들어가 부피가 줄고 밀도가 커지며, \(4^\circ\text{C}\)에서 최대 밀도(수소 결합 붕괴에 의한 수축과 열운동 팽창의 균형점)를 나타냅니다. 덕분에 겨울철 호수가 표면부터 얼어 수중 생태계가 보존됩니다!</li>
+      <li><strong>비정상적으로 높은 끓는점·기화열·비열·표면 장력</strong>: 분자량이 18에 불과한 물이 상온에서 액체로 존재하고, 기화열(\(40.7\text{ kJ/mol}\))과 비열(\(4.18\text{ J/(g}\cdot\text{K)}\))이 매우 커서 해양성 기후 조절과 항온 동물의 체온 유지(땀 증발 냉각)를 가능하게 합니다.</li>
+      <li><strong>생명 고분자의 구조 안정화</strong>: DNA 이중 나선의 상보적 염기쌍(\(\text{A}=\text{T}\) 수소 결합 2개, \(\text{G}\equiv\text{C}\) 수소 결합 3개)과 단백질의 \(\alpha\)-나선·\(\beta\)-병풍 2차 구조 역시 수소 결합에 의해 유지됩니다.</li>
+    </ul>
+
+    <h2>증기 압력, 끓는점과 상평형 그림 (\(\text{H}_2\text{O}\) vs \(\text{CO}_2\))</h2>
+    <p>
+      밀폐된 진공 용기에 액체를 넣으면 액체 표면에서 운동 에너지가 큰 분자들이 기체로 탈출하는 <strong>증발(evaporation)</strong>이 일어나고,
+      기체 분자 수가 늘어나면 다시 액체 표면으로 돌아오는 <strong>응축(condensation)</strong> 속도가 빨라집니다.
+      마침내 <strong>증발 속도 \(=\) 응축 속도</strong>인 <strong>동적 평형(Dynamic Equilibrium)</strong>에 도달했을 때 기체(증기)가 나타내는 압력을 그 온도에서의 <strong>증기 압력(Vapor Pressure)</strong>이라 합니다.
+    </p>
+    <ul>
+      <li><strong>증기 압력의 결정 요인</strong>: 일정 온도에서 순수 액체의 증기 압력은 오직 <strong>액체의 종류(분자 간 인력이 약할수록 증기 압력이 큼: 다이에틸 에터 &gt; 에탄올 &gt; 물)</strong>와 <strong>온도(온도가 높을수록 지수적으로 증가)</strong>에만 의존합니다. 액체가 바닥에 남아 평형을 유지하는 한 <strong>액체의 양, 표면적, 용기의 부피에는 전혀 무관</strong>합니다!</li>
+      <li><strong>끓는점의 정확한 정의</strong>: 액체의 내부에서도 기포가 형성되어 격렬히 기화하는 현상이 끓음(boiling)이며, <strong>액체의 증기 압력 \(=\) 외부 압력</strong>이 되는 온도가 바로 <strong>끓는점</strong>입니다. 특히 외부 압력이 \(1\text{ atm}\)(\(760\text{ mmHg}\))일 때의 끓는점을 <strong>기준 끓는점(정상 끓는점)</strong>이라 합니다.
+        <ul>
+          <li>높은 산(외부 압력 &lt; \(1\text{ atm}\)) → 더 낮은 온도에서 증기 압력이 외부 압력과 같아지므로 끓는점이 낮아짐(밥이 설익음).</li>
+          <li>압력밥솥(외부 압력 &gt; \(1\text{ atm}\)) → 끓는점이 \(120^\circ\text{C}\) 부근까지 상승하여 조리 시간이 단축됨.</li>
+        </ul>
+      </li>
+      <li><strong>상평형 그림(Phase Diagram)의 핵심 특징점</strong>:
+        <ul>
+          <li><strong>삼중점(Triple Point)</strong>: 고체·액체·기체 세 상이 동시에 동적 평형을 이루는 유일한 \((T, P)\) 지점.</li>
+          <li><strong>임계점(Critical Point)</strong>: 액체와 기체의 경계가 완전히 사라지는 한계 온도(\(T_c\))와 압력(\(P_c\)). \(T &gt; T_c\)에서는 아무리 압력을 높여도 액화시킬 수 없으며, \(T &gt; T_c, P &gt; P_c\) 영역을 <strong>초임계 유체(Supercritical Fluid)</strong>라 합니다 (초임계 \(\text{CO}_2\)는 카페인 추출 등 친환경 용매로 활약!).</li>
+          <li><strong>융해 곡선의 기울기</strong>: 대부분 물질(\(\text{CO}_2\))은 고체 밀도 &gt; 액체 밀도이므로 압력을 높이면 고체가 유리해져 기울기가 <strong>양수(+)</strong>이지만, <strong>물(\(\text{H}_2\text{O}\))</strong>은 얼음 밀도 &lt; 물 밀도이므로 압력을 높이면 부피가 작은 액체 쪽으로 녹아 기울기가 <strong>음수(-)</strong>입니다!</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 350" width="740" height="350" role="img" aria-label="물과 이산화 탄소의 상평형 그림 비교 및 삼중점, 임계점, 1기압 기준선">
+        <rect x="0" y="0" width="740" height="350" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14.5" font-weight="700" fill="#1e293b">상평형 그림 비교: 물(H₂O, 융해 곡선 음의 기울기) vs 이산화 탄소(CO₂, 1 atm 승화)</text>
+
+        <!-- LEFT PANEL: H2O -->
+        <rect x="16" y="40" width="346" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="189" y="61" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">물 (H₂O) 상평형 그림 (축 비선형)</text>
+
+        <!-- H2O Supercritical shading -->
+        <rect x="292" y="74" width="56" height="44" fill="#ede9fe" fill-opacity="0.7" />
+        <text x="320" y="93" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6d28d9">초임계</text>
+        <text x="320" y="105" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6d28d9">유체</text>
+
+        <!-- H2O Axes -->
+        <line x1="60" y1="72" x2="60" y2="294" stroke="#1e293b" stroke-width="1.8" />
+        <line x1="60" y1="294" x2="348" y2="294" stroke="#1e293b" stroke-width="1.8" />
+        <polygon points="60,68 56,76 64,76" fill="#1e293b" />
+        <polygon points="352,294 344,290 344,298" fill="#1e293b" />
+        <text x="48" y="76" font-size="11" font-weight="700" text-anchor="end" fill="#1e293b">P</text>
+        <text x="346" y="312" font-size="11" font-weight="700" text-anchor="end" fill="#1e293b">온도 T (°C)</text>
+
+        <!-- H2O 1 atm line (y=194) -->
+        <line x1="60" y1="194" x2="344" y2="194" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="5,3" />
+        <text x="55" y="198" font-size="10.5" font-weight="700" text-anchor="end" fill="#dc2626">1 atm</text>
+
+        <!-- H2O Curves: Triple T(168, 248), Critical C(292, 118) -->
+        <!-- Sublimation curve -->
+        <path d="M 78 286 Q 130 272 168 248" fill="none" stroke="#1d4ed8" stroke-width="2.4" />
+        <!-- Fusion curve (NEGATIVE SLOPE! leans LEFT from T(168,248) through (156,194) to (134,82)) -->
+        <path d="M 168 248 Q 158 205 134 82" fill="none" stroke="#dc2626" stroke-width="2.8" />
+        <!-- Vaporization curve (T(168,248) through (236,194) to C(292,118)) -->
+        <path d="M 168 248 Q 228 212 292 118" fill="none" stroke="#1d4ed8" stroke-width="2.4" />
+
+        <!-- Critical dashed guides -->
+        <line x1="292" y1="118" x2="292" y2="74" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3,3" />
+        <line x1="292" y1="118" x2="348" y2="118" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3,3" />
+
+        <!-- 1 atm intersections drop lines -->
+        <line x1="156" y1="194" x2="156" y2="294" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="236" y1="194" x2="236" y2="294" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+        <circle cx="156" cy="194" r="3.8" fill="#dc2626" />
+        <circle cx="236" cy="194" r="3.8" fill="#dc2626" />
+        <text x="156" y="309" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">0°C</text>
+        <text x="236" y="309" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">100°C</text>
+
+        <!-- Triple & Critical dots -->
+        <circle cx="168" cy="248" r="4.5" fill="#0f172a" />
+        <text x="174" y="264" font-size="10" font-weight="700" fill="#0f172a">삼중점 T</text>
+        <text x="174" y="276" font-size="9.5" fill="#475569">(0.01°C, 0.006 atm)</text>
+
+        <circle cx="292" cy="118" r="4.5" fill="#7c3aed" />
+        <text x="284" y="114" font-size="10" font-weight="700" text-anchor="end" fill="#6d28d9">임계점 C</text>
+        <text x="284" y="126" font-size="9.5" text-anchor="end" fill="#6d28d9">(374°C, 218 atm)</text>
+
+        <!-- Phase labels -->
+        <text x="102" y="156" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">고체</text>
+        <text x="102" y="171" font-size="10.5" text-anchor="middle" fill="#475569">(얼음)</text>
+        <text x="210" y="148" font-size="13" font-weight="700" text-anchor="middle" fill="#047857">액체 (물)</text>
+        <text x="288" y="246" font-size="13" font-weight="700" text-anchor="middle" fill="#b45309">기체</text>
+        <text x="288" y="261" font-size="10.5" text-anchor="middle" fill="#92400e">(수증기)</text>
+
+        <!-- Slope callout -->
+        <rect x="66" y="78" width="66" height="34" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <text x="99" y="92" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b91c1c">기울기 &lt; 0</text>
+        <text x="99" y="105" font-size="9" text-anchor="middle" fill="#991b1b">P↑→녹는점↓</text>
+
+        <text x="189" y="328" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">1 atm &gt; 삼중점(0.006 atm) → 고체→액체→기체</text>
+
+        <!-- RIGHT PANEL: CO2 -->
+        <rect x="378" y="40" width="346" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="551" y="61" font-size="13.5" font-weight="700" text-anchor="middle" fill="#047857">이산화 탄소 (CO₂) 상평형 그림</text>
+
+        <!-- CO2 Supercritical shading -->
+        <rect x="646" y="74" width="64" height="58" fill="#ede9fe" fill-opacity="0.7" />
+        <text x="678" y="98" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6d28d9">초임계</text>
+        <text x="678" y="110" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6d28d9">유체</text>
+
+        <!-- CO2 Axes -->
+        <line x1="422" y1="72" x2="422" y2="294" stroke="#1e293b" stroke-width="1.8" />
+        <line x1="422" y1="294" x2="710" y2="294" stroke="#1e293b" stroke-width="1.8" />
+        <polygon points="422,68 418,76 426,76" fill="#1e293b" />
+        <polygon points="714,294 706,290 706,298" fill="#1e293b" />
+        <text x="410" y="76" font-size="11" font-weight="700" text-anchor="end" fill="#1e293b">P</text>
+        <text x="708" y="312" font-size="11" font-weight="700" text-anchor="end" fill="#1e293b">온도 T (°C)</text>
+
+        <!-- CO2 1 atm line BELOW triple point (y=252) -->
+        <line x1="422" y1="252" x2="706" y2="252" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="5,3" />
+        <text x="417" y="256" font-size="10.5" font-weight="700" text-anchor="end" fill="#dc2626">1 atm</text>
+
+        <!-- CO2 Curves: Triple T(532, 212), Critical C(646, 132) -->
+        <!-- Sublimation curve passing through (488, 252) -->
+        <path d="M 442 284 Q 486 254 532 212" fill="none" stroke="#047857" stroke-width="2.4" />
+        <!-- Fusion curve (POSITIVE SLOPE! leans RIGHT from T(532,212) to (566,80)) -->
+        <path d="M 532 212 Q 546 150 568 80" fill="none" stroke="#059669" stroke-width="2.8" />
+        <!-- Vaporization curve (T(532,212) to C(646,132)) -->
+        <path d="M 532 212 Q 594 182 646 132" fill="none" stroke="#047857" stroke-width="2.4" />
+
+        <!-- Critical dashed guides -->
+        <line x1="646" y1="132" x2="646" y2="74" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3,3" />
+        <line x1="646" y1="132" x2="710" y2="132" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3,3" />
+
+        <!-- 1 atm sublimation intersection -->
+        <line x1="488" y1="252" x2="488" y2="294" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+        <circle cx="488" cy="252" r="4" fill="#dc2626" />
+        <text x="488" y="309" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">-78.5°C (승화)</text>
+
+        <!-- Triple & Critical dots -->
+        <line x1="422" y1="212" x2="532" y2="212" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,3" />
+        <text x="417" y="216" font-size="9.5" text-anchor="end" fill="#334155">5.11</text>
+        <circle cx="532" cy="212" r="4.5" fill="#0f172a" />
+        <text x="540" y="227" font-size="10" font-weight="700" fill="#0f172a">삼중점 T</text>
+        <text x="540" y="239" font-size="9.5" fill="#475569">(-56.6°C, 5.11 atm)</text>
+
+        <circle cx="646" cy="132" r="4.5" fill="#7c3aed" />
+        <text x="640" y="122" font-size="10" font-weight="700" text-anchor="end" fill="#6d28d9">임계점 C</text>
+        <text x="640" y="134" font-size="9.5" text-anchor="end" fill="#6d28d9">(31.1°C, 72.8 atm)</text>
+
+        <!-- Phase labels -->
+        <text x="478" y="154" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">고체</text>
+        <text x="478" y="169" font-size="10" text-anchor="middle" fill="#475569">(드라이아이스)</text>
+        <text x="594" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="#047857">액체</text>
+        <text x="652" y="234" font-size="13" font-weight="700" text-anchor="middle" fill="#b45309">기체</text>
+
+        <!-- Slope callout -->
+        <rect x="572" y="78" width="66" height="34" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1" />
+        <text x="605" y="92" font-size="9.5" font-weight="700" text-anchor="middle" fill="#047857">기울기 &gt; 0</text>
+        <text x="605" y="105" font-size="9" text-anchor="middle" fill="#065f46">P↑→녹는점↑</text>
+
+        <text x="551" y="328" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">1 atm &lt; 삼중점(5.11 atm) → 액체 없이 승화!</text>
+      </svg>
+      <div class="caption">물과 이산화 탄소의 상평형 그림 비교. 물의 융해 곡선은 왼쪽으로 기울어져 있고, CO₂는 삼중점 압력(5.11 atm)이 대기압(1 atm)보다 높아 상압에서 드라이아이스가 액체를 거치지 않고 바로 승화한다.</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 분자 간 힘 비교 우선순위, 수소 결합 점프, 상평형 그림 독해</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          "산소(\(\text{O}_2\), 분자량 32)와 질소(\(\text{N}_2\), 분자량 28)는 상온에서 기체인데, 분자량이 고작 18밖에 안 되는 물(\(\text{H}_2\text{O}\))은 왜 상온에서 액체일까요? 만약 물에 수소 결합이 없었다면 지구의 바다는 지금 어떤 상태였을까요?",
+          "드라이아이스(\(\text{CO}_2(s)\))를 교실 책상 위에 두면 왜 물처럼 녹지 않고 곧바로 하얀 연기를 내며 사라질까요? 액체 이산화 탄소는 우주에 존재하지 않는 걸까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>"물이 끓을 때 H-O 공유 결합이 끊어져 수소 기체와 산소 기체가 된다"(×)</strong> → 가장 뿌리 깊은 오개념! "수증기도 여전히 \(\text{H}_2\text{O}\) 분자 그대로다. 끓음은 분자 <em>안</em>의 결합을 끊는 화학 변화가 아니라 분자 <em>사이</em>의 수소 결합만 떼어 놓는 물리 변화"임을 에너지 수치(\(463\text{ kJ/mol}\) vs \(40.7\text{ kJ/mol}\))로 대비시키세요.
+          ② <strong>"전기 음성도가 F &gt; O이므로 무조건 HF가 H₂O보다 끓는점이 높다"(×)</strong> → 단일 수소 결합 한 개의 세기는 \(\text{F}-\text{H}\cdots\text{F}\)가 더 강하지만, 끓는점은 <strong>분자 1몰이 이루는 수소 결합의 총합</strong>으로 결정됩니다! 물은 \(\text{H}\) 2개와 비공유 전자쌍 2쌍의 완벽한 2:2 비율로 분자당 평균 <strong>2개</strong>(3차원 정사면체 망)를 형성하는 반면, \(\text{HF}\)는 \(\text{H}\)가 1개뿐이어서 평균 <strong>1개</strong>(1차원 지그재그 사슬)에 그침을 손가락 짝짓기로 보여 주면 100% 납득합니다.
+          ③ <strong>"무극성 분자는 항상 극성 분자보다 끓는점이 낮다"(×)</strong> → \(\text{I}_2\)(무극성 고체, 끓는점 \(184^\circ\text{C}\)) vs \(\text{HCl}\)(극성 기체, \(-85^\circ\text{C}\)) 반례 하나로 즉각 처방하세요! 분산력은 분자량(전자 수)이 커지면 쌍극자-쌍극자 힘뿐 아니라 수소 결합까지도 이길 수 있습니다(예: 긴 탄소 사슬의 파라핀 왁스는 상온 고체!).
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          분자 간 힘 비교 판서 시 <strong>3단계 결정 트리</strong>를 칠판에 고정하세요: ① 분자량이 비슷한가? → (예) <strong>수소 결합 &gt; 쌍극자-쌍극자 힘 &gt; 분산력(표면적 큰 순)</strong> / ② 분자량 차이가 큰가? → <strong>분산력(전자 수)의 폭발적 증가를 최우선 점검!</strong>
+          실험 흐름: ① 유리판 위 물·에탄올·아세톤 증발 속도 및 표면 장력(동전 위 물방울 수 세기) 비교 → ② 주사기 속 미지근한 물(\(60^\circ\text{C}\))의 피스톤을 당겨 감압 끓임(외부 압력 하강 → 증기 압력과 일치 → 끓음!) 시연 → ③ 플라스틱 피펫 벌브에 드라이아이스 가루를 넣고 펜치로 입구를 밀봉해 고압 상태에서 액체 \(\text{CO}_2\) 생성 관찰(보안경 필수!).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중2 <a href="../../middle/second/substance.html">물질의 특성</a>에서 단순 암기했던 끓는점·밀도 차이를 미시적 분자 간 힘으로 완벽히 설명하며, 3단원의 라울의 법칙(용매-용질 인력 변화와 증기 압력 곡선 하강) 및 생명과학의 DNA 이중 나선·단백질 접힘 구조와 직결됩니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          상평형 그림 문항에서 <strong>"증기 압력은 용기의 부피를 2배로 늘리면 절반으로 줄어든다"(×)</strong>가 단골 오답 선지입니다! 바닥에 액체가 충분히 남아 있는 한 증발이 추가 진행되어 <strong>증기 압력은 원래대로 일정하게 유지</strong>됨을 반드시 강조하세요(단, 액체가 전부 기화해 버린 이후에는 이상 기체처럼 보일 법칙을 따라 감소). 서술형 핵심어: <em>분자당 수소 결합 수, 정사면체 빈 공간(육각 고리), 증기 압력 = 외부 압력, 삼중점 압력(5.11 atm)과 1 atm 비교</em>.
+        </li>
+      </ul>
+    </details>
+
+    <h2>결정성 고체의 4가지 유형과 입방 단위 세포</h2>
+    <p>
+      고체는 구성 입자의 배열 규칙성에 따라 입자가 3차원 공간에 주기적·규칙적으로 배열된 <strong>결정성 고체(Crystalline Solid)</strong>(일정한 녹는점, 쪼개짐)와,
+      규칙적 격자 없이 무질서하게 굳어진 <strong>비결정성 고체(Amorphous Solid)</strong>(유리·플라스틱·고무 — 일정한 녹는점 없이 넓은 온도 구간에서 서서히 물러짐)로 나뉩니다.
+      결정성 고체는 구성 입자와 결합력의 종류에 따라 다음 네 가지 유형으로 분류됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>결정성 고체 4대 유형의 구조와 물리적 성질 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>구성 입자</th>
+          <th>결합력</th>
+          <th>녹는점 · 끓는점</th>
+          <th>전기 전도성<br>(고체 / 액체)</th>
+          <th>기계적 성질 및 대표 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>이온 결정</strong></td>
+          <td>양이온과 음이온</td>
+          <td>정전기적 인력<br>(이온 결합)</td>
+          <td>높음</td>
+          <td>없음 / <strong>있음</strong><br>(수용액도 있음)</td>
+          <td>단단하지만 충격을 가하면 같은 전하 이온이 만나 반발해 <strong>쉽게 부서짐</strong>. 예: \(\text{NaCl, CsCl, MgO}\)</td>
+        </tr>
+        <tr>
+          <td><strong>공유(원자) 결정</strong></td>
+          <td>비금속 원자</td>
+          <td>3차원(또는 2차원) 연속 공유 결합</td>
+          <td><strong>매우 높음</strong></td>
+          <td>없음 / 없음<br>(예외: <strong>흑연</strong>은 고체에서 전도!)</td>
+          <td>매우 단단하고 용매에 녹지 않음. 예: 다이아몬드(\(\text{C}\)), 석영(\(\text{SiO}_2\)), 탄화 규소(\(\text{SiC}\)), 흑연(\(\text{C}\))</td>
+        </tr>
+        <tr>
+          <td><strong>분자 결정</strong></td>
+          <td>중성 분자</td>
+          <td>분자 간 힘<br>(분산력·쌍극자·수소 결합)</td>
+          <td><strong>매우 낮음</strong><br>(승화성 많음)</td>
+          <td>없음 / 없음</td>
+          <td>무르고 휘발성이 큼. 예: 얼음(\(\text{H}_2\text{O}\)), 드라이아이스(\(\text{CO}_2\)), 아이오딘(\(\text{I}_2\)), 나프탈렌, 설탕</td>
+        </tr>
+        <tr>
+          <td><strong>금속 결정</strong></td>
+          <td>금속 양이온과 자유 전자</td>
+          <td>금속 결합</td>
+          <td>대체로 높음<br>(수은·알칼리 금속은 낮음)</td>
+          <td><strong>있음 / 있음</strong><br>(열전도성도 우수)</td>
+          <td>자유 전자가 층 밀림을 완충해 <strong>연성(뽑힘성)·전성(펴짐성)</strong>과 금속 광택이 큼. 예: \(\text{Cu, Fe, Ag, Na, Al}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>단위 세포(Unit Cell)와 단순·체심·면심 입방 격자의 정량 분석</h3>
+    <p>
+      결정 전체의 3차원 규칙적 배열을 <strong>결정 격자(Crystal Lattice)</strong>라 하며, 평행 이동만으로 전체 결정 구조를 빈틈없이 재현할 수 있는 가장 작은 기본 반복 단위를 <strong>단위 세포(Unit Cell)</strong>라고 합니다.
+      정육면체(모서리 길이 \(a\)) 모양의 입방 단위 세포에서 입자가 위치한 자리에 따라 이웃한 단위 세포들과 공유하는 비율(기여도)이 다릅니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 2-1 · 단위 세포 위치별 입자 기여도 규칙</strong>
+      $$N_{\text{입자}} = \frac{1}{8} N_{\text{꼭짓점}} + \frac{1}{4} N_{\text{모서리}} + \frac{1}{2} N_{\text{면 중심}} + 1 \cdot N_{\text{내부(체심)}}$$
+      <ul>
+        <li><strong>꼭짓점(8개 공유)</strong>: \(\dfrac{1}{8}\)개 &nbsp;|&nbsp; <strong>모서리(4개 공유)</strong>: \(\dfrac{1}{4}\)개 &nbsp;|&nbsp; <strong>면 중심(2개 공유)</strong>: \(\dfrac{1}{2}\)개 &nbsp;|&nbsp; <strong>체심(단독 소유)</strong>: \(1\)개</li>
+        <li><strong>배위수(Coordination Number)</strong>: 한 입자에 가장 가깝게 직접 맞닿아 있는 이웃 입자의 개수.</li>
+        <li><strong>결정의 이론 밀도(\(\rho\))</strong>: 단위 세포 1개의 질량을 부피 \(a^3\)으로 나눈 값:
+          $$\rho = \frac{Z \cdot M}{N_A \cdot a^3} \qquad (Z\text{: 단위 세포당 입자 수}, \; M\text{: 몰질량}, \; N_A\text{: 아보가드로수})$$
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 340" width="740" height="340" role="img" aria-label="단순 입방, 체심 입방, 면심 입방 단위 세포 구조와 입자 수, 배위수, 충진율 비교">
+        <rect x="0" y="0" width="740" height="340" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14.5" font-weight="700" fill="#1e293b">입방 결정의 3대 단위 세포: 단순 입방(SC) · 체심 입방(BCC) · 면심 입방(FCC)</text>
+
+        <!-- ===== PANEL 1: SC ===== -->
+        <rect x="16" y="42" width="226" height="284" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="129" y="64" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">단순 입방 (SC)</text>
+
+        <!-- Cube geometry helper: front=(74..154, 118..198), back offset=(+34, -26) => back=(108..188, 92..172) -->
+        <!-- Back edges dashed -->
+        <g stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" fill="none">
+          <line x1="108" y1="92" x2="108" y2="172" />
+          <line x1="108" y1="172" x2="188" y2="172" />
+          <line x1="74" y1="198" x2="108" y2="172" />
+        </g>
+        <!-- Back corner atom (hidden) -->
+        <circle cx="108" cy="172" r="9.5" fill="#93c5fd" stroke="#2563eb" stroke-width="1.6" />
+        <!-- Visible edges -->
+        <g stroke="#334155" stroke-width="1.8" fill="none">
+          <rect x="74" y="118" width="80" height="80" />
+          <line x1="74" y1="118" x2="108" y2="92" />
+          <line x1="154" y1="118" x2="188" y2="92" />
+          <line x1="154" y1="198" x2="188" y2="172" />
+          <line x1="108" y1="92" x2="188" y2="92" />
+          <line x1="188" y1="92" x2="188" y2="172" />
+        </g>
+        <!-- Contact edge highlight -->
+        <line x1="74" y1="198" x2="154" y2="198" stroke="#dc2626" stroke-width="2.6" />
+        <text x="114" y="216" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">모서리 접함: a = 2r</text>
+        <!-- 7 visible corner atoms -->
+        <g fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5">
+          <circle cx="108" cy="92" r="10" />
+          <circle cx="188" cy="92" r="10" />
+          <circle cx="188" cy="172" r="10" />
+          <circle cx="74" cy="118" r="10" />
+          <circle cx="154" cy="118" r="10" />
+          <circle cx="74" cy="198" r="10" />
+          <circle cx="154" cy="198" r="10" />
+        </g>
+
+        <!-- SC Summary -->
+        <rect x="28" y="226" width="202" height="88" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+        <text x="38" y="245" font-size="11.5" fill="#1e3a8a">• 입자 수: 8 × (1/8) = <tspan font-weight="700" fill="#1d4ed8">1개</tspan></text>
+        <text x="38" y="264" font-size="11.5" fill="#1e3a8a">• 배위수: <tspan font-weight="700" fill="#1d4ed8">6</tspan> (상하좌우전후)</text>
+        <text x="38" y="283" font-size="11.5" fill="#1e3a8a">• 충진율: <tspan font-weight="700" fill="#1d4ed8">52.4%</tspan> (빈 공간 큼)</text>
+        <text x="38" y="302" font-size="11" fill="#475569">• 대표 물질: 폴로늄(Po)</text>
+
+        <!-- ===== PANEL 2: BCC ===== -->
+        <rect x="257" y="42" width="226" height="284" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="370" y="64" font-size="13.5" font-weight="700" text-anchor="middle" fill="#b91c1c">체심 입방 (BCC)</text>
+
+        <!-- front=(315..395, 118..198), back=(349..429, 92..172), center=(372, 145) -->
+        <g stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" fill="none">
+          <line x1="349" y1="92" x2="349" y2="172" />
+          <line x1="349" y1="172" x2="429" y2="172" />
+          <line x1="315" y1="198" x2="349" y2="172" />
+        </g>
+        <circle cx="349" cy="172" r="9" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5" />
+        <!-- Body diagonal contact line: (315,198) to (429,92) through (372,145) -->
+        <line x1="315" y1="198" x2="429" y2="92" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,2" />
+        <!-- Body-center atom (RED!) -->
+        <circle cx="372" cy="145" r="12.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.8" />
+        <text x="372" y="149" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">체심</text>
+
+        <!-- Visible edges -->
+        <g stroke="#334155" stroke-width="1.8" fill="none">
+          <rect x="315" y="118" width="80" height="80" />
+          <line x1="315" y1="118" x2="349" y2="92" />
+          <line x1="395" y1="118" x2="429" y2="92" />
+          <line x1="395" y1="198" x2="429" y2="172" />
+          <line x1="349" y1="92" x2="429" y2="92" />
+          <line x1="429" y1="92" x2="429" y2="172" />
+        </g>
+        <!-- 7 visible corner atoms -->
+        <g fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5">
+          <circle cx="349" cy="92" r="9.5" />
+          <circle cx="429" cy="92" r="9.5" />
+          <circle cx="429" cy="172" r="9.5" />
+          <circle cx="315" cy="118" r="9.5" />
+          <circle cx="395" cy="118" r="9.5" />
+          <circle cx="315" cy="198" r="9.5" />
+          <circle cx="395" cy="198" r="9.5" />
+        </g>
+        <text x="370" y="216" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">체대각선 접함: √3 a = 4r</text>
+
+        <!-- BCC Summary -->
+        <rect x="269" y="226" width="202" height="88" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1" />
+        <text x="279" y="245" font-size="11.5" fill="#7f1d1d">• 입자 수: 8×(1/8) + 1 = <tspan font-weight="700" fill="#dc2626">2개</tspan></text>
+        <text x="279" y="264" font-size="11.5" fill="#7f1d1d">• 배위수: <tspan font-weight="700" fill="#dc2626">8</tspan> (체심↔8꼭짓점)</text>
+        <text x="279" y="283" font-size="11.5" fill="#7f1d1d">• 충진율: <tspan font-weight="700" fill="#dc2626">68.0%</tspan></text>
+        <text x="279" y="302" font-size="11" fill="#475569">• 대표 물질: Na, K, Fe, Cr, W</text>
+
+        <!-- ===== PANEL 3: FCC ===== -->
+        <rect x="498" y="42" width="226" height="284" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="611" y="64" font-size="13.5" font-weight="700" text-anchor="middle" fill="#047857">면심 입방 (FCC)</text>
+
+        <!-- front=(556..636, 118..198), back=(590..670, 92..172) -->
+        <!-- 6 face centers:
+             back:   (630, 132)
+             left:   (573, 145)
+             bottom: (613, 185)
+             top:    (613, 105)
+             right:  (653, 145)
+             front:  (596, 158) -->
+        <g stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" fill="none">
+          <line x1="590" y1="92" x2="590" y2="172" />
+          <line x1="590" y1="172" x2="670" y2="172" />
+          <line x1="556" y1="198" x2="590" y2="172" />
+        </g>
+        <!-- Hidden back corner & 3 back face centers -->
+        <circle cx="590" cy="172" r="8.5" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4" />
+        <g fill="#6ee7b7" stroke="#059669" stroke-width="1.5">
+          <circle cx="630" cy="132" r="8.5" />
+          <circle cx="573" cy="145" r="8.5" />
+          <circle cx="613" cy="185" r="8.5" />
+        </g>
+
+        <!-- Visible edges -->
+        <g stroke="#334155" stroke-width="1.8" fill="none">
+          <rect x="556" y="118" width="80" height="80" />
+          <line x1="556" y1="118" x2="590" y2="92" />
+          <line x1="636" y1="118" x2="670" y2="92" />
+          <line x1="636" y1="198" x2="670" y2="172" />
+          <line x1="590" y1="92" x2="670" y2="92" />
+          <line x1="670" y1="92" x2="670" y2="172" />
+        </g>
+        <!-- Front face diagonal highlight -->
+        <line x1="556" y1="198" x2="636" y2="118" stroke="#059669" stroke-width="2.2" stroke-dasharray="4,2" />
+
+        <!-- 7 visible corner atoms -->
+        <g fill="#2563eb" stroke="#1e3a8a" stroke-width="1.4">
+          <circle cx="590" cy="92" r="8.8" />
+          <circle cx="670" cy="92" r="8.8" />
+          <circle cx="670" cy="172" r="8.8" />
+          <circle cx="556" cy="118" r="8.8" />
+          <circle cx="636" cy="118" r="8.8" />
+          <circle cx="556" cy="198" r="8.8" />
+          <circle cx="636" cy="198" r="8.8" />
+        </g>
+        <!-- 3 visible front/top/right face centers (EMERALD!) -->
+        <g fill="#10b981" stroke="#065f46" stroke-width="1.6">
+          <circle cx="613" cy="105" r="9.2" />
+          <circle cx="653" cy="145" r="9.2" />
+          <circle cx="596" cy="158" r="9.2" />
+        </g>
+        <text x="611" y="216" font-size="11" font-weight="700" text-anchor="middle" fill="#047857">면대각선 접함: √2 a = 4r</text>
+
+        <!-- FCC Summary -->
+        <rect x="510" y="226" width="202" height="88" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
+        <text x="520" y="245" font-size="11.5" fill="#064e3b">• 입자 수: 8×(1/8)+6×(1/2) = <tspan font-weight="700" fill="#047857">4개</tspan></text>
+        <text x="520" y="264" font-size="11.5" fill="#064e3b">• 배위수: <tspan font-weight="700" fill="#047857">12</tspan> (최밀 충전!)</text>
+        <text x="520" y="283" font-size="11.5" fill="#064e3b">• 충진율: <tspan font-weight="700" fill="#047857">74.0%</tspan> (최대)</text>
+        <text x="520" y="302" font-size="11" fill="#475569">• 대표 물질: Cu, Ag, Au, Al, Ni</text>
+      </svg>
+      <div class="caption">단순 입방(SC), 체심 입방(BCC), 면심 입방(FCC) 단위 세포 비교. 파란색은 꼭짓점(1/8), 빨간색은 체심(1), 초록색은 면 중심(1/2) 입자를 나타낸다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 유도 · 입방 단위 세포 3종의 원자 반지름(\(r\))-모서리 길이(\(a\)) 관계와 충진율</strong>
+      <p>구형 입자 1개의 부피는 \(\dfrac{4}{3}\pi r^3\), 단위 세포의 부피는 \(a^3\)이므로 충진율 \(= \dfrac{Z \cdot \frac{4}{3}\pi r^3}{a^3} \times 100\%\)입니다.</p>
+      <ul>
+        <li><strong>단순 입방 (SC, \(Z=1\))</strong>: 모서리 위에서 두 원자가 맞닿음 → \(a = 2r\).
+          $$\text{충진율} = \frac{1 \times \frac{4}{3}\pi r^3}{(2r)^3} = \frac{\pi}{6} \approx 52.4\%$$
+        </li>
+        <li><strong>체심 입방 (BCC, \(Z=2\))</strong>: 정육면체 내부 대각선(\(\sqrt{3}a\)) 위에서 꼭짓점-체심-꼭짓점 세 원자가 맞닿음 → \(\sqrt{3}a = 4r \implies a = \dfrac{4}{\sqrt{3}}r\).
+          $$\text{충진율} = \frac{2 \times \frac{4}{3}\pi r^3}{\left(\frac{4}{\sqrt{3}}r\right)^3} = \frac{\sqrt{3}\pi}{8} \approx 68.0\%$$
+        </li>
+        <li><strong>면심 입방 (FCC, \(Z=4\))</strong>: 한 정사각형 면의 대각선(\(\sqrt{2}a\)) 위에서 꼭짓점-면심-꼭짓점 세 원자가 맞닿음 → \(\sqrt{2}a = 4r \implies a = 2\sqrt{2}r\).
+          $$\text{충진율} = \frac{4 \times \frac{4}{3}\pi r^3}{(2\sqrt{2}r)^3} = \frac{\pi}{3\sqrt{2}} \approx 74.0\%$$
+          (동일 크기의 구를 3차원 공간에 쌓을 때 달성할 수 있는 수학적 최밀 충전 한계 — 케플러 추측!)
+        </li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 이온 결정(\(\text{NaCl}\) vs \(\text{CsCl}\)) 단위 세포의 입자 수와 화학식 결정</strong>
+      <p>
+        (1) 염화 나트륨(\(\text{NaCl}\)) 단위 세포에서 \(\text{Cl}^-\) 이온은 정육면체의 <strong>꼭짓점 8개와 면 중심 6개</strong>(면심 입방 배열)에 위치하고,
+        \(\text{Na}^+\) 이온은 <strong>모서리 중심 12개와 정중앙 체심 1개</strong>에 위치한다. 단위 세포당 각 이온 수와 배위수를 구하시오.
+      </p>
+      <ul>
+        <li>\(\text{Cl}^-\) 수: \(8 \times \dfrac{1}{8} + 6 \times \dfrac{1}{2} = 1 + 3 = 4\)개.</li>
+        <li>\(\text{Na}^+\) 수: \(12 \times \dfrac{1}{4} + 1 \times 1 = 3 + 1 = 4\)개.</li>
+        <li>\(\text{Na}^+ : \text{Cl}^- = 4 : 4 = 1 : 1\) → 화학식 \(\text{NaCl}\)! 정중앙 \(\text{Na}^+\) 이온을 둘러싼 가장 가까운 \(\text{Cl}^-\)은 6개의 면 중심에 있으므로 <strong>배위수 = 6</strong> (6:6 배위).</li>
+      </ul>
+      <p>
+        (2) 염화 세슘(\(\text{CsCl}\)) 단위 세포는 꼭짓점 8개에 \(\text{Cl}^-\), 정중앙 체심 1개에 \(\text{Cs}^+\)가 위치한다.
+      </p>
+      <ul>
+        <li>\(\text{Cl}^-\) 수 \(= 8 \times \dfrac{1}{8} = 1\)개, \(\text{Cs}^+\) 수 \(= 1\)개 → 화학식 \(\text{CsCl}\) (<strong>배위수 = 8</strong>, 8:8 배위).</li>
+        <li><strong>주의!</strong> \(\text{CsCl}\)은 모양이 BCC와 닮았지만 꼭짓점과 체심의 이온 종류가 다르므로 <em>엄밀히는 BCC가 아니라 단순 입방 격자에 2원자 기저가 들어간 구조</em>입니다!</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 결정성 고체 4유형 분류와 입방 단위 세포 3D 공간 감각 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          "다이아몬드와 흑연, 그리고 드라이아이스는 모두 탄소(\(\text{C}\)) 원자가 들어 있는 고체인데, 왜 다이아몬드는 세상에서 가장 단단하고, 흑연은 연필심처럼 미끄러지며 전기가 통하고, 드라이아이스는 상온에서 곧바로 기체로 날아가 버릴까요?",
+          "정육면체 상자의 모서리 꼭짓점에 구슬 하나를 얹어 놓고 상자들을 빈틈없이 쌓아 올리면, 그 구슬 하나는 총 몇 개의 상자가 나눠 쓰게 될까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>"이온 결합 물질은 물에 녹거나 녹이면 전류가 흐르니까 고체에서도 전기가 통한다"(×)</strong> → 전기 전도성의 본질은 <strong>'전하를 띤 입자의 자유로운 이동 가능성'</strong>입니다! 고체 이온 결정은 이온이 격자에 묶여 있어 전류가 흐르지 않으며, 융해(액체)하거나 수용액이 되어 이온이 자유로워져야 전류가 흐름을 <strong>금속 결정(고체·액체 모두 자유 전자 이동)</strong>과 표로 대비하세요.
+          ② <strong>"단위 세포 꼭짓점 입자가 8개 있으니 단순 입방에는 원자가 8개 들어 있다"(×)</strong> → 교실 앞 책상에 아크릴 정육면체(또는 우유갑) 8개를 \(2 \times 2 \times 2\)로 직접 쌓고 한가운데 교차점(꼭짓점)에 스티로폼 공을 놓아 보여 주세요! 1초 만에 <strong>꼭짓점 \(1/8\), 모서리 \(1/4\), 면심 \(1/2\), 체심 \(1\)</strong>이 각인됩니다.
+          ③ <strong>"면심 입방(FCC)의 배위수가 6이나 8 아닌가요?"</strong> → 한 면 중심 입자를 기준으로 같은 평면 4개(꼭짓점) + 앞쪽 단위 세포 인접 면심 4개 + 뒤쪽 단위 세포 인접 면심 4개 = 총 <strong>12개</strong>임을 3개의 직교 평면(\(xy, yz, zx\) 각 평면당 4개 × 3 = 12)으로 세어 주면 공간 감각이 약한 학생도 완벽히 이해합니다.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          결정성 고체 4유형을 <strong>'망치 테스트 + 전구 테스트' 2단계 진단 키트</strong>로 판서하세요:
+          ① 고체 전도성 O → 금속(연성·전성) 또는 흑연(부서짐) /
+          ② 고체 X, 액체 전도성 O → 이온 결정 /
+          ③ 고체·액체 모두 X, 녹는점 매우 높음 → 공유(원자) 결정 /
+          ④ 고체·액체 모두 X, 녹는점 매우 낮음 → 분자 결정!
+          실습 활동: 스티로폼 구와 이쑤시개로 SC·BCC·FCC 모형을 조별로 제작하고, 같은 크기의 상자에 구슬을 쌓아 보며 FCC(74%)가 SC(52%)보다 훨씬 촘촘함을 체감합니다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          고1 통합과학 <a href="../integrated1/universe.html">물질의 규칙성과 결합</a>에서 배운 화학 결합의 거시적 성질이 고체 결정학으로 정량화되며, 대학 물리화학·신소재공학의 브라베 격자(14종), X선 회절(XRD) 구조 해석, 반도체 실리콘(다이아몬드 격자)으로 직결됩니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          내신 계산 문항에서는 <strong>FCC나 BCC 금속의 단위 세포 모서리 길이 \(a\)(\(\text{pm}\) 또는 \(\text{cm}\))와 밀도 \(\rho\)로부터 아보가드로수 \(N_A\) 또는 원자량 \(M\)을 역산</strong>하는 문제가 자주 출제됩니다. 이때 \(1\text{ pm} = 10^{-10}\text{ cm}\) 단위 환산을 세제곱(\(10^{-30}\text{ cm}^3\))하는 과정에서 지수 실수가 가장 잦으므로 연습 문제로 꼭 점검하세요.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 용액의 농도와 총괄성 -->
+    <!-- ===================================================================== -->
+    <h1>용액의 농도와 총괄성</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · <var>12물에02-02</var> <var>12물에02-03</var></span>
+      <ul>
+        <li><strong>용액의 구성</strong>: <strong>용액(Solution) = 용매(Solvent) + 용질(Solute)</strong>. 질량은 항상 보존(\(w_{\text{용액}} = w_{\text{용매}} + w_{\text{용질}}\))되지만, <strong>부피는 일반적으로 단순 합산되지 않습니다</strong>(예: 물 \(50\text{ mL}\) + 에탄올 \(50\text{ mL}\) &lt; \(100\text{ mL}\)).</li>
+        <li><strong>유사 용해 원리(Like Dissolves Like)</strong>: 극성 용질·이온 결합 물질은 극성 용매(물)에 잘 녹고(수화 현상), 무극성 용질(\(\text{I}_2\), 기름)은 무극성 용매(헥세인, \(\text{CCl}_4\))에 잘 녹습니다.</li>
+      </ul>
+    </div>
+
+    <h2>용액의 4대 농도와 상호 변환</h2>
+    <p>
+      화학 반응의 양적 계산에는 용액 부피 기준의 <strong>몰 농도(\(M\))</strong>가 편리하지만, 온도가 변하면 용액의 부피가 열팽창·수축하여 몰 농도가 달라져 버립니다.
+      따라서 끓는점 오름이나 어는점 내림처럼 <strong>온도가 변하는 현상</strong>을 다룰 때는 질량만으로 정의되어 <strong>온도에 전혀 무관한 몰랄 농도(\(m\))</strong>와 <strong>몰 분율(\(X\))</strong>을 반드시 사용해야 합니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>용액의 4대 농도 정의, 단위, 온도 의존성 및 핵심 용도</caption>
+      <thead>
+        <tr>
+          <th>농도 종류 (기호)</th>
+          <th>정의식</th>
+          <th>단위</th>
+          <th>온도 영향</th>
+          <th>주된 활용 분야</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>퍼센트 농도 (\(\%\))</strong></td>
+          <td>\(\dfrac{w_{\text{용질}}(\text{g})}{w_{\text{용액}}(\text{g})} \times 100\)</td>
+          <td>\(\%\) (질량비)</td>
+          <td><strong>무관</strong></td>
+          <td>일상생활·시약 병 라벨 표시</td>
+        </tr>
+        <tr>
+          <td><strong>몰 농도 (\(M\))</strong></td>
+          <td>\(\dfrac{n_{\text{용질}}(\text{mol})}{V_{\text{용액}}(\text{L})}\)</td>
+          <td>\(\text{mol/L}\) (\(\text{M}\))</td>
+          <td><strong>의존!</strong><br>(온도↑ → \(V\)↑ → \(M\)↓)</td>
+          <td>화학 양론, 산·염기 중화 적정, <strong>삼투압(\(\Pi = MRT\))</strong></td>
+        </tr>
+        <tr>
+          <td><strong>몰랄 농도 (\(m\))</strong></td>
+          <td>\(\dfrac{n_{\text{용질}}(\text{mol})}{w_{\text{용매}}(\text{kg})}\)</td>
+          <td>\(\text{mol/kg}\) (\(\text{m}\))</td>
+          <td><strong>무관!</strong><br>(분자·분모 모두 질량)</td>
+          <td><strong>끓는점 오름(\(\Delta T_b\)), 어는점 내림(\(\Delta T_f\))</strong></td>
+        </tr>
+        <tr>
+          <td><strong>몰 분율 (\(X_{\text{용질}}\))</strong></td>
+          <td>\(\dfrac{n_{\text{용질}}}{n_{\text{용매}} + n_{\text{용질}}}\)</td>
+          <td>단위 없음<br>(\(0 \le X \le 1\))</td>
+          <td><strong>무관!</strong></td>
+          <td><strong>라울의 법칙(증기 압력 내림 \(\Delta P\))</strong>, 혼합 기체 분압</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>핵심 유도 · 용액 밀도 \(d\)(\(\text{g/mL}\))를 이용한 4대 농도 상호 변환 공식</strong>
+      <p>
+        용질의 분자량을 \(M_s\)(\(\text{g/mol}\)), 용액의 밀도를 \(d\)(\(\text{g/mL}\))라 할 때, 변환 공식을 암기하기보다 <strong>기준량 설정 전략</strong>으로 유도하면 절대 틀리지 않습니다.
+      </p>
+      <ol>
+        <li><strong>\(\% \to M\) 변환</strong> (기준량: 용액 \(1\text{ L} = 1000\text{ mL}\), 질량 \(= 1000d\text{ g}\)):
+          용질의 질량은 \(1000d \times \dfrac{\%}{100} = 10 d \cdot \%\text{ (g)}\)이므로
+          $$M = \frac{10 d \cdot \%}{M_s}$$
+        </li>
+        <li><strong>\(M \to m\) 변환</strong> (기준량: 용액 \(1\text{ L}\), 총 질량 \(= 1000d\text{ g}\), 용질 \(= M\text{ mol} = M \cdot M_s\text{ g}\)):
+          순수 <strong>용매의 질량</strong>은 \((1000d - M \cdot M_s)\text{ g} = \dfrac{1000d - M \cdot M_s}{1000}\text{ kg}\)이므로
+          $$m = \frac{1000 M}{1000 d - M \cdot M_s}$$
+        </li>
+        <li><strong>\(\% \to m\) 변환</strong> (기준량: 용액 \(100\text{ g}\) → 용질 \(\%\text{ g}\), 용매 \((100 - \%)\text{ g}\)):
+          $$m = \frac{\% / M_s}{(100 - \%)/1000} = \frac{1000 \cdot \%}{M_s (100 - \%)}$$
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · \(20\%\) \(\text{NaOH}\) 수용액의 4대 농도 완전 변환</strong>
+      <p>
+        밀도가 \(1.20\text{ g/mL}\)인 \(20\%\) \(\text{NaOH}\) 수용액의 몰 농도(\(M\)), 몰랄 농도(\(m\)), 용질의 몰 분율(\(X_{\text{NaOH}}\))을 구하시오.
+        (단, 화학식량: \(\text{NaOH} = 40\), \(\text{H}_2\text{O} = 18\))
+      </p>
+      <ol>
+        <li><strong>기준량 설정</strong>: 수용액 \(100\text{ g}\)을 기준으로 잡습니다.
+          <ul>
+            <li>용질(\(\text{NaOH}\)): \(20\text{ g} \implies n_{\text{NaOH}} = \dfrac{20}{40} = 0.50\text{ mol}\)</li>
+            <li>용매(\(\text{H}_2\text{O}\)): \(100 - 20 = 80\text{ g} = 0.080\text{ kg} \implies n_{\text{H}_2\text{O}} = \dfrac{80}{18} \approx 4.444\text{ mol}\)</li>
+            <li>용액 부피: \(V = \dfrac{100\text{ g}}{1.20\text{ g/mL}} = \dfrac{250}{3}\text{ mL} = \dfrac{1}{12}\text{ L}\)</li>
+          </ul>
+        </li>
+        <li><strong>몰 농도(\(M\))</strong>: \(M = \dfrac{0.50\text{ mol}}{1/12\text{ L}} = 6.0\text{ M}\) (공식 검산: \(\dfrac{10 \times 1.20 \times 20}{40} = 6.0\text{ M}\)).</li>
+        <li><strong>몰랄 농도(\(m\))</strong>: \(m = \dfrac{0.50\text{ mol}}{0.080\text{ kg}} = 6.25\text{ m}\) (<strong>분모는 용액 0.100 kg이 아니라 순수 용매 0.080 kg!</strong>).</li>
+        <li><strong>몰 분율(\(X_{\text{NaOH}}\))</strong>: \(X_{\text{NaOH}} = \dfrac{0.50}{0.50 + 4.444} = \dfrac{9}{89} \approx 0.101\).</li>
+      </ol>
+    </div>
+
+    <h2>용액의 총괄성: 라울의 법칙, 끓는점 오름, 어는점 내림, 삼투압</h2>
+    <p>
+      비휘발성·비전해질 용질이 녹아 있는 묽은 용액에서 나타나는 <strong>증기 압력 내림, 끓는점 오름, 어는점 내림, 삼투압</strong>의 네 가지 성질은
+      용질의 화학적 <em>종류</em>와는 무관하게 오직 <strong>용액 속에 녹아 있는 용질 입자 수(농도)</strong>에만 비례하여 결정됩니다.
+      이를 <strong>용액의 총괄성(Colligative Properties)</strong>이라 합니다.
+    </p>
+
+    <h3>라울의 법칙과 증기 압력 내림 (\(\Delta P\))</h3>
+    <p>
+      순수한 용매에 비휘발성 용질(설탕·포도당·요소 등)을 녹이면 용액 표면의 일부를 비휘발성 용질 입자가 차지하고, 용매-용질 사이의 인력과 용액의 엔트로피 증가로 인해 용매 분자가 기체로 증발하기가 더 어려워집니다.
+      그 결과 모든 온도에서 <strong>용액의 증기 압력(\(P_{\text{용액}}\))은 순수 용매의 증기 압력(\(P_0\))보다 낮아집니다</strong>.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 3-1 · 라울의 법칙 (Raoult's Law)과 증기 압력 내림</strong>
+      $$P_{\text{용액}} = P_0 X_{\text{용매}} = P_0 (1 - X_{\text{용질}}) \quad \Longrightarrow \quad \Delta P = P_0 - P_{\text{용액}} = P_0 X_{\text{용질}}$$
+      <ul>
+        <li><strong>심화 확장 (두 휘발성 액체 혼합, 이상 용액)</strong>: 에탄올+메탄올 또는 벤젠+톨루엔처럼 두 성분이 모두 휘발성인 이상 용액에서는 각 성분이 라울의 법칙을 따르므로 \(P_{\text{total}} = P_A^\circ X_A + P_B^\circ X_B\)가 됩니다.</li>
+      </ul>
+    </div>
+
+    <h3>끓는점 오름(\(\Delta T_b\))과 어는점 내림(\(\Delta T_f\))</h3>
+    <p>
+      비휘발성 용질이 녹아 용액의 증기 압력 곡선이 전체적으로 아래로 내려가면(라울의 법칙), 상평형 그림에서 두 가지 놀라운 결과가 동시에 일어납니다.
+    </p>
+    <ul>
+      <li><strong>끓는점 오름(\(\Delta T_b\))</strong>: 용액의 증기 압력이 외부 압력(\(1\text{ atm}\))에 도달하려면 순수 용매보다 더 높은 온도로 가열해야 합니다. 따라서 묽은 용액의 끓는점은 몰랄 농도 \(m\)에 정비례해 올라갑니다.
+        $$\Delta T_b = T_b - T_b^\circ = K_b m \qquad (\text{물의 몰랄 오름 상수 } K_b \approx 0.52^\circ\text{C/m})$$
+      </li>
+      <li><strong>어는점 내림(\(\Delta T_f\))</strong>: 용액이 얼 때 순수한 용매만 고체 결정(얼음)으로 석출되므로 고체의 승화 곡선은 변하지 않습니다. 아래로 내려간 용액의 증기 압력 곡선이 고체의 승화 곡선과 만나는 삼중점이 왼쪽 아래로 이동하면서 고체-액체 경계선(융해 곡선)도 왼쪽으로 밀려 어는점이 내려갑니다!
+        $$\Delta T_f = T_f^\circ - T_f = K_f m \qquad (\text{물의 몰랄 내림 상수 } K_f \approx 1.86^\circ\text{C/m})$$
+      </li>
+      <li><strong>주의! \(K_b, K_f\)는 용질이 아니라 오직 '용매의 고유 상수'</strong>입니다. 물에 포도당을 녹이든 요소를 녹이든 \(K_f\)는 똑같이 \(1.86^\circ\text{C/m}\)이며, 벤젠(\(K_f = 5.12\))이나 캠퍼(\(K_f = 40.0\))처럼 용매를 바꾸면 달라집니다.</li>
+      <li><strong>생활 속 응용</strong>: 겨울철 도로 제설제(\(\text{CaCl}_2, \text{NaCl}\))로 눈의 어는점을 영하로 낮추기, 자동차 냉각수 부동액(에틸렌 글라이콜), 바닷물이 담수보다 낮은 온도(약 \(-1.9^\circ\text{C}\))에서 어는 현상!</li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 365" width="740" height="365" role="img" aria-label="비휘발성 용질 용해에 따른 증기 압력 내림, 끓는점 오름, 어는점 내림 통합 상평형 이동도">
+        <rect x="0" y="0" width="740" height="365" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">용액의 총괄성 통합 해석: 증기 압력 내림(ΔP) → 끓는점 오름(ΔT_b) · 어는점 내림(ΔT_f)</text>
+
+        <!-- Axes -->
+        <line x1="78" y1="48" x2="78" y2="302" stroke="#1e293b" stroke-width="2" />
+        <line x1="78" y1="302" x2="678" y2="302" stroke="#1e293b" stroke-width="2" />
+        <polygon points="78,43 74,52 82,52" fill="#1e293b" />
+        <polygon points="684,302 675,298 675,306" fill="#1e293b" />
+        <text x="64" y="54" font-size="12" font-weight="700" text-anchor="end" fill="#1e293b">압력 P</text>
+        <text x="676" y="324" font-size="12" font-weight="700" text-anchor="end" fill="#1e293b">온도 T</text>
+
+        <!-- 1 atm horizontal line (y=128) -->
+        <line x1="78" y1="128" x2="660" y2="128" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4" />
+        <text x="70" y="132" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">1 atm</text>
+        <text x="662" y="123" font-size="10.5" text-anchor="end" fill="#64748b">(기준 압력)</text>
+
+        <!-- Shaded liquid expansion zones -->
+        <!-- Left expansion between solution fusion and solvent fusion -->
+        <polygon points="196,62 246,62 276,222 228,242" fill="#fee2e2" fill-opacity="0.45" />
+        <!-- Right expansion between solvent vap and solution vap -->
+        <path d="M 276 222 Q 405 190 546 66 L 604 80 Q 454 206 228 242 Z" fill="#fef3c7" fill-opacity="0.4" />
+
+        <!-- Pure Solvent curves (SOLID BLUE) -->
+        <!-- Sublimation: (116,286) -> T_s(228,242) -> T_0(276,222) -->
+        <path d="M 116 286 Q 178 265 276 222" fill="none" stroke="#1d4ed8" stroke-width="2.8" />
+        <!-- Pure solvent fusion: T_0(276,222) -> (246,62) (water-like slight left tilt) -->
+        <path d="M 276 222 L 246 62" fill="none" stroke="#1d4ed8" stroke-width="2.8" />
+        <!-- Pure solvent vaporization: T_0(276,222) -> passes (474,128) -> (546,66) -->
+        <path d="M 276 222 Q 396 186 546 66" fill="none" stroke="#1d4ed8" stroke-width="2.8" />
+
+        <!-- Solution curves (DASHED CRIMSON) -->
+        <!-- Solution fusion: T_s(228,242) -> (196,62) -->
+        <path d="M 228 242 L 196 62" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="7,4" />
+        <!-- Solution vaporization: T_s(228,242) -> passes (540,128) -> (604,80) -->
+        <path d="M 228 242 Q 418 206 604 80" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="7,4" />
+
+        <!-- Key intersections on 1 atm line (y=128):
+             Solution fusion at y=128: x = 228 - (228-196)*(242-128)/(242-62) = 228 - 32*114/180 = 207.7
+             Solvent fusion at y=128:  x = 276 - (276-246)*(222-128)/(222-62) = 276 - 30*94/160 = 258.4
+             Solvent vap at y=128:     approx x = 472 (check Q(276,222; 396,186; 546,66): at t=0.72, x=276*(0.0784)+396*(0.4032)+546*(0.5184)=21.6+159.7+283.0=464.3, y=222*0.0784+186*0.4032+66*0.5184=17.4+75.0+34.2=126.6 -> x=462)
+             Solution vap at y=128:    check Q(228,242; 418,206; 604,80): at t=0.77, x=228*0.0529+418*0.3542+604*0.5929=12.1+148.1+358.1=518.3, y=242*0.0529+206*0.3542+80*0.5929=12.8+73.0+47.4=133.2; at t=0.80, x=228*0.04+418*0.32+604*0.64=9.1+133.8+386.6=529.5, y=242*0.04+206*0.32+80*0.64=9.7+65.9+51.2=126.8 -> x=528 -->
+
+        <!-- Vertical drop lines to T-axis -->
+        <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3">
+          <line x1="208" y1="128" x2="208" y2="302" />
+          <line x1="258" y1="128" x2="258" y2="302" />
+          <line x1="462" y1="128" x2="462" y2="302" />
+          <line x1="528" y1="128" x2="528" y2="302" />
+        </g>
+
+        <!-- ΔP vertical arrow at x=462: from y=128 (solvent 1 atm) down to solution curve at x=462 (approx y=160) -->
+        <line x1="462" y1="132" x2="462" y2="155" stroke="#b91c1c" stroke-width="2.6" />
+        <polygon points="462,161 457,151 467,151" fill="#b91c1c" />
+        <rect x="372" y="140" width="84" height="32" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1" />
+        <text x="414" y="154" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">증기압 내림</text>
+        <text x="414" y="167" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">ΔP = P₀X_용질</text>
+
+        <!-- 4 Intersection dots -->
+        <circle cx="208" cy="128" r="4.5" fill="#dc2626" />
+        <circle cx="258" cy="128" r="4.5" fill="#1d4ed8" />
+        <circle cx="462" cy="128" r="4.5" fill="#1d4ed8" />
+        <circle cx="528" cy="128" r="4.5" fill="#dc2626" />
+
+        <!-- Triple points -->
+        <circle cx="276" cy="222" r="4" fill="#1d4ed8" />
+        <circle cx="228" cy="242" r="4" fill="#dc2626" />
+
+        <!-- T-axis labels -->
+        <text x="204" y="319" font-size="11.5" font-weight="700" text-anchor="middle" fill="#dc2626">T_f</text>
+        <text x="262" y="319" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">T_f°</text>
+        <text x="460" y="319" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">T_b°</text>
+        <text x="530" y="319" font-size="11.5" font-weight="700" text-anchor="middle" fill="#dc2626">T_b</text>
+
+        <!-- ΔT_f horizontal arrow -->
+        <line x1="254" y1="284" x2="213" y2="284" stroke="#dc2626" stroke-width="2.4" />
+        <polygon points="208,284 217,279 217,289" fill="#dc2626" />
+        <text x="233" y="276" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">ΔT_f = K_f m</text>
+        <text x="233" y="340" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">← 어는점 내림</text>
+
+        <!-- ΔT_b horizontal arrow -->
+        <line x1="466" y1="284" x2="522" y2="284" stroke="#d97706" stroke-width="2.4" />
+        <polygon points="528,284 519,279 519,289" fill="#d97706" />
+        <text x="495" y="276" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">ΔT_b = K_b m</text>
+        <text x="495" y="340" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">끓는점 오름 →</text>
+
+        <!-- Phase Region labels -->
+        <text x="142" y="182" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">고체</text>
+        <text x="358" y="96" font-size="13.5" font-weight="700" text-anchor="middle" fill="#047857">액체 영역 확장!</text>
+        <text x="588" y="236" font-size="13.5" font-weight="700" text-anchor="middle" fill="#475569">기체</text>
+
+        <!-- Legend box -->
+        <rect x="526" y="184" width="176" height="62" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <line x1="538" y1="204" x2="568" y2="204" stroke="#1d4ed8" stroke-width="2.8" />
+        <text x="576" y="208" font-size="11.5" font-weight="700" fill="#1d4ed8">순수 용매 (물)</text>
+        <line x1="538" y1="228" x2="568" y2="228" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,3" />
+        <text x="576" y="232" font-size="11.5" font-weight="700" fill="#dc2626">비휘발성 용질 용액</text>
+      </svg>
+      <div class="caption">순수 용매(파란 실선)에 비휘발성 용질을 녹이면 증기 압력 곡선이 아래로 이동(빨간 점선)하여 액체로 존재할 수 있는 온도 범위가 양쪽으로 확장(어는점 내림 ΔT_f + 끓는점 오름 ΔT_b)된다.</div>
+    </div>
+
+    <h3>삼투 현상과 삼투압 (\(\Pi = MRT\), 반트호프 식)</h3>
+    <p>
+      용매 분자만 통과시키고 크기가 큰 용질 입자는 통과시키지 않는 <strong>반투막(Semipermeable Membrane)</strong>을 사이에 두고 순수한 용매(또는 저농도 용액)와 고농도 용액을 두면,
+      용매 분자의 순이동이 <strong>저농도 → 고농도</strong> 방향으로 일어나 양쪽의 농도를 같게 만들려는 <strong>삼투 현상(Osmosis)</strong>이 발생합니다.
+      이때 용매의 순이동을 완전히 막아 평형을 이루기 위해 고농도 용액 쪽에 가해 주어야 하는 최소 압력(또는 평형 상태에서 두 액면의 수주 높이 차에 해당하는 정수압 \(\rho g h\))을 <strong>삼투압(\(\Pi\))</strong>이라 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 3-2 · 반트호프의 삼투압 법칙 (van't Hoff Equation)</strong>
+      $$\Pi = M R T = \frac{n}{V} R T = \frac{w}{M_s V} R T \qquad \Longrightarrow \qquad M_s = \frac{w R T}{\Pi V}$$
+      <ul>
+        <li><strong>이상 기체 방정식과의 경이로운 동형성</strong>: \(P = \dfrac{n}{V}RT\)와 식 구조가 완전히 같습니다! 여기서 \(M\)은 <strong>몰 농도(\(\text{mol/L}\))</strong>, \(R = 0.082\text{ atm}\cdot\text{L/(mol}\cdot\text{K)}\), \(T\)는 절대 온도(\(\text{K}\))입니다.</li>
+        <li><strong>고분자(단백질·합성고분자) 분자량 측정의 최강 도구</strong>: 분자량이 수만~수십만에 달하는 고분자는 용해도가 낮아 몰랄 농도가 \(10^{-4}\text{ m}\) 수준으로 극히 작습니다. 이때 끓는점 오름이나 어는점 내림은 \(10^{-4}\;^\circ\text{C}\) 이하라 온도계로 측정이 불가능하지만, 삼투압은 수 \(\text{cm}\)의 액주 높이 차이로 <strong>수천 배 이상 정밀하게 측정</strong>할 수 있습니다!</li>
+        <li><strong>생명·공학 응용</strong>: 적혈구는 \(0.9\%\) \(\text{NaCl}\) 등장액(생리식염수)에서 정상 형태를 유지하며, 저장액(증류수)에서는 물이 유입되어 <strong>용혈(파열)</strong>, 고장액(진한 소금물)에서는 물이 빠져나가 <strong>수축</strong>합니다. 또한 바닷물에 삼투압(약 \(27\text{ atm}\))보다 큰 압력을 가해 순수한 물을 뽑아내는 기술이 <strong>역삼투(Reverse Osmosis) 해수 담수화</strong>입니다.</li>
+      </ul>
+    </div>
+
+    <h2>비전해질 vs 전해질: 반트호프 인자(\(i\))</h2>
+    <p>
+      총괄성은 용질의 <strong>실제 용액 속 입자 수</strong>에 비례합니다. 따라서 수용액에서 이온화하지 않는 비전해질(포도당, 요소, 설탕)과 달리,
+      물에서 여러 개의 이온으로 해리되는 <strong>전해질(\(\text{NaCl, CaCl}_2, \text{MgSO}_4\) 등)</strong>은 같은 몰수를 녹여도 실제 입자 수가 배로 늘어나므로 총괄성 효과가 커집니다.
+      용질 1화학식 단위가 용액 속에서 형성하는 평균 입자 수를 <strong>반트호프 인자(van't Hoff factor, \(i\))</strong>라 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 3-3 · 반트호프 인자 \(i\)가 반영된 총괄성 통합 식</strong>
+      $$\Delta T_b = i K_b m, \qquad \Delta T_f = i K_f m, \qquad \Pi = i M R T, \qquad \Delta P = P_0 \frac{i n_{\text{용질}}}{n_{\text{용매}} + i n_{\text{용질}}}$$
+      <ul>
+        <li><strong>이론값(무한 묽힘 완전 이온화 가정)</strong>: 비전해질(포도당·요소) \(i = 1\), \(\text{NaCl} \to \text{Na}^+ + \text{Cl}^-\) (\(i = 2\)), \(\text{CaCl}_2 \to \text{Ca}^{2+} + 2\text{Cl}^-\) (\(i = 3\)), \(\text{AlCl}_3\) (\(i = 4\)).</li>
+        <li><strong>실제 측정값 \(i_{\text{실제}} &lt; i_{\text{이론}}\) (심화 원리)</strong>: 농도가 진하거나 이온 전하가 클수록(\(\text{Mg}^{2+}\text{SO}_4^{2-}\) 등) 양이온과 음이온이 정전기적 인력으로 일시 결합한 <strong>이온 쌍(Ion Pair)</strong>을 형성하여 독립 입자 수가 줄어드므로, 실제 \(i\)는 이론 정수값보다 약간 작게 측정됩니다(예: \(0.05\text{ m NaCl}\)의 실제 \(i \approx 1.9\)). 약전해질(\(\text{CH}_3\text{COOH}\))은 이온화도 \(\alpha\)에 따라 \(i = 1 + \alpha\) (\(1 &lt; i &lt; 2\))입니다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 전해질의 어는점 내림 비교와 삼투압을 이용한 단백질 분자량 측정</strong>
+      <p>
+        <strong>(1) 어는점 내림 비교</strong>: 물 \(500\text{ g}\)에 포도당(\(M = 180\)) \(18.0\text{ g}\)을 녹인 수용액 A와,
+        염화 칼슘(\(\text{CaCl}_2\), \(M = 111\), 완전 이온화 가정) \(11.1\text{ g}\)을 녹인 수용액 B의 어는점을 각각 구하시오. (단, 물의 \(K_f = 1.86^\circ\text{C/m}\))
+      </p>
+      <ul>
+        <li><strong>수용액 A (포도당, \(i = 1\))</strong>: \(n = \dfrac{18.0}{180} = 0.10\text{ mol}\), \(m = \dfrac{0.10\text{ mol}}{0.500\text{ kg}} = 0.20\text{ m}\).
+          \(\Delta T_f = 1 \times 1.86 \times 0.20 = 0.372^\circ\text{C} \implies\) 어는점 \(= -0.372^\circ\text{C}\).</li>
+        <li><strong>수용액 B (\(\text{CaCl}_2\), \(i = 3\))</strong>: \(n = \dfrac{11.1}{111} = 0.10\text{ mol}\), \(m = \dfrac{0.10\text{ mol}}{0.500\text{ kg}} = 0.20\text{ m}\).
+          \(\Delta T_f = 3 \times 1.86 \times 0.20 = 1.116^\circ\text{C} \implies\) 어는점 \(= -1.116^\circ\text{C}\) (같은 몰랄 농도에서 제설 효과 3배!).</li>
+      </ul>
+      <p>
+        <strong>(2) 삼투압으로 고분자 분자량 측정</strong>: 어떤 비전해질 단백질 \(1.00\text{ g}\)을 물에 녹여 \(27^\circ\text{C}\)에서 \(100\text{ mL}\) 수용액을 만들었더니 삼투압이 \(0.0082\text{ atm}\)(약 \(8.5\text{ cm}\) 물기둥 높이)으로 측정되었다. 이 단백질의 분자량 \(M_s\)는?
+      </p>
+      <ol>
+        <li>\(T = 27 + 273 = 300\text{ K}\), \(V = 0.100\text{ L}\), \(R = 0.082\text{ atm}\cdot\text{L/(mol}\cdot\text{K)}\).</li>
+        <li>반트호프 식 적용:
+          $$M_s = \frac{wRT}{\Pi V} = \frac{1.00 \times 0.082 \times 300}{0.0082 \times 0.100} = \frac{24.6}{0.00082} = 30{,}000\text{ g/mol}$$
+        </li>
+        <li><em>비교 통찰</em>: 같은 수용액의 어는점 내림은 \(\Delta T_f \approx 1.86 \times \frac{1/30000}{0.1} \approx 0.00062^\circ\text{C}\)에 불과해 일반 온도계로 측정할 수 없지만, 삼투압은 \(8.5\text{ cm}\) 물기둥으로 또렷이 읽을 수 있습니다!</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>최다 실수 경보 · 용액 단원 3대 함정</strong>
+      <ol>
+        <li><strong>몰랄 농도(\(m\)) 분모에 '용액 질량'을 넣는 실수</strong>: 몰 농도(\(M\))는 <em>용액</em> 부피(\(\text{L}\))이지만, 몰랄 농도(\(m\))는 반드시 <strong>순수 용매의 질량(\(\text{kg}\))</strong>입니다!</li>
+        <li><strong>끓는점 오름·어는점 내림은 \(m\), 삼투압은 \(M\)!</strong>: \(\Delta T_b = K_b m\), \(\Delta T_f = K_f m\)에는 <strong>몰랄 농도 \(m\)</strong>, \(\Pi = MRT\)에는 <strong>몰 농도 \(M\)</strong>을 써야 하며, \(\Delta T_f\)를 구한 뒤 어는점을 답할 때는 반드시 \(0^\circ\text{C} - \Delta T_f\)로 <strong>음수 부호</strong>를 붙여야 합니다!</li>
+        <li><strong>용액의 냉각 곡선에서 어는 동안 온도가 일정한가?</strong>: 순수한 물은 어는 동안 온도가 \(0^\circ\text{C}\)로 일정하지만, <strong>용액은 순수한 물만 먼저 얼어 빠져나가면서 남은 용액의 농도가 점점 진해지므로 어는 동안 온도가 계속 서서히 내려갑니다</strong>!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 4대 농도 변환 루틴, 총괄성 상평형 통합, 전해질 반트호프 인자</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          "겨울에 눈이 쌓인 도로에 왜 모래 대신 염화 칼슘(\(\text{CaCl}_2\))을 뿌릴까요? 그리고 같은 몰수를 뿌렸을 때 소금(\(\text{NaCl}\))보다 염화 칼슘(\(\text{CaCl}_2\))이 더 효과적인 이유는 무엇일까요?",
+          "라면을 끓일 때 수프를 먼저 넣으면 물이 더 높은 온도에서 끓는다고 합니다. 정말로 100°C보다 몇 도나 올라갈까요? 직접 계산해 봅시다!"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>"라면 수프를 넣으면 끓는점이 105°C 이상으로 확 올라가 면이 훨씬 빨리 익는다"(×)</strong> → 정량 계산으로 과학적 팩트 체크! 물 \(500\text{ g}\)에 \(\text{NaCl}\) 약 \(5.85\text{ g}\)(\(0.1\text{ mol}\), \(m = 0.2\text{ m}\), \(i=2\))을 넣어도 \(\Delta T_b = 2 \times 0.52 \times 0.2 \approx 0.21^\circ\text{C}\)밖에 안 오릅니다! 이 작은 수치를 직접 계산해 보면 학생들이 총괄성 공식에 대한 직관적 감각을 얻습니다.
+          ② <strong>"삼투 현상은 용질 입자가 고농도에서 저농도로 이동하는 것이다"(×)</strong> → 반투막의 구멍은 용질이 통과하지 못합니다! <strong>이동하는 주인공은 오직 용매(물) 분자</strong>이며, 양방향으로 움직이되 저농도 쪽(물 분자 비율이 높은 쪽)에서 고농도 쪽으로 가는 속도가 빨라 순이동이 생기는 동적 평형임을 강조하세요.
+          ③ <strong>"전해질이든 비전해질이든 몰랄 농도가 같으면 끓는점 오름이 같다"(×)</strong> → 총괄성은 '화학식 수'가 아니라 '용액 속 실제 입자 수'임을 <strong>구슬 주머니 비유</strong>(포도당 1봉지 = 구슬 1개, \(\text{NaCl}\) 1봉지 = 물에 닿으면 2개로 쪼개짐, \(\text{CaCl}_2\) 1봉지 = 3개로 쪼개짐)로 즉각 교정하세요.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          농도 상호 변환 수업에서는 공식을 통째로 외우게 하지 말고 <strong>'4칸 변환 표(용질 질량 / 용질 몰수 / 용매 질량 / 용액 부피)'</strong>를 칠판에 그려 기준량(보통 용액 \(100\text{ g}\) 또는 \(1\text{ L}\)) 하나만 정해 빈칸 4개를 채우게 하세요. 어떤 변환 문제도 30초 안에 풀립니다!
+          실험 흐름: ① 염화 칼슘+얼음 냉각제로 어는점 내림 측정 및 냉각 곡선(순수 물 수평선 vs 설탕물 하강선) 비교 → ② 셀로판 튜브(반투막)에 설탕물을 넣어 증류수 비커에 담그고 유리관 수주 높이 상승(삼투압) 관찰 → ③ 상평형 그림 1장 위에 \(\Delta P \to \Delta T_b, \Delta T_f\) 연쇄 인과관계 총정리 판서.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          2단원의 증기 압력 곡선·상평형 그림이 곧바로 용액 총괄성의 기하학적 증거가 되며, 생명과학의 세포막 삼투 조절(등장액·저장액·고장액)과 대학 물리화학의 화학 퍼텐셜(\(\mu_A = \mu_A^\circ + RT\ln X_A\)) 유도 및 클라우지우스-클라페이롱 식과 연결됩니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          내신 최빈출 킬러 문항은 ① <strong>수용액 A와 B를 같은 밀폐 용기(종 모양 유리 덮개) 안에 나란히 놓았을 때 용매 증발·응축을 통해 결국 두 용액의 몰 분율(농도)이 같아질 때까지 물이 이동</strong>하는 라울 법칙 평형 문제, ② <strong>동일 질량의 서로 다른 용질(\(w\) 동일)을 녹였을 때 분자량이 작을수록 몰수가 커서 총괄성이 크다(\(\Delta T \propto i/M\))</strong>를 묻는 문제입니다. 서술형 핵심어: <em>용매의 질량(kg) 기준(온도 무관), 비휘발성 용질에 의한 증기 압력 곡선 하강, 실제 입자 수(반트호프 인자 \(i\)), 고분자 분자량 측정 정밀도</em>.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 반응 엔탈피와 헤스 법칙 -->
+    <!-- ===================================================================== -->
+    <h1>반응 엔탈피와 헤스 법칙</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 · <var>12물에03-01</var> <var>12물에03-02</var></span>
+      <ul>
+        <li><strong>계(System)와 주위(Surroundings)</strong>: 우리가 관찰하는 화학 반응 물질 자체를 <strong>계</strong>, 그 밖의 용매·용기·공기를 <strong>주위</strong>라 합니다. 열은 계와 주위 사이를 오가며 총에너지는 보존됩니다(\(q_{\text{계}} + q_{\text{주위}} = 0\)).</li>
+        <li><strong>발열 반응 vs 흡열 반응</strong>: 계가 주위로 열을 방출하면 <strong>발열 반응</strong>(주위 온도 상승), 계가 주위로부터 열을 흡수하면 <strong>흡열 반응</strong>(주위 온도 하강)입니다.</li>
+        <li><strong>열량계 기초</strong>: 비열 \(c\), 질량 \(m\)인 용액의 온도 변화가 \(\Delta T\)일 때 주위가 얻거나 잃은 열량은 \(q_{\text{용액}} = c m \Delta T\) (열량계 자체 열용량 \(C_{\text{열량계}}\) 포함 시 \(q_{\text{주위}} = (cm + C_{\text{열량계}})\Delta T\))입니다.</li>
+      </ul>
+    </div>
+
+    <h2>엔탈피, 열화학 반응식과 표준 생성 엔탈피(\(\Delta H_f^\circ\))</h2>
+    <p>
+      대부분의 화학 반응은 열린 비커나 대기압처럼 <strong>일정한 압력(\(P\) 일정)</strong> 조건에서 일어납니다.
+      열역학에서는 일정한 압력에서 계가 가지고 있는 열 함량을 나타내는 상태 함수로 <strong>엔탈피(Enthalpy, \(H = U + PV\))</strong>를 정의합니다.
+      일정한 압력에서 비팽창 일이 없을 때 화학 반응으로 출입하는 열량(\(q_P\))은 정확히 계의 <strong>엔탈피 변화(\(\Delta H\))</strong>와 같습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공식 4-1 · 반응 엔탈피(\(\Delta H\))의 정의와 열량계 측정</strong>
+      $$\Delta H = q_P = H_{\text{생성물}} - H_{\text{반응물}}$$
+      <ul>
+        <li><strong>발열 반응</strong>: \(H_{\text{반응물}} &gt; H_{\text{생성물}} \implies \mathbf{\Delta H &lt; 0}\) (주위로 열 방출 → 열량계 물의 온도 상승 \(\Delta T &gt; 0\)).</li>
+        <li><strong>흡열 반응</strong>: \(H_{\text{반응물}} &lt; H_{\text{생성물}} \implies \mathbf{\Delta H &gt; 0}\) (주위에서 열 흡수 → 열량계 물의 온도 하강 \(\Delta T &lt; 0\)).</li>
+        <li><strong>열량계 측정 부호 전환</strong>: 반응한 몰수가 \(n\)일 때 \(\Delta H_{\text{반응}} = -\dfrac{q_{\text{주위}}}{n} = -\dfrac{(c m + C_{\text{열량계}})\Delta T}{n}\).</li>
+      </ul>
+    </div>
+
+    <h3>열화학 반응식(Thermochemical Equation) 작성 4대 규칙</h3>
+    <ol>
+      <li><strong>물질의 상태 필수 표기</strong>: 같은 물질이라도 고체(s)·액체(l)·기체(g)·수용액(aq)에 따라 엔탈피가 다르므로 반드시 상태를 괄호로 적습니다. (예: \(\text{H}_2\text{O}(l)\)과 \(\text{H}_2\text{O}(g)\)의 생성 엔탈피는 물의 기화열 \(44.0\text{ kJ/mol}\)만큼 다름!)</li>
+      <li><strong>계수와 \(\Delta H\)의 정비례</strong>: 반응식 전체의 계수를 \(k\)배하면 \(\Delta H\)도 정확히 \(k\)배가 됩니다(분수 계수 허용!).</li>
+      <li><strong>역반응과 부호 반전</strong>: 반응물과 생성물을 뒤바꾸면 \(\Delta H\)의 절댓값은 같고 <strong>부호만 반대</strong>가 됩니다.</li>
+      <li><strong>반응식의 가감</strong>: 두 개 이상의 열화학 반응식을 더하거나 빼면 \(\Delta H\)도 똑같이 더하거나 뺍니다(헤스 법칙의 대수적 구현).</li>
+    </ol>
+
+    <h3>표준 생성 엔탈피(\(\Delta H_f^\circ\))의 정의와 반응 엔탈피 계산</h3>
+    <p>
+      물질의 절대 엔탈피 \(H\) 자체는 직접 측정할 수 없으므로, 해발 고도의 기준을 '해수면 0 m'로 정하듯 모든 화학종의 기준 영점을 정의합니다.
+      <strong>표준 생성 엔탈피(\(\Delta H_f^\circ\))</strong>란 표준 상태(\(25^\circ\text{C}, 1\text{ atm}\) 또는 \(1\text{ bar}\))에서 <strong>가장 안정한 홑원소 물질로부터 어떤 화합물 정확히 \(1\text{ mol}\)이 생성될 때의 엔탈피 변화</strong>입니다.
+    </p>
+    <ul>
+      <li><strong>기준 영점 약속</strong>: 표준 상태에서 가장 안정한 형태의 홑원소 물질의 표준 생성 엔탈피는 <strong>\(0\text{ kJ/mol}\)</strong>입니다.
+        (예: \(\Delta H_f^\circ[\text{O}_2(g)] = 0\), \(\Delta H_f^\circ[\text{H}_2(g)] = 0\), \(\Delta H_f^\circ[\text{C(흑연)}] = 0\), \(\Delta H_f^\circ[\text{Br}_2(l)] = 0\)).
+        <em>주의!</em> 같은 원소라도 가장 안정한 동소체나 상태가 아니면 \(0\)이 아닙니다(\(\Delta H_f^\circ[\text{C(다이아몬드)}] = +1.9\text{ kJ/mol}\), \(\Delta H_f^\circ[\text{O}_3(g)] = +142.7\text{ kJ/mol}\), \(\Delta H_f^\circ[\text{Br}_2(g)] = +30.9\text{ kJ/mol}\)).</li>
+      <li><strong>표준 생성 엔탈피로 임의 반응의 \(\Delta H_{\text{rxn}}^\circ\) 계산</strong>:
+        반응물을 기준 홑원소로 분해(\(-\sum \Delta H_f^\circ(\text{반응물})\))한 뒤, 그 홑원소로부터 생성물을 합성(\(+\sum \Delta H_f^\circ(\text{생성물})\))하는 경로를 적용하면 다음과 같습니다.
+      </li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>핵심 공식 4-2 · 표준 생성 엔탈피를 이용한 표준 반응 엔탈피 (생성물 \(-\) 반응물!)</strong>
+      $$\Delta H_{\text{rxn}}^\circ = \sum \nu_p \, \Delta H_f^\circ(\text{생성물}) - \sum \nu_r \, \Delta H_f^\circ(\text{반응물})$$
+      <p>(단, \(\nu_p, \nu_r\)은 균형 화학 반응식에서 각 생성물과 반응물의 화학양론 계수)</p>
+    </div>
+
+    <h2>헤스 법칙 (Hess's Law): 경로 무관과 상태 함수의 위력</h2>
+    <p>
+      엔탈피 \(H\)는 산 정상까지의 고도 차이와 마찬가지로 중간에 어떤 등산로를 걸었는지와 무관하게 오직 <strong>처음 상태와 나중 상태만으로 변화량이 결정되는 상태 함수(State Function)</strong>입니다.
+      따라서 어떤 화학 반응이 한 단계로 직접 일어나든, 여러 중간 단계를 거쳐 일어나든 <strong>전체 반응 엔탈피(\(\Delta H\))의 합은 항상 같습니다</strong>.
+      이를 <strong>헤스 법칙(총열량 불변의 법칙)</strong>이라 합니다.
+    </p>
+    <p>
+      헤스 법칙의 진가는 <strong>실험실에서 직접 측정하기 불가능하거나 위험한 반응의 \(\Delta H\)를 간접 계산</strong>할 때 빛을 발합니다.
+      대표적으로 흑연(\(\text{C}\))을 불완전 연소시켜 일산화 탄소(\(\text{CO}\))만 순수하게 얻으려 해도 일부가 이산화 탄소(\(\text{CO}_2\))까지 완전 연소되어 버리므로 \(\text{C(흑연)} + \frac{1}{2}\text{O}_2(g) \to \text{CO}(g)\)의 반응열은 직접 측정이 곤란합니다.
+      그러나 흑연의 완전 연소열(\(\Delta H_1 = -393.5\text{ kJ}\))과 일산화 탄소의 연소열(\(\Delta H_3 = -283.0\text{ kJ}\))은 열량계로 정밀하게 측정할 수 있으므로 헤스 법칙으로 \(\Delta H_2\)를 단번에 구할 수 있습니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 350" width="720" height="350" role="img" aria-label="헤스 법칙 엔탈피 경로 사다리: 흑연의 완전 연소와 일산화 탄소 경유 2단계 경로">
+        <rect x="0" y="0" width="720" height="350" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14.5" font-weight="700" fill="#1e293b">헤스 법칙(총열량 불변의 법칙) 엔탈피 경로 사다리: 상태 함수는 경로에 무관하다!</text>
+
+        <!-- Vertical Enthalpy Axis -->
+        <line x1="68" y1="292" x2="68" y2="54" stroke="#1e293b" stroke-width="2.2" />
+        <polygon points="68,46 63,58 73,58" fill="#1e293b" />
+        <text x="58" y="64" font-size="12.5" font-weight="700" text-anchor="end" fill="#1e293b">엔탈피</text>
+        <text x="58" y="80" font-size="12.5" font-weight="700" text-anchor="end" fill="#1e293b">(H)</text>
+
+        <!-- Energy Level 1 (Top: y=76): C(s) + O2(g) -->
+        <line x1="120" y1="76" x2="625" y2="76" stroke="#1e293b" stroke-width="3" />
+        <rect x="260" y="54" width="215" height="28" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" />
+        <text x="367" y="73" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">C(흑연) + O₂(g)</text>
+        <text x="112" y="80" font-size="11" font-weight="700" text-anchor="end" fill="#475569">0.0 kJ</text>
+
+        <!-- Energy Level 2 (Middle: y=134): CO(g) + 1/2 O2(g) -->
+        <line x1="418" y1="134" x2="625" y2="134" stroke="#059669" stroke-width="2.8" />
+        <line x1="120" y1="134" x2="418" y2="134" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4" />
+        <rect x="434" y="114" width="182" height="28" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" />
+        <text x="525" y="133" font-size="12.5" font-weight="700" text-anchor="middle" fill="#065f46">CO(g) + ½O₂(g)</text>
+        <text x="112" y="138" font-size="11" font-weight="700" text-anchor="end" fill="#2563eb">-110.5 kJ</text>
+
+        <!-- Energy Level 3 (Bottom: y=276): CO2(g) -->
+        <line x1="120" y1="276" x2="625" y2="276" stroke="#1e293b" stroke-width="3" />
+        <rect x="292" y="256" width="150" height="28" rx="5" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4" />
+        <text x="367" y="275" font-size="13.5" font-weight="700" text-anchor="middle" fill="#991b1b">CO₂(g)</text>
+        <text x="112" y="280" font-size="11" font-weight="700" text-anchor="end" fill="#dc2626">-393.5 kJ</text>
+
+        <!-- Direct Path Arrow (LEFT, RED): y=78 -> y=272 -->
+        <line x1="196" y1="80" x2="196" y2="264" stroke="#dc2626" stroke-width="3.4" />
+        <polygon points="196,274 189,259 203,259" fill="#dc2626" />
+        <rect x="210" y="152" width="174" height="58" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+        <text x="297" y="170" font-size="12" font-weight="700" text-anchor="middle" fill="#b91c1c">[경로 1] 직접 완전 연소</text>
+        <text x="297" y="188" font-size="12.5" font-weight="700" text-anchor="middle" fill="#dc2626">ΔH₁ = -393.5 kJ</text>
+        <text x="297" y="203" font-size="10.5" text-anchor="middle" fill="#7f1d1d">(열량계로 직접 측정 가능)</text>
+
+        <!-- Stepwise Path Arrow A (RIGHT TOP, BLUE DASHED): y=80 -> y=126 -->
+        <line x1="564" y1="80" x2="564" y2="108" stroke="#2563eb" stroke-width="3" stroke-dasharray="5,3" />
+        <polygon points="564,114 558,103 570,103" fill="#2563eb" />
+        <rect x="578" y="80" width="128" height="44" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="642" y="97" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">단계 2-A (직접 불가)</text>
+        <text x="642" y="114" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e40af">ΔH₂ = -110.5 kJ</text>
+
+        <!-- Stepwise Path Arrow B (RIGHT BOTTOM, EMERALD): y=144 -> y=266 -->
+        <line x1="564" y1="146" x2="564" y2="264" stroke="#059669" stroke-width="3.2" />
+        <polygon points="564,274 557,259 571,259" fill="#059669" />
+        <rect x="578" y="180" width="128" height="54" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="642" y="198" font-size="11" font-weight="700" text-anchor="middle" fill="#047857">단계 2-B (CO 연소)</text>
+        <text x="642" y="215" font-size="11.5" font-weight="700" text-anchor="middle" fill="#065f46">ΔH₃ = -283.0 kJ</text>
+        <text x="642" y="229" font-size="10" text-anchor="middle" fill="#065f46">(직접 측정 가능)</text>
+
+        <!-- Bottom Master Equation Box -->
+        <rect x="24" y="298" width="676" height="40" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="362" y="323" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">
+          헤스 법칙: ΔH₁ = ΔH₂ + ΔH₃  ⇒  ΔH₂ = ΔH₁ - ΔH₃ = (-393.5) - (-283.0) = -110.5 kJ
+        </text>
+      </svg>
+      <div class="caption">엔탈피 경로 사다리 도해. 흑연에서 CO₂로 가는 직접 경로(ΔH₁)와 CO를 거치는 2단계 경로(ΔH₂ + ΔH₃)의 총 엔탈피 낙차는 완벽히 같다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 헤스 법칙 대수 소거법: 메테인(\(\text{CH}_4\))의 표준 생성 엔탈피 구하기</strong>
+      <p>
+        다음 세 가지 연소 열화학 반응식을 이용하여 메테인(\(\text{CH}_4(g)\))의 표준 생성 반응식
+        $$\text{C(흑연)} + 2\text{H}_2(g) \to \text{CH}_4(g)$$
+        의 표준 생성 엔탈피 \(\Delta H_f^\circ\)를 구하시오.
+      </p>
+      <ul>
+        <li>(가) \(\text{C(흑연)} + \text{O}_2(g) \to \text{CO}_2(g)\), &nbsp; \(\Delta H_1 = -393.5\text{ kJ}\)</li>
+        <li>(나) \(\text{H}_2(g) + \dfrac{1}{2}\text{O}_2(g) \to \text{H}_2\text{O}(l)\), &nbsp; \(\Delta H_2 = -285.8\text{ kJ}\)</li>
+        <li>(다) \(\text{CH}_4(g) + 2\text{O}_2(g) \to \text{CO}_2(g) + 2\text{H}_2\text{O}(l)\), &nbsp; \(\Delta H_3 = -890.3\text{ kJ}\)</li>
+      </ul>
+      <ol>
+        <li><strong>목표 반응식의 고유 물질 추적</strong>:
+          <ul>
+            <li>\(\text{C(흑연)}\)은 반응물에 1 mol 필요 → <strong>(가) 그대로 사용</strong> (\(\Delta H_1 = -393.5\text{ kJ}\)).</li>
+            <li>\(\text{H}_2(g)\)는 반응물에 2 mol 필요 → <strong>(나) × 2</strong> (\(2\Delta H_2 = -571.6\text{ kJ}\)).</li>
+            <li>\(\text{CH}_4(g)\)는 생성물에 1 mol 필요 → <strong>(다) 역반응(−1배)</strong> (\(-\Delta H_3 = +890.3\text{ kJ}\)).</li>
+          </ul>
+        </li>
+        <li><strong>변끼리 더하기 및 소거 검산</strong>:
+          좌변의 \(\text{O}_2(1 + 1 = 2)\), \(\text{CO}_2(1)\), \(\text{H}_2\text{O}(2)\)가 우변과 깔끔하게 모두 소거되고 목표식 \(\text{C(흑연)} + 2\text{H}_2(g) \to \text{CH}_4(g)\)만 남습니다!</li>
+        <li><strong>최종 계산</strong>:
+          $$\Delta H_f^\circ[\text{CH}_4(g)] = (-393.5) + 2(-285.8) - (-890.3) = -965.1 + 890.3 = -74.8\text{ kJ/mol}$$
+        </li>
+      </ol>
+    </div>
+
+    <h2>결합 에너지를 이용한 반응 엔탈피 추정과 부호 반대 함정 완벽 대비</h2>
+    <p>
+      <strong>결합 에너지(결합 해리 에너지, Bond Energy, \(E\) 또는 \(D\))</strong>란 <strong>기체 상태</strong>의 분자에서 특정 공유 결합 \(1\text{ mol}\)을 끊어 중성 기체 원자로 만들 때 흡수하는 에너지입니다.
+      결합을 끊으려면 항상 에너지를 넣어 주어야 하므로 결합 에너지는 예외 없이 <strong>양수(\(E &gt; 0\))</strong>이며, 반대로 기체 원자들이 모여 새 결합을 형성할 때는 그만큼의 에너지를 <strong>방출(\(-E &lt; 0\))</strong>합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 유도 · 헤스 법칙으로 유도하는 결합 에너지 반응 엔탈피 식 (왜 '반응물 − 생성물'인가?)</strong>
+      <p>기체 반응물 분자가 기체 생성물 분자로 변하는 반응을 헤스 법칙에 따라 <strong>'기체 자유 원자 상태'를 중간 경유지</strong>로 삼는 2단계로 쪼개 봅시다.</p>
+      <ol>
+        <li><strong>1단계 (반응물의 결합을 모두 끊기 — 흡열, \(+\))</strong>:
+          $$\text{반응물(g)} \longrightarrow \text{자유 기체 원자들(g)}, \qquad \Delta H_{\text{끊음}} = +\sum E_{\text{반응물 결합}}$$
+        </li>
+        <li><strong>2단계 (자유 원자들이 결합해 생성물 형성 — 발열, \(-\))</strong>:
+          $$\text{자유 기체 원자들(g)} \longrightarrow \text{생성물(g)}, \qquad \Delta H_{\text{형성}} = -\sum E_{\text{생성물 결합}}$$
+        </li>
+      </ol>
+      <p>두 단계를 더하면 기체 반응의 반응 엔탈피 추정식이 탄생합니다!</p>
+      $$\Delta H_{\text{rxn}} \approx \Delta H_{\text{끊음}} + \Delta H_{\text{형성}} = \sum E_{\text{반응물 결합}} - \sum E_{\text{생성물 결합}}$$
+      <p>
+        <strong>물리적 직관</strong>: 생성물의 결합이 반응물의 결합보다 더 튼튼하면(\(\sum E_{\text{생성물}} &gt; \sum E_{\text{반응물}}\)) 결합 형성 때 뿜어내는 에너지가 끊을 때 들인 에너지보다 크므로 <strong>발열 반응(\(\Delta H &lt; 0\))</strong>이 됩니다!
+      </p>
+    </div>
+
+    <div class="warn-box">
+      <strong>수능·내신 최고 빈출 함정! 생성 엔탈피(\(\Delta H_f^\circ\)) vs 결합 에너지(\(E\)) 부호 정반대 완벽 대비</strong>
+      <p>학생들이 열화학 시험에서 가장 많이 부호를 뒤집어 틀리는 치명적 함정입니다. 두 식의 빼기 순서가 <strong>정반대</strong>인 이유를 표로 완벽히 각인하세요!</p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>표준 생성 엔탈피(\(\Delta H_f^\circ\)) 방식 vs 결합 에너지(\(E\)) 방식 완벽 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>표준 생성 엔탈피 (\(\Delta H_f^\circ\)) 이용</th>
+          <th>결합 에너지 (\(E\)) 이용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>반응 엔탈피 공식</strong></td>
+          <td><strong>\(\Delta H_{\text{rxn}}^\circ = \sum \Delta H_f^\circ(\text{생성물}) - \sum \Delta H_f^\circ(\text{반응물})\)</strong></td>
+          <td><strong>\(\Delta H_{\text{rxn}} \approx \sum E(\text{반응물 결합}) - \sum E(\text{생성물 결합})\)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>빼기 순서 (핵심!)</strong></td>
+          <td><strong>생성물 \(-\) 반응물</strong> (나중 \(-\) 처음)</td>
+          <td><strong>반응물 \(-\) 생성물</strong> (끊은 에너지 \(-\) 만든 에너지)</td>
+        </tr>
+        <tr>
+          <td><strong>부호가 반대인 이유</strong></td>
+          <td>기준 홑원소 → 분자로 <strong>생성(합성)</strong>되는 방향의 값이기 때문</td>
+          <td>분자 → 기체 원자로 <strong>해리(절단)</strong>되는 방향의 값이기 때문</td>
+        </tr>
+        <tr>
+          <td><strong>값의 부호</strong></td>
+          <td>음수·0·양수 모두 가능 (안정한 화합물은 주로 음수)</td>
+          <td><strong>항상 양수 (\(E &gt; 0\))</strong></td>
+        </tr>
+        <tr>
+          <td><strong>적용 물질 상태</strong></td>
+          <td>고체(s)·액체(l)·기체(g)·수용액(aq) <strong>모든 상태 적용 가능</strong></td>
+          <td><strong>오직 기체(g) 상태</strong> 분자 반응에만 직접 적용! (액체·고체 포함 시 상태 변화 엔탈피 보정 필수)</td>
+        </tr>
+        <tr>
+          <td><strong>정확도</strong></td>
+          <td><strong>정확한 실험값</strong> (상태 함수 엄밀 적용)</td>
+          <td><strong>근사값</strong> (다원자 분자는 분자마다 약간씩 다른 결합 에너지의 <em>평균값</em>을 쓰기 때문)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 4-2 · 두 공식의 정면 대결: 암모니아 합성과 메테인 연소(기체 vs 액체 물 함정)</strong>
+      <p>
+        <strong>(1) 암모니아 합성 (결합 에너지 vs 생성 엔탈피 비교)</strong>:
+        $$\text{N}_2(g) + 3\text{H}_2(g) \to 2\text{NH}_3(g)$$
+        평균 결합 에너지: \(\text{N}\equiv\text{N} = 945\), \(\text{H}-\text{H} = 436\), \(\text{N}-\text{H} = 391\text{ kJ/mol}\).
+        표준 생성 엔탈피: \(\Delta H_f^\circ[\text{NH}_3(g)] = -45.9\text{ kJ/mol}\).
+      </p>
+      <ul>
+        <li><strong>결합 에너지 방식 (반응물 \(-\) 생성물)</strong>:
+          반응물 결합: \(\text{N}\equiv\text{N}\) 1개 + \(\text{H}-\text{H}\) 3개 \(= 945 + 3(436) = 2253\text{ kJ}\).
+          생성물 결합: \(\text{NH}_3\) 2분자에는 \(\text{N}-\text{H}\) 결합이 총 \(2 \times 3 = 6\)개! \(= 6(391) = 2346\text{ kJ}\).
+          $$\Delta H \approx 2253 - 2346 = -93\text{ kJ}$$
+        </li>
+        <li><strong>생성 엔탈피 방식 (생성물 \(-\) 반응물)</strong>:
+          \(\text{N}_2(g), \text{H}_2(g)\)는 홑원소이므로 \(\Delta H_f^\circ = 0\).
+          $$\Delta H^\circ = 2(-45.9) - [1(0) + 3(0)] = -91.8\text{ kJ}$$
+          두 결과가 \(-93\text{ kJ}\) vs \(-91.8\text{ kJ}\)로 매우 근접하게 일치합니다!</li>
+      </ul>
+      <p>
+        <strong>(2) 메테인 연소에서 생성물 물의 상태(\(\text{H}_2\text{O}(g)\) vs \(\text{H}_2\text{O}(l)\)) 보정</strong>:
+        \(\text{CH}_4(g) + 2\text{O}_2(g) \to \text{CO}_2(g) + 2\text{H}_2\text{O}(g)\)의 \(\Delta H^\circ\)는 \(\Delta H_f^\circ\) 표(\(\text{CH}_4 = -74.8, \text{CO}_2 = -393.5, \text{H}_2\text{O}(g) = -241.8\text{ kJ/mol}\))로부터
+        $$\Delta H_{\text{기체물}}^\circ = [-393.5 + 2(-241.8)] - [-74.8 + 0] = -802.3\text{ kJ}$$
+        입니다. 결합 에너지(\(\text{C}-\text{H}=413, \text{O}=\text{O}=498, \text{C}=\text{O}(\text{CO}_2)=799, \text{O}-\text{H}=463\text{ kJ/mol}\))로 구해도
+        \([4(413) + 2(498)] - [2(799) + 4(463)] = 2648 - 3450 = -802\text{ kJ}\)로 완벽히 부합합니다!
+        반면 생성물이 <strong>액체 물 \(2\text{H}_2\text{O}(l)\)</strong>이라면 수증기 \(2\text{ mol}\)이 액체로 응축하며 열(\(2 \times 44.0 = 88.0\text{ kJ}\))을 추가로 방출하므로
+        $$\Delta H_{\text{액체물}}^\circ = -802.3 - 88.0 = -890.3\text{ kJ}$$
+        이 됩니다. 결합 에너지 식에 <strong>액체 물질을 보정 없이 그대로 대입하면 \(88\text{ kJ}\)의 큰 오차가 발생</strong>합니다!
+      </p>
+    </div>
+
+    <div class="simple-box">
+      <span class="prereq-title">후속 단원 연결 · 화학 변화의 자발성과 반응 속도 (<var>12물에03-03</var> · <var>12물에04-01</var>~<var>04-04</var>)</span>
+      <p>
+        발열 반응(\(\Delta H &lt; 0\))은 대체로 자발적으로 일어나지만, 얼음이 상온에서 녹거나 질산 암모늄(\(\text{NH}_4\text{NO}_3\))이 물에 녹는 반응처럼 <strong>흡열 반응(\(\Delta H &gt; 0\))인데도 자발적으로 일어나는 현상</strong>이 존재합니다.
+        이는 계의 무질서도를 나타내는 또 다른 상태 함수인 <strong>엔트로피(\(S\))</strong>가 증가(\(\Delta S &gt; 0\))하기 때문입니다.
+        후속 절에서는 엔탈피(\(\Delta H\))와 엔트로피(\(\Delta S\))를 통합한 <strong>깁스 자유 에너지(\(\Delta G = \Delta H - T\Delta S &lt; 0\)이면 자발적!)</strong>로 반응의 방향을 판정하고,
+        이어서 열역학적으로 자발적인 반응이 실제로 얼마나 빠르게 진행되는지 다루는 <strong>반응 속도식·반감기·활성화 에너지(아레니우스 식)·촉매</strong>로 〈물질과 에너지〉 과목을 완성하게 됩니다.
+      </p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 헤스 법칙의 상태 함수 직관, 생성 엔탈피 vs 결합 에너지 부호 반전 예방</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          "등산객 A는 지리산 천왕봉 정상까지 최단 급경사 코스로 직진했고, 등산객 B는 능선을 빙 돌아서 올라갔습니다. 두 사람이 걸은 거리와 흘린 땀은 다르지만, 출발점 대비 <strong>해발 고도의 변화량(\(\Delta h\))</strong>은 어떨까요? 화학 반응의 엔탈피(\(\Delta H\))는 '걸은 거리'일까요, '고도 변화량'일까요?",
+          "화학 반응에서 결합을 끊는 데는 에너지가 들까요, 나올까요? 그렇다면 결합 에너지를 이용해 \(\Delta H\)를 구할 때 왜 생성 엔탈피와 반대로 '반응물 − 생성물'을 해야 할까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>"생성 엔탈피든 결합 에너지든 무조건 '생성물 − 반응물'이다"(×)</strong> → 열화학 단원 최다 오답 원인! 칠판에 두 공식을 절대 단순 암기시키지 말고 <strong>'돈(에너지) 출납장부' 규칙</strong>으로 가르치세요:
+          결합 에너지는 <strong>'끊을 때 쓰는 돈(+)' \(-\) '새 결합 만들 때 돌려받는 돈(−)'</strong>이므로 당연히 <code>+반응물 − 생성물</code>!
+          생성 엔탈피는 각 물질의 <strong>'에너지 높이(고도)'</strong>이므로 당연히 <code>나중 고도(생성물) − 처음 고도(반응물)</code>!
+          ② <strong>"반응식의 계수를 2배 하면 반응 엔탈피도 2배 되지만, 결합 에너지 값이나 표준 생성 엔탈피(kJ/mol) 표 값 자체도 바뀐다"(×)</strong> → 표에 적힌 \(\Delta H_f^\circ\)와 \(E\)는 <strong>1 mol당 세기 성질(\(\text{kJ/mol}\))</strong>이라 변하지 않으며, 반응식 전체의 \(\Delta H\)(\(\text{kJ}\))를 계산할 때만 계수(\(\text{mol}\))를 곱해 주는 것임을 단위 소거(\(\text{mol} \times \text{kJ/mol} = \text{kJ}\))로 명확히 보여 주세요.
+          ③ <strong>"원소가 혼자 있으면 무조건 \(\Delta H_f^\circ = 0\)이다"(×)</strong> → \(\text{O}_2(g)\)는 0이지만 \(\text{O}(g)\)나 \(\text{O}_3(g)\)는 0이 아니며, \(\text{H}_2\text{O}(l)\)은 화합물이라 당연히 0이 아님! "25°C, 1기압에서 자연계에 가장 흔하고 안정한 홑원소 상태만 0"이라는 조건을 반례 3종(\(\text{C(다이아몬드)}, \text{O}_3(g), \text{Br}_2(g)\))으로 짚어 주세요.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          <strong>'엘리베이터 층수 사다리'</strong> 판서로 헤스 법칙을 가르치세요: 10층(\(\text{C}+\text{O}_2\))에서 지하 3층(\(\text{CO}_2\))까지 한 번에 내려가나(\(-13\)층), 7층(\(\text{CO}+\frac{1}{2}\text{O}_2\))에서 잠깐 내렸다가 지하 3층으로 마저 내려가나(\(-3 + (-10) = -13\)층) 층수 변화는 100% 동일합니다!
+          실험 흐름: 간이 스티로폼 컵 열량계(커피컵 열량계)를 이용해 ① 고체 \(\text{NaOH}\)의 물 용해열(\(\Delta H_1\)), ② \(\text{NaOH}(aq) + \text{HCl}(aq)\) 중화열(\(\Delta H_2\)), ③ 고체 \(\text{NaOH}(s) + \text{HCl}(aq)\) 직접 반응열(\(\Delta H_3\))을 측정해 실험적으로 \(\Delta H_3 \approx \Delta H_1 + \Delta H_2\)임을 검증하면 헤스 법칙이 생생하게 체화됩니다! (열 손실 오차 분석을 탐구 보고서 과제로 연결하면 세특 우수 사례!).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3 <a href="../../middle/third/equation.html">화학 반응의 규칙과 에너지 변화</a> 및 일반 선택 〈화학〉의 발열·흡열 정성 개념이 상태 함수 엔탈피로 정량화되며, 곧바로 이어지는 엔트로피(\(\Delta S\))·깁스 자유 에너지(\(\Delta G = \Delta H - T\Delta S\))와 대학 일반화학의 본-하버 순환(격자 에너지 계산), 열역학 제1법칙(\(\Delta H = \Delta U + \Delta n_g RT\))으로 직결됩니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          결합 에너지 계산 문항에서 학생들이 <strong>루이스 구조식을 그리지 않고 결합 개수를 틀리는 실수</strong>가 매우 잦습니다(예: \(\text{CO}_2\)는 \(\text{C}=\text{O}\) 이중 결합 2개, \(\text{N}_2\)는 \(\text{N}\equiv\text{N}\) 삼중 결합 1개, \(\text{CH}_3\text{OH}\)는 \(\text{C}-\text{H}\) 3개 + \(\text{C}-\text{O}\) 1개 + \(\text{O}-\text{H}\) 1개!). 풀이 1단계에 <strong>'반드시 모든 분자의 루이스 구조 그리기 → 결합 종류별 개수 세기'</strong>를 필수 루틴으로 채점 기준에 포함하세요.
+        </li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>〈물질과 에너지〉 핵심 4대 단원 총정리 · 입자의 운동에서 분자 간 힘·용액·열화학까지</strong><br>
+      ① <strong>기체</strong>에서는 분자 간 인력을 무시한 \(PV = nRT\), \(d = \dfrac{PM}{RT}\), 돌턴 부분 압력 \(P_i = X_i P_{\text{total}}\), 그레이엄 확산 법칙 \(v \propto 1/\sqrt{M}\)을 정복하고 고압·저온의 실제 기체 편차(\(Z\))로 확장했습니다.<br>
+      ② <strong>액체·고체</strong>에서는 분산력·쌍극자-쌍극자 힘·수소 결합(\(\text{F, O, N}\))으로 물의 이상 현상과 14~17족 끓는점 점프, \(\text{H}_2\text{O}\) vs \(\text{CO}_2\) 상평형 그림, 그리고 결정성 고체 4유형과 SC·BCC·FCC 단위 세포를 해석했습니다.<br>
+      ③ <strong>용액</strong>에서는 온도 무관 농도(\(m, X\))를 축으로 라울의 법칙(\(\Delta P = P_0 X_{\text{용질}}\))이 끓는점 오름(\(\Delta T_b = i K_b m\))과 어는점 내림(\(\Delta T_f = i K_f m\))을 동시에 유발함을 상평형 이동도로 통합하고, 삼투압(\(\Pi = i M R T\))과 반트호프 인자(\(i\))를 완성했습니다.<br>
+      ④ <strong>반응 엔탈피와 헤스 법칙</strong>에서는 상태 함수 엔탈피의 경로 무관 원리(\(\Delta H_1 = \Delta H_2 + \Delta H_3\))를 정립하고, 표준 생성 엔탈피(\(\text{생성물}-\text{반응물}\))와 결합 에너지(\(\text{반응물}-\text{생성물}\))의 부호 반전 원리를 완벽히 구분했습니다.
+    </div>
+  </article>
+</body>
+
+</html>

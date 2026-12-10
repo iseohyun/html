@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 미적분Ⅱ, 수열의 극한, 수렴과 발산, 샌드위치 정리, 등비수열의 극한, 급수, 조화급수, 등비급수, 프랙탈, 2022 개정 교육과정, iseohyun">
+  <meta keywords="고등수학, 미적분Ⅱ, 수열의 극한, 급수, 등비급수, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>1. 수열의 극한: 미적분Ⅱ - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 진로 선택 · 미적분Ⅱ · 1. 수열의 극한</span>
+      <ul>
+        <li><strong>교과 구분 및 성취기준</strong>: 고등학교 수학 진로 선택 과목 <strong>미적분Ⅱ</strong> · 대단원 <strong>1. 수열의 극한</strong> (<var>12미적Ⅱ01-01</var> ~ <var>12미적Ⅱ01-05</var>).</li>
+        <li><strong>2028 수능 범위 및 개편 핵심 포인트</strong>: 2015 개정 교육과정에서는 일반 선택 과목 <em>미적분</em>(수능 선택과목)의 첫 단원이었으나, 2022 개정에서는 진로 선택 과목 <strong>미적분Ⅱ</strong>로 재편되어 <strong>2028학년도 대입 수능 출제 범위에서는 제외</strong>됩니다(2028 수능 수학은 대수 · 미적분Ⅰ · 확률과 통계 공통 체제). 다만 자연·이공·의약학 계열 진학 시 <strong>고교 내신 · 대학별 수리논술 · 대학 미적분학(해석학 · 테일러 급수 · 푸리에 급수)</strong>의 핵심 관문이므로 개념의 논리적 엄밀성을 확실히 다져야 합니다.</li>
+        <li><strong>선수 단원 연계</strong>: 중2 <a href="/math/middle/2-1.html">유리수와 순환소수</a>(순환소수의 분수화) · 고2 대수 <a href="/math/high/algebra/sequence-sum.html">수열과 수열의 합</a>(등차·등비수열, \(\sum\) 기호, 부분분수, \(a_n = S_n - S_{n-1}\)) · 미적분Ⅰ <a href="/math/high/calculus1/overview.html">함수의 극한과 연속</a>(부정형 극한, 연속성 판별).</li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>수열의 극한</strong>은 이산적인 자연수 번호 \(n = 1, 2, 3, \dots\)를 끝없이 키웠을 때 수의 나열이 어떤 운명을 맞이하는지 탐구하는 해석학의 출발점입니다.
+      고2 <em>대수</em>에서 다룬 유한개의 합 \(S_n = \sum_{k=1}^{n} a_k\)이 <em>미적분Ⅰ</em>의 극한 개념과 결합하면서, 이제 우리는 <strong>무한히 많은 항을 끝없이 더하는 급수(\(\sum_{n=1}^{\infty} a_n\))</strong>라는 새로운 수학적 세계로 진입합니다.
+    </p>
+    <p>
+      이 단원의 세 기둥은 긴밀한 계단 구조를 이룹니다.
+      <strong>① 수열의 수렴·발산과 극한 계산</strong>에서 무한의 문법과 샌드위치 정리라는 계산 도구를 익히고,
+      <strong>② 등비수열의 극한</strong>에서 거듭제곱 \(r^n\)이 경계 \(|r| = 1\)을 기준으로 어떻게 네 갈래로 갈라지는지 분석한 뒤,
+      <strong>③ 급수와 등비급수의 활용</strong>에서 '부분합의 극한'이라는 정의로 무한합을 엄밀히 세우고 조화급수의 역설적 발산과 프랙탈 도형의 넓이 합까지 정복합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 미적분Ⅱ · 1. 수열의 극한 전체 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 판정 원리</th>
+          <th>내신 · 논술 최빈출 포인트</th>
+          <th>후속 단원 직결 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 수열의 수렴과 발산, 극한값의 계산</strong></td>
+          <td><var>12미적Ⅱ01-01</var><br><var>12미적Ⅱ01-02</var></td>
+          <td>\(\lim_{n\to\infty} a_n = \alpha\), 발산 3유형(\(+\infty, -\infty\), 진동), 수렴 전제 극한 성질, \(\frac{\infty}{\infty}\) · \(\infty - \infty\) 부정형, 대소 관계와 샌드위치 정리</td>
+          <td>진동 반례 합답형(참/거짓), 근호 유리화 미정계수, 극한 부등식 등호 생성(\(a_n &lt; b_n \Rightarrow \alpha \le \beta\))</td>
+          <td>무리수 \(e = \lim (1+\frac{1}{n})^n\) 정의, 함수의 극한 심화</td>
+        </tr>
+        <tr>
+          <td><strong>2. 등비수열의 극한</strong></td>
+          <td><var>12미적Ⅱ01-03</var></td>
+          <td>\(r^n\)의 4구간 분류(\(r &gt; 1,\; r = 1,\; |r| &lt; 1,\; r \le -1\)), \(\{ar^{n-1}\}\) 수렴 조건(\(a = 0\) 또는 \(-1 &lt; r \le 1\)), \(r^n\) 포함 극한 함수</td>
+          <td>\(a = 0\) 조건 누락 함정, \(f(x) = \lim \frac{x^{2n+1}+\dots}{x^{2n}+1}\)의 4구간 분류 및 \(x = \pm 1\) 연속성 분석</td>
+          <td>등비급수 수렴 판정, 지수함수 극한 비교</td>
+        </tr>
+        <tr>
+          <td><strong>3. 급수와 등비급수의 활용</strong></td>
+          <td><var>12미적Ⅱ01-04</var><br><var>12미적Ⅱ01-05</var></td>
+          <td>부분합 \(S_n\)의 극한 \(\sum a_n = \lim S_n\), 망원급수, \(\sum a_n\) 수렴 \(\Rightarrow \lim a_n = 0\) (역 거짓: 조화급수), 등비급수 합 \(\frac{a}{1-r}\) (\(|r| &lt; 1\))</td>
+          <td>등비수열 vs 등비급수 \(r = 1\) 구분, 조화급수 발산 논증, 순환소수 분수화, 프랙탈 첫째항 \(a\) · 공비 \(r = m \cdot k^2\) 분리</td>
+          <td>미적분Ⅱ <strong>정적분과 급수의 합</strong>(구분구적법), 대학 멱급수·테일러 급수</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 수열의 수렴과 발산, 극한값의 계산 -->
+    <!-- ===================================================================== -->
+    <h1>수열의 수렴과 발산, 극한값의 계산</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 및 성취기준 · <var>12미적Ⅱ01-01</var> <var>12미적Ⅱ01-02</var></span>
+      <ul>
+        <li><strong>수열의 본질(대수)</strong>: 수열 \(\{a_n\}\)은 정의역이 자연수 집합 \(\mathbb{N} = \{1, 2, 3, \dots\}\)인 특수한 함수 \(f(n) = a_n\)입니다. 따라서 함수의 극한 \(\lim_{x\to\infty} f(x)\)에서 정의역을 자연수 점들로만 콕콕 찍어 놓은 버전으로 이해할 수 있습니다.</li>
+        <li><strong>부정형과 유리화(미적분Ⅰ)</strong>: \(\frac{\infty}{\infty}\) 꼴에서는 분모의 최고차항으로 나누고, 근호가 있는 \(\infty - \infty\) 꼴에서는 켤레식 \((\sqrt{A} + \sqrt{B})\)을 분모·분자에 곱해 합차 공식으로 정리합니다.</li>
+        <li><strong>자연수 거듭제곱 합 공식(대수)</strong>: \(\sum_{k=1}^{n} k = \frac{n(n+1)}{2}\), \(\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}\)은 수열 극한 분자·분모에 자주 결합되어 출제됩니다.</li>
+      </ul>
+    </div>
+
+    <h2>수열의 수렴과 발산 — \(\lim_{n\to\infty} a_n = \alpha\)의 뜻과 발산 3유형</h2>
+
+    <p>
+      수열 \(\{a_n\}\)에서 자연수 \(n\)이 \(1, 2, 3, \dots\)처럼 한없이 커질 때, 일반항 \(a_n\)의 값이 어떤 일정한 실수 \(\alpha\)에 한없이 가까워지거나, 끝없이 커지거나, 혹은 오르락내리락하며 종잡을 수 없는 행동을 보일 수 있습니다.
+      이 거동을 수학적으로 분류한 것이 바로 <strong>수렴(Convergence)</strong>과 <strong>발산(Divergence)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>수열의 수렴과 발산의 정의</strong>
+      <ol>
+        <li><strong>수렴 (Convergence)</strong>: 수열 \(\{a_n\}\)에서 \(n\)이 한없이 커질 때 일반항 \(a_n\)의 값이 일정한 실수 \(\alpha\)에 한없이 가까워지면, 수열 \(\{a_n\}\)은 \(\alpha\)에 <strong>수렴한다</strong>고 하고 \(\alpha\)를 이 수열의 <strong>극한값(또는 극한)</strong>이라 한다.
+          $$ \lim_{n\to\infty} a_n = \alpha \qquad \text{또는} \qquad n \to \infty \text{일 때 } a_n \to \alpha $$
+          특히 모든 자연수 \(n\)에 대하여 \(a_n = c\)(\(c\)는 상수)인 상수수열은 항상 \(c\)에 수렴한다: \(\lim_{n\to\infty} c = c\).
+        </li>
+        <li><strong>발산 (Divergence)</strong>: 수열 \(\{a_n\}\)이 어떤 실수에도 수렴하지 않으면 <strong>발산한다</strong>고 하며, 다음 3가지 유형으로 나뉜다.
+          <ul>
+            <li><strong>양의 무한대로 발산</strong>: \(n\)이 한없이 커질 때 \(a_n\)이 한없이 커지는 상태 → \(\lim_{n\to\infty} a_n = \infty\)</li>
+            <li><strong>음의 무한대로 발산</strong>: \(n\)이 한없이 커질 때 \(a_n\)이 음수이면서 그 절댓값이 한없이 커지는 상태 → \(\lim_{n\to\infty} a_n = -\infty\)</li>
+            <li><strong>진동 (Oscillation)</strong>: 수렴하지도 않고, 양의 무한대나 음의 무한대로 발산하지도 않는 상태 (예: \((-1)^n\), \((-2)^n\), \(\cos(n\pi)\)).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>수렴 · 발산 개념 3대 오해 주의보!</strong>
+      <ul>
+        <li><strong>오해 ① "\(\lim_{n\to\infty} a_n = \infty\)이므로 극한값이 \(\infty\)이다" (X)</strong>: 기호 \(\infty\)는 실수가 아니라 <strong>끝없이 커지는 상태</strong>를 나타내는 표기입니다. \(\lim_{n\to\infty} a_n = \infty\)는 수렴이 아니라 <strong>발산</strong>이며, "극한값이 존재하지 않는다"가 정답입니다!</li>
+        <li><strong>오해 ② "극한값에 실제로 닿아 버리면 수렴이 아니다" (X)</strong>: 상수수열 \(3, 3, 3, \dots\)처럼 처음부터 \(3\)에 딱 붙어 있어도 \(3\)과의 거리가 \(0\)으로 한없이 작으므로 당연히 \(3\)에 수렴합니다.</li>
+        <li><strong>오해 ③ "부호가 번갈아 바뀌면 무조건 진동(발산)이다" (X)</strong>: 수열 \(a_n = \frac{(-1)^n}{n} = -1, \frac{1}{2}, -\frac{1}{3}, \frac{1}{4}, \dots\)은 위아래로 흔들리지만 <strong>진폭이 \(0\)으로 쪼그라들므로 \(0\)에 수렴</strong>합니다! 흔들리더라도 하나의 값에 모이면 수렴, 모이지 못해야 진동 발산입니다.</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 750 290" width="750" height="290" role="img" aria-label="수열의 수렴, 양과 음의 무한대 발산, 진동 발산을 비교하는 3패널 그래프">
+        <rect x="0" y="0" width="750" height="290" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">수열의 극한 3대 거동 비교: 수렴 · 양/음의 무한대 발산 · 진동 발산</text>
+
+        <!-- Panel 1: Convergence -->
+        <rect x="16" y="38" width="228" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="130" y="59" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2f855a">① 수렴 (lim aₙ = 2)</text>
+        <!-- Axes -->
+        <line x1="44" y1="212" x2="232" y2="212" stroke="#374151" stroke-width="1.5" />
+        <polygon points="232,212 225,208 225,216" fill="#374151" />
+        <line x1="44" y1="220" x2="44" y2="70" stroke="#374151" stroke-width="1.5" />
+        <polygon points="44,70 40,77 48,77" fill="#374151" />
+        <text x="228" y="226" font-size="11" fill="#374151">n</text>
+        <text x="36" y="76" font-size="11" text-anchor="end" fill="#374151">aₙ</text>
+        <!-- Limit line y=2 at svg y=116 -->
+        <line x1="44" y1="116" x2="226" y2="116" stroke="#2f855a" stroke-width="1.6" stroke-dasharray="5,3" />
+        <text x="38" y="120" font-size="11" font-weight="700" text-anchor="end" fill="#2f855a">2</text>
+        <text x="38" y="216" font-size="10.5" text-anchor="end" fill="#6b7280">0</text>
+        <!-- Monotone converging sequence a_n = 2 - 1.6/n (scale: 48px per unit, y=212-48*val) -->
+        <g fill="#2f855a">
+          <circle cx="62" cy="192.8" r="3.8" />
+          <circle cx="84" cy="154.4" r="3.8" />
+          <circle cx="106" cy="141.6" r="3.8" />
+          <circle cx="128" cy="135.2" r="3.8" />
+          <circle cx="150" cy="131.4" r="3.8" />
+          <circle cx="172" cy="128.8" r="3.8" />
+          <circle cx="194" cy="127.0" r="3.8" />
+          <circle cx="216" cy="125.6" r="3.8" />
+        </g>
+        <!-- Damped oscillation converging to 2: b_n = 2 + (-1)^n * 0.9 / n -->
+        <polyline points="62,159.2 84,94.4 106,130.4 128,105.2 150,124.6 172,108.8 194,122.2 216,110.6"
+                  fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="2,2" />
+        <g fill="#ffffff" stroke="#2b6cb0" stroke-width="1.8">
+          <circle cx="62" cy="159.2" r="3.2" />
+          <circle cx="84" cy="94.4" r="3.2" />
+          <circle cx="106" cy="130.4" r="3.2" />
+          <circle cx="128" cy="105.2" r="3.2" />
+          <circle cx="150" cy="124.6" r="3.2" />
+          <circle cx="172" cy="108.8" r="3.2" />
+          <circle cx="194" cy="122.2" r="3.2" />
+          <circle cx="216" cy="110.6" r="3.2" />
+        </g>
+        <text x="130" y="239" font-size="10.5" text-anchor="middle" fill="#2f855a">● 단조 수렴 (2 - 1.6/n)</text>
+        <text x="130" y="252" font-size="10.5" text-anchor="middle" fill="#2b6cb0">○ 감쇠 진동 수렴 (2 + (-1)ⁿ·0.9/n)</text>
+
+        <!-- Panel 2: Divergence to ±∞ -->
+        <rect x="261" y="38" width="228" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="375" y="59" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c53030">② 무한대 발산 (+∞ / -∞)</text>
+        <!-- Axes centered at y=148 -->
+        <line x1="286" y1="148" x2="476" y2="148" stroke="#374151" stroke-width="1.5" />
+        <polygon points="476,148 469,144 469,152" fill="#374151" />
+        <line x1="286" y1="226" x2="286" y2="70" stroke="#374151" stroke-width="1.5" />
+        <polygon points="286,70 282,77 290,77" fill="#374151" />
+        <text x="472" y="162" font-size="11" fill="#374151">n</text>
+        <text x="280" y="152" font-size="10.5" text-anchor="end" fill="#6b7280">0</text>
+        <!-- Positive divergence a_n = 0.5n -->
+        <line x1="304" y1="138" x2="462" y2="74" stroke="#fca5a5" stroke-width="1.4" stroke-dasharray="4,3" />
+        <polygon points="466,72 457,72 461,79" fill="#c53030" />
+        <g fill="#c53030">
+          <circle cx="304" cy="138" r="3.6" />
+          <circle cx="328" cy="128" r="3.6" />
+          <circle cx="352" cy="118" r="3.6" />
+          <circle cx="376" cy="108" r="3.6" />
+          <circle cx="400" cy="98" r="3.6" />
+          <circle cx="424" cy="88" r="3.6" />
+          <circle cx="448" cy="78" r="3.6" />
+        </g>
+        <text x="415" y="79" font-size="11" font-weight="700" fill="#c53030">→ +∞</text>
+        <!-- Negative divergence b_n = -0.5n -->
+        <line x1="304" y1="158" x2="462" y2="218" stroke="#c4b5fd" stroke-width="1.4" stroke-dasharray="4,3" />
+        <polygon points="466,220 461,213 457,220" fill="#6b46c1" />
+        <g fill="#6b46c1">
+          <circle cx="304" cy="158" r="3.6" />
+          <circle cx="328" cy="168" r="3.6" />
+          <circle cx="352" cy="178" r="3.6" />
+          <circle cx="376" cy="188" r="3.6" />
+          <circle cx="400" cy="198" r="3.6" />
+          <circle cx="424" cy="208" r="3.6" />
+          <circle cx="448" cy="218" r="3.6" />
+        </g>
+        <text x="415" y="226" font-size="11" font-weight="700" fill="#6b46c1">→ -∞</text>
+        <text x="375" y="246" font-size="10.5" text-anchor="middle" fill="#374151">끝없이 증가(+∞) 또는 감소(-∞)</text>
+
+        <!-- Panel 3: Oscillation -->
+        <rect x="506" y="38" width="228" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="620" y="59" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b7791f">③ 진동 발산 (Oscillation)</text>
+        <!-- Axes centered at y=148 -->
+        <line x1="532" y1="148" x2="722" y2="148" stroke="#374151" stroke-width="1.5" />
+        <polygon points="722,148 715,144 715,152" fill="#374151" />
+        <line x1="532" y1="226" x2="532" y2="70" stroke="#374151" stroke-width="1.5" />
+        <polygon points="532,70 528,77 536,77" fill="#374151" />
+        <text x="718" y="162" font-size="11" fill="#374151">n</text>
+        <!-- Reference y=+1 (110) and y=-1 (186) -->
+        <line x1="532" y1="110" x2="714" y2="110" stroke="#d97706" stroke-width="1" stroke-dasharray="4,3" />
+        <line x1="532" y1="186" x2="714" y2="186" stroke="#d97706" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="526" y="114" font-size="10.5" text-anchor="end" fill="#b7791f">+1</text>
+        <text x="526" y="190" font-size="10.5" text-anchor="end" fill="#b7791f">-1</text>
+        <text x="526" y="152" font-size="10.5" text-anchor="end" fill="#6b7280">0</text>
+        <!-- Sequence a_n = (-1)^n -->
+        <polyline points="550,186 575,110 600,186 625,110 650,186 675,110 700,186"
+                  fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3,3" />
+        <g fill="#d97706">
+          <circle cx="550" cy="186" r="3.8" />
+          <circle cx="575" cy="110" r="3.8" />
+          <circle cx="600" cy="186" r="3.8" />
+          <circle cx="625" cy="110" r="3.8" />
+          <circle cx="650" cy="186" r="3.8" />
+          <circle cx="675" cy="110" r="3.8" />
+          <circle cx="700" cy="186" r="3.8" />
+        </g>
+        <text x="620" y="239" font-size="10.5" text-anchor="middle" fill="#b7791f">aₙ = (-1)ⁿ : +1과 -1을 영원히 왕복</text>
+        <text x="620" y="252" font-size="10.5" text-anchor="middle" fill="#6b7280">(한 값에 모이지도, ±∞도 아님)</text>
+
+        <!-- Footer tip -->
+        <text x="375" y="278" font-size="11.5" text-anchor="middle" fill="#4b5563">
+          <tspan font-weight="700" fill="#1f2937">시각 핵심:</tspan>
+          감쇠 진동(파랑 ○)처럼 흔들리더라도 한 값에 모이면 <tspan font-weight="700" fill="#2f855a">수렴</tspan>, 모이지 못하면 <tspan font-weight="700" fill="#b7791f">진동 발산</tspan>이다.
+        </text>
+      </svg>
+      <div class="caption">수열의 수렴(단조 수렴 · 감쇠 진동 수렴), 양·음의 무한대 발산, 진동 발산의 이산 점 그래프 대조</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>수열의 수렴과 발산 3유형 한눈에 정리</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>기호 표기</th>
+          <th>대표 예시</th>
+          <th>극한값 존재 여부</th>
+          <th>핵심 특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>수렴</strong></td>
+          <td>\(\lim_{n\to\infty} a_n = \alpha\)</td>
+          <td>\(a_n = 2 - \frac{1}{n} \to 2\), \(b_n = \frac{(-1)^n}{n} \to 0\), \(c_n = 5 \to 5\)</td>
+          <td><strong>존재함</strong> (\(\alpha\))</td>
+          <td>유일한 실수 \(\alpha\)에 한없이 가까워짐</td>
+        </tr>
+        <tr>
+          <td><strong>양의 무한대 발산</strong></td>
+          <td>\(\lim_{n\to\infty} a_n = \infty\)</td>
+          <td>\(a_n = 2n - 1\), \(a_n = n^2\), \(a_n = 2^n\)</td>
+          <td>존재하지 않음</td>
+          <td>어떤 큰 수 \(M\)보다도 계속 커짐</td>
+        </tr>
+        <tr>
+          <td><strong>음의 무한대 발산</strong></td>
+          <td>\(\lim_{n\to\infty} a_n = -\infty\)</td>
+          <td>\(a_n = -3n + 4\), \(a_n = -n^2\)</td>
+          <td>존재하지 않음</td>
+          <td>음수이면서 절댓값이 끝없이 커짐</td>
+        </tr>
+        <tr>
+          <td><strong>진동 발산</strong></td>
+          <td>별도 기호 없음 (발산)</td>
+          <td>유계 진동: \((-1)^n\), \(\sin\frac{n\pi}{2}\)<br>발산 진동: \((-2)^n\), \((-1)^n \cdot n\)</td>
+          <td>존재하지 않음</td>
+          <td>수렴도 \(\pm\infty\)도 아닌 오르내림 반복</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>수열의 극한에 대한 기본 성질 — 수렴 전제와 진동 반례</h2>
+
+    <p>
+      함수의 극한과 마찬가지로 수열의 극한도 사칙연산에 대해 매우 깔끔한 분배 성질을 가집니다.
+      그러나 여기에는 단 한 글자라도 놓치면 치명적인 <strong>절대 대전제</strong>가 붙어 있습니다: 바로 <strong>"두 수열 \(\{a_n\}, \{b_n\}\)이 모두 수렴할 때"</strong>입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>수열의 극한에 대한 기본 성질 (대전제: 두 수열 모두 수렴!)</strong>
+      수렴하는 두 수열 \(\{a_n\}, \{b_n\}\)에 대하여 \(\lim_{n\to\infty} a_n = \alpha\), \(\lim_{n\to\infty} b_n = \beta\) (\(\alpha, \beta\)는 실수)일 때:
+      <ol>
+        <li><strong>실수배</strong>: \(\lim_{n\to\infty} c a_n = c \lim_{n\to\infty} a_n = c\alpha\) (단, \(c\)는 상수)</li>
+        <li><strong>합과 차</strong>: \(\lim_{n\to\infty} (a_n \pm b_n) = \lim_{n\to\infty} a_n \pm \lim_{n\to\infty} b_n = \alpha \pm \beta\)</li>
+        <li><strong>곱</strong>: \(\lim_{n\to\infty} (a_n b_n) = \left(\lim_{n\to\infty} a_n\right)\left(\lim_{n\to\infty} b_n\right) = \alpha\beta\)</li>
+        <li><strong>몫</strong>: \(\lim_{n\to\infty} \frac{a_n}{b_n} = \frac{\lim_{n\to\infty} a_n}{\lim_{n\to\infty} b_n} = \frac{\alpha}{\beta}\) (단, 모든 \(n\)에 대해 \(b_n \neq 0\)이고 <strong>\(\beta \neq 0\)</strong>)</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>내신 · 논술 합답형 최다 함정! · 수렴 전제 위반과 진동 반례 세트</strong>
+      <p>두 수열이 각각 수렴한다는 보장이 없으면, 사칙연산으로 합쳐진 수열이 수렴하더라도 원래 수열의 수렴을 보장할 수 없습니다. 아래 <strong>필수 반례 3세트</strong>는 구구단처럼 즉시 꺼낼 수 있어야 합니다!</p>
+      <ul>
+        <li><strong>반례 세트 ① (교대 진동 상쇄)</strong>: \(a_n = (-1)^n\), \(b_n = (-1)^{n+1} = -(-1)^n\)
+          → 둘 다 진동 발산하지만, 합 \(a_n + b_n = 0\) (수렴!), 곱 \(a_n b_n = -1\) (수렴!).</li>
+        <li><strong>반례 세트 ② (0-1 교대 스위치)</strong>: \(a_n = 1, 0, 1, 0, \dots = \frac{1 - (-1)^n}{2}\), \(b_n = 0, 1, 0, 1, \dots = \frac{1 + (-1)^n}{2}\)
+          → 둘 다 진동 발산하지만, 합 \(a_n + b_n = 1\) (수렴!), 곱 \(a_n b_n = 0\) (수렴!) — <strong>"\(\lim a_n b_n = 0\)이면 \(\lim a_n = 0\) 또는 \(\lim b_n = 0\)이다"를 한 방에 깨뜨리는 최강 반례!</strong></li>
+        <li><strong>반례 세트 ③ (0으로 나누기 불가)</strong>: \(a_n = \frac{1}{n} \to 0\), \(b_n = (-1)^n\) (진동) 또는 \(b_n = n\) (발산)
+          → \(\{a_n\}\)과 \(\{a_n b_n\}\)이 모두 수렴하더라도 \(\lim a_n = 0\)이면 \(b_n = \frac{a_n b_n}{a_n}\)에 몫의 성질을 쓸 수 없어 \(\{b_n\}\)은 발산할 수 있다!</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>수열의 극한 합답형(참/거짓) 빈출 명제 판별표</caption>
+      <thead>
+        <tr>
+          <th>명제</th>
+          <th>진위</th>
+          <th>증명(참인 경우) 또는 결정적 반례(거짓인 경우)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(\{a_n\}\)과 \(\{a_n + b_n\}\)이 모두 수렴하면 \(\{b_n\}\)도 수렴한다.</td>
+          <td><strong>참 (O)</strong></td>
+          <td>\(c_n = a_n + b_n\)이라 두면 \(b_n = c_n - a_n\). 수렴 수열의 차는 반드시 수렴!</td>
+        </tr>
+        <tr>
+          <td>\(\{a_n + b_n\}\)과 \(\{a_n - b_n\}\)이 모두 수렴하면 \(\{a_n\}, \{b_n\}\)도 모두 수렴한다.</td>
+          <td><strong>참 (O)</strong></td>
+          <td>\(c_n = a_n + b_n, d_n = a_n - b_n\)이라 두면 \(a_n = \frac{c_n+d_n}{2},\; b_n = \frac{c_n-d_n}{2}\)이므로 모두 수렴!</td>
+        </tr>
+        <tr>
+          <td>\(\{a_n\}\)과 \(\{a_n b_n\}\)이 모두 수렴하면 \(\{b_n\}\)도 수렴한다.</td>
+          <td><strong>거짓 (X)</strong></td>
+          <td>반례: \(a_n = \frac{1}{n} \to 0,\; b_n = n \Rightarrow a_n b_n = 1 \to 1\) (단, <strong>\(\lim a_n \neq 0\)</strong> 조건이 추가되면 참!)</td>
+        </tr>
+        <tr>
+          <td>\(\lim_{n\to\infty} a_n b_n = 0\)이면 \(\lim_{n\to\infty} a_n = 0\) 또는 \(\lim_{n\to\infty} b_n = 0\)이다.</td>
+          <td><strong>거짓 (X)</strong></td>
+          <td>반례: \(a_n = 1,0,1,0,\dots,\; b_n = 0,1,0,1,\dots \Rightarrow a_n b_n = 0\)이지만 둘 다 진동 발산!</td>
+        </tr>
+        <tr>
+          <td>\(\lim_{n\to\infty} a_n = \infty\)이고 \(\lim_{n\to\infty} (a_n - b_n) = 2\)이면 \(\lim_{n\to\infty} \frac{b_n}{a_n} = 1\)이다.</td>
+          <td><strong>참 (O)</strong></td>
+          <td>\(c_n = a_n - b_n \to 2\)라 두면 \(b_n = a_n - c_n \Rightarrow \frac{b_n}{a_n} = 1 - \frac{c_n}{a_n} \to 1 - 0 = 1\).</td>
+        </tr>
+        <tr>
+          <td>\(\lim_{n\to\infty} (a_n - b_n) = 0\)이면 \(\lim_{n\to\infty} a_n = \lim_{n\to\infty} b_n\)이다.</td>
+          <td><strong>거짓 (X)</strong></td>
+          <td>반례: \(a_n = n + \frac{1}{n},\; b_n = n \Rightarrow a_n - b_n = \frac{1}{n} \to 0\)이지만 둘 다 \(\infty\)로 발산(극한값 없음)!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 수열의 수렴·발산 직관과 '수렴 전제' 합답형 반례 훈련</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "1m 앞의 벽을 향해 매 걸음마다 남은 거리의 절반씩만 걸어간다면, 우리는 벽에 영원히 닿지 못할까요, 아니면 벽까지의 거리가 0에 수렴할까요? 또 \(a_n = \frac{(-1)^n}{n}\)처럼 부호가 매번 플러스·마이너스로 바뀌는 수열은 '진동'일까요, '수렴'일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"\(\lim a_n = \infty\)도 극한값이 있는 것" 착각</strong>: 수렴(실수 \(\alpha\) 존재)과 발산(\(+\infty, -\infty\), 진동)의 경계를 칠판에 굵은 세로선으로 갈라, "\(\infty\)는 목적지(숫자)가 아니라 '끝없이 달리는 중'이라는 상태 표지판"임을 못 박습니다. ② <strong>합답형에서 수렴 조건 확인 없이 \(\lim\)을 쪼개는 습관</strong>: 학생들에게 "극한 기호 \(\lim\)은 <strong>수렴 통행증</strong>이 있는 두 수열 사이에서만 쪼갤 수 있다"는 규칙을 세우고, 참인 명제는 반드시 <strong>치환(\(c_n = a_n + b_n\)으로 새 수렴 수열 정의 → 목표 수열을 \(a_n, c_n\)의 사칙연산으로 표현)</strong>으로 증명하고, 거짓인 명제는 <strong>3대 반례 공구함(\((-1)^n\), \(0\text{-}1\) 교대 수열, \(\frac{1}{n}\)과 \(n\))</strong>에서 꺼내 깨뜨리는 루틴을 훈련합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판에 함수 \(f(x) = 2 - \frac{1}{x}\)의 연속 곡선을 먼저 점선으로 그린 뒤, \(x = 1, 2, 3, \dots\) 위에만 굵은 색분필로 점을 콕콕 찍어 "수열의 극한은 함수의 극한(\(x \to \infty\))에서 자연수 징검다리만 밟고 가는 것"임을 연결하면 미적분Ⅰ 경험이 즉시 살아납니다. 진동 반례 판서 시에는 \(a_n = (1, 0, 1, 0, \dots)\) 아래에 \(b_n = (0, 1, 0, 1, \dots)\)을 줄 맞춰 적고 세로로 곱해 \((0, 0, 0, 0, \dots)\)이 되는 장면을 보여 주면 단번에 각인됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 미적분Ⅰ의 '함수의 극한에 대한 성질' 합답형과 논리 구조가 100% 동일하지만, 수열에서는 \((-1)^n\)이라는 초간편 진동 반례가 등장해 거짓 명제 출제 빈도가 훨씬 높아집니다. 이 치환 테크닉은 곧바로 급수의 선형성과 정적분 극한 변형으로 이어집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: "발산하는 두 수열을 더하면 발산한다" 같은 직관적 오답을 거르기 위해, 단답형 계산 문제만 풀리지 말고 <strong>5~6개의 참/거짓 카드를 주고 모둠별로 반례를 직접 제작해 발표</strong>하게 하면 학생들의 논리적 반증 능력이 극적으로 성장합니다.</li>
+      </ul>
+    </details>
+
+    <h2>부정형 극한값의 계산 (\(\frac{\infty}{\infty}\) 꼴, \(\infty - \infty\) 꼴)</h2>
+
+    <p>
+      각 항이 \(\infty\)로 발산할 때 \(\frac{\infty}{\infty}\)나 \(\infty - \infty\) 같은 형태는 식의 겉모양만 보고 극한값을 결정할 수 없는 <strong>부정형(Indeterminate Form)</strong>입니다.
+      \(\infty\)는 숫자가 아니므로 \(\frac{\infty}{\infty} = 1\)이라거나 \(\infty - \infty = 0\)이라고 단정하면 절대 안 됩니다!
+      부정형을 푸는 유일한 대원칙은 <strong>식 변형(나누기·묶기·유리화)을 통해 수렴하는 기본 조각 \(\lim_{n\to\infty}\frac{c}{n^k} = 0\;(k &gt; 0)\)을 만들어내는 것</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>부정형 2대 핵심 계산 알고리즘</strong>
+      <ol>
+        <li><strong>\(\frac{\infty}{\infty}\) 꼴 (다항식 · 무리식 분수)</strong>: <strong>분모의 최고차항</strong>으로 분모와 분자를 모두 나눈다!
+          $$ \lim_{n\to\infty} \frac{a_p n^p + \cdots + a_0}{b_q n^q + \cdots + b_0} = \begin{cases} 0 & (p &lt; q,\; \text{분모 차수가 더 큼}) \\ \dfrac{a_p}{b_q} & (p = q,\; \text{분모·분자 차수 같음}) \\ \pm\infty \;\text{(발산)} & (p &gt; q,\; \text{분자 차수가 더 큼}) \end{cases} \quad (a_p b_q \neq 0) $$
+          <em>무리식 주의</em>: \(n &gt; 0\)이므로 \(n = \sqrt{n^2}\)이다. 따라서 \(\sqrt{4n^2 + 3n}\)은 실질 차수가 \(1\)차이고 최고차 계수는 \(\sqrt{4} = 2\)이다!
+        </li>
+        <li><strong>\(\infty - \infty\) 꼴</strong>:
+          <ul>
+            <li><strong>다항식형</strong> (\(a n^k - b n^{k-1} + \cdots\)): 최고차항 \(n^k\)으로 묶는다 → \(n^k\left(a - \frac{b}{n} + \cdots\right) \to \pm\infty\) (발산).</li>
+            <li><strong>근호 포함형</strong> (\(\sqrt{an^2 + bn + c} - \sqrt{dn^2 + en + f}\), 단 \(a, d &gt; 0\)):
+              <ul>
+                <li>먼저 최고차 계수 \(\sqrt{a}\)와 \(\sqrt{d}\)를 비교! <strong>\(\sqrt{a} \neq \sqrt{d}\)이면 유리화 없이 즉시 \(\pm\infty\) 발산!</strong></li>
+                <li><strong>\(\sqrt{a} = \sqrt{d}\)일 때만</strong> 켤레식을 분모·분자에 곱해 <strong>유리화</strong>한 뒤 \(\frac{\infty}{\infty}\) 꼴로 계산한다!</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 검산 공식 유도 · \(\lim_{n\to\infty}\left(\sqrt{n^2 + an + b} - n\right) = \frac{a}{2}\)</strong>
+      <p>분모가 \(1\)인 분수로 보고 켤레식 \(\sqrt{n^2 + an + b} + n\)을 분모·분자에 곱하면:</p>
+      $$ \begin{aligned} \lim_{n\to\infty}\left(\sqrt{n^2 + an + b} - n\right) &= \lim_{n\to\infty} \frac{(n^2 + an + b) - n^2}{\sqrt{n^2 + an + b} + n} \\ &= \lim_{n\to\infty} \frac{an + b}{\sqrt{n^2 + an + b} + n} \\ &= \lim_{n\to\infty} \frac{a + \frac{b}{n}}{\sqrt{1 + \frac{a}{n} + \frac{b}{n^2}} + 1} = \frac{a}{\sqrt{1} + 1} = \frac{a}{2} \quad \blacksquare \end{aligned} $$
+      <p><em>직관적 해석</em>: 근호 안을 완전제곱식으로 묶으면 \(\sqrt{\left(n + \frac{a}{2}\right)^2 + \left(b - \frac{a^2}{4}\right)}\)이므로, \(n\)이 엄청나게 커지면 상수항은 무시되어 \(\left(n + \frac{a}{2}\right) - n = \frac{a}{2}\)로 수렴합니다! (일반화: \(\lim_{n\to\infty}\left(\sqrt{pn^2 + qn + r} - \sqrt{p}n\right) = \frac{q}{2\sqrt{p}}\), 단 \(p &gt; 0\).)</p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 부정형 \(\frac{\infty}{\infty}\), \(\infty - \infty\) 계산과 미정계수 결정</strong>
+      <p><strong>[문제 A]</strong> \(\lim_{n\to\infty} \frac{1 + 2 + 3 + \cdots + n}{\sqrt{9n^4 + 2n^2} + n^2}\)의 값을 구하시오.</p>
+      <ul>
+        <li>1단계(분자 합 정리): \(1 + 2 + \cdots + n = \frac{n(n+1)}{2} = \frac{1}{2}n^2 + \frac{1}{2}n\) (실질 \(2\)차!).</li>
+        <li>2단계(분모 최고차항 \(n^2\)으로 나누기): \(n^2 = \sqrt{n^4}\)이므로
+          $$ \lim_{n\to\infty} \frac{\frac{1}{2} + \frac{1}{2n}}{\sqrt{9 + \frac{2}{n^2}} + 1} = \frac{\frac{1}{2}}{\sqrt{9} + 1} = \frac{\frac{1}{2}}{4} = \mathbf{\frac{1}{8}} $$
+        </li>
+      </ul>
+
+      <p><strong>[문제 B]</strong> \(\lim_{n\to\infty} \left(\sqrt{4n^2 + an + 1} - bn\right) = 3\)이 성립하도록 하는 두 실수 \(a, b\)의 값을 구하시오.</p>
+      <ul>
+        <li>1단계(수렴을 위한 \(b\) 결정): 극한이 유한한 실수 \(3\)으로 수렴하려면 \(\infty - \infty\) 꼴에서 최고차항이 상쇄되어야 한다.
+          \(b \le 0\)이면 \(\infty + \infty = \infty\)로 발산하므로 반드시 \(b &gt; 0\)이고, \(\sqrt{4} - b = 0\)에서 \(\mathbf{b = 2}\)!
+        </li>
+        <li>2단계(유리화로 \(a\) 결정): \(b = 2\)를 대입하고 유리화하면:
+          $$ \lim_{n\to\infty} \frac{(4n^2 + an + 1) - 4n^2}{\sqrt{4n^2 + an + 1} + 2n} = \lim_{n\to\infty} \frac{a + \frac{1}{n}}{\sqrt{4 + \frac{a}{n} + \frac{1}{n^2}} + 2} = \frac{a}{2 + 2} = \frac{a}{4} $$
+          이 값이 \(3\)이므로 \(\frac{a}{4} = 3 \implies \mathbf{a = 12}\).
+        </li>
+      </ul>
+    </div>
+
+    <h2>수열의 극한의 대소 관계와 샌드위치 정리(조임 정리)</h2>
+
+    <p>
+      일반항 \(a_n\)을 직접 구하기 어렵거나 \(\sin n\), 가우스 기호 \(\lfloor \cdot \rfloor\)처럼 까다로운 항이 섞여 있을 때, 그 수열을 위아래로 감싸는 <strong>쉬운 두 수열 사이에 끼워 넣어 극한값을 포획하는 강력한 도구</strong>가 바로 대소 관계와 샌드위치 정리입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>수열의 극한의 대소 관계와 샌드위치 정리 (Squeeze Theorem)</strong>
+      수렴하는 두 수열 \(\{a_n\}, \{b_n\}\)에 대하여 \(\lim_{n\to\infty} a_n = \alpha\), \(\lim_{n\to\infty} b_n = \beta\)일 때:
+      <ol>
+        <li><strong>부등호 보존 (등호 주의!)</strong>: 모든 자연수 \(n\) (또는 어떤 \(N\) 이상의 모든 \(n\))에 대하여
+          $$ a_n \le b_n \quad (\text{또는 } a_n &lt; b_n) \implies \mathbf{\alpha \le \beta} $$
+        </li>
+        <li><strong>샌드위치 정리 (조임 정리)</strong>: 수열 \(\{c_n\}\)이 모든 자연수 \(n\)에 대하여
+          $$ a_n \le c_n \le b_n \quad (\text{또는 } a_n &lt; c_n &lt; b_n) \quad \text{이고} \quad \lim_{n\to\infty} a_n = \lim_{n\to\infty} b_n = \alpha $$
+          이면, 수열 \(\{c_n\}\)도 반드시 수렴하고 <strong>\(\lim_{n\to\infty} c_n = \alpha\)</strong>이다!
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>치명적 함정! · 엄격한 부등호(\(&lt;\))도 극한을 취하면 등호(\(\le\))가 생긴다!</strong>
+      <p>
+        "모든 \(n\)에 대해 \(a_n &lt; b_n\)이면 \(\lim_{n\to\infty} a_n &lt; \lim_{n\to\infty} b_n\)이다"는 <strong>거짓(X)</strong>입니다!
+        가장 명쾌한 반례로 \(a_n = 1 - \frac{1}{n}\), \(b_n = 1 + \frac{1}{n}\)을 보면, 모든 자연수 \(n\)에서 \(a_n &lt; b_n\)이 성립하지만
+        $$ \lim_{n\to\infty} a_n = 1 = \lim_{n\to\infty} b_n $$
+        으로 두 극한값이 <strong>같아져 버립니다</strong>! 즉 극한을 취하는 순간 <em>엄격한 간격은 \(0\)으로 찌그러질 수 있으므로 반드시 등호(\(\le\))를 붙여야</em> 합니다.
+      </p>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 논증 · 대소 관계(\(a_n \le b_n \Rightarrow \alpha \le \beta\))의 귀류법 직관 증명</strong>
+      <ol>
+        <li><strong>[결론 부정]</strong> \(\alpha &gt; \beta\)라고 가정하자. 그러면 두 극한값 사이의 거리 \(\alpha - \beta &gt; 0\)이다.</li>
+        <li><strong>[겹치지 않는 울타리]</strong> \(\varepsilon = \frac{\alpha - \beta}{2} &gt; 0\)로 잡으면, \(\beta\) 중심 울타리 \((\beta - \varepsilon,\; \beta + \varepsilon)\)와 \(\alpha\) 중심 울타리 \((\alpha - \varepsilon,\; \alpha + \varepsilon)\)는 중간점 \(\frac{\alpha+\beta}{2}\)를 경계로 완전히 분리된다.</li>
+        <li><strong>[모순 도출]</strong> \(a_n \to \alpha\)이고 \(b_n \to \beta\)이므로 충분히 큰 자연수 \(n\)에 대하여 \(b_n &lt; \frac{\alpha+\beta}{2} &lt; a_n\), 즉 \(b_n &lt; a_n\)이 되어 가정 \(a_n \le b_n\)에 정면으로 모순된다! 따라서 \(\alpha \le \beta\)이다. \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 샌드위치 정리 3대 핵심 유형 (다항 부등식 · 삼각 유계성 · 가우스 기호)</strong>
+      <p><strong>[문제 A · 다항 부등식]</strong> 모든 자연수 \(n\)에 대하여 \(3n^2 - 2n &lt; (n^2 + 1)a_n &lt; 3n^2 + 5n\)일 때, \(\lim_{n\to\infty} a_n\)을 구하시오.</p>
+      <ul>
+        <li>양수 \(n^2 + 1\)로 세 변을 나누면: \(\dfrac{3n^2 - 2n}{n^2 + 1} &lt; a_n &lt; \dfrac{3n^2 + 5n}{n^2 + 1}\).</li>
+        <li>양 끝 극한이 모두 \(3\)으로 일치하므로 샌드위치 정리에 의해 \(\lim_{n\to\infty} a_n = \mathbf{3}\).</li>
+      </ul>
+
+      <p><strong>[문제 B · 삼각함수 유계성]</strong> \(\lim_{n\to\infty} \frac{2n + \sin(n^2)}{n + 3}\)의 값을 구하시오.</p>
+      <ul>
+        <li>모든 \(n\)에 대하여 \(-1 \le \sin(n^2) \le 1\)이므로:
+          $$ \frac{2n - 1}{n + 3} \le \frac{2n + \sin(n^2)}{n + 3} \le \frac{2n + 1}{n + 3} $$
+        </li>
+        <li>좌·우변의 극한이 모두 \(2\)이므로 샌드위치 정리에 의해 극한값은 \(\mathbf{2}\). <em>(참고: \(\sin(n^2)\) 자체는 진동하지만 \(n\)으로 나누면 \(0\)으로 눌린다!)</em></li>
+      </ul>
+
+      <p><strong>[문제 C · 가우스 기호 \(\lfloor x \rfloor\)]</strong> \(\lim_{n\to\infty} \frac{\lfloor 5n \sqrt{2} \rfloor}{n}\)의 값을 구하시오. (단, \(\lfloor x \rfloor\)는 \(x\)보다 크지 않은 최대 정수)</p>
+      <ul>
+        <li>가우스 기호의 정의 부등식 \(x - 1 &lt; \lfloor x \rfloor \le x\)에 \(x = 5n\sqrt{2}\)를 대입하고 양수 \(n\)으로 나누면:
+          $$ \frac{5n\sqrt{2} - 1}{n} &lt; \frac{\lfloor 5n\sqrt{2} \rfloor}{n} \le \frac{5n\sqrt{2}}{n} \implies 5\sqrt{2} - \frac{1}{n} &lt; \frac{\lfloor 5n\sqrt{2} \rfloor}{n} \le 5\sqrt{2} $$
+        </li>
+        <li>양 끝 극한이 모두 \(5\sqrt{2}\)이므로 샌드위치 정리에 의해 극한값은 \(\mathbf{5\sqrt{2}}\).</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 부정형 계산 본질, 근호 계수 비교, 샌드위치 정리 등호 함정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "수열 \(a_n = \sqrt{4n^2 + 3n} - n\)의 극한을 구할 때 꼭 유리화를 해야 할까요? 유리화를 해야만 하는 식과, 하지 않아도 1초 만에 발산이 보이는 식은 무엇이 다를까요?", "모든 자연수 \(n\)에 대해 영희가 철수보다 항상 작다면(\(a_n &lt; b_n\)), 무한히 시간이 지난 뒤 극한에서도 영희가 철수보다 무조건 작을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>무조건 유리화 증후군</strong>: \(\sqrt{4n^2+n} - n\)처럼 최고차 계수가 다른데도 기계적으로 유리화하다 부호 실수를 합니다. "먼저 \(n\)의 계수 \((\sqrt{4} = 2)\) vs \((1)\)을 비교해 <strong>같을 때만</strong> 유리화하라!"는 1차 필터를 습관화하세요. ② <strong>\(\lim \frac{2n + \sin n}{n}\)에서 "\(\sin n\)이 발산하므로 극한값 없음" 오답</strong>: \(\sin n\)을 따로 떼어 극한을 취하려다 빠지는 함정입니다. "진동하는 \((-1)^n, \sin n, \cos n\)이 보이면 무조건 <strong>\(-1 \le \text{(진동)} \le 1\)</strong> 울타리를 쳐서 샌드위치 정리로 넘긴다"고 연결해 주세요. ③ <strong>가우스 기호 \(\lfloor x \rfloor\) 당황</strong>: \(x - 1 &lt; \lfloor x \rfloor \le x\) 한 줄만 적어 주면 모든 가우스 극한이 10초짜리 샌드위치 문제로 바뀝니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 샌드위치 정리는 <strong>'경찰차 호송 비유'</strong>(앞차 \(a_n\)과 뒷차 \(b_n\)이 모두 경찰서 \(\alpha\)로 들어가면, 그 사이에 갇혀 따라가는 차 \(c_n\)도 꼼짝없이 경찰서 \(\alpha\)로 들어간다!)로 설명하고, \(a_n &lt; b_n \Rightarrow \alpha \le \beta\)의 등호 생성은 두 수열 \(1 - \frac{1}{n}\)과 \(1 + \frac{1}{n}\)이 수직선 양쪽에서 \(1\)이라는 벽으로 달려들어 결국 한 점에서 만나는 그림을 칠판에 그려 즉시 납득시킵니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 미적분Ⅰ 함수의 극한 샌드위치 정리와 완전히 쌍둥이이며, 바로 다음 단원인 <strong>등비수열 \(r^n \to 0\;(|r|&lt;1)\)의 엄밀한 증명</strong>(베르누이 부등식 + 샌드위치 정리)과 2단원 삼각함수 극한 \(\lim_{x\to 0}\frac{\sin x}{x} = 1\) 증명의 직접 도구가 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 분모의 최고차항으로 나누는 계산이 익숙해진 뒤에는 "최고차 계수비"로 암산하되, 서술형 평가에서는 반드시 <strong>분모·분자를 분모의 최고차항으로 나눈 중간 식</strong>과 <strong>샌드위치 정리에서 양 끝 극한값이 같음을 명시하는 문장</strong>을 쓰도록 지도해야 감점을 막을 수 있습니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 등비수열의 극한 -->
+    <!-- ===================================================================== -->
+    <h1>등비수열의 극한</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 및 성취기준 · <var>12미적Ⅱ01-03</var></span>
+      <ul>
+        <li><strong>등비수열의 일반항(대수)</strong>: 첫째항 \(a\), 공비 \(r\)인 등비수열의 일반항은 \(a_n = ar^{n-1}\) (단, \(a = 0\)이면 모든 항이 \(0\)인 상수수열!).</li>
+        <li><strong>지수법칙과 절댓값 부등식</strong>: \(r^{n+1} = r \cdot r^n\), \(|r| &lt; 1 \iff -1 &lt; r &lt; 1\), \(|r| &gt; 1 \iff r &lt; -1\) 또는 \(r &gt; 1\).</li>
+        <li><strong>함수의 연속(미적분Ⅰ)</strong>: 함수 \(f(x)\)가 \(x = a\)에서 연속 \(\iff \lim_{x\to a^-} f(x) = \lim_{x\to a^+} f(x) = f(a)\) — \(r^n\) 포함 극한 함수 분석의 핵심 열쇠!</li>
+      </ul>
+    </div>
+
+    <h2>등비수열 \(\{r^n\}\)의 4구간 수렴 · 발산 분류</h2>
+
+    <p>
+      등비수열의 가장 기본 꼴인 \(\{r^n\}\)은 공비 \(r\)의 값에 따라 극한의 운명이 완전히 바뀝니다.
+      \(2^n = 2, 4, 8, \dots\)은 폭발적으로 커지고, \(\left(\frac{1}{2}\right)^n = \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots\)은 \(0\)으로 잦아들며, \(1^n = 1, 1, 1, \dots\)은 제자리를 지키고, \((-1)^n = -1, 1, -1, \dots\)은 영원히 진동합니다.
+      이 모든 경우를 <strong>\(|r| = 1\) (즉 \(r = -1\)과 \(r = 1\))</strong>을 경계로 <strong>4개 구간</strong>으로 완벽히 분류할 수 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>등비수열 \(\{r^n\}\)의 4구간 수렴 · 발산 완벽 분류</strong>
+      <ol>
+        <li><strong>\(r &gt; 1\)</strong>: \(\lim_{n\to\infty} r^n = \infty\) → <strong>양의 무한대로 발산</strong></li>
+        <li><strong>\(r = 1\)</strong>: \(\lim_{n\to\infty} r^n = \lim_{n\to\infty} 1^n = \mathbf{1}\) → <strong>\(1\)에 수렴</strong></li>
+        <li><strong>\(|r| &lt; 1\) (즉 \(-1 &lt; r &lt; 1\))</strong>: \(\lim_{n\to\infty} r^n = \mathbf{0}\) → <strong>\(0\)에 수렴</strong></li>
+        <li><strong>\(r \le -1\)</strong>:
+          <ul>
+            <li>\(r = -1\): \(-1, 1, -1, 1, \dots\) → <strong>유계 진동 발산</strong></li>
+            <li>\(r &lt; -1\): 부호가 교대하며 \(|r|^n \to \infty\) → <strong>발산 진동</strong></li>
+          </ul>
+        </li>
+      </ol>
+      <p><strong>결론</strong>: 등비수열 \(\{r^n\}\)이 수렴하기 위한 필요충분조건은 <strong>\(-1 &lt; r \le 1\)</strong>이다! (왼쪽 \(-1\)은 제외, 오른쪽 \(1\)은 포함!)</p>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 증명 · 베르누이 부등식을 이용한 \(r &gt; 1\)과 \(|r| &lt; 1\) 극한 증명</strong>
+      <p><em>보조정리 (베르누이 부등식)</em>: \(h &gt; 0\)이고 \(n\)이 자연수일 때, 이항정리(또는 수학적 귀납법)에 의하여 \((1 + h)^n = 1 + nh + \binom{n}{2}h^2 + \cdots + h^n \ge 1 + nh\)가 성립한다.</p>
+      <ol>
+        <li><strong>\(r &gt; 1\)일 때</strong>: \(r = 1 + h\) (\(h = r - 1 &gt; 0\))라 놓으면
+          $$ r^n = (1 + h)^n \ge 1 + nh $$
+          \(h &gt; 0\)이므로 \(n \to \infty\)일 때 \(1 + nh \to \infty\)이다. 따라서 \(\lim_{n\to\infty} r^n = \infty\) (양의 무한대로 발산).
+        </li>
+        <li><strong>\(|r| &lt; 1\)일 때</strong>:
+          <ul>
+            <li>\(r = 0\)이면 \(0^n = 0\)이므로 \(\lim_{n\to\infty} 0^n = 0\).</li>
+            <li>\(0 &lt; |r| &lt; 1\)이면 \(\frac{1}{|r|} &gt; 1\)이므로 \(\frac{1}{|r|} = 1 + h\) (\(h &gt; 0\))라 놓을 수 있다. 그러면
+              $$ 0 &lt; |r|^n = \frac{1}{(1+h)^n} \le \frac{1}{1 + nh} $$
+              \(n \to \infty\)일 때 \(\frac{1}{1+nh} \to 0\)이므로 샌드위치 정리에 의해 \(\lim_{n\to\infty} |r|^n = 0\), 즉 \(-|r|^n \le r^n \le |r|^n\)에서 한 번 더 샌드위치 정리를 쓰면 \(\lim_{n\to\infty} r^n = 0\). \(\blacksquare\)
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 235" width="740" height="235" role="img" aria-label="등비수열 r^n의 공비 r 값에 따른 4구간 수렴과 발산 분류 수직선">
+        <rect x="0" y="0" width="740" height="235" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">등비수열 {rⁿ}의 4구간 수렴 · 발산 분류 수직선 (경계: r = -1, r = 1)</text>
+
+        <!-- Upper 5 non-overlapping callout badges -->
+        <!-- r < -1 -->
+        <rect x="26" y="42" width="144" height="44" rx="6" fill="#fef2f2" stroke="#c53030" stroke-width="1.3" />
+        <text x="98" y="60" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">r &lt; -1</text>
+        <text x="98" y="77" font-size="10.5" text-anchor="middle" fill="#7f1d1d">진동 발산 (|r|ⁿ → ∞)</text>
+        <line x1="98" y1="86" x2="98" y2="112" stroke="#c53030" stroke-width="1.2" stroke-dasharray="3,2" />
+
+        <!-- r = -1 -->
+        <rect x="182" y="42" width="116" height="44" rx="6" fill="#fff5f5" stroke="#c53030" stroke-width="1.3" />
+        <text x="240" y="60" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">r = -1 (제외 ○)</text>
+        <text x="240" y="77" font-size="10.5" text-anchor="middle" fill="#7f1d1d">-1, 1 유계 진동</text>
+        <line x1="240" y1="86" x2="240" y2="125" stroke="#c53030" stroke-width="1.4" />
+
+        <!-- -1 < r < 1 -->
+        <rect x="310" y="42" width="136" height="44" rx="6" fill="#ecfdf5" stroke="#2f855a" stroke-width="1.5" />
+        <text x="378" y="60" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">-1 &lt; r &lt; 1 (|r| &lt; 1)</text>
+        <text x="378" y="77" font-size="10.5" text-anchor="middle" fill="#14532d">0에 수렴 (rⁿ → 0)</text>
+        <line x1="378" y1="86" x2="378" y2="112" stroke="#2f855a" stroke-width="1.3" stroke-dasharray="3,2" />
+
+        <!-- r = 1 -->
+        <rect x="458" y="42" width="116" height="44" rx="6" fill="#eff6ff" stroke="#2b6cb0" stroke-width="1.5" />
+        <text x="516" y="60" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b6cb0">r = 1 (포함 ●)</text>
+        <text x="516" y="77" font-size="10.5" text-anchor="middle" fill="#1e3a8a">1에 수렴 (1ⁿ = 1)</text>
+        <line x1="516" y1="86" x2="516" y2="125" stroke="#2b6cb0" stroke-width="1.4" />
+
+        <!-- r > 1 -->
+        <rect x="586" y="42" width="132" height="44" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" />
+        <text x="652" y="60" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b45309">r &gt; 1</text>
+        <text x="652" y="77" font-size="10.5" text-anchor="middle" fill="#78350f">양의 무한대 (+∞)</text>
+        <line x1="652" y1="86" x2="652" y2="112" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2" />
+
+        <!-- Region shaded bars right above number line (y=112..134) -->
+        <rect x="44" y="112" width="196" height="22" fill="rgba(197,48,48,0.14)" />
+        <line x1="44" y1="112" x2="240" y2="112" stroke="#c53030" stroke-width="2.5" />
+
+        <rect x="240" y="112" width="276" height="22" fill="rgba(47,133,90,0.18)" />
+        <line x1="240" y1="112" x2="516" y2="112" stroke="#2f855a" stroke-width="3" />
+
+        <rect x="516" y="112" width="184" height="22" fill="rgba(217,119,6,0.15)" />
+        <line x1="516" y1="112" x2="700" y2="112" stroke="#d97706" stroke-width="2.5" />
+
+        <!-- Main number line at y=134 -->
+        <line x1="30" y1="134" x2="714" y2="134" stroke="#1f2937" stroke-width="2.2" />
+        <polygon points="714,134 705,129 705,139" fill="#1f2937" />
+        <polygon points="30,134 39,129 39,139" fill="#1f2937" />
+        <text x="722" y="138" font-size="12" font-weight="700" fill="#1f2937">r</text>
+
+        <!-- Ticks: -2(102), -1(240), 0(378), 1(516), 2(654) -->
+        <g stroke="#374151" stroke-width="1.5" font-size="12" text-anchor="middle" fill="#1f2937">
+          <line x1="102" y1="129" x2="102" y2="139" /><text x="102" y="156" stroke="none">-2</text>
+          <line x1="240" y1="129" x2="240" y2="139" /><text x="240" y="156" stroke="none" font-weight="700" fill="#c53030">-1</text>
+          <line x1="378" y1="129" x2="378" y2="139" /><text x="378" y="156" stroke="none">0</text>
+          <line x1="516" y1="129" x2="516" y2="139" /><text x="516" y="156" stroke="none" font-weight="700" fill="#2b6cb0">1</text>
+          <line x1="654" y1="129" x2="654" y2="139" /><text x="654" y="156" stroke="none">2</text>
+        </g>
+
+        <!-- Boundary circles on line -->
+        <circle cx="240" cy="134" r="6.5" fill="#ffffff" stroke="#c53030" stroke-width="2.5" />
+        <circle cx="516" cy="134" r="6.5" fill="#2b6cb0" stroke="#1e4e8c" stroke-width="2" />
+
+        <!-- Lower convergence bracket (-1, 1] -->
+        <path d="M 240 168 L 240 182 L 516 182 L 516 168" fill="none" stroke="#2f855a" stroke-width="2.2" />
+        <rect x="172" y="191" width="412" height="32" rx="6" fill="#f0fdf4" stroke="#2f855a" stroke-width="1.3" />
+        <text x="378" y="211" font-size="12" text-anchor="middle" fill="#14532d">
+          <tspan font-weight="700">등비수열 {rⁿ} 수렴 구간: -1 &lt; r ≤ 1</tspan>
+          <tspan fill="#4b5563"> (※ 등비급수 ∑rⁿ 은 r = 1 제외 → |r| &lt; 1)</tspan>
+        </text>
+      </svg>
+      <div class="caption">등비수열 \(\{r^n\}\)의 공비 \(r\)에 따른 4구간 수렴·발산 분류 수직선. \(r = -1\)은 빈 점(발산), \(r = 1\)은 채운 점(수렴)임에 주목하자.</div>
+    </div>
+
+    <h2>일반 등비수열 \(\{ar^{n-1}\}\)의 수렴 조건과 분수식 극한 계산</h2>
+
+    <div class="formula-box">
+      <strong>일반 등비수열 \(\{ar^{n-1}\}\)의 수렴 조건</strong>
+      첫째항이 \(a\), 공비가 \(r\)인 등비수열 \(\{ar^{n-1}\}\)이 수렴하기 위한 필요충분조건은 다음과 같다:
+      $$ \mathbf{a = 0 \qquad \text{또는} \qquad -1 &lt; r \le 1} $$
+      <ul>
+        <li>\(a = 0\)이면 공비 \(r\)이 얼마이든(\(r = 100\)이든 \(r = -5\)이든!) 모든 항이 \(0, 0, 0, \dots\)이므로 \(0\)에 수렴한다!</li>
+        <li>\(a \neq 0\)이고 \(-1 &lt; r &lt; 1\)이면 극한값은 \(0\), \(r = 1\)이면 극한값은 \(a\)이다.</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>내신 최다 실수 1순위! · 첫째항 \(a = 0\) 조건 누락 경보</strong>
+      <p>
+        예: 등비수열 \(\left\{(x - 2)\left(\frac{x - 1}{3}\right)^{n-1}\right\}\)이 수렴하도록 하는 실수 \(x\)의 범위를 구할 때,
+        공비 조건 \(-1 &lt; \frac{x-1}{3} \le 1 \iff -2 &lt; x \le 4\)만 쓰고 끝내면 운 좋게 \(x = 2\)가 안에 들어 맞을 때도 있지만,
+        만약 수열이 \(\left\{(x - 5)\left(\frac{x - 1}{3}\right)^{n-1}\right\}\)이라면 <strong>첫째항이 \(0\)이 되는 \(x = 5\)를 반드시 합집합으로 추가</strong>해야 정답(\(-2 &lt; x \le 4\) 또는 \(x = 5\))이 됩니다!
+        특히 \(a\)와 \(r\)이 같은 문자로 묶인 꼴 \(\{(x^2 - 4)(x - 1)^{n-1}\}\)에서는 <strong>항상 "① \(a = 0\) / ② \(-1 &lt; r \le 1\)" 두 줄을 먼저 쓰고 시작</strong>하세요.
+      </p>
+    </div>
+
+    <h3>\(r^n\) 꼴이 섞인 분수식의 극한 계산 원칙</h3>
+    <p>
+      \(\lim_{n\to\infty} \frac{3^{n+1} - 2^n}{3^n + 2^{n+1}}\)처럼 밑이 다른 거듭제곱이 함께 등장하는 \(\frac{\infty}{\infty}\) 꼴에서는, 다항식에서 최고차항으로 나누었듯이 <strong>분모·분자를 밑의 절댓값이 가장 큰 항(\(|r|_{\max}^n\))으로 나눕니다</strong>!
+      나눈 뒤에는 밑의 절댓값이 \(1\)보다 작은 거듭제곱(\(\left(\frac{2}{3}\right)^n \to 0\))이 전부 \(0\)으로 소거됩니다.
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 등비수열의 수렴 조건과 거듭제곱 분수식 극한</strong>
+      <p><strong>[문제 A]</strong> 등비수열 \(\left\{(x + 3)\left(\frac{2x - 1}{5}\right)^{n-1}\right\}\)이 수렴하도록 하는 모든 정수 \(x\)의 합을 구하시오.</p>
+      <ul>
+        <li>① 첫째항 \(a = 0\): \(x + 3 = 0 \implies \mathbf{x = -3}\).</li>
+        <li>② 공비 \(-1 &lt; r \le 1\): \(-1 &lt; \frac{2x - 1}{5} \le 1 \implies -5 &lt; 2x - 1 \le 5 \implies -4 &lt; 2x \le 6 \implies \mathbf{-2 &lt; x \le 3}\).</li>
+        <li>따라서 가능한 정수 \(x\)는 \(-3\) (①에서!)과 \(-1, 0, 1, 2, 3\) (②에서!)이므로 합은 \(-3 + (-1 + 0 + 1 + 2 + 3) = \mathbf{2}\). <em>(\(x = -3\)을 빠뜨리면 오답 \(5\)가 됨!)</em></li>
+      </ul>
+
+      <p><strong>[문제 B]</strong> \(\lim_{n\to\infty} \frac{5^{n+1} + (-4)^n}{5^{n-1} + 3^{n+2}}\)의 값을 구하시오.</p>
+      <ul>
+        <li>밑의 절댓값 비교: \(|5| = 5 &gt; |-4| = 4 &gt; |3| = 3\) → 분모·분자를 <strong>\(5^n\)</strong>으로 나눈다!</li>
+        <li>$$ \lim_{n\to\infty} \frac{5 \cdot 5^n + (-4)^n}{\frac{1}{5} \cdot 5^n + 9 \cdot 3^n} = \lim_{n\to\infty} \frac{5 + \left(-\frac{4}{5}\right)^n}{\frac{1}{5} + 9\left(\frac{3}{5}\right)^n} = \frac{5 + 0}{\frac{1}{5} + 0} = \mathbf{25} $$
+        </li>
+      </ul>
+    </div>
+
+    <h2>\(r^n\)이 포함된 분수식 극한 함수 \(f(x)\)의 4구간 케이스 분류 및 연속성 분석</h2>
+
+    <p>
+      미적분Ⅱ 내신과 수리논술에서 가장 변별력이 높은 필수 유형이 바로 <strong>공비에 변수 \(x\)가 들어 있는 극한으로 정의된 함수</strong>
+      $$ f(x) = \lim_{n\to\infty} \frac{x^{2n+1} + ax^2 + bx}{x^{2n} + 1} $$
+      의 식을 구하고, 그래프를 그린 뒤 <strong>\(x = \pm 1\)에서의 연속성</strong>을 판별하는 문제입니다.
+      \(x\)가 실수 전체를 움직이므로 \(x^{2n} = (x^2)^n\)의 극한이 달라지는 경계 \(|x| = 1\)을 기준으로 <strong>반드시 4개 구간</strong>으로 나누어 풀어야 합니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>\(f(x) = \lim_{n\to\infty} \frac{x^{2n+1} + P(x)}{x^{2n} + Q(x)}\) 4구간 케이스 분류 표준 프로토콜</strong>
+      <ol>
+        <li><strong>Case 1 · \(|x| &gt; 1\) (\(x &lt; -1\) 또는 \(x &gt; 1\))</strong>: \(x^{2n} \to \infty\)이므로 분모·분자를 <strong>\(x^{2n}\)으로 나눈다</strong>!
+          \(\frac{1}{x^{2n}} \to 0\)이므로 최고차 지수항의 계수비만 살아남는다.
+        </li>
+        <li><strong>Case 2 · \(|x| &lt; 1\) (\(-1 &lt; x &lt; 1\))</strong>: \(x^{2n} \to 0\)이므로 \(x^{2n}\)과 \(x^{2n+1}\)에 <strong>\(0\)을 대입</strong>한다! → \(\frac{P(x)}{Q(x)}\).</li>
+        <li><strong>Case 3 · \(x = 1\)</strong>: \(1^{2n} = 1,\; 1^{2n+1} = 1\)을 직접 대입해 함숫값 \(f(1)\)을 구한다!</li>
+        <li><strong>Case 4 · \(x = -1\)</strong>: \((-1)^{2n} = +1,\; (-1)^{2n+1} = -1\)을 직접 대입해 함숫값 \(f(-1)\)을 구한다!</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>짝수 지수(\(x^{2n}\)) vs 일반 지수(\(x^n\))의 \(x = -1\) 결정적 차이!</strong>
+      <ul>
+        <li><strong>\(x^{2n}\) 꼴</strong>: \((-1)^{2n} = +1\)로 일정하고 \((-1)^{2n+1} = -1\)로 일정하므로 <strong>\(x = -1\)에서도 함숫값 \(f(-1)\)이 유일하게 정의</strong>됩니다(단, 분모가 \(0\)이 아닐 때).</li>
+        <li><strong>\(x^n\) 꼴</strong> (예: \(g(x) = \lim_{n\to\infty} \frac{x^{n+1} + 1}{x^n + 2}\)): \(x = -1\)을 대입하면 \((-1)^n\)이 \(-1, +1\)로 진동하므로 <strong>\(g(-1)\) 자체가 정의되지 않습니다</strong>! (단, \(g(x) = \lim \frac{x^n + 1}{x^n + 1}\)처럼 분모·분자가 약분되어 상수가 되거나 \(x = -1\)에서 분모가 \(0\)이 되는 경우도 반드시 따로 확인해야 합니다.)</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>대표 극한 함수 \(f(x) = \lim_{n\to\infty} \frac{x^{2n+1} + ax^2 + bx}{x^{2n} + 1}\)의 4구간 분석 및 연속성 조건표</caption>
+      <thead>
+        <tr>
+          <th>구간 (Case)</th>
+          <th>\(x^{2n}\)의 거동</th>
+          <th>극한 계산 과정</th>
+          <th>함수식 \(f(x)\)</th>
+          <th>경계점 연속성 분석</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① \(|x| &gt; 1\)</strong><br>(\(x &lt; -1\) 또는 \(x &gt; 1\))</td>
+          <td>\(x^{2n} \to \infty\)</td>
+          <td>분모·분자를 \(x^{2n}\)으로 나누기:<br>\(\lim \frac{x + (ax^2+bx)/x^{2n}}{1 + 1/x^{2n}}\)</td>
+          <td><strong>\(f(x) = x\)</strong></td>
+          <td>\(x \to 1^+\) 우극한 \(= 1\)<br>\(x \to (-1)^-\) 좌극한 \(= -1\)</td>
+        </tr>
+        <tr>
+          <td><strong>② \(|x| &lt; 1\)</strong><br>(\(-1 &lt; x &lt; 1\))</td>
+          <td>\(x^{2n} \to 0\)</td>
+          <td>\(x^{2n} \to 0,\; x^{2n+1} \to 0\) 대입:<br>\(\frac{0 + ax^2 + bx}{0 + 1}\)</td>
+          <td><strong>\(f(x) = ax^2 + bx\)</strong></td>
+          <td>\(x \to 1^-\) 좌극한 \(= a + b\)<br>\(x \to (-1)^+\) 우극한 \(= a - b\)</td>
+        </tr>
+        <tr>
+          <td><strong>③ \(x = 1\)</strong></td>
+          <td>\(1^{2n} = 1\)</td>
+          <td>\(x = 1\) 직접 대입</td>
+          <td><strong>\(f(1) = \dfrac{1 + a + b}{2}\)</strong></td>
+          <td><strong>\(x = 1\) 연속 조건</strong>:<br>\(1 = a + b = \frac{1+a+b}{2} \iff \mathbf{a + b = 1}\)</td>
+        </tr>
+        <tr>
+          <td><strong>④ \(x = -1\)</strong></td>
+          <td>\((-1)^{2n} = 1\)<br>\((-1)^{2n+1} = -1\)</td>
+          <td>\(x = -1\) 직접 대입</td>
+          <td><strong>\(f(-1) = \dfrac{-1 + a - b}{2}\)</strong></td>
+          <td><strong>\(x = -1\) 연속 조건</strong>:<br>\(-1 = a - b = \frac{-1+a-b}{2} \iff \mathbf{a - b = -1}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · \(r^n\) 포함 극한 함수의 4구간 분류와 연속성 결정</strong>
+      <p><strong>[문제 A · 불연속점 판별]</strong> 함수 \(f(x) = \lim_{n\to\infty} \frac{x^{2n+1} + 2x - 1}{x^{2n} + 1}\)을 구간별로 구하고, \(x = 1\)과 \(x = -1\)에서의 연속성을 조사하시오.</p>
+      <ol>
+        <li><strong>\(|x| &gt; 1\)</strong>: \(x^{2n}\)으로 나누면 \(f(x) = \mathbf{x}\).</li>
+        <li><strong>\(|x| &lt; 1\)</strong>: \(x^{2n} \to 0\)이므로 \(f(x) = \mathbf{2x - 1}\).</li>
+        <li><strong>\(x = 1\)</strong>: \(f(1) = \frac{1 + 2 - 1}{1 + 1} = \mathbf{1}\).
+          → 우극한 \(\lim_{x\to 1^+} x = 1\), 좌극한 \(\lim_{x\to 1^-} (2x - 1) = 1\), 함숫값 \(f(1) = 1\) → 세 값이 모두 같으므로 <strong>\(x = 1\)에서 연속!</strong>
+        </li>
+        <li><strong>\(x = -1\)</strong>: \(f(-1) = \frac{-1 - 2 - 1}{1 + 1} = \mathbf{-2}\).
+          → 좌극한 \(\lim_{x\to -1^-} x = -1\), 우극한 \(\lim_{x\to -1^+} (2x - 1) = -3\), 함숫값 \(f(-1) = -2\) → 좌극한·우극한·함숫값이 모두 다르므로 <strong>\(x = -1\)에서 불연속!</strong>
+          <em>(흥미로운 관찰: 함숫값 \(f(-1) = -2\)는 정확히 좌극한 \(-1\)과 우극한 \(-3\)의 중점(평균)이다!)</em>
+        </li>
+      </ol>
+
+      <p><strong>[문제 B · 실수 전체에서 연속이 될 미정계수]</strong> 위 표의 함수 \(f(x) = \lim_{n\to\infty} \frac{x^{2n+1} + ax^2 + bx}{x^{2n} + 1}\)이 실수 전체의 집합에서 연속이 되도록 하는 상수 \(a, b\)를 구하시오.</p>
+      <ul>
+        <li>구간 \((-\infty, -1),\; (-1, 1),\; (1, \infty)\) 안에서는 모두 다항함수이므로 이미 연속이다. 오직 경계점 \(x = 1\)과 \(x = -1\)에서만 연속이면 된다!</li>
+        <li>\(x = 1\) 연속: \(a + b = 1\), \(x = -1\) 연속: \(a - b = -1\).</li>
+        <li>연립하면 \(\mathbf{a = 0,\; b = 1}\)! (이때 실제로 \(f(x) = \lim \frac{x(x^{2n}+1)}{x^{2n}+1} = x\)로 전 구간에서 깔끔한 항등함수 \(y = x\)가 된다!)</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 등비수열 4구간 경계(r = ±1), a = 0 함정, 극한 함수의 연속성 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "공비 \(r = 0.99\)를 무한 번 거듭제곱하면 얼마가 될까요? 반대로 \(r = 1.01\)을 무한 번 거듭제곱하면요? 딱 그 한가운데 경계인 \(r = 1\)은 어디로 갈까요? 그렇다면 반대편 경계 \(r = -1\)은 어떨까요?", "함수 \(f(x) = \lim_{n\to\infty} \frac{x^{2n+1} + 2x - 1}{x^{2n} + 1}\)의 그래프를 그릴 때, 왜 \(x = \pm 1\)에서 함수식이 뚝 끊어지며 완전히 다른 직선으로 바뀔까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>등비수열 수렴 조건에서 \(r = 1\) 제외하거나 \(r = -1\) 포함</strong>: 바로 뒤의 등비급수(\(|r| &lt; 1\))를 배우고 나면 오히려 등비수열의 \(r = 1\) 등호를 빼먹는 역간섭이 심해집니다. 수직선에 <strong>\(r = -1\)은 빈 구멍(○), \(r = 1\)은 채운 점(●)</strong>으로 시각화하고 "\(1, 1, 1, \dots\)은 나열하면 수렴하지만, \(1 + 1 + 1 + \dots\)처럼 더하면 폭발한다"는 문장으로 이 단원부터 미리 대비시켜 두세요. ② <strong>\(a = 0\) 조건 상습 누락</strong>: 등비수열 \(\{ar^{n-1}\}\) 수렴 조건을 판서할 때 항상 <strong>\(a = 0\)을 왼쪽 첫 번째 자리에 크게 적고</strong>, "앞에 곱해진 괄호가 \(0\)이면 뒤가 지옥으로 발산해도 전부 \(0\)으로 침묵한다"고 강조합니다. ③ <strong>극한 함수 \(f(x)\)에서 \(x = 1, -1\) 직접 대입 생략</strong>: \(|x| &gt; 1\)과 \(|x| &lt; 1\)의 두 식만 구하고 끝내는 학생에게, "\(x = \pm 1\)은 두 세계가 만나는 국경선이므로 반드시 직접 대입해 점 두 개를 따로 찍어야 한다"고 4칸 표 작성을 습관화하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: \(f(x) = \lim \frac{x^{2n+1} + P(x)}{x^{2n} + 1}\)을 <strong>'전구 밝기 대결'</strong>로 비유하면 학생 이해도가 폭발합니다: \(|x| &gt; 1\) 영역에서는 \(x^{2n}\)이 태양처럼 눈부시게 커져 \(P(x), 1\)이 먼지처럼 사라지고, \(|x| &lt; 1\) 영역에서는 \(x^{2n}\)이 꺼져 버려 오직 \(P(x)/1\)만 남고, 경계 \(x = \pm 1\)에서는 둘의 세력이 \(1:1\)로 비기므로 정확히 양쪽 극한의 <strong>평균점</strong>에 점이 찍힙니다! (Desmos에서 \(n = 1, 5, 20, 100\) 슬라이더를 올리면 곡선이 \(x = \pm 1\)에서 가파른 절벽을 만들며 4구간 조각함수로 변신하는 장면을 꼭 보여 주세요!)</li>
+        <li><strong>선수·후속 단원 연계</strong>: 미적분Ⅰ의 '함수의 연속성(좌극한·우극한·함숫값)'과 완벽히 융합되는 지점이며, 여기서 다진 \(|r| &lt; 1\) vs \(|r| \ge 1\) 경계 감각이 곧바로 3단원 등비급수의 수렴 반경 및 대학 해석학의 멱급수 수렴 반경(\(|x - a| &lt; R\))으로 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: \(x^{2n}\) 대신 \((x-2)^{2n}\)이나 \(\left(\frac{x}{2}\right)^{2n}\)처럼 평행이동·확대된 공비가 주어졌을 때, 학생들이 습관적으로 \(|x| = 1\)로 나누는 실수가 매우 잦습니다. 항상 <strong>"거듭제곱의 밑 \(r(x)\)를 먼저 동그라미 친 뒤 \(|r(x)| &gt; 1,\; |r(x)| &lt; 1,\; r(x) = 1,\; r(x) = -1\)로 쪼갠다"</strong>는 일반화된 절차로 평가·지도하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 급수와 등비급수의 활용 -->
+    <!-- ===================================================================== -->
+    <h1>급수와 등비급수의 활용</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 및 성취기준 · <var>12미적Ⅱ01-04</var> <var>12미적Ⅱ01-05</var></span>
+      <ul>
+        <li><strong>수열의 합 \(S_n\)과 일반항 \(a_n\)의 관계(대수)</strong>: \(S_n = \sum_{k=1}^{n} a_k\)일 때, \(a_1 = S_1\), \(a_n = S_n - S_{n-1}\;(n \ge 2)\) — 급수 핵심 정리(\(\sum a_n\) 수렴 \(\Rightarrow \lim a_n = 0\))의 3줄 증명 재료!</li>
+        <li><strong>부분분수 분해와 등비수열의 합(대수)</strong>: \(\frac{1}{AB} = \frac{1}{B-A}\left(\frac{1}{A} - \frac{1}{B}\right)\), 등비수열의 합 \(S_n = \frac{a(1 - r^n)}{1 - r}\;(r \neq 1)\).</li>
+        <li><strong>닮음비와 넓이비(중2 도형의 닮음)</strong>: 닮음비가 \(1 : k\)인 두 도형의 <strong>길이비는 \(1 : k\)</strong>, <strong>넓이비는 \(1 : k^2\)</strong>, <strong>부피비는 \(1 : k^3\)</strong>!</li>
+      </ul>
+    </div>
+
+    <h2>부분합 \(S_n\)의 극한으로 정의되는 급수와 망원급수 수렴 계산</h2>
+
+    <p>
+      유한 개의 수를 더하는 것은 덧셈의 기본 규칙만으로 충분하지만, <strong>무한히 많은 수 \(a_1 + a_2 + a_3 + \cdots + a_n + \cdots\)</strong>는 인간이 죽을 때까지 계산해도 마지막 항에 도달할 수 없습니다.
+      그래서 수학자들은 무한한 덧셈을 직접 수행하는 대신, <strong>"제\(n\)항까지의 유한 합(부분합 \(S_n\))을 먼저 구하고, 그 부분합 수열 \(\{S_n\}\)의 극한으로 무한합을 정의한다"</strong>는 천재적 해법을 채택했습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>급수(Series)와 부분합(Partial Sum)의 정의 및 기본 성질</strong>
+      <ol>
+        <li><strong>급수</strong>: 수열 \(\{a_n\}\)의 각 항을 차례대로 덧셈 기호 \(+\)로 연결한 식
+          $$ \sum_{n=1}^{\infty} a_n = a_1 + a_2 + a_3 + \cdots + a_n + \cdots $$
+        </li>
+        <li><strong>제\(n\)항까지의 부분합 \(S_n\)</strong>:
+          $$ S_n = a_1 + a_2 + \cdots + a_n = \sum_{k=1}^{n} a_k $$
+        </li>
+        <li><strong>급수의 수렴과 발산의 정의 (절대 핵심!)</strong>:
+          부분합으로 이루어진 수열 \(\{S_n\}\)이 일정한 실수 \(S\)에 수렴할 때, 즉
+          $$ \sum_{n=1}^{\infty} a_n = \lim_{n\to\infty} S_n = \lim_{n\to\infty} \sum_{k=1}^{n} a_k = S $$
+          일 때 급수 \(\sum_{n=1}^{\infty} a_n\)은 \(S\)에 <strong>수렴한다</strong>고 하고 \(S\)를 급수의 <strong>합</strong>이라 한다. 수열 \(\{S_n\}\)이 발산하면 급수도 <strong>발산한다</strong>.
+        </li>
+        <li><strong>수렴하는 급수의 선형성</strong>: 두 급수 \(\sum_{n=1}^{\infty} a_n = S\), \(\sum_{n=1}^{\infty} b_n = T\)가 모두 수렴할 때:
+          $$ \sum_{n=1}^{\infty} c a_n = cS, \qquad \sum_{n=1}^{\infty} (a_n \pm b_n) = S \pm T $$
+          <em>(주의: 수열의 극한과 달리 급수는 <strong>곱셈·나눗셈 성질이 성립하지 않는다!</strong> \(\sum a_n b_n \neq (\sum a_n)(\sum b_n)\))</em>
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>그란디 급수 \(1 - 1 + 1 - 1 + \cdots\)의 괄호 함정 (무한합에서는 결합법칙 금지!)</strong>
+      <p>
+        급수 \(1 - 1 + 1 - 1 + \cdots\)에 유한 덧셈처럼 마음대로 괄호를 치면 황당한 모순이 터집니다:
+      </p>
+      <ul>
+        <li>\((1 - 1) + (1 - 1) + (1 - 1) + \cdots = 0 + 0 + 0 + \cdots = 0\) (?)</li>
+        <li>\(1 + (-1 + 1) + (-1 + 1) + \cdots = 1 + 0 + 0 + \cdots = 1\) (?)</li>
+      </ul>
+      <p>
+        정답은 \(0\)도 \(1\)도 아닌 <strong>발산(진동)</strong>입니다! 정의대로 부분합을 구해 보면 \(S_1 = 1,\; S_2 = 0,\; S_3 = 1,\; S_4 = 0, \dots\)으로 수열 \(\{S_n\}\)이 진동 발산하기 때문입니다.
+        따라서 <strong>괄호가 이미 쳐져 있는 급수 \(\sum_{n=1}^{\infty} (a_{2n-1} + a_{2n})\)과 괄호가 없는 급수 \(\sum_{n=1}^{\infty} a_n\)은 전혀 다른 급수</strong>일 수 있습니다!
+        괄호를 마음대로 묶거나 풀려면 먼저 원래 급수의 수렴이 보장되어야 합니다.
+      </p>
+    </div>
+
+    <h3>망원급수(Telescoping Series)의 수렴 계산</h3>
+    <p>
+      부분합 \(S_n\)을 전개했을 때 이웃한 항들이 망원경이 접히듯 줄줄이 상쇄되어 <strong>맨 앞 몇 개와 맨 뒤 몇 개만 남는 급수</strong>를 <strong>망원급수</strong>라 합니다.
+      부분분수 분해 \(\frac{1}{AB} = \frac{1}{B-A}\left(\frac{1}{A} - \frac{1}{B}\right)\)나 로그 성질 \(\log \frac{A}{B} = \log A - \log B\)를 써서 \(S_n\)을 깔끔히 구한 뒤 \(n \to \infty\) 극한을 취합니다.
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 망원급수(1칸 차이 · 2칸 차이 · 근호 발산 대조)</strong>
+      <p><strong>[문제 A · 1칸 차이 부분분수]</strong> 급수 \(\sum_{n=1}^{\infty} \frac{1}{n(n+1)}\)의 합을 구하시오.</p>
+      <ul>
+        <li>부분합 \(S_n = \sum_{k=1}^{n} \left(\frac{1}{k} - \frac{1}{k+1}\right) = \left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \cdots + \left(\frac{1}{n} - \frac{1}{n+1}\right) = 1 - \frac{1}{n+1}\).</li>
+        <li>극한 취하기: \(\sum_{n=1}^{\infty} \frac{1}{n(n+1)} = \lim_{n\to\infty} \left(1 - \frac{1}{n+1}\right) = \mathbf{1}\).</li>
+      </ul>
+
+      <p><strong>[문제 B · 2칸 차이 부분분수 (앞 2개, 뒤 2개 생존!)]</strong> 급수 \(\sum_{n=1}^{\infty} \frac{1}{n(n+2)}\)의 합을 구하시오.</p>
+      <ul>
+        <li>\(\frac{1}{k(k+2)} = \frac{1}{2}\left(\frac{1}{k} - \frac{1}{k+2}\right)\)이므로 부분합을 펼쳐 쓰면:
+          $$ S_n = \frac{1}{2}\left[\left(1 - \frac{1}{3}\right) + \left(\frac{1}{2} - \frac{1}{4}\right) + \left(\frac{1}{3} - \frac{1}{5}\right) + \cdots + \left(\frac{1}{n-1} - \frac{1}{n+1}\right) + \left(\frac{1}{n} - \frac{1}{n+2}\right)\right] $$
+        </li>
+        <li>중간 항들이 2칸 건너 소거되고 <strong>앞 2항(\(1, \frac{1}{2}\))과 뒤 2항(\(-\frac{1}{n+1}, -\frac{1}{n+2}\))</strong>만 대칭으로 남는다!
+          $$ S_n = \frac{1}{2}\left(1 + \frac{1}{2} - \frac{1}{n+1} - \frac{1}{n+2}\right) \xrightarrow{n\to\infty} \frac{1}{2} \cdot \frac{3}{2} = \mathbf{\frac{3}{4}} $$
+        </li>
+      </ul>
+
+      <p><strong>[문제 C · 무리식 망원급수 (발산 주의!)]</strong> 급수 \(\sum_{n=1}^{\infty} \frac{1}{\sqrt{n+1} + \sqrt{n}}\)의 수렴·발산을 조사하시오.</p>
+      <ul>
+        <li>유리화: \(\frac{1}{\sqrt{k+1} + \sqrt{k}} = \sqrt{k+1} - \sqrt{k}\).</li>
+        <li>부분합: \(S_n = (\sqrt{2} - 1) + (\sqrt{3} - \sqrt{2}) + \cdots + (\sqrt{n+1} - \sqrt{n}) = \sqrt{n+1} - 1\).</li>
+        <li>\(\lim_{n\to\infty} S_n = \lim_{n\to\infty}(\sqrt{n+1} - 1) = \infty\) → 일반항은 \(0\)으로 수렴하지만 급수는 <strong>양의 무한대로 발산</strong>!</li>
+      </ul>
+    </div>
+
+    <h2>급수의 수렴과 일반항의 극한 — 조화급수 발산 증명 및 대우 판정법!</h2>
+
+    <p>
+      무한히 많은 항을 더해서 유한한 값으로 멈추려면(급수가 수렴하려면), 뒤로 갈수록 더해지는 조각 \(a_n\)은 당연히 \(0\)에 한없이 가까워져야 합니다.
+      그렇다면 거꾸로, 더해지는 조각 \(a_n\)이 \(0\)에 가까워지기만 하면 급수는 무조건 수렴할까요?
+      바로 이 질문에 대한 <strong>"아니오!"</strong>라는 충격적인 대답이 수학사 최고의 명작 중 하나인 <strong>조화급수(Harmonic Series)의 발산</strong>입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>급수의 수렴과 일반항의 극한 사이의 관계 (필수 핵심 정리!)</strong>
+      <ol>
+        <li><strong>원명제 (수렴의 필요조건)</strong>:
+          $$ \text{급수 } \sum_{n=1}^{\infty} a_n \text{이 수렴하면} \implies \mathbf{\lim_{n\to\infty} a_n = 0} $$
+        </li>
+        <li><strong>대우 명제 (발산 판정법 · \(n\)th-Term Test for Divergence)</strong>:
+          $$ \mathbf{\lim_{n\to\infty} a_n \neq 0} \;\; (\text{또는 } \lim_{n\to\infty} a_n \text{이 존재하지 않음}) \implies \text{급수 } \sum_{n=1}^{\infty} a_n \text{은 반드시 발산!} $$
+        </li>
+        <li><strong>역은 거짓! (충분조건 아님!)</strong>:
+          \(\lim_{n\to\infty} a_n = 0\)이라 하더라도 급수 \(\sum_{n=1}^{\infty} a_n\)은 <strong>수렴할 수도 있고 발산할 수도 있다</strong>!
+          <ul>
+            <li>\(\lim a_n = 0\)이지만 <strong>발산</strong>하는 대표 반례: <strong>조화급수 \(\sum_{n=1}^{\infty} \frac{1}{n}\)</strong>, \(\sum_{n=1}^{\infty} \frac{1}{\sqrt{n+1}+\sqrt{n}}\).</li>
+            <li>\(\lim a_n = 0\)이고 <strong>수렴</strong>하는 예: \(\sum_{n=1}^{\infty} \frac{1}{n(n+1)} = 1\), \(\sum_{n=1}^{\infty} \frac{1}{2^n} = 1\), \(\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}\).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 증명 ① · \(\sum_{n=1}^{\infty} a_n\)이 수렴하면 \(\lim_{n\to\infty} a_n = 0\)이다</strong>
+      <ol>
+        <li>급수 \(\sum_{n=1}^{\infty} a_n\)이 실수 \(S\)에 수렴하므로, 부분합 수열 \(\{S_n\}\)에 대하여 \(\lim_{n\to\infty} S_n = S\)이다.</li>
+        <li>\(n \to \infty\)일 때 \(n - 1 \to \infty\)이므로 한 칸 앞선 부분합 수열 역시 같은 값으로 수렴한다: \(\lim_{n\to\infty} S_{n-1} = S\).</li>
+        <li>\(n \ge 2\)일 때 \(a_n = S_n - S_{n-1}\)이고 두 수열 \(\{S_n\}, \{S_{n-1}\}\)이 모두 수렴하므로 극한의 차 성질에 의하여:
+          $$ \lim_{n\to\infty} a_n = \lim_{n\to\infty} (S_n - S_{n-1}) = \lim_{n\to\infty} S_n - \lim_{n\to\infty} S_{n-1} = S - S = \mathbf{0} \qquad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 증명 ② · 조화급수 \(\sum_{n=1}^{\infty} \frac{1}{n}\)의 발산 (니콜 오렘, 1350년경)</strong>
+      <p>일반항 \(\lim_{n\to\infty} \frac{1}{n} = 0\)이지만, 항들을 \(1\)개, \(1\)개, \(2\)개, \(4\)개, \(8\)개, \(\dots, 2^{k-1}\)개씩 <strong>\(2\)의 거듭제곱 묶음</strong>으로 가른 뒤 각 묶음의 모든 분수를 <strong>그 묶음에서 가장 작은 분수</strong>로 낮추어 비교한다:</p>
+      $$ \begin{aligned} \sum_{n=1}^{\infty} \frac{1}{n} &= 1 + \frac{1}{2} + \underbrace{\left(\frac{1}{3} + \frac{1}{4}\right)}_{2\text{개}} + \underbrace{\left(\frac{1}{5} + \frac{1}{6} + \frac{1}{7} + \frac{1}{8}\right)}_{4\text{개}} + \underbrace{\left(\frac{1}{9} + \cdots + \frac{1}{16}\right)}_{8\text{개}} + \cdots \\ &gt; 1 + \frac{1}{2} + \left(\frac{1}{4} + \frac{1}{4}\right) + \left(\frac{1}{8} + \frac{1}{8} + \frac{1}{8} + \frac{1}{8}\right) + \left(\underbrace{\frac{1}{16} + \cdots + \frac{1}{16}}_{8\text{개}}\right) + \cdots \\ &= 1 + \frac{1}{2} + \frac{1}{2} + \frac{1}{2} + \frac{1}{2} + \cdots \end{aligned} $$
+      <p>일반적으로 임의의 자연수 \(k\)에 대하여 제\(2^k\)항까지의 부분합 \(S_{2^k}\)는</p>
+      $$ S_{2^k} &gt; 1 + \frac{k}{2} $$
+      <p>를 만족시킨다. \(k \to \infty\)일 때 \(1 + \frac{k}{2} \to \infty\)이고 \(S_n\)은 양수 항들을 계속 더하는 증가수열이므로 \(\lim_{n\to\infty} S_n = \infty\), 즉 <strong>조화급수는 양의 무한대로 발산</strong>한다! \(\blacksquare\)</p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 750 310" width="750" height="310" role="img" aria-label="조화급수 1/n의 발산을 2의 거듭제곱 묶음의 1/2 하한 막대로 비교하는 그래프">
+        <rect x="0" y="0" width="750" height="310" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">조화급수 ∑(1/n)의 발산 시각 증명: 1/2보다 큰 묶음이 끝없이 이어진다!</text>
+
+        <!-- Axes: baseline y=240, x-axis 56..718, y-axis x=56, y=54..240 (1.0 = 172px -> y=68) -->
+        <line x1="56" y1="240" x2="722" y2="240" stroke="#374151" stroke-width="1.8" />
+        <polygon points="722,240 714,236 714,244" fill="#374151" />
+        <line x1="56" y1="240" x2="56" y2="52" stroke="#374151" stroke-width="1.8" />
+        <polygon points="56,52 52,60 60,60" fill="#374151" />
+        <text x="48" y="72" font-size="11" text-anchor="end" fill="#374151">1</text>
+        <line x1="52" y1="68" x2="60" y2="68" stroke="#374151" stroke-width="1.2" />
+        <text x="48" y="158" font-size="11" text-anchor="end" fill="#374151">1/2</text>
+        <line x1="52" y1="154" x2="60" y2="154" stroke="#374151" stroke-width="1.2" />
+        <text x="48" y="201" font-size="10.5" text-anchor="end" fill="#6b7280">1/4</text>
+        <line x1="52" y1="197" x2="60" y2="197" stroke="#9ca3af" stroke-width="1" />
+        <text x="48" y="244" font-size="11" text-anchor="end" fill="#374151">0</text>
+        <text x="726" y="244" font-size="11.5" font-weight="700" fill="#374151">n</text>
+
+        <!-- 16 harmonic bars: start x=66, bar w=34, step=40 -> x(n)=66+(n-1)*40, height=172/n -->
+        <g fill="#dbeafe" stroke="#2b6cb0" stroke-width="1.2">
+          <rect x="66"  y="68.0"  width="34" height="172.0" />
+          <rect x="106" y="154.0" width="34" height="86.0" />
+          <rect x="146" y="182.7" width="34" height="57.3" />
+          <rect x="186" y="197.0" width="34" height="43.0" />
+          <rect x="226" y="205.6" width="34" height="34.4" />
+          <rect x="266" y="211.3" width="34" height="28.7" />
+          <rect x="306" y="215.4" width="34" height="24.6" />
+          <rect x="346" y="218.5" width="34" height="21.5" />
+          <rect x="386" y="220.9" width="34" height="19.1" />
+          <rect x="426" y="222.8" width="34" height="17.2" />
+          <rect x="466" y="224.4" width="34" height="15.6" />
+          <rect x="506" y="225.7" width="34" height="14.3" />
+          <rect x="546" y="226.8" width="34" height="13.2" />
+          <rect x="586" y="227.7" width="34" height="12.3" />
+          <rect x="626" y="228.5" width="34" height="11.5" />
+          <rect x="666" y="229.2" width="34" height="10.8" />
+        </g>
+
+        <!-- Green lower-bound blocks (each group has total area = 1/2!) -->
+        <g fill="rgba(47,133,90,0.42)" stroke="#2f855a" stroke-width="1.6">
+          <!-- n=2: 1 * (1/2) = 1/2 -->
+          <rect x="106" y="154.0" width="34" height="86.0" />
+          <!-- n=3..4: 2 * (1/4) = 1/2 -->
+          <rect x="146" y="197.0" width="34" height="43.0" />
+          <rect x="186" y="197.0" width="34" height="43.0" />
+          <!-- n=5..8: 4 * (1/8) = 1/2 -->
+          <rect x="226" y="218.5" width="34" height="21.5" />
+          <rect x="266" y="218.5" width="34" height="21.5" />
+          <rect x="306" y="218.5" width="34" height="21.5" />
+          <rect x="346" y="218.5" width="34" height="21.5" />
+          <!-- n=9..16: 8 * (1/16) = 1/2 -->
+          <rect x="386" y="229.2" width="34" height="10.8" />
+          <rect x="426" y="229.2" width="34" height="10.8" />
+          <rect x="466" y="229.2" width="34" height="10.8" />
+          <rect x="506" y="229.2" width="34" height="10.8" />
+          <rect x="546" y="229.2" width="34" height="10.8" />
+          <rect x="586" y="229.2" width="34" height="10.8" />
+          <rect x="626" y="229.2" width="34" height="10.8" />
+          <rect x="666" y="229.2" width="34" height="10.8" />
+        </g>
+
+        <!-- Group brackets and annotations -->
+        <text x="83" y="60" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b6cb0">1</text>
+        <text x="123" y="146" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">1/2</text>
+
+        <!-- Group 3..4 bracket -->
+        <path d="M 148 175 L 148 166 L 218 166 L 218 175" fill="none" stroke="#2f855a" stroke-width="1.5" />
+        <text x="183" y="159" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f855a">&gt; 2×(1/4)</text>
+        <text x="183" y="146" font-size="11" font-weight="700" text-anchor="middle" fill="#14532d">= 1/2</text>
+
+        <!-- Group 5..8 bracket -->
+        <path d="M 228 197 L 228 188 L 378 188 L 378 197" fill="none" stroke="#2f855a" stroke-width="1.5" />
+        <text x="303" y="181" font-size="11" font-weight="700" text-anchor="middle" fill="#2f855a">4항 합 &gt; 4×(1/8) = 1/2</text>
+
+        <!-- Group 9..16 bracket -->
+        <path d="M 388 212 L 388 203 L 698 203 L 698 212" fill="none" stroke="#2f855a" stroke-width="1.5" />
+        <text x="543" y="196" font-size="11" font-weight="700" text-anchor="middle" fill="#2f855a">8항 합 (1/9 + ... + 1/16) &gt; 8×(1/16) = 1/2</text>
+
+        <!-- X-axis tick numbers -->
+        <g font-size="10.5" text-anchor="middle" fill="#374151">
+          <text x="83" y="256">1</text>
+          <text x="123" y="256">2</text>
+          <text x="163" y="256">3</text>
+          <text x="203" y="256">4</text>
+          <text x="243" y="256">5</text>
+          <text x="283" y="256">6</text>
+          <text x="323" y="256">7</text>
+          <text x="363" y="256">8</text>
+          <text x="403" y="256">9</text>
+          <text x="443" y="256">10</text>
+          <text x="483" y="256">11</text>
+          <text x="523" y="256">12</text>
+          <text x="563" y="256">13</text>
+          <text x="603" y="256">14</text>
+          <text x="643" y="256">15</text>
+          <text x="683" y="256">16</text>
+        </g>
+
+        <!-- Legend & theorem box at upper right -->
+        <rect x="394" y="44" width="322" height="96" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="410" y="59" width="16" height="12" fill="#dbeafe" stroke="#2b6cb0" stroke-width="1.2" />
+        <text x="434" y="69" font-size="11" fill="#1f2937">실제 항 aₙ = 1/n  (항 자체는 0으로 수렴)</text>
+        <rect x="410" y="81" width="16" height="12" fill="rgba(47,133,90,0.42)" stroke="#2f855a" stroke-width="1.4" />
+        <text x="434" y="91" font-size="11" fill="#14532d">하한 계단 묶음 (각 묶음 넓이 = 1/2 고정!)</text>
+        <line x1="410" y1="104" x2="700" y2="104" stroke="#e5e7eb" stroke-width="1" />
+        <text x="555" y="124" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">S_(2ᵏ) &gt; 1 + k/2 → +∞  (조화급수 발산!)</text>
+
+        <!-- Bottom note -->
+        <text x="375" y="286" font-size="11.5" text-anchor="middle" fill="#4b5563">
+          <tspan font-weight="700" fill="#1f2937">교훈:</tspan>
+          lim aₙ = 0은 급수 수렴의 <tspan font-weight="700" fill="#2b6cb0">필요조건</tspan>일 뿐, <tspan font-weight="700" fill="#c53030">충분조건이 아니다</tspan>! (1/n은 0으로 너무 천천히 줄어든다)
+        </text>
+      </svg>
+      <div class="caption">조화급수 \(\sum_{n=1}^{\infty} \frac{1}{n}\)의 발산 시각 증명. \(2^{k-1}\)개 묶음마다 초록 하한 막대의 넓이 합이 정확히 \(\frac{1}{2}\)로 동일하여 부분합이 끝없이 커진다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 대우 판정법과 수렴 급수의 일반항 극한 활용 (최빈출!)</strong>
+      <p><strong>[문제 A · 대우 판정법]</strong> 다음 급수의 수렴 · 발산을 판정하시오: \(\sum_{n=1}^{\infty} \frac{n}{2n + 1}\).</p>
+      <ul>
+        <li>일반항의 극한을 먼저 조사하면: \(\lim_{n\to\infty} \frac{n}{2n+1} = \frac{1}{2} \neq 0\).</li>
+        <li>대우 판정법에 의하여 이 급수는 <strong>발산</strong>한다! (부분합 \(S_n\)을 굳이 구할 필요가 전혀 없다!)</li>
+      </ul>
+
+      <p><strong>[문제 B · 수렴 급수 조건 활용]</strong> 급수 \(\sum_{n=1}^{\infty} \left(a_n - \frac{3n + 1}{n + 2}\right)\)이 \(5\)에 수렴할 때, \(\lim_{n\to\infty} \frac{2a_n + 1}{a_n + 3}\)의 값을 구하시오.</p>
+      <ul>
+        <li>1단계(필요조건 적용): 급수가 수렴하므로 일반항의 극한이 \(0\)이다!
+          $$ \lim_{n\to\infty} \left(a_n - \frac{3n + 1}{n + 2}\right) = 0 $$
+        </li>
+        <li>2단계(\(a_n\)의 극한 구하기): \(\lim_{n\to\infty} \frac{3n + 1}{n + 2} = 3\)으로 수렴하므로, 수렴하는 두 수열의 합 성질에 의해
+          $$ \lim_{n\to\infty} a_n = \lim_{n\to\infty}\left[\left(a_n - \frac{3n+1}{n+2}\right) + \frac{3n+1}{n+2}\right] = 0 + 3 = \mathbf{3} $$
+        </li>
+        <li>3단계(극한 대입): \(\lim_{n\to\infty} \frac{2a_n + 1}{a_n + 3} = \frac{2(3) + 1}{3 + 3} = \mathbf{\frac{7}{6}}\).
+          <em>(주의: 급수의 합 값인 \(5\)는 이 계산에 전혀 쓰이지 않는 미끼 정보이며, 오직 '수렴한다'는 사실 자체가 핵심!)</em>
+        </li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 부분합의 극한으로서의 급수, 결합법칙 함정, 조화급수 발산의 직관</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "급수 \(1 - 1 + 1 - 1 + \cdots\)에 \((1-1)+(1-1)+\dots\)로 괄호를 치면 \(0\)이고, \(1+(-1+1)+(-1+1)+\dots\)로 괄호를 치면 \(1\)입니다. 왜 같은 식에서 \(0 = 1\)이라는 모순이 터졌을까요?", "조화급수 \(1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \cdots\)은 1억 번째 항이 \(0.00000001\)로 거의 \(0\)인데도 왜 합이 끝없이 커져 \(100\)도 넘고 \(1000\)도 넘을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"\(\lim a_n = 0\)이면 급수 \(\sum a_n\)은 수렴한다"는 역명제 착각</strong>: 이 단원 오답률 1위! 칠판에 화살표 방향을 굵게 판서합니다: <code>∑ a_n 수렴  ══▶  lim a_n = 0</code> (단방향 일방통행!), 반대 방향에는 빨간 X 표시와 함께 <strong>반례 2인방(\(\sum \frac{1}{n}\), \(\sum \frac{1}{\sqrt{n+1}+\sqrt{n}}\))</strong>을 붙박이처럼 적어 둡니다. ② <strong>"\(\sum a_n = 5\)이면 \(\lim a_n = 5\)" 착각</strong>: 수열의 극한 \(\lim a_n\)과 부분합의 극한 \(\lim S_n\)을 혼동하는 실수입니다. "급수의 값 \(5\)는 <strong>저금통 누적 총액 \(S_n\)의 극한</strong>이고, 마지막에 새로 넣는 동전 \(a_n\)은 반드시 \(0\)원이 되어야 총액이 멈춘다"는 저금통 비유로 완벽히 분리해 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 조화급수의 느린 발산 속도를 실제 숫자로 들려주면 교실이 탄성으로 가득 찹니다: \(S_n\)이 겨우 \(10\)을 넘기려면 \(12,367\)항을 더해야 하고, \(100\)을 넘기려면 우주 원자 개수보다 훨씬 많은 약 \(1.5 \times 10^{43}\)항을 더해야 합니다! 그래서 컴퓨터로 백만 항을 더해 봐도 수렴하는 것처럼 착시하지만, 오렘의 \(\frac{1}{2}\) 묶음 증명 단 3줄이 슈퍼컴퓨터도 못 보는 무한의 진실을 밝혀낸다는 수학적 증명의 위대함을 강조해 주세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 대수의 \(a_n = S_n - S_{n-1}\)이 \(\sum a_n\) 수렴 \(\Rightarrow \lim a_n = 0\) 증명의 핵심 엔진으로 재등장합니다. 또한 대학 미적분학에서는 \(p\)-급수 판정법(\(\sum \frac{1}{n^p}\)은 \(p &gt; 1\)일 때 수렴, \(p \le 1\)일 때 발산)으로 자연스럽게 일반화되며, 조화급수(\(p = 1\))가 정확히 수렴과 발산의 아슬아슬한 경계선임을 소개해 주면 상위권의 시야가 활짝 열립니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 급수 합답형에서 <strong>"괄호가 쳐진 급수 \(\sum (a_{2n-1}+a_{2n})\)이 수렴하면 원래 급수 \(\sum a_n\)도 수렴한다"</strong>는 거짓(반례: \(1 - 1 + 1 - 1 + \cdots\)), 반대로 <strong>"원래 급수 \(\sum a_n\)이 수렴하면 \(\sum (a_{2n-1}+a_{2n})\)도 같은 값으로 수렴한다"</strong>는 참(\(S_{2n}\)은 \(S_n\)의 부분수열!)임을 반드시 대조 출제·지도하세요.</li>
+      </ul>
+    </details>
+
+    <h2>등비급수의 수렴 조건과 합 — 등비수열 vs 등비급수 완벽 비교!</h2>
+
+    <p>
+      일반적인 급수의 정확한 합을 구하기는 어렵지만, 등비수열로 이루어진 <strong>등비급수(Geometric Series)</strong>는 부분합 \(S_n\)의 닫힌 공식이 존재하므로 수렴 조건과 합을 완벽하게 구할 수 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>등비급수의 수렴 조건과 합 공식</strong>
+      첫째항이 \(a\), 공비가 \(r\)인 등비급수 \(\sum_{n=1}^{\infty} ar^{n-1} = a + ar + ar^2 + \cdots + ar^{n-1} + \cdots\)에 대하여:
+      <ol>
+        <li><strong>수렴 조건</strong>:
+          $$ \mathbf{a = 0 \qquad \text{또는} \qquad |r| &lt; 1 \;\;(-1 &lt; r &lt; 1)} $$
+        </li>
+        <li><strong>수렴할 때의 합</strong>:
+          $$ \sum_{n=1}^{\infty} ar^{n-1} = \frac{a}{1 - r} = \frac{\text{(첫째항)}}{1 - \text{(공비)}} \qquad (|r| &lt; 1) $$
+        </li>
+        <li><strong>발산 조건</strong>: \(a \neq 0\)이고 \(|r| \ge 1\) (즉 \(r \le -1\) 또는 <strong>\(r \ge 1\)</strong>)이면 발산한다!</li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 유도 · 부분합 \(S_n\)의 극한으로 등비급수 합 공식 증명</strong>
+      <ol>
+        <li><strong>\(a = 0\)일 때</strong>: 모든 항이 \(0\)이므로 \(S_n = 0 \implies \lim_{n\to\infty} S_n = 0\) (수렴).</li>
+        <li><strong>\(a \neq 0,\; r = 1\)일 때</strong>: \(a + a + \cdots + a\)이므로 \(S_n = na \implies \lim_{n\to\infty} S_n = \pm\infty\) (발산!).</li>
+        <li><strong>\(a \neq 0,\; r \neq 1\)일 때</strong>: 제\(n\)항까지의 부분합은 \(S_n = \frac{a(1 - r^n)}{1 - r}\)이다.
+          <ul>
+            <li><strong>\(|r| &lt; 1\)</strong>이면 \(\lim_{n\to\infty} r^n = 0\)이므로:
+              $$ \lim_{n\to\infty} S_n = \lim_{n\to\infty} \frac{a(1 - r^n)}{1 - r} = \frac{a(1 - 0)}{1 - r} = \frac{a}{1 - r} \quad (\text{수렴!}) $$
+            </li>
+            <li><strong>\(r &gt; 1\) 또는 \(r \le -1\)</strong>이면 \(\{r^n\}\)이 발산하므로 \(\{S_n\}\)도 발산한다! (또는 일반항 \(\lim_{n\to\infty} ar^{n-1} \neq 0\)이므로 대우 판정법으로도 즉시 발산!) \(\blacksquare\)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>★ 시험 1순위 필수 대조표 · 등비수열 \(\{ar^{n-1}\}\) 수렴 vs 등비급수 \(\sum_{n=1}^{\infty} ar^{n-1}\) 수렴</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>등비수열 \(\{ar^{n-1}\}\)</th>
+          <th>등비급수 \(\sum_{n=1}^{\infty} ar^{n-1}\)</th>
+          <th>핵심 차이 및 주의점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>극한 대상</strong></td>
+          <td>일반항 \(a_n = ar^{n-1}\)의 극한 (\(\lim a_n\))</td>
+          <td>부분합 \(S_n = \sum_{k=1}^{n} ar^{k-1}\)의 극한 (\(\lim S_n\))</td>
+          <td>'항 자체의 끝' vs '누적 합의 끝'</td>
+        </tr>
+        <tr>
+          <td><strong>\(a = 0\)일 때</strong></td>
+          <td><strong>\(0\)에 수렴</strong></td>
+          <td><strong>\(0\)에 수렴</strong></td>
+          <td>둘 다 첫째항 \(a = 0\)을 절대 놓치지 말 것!</td>
+        </tr>
+        <tr>
+          <td><strong>\(-1 &lt; r &lt; 1\) (\(|r| &lt; 1\))</strong></td>
+          <td><strong>\(0\)에 수렴</strong></td>
+          <td><strong>\(\dfrac{a}{1 - r}\)에 수렴</strong></td>
+          <td>수열은 \(0\), 급수는 \(\frac{a}{1-r}\)로 수렴!</td>
+        </tr>
+        <tr>
+          <td><strong>★ \(r = 1\) (\(a \neq 0\)) ★</strong></td>
+          <td><strong>\(a\)에 수렴 (O)</strong><br>(\(a, a, a, \dots \to a\))</td>
+          <td><strong>발산 (X)</strong><br>(\(S_n = na \to \pm\infty\))</td>
+          <td><strong>가장 치명적 차이!</strong> 수열은 \(r=1\) 포함, 급수는 \(r=1\) 제외!</td>
+        </tr>
+        <tr>
+          <td><strong>\(r &gt; 1\) (\(a \neq 0\))</strong></td>
+          <td>발산 (\(\pm\infty\))</td>
+          <td>발산 (\(\pm\infty\))</td>
+          <td>항이 폭발하므로 합도 폭발</td>
+        </tr>
+        <tr>
+          <td><strong>\(r \le -1\) (\(a \neq 0\))</strong></td>
+          <td>발산 (진동)</td>
+          <td>발산 (진동)</td>
+          <td>일반항 극한이 \(0\)이 아니므로 발산</td>
+        </tr>
+        <tr>
+          <td><strong>최종 수렴 조건</strong></td>
+          <td><strong>\(a = 0\) 또는 \(-1 &lt; r \le 1\)</strong></td>
+          <td><strong>\(a = 0\) 또는 \(-1 &lt; r &lt; 1\)</strong></td>
+          <td><strong>오른쪽 등호(\(\le 1\) vs \(&lt; 1\)) 100% 확인!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="등비급수 1/2 + 1/4 + 1/8 + 1/16 + ... = 1의 단위 정사각형 시각 증명">
+        <rect x="0" y="0" width="720" height="330" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">등비급수 1/2 + 1/4 + 1/8 + 1/16 + ··· = 1 의 단위 정사각형 시각 증명</text>
+
+        <!-- Dimension labels around unit square (x=54..294, y=54..294, size=240) -->
+        <text x="174" y="45" font-size="11.5" font-weight="700" text-anchor="middle" fill="#374151">가로 길이 = 1</text>
+        <text x="34" y="178" font-size="11.5" font-weight="700" text-anchor="middle" fill="#374151" transform="rotate(-90 34 178)">세로 길이 = 1 (전체 넓이 = 1)</text>
+
+        <!-- Subdivided squares -->
+        <!-- 1/2 -->
+        <rect x="54" y="54" width="120" height="240" fill="#dbeafe" stroke="#2b6cb0" stroke-width="1.6" />
+        <text x="114" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#1e4e8c">1/2</text>
+
+        <!-- 1/4 -->
+        <rect x="174" y="54" width="120" height="120" fill="#d1fae5" stroke="#2f855a" stroke-width="1.6" />
+        <text x="234" y="120" font-size="17" font-weight="700" text-anchor="middle" fill="#14532d">1/4</text>
+
+        <!-- 1/8 -->
+        <rect x="174" y="174" width="60" height="120" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        <text x="204" y="240" font-size="15" font-weight="700" text-anchor="middle" fill="#92400e">1/8</text>
+
+        <!-- 1/16 -->
+        <rect x="234" y="174" width="60" height="60" fill="#ede9fe" stroke="#6b46c1" stroke-width="1.4" />
+        <text x="264" y="209" font-size="13" font-weight="700" text-anchor="middle" fill="#4c1d95">1/16</text>
+
+        <!-- 1/32 -->
+        <rect x="234" y="234" width="30" height="60" fill="#fee2e2" stroke="#c53030" stroke-width="1.3" />
+        <text x="249" y="268" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">1/32</text>
+
+        <!-- 1/64 -->
+        <rect x="264" y="234" width="30" height="30" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2" />
+        <text x="279" y="253" font-size="8.5" font-weight="700" text-anchor="middle" fill="#312e81">1/64</text>
+
+        <!-- 1/128, 1/256, remaining corner -->
+        <rect x="264" y="264" width="15" height="30" fill="#ccfbf1" stroke="#0f766e" stroke-width="1" />
+        <rect x="279" y="264" width="15" height="15" fill="#fef9c3" stroke="#a16207" stroke-width="1" />
+        <rect x="279" y="279" width="15" height="15" fill="#ffffff" stroke="#c53030" stroke-width="1.4" stroke-dasharray="2,2" />
+
+        <!-- Outer square border -->
+        <rect x="54" y="54" width="240" height="240" fill="none" stroke="#1f2937" stroke-width="2.2" />
+
+        <!-- Callout arrow to remaining empty corner -->
+        <line x1="286" y1="296" x2="286" y2="313" stroke="#c53030" stroke-width="1.4" />
+        <text x="278" y="317" font-size="11" font-weight="700" text-anchor="end" fill="#c53030">남은 빈 틈 = 1/2ⁿ → 0 (완전히 메워짐!)</text>
+
+        <!-- Right panel: Partial sum progress bars -->
+        <rect x="334" y="54" width="368" height="240" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="518" y="77" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1f2937">부분합 Sₙ의 수렴 과정 (매 단계 남은 틈이 절반씩 소멸)</text>
+
+        <!-- Progress bar helper: x=398, full width=220 (=1.0) -->
+        <!-- S1 -->
+        <text x="390" y="106" font-size="11.5" font-weight="700" text-anchor="end" fill="#1e4e8c">S₁</text>
+        <rect x="398" y="94" width="220" height="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <rect x="398" y="94" width="110" height="16" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1" />
+        <text x="626" y="106" font-size="11" fill="#374151">1/2 = 0.500</text>
+
+        <!-- S2 -->
+        <text x="390" y="132" font-size="11.5" font-weight="700" text-anchor="end" fill="#14532d">S₂</text>
+        <rect x="398" y="120" width="220" height="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <rect x="398" y="120" width="110" height="16" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1" />
+        <rect x="508" y="120" width="55" height="16" fill="#6ee7b7" stroke="#2f855a" stroke-width="1" />
+        <text x="626" y="132" font-size="11" fill="#374151">3/4 = 0.750</text>
+
+        <!-- S3 -->
+        <text x="390" y="158" font-size="11.5" font-weight="700" text-anchor="end" fill="#92400e">S₃</text>
+        <rect x="398" y="146" width="220" height="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <rect x="398" y="146" width="110" height="16" fill="#93c5fd" />
+        <rect x="508" y="146" width="55" height="16" fill="#6ee7b7" />
+        <rect x="563" y="146" width="27.5" height="16" fill="#fcd34d" stroke="#d97706" stroke-width="1" />
+        <text x="626" y="158" font-size="11" fill="#374151">7/8 = 0.875</text>
+
+        <!-- S4 -->
+        <text x="390" y="184" font-size="11.5" font-weight="700" text-anchor="end" fill="#4c1d95">S₄</text>
+        <rect x="398" y="172" width="220" height="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <rect x="398" y="172" width="110" height="16" fill="#93c5fd" />
+        <rect x="508" y="172" width="55" height="16" fill="#6ee7b7" />
+        <rect x="563" y="172" width="27.5" height="16" fill="#fcd34d" />
+        <rect x="590.5" y="172" width="13.75" height="16" fill="#c4b5fd" stroke="#6b46c1" stroke-width="1" />
+        <text x="626" y="184" font-size="11" fill="#374151">15/16 = 0.938</text>
+
+        <!-- Limit bar -->
+        <text x="390" y="210" font-size="11.5" font-weight="700" text-anchor="end" fill="#c53030">lim Sₙ</text>
+        <rect x="398" y="198" width="220" height="16" fill="#2f855a" stroke="#14532d" stroke-width="1.4" />
+        <text x="508" y="210" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">Sₙ = 1 - (1/2)ⁿ → 1</text>
+        <text x="626" y="210" font-size="11.5" font-weight="700" fill="#2f855a">= 1</text>
+
+        <!-- Formula card -->
+        <rect x="352" y="226" width="332" height="54" rx="6" fill="#eff6ff" stroke="#2b6cb0" stroke-width="1.3" />
+        <text x="518" y="247" font-size="11.5" text-anchor="middle" fill="#1e3a8a">
+          첫째항 <tspan font-weight="700">a = 1/2</tspan>, 공비 <tspan font-weight="700">r = 1/2</tspan> (|r| &lt; 1 수렴!)
+        </text>
+        <text x="518" y="268" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2b6cb0">
+          ∑ (1/2)ⁿ = a / (1 - r) = (1/2) / (1 - 1/2) = 1
+        </text>
+      </svg>
+      <div class="caption">단위 정사각형을 절반씩 분할하여 \(\sum_{n=1}^{\infty} \frac{1}{2^n} = 1\)임을 보이는 시각 증명. 남은 빈 영역 \(\frac{1}{2^n}\)이 \(0\)으로 수렴하면서 넓이 \(1\)을 정확히 채운다.</div>
+    </div>
+
+    <h2>등비급수의 활용 — 순환소수의 분수화와 닮음 도형 프랙탈 분리 전략!</h2>
+
+    <h3>활용 ① 순환소수를 분수로 고치기 (중2 공식의 엄밀한 정당화)</h3>
+    <p>
+      중학교 2학년 때 \(x = 0.\dot{2}\dot{7}\)에 \(100x - x = 27 \Rightarrow x = \frac{27}{99}\)로 풀었던 방정식 기법은, 사실 순환소수를 <strong>무한 등비급수의 합</strong>으로 해석할 때 비로소 논리적으로 완벽히 정당화됩니다!
+    </p>
+    <ul>
+      <li><strong>순순환소수</strong>: \(0.\dot{2}\dot{7} = 0.27 + 0.0027 + 0.000027 + \cdots\) → 첫째항 \(a = \frac{27}{100}\), 공비 \(r = \frac{1}{100}\)이므로
+        $$ 0.\dot{2}\dot{7} = \frac{\frac{27}{100}}{1 - \frac{1}{100}} = \frac{27}{99} = \frac{3}{11} $$
+      </li>
+      <li><strong>혼순환소수 (비순환 부분 분리 필수!)</strong>: \(1.2\dot{3}\dot{4} = 1.2 + (0.034 + 0.00034 + 0.0000034 + \cdots)\)
+        → 앞의 \(1.2 = \frac{12}{10}\)는 따로 두고, 순환마디 부분만 \(a = \frac{34}{1000},\; r = \frac{1}{100}\)의 등비급수로 합산한다:
+        $$ 1.2\dot{3}\dot{4} = \frac{12}{10} + \frac{\frac{34}{1000}}{1 - \frac{1}{100}} = \frac{12}{10} + \frac{34}{990} = \frac{1188 + 34}{990} = \frac{1222}{990} = \frac{611}{495} $$
+      </li>
+      <li><strong>보너스 통찰 (\(0.\dot{9} = 1\)의 완벽 증명)</strong>:
+        \(0.\dot{9} = \frac{9}{10} + \frac{9}{100} + \frac{9}{1000} + \cdots = \frac{\frac{9}{10}}{1 - \frac{1}{10}} = \frac{9/10}{9/10} = \mathbf{1}\)!
+        \(0.\dot{9}\)는 "\(1\)에 가까운 수"가 아니라, 부분합 \(1 - 10^{-n}\)의 극한으로 정의된 <strong>실수 \(1\) 그 자체</strong>입니다!
+      </li>
+    </ul>
+
+    <h3>활용 ② 닮음 도형 프랙탈의 길이 · 넓이 합 — 첫째항 \(a_1\)과 공비 \(r\) 완전 분리 전략!</h3>
+    <p>
+      무한히 반복되는 닮음 도형(프랙탈)에서 색칠된 넓이 합이나 선분 길이 합을 구할 때, 두 번째 도형의 넓이 \(a_2\)를 처음부터 끝까지 생으로 계산하려 들면 계산량이 폭발하고 실수가 속출합니다.
+      모든 도형 등비급수 문제를 1분 안에 100% 정확히 풀어내는 정석 비법은 <strong>첫째항 \(a_1\)과 공비 \(r\)을 완전히 분리해서 구하는 4단계 전략</strong>입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>닮음 도형 프랙탈 등비급수 4단계 필승 전략 (첫째항 \(a_1\) · 공비 \(r\) 완전 분리!)</strong>
+      <ol>
+        <li><strong>1단계 · 첫째항 \(a_1\) 독립 계산</strong>: 오직 첫 번째 단계 그림(\(R_1\))의 길이 또는 넓이만 깔끔히 구한다. (공비와 절대 섞지 말 것!)</li>
+        <li><strong>2단계 · 길이 닮음비 \(k\) 추출</strong>: \(R_1\)과 \(R_2\)에서 대응하는 <strong>가장 쉬운 대표 선분 1쌍</strong>(바깥 틀의 한 변, 지름, 높이, 반지름 등)의 길이비 \(1 : k\)를 구한다! <em>(넓이를 직접 계산하지 말고 닮음 틀의 변의 비만 찾아라!)</em></li>
+        <li><strong>3단계 · 차원비 × 개수비 = 진짜 공비 \(r\) 조립</strong>: \(R_1 \to R_2\)로 갈 때 도형 개수가 \(m\)배로 늘어난다면:
+          $$ \text{길이 합 공비: } r = m \cdot k, \qquad \mathbf{\text{넓이 합 공비: } r = m \cdot k^2}, \qquad \text{부피 합 공비: } r = m \cdot k^3 $$
+          <em>(반드시 \(0 &lt; r &lt; 1\)인지 검산! \(r \ge 1\)이 나왔다면 닮음비나 개수비를 잘못 찾은 것!)</em>
+        </li>
+        <li><strong>4단계 · 공식 대입</strong>: \(\sum_{n=1}^{\infty} a_n = \dfrac{a_1}{1 - r}\).</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>프랙탈 등비급수 3대 감점 함정 경보!</strong>
+      <ul>
+        <li><strong>함정 ① 넓이 합인데 \(k\)를 제곱하지 않음</strong>: 길이 닮음비가 \(k = \frac{1}{2}\)이면 넓이비는 \(\left(\frac{1}{2}\right)^2 = \frac{1}{4}\)입니다! "넓이 = 제곱!"을 반드시 체크하세요.</li>
+        <li><strong>함정 ② 개수비 \(m\) 누락</strong>: 매 단계에서 도형이 \(2\)배, \(3\)배씩 새로 쪼개져 생기는 분기형 프랙탈에서는 반드시 개수비 \(m\)을 곱해 <strong>\(r = m \cdot k^2\)</strong>으로 구해야 합니다!</li>
+        <li><strong>함정 ③ \(a_1\) 안의 도형 개수와 개수비 \(m\) 혼동</strong>: 첫 번째 그림 \(R_1\)에 색칠된 삼각형이 이미 \(2\)개 들어 있고, \(R_2\)에 \(4\)개, \(R_3\)에 \(8\)개가 생긴다면?
+          → 첫째항 \(a_1\)은 <strong>\(R_1\)의 \(2\)개 합</strong>이고, 개수비 \(m\)은 \(2 \to 4 \to 8\)로 늘어난 배율인 <strong>\(m = 2\)</strong>입니다! (만약 \(R_1\)에 \(2\)개, \(R_2\)에도 \(2\)개라면 개수비는 \(m = 1\)!)</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 750 328" width="750" height="328" role="img" aria-label="단순 축소형 내접 정사각형(m=1)과 분기 증가형 시어핀스키 삼각형(m=3) 프랙탈 등비급수 비교 도식">
+        <rect x="0" y="0" width="750" height="328" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">닮음 도형 프랙탈 등비급수 2대 유형: 단순 축소형(m = 1) vs 분기 증가형(m = 3)</text>
+
+        <!-- LEFT PANEL: Inscribed midpoint squares (m=1, k=1/√2, r=1/2) -->
+        <rect x="16" y="38" width="350" height="274" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="191" y="59" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2b6cb0">유형 A · 단순 축소형 (개수비 m = 1)</text>
+        <text x="191" y="75" font-size="11" text-anchor="middle" fill="#4b5563">각 변의 중점을 연결해 만든 내접 정사각형 열</text>
+
+        <!-- Center (191, 166), half-side = 76 (side 152): x=115..267, y=90..242 -->
+        <!-- Level 0 (R1) -->
+        <polygon points="115,90 267,90 267,242 115,242" fill="#dbeafe" stroke="#2b6cb0" stroke-width="2" />
+        <!-- Level 1 (R2) -->
+        <polygon points="191,90 267,166 191,242 115,166" fill="#d1fae5" stroke="#2f855a" stroke-width="1.8" />
+        <!-- Level 2 (R3) -->
+        <polygon points="153,128 229,128 229,204 153,204" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+        <!-- Level 3 (R4) -->
+        <polygon points="191,128 229,166 191,204 153,166" fill="#ede9fe" stroke="#6b46c1" stroke-width="1.4" />
+        <!-- Level 4 (R5) -->
+        <polygon points="172,147 210,147 210,185 172,185" fill="#fee2e2" stroke="#c53030" stroke-width="1.2" />
+
+        <!-- Midpoint dots & side labels -->
+        <circle cx="191" cy="90" r="3" fill="#2f855a" />
+        <circle cx="267" cy="166" r="3" fill="#2f855a" />
+        <circle cx="191" cy="242" r="3" fill="#2f855a" />
+        <circle cx="115" cy="166" r="3" fill="#2f855a" />
+        <text x="108" y="103" font-size="11" font-weight="700" text-anchor="end" fill="#2b6cb0">R₁ (변 1)</text>
+        <text x="274" y="128" font-size="11" font-weight="700" fill="#2f855a">R₂ (변 1/√2)</text>
+        <text x="191" y="170" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">···</text>
+
+        <!-- Left summary box -->
+        <rect x="30" y="254" width="322" height="48" rx="6" fill="#eff6ff" stroke="#2b6cb0" stroke-width="1.2" />
+        <text x="191" y="273" font-size="11" text-anchor="middle" fill="#1e3a8a">
+          길이비 <tspan font-weight="700">k = 1/√2</tspan>, 개수비 <tspan font-weight="700">m = 1</tspan>
+        </text>
+        <text x="191" y="292" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b6cb0">
+          넓이 공비 r = 1 × (1/√2)² = 1/2  ⇒  합 = a₁ / (1 - 1/2) = 2a₁
+        </text>
+
+        <!-- RIGHT PANEL: Sierpinski Triangle (m=3, k=1/2, r=3/4) -->
+        <rect x="384" y="38" width="350" height="274" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="559" y="59" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2f855a">유형 B · 분기 증가형 (개수비 m = 3)</text>
+        <text x="559" y="75" font-size="11" text-anchor="middle" fill="#4b5563">시어핀스키 삼각형: 매 단계 중앙 역삼각형 1 → 3 → 9개 제거</text>
+
+        <!-- Outer equilateral triangle: A(559, 86), B(473, 235), C(645, 235) [base=172, h=149] -->
+        <polygon points="559,86 473,235 645,235" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+
+        <!-- Step 1 (1 triangle, blue): midpoints (516, 160.5), (602, 160.5), (559, 235) -->
+        <polygon points="516,160.5 602,160.5 559,235" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1.5" />
+        <text x="559" y="191" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">R₁</text>
+
+        <!-- Step 2 (3 triangles, green) -->
+        <g fill="#6ee7b7" stroke="#2f855a" stroke-width="1.3">
+          <!-- Top: (559,86)-(516,160.5)-(602,160.5) -->
+          <polygon points="537.5,123.3 580.5,123.3 559,160.5" />
+          <!-- BL: (516,160.5)-(473,235)-(559,235) -->
+          <polygon points="494.5,197.8 537.5,197.8 516,235" />
+          <!-- BR: (602,160.5)-(559,235)-(645,235) -->
+          <polygon points="580.5,197.8 623.5,197.8 602,235" />
+        </g>
+        <text x="559" y="142" font-size="9.5" font-weight="700" text-anchor="middle" fill="#14532d">R₂</text>
+        <text x="516" y="216" font-size="9.5" font-weight="700" text-anchor="middle" fill="#14532d">R₂</text>
+        <text x="602" y="216" font-size="9.5" font-weight="700" text-anchor="middle" fill="#14532d">R₂</text>
+
+        <!-- Step 3 (9 tiny triangles, amber) -->
+        <g fill="#fcd34d" stroke="#b45309" stroke-width="0.9">
+          <!-- Inside Top -->
+          <polygon points="548.3,104.6 569.8,104.6 559,123.3" />
+          <polygon points="526.8,141.9 548.3,141.9 537.5,160.5" />
+          <polygon points="569.8,141.9 591.3,141.9 580.5,160.5" />
+          <!-- Inside BL -->
+          <polygon points="505.3,179.1 526.8,179.1 516,197.8" />
+          <polygon points="483.8,216.4 505.3,216.4 494.5,235" />
+          <polygon points="526.8,216.4 548.3,216.4 537.5,235" />
+          <!-- Inside BR -->
+          <polygon points="591.3,179.1 612.8,179.1 602,197.8" />
+          <polygon points="569.8,216.4 591.3,216.4 580.5,235" />
+          <polygon points="612.8,216.4 634.3,216.4 623.5,235" />
+        </g>
+
+        <!-- Legend on top corners of right panel -->
+        <text x="404" y="106" font-size="10.5" font-weight="700" fill="#2b6cb0">■ R₁ (1개)</text>
+        <text x="404" y="123" font-size="10.5" font-weight="700" fill="#2f855a">■ R₂ (3개)</text>
+        <text x="404" y="140" font-size="10.5" font-weight="700" fill="#b45309">■ R₃ (9개)</text>
+
+        <!-- Right summary box -->
+        <rect x="398" y="254" width="322" height="48" rx="6" fill="#ecfdf5" stroke="#2f855a" stroke-width="1.2" />
+        <text x="559" y="273" font-size="11" text-anchor="middle" fill="#14532d">
+          길이비 <tspan font-weight="700">k = 1/2</tspan>, 개수비 <tspan font-weight="700">m = 3</tspan> (매 단계 3배 복제!)
+        </text>
+        <text x="559" y="292" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">
+          넓이 공비 r = 3 × (1/2)² = 3/4  ⇒  제거 합 = (S/4)/(1 - 3/4) = S
+        </text>
+      </svg>
+      <div class="caption">닮음 도형 프랙탈 등비급수 2대 유형 비교. 단순 축소형(\(m = 1\))과 분기 증가형(\(m = 3\)) 모두 '첫째항 \(a_1\) 독립 계산 + 공비 \(r = m \cdot k^2\)' 공식 하나로 완벽히 해결된다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>프랙탈 등비급수 대표 유형별 첫째항 \(a_1\)과 공비 \(r\) 분리 요약표</caption>
+      <thead>
+        <tr>
+          <th>대표 프랙탈 문제 상황</th>
+          <th>구하는 양</th>
+          <th>길이 닮음비 \(k\)</th>
+          <th>개수비 \(m\)</th>
+          <th>공비 \(r\)</th>
+          <th>특이 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>정사각형 중점 연결 내접 정사각형 열</td>
+          <td>넓이 합 / 둘레 합</td>
+          <td>\(\dfrac{1}{\sqrt{2}}\)</td>
+          <td>\(1\)</td>
+          <td>넓이: \(\frac{1}{2}\)<br>둘레: \(\frac{1}{\sqrt{2}}\)</td>
+          <td>둘레 합은 \(k\) 그대로, 넓이 합은 \(k^2\)!</td>
+        </tr>
+        <tr>
+          <td>시어핀스키 삼각형 (중앙 역삼각형 반복 제거)</td>
+          <td>제거된 넓이 총합</td>
+          <td>\(\dfrac{1}{2}\)</td>
+          <td>\(3\)</td>
+          <td>\(3 \times \left(\frac{1}{2}\right)^2 = \dfrac{3}{4}\)</td>
+          <td>제거 총합 \(=\) 원래 넓이 \(S\) (남은 넓이 \(0\)!)</td>
+        </tr>
+        <tr>
+          <td>직각삼각형 안에 내접 정사각형 반복 채우기 (변 \(a, b\))</td>
+          <td>정사각형 넓이 합</td>
+          <td>\(k = \dfrac{b}{a+b}\) (또는 \(\frac{a}{a+b}\))</td>
+          <td>\(1\)</td>
+          <td>\(k^2\)</td>
+          <td>첫 정사각형 변 길이 \(x_1 = \frac{ab}{a+b}\)를 닮음 비례식으로 1줄 추출!</td>
+        </tr>
+        <tr>
+          <td>좌표평면에서 90° 회전하며 길이가 \(r\)배씩 줄어드는 점 \(P_n\)</td>
+          <td>극한 좌표 \((x, y)\)</td>
+          <td>\(r\) (단, 방향 2칸마다 반전!)</td>
+          <td>\(1\)</td>
+          <td>\(x\)좌표·\(y\)좌표 각각 <strong>\(-r^2\)</strong></td>
+          <td>\(x\)성분은 홀수 이동, \(y\)성분은 짝수 이동으로 분리!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 3-3 · 등비급수 3대 활용 (순환소수 · 분기형 프랙탈 넓이 · 좌표 수렴점)</strong>
+      <p><strong>[문제 A · 혼순환소수의 분수화]</strong> 등비급수를 이용하여 \(0.4\dot{1}\dot{5}\)를 기약분수로 나타내시오.</p>
+      <ul>
+        <li>비순환 부분 \(0.4 = \frac{4}{10}\)와 순환 부분 \(0.015 + 0.00015 + \cdots\)(\(a = \frac{15}{1000},\; r = \frac{1}{100}\))로 분리한다.</li>
+        <li>$$ 0.4\dot{1}\dot{5} = \frac{4}{10} + \frac{\frac{15}{1000}}{1 - \frac{1}{100}} = \frac{4}{10} + \frac{15}{990} = \frac{396 + 15}{990} = \frac{411}{990} = \mathbf{\frac{137}{330}} $$</li>
+      </ul>
+
+      <p><strong>[문제 B · 직사각형 안 분기형 프랙탈 넓이 합]</strong> 가로 길이가 \(4\), 세로 길이가 \(2\)인 직사각형 \(R_1\)의 왼쪽 절반 정사각형(변 \(2\))에 내접원을 색칠하고, 남은 오른쪽 정사각형(\(2 \times 2\))을 반으로 이등분하여 직사각형 \(R_1\)과 닮음인 \(2 \times 1\) 직사각형 \(2\)개를 만든 뒤 같은 시행을 한없이 반복할 때, 색칠된 모든 원의 넓이 합을 구하시오.</p>
+      <ol>
+        <li><strong>1단계 (첫째항 \(a_1\))</strong>: 한 변이 \(2\)인 정사각형의 내접원 반지름은 \(1\)이므로 \(a_1 = \pi \cdot 1^2 = \mathbf{\pi}\).</li>
+        <li><strong>2단계 (길이 닮음비 \(k\))</strong>: 첫 직사각형의 긴 변은 \(4\)이고, 오른쪽 정사각형(\(2 \times 2\))을 반으로 나눈 작은 직사각형의 규격은 \(2 \times 1\)(긴 변 \(2\))이다! 따라서 닮음비 \(k = \frac{2}{4} = \mathbf{\frac{1}{2}}\).</li>
+        <li><strong>3단계 (공비 \(r = m \cdot k^2\))</strong>: 작은 닮음 직사각형이 \(m = 2\)개 생기므로 \(r = 2 \times \left(\frac{1}{2}\right)^2 = \mathbf{\frac{1}{2}}\) (\(0 &lt; r &lt; 1\) 검산 OK!).</li>
+        <li><strong>4단계 (합 공식)</strong>: \(\sum_{n=1}^{\infty} a_n = \dfrac{\pi}{1 - \frac{1}{2}} = \mathbf{2\pi}\).</li>
+      </ol>
+
+      <p><strong>[문제 C · 나선형 좌표 수렴점]</strong> 원점 \(O\)에서 출발하여 오른쪽으로 \(1\), 위로 \(\frac{1}{2}\), 왼쪽으로 \(\frac{1}{4}\), 아래로 \(\frac{1}{8}\), 오른쪽으로 \(\frac{1}{16}, \dots\)씩 \(90^\circ\) 반시계 방향으로 꺾으며 이동하는 점 \(P_n\)이 한없이 가까워지는 점 \(P(x, y)\)의 좌표를 구하시오.</p>
+      <ul>
+        <li><strong>\(x\)좌표 분리 (가로 이동만 모으기)</strong>: \(+1 - \frac{1}{4} + \frac{1}{16} - \cdots\) → 첫째항 \(1\), 공비 \(-\frac{1}{4}\)!
+          $$ x = \frac{1}{1 - \left(-\frac{1}{4}\right)} = \frac{1}{\frac{5}{4}} = \mathbf{\frac{4}{5}} $$
+        </li>
+        <li><strong>\(y\)좌표 분리 (세로 이동만 모으기)</strong>: \(+\frac{1}{2} - \frac{1}{8} + \frac{1}{32} - \cdots\) → 첫째항 \(\frac{1}{2}\), 공비 \(-\frac{1}{4}\)!
+          $$ y = \frac{\frac{1}{2}}{1 - \left(-\frac{1}{4}\right)} = \frac{\frac{1}{2}}{\frac{5}{4}} = \mathbf{\frac{2}{5}} $$
+        </li>
+        <li>따라서 수렴점의 좌표는 \(\mathbf{P\left(\frac{4}{5},\; \frac{2}{5}\right)}\). <em>(주의: 공비가 음수 \(-\frac{1}{4}\)일 때 분모 \(1 - r = 1 - (-\frac{1}{4}) = \frac{5}{4}\) 부호 실수 주의!)</em></li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 등비수열 vs 등비급수 r = 1 대조, 0.999...=1 직관, 프랙탈 분리 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "등비수열 \(\{r^n\}\)은 \(r = 1\)일 때 \(1\)에 수렴했는데, 왜 등비급수 \(\sum r^n\)은 \(r = 1\)일 때 발산할까요?", "순환소수 \(0.\dot{9} = 0.9999\cdots\)는 \(1\)보다 아주 조금 작을까요, 아니면 \(1\)과 정확히 같은 수일까요?", "복잡한 프랙탈 도형에서 두 번째 도형(\(R_2\))의 넓이를 구하지 않고도 어떻게 무한 넓이 합을 정확히 계산할 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>등비수열과 등비급수의 수렴 조건(\(-1 &lt; r \le 1\) vs \(-1 &lt; r &lt; 1\)) 혼동</strong>: 단원 마감 직전에 반드시 <strong>두 조건을 나란히 묻는 쌍둥이 문항</strong>을 출제해 교정합니다. 특히 "\(r = 1\)은 수열에서는 \(1, 1, 1, \dots\) 제자리 걸음(수렴), 급수에서는 \(1 + 1 + 1 + \dots\) 끝없는 계단 오르기(발산)"라는 이미지를 심어 주세요. ② <strong>공비가 음수일 때 \(\frac{a}{1-r}\) 부호 실수</strong>: \(r = -\frac{1}{2}\)을 넣으며 \(\frac{a}{1 - 1/2}\)로 계산하는 실수가 잦습니다. 공비 자리에 항상 빈 괄호 \(\frac{a}{1 - (\phantom{r})}\)를 먼저 적게 하세요. ③ <strong>프랙탈에서 \(a_2\)를 생계산하다 시간 초과</strong>: 학생들에게 "도형 등비급수에서 <strong>\(a_2\)를 직접 계산하면 반칙!</strong> 오직 <code>① a₁만 구하기 → ② 바깥 큰 틀과 작은 틀의 변의 비 k 찾기 → ③ 개수비 m 곱해서 r = m·k²</code>만 써라"고 규칙을 걸어 주면 5분 걸리던 문제가 40초로 단축됩니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: ① 정사각형 색종이 \(1\)장을 교탁 앞에서 실제로 가위로 반(\(\frac{1}{2}\)), 또 반(\(\frac{1}{4}\)), 또 반(\(\frac{1}{8}\)) 잘라 칠판에 자석으로 붙여 나가면 "조각을 영원히 붙여도 원래 색종이 \(1\)장을 절대 넘지 못하고 정확히 빈틈이 \(0\)으로 사라진다"는 등비급수 수렴의 본질이 오감으로 체득됩니다. ② 프랙탈 판서에서는 큰 도형과 축소된 닮음 틀의 <strong>대응하는 한 변만 빨간색으로 칠해 길이비 \(k\)를 뽑아내는 장면</strong>을 집중 시연하세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 순환소수와 닮음비(\(1 : k^2\)), 고2 등비수열의 합이 한자리에 총집결하는 감동적인 통합 단원입니다. 후속으로 3단원 <strong>정적분과 급수의 합(\(\lim_{n\to\infty}\sum f(x_k)\Delta x = \int_a^b f(x)\,dx\))</strong>으로 이어지며, 물리학의 탄성 충돌 공의 총 이동 거리, 경제학의 승수 효과(\(\frac{1}{1 - c}\), 한계소비성향 \(c\))·화폐 승수(\(\frac{1}{r}\), 지급준비율 \(r\))와 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2028 수능 범위에서는 제외되었지만 이공계 진로 선택 내신에서는 <strong>도형 등비급수</strong>와 <strong>\(r^n\) 포함 함수의 연속성</strong>이 1등급 변별 문항으로 반드시 출제됩니다. 수행평가로 학생 각자가 GeoGebra나 종이접기로 나만의 프랙탈(코흐 눈송이, 시어핀스키 카펫 등)을 설계하고 둘레 합(발산!)과 넓이 합(수렴!)의 역설을 비교하는 탐구 보고서를 진행하면 2022 개정 교육과정의 융합·탐구 역량을 탁월하게 평가할 수 있습니다.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>미적분Ⅱ · 1. 수열의 극한 전체 조망 · 이산 무한에서 연속 미적분으로의 도약</strong><br>
+      ① <strong>수열의 수렴과 발산</strong>에서 무한의 4가지 운명(수렴 · \(+\infty\) · \(-\infty\) · 진동)을 가르고, 수렴 전제 성질 · 부정형 변형 · 샌드위치 정리로 극한 계산의 토대를 세웠습니다.<br>
+      ② <strong>등비수열의 극한</strong>에서 \(|r| = 1\)을 경계로 한 4구간 분류와 \(a = 0\) 조건을 정복하고, \(r^n\) 포함 극한 함수 \(f(x)\)를 미적분Ⅰ의 연속성 이론과 하나로 연결했습니다.<br>
+      ③ <strong>급수와 등비급수</strong>에서 무한합을 '부분합 \(S_n\)의 극한'으로 엄밀히 정의하고, 조화급수의 발산으로 필요조건(\(\sum a_n\) 수렴 \(\Rightarrow \lim a_n = 0\))의 일방향성을 깨달았으며, 등비급수 \(\frac{a}{1-r}\;(|r|&lt;1)\)로 순환소수와 프랙탈 도형의 무한합까지 완결했습니다.<br>
+      이 '무한히 쪼개고 무한히 더하는 극한 사고'는 곧바로 <strong>2. 미분법</strong>(지수·로그·삼각함수의 극한과 도함수)과 <strong>3. 적분법</strong>(구분구적법 · 정적분과 급수의 합)의 핵심 엔진이 됩니다.
+    </div>
+  </article>
+</body>
+
+</html>

@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 공통수학2, 도형의 방정식, 평면좌표, 두 점 사이의 거리, 파푸스 중선정리, 내분점, 외분점 삭제, 무게중심, 직선의 방정식, 수직 조건, 점과 직선 사이의 거리, 원의 방정식, 아폴로니오스의 원, 원의 접선, 도형의 이동, 평행이동, 대칭이동, 최단거리, 2022 개정 교육과정, iseohyun">
+  <meta keywords="고등수학, 공통수학2, 도형의 방정식, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>1. 도형의 방정식: 공통수학2 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .badge-2022 {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.78em;
+      font-weight: 700;
+      border: 1px solid rgba(197, 48, 48, 0.45);
+      background-color: rgba(197, 48, 48, 0.10);
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .badge-ext {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.78em;
+      font-weight: 700;
+      border: 1px solid rgba(183, 121, 31, 0.45);
+      background-color: rgba(183, 121, 31, 0.12);
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <div class="prereq-title">2022 개정 교육과정 안내 · 고등학교 공통과목 「공통수학2」 · Ⅰ. 도형의 방정식</div>
+      <ul>
+        <li><strong>교과 편제 및 성취기준</strong>: 2022 개정 교육과정 고등학교 1학년 <strong>공통수학2 · 1단원 도형의 방정식</strong> (<var>10공수2-01-01</var> ~ <var>10공수2-01-07</var>, 총 7개 성취기준).</li>
+        <li><strong>2022 개정 핵심 개편 포인트</strong>:
+          ① 기존 2015 개정 '수학(상)' 3단원에 있던 단원이 <strong>'공통수학2' 1단원으로 이동</strong>하여 2학기 첫 단원으로 자리 잡았다.
+          ② 학습 부담 경감과 개념 본질 집중을 위해 <strong>선분의 외분점 공식이 교육과정에서 공식 삭제</strong>되었다. (내분점·중점·무게중심 중심으로 지도하며, 기존 기출 문제의 외분 표현은 내분점으로 재해석하여 다룬다.)</li>
+        <li><strong>2028학년도 수능 출제 범위</strong>: 공통수학2는 2028 수능 수학 영역(대수·미적분Ⅰ·확률과 통계)의 <strong>간접 출제 필수 기반</strong>이다. 지수·로그·삼각함수의 평행·대칭이동, 미분에서의 접선과 거리, 정적분의 대칭성 해석, 진로선택 '기하'의 이차곡선·공간좌표까지 전 영역의 언어 역할을 수행한다.</li>
+        <li><strong>선수 단원 연계</strong>: 중2 피타고라스 정리·삼각형 닮음·일차함수, 중3 제곱근·이차방정식(완전제곱식·판별식)·이차함수 평행이동·원의 현과 접선 성질, 공통수학1 다항식의 항등식·이차함수와 직선의 위치 관계.</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교까지의 기하학이 자와 컴퍼스, 합동·닮음·보조선을 이용해 도형의 성질을 추론하는 <strong>논증기하(유클리드 기하)</strong>였다면,
+      고등학교 <strong>도형의 방정식</strong>은 르네 데카르트(René Descartes)가 열어젖힌 <strong>해석기하(Analytic Geometry)</strong>의 세계입니다.
+      평면 위에 \(x\)축과 \(y\)축이라는 좌표의 격자를 깔아 놓는 순간, <strong>점</strong>은 순서쌍 \((x, y)\)가 되고, <strong>도형</strong>은 점들이 만족하는 방정식 \(f(x, y) = 0\)으로 번역됩니다.
+    </p>
+    <p>
+      이 번역이 가져오는 혁명적 힘은 명확합니다. 까다로운 보조선을 떠올리지 못해 막히던 기하 문제를 <strong>연립방정식·판별식·완전제곱식·항등식</strong>이라는 대수적 도구로 계산해 풀 수 있게 되고,
+      반대로 복잡해 보이는 대수 부등식이나 최댓값·최솟값 문제를 <strong>두 점 사이의 거리, 직선의 기울기, 원의 반지름, 빛의 반사</strong> 같은 생생한 그림으로 단번에 꿰뚫어 볼 수 있게 됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 공통수학2 · Ⅰ. 도형의 방정식 전체 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 원리</th>
+          <th>2022 개정 변화 &amp; 후속 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 평면좌표</strong></td>
+          <td><var>10공수2-01-01</var></td>
+          <td>두 점 사이의 거리(피타고라스 연결), 파푸스 중선정리 좌표 증명, 선분의 내분점과 중점, 삼각형의 무게중심</td>
+          <td><span class="badge-2022">개정 핵심</span> <strong>외분점 공식 삭제</strong><br>후속: 기하(평면벡터 내분점, 공간좌표 거리·내분점)</td>
+        </tr>
+        <tr>
+          <td><strong>2. 직선의 방정식</strong></td>
+          <td><var>10공수2-01-02</var><br><var>10공수2-01-03</var></td>
+          <td>직선의 4가지 표현(점-기울기·두 점·절편형·일반형), 평행·일치·수직 조건(\(mm'=-1\)), 정점을 지나는 직선(\(k\) 항등식), 점과 직선 사이의 거리</td>
+          <td>직선의 일반형 \(ax+by+c=0\)으로 수직선까지 통합<br>후속: 미적분Ⅰ(접선·법선), 기하(직선의 방향·법선벡터)</td>
+        </tr>
+        <tr>
+          <td><strong>3. 원의 방정식</strong></td>
+          <td><var>10공수2-01-04</var><br><var>10공수2-01-05</var></td>
+          <td>원의 표준형·일반형(\(A^2+B^2-4C &gt; 0\)), 축에 접하는 원, 아폴로니오스의 원(심화), 원과 직선의 위치 관계(\(d\) vs \(r\)), 원의 접선 3유형</td>
+          <td>기하적 판정(\(d\) vs \(r\))과 대수적 판정(\(D\))의 비교<br>후속: 대수(삼각함수 단위원), 기하(이차곡선·구의 방정식)</td>
+        </tr>
+        <tr>
+          <td><strong>4. 도형의 이동</strong></td>
+          <td><var>10공수2-01-06</var><br><var>10공수2-01-07</var></td>
+          <td>점의 평행이동 vs 도형의 평행이동(부호 반전 증명), 5대 대칭이동과 점·직선 대칭, 대칭이동 활용 최단거리(빛의 반사 원리)</td>
+          <td>실생활 연결·탐구 강조<br>후속: 공통수학2(유리·무리함수 이동), 대수(지수·로그·삼각함수 그래프 이동·대칭), 미적분Ⅰ(우함수·기함수 정적분)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1. 평면좌표 -->
+    <!-- ===================================================================== -->
+    <h1>평면좌표</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수2-01-01</var></div>
+      <ul>
+        <li><strong>중1 절댓값과 수직선</strong>: 수직선 위에서 두 수의 차의 절댓값 \(|a - b|\)는 두 점 사이의 거리와 같으며 항상 \(0\) 이상이다.</li>
+        <li><strong>중2 피타고라스 정리와 닮음</strong>: 직각삼각형에서 빗변 길이 \(c = \sqrt{a^2 + b^2}\); 평행선 사이에 선분을 그으면 대응변의 길이 비가 보존된다; 삼각형의 세 중선은 한 점(무게중심)에서 만나고 각 중선을 꼭짓점으로부터 \(2:1\)로 나눈다.</li>
+        <li><strong>중3 제곱근과 이차함수 최솟값</strong>: \(\sqrt{A^2} = |A|\), 그리고 \(y = a(x-p)^2 + q\) (\(a &gt; 0\))는 \(x = p\)에서 최솟값 \(q\)를 갖는다.</li>
+      </ul>
+    </div>
+
+    <h2>두 점 사이의 거리 — 피타고라스 정리의 좌표 번역</h2>
+    <p>
+      가장 먼저 해결해야 할 질문은 "좌표만 알고 있을 때 두 점 사이의 거리를 어떻게 계산할 것인가?"입니다.
+      1차원 수직선 위의 두 점 \(A(x_1)\), \(B(x_2)\) 사이의 거리 \(\overline{AB}\)는 어느 점이 오른쪽에 있는지 모르더라도 절댓값을 씌워 한 번에 나타낼 수 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>두 점 사이의 거리 공식</strong>
+      <ul>
+        <li><strong>수직선 위의 두 점</strong> \(A(x_1)\), \(B(x_2)\) 사이의 거리:
+          $$ \overline{AB} = |x_2 - x_1| = \sqrt{(x_2 - x_1)^2} $$
+        </li>
+        <li><strong>좌표평면 위의 두 점</strong> \(A(x_1, y_1)\), \(B(x_2, y_2)\) 사이의 거리:
+          $$ \overline{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} $$
+        </li>
+        <li><strong>특수 경우 — 원점 \(O(0, 0)\)과 점 \(A(x_1, y_1)\) 사이의 거리</strong>:
+          $$ \overline{OA} = \sqrt{x_1^2 + y_1^2} $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 · 좌표평면 위 두 점 사이의 거리</strong>
+      좌표평면 위의 두 점 \(A(x_1, y_1)\), \(B(x_2, y_2)\)에 대하여 점 \(A\)를 지나고 \(x\)축에 평행한 직선과 점 \(B\)를 지나고 \(y\)축에 평행한 직선의 교점을 \(C(x_2, y_1)\)이라 하자.
+      <ol>
+        <li><strong>\(x_1 \neq x_2\)이고 \(y_1 \neq y_2\)일 때</strong>: \(\triangle ABC\)는 \(\angle C = 90^\circ\)인 직각삼각형이며,
+          $$ \overline{AC} = |x_2 - x_1|, \qquad \overline{BC} = |y_2 - y_1| $$
+          피타고라스 정리에 의해 \(\overline{AB}^2 = \overline{AC}^2 + \overline{BC}^2 = |x_2 - x_1|^2 + |y_2 - y_1|^2 = (x_2 - x_1)^2 + (y_2 - y_1)^2\)이므로, \(\overline{AB} &gt; 0\)에서
+          $$ \overline{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} $$
+        </li>
+        <li><strong>\(x_1 = x_2\) 또는 \(y_1 = y_2\)일 때</strong>: 두 점이 축에 평행한 직선 위에 놓여 \(\overline{AB} = |y_2 - y_1| = \sqrt{0^2 + (y_2-y_1)^2}\) 또는 \(\overline{AB} = |x_2 - x_1| = \sqrt{(x_2-x_1)^2 + 0^2}\)이므로 위 공식은 <strong>모든 경우 예외 없이 성립</strong>한다. \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <p>
+      이 공식을 거꾸로 읽는 눈이 고난도 문제의 핵심입니다.
+      예를 들어 식 \(\sqrt{(x - 2)^2 + (y + 1)^2} + \sqrt{(x - 5)^2 + (y - 3)^2}\)을 보면 무작정 제곱할 것이 아니라,
+      <strong>"동점 \(P(x, y)\)에서 두 정점 \(A(2, -1)\), \(B(5, 3)\)까지의 거리의 합 \(\overline{PA} + \overline{PB}\)"</strong>로 기하적 번역을 해야 합니다.
+      삼각부등식에 의해 \(\overline{PA} + \overline{PB} \ge \overline{AB} = \sqrt{(5-2)^2 + (3-(-1))^2} = 5\)로 3초 만에 최솟값을 얻게 됩니다.
+    </p>
+
+    <h2>파푸스(Pappus)의 중선정리 — 좌표계 설정의 위력</h2>
+    <p>
+      해석기하가 논증기하보다 얼마나 강력한지 보여 주는 교과서 최고의 명장면이 바로 <strong>파푸스의 중선정리(Apollonius's Theorem)</strong> 증명입니다.
+      중학교 방식대로 수선의 발을 내려 피타고라스 정리를 두 번 연립하는 대신, <strong>삼각형의 밑변 \(BC\)를 \(x\)축에 올려놓고 중점 \(M\)을 원점 \(O(0, 0)\)에 맞추기만 하면</strong> 증명이 순식간에 끝납니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>파푸스(Pappus)의 중선정리</strong>
+      \(\triangle ABC\)에서 변 \(BC\)의 중점을 \(M\)이라 할 때, 다음 등식이 항상 성립한다.
+      $$ \overline{AB}^2 + \overline{AC}^2 = 2\left(\overline{AM}^2 + \overline{BM}^2\right) $$
+    </div>
+
+    <div class="proof-box">
+      <strong>좌표 증명 · 파푸스의 중선정리</strong>
+      직선 \(BC\)를 \(x\)축, 변 \(BC\)의 중점 \(M\)을 원점 \(O(0, 0)\)으로 잡는 좌표평면을 설정하자.
+      그러면 세 꼭짓점과 중점의 좌표를 다음과 같이 가장 대칭적으로 둘 수 있다.
+      $$ M(0, 0), \qquad B(-c, 0), \qquad C(c, 0) \; (c &gt; 0), \qquad A(a, b) $$
+      이제 좌변과 우변을 두 점 사이의 거리 공식으로 각각 계산한다.
+      <ol>
+        <li><strong>좌변 계산</strong>:
+          $$ \overline{AB}^2 + \overline{AC}^2 = \left\{(a + c)^2 + b^2\right\} + \left\{(a - c)^2 + b^2\right\} $$
+          전개하면 교차항 \(+2ac\)와 \(-2ac\)가 정확히 상쇄되어:
+          $$ \overline{AB}^2 + \overline{AC}^2 = (a^2 + 2ac + c^2 + b^2) + (a^2 - 2ac + c^2 + b^2) = 2(a^2 + b^2 + c^2) $$
+        </li>
+        <li><strong>우변 계산</strong>: \(\overline{AM}^2 = a^2 + b^2\), \(\overline{BM}^2 = c^2\)이므로
+          $$ 2\left(\overline{AM}^2 + \overline{BM}^2\right) = 2(a^2 + b^2 + c^2) $$
+        </li>
+        <li>좌변과 우변이 완벽히 일치하므로 \(\overline{AB}^2 + \overline{AC}^2 = 2(\overline{AM}^2 + \overline{BM}^2)\)이 성립한다. \(\blacksquare\)</li>
+      </ol>
+      <em>해석기하의 전략 교훈:</em> 도형을 좌표평면에 올릴 때는 <strong>대칭축을 좌표축에, 중점이나 직각 꼭짓점을 원점에</strong> 두어 0이 되는 좌표를 최대화하라!
+    </div>
+
+    <h2>선분의 내분점과 중점</h2>
+    <p>
+      선분 \(AB\) 위의 한 점 \(P\)에 대하여 \(\overline{AP} : \overline{PB} = m : n\) (\(m &gt; 0,\; n &gt; 0\))일 때,
+      점 \(P\)는 선분 \(AB\)를 <strong>\(m : n\)으로 내분한다</strong>고 하고, 점 \(P\)를 <strong>내분점</strong>이라 합니다.
+      핵심은 2차원 평면의 내분 문제를 <strong>\(x\)축 그림자와 \(y\)축 그림자로 쪼개어 두 개의 1차원 내분 문제로 환원</strong>하는 데 있습니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="좌표평면 위 선분의 내분점 비례와 직각삼각형 닮음 유도 시각화">
+        <rect x="0" y="0" width="680" height="300" rx="6" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">선분 AB를 m : n으로 내분하는 점 P — 평행선 닮음으로 x좌표·y좌표 분리 유도</text>
+
+        <!-- Axes -->
+        <line x1="65" y1="240" x2="645" y2="240" stroke="#334155" stroke-width="1.8" />
+        <polygon points="645,240 636,235 636,245" fill="#334155" />
+        <text x="652" y="244" font-size="13" font-style="italic" font-weight="700" fill="#334155">x</text>
+
+        <line x1="95" y1="268" x2="95" y2="42" stroke="#334155" stroke-width="1.8" />
+        <polygon points="95,42 90,51 100,51" fill="#334155" />
+        <text x="82" y="48" font-size="13" font-style="italic" font-weight="700" fill="#334155">y</text>
+        <text x="80" y="256" font-size="12" font-weight="700" fill="#334155">O</text>
+
+        <!-- Similar right triangles shading -->
+        <polygon points="175,198 415,198 415,118" fill="rgba(43,108,176,0.10)" />
+        <polygon points="415,118 535,118 535,78" fill="rgba(197,48,48,0.10)" />
+
+        <!-- Dashed projection lines to x-axis -->
+        <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3">
+          <line x1="175" y1="198" x2="175" y2="240" />
+          <line x1="415" y1="118" x2="415" y2="240" />
+          <line x1="535" y1="78" x2="535" y2="240" />
+          <!-- Dashed projection lines to y-axis -->
+          <line x1="95" y1="198" x2="175" y2="198" />
+          <line x1="95" y1="118" x2="415" y2="118" />
+          <line x1="95" y1="78" x2="535" y2="78" />
+        </g>
+
+        <!-- Triangle legs -->
+        <line x1="175" y1="198" x2="415" y2="198" stroke="#2b6cb0" stroke-width="1.5" />
+        <line x1="415" y1="198" x2="415" y2="118" stroke="#2b6cb0" stroke-width="1.5" />
+        <line x1="415" y1="118" x2="535" y2="118" stroke="#c53030" stroke-width="1.5" />
+        <line x1="535" y1="118" x2="535" y2="78" stroke="#c53030" stroke-width="1.5" />
+
+        <!-- Right angle symbols -->
+        <polyline points="405,198 405,188 415,188" fill="none" stroke="#2b6cb0" stroke-width="1.2" />
+        <polyline points="525,118 525,108 535,108" fill="none" stroke="#c53030" stroke-width="1.2" />
+
+        <!-- Main segment AB split at P -->
+        <line x1="175" y1="198" x2="415" y2="118" stroke="#2b6cb0" stroke-width="3" />
+        <line x1="415" y1="118" x2="535" y2="78" stroke="#c53030" stroke-width="3" />
+
+        <!-- Ratio badges on AP and PB -->
+        <rect x="278" y="133" width="26" height="20" rx="10" fill="#2b6cb0" />
+        <text x="291" y="147" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">m</text>
+
+        <rect x="462" y="75" width="26" height="20" rx="10" fill="#c53030" />
+        <text x="475" y="89" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">n</text>
+
+        <!-- Points A, P, B -->
+        <circle cx="175" cy="198" r="5" fill="#1e293b" />
+        <text x="167" y="186" font-size="12.5" font-weight="700" text-anchor="end" fill="#1e293b">A(x₁, y₁)</text>
+
+        <circle cx="415" cy="118" r="5.5" fill="#2f855a" stroke="#ffffff" stroke-width="1.5" />
+        <text x="405" y="106" font-size="13" font-weight="700" text-anchor="end" fill="#2f855a">P(x, y)</text>
+
+        <circle cx="535" cy="78" r="5" fill="#1e293b" />
+        <text x="546" y="74" font-size="12.5" font-weight="700" fill="#1e293b">B(x₂, y₂)</text>
+
+        <!-- Triangle vertex labels -->
+        <text x="422" y="211" font-size="11.5" fill="#2b6cb0">C</text>
+        <text x="543" y="128" font-size="11.5" fill="#c53030">D</text>
+
+        <!-- Axis labels -->
+        <text x="175" y="257" font-size="12" text-anchor="middle" fill="#1e293b">x₁</text>
+        <text x="415" y="257" font-size="12" font-weight="700" text-anchor="middle" fill="#2f855a">x</text>
+        <text x="535" y="257" font-size="12" text-anchor="middle" fill="#1e293b">x₂</text>
+
+        <text x="86" y="202" font-size="12" text-anchor="end" fill="#1e293b">y₁</text>
+        <text x="86" y="122" font-size="12" font-weight="700" text-anchor="end" fill="#2f855a">y</text>
+        <text x="86" y="82" font-size="12" text-anchor="end" fill="#1e293b">y₂</text>
+
+        <!-- Ratio braces along x-axis -->
+        <path d="M 178 266 Q 295 282 412 266" fill="none" stroke="#2b6cb0" stroke-width="1.5" />
+        <text x="295" y="289" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b6cb0">x - x₁ (비 m)</text>
+
+        <path d="M 418 266 Q 475 282 532 266" fill="none" stroke="#c53030" stroke-width="1.5" />
+        <text x="475" y="289" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">x₂ - x (비 n)</text>
+
+        <!-- Formula card on top-left -->
+        <rect x="112" y="42" width="248" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="124" y="61" font-size="12" fill="#1e293b"><tspan font-weight="700" fill="#2b6cb0">△APC ∽ △PBD</tspan> (AA 닮음)</text>
+        <text x="124" y="81" font-size="12" fill="#334155">(x - x₁) : (x₂ - x) = m : n</text>
+        <text x="124" y="102" font-size="12.5" fill="#2f855a"><tspan font-weight="700">⇒ x = (mx₂ + nx₁) / (m + n)</tspan></text>
+      </svg>
+      <div class="caption">좌표평면 위 내분점 유도 원리: 두 직각삼각형 △APC와 △PBD의 AA 닮음에 의해 x좌표와 y좌표가 각각 독립적으로 m : n 내분된다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>선분의 내분점과 중점 공식</strong>
+      좌표평면 위의 두 점 \(A(x_1, y_1)\), \(B(x_2, y_2)\)를 잇는 선분 \(AB\)를 \(m : n\) (\(m &gt; 0, n &gt; 0\))으로 내분하는 점 \(P\)의 좌표는
+      $$ P\left(\frac{mx_2 + nx_1}{m + n},\; \frac{my_2 + ny_1}{m + n}\right) $$
+      특히 \(m = n = 1\)일 때 선분 \(AB\)의 <strong>중점 \(M\)</strong>의 좌표는 두 좌표의 산술평균과 같다.
+      $$ M\left(\frac{x_1 + x_2}{2},\; \frac{y_1 + y_2}{2}\right) $$
+      <em>크로스(×) 곱셈 기억법:</em> <code>m : n</code> 아래에 <code>A(x₁, y₁)  B(x₂, y₂)</code>를 나란히 적고 <strong>대각선으로 엇갈려 곱한다</strong>(\(m\)은 먼 쪽 점 \(B\)에, \(n\)은 먼 쪽 점 \(A\)에 곱함)!
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 · 선분의 내분점 공식</strong>
+      <ol>
+        <li><strong>수직선(\(x\)좌표) 유도</strong>: \(x_1 &lt; x_2\)라 하면 내분점 \(P(x)\)는 \(x_1 &lt; x &lt; x_2\)이므로 \(\overline{AP} = x - x_1\), \(\overline{PB} = x_2 - x\)이다.
+          비례식 \((x - x_1) : (x_2 - x) = m : n\)에서 내항의 곱 = 외항의 곱을 쓰면
+          $$ n(x - x_1) = m(x_2 - x) \implies (m + n)x = mx_2 + nx_1 \implies x = \frac{mx_2 + nx_1}{m + n} $$
+          \(x_1 &gt; x_2\)일 때도 \((x_1 - x) : (x - x_2) = m : n\)에서 부호만 양변 반전되어 정확히 같은 식을 얻으며, \(x_1 = x_2\)일 때도 자명하게 성립한다.</li>
+        <li><strong>좌표평면 확장</strong>: 점 \(A, P, B\)에서 \(x\)축에 내린 수선의 발을 각각 \(A'(x_1, 0), P'(x, 0), B'(x_2, 0)\)이라 하면 평행선 사이의 선분 길이 비 성질(또는 직각삼각형 \(\triangle APC \sim \triangle PBD\))에 의해
+          $$ \overline{A'P'} : \overline{P'B'} = \overline{AP} : \overline{PB} = m : n $$
+          따라서 \(x = \frac{mx_2 + nx_1}{m + n}\)이고, 같은 논리로 \(y\)축에 수선의 발을 내리면 \(y = \frac{my_2 + ny_1}{m + n}\)을 얻는다. \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong><span class="badge-2022">2022 개정 핵심 변화</span> 선분의 '외분점 공식' 전면 삭제 안내!</strong>
+      <ul>
+        <li><strong>무엇이 달라졌는가?</strong>: 2015 개정 교육과정까지 필수 공식으로 암기하던 <strong>선분의 외분점 공식</strong> \(Q\left(\frac{mx_2 - nx_1}{m - n},\; \frac{my_2 - ny_1}{m - n}\right)\)이 2022 개정 공통수학2 성취기준(<var>10공수2-01-01</var>)에서 <strong>공식 삭제</strong>되었다. 2022 개정 교과서와 학교 정기고사에서는 오직 <strong>내분점·중점·무게중심</strong>을 중심으로 다룬다.</li>
+        <li><strong>기존 2015 기출·문제집을 풀 때 '외분점'이 나오면 어떻게 할까?</strong>: 별도의 외분점 공식을 외울 필요가 전혀 없다! <strong>수직선·직선 위 점의 위치 순서 그림을 그린 뒤 '내분점 관계'로 뒤집어 해석</strong>하면 100% 해결된다.
+          <br>예시: <em>"선분 \(AB\)를 \(3 : 1\)로 외분하는 점 \(Q\)"</em>는 연장선 위 \(B\) 바깥쪽에 놓여 \(\overline{AQ} : \overline{BQ} = 3 : 1\)이므로, <strong>"점 \(B\)가 선분 \(AQ\)를 \(2 : 1\)로 내분하는 점"</strong>과 완전히 같다!
+          따라서 \(\frac{2 \cdot x_Q + 1 \cdot x_A}{2 + 1} = x_B\)에서 \(x_Q = \frac{3x_B - x_A}{2}\)를 내분점 공식만으로 즉시 구할 수 있다.</li>
+      </ul>
+    </div>
+
+    <h2>삼각형의 무게중심 좌표 증명과 핵심 응용</h2>
+    <p>
+      중학교 2학년에서 배운 <strong>"삼각형의 무게중심 \(G\)는 각 중선을 꼭짓점으로부터 \(2 : 1\)로 내분한다"</strong>는 기하 성질에 방금 유도한 중점·내분점 공식을 얹으면,
+      놀랍도록 아름다운 대칭 공식이 탄생합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>삼각형의 무게중심 공식 및 핵심 성질</strong>
+      세 꼭짓점이 \(A(x_1, y_1)\), \(B(x_2, y_2)\), \(C(x_3, y_3)\)인 \(\triangle ABC\)의 무게중심 \(G\)의 좌표는 세 꼭짓점 좌표의 산술평균이다.
+      $$ G\left(\frac{x_1 + x_2 + x_3}{3},\; \frac{y_1 + y_2 + y_3}{3}\right) $$
+      <ul>
+        <li><strong>변의 내분 삼각형 성질</strong>: 세 변 \(AB, BC, CA\)를 각각 <strong>같은 비 \(m : n\)</strong>으로 내분하는 점 \(D, E, F\)로 만든 \(\triangle DEF\)의 무게중심은 원래 \(\triangle ABC\)의 무게중심 \(G\)와 <strong>항상 일치</strong>한다.</li>
+        <li><strong>거리 제곱의 합 최솟값 성질</strong>: 평면 위의 임의의 점 \(P(x, y)\)에 대하여 \(\overline{PA}^2 + \overline{PB}^2 + \overline{PC}^2\)의 값이 최소가 되는 점 \(P\)는 바로 \(\triangle ABC\)의 <strong>무게중심 \(G\)</strong>이다.</li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 ① · 삼각형 무게중심 공식 유도</strong>
+      변 \(BC\)의 중점을 \(M\)이라 하면 \(M\left(\frac{x_2 + x_3}{2},\; \frac{y_2 + y_3}{2}\right)\)이다.
+      무게중심 \(G\)는 중선 \(AM\)을 \(2 : 1\)로 내분하는 점이므로, 내분점 공식에 \(m=2, n=1\)을 대입하면
+      $$ x_G = \frac{2 \cdot \frac{x_2 + x_3}{2} + 1 \cdot x_1}{2 + 1} = \frac{x_1 + x_2 + x_3}{3}, \qquad y_G = \frac{2 \cdot \frac{y_2 + y_3}{2} + 1 \cdot y_1}{2 + 1} = \frac{y_1 + y_2 + y_3}{3} \quad \blacksquare $$
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 ② · \(\overline{PA}^2 + \overline{PB}^2 + \overline{PC}^2\)의 최솟값과 무게중심</strong>
+      \(P(x, y)\)라 두고 \(x\)에 대한 항만 먼저 모아 완전제곱식으로 정리해 보자.
+      $$ (x - x_1)^2 + (x - x_2)^2 + (x - x_3)^2 = 3x^2 - 2(x_1 + x_2 + x_3)x + (x_1^2 + x_2^2 + x_3^2) $$
+      $$ = 3\left(x - \frac{x_1 + x_2 + x_3}{3}\right)^2 + \text{(상수)} $$
+      \(y\)에 대한 항도 똑같이 \(3\left(y - \frac{y_1 + y_2 + y_3}{3}\right)^2 + \text{(상수)}\)로 정리된다.
+      실수의 제곱은 항상 \(0\) 이상이므로, 전체 합은
+      $$ x = \frac{x_1 + x_2 + x_3}{3}, \qquad y = \frac{y_1 + y_2 + y_3}{3} $$
+      즉 점 \(P\)가 <strong>무게중심 \(G\)일 때 최솟값</strong>을 갖는다. \(\blacksquare\)
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>평면좌표 필수 공식 및 도형 조건 번역표</caption>
+      <thead>
+        <tr>
+          <th>기하적 개념 / 조건</th>
+          <th>좌표(대수적) 공식 및 번역</th>
+          <th>실전 주의 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>두 점 사이 거리 \(\overline{AB}\)</td>
+          <td>\(\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}\)</td>
+          <td>거리의 합은 기하(직선), <strong>거리 제곱의 합</strong>은 완전제곱식(대수)!</td>
+        </tr>
+        <tr>
+          <td>파푸스 중선정리</td>
+          <td>\(\overline{AB}^2 + \overline{AC}^2 = 2(\overline{AM}^2 + \overline{BM}^2)\)</td>
+          <td>\(M\)이 변 \(BC\)의 <strong>중점</strong>일 때만 성립 (\(BM = CM\))</td>
+        </tr>
+        <tr>
+          <td>선분 \(AB\)의 \(m:n\) 내분점</td>
+          <td>\(\left(\frac{mx_2+nx_1}{m+n},\; \frac{my_2+ny_1}{m+n}\right)\)</td>
+          <td>선분 \(AB\)와 선분 \(BA\)는 시작점이 반대! <strong>순서(\(A \to B\)) 엄수</strong></td>
+        </tr>
+        <tr>
+          <td>삼각형의 무게중심 \(G\)</td>
+          <td>\(\left(\frac{x_1+x_2+x_3}{3},\; \frac{y_1+y_2+y_3}{3}\right)\)</td>
+          <td>\(n\)개의 점으로 확장해도 거리 제곱의 합 최소점은 평균 \(\left(\frac{\sum x_i}{n}, \frac{\sum y_i}{n}\right)\)</td>
+        </tr>
+        <tr>
+          <td>평행사변형 \(ABCD\) 꼭짓점</td>
+          <td>대각선 \(AC\)의 중점 \(=\) 대각선 \(BD\)의 중점<br>\(\iff x_A + x_C = x_B + x_D,\; y_A + y_C = y_B + y_D\)</td>
+          <td><strong>마름모</strong> 조건이 추가되면 이웃한 두 변의 길이 \(\overline{AB} = \overline{BC}\)까지 연립!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 두 점 사이의 거리와 삼각형의 모양 · 축 위의 점</strong>
+      <p>세 점 \(A(1, 4)\), \(B(-2, 1)\), \(C(3, 2)\)를 꼭짓점으로 하는 \(\triangle ABC\)는 어떤 삼각형인가? 또한 \(x\)축 위의 점 \(P(a, 0)\)에 대하여 \(\overline{PA}^2 + \overline{PC}^2\)이 최소가 되도록 하는 \(a\)의 값과 최솟값을 구하시오.</p>
+      <ol>
+        <li><strong>세 변의 제곱 계산</strong> (근호 없이 제곱으로 먼저 비교하면 훨씬 빠르다):
+          $$ \overline{AB}^2 = (-2-1)^2 + (1-4)^2 = 9 + 9 = 18 $$
+          $$ \overline{BC}^2 = (3-(-2))^2 + (2-1)^2 = 25 + 1 = 26 $$
+          $$ \overline{CA}^2 = (1-3)^2 + (4-2)^2 = 4 + 4 = 8 $$
+          가장 긴 변의 제곱 \(\overline{BC}^2 = 26\)이고 \(\overline{AB}^2 + \overline{CA}^2 = 18 + 8 = 26\)이므로, \(\triangle ABC\)는 <strong>\(\angle A = 90^\circ\)인 직각삼각형</strong>이다!</li>
+        <li><strong>\(\overline{PA}^2 + \overline{PC}^2\)의 최솟값</strong>: \(P(a, 0)\)에 대해
+          $$ \overline{PA}^2 + \overline{PC}^2 = \left\{(a-1)^2 + 16\right\} + \left\{(a-3)^2 + 4\right\} = 2a^2 - 8a + 30 = 2(a - 2)^2 + 22 $$
+          따라서 <strong>\(a = 2\)</strong>일 때 <strong>최솟값 \(22\)</strong>를 갖는다. <em>(참고: \(a = 2\)는 두 점 \(A, C\)의 중점 \((2, 3)\)을 \(x\)축에 내린 수선의 발과 일치한다 — 파푸스 중선정리로도 \(\overline{PA}^2+\overline{PC}^2 = 2(\overline{PM}^2 + \overline{AM}^2)\)에서 \(\overline{PM}\)이 최소일 때 \(P(2, 0)\)임을 즉시 확인!)</em></li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 선분의 내분점, 평행사변형, 무게중심 종합</strong>
+      <p>두 점 \(A(-3, 2)\), \(B(7, -3)\)에 대하여 다음을 구하시오. (1) 선분 \(AB\)를 \(2 : 3\)으로 내분하는 점 \(P\)의 좌표, (2) 네 점 \(A(-3, 2)\), \(B(7, -3)\), \(C(5, 6)\), \(D(a, b)\)가 이 순서대로 평행사변형 \(ABCD\)를 이룰 때 점 \(D\)의 좌표와 \(\triangle ABD\)의 무게중심 \(G\)의 좌표.</p>
+      <ol>
+        <li><strong>내분점 \(P\)</strong>: <code>2 : 3</code>을 <code>A(-3, 2)</code>와 <code>B(7, -3)</code>에 엇갈려(크로스) 곱하면
+          $$ x_P = \frac{2 \cdot 7 + 3 \cdot (-3)}{2 + 3} = \frac{14 - 9}{5} = 1, \qquad y_P = \frac{2 \cdot (-3) + 3 \cdot 2}{2 + 3} = \frac{-6 + 6}{5} = 0 $$
+          따라서 \(P(1, 0)\)이다. <em>(검산: \(x\)좌표 \(-3 \to 7\)의 거리 \(10\)을 \(2:3\)으로 나누면 \(4\)와 \(6\)이므로 \(-3 + 4 = 1\) 정확!)</em></li>
+        <li><strong>평행사변형 꼭짓점 \(D(a, b)\)</strong>: 대각선 \(AC\)의 중점과 대각선 \(BD\)의 중점이 일치하므로
+          $$ \frac{-3 + 5}{2} = \frac{7 + a}{2} \implies a = -5, \qquad \frac{2 + 6}{2} = \frac{-3 + b}{2} \implies b = 11 $$
+          따라서 \(D(-5, 11)\)이다.</li>
+        <li><strong>\(\triangle ABD\)의 무게중심 \(G\)</strong>:
+          $$ G\left(\frac{-3 + 7 + (-5)}{3},\; \frac{2 + (-3) + 11}{3}\right) = \mathbf{\left(-\frac{1}{3},\; \frac{10}{3}\right)} $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 평면좌표, 2022 개정 외분점 삭제 배경 및 기존 기출 재해석법</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "지도 앱은 GPS 위도·경도 숫자 두 쌍만 보고 어떻게 직선 거리를 즉시 계산할까요?", "중학교 때 보조선을 그어 힘들게 증명했던 파푸스 중선정리가 좌표축 하나를 얹는 순간 단 세 줄의 전개식으로 끝나는 이유는 무엇일까요?", "선분 \(AB\)를 \(2:3\)으로 내분하는 점은 \(A\)와 \(B\) 중 어느 쪽에 더 가까워야 하며, 공식에서 왜 \(2\)는 \(B\)에, \(3\)은 \(A\)에 엇갈려 곱해질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>내분점 크로스 곱셈 순서 뒤바뀜</strong>: \(m\)을 가까운 점 \(A(x_1)\)에 곱해 \(\frac{mx_1 + nx_2}{m+n}\)로 틀리는 오류가 가장 흔합니다. 처방으로 <strong>"시소(지렛대) 가중평균 비유"</strong>를 쓰세요! 점 \(P\)가 \(A\) 쪽에 가까우려면(\(m &lt; n\)), \(A\) 쪽에 더 큰 무게(\(n\))가 실려야 중심이 \(A\)로 끌려온다는 직관을 심어 주고, 계산 후에는 반드시 "정답이 \(A\)와 \(B\) 사이에 있는지, 더 짧은 비율 쪽에 가까운지" 암산 검산을 습관화시킵니다.
+          ② <strong>선분 \(AB\) vs 선분 \(BA\) 방향 혼동</strong>: "선분 \(BA\)를 \(1:2\)로 내분"을 습관적으로 \(A\)부터 시작해 틀립니다. 문제에 형광펜으로 <code>출발점 → 도착점</code> 화살표를 먼저 긋게 지도하세요.
+          ③ <strong>거리의 합(\(\overline{PA}+\overline{PB}\))과 거리 제곱의 합(\(\overline{PA}^2+\overline{PB}^2\)) 해법 혼동</strong>: 근호가 남아 있는 합은 기하(삼각부등식·대칭이동), 근호가 사라진 제곱의 합은 대수(이차함수 완전제곱식·무게중심)라는 분기 기준을 판서로 대비시켜 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 1차원 수직선 거리 \(|x_2-x_1|\)</strong> → <strong>② 2차원 피타고라스 직각삼각형으로 확장</strong> → <strong>③ 파푸스 중선정리로 '좋은 좌표 설정 = 계산 절약' 체감</strong> → <strong>④ 1차원 내분점 공식 유도 후 그림자(수선의 발) 닮음으로 2차원 분리</strong> → <strong>⑤ 2:1 내분으로 무게중심 도출</strong> 순으로 2차시를 연결하면 단원 전체가 하나의 논리 사슬로 흐릅니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 피타고라스 정리와 삼각형 무게중심(\(2:1\))이 대수식으로 완성되는 자리이며, 고2·고3 진로선택 <strong>기하</strong>의 '평면벡터의 위치벡터 내분공식' \(\vec{p} = \frac{m\vec{b} + n\vec{a}}{m+n}\) 및 '공간좌표(3차원 거리·내분점·무게중심)'에 토씨 하나 안 바뀌고 \(z\)성분만 하나 추가되어 그대로 재등장합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: <strong>[2022 개정 '선분의 외분점 삭제' 지도 가이드]</strong>
+          2022 개정 교육과정에서는 <strong>'선분의 외분점 공식'이 학습 부담 경감과 개념 중복 제거(내분 관계의 역적용으로 충분히 대체 가능)를 이유로 전면 삭제</strong>되었습니다. 따라서 내신 시험에 "외분점" 용어나 외분 공식을 직접 묻는 문항은 <strong>교육과정 범위 위반(선행/범위 외 출제)</strong>이 되므로 출제를 절대 삼가야 합니다.
+          다만 학생들이 시중의 2015 개정 기출문제집(모의고사·내신 족보)을 풀다 "선분 \(AB\)를 \(m:n\)으로 외분하는 점 \(Q\)" 문항을 만났을 때 당황하지 않도록 보충 안내가 필요합니다. 이때 외분 공식을 몰래 가르쳐 암기시키지 말고, <strong>"연장선 위에 점 \(A, B, Q\)의 순서를 그림으로 배치한 뒤, 가운데 끼인 점을 양 끝점의 '내분점'으로 읽어라"</strong>고 지도하세요(예: \(m &gt; n\)이면 \(B\)가 선분 \(AQ\)를 \((m-n):n\)으로 내분, \(m &lt; n\)이면 \(A\)가 선분 \(QB\)를 \(m:(n-m)\)으로 내분). 이 방식은 교육과정 성취기준(<var>10공수2-01-01</var>)을 100% 준수하면서도 기존 기출 문항까지 막힘없이 해결하게 해 줍니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 직선의 방정식 -->
+    <!-- ===================================================================== -->
+    <h1>직선의 방정식</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수2-01-02</var> <var>10공수2-01-03</var></div>
+      <ul>
+        <li><strong>중2 일차함수와 일차방정식</strong>: 기울기 \(m = \frac{y\text{의 증가량}}{x\text{의 증가량}}\), \(y\)절편 \(n\)일 때 \(y = mx + n\); 연립일차방정식의 해는 두 직선의 교점의 좌표이다.</li>
+        <li><strong>중3 삼각비와 직선의 기울기</strong>: 직선이 \(x\)축의 양의 방향과 이루는 각의 크기가 \(\theta\) (\(0^\circ \le \theta &lt; 180^\circ,\; \theta \neq 90^\circ\))일 때 기울기 \(m = \tan\theta\).</li>
+        <li><strong>공통수학1 항등식</strong>: 임의의 실수 \(k\)에 대하여 \(Ak + B = 0\)이 항상 성립할 필요충분조건은 \(A = 0\) 그리고 \(B = 0\)이다.</li>
+      </ul>
+    </div>
+
+    <h2>직선의 방정식의 4가지 형태와 수직선(\(x = k\)) 예외</h2>
+    <p>
+      중학교의 일차함수 \(y = mx + n\)은 기울기가 정의되는 직선만 표현할 수 있으므로, \(y\)축에 평행한 수직선 \(x = k\)를 담지 못한다는 한계가 있습니다.
+      고등학교에서는 주어진 조건에 따라 가장 빠른 표준 표현을 골라 쓰되, 모든 직선을 단 하나의 틀로 묶는 <strong>일반형 \(ax + by + c = 0\) (\(a \neq 0\) 또는 \(b \neq 0\))</strong>까지 통합하여 다룹니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>주어진 조건별 직선의 방정식 4가지 표현 완벽 비교</caption>
+      <thead>
+        <tr>
+          <th>유형 (주어진 조건)</th>
+          <th>직선의 방정식</th>
+          <th>필수 조건 및 예외 처리</th>
+          <th>핵심 활용 장면</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 점-기울기형</strong><br>기울기 \(m\), 한 점 \((x_1, y_1)\)</td>
+          <td>$$ y - y_1 = m(x - x_1) $$</td>
+          <td>\(y\)축에 평행한 직선(\(x = x_1\))은 기울기 \(m\)이 존재하지 않아 별도 확인 필수!</td>
+          <td>가장 기본! 미분 접선, 수직이등분선, 정점 지나는 직선</td>
+        </tr>
+        <tr>
+          <td><strong>② 두 점형</strong><br>서로 다른 두 점<br>\((x_1, y_1)\), \((x_2, y_2)\)</td>
+          <td>\(x_1 \neq x_2\)일 때:<br>\(y - y_1 = \frac{y_2 - y_1}{x_2 - x_1}(x - x_1)\)<br>\(x_1 = x_2\)일 때: \(x = x_1\)</td>
+          <td>분모 \(x_2 - x_1 = 0\)인지 <strong>반드시 먼저 확인</strong>!</td>
+          <td>두 정점을 지나는 직선, 선분 연장선</td>
+        </tr>
+        <tr>
+          <td><strong>③ 절편형</strong><br>\(x\)절편 \(a\), \(y\)절편 \(b\)</td>
+          <td>$$ \frac{x}{a} + \frac{y}{b} = 1 $$</td>
+          <td><strong>\(a \neq 0\)이고 \(b \neq 0\)</strong>일 때만 사용 가능 (원점 통과 직선 불가!)</td>
+          <td>좌표축과 이루는 삼각형 넓이(\(\frac{1}{2}|ab|\)), 산술·기하평균 최솟값 연계</td>
+        </tr>
+        <tr>
+          <td><strong>④ 일반형</strong><br>모든 직선의 통합 식</td>
+          <td>$$ ax + by + c = 0 $$</td>
+          <td>\(a, b\) 중 적어도 하나는 \(0\)이 아님 (\(a^2 + b^2 \neq 0\))</td>
+          <td>점과 직선 사이 거리 공식, 축에 평행한 직선(\(a=0\) 또는 \(b=0\)) 포함</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>절편형 함정 경보 · "절편이 같다" = 원점 통과 가능성 체크!</strong>
+      "점 \((2, 3)\)을 지나고 \(x\)절편과 \(y\)절편이 같은 직선"을 구할 때 절편형 \(\frac{x}{a} + \frac{y}{a} = 1\)만 쓰면 \(a = 5\)(\(x+y=5\)) 하나만 찾고 틀리기 쉽다!
+      <strong>\(x\)절편과 \(y\)절편이 모두 \(0\)인 경우(원점을 지나는 직선 \(y = \frac{3}{2}x\))</strong>도 두 절편이 같으므로 반드시 따로 챙겨야 한다! (단, 문제에 "0이 아닌 절편" 조건이 있으면 제외)
+    </div>
+
+    <h2>두 직선의 위치 관계 — 평행·일치·수직 조건 \(mm' = -1\)</h2>
+    <p>
+      좌표평면 위의 두 직선 \(l, l'\)의 위치 관계는 크게 <strong>① 한 점에서 만난다 (특수: 수직), ② 평행하다, ③ 일치한다</strong>의 세 가지로 나뉩니다.
+      특히 두 직선이 수직으로 만날 조건 \(mm' = -1\)은 중학교에서는 직관적으로만 지나쳤던 내용을 고등학교에서 <strong>피타고라스 정리와 직각삼각형 닮음</strong>으로 엄밀히 증명하는 핵심 성취기준(<var>10공수2-01-02</var>)입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 310" width="680" height="310" role="img" aria-label="두 직선의 수직 조건 mm' = -1의 피타고라스 정리 및 직각삼각형 닮음 증명">
+        <rect x="0" y="0" width="680" height="310" rx="6" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">두 직선의 수직 조건 mm' = -1 증명 (원점으로 평행이동 + 직선 x = 1 절단)</text>
+
+        <!-- Axes (Origin O at 145, 185; scale 1 unit = 90px) -->
+        <line x1="40" y1="185" x2="365" y2="185" stroke="#334155" stroke-width="1.8" />
+        <polygon points="365,185 356,180 356,190" fill="#334155" />
+        <text x="372" y="189" font-size="13" font-style="italic" font-weight="700" fill="#334155">x</text>
+
+        <line x1="145" y1="292" x2="145" y2="42" stroke="#334155" stroke-width="1.8" />
+        <polygon points="145,42 140,51 150,51" fill="#334155" />
+        <text x="131" y="49" font-size="13" font-style="italic" font-weight="700" fill="#334155">y</text>
+
+        <!-- Similar right triangles fill -->
+        <polygon points="145,185 235,185 235,65" fill="rgba(43,108,176,0.11)" />
+        <polygon points="145,185 235,185 235,252.5" fill="rgba(197,48,48,0.11)" />
+
+        <!-- Vertical line x = 1 at x = 235 -->
+        <line x1="235" y1="45" x2="235" y2="288" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3" />
+        <text x="242" y="286" font-size="12" font-weight="700" fill="#475569">x = 1</text>
+
+        <!-- Line y = mx (slope 4/3 -> dx=90, dy=-120) -->
+        <line x1="91" y1="257" x2="262" y2="29" stroke="#2b6cb0" stroke-width="2.5" />
+        <text x="268" y="45" font-size="12.5" font-weight="700" fill="#2b6cb0">y = mx (m &gt; 0)</text>
+
+        <!-- Line y = m'x (slope -3/4 -> dx=90, dy=+67.5) -->
+        <line x1="65" y1="125" x2="285" y2="290" stroke="#c53030" stroke-width="2.5" />
+        <text x="290" y="284" font-size="12.5" font-weight="700" fill="#c53030">y = m'x (m' &lt; 0)</text>
+
+        <!-- Right angle symbol at O(145, 185): u1=(0.6,-0.8), u2=(0.8,0.6), size=14 -->
+        <polyline points="153.4,173.8 164.6,182.2 156.2,193.4" fill="none" stroke="#1e293b" stroke-width="1.8" />
+
+        <!-- Right angle symbol at H(235, 185) -->
+        <polyline points="225,185 225,175 235,175" fill="none" stroke="#475569" stroke-width="1.3" />
+        <polyline points="225,185 225,195 235,195" fill="none" stroke="#475569" stroke-width="1.3" />
+
+        <!-- Angle arcs for similarity: alpha at POH and OQH -->
+        <path d="M 169 185 A 24 24 0 0 0 159.4 165.8" fill="none" stroke="#2f855a" stroke-width="1.8" />
+        <text x="174" y="172" font-size="11" font-weight="700" fill="#2f855a">α</text>
+
+        <!-- Points O, H, P, Q -->
+        <circle cx="145" cy="185" r="4" fill="#1e293b" />
+        <text x="132" y="201" font-size="12" font-weight="700" fill="#1e293b">O</text>
+
+        <circle cx="235" cy="185" r="4" fill="#475569" />
+        <text x="242" y="180" font-size="12" font-weight="700" fill="#475569">H(1, 0)</text>
+
+        <circle cx="235" cy="65" r="5" fill="#2b6cb0" />
+        <text x="244" y="69" font-size="12.5" font-weight="700" fill="#2b6cb0">P(1, m)</text>
+
+        <circle cx="235" cy="252.5" r="5" fill="#c53030" />
+        <text x="244" y="250" font-size="12.5" font-weight="700" fill="#c53030">Q(1, m')</text>
+
+        <!-- Length annotations -->
+        <text x="190" y="199" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">OH = 1</text>
+        <text x="228" y="128" font-size="11.5" font-weight="700" text-anchor="end" fill="#2b6cb0">PH = m</text>
+        <text x="228" y="224" font-size="11.5" font-weight="700" text-anchor="end" fill="#c53030">QH = -m'</text>
+
+        <!-- Proof summary card on right -->
+        <rect x="392" y="45" width="270" height="242" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="408" y="70" font-size="13" font-weight="700" fill="#1e293b">두 가지 독립 증명 (모두 결론 mm' = -1)</text>
+        <line x1="406" y1="80" x2="648" y2="80" stroke="#e2e8f0" stroke-width="1" />
+
+        <text x="408" y="102" font-size="12" fill="#2b6cb0"><tspan font-weight="700">[방법 1] 피타고라스 정리 (△OPQ)</tspan></text>
+        <text x="408" y="122" font-size="11.5" fill="#334155">OP² + OQ² = PQ²</text>
+        <text x="408" y="141" font-size="11.5" fill="#334155">(1 + m²) + (1 + m'²) = (m - m')²</text>
+        <text x="408" y="160" font-size="11.5" fill="#334155">2 + m² + m'² = m² - 2mm' + m'²</text>
+        <text x="408" y="179" font-size="12" fill="#c53030"><tspan font-weight="700">⇒ 2 = -2mm' ⇔ mm' = -1</tspan></text>
+
+        <line x1="406" y1="194" x2="648" y2="194" stroke="#e2e8f0" stroke-width="1" />
+        <text x="408" y="215" font-size="12" fill="#2f855a"><tspan font-weight="700">[방법 2] 직각삼각형 닮음 (△OHP ∽ △QHO)</tspan></text>
+        <text x="408" y="235" font-size="11.5" fill="#334155">∠POH + ∠QOH = 90° ⇒ AA 닮음</text>
+        <text x="408" y="254" font-size="11.5" fill="#334155">PH : OH = OH : QH  ⇒  m : 1 = 1 : (-m')</text>
+        <text x="408" y="274" font-size="12" fill="#c53030"><tspan font-weight="700">⇒ -mm' = 1 ⇔ mm' = -1</tspan></text>
+      </svg>
+      <div class="caption">두 직선의 수직 조건 증명: 두 직선을 원점으로 평행이동한 뒤 x = 1과의 교점 P(1, m), Q(1, m')을 잡으면 피타고라스 정리와 직각삼각형 AA 닮음 양쪽에서 모두 mm' = -1이 유도된다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀 증명 · 두 직선의 수직 조건 \(mm' = -1\) 및 일반형 \(aa' + bb' = 0\)</strong>
+      <ol>
+        <li><strong>표준형 (\(y = mx + n\), \(y = m'x + n'\))</strong>: 두 직선의 수직 여부는 평행이동해도 변하지 않으므로 원점을 지나도록 평행이동한 두 직선 \(l_0: y = mx\), \(l'_0: y = m'x\)를 생각하자.
+          직선 \(x = 1\)과의 교점을 \(P(1, m)\), \(Q(1, m')\)이라 하면 \(\overline{OP}^2 = 1 + m^2\), \(\overline{OQ}^2 = 1 + m'^2\), \(\overline{PQ}^2 = (m - m')^2\)이다.
+          피타고라스 정리와 그 역에 의해
+          $$ l_0 \perp l'_0 \iff \angle POQ = 90^\circ \iff \overline{OP}^2 + \overline{OQ}^2 = \overline{PQ}^2 $$
+          $$ \iff (1 + m^2) + (1 + m'^2) = m^2 - 2mm' + m'^2 \iff 2 = -2mm' \iff \mathbf{mm' = -1} $$
+          <em>(기하적 닮음 확인: \(m &gt; 0, m' &lt; 0\)일 때 \(\triangle OHP \sim \triangle QHO\)이므로 \(\overline{OH}^2 = \overline{PH}\cdot\overline{QH} \implies 1^2 = m(-m') \implies mm' = -1\)!)</em></li>
+        <li><strong>일반형 (\(ax + by + c = 0\), \(a'x + b'y + c' = 0\))</strong>:
+          <ul>
+            <li>\(b \neq 0, b' \neq 0\)일 때: 기울기가 각각 \(-\frac{a}{b}, -\frac{a'}{b'}\)이므로 \(\left(-\frac{a}{b}\right)\left(-\frac{a'}{b'}\right) = -1 \iff \mathbf{aa' + bb' = 0}\).</li>
+            <li>한 직선이 축에 평행할 때(예: \(b = 0, a \neq 0\)인 수직선): 다른 직선은 수평선(\(a' = 0, b' \neq 0\))이어야 수직이며, 이때도 \(aa' + bb' = a\cdot 0 + 0\cdot b' = 0\)이 성립한다!</li>
+          </ul>
+          따라서 <strong>\(aa' + bb' = 0\)은 축에 평행한 직선까지 예외 없이 모두 포괄하는 만능 수직 조건</strong>이다. \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>두 직선의 위치 관계 완벽 비교표 — 표준형 vs 일반형</caption>
+      <thead>
+        <tr>
+          <th>위치 관계</th>
+          <th>표준형: \(y=mx+n\), \(y=m'x+n'\)</th>
+          <th>일반형: \(ax+by+c=0\), \(a'x+b'y+c'=0\)<br>(\(a'b'c' \neq 0\)일 때 비례식)</th>
+          <th>일반형 무예외 판정식<br>(분모 \(0\) 걱정 없음!)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>한 점에서 만남</strong></td>
+          <td>\(m \neq m'\)</td>
+          <td>\(\dfrac{a}{a'} \neq \dfrac{b}{b'}\)</td>
+          <td>\(ab' - a'b \neq 0\)</td>
+        </tr>
+        <tr>
+          <td><strong>수직 (\(\perp\))</strong></td>
+          <td><strong>\(mm' = -1\)</strong> (축 평행 제외)</td>
+          <td>—</td>
+          <td><strong>\(aa' + bb' = 0\)</strong> (모든 직선 적용!)</td>
+        </tr>
+        <tr>
+          <td><strong>평행 (\(\parallel\))</strong></td>
+          <td>\(m = m'\) 그리고 \(n \neq n'\)</td>
+          <td>\(\dfrac{a}{a'} = \dfrac{b}{b'} \neq \dfrac{c}{c'}\)</td>
+          <td>\(ab' - a'b = 0\) 이고 \((bc' - b'c \neq 0\) 또는 \(ca' - c'a \neq 0)\)</td>
+        </tr>
+        <tr>
+          <td><strong>일치 (\(\equiv\))</strong></td>
+          <td>\(m = m'\) 그리고 \(n = n'\)</td>
+          <td>\(\dfrac{a}{a'} = \dfrac{b}{b'} = \dfrac{c}{c'}\)</td>
+          <td>\((a, b, c) = k(a', b', c')\) (\(k \neq 0\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>정점을 지나는 직선과 두 직선의 교점을 지나는 직선 (\(k\) 항등식)</h2>
+    <p>
+      직선의 방정식에 미지수 \(k\)가 섞여 있을 때, "실수 \(k\)의 값에 관계없이 항상 지나는 점(정점)"을 찾는 문제는 공통수학1의 <strong>\(k\)에 대한 항등식</strong>이 직선 기하로 번역된 대표 사례입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>정점을 지나는 직선과 교점 지나는 직선 다발(Pencil of Lines)</strong>
+      한 점에서 만나는 두 직선 \(l: ax + by + c = 0\)과 \(l': a'x + b'y + c' = 0\)의 교점을 \(P(x_0, y_0)\)라 할 때, 실수 \(k\)에 대한 일차방정식
+      $$ (ax + by + c) + k(a'x + b'y + c') = 0 $$
+      은 <strong>\(k\)의 값에 관계없이 항상 교점 \(P(x_0, y_0)\)를 지나는 직선</strong>을 나타낸다.
+      <br>역으로 미지수 \(k\)가 포함된 직선 식이 주어지면 <strong>\(k\)가 있는 항과 없는 항으로 묶어</strong> \((A) + k(B) = 0\) 꼴로 고친 뒤 연립방정식 \(A = 0, B = 0\)을 풀면 반드시 지나는 정점을 즉시 얻는다.
+    </div>
+
+    <div class="warn-box">
+      <strong>치명적 내신·수능 함정 · \((ax+by+c) + k(a'x+b'y+c') = 0\)이 표현하지 못하는 단 하나의 직선!</strong>
+      식 \((ax+by+c) + k(a'x+b'y+c') = 0\)에서 \(k = 0\)을 대입하면 첫 번째 직선 \(l: ax+by+c = 0\)은 나온다.
+      그러나 <strong>\(k\)가 곱해진 두 번째 직선 \(l': a'x + b'y + c' = 0\) 자체는 어떤 실수 \(k\)를 대입해도 절대 만들 수 없다!</strong> (\(ax+by+c\)의 계수 \(1\)을 \(0\)으로 지울 수 없기 때문이다.)
+      <br>따라서 \(l'\)이 정답 후보인지 별도로 확인하거나, 모든 직선을 빠짐없이 담으려면 \(s(ax+by+c) + t(a'x+b'y+c') = 0\) (\(s, t\)가 동시에 \(0\)이 아님) 꼴을 써야 한다!
+    </div>
+
+    <h2>점과 직선 사이의 거리 공식 엄밀 유도 및 평행한 두 직선 사이 거리</h2>
+    <p>
+      점 \(P(x_1, y_1)\)에서 직선 \(l: ax + by + c = 0\)에 이르는 거리는 점 \(P\)에서 직선 \(l\)에 내린 <strong>수선의 발 \(H(x_2, y_2)\)까지의 최단 거리 \(\overline{PH}\)</strong>로 정의합니다.
+      이 공식은 도형의 방정식 단원 전체에서 가장 자주 쓰이는 핵심 무기이자, 뒤이은 <strong>원의 방정식과 접선 판정(\(d\) vs \(r\))</strong>의 엔진입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="점 P에서 직선 ax+by+c=0까지의 거리 수선의 발 H와 직각삼각형 닮음 시각화">
+        <rect x="0" y="0" width="680" height="300" rx="6" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">점 P(x₁, y₁)과 직선 l : ax + by + c = 0 사이의 거리 d = PH 유도 구조</text>
+
+        <!-- Line l from (60, 80) to (420, 260): slope dy/dx = +0.5 in SVG -->
+        <line x1="60" y1="80" x2="420" y2="260" stroke="#1e293b" stroke-width="2.6" />
+        <text x="72" y="75" font-size="12.5" font-weight="700" fill="#1e293b">직선 l : ax + by + c = 0</text>
+
+        <!-- Triangle PHQ fill: P(300,80), H(252,176), Q(300,200) -->
+        <polygon points="300,80 252,176 300,200" fill="rgba(43,108,176,0.11)" />
+
+        <!-- Perpendicular segment PH (exact 90 deg: PH=(-48,96), line=(2,1)) -->
+        <line x1="300" y1="80" x2="252" y2="176" stroke="#c53030" stroke-width="2.8" />
+        <text x="255" y="122" font-size="13.5" font-weight="700" fill="#c53030">d = PH</text>
+
+        <!-- Vertical segment PQ (x=300, y=80 to y=200) -->
+        <line x1="300" y1="80" x2="300" y2="200" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3" />
+        <text x="310" y="145" font-size="12" font-weight="700" fill="#2b6cb0">수직 길이 PQ</text>
+        <text x="310" y="162" font-size="11.5" fill="#2b6cb0">= |ax₁ + by₁ + c| / |b|</text>
+
+        <!-- Right angle symbol at H(252,176): u_line=(2/sqrt5, 1/sqrt5)=(0.894,0.447), u_HP=(0.447,-0.894), size=13 -->
+        <polyline points="257.8,164.4 269.4,170.2 263.6,181.8" fill="none" stroke="#c53030" stroke-width="1.7" />
+
+        <!-- Angle theta at P(300,80) between PH and PQ -->
+        <path d="M 300 112 A 32 32 0 0 1 285.7 108.6" fill="none" stroke="#2f855a" stroke-width="1.8" />
+        <text x="289" y="125" font-size="11.5" font-weight="700" fill="#2f855a">θ</text>
+
+        <!-- Small slope triangle on line l to show theta -->
+        <line x1="120" y1="110" x2="180" y2="110" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="3,2" />
+        <line x1="180" y1="110" x2="180" y2="140" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="3,2" />
+        <text x="150" y="104" font-size="11" text-anchor="middle" fill="#2f855a">|b|</text>
+        <text x="187" y="129" font-size="11" fill="#2f855a">|a|</text>
+        <text x="145" y="145" font-size="11" fill="#2f855a">√(a²+b²)</text>
+
+        <!-- Points P, H, Q -->
+        <circle cx="300" cy="80" r="5.5" fill="#c53030" />
+        <text x="310" y="76" font-size="13" font-weight="700" fill="#c53030">P(x₁, y₁)</text>
+
+        <circle cx="252" cy="176" r="5" fill="#1e293b" />
+        <text x="218" y="196" font-size="12.5" font-weight="700" fill="#1e293b">H(x₂, y₂)</text>
+        <text x="206" y="212" font-size="11" fill="#475569">(수선의 발)</text>
+
+        <circle cx="300" cy="200" r="4.5" fill="#2b6cb0" />
+        <text x="307" y="216" font-size="12" font-weight="700" fill="#2b6cb0">Q(x₁, y_Q)</text>
+
+        <!-- Right summary card -->
+        <rect x="444" y="44" width="220" height="236" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="458" y="68" font-size="13" font-weight="700" fill="#1e293b">핵심 유도 아이디어 2종</text>
+        <line x1="456" y1="78" x2="652" y2="78" stroke="#e2e8f0" stroke-width="1" />
+
+        <text x="458" y="98" font-size="11.5" fill="#c53030"><tspan font-weight="700">① 수선의 발 매개변수화</tspan></text>
+        <text x="458" y="116" font-size="11" fill="#334155">PH ⊥ l ⇒ 기울기 (y₂-y₁)/(x₂-x₁) = b/a</text>
+        <text x="458" y="133" font-size="11" fill="#334155">(x₂-x₁)/a = (y₂-y₁)/b = t 대입</text>
+        <text x="458" y="150" font-size="11" fill="#334155">⇒ d = |t|√(a²+b²)</text>
+
+        <line x1="456" y1="164" x2="652" y2="164" stroke="#e2e8f0" stroke-width="1" />
+        <text x="458" y="184" font-size="11.5" fill="#2f855a"><tspan font-weight="700">② 직각삼각형 △PHQ 닮음</tspan></text>
+        <text x="458" y="202" font-size="11" fill="#334155">cos θ = |b| / √(a² + b²)</text>
+        <text x="458" y="219" font-size="11" fill="#334155">d = PQ · cos θ</text>
+
+        <rect x="456" y="232" width="196" height="36" rx="6" fill="rgba(43,108,176,0.10)" stroke="#2b6cb0" stroke-width="1.2" />
+        <text x="554" y="255" font-size="13" font-weight="700" text-anchor="middle" fill="#1e4e8c">d = |ax₁ + by₁ + c| / √(a² + b²)</text>
+      </svg>
+      <div class="caption">점과 직선 사이의 거리 유도: 수선의 발 H의 기울기 조건(매개변수 t)과 직각삼각형 △PHQ의 닮음비(d = PQ cos θ)가 같은 공식을 만들어 낸다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>점과 직선 사이의 거리 &amp; 평행한 두 직선 사이의 거리 공식</strong>
+      <ul>
+        <li><strong>점 \(P(x_1, y_1)\)과 직선 \(ax + by + c = 0\) 사이의 거리 \(d\)</strong>:
+          $$ d = \frac{|ax_1 + by_1 + c|}{\sqrt{a^2 + b^2}} $$
+        </li>
+        <li><strong>원점 \(O(0, 0)\)과 직선 \(ax + by + c = 0\) 사이의 거리</strong>:
+          $$ d = \frac{|c|}{\sqrt{a^2 + b^2}} $$
+        </li>
+        <li><strong>평행한 두 직선 \(ax + by + c = 0\), \(ax + by + c' = 0\) 사이의 거리</strong>:
+          $$ d = \frac{|c - c'|}{\sqrt{a^2 + b^2}} $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀 유도 · 점 \(P(x_1, y_1)\)과 직선 \(ax + by + c = 0\) 사이의 거리</strong>
+      점 \(P(x_1, y_1)\)에서 직선 \(l: ax + by + c = 0\)에 내린 수선의 발을 \(H(x_2, y_2)\)라 하자.
+      <ol>
+        <li><strong>Case 1: \(a \neq 0\)이고 \(b \neq 0\)일 때</strong>
+          직선 \(l\)의 기울기가 \(-\frac{a}{b}\)이고 \(\overline{PH} \perp l\)이므로 직선 \(PH\)의 기울기는 \(\frac{b}{a}\)이다.
+          $$ \frac{y_2 - y_1}{x_2 - x_1} = \frac{b}{a} \iff \frac{x_2 - x_1}{a} = \frac{y_2 - y_1}{b} = t \quad (t\text{는 실수}) $$
+          로 두면 \(x_2 - x_1 = at\), \(y_2 - y_1 = bt\)이므로, 구하는 거리는
+          $$ d = \overline{PH} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} = \sqrt{a^2 t^2 + b^2 t^2} = |t|\sqrt{a^2 + b^2} \quad \cdots \text{①} $$
+          한편 수선의 발 \(H(x_2, y_2)\)는 직선 \(l\) 위의 점이므로 \(ax_2 + by_2 + c = 0\)에 \(x_2 = x_1 + at\), \(y_2 = y_1 + bt\)를 대입하면
+          $$ a(x_1 + at) + b(y_1 + bt) + c = 0 \implies (a^2 + b^2)t = -(ax_1 + by_1 + c) $$
+          $$ \therefore\; t = -\frac{ax_1 + by_1 + c}{a^2 + b^2} \quad \cdots \text{②} $$
+          ②를 ①에 대입하면 \(|t|\sqrt{a^2+b^2} = \dfrac{|ax_1+by_1+c|}{a^2+b^2}\cdot\sqrt{a^2+b^2} = \mathbf{\dfrac{|ax_1 + by_1 + c|}{\sqrt{a^2 + b^2}}}\)을 얻는다!
+          <br><em>[보조 확인 — 직각삼각형 닮음 유도]</em> 위 그림에서 점 \(P\)를 지나는 연직선과 직선 \(l\)의 교점 \(Q\left(x_1, -\frac{ax_1+c}{b}\right)\)에 대해 \(\overline{PQ} = \left|y_1 + \frac{ax_1+c}{b}\right| = \frac{|ax_1+by_1+c|}{|b|}\)이고, 직선의 기울기 삼각형과 \(\triangle PHQ\)가 닮음이므로 \(\cos\theta = \frac{|b|}{\sqrt{a^2+b^2}}\). 따라서 \(d = \overline{PQ}\cos\theta = \frac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}}\)로 즉시 동일 결과를 얻는다.</li>
+        <li><strong>Case 2: \(a = 0, b \neq 0\) 또는 \(a \neq 0, b = 0\)일 때</strong>
+          \(a = 0\)이면 직선은 수평선 \(y = -\frac{c}{b}\)이므로 거리는 \(\left|y_1 - \left(-\frac{c}{b}\right)\right| = \frac{|by_1 + c|}{|b|} = \frac{|0\cdot x_1 + by_1 + c|}{\sqrt{0^2 + b^2}}\).
+          \(b = 0\)일 때도 마찬가지로 공식이 예외 없이 성립한다.</li>
+        <li><strong>평행한 두 직선 사이 거리</strong>: 직선 \(ax + by + c' = 0\) 위의 임의의 한 점 \((x_1, y_1)\)은 \(ax_1 + by_1 = -c'\)을 만족하므로, 이 점에서 직선 \(ax + by + c = 0\)까지의 거리는
+          $$ d = \frac{|ax_1 + by_1 + c|}{\sqrt{a^2 + b^2}} = \frac{|-c' + c|}{\sqrt{a^2 + b^2}} = \frac{|c - c'|}{\sqrt{a^2 + b^2}} \quad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>거리 공식 실수 1순위 2종 경보!</strong>
+      <ul>
+        <li><strong>함정 ① 표준형 \(y = mx + n\)을 그대로 대입</strong>: 공식은 반드시 우변이 \(0\)인 <strong>일반형 \(ax + by + c = 0\)</strong>으로 정리한 뒤 적용해야 한다! (예: \(y = 2x + 3 \to 2x - y + 3 = 0\)에서 \(a=2, b=-1, c=3\))</li>
+        <li><strong>함정 ② 평행한 두 직선에서 \(x, y\)의 계수를 안 맞추고 \(|c - c'|\) 계산</strong>:
+          \(2x - y + 1 = 0\)과 \(4x - 2y + 5 = 0\)의 거리를 구할 때 \(|5 - 1|\)을 쓰면 오답!
+          반드시 앞 식에 \(2\)를 곱해 <strong>\(4x - 2y + 2 = 0\)</strong>으로 계수를 똑같이 맞춘 뒤 \(\dfrac{|5 - 2|}{\sqrt{4^2 + (-2)^2}} = \dfrac{3}{2\sqrt{5}} = \dfrac{3\sqrt{5}}{10}\)로 계산해야 한다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 수직이등분선 &amp; 정점을 지나는 직선이 선분과 만날 조건</strong>
+      <p>(1) 두 점 \(A(1, 5)\), \(B(5, -3)\)을 잇는 선분 \(AB\)의 수직이등분선의 방정식을 구하시오.<br>
+      (2) 직선 \(kx - y - 2k + 1 = 0\)이 두 점 \(C(1, 4)\), \(D(4, 2)\)를 잇는 선분 \(CD\)와 만나도록 하는 실수 \(k\)의 값의 범위를 구하시오.</p>
+      <ol>
+        <li><strong>선분 \(AB\)의 수직이등분선</strong>: 두 조건 <strong>① 중점 통과</strong>, <strong>② 수직</strong>을 차례로 적용한다.
+          <ul>
+            <li>중점 \(M\): \(\left(\frac{1+5}{2}, \frac{5+(-3)}{2}\right) = (3, 1)\).</li>
+            <li>선분 \(AB\)의 기울기: \(\frac{-3 - 5}{5 - 1} = -2\)이므로 수직인 직선의 기울기는 \(m = \frac{1}{2}\) (\((-2)\cdot\frac{1}{2} = -1\)).</li>
+            <li>따라서 \(y - 1 = \frac{1}{2}(x - 3) \implies \mathbf{x - 2y - 1 = 0}\).</li>
+          </ul>
+        </li>
+        <li><strong>선분 \(CD\)와 만날 \(k\)의 범위</strong>:
+          <ul>
+            <li>먼저 \(k\)로 묶어 정점을 찾는다: \(k(x - 2) - (y - 1) = 0 \iff y - 1 = k(x - 2)\).
+              즉 기울기가 \(k\)이고 항상 <strong>정점 \(P(2, 1)\)</strong>을 지나는 직선이다!</li>
+            <li>정점 \(P(2, 1)\)에서 두 끝점 \(C(1, 4)\), \(D(4, 2)\)로 잇는 직선의 기울기를 각각 구한다:
+              $$ m_{PC} = \frac{4 - 1}{1 - 2} = -3, \qquad m_{PD} = \frac{2 - 1}{4 - 2} = \frac{1}{2} $$</li>
+            <li><strong>주의!</strong> 그림을 그려 보면 \(P(2, 1)\)은 \(C(1, 4)\)와 \(D(4, 2)\)의 \(x\)좌표 <strong>사이(\(1 &lt; 2 &lt; 4\))</strong>에 있으므로, \(PD\)에서 반시계 방향으로 회전해 \(PC\)로 가는 도중에 <strong>수직선(\(x = 2\), 기울기 \(\pm\infty\))을 통과</strong>한다!</li>
+            <li>따라서 사잇값(\(-3 \le k \le \frac{1}{2}\))이 아니라 바깥쪽 범위인 <strong>\(k \le -3\) 또는 \(k \ge \frac{1}{2}\)</strong>가 정답이다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 점과 직선 사이의 거리 활용 (삼각형 넓이 &amp; 각의 이등분선)</strong>
+      <p>(1) 세 점 \(A(1, 1)\), \(B(5, 3)\), \(C(2, 6)\)으로 이루어진 \(\triangle ABC\)의 넓이를 점과 직선 사이의 거리를 이용하여 구하시오.<br>
+      (2) 두 직선 \(x - 2y + 1 = 0\)과 \(2x + y - 3 = 0\)이 이루는 각을 이등분하는 직선의 방정식을 모두 구하시오.</p>
+      <ol>
+        <li><strong>\(\triangle ABC\)의 넓이</strong>:
+          <ul>
+            <li>밑변 \(\overline{AB} = \sqrt{(5-1)^2 + (3-1)^2} = \sqrt{20} = 2\sqrt{5}\).</li>
+            <li>직선 \(AB\): 기울기 \(\frac{3-1}{5-1} = \frac{1}{2}\), 점 \((1, 1)\) 통과 \(\implies y - 1 = \frac{1}{2}(x - 1) \implies x - 2y + 1 = 0\).</li>
+            <li>높이 \(h\) = 점 \(C(2, 6)\)에서 직선 \(AB\)까지의 거리:
+              $$ h = \frac{|1\cdot 2 - 2\cdot 6 + 1|}{\sqrt{1^2 + (-2)^2}} = \frac{|-9|}{\sqrt{5}} = \frac{9}{\sqrt{5}} $$</li>
+            <li>넓이 \(S = \frac{1}{2} \cdot \overline{AB} \cdot h = \frac{1}{2} \cdot 2\sqrt{5} \cdot \frac{9}{\sqrt{5}} = \mathbf{9}\).
+              <em>(검산: 신발끈 공식 \(\frac{1}{2}|(1\cdot 3+5\cdot 6+2\cdot 1)-(1\cdot 5+3\cdot 2+6\cdot 1)| = \frac{1}{2}|35 - 17| = 9\)와 정확히 일치!)</em></li>
+          </ul>
+        </li>
+        <li><strong>각의 이등분선 자취</strong>: 각의 이등분선 위의 점 \(P(x, y)\)는 두 직선까지의 거리가 같으므로
+          $$ \frac{|x - 2y + 1|}{\sqrt{1^2 + (-2)^2}} = \frac{|2x + y - 3|}{\sqrt{2^2 + 1^2}} \implies |x - 2y + 1| = |2x + y - 3| $$
+          양변 절댓값을 풀면 \(x - 2y + 1 = \pm(2x + y - 3)\):
+          <ul>
+            <li>\((+)\) 부호: \(x - 2y + 1 = 2x + y - 3 \implies \mathbf{x + 3y - 4 = 0}\)</li>
+            <li>\((-)\) 부호: \(x - 2y + 1 = -2x - y + 3 \implies \mathbf{3x - y - 2 = 0}\)</li>
+          </ul>
+          <em>(검산: 두 이등분선의 \(aa' + bb' = 1\cdot 3 + 3\cdot(-1) = 0\)이므로 서로 수직! 교차하는 두 직선의 두 각의 이등분선은 항상 수직이다.)</em></li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 직선의 방정식, 수직 조건(mm'=-1), 정점(k)과 점-직선 거리</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "중학교 때 배운 \(y = mx + n\)은 왜 좌표평면 위의 '모든 직선'을 다 적을 수 없을까요?", "기울기가 양수인 직선에 수직인 직선의 기울기가 왜 반드시 음수가 되고, 가파른 직선에 수직이면 왜 완만해질까요?", "직선 \(y = mx + n\)에 점 \((x_1, y_1)\)을 대입했을 때 \(0\)이 안 나오고 남는 잔차 \(|ax_1 + by_1 + c|\)는 기하적으로 무엇을 의미할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>수직 조건을 \(mm' = 1\) 또는 \(m + m' = 0\)으로 혼동</strong>: 기울기 \(2\)인 직선에 수직인 직선의 기울기를 \(\frac{1}{2}\)이나 \(-2\)로 자주 틀립니다. 칠판에 직각삼각형 가로·세로 변 <code>(가로 1, 세로 2)</code>을 \(90^\circ\) 회전시키면 <code>(가로 -2, 세로 1)</code>이 되어 기울기가 <strong>역수 + 부호 반전(\(-\frac{1}{2}\))</strong>이 됨을 눈으로 각인시키세요.
+          ② <strong>선분과 만나는 기울기 범위에서 수직선(\(x = x_0\)) 통과 간과</strong>: 대표 예제 2-1처럼 정점 \(P\)가 선분 끝점의 \(x\)좌표 사이에 있을 때 무조건 두 기울기의 사잇값을 답하는 오류가 70% 이상입니다. 회전하는 시곗바늘(자)을 정점 \(P\)에 대고 직접 돌리며 <strong>"12시(수직선)를 통과하면 기울기가 \(+\infty\)에서 \(-\infty\)로 순간이동하므로 바깥 범위가 된다"</strong>는 시각적 시연을 꼭 보여 주세요!
+          ③ <strong>점과 직선 거리 공식에서 분모에 좌표 \((x_1, y_1)\)을 제곱해 넣는 실수</strong>: \(\sqrt{x_1^2 + y_1^2}\)을 쓰는 학생이 매우 많습니다. <strong>"분모는 직선의 뼈대(\(x, y\)의 계수 \(a, b\)), 분자는 점 대입"</strong>이라는 구호를 반복하고, \(a\)나 \(b\)가 \(0\)일 때 공식이 단순 거리 \(|x_1 - k|\)로 퇴화하는지 직접 확인시켜 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 중등 일차함수 한계(\(x=k\)) → 일반형 \(ax+by+c=0\) 도입</strong> → <strong>② 원점 평행이동 + 직선 \(x=1\) 절단으로 \(mm'=-1\) 닮음/피타고라스 이중 증명</strong> → <strong>③ \(k\)-항등식을 '한 점에 못 박힌 회전 프로펠러'로 시각화</strong> → <strong>④ 점과 직선 거리 공식을 매개변수 \(t\)로 대수 유도 후 직각삼각형 \(\cos\theta\)로 직관 재확인</strong> 순으로 전개하면 계산 암기 단원이 아닌 명쾌한 기하 탐구 단원이 됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중2 일차함수와 연립방정식, 공통수학1 항등식(선수) ↔ 바로 다음 중단원 <strong>원의 접선 판정(\(d=r\))</strong>, 미적분Ⅰ <strong>곡선의 접선·법선(\(f'(a)\cdot m = -1\))</strong>, 기하 <strong>직선의 법선벡터 \((a, b)\)와 내적에 의한 거리 공식 재유도</strong>(후속)로 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 두 직선의 일반형 평행·일치 판정에서 \(\frac{a}{a'} = \frac{b}{b'}\) 꼴은 분모 \(a', b'\)이 \(0\)일 때 성립하지 않는 함정이 있습니다. 서술형 채점 시 분모가 \(0\)이 될 수 있는 미지수 \(k\)가 포함되었을 때는 <strong>반드시 \(ab' - a'b = 0\)으로 먼저 후보를 구한 뒤 직접 대입해 평행/일치를 분리 검산</strong>하도록 지도하고 채점 기준에 반영하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 원의 방정식 -->
+    <!-- ===================================================================== -->
+    <h1>원의 방정식</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수2-01-04</var> <var>10공수2-01-05</var></div>
+      <ul>
+        <li><strong>중3 원의 성질</strong>: 원의 중심에서 현에 내린 수선은 현을 이등분한다; 원의 접선은 접점을 지나는 반지름과 수직이다; 원 밖의 한 점에서 그은 두 접선의 길이는 같다.</li>
+        <li><strong>중3·공통수학1 이차방정식의 판별식</strong>: 이차방정식 \(Ax^2 + Bx + C = 0\) (\(A \neq 0\))의 실근 개수는 \(D = B^2 - 4AC\)의 부호(\(&gt; 0\): 2개, \(= 0\): 1개(중근), \(&lt; 0\): 0개)로 결정된다.</li>
+        <li><strong>공통수학2 앞선 단원</strong>: 두 점 사이의 거리 공식(원의 방정식 정의), 선분의 중점(지름의 양 끝점), 점과 직선 사이의 거리 공식(원과 직선의 위치 관계 \(d\) vs \(r\)).</li>
+      </ul>
+    </div>
+
+    <h2>원의 정의, 표준형과 일반형 (원이 되기 위한 조건)</h2>
+    <p>
+      평면 위의 한 정점 \(C(a, b)\)로부터 일정한 거리 \(r\) (\(r &gt; 0\))에 있는 모든 점 \(P(x, y)\)의 집합을 <strong>중심이 \(C(a, b)\)이고 반지름의 길이가 \(r\)인 원</strong>이라 합니다.
+      이 기하적 정의 \(\overline{CP} = r\)에 두 점 사이의 거리 공식을 적용하여 양변을 제곱하면 곧바로 원의 방정식 표준형이 탄생합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>원의 방정식 — 표준형과 일반형</strong>
+      <ul>
+        <li><strong>표준형</strong> (중심 \((a, b)\), 반지름 \(r &gt; 0\)):
+          $$ (x - a)^2 + (y - b)^2 = r^2 $$
+          특히 중심이 원점 \((0, 0)\)일 때: \(x^2 + y^2 = r^2\)</li>
+        <li><strong>지름의 양 끝점이 \(A(x_1, y_1)\), \(B(x_2, y_2)\)인 원</strong>:
+          중심은 중점 \(M\left(\frac{x_1+x_2}{2}, \frac{y_1+y_2}{2}\right)\), 반지름은 \(\frac{1}{2}\overline{AB}\), 혹은 원주각 \(90^\circ\) 수직 조건(\(\overline{PA}\perp\overline{PB}\))에 의해
+          $$ (x - x_1)(x - x_2) + (y - y_1)(y - y_2) = 0 $$
+        </li>
+        <li><strong>일반형</strong>: 표준형을 전개하여 정리한 \(x, y\)의 이차방정식 (\(x^2, y^2\) 계수가 같고 \(xy\)항이 없음!)
+          $$ x^2 + y^2 + Ax + By + C = 0 \qquad \text{(단, } \mathbf{A^2 + B^2 - 4C &gt; 0}\text{)} $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 · 일반형 \(x^2 + y^2 + Ax + By + C = 0\)이 원을 나타낼 조건</strong>
+      일반형 식을 \(x\)와 \(y\)에 대하여 각각 완전제곱식으로 변형하면
+      $$ \left(x + \frac{A}{2}\right)^2 - \frac{A^2}{4} + \left(y + \frac{B}{2}\right)^2 - \frac{B^2}{4} + C = 0 $$
+      $$ \iff \left(x + \frac{A}{2}\right)^2 + \left(y + \frac{B}{2}\right)^2 = \frac{A^2 + B^2 - 4C}{4} $$
+      우변이 반지름의 제곱 \(r^2 &gt; 0\)이 되어야 실수 좌표평면 위에 실제 원이 그려지므로, 필요충분조건은
+      $$ \mathbf{A^2 + B^2 - 4C &gt; 0} $$
+      이때 <strong>중심은 \(\left(-\frac{A}{2},\; -\frac{B}{2}\right)\)</strong>, <strong>반지름은 \(r = \frac{\sqrt{A^2 + B^2 - 4C}}{2}\)</strong>이다. \(\blacksquare\)
+      <ul>
+        <li>\(A^2 + B^2 - 4C = 0\)이면 우변이 \(0\)이므로 단 한 점 \(\left(-\frac{A}{2}, -\frac{B}{2}\right)\)만 나타내는 <strong>점원</strong>이 된다.</li>
+        <li>\(A^2 + B^2 - 4C &lt; 0\)이면 실수 제곱의 합이 음수가 되어 만족하는 실수점 \((x, y)\)가 하나도 없다(도형 없음 / 허원).</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>일반형 원 판정 함정 · \(x^2, y^2\)의 계수 확인!</strong>
+      \(2x^2 + 2y^2 - 4x + 8y + k = 0\)에 무심코 \(A = -4, B = 8, C = k\)를 대입해 \(A^2+B^2-4C &gt; 0\)을 쓰면 <strong>완전 오답</strong>!
+      반드시 양변을 \(2\)로 나누어 <strong>\(x^2 + y^2\)의 계수를 \(1\)로 맞춘 뒤</strong> \(x^2 + y^2 - 2x + 4y + \frac{k}{2} = 0\)에서 공식(또는 완전제곱식)을 적용해야 한다.
+    </div>
+
+    <h2>좌표축에 접하는 원의 방정식</h2>
+    <p>
+      원이 \(x\)축이나 \(y\)축에 접하면 <strong>중심의 좌표와 반지름 \(r\) 사이에 직접적인 등식</strong>이 생겨 미지수 개수가 크게 줄어듭니다.
+      단, 중심이 어느 사분면에 있는지에 따라 좌표의 부호가 달라지므로 반드시 절댓값 또는 사분면별 부호를 챙겨야 합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>좌표축에 접하는 원 3유형 완벽 정리</caption>
+      <thead>
+        <tr>
+          <th>접하는 조건</th>
+          <th>반지름과 중심의 관계</th>
+          <th>원의 방정식 설정</th>
+          <th>주의 사항</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(x\)축에 접하는 원</strong></td>
+          <td>\(r = |b|\)<br>(중심에서 \(x\)축까지 거리 = \(|b|\))</td>
+          <td>\((x - a)^2 + (y - b)^2 = b^2\)</td>
+          <td>\(b\)가 음수(\(x\)축 아래)일 수 있으므로 반지름은 \(b\)가 아닌 <strong>\(|b|\)</strong>!</td>
+        </tr>
+        <tr>
+          <td><strong>\(y\)축에 접하는 원</strong></td>
+          <td>\(r = |a|\)<br>(중심에서 \(y\)축까지 거리 = \(|a|\))</td>
+          <td>\((x - a)^2 + (y - b)^2 = a^2\)</td>
+          <td>\(a\)가 음수(\(y\)축 왼쪽)일 수 있으므로 반지름은 <strong>\(|a|\)</strong>!</td>
+        </tr>
+        <tr>
+          <td><strong>\(x\)축과 \(y\)축에<br>동시에 접하는 원</strong></td>
+          <td>\(r = |a| = |b|\)<br>(중심이 \(y = x\) 또는 \(y = -x\) 위!)</td>
+          <td>
+            제1사분면: \((x - r)^2 + (y - r)^2 = r^2\)<br>
+            제2사분면: \((x + r)^2 + (y - r)^2 = r^2\)<br>
+            제3사분면: \((x + r)^2 + (y + r)^2 = r^2\)<br>
+            제4사분면: \((x - r)^2 + (y + r)^2 = r^2\)
+          </td>
+          <td>지나는 점 \((p, q)\)의 <strong>사분면이 곧 원의 사분면</strong>을 결정한다! 보통 반지름 \(r\)에 대한 이차방정식에서 <strong>원이 2개</strong> 나온다.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2><span class="badge-ext">참고 심화</span> 아폴로니오스의 원 (거리의 비가 일정한 점의 자취)</h2>
+    <p>
+      고대 그리스 수학자 아폴로니오스(Apollonius)가 발견한 유명한 자취 정리입니다.
+      좌표평면 위의 서로 다른 두 정점 \(A, B\)로부터의 거리의 비가 \(m : n\) (\(m &gt; 0, n &gt; 0\))으로 일정한 점 \(P(x, y)\)가 그리는 도형은 무엇일까요?
+      \(m = n\)이면 두 점에서 같은 거리에 있으므로 <strong>선분 \(AB\)의 수직이등분선(직선)</strong>이 되지만, <strong>\(m \neq n\)이면 놀랍게도 항상 하나의 원</strong>이 됩니다!
+    </p>
+
+    <div class="proof-box">
+      <strong>대수적 좌표 유도 (2022 개정 외분점 공식 없이 100% 유도!) · 아폴로니오스의 원</strong>
+      일반성을 잃지 않고 \(A(-c, 0)\), \(B(c, 0)\) (\(c &gt; 0\))라 두고, 동점 \(P(x, y)\)가 \(\overline{PA} : \overline{PB} = m : n\) (\(m &gt; 0, n &gt; 0, m \neq n\))을 만족한다고 하자.
+      <ol>
+        <li>비례식 \(n\overline{PA} = m\overline{PB}\)의 양변을 제곱하면
+          $$ n^2\left\{(x + c)^2 + y^2\right\} = m^2\left\{(x - c)^2 + y^2\right\} $$
+        </li>
+        <li>모든 항을 우변으로 이항하여 \(x^2, y^2, x\) 순으로 정리하면
+          $$ (m^2 - n^2)x^2 - 2c(m^2 + n^2)x + (m^2 - n^2)y^2 + c^2(m^2 - n^2) = 0 $$
+        </li>
+        <li>\(m \neq n\)이므로 양변을 \(m^2 - n^2 \neq 0\)으로 나눈 뒤 완전제곱식으로 묶으면
+          $$ x^2 - 2c\frac{m^2 + n^2}{m^2 - n^2}x + y^2 + c^2 = 0 $$
+          $$ \iff \left(x - c\frac{m^2 + n^2}{m^2 - n^2}\right)^2 + y^2 = c^2\left(\frac{m^2 + n^2}{m^2 - n^2}\right)^2 - c^2 = \left(\frac{2mnc}{m^2 - n^2}\right)^2 $$
+        </li>
+        <li>따라서 점 \(P\)의 자취는 중심이 \(\left(c\frac{m^2+n^2}{m^2-n^2},\; 0\right)\)이고 반지름이 \(\frac{2mnc}{|m^2-n^2|}\)인 <strong>원</strong>이다!
+          <br><em>[기하적 의미 확인]</em> 이 원이 직선 \(AB\)(\(y=0\))와 만나는 두 교점은 \(x_1 = c\frac{m-n}{m+n}\) (선분 \(AB\)의 <strong>\(m:n\) 내분점</strong>)과 \(x_2 = c\frac{m+n}{m-n}\) (연장선 위 \(\overline{QA}:\overline{QB} = m:n\)인 점)이며, 이 두 점이 바로 <strong>원의 지름의 양 끝점</strong>이 된다! \(\blacksquare\)</li>
+      </ol>
+      <em>심화 응용 포인트:</em> \(\triangle PAB\)의 넓이 최댓값은 \(P\)가 원의 중심에서 \(AB\)에 수직인 꼭대기에 있을 때(\(\frac{1}{2}\overline{AB}\cdot r\))이고, \(\angle PAB\)의 크기가 최대가 될 때는 직선 \(AP\)가 이 아폴로니오스의 원에 <strong>접할 때</strong>이다!
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 원의 방정식 표준형·일반형, 축 접원, 아폴로니오스의 원 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "원은 함수 \(y = f(x)\)일까요, 방정식 \(f(x, y) = 0\)일까요? 왜 중학교의 일차함수·이차함수처럼 '원함수'라고 부르지 않고 '원의 방정식'이라고 부를까요?", "방정식 \(x^2 + y^2 - 2x + 4y + 5 = 0\)을 좌표평면에 그리면 어떤 모양이 나올까요?", "\(x\)축과 \(y\)축에 동시에 접하면서 점 \((1, 2)\)를 지나는 원은 왜 1개가 아니라 2개나 나올까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>표준형에서 반지름 \(r\)과 \(r^2\) 혼동</strong>: \((x-1)^2 + (y+2)^2 = 4\)의 반지름을 \(4\)로, 혹은 반지름이 \(3\)인 원의 우변을 \(3\)으로 적는 실수가 매우 잦습니다. 원의 표준형을 쓸 때 항상 우변을 <code>= 2²</code>처럼 <strong>거듭제곱 꼴로 적는 습관</strong>을 들이게 하세요.
+          ② <strong>\(x^2 + y^2 + Ax + By + C = 0\)에서 원이 되기 위한 조건(\(r^2 &gt; 0\)) 누락</strong>: 미지수 \(k\)의 범위를 구할 때 그냥 모든 실수로 착각하거나 \(r^2 \ge 0\)으로 등호를 넣어 오답이 납니다. 반지름 \(r=0\)이면 점 1개뿐이므로 반드시 <strong>엄격 부등호(\(&gt; 0\))</strong>임을 강조하세요.
+          ③ <strong>두 축에 동시 접하는 원에서 사분면 부호 실수</strong>: 지나는 점 \((-2, 4)\)가 제2사분면인데 무의식적으로 \((x-r)^2+(y-r)^2=r^2\)에 대입해 음수 해를 얻고 당황합니다. <strong>"지나는 점의 사분면 먼저 확인 → 중심 부호 결정 → 식 세우기"</strong> 3단계 루틴을 훈련시키세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 컴퍼스 = 거리 일정(\(\overline{CP}=r\)) → 양변 제곱 표준형</strong> → <strong>② 일반형 완전제곱식 변환과 3가지 운명(\(&gt;0\) 원 / \(=0\) 점 / \(&lt;0\) 허원)</strong> → <strong>③ 축 접원 그림 4사분면 배치</strong> → <strong>④ 심화 탐구(아폴로니오스의 원)</strong> 순으로 전개합니다. 특히 아폴로니오스의 원은 2022 개정에서 외분점이 삭제되었으므로 <strong>"내분점과 외분점을 지름으로"라는 암기 공식 대신, 대수적 자취 계산(\(n\overline{PA} = m\overline{PB}\))으로 원이 튀어나오는 놀라움</strong>을 먼저 경험시키는 것이 2022 교육과정 취지에 가장 부합합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 평면좌표의 두 점 사이 거리 공식이 곧바로 원의 정의로 연결되며, 고2 대수의 <strong>삼각함수 단위원(\(x^2+y^2=1\))</strong>, 진로선택 기하의 <strong>이차곡선(타원·포물선·쌍곡선)과 공간의 구의 방정식 \((x-a)^2+(y-b)^2+(z-c)^2=r^2\)</strong>으로 직접 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 세 점을 지나는 원의 방정식을 구할 때는 표준형보다 <strong>일반형 \(x^2+y^2+Ax+By+C=0\)</strong>에 대입하면 \(A, B, C\)의 연립일차방정식이 되어 계산이 훨씬 쉬움을 비교 체험시키세요. 반대로 두 축 접원이나 지름 끝점 조건은 <strong>표준형</strong>이 압도적으로 유리함을 대비해 '전략적 형태 선택 능력'을 평가하는 것이 좋습니다.</li>
+      </ul>
+    </details>
+
+    <h2>원과 직선의 위치 관계 — \(d\) vs \(r\) 판정과 판별식 \(D\) 비교</h2>
+    <p>
+      좌표평면 위의 원 \((x - a)^2 + (y - b)^2 = r^2\)과 직선 \(Ax + By + C = 0\)의 교점 개수를 판정하는 방법은 두 가지가 있습니다.
+      하나는 <strong>대수적 방법(연립 후 이차방정식의 판별식 \(D\))</strong>이고, 다른 하나는 <strong>기하적 방법(원의 중심에서 직선까지의 거리 \(d\)와 반지름 \(r\) 비교)</strong>입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 268" width="680" height="268" role="img" aria-label="원과 직선의 위치 관계 d와 r 대소 비교 3경우 및 현의 길이 피타고라스 정리">
+        <rect x="0" y="0" width="680" height="268" rx="6" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">원과 직선의 위치 관계 3경우 — 중심과 직선 사이 거리 d vs 반지름 r</text>
+
+        <!-- Panel 1: d < r -->
+        <rect x="14" y="38" width="210" height="218" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="119" y="59" font-size="13" font-weight="700" text-anchor="middle" fill="#2b6cb0">① 서로 다른 두 점 (d &lt; r)</text>
+        <circle cx="119" cy="124" r="54" fill="rgba(43,108,176,0.08)" stroke="#2b6cb0" stroke-width="2.2" />
+        <!-- Secant line at y = 154 (d = 30, half-chord = sqrt(54^2 - 30^2) = sqrt(2016) = 44.9) -->
+        <line x1="34" y1="154" x2="204" y2="154" stroke="#1e293b" stroke-width="2" />
+        <!-- Right triangle C(119,124) - H(119,154) - B(163.9,154) -->
+        <polygon points="119,124 119,154 163.9,154" fill="rgba(47,133,90,0.16)" />
+        <line x1="119" y1="124" x2="119" y2="154" stroke="#c53030" stroke-width="2.2" />
+        <line x1="119" y1="124" x2="163.9" y2="154" stroke="#2f855a" stroke-width="2" />
+        <polyline points="119,146 127,146 127,154" fill="none" stroke="#c53030" stroke-width="1.2" />
+        <circle cx="119" cy="124" r="3.5" fill="#1e293b" />
+        <text x="112" y="118" font-size="11.5" font-weight="700" text-anchor="end" fill="#1e293b">C</text>
+        <text x="112" y="143" font-size="11.5" font-weight="700" text-anchor="end" fill="#c53030">d</text>
+        <text x="148" y="135" font-size="11.5" font-weight="700" fill="#2f855a">r</text>
+        <circle cx="74.1" cy="154" r="4" fill="#2b6cb0" />
+        <circle cx="163.9" cy="154" r="4" fill="#2b6cb0" />
+        <text x="119" y="198" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">현의 길이 = 2√(r² - d²)</text>
+        <rect x="34" y="212" width="170" height="30" rx="5" fill="rgba(43,108,176,0.12)" />
+        <text x="119" y="232" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">교점 2개 · d &lt; r · D &gt; 0</text>
+
+        <!-- Panel 2: d = r -->
+        <rect x="235" y="38" width="210" height="218" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="340" y="59" font-size="13" font-weight="700" text-anchor="middle" fill="#2f855a">② 한 점에서 접함 (d = r)</text>
+        <circle cx="340" cy="124" r="54" fill="rgba(47,133,90,0.08)" stroke="#2f855a" stroke-width="2.2" />
+        <!-- Tangent line at y = 178 (d = 54 = r) -->
+        <line x1="255" y1="178" x2="425" y2="178" stroke="#1e293b" stroke-width="2.2" />
+        <line x1="340" y1="124" x2="340" y2="178" stroke="#c53030" stroke-width="2.2" />
+        <polyline points="340,169 349,169 349,178" fill="none" stroke="#c53030" stroke-width="1.3" />
+        <circle cx="340" cy="124" r="3.5" fill="#1e293b" />
+        <text x="333" y="118" font-size="11.5" font-weight="700" text-anchor="end" fill="#1e293b">C</text>
+        <text x="351" y="155" font-size="12" font-weight="700" fill="#c53030">d = r</text>
+        <circle cx="340" cy="178" r="4.5" fill="#2f855a" stroke="#ffffff" stroke-width="1.2" />
+        <text x="340" y="198" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">접점 T (반지름 ⊥ 접선)</text>
+        <rect x="255" y="212" width="170" height="30" rx="5" fill="rgba(47,133,90,0.12)" />
+        <text x="340" y="232" font-size="12" font-weight="700" text-anchor="middle" fill="#22543d">교점 1개(접선) · d = r · D = 0</text>
+
+        <!-- Panel 3: d > r -->
+        <rect x="456" y="38" width="210" height="218" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="561" y="59" font-size="13" font-weight="700" text-anchor="middle" fill="#c53030">③ 만나지 않음 (d &gt; r)</text>
+        <circle cx="561" cy="116" r="46" fill="rgba(197,48,48,0.08)" stroke="#c53030" stroke-width="2.2" />
+        <!-- External line at y = 186 (d = 70 > 46) -->
+        <line x1="476" y1="186" x2="646" y2="186" stroke="#1e293b" stroke-width="2" />
+        <!-- Radius up-left and distance d straight down -->
+        <line x1="561" y1="116" x2="528.5" y2="83.5" stroke="#2f855a" stroke-width="2" />
+        <text x="537" y="109" font-size="11.5" font-weight="700" fill="#2f855a">r</text>
+        <line x1="561" y1="116" x2="561" y2="186" stroke="#c53030" stroke-width="2.2" stroke-dasharray="4,3" />
+        <polyline points="561,177 570,177 570,186" fill="none" stroke="#c53030" stroke-width="1.2" />
+        <circle cx="561" cy="116" r="3.5" fill="#1e293b" />
+        <text x="571" y="114" font-size="11.5" font-weight="700" fill="#1e293b">C</text>
+        <text x="572" y="156" font-size="12" font-weight="700" fill="#c53030">d</text>
+        <text x="561" y="203" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">최소 거리 = d - r, 최대 = d + r</text>
+        <rect x="476" y="212" width="170" height="30" rx="5" fill="rgba(197,48,48,0.12)" />
+        <text x="561" y="232" font-size="12" font-weight="700" text-anchor="middle" fill="#9b2c2c">교점 0개 · d &gt; r · D &lt; 0</text>
+      </svg>
+      <div class="caption">원과 직선의 위치 관계 3유형: 실전에서는 복잡한 이차식 대입(D)보다 중심과 직선 사이 거리 d와 반지름 r을 비교하는 기하 판정이 압도적으로 빠르고 정확하다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>원과 직선의 위치 관계: 기하적 판정(\(d\) vs \(r\)) vs 대수적 판정(판별식 \(D\))</caption>
+      <thead>
+        <tr>
+          <th>위치 관계</th>
+          <th>교점 개수</th>
+          <th>기하 판정 (\(d\) vs \(r\)) ★권장</th>
+          <th>대수 판정 (연립 후 \(D\))</th>
+          <th>핵심 부가 공식</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>서로 다른 두 점에서 만난다</strong></td>
+          <td>\(2\)개</td>
+          <td><strong>\(d &lt; r\)</strong></td>
+          <td>\(D &gt; 0\)</td>
+          <td><strong>현의 길이</strong> \(L = 2\sqrt{r^2 - d^2}\)</td>
+        </tr>
+        <tr>
+          <td><strong>한 점에서 만난다 (접한다)</strong></td>
+          <td>\(1\)개 (접점)</td>
+          <td><strong>\(d = r\)</strong></td>
+          <td>\(D = 0\) (중근)</td>
+          <td>접선 방정식 조건의 1순위 도구!</td>
+        </tr>
+        <tr>
+          <td><strong>만나지 않는다</strong></td>
+          <td>\(0\)개</td>
+          <td><strong>\(d &gt; r\)</strong></td>
+          <td>\(D &lt; 0\)</td>
+          <td>원 위 점과 직선 사이 거리:<br><strong>최댓값 \(d + r\)</strong>, <strong>최솟값 \(d - r\)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <strong>왜 실전에서는 판별식 \(D\)보다 \(d\) vs \(r\)가 압도적으로 유리할까요?</strong>
+      중심이 \((a, b)\)인 원 \((x-a)^2 + (y-b)^2 = r^2\)에 직선 \(y = mx + n\)을 대입하면 전개·정리·판별식 계산만 6~8줄이 걸리고 부호 실수가 속출합니다.
+      반면 \(d = \frac{|am - b + n|}{\sqrt{m^2 + 1}}\)을 반지름 \(r\)과 비교하면 단 두 줄 만에 끝나며, 수직 직선 \(x = k\)까지 예외 없이 다룰 수 있습니다!
+    </p>
+
+    <h2>원의 접선의 방정식 — 3대 유형 완전 정복</h2>
+    <p>
+      원의 접선 문제는 시험 출제 빈도 1순위입니다. 주어진 조건에 따라 반드시 <strong>유형 ① 기울기, 유형 ② 원 위의 점(접점), 유형 ③ 원 밖의 점</strong>을 정확히 구분하여 알맞은 해법을 선택해야 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>원의 접선의 방정식 3대 유형 공식 (기본형 \(x^2+y^2=r^2\) &amp; 평행이동 일반형)</strong>
+      <ol>
+        <li><strong>유형 ① 기울기 \(m\)이 주어진 접선</strong>:
+          <ul>
+            <li>원 \(x^2 + y^2 = r^2\)에 접하고 기울기가 \(m\)인 직선 (항상 평행한 <strong>2개</strong> 존재!):
+              $$ y = mx \pm r\sqrt{m^2 + 1} $$
+            </li>
+            <li>일반 원 \((x - a)^2 + (y - b)^2 = r^2\)에 접하고 기울기가 \(m\)인 직선 (평행이동 확장):
+              $$ y - b = m(x - a) \pm r\sqrt{m^2 + 1} $$
+            </li>
+          </ul>
+        </li>
+        <li><strong>유형 ② 원 위의 점 \(P(x_1, y_1)\)에서의 접선</strong> (접점이 주어짐, 유일하게 <strong>1개</strong>!):
+          <ul>
+            <li>원 \(x^2 + y^2 = r^2\) 위의 점 \((x_1, y_1)\)에서의 접선:
+              $$ x_1 x + y_1 y = r^2 $$
+            </li>
+            <li>일반 원 \((x - a)^2 + (y - b)^2 = r^2\) 위의 점 \((x_1, y_1)\)에서의 접선 (제곱의 반쪽만 점 대입!):
+              $$ (x_1 - a)(x - a) + (y_1 - b)(y - b) = r^2 $$
+            </li>
+          </ul>
+        </li>
+        <li><strong>유형 ③ 원 밖의 점 \((p, q)\)에서 그은 접선</strong> (항상 <strong>2개</strong> 존재! — 공식 암기 대신 2가지 표준 해법):
+          <ul>
+            <li><strong>해법 A (기울기 \(m\) 설정 + \(d = r\) ★추천)</strong>: 접선을 \(y - q = m(x - p)\), 즉 \(mx - y - mp + q = 0\)으로 놓고 원의 중심에서의 거리 \(d = r\)을 푼다. <strong>(단, \(m\)이 1개만 나오면 나머지 1개는 반드시 수직 접선 \(x = p\)!)</strong></li>
+            <li><strong>해법 B (접점 \((x_1, y_1)\) 설정)</strong>: 원 위 접점 \(P(x_1, y_1)\)에 대해 ① \(x_1^2 + y_1^2 = r^2\)과 ② 접선 \(x_1 x + y_1 y = r^2\)이 점 \((p, q)\)를 지남(\(px_1 + qy_1 = r^2\))을 연립한다.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀 유도 · 접선 공식 유형 ①과 유형 ②</strong>
+      <ol>
+        <li><strong>유형 ① (\(y = mx \pm r\sqrt{m^2+1}\)) 유도</strong>:
+          기울기가 \(m\)인 직선을 \(y = mx + n \iff mx - y + n = 0\)이라 하자.
+          원 \(x^2 + y^2 = r^2\)의 중심 \((0, 0)\)에서 이 직선까지의 거리 \(d\)가 반지름 \(r\)과 같아야 접하므로
+          $$ d = \frac{|n|}{\sqrt{m^2 + 1}} = r \iff |n| = r\sqrt{m^2 + 1} \iff n = \pm r\sqrt{m^2 + 1} $$
+          따라서 \(y = mx \pm r\sqrt{m^2 + 1}\)이다. (일반 중심 \((a, b)\)는 \(x \to x-a,\; y \to y-b\) 평행이동!)</li>
+        <li><strong>유형 ② (\(x_1 x + y_1 y = r^2\)) 유도</strong>:
+          <ul>
+            <li><strong>\(x_1 \neq 0, y_1 \neq 0\)일 때</strong>: 중심 \(O(0, 0)\)과 접점 \(P(x_1, y_1)\)을 잇는 반지름 \(OP\)의 기울기는 \(\frac{y_1}{x_1}\)이다.
+              접선은 반지름 \(OP\)와 수직이므로 접선의 기울기는 \(-\frac{x_1}{y_1}\)이다.
+              점 \((x_1, y_1)\)을 지나고 기울기가 \(-\frac{x_1}{y_1}\)인 직선은
+              $$ y - y_1 = -\frac{x_1}{y_1}(x - x_1) \iff y_1 y - y_1^2 = -x_1 x + x_1^2 \iff x_1 x + y_1 y = x_1^2 + y_1^2 $$
+              점 \((x_1, y_1)\)은 원 위의 점이므로 \(x_1^2 + y_1^2 = r^2\)을 대입하면 <strong>\(x_1 x + y_1 y = r^2\)</strong>!</li>
+            <li><strong>\(x_1 = 0\) 또는 \(y_1 = 0\)일 때</strong>: 예를 들어 접점이 \((0, r)\)이면 접선은 수평선 \(y = r\)인데, 공식 \(0\cdot x + r\cdot y = r^2 \iff y = r\)과 완벽히 일치한다! \((r, 0)\)일 때도 \(x = r\)로 예외 없이 성립한다. \(\blacksquare\)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>원 밖의 점 접선 최대 함정 · "기울기 \(m\)이 하나만 나왔다!"</strong>
+      원 밖의 한 점에서 원에 그을 수 있는 접선은 기하적으로 <strong>항상 2개</strong>이다!
+      그런데 해법 A로 \(y - q = m(x - p)\)를 놓고 \(d = r\)을 풀었는데 <strong>\(m^2\)항이 소거되어 \(m\)이 1개만 나왔다</strong>면?
+      그것은 계산 실수가 아니라, <strong>나머지 1개의 접선이 기울기가 존재하지 않는 수직선 \(x = p\)라는 강력한 신호</strong>이다!
+      반드시 원의 그림을 대략 그려 \(x = p\)가 원에 접하는지 확인하고 정답에 포함시켜야 한다.
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 일반형 원 조건, 축에 접하는 원, 현의 길이와 최단·최장 거리</strong>
+      <p>(1) 방정식 \(x^2 + y^2 - 4x + 2y + k = 0\)이 반지름의 길이가 \(3\) 이상인 원을 나타낼 때 실수 \(k\)의 최댓값을 구하시오.<br>
+      (2) 원 \((x - 1)^2 + (y + 2)^2 = 16\)과 직선 \(3x - 4y + 4 = 0\)이 만나서 생기는 현의 길이를 구하시오.<br>
+      (3) 원 \(x^2 + y^2 - 6x - 8y + 21 = 0\) 위의 점 \(P\)와 직선 \(3x + 4y + 5 = 0\) 사이의 거리의 최댓값과 최솟값을 구하시오.</p>
+      <ol>
+        <li><strong>반지름 조건</strong>: 완전제곱식으로 고치면 \((x - 2)^2 + (y + 1)^2 = 5 - k\).
+          반지름이 \(3\) 이상이므로 \(r^2 = 5 - k \ge 9 \implies k \le -4\). 따라서 최댓값은 <strong>\(-4\)</strong>.</li>
+        <li><strong>현의 길이</strong>: 원의 중심 \(C(1, -2)\), 반지름 \(r = 4\).
+          중심에서 직선 \(3x - 4y + 4 = 0\)까지의 거리는
+          $$ d = \frac{|3(1) - 4(-2) + 4|}{\sqrt{3^2 + (-4)^2}} = \frac{|3 + 8 + 4|}{5} = \frac{15}{5} = 3 $$
+          \(d = 3 &lt; r = 4\)이므로 두 점에서 만나며, 피타고라스 정리에 의해 현의 길이는
+          $$ L = 2\sqrt{r^2 - d^2} = 2\sqrt{4^2 - 3^2} = \mathbf{2\sqrt{7}} $$
+        </li>
+        <li><strong>원 위 점과 직선 사이 거리의 최대·최소</strong>:
+          원을 표준형으로 고치면 \((x - 3)^2 + (y - 4)^2 = 4\) (중심 \((3, 4)\), 반지름 \(r = 2\)).
+          중심 \((3, 4)\)에서 직선 \(3x + 4y + 5 = 0\)까지의 거리는
+          $$ d = \frac{|3(3) + 4(4) + 5|}{\sqrt{3^2 + 4^2}} = \frac{30}{5} = 6 $$
+          \(d = 6 &gt; r = 2\) (만나지 않음)이므로, <strong>최댓값 \(M = d + r = 8\)</strong>, <strong>최솟값 \(m = d - r = 4\)</strong>이다.</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 원의 접선 3유형 총정리 (수직 접선 함정 포함!)</strong>
+      <p>(1) 원 \(x^2 + y^2 = 9\)에 접하고 직선 \(2x - y + 5 = 0\)에 수직인 직선의 방정식을 구하시오.<br>
+      (2) 원 \((x - 2)^2 + (y + 1)^2 = 25\) 위의 점 \((5, 3)\)에서의 접선의 방정식을 구하시오.<br>
+      (3) 점 \(P(3, 5)\)에서 원 \(x^2 + y^2 = 9\)에 그은 두 접선의 방정식을 모두 구하시오.</p>
+      <ol>
+        <li><strong>유형 ① (기울기 주어진 접선)</strong>: \(2x - y + 5 = 0\)의 기울기가 \(2\)이므로 수직인 접선의 기울기는 \(m = -\frac{1}{2}\), 반지름 \(r = 3\).
+          $$ y = -\frac{1}{2}x \pm 3\sqrt{\left(-\frac{1}{2}\right)^2 + 1} = -\frac{1}{2}x \pm \frac{3\sqrt{5}}{2} $$
+        </li>
+        <li><strong>유형 ② (원 위의 점에서의 접선)</strong>: 먼저 \((5-2)^2 + (3+1)^2 = 9 + 16 = 25\)이므로 원 위의 점임을 확인!
+          공식 \((x_1 - 2)(x - 2) + (y_1 + 1)(y + 1) = 25\)에 \((x_1, y_1) = (5, 3)\)을 대입하면
+          $$ 3(x - 2) + 4(y + 1) = 25 \implies \mathbf{3x + 4y - 27 = 0} $$
+        </li>
+        <li><strong>유형 ③ (원 밖의 점 — 수직 접선 함정 주의!)</strong>:
+          점 \((3, 5)\)는 \(3^2 + 5^2 = 34 &gt; 9\)이므로 원 밖의 점이다.
+          접선의 기울기를 \(m\)이라 두면 \(y - 5 = m(x - 3) \iff mx - y - 3m + 5 = 0\).
+          중심 \((0, 0)\)에서의 거리 \(d = r = 3\)을 적용하면
+          $$ \frac{|-3m + 5|}{\sqrt{m^2 + 1}} = 3 \implies (-3m + 5)^2 = 9(m^2 + 1) $$
+          $$ \implies 9m^2 - 30m + 25 = 9m^2 + 9 \implies -30m = -16 \implies m = \frac{8}{15} $$
+          <strong>★ \(9m^2\)이 사라져 \(m\)이 1개만 나왔다!</strong> 점 \((3, 5)\)에서 \(y\)축에 평행한 직선 <strong>\(x = 3\)</strong>을 확인하면 원 \(x^2 + y^2 = 9\)와 점 \((3, 0)\)에서 정확히 접한다!
+          따라서 구하는 두 접선은 <strong>\(8x - 15y + 51 = 0\)</strong>과 <strong>\(x = 3\)</strong>이다!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 원과 직선의 위치 관계(d vs r)와 원의 접선 3유형 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "원과 직선의 교점을 구할 때 식을 연립해서 판별식 \(D\)를 쓰는 방법과 중심에서 직선까지의 거리 \(d\)를 반지름 \(r\)과 비교하는 방법 중, 어느 쪽이 왜 더 현명할까요?", "문제에 점 \((3, 4)\)가 주어졌을 때, 이 점이 '원 위의 점'인지 '원 밖의 점'인지 구별하지 않고 무턱대고 \(x_1 x + y_1 y = r^2\) 공식에 넣으면 어떤 일이 벌어질까요?", "원 밖의 점에서 접선은 항상 2개인데, \(d = r\) 방정식에서 \(m\)이 1개만 나왔다면 나머지 1개는 어디로 사라졌을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>원 밖의 점에 '원 위의 점 접선 공식' \(x_1 x + y_1 y = r^2\)을 오용</strong>: 점 \((3, 5)\)를 그대로 \(3x + 5y = 9\)로 써 버리는 치명적 실수가 매우 많습니다(사실 이 직선은 접선이 아니라 두 접점을 잇는 '극선'입니다!). 처방으로 <strong>"접선 문제 0단계: 주어진 점을 원의 방정식에 먼저 대입해 <code>= r² (원 위)</code>인지 <code>&gt; r² (원 밖)</code>인지 부등호 판정부터 적어라!"</strong>를 철칙으로 세워 주세요.
+          ② <strong>원 밖의 점 접선에서 수직 접선 \(x = p\) 누락</strong>: 대표 예제 3-2 (3)처럼 \(m^2\)항이 소거되는 결정적 예제를 수업 시간에 반드시 직접 시연하여, "원이 원점 중심·반지름 \(r\)일 때 점의 \(x\)좌표가 \(\pm r\)이면 무조건 수직 접선이 숨어 있다"는 시각적 경계심을 심어 주세요.
+          ③ <strong>중심이 원점이 아닌 원에 \(y = mx \pm r\sqrt{m^2+1}\) 그대로 적용</strong>: 중심이 \((a, b)\)일 때 공식을 무작정 외우다 부호를 틀리기 쉽습니다. 공식 암기보다 <strong>"언제든 \(d = r\) 한 줄로 풀면 중심이 어디 있든 절대 틀리지 않는다"</strong>는 원리 중심 접근이 훨씬 안전합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① \(d\) vs \(r\) 3가지 그림과 현의 길이 직각삼각형(\(r^2 = d^2 + (L/2)^2\))</strong> → <strong>② \(d = r\)에서 유형 ① 기울기 접선 유도</strong> → <strong>③ 반지름 \(\perp\) 접선으로 유형 ② 접점 접선 유도</strong> → <strong>④ 유형 ③ 원 밖의 점 2가지 해법 비교 및 \(x = p\) 수직 접선 함정 검증</strong> 순으로 판서하면, 학생 머릿속에서 3유형이 뒤섞이지 않고 깔끔히 분류됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3 원의 현·접선 성질과 앞선 점-직선 거리 공식이 꽃피우는 지점이며, 고2·고3 <strong>미적분Ⅰ 접선의 방정식 3유형(기울기·곡선 위 점·곡선 밖 점)</strong>의 문제 분류 프레임과 100% 동일한 구조를 미리 체화하는 결정적 훈련장이 됩니다. (기하의 이차곡선 접선 3유형, 미적분Ⅱ 음함수 미분법으로 \(x_1 x + y_1 y = r^2\) 재유도까지 연결!)</li>
+        <li><strong>수업·평가 주의점</strong>: 현의 길이 문제에서 구한 절반 길이 \(\sqrt{r^2 - d^2}\)에 <strong>\(\times 2\)를 빠뜨리는 감점</strong>이 빈번하므로 답란 옆에 "반현 × 2 확인" 체크를 습관화시키세요. 또한 '극선의 방정식'이나 '두 원의 교점을 지나는 원(\(k\) 항등식)'은 2022 개정 교육과정 핵심 성취기준 밖의 심화 주제이므로, 공통선(현)의 방정식(\(k = -1\) 빼기) 정도만 직관적으로 소개하고 과도한 공식 암기는 지양하는 것이 바람직합니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 도형의 이동 -->
+    <!-- ===================================================================== -->
+    <h1>도형의 이동</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수2-01-06</var> <var>10공수2-01-07</var></div>
+      <ul>
+        <li><strong>중1 좌표평면과 대칭점</strong>: 점 \((a, b)\)를 \(x\)축 대칭하면 \((a, -b)\), \(y\)축 대칭하면 \((-a, b)\), 원점 대칭하면 \((-a, -b)\)가 된다.</li>
+        <li><strong>중3 이차함수의 평행이동</strong>: \(y = ax^2\)을 \(x\)축 방향으로 \(p\), \(y\)축 방향으로 \(q\)만큼 평행이동하면 \(y - q = a(x - p)^2\), 즉 \(y = a(x - p)^2 + q\)가 된다.</li>
+        <li><strong>공통수학2 앞선 단원</strong>: 직선의 수직 조건과 중점 공식(임의의 직선에 대한 대칭이동), 두 점 사이의 거리와 삼각부등식(최단거리).</li>
+      </ul>
+    </div>
+
+    <h2>평행이동 — 점 \((x+a, y+b)\) vs 도형 \(f(x-a, y-b)=0\) 부호 반전 완전 증명</h2>
+    <p>
+      고1 학생들이 도형의 방정식에서 가장 많이 질문하고 가장 오래 헷갈리는 주제가 바로 이 한 문장입니다.
+      <strong>"점을 \(x\)축 방향으로 \(+a\)만큼 옮길 때는 \(x + a\)로 더하는데, 왜 도형의 방정식에서는 거꾸로 \(x - a\)를 빼서 대입하나요?"</strong>
+      이 의문을 흐지부지 외우고 넘어가면 뒤이은 유리함수·무리함수·지수함수·로그함수·삼각함수의 평행이동까지 줄줄이 흔들립니다. 여기서 대수적 증명과 직관적 해석 두 가지로 완벽히 끝장냅시다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 302" width="680" height="302" role="img" aria-label="점의 평행이동과 도형의 평행이동 부호 반전 원리 시각화">
+        <rect x="0" y="0" width="680" height="302" rx="6" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">왜 도형의 평행이동은 부호가 반대(-a, -b)인가? — 전진 이동 vs 역추적 대입</text>
+
+        <!-- Arrowhead markers -->
+        <defs>
+          <marker id="arr-blue" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 z" fill="#2b6cb0" />
+          </marker>
+          <marker id="arr-red" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0,0 L8,3.5 L0,7 z" fill="#c53030" />
+          </marker>
+        </defs>
+
+        <!-- Axes on left -->
+        <line x1="35" y1="262" x2="405" y2="262" stroke="#334155" stroke-width="1.6" />
+        <polygon points="405,262 397,257 397,267" fill="#334155" />
+        <text x="411" y="266" font-size="12.5" font-style="italic" font-weight="700" fill="#334155">x</text>
+
+        <line x1="65" y1="286" x2="65" y2="42" stroke="#334155" stroke-width="1.6" />
+        <polygon points="65,42 60,50 70,50" fill="#334155" />
+        <text x="52" y="49" font-size="12.5" font-style="italic" font-weight="700" fill="#334155">y</text>
+        <text x="51" y="277" font-size="11.5" font-weight="700" fill="#334155">O</text>
+
+        <!-- Original figure F: circle at (150, 195), r=46 -->
+        <circle cx="150" cy="195" r="46" fill="rgba(100,116,139,0.10)" stroke="#64748b" stroke-width="2.2" />
+        <text x="150" y="254" font-size="12" font-weight="700" text-anchor="middle" fill="#475569">원래 도형 f(x, y) = 0</text>
+
+        <!-- Translated figure F': circle at (295, 118), r=46 -->
+        <circle cx="295" cy="118" r="46" fill="rgba(43,108,176,0.10)" stroke="#2b6cb0" stroke-width="2.4" />
+        <text x="295" y="182" font-size="12" font-weight="700" text-anchor="middle" fill="#2b6cb0">새 도형 f(x-a, y-b) = 0</text>
+
+        <!-- Point P(x,y) at (182, 162) and P'(x',y') at (327, 85) -->
+        <circle cx="182" cy="162" r="5" fill="#475569" />
+        <text x="145" y="160" font-size="12" font-weight="700" text-anchor="end" fill="#334155">P(x, y)</text>
+
+        <circle cx="327" cy="85" r="5.5" fill="#2b6cb0" />
+        <text x="336" y="79" font-size="12" font-weight="700" fill="#2b6cb0">P'(x', y')</text>
+
+        <!-- Forward arrow (Blue, curved up): Point translation (+a, +b) -->
+        <path d="M 188 155 Q 238 92 318 84" fill="none" stroke="#2b6cb0" stroke-width="2.3" marker-end="url(#arr-blue)" />
+        <rect x="176" y="65" width="124" height="34" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="238" y="80" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">① 점의 이동 (+a, +b)</text>
+        <text x="238" y="94" font-size="10.5" text-anchor="middle" fill="#2b6cb0">x' = x + a, y' = y + b</text>
+
+        <!-- Backward arrow (Red dashed, curved down): Equation substitution (-a, -b) -->
+        <path d="M 322 93 Q 272 152 191 163" fill="none" stroke="#c53030" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-red)" />
+        <rect x="206" y="198" width="168" height="36" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <text x="290" y="213" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9b2c2c">② 새 식에 넣을 역추적 (-a, -b)</text>
+        <text x="290" y="228" font-size="10.5" text-anchor="middle" fill="#c53030">x = x' - a, y = y' - b 대입!</text>
+
+        <!-- Right explanation card -->
+        <rect x="424" y="42" width="242" height="244" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="438" y="66" font-size="13" font-weight="700" fill="#1e293b">점 이동 vs 도형 이동 핵심 대조</text>
+        <line x1="436" y1="76" x2="654" y2="76" stroke="#e2e8f0" stroke-width="1" />
+
+        <text x="438" y="98" font-size="12" fill="#2b6cb0"><tspan font-weight="700">1. 점의 평행이동 (좌표 계산)</tspan></text>
+        <text x="438" y="116" font-size="11.5" fill="#334155">(x, y) → (x + a, y + b)</text>
+        <text x="438" y="133" font-size="11" fill="#64748b">실제로 오른쪽 +a, 위쪽 +b 이동</text>
+
+        <line x1="436" y1="146" x2="654" y2="146" stroke="#e2e8f0" stroke-width="1" />
+        <text x="438" y="168" font-size="12" fill="#c53030"><tspan font-weight="700">2. 도형의 평행이동 (관계식)</tspan></text>
+        <text x="438" y="186" font-size="11.5" fill="#334155">f(x, y) = 0 → f(x - a, y - b) = 0</text>
+        <text x="438" y="205" font-size="11" fill="#334155">새 점 (x', y')이 합격하려면,</text>
+        <text x="438" y="221" font-size="11" fill="#334155">출발점 (x'-a, y'-b)으로 되돌렸을 때</text>
+        <text x="438" y="237" font-size="11" fill="#334155">원래 규칙 f = 0을 통과해야 한다!</text>
+
+        <rect x="438" y="248" width="214" height="28" rx="5" fill="rgba(47,133,90,0.12)" />
+        <text x="545" y="266" font-size="11.5" font-weight="700" text-anchor="middle" fill="#22543d">팁: 원은 중심(점)만 (+a, +b) 이동!</text>
+      </svg>
+      <div class="caption">평행이동 부호 반전의 본질: 점은 앞으로 (+a, +b) 이동하지만, 새 점 (x', y')이 만족하는 방정식은 그 점을 (-a, -b) 되돌려 원래 방정식 f(x, y) = 0에 대입하여 얻으므로 부호가 반대가 된다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>완전 증명 · 왜 도형의 평행이동은 \(f(x - a, y - b) = 0\)인가?</strong>
+      <ol>
+        <li><strong>[대수적 증명 — 치환 변수 4단계]</strong>
+          원래 도형 \(F: f(x, y) = 0\) 위의 임의의 점 \(P(x, y)\)를 \(x\)축 방향으로 \(a\), \(y\)축 방향으로 \(b\)만큼 평행이동한 점을 \(P'(x', y')\)이라 하자.
+          <ul>
+            <li><strong>Step 1 (점의 이동식 작성)</strong>: \(x' = x + a\), \(y' = y + b\).</li>
+            <li><strong>Step 2 (원래 변수 \(x, y\)에 대해 풀기)</strong>: 우리가 아는 규칙은 오직 원래 점 \((x, y)\)가 만족하는 \(f(x, y) = 0\)뿐이다! 따라서 \(x, y\)를 \(x', y'\)으로 표현한다.
+              $$ x = x' - a, \qquad y = y' - b $$</li>
+            <li><strong>Step 3 (원래 식에 대입)</strong>: \(f(x, y) = 0\)에 대입하면 새 점 \((x', y')\)이 만족하는 관계식은
+              $$ f(x' - a,\; y' - b) = 0 $$</li>
+            <li><strong>Step 4 (변수 이름 정리)</strong>: 도형의 방정식은 관례상 \((x, y)\)로 표기하므로 프라임(\('\))을 떼어 적으면 <strong>\(f(x - a,\; y - b) = 0\)</strong>을 얻는다! \(\blacksquare\)</li>
+          </ul>
+        </li>
+        <li><strong>[직관적 이해 — '출발지 역추적(입장권 검사)' 비유]</strong>
+          원래 도형 \(y = x^2\)의 꼭짓점은 \((0, 0)\)이다. 이 포물선을 오른쪽으로 \(+3\)칸 옮기면 꼭짓점이 \((3, 0)\)으로 간다.
+          새 식에 \(x = 3\)을 집어넣었을 때 옛날의 \(x = 0\) 효과(제곱해서 \(0\))가 터져 나와야 하므로, <strong>새 식은 입력값 \(x\)에서 \(3\)을 깎아 내리는 \((x - 3)\) 장치</strong>를 달고 있어야 한다!
+          즉 \(x = 3\)을 넣어야 비로소 \(x - 3 = 0\)이 되어 원래 꼭짓점 위치에 도달한다.</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>평행이동 실전 치명적 함정 2가지!</strong>
+      <ul>
+        <li><strong>함정 ① 계수가 붙은 식의 대입</strong>: 직선 \(2x - 3y + 1 = 0\)을 \(x\)축으로 \(+2\), \(y\)축으로 \(-1\)만큼 평행이동할 때, \(2x - 2\)로 쓰면 절대 오답!
+          반드시 문자 \(x\) 자리에 <strong>괄호를 쳐서 \((x - 2)\)</strong>, 문자 \(y\) 자리에 <strong>\((y + 1)\)</strong>을 대입해야 한다:
+          \(2(x - 2) - 3(y + 1) + 1 = 0 \implies 2x - 3y - 6 = 0\).</li>
+        <li><strong>함정 ② 문제 속 표현 읽기</strong>:
+          <em>"평행이동 \((x, y) \to (x + 2, y - 3)\)에 의하여 도형 \(f(x, y) = 0\)이 옮겨지는 도형"</em>에서 화살표 앞의 \((x, y) \to (x+2, y-3)\)은 <strong>점의 이동 규칙(\(x\)축 \(+2\), \(y\)축 \(-3\))</strong>을 알려 주는 문장이므로, 도형 식에는 거꾸로 \(x - 2\), \(y + 3\)을 대입해야 한다!
+          <br><em>꿀팁:</em> 포물선은 <strong>꼭짓점</strong>, 원은 <strong>중심</strong>이라는 '대표 점 1개'만 점의 이동 규칙대로 옮긴 뒤 표준형을 다시 쓰면 부호 실수를 원천 차단할 수 있다!</li>
+      </ul>
+    </div>
+
+    <h2>대칭이동 — 5대 기본 대칭과 점·직선에 대한 대칭</h2>
+    <p>
+      평행이동과 달리 <strong>5대 기본 대칭이동(\(x\)축, \(y\)축, 원점, \(y = x\), \(y = -x\))</strong>에서는 신기하게도 <strong>점의 이동 규칙과 도형의 대입 규칙이 부호와 모양이 똑같습니다!</strong>
+      왜 그럴까요? 대칭이동은 <strong>두 번 반복하면 제자리로 돌아오는 변환(자기 자신이 역변환, \(T^{-1} = T\))</strong>이기 때문입니다.
+      예를 들어 \(x\)축 대칭에서 \(y' = -y\)를 원래 변수 \(y\)에 대해 풀어도 여전히 \(y = -y'\)으로 모양이 바뀌지 않으며, \(y = x\) 대칭에서 \(x' = y, y' = x\)를 뒤집어도 여전히 \(x = y', y = x'\)입니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>모든 대칭이동(5대 기본 대칭 + 점 대칭 + 직선 대칭) 완벽 총정리</caption>
+      <thead>
+        <tr>
+          <th>대칭의 기준</th>
+          <th>점 \(P(x, y)\)의 이동 결과</th>
+          <th>도형 \(f(x, y) = 0\)의 이동 결과</th>
+          <th>핵심 원리 / 암기 팁</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(x\)축 대칭</strong></td>
+          <td>\((x,\; -y)\)</td>
+          <td>\(f(x,\; -y) = 0\)</td>
+          <td>\(x\)는 고정, \(y\) 부호 반전</td>
+        </tr>
+        <tr>
+          <td><strong>\(y\)축 대칭</strong></td>
+          <td>\((-x,\; y)\)</td>
+          <td>\(f(-x,\; y) = 0\)</td>
+          <td>\(y\)는 고정, \(x\) 부호 반전</td>
+        </tr>
+        <tr>
+          <td><strong>원점 대칭</strong></td>
+          <td>\((-x,\; -y)\)</td>
+          <td>\(f(-x,\; -y) = 0\)</td>
+          <td>\(x, y\) 모두 부호 반전 (\(180^\circ\) 회전)</td>
+        </tr>
+        <tr>
+          <td><strong>직선 \(y = x\) 대칭</strong></td>
+          <td>\((y,\; x)\)</td>
+          <td>\(f(y,\; x) = 0\)</td>
+          <td>\(x\)와 \(y\)를 서로 맞바꿈 (역함수 그래프!)</td>
+        </tr>
+        <tr>
+          <td><strong>직선 \(y = -x\) 대칭</strong></td>
+          <td>\((-y,\; -x)\)</td>
+          <td>\(f(-y,\; -x) = 0\)</td>
+          <td>\(x \leftrightarrow -y\), \(y \leftrightarrow -x\) (바꾸고 부호 반전)</td>
+        </tr>
+        <tr>
+          <td><strong>점 \((p, q)\) 대칭</strong><br><span class="badge-ext">확장</span></td>
+          <td>\((2p - x,\; 2q - y)\)</td>
+          <td>\(f(2p - x,\; 2q - y) = 0\)</td>
+          <td>중점 조건: \(\dfrac{x + x'}{2} = p,\; \dfrac{y + y'}{2} = q\)</td>
+        </tr>
+        <tr>
+          <td><strong>직선 \(x = p\) / \(y = q\) 대칭</strong></td>
+          <td>\((2p - x,\; y)\) / \((x,\; 2q - y)\)</td>
+          <td>\(f(2p - x, y) = 0\) / \(f(x, 2q - y) = 0\)</td>
+          <td>축 대칭의 평행이동 확장!</td>
+        </tr>
+        <tr>
+          <td><strong>임의의 직선 \(l: ax+by+c=0\) 대칭</strong><br><span class="badge-ext">심화</span></td>
+          <td colspan="2">점 \(P(x, y)\)의 대칭점 \(P'(x', y')\)은 아래 <strong>2가지 연립 조건</strong>으로 구한다:<br>
+            ① <strong>중점 조건</strong>: 선분 \(PP'\)의 중점 \(\left(\frac{x+x'}{2}, \frac{y+y'}{2}\right)\)이 직선 \(l\) 위에 있다.<br>
+            ② <strong>수직 조건</strong>: 직선 \(PP'\)의 기울기 \(\frac{y'-y}{x'-x}\)와 직선 \(l\)의 기울기의 곱이 \(-1\)이다.</td>
+          <td>원의 직선 대칭은 <strong>중심만 대칭 이동</strong>하고 반지름 \(r\)은 그대로 유지!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>복합 이동(\(f(x, y) = 0 \to f(2 - y,\; x + 1) = 0\)) 추적의 절대 철칙!</strong>
+      평행이동과 대칭이동은 <strong>순서를 바꾸면 결과가 달라진다(교환법칙 불성립)</strong>!
+      실수를 0%로 만드는 황금 규칙: 매 단계마다 <strong>오직 순수한 문자 '\(x\)'와 '\(y\)' 자체만 치환</strong>한다(앞의 계수나 상수는 절대 건드리지 말 것!).
+      <br>예시 검산: \(f(x, y) = 0\)에서 \(f(2 - y,\; x + 1) = 0\)을 만드는 정석 순서:
+      <ol>
+        <li>\(y = x\) 대칭 (\(x \leftrightarrow y\)): \(f(y,\; x) = 0\)</li>
+        <li>\(x\)축 대칭 (\(y \to -y\)): \(f(-y,\; x) = 0\)</li>
+        <li>\(x\)축 방향으로 \(-1\), \(y\)축 방향으로 \(+2\) 평행이동 (\(x \to x + 1\), \(y \to y - 2\)):
+          \(f(-(y - 2),\; x + 1) = 0 \iff \mathbf{f(2 - y,\; x + 1) = 0}\)!</li>
+      </ol>
+      <em>주의:</em> 3단계에서 \(-y\) 전체를 \(-(y+2)\)로 착각하기 쉬운데, <strong>순수 문자 \(y\) 자리에 괄호 쳐서 \((y - 2)\)</strong>를 넣어야 \(-(y - 2) = 2 - y\)가 된다!
+    </div>
+
+    <h2>대칭이동을 이용한 최단거리 — 빛의 반사 원리 (헤론의 문제)</h2>
+    <p>
+      고대 알렉산드리아의 수학자 헤론(Heron)이 빛의 반사 법칙을 설명하며 증명한 고전적 최단거리 문제입니다.
+      같은 쪽 반평면에 있는 두 정점 \(A, B\)에서 출발해 직선 \(l\) 위의 한 점 \(P\)를 거쳐 가는 꺾인 경로 \(\overline{AP} + \overline{PB}\)는,
+      <strong>한 점 \(B\)를 직선 \(l\)에 대해 거울처럼 대칭이동한 점 \(B'\)</strong>을 잡는 순간 꺾인 선이 일직선으로 쫙 펴집니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 298" width="680" height="298" role="img" aria-label="대칭이동을 이용한 최단거리 및 빛의 반사 원리 시각화">
+        <rect x="0" y="0" width="680" height="298" rx="6" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">대칭이동을 이용한 최단거리 — 꺾인 경로 AP + PB를 직선 AB'으로 펴기 (빛의 반사 원리)</text>
+
+        <!-- Mirror line (x-axis) at y = 185 -->
+        <line x1="35" y1="185" x2="432" y2="185" stroke="#334155" stroke-width="2.4" />
+        <polygon points="432,185 423,180 423,190" fill="#334155" />
+        <text x="46" y="175" font-size="12" font-weight="700" fill="#475569">거울 직선 l (예: x축)</text>
+
+        <!-- Symmetry vertical line B(355,115) to M(355,185) to B'(355,255) -->
+        <line x1="355" y1="115" x2="355" y2="255" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3" />
+        <polyline points="355,175 345,175 345,185" fill="none" stroke="#64748b" stroke-width="1.3" />
+        <!-- Equal tick marks on BM and B'M -->
+        <line x1="349" y1="150" x2="361" y2="150" stroke="#64748b" stroke-width="1.8" />
+        <line x1="349" y1="220" x2="361" y2="220" stroke="#64748b" stroke-width="1.8" />
+        <text x="364" y="180" font-size="11.5" fill="#475569">M</text>
+
+        <!-- Suboptimal point P(162, 185) detour path (light gray dashed) -->
+        <line x1="95" y1="95" x2="162" y2="185" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3" />
+        <line x1="162" y1="185" x2="355" y2="115" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3" />
+        <line x1="162" y1="185" x2="355" y2="255" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3" />
+        <circle cx="162" cy="185" r="4" fill="#94a3b8" />
+        <text x="155" y="203" font-size="11.5" text-anchor="middle" fill="#64748b">임의의 점 P</text>
+
+        <!-- Optimal point P0: A(95,95) to B'(355,255): y=185 -> t = 90/160 = 9/16 -> x = 95 + 260*(9/16) = 95 + 146.25 = 241.25 -->
+        <!-- Optimal real path A -> P0 -> B (Blue/Green solid) -->
+        <line x1="95" y1="95" x2="241.25" y2="185" stroke="#2b6cb0" stroke-width="3" />
+        <line x1="241.25" y1="185" x2="355" y2="115" stroke="#2f855a" stroke-width="3" />
+        <!-- Virtual continuation P0 -> B' (Red dashed) -->
+        <line x1="241.25" y1="185" x2="355" y2="255" stroke="#c53030" stroke-width="2.5" stroke-dasharray="6,3" />
+
+        <!-- Reflection angle arcs at P0(241.25, 185) -->
+        <!-- Angle with horizontal: atan2(90, 146.25) = 31.6 deg -->
+        <path d="M 213 185 A 28 28 0 0 1 217.4 170.3" fill="none" stroke="#2b6cb0" stroke-width="1.8" />
+        <path d="M 269 185 A 28 28 0 0 0 265.1 170.3" fill="none" stroke="#2f855a" stroke-width="1.8" />
+        <path d="M 269 185 A 28 28 0 0 1 265.1 199.7" fill="none" stroke="#c53030" stroke-width="1.6" />
+        <text x="206" y="176" font-size="11" font-weight="700" fill="#2b6cb0">α</text>
+        <text x="275" y="176" font-size="11" font-weight="700" fill="#2f855a">α</text>
+        <text x="275" y="201" font-size="11" font-weight="700" fill="#c53030">α</text>
+
+        <!-- Points A, B, B', P0 -->
+        <circle cx="95" cy="95" r="5.5" fill="#2b6cb0" />
+        <text x="86" y="88" font-size="13" font-weight="700" text-anchor="end" fill="#2b6cb0">A</text>
+
+        <circle cx="355" cy="115" r="5.5" fill="#2f855a" />
+        <text x="366" y="114" font-size="13" font-weight="700" fill="#2f855a">B</text>
+
+        <circle cx="355" cy="255" r="5.5" fill="#c53030" />
+        <text x="366" y="261" font-size="13" font-weight="700" fill="#c53030">B' (대칭점)</text>
+
+        <circle cx="241.25" cy="185" r="5.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.5" />
+        <text x="234" y="207" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">P₀ (최적점)</text>
+
+        <!-- Length equality note -->
+        <text x="312" y="138" font-size="11" font-weight="700" fill="#2f855a">P₀B</text>
+        <text x="308" y="242" font-size="11" font-weight="700" fill="#c53030">P₀B' (= P₀B)</text>
+
+        <!-- Right summary card -->
+        <rect x="446" y="42" width="220" height="240" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="460" y="66" font-size="13" font-weight="700" fill="#1e293b">최단거리 3단계 해결 공식</text>
+        <line x1="458" y1="76" x2="654" y2="76" stroke="#e2e8f0" stroke-width="1" />
+
+        <text x="460" y="98" font-size="11.5" fill="#c53030"><tspan font-weight="700">Step 1. 한 점을 동점의 직선에 대칭</tspan></text>
+        <text x="460" y="115" font-size="11" fill="#334155">점 B를 직선 l에 대칭 → B'</text>
+        <text x="460" y="131" font-size="11" fill="#334155">임의의 P에 대해 PB = PB' 성립</text>
+
+        <text x="460" y="155" font-size="11.5" fill="#2b6cb0"><tspan font-weight="700">Step 2. 삼각부등식 적용</tspan></text>
+        <text x="460" y="173" font-size="11.5" fill="#1e293b">AP + PB = AP + PB' ≥ AB'</text>
+        <text x="460" y="190" font-size="11" fill="#334155">등호 조건: A, P, B'이 일직선!</text>
+
+        <text x="460" y="214" font-size="11.5" fill="#2f855a"><tspan font-weight="700">Step 3. 빛의 반사 법칙 일치</tspan></text>
+        <text x="460" y="231" font-size="11" fill="#334155">맞꼭지각·합동으로 입사각 = 반사각</text>
+
+        <rect x="458" y="242" width="196" height="28" rx="5" fill="rgba(43,108,176,0.12)" />
+        <text x="556" y="260" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">최솟값 = AB', 최적점 = AB' ∩ l</text>
+      </svg>
+      <div class="caption">대칭이동 최단거리 원리: 거울 직선 l에 점 B를 대칭시킨 B'을 잡으면 PB = PB'이므로 꺾인 거리 AP + PB가 삼각부등식에 의해 선분 AB' 이상이 되며, 최단 경로에서는 입사각과 반사각이 정확히 같다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>대칭이동 최단거리 확장 규칙 (동점이 움직이는 축이 2개일 때!)</strong>
+      <ul>
+        <li><strong>규칙의 핵심</strong>: <strong>'동점이 움직이는 직선'</strong>에 인접한 <strong>'정점'</strong>을 대칭이동한다!</li>
+        <li><strong>2회 반사 경로 (\(\overline{AP} + \overline{PQ} + \overline{QB}\))</strong>: 점 \(P\)가 \(x\)축 위, 점 \(Q\)가 \(y\)축 위를 움직일 때
+          → \(A\)를 \(x\)축 대칭(\(A'\)), \(B\)를 \(y\)축 대칭(\(B'\))하면 \(\overline{AP}+\overline{PQ}+\overline{QB} = \overline{A'P}+\overline{PQ}+\overline{QB'} \ge \overline{A'B'}\)!</li>
+        <li><strong>삼각형 둘레 최솟값 (\(\overline{AP} + \overline{PQ} + \overline{QA}\))</strong>: 정점 \(A\)와 \(x\)축 위 동점 \(P\), 직선 \(y = x\) 위 동점 \(Q\)
+          → 정점 \(A\)를 \(x\)축에 대칭한 \(A_1\), 직선 \(y = x\)에 대칭한 \(A_2\)를 잡으면 둘레 최솟값은 <strong>\(\overline{A_1 A_2}\)</strong>!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 원의 직선 대칭 &amp; 복합 이동 해석</strong>
+      <p>(1) 원 \((x - 1)^2 + (y - 3)^2 = 4\)를 직선 \(y = x + 1\)에 대하여 대칭이동한 원의 방정식을 구하시오.<br>
+      (2) 포물선 \(y = x^2 - 4x + 5\)를 \(x\)축에 대하여 대칭이동한 후, \(x\)축 방향으로 \(2\), \(y\)축 방향으로 \(-3\)만큼 평행이동한 포물선의 방정식을 구하시오.</p>
+      <ol>
+        <li><strong>원의 직선 대칭 (중심만 대칭이동!)</strong>:
+          원래 원의 중심 \(C(1, 3)\), 반지름 \(r = 2\). 대칭이동된 원의 중심을 \(C'(a, b)\)라 하면 반지름은 그대로 \(r = 2\)이다.
+          <ul>
+            <li><strong>중점 조건</strong>: 중점 \(\left(\frac{a+1}{2}, \frac{b+3}{2}\right)\)이 직선 \(y = x + 1\) 위 \(\implies \frac{b+3}{2} = \frac{a+1}{2} + 1 \implies a - b = 0 \implies a = b\).</li>
+            <li><strong>수직 조건</strong>: 직선 \(CC'\)이 \(y = x + 1\)(기울기 \(1\))에 수직 \(\implies \frac{b - 3}{a - 1} = -1 \implies a + b = 4\).</li>
+            <li>연립하면 \(a = 2, b = 2\)이므로 새 중심은 \(C'(2, 2)\). 따라서 구하는 원은 <strong>\((x - 2)^2 + (y - 2)^2 = 4\)</strong>!</li>
+          </ul>
+          <em>(검산 꿀팁: 기울기가 \(\pm 1\)인 직선 \(y = x + 1\) 대칭은 \(y\) 자리에 \(x + 1\), \(x\) 자리에 \(y - 1\)을 넣어도 즉시 \((3-1, 1+1) = (2, 2)\)가 나온다!)</em></li>
+        <li><strong>포물선의 대칭 + 평행 복합 이동</strong>:
+          표준형 \(y = (x - 2)^2 + 1\)에서 꼭짓점 \((2, 1)\)과 아래로 볼록(\(+1\))을 추적해도 되고, 식에 순차 대입해도 된다.
+          <ul>
+            <li>① \(x\)축 대칭 (\(y \to -y\)): \(-y = (x - 2)^2 + 1 \iff y = -(x - 2)^2 - 1\).</li>
+            <li>② \(x\)축으로 \(+2\), \(y\)축으로 \(-3\) 평행이동 (\(x \to x - 2\), \(y \to y + 3\)):
+              $$ y + 3 = -((x - 2) - 2)^2 - 1 \implies \mathbf{y = -(x - 4)^2 - 4} $$</li>
+          </ul>
+          <em>(꼭짓점 검산: \((2, 1) \xrightarrow{x\text{축 대칭}} (2, -1) \xrightarrow{(+2, -3)} (4, -4)\), 위로 볼록(\(-1\)) 완벽 일치!)</em></li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-2 · 대칭이동을 이용한 최단거리 (단일 반사 &amp; 삼각형 둘레)</strong>
+      <p>(1) 두 점 \(A(1, 2)\), \(B(5, 4)\)와 \(x\)축 위를 움직이는 점 \(P\)에 대하여 \(\overline{AP} + \overline{PB}\)의 최솟값과 그때의 점 \(P\)의 좌표를 구하시오.<br>
+      (2) 정점 \(A(3, 1)\)과 \(x\)축 위의 점 \(P\), 직선 \(y = x\) 위의 점 \(Q\)에 대하여 \(\triangle APQ\)의 둘레의 길이 \(\overline{AP} + \overline{PQ} + \overline{QA}\)의 최솟값을 구하시오.</p>
+      <ol>
+        <li><strong>단일 반사 최단거리</strong>:
+          <ul>
+            <li>점 \(B(5, 4)\)를 \(x\)축에 대하여 대칭이동하면 \(B'(5, -4)\).</li>
+            <li>임의의 \(P\)에 대해 \(\overline{PB} = \overline{PB'}\)이므로
+              $$ \overline{AP} + \overline{PB} = \overline{AP} + \overline{PB'} \ge \overline{AB'} = \sqrt{(5-1)^2 + (-4-2)^2} = \sqrt{16 + 36} = \mathbf{2\sqrt{13}} $$</li>
+            <li>최적점 \(P\)는 직선 \(AB'\)의 \(x\)절편이다. 직선 \(AB'\)의 기울기는 \(\frac{-4-2}{5-1} = -\frac{3}{2}\)이므로 \(y - 2 = -\frac{3}{2}(x - 1)\).
+              \(y = 0\)을 대입하면 \(-2 = -\frac{3}{2}(x - 1) \implies x - 1 = \frac{4}{3} \implies x = \frac{7}{3}\).
+              따라서 <strong>\(P\left(\frac{7}{3}, 0\right)\)</strong>!</li>
+          </ul>
+        </li>
+        <li><strong>삼각형 둘레의 최솟값</strong>:
+          <ul>
+            <li>동점 \(P\)가 움직이는 \(x\)축에 대해 \(A(3, 1)\)을 대칭이동 \(\implies A_1(3, -1)\) (\(\overline{AP} = \overline{A_1 P}\)).</li>
+            <li>동점 \(Q\)가 움직이는 직선 \(y = x\)에 대해 \(A(3, 1)\)을 대칭이동 \(\implies A_2(1, 3)\) (\(\overline{QA} = \overline{QA_2}\)).</li>
+            <li>따라서 삼각형의 둘레는 4개의 점 \(A_1 - P - Q - A_2\)를 잇는 경로가 되어
+              $$ \overline{AP} + \overline{PQ} + \overline{QA} = \overline{A_1 P} + \overline{PQ} + \overline{Q A_2} \ge \overline{A_1 A_2} = \sqrt{(1 - 3)^2 + (3 - (-1))^2} = \sqrt{4 + 16} = \mathbf{2\sqrt{5}} $$</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 평행이동 부호 반전 오개념 완전 교정 및 복합 이동 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "점 \((1, 2)\)를 오른쪽으로 \(3\)칸 옮기면 \((1+3, 2) = (4, 2)\)인데, 왜 원 \(x^2 + y^2 = 1\)을 오른쪽으로 \(3\)칸 옮기면 \((x+3)^2 + y^2 = 1\)이 아니라 \((x-3)^2 + y^2 = 1\)이 될까요?", "식 \(f(x, y) = 0\)에서 \(x\) 대신 \(x - 3\)을 넣었을 때, '옛날에 \(0\)을 넣어서 나오던 결과'를 얻으려면 이제 \(x\)에 얼마를 넣어야 할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>점의 이동과 도형의 이동 부호 뒤섞임</strong>: 가장 많은 오답이 <code>(x, y) → (x+2, y-1)</code>이라는 점의 이동 규칙을 보고 도형에도 <code>x+2, y-1</code>을 그대로 대입하는 것입니다. 처방으로 칠판 왼쪽에는 <strong>[점] 좌표 계산 = 그대로 \((+a, +b)\)</strong>, 오른쪽에는 <strong>[도형] 방정식 대입 = 반대로 \((-a, -b)\)</strong>을 붉은 경계선으로 갈라 적어 두고, 매 문제 풀기 전 "지금 내가 옮기는 대상이 점인가, 식인가?"를 먼저 소리 내어 말하게 하세요.
+          ② <strong>\(f(-x, y) = 0\)을 \(x\)축 방향으로 \(+2\) 이동할 때 \(f(-x-2, y)=0\)으로 틀림</strong>: 문자 \(-x\) 전체에서 \(2\)를 빼는 최다 빈출 실수입니다. 반드시 <strong>"변환은 오직 괄호 쳐진 알파벳 \(x\) 그 자리에만 대입한다"</strong>는 <code>x → (x - 2)</code> 규칙을 강조하여 \(- (x - 2) = 2 - x\)임을 직접 확인시키세요.
+          ③ <strong>원과 포물선을 굳이 일반형 전개해서 이동하다 계산 실수</strong>: 원은 <strong>중심(점)</strong>만, 포물선은 <strong>꼭짓점(점)</strong>만 점의 규칙대로 이동시키면 부호 실수와 전개 실수가 동시에 사라진다는 실전 전략을 반드시 병행 지도하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 중3 포물선 \(y=x^2 \to y=(x-3)^2\) 경험 소환</strong> → <strong>② \(P(x, y) \to P'(x', y')\) 4단계 치환 증명으로 일반 도형 \(f(x,y)=0\) 완전 정당화</strong> → <strong>③ '새 점의 입장권 역추적 검사' 직관 비유</strong> → <strong>④ 원·직선·포물선 3종 비교 실습</strong> 순으로 진행하면, 학생들이 처음으로 "부호가 왜 반대인지 속 시원하게 이해됐다"고 반응합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3 이차함수 평행이동의 미완의 의문을 여기서 수학적으로 완결 짓고, 곧바로 이어지는 공통수학2 <strong>유리함수·무리함수 그래프</strong>, 고2 대수의 <strong>지수·로그·삼각함수 평행·대칭이동</strong>, 기하의 <strong>이차곡선 평행이동</strong> 전체를 지배하는 단일 원리로 작동합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: \(f(x, y) = 0 \to f(2-y, x+1) = 0\) 같은 복합 도형 이동 문항을 출제할 때는 학생들이 <strong>임의의 특징점 2~3개(예: 삼각형 꼭짓점)를 직접 대입해 식이 \(0\)이 되는 새 꼭짓점을 찾는 '점 검산법'</strong>을 함께 가르쳐 주면, 추상적인 치환 순서 오류를 스스로 잡아내는 메타인지 역량이 길러집니다.</li>
+      </ul>
+    </details>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 대칭이동, 빛의 반사 최단거리 및 실생활 탐구 연결</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "평행이동에서는 점과 도형의 부호가 반대였는데, 왜 \(x\)축·\(y\)축·원점·\(y=x\) 대칭이동에서는 점과 도형의 식 변화가 똑같이 생겼을까요?", "당구공이 벽에 부딪혀 다른 공을 맞히거나, 강가에서 물을 떠서 캠프장으로 돌아갈 때 가장 짧은 길을 어떻게 찾을 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>최단거리 문제에서 '움직이는 점'이 아닌 엉뚱한 축에 대칭시킴</strong>: 정점 \(A, B\)가 있고 \(x\)축 위에 \(P\), \(y\)축 위에 \(Q\)가 있을 때 어느 점을 어느 축에 대칭해야 할지 몰라 헤맵니다. <strong>"동점 \(P\)가 밟고 지나가는 거울(직선)에, \(P\)와 손잡고 있는 정점을 비춰라!"</strong>라는 직관 규칙을 주면 2회 반사나 삼각형 둘레 문제도 100% 정확히 대칭점을 고릅니다.
+          ② <strong>\(y = x\) 대칭 후 \(y = -x\) 대칭의 부호 착각</strong>: \((x, y)\)를 \(y = -x\) 대칭하면 \((-x, -y)\)로 쓰거나 \((y, -x)\)로 쓰는 실수가 잦습니다. "\(y = -x\) 등식 자체를 그대로 치환 규칙으로 읽어라: \(y\) 자리에 \(-x\), \(x\) 자리에 \(-y\)!"라고 연결해 주면 암기 부담이 사라집니다.
+          ③ <strong>기울기가 \(\pm 1\)이 아닌 직선 대칭에서 중점·수직 중 하나 누락</strong>: 두 식을 세워야 미지수 \((a, b)\) 2개를 푼다는 당연한 구조를 강조하고, 반대로 기울기가 \(\pm 1\)인 직선 \(y = x + k\) 대칭은 식 자체에 대입해도 되는 지름길이 왜 통하는지(기울기가 \(\pm 1\)일 때만 가로·세로 변위가 그대로 스왑됨)를 밝혀 주면 남용을 막을 수 있습니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 5대 대칭 표 완성 + '자기 자신이 역변환(\(T^{-1}=T\))'이므로 점=도형 일치 설명</strong> → <strong>② 점 대칭·직선 대칭(중점+수직 2원칙) 확장</strong> → <strong>③ 강가 물 긷기 / 당구 쿠션 / 레이저 거울 반사로 최단거리 도입</strong> → <strong>④ 대칭점 \(B'\) 작도 후 삼각부등식과 '입사각=반사각' 물리 법칙 연결</strong> 순으로 구성하면 성취기준(<var>10공수2-01-07</var>)의 '실생활 연결 탐구'까지 완벽히 구현됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 직선 \(y = x\) 대칭은 공통수학2 뒷단원 <strong>역함수의 그래프</strong>, 고2 대수의 <strong>지수함수와 로그함수의 관계</strong>로 바로 이어집니다. 또한 \(y\)축 대칭(\(f(-x)=f(x)\))과 원점 대칭(\(f(-x)=-f(x)\))은 미적분Ⅰ의 <strong>우함수·기함수 정적분 성질</strong> 및 점 \((p, q)\) 대칭 함수(\(f(2p-x) + f(x) = 2q\))의 수능 핵심 표현으로 그대로 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 성취기준 <var>10공수2-01-06</var>과 <var>10공수2-01-07</var>은 모두 <strong>'탐구하고, 실생활과 연결하여 문제를 해결할 수 있다'</strong>를 명시하고 있습니다. 정기고사나 수행평가에 AlgeoMath·GeoGebra를 활용한 에셔(Escher) 테셀레이션(평행·대칭이동 타일링), 당구대 쿠션 경로 설계, 물류창고·도로 최단경로 모델링 과제를 배치하면 과정 중심 평가로 매우 훌륭합니다.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>공통수학2 · Ⅰ. 도형의 방정식 전체 조망 — 논증기하에서 해석기하로의 대전환</strong><br>
+      ① <strong>평면좌표</strong>에서 피타고라스 정리로 거리를, 닮음으로 내분점·중점·무게중심을 좌표 언어로 번역하고 (※ 2022 개정 외분점 공식 삭제),<br>
+      ② <strong>직선의 방정식</strong>에서 일반형·평행·수직(\(mm'=-1\))·정점(\(k\) 항등식)·점과 직선 사이의 거리 공식을 완비한 뒤,<br>
+      ③ <strong>원의 방정식</strong>에서 거리 정의로부터 원의 식을 세우고 \(d\) vs \(r\) 기하 판정으로 원과 직선의 위치 관계와 접선 3유형을 정복하며,<br>
+      ④ <strong>도형의 이동</strong>에서 평행이동 부호 반전의 본질(\(f(x-a, y-b)=0\)), 대칭이동, 빛의 반사 최단거리로 도형을 자유롭게 옮기는 법을 완성했습니다.<br>
+      이 단원의 좌표·거리·접선·이동 사고방식은 이어지는 <strong>함수(유리·무리·지수·로그·삼각함수)</strong>와 <strong>미적분Ⅰ·기하</strong> 전체를 꿰뚫는 가장 강력한 수학적 렌즈가 될 것입니다.
+    </div>
+  </article>
+</body>
+
+</html>

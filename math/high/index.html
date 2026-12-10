@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 2022 개정 교육과정, 2028 수능, 공통수학1, 공통수학2, 대수, 미적분1, 확률과 통계, 미적분2, 기하, 행렬, 모비율, 공간벡터, 로드맵, iseohyun">
+  <meta keywords="고등수학, 2022 개정 교육과정, 2028 수능, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>고등 수학 개론: 2022 개정 교육과정 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .badge-common {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 0.82em;
+      font-weight: 700;
+      background-color: rgba(43, 108, 176, 0.14);
+      color: #1e4e8c;
+      border: 1px solid rgba(43, 108, 176, 0.35);
+    }
+
+    .badge-csat {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 0.82em;
+      font-weight: 700;
+      background-color: rgba(47, 133, 90, 0.14);
+      color: #22543d;
+      border: 1px solid rgba(47, 133, 90, 0.35);
+    }
+
+    .badge-career {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 0.82em;
+      font-weight: 700;
+      background-color: rgba(183, 121, 31, 0.16);
+      color: #744210;
+      border: 1px solid rgba(183, 121, 31, 0.4);
+    }
+
+    .badge-del {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 0.82em;
+      font-weight: 700;
+      background-color: rgba(197, 48, 48, 0.14);
+      color: #9b2c2c;
+      border: 1px solid rgba(197, 48, 48, 0.35);
+    }
+
+    .unit-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      line-height: 1.55;
+    }
+
+    .svg-node-link rect {
+      transition: opacity 0.15s ease, stroke-width 0.15s ease;
+      cursor: pointer;
+    }
+
+    .svg-node-link:hover rect {
+      opacity: 0.86;
+      stroke-width: 2.5;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 고등 수학 전체 개론 · 2028 통합형 수능 개편 로드맵</span>
+      <ul>
+        <li><strong>적용 대상 및 과목 체계</strong>: 2025학년도 고1 입학생부터 적용(2028학년도 수능 첫 시행). 핵심 7과목은 <strong>공통(고1)</strong> 2과목(공통수학1·공통수학2), <strong>일반 선택</strong> 3과목(대수·미적분Ⅰ·확률과 통계), <strong>진로 선택</strong> 2과목(미적분Ⅱ·기하)으로 구성됩니다.</li>
+        <li><strong>2028 통합형 수능 출제 범위</strong>: 선택과목이 완전 폐지되어 모든 수험생이 <strong>대수 · 미적분Ⅰ · 확률과 통계</strong> 3과목 공통 시험을 치릅니다. 공통수학1·2는 <strong>간접 출제</strong> 토대이며, <strong>미적분Ⅱ·기하는 수능 직접 출제 제외</strong>(심화수학 미도입 확정)되나 이공계 내신·권장과목·대학별 평가의 핵심입니다.</li>
+        <li><strong>2015 개정 대비 6대 핵심 개편</strong>: ① <strong>행렬</strong> 재도입(공통수학1), ② <strong>도형의 방정식</strong> 공통수학2 이동 및 <strong>외분점 삭제</strong>, ③ <strong>원순열 삭제</strong>(확률과 통계), ④ <strong>모비율의 추정</strong> 추가(확률과 통계), ⑤ <strong>공간벡터</strong> 재도입(기하), ⑥ <strong>미적분Ⅱ·기하 수능 제외</strong> 및 일반 선택 3과목 공통화.</li>
+        <li><strong>중등 수학 선수 단원 연계</strong>:
+          <a href="#/math/middle/1-1.html">중1-1(정수·문자·일차방정식·좌표)</a>,
+          <a href="#/math/middle/1-2.html">중1-2(평면·입체도형·통계)</a>,
+          <a href="#/math/middle/2-1.html">중2-1(지수법칙·부등식·일차함수)</a>,
+          <a href="#/math/middle/2-2.html">중2-2(닮음·피타고라스·경우의 수·확률)</a>,
+          <a href="#/math/middle/3-1.html">중3-1(실수·인수분해·이차방정식·이차함수)</a>,
+          <a href="#/math/middle/3-2.html">중3-2(삼각비·원의 성질·상자그림·산포도)</a>의 모든 개념이 고1 공통수학1·2에서 기호화·추상화되어 고등 전 과목으로 확장됩니다.
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      고등학교 수학은 중학교까지 다룬 <strong>구체적 수·일차·이차의 세계</strong>를 넘어서,
+      <strong>복소수와 행렬, 일반화된 함수와 극한, 미분과 적분, 통계적 추론, 그리고 다차원 벡터 기하</strong>로 사고의 차원을 도약시키는 학문입니다.
+      특히 <strong>2022 개정 교육과정(교육부 고시 제2022-33호)</strong>과 <strong>2028학년도 대학수학능력시험 개편안</strong>은
+      단순한 단원 명칭 교체가 아니라, 고교학점제 전면 도입·내신 5등급제 전환·AI 시대 데이터 리터러시(행렬·모비율·통계) 강화·수능 선택과목 유불리 해소라는
+      구조적 패러다임 전환을 담고 있습니다.
+    </p>
+    <p>
+      이 문서는 2022 개정 고등 수학 7개 핵심 과목의 <strong>전체 구성과 단원별 학습 경로</strong>,
+      2015 개정 교육과정 대비 <strong>이동·신설·삭제된 세부 개념의 정밀 대조</strong>,
+      그리고 <strong>2028 통합형 수능 및 진로별 과목 선택 로드맵</strong>을 한눈에 조망할 수 있도록 설계된 마스터 가이드입니다.
+    </p>
+
+    <!-- ===================================================================== -->
+    <!-- 1장: 2022 개정 교육과정 고등 수학 7개 과목 전체 구성과 연계 계통 -->
+    <!-- ===================================================================== -->
+    <h1>2022 개정 교육과정 고등 수학 7개 과목 전체 구성과 연계 계통</h1>
+
+    <h2>고교학점제 기반 고등 수학 과목 위계 구조</h2>
+    <p>
+      2022 개정 고등학교 수학과 교육과정은 학생의 진로와 적성에 따라 과목을 설계할 수 있도록
+      <strong>공통 과목</strong>, <strong>일반 선택 과목</strong>, <strong>진로 선택 과목</strong>, <strong>융합 선택 과목</strong>의 4층 위계로 편제됩니다.
+      이 가운데 대학 입시와 자연·사회·인문 계열 전반의 수학적 소양을 결정짓는 <strong>핵심 7개 과목</strong>의 역할은 다음과 같이 명확히 분담됩니다.
+    </p>
+    <ul>
+      <li><span class="badge-common">공통 과목 (고1)</span> <strong>공통수학1 · 공통수학2</strong> (각 기본 4학점): 고등학교 1학년 전 학생이 필수 이수하는 고등 수학의 문법과 기초 도구입니다. 2015 개정의 1년 단일 과목 '수학'(관행상 수학 상·하)을 학기별 2개 독립 과목으로 공식 분리하고, 1·2학기 학습 분량 균형을 맞추기 위해 <em>경우의 수</em>와 <em>도형의 방정식</em>의 위치를 맞바꾸었으며 <em>행렬</em>을 신설했습니다. <em>(기초 학력 보완용 대체 공통 과목으로 기본수학1·2가 존재합니다.)</em></li>
+      <li><span class="badge-csat">일반 선택 (고2 중심 · 2028 수능 공통)</span> <strong>대수 · 미적분Ⅰ · 확률과 통계</strong> (각 기본 4학점): 2028학년도 수능 수학 영역의 <strong>직접 출제 범위</strong>에 해당하는 3과목입니다. 기존 '수학Ⅰ'이 <strong>대수</strong>로, '수학Ⅱ'가 <strong>미적분Ⅰ</strong>로 과목의 정체성을 드러내는 명칭으로 변경되었고, <strong>확률과 통계</strong>가 모든 수험생의 공통 수능 과목으로 격상되었습니다.</li>
+      <li><span class="badge-career">진로 선택 (고2~3 · 이공계 핵심)</span> <strong>미적분Ⅱ · 기하</strong> (각 기본 4학점): 자연과학·공학·의약학·컴퓨터·데이터과학 등 이공계 전공 수학(대학 미적분학, 선형대수학, 미분방정식, 일반물리학)으로 진입하는 핵심 가교입니다. 2028 수능에서는 직접 출제되지 않지만, 주요 대학의 <strong>전공 연계 핵심 권장과목</strong>이자 내신 5등급·세부능력 및 특기사항(세특)·논술 평가의 최상위 변별 축으로 기능합니다. <em>(기타 진로 선택: 경제 수학, 인공지능 수학, 직무 수학 / 융합 선택: 수학과 문화, 실용 통계, 수학과제 탐구)</em></li>
+    </ul>
+
+    <h2>2022 개정 고등 수학 7개 과목 전체 구성표 및 단원 바로가기</h2>
+    <p>
+      아래 표의 대단원·세부 단원 링크를 클릭하면 각 단원의 본문 문서로 바로 이동할 수 있습니다.
+      공부하려는 단원이 <strong>2028 수능 직접 출제</strong>인지, <strong>간접 출제 토대</strong>인지, 아니면 <strong>진로 선택 심화</strong>인지를 먼저 확인한 뒤 학습 깊이를 조절하십시오.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 고등 수학 7개 과목 전체 구성표, 단원 바로가기 및 핵심 개편 사항</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>과목명<br>(2015 명칭)</th>
+          <th>대단원 구성 및 단원 바로가기 (SPA 링크)</th>
+          <th>2028 수능 범위</th>
+          <th>2015 개정 대비 핵심 개편 사항</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge-common">공통 (고1)</span></td>
+          <td><strong>공통수학1</strong><br>(구 수학 상 + 하 일부)</td>
+          <td>
+            <div class="unit-links">
+              <a href="#/math/high/common1/polynomial.html">1. 다항식</a> ·
+              <a href="#/math/high/common1/equations.html">2. 방정식과 부등식</a> ·
+              <a href="#/math/high/common1/counting.html">3. 경우의 수</a> ·
+              <a href="#/math/high/common1/matrix.html">4. 행렬</a>
+            </div>
+          </td>
+          <td><strong>간접 출제</strong><br>(기초 도구)</td>
+          <td>
+            <strong>① 행렬 재도입</strong> (덧셈·뺄셈·실수배·곱셈·단위행렬; <em>역행렬·연립방정식 풀이 제외</em>)<br>
+            ② 2015 '수학 하'의 <strong>경우의 수</strong>(순열·조합)가 1학기로 상향 이동
+          </td>
+        </tr>
+        <tr>
+          <td><span class="badge-common">공통 (고1)</span></td>
+          <td><strong>공통수학2</strong><br>(구 수학 상 일부 + 하)</td>
+          <td>
+            <div class="unit-links">
+              <a href="#/math/high/common2/geometry-eq.html">1. 도형의 방정식</a> ·
+              <a href="#/math/high/common2/set.html">2. 집합과 명제</a> ·
+              <a href="#/math/high/common2/functions.html">3. 함수와 그래프</a>
+            </div>
+          </td>
+          <td><strong>간접 출제</strong><br>(기초 도구)</td>
+          <td>
+            ① 2015 '수학 상'의 <strong>도형의 방정식</strong>이 2학기로 이동<br>
+            ② 평면좌표에서 <strong>선분의 외분점 삭제</strong> (내분점만 유지)<br>
+            ③ 집합·명제 및 유리·무리함수 체계 유지
+          </td>
+        </tr>
+        <tr>
+          <td><span class="badge-csat">일반 선택</span></td>
+          <td><strong>대수</strong><br>(구 수학Ⅰ)</td>
+          <td>
+            <div class="unit-links">
+              <strong>Ⅰ. 지수함수와 로그함수:</strong>
+              <a href="#/math/high/algebra/exponent.html">지수</a> ·
+              <a href="#/math/high/algebra/log.html">로그</a> ·
+              <a href="#/math/high/algebra/exp-log-app.html">지수·로그함수와 활용</a><br>
+              <strong>Ⅱ. 삼각함수:</strong>
+              <a href="#/math/high/algebra/trig/index.html">삼각함수의 뜻과 그래프</a> ·
+              <a href="#/math/high/algebra/trig/trig-eq.html">삼각방정식·부등식</a> ·
+              <a href="#/math/high/algebra/trig/law_sin.html">사인법칙</a> ·
+              <a href="#/math/high/algebra/trig/law_cos.html">코사인법칙</a><br>
+              <strong>Ⅲ. 수열:</strong>
+              <a href="#/math/high/algebra/sequence.html">등차·등비수열</a> ·
+              <a href="#/math/high/algebra/sequence-sum.html">수열의 합</a> ·
+              <a href="#/math/high/algebra/induction.html">수학적 귀납법</a>
+            </div>
+          </td>
+          <td><strong>직접 출제</strong><br>(공통 필수)</td>
+          <td>
+            ① '수학Ⅰ'에서 <strong>대수</strong>로 과목명 개편<br>
+            ② 단원 구조(지수·로그·삼각·수열)는 2015와 높은 연속성 유지<br>
+            ③ 초월함수의 대수적 성질과 도형(사인·코사인법칙) 결합 문항이 수능 핵심 변별 축
+          </td>
+        </tr>
+        <tr>
+          <td><span class="badge-csat">일반 선택</span></td>
+          <td><strong>미적분Ⅰ</strong><br>(구 수학Ⅱ)</td>
+          <td>
+            <div class="unit-links">
+              <a href="#/math/high/calculus1/overview.html">0. 미적분Ⅰ 개관</a> ·
+              <a href="#/math/high/calculus1/limit.html">1. 함수의 극한과 연속</a> ·
+              <a href="#/math/high/calculus1/differentiation.html">2. 미분</a> ·
+              <a href="#/math/high/calculus1/integration.html">3. 적분</a>
+            </div>
+          </td>
+          <td><strong>직접 출제</strong><br>(공통 필수)</td>
+          <td>
+            ① '수학Ⅱ'에서 <strong>미적분Ⅰ</strong>로 명칭 변경(다항함수 해석학 정체성 명시)<br>
+            ② 다항함수의 극한·연속·도함수·그래프 추론·정적분과 넓이·속도/거리 핵심 유지<br>
+            ③ 2028 수능 최고난도 문항(3·4차 함수 그래프 추론)의 핵심 무대
+          </td>
+        </tr>
+        <tr>
+          <td><span class="badge-csat">일반 선택</span></td>
+          <td><strong>확률과 통계</strong><br>(구 확률과 통계)</td>
+          <td>
+            <div class="unit-links">
+              <a href="#/math/high/probstat/counting.html">1. 경우의 수</a> ·
+              <a href="#/math/high/probstat/probability.html">2. 확률</a> ·
+              <a href="#/math/high/probstat/statistics.html">3. 통계</a>
+            </div>
+          </td>
+          <td><strong>직접 출제</strong><br>(공통 필수)</td>
+          <td>
+            ① <strong>2028 수능 전원 필수 과목화</strong> (선택 → 공통)<br>
+            ② 경우의 수에서 <strong>원순열 삭제</strong> (중복순열·같은 것이 있는 순열·중복조합·이항정리 유지)<br>
+            ③ 통계에서 <strong>모비율과 표본비율·모비율의 추정 추가</strong>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="badge-career">진로 선택</span></td>
+          <td><strong>미적분Ⅱ</strong><br>(구 미적분)</td>
+          <td>
+            <div class="unit-links">
+              <a href="#/math/high/calculus2/sequence-limit.html">1. 수열의 극한</a> ·
+              <a href="#/math/high/calculus2/trig-addition.html">2. 삼각함수 덧셈정리·극한</a> ·
+              <a href="#/math/high/calculus2/diff-methods.html">3. 여러 가지 미분법</a> ·
+              <a href="#/math/high/calculus2/int-methods.html">4. 여러 가지 적분법</a>
+            </div>
+          </td>
+          <td><span class="badge-del">수능 제외</span><br>(내신·이공계 권장)</td>
+          <td>
+            ① 일반 선택(수능 선택)에서 <strong>진로 선택</strong>으로 이동, <strong>2028 수능 직접 출제 제외</strong><br>
+            ② 대수(초월함수)와 미적분Ⅰ(미적분 원리)을 결합한 완성 단계<br>
+            ③ 이공·자연·의약학 계열 수시·정시 교과이수 핵심 권장과목
+          </td>
+        </tr>
+        <tr>
+          <td><span class="badge-career">진로 선택</span></td>
+          <td><strong>기하</strong><br>(구 기하)</td>
+          <td>
+            <div class="unit-links">
+              <a href="#/math/high/geometry/conics.html">1. 이차곡선</a> ·
+              <a href="#/math/high/geometry/space-geometry.html">2. 공간도형과 공간좌표</a> ·
+              <a href="#/math/high/geometry/vectors.html">3. 벡터 (평면·공간벡터)</a>
+            </div>
+          </td>
+          <td><span class="badge-del">수능 제외</span><br>(내신·이공계 권장)</td>
+          <td>
+            ① <strong>2028 수능 직접 출제 제외</strong><br>
+            ② <strong>공간벡터 재도입</strong> (뜻·연산·성분·내적; <em>공간의 직선·평면 방정식은 제외</em>)<br>
+            ③ 단원 순서 개편: 공간좌표(2단원) 학습 후 평면·공간벡터 통합(3단원)
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>중등 수학에서 진로 선택까지: 과목 연계 계통도와 핵심 개념 도약</h2>
+    <p>
+      고등 수학에서 가장 흔한 실패 원인은 각 과목을 서로 독립된 7개의 단절된 과목으로 취급하는 것입니다.
+      실제로 고등 수학은 <strong>중등 수학 → 공통수학1·2 → 일반 선택 3과목 → 진로 선택 2과목</strong>으로 이어지는
+      강력한 누적 위계(Spiral Hierarchy)를 가집니다. 예를 들어 <strong>미적분Ⅱ</strong>의 초월함수 미분은
+      <em>대수</em>의 지수·로그·삼각함수와 <em>미적분Ⅰ</em>의 도함수 개념이 동시에 결합되어야 비로소 성립하며,
+      <strong>기하</strong>의 공간벡터 내적은 <em>대수</em>의 코사인법칙과 <em>공통수학2</em>의 좌표·도형 해석을 직접 이어받습니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 840 445" width="840" height="445" role="img" aria-label="중등 수학에서 고1 공통수학1과 2, 일반 선택 2028 수능 공통 3과목, 진로 선택 이공계 핵심 2과목으로 이어지는 2022 개정 고등 수학 과목 연계 계통도">
+        <defs>
+          <marker id="arr-tree-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M 0 1 L 7 4 L 0 7 Z" fill="#2b6cb0" />
+          </marker>
+          <marker id="arr-tree-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M 0 1 L 7 4 L 0 7 Z" fill="#2f855a" />
+          </marker>
+          <marker id="arr-tree-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M 0 1 L 7 4 L 0 7 Z" fill="#b7791f" />
+          </marker>
+          <marker id="arr-tree-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M 0 1 L 7 4 L 0 7 Z" fill="#64748b" />
+          </marker>
+        </defs>
+
+        <!-- Clean light canvas for light and dark mode legibility -->
+        <rect x="0" y="0" width="840" height="445" rx="8" fill="#ffffff" />
+
+        <!-- Title -->
+        <text x="420" y="26" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">2022 개정 고등 수학 과목 연계 계통도 (중등 → 공통 → 일반 선택 → 진로 선택)</text>
+
+        <!-- Stage Background Columns -->
+        <rect x="14" y="42" width="160" height="352" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <rect x="208" y="42" width="176" height="352" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+        <rect x="422" y="42" width="194" height="352" rx="8" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="6,3" />
+        <rect x="652" y="42" width="174" height="352" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" />
+
+        <!-- Column Headers -->
+        <text x="94" y="63" font-size="12.5" font-weight="700" text-anchor="middle" fill="#334155">중등 수학 (선수 토대)</text>
+        <text x="296" y="63" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">고1 공통 (수능 간접)</text>
+        <text x="519" y="63" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">일반 선택 (2028 수능 공통)</text>
+        <text x="739" y="63" font-size="12.5" font-weight="700" text-anchor="middle" fill="#92400e">진로 선택 (이공계 핵심)</text>
+
+        <!-- Column 1: Middle School Cards -->
+        <g>
+          <rect x="24" y="78" width="140" height="66" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="94" y="99" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">수와 식 · 방정식</text>
+          <text x="94" y="116" font-size="10.5" text-anchor="middle" fill="#475569">인수분해 · 실수 체계</text>
+          <text x="94" y="132" font-size="10.5" text-anchor="middle" fill="#475569">이차방정식 · 부등식</text>
+
+          <rect x="24" y="156" width="140" height="66" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="94" y="177" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">함수와 그래프</text>
+          <text x="94" y="194" font-size="10.5" text-anchor="middle" fill="#475569">좌표평면 · 정비례/반비례</text>
+          <text x="94" y="210" font-size="10.5" text-anchor="middle" fill="#475569">일차함수 · 이차함수</text>
+
+          <rect x="24" y="234" width="140" height="66" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="94" y="255" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">도형 · 삼각비</text>
+          <text x="94" y="272" font-size="10.5" text-anchor="middle" fill="#475569">닮음 · 피타고라스 정리</text>
+          <text x="94" y="288" font-size="10.5" text-anchor="middle" fill="#475569">삼각비 · 원의 성질</text>
+
+          <rect x="24" y="312" width="140" height="68" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="94" y="333" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">경우의 수 · 통계</text>
+          <text x="94" y="350" font-size="10.5" text-anchor="middle" fill="#475569">사건과 확률 기초</text>
+          <text x="94" y="366" font-size="10.5" text-anchor="middle" fill="#475569">대표값 · 산포도 · 상자그림</text>
+        </g>
+
+        <!-- Column 2: Common Math 1 and 2 (clickable SPA links) -->
+        <a class="svg-node-link" href="#/math/high/common1/polynomial.html">
+          <title>공통수학1 다항식으로 이동</title>
+          <rect x="220" y="78" width="152" height="142" rx="7" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.8" />
+          <rect x="220" y="78" width="152" height="28" rx="7" fill="#2b6cb0" />
+          <text x="296" y="97" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">공통수학1 (고1-1)</text>
+          <text x="232" y="124" font-size="11" fill="#1e293b">① 다항식 · 나머지정리</text>
+          <text x="232" y="144" font-size="11" fill="#1e293b">② 복소수 · 방정식/부등식</text>
+          <text x="232" y="164" font-size="11" fill="#1e293b">③ 경우의 수 (순열·조합)</text>
+          <text x="232" y="186" font-size="11" font-weight="700" fill="#2f855a">④ 행렬 [2022 재도입]</text>
+          <text x="232" y="206" font-size="10" fill="#64748b">(역행렬·연립방정식 제외)</text>
+        </a>
+
+        <a class="svg-node-link" href="#/math/high/common2/geometry-eq.html">
+          <title>공통수학2 도형의 방정식으로 이동</title>
+          <rect x="220" y="238" width="152" height="142" rx="7" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.8" />
+          <rect x="220" y="238" width="152" height="28" rx="7" fill="#2b6cb0" />
+          <text x="296" y="257" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">공통수학2 (고1-2)</text>
+          <text x="232" y="284" font-size="11" font-weight="700" fill="#1e4e8c">① 도형의 방정식 [이동]</text>
+          <text x="232" y="302" font-size="10" fill="#c53030">   (선분의 외분점 삭제)</text>
+          <text x="232" y="324" font-size="11" fill="#1e293b">② 집합과 명제 · 절대부등식</text>
+          <text x="232" y="346" font-size="11" fill="#1e293b">③ 함수 · 합성/역함수</text>
+          <text x="232" y="366" font-size="11" fill="#1e293b">   유리함수 · 무리함수</text>
+        </a>
+
+        <!-- Column 3: General Electives (2028 CSAT Common) -->
+        <a class="svg-node-link" href="#/math/high/algebra/exponent.html">
+          <title>대수 지수 단원으로 이동</title>
+          <rect x="434" y="78" width="170" height="90" rx="7" fill="#ffffff" stroke="#2f855a" stroke-width="1.8" />
+          <rect x="434" y="78" width="170" height="26" rx="7" fill="#2f855a" />
+          <text x="519" y="96" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">대수 (구 수학Ⅰ)</text>
+          <text x="446" y="121" font-size="11" fill="#1e293b">· 지수함수와 로그함수</text>
+          <text x="446" y="139" font-size="11" fill="#1e293b">· 삼각함수 · 사인/코사인법칙</text>
+          <text x="446" y="157" font-size="11" fill="#1e293b">· 등차/등비수열 · Σ · 귀납법</text>
+        </a>
+
+        <a class="svg-node-link" href="#/math/high/calculus1/overview.html">
+          <title>미적분Ⅰ 개관으로 이동</title>
+          <rect x="434" y="182" width="170" height="90" rx="7" fill="#ffffff" stroke="#2f855a" stroke-width="1.8" />
+          <rect x="434" y="182" width="170" height="26" rx="7" fill="#2f855a" />
+          <text x="519" y="200" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">미적분Ⅰ (구 수학Ⅱ)</text>
+          <text x="446" y="225" font-size="11" fill="#1e293b">· 함수의 극한과 연속</text>
+          <text x="446" y="243" font-size="11" fill="#1e293b">· 다항함수 미분 · 그래프 추론</text>
+          <text x="446" y="261" font-size="11" fill="#1e293b">· 부정적분 · 정적분과 넓이</text>
+        </a>
+
+        <a class="svg-node-link" href="#/math/high/probstat/counting.html">
+          <title>확률과 통계 경우의 수로 이동</title>
+          <rect x="434" y="286" width="170" height="94" rx="7" fill="#ffffff" stroke="#2f855a" stroke-width="1.8" />
+          <rect x="434" y="286" width="170" height="26" rx="7" fill="#2f855a" />
+          <text x="519" y="304" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">확률과 통계 (수능 필수)</text>
+          <text x="446" y="328" font-size="11" fill="#1e293b">· 경우의 수 <tspan fill="#c53030" font-weight="700">(원순열 삭제)</tspan></text>
+          <text x="446" y="346" font-size="11" fill="#1e293b">· 확률 · 조건부확률 · 독립</text>
+          <text x="446" y="364" font-size="11" fill="#1e293b">· 통계 <tspan fill="#2f855a" font-weight="700">(모비율 추정 추가)</tspan></text>
+        </a>
+
+        <!-- Column 4: Career Electives (STEM Core) -->
+        <a class="svg-node-link" href="#/math/high/calculus2/sequence-limit.html">
+          <title>미적분Ⅱ 수열의 극한으로 이동</title>
+          <rect x="664" y="78" width="150" height="120" rx="7" fill="#ffffff" stroke="#b7791f" stroke-width="1.8" />
+          <rect x="664" y="78" width="150" height="26" rx="7" fill="#b7791f" />
+          <text x="739" y="96" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">미적분Ⅱ (구 미적분)</text>
+          <text x="674" y="121" font-size="11" fill="#1e293b">· 수열의 극한 · 급수</text>
+          <text x="674" y="139" font-size="11" fill="#1e293b">· 초월함수 극한 · 덧셈정리</text>
+          <text x="674" y="157" font-size="11" fill="#1e293b">· 여러 가지 미분법/적분법</text>
+          <text x="674" y="182" font-size="10.5" font-weight="700" fill="#c53030">※ 2028 수능 제외</text>
+        </a>
+
+        <a class="svg-node-link" href="#/math/high/geometry/conics.html">
+          <title>기하 이차곡선으로 이동</title>
+          <rect x="664" y="212" width="150" height="120" rx="7" fill="#ffffff" stroke="#b7791f" stroke-width="1.8" />
+          <rect x="664" y="212" width="150" height="26" rx="7" fill="#b7791f" />
+          <text x="739" y="230" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">기하 (공간벡터 복귀)</text>
+          <text x="674" y="255" font-size="10.8" fill="#1e293b">· 이차곡선(포물선·타원)</text>
+          <text x="674" y="273" font-size="10.8" fill="#1e293b">· 쌍곡선 · 공간도형/좌표</text>
+          <text x="674" y="291" font-size="11" font-weight="700" fill="#2f855a">· 평면·공간벡터 [재도입]</text>
+          <text x="674" y="316" font-size="10.5" font-weight="700" fill="#c53030">※ 2028 수능 제외</text>
+        </a>
+
+        <rect x="664" y="344" width="150" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-dasharray="4,2" />
+        <text x="739" y="360" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400e">기타 진로·융합 선택</text>
+        <text x="739" y="373" font-size="9.8" text-anchor="middle" fill="#78350f">경제수학 · AI수학 · 실용통계</text>
+
+        <!-- Flow Arrows: Col 1 -> Col 2 -->
+        <path d="M 164 111 L 218 111" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-tree-slate)" />
+        <path d="M 164 189 C 190 189, 190 155, 218 155" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-tree-slate)" />
+        <path d="M 164 189 C 190 189, 190 340, 218 340" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-tree-slate)" />
+        <path d="M 164 267 L 218 282" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-tree-slate)" />
+        <path d="M 164 346 C 192 346, 196 172, 218 172" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr-tree-slate)" />
+
+        <!-- Flow Arrows: Col 2 -> Col 3 -->
+        <path d="M 372 118 L 432 118" fill="none" stroke="#2b6cb0" stroke-width="1.8" marker-end="url(#arr-tree-blue)" />
+        <path d="M 372 145 C 402 145, 402 215, 432 215" fill="none" stroke="#2b6cb0" stroke-width="1.7" marker-end="url(#arr-tree-blue)" />
+        <path d="M 372 172 C 408 172, 396 322, 432 322" fill="none" stroke="#2b6cb0" stroke-width="1.7" marker-end="url(#arr-tree-blue)" />
+        <path d="M 372 340 C 404 340, 404 140, 432 140" fill="none" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-tree-blue)" />
+        <path d="M 372 340 C 404 340, 404 242, 432 242" fill="none" stroke="#2b6cb0" stroke-width="1.8" marker-end="url(#arr-tree-blue)" />
+
+        <!-- Flow Arrows: Col 2/3 -> Col 4 -->
+        <path d="M 604 115 L 662 115" fill="none" stroke="#2f855a" stroke-width="2" marker-end="url(#arr-tree-green)" />
+        <path d="M 604 220 C 634 220, 634 155, 662 155" fill="none" stroke="#2f855a" stroke-width="2" marker-end="url(#arr-tree-green)" />
+        <path d="M 604 142 C 636 142, 632 288, 662 288" fill="none" stroke="#b7791f" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-tree-amber)" />
+        <path d="M 372 286 C 408 286, 412 388, 520 388 C 625 388, 634 252, 662 252" fill="none" stroke="#b7791f" stroke-width="1.7" marker-end="url(#arr-tree-amber)" />
+
+        <!-- Legend -->
+        <rect x="14" y="404" width="812" height="30" rx="5" fill="#f8fafc" stroke="#e2e8f0" />
+        <line x1="28" y1="419" x2="54" y2="419" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arr-tree-blue)" />
+        <text x="62" y="423" font-size="10.8" fill="#334155">직접 선수 연계</text>
+        <line x1="160" y1="419" x2="186" y2="419" stroke="#b7791f" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-tree-amber)" />
+        <text x="194" y="423" font-size="10.8" fill="#334155">융합·간접 도구 연계 (예: 코사인법칙 → 공간벡터 내적)</text>
+        <text x="540" y="423" font-size="10.8" font-weight="700" fill="#1e4e8c">※ 과목 카드를 클릭하면 해당 첫 단원으로 이동합니다.</text>
+      </svg>
+      <div class="caption">2022 개정 교육과정 고등 수학 과목 연계 계통도. 중등 4개 영역이 고1 공통수학1·2에서 통합된 뒤, 2028 수능 공통 3과목(일반 선택)과 이공계 핵심 2과목(진로 선택)으로 뻗어 나간다.</div>
+    </div>
+
+    <p>
+      과목별 학습을 가로로 관통하는 <strong>4대 수학 영역(대수·해석·확률통계·기하)</strong>의 관점에서 보면,
+      중학교에서 고등학교 진로 선택까지 수학적 도구가 어떻게 단계별로 추상화·확장되는지가 훨씬 선명하게 드러납니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 840 315" width="840" height="315" role="img" aria-label="대수, 해석, 확률통계, 기하 4대 영역별 중등에서 고교 진로 선택까지 핵심 도구 진화 지도">
+        <defs>
+          <marker id="arr-evo-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#2b6cb0" /></marker>
+          <marker id="arr-evo-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#0f766e" /></marker>
+          <marker id="arr-evo-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#b7791f" /></marker>
+          <marker id="arr-evo-p" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#6b46c1" /></marker>
+        </defs>
+        <rect x="0" y="0" width="840" height="315" rx="8" fill="#ffffff" />
+        <text x="420" y="25" font-size="14.5" font-weight="700" text-anchor="middle" fill="#1e293b">고등 수학 4대 영역별 핵심 수학 도구 진화 지도 (나선형 확장)</text>
+
+        <!-- Column Headers -->
+        <text x="64" y="48" font-size="11.5" font-weight="700" text-anchor="middle" fill="#475569">영역</text>
+        <text x="196" y="48" font-size="11.5" font-weight="700" text-anchor="middle" fill="#475569">중등 수학</text>
+        <text x="380" y="48" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">고1 공통수학1·2</text>
+        <text x="564" y="48" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">일반 선택 (수능 공통)</text>
+        <text x="742" y="48" font-size="11.5" font-weight="700" text-anchor="middle" fill="#92400e">진로 선택 · 대학 연계</text>
+
+        <!-- Row 1: 대수 -->
+        <rect x="16" y="58" width="94" height="52" rx="6" fill="#2b6cb0" />
+        <text x="63" y="81" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">대수·수식</text>
+        <text x="63" y="98" font-size="10" text-anchor="middle" fill="#dbeafe">Algebra</text>
+
+        <rect x="122" y="58" width="148" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+        <text x="196" y="80" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">실수 · 이차방정식</text>
+        <text x="196" y="97" font-size="10.2" text-anchor="middle" fill="#334155">인수분해, 근의 공식</text>
+
+        <rect x="306" y="58" width="148" height="52" rx="6" fill="#eff6ff" stroke="#60a5fa" />
+        <text x="380" y="80" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">복소수 · 고차식 · 행렬</text>
+        <text x="380" y="97" font-size="10.2" text-anchor="middle" fill="#334155">나머지정리, AB ≠ BA</text>
+
+        <rect x="490" y="58" width="148" height="52" rx="6" fill="#dbeafe" stroke="#2b6cb0" stroke-width="1.5" />
+        <text x="564" y="80" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">지수·로그 · 수열 (Σ)</text>
+        <text x="564" y="97" font-size="10.2" text-anchor="middle" fill="#1e40af">수학적 귀납법 (대수)</text>
+
+        <rect x="668" y="58" width="154" height="52" rx="6" fill="#f8fafc" stroke="#2b6cb0" stroke-dasharray="4,2" />
+        <text x="745" y="80" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">선형대수 · AI 수학</text>
+        <text x="745" y="97" font-size="10.2" text-anchor="middle" fill="#475569">행렬변환, 최적화, 급수</text>
+
+        <line x1="270" y1="84" x2="303" y2="84" stroke="#2b6cb0" stroke-width="1.8" marker-end="url(#arr-evo-b)" />
+        <line x1="454" y1="84" x2="487" y2="84" stroke="#2b6cb0" stroke-width="1.8" marker-end="url(#arr-evo-b)" />
+        <line x1="638" y1="84" x2="665" y2="84" stroke="#2b6cb0" stroke-width="1.8" marker-end="url(#arr-evo-b)" />
+
+        <!-- Row 2: 해석 -->
+        <rect x="16" y="120" width="94" height="52" rx="6" fill="#0f766e" />
+        <text x="63" y="143" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">해석·함수</text>
+        <text x="63" y="160" font-size="10" text-anchor="middle" fill="#ccfbf1">Analysis</text>
+
+        <rect x="122" y="120" width="148" height="52" rx="6" fill="#f0fdfa" stroke="#5eead4" />
+        <text x="196" y="142" font-size="11" font-weight="700" text-anchor="middle" fill="#134e4a">일차 · 이차함수</text>
+        <text x="196" y="159" font-size="10.2" text-anchor="middle" fill="#334155">기울기, 꼭짓점, 대칭축</text>
+
+        <rect x="306" y="120" width="148" height="52" rx="6" fill="#f0fdfa" stroke="#2dd4bf" />
+        <text x="380" y="142" font-size="11" font-weight="700" text-anchor="middle" fill="#134e4a">함수 일반화 · 대칭이동</text>
+        <text x="380" y="159" font-size="10.2" text-anchor="middle" fill="#334155">합성/역함수, 유리·무리함수</text>
+
+        <rect x="490" y="120" width="148" height="52" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+        <text x="564" y="142" font-size="11" font-weight="700" text-anchor="middle" fill="#134e4a">극한 · 다항함수 미적분</text>
+        <text x="564" y="159" font-size="10.2" text-anchor="middle" fill="#115e59">f'(x), 정적분 (미적분Ⅰ)</text>
+
+        <rect x="668" y="120" width="154" height="52" rx="6" fill="#fef3c7" stroke="#b7791f" stroke-width="1.5" />
+        <text x="745" y="142" font-size="11" font-weight="700" text-anchor="middle" fill="#78350f">초월함수 미적분 (미적분Ⅱ)</text>
+        <text x="745" y="159" font-size="9.6" text-anchor="middle" fill="#92400e">eˣ, ln x, sin x, 치환·부분적분</text>
+
+        <line x1="270" y1="146" x2="303" y2="146" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-evo-g)" />
+        <line x1="454" y1="146" x2="487" y2="146" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-evo-g)" />
+        <line x1="638" y1="146" x2="665" y2="146" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-evo-g)" />
+
+        <!-- Row 3: 확률통계 -->
+        <rect x="16" y="182" width="94" height="52" rx="6" fill="#b7791f" />
+        <text x="63" y="205" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">확률·통계</text>
+        <text x="63" y="222" font-size="10" text-anchor="middle" fill="#fef3c7">Prob &amp; Stat</text>
+
+        <rect x="122" y="182" width="148" height="52" rx="6" fill="#fffbeb" stroke="#fcd34d" />
+        <text x="196" y="204" font-size="11" font-weight="700" text-anchor="middle" fill="#78350f">경우의 수 · 기술통계</text>
+        <text x="196" y="221" font-size="10.2" text-anchor="middle" fill="#334155">평균·분산·상자그림·산점도</text>
+
+        <rect x="306" y="182" width="148" height="52" rx="6" fill="#fffbeb" stroke="#f59e0b" />
+        <text x="380" y="204" font-size="11" font-weight="700" text-anchor="middle" fill="#78350f">합·곱의 법칙 · 순열/조합</text>
+        <text x="380" y="221" font-size="10.2" text-anchor="middle" fill="#334155">nPr, nCr (공통수학1)</text>
+
+        <rect x="490" y="182" width="148" height="52" rx="6" fill="#fef3c7" stroke="#b7791f" stroke-width="1.5" />
+        <text x="564" y="204" font-size="11" font-weight="700" text-anchor="middle" fill="#78350f">확률분포 · 통계적 추정</text>
+        <text x="564" y="221" font-size="10.2" text-anchor="middle" fill="#92400e">정규분포, 모평균·모비율 추정</text>
+
+        <rect x="668" y="182" width="154" height="52" rx="6" fill="#f8fafc" stroke="#b7791f" stroke-dasharray="4,2" />
+        <text x="745" y="204" font-size="11" font-weight="700" text-anchor="middle" fill="#78350f">실용통계 · 데이터과학</text>
+        <text x="745" y="221" font-size="10.2" text-anchor="middle" fill="#475569">가설검정, 회귀분석, 베이즈</text>
+
+        <line x1="270" y1="208" x2="303" y2="208" stroke="#b7791f" stroke-width="1.8" marker-end="url(#arr-evo-a)" />
+        <line x1="454" y1="208" x2="487" y2="208" stroke="#b7791f" stroke-width="1.8" marker-end="url(#arr-evo-a)" />
+        <line x1="638" y1="208" x2="665" y2="208" stroke="#b7791f" stroke-width="1.8" marker-end="url(#arr-evo-a)" />
+
+        <!-- Row 4: 기하 -->
+        <rect x="16" y="244" width="94" height="52" rx="6" fill="#6b46c1" />
+        <text x="63" y="267" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">기하·도형</text>
+        <text x="63" y="284" font-size="10" text-anchor="middle" fill="#ede9fe">Geometry</text>
+
+        <rect x="122" y="244" width="148" height="52" rx="6" fill="#f5f3ff" stroke="#c4b5fd" />
+        <text x="196" y="266" font-size="11" font-weight="700" text-anchor="middle" fill="#4c1d95">논증기하 · 삼각비</text>
+        <text x="196" y="283" font-size="10.2" text-anchor="middle" fill="#334155">닮음, 원주각, 피타고라스</text>
+
+        <rect x="306" y="244" width="148" height="52" rx="6" fill="#f5f3ff" stroke="#a78bfa" />
+        <text x="380" y="266" font-size="11" font-weight="700" text-anchor="middle" fill="#4c1d95">해석기하 (도형 방정식)</text>
+        <text x="380" y="283" font-size="10.2" text-anchor="middle" fill="#334155">내분점, 직선·원, 평행/대칭</text>
+
+        <rect x="490" y="244" width="148" height="52" rx="6" fill="#ede9fe" stroke="#6b46c1" stroke-width="1.5" />
+        <text x="564" y="266" font-size="11" font-weight="700" text-anchor="middle" fill="#4c1d95">삼각함수 도형 활용</text>
+        <text x="564" y="283" font-size="10.2" text-anchor="middle" fill="#5b21b6">사인·코사인법칙 (대수 융합)</text>
+
+        <rect x="668" y="244" width="154" height="52" rx="6" fill="#fef3c7" stroke="#b7791f" stroke-width="1.5" />
+        <text x="745" y="266" font-size="11" font-weight="700" text-anchor="middle" fill="#78350f">이차곡선 · 3D 공간벡터</text>
+        <text x="745" y="283" font-size="10.2" text-anchor="middle" fill="#92400e">정사영, 공간좌표, 내적 (기하)</text>
+
+        <line x1="270" y1="270" x2="303" y2="270" stroke="#6b46c1" stroke-width="1.8" marker-end="url(#arr-evo-p)" />
+        <line x1="454" y1="270" x2="487" y2="270" stroke="#6b46c1" stroke-width="1.8" marker-end="url(#arr-evo-p)" />
+        <line x1="638" y1="270" x2="665" y2="270" stroke="#6b46c1" stroke-width="1.8" marker-end="url(#arr-evo-p)" />
+      </svg>
+      <div class="caption">4대 수학 영역의 나선형 진화 지도. 중등의 구체적 개념이 고1 공통수학에서 대수적 기호·좌표로 통합된 뒤, 일반 선택과 진로 선택에서 극한·확률추론·3차원 벡터로 확장된다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>고등 수학 7개 과목을 대표하는 핵심 정체성 공식 한눈에 보기</strong>
+      <ul>
+        <li><strong>공통수학1</strong> — 나머지정리와 행렬 곱셈: \(P(x) = (x-\alpha)Q(x) + P(\alpha)\), \(\quad (AB)_{ij} = \sum_{k} a_{ik} b_{kj}\) (단, 일반적으로 \(AB \neq BA\))</li>
+        <li><strong>공통수학2</strong> — 점과 직선 사이의 거리·내분점·역함수: \(d = \dfrac{|ax_1 + by_1 + c|}{\sqrt{a^2 + b^2}}\), \(\quad f(a) = b \iff f^{-1}(b) = a\)</li>
+        <li><strong>대수</strong> — 로그 변환·코사인법칙·수열의 합: \(a^x = N \iff x = \log_a N\), \(\quad a^2 = b^2 + c^2 - 2bc\cos A\), \(\quad S_n - S_{n-1} = a_n \; (n \ge 2)\)</li>
+        <li><strong>미적분Ⅰ</strong> — 도함수의 정의와 미적분 기본정리: \(f'(x) = \displaystyle\lim_{h \to 0} \frac{f(x+h) - f(x)}{h}\), \(\quad \displaystyle\int_a^b f(x)\,dx = F(b) - F(a)\)</li>
+        <li><strong>확률과 통계</strong> — 조건부확률과 모비율 신뢰구간: \(P(B \mid A) = \dfrac{P(A \cap B)}{P(A)}\), \(\quad \hat{p} - z_{\alpha/2}\sqrt{\dfrac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + z_{\alpha/2}\sqrt{\dfrac{\hat{p}\hat{q}}{n}}\)</li>
+        <li><strong>미적분Ⅱ</strong> — 초월함수 극한과 부분적분법: \(\displaystyle\lim_{x \to 0} \frac{\sin x}{x} = 1\), \(\quad \displaystyle\lim_{x \to 0} \frac{e^x - 1}{x} = 1\), \(\quad \displaystyle\int f(x)g'(x)\,dx = f(x)g(x) - \int f'(x)g(x)\,dx\)</li>
+        <li><strong>기하</strong> — 정사영과 공간벡터의 내적: \(S' = S\cos\theta\), \(\quad \vec{a}\cdot\vec{b} = |\vec{a}||\vec{b}|\cos\theta = a_1 b_1 + a_2 b_2 + a_3 b_3\)</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>취약 단원 역추적 진단표: 선택 과목에서 막힐 때 반드시 복습해야 할 선수 단원</caption>
+      <thead>
+        <tr>
+          <th>학습 중인 선택 과목 단원</th>
+          <th>막히는 증상 (학생 대표 어려움)</th>
+          <th>직결 고1 공통수학 선수 단원</th>
+          <th>직결 중등 수학 선수 단원</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>대수 · 지수/로그함수</strong></td>
+          <td>밑 범위(\(0 &lt; a &lt; 1\) vs \(a &gt; 1\))에 따른 부등호 반전과 역함수 그래프 대칭 혼동</td>
+          <td><a href="#/math/high/common2/functions.html">공통수학2 · 함수와 역함수</a>, <a href="#/math/high/common2/geometry-eq.html">도형의 이동</a></td>
+          <td><a href="#/math/middle/2-1.html">중2-1 · 지수법칙과 일차부등식</a>, <a href="#/math/middle/3-1.html">중3-1 · 제곱근</a></td>
+        </tr>
+        <tr>
+          <td><strong>대수 · 삼각함수 활용</strong></td>
+          <td>도형 안에서 사인/코사인법칙 적용 삼각형과 외접원 반지름 \(R\)을 못 찾음</td>
+          <td><a href="#/math/high/common2/geometry-eq.html">공통수학2 · 원의 방정식</a></td>
+          <td><a href="#/math/middle/3-2.html">중3-2 · 삼각비와 원주각·내접사각형</a>, <a href="#/math/middle/2-2.html">중2-2 · 닮음</a></td>
+        </tr>
+        <tr>
+          <td><strong>미적분Ⅰ · 미분과 적분</strong></td>
+          <td>극한 부정형(\(\frac{0}{0}\)) 인수분해 지연, \(f'(x)=0\) 부호 변화로 3·4차 그래프 개형 작성 실패</td>
+          <td><a href="#/math/high/common1/polynomial.html">공통수학1 · 나머지정리/인수분해</a>, <a href="#/math/high/common1/equations.html">이차함수·이차부등식</a></td>
+          <td><a href="#/math/middle/3-1.html">중3-1 · 이차방정식과 이차함수 그래프</a></td>
+        </tr>
+        <tr>
+          <td><strong>확률과 통계 · 경우의 수/확률</strong></td>
+          <td>합의 법칙(사건 분할)과 곱의 법칙(단계 연결)을 구분 못 해 중복·누락 발생</td>
+          <td><a href="#/math/high/common1/counting.html">공통수학1 · 경우의 수(순열·조합)</a>, <a href="#/math/high/common2/set.html">공통수학2 · 집합의 연산</a></td>
+          <td><a href="#/math/middle/2-2.html">중2-2 · 경우의 수와 확률</a>, <a href="#/math/middle/3-2.html">중3-2 · 산포도(분산)</a></td>
+        </tr>
+        <tr>
+          <td><strong>미적분Ⅱ · 초월함수 미적분</strong></td>
+          <td>합성함수·역함수 미분 구조 파악 실패, 삼각치환·부분적분 전략 선택 지연</td>
+          <td><a href="#/math/high/common2/functions.html">공통수학2 · 합성함수와 역함수</a></td>
+          <td>대수(삼각·지수·로그) + 미적분Ⅰ(도함수·정적분) 통합 선수 필수</td>
+        </tr>
+        <tr>
+          <td><strong>기하 · 이차곡선/공간벡터</strong></td>
+          <td>자취의 방정식 유도 난항, 삼수선 정리·정사영을 평면 단면으로 투영하지 못함</td>
+          <td><a href="#/math/high/common2/geometry-eq.html">공통수학2 · 평면좌표·원·평행이동</a></td>
+          <td><a href="#/math/middle/1-2.html">중1-2 · 위치관계/입체도형</a>, <a href="#/math/middle/2-2.html">중2-2 · 피타고라스 정리</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 공통수학 → 일반 선택 → 진로 선택 위계 지도법</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "중학교 수학에서 배운 이차방정식, 일차·이차함수, 피타고라스 정리, 경우의 수가 고등학교 7개 과목에서 각각 어떤 모습으로 진화할까요?", "공통수학1·2는 2028 수능에 직접 출제되지 않는데도 왜 고1 때 구멍이 나면 고2·고3 수능 점수가 무너질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>고1 공통수학 경시 오개념</strong>: "어차피 수능 범위는 대수·미적분Ⅰ·확통뿐이니 고1 수학은 내신만 넘기면 된다"고 착각하는 학생이 많습니다. <em>처방</em>: 미적분Ⅰ의 3차함수 극값·접선 문항과 대수의 삼각함수 문항을 칠판에 띄우고, 실제 풀이 줄의 60% 이상이 <strong>인수정리·이차부등식·원주각·합성/역함수(공통수학1·2 + 중등)</strong>임을 색분필로 표시해 주면 학생의 태도가 즉각 바뀝니다. ② <strong>단원 분절 학습</strong>: 고2 선택 과목에서 막힐 때 해당 단원 문제집만 반복 푸는 학생에게는 위 '취약 단원 역추적 진단표'를 활용해 1~2주 단기 선수 복습(예: 삼각함수 전에 중3-2 원주각 30분 복습)을 먼저 처방하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 고등 수학 전체를 <strong>3층 건물</strong>로 비유해 첫 수업(OT) 판서를 구성합니다. <strong>지하 기초(중등 수학)</strong> → <strong>1층 골조(공통수학1·2: 식·좌표·함수의 문법)</strong> → <strong>2층 본관(일반 선택 3과목: 2028 수능 공통 시험장)</strong> → <strong>3층 전문 연구동(진로 선택 미적분Ⅱ·기하: 이공계 전공 직결)</strong>. 학기 초 이 계통도를 교실 게시판이나 학습지 첫 장에 상시 배치하고, 새 단원에 들어갈 때마다 "지금 우리는 이 건물의 어느 방을 짓고 있으며, 어떤 기둥(선수 단원) 위에 올라가 있는지"를 2분간 짚어 주세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: <strong>공통수학1 다항식·이차함수 → 미적분Ⅰ 극한·도함수 → 미적분Ⅱ 초월함수 미적분</strong>으로 이어지는 '해석학 척추'와, <strong>중3-2 삼각비·원주각 → 공통수학2 원의 방정식 → 대수 사인·코사인법칙 → 기하 공간벡터 내적</strong>으로 이어지는 '기하·삼각 척추', <strong>공통수학1 경우의 수 → 확률과 통계 확률·모비율 추정</strong>의 '데이터 척추' 3개 축을 학년 진도표에 연계 표기하면 수업 설계가 매우 일관됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 고교학점제에서는 학생마다 2~3학년 선택 과목 조합이 다릅니다. 공통수학1·2 단계에서는 인문/이공 진로와 무관하게 <strong>함수 그래프 해석력과 논리적 조건 분기(집합·명제·경우의 수)</strong>를 고르게 다져 주고, 진로 선택(미적분Ⅱ·기하) 수업에서는 계산 테크닉 과잉 출제보다 <em>대수·미적분Ⅰ에서 배운 원리가 어떻게 확장되는지</em>를 서술형·탐구 평가로 묻는 것이 2022 개정 성취기준 취지에 부합합니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2장: 2015 개정 vs 2022 개정 단원 이동·신설·삭제 대조 -->
+    <!-- ===================================================================== -->
+    <h1>2015 개정 vs 2022 개정 단원 이동·신설·삭제 완전 대조</h1>
+
+    <h2>한눈에 보는 2022 개정 6대 핵심 개편 구조</h2>
+    <p>
+      2022 개정 고등 수학의 변화는 단순히 소단원 몇 개를 넣고 뺀 수준이 아닙니다.
+      <strong>데이터·AI 시대의 기초 언어(행렬, 모비율 추정)</strong>와 <strong>이공계 3차원 모델링 기반(공간벡터)</strong>을 복원하고,
+      기계적 공식 암기에 치우쳤던 <strong>선분의 외분점·원순열</strong>을 삭제하여 학습 부담을 재조정한 것이 핵심입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 840 385" width="840" height="385" role="img" aria-label="2015 개정 교육과정 대비 2022 개정 고등 수학의 단원 이동, 신설 및 재도입, 삭제, 명칭 변경 6대 개편 구조도">
+        <rect x="0" y="0" width="840" height="385" rx="8" fill="#ffffff" />
+        <text x="420" y="25" font-size="14.5" font-weight="700" text-anchor="middle" fill="#1e293b">2015 개정 vs 2022 개정 고등 수학 핵심 변동 지도 (이동 · 신설/재도입 · 삭제)</text>
+
+        <!-- Category 1: 신설·재도입 (Green) -->
+        <rect x="18" y="42" width="256" height="295" rx="8" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.5" />
+        <rect x="18" y="42" width="256" height="30" rx="8" fill="#2f855a" />
+        <text x="146" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">신설 · 재도입 (+3 핵심 개념)</text>
+
+        <rect x="30" y="84" width="232" height="72" rx="6" fill="#ffffff" stroke="#86efac" />
+        <text x="42" y="103" font-size="12" font-weight="700" fill="#166534">① 행렬 (공통수학1 4단원)</text>
+        <text x="42" y="120" font-size="10.6" fill="#334155">· 2009 개정 이후 약 10년 만에 복귀</text>
+        <text x="42" y="136" font-size="10.6" fill="#334155">· 뜻, 덧셈·뺄셈·실수배·곱셈·단위행렬</text>
+        <text x="42" y="150" font-size="10" font-weight="700" fill="#c53030">※ 역행렬·행렬식·케일리-해밀턴 제외</text>
+
+        <rect x="30" y="168" width="232" height="72" rx="6" fill="#ffffff" stroke="#86efac" />
+        <text x="42" y="187" font-size="12" font-weight="700" fill="#166534">② 모비율의 추정 (확률과 통계 3단원)</text>
+        <text x="42" y="204" font-size="10.6" fill="#334155">· 표본비율(p̂) 분포와 모비율 신뢰구간</text>
+        <text x="42" y="220" font-size="10.6" fill="#334155">· 2028 수능 공통 범위로 직접 출제</text>
+        <text x="42" y="234" font-size="10" font-weight="700" fill="#166534">※ 여론조사·표본오차 통계 소양 강화</text>
+
+        <rect x="30" y="252" width="232" height="72" rx="6" fill="#ffffff" stroke="#86efac" />
+        <text x="42" y="271" font-size="12" font-weight="700" fill="#166534">③ 공간벡터 (기하 3단원)</text>
+        <text x="42" y="288" font-size="10.6" fill="#334155">· 2015 기하에서 빠졌던 공간벡터 복귀</text>
+        <text x="42" y="304" font-size="10.6" fill="#334155">· 공간벡터 연산·위치벡터·성분·내적</text>
+        <text x="42" y="318" font-size="10" font-weight="700" fill="#c53030">※ 공간 직선·평면의 방정식은 제외</text>
+
+        <!-- Category 2: 학기·위상 이동 (Blue/Amber) -->
+        <rect x="292" y="42" width="268" height="295" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+        <rect x="292" y="42" width="268" height="30" rx="8" fill="#2b6cb0" />
+        <text x="426" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">단원 이동 · 과목 위상 개편</text>
+
+        <rect x="304" y="84" width="244" height="66" rx="6" fill="#ffffff" stroke="#93c5fd" />
+        <text x="316" y="103" font-size="11.8" font-weight="700" fill="#1e4e8c">④ 도형의 방정식 ↔ 경우의 수 맞교환</text>
+        <text x="316" y="121" font-size="10.6" fill="#334155">· 도형의 방정식: 고1-1 → 공통수학2(1단원)</text>
+        <text x="316" y="138" font-size="10.6" fill="#334155">· 경우의 수: 고1-2 → 공통수학1(3단원)</text>
+
+        <rect x="304" y="162" width="244" height="74" rx="6" fill="#ffffff" stroke="#93c5fd" />
+        <text x="316" y="181" font-size="11.8" font-weight="700" fill="#1e4e8c">⑤ 과목명 직관화 및 기하 단원 재배치</text>
+        <text x="316" y="199" font-size="10.5" fill="#334155">· 수학Ⅰ → 대수 / 수학Ⅱ → 미적분Ⅰ</text>
+        <text x="316" y="215" font-size="10.5" fill="#334155">· 미적분 → 미적분Ⅱ (진로 선택 이동)</text>
+        <text x="316" y="230" font-size="10.5" fill="#334155">· 기하: 공간좌표(2) → 평면·공간벡터(3)</text>
+
+        <rect x="304" y="248" width="244" height="76" rx="6" fill="#fffbeb" stroke="#f59e0b" />
+        <text x="316" y="267" font-size="11.8" font-weight="700" fill="#92400e">⑥ 수능 체제 이동 (2028 확정)</text>
+        <text x="316" y="285" font-size="10.6" fill="#334155">· 확률과 통계: 수능 선택 → <tspan font-weight="700" fill="#166534">전원 공통</tspan></text>
+        <text x="316" y="302" font-size="10.6" fill="#334155">· 미적분Ⅱ · 기하: 수능 선택 → <tspan font-weight="700" fill="#c53030">수능 제외</tspan></text>
+        <text x="316" y="317" font-size="10" fill="#78350f">  (심화수학 신설안 최종 미도입)</text>
+
+        <!-- Category 3: 삭제 (Red) -->
+        <rect x="578" y="42" width="244" height="295" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+        <rect x="578" y="42" width="244" height="30" rx="8" fill="#c53030" />
+        <text x="700" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">삭제 · 경감 (-2 핵심 개념)</text>
+
+        <rect x="590" y="84" width="220" height="106" rx="6" fill="#ffffff" stroke="#fca5a5" />
+        <text x="602" y="104" font-size="12" font-weight="700" fill="#9b2c2c">⑦ 선분의 외분점 삭제</text>
+        <text x="602" y="123" font-size="10.6" fill="#334155">· 공통수학2 '평면좌표'에서</text>
+        <text x="602" y="139" font-size="10.6" fill="#334155">  외분점 공식 (mx₂-nx₁)/(m-n) 삭제</text>
+        <text x="602" y="158" font-size="10.5" font-weight="700" fill="#1e4e8c">· 내분점 · 중점만 공식 지도</text>
+        <text x="602" y="176" font-size="10" fill="#64748b">(단, 내분점 역추론을 통한 연장선</text>
+        <text x="602" y="187" font-size="10" fill="#64748b"> 좌표 해석과의 경계는 유의)</text>
+
+        <rect x="590" y="204" width="220" height="120" rx="6" fill="#ffffff" stroke="#fca5a5" />
+        <text x="602" y="224" font-size="12" font-weight="700" fill="#9b2c2c">⑧ 원순열 삭제</text>
+        <text x="602" y="243" font-size="10.6" fill="#334155">· 확률과 통계 1단원 '경우의 수'에서</text>
+        <text x="602" y="259" font-size="10.6" fill="#334155">  원순열 (n-1)! 공식 및 다각형 탁자</text>
+        <text x="602" y="275" font-size="10.6" fill="#334155">  회전 대칭 배열 유형 전면 삭제</text>
+        <text x="602" y="295" font-size="10.5" font-weight="700" fill="#166534">· 유지 항목: 중복순열, 같은 것이</text>
+        <text x="602" y="311" font-size="10.5" font-weight="700" fill="#166534">  있는 순열, 중복조합, 이항정리</text>
+
+        <!-- Bottom note -->
+        <rect x="18" y="346" width="804" height="28" rx="5" fill="#f8fafc" stroke="#e2e8f0" />
+        <text x="420" y="364" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">핵심 기억법: [+3 신설·재도입: 행렬 · 모비율 추정 · 공간벡터] / [-2 삭제: 외분점 · 원순열] / [수능 공통화: 대수 · 미적분Ⅰ · 확통]</text>
+      </svg>
+      <div class="caption">2015 개정 교육과정 대비 2022 개정 고등 수학의 6대 구조 개편 요약. 신설·재도입 3종, 학기·위상 이동, 삭제 2종을 한눈에 구분할 수 있다.</div>
+    </div>
+
+    <h2>2015 개정 vs 2022 개정 단원 이동·신설·삭제 정밀 대조표</h2>
+    <p>
+      실제 수업과 문제 풀이에서 2015 개정 교재·기출문제집을 참고할 때 가장 헷갈리는 세부 경계선을
+      <strong>신설/재도입 · 이동 · 삭제 · 명칭/위상 변경 · 유지(혼동 주의)</strong>로 분류해 정리했습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2015 개정 vs 2022 개정 고등 수학 단원 이동·신설·삭제 정밀 대조표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>세부 단원 · 개념</th>
+          <th>2015 개정 교육과정</th>
+          <th>2022 개정 교육과정</th>
+          <th>2028 수능 영향 및 학습·지도 주의점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge-csat">재도입</span></td>
+          <td><strong>행렬 (Matrix)</strong></td>
+          <td><em>없음</em> (2009 개정 이후 삭제)</td>
+          <td><strong>공통수학1 · 4단원</strong><br>(<a href="#/math/high/common1/matrix.html">행렬</a>)</td>
+          <td>수능 간접 출제 토대. \(2 \times 2\) 중심 덧셈·뺄셈·실수배·곱셈·단위행렬만 다루며, <strong>역행렬·행렬식·케일리-해밀턴·연립일차방정식 풀이는 제외</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-common">이동</span></td>
+          <td><strong>경우의 수 (순열·조합)</strong></td>
+          <td>고1 수학 (하) 마지막 단원</td>
+          <td><strong>공통수학1 · 3단원</strong><br>(<a href="#/math/high/common1/counting.html">경우의 수</a>)</td>
+          <td>1학기로 앞당겨져 행렬 직전에 학습. 확률과 통계의 직접 선수 단원이자 수능 간접 출제.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-common">이동</span></td>
+          <td><strong>도형의 방정식</strong></td>
+          <td>고1 수학 (상) 3단원</td>
+          <td><strong>공통수학2 · 1단원</strong><br>(<a href="#/math/high/common2/geometry-eq.html">도형의 방정식</a>)</td>
+          <td>2학기로 이동하여 1·2학기 시수 균형 확보. 직선·원·도형 이동은 대수·미적분Ⅰ·기하 전반의 간접 출제 도구.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-del">삭제</span></td>
+          <td><strong>선분의 외분점</strong></td>
+          <td>고1 수학 (상) 평면좌표에 포함</td>
+          <td><strong>공통수학2에서 삭제</strong><br>(내분점·중점만 유지)</td>
+          <td>외분점 공식 암기·평가 지양. 단, 내분점을 이용해 선분 연장선 위 점의 좌표를 추론하는 사고력 문항과의 구분 필요.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-common">명칭 변경</span></td>
+          <td><strong>지수·로그·삼각·수열</strong></td>
+          <td>일반 선택 <strong>수학Ⅰ</strong><br>(수능 공통)</td>
+          <td>일반 선택 <strong>대수</strong><br>(<a href="#/math/high/algebra/exponent.html">지수</a>~<a href="#/math/high/algebra/induction.html">귀납법</a>)</td>
+          <td>2028 수능 직접 출제 공통 과목 유지. 기존 '수학Ⅰ' 기출문항을 거의 그대로 활용 가능(연속성 매우 높음).</td>
+        </tr>
+        <tr>
+          <td><span class="badge-common">명칭 변경</span></td>
+          <td><strong>다항함수 극한·미적분</strong></td>
+          <td>일반 선택 <strong>수학Ⅱ</strong><br>(수능 공통)</td>
+          <td>일반 선택 <strong>미적분Ⅰ</strong><br>(<a href="#/math/high/calculus1/overview.html">개관</a>~<a href="#/math/high/calculus1/integration.html">적분</a>)</td>
+          <td>2028 수능 직접 출제 공통 과목 유지. 기존 '수학Ⅱ' 기출과 95% 이상 호환되며 최상위권 변별의 핵심.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-del">삭제</span></td>
+          <td><strong>원순열</strong></td>
+          <td>확률과 통계 1단원 포함</td>
+          <td><strong>확률과 통계에서 삭제</strong><br>(<a href="#/math/high/probstat/counting.html">경우의 수</a>)</td>
+          <td>2015 개정 확통 기출의 원탁·정다각형 회전 배열 문제는 2028 수능 및 2022 내신 범위 외이므로 과감히 제외!</td>
+        </tr>
+        <tr>
+          <td><span class="badge-csat">신설(재도입)</span></td>
+          <td><strong>모비율과 표본비율 · 모비율의 추정</strong></td>
+          <td><em>없음</em> (2009 개정 이후 삭제)</td>
+          <td><strong>확률과 통계 · 3단원</strong><br>(<a href="#/math/high/probstat/statistics.html">통계</a>)</td>
+          <td><strong>2028 수능 직접 출제 신규 포인트!</strong> 2015 기출에는 문항이 없으므로 2009 개정 이전 기출과 2022 교과서·평가원 예시문항 집중 대비 필수.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-career">위상 이동</span></td>
+          <td><strong>초월함수 극한·미적분</strong></td>
+          <td>일반 선택 <strong>미적분</strong><br>(수능 택1 선택과목)</td>
+          <td>진로 선택 <strong>미적분Ⅱ</strong><br>(<a href="#/math/high/calculus2/sequence-limit.html">수열의 극한</a>~<a href="#/math/high/calculus2/int-methods.html">적분법</a>)</td>
+          <td><strong>2028 수능 직접 출제 제외</strong>. 단, 이공계 대학 핵심 권장과목이므로 내신 5등급·세특·논술 대비 필수.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-csat">재도입</span></td>
+          <td><strong>공간벡터</strong></td>
+          <td><em>없음</em> (평면벡터만 포함)</td>
+          <td>진로 선택 <strong>기하 · 3단원</strong><br>(<a href="#/math/high/geometry/vectors.html">벡터</a>)</td>
+          <td><strong>2028 수능 직접 출제 제외</strong>. 평면·공간벡터를 통합 지도하되 <strong>공간 직선·평면 방정식 및 벡터 외적은 제외</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-common">순서 개편</span></td>
+          <td><strong>기하 대단원 순서</strong></td>
+          <td>① 이차곡선 → ② 평면벡터 → ③ 공간도형/좌표</td>
+          <td>① <a href="#/math/high/geometry/conics.html">이차곡선</a> → ② <a href="#/math/high/geometry/space-geometry.html">공간도형/좌표</a> → ③ <a href="#/math/high/geometry/vectors.html">벡터</a></td>
+          <td>공간좌표를 먼저 배운 뒤 벡터(2차원+3차원)를 일관되게 전개하여 개념적 중복을 줄임.</td>
+        </tr>
+        <tr>
+          <td><span class="badge-del">계속 제외</span></td>
+          <td><strong>부등식의 영역 · 분할 · 회전체 부피 · 역행렬</strong></td>
+          <td>이미 삭제됨</td>
+          <td><strong>계속 제외 유지</strong></td>
+          <td>오래된 참고서(2009 개정 이전)에 남아 있는 잔재 개념이 내신·수능에 혼입되지 않도록 주의.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2022 개정 신설·재도입 3대 핵심 원리 엄밀 유도 및 실전 점검</h2>
+    <p>
+      2022 개정에서 새롭게 들어오거나 되살아난 <strong>행렬(공통수학1)</strong>, <strong>모비율의 추정(확률과 통계)</strong>,
+      <strong>공간벡터의 내적(기하)</strong>은 모두 이전 단원과의 연결 고리가 매우 뚜렷합니다.
+      단순 공식 암기가 아니라 <strong>"왜 기존 실수·통계·평면 법칙에서 확장되거나 달라지는가?"</strong>를 증명 수준으로 짚어 두어야 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>2022 개정 신설·재도입 3대 핵심 공식 요약</strong>
+      <ol>
+        <li><strong>행렬의 곱셈과 단위행렬 (공통수학1)</strong>: 두 \(2 \times 2\) 행렬 \(A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\), \(B = \begin{pmatrix} p &amp; q \\ r &amp; s \end{pmatrix}\)에 대하여
+          $$ AB = \begin{pmatrix} ap + br &amp; aq + bs \\ cp + dr &amp; cq + ds \end{pmatrix}, \qquad E = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}, \qquad AE = EA = A $$
+          결합법칙 \((AB)C = A(BC)\)와 분배법칙은 성립하지만, <strong>교환법칙 \(AB = BA\)는 일반적으로 성립하지 않는다!</strong>
+        </li>
+        <li><strong>모비율 \(p\)의 신뢰구간 (확률과 통계)</strong>: 표본의 크기 \(n\)이 충분히 크고 표본비율이 \(\hat{p}\) (\(\hat{q} = 1 - \hat{p}\))일 때, 모비율 \(p\)에 대한 신뢰도 \(95\%\) 및 \(99\%\) 신뢰구간은
+          $$ \hat{p} - 1.96\sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \le p \le \hat{p} + 1.96\sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \quad (\text{신뢰도 } 95\%, \; z_{0.025} = 1.96) $$
+          $$ \hat{p} - 2.58\sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \le p \le \hat{p} + 2.58\sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \quad (\text{신뢰도 } 99\%, \; z_{0.005} = 2.58) $$
+        </li>
+        <li><strong>공간벡터의 크기와 내적 (기하)</strong>: 두 공간벡터 \(\vec{a} = (a_1, a_2, a_3)\), \(\vec{b} = (b_1, b_2, b_3)\)가 이루는 각의 크기가 \(\theta\) (\(0 \le \theta \le \pi\))일 때
+          $$ |\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}, \qquad \vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}|\cos\theta = a_1 b_1 + a_2 b_2 + a_3 b_3 $$
+          특히 영벡터가 아닌 두 공간벡터의 수직 조건은 <strong>\(\vec{a} \perp \vec{b} \iff \vec{a} \cdot \vec{b} = 0\)</strong>이다.
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 증명 1 · 행렬 곱셈의 비가환성(\(AB \neq BA\))과 영인자 존재 (공통수학1)</strong>
+      <p>실수 체계에서는 \(ab = ba\)가 항상 성립하고 \(ab = 0 \implies a = 0 \text{ 또는 } b = 0\)이지만, 행렬 체계에서는 두 성질이 모두 깨진다. 반례 하나로 엄밀히 증명할 수 있다.</p>
+      <ol>
+        <li><strong>교환법칙 불성립 반례</strong>: \(A = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}\), \(B = \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}\)이라 하자.
+          $$ AB = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}\begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}, \qquad BA = \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{pmatrix} = O $$
+          따라서 \(AB \neq BA\)이다. 이로 인해 \((A+B)^2 = A^2 + AB + BA + B^2\)이지, 함부로 \(A^2 + 2AB + B^2\)으로 쓸 수 없다!
+        </li>
+        <li><strong>영인자(Zero Divisor) 존재 증명</strong>: 위의 계산에서 \(B \neq O\)이고 \(A \neq O\)임에도 \(BA = O\)가 성립한다. 즉 행렬에서는 <strong>\(AB = O\)라고 해서 \(A = O\) 또는 \(B = O\)라고 결론 내릴 수 없다.</strong> \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 증명 2 · 표본비율 \(\hat{p}\)의 분포와 모비율 \(95\%\) 신뢰구간 유도 (확률과 통계)</strong>
+      <p>모비율이 \(p\)인 모집단에서 크기 \(n\)인 표본을 임의복원추출할 때 특정 사건이 일어나는 횟수를 \(X\)라 하면 \(X \sim B(n, p)\)이다.</p>
+      <ol>
+        <li><strong>표본비율 \(\hat{p} = \dfrac{X}{n}\)의 평균과 분산</strong>: \(E(X) = np\), \(V(X) = npq\) (\(q = 1-p\))이므로 선형성에 의해
+          $$ E(\hat{p}) = E\!\left(\frac{X}{n}\right) = \frac{1}{n}E(X) = p, \qquad V(\hat{p}) = V\!\left(\frac{X}{n}\right) = \frac{1}{n^2}V(X) = \frac{pq}{n} $$
+        </li>
+        <li><strong>정규근사와 표준화</strong>: \(n\)이 충분히 크면 \(X\)가 정규분포 \(N(np, npq)\)에 근사하므로, \(\hat{p}\)도 근사적으로 정규분포 \(N\!\left(p, \dfrac{pq}{n}\right)\)을 따른다. 따라서
+          $$ Z = \frac{\hat{p} - p}{\sqrt{\dfrac{pq}{n}}} \sim N(0, 1) \implies P\!\left(-1.96 \le \frac{\hat{p} - p}{\sqrt{\frac{pq}{n}}} \le 1.96\right) \approx 0.95 $$
+        </li>
+        <li><strong>부등식 정리 및 실용 근사</strong>: 위 부등식을 모비율 \(p\)에 대하여 풀면 \(\hat{p} - 1.96\sqrt{\frac{pq}{n}} \le p \le \hat{p} + 1.96\sqrt{\frac{pq}{n}}\)이다. 이때 미지수인 \(p, q\) 대신 충분히 큰 표본에서 관측된 \(\hat{p}, \hat{q}=1-\hat{p}\)을 대입하여 신뢰도 \(95\%\) 신뢰구간
+          $$ \hat{p} - 1.96\sqrt{\frac{\hat{p}\hat{q}}{n}} \le p \le \hat{p} + 1.96\sqrt{\frac{\hat{p}\hat{q}}{n}} $$
+          을 얻는다. \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 증명 3 · 대수의 코사인법칙으로 공간벡터의 내적 성분 공식 유도 (기하)</strong>
+      <p>공간좌표의 원점 \(O(0,0,0)\)과 두 점 \(A(a_1, a_2, a_3)\), \(B(b_1, b_2, b_3)\)에 대하여 \(\vec{a} = \overrightarrow{OA}\), \(\vec{b} = \overrightarrow{OB}\)가 이루는 각을 \(\theta\) (\(0 &lt; \theta &lt; \pi\))라 하자.</p>
+      <ol>
+        <li><strong>삼각형 \(OAB\)에 코사인법칙 적용</strong> (대수 단원 직결!):
+          $$ |\vec{a} - \vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 - 2|\vec{a}||\vec{b}|\cos\theta $$
+        </li>
+        <li><strong>공간좌표 두 점 사이 거리 대입</strong> (기하 2단원 직결!):
+          $$ (a_1 - b_1)^2 + (a_2 - b_2)^2 + (a_3 - b_3)^2 = (a_1^2 + a_2^2 + a_3^2) + (b_1^2 + b_2^2 + b_3^2) - 2(\vec{a} \cdot \vec{b}) $$
+        </li>
+        <li><strong>양변 전개 후 소거</strong>: 양변의 제곱항 \(a_k^2, b_k^2\) (\(k=1,2,3\))이 모두 상쇄되어 \(-2(a_1 b_1 + a_2 b_2 + a_3 b_3) = -2(\vec{a}\cdot\vec{b})\)가 되므로,
+          $$ \vec{a} \cdot \vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3 $$
+          (\(\theta = 0, \pi\)이거나 영벡터인 경우에도 동일하게 성립한다.) \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>전환기 2015 개정 교재·기출 혼용 5대 치명적 경보!</strong>
+      <ol>
+        <li><strong>행렬에서 역행렬·케일리-해밀턴 풀이 금지</strong>: 2009 개정 옛 기출집을 그대로 풀면 \(A^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}\), \(A^2-(a+d)A+(ad-bc)E=O\)가 쏟아집니다. 2022 공통수학1에서는 <strong>직접 곱셈과 규칙성 발견</strong>까지만 출제됩니다.</li>
+        <li><strong>평면좌표에서 외분점 공식 과잉 학습 금지</strong>: 2015 수학(상) 기출의 외분점·아폴로니우스의 원 암기형 공식 문제는 2022 공통수학2에서 삭제되었습니다.</li>
+        <li><strong>확률과 통계에서 원순열 기출 제거</strong>: 2015 확통 기출집 1단원 앞부분의 원탁·정삼각형·정사각형 탁자 배열 문항은 모두 2022 개정 범위 외입니다.</li>
+        <li><strong>확률과 통계에서 모비율 추정 기출 공백 주의</strong>: 반대로 2015 개정 기출(2021~2027 수능)에는 모비율 추정 문제가 단 1문제도 없습니다! 2015 기출집만 풀면 <strong>2028 수능 신규 출제 영역이 통째로 구멍</strong> 납니다.</li>
+        <li><strong>기하에서 공간 직선·평면의 방정식 혼입 주의</strong>: 공간벡터가 재도입되었다고 해서 옛 2009 기하와 벡터의 방향벡터 직선 방정식·법선벡터 평면 방정식·점과 평면 사이 거리 공식까지 모두 들어온 것은 아닙니다. 2022 기하 성취기준은 <strong>공간벡터의 연산·성분·내적</strong>까지입니다.</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1 · 2022 개정 및 2028 수능 출제 범위 판별 실전 훈련</strong>
+      <p>다음 6개 문항 유형이 2022 개정 교육과정과 2028학년도 수능에서 <strong>[A] 수능 직접 출제</strong>, <strong>[B] 수능 간접 출제(고1 공통)</strong>, <strong>[C] 진로 선택 내신(수능 제외)</strong>, <strong>[D] 교육과정 삭제(범위 외)</strong> 중 어디에 해당하는지 판별하시오.</p>
+      <ol>
+        <li><em>문항 ①</em>: 남학생 3명, 여학생 3명이 원탁에 교대로 앉는 경우의 수를 구하시오.
+          <ul><li><strong>판별: [D] 범위 외(삭제)</strong> — 2022 개정 확률과 통계에서 <strong>원순열 삭제</strong>.</li></ul>
+        </li>
+        <li><em>문항 ②</em>: 유권자 \(400\)명을 임의추출해 조사한 결과 \(160\)명이 찬성했다. 전체 유권자 찬성률 \(p\)의 \(95\%\) 신뢰구간을 구하시오.
+          <ul><li><strong>판별: [A] 2028 수능 직접 출제</strong> — 2022 개정 확률과 통계에 <strong>모비율의 추정 신설(재도입)</strong>!</li></ul>
+        </li>
+        <li><em>문항 ③</em>: 두 행렬 \(A = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{pmatrix}\), \(B = \begin{pmatrix} 2 &amp; 0 \\ 1 &amp; -1 \end{pmatrix}\)에 대하여 \(AB - BA\)의 모든 성분의 합을 구하시오.
+          <ul><li><strong>판별: [B] 수능 간접 출제(공통수학1 내신 핵심)</strong> — 2022 공통수학1에 <strong>행렬 재도입</strong>(곱셈·비가환성 범위 내).</li></ul>
+        </li>
+        <li><em>문항 ④</em>: 행렬 \(A = \begin{pmatrix} 2 &amp; 1 \\ 5 &amp; 3 \end{pmatrix}\)의 역행렬 \(A^{-1}\)을 이용하여 연립방정식 \(A\binom{x}{y} = \binom{4}{11}\)을 푸시오.
+          <ul><li><strong>판별: [D] 공통수학1 범위 외</strong> — 2022 공통수학1에서 <strong>역행렬 및 연립일차방정식의 행렬 풀이는 제외</strong>.</li></ul>
+        </li>
+        <li><em>문항 ⑤</em>: 정사면체에서 두 모서리 벡터 \(\vec{u}, \vec{v}\)와 한 점의 공간좌표가 주어질 때 내적 \(\vec{u} \cdot \vec{v}\)를 구하시오.
+          <ul><li><strong>판별: [C] 진로 선택 내신(기하, 수능 제외)</strong> — 2022 기하에 <strong>공간벡터 내적 재도입</strong>, 단 2028 수능은 제외.</li></ul>
+        </li>
+        <li><em>문항 ⑥</em>: 함수 \(f(x) = x^3 - 3x^2 + k\)가 극댓값과 극솟값을 모두 갖고 \(x\)축과 서로 다른 세 점에서 만날 때 실수 \(k\)의 범위를 구하시오.
+          <ul><li><strong>판별: [A] 2028 수능 직접 출제</strong> — 일반 선택 <strong>미적분Ⅰ</strong>(구 수학Ⅱ)의 핵심 대표 유형!</li></ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2 · 2022 개정 신설·재도입 3대 핵심 문항 맛보기 풀이</strong>
+      <p><strong>[문제 A · 공통수학1 행렬]</strong> \(A = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}\)일 때, 자연수 \(n\)에 대하여 \(A^n\)을 구하시오.</p>
+      <ul>
+        <li>직접 곱셈으로 규칙성 탐색:
+          $$ A^2 = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{pmatrix}, \qquad A^3 = A^2 A = \begin{pmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{pmatrix} $$
+        </li>
+        <li>따라서 \(A^n = \mathbf{\begin{pmatrix} 1 &amp; n \\ 0 &amp; 1 \end{pmatrix}}\) <em>(대수 '수학적 귀납법'과 연계하여 모든 자연수 \(n\)에 대해 엄밀 증명 가능!)</em></li>
+      </ul>
+
+      <p><strong>[문제 B · 확률과 통계 모비율 추정]</strong> 어느 지역 유권자 \(400\)명을 임의추출하여 조사했더니 \(144\)명이 정책에 찬성하였다. 전체 찬성률 \(p\)에 대한 신뢰도 \(95\%\) 신뢰구간을 구하시오. (단, \(P(|Z| \le 1.96) = 0.95\))</p>
+      <ul>
+        <li>1단계(표본비율 계산): \(n = 400\), \(\hat{p} = \dfrac{144}{400} = 0.36\), \(\hat{q} = 1 - \hat{p} = 0.64\).</li>
+        <li>2단계(표준오차 계산): \(\sqrt{\dfrac{\hat{p}\hat{q}}{n}} = \sqrt{\dfrac{0.36 \times 0.64}{400}} = \dfrac{0.6 \times 0.8}{20} = \dfrac{0.48}{20} = 0.024\).</li>
+        <li>3단계(오차한계 및 구간): \(1.96 \times 0.024 = 0.04704\). 따라서 신뢰도 \(95\%\) 신뢰구간은
+          $$ 0.36 - 0.04704 \le p \le 0.36 + 0.04704 \implies \mathbf{0.31296 \le p \le 0.40704} $$
+        </li>
+      </ul>
+
+      <p><strong>[문제 C · 기하 공간벡터]</strong> 두 공간벡터 \(\vec{a} = (1, -2, 2)\), \(\vec{b} = (2, k, -1)\)이 서로 수직일 때, 실수 \(k\)의 값과 \(|\vec{a}|\)를 구하시오.</p>
+      <ul>
+        <li>수직 조건 \(\vec{a} \cdot \vec{b} = 0\) 적용: \(1 \cdot 2 + (-2) \cdot k + 2 \cdot (-1) = 2 - 2k - 2 = -2k = 0 \implies \mathbf{k = 0}\).</li>
+        <li>크기 계산: \(|\vec{a}| = \sqrt{1^2 + (-2)^2 + 2^2} = \sqrt{9} = \mathbf{3}\).</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 2022 개정 교육과정 전환기 지도 전략 (2015 교재·기출 혼용 주의점)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "선배들이 쓰던 2015 개정 문제집이나 옛 수능 기출을 그대로 풀면 왜 점수가 떨어지거나 불필요한 시간을 낭비하게 될까요?", "왜 2022 개정에서 외분점과 원순열을 빼고, 대신 행렬·모비율·공간벡터를 넣었을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>선행·사설 자료 구버전 혼용 오류</strong>: 학원·온라인 구버전 프린트에 남아 있는 <em>외분점 공식, 원순열, 역행렬/케일리-해밀턴, 공간 직선·평면 방정식</em>을 열심히 외우는 학생이 매우 많습니다. <em>처방</em>: 매 단원 첫 차시에 <strong>"이번 단원 [2022 IN / OUT] 레드카드"</strong>를 1장 배부하여, 옛 기출집에서 X표 치고 건너뛸 페이지와 새로 보충해야 할 페이지(특히 확통 모비율 추정!)를 교사가 직접 선별해 주세요. ② <strong>행렬 곱셈 실수 법칙 오적용</strong>: 공통수학1에서 \((A+B)(A-B) = A^2 - B^2\)이나 \(AB = O \Rightarrow A=O \text{ 또는 } B=O\)를 무의식적으로 적용하는 오류가 폭증합니다. <em>처방</em>: 곱셈 공식 전개 시 무조건 <strong>좌·우 순서를 유지해 4개 항 모두 적기</strong>(\(A^2 - AB + BA - B^2\))를 첫 주 판서 규칙으로 강제하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 2022 개편의 6대 변화를 칠판 가운데에 <strong>[+3 데이터·3D 도구 강화: 행렬·모비율·공간벡터]</strong> vs <strong>[-2 기계적 암기 삭제: 외분점·원순열]</strong>로 대칭 판서합니다. 특히 행렬의 비가환성은 일상 비유("양말 신고 구두 신기 \(\neq\) 구두 신고 양말 신기")로 직관을 열어 준 뒤 반례 행렬 계산으로 즉시 증명하면 학습 각인이 매우 강합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 공통수학1 3단원으로 이동한 <em>경우의 수</em>와 4단원 <em>행렬</em>은 1학기 기말고사 직전에 연속 배치되어 시간 압박을 받기 쉽습니다. 행렬의 거듭제곱 규칙성은 고2 <em>대수 수열·귀납법</em>으로, 공통수학2 1단원으로 이동한 <em>도형의 방정식</em>은 <em>미적분Ⅰ 접선의 방정식</em>과 <em>기하 이차곡선</em>으로 직결되므로 학기 말 축소 수업(날림 진도)이 되지 않도록 시수 배분을 미리 방어해야 합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 문항 출제 시 <strong>성취기준 평가 유의사항 위반(선행·삭제 개념 출제)</strong>은 민원과 재시험의 직접 원인이 됩니다! 특히 공통수학1 행렬 시험에서 역행렬 공식을 써야 풀리는 문항, 공통수학2에서 외분점 명칭을 직접 묻는 문항, 확통에서 원순열을 묻는 문항, 기하에서 평면의 방정식을 묻는 문항이 과거 문항 은행에서 딸려 들어오지 않도록 출제 검토 체크리스트를 반드시 이중 확인하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3장: 2028 통합형 수능 개편 로드맵과 진로별 선택·학습 가이드 -->
+    <!-- ===================================================================== -->
+    <h1>2028 통합형 수능 개편 로드맵과 진로별 과목 선택·학습 가이드</h1>
+
+    <h2>2028학년도 통합형 수능 수학 출제 범위와 평가 체제 대변화</h2>
+    <p>
+      2023년 12월 교육부가 최종 확정한 <strong>2028학년도 대학입시제도 개편안</strong>의 가장 큰 특징은
+      <strong>수능의 완전 통합(공통 과목화)</strong>과 <strong>고교 내신 5등급제 전환</strong>입니다.
+      2022~2027학년도 수능에서 지속되었던 "미적분 선택자가 확률과 통계 선택자보다 표준점수에서 유리하다"는
+      이른바 <em>선택과목 유불리(문과 침공 현상)</em>를 구조적으로 없애기 위해, 2028학년도부터 모든 수험생이
+      <strong>대수 · 미적분Ⅰ · 확률과 통계</strong>라는 동일한 시험지를 풀게 됩니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 840 400" width="840" height="400" role="img" aria-label="2015 개정 선택형 수능과 2028 통합형 수능 수학 출제 범위 및 간접 출제·제외 과목 구조 비교도">
+        <defs>
+          <marker id="arr-csat-main" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+            <path d="M 0 1 L 8 5 L 0 9 Z" fill="#2b6cb0" />
+          </marker>
+          <marker id="arr-csat-up" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M 0 1 L 7 4 L 0 7 Z" fill="#64748b" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="840" height="400" rx="8" fill="#ffffff" />
+        <text x="420" y="26" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">2028 통합형 수능 수학 출제 범위 구조도 (2015 선택형 vs 2028 완전 공통형)</text>
+
+        <!-- LEFT: 2015 CSAT -->
+        <rect x="16" y="44" width="352" height="336" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="16" y="44" width="352" height="32" rx="8" fill="#64748b" />
+        <text x="192" y="65" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">기존 2015 개정 수능 (2022~2027학년도)</text>
+
+        <rect x="30" y="90" width="324" height="82" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+        <text x="192" y="112" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">공통 과목 (22문항 · 74점)</text>
+        <rect x="46" y="124" width="136" height="36" rx="5" fill="#e2e8f0" stroke="#94a3b8" />
+        <text x="114" y="146" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">수학Ⅰ</text>
+        <rect x="202" y="124" width="136" height="36" rx="5" fill="#e2e8f0" stroke="#94a3b8" />
+        <text x="270" y="146" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">수학Ⅱ</text>
+
+        <rect x="30" y="186" width="324" height="104" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+        <text x="192" y="208" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">선택 과목 (8문항 · 26점 · 택 1)</text>
+        <rect x="42" y="220" width="94" height="44" rx="5" fill="#fef3c7" stroke="#d97706" />
+        <text x="89" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#92400e">확률과 통계</text>
+        <rect x="145" y="220" width="94" height="44" rx="5" fill="#dbeafe" stroke="#2b6cb0" />
+        <text x="192" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">미적분</text>
+        <rect x="248" y="220" width="94" height="44" rx="5" fill="#ede9fe" stroke="#6b46c1" />
+        <text x="295" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#5b21b6">기하</text>
+        <text x="192" y="280" font-size="10.2" text-anchor="middle" fill="#c53030">※ 선택과목 간 표준점수 유불리 구조 발생</text>
+
+        <rect x="30" y="304" width="324" height="62" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,2" />
+        <text x="192" y="325" font-size="11.2" font-weight="700" text-anchor="middle" fill="#475569">간접 출제 토대: 고1 수학(상·하)</text>
+        <text x="192" y="344" font-size="10.2" text-anchor="middle" fill="#64748b">시험 시간 100분 · 총 30문항 · 상대평가 9등급</text>
+        <text x="192" y="358" font-size="10" text-anchor="middle" fill="#64748b">(공통+선택 점수 조정 공식 적용)</text>
+
+        <!-- Center Arrow -->
+        <line x1="376" y1="205" x2="424" y2="205" stroke="#2b6cb0" stroke-width="3.2" marker-end="url(#arr-csat-main)" />
+        <text x="401" y="191" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">2028</text>
+        <text x="401" y="224" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">통합 개편</text>
+
+        <!-- RIGHT: 2028 CSAT -->
+        <rect x="434" y="44" width="390" height="336" rx="8" fill="#f0fdf4" stroke="#2f855a" stroke-width="2" />
+        <rect x="434" y="44" width="390" height="32" rx="8" fill="#2f855a" />
+        <text x="629" y="65" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">2028 통합형 수능 (2028학년도~ · 선택과목 폐지)</text>
+
+        <!-- Direct CSAT Box -->
+        <rect x="448" y="88" width="362" height="122" rx="7" fill="#ffffff" stroke="#2f855a" stroke-width="1.8" />
+        <text x="629" y="109" font-size="12.2" font-weight="700" text-anchor="middle" fill="#166534">전원 공통 직접 출제 (30문항 · 100분 · 9등급)</text>
+
+        <rect x="458" y="120" width="108" height="74" rx="6" fill="#dcfce7" stroke="#2f855a" stroke-width="1.4" />
+        <text x="512" y="140" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">대수</text>
+        <text x="512" y="157" font-size="10" text-anchor="middle" fill="#1e293b">지수·로그함수</text>
+        <text x="512" y="171" font-size="10" text-anchor="middle" fill="#1e293b">삼각함수</text>
+        <text x="512" y="185" font-size="10" text-anchor="middle" fill="#1e293b">수열·귀납법</text>
+
+        <rect x="575" y="120" width="108" height="74" rx="6" fill="#dcfce7" stroke="#2f855a" stroke-width="1.4" />
+        <text x="629" y="140" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">미적분Ⅰ</text>
+        <text x="629" y="157" font-size="10" text-anchor="middle" fill="#1e293b">극한과 연속</text>
+        <text x="629" y="171" font-size="10" text-anchor="middle" fill="#1e293b">다항함수 미분</text>
+        <text x="629" y="185" font-size="10" text-anchor="middle" fill="#1e293b">정적분과 활용</text>
+
+        <rect x="692" y="120" width="108" height="74" rx="6" fill="#dcfce7" stroke="#2f855a" stroke-width="1.4" />
+        <text x="746" y="140" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">확률과 통계</text>
+        <text x="746" y="157" font-size="10" text-anchor="middle" fill="#1e293b">경우의 수(원순열X)</text>
+        <text x="746" y="171" font-size="10" text-anchor="middle" fill="#1e293b">확률·조건부확률</text>
+        <text x="746" y="185" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">통계(모비율 추가)</text>
+
+        <!-- Indirect Foundation -->
+        <line x1="629" y1="230" x2="629" y2="213" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-csat-up)" />
+        <rect x="448" y="232" width="362" height="52" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.3" />
+        <text x="629" y="252" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">간접 출제 기초 토대: 공통수학1 · 공통수학2</text>
+        <text x="629" y="271" font-size="10.2" text-anchor="middle" fill="#334155">다항식·방정식·경우의 수·행렬 + 도형 방정식·집합/명제·함수</text>
+
+        <!-- Excluded STEM Box -->
+        <rect x="448" y="294" width="362" height="76" rx="6" fill="#fef2f2" stroke="#c53030" stroke-width="1.4" stroke-dasharray="5,3" />
+        <text x="629" y="314" font-size="11.8" font-weight="700" text-anchor="middle" fill="#9b2c2c">수능 직접 출제 제외: 미적분Ⅱ · 기하 (심화수학 미도입 확정)</text>
+        <text x="629" y="333" font-size="10.4" text-anchor="middle" fill="#334155">· 고교 내신 5등급 + 성취도(A~E) · 세특으로 이수 역량 평가</text>
+        <text x="629" y="350" font-size="10.4" text-anchor="middle" fill="#334155">· 주요 대학 자연·공학·의약학 계열 핵심 권장과목 및 논술 핵심 범위</text>
+      </svg>
+      <div class="caption">2015 개정 선택형 수능(좌)과 2028 통합형 수능(우) 수학 출제 구조 비교. 모든 수험생이 대수·미적분Ⅰ·확률과 통계를 동일하게 응시하며, 미적분Ⅱ·기하는 고교 내신과 대학별 평가 영역으로 이동한다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>2015 선택형 수능 vs 2028 통합형 수능 및 고교 내신 평가 체제 핵심 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>기존 체제 (2022~2027 수능)</th>
+          <th>개편 체제 (2028 수능~ · 2025 고1부터)</th>
+          <th>학습·수업 전략 시사점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>수능 수학 출제 구조</strong></td>
+          <td>공통(수학Ⅰ·Ⅱ, 22문항) + 선택(확통/미적/기하 중 택1, 8문항)</td>
+          <td><strong>완전 공통(대수 · 미적분Ⅰ · 확률과 통계)</strong><br>총 30문항 · 100분 · 단일 공통 시험지</td>
+          <td>선택과목 점수 보정 소멸. 3과목 모두 구멍 없이 균형 완성해야 최상위 등급 확보.</td>
+        </tr>
+        <tr>
+          <td><strong>심화수학(미적Ⅱ·기하)</strong></td>
+          <td>미적분·기하가 수능 선택과목으로 포함</td>
+          <td><strong>수능 출제 제외</strong> (절대평가 심화수학 신설안 최종 미도입)</td>
+          <td>이공계 수험생은 수능 부담이 줄어든 대신 <strong>고교 내신·세특·대학 권장과목</strong> 관리가 당락 좌우.</td>
+        </tr>
+        <tr>
+          <td><strong>수능 등급제</strong></td>
+          <td>상대평가 9등급 (1등급 4%)</td>
+          <td><strong>상대평가 9등급 유지</strong> (표준점수·백분위·등급 제공)</td>
+          <td>내신이 5등급제로 완화된 만큼 정시·수시 최저에서 <strong>수능 9등급의 변별력</strong>이 상대적으로 더욱 커짐.</td>
+        </tr>
+        <tr>
+          <td><strong>고교 내신 평가제</strong></td>
+          <td>공통·일반선택 9등급 / 진로선택 성취도 3단계(A·B·C)</td>
+          <td><strong>전 학년·전 과목 5등급 상대평가 + 성취도 5단계(A~E) 병기</strong><br>(1등급 10%, 2등급 누적 34%, 3등급 누적 66%, 4등급 누적 90%)</td>
+          <td><strong>미적분Ⅱ·기하도 5등급 석차 산출!</strong> 이공계 희망자가 대거 몰리는 과목에서 1등급(상위 10%) 경쟁 대비 필요.</td>
+        </tr>
+        <tr>
+          <td><strong>확률과 통계 위상</strong></td>
+          <td>주로 인문계 선택(이공계 미응시 다수)</td>
+          <td><strong>전 수험생 필수 응시</strong> + 모비율 추정 추가</td>
+          <td>자연계 상위권도 <strong>경우의 수(중복조합·함수 개수)와 조건부확률·통계적 추정</strong>에서 실수하면 1등급 탈락!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>최적 학습 순서 및 이공계·경상계·인문계 진로별 과목 선택 가이드</h2>
+    <p>
+      고교학점제에서는 학교별 교육과정 편제에 따라 2~3학년 과목 배치 시기가 달라지지만,
+      수학의 엄격한 위계 때문에 <strong>반드시 지켜야 할 학습 순서</strong>와 <strong>진로별 필수·권장 과목 조합</strong>이 존재합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>절대 깨지면 안 되는 고등 수학 학습 순서 4대 원칙</strong>
+      <ol>
+        <li><strong>원칙 1 (고1 완전 기초)</strong>: <strong>공통수학1 → 공통수학2</strong>는 반드시 순차 이수합니다. 특히 공통수학1의 다항식·방정식과 공통수학2의 함수·도형은 고2 이후 전 과목의 문법입니다.</li>
+        <li><strong>원칙 2 (일반 선택 진입)</strong>: 고2 1학기에 <strong>대수</strong>를 먼저 시작하고, <strong>미적분Ⅰ</strong>은 공통수학2 함수와 공통수학1 다항식이 정리된 상태에서 고2 1~2학기에 배치합니다. <strong>확률과 통계</strong>는 공통수학1의 경우의 수만 마치면 고2 어느 학기나 고3 1학기에 유연하게 병행 가능합니다.</li>
+        <li><strong>원칙 3 (미적분Ⅱ 선수 조건)</strong>: <strong>미적분Ⅱ</strong>는 반드시 <strong>대수(지수·로그·삼각함수) + 미적분Ⅰ(극한·미분·적분)을 모두 이수한 뒤</strong> 고2 2학기 또는 고3 1학기에 수강합니다. 두 과목이 부실한 채 미적분Ⅱ로 넘어가면 초월함수 극한과 합성함수 미분에서 100% 좌초합니다.</li>
+        <li><strong>원칙 4 (기하 유연 배치)</strong>: <strong>기하</strong>는 공통수학2(도형의 방정식)를 마쳤다면 고2 1~2학기에도 병행 가능하며, 다만 3단원 공간벡터 내적은 대수의 코사인법칙과 맞물리므로 고2 2학기~고3 1학기 배치가 가장 매끄럽습니다.</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 840 375" width="840" height="375" role="img" aria-label="고교학점제 3개년 고1부터 고3까지 이공계, 경상사회계, 인문예체능 진로별 수학 과목 선택 로드맵">
+        <defs>
+          <marker id="arr-road-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#2b6cb0" /></marker>
+          <marker id="arr-road-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#2f855a" /></marker>
+          <marker id="arr-road-p" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,1 L6,3.5 L0,6 Z" fill="#6b46c1" /></marker>
+        </defs>
+        <rect x="0" y="0" width="840" height="375" rx="8" fill="#ffffff" />
+        <text x="420" y="25" font-size="14.5" font-weight="700" text-anchor="middle" fill="#1e293b">진로·계열별 고1~고3 수학 3개년 표준 과목 선택 로드맵</text>
+
+        <!-- Timeline Headers -->
+        <rect x="136" y="40" width="160" height="26" rx="5" fill="#e2e8f0" />
+        <text x="216" y="57" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">고1 (공통 필수)</text>
+
+        <rect x="316" y="40" width="236" height="26" rx="5" fill="#dcfce7" />
+        <text x="434" y="57" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">고2 (수능 공통 3과목 완성)</text>
+
+        <rect x="572" y="40" width="252" height="26" rx="5" fill="#fef3c7" />
+        <text x="698" y="57" font-size="11.5" font-weight="700" text-anchor="middle" fill="#92400e">고3 (진로 심화 · 수능 실전)</text>
+
+        <!-- Track A: STEM / Med -->
+        <rect x="14" y="78" width="110" height="84" rx="7" fill="#2b6cb0" />
+        <text x="69" y="106" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">이공 · 자연</text>
+        <text x="69" y="124" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">의약학 · AI</text>
+        <text x="69" y="144" font-size="9.8" text-anchor="middle" fill="#dbeafe">7과목 전원 이수 권장</text>
+
+        <rect x="136" y="78" width="160" height="84" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4" />
+        <text x="216" y="102" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">공통수학1 (1학기)</text>
+        <text x="216" y="122" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">공통수학2 (2학기)</text>
+        <text x="216" y="144" font-size="10" text-anchor="middle" fill="#475569">행렬·도형·함수 기초 확립</text>
+
+        <rect x="316" y="78" width="236" height="84" rx="6" fill="#f0fdf4" stroke="#2f855a" stroke-width="1.5" />
+        <text x="434" y="100" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">1학기: 대수 + (확률과 통계 또는 미적Ⅰ)</text>
+        <text x="434" y="120" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">2학기: 미적분Ⅰ + 확률과 통계 (완성)</text>
+        <text x="434" y="142" font-size="10" text-anchor="middle" fill="#334155">※ 고2 겨울방학 전 2028 수능 3과목 개념 종결</text>
+
+        <rect x="572" y="78" width="252" height="84" rx="6" fill="#fffbeb" stroke="#b7791f" stroke-width="1.6" />
+        <text x="698" y="100" font-size="11.5" font-weight="700" text-anchor="middle" fill="#92400e">필수 권장: 미적분Ⅱ + 기하</text>
+        <text x="698" y="120" font-size="10.6" text-anchor="middle" fill="#334155">추가 선택: 인공지능 수학 (컴공·AI·전자)</text>
+        <text x="698" y="142" font-size="10.2" font-weight="700" text-anchor="middle" fill="#1e4e8c">병행: 수능 3과목 실전 + 수리논술/세특</text>
+
+        <line x1="296" y1="120" x2="313" y2="120" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arr-road-b)" />
+        <line x1="552" y1="120" x2="569" y2="120" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arr-road-b)" />
+
+        <!-- Track B: Business / Econ / Social -->
+        <rect x="14" y="176" width="110" height="84" rx="7" fill="#2f855a" />
+        <text x="69" y="204" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">경영 · 경제</text>
+        <text x="69" y="222" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">통계 · 사회</text>
+        <text x="69" y="242" font-size="9.8" text-anchor="middle" fill="#dcfce7">확통·경제수학 핵심</text>
+
+        <rect x="136" y="176" width="160" height="84" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4" />
+        <text x="216" y="200" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">공통수학1 (1학기)</text>
+        <text x="216" y="220" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">공통수학2 (2학기)</text>
+        <text x="216" y="242" font-size="10" text-anchor="middle" fill="#475569">경우의 수·함수·행렬 정리</text>
+
+        <rect x="316" y="176" width="236" height="84" rx="6" fill="#f0fdf4" stroke="#2f855a" stroke-width="1.5" />
+        <text x="434" y="198" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">1학기: 대수</text>
+        <text x="434" y="218" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">2학기: 미적분Ⅰ + 확률과 통계</text>
+        <text x="434" y="240" font-size="10" text-anchor="middle" fill="#334155">※ 모평균·모비율 통계적 추정 심화 탐구</text>
+
+        <rect x="572" y="176" width="252" height="84" rx="6" fill="#f0fdf4" stroke="#2f855a" stroke-width="1.4" />
+        <text x="698" y="198" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">권장: 경제 수학 · 실용 통계</text>
+        <text x="698" y="218" font-size="10.5" text-anchor="middle" fill="#334155">상위 경제·금융·통계학과: 미적분Ⅱ 추가 유리</text>
+        <text x="698" y="240" font-size="10.2" font-weight="700" text-anchor="middle" fill="#1e4e8c">병행: 수능 3과목 고득점 완성</text>
+
+        <line x1="296" y1="218" x2="313" y2="218" stroke="#2f855a" stroke-width="2" marker-end="url(#arr-road-g)" />
+        <line x1="552" y1="218" x2="569" y2="218" stroke="#2f855a" stroke-width="2" marker-end="url(#arr-road-g)" />
+
+        <!-- Track C: Humanities / Arts -->
+        <rect x="14" y="274" width="110" height="84" rx="7" fill="#6b46c1" />
+        <text x="69" y="302" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">인문 · 어문</text>
+        <text x="69" y="320" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">법정 · 예체능</text>
+        <text x="69" y="340" font-size="9.8" text-anchor="middle" fill="#ede9fe">수능 3과목 집중</text>
+
+        <rect x="136" y="274" width="160" height="84" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4" />
+        <text x="216" y="298" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">공통수학1 (1학기)</text>
+        <text x="216" y="318" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">공통수학2 (2학기)</text>
+        <text x="216" y="340" font-size="10" text-anchor="middle" fill="#475569">내신 안정 확보 + 연산 기초</text>
+
+        <rect x="316" y="274" width="236" height="84" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4" />
+        <text x="434" y="296" font-size="11.5" font-weight="700" text-anchor="middle" fill="#5b21b6">1학기: 대수</text>
+        <text x="434" y="316" font-size="11.5" font-weight="700" text-anchor="middle" fill="#5b21b6">2학기: 미적분Ⅰ (또는 확통 분산)</text>
+        <text x="434" y="338" font-size="10" text-anchor="middle" fill="#334155">※ 학습 부담을 고2~고3에 안정 분산</text>
+
+        <rect x="572" y="274" width="252" height="84" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4" />
+        <text x="698" y="296" font-size="11.5" font-weight="700" text-anchor="middle" fill="#5b21b6">1학기: 확률과 통계 + 수학과 문화/과제탐구</text>
+        <text x="698" y="316" font-size="10.5" text-anchor="middle" fill="#334155">미적분Ⅱ·기하 무리한 이수보다 내신·수능 집중</text>
+        <text x="698" y="338" font-size="10.2" font-weight="700" text-anchor="middle" fill="#1e4e8c">병행: 수능 공통 3과목 준킬러·기출 반복</text>
+
+        <line x1="296" y1="316" x2="313" y2="316" stroke="#6b46c1" stroke-width="2" marker-end="url(#arr-road-p)" />
+        <line x1="552" y1="316" x2="569" y2="316" stroke="#6b46c1" stroke-width="2" marker-end="url(#arr-road-p)" />
+      </svg>
+      <div class="caption">진로·계열별 고1~고3 수학 과목 선택 표준 로드맵. 학교 교육과정 편제에 따라 확률과 통계·기하의 학기 배치는 탄력적으로 조정할 수 있다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>진로·전공 계열별 고등 수학 과목 선택 및 대학별 평가 대응 가이드표</caption>
+      <thead>
+        <tr>
+          <th>희망 진로 계열</th>
+          <th>필수 이수 (공통+수능)</th>
+          <th>핵심 권장 진로·융합 선택</th>
+          <th>선택 시 주의점 및 대학별 평가 핵심</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>공학 · 자연과학 · 수학 · 물리 · 화학</strong></td>
+          <td>공통1·2, 대수, 미적분Ⅰ, 확통</td>
+          <td><strong>미적분Ⅱ(필수), 기하(필수)</strong></td>
+          <td>주요 대학(서울대·KAIST·연고대·성한서 등) 이공계 핵심 권장과목. 미이수 시 수시 학종·정시 교과평가에서 치명적 불이익 발생 가능.</td>
+        </tr>
+        <tr>
+          <td><strong>컴퓨터 · AI · 전자 · 데이터사이언스</strong></td>
+          <td>공통1·2, 대수, 미적분Ⅰ, 확통</td>
+          <td><strong>미적분Ⅱ, 기하, 인공지능 수학</strong></td>
+          <td>공통수학1 행렬 → 기하 벡터·내적 → 미적분Ⅱ 편미분/경사하강법 직관 → 확통 베이즈·추정이 AI 알고리즘의 직결 기초!</td>
+        </tr>
+        <tr>
+          <td><strong>의학 · 치의학 · 한의학 · 약학 · 생명</strong></td>
+          <td>공통1·2, 대수, 미적분Ⅰ, 확통</td>
+          <td><strong>미적분Ⅱ(강력 권장)</strong>, 기하(선택 권장), 실용 통계</td>
+          <td>수능 최상위 1등급(대수·미적분Ⅰ·확통 만점권) 확보가 최우선이며, 의약학계 수시·정시 교과이수 평가에서 미적분Ⅱ 이수 여부가 주요 지표.</td>
+        </tr>
+        <tr>
+          <td><strong>경영 · 경제 · 통계 · 사회과학</strong></td>
+          <td>공통1·2, 대수, 미적분Ⅰ, 확통</td>
+          <td><strong>경제 수학, 실용 통계</strong>, (상위 경제·통계학과: <strong>미적분Ⅱ</strong>)</td>
+          <td>상위권 대학 경제·통계·금융공학과는 미적분Ⅱ(최적화·지수로그 미분) 이수를 우대. 확통 모비율 추정과 실용 통계 세특 연계 우수.</td>
+        </tr>
+        <tr>
+          <td><strong>인문 · 어문 · 법정 · 교육 · 예체능</strong></td>
+          <td>공통1·2, 대수, 미적분Ⅰ, 확통</td>
+          <td><strong>수학과 문화, 수학과제 탐구, 실용 통계</strong></td>
+          <td>무리하게 미적분Ⅱ·기하를 선택해 내신 5등급이 하락하는 것보다, 수능 3과목과 진로 연계 융합 선택으로 내신·수능 최저를 안정 확보하는 전략이 유리.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>2028 통합형 수능 대비 2대 전략적 함정 경보!</strong>
+      <ol>
+        <li><strong>함정 ① 이공계 학생의 "수능에 안 나오니 미적분Ⅱ·기하는 대충 넘겨도 된다" 착각</strong>:
+          2028 대입에서 주요 대학 자연계열은 수능에서 빠진 미적분Ⅱ·기하의 학업 역량을 <strong>① 고교 내신 5등급 성적, ② 과목 이수 여부(권장과목 반영), ③ 세특 탐구 깊이, ④ 수리논술·면접</strong>으로 검증합니다. 게다가 미적분Ⅱ·기하 없이 공대·자연대에 진학하면 1학년 미적분학·선형대수학·일반물리학에서 극심한 전공 부적응을 겪게 됩니다.
+        </li>
+        <li><strong>함정 ② "확률과 통계는 암기 과목이라 고3 때 잠깐 보면 된다" 착각</strong>:
+          2028 수능에서는 자연계 최상위권까지 모두 확률과 통계를 응시하므로, 변별력을 확보하기 위해 <strong>중복조합의 조건 분기(함수 개수·부정방정식), 조건부확률 상황 해석, 신설된 모비율 추정·표본분포 해석</strong>의 난이도가 높아질 가능성이 큽니다. 확통은 단기 벼락치기보다 고2부터 꾸준히 사건 분류 논리를 훈련해야 실수가 사라집니다.
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3 · 진로 유형별 고교 3개년 수학 학습 전략 설계 시뮬레이션</strong>
+      <p>다음 세 학생의 목표에 맞는 최적의 고2~고3 수학 이수 계획과 내신·수능 병행 전략을 설계하시오.</p>
+      <ol>
+        <li><strong>[케이스 A] 기계·전자공학 또는 의약학 지망 학생 (상위권)</strong>:
+          <ul>
+            <li><strong>이수 설계</strong>: 고2에 <strong>대수 · 미적분Ⅰ · 확률과 통계</strong>를 모두 완료하고, 고3 1학기에 <strong>미적분Ⅱ + 기하</strong>를 집중 이수(학교 편제상 기하를 고2 2학기에 분산하면 부담 경감).</li>
+            <li><strong>핵심 전략</strong>: 고2 겨울방학까지 수능 공통 3과목(대수·미적Ⅰ·확통) 기출 1회독을 끝낸 뒤, 고3 1학기 내신 기간에는 미적분Ⅱ·기하 1등급(상위 10%) 확보와 세특 심화에 집중하고 방학·2학기에 수능 실전 모의고사로 전환.</li>
+          </ul>
+        </li>
+        <li><strong>[케이스 B] 상위권 경제학·통계학·금융공학 지망 학생</strong>:
+          <ul>
+            <li><strong>이수 설계</strong>: 고2에 <strong>대수 · 미적분Ⅰ · 확률과 통계</strong>를 완료하고, 고3에 <strong>미적분Ⅱ(또는 경제 수학) + 실용 통계</strong> 이수.</li>
+            <li><strong>핵심 전략</strong>: 확률과 통계의 <em>모비율 추정·정규분포</em>와 대수의 <em>로그·등비수열(복리·할인율)</em>을 경제·사회 데이터 분석 보고서(세특)로 연결하여 정량 분석 역량을 입증.</li>
+          </ul>
+        </li>
+        <li><strong>[케이스 C] 인문·미디어·어문 계열 지망 학생 (수능 최저·내신 균형형)</strong>:
+          <ul>
+            <li><strong>이수 설계</strong>: 고2 1학기 <strong>대수</strong>, 고2 2학기 <strong>미적분Ⅰ</strong>, 고3 1학기 <strong>확률과 통계 + 수학과 문화(또는 실용 통계)</strong>로 학습 강도를 균등 분산.</li>
+            <li><strong>핵심 전략</strong>: 공통수학1·2의 취약 연산을 고1 겨울방학에 완벽 보완하고, 수능 3과목 중 <strong>3점 및 중난도 4점 문항(24~26문항)의 무실수 정확도</strong>를 최우선 목표로 삼아 안정적 2~3등급 이상 확보.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 2028 수능 공통화(확통 필수화, 미적분Ⅱ·기하 내신·대학별 평가 대응) 수업 설계</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "2028 수능에서는 문·이과 구분 없이 모두가 대수·미적분Ⅰ·확률과 통계를 봅니다. 그렇다면 내 진로에 맞는 수학 경쟁력은 수능 시험지 바깥의 어디에서 증명될까요?", "수능에 직접 나오지 않는 미적분Ⅱ와 기하를 고3 교실에서 왜, 어떤 태도로 배워야 할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>고3 진로 선택 수업 무기력증 ("수능에 안 나오는데 왜 열심히 해요?")</strong>: 2028 체제 고3 교실에서 교사가 가장 크게 마주하게 될 동기 저하 현상입니다. <em>처방</em>: 첫 시간에 목표 대학들의 <strong>전공 연계 권장과목 표</strong>와 <strong>고교 내신 5등급 산출 구조(미적분Ⅱ·기하도 5등급 석차 반영!)</strong>를 구체적 수치로 안내하고, 미적분Ⅱ의 초월함수 그래프 해석이 미적분Ⅰ 다항함수 추론의 시야를 오히려 넓혀 준다는 점을 실제 연계 예제로 체감시켜 주세요. ② <strong>이공계 학생의 확통 방심 / 인문계 학생의 미적분Ⅰ 회피</strong>: 이공계 학생에게는 '중복조합·조건부확률·모비율 추정'의 논리적 함정 문항을 진단평가로 제시해 경각심을 주고, 인문계 학생에게는 미적분Ⅰ을 추상 기호가 아닌 '그래프의 증가·감소·넓이'라는 시각적 언어로 도입해 심리적 장벽을 낮춰 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 2028 입시 수학을 <strong>"운전면허 공통 필기(대수·미적분Ⅰ·확통) + 대형·특수 면허 실기(미적분Ⅱ·기하)"</strong>로 비유해 판서합니다. 누구나 공통 면허는 고득점으로 따야 하지만, 이공계 고속도로(대학 전공)를 달릴 학생은 특수 면허(미적분Ⅱ·기하)가 있어야 입학 후에도 사고가 나지 않음을 시각적으로 대비해 보여 주세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고2 2학기 과목 선택 상담 주간(진로진학지도)에는 단순히 "수학 잘하면 미적Ⅱ, 못하면 실용통계" 같은 이분법 조언을 피해야 합니다. 학생의 <strong>공통수학1·2 성취도, 대수·미적분Ⅰ 이수 현황, 희망 전공의 대학 권장과목, 내신 5등급 전략</strong> 4가지 축을 종합해 위 '진로별 3개년 로드맵'을 기반으로 개인별 포트폴리오를 설계해 주세요.</li>
+        <li><strong>수업·평가 주의점</strong>: 5등급제 내신에서는 1등급(상위 10%)과 2등급(상위 34%) 경계에 동점자가 대거 발생할 수 있습니다. 과도한 킬러 문항 1~2개로 변별하려 하기보다, <strong>개념 이해를 묻는 다단계 서술형·수행평가(예: 확률과 통계 모비율 여론조사 표본오차 검증 프로젝트, 미적분Ⅱ·기하 공학적 모델링 탐구)</strong>를 병행하여 변별력과 학생부 세특의 질을 동시에 높이는 수업 설계가 가장 이상적입니다.</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

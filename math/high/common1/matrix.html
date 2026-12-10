@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 공통수학1, 행렬, 행렬의 뜻, 행렬의 상등, 행렬의 덧셈, 행렬의 실수배, 행렬의 곱셈, 단위행렬, 영인자, 비가환성, 인접행렬, 2022 개정 교육과정, 2028 수능, iseohyun">
+  <meta keywords="고등수학, 공통수학1, 행렬, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>4. 행렬: 공통수학1 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 공통과목 · 공통수학1 · 4. 행렬</span>
+      <ul>
+        <li><strong>성취기준</strong>: <var>10공수1-04-01</var> 행렬의 뜻을 알고, 실생활 상황을 행렬로 표현할 수 있다. / <var>10공수1-04-02</var> 행렬의 연산을 수행하고, 관련된 문제를 해결할 수 있다.</li>
+        <li><strong>2022 개정 핵심 개편 포인트</strong>: 2009 개정 교육과정 이후 약 10년 만에 고1 공통과목으로 <strong>전격 재도입</strong>되었습니다. 과거 기교적 계산 위주였던 행렬과 달리, <strong>AI·빅데이터 시대의 다차원 자료 표현과 기초 연산 감각</strong>에 초점을 맞추어 <strong>행과 열의 수가 각각 2 이하(\(2 \times 2\) 이하)인 행렬의 연산 중심</strong>으로 정제되었습니다.</li>
+        <li><strong>2022 필수 범위 제외 명시(필독!)</strong>: 구 교육과정의 <strong>역행렬(\(A^{-1}\)), 행렬식(\(ad-bc\)), 케일리-해밀턴 정리, 역행렬을 이용한 연립일차방정식 풀이, 일차변환 이론</strong>은 공통수학1 필수 범위에서 <strong>제외</strong>되었습니다. (후속 선택과목인 <em>인공지능 수학</em>·<em>고급 대수</em> 및 대학 선형대수학에서 본격 학습합니다.)</li>
+        <li><strong>2028학년도 수능 연계</strong>: 2028 수능 수학의 직접 출제 범위는 <em>대수·미적분Ⅰ·확률과 통계</em>이며, <strong>공통수학1·공통수학2는 간접 출제 범위</strong>로 포함됩니다. 고1 내신의 핵심 변별 단원이자, 이공계·AI 진로 및 대학 선형대수학의 필수 출발점입니다.</li>
+        <li><strong>선수 단원 연계</strong>: 중1 문자와 식(동류항·분배법칙)·좌표평면, 중2 연립일차방정식(가감법), 공통수학1 1단원 <a href="polynomial.html">다항식</a>(항등식·곱셈공식) · 3단원 경우의 수(합의 법칙·곱의 법칙).</li>
+      </ul>
+    </div>
+
+    <p>
+      지금까지 우리가 다룬 수는 수직선 위의 한 점에 대응하는 <strong>스칼라(scalar, 단일 숫자)</strong>였습니다.
+      하지만 현실 세계의 정보는 단 하나의 숫자로 담기지 않습니다. 학생 30명의 5과목 시험 점수표, 스마트폰 화면을 채우는 수백만 개의 픽셀 밝기 값,
+      지하철 노선도의 역 간 연결망, AI 신경망의 수억 개 가중치는 모두 <strong>가로(행)와 세로(열)로 정렬된 거대한 수의 격자</strong>입니다.
+      <strong>행렬(Matrix)</strong>은 이처럼 여러 개의 수를 하나의 직사각형 괄호 안에 묶어 <strong>단 하나의 대수적 객체처럼 통째로 더하고, 실수배하고, 곱할 수 있게 만든 현대 수학의 핵심 언어</strong>입니다.
+    </p>
+    <p>
+      행렬을 처음 만나는 학생들에게 가장 큰 지적 충격은 <strong>"실수 세계에서는 당연했던 법칙이 행렬 곱셈에서 무너진다"</strong>는 사실입니다.
+      \(AB \neq BA\)(교환법칙 불성립), \(AB = O\)인데 \(A \neq O, B \neq O\)(영인자 존재), \(AC = BC\)인데 \(A \neq B\)(소거법칙 불성립)라는 낯선 현상은
+      행렬이 잘못 만들어졌기 때문이 아니라, 행렬이 <strong>'순서가 있는 변환과 다차원 데이터의 결합'</strong>을 정직하게 반영하기 때문에 나타나는 본질적 아름다움입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 공통수학1 · 4. 행렬 전체 로드맵 및 교육과정 범위 구분</caption>
+      <thead>
+        <tr>
+          <th>단원(장)</th>
+          <th>성취기준</th>
+          <th>2022 필수 핵심 내용 (\(2 \times 2\) 이하 중심)</th>
+          <th>제외 / 심화·후속 연계 경계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 행렬의 뜻과 상등</strong></td>
+          <td><var>10공수1-04-01</var></td>
+          <td>행(row)·열(column), \((i, j)\) 성분 \(a_{ij}\), \(m \times n\) 행렬, 정사각행렬, 표·픽셀·인접행렬 표현, 두 행렬이 서로 같을 조건</td>
+          <td>전치행렬(\(A^T\)), 대칭행렬 용어는 공식 필수 범위 외(표기·개념만 참고 가능)</td>
+        </tr>
+        <tr>
+          <td><strong>2. 행렬의 덧셈, 뺄셈, 실수배</strong></td>
+          <td><var>10공수1-04-02</var></td>
+          <td>같은 꼴 조건, 성분별 덧셈·뺄셈·실수배, 영행렬 \(O\), 교환·결합·분배법칙, 행렬 일차방정식(\(X, Y\) 연립 풀이)</td>
+          <td>실수 다항식과 연산 구조가 100% 동일(벡터공간 공리의 원형)</td>
+        </tr>
+        <tr>
+          <td><strong>3. 행렬의 곱셈</strong></td>
+          <td><var>10공수1-04-02</var></td>
+          <td>곱셈 가능 조건 \((m \times k)(k \times n) \to (m \times n)\), 행×열 내적 계산(\(2 \times 2\) 이하), \(AB \neq BA\), 영인자, 소거법칙 불성립, \((A+B)^2\) 전개, 단위행렬 \(E\), 거듭제곱 \(A^n\) 귀납 패턴</td>
+          <td><strong>제외</strong>: 역행렬 \(A^{-1}\), 행렬식 \(ad-bc\), 케일리-해밀턴 정리, 역행렬 연립방정식 풀이 (→ 고급 대수·선형대수학)</td>
+        </tr>
+        <tr>
+          <td><strong>4. 실생활 활용과 확장 시야</strong></td>
+          <td><var>10공수1-04-01</var><br><var>10공수1-04-02</var></td>
+          <td>매출·단가 집계 모델링(\(2 \times 2\)), 그래프 인접행렬 \(A\)와 \(A^2\)(길이 2 경로 수), 2차원 좌표 회전·확대 변환 직관</td>
+          <td>\(3 \times 3\) 이상 대용량 계산은 공학 도구 활용, 후속 <em>인공지능 수학</em>(손실함수·신경망)·<em>대학 선형대수</em>(고유값·SVD·텐서)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1장: 행렬의 뜻과 상등 -->
+    <!-- ===================================================================== -->
+    <h1>행렬의 뜻과 상등</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 지식 확인 및 성취기준 · <var>10공수1-04-01</var></span>
+      <ul>
+        <li><strong>순서쌍 \((x, y)\)의 감각 (중1 좌표평면)</strong>: \((2, 3)\)과 \((3, 2)\)는 서로 다른 점이듯, 행렬에서도 <strong>몇 번째 행, 몇 번째 열인가의 순서</strong>가 절대적입니다.</li>
+        <li><strong>표(Table)와 자료 정리 (초·중등 통계)</strong>: 이원분류표에서 가로줄 항목과 세로줄 항목이 만나는 칸의 값을 읽는 습관이 그대로 행렬의 \((i, j)\) 성분 판독으로 이어집니다.</li>
+        <li><strong>등식과 연립방정식 (중2 방정식)</strong>: 두 행렬이 같다는 조건은 각 자리의 성분이 모두 같다는 <strong>연립방정식</strong>으로 즉시 번역됩니다.</li>
+      </ul>
+    </div>
+
+    <h2>행렬, 행(Row), 열(Column), 그리고 \((i, j)\) 성분</h2>
+
+    <div class="formula-box">
+      <strong>행렬의 정의와 기본 용어</strong>
+      여러 개의 수 또는 문자를 직사각형 모양으로 배열하여 괄호로 묶어 나타낸 것을 <strong>행렬(Matrix)</strong>이라 하며,
+      행렬을 이루는 각각의 수 또는 문자를 그 행렬의 <strong>성분(Entry / Element)</strong>이라 한다.
+      <ul>
+        <li><strong>행(Row)</strong>: 행렬에서 <strong>가로줄</strong>. 위에서부터 차례로 제1행, 제2행, \(\dots\), 제\(m\)행이라 한다.</li>
+        <li><strong>열(Column)</strong>: 행렬에서 <strong>세로줄</strong>. 왼쪽에서부터 차례로 제1열, 제2열, \(\dots\), 제\(n\)열이라 한다.</li>
+        <li><strong>\(m \times n\) 행렬(꼴, 크기, Order/Size)</strong>: \(m\)개의 행과 \(n\)개의 열로 이루어진 행렬. (읽기: "\(m\) 바이 \(n\) 행렬")</li>
+        <li><strong>\((i, j)\) 성분 \(a_{ij}\)</strong>: 행렬 \(A\)의 <strong>제\(i\)행과 제\(j\)열이 만나는 자리</strong>에 있는 성분 (\(1 \le i \le m,\; 1 \le j \le n\)).</li>
+      </ul>
+      $$ A = \begin{pmatrix} a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn} \end{pmatrix} = (a_{ij})_{m \times n} $$
+    </div>
+
+    <p>
+      행렬의 영어 이름 <em>matrix</em>는 라틴어로 '어머니·자궁·틀(<em>mater</em>)'을 뜻하며, 1850년 영국 수학자 실베스터(J. J. Sylvester)가 "수들을 품어 새로운 성질을 낳는 직사각형 틀"이라는 의미로 처음 명명했습니다.
+      이어 케일리(A. Cayley)가 행렬의 연산 규칙을 체계화하면서 현대 선형대수학의 문이 열렸습니다.
+      한국어 용어 <strong>행렬(行列)</strong>에서도 한자 순서 그대로 <strong>행(橫, 가로줄)을 먼저, 열(列, 세로줄)을 나중에</strong> 읽습니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 300" width="700" height="300" role="img" aria-label="3x4 행렬의 행과 열 성분 격자 및 정사각행렬 비교 도식">
+        <rect x="0" y="0" width="700" height="300" fill="#ffffff" />
+        <text x="20" y="25" font-size="13.5" font-weight="700" fill="#1e293b">행렬의 주소 체계: 항상 (행 번호 i, 열 번호 j) 순서로 읽는다!</text>
+
+        <!-- Left card: 3x4 Matrix Anatomy -->
+        <rect x="16" y="40" width="424" height="244" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="228" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#334155">3 × 4 행렬 A (3개의 행, 4개의 열 · 총 12개 성분)</text>
+
+        <!-- Column headers -->
+        <text x="150" y="88" font-size="11" text-anchor="middle" fill="#64748b">제1열</text>
+        <text x="210" y="88" font-size="11" text-anchor="middle" fill="#64748b">제2열</text>
+        <text x="270" y="88" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">제3열 (j=3)</text>
+        <text x="330" y="88" font-size="11" text-anchor="middle" fill="#64748b">제4열</text>
+
+        <!-- Row labels -->
+        <text x="95" y="122" font-size="11" text-anchor="end" fill="#64748b">제1행</text>
+        <text x="95" y="160" font-size="11" font-weight="700" text-anchor="end" fill="#2b6cb0">제2행 (i=2)</text>
+        <text x="95" y="198" font-size="11" text-anchor="end" fill="#64748b">제3행</text>
+
+        <!-- Highlight bands: Row 2 (blue) and Col 3 (red) -->
+        <rect x="116" y="140" width="248" height="32" rx="5" fill="rgba(43, 108, 176, 0.14)" stroke="#2b6cb0" stroke-width="1.4" />
+        <rect x="244" y="96" width="52" height="118" rx="5" fill="rgba(197, 48, 48, 0.12)" stroke="#c53030" stroke-width="1.4" />
+
+        <!-- Intersection cell (2,3) -->
+        <rect x="246" y="142" width="48" height="28" rx="4" fill="rgba(107, 70, 193, 0.22)" stroke="#6b46c1" stroke-width="2" />
+
+        <!-- Matrix left & right brackets -->
+        <path d="M 116 98 C 106 116, 106 196, 116 214" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M 364 98 C 374 116, 374 196, 364 214" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" />
+
+        <!-- Matrix entries -->
+        <g font-size="14" font-family="Georgia, serif" text-anchor="middle" fill="#1e293b">
+          <!-- Row 1 -->
+          <text x="150" y="122">a<tspan dy="4" font-size="10">11</tspan></text>
+          <text x="210" y="122">a<tspan dy="4" font-size="10">12</tspan></text>
+          <text x="270" y="122" fill="#991b1b" font-weight="700">a<tspan dy="4" font-size="10">13</tspan></text>
+          <text x="330" y="122">a<tspan dy="4" font-size="10">14</tspan></text>
+          <!-- Row 2 -->
+          <text x="150" y="160" fill="#1e40af" font-weight="700">a<tspan dy="4" font-size="10">21</tspan></text>
+          <text x="210" y="160" fill="#1e40af" font-weight="700">a<tspan dy="4" font-size="10">22</tspan></text>
+          <text x="270" y="160" fill="#5b21b6" font-weight="700">a<tspan dy="4" font-size="10">23</tspan></text>
+          <text x="330" y="160" fill="#1e40af" font-weight="700">a<tspan dy="4" font-size="10">24</tspan></text>
+          <!-- Row 3 -->
+          <text x="150" y="198">a<tspan dy="4" font-size="10">31</tspan></text>
+          <text x="210" y="198">a<tspan dy="4" font-size="10">32</tspan></text>
+          <text x="270" y="198" fill="#991b1b" font-weight="700">a<tspan dy="4" font-size="10">33</tspan></text>
+          <text x="330" y="198">a<tspan dy="4" font-size="10">34</tspan></text>
+        </g>
+
+        <!-- Callout for a_23 (routed cleanly through col2-col3 gutter x=238, avoiding a_33) -->
+        <path d="M 246 168 L 238 176 L 238 222" fill="none" stroke="#6b46c1" stroke-width="1.6" />
+        <circle cx="246" cy="168" r="3" fill="#6b46c1" />
+        <rect x="34" y="222" width="222" height="50" rx="6" fill="#ffffff" stroke="#6b46c1" stroke-width="1.4" />
+        <text x="145" y="242" font-size="12" text-anchor="middle" fill="#5b21b6">
+          <tspan font-weight="700">(2, 3) 성분 a₂₃</tspan>
+        </text>
+        <text x="145" y="260" font-size="11" text-anchor="middle" fill="#475569">제2행(가로)과 제3열(세로)의 교차점</text>
+
+        <!-- Direction hint badge -->
+        <rect x="270" y="224" width="156" height="46" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="348" y="243" font-size="11" text-anchor="middle" fill="#1e40af"><tspan font-weight="700">행(Row)</tspan> = 가로줄 (→)</text>
+        <text x="348" y="261" font-size="11" text-anchor="middle" fill="#991b1b"><tspan font-weight="700">열(Col)</tspan> = 세로줄 (↓)</text>
+
+        <!-- Right card: Square matrix & 2022 curriculum focus -->
+        <rect x="454" y="40" width="230" height="244" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="569" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2f855a">2×2 정사각행렬 (핵심 대상)</text>
+
+        <!-- 2x2 bracket & entries -->
+        <path d="M 516 86 C 507 104, 507 154, 516 172" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 622 86 C 631 104, 631 154, 622 172" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+
+        <!-- Main diagonal highlight -->
+        <line x1="538" y1="108" x2="600" y2="152" stroke="#2f855a" stroke-width="18" stroke-linecap="round" opacity="0.16" />
+        <text x="544" y="114" font-size="15" font-family="Georgia, serif" text-anchor="middle" font-weight="700" fill="#2f855a">a<tspan dy="4" font-size="10">11</tspan></text>
+        <text x="594" y="114" font-size="15" font-family="Georgia, serif" text-anchor="middle" fill="#1e293b">a<tspan dy="4" font-size="10">12</tspan></text>
+        <text x="544" y="156" font-size="15" font-family="Georgia, serif" text-anchor="middle" fill="#1e293b">a<tspan dy="4" font-size="10">21</tspan></text>
+        <text x="594" y="156" font-size="15" font-family="Georgia, serif" text-anchor="middle" font-weight="700" fill="#2f855a">a<tspan dy="4" font-size="10">22</tspan></text>
+
+        <text x="569" y="194" font-size="11" text-anchor="middle" fill="#2f855a"><tspan font-weight="700">주대각선 성분</tspan>: a₁₁, a₂₂ (i = j)</text>
+
+        <!-- Size caution box -->
+        <rect x="470" y="208" width="198" height="62" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2" />
+        <text x="569" y="228" font-size="11.5" text-anchor="middle" fill="#9a3412"><tspan font-weight="700">꼴(크기) 표기 주의!</tspan></text>
+        <text x="569" y="246" font-size="11" text-anchor="middle" fill="#7c2d12">행의 개수 × 열의 개수</text>
+        <text x="569" y="262" font-size="10.5" text-anchor="middle" fill="#7c2d12">(가로줄 수 × 세로줄 수)</text>
+      </svg>
+      <div class="caption">행렬 \(A\)의 행·열 구조와 \((i, j)\) 성분 주소 체계. 항상 행 번호 \(i\)를 먼저, 열 번호 \(j\)를 나중에 읽는다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>최다 실수 경보 ① · '행의 개수'와 '행의 길이'를 거꾸로 세는 함정!</strong>
+      \(A = \begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{pmatrix}\)을 보고 "가로로 3칸, 세로로 2칸이니까 \(3 \times 2\) 행렬!"이라고 답하는 학생이 매우 많습니다.
+      <strong>가로줄(행)이 몇 줄인가? 2줄! 세로줄(열)이 몇 줄인가? 3줄!</strong> 따라서 \(A\)는 <strong>\(2 \times 3\) 행렬</strong>입니다.
+      좌표평면 \((x, y)\)처럼 가로를 먼저 세는 습관을 잠시 접어 두고, <strong>"행렬은 아파트 층수(위→아래)를 먼저 부르고 호수(왼→오)를 나중에 부른다!"</strong>고 기억하세요.
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>행렬의 모양(꼴)에 따른 핵심 분류와 특수 행렬</caption>
+      <thead>
+        <tr>
+          <th>명칭</th>
+          <th>꼴(크기)</th>
+          <th>정의 및 특징</th>
+          <th>대표 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>직사각행렬</strong></td>
+          <td>\(m \times n\) (\(m \neq n\))</td>
+          <td>행의 수와 열의 수가 다른 일반 행렬</td>
+          <td>\(\begin{pmatrix} 1 &amp; 0 &amp; -2 \\ 3 &amp; 4 &amp; 5 \end{pmatrix}\) (\(2 \times 3\))</td>
+        </tr>
+        <tr>
+          <td><strong>정사각행렬 (정방행렬)</strong></td>
+          <td>\(n \times n\)</td>
+          <td>행의 수와 열의 수가 같은 행렬. \(n\)차 정사각행렬이라 부른다. (2022 공통수학1 핵심: <strong>\(2 \times 2\) 이차 정사각행렬</strong>)</td>
+          <td>\(\begin{pmatrix} 2 &amp; -1 \\ 0 &amp; 3 \end{pmatrix}\) (\(2 \times 2\))</td>
+        </tr>
+        <tr>
+          <td><strong>행행렬 (행벡터)</strong></td>
+          <td>\(1 \times n\)</td>
+          <td>행이 1개뿐인 가로 한 줄 행렬</td>
+          <td>\(\begin{pmatrix} 3 &amp; -5 \end{pmatrix}\) (\(1 \times 2\))</td>
+        </tr>
+        <tr>
+          <td><strong>열행렬 (열벡터)</strong></td>
+          <td>\(m \times 1\)</td>
+          <td>열이 1개뿐인 세로 한 줄 행렬</td>
+          <td>\(\begin{pmatrix} 4 \\ 7 \end{pmatrix}\) (\(2 \times 1\))</td>
+        </tr>
+        <tr>
+          <td><strong>영행렬 (\(O\))</strong></td>
+          <td>임의의 \(m \times n\)</td>
+          <td>모든 성분이 \(0\)인 행렬. 실수의 숫자 \(0\)에 대응하며 꼴마다 서로 다른 영행렬이 존재한다.</td>
+          <td>\(\begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{pmatrix},\; \begin{pmatrix} 0 &amp; 0 \end{pmatrix}\)</td>
+        </tr>
+        <tr>
+          <td><strong>단위행렬 (\(E\) 또는 \(I\))</strong></td>
+          <td>\(n \times n\) 정사각행렬</td>
+          <td>주대각선 성분(\(i=j\))은 모두 \(1\), 나머지 성분(\(i \neq j\))은 모두 \(0\)인 정사각행렬. 실수의 \(1\)에 대응한다.</td>
+          <td>\(E = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\) (\(2 \times 2\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 성분 공식 \(a_{ij}\)로 행렬 직접 구성하기</strong>
+      <p>\(2 \times 3\) 행렬 \(A\)의 \((i, j)\) 성분 \(a_{ij}\)가 \(a_{ij} = 2i - j\) (\(i = 1, 2\), \(j = 1, 2, 3\))로 정의될 때, 행렬 \(A\)를 구하고 제2행 제3열 성분을 말하시오.</p>
+      <ol>
+        <li>제1행(\(i = 1\)) 성분 계산:
+          \(a_{11} = 2(1) - 1 = 1\), \(\;a_{12} = 2(1) - 2 = 0\), \(\;a_{13} = 2(1) - 3 = -1\).
+        </li>
+        <li>제2행(\(i = 2\)) 성분 계산:
+          \(a_{21} = 2(2) - 1 = 3\), \(\;a_{22} = 2(2) - 2 = 2\), \(\;a_{23} = 2(2) - 3 = 1\).
+        </li>
+        <li>따라서 행렬 \(A\)는 다음과 같다:
+          $$ A = \begin{pmatrix} 1 &amp; 0 &amp; -1 \\ 3 &amp; 2 &amp; 1 \end{pmatrix} $$
+          제2행 제3열 성분은 <strong>\(a_{23} = 1\)</strong>이다. <em>(주의: \(a_{32}\)는 3행이 없으므로 존재하지 않는다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <h2>왜 행렬로 데이터를 표현할까? — 표·그래프 인접행렬·이미지 픽셀</h2>
+    <p>
+      2022 개정 교육과정이 행렬을 고1 공통과목으로 다시 불러들인 가장 큰 이유는 <strong>복잡한 현실 자료를 구조화하여 컴퓨터와 수학이 동시에 읽을 수 있는 형태로 번역하는 능력</strong> 때문입니다.
+      행렬은 단순히 숫자를 예쁘게 적어 두는 표가 아니라, 세 가지 대표적인 디지털·네트워크 데이터를 하나로 통합하는 그릇입니다.
+    </p>
+    <ul>
+      <li><strong>① 이원분류 표(Spreadsheet)의 압축</strong>: A·B 두 지점의 아메리카노·라떼 판매량 표에서 제목 행과 열을 떼어 내면 즉시 \(2 \times 2\) 행렬이 됩니다. 표가 10개 지점 × 50개 메뉴로 커져도 행렬 연산 한 줄로 일괄 집계할 수 있습니다.</li>
+      <li><strong>② 그래프·네트워크의 인접행렬(Adjacency Matrix)</strong>: 지하철역, SNS 친구 관계, 항공 노선처럼 점(정점)과 선(간선)으로 이루어진 연결망에서 \(i\)번 정점과 \(j\)번 정점이 직접 연결되어 있으면 \(a_{ij} = 1\), 연결되어 있지 않으면 \(a_{ij} = 0\)으로 기록합니다. <em>(4장에서 \(A^2\)이 경유 경로 수를 자동 계산하는 마법을 확인합니다!)</em></li>
+      <li><strong>③ 디지털 이미지의 픽셀 행렬(Pixel Matrix)</strong>: 화면의 흑백 사진은 각 화소(픽셀)의 밝기를 \(0\)(검정)부터 \(255\)(흰색) 사이의 정수로 채운 거대한 \(m \times n\) 행렬입니다. 컬러 사진은 빨강(R)·초록(G)·파랑(B) 행렬 3장을 겹쳐 놓은 것이며, 사진 밝기 보정은 <strong>행렬 덧셈</strong>, 대비 조절은 <strong>실수배</strong>, 이미지 회전은 <strong>행렬 곱셈</strong>으로 구현됩니다.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 실생활 자료(표·픽셀·연결망)를 행렬로 번역하기</strong>
+      <p>다음 세 가지 상황을 각각 알맞은 꼴의 행렬로 나타내시오.</p>
+      <ol>
+        <li><strong>매점 판매량 표</strong>: 월요일에 우유 12개·빵 18개, 화요일에 우유 15개·빵 20개를 팔았다. (행: 요일, 열: 품목)
+          $$ S = \begin{pmatrix} 12 &amp; 18 \\ 15 &amp; 20 \end{pmatrix} \quad (2 \times 2 \text{ 행렬}) $$
+        </li>
+        <li><strong>\(3 \times 3\) 흑백 픽셀 기호 '+'</strong>: 밝은 칸을 \(1\), 어두운 칸을 \(0\)으로 두면 십자(+) 모양 아이콘은 다음과 같다.
+          $$ P = \begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix} \quad (3 \times 3 \text{ 행렬}) $$
+          <em>(여기에 실수배 \(255P\)를 하면 실제 8비트 모니터의 흰색 십자 이미지 데이터가 된다!)</em>
+        </li>
+        <li><strong>3개 정류장 \(1, 2, 3\)의 도로 연결망</strong>: \(1\)번과 \(2\)번 사이, \(2\)번과 \(3\)번 사이에만 양방향 도로가 있고 \(1\)번과 \(3\)번은 직통 도로가 없다. (자기 자신으로 가는 도로는 없음)
+          $$ M = \begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix} \quad (3 \times 3 \text{ 대칭 인접행렬}) $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>두 행렬이 서로 같을 조건 (행렬의 상등)</h2>
+
+    <div class="formula-box">
+      <strong>행렬의 상등 조건 (\(A = B\))</strong>
+      두 행렬 \(A = (a_{ij})\)와 \(B = (b_{ij})\)가 서로 같다는 것(\(A = B\))은 다음 <strong>두 조건을 모두</strong> 만족시키는 것이다.
+      <ol>
+        <li><strong>같은 꼴 조건</strong>: \(A\)와 \(B\)의 행의 개수와 열의 개수가 각각 같다. (둘 다 \(m \times n\) 행렬)</li>
+        <li><strong>대응 성분 일치 조건</strong>: 모든 \(i, j\)에 대하여 대응하는 성분이 모두 같다. (\(a_{ij} = b_{ij}\))</li>
+      </ol>
+      예컨대 두 \(2 \times 2\) 행렬에 대하여:
+      $$ \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = \begin{pmatrix} p &amp; q \\ r &amp; s \end{pmatrix} \;\Longleftrightarrow\; a = p,\; b = q,\; c = r,\; d = s $$
+    </div>
+
+    <p>
+      주의할 점은 성분이 전부 \(0\)이라 하더라도 <strong>꼴(크기)이 다르면 절대 같은 행렬이 아니다</strong>라는 것입니다.
+      예를 들어 \(\begin{pmatrix} 0 &amp; 0 \end{pmatrix}\) (\(1 \times 2\))와 \(\begin{pmatrix} 0 \\ 0 \end{pmatrix}\) (\(2 \times 1\)), 그리고 \(\begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}\) (\(2 \times 2\))는 모두 영행렬이지만 서로 다른 행렬입니다.
+      이 성질은 복소수의 상등(\(a+bi = c+di \iff a=c, b=d\))이나 항등식의 계수비교법과 같은 논리 구조를 가집니다.
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 행렬의 상등과 연립방정식 (전 성분 검산 습관!)</strong>
+      <p>두 행렬 \(A = \begin{pmatrix} x+y &amp; 3 \\ x^2 - 1 &amp; 2y \end{pmatrix}\)와 \(B = \begin{pmatrix} 5 &amp; 3 \\ 8 &amp; 4 \end{pmatrix}\)에 대하여 \(A = B\)일 때, 실수 \(x, y\)의 값을 구하시오.</p>
+      <ol>
+        <li>둘 다 \(2 \times 2\) 행렬이므로 같은 꼴 조건을 만족한다. 대응하는 4개 성분을 모두 등식으로 놓는다:
+          <ul>
+            <li>\((1,1)\) 성분: \(x + y = 5\)</li>
+            <li>\((1,2)\) 성분: \(3 = 3\) (항상 성립)</li>
+            <li>\((2,1)\) 성분: \(x^2 - 1 = 8 \implies x^2 = 9 \implies x = 3\) 또는 \(x = -3\)</li>
+            <li>\((2,2)\) 성분: \(2y = 4 \implies y = 2\)</li>
+          </ul>
+        </li>
+        <li>\((2,2)\)에서 구한 \(y = 2\)를 \((1,1)\) 식 \(x + y = 5\)에 대입하면 \(x = 3\)이다.</li>
+        <li>\((2,1)\) 조건과 대조하면 \(x = -3\)은 \(x + y = 5\)를 만족하지 못하므로 탈락하고, <strong>\(x = 3,\; y = 2\)</strong>가 유일한 해이다.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 행렬의 뜻, (행, 열) 주소 감각, 실생활 모델링과 상등</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "반 학생 30명의 국·영·수 시험 점수를 숫자 90개로 한 줄에 쭉 늘어놓는 것과, 30행 3열 표로 정리하는 것은 어떤 차이가 있을까요?" (구조화된 데이터의 필요성)
+          ② "행렬 \(\begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{pmatrix}\)은 \(2 \times 3\)일까요, \(3 \times 2\)일까요? 왜 좌표 \((x, y)\)처럼 가로를 먼저 세지 않고 행을 먼저 셀까요?"
+          ③ "두 영행렬 \(\begin{pmatrix} 0 &amp; 0 \end{pmatrix}\)과 \(\begin{pmatrix} 0 \\ 0 \end{pmatrix}\)은 들어 있는 숫자가 똑같이 0 두 개인데 서로 같다고 할 수 있을까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>행과 열 뒤바꿈(\(2 \times 3\)을 \(3 \times 2\)로 오독)</strong>: 가로 방향 화살표를 '행의 개수'로 착각하는 경우가 가장 흔합니다. 교실 책상 배치(분단/줄)를 그대로 예로 들어 <strong>"가로줄(행)이 몇 줄 겹쳐 있는지 위→아래로 세고, 세로줄(열)이 몇 줄 나란히 있는지 왼→오로 센다"</strong>고 손동작과 함께 훈련하세요.
+          ② <strong>\(a_{23}\)을 '\(a\)의 23번째'로 읽거나 \((3, 2)\) 성분으로 착각</strong>: "아래첨자 23은 스물셋이 아니라 <strong>'2행 3열'이라는 2자리 좌표 주소</strong>"임을 강조하고, 10 이상의 행·열에서는 쉼표를 넣어 \(a_{10, 12}\)처럼 쓴다는 보충 설명을 곁들이면 혼동이 사라집니다.
+          ③ <strong>상등 방정식에서 일부 성분만 풀고 멈춤</strong>: 이차식 성분이 섞인 상등 문제에서 두 근 중 하나를 거르지 않아 틀립니다. "모든 자리의 등식을 연립하는 <strong>AND 조건</strong>"임을 검산 체크박스로 습관화하세요.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 영화관 좌석표 비유</strong>("C열 5번 좌석 = 가로줄 C와 세로줄 5가 만나는 단 하나의 자리! 행렬은 C 대신 숫자 \(i\)를 쓰는 좌석표다") → <strong>② \(3 \times 4\) 격자 판서</strong>(파란색 가로 띠로 제2행, 빨간색 세로 띠로 제3열을 칠해 교차점 \(a_{23}\) 강조) → <strong>③ 미니 흑백 픽셀 퀴즈</strong>(\(3 \times 3\) 0/1 행렬을 보고 어떤 글자·도형인지 맞히기 활동 3분).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중1 순서쌍과 좌표평면, 중등 통계의 도수분포표·이원분류표(선수) ↔ 바로 뒤의 행렬 연산(같은 꼴 조건·성분별 계산), 공통수학1 복소수 상등·항등식 계수비교(동형 구조), 정보 과목의 2차원 배열 <code>arr[i][j]</code>(파이썬/C 언어 인덱싱과 완벽 일치! — 0-based vs 1-based 차이만 한 줄 짚어 주면 정보 연계 반응이 폭발적입니다).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 성취기준 <var>10공수1-04-01</var>은 단순 용어 암기보다 <strong>실생활 상황을 행렬로 번역하고 성분의 의미를 언어로 해석하는 역량</strong>을 중시합니다. 평가 시 "행렬 \(A\)의 \((2, 1)\) 성분 \(15\)가 이 상황에서 무엇을 뜻하는지 서술하시오" 같은 해석형 문항을 반드시 포함하세요. 또한 행렬을 나타내는 괄호는 교과서 표준인 소괄호 \(\begin{pmatrix} \cdot \end{pmatrix}\)을 기본으로 쓰되, 대학 교재·소프트웨어에서 대괄호 \(\begin{bmatrix} \cdot \end{bmatrix}\)도 동일하게 쓰임을 한 번 안내해 두면 좋습니다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2장: 행렬의 덧셈, 뺄셈, 실수배 -->
+    <!-- ===================================================================== -->
+    <h1>행렬의 덧셈, 뺄셈, 실수배</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 지식 확인 및 성취기준 · <var>10공수1-04-02</var></span>
+      <ul>
+        <li><strong>다항식의 덧셈·뺄셈과 동류항 (공통수학1 1단원)</strong>: 동류항끼리 계수를 더하고 빼듯, 행렬은 <strong>같은 위치의 성분끼리</strong> 더하고 뺍니다.</li>
+        <li><strong>연립일차방정식의 가감법 (중2)</strong>: \(x + 2y = 5,\; 2x - y = 0\)을 소거해 풀던 그대로, 행렬 \(X, Y\)에 대한 일차 연립방정식도 <strong>행렬 기호 채로 소거</strong>합니다.</li>
+      </ul>
+    </div>
+
+    <h2>같은 꼴 조건과 성분별 연산 (덧셈·뺄셈·실수배)</h2>
+
+    <div class="formula-box">
+      <strong>행렬의 덧셈, 뺄셈, 실수배의 정의</strong>
+      <strong>같은 꼴(\(m \times n\))</strong>의 두 행렬 \(A = (a_{ij}),\; B = (b_{ij})\)와 임의의 실수 \(k\)에 대하여 다음과 같이 정의한다.
+      <ul>
+        <li><strong>덧셈</strong>: \(A + B = (a_{ij} + b_{ij})\) — 대응하는 성분끼리 더한다.</li>
+        <li><strong>뺄셈</strong>: \(A - B = A + (-1)B = (a_{ij} - b_{ij})\) — 대응하는 성분끼리 뺀다.</li>
+        <li><strong>실수배</strong>: \(kA = (k a_{ij})\) — 행렬 \(A\)의 <strong>모든 성분에 빠짐없이</strong> 실수 \(k\)를 곱한다.</li>
+      </ul>
+      \(2 \times 2\) 행렬로 구체적으로 쓰면 다음과 같다:
+      $$ \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} \pm \begin{pmatrix} p &amp; q \\ r &amp; s \end{pmatrix} = \begin{pmatrix} a \pm p &amp; b \pm q \\ c \pm r &amp; d \pm s \end{pmatrix}, \qquad k\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = \begin{pmatrix} ka &amp; kb \\ kc &amp; kd \end{pmatrix} $$
+    </div>
+
+    <div class="warn-box">
+      <strong>실수 경보 ② · 꼴이 다르면 덧셈·뺄셈 불가! &amp; 실수배는 '모든' 성분에 분배!</strong>
+      <ul>
+        <li>\(\begin{pmatrix} 1 &amp; 2 \end{pmatrix} + \begin{pmatrix} 3 \\ 4 \end{pmatrix}\)는 꼴이 \(1 \times 2\)와 \(2 \times 1\)로 다르므로 <strong>정의되지 않는다(계산 불가)</strong>! (매점 1월 판매표와 2월 판매표를 합치려면 행·열의 기준과 크기가 같아야 하는 것과 같다.)</li>
+        <li>실수배 \(3\begin{pmatrix} 1 &amp; -2 \\ 4 &amp; 0 \end{pmatrix}\)을 계산할 때 1행에만 \(3\)을 곱해 \(\begin{pmatrix} 3 &amp; -6 \\ 4 &amp; 0 \end{pmatrix}\)으로 쓰는 실수가 가끔 나온다. 반드시 <strong>4개 성분 전부</strong>에 \(3\)을 곱해 \(\begin{pmatrix} 3 &amp; -6 \\ 12 &amp; 0 \end{pmatrix}\)을 얻어야 한다. <em>(훗날 대학 선형대수에서 배우는 '행렬식 \(\det(kA)\)'의 성질과 혼동하지 않도록 지금부터 명확히 각인해 두자!)</em></li>
+      </ul>
+    </div>
+
+    <h2>영행렬 \(O\)와 덧셈·실수배의 연산 법칙</h2>
+    <p>
+      행렬의 덧셈, 뺄셈, 실수배는 각 성분 자리에서 우리가 이미 잘 아는 실수의 덧셈·곱셈을 독립적으로 수행할 뿐이므로,
+      <strong>실수와 다항식에서 성립하던 교환·결합·분배법칙이 단 하나의 예외도 없이 100% 그대로 성립</strong>합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>행렬의 덧셈과 실수배 연산 법칙 (같은 꼴의 행렬 \(A, B, C, O\)와 실수 \(k, l\))</caption>
+      <thead>
+        <tr>
+          <th>분류</th>
+          <th>법칙 이름</th>
+          <th>수식 표현</th>
+          <th>의미 및 실전 활용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="4"><strong>덧셈의 성질</strong></td>
+          <td>교환법칙</td>
+          <td>\(A + B = B + A\)</td>
+          <td>더하는 순서를 바꾸어도 결과 동일</td>
+        </tr>
+        <tr>
+          <td>결합법칙</td>
+          <td>\((A + B) + C = A + (B + C)\)</td>
+          <td>괄호 없이 \(A + B + C\)로 표기 가능</td>
+        </tr>
+        <tr>
+          <td>영행렬(항등원)</td>
+          <td>\(A + O = O + A = A\)</td>
+          <td>실수의 \(0\) 역할 (주의: 숫자 \(0\)이 아니라 같은 꼴 영행렬 \(O\)!)</td>
+        </tr>
+        <tr>
+          <td>덧셈의 역원</td>
+          <td>\(A + (-A) = (-A) + A = O\)</td>
+          <td>\(-A = (-1)A\), 등식의 이항(\(A + X = B \iff X = B - A\)) 가능!</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>실수배의 성질</strong></td>
+          <td>결합법칙</td>
+          <td>\((kl)A = k(lA)\)</td>
+          <td>상수끼리 먼저 곱해서 한 번에 실수배</td>
+        </tr>
+        <tr>
+          <td>실수 합 분배</td>
+          <td>\((k + l)A = kA + lA\)</td>
+          <td>동류항 정리 가능 (\(3A - A = 2A\))</td>
+        </tr>
+        <tr>
+          <td>행렬 합 분배</td>
+          <td>\(k(A + B) = kA + kB\)</td>
+          <td>괄호 전개 및 공통 실수 묶기 가능</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>엄밀한 증명 · 행렬 덧셈의 결합법칙과 실수배 분배법칙</strong>
+      같은 \(m \times n\) 꼴의 세 행렬 \(A = (a_{ij}),\; B = (b_{ij}),\; C = (c_{ij})\)와 실수 \(k\)에 대하여,
+      두 행렬이 같음을 보이려면 임의의 \((i, j)\) 성분이 일치함을 보이면 충분하다.
+      <ol>
+        <li><strong>덧셈의 결합법칙 \((A + B) + C = A + (B + C)\)</strong>:
+          좌변의 \((i, j)\) 성분은 \((a_{ij} + b_{ij}) + c_{ij}\)이고, 우변의 \((i, j)\) 성분은 \(a_{ij} + (b_{ij} + c_{ij})\)이다.
+          모든 성분 \(a_{ij}, b_{ij}, c_{ij}\)는 실수이므로 <strong>실수 덧셈의 결합법칙</strong>에 의해 두 값은 모든 \(i, j\)에서 같다. 따라서 \((A + B) + C = A + (B + C)\).
+        </li>
+        <li><strong>실수배 분배법칙 \(k(A + B) = kA + kB\)</strong>:
+          좌변의 \((i, j)\) 성분은 \(k(a_{ij} + b_{ij})\)이고, 우변의 \((i, j)\) 성분은 \(ka_{ij} + kb_{ij}\)이다.
+          <strong>실수의 분배법칙</strong>에 의해 \(k(a_{ij} + b_{ij}) = ka_{ij} + kb_{ij}\)가 모든 \(i, j\)에서 성립한다. 따라서 \(k(A + B) = kA + kB\). \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <h2>행렬 일차방정식과 연립방정식 풀이 전략</h2>
+    <p>
+      행렬의 덧셈·뺄셈·실수배가 문자 다항식과 100% 같은 법칙을 따르기 때문에,
+      복잡한 행렬 식이나 \(X, Y\)에 대한 일차 연립방정식을 풀 때 <strong>절대로 처음부터 행렬 성분을 대입하지 말고, 먼저 문자식처럼 완전히 정리·소거한 뒤 맨 마지막에 한 번만 성분을 대입</strong>해야 합니다.
+      이 원칙 하나만 지켜도 계산량이 1/3로 줄고 부호 실수가 사라집니다.
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 행렬 식의 선(先)정리 후(後)대입 전략</strong>
+      <p>두 행렬 \(A = \begin{pmatrix} 2 &amp; -1 \\ 3 &amp; 4 \end{pmatrix}\), \(B = \begin{pmatrix} -1 &amp; 2 \\ 0 &amp; 3 \end{pmatrix}\)에 대하여 \(3(A - B) - (A - 2B)\)를 계산하시오.</p>
+      <ol>
+        <li><strong>1단계 (문자식 정리)</strong>: 분배법칙과 결합법칙을 적용한다.
+          $$ 3(A - B) - (A - 2B) = 3A - 3B - A + 2B = \mathbf{2A - B} $$
+        </li>
+        <li><strong>2단계 (성분 대입 및 계산)</strong>:
+          $$ 2A - B = 2\begin{pmatrix} 2 &amp; -1 \\ 3 &amp; 4 \end{pmatrix} - \begin{pmatrix} -1 &amp; 2 \\ 0 &amp; 3 \end{pmatrix} = \begin{pmatrix} 4 &amp; -2 \\ 6 &amp; 8 \end{pmatrix} - \begin{pmatrix} -1 &amp; 2 \\ 0 &amp; 3 \end{pmatrix} = \begin{pmatrix} 5 &amp; -4 \\ 6 &amp; 5 \end{pmatrix} $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 행렬 일차 연립방정식 (\(X, Y\) 가감법 풀이)</strong>
+      <p>두 \(2 \times 2\) 행렬 \(X, Y\)가 다음 연립방정식을 만족시킬 때, \(X\)와 \(Y\)를 각각 구하시오.</p>
+      $$ \begin{cases} X + 2Y = \begin{pmatrix} 5 &amp; 1 \\ -1 &amp; 7 \end{pmatrix} &amp; \cdots \text{①} \\ 2X - Y = \begin{pmatrix} 0 &amp; 7 \\ 8 &amp; -1 \end{pmatrix} &amp; \cdots \text{②} \end{cases} $$
+      <ol>
+        <li><strong>\(Y\) 소거 (\(\text{①} + 2 \times \text{②}\))</strong>:
+          $$ (X + 2Y) + 2(2X - Y) = 5X $$
+          우변도 똑같이 계산하면:
+          $$ 5X = \begin{pmatrix} 5 &amp; 1 \\ -1 &amp; 7 \end{pmatrix} + \begin{pmatrix} 0 &amp; 14 \\ 16 &amp; -2 \end{pmatrix} = \begin{pmatrix} 5 &amp; 15 \\ 15 &amp; 5 \end{pmatrix} $$
+        </li>
+        <li>양변에 실수 \(\frac{1}{5}\)을 곱한다(실수배!):
+          $$ X = \frac{1}{5}\begin{pmatrix} 5 &amp; 15 \\ 15 &amp; 5 \end{pmatrix} = \mathbf{\begin{pmatrix} 1 &amp; 3 \\ 3 &amp; 1 \end{pmatrix}} $$
+        </li>
+        <li><strong>\(Y\) 구하기</strong>: ②를 이항하면 \(Y = 2X - \begin{pmatrix} 0 &amp; 7 \\ 8 &amp; -1 \end{pmatrix}\)이므로:
+          $$ Y = \begin{pmatrix} 2 &amp; 6 \\ 6 &amp; 2 \end{pmatrix} - \begin{pmatrix} 0 &amp; 7 \\ 8 &amp; -1 \end{pmatrix} = \mathbf{\begin{pmatrix} 2 &amp; -1 \\ -2 &amp; 3 \end{pmatrix}} $$
+        </li>
+        <li><strong>검산(①에 대입)</strong>: \(X + 2Y = \begin{pmatrix} 1+4 &amp; 3-2 \\ 3-4 &amp; 1+6 \end{pmatrix} = \begin{pmatrix} 5 &amp; 1 \\ -1 &amp; 7 \end{pmatrix}\) (정확히 일치!)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 덧셈·뺄셈·실수배, 영행렬 O vs 숫자 0, 행렬 일차연립방정식</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "1학기 중간고사 점수표 행렬 \(A\)와 기말고사 점수표 행렬 \(B\)의 평균 점수표는 행렬 기호로 어떻게 한 줄에 쓸 수 있을까요?" (\(\frac{1}{2}(A + B)\) — 덧셈과 실수배의 결합 직관!)
+          ② "행렬 방정식 \(A + (-A)\)의 결과를 숫자 \(0\)이라고 쓰면 왜 감점일까요?" (영행렬 \(O\)와 스칼라 \(0\)의 타입 구분)
+          ③ "\(X + 2Y = A,\; 2X - Y = B\)를 풀 때 \(X = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\)로 미지수 8개를 놓고 푸는 것과, \(X, Y\) 통째로 가감법 쓰는 것 중 어느 쪽이 빠를까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>영행렬 \(O\)와 실수 \(0\)을 혼용 (\(A - A = 0\))</strong>: 서술형에서 가장 흔한 감점 요인입니다. 프로그래밍의 자료형(Type)에 빗대어 <strong>"행렬끼리 더하거나 빼면 결과도 반드시 행렬이다! 상자(행렬)에서 상자를 빼면 '빈 상자(\(O\))'가 남지, 숫자 \(0\)이 튀어나오지 않는다"</strong>고 명확히 구분시키세요.
+          ② <strong>\(2X = A\)에서 '양변을 2로 나눈다'고 쓰며 나눗셈 기호 \(\frac{A}{2}\) 남발</strong>: 실수배 \(\frac{1}{2}A\)는 합법이지만, 3장의 행렬 곱셈으로 넘어가면 '행렬로 나누기(\(\frac{B}{A}\))'는 존재하지 않습니다. 2장에서부터 <strong>"2로 나눈다 대신 '\(\frac{1}{2}\)을 실수배한다'로 표현하는 습관"</strong>을 들이면 3장의 소거법칙 오류를 사전에 절반 이상 예방할 수 있습니다.
+          ③ <strong>뺄셈 부호 분배 실수</strong>: \(A - B\)에서 \(-(-2) = +2\) 처리 누락. 처방으로 항상 <strong>\(A + (-1)B\)처럼 마이너스를 성분 안에 먼저 넣고 덧셈</strong>하도록 안내합니다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 이미지 편집 비유</strong>(밝기 조절 = 모든 픽셀에 \(+30\) 행렬 더하기, 대비 2배 = 행렬에 \(2\) 실수배, 두 사진 50:50 합성 = \(0.5A + 0.5B\)) → <strong>② 좌·우 속도 대결 판서</strong>(왼쪽: 8개 미지수 성분 연립 10줄 vs 오른쪽: 행렬 가감법 3줄 — 학생 스스로 선(先)정리 전략의 위력을 체감!) → <strong>③ \(k(A+B) = kA + kB\) 한 줄 성분 증명</strong>.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중1 동류항 정리, 중2 연립일차방정식 가감법(선수) ↔ 바로 다음 3장 행렬 곱셈의 분배법칙 \(A(B+C) = AB + AC\), 기하 과목의 평면벡터 덧셈·실수배, 대학 선형대수학의 <strong>벡터공간(Vector Space) 8대 공리</strong>(행렬의 덧셈과 실수배 법칙이 바로 그 원형!).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          이 장은 난도가 평이해 학생들이 "행렬 너무 쉽네!"라고 방심하다가 3장 곱셈에서 급격히 무너지기 쉽습니다. 2장 마무리 3분에 <strong>"덧셈·실수배까지는 실수랑 100% 똑같았다. 하지만 다음 시간 '곱셈'에서 실수의 법칙 5개가 한꺼번에 깨진다!"</strong>라는 예고 훅(hook)을 던져 인지적 긴장감을 조성하세요.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3장: 행렬의 곱셈 -->
+    <!-- ===================================================================== -->
+    <h1>행렬의 곱셈</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 지식 확인 및 핵심 경고 · <var>10공수1-04-02</var> (2×2 이하 연산 중심)</span>
+      <ul>
+        <li><strong>왜 성분끼리 그냥 곱하지 않을까?</strong>: 덧셈처럼 같은 자리끼리 곱하는 연산(아다마르 곱) 대신, 수학자들이 <strong>'행과 열을 짝지어 곱해 더하는(내적)'</strong> 방식으로 행렬 곱셈을 정의한 이유는 <strong>① 연립방정식과 매출 집계(수량 × 단가 합산)</strong>, <strong>② 두 변환(함수)의 합성</strong>을 단 하나의 연산으로 완벽히 표현하기 위함입니다.</li>
+        <li><strong>2022 개정 교육과정 연산 범위 준수</strong>: 성취기준 해설에 따라 <strong>행렬의 곱셈 계산은 행과 열의 수가 각각 2 이하인 행렬(\(1 \times 1,\; 1 \times 2,\; 2 \times 1,\; 2 \times 2\))</strong>을 중심으로 수행합니다. (단, 곱셈 가능 조건 \((m \times k)(k \times n) \to (m \times n)\)의 구조적 원리는 일반 크기로 이해해 두어야 합니다.)</li>
+      </ul>
+    </div>
+
+    <h2>곱셈 가능 조건: \((m \times k)(k \times n) \to (m \times n)\)</h2>
+    <p>
+      덧셈에서는 두 행렬의 꼴이 완전히 같아야 했지만, <strong>행렬의 곱 \(AB\)</strong>에서는 조건이 완전히 다릅니다.
+      앞 행렬 \(A\)의 한 <strong>행(가로줄)</strong>에 들어 있는 성분 개수(즉, <strong>\(A\)의 열의 개수</strong>)와
+      뒤 행렬 \(B\)의 한 <strong>열(세로줄)</strong>에 들어 있는 성분 개수(즉, <strong>\(B\)의 행의 개수</strong>)가 같아야 1:1로 짝을 지어 곱하고 더할 수 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>행렬의 곱셈 가능 조건과 결과 행렬의 꼴</strong>
+      행렬 \(A\)가 \(m \times k\) 행렬이고 행렬 \(B\)가 \(k \times n\) 행렬일 때만 곱 \(AB\)가 정의되며, 그 결과 \(AB\)는 \(m \times n\) 행렬이다.
+      $$ \underbrace{A}_{m \times \mathbf{k}} \;\underbrace{B}_{\mathbf{k} \times n} \;=\; \underbrace{AB}_{m \times n} $$
+      <ul>
+        <li><strong>안쪽 두 숫자가 일치(\(k = k\))</strong>해야 곱셈이 가능하다. (\(A\)의 열의 수 = \(B\)의 행의 수)</li>
+        <li>안쪽 두 숫자 \(k\)는 내적 합산 과정에서 소멸하고, <strong>바깥쪽 두 숫자(\(m \times n\))</strong>가 결과 행렬의 꼴이 된다.</li>
+        <li>\(AB\)가 정의된다고 해서 \(BA\)도 반드시 정의되는 것은 아니다! (예: \((2 \times 1)(1 \times 2) \to 2 \times 2\), 반면 \((1 \times 2)(2 \times 1) \to 1 \times 1\)로 꼴 자체가 달라진다.)</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 285" width="700" height="285" role="img" aria-label="행렬 곱셈 차원 정합 조건 (m x k)(k x n) = (m x n) 및 불가 사례 비교 도식">
+        <rect x="0" y="0" width="700" height="285" fill="#ffffff" />
+        <text x="20" y="25" font-size="13" font-weight="700" fill="#1e293b">행렬 곱셈 차원 정합 규칙: 안쪽 숫자가 도킹(일치)하고, 바깥쪽 숫자가 결과 크기가 된다!</text>
+
+        <!-- Panel 1: Valid multiplication -->
+        <rect x="16" y="42" width="414" height="226" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+        <text x="32" y="64" font-size="12.5" font-weight="700" fill="#166534">✓ 곱셈 가능 (OK): 안쪽 차원 일치 (k = k)</text>
+
+        <!-- Matrix A size pill -->
+        <rect x="44" y="102" width="96" height="44" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="92" y="94" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">A</text>
+        <text x="92" y="130" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">
+          <tspan fill="#2b6cb0">m</tspan> × <tspan fill="#15803d">k</tspan>
+        </text>
+
+        <text x="156" y="130" font-size="18" font-weight="700" text-anchor="middle" fill="#64748b">·</text>
+
+        <!-- Matrix B size pill -->
+        <rect x="172" y="102" width="96" height="44" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="220" y="94" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">B</text>
+        <text x="220" y="130" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">
+          <tspan fill="#15803d">k</tspan> × <tspan fill="#2b6cb0">n</tspan>
+        </text>
+
+        <text x="288" y="130" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">=</text>
+
+        <!-- Result AB size pill -->
+        <rect x="308" y="102" width="102" height="44" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+        <text x="359" y="94" font-size="13" font-weight="700" text-anchor="middle" fill="#1d4ed8">AB</text>
+        <text x="359" y="130" font-size="18" font-weight="700" text-anchor="middle" fill="#1d4ed8">m × n</text>
+
+        <!-- Inner docking bridge (k = k) -->
+        <path d="M 114 146 L 114 168 L 198 168 L 198 146" fill="none" stroke="#16a34a" stroke-width="2.2" />
+        <rect x="92" y="174" width="128" height="24" rx="4" fill="#dcfce7" stroke="#4ade80" stroke-width="1" />
+        <text x="156" y="190" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">일치! (내적으로 소멸)</text>
+
+        <!-- Outer size bridge (m and n) -->
+        <path d="M 68 146 L 68 214 L 244 214 L 244 146" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3" />
+        <path d="M 244 214 L 359 214 L 359 152" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3" />
+        <polygon points="359,147 354,156 364,156" fill="#2b6cb0" />
+        <rect x="96" y="220" width="218" height="22" rx="4" fill="#dbeafe" />
+        <text x="205" y="235" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">바깥쪽 m, n → 결과 행렬의 꼴 (m × n)</text>
+
+        <!-- Concrete 2x2-or-less cases -->
+        <text x="223" y="258" font-size="10.5" text-anchor="middle" fill="#334155">
+          예: (2×2)(2×1)→2×1  |  (1×2)(2×1)→1×1  |  (2×1)(1×2)→2×2
+        </text>
+
+        <!-- Panel 2: Invalid multiplication -->
+        <rect x="444" y="42" width="240" height="226" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4" />
+        <text x="460" y="64" font-size="12.5" font-weight="700" fill="#991b1b">✕ 곱셈 불가 (NG): 안쪽 불일치</text>
+
+        <rect x="466" y="102" width="84" height="44" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+        <text x="508" y="94" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">P</text>
+        <text x="508" y="130" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">
+          2 × <tspan fill="#dc2626">1</tspan>
+        </text>
+
+        <text x="564" y="130" font-size="18" font-weight="700" text-anchor="middle" fill="#dc2626">✕</text>
+
+        <rect x="578" y="102" width="84" height="44" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+        <text x="620" y="94" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">Q</text>
+        <text x="620" y="130" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">
+          <tspan fill="#dc2626">2</tspan> × 2
+        </text>
+
+        <!-- Mismatch bracket -->
+        <path d="M 526 146 L 526 168 L 602 168 L 602 146" fill="none" stroke="#dc2626" stroke-width="2" />
+        <rect x="498" y="174" width="132" height="24" rx="4" fill="#fee2e2" stroke="#f87171" stroke-width="1" />
+        <text x="564" y="190" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">1 ≠ 2 (짝이 안 맞음!)</text>
+
+        <rect x="454" y="210" width="220" height="46" rx="6" fill="#ffffff" stroke="#fecaca" stroke-width="1.2" />
+        <text x="564" y="229" font-size="11" text-anchor="middle" fill="#7f1d1d">PQ는 정의되지 않음!</text>
+        <text x="564" y="246" font-size="10" text-anchor="middle" fill="#166534">(단, 순서를 바꾼 <tspan font-weight="700">QP</tspan>는 (2×2)(2×1)→2×1 가능!)</text>
+      </svg>
+      <div class="caption">행렬 곱셈 가능 판별 도식. \(PQ\)는 불가능해도 순서를 바꾼 \(QP\)는 가능할 수 있다.</div>
+    </div>
+
+    <h2>행벡터 × 열벡터 내적 계산 메커니즘</h2>
+
+    <div class="formula-box">
+      <strong>행렬의 곱 \(AB\)의 \((i, j)\) 성분 계산 공식</strong>
+      \(m \times k\) 행렬 \(A = (a_{ij})\)와 \(k \times n\) 행렬 \(B = (b_{ij})\)의 곱 \(C = AB\)의 \((i, j)\) 성분 \(c_{ij}\)는
+      <strong>\(A\)의 제\(i\)행</strong>과 <strong>\(B\)의 제\(j\)열</strong>의 대응하는 성분을 차례로 곱하여 모두 더한 값이다.
+      $$ c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{ik}b_{kj} = \sum_{r=1}^{k} a_{ir}b_{rj} $$
+      <strong>\(2 \times 2\) 행렬의 곱셈 공식 (가장 자주 쓰는 표준형)</strong>:
+      $$ \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} \begin{pmatrix} p &amp; q \\ r &amp; s \end{pmatrix} = \begin{pmatrix} ap + br &amp; aq + bs \\ cp + dr &amp; cq + ds \end{pmatrix} $$
+    </div>
+
+    <p>
+      계산할 때 왼손 검지로 앞 행렬 \(A\)의 <strong>가로줄(제\(i\)행)을 왼쪽에서 오른쪽으로</strong> 훑고,
+      동시에 오른손 검지로 뒤 행렬 \(B\)의 <strong>세로줄(제\(j\)열)을 위에서 아래로</strong> 훑으며
+      만나는 쌍끼리 곱해서 합한 결과를 결과 행렬의 <strong>\((i, j)\) 자리</strong>에 적습니다.
+      가로줄과 세로줄이 십자로 교차하는 바로 그 자리 \((i, j)\)에 값이 채워진다고 기억하면 헷갈리지 않습니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 345" width="720" height="345" role="img" aria-label="2x2 행렬 곱셈의 행과 열 내적 매칭 4단계 도해">
+        <rect x="0" y="0" width="720" height="345" fill="#ffffff" />
+        <text x="20" y="25" font-size="13" font-weight="700" fill="#1e293b">행 × 열 내적 매칭 메커니즘: A의 제i행(가로) · B의 제j열(세로) → AB의 (i, j) 성분</text>
+
+        <!-- Main spotlight calculation: (1, 2) entry -->
+        <rect x="16" y="40" width="688" height="162" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="34" y="62" font-size="12" font-weight="700" fill="#5b21b6">집중 추적 예시 · 결과의 (1, 2) 성분 구하기: A의 제1행 [1, 2] · B의 제2열 [6, 8]</text>
+
+        <!-- Matrix A -->
+        <text x="96" y="88" font-size="12" font-weight="700" text-anchor="middle" fill="#2b6cb0">A (앞 행렬: 행 읽기 →)</text>
+        <rect x="52" y="100" width="88" height="28" rx="6" fill="rgba(43, 108, 176, 0.16)" stroke="#2b6cb0" stroke-width="1.8" />
+        <path d="M 52 98 C 44 114, 44 156, 52 172" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 140 98 C 148 114, 148 156, 140 172" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+        <text x="76" y="120" font-size="16" font-weight="700" text-anchor="middle" fill="#1d4ed8">1</text>
+        <text x="116" y="120" font-size="16" font-weight="700" text-anchor="middle" fill="#1d4ed8">2</text>
+        <text x="76" y="158" font-size="16" text-anchor="middle" fill="#64748b">3</text>
+        <text x="116" y="158" font-size="16" text-anchor="middle" fill="#64748b">4</text>
+
+        <text x="166" y="140" font-size="20" font-weight="700" text-anchor="middle" fill="#334155">×</text>
+
+        <!-- Matrix B -->
+        <text x="234" y="88" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">B (뒤 행렬: 열 읽기 ↓)</text>
+        <rect x="238" y="96" width="34" height="76" rx="6" fill="rgba(197, 48, 48, 0.14)" stroke="#c53030" stroke-width="1.8" />
+        <path d="M 190 98 C 182 114, 182 156, 190 172" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 278 98 C 286 114, 286 156, 278 172" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+        <text x="214" y="120" font-size="16" text-anchor="middle" fill="#64748b">5</text>
+        <text x="255" y="120" font-size="16" font-weight="700" text-anchor="middle" fill="#b91c1c">6</text>
+        <text x="214" y="158" font-size="16" text-anchor="middle" fill="#64748b">7</text>
+        <text x="255" y="158" font-size="16" font-weight="700" text-anchor="middle" fill="#b91c1c">8</text>
+
+        <!-- Arrow to Dot Product Box -->
+        <line x1="296" y1="135" x2="328" y2="135" stroke="#6b46c1" stroke-width="2" />
+        <polygon points="334,135 325,130 325,140" fill="#6b46c1" />
+
+        <!-- Dot product calculation box -->
+        <rect x="338" y="94" width="212" height="86" rx="8" fill="#ffffff" stroke="#6b46c1" stroke-width="1.8" />
+        <text x="444" y="114" font-size="11.5" font-weight="700" text-anchor="middle" fill="#5b21b6">1:1 짝지어 곱한 뒤 더하기(내적)</text>
+        <text x="444" y="140" font-size="14" text-anchor="middle" fill="#1e293b">
+          (<tspan fill="#1d4ed8" font-weight="700">1</tspan>×<tspan fill="#b91c1c" font-weight="700">6</tspan>) + (<tspan fill="#1d4ed8" font-weight="700">2</tspan>×<tspan fill="#b91c1c" font-weight="700">8</tspan>)
+        </text>
+        <text x="444" y="165" font-size="14.5" font-weight="700" text-anchor="middle" fill="#5b21b6">= 6 + 16 = 22</text>
+
+        <!-- Arrow to Result Matrix AB -->
+        <line x1="554" y1="135" x2="582" y2="135" stroke="#6b46c1" stroke-width="2" />
+        <polygon points="588,135 579,130 579,140" fill="#6b46c1" />
+
+        <!-- Result Matrix AB -->
+        <text x="640" y="88" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">AB</text>
+        <rect x="642" y="100" width="34" height="28" rx="5" fill="rgba(107, 70, 193, 0.2)" stroke="#6b46c1" stroke-width="2" />
+        <path d="M 596 98 C 588 114, 588 156, 596 172" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 684 98 C 692 114, 692 156, 684 172" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+        <text x="619" y="120" font-size="15.5" text-anchor="middle" fill="#334155">19</text>
+        <text x="659" y="120" font-size="15.5" font-weight="700" text-anchor="middle" fill="#5b21b6">22</text>
+        <text x="619" y="158" font-size="15.5" text-anchor="middle" fill="#334155">43</text>
+        <text x="659" y="158" font-size="15.5" text-anchor="middle" fill="#334155">50</text>
+        <text x="640" y="191" font-size="10.5" text-anchor="middle" fill="#5b21b6">(1, 2) 자리에 기록!</text>
+
+        <!-- Bottom 4-frame sequence cards -->
+        <text x="20" y="224" font-size="12" font-weight="700" fill="#334155">전체 4단계 연속 스캔 (4개 성분이 채워지는 순서)</text>
+
+        <!-- Frame 1: (1,1) -->
+        <rect x="16" y="234" width="164" height="96" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="16" y="234" width="164" height="24" rx="7" fill="#eff6ff" />
+        <text x="98" y="250" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e40af">Step 1 · (1, 1) 성분</text>
+        <text x="98" y="276" font-size="11" text-anchor="middle" fill="#475569">1행 [1, 2] · 1열 [5, 7]</text>
+        <text x="98" y="296" font-size="11.5" text-anchor="middle" fill="#1e293b">1×5 + 2×7 = 5 + 14</text>
+        <text x="98" y="318" font-size="13" font-weight="700" text-anchor="middle" fill="#1d4ed8">= 19</text>
+
+        <!-- Frame 2: (1,2) -->
+        <rect x="191" y="234" width="164" height="96" rx="7" fill="#faf5ff" stroke="#8b5cf6" stroke-width="1.8" />
+        <rect x="191" y="234" width="164" height="24" rx="7" fill="#ede9fe" />
+        <text x="273" y="250" font-size="11.5" font-weight="700" text-anchor="middle" fill="#5b21b6">Step 2 · (1, 2) 성분 ★</text>
+        <text x="273" y="276" font-size="11" text-anchor="middle" fill="#475569">1행 [1, 2] · 2열 [6, 8]</text>
+        <text x="273" y="296" font-size="11.5" text-anchor="middle" fill="#1e293b">1×6 + 2×8 = 6 + 16</text>
+        <text x="273" y="318" font-size="13" font-weight="700" text-anchor="middle" fill="#5b21b6">= 22</text>
+
+        <!-- Frame 3: (2,1) -->
+        <rect x="366" y="234" width="164" height="96" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="366" y="234" width="164" height="24" rx="7" fill="#eff6ff" />
+        <text x="448" y="250" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e40af">Step 3 · (2, 1) 성분</text>
+        <text x="448" y="276" font-size="11" text-anchor="middle" fill="#475569">2행 [3, 4] · 1열 [5, 7]</text>
+        <text x="448" y="296" font-size="11.5" text-anchor="middle" fill="#1e293b">3×5 + 4×7 = 15 + 28</text>
+        <text x="448" y="318" font-size="13" font-weight="700" text-anchor="middle" fill="#1d4ed8">= 43</text>
+
+        <!-- Frame 4: (2,2) -->
+        <rect x="541" y="234" width="163" height="96" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="541" y="234" width="163" height="24" rx="7" fill="#eff6ff" />
+        <text x="622" y="250" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e40af">Step 4 · (2, 2) 성분</text>
+        <text x="622" y="276" font-size="11" text-anchor="middle" fill="#475569">2행 [3, 4] · 2열 [6, 8]</text>
+        <text x="622" y="296" font-size="11.5" text-anchor="middle" fill="#1e293b">3×6 + 4×8 = 18 + 32</text>
+        <text x="622" y="318" font-size="13" font-weight="700" text-anchor="middle" fill="#1d4ed8">= 50</text>
+      </svg>
+      <div class="caption">\(2 \times 2\) 행렬 곱셈의 4단계 스캔 과정. 앞 행렬의 행(가로)과 뒤 행렬의 열(세로)이 만나는 내적이 해당 \((i, j)\) 자리에 채워진다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · \((1 \times 2)(2 \times 1)\) vs \((2 \times 1)(1 \times 2)\) — 순서에 따라 크기까지 뒤바뀌는 곱셈!</strong>
+      <p>두 행렬 \(P = \begin{pmatrix} 2 &amp; -3 \end{pmatrix}\) (\(1 \times 2\)), \(Q = \begin{pmatrix} 4 \\ 1 \end{pmatrix}\) (\(2 \times 1\))에 대하여 \(PQ\)와 \(QP\)를 각각 구하시오.</p>
+      <ol>
+        <li><strong>\(PQ\) 계산</strong>: \((1 \times 2)(2 \times 1) \to \mathbf{1 \times 1}\) 행렬!
+          $$ PQ = \begin{pmatrix} 2 &amp; -3 \end{pmatrix}\begin{pmatrix} 4 \\ 1 \end{pmatrix} = \begin{pmatrix} 2 \cdot 4 + (-3) \cdot 1 \end{pmatrix} = \mathbf{\begin{pmatrix} 5 \end{pmatrix}} $$
+        </li>
+        <li><strong>\(QP\) 계산</strong>: \((2 \times 1)(1 \times 2) \to \mathbf{2 \times 2}\) 행렬!
+          $$ QP = \begin{pmatrix} 4 \\ 1 \end{pmatrix}\begin{pmatrix} 2 &amp; -3 \end{pmatrix} = \begin{pmatrix} 4 \cdot 2 &amp; 4 \cdot (-3) \\ 1 \cdot 2 &amp; 1 \cdot (-3) \end{pmatrix} = \mathbf{\begin{pmatrix} 8 &amp; -12 \\ 2 &amp; -3 \end{pmatrix}} $$
+        </li>
+        <li><strong>결론</strong>: \(PQ\)는 성분이 1개인 \(1 \times 1\) 행렬이고, \(QP\)는 성분이 4개인 \(2 \times 2\) 행렬이다. 행렬 곱셈에서는 순서가 바뀌면 값뿐만 아니라 <strong>행렬의 꼴(크기) 자체</strong>도 완전히 달라질 수 있다!</li>
+      </ol>
+    </div>
+
+    <h2>행렬 곱셈에서 성립하는 법칙 vs 무너지는 3대 법칙</h2>
+    <p>
+      행렬의 곱셈에서도 다행히 <strong>결합법칙과 분배법칙</strong>은 그대로 살아 남습니다.
+      덕분에 \(ABC\)를 \((AB)C\)로 계산하든 \(A(BC)\)로 계산하든 결과가 같으며, 괄호를 전개할 수도 있습니다.
+      <strong>단, 분배할 때 곱하는 좌·우 순서는 절대 바꿀 수 없습니다!</strong>
+    </p>
+
+    <div class="formula-box">
+      <strong>행렬 곱셈에서 성립하는 연산 법칙 (곱셈이 정의되는 꼴의 행렬 \(A, B, C\)와 실수 \(k\))</strong>
+      <ul>
+        <li><strong>결합법칙</strong>: \((AB)C = A(BC)\) — 순서를 유지한 채 괄호 위치만 이동 가능!</li>
+        <li><strong>좌·우 분배법칙</strong>: \(A(B + C) = AB + AC\), \(\quad (A + B)C = AC + BC\) — <em>앞에 있던 행렬은 앞을, 뒤에 있던 행렬은 뒤를 반드시 지킨다!</em></li>
+        <li><strong>실수배 결합</strong>: \(k(AB) = (kA)B = A(kB)\) — 실수(스칼라) \(k\)만은 행렬 사이를 자유롭게 통과할 수 있다!</li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 증명 · 행렬 곱셈의 결합법칙 \((AB)C = A(BC)\)와 분배법칙 \(A(B+C) = AB + AC\)</strong>
+      곱이 정의되는 행렬 \(A = (a_{ir})_{m \times p}\), \(B = (b_{rs})_{p \times q}\), \(C = (c_{sj})_{q \times n}\)에 대하여 \((i, j)\) 성분을 비교한다.
+      <ol>
+        <li><strong>결합법칙 \((AB)C = A(BC)\)</strong>:
+          \(AB\)의 \((i, s)\) 성분은 \(\sum_{r=1}^{p} a_{ir}b_{rs}\)이므로, \((AB)C\)의 \((i, j)\) 성분은
+          $$ \sum_{s=1}^{q}\left(\sum_{r=1}^{p} a_{ir}b_{rs}\right)c_{sj} = \sum_{s=1}^{q}\sum_{r=1}^{p} a_{ir}b_{rs}c_{sj} $$
+          유한 합의 순서를 바꾸고 \(a_{ir}\)을 바깥으로 묶어 내면:
+          $$ = \sum_{r=1}^{p} a_{ir}\left(\sum_{s=1}^{q} b_{rs}c_{sj}\right) $$
+          괄호 안 \(\sum_{s=1}^{q} b_{rs}c_{sj}\)는 정확히 \(BC\)의 \((r, j)\) 성분이므로, 이는 \(A(BC)\)의 \((i, j)\) 성분과 일치한다!
+        </li>
+        <li><strong>좌분배법칙 \(A(B+C) = AB + AC\)</strong> (\(B, C\)가 같은 \(p \times n\) 꼴일 때):
+          좌변의 \((i, j)\) 성분은 \(\sum_{r=1}^{p} a_{ir}(b_{rj} + c_{rj}) = \sum_{r=1}^{p} a_{ir}b_{rj} + \sum_{r=1}^{p} a_{ir}c_{rj}\)이며, 이는 \(AB\)의 \((i, j)\) 성분과 \(AC\)의 \((i, j)\) 성분의 합, 즉 \(AB + AC\)의 \((i, j)\) 성분과 정확히 같다. \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <p>
+      이제 행렬 단원의 하이라이트이자, 시험에서 학생들을 가장 많이 흔드는 <strong>실수 대수의 3대 붕괴 현상</strong>을 반례와 함께 완벽히 정복합시다.
+    </p>
+
+    <div class="warn-box">
+      <strong>행렬 대수의 3대 충격 — 실수에서 당연했던 법칙이 모두 깨진다!</strong>
+      <ol>
+        <li><strong>① 교환법칙 불성립 (\(AB \neq BA\))</strong>: 두 정사각행렬이라도 곱하는 순서를 바꾸면 일반적으로 결과가 다르다. (단, 특정한 행렬 쌍에서는 우연히 \(AB = BA\)가 성립할 수도 있다.)</li>
+        <li><strong>② 영인자(Zero Divisor) 존재</strong>: 실수에서는 \(ab = 0 \implies a = 0\) 또는 \(b = 0\)이지만, 행렬에서는 <strong>\(A \neq O\)이고 \(B \neq O\)인데도 \(AB = O\)</strong>가 될 수 있다! 더 놀라운 사실은 <strong>\(AB = O\)라 해도 \(BA = O\)가 아닐 수 있다</strong>는 점이다!</li>
+        <li><strong>③ 소거법칙(Cancellation Law) 불성립</strong>: 실수에서는 \(ac = bc\)이고 \(c \neq 0\)이면 양변에서 \(c\)를 약분해 \(a = b\)를 얻지만, 행렬에서는 <strong>\(AC = BC\)이고 \(C \neq O\)여도 \(A \neq B\)</strong>일 수 있다! <em>(이유: \((A - B)C = O\)에서 \(C \neq O\)여도 영인자 때문에 \(A - B \neq O\)가 가능하기 때문이다!)</em></li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="AB와 BA의 수치 및 기하학 변환 순서 대비 도해">
+        <rect x="0" y="0" width="720" height="330" fill="#ffffff" />
+        <text x="20" y="25" font-size="13" font-weight="700" fill="#1e293b">왜 AB ≠ BA인가? — 수치 계산과 기하 변환 순서(회전 R vs x축 대칭 S)의 완벽한 일치</text>
+
+        <!-- Shared header describing R and S -->
+        <rect x="16" y="36" width="688" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+        <text x="360" y="57" font-size="11.5" text-anchor="middle" fill="#1e293b">
+          <tspan font-weight="700" fill="#2b6cb0">R = [[0, -1], [1, 0]]</tspan> (반시계 90° 회전)   ·   <tspan font-weight="700" fill="#c53030">S = [[1, 0], [0, -1]]</tspan> (x축 대칭)   ·   출발점 <tspan font-weight="700" fill="#166534">P(2, 1)</tspan>
+        </text>
+
+        <!-- LEFT CARD: RS (S first, then R) -->
+        <rect x="16" y="80" width="326" height="236" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5" />
+        <text x="179" y="101" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">경로 ①: RS  (S 대칭 먼저 → R 회전 나중)</text>
+
+        <!-- Coordinate plane Left (origin at 120, 186; scale 23px/unit) -->
+        <rect x="26" y="112" width="194" height="148" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <!-- grid -->
+        <g stroke="#f1f5f9" stroke-width="1">
+          <line x1="74" y1="112" x2="74" y2="260" /><line x1="97" y1="112" x2="97" y2="260" />
+          <line x1="143" y1="112" x2="143" y2="260" /><line x1="166" y1="112" x2="166" y2="260" /><line x1="189" y1="112" x2="189" y2="260" />
+          <line x1="26" y1="140" x2="220" y2="140" /><line x1="26" y1="163" x2="220" y2="163" />
+          <line x1="26" y1="209" x2="220" y2="209" /><line x1="26" y1="232" x2="220" y2="232" />
+        </g>
+        <!-- axes -->
+        <line x1="34" y1="186" x2="212" y2="186" stroke="#64748b" stroke-width="1.3" />
+        <line x1="120" y1="118" x2="120" y2="254" stroke="#64748b" stroke-width="1.3" />
+        <text x="210" y="182" font-size="10" fill="#64748b">x</text>
+        <text x="125" y="126" font-size="10" fill="#64748b">y</text>
+
+        <!-- P(2,1) -> (166, 163); S(P)=(2,-1) -> (166, 209); R(S(P))=(1,2) -> (143, 140) -->
+        <line x1="166" y1="163" x2="166" y2="203" stroke="#c53030" stroke-width="1.8" stroke-dasharray="4,2" />
+        <polygon points="166,208 162,200 170,200" fill="#c53030" />
+        <path d="M 166 209 Q 182 169 148 143" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="4,2" />
+        <polygon points="144,140 152,141 147,148" fill="#2b6cb0" />
+
+        <circle cx="166" cy="163" r="4.2" fill="#16a34a" />
+        <text x="173" y="160" font-size="10.5" font-weight="700" fill="#166534">P(2,1)</text>
+        <circle cx="166" cy="209" r="3.8" fill="#c53030" />
+        <text x="172" y="223" font-size="10" fill="#991b1b">(2,-1)</text>
+        <circle cx="143" cy="140" r="4.8" fill="#1d4ed8" />
+        <text x="149" y="134" font-size="11" font-weight="700" fill="#1d4ed8">Q₁(1,2)</text>
+
+        <!-- Matrix RS algebraic box -->
+        <rect x="228" y="118" width="104" height="136" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" />
+        <text x="280" y="138" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e40af">RS 행렬</text>
+        <path d="M 253 150 C 247 164, 247 196, 253 210" fill="none" stroke="#1e293b" stroke-width="1.8" />
+        <path d="M 307 150 C 313 164, 313 196, 307 210" fill="none" stroke="#1e293b" stroke-width="1.8" />
+        <text x="267" y="172" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">0</text>
+        <text x="293" y="172" font-size="15" font-weight="700" text-anchor="middle" fill="#1d4ed8">1</text>
+        <text x="267" y="200" font-size="15" font-weight="700" text-anchor="middle" fill="#1d4ed8">1</text>
+        <text x="293" y="200" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">0</text>
+        <text x="280" y="232" font-size="10.5" text-anchor="middle" fill="#334155">(2,1) → <tspan font-weight="700" fill="#1d4ed8">(1, 2)</tspan></text>
+        <text x="280" y="247" font-size="10" text-anchor="middle" fill="#64748b">y = x 대칭!</text>
+
+        <text x="179" y="282" font-size="10.8" text-anchor="middle" fill="#334155">① x축 대칭 (2,1)→(2,-1)  ② 90° 회전 → (1,2)</text>
+        <text x="179" y="302" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e40af">도착점: 제1사분면 (1, 2)</text>
+
+        <!-- Center ≠ badge -->
+        <circle cx="360" cy="192" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+        <text x="360" y="198" font-size="17" font-weight="700" text-anchor="middle" fill="#dc2626">≠</text>
+
+        <!-- RIGHT CARD: SR (R first, then S) -->
+        <rect x="378" y="80" width="326" height="236" rx="8" fill="#f8fafc" stroke="#fca5a5" stroke-width="1.5" />
+        <text x="541" y="101" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">경로 ②: SR  (R 회전 먼저 → S 대칭 나중)</text>
+
+        <!-- Coordinate plane Right (origin at 482, 186; scale 23px/unit) -->
+        <rect x="388" y="112" width="194" height="148" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <g stroke="#f1f5f9" stroke-width="1">
+          <line x1="436" y1="112" x2="436" y2="260" /><line x1="459" y1="112" x2="459" y2="260" />
+          <line x1="505" y1="112" x2="505" y2="260" /><line x1="528" y1="112" x2="528" y2="260" /><line x1="551" y1="112" x2="551" y2="260" />
+          <line x1="388" y1="140" x2="582" y2="140" /><line x1="388" y1="163" x2="582" y2="163" />
+          <line x1="388" y1="209" x2="582" y2="209" /><line x1="388" y1="232" x2="582" y2="232" />
+        </g>
+        <line x1="396" y1="186" x2="574" y2="186" stroke="#64748b" stroke-width="1.3" />
+        <line x1="482" y1="118" x2="482" y2="254" stroke="#64748b" stroke-width="1.3" />
+        <text x="572" y="182" font-size="10" fill="#64748b">x</text>
+        <text x="487" y="126" font-size="10" fill="#64748b">y</text>
+
+        <!-- P(2,1) -> (528, 163); R(P)=(-1,2) -> (459, 140); S(R(P))=(-1,-2) -> (459, 232) -->
+        <path d="M 528 163 Q 502 122 465 138" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="4,2" />
+        <polygon points="460,140 469,141 466,134" fill="#2b6cb0" />
+        <line x1="459" y1="140" x2="459" y2="226" stroke="#c53030" stroke-width="1.8" stroke-dasharray="4,2" />
+        <polygon points="459,231 455,223 463,223" fill="#c53030" />
+
+        <circle cx="528" cy="163" r="4.2" fill="#16a34a" />
+        <text x="534" y="160" font-size="10.5" font-weight="700" fill="#166534">P(2,1)</text>
+        <circle cx="459" cy="140" r="3.8" fill="#2b6cb0" />
+        <text x="412" y="137" font-size="10" fill="#1e40af">(-1,2)</text>
+        <circle cx="459" cy="232" r="4.8" fill="#b91c1c" />
+        <text x="398" y="249" font-size="10.5" font-weight="700" fill="#b91c1c">Q₂(-1,-2)</text>
+
+        <!-- Matrix SR algebraic box -->
+        <rect x="590" y="118" width="104" height="136" rx="6" fill="#ffffff" stroke="#fecaca" stroke-width="1.2" />
+        <text x="642" y="138" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">SR 행렬</text>
+        <path d="M 613 150 C 607 164, 607 196, 613 210" fill="none" stroke="#1e293b" stroke-width="1.8" />
+        <path d="M 671 150 C 677 164, 677 196, 671 210" fill="none" stroke="#1e293b" stroke-width="1.8" />
+        <text x="627" y="172" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">0</text>
+        <text x="656" y="172" font-size="15" font-weight="700" text-anchor="middle" fill="#b91c1c">-1</text>
+        <text x="627" y="200" font-size="15" font-weight="700" text-anchor="middle" fill="#b91c1c">-1</text>
+        <text x="656" y="200" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">0</text>
+        <text x="642" y="232" font-size="10.5" text-anchor="middle" fill="#334155">(2,1) → <tspan font-weight="700" fill="#b91c1c">(-1,-2)</tspan></text>
+        <text x="642" y="247" font-size="10" text-anchor="middle" fill="#64748b">y = -x 대칭!</text>
+
+        <text x="541" y="282" font-size="10.8" text-anchor="middle" fill="#334155">① 90° 회전 (2,1)→(-1,2)  ② x축 대칭 → (-1,-2)</text>
+        <text x="541" y="302" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">도착점: 제3사분면 (-1, -2)</text>
+      </svg>
+      <div class="caption">행렬 곱셈의 비가환성(\(RS \neq SR\))의 수치·기하 동시 해석. 대칭 후 회전(\(RS\))은 \((1, 2)\)로, 회전 후 대칭(\(SR\))은 \((-1, -2)\)로 정반대 사분면에 도착한다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>실수 대수 vs 행렬 대수 — 반드시 암기해야 할 7대 결정적 차이표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>실수 대수 (\(\mathbb{R}\))</th>
+          <th>행렬 대수 (정사각행렬 기준)</th>
+          <th>결정적 반례 또는 보충 설명</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 곱셈 가능 조건</strong></td>
+          <td>임의의 두 실수 \(a, b\)의 곱 \(ab\)는 항상 존재</td>
+          <td>앞 행렬의 열 수 = 뒤 행렬의 행 수일 때만 정의됨</td>
+          <td>\((2 \times 1)(2 \times 2)\)는 곱셈 자체 불가!</td>
+        </tr>
+        <tr>
+          <td><strong>2. 곱셈의 교환법칙</strong></td>
+          <td>\(ab = ba\) 항상 성립</td>
+          <td><strong>\(AB \neq BA\)</strong> (일반적으로 불성립!)</td>
+          <td>\(R = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix},\; S = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix} \Rightarrow RS = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix} \neq \begin{pmatrix} 0 &amp; -1 \\ -1 &amp; 0 \end{pmatrix} = SR\)</td>
+        </tr>
+        <tr>
+          <td><strong>3. 영인자 (인수분해 원리)</strong></td>
+          <td>\(ab = 0 \iff a = 0\) 또는 \(b = 0\)</td>
+          <td><strong>\(AB = O\)여도 \(A \neq O,\; B \neq O\) 가능!</strong> (심지어 \(BA \neq O\)도 가능!)</td>
+          <td>\(A = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 4 \end{pmatrix},\; B = \begin{pmatrix} 2 &amp; -4 \\ -1 &amp; 2 \end{pmatrix} \Rightarrow AB = O\), 그러나 \(BA = \begin{pmatrix} -6 &amp; -12 \\ 3 &amp; 6 \end{pmatrix} \neq O\)</td>
+        </tr>
+        <tr>
+          <td><strong>4. 곱셈의 소거법칙</strong></td>
+          <td>\(ac = bc,\; c \neq 0 \implies a = b\)</td>
+          <td><strong>\(AC = BC,\; C \neq O\)여도 \(A \neq B\) 가능!</strong></td>
+          <td>\(A = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix},\; B = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 3 \end{pmatrix},\; C = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{pmatrix} \Rightarrow AC = BC = C\)이나 \(A \neq B\)</td>
+        </tr>
+        <tr>
+          <td><strong>5. 다항식 곱셈공식</strong></td>
+          <td>\((a+b)^2 = a^2 + 2ab + b^2\)<br>\((a+b)(a-b) = a^2 - b^2\)</td>
+          <td><strong>\((A+B)^2 = A^2 + AB + BA + B^2\)</strong><br><strong>\((A+B)(A-B) = A^2 - AB + BA - B^2\)</strong></td>
+          <td>\(AB = BA\)가 성립할 때만 실수 공식으로 축약 가능!</td>
+        </tr>
+        <tr>
+          <td><strong>6. 지수법칙 \((ab)^n\)</strong></td>
+          <td>\((ab)^n = a^n b^n\) 항상 성립</td>
+          <td><strong>\((AB)^n \neq A^n B^n\)</strong> (일반적으로 불성립!)</td>
+          <td>\((AB)^2 = ABAB \neq AABB = A^2 B^2\) (단, \(AB = BA\)이면 성립; \(A^m A^n = A^{m+n}\)은 항상 성립!)</td>
+        </tr>
+        <tr>
+          <td><strong>7. 나눗셈과 역원</strong></td>
+          <td>\(a \neq 0\)이면 항상 역수 \(\frac{1}{a}\) 존재</td>
+          <td><strong>나눗셈 기호 \(\frac{B}{A}\) 자체가 없음!</strong> \(A \neq O\)여도 역행렬이 없을 수 있음</td>
+          <td>※ 역행렬 \(A^{-1}\)의 계산은 2022 개정 공통수학1 필수 범위 제외 (고급 대수·선형대수학에서 학습)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 두 행렬이 교환할 조건(\(AB = BA\)) 구하기 (내신 최빈출!)</strong>
+      <p>두 행렬 \(A = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 0 \end{pmatrix}\)과 \(B = \begin{pmatrix} a &amp; 2 \\ b &amp; 1 \end{pmatrix}\)에 대하여 \(AB = BA\)가 성립할 때, 실수 \(a, b\)의 값을 구하시오.</p>
+      <ol>
+        <li><strong>\(AB\) 계산</strong>:
+          $$ AB = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 0 \end{pmatrix}\begin{pmatrix} a &amp; 2 \\ b &amp; 1 \end{pmatrix} = \begin{pmatrix} a + 2b &amp; 4 \\ 2a &amp; 4 \end{pmatrix} $$
+        </li>
+        <li><strong>\(BA\) 계산</strong>:
+          $$ BA = \begin{pmatrix} a &amp; 2 \\ b &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 0 \end{pmatrix} = \begin{pmatrix} a + 4 &amp; 2a \\ b + 2 &amp; 2b \end{pmatrix} $$
+        </li>
+        <li><strong>행렬의 상등(\(AB = BA\)) 적용</strong>:
+          <ul>
+            <li>\((1, 1)\): \(a + 2b = a + 4 \implies 2b = 4 \implies \mathbf{b = 2}\)</li>
+            <li>\((1, 2)\): \(4 = 2a \implies \mathbf{a = 2}\)</li>
+            <li>검산 \((2, 1)\): \(2a = 4,\; b + 2 = 4\) (일치!) / 검산 \((2, 2)\): \(4 = 2b = 4\) (일치!)</li>
+          </ul>
+          따라서 <strong>\(a = 2,\; b = 2\)</strong>이다.
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-3 · \((A+B)^2\) 전개 함정 직접 확인 &amp; 영인자 반례 검증</strong>
+      <p>두 행렬 \(A = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}\), \(B = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 0 \end{pmatrix}\)에 대하여 \((A+B)^2\)과 \(A^2 + 2AB + B^2\)을 각각 구하여 비교하시오.</p>
+      <ol>
+        <li><strong>직접 제곱 \((A + B)^2\)</strong>:
+          \(A + B = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}\)이므로
+          $$ (A + B)^2 = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}\begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{pmatrix} = \mathbf{\begin{pmatrix} 5 &amp; 3 \\ 3 &amp; 2 \end{pmatrix}} $$
+        </li>
+        <li><strong>올바른 전개 \(A^2 + AB + BA + B^2\)</strong>:
+          \(A^2 = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{pmatrix},\; B^2 = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 0 \end{pmatrix},\; AB = \begin{pmatrix} 2 &amp; 0 \\ 1 &amp; 0 \end{pmatrix},\; BA = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}\)이므로
+          $$ A^2 + AB + BA + B^2 = \begin{pmatrix} 1+2+1+1 &amp; 2+0+1+0 \\ 0+1+1+1 &amp; 1+0+1+0 \end{pmatrix} = \mathbf{\begin{pmatrix} 5 &amp; 3 \\ 3 &amp; 2 \end{pmatrix}} \quad (\text{정확히 일치!}) $$
+        </li>
+        <li><strong>잘못된 실수 공식 \(A^2 + 2AB + B^2\)</strong>:
+          $$ A^2 + 2AB + B^2 = \begin{pmatrix} 1+4+1 &amp; 2+0+0 \\ 0+2+1 &amp; 1+0+0 \end{pmatrix} = \begin{pmatrix} 6 &amp; 2 \\ 3 &amp; 1 \end{pmatrix} \neq (A + B)^2 $$
+          \(AB \neq BA\)이므로 \(AB + BA\)를 절대로 \(2AB\)로 합칠 수 없다!
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 행렬 곱셈 메커니즘과 비가환성·영인자·소거법칙 붕괴 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "왜 행렬 곱셈은 덧셈처럼 같은 자리끼리 \(\begin{pmatrix} ap &amp; bq \\ cr &amp; ds \end{pmatrix}\)로 정의하지 않고 굳이 가로줄과 세로줄을 짝지어 복잡하게 곱해서 더할까요?" (카페 수량×단가 집계표를 칠판에 띄워 놓고 학생이 스스로 '행×열 합산'을 발명하게 유도!)
+          ② "실수에서는 \(ab = 0\)이면 둘 중 하나는 무조건 \(0\)이라서 \((x-1)(x-2)=0\)을 풀 수 있었습니다. 행렬에서도 \(AB = O\)이면 둘 중 하나는 \(O\)일까요?"
+          ③ "'양말 신고 신발 신기'와 '신발 신고 양말 신기'는 결과가 같을까요? 행렬 곱셈의 순서가 왜 중요할까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>아다마르 곱(자리별 곱셈) 회귀 오류</strong>: 곱셈을 배운 직후에도 급하게 풀다가 \(\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\begin{pmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{pmatrix} = \begin{pmatrix} 5 &amp; 12 \\ 21 &amp; 32 \end{pmatrix}\)로 적는 경우가 속출합니다. 처방으로 처음 2차시 동안은 반드시 <strong>앞 행렬 행에 가로 밑줄(→), 뒤 행렬 열에 세로 밑줄(↓)</strong>을 긋고, <strong>"ㄱ자 꺾기(가로로 훑고 세로로 내려간다!)"</strong> 손동작을 병행시키세요.
+          ② <strong>\(A^2 = O \implies A = O\)라는 착각 (멱영행렬 간과)</strong>: \(A = \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}\)은 \(A \neq O\)이지만 \(A^2 = O\)입니다! 이 1초짜리 반례를 칠판 구석에 '단골 반례 1호'로 고정 게시해 두세요.
+          ③ <strong>\((AB)^2 = A^2 B^2\) 또는 \((A+B)(A-B) = A^2 - B^2\) 무의식 적용</strong>: 중학교 때 몸에 밴 곱셈공식 반사작용 때문입니다. "행렬 괄호를 풀 때는 절대로 공식을 외워 쓰지 말고, <strong>\((A+B)(A+B) = A^2 + AB + BA + B^2\)처럼 분배법칙 4번을 원시적으로 펼치는 것</strong>이 유일한 정답!"이라고 못 박아 주세요.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 1분 도입: 매점 영수증 계산</strong>(월·화 우유·빵 판매량 × 단가 = 요일별 총매출 → "여러분이 방금 한 계산이 바로 행렬 곱셈이다!") → <strong>② 도킹 다이어그램</strong>(\((m \times \mathbf{k})(\mathbf{k} \times n) \to (m \times n)\)) → <strong>③ 3대 붕괴 반례 트리오 카드</strong>(비가환: \(RS \neq SR\), 영인자: \(A=\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}, B=\begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\), 멱영: \(\begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}^2 = O\)).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3 다항식 전개·인수분해(\(AB=0\)의 논리), 공통수학1 다항식 곱셈공식(대비 대상)(선수) ↔ 바로 뒤 절의 단위행렬 \(E\)와 거듭제곱 \(A^n\), 공통수학2 함수의 합성(\((f \circ g)(x) \neq (g \circ f)(x)\) — 비가환성의 완벽한 동형 파트너!), 대학 선형대수학의 행렬환(Matrix Ring)과 비가환 대수(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 성취기준 적용 시 고려사항은 <strong>"행렬의 연산 법칙을 지나치게 추상화하여 일반화하거나 기계적 계산을 과도하게 다루지 말라"</strong>고 명시합니다. 따라서 \(3 \times 3\) 손 계산 곱셈이나 기괴한 합답형(구 교육과정 수능 킬러식 역행렬 결합 합답형)은 출제하지 말고, <strong>\(2 \times 2\) 이하에서 구체적 반례를 직접 구성하여 참·거짓을 판별하는 활동</strong>에 집중하세요.
+        </li>
+      </ul>
+    </details>
+
+    <h2>단위행렬 \(E\), 곱셈공식의 부활 조건, 그리고 거듭제곱 \(A^n\) 규칙성 탐구</h2>
+
+    <div class="formula-box">
+      <strong>이차 단위행렬 \(E\) (또는 \(I\))의 정의와 성질</strong>
+      주대각선 성분이 모두 \(1\)이고 나머지 성분이 모두 \(0\)인 이차 정사각행렬
+      $$ E = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} $$
+      를 <strong>이차 단위행렬(Identity Matrix)</strong>이라 하며, 임의의 \(2 \times 2\) 행렬 \(A\)와 자연수 \(n\)에 대하여 다음이 성립한다.
+      <ul>
+        <li><strong>곱셈의 항등원 &amp; 무조건 교환</strong>: \(\mathbf{AE = EA = A}\) (단위행렬 \(E\)는 <strong>모든</strong> \(2 \times 2\) 행렬과 교환법칙이 성립한다!)</li>
+        <li><strong>거듭제곱 불변</strong>: \(\mathbf{E^2 = E^3 = \cdots = E^n = E}\)</li>
+        <li><strong>실수 공식의 안전한 부활</strong>: \(A\)와 \(E\)는 항상 교환하므로, <strong>\(A\)와 \(E\)로만 이루어진 다항식</strong>에서는 실수 곱셈공식과 인수분해가 100% 성립한다!
+          $$ (A + E)^2 = A^2 + 2A + E, \qquad (A + E)(A - E) = A^2 - E, \qquad (A + kE)(A + lE) = A^2 + (k+l)A + klE $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 증명 · \(AE = EA = A\)와 '\(AB = BA\)'일 때 곱셈공식이 성립하는 이유</strong>
+      <ol>
+        <li>임의의 \(2 \times 2\) 행렬 \(A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\)에 대하여 직접 곱하면:
+          $$ AE = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} a\cdot 1 + b\cdot 0 &amp; a\cdot 0 + b\cdot 1 \\ c\cdot 1 + d\cdot 0 &amp; c\cdot 0 + d\cdot 1 \end{pmatrix} = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = A $$
+          $$ EA = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = \begin{pmatrix} 1\cdot a + 0\cdot c &amp; 1\cdot b + 0\cdot d \\ 0\cdot a + 1\cdot c &amp; 0\cdot b + 1\cdot d \end{pmatrix} = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = A $$
+          따라서 임의의 \(2 \times 2\) 행렬 \(A\)에 대하여 \(AE = EA = A\)이다.
+        </li>
+        <li>두 정사각행렬 \(A, B\)에 대하여 분배법칙으로 전개하면 \((A + B)^2 = A^2 + AB + BA + B^2\)이다.
+          여기서 <strong>\(AB = BA\)이면</strong> \(AB + BA = AB + AB = 2AB\)가 되어 \((A + B)^2 = A^2 + 2AB + B^2\)가 성립하며,
+          반대로 \((A + B)^2 = A^2 + 2AB + B^2\)이면 양변에서 \(A^2 + AB + B^2\)을 소거하여 \(BA = AB\)를 얻는다.
+          즉 <strong>\((A + B)^2 = A^2 + 2AB + B^2 \;\Longleftrightarrow\; AB = BA\)</strong>는 필요충분조건이다!
+          특히 \(B = kE\)이면 \(A(kE) = kA = (kE)A\)가 항상 성립하므로 \((A + kE)^2 = A^2 + 2kA + k^2 E\)가 무조건 참이다. \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>치명적 표기 경보 ③ · '\(A + 1\)'은 존재하지 않는다! 반드시 '\(A + E\)'로 써야 한다!</strong>
+      다항식 \(x^2 + 2x + 1 = (x + 1)^2\)에 익숙해져 행렬 식을 인수분해할 때 \(A^2 + 2A + E\)를 <strong>\((A + 1)^2\)</strong>으로 쓰거나,
+      \(A^2 - A\)를 <strong>\(A(A - 1)\)</strong>로 묶는 실수가 시험장에서 매우 자주 발생합니다.
+      <strong>행렬 \(A\)에 실수 \(1\)을 더하거나 뺄 수는 없습니다!</strong> (행렬 + 실수는 꼴이 달라 정의 불가!)
+      반드시 \(A^2 - A = A^2 - AE = \mathbf{A(A - E)}\)처럼 숫자 \(1\) 자리에 <strong>단위행렬 \(E\)</strong>를 살려 적어야 합니다.
+    </div>
+
+    <h3>행렬의 거듭제곱 \(A^n\)과 귀납적 규칙성 찾기</h3>
+    <p>
+      정사각행렬 \(A\)에 대하여 \(A^1 = A,\; A^2 = AA,\; A^3 = A^2 A,\; \dots,\; A^{n+1} = A^n A\)로 정의합니다.
+      같은 행렬 \(A\)끼리는 순서가 똑같으므로 지수법칙 <strong>\(A^m A^n = A^{m+n}\)</strong>과 <strong>\((A^m)^n = A^{mn}\)</strong>은 항상 성립합니다.
+      2022 개정 공통수학1에서 \(A^{10}\)이나 \(A^{2026}\) 같은 고차 거듭제곱을 구할 때는 <strong>\(A^2, A^3, A^4\)를 직접 차례로 계산해 규칙성(패턴)을 발견</strong>하는 것이 정석입니다.
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 3-4 · 단위행렬 식 변형 &amp; 행렬 거듭제곱 \(A^n\) 3대 필수 패턴</strong>
+      <p><strong>[1] 단위행렬 식 정리</strong>: \(A = \begin{pmatrix} 2 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\)일 때 \((A + E)(A - 2E)\)를 구하시오.</p>
+      <ul>
+        <li>\(A\)와 \(E\)는 교환하므로 \((A + E)(A - 2E) = A^2 - A - 2E\).</li>
+        <li>\(A^2 = \begin{pmatrix} 2 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\begin{pmatrix} 2 &amp; -1 \\ 1 &amp; 0 \end{pmatrix} = \begin{pmatrix} 3 &amp; -2 \\ 2 &amp; -1 \end{pmatrix}\).</li>
+        <li>따라서 \(A^2 - A - 2E = \begin{pmatrix} 3-2-2 &amp; -2-(-1)-0 \\ 2-1-0 &amp; -1-0-2 \end{pmatrix} = \mathbf{\begin{pmatrix} -1 &amp; -1 \\ 1 &amp; -3 \end{pmatrix}}\).</li>
+      </ul>
+      <p><strong>[2] 거듭제곱 \(A^n\) 3대 대표 패턴 (직접 계산으로 규칙 발견!)</strong></p>
+      <ol>
+        <li><strong>패턴 ① 등차 누적형 (상삼각행렬)</strong>: \(A = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{pmatrix}\)일 때 \(A^{10}\) 구하기
+          $$ A^2 = \begin{pmatrix} 1 &amp; 4 \\ 0 &amp; 1 \end{pmatrix},\quad A^3 = \begin{pmatrix} 1 &amp; 6 \\ 0 &amp; 1 \end{pmatrix},\;\dots\;\implies A^n = \begin{pmatrix} 1 &amp; 2n \\ 0 &amp; 1 \end{pmatrix} $$
+          따라서 <strong>\(A^{10} = \begin{pmatrix} 1 &amp; 20 \\ 0 &amp; 1 \end{pmatrix}\)</strong>!
+        </li>
+        <li><strong>패턴 ② 등비 실수배형 (\(B^2 = kB\) 꼴)</strong>: \(B = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}\)일 때 \(B^n\) 구하기
+          $$ B^2 = \begin{pmatrix} 2 &amp; 2 \\ 2 &amp; 2 \end{pmatrix} = 2B,\quad B^3 = B^2 B = (2B)B = 2B^2 = 2^2 B \;\implies\; \mathbf{B^n = 2^{n-1}B = \begin{pmatrix} 2^{n-1} &amp; 2^{n-1} \\ 2^{n-1} &amp; 2^{n-1} \end{pmatrix}} $$
+        </li>
+        <li><strong>패턴 ③ 주기 순환형 (회전행렬)</strong>: \(R = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\)일 때 \(R^{2026}\) 구하기
+          $$ R^2 = \begin{pmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix} = -E, \quad R^3 = (-E)R = -R, \quad R^4 = (-E)^2 = E \quad (\text{주기 } 4!) $$
+          \(2026 = 4 \times 506 + 2\)이므로:
+          $$ R^{2026} = (R^4)^{506} R^2 = E^{506} (-E) = \mathbf{-E = \begin{pmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}} $$
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>행렬 곱셈 진위(O/X) 판별 단골 8선 — 합답형 대비 핵심 반례집 (\(A, B, C\)는 \(2 \times 2\) 행렬)</caption>
+      <thead>
+        <tr>
+          <th>명제</th>
+          <th>참/거짓</th>
+          <th>판별 이유 및 결정적 반례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>① \(AB = O\)이면 \(A = O\) 또는 \(B = O\)이다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>영인자 반례: \(A = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{pmatrix},\; B = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\)</td>
+        </tr>
+        <tr>
+          <td>② \(A^2 = O\)이면 \(A = O\)이다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>멱영행렬 반례: \(A = \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix} \neq O\), 그러나 \(A^2 = O\)</td>
+        </tr>
+        <tr>
+          <td>③ \(A^2 = E\)이면 \(A = E\) 또는 \(A = -E\)이다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>반사행렬 반례: \(A = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\) 또는 \(\begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\) (제곱하면 \(E\)!)</td>
+        </tr>
+        <tr>
+          <td>④ \(AB = O\)이면 \(BA = O\)이다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>반례: \(A = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 4 \end{pmatrix},\; B = \begin{pmatrix} 2 &amp; -4 \\ -1 &amp; 2 \end{pmatrix} \Rightarrow AB = O,\; BA \neq O\)</td>
+        </tr>
+        <tr>
+          <td>⑤ \((A + E)^2 = A^2 + 2A + E\)이다.</td>
+          <td><strong>O (참)</strong></td>
+          <td>단위행렬 \(E\)는 임의의 \(A\)와 항상 교환(\(AE = EA = A\))하므로 항상 참!</td>
+        </tr>
+        <tr>
+          <td>⑥ \(AB = BA\)이면 \((AB)^2 = A^2 B^2\)이다.</td>
+          <td><strong>O (참)</strong></td>
+          <td>\((AB)^2 = A(BA)B = A(AB)B = A^2 B^2\) (결합법칙 + 교환 조건)</td>
+        </tr>
+        <tr>
+          <td>⑦ \(A + B = E\)이면 \(AB = BA\)이다.</td>
+          <td><strong>O (참)</strong></td>
+          <td>\(B = E - A\) 대입: \(AB = A(E - A) = A - A^2 = (E - A)A = BA\)! (내신 1순위 참 명제!)</td>
+        </tr>
+        <tr>
+          <td>⑧ \(A^2 - B^2 = (A + B)(A - B)\)이면 \(AB = BA\)이다.</td>
+          <td><strong>O (참)</strong></td>
+          <td>우변 전개: \(A^2 - AB + BA - B^2 = A^2 - B^2 \iff BA = AB\)!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="simple-box">
+      <span class="prereq-title">교육과정 경계 안내 (참고/심화) · 왜 역행렬과 케일리-해밀턴 정리는 다루지 않는가?</span>
+      <ul>
+        <li><strong>역행렬 \(A^{-1}\) (2022 공통수학1 제외)</strong>: \(AX = XA = E\)를 만족시키는 행렬 \(X\)를 \(A\)의 역행렬이라 하며, \(ad - bc \neq 0\)일 때 존재합니다. 과거에는 이를 이용해 연립방정식 \(AX = B \Rightarrow X = A^{-1}B\)를 풀었으나, <strong>2022 개정 공통수학1에서는 제외</strong>되어 후속 <em>고급 대수</em> 및 대학 선형대수학에서 가우스 소거법과 함께 체계적으로 배웁니다.</li>
+        <li><strong>케일리-해밀턴 정리 (2022 공통수학1 제외)</strong>: 임의의 \(2 \times 2\) 행렬 \(A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\)가 \(A^2 - (a+d)A + (ad-bc)E = O\)를 만족시킨다는 정리입니다. 직접 전개해 보면 참인 항등식이지만, <strong>2022 개정 공통수학1에서는 공식 암기로 차수를 내리는 풀이 대신 \(A^2, A^3\)를 직접 계산해 규칙성을 탐구하는 활동</strong>을 권장합니다. (서술형 평가에서 교육과정 외 정리인 케일리-해밀턴 정리를 무근거 인용하면 감점될 수 있으니 주의하세요!)</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 단위행렬 E, 곱셈공식 부활 조건, Aⁿ 규칙성 탐구와 교육과정 경계(역행렬·케일리-해밀턴 제외)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "행렬 세계에서 실수의 \(0\) 역할은 영행렬 \(O\)가 맡았습니다. 그렇다면 곱해도 원래 행렬을 그대로 돌려주는 '실수의 \(1\)' 역할 행렬은 \(\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}\)일까요, \(\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\)일까요? 직접 곱해서 확인해 봅시다!"
+          ② "\(A^2 - A = A(A - 1)\)이라고 적으면 어디가 잘못되었을까요?"
+          ③ "\(A = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\)을 2026번 곱하라는 문제를 만나면 정말 2026번 곱해야 할까요? \(A^2, A^3, A^4\)까지만 계산해 보면 어떤 일이 벌어질까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>단위행렬을 \(\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}\)로 착각</strong>: 영행렬이 전부 \(0\)이니 단위행렬도 전부 \(1\)일 것이라 유추하는 아주 자연스러운 오개념입니다! 직접 \(\begin{pmatrix} 2 &amp; 3 \\ 4 &amp; 5 \end{pmatrix}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix} = \begin{pmatrix} 5 &amp; 5 \\ 9 &amp; 9 \end{pmatrix}\)를 계산해 실패하는 모습을 보여 주고, "필요한 성분만 살리고(×1) 나머지를 차단(×0)하는 스위치 배치가 바로 주대각선 1!"이라고 납득시키세요.
+          ② <strong>\(A^2 = E \implies A = \pm E\) 오판</strong>: \((A+E)(A-E) = O\)까지 완벽히 인수분해해 놓고 마지막 줄에서 실수 방정식 습관대로 "\(A = -E\) 또는 \(A = E\)"라고 결론 내립니다! <strong>"행렬은 인수분해는 되어도 영인자 때문에 \(PQ = O \not\Rightarrow P = O \text{ or } Q = O\)!"</strong>라는 연결고리를 대각행렬 \(\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\) 반례로 각인시키세요.
+          ③ <strong>선행 학습 학생의 케일리-해밀턴 정리 맹신</strong>: 사교육에서 구 교육과정 교재를 본 학생이 서술형에 "케일리-해밀턴 정리에 의해"라고만 쓰고 중간 과정을 생략할 수 있습니다. 2022 개정 교육과정에서는 <strong>제외된 범위</strong>임을 분명히 고지하고, 직접 \(A^2\) 계산으로 등식을 확인하는 정석 풀이를 훈련시키세요.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 단위행렬 발명 게임</strong>(\(\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}\) 실패 → \(\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\) 성공) → <strong>② '안전지대 vs 위험지대' 2단 판서</strong>(안전지대: \(A\)와 \(E\)의 다항식, \(B = pA + qE\) 꼴 → 실수 공식 100% 작동 / 위험지대: 일반 \(A, B\) → 반드시 순서 보존 전개) → <strong>③ \(A^n\) 3대 패턴 표</strong>(등차·등비·주기 3종을 나란히 풀고, \(R^4 = E\)를 복소수 \(i^4 = 1\)과 연결해 주면 학생들 눈이 번쩍 뜨입니다!).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          공통수학1 복소수 허수단위 \(i\)의 주기성(\(i^4 = 1\) ↔ 회전행렬 \(R^4 = E\))·다항식 인수분해(선수) ↔ 대수 과목의 수열과 수학적 귀납법(\(A^n\) 일반항 추론 및 증명!), 고급 대수의 역행렬·행렬식·대각화(\(A^n = P D^n P^{-1}\))(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 교육과정 공식 용어 목록에는 '단위행렬'이 필수 박제되어 있지 않으나 교과서 대부분이 \(E\) 또는 \(I\)를 설명에 자연스럽게 도입합니다(학생이 학교 교과서 기호가 \(E\)인지 \(I\)인지 확인하도록 안내!). 평가 시 <strong>역행렬을 구해야만 풀리는 문항이나 케일리-해밀턴 정리를 암기해야 유리한 문항은 출제 지침 위반</strong>이므로 철저히 배제하고, 직접 전개·규칙성 발견·참/거짓 반례 찾기 위주로 평가하세요.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4장: 행렬의 실생활 활용과 확장 시야 -->
+    <!-- ===================================================================== -->
+    <h1>행렬의 실생활 활용과 확장 시야</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">단원 통합 목표 및 성취기준 · <var>10공수1-04-01</var> <var>10공수1-04-02</var></span>
+      <ul>
+        <li><strong>핵심 목표</strong>: 행렬이 단순 계산 퍼즐이 아니라 <strong>① 경영·경제 집계 모델링</strong>, <strong>② 네트워크/그래프 경로 분석</strong>, <strong>③ 2차원 도형 기하 변환</strong>, <strong>④ AI·딥러닝 텐서 연산</strong>을 한 번에 꿰뚫는 범용 언어임을 체감합니다.</li>
+        <li><strong>연산 크기 원칙</strong>: 내신·수업 손 계산은 \(2 \times 2\) 이하로 수행하되, \(4 \times 4\) 그래프 인접행렬 등 대형 행렬은 원리를 이해한 뒤 스프레드시트·파이썬(NumPy) 등 공학 도구로 확장하는 감각을 기릅니다.</li>
+      </ul>
+    </div>
+
+    <h2>매출·단가 집계 모델링 (경영·데이터 처리의 기본형)</h2>
+    <p>
+      여러 지점에서 여러 품목을 팔 때, <strong>판매량 행렬 \(Q\)</strong>와 <strong>가격·원가 행렬 \(P\)</strong>의 곱 \(QP\)는
+      각 지점의 총매출과 총원가를 단 한 번의 행렬 곱셈으로 산출합니다.
+      이때 <strong>\(Q\)의 열 항목(품목)</strong>과 <strong>\(P\)의 행 항목(품목)</strong>이 정확히 일치하도록 배치하는 것이 모델링의 핵심입니다!
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 두 카페 지점의 매출·원가 동시 집계 (\(2 \times 2\) 모델링)</strong>
+      <p>어느 카페의 A, B 두 지점의 하루 판매량과 메뉴별 판매가·원가가 다음과 같다. 행렬의 곱셈을 이용하여 두 지점의 하루 총매출과 총원가, 순이익을 한 번에 구하시오.</p>
+      <ul>
+        <li><strong>판매량 행렬 \(Q\)</strong> (행: A지점, B지점 / 열: 아메리카노, 라떼):
+          \(Q = \begin{pmatrix} 40 &amp; 25 \\ 30 &amp; 35 \end{pmatrix}\)
+        </li>
+        <li><strong>가격·원가 행렬 \(P\)</strong> (행: 아메리카노, 라떼 / 열: 판매가, 원가, 단위: 원):
+          \(P = \begin{pmatrix} 4000 &amp; 1200 \\ 5000 &amp; 1800 \end{pmatrix}\)
+        </li>
+      </ul>
+      <ol>
+        <li><strong>차원 정합 확인</strong>: \((\text{지점 } 2 \times \mathbf{\text{품목 } 2}) \cdot (\mathbf{\text{품목 } 2} \times \text{금액항목 } 2) \to (\text{지점 } 2 \times \text{금액항목 } 2)\). 안쪽 '품목'이 완벽히 도킹된다!</li>
+        <li><strong>행렬 곱셈 \(QP\) 계산</strong>:
+          $$ QP = \begin{pmatrix} 40 &amp; 25 \\ 30 &amp; 35 \end{pmatrix}\begin{pmatrix} 4000 &amp; 1200 \\ 5000 &amp; 1800 \end{pmatrix} = \begin{pmatrix} 40\cdot 4000 + 25\cdot 5000 &amp; 40\cdot 1200 + 25\cdot 1800 \\ 30\cdot 4000 + 35\cdot 5000 &amp; 30\cdot 1200 + 35\cdot 1800 \end{pmatrix} = \begin{pmatrix} 285000 &amp; 93000 \\ 295000 &amp; 99000 \end{pmatrix} $$
+        </li>
+        <li><strong>결과 해석</strong>:
+          <ul>
+            <li><strong>A지점</strong>(1행): 총매출 <strong>285,000원</strong>, 총원가 <strong>93,000원</strong> → 순이익 \(285000 - 93000 = \mathbf{192,000}\)원.</li>
+            <li><strong>B지점</strong>(2행): 총매출 <strong>295,000원</strong>, 총원가 <strong>99,000원</strong> → 순이익 \(295000 - 99000 = \mathbf{196,000}\)원.</li>
+          </ul>
+          <em>(보너스: 여기에 열행렬 \(\begin{pmatrix} 1 \\ -1 \end{pmatrix}\)을 오른쪽에 한 번 더 곱하면 \((QP)\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 192000 \\ 196000 \end{pmatrix}\)으로 지점별 순이익만 즉시 추출된다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <h2>네트워크·그래프 인접행렬과 \(A^2\)의 마법 (길이 2 경로의 개수!)</h2>
+    <p>
+      지하철 노선도, 공항 직항편, SNS 팔로우 관계, 웹페이지 하이퍼링크(구글 PageRank)처럼 <strong>정점(Vertex)과 간선(Edge)</strong>으로 이루어진 네트워크는
+      <strong>인접행렬(Adjacency Matrix) \(A\)</strong>로 완벽히 표현됩니다.
+      정점 \(i\)에서 정점 \(j\)로 직접 가는 간선의 개수를 \(a_{ij}\)라 둘 때(단순 그래프에서는 연결되면 \(1\), 아니면 \(0\)),
+      놀랍게도 <strong>인접행렬을 제곱한 \(A^2\)의 \((i, j)\) 성분은 정점 \(i\)에서 출발해 중간에 정확히 1곳을 거쳐 정점 \(j\)에 도착하는 '길이 2인 경로(워크)'의 총 개수</strong>와 정확히 일치합니다!
+    </p>
+
+    <div class="proof-box">
+      <strong>원리 증명 · 왜 \((A^2)_{ij}\)가 정확히 '길이 2인 경로의 수'인가?</strong>
+      정점이 \(n\)개인 그래프의 인접행렬을 \(A = (a_{ij})\)라 하자.
+      행렬 곱셈의 정의에 따라 \(A^2 = AA\)의 \((i, j)\) 성분은 다음과 같다.
+      $$ (A^2)_{ij} = a_{i1}a_{1j} + a_{i2}a_{2j} + \cdots + a_{in}a_{nj} = \sum_{k=1}^{n} a_{ik}a_{kj} $$
+      여기서 \(k\)번째 항 \(a_{ik}a_{kj}\)의 의미를 3단원 <strong>경우의 수(곱의 법칙·합의 법칙)</strong>로 읽어 보자!
+      <ul>
+        <li>\(a_{ik}\)는 정점 \(i\)에서 중간 경유지 \(k\)로 가는 간선의 수이고, \(a_{kj}\)는 \(k\)에서 최종 목적지 \(j\)로 가는 간선의 수이다.</li>
+        <li>따라서 <strong>곱의 법칙</strong>에 의해 \(a_{ik}a_{kj}\)는 <strong>"정점 \(k\)를 중간 경유지로 삼는 길이 2 경로(\(i \to k \to j\))의 개수"</strong>이다. (단순 그래프에서는 \(i \to k\)와 \(k \to j\)가 모두 연결되었을 때만 \(1 \times 1 = 1\), 하나라도 끊겼으면 \(0\)!)</li>
+        <li>가능한 모든 중간 경유지 \(k = 1, 2, \dots, n\)에 대해 이 값들을 모두 더하면(<strong>합의 법칙</strong>), 전체 합 \(\sum_{k=1}^{n} a_{ik}a_{kj}\)는 정확히 <strong>\(i\)에서 \(j\)로 가는 길이 2인 모든 경로의 수</strong>가 된다!</li>
+      </ul>
+      같은 귀납적 원리로, <strong>\((A^m)_{ij}\)는 정점 \(i\)에서 \(j\)로 가는 길이 \(m\)인 경로의 개수</strong>이다. \(\blacksquare\)
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 315" width="720" height="315" role="img" aria-label="4개 정점 네트워크 그래프와 인접행렬 A 및 제곱 행렬 A^2의 길이 2 경로 수 시각화">
+        <rect x="0" y="0" width="720" height="315" fill="#ffffff" />
+        <text x="20" y="25" font-size="12.8" font-weight="700" fill="#1e293b">그래프 인접행렬 A와 A²의 마법: A에서 0(직항 없음)이던 (1,4)가 A²에서 2(1회 환승 2가지)로!</text>
+
+        <!-- Left Card: 4-Vertex Graph -->
+        <rect x="16" y="40" width="234" height="258" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="133" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">4개 정점 네트워크 그래프 G</text>
+
+        <!-- Highlighted length-2 paths 1->2->4 (blue) and 1->3->4 (red) -->
+        <path d="M 64 156 L 133 96 L 202 156" fill="none" stroke="rgba(43, 108, 176, 0.28)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M 64 156 L 133 216 L 202 156" fill="none" stroke="rgba(197, 48, 48, 0.24)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+
+        <!-- Graph edges: 1-2, 1-3, 2-3, 2-4, 3-4 -->
+        <line x1="64" y1="156" x2="133" y2="96" stroke="#1e293b" stroke-width="2.2" />
+        <line x1="64" y1="156" x2="133" y2="216" stroke="#1e293b" stroke-width="2.2" />
+        <line x1="133" y1="96" x2="133" y2="216" stroke="#64748b" stroke-width="2" />
+        <line x1="133" y1="96" x2="202" y2="156" stroke="#1e293b" stroke-width="2.2" />
+        <line x1="133" y1="216" x2="202" y2="156" stroke="#1e293b" stroke-width="2.2" />
+
+        <!-- Vertices -->
+        <circle cx="64" cy="156" r="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4" />
+        <text x="64" y="162" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">1</text>
+
+        <circle cx="133" cy="96" r="18" fill="#ffffff" stroke="#334155" stroke-width="2.2" />
+        <text x="133" y="102" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">2</text>
+
+        <circle cx="133" cy="216" r="18" fill="#ffffff" stroke="#334155" stroke-width="2.2" />
+        <text x="133" y="222" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">3</text>
+
+        <circle cx="202" cy="156" r="18" fill="#faf5ff" stroke="#6b46c1" stroke-width="2.4" />
+        <text x="202" y="162" font-size="15" font-weight="700" text-anchor="middle" fill="#5b21b6">4</text>
+
+        <!-- Path legend inside Left Card -->
+        <rect x="28" y="244" width="210" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <text x="133" y="262" font-size="11" text-anchor="middle" fill="#1e40af"><tspan font-weight="700">파랑 경로:</tspan> 1 → 2 → 4 (길이 2)</text>
+        <text x="133" y="279" font-size="11" text-anchor="middle" fill="#991b1b"><tspan font-weight="700">빨강 경로:</tspan> 1 → 3 → 4 (길이 2)</text>
+
+        <!-- Middle Card: Adjacency Matrix A -->
+        <rect x="262" y="40" width="208" height="258" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="366" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">인접행렬 A (길이 1 · 직항)</text>
+
+        <!-- Row/Col index headers for A -->
+        <g font-size="10.5" fill="#64748b" text-anchor="middle">
+          <text x="322" y="88">1</text><text x="352" y="88">2</text><text x="382" y="88">3</text><text x="412" y="88">4</text>
+          <text x="290" y="114">1</text><text x="290" y="146">2</text><text x="290" y="178">3</text><text x="290" y="210">4</text>
+        </g>
+
+        <!-- Highlight (1,4) cell in A -->
+        <rect x="399" y="98" width="26" height="24" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+
+        <!-- Brackets for A -->
+        <path d="M 306 96 C 297 122, 297 192, 306 218" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+        <path d="M 428 96 C 437 122, 437 192, 428 218" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Entries of A -->
+        <g font-size="14.5" font-family="Georgia, serif" text-anchor="middle" fill="#1e293b">
+          <text x="322" y="115">0</text><text x="352" y="115">1</text><text x="382" y="115">1</text><text x="412" y="115" font-weight="700" fill="#dc2626">0</text>
+          <text x="322" y="147">1</text><text x="352" y="147">0</text><text x="382" y="147">1</text><text x="412" y="147">1</text>
+          <text x="322" y="179">1</text><text x="352" y="179">1</text><text x="382" y="179">0</text><text x="412" y="179">1</text>
+          <text x="322" y="211">0</text><text x="352" y="211">1</text><text x="382" y="211">1</text><text x="412" y="211">0</text>
+        </g>
+
+        <rect x="276" y="234" width="180" height="52" rx="5" fill="#ffffff" stroke="#fecaca" stroke-width="1.1" />
+        <text x="366" y="254" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">(1, 4) 성분 = 0</text>
+        <text x="366" y="273" font-size="10.5" text-anchor="middle" fill="#475569">정점 1과 4는 직항 간선 없음</text>
+
+        <!-- Arrow A -> A^2 -->
+        <line x1="473" y1="156" x2="491" y2="156" stroke="#6b46c1" stroke-width="2.2" />
+        <polygon points="496,156 488,151 488,161" fill="#6b46c1" />
+        <text x="484" y="144" font-size="10.5" font-weight="700" text-anchor="middle" fill="#5b21b6">제곱</text>
+
+        <!-- Right Card: A^2 -->
+        <rect x="498" y="40" width="206" height="258" rx="8" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5" />
+        <text x="601" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#5b21b6">A² (길이 2 · 1회 환승 경로 수)</text>
+
+        <g font-size="10.5" fill="#64748b" text-anchor="middle">
+          <text x="557" y="88">1</text><text x="587" y="88">2</text><text x="617" y="88">3</text><text x="647" y="88">4</text>
+          <text x="525" y="114">1</text><text x="525" y="146">2</text><text x="525" y="178">3</text><text x="525" y="210">4</text>
+        </g>
+
+        <!-- Highlight diagonal (degrees) lightly and (1,4) strongly -->
+        <rect x="545" y="98" width="24" height="24" rx="4" fill="rgba(47, 133, 90, 0.14)" />
+        <rect x="575" y="130" width="24" height="24" rx="4" fill="rgba(47, 133, 90, 0.14)" />
+        <rect x="605" y="162" width="24" height="24" rx="4" fill="rgba(47, 133, 90, 0.14)" />
+        <rect x="635" y="194" width="24" height="24" rx="4" fill="rgba(47, 133, 90, 0.14)" />
+        <rect x="634" y="98" width="26" height="24" rx="4" fill="rgba(107, 70, 193, 0.24)" stroke="#6b46c1" stroke-width="2" />
+
+        <!-- Brackets for A^2 -->
+        <path d="M 541 96 C 532 122, 532 192, 541 218" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+        <path d="M 663 96 C 672 122, 672 192, 663 218" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Entries of A^2 -->
+        <g font-size="14.5" font-family="Georgia, serif" text-anchor="middle" fill="#1e293b">
+          <text x="557" y="115" fill="#166534" font-weight="700">2</text><text x="587" y="115">1</text><text x="617" y="115">1</text><text x="647" y="115" font-weight="700" fill="#5b21b6">2</text>
+          <text x="557" y="147">1</text><text x="587" y="147" fill="#166534" font-weight="700">3</text><text x="617" y="147">2</text><text x="647" y="147">1</text>
+          <text x="557" y="179">1</text><text x="587" y="179">2</text><text x="617" y="179" fill="#166534" font-weight="700">3</text><text x="647" y="179">1</text>
+          <text x="557" y="211">2</text><text x="587" y="211">1</text><text x="617" y="211">1</text><text x="647" y="211" fill="#166534" font-weight="700">2</text>
+        </g>
+
+        <rect x="510" y="234" width="182" height="52" rx="5" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" />
+        <text x="601" y="253" font-size="11" font-weight="700" text-anchor="middle" fill="#5b21b6">(1, 4) 성분 = 2 (경로 2가지!)</text>
+        <text x="601" y="272" font-size="10.5" text-anchor="middle" fill="#166534">주대각선(2,3,3,2) = 각 정점의 차수!</text>
+      </svg>
+      <div class="caption">4개 정점 그래프의 인접행렬 \(A\)와 제곱 행렬 \(A^2\). \((A^2)_{14} = 2\)는 1→2→4, 1→3→4의 두 환승 경로를, 주대각선 성분 \((2, 3, 3, 2)\)는 각 정점에 연결된 간선 수(왕복 경로 수)를 뜻한다. (※ \(4 \times 4\) 계산은 원리 이해 및 공학 도구 활용 확장 예시)</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-2 · \(2 \times 2\) 도로망 인접행렬의 제곱 해석 (2022 내신 손 계산 범위!)</strong>
+      <p>두 도시 1, 2 사이의 일방통행 도로망이 다음과 같을 때, 인접행렬 \(A\)와 \(A^2\)을 구하고 \(A^2\)의 각 성분이 뜻하는 바를 해석하시오.</p>
+      <ul>
+        <li>도시 1에서 도시 1로 돌아오는 순환도로 1개, 도시 1 → 도시 2 직통도로 2개, 도시 2 → 도시 1 직통도로 1개, 도시 2의 순환도로는 없음.</li>
+      </ul>
+      <ol>
+        <li><strong>인접행렬 \(A\)</strong> (\(a_{ij}\): 도시 \(i \to\) 도시 \(j\) 직접 도로 수):
+          $$ A = \begin{pmatrix} 1 &amp; 2 \\ 1 &amp; 0 \end{pmatrix} $$
+        </li>
+        <li><strong>제곱 행렬 \(A^2\) 계산</strong>:
+          $$ A^2 = \begin{pmatrix} 1 &amp; 2 \\ 1 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 &amp; 2 \\ 1 &amp; 0 \end{pmatrix} = \begin{pmatrix} 1\cdot 1 + 2\cdot 1 &amp; 1\cdot 2 + 2\cdot 0 \\ 1\cdot 1 + 0\cdot 1 &amp; 1\cdot 2 + 0\cdot 0 \end{pmatrix} = \mathbf{\begin{pmatrix} 3 &amp; 2 \\ 1 &amp; 2 \end{pmatrix}} $$
+        </li>
+        <li><strong>각 성분의 경로 해석 (도로 2번 이동)</strong>:
+          <ul>
+            <li>\((1, 1) = 3\): \(1 \to 1 \to 1\) (1가지) + \(1 \to 2 \to 1\) (\(2 \times 1 = 2\)가지) = 총 <strong>3가지</strong>.</li>
+            <li>\((1, 2) = 2\): \(1 \to 1 \to 2\) (\(1 \times 2 = 2\)가지).</li>
+            <li>\((2, 1) = 1\): \(2 \to 1 \to 1\) (\(1 \times 1 = 1\)가지).</li>
+            <li>\((2, 2) = 2\): \(2 \to 1 \to 2\) (\(1 \times 2 = 2\)가지) — 도시 2에 순환도로가 없어도 도시 1을 다녀오는 왕복 경로 2가지가 생긴다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>2차원 도형의 회전·대칭·확대 변환 직관</h2>
+    <p>
+      좌표평면 위의 점 \(P(x, y)\)를 \(2 \times 1\) 열행렬 \(\begin{pmatrix} x \\ y \end{pmatrix}\)로 적고,
+      그 왼쪽에 \(2 \times 2\) 행렬 \(M\)을 곱하면 \((2 \times 2)(2 \times 1) \to (2 \times 1)\)의 새 좌표 \(\begin{pmatrix} x' \\ y' \end{pmatrix}\)가 탄생합니다.
+      게임 엔진(Unity·Unreal), 웹 CSS의 <code>transform: matrix(...)</code>, 3D 애니메이션이 초당 수백만 개의 도형 꼭짓점을 회전·확대하는 원리가 바로 이 <strong>\(2 \times 2\) 행렬 곱셈</strong>입니다.
+      <em>(※ 일차변환의 엄밀한 이론은 2022 공통수학1 필수 범위 밖이며, 여기서는 행렬 곱셈이 기하학적으로 어떤 움직임을 일으키는지 직관적으로 맛보는 확장 시야입니다.)</em>
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2차원 평면의 기본 기하 변환을 일으키는 대표 \(2 \times 2\) 행렬 사전</caption>
+      <thead>
+        <tr>
+          <th>변환 종류</th>
+          <th>변환 행렬 \(M\)</th>
+          <th>점 \(\begin{pmatrix} x \\ y \end{pmatrix}\)의 이동 결과 \(M\begin{pmatrix} x \\ y \end{pmatrix}\)</th>
+          <th>기하학적 직관</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>항등변환</strong></td>
+          <td>\(E = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\)</td>
+          <td>\(\begin{pmatrix} x \\ y \end{pmatrix}\)</td>
+          <td>모든 점이 제자리에 그대로 정지</td>
+        </tr>
+        <tr>
+          <td><strong>확대·축소</strong></td>
+          <td>\(\begin{pmatrix} k &amp; 0 \\ 0 &amp; l \end{pmatrix}\)</td>
+          <td>\(\begin{pmatrix} kx \\ ly \end{pmatrix}\)</td>
+          <td>가로 \(k\)배, 세로 \(l\)배 늘리기/줄이기</td>
+        </tr>
+        <tr>
+          <td><strong>\(x\)축 대칭</strong></td>
+          <td>\(\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\)</td>
+          <td>\(\begin{pmatrix} x \\ -y \end{pmatrix}\)</td>
+          <td>상하 뒤집기 (제곱하면 \(E\)!)</td>
+        </tr>
+        <tr>
+          <td><strong>\(y\)축 대칭</strong></td>
+          <td>\(\begin{pmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\)</td>
+          <td>\(\begin{pmatrix} -x \\ y \end{pmatrix}\)</td>
+          <td>좌우 뒤집기 (제곱하면 \(E\)!)</td>
+        </tr>
+        <tr>
+          <td><strong>원점 대칭 (\(180^\circ\) 회전)</strong></td>
+          <td>\(-E = \begin{pmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\)</td>
+          <td>\(\begin{pmatrix} -x \\ -y \end{pmatrix}\)</td>
+          <td>원점 중심으로 반바퀴 회전</td>
+        </tr>
+        <tr>
+          <td><strong>반시계 \(90^\circ\) 회전</strong></td>
+          <td>\(R = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\)</td>
+          <td>\(\begin{pmatrix} -y \\ x \end{pmatrix}\)</td>
+          <td>4번 곱하면 제자리(\(R^4 = E\))!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 4-3 · 좌표 열행렬에 회전·확대 행렬 곱해 도형 이동 확인하기</strong>
+      <p>점 \(P(3, 1)\)을 열행렬 \(\mathbf{p} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}\)로 나타낼 때, 다음 행렬 곱셈의 결과 좌표를 구하시오.</p>
+      <ol>
+        <li><strong>반시계 \(90^\circ\) 회전</strong> (\(R = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\)):
+          $$ R\mathbf{p} = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 0\cdot 3 + (-1)\cdot 1 \\ 1\cdot 3 + 0\cdot 1 \end{pmatrix} = \mathbf{\begin{pmatrix} -1 \\ 3 \end{pmatrix}} \implies P'(-1, 3) $$
+        </li>
+        <li><strong>가로 2배·세로 3배 확대</strong> (\(D = \begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 3 \end{pmatrix}\)):
+          $$ D\mathbf{p} = \begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 3 \end{pmatrix}\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \mathbf{\begin{pmatrix} 6 \\ 3 \end{pmatrix}} \implies P''(6, 3) $$
+        </li>
+        <li><strong>합성 변환 (확대 후 회전 = \(RD\))</strong>:
+          \(RD = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 3 \end{pmatrix} = \begin{pmatrix} 0 &amp; -3 \\ 2 &amp; 0 \end{pmatrix}\)이므로
+          \((RD)\mathbf{p} = \begin{pmatrix} -3 \\ 6 \end{pmatrix}\). 실제로 \(P''(6, 3)\)을 반시계 \(90^\circ\) 회전하면 \((-3, 6)\)으로 정확히 일치한다!
+        </li>
+      </ol>
+    </div>
+
+    <h2>후속 과목·대학 선형대수학·AI 텐서(Tensor)로의 대확장</h2>
+    <p>
+      고1 공통수학1에서 배운 \(2 \times 2\) 행렬은 결코 여기서 끝나지 않습니다.
+      현대 인공지능(ChatGPT 같은 거대언어모델, 자율주행 비전 AI)의 GPU가 1초에 수조 번 수행하는 연산의 정체가 바로 여러분이 방금 배운 <strong>행렬의 곱셈과 덧셈 (\(Y = WX + B\))</strong>입니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>공통수학1 행렬에서 대학 선형대수학·AI 딥러닝까지의 성장 지도</caption>
+      <thead>
+        <tr>
+          <th>학습 단계</th>
+          <th>과목 / 분야</th>
+          <th>행렬 개념의 확장</th>
+          <th>핵심 활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>고1 공통</strong></td>
+          <td>공통수학1 (현재)</td>
+          <td>\(m \times n\) 표현, \(2 \times 2\) 이하 덧셈·실수배·곱셈, 단위행렬 \(E\)</td>
+          <td>표 데이터 집계, 소규모 네트워크 경로, 기본 도형 변환 직관</td>
+        </tr>
+        <tr>
+          <td><strong>고2~3 선택</strong></td>
+          <td>인공지능 수학 / 고급 대수</td>
+          <td>텍스트·이미지 벡터화, <strong>역행렬·행렬식·연립방정식·일차변환</strong>, 손실함수 최적화</td>
+          <td>추천 시스템 코사인 유사도, 이미지 필터링, 선형회귀</td>
+        </tr>
+        <tr>
+          <td><strong>대학 기초</strong></td>
+          <td>선형대수학 (Linear Algebra)</td>
+          <td>\(n \times n\) 가우스 소거법, 벡터공간·기저, <strong>고유값·고유벡터</strong>, 특이값 분해(SVD)</td>
+          <td>구글 PageRank, 주성분 분석(PCA), 데이터 압축, 양자역학 연산자</td>
+        </tr>
+        <tr>
+          <td><strong>현대 AI</strong></td>
+          <td>딥러닝·LLM (텐서 연산)</td>
+          <td>0차원 스칼라 → 1차원 벡터 → 2차원 <strong>행렬</strong> → 3차원 이상 <strong>텐서(Tensor)</strong></td>
+          <td>신경망 순전파(\(Y = WX + B\)), 어텐션 메커니즘(\(QK^T\)), GPU 병렬 행렬곱</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 매출 모델링, 인접행렬 A² 경로 해석, 도형 변환과 AI 텐서 연계</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "네트워크 그림에서 1번 역과 4번 역은 직통선이 없어서 인접행렬 \(A\)의 \((1, 4)\) 자리가 \(0\)이었습니다. 그런데 \(A\)를 제곱하니 갑자기 \(2\)가 나타났습니다! 그림을 보고 이 숫자 \(2\)가 무엇을 세어 준 것인지 찾아볼까요?"
+          ② "A, B 두 지점의 판매량 행렬 \(Q\)와 단가 행렬 \(P\)를 곱할 때, \(QP\)는 의미가 있는데 \(PQ\)는 왜 엉뚱한 숫자가 나오거나 계산이 안 될까요?"
+          ③ "요즘 AI를 돌리는 고가 GPU 칩들이 1초에 수조 번 반복하는 수학 계산이 무엇일까요? 바로 오늘 우리가 배운 행렬 곱셈입니다!"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>인접행렬 \(A^2\)의 대각선 성분 \((A^2)_{ii}\)를 '항상 0'으로 착각</strong>: "자기 자신으로 가는 길이 2 경로"에는 <strong>갔다가 돌아오는 왕복 경로(\(1 \to 2 \to 1\))가 포함</strong>되므로, 단순 무방향 그래프에서 \((A^2)_{ii}\)는 정확히 정점 \(i\)의 차수(연결된 간선 수)가 됩니다! 학생들에게 "길이는 '거친 간선 수'이며, 갔던 길을 되돌아오는 왕복(워크, walk)도 허용된다"고 명확히 정의해 주세요.
+          ② <strong>매출 모델링 시 행·열 배치 실수</strong>: 판매량 표와 단가 표를 둘 다 '행=품목'으로 써 놓고 그대로 곱하려다 안쪽 차원(의미 단위)이 어긋납니다. <strong>"앞 행렬의 열 이름(품목) = 뒤 행렬의 행 이름(품목)이 도킹되어야 단위가 약분된다!"</strong>는 단위 분석 체크법(\(\text{[지점×품목]} \cdot \text{[품목×원]} = \text{[지점×원]}\))을 가르치면 모델링 오류가 완전히 사라집니다.
+          ③ <strong>합성 변환 순서 혼동 (\(RD\mathbf{p}\)에서 어느 쪽을 먼저 적용하는가)</strong>: 왼쪽에서 오른쪽으로 읽는 습관 때문에 \(R\)을 먼저 적용한다고 착각합니다. <strong>"점 \(\mathbf{p}\)에 가장 가까이 붙어 있는 오른쪽 행렬 \(D\)가 먼저 작동하고, 그 결과에 바깥쪽 \(R\)이 작동한다 (\(R(D\mathbf{p})\))!"</strong>고 함수 합성 \((f \circ g)(x) = f(g(x))\)와 1:1 대응시켜 주세요.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 단위 도킹 판서</strong>([지점 × <del>품목</del>][<del>품목</del> × 금액] = [지점 × 금액]) → <strong>② 4정점 그래프 vs \(A, A^2\) 나란히 비교</strong>(파랑·빨강 형광펜으로 \(1 \to 2 \to 4\), \(1 \to 3 \to 4\) 경로 2개를 직접 따라가며 내적 \(0\cdot 0 + 1\cdot 1 + 1\cdot 1 + 0\cdot 0 = 2\)와 눈맞춤!) → <strong>③ 스칼라(0D) → 벡터(1D) → 행렬(2D) → 텐서(3D+) 계단도</strong> 마무리.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          공통수학1 3단원 경우의 수(곱의 법칙·합의 법칙이 인접행렬 \(A^2\) 증명의 본체!), 중·고등 좌표평면 도형의 대칭·회전(선수) ↔ 공통수학2 도형의 이동·함수의 합성, 진로선택 <em>인공지능 수학</em>(데이터 표현과 신경망 가중치 행렬), <em>고급 대수</em> 및 대학 <em>선형대수학</em>(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 교육과정은 <strong>공학 도구(스프레드시트 <code>MMULT</code>, 파이썬 NumPy, 지오지브라/알지오매스) 활용과 실생활·범교과(환경·기후·교통·경제) 탐구</strong>를 적극 장려합니다. 지필 평가에서는 반드시 \(2 \times 2\) 이하로 문항을 설계하되, 수행평가 1차시로 "우리 동네 지하철 노선 4~5개 역의 인접행렬을 작성하고 엑셀 <code>MMULT</code>로 \(A^2\)을 계산해 환승 허브 역 찾기" 프로젝트를 운영하면 성취기준 두 개를 가장 빛나게 달성할 수 있습니다.
+        </li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>공통수학1 · 4. 행렬 전체 총정리</strong><br>
+      ① <strong>뜻과 상등</strong>: 행렬은 가로줄(행) × 세로줄(열)의 구조화된 수 배열이며, \((i, j)\) 성분 \(a_{ij}\)로 주소를 지정한다. 두 행렬이 같으려면 <strong>같은 꼴 + 모든 대응 성분 일치</strong>가 필요하다.<br>
+      ② <strong>덧셈·뺄셈·실수배</strong>: 같은 꼴일 때 성분별로 계산하며, 영행렬 \(O\)와 함께 실수 다항식의 교환·결합·분배법칙을 100% 그대로 따른다.<br>
+      ③ <strong>행렬의 곱셈 (\(2 \times 2\) 이하 핵심)</strong>: \((m \times k)(k \times n) \to (m \times n)\)일 때 앞의 행과 뒤의 열의 내적으로 정의되며, 결합·분배법칙과 단위행렬 \(E\)의 성질(\(AE = EA = A\))은 성립하지만 <strong>교환법칙(\(AB \neq BA\)), 영인자 부재, 소거법칙이 모두 무너진다</strong>. \((A+B)^2 = A^2 + AB + BA + B^2\)과 거듭제곱 \(A^n\)의 귀납 패턴 탐구가 핵심이다. <em>(역행렬·케일리-해밀턴 정리는 2022 공통수학1 제외!)</em><br>
+      ④ <strong>실생활과 확장</strong>: 매출·단가 집계, 네트워크 인접행렬 \(A^2\)(길이 2 경로 수), 2차원 도형 변환을 관통하며, 대학 선형대수학과 현대 AI 텐서 연산으로 직결된다.
+    </div>
+  </article>
+</body>
+
+</html>

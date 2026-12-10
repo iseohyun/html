@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 공통수학1, 방정식과 부등식, 복소수, 허수단위, 켤레복소수, 음수의 제곱근, 이차방정식, 판별식, 근과 계수의 관계, 이차함수, 제한된 범위 최대 최소, 삼차방정식, 사차방정식, 복이차방정식, 상반방정식, 허근 오메가, 연립이차방정식, 절댓값 부등식, 이차부등식, 근의 분리, 2022 개정 교육과정, 2028 수능, iseohyun">
+  <meta keywords="고등수학, 공통수학1, 방정식과 부등식, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>2. 방정식과 부등식: 공통수학1 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 공통과목 · 공통수학1 · 2. 방정식과 부등식</span>
+      <ul>
+        <li><strong>교과 편제 및 성취기준</strong>: 고등학교 1학년 1학기 핵심 대단원 (<var>10공수1-02-01</var> ~ <var>10공수1-02-11</var>, 총 11개 성취기준).</li>
+        <li><strong>2028 수능 범위 및 개편 핵심 포인트</strong>: 2028학년도 수능 수학 영역의 직접 출제 과목은 <strong>대수 · 미적분Ⅰ · 확률과 통계</strong>이며, 공통수학1은 <strong>간접 출제 범위</strong>입니다. 그러나 수능 킬러·준킬러 문항을 푸는 <em>이차·고차방정식 해석, 차이함수(\(f-g\)) 식 작성, 제한된 범위 최대·최소(치환 변역), 이차부등식과 근의 분리</em>가 모두 이 단원에서 완성되므로 실질적인 고등 수학의 척추 역할을 합니다. 2022 개정 교육과정에서는 기존 2015 수학(상)의 2단원 체계를 계승하되, <strong>방정식·부등식과 함수(그래프)의 유기적 연결</strong> 및 공학 도구를 활용한 최대·최소 탐구를 한층 강조합니다.</li>
+        <li><strong>선수 단원 연계</strong>: <a href="/math/middle/3-1.html">중3-1 (제곱근과 실수 · 인수분해 · 이차방정식 · 이차함수)</a>의 실수 체계와 포물선 기초, 그리고 <a href="/math/high/common1/polynomial.html">공통수학1 · 1. 다항식</a>의 곱셈 공식·나머지정리·인수정리·조립제법을 그대로 계승하여 확장합니다.</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교 수학이 '실수(수직선)'라는 무대 위에서 일차·이차 방정식과 함수를 각각 따로 다루는 단계였다면, 고등학교 공통수학1의 <strong>2. 방정식과 부등식</strong>은 두 가지 거대한 도약을 동시에 완수하는 단원입니다.
+      첫째는 실수의 한계(\(x^2 = -1\)의 해 부재)를 돌파하여 <strong>복소수(\(\mathbb{C}\)) 체계</strong>로 수의 영토를 최종 완성하는 도약이고,
+      둘째는 <strong>방정식(교점) · 부등식(위/아래 영역) · 함수(그래프 개형)</strong>를 단 하나의 통합된 시선으로 꿰뚫어 보는 해석적 도약입니다.
+    </p>
+    <p>
+      이 단원을 단순한 공식 암기로 접근하면 \(a, b\)의 부호 조건 하나, 제한된 변역의 축 이동 하나, 경계 등호 하나에 무너지기 쉽습니다.
+      반대로 <strong>"방정식과 부등식은 결국 그래프의 언어"</strong>라는 대원칙과 <strong>"계수 조건·변역 조건을 놓치지 않는 엄밀성"</strong>을 체득하면,
+      내신 고난도 문항은 물론 고2·고3 대수(지수·로그·삼각방정식과 치환 최대·최소)와 미적분Ⅰ(다항함수 그래프와 접선·부등식 활용)까지 흔들림 없이 관통할 수 있습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 공통수학1 · 2. 방정식과 부등식 전체 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 · 원리</th>
+          <th>내신 심화 · 수능 간접 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 복소수와 이차방정식</strong></td>
+          <td><var>10공수1-02-01</var><br><var>10공수1-02-02</var><br><var>10공수1-02-03</var></td>
+          <td>허수단위 \(i\), 복소수 사칙연산·상등·켤레복소수, \(i\) 주기성, 음수의 제곱근, 판별식 \(D\), 근과 계수의 관계, 켤레근, 복소수 범위 인수분해</td>
+          <td>대수학의 기본정리, 실계수·유리계수 조건 판별, \(z^2\) 부호와 순허수 조건, \(\sqrt{a}\sqrt{b}=-\sqrt{ab}\)의 \(0\) 경계 함정</td>
+        </tr>
+        <tr>
+          <td><strong>2. 이차방정식과 이차함수</strong></td>
+          <td><var>10공수1-02-04</var><br><var>10공수1-02-05</var><br><var>10공수1-02-06</var></td>
+          <td>이차함수 그래프와 \(x\)축 위치 관계, 이차함수와 직선의 위치 관계(\(D&gt;0, D=0, D&lt;0\)), 제한된 범위에서의 최대·최소</td>
+          <td>차이함수 \(f(x)-g(x)=a(x-\alpha)^2\) 식 작성(미적분Ⅰ 접선 직결), 대칭축 이동 3경우 케이스 분류, 치환 변역(대수 지수·로그·삼각함수 최대·최소 직결)</td>
+        </tr>
+        <tr>
+          <td><strong>3. 여러 가지 방정식</strong></td>
+          <td><var>10공수1-02-07</var><br><var>10공수1-02-08</var></td>
+          <td>인수정리·조립제법을 이용한 삼차·사차방정식, 치환·복이차·상반방정식, 삼차 근과 계수, 허근 \(\omega\), 연립이차방정식</td>
+          <td>복이차방정식 실근 개수 판별, \(x^3=1\) vs \(x^3=-1\)의 \(\omega\) 주기성, 대칭형 연립방정식의 실근 조건 \(u^2-4v \ge 0\), 미적분Ⅰ 극값·교점 방정식</td>
+        </tr>
+        <tr>
+          <td><strong>4. 여러 가지 부등식</strong></td>
+          <td><var>10공수1-02-09</var><br><var>10공수1-02-10</var><br><var>10공수1-02-11</var></td>
+          <td>연립일차부등식, 절댓값 일차부등식(거리 직관 &amp; 구간 분할), 이차부등식과 이차함수 6가지 개형, 절대부등식, 연립이차부등식</td>
+          <td>최고차항 계수 \(k=0\) 함정, 정수 해 개수와 경계 등호 판정, <strong>이차방정식의 근의 분리(함숫값·판별식·대칭축 3조건)</strong>, 미적분Ⅰ 부등식 증명</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1. 복소수와 이차방정식 -->
+    <!-- ===================================================================== -->
+    <h1>복소수와 이차방정식</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수1-02-01</var> <var>10공수1-02-02</var> <var>10공수1-02-03</var></span>
+      <ul>
+        <li><strong>중3 제곱근과 실수</strong>: 실수의 제곱은 항상 \(0\) 이상(\(x^2 \ge 0\)), 따라서 실수 범위에서는 음수의 제곱근이 존재하지 않음. 근호의 성질 \(\sqrt{a^2} = |a|\) 및 분모의 유리화(합차 공식 \((a+b)(a-b)=a^2-b^2\)).</li>
+        <li><strong>중3 이차방정식</strong>: 완전제곱식을 통한 근의 공식 \(x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}\) 및 짝수 공식 \(x = \frac{-b' \pm \sqrt{b'^2-ac}}{a}\) 유도, 중근 조건 \(b^2 - 4ac = 0\).</li>
+        <li><strong>공통수학1 다항식</strong>: 곱셈 공식 변형(\(\alpha^2+\beta^2, \alpha^3+\beta^3, (\alpha-\beta)^2\)), 항등식의 계수비교법.</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교 3학년에서 \(x^2 = 2\)의 해를 구하기 위해 무리수(\(\pm\sqrt{2}\))를 도입하며 실수 체계를 완성했습니다.
+      그렇다면 방정식 <strong>\(x^2 = -1\)</strong>, 즉 <strong>\(x^2 + 1 = 0\)</strong>의 해는 어떻게 표현할까요?
+      임의의 실수는 제곱하면 항상 \(0\) 이상이므로 실수 안에는 제곱해서 \(-1\)이 되는 수가 존재하지 않습니다.
+      16세기 이탈리아 수학자 카르다노(Cardano)와 봄벨리(Bombelli)는 실근을 3개나 갖는 삼차방정식을 푸는 중간 과정에서조차 음수의 제곱근이 필연적으로 등장함을 발견했고, 이후 오일러(Euler)가 제곱하여 \(-1\)이 되는 새로운 수를 <strong>\(i\)</strong>(imaginary unit의 첫 글자)로 표기하면서 인류는 마침내 모든 다항방정식이 근을 갖는 완전한 수 체계인 <strong>복소수(Complex Numbers, \(\mathbb{C}\))</strong>에 도달했습니다.
+    </p>
+
+    <h2>허수단위 \(i\)와 복소수의 뜻 · 분류 · 상등</h2>
+
+    <div class="formula-box">
+      <strong>허수단위와 복소수의 정의</strong>
+      <ol>
+        <li><strong>허수단위 \(i\)</strong>: 제곱하여 \(-1\)이 되는 수를 \(i\)라 하고, \(\sqrt{-1}\)로 나타낸다.
+          $$ i^2 = -1, \qquad i = \sqrt{-1} $$
+        </li>
+        <li><strong>복소수(Complex Number)</strong>: 두 <strong>실수</strong> \(a, b\)에 대하여 \(a + bi\) 꼴로 나타내어지는 수를 <strong>복소수</strong>라 한다.
+          <ul>
+            <li><strong>\(a\)</strong>: 복소수 \(a + bi\)의 <strong>실수부분</strong> (Real part, \(\operatorname{Re}(z)\))</li>
+            <li><strong>\(b\)</strong>: 복소수 \(a + bi\)의 <strong>허수부분</strong> (Imaginary part, \(\operatorname{Im}(z)\)) — <em>\(bi\)가 아니라 <strong>실수 \(b\)</strong>만 말한다!</em></li>
+          </ul>
+        </li>
+        <li><strong>복소수의 분류</strong> (\(a, b\)는 실수):
+          <ul>
+            <li><strong>실수</strong>: \(b = 0\)인 복소수 (\(a + 0i = a\))</li>
+            <li><strong>허수</strong>: \(b \neq 0\)인 복소수 (실수가 아닌 복소수)
+              <ul>
+                <li><strong>순허수</strong>: \(a = 0\)이고 \(b \neq 0\)인 허수 (\(bi\) 꼴, 예: \(3i, -\sqrt{2}\,i\))</li>
+                <li><strong>순허수가 아닌 허수</strong>: \(a \neq 0\)이고 \(b \neq 0\)인 허수 (예: \(2 + 3i, -1 - i\))</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>복소수 첫 단추 치명적 함정 3가지!</strong>
+      <ol>
+        <li><strong>허수부분에 \(i\)를 붙이는 실수</strong>: 복소수 \(3 - 5i\)의 허수부분은 \(-5i\)가 아니라 <strong>\(-5\)</strong>이다! 실수부분과 허수부분은 <strong>둘 다 실수</strong>이다.</li>
+        <li><strong>\(0\)은 순허수가 아니라 실수!</strong>: \(0 = 0 + 0i\)는 \(b = 0\)이므로 순허수가 아닌 <strong>실수</strong>이다. 따라서 \(a + bi\)가 순허수일 조건은 \(a = 0\)만 적으면 틀리고 반드시 <strong>\(a = 0 \text{ 이고 } b \neq 0\)</strong>을 동시에 체크해야 한다!</li>
+        <li><strong>제곱의 부호와 순허수 판별 (시험 최빈출!)</strong>: 복소수 \(z = a + bi\) (\(a, b \in \mathbb{R}\))에 대하여 \(z^2 = (a^2 - b^2) + 2abi\)이므로:
+          <ul>
+            <li>\(z^2\)이 <strong>음의 실수</strong> (\(z^2 &lt; 0\)) \(\iff\) \(z\)는 <strong>순허수</strong> (\(a = 0, b \neq 0\))</li>
+            <li>\(z^2\)이 <strong>\(0\) 이상의 실수</strong> (\(z^2 \ge 0\)) \(\iff\) \(z\)는 <strong>실수</strong> (\(b = 0\))</li>
+            <li>\(z^2\)이 <strong>실수</strong> \(\iff\) \(2ab = 0 \iff a = 0 \text{ 또는 } b = 0 \iff\) \(z\)는 <strong>실수 또는 순허수</strong>!</li>
+            <li>\(z^2\)이 <strong>\(0\) 이하의 실수</strong> (\(z^2 \le 0\)) \(\iff\) \(z = 0 \text{ 또는 순허수}\) (\(a = 0\))!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 310" width="740" height="310" role="img" aria-label="복소수로의 수 체계 확장 계층도와 허수단위 i의 90도 회전 주기성">
+        <rect x="0" y="0" width="740" height="310" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1f2937">수 체계의 최종 완성(복소수 ℂ)과 허수단위 i의 기하적 회전 주기(주기 4)</text>
+
+        <!-- Left panel: Number system hierarchy -->
+        <rect x="18" y="42" width="444" height="252" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+        <text x="34" y="64" font-size="13" font-weight="700" fill="#1e3a8a">복소수 ℂ : a + bi  (a, b는 실수)</text>
+
+        <!-- Real numbers box -->
+        <rect x="32" y="76" width="234" height="204" rx="8" fill="#eff6ff" stroke="#2b6cb0" stroke-width="1.6" />
+        <text x="44" y="96" font-size="12.5" font-weight="700" fill="#1e40af">실수 ℝ  (b = 0, 수직선 완비)</text>
+
+        <!-- Rational numbers box -->
+        <rect x="44" y="106" width="136" height="162" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.3" />
+        <text x="54" y="124" font-size="11.5" font-weight="700" fill="#1d4ed8">유리수 ℚ (p/q 꼴)</text>
+
+        <!-- Integers box -->
+        <rect x="54" y="134" width="116" height="84" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.2" />
+        <text x="64" y="150" font-size="11" font-weight="700" fill="#1e3a8a">정수 ℤ</text>
+        <rect x="64" y="158" width="96" height="24" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1" />
+        <text x="112" y="174" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">자연수 ℕ (1, 2, 3…)</text>
+        <text x="112" y="198" font-size="10" text-anchor="middle" fill="#1e3a8a">0, 음의 정수 (-1, -2…)</text>
+        <text x="112" y="213" font-size="9.5" text-anchor="middle" fill="#334155">중1 확장</text>
+
+        <text x="112" y="236" font-size="10.5" text-anchor="middle" fill="#1e40af">정수가 아닌 유리수</text>
+        <text x="112" y="252" font-size="9.5" text-anchor="middle" fill="#334155">1/2, -0.7, 0.333…</text>
+
+        <!-- Irrational numbers box -->
+        <rect x="188" y="106" width="68" height="162" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3" />
+        <text x="222" y="132" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0369a1">무리수</text>
+        <text x="222" y="154" font-size="11" text-anchor="middle" fill="#0f172a">√2, -√5</text>
+        <text x="222" y="172" font-size="11" text-anchor="middle" fill="#0f172a">π, 1+√3</text>
+        <text x="222" y="200" font-size="9.5" text-anchor="middle" fill="#334155">비순환</text>
+        <text x="222" y="214" font-size="9.5" text-anchor="middle" fill="#334155">무한소수</text>
+        <text x="222" y="246" font-size="9.5" text-anchor="middle" fill="#0369a1">중3 확장</text>
+
+        <!-- Imaginary numbers box -->
+        <rect x="278" y="76" width="170" height="204" rx="8" fill="#fef2f2" stroke="#c53030" stroke-width="1.6" />
+        <text x="290" y="96" font-size="12.5" font-weight="700" fill="#991b1b">허수  (b ≠ 0, 대소 비교 ×)</text>
+
+        <rect x="290" y="110" width="146" height="72" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3" />
+        <text x="363" y="130" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">순허수 (a = 0, b ≠ 0)</text>
+        <text x="363" y="149" font-size="11" text-anchor="middle" fill="#1f2937">i, -3i, √5 i</text>
+        <text x="363" y="168" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">특징: z² &lt; 0 (음의 실수)</text>
+
+        <rect x="290" y="194" width="146" height="74" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.3" />
+        <text x="363" y="214" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9f1239">순허수가 아닌 허수</text>
+        <text x="363" y="232" font-size="10.5" text-anchor="middle" fill="#334155">(a ≠ 0, b ≠ 0)</text>
+        <text x="363" y="252" font-size="11" text-anchor="middle" fill="#1f2937">1 + i, 2 - 3i, (-1+√3i)/2</text>
+
+        <!-- Right panel: Geometric rotation of i -->
+        <rect x="478" y="42" width="244" height="252" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+        <text x="600" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1f2937">× i 의 기하적 의미: 반시계 90° 회전</text>
+
+        <!-- Axes centered at (600, 174), radius = 64 -->
+        <line x1="510" y1="174" x2="690" y2="174" stroke="#64748b" stroke-width="1.5" />
+        <line x1="600" y1="90" x2="600" y2="258" stroke="#64748b" stroke-width="1.5" />
+        <polygon points="690,174 682,170 682,178" fill="#64748b" />
+        <polygon points="600,90 596,98 604,98" fill="#64748b" />
+        <text x="682" y="164" font-size="10.5" font-weight="700" fill="#1e40af">실수축</text>
+        <text x="608" y="98" font-size="10.5" font-weight="700" fill="#b91c1c">허수축</text>
+
+        <!-- Unit circle -->
+        <circle cx="600" cy="174" r="62" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
+
+        <!-- Rotation arrows (counter-clockwise arcs) -->
+        <path d="M 656 152 A 62 62 0 0 0 622 118" fill="none" stroke="#2b6cb0" stroke-width="2" />
+        <polygon points="622,118 630,117 626,125" fill="#2b6cb0" />
+        <path d="M 578 118 A 62 62 0 0 0 544 152" fill="none" stroke="#c53030" stroke-width="2" />
+        <polygon points="544,152 544,143 551,147" fill="#c53030" />
+        <path d="M 544 196 A 62 62 0 0 0 578 230" fill="none" stroke="#2f855a" stroke-width="2" />
+        <polygon points="578,230 570,231 574,223" fill="#2f855a" />
+        <path d="M 622 230 A 62 62 0 0 0 656 196" fill="none" stroke="#6b46c1" stroke-width="2" />
+        <polygon points="656,196 656,205 649,201" fill="#653ba3" />
+
+        <!-- 4 points on circle -->
+        <circle cx="662" cy="174" r="5" fill="#2b6cb0" />
+        <text x="668" y="191" font-size="11.5" font-weight="700" fill="#1e40af">1 (i⁴)</text>
+
+        <circle cx="600" cy="112" r="5" fill="#c53030" />
+        <text x="608" y="114" font-size="11.5" font-weight="700" fill="#991b1b">i (i¹)</text>
+
+        <circle cx="538" cy="174" r="5" fill="#2f855a" />
+        <text x="530" y="191" font-size="11.5" font-weight="700" text-anchor="end" fill="#166534">-1 (i²)</text>
+
+        <circle cx="600" cy="236" r="5" fill="#6b46c1" />
+        <text x="608" y="246" font-size="11.5" font-weight="700" fill="#5b21b6">-i (i³)</text>
+
+        <text x="600" y="280" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">i + i² + i³ + i⁴ = 0 (4개마다 0)</text>
+      </svg>
+      <div class="caption">복소수 체계는 실수(수직선) 바깥에 허수축을 직교시켜 완성된다. 실수에 -1을 곱하면 180° 반전되듯, i를 곱하면 90° 회전하므로 두 번 곱하면 -1(180°), 네 번 곱하면 제자리 1(360°)이 된다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 증명 · 왜 허수에는 대소 관계(부등호)를 정의할 수 없는가?</strong>
+      <p>
+        실수는 어떤 두 수를 가져와도 \(a &lt; b\), \(a = b\), \(a &gt; b\) 중 하나가 성립하며, 양수끼리의 곱은 양수이고 부등식의 양변에 양수를 곱하면 부등호 방향이 유지되는 <strong>순서체(Ordered Field)</strong>입니다.
+        만약 복소수 전체에도 이와 같은 순서 관계가 존재한다고 가정하고 귀류법을 적용해 봅시다.
+      </p>
+      <ol>
+        <li>\(i \neq 0\)이므로 \(i &gt; 0\) 또는 \(i &lt; 0\) 중 하나여야 합니다.</li>
+        <li><strong>경우 ① \(i &gt; 0\)이라 가정</strong>: 양변에 양수 \(i\)를 곱하면 \(i^2 &gt; 0\), 즉 \(-1 &gt; 0\)이 되어 모순!</li>
+        <li><strong>경우 ② \(i &lt; 0\)이라 가정</strong>: 양변에 \(-1\)을 곱하면 \(-i &gt; 0\)입니다. 양수 \(-i\)를 제곱하면 \((-i)^2 = i^2 = -1 &gt; 0\)이 되어 역시 모순!</li>
+      </ol>
+      <p>
+        따라서 복소수(특히 허수)에는 실수처럼 사칙연산과 양립하는 대소 관계를 정의할 수 없습니다.
+        그러므로 문제에 <strong>"\(z &gt; 0\)"</strong>이나 <strong>"\(z_1 &lt; z_2\)"</strong>처럼 부등호가 쓰여 있다면, 별도 언급이 없어도 그 수들은 자동으로 <strong>실수</strong>임이 전제된 것입니다! \(\blacksquare\)
+      </p>
+    </div>
+
+    <div class="formula-box">
+      <strong>복소수가 서로 같을 조건 (복소수의 상등)</strong>
+      <strong>\(a, b, c, d\)가 실수</strong>일 때, 다음이 성립한다.
+      $$ a + bi = c + di \;\Longleftrightarrow\; a = c \;\text{이고}\; b = d $$
+      특히 \(c = 0, d = 0\)이면:
+      $$ a + bi = 0 \;\Longleftrightarrow\; a = 0 \;\text{이고}\; b = 0 $$
+    </div>
+
+    <div class="warn-box">
+      <strong>필수 점검! · '실수 \(a, b\)' 조건이 빠지면 복소수의 상등이 깨진다!</strong>
+      \(a + bi = 0\)에서 \(a = 0, b = 0\)이 되려면 반드시 <strong>\(a, b\)가 실수</strong>여야 합니다.
+      만약 \(a, b\)가 복소수(허수 허용)라면 \(a = i,\; b = -1\)일 때 \(a + bi = i + (-1)i = 0\)이지만 \(a \neq 0,\; b \neq 0\)입니다!
+      식을 정리할 때는 반드시 <strong>\((\text{실수 덩어리}) + (\text{실수 덩어리})i = 0\)</strong> 꼴로 실수부분과 허수부분을 완벽히 분리한 뒤 각각 \(= 0\)으로 놓아야 합니다.
+    </div>
+
+    <h2>복소수의 사칙연산, 켤레복소수의 성질, \(i\)의 주기성</h2>
+    <p>
+      복소수의 사칙연산은 허수단위 \(i\)를 문자처럼 취급하여 다항식 연산 규칙을 그대로 적용한 뒤, <strong>\(i^2 = -1\)</strong>이 나올 때마다 \(-1\)로 치환하여 \(a + bi\) 꼴로 정리하면 됩니다.
+      나눗셈에서는 중학교의 '분모의 유리화'와 완전히 똑같은 합차 공식 원리로 <strong>분모의 켤레복소수</strong>를 분모·분자에 곱해 분모를 실수로 바꿉니다(<strong>분모의 실수화</strong>).
+    </p>
+
+    <div class="formula-box">
+      <strong>복소수의 사칙연산과 켤레복소수 (\(a, b, c, d \in \mathbb{R}\))</strong>
+      <ul>
+        <li><strong>덧셈 · 뺄셈</strong>: \((a + bi) \pm (c + di) = (a \pm c) + (b \pm d)i\)</li>
+        <li><strong>곱셈</strong>: \((a + bi)(c + di) = (ac - bd) + (ad + bc)i\)</li>
+        <li><strong>켤레복소수</strong>: \(z = a + bi\)에 대하여 허수부분의 부호만 바꾼 수 <strong>\(\overline{z} = a - bi\)</strong></li>
+        <li><strong>나눗셈 (분모의 실수화)</strong>: \(c + di \neq 0\)일 때,
+          $$ \frac{a + bi}{c + di} = \frac{(a + bi)(c - di)}{(c + di)(c - di)} = \frac{(ac + bd) + (bc - ad)i}{c^2 + d^2} $$
+          <em>(핵심: \((c+di)(c-di) = c^2 - d^2 i^2 = \mathbf{c^2 + d^2}\)! 합차 공식이 <strong>제곱의 합</strong>으로 바뀐다!)</em>
+        </li>
+      </ul>
+    </div>
+
+    <div class="formula-box">
+      <strong>켤레복소수의 6대 핵심 성질 (임의의 복소수 \(z, z_1, z_2\)에 대하여)</strong>
+      <ol>
+        <li><strong>이중 켤레</strong>: \(\overline{\overline{z}} = z\)</li>
+        <li><strong>합과 곱은 항상 실수</strong>: \(z = a + bi\) (\(a, b \in \mathbb{R}\))이면 \(z + \overline{z} = 2a \in \mathbb{R}\), \(z \overline{z} = a^2 + b^2 \ge 0\) (특히 \(z\overline{z} = 0 \iff z = 0\))</li>
+        <li><strong>실수 판별 동치</strong>: \(\overline{z} = z \;\Longleftrightarrow\; z\text{는 실수}\)</li>
+        <li><strong>순허수 판별 동치</strong>: \(\overline{z} = -z \;\Longleftrightarrow\; z = 0 \text{ 또는 } z\text{는 순허수}\) <em>(단, \(z \neq 0\) 조건이 붙어야 순허수!)</em></li>
+        <li><strong>덧셈 · 뺄셈 분배</strong>: \(\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}, \qquad \overline{z_1 - z_2} = \overline{z_1} - \overline{z_2}\)</li>
+        <li><strong>곱셈 · 나눗셈 분배</strong>: \(\overline{z_1 z_2} = \overline{z_1}\,\overline{z_2}, \qquad \overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}\;\; (z_2 \neq 0)\)</li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 켤레복소수의 곱셈 분배 \(\overline{z_1 z_2} = \overline{z_1}\,\overline{z_2}\)</strong>
+      <p>
+        \(z_1 = a + bi\), \(z_2 = c + di\) (\(a, b, c, d \in \mathbb{R}\))라 하자.
+      </p>
+      <ul>
+        <li><strong>좌변</strong>: \(z_1 z_2 = (ac - bd) + (ad + bc)i\)이므로 허수부분의 부호를 바꾸면
+          $$ \overline{z_1 z_2} = (ac - bd) - (ad + bc)i $$
+        </li>
+        <li><strong>우변</strong>: \(\overline{z_1}\,\overline{z_2} = (a - bi)(c - di) = ac - adi - bci + bdi^2 = (ac - bd) - (ad + bc)i\)</li>
+      </ul>
+      <p>
+        좌변과 우변이 일치하므로 \(\overline{z_1 z_2} = \overline{z_1}\,\overline{z_2}\)가 성립한다.
+        이 성질을 반복 적용하면 자연수 \(n\)에 대하여 \(\overline{z^n} = (\overline{z})^n\)이고, 나아가 <strong>실수 계수 다항식 \(P(x)\)에 대하여 \(\overline{P(z)} = P(\overline{z})\)</strong>라는 강력한 정리(켤레근 정리의 핵심 근거!)가 즉시 도출된다. \(\blacksquare\)
+      </p>
+    </div>
+
+    <h3>\(i\)의 거듭제곱 주기성(주기 4)과 내신 필수 특수 복소수</h3>
+    <p>
+      \(i^1 = i,\; i^2 = -1,\; i^3 = -i,\; i^4 = 1\)이 무한히 순환합니다.
+      따라서 자연수 \(k\)에 대하여 지수를 \(4\)로 나눈 나머지만 확인하면 모든 거듭제곱을 즉시 구할 수 있으며, <strong>연속한 4개 거듭제곱의 합은 언제나 \(0\)</strong>입니다.
+    </p>
+    $$ i^{4k-3} = i, \quad i^{4k-2} = -1, \quad i^{4k-1} = -i, \quad i^{4k} = 1, \qquad i^n + i^{n+1} + i^{n+2} + i^{n+3} = 0 $$
+    <p>
+      역수 형태 역시 \(\frac{1}{i} = \frac{i}{i^2} = -i\)이므로 \(\frac{1}{i} + \frac{1}{i^2} + \frac{1}{i^3} + \frac{1}{i^4} = (-i) + (-1) + i + 1 = 0\)으로 동일한 4주기 소거 법칙이 작동합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>내신 · 모의고사 최빈출 특수 복소수의 거듭제곱 암기장 (속도 5배 단축!)</caption>
+      <thead>
+        <tr>
+          <th>복소수 \(z\)</th>
+          <th>가장 빠른 변형 핵심</th>
+          <th>주기(1이 되는 최소 지수)</th>
+          <th>실전 계산 요령</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(1 + i,\;\; 1 - i\)</strong></td>
+          <td>\((1 + i)^2 = 2i,\quad (1 - i)^2 = -2i\)</td>
+          <td>— (크기가 \(\sqrt{2}\)배씩 증가)</td>
+          <td>\((1+i)^{10} = \{(1+i)^2\}^5 = (2i)^5 = 32i\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\dfrac{1 + i}{1 - i},\;\; \dfrac{1 - i}{1 + i}\)</strong></td>
+          <td>\(\dfrac{1+i}{1-i} = \mathbf{i},\quad \dfrac{1-i}{1+i} = \mathbf{-i}\)</td>
+          <td><strong>4</strong> (\(z^4 = 1\))</td>
+          <td>분자 부호를 그대로 따라간다! (+이면 \(+i\), -이면 \(-i\))</td>
+        </tr>
+        <tr>
+          <td><strong>\(\dfrac{1 \pm i}{\sqrt{2}}\)</strong></td>
+          <td>\(z^2 = \pm i,\quad z^4 = -1\)</td>
+          <td><strong>8</strong> (\(z^8 = 1\))</td>
+          <td>제곱해서 \(\pm i\)로 떨어뜨린 뒤 4주기 적용!</td>
+        </tr>
+        <tr>
+          <td><strong>\(\dfrac{-1 \pm \sqrt{3}\,i}{2}\)</strong></td>
+          <td>\(z^2 + z + 1 = 0 \implies z^3 = 1\)</td>
+          <td><strong>3</strong> (\(z^3 = 1\))</td>
+          <td>\(2z + 1 = \pm\sqrt{3}\,i\) 양변 제곱 → 방정식 \(x^3 = 1\)의 허근 \(\omega\)!</td>
+        </tr>
+        <tr>
+          <td><strong>\(\dfrac{1 \pm \sqrt{3}\,i}{2}\)</strong></td>
+          <td>\(z^2 - z + 1 = 0 \implies z^3 = -1\)</td>
+          <td><strong>6</strong> (\(z^6 = 1\))</td>
+          <td>\(2z - 1 = \pm\sqrt{3}\,i\) 양변 제곱 → 방정식 \(x^3 = -1\)의 허근 \(\omega\)!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 주기성 결합 계산과 켤레복소수 인수분해 기법</strong>
+      <ol>
+        <li><strong>계산 문제</strong>: \(S = 1 + 2i + 3i^2 + 4i^3 + \cdots + 100i^{99}\)의 값을 구하시오.
+          <ul>
+            <li><strong>풀이</strong>: 계수가 1씩 증가할 때는 <strong>4개씩 묶어 규칙을 관찰</strong>한다.
+              $$ (1 + 2i - 3 - 4i) = -2 - 2i $$
+              다음 4개 항도 \((5i^4 + 6i^5 + 7i^6 + 8i^7) = 5 + 6i - 7 - 8i = -2 - 2i\)로 매 묶음이 동일하게 <strong>\(-2 - 2i\)</strong>가 된다!</li>
+            <li>총 \(100\)개 항은 \(4\)개씩 정확히 \(25\)묶음이므로:
+              $$ S = 25(-2 - 2i) = \mathbf{-50 - 50i} $$
+            </li>
+          </ul>
+        </li>
+        <li><strong>켤레복소수 식의 값</strong>: \(\alpha = 2 - 3i,\; \beta = 1 + 4i\)일 때, \(\alpha\overline{\alpha} + \alpha\overline{\beta} + \overline{\alpha}\beta + \beta\overline{\beta}\)의 값을 구하시오.
+          <ul>
+            <li><strong>잘못된 접근</strong>: 4개 항을 각각 전개하면 계산 실수 확률이 급증한다.</li>
+            <li><strong>최적 풀이</strong>: 공통인수로 먼저 인수분해한 뒤 켤레 성질을 적용한다!
+              $$ \alpha\overline{\alpha} + \alpha\overline{\beta} + \overline{\alpha}\beta + \beta\overline{\beta} = (\alpha + \beta)(\overline{\alpha} + \overline{\beta}) = (\alpha + \beta)\overline{(\alpha + \beta)} $$
+              여기서 \(\alpha + \beta = 3 + i\)이므로:
+              $$ (3 + i)(3 - i) = 3^2 + 1^2 = \mathbf{10} $$
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>음수의 제곱근과 성질 (\(\sqrt{a}\sqrt{b} = -\sqrt{ab}\) 조건 완벽 해부)</h2>
+    <p>
+      중학교 3학년에서는 근호 안이 양수일 때만 \(\sqrt{a}\sqrt{b} = \sqrt{ab}\)와 \(\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}\)를 사용했습니다.
+      이제 복소수 범위로 넘어와 근호 안에 음수가 들어가면, <strong>특정 부호 조합에서 근호 앞에 마이너스(\(-\))가 튀어나오는 현상</strong>이 벌어집니다.
+      내신 시험에서 가장 높은 오답률을 기록하는 핵심 영역입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>음수의 제곱근 정의 및 곱셈 · 나눗셈 공식</strong>
+      <ol>
+        <li><strong>음수의 제곱근</strong>: \(a &gt; 0\)일 때,
+          $$ \sqrt{-a} = \sqrt{a}\,i, \qquad (-a)\text{의 제곱근} = \pm\sqrt{a}\,i $$
+        </li>
+        <li><strong>곱셈에서 마이너스가 생기는 유일한 부호 조합</strong>:
+          $$ a &lt; 0 \;\text{이고}\; b &lt; 0 \;\Longrightarrow\; \sqrt{a}\sqrt{b} = -\sqrt{ab} $$
+          <strong>역방향 (필요충분조건 — \(0\) 경계 포함 주의!)</strong>:
+          <ul>
+            <li>\(a \neq 0, b \neq 0\)인 실수일 때: \(\sqrt{a}\sqrt{b} = -\sqrt{ab} \;\Longleftrightarrow\; \mathbf{a &lt; 0 \;\text{이고}\; b &lt; 0}\)</li>
+            <li>일반 실수 \(a, b\)일 때: \(\sqrt{a}\sqrt{b} = -\sqrt{ab} \;\Longleftrightarrow\; \mathbf{(a &lt; 0 \;\text{이고}\; b &lt; 0) \;\text{또는}\; a = 0 \;\text{또는}\; b = 0}\)</li>
+          </ul>
+        </li>
+        <li><strong>나눗셈에서 마이너스가 생기는 유일한 부호 조합</strong>:
+          $$ a &gt; 0 \;\text{이고}\; b &lt; 0 \;\Longrightarrow\; \frac{\sqrt{a}}{\sqrt{b}} = -\sqrt{\frac{a}{b}} $$
+          <strong>역방향 (필요충분조건 — \(0\) 경계 포함 주의!)</strong>:
+          <ul>
+            <li>\(a \neq 0, b \neq 0\)인 실수일 때: \(\dfrac{\sqrt{a}}{\sqrt{b}} = -\sqrt{\dfrac{a}{b}} \;\Longleftrightarrow\; \mathbf{a &gt; 0 \;\text{이고}\; b &lt; 0}\)</li>
+            <li>일반 실수 \(a, b\) (\(b \neq 0\))일 때: \(\dfrac{\sqrt{a}}{\sqrt{b}} = -\sqrt{\dfrac{a}{b}} \;\Longleftrightarrow\; \mathbf{(a &gt; 0 \;\text{이고}\; b &lt; 0) \;\text{또는}\; a = 0}\)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 왜 곱셈은 '둘 다 음수', 나눗셈은 '분자 양수 · 분모 음수'에서만 마이너스가 튀어나오는가?</strong>
+      <ol>
+        <li><strong>\(a &lt; 0, b &lt; 0\)일 때 곱셈</strong>: \(a = -p,\; b = -q\) (\(p &gt; 0, q &gt; 0\))로 놓으면 \(ab = pq &gt; 0\)이다.
+          $$ \sqrt{a}\sqrt{b} = \sqrt{-p}\sqrt{-q} = (\sqrt{p}\,i)(\sqrt{q}\,i) = \sqrt{pq}\,i^2 = -\sqrt{pq} = -\sqrt{ab} $$
+        </li>
+        <li><strong>\(a &gt; 0, b &lt; 0\)일 때 나눗셈</strong>: \(b = -q\) (\(a &gt; 0, q &gt; 0\))로 놓으면 \(\frac{a}{b} = -\frac{a}{q} &lt; 0\)이므로 \(\sqrt{\frac{a}{b}} = \sqrt{-\frac{a}{q}} = \sqrt{\frac{a}{q}}\,i\)이다. 한편 분모를 실수화하면:
+          $$ \frac{\sqrt{a}}{\sqrt{b}} = \frac{\sqrt{a}}{\sqrt{q}\,i} = \frac{\sqrt{a}\cdot i}{\sqrt{q}\,i^2} = -\sqrt{\frac{a}{q}}\,i = -\sqrt{-\frac{a}{q}} = -\sqrt{\frac{a}{b}} $$
+        </li>
+        <li><strong>그렇다면 \(a &lt; 0, b &lt; 0\)일 때 나눗셈은 왜 마이너스가 안 생기는가?</strong>
+          \(a = -p,\; b = -q\) (\(p, q &gt; 0\))이면 \(\frac{\sqrt{a}}{\sqrt{b}} = \frac{\sqrt{p}\,i}{\sqrt{q}\,i} = \sqrt{\frac{p}{q}} = \sqrt{\frac{-p}{-q}} = +\sqrt{\frac{a}{b}}\)로 분자·분모의 \(i\)가 깔끔히 약분되기 때문이다! \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>실수 \(a, b\)의 부호 4가지 조합별 \(\sqrt{a}\sqrt{b}\)와 \(\dfrac{\sqrt{a}}{\sqrt{b}}\) 완벽 대조표 (\(a \neq 0, b \neq 0\))</caption>
+      <thead>
+        <tr>
+          <th>부호 조합 \((a, b)\)</th>
+          <th>\(\sqrt{a}\sqrt{b}\) 결과</th>
+          <th>구체적 숫자 검증</th>
+          <th>\(\dfrac{\sqrt{a}}{\sqrt{b}}\) 결과</th>
+          <th>구체적 숫자 검증</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(a &gt; 0,\; b &gt; 0\)</strong></td>
+          <td>\(+\sqrt{ab}\)</td>
+          <td>\(\sqrt{2}\sqrt{3} = \sqrt{6}\)</td>
+          <td>\(+\sqrt{\frac{a}{b}}\)</td>
+          <td>\(\frac{\sqrt{6}}{\sqrt{2}} = \sqrt{3}\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(a &gt; 0,\; b &lt; 0\)</strong></td>
+          <td>\(+\sqrt{ab}\)</td>
+          <td>\(\sqrt{2}\sqrt{-3} = \sqrt{6}i = \sqrt{-6}\)</td>
+          <td><strong>\(-\sqrt{\frac{a}{b}}\) ★</strong></td>
+          <td>\(\frac{\sqrt{6}}{\sqrt{-2}} = \frac{\sqrt{6}}{\sqrt{2}i} = -\sqrt{3}i = -\sqrt{-3}\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(a &lt; 0,\; b &gt; 0\)</strong></td>
+          <td>\(+\sqrt{ab}\)</td>
+          <td>\(\sqrt{-2}\sqrt{3} = \sqrt{6}i = \sqrt{-6}\)</td>
+          <td>\(+\sqrt{\frac{a}{b}}\)</td>
+          <td>\(\frac{\sqrt{-6}}{\sqrt{2}} = \frac{\sqrt{6}i}{\sqrt{2}} = \sqrt{3}i = \sqrt{-3}\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(a &lt; 0,\; b &lt; 0\)</strong></td>
+          <td><strong>\(-\sqrt{ab}\) ★</strong></td>
+          <td>\(\sqrt{-2}\sqrt{-3} = (\sqrt{2}i)(\sqrt{3}i) = -\sqrt{6}\)</td>
+          <td>\(+\sqrt{\frac{a}{b}}\)</td>
+          <td>\(\frac{\sqrt{-6}}{\sqrt{-2}} = \frac{\sqrt{6}i}{\sqrt{2}i} = \sqrt{3}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>실전 계산 절대 안전수칙 &amp; \(0\) 경계 함정 경보!</strong>
+      <ul>
+        <li><strong>숫자 계산할 때는 절대 공식을 쓰지 말고 먼저 \(i\)를 꺼내라!</strong> \(\sqrt{-2}\sqrt{-8} + \frac{\sqrt{12}}{\sqrt{-3}}\) 같은 계산은 먼저 \(\sqrt{2}i \cdot \sqrt{8}i + \frac{\sqrt{12}}{\sqrt{3}i} = 4i^2 + \frac{2}{i} = -4 - 2i\)처럼 <strong>모든 \(\sqrt{-p}\)를 \(\sqrt{p}\,i\)로 고친 뒤 계산</strong>하면 부호 실수가 0%가 됩니다.</li>
+        <li><strong>\(0\) 포함 경계 함정</strong>: "실수 \(x\)에 대하여 \(\sqrt{x-1}\sqrt{x-5} = -\sqrt{(x-1)(x-5)}\)를 만족시키는 <strong>정수 \(x\)의 개수</strong>"를 물을 때, \(x-1 &lt; 0\)이고 \(x-5 &lt; 0\) (\(x &lt; 1\))만 쓰면 \(x = 1\)과 \(x = 5\)를 놓쳐 오답이 됩니다! (실제로 \(x=5\)를 대입하면 \(\sqrt{4}\cdot 0 = -\sqrt{0} \implies 0 = 0\)으로 참!) 반대로 "0이 아닌 실수"라는 단서가 있으면 \(0\)을 제외해야 하므로 <strong>문제의 '0이 아닌' 문구 유무를 형광펜으로 반드시 체크</strong>하세요!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 음수의 제곱근 조건과 절댓값 \(\sqrt{A^2} = |A|\) 통합 문항</strong>
+      <p>\(0\)이 아닌 두 실수 \(a, b\)에 대하여 \(\sqrt{a}\sqrt{b} = -\sqrt{ab}\)이고, \(0\)이 아닌 실수 \(c\)에 대하여 \(\dfrac{\sqrt{c}}{\sqrt{a}} = -\sqrt{\dfrac{c}{a}}\)가 성립할 때, 다음 식을 간단히 하시오.</p>
+      $$ \sqrt{(a + b)^2} - |c - a| + \sqrt{(b - c)^2} $$
+      <ol>
+        <li><strong>부호 확정</strong>:
+          <ul>
+            <li>\(\sqrt{a}\sqrt{b} = -\sqrt{ab}\) (\(a, b \neq 0\)) \(\implies\) <strong>\(a &lt; 0,\; b &lt; 0\)</strong>.</li>
+            <li>\(\dfrac{\sqrt{c}}{\sqrt{a}} = -\sqrt{\dfrac{c}{a}}\) (\(c, a \neq 0\)) \(\implies\) 분자 \(c &gt; 0\), 분모 \(a &lt; 0\) \(\implies\) <strong>\(c &gt; 0\)</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>절댓값 변환 및 내부 부호 판정</strong>:
+          \(\sqrt{A^2} = |A|\)이므로 식은 \(|a + b| - |c - a| + |b - c|\)이다.
+          <ul>
+            <li>\(a + b = (\text{음수}) + (\text{음수}) &lt; 0 \implies |a + b| = -(a + b) = -a - b\)</li>
+            <li>\(c - a = (\text{양수}) - (\text{음수}) &gt; 0 \implies |c - a| = c - a\)</li>
+            <li>\(b - c = (\text{음수}) - (\text{양수}) &lt; 0 \implies |b - c| = -(b - c) = -b + c\)</li>
+          </ul>
+        </li>
+        <li><strong>최종 정리</strong>:
+          $$ (-a - b) - (c - a) + (-b + c) = -a - b - c + a - b + c = \mathbf{-2b} $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 복소수의 도입, i의 주기성, 음수의 제곱근 함정 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "중3 때 '\(x^2 = -1\)은 해가 없다'고 배웠는데, 오늘 왜 갑자기 \(i\)라는 '상상의 수'를 억지로 만들어 낼까요? 수학자들은 심심해서 없는 수를 지어냈을까요?" (역사적 필연성 — 카르다노의 삼차방정식에서 실근 3개를 구하는 중간 다리에 허수가 출현한 일화와 전기공학·양자역학 응용 소개)
+          ② "복소수 \(3 - 2i\)의 허수부분은 \(-2i\)일까요, \(-2\)일까요? 그리고 \(0\)은 순허수일까요, 실수일까요?" (정의의 경계 정밀 점검)
+          ③ "\(\sqrt{-2}\times\sqrt{-3}\)을 계산할 때 \(\sqrt{(-2)(-3)} = \sqrt{6}\)이라고 하면 왜 틀릴까요?" (중3 규칙의 적용 전제 '양수 조건' 흔들기)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>'\(z^2 &lt; 0\)'과 '\(z^2 \le 0\)' 및 '\(z^2\)이 실수' 조건 혼동</strong>: "\(z\)가 순허수"를 \(a=0\)만 쓰고 \(b \neq 0\)을 빼먹어 오답이 속출한다. 판서 시 \(z = a + bi\) 옆에 <strong>\(z^2 = (a^2 - b^2) + 2abi\)</strong>를 직접 전개해 두고, 허수부분 \(2ab = 0\)이 깨지는 3가지 갈래(\(a=0, b\neq 0\) 순허수 / \(b=0, a\neq 0\) 0 아닌 실수 / \(a=b=0\) 숫자 0)를 3칸 표로 못 박아 준다.
+          ② <strong>\(i\)가 허수라는 이유로 \(i &gt; 0\)이나 \(2 + 3i &gt; 1 + 2i\)처럼 대소를 비교함</strong>: "실수부분과 허수부분이 둘 다 크니 더 크지 않나요?"라는 직관적 질문이 꼭 나온다. 본문의 귀류법(\(i &gt; 0 \Rightarrow -1 &gt; 0\) 모순)을 30초 만에 칠판에 보여 주고, 좌표평면의 점 \((2, 3)\)과 \((1, 5)\) 중 어느 점이 '더 크다'고 말할 수 없는 것과 같음을 비유하면 단번에 납득한다.
+          ③ <strong>\(\sqrt{a}\sqrt{b} = -\sqrt{ab}\)에서 \(0\)을 누락하거나 나눗셈 부호를 반대로 외움</strong>: "분모에 \(i\)가 들어가 실수화할 때 \(i^2 = -1\)이 터지니까, <strong>분모가 음수(\(b &lt; 0\))이고 분자는 양수(\(a &gt; 0\))</strong>일 때만 마이너스가 생긴다!"라고 원인을 연결해 주면 암기가 아니라 이해로 굳어진다. 또한 '\(0\)이 아닌' 조건 유무를 매 문제 밑줄 치는 습관을 들인다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 수 체계 확장 4단계 타임라인</strong>(자연수 → 뺄셈으로 정수 → 나눗셈으로 유리수 → \(x^2=2\)로 실수 → \(x^2=-1\)로 복소수) → <strong>② 본문 SVG의 90° 회전 직관</strong>("실수에 \(-1\)을 곱하면 \(180^\circ\) 뒤집힌다. 그렇다면 두 번 곱해서 \(180^\circ\)가 되게 하는 연산은 무엇일까? 바로 <strong>\(90^\circ\) 회전</strong>! 그래서 실수축에 수직인 허수축이 생긴다!") → <strong>③ 특수 복소수 4인방 속도 시연</strong>(\((1+i)^2 = 2i\), \(\frac{1+i}{1-i} = i\) 등을 직접 1회 유도 후 암기장 정리) → <strong>④ 음수의 제곱근 2×2 부호 표 완성</strong>.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3 '제곱근과 실수'(근호 연산, \(\sqrt{a^2}=|a|\))와 직결되며, 바로 뒤의 '이차방정식의 허근·켤레근', '삼차방정식의 허근 \(\omega\)'로 즉각 연결된다. 공학·대학 과정에서는 오일러 공식 \(e^{i\theta} = \cos\theta + i\sin\theta\), 교류 회로 임피던스, 푸리에 변환의 언어로 확장됨을 1분간 소개하면 학습 동기가 크게 올라간다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          복소평면(가우스 평면)은 2022 개정 교육과정 정식 평가 요소는 아니지만, \(i\)의 4주기와 \(\omega\)의 3주기·6주기를 직관적으로 이해시키는 교사의 시각 보조 도구로 활용하면 효과가 매우 크다(단, 시험에 복소평면 좌표 표기를 직접 출제하지는 말 것). 지필평가에서는 단순 사칙연산보다 '\(z^2\)이 음의 실수가 되도록 하는 미지수 \(x\) 결정' 및 '\(\sqrt{a}\sqrt{b}=-\sqrt{ab}\)와 \(\sqrt{(a-b)^2}=|a-b|\)의 융합 문항'이 핵심 변별 문항이다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>이차방정식의 판별식, 근과 계수의 관계, 켤레근, 복소수 범위 인수분해</h2>
+    <p>
+      중학교 3학년에서는 이차방정식 \(ax^2 + bx + c = 0\) (\(a, b, c \in \mathbb{R},\; a \neq 0\))에서 \(b^2 - 4ac &lt; 0\)이면 '해가 없다'고 결론지었습니다.
+      하지만 복소수 체계에서는 음수의 제곱근을 허수로 표현할 수 있으므로, <strong>모든 이차방정식은 복소수 범위에서 반드시 두 개의 근(중근은 중복된 2개로 셈)</strong>을 갖습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>이차방정식의 판별식 \(D\) (\(a, b, c\)는 실수, \(a \neq 0\))</strong>
+      근의 공식 \(x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}\)에서 근호 안의 식 <strong>\(D = b^2 - 4ac\)</strong> (일차항 계수가 짝수 \(b = 2b'\)이면 <strong>\(\dfrac{D}{4} = b'^2 - ac\)</strong>)의 부호에 따라 근의 종류가 결정된다.
+      <ul>
+        <li><strong>\(D &gt; 0\)</strong> \(\iff\) 서로 다른 두 <strong>실근</strong></li>
+        <li><strong>\(D = 0\)</strong> \(\iff\) 서로 같은 두 <strong>실근 (중근)</strong> \(\iff\) 좌변이 완전제곱식 \(a(x-\alpha)^2 = 0\)</li>
+        <li><strong>\(D &lt; 0\)</strong> \(\iff\) 서로 다른 두 <strong>허근</strong> (서로 켤레복소수!)</li>
+        <li><strong>실근을 가질 조건</strong> \(\iff\) <strong>\(D \ge 0\)</strong> <em>('서로 다른' 말이 없으면 반드시 \(D = 0\) 포함!)</em></li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>최고난도 함정 · 판별식 \(D &gt; 0,\; D &lt; 0\)은 반드시 '실수 계수'일 때만 사용 가능!</strong>
+      <ul>
+        <li>계수에 허수가 섞여 있으면 판별식 \(D\) 자체가 허수가 되어 \(D &gt; 0\)이나 \(D &lt; 0\)이라는 부등호 자체를 쓸 수 없습니다!</li>
+        <li>예시 반례: 방정식 \(x^2 - (1 + i)x + i = (x - 1)(x - i) = 0\)은 실근 \(1\)과 허근 \(i\)를 하나씩 갖는데, \(D = (1+i)^2 - 4i = -2i\)로 부호 판정이 불가능합니다.</li>
+        <li>또한 \(x^2 - 2ix - 1 = (x - i)^2 = 0\)처럼 <strong>허수 계수일 때는 \(D = (-2i)^2 - 4(-1) = 0\)이더라도 중근이 실근이 아니라 '허수 중근 \(x = i\)'</strong>이 됩니다! (즉, 복소계수에서도 '\(D = 0 \iff \text{중근}\)' 자체는 성립하지만 '실근/허근 판정'은 오직 실계수에서만 성립합니다.)</li>
+        <li><strong>실근을 갖는 허계수 방정식 풀이법</strong>: 판별식을 쓰지 말고 <strong>실근 \(x = \alpha\)를 직접 대입한 뒤 복소수의 상등 \((\text{실수부}) + (\text{허수부})i = 0\)</strong>으로 연립하여 풉니다!</li>
+      </ul>
+    </div>
+
+    <h3>이차방정식의 근과 계수의 관계 &amp; 복소수 범위에서의 인수분해</h3>
+    <div class="formula-box">
+      <strong>이차방정식의 근과 계수의 관계 및 두 근을 이용한 식 작성</strong>
+      이차방정식 \(ax^2 + bx + c = 0\) (\(a \neq 0\), 계수는 복소수여도 성립!)의 두 근을 \(\alpha, \beta\)라 하면:
+      <ol>
+        <li><strong>근과 계수의 관계</strong>:
+          $$ \alpha + \beta = -\frac{b}{a}, \qquad \alpha\beta = \frac{c}{a} $$
+          <em>(보너스: 실계수이고 실근일 때 두 근의 차 \(|\alpha - \beta| = \sqrt{(\alpha+\beta)^2 - 4\alpha\beta} = \dfrac{\sqrt{D}}{|a|}\))</em>
+        </li>
+        <li><strong>복소수 범위에서의 이차식 인수분해</strong>:
+          $$ ax^2 + bx + c = a(x - \alpha)(x - \beta) $$
+          <em>(주의: 맨 앞의 최고차항 계수 <strong>\(a\)</strong>를 절대 빠뜨리지 말 것!)</em>
+        </li>
+        <li><strong>두 수 \(\alpha, \beta\)를 근으로 하고 \(x^2\)의 계수가 \(a\)인 이차방정식</strong>:
+          $$ a\{x^2 - (\alpha + \beta)x + \alpha\beta\} = 0 $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 · 근과 계수의 관계와 복소수 범위 인수분해 (항등식 관점)</strong>
+      <p>
+        이차방정식 \(ax^2 + bx + c = 0\) (\(a \neq 0\))의 두 근이 \(\alpha, \beta\)이면 인수정리에 의해 \(ax^2 + bx + c\)는 \((x - \alpha)\)와 \((x - \beta)\)를 인수로 가지므로, 최고차항 계수를 맞추면 다음 항등식이 성립한다.
+      </p>
+      $$ ax^2 + bx + c = a(x - \alpha)(x - \beta) = ax^2 - a(\alpha + \beta)x + a\alpha\beta $$
+      <p>
+        양변의 동류항 계수를 비교하면 \(b = -a(\alpha + \beta)\)이고 \(c = a\alpha\beta\)이므로, \(a \neq 0\)으로 양변을 나누어 \(\alpha + \beta = -\frac{b}{a}\), \(\alpha\beta = \frac{c}{a}\)를 얻는다. (근의 공식의 두 근을 직접 더하고 곱해도 동일하게 유도된다.) \(\blacksquare\)
+      </p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>수 체계 확장 단계별 이차식 인수분해 비교 (예: \(2x^2 - 4x + 6\) vs \(x^2 - 2x - 1\))</caption>
+      <thead>
+        <tr>
+          <th>인수분해 범위</th>
+          <th>\(x^2 - 2x - 1\)</th>
+          <th>\(x^2 - 2x + 5\)</th>
+          <th>\(2x^2 - 4x + 6\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>유리수 범위</strong></td>
+          <td>인수분해 불가</td>
+          <td>인수분해 불가</td>
+          <td>\(2(x^2 - 2x + 3)\)</td>
+        </tr>
+        <tr>
+          <td><strong>실수 범위</strong></td>
+          <td>\((x - 1 - \sqrt{2})(x - 1 + \sqrt{2})\)</td>
+          <td>인수분해 불가 (\(D &lt; 0\))</td>
+          <td>\(2(x^2 - 2x + 3)\) (\(D &lt; 0\))</td>
+        </tr>
+        <tr>
+          <td><strong>복소수 범위</strong></td>
+          <td>\((x - 1 - \sqrt{2})(x - 1 + \sqrt{2})\)</td>
+          <td>\((x - 1 - 2i)(x - 1 + 2i)\)</td>
+          <td><strong>\(2\)</strong>\((x - 1 - \sqrt{2}i)(x - 1 + \sqrt{2}i)\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>이차방정식의 켤레근 성질 — '계수 조건'이 생명을 가른다!</h3>
+    <div class="formula-box">
+      <strong>이차방정식의 켤레근 정리</strong>
+      이차방정식 \(ax^2 + bx + c = 0\) (\(a \neq 0\))에서:
+      <ol>
+        <li><strong>무리수 켤레근</strong>: <strong>\(a, b, c\)가 유리수</strong>이고, \(p, q\)가 유리수, \(\sqrt{m}\)이 무리수(\(q \neq 0\))일 때,
+          $$ p + q\sqrt{m}\text{이 한 근이면 } \;\Longrightarrow\; p - q\sqrt{m}\text{도 다른 한 근이다!} $$
+        </li>
+        <li><strong>허수 켤레근</strong>: <strong>\(a, b, c\)가 실수</strong>이고, \(p, q\)가 실수(\(q \neq 0\))일 때,
+          $$ p + qi\text{가 한 근이면 } \;\Longrightarrow\; p - qi\text{도 다른 한 근이다!} $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 실계수 방정식의 허수 켤레근 정리</strong>
+      <p>
+        \(a, b, c \in \mathbb{R}\)이고 복소수 \(z = p + qi\)가 \(az^2 + bz + c = 0\)의 근이라 하자. 양변에 켤레복소수를 취하고 켤레복소수의 사칙연산 분배 법칙과 실수의 켤레 성질(\(\overline{a}=a, \overline{b}=b, \overline{c}=c, \overline{0}=0\))을 적용하면:
+      </p>
+      $$ \overline{az^2 + bz + c} = \overline{0} \;\implies\; \overline{a}\,(\overline{z})^2 + \overline{b}\,\overline{z} + \overline{c} = 0 \;\implies\; a(\overline{z})^2 + b\overline{z} + c = 0 $$
+      <p>
+        따라서 \(\overline{z} = p - qi\) 역시 주어진 방정식의 근이다. (이 증명은 이차뿐 아니라 삼차·사차·임의의 \(n\)차 실계수 다항방정식에도 그대로 통한다!) \(\blacksquare\)
+      </p>
+    </div>
+
+    <div class="warn-box">
+      <strong>계수 조건 누락 시 치명적 반례!</strong>
+      <ul>
+        <li>\(a, b, c\)가 <strong>실수</strong>라고만 주어졌는데 한 근이 \(1 + \sqrt{2}\)라고 해서 다른 근이 \(1 - \sqrt{2}\)라 단정하면 <strong>틀린다!</strong>
+          <br>반례: \((x - 1 - \sqrt{2})(x - 1) = x^2 - (2 + \sqrt{2})x + (1 + \sqrt{2}) = 0\)은 실수 계수이지만 두 근이 \(1+\sqrt{2}\)와 \(1\)이다! (유리수 계수 조건 필수!)</li>
+        <li>\(a, b, c\)가 <strong>복소수</strong>(허수 허용)이면 한 근이 \(1 + i\)여도 다른 근이 \(1 - i\)가 아닐 수 있다!
+          <br>반례: \((x - 1 - i)(x - 2) = x^2 - (3 + i)x + (2 + 2i) = 0\).</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 판별식 · 근과 계수 · 켤레근 · \(f(\alpha)=0\) 구조 활용 통합</strong>
+      <ol>
+        <li><strong>항등식과 중근 조건</strong>: 이차방정식 \(x^2 - 2(k + a)x + k^2 + a^2 + b - 2 = 0\)이 <strong>실수 \(k\)의 값에 관계없이 항상 중근</strong>을 가질 때, 실수 \(a, b\)의 값을 구하시오.
+          <ul>
+            <li><strong>1단계 (중근 조건)</strong>: 짝수 판별식 \(\frac{D}{4} = (k + a)^2 - (k^2 + a^2 + b - 2) = 0\)
+              $$ k^2 + 2ak + a^2 - k^2 - a^2 - b + 2 = 0 \implies 2ak + (2 - b) = 0 $$
+            </li>
+            <li><strong>2단계 (\(k\)에 대한 항등식)</strong>: 모든 실수 \(k\)에 대해 성립해야 하므로 \(2a = 0\)이고 \(2 - b = 0\).
+              따라서 <strong>\(a = 0,\; b = 2\)</strong>! <em>(주의: 순서가 바뀌어 항등식을 먼저 적용하면 오답!)</em></li>
+          </ul>
+        </li>
+        <li><strong>근의 대칭성 활용</strong>: 이차방정식 \(f(x) = 0\)의 두 근 \(\alpha, \beta\)가 \(\alpha + \beta = 5,\; \alpha\beta = 3\)을 만족시킬 때, 이차방정식 \(f(2x - 1) = 0\)의 두 근의 합과 곱을 구하시오.
+          <ul>
+            <li><strong>풀이</strong>: \(f(\text{네모}) = 0\)을 만족시키는 네모의 값이 \(\alpha, \beta\)이므로:
+              $$ 2x_1 - 1 = \alpha \implies x_1 = \frac{\alpha + 1}{2}, \qquad 2x_2 - 1 = \beta \implies x_2 = \frac{\beta + 1}{2} $$
+            </li>
+            <li>두 근의 합: \(x_1 + x_2 = \dfrac{\alpha + \beta + 2}{2} = \dfrac{5 + 2}{2} = \mathbf{\dfrac{7}{2}}\).</li>
+            <li>두 근의 곱: \(x_1 x_2 = \dfrac{(\alpha + 1)(\beta + 1)}{4} = \dfrac{\alpha\beta + (\alpha + \beta) + 1}{4} = \dfrac{3 + 5 + 1}{4} = \mathbf{\dfrac{9}{4}}\).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 판별식 적용 조건, 근과 계수의 관계, 켤레근 계수 함정 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "이차방정식 \(x^2 + 2x + 5 = 0\)의 판별식 \(D/4 = 1 - 5 = -4 &lt; 0\)입니다. 중3 시험지에는 '해가 없다'고 써서 맞았는데, 고1 시험지에 똑같이 쓰면 왜 틀릴까요?" (수 범위 전제의 전환 명시)
+          ② "방정식 \(x^2 - 2ix - 1 = 0\)의 판별식 \(D/4 = (-i)^2 - (-1) = 0\)입니다. 그러면 이 방정식은 실수 중근을 가질까요?" (판별식의 '실계수 전제' 깨우기)
+          ③ "한 근이 \(1 + \sqrt{3}\)이면 다른 한 근이 무조건 \(1 - \sqrt{3}\)일까요? 반례를 직접 만들어 볼 수 있을까요?" (켤레근 정리의 계수 조건 탐구)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>복소수 범위 인수분해에서 최고차항 계수 \(a\) 누락</strong>: \(2x^2 - 2x + 1\)의 근 \(\frac{1 \pm i}{2}\)를 구해 놓고 \((x - \frac{1+i}{2})(x - \frac{1-i}{2})\)로 적어 틀린다. 처방으로 인수분해 직후 <strong>"맨 앞 \(x^2\) 항만 눈으로 전개해 원래 식 \(2x^2\)과 일치하는지 1초 검산"</strong> 루틴을 습관화시킨다.
+          ② <strong>'실수 \(k\)에 관계없이 항상 중근'에서 \(k\)로 먼저 정리하는 오류</strong>: 문제의 문장 어순을 거꾸로 해석해 \(k\)에 대한 항등식부터 세워 버린다. <strong>"조건이 2개 겹칠 때는 '중근(\(D=0\))'이라는 사건이 먼저 일어난 뒤, 그 결과식이 '모든 \(k\)'에 대해 성립한다"</strong>는 2단계 인과 화살표(<code>① D=0 → ② k에 대한 내림차순 = 0</code>)를 판서로 고정한다.
+          ③ <strong>\(f(2x - 1) = 0\)의 두 근을 \(2\alpha - 1,\; 2\beta - 1\)로 착각</strong>: 대입 방향을 반대로 적는 최다 오답이다. <code>f(□) = 0의 해가 □ = α, β</code>이므로 <strong><code>2x - 1 = α</code>를 풀어 <code>x</code>를 구한다</strong>는 '네모 상자 치환법'으로 교정하면 오답률이 급감한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 중3 vs 고1 판별식 대조 표</strong>(실수 범위 '근 0개' → 복소수 범위 '서로 다른 두 허근') → <strong>② 근과 계수의 관계를 '근의 공식 덧셈'과 '항등식 \(a(x-\alpha)(x-\beta)\)' 두 길로 병렬 유도</strong>(특히 항등식 방식이 바로 다음 '복소수 범위 인수분해'와 '삼차방정식 근과 계수'까지 통째로 해결해 주는 만능 열쇠임을 강조!) → <strong>③ 켤레근 계수 조건 방패 그림</strong>(유리수 방패 \(\to\) 무리수 켤레근 / 실수 방패 \(\to\) 허수 켤레근; 방패가 뚫리면 반례 발생!).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3 '이차방정식의 근의 공식'과 공통수학1 '항등식·인수정리'(선수) ↔ 바로 뒤 '이차함수와 \(x\)축·직선 교점(판별식 + 근과 계수로 두 교점 거리 \(|\alpha-\beta|\) 계산)', '삼차방정식 근과 계수·켤레근', 미적분Ⅰ의 도함수 \(f'(x)=0\)의 두 극점 합·곱 계산(후속)으로 끊임없이 재활용된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          \(x^2 + bx + c = 0\)의 두 근이 \(\alpha, \beta\)일 때 \(\alpha^2 + \beta^2\) 등 단순 대칭식 대입만 반복하면 학생들이 '근의 본질(\(a\alpha^2 + b\alpha + c = 0\) 차수 내리기!)'을 놓친다. 반드시 \(\alpha^2 = 3\alpha - 1\)처럼 <strong>방정식 자체를 이용해 고차항의 차수를 낮추는 차수 축소 문항</strong>과 \(f(px+q)=0\) 형태를 함께 평가해 대수적 유연성을 길러 주어야 한다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 이차방정식과 이차함수 -->
+    <!-- ===================================================================== -->
+    <h1>이차방정식과 이차함수</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수1-02-04</var> <var>10공수1-02-05</var> <var>10공수1-02-06</var></span>
+      <ul>
+        <li><strong>중3 이차함수와 그래프</strong>: 일반형 \(y = ax^2 + bx + c\)를 표준형 \(y = a(x - p)^2 + q\)로 바꾸기 (\(p = -\frac{b}{2a}\)), 대칭축 \(x = p\)와 꼭짓점 \((p, q)\), 최고차항 계수 \(a\)의 부호에 따른 아래로 볼록(\(a &gt; 0\))·위로 볼록(\(a &lt; 0\)).</li>
+        <li><strong>앞 단원 복소수와 이차방정식</strong>: 실계수 이차방정식의 판별식 \(D = b^2 - 4ac\)의 부호 판별 및 근과 계수의 관계.</li>
+      </ul>
+    </div>
+
+    <p>
+      고등학교 수학에서 가장 자주 쓰이는 해석적 전환은 <strong>"방정식 \(f(x) = g(x)\)의 실근을 두 함수 \(y = f(x)\)와 \(y = g(x)\)의 그래프의 교점의 \(x\)좌표로 읽어내는 것"</strong>입니다.
+      이 원리를 이차함수에 적용하면, 이차방정식의 판별식 \(D\)는 더 이상 단순한 계산 공식이 아니라 <strong>포물선이 \(x\)축 또는 직선과 몇 번 만나는지를 판정하는 기하학적 계측기</strong>로 거듭납니다.
+    </p>
+
+    <h2>이차함수의 그래프와 \(x\)축의 위치 관계 — 방정식과 함수의 대통합</h2>
+    <p>
+      좌표평면에서 \(x\)축은 방정식 <strong>\(y = 0\)</strong>으로 표현되는 직선입니다.
+      따라서 이차함수 \(y = ax^2 + bx + c\) (\(a, b, c \in \mathbb{R},\; a \neq 0\))의 그래프와 \(x\)축의 교점의 \(x\)좌표는 \(y = 0\)을 대입한 이차방정식 <strong>\(ax^2 + bx + c = 0\)의 실근</strong>과 완벽히 일치합니다.
+      실수 좌표평면 위에는 허수 좌표를 찍을 수 없으므로, <strong>허근은 그래프의 교점으로 나타나지 않는다</strong>는 사실이 핵심입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>이차방정식 \(ax^2 + bx + c = 0\)의 판별식 \(D\)와 이차함수 \(y = ax^2 + bx + c\)의 \(x\)축 위치 관계</caption>
+      <thead>
+        <tr>
+          <th>판별식 \(D = b^2 - 4ac\)</th>
+          <th>이차방정식의 근</th>
+          <th>그래프와 \(x\)축의 위치 관계</th>
+          <th>교점 개수 및 \(x\)절편</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(D &gt; 0\)</strong></td>
+          <td>서로 다른 두 실근 \(\alpha, \beta\)</td>
+          <td>서로 다른 두 점에서 만난다</td>
+          <td><strong>2개</strong> · \((\alpha, 0),\; (\beta, 0)\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(D = 0\)</strong></td>
+          <td>중근 \(\alpha\) (서로 같은 두 실근)</td>
+          <td>한 점에서 만난다 (<strong>접한다</strong>)</td>
+          <td><strong>1개</strong> · 꼭짓점 \((\alpha, 0)\)이 \(x\)축 위</td>
+        </tr>
+        <tr>
+          <td><strong>\(D &lt; 0\)</strong></td>
+          <td>서로 다른 두 허근</td>
+          <td>만나지 않는다</td>
+          <td><strong>0개</strong> · \(a &gt; 0\)이면 붕 뜸, \(a &lt; 0\)이면 아래로 가라앉음</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>포물선과 \(x\)축이 만나는 두 점 사이의 거리 공식</strong>
+      이차함수 \(y = ax^2 + bx + c\)의 그래프가 \(x\)축과 서로 다른 두 점 \(A(\alpha, 0),\; B(\beta, 0)\)에서 만날 때(\(D &gt; 0\)), 선분 \(AB\)의 길이는 근과 계수의 관계로 직접 구할 수 있다.
+      $$ \overline{AB} = |\alpha - \beta| = \sqrt{(\alpha + \beta)^2 - 4\alpha\beta} = \frac{\sqrt{b^2 - 4ac}}{|a|} = \frac{\sqrt{D}}{|a|} $$
+      <em>(대칭성 팁: 두 교점의 중점 \(\dfrac{\alpha + \beta}{2} = -\dfrac{b}{2a}\)는 언제나 이차함수의 <strong>대칭축</strong>과 일치한다!)</em>
+    </div>
+
+    <h2>이차함수의 그래프와 직선의 위치 관계 &amp; 차이함수(\(f - g\)) 관점</h2>
+    <p>
+      이제 기준선을 \(x\)축(\(y = 0\))에서 기울기가 있는 일반 직선 <strong>\(y = mx + n\)</strong>으로 확장해 봅시다.
+      이차함수 \(y = ax^2 + bx + c\)의 그래프와 직선 \(y = mx + n\)의 교점의 \(x\)좌표는 두 식을 연립하여 \(y\)를 소거한 이차방정식의 실근입니다.
+    </p>
+    $$ ax^2 + bx + c = mx + n \;\Longleftrightarrow\; ax^2 + (b - m)x + (c - n) = 0 $$
+    <p>
+      이 방정식의 판별식 <strong>\(D = (b - m)^2 - 4a(c - n)\)</strong>의 부호가 곧 이차함수와 직선의 위치 관계를 결정합니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 356" width="740" height="356" role="img" aria-label="이차함수의 그래프와 x축 및 직선의 위치 관계 6가지 판별식 시각화">
+        <rect x="0" y="0" width="740" height="356" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1f2937">이차함수와 x축 · 직선의 위치 관계 (연립방정식 f(x) - g(x) = 0 의 판별식 D 판정)</text>
+
+        <!-- Row 1 label -->
+        <text x="22" y="50" font-size="12" font-weight="700" fill="#1e40af">① 이차함수 y = ax² + bx + c 와 x축 (y = 0)  [a &gt; 0 기준]</text>
+
+        <!-- Top 3 boxes -->
+        <rect x="20" y="58" width="224" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="258" y="58" width="224" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="496" y="58" width="224" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+
+        <!-- Top Panel 1: D > 0 (center 132, x-axis y=144, vertex y=162, w=50, h=50 -> intersections 102, 162) -->
+        <text x="132" y="77" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">D &gt; 0 (서로 다른 두 점)</text>
+        <line x1="42" y1="144" x2="224" y2="144" stroke="#475569" stroke-width="1.5" />
+        <polygon points="224,144 217,140 217,148" fill="#475569" />
+        <text x="226" y="148" font-size="10.5" fill="#475569">x</text>
+        <path d="M 82 112 Q 132 212 182 112" fill="none" stroke="#2b6cb0" stroke-width="2.4" />
+        <circle cx="102" cy="144" r="4" fill="#c53030" />
+        <circle cx="162" cy="144" r="4" fill="#c53030" />
+        <text x="96" y="160" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">α</text>
+        <text x="168" y="160" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">β</text>
+
+        <!-- Top Panel 2: D = 0 (center 370, x-axis y=144, vertex y=144) -->
+        <text x="370" y="77" font-size="12" font-weight="700" text-anchor="middle" fill="#2f855a">D = 0 (한 점에서 접함 · 중근)</text>
+        <line x1="280" y1="144" x2="462" y2="144" stroke="#475569" stroke-width="1.5" />
+        <polygon points="462,144 455,140 455,148" fill="#475569" />
+        <text x="464" y="148" font-size="10.5" fill="#475569">x</text>
+        <path d="M 320 94 Q 370 194 420 94" fill="none" stroke="#2f855a" stroke-width="2.4" />
+        <circle cx="370" cy="144" r="4.5" fill="#c53030" />
+        <text x="370" y="163" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">α (접점 = 꼭짓점)</text>
+
+        <!-- Top Panel 3: D < 0 (center 608, x-axis y=144, vertex y=126) -->
+        <text x="608" y="77" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">D &lt; 0 (만나지 않음 · 허근)</text>
+        <line x1="518" y1="144" x2="700" y2="144" stroke="#475569" stroke-width="1.5" />
+        <polygon points="700,144 693,140 693,148" fill="#475569" />
+        <text x="702" y="148" font-size="10.5" fill="#475569">x</text>
+        <path d="M 558 84 Q 608 168 658 84" fill="none" stroke="#c53030" stroke-width="2.4" />
+        <text x="608" y="164" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">교점 0개 (실근 없음)</text>
+
+        <!-- Row 2 label -->
+        <text x="22" y="204" font-size="12" font-weight="700" fill="#6b46c1">② 이차함수 y = ax² + bx + c 와 직선 y = mx + n  [연립식 ax²+(b-m)x+(c-n)=0 의 판별식 D]</text>
+
+        <!-- Bottom 3 boxes -->
+        <rect x="20" y="212" width="224" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="258" y="212" width="224" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="496" y="212" width="224" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+
+        <!-- Bottom Panel 1: Secant D > 0 (center 132, vertex y=298, w=50, h=50 -> endpoints (82,248)-(182,248), ctrl (132,348)) -->
+        <!-- Intersections at u=-15 (117, 293.5) and u=+45 (177, 257.5); line from u=-45 (87, 311.5) to u=+55 (187, 251.5) -->
+        <text x="132" y="231" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">D &gt; 0 (서로 다른 두 점 · 할선)</text>
+        <path d="M 82 248 Q 132 348 182 248" fill="none" stroke="#2b6cb0" stroke-width="2.4" />
+        <line x1="77" y1="317.5" x2="192" y2="248.5" stroke="#c53030" stroke-width="2" />
+        <circle cx="117" cy="293.5" r="4" fill="#c53030" />
+        <circle cx="177" cy="257.5" r="4" fill="#c53030" />
+        <text x="108" y="311" font-size="10.5" font-weight="700" fill="#c53030">α</text>
+        <text x="184" y="266" font-size="10.5" font-weight="700" fill="#c53030">β</text>
+        <text x="132" y="334" font-size="10.5" text-anchor="middle" fill="#334155">f(x) - g(x) = a(x - α)(x - β)</text>
+
+        <!-- Bottom Panel 2: Tangent D = 0 (center 370, vertex y=298) -->
+        <!-- Exact tangent at u=+15 (385, 293.5), slope -0.6 -> line from u=-45 (325, 329.5) to u=+55 (425, 269.5) -->
+        <text x="370" y="231" font-size="12" font-weight="700" text-anchor="middle" fill="#2f855a">D = 0 (한 점에서 접함 · 접선)</text>
+        <path d="M 320 248 Q 370 348 420 248" fill="none" stroke="#2f855a" stroke-width="2.4" />
+        <line x1="325" y1="329.5" x2="430" y2="266.5" stroke="#c53030" stroke-width="2" />
+        <circle cx="385" cy="293.5" r="4.5" fill="#c53030" />
+        <text x="396" y="309" font-size="10.5" font-weight="700" fill="#c53030">접점 x = α</text>
+        <text x="370" y="334" font-size="10.5" text-anchor="middle" fill="#334155">f(x) - g(x) = a(x - α)²</text>
+
+        <!-- Bottom Panel 3: Disjoint D < 0 (center 608, vertex y=290) -->
+        <text x="608" y="231" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">D &lt; 0 (만나지 않음)</text>
+        <path d="M 558 240 Q 608 340 658 240" fill="none" stroke="#c53030" stroke-width="2.4" />
+        <line x1="553" y1="334" x2="668" y2="265" stroke="#64748b" stroke-width="2" stroke-dasharray="5,3" />
+        <text x="608" y="334" font-size="10.5" text-anchor="middle" fill="#991b1b">항상 f(x) &gt; g(x) (a &gt; 0)</text>
+      </svg>
+      <div class="caption">x축과의 교점은 직선 y = 0의 특수한 경우일 뿐이다. 두 그래프를 뺀 차이함수 h(x) = f(x) - g(x)를 세우면 일반 직선 문제도 즉시 'x축과의 위치 관계'로 환원된다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>수능 · 미적분Ⅰ 직결 고수 관점 · 차이함수 \(h(x) = f(x) - g(x)\) 식 작성법</strong>
+      <p>
+        이차함수 \(f(x) = ax^2 + bx + c\)와 직선 \(g(x) = mx + n\)을 연립할 때, 판별식 계산에만 의존하지 말고 두 함수의 차 <strong>\(h(x) = f(x) - g(x)\)</strong>를 새로운 이차함수로 바라보는 습관을 들이세요.
+      </p>
+      <ul>
+        <li>두 그래프가 \(x = \alpha,\; x = \beta\)에서 만나면: <strong>\(f(x) - g(x) = a(x - \alpha)(x - \beta)\)</strong></li>
+        <li>두 그래프가 \(x = \alpha\)에서 <strong>접하면</strong>: <strong>\(f(x) - g(x) = a(x - \alpha)^2\)</strong></li>
+        <li><strong>기하적 의미</strong>: \(f(x) = g(x) + a(x-\alpha)^2\)에서 \(a &gt; 0\)이면 모든 실수 \(x\)에 대해 \(f(x) \ge g(x)\)이고 오직 접점 \(x = \alpha\)에서만 등호가 성립합니다. 즉, <strong>포물선 위의 점과 직선 사이의 수직 거리가 최소(또는 평행한 직선 중 접선이 최단거리!)</strong>가 되는 지점이 곧 접점 \(x = \alpha\)입니다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 이차함수와 직선의 접선 · 평행 직선 최단거리</strong>
+      <p>이차함수 \(y = x^2 - 3x + 5\)의 그래프 위의 점 \(P\)와 직선 \(y = x - 2\) 사이의 거리의 최솟값을 구하시오.</p>
+      <ol>
+        <li><strong>기하적 전략</strong>: 주어진 직선 \(y = x - 2\)와 <strong>기울기가 같은 직선 \(y = x + k\)</strong>를 평행이동하여 포물선에 <strong>접할 때</strong>, 그 접점 \(P\)가 직선 \(y = x - 2\)에 가장 가까운 점이다!</li>
+        <li><strong>접선 조건 (\(D = 0\))</strong>:
+          \(x^2 - 3x + 5 = x + k \implies x^2 - 4x + (5 - k) = 0\).
+          접해야 하므로 \(\dfrac{D}{4} = (-2)^2 - (5 - k) = 0 \implies 4 - 5 + k = 0 \implies \mathbf{k = 1}\).
+          이때 방정식은 \((x - 2)^2 = 0\)이므로 접점의 좌표는 <strong>\(P(2, 3)\)</strong>!</li>
+        <li><strong>최단거리 계산</strong> (평행한 두 직선 \(x - y + 1 = 0\)과 \(x - y - 2 = 0\) 사이의 거리):
+          $$ d_{\min} = \frac{|1 - (-2)|}{\sqrt{1^2 + (-1)^2}} = \frac{3}{\sqrt{2}} = \mathbf{\frac{3\sqrt{2}}{2}} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>제한된 범위에서 이차함수의 최대 · 최소 — 대칭축 위치 3경우 케이스 분류</h2>
+    <p>
+      실수 전체에서 이차함수 \(y = a(x - p)^2 + q\)는 아래로 볼록(\(a &gt; 0\))이면 꼭짓점 \(x = p\)에서 최솟값 \(q\)만 존재하고 최댓값은 없으며, 위로 볼록(\(a &lt; 0\))이면 \(x = p\)에서 최댓값 \(q\)만 존재하고 최솟값은 없습니다.
+      그러나 <strong>정의역이 \(\alpha \le x \le \beta\)처럼 닫힌구간으로 제한</strong>되면 그래프가 잘린 호(arc)가 되므로 <strong>최댓값과 최솟값이 모두 존재</strong>하며, 어디서 최대·최소가 생기는지는 오직 <strong>대칭축 \(x = p\)와 구간 \([\alpha, \beta]\)의 상대적 위치</strong>에 의해 결정됩니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>제한된 범위 \(\alpha \le x \le \beta\)에서 이차함수 \(f(x) = a(x - p)^2 + q\) (\(a &gt; 0\))의 최대 · 최소 3경우 분류</strong>
+      구간의 중점을 \(m = \dfrac{\alpha + \beta}{2}\)이라 하자.
+      <ol>
+        <li><strong>Case 1 · 대칭축이 구간 왼쪽 (\(p &lt; \alpha\))</strong>: 구간 \([\alpha, \beta]\) 전체에서 그래프가 <strong>오른쪽 위로 증가</strong>한다.
+          $$ \text{최솟값} = f(\alpha), \qquad \text{최댓값} = f(\beta) $$
+        </li>
+        <li><strong>Case 2 · 대칭축이 구간 내부 (\(\alpha \le p \le \beta\))</strong>: 꼭짓점이 구간 안에 포함되므로 <strong>최솟값은 무조건 꼭짓점 \(f(p) = q\)</strong>이다!
+          최댓값은 <strong>대칭축 \(x = p\)에서 더 멀리 떨어진 양 끝점</strong>에서 나온다.
+          <ul>
+            <li>\(p &lt; m\) (축이 중점보다 왼쪽 \(\Rightarrow \beta\)가 더 멈): <strong>최댓값 \(= f(\beta)\)</strong></li>
+            <li>\(p = m\) (축이 정확히 중점): <strong>최댓값 \(= f(\alpha) = f(\beta)\)</strong></li>
+            <li>\(p &gt; m\) (축이 중점보다 오른쪽 \(\Rightarrow \alpha\)가 더 멈): <strong>최댓값 \(= f(\alpha)\)</strong></li>
+          </ul>
+        </li>
+        <li><strong>Case 3 · 대칭축이 구간 오른쪽 (\(p &gt; \beta\))</strong>: 구간 \([\alpha, \beta]\) 전체에서 그래프가 <strong>오른쪽 아래로 감소</strong>한다.
+          $$ \text{최댓값} = f(\alpha), \qquad \text{최솟값} = f(\beta) $$
+        </li>
+      </ol>
+      <em>(※ \(a &lt; 0\) 위로 볼록일 때는 위의 최대와 최소 역할이 정반대로 뒤바뀐다!)</em>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 282" width="740" height="282" role="img" aria-label="제한된 범위 알파에서 베타까지 이차함수의 대칭축 위치에 따른 최대 최소 3가지 경우">
+        <rect x="0" y="0" width="740" height="282" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1f2937">제한된 범위 [α, β]에서 대칭축 x = p 의 위치에 따른 3경우 케이스 분류 (a &gt; 0 기준)</text>
+
+        <!-- 3 panel containers -->
+        <rect x="18" y="40" width="226" height="228" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="257" y="40" width="226" height="228" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="496" y="40" width="226" height="228" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+
+        <!-- ===== Case 1: p < alpha ===== -->
+        <text x="131" y="60" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">Case 1 · 축이 왼쪽 (p &lt; α)</text>
+        <!-- Shaded interval [118, 188] -->
+        <rect x="118" y="72" width="70" height="154" fill="rgba(43,108,176,0.10)" />
+        <!-- Axis of symmetry x = 84 -->
+        <line x1="84" y1="72" x2="84" y2="226" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="4,3" />
+        <text x="84" y="241" font-size="11" font-weight="700" text-anchor="middle" fill="#2f855a">x=p</text>
+        <!-- Interval boundaries -->
+        <line x1="118" y1="72" x2="118" y2="226" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="188" y1="72" x2="188" y2="226" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+        <!-- x-axis baseline -->
+        <line x1="30" y1="226" x2="230" y2="226" stroke="#334155" stroke-width="1.4" />
+        <text x="118" y="241" font-size="11" font-weight="700" text-anchor="middle" fill="#1f2937">α</text>
+        <text x="188" y="241" font-size="11" font-weight="700" text-anchor="middle" fill="#1f2937">β</text>
+        <!-- Full dashed parabola: [34, 204], y_v=206, k=0.01 -->
+        <path d="M 34 181 Q 119 266 204 62" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3" />
+        <!-- Active arc [118, 188] -->
+        <path d="M 118 194.4 Q 153 170.6 188 97.8" fill="none" stroke="#c53030" stroke-width="3.2" />
+        <!-- Points -->
+        <circle cx="84" cy="206" r="3" fill="#2f855a" />
+        <circle cx="118" cy="194.4" r="4.5" fill="#2b6cb0" />
+        <circle cx="188" cy="97.8" r="4.5" fill="#c53030" />
+        <text x="135" y="211" font-size="10.5" font-weight="700" fill="#1e40af">최소 f(α)</text>
+        <text x="176" y="88" font-size="10.5" font-weight="700" text-anchor="end" fill="#c53030">최대 f(β)</text>
+        <text x="131" y="259" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">구간 내 증가 → 양 끝에서 결정</text>
+
+        <!-- ===== Case 2: alpha <= p <= beta ===== -->
+        <text x="370" y="60" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">Case 2 · 축이 내부 (α ≤ p ≤ β)</text>
+        <!-- Shaded interval [310, 434], midpoint m=372, axis p=350 -->
+        <rect x="310" y="72" width="124" height="154" fill="rgba(197,48,48,0.08)" />
+        <!-- Midpoint guide m=372 -->
+        <line x1="372" y1="80" x2="372" y2="226" stroke="#b7791f" stroke-width="1.1" stroke-dasharray="2,3" />
+        <text x="376" y="92" font-size="9.5" font-weight="700" fill="#b7791f">중점 m</text>
+        <!-- Axis of symmetry p=350 -->
+        <line x1="350" y1="72" x2="350" y2="226" stroke="#2f855a" stroke-width="1.6" stroke-dasharray="4,3" />
+        <text x="350" y="241" font-size="11" font-weight="700" text-anchor="middle" fill="#2f855a">p</text>
+        <!-- Interval boundaries -->
+        <line x1="310" y1="72" x2="310" y2="226" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="434" y1="72" x2="434" y2="226" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="269" y1="226" x2="469" y2="226" stroke="#334155" stroke-width="1.4" />
+        <text x="310" y="241" font-size="11" font-weight="700" text-anchor="middle" fill="#1f2937">α</text>
+        <text x="434" y="241" font-size="11" font-weight="700" text-anchor="middle" fill="#1f2937">β</text>
+        <!-- Full dashed parabola [282, 448], p=350, y_v=206, k=0.012 -->
+        <path d="M 282 150.5 Q 365 286 448 90.8" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3" />
+        <!-- Active arc [310, 434] -->
+        <path d="M 310 186.8 Q 372 246.3 434 121.3" fill="none" stroke="#c53030" stroke-width="3.2" />
+        <!-- Points -->
+        <circle cx="310" cy="186.8" r="3.8" fill="#64748b" />
+        <circle cx="350" cy="206" r="4.5" fill="#2b6cb0" />
+        <circle cx="434" cy="121.3" r="4.5" fill="#c53030" />
+        <text x="304" y="176" font-size="10" text-anchor="end" fill="#475569">f(α)</text>
+        <text x="350" y="221" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e40af">최소 f(p)</text>
+        <text x="428" y="112" font-size="10.5" font-weight="700" text-anchor="end" fill="#c53030">최대 f(β)</text>
+        <text x="370" y="259" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">최소=꼭짓점, 최대=축에서 더 먼 끝점!</text>
+
+        <!-- ===== Case 3: p > beta ===== -->
+        <text x="609" y="60" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">Case 3 · 축이 오른쪽 (p &gt; β)</text>
+        <!-- Shaded interval [536, 606] -->
+        <rect x="536" y="72" width="70" height="154" fill="rgba(43,108,176,0.10)" />
+        <!-- Axis of symmetry p=640 -->
+        <line x1="640" y1="72" x2="640" y2="226" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="4,3" />
+        <text x="640" y="241" font-size="11" font-weight="700" text-anchor="middle" fill="#2f855a">x=p</text>
+        <!-- Interval boundaries -->
+        <line x1="536" y1="72" x2="536" y2="226" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="606" y1="72" x2="606" y2="226" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="508" y1="226" x2="708" y2="226" stroke="#334155" stroke-width="1.4" />
+        <text x="536" y="241" font-size="11" font-weight="700" text-anchor="middle" fill="#1f2937">α</text>
+        <text x="606" y="241" font-size="11" font-weight="700" text-anchor="middle" fill="#1f2937">β</text>
+        <!-- Full dashed parabola [520, 690], p=640, y_v=206, k=0.01 -->
+        <path d="M 520 62 Q 605 266 690 181" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3" />
+        <!-- Active arc [536, 606] -->
+        <path d="M 536 97.8 Q 571 170.6 606 194.4" fill="none" stroke="#c53030" stroke-width="3.2" />
+        <!-- Points -->
+        <circle cx="640" cy="206" r="3" fill="#2f855a" />
+        <circle cx="536" cy="97.8" r="4.5" fill="#c53030" />
+        <circle cx="606" cy="194.4" r="4.5" fill="#2b6cb0" />
+        <text x="545" y="88" font-size="10.5" font-weight="700" fill="#c53030">최대 f(α)</text>
+        <text x="596" y="212" font-size="10.5" font-weight="700" text-anchor="end" fill="#1e40af">최소 f(β)</text>
+        <text x="609" y="259" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">구간 내 감소 → 양 끝에서 결정</text>
+      </svg>
+      <div class="caption">미지수 a가 대칭축에 들어 있는 킬러 문항은 반드시 이 3가지 케이스(최댓값까지 묻는다면 중점 m 기준 세분화 포함!)로 나누어 풀어야 한다.</div>
+    </div>
+
+    <h3>내신 · 수능 최빈출 이차함수 최대 · 최소 4대 확장 유형</h3>
+    <table class="striped all-td-left">
+      <caption>이차함수 최대 · 최소 4대 필수 유형과 절대 주의사항</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>대표 식 형태</th>
+          <th>핵심 해법</th>
+          <th>최다 감점 함정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 공통부분 치환형</strong></td>
+          <td>\(y = (x^2-2x)^2 - 4(x^2-2x) + 5\)<br>(\(-1 \le x \le 2\))</td>
+          <td>\(t = x^2 - 2x = (x-1)^2 - 1\)로 치환하여 \(t\)에 대한 이차함수 \(y = t^2 - 4t + 5\)로 환원</td>
+          <td><strong>\(t\)의 새로운 변역(\(-1 \le t \le 3\))</strong>을 안 구하고 실수 전체로 풀어 버림!</td>
+        </tr>
+        <tr>
+          <td><strong>② 조건식 대입형</strong></td>
+          <td>\(x \ge 0, y \ge 0,\; 2x + y = 4\)일 때<br>\(x^2 + y^2\)의 최대·최소</td>
+          <td>\(y = 4 - 2x\)를 대입하여 일변수 이차함수로 축소</td>
+          <td>소거된 문자 조건 \(y = 4 - 2x \ge 0 \implies \mathbf{0 \le x \le 2}\) 누락!</td>
+        </tr>
+        <tr>
+          <td><strong>③ 독립 2변수 완전제곱식</strong></td>
+          <td>실수 \(x, y\)에 대하여<br>\(x^2 + 2y^2 - 4x + 12y + 25\)</td>
+          <td>\((x - 2)^2 + 2(y + 3)^2 + 3\)으로 묶어 각 제곱 \(= 0\)일 때 최솟값 \(3\)</td>
+          <td>\(x, y\)가 실수가 아닌 복소수이거나 서로 종속일 때 함부로 적용</td>
+        </tr>
+        <tr>
+          <td><strong>④ 축 이동 / 구간 이동형</strong></td>
+          <td>\(0 \le x \le 2\)에서<br>\(f(x) = x^2 - 2ax + 3\)의 최솟값 \(g(a)\)</td>
+          <td>대칭축 \(x = a\)의 위치를 \(a &lt; 0\), \(0 \le a \le 2\), \(a &gt; 2\)의 3경우로 분류</td>
+          <td>케이스 경계에서 범위 조건과 최종 답의 모순 검산 누락!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>수능 끝까지 살아남는 절대 철칙 · "치환하면 반드시 새 문자의 범위를 남겨라!"</strong>
+      \(t = x^2 - 2x\)로 치환하는 순간 \(x\)는 무대에서 퇴장하고 \(t\)가 주인공이 됩니다.
+      그런데 \(x\)가 실수 전체를 움직여도 \(t = (x - 1)^2 - 1\)은 절대 \(-1\)보다 작아질 수 없습니다(\(t \ge -1\))!
+      이 규칙은 고2 <strong>대수</strong>에서 \(2^x = t \;(t &gt; 0)\), \(\sin x = t \;(-1 \le t \le 1)\) 치환 문제의 100% 출제 원리로 그대로 이어집니다.
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 대칭축에 미지수가 있는 3경우 케이스 분류 (내신 킬러 표준)</strong>
+      <p>제한된 범위 \(0 \le x \le 2\)에서 이차함수 \(f(x) = x^2 - 2ax + 3\)의 최솟값이 \(-1\)일 때, 모든 실수 \(a\)의 값을 구하시오.</p>
+      <ol>
+        <li><strong>표준형 및 대칭축 확인</strong>: \(f(x) = (x - a)^2 - a^2 + 3\) (아래로 볼록, 대칭축 \(x = a\)).</li>
+        <li><strong>Case 1 · \(a &lt; 0\) (축이 구간 왼쪽)</strong>:
+          최솟값은 \(f(0) = 3\). 그런데 조건은 최솟값이 \(-1\)이므로 \(3 = -1\) (모순! 해 없음).</li>
+        <li><strong>Case 2 · \(0 \le a \le 2\) (축이 구간 내부)</strong>:
+          최솟값은 꼭짓점 \(f(a) = -a^2 + 3\).
+          $$ -a^2 + 3 = -1 \implies a^2 = 4 \implies a = \pm 2 $$
+          범위 \(0 \le a \le 2\)를 만족시키는 값은 <strong>\(a = 2\)</strong>! <em>(\(a = -2\)는 범위 밖이므로 반드시 탈락!)</em></li>
+        <li><strong>Case 3 · \(a &gt; 2\) (축이 구간 오른쪽)</strong>:
+          최솟값은 \(f(2) = 4 - 4a + 3 = 7 - 4a\).
+          $$ 7 - 4a = -1 \implies 4a = 8 \implies a = 2 $$
+          그런데 Case 3의 가정은 \(a &gt; 2\)이므로 \(a = 2\)는 이 구간의 해가 아니다(이미 Case 2에 포함됨).</li>
+        <li><strong>최종 결론</strong>: 조건을 만족시키는 실수 \(a\)의 값은 <strong>\(a = 2\)</strong>뿐이다!
+          <br><em>(확장 관찰: 만약 문제에서 '최솟값이 \(-5\)'였다면, Case 2에서 \(a^2=8 \Rightarrow a = 2\sqrt{2} &gt; 2\)로 탈락하고, Case 3에서 \(7 - 4a = -5 \Rightarrow a = 3 &gt; 2\)가 유일한 정답이 된다! 이처럼 매 케이스마다 가정한 범위와의 교집합 확인이 생명이다.)</em></li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-3 · 공통부분 치환형 최대 · 최소 (변역 이중 추적)</strong>
+      <p>\(-1 \le x \le 2\)일 때, 함수 \(y = (x^2 - 2x)^2 - 4(x^2 - 2x) + 5\)의 최댓값과 최솟값을 구하시오.</p>
+      <ol>
+        <li><strong>1단계 (치환과 새 변역 구하기)</strong>: \(t = x^2 - 2x = (x - 1)^2 - 1\)이라 하자.
+          대칭축 \(x = 1\)은 구간 \([-1, 2]\) 내부에 있고, \(x = 1\)에서 최솟값 \(t = -1\), 축에서 더 먼 끝점 \(x = -1\)에서 최댓값 \(t = (-1-1)^2 - 1 = 3\)을 갖는다.
+          따라서 <strong>\(-1 \le t \le 3\)</strong>!</li>
+        <li><strong>2단계 (\(t\)에 대한 이차함수의 최대 · 최소)</strong>:
+          \(y = t^2 - 4t + 5 = (t - 2)^2 + 1\) (\(-1 \le t \le 3\)).
+          대칭축 \(t = 2\)가 구간 \([-1, 3]\) 내부에 있으므로:
+          <ul>
+            <li><strong>최솟값</strong>: 꼭짓점 \(t = 2\)일 때 \(y = \mathbf{1}\)</li>
+            <li><strong>최댓값</strong>: 축 \(t = 2\)에서 더 먼 끝점 \(t = -1\)일 때 \(y = (-1 - 2)^2 + 1 = \mathbf{10}\)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 이차방정식-함수 대통합, 차이함수 직관, 제한 범위 3경우 분류 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "이차함수 \(y = x^2 + 1\)의 그래프를 그려 보세요. \(x\)축과 만나나요? 그럼 방정식 \(x^2 + 1 = 0\)의 근 \(x = \pm i\)는 이 좌표평면 위 어디에 숨어 있는 걸까요?" (실수 좌표평면과 실근의 1:1 대응 각인)
+          ② "포물선 \(y = x^2\)과 직선 \(y = 2x + k\)가 접하는 순간을 찾고 싶습니다. 연립방정식의 판별식 \(D = 0\)이 도대체 기하학적으로 어떤 장면을 포착하는 걸까요?" (두 교점이 합쳐져 하나로 겹치는 연속적 직관)
+          ③ "내일 시험 범위가 1~10단원인데, 5단원 중간이 가장 쉽다면 1~10단원 전체에서 제일 어려운 단원은 어디일까요? 이번엔 시험 범위가 7~10단원으로 잘렸다면 제일 쉬운 단원은 5단원일까요, 7단원일까요?" (제한된 범위에서 꼭짓점이 구간 안/밖에 있을 때의 일상 비유!)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>제한된 범위에서도 무조건 꼭짓점 값을 최솟값(또는 최댓값)으로 적는 오류</strong>: 중3에서 실수 전체만 다루다 보니 표준형만 만들면 기계적으로 상수항 \(q\)를 답으로 적는다. 처방으로 <strong>"① 대칭축 먼저 체크 → ② 정의역 창문 \([\alpha, \beta]\)에 투명 빨간색 빗금 치기 → ③ 창문 안의 실선만 남기고 바깥은 점선 처리!"</strong>의 3단계 스케치 루틴을 반드시 손으로 그리게 한다.
+          ② <strong>\(p\)가 구간 안에 있을 때 최댓값을 \(\alpha\)와 \(\beta\) 중 아무거나 찍거나 \(f(\alpha)\)만 구하는 오류</strong>: 포물선의 <strong>대칭성</strong>을 이용해 "축에서 멀어질수록 높이 올라간다(\(a &gt; 0\))"를 강조하고, 구간 중점 \(m = \frac{\alpha+\beta}{2}\)을 기준으로 왼쪽/오른쪽 거리를 비교하는 습관을 들인다.
+          ③ <strong>치환형에서 \(t\)의 범위를 누락하거나, 조건식 대입형에서 소거된 문자의 부등호 조건(\(y \ge 0\))을 빠뜨리는 오류</strong>: "사라지는 문자는 반드시 유언(부등식 범위)을 남기고 떠난다!"라는 강렬한 구호로 유언장(변역) 체크를 평가 루브릭 필수 항목으로 둔다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 창문 비유(Sliding Window)</strong>: 칠판에 커다란 포물선 하나를 그려 두고, 손이나 색종이 틀(정의역 구간 \([\alpha, \beta]\))을 왼쪽→가운데→오른쪽으로 직접 밀어 보며(또는 구간을 고정하고 축을 움직이며) 최댓값·최솟값의 위치가 어떻게 바뀌는지 실시간 시연한다. → <strong>② 본문 SVG #3의 3패널을 칠판 3등분으로 판서</strong>하고, 각 칸 아래에 <code>가정 범위 → 최솟값 식 → 방정식 풀이 → 가정 범위와 교집합 검산!</code> 4줄 틀을 통일한다. → <strong>③ 차이함수 \(f(x) - g(x)\) 회전 직관</strong>(기울어진 직선을 수평으로 비틀어 \(x\)축으로 눕히면 모든 직선 문제가 \(x\)축 문제와 100% 같아짐을 시각화).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3 '이차함수의 표준형과 대칭성'(선수) ↔ 바로 다음 '이차부등식(포물선과 \(x\)축의 위/아래)', 고2 '대수'의 지수·로그·삼각함수 치환 최대·최소, 고2 '미적분Ⅰ'의 접선의 방정식 및 삼차·사차함수에서 \(f(x) - g(x) = a(x-\alpha)^2(x-\beta)\) 차이함수 식 작성(수능 킬러 핵심!)으로 완벽히 직결된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 교육과정 성취기준 <var>10공수1-02-06</var>은 이차함수의 최대·최소를 실생활(도형 넓이 최적화, 판매 수익 극대화, 포물선 투사체 궤적) 및 공학 도구(Desmos/AlgeoMath 슬라이더로 대칭축 \(a\)를 움직이며 최솟값 함수 \(g(a)\)의 그래프 추적!)와 연결할 것을 적극 권장한다. 서술형 평가에서는 축 이동 3경우 분류 문제에서 <strong>범위별 케이스 분리 근거와 최종 해의 범위 부합 여부 검산</strong>에 부분 점수를 명확히 배정하라.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 여러 가지 방정식 -->
+    <!-- ===================================================================== -->
+    <h1>여러 가지 방정식</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수1-02-07</var> <var>10공수1-02-08</var></span>
+      <ul>
+        <li><strong>공통수학1 · 1. 다항식</strong>: 삼차 곱셈·인수분해 공식(\(a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)\)), 인수정리(\(P(\alpha)=0 \iff (x-\alpha)\text{가 인수}\)), 조립제법, 여러 문자 다항식의 인수분해.</li>
+        <li><strong>앞 단원 복소수와 이차방정식</strong>: 이차방정식의 근의 공식(허근 포함), 판별식 \(D\), 근과 계수의 관계, 실계수 켤레근 성질.</li>
+      </ul>
+    </div>
+
+    <p>
+      이차방정식은 근의 공식으로 어떤 식이든 즉시 풀 수 있었지만, 삼차·사차 이상의 고차방정식은 교과 과정에서 근의 공식을 사용하지 않습니다.
+      대신 모든 고차방정식과 연립이차방정식 해법은 단 하나의 대원칙으로 수렴합니다:
+      <strong>"식을 분해하거나 치환하여 이미 정복한 일차방정식과 이차방정식으로 차수를 낮춘다(차원 축소 전략)!"</strong>
+    </p>
+
+    <h2>삼차 · 사차방정식의 5대 해법 전략</h2>
+    <p>
+      고차방정식 \(P(x) = 0\)을 만났을 때 무작정 전개하거나 헤매지 않도록, 식의 생김새에 따라 아래 5가지 전략을 순서대로 스캔하는 습관을 들이세요.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>삼차 · 사차방정식 5대 표준 유형 및 해법 알고리즘 총정리</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>식별 단서 (식의 모양)</th>
+          <th>핵심 변형 및 해법 절차</th>
+          <th>대표 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 공식 · 공통인수형</strong></td>
+          <td>공통인수 존재 또는 \(a^3 \pm b^3\), \(a^2 - b^2\) 공식 직결</td>
+          <td>공통인수 묶기 → 공식 인수분해 → 각 인수 \(= 0\)</td>
+          <td>\(x^3 - 8 = 0\)<br>\(\Rightarrow (x-2)(x^2+2x+4)=0\)</td>
+        </tr>
+        <tr>
+          <td><strong>② 인수정리 · 조립제법형</strong></td>
+          <td>일반 삼차·사차식 (특별한 대칭·공통부분 없음)</td>
+          <td>\(P(\alpha)=0\)인 유리근 후보 \(\alpha = \pm\frac{\text{상수항 약수}}{\text{최고차항 약수}}\) 탐색 → 조립제법 반복 → 이차식 도달 시 근의 공식</td>
+          <td>\(x^3 - 2x^2 - 5x + 6 = 0\)<br>(\(P(1)=0\) 발견 후 조립제법)</td>
+        </tr>
+        <tr>
+          <td><strong>③ 공통부분 치환형</strong></td>
+          <td>같은 다항식 덩어리 반복, 또는 일차식 4개 곱 \((x+a)(x+b)(x+c)(x+d)=k\)</td>
+          <td><strong>상수항의 합(또는 곱)이 같도록</strong> 2개씩 짝지어 전개 → 공통 이차식을 \(t\)로 치환 → \(t\) 풀이 후 \(x\) 환원</td>
+          <td>\((x+1)(x+2)(x+3)(x+4)=24\)<br>\(\Rightarrow (x^2+5x+4)(x^2+5x+6)=24\)</td>
+        </tr>
+        <tr>
+          <td><strong>④ 복이차방정식</strong></td>
+          <td>짝수 차수만 존재: \(ax^4 + bx^2 + c = 0\)</td>
+          <td><strong>Type A</strong>: \(x^2 = t\) 치환 후 바로 인수분해<br><strong>Type B</strong>: 인수분해 불가 시 <strong>\(A^2 - B^2\) (합차 공식)</strong> 꼴로 강제 변형!</td>
+          <td>Type A: \(x^4 - 5x^2 + 4 = 0\)<br>Type B: \(x^4 + x^2 + 1 = (x^2+1)^2 - x^2\)</td>
+        </tr>
+        <tr>
+          <td><strong>⑤ 상반방정식<br>(계수 대칭형)</strong></td>
+          <td>계수가 좌우 대칭:<br>\(ax^4 + bx^3 + cx^2 + bx + a = 0\)</td>
+          <td>① \(x = 0\)이 근이 아님 확인 후 양변을 \(x^2\)으로 나눔<br>② \(a(x^2+\frac{1}{x^2}) + b(x+\frac{1}{x}) + c = 0\) 정리<br>③ \(t = x + \frac{1}{x}\) 치환, \(x^2+\frac{1}{x^2}=t^2-2\) 대입</td>
+          <td>\(x^4 - 3x^3 + 4x^2 - 3x + 1 = 0\)<br>\(\Rightarrow (t^2-2) - 3t + 4 = 0\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>증명 · 왜 유리근 후보가 \(\pm\dfrac{\text{상수항의 약수}}{\text{최고차항 계수의 약수}}\) 안에만 존재하는가? (유리근 정리)</strong>
+      <p>
+        정수 계수 다항방정식 \(a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0 = 0\) (\(a_n \neq 0,\; a_0 \neq 0\))이 기약분수 유리근 \(x = \frac{q}{p}\) (\(p, q\)는 서로소인 정수, \(p \neq 0\))를 갖는다고 하자.
+        \(x = \frac{q}{p}\)를 대입하고 양변에 \(p^n\)을 곱하면:
+      </p>
+      $$ a_n q^n + a_{n-1} q^{n-1} p + \cdots + a_1 q p^{n-1} + a_0 p^n = 0 $$
+      <ul>
+        <li>\(a_0 p^n\)을 우변으로 넘기면 \(q(a_n q^{n-1} + \cdots + a_1 p^{n-1}) = -a_0 p^n\). 좌변이 \(q\)의 배수이고 \(p, q\)가 서로소이므로 <strong>\(q\)는 반드시 상수항 \(a_0\)의 약수</strong>여야 한다!</li>
+        <li>\(a_n q^n\)을 우변으로 넘기면 \(p(a_{n-1} q^{n-1} + \cdots + a_0 p^{n-1}) = -a_n q^n\). 마찬가지로 \(p, q\)가 서로소이므로 <strong>\(p\)는 반드시 최고차항 계수 \(a_n\)의 약수</strong>여야 한다!</li>
+      </ul>
+      <p>
+        따라서 무작정 아무 숫자나 대입할 필요 없이, 최고차항 계수가 \(1\)이면 오직 <strong>상수항의 양·음 약수</strong>(\(\pm 1, \pm 2, \dots\))만 순서대로 대입해 보면 된다! \(\blacksquare\)
+      </p>
+    </div>
+
+    <div class="formula-box">
+      <strong>심화 필수 · 복이차방정식 \(x^4 + px^2 + q = 0\)의 근의 판별 (내신 1등급 단골!)</strong>
+      \(x^2 = t\)로 치환한 이차방정식 <strong>\(t^2 + pt + q = 0\)</strong>의 두 근을 \(t_1, t_2\)라 할 때 (\(p, q \in \mathbb{R}\)):
+      <ul>
+        <li><strong>서로 다른 네 실근</strong> \(\iff\) \(t_1, t_2\)가 <strong>서로 다른 두 양수</strong> \(\iff\) \(D_t &gt; 0,\; t_1 + t_2 = -p &gt; 0,\; t_1 t_2 = q &gt; 0\)</li>
+        <li><strong>서로 다른 두 실근과 서로 다른 두 허근</strong> \(\iff\) \(t_1, t_2\)의 <strong>부호가 서로 다름</strong> \(\iff\) \(t_1 t_2 = q &lt; 0\) <em>(단 1개 조건!)</em></li>
+        <li><strong>서로 다른 네 허근</strong> \(\iff\) (\(t_1, t_2\)가 서로 다른 두 음수: \(D_t &gt; 0,\; -p &lt; 0,\; q &gt; 0\)) <strong>또는</strong> (\(t_1, t_2\)가 서로 다른 두 허근: \(D_t &lt; 0\))!</li>
+      </ul>
+      <em>(주의: '네 허근'에서 \(D_t &lt; 0\) 케이스를 빼먹어 틀리는 경우가 매우 많으므로 반드시 2갈래를 모두 합쳐야 한다!)</em>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 복이차방정식(\(A^2 - B^2\) 변형)과 상반방정식 완전 풀이</strong>
+      <ol>
+        <li><strong>복이차 Type B</strong>: 사차방정식 \(x^4 + 2x^2 + 9 = 0\)을 푸시오.
+          <ul>
+            <li>\(x^2 = t\)로 놓은 \(t^2 + 2t + 9 = 0\)은 유리수 인수분해가 안 된다. 따라서 \(x^4\)과 상수항 \(+9\)로 완전제곱식을 만든다: \((x^2 \pm 3)^2 = x^4 \pm 6x^2 + 9\).</li>
+            <li>원래 \(+2x^2\)을 만들려면 <strong>\((x^2 + 3)^2 - 4x^2 = 0\)</strong>을 선택해야 뒤쪽이 완전제곱 \(4x^2 = (2x)^2\)의 <strong>뺄셈</strong>(\(A^2 - B^2\))이 된다!</li>
+            <li>합차 공식: \((x^2 + 2x + 3)(x^2 - 2x + 3) = 0\).</li>
+            <li>각 이차방정식에 짝수 근의 공식을 적용하면 4개의 허근:
+              $$ x = \mathbf{-1 \pm \sqrt{2}\,i} \quad\text{또는}\quad x = \mathbf{1 \pm \sqrt{2}\,i} $$
+            </li>
+          </ul>
+        </li>
+        <li><strong>상반방정식</strong>: 사차방정식 \(x^4 - 5x^3 + 8x^2 - 5x + 1 = 0\)을 푸시오.
+          <ul>
+            <li>\(x = 0\)을 대입하면 \(1 \neq 0\)이므로 \(x \neq 0\). 양변을 \(x^2\)으로 나누고 대칭항끼리 묶는다:
+              $$ \left(x^2 + \frac{1}{x^2}\right) - 5\left(x + \frac{1}{x}\right) + 8 = 0 $$
+            </li>
+            <li>\(t = x + \frac{1}{x}\)라 하면 \(x^2 + \frac{1}{x^2} = t^2 - 2\)이므로:
+              $$ (t^2 - 2) - 5t + 8 = 0 \implies t^2 - 5t + 6 = 0 \implies (t - 2)(t - 3) = 0 \implies t = 2 \text{ 또는 } t = 3 $$
+            </li>
+            <li><strong>\(x\)로 환원</strong>:
+              <ul>
+                <li>\(x + \frac{1}{x} = 2 \implies x^2 - 2x + 1 = 0 \implies (x - 1)^2 = 0 \implies \mathbf{x = 1}\) (중근)</li>
+                <li>\(x + \frac{1}{x} = 3 \implies x^2 - 3x + 1 = 0 \implies \mathbf{x = \dfrac{3 \pm \sqrt{5}}{2}}\)</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>삼차방정식의 근과 계수의 관계와 켤레근</h2>
+    <div class="formula-box">
+      <strong>삼차방정식의 근과 계수의 관계 (\(ax^3 + bx^2 + cx + d = 0,\; a \neq 0\))</strong>
+      세 근을 \(\alpha, \beta, \gamma\)라 하면 (계수 부호가 <strong>\(-\;,\; +\;,\; -\)</strong>로 교대한다!):
+      $$ \alpha + \beta + \gamma = -\frac{b}{a}, \qquad \alpha\beta + \beta\gamma + \gamma\alpha = \frac{c}{a}, \qquad \alpha\beta\gamma = -\frac{d}{a} $$
+      <strong>세 수 \(\alpha, \beta, \gamma\)를 근으로 하고 최고차항 계수가 \(a\)인 삼차방정식</strong>:
+      $$ a\left\{x^3 - (\alpha + \beta + \gamma)x^2 + (\alpha\beta + \beta\gamma + \gamma\alpha)x - \alpha\beta\gamma\right\} = 0 $$
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 · 항등식 계수비교 및 실전 단골 대칭식 3초 변형</strong>
+      <p>
+        세 근 \(\alpha, \beta, \gamma\)에 대해 항등식 \(ax^3 + bx^2 + cx + d = a(x - \alpha)(x - \beta)(x - \gamma)\)의 우변을 전개하면:
+      </p>
+      $$ a\left\{x^3 - (\alpha+\beta+\gamma)x^2 + (\alpha\beta+\beta\gamma+\gamma\alpha)x - \alpha\beta\gamma\right\} $$
+      <p>
+        동류항의 계수를 비교하고 \(a\)로 나누면 세 공식이 즉시 증명된다.
+        또한 실전 단골 식 \((\alpha+\beta)(\beta+\gamma)(\gamma+\alpha)\)를 구할 때 무작정 전개하지 말고, <strong>\(S = \alpha + \beta + \gamma\)</strong>로 치환하면:
+      </p>
+      $$ (\alpha+\beta)(\beta+\gamma)(\gamma+\alpha) = (S - \gamma)(S - \alpha)(S - \beta) = S^3 - S\cdot S^2 + (\alpha\beta+\beta\gamma+\gamma\alpha)S - \alpha\beta\gamma = (\alpha+\beta+\gamma)(\alpha\beta+\beta\gamma+\gamma\alpha) - \alpha\beta\gamma $$
+      <p>
+        또는 삼차다항식 \(P(x) = a(x-\alpha)(x-\beta)(x-\gamma)\)에 <strong>\(x = S\)를 직접 대입하여 \(\dfrac{P(S)}{a}\)</strong>로 단 1줄 만에 계산할 수 있다! \(\blacksquare\)
+      </p>
+    </div>
+
+    <p>
+      이차방정식과 완전히 동일한 논리로, 삼차방정식 \(ax^3 + bx^2 + cx + d = 0\)에서도 <strong>계수가 모두 유리수</strong>이면 \(p + q\sqrt{m}\)의 켤레 \(p - q\sqrt{m}\)이 근이고, <strong>계수가 모두 실수</strong>이면 허근 \(p + qi\)의 켤레 \(p - qi\)가 반드시 근입니다.
+      특히 실계수 삼차방정식에서 허근은 언제나 켤레 짝(2개)으로만 등장하므로, 세 근의 구성은 오직 <strong>'실근 3개'</strong> 또는 <strong>'실근 1개 + 켤레 허근 2개'</strong>의 두 가지뿐입니다. 즉, <strong>모든 실계수 삼차방정식은 반드시 적어도 하나의 실근</strong>을 갖습니다!
+    </p>
+
+    <h2>방정식 \(x^3 = 1\)과 \(x^3 = -1\)의 한 허근 \(\omega\)의 성질 완벽 정리</h2>
+    <p>
+      고차방정식 단원의 백미이자 내신 100% 출제 주제인 <strong>허근 \(\omega\)(오메가)</strong>는 두 방정식 \(x^3 = 1\)과 \(x^3 = -1\)이 부호 하나 차이로 쌍둥이처럼 닮아 있어 학생들이 가장 많이 혼동하는 영역입니다.
+      두 경우를 나란히 대조하고 단위원 위에서의 기하적 회전까지 확인하면 영구적으로 헷갈리지 않습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>방정식 \(x^3 = 1\) vs \(x^3 = -1\)의 한 허근 \(\omega\) 성질 완벽 대조표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>\(x^3 = 1\) (즉 \(x^3 - 1 = 0\))의 한 허근 \(\omega\)</th>
+          <th>\(x^3 = -1\) (즉 \(x^3 + 1 = 0\))의 한 허근 \(\omega\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>출발 인수분해</strong></td>
+          <td>\((x - 1)(\mathbf{x^2 + x + 1}) = 0\)</td>
+          <td>\((x + 1)(\mathbf{x^2 - x + 1}) = 0\)</td>
+        </tr>
+        <tr>
+          <td><strong>① 기본 항등식 2개</strong></td>
+          <td>\(\mathbf{\omega^3 = 1}, \qquad \mathbf{\omega^2 + \omega + 1 = 0}\)</td>
+          <td>\(\mathbf{\omega^3 = -1}\; (\omega^6 = 1), \qquad \mathbf{\omega^2 - \omega + 1 = 0}\)</td>
+        </tr>
+        <tr>
+          <td><strong>② 두 허근(켤레)의 합과 곱</strong></td>
+          <td>\(\omega + \overline{\omega} = \mathbf{-1}, \qquad \omega\overline{\omega} = \mathbf{1}\)</td>
+          <td>\(\omega + \overline{\omega} = \mathbf{+1}, \qquad \omega\overline{\omega} = \mathbf{1}\)</td>
+        </tr>
+        <tr>
+          <td><strong>③ 제곱 · 켤레 · 역수의 연결</strong></td>
+          <td>\(\omega^2 = \overline{\omega} = \dfrac{1}{\omega}\)</td>
+          <td>\(\omega^2 = \mathbf{-\overline{\omega}} = \mathbf{-\dfrac{1}{\omega}}\) <em>(마이너스 주의!)</em></td>
+        </tr>
+        <tr>
+          <td><strong>④ 구체적 복소수 값</strong></td>
+          <td>\(\omega = \dfrac{-1 \pm \sqrt{3}\,i}{2}\)</td>
+          <td>\(\omega = \dfrac{1 \pm \sqrt{3}\,i}{2}\)</td>
+        </tr>
+        <tr>
+          <td><strong>⑤ 거듭제곱 주기와 합 소거</strong></td>
+          <td><strong>주기 3</strong> · 연속 3항의 합 \(= 0\)<br>(\(\omega^n + \omega^{n+1} + \omega^{n+2} = 0\))</td>
+          <td><strong>주기 6</strong> · 연속 6항의 합 \(= 0\)<br>(\(\omega^n + \omega^{n+3} = 0\), 부호 교대 3항 합 \(= 0\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 294" width="740" height="294" role="img" aria-label="방정식 x세제곱은 1과 x세제곱은 마이너스1의 허근 오메가의 단위원 위 회전 주기 비교">
+        <rect x="0" y="0" width="740" height="294" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1f2937">허근 ω의 기하적 회전 직관: x³ = 1 (120° · 정삼각형 · 주기 3) vs x³ = -1 (60° · 정육각형 · 주기 6)</text>
+
+        <!-- Left panel: x^3 = 1 -->
+        <rect x="18" y="40" width="344" height="240" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="190" y="61" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">x³ = 1 의 한 허근 ω  (ω² + ω + 1 = 0)</text>
+
+        <!-- Axes center (190, 166), r=70 -->
+        <line x1="94" y1="166" x2="286" y2="166" stroke="#94a3b8" stroke-width="1.2" />
+        <line x1="190" y1="76" x2="190" y2="254" stroke="#94a3b8" stroke-width="1.2" />
+        <circle cx="190" cy="166" r="70" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3" />
+        <!-- Triangle: (260, 166), (155, 105.4), (155, 226.6) -->
+        <polygon points="260,166 155,105.4 155,226.6" fill="rgba(43,108,176,0.10)" stroke="#2b6cb0" stroke-width="1.8" />
+        <!-- Vectors from origin -->
+        <line x1="190" y1="166" x2="260" y2="166" stroke="#2b6cb0" stroke-width="2" />
+        <line x1="190" y1="166" x2="155" y2="105.4" stroke="#c53030" stroke-width="2" />
+        <line x1="190" y1="166" x2="155" y2="226.6" stroke="#2f855a" stroke-width="2" />
+        <!-- Angle arc 120 deg -->
+        <path d="M 214 166 A 24 24 0 0 0 178 145.2" fill="none" stroke="#b7791f" stroke-width="1.8" />
+        <text x="215" y="140" font-size="10.5" font-weight="700" fill="#b7791f">120°</text>
+        <!-- Dots & Labels -->
+        <circle cx="260" cy="166" r="4.5" fill="#2b6cb0" />
+        <text x="268" y="162" font-size="11.5" font-weight="700" fill="#1e40af">1 (= ω³)</text>
+
+        <circle cx="155" cy="105.4" r="4.5" fill="#c53030" />
+        <text x="147" y="99" font-size="11.5" font-weight="700" text-anchor="end" fill="#c53030">ω = (-1+√3i)/2</text>
+
+        <circle cx="155" cy="226.6" r="4.5" fill="#2f855a" />
+        <text x="147" y="238" font-size="11.5" font-weight="700" text-anchor="end" fill="#166534">ω² = ω̄ = 1/ω</text>
+
+        <text x="190" y="269" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">정삼각형 3개 벡터 합 = 0  →  1 + ω + ω² = 0</text>
+
+        <!-- Right panel: x^3 = -1 -->
+        <rect x="378" y="40" width="344" height="240" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="550" y="61" font-size="12.5" font-weight="700" text-anchor="middle" fill="#991b1b">x³ = -1 의 한 허근 ω  (ω² - ω + 1 = 0)</text>
+
+        <!-- Axes center (550, 166), r=70 -->
+        <line x1="454" y1="166" x2="646" y2="166" stroke="#94a3b8" stroke-width="1.2" />
+        <line x1="550" y1="76" x2="550" y2="254" stroke="#94a3b8" stroke-width="1.2" />
+        <circle cx="550" cy="166" r="70" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3" />
+        <!-- Hexagon: (620,166), (585,105.4), (515,105.4), (480,166), (515,226.6), (585,226.6) -->
+        <polygon points="620,166 585,105.4 515,105.4 480,166 515,226.6 585,226.6" fill="rgba(197,48,48,0.08)" stroke="#c53030" stroke-width="1.7" />
+        <!-- Angle arc 60 deg -->
+        <path d="M 576 166 A 26 26 0 0 0 563 143.5" fill="none" stroke="#b7791f" stroke-width="1.8" />
+        <text x="580" y="150" font-size="10.5" font-weight="700" fill="#b7791f">60°</text>
+        <!-- Dots & Labels -->
+        <circle cx="620" cy="166" r="4.2" fill="#2b6cb0" />
+        <text x="628" y="170" font-size="11" font-weight="700" fill="#1e40af">1 (ω⁶)</text>
+
+        <circle cx="585" cy="105.4" r="4.5" fill="#c53030" />
+        <text x="593" y="99" font-size="11" font-weight="700" fill="#c53030">ω = (1+√3i)/2</text>
+
+        <circle cx="515" cy="105.4" r="4.5" fill="#6b46c1" />
+        <text x="507" y="99" font-size="11" font-weight="700" text-anchor="end" fill="#5b21b6">ω² (= -ω̄)</text>
+
+        <circle cx="480" cy="166" r="4.5" fill="#1f2937" />
+        <text x="472" y="170" font-size="11" font-weight="700" text-anchor="end" fill="#1f2937">-1 (ω³)</text>
+
+        <circle cx="515" cy="226.6" r="4.2" fill="#64748b" />
+        <text x="507" y="238" font-size="11" font-weight="700" text-anchor="end" fill="#475569">ω⁴ (= -ω)</text>
+
+        <circle cx="585" cy="226.6" r="4.2" fill="#2f855a" />
+        <text x="593" y="238" font-size="11" font-weight="700" fill="#166534">ω⁵ (= ω̄ = -ω²)</text>
+
+        <text x="550" y="269" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">3번 회전(180°)이면 -1, 6번 회전(360°)이면 제자리 1!</text>
+      </svg>
+      <div class="caption">단위원 위에서 보면 두 허근의 관계가 명쾌해진다. 특히 x³ = -1의 ω²은 ω̄의 정반대(원점 대칭)이므로 ω² = -ω̄가 된다!</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>암기 폭주 금지! · \(\omega\) 문제는 절대 표를 통째로 외우지 말고 10초 자가 유도 루틴을 써라!</strong>
+      시험지 빈칸에 딱 3줄만 적으면 부호 실수가 절대 발생하지 않습니다:
+      <ol>
+        <li>주어진 방정식을 인수분해한다: \(x^3 - 1 = (x-1)(x^2+x+1)=0\) 또는 \(x^3 + 1 = (x+1)(x^2-x+1)=0\).</li>
+        <li>허근 \(\omega\)는 일차인수가 아닌 <strong>이차인수의 근</strong>이므로 \(\omega^3 = \pm 1\)과 \(\omega^2 \pm \omega + 1 = 0\) 두 줄을 확정한다.</li>
+        <li>이차인수의 <strong>근과 계수의 관계</strong>(\(\omega + \overline{\omega}, \omega\overline{\omega}\))와 <strong>양변을 \(\omega\)로 나누기</strong>로 나머지 관계식(\(\omega^2\) vs \(\overline{\omega}\) vs \(\frac{1}{\omega}\))을 즉석 유도한다!</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 허근 \(\omega\)의 고차 거듭제곱과 분수식 단순화</strong>
+      <p>방정식 \(x^3 + 1 = 0\)의 한 허근을 \(\omega\)라 할 때, 다음 식의 값을 구하시오.</p>
+      <ol>
+        <li>\(A = 1 + \omega + \omega^2 + \omega^3 + \cdots + \omega^{20}\)
+          <ul>
+            <li><strong>출발 식</strong>: \((x+1)(x^2-x+1)=0\)에서 <strong>\(\omega^3 = -1,\; \omega^6 = 1,\; \omega^2 - \omega + 1 = 0\)</strong>.</li>
+            <li><strong>주기 6 소거</strong>: \(1 + \omega + \omega^2 + \omega^3 + \omega^4 + \omega^5 = (1 + \omega + \omega^2) + (-1 - \omega - \omega^2) = \mathbf{0}\)!</li>
+            <li>총 \(21\)개 항(\(\omega^0\) ~ \(\omega^{20}\))을 \(6\)개씩 묶으면 \(3\)묶음(\(18\)개 항)이 모두 \(0\)으로 사라지고 마지막 \(3\)개 항(또는 첫 \(3\)개 항 \(1 + \omega + \omega^2\))만 남는다!</li>
+            <li>\(\omega^2 - \omega + 1 = 0 \implies \omega^2 + 1 = \omega\)이므로:
+              $$ A = 1 + \omega + \omega^2 = (1 + \omega^2) + \omega = \mathbf{2\omega} $$
+            </li>
+          </ul>
+        </li>
+        <li>\(B = \dfrac{\omega^{10}}{1 - \omega^5} + \dfrac{\overline{\omega}^{10}}{1 - \overline{\omega}^5}\)
+          <ul>
+            <li>\(\omega^3 = -1\)을 이용해 차수를 \(2\) 이하로 낮춘다: \(\omega^{10} = (\omega^3)^3 \omega = -\omega\), \(\omega^5 = \omega^3 \omega^2 = -\omega^2\).</li>
+            <li>분모 단순화: \(1 - \omega^5 = 1 + \omega^2 = \omega\)! (왜? \(\omega^2 - \omega + 1 = 0 \implies 1 + \omega^2 = \omega\))</li>
+            <li>따라서 첫째 항은 \(\dfrac{-\omega}{\omega} = -1\), 켤레인 둘째 항도 똑같이 \(-1\)이므로 \(B = -1 + (-1) = \mathbf{-2}\)!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>연립이차방정식의 3대 유형과 실수해 조건</h2>
+    <p>
+      미지수가 2개(\(x, y\))인 연립이차방정식은 2022 개정 교육과정에서 <strong>'일차방정식과 이차방정식'</strong> 및 <strong>'인수분해 가능한 두 이차방정식'</strong>을 중심으로 다루며, 내신과 수능 간접 연계에서는 <strong>대칭형(\(x+y, xy\))</strong>까지 완벽히 숙달해야 합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>미지수가 2개인 연립이차방정식 핵심 유형 및 풀이 알고리즘</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>구조</th>
+          <th>표준 해법 절차</th>
+          <th>최대 해의 쌍 · 핵심 주의점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>유형 ①<br>일차 + 이차</strong></td>
+          <td>\(\begin{cases} ax + by = c \\ (\text{이차식}) = 0 \end{cases}\)</td>
+          <td>일차식을 한 문자(\(y = \cdots\))로 정리 → 이차식에 대입 → 일변수 이차방정식 풀이</td>
+          <td>최대 2쌍.<br><strong>'오직 한 쌍의 해' \(\iff\) 대입 후 이차방정식의 \(D = 0\)!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>유형 ②<br>인수분해형<br>이차 + 이차</strong></td>
+          <td>\(\begin{cases} A(x,y)B(x,y) = 0 \\ (\text{이차식}) = 0 \end{cases}\)</td>
+          <td>우변이 \(0\)인 이차식을 두 일차식의 곱으로 인수분해 → \(A=0\)과 나머지 이차식, \(B=0\)과 나머지 이차식의 <strong>2개 '일차+이차'</strong>로 분리 풀이</td>
+          <td>최대 4쌍.<br>(기하적 의미: 두 직선과 한 이차곡선의 교점)</td>
+        </tr>
+        <tr>
+          <td><strong>유형 ③<br>대칭형<br>(\(x \leftrightarrow y\) 불변)</strong></td>
+          <td>\(x\)와 \(y\)를 서로 바꾸어도 같은 두 식</td>
+          <td>① <strong>\(u = x + y,\; v = xy\)</strong> 치환하여 \((u, v)\) 구하기<br>② \(x, y\)는 이차방정식 <strong>\(t^2 - ut + v = 0\)</strong>의 두 근!</td>
+          <td>\((x, y) = (\alpha, \beta)\)와 \((\beta, \alpha)\) <strong>대칭 쌍 모두 작성!</strong><br>실수해 조건: <strong>\(u^2 - 4v \ge 0\)</strong>!</td>
+        </tr>
+        <tr>
+          <td><strong>(심화 보충)<br>상수항 소거형<br>· 이차항 소거형</strong></td>
+          <td>둘 다 바로 인수분해 불가 &amp; 대칭형도 아님</td>
+          <td>· 이차항 모두 소거 가능 → 일차식 생성(유형 ① 환원)<br>· 불가 시 상수항 소거 → \(px^2+qxy+ry^2=0\) 동차식 생성 → 인수분해(유형 ② 환원)</td>
+          <td>소거하여 만든 식은 원래 두 식 중 <strong>하나와 반드시 연립</strong>해야 함!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>대칭형 연립이차방정식 최다 실수 2가지!</strong>
+      <ol>
+        <li><strong>\((u, v)\)만 구하고 끝내거나 순서쌍을 1개만 쓰는 실수</strong>: \(t^2 - 5t + 6 = 0 \implies t = 2 \text{ 또는 } 3\)을 얻었을 때 \((x, y)\)는 <strong>\((2, 3)\)과 \((3, 2)\) 두 쌍 모두</strong> 답이 됩니다!</li>
+        <li><strong>실수해 조건 \(u^2 - 4v \ge 0\) 누락</strong>: 문제에서 "실수 \(x, y\)가 존재하도록 하는 실수 \(k\)의 범위"를 물으면, \((u, v)\)가 실수로 나왔더라도 \(t^2 - ut + v = 0\)이 허근을 가지면 \(x, y\)는 허수입니다! 반드시 <strong>판별식 \(D_t = u^2 - 4v \ge 0\)</strong>을 끝까지 적용해야 합니다.</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-3 · 인수분해형 연립이차방정식 &amp; 대칭형 실근 조건</strong>
+      <ol>
+        <li><strong>인수분해형</strong>: 연립방정식 \(\begin{cases} x^2 - 3xy + 2y^2 = 0 & \cdots \text{①} \\ x^2 + y^2 = 10 & \cdots \text{②} \end{cases}\)을 푸시오.
+          <ul>
+            <li>①을 인수분해하면 \((x - y)(x - 2y) = 0 \implies x = y \text{ 또는 } x = 2y\).</li>
+            <li><strong>(i) \(x = y\)를 ②에 대입</strong>: \(2y^2 = 10 \implies y = \pm\sqrt{5}\), 따라서 <strong>\((\sqrt{5}, \sqrt{5}),\; (-\sqrt{5}, -\sqrt{5})\)</strong>.</li>
+            <li><strong>(ii) \(x = 2y\)를 ②에 대입</strong>: \(4y^2 + y^2 = 10 \implies y^2 = 2 \implies y = \pm\sqrt{2}\), 따라서 <strong>\((2\sqrt{2}, \sqrt{2}),\; (-2\sqrt{2}, -\sqrt{2})\)</strong>.</li>
+            <li>총 <strong>4쌍</strong>의 실수해를 얻는다!</li>
+          </ul>
+        </li>
+        <li><strong>대칭형 실수해 조건</strong>: 연립방정식 \(\begin{cases} x + y = k \\ x^2 + y^2 = 8 \end{cases}\)이 <strong>실근</strong>을 갖도록 하는 실수 \(k\)의 값의 범위를 구하시오.
+          <ul>
+            <li>\(u = x + y = k\), \(v = xy\)라 하면 \(x^2 + y^2 = u^2 - 2v = 8 \implies v = \dfrac{k^2 - 8}{2}\).</li>
+            <li>\(x, y\)는 이차방정식 \(t^2 - kt + \dfrac{k^2 - 8}{2} = 0\)의 두 근이므로 실근을 가질 조건은:
+              $$ D_t = k^2 - 4 \cdot \frac{k^2 - 8}{2} \ge 0 \implies k^2 - 2k^2 + 16 \ge 0 \implies k^2 \le 16 \implies \mathbf{-4 \le k \le 4} $$
+              <em>(기하적 검산: 원 \(x^2 + y^2 = 8\)과 직선 \(x + y = k\)가 만날 조건 \(\frac{|k|}{\sqrt{2}} \le 2\sqrt{2} \iff |k| \le 4\)와 완벽히 일치한다!)</em></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 고차방정식(복이차·상반·ω)과 연립이차방정식의 구조적 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "사차방정식 \(x^4 + x^2 + 1 = 0\)에 유리근 후보 \(\pm 1\)을 넣어 봐도 \(0\)이 안 됩니다. 조립제법이 먹히지 않는 이 사차방정식은 어떻게 이차식 두 개로 쪼갤 수 있을까요?" (복이차 Type B \(A^2 - B^2\) 변형의 필요성 유발)
+          ② "\(x^3 = 1\)의 근은 당연히 \(x = 1\) 하나 아닌가요? 왜 복소수 범위에서는 근이 3개이고, 나머지 두 허근은 서로 제곱하면 상대방이 되는 신기한 성질을 가질까요?" (허근 \(\omega\) 도입)
+          ③ "연립방정식 \(x+y=2,\; xy=5\)는 \(u=2, v=5\)로 깔끔한 실수인데, 과연 이걸 만족시키는 실수 \(x, y\)가 존재할까요?" (대칭형 보조방정식 판별식 \(u^2-4v \ge 0\)의 필요성 깨우기)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>복이차 Type B에서 \((x^2 + 3)^2 - 4x^2\) 대신 \((x^2 - 3)^2 + 8x^2\)을 골라 막히는 오류</strong>: 완전제곱식을 만드는 선택지가 \(+\)와 \(-\) 두 가지일 때, 반드시 <strong>"뒤에 남는 항이 '마이너스(−) 제곱식'이 되는 쪽을 선택해야 합차 공식 \(A^2 - B^2\)가 작동한다!"</strong>는 결정 기준을 칠판에 두 갈래로 대비해 보여 준다.
+          ② <strong>\(x^3 = 1\)과 \(x^3 = -1\)의 \(\omega\) 공식을 뒤섞어 부호 오답 속출</strong>: 두 경우의 8~10개 공식을 암기 리스트로 주면 시험장에서 100% 꼬인다. 반드시 <strong>"암기 금지! 오직 2줄(\(x^3 \mp 1 = 0\) 인수분해)에서 근과 계수·양변 \(\div \omega\)로 즉석 유도"</strong>를 훈련시키고, 본문 SVG #4의 정삼각형(120°) vs 정육각형(60°) 시각 앵커를 함께 각인시키면 부호 혼동이 사라진다.
+          ③ <strong>연립이차방정식에서 '오직 한 쌍의 해' 조건을 \(D = 0\)으로 구한 뒤, \(x\)의 계수가 \(0\)이 되는 퇴화 경우를 놓치거나 복이차 방정식에서 \(t = 0\) 중근 케이스를 누락</strong>: 연립 후 최고차항 계수에 미지수가 걸려 있다면 이차방정식 여부부터 점검하는 습관을 강조한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 고차방정식 해법 의사결정 트리(Flowchart) 판서</strong>: <code>공통인수/공식? → 치환 가능(4개 곱)? → 짝수차만(복이차)? → 계수 대칭(상반)? → 일반형(유리근+조립제법)!</code> 순서대로 한 눈에 조망하게 한 뒤 각 가지마다 대표 1문항씩 시연한다. → <strong>② 대칭형 연립이차방정식의 기하적 이중 확인</strong>(\(x^2+y^2=8\)과 \(x+y=k\)의 교점 그림을 옆에 그려, 대수적 조건 \(u^2-4v \ge 0\)이 원과 직선의 접선 조건과 같은 이야기임을 연결하면 공통수학2로의 교량이 완성된다!).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          공통수학1 '인수분해·인수정리·조립제법'(선수) ↔ 고1 '공통수학2 도형의 방정식(원과 직선의 위치 관계 = 일차+이차 연립이차방정식!)', 고2 '미적분Ⅰ'에서 삼차·사차함수의 극값 및 방정식 실근 개수 판별(그래프 개형과 결합), 고2 '대수'의 거듭제곱근과 복소근의 대칭성(후속)으로 확장된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 교육과정 성취기준 해설상 <strong>미지수가 3개인 연립일차방정식은 삭제</strong>되었으며, 연립이차방정식에서도 지나치게 기교적인 상수항·이차항 소거 계산은 지양하도록 안내한다. 정규 수업과 기본 평가는 '인수정리 삼차·사차', '일차+이차', '인수분해형 이차+이차'를 탄탄히 다루고, 상반방정식·복이차 근의 판별·대칭형 실근 조건은 심화 탐구 및 상위권 변별 문항으로 위계화하여 제시하라.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 여러 가지 부등식 -->
+    <!-- ===================================================================== -->
+    <h1>여러 가지 부등식</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>10공수1-02-09</var> <var>10공수1-02-10</var> <var>10공수1-02-11</var></span>
+      <ul>
+        <li><strong>중2 일차부등식</strong>: 부등식의 양변에 음수를 곱하거나 나눌 때 부등호 방향이 반대로 바뀐다.</li>
+        <li><strong>중1·중3 절댓값</strong>: 수직선 위 원점으로부터의 거리 \(|a|\) 및 두 점 사이의 거리 \(|x - c|\), 부호별 정의(\(A \ge 0 \Rightarrow |A|=A,\; A &lt; 0 \Rightarrow |A|=-A\)).</li>
+        <li><strong>앞 단원 이차방정식과 이차함수</strong>: 이차함수의 볼록 방향(\(a\)의 부호), \(x\)축 교점(판별식 \(D\)), 대칭축 \(x = -\frac{b}{2a}\).</li>
+      </ul>
+    </div>
+
+    <p>
+      방정식이 그래프의 <strong>'만나는 점(교점)'</strong>을 찾는 문제라면, 부등식은 그래프가 <strong>'어느 쪽이 더 위에 있는가(영역)'</strong>를 판정하는 문제입니다.
+      이 중단원에서는 연립일차부등식의 경계 처리부터 절댓값 일차부등식의 거리·구간 직관, 이차부등식의 6가지 그래프 개형, 그리고 내신·수능의 최고 변별 주제인 <strong>이차방정식의 근의 분리(실근의 위치)</strong>까지 부등식의 모든 논리를 완결합니다.
+    </p>
+
+    <h2>일차부등식 \(ax &gt; b\)의 완전 분류와 연립일차부등식</h2>
+    <p>
+      계수에 미지수 \(a\)가 들어 있는 부등식 \(ax &gt; b\)는 절대로 무작정 양변을 \(a\)로 나누어서는 안 됩니다.
+      \(a\)가 양수인지, 음수인지, \(0\)인지에 따라 부등호 방향과 해의 존재 여부 자체가 완전히 달라지기 때문입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>미지수 계수 일차부등식 \(ax &gt; b\)의 완전 케이스 분류표</caption>
+      <thead>
+        <tr>
+          <th>\(a\)의 조건</th>
+          <th>\(b\)의 조건</th>
+          <th>부등식 형태</th>
+          <th>해</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(a &gt; 0\)</strong></td>
+          <td>모든 실수</td>
+          <td>양변을 양수 \(a\)로 나눔</td>
+          <td>\(x &gt; \dfrac{b}{a}\) (부등호 유지)</td>
+        </tr>
+        <tr>
+          <td><strong>\(a &lt; 0\)</strong></td>
+          <td>모든 실수</td>
+          <td>양변을 음수 \(a\)로 나눔</td>
+          <td>\(x &lt; \dfrac{b}{a}\) (<strong>부등호 반전!</strong>)</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>\(a = 0\)</strong></td>
+          <td>\(b &lt; 0\)</td>
+          <td>\(0 \cdot x &gt; (\text{음수})\)</td>
+          <td><strong>해는 모든 실수</strong> (어떤 \(x\)를 넣어도 \(0 &gt; \text{음수}\) 참!)</td>
+        </tr>
+        <tr>
+          <td>\(b \ge 0\)</td>
+          <td>\(0 \cdot x &gt; (0\text{ 또는 양수})\)</td>
+          <td><strong>해가 없다</strong> (좌변은 항상 \(0\)이므로 거짓!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>연립일차부등식의 해법과 \(A &lt; B &lt; C\) 꼴의 절대 분리 규칙</strong>
+      <ol>
+        <li><strong>연립일차부등식</strong>: 각각의 일차부등식을 푼 뒤, <strong>수직선 위에 함께 표시하여 공통부분(교집합)</strong>을 구한다.</li>
+        <li><strong>연속 부등식 \(A &lt; B &lt; C\) 꼴</strong>: 반드시 인접한 두 쌍인
+          $$ \begin{cases} A &lt; B \\ B &lt; C \end{cases} $$
+          로 분리하여 연립해야 한다!</li>
+        <li><strong>특수한 해</strong>:
+          <ul>
+            <li>\(\begin{cases} x \ge a \\ x \le a \end{cases} \implies\) 해는 <strong>\(x = a\) (단 1개)</strong></li>
+            <li>\(\begin{cases} x &gt; a \\ x \le a \end{cases}\) 또는 \(\begin{cases} x &lt; a \\ x &gt; a \end{cases} \implies\) <strong>해가 없다</strong></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>치명적 함정 2종 · \(A &lt; B &lt; C\) 잘못 묶기 &amp; 정수 해 개수 경계 등호(\(\le\) vs \(&lt;\))!</strong>
+      <ul>
+        <li><strong>\(A &lt; B &lt; C\)를 \(\{A &lt; C,\; B &lt; C\}\)로 묶으면 오답!</strong> 예: \(A=5, B=2, C=10\)은 \(A &lt; C\)와 \(B &lt; C\)는 모두 만족하지만 정작 \(A &lt; B\) (\(5 &lt; 2\))가 거짓이다! 반드시 가운데 항 \(B\)를 양쪽에 끼워 <strong>\(\{A &lt; B,\; B &lt; C\}\)</strong>로만 분리하라.</li>
+        <li><strong>정수 해 개수에서 경계 등호 판정법</strong>: 예를 들어 \(1 &lt; x &lt; a\) 안에 정수가 정확히 3개(\(2, 3, 4\)) 들어가도록 하는 실수 \(a\)의 범위를 구할 때, 대충 \(4 &lt; a &lt; 5\)라고 쓰면 틀린다!
+          <strong>반드시 경계값 \(a = 4\)와 \(a = 5\)를 부등식에 직접 대입해 검증</strong>한다:
+          <ul>
+            <li>\(a = 4\) 대입: \(1 &lt; x &lt; 4\) → 정수는 \(2, 3\) (2개, 탈락 → \(4 &lt; a\))</li>
+            <li>\(a = 5\) 대입: \(1 &lt; x &lt; 5\) → 정수는 \(2, 3, 4\) (<strong>딱 3개, 합격!</strong> → \(a \le 5\))</li>
+          </ul>
+          따라서 정답은 <strong>\(4 &lt; a \le 5\)</strong>이다!
+        </li>
+      </ul>
+    </div>
+
+    <h2>절댓값 기호를 포함한 일차부등식 — 수직선 거리 직관 vs 구간 분할</h2>
+    <p>
+      절댓값 기호 \(|x - c|\)의 기하적 본질은 <strong>"수직선 위에서 점 \(x\)와 기준점 \(c\) 사이의 거리"</strong>입니다.
+      절댓값이 하나이고 우변이 양수 상수일 때는 수직선 거리 직관으로 1초 만에 풀고, 절댓값이 2개 이상이거나 우변에 문자 \(x\)가 있을 때는 <strong>구간 분할법</strong>으로 엄밀하게 해결합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>절댓값 일차부등식 2트랙 완벽 해법</strong>
+      <ol>
+        <li><strong>트랙 ① 수직선 거리 직관 (\(a &gt; 0,\; 0 &lt; a &lt; b\) 상수일 때)</strong>:
+          <ul>
+            <li>\(|x - c| &lt; a \;\Longleftrightarrow\; \mathbf{c - a &lt; x &lt; c + a}\) <em>(기준점 \(c\)에서 거리가 \(a\) 미만 → 안쪽 사이 범위!)</em></li>
+            <li>\(|x - c| &gt; a \;\Longleftrightarrow\; \mathbf{x &lt; c - a \;\text{또는}\; x &gt; c + a}\) <em>(기준점 \(c\)에서 거리가 \(a\) 초과 → 바깥쪽 날개!)</em></li>
+            <li>\(a &lt; |x - c| &lt; b \;\Longleftrightarrow\; \mathbf{(c - b &lt; x &lt; c - a) \;\text{또는}\; (c + a &lt; x &lt; c + b)}\)</li>
+          </ul>
+        </li>
+        <li><strong>트랙 ② 구간 분할 4단계 알고리즘 (절댓값 2개 이상 또는 우변에 \(x\) 포함)</strong>:
+          <ul>
+            <li><strong>1단계</strong>: 각 절댓값 안의 식이 \(0\)이 되는 \(x\)값(경계점)을 모두 찾는다.</li>
+            <li><strong>2단계</strong>: 경계점들로 수직선을 구간 분할한다 (경계점이 \(n\)개면 구간은 \(n + 1\)개).</li>
+            <li><strong>3단계</strong>: 각 구간 안에서 절댓값 내부의 부호를 판정해 절댓값을 벗겨 푼 뒤, <strong>반드시 '해당 구간의 범위'와 '풀이 결과'의 교집합(\(\cap\))</strong>을 구한다!</li>
+            <li><strong>4단계</strong>: 모든 구간에서 구한 해를 <strong>합집합(\(\cup\))</strong>으로 합친다.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 292" width="740" height="292" role="img" aria-label="절댓값 일차부등식의 수직선 거리 직관과 절댓값 두 개 함수 그래프의 구간 분할 시각화">
+        <rect x="0" y="0" width="740" height="292" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1f2937">절댓값 부등식의 두 가지 시선: ① 수직선 거리 직관 vs ② 구간 분할 · 양동이(사다리꼴) 그래프</text>
+
+        <!-- Left panel: Number line distance intuition -->
+        <rect x="18" y="40" width="348" height="238" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="192" y="61" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">① |x - c| = 점 x와 중심 c 사이의 거리 (a &gt; 0)</text>
+
+        <!-- Top line: |x - c| < a -->
+        <text x="34" y="86" font-size="11.5" font-weight="700" fill="#1e40af">|x - c| &lt; a  (거리 &lt; a : 안쪽 사이 범위)</text>
+        <line x1="42" y1="126" x2="342" y2="126" stroke="#64748b" stroke-width="1.6" />
+        <polygon points="342,126 334,122 334,130" fill="#64748b" />
+        <!-- Active blue interval -->
+        <rect x="118" y="114" width="148" height="12" fill="rgba(43,108,176,0.22)" />
+        <line x1="118" y1="126" x2="266" y2="126" stroke="#2b6cb0" stroke-width="4" />
+        <!-- Distance arcs -->
+        <path d="M 118 112 Q 155 96 192 112" fill="none" stroke="#2f855a" stroke-width="1.4" stroke-dasharray="3,2" />
+        <path d="M 192 112 Q 229 96 266 112" fill="none" stroke="#2f855a" stroke-width="1.4" stroke-dasharray="3,2" />
+        <text x="155" y="102" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">거리 a</text>
+        <text x="229" y="102" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">거리 a</text>
+        <!-- Dots -->
+        <circle cx="192" cy="126" r="3.5" fill="#1f2937" />
+        <circle cx="118" cy="126" r="4.5" fill="#ffffff" stroke="#2b6cb0" stroke-width="2.2" />
+        <circle cx="266" cy="126" r="4.5" fill="#ffffff" stroke="#2b6cb0" stroke-width="2.2" />
+        <text x="118" y="145" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">c - a</text>
+        <text x="192" y="145" font-size="11" font-weight="700" text-anchor="middle" fill="#1f2937">c</text>
+        <text x="266" y="145" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">c + a</text>
+
+        <!-- Bottom line: |x - c| > a -->
+        <text x="34" y="180" font-size="11.5" font-weight="700" fill="#c53030">|x - c| &gt; a  (거리 &gt; a : 바깥쪽 날개 범위)</text>
+        <line x1="42" y1="218" x2="342" y2="218" stroke="#64748b" stroke-width="1.6" />
+        <polygon points="342,218 334,214 334,222" fill="#64748b" />
+        <!-- Active red wings -->
+        <rect x="46" y="206" width="72" height="12" fill="rgba(197,48,48,0.20)" />
+        <rect x="266" y="206" width="70" height="12" fill="rgba(197,48,48,0.20)" />
+        <line x1="46" y1="218" x2="118" y2="218" stroke="#c53030" stroke-width="4" />
+        <line x1="266" y1="218" x2="336" y2="218" stroke="#c53030" stroke-width="4" />
+        <polygon points="44,218 52,213 52,223" fill="#c53030" />
+        <polygon points="338,218 330,213 330,223" fill="#c53030" />
+        <!-- Dots -->
+        <circle cx="192" cy="218" r="3.5" fill="#1f2937" />
+        <circle cx="118" cy="218" r="4.5" fill="#ffffff" stroke="#c53030" stroke-width="2.2" />
+        <circle cx="266" cy="218" r="4.5" fill="#ffffff" stroke="#c53030" stroke-width="2.2" />
+        <text x="118" y="237" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">c - a</text>
+        <text x="192" y="237" font-size="11" font-weight="700" text-anchor="middle" fill="#1f2937">c</text>
+        <text x="266" y="237" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">c + a</text>
+        <text x="192" y="264" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">등호(≤, ≥)가 있으면 빈 동그라미 ○ → 채운 점 ●!</text>
+
+        <!-- Right panel: Bucket graph y = |x + 1| + |x - 3| <= 6 -->
+        <rect x="380" y="40" width="342" height="238" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="551" y="61" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2f855a">② y = |x + 1| + |x - 3| 그래프와 부등식 ≤ 6 해</text>
+
+        <!-- 3 zone shading -->
+        <rect x="406" y="74" width="93" height="150" fill="rgba(43,108,176,0.05)" />
+        <rect x="499" y="74" width="104" height="150" fill="rgba(47,133,90,0.08)" />
+        <rect x="603" y="74" width="93" height="150" fill="rgba(197,48,48,0.05)" />
+
+        <!-- Zone labels at top -->
+        <text x="452" y="88" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">① x &lt; -1</text>
+        <text x="551" y="88" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">② -1 ≤ x &lt; 3</text>
+        <text x="650" y="88" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">③ x ≥ 3</text>
+
+        <!-- Vertical boundary lines at x = -1 (499) and x = 3 (603) -->
+        <line x1="499" y1="74" x2="499" y2="224" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3" />
+        <line x1="603" y1="74" x2="603" y2="224" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3" />
+
+        <!-- x-axis at y = 224 -->
+        <line x1="402" y1="224" x2="704" y2="224" stroke="#334155" stroke-width="1.5" />
+        <polygon points="704,224 696,220 696,228" fill="#334155" />
+
+        <!-- Horizontal line y = 6 at y = 128 -->
+        <line x1="406" y1="128" x2="696" y2="128" stroke="#c53030" stroke-width="1.7" stroke-dasharray="5,3" />
+        <text x="698" y="125" font-size="10.5" font-weight="700" text-anchor="end" fill="#c53030">y = 6</text>
+
+        <!-- Bucket polyline: (-3,8)=(447,96), (-1,4)=(499,160), (3,4)=(603,160), (5,8)=(655,96) -->
+        <polyline points="447,96 499,160 603,160 655,96" fill="none" stroke="#2b6cb0" stroke-width="2.6" />
+        <!-- Active portion <= 6: (-2,6)=(473,128) -> (499,160) -> (603,160) -> (629,128) -->
+        <polyline points="473,128 499,160 603,160 629,128" fill="none" stroke="#2f855a" stroke-width="3.6" />
+
+        <!-- Projection dashed lines from intersections (-2,6) and (4,6) to x-axis -->
+        <line x1="473" y1="128" x2="473" y2="224" stroke="#c53030" stroke-width="1.2" stroke-dasharray="3,2" />
+        <line x1="629" y1="128" x2="629" y2="224" stroke="#c53030" stroke-width="1.2" stroke-dasharray="3,2" />
+        <!-- Highlighted solution on x-axis [-2, 4] -->
+        <line x1="473" y1="224" x2="629" y2="224" stroke="#2f855a" stroke-width="4.2" />
+        <circle cx="473" cy="224" r="4" fill="#2f855a" />
+        <circle cx="629" cy="224" r="4" fill="#2f855a" />
+        <circle cx="473" cy="128" r="4" fill="#c53030" />
+        <circle cx="629" cy="128" r="4" fill="#c53030" />
+
+        <!-- Labels on graph -->
+        <text x="551" y="153" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">최솟값 y = 4 (평평한 바닥!)</text>
+        <text x="473" y="241" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">-2</text>
+        <text x="499" y="241" font-size="10" text-anchor="middle" fill="#475569">-1</text>
+        <text x="603" y="241" font-size="10" text-anchor="middle" fill="#475569">3</text>
+        <text x="629" y="241" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">4</text>
+        <text x="551" y="264" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">해: -2 ≤ x ≤ 4  (바닥 4보다 작은 k면 해 없음!)</text>
+      </svg>
+      <div class="caption">y = |x - a| + |x - b| (a &lt; b)는 구간 [a, b]에서 높이가 b - a로 평평한 사다리꼴(양동이) 그래프가 된다. 따라서 부등식 |x-a| + |x-b| ≤ k가 해를 가질 조건은 단 1초 만에 k ≥ b - a로 판별된다!</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 절댓값 2개 부등식 구간 분할 정석 풀이 + 그래프 검산</strong>
+      <p>부등식 \(|x + 1| + |x - 3| \le 6\)을 푸시오.</p>
+      <ol>
+        <li><strong>경계점 확인 및 3개 구간 분할</strong>: \(x + 1 = 0 \Rightarrow x = -1\), \(x - 3 = 0 \Rightarrow x = 3\)이므로 <strong>① \(x &lt; -1\)</strong>, <strong>② \(-1 \le x &lt; 3\)</strong>, <strong>③ \(x \ge 3\)</strong>으로 나눈다.</li>
+        <li><strong>① \(x &lt; -1\)일 때</strong>: 둘 다 음수이므로 \(-(x + 1) - (x - 3) \le 6 \implies -2x + 2 \le 6 \implies x \ge -2\).
+          <br>구간 조건 \(x &lt; -1\)과의 <strong>교집합</strong>: <strong>\(-2 \le x &lt; -1\)</strong>.</li>
+        <li><strong>② \(-1 \le x &lt; 3\)일 때</strong>: 앞은 \(0\) 이상, 뒤는 음수이므로 \((x + 1) - (x - 3) \le 6 \implies 4 \le 6\) (항상 참!).
+          <br>구간 조건 \(-1 \le x &lt; 3\)과의 <strong>교집합</strong>: <strong>\(-1 \le x &lt; 3\)</strong> 전체!</li>
+        <li><strong>③ \(x \ge 3\)일 때</strong>: 둘 다 \(0\) 이상이므로 \((x + 1) + (x - 3) \le 6 \implies 2x - 2 \le 6 \implies x \le 4\).
+          <br>구간 조건 \(x \ge 3\)과의 <strong>교집합</strong>: <strong>\(3 \le x \le 4\)</strong>.</li>
+        <li><strong>최종 해 (3개 구간의 합집합!)</strong>: 세 구간이 경계 \(-1\)과 \(3\)에서 매끄럽게 이어지므로:
+          $$ \mathbf{-2 \le x \le 4} $$
+          <em>(SVG 양동이 그래프의 초록색 구간 \([-2, 4]\)와 100% 일치한다!)</em></li>
+      </ol>
+    </div>
+
+    <h2>이차부등식과 이차함수의 관계 — 6가지 그래프 개형과 절대부등식</h2>
+    <p>
+      이차부등식을 푸는 가장 강력하고 유일하게 완벽한 원리는 <strong>좌변을 이차함수 \(y = ax^2 + bx + c\)의 그래프로, 우변 \(0\)을 \(x\)축으로 해석</strong>하는 것입니다.
+      항상 양변에 \(-1\)을 곱해서라도 먼저 <strong>최고차항 계수 \(a &gt; 0\) (아래로 볼록)</strong>으로 통일해 두면 머릿속이 2배로 단순해집니다!
+    </p>
+    <ul>
+      <li><strong>\(ax^2 + bx + c &gt; 0\)의 해</strong> = 포물선이 \(x\)축보다 <strong>위쪽</strong>에 그려지는 \(x\)의 범위</li>
+      <li><strong>\(ax^2 + bx + c &lt; 0\)의 해</strong> = 포물선이 \(x\)축보다 <strong>아래쪽</strong>에 그려지는 \(x\)의 범위</li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 348" width="740" height="348" role="img" aria-label="이차함수 y=ax제곱+bx+c의 a부호와 판별식 D부호에 따른 6가지 개형 및 이차부등식 해 영역 도해">
+        <rect x="0" y="0" width="740" height="348" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="700" fill="#1f2937">이차부등식 완벽 정복을 위한 이차함수 y = ax² + bx + c 의 6가지 개형 (a &gt; 0 / a &lt; 0 × D &gt; 0, D = 0, D &lt; 0)</text>
+
+        <!-- Row 1: a > 0 -->
+        <text x="20" y="48" font-size="12" font-weight="700" fill="#1e40af">① a &gt; 0 (아래로 볼록 — 표준 기준! 부등식의 a가 음수면 양변에 -1을 곱해 이 줄로 전환)</text>
+        <rect x="18" y="56" width="226" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="257" y="56" width="226" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="496" y="56" width="226" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+
+        <!-- a > 0, D > 0 (center 131, x-axis y=132, vertex y=150, w=50, h=50 -> roots 101, 161) -->
+        <text x="131" y="75" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e40af">a &gt; 0, D &gt; 0</text>
+        <line x1="36" y1="132" x2="226" y2="132" stroke="#475569" stroke-width="1.4" />
+        <!-- Shaded intervals on x-axis -->
+        <line x1="40" y1="132" x2="101" y2="132" stroke="#2b6cb0" stroke-width="3.6" />
+        <line x1="161" y1="132" x2="222" y2="132" stroke="#2b6cb0" stroke-width="3.6" />
+        <line x1="101" y1="132" x2="161" y2="132" stroke="#c53030" stroke-width="3.6" />
+        <path d="M 81 100 Q 131 200 181 100" fill="none" stroke="#1f2937" stroke-width="2.2" />
+        <circle cx="101" cy="132" r="3.8" fill="#ffffff" stroke="#1f2937" stroke-width="1.8" />
+        <circle cx="161" cy="132" r="3.8" fill="#ffffff" stroke="#1f2937" stroke-width="1.8" />
+        <text x="95" y="148" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1f2937">α</text>
+        <text x="167" y="148" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1f2937">β</text>
+        <text x="131" y="172" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">&gt;0: 바깥쪽   <tspan fill="#c53030">&lt;0: α &lt; x &lt; β</tspan></text>
+
+        <!-- a > 0, D = 0 (center 370, x-axis y=132, vertex y=132) -->
+        <text x="370" y="75" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">a &gt; 0, D = 0 (접함)</text>
+        <line x1="275" y1="132" x2="465" y2="132" stroke="#475569" stroke-width="1.4" />
+        <path d="M 324 86 Q 370 178 416 86" fill="none" stroke="#2f855a" stroke-width="2.4" />
+        <circle cx="370" cy="132" r="4.2" fill="#c53030" />
+        <text x="370" y="149" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c53030">α (y = 0)</text>
+        <text x="370" y="172" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">≥0: 모든 실수!  <tspan fill="#c53030">&gt;0: x≠α / ≤0: x=α</tspan></text>
+
+        <!-- a > 0, D < 0 (center 609, x-axis y=132, vertex y=114) -->
+        <text x="609" y="75" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">a &gt; 0, D &lt; 0 (항상 양수!)</text>
+        <line x1="514" y1="132" x2="704" y2="132" stroke="#475569" stroke-width="1.4" />
+        <rect x="518" y="84" width="182" height="48" fill="rgba(43,108,176,0.08)" />
+        <path d="M 565 76 Q 609 152 653 76" fill="none" stroke="#2b6cb0" stroke-width="2.5" />
+        <text x="609" y="152" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e40af">모든 실수 x에서 f(x) &gt; 0 ★</text>
+        <text x="609" y="172" font-size="10" font-weight="700" text-anchor="middle" fill="#c53030">f(x) &lt; 0, f(x) ≤ 0: 해 없음</text>
+
+        <!-- Row 2: a < 0 -->
+        <text x="20" y="206" font-size="12" font-weight="700" fill="#991b1b">② a &lt; 0 (위로 볼록 — 특히 '모든 실수에서 f(x) &lt; 0' 절대부등식 판정 시 필수 개형!)</text>
+        <rect x="18" y="214" width="226" height="124" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="257" y="214" width="226" height="124" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="496" y="214" width="226" height="124" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+
+        <!-- a < 0, D > 0 (center 131, x-axis y=274, vertex y=256, w=50, h=50 -> roots 101, 161) -->
+        <text x="131" y="233" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">a &lt; 0, D &gt; 0</text>
+        <line x1="36" y1="274" x2="226" y2="274" stroke="#475569" stroke-width="1.4" />
+        <line x1="101" y1="274" x2="161" y2="274" stroke="#2b6cb0" stroke-width="3.6" />
+        <line x1="40" y1="274" x2="101" y2="274" stroke="#c53030" stroke-width="3.6" />
+        <line x1="161" y1="274" x2="222" y2="274" stroke="#c53030" stroke-width="3.6" />
+        <path d="M 81 306 Q 131 206 181 306" fill="none" stroke="#1f2937" stroke-width="2.2" />
+        <circle cx="101" cy="274" r="3.8" fill="#ffffff" stroke="#1f2937" stroke-width="1.8" />
+        <circle cx="161" cy="274" r="3.8" fill="#ffffff" stroke="#1f2937" stroke-width="1.8" />
+        <text x="95" y="266" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1f2937">α</text>
+        <text x="167" y="266" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1f2937">β</text>
+        <text x="131" y="326" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">&gt;0: α &lt; x &lt; β   <tspan fill="#c53030">&lt;0: 바깥쪽</tspan></text>
+
+        <!-- a < 0, D = 0 (center 370, x-axis y=268, vertex y=268) -->
+        <text x="370" y="233" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">a &lt; 0, D = 0 (접함)</text>
+        <line x1="275" y1="268" x2="465" y2="268" stroke="#475569" stroke-width="1.4" />
+        <path d="M 326 310 Q 370 226 414 310" fill="none" stroke="#2f855a" stroke-width="2.4" />
+        <circle cx="370" cy="268" r="4.2" fill="#c53030" />
+        <text x="370" y="258" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c53030">α</text>
+        <text x="370" y="326" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">≤0: 모든 실수!  <tspan fill="#c53030">&lt;0: x≠α / ≥0: x=α</tspan></text>
+
+        <!-- a < 0, D < 0 (center 609, x-axis y=260, vertex y=276) -->
+        <text x="609" y="233" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">a &lt; 0, D &lt; 0 (항상 음수!)</text>
+        <line x1="514" y1="260" x2="704" y2="260" stroke="#475569" stroke-width="1.4" />
+        <rect x="518" y="260" width="182" height="50" fill="rgba(197,48,48,0.08)" />
+        <path d="M 565 314 Q 609 238 653 314" fill="none" stroke="#c53030" stroke-width="2.5" />
+        <text x="609" y="251" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">모든 실수 x에서 f(x) &lt; 0 ★</text>
+        <text x="609" y="326" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">f(x) &gt; 0, f(x) ≥ 0: 해 없음</text>
+      </svg>
+      <div class="caption">이차부등식을 외워서 풀면 D = 0, D &lt; 0의 특수 해에서 반드시 실수한다. 머릿속에 3초만 포물선을 그려 x축 위/아래를 눈으로 읽으면 12가지 경우가 단 하나의 원리로 통합된다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>\(a &gt; 0\)일 때 이차부등식 \(ax^2 + bx + c \lesseqgtr 0\)의 해 총정리표 (\(\alpha &lt; \beta\))</caption>
+      <thead>
+        <tr>
+          <th>부등식 (\(a &gt; 0\))</th>
+          <th>\(D &gt; 0\) (두 실근 \(\alpha &lt; \beta\))</th>
+          <th>\(D = 0\) (중근 \(\alpha\))</th>
+          <th>\(D &lt; 0\) (허근 · 붕 뜸)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(ax^2 + bx + c &gt; 0\)</strong></td>
+          <td>\(x &lt; \alpha \;\text{또는}\; x &gt; \beta\)</td>
+          <td><strong>\(x \neq \alpha\)인 모든 실수</strong> ★</td>
+          <td><strong>모든 실수</strong> ★</td>
+        </tr>
+        <tr>
+          <td><strong>\(ax^2 + bx + c \ge 0\)</strong></td>
+          <td>\(x \le \alpha \;\text{또는}\; x \ge \beta\)</td>
+          <td><strong>모든 실수</strong> ★</td>
+          <td><strong>모든 실수</strong> ★</td>
+        </tr>
+        <tr>
+          <td><strong>\(ax^2 + bx + c &lt; 0\)</strong></td>
+          <td>\(\alpha &lt; x &lt; \beta\)</td>
+          <td>해가 없다</td>
+          <td>해가 없다</td>
+        </tr>
+        <tr>
+          <td><strong>\(ax^2 + bx + c \le 0\)</strong></td>
+          <td>\(\alpha \le x \le \beta\)</td>
+          <td><strong>\(x = \alpha\) (단 1개!)</strong> ★</td>
+          <td>해가 없다</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>이차부등식이 '모든 실수 \(x\)'에 대하여 항상 성립할 조건 (절대부등식 핵심 공식)</strong>
+      \(a \neq 0\)인 이차식 \(f(x) = ax^2 + bx + c\)에 대하여:
+      <ol>
+        <li>모든 실수 \(x\)에서 \(ax^2 + bx + c &gt; 0 \;\Longleftrightarrow\; \mathbf{a &gt; 0 \;\text{이고}\; D &lt; 0}\)</li>
+        <li>모든 실수 \(x\)에서 \(ax^2 + bx + c \ge 0 \;\Longleftrightarrow\; \mathbf{a &gt; 0 \;\text{이고}\; D \le 0}\)</li>
+        <li>모든 실수 \(x\)에서 \(ax^2 + bx + c &lt; 0 \;\Longleftrightarrow\; \mathbf{a &lt; 0 \;\text{이고}\; D &lt; 0}\)</li>
+        <li>모든 실수 \(x\)에서 \(ax^2 + bx + c \le 0 \;\Longleftrightarrow\; \mathbf{a &lt; 0 \;\text{이고}\; D \le 0}\)</li>
+      </ol>
+      <em>(기억 팁: 모든 실수에서 항상 성립하려면 그래프가 \(x\)축을 절대 뚫고 반대편으로 넘어가면 안 되므로, <strong>볼록 방향은 부등호 방향과 일치</strong>시키고 <strong>판별식은 항상 \(D &lt; 0\) 또는 \(D \le 0\)</strong>이다!)</em>
+    </div>
+
+    <div class="warn-box">
+      <strong>내신 최다 실수 1위 경보! · "이차부등식" vs 그냥 "부등식" (\(a = 0\) 케이스!)</strong>
+      <ul>
+        <li>문제에 <strong>"이차부등식 \(kx^2 - 2kx + 3 &gt; 0\)"</strong>이라 적혀 있으면 \(k \neq 0\)이 전제이므로 \(k &gt; 0,\; D &lt; 0\)만 풉니다.</li>
+        <li>그러나 그냥 <strong>"부등식 \(kx^2 - 2kx + 3 &gt; 0\)이 모든 실수 \(x\)에 대하여 성립"</strong>이라 적혀 있다면 <strong>반드시 \(k = 0\)을 따로 대입</strong>해야 합니다! \(k = 0\)을 넣으면 \(0 \cdot x^2 - 0 \cdot x + 3 = 3 &gt; 0\) (참!)이므로 <strong>\(k = 0\)도 정답에 포함</strong>됩니다!</li>
+        <li><strong>제한된 범위 \([\alpha, \beta]\)에서 \(f(x) \ge 0\)이 항상 성립할 조건과의 구별!</strong>: 전체 실수가 아니라 제한된 구간 \([\alpha, \beta]\)에서만 성립하면 될 때는 <strong>\(D \le 0\)을 쓰면 틀린다!</strong> 그 구간 바깥에서는 \(x\)축 아래로 내려가도 상관없기 때문입니다. 대신 <strong>"(구간 \([\alpha, \beta]\)에서 \(f(x)\)의 최솟값) \(\ge 0\)"</strong>으로 푸는 것이 정석입니다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-2 · \(k = 0\) 절대부등식 함정 &amp; 연립이차부등식 정수 해 개수 결정</strong>
+      <ol>
+        <li><strong>절대부등식 (\(k = 0\) 확인 필수)</strong>: 모든 실수 \(x\)에 대하여 부등식 \((k - 1)x^2 - 2(k - 1)x + 3 &gt; 0\)이 항상 성립하도록 하는 실수 \(k\)의 값의 범위를 구하시오.
+          <ul>
+            <li><strong>(i) \(k - 1 = 0\), 즉 \(k = 1\)일 때</strong>: 부등식은 \(3 &gt; 0\)이 되어 모든 실수 \(x\)에 대해 항상 참! 따라서 <strong>\(k = 1\) 포함!</strong></li>
+            <li><strong>(ii) \(k - 1 \neq 0\)일 때 (이차부등식)</strong>:
+              최고차항 계수 \(k - 1 &gt; 0 \implies k &gt; 1\)이고,
+              \(\dfrac{D}{4} = (k - 1)^2 - 3(k - 1) = (k - 1)(k - 4) &lt; 0 \implies 1 &lt; k &lt; 4\).</li>
+            <li><strong>(i), (ii) 합집합</strong>: <strong>\(1 \le k &lt; 4\)</strong>!</li>
+          </ul>
+        </li>
+        <li><strong>연립이차부등식과 정수 해</strong>: 연립부등식 \(\begin{cases} x^2 - 6x + 5 \le 0 & \cdots \text{①} \\ x^2 - (a + 2)x + 2a &lt; 0 & \cdots \text{②} \end{cases}\)을 만족시키는 정수 \(x\)가 오직 \(2\)개뿐일 때, 실수 \(a\)의 값의 범위를 구하시오.
+          <ul>
+            <li>① 인수분해: \((x - 1)(x - 5) \le 0 \implies \mathbf{1 \le x \le 5}\) (정수 후보: \(1, 2, 3, 4, 5\)).</li>
+            <li>② 인수분해: \((x - 2)(x - a) &lt; 0\). \(a\)와 \(2\)의 대소에 따라 경우를 나눈다:
+              <ul>
+                <li>\(a &lt; 2\)이면 ②의 해는 \(a &lt; x &lt; 2\) → ①과 겹치는 정수는 많아야 \(1\)개(\(x = 1\))뿐이므로 조건 불만족.</li>
+                <li>\(a = 2\)이면 \((x - 2)^2 &lt; 0\)으로 해가 없으므로 조건 불만족.</li>
+                <li>\(a &gt; 2\)이면 ②의 해는 \(2 &lt; x &lt; a\) → ①(\(1 \le x \le 5\))과의 교집합에 정수가 정확히 \(2\)개 들어가려면 그 정수는 반드시 <strong>\(3, 4\)</strong>여야 한다!</li>
+              </ul>
+            </li>
+            <li><strong>경계 등호 직접 대입 검증 (필수!)</strong>:
+              <ul>
+                <li>\(a = 4\) 대입: 교집합 \(2 &lt; x &lt; 4\) → 정수 \(3\)뿐(\(1\)개, 탈락 \(\Rightarrow 4 &lt; a\)).</li>
+                <li>\(a = 5\) 대입: 교집합 \(2 &lt; x &lt; 5\) → 정수 \(3, 4\) (<strong>딱 \(2\)개, 합격!</strong> \(\Rightarrow a \le 5\)).</li>
+                <li>\(a &gt; 5\) 대입: 교집합 \(2 &lt; x \le 5\) → 정수 \(3, 4, 5\) (\(3\)개, 탈락!).</li>
+              </ul>
+            </li>
+            <li>따라서 구하는 실수 \(a\)의 값의 범위는 <strong>\(4 &lt; a \le 5\)</strong>이다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 절댓값 거리·구간 분할과 이차부등식 6가지 개형 · k=0 함정 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "수직선 위에서 내 집이 좌표 \(3\)에 있습니다. 집에서 거리가 \(5\)보다 가까운 지점 \(x\)를 부등식으로 어떻게 표현할까요? 그럼 거리가 \(5\)보다 먼 지점은요?" (\(|x - 3| &lt; 5\)와 \(|x - 3| &gt; 5\)의 거리 직관 자연 도입)
+          ② "부등식 \((x - 2)^2 &gt; 0\), \((x - 2)^2 \ge 0\), \((x - 2)^2 &lt; 0\), \((x - 2)^2 \le 0\) 네 개가 칠판에 나란히 적혀 있습니다. 이 4개의 답이 전부 다르다는 걸 10초 만에 말할 수 있을까요?" (이차부등식 \(D = 0\) 특수 해 직관 충격 요법!)
+          ③ "'모든 실수 \(x\)에 대해 \(kx^2 + 2kx + 5 &gt; 0\)'을 풀 때 \(k = 0\)을 넣으면 식이 어떻게 변할까요? \(5 &gt; 0\)은 참일까요, 거짓일까요?" (문제 문구 '이차부등식' vs '부등식'의 차이를 스스로 발견하게 유도)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>절댓값 구간 분할에서 '구간 조건과 교집합', '구간끼리 합집합'을 거꾸로 섞는 오류</strong>: 각 구간에서 푼 부등식 해를 그대로 다 합치거나, 반대로 세 구간 해의 교집합을 구해 '해 없음'이라 적는 경우가 허다하다. 칠판에 크게 <strong>"같은 방 안에서는 \(\cap\) (가정 지키기!), 방과 방 사이는 \(\cup\) (모든 경우 모으기!)"</strong>라는 구호를 적고, 본문 SVG #5의 양동이 그래프로 답의 연속성을 눈으로 교차 검증시킨다.
+          ② <strong>\(x^2 - 4x + 5 &gt; 0\)처럼 인수분해가 안 되면 근의 공식에 허수를 넣어 \(2 - i &lt; x &lt; 2 + i\)라고 적는 치명적 오개념</strong>: "허수는 크기 비교가 안 된다(1단원 증명!) → 허근이면 \(x\)축과 안 만난다 → 그래프가 공중에 떠 있으니 모든 실수에서 양수!"의 3단 논리를 바로 연결해 주면 두 단원이 한 번에 복습된다.
+          ③ <strong>'모든 실수에서 \(ax^2 + bx + c &gt; 0\)'의 조건을 \(a &gt; 0,\; D &gt; 0\)으로 착각</strong>: "부등호가 크다(\(&gt;\))이니까 판별식도 크다(\(D &gt; 0\))!"라는 기계적 연상 오류다. 칠판에 \(D &gt; 0\) 포물선(\(x\)축을 뚫고 아래로 쑥 내려간 그림)을 크게 그려 빨간 X표를 치고, <strong>"항상 위(또는 아래)에 떠 있으려면 \(x\)축과 만나면 안 되니까 판별식은 언제나 \(D &lt; 0\) (접해도 되면 \(D \le 0\))!"</strong>임을 그림으로 못 박아야 한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 절댓값 2개 함수의 '양동이' 모델 시연</strong>: \(y = |x+1| + |x-3|\)에 \(x = -2, -1, 0, 1, 2, 3, 4\)를 직접 대입해 함숫값 표(\(6, 4, 4, 4, 4, 4, 6\))를 만들면 학생들이 "어? 가운데가 다 4로 똑같네!"라며 스스로 깨닫는다 → <strong>② 이차부등식 3초 스케치 루틴</strong>: <code>① 최고차항 a &gt; 0 만들기 → ② 판별식 D(또는 인수분해)로 x축과 만남 여부 확인 → ③ 포물선 대충 1초 스케치 후 위/아래 읽기!</code> 표를 외우지 말고 1초 스케치를 체화시킨다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중2 일차부등식·앞 단원 이차함수(선수) ↔ 바로 뒤 '이차방정식의 근의 분리', 공통수학2 '절대부등식(산술·기하평균, 코시-슈바르츠)', 고2 대수 '지수·로그·삼각부등식(치환 후 이차부등식!)', 미적분Ⅰ '도함수 \(f'(x) \ge 0\)으로 삼차함수가 실수 전체에서 증가할 조건(\(D \le 0\)!)'으로 100% 직결된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          연립이차부등식의 정수 해 개수 문항에서는 <strong>경계 등호 하나 차이</strong>로 정답이 갈리므로, 서술형 지도 시 반드시 '경계값 대입 검증 2줄'을 답안에 적도록 안내하라. 또한 제한된 범위 \([\alpha, \beta]\)에서 항상 성립하는 이차부등식(\(\min f(x) \ge 0\))과 실수 전체에서 항상 성립하는 절대부등식(\(a &gt; 0, D \le 0\))을 나란히 대비 출제하면 깊이 있는 이해를 정확히 평가할 수 있다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>이차방정식의 실근의 부호와 근의 분리(실근의 위치) — 3대 판정 조건</h2>
+    <p>
+      방정식과 부등식 대단원의 대미를 장식하는 주제는 <strong>"이차방정식 \(ax^2 + bx + c = 0\)의 실근이 구체적으로 어디에 놓여 있는가?"</strong>를 계수 부등식으로 번역하는 <strong>실근의 부호</strong>와 <strong>근의 분리(실근의 위치)</strong>입니다.
+      내신 1등급 변별 문항은 물론 고2·고3 수능 모의고사에서 치환된 방정식의 실근 조건을 판정할 때 핵심 도구로 반복 등장합니다.
+    </p>
+
+    <h3>Part A. 이차방정식의 실근의 부호 판별</h3>
+    <div class="formula-box">
+      <strong>실계수 이차방정식 \(ax^2 + bx + c = 0\) (\(a \neq 0\))의 두 실근 \(\alpha, \beta\)의 부호 조건</strong>
+      <ol>
+        <li><strong>두 근이 모두 양수 (\(\alpha &gt; 0,\; \beta &gt; 0\))</strong>:
+          $$ D \ge 0, \qquad \alpha + \beta = -\frac{b}{a} &gt; 0, \qquad \alpha\beta = \frac{c}{a} &gt; 0 $$
+        </li>
+        <li><strong>두 근이 모두 음수 (\(\alpha &lt; 0,\; \beta &lt; 0\))</strong>:
+          $$ D \ge 0, \qquad \alpha + \beta = -\frac{b}{a} &lt; 0, \qquad \alpha\beta = \frac{c}{a} &gt; 0 $$
+        </li>
+        <li><strong>두 근이 서로 다른 부호 (\(\alpha &lt; 0 &lt; \beta\))</strong>:
+          $$ \mathbf{\alpha\beta = \frac{c}{a} &lt; 0} \quad\text{(단 1개 조건으로 필요충분!)} $$
+          <ul>
+            <li><em>(추가 조건)</em> 두 근의 부호가 다르고 <strong>양근의 절댓값이 더 크다</strong> \(\iff \alpha\beta &lt; 0 \;\text{이고}\; \alpha + \beta &gt; 0\)</li>
+            <li><em>(추가 조건)</em> 두 근의 부호가 다르고 <strong>음근의 절댓값이 더 크다</strong> \(\iff \alpha\beta &lt; 0 \;\text{이고}\; \alpha + \beta &lt; 0\)</li>
+            <li><em>(추가 조건)</em> 두 근의 부호가 다르고 <strong>절댓값이 같다</strong> \(\iff \alpha\beta &lt; 0 \;\text{이고}\; \alpha + \beta = 0\)</li>
+          </ul>
+        </li>
+      </ol>
+      <em>(주의: '서로 다른 두 양근'처럼 '서로 다른'이 붙으면 \(D &gt; 0\), 없으면 중근 포함 \(D \ge 0\)!)</em>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 왜 두 근의 부호가 다를 때는 판별식 \(D &gt; 0\)을 따로 확인하지 않아도 되는가?</strong>
+      <p>
+        \(\alpha\beta = \dfrac{c}{a} &lt; 0\)이면 \(a\)와 \(c\)의 부호가 서로 반대이므로 <strong>\(ac &lt; 0\)</strong>, 즉 \(-4ac &gt; 0\)이다.
+        실수 \(b\)에 대하여 \(b^2 \ge 0\)이므로:
+      </p>
+      $$ D = b^2 - 4ac \ge 0 + (\text{양수}) &gt; 0 $$
+      <p>
+        따라서 \(\frac{c}{a} &lt; 0\) 단 한 줄만으로 '서로 다른 두 실근 존재(\(D &gt; 0\))'까지 100% 자동으로 보장된다!
+        이는 아래 근의 분리에서 \(k = 0\)일 때 \(a &gt; 0,\; f(0) = c &lt; 0\)인 경우의 완벽한 특수 사례이기도 하다. \(\blacksquare\)
+      </p>
+    </div>
+
+    <h3>Part B. 이차방정식의 근의 분리 (실근의 위치) — 함숫값 · 판별식 · 대칭축 3조건</h3>
+    <p>
+      이제 기준점을 \(0\)에서 임의의 실수 \(k\) (또는 두 실수 \(p, q\))로 일반화합니다.
+      실계수 이차방정식 \(ax^2 + bx + c = 0\)에서 양변을 조작해 먼저 <strong>\(a &gt; 0\) (아래로 볼록)</strong>으로 맞춘 뒤, 이차함수 <strong>\(f(x) = ax^2 + bx + c\)</strong>의 그래프를 그려놓고 아래 <strong>3가지 체크리스트(경계 함숫값 · 판별식 \(D\) · 대칭축 \(x = -\frac{b}{2a}\))</strong>를 점검합니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 318" width="740" height="318" role="img" aria-label="이차방정식의 근의 분리 실근의 위치 4대 핵심 유형 도해">
+        <rect x="0" y="0" width="740" height="318" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1f2937">이차방정식의 근의 분리 (실근의 위치) 4대 유형 — f(x) = ax² + bx + c  (a &gt; 0 기준)</text>
+
+        <!-- 2x2 Panel grid -->
+        <rect x="18" y="40" width="344" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="378" y="40" width="344" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="18" y="178" width="344" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="378" y="178" width="344" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+
+        <!-- ===== Panel 1: Both roots > k ===== -->
+        <text x="32" y="59" font-size="11.5" font-weight="700" fill="#1e40af">① 두 근이 모두 k보다 크다 (α &gt; k, β &gt; k)</text>
+        <line x1="42" y1="122" x2="342" y2="122" stroke="#475569" stroke-width="1.4" />
+        <!-- Boundary k=136 -->
+        <line x1="136" y1="68" x2="136" y2="148" stroke="#c53030" stroke-width="1.3" stroke-dasharray="4,3" />
+        <!-- Axis x=226 -->
+        <line x1="226" y1="74" x2="226" y2="148" stroke="#2f855a" stroke-width="1.3" stroke-dasharray="3,3" />
+        <!-- Parabola [126, 306], c=226, y_v=138, k_coeff=0.008 -->
+        <path d="M 126 58 Q 216 202 306 86.8" fill="none" stroke="#2b6cb0" stroke-width="2.4" />
+        <!-- Points -->
+        <circle cx="136" cy="73.2" r="4" fill="#c53030" />
+        <circle cx="181.3" cy="122" r="3.8" fill="#1e40af" />
+        <circle cx="270.7" cy="122" r="3.8" fill="#1e40af" />
+        <text x="128" y="79" font-size="10.5" font-weight="700" text-anchor="end" fill="#c53030">f(k) &gt; 0</text>
+        <text x="136" y="159" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c53030">k</text>
+        <text x="226" y="159" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">축 &gt; k</text>
+        <text x="176" y="136" font-size="10.5" font-weight="700" fill="#1e40af">α</text>
+        <text x="275" y="136" font-size="10.5" font-weight="700" fill="#1e40af">β</text>
+        <text x="348" y="159" font-size="10" font-weight="700" text-anchor="end" fill="#334155">3조건: D≥0, f(k)&gt;0, 축&gt;k</text>
+
+        <!-- ===== Panel 2: k between roots ===== -->
+        <text x="392" y="59" font-size="11.5" font-weight="700" fill="#c53030">② 두 근 사이에 k가 있다 (α &lt; k &lt; β) ★</text>
+        <line x1="402" y1="112" x2="702" y2="112" stroke="#475569" stroke-width="1.4" />
+        <!-- Boundary k=570 -->
+        <line x1="570" y1="74" x2="570" y2="148" stroke="#c53030" stroke-width="1.4" stroke-dasharray="4,3" />
+        <!-- Parabola [460, 640], c=550, y_v=138, k_coeff=0.008 -->
+        <path d="M 460 73.2 Q 550 202.8 640 73.2" fill="none" stroke="#2b6cb0" stroke-width="2.4" />
+        <!-- Points -->
+        <circle cx="493" cy="112" r="3.8" fill="#1e40af" />
+        <circle cx="607" cy="112" r="3.8" fill="#1e40af" />
+        <circle cx="570" cy="134.8" r="4.5" fill="#c53030" />
+        <text x="485" y="106" font-size="10.5" font-weight="700" fill="#1e40af">α</text>
+        <text x="613" y="106" font-size="10.5" font-weight="700" fill="#1e40af">β</text>
+        <text x="570" y="104" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c53030">k</text>
+        <text x="580" y="143" font-size="10.5" font-weight="700" fill="#c53030">f(k) &lt; 0</text>
+        <text x="550" y="160" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">오직 f(k) &lt; 0 단 1개만 확인! (D &gt; 0 자동 보장)</text>
+
+        <!-- ===== Panel 3: Both roots inside (p, q) ===== -->
+        <text x="32" y="197" font-size="11.5" font-weight="700" fill="#2f855a">③ 두 근이 모두 p와 q 사이에 있다 (p &lt; α ≤ β &lt; q)</text>
+        <line x1="42" y1="260" x2="342" y2="260" stroke="#475569" stroke-width="1.4" />
+        <!-- p=120, q=260, axis=190 -->
+        <line x1="120" y1="204" x2="120" y2="282" stroke="#c53030" stroke-width="1.3" stroke-dasharray="4,3" />
+        <line x1="260" y1="204" x2="260" y2="282" stroke="#c53030" stroke-width="1.3" stroke-dasharray="4,3" />
+        <line x1="190" y1="210" x2="190" y2="282" stroke="#2f855a" stroke-width="1.3" stroke-dasharray="3,3" />
+        <!-- Parabola [110, 270], c=190, y_v=276, k_coeff=0.012 -->
+        <path d="M 110 199.2 Q 190 352.8 270 199.2" fill="none" stroke="#2f855a" stroke-width="2.4" />
+        <circle cx="120" cy="217.2" r="4" fill="#c53030" />
+        <circle cx="260" cy="217.2" r="4" fill="#c53030" />
+        <circle cx="153.5" cy="260" r="3.6" fill="#166534" />
+        <circle cx="226.5" cy="260" r="3.6" fill="#166534" />
+        <text x="112" y="221" font-size="10" font-weight="700" text-anchor="end" fill="#c53030">f(p)&gt;0</text>
+        <text x="268" y="221" font-size="10" font-weight="700" fill="#c53030">f(q)&gt;0</text>
+        <text x="120" y="294" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c53030">p</text>
+        <text x="190" y="294" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">p &lt; 축 &lt; q</text>
+        <text x="260" y="294" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c53030">q</text>
+        <text x="348" y="296" font-size="9.5" font-weight="700" text-anchor="end" fill="#334155">D≥0 필수!</text>
+
+        <!-- ===== Panel 4: Exactly one root in (p, q) ===== -->
+        <text x="392" y="197" font-size="11.5" font-weight="700" fill="#6b46c1">④ 구간 (p, q)에 오직 한 근만 있다 (f(p)f(q) &lt; 0)</text>
+        <line x1="402" y1="256" x2="702" y2="256" stroke="#475569" stroke-width="1.4" />
+        <!-- p=535, q=605 -->
+        <line x1="535" y1="208" x2="535" y2="286" stroke="#6b46c1" stroke-width="1.3" stroke-dasharray="4,3" />
+        <line x1="605" y1="208" x2="605" y2="286" stroke="#6b46c1" stroke-width="1.3" stroke-dasharray="4,3" />
+        <!-- Parabola [435, 615], c=515, y_v=280, k_coeff=0.008 -->
+        <path d="M 435 228.8 Q 525 344 615 200" fill="none" stroke="#6b46c1" stroke-width="2.4" />
+        <circle cx="460.2" cy="256" r="3.6" fill="#64748b" />
+        <circle cx="569.8" cy="256" r="4.2" fill="#c53030" />
+        <circle cx="535" cy="276.8" r="4" fill="#c53030" />
+        <circle cx="605" cy="215.2" r="4" fill="#2b6cb0" />
+        <text x="454" y="248" font-size="10" fill="#64748b">α</text>
+        <text x="577" y="248" font-size="10.5" font-weight="700" fill="#c53030">β</text>
+        <text x="535" y="248" font-size="10.5" font-weight="700" text-anchor="middle" fill="#6b46c1">p</text>
+        <text x="605" y="272" font-size="10.5" font-weight="700" text-anchor="middle" fill="#6b46c1">q</text>
+        <text x="526" y="287" font-size="9.5" font-weight="700" text-anchor="end" fill="#c53030">f(p)&lt;0</text>
+        <text x="613" y="218" font-size="9.5" font-weight="700" fill="#1e40af">f(q)&gt;0</text>
+        <text x="550" y="298" font-size="10" font-weight="700" text-anchor="middle" fill="#5b21b6">f(p)f(q) &lt; 0 (+ 경계 f(p)=0, f(q)=0 별도 체크!)</text>
+      </svg>
+      <div class="caption">근의 분리는 공식을 암기하는 단원이 아니다. a &gt; 0인 포물선 한 개를 그려놓고 '이 그림만 유일하게 남기려면 무엇을 막아야 하는가?'를 3가지(함숫값·판별식·대칭축)로 차단하는 논리 게임이다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>이차방정식 \(f(x) = ax^2 + bx + c = 0\) (\(a &gt; 0\))의 근의 분리 5대 유형 조건 총정리표</caption>
+      <thead>
+        <tr>
+          <th>실근의 위치 조건 (\(\alpha \le \beta\))</th>
+          <th>판별식 \(D\)</th>
+          <th>경계 함숫값</th>
+          <th>대칭축 \(x = -\dfrac{b}{2a}\)</th>
+          <th>핵심 해설</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 두 근이 모두 \(k\)보다 크다</strong><br>(\(k &lt; \alpha \le \beta\))</td>
+          <td>\(D \ge 0\)</td>
+          <td>\(f(k) &gt; 0\)</td>
+          <td>\(-\dfrac{b}{2a} &gt; k\)</td>
+          <td>3조건 모두 필수! (하나라도 빠지면 반례 발생)</td>
+        </tr>
+        <tr>
+          <td><strong>② 두 근이 모두 \(k\)보다 작다</strong><br>(\(\alpha \le \beta &lt; k\))</td>
+          <td>\(D \ge 0\)</td>
+          <td>\(f(k) &gt; 0\)</td>
+          <td>\(-\dfrac{b}{2a} &lt; k\)</td>
+          <td>3조건 모두 필수!</td>
+        </tr>
+        <tr>
+          <td><strong>③ 두 근 사이에 \(k\)가 있다</strong><br>(\(\alpha &lt; k &lt; \beta\))</td>
+          <td>불필요<br>(자동 \(D &gt; 0\))</td>
+          <td><strong>\(f(k) &lt; 0\)</strong></td>
+          <td>불필요</td>
+          <td><strong>단 1개 조건으로 필요충분!</strong> (최빈출!)</td>
+        </tr>
+        <tr>
+          <td><strong>④ 두 근이 모두 \(p, q\) 사이에 있다</strong><br>(\(p &lt; \alpha \le \beta &lt; q\))</td>
+          <td>\(D \ge 0\)</td>
+          <td>\(f(p) &gt; 0\) <strong>이고</strong><br>\(f(q) &gt; 0\)</td>
+          <td>\(p &lt; -\dfrac{b}{2a} &lt; q\)</td>
+          <td>4개 부등식의 연립 교집합!</td>
+        </tr>
+        <tr>
+          <td><strong>⑤ 한 근은 \(p, q\) 사이, 다른 근은 바깥</strong><br>(구간 \((p, q)\)에 오직 한 근)</td>
+          <td>불필요</td>
+          <td><strong>\(f(p)f(q) &lt; 0\)</strong></td>
+          <td>불필요</td>
+          <td>주의: 구간 \((p, q)\)에 <strong>중근</strong>이 있거나 \(p, q\)가 근일 때는 <strong>별도 검산 필수!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>3조건 중 단 하나라도 빠뜨리면 바로 터지는 치명적 반례 3종! (유형 ① '두 근 모두 \(k\)보다 큼' 기준)</strong>
+      <ol>
+        <li><strong>판별식 \(D \ge 0\)을 빠뜨리면?</strong> \(f(k) &gt; 0\)이고 축 \(&gt; k\)여도 포물선이 \(x\)축 위에 붕 떠서 <strong>허근</strong>이 되어 버린다!</li>
+        <li><strong>대칭축 \(&gt; k\)를 빠뜨리면?</strong> \(D \ge 0\)이고 \(f(k) &gt; 0\)이어도 포물선 전체가 \(k\)의 <strong>왼쪽</strong>에 놓여 두 근이 모두 \(k\)보다 작아질 수 있다!</li>
+        <li><strong>경계 함숫값 \(f(k) &gt; 0\)을 빠뜨리면?</strong> \(D \ge 0\)이고 축 \(&gt; k\)여도 포물선 폭이 넓어 \(k\)를 넘어 왼쪽까지 뻗으면 <strong>\(\alpha &lt; k &lt; \beta\)</strong>(작은 근이 \(k\)보다 작음)가 되어 버린다!</li>
+      </ol>
+      따라서 3조건은 <strong>'허근 차단(\(D\)) · 왼쪽 쏠림 차단(축) · \(k\) 침범 차단(\(f(k)\))'</strong>이라는 서로 대체 불가능한 3중 잠금장치이다!
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-3 · 이차방정식의 근의 분리 2종 완전 풀이</strong>
+      <p>이차방정식 \(x^2 - 2kx + (k + 6) = 0\)에 대하여 다음 각 조건을 만족시키는 실수 \(k\)의 값의 범위를 구하시오. (\(f(x) = x^2 - 2kx + k + 6\), 대칭축 \(x = k\))</p>
+      <ol>
+        <li><strong>(1) 서로 다른 두 실근이 모두 \(1\)보다 클 때</strong> (유형 ① + '서로 다른' \(\Rightarrow D &gt; 0\)!):
+          <ul>
+            <li><strong>① 판별식</strong>: \(\dfrac{D}{4} = k^2 - (k + 6) = (k - 3)(k + 2) &gt; 0 \implies k &lt; -2 \;\text{또는}\; k &gt; 3\).</li>
+            <li><strong>② 경계 함숫값</strong>: \(f(1) = 1 - 2k + k + 6 = 7 - k &gt; 0 \implies k &lt; 7\).</li>
+            <li><strong>③ 대칭축</strong>: \(k &gt; 1\).</li>
+            <li><strong>세 조건의 교집합</strong>: \((k &lt; -2 \text{ 또는 } k &gt; 3) \cap (k &lt; 7) \cap (k &gt; 1) \implies \mathbf{3 &lt; k &lt; 7}\).</li>
+          </ul>
+        </li>
+        <li><strong>(2) 두 근 사이에 \(2\)가 있을 때</strong> (유형 ③):
+          <ul>
+            <li>\(a = 1 &gt; 0\)이므로 오직 <strong>\(f(2) &lt; 0\)</strong> 단 하나만 풀면 된다!</li>
+            <li>\(f(2) = 4 - 4k + k + 6 = 10 - 3k &lt; 0 \implies 3k &gt; 10 \implies \mathbf{k &gt; \dfrac{10}{3}}\).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 이차방정식의 실근의 부호 · 근의 분리(함숫값·판별식·대칭축) '반례 체험' 수업 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "이차방정식 \(x^2 - 2kx + k + 6 = 0\)의 두 근이 모두 \(1\)보다 크려면, 근의 공식으로 \(k \pm \sqrt{k^2-k-6} &gt; 1\)을 직접 푸는 게 편할까요, 아니면 그래프를 그리는 게 편할까요?" (무리부등식의 지옥을 5초간 보여 준 뒤 함수 그래프 번역의 위력 체감!)
+          ② "아래로 볼록한 포물선 \(y = f(x)\)에서 \(f(2) = -3 &lt; 0\)인 점 \((2, -3)\)이 찍혀 있습니다. 이 포물선이 양쪽 끝으로 무한히 올라가려면 \(x\)축을 몇 번 뚫어야 하고, \(2\)의 왼쪽과 오른쪽에 각각 몇 개씩 교점이 생길 수밖에 없을까요?" (\(f(k) &lt; 0\) 단독 충분성의 기하적 자명성 깨닫기!)
+          ③ "두 근이 모두 \(1\)보다 클 조건으로 \(D \ge 0\)과 \(f(1) &gt; 0\) 두 개만 쓰면 충분할까요? 이 두 조건을 다 만족하면서도 두 근이 \(1\)보다 크지 않은 '반례 그림'을 칠판에 그려 볼 학생?" (학생 참여형 반례 찾기!)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>근의 분리 5가지 표를 통째로 암기하다가 시험장에서 \(f(k) &gt; 0\)과 \(f(k) &lt; 0\) 부호를 뒤집는 오류</strong>: 절대 표를 암기시키지 말고, <strong>"① 조건에 맞는 포물선을 1초 만에 그린다 → ② 3가지 질문(D는? 경계점 높이는? 축은 어디?)을 그림 보고 읽는다 → ③ 조건 중 1개라도 뺐을 때 엉뚱한 그림이 가능하면 그 조건을 반드시 적는다!"</strong>의 사고 습관을 훈련시킨다.
+          ② <strong>\(a &lt; 0\) 위로 볼록 식에 기계적으로 \(f(k) &gt; 0\)을 적용하는 실수</strong>: 방정식 양변에 \(-1\)을 곱해도 근은 전혀 바뀌지 않으므로, <strong>"근의 분리 시작 0단계 = 무조건 최고차항 계수 \(a &gt; 0\)으로 통일!"</strong>을 철칙으로 선언한다.
+          ③ <strong>'두 근이 모두 양수'와 '두 근이 모두 \(0\)보다 큼'이 별개 단원인 줄 아는 분절 인식</strong>: 실근의 부호(\(\alpha+\beta &gt; 0, \alpha\beta &gt; 0\))는 사실 근의 분리에서 \(k = 0\)을 넣은 완벽히 같은 원리(\(-\frac{b}{2a} &gt; 0 \iff \alpha+\beta &gt; 0\), \(a &gt; 0\)일 때 \(f(0) = c &gt; 0 \iff \frac{c}{a} = \alpha\beta &gt; 0\))임을 한 번에 연결해 주면 두 주제가 하나의 구조로 통합된다!
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① '포물선 탈출 막기 게임' 판서</strong>: 칠판에 \(x = k\) 빨간 벽을 세우고, 두 근을 벽 오른쪽에 가두기 위해 반례 포물선 3마리를 등장시킨다 — <em>유령 포물선(공중에 뜸 → \(D \ge 0\)으로 사살!)</em>, <em>왼쪽 도망 포물선(벽 왼쪽에 앉음 → 축 \(&gt; k\)로 사살!)</em>, <em>벽 뚫기 포물선(한 발만 왼쪽에 걸침 → \(f(k) &gt; 0\)으로 사살!)</em>. 이 3마리 반례 괴물 비유를 들려주면 학생들이 3조건의 이유를 평생 잊지 않는다! → <strong>② 곧바로 유형 ③(\(\alpha &lt; k &lt; \beta\))</strong>에서는 점 \((k, f(k))\)를 \(x\)축 아래 못 박아 두면 세 괴물이 모두 원천 봉쇄됨을 시각적으로 확인시킨다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          앞의 이차함수 그래프·이차부등식·연립부등식(선수)이 총집결되는 종합 예술 절이다. 후속으로 고2 <strong>대수</strong>의 지수·로그방정식(\(2^x = t &gt; 0\) 치환 시 서로 다른 두 실근 조건 = '\(t\)의 두 근이 모두 \(0\)보다 크다'!)과 삼각방정식(\(-1 \le t \le 1\) 치환 시 근의 위치!), 고2 <strong>미적분Ⅰ</strong>의 삼차함수가 특정 구간에서 극값을 가질 조건(도함수 \(f'(x)=0\)의 근의 분리!) 및 사잇값 정리(\(f(p)f(q) &lt; 0\))로 고3 수능 끝까지 직결된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 교육과정 교과서 본문에서는 '근의 분리'가 별도 소단원 제목 대신 이차부등식·이차함수 심화 탐구 문제 형태로 녹아 있는 경우가 많다. 따라서 정규 진도에서는 그래프 직관 중심의 기본 유형 ①·②·③을 확실히 다지고, 내신 고난도 대비에서는 ④·⑤와 <strong>경계 \(f(p) = 0\) 또는 \(f(q) = 0\)이 되는 특이 케이스 별도 검증</strong>(예: '적어도 한 근이 \([p, q]\) 안에 존재' vs '오직 한 근이 \((p, q)\) 안에 존재')까지 구분할 수 있도록 단계적으로 확장 지도하라.
+        </li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>공통수학1 · 2. 방정식과 부등식 전체 조망 · 복소수 완성과 방정식·부등식·함수의 대통합</strong><br>
+      ① <strong>복소수와 이차방정식</strong>에서 허수단위 \(i\)와 켤레복소수·음수의 제곱근으로 수 체계를 \(\mathbb{C}\)까지 최종 완성하고, 판별식·근과 계수·켤레근의 계수 조건을 엄밀히 세웠습니다.<br>
+      ② <strong>이차방정식과 이차함수</strong>에서 방정식의 실근을 \(x\)축·직선과의 교점(차이함수 \(f-g\))으로 번역하고, 제한된 범위의 최대·최소를 대칭축 3경우 케이스 분류와 치환 변역으로 정복했습니다.<br>
+      ③ <strong>여러 가지 방정식</strong>에서 인수정리·치환·복이차·상반방정식과 허근 \(\omega\), 연립이차방정식(대칭형 실근 조건 포함)을 모두 '일·이차로의 차원 축소' 원리로 통합했습니다.<br>
+      ④ <strong>여러 가지 부등식</strong>에서 절댓값의 거리·양동이 그래프 직관, 이차부등식의 6가지 그래프 개형(\(k=0\) 경계 포함), 그리고 <strong>근의 분리 3대 잠금장치(함숫값·판별식·대칭축)</strong>로 고등 대수·미적분Ⅰ의 핵심 해석 무기를 완성했습니다.
+    </div>
+  </article>
+</body>
+
+</html>

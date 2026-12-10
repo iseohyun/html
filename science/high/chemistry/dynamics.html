@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등학교 화학, 2022 개정 교육과정, 역동적인 화학 반응, 화학 평형, 르샤틀리에의 원리, 평형 상수, 반응 지수, 하버 보슈 공정, 반응 속도, 충돌 모형, 활성화 에너지, 맥스웰 볼츠만 분포, 촉매, 효소, 삼원촉매, 전기화학, 다니엘 전지, 염다리, 리튬 이온 전지, 수소 연료 전지, 전기 분해, 해양 산성화, 그린 수소, 탄소 중립, iseohyun">
+  <meta keywords="고등학교 화학, 역동적인 화학 반응, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>3. 역동적인 화학 반응: 화학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 일반 선택 〈화학〉 · 대단원 3. 역동적인 화학 반응</span>
+      <ul>
+        <li><strong>교과 구분 및 2028 수능 범위</strong>: 고등학교 일반 선택 과목 <strong>〈화학〉</strong>의 핵심 대단원입니다. 2028학년도 대입 개편으로 수능 과학탐구는 공통과목 〈통합과학1·2〉 중심으로 출제되어 일반 선택 〈화학〉은 <strong>2028 수능 출제 범위에서 제외</strong>되지만, 고교학점제 내신 절대·상대평가와 이공계·의약학 계열 진로 선택 과목 이수의 필수 관문입니다.</li>
+        <li><strong>2015 개정 대비 핵심 개편 포인트</strong>: 2015 개정 교육과정에서 <em>화학Ⅱ</em>에 흩어져 있던 <strong>화학 평형 이동(르샤틀리에의 원리)·화학 반응 속도와 활성화 에너지·촉매·전기화학(화학 전지와 전기 분해)</strong>의 핵심 원리가 2022 개정 일반 선택 <strong>〈화학〉</strong>으로 통합 재배치되었습니다. 반대로 복잡한 미분 속도 법칙·엔트로피·자유 에너지(\(\Delta G\))·네른스트 식 등 고도의 정량 계산은 진로 선택 <strong>〈화학 반응의 세계〉</strong>로 넘겨, 이 단원이 <em>기초 반응 원리에서 심화 물리화학으로 넘어가는 가교</em> 역할을 수행합니다.</li>
+        <li><strong>선수 단원 연계</strong>: 중3 <a href="../../middle/third/equation.html">화학 반응의 규칙과 에너지 변화</a>(화학 반응식·질량 보존·발열/흡열), 고1 통합과학2 <a href="../integrated2/chemistry.html">화학 변화</a>(산화·환원, 산·염기 중화) 및 <a href="../integrated2/energy.html">발전과 신재생 에너지</a>(연료 전지·수소 에너지), 그리고 〈화학〉 2단원(몰과 몰농도, 산화수, 산·염기와 pH, 반응열).</li>
+        <li><strong>후속 단원 연계</strong>: 진로 선택 <strong>〈화학 반응의 세계〉</strong>(반응 엔탈피·엔트로피·깁스 자유 에너지, 평형 상수의 열역학적 의미 \(\Delta G^\circ = -RT\ln K\), 반응 속도식과 반감기, 아레니우스 식, 표준 환원 전위와 네른스트 식) 및 대학 일반화학.</li>
+      </ul>
+    </div>
+
+    <p>
+      〈화학〉 2단원에서 우리는 물질이 반응할 때 <em>"무엇이 얼마나 반응하고(양론), 전자가 어떻게 이동하며(산화·환원), 열이 들어오는가 나가는가(열화학)"</em>를 배웠습니다.
+      그러나 실제 자연계와 산업 현장에서 화학 반응을 다루려면 두 가지 질문이 더 필요합니다.
+      첫째, <strong>"반응이 도대체 어디까지 진행되다 멈추는가, 그리고 그 균형을 우리가 원하는 쪽으로 밀어낼 수 있는가?"(화학 평형)</strong>입니다.
+      둘째, <strong>"반응이 얼마나 빠르게 일어나며, 그 속도를 어떻게 조절할 것인가?"(반응 속도론)</strong>입니다.
+      여기에 산화·환원의 전자 이동을 도선으로 뽑아내 전기를 만들거나 거꾸로 전기로 비자발적 반응을 강제하는 <strong>전기화학</strong>까지 결합하면,
+      비로소 우리는 암모니아 합성, 리튬 이온 배터리, 그린 수소 생산, 해양 산성화 대응처럼 인류의 생존을 결정짓는 <strong>역동적인 화학 반응</strong>을 설계하고 제어할 수 있게 됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 〈화학〉 3단원 「역동적인 화학 반응」 전체 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>핵심 개념 및 원리</th>
+          <th>주요 정량·탐구 역량</th>
+          <th>진로 선택 〈화학 반응의 세계〉 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>01. 화학 평형과 르샤틀리에의 원리</strong></td>
+          <td>가역 반응과 동적 평형, 평형 상수 \(K\)(온도 의존성), 반응 지수 \(Q\) vs \(K\), 농도·압력·온도 변화와 평형 이동, 촉매·비활성 기체 함정, 하버-보슈 공정</td>
+          <td>ICE 표를 이용한 평형 농도 계산, \(Q\)와 \(K\) 비교로 진행 방향 예측, 농도-시간 그래프 해석</td>
+          <td>압력 평형 상수 \(K_p\), \(\Delta G^\circ = -RT\ln K\), 반트호프 식, 산·염기 해리 상수 \(K_a, K_b\)와 완충 용액</td>
+        </tr>
+        <tr>
+          <td><strong>02. 화학 반응 속도와 활성화 에너지</strong></td>
+          <td>반응 속도 정의와 계수비, 충돌 모형(유효 충돌), 활성화 에너지 \(E_a\)와 전이 상태, 농도·압력·온도·표면적·촉매 효과, 맥스웰-볼츠만 분포, 효소와 삼원촉매</td>
+          <td>반응물·생성물 속도 환산, 반응 경로 에너지 도표에서 \(\Delta H = E_{a,\text{정}} - E_{a,\text{역}}\) 해석</td>
+          <td>실험 속도 법칙(\(v = k[\text{A}]^m[\text{B}]^n\)), 반응 차수와 반감기, 아레니우스 식 \(k = Ae^{-E_a/RT}\), 반응 메커니즘</td>
+        </tr>
+        <tr>
+          <td><strong>03. 전기화학의 원리: 화학 전지와 전기 분해</strong></td>
+          <td>금속 이온화 경향, 볼타·다니엘 전지와 염다리의 전하 중성 유지, 리튬 이온 전지(충·방전), 수소 연료 전지, 용융 \(\text{NaCl}\)·물 전기 분해, 전극 부호 대조</td>
+          <td>반쪽 반응식 작성, 전자 몰수에 따른 전극 질량 및 기체 부피 계산, 전지 vs 전기 분해 부호 판별</td>
+          <td>표준 수소 전극(SHE)과 표준 환원 전위 \(E^\circ\), 기전력과 자유 에너지(\(\Delta G^\circ = -nFE^\circ\)), 네른스트 식</td>
+        </tr>
+        <tr>
+          <td><strong>04. 역동적 화학 반응과 지속가능한 인류</strong></td>
+          <td>산성비와 해양 산성화(탄산 연쇄 평형 이동), 그린 수소 수전해, 폐배터리 재사용·재활용, CCUS와 탄소 중립 촉매 공정</td>
+          <td>pH 변화에 따른 \([\text{H}^+]\) 배수 환산, 자연계·산업계 화학 평형 및 에너지 효율 통합 평가</td>
+          <td>친환경 촉매 공학, 전기화학 에너지 저장·변환 시스템, 지속가능 화학 공정 설계</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 01. 화학 평형과 르샤틀리에의 원리 -->
+    <!-- ===================================================================== -->
+    <h1>화학 평형과 르샤틀리에의 원리</h1>
+
+    <h2>가역 반응과 동적 평형</h2>
+    <p>
+      연료의 연소(\(\text{CH}_4 + 2\text{O}_2 \to \text{CO}_2 + 2\text{H}_2\text{O}\))나 마그네슘과 묽은 염산의 반응(\(\text{Mg} + 2\text{HCl} \to \text{MgCl}_2 + \text{H}_2\uparrow\))처럼 한쪽 방향(정반응)으로만 거의 완결되고 반대 방향(역반응)으로는 사실상 일어나지 않는 반응을 <strong>비가역 반응(Irreversible Reaction)</strong>이라 합니다.
+      반면, 닫힌 계에서 정반응(\(\rightarrow\))과 역반응(\(\leftarrow\))이 모두 일어날 수 있는 반응을 <strong>가역 반응(Reversible Reaction)</strong>이라 하며 양방향 화살표(\(\rightleftharpoons\))로 표기합니다.
+    </p>
+    <p>
+      밀폐 용기에 반응물만 넣어 가역 반응을 시작하면, 초기에는 반응물 농도가 크므로 정반응 속도(\(v_{\text{정}}\))가 빠르고 역반응 속도(\(v_{\text{역}}\))는 \(0\)입니다.
+      시간이 지남에 따라 반응물이 소모되어 \(v_{\text{정}}\)은 점차 감소하고, 생성물이 축적되어 \(v_{\text{역}}\)은 점차 증가합니다.
+      결국 어느 시점에 이르면 <strong>정반응 속도와 역반응 속도가 정확히 같아지는 상태(\(v_{\text{정}} = v_{\text{역}} &gt; 0\))</strong>에 도달합니다.
+      이를 <strong>동적 평형(Dynamic Equilibrium)</strong>, 화학 반응에서는 <strong>화학 평형(Chemical Equilibrium)</strong>이라 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>동적 평형의 3대 필수 조건</strong>
+      <ol>
+        <li><strong>속도의 일치 (미시적 역동성)</strong>: 정반응과 역반응이 멈춘 것이 아니라, 정확히 같은 속도로 끊임없이 동시에 진행되고 있다(\(v_{\text{정}} = v_{\text{역}} \neq 0\)).</li>
+        <li><strong>거시적 농도·성질의 불변</strong>: 반응물과 생성물의 몰농도(또는 부분 압력), 색깔, 전체 압력 등 거시적 관찰량이 시간에 따라 더 이상 변하지 않는다. <em>(주의: 반응물 농도와 생성물 농도가 서로 같다는 뜻이 아니다! 각 농도가 <strong>일정하게 유지</strong>될 뿐이다.)</em></li>
+        <li><strong>닫힌 계(Closed System) 및 일정 온도</strong>: 물질의 출입이 차단된 용기와 일정한 온도 조건에서, 반응물로 시작하든 생성물로 시작하든 <strong>동일한 평형 조성</strong>에 도달한다.</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>자연계 동적 평형의 3가지 유형 비교</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>대표 예시</th>
+          <th>동적 평형 조건 (\(v_{\text{정}} = v_{\text{역}}\))</th>
+          <th>관찰 특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>상평형</strong></td>
+          <td>\(\text{H}_2\text{O}(l) \rightleftharpoons \text{H}_2\text{O}(g)\)</td>
+          <td>증발 속도 \(=\) 응축 속도</td>
+          <td>밀폐 용기 속 수면 높이 일정, 증기 압력이 포화 증기압으로 유지</td>
+        </tr>
+        <tr>
+          <td><strong>용해 평형</strong></td>
+          <td>\(\text{NaCl}(s) \rightleftharpoons \text{Na}^+(aq) + \text{Cl}^-(aq)\)</td>
+          <td>용해 속도 \(=\) 석출 속도</td>
+          <td>포화 용액 바닥의 고체 질량 일정 (방사성 동위원소 추적 시 이온 교환 활발!)</td>
+        </tr>
+        <tr>
+          <td><strong>화학 평형</strong></td>
+          <td>\(\text{N}_2\text{O}_4(g) \rightleftharpoons 2\text{NO}_2(g)\)</td>
+          <td>\(\text{N}_2\text{O}_4\) 분해 속도 \(=\) \(\text{NO}_2\) 이합체화 속도</td>
+          <td>용기 내 기체의 적갈색 진하기와 전체 압력이 일정하게 유지</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>평형 상수와 반응 지수를 이용한 진행 방향 예측</h2>
+    <p>
+      1864년 노르웨이의 굴드베르그(Guldberg)와 바게(Waage)는 가역 반응이 평형에 도달했을 때 반응물과 생성물의 농도 사이에 늘 일정한 비율이 성립한다는 <strong>질량 작용의 법칙(Law of Mass Action)</strong>을 발견했습니다.
+      일반적인 가역 반응 \(a\text{A} + b\text{B} \rightleftharpoons c\text{C} + d\text{D}\)에서 평형 상태의 몰농도를 대입하여 정의한 값을 <strong>농도 평형 상수(\(K_c\), 또는 간단히 \(K\))</strong>라 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>평형 상수 \(K\)와 반응 지수 \(Q\)의 정의 및 핵심 성질</strong>
+      $$ K = \frac{[\text{C}]_{\text{eq}}^c [\text{D}]_{\text{eq}}^d}{[\text{A}]_{\text{eq}}^a [\text{B}]_{\text{eq}}^b}, \qquad Q = \frac{[\text{C}]_t^c [\text{D}]_t^d}{[\text{A}]_t^a [\text{B}]_t^b} $$
+      <ul>
+        <li><strong>고체(\(s\))와 순수 액체(\(l\)) 제외 원칙</strong>: 순수 고체와 순수 액체는 단위 부피당 몰수(밀도/몰질량)가 일정한 상수이므로 평형 상수 식에 포함하지 않고 \(1\)로 처리한다(불균일 평형). 오직 <strong>기체(\(g\))</strong>와 <strong>용액 중 용질(\(aq\))</strong>의 농도(또는 기체의 부분 압력 \(P_i\)을 쓰는 \(K_p\))만 포함한다!
+          <br>예) \(\text{CaCO}_3(s) \rightleftharpoons \text{CaO}(s) + \text{CO}_2(g) \implies K_c = [\text{CO}_2],\; K_p = P_{\text{CO}_2}\).</li>
+        <li><strong>온도 단독 의존성 (가장 중요한 대원칙!)</strong>: 주어진 화학 반응식에서 평형 상수 \(K\)의 값은 초기 농도, 압력, 부피, 촉매 유무에 전혀 영향을 받지 않으며, <strong>오직 온도(\(T\))에만 의존</strong>한다!</li>
+        <li><strong>\(K\)의 크기 해석</strong>:
+          <ul>
+            <li>\(K \gg 1\) (예: \(K &gt; 10^3\)): 평형 상태에서 분자(생성물) 농도가 압도적으로 큼 → <strong>정반응이 매우 우세</strong>하여 거의 완결에 가까움.</li>
+            <li>\(K \approx 1\): 평형 상태에서 반응물과 생성물이 비슷한 비율로 공존함.</li>
+            <li>\(K \ll 1\) (예: \(K &lt; 10^{-3}\)): 평형 상태에서 분모(반응물) 농도가 압도적으로 큼 → <strong>역반응이 매우 우세</strong>하여 반응이 거의 진행되지 않음.</li>
+          </ul>
+        </li>
+        <li><strong>반응 지수 \(Q\)와 \(K\)의 비교 (진행 방향 판정기)</strong>: 임의의 시각 \(t\)에서의 농도를 대입한 반응 지수 \(Q\)는 언제나 \(K\)와 같아지는 방향으로 변한다!
+          <ul>
+            <li><strong>\(Q &lt; K\)</strong>: 현재 생성물이 부족하고 반응물이 많음 → \(Q\)를 키워야 하므로 <strong>정반응 우세(\(\rightarrow\))</strong>.</li>
+            <li><strong>\(Q = K\)</strong>: <strong>화학 평형 상태</strong> (알짜 변화 없음).</li>
+            <li><strong>\(Q &gt; K\)</strong>: 현재 생성물이 과잉임 → \(Q\)를 줄여야 하므로 <strong>역반응 우세(\(\leftarrow\))</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>원리 확인 · 화학 반응식을 변형할 때 평형 상수 \(K\)의 변환 규칙 3가지</strong>
+      <p>평형 상수 \(K\)는 반드시 <strong>어떤 균형 화학 반응식</strong>을 기준으로 썼는지에 따라 값이 달라진다. 기준 반응 \(a\text{A} + b\text{B} \rightleftharpoons c\text{C} + d\text{D}\)의 평형 상수를 \(K\)라 하면:</p>
+      <ol>
+        <li><strong>역반응으로 뒤집을 때</strong>(\(c\text{C} + d\text{D} \rightleftharpoons a\text{A} + b\text{B}\)): 분자와 분모가 바뀌므로 <strong>\(K_{\text{역}} = \frac{1}{K}\)</strong>.</li>
+        <li><strong>계수 전체에 \(n\)을 곱할 때</strong>(\(na\text{A} + nb\text{B} \rightleftharpoons nc\text{C} + nd\text{D}\)): 모든 지수가 \(n\)배 되므로 <strong>\(K' = K^n\)</strong>. (계수를 \(\frac{1}{2}\)배 하면 \(\sqrt{K}\)!)</li>
+        <li><strong>두 반응식을 더할 때</strong>(반응 1: \(K_1\), 반응 2: \(K_2\)): 두 분수식을 곱하면 중간체 농도가 약분되므로 <strong>\(K_{\text{전체}} = K_1 \times K_2\)</strong>. <em>(주의: 반응 엔탈피 \(\Delta H\)는 더하지만, 평형 상수 \(K\)는 곱한다!)</em></li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · ICE 표를 활용한 평형 농도 계산과 \(Q\) vs \(K\) 판정</strong>
+      <p>특정 온도 \(T\)에서 가역 반응 \(\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)\)의 농도 평형 상수는 \(K_c = 64\)이다.</p>
+      <p><strong>[문제 A]</strong> 부피가 \(2.0\text{ L}\)인 강철 용기에 \(\text{H}_2\) \(1.0\text{ mol}\)과 \(\text{I}_2\) \(1.0\text{ mol}\)을 넣고 온도 \(T\)에서 평형에 도달시켰다. 평형 상태에서 세 기체의 몰농도를 각각 구하시오.</p>
+      <ol>
+        <li><strong>초기 몰농도(Initial) 계산</strong>: 부피가 \(2.0\text{ L}\)이므로 반드시 몰수를 부피로 나눈다!
+          \([\text{H}_2]_0 = \frac{1.0}{2.0} = 0.50\text{ M}\), \([\text{I}_2]_0 = \frac{1.0}{2.0} = 0.50\text{ M}\), \([\text{HI}]_0 = 0\text{ M}\).</li>
+        <li><strong>ICE(Initial-Change-Equilibrium) 표 작성</strong>: 반응한 \(\text{H}_2\) 농도를 \(x\text{ M}\)이라 두면 계수비 \(1:1:2\)에 따라 변화량(Change)은 \(-x,\; -x,\; +2x\)이고, 평형 농도(Equilibrium)는 각각 \(0.50 - x,\; 0.50 - x,\; 2x\)이다.</li>
+        <li><strong>평형 상수 식 대입 및 풀이</strong>:
+          $$ K_c = \frac{[\text{HI}]^2}{[\text{H}_2][\text{I}_2]} = \frac{(2x)^2}{(0.50 - x)(0.50 - x)} = \left(\frac{2x}{0.50 - x}\right)^2 = 64 $$
+          농도는 양수(\(0 &lt; x &lt; 0.50\))이므로 양변에 양의 제곱근을 취하면:
+          $$ \frac{2x}{0.50 - x} = 8 \implies 2x = 4.0 - 8x \implies 10x = 4.0 \implies x = 0.40\text{ M} $$
+        </li>
+        <li><strong>정답 및 검산</strong>: \([\text{H}_2] = \mathbf{0.10\text{ M}}\), \([\text{I}_2] = \mathbf{0.10\text{ M}}\), \([\text{HI}] = \mathbf{0.80\text{ M}}\). (검산: \(\frac{0.80^2}{0.10 \times 0.10} = 64\), 일치!)</li>
+      </ol>
+      <p><strong>[문제 B]</strong> 같은 온도 \(T\)에서 \(1.0\text{ L}\) 용기에 \(\text{H}_2\) \(0.20\text{ mol}\), \(\text{I}_2\) \(0.20\text{ mol}\), \(\text{HI}\) \(2.0\text{ mol}\)을 혼합하였다. 반응은 어느 방향으로 진행되며, 새 평형에서 \([\text{HI}]\)는 얼마인가?</p>
+      <ol>
+        <li><strong>반응 지수 \(Q_c\) 계산</strong>: \(Q_c = \frac{(2.0)^2}{(0.20)(0.20)} = \frac{4.0}{0.04} = 100\).</li>
+        <li><strong>방향 판정</strong>: \(Q_c = 100 &gt; K_c = 64\)이므로 <strong>역반응 우세</strong>! (\(\text{HI}\) 감소, \(\text{H}_2\)와 \(\text{I}_2\) 증가)</li>
+        <li><strong>새 평형 계산</strong>: 역반응 진행량을 \(y\)라 하면 평형 농도는 \([\text{H}_2] = 0.20 + y\), \([\text{I}_2] = 0.20 + y\), \([\text{HI}] = 2.0 - 2y\).
+          $$ \frac{2.0 - 2y}{0.20 + y} = 8 \implies 2.0 - 2y = 1.60 + 8y \implies 10y = 0.40 \implies y = 0.04\text{ M} $$
+          따라서 새 평형에서 \([\text{HI}] = 2.0 - 2(0.04) = \mathbf{1.92\text{ M}}\)이다.</li>
+      </ol>
+    </div>
+
+    <h2>르샤틀리에의 원리와 평형 이동</h2>
+    <p>
+      1884년 프랑스의 앙리 르샤틀리에(Henri Le Chatelier)는 평형 상태의 계에 외부 교란을 가했을 때 계가 어떻게 반응하는지 하나의 간결한 원리로 정리했습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>르샤틀리에의 원리 (Le Chatelier's Principle)</strong>
+      <p>
+        "화학 평형 상태에 있는 계의 조건(<strong>농도, 압력/부피, 온도</strong>)을 변화시키면, 계는 <strong>그 변화를 부분적으로 상쇄(감소)시키는 방향</strong>으로 평형이 이동하여 새로운 평형 상태에 도달한다."
+      </p>
+      <p><em>핵심 주의: 변화를 100% 되돌리는 것이 아니라 <strong>부분적으로 완화</strong>할 뿐이다! (예: 반응물을 첨가해 농도를 높이면 정반응으로 일부 소모되지만, 새 평형에서의 반응물 농도는 여전히 첨가 직전보다 높다.)</em></p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>외부 요인 변화에 따른 평형 이동 방향과 평형 상수 \(K\)의 변화 총정리</caption>
+      <thead>
+        <tr>
+          <th>교란 요인</th>
+          <th>평형 이동 방향</th>
+          <th>반응 지수 \(Q\) vs \(K\) 해석</th>
+          <th>평형 상수 \(K\)</th>
+          <th>그래프(농도-시간) 특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>반응물 농도 증가</strong><br>(또는 생성물 제거)</td>
+          <td>정반응 방향(\(\rightarrow\))</td>
+          <td>분모 증가(또는 분자 감소) → \(Q &lt; K\)</td>
+          <td><strong>불변</strong></td>
+          <td>첨가 물질만 수직 점프 후 완만 감소, 나머지 연속 곡선</td>
+        </tr>
+        <tr>
+          <td><strong>생성물 농도 증가</strong><br>(또는 반응물 제거)</td>
+          <td>역반응 방향(\(\leftarrow\))</td>
+          <td>분자 증가(또는 분모 감소) → \(Q &gt; K\)</td>
+          <td><strong>불변</strong></td>
+          <td>첨가 물질만 수직 점프 후 완만 감소, 나머지 연속 곡선</td>
+        </tr>
+        <tr>
+          <td><strong>부피 감소 (압력 증가)</strong><br>(일정 온도)</td>
+          <td><strong>기체 총 몰수가 감소</strong>하는 방향<br>(\(\Delta n_g = 0\)이면 이동 없음!)</td>
+          <td>모든 기체 농도가 \(m\)배 증가 → \(Q = m^{\Delta n_g} K\)</td>
+          <td><strong>불변</strong></td>
+          <td><strong>모든 기체</strong>가 동시에 수직 점프 후 새 평형으로 이동</td>
+        </tr>
+        <tr>
+          <td><strong>부피 증가 (압력 감소)</strong><br>(일정 온도)</td>
+          <td><strong>기체 총 몰수가 증가</strong>하는 방향<br>(\(\Delta n_g = 0\)이면 이동 없음!)</td>
+          <td>모든 기체 농도가 \(1/m\)배 감소</td>
+          <td><strong>불변</strong></td>
+          <td><strong>모든 기체</strong>가 동시에 수직 하강 후 새 평형으로 이동</td>
+        </tr>
+        <tr>
+          <td><strong>온도 상승</strong></td>
+          <td><strong>흡열 반응</strong> 방향<br>(발열이면 \(\leftarrow\), 흡열이면 \(\rightarrow\))</td>
+          <td>\(K\) 자체가 바뀜!<br>발열: \(K\) 감소(\(Q &gt; K'\)) / 흡열: \(K\) 증가(\(Q &lt; K'\))</td>
+          <td><strong>변함!</strong><br>(발열 ↓, 흡열 ↑)</td>
+          <td>수직 점프 <strong>전혀 없음</strong>! 모든 물질이 매끄럽게 연속 변화</td>
+        </tr>
+        <tr>
+          <td><strong>온도 하강</strong></td>
+          <td><strong>발열 반응</strong> 방향<br>(발열이면 \(\rightarrow\), 흡열이면 \(\leftarrow\))</td>
+          <td>발열: \(K\) 증가(\(Q &lt; K'\)) / 흡열: \(K\) 감소(\(Q &gt; K'\))</td>
+          <td><strong>변함!</strong><br>(발열 ↑, 흡열 ↓)</td>
+          <td>수직 점프 <strong>전혀 없음</strong>! 모든 물질이 매끄럽게 연속 변화</td>
+        </tr>
+        <tr>
+          <td><strong>촉매 첨가</strong></td>
+          <td><strong>이동 없음!</strong></td>
+          <td>정반응·역반응 속도를 같은 배율로 증가 → \(Q = K\) 유지</td>
+          <td><strong>불변</strong></td>
+          <td>평형 농도 불변, 단 <strong>평형 도달 시간만 단축</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 285" width="760" height="285" role="img" aria-label="르샤틀리에의 원리: 농도, 압력, 온도 교란에 따른 농도-시간 그래프 비교">
+        <rect x="0" y="0" width="760" height="285" fill="#ffffff" />
+        <text x="380" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">르샤틀리에의 원리: 외부 교란 3유형별 농도–시간 그래프 판별법 (기준: N₂ + 3H₂ ⇌ 2NH₃, ΔH &lt; 0)</text>
+
+        <!-- Panel 1: Concentration -->
+        <g transform="translate(20, 42)">
+          <rect x="0" y="0" width="228" height="225" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="114" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">(A) N₂ 농도 증가 (t₁)</text>
+          <!-- Axes -->
+          <line x1="30" y1="185" x2="212" y2="185" stroke="#334155" stroke-width="1.5" />
+          <line x1="30" y1="36" x2="30" y2="185" stroke="#334155" stroke-width="1.5" />
+          <text x="216" y="199" text-anchor="end" font-size="10" fill="#475569">시간</text>
+          <text x="26" y="48" text-anchor="end" font-size="10" fill="#475569">농도</text>
+          <!-- Disturbance line t1 -->
+          <line x1="92" y1="38" x2="92" y2="185" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+          <text x="92" y="199" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">t₁</text>
+          <line x1="166" y1="38" x2="166" y2="185" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,3" />
+          <text x="166" y="199" text-anchor="middle" font-size="9" fill="#64748b">t₂(새평형)</text>
+          <!-- N2 curve: flat -> vertical jump -> gently down (still higher!) -->
+          <path d="M 32 105 L 92 105 L 92 52 C 115 72, 140 80, 166 82 L 208 82" fill="none" stroke="#2563eb" stroke-width="2.2" />
+          <text x="176" y="76" font-size="10" font-weight="700" fill="#2563eb">N₂</text>
+          <!-- H2 curve: flat -> gently down -->
+          <path d="M 32 135 L 92 135 C 118 148, 142 155, 166 157 L 208 157" fill="none" stroke="#0f766e" stroke-width="2" />
+          <text x="176" y="170" font-size="10" font-weight="700" fill="#0f766e">H₂</text>
+          <!-- NH3 curve: flat -> gently up -->
+          <path d="M 32 162 L 92 162 C 116 146, 142 130, 166 126 L 208 126" fill="none" stroke="#dc2626" stroke-width="2" />
+          <text x="174" y="120" font-size="10" font-weight="700" fill="#dc2626">NH₃</text>
+          <text x="114" y="216" text-anchor="middle" font-size="10" fill="#334155">
+            <tspan font-weight="700" fill="#1d4ed8">1종만 수직 점프</tspan> · K 불변
+          </text>
+        </g>
+
+        <!-- Panel 2: Pressure / Volume -->
+        <g transform="translate(266, 42)">
+          <rect x="0" y="0" width="228" height="225" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="114" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">(B) 부피 감소·압력 증가 (t₁)</text>
+          <line x1="30" y1="185" x2="212" y2="185" stroke="#334155" stroke-width="1.5" />
+          <line x1="30" y1="36" x2="30" y2="185" stroke="#334155" stroke-width="1.5" />
+          <text x="216" y="199" text-anchor="end" font-size="10" fill="#475569">시간</text>
+          <text x="26" y="48" text-anchor="end" font-size="10" fill="#475569">농도</text>
+          <line x1="92" y1="38" x2="92" y2="185" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+          <text x="92" y="199" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">t₁</text>
+          <line x1="166" y1="38" x2="166" y2="185" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,3" />
+          <text x="166" y="199" text-anchor="middle" font-size="9" fill="#64748b">t₂(새평형)</text>
+          <!-- All jump up! Then forward (4 mol -> 2 mol): NH3 rises further, N2 & H2 drop slightly -->
+          <path d="M 32 108 L 92 108 L 92 58 C 118 68, 142 74, 166 76 L 208 76" fill="none" stroke="#2563eb" stroke-width="2" />
+          <text x="176" y="70" font-size="10" font-weight="700" fill="#2563eb">N₂</text>
+          <path d="M 32 138 L 92 138 L 92 98 C 116 112, 142 120, 166 123 L 208 123" fill="none" stroke="#0f766e" stroke-width="2" />
+          <text x="176" y="135" font-size="10" font-weight="700" fill="#0f766e">H₂</text>
+          <path d="M 32 164 L 92 164 L 92 132 C 116 116, 142 104, 166 98 L 208 98" fill="none" stroke="#dc2626" stroke-width="2.2" />
+          <text x="174" y="93" font-size="10" font-weight="700" fill="#dc2626">NH₃</text>
+          <text x="114" y="216" text-anchor="middle" font-size="10" fill="#334155">
+            <tspan font-weight="700" fill="#0f766e">모든 기체 동시 점프</tspan> · K 불변
+          </text>
+        </g>
+
+        <!-- Panel 3: Temperature -->
+        <g transform="translate(512, 42)">
+          <rect x="0" y="0" width="228" height="225" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="114" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#c53030">(C) 온도 상승 · 발열 반응 (t₁)</text>
+          <line x1="30" y1="185" x2="212" y2="185" stroke="#334155" stroke-width="1.5" />
+          <line x1="30" y1="36" x2="30" y2="185" stroke="#334155" stroke-width="1.5" />
+          <text x="216" y="199" text-anchor="end" font-size="10" fill="#475569">시간</text>
+          <text x="26" y="48" text-anchor="end" font-size="10" fill="#475569">농도</text>
+          <line x1="92" y1="38" x2="92" y2="185" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+          <text x="92" y="199" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">t₁</text>
+          <line x1="166" y1="38" x2="166" y2="185" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,3" />
+          <text x="166" y="199" text-anchor="middle" font-size="9" fill="#64748b">t₂(새평형)</text>
+          <!-- Smooth curves! Exothermic + heat -> reverse reaction: NH3 down, N2 & H2 up -->
+          <path d="M 32 108 L 92 108 C 118 98, 142 90, 166 86 L 208 86" fill="none" stroke="#2563eb" stroke-width="2" />
+          <text x="176" y="80" font-size="10" font-weight="700" fill="#2563eb">N₂</text>
+          <path d="M 32 146 L 92 146 C 118 130, 142 116, 166 110 L 208 110" fill="none" stroke="#0f766e" stroke-width="2" />
+          <text x="176" y="122" font-size="10" font-weight="700" fill="#0f766e">H₂</text>
+          <path d="M 32 76 L 92 76 C 116 108, 142 138, 166 148 L 208 148" fill="none" stroke="#dc2626" stroke-width="2.2" />
+          <text x="174" y="162" font-size="10" font-weight="700" fill="#dc2626">NH₃</text>
+          <text x="114" y="216" text-anchor="middle" font-size="10" fill="#334155">
+            <tspan font-weight="700" fill="#c53030">수직 점프 없음</tspan> · <tspan font-weight="700" fill="#c53030">K 감소!</tspan>
+          </text>
+        </g>
+      </svg>
+      <p class="caption">외부 교란 3종(농도·압력·온도)에 따른 농도–시간 그래프. 그래프의 \(t_1\) 지점에서 '수직선 점프 개수(1개 / 전체 / 0개)'만 보면 어떤 교란이 가해졌는지 1초 만에 역추적할 수 있다.</p>
+    </div>
+
+    <div class="warn-box">
+      <strong>최빈출 함정 경보 · 촉매 첨가와 비활성 기체(He, Ar) 첨가</strong>
+      <ol>
+        <li><strong>촉매 첨가 함정</strong>: 정촉매를 넣으면 정반응이 빨라지니까 생성물이 더 많이 생기지 않을까? <strong>절대 아니다!</strong> 촉매는 정반응과 역반응의 활성화 에너지를 <em>똑같은 크기</em>로 낮추어 양쪽 속도를 같은 비율로 키우므로 <strong>평형 위치와 수득률은 0%도 변하지 않으며</strong>, 단지 평형에 도달하는 시간만 단축할 뿐이다.</li>
+        <li><strong>비활성 기체(He, Ar 등 반응에 무관한 기체) 첨가 함정 — 용기 조건을 반드시 확인하라!</strong>
+          <ul>
+            <li><strong>① 일정 부피(강철 용기)에 He 첨가</strong>: 전체 압력은 올라가지만, 용기 부피 \(V\)와 각 반응 기체의 몰수가 변하지 않았으므로 <strong>각 반응 기체의 농도와 부분 압력이 그대로</strong>이다(\(Q = K\)). 따라서 <strong>평형 이동 없음!</strong></li>
+            <li><strong>② 일정 압력(움직이는 피스톤 실린더)에 He 첨가</strong>: 전체 압력을 유지하기 위해 피스톤이 밀려나며 <strong>용기 부피 \(V\)가 팽창</strong>한다! 그 결과 반응 기체들의 농도와 부분 압력이 일제히 감소하므로, <strong>부피를 늘린(감압한) 것과 정확히 같은 효과</strong> → <strong>기체 총 몰수가 증가하는 방향</strong>으로 평형이 이동한다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 사산화 이질소(\(\text{N}_2\text{O}_4\))–이산화 질소(\(\text{NO}_2\)) 평형 이동 종합 판정</strong>
+      <p>밀폐 용기 속에서 다음 흡열 평형 반응이 유지되고 있다.
+        $$ \text{N}_2\text{O}_4(g,\;\text{무색}) \rightleftharpoons 2\text{NO}_2(g,\;\text{적갈색}), \qquad \Delta H = +57.2\text{ kJ/mol} $$
+        각 조작 후 평형 이동 방향, 최종 기체 색깔 변화(조작 직전 대비), 평형 상수 \(K\)의 변화를 판정하시오.</p>
+      <ol>
+        <li><strong>일정 온도에서 주사기 피스톤을 밀어 부피를 절반으로 압축</strong>:
+          압축 직후 모든 기체 농도가 2배가 되어 순간 색이 짙어진다 → 압력 증가를 완화하려 기체 몰수가 적은 <strong>역반응(\(2 \to 1\))으로 이동</strong>하여 색이 약간 옅어지지만, 르샤틀리에 원리는 부분 상쇄이므로 <strong>최종 색깔은 압축 전보다 여전히 더 진하다</strong>! 온도가 일정하므로 <strong>\(K\) 불변</strong>.</li>
+        <li><strong>용기를 뜨거운 물에 담가 온도 상승</strong>:
+          열을 흡수하는 <strong>정반응(흡열)으로 이동</strong> → \(\text{NO}_2\) 증가로 <strong>적갈색이 진해짐</strong>, <strong>\(K\) 증가</strong>!</li>
+        <li><strong>일정 온도·일정 부피 강철 용기에 \(\text{Ar}(g)\) 주입</strong>:
+          반응 기체 농도 불변(\(Q = K\)) → <strong>평형 이동 없음, 색 변화 없음, \(K\) 불변</strong>.</li>
+        <li><strong>일정 온도·일정 압력 실린더에 \(\text{Ar}(g)\) 주입</strong>:
+          부피 팽창으로 반응 기체 농도 감소 → 기체 몰수가 늘어나는 <strong>정반응(\(1 \to 2\))으로 이동</strong>, <strong>\(K\) 불변</strong>.</li>
+      </ol>
+    </div>
+
+    <h2>하버-보슈 암모니아 합성 공정의 최적화 타협점</h2>
+    <p>
+      대기의 약 78%는 질소(\(\text{N}_2\))이지만, 질소 분자는 매우 강한 삼중 결합(\(\text{N}\equiv\text{N}\), 결합 에너지 \(945\text{ kJ/mol}\))을 이루고 있어 식물이 직접 흡수하지 못합니다.
+      20세기 초 프리츠 하버(Fritz Haber)와 카를 보슈(Carl Bosch)는 대기 중 질소와 수소로부터 질소 비료의 원료인 암모니아(\(\text{NH}_3\))를 대량 합성하는 공정에 성공하여 인류를 기아에서 구원했습니다.
+      이 공정은 <strong>화학 평형(열역학)</strong>과 <strong>반응 속도(속도론)</strong>, 그리고 <strong>경제성·안전성</strong>이 맞물린 최고의 타협 교과서입니다.
+    </p>
+    $$ \text{N}_2(g) + 3\text{H}_2(g) \rightleftharpoons 2\text{NH}_3(g), \qquad \Delta H = -92\text{ kJ/mol} $$
+
+    <table class="striped all-td-left">
+      <caption>하버-보슈 공정의 이론적 최적 조건 vs 실제 공업적 타협 조건</caption>
+      <thead>
+        <tr>
+          <th>제어 변수</th>
+          <th>평형 수득률(르샤틀리에) 유리 조건</th>
+          <th>반응 속도·경제성 제약</th>
+          <th>실제 산업 타협 조건 및 핵심 전략</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>온도 (\(T\))</strong></td>
+          <td>발열 반응(\(\Delta H &lt; 0\))이므로 <strong>저온</strong>일수록 정반응 우세(\(K\) 큼)</td>
+          <td>온도가 너무 낮으면 \(\text{N}\equiv\text{N}\) 삼중 결합을 깨지 못해 <strong>반응 속도가 극도로 느림</strong></td>
+          <td><strong>약 \(400 \sim 450^\circ\text{C}\)</strong> (적정 속도를 확보하면서 수득률을 지키는 중온 타협점)</td>
+        </tr>
+        <tr>
+          <td><strong>압력 (\(P\))</strong></td>
+          <td>기체 몰수 감소(\(4\text{ mol} \to 2\text{ mol}\))이므로 <strong>고압</strong>일수록 정반응 우세</td>
+          <td>초고압(1000 atm 이상)은 두꺼운 반응기 제작비·압축 에너지·폭발 위험 급증</td>
+          <td><strong>약 \(200 \sim 300\text{ atm}\)</strong> (경제성과 안전성을 만족하는 고압 타협점)</td>
+        </tr>
+        <tr>
+          <td><strong>촉매</strong></td>
+          <td>평형 위치(수득률)는 바꾸지 못함</td>
+          <td>낮은 온도에서도 실용적인 반응 속도를 얻기 위해 필수!</td>
+          <td><strong>산화 철(\(\text{Fe}_3\text{O}_4\)) 기반 철 계 촉매</strong>(\(\text{K}_2\text{O}, \text{Al}_2\text{O}_3\) 조촉매 첨가)로 활성화 에너지 대폭 감소</td>
+        </tr>
+        <tr>
+          <td><strong>생성물 제거</strong></td>
+          <td>\(\text{NH}_3\) 농도를 낮추면 끊임없이 정반응 쪽으로 평형 이동!</td>
+          <td>1회 통과 수득률은 약 15~20%에 불과</td>
+          <td>반응 혼합 기체를 냉각하여 끓는점이 높은(\(-33^\circ\text{C}\)) <strong>\(\text{NH}_3\)만 액화 분리</strong>하고, 미반응 \(\text{N}_2, \text{H}_2\)는 재순환시켜 최종 전환율 98% 이상 달성!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 화학 평형, \(K\) vs \(Q\), 르샤틀리에 오개념과 하버-보슈 공정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "밀폐된 생수병 절반에 물이 담겨 있습니다. 일주일이 지나도 수면 높이가 전혀 줄지 않는데, 지금 이 순간에도 물 분자는 증발하고 있을까요, 아니면 완전히 멈춘 걸까요?"
+          ② "평형에 도달한 반응 용기에 생성물만 듬뿍 추가했는데도, 왜 평형 상수 \(K\) 값은 소수점 한 자리도 안 바뀔까요?"
+          ③ "암모니아 합성은 발열 반응이라 온도가 낮을수록 유리하다는데, 왜 공장은 영하가 아니라 \(450^\circ\text{C}\)로 뜨겁게 가열해서 운전할까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"평형에 도달하면 반응물 농도와 생성물 농도가 같아진다(\([\text{반응물}] = [\text{생성물}]\))"</em> → 가장 흔한 1순위 오개념! <strong>같아지는 것은 '속도(\(v_{\text{정}} = v_{\text{역}}\))'이고, 농도는 '일정하게 유지'될 뿐</strong>임을 에스컬레이터를 거꾸로 걸어 올라가는 사람(같은 위치 유지)이나 도서관 입·퇴장 인원(들어오는 속도 = 나가는 속도일 때 열람실 인원이 100명 그대로 일정, 바깥 인구와 같지 않음!)으로 대비시켜 주세요.
+          ② <em>"압력을 높이면 무조건 평형 상수 \(K\)도 커진다"</em> → "\(K\)는 오직 <strong>온도</strong>가 바꿀 때만 변하는 주민등록번호"라고 못 박고, 농도·압력 변화는 \(Q\)가 변해서 \(K\)를 찾아가는 과정, 온도 변화는 골대(\(K\)) 자체가 옮겨 가는 과정으로 구분하세요.
+          ③ <em>"일정 부피에서 He을 넣으면 압력이 세지니 기체 몰수 줄어드는 쪽으로 이동한다"</em> → "압력 효과의 진짜 본질은 전체 압력이 아니라 <strong>반응 기체 각각의 농도(부분 압력) 변화</strong>"임을 \(Q\) 식에 직접 대입해 보여 주면 강철 용기(무변화) vs 피스톤 실린더(팽창·감압 효과)가 단번에 명쾌해집니다.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          실험 시연으로 <strong>\(\text{N}_2\text{O}_4 \rightleftharpoons 2\text{NO}_2\) 밀봉 앰플 3개</strong>(얼음물·상온·뜨거운 물)의 색깔 비교 또는 <strong>염화 코발트(\([\text{Co}(\text{H}_2\text{O})_6]^{2+}\) 분홍 \(\rightleftharpoons [\text{CoCl}_4]^{2-}\) 파랑, 흡열)</strong> 온도·농도 색 변화를 보여 주면 학생 몰입도가 극대화됩니다. 판서는 <code>[평형 판별 3종 세트] ① 점프 1개=농도 ② 점프 전체=압력(부피) ③ 점프 0개=온도(유일한 K 변화!)</code>를 한 코너에 고정해 두고, 마지막에 하버-보슈 공정으로 "열역학(\(K\))과 속도론(촉매·온도)의 만남"을 연결해 2단원으로 자연스럽게 넘어가세요.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          〈화학〉 2단원의 몰농도 계산과 발열·흡열 반응 개념이 필수 선수 지식입니다. 후속으로 진로 선택 〈화학 반응의 세계〉에서 \(\Delta G = \Delta G^\circ + RT\ln Q\)를 배우며 왜 \(Q &lt; K\)일 때 \(\Delta G &lt; 0\)(자발적 정반응)인지 열역학적으로 완성하고, 약산·약염기의 \(K_a, K_b\)와 완충 용액으로 확장됩니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          ICE 표 문제에서 학생들이 <strong>'몰수(mol)'를 부피(L)로 나누지 않고 그대로 \(K_c\)에 대입하는 실수</strong>가 빈번합니다(\(\Delta n_g = 0\)일 때만 우연히 답이 같아 숨겨지는 함정!). 서술형 채점 시 반드시 초기 몰농도 환산 단계를 명시하게 하세요. 또한 하버-보슈 공정 평가에서는 "촉매가 수득률을 높인다"는 오답 선지를 구분하는 문항이 단골입니다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 02. 화학 반응 속도와 활성화 에너지 -->
+    <!-- ===================================================================== -->
+    <h1>화학 반응 속도와 활성화 에너지</h1>
+
+    <h2>반응 속도의 정의와 측정</h2>
+    <p>
+      1단원에서 배운 평형 상수 \(K\)가 "반응이 <em>어디까지</em> 갈 것인가"를 알려 준다면, 반응 속도론(Chemical Kinetics)은 "반응이 <em>얼마나 빨리</em> 일어나는가"를 다룹니다.
+      다이아몬드가 흑연으로 변하는 반응은 열역학적으로 자발적(\(K &gt; 1\))이지만, 상온에서 반응 속도가 무한히 느려 다이아몬드는 영원히 변하지 않는 것처럼 보입니다.
+      <strong>화학 반응 속도(\(v\))</strong>는 단위 시간당 반응물의 농도 감소량 또는 생성물의 농도 증가량으로 정의합니다(보통 양수 값으로 표기, 단위: \(\text{M/s} = \text{mol/(L}\cdot\text{s)}\)).
+    </p>
+
+    <div class="formula-box">
+      <strong>반응 속도와 화학량론적 계수의 관계</strong>
+      <p>일반적인 화학 반응 \(a\text{A} + b\text{B} \longrightarrow c\text{C} + d\text{D}\)에서 물질마다 소모·생성되는 속도는 계수비(\(a:b:c:d\))에 비례하므로, 각 속도를 자신의 계수로 나누어 하나의 고유한 전체 반응 속도 \(v\)로 통일한다.</p>
+      $$ v = -\frac{1}{a}\frac{\Delta [\text{A}]}{\Delta t} = -\frac{1}{b}\frac{\Delta [\text{B}]}{\Delta t} = +\frac{1}{c}\frac{\Delta [\text{C}]}{\Delta t} = +\frac{1}{d}\frac{\Delta [\text{D}]}{\Delta t} $$
+      <ul>
+        <li><strong>평균 반응 속도</strong>: 일정 시간 구간 \(\Delta t = t_2 - t_1\) 동안의 변화율(농도-시간 그래프에서 두 점을 잇는 <strong>할선의 기울기</strong> 크기).</li>
+        <li><strong>순간 반응 속도</strong>: 특정 시각 \(t\)에서의 속도(농도-시간 그래프에서 그 점의 <strong>접선의 기울기</strong> 크기). 반응이 진행될수록 반응물 농도가 줄어들므로 초기 반응 속도가 가장 빠르고 점차 완만해진다.</li>
+        <li><strong>실험적 측정 방법</strong>: 기체가 발생하는 반응은 <strong>기체 부피 증가</strong>(주사기) 또는 <strong>열린 용기 질량 감소</strong>(전자저울)를, 색이 변하는 반응은 <strong>흡광도(분광광도계)</strong>나 <strong>앙금 가림 시간</strong>(예: 황 앙금 생성)을, 이온 수가 변하는 반응은 <strong>전기전도도</strong>나 <strong>pH 변화</strong>를 시간에 따라 측정한다.</li>
+      </ul>
+    </div>
+
+    <h2>충돌 모형과 활성화 에너지</h2>
+    <p>
+      기체 분자들은 상온에서 1초에 수십억 번씩 충돌합니다. 만약 충돌할 때마다 무조건 반응이 일어난다면 세상의 모든 반응은 눈 깜짝할 사이에 폭발해 버릴 것입니다.
+      그런데 왜 대부분의 반응은 유한한 속도로 진행될까요?
+      <strong>충돌 모형(Collision Theory)</strong>에 따르면, 반응물 입자가 서로 충돌했을 때 실제 화학 반응으로 이어지는 <strong>유효 충돌(Effective Collision)</strong>이 되려면 두 가지 까다로운 조건을 동시에 통과해야 합니다.
+    </p>
+    <ol>
+      <li><strong>충분한 운동 에너지</strong>: 기존 화학 결합을 끊고 새 결합을 만들기 위해 필요한 최소 에너지인 <strong>활성화 에너지(\(E_a\), Activation Energy)</strong> 이상의 에너지를 가지고 충돌해야 합니다.</li>
+      <li><strong>적절한 충돌 배향(입체 조건)</strong>: 에너지가 충분하더라도 반응하는 원자끼리 정확한 각도와 방향으로 부딪혀야 결합 재배치가 일어납니다(예: \(\text{NO} + \text{O}_3 \to \text{NO}_2 + \text{O}_2\)에서 \(\text{NO}\)의 \(\text{N}\) 원자가 \(\text{O}_3\)의 말단 \(\text{O}\) 원자와 정면 충돌해야 유리함).</li>
+    </ol>
+    <p>
+      유효 충돌의 정점에서 기존 결합이 반쯤 끊어지고 새 결합이 반쯤 형성된 가장 에너지가 높고 불안정한 중간 상태를 <strong>활성화물(Activated Complex)</strong> 또는 <strong>전이 상태(Transition State)</strong>라 합니다.
+      반응물이 이 에너지 언덕(전이 상태)을 넘어야만 생성물로 굴러 떨어질 수 있으며, 이 언덕의 높이가 바로 활성화 에너지 \(E_a\)입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 관계식 · 활성화 에너지(\(E_a\))와 반응 엔탈피(\(\Delta H\))의 관계</strong>
+      <p>반응 경로 에너지 도표에서 활성화물의 에너지를 \(E_{\text{전}}\), 반응물 에너지를 \(H_{\text{반}}\), 생성물 에너지를 \(H_{\text{생}}\)이라 하면:</p>
+      $$ E_{a,\text{정}} = E_{\text{전}} - H_{\text{반}}, \qquad E_{a,\text{역}} = E_{\text{전}} - H_{\text{생}} $$
+      <p>첫 번째 식에서 두 번째 식을 빼면 활성화물 에너지 \(E_{\text{전}}\)이 소거되어 다음 항등식이 성립한다:</p>
+      $$ \Delta H = H_{\text{생}} - H_{\text{반}} = E_{a,\text{정}} - E_{a,\text{역}} $$
+      <ul>
+        <li><strong>발열 반응(\(\Delta H &lt; 0\))</strong>: 생성물 에너지가 반응물보다 낮으므로 <strong>\(E_{a,\text{정}} &lt; E_{a,\text{역}}\)</strong>.</li>
+        <li><strong>흡열 반응(\(\Delta H &gt; 0\))</strong>: 생성물 에너지가 반응물보다 높으므로 <strong>\(E_{a,\text{정}} &gt; E_{a,\text{역}}\)</strong>.</li>
+        <li><strong>속도와의 관계</strong>: 활성화 에너지 \(E_a\)가 <strong>작을수록</strong> 넘어야 할 언덕이 낮아 반응 속도가 빠르고, \(E_a\)가 클수록 반응 속도가 느리다.</li>
+      </ul>
+    </div>
+
+    <h2>반응 속도에 영향을 미치는 요인</h2>
+    <p>
+      충돌 모형 관점에서 반응 속도를 높이려면 <strong>① 단위 시간당 전체 충돌 횟수를 늘리거나</strong>, <strong>② 전체 충돌 중 \(E_a\)를 넘는 유효 충돌의 비율을 높이면</strong> 됩니다.
+      반응 속도에 영향을 미치는 4대 핵심 요인 중 농도·압력·표면적·온도를 먼저 정리합니다(촉매는 다음 절에서 심층 분석).
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>반응 속도에 영향을 미치는 4대 요인의 미시적 메커니즘 비교</caption>
+      <thead>
+        <tr>
+          <th>조절 요인</th>
+          <th>변화 방향</th>
+          <th>전체 충돌 횟수</th>
+          <th>활성화 에너지 \(E_a\)</th>
+          <th>\(E \ge E_a\) 분자 비율</th>
+          <th>대표 일상·실험 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>농도 (기체는 압력)</strong></td>
+          <td>농도·압력 증가</td>
+          <td><strong>증가</strong><br>(단위 부피당 입자 밀도 ↑)</td>
+          <td>불변</td>
+          <td>불변</td>
+          <td>진한 염산과 Mg 반응이 묽은 염산보다 빠름, 산소 통 속 꺼져가는 불씨 재점화</td>
+        </tr>
+        <tr>
+          <td><strong>표면적 (고체)</strong></td>
+          <td>잘게 부숨<br>(표면적 증가)</td>
+          <td><strong>증가</strong><br>(반응 계면 접촉 기회 ↑)</td>
+          <td>불변</td>
+          <td>불변</td>
+          <td>통석회석보다 가루 탄산칼슘이 염산과 격렬히 반응, 밀가루·석탄 분진 폭발</td>
+        </tr>
+        <tr>
+          <td><strong>온도</strong></td>
+          <td>온도 상승</td>
+          <td>소폭 증가<br>(분자 속력 \(\propto \sqrt{T}\))</td>
+          <td><strong>불변!</strong></td>
+          <td><strong>지수적 급증!</strong><br>(가장 결정적 원인)</td>
+          <td>냉장고 식품 부패 지연, 압력밥솥 빠른 조리, 상온에서 온도 \(10^\circ\text{C}\) 상승 시 속도 약 2배</td>
+        </tr>
+        <tr>
+          <td><strong>촉매 (정촉매)</strong></td>
+          <td>정촉매 첨가</td>
+          <td>직접 변화 적음</td>
+          <td><strong>감소!</strong><br>(새 반응 경로 제공)</td>
+          <td><strong>대폭 증가!</strong><br>(문턱 자체가 낮아짐)</td>
+          <td>\(\text{H}_2\text{O}_2\) 분해에 \(\text{MnO}_2\)/카탈레이스 첨가, 자동차 삼원촉매, 소화 효소</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>온도 상승의 위력: 맥스웰-볼츠만 운동 에너지 분포 곡선</h3>
+    <p>
+      많은 학생들이 "온도가 \(10^\circ\text{C}\) 오르면 분자가 빨리 움직여서 충돌 횟수가 2배가 되기 때문에 반응 속도가 2배 빨라진다"고 오해합니다.
+      실제로 절대 온도가 \(300\text{ K}\)에서 \(310\text{ K}\)로 올라가면 평균 속력은 \(\sqrt{310/300} \approx 1.016\)배, 즉 겨우 <strong>1.6%</strong> 증가할 뿐입니다!
+      그렇다면 반응 속도가 2배(100% 증가!)나 빨라지는 진짜 이유는 무엇일까요?
+      바로 <strong>맥스웰-볼츠만 분포(Maxwell-Boltzmann Distribution)</strong>의 오른쪽 꼬리 면적 때문입니다.
+      온도가 \(T_1\)에서 \(T_2\)로 올라가면 곡선 아래 <strong>전체 면적(전체 분자 수)은 일정하게 유지</strong>되면서, 봉우리는 낮아지고 오른쪽(고에너지 영역)으로 길게 퍼집니다.
+      이때 <strong>활성화 에너지 \(E_a\)의 위치는 변하지 않지만</strong>, \(E_a\) 오른쪽에 놓인 고에너지 분자 영역(유효 충돌 가능 분자 수)의 면적이 극적으로 커집니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 310" width="700" height="310" role="img" aria-label="맥스웰-볼츠만 운동 에너지 분포 곡선에서 온도 상승에 따른 활성화 에너지 이상 분자 수 증가">
+        <rect x="0" y="0" width="700" height="310" fill="#ffffff" />
+        <text x="350" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">맥스웰–볼츠만 에너지 분포: 온도 상승(T₁ → T₂) 시 E ≥ Eₐ 분자 비율의 폭발적 증가</text>
+
+        <!-- Axes -->
+        <line x1="75" y1="252" x2="650" y2="252" stroke="#1e293b" stroke-width="2" />
+        <polygon points="650,252 640,247 640,257" fill="#1e293b" />
+        <line x1="75" y1="252" x2="75" y2="48" stroke="#1e293b" stroke-width="2" />
+        <polygon points="75,48 70,58 80,58" fill="#1e293b" />
+        <text x="645" y="274" text-anchor="end" font-size="12" font-weight="700" fill="#334155">분자의 운동 에너지 (E)</text>
+        <text x="64" y="64" text-anchor="end" font-size="11" font-weight="700" fill="#334155">분자 수</text>
+        <text x="64" y="79" text-anchor="end" font-size="11" font-weight="700" fill="#334155">비율</text>
+
+        <!-- Shaded region for T2 (E >= Ea, x >= 445) -->
+        <path d="M 445 252 L 445 170 C 480 198, 535 232, 625 249 L 625 252 Z" fill="rgba(220, 38, 38, 0.22)" />
+        <!-- Shaded region for T1 (E >= Ea, x >= 445) -->
+        <path d="M 445 252 L 445 224 C 480 238, 535 247, 625 251 L 625 252 Z" fill="rgba(37, 99, 235, 0.32)" />
+
+        <!-- Curve T1 (Low Temp: tall, narrow peak left) -->
+        <path d="M 75 252 C 110 250, 145 78, 210 78 C 275 78, 330 195, 445 224 C 500 239, 560 248, 625 251" fill="none" stroke="#2563eb" stroke-width="2.6" />
+        <!-- Curve T2 (High Temp: lower, broader peak shifted right) -->
+        <path d="M 75 252 C 125 250, 195 122, 290 122 C 370 122, 415 150, 445 170 C 495 204, 550 237, 625 249" fill="none" stroke="#dc2626" stroke-width="2.6" />
+
+        <!-- Ea vertical line (unchanged by temperature!) -->
+        <line x1="445" y1="62" x2="445" y2="252" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6,4" />
+        <rect x="399" y="258" width="94" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1" />
+        <text x="446" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Eₐ (위치 불변!)</text>
+
+        <!-- Labels for T1 and T2 peaks -->
+        <text x="208" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">저온 T₁</text>
+        <text x="302" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">고온 T₂ (T₂ &gt; T₁)</text>
+
+        <!-- Callout box explaining shaded areas -->
+        <rect x="466" y="64" width="212" height="86" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="478" y="84" font-size="11" font-weight="700" fill="#1e293b">유효 충돌 가능 분자 (E ≥ Eₐ)</text>
+        <rect x="478" y="94" width="14" height="10" fill="rgba(37, 99, 235, 0.42)" stroke="#2563eb" />
+        <text x="498" y="103" font-size="10.5" fill="#334155">T₁일 때 면적 (매우 작음)</text>
+        <rect x="478" y="112" width="14" height="10" fill="rgba(220, 38, 38, 0.28)" stroke="#dc2626" />
+        <text x="498" y="121" font-size="10.5" fill="#334155">T₂일 때 증가한 면적 (급증!)</text>
+        <text x="478" y="140" font-size="10" fill="#64748b">※ 전체 곡선 아래 면적(총 분자 수)은 동일</text>
+
+        <!-- Arrows pointing to shaded areas -->
+        <path d="M 520 152 L 488 198" stroke="#dc2626" stroke-width="1.4" fill="none" />
+        <polygon points="488,198 496,193 490,189" fill="#dc2626" />
+        <path d="M 548 152 L 478 238" stroke="#2563eb" stroke-width="1.4" fill="none" />
+        <polygon points="478,238 486,234 481,229" fill="#2563eb" />
+
+        <text x="350" y="299" text-anchor="middle" font-size="11" fill="#475569">
+          온도가 오르면 <tspan font-weight="700" fill="#0f766e">Eₐ는 변하지 않지만</tspan>, Eₐ를 넘는 고에너지 분자 비율이 지수적으로 급증해 반응 속도가 빨라진다.
+        </text>
+      </svg>
+      <p class="caption">온도 상승(\(T_1 \to T_2\))에 따른 맥스웰-볼츠만 운동 에너지 분포 변화. 전체 분자 수(전체 면적)는 같지만, 활성화 에너지 \(E_a\) 오른쪽 면적이 극적으로 넓어진다.</p>
+    </div>
+
+    <h2>촉매의 원리와 생체·산업 응용</h2>
+    <p>
+      <strong>촉매(Catalyst)</strong>는 화학 반응에 참여하여 <strong>활성화 에너지가 다른 새로운 반응 경로</strong>를 제공함으로써 반응 속도를 변화시키되, 반응이 끝난 뒤에는 <strong>자기 자신은 소모되지 않고 원래 상태로 되돌아오는 물질</strong>입니다.
+    </p>
+    <ul>
+      <li><strong>정촉매(Positive Catalyst)</strong>: 활성화 에너지가 <em>낮은</em> 새로운 경로를 제공(\(E_a' &lt; E_a\))하여 반응 속도를 빠르게 한다(일반적으로 '촉매'라 하면 정촉매를 뜻함).</li>
+      <li><strong>부촉매(Negative Catalyst / 억제제, Inhibitor)</strong>: 활성화 에너지가 <em>높은</em> 경로를 유도하거나 활성 중간체를 포착하여 반응 속도를 느리게 한다(예: 과산화수소 분해를 늦추는 인산(\(\text{H}_3\text{PO}_4\)), 식품의 산패를 막는 산화방지제 BHT·비타민 C).</li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 325" width="720" height="325" role="img" aria-label="촉매 유무에 따른 반응 경로 에너지 도표: 정촉매, 무촉매, 부촉매 비교와 ΔH 불변">
+        <rect x="0" y="0" width="720" height="325" fill="#ffffff" />
+        <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">촉매 유무에 따른 반응 경로 에너지 도표 (발열 반응 기준)</text>
+
+        <!-- Axes -->
+        <line x1="70" y1="275" x2="660" y2="275" stroke="#1e293b" stroke-width="2" />
+        <polygon points="660,275 650,270 650,280" fill="#1e293b" />
+        <line x1="70" y1="275" x2="70" y2="45" stroke="#1e293b" stroke-width="2" />
+        <polygon points="70,45 65,55 75,55" fill="#1e293b" />
+        <text x="655" y="294" text-anchor="end" font-size="12" font-weight="700" fill="#334155">반응 경로</text>
+        <text x="58" y="62" text-anchor="end" font-size="11" font-weight="700" fill="#334155">에너지</text>
+
+        <!-- Reactant & Product level guides -->
+        <line x1="90" y1="185" x2="545" y2="185" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+        <line x1="485" y1="242" x2="625" y2="242" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+
+        <!-- Reactant & Product solid bars -->
+        <line x1="90" y1="185" x2="185" y2="185" stroke="#1e293b" stroke-width="3" />
+        <text x="137" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">반응물</text>
+        <line x1="510" y1="242" x2="615" y2="242" stroke="#1e293b" stroke-width="3" />
+        <text x="562" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">생성물</text>
+
+        <!-- Negative catalyst curve (highest peak y=62) -->
+        <path d="M 185 185 C 235 185, 270 62, 345 62 C 420 62, 460 242, 510 242" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+        <text x="345" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">부촉매 사용 (Eₐ'' 증가 → 속도 느림)</text>
+
+        <!-- Uncatalyzed curve (middle peak y=100) -->
+        <path d="M 185 185 C 240 185, 278 100, 345 100 C 412 100, 455 242, 510 242" fill="none" stroke="#2563eb" stroke-width="2.6" />
+        <text x="235" y="106" text-anchor="end" font-size="11" font-weight="700" fill="#1d4ed8">촉매 없음 (Eₐ)</text>
+
+        <!-- Positive catalyst curve (lowest peak y=140, subtle two-hump realistic pathway) -->
+        <path d="M 185 185 C 235 185, 275 138, 315 138 C 335 138, 345 152, 360 152 C 375 152, 385 140, 405 140 C 445 140, 470 242, 510 242" fill="none" stroke="#16a34a" stroke-width="2.8" />
+        <text x="462" y="128" font-size="11" font-weight="700" fill="#15803d">정촉매 (Eₐ' 감소 → 속도 빠름)</text>
+
+        <!-- Peak height guide line for uncatalyzed Ea -->
+        <line x1="274" y1="100" x2="472" y2="100" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="3,3" />
+        <!-- Vertical arrows for Ea (uncatalyzed) -->
+        <line x1="278" y1="102" x2="278" y2="183" stroke="#2563eb" stroke-width="1.6" />
+        <polygon points="278,100 274,108 282,108" fill="#2563eb" />
+        <polygon points="278,185 274,177 282,177" fill="#2563eb" />
+        <text x="268" y="148" text-anchor="end" font-size="11" font-weight="700" fill="#1d4ed8">Eₐ,정</text>
+
+        <!-- Vertical arrows for Ea' (positive catalyst) -->
+        <line x1="315" y1="140" x2="315" y2="183" stroke="#16a34a" stroke-width="1.8" />
+        <polygon points="315,138 311,146 319,146" fill="#16a34a" />
+        <polygon points="315,185 311,177 319,177" fill="#16a34a" />
+        <text x="323" y="166" font-size="11" font-weight="700" fill="#15803d">Eₐ',정</text>
+
+        <!-- Reverse Ea arrow (right side) -->
+        <line x1="468" y1="102" x2="468" y2="240" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" />
+        <text x="474" y="176" font-size="10.5" fill="#475569">Eₐ,역</text>
+
+        <!-- Delta H arrow (invariant!) -->
+        <line x1="540" y1="187" x2="540" y2="240" stroke="#7c3aed" stroke-width="2.4" />
+        <polygon points="540,242 535,233 545,233" fill="#7c3aed" />
+        <rect x="548" y="198" width="150" height="36" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.1" />
+        <text x="623" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">ΔH = Eₐ,정 − Eₐ,역</text>
+        <text x="623" y="228" text-anchor="middle" font-size="10" fill="#6d28d9">촉매와 무관하게 절대 불변!</text>
+
+        <text x="360" y="313" text-anchor="middle" font-size="11" fill="#475569">
+          정촉매는 <tspan font-weight="700" fill="#15803d">정반응·역반응 Eₐ를 같은 크기만큼 낮추므로</tspan> ΔH와 평형 상수 K는 변하지 않고 평형 도달만 빨라진다.
+        </text>
+      </svg>
+      <p class="caption">촉매 유무에 따른 반응 경로 에너지 도표. 정촉매는 반응 메커니즘 자체를 바꾸어 에너지 장벽(\(E_a\))을 낮추지만, 시작점(반응물)과 끝점(생성물)의 높이 차이인 \(\Delta H\)는 절대 바꾸지 못한다.</p>
+    </div>
+
+    <div class="warn-box">
+      <strong>촉매에 관한 절대 불변 3원칙 (시험 최빈출 오개념 체크)</strong>
+      <ul>
+        <li><strong>불변 1 — 반응 엔탈피(\(\Delta H\)) 불변</strong>: 반응물과 생성물의 고유 에너지는 촉매와 무관하므로 발열량·흡열량(\(\Delta H\))은 변하지 않는다.</li>
+        <li><strong>불변 2 — 정·역 활성화 에너지 변화량 동일</strong>: 정촉매가 \(E_{a,\text{정}}\)을 \(30\text{ kJ/mol}\) 낮추면, \(E_{a,\text{역}}\)도 정확히 \(30\text{ kJ/mol}\) 낮아진다! (\(\Delta H = E'_{a,\text{정}} - E'_{a,\text{역}}\) 유지)</li>
+        <li><strong>불변 3 — 평형 상수 \(K\) 및 평형 위치 불변</strong>: 촉매는 비자발적 반응을 자발적으로 바꾸거나 평형 수득률을 늘리지 못한다. 오직 평형에 도달하는 <strong>속도(시간)</strong>만 단축한다.</li>
+      </ul>
+    </div>
+
+    <h3>생체 촉매(효소)와 자동차 삼원촉매 변환기</h3>
+    <table class="striped all-td-left">
+      <caption>생활·생명·산업 속 대표 촉매 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>주성분 및 작동 조건</th>
+          <th>촉매 반응 예시</th>
+          <th>핵심 특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>효소 (생체 촉매)</strong></td>
+          <td>단백질 주성분,<br>체온(\(\approx 37^\circ\text{C}\))·특정 pH</td>
+          <td>카탈레이스: \(2\text{H}_2\text{O}_2 \to 2\text{H}_2\text{O} + \text{O}_2\)<br>아밀레이스: 녹말 \(\to\) 엿당</td>
+          <td>활성 부위의 입체 구조로 인한 <strong>기질 특이성</strong>! 단, 고온·극단 pH에서 단백질이 변성되어 기능 상실.</td>
+        </tr>
+        <tr>
+          <td><strong>자동차 삼원촉매 변환기</strong></td>
+          <td>백금(Pt)·팔라듐(Pd)·로듐(Rh)<br>고온 배기가스(\(300 \sim 800^\circ\text{C}\))</td>
+          <td>① \(\text{NO}_x\) 환원(Rh): \(2\text{NO} \to \text{N}_2 + \text{O}_2\)<br>② \(\text{CO}\) 산화(Pt/Pd): \(2\text{CO} + \text{O}_2 \to 2\text{CO}_2\)<br>③ 탄화수소(\(\text{C}_x\text{H}_y\)) 산화 \(\to \text{CO}_2 + \text{H}_2\text{O}\)</td>
+          <td>벌집(허니콤) 구조로 <strong>표면적을 극대화</strong>하여 3대 유해 배기가스를 동시에 무해한 \(\text{N}_2, \text{CO}_2, \text{H}_2\text{O}\)로 전환! (납 성분 휘발유는 촉매 피독 유발)</td>
+        </tr>
+        <tr>
+          <td><strong>무기 공업 촉매</strong></td>
+          <td>전이 금속·산화물<br>(\(\text{Fe}_3\text{O}_4\), \(\text{V}_2\text{O}_5\), \(\text{Ni}\))</td>
+          <td>하버-보슈(\(\text{Fe}\) 계), 접촉법 황산 제조(\(\text{V}_2\text{O}_5\)), 식물성 기름 경화(\(\text{Ni}\))</td>
+          <td>고온·고압의 가혹한 환경에서도 안정적이며 대량 연속 공정에 적합.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 반응 속도 환산과 촉매의 활성화 에너지·반응열 정량 계산</strong>
+      <p><strong>[문제 A]</strong> 반응 \(2\text{N}_2\text{O}_5(g) \longrightarrow 4\text{NO}_2(g) + \text{O}_2(g)\)에서 \(0\text{ s}\)부터 \(100\text{ s}\) 사이에 \([\text{N}_2\text{O}_5]\)가 \(0.80\text{ M}\)에서 \(0.40\text{ M}\)로 감소하였다. 이 구간에서 전체 반응 속도 \(v\), \(\text{NO}_2\) 생성 속도, \(\text{O}_2\) 생성 속도를 구하시오.</p>
+      <ul>
+        <li>\(\text{N}_2\text{O}_5\) 소모 속도: \(-\frac{\Delta [\text{N}_2\text{O}_5]}{\Delta t} = -\frac{0.40 - 0.80}{100} = 4.0 \times 10^{-3}\text{ M/s}\).</li>
+        <li>전체 반응 속도: \(v = \frac{1}{2} \times (4.0 \times 10^{-3}) = \mathbf{2.0 \times 10^{-3}\text{ M/s}}\).</li>
+        <li>계수비 \(2:4:1\)에 따라 \(\text{NO}_2\) 생성 속도 \(= 4v = \mathbf{8.0 \times 10^{-3}\text{ M/s}}\), \(\text{O}_2\) 생성 속도 \(= 1v = \mathbf{2.0 \times 10^{-3}\text{ M/s}}\).</li>
+      </ul>
+      <p><strong>[문제 B]</strong> 가역 반응 \(\text{A}(g) \rightleftharpoons \text{B}(g)\)에서 촉매가 없을 때 정반응 활성화 에너지는 \(120\text{ kJ/mol}\), 역반응 활성화 에너지는 \(165\text{ kJ/mol}\)이다. 정촉매를 사용하자 정반응 활성화 에너지가 \(85\text{ kJ/mol}\)로 낮아졌다. 이 반응의 반응 엔탈피 \(\Delta H\)와 정촉매 사용 시 역반응 활성화 에너지 \(E'_{a,\text{역}}\)을 구하시오.</p>
+      <ol>
+        <li><strong>반응 엔탈피 계산</strong>: \(\Delta H = E_{a,\text{정}} - E_{a,\text{역}} = 120 - 165 = \mathbf{-45\text{ kJ/mol}}\) (발열 반응!).</li>
+        <li><strong>정촉매 효과 적용</strong>: 정반응 \(E_a\)가 \(120 - 85 = 35\text{ kJ/mol}\) 감소했으므로 역반응 \(E_a\)도 정확히 \(35\text{ kJ/mol}\) 감소한다.
+          $$ E'_{a,\text{역}} = 165 - 35 = \mathbf{130\text{ kJ/mol}} \qquad (\text{검산: } \Delta H = 85 - 130 = -45\text{ kJ/mol, 불변!}) $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 반응 속도, 맥스웰-볼츠만 분포, 촉매와 반응열·평형 구분</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "종이는 공기 중 산소와 반응하면 어마어마한 열을 내는 발열 반응(\(\Delta H \ll 0\))입니다. 그런데 지금 책상 위 공책은 왜 스스로 불타지 않고 얌전히 있을까요?"
+          ② "차가운 냉장고에 우유를 넣으면 오래 버티고, 여름 실온에 두면 몇 시간 만에 상합니다. 온도가 겨우 \(20^\circ\text{C}\) 올라갔는데 분자 속력은 3%밖에 안 빨라집니다. 그런데 왜 부패 속도는 4배 이상 빨라질까요?"
+          ③ "고속도로에서 산을 넘어가는 대신 터널을 뚫어 주면 목적지까지 훨씬 빨리 도착합니다. 그렇다고 출발 도시와 도착 도시의 해발 고도 차이(\(\Delta H\))가 달라질까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"온도를 높이면 활성화 에너지(\(E_a\))가 낮아져서 반응이 빨라진다"</em> → 내신·모의고사 1순위 킬러 함정! <strong>온도는 '선수의 점프력(운동 에너지)'을 키워 주는 것</strong>이고, <strong>촉매는 '허들 높이(\(E_a\))' 자체를 낮춰 주는 것</strong>이라고 스포츠 비유로 선명하게 갈라 놓으세요! 맥스웰-볼츠만 그래프에서 \(E_a\) 세로 점선이 절대 움직이지 않음을 손가락으로 짚어 확인시킵니다.
+          ② <em>"촉매는 반응에 아예 참여하지 않고 옆에서 구경만 한다"</em> → 오개념! 촉매는 반응물과 직접 임시 결합(중간체 형성)해 <strong>반응 메커니즘에 적극 참여한 뒤 마지막 단계에 재생</strong>되기 때문에 전체 반응식에서 소거되어 보이지 않을 뿐입니다.
+          ③ <em>"발열 반응(\(\Delta H &lt; 0\))은 반응 속도가 빠르고, 흡열 반응(\(\Delta H &gt; 0\))은 느리다"</em> → <strong>열역학(\(\Delta H\))과 속도론(\(E_a\))은 완전히 독립</strong>입니다! 연소(발열·느림→불꽃 필요), 질산암모늄 용해(흡열·즉시 일어남) 반례 두 개로 완벽히 깨뜨려 주세요.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          실험 시연으로 <strong>과산화수소(\(\text{H}_2\text{O}_2\)) 분해 비교 3시험관</strong>(무촉매 / \(\text{MnO}_2\) 무기 촉매 / 감자즙·생간 카탈레이스 효소 — 코끼리 치약 변형 실험)과 <strong>대리석 조각 vs 대리석 가루 + 묽은 염산</strong>(표면적·농도 효과)을 진행하면 4대 요인이 오감으로 체화됩니다. 판서는 에너지 도표 하나에 <code>정촉매=터널 뚫기(Eₐ↓, ΔH 불변)</code>, 맥스웰-볼츠만 곡선 하나에 <code>온도↑=허들(Eₐ) 고정, 넘을 선수(오른쪽 면적) 폭증</code>을 나란히 배치하세요.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3 에너지 출입(발열·흡열)과 고1 생명 시스템(효소와 활성화 에너지)에서 직관적으로 배운 내용을 정량적 에너지 도표(\(\Delta H = E_{a,\text{정}} - E_{a,\text{역}}\))와 기체 분자 운동론(맥스웰-볼츠만 분포)으로 업그레이드합니다. 후속으로 진로 선택 〈화학 반응의 세계〉에서 실험 속도 법칙(\(v = k[\text{A}]^m[\text{B}]^n\)), 1차 반응 반감기(\(t_{1/2} = \frac{\ln 2}{k}\)), 아레니우스 식(\(k = Ae^{-E_a/RT}\))으로 정식 수식화됩니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          반응 속도 환산 문제에서 부호 실수(반응물 변화량 \(\Delta[\text{A}] &lt; 0\)에 마이너스 누락)와 계수비 역수 실수(\(2\text{A} \to \text{B}\)에서 \(v_{\text{A}} = 2v_{\text{B}}\)인데 반대로 씀)를 반드시 점검하세요. "계수가 큰 물질이 더 빨리 변한다(\(\text{A}\)가 2개 사라질 때 \(\text{B}\)는 1개 생김)"는 상식으로 검산하게 지도하면 실수가 사라집니다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 03. 전기화학의 원리: 화학 전지와 전기 분해 -->
+    <!-- ===================================================================== -->
+    <h1>전기화학의 원리: 화학 전지와 전기 분해</h1>
+
+    <h2>금속의 반응성과 자발적 산화-환원</h2>
+    <p>
+      <strong>전기화학(Electrochemistry)</strong>은 산화·환원 반응에서 일어나는 <em>전자의 이동</em>을 전기 에너지와 상호 전환하는 학문입니다.
+      황산 구리(II)(\(\text{CuSO}_4\)) 수용액에 아연(\(\text{Zn}\)) 판을 직접 담그면, 아연이 구리보다 전자를 잃고 양이온이 되려는 경향(<strong>금속의 이온화 경향</strong>)이 크므로 다음과 같은 자발적 산화·환원 반응이 즉시 일어납니다.
+    </p>
+    $$ \text{Zn}(s) + \text{Cu}^{2+}(aq) \longrightarrow \text{Zn}^{2+}(aq) + \text{Cu}(s) $$
+    <p>
+      그런데 비커 안에서 \(\text{Zn}\)과 \(\text{Cu}^{2+}\)을 직접 접촉시키면 전자가 금속 표면에서 곧바로 건너가 버려 반응 에너지가 모두 <strong>열에너지</strong>로 흩어지고 맙니다.
+      만약 <strong>산화 반응이 일어나는 공간(산화 반쪽 전지)</strong>과 <strong>환원 반응이 일어나는 공간(환원 반쪽 전지)</strong>을 물리적으로 분리하고, 두 금속판을 외부 <strong>도선</strong>으로 연결하면 어떻게 될까요?
+      아연이 내놓은 전자가 도선을 타고 구리 쪽으로 흘러가며 전구·모터·스마트폰을 구동하는 <strong>전기 에너지</strong>를 생산하게 됩니다! 이것이 바로 <strong>화학 전지(갈바니 전지, Galvanic Cell)</strong>의 탄생 원리입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>금속의 이온화 경향(반응성 서열)과 표준 전지 전위 맛보기</strong>
+      <p style="text-align:center; font-weight:700; margin:6px 0;">
+        \(\text{K} &gt; \text{Ca} &gt; \text{Na} &gt; \text{Mg} &gt; \text{Al} &gt; \text{Zn} &gt; \text{Fe} &gt; \text{Ni} &gt; \text{Sn} &gt; \text{Pb} &gt; (\text{H}) &gt; \text{Cu} &gt; \text{Hg} &gt; \text{Ag} &gt; \text{Pt} &gt; \text{Au}\)
+      </p>
+      <ul>
+        <li><strong>왼쪽일수록</strong>: 전자를 잘 잃어 양이온이 되기 쉬움(<strong>산화 잘됨</strong>, 강한 환원제, <strong>표준 환원 전위 \(E^\circ\)가 작음/음수</strong>). 두 금속으로 전지를 만들 때 <strong>산화극((-)극)</strong>이 된다!</li>
+        <li><strong>오른쪽일수록</strong>: 양이온이 전자를 잘 얻어 금속으로 석출됨(<strong>환원 잘됨</strong>, <strong>표준 환원 전위 \(E^\circ\)가 큼/양수</strong>). 전지 구성 시 <strong>환원극((+)극)</strong>이 된다!</li>
+        <li><strong>진로 선택 연계 미리보기 — 기전력 계산</strong>: \(25^\circ\text{C},\; 1\text{ M}\) 표준 상태에서 전지의 기전력은 두 반쪽 전지의 표준 환원 전위 차이로 구한다.
+          $$ E^\circ_{\text{전지}} = E^\circ_{\text{환원극(+)}} - E^\circ_{\text{산화극(-)}} &gt; 0 \quad (\text{자발적 전지 작동 조건!}) $$
+          예) \(\text{Zn–Cu}\) 다니엘 전지: \(E^\circ(\text{Cu}^{2+}/\text{Cu}) = +0.34\text{ V}\), \(E^\circ(\text{Zn}^{2+}/\text{Zn}) = -0.76\text{ V} \implies E^\circ_{\text{전지}} = (+0.34) - (-0.76) = \mathbf{+1.10\text{ V}}\).
+        </li>
+      </ul>
+    </div>
+
+    <h2>볼타 전지와 다니엘 전지의 구조와 염다리의 역할</h2>
+    <p>
+      1800년 이탈리아의 알레산드로 볼타(Alessandro Volta)는 묽은 황산(\(\text{H}_2\text{SO}_4\)) 전해질에 아연판과 구리판을 담근 인류 최초의 화학 전지인 <strong>볼타 전지</strong>를 발명했습니다.
+    </p>
+    <ul>
+      <li><strong>볼타 전지 산화극((-)극, \(\text{Zn}\))</strong>: \(\text{Zn}(s) \longrightarrow \text{Zn}^{2+}(aq) + 2e^-\)</li>
+      <li><strong>볼타 전지 환원극((+)극, \(\text{Cu}\))</strong>: \(2\text{H}^+(aq) + 2e^- \longrightarrow \text{H}_2(g)\uparrow\)</li>
+      <li><strong>치명적 한계 — 분극 현상(Polarization)</strong>: (+)극인 구리판 표면에 발생한 <strong>수소(\(\text{H}_2\)) 기포가 얇은 절연 피막처럼 달라붙어</strong> \(\text{H}^+\) 이온의 접근을 가로막고 역기전력을 유발함으로써 전압이 순식간에 떨어집니다!</li>
+    </ul>
+    <p>
+      1836년 영국의 존 다니엘(John Daniell)은 아연판을 \(\text{ZnSO}_4\) 수용액에, 구리판을 \(\text{CuSO}_4\) 수용액에 따로 담그고 두 용액을 <strong>염다리(Salt Bridge)</strong>(또는 다공성 격막)로 연결한 <strong>다니엘 전지</strong>를 고안하여 수소 기체 발생(분극 현상)을 원천 차단하고 안정적인 전압(\(1.10\text{ V}\))을 얻는 데 성공했습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>다니엘 전지의 반쪽 반응식·전체 반응식 및 전지 표기법</strong>
+      <ul>
+        <li><strong>산화극((-)극, Anode, \(\text{Zn}\)판)</strong>: \(\text{Zn}(s) \longrightarrow \text{Zn}^{2+}(aq) + 2e^-\) — 아연판 <strong>질량 감소</strong>, 왼쪽 용액 \([\text{Zn}^{2+}]\) 증가.</li>
+        <li><strong>환원극((+)극, Cathode, \(\text{Cu}\)판)</strong>: \(\text{Cu}^{2+}(aq) + 2e^- \longrightarrow \text{Cu}(s)\) — 구리판 <strong>질량 증가</strong>, 오른쪽 용액 \([\text{Cu}^{2+}]\) 감소(푸른색 옅어짐).</li>
+        <li><strong>전체 반응식</strong>: \(\text{Zn}(s) + \text{Cu}^{2+}(aq) \longrightarrow \text{Zn}^{2+}(aq) + \text{Cu}(s)\)</li>
+        <li><strong>IUPAC 표준 전지 표기법</strong> (왼쪽 산화극 \(\parallel\) 염다리 \(\parallel\) 오른쪽 환원극):
+          $$ \text{Zn}(s) \mid \text{Zn}^{2+}(aq) \parallel \text{Cu}^{2+}(aq) \mid \text{Cu}(s) $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 원리 · 염다리(Salt Bridge)가 없으면 왜 전류가 0.01초 만에 멈추는가?</strong>
+      <p>
+        염다리(예: \(\text{KNO}_3(aq)\) 또는 \(\text{KCl}(aq)\)을 한천 겔로 굳힌 U자관)를 빼고 도선만 연결하면, 왼쪽 비커에는 \(\text{Zn}^{2+}\) 양이온이 쌓여 <strong>순양전하(+)</strong>를 띠게 되고, 오른쪽 비커는 \(\text{Cu}^{2+}\)가 빠져나가 \(\text{SO}_4^{2-}\)가 남아 <strong>순음전하(-)</strong>를 띠게 된다.
+        그 즉시 왼쪽의 순양전하가 전자를 붙잡고 오른쪽의 순음전하가 전자를 밀어내어 <strong>전자의 흐름이 즉각 중단</strong>된다!
+      </p>
+      <ul>
+        <li><strong>염다리의 2대 필수 기능</strong>:
+          ① <strong>두 반쪽 전지의 전기적 중성(전하 균형) 유지</strong>: 양이온이 과잉 생성되는 <strong>산화극((-)극) 쪽으로 염다리의 음이온(\(\text{NO}_3^-\))이 이동</strong>하고, 양이온이 소모되는 <strong>환원극((+)극) 쪽으로 염다리의 양이온(\(\text{K}^+\))이 이동</strong>한다!
+          ② <strong>내부 회로(닫힌 회로) 완성</strong>: 두 수용액이 직접 섞이지 않게 막으면서도 이온의 이동 통로를 제공해 전류가 지속적으로 흐르게 한다.</li>
+        <li><strong>전하 운반체 절대 구분</strong>: <strong>외부 도선</strong>에서는 오직 <strong>전자(\(e^-\))</strong>만 이동하고, <strong>수용액과 염다리</strong>에서는 오직 <strong>이온(\(\text{K}^+, \text{NO}_3^-\))</strong>만 이동한다! (전자는 결코 물속이나 염다리 속을 헤엄쳐 지나가지 않는다!)</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 365" width="760" height="365" role="img" aria-label="다니엘 전지의 구조와 외부 도선 전자 이동 및 염다리 이온 이동 흐름도">
+        <rect x="0" y="0" width="760" height="365" fill="#ffffff" />
+        <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">다니엘 전지 (Zn | Zn²⁺ || Cu²⁺ | Cu)의 전자·이온·염다리 흐름도</text>
+
+        <!-- External Wire & Voltmeter -->
+        <path d="M 155 152 L 155 62 L 340 62" fill="none" stroke="#334155" stroke-width="2.6" />
+        <path d="M 420 62 L 605 62 L 605 152" fill="none" stroke="#334155" stroke-width="2.6" />
+        <circle cx="380" cy="62" r="24" fill="#fefce8" stroke="#ca8a04" stroke-width="2.2" />
+        <text x="380" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">1.10 V</text>
+        <text x="380" y="74" text-anchor="middle" font-size="9.5" fill="#a16207">전압계</text>
+
+        <!-- Electron flow arrow (top: left -> right) -->
+        <line x1="210" y1="45" x2="325" y2="45" stroke="#dc2626" stroke-width="2.2" />
+        <polygon points="325,45 315,40 315,50" fill="#dc2626" />
+        <text x="267" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">전자(e⁻) 이동 방향 →</text>
+        <line x1="435" y1="45" x2="550" y2="45" stroke="#dc2626" stroke-width="2.2" />
+        <polygon points="550,45 540,40 540,50" fill="#dc2626" />
+        <text x="492" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">도선: e⁻만 이동</text>
+
+        <!-- Current arrow (below wire: right -> left) -->
+        <line x1="550" y1="78" x2="435" y2="78" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,3" />
+        <polygon points="435,78 444,74 444,82" fill="#2563eb" />
+        <text x="492" y="92" text-anchor="middle" font-size="10" fill="#1d4ed8">← 전류(I) 방향</text>
+
+        <!-- Left Beaker (ZnSO4) -->
+        <rect x="65" y="175" width="230" height="145" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+        <rect x="67" y="210" width="226" height="108" rx="4" fill="rgba(203, 213, 225, 0.35)" />
+        <!-- Zn Electrode (getting thinner) -->
+        <rect x="135" y="148" width="40" height="135" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="1.8" />
+        <text x="155" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Zn</text>
+        <text x="155" y="220" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">(-)극</text>
+        <!-- Zn dissolving arrow -->
+        <path d="M 134 252 Q 112 252 104 268" fill="none" stroke="#b91c1c" stroke-width="1.8" />
+        <polygon points="104,268 112,264 106,259" fill="#b91c1c" />
+        <text x="102" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Zn²⁺ 증가</text>
+        <text x="180" y="308" text-anchor="middle" font-size="11" fill="#334155">ZnSO₄(aq) · 질량 감소</text>
+
+        <!-- Left Label Card -->
+        <rect x="35" y="102" width="195" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+        <text x="132" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">산화극 · (-)극 (Anode)</text>
+        <text x="132" y="134" text-anchor="middle" font-size="10.5" fill="#7f1d1d">Zn(s) → Zn²⁺(aq) + 2e⁻</text>
+
+        <!-- Right Beaker (CuSO4) -->
+        <rect x="465" y="175" width="230" height="145" rx="6" fill="#eff6ff" stroke="#64748b" stroke-width="2" />
+        <rect x="467" y="210" width="226" height="108" rx="4" fill="rgba(59, 130, 246, 0.22)" />
+        <!-- Cu Electrode (getting thicker) -->
+        <rect x="585" y="148" width="40" height="135" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.8" />
+        <text x="605" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Cu</text>
+        <text x="605" y="220" text-anchor="middle" font-size="10" font-weight="700" fill="#fef3c7">(+)극</text>
+        <!-- Cu2+ plating arrow -->
+        <path d="M 656 268 Q 645 254 628 252" fill="none" stroke="#1d4ed8" stroke-width="1.8" />
+        <polygon points="628,252 636,248 635,256" fill="#1d4ed8" />
+        <text x="656" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Cu²⁺ 석출</text>
+        <text x="580" y="308" text-anchor="middle" font-size="11" fill="#1e3a8a">CuSO₄(aq) · 질량 증가 (푸른색 ↓)</text>
+
+        <!-- Right Label Card -->
+        <rect x="530" y="102" width="195" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+        <text x="627" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">환원극 · (+)극 (Cathode)</text>
+        <text x="627" y="134" text-anchor="middle" font-size="10.5" fill="#1e3a8a">Cu²⁺(aq) + 2e⁻ → Cu(s)</text>
+
+        <!-- Salt Bridge (U-tube) -->
+        <path d="M 248 250 L 248 158 Q 248 130 278 130 L 482 130 Q 512 130 512 158 L 512 250" fill="none" stroke="#0f766e" stroke-width="26" stroke-linecap="round" />
+        <path d="M 248 250 L 248 158 Q 248 130 278 130 L 482 130 Q 512 130 512 158 L 512 250" fill="none" stroke="#ccfbf1" stroke-width="21" stroke-linecap="round" />
+        <text x="380" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">염다리 (KNO₃ 한천 겔)</text>
+
+        <!-- Ion movement inside Salt Bridge -->
+        <!-- NO3- moving LEFT into ZnSO4 -->
+        <line x1="340" y1="154" x2="275" y2="154" stroke="#7c3aed" stroke-width="2" />
+        <polygon points="275,154 284,150 284,158" fill="#7c3aed" />
+        <text x="315" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9">← 음이온(NO₃⁻)</text>
+        <text x="315" y="184" text-anchor="middle" font-size="9.5" fill="#6d28d9">(산화극 전하 중화)</text>
+
+        <!-- K+ moving RIGHT into CuSO4 -->
+        <line x1="420" y1="154" x2="485" y2="154" stroke="#0f766e" stroke-width="2" />
+        <polygon points="485,154 476,150 476,158" fill="#0f766e" />
+        <text x="445" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">양이온(K⁺) →</text>
+        <text x="445" y="184" text-anchor="middle" font-size="9.5" fill="#0f766e">(환원극 전하 중화)</text>
+
+        <!-- Center info box -->
+        <rect x="310" y="218" width="140" height="86" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" />
+        <text x="380" y="237" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">염다리 핵심 암기</text>
+        <text x="380" y="255" text-anchor="middle" font-size="10" fill="#14532d">• 음이온 → 산화극(-)</text>
+        <text x="380" y="271" text-anchor="middle" font-size="10" fill="#14532d">• 양이온 → 환원극(+)</text>
+        <text x="380" y="289" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">전하 중성 · 회로 완성!</text>
+
+        <text x="380" y="349" text-anchor="middle" font-size="11" fill="#475569">
+          <tspan font-weight="700" fill="#dc2626">외부 도선은 전자(e⁻)만</tspan>, <tspan font-weight="700" fill="#0f766e">내부 염다리와 수용액은 이온만</tspan> 이동하여 연속 전류가 유지된다.
+        </text>
+      </svg>
+      <p class="caption">다니엘 전지의 작동 원리. 산화극(아연판)은 녹아 질량이 줄고, 환원극(구리판)은 구리가 석출되어 질량이 늘며, 염다리가 양쪽 비커의 전기적 중성을 유지한다.</p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 다니엘 전지의 전극 질량 변화와 염다리 이온 이동 정량 분석</strong>
+      <p>다니엘 전지 \(\text{Zn}(s) \mid \text{ZnSO}_4(aq) \parallel \text{CuSO}_4(aq) \mid \text{Cu}(s)\)가 일정 시간 작동하는 동안 외부 도선을 통해 전자 \(0.20\text{ mol}\)이 이동하였다. (원자량: \(\text{Zn} = 65.4,\; \text{Cu} = 63.5\), 염다리 전해질: \(\text{KNO}_3\))</p>
+      <ol>
+        <li><strong>아연판(산화극, (-)극)의 질량 변화</strong>:
+          \(\text{Zn} \to \text{Zn}^{2+} + 2e^-\)에서 전자 \(2\text{ mol}\)당 \(\text{Zn}\) \(1\text{ mol}\)이 산화되어 녹아 나온다.
+          전자 \(0.20\text{ mol}\) 이동 시 녹은 \(\text{Zn}\)은 \(0.10\text{ mol}\)이므로 질량은 \(0.10 \times 65.4 = \mathbf{6.54\text{ g}\text{ 감소}}\).</li>
+        <li><strong>구리판(환원극, (+)극)의 질량 변화</strong>:
+          \(\text{Cu}^{2+} + 2e^- \to \text{Cu}\)에서 전자 \(0.20\text{ mol}\) 이동 시 석출된 \(\text{Cu}\)는 \(0.10\text{ mol}\)이므로 질량은 \(0.10 \times 63.5 = \mathbf{6.35\text{ g}\text{ 증가}}\).
+          <em>(주의: 두 금속판의 합산 질량은 \(-6.54 + 6.35 = -0.19\text{ g}\)으로 아연의 원자량이 더 크기 때문에 약간 감소한다!)</em></li>
+        <li><strong>염다리 이온의 이동 방향과 전하량 균형</strong>:
+          왼쪽 비커에 \(\text{Zn}^{2+}\) \(0.10\text{ mol}\)(\(+0.20\text{ mol}\) 전하)이 새로 생겼고, 오른쪽 비커에서 \(\text{Cu}^{2+}\) \(0.10\text{ mol}\)(\(+0.20\text{ mol}\) 전하)이 사라졌다.
+          이를 중화하기 위해 염다리의 <strong>\(\text{NO}_3^-\)(음이온)은 왼쪽 아연 반쪽 전지로</strong>, <strong>\(\text{K}^+\)(양이온)은 오른쪽 구리 반쪽 전지로</strong> 이동하여 각각 \(0.20\text{ mol}\)에 해당하는 전하 중성을 유지한다.</li>
+      </ol>
+    </div>
+
+    <h2>리튬 이온 전지와 수소 연료 전지</h2>
+    <p>
+      현대 문명을 움직이는 화학 전지는 크게 <strong>1차 전지</strong>(방전 후 재충전 불가, 예: 알칼라인 건전지), <strong>2차 전지</strong>(외부 전원으로 역반응을 일으켜 반복 충전 가능, 예: 리튬 이온 전지·납축전지), <strong>연료 전지</strong>(외부에서 연료와 산화제를 연속 공급받는 개방형 발전 장치, 예: 수소 연료 전지)로 나뉩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>1차 전지 · 2차 전지(리튬 이온 전지) · 수소 연료 전지 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>1차 전지 (알칼라인 건전지)</th>
+          <th>2차 전지 (리튬 이온 전지, LIB)</th>
+          <th>연료 전지 (고분자 전해질 PEMFC)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>재충전 여부</strong></td>
+          <td>불가 (비가역적 부반응)</td>
+          <td><strong>수백~수천 회 충전 가능</strong> (가역적 충·방전)</td>
+          <td>충전 대신 <strong>연료(\(\text{H}_2\)) 지속 주입</strong></td>
+        </tr>
+        <tr>
+          <td><strong>핵심 작동 원리</strong></td>
+          <td>\(\text{Zn}\) 산화 / \(\text{MnO}_2\) 환원</td>
+          <td>흑연 음극 ↔ 전이금속 산화물 양극 사이 <strong>\(\text{Li}^+\) 층간 삽입·탈리(인터칼레이션)</strong></td>
+          <td>\(\text{H}_2\) 산화 / \(\text{O}_2\) 환원으로 <strong>물(\(\text{H}_2\text{O}\))과 전기</strong> 직접 생산</td>
+        </tr>
+        <tr>
+          <td><strong>전해질 특징</strong></td>
+          <td>염기성 \(\text{KOH}\) 수용액</td>
+          <td><strong>비수계 유기 용매 + 리튬염(\(\text{LiPF}_6\))</strong><br>(물은 리튬과 격렬히 반응하므로 절대 불가!)</td>
+          <td>수소 이온(\(\text{H}^+\))만 선택 통과시키는 고분자 전해질막</td>
+        </tr>
+        <tr>
+          <td><strong>장점 및 응용</strong></td>
+          <td>저렴·휴대 간편 (리모컨·시계)</td>
+          <td><strong>높은 에너지 밀도·높은 전압(\(\approx 3.7\text{ V}\))·가벼움</strong> (스마트폰·노트북·전기차·ESS)</td>
+          <td><strong>고효율(열기관 카르노 한계 없음)·무공해(물만 배출)</strong> (수소 전기차·발전소)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>리튬 이온 전지(LIB)의 충·방전 메커니즘</h3>
+    <p>
+      리튬(\(\text{Li}\))은 모든 금속 중 가장 가볍고(원자량 \(6.94\)) 표준 환원 전위가 가장 낮아(\(-3.04\text{ V}\)) 단위 질량당 압도적인 에너지 밀도와 높은 셀 전압(\(3.6 \sim 4.2\text{ V}\))을 낼 수 있습니다.
+      리튬 이온 전지는 <strong>양극(리튬 코발트 산화물 \(\text{LiCoO}_2\) 또는 NCM·LFP)</strong>, <strong>음극(흑연 \(\text{C}_6\))</strong>, 두 전극의 물리적 단락을 막고 \(\text{Li}^+\)만 통과시키는 <strong>분리막(Separator)</strong>, 그리고 <strong>유기 전해질</strong>의 4대 소재로 구성됩니다.
+      충·방전 시 전극 결정 구조가 무너지지 않고 리튬 이온(\(\text{Li}^+\))이 층상 구조 사이로 미끄러져 드나드는 <strong>인터칼레이션(Intercalation, 층간 삽입/탈리)</strong> 현상 덕분에 수천 회 반복 수명이 가능합니다.
+    </p>
+    <ul>
+      <li><strong>방전(사용 시 — 화학 전지)</strong>:
+        <ul>
+          <li>음극(산화극, (-)): \(\text{Li}_x\text{C}_6 \longrightarrow \text{C}_6 + x\text{Li}^+ + xe^-\) (흑연 층간에서 \(\text{Li}^+\) 탈리, 전자 도선으로 방출)</li>
+          <li>양극(환원극, (+)): \(\text{Li}_{1-x}\text{CoO}_2 + x\text{Li}^+ + xe^- \longrightarrow \text{LiCoO}_2\) (\(\text{Co}^{4+}\)가 전자를 받아 \(\text{Co}^{3+}\)로 환원되며 \(\text{Li}^+\) 삽입)</li>
+          <li><strong>이동 방향</strong>: 전자(\(e^-\))는 외부 회로로 <strong>음극 → 양극</strong>, \(\text{Li}^+\)는 전해질·분리막을 통과해 <strong>음극 → 양극</strong>.</li>
+        </ul>
+      </li>
+      <li><strong>충전(외부 전원 연결 시 — 전기 분해!)</strong>: 방전 반응의 <strong>정반대 역반응</strong>이 강제로 일어난다!
+        <ul>
+          <li>양극(산화극, (+)): \(\text{LiCoO}_2 \longrightarrow \text{Li}_{1-x}\text{CoO}_2 + x\text{Li}^+ + xe^-\)</li>
+          <li>음극(환원극, (-)): \(\text{C}_6 + x\text{Li}^+ + xe^- \longrightarrow \text{Li}_x\text{C}_6\)</li>
+          <li><strong>이동 방향</strong>: 전자(\(e^-\))와 \(\text{Li}^+\) 모두 <strong>양극 → 음극</strong>으로 되돌아가 에너지가 저장된다!</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="리튬 이온 전지의 방전과 충전 시 전자와 리튬 이온 이동 방향 비교도">
+        <rect x="0" y="0" width="760" height="340" fill="#ffffff" />
+        <text x="380" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">리튬 이온 전지(LIB)의 방전(사용) vs 충전(전원 연결) 메커니즘 비교</text>
+
+        <!-- LEFT PANEL: DISCHARGE -->
+        <g transform="translate(18, 40)">
+          <rect x="0" y="0" width="352" height="282" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.6" />
+          <rect x="0" y="0" width="352" height="30" rx="10" fill="#dbeafe" />
+          <text x="176" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">방전 (사용 시 · 자발적 화학 전지)</text>
+
+          <!-- External wire + Load -->
+          <path d="M 70 110 L 70 54 L 146 54" fill="none" stroke="#334155" stroke-width="2.2" />
+          <path d="M 206 54 L 282 54 L 282 110" fill="none" stroke="#334155" stroke-width="2.2" />
+          <rect x="146" y="40" width="60" height="26" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6" />
+          <text x="176" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">부하(전구)</text>
+          <!-- Electron arrow Left -> Right -->
+          <line x1="88" y1="45" x2="136" y2="45" stroke="#dc2626" stroke-width="2" />
+          <polygon points="136,45 128,41 128,49" fill="#dc2626" />
+          <text x="112" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">e⁻ →</text>
+          <line x1="216" y1="45" x2="264" y2="45" stroke="#dc2626" stroke-width="2" />
+          <polygon points="264,45 256,41 256,49" fill="#dc2626" />
+          <text x="240" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">e⁻ →</text>
+
+          <!-- Cell box -->
+          <rect x="26" y="106" width="300" height="132" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+          <!-- Anode: Graphite (-) -->
+          <rect x="34" y="114" width="76" height="116" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" />
+          <line x1="44" y1="138" x2="100" y2="138" stroke="#475569" stroke-width="1.4" />
+          <line x1="44" y1="162" x2="100" y2="162" stroke="#475569" stroke-width="1.4" />
+          <line x1="44" y1="186" x2="100" y2="186" stroke="#475569" stroke-width="1.4" />
+          <line x1="44" y1="210" x2="100" y2="210" stroke="#475569" stroke-width="1.4" />
+          <text x="72" y="129" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">흑연 음극(-)</text>
+          <text x="72" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">산화 (Li⁺ 탈리)</text>
+
+          <!-- Separator -->
+          <line x1="176" y1="110" x2="176" y2="234" stroke="#0f766e" stroke-width="3" stroke-dasharray="5,4" />
+          <text x="176" y="101" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">분리막 (유기 전해질)</text>
+
+          <!-- Cathode: LiCoO2 (+) -->
+          <rect x="242" y="114" width="76" height="116" rx="4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.4" />
+          <line x1="252" y1="138" x2="308" y2="138" stroke="#1d4ed8" stroke-width="1.4" />
+          <line x1="252" y1="162" x2="308" y2="162" stroke="#1d4ed8" stroke-width="1.4" />
+          <line x1="252" y1="186" x2="308" y2="186" stroke="#1d4ed8" stroke-width="1.4" />
+          <line x1="252" y1="210" x2="308" y2="210" stroke="#1d4ed8" stroke-width="1.4" />
+          <text x="280" y="129" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">산화물 양극(+)</text>
+          <text x="280" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">환원 (Li⁺ 삽입)</text>
+
+          <!-- Li+ icons & arrows Left -> Right -->
+          <circle cx="136" cy="150" r="11" fill="#f97316" />
+          <text x="136" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Li⁺</text>
+          <line x1="150" y1="150" x2="225" y2="150" stroke="#ea580c" stroke-width="2.2" />
+          <polygon points="225,150 216,145 216,155" fill="#ea580c" />
+
+          <circle cx="136" cy="192" r="11" fill="#f97316" />
+          <text x="136" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Li⁺</text>
+          <line x1="150" y1="192" x2="225" y2="192" stroke="#ea580c" stroke-width="2.2" />
+          <polygon points="225,192 216,187 216,197" fill="#ea580c" />
+
+          <text x="176" y="258" text-anchor="middle" font-size="10.5" fill="#1e293b">
+            <tspan font-weight="700" fill="#ea580c">Li⁺ 이동: 음극 → 양극</tspan> · 화학E → 전기E
+          </text>
+          <text x="176" y="273" text-anchor="middle" font-size="9.5" fill="#475569">음극=산화극(Anode) / 양극=환원극(Cathode)</text>
+        </g>
+
+        <!-- RIGHT PANEL: CHARGE -->
+        <g transform="translate(390, 40)">
+          <rect x="0" y="0" width="352" height="282" rx="10" fill="#f8fafc" stroke="#16a34a" stroke-width="1.6" />
+          <rect x="0" y="0" width="352" height="30" rx="10" fill="#dcfce7" />
+          <text x="176" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">충전 (전원 연결 · 비자발적 전기 분해)</text>
+
+          <!-- External wire + Charger -->
+          <path d="M 70 110 L 70 54 L 140 54" fill="none" stroke="#334155" stroke-width="2.2" />
+          <path d="M 212 54 L 282 54 L 282 110" fill="none" stroke="#334155" stroke-width="2.2" />
+          <rect x="140" y="40" width="72" height="26" rx="5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.6" />
+          <text x="176" y="57" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">외부 충전기</text>
+          <!-- Electron arrow Right -> Left -->
+          <line x1="132" y1="45" x2="84" y2="45" stroke="#dc2626" stroke-width="2" />
+          <polygon points="84,45 92,41 92,49" fill="#dc2626" />
+          <text x="108" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">← e⁻</text>
+          <line x1="268" y1="45" x2="220" y2="45" stroke="#dc2626" stroke-width="2" />
+          <polygon points="220,45 228,41 228,49" fill="#dc2626" />
+          <text x="244" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">← e⁻</text>
+
+          <!-- Cell box -->
+          <rect x="26" y="106" width="300" height="132" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+          <!-- Graphite (-) acts as Cathode(reduction) during charging -->
+          <rect x="34" y="114" width="76" height="116" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" />
+          <line x1="44" y1="138" x2="100" y2="138" stroke="#475569" stroke-width="1.4" />
+          <line x1="44" y1="162" x2="100" y2="162" stroke="#475569" stroke-width="1.4" />
+          <line x1="44" y1="186" x2="100" y2="186" stroke="#475569" stroke-width="1.4" />
+          <line x1="44" y1="210" x2="100" y2="210" stroke="#475569" stroke-width="1.4" />
+          <text x="72" y="129" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">흑연 음극(-)</text>
+          <text x="72" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">환원 (Li⁺ 재삽입)</text>
+
+          <!-- Separator -->
+          <line x1="176" y1="110" x2="176" y2="234" stroke="#0f766e" stroke-width="3" stroke-dasharray="5,4" />
+          <text x="176" y="101" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">분리막 (유기 전해질)</text>
+
+          <!-- Oxide (+) acts as Anode(oxidation) during charging -->
+          <rect x="242" y="114" width="76" height="116" rx="4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.4" />
+          <line x1="252" y1="138" x2="308" y2="138" stroke="#1d4ed8" stroke-width="1.4" />
+          <line x1="252" y1="162" x2="308" y2="162" stroke="#1d4ed8" stroke-width="1.4" />
+          <line x1="252" y1="186" x2="308" y2="186" stroke="#1d4ed8" stroke-width="1.4" />
+          <line x1="252" y1="210" x2="308" y2="210" stroke="#1d4ed8" stroke-width="1.4" />
+          <text x="280" y="129" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">산화물 양극(+)</text>
+          <text x="280" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">산화 (Li⁺ 탈리)</text>
+
+          <!-- Li+ icons & arrows Right -> Left -->
+          <circle cx="216" cy="150" r="11" fill="#f97316" />
+          <text x="216" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Li⁺</text>
+          <line x1="202" y1="150" x2="127" y2="150" stroke="#ea580c" stroke-width="2.2" />
+          <polygon points="127,150 136,145 136,155" fill="#ea580c" />
+
+          <circle cx="216" cy="192" r="11" fill="#f97316" />
+          <text x="216" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Li⁺</text>
+          <line x1="202" y1="192" x2="127" y2="192" stroke="#ea580c" stroke-width="2.2" />
+          <polygon points="127,192 136,187 136,197" fill="#ea580c" />
+
+          <text x="176" y="258" text-anchor="middle" font-size="10.5" fill="#1e293b">
+            <tspan font-weight="700" fill="#15803d">Li⁺ 이동: 양극 → 음극</tspan> · 전기E → 화학E
+          </text>
+          <text x="176" y="273" text-anchor="middle" font-size="9.5" fill="#475569">양극=산화극(Anode) / 음극=환원극(Cathode)</text>
+        </g>
+      </svg>
+      <p class="caption">리튬 이온 전지의 방전과 충전 비교. 충전 시에는 외부 충전기가 전자를 강제로 역류시켜 '전기 분해'처럼 역반응을 구동하므로, 두 전극의 산화·환원 역할이 정반대로 뒤바뀐다.</p>
+    </div>
+
+    <h3>수소 연료 전지(PEMFC)의 작동 원리</h3>
+    <p>
+      <strong>수소 연료 전지(Hydrogen Fuel Cell)</strong>는 수소(\(\text{H}_2\))와 산소(\(\text{O}_2\))의 산화·환원 반응을 연소(열→운동→전기) 단계 없이 곧바로 <strong>전기 에너지</strong>로 변환합니다.
+      열기관의 카르노 효율 한계를 피할 수 있어 에너지 전환 효율이 \(50 \sim 60\%\) 이상(열병합 시 \(80\%\) 이상)으로 매우 높고, 최종 부산물이 오직 순수한 물(\(\text{H}_2\text{O}\))뿐입니다.
+    </p>
+    <div class="formula-box">
+      <strong>수소 연료 전지 (고분자 전해질막, 산성 전해질 기준) 반쪽 반응식</strong>
+      <ul>
+        <li><strong>(-)극 (연료극 · 산화극, Anode)</strong>: \(2\text{H}_2(g) \longrightarrow 4\text{H}^+(aq) + 4e^-\) — 백금(Pt) 촉매 위에서 수소가 산화, \(\text{H}^+\)는 전해질막 통과, 전자는 도선으로 이동.</li>
+        <li><strong>(+)극 (공기극 · 환원극, Cathode)</strong>: \(\text{O}_2(g) + 4\text{H}^+(aq) + 4e^- \longrightarrow 2\text{H}_2\text{O}(l)\) — 전해질막을 건너온 \(\text{H}^+\)와 도선에서 도착한 전자가 산소와 만나 물 생성!</li>
+        <li><strong>전체 반응식</strong>: \(2\text{H}_2(g) + \text{O}_2(g) \longrightarrow 2\text{H}_2\text{O}(l) + \text{전기 에너지} + \text{열}\)</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 화학 전지, 염다리의 본질, 리튬 이온·수소 연료 전지</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "황산구리 수용액에 아연판을 풍덩 담그면 구리가 석출되면서 비커가 따뜻해집니다. 이 똑같은 화학 반응으로 스마트폰을 충전하려면 무엇을 분리하고 무엇으로 연결해야 할까요?"
+          ② "다니엘 전지에서 도선은 멀쩡히 연결되어 있는데 U자형 염다리만 쏙 빼 버리면 전류계 바늘이 0.01초 만에 0으로 뚝 떨어집니다. 도선은 이어져 있는데 왜 전자가 못 흐를까요?"
+          ③ "리튬 이온 전지를 '충전'할 때, 충전기를 꽂는 순간 흑연 음극(-)에서는 여전히 산화 반응이 일어날까요, 아니면 환원 반응으로 뒤바뀔까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"염다리 속을 통해 전자(\(e^-\))가 이동해서 회로가 완성된다"</em> → 전기화학 1순위 치명적 오개념! <strong>'도선은 전자 고속도로, 용액·염다리는 이온 전용 도로'</strong>로 철저히 분리하세요. 전자가 수용액에 들어가면 즉시 이온과 반응하므로 자유 전자로 이동할 수 없고, 염다리 이온(\(\text{K}^+, \text{NO}_3^-\))이 양쪽 비커의 과잉 전하를 중화해 줌으로써 비로소 도선의 전자가 계속 흐를 수 있음을 단계별 전하 그림으로 보여 줍니다.
+          ② <em>"다니엘 전지에서 아연판이 녹은 질량만큼 구리판 질량이 똑같이 늘어난다"</em> → 몰수(\(1:1\))는 같지만 <strong>원자량(\(\text{Zn}=65.4\) vs \(\text{Cu}=63.5\))이 다르므로</strong> 감소 질량(\(6.54\text{ g}\))과 증가 질량(\(6.35\text{ g}\))은 다르다는 정량 검산을 꼭 한 번 시키세요!
+          ③ <em>"리튬 이온 전지는 리튬 금속 덩어리를 물에 담가 만든다"</em> → 리튬 금속은 물과 폭발적으로 반응(\(2\text{Li} + 2\text{H}_2\text{O} \to 2\text{LiOH} + \text{H}_2\uparrow\))하므로 반드시 <strong>비수계 유기 전해질</strong>을 쓰며, 안전성을 위해 순수 리튬 금속 대신 흑연 층간에 리튬 이온을 끼워 넣는(인터칼레이션) 구조임을 강조하세요.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          염다리는 <strong>'은행 간의 정산(결제망)'</strong>에 비유하면 직관적입니다: A 비커에서 전자(현금)만 자꾸 빠져나가면 양전하 부채가 쌓여 거래가 멈추므로, 염다리가 음이온(\(\text{NO}_3^-\))을 보내 장부를 즉시 0(전기적 중성)으로 맞춰 줍니다. 실험으로는 <strong>레몬/과일 전지(Mg–Cu vs Zn–Cu 전압 비교)</strong> 또는 <strong>마이크로스케일 다니엘 전지(거름종이 염다리 + 멀티미터 측정)</strong>로 염다리를 뗐다 붙였다 하며 전압 \(0\text{ V} \leftrightarrow 1.0\text{ V}\) 변화를 직접 목격하게 하세요.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          통합과학2 <a href="../integrated2/chemistry.html">화학 변화</a>의 금속 치환 반응(\(\text{Zn} + \text{Cu}^{2+}\))과 <a href="../integrated2/energy.html">발전과 신재생 에너지</a>의 수소 연료 전지가 직접 선수 단원입니다. 후속으로 진로 선택 〈화학 반응의 세계〉에서 표준 수소 전극(\(E^\circ = 0.00\text{ V}\))을 기준으로 모든 반쪽 전지의 표준 환원 전위를 정량화하고 농도 변화에 따른 전지 전압(네른스트 식)까지 확장합니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          표준 전지 표기법(\(\text{Zn} \mid \text{Zn}^{2+} \parallel \text{Cu}^{2+} \mid \text{Cu}\))과 리튬 이온 전지 충·방전 시 <strong>\(\text{Li}^+\) 이동 방향 vs 전자 이동 방향</strong>이 <em>항상 같은 쪽으로(방전: 음→양, 충전: 양→음)</em> 움직인다는 점은 매우 훌륭한 개념 확인 문항입니다(전하가 반대인 \(\text{Li}^+\)와 \(e^-\)가 서로 다른 통로—내부 전해질 vs 외부 도선—로 같은 목적지 전극에 도착해 만나야 전기적 중성이 유지됨!).
+        </li>
+      </ul>
+    </details>
+
+    <h2>전기 분해의 원리와 화학 전지와의 부호 대조</h2>
+    <p>
+      화학 전지가 자발적 산화·환원 반응으로 전기를 만들어 내는 장치라면, <strong>전기 분해(Electrolysis)</strong>는 정반대로 <strong>외부 직류 전원(배터리·전원 장치)의 전기 에너지를 강제로 공급하여 자연적으로는 일어나지 않는 비자발적 산화·환원 반응을 일으키는 과정</strong>입니다.
+      알루미늄·나트륨 같은 반응성이 큰 금속의 제련, 금속 도금(크롬·은 도금), 순구리 정련, 그리고 물을 분해해 그린 수소를 생산하는 수전해 모두 전기 분해의 응용입니다.
+    </p>
+
+    <h3>대표 전기 분해 반응 2종: 용융 \(\text{NaCl}(l)\)과 물(\(\text{H}_2\text{O}\))</h3>
+    <ol>
+      <li><strong>용융 염화 나트륨(\(\text{NaCl}(l)\))의 전기 분해</strong> (고체 \(\text{NaCl}\)은 이온이 고정되어 전류가 안 흐르므로 \(801^\circ\text{C}\) 이상으로 녹여 자유로운 \(\text{Na}^+, \text{Cl}^-\) 이온을 만든다):
+        <ul>
+          <li><strong>(-)극 (환원극, Cathode)</strong>: 전원의 (-)극에서 밀려온 전자를 양이온 \(\text{Na}^+\)가 받아 나트륨 금속으로 환원!
+            $$ 2\text{Na}^+(l) + 2e^- \longrightarrow 2\text{Na}(l) $$
+          </li>
+          <li><strong>(+)극 (산화극, Anode)</strong>: 음이온 \(\text{Cl}^-\)가 전원의 (+)극에 전자를 빼앗겨 염소 기체로 산화!
+            $$ 2\text{Cl}^-(l) \longrightarrow \text{Cl}_2(g)\uparrow + 2e^- $$
+          </li>
+          <li><strong>전체 반응</strong>: \(2\text{NaCl}(l) \xrightarrow{\text{전기 분해}} 2\text{Na}(l) + \text{Cl}_2(g)\uparrow\) (생성 몰비 \(\text{Na} : \text{Cl}_2 = 2 : 1\)).</li>
+        </ul>
+      </li>
+      <li><strong>물(\(\text{H}_2\text{O}\))의 전기 분해</strong> (순수한 물은 자동 이온화 농도가 \(10^{-7}\text{ M}\)로 극히 작아 전류가 거의 흐르지 않으므로, 물보다 산화·환원되기 어려운 <strong>황산 나트륨(\(\text{Na}_2\text{SO}_4\))</strong>이나 수산화 나트륨(\(\text{NaOH}\))을 소량 녹여 전기 전도성을 높인다!):
+        <ul>
+          <li><strong>(-)극 (환원극, Cathode)</strong>: 물 분자가 전자를 받아 <strong>수소 기체(\(\text{H}_2\))</strong> 발생 + \(\text{OH}^-\) 생성 → <strong>주변 용액 염기성(pH ↑)</strong>!
+            $$ 4\text{H}_2\text{O}(l) + 4e^- \longrightarrow 2\text{H}_2(g)\uparrow + 4\text{OH}^-(aq) $$
+          </li>
+          <li><strong>(+)극 (산화극, Anode)</strong>: 물 분자가 전자를 잃어 <strong>산소 기체(\(\text{O}_2\))</strong> 발생 + \(\text{H}^+\) 생성 → <strong>주변 용액 산성(pH ↓)</strong>!
+            $$ 2\text{H}_2\text{O}(l) \longrightarrow \text{O}_2(g)\uparrow + 4\text{H}^+(aq) + 4e^- $$
+          </li>
+          <li><strong>전체 반응</strong>: \(2\text{H}_2\text{O}(l) \xrightarrow{\text{전기 분해}} 2\text{H}_2(g)\uparrow + \text{O}_2(g)\uparrow\) — 같은 전하량이 흐를 때 <strong>발생 기체 부피비 \(\text{H}_2(\text{-극}) : \text{O}_2(\text{+극}) = 2 : 1\)</strong>!</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="warn-box">
+      <strong>심화 주의 · \(\text{NaCl}\) '용융액' vs '수용액' 전기 분해의 결정적 차이!</strong>
+      <p>
+        \(\text{NaCl}\)을 물에 녹인 <strong>수용액(\(\text{NaCl}(aq)\))</strong>을 전기 분해하면 (-)극에 나트륨 금속이 석출될까요? <strong>절대 아니다!</strong>
+        수용액 속에서는 \(\text{Na}^+\)와 물(\(\text{H}_2\text{O}\))이 (-)극에서 환원 경쟁을 벌이는데, \(\text{Na}^+\)는 환원되기 극도로 어려워(\(E^\circ = -2.71\text{ V}\)) 대신 <strong>물 분자가 먼저 환원되어 수소 기체(\(\text{H}_2\))와 \(\text{OH}^-\)가 생성</strong>된다!
+        반면 \(\text{CuSO}_4(aq)\)에서는 \(\text{Cu}^{2+}\)(\(E^\circ = +0.34\text{ V}\))가 물보다 훨씬 환원되기 쉬워 (-)극에 붉은 구리(\(\text{Cu}\))가 석출된다.
+        즉, <strong>반응성이 큰 알칼리·알칼리토 금속(\(\text{K, Na, Mg, Al}\))은 수용액이 아니라 반드시 '용융액' 전기 분해로만 얻을 수 있다!</strong>
+      </p>
+    </div>
+
+    <h3>화학 전지 vs 전기 분해 — 전극 부호 완벽 대조</h3>
+    <p>
+      학생들이 전기화학 단원에서 가장 크게 혼란스러워하는 부분이 바로 <em>"방금 전까지 (-)극이 산화극이라고 했는데, 전기 분해에서는 왜 (+)극이 산화극인가요?"</em>입니다.
+      해결책은 단 하나의 절대 불변 원칙을 세우는 것입니다: <strong>전극의 화학적 이름(Anode / Cathode)은 반응 종류로 정의되어 절대 변하지 않고, 오직 외부와 연결된 전기적 부호((+) / (-))만 바뀐다!</strong>
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>화학 전지(갈바니 전지) vs 전기 분해(전해 전지) 완벽 대조표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>화학 전지 (갈바니 전지)</th>
+          <th>전기 분해 (전해 전지)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>에너지 전환</strong></td>
+          <td><strong>화학 에너지 → 전기 에너지</strong></td>
+          <td><strong>전기 에너지 → 화학 에너지</strong></td>
+        </tr>
+        <tr>
+          <td><strong>반응 자발성</strong></td>
+          <td><strong>자발적</strong> 산화·환원 반응 (\(E^\circ_{\text{전지}} &gt; 0\))</td>
+          <td><strong>비자발적</strong> 산화·환원 반응 (외부 직류 전원 강제 구동)</td>
+        </tr>
+        <tr>
+          <td><strong>산화극 (Anode)</strong></td>
+          <td><strong>(-)극</strong> (산화로 전자를 <em>스스로 생성·방출</em>)</td>
+          <td><strong>(+)극</strong> (외부 전원의 (+)극이 전자를 <em>강제로 빼앗음</em>)</td>
+        </tr>
+        <tr>
+          <td><strong>환원극 (Cathode)</strong></td>
+          <td><strong>(+)극</strong> (도선에서 온 전자를 <em>흡수</em>)</td>
+          <td><strong>(-)극</strong> (외부 전원의 (-)극이 전자를 <em>강제로 밀어 넣음</em>)</td>
+        </tr>
+        <tr>
+          <td><strong>외부 도선 전자 이동</strong></td>
+          <td>(-)극(산화극) → (+)극(환원극)</td>
+          <td>전원 (-)극 → 전해조 (-)극(환원극) / 전해조 (+)극(산화극) → 전원 (+)극</td>
+        </tr>
+        <tr>
+          <td><strong>전해질 이온 이동</strong></td>
+          <td>양이온 → (+)극(환원극), 음이온 → (-)극(산화극)</td>
+          <td>양이온 → (-)극(환원극), 음이온 → (+)극(산화극)</td>
+        </tr>
+        <tr>
+          <td><strong>절대 공통 원칙!</strong></td>
+          <td colspan="2"><strong>① 산화극(Anode) = 언제나 산화, 환원극(Cathode) = 언제나 환원!</strong><br><strong>② 외부 도선 전자는 언제나 산화극(Anode) → 환원극(Cathode) 방향으로 이동!</strong><br><strong>③ 전해질 속 양이온은 언제나 환원극(Cathode) 쪽으로, 음이온은 언제나 산화극(Anode) 쪽으로 이동!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 335" width="760" height="335" role="img" aria-label="화학 전지와 전기 분해의 전극 부호 및 산화·환원극 대조 다이어그램">
+        <rect x="0" y="0" width="760" height="335" fill="#ffffff" />
+        <text x="380" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">화학 전지 vs 전기 분해: 전극 부호((+)/(-))와 산화·환원극 완벽 대조</text>
+
+        <!-- LEFT: Galvanic Cell -->
+        <g transform="translate(18, 40)">
+          <rect x="0" y="0" width="352" height="236" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.6" />
+          <rect x="0" y="0" width="352" height="30" rx="10" fill="#dbeafe" />
+          <text x="176" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">화학 전지 (자발적 · 화학E → 전기E)</text>
+
+          <!-- Wire + Bulb -->
+          <path d="M 88 122 L 88 60 L 154 60" fill="none" stroke="#334155" stroke-width="2.2" />
+          <path d="M 198 60 L 264 60 L 264 122" fill="none" stroke="#334155" stroke-width="2.2" />
+          <circle cx="176" cy="60" r="18" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+          <text x="176" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">전구</text>
+          <line x1="100" y1="48" x2="146" y2="48" stroke="#dc2626" stroke-width="2" />
+          <polygon points="146,48 138,44 138,52" fill="#dc2626" />
+          <text x="123" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">e⁻ →</text>
+          <line x1="206" y1="48" x2="252" y2="48" stroke="#dc2626" stroke-width="2" />
+          <polygon points="252,48 244,44 244,52" fill="#dc2626" />
+          <text x="229" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">e⁻ →</text>
+
+          <!-- Two Half Cells -->
+          <rect x="34" y="136" width="108" height="84" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+          <rect x="74" y="116" width="28" height="72" rx="3" fill="#ef4444" stroke="#991b1b" stroke-width="1.4" />
+          <text x="88" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">(-)</text>
+          <text x="88" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fee2e2">산화극</text>
+          <text x="88" y="205" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Anode (전자 방출)</text>
+
+          <rect x="210" y="136" width="108" height="84" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="250" y="116" width="28" height="72" rx="3" fill="#3b82f6" stroke="#1e40af" stroke-width="1.4" />
+          <text x="264" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">(+)</text>
+          <text x="264" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dbeafe">환원극</text>
+          <text x="264" y="205" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">Cathode (전자 흡수)</text>
+
+          <!-- Salt bridge -->
+          <path d="M 128 164 L 128 122 L 224 122 L 224 164" fill="none" stroke="#0f766e" stroke-width="10" stroke-linejoin="round" />
+          <path d="M 128 164 L 128 122 L 224 122 L 224 164" fill="none" stroke="#ccfbf1" stroke-width="7" stroke-linejoin="round" />
+          <text x="176" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">염다리</text>
+          <text x="176" y="145" text-anchor="middle" font-size="9" fill="#0f766e">← 음이온</text>
+          <text x="176" y="159" text-anchor="middle" font-size="9" fill="#0f766e">양이온 →</text>
+        </g>
+
+        <!-- RIGHT: Electrolytic Cell -->
+        <g transform="translate(390, 40)">
+          <rect x="0" y="0" width="352" height="236" rx="10" fill="#f8fafc" stroke="#c53030" stroke-width="1.6" />
+          <rect x="0" y="0" width="352" height="30" rx="10" fill="#fee2e2" />
+          <text x="176" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">전기 분해 (비자발적 · 전기E → 화학E)</text>
+
+          <!-- External DC Power Supply -->
+          <path d="M 88 122 L 88 60 L 146 60" fill="none" stroke="#334155" stroke-width="2.2" />
+          <path d="M 206 60 L 264 60 L 264 122" fill="none" stroke="#334155" stroke-width="2.2" />
+          <rect x="146" y="42" width="60" height="32" rx="5" fill="#1e293b" />
+          <text x="176" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">직류 전원</text>
+          <text x="160" y="69" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fca5a5">(+)</text>
+          <text x="192" y="69" text-anchor="middle" font-size="10.5" font-weight="700" fill="#93c5fd">(-)</text>
+          <!-- Electron arrows: pulled out of (+) anode into DC (+), pushed from DC (-) into (-) cathode -->
+          <line x1="100" y1="48" x2="142" y2="48" stroke="#dc2626" stroke-width="2" />
+          <polygon points="142,48 134,44 134,52" fill="#dc2626" />
+          <text x="121" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">e⁻ →</text>
+          <line x1="210" y1="48" x2="252" y2="48" stroke="#dc2626" stroke-width="2" />
+          <polygon points="252,48 244,44 244,52" fill="#dc2626" />
+          <text x="231" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">e⁻ →</text>
+
+          <!-- Single Electrolytic Tank -->
+          <rect x="34" y="132" width="284" height="88" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.4" />
+          <!-- Left Electrode: (+) Anode (Oxidation!) -->
+          <rect x="74" y="114" width="28" height="72" rx="3" fill="#ef4444" stroke="#991b1b" stroke-width="1.4" />
+          <text x="88" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">(+)</text>
+          <text x="88" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fee2e2">산화극</text>
+          <text x="88" y="205" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Anode (전자 빼앗김)</text>
+
+          <!-- Right Electrode: (-) Cathode (Reduction!) -->
+          <rect x="250" y="114" width="28" height="72" rx="3" fill="#3b82f6" stroke="#1e40af" stroke-width="1.4" />
+          <text x="264" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">(-)</text>
+          <text x="264" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dbeafe">환원극</text>
+          <text x="264" y="205" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">Cathode (전자 공급받음)</text>
+
+          <!-- Ion arrows inside electrolytic tank -->
+          <line x1="168" y1="146" x2="115" y2="146" stroke="#991b1b" stroke-width="1.8" />
+          <polygon points="115,146 123,142 123,150" fill="#991b1b" />
+          <text x="150" y="141" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">← 음이온 (Cl⁻ 등)</text>
+
+          <line x1="184" y1="170" x2="237" y2="170" stroke="#1e40af" stroke-width="1.8" />
+          <polygon points="237,170 229,166 229,174" fill="#1e40af" />
+          <text x="202" y="185" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">양이온 (Na⁺ 등) →</text>
+        </g>
+
+        <!-- Bottom Golden Rule Banner -->
+        <rect x="18" y="286" width="724" height="38" rx="8" fill="#1e293b" />
+        <text x="380" y="309" text-anchor="middle" font-size="12" fill="#ffffff">
+          <tspan font-weight="700" fill="#fde047">절대 불변 공식:</tspan>
+          산화극(Anode) → 환원극(Cathode) 전자 흐름 &amp; 양이온은 항상 환원극으로!
+          <tspan font-weight="700" fill="#93c5fd"> 바뀌는 것은 오직 (+)·(-) 부호뿐!</tspan>
+        </text>
+      </svg>
+      <p class="caption">화학 전지와 전기 분해의 전극 부호 대조. 양쪽 모두 왼쪽을 산화극(Anode), 오른쪽을 환원극(Cathode)으로 배치하면 전자와 이온의 흐름 방향이 완벽히 일치하며 오직 (+)·(-) 부호만 서로 반전됨을 한눈에 확인할 수 있다.</p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 물과 용융 \(\text{NaCl}\)의 전기 분해 정량 계산 (패러데이 법칙 기초)</strong>
+      <p>직류 전원을 연결하여 도선에 <strong>전자 \(0.40\text{ mol}\)</strong>(전하량 \(Q = 0.40 \times 96{,}500 = 38{,}600\text{ C}\))이 흐르도록 전기 분해를 수행하였다. (\(0^\circ\text{C},\; 1\text{ atm}\)에서 기체 \(1\text{ mol}\) 부피 \(= 22.4\text{ L}\), 원자량: \(\text{H}=1.0,\; \text{O}=16.0,\; \text{Na}=23.0\))</p>
+      <p><strong>[문제 A]</strong> 황산 나트륨(\(\text{Na}_2\text{SO}_4\))을 소량 녹인 물의 전기 분해에서 각 전극의 생성 기체 부피와 주변 용액의 액성을 구하시오.</p>
+      <ul>
+        <li><strong>(-)극 (환원극)</strong>: \(4\text{H}_2\text{O} + 4e^- \to 2\text{H}_2(g) + 4\text{OH}^-\).
+          전자 \(4\text{ mol}\)당 \(\text{H}_2\) \(2\text{ mol}\)이므로 전자 \(0.40\text{ mol}\)당 \(\text{H}_2\)는 \(0.20\text{ mol} = 0.20 \times 22.4 = \mathbf{4.48\text{ L}}\) 발생! \(\text{OH}^-\) 생성으로 <strong>염기성</strong>(페놀프탈레인 붉은색).</li>
+        <li><strong>(+)극 (산화극)</strong>: \(2\text{H}_2\text{O} \to \text{O}_2(g) + 4\text{H}^+ + 4e^-\).
+          전자 \(4\text{ mol}\)당 \(\text{O}_2\) \(1\text{ mol}\)이므로 전자 \(0.40\text{ mol}\)당 \(\text{O}_2\)는 \(0.10\text{ mol} = 0.10 \times 22.4 = \mathbf{2.24\text{ L}}\) 발생! \(\text{H}^+\) 생성으로 <strong>산성</strong>(BTB 노란색).</li>
+        <li><strong>비율 검산</strong>: 부피비 \(\text{H}_2 : \text{O}_2 = 4.48 : 2.24 = \mathbf{2 : 1}\), 질량비 \((0.20 \times 2.0) : (0.10 \times 32.0) = 0.40 : 3.20 = \mathbf{1 : 8}\)!</li>
+      </ul>
+      <p><strong>[문제 B]</strong> 같은 전하량(전자 \(0.40\text{ mol}\))으로 용융 \(\text{NaCl}(l)\)을 전기 분해하면 각 전극에서 얻어지는 생성물의 양은?</p>
+      <ul>
+        <li><strong>(-)극 (환원극)</strong>: \(\text{Na}^+ + e^- \to \text{Na}(l)\) → \(\text{Na}\) \(0.40\text{ mol} = 0.40 \times 23.0 = \mathbf{9.2\text{ g}}\) 석출.</li>
+        <li><strong>(+)극 (산화극)</strong>: \(2\text{Cl}^- \to \text{Cl}_2(g) + 2e^-\) → \(\text{Cl}_2\) \(0.20\text{ mol} = 0.20 \times 22.4 = \mathbf{4.48\text{ L}}\) 발생.</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 전기 분해의 핵심과 '화학 전지 vs 전기 분해' 부호 혼동 완벽 처방</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "물은 매우 안정한 물질이라 가만히 두면 100년이 지나도 수소와 산소로 저절로 갈라지지 않습니다. 그런데 건전지를 연결하면 양쪽 전극에서 거품이 보글보글 올라옵니다. 외부 전원은 물 분자에게 정확히 어떤 일을 저지르고 있는 걸까요?"
+          ② "순수한 증류수에 전선을 꽂으면 전류가 거의 흐르지 않아 전기 분해가 안 됩니다. 그래서 황산 나트륨(\(\text{Na}_2\text{SO}_4\))을 넣는데, 왜 소금(\(\text{NaCl}\))을 넣으면 산소 기체 대신 위험한 다른 기체가 나올까요?"
+          ③ "화학 전지에서는 (-)극이 산화극이었는데 전기 분해에서는 (+)극이 산화극입니다. 과학자들이 학생들을 괴롭히려고 부호를 바꾼 걸까요, 아니면 피할 수 없는 물리적 이유 때문일까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"'(-)극 = 산화극'으로 기계 암기하여 전기 분해 문제를 통째로 반대로 푸는 오류"</em> → 가장 치명적인 실수! <strong>"부호(+)·(-)는 전자를 밀고 당기는 전기적 표지일 뿐이고, 반응의 정체성은 Anode(산화)·Cathode(환원)이다"</strong>라고 원인을 설명하세요. 화학 전지에서는 전자가 스스로 만들어져 나오는 쪽이 (-)극(산화극)이지만, 전기 분해에서는 <strong>외부 배터리의 (+)극이 연결된 전극에서 전자를 강제로 뜯어 가므로 그 (+)극이 산화극</strong>이 되고, 외부 배터리의 (-)극이 전자를 강제로 밀어 넣는 (-)극이 환원극이 된다는 인과관계를 이해시키면 암기가 필요 없어집니다!
+          ② <em>"물의 전기 분해에서 \(\text{Na}_2\text{SO}_4\)를 넣으면 \(\text{Na}\) 금속이 석출된다"</em> → \(\text{Na}^+\)와 \(\text{SO}_4^{2-}\)는 물보다 산화·환원되기 훨씬 어려워 <strong>전하 운반(전류 통로) 역할만 수행하는 구경꾼 전해질</strong>임을 명시하고, 소금(\(\text{NaCl}\)) 수용액을 쓰면 (+)극에서 산소 대신 염소 기체(\(\text{Cl}_2\), 락스 냄새)가 발생하므로 물 전기 분해 실험에서는 \(\text{Na}_2\text{SO}_4\)를 쓴다고 연결해 주세요.
+          ③ <em>"물 전기 분해 시 (-)극과 (+)극의 기체 부피비가 1:2인지 2:1인지 헷갈림"</em> → <strong>물 화학식 \(\text{H}_2\text{O}\)</strong>에 답이 있습니다! 수소(\(\text{H}^+\) 짝꿍 → (-)극으로!)가 2개, 산소(\(\text{O}^{2-}\) 짝꿍 → (+)극으로!)가 1개이므로 <strong>(-)극 수소 2 : (+)극 산소 1</strong>!
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          화학 전지는 <strong>'폭포에서 물이 저절로 떨어지며 수차를 돌리는 것(자발적 발전)'</strong>, 전기 분해는 <strong>'전기 펌프를 꽂아 물을 거꾸로 산 위로 퍼 올리는 것(비자발적 저장)'</strong>에 비유하세요! 실험 시연으로 <strong>BTB 용액을 탄 \(\text{Na}_2\text{SO}_4(aq)\) 물 전기 분해(호프만 장치 또는 샤프심 간이 장치)</strong>를 하면, (-)극 주변은 기포가 2배 많이 생기며 <strong>파란색(염기성, \(\text{OH}^-\))</strong>으로, (+)극 주변은 기포가 1배 생기며 <strong>노란색(산성, \(\text{H}^+\))</strong>으로 물드는 환상적인 시각 자료가 됩니다!
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중2 이온의 이동(황산구리·과망가니즈산칼륨 색 이온 이동)과 〈화학〉 2단원 산화·환원 반응식 균형 맞추기가 선수 개념입니다. 후속으로 진로 선택 〈화학 반응의 세계〉에서 정량적 패러데이 전기 분해 법칙(\(Q = It = n_e F,\; F = 96{,}485\text{ C/mol}\))과 수용액 내 다종 이온의 표준 환원 전위 비교(어느 이온이 먼저 반응할지 정밀 예측)로 이어집니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          전기 분해 반쪽 반응식에서 <strong>(-)극 \(\text{OH}^-\) 생성(염기성), (+)극 \(\text{H}^+\) 생성(산성)</strong>과 BTB/페놀프탈레인 지시약 색 변화를 결합한 문항이 내신 최빈출입니다. 또한 2차 전지의 <strong>충전 과정 = 전기 분해</strong>라는 연결 고리를 짚어 주면 3단원 전체가 하나로 깔끔하게 묶입니다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 04. 역동적 화학 반응과 지속가능한 인류 -->
+    <!-- ===================================================================== -->
+    <h1>역동적 화학 반응과 지속가능한 인류</h1>
+
+    <h2>산성비와 해양 산성화: 자연계 탄산 평형의 이동</h2>
+    <p>
+      1단원에서 배운 르샤틀리에의 원리는 실험실 플라스크 안에서만 작동하는 법칙이 아닙니다.
+      지구 대기, 강물, 바다는 거대한 화학 평형 시스템이며, 인류가 화석 연료를 태워 배출하는 기체들은 자연계의 평형을 위험한 방향으로 밀어내고 있습니다.
+    </p>
+
+    <h3>산성비의 화학적 생성 원리</h3>
+    <p>
+      깨끗한 대기 중에도 이산화 탄소(\(\text{CO}_2\))가 약 \(0.04\%\)(\(\approx 420\text{ ppm}\)) 녹아 있으므로, 정상적인 빗물도 탄산(\(\text{H}_2\text{CO}_3\))을 형성하여 <strong>약산성(\(\text{pH} \approx 5.6\))</strong>을 띱니다.
+      따라서 환경과학에서는 <strong>\(\text{pH} &lt; 5.6\)인 비를 산성비(Acid Rain)</strong>로 정의합니다.
+      화석 연료 연소와 공장·자동차 배기가스에서 배출된 <strong>황 산화물(\(\text{SO}_2, \text{SO}_3\))</strong>과 <strong>질소 산화물(\(\text{NO}, \text{NO}_2\))</strong>이 대기 중 수증기·산소와 반응하여 강산인 <strong>황산(\(\text{H}_2\text{SO}_4\))</strong>과 <strong>질산(\(\text{HNO}_3\))</strong>을 형성하기 때문입니다.
+    </p>
+    <ul>
+      <li><strong>황산 생성</strong>: \(2\text{SO}_2(g) + \text{O}_2(g) \longrightarrow 2\text{SO}_3(g)\), \(\text{SO}_3(g) + \text{H}_2\text{O}(l) \longrightarrow \text{H}_2\text{SO}_4(aq)\)</li>
+      <li><strong>질산 생성</strong>: \(3\text{NO}_2(g) + \text{H}_2\text{O}(l) \longrightarrow 2\text{HNO}_3(aq) + \text{NO}(g)\)</li>
+      <li><strong>피해 메커니즘</strong>: 대리석·석회암 문화재 부식(\(\text{CaCO}_3(s) + 2\text{H}^+(aq) \to \text{Ca}^{2+}(aq) + \text{H}_2\text{O}(l) + \text{CO}_2(g)\uparrow\)), 철제 교량 부식 가속, 산림 토양의 필수 영양 염류 유실 및 독성 알루미늄 이온(\(\text{Al}^{3+}\)) 용출.</li>
+    </ul>
+
+    <h3>해양 산성화: 대기 \(\text{CO}_2\) 급증과 탄산 연쇄 평형의 이동</h3>
+    <p>
+      인류가 배출한 이산화 탄소의 약 \(25 \sim 30\%\)는 바다가 흡수합니다.
+      언뜻 보면 지구의 온실 효과를 완화해 주는 고마운 현상처럼 보이지만, 바닷속 탄산 평형에 <strong>연쇄적인 르샤틀리에 평형 이동</strong>을 일으켜 해양 생태계를 위협하는 <strong>해양 산성화(Ocean Acidification)</strong>를 초래합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 메커니즘 · 해양 산성화의 4단계 연쇄 평형 이동 (왜 \(\text{CO}_3^{2-}\)가 오히려 줄어드는가?)</strong>
+      <ol>
+        <li><strong>1단계 (대기 \(\text{CO}_2\) 해수 용해 증가)</strong>: 대기 중 \(P_{\text{CO}_2}\) 상승 → \(\text{CO}_2(g) \rightleftharpoons \text{CO}_2(aq)\) 정반응 이동.</li>
+        <li><strong>2단계 (탄산 형성 및 1차 해리 → 해수 pH 하강)</strong>:
+          $$ \text{CO}_2(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{H}_2\text{CO}_3(aq) \rightleftharpoons \mathbf{\text{H}^+(aq)} + \text{HCO}_3^-(aq) $$
+          \(\text{CO}_2(aq)\) 농도가 높아져 정반응이 우세해지면서 <strong>수소 이온(\(\text{H}^+\)) 농도가 급증하고 해수의 pH가 낮아진다</strong>! (산업화 이전 약 \(8.2 \to\) 현재 약 \(8.1\), 여전한 약염기성이지만 '산성 쪽으로 이동'한다는 뜻에서 해양 산성화라 부름.)</li>
+        <li><strong>3단계 (치명적 반전! 탄산 이온 \(\text{CO}_3^{2-}\)의 소모)</strong>: 늘어난 \(\text{H}^+\)는 해수 속에 원래 존재하던 탄산 이온(\(\text{CO}_3^{2-}\))과 결합하여 탄산수소 이온(\(\text{HCO}_3^-\))으로 바뀐다!
+          $$ \mathbf{\text{H}^+(aq)} + \mathbf{\text{CO}_3^{2-}(aq)} \rightleftharpoons \text{HCO}_3^-(aq) $$
+          즉, \(\text{CO}_2\)가 바다에 많이 녹아들수록 역설적으로 <strong>해수 중 탄산 이온(\(\text{CO}_3^{2-}\)) 농도는 감소</strong>한다!</li>
+        <li><strong>4단계 (산호·조개류 껍데기의 용해 가속)</strong>: 산호·조개·석회비늘편모류는 탄산 칼슘(\(\text{CaCO}_3\))으로 골격과 껍데기를 만든다.
+          $$ \text{CaCO}_3(s) \rightleftharpoons \text{Ca}^{2+}(aq) + \mathbf{\text{CO}_3^{2-}(aq)} $$
+          3단계로 인해 생성물 쪽 <strong>\([\text{CO}_3^{2-}]\)가 감소</strong>했으므로, 르샤틀리에 원리에 따라 <strong>고체 \(\text{CaCO}_3\)가 녹아 나오는 정반응 방향</strong>으로 평형이 이동하여 산호초 백화·껍데기 약화가 가속된다!</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 해수 pH 0.1 감소의 정량적 의미와 평형 이동 판정</strong>
+      <p>산업화 이전 해수 표층의 평균 \(\text{pH}\)는 약 \(8.2\)였으나, 대기 중 \(\text{CO}_2\) 증가로 현재 약 \(8.1\)로 낮아졌다.</p>
+      <ol>
+        <li><strong>수소 이온 농도 \([\text{H}^+]\) 변화 비율 계산</strong> (\(\text{pH} = -\log_{10}[\text{H}^+]\), \(10^{0.1} \approx 1.26\)):
+          $$ \frac{[\text{H}^+]_{\text{현재}}}{[\text{H}^+]_{\text{과거}}} = \frac{10^{-8.1}}{10^{-8.2}} = 10^{0.1} \approx \mathbf{1.26} $$
+          pH 숫자는 겨우 \(0.1\) 변한 것처럼 보이지만, 로그 척도이므로 해수 속 수소 이온 농도는 무려 <strong>약 26%나 급증</strong>한 것이다!</li>
+        <li><strong>해수 중 주요 이온 농도 변화 판정</strong>: 대기 \(\text{CO}_2\) 용해 증가 결과 <strong>\([\text{H}^+]\) 증가, \([\text{HCO}_3^-]\) 증가, \([\text{CO}_3^{2-}]\) 감소</strong>! 이로 인해 \(\text{CaCO}_3(s)\) 껍데기 형성(석회화)이 크게 저해된다.</li>
+      </ol>
+    </div>
+
+    <h2>그린 수소 수전해와 폐배터리 재활용의 전기화학</h2>
+    <p>
+      탄소 중립(Net-Zero) 사회로 전환하려면 태양광·풍력 같은 재생 에너지의 <strong>간헐성(날씨에 따라 발전량이 들쑥날쑥함)</strong>을 해결해야 합니다.
+      여기서 3단원의 <strong>전기 분해(수전해)</strong>와 <strong>2차 전지(배터리)</strong>가 재생 에너지를 화학 에너지 형태로 저장·운반하는 핵심 인프라가 됩니다.
+    </p>
+
+    <h3>수소의 색깔 분류와 그린 수소 수전해 순환</h3>
+    <table class="striped all-td-left">
+      <caption>생산 방식에 따른 수소(그레이 · 블루 · 그린 수소) 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>생산 방식 및 핵심 화학 반응</th>
+          <th>\(\text{CO}_2\) 배출 여부</th>
+          <th>현황 및 과제</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>그레이 수소</strong><br>(Gray \(\text{H}_2\))</td>
+          <td>천연가스(\(\text{CH}_4\)) 수증기 개질:<br>\(\text{CH}_4 + 2\text{H}_2\text{O} \to \text{CO}_2 + 4\text{H}_2\)</td>
+          <td><strong>대량 배출</strong><br>(수소 1 kg당 \(\text{CO}_2 \approx 10\text{ kg}\))</td>
+          <td>현재 전 세계 생산의 대부분 차지, 저렴하지만 탄소 중립과 역행</td>
+        </tr>
+        <tr>
+          <td><strong>블루 수소</strong><br>(Blue \(\text{H}_2\))</td>
+          <td>천연가스 개질 + <strong>CCUS</strong>(발생 \(\text{CO}_2\) 포집·지중 저장)</td>
+          <td><strong>저감 배출</strong><br>(포집률 85~95%)</td>
+          <td>그린 수소 대중화 전 과도기적 대안, \(\text{CO}_2\) 저장소 확보 필요</td>
+        </tr>
+        <tr>
+          <td><strong>그린 수소</strong><br>(Green \(\text{H}_2\))</td>
+          <td><strong>태양광·풍력 잉여 전력 + 물의 전기 분해(수전해)</strong>:<br>\(2\text{H}_2\text{O} \xrightarrow{\text{재생 전력}} 2\text{H}_2 + \text{O}_2\)</td>
+          <td><strong>완전 무배출 (0)</strong></td>
+          <td>궁극의 청정 에너지원! 과제: 고효율 비귀금속 수전해 촉매 개발 및 전력 단가 절감</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      낮 동안 태양광으로 넘쳐나는 잉여 전기를 <strong>수전해 장치(알칼라인 수전해, 고분자 전해질막 PEM 수전해, 고온 고체산화물 SOEC)</strong>에 보내 물에서 <strong>그린 수소</strong>를 생산·저장해 두고, 밤이나 바람이 멎은 날에는 이 수소를 <strong>수소 연료 전지</strong>에 공급해 다시 전기로 되돌리는 체계(Power-to-Gas)가 바로 전기화학이 여는 청정 에너지 순환입니다.
+    </p>
+
+    <h3>전기차 폐배터리 재사용(Reuse)과 재활용(Recycle)</h3>
+    <p>
+      전기차용 리튬 이온 배터리는 초기 용량의 \(70 \sim 80\%\) 이하로 성능이 저하되면 주행 거리 감소로 교체되지만, 여전히 막대한 에너지 저장 능력과 고가의 핵심 광물(\(\text{Li, Co, Ni, Mn}\))을 품고 있습니다.
+      이를 그대로 매립·방치하면 유기 전해질과 중금속이 토양·수질을 오염시키고 화재 위험을 낳습니다.
+    </p>
+    <ul>
+      <li><strong>재사용(Reuse)</strong>: 잔존 수명이 충분한 배터리 팩을 진단·재조립하여 풍력·태양광 발전소의 <strong>에너지 저장 장치(ESS)</strong>나 가로등·비상 전원으로 2차 활용.</li>
+      <li><strong>재활용(Recycle, 도시 광산)</strong>: 완전 수명이 끝난 배터리를 안전하게 방전·파쇄하여 검은 분말(<strong>블랙 매스, Black Mass</strong>)을 만든 뒤, <strong>건식 제련(고온 용융)</strong> 또는 <strong>습식 제련(산 침출 → 용매 추출 → 탄산 리튬 \(\text{Li}_2\text{CO}_3\)·황산 니켈·황산 코발트 고순도 침전 회수)</strong>을 거쳐 새 배터리 양극재 원료로 95% 이상 되살립니다.</li>
+    </ul>
+
+    <h2>탄소 중립을 향한 촉매 과학과 녹색 화학 공정</h2>
+    <p>
+      전 세계 산업용 화학 제품의 \(85\%\) 이상이 촉매 공정을 거쳐 생산됩니다.
+      2단원에서 배운 <strong>활성화 에너지를 낮추는 촉매 설계 기술</strong>은 막대한 에너지 소비와 온실가스 배출을 줄이는 탄소 중립의 가장 강력한 무기입니다.
+    </p>
+    <ul>
+      <li><strong>탄소 포집·활용·저장(CCUS)의 평형 제어와 촉매 전환</strong>:
+        <ul>
+          <li><strong>가역적 화학 흡수 포집</strong>: 발전소 배기가스의 \(\text{CO}_2\)를 저온(\(\approx 40^\circ\text{C}\))에서 아민(Amine) 흡수제와 반응시켜 선택적으로 포집(발열 정반응)한 뒤, 온도를 높여(\(\approx 120^\circ\text{C}\)) 역반응(흡열)으로 순수 \(\text{CO}_2\)를 탈착·농축하고 흡수제를 무한 재순환한다(르샤틀리에 원리의 정교한 공학 응용!).</li>
+          <li><strong>\(\text{CO}_2\)의 자원화(CCU)</strong>: 안정한 \(\text{CO}_2\) 분자를 고효율 금속·구리 계 촉매와 그린 수소(또는 전기화학적 환원)로 반응시켜 <strong>메탄올(\(\text{CH}_3\text{OH}\))</strong>, 일산화탄소(\(\text{CO}\)), 친환경 항공유(<strong>e-SAF</strong>) 같은 부가가치 연료·화학 원료로 되돌린다(\(\text{CO}_2 + 3\text{H}_2 \xrightarrow{\text{촉매}} \text{CH}_3\text{OH} + \text{H}_2\text{O}\)).</li>
+        </ul>
+      </li>
+      <li><strong>저온·저압 차세대 촉매와 녹색 화학(Green Chemistry)</strong>:
+        <ul>
+          <li><strong>그린 암모니아 신촉매</strong>: 기존 하버-보슈 공정의 \(450^\circ\text{C},\; 250\text{ atm}\) 고에너지 조건을 획기적으로 낮추기 위해 루테늄(Ru)·전기화학적 질소 환원 촉매 연구가 활발하며, 그린 수소로 합성한 암모니아는 장거리 수소 운반체(수소 캐리어)이자 무탄소 선박 연료로 주목받고 있다.</li>
+          <li><strong>플라스틱 화학적 재활용(해중합 촉매)</strong>: PET 같은 폐플라스틱을 선택적 촉매나 개량 효소(PETase)로 원래의 단량체로 완벽히 분해(해중합)한 뒤 신제품 수준의 플라스틱으로 무한 재생하는 순환 화학 공정이 확대되고 있다.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 해양 산성화 연쇄 평형, 그린 수소·폐배터리·탄소 중립 통합 탐구</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "바다가 인류가 내뿜은 이산화 탄소의 30%를 흡수해 준다니 고마운 일 아닐까요? 그런데 왜 해양생물학자들은 오히려 산호초와 조개들이 녹아내릴 수 있다고 경고할까요?"
+          ② "바닷물의 pH가 8.2에서 8.1로 변했습니다. 아직 pH 7보다 큰 염기성인데 왜 '해양 산성화'라고 부를까요? 그리고 0.1 차이는 정말 사소한 변화일까요?"
+          ③ "전기차는 달릴 때 매연을 0g 배출합니다. 하지만 충전하는 전기를 석탄 화력발전소에서 만들고 폐배터리를 땅에 묻는다면, 진정한 친환경이라고 부를 수 있을까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"해양 산성화가 진행되어 바다가 산성(\(\text{pH} &lt; 7\))이 되었다"</em> → 절대 아님! 현재 해수 pH는 약 \(8.1\)로 여전히 약염기성이지만, <strong>pH가 낮아지는 방향(산성 쪽)으로 이동(\([\text{H}^+]\) 26% 증가)</strong>하고 있다는 진행형 표현임을 명확히 하세요.
+          ② <em>"\(\text{CO}_2\)가 물에 녹아 탄산(\(\text{H}_2\text{CO}_3\))이 많아지면, 탄산이 해리해서 탄산 이온(\(\text{CO}_3^{2-}\))도 같이 많아져 조개 껍데기(\(\text{CaCO}_3\))가 더 튼튼해지지 않나요?"</em> → <strong>4단원 최고의 심화 사고 질문!</strong> 2단계에서 생긴 \(\text{H}^+\)가 해수 중 기존 \(\text{CO}_3^{2-}\)와 강하게 결합해 \(\text{HCO}_3^-\)로 먹어 치우므로(\(\text{H}^+ + \text{CO}_3^{2-} \to \text{HCO}_3^-\)) 오히려 <strong>\([\text{CO}_3^{2-}]\)가 급감</strong>한다는 3단계 반응식을 칠판 중앙에 빨간색으로 강조해 주세요!
+          ③ <em>"수소차는 물만 나오니 수소를 많이 쓸수록 무조건 탄소 중립이다"</em> → <strong>전과정 평가(LCA)</strong> 관점 도입! 현재 수소 대부분은 천연가스 개질(그레이 수소)로 만들어져 생산 단계에서 막대한 \(\text{CO}_2\)가 배출되므로, 재생 에너지 + 물 전기 분해인 <strong>그린 수소</strong> 전환이 필수임을 강조합니다.
+        </li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>:
+          실험 활동으로 <strong>BTB 용액에 빨대로 날숨(\(\text{CO}_2\)) 불어넣기(파랑→초록→노랑) + 달걀 껍데기(\(\text{CaCO}_3\)) 산성 용액 침지 관찰</strong>을 진행하면 해양 산성화 메커니즘을 5분 만에 체감할 수 있습니다. 이어서 모둠별 프로젝트(수행평가)로 '그린 수소 수전해 – 연료 전지 – 폐배터리 습식 재활용 – CCUS 촉매' 중 하나를 선택해 <strong>이 기술 속에 숨어 있는 평형·속도·전기화학 원리 찾기</strong> 포스터 발표를 운영하면 3단원 전체 대통합 활동으로 완벽합니다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          1단원의 르샤틀리에 원리, 2단원의 촉매·활성화 에너지, 3단원의 전기 분해·2차 전지·연료 전지가 4단원 지속가능성 이슈 속에서 하나로 융합됩니다. 또한 통합과학2 <a href="../integrated2/energy.html">발전과 신재생 에너지</a> 및 지구과학의 탄소 순환·기후 변화 단원과 교과 간 융합 수업으로 연계하기 최적입니다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          환경 단원은 단순 암기식 윤리 훈화로 흐르기 쉬우므로, 평가 문항은 반드시 <strong>구체적 화학 반응식과 정량·논리 근거</strong>(예: pH 0.1 감소 \(\to [\text{H}^+]\) 1.26배 증가, \(\text{CO}_3^{2-}\) 감소로 인한 \(\text{CaCO}_3\) 평형 이동 방향, 아민 \(\text{CO}_2\) 포집·탈착의 온도 제어 원리, 그린 vs 그레이 수소 화학 반응식 비교)에 초점을 맞춰 출제하세요.
+        </li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>〈화학〉 3단원 「역동적인 화학 반응」 전체 조망 및 〈화학 반응의 세계〉 도약 지도</strong><br>
+      ① <strong>화학 평형과 르샤틀리에의 원리</strong>에서 가역 반응이 멈추지 않고 동적 평형(\(v_{\text{정}} = v_{\text{역}}\))을 이루며, 오직 온도에만 의존하는 평형 상수 \(K\)와 반응 지수 \(Q\) 비교로 진행 방향을 예측하고, 농도·압력·온도 교란(및 촉매·비활성 기체 함정)을 제어하는 법을 익혔습니다.<br>
+      ② <strong>화학 반응 속도와 활성화 에너지</strong>에서 유효 충돌과 활성화 에너지(\(E_a\)) 장벽을 이해하고, 농도·표면적·온도(맥스웰-볼츠만 고에너지 꼬리 면적 급증)·촉매(\(E_a\) 변경, \(\Delta H\)와 \(K\) 불변)로 반응 속도를 조절하는 원리를 정리했습니다.<br>
+      ③ <strong>전기화학의 원리</strong>에서 자발적 산화·환원으로 전기를 생산하는 다니엘·리튬 이온·수소 연료 전지(염다리의 전하 중성 유지!)와 외부 전원으로 비자발적 반응을 구동하는 전기 분해(용융 \(\text{NaCl}\)·물)를 <em>"Anode=산화극, Cathode=환원극, 부호만 반전"</em> 원칙으로 통합했습니다.<br>
+      ④ <strong>지속가능한 인류</strong>에서 이 모든 원리가 해양 산성화 대응, 그린 수소 수전해, 폐배터리 재활용, CCUS 촉매 공정으로 직결됨을 확인했습니다.<br>
+      이 단원의 직관과 원리는 진로 선택 <strong>〈화학 반응의 세계〉</strong>의 엔탈피·엔트로피·깁스 자유 에너지(\(\Delta G\)), 미분 속도 법칙·아레니우스 식, 표준 환원 전위와 네른스트 식으로 곧바로 심화됩니다.
+    </div>
+  </article>
+</body>
+
+</html>

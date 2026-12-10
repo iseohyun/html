@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 튜토리얼, 수학, 사인법칙, 증명, 유도, 외접원, 원주각, SSA">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>사인법칙: 대수 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 수식 -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .graph {
+      width: 300px;
+      min-width: 40vw;
+      padding: 30px;
+      margin: 10px auto;
+      display: block;
+      border: 1px solid #eee;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    
+    <h1>사인법칙 증명</h1>
+    <h2>삼각형의 내각의 합은 180&deg;</h2>
+    <ul>
+      <li>모든 삼각형은 자신의 변과 평행한 보조선을 그을 수 있다.</li>
+      <li>&cir;은 동위각으로 같다.</li>
+      <li>&triangle;은 엇각으로 같다.</li>
+      <li><u>삼각형은 언제나 내각의 총합이 180&deg;가 된다.</u></li>
+    </ul>
+    <svg viewBox="0 100 500 350" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" class="graph">
+      <marker id="ah1" markerWidth="20" markerHeight="20" viewBox="0 0 20 10" orient="auto">
+        <path d="M0 4 L9 0 0 -4" style="fill:none; stroke:black" />
+      </marker>
+      <marker id="ah2" markerWidth="20" markerHeight="20" viewBox="0 0 20 10" orient="auto">
+        <path d="M5 4 L9 0 5 -4 M0 4 L5 0 0 -4" style="fill:none; stroke:black" />
+      </marker>
+
+      <g style="stroke: #000;fill:none">
+        <path d="M0 350 h500"></path>
+
+        <path d="M-200 750 l600 -800"></path> <!-- 3/4 -->
+        <path d="M0 750 l600 -800"></path> <!-- 3/4 -->
+        <path d="M0 400 l500 -250"></path>
+        <path d="M0 500 l500 -250"></path>
+        <path d="M130 310 l30 -40" marker-end="url(#ah1)" />
+        <path d="M330 310 l30 -40" marker-end="url(#ah1)" />
+        <path d="M200 300 l30 -15" marker-end="url(#ah2)" />
+        <path d="M400 300 l30 -15" marker-end="url(#ah2)" />
+
+        <ellipse cx="149" cy="339" rx="5" ry="5" />
+        <ellipse cx="349" cy="339" rx="5" ry="5" />
+
+        <path d="M335 320 h10 l-5 -10z" />
+        <path d="M373 227 h10 l-5 -10z" />
+
+        <path d="M284 350 a20 20 0 0 1 40 0" style="stroke:red" />
+
+        <path style="stroke-width:3px" d="M100 350 h200 l120 -160z" />
+        <!-- 420, 190 -->
+        <path d="M425 200 l10 20" marker-end="url(#ah4)"></path>
+        <path d="M430 195 l20 10" marker-end="url(#ah4)"></path>
+        <path d="M415 180 l-10 -20" marker-end="url(#ah4)"></path>
+        <path d="M410 185 l-20 -10" marker-end="url(#ah4)"></path>
+      </g>
+      <g style="font-family:'times new roman';font-size: 16.4px;font-style:italic">
+        <text x="300" y="370">180&deg;</text>
+      </g>
+    </svg>
+    <h2>외접원에서 각A는 언제나 같다.</h2>
+    <ol>
+      <li>A점은 원 위에 임의의 점이다.</li>
+      <li>삼각형 각 점에서 중심까지 선을 그으면, 반지름이 일정하므로(//), (중심이 삼각형 내부에 있을 때) 이등변삼각형 3개가 생성된다.</li>
+      <li>(위에서 내각의 합을 구한 논리로,) &cir;는 &times;2 &cir;, &triangle; 은 &times;2 &triangle; 가 된다.</li>
+      <li>즉, A가 호 BC의 같은 쪽 어느 점에 위치하든 언제나 중심각의 절반이다(중3-2 원주각 정리).</li>
+      <li>따라서, <u>A는 같은 호 위의 어느 점에 위치하든 그 크기가 항상 같다.</u> (단, 현 BC의 반대쪽 호로 넘어가면 내접사각형의 대각 성질에 의해 \(180^\circ - A\)가 된다.)</li>
+    </ol>
+    <svg viewBox="0 -15 500 510" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" class="graph">
+      <marker id="ah3" markerWidth="20" markerHeight="20" viewBox="0 0 20 10" orient="auto">
+        <path d="M0 5 L0 -5 M7 5 L7 -5 " style="fill:none; stroke:black" />
+      </marker>
+      <marker id="ah4" markerWidth="20" markerHeight="20" viewBox="0 0 20 10" orient="auto">
+        <path d="M0 4 L9 0 0 -4z" />
+      </marker>
+
+      <g style="stroke: #000;fill:none">
+        <ellipse cx="250" cy="250" rx="240" ry="240" />
+        <path d="M0 350 h500"></path>
+
+        <path d="M32 350 L250 250 468 350 M250 250 L150 32"></path>
+        <path d="M153 294 L141 300" marker-end="url(#ah3)" />
+        <path d="M347 294 L359 300" marker-end="url(#ah3)" />
+        <path d="M206 153 L200 141" marker-end="url(#ah3)" />
+        <path d="M150 32 L310 381" style="stroke-dasharray: 5;" />
+
+        <ellipse cx="152" cy="82" rx="5" ry="5" />
+        <ellipse cx="60" cy="320" rx="5" ry="5" />
+        <ellipse cx="227" cy="275" rx="5" ry="5" />
+        <ellipse cx="246" cy="282" rx="5" ry="5" />
+
+        <!-- 삼각형 -->
+        <path d="M180 86 h10 l-5 -10z" />
+        <path d="M405 315 h10 l-5 -10z" />
+        <path d="M270 278 h10 l-5 -10z" />
+        <path d="M283 292 h10 l-5 -10z" />
+
+        <path d="M140 60 A30 30 0 0 0 171 53" style="stroke:red" />
+        <path d="M232 258 A20 20 0 0 0 268 258" style="stroke:red" />
+
+        <path style="stroke-width:3px" d="M32 350 L468 350 L150 32z" />
+
+        <path d="M130 15 a250 250 0 0 0 -50 30" marker-end="url(#ah4)"></path>
+        <path d="M160 5 a250 250 0 0 1 50 -15" marker-end="url(#ah4)"></path>
+      </g>
+      <g style="font-family:'times new roman';font-size: 16.4px;font-style:italic">
+        <text x="255" y="245">2 A</text>
+        <text x="140" y="25">A</text>
+      </g>
+    </svg>
+
+    <iframe src="https://www.desmos.com/calculator/fyahj812io?embed" width="500" height="500"
+      style="border: 1px solid #ccc" frameborder=0></iframe>
+    <h2>사인법칙 (예각 · 직각 · 둔각 3가지 경우 증명)</h2>
+    <p>삼각형 \(ABC\)의 세 변의 길이를 각각 \(a = \overline{BC},\; b = \overline{CA},\; c = \overline{AB}\), 외접원의 반지름을 \(R\)이라 할 때, 각 \(A\)의 크기에 따라 다음 <strong>3가지 경우</strong>로 나누어 \(\displaystyle \frac{a}{\sin A} = 2R\)임을 완벽히 증명할 수 있습니다.</p>
+
+    <h3>경우 1. \(A\)가 예각(\(0^\circ &lt; A &lt; 90^\circ\))인 경우</h3>
+    <ol>
+      <li>어떤 삼각형이든 외접원을 그릴 수 있다.</li>
+      <li>(위 원주각 증명에 의해,) 점 \(A\)를 같은 호 위에서 움직여 빗변이 지름 \(2R\)이 되는 직각삼각형 \(\triangle A'BC\)를 만들더라도, 원주각의 크기는 \(\angle A' = \angle A\)로 일정하다.</li>
+      <li>지름에 대한 원주각은 \(90^\circ\)이므로 직각삼각형에서 \(\displaystyle \sin A = \sin A' = \frac{a}{2R}\), 즉 \(\displaystyle \frac{a}{\sin A} = 2R\)이다.</li>
+    </ol>
+    <svg viewBox="-15 0 515 500" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" class="graph">
+      <g style="stroke: #000;fill:none">
+        <ellipse cx="250" cy="250" rx="240" ry="240" />
+        <path d="M0 370 h500"></path>
+
+        <path d="M42 160 a30 30 0 0 0 26 -13" style="stroke:red" />
+
+        <path style="stroke-width:3px" d="M42 370 v-240 l415 240" />
+        <path style="stroke-width:3px;stroke:red" d="M42 370 h415
+        " />
+        <path d="M42 130 Q320 180 457 370" style="stroke-dasharray: 5;stroke:#666" />
+        <path d="M42 370 Q250 430 457 370" style="stroke-dasharray: 5;stroke:#666" />
+        <path d="M42 350 h20 v20" style="stroke:#666" />
+
+        <path d="M25 105 a250 250 0 0 1 38 -45" marker-end="url(#ah4)"></path>
+        <path d="M15 118 a250 250 0 0 0 -26 60" marker-end="url(#ah4)"></path>
+      </g>
+      <ellipse cx="250" cy="250" rx="5" ry="5" style="fill:black" />
+      <g style="font-family:'times new roman';font-size: 16.4px;font-style:italic">
+        <text x="255" y="245">O</text>
+        <text x="280" y="210">2R</text>
+        <text x="25" y="125">A</text> <!-- 42, 130 -->
+        <text x="250" y="420">a</text>
+      </g>
+    </svg>
+
+    <h3>경우 2. \(A\)가 직각(\(A = 90^\circ\))인 경우</h3>
+    <ol>
+      <li>\(\angle A = 90^\circ\)이면 원주각이 직각이므로 대변 \(BC\) 자체가 외접원의 지름이 된다. 즉, \(a = 2R\)이다.</li>
+      <li>이때 \(\sin 90^\circ = 1\)이므로 다음이 곧바로 성립한다.
+        $$\frac{a}{\sin A} = \frac{2R}{\sin 90^\circ} = \frac{2R}{1} = 2R$$
+      </li>
+    </ol>
+
+    <h3>경우 3. \(A\)가 둔각(\(90^\circ &lt; A &lt; 180^\circ\))인 경우</h3>
+    <ol>
+      <li>점 \(A\)가 현 \(BC\)의 짧은 쪽 호(열호) 위에 있어 \(\angle A\)가 둔각일 때는, 점 \(A\)를 같은 호 위에서 아무리 옮겨도 지름을 빗변으로 하는 직각삼각형을 만들 수 없다.</li>
+      <li>대신 현 \(BC\)의 <strong>반대쪽 호</strong> 위에 선분 \(BA'\)이 외접원의 지름(\(2R\))이 되도록 점 \(A'\)을 잡는다.</li>
+      <li>사각형 \(ABA'C\)는 원에 내접하므로 대각의 합이 \(180^\circ\)이다. 따라서 \(\angle A' = 180^\circ - A\) (예각)이다.</li>
+      <li>지름 \(BA'\)에 대한 원주각 \(\angle BCA' = 90^\circ\)이므로 직각삼각형 \(\triangle BA'C\)에서 \(\displaystyle \sin A' = \frac{a}{2R}\)이다.</li>
+      <li>삼각함수의 각 변환 성질 \(\sin(180^\circ - A) = \sin A\)에 의해 \(\displaystyle \sin A = \sin(180^\circ - A) = \sin A' = \frac{a}{2R}\), 즉 \(\displaystyle \frac{a}{\sin A} = 2R\)가 성립한다.</li>
+    </ol>
+    <svg viewBox="0 0 500 490" xmlns="http://www.w3.org/2000/svg" class="graph">
+      <g style="stroke:#000; fill:none;">
+        <!-- 외접원 (중심 250,250 반지름 200) -->
+        <circle cx="250" cy="250" r="200" />
+        <!-- 원래 둔각삼각형 ABC (A:181.6,437.9 / B:76.8,350 / C:423.2,350) -->
+        <path d="M181.6 437.9 L76.8 350 L423.2 350 Z" style="fill:#fff5f5; stroke:#c53030; stroke-width:2.5px;" />
+        <!-- 보조 직각삼각형 BA'C (A':423.2,150) -->
+        <path d="M76.8 350 L423.2 150 L423.2 350" style="stroke:#2b6cb0; stroke-width:2.5px; stroke-dasharray:6 4;" />
+        <!-- 현 BC = a 강조 -->
+        <path d="M76.8 350 L423.2 350" style="stroke:#c53030; stroke-width:3.5px;" />
+        <!-- 직각 표시 (C: 423.2, 350) -->
+        <path d="M405.2 350 v-18 h18" style="stroke:#2b6cb0; stroke-width:1.8px;" />
+        <!-- 각 A (둔각) 호 -->
+        <path d="M160.2 419.9 A28 28 0 0 1 207.9 428.3" style="stroke:#c53030; stroke-width:2px;" />
+        <!-- 각 A' (180°-A) 호 -->
+        <path d="M392 168 A36 36 0 0 0 423.2 186" style="stroke:#2b6cb0; stroke-width:2px;" />
+      </g>
+      <!-- 중심 O와 꼭짓점 점 -->
+      <circle cx="250" cy="250" r="4.5" style="fill:#000;" />
+      <circle cx="181.6" cy="437.9" r="4" style="fill:#c53030;" />
+      <circle cx="76.8" cy="350" r="4" style="fill:#000;" />
+      <circle cx="423.2" cy="350" r="4" style="fill:#000;" />
+      <circle cx="423.2" cy="150" r="4" style="fill:#2b6cb0;" />
+      <g style="font-family:'Times New Roman', sans-serif; font-size:18px; font-style:italic;">
+        <text x="232" y="238">O</text>
+        <text x="255" y="220" style="fill:#2b6cb0; font-weight:bold;">2R</text>
+        <text x="432" y="146" style="fill:#2b6cb0; font-weight:bold;">A'</text>
+        <text x="315" y="196" style="fill:#2b6cb0; font-size:15px;">180&deg; - A</text>
+        <text x="52" y="358">B</text>
+        <text x="434" y="358">C</text>
+        <text x="245" y="374" style="fill:#c53030; font-weight:bold;">a</text>
+        <text x="166" y="468" style="fill:#c53030; font-weight:bold;">A (둔각)</text>
+      </g>
+    </svg>
+
+    <p>같은 방법으로 각 \(B\)와 각 \(C\)에 대해서도 동일하게 성립하므로, 모든 삼각형 \(ABC\)와 외접원의 반지름 \(R\)에 대해 다음 <strong>사인법칙</strong>이 성립합니다.</p>
+    <blockquote>
+      $$\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R$$
+    </blockquote>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 사인법칙의 3가지 경우 증명과 중3-2 원주각 정리 연계</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "중3 때 배운 삼각비는 직각삼각형에서만 쓸 수 있었다. 직각이 하나도 없는 일반 예각·둔각삼각형에서도 변의 길이와 각의 사인값 사이에 일정한 비율이 존재할까?"
+          2) "외접원 위에서 꼭짓점 \(A\)를 슬라이드처럼 밀어 움직여도 변 \(BC\)의 길이와 \(\angle A\)의 크기가 모두 변하지 않는 이유는 무엇일까? (중3-2 원주각 정리!)"
+          3) "예각삼각형처럼 꼭짓점 \(A\)를 같은 호 위에서 움직이면 항상 지름을 품은 직각삼각형을 만들 수 있을까? \(\angle A = 120^\circ\)인 둔각삼각형에서도 그게 가능할까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"예각삼각형 증명 하나만 보고 '모든 삼각형에서 증명 끝!'이라고 둔각삼각형 경우를 누락함"</em>: 직관적으로 '점 \(A\)를 움직여 직각삼각형을 만든다'는 말만 기억해 둔각일 때도 같은 호 위에서 지름을 지날 수 있다고 착각. → <strong>처방</strong>: 칠판에서 둔각 \(\angle A\)를 열호(짧은 호) 위에 찍고 "아무리 열호 안에서 움직여 봐도 중심 \(O\)를 품지 못한다!"를 직접 보여준 뒤, 현 \(BC\) 너머 반대쪽 호로 점 \(A'\)를 넘기는 순간 <strong>내접사각형 대각의 합 \(180^\circ\)</strong>과 <strong>\(\sin(180^\circ - A) = \sin A\)</strong>라는 이전 단원 핵심 정리가 한 번에 맞물리는 감동을 체험시킨다.
+          ② <em>"사인법칙의 우변을 \(2R\)이 아닌 \(R\)로 암기하여 반지름을 2배로 틀림"</em>: 외접원의 반지름 \(R\)과 지름 \(2R\) 혼동은 서술형·모의고사 최다 실수. → <strong>처방</strong>: 직각삼각형의 빗변이 <strong>반지름이 아니라 지름(\(2R\))</strong>임을 그림에서 굵게 강조하고, \(A = 90^\circ\)일 때 \(\frac{a}{\sin 90^\circ} = a = \text{지름} = 2R\)로 1초 검산하는 습관을 들인다.
+          ③ <em>"내접원 반지름 \(r\)과 외접원 반지름 \(R\)을 혼동함"</em>: 삼각형 넓이 공식 \(S = \frac{1}{2}r(a+b+c)\)의 \(r\)과 사인법칙의 \(R\)을 뒤섞음. → <strong>처방</strong>: 판서 시 항상 대문자 \(R\)(외접원, 바깥쪽 큰 원)과 소문자 \(r\)(내접원, 안쪽 작은 원)을 색과 크기로 뚜렷이 구분한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 중3-2 선수 복습 3종 세트를 칠판 왼쪽 상단에 3분 정리: ① 같은 호에 대한 원주각은 모두 같다, ② 지름에 대한 원주각은 \(90^\circ\)다, ③ 원에 내접하는 사각형의 마주보는 두 각의 합은 \(180^\circ\)다 → [2단계] 위 3가지가 정확히 사인법칙의 <strong>예각 → 직각 → 둔각</strong> 증명의 3개 열쇠임을 예고하고, 칠판을 3단 분할해 세 경우를 나란히 판서 → [3단계] 마지막에 세 경우 모두 결론이 \(\frac{a}{\sin A} = 2R\)로 하나로 합쳐지는 통일성을 강조한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중2 외심(외접원) · 중3-2 원주각과 중심각, 원에 내접하는 사각형 · 수학Ⅰ \(\sin(\pi - \theta) = \sin\theta\) ↔ <strong>[수학Ⅰ 사인법칙]</strong> ↔ 수학Ⅰ 코사인법칙·삼각형의 넓이(\(S = \frac{abc}{4R}\)) ↔ 수능 도형 극한·내접/외접원 결합 고난도 문항(원 위의 현 길이 = \(2R\sin\theta\)).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          증명 자체를 수행평가나 서술형으로 출제할 때는 "예각·직각·둔각 3가지 경우를 빠짐없이 구분했는가"를 핵심 채점 요소로 명시하라. 특히 지름 \(2R\)이 등장하는 순간 원 위의 어떤 현이든 그 길이 \(a\)는 곧바로 \(2R\sin(\text{원주각})\)으로 읽힌다는 관점("<strong>현의 길이 = 지름 × 원주각의 사인</strong>")을 심어주면, 추후 수능 4점 도형 문제에서 외접원 반지름이 주어졌을 때 사인법칙을 떠올리는 속도가 압도적으로 빨라진다.
+        </li>
+      </ul>
+    </details>
+
+    <h1>사인법칙의 변형 공식</h1>
+    <p>사인법칙 \(\displaystyle \frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R\)은 문제에서 주어진 조건에 따라 다음 세 가지 형태로 자유롭게 변형하여 활용합니다.</p>
+    <table class="striped">
+      <caption>사인법칙 핵심 변형 공식과 용도</caption>
+      <thead>
+        <tr>
+          <th>변형 형태</th>
+          <th>공식</th>
+          <th>주요 활용 상황</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>변을 각으로 표현</strong></td>
+          <td>\(a = 2R\sin A,\quad b = 2R\sin B,\quad c = 2R\sin C\)</td>
+          <td>외접원 반지름 \(R\)과 각이 주어졌을 때 변의 길이 구하기</td>
+        </tr>
+        <tr>
+          <td><strong>사인을 변으로 표현</strong></td>
+          <td>\(\displaystyle \sin A = \frac{a}{2R},\quad \sin B = \frac{b}{2R},\quad \sin C = \frac{c}{2R}\)</td>
+          <td>삼각함수가 섞인 등식에서 \(\sin\)을 없애고 <strong>변의 관계식(삼각형 모양 판별)</strong>으로 바꿀 때</td>
+        </tr>
+        <tr>
+          <td><strong>변의 비 = 사인의 비</strong></td>
+          <td>\(a : b : c = \sin A : \sin B : \sin C\)</td>
+          <td>세 변의 비율이나 \(\sin A : \sin B : \sin C\)가 주어졌을 때 코사인법칙과 연계할 때</td>
+        </tr>
+      </tbody>
+    </table>
+    <blockquote>
+      $$a = 2R\sin A, \qquad \sin A = \frac{a}{2R}, \qquad a : b : c = \sin A : \sin B : \sin C$$
+    </blockquote>
+    <p><strong>보너스 연계 (삼각형의 넓이)</strong>: 삼각형 넓이 \(S = \frac{1}{2}ab\sin C\)에 \(\sin C = \frac{c}{2R}\) 또는 \(a = 2R\sin A,\; b = 2R\sin B\)를 대입하면 다음 공식도 자연스럽게 얻어집니다.</p>
+    $$S = \frac{1}{2}ab\sin C = \frac{abc}{4R} = 2R^2\sin A\sin B\sin C$$
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 사인법칙을 언제 쓰는가 &amp; 변형 공식의 치명적 오개념</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "삼각형 문제에서 어떤 조건이 주어졌을 때 머릿속에서 가장 먼저 '아, 사인법칙!'이라는 신호등이 켜져야 할까?"
+          2) "각이 2배 커지면 마주보는 변의 길이도 정확히 2배 커질까? 예를 들어 \(30^\circ, 60^\circ, 90^\circ\) 직각삼각형에서 각의 비는 \(1:2:3\)인데, 변의 길이의 비도 \(1:2:3\)일까?"
+          3) "\(a\sin A = b\sin B\) 같은 식이 주어졌을 때 '어떤 삼각형인가?'를 판별하려면 각을 남겨야 편할까, 변 \(a, b, c\)만 남기는 게 편할까?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"\(a : b : c = A : B : C\)로 착각한다"</em>: '큰 각의 대변이 길다'는 중학 기하 성질을 '비례한다'로 과잉 일반화하는 최빈 오개념. → <strong>처방</strong>: \(30^\circ - 60^\circ - 90^\circ\) 직각삼각형이라는 즉각적 반례를 제시하라! 각의 비는 \(1 : 2 : 3\)이지만 변의 비는 \(1 : \sqrt{3} : 2 = \frac{1}{2} : \frac{\sqrt{3}}{2} : 1 = \sin 30^\circ : \sin 60^\circ : \sin 90^\circ\)임을 확인시키면 완벽히 교정된다.
+          ② <em>"두 각만 주어졌는데 '마주보는 변과 각의 쌍이 안 보인다'며 막힘"</em>: 예컨대 \(a = 4,\; B = 45^\circ,\; C = 75^\circ\)일 때 \(A\)를 안 구하고 당황함. → <strong>처방</strong>: <strong>"삼각형에서 두 각을 알면 자동으로 세 각을 다 안다(\(A = 180^\circ - B - C = 60^\circ\))!"</strong>를 1순위 체크리스트로 훈련시킨다.
+          ③ <em>"삼각형 모양 판별 문제에서 \(a\sin A = b\sin B \implies a^2 = b^2\)을 얻고 '정삼각형' 또는 '\(a = \pm b\)'를 적음"</em>: 변의 길이는 양수(\(a &gt; 0, b &gt; 0\))임을 놓치거나 이등변삼각형의 '어느 두 변이 같은지'를 생략해 서술형 감점. → <strong>처방</strong>: 답안 작성 시 항상 <strong>"\(a = b\)인 이등변삼각형"</strong> 또는 <strong>"\(\angle C = 90^\circ\)인 직각삼각형"</strong>처럼 구체적 변·각을 명시하는 답안 포맷을 정착시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 칠판에 <strong>"사인법칙 발동 신호등 3가지"</strong>를 박스로 정리: ① <strong>한 변과 그 대각(마주보는 한 쌍)</strong>이 동시에 보일 때, ② <strong>두 각과 한 변(ASA/AAS)</strong>이 주어질 때, ③ 문제 지문에 <strong>'외접원' 또는 '반지름 \(R\)'</strong>이라는 단어가 등장할 때 → [2단계] "사인법칙은 <strong>변의 세계(\(a,b,c\))와 각의 세계(\(\sin A, \sin B, \sin C\))를 연결하는 환율(\(2R\))</strong>"이라는 비유로 변형 공식 3종을 한꺼번에 유도 → [3단계] 특히 모양 판별 문제에서는 \(\sin A \to \frac{a}{2R}\)로 치환하면 양변의 \(2R\)이 깔끔히 약분되면서 오직 변의 다항식만 남는다는 핵심 테크닉을 시연한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중1 비례식 · 중2 삼각형 변과 각의 대소 관계 ↔ <strong>[수학Ⅰ 사인법칙 변형]</strong> ↔ 수학Ⅰ 코사인법칙(비율 \(a:b:c = \sin A:\sin B:\sin C\)에서 \(a=3k, b=5k, c=7k\)로 두고 코사인법칙에 대입해 최대각 구하기 — 수능 최빈출 결합 유형!).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          공식 3가지를 별개 공식처럼 암기시키지 말고, 모두 \(\frac{a}{\sin A} = 2R\) 한 줄의 등식 변형임을 강조하라. 단원 평가에서는 단순 수치 대입(예: \(R\) 구하기)과 함께 <strong>\(a:b:c = \sin A:\sin B:\sin C\)를 코사인법칙으로 연결하는 2단계 융합 문항</strong>을 넣어 두 법칙의 유기적 관계를 체득하게 하라.
+        </li>
+      </ul>
+    </details>
+
+    <h1>대표 적용 예제와 SSA 모호한 경우</h1>
+
+    <h2>예제 1. 한 변과 대각으로 외접원 반지름과 다른 변 구하기 (기본)</h2>
+    <p><strong>문제</strong>: \(\triangle ABC\)에서 \(a = 6,\; A = 30^\circ,\; B = 45^\circ\)일 때, 외접원의 반지름 \(R\)과 변 \(b\)의 길이를 구하시오.</p>
+    <p><strong>풀이</strong>: 마주보는 한 쌍(\(a, A\))이 주어졌으므로 사인법칙을 적용합니다.</p>
+    $$2R = \frac{a}{\sin A} = \frac{6}{\sin 30^\circ} = \frac{6}{\frac{1}{2}} = 12 \implies R = 6$$
+    $$b = 2R\sin B = 12 \times \sin 45^\circ = 12 \times \frac{\sqrt{2}}{2} = 6\sqrt{2}$$
+
+    <h2>예제 2. 사인법칙 변형으로 삼각형의 모양 판별하기</h2>
+    <p><strong>문제</strong>: \(\triangle ABC\)에서 등식 \(a\sin A + b\sin B = c\sin C\)가 성립할 때, 이 삼각형은 어떤 삼각형인지 말하시오.</p>
+    <p><strong>풀이</strong>: 외접원의 반지름을 \(R\)이라 하고 \(\sin A = \frac{a}{2R},\; \sin B = \frac{b}{2R},\; \sin C = \frac{c}{2R}\)을 대입합니다.</p>
+    $$a \cdot \frac{a}{2R} + b \cdot \frac{b}{2R} = c \cdot \frac{c}{2R} \implies a^2 + b^2 = c^2$$
+    <p>따라서 \(\angle C = 90^\circ\)인 직각삼각형(또는 빗변의 길이가 \(c\)인 직각삼각형)입니다.</p>
+
+    <h2>예제 3. SSA 조건에서 두 삼각형이 존재하는 '모호한 경우' (심화 · 주의!)</h2>
+    <p><strong>문제</strong>: \(\triangle ABC\)에서 \(a = 2,\; b = 2\sqrt{3},\; A = 30^\circ\)일 때, 각 \(B\)의 크기와 변 \(c\)의 길이를 모두 구하시오.</p>
+    <p><strong>풀이</strong>: 사인법칙 \(\displaystyle \frac{a}{\sin A} = \frac{b}{\sin B}\)에 대입하면,</p>
+    $$\sin B = \frac{b\sin A}{a} = \frac{2\sqrt{3} \times \frac{1}{2}}{2} = \frac{\sqrt{3}}{2}$$
+    <p>삼각형의 내각은 \(0^\circ &lt; B &lt; 180^\circ\)이므로 \(\sin B = \frac{\sqrt{3}}{2}\)를 만족하는 각은 <strong>\(B = 60^\circ\)와 \(B = 120^\circ\) 두 가지</strong>입니다. 두 경우 모두 \(A + B &lt; 180^\circ\)인지 반드시 검산해야 합니다.</p>
+    <ul>
+      <li><strong>(i) \(B = 60^\circ\)일 때</strong>: \(A + B = 90^\circ &lt; 180^\circ\) (가능) \(\implies C = 90^\circ\), \(c = 2R\sin 90^\circ = 4 \times 1 = 4\).</li>
+      <li><strong>(ii) \(B = 120^\circ\)일 때</strong>: \(A + B = 150^\circ &lt; 180^\circ\) (가능) \(\implies C = 30^\circ\), \(c = 2R\sin 30^\circ = 4 \times \frac{1}{2} = 2\) (이등변삼각형).</li>
+    </ul>
+    <p>이처럼 두 변 \(a, b\)와 그 끼인각이 아닌 각 \(A\)가 주어진 <strong>SSA 조건</strong>에서, \(A\)가 예각이고 <strong>\(b\sin A &lt; a &lt; b\)</strong> (높이 \(h = \sqrt{3} &lt; 2 &lt; 2\sqrt{3}\))이면 컴퍼스로 반지름 \(a\)인 호를 그렸을 때 밑변 반직선과 <strong>두 점 \(B_1, B_2\)에서 만나므로 조건을 만족하는 삼각형이 2개 존재</strong>합니다.</p>
+    <svg viewBox="0 0 500 365" xmlns="http://www.w3.org/2000/svg" class="graph">
+      <g style="stroke:#000; fill:none;">
+        <!-- 밑변 반직선 -->
+        <path d="M40 300 H470" style="stroke:#666; stroke-width:1.5px;" />
+        <!-- 컴퍼스 호 (중심 C: 324.9, 135.5 / 반지름 a=190) -->
+        <path d="M202.8 281 A190 190 0 0 0 447 281" style="stroke:#888; stroke-width:1.8px; stroke-dasharray:5 4;" />
+        <!-- 높이 h = b sin A (수선) -->
+        <path d="M324.9 135.5 V300" style="stroke:#999; stroke-width:1.5px; stroke-dasharray:4 4;" />
+        <path d="M324.9 286 h14 v14" style="stroke:#999; stroke-width:1.3px;" />
+        <!-- 고정 변 b = AC -->
+        <path d="M40 300 L324.9 135.5" style="stroke:#000; stroke-width:3px;" />
+        <!-- 삼각형 1 (둔각 B1 = 120°) -->
+        <path d="M324.9 135.5 L229.8 300" style="stroke:#c53030; stroke-width:2.8px;" />
+        <path d="M40 300 L229.8 300" style="stroke:#c53030; stroke-width:2.8px;" />
+        <!-- 삼각형 2 (예각 B2 = 60°) -->
+        <path d="M324.9 135.5 L420 300" style="stroke:#2b6cb0; stroke-width:2.8px;" />
+        <path d="M229.8 300 L420 300" style="stroke:#2b6cb0; stroke-width:2.5px; stroke-dasharray:6 3;" />
+        <!-- 각 A = 30° 호 -->
+        <path d="M88 300 A48 48 0 0 0 81.6 276" style="stroke:#000; stroke-width:1.8px;" />
+      </g>
+      <circle cx="40" cy="300" r="4" style="fill:#000;" />
+      <circle cx="324.9" cy="135.5" r="4" style="fill:#000;" />
+      <circle cx="229.8" cy="300" r="4.5" style="fill:#c53030;" />
+      <circle cx="420" cy="300" r="4.5" style="fill:#2b6cb0;" />
+      <g style="font-family:'Times New Roman', sans-serif; font-size:17px; font-style:italic;">
+        <text x="20" y="316">A</text>
+        <text x="94" y="292" style="font-size:15px;">30&deg;</text>
+        <text x="142" y="202">b = 2&#8730;3</text>
+        <text x="320" y="122">C</text>
+        <text x="332" y="236" style="fill:#666; font-size:15px;">h = &#8730;3</text>
+        <text x="238" y="218" style="fill:#c53030; font-weight:bold;">a = 2</text>
+        <text x="382" y="218" style="fill:#2b6cb0; font-weight:bold;">a = 2</text>
+        <text x="190" y="330" style="fill:#c53030; font-weight:bold; font-style:normal; font-size:15px;">B&#8321; (120&deg;)</text>
+        <text x="394" y="330" style="fill:#2b6cb0; font-weight:bold; font-style:normal; font-size:15px;">B&#8322; (60&deg;)</text>
+      </g>
+    </svg>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · SSA 모호한 경우(Ambiguous Case) 지도와 평가 주의점</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          1) "중1 때 배운 삼각형 합동 조건은 SSS, SAS, ASA 세 가지뿐이었다. 왜 '두 변과 끼인각이 아닌 한 각(SSA)'은 합동 조건이 되지 못했을까?"
+          2) "사인법칙으로 \(\sin B = \frac{\sqrt{3}}{2}\)를 얻었을 때, 삼각형의 한 내각 \(B\)는 \(60^\circ\)뿐일까, 아니면 \(120^\circ\)도 후보가 될 수 있을까?"
+          3) "꼭짓점 \(C\)에 길이가 \(a\)인 실(추)을 매달아 바닥 반직선 쪽으로 흔들었을 때, 바닥과 몇 번 부딪힐 수 있을까? (0번, 1번, 2번!)"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <em>"\(\sin B = \frac{\sqrt{3}}{2}\)를 보자마자 반사적으로 \(B = 60^\circ\) 하나만 적고 끝낸다"</em>: 중3 삼각비(예각 전용) 습관 때문에 둔각 해 \(180^\circ - B\)를 원천적으로 잊어버리는 대표적 함정. → <strong>처방</strong>: 사인법칙으로 <strong>각을 역추적(\(\sin B = k\))</strong>할 때는 무조건 <strong>"예각 후보 \(\theta\)와 둔각 후보 \(180^\circ - \theta\) 두 개를 먼저 다 적어 놓고, \(A + B &lt; 180^\circ\) 탈락 심사를 거친다"</strong>는 2단계 검문 절차를 습관화한다.
+          ② <em>"두 후보를 다 적었는데 \(A + (180^\circ - \theta) \ge 180^\circ\)인 불가능한 둔각 해까지 답에 포함시킴"</em>: 예컨대 \(A = 60^\circ,\; \sin B = \frac{1}{2}\)이면 \(B = 30^\circ\)만 가능하고 \(B = 150^\circ\)는 \(A + B = 210^\circ &gt; 180^\circ\)이므로 불가(또는 \(a &gt; b\)이면 \(A &gt; B\)여야 하므로 \(B\)가 둔각 불가). → <strong>처방</strong>: 검산 규칙을 두 가지로 병행시킨다: (가) 내각의 합 확인(\(A + B &lt; 180^\circ\)), (나) 대변-대각 크기 일치 확인(긴 변 마주보는 각이 더 커야 함: \(a &gt; b \implies A &gt; B\)).
+          ③ <em>"\(\sin B &gt; 1\)이 나왔는데 계산 실수라고만 생각하고 '삼각형이 존재하지 않는다'는 기하적 의미를 놓침"</em>: \(a &lt; b\sin A\)일 때 밑변에 닿지 않는 상황. → <strong>처방</strong>: 컴퍼스 호가 바닥에 닿지 않는 그림을 보여주며 \(\sin B &gt; 1\)은 곧 '삼각형 구성 불가(\(0\)개)'의 대수적 신호임을 연결한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          [1단계] 칠판에 각 \(A\)와 고정된 막대 \(AC = b\)를 그린 뒤, 점 \(C\)에 매달린 <strong>"길이 \(a\)짜리 진자(시계추)"</strong>가 좌우로 스윙하는 장면을 연출 → [2단계] 진자 길이 \(a\)를 점점 늘려가며 바닥 반직선과의 교점 개수를 4단계 표로 정리:
+          ① \(a &lt; b\sin A\) (추 길이가 높이보다 짧음 → <strong>0개</strong>),
+          ② \(a = b\sin A\) (딱 수직으로 닿음 → <strong>직각삼각형 1개</strong>),
+          ③ \(b\sin A &lt; a &lt; b\) (좌우 두 지점에서 바닥과 충돌 → <strong>둔각·예각 삼각형 2개, SSA 모호한 경우!</strong>),
+          ④ \(a \ge b\) (왼쪽 교점이 점 \(A\) 뒤로 넘어가 버림 → <strong>1개</strong>) → [3단계] 이 4가지 분류를 방금 푼 예제 3(\(h=\sqrt{3} &lt; a=2 &lt; b=2\sqrt{3}\))의 대수적 해 2개(\(B=60^\circ, 120^\circ\))와 1:1 매칭한다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중1-2 삼각형의 작도와 합동 조건(SSS·SAS·ASA에 왜 SSA가 빠졌는가!) ↔ <strong>[수학Ⅰ 사인법칙과 SSA 모호한 경우]</strong> ↔ 수학Ⅰ 코사인법칙(SSA를 \(a^2 = b^2 + c^2 - 2bc\cos A\)라는 \(c\)에 대한 이차방정식으로 풀면 양의 실근이 0개·1개·2개 나오는 이유와 완벽히 동치!).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          내신 서술형이나 모의고사에서 SSA 조건으로 각 또는 변의 길이를 물을 때 "가능한 값을 모두 구하시오" 또는 "예각삼각형 \(ABC\)에서"라는 단서 유무를 학생이 반드시 밑줄 긋고 읽도록 훈련하라. 상위권 학생에게는 같은 예제 3을 코사인법칙 \(2^2 = (2\sqrt{3})^2 + c^2 - 2(2\sqrt{3})c\cos 30^\circ \iff c^2 - 6c + 8 = 0 \implies c = 2 \text{ 또는 } 4\)로 풀어보게 하면, 사인법칙의 두 각(\(120^\circ, 60^\circ\))과 코사인법칙 이차방정식의 두 근(\(c=2, 4\))이 정확히 같은 현상의 양면임을 깨닫는 최고의 심화 경험이 된다.
+        </li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

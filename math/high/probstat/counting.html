@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="확률과 통계, 경우의 수, 중복순열, 같은 것이 있는 순열, 최단경로, 중복조합, Stars and Bars, 이항정리, 파스칼의 삼각형, 하키스틱 성질, 이항계수의 성질, 원순열 삭제, 2022 개정 교육과정, 2028 수능, iseohyun">
+  <meta keywords="확률과 통계, 경우의 수, 중복순열, 중복조합, 이항정리, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>1. 경우의 수: 확률과 통계 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .badge-del {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.8em;
+      font-weight: 700;
+      border: 1px solid rgba(197, 48, 48, 0.45);
+      background-color: rgba(197, 48, 48, 0.12);
+      color: #c53030;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .badge-core {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.8em;
+      font-weight: 700;
+      border: 1px solid rgba(43, 108, 176, 0.45);
+      background-color: rgba(43, 108, 176, 0.12);
+      color: #2b6cb0;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .badge-del {
+      color: #fc8181;
+      border-color: rgba(252, 129, 129, 0.45);
+      background-color: rgba(252, 129, 129, 0.14);
+    }
+
+    :root:is([data-skin="dark"], [data-skin="navy"]) .badge-core {
+      color: #90cdf4;
+      border-color: rgba(144, 205, 244, 0.45);
+      background-color: rgba(144, 205, 244, 0.14);
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 일반 선택 · 확률과 통계 · 1. 경우의 수</span>
+      <ul>
+        <li><strong>2028학년도 수능 출제 범위</strong>: <span class="badge-core">수능 공통</span> 2028 대입 개편으로 선택과목이 폐지되면서 <strong>확률과 통계</strong>는 <strong>대수 · 미적분Ⅰ</strong>과 함께 모든 수험생이 응시하는 <strong>수학 영역 공통 출제 과목</strong>으로 편성되었습니다.</li>
+        <li><strong>성취기준</strong>: <var>12확통01-01</var> 중복순열 · 같은 것이 있는 순열 &nbsp;|&nbsp; <var>12확통01-02</var> 중복조합 &nbsp;|&nbsp; <var>12확통01-03</var> 이항정리</li>
+        <li><strong>2022 개정 핵심 개편 포인트</strong>: <span class="badge-del">원순열 삭제</span> 2015 개정 교육과정까지 다루었던 <strong>원순열(원탁 배열 · 다각형 탁자 · 입체도형 색칠 · 염주순열)</strong>이 공식적으로 삭제되었습니다. <em>(세부 배경 및 기존 기출 문항 취급법은 아래 안내 박스와 교사 노트를 참고하세요.)</em></li>
+        <li><strong>선수 단원 연계</strong>: 중2 경우의 수(합의 법칙 · 곱의 법칙), 고1 <strong>공통수학1</strong> 경우의 수(순열 \({}_n\mathrm{P}_r\), 조합 \({}_n\mathrm{C}_r\), 다항식의 전개), 고1 <strong>공통수학2</strong> 집합(부분집합의 개수 \(2^n\), 포함-배제 원리) 및 함수(함수의 정의 · 일대일함수).</li>
+      </ul>
+    </div>
+
+    <p>
+      고1 <strong>공통수학1</strong>에서는 서로 다른 대상을 <em>중복 없이</em> 고르거나 줄 세우는 <strong>순열(\({}_n\mathrm{P}_r\))</strong>과 <strong>조합(\({}_n\mathrm{C}_r\))</strong>을 배웠습니다.
+      이제 <strong>확률과 통계</strong>의 첫 번째 대단원 <strong>1. 경우의 수</strong>에서는 그 지평을 두 방향으로 확장합니다.
+      첫째, <strong>중복을 허용하거나 똑같은 원소가 섞여 있는 상황</strong>(중복순열 \({}_n\Pi_r\), 같은 것이 있는 순열, 중복조합 \({}_n\mathrm{H}_r\))을 체계적으로 분류하고,
+      둘째, 조합의 수 \({}_n\mathrm{C}_r\)이 다항식 전개 \((a+b)^n\)의 계수로 그대로 등장하는 <strong>이항정리</strong>와 파스칼의 삼각형 · 이항계수의 항등식을 탐구합니다.
+    </p>
+    <p>
+      이 단원은 단순한 계산 공식 암기장이 아닙니다. 모든 문제는 결국 <strong>① 순서가 중요한가?</strong>와 <strong>② 중복을 허용하는가?</strong>라는 두 개의 질문으로 4대 계수법(\({}_n\mathrm{P}_r,\; {}_n\Pi_r,\; {}_n\mathrm{C}_r,\; {}_n\mathrm{H}_r\)) 중 하나에 정확히 안착시키며,
+      여기서 다진 <strong>일대일 대응(동형 번역)</strong> 사고력은 곧바로 2단원 <strong>확률(수학적 확률 · 독립시행의 확률)</strong>과 3단원 <strong>통계(이항분포 \(B(n, p)\))</strong>의 심장부가 됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 확률과 통계 · 1. 경우의 수 전체 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 모델</th>
+          <th>2022 개편 및 유의사항</th>
+          <th>후속 단원 직결 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 여러 가지 순열</strong></td>
+          <td><var>12확통01-01</var></td>
+          <td>중복순열 \({}_n\Pi_r = n^r\) (주체 \(r\) vs 선택지 \(n\)), 같은 것이 있는 순열 \(\frac{n!}{p!q!\cdots r!}\), 순서 고정 치환, 격자 최단경로(장애물 · 합의 법칙)</td>
+          <td><strong>원순열 공식 삭제!</strong><br>(원탁 · 다각형 탁자 · 입체 색칠 · 염주순열 제외)</td>
+          <td>표본공간 크기(\(n^r\)), 독립시행의 확률, 조건부확률</td>
+        </tr>
+        <tr>
+          <td><strong>2. 중복조합</strong></td>
+          <td><var>12확통01-02</var></td>
+          <td>\({}_n\mathrm{H}_r = {}_{n+r-1}\mathrm{C}_r\) (Stars &amp; Bars 증명), 4대 동형 모델(방정식 정수해 · 하한/상한 · 단조증가 함수 · 다항식 항 개수), 4대 계수법 2×2 매트릭스</td>
+          <td>실생활 · 방정식 · 함수 동형 모델링이 수능 고난도 핵심!</td>
+          <td>확률의 근원사건 주의(중복조합 결과는 등확률이 아님!), 확률질량함수</td>
+        </tr>
+        <tr>
+          <td><strong>3. 이항정리</strong></td>
+          <td><var>12확통01-03</var></td>
+          <td>\((a+b)^n\) 일반항 \({}_n\mathrm{C}_r a^{n-r} b^r\), 다항정리 맛보기, 파스칼의 삼각형 · 하키스틱 성질, 이항계수 4종 성질 · 미분 변형 · 반데르몽드 항등식</td>
+          <td>복잡한 다항정리(3항 이상) 및 허수 \(i\) 대입 문항은 평가 배제</td>
+          <td>독립시행 확률합 \((p+q)^n = 1\), 이항분포 \(B(n,p)\)의 기댓값 \(E(X)=np\) 유도!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 여러 가지 순열 -->
+    <!-- ===================================================================== -->
+    <h1>여러 가지 순열: 중복순열과 같은 것이 있는 순열</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12확통01-01</var></span>
+      <ul>
+        <li><strong>성취기준 <var>12확통01-01</var></strong>: 중복순열, 같은 것이 있는 순열을 이해하고, 그 순열의 수를 구하는 방법을 설명할 수 있다.</li>
+        <li><strong>합의 법칙과 곱의 법칙 (중2 · 공통수학1)</strong>: 두 사건이 동시에 일어나지 않으면 더하고(분류), 잇달아(독립적으로) 일어나면 곱한다(단계).</li>
+        <li><strong>순열과 조합 (공통수학1)</strong>: 서로 다른 \(n\)개에서 중복 없이 \(r\)개를 뽑아 줄 세우면 \({}_n\mathrm{P}_r = \frac{n!}{(n-r)!}\), 순서 없이 뽑기만 하면 \({}_n\mathrm{C}_r = \frac{n!}{r!(n-r)!}\).</li>
+        <li><strong>2022 개정 확인</strong>: 2015 개정 교육과정에서 이 단원의 첫 소단원이었던 <strong>원순열은 전면 삭제</strong>되었습니다.</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>2022 개정 교육과정 핵심 변화 · '원순열(Circular Permutation)' 공식 삭제와 기존 기출 문항 취급법</strong>
+      <p>
+        2015 개정 교육과정까지는 <code>[12확통01-01]</code>에 <em>"원순열, 중복순열, 같은 것이 있는 순열"</em>이 모두 포함되어 있었으나, <strong>2022 개정 교육과정에서는 '원순열'이 전면 삭제</strong>되었습니다.
+      </p>
+      <ul>
+        <li><strong>삭제 배경</strong>: 원순열의 본래 아이디어(회전하여 일치하는 것을 하나로 보아 \(\frac{n!}{n} = (n-1)!\)로 나누기) 자체는 단순하지만, 실제 내신·수능 기출에서는 정삼각형·정사각형·직사각형 탁자 앉히기, 정다면체(정사면체·정육면체) 면 색칠하기, 동심원 회전 영역 분할 등 <strong>과도한 도형 대칭성 기교 문제</strong>로 변질되어 학습 부담이 컸기 때문입니다.</li>
+        <li><strong>2028 수능 및 현행 내신 학습 전략</strong>:
+          <ul>
+            <li><strong>과감히 건너뛸 기존 기출</strong>: 원탁에 둘러앉기, 다각형 탁자 배열, 회전판·정다면체 색칠하기, 염주순열(뒤집기 포함) 문항은 현행 교육과정 범위 밖이므로 공식 암기나 반복 풀이를 할 필요가 없습니다.</li>
+            <li><strong>살려 두어야 할 사고 습관</strong>: 원순열 기출 중에서도 <em>'특정 두 사람이 이웃한다 / 이웃하지 않는다'</em>, <em>'여사건으로 뺀다'</em>, <em>'구별을 없애기 위해 대칭 횟수로 나눈다'</em>라는 사고 원리 자체는 <strong>같은 것이 있는 순열</strong>과 <strong>순열·조합</strong> 문제에서 그대로 통용됩니다.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h2>중복순열 (\({}_n\Pi_r = n^r\)) — 누가 선택 주체(\(r\))이고 누가 선택지(\(n\))인가?</h2>
+
+    <p>
+      고1 순열 \({}_n\mathrm{P}_r\)에서는 한 번 고른 대상을 다시 고를 수 없었습니다.
+      그런데 현관문 4자리 비밀번호, 모스 부호 신호, 시험지 OMR 객관식 답안 작성, 그리고 일반 함수의 대응에서는 <strong>이미 고른 것을 몇 번이든 또 골라도(중복 허용)</strong> 되며, <strong>어느 자리에 무엇을 놓았는지(순서)</strong>가 중요합니다. 이것이 바로 <strong>중복순열(Permutation with Repetition)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>중복순열의 정의와 공식</strong>
+      서로 다른 \(n\)개에서 <strong>중복을 허락</strong>하여 \(r\)개를 택해 <strong>일렬로 나열</strong>하는 경우의 수를 <strong>중복순열의 수</strong>라 하고, 기호로 \({}_n\Pi_r\)로 나타낸다.
+      $$ {}_n\Pi_r = \underbrace{n \times n \times n \times \cdots \times n}_{r\text{개}} = n^r $$
+      <ul>
+        <li>기호 \(\Pi\)(파이, Pi)는 곱을 뜻하는 영어 <em>Product</em>의 첫 글자 <code>P</code>에 해당하는 그리스 대문자이다.</li>
+        <li>일반 순열 \({}_n\mathrm{P}_r\)은 반드시 \(n \ge r\)이어야 하지만, 중복순열 \({}_n\Pi_r\)은 같은 것을 여러 번 뽑을 수 있으므로 <strong>\(n &lt; r\)인 경우에도 얼마든지 성립</strong>한다! (예: \({}_2\Pi_5 = 2^5 = 32\))</li>
+      </ul>
+    </div>
+
+    <h3>절대 틀리지 않는 판별 원칙 — 밑(\(n\))과 지수(\(r\)) 구분법!</h3>
+    <p>
+      중복순열 공식 \(n^r\) 자체는 초등학생도 계산할 만큼 쉽습니다. 그럼에도 시험장에서 학생의 절반이 무너지는 지점은 단 하나, <strong>"\(3^4\)인가, \(4^3\)인가?"</strong> 즉 밑(\(n\))과 지수(\(r\))를 거꾸로 적는 실수입니다.
+      이 혼동을 100% 차단하는 절대 법칙은 <strong>'선택 주체(행동하는 쪽)'와 '선택지(고름을 당하는 쪽)'를 구분하는 것</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>\(n^r\) vs \(r^n\) 절대 판별 공식 (화살 쏘기 원칙)</strong>
+      $$ (\text{중복순열의 수}) = (\text{선택지의 개수 } n)^{(\text{선택 주체의 개수 } r)} $$
+      <ul>
+        <li><strong>선택 주체(\(r\), 지수)</strong>: 스스로 행동하여 <strong>반드시 딱 1개의 결과를 선택해야 하는 대상</strong> (화살을 쏘는 정의역 원소, 발송되는 편지, 투표하는 유권자, 각 자릿수 칸). <em>한 주체가 동시에 두 곳을 선택할 수 없다!</em></li>
+        <li><strong>선택지(\(n\), 밑)</strong>: 여러 주체로부터 <strong>중복해서 선택받아도 되고, 아예 선택받지 못해도(0번) 되는 대상</strong> (화살을 맞는 공역 원소, 우체통, 입후보자, 사용 가능한 숫자/신호).</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 310" width="720" height="310" role="img" aria-label="중복순열 함수 화살표 모델과 우체통 편지 주체 대 선택지 판별 도해">
+        <rect x="0" y="0" width="720" height="310" rx="8" fill="#ffffff" />
+        <text x="20" y="28" font-size="14" font-weight="700" fill="#1e293b">중복순열 핵심 직관: (선택지 n)^(선택 주체 r) — 함수 화살표 모델과 우체통 판별법</text>
+
+        <!-- Left panel: Function arrow model f: X -> Y -->
+        <rect x="16" y="44" width="350" height="250" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="191" y="66" font-size="13" font-weight="700" text-anchor="middle" fill="#1e4e8c">모델 A · 함수 f : X → Y 의 개수 = 4³ = 64</text>
+
+        <!-- Domain X oval -->
+        <ellipse cx="95" cy="162" rx="46" ry="74" fill="#eff6ff" stroke="#2b6cb0" stroke-width="2" />
+        <text x="95" y="106" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">X (주체 r=3)</text>
+        <circle cx="95" cy="134" r="14" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6" />
+        <text x="95" y="139" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">1</text>
+        <circle cx="95" cy="172" r="14" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6" />
+        <text x="95" y="177" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">2</text>
+        <circle cx="95" cy="210" r="14" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6" />
+        <text x="95" y="215" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">3</text>
+
+        <!-- Codomain Y oval -->
+        <ellipse cx="285" cy="162" rx="52" ry="82" fill="#f0fdf4" stroke="#2f855a" stroke-width="2" />
+        <text x="285" y="98" font-size="12" font-weight="700" text-anchor="middle" fill="#276749">Y (선택지 n=4)</text>
+        <circle cx="285" cy="122" r="13" fill="#ffffff" stroke="#2f855a" stroke-width="1.6" />
+        <text x="285" y="127" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">a</text>
+        <circle cx="285" cy="154" r="13" fill="#ffffff" stroke="#2f855a" stroke-width="1.6" />
+        <text x="285" y="159" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">b</text>
+        <circle cx="285" cy="186" r="13" fill="#ffffff" stroke="#2f855a" stroke-width="1.6" />
+        <text x="285" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">c</text>
+        <circle cx="285" cy="218" r="13" fill="#ffffff" stroke="#2f855a" stroke-width="1.6" />
+        <text x="285" y="223" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">d</text>
+
+        <!-- Arrows showing overlap allowed (1->b, 2->b, 3->d) and unused allowed (a, c unused) -->
+        <defs>
+          <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0" />
+          </marker>
+          <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030" />
+          </marker>
+        </defs>
+        <line x1="110" y1="136" x2="268" y2="152" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arrBlue)" />
+        <line x1="110" y1="171" x2="268" y2="156" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arrBlue)" />
+        <line x1="110" y1="211" x2="268" y2="217" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arrBlue)" />
+        <text x="190" y="138" font-size="11" font-weight="700" text-anchor="middle" fill="#2b6cb0">각 원소 4가지 선택</text>
+        <text x="190" y="196" font-size="11" text-anchor="middle" fill="#276749">중복 도착 OK · 미선택 OK</text>
+
+        <rect x="30" y="252" width="322" height="32" rx="5" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1" />
+        <text x="191" y="272" font-size="12" text-anchor="middle" fill="#1e3a8a">
+          <tspan font-weight="700">4 × 4 × 4 = 4³ = ₄Π₃</tspan> (화살을 쏘는 원소 개수가 지수!)
+        </text>
+
+        <!-- Right panel: Letters & Mailboxes O vs X -->
+        <rect x="380" y="44" width="324" height="250" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="542" y="66" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">모델 B · 편지 3통 → 우체통 2개 (2³ vs 3²)</text>
+
+        <!-- Correct case (Top half) -->
+        <rect x="394" y="78" width="296" height="96" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+        <text x="406" y="96" font-size="12" font-weight="700" fill="#166534">O 올바른 해석: 편지(주체 r=3)가 우체통(n=2)을 선택</text>
+
+        <rect x="408" y="106" width="44" height="18" rx="3" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.3" />
+        <text x="430" y="119" font-size="11" text-anchor="middle" fill="#1e293b">편지1</text>
+        <rect x="408" y="128" width="44" height="18" rx="3" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.3" />
+        <text x="430" y="141" font-size="11" text-anchor="middle" fill="#1e293b">편지2</text>
+        <rect x="408" y="150" width="44" height="18" rx="3" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.3" />
+        <text x="430" y="163" font-size="11" text-anchor="middle" fill="#1e293b">편지3</text>
+
+        <rect x="526" y="110" width="52" height="24" rx="4" fill="#dbeafe" stroke="#2b6cb0" stroke-width="1.5" />
+        <text x="552" y="126" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">우체통A</text>
+        <rect x="526" y="142" width="52" height="24" rx="4" fill="#dbeafe" stroke="#2b6cb0" stroke-width="1.5" />
+        <text x="552" y="158" font-size="11" font-weight="700" text-anchor="middle" fill="#1e4e8c">우체통B</text>
+
+        <line x1="454" y1="115" x2="522" y2="120" stroke="#2b6cb0" stroke-width="1.7" marker-end="url(#arrBlue)" />
+        <line x1="454" y1="137" x2="522" y2="124" stroke="#2b6cb0" stroke-width="1.7" marker-end="url(#arrBlue)" />
+        <line x1="454" y1="159" x2="522" y2="154" stroke="#2b6cb0" stroke-width="1.7" marker-end="url(#arrBlue)" />
+
+        <text x="636" y="132" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">2 × 2 × 2</text>
+        <text x="636" y="152" font-size="14" font-weight="700" text-anchor="middle" fill="#166534">= 2³ = 8</text>
+
+        <!-- Wrong case (Bottom half) -->
+        <rect x="394" y="184" width="296" height="98" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3" />
+        <text x="406" y="202" font-size="12" font-weight="700" fill="#991b1b">X 최다 오답 (3²=9): 우체통이 편지를 고르면 모순!</text>
+
+        <rect x="408" y="216" width="52" height="24" rx="4" fill="#fee2e2" stroke="#c53030" stroke-width="1.5" />
+        <text x="434" y="232" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">우체통A</text>
+        <rect x="408" y="248" width="52" height="24" rx="4" fill="#fee2e2" stroke="#c53030" stroke-width="1.5" />
+        <text x="434" y="264" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">우체통B</text>
+
+        <rect x="526" y="216" width="44" height="18" rx="3" fill="#ffffff" stroke="#c53030" stroke-width="1.3" />
+        <text x="548" y="229" font-size="11" text-anchor="middle" fill="#1e293b">편지1</text>
+        <rect x="526" y="238" width="44" height="18" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,2" />
+        <text x="548" y="251" font-size="11" text-anchor="middle" fill="#64748b">편지2?</text>
+        <rect x="526" y="260" width="44" height="18" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,2" />
+        <text x="548" y="273" font-size="11" text-anchor="middle" fill="#64748b">편지3?</text>
+
+        <line x1="462" y1="228" x2="522" y2="225" stroke="#c53030" stroke-width="1.8" marker-end="url(#arrRed)" />
+        <line x1="462" y1="258" x2="522" y2="228" stroke="#c53030" stroke-width="1.8" marker-end="url(#arrRed)" />
+
+        <text x="634" y="232" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">편지1이 두 곳에</text>
+        <text x="634" y="248" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">동시 투함(분신술)!</text>
+        <text x="634" y="266" font-size="11" text-anchor="middle" fill="#7f1d1d">편지2·3은 미발송!</text>
+      </svg>
+      <div class="caption">중복순열의 본질은 정의역(선택 주체 r)에서 공역(선택지 n)으로 쏘는 함수의 개수 n^r이다. '같은 대상이 두 곳에 동시에 들어갈 수 없는 쪽'이 반드시 지수(r) 자리에 간다!</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>중복순열 대표 4대 실생활 · 수학 모델 주체(\(r\)) vs 선택지(\(n\)) 대조표</caption>
+      <thead>
+        <tr>
+          <th>상황 모델</th>
+          <th>선택 주체 (\(r\), 지수)</th>
+          <th>선택지 (\(n\), 밑)</th>
+          <th>공식</th>
+          <th>자주 붙는 추가 제약 조건</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>모스 부호 · 깃발 신호</strong></td>
+          <td>나열하는 신호 자리 수 \(r\)</td>
+          <td>부호/깃발의 종류 \(n\)</td>
+          <td>\(n^r\)</td>
+          <td>"1개 이상 \(k\)개 이하 나열" → \(n^1 + n^2 + \cdots + n^k\) (합의 법칙!)</td>
+        </tr>
+        <tr>
+          <td><strong>정수 만들기</strong></td>
+          <td>자릿수 \(r\) (예: 네 자리 수)</td>
+          <td>사용 가능한 숫자 \(n\)개</td>
+          <td>\(n^r\)</td>
+          <td><strong>숫자 \(0\) 포함 시 최고차 자리는 \(0\) 불가!</strong> 짝수/홀수/배수 조건은 끝자리 고정</td>
+        </tr>
+        <tr>
+          <td><strong>편지와 우체통 · 호텔 투숙 · 기명 투표</strong></td>
+          <td>서로 다른 편지 · 투숙객 · 유권자 \(r\)</td>
+          <td>서로 다른 우체통 · 방 · 후보자 \(n\)</td>
+          <td>\(n^r\)</td>
+          <td>"빈 방 없음(모든 우체통에 적어도 1통)" → <strong>여사건 / 포함-배제</strong> 필수!</td>
+        </tr>
+        <tr>
+          <td><strong>함수의 개수 \(f: X \to Y\)</strong></td>
+          <td>정의역 \(X\)의 원소 수 \(r\)</td>
+          <td>공역 \(Y\)의 원소 수 \(n\)</td>
+          <td>\(n^r\)</td>
+          <td>일대일함수는 \({}_n\mathrm{P}_r\), 치역=공역(전사함수)은 포함-배제 활용</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>중복순열 최다 함정 2가지</strong>
+      <ol>
+        <li><strong>'빈 상자가 없도록' 조건을 무시하는 실수</strong>: \({}_n\Pi_r = n^r\) 안에는 모든 편지가 한 우체통에 몰려서 나머지 우체통이 <strong>텅 빈 경우</strong>까지 모두 포함되어 있습니다. "빈 우체통이 없도록" 또는 "치역과 공역이 같도록" 조건이 붙으면 반드시 전체 \(n^r\)에서 빈 곳이 생기는 경우를 <strong>포함-배제 원리</strong>로 빼야 합니다.</li>
+        <li><strong>기명 투표 vs 무기명 투표 혼동</strong>: 유권자 5명이 후보 3명에게 투표할 때, 누가 누구를 찍었는지 구별하는 <strong>기명 투표</strong>는 중복순열 \({}_3\Pi_5 = 3^5 = 243\)이지만, 득표수만 집계하는 <strong>무기명 투표</strong>는 순서가 없으므로 2단원의 <strong>중복조합 \({}_3\mathrm{H}_5 = 21\)</strong>이 됩니다!</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 중복순열의 4대 핵심 모델 완전 정복</strong>
+      <p><strong>[문제 A · 모스 부호]</strong> 두 기호 <code>•</code>, <code>—</code>를 중복을 허락하여 1개 이상 4개 이하로 일렬로 나열해 만들 수 있는 서로 다른 신호의 개수를 구하시오.</p>
+      <ul>
+        <li>길이 1, 2, 3, 4인 신호는 서로 동시에 일어날 수 없으므로 합의 법칙을 적용한다:
+          $$ {}_2\Pi_1 + {}_2\Pi_2 + {}_2\Pi_3 + {}_2\Pi_4 = 2^1 + 2^2 + 2^3 + 2^4 = 2 + 4 + 8 + 16 = \mathbf{30} $$
+        </li>
+      </ul>
+
+      <p><strong>[문제 B · 편지와 우체통]</strong> 서로 다른 편지 4통을 서로 다른 우체통 A, B, C에 넣으려 한다. (1) 빈 우체통이 있어도 되는 경우의 수와, (2) 빈 우체통이 없도록 넣는 경우의 수를 각각 구하시오.</p>
+      <ul>
+        <li>(1) 편지 4통(주체 \(r=4\)) 각각이 우체통 3개(선택지 \(n=3\)) 중 하나를 고르므로:
+          $$ {}_3\Pi_4 = 3^4 = \mathbf{81} $$
+        </li>
+        <li>(2) 전체 81가지에서 '적어도 1개의 우체통이 빈 경우'를 포함-배제 원리로 뺀다.
+          <ul>
+            <li>특정 우체통 1곳을 비워 두고 나머지 2곳에 넣는 경우: \({}_3\mathrm{C}_1 \times 2^4 = 3 \times 16 = 48\)</li>
+            <li>우체통 2곳을 비워 두고 1곳에 몰아넣는 경우(중복 제외 보정): \({}_3\mathrm{C}_2 \times 1^4 = 3 \times 1 = 3\)</li>
+            <li>따라서 빈 우체통이 있는 경우 = \(48 - 3 = 45\) → 빈 우체통이 없는 경우 = \(81 - 45 = \mathbf{36}\).</li>
+          </ul>
+          <em>(검산: 4통을 \((2,1,1)\)로 묶는 방법 \({}_4\mathrm{C}_2 = 6\), 세 우체통에 배열 \(3! = 6\) → \(6 \times 6 = 36\) 일치!)</em>
+        </li>
+      </ul>
+
+      <p><strong>[문제 C · 0이 포함된 정수 조건]</strong> 5개의 숫자 \(0, 1, 2, 3, 4\)에서 중복을 허락하여 만든 네 자리 자연수 중 <strong>\(3000\)보다 큰 짝수</strong>의 개수를 구하시오.</p>
+      <ul>
+        <li>천의 자리는 \(3\) 또는 \(4\) (2가지), 백의 자리와 십의 자리는 \(0 \sim 4\) 모두 가능 (각 5가지), 일의 자리는 짝수여야 하므로 \(0, 2, 4\) (3가지).</li>
+        <li>곱의 법칙: \(2 \times 5 \times 5 \times 3 = 150\)가지.</li>
+        <li><strong>치명적 경계 확인</strong>: 이 150가지 안에는 정확히 <strong>\(3000\)</strong>이 1개 포함되어 있는데, 문제 조건은 "\(3000\)보다 <strong>큰</strong>"(\(&gt; 3000\)) 수이므로 \(3000\)을 제외해야 한다!
+          $$ 150 - 1 = \mathbf{149} $$
+        </li>
+      </ul>
+
+      <p><strong>[문제 D · 함수의 개수]</strong> 두 집합 \(X = \{1, 2, 3, 4\}\), \(Y = \{1, 2, 3, 4, 5\}\)에 대하여 함수 \(f : X \to Y\) 중 \(f(1) + f(2) = 6\)을 만족시키는 함수의 개수를 구하시오.</p>
+      <ul>
+        <li>조건을 만족하는 순서쌍 \((f(1), f(2))\)는 \((1,5), (2,4), (3,3), (4,2), (5,1)\)의 <strong>5가지</strong>.</li>
+        <li>나머지 정의역 원소 \(3, 4\)는 공역 \(Y\)의 5개 원소 중 아무것이나 중복 선택 가능하므로 \({}_5\Pi_2 = 5^2 = 25\)가지.</li>
+        <li>따라서 구하는 함수의 개수는 \(5 \times 25 = \mathbf{125}\).</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 2022 개정 '원순열 삭제' 수업 대처와 중복순열 \(n^r\) vs \(r^n\) 판별</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "선배들이 보던 2015 개정 '확률과 통계' 기출문제집에는 원탁에 둘러앉는 '원순열' 단원이 맨 앞에 나오는데, 2022 개정 교육과정에서는 왜 빠졌을까요?", "편지 3통을 우체통 2개에 넣을 때, 왜 \(3^2 = 9\)가 아니라 \(2^3 = 8\)일까요? 만약 우체통이 편지를 고른다고 가정하면 현실에서 어떤 엽기적인 일이 벌어질까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>무조건 큰 수를 밑으로 적는 습관(\(n &gt; r\) 강박)</strong>: 고1 순열 \({}_n\mathrm{P}_r\)에서 \(n \ge r\)에 길들여져 편지 4통·우체통 3개를 보면 무의식적으로 \(4^3\)이라 적습니다. 처방으로 매 문항마다 답을 쓰기 전에 <strong>'화살표 도식(주체 \(r\) → 선택지 \(n\))'</strong>을 빈 공간에 3초간 그리게 하고, "편지 1통이 동시에 2개 우체통에 찢어져 들어갈 수 없으므로 편지가 화살 쏘는 주체(지수)!"라는 <strong>'분신술 모순 테스트'</strong>를 습관화시키세요. ② <strong>기존 기출집 학습 불안</strong>: 시중 기출 문제집의 원순열 단원을 보고 "수능에 나올까 봐 불안하다"는 학생에게, 2022 개정 성취기준 <var>12확통01-01</var> 원문을 직접 보여 주어 원탁·정다면체 색칠 문항을 과감히 삭제해도 됨을 명확히 안심시켜 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판 중앙에 크게 <strong><code>[선택지 n] ^ [선택 주체 r]</code></strong> 틀을 박스 쳐 두고, 아래에 4열(모스부호 / 정수 / 편지-우체통 / 함수 \(X \to Y\))을 나란히 채워 넣습니다. 특히 <strong>함수 \(f: X \to Y\)의 개수 \(= n(Y)^{n(X)}\)</strong>가 중복순열의 가장 순수한 수학적 모델임을 강조하면, 이후 일대일함수(\({}_n\mathrm{P}_r\)) · 순증가함수(\({}_n\mathrm{C}_r\)) · 단조증가함수(\({}_n\mathrm{H}_r\))까지 4대 계수법을 단 하나의 '함수 프레임'으로 꿰뚫을 수 있습니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 공통수학1의 곱의 법칙 및 공통수학2의 함수 정의(선수) ↔ 바로 다음 절 '같은 것이 있는 순열', 2단원 '중복조합(기명 투표 vs 무기명 투표)', 2대단원 '확률'(주사위를 \(r\)번 던지는 표본공간 \(6^r\)과 독립시행)(후속).</li>
+        <li><strong>수업·평가 주의점</strong>: "숫자 0이 포함된 정수 만들기에서 3000보다 큰 수"처럼 <strong>경계값 1개 제외(\(-1\))</strong>나 "빈 상자가 없도록(포함-배제)" 조건은 단순 공식 암기 학생과 원리 이해 학생을 가장 깔끔하게 변별하는 우수 문항입니다. 다만 4개 이상의 상자에서 빈 상자 없애기(포함-배제 4항 이상)는 과도한 계산 노동을 유발하므로 2~3개 상자 수준으로 출제하는 것이 교육과정 취지에 부합합니다.</li>
+      </ul>
+    </details>
+
+    <h2>같은 것이 있는 순열 — 순서 고정 치환과 격자 최단경로</h2>
+
+    <p>
+      서로 다른 4개의 문자 <code>a, b, c, d</code>를 일렬로 배열하면 \(4! = 24\)가지입니다.
+      그런데 만약 <code>a, a, a, b</code>처럼 <strong>서로 구별되지 않는 똑같은 문자</strong>가 섞여 있다면 몇 가지가 될까요?
+      단순히 <code>b</code>가 1, 2, 3, 4번째 칸 중 어디에 들어갈지만 정하면 되므로 딱 4가지(<code>baaa, abaa, aaba, aaab</code>)뿐입니다.
+      왜 \(4! = 24\)가 \(4\)로 줄어들었을까요? 똑같은 <code>a</code> 3개끼리 자리를 바꾸는 \(3! = 6\)가지가 <strong>겉보기에는 단 1가지로 합쳐졌기 때문</strong>입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>같은 것이 있는 순열의 수</strong>
+      \(n\)개 중에서 서로 같은 것이 각각 \(p\)개, \(q\)개, \(\cdots\), \(r\)개 있을 때 (\(p + q + \cdots + r = n\)), 이 \(n\)개를 모두 일렬로 나열하는 순열의 수는
+      $$ \frac{n!}{p!\, q!\, \cdots\, r!} $$
+      <em>특히 두 종류만 있을 때(\(p + q = n\))는 \(\dfrac{n!}{p!\, q!} = \dfrac{n!}{p!\, (n-p)!} = {}_n\mathrm{C}_p\)와 완벽히 같다!</em>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 증명 · 두 가지 관점으로 이해하는 \(\dfrac{n!}{p!\, q!\, \cdots\, r!}\)</strong>
+      <ol>
+        <li><strong>[방법 1 · 임시 꼬리표 부착 후 중복 제거]</strong>
+          예를 들어 <code>a, a, a, b, b</code>를 나열하는 가짓수를 \(x\)라 하자.
+          똑같은 <code>a</code> 3개에 임시로 구별 꼬리표를 붙여 \(a_1, a_2, a_3\)로, <code>b</code> 2개에 \(b_1, b_2\)로 구분하면 \(x\)가지 배열 각각에 대하여 \(a\)끼리 자리 바꾸기 \(3!\)가지, \(b\)끼리 자리 바꾸기 \(2!\)가지가 새로 파생된다.
+          이는 곧 서로 다른 5개를 일렬로 배열하는 \(5!\)가지와 같으므로:
+          $$ x \times 3! \times 2! = 5! \implies x = \frac{5!}{3!\, 2!} = 10 $$
+        </li>
+        <li><strong>[방법 2 · 자리 선택(조합의 연쇄 곱)]</strong>
+          빈칸 \(n\)개 중에서 첫 번째 종류 \(p\)개가 들어갈 자리를 고르고(\({}_n\mathrm{C}_p\)), 남은 \((n-p)\)칸 중 두 번째 종류 \(q\)개의 자리를 고르는(\({}_{n-p}\mathrm{C}_q\)) 과정을 반복하면 분자와 분모가 망원경처럼 연쇄 약분된다:
+          $$ {}_n\mathrm{C}_p \times {}_{n-p}\mathrm{C}_q \times \cdots \times {}_r\mathrm{C}_r = \frac{n!}{p!\,(n-p)!} \cdot \frac{(n-p)!}{q!\,(n-p-q)!} \cdots \frac{r!}{r!\,0!} = \frac{n!}{p!\,q!\,\cdots\,r!} \quad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <h3>핵심 응용 ① · 순서가 정해진 배열 — '같은 문자로 치환!' 마법</h3>
+    <p>
+      실전 내신과 수능에서 가장 빈번하게 등장하는 응용이 바로 <strong>특정 원소들의 상대적 순서가 고정된 배열</strong>입니다.
+      예를 들어 서로 다른 5개의 문자 <code>a, b, c, d, e</code>를 일렬로 나열할 때, <strong>"<code>a</code>가 <code>b</code>보다 왼쪽에, <code>b</code>가 <code>c</code>보다 왼쪽에(즉 <code>a ... b ... c</code> 순서로)"</strong> 오는 경우의 수를 구해 봅시다.
+      <em>(주의: <code>a, b, c</code>가 바로 붙어 이웃할 필요는 없습니다! <code>d a e b c</code>도 조건을 만족합니다.)</em>
+    </p>
+    <div class="formula-box">
+      <strong>순서 고정 배열의 '같은 문자 치환' 알고리즘</strong>
+      <ol>
+        <li>순서가 고정된 문자들(예: <code>a, b, c</code>)을 모두 <strong>구별되지 않는 똑같은 빈칸 \(\square, \square, \square\)</strong>으로 바꾼다.</li>
+        <li>치환된 문자들(<code>□, □, □, d, e</code>)을 같은 것이 있는 순열로 배열한다: \(\dfrac{5!}{3!} = 20\)가지.</li>
+        <li>각 배열의 3개 빈칸 \(\square\)에 왼쪽부터 자동으로 <code>a</code> → <code>b</code> → <code>c</code>를 차례로 채워 넣는다 (선택권 1가지, 완벽한 1:1 대응!).</li>
+      </ol>
+      <p>
+        <strong>심화 확장</strong>: 만약 <em>"<code>a</code>는 <code>b</code>보다 앞이고, <code>a</code>는 <code>c</code>보다 앞이지만 <code>b</code>와 <code>c</code> 사이의 순서는 자유!"</em>라면?
+        마찬가지로 <code>a, b, c</code>를 모두 \(\square\) 3개로 치환해 배열한 뒤(\(\frac{n!}{3!}\)), 맨 왼쪽 \(\square\)에는 무조건 <code>a</code>를 넣고 나머지 2개의 \(\square\)에 <code>b, c</code>를 배열하는 <strong>\(\times 2!\)</strong>만 곱해 주면 단 한 줄로 해결됩니다!
+      </p>
+    </div>
+
+    <h3>핵심 응용 ② · 격자 도로망 최단경로 — 공식 · 여사건 · 합의 법칙 3종 무기</h3>
+    <p>
+      가로 \(p\)칸, 세로 \(q\)칸으로 이루어진 직사각형 격자 도로망에서 왼쪽 아래 \(A(0,0)\)에서 오른쪽 위 \(B(p,q)\)로 가는 <strong>최단경로</strong>는 되돌아가거나 내려갈 수 없으므로, 반드시 <strong>오른쪽 이동(\(\rightarrow\), <code>R</code>) \(p\)번</strong>과 <strong>위쪽 이동(\(\uparrow\), <code>U</code>) \(q\)번</strong>을 어떤 순서로든 조합해야 합니다.
+      즉, 최단경로 하나하나가 <code>R</code> \(p\)개와 <code>U</code> \(q\)개로 이루어진 길이 \((p+q)\) 문자열과 완벽히 1:1 대응합니다!
+    </p>
+    $$ (\text{기본 최단경로의 수}) = \frac{(p+q)!}{p!\, q!} = {}_{p+q}\mathrm{C}_p $$
+    <ul>
+      <li><strong>무기 ① 필수 경유지 \(P\) 통과</strong>: \((A \to P \text{ 최단경로}) \times (P \to B \text{ 최단경로})\) (곱의 법칙).</li>
+      <li><strong>무기 ② 단일 장애물 \(Q\) 회피</strong>: \((\text{전체 } A \to B) - (A \to Q \to B)\) (여사건).</li>
+      <li><strong>무기 ③ 복합 장애물 · 호수 · 비정형 도로망</strong>:
+        <ul>
+          <li><strong>배반 대각선 분할법</strong>: 진행 방향에 수직인 대각선 위의 교차점 \(P_1, P_2, \dots\)를 골라 <em>중복 없이, 빠짐없이</em> 합산.</li>
+          <li><strong>합의 법칙(교차점 숫자 누적법)</strong>: 임의의 교차점에 도달하는 최단경로 수는 <strong>(바로 왼쪽 점의 경로 수) + (바로 아래 점의 경로 수)</strong>! 어떤 기괴한 공사 구간이나 호수가 뚫려 있어도 10초 만에 절대 오차 없이 구하고 검산까지 끝낼 수 있는 최강 실전 무기입니다.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 355" width="720" height="355" role="img" aria-label="5x4 격자 도로망 장애물 회피 최단경로 합의 법칙 누적과 배반 대각선 분할 도해">
+        <rect x="0" y="0" width="720" height="355" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">5×4 격자 도로망 최단경로 (장애물 Q(2,2) 회피): 합의 법칙 숫자 누적 = 배반 대각선 분할 = 66</text>
+
+        <!-- Grid origin A(0,0) at (65, 290), dx=74, dy=56 -> B(5,4) at (435, 66) -->
+        <!-- Diagonal band x+y=4 (connects (0,4),(1,3),(2,2),(3,1),(4,0)) -->
+        <line x1="53" y1="56" x2="374" y2="300" stroke="#f59e0b" stroke-width="18" stroke-linecap="round" opacity="0.16" />
+
+        <!-- Grid edges -->
+        <g stroke="#94a3b8" stroke-width="2">
+          <!-- Horizontal rows y=0..4 -->
+          <line x1="65" y1="290" x2="435" y2="290" />
+          <line x1="65" y1="234" x2="435" y2="234" />
+          <line x1="65" y1="178" x2="435" y2="178" />
+          <line x1="65" y1="122" x2="435" y2="122" />
+          <line x1="65" y1="66" x2="435" y2="66" />
+          <!-- Vertical cols x=0..5 -->
+          <line x1="65" y1="66" x2="65" y2="290" />
+          <line x1="139" y1="66" x2="139" y2="290" />
+          <line x1="213" y1="66" x2="213" y2="290" />
+          <line x1="287" y1="66" x2="287" y2="290" />
+          <line x1="361" y1="66" x2="361" y2="290" />
+          <line x1="435" y1="66" x2="435" y2="290" />
+        </g>
+
+        <!-- Blocked edges around Q(2,2) at (213, 178) -->
+        <g stroke="#ef4444" stroke-width="2.6" stroke-dasharray="5,4">
+          <line x1="139" y1="178" x2="287" y2="178" />
+          <line x1="213" y1="122" x2="213" y2="234" />
+        </g>
+
+        <!-- Sample valid path highlighted: A(0,0)->(1,0)->(1,1)->(1,2)->(1,3)->(2,3)->(3,3)->(4,3)->(4,4)->B(5,4) = R U U U R R R U R -->
+        <polyline points="65,290 139,290 139,234 139,178 139,122 213,122 287,122 361,122 361,66 435,66"
+          fill="none" stroke="#2563eb" stroke-width="3.4" stroke-linejoin="round" opacity="0.65" />
+
+        <!-- Node badges with Pascal addition numbers -->
+        <!-- y=0: 1, 1, 1, 1, 1(P4), 1 -->
+        <g font-size="11" font-weight="700" text-anchor="middle">
+          <circle cx="65" cy="290" r="13" fill="#1e4e8c" />
+          <text x="65" y="294" fill="#ffffff">A</text>
+          <text x="65" y="316" font-size="11" fill="#1e4e8c">출발(1)</text>
+
+          <circle cx="139" cy="290" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="139" y="294" fill="#334155">1</text>
+          <circle cx="213" cy="290" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="213" y="294" fill="#334155">1</text>
+          <circle cx="287" cy="290" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="287" y="294" fill="#334155">1</text>
+          <circle cx="361" cy="290" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" /><text x="361" y="294" fill="#92400e">1</text>
+          <text x="361" y="315" font-size="10" fill="#b45309">P₄(4,0)</text>
+          <circle cx="435" cy="290" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="435" y="294" fill="#334155">1</text>
+
+          <!-- y=1: 1, 2, 3, 4(P3), 5, 6 -->
+          <circle cx="65" cy="234" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="65" y="238" fill="#334155">1</text>
+          <circle cx="139" cy="234" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="139" y="238" fill="#334155">2</text>
+          <circle cx="213" cy="234" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="213" y="238" fill="#334155">3</text>
+          <circle cx="287" cy="234" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" /><text x="287" y="238" fill="#92400e">4</text>
+          <text x="313" y="250" font-size="10" fill="#b45309">P₃</text>
+          <circle cx="361" cy="234" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="361" y="238" fill="#334155">5</text>
+          <circle cx="435" cy="234" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="435" y="238" fill="#334155">6</text>
+
+          <!-- y=2: 1, 3, Q(X=0), 4, 9, 15 -->
+          <circle cx="65" cy="178" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="65" y="182" fill="#334155">1</text>
+          <circle cx="139" cy="178" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="139" y="182" fill="#334155">3</text>
+
+          <!-- Obstacle Q(2,2) -->
+          <rect x="195" y="162" width="36" height="32" rx="6" fill="#fee2e2" stroke="#c53030" stroke-width="2.2" />
+          <text x="213" y="177" font-size="11" fill="#991b1b">Q(X)</text>
+          <text x="213" y="189" font-size="10" fill="#b91c1c">0</text>
+
+          <circle cx="287" cy="178" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="287" y="182" fill="#334155">4</text>
+          <circle cx="361" cy="178" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="361" y="182" fill="#334155">9</text>
+          <circle cx="435" cy="178" r="12" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="435" y="182" fill="#334155">15</text>
+
+          <!-- y=3: 1, 4(P2), 4, 8, 17, 32 -->
+          <circle cx="65" cy="122" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="65" y="126" fill="#334155">1</text>
+          <circle cx="139" cy="122" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" /><text x="139" y="126" fill="#92400e">4</text>
+          <text x="163" y="138" font-size="10" fill="#b45309">P₂</text>
+          <circle cx="213" cy="122" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="213" y="126" fill="#334155">4</text>
+          <circle cx="287" cy="122" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="287" y="126" fill="#334155">8</text>
+          <circle cx="361" cy="122" r="12" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="361" y="126" fill="#334155">17</text>
+          <circle cx="435" cy="122" r="12" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="435" y="126" fill="#334155">32</text>
+
+          <!-- y=4: 1(P1), 5, 9, 17, 34, B=66 -->
+          <circle cx="65" cy="66" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" /><text x="65" y="70" fill="#92400e">1</text>
+          <text x="36" y="70" font-size="10" fill="#b45309">P₁</text>
+          <circle cx="139" cy="66" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="139" y="70" fill="#334155">5</text>
+          <circle cx="213" cy="66" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="213" y="70" fill="#334155">9</text>
+          <circle cx="287" cy="66" r="12" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="287" y="70" fill="#334155">17</text>
+          <circle cx="361" cy="66" r="12" fill="#ffffff" stroke="#64748b" stroke-width="1.4" /><text x="361" y="70" fill="#334155">34</text>
+
+          <circle cx="435" cy="66" r="15" fill="#166534" />
+          <text x="435" y="70" font-size="12" fill="#ffffff">66</text>
+          <text x="435" y="45" font-size="11" fill="#166534">도착 B(5,4)</text>
+        </g>
+
+        <!-- Right summary box: 3 equivalent strategies -->
+        <rect x="468" y="46" width="236" height="260" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="482" y="70" font-size="12.5" font-weight="700" fill="#1e293b">3가지 풀이의 완벽한 일치 (= 66)</text>
+
+        <rect x="480" y="82" width="212" height="62" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <text x="490" y="99" font-size="11.5" font-weight="700" fill="#991b1b">① 여사건 (단일 장애물 정석)</text>
+        <text x="490" y="117" font-size="11" fill="#334155">전체 9!/(5!4!) = 126</text>
+        <text x="490" y="134" font-size="11" fill="#334155">Q 통과 6×10 = 60 ⇒ 126-60 = <tspan font-weight="700" fill="#991b1b">66</tspan></text>
+
+        <rect x="480" y="154" width="212" height="76" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" />
+        <text x="490" y="171" font-size="11.5" font-weight="700" fill="#92400e">② 배반 대각선 분할 (P₁~P₄)</text>
+        <text x="490" y="188" font-size="11" fill="#334155">P₁: 1×1=1,  P₂: 4×5=20</text>
+        <text x="490" y="204" font-size="11" fill="#334155">P₃: 4×10=40, P₄: 1×5=5</text>
+        <text x="490" y="221" font-size="11" fill="#334155">합: 1 + 20 + 40 + 5 = <tspan font-weight="700" fill="#92400e">66</tspan></text>
+
+        <rect x="480" y="240" width="212" height="56" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1" />
+        <text x="490" y="257" font-size="11.5" font-weight="700" fill="#166534">③ 합의 법칙 누적 (만능 검산)</text>
+        <text x="490" y="274" font-size="11" fill="#334155">각 점 = (왼쪽) + (아래), Q = 0</text>
+        <text x="490" y="289" font-size="11" fill="#334155">B = 34 + 32 = <tspan font-weight="700" fill="#166534">66</tspan></text>
+
+        <!-- Bottom note for blue sample path -->
+        <text x="20" y="340" font-size="11.5" fill="#1e4e8c">
+          <tspan font-weight="700">파란 경로 1:1 문자열:</tspan> R → U → U → U → R → R → R → U → R (R 5개, U 4개의 같은 것이 있는 순열!)
+        </text>
+      </svg>
+      <div class="caption">5×4 격자 도로망에서 장애물 Q(2,2)를 피해 A에서 B로 가는 최단경로. 여사건(126-60=66), 배반 대각선 분할(1+20+40+5=66), 교차점 합의 법칙 누적(34+32=66)이 정확히 일치한다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 같은 것이 있는 순열, 순서 고정 치환, 장애물 최단경로</strong>
+      <p><strong>[문제 A · 같은 문자와 양 끝 고정]</strong> 7개의 문자 <code>a, a, b, b, b, c, d</code>를 일렬로 나열할 때, (1) 전체 경우의 수와 (2) 양 끝에 모두 <code>b</code>가 오는 경우의 수를 구하시오.</p>
+      <ul>
+        <li>(1) 전체: \(\dfrac{7!}{2!\, 3!} = \dfrac{5040}{2 \times 6} = \mathbf{420}\).</li>
+        <li>(2) 양 끝에 <code>b</code> 2개를 미리 배치하면 남은 5개(<code>a, a, b, c, d</code>)를 가운데에 나열하는 경우의 수: \(\dfrac{5!}{2!} = \mathbf{60}\).</li>
+      </ul>
+
+      <p><strong>[문제 B · 순서 고정 배열의 두 가지 변형]</strong> 서로 다른 6개의 문자 <code>a, b, c, d, e, f</code>를 일렬로 나열할 때,</p>
+      <ol>
+        <li><code>a</code>가 <code>b</code>보다 앞에, <code>b</code>가 <code>c</code>보다 앞에 오는 경우의 수:
+          <code>a, b, c</code>를 모두 같은 문자 \(\square\)로 치환(<code>□, □, □, d, e, f</code>)하여 나열한 뒤 왼쪽부터 <code>a, b, c</code>를 넣는다 → \(\dfrac{6!}{3!} = \mathbf{120}\).
+        </li>
+        <li><code>a</code>가 <code>b</code>보다 앞에 있고, <strong>동시에</strong> <code>a</code>가 <code>c</code>보다 앞에 있는 경우의 수 (단, <code>b</code>와 <code>c</code>의 앞뒤 순서는 무관):
+          마찬가지로 <code>a, b, c</code>를 \(\square\) 3개로 치환해 배열(\(\frac{6!}{3!} = 120\))한 뒤, 첫 번째 \(\square\)에는 <code>a</code>를 확정하고 나머지 두 \(\square\)에 <code>b, c</code>를 배열(\(2!\))한다:
+          $$ \frac{6!}{3!} \times 2! = 120 \times 2 = \mathbf{240} $$
+          <em>(직관 검산: <code>a, b, c</code>의 3! = 6가지 상대 순서 중 <code>a</code>가 맨 앞인 비율은 \(\frac{1}{3}\)이므로 \(6! \times \frac{1}{3} = 240\) 일치!)</em>
+        </li>
+      </ol>
+
+      <p><strong>[문제 C · 장애물 격자 최단경로]</strong> 위 그림과 같이 가로 5칸, 세로 4칸인 도로망에서 점 \(Q(2,2)\) 교차점이 공사 중이라 지나갈 수 없을 때, \(A(0,0)\)에서 \(B(5,4)\)로 가는 최단경로의 수를 구하시오.</p>
+      <ul>
+        <li><strong>[풀이 1 · 여사건]</strong> 전체 최단경로 \(\dfrac{9!}{5!\,4!} = 126\)에서 \(Q(2,2)\)를 지나는 경로 \(\dfrac{4!}{2!\,2!} \times \dfrac{5!}{3!\,2!} = 6 \times 10 = 60\)을 뺀다 → \(126 - 60 = \mathbf{66}\).</li>
+        <li><strong>[풀이 2 · 합의 법칙 누적]</strong> \(Q(2,2)\)에 \(0\)을 적고 왼쪽 아래부터 각 교차점에 (왼쪽 + 아래) 값을 채워 올라가면 도착점 \(B(5,4) = 34 + 32 = \mathbf{66}\). <em>(호수나 공사 구간이 2~3곳으로 늘어나 여사건이 복잡해질수록 풀이 2가 압도적으로 빠르고 정확하다!)</em></li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 같은 것이 있는 순열, 순서 고정 치환과 최단경로 합의 법칙 병행</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "쌍둥이 형제 2명과 친구 3명, 총 5명이 사진을 찍는데 쌍둥이끼리 자리를 바꿔도 사진으로는 똑같다면 사진의 종류는 절반으로 줄어듭니다. 똑같은 <code>a</code>가 3개라면 왜 3으로 나누는 게 아니라 \(3! = 6\)으로 나누어야 할까요?", "<code>a</code>가 <code>b</code>보다 앞(이웃할 필요 없음)이라는 조건과 '<code>a, b</code>를 똑같은 네모 \(\square\)로 취급한다'는 말은 왜 완벽히 같은 뜻일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>\(p!\)이 아니라 \(p\)로 나누는 실수</strong>: 같은 문자가 3개 있으면 \(\frac{n!}{3}\)으로 나누는 오류가 초기에 빈번합니다. \(a_1, a_2, a_3\)의 자리 바꿈 6가지를 칠판에 직접 다 써서 보여 주면 단번에 교정됩니다. ② <strong>'순서가 정해진 배열'을 '이웃한다'로 오독</strong>: "<code>a</code>가 <code>b</code>보다 앞에 온다"를 <code>ab</code> 한 덩어리로 묶어 버리는 학생이 매우 많습니다. <code>a c d b</code>를 반례로 들며 "이웃(바로 옆)이 아니라 <strong>상대적 순서(먼저 나오기만 하면 됨)</strong>"임을 대비하세요. ③ <strong>장애물이 여러 개인 도로망에서 배반이 아닌 경유점을 잡아 중복 카운팅</strong>: 예컨대 \((1,2)\)와 \((2,1)\)은 배반이지만 \((1,2)\)와 \((2,2)\)는 한 경로가 둘 다 지날 수 있습니다! 반드시 <strong>진행 방향에 수직인 대각선(\(x+y=\text{상수}\))</strong> 위의 점들만 배반임을 강조하고, 실전 검산 도구로 <strong>교차점 숫자 누적법(합의 법칙)</strong>을 반드시 병행 지도하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: ① <code>a₁a₂a₃b₁b₂</code> 꼬리표 붙였다 떼기(나눗셈 원리) → ② <code>□</code> 치환 상자 마법(순서 고정 배열은 '같은 문자'와 1:1 대응!) → ③ 격자 도로망의 한 경로를 <code>R, U</code> 문자열로 번역하고, 같은 5×4 장애물 문제를 <strong>왼쪽 칠판(여사건 공식)</strong>과 <strong>오른쪽 칠판(교차점 숫자 누적)</strong>으로 동시에 풀어 답 <code>66</code>이 똑같이 떨어지는 쾌감을 보여 줍니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 공통수학1의 조합 \({}_n\mathrm{C}_r = \frac{n!}{r!(n-r)!}\)(사실 2종류 같은 것이 있는 순열!)(선수) ↔ 바로 다음 단원 <strong>중복조합 Stars &amp; Bars 증명(\(\frac{(n+r-1)!}{r!(n-1)!}\))</strong>, <strong>이항정리 · 다항정리 계수</strong>, 격자 숫자 누적표가 곧 <strong>파스칼의 삼각형</strong>과 정확히 같은 구조임(후속)!</li>
+        <li><strong>수업·평가 주의점</strong>: 최단경로 문항을 지나치게 복잡한 3차원 직육면체 도로망이나 5~6개 장애물 미로로 꼬아 내면 본질보다 계산 실수 싸움이 됩니다. 2차원 평면 격자에서 공식(같은 것이 있는 순열)과 원리(합의 법칙)를 상황에 맞게 유연하게 선택할 수 있는지 평가하는 것이 바람직합니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 중복조합 -->
+    <!-- ===================================================================== -->
+    <h1>중복조합 (Homogeneous Product)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12확통01-02</var></span>
+      <ul>
+        <li><strong>성취기준 <var>12확통01-02</var></strong>: 중복조합을 이해하고, 중복조합의 수를 구하는 방법을 설명할 수 있다.</li>
+        <li><strong>1단원 같은 것이 있는 순열</strong>: 별(\(\star\)) \(r\)개와 막대(\(|\)) \((n-1)\)개를 일렬로 나열하는 수 = \(\dfrac{(n+r-1)!}{r!\,(n-1)!} = {}_{n+r-1}\mathrm{C}_r\).</li>
+        <li><strong>공통수학1 · 2 조합과 함수</strong>: 순증가 함수(\(x_1 &lt; x_2 \Rightarrow f(x_1) &lt; f(x_2)\))의 개수가 \({}_n\mathrm{C}_r\)인 이유(뽑기만 하면 크기순 자동 배정!).</li>
+      </ul>
+    </div>
+
+    <p>
+      카페에서 아메리카노, 라떼, 주스 3종류의 음료 중에서 <strong>중복을 허락하여 총 5잔을 주문</strong>하는 경우의 수는 몇 가지일까요?
+      주문서에는 "아메리카노 2잔, 라떼 2잔, 주스 1잔"처럼 <strong>각 종류를 몇 잔 골랐는지만 중요하고, 어떤 순서로 말했는지는 상관없습니다</strong>.
+      이처럼 <strong>순서는 무시하되 중복 선택은 허용</strong>하는 계수법이 바로 확률과 통계 수능 킬러·준킬러 문항의 단골 주인공, <strong>중복조합(Combination with Repetition)</strong>입니다.
+    </p>
+
+    <h2>중복조합의 정의와 '별과 막대(Stars and Bars)' 완벽 증명</h2>
+
+    <div class="formula-box">
+      <strong>중복조합의 정의와 공식</strong>
+      서로 다른 \(n\)개에서 <strong>중복을 허락</strong>하여 <strong>순서를 고려하지 않고</strong> \(r\)개를 택하는 조합의 수를 <strong>중복조합의 수</strong>라 하고, 기호로 \({}_n\mathrm{H}_r\)로 나타낸다.
+      $$ {}_n\mathrm{H}_r = {}_{n+r-1}\mathrm{C}_r = {}_{n+r-1}\mathrm{C}_{n-1} $$
+      <ul>
+        <li>기호 \(\mathrm{H}\)는 <strong>동차곱(Homogeneous Product)</strong>의 첫 글자에서 유래했다. (서로 다른 \(n\)개 문자의 \(r\)차 동차항 — 예: \((x+y+z)^r\) 전개식의 서로 다른 항의 개수!)</li>
+        <li>중복순열과 마찬가지로 중복 선택이 가능하므로 <strong>\(n &lt; r\)인 경우에도 성립</strong>한다! (예: \({}_3\mathrm{H}_5 = {}_{3+5-1}\mathrm{C}_5 = {}_7\mathrm{C}_5 = {}_7\mathrm{C}_2 = 21\))</li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 증명 · 칸막이(별과 막대, Stars and Bars) 1:1 대응 완벽 증명</strong>
+      <p>서로 다른 \(n\)종류의 문자(예: \(n=3\)이면 \(x, y, z\))에서 중복을 허락해 \(r\)개(예: \(r=5\))를 택하는 경우를 생각해 보자.</p>
+      <ol>
+        <li><strong>[구슬(별)과 칸막이(막대) 번역]</strong>
+          선택할 개수만큼 구별되지 않는 <strong>별(\(\star\)) \(r\)개</strong>를 준비하고, \(n\)종류의 구역을 나누기 위해 <strong>칸막이 막대(\(|\)) \((n-1)\)개</strong>를 준비한다.
+          <em>(주의: 방을 \(n\)개로 나누려면 벽은 \(n\)개가 아니라 <strong>\((n-1)\)개</strong>가 필요하다! 3개 구역을 나누려면 막대 2개!)</em>
+        </li>
+        <li><strong>[1:1 대응 확인]</strong>
+          별 \(r\)개와 막대 \((n-1)\)개를 일렬로 배열하면, 첫 번째 막대 왼쪽의 별 개수가 첫 번째 종류(\(x\))의 선택 횟수, 첫 번째와 두 번째 막대 사이의 별 개수가 두 번째 종류(\(y\))의 선택 횟수, \(\cdots\), 마지막 막대 오른쪽의 별 개수가 \(n\)번째 종류의 선택 횟수로 <strong>유일하게 1:1 대응</strong>한다!
+          <ul>
+            <li>예 (\(n=3, r=5\)): <code>★★|★★|★</code> \(\longleftrightarrow (x, y, z) = (2, 2, 1) \longleftrightarrow x^2 y^2 z\)</li>
+            <li>예 (\(n=3, r=5\)): <code>★★★||★★</code> \(\longleftrightarrow (x, y, z) = (3, 0, 2) \longleftrightarrow x^3 z^2\) <em>(막대끼리 붙으면 가운데 종류는 0개!)</em></li>
+            <li>예 (\(n=3, r=5\)): <code>||★★★★★</code> \(\longleftrightarrow (x, y, z) = (0, 0, 5) \longleftrightarrow z^5\)</li>
+          </ul>
+        </li>
+        <li><strong>[같은 것이 있는 순열로 계수]</strong>
+          총 \((n + r - 1)\)개의 자리에 똑같은 별 \(r\)개와 똑같은 막대 \((n-1)\)개를 배열하는 경우의 수이므로:
+          $$ {}_n\mathrm{H}_r = \frac{(n + r - 1)!}{r!\, (n-1)!} = {}_{n+r-1}\mathrm{C}_r = {}_{n+r-1}\mathrm{C}_{n-1} \quad \blacksquare $$
+        </li>
+      </ol>
+      <p>
+        <strong>보조 증명 (엄격 증가 평행이동 변환법)</strong>: \(1\)부터 \(n\)까지의 숫자 중 중복을 허락해 \(r\)개를 뽑아 크기순으로 \(1 \le a_1 \le a_2 \le \cdots \le a_r \le n\)이라 쓰자.
+        여기서 \(b_k = a_k + (k-1)\) (\(k=1, 2, \dots, r\))로 변환하면 등호가 모두 사라져 <strong>순증가 부등식</strong>
+        $$ 1 \le b_1 &lt; b_2 &lt; \cdots &lt; b_r \le n + r - 1 $$
+        와 완벽히 1:1 대응한다! 따라서 서로 다른 \((n+r-1)\)개에서 중복 없이 \(r\)개를 뽑는 일반 조합 \({}_{n+r-1}\mathrm{C}_r\)과 같다. \(\blacksquare\)
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 325" width="720" height="325" role="img" aria-label="중복조합 Stars and Bars 별과 막대 1대1 대응 시각화 도해">
+        <rect x="0" y="0" width="720" height="325" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">중복조합 증명: Stars &amp; Bars (별 r=5개 + 칸막이 n-1=2개 = 총 7칸 배열) 1:1 대응</text>
+
+        <!-- Column Headers -->
+        <rect x="16" y="42" width="320" height="28" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="176" y="61" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">별(★ 5개) + 칸막이(| 2개) 일렬 배열</text>
+        <rect x="348" y="42" width="182" height="28" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1" />
+        <text x="439" y="61" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">방정식 x + y + z = 5 해</text>
+        <rect x="542" y="42" width="162" height="28" rx="5" fill="#fef3c7" stroke="#fcd34d" stroke-width="1" />
+        <text x="623" y="61" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">다항식 (x+y+z)⁵ 항</text>
+
+        <!-- Row 1: ★ ★ | ★ ★ | ★ -> (2, 2, 1) -> x²y²z -->
+        <rect x="16" y="80" width="688" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <!-- 7 slots: x=34, 74, 114, 154, 194, 234, 274 -->
+        <g font-size="18" text-anchor="middle">
+          <!-- Region labels -->
+          <text x="62" y="96" font-size="10" font-weight="700" fill="#2563eb">x 구역 (2)</text>
+          <text x="182" y="96" font-size="10" font-weight="700" fill="#16a34a">y 구역 (2)</text>
+          <text x="290" y="96" font-size="10" font-weight="700" fill="#d97706">z 구역 (1)</text>
+          <!-- Stars & Bars -->
+          <circle cx="44" cy="116" r="12" fill="#3b82f6" /><text x="44" y="122" font-size="14" fill="#ffffff">★</text>
+          <circle cx="80" cy="116" r="12" fill="#3b82f6" /><text x="80" y="122" font-size="14" fill="#ffffff">★</text>
+          <rect x="114" y="99" width="8" height="33" rx="2" fill="#dc2626" />
+          <circle cx="156" cy="116" r="12" fill="#22c55e" /><text x="156" y="122" font-size="14" fill="#ffffff">★</text>
+          <circle cx="192" cy="116" r="12" fill="#22c55e" /><text x="192" y="122" font-size="14" fill="#ffffff">★</text>
+          <rect x="226" y="99" width="8" height="33" rx="2" fill="#dc2626" />
+          <circle cx="272" cy="116" r="12" fill="#f59e0b" /><text x="272" y="122" font-size="14" fill="#ffffff">★</text>
+        </g>
+        <text x="336" y="116" font-size="16" font-weight="700" text-anchor="middle" fill="#64748b">↔</text>
+        <text x="439" y="114" font-size="13.5" font-weight="700" text-anchor="middle" fill="#166534">(x, y, z) = (2, 2, 1)</text>
+        <text x="439" y="130" font-size="10.5" text-anchor="middle" fill="#475569">2 + 2 + 1 = 5</text>
+        <text x="536" y="116" font-size="16" font-weight="700" text-anchor="middle" fill="#64748b">↔</text>
+        <text x="623" y="118" font-size="15" font-weight="700" text-anchor="middle" fill="#92400e">x² y² z</text>
+
+        <!-- Row 2: ★ ★ ★ | | ★ ★ -> (3, 0, 2) -> x³z² -->
+        <rect x="16" y="148" width="688" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <g text-anchor="middle">
+          <text x="80" y="164" font-size="10" font-weight="700" fill="#2563eb">x 구역 (3)</text>
+          <text x="168" y="164" font-size="10" font-weight="700" fill="#dc2626">y=0 (빈칸!)</text>
+          <text x="252" y="164" font-size="10" font-weight="700" fill="#d97706">z 구역 (2)</text>
+          <circle cx="44" cy="184" r="12" fill="#3b82f6" /><text x="44" y="190" font-size="14" fill="#ffffff">★</text>
+          <circle cx="80" cy="184" r="12" fill="#3b82f6" /><text x="80" y="190" font-size="14" fill="#ffffff">★</text>
+          <circle cx="116" cy="184" r="12" fill="#3b82f6" /><text x="116" y="190" font-size="14" fill="#ffffff">★</text>
+          <rect x="148" y="167" width="8" height="33" rx="2" fill="#dc2626" />
+          <rect x="180" y="167" width="8" height="33" rx="2" fill="#dc2626" />
+          <circle cx="222" cy="184" r="12" fill="#f59e0b" /><text x="222" y="190" font-size="14" fill="#ffffff">★</text>
+          <circle cx="258" cy="184" r="12" fill="#f59e0b" /><text x="258" y="190" font-size="14" fill="#ffffff">★</text>
+        </g>
+        <text x="336" y="184" font-size="16" font-weight="700" text-anchor="middle" fill="#64748b">↔</text>
+        <text x="439" y="182" font-size="13.5" font-weight="700" text-anchor="middle" fill="#166534">(x, y, z) = (3, 0, 2)</text>
+        <text x="439" y="198" font-size="10.5" text-anchor="middle" fill="#475569">칸막이 연속 배치 = 0개 선택!</text>
+        <text x="536" y="184" font-size="16" font-weight="700" text-anchor="middle" fill="#64748b">↔</text>
+        <text x="623" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="#92400e">x³ z²</text>
+
+        <!-- Row 3: | | ★ ★ ★ ★ ★ -> (0, 0, 5) -> z⁵ -->
+        <rect x="16" y="216" width="688" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <g text-anchor="middle">
+          <text x="62" y="232" font-size="10" font-weight="700" fill="#dc2626">x=0, y=0</text>
+          <text x="210" y="232" font-size="10" font-weight="700" fill="#d97706">z 구역에 5개 몰빵!</text>
+          <rect x="42" y="235" width="8" height="33" rx="2" fill="#dc2626" />
+          <rect x="74" y="235" width="8" height="33" rx="2" fill="#dc2626" />
+          <circle cx="116" cy="252" r="12" fill="#f59e0b" /><text x="116" y="258" font-size="14" fill="#ffffff">★</text>
+          <circle cx="152" cy="252" r="12" fill="#f59e0b" /><text x="152" y="258" font-size="14" fill="#ffffff">★</text>
+          <circle cx="188" cy="252" r="12" fill="#f59e0b" /><text x="188" y="258" font-size="14" fill="#ffffff">★</text>
+          <circle cx="224" cy="252" r="12" fill="#f59e0b" /><text x="224" y="258" font-size="14" fill="#ffffff">★</text>
+          <circle cx="260" cy="252" r="12" fill="#f59e0b" /><text x="260" y="258" font-size="14" fill="#ffffff">★</text>
+        </g>
+        <text x="336" y="252" font-size="16" font-weight="700" text-anchor="middle" fill="#64748b">↔</text>
+        <text x="439" y="250" font-size="13.5" font-weight="700" text-anchor="middle" fill="#166534">(x, y, z) = (0, 0, 5)</text>
+        <text x="439" y="266" font-size="10.5" text-anchor="middle" fill="#475569">0 + 0 + 5 = 5</text>
+        <text x="536" y="252" font-size="16" font-weight="700" text-anchor="middle" fill="#64748b">↔</text>
+        <text x="623" y="254" font-size="15" font-weight="700" text-anchor="middle" fill="#92400e">z⁵</text>
+
+        <!-- Bottom conclusion banner -->
+        <rect x="16" y="284" width="688" height="30" rx="6" fill="#eff6ff" stroke="#2b6cb0" stroke-width="1.3" />
+        <text x="360" y="303" font-size="12.5" text-anchor="middle" fill="#1e3a8a">
+          <tspan font-weight="700">결론:</tspan> ₃H₅ = (총 5+3-1 = 7칸 중 칸막이 2칸 또는 별 5칸 선택) = ₇C₅ = ₇C₂ = 7! / (5!·2!) = <tspan font-weight="700">21가지</tspan>
+        </text>
+      </svg>
+      <div class="caption">중복조합의 핵심 정리: 서로 다른 n종류에서 중복을 허락해 r개를 뽑는 일은 별 r개와 칸막이 (n-1)개를 일렬로 배열하는 것과 1:1 대응한다.</div>
+    </div>
+
+    <h2>중복조합의 4대 핵심 동형(Isomorphic) 모델과 다항식 전개항</h2>
+
+    <p>
+      수능과 내신에서 중복조합 문제는 "중복조합을 구하시오"라고 친절히 말해 주지 않습니다.
+      대신 방정식, 부등식, 함수, 다항식 등 다양한 탈을 쓰고 출제됩니다.
+      아래 <strong>4대 동형 모델(+ 다항식 확장)</strong>은 겉모습만 다를 뿐 수학적으로 <strong>100% 똑같은 구조</strong>임을 꿰뚫는 것이 이 단원의 승부처입니다.
+    </p>
+
+    <h3>모델 ① · 음이 아닌 정수해의 개수 (\(x + y + z = n,\; x, y, z \ge 0\))</h3>
+    <p>
+      방정식 \(x + y + z = r\)의 <strong>음이 아닌 정수해(\(0\) 포함!)</strong> \((x, y, z)\)의 개수는 \(x, y, z\) 3종류의 문자에서 중복을 허락해 총 \(r\)번 뽑는 경우의 수와 1:1 대응합니다.
+      일반적으로 변수가 \(n\)개인 방정식
+      $$ x_1 + x_2 + \cdots + x_n = r \quad (x_i \ge 0\text{인 정수}) $$
+      의 해의 개수는 정확히 <strong>\({}_n\mathrm{H}_r\)</strong>입니다!
+    </p>
+
+    <h3>모델 ② · 자연수 해 및 하한 제한 조건 (\(x_i \ge k\) → 미리 배분 치환!)</h3>
+    <p>
+      중복조합 공식 \({}_n\mathrm{H}_r\)은 <strong>반드시 모든 변수가 \(0\) 이상(\(\ge 0\))일 때만</strong> 직접 적용할 수 있습니다.
+      만약 <strong>자연수 해(\(x, y, z \ge 1\))</strong>를 묻는다면 어떻게 할까요?
+      각 바구니 \(x, y, z\)에 <strong>미리 구슬 1개씩을 깔아 주고</strong>, 남은 \((r-3)\)개만 자유롭게(\(\ge 0\)) 나눠 주면 됩니다!
+    </p>
+    <div class="formula-box">
+      <strong>하한 조건 치환의 절대 원칙 (\(x_i \ge a_i \implies x_i' \ge 0\))</strong>
+      <ul>
+        <li><strong>자연수 해</strong>: \(x + y + z = r\) (\(x, y, z \ge 1\))에서 \(x = x' + 1,\; y = y' + 1,\; z = z' + 1\) (\(x', y', z' \ge 0\))로 치환하면
+          $$ x' + y' + z' = r - 3 \implies \mathbf{{}_3\mathrm{H}_{r-3}} \quad (r \ge 3) $$
+        </li>
+        <li><strong>서로 다른 하한</strong>: \(x \ge 2,\; y \ge 1,\; z \ge -1\)처럼 음수 하한이 섞여도 원리는 똑같다!
+          \(x = x'+2,\; y = y'+1,\; z = z'-1\) (\(x', y', z' \ge 0\))로 치환하면 \(x' + y' + z' = r - (2 + 1 - 1) = r - 2\) → \({}_3\mathrm{H}_{r-2}\)!
+        </li>
+      </ul>
+    </div>
+
+    <h3>모델 ③ · 짝수/홀수 · 계수 · 상한 제한 조건 (치환 · 여사건 · 포함-배제 · 슬랙 변수)</h3>
+    <ul>
+      <li><strong>홀수 · 양의 짝수 조건 (배수 치환)</strong>:
+        <ul>
+          <li>\(x\)가 양의 홀수(\(1, 3, 5, \dots\)): \(x = 2x' + 1\) (\(x' \ge 0\)) 치환!</li>
+          <li>\(x\)가 양의 짝수(\(2, 4, 6, \dots\)): \(x = 2x' + 2\) (\(x' \ge 0\)) 치환! (<em>주의: \(0\)이 짝수에 포함되는지 문제의 '자연수 / 음이 아닌 정수' 조건을 반드시 확인!</em>)</li>
+        </ul>
+      </li>
+      <li><strong>계수가 다른 방정식 (예: \(x + y + 2z = 10\))</strong>: 계수가 가장 큰 변수(\(z = 0, 1, 2, 3, 4, 5\))로 먼저 <strong>경우를 분류</strong>한 뒤, 각 경우마다 남은 변수들에 중복조합을 적용해 합한다.</li>
+      <li><strong>상한 제한 조건 (\(x \le k\))</strong>:
+        <ul>
+          <li>단일 변수 상한(\(x \le 4\)): 여사건으로 \(x \ge 5\)인 경우를 뺀다!</li>
+          <li>다변수 상한(\(x \le 4,\; y \le 4,\; z \le 4\)): 사건 \(A: x \ge 5,\; B: y \ge 5,\; C: z \ge 5\)로 놓고 <strong>포함-배제 원리</strong> \(N(\text{전체}) - \sum N(A) + \sum N(A \cap B) - N(A \cap B \cap C)\) 적용! <em>(모든 상한이 같고 우변이 큰 경우 \(x' = 4 - x\) 역치환을 쓰면 한 줄 만에 풀리는 경우도 많다!)</em></li>
+        </ul>
+      </li>
+      <li><strong>부등식 해 (\(x + y + z \le r\)) → 슬랙(여유) 변수 \(w\) 도입!</strong>:
+        \(x + y + z\)가 \(r\) 이하라는 뜻은, 부족한 몫을 받아 줄 <strong>음 아닌 여유 변수 \(w \ge 0\)</strong>를 추가하여
+        $$ x + y + z + w = r \quad (x, y, z, w \ge 0) $$
+        로 바꾸는 것과 완벽히 1:1 대응한다 → 단숨에 <strong>\({}_4\mathrm{H}_r\)</strong>!
+      </li>
+    </ul>
+
+    <h3>모델 ④ · 단조증가(등호 포함 부등호) 함수의 개수</h3>
+    <p>
+      정의역 \(X = \{1, 2, \dots, r\}\), 공역 \(Y = \{1, 2, \dots, n\}\)에 대하여
+      $$ x_1 &lt; x_2 \implies f(x_1) \le f(x_2) $$
+      를 만족시키는 함수 \(f : X \to Y\)의 개수를 구해 봅시다.
+      순증가 함수(\(f(x_1) &lt; f(x_2)\))는 같은 함숫값을 두 번 쓸 수 없으므로 공역 \(n\)개에서 중복 없이 \(r\)개를 뽑아 크기순으로 자동 배정하는 <strong>\({}_n\mathrm{C}_r\)</strong>이었습니다.
+      반면 등호가 포함된 단조증가 함수(\(f(x_1) \le f(x_2)\))는 <strong>같은 함숫값을 여러 번 선택할 수 있으면서도 크기순으로 자동 배정</strong>되므로, 공역 \(n\)개에서 중복을 허락해 순서 없이 \(r\)개만 뽑는 <strong>중복조합 \({}_n\mathrm{H}_r\)</strong>이 됩니다!
+    </p>
+    <ul>
+      <li><strong>혼합 부등호 조건 팁</strong>: \(f(1) \le f(2) &lt; f(3) \le f(4)\)처럼 등호 없는 부등호(\(&lt;\))와 등호 있는 부등호(\(\le\))가 섞여 있을 때는 두 가지 무기 중 편한 쪽을 고른다:
+        <ol>
+          <li><strong>여사건 빼기</strong>: \((f(1) \le f(2) \le f(3) \le f(4)) - (f(1) \le f(2) = f(3) \le f(4)) = {}_n\mathrm{H}_4 - {}_n\mathrm{H}_3\).</li>
+          <li><strong>엄격 부등호 1칸 압축 변환</strong>: \(f(2) &lt; f(3)\)은 정수에서 \(f(2) \le f(3) - 1\)과 동치! 따라서 \(g(1)=f(1),\; g(2)=f(2),\; g(3)=f(3)-1,\; g(4)=f(4)-1\)로 두면 공역의 최댓값이 \(1\) 줄어든 단조증가 함수가 되어 곧바로 <strong>\({}_{n-1}\mathrm{H}_4\)</strong>!</li>
+        </ol>
+      </li>
+    </ul>
+
+    <h3>확장 모델 ⑤ · 다항식 전개에서 서로 다른 항의 개수</h3>
+    <p>
+      \((a + b + c)^n\)을 전개했을 때 동류항을 정리하고 남는 서로 다른 항들은 모두 \(a^p b^q c^r\) (\(p + q + r = n,\; p,q,r \ge 0\)) 꼴입니다.
+      따라서 <strong>서로 다른 항의 개수 = 방정식 \(p + q + r = n\)의 음이 아닌 정수해 개수 = \({}_3\mathrm{H}_n\)</strong>입니다!
+      <em>(주의: \((a+b)^m (c+d+e)^n\)처럼 앞뒤 괄호에 공통 문자가 전혀 없으면 \({}_2\mathrm{H}_m \times {}_3\mathrm{H}_n\)으로 곱하지만, \((a+b)^2 (a+c)^2\)처럼 같은 문자 \(a\)가 겹치면 동류항이 합쳐지므로 그대로 곱하면 안 됩니다!)</em>
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 중복조합 방정식 · 부등식 정수해 5종 변주</strong>
+      <p>다음 조건을 만족시키는 정수 순서쌍 \((x, y, z)\)의 개수를 각각 구하시오.</p>
+      <ol>
+        <li><strong>음이 아닌 정수해</strong> \(x + y + z = 10\):
+          \({}_3\mathrm{H}_{10} = {}_{3+10-1}\mathrm{C}_{10} = {}_{12}\mathrm{C}_2 = \mathbf{66}\).
+        </li>
+        <li><strong>자연수 해</strong> \(x + y + z = 10\) (\(x, y, z \ge 1\)):
+          \(x=x'+1,\; y=y'+1,\; z=z'+1\) (\(x',y',z' \ge 0\)) 치환 → \(x'+y'+z'=7\) → \({}_3\mathrm{H}_7 = {}_9\mathrm{C}_7 = {}_9\mathrm{C}_2 = \mathbf{36}\).
+        </li>
+        <li><strong>양의 홀수해</strong> \(x + y + z = 11\):
+          \(x=2x'+1,\; y=2y'+1,\; z=2z'+1\) (\(x',y',z' \ge 0\)) 치환 → \(2(x'+y'+z') + 3 = 11 \implies x'+y'+z' = 4\) → \({}_3\mathrm{H}_4 = {}_6\mathrm{C}_4 = {}_6\mathrm{C}_2 = \mathbf{15}\).
+        </li>
+        <li><strong>상한 제한 조건 (포함-배제 vs 역치환)</strong> \(x + y + z = 10\) (\(0 \le x, y, z \le 4\)):
+          <ul>
+            <li><strong>[풀이 1 · 포함-배제]</strong> 사건 \(A: x \ge 5,\; B: y \ge 5,\; C: z \ge 5\)라 두면
+              \(n(A) = n(B) = n(C) = {}_3\mathrm{H}_5 = {}_7\mathrm{C}_5 = 21\),
+              \(n(A \cap B) = n(B \cap C) = n(C \cap A) = {}_3\mathrm{H}_0 = 1\),
+              \(n(A \cap B \cap C) = 0\) (\(x+y+z \ge 15\)는 불가).
+              따라서 \(66 - 3(21) + 3(1) - 0 = \mathbf{6}\).
+            </li>
+            <li><strong>[풀이 2 · 상한 역치환 보너스]</strong> \(x'=4-x,\; y'=4-y,\; z'=4-z\)로 두면 \(0 \le x', y', z' \le 4\)이고 \(x'+y'+z' = 12 - 10 = 2\)! 합이 \(2\)이므로 상한 \(4\)를 넘을 일이 없어 곧바로 \({}_3\mathrm{H}_2 = {}_4\mathrm{C}_2 = \mathbf{6}\)!</li>
+          </ul>
+        </li>
+        <li><strong>부등식 해 (슬랙 변수)</strong> \(x + y + z \le 6\) (\(x, y, z \ge 0\)):
+          여유 변수 \(w \ge 0\)를 도입해 \(x + y + z + w = 6\)으로 변환 → \({}_4\mathrm{H}_6 = {}_9\mathrm{C}_6 = {}_9\mathrm{C}_3 = \mathbf{84}\).
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 단조증가 함수의 개수와 다항식 전개항</strong>
+      <p><strong>[문제 A · 단조증가 및 혼합 부등호 함수]</strong> 두 집합 \(X = \{1, 2, 3, 4\}\), \(Y = \{1, 2, 3, 4, 5, 6\}\)에 대하여 다음 조건을 만족시키는 함수 \(f : X \to Y\)의 개수를 구하시오.</p>
+      <ol>
+        <li>\(f(1) \le f(2) \le f(3) \le f(4)\): 공역 6개에서 중복 허락 4개 선택 → \({}_6\mathrm{H}_4 = {}_9\mathrm{C}_4 = \mathbf{126}\).</li>
+        <li>\(f(1) \le f(2) &lt; f(3) \le f(4)\):
+          <ul>
+            <li><strong>[풀이 1 · 여사건]</strong> \(({}_6\mathrm{H}_4) - (f(2)=f(3)\text{인 경우 } {}_6\mathrm{H}_3) = {}_9\mathrm{C}_4 - {}_8\mathrm{C}_3 = 126 - 56 = \mathbf{70}\).</li>
+            <li><strong>[풀이 2 · 압축 변환]</strong> \(g(1)=f(1),\; g(2)=f(2),\; g(3)=f(3)-1,\; g(4)=f(4)-1\)이면 \(1 \le g(1) \le g(2) \le g(3) \le g(4) \le 5\) → \({}_5\mathrm{H}_4 = {}_8\mathrm{C}_4 = \mathbf{70}\)!</li>
+          </ul>
+        </li>
+        <li>\(f(1) \le f(2) \le f(3) \le f(4)\)이고 \(f(2) = 3\):
+          \(f(1) \in \{1, 2, 3\}\) (3가지)이고, \(f(3), f(4) \in \{3, 4, 5, 6\}\) 중 중복 허락 2개 선택(\({}_4\mathrm{H}_2 = {}_5\mathrm{C}_2 = 10\)가지)이므로 곱의 법칙: \(3 \times 10 = \mathbf{30}\).
+        </li>
+      </ol>
+
+      <p><strong>[문제 B · 다항식 전개항]</strong> \((a+b)^3 (x+y+z)^4\)을 전개할 때 생기는 서로 다른 항의 개수를 구하시오.</p>
+      <ul>
+        <li>\((a+b)^3\)의 서로 다른 항은 \({}_2\mathrm{H}_3 = {}_4\mathrm{C}_3 = 4\)개, \((x+y+z)^4\)의 서로 다른 항은 \({}_3\mathrm{H}_4 = {}_6\mathrm{C}_4 = 15\)개.</li>
+        <li>두 괄호 사이에 겹치는 문자가 없으므로 동류항 병합이 일어나지 않아 \(4 \times 15 = \mathbf{60}\)개.</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 중복조합 Stars &amp; Bars 증명, 4대 동형 번역과 \({}_n\mathrm{H}_r\) 순서 오개념 처방</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "카페 메뉴 3종류(아메리카노·라떼·주스)에서 총 5잔을 주문하려 합니다. 주문서에 메뉴 이름 대신 '동그라미 5개와 칸막이 2개'만 그려서 바리스타에게 건네도 정확히 주문이 전달될까요?", "방정식 \(x + y + z = 5\)의 음이 아닌 정수해 개수와, \((x+y+z)^5\) 전개식의 서로 다른 항의 개수는 겉모습이 전혀 다른데 왜 답이 완벽히 똑같을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>\({}_n\mathrm{H}_r\)에서 \(n\)과 \(r\)을 거꾸로 적는 오류</strong>: 예컨대 \(x+y+z = 10\)을 보고 큰 숫자를 앞에 쓰는 버릇 때문에 \({}_{10}\mathrm{H}_3\)으로 오답을 냅니다. 처방으로 <strong>"앞자리 \(n\) = 구별되는 바구니(변수·문자 종류의 개수), 뒷자리 \(r\) = 나눠 줄 똑같은 구슬(우변의 합·차수)"</strong>로 고정하고, 공식 암기보다 <code>(구슬 r개 + 칸막이 n-1개) 중 칸막이 위치 고르기</code>를 매번 읊으며 \({}_{n+r-1}\mathrm{C}_r\)로 바로 변환하게 훈련하세요. ② <strong>자연수 해와 음이 아닌 정수해 혼동</strong>: 방정식 문제에 <strong>'음이 아닌 정수(\(\ge 0\))'인지 '자연수/양의 정수(\(\ge 1\))'인지 형광펜으로 먼저 동그라미 치는 루틴</strong>을 강제하면 실수가 90% 이상 사라집니다. ③ <strong>'서로 다른 사탕'과 '똑같은 사탕'의 혼동</strong>: 서로 다른 사탕 5개를 3명에게 주면 <strong>중복순열 \({}_3\Pi_5 = 3^5\)</strong>, 똑같은 사탕 5개를 3명에게 주면 <strong>중복조합 \({}_3\mathrm{H}_5 = 21\)</strong>임을 바로 대조해 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판 맨 위에 <code>★★|★★|★</code> 그림 하나를 크게 그려 두고, 그 아래에 세 화살표를 내려 <strong>① 주문서(아메2, 라떼2, 주스1) ② 방정식 해 \((2,2,1)\) ③ 다항식 항 \(x^2 y^2 z\) ④ 단조함수 \(f: \{1..5\} \to \{1,2,3\}\)의 함숫값 개수</strong>가 모두 <strong>단 하나의 그림의 4가지 번역어</strong>임을 보여 주면 학생들의 시야가 단번에 열립니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 1단원의 같은 것이 있는 순열(Stars &amp; Bars 증명의 직접 도구)(선수) ↔ 바로 뒤 3단원 이항정리 · 하키스틱(\(\sum_{k=0}^r {}_n\mathrm{H}_k = {}_{n+1}\mathrm{H}_r\)), 그리고 2대단원 <strong>확률의 치명적 오개념 예방</strong>(중복조합의 각 결과는 발생하는 확률이 똑같지 않으므로 — 예: 주사위 2개를 던질 때 \((1,1)\)은 1가지, \((1,2)\)는 2가지! — 확률의 분모로 \({}_n\mathrm{H}_r\)을 함부로 쓰면 절대 안 됨을 미리 예고할 것!).</li>
+        <li><strong>수업·평가 주의점</strong>: 수능 확률과 통계 28~30번 고난도 문항의 60% 이상이 중복조합 기반의 함수 개수 · 방정식 정수해에서 출제됩니다. 처음부터 복잡한 조건 3~4개가 겹친 킬러 문항을 던지기보다, <strong>① 기본형 → ② 하한 치환 → ③ 1개 상한 여사건 → ④ \(f(2)=3\) 같은 기준점 고정 분할</strong>의 4단계 사다리로 차근차근 사고를 확장해 주세요.</li>
+      </ul>
+    </details>
+
+    <h2>4대 핵심 계수법 완벽 통합 비교 — 순열 · 중복순열 · 조합 · 중복조합</h2>
+
+    <p>
+      이제 고등학교 수학에서 배우는 경우의 수 4대 핵심 도구 <strong>순열(\({}_n\mathrm{P}_r\)), 중복순열(\({}_n\Pi_r\)), 조합(\({}_n\mathrm{C}_r\)), 중복조합(\({}_n\mathrm{H}_r\))</strong>이 모두 완성되었습니다.
+      실전 문제에서 어떤 공식을 꺼내야 할지 망설여질 때는 오직 두 가지 질문만 던지세요:
+      <strong>"① 순서를 바꾸면 다른 경우인가?"</strong> 그리고 <strong>"② 똑같은 대상을 또 골라도 되는가?"</strong>
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 390" width="720" height="390" role="img" aria-label="4대 계수법 순열 중복순열 조합 중복조합 2x2 결정 매트릭스 도해">
+        <rect x="0" y="0" width="720" height="390" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">4대 핵심 계수법 2×2 결정 매트릭스 (n=3 {a, b, c}에서 r=2개 선택 예시 비교)</text>
+
+        <!-- Column Headers (Repetition) -->
+        <rect x="116" y="42" width="290" height="32" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" />
+        <text x="261" y="63" font-size="13" font-weight="700" text-anchor="middle" fill="#1e40af">중복 불가 (✕) · n ≥ r 필수</text>
+        <rect x="416" y="42" width="290" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+        <text x="561" y="63" font-size="13" font-weight="700" text-anchor="middle" fill="#92400e">중복 허용 (○) · n &lt; r 가능</text>
+
+        <!-- Row Headers (Order) -->
+        <rect x="16" y="84" width="90" height="140" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.4" />
+        <text x="61" y="138" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">순서</text>
+        <text x="61" y="158" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">고려 (○)</text>
+        <text x="61" y="182" font-size="10.5" text-anchor="middle" fill="#15803d">ab ≠ ba</text>
+        <text x="61" y="198" font-size="10.5" text-anchor="middle" fill="#15803d">(줄 세우기)</text>
+
+        <rect x="16" y="234" width="90" height="140" rx="6" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.4" />
+        <text x="61" y="288" font-size="13" font-weight="700" text-anchor="middle" fill="#9d174d">순서</text>
+        <text x="61" y="308" font-size="13" font-weight="700" text-anchor="middle" fill="#9d174d">무관 (✕)</text>
+        <text x="61" y="332" font-size="10.5" text-anchor="middle" fill="#be185d">ab = ba</text>
+        <text x="61" y="348" font-size="10.5" text-anchor="middle" fill="#be185d">(묶어 뽑기)</text>
+
+        <!-- Cell 1: Top-Left = nPr -->
+        <rect x="116" y="84" width="290" height="140" rx="8" fill="#f8fafc" stroke="#2b6cb0" stroke-width="1.8" />
+        <rect x="128" y="94" width="266" height="28" rx="5" fill="#dbeafe" />
+        <text x="261" y="113" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">순열  ₙPᵣ = n! / (n-r)!</text>
+        <text x="132" y="140" font-size="11.5" fill="#1e293b"><tspan font-weight="700" fill="#1e4e8c">함수:</tspan> 일대일함수 (x₁≠x₂ ⇒ f(x₁)≠f(x₂))</text>
+        <text x="132" y="159" font-size="11.5" fill="#1e293b"><tspan font-weight="700" fill="#1e4e8c">분배:</tspan> 서로 다른 공 r → 다른 상자 n (최대 1개)</text>
+        <rect x="128" y="170" width="266" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="261" y="187" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e4e8c">₃P₂ = 3×2 = 6가지</text>
+        <text x="261" y="205" font-size="11.5" text-anchor="middle" fill="#334155">(a,b), (b,a), (a,c), (c,a), (b,c), (c,b)</text>
+
+        <!-- Cell 2: Top-Right = nΠr -->
+        <rect x="416" y="84" width="290" height="140" rx="8" fill="#f8fafc" stroke="#d97706" stroke-width="1.8" />
+        <rect x="428" y="94" width="266" height="28" rx="5" fill="#fef3c7" />
+        <text x="561" y="113" font-size="13.5" font-weight="700" text-anchor="middle" fill="#92400e">중복순열  ₙΠᵣ = nʳ</text>
+        <text x="432" y="140" font-size="11.5" fill="#1e293b"><tspan font-weight="700" fill="#b45309">함수:</tspan> 전체 함수 f : X → Y (제약 없음)</text>
+        <text x="432" y="159" font-size="11.5" fill="#1e293b"><tspan font-weight="700" fill="#b45309">분배:</tspan> 서로 다른 공 r → 다른 상자 n (빈 상자 OK)</text>
+        <rect x="428" y="170" width="266" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="561" y="187" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b45309">₃Π₂ = 3² = 9가지</text>
+        <text x="561" y="205" font-size="11" text-anchor="middle" fill="#334155">aa, ab, ac, ba, bb, bc, ca, cb, cc</text>
+
+        <!-- Cell 3: Bottom-Left = nCr -->
+        <rect x="116" y="234" width="290" height="140" rx="8" fill="#f8fafc" stroke="#2f855a" stroke-width="1.8" />
+        <rect x="128" y="244" width="266" height="28" rx="5" fill="#dcfce7" />
+        <text x="261" y="263" font-size="13.5" font-weight="700" text-anchor="middle" fill="#166534">조합  ₙCᵣ = ₙPᵣ / r!</text>
+        <text x="132" y="290" font-size="11" fill="#1e293b"><tspan font-weight="700" fill="#166534">함수:</tspan> 순증가 (x₁ &lt; x₂ ⇒ f(x₁) &lt; f(x₂))</text>
+        <text x="132" y="309" font-size="11" fill="#1e293b"><tspan font-weight="700" fill="#166534">분배:</tspan> 같은 공 r → 다른 상자 n (최대 1개)</text>
+        <rect x="128" y="320" width="266" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="261" y="337" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">₃C₂ = 3가지</text>
+        <text x="261" y="355" font-size="11.5" text-anchor="middle" fill="#334155">{a, b},  {a, c},  {b, c}</text>
+
+        <!-- Cell 4: Bottom-Right = nHr -->
+        <rect x="416" y="234" width="290" height="140" rx="8" fill="#f8fafc" stroke="#be185d" stroke-width="1.8" />
+        <rect x="428" y="244" width="266" height="28" rx="5" fill="#fce7f3" />
+        <text x="561" y="263" font-size="13.5" font-weight="700" text-anchor="middle" fill="#9d174d">중복조합  ₙHᵣ = ₙ₊ᵣ₋₁Cᵣ</text>
+        <text x="432" y="290" font-size="11" fill="#1e293b"><tspan font-weight="700" fill="#9d174d">함수:</tspan> 단조증가 (x₁ &lt; x₂ ⇒ f(x₁) ≤ f(x₂))</text>
+        <text x="432" y="309" font-size="11" fill="#1e293b"><tspan font-weight="700" fill="#9d174d">분배:</tspan> 같은 공 r → 다른 상자 n (빈 상자 OK)</text>
+        <rect x="428" y="320" width="266" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="561" y="337" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9d174d">₃H₂ = ₄C₂ = 6가지</text>
+        <text x="561" y="355" font-size="11.5" text-anchor="middle" fill="#334155">aa, ab, ac, bb, bc, cc  (x+y+z=2 해)</text>
+      </svg>
+      <div class="caption">4대 핵심 계수법 2×2 매트릭스: 순서(행)와 중복(열) 두 기준만으로 nPr, nΠr, nCr, nHr을 단번에 판별할 수 있다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>순열 · 중복순열 · 조합 · 중복조합 완벽 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>순열 (\({}_n\mathrm{P}_r\))</th>
+          <th>중복순열 (\({}_n\Pi_r\))</th>
+          <th>조합 (\({}_n\mathrm{C}_r\))</th>
+          <th>중복조합 (\({}_n\mathrm{H}_r\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>순서 고려 여부</strong></td>
+          <td><strong>고려 (○)</strong> — \(ab \neq ba\)</td>
+          <td><strong>고려 (○)</strong> — \(ab \neq ba\)</td>
+          <td><strong>무관 (✕)</strong> — \(ab = ba\)</td>
+          <td><strong>무관 (✕)</strong> — \(ab = ba\)</td>
+        </tr>
+        <tr>
+          <td><strong>중복 허용 여부</strong></td>
+          <td><strong>불가 (✕)</strong></td>
+          <td><strong>허용 (○)</strong></td>
+          <td><strong>불가 (✕)</strong></td>
+          <td><strong>허용 (○)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>\(n, r\) 크기 조건</strong></td>
+          <td>\(n \ge r \ge 0\)</td>
+          <td><strong>\(n &lt; r\) 가능</strong> (\(n \ge 1, r \ge 0\))</td>
+          <td>\(n \ge r \ge 0\)</td>
+          <td><strong>\(n &lt; r\) 가능</strong> (\(n \ge 1, r \ge 0\))</td>
+        </tr>
+        <tr>
+          <td><strong>계산 공식</strong></td>
+          <td>\(\dfrac{n!}{(n-r)!}\)</td>
+          <td>\(n^r\)</td>
+          <td>\(\dfrac{n!}{r!\,(n-r)!}\)</td>
+          <td>\({}_{n+r-1}\mathrm{C}_r = \dfrac{(n+r-1)!}{r!\,(n-1)!}\)</td>
+        </tr>
+        <tr>
+          <td><strong>함수 모델<br>\(f: X \to Y\)<br>(\(|X|=r, |Y|=n\))</strong></td>
+          <td><strong>일대일함수</strong><br>\(x_1 \neq x_2 \Rightarrow f(x_1) \neq f(x_2)\)</td>
+          <td><strong>일반 함수 전체</strong><br>(제약 조건 없음)</td>
+          <td><strong>순증가(감소) 함수</strong><br>\(x_1 &lt; x_2 \Rightarrow f(x_1) &lt; f(x_2)\)</td>
+          <td><strong>단조증가(감소) 함수</strong><br>\(x_1 &lt; x_2 \Rightarrow f(x_1) \le f(x_2)\)</td>
+        </tr>
+        <tr>
+          <td><strong>공 \(r\)개 → 상자 \(n\)개 분배</strong></td>
+          <td><strong>다른 공</strong> → 다른 상자<br>(상자당 최대 1개)</td>
+          <td><strong>다른 공</strong> → 다른 상자<br>(빈 상자 허용)</td>
+          <td><strong>같은 공</strong> → 다른 상자<br>(상자당 최대 1개)</td>
+          <td><strong>같은 공</strong> → 다른 상자<br>(빈 상자 허용)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 실생활 · 대수 모델</strong></td>
+          <td>회장·부회장 선출, 이어달리기 순번</td>
+          <td><strong>기명 투표</strong>, 모스 부호, 편지 → 우체통, 비밀번호</td>
+          <td>대표위원 선출, 로또 번호, 부분집합 원소 택하기</td>
+          <td><strong>무기명 투표</strong>, \(x_1+\cdots+x_n = r\) 정수해, \((a+b+c)^r\) 항 개수</td>
+        </tr>
+        <tr>
+          <td><strong>\(n=4, r=2\) 계산 비교</strong></td>
+          <td>\({}_4\mathrm{P}_2 = 12\)</td>
+          <td>\({}_4\Pi_2 = 4^2 = 16\)</td>
+          <td>\({}_4\mathrm{C}_2 = 6\)</td>
+          <td>\({}_4\mathrm{H}_2 = {}_5\mathrm{C}_2 = 10\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>실전 분배 문제 최다 함정 · '서로 다른 사탕' vs '똑같은 사탕'</strong>
+      <p>
+        문제 문장 속 딱 두 글자(<em>"서로 다른"</em> vs <em>"같은"</em>)가 공식을 완전히 갈라놓습니다!
+      </p>
+      <ul>
+        <li><strong>서로 다른</strong> 사탕 5개를 3명에게 나누어 주기 (못 받는 사람 허용) → 사탕마다 받을 사람 3명 중 선택 = <strong>중복순열 \({}_3\Pi_5 = 3^5 = 243\)</strong>.</li>
+        <li><strong>같은 종류의</strong> 사탕 5개를 3명에게 나누어 주기 (못 받는 사람 허용) → 누가 몇 개 받는지(\(x+y+z=5\))만 중요 = <strong>중복조합 \({}_3\mathrm{H}_5 = {}_7\mathrm{C}_5 = 21\)</strong>.</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 순열 · 중복순열 · 조합 · 중복조합 통합 판별 훈련과 공·상자 모델링</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "집합 \(X=\{1,2,3\}\)에서 \(Y=\{1,2,3,4,5\}\)로 가는 함수의 개수를 묻는데 조건이 4가지로 바뀝니다: ① 제약 없음 ② 일대일함수 ③ \(f(1)&lt;f(2)&lt;f(3)\) ④ \(f(1)\le f(2)\le f(3)\). 이 4문제가 4대 계수법과 정확히 하나씩 짝지어진다는 걸 바로 연결해 볼 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>단원별 분리 학습의 함정</strong>: 중복순열 단원 연습문제 풀 때는 다 \(n^r\)로 맞추고, 중복조합 단원 풀 때는 다 \({}_n\mathrm{H}_r\)로 맞추지만, 막상 <strong>시험지에 섞여 나오면</strong> 공식을 고르지 못합니다. 처방으로 2단원 말미에 반드시 '제목 가린 8문항 혼합 분류 퀴즈'(사탕·투표·함수·숫자 2개씩 뒤섞기)를 10분간 실시해 <em>공식을 고르는 이유</em>를 먼저 말하게 하세요. ② <strong>\({}_n\mathrm{H}_r\)을 \(\frac{{}_n\Pi_r}{r!}\)로 착각하는 치명적 오개념</strong>: 조합이 \({}_n\mathrm{C}_r = \frac{{}_n\mathrm{P}_r}{r!}\)이므로 중복조합도 \(\frac{n^r}{r!}\)이라고 유추하는 학생이 의외로 많습니다! 반례(\({}_3\Pi_2 = 9\)인데 \(9/2! = 4.5\)는 정수조차 아님! <code>aa</code>는 순서를 바꿔도 1개, <code>ab</code>는 2개로 중복 배수가 일정하지 않기 때문!)를 보여 주면 완벽히 납득합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판 정중앙에 위 <strong>2×2 매트릭스</strong>를 크게 그린 뒤, 네 칸 모두에 똑같은 재료(\(n=3, r=2\))를 넣어 결과값(6, 9, 3, 6)과 실제 나열 목록을 나란히 적어 비교합니다. 특히 <strong>중복순열(9) → 중복조합(6)</strong>으로 갈 때 <code>aa, bb, cc</code>는 1개 그대로이고 <code>ab/ba, ac/ca, bc/cb</code>만 절반으로 줄어들었음을 눈으로 확인시키면 왜 \(r!\)로 나눌 수 없는지 1초 만에 깨닫습니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 순열·조합과 고2 중복순열·중복조합을 하나로 통합하는 단원 정리 차시입니다. 특히 '공과 상자 분배(Twelvefold Way의 핵심 4셀)' 관점을 잡아 두면, 향후 대학 이산수학(스털링 수 · 자연수 분할)이나 컴퓨터과학 조합 알고리즘으로도 매끄럽게 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 평가 시 단순 공식 계산(\({}_5\mathrm{H}_3\) 계산)보다, <strong>동일한 문맥에서 '서로 다른 / 같은' 또는 '부등호 / 등호 포함 부등호' 한 단어만 바꾼 쌍둥이 문항</strong>을 출제하여 개념의 정밀한 구분 능력을 측정하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 이항정리와 이항계수의 성질 -->
+    <!-- ===================================================================== -->
+    <h1>이항정리와 이항계수의 성질</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12확통01-03</var></span>
+      <ul>
+        <li><strong>성취기준 <var>12확통01-03</var></strong>: 이항정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.</li>
+        <li><strong>다항식의 전개 (중3 · 공통수학1)</strong>: \((a+b)^2 = a^2 + 2ab + b^2\), \((a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\).</li>
+        <li><strong>조합의 성질 (공통수학1)</strong>: \({}_n\mathrm{C}_0 = {}_n\mathrm{C}_n = 1\), 대칭성 \({}_n\mathrm{C}_r = {}_n\mathrm{C}_{n-r}\), 파스칼 항등식 \({}_{n-1}\mathrm{C}_{r-1} + {}_{n-1}\mathrm{C}_r = {}_n\mathrm{C}_r\).</li>
+        <li><strong>2022 개정 평가 유의사항</strong>: 항이 3개 이상인 복잡한 다항정리 문제나 허수단위 \(i\)가 포함된 이항정리 문제는 다루지 않는다.</li>
+      </ul>
+    </div>
+
+    <p>
+      중3 때 배운 \((a+b)^2 = a^2 + 2ab + b^2\)과 고1 때 배운 \((a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\)의 계수 <code>1, 2, 1</code>과 <code>1, 3, 3, 1</code>은 어디서 온 숫자일까요?
+      다항식의 전개라는 <strong>대수학</strong>의 계산 속에, 사실은 <strong>조합 \({}_n\mathrm{C}_r\)</strong>이라는 <strong>경우의 수</strong>가 완벽하게 숨어 있습니다!
+      이 놀라운 다리를 놓는 정리가 바로 <strong>이항정리(Binomial Theorem)</strong>입니다.
+    </p>
+
+    <h2>이항정리 (\((a+b)^n\))와 일반항의 조합론적 의미 + 다항정리 맛보기</h2>
+
+    <div class="formula-box">
+      <strong>이항정리 (Binomial Theorem)</strong>
+      자연수 \(n\)에 대하여 다항식 \((a+b)^n\)을 전개하면 다음과 같다:
+      $$ (a+b)^n = {}_n\mathrm{C}_0 a^n + {}_n\mathrm{C}_1 a^{n-1} b + {}_n\mathrm{C}_2 a^{n-2} b^2 + \cdots + {}_n\mathrm{C}_r a^{n-r} b^r + \cdots + {}_n\mathrm{C}_n b^n = \sum_{r=0}^{n} {}_n\mathrm{C}_r\, a^{n-r} b^r $$
+      <ul>
+        <li><strong>일반항 (General Term)</strong>: \(\mathbf{{}_n\mathrm{C}_r\, a^{n-r} b^r}\) (\(r = 0, 1, 2, \dots, n\)) — 전개식의 모든 항을 대표하는 꼴!</li>
+        <li><strong>이항계수 (Binomial Coefficient)</strong>: 각 항 앞의 조합의 수 \({}_n\mathrm{C}_0,\; {}_n\mathrm{C}_1,\; \dots,\; {}_n\mathrm{C}_n\).</li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 증명 · 이항정리의 조합론적 의미</strong>
+      <p>
+        \((a+b)^n\)은 똑같은 인수 \((a+b)\)를 \(n\)번 곱한 식이다:
+        $$ (a+b)^n = \underbrace{(a+b)(a+b)(a+b)\cdots(a+b)}_{n\text{개의 괄호}} $$
+      </p>
+      <ol>
+        <li>분배법칙에 의해 전개식의 각 항은 \(n\)개의 괄호 각각에서 \(a\) 또는 \(b\) 중 <strong>정확히 하나씩을 꺼내어 모두 곱한 것</strong>이다.</li>
+        <li>그중 <strong>\(a^{n-r} b^r\)</strong>이라는 항이 만들어지려면, \(n\)개의 괄호 중 <strong>\(b\)를 꺼낼 \(r\)개의 괄호를 선택</strong>하고, 나머지 \((n-r)\)개의 괄호에서는 모두 \(a\)를 꺼내야 한다.</li>
+        <li>\(n\)개의 괄호 중 \(r\)개의 괄호를 선택하는 경우의 수가 정확히 <strong>\({}_n\mathrm{C}_r\)</strong>(또는 \(a\) \((n-r)\)개와 \(b\) \(r\)개의 같은 것이 있는 순열 \(\dfrac{n!}{(n-r)!\,r!}\))이므로, 동류항 \(a^{n-r} b^r\)은 정확히 \({}_n\mathrm{C}_r\)번 나타난다! \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <h3>확장 맛보기 · 다항정리 (Multinomial Theorem)와의 자연스러운 연결</h3>
+    <p>
+      위 증명의 '같은 것이 있는 순열' 관점을 항이 3개인 식 \((a + b + c)^n\)으로 그대로 확장해 보면, \(n\)개의 괄호 중 \(a\)를 \(p\)번, \(b\)를 \(q\)번, \(c\)를 \(r\)번 (\(p + q + r = n\), 음이 아닌 정수) 꺼내어 만드는 항 \(a^p b^q c^r\)의 개수는 곧바로 같은 것이 있는 순열과 같습니다:
+    </p>
+    <div class="formula-box">
+      <strong>다항정리 확장 맛보기 (참고 · 같은 것이 있는 순열의 직접 응용)</strong>
+      $$ (a + b + c)^n \text{ 의 전개식에서 } a^p b^q c^r \text{ 의 계수} = \frac{n!}{p!\, q!\, r!} \qquad (p+q+r = n,\; p,q,r \ge 0) $$
+      <em>※ 2022 개정 교육과정에서는 3항 이상의 복잡한 다항정리를 별도 단원으로 출제하지 않지만, 이 원리는 1단원 '같은 것이 있는 순열' 또는 \(\{(a+b)+c\}^n\)에 이항정리를 2번 적용하여 완벽히 해석할 수 있습니다.</em>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 이항정리 일반항 활용 3종 (+ 다항정리 맛보기)</strong>
+      <p><strong>[문제 A · 유리식 포함 이항식의 특정 항]</strong> \(\left(2x - \dfrac{1}{x^2}\right)^6\)의 전개식에서 상수항, \(x^3\)의 계수, \(x^2\)의 계수를 각각 구하시오.</p>
+      <ul>
+        <li>일반항 작성(<strong>부호 \((-1)^r\)과 계수 \(2^{6-r}\)을 절대 빠뜨리지 말 것!</strong>):
+          $$ {}_6\mathrm{C}_r (2x)^{6-r} \left(-\frac{1}{x^2}\right)^r = {}_6\mathrm{C}_r \cdot 2^{6-r} (-1)^r \cdot x^{(6-r) - 2r} = {}_6\mathrm{C}_r \cdot 2^{6-r} (-1)^r \cdot x^{6 - 3r} $$
+        </li>
+        <li><strong>상수항</strong>(\(x^0\)): \(6 - 3r = 0 \implies r = 2\) → \({}_6\mathrm{C}_2 \cdot 2^4 (-1)^2 = 15 \times 16 = \mathbf{240}\).</li>
+        <li><strong>\(x^3\)의 계수</strong>: \(6 - 3r = 3 \implies r = 1\) → \({}_6\mathrm{C}_1 \cdot 2^5 (-1)^1 = 6 \times 32 \times (-1) = \mathbf{-192}\).</li>
+        <li><strong>\(x^2\)의 계수</strong>: \(6 - 3r = 2 \implies r = \frac{4}{3}\)은 정수가 아니므로 해당 항 자체가 존재하지 않는다 → 계수는 <strong>\(0\)</strong>!</li>
+      </ul>
+
+      <p><strong>[문제 B · 두 이항식의 곱]</strong> \((1 + 2x)^4 (1 - x)^5\)의 전개식에서 \(x^2\)의 계수를 구하시오.</p>
+      <ul>
+        <li>앞 식에서 \(x^p\), 뒤 식에서 \(x^q\)를 꺼내어 \(p + q = 2\)가 되는 \((p, q)\) 쌍을 모두 분류한다:
+          <ul>
+            <li>\((p, q) = (0, 2)\): \({}_4\mathrm{C}_0 \cdot 2^0 \times {}_5\mathrm{C}_2 (-1)^2 = 1 \times 10 = 10\)</li>
+            <li>\((p, q) = (1, 1)\): \({}_4\mathrm{C}_1 \cdot 2^1 \times {}_5\mathrm{C}_1 (-1)^1 = 8 \times (-5) = -40\)</li>
+            <li>\((p, q) = (2, 0)\): \({}_4\mathrm{C}_2 \cdot 2^2 \times {}_5\mathrm{C}_0 (-1)^0 = 24 \times 1 = 24\)</li>
+          </ul>
+        </li>
+        <li>합산: \(10 - 40 + 24 = \mathbf{-6}\).</li>
+      </ul>
+
+      <p><strong>[문제 C · 다항정리 맛보기]</strong> \((x + y + 2)^5\)의 전개식에서 \(x^2 y\)의 계수를 구하시오.</p>
+      <ul>
+        <li><strong>[풀이 1 · 같은 것이 있는 순열]</strong> \(x\) 2번, \(y\) 1번, \(2\) 2번을 택해야 하므로 \(\dfrac{5!}{2!\,1!\,2!} \cdot x^2 \cdot y^1 \cdot 2^2 = 30 \times 4\, x^2 y \implies \mathbf{120}\).</li>
+        <li><strong>[풀이 2 · 이항정리 이중 적용]</strong> \(\{(x+y)+2\}^5\)에서 \((x+y)^3 \cdot 2^2\) 항의 계수는 \({}_5\mathrm{C}_2 \cdot 2^2 = 40\), 다시 \((x+y)^3\)에서 \(x^2 y\)의 계수는 \({}_3\mathrm{C}_1 = 3\) → \(40 \times 3 = \mathbf{120}\).</li>
+      </ul>
+    </div>
+
+    <h2>파스칼의 삼각형과 하키스틱(Hockey-stick) 성질</h2>
+
+    <p>
+      \((a+b)^n\)의 이항계수 \({}_n\mathrm{C}_r\)을 \(n = 0, 1, 2, 3, \dots\)에 따라 위에서부터 삼각형 모양으로 배열한 수표를 <strong>파스칼의 삼각형(Pascal's Triangle)</strong>이라 합니다.
+      이 삼각형 안에는 단순한 계산을 넘어 조합론의 가장 아름다운 항등식들이 기하학적 패턴으로 숨어 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>파스칼의 삼각형 3대 핵심 성질</strong>
+      <ol>
+        <li><strong>좌우 대칭성</strong>: \({}_n\mathrm{C}_r = {}_n\mathrm{C}_{n-r}\) (각 행의 양 끝은 항상 \(1\)이고 좌우 대칭이다.)</li>
+        <li><strong>파스칼의 항등식 (바로 위 두 수의 합 = 아래 수)</strong>:
+          $$ {}_{n-1}\mathrm{C}_{r-1} + {}_{n-1}\mathrm{C}_r = {}_n\mathrm{C}_r \qquad (1 \le r \le n-1) $$
+        </li>
+        <li><strong>하키스틱(Hockey-stick) 성질</strong> — 양 끝 빗변(\(1\))에서 출발해 대각선으로 내려오며 더하면, 마지막 항에서 <strong>안쪽으로 꺾인 한 칸 아래 숫자</strong>와 정확히 같다!
+          <ul>
+            <li><strong>오른쪽 아래 사선 합</strong> (아래 숫자 고정, 위 숫자 증가):
+              $$ {}_r\mathrm{C}_r + {}_{r+1}\mathrm{C}_r + {}_{r+2}\mathrm{C}_r + \cdots + {}_n\mathrm{C}_r = {}_{n+1}\mathrm{C}_{r+1} $$
+            </li>
+            <li><strong>왼쪽 아래 사선 합</strong> (위·아래 숫자 모두 1씩 증가):
+              $$ {}_r\mathrm{C}_0 + {}_{r+1}\mathrm{C}_1 + {}_{r+2}\mathrm{C}_2 + \cdots + {}_{r+k}\mathrm{C}_k = {}_{r+k+1}\mathrm{C}_k $$
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>핵심 증명 · 파스칼 항등식(이야기 증명) &amp; 하키스틱(도미노 연쇄 합병)</strong>
+      <ol>
+        <li><strong>[파스칼 항등식의 조합론적 증명 — '특정 학생 철수' 기준 분할]</strong>
+          철수를 포함한 \(n\)명 중 대표 \(r\)명을 뽑는 모든 경우(\({}_n\mathrm{C}_r\))는 서로 배반인 두 경우로 완벽히 나뉜다:
+          <ul>
+            <li>① <strong>철수가 뽑히는 경우</strong>: 철수는 이미 확정, 나머지 \((n-1)\)명 중 \((r-1)\)명 추가 선발 → \({}_{n-1}\mathrm{C}_{r-1}\).</li>
+            <li>② <strong>철수가 뽑히지 않는 경우</strong>: 철수 제외, 나머지 \((n-1)\)명 중 \(r\)명 선발 → \({}_{n-1}\mathrm{C}_r\).</li>
+          </ul>
+          합의 법칙에 의해 \({}_n\mathrm{C}_r = {}_{n-1}\mathrm{C}_{r-1} + {}_{n-1}\mathrm{C}_r\)! \(\blacksquare\)
+        </li>
+        <li><strong>[하키스틱 성질의 도미노 연쇄 증명]</strong>
+          첫 항 \({}_r\mathrm{C}_r = 1\)을 <strong>\({}_{r+1}\mathrm{C}_{r+1} = 1\)</strong>로 살짝 갈아 끼우면, 파스칼 항등식이 도미노처럼 연쇄 폭발한다:
+          $$ \underbrace{\mathbf{{}_{r+1}\mathrm{C}_{r+1}} + {}_{r+1}\mathrm{C}_r}_{{}_{r+2}\mathrm{C}_{r+1}} + {}_{r+2}\mathrm{C}_r + \cdots + {}_n\mathrm{C}_r = \underbrace{{}_{r+2}\mathrm{C}_{r+1} + {}_{r+2}\mathrm{C}_r}_{{}_{r+3}\mathrm{C}_{r+1}} + \cdots + {}_n\mathrm{C}_r = \cdots = {}_{n+1}\mathrm{C}_{r+1} \quad \blacksquare $$
+          <em>(보너스 연결: 중복조합으로 번역하면 \({}_n\mathrm{H}_0 + {}_n\mathrm{H}_1 + \cdots + {}_n\mathrm{H}_r = {}_{n+1}\mathrm{H}_r\), 즉 부등식 해 슬랙 변수 공식과 완벽히 같은 항등식이다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 385" width="720" height="385" role="img" aria-label="파스칼의 삼각형과 하키스틱 성질 시각화 도해">
+        <rect x="0" y="0" width="720" height="385" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">파스칼의 삼각형 (n=0 ~ 6) &amp; 양방향 하키스틱(Hockey-stick) 성질 시각화</text>
+
+        <!-- Row labels on far left -->
+        <g font-size="11" font-weight="700" fill="#64748b">
+          <text x="20" y="64">n=0</text>
+          <text x="20" y="109">n=1</text>
+          <text x="20" y="154">n=2</text>
+          <text x="20" y="199">n=3</text>
+          <text x="20" y="244">n=4</text>
+          <text x="20" y="289">n=5</text>
+          <text x="20" y="334">n=6</text>
+        </g>
+
+        <!-- Geometry: center x=275, row y = 60 + 45*n, col step dx=66, x(n,r) = 275 + (r - n/2)*66 -->
+        <!-- Green Hockey-stick (Left edge -> right-down -> bends left): ₂C₀ + ₃C₁ + ₄C₂ = ₅C₂ (1+3+6=10) -->
+        <path d="M 209 150 L 275 240 L 242 285" fill="none" stroke="#16a34a" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity="0.18" />
+        <path d="M 209 150 L 275 240 L 242 285" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3" />
+
+        <!-- Blue Hockey-stick (Right edge -> left-down -> bends right): ₃C₃ + ₄C₃ + ₅C₃ = ₆C₄ (1+4+10=15) -->
+        <path d="M 374 195 L 308 285 L 341 330" fill="none" stroke="#2563eb" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity="0.18" />
+        <path d="M 374 195 L 308 285 L 341 330" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3" />
+
+        <!-- Pascal addition arrows example: (1,0)+(1,1)->(2,1) -->
+        <line x1="250" y1="118" x2="269" y2="137" stroke="#d97706" stroke-width="1.8" />
+        <line x1="300" y1="118" x2="281" y2="137" stroke="#d97706" stroke-width="1.8" />
+
+        <!-- Pascal Triangle Nodes (n=0 to 6) -->
+        <g text-anchor="middle">
+          <!-- n=0: (275,60) -->
+          <circle cx="275" cy="60" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="275" y="60" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="275" y="71" font-size="8.5" fill="#64748b">₀C₀</text>
+
+          <!-- n=1: 242, 308 -->
+          <circle cx="242" cy="105" r="16" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+          <text x="242" y="105" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="242" y="116" font-size="8.5" fill="#64748b">₁C₀</text>
+          <circle cx="308" cy="105" r="16" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+          <text x="308" y="105" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="308" y="116" font-size="8.5" fill="#64748b">₁C₁</text>
+
+          <!-- n=2: 209(G), 275, 341 -->
+          <circle cx="209" cy="150" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+          <text x="209" y="150" font-size="11.5" font-weight="700" fill="#166534">1</text>
+          <text x="209" y="161" font-size="8.5" fill="#15803d">₂C₀</text>
+          <circle cx="275" cy="150" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+          <text x="275" y="150" font-size="11.5" font-weight="700" fill="#92400e">2</text>
+          <text x="275" y="161" font-size="8.5" fill="#92400e">₂C₁</text>
+          <circle cx="341" cy="150" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="341" y="150" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="341" y="161" font-size="8.5" fill="#64748b">₂C₂</text>
+
+          <!-- n=3: 176, 242(G), 308, 374(B) -->
+          <circle cx="176" cy="195" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="176" y="195" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="176" y="206" font-size="8.5" fill="#64748b">₃C₀</text>
+          <circle cx="242" cy="195" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+          <text x="242" y="195" font-size="11.5" font-weight="700" fill="#166534">3</text>
+          <text x="242" y="206" font-size="8.5" fill="#15803d">₃C₁</text>
+          <circle cx="308" cy="195" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="308" y="195" font-size="11.5" font-weight="700" fill="#1e293b">3</text>
+          <text x="308" y="206" font-size="8.5" fill="#64748b">₃C₂</text>
+          <circle cx="374" cy="195" r="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="374" y="195" font-size="11.5" font-weight="700" fill="#1e40af">1</text>
+          <text x="374" y="206" font-size="8.5" fill="#1d4ed8">₃C₃</text>
+
+          <!-- n=4: 143, 209, 275(G), 341(B), 407 -->
+          <circle cx="143" cy="240" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="143" y="240" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="143" y="251" font-size="8.5" fill="#64748b">₄C₀</text>
+          <circle cx="209" cy="240" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="209" y="240" font-size="11.5" font-weight="700" fill="#1e293b">4</text>
+          <text x="209" y="251" font-size="8.5" fill="#64748b">₄C₁</text>
+          <circle cx="275" cy="240" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+          <text x="275" y="240" font-size="11.5" font-weight="700" fill="#166534">6</text>
+          <text x="275" y="251" font-size="8.5" fill="#15803d">₄C₂</text>
+          <circle cx="341" cy="240" r="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="341" y="240" font-size="11.5" font-weight="700" fill="#1e40af">4</text>
+          <text x="341" y="251" font-size="8.5" fill="#1d4ed8">₄C₃</text>
+          <circle cx="407" cy="240" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="407" y="240" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="407" y="251" font-size="8.5" fill="#64748b">₄C₄</text>
+
+          <!-- n=5: 110, 176, 242(G-tip), 308(B), 374, 440 -->
+          <circle cx="110" cy="285" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="110" y="285" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="110" y="296" font-size="8.5" fill="#64748b">₅C₀</text>
+          <circle cx="176" cy="285" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="176" y="285" font-size="11.5" font-weight="700" fill="#1e293b">5</text>
+          <text x="176" y="296" font-size="8.5" fill="#64748b">₅C₁</text>
+          <circle cx="242" cy="285" r="17" fill="#16a34a" stroke="#14532d" stroke-width="2" />
+          <text x="242" y="285" font-size="12" font-weight="700" fill="#ffffff">10</text>
+          <text x="242" y="296" font-size="8.5" fill="#dcfce7">₅C₂</text>
+          <circle cx="308" cy="285" r="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="308" y="285" font-size="11.5" font-weight="700" fill="#1e40af">10</text>
+          <text x="308" y="296" font-size="8.5" fill="#1d4ed8">₅C₃</text>
+          <circle cx="374" cy="285" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="374" y="285" font-size="11.5" font-weight="700" fill="#1e293b">5</text>
+          <text x="374" y="296" font-size="8.5" fill="#64748b">₅C₄</text>
+          <circle cx="440" cy="285" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="440" y="285" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="440" y="296" font-size="8.5" fill="#64748b">₅C₅</text>
+
+          <!-- n=6: 77, 143, 209, 275, 341(B-tip), 407, 473 -->
+          <circle cx="77" cy="330" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="77" y="330" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="77" y="341" font-size="8.5" fill="#64748b">₆C₀</text>
+          <circle cx="143" cy="330" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="143" y="330" font-size="11.5" font-weight="700" fill="#1e293b">6</text>
+          <text x="143" y="341" font-size="8.5" fill="#64748b">₆C₁</text>
+          <circle cx="209" cy="330" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="209" y="330" font-size="11.5" font-weight="700" fill="#1e293b">15</text>
+          <text x="209" y="341" font-size="8.5" fill="#64748b">₆C₂</text>
+          <circle cx="275" cy="330" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="275" y="330" font-size="11.5" font-weight="700" fill="#1e293b">20</text>
+          <text x="275" y="341" font-size="8.5" fill="#64748b">₆C₃</text>
+          <circle cx="341" cy="330" r="17" fill="#2563eb" stroke="#1e3a8a" stroke-width="2" />
+          <text x="341" y="330" font-size="12" font-weight="700" fill="#ffffff">15</text>
+          <text x="341" y="341" font-size="8.5" fill="#dbeafe">₆C₄</text>
+          <circle cx="407" cy="330" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="407" y="330" font-size="11.5" font-weight="700" fill="#1e293b">6</text>
+          <text x="407" y="341" font-size="8.5" fill="#64748b">₆C₅</text>
+          <circle cx="473" cy="330" r="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="473" y="330" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+          <text x="473" y="341" font-size="8.5" fill="#64748b">₆C₆</text>
+        </g>
+
+        <!-- Right Explanation Panel -->
+        <rect x="502" y="46" width="204" height="314" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="604" y="68" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">삼각형 핵심 패턴 요약</text>
+
+        <rect x="513" y="80" width="182" height="66" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2" />
+        <text x="523" y="98" font-size="11.5" font-weight="700" fill="#92400e">① 파스칼 점화식</text>
+        <text x="523" y="116" font-size="11" fill="#334155">바로 위 두 수의 합 = 아래 수</text>
+        <text x="523" y="134" font-size="11" font-weight="700" fill="#92400e">₁C₀ + ₁C₁ = ₂C₁ (1+1=2)</text>
+
+        <rect x="513" y="156" width="182" height="90" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+        <text x="523" y="174" font-size="11.5" font-weight="700" fill="#166534">② 초록 하키스틱 (위·아래 +1)</text>
+        <text x="523" y="192" font-size="11" fill="#334155">₂C₀ + ₃C₁ + ₄C₂ = ₅C₂</text>
+        <text x="523" y="210" font-size="11.5" font-weight="700" fill="#166534">1 + 3 + 6 = 10</text>
+        <text x="523" y="232" font-size="10.2" fill="#475569">→ 위 숫자만 +1, 아래는 유지!</text>
+
+        <rect x="513" y="256" width="182" height="92" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="523" y="274" font-size="11.5" font-weight="700" fill="#1e40af">③ 파랑 하키스틱 (아래 고정)</text>
+        <text x="523" y="292" font-size="11" fill="#334155">₃C₃ + ₄C₃ + ₅C₃ = ₆C₄</text>
+        <text x="523" y="310" font-size="11.5" font-weight="700" fill="#1e40af">1 + 4 + 10 = 15</text>
+        <text x="523" y="332" font-size="10.2" fill="#475569">→ 위·아래 숫자 모두 +1!</text>
+
+        <text x="20" y="372" font-size="11" font-weight="700" fill="#b91c1c">※ 주의: 하키스틱 공식은 반드시 바깥쪽 변(1 = ₙC₀ 또는 ₙCₙ)에서 출발할 때만 성립! 첫 항이 빠져 있으면 -1 보정 필수!</text>
+      </svg>
+      <div class="caption">파스칼의 삼각형에서 좌·우 대각선으로 내려오며 더하면 마지막에서 안쪽으로 한 번 꺾인 숫자와 일치한다(하키스틱 성질).</div>
+    </div>
+
+    <h2>이항계수의 성질 4종 (+ 미분 변형 · 반데르몽드 항등식 직관)</h2>
+
+    <p>
+      이항정리 \((a+b)^n = \sum_{r=0}^{n} {}_n\mathrm{C}_r a^{n-r} b^r\)에서 \(a = 1,\; b = x\)를 대입하면 모든 이항계수 성질의 <strong>모체(마스터 항등식)</strong>가 탄생합니다:
+    </p>
+    $$ (1 + x)^n = {}_n\mathrm{C}_0 + {}_n\mathrm{C}_1 x + {}_n\mathrm{C}_2 x^2 + \cdots + {}_n\mathrm{C}_r x^r + \cdots + {}_n\mathrm{C}_n x^n $$
+    <p>
+      이 식은 \(x\)에 관한 <strong>항등식</strong>이므로 \(x\)에 어떤 숫자를 넣거나, 양변을 미분하거나, 두 항등식을 곱해 계수를 비교해도 언제나 참입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>이항계수의 핵심 성질 4종 (+ 심화 확장 2종)</strong>
+      <ol>
+        <li><strong>성질 ① 총합 (\(x = 1\) 대입)</strong>:
+          $$ {}_n\mathrm{C}_0 + {}_n\mathrm{C}_1 + {}_n\mathrm{C}_2 + \cdots + {}_n\mathrm{C}_n = 2^n $$
+          <em>(의미: 원소가 \(n\)개인 집합의 모든 부분집합의 총 개수 = \(2^n\)!)</em>
+        </li>
+        <li><strong>성질 ② 교대합 (\(x = -1\) 대입, \(n \ge 1\))</strong>:
+          $$ {}_n\mathrm{C}_0 - {}_n\mathrm{C}_1 + {}_n\mathrm{C}_2 - {}_n\mathrm{C}_3 + \cdots + (-1)^n {}_n\mathrm{C}_n = 0 $$
+        </li>
+        <li><strong>성질 ③ 짝수 번째 항의 합 = 홀수 번째 항의 합 (①과 ② 연립, \(n \ge 1\))</strong>:
+          $$ {}_n\mathrm{C}_0 + {}_n\mathrm{C}_2 + {}_n\mathrm{C}_4 + \cdots = {}_n\mathrm{C}_1 + {}_n\mathrm{C}_3 + {}_n\mathrm{C}_5 + \cdots = 2^{n-1} $$
+          <em>(보너스: \(n\)이 <strong>홀수</strong>일 때만 좌우 대칭성에 의해 전반부 절반 합 \({}_n\mathrm{C}_0 + {}_n\mathrm{C}_1 + \cdots + {}_n\mathrm{C}_{\frac{n-1}{2}} = 2^{n-1}\)도 성립!)</em>
+        </li>
+        <li><strong>성질 ④ 가중합 \(r \cdot {}_n\mathrm{C}_r\) (조합 변형 &amp; 미분 직관)</strong>:
+          <ul>
+            <li><strong>조합 항등식 (위원회 + 반장 1명 뽑기)</strong>: \(r \cdot {}_n\mathrm{C}_r = n \cdot {}_{n-1}\mathrm{C}_{r-1}\) (\(r \ge 1\))</li>
+            <li><strong>미분법 유도</strong>: \((1+x)^n = \sum_{r=0}^{n} {}_n\mathrm{C}_r x^r\) 양변을 \(x\)에 대해 미분하면 \(n(1+x)^{n-1} = \sum_{r=1}^{n} r\cdot {}_n\mathrm{C}_r x^{r-1}\). 여기에 \(x=1\) 대입:
+              $$ 1\cdot {}_n\mathrm{C}_1 + 2\cdot {}_n\mathrm{C}_2 + 3\cdot {}_n\mathrm{C}_3 + \cdots + n\cdot {}_n\mathrm{C}_n = n \cdot 2^{n-1} $$
+              <em>(이 변형 \(r\cdot {}_n\mathrm{C}_r = n\cdot {}_{n-1}\mathrm{C}_{r-1}\)은 후속 단원 <strong>이항분포 \(B(n,p)\)의 평균 \(E(X)=np\)</strong>를 증명하는 결정적 열쇠!)</em>
+            </li>
+          </ul>
+        </li>
+        <li><strong>확장 ⑤ 반데르몽드 항등식 (Vandermonde's Identity)과 제곱합</strong>:
+          항등식 \((1+x)^m (1+x)^n = (1+x)^{m+n}\)의 양변에서 \(x^k\)의 계수를 비교하면:
+          $$ \sum_{r=0}^{k} {}_m\mathrm{C}_r \cdot {}_n\mathrm{C}_{k-r} = {}_{m+n}\mathrm{C}_k $$
+          특히 \(m = n,\; k = n\)일 때 (\({}_n\mathrm{C}_{n-r} = {}_n\mathrm{C}_r\) 적용):
+          $$ ({}_n\mathrm{C}_0)^2 + ({}_n\mathrm{C}_1)^2 + ({}_n\mathrm{C}_2)^2 + \cdots + ({}_n\mathrm{C}_n)^2 = {}_{2n}\mathrm{C}_n $$
+        </li>
+        <li><strong>확장 ⑥ 일반 수 대입 (\(x = 2,\; 3,\; 10,\; 20\) 등)</strong>:
+          \((1+2)^n = 3^n = \sum_{r=0}^{n} {}_n\mathrm{C}_r 2^r\), 그리고 \(21^{10} = (1+20)^{10}\)의 전개식으로 거듭제곱의 자릿수나 나머지를 순식간에 계산할 수 있다!
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="이항계수 성질 변환 허브와 반데르몽드 항등식 직관 시각화 도해">
+        <rect x="0" y="0" width="720" height="330" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">이항계수 성질 마스터 허브 (1+x)ⁿ  &amp;  반데르몽드 항등식 (1+x)ⁿ(1+x)ⁿ = (1+x)²ⁿ 직관</text>
+
+        <!-- Left panel: Master Hub (1+x)^n -->
+        <rect x="16" y="42" width="356" height="274" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="194" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">① 마스터 항등식 (1+x)ⁿ = Σ ₙCᵣ xʳ 변환 허브</text>
+
+        <!-- Central Hub box -->
+        <rect x="114" y="76" width="160" height="34" rx="17" fill="#1e40af" />
+        <text x="194" y="98" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">(1 + x)ⁿ = Σ ₙCᵣ xʳ</text>
+
+        <!-- Arrows down to 4 branches -->
+        <g stroke="#64748b" stroke-width="1.6">
+          <line x1="140" y1="110" x2="96" y2="136" />
+          <line x1="248" y1="110" x2="292" y2="136" />
+          <line x1="158" y1="110" x2="96" y2="230" stroke-dasharray="4,2" />
+          <line x1="230" y1="110" x2="292" y2="230" stroke-dasharray="4,2" />
+        </g>
+
+        <!-- Branch 1: x=1 -->
+        <rect x="28" y="136" width="152" height="54" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+        <text x="104" y="154" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">x = 1 대입 (총합)</text>
+        <text x="104" y="176" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">ₙC₀+ₙC₁+…+ₙCₙ = 2ⁿ</text>
+
+        <!-- Branch 2: x=-1 -->
+        <rect x="208" y="136" width="152" height="54" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3" />
+        <text x="284" y="154" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">x = -1 대입 (교대합)</text>
+        <text x="284" y="176" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">ₙC₀-ₙC₁+…±ₙCₙ = 0</text>
+
+        <!-- Merge bar between Branch 1 and 2 -> Odd/Even -->
+        <line x1="180" y1="163" x2="208" y2="163" stroke="#16a34a" stroke-width="2.2" />
+        <rect x="86" y="198" width="216" height="30" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+        <text x="194" y="218" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">(합±차)÷2 ⇒ 짝수항합 = 홀수항합 = 2ⁿ⁻¹</text>
+
+        <!-- Branch 3: Differentiate -->
+        <rect x="28" y="242" width="158" height="62" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" />
+        <text x="107" y="260" font-size="11.5" font-weight="700" text-anchor="middle" fill="#92400e">양변 미분 후 x=1</text>
+        <text x="107" y="279" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">Σ r·ₙCᵣ = n·2ⁿ⁻¹</text>
+        <text x="107" y="296" font-size="10" text-anchor="middle" fill="#78350f">(r·ₙCᵣ = n·ₙ₋₁Cᵣ₋₁)</text>
+
+        <!-- Branch 4: General x=k -->
+        <rect x="200" y="242" width="160" height="62" rx="6" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.3" />
+        <text x="280" y="260" font-size="11.5" font-weight="700" text-anchor="middle" fill="#6b21a8">임의 수 x=2, 20 대입</text>
+        <text x="280" y="279" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">Σ ₙCᵣ 2ʳ = 3ⁿ</text>
+        <text x="280" y="296" font-size="10" text-anchor="middle" fill="#581c87">(1+20)ⁿ 나머지 계산!</text>
+
+        <!-- Right panel: Vandermonde Identity Intuition -->
+        <rect x="386" y="42" width="318" height="274" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="545" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">② 반데르몽드 항등식: Σ (ₙCᵣ)² = ₂ₙCₙ</text>
+
+        <!-- Algebraic view -->
+        <rect x="398" y="76" width="294" height="82" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+        <text x="545" y="95" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e40af">[대수적 관점] 양변의 xⁿ 계수 비교</text>
+        <text x="545" y="116" font-size="11.5" text-anchor="middle" fill="#334155">(1+x)ⁿ · (1+x)ⁿ  =  (1+x)²ⁿ</text>
+        <text x="545" y="135" font-size="11" text-anchor="middle" fill="#475569">좌변 xⁿ 계수: Σ ₙCᵣ · ₙCₙ₋ᵣ = Σ (ₙCᵣ)²</text>
+        <text x="545" y="151" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">우변 xⁿ 계수: ₂ₙCₙ  (완벽 일치!)</text>
+
+        <!-- Combinatorial Story view -->
+        <rect x="398" y="168" width="294" height="136" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+        <text x="545" y="187" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">[조합론적 직관] 총 2n명 중 대표 n명 뽑기</text>
+
+        <!-- Boys group box -->
+        <rect x="412" y="198" width="122" height="54" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+        <text x="473" y="216" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">A팀 (n명)</text>
+        <text x="473" y="233" font-size="10.5" text-anchor="middle" fill="#334155">r명 선발: ₙCᵣ</text>
+        <text x="473" y="246" font-size="9.5" text-anchor="middle" fill="#1d4ed8">(r = 0, 1, …, n)</text>
+
+        <text x="545" y="230" font-size="14" font-weight="700" text-anchor="middle" fill="#166534">×</text>
+
+        <!-- Girls group box -->
+        <rect x="556" y="198" width="122" height="54" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.3" />
+        <text x="617" y="216" font-size="11" font-weight="700" text-anchor="middle" fill="#9d174d">B팀 (n명)</text>
+        <text x="617" y="233" font-size="10.5" text-anchor="middle" fill="#334155">(n-r)명 선발: ₙCₙ₋ᵣ</text>
+        <text x="617" y="246" font-size="9.5" text-anchor="middle" fill="#be185d">(= ₙCᵣ 대칭!)</text>
+
+        <rect x="412" y="262" width="266" height="32" rx="5" fill="#ffffff" stroke="#22c55e" stroke-width="1.2" />
+        <text x="545" y="282" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">모든 r 합산 = (ₙC₀)²+(ₙC₁)²+…+(ₙCₙ)² = ₂ₙCₙ</text>
+      </svg>
+      <div class="caption">마스터 항등식 (1+x)^n에 수를 대입하거나 미분하면 이항계수의 모든 성질이 도출되며, 두 식의 곱으로 반데르몽드 항등식까지 직관적으로 유도된다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>이항계수 문제 4대 치명적 함정 경보!</strong>
+      <ol>
+        <li><strong>첫 항 \({}_n\mathrm{C}_0 = 1\) 또는 끝 항 \({}_n\mathrm{C}_n = 1\) 누락</strong>: 문제에서 \({}_n\mathrm{C}_1 + {}_n\mathrm{C}_2 + \cdots + {}_n\mathrm{C}_n\)처럼 \({}_n\mathrm{C}_0\)이 슬쩍 빠져 있으면 답은 \(2^n\)이 아니라 <strong>\(2^n - 1\)</strong>! (양 끝 모두 빠져 있으면 \(2^n - 2\)!)</li>
+        <li><strong>하키스틱 출발점 확인</strong>: 하키스틱 합은 반드시 <strong>\(1\)이 되는 변(\({}_r\mathrm{C}_r\) 또는 \({}_r\mathrm{C}_0\))</strong>부터 시작해야 한다! \({}_4\mathrm{C}_3 + {}_5\mathrm{C}_3 + \cdots + {}_{10}\mathrm{C}_3\)처럼 \({}_3\mathrm{C}_3\)이 빠져 있다면 \({}_3\mathrm{C}_3\)을 빌려 더해 \({}_{11}\mathrm{C}_4\)를 만든 뒤 <strong>\(-1\)을 반드시 빼야 한다</strong>.</li>
+        <li><strong>짝수 차수 \(n=2k\)에서의 전반부 절반 합 함정</strong>: \(n\)이 홀수(\(2k+1\))이면 항 개수가 짝수이므로 좌우 대칭 절반의 합이 정확히 \(2^{n-1}\)이지만, \(n\)이 짝수(\(2k\))이면 정중앙 항 \({}_{2k}\mathrm{C}_k\)가 1개 혼자 남으므로 전반부 합은 \(2^{n-1}\)이 아니다!</li>
+        <li><strong>나머지 계산에서 음수 나머지 방치</strong>: \((20-1)^{10}\)을 \(400\)으로 나눈 나머지 계산에서 \(1 - 200 = -199\)가 나왔을 때 \(-199\)를 그대로 답으로 쓰면 오답! 나머지는 반드시 \(0\) 이상 나누는 수 미만이어야 하므로 \(400\)을 더해 <strong>\(201\)</strong>로 보정해야 한다.</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 하키스틱, 이항계수 성질, 반데르몽드, 거듭제곱 나머지</strong>
+      <p><strong>[문제 A · 하키스틱 3종 변주]</strong> 다음 값을 구하시오.</p>
+      <ol>
+        <li>\({}_3\mathrm{C}_3 + {}_4\mathrm{C}_3 + {}_5\mathrm{C}_3 + \cdots + {}_{10}\mathrm{C}_3 = {}_{11}\mathrm{C}_4 = \dfrac{11 \times 10 \times 9 \times 8}{24} = \mathbf{330}\).</li>
+        <li>\({}_4\mathrm{C}_3 + {}_5\mathrm{C}_3 + \cdots + {}_{10}\mathrm{C}_3\): 첫 항 \({}_3\mathrm{C}_3 = 1\)이 빠져 있으므로 \({}_{11}\mathrm{C}_4 - 1 = 330 - 1 = \mathbf{329}\).</li>
+        <li>\({}_2\mathrm{C}_0 + {}_3\mathrm{C}_1 + {}_4\mathrm{C}_2 + \cdots + {}_9\mathrm{C}_7 = {}_{10}\mathrm{C}_7 = {}_{10}\mathrm{C}_3 = \mathbf{120}\).</li>
+      </ol>
+
+      <p><strong>[문제 B · 이항계수의 합과 가중합]</strong> 다음 값을 구하시오.</p>
+      <ol>
+        <li>\({}_{10}\mathrm{C}_1 + {}_{10}\mathrm{C}_3 + {}_{10}\mathrm{C}_5 + {}_{10}\mathrm{C}_7 + {}_{10}\mathrm{C}_9 = 2^{10-1} = 2^9 = \mathbf{512}\).</li>
+        <li>\(\displaystyle\sum_{r=0}^{6} {}_6\mathrm{C}_r \cdot 2^r = (1 + 2)^6 = 3^6 = \mathbf{729}\).</li>
+        <li>\(\displaystyle\sum_{r=1}^{8} r \cdot {}_8\mathrm{C}_r = 8 \cdot 2^{8-1} = 8 \times 128 = \mathbf{1024}\).
+          <em>(조합 변형 확인: \(r\cdot {}_8\mathrm{C}_r = 8 \cdot {}_7\mathrm{C}_{r-1}\)이므로 \(8\sum_{r=1}^{8} {}_7\mathrm{C}_{r-1} = 8 \cdot 2^7 = 1024\)!)</em>
+        </li>
+      </ol>
+
+      <p><strong>[문제 C · 반데르몽드 항등식]</strong> \(({}_5\mathrm{C}_0)^2 + ({}_5\mathrm{C}_1)^2 + ({}_5\mathrm{C}_2)^2 + ({}_5\mathrm{C}_3)^2 + ({}_5\mathrm{C}_4)^2 + ({}_5\mathrm{C}_5)^2\)의 값을 구하시오.</p>
+      <ul>
+        <li>\((1+x)^5 (1+x)^5 = (1+x)^{10}\)의 \(x^5\) 계수와 같으므로:
+          $$ {}_{10}\mathrm{C}_5 = \frac{10 \times 9 \times 8 \times 7 \times 6}{120} = \mathbf{252} $$
+          <em>(직접 검산: \(1^2 + 5^2 + 10^2 + 10^2 + 5^2 + 1^2 = 1 + 25 + 100 + 100 + 25 + 1 = 252\) 완벽 일치!)</em>
+        </li>
+      </ul>
+
+      <p><strong>[문제 D · 거듭제곱의 나머지]</strong> \(21^{10}\)을 \(400\)으로 나눈 나머지를 구하시오.</p>
+      <ul>
+        <li>\(21 = 1 + 20\)으로 분해하여 이항정리를 적용한다:
+          $$ 21^{10} = (1 + 20)^{10} = {}_{10}\mathrm{C}_0 + {}_{10}\mathrm{C}_1 \cdot 20 + \underbrace{{}_{10}\mathrm{C}_2 \cdot 20^2 + \cdots + {}_{10}\mathrm{C}_{10} \cdot 20^{10}}_{20^2 = 400\text{의 배수!}} $$
+        </li>
+        <li>따라서 \(400\)으로 나눈 나머지는 \(r = 0, 1\)인 앞의 두 항만 계산하면 끝난다:
+          $$ 1 + 10 \times 20 = \mathbf{201} $$
+          <em>(응용: \(19^{10} = (20-1)^{10}\)을 \(400\)으로 나눈 나머지는 \(1 - 200 = -199 \implies -199 + 400 = \mathbf{201}\)!)</em>
+        </li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>이항계수 성질 핵심 공식 &amp; 변형 전략 요약표</caption>
+      <thead>
+        <tr>
+          <th>항등식 / 구하는 식</th>
+          <th>결과 공식</th>
+          <th>유도 전략 (원천 식)</th>
+          <th>필수 확인 함정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(\sum_{r=0}^{n} {}_n\mathrm{C}_r\)</td>
+          <td>\(2^n\)</td>
+          <td>\((1+x)^n\)에 \(x = 1\) 대입</td>
+          <td>\({}_n\mathrm{C}_0\) 빠지면 \(2^n - 1\)!</td>
+        </tr>
+        <tr>
+          <td>\(\sum_{r=0}^{n} (-1)^r {}_n\mathrm{C}_r\)</td>
+          <td>\(0\) (\(n \ge 1\))</td>
+          <td>\((1+x)^n\)에 \(x = -1\) 대입</td>
+          <td>\(n = 0\)일 때만 \(1\)</td>
+        </tr>
+        <tr>
+          <td>짝수항 합 / 홀수항 합</td>
+          <td>\(2^{n-1}\) (\(n \ge 1\))</td>
+          <td>총합(\(2^n\))과 교대합(\(0\)) 연립</td>
+          <td>짝수 차수에서 전반부 합 \(\neq 2^{n-1}\)</td>
+        </tr>
+        <tr>
+          <td>\(\sum_{r=0}^{n} {}_n\mathrm{C}_r \, a^r\)</td>
+          <td>\((1 + a)^n\)</td>
+          <td>\((1+x)^n\)에 \(x = a\) 대입</td>
+          <td>\(a^{n-r} b^r\)이면 \((a+b)^n\)!</td>
+        </tr>
+        <tr>
+          <td>\(\sum_{r=1}^{n} r \cdot {}_n\mathrm{C}_r\)</td>
+          <td>\(n \cdot 2^{n-1}\)</td>
+          <td>\((1+x)^n\) 미분 후 \(x=1\) 또는 \(r\cdot {}_n\mathrm{C}_r = n\cdot {}_{n-1}\mathrm{C}_{r-1}\)</td>
+          <td>\(r=0\)항은 \(0\)이므로 \(r=1\)부터 합산</td>
+        </tr>
+        <tr>
+          <td>\(\sum_{r=0}^{n} ({}_n\mathrm{C}_r)^2\)</td>
+          <td>\({}_{2n}\mathrm{C}_n\)</td>
+          <td>\((1+x)^n(1+x)^n = (1+x)^{2n}\)의 \(x^n\) 계수 비교</td>
+          <td>\({}_n\mathrm{C}_r = {}_n\mathrm{C}_{n-r}\) 대칭성 활용</td>
+        </tr>
+        <tr>
+          <td>\({}_r\mathrm{C}_r + {}_{r+1}\mathrm{C}_r + \cdots + {}_n\mathrm{C}_r\)</td>
+          <td>\({}_{n+1}\mathrm{C}_{r+1}\)</td>
+          <td>파스칼 항등식 연쇄 적용 (하키스틱)</td>
+          <td>시작 항 \({}_r\mathrm{C}_r = 1\) 누락 시 \(-1\) 보정!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 이항정리의 조합론적 직관, 하키스틱 · 성질 4종과 2022 평가 유의사항</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "고1 때 외웠던 \((a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\)에서 \(a^2b\) 앞에 왜 하필 3이 붙었을까요? 직접 괄호를 전개하지 않고, 괄호 3개 중 \(b\)를 어느 괄호에서 꺼낼지 선택하는 '경우의 수'로 이 3을 설명할 수 있을까요?", "원소가 \(n\)개인 집합의 부분집합 개수가 \(2^n\)이라는 걸 고1 때 배웠는데, 오늘 이항정리 \((1+1)^n = \sum {}_n\mathrm{C}_r\)을 보면 부분집합을 '원소 개수별(\(0\)개, \(1\)개, ..., \(n\)개)'로 쪼개 더한 것과 완벽히 같아집니다. 놀랍지 않나요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>\((2x - y)^5\) 전개에서 계수 \(2\)나 부호 \((-1)\) 누락</strong>: 이항계수 \({}_5\mathrm{C}_r\)만 구하고 멈추는 실수가 매우 잦습니다. 처방으로 일반항 작성 시 반드시 <strong>세 덩어리 틀 <code>[조합 ₙCᵣ] · [앞항 덩어리]ⁿ⁻ʳ · [부호 포함 뒤항 덩어리]ʳ</code></strong>을 먼저 쓰고, 지수끼리·상수끼리 분리 정리하는 2줄 규격을 고정하세요. ② <strong>하키스틱 첫 항 누락 미확인</strong>: \({}_4\mathrm{C}_3 + \cdots + {}_{10}\mathrm{C}_3\)을 그대로 \({}_{11}\mathrm{C}_4\)라 적는 함정! "하키스틱 손잡이는 반드시 삼각형 <strong>바깥 벽(\(1\))</strong>에 닿아야 꺾을 수 있다!"는 시각적 구호로 출발점 확인 습관을 들입니다. ③ <strong>\((1+x)^n\) 미분 접근에 대한 위화감</strong>: 미적분Ⅰ을 아직 배우지 않은 시점이라면 <strong>조합 항등식 \(r \cdot {}_n\mathrm{C}_r = n \cdot {}_{n-1}\mathrm{C}_{r-1}\)</strong>(위원회 \(r\)명과 그중 반장 1명 뽑기 = 먼저 반장 1명 뽑고 나머지 \((n-1)\)명 중 \((r-1)\)명 뽑기)로 깔끔히 설명하고, 미분을 배운 뒤에는 양변 미분과 대조해 주면 두 영역이 통합됩니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: ① \((a+b)^3\) 괄호 3개에서 \(a/b\) 꺼내기 수형도 → 일반항 \({}_n\mathrm{C}_r a^{n-r} b^r\) 도출 → ② 파스칼 삼각형 0~6행을 칠판에 크게 그려 놓고 <strong>대칭성 · 가로행 합(\(2^n\)) · 파스칼 점화식 · 하키스틱</strong>을 색분필로 한 번에 시각화 → ③ 칠판 오른쪽에 \((1+x)^n\) 마스터 허브에서 \(x=1,\; -1,\; 2\), 미분, 제곱(반데르몽드)이 뻗어 나가는 방사형 지도를 완성합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 공통수학1 다항식 전개·조합 및 공통수학2 부분집합 개수 \(2^n\)(선수) ↔ 2단원 <strong>독립시행의 확률</strong>(\({}_n\mathrm{C}_r p^r (1-p)^{n-r}\)의 총합이 \((p+q)^n = 1\)임을 이항정리로 증명!) ↔ 3단원 <strong>이항분포 \(B(n, p)\)의 기댓값 \(E(X) = \sum r\cdot {}_n\mathrm{C}_r p^r q^{n-r} = np\)</strong>와 분산 \(V(X)=npq\) 유도의 직접적 엔진(후속)!</li>
+        <li><strong>수업·평가 주의점</strong>: <strong>2022 개정 교육과정 평가 유의사항</strong>에 따라 <strong>① 항이 3개 이상인 복잡한 다항정리 문항</strong>과 <strong>② \((1+i)^n\)처럼 허수단위 \(i\)를 대입하여 실수부·허수부를 비교하는 고난도 복소수 이항계수 문항</strong>은 정규 평가(내신·수능)에서 다루지 않도록 명시되어 있습니다. 다항정리는 같은 것이 있는 순열과의 연결 고리를 보여 주는 탐구 맛보기 수준으로만 제시하고, 본 평가는 이항정리 일반항·파스칼의 삼각형·이항계수 기본 성질과 확률(독립시행) 연계에 집중하세요.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>확률과 통계 · 1. 경우의 수 전체 조망 — 4대 계수법의 완성과 이항정리의 다리</strong><br>
+      ① <strong>여러 가지 순열</strong>(<var>12확통01-01</var>, <strong>2022 개정 원순열 삭제!</strong>): 선택 주체(\(r\))와 선택지(\(n\))를 꿰뚫는 <strong>중복순열 \({}_n\Pi_r = n^r\)</strong>, 꼬리표 나눗셈 원리로 순서 고정 배열과 격자 최단경로(합의 법칙 병행)를 정복하는 <strong>같은 것이 있는 순열 \(\frac{n!}{p!q!\cdots r!}\)</strong>.<br>
+      ② <strong>중복조합</strong>(<var>12확통01-02</var>): <strong>별과 막대(Stars &amp; Bars)</strong> 1:1 대응으로 \({}_n\mathrm{H}_r = {}_{n+r-1}\mathrm{C}_r\)을 증명하고, 방정식 정수해 · 하한/상한 · 단조증가 함수 · 다항식 전개항을 하나로 꿰뚫어 <strong>4대 계수법(\({}_n\mathrm{P}_r,\; {}_n\Pi_r,\; {}_n\mathrm{C}_r,\; {}_n\mathrm{H}_r\))</strong>을 2×2 매트릭스로 완전 통합.<br>
+      ③ <strong>이항정리</strong>(<var>12확통01-03</var>): 다항식 전개 \((a+b)^n\)의 일반항 \({}_n\mathrm{C}_r a^{n-r} b^r\)과 <strong>파스칼의 삼각형 · 하키스틱</strong>, 그리고 \((1+x)^n\)에서 뻗어 나오는 <strong>이항계수 4종 성질 · 미분 변형 · 반데르몽드 항등식</strong>까지 완성.<br>
+      여기서 완성한 계수 체계와 이항전개 구조는 곧바로 <strong>2. 확률(수학적 확률 · 독립시행의 확률)</strong>과 <strong>3. 통계(이항분포 \(B(n,p)\)와 정규근사)</strong>로 직결되는 확률과 통계 전체의 단단한 뼈대입니다.
+    </div>
+  </article>
+</body>
+
+</html>

@@ -28,9 +28,12 @@ test.describe('사이트맵 트리', () => {
     });
     await expect(tree.locator(':scope > li > .tree-row > .tree-count')).toHaveText(expected);
 
-    // 글이 아직 없는 묶음도 (0) 으로 보인다
+    // 공개된 하위 묶음(중등 수학)과 글이 아직 없는 묶음(인증의 진화와 한계)의 글 수가 정확히 보인다
     await folder(page, '수학').locator(':scope > .tree-row').click();
-    await expect(folder(page, '중등 수학').locator(':scope > .tree-row > .tree-count')).toHaveText('(0)');
+    await expect(folder(page, '중등 수학').locator(':scope > .tree-row > .tree-count')).toHaveText('(6)');
+    await folder(page, '칼럼').locator(':scope > .tree-row').click();
+    await folder(page, '보안').locator(':scope > .tree-row').click();
+    await expect(folder(page, '인증의 진화와 한계').locator(':scope > .tree-row > .tree-count')).toHaveText('(0)');
   });
 
   test('묶음은 줄을 눌러 접고 편다', async ({ page }) => {
@@ -149,12 +152,13 @@ test.describe('사이트맵 트리', () => {
   });
 
   test('자동 개론: 글이 없는 묶음은 안내가 나오고, 주소로 바로 들어와도 열리며, 없는 묶음은 오류 안내가 나온다', async ({ page }) => {
-    await page.goto('/index.html#/sitemap/수학/중등 수학');
-    await expect(page.locator('#header-title')).toHaveText('중등 수학');
+    await page.goto('/index.html#/sitemap/칼럼/보안/인증의 진화와 한계');
+    await expect(page.locator('#header-title')).toHaveText('인증의 진화와 한계');
     await expect(page.locator('article .auto-overview-lead')).toHaveText('아직 글이 없습니다.');
     await openSitemap(page);
-    await expect(folder(page, '중등 수학')).toHaveClass(/this-doc/);
-    await expect(folder(page, '수학')).not.toHaveClass(/collapsed/);
+    await expect(folder(page, '인증의 진화와 한계')).toHaveClass(/this-doc/);
+    await expect(folder(page, '보안')).not.toHaveClass(/collapsed/);
+    await expect(folder(page, '칼럼')).not.toHaveClass(/collapsed/);
 
     // 개론 문서가 있는 하위 묶음(초등 수학)의 카드는 그 개론 문서로 간다
     await page.goto('/index.html#/sitemap/수학');
@@ -171,19 +175,19 @@ test.describe('사이트맵 트리', () => {
     await folder(page, '수학').locator(':scope > .tree-row').click();
 
     const elementary = folder(page, '초등 수학');
-    await expect(elementary.locator(':scope > .tree-row > .tree-count')).toHaveText('(8)');
+    await expect(elementary.locator(':scope > .tree-row > .tree-count')).toHaveText('(12)');
     await elementary.locator(':scope > .tree-row > a.tree-label').click();
     await expect(page).toHaveURL(/#\/math\/elementary\/index\.html$/);
-    await expect(elementary.locator(':scope > ul > li > a')).toHaveCount(8);
+    await expect(elementary.locator(':scope > ul > li > a')).toHaveCount(12);
     await expect(elementary.locator(':scope > ul > li > a', { hasText: /^개론$/ })).toHaveCount(0);
 
-    // 헤더 탭: 개론 + 공개된 8편(4-2 · 5-2 · 6-1 · 6-2 는 개발중). 안의 문서로 가도 개론 탭이 맨 앞에 남는다
+    // 헤더 탭: 개론 + 공개된 12편. 안의 문서로 가도 개론 탭이 맨 앞에 남는다
     const tabs = page.locator('#header-tabs .app-tab');
-    await expect(tabs).toHaveCount(9);
+    await expect(tabs).toHaveCount(13);
     await expect(tabs.first()).toHaveText('개론');
     await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
     await page.goto('/index.html#/math/elementary/1-1.html');
-    await expect(tabs).toHaveCount(9);
+    await expect(tabs).toHaveCount(13);
     await expect(tabs.first()).toHaveText('개론');
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
   });

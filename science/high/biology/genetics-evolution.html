@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등과학, 생명과학, 유전과 진화, 염색체, 세포 분열, 감수 분열, 가계도 분석, 반성 유전, 다인자 유전, 돌연변이, 비분리, 개체군, 군집 천이, 생물 다양성, 자연선택, 유전적 부동, 종 분화, 2022 개정 교육과정, iseohyun">
+  <meta keywords="고등과학, 생명과학, 유전과 진화, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>4. 유전과 진화: 생명과학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 일반 선택 「생명과학」 · 대단원 4. 유전과 진화</span>
+      <ul>
+        <li><strong>교과 구분 및 2028 수능 범위</strong>: 고등학교 <strong>일반 선택</strong> 과목 「생명과학」의 네 번째 대단원입니다. 2028학년도 대학수학능력시험부터 탐구 영역이 공통 과목(통합사회·통합과학) 중심으로 개편됨에 따라 일반 선택 「생명과학」은 <strong>2028 수능 직접 출제 범위에서 제외</strong>됩니다. 다만 고교 내신(지필·탐구 수행평가), 의약학·생명공학 계열 심층 면접 및 대학 일반생물학(유전학·생태진화학)의 핵심 직결 단원입니다.</li>
+        <li><strong>2015 개정 교육과정 대비 개편 포인트</strong>: 2015 개정 생명과학Ⅰ의 4단원 「유전」(염색체·세포 분열·사람의 유전·유전병)과 5단원 「생태계와 상호작용」(개체군·군집·천이)을 재구조화하고, 기존 생명과학Ⅱ에 있던 <strong>진화의 원리(자연선택·유전적 부동·지리적 격리와 종 분화)</strong>를 통합하여 <em>유전적 변이 → 개체군·군집 역학 → 진화와 생물 다양성</em>으로 이어지는 하나의 일관된 서사로 재편되었습니다. (분자유전학·하디-바인베르크 법칙 정량 심화는 2022 진로 선택 「생물의 유전」으로 이동.)</li>
+        <li><strong>선수 단원 연계</strong>: 중3 과학 「생식과 유전」(체세포·감수 분열 기초, 멘델의 유전 원리), 고1 통합과학1 「생명 시스템」(DNA 이중 나선과 중심 원리), 고1 통합과학2 「생물 다양성과 유지」·「생태계와 환경」(지질 시대 대멸종, 변이와 자연선택, 생태 피라미드와 물질 순환).</li>
+      </ul>
+    </div>
+
+    <p>
+      생명체는 세포 하나의 핵 속에 담긴 <strong>DNA 유전 정보</strong>를 정확히 복제하여 다음 세포로 물려주는 동시에(연속성), 유성 생식과 돌연변이를 통해 매 세대 새로운 유전자 조합을 창조합니다(다양성).
+      이 단원은 미시적인 <strong>염색체와 세포 분열</strong>에서 출발해 <strong>사람의 유전과 가계도 논리</strong>, <strong>유전병(돌연변이)의 기작</strong>을 거쳐, 거시적인 <strong>개체군·군집의 생태적 상호작용</strong>과 <strong>자연선택·유전적 부동·종 분화</strong>에 이르기까지 생명의 연속성과 다양성이 어떻게 지구 생물계를 빚어냈는지 하나의 흐름으로 통합합니다.
+    </p>
+    <p>
+      유전 단원을 단순 암기나 요령 풀이로 접근하면 조금만 조건이 변형되어도 무너집니다.
+      <strong>① 세포 분열의 물리적 메커니즘(상동 염색체 분리 vs 염색 분체 분리)</strong>을 꿰뚫으면 <strong>② 가계도의 대각선 반례 규칙</strong>과 <strong>③ 감수 1·2분열 비분리의 유전자 조합</strong>이 공식 없이도 연역되며, 이렇게 축적된 유전적 변이가 <strong>④ 생태계의 환경 저항·경쟁</strong> 속에서 걸러질 때 비로소 <strong>⑤ 진화와 생물 다양성</strong>이 완성됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 생명과학 「4. 유전과 진화」 전체 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>단원 구성</th>
+          <th>핵심 개념 및 원리</th>
+          <th>필수 탐구·추론 역량</th>
+          <th>후속 진로 선택 및 대학 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>염색체와 세포 분열</strong></td>
+          <td>뉴클레오솜·염색사·염색체, 상동 염색체 vs 염색 분체, 핵상(\(2n, n\))·핵형, 세포 주기(\(G_1\)-\(S\)-\(G_2\)-\(M\)), 체세포 vs 감수 1·2분열, 유전적 다양성(\(2^n\))</td>
+          <td>DNA 상대량 그래프(\(1 \to 2 \to 4 \to 2 \to 1\)) 해석, 세포별 유전자 DNA 상대량 표 역추적</td>
+          <td>진로 선택 「세포와 물질대사」 · 세포 주기 조절(Cyclin-CDK), 분자세포생물학</td>
+        </tr>
+        <tr>
+          <td><strong>사람의 유전과 가계도 분석</strong></td>
+          <td>상염색체 우·열성, 복대립 유전(ABO 혈액형), X 염색체 반성 유전(적록 색맹·혈우병), 다인자 유전(정규분포형 연속 변이)</td>
+          <td>가계도 4단계 알고리즘, X열성·X우성 반례 규칙 적용, 조건부 확률(\(\frac{2}{3}\)) 및 다인자 이항분포 계산</td>
+          <td>진로 선택 「생물의 유전」 · 연관·교차(유전자 지도), 집단유전학</td>
+        </tr>
+        <tr>
+          <td><strong>사람의 유전병과 돌연변이</strong></td>
+          <td>유전자 돌연변이(낫 모양 적혈구·PKU·헌팅턴), 염색체 구조 이상(결실·중복·역위·전좌), 염색체 수 이상(다운·터너·클라인펠터)</td>
+          <td>핵형 분석 가능 여부 판별, 감수 1분열 vs 2분열 비분리 생식세포 조합 역추적</td>
+          <td>의생명·분자유전학(점돌연변이·프레임시프트, FISH·NGS 유전체 진단)</td>
+        </tr>
+        <tr>
+          <td><strong>생태계의 구성과 개체군·군집</strong></td>
+          <td>개체군 생장곡선(J자 vs S자, 환경 저항·\(K\)), 생존곡선(Ⅰ·Ⅱ·Ⅲ형), 방형구법·중요치, 종간 상호작용(경쟁 배타·분서·공생), 1차·2차 천이</td>
+          <td>로지스틱 곡선 변곡점(\(K/2\)) 해석, 피식-포식 주기 그래프 판독, 보상점 기반 극상 추론</td>
+          <td>생태학(로트카-볼테라 방정식, 메타개체군 역학, 생태계 모델링)</td>
+        </tr>
+        <tr>
+          <td><strong>생물 다양성과 진화의 원리</strong></td>
+          <td>생물 다양성 3단계, 진화의 5대 증거(상동·상사·분자), 자연선택·유전적 부동(병목·창시자)·유전자 흐름, 지리적·생식적 격리와 종 분화</td>
+          <td>종 풍부도·균등도 정량 비교, 항생제 내성 등 자연선택 논증, 용불용설·목적론 오개념 반박</td>
+          <td>진로 선택 「생물의 유전」 · 하디-바인베르크 평형(\(p^2+2pq+q^2=1\)), 진화생물학</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1. 염색체와 세포 분열 -->
+    <!-- ===================================================================== -->
+    <h1>염색체와 세포 분열</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 · 중3 「생식과 유전」 &amp; 통합과학1 「생명 시스템」</span>
+      <ul>
+        <li><strong>DNA와 유전자</strong>: DNA는 당(디옥시리보스)·인산·염기(\(\text{A, T, G, C}\))로 구성된 뉴클레오타이드가 이중 나선으로 결합한 고분자이며, 특정 단백질이나 형질에 대한 정보를 암호화한 DNA의 특정 구간을 <strong>유전자(gene)</strong>라고 합니다.</li>
+        <li><strong>중심 원리(Central Dogma)</strong>: 세포의 핵 속 DNA 유전 정보는 전사(DNA \(\to\) RNA)와 번역(RNA \(\to\) 단백질)을 거쳐 구체적인 효소와 구조 단백질로 발현되어 표현형을 결정합니다.</li>
+        <li><strong>세포가 분열하는 이유</strong>: 세포가 지나치게 커지면 부피(\(\propto r^3\)) 증가 속도가 표면적(\(\propto r^2\)) 증가 속도를 압도하여 단위 부피당 표면적(\(\propto \frac{1}{r}\))이 급감하므로, 물질 교환 효율을 유지하기 위해 일정 크기에서 분열합니다.</li>
+      </ul>
+    </div>
+
+    <h2>유전 물질의 구조: 뉴클레오솜, 염색사, 염색체</h2>
+    <p>
+      사람의 체세포 하나에 들어 있는 DNA 46가닥을 일렬로 펼치면 총 길이가 약 \(2\,\text{m}\)에 달합니다.
+      이처럼 엄청나게 긴 실을 지름이 겨우 \(5 \sim 10\,\mu\text{m}\)에 불과한 세포핵 속에 엉키지 않게 수납하고, 세포 분열 시 한 치의 오차도 없이 두 딸세포로 나누어 주기 위해 진핵생물은 다단계 응축 구조를 진화시켰습니다.
+    </p>
+    <ul>
+      <li><strong>뉴클레오솜(Nucleosome)</strong>: 염색체의 기본 단위입니다. 양전하(\(+\))를 띠는 염기성 아미노산이 풍부한 <strong>히스톤 단백질</strong> 8량체(core)를 음전하(\(-\)) 인산 골격을 가진 이중 나선 DNA가 약 \(1.65\)바퀴(약 \(147\,\text{bp}\)) 감고 있는 '실타래(구슬)' 구조입니다.</li>
+      <li><strong>염색사(Chromatin)</strong>: 수많은 뉴클레오솜이 구슬 목걸이처럼 연결되어 핵 속에 실처럼 풀어져 있는 상태입니다. 세포가 물질대사와 DNA 복제·전사를 활발히 수행하는 <strong>간기(interphase)</strong>에는 효소(DNA·RNA 중합효소)가 염기서열에 접근할 수 있어야 하므로 염색사 상태로 존재합니다.</li>
+      <li><strong>염색체(Chromosome)</strong>: 세포 분열기(M기)가 되면 염색사가 극도로 꼬이고 응축되어 광학현미경으로도 뚜렷이 관찰되는 굵은 막대 모양(복제 후 X자 모양)을 이룹니다. 이사할 때 실뭉치를 단단히 감아 상자에 담듯, <strong>긴 DNA가 끊어지거나 엉키지 않고 딸세포로 정확하게 분배</strong>되도록 하는 물리적 포장 상태입니다.</li>
+    </ul>
+
+    <h3>상동 염색체 vs 염색 분체와 대립유전자 매핑</h3>
+    <p>
+      유전 단원 초반부에서 가장 많은 오류가 발생하는 지점은 <strong>상동 염색체(homologous chromosomes)</strong>와 <strong>염색 분체(sister chromatids)</strong>의 혼동입니다.
+      둘은 겉보기에 나란히 붙어 있거나 쌍을 이루고 있어 비슷해 보이지만, <strong>기원(출처)</strong>과 <strong>유전자 구성의 동일성</strong>이 근본적으로 다릅니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>염색체 카운팅 및 유전자 배치 절대 3원칙</strong>
+      <ol>
+        <li><strong>염색체 수 = 동원체(Centromere)의 개수</strong>: S기 복제 전 단일 막대 1개도 <strong>염색체 1개</strong>(염색 분체 1, DNA 상대량 1)이며, S기 복제 후 동원체 하나로 묶인 X자 1개도 여전히 <strong>염색체 1개</strong>(염색 분체 2, DNA 상대량 2)입니다. 후기에 동원체가 갈라지며 두 염색 분체가 떨어지는 순간 염색체 수가 일시적으로 2배가 됩니다.</li>
+        <li><strong>염색 분체(자매 염색 분체)의 유전자 구성 = 100% 동일</strong>: 한 염색체가 S기에 DNA를 복제하여 만든 쌍둥이 가닥이므로, 돌연변이나 교차가 없다면 같은 위치의 대립유전자가 <strong>반드시 똑같습니다</strong>(\(A\)와 \(A\), \(a\)와 \(a\)).</li>
+        <li><strong>상동 염색체의 유전자 구성 = 같을 수도(\(AA, aa\)), 다를 수도(\(Aa\)) 있음</strong>: 하나는 아버지(정자)에게서, 다른 하나는 어머니(난자)에게서 물려받은 크기와 모양이 같은 한 쌍의 염색체입니다. 같은 <strong>유전자좌(locus)</strong>에 같은 형질을 결정하는 <strong>대립유전자(allele)</strong>가 위치합니다.</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 350" width="760" height="350" role="img" aria-label="DNA에서 뉴클레오솜과 염색사를 거쳐 응축된 상동 염색체, 염색 분체, 대립유전자 매핑 도해">
+        <rect x="0" y="0" width="760" height="350" rx="8" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">유전 물질의 응축 계층(좌)과 상동 염색체 · 염색 분체 · 대립유전자 정밀 매핑(우)</text>
+
+        <!-- Left panel: Packaging hierarchy -->
+        <rect x="18" y="42" width="320" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="178" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#334155">1. DNA → 뉴클레오솜 → 염색사 → 염색체</text>
+
+        <!-- Level 1: DNA double helix -->
+        <path d="M 42 96 Q 58 80 74 96 T 106 96 T 138 96 T 170 96" fill="none" stroke="#2563eb" stroke-width="2.4" />
+        <path d="M 42 96 Q 58 112 74 96 T 106 96 T 138 96 T 170 96" fill="none" stroke="#dc2626" stroke-width="2.4" />
+        <line x1="58" y1="88" x2="58" y2="104" stroke="#64748b" stroke-width="1.4" />
+        <line x1="90" y1="88" x2="90" y2="104" stroke="#64748b" stroke-width="1.4" />
+        <line x1="122" y1="88" x2="122" y2="104" stroke="#64748b" stroke-width="1.4" />
+        <line x1="154" y1="88" x2="154" y2="104" stroke="#64748b" stroke-width="1.4" />
+        <text x="186" y="92" font-size="12" font-weight="700" fill="#1e40af">DNA 이중 나선</text>
+        <text x="186" y="108" font-size="11" fill="#475569">특정 구간 = 유전자(gene)</text>
+
+        <!-- Down arrow 1 -->
+        <line x1="106" y1="114" x2="106" y2="132" stroke="#64748b" stroke-width="1.6" />
+        <polygon points="106,136 101,128 111,128" fill="#64748b" />
+
+        <!-- Level 2: Nucleosome -->
+        <circle cx="72" cy="160" r="14" fill="#fbbf24" stroke="#b45309" stroke-width="1.6" />
+        <circle cx="132" cy="160" r="14" fill="#fbbf24" stroke="#b45309" stroke-width="1.6" />
+        <path d="M 42 158 C 54 140, 88 140, 88 160 C 88 176, 56 176, 58 156 C 68 148, 100 162, 118 156 C 122 140, 148 140, 148 160 C 148 176, 116 176, 118 160 C 136 160, 152 162, 168 158" fill="none" stroke="#2563eb" stroke-width="2.2" />
+        <text x="186" y="156" font-size="12" font-weight="700" fill="#92400e">뉴클레오솜</text>
+        <text x="186" y="172" font-size="11" fill="#475569">히스톤 단백질 + DNA</text>
+
+        <!-- Down arrow 2 -->
+        <line x1="106" y1="180" x2="106" y2="198" stroke="#64748b" stroke-width="1.6" />
+        <polygon points="106,202 101,194 111,194" fill="#64748b" />
+
+        <!-- Level 3: Chromatin -->
+        <path d="M 44 222 C 58 206, 70 238, 86 220 C 102 204, 114 238, 130 220 C 144 206, 156 236, 170 222" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" />
+        <text x="186" y="218" font-size="12" font-weight="700" fill="#334155">염색사 (간기)</text>
+        <text x="186" y="234" font-size="11" fill="#475569">풀어진 실 · 복제/전사 활발</text>
+
+        <!-- Down arrow 3 -->
+        <line x1="106" y1="242" x2="106" y2="260" stroke="#64748b" stroke-width="1.6" />
+        <polygon points="106,264 101,256 111,256" fill="#64748b" />
+
+        <!-- Level 4: Condensed Chromosome -->
+        <rect x="88" y="272" width="12" height="48" rx="6" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.4" transform="rotate(-12 94 296)" />
+        <rect x="110" y="272" width="12" height="48" rx="6" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.4" transform="rotate(12 116 296)" />
+        <circle cx="105" cy="295" r="5" fill="#1e293b" />
+        <text x="186" y="292" font-size="12" font-weight="700" fill="#1d4ed8">염색체 (분열기 M기)</text>
+        <text x="186" y="308" font-size="11" fill="#475569">고도 응축 · 정확한 분배</text>
+
+        <!-- Right panel: Homologous Chromosomes & Sister Chromatids -->
+        <rect x="354" y="42" width="388" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="548" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#334155">2. 복제된 상동 염색체 1쌍 (G₂기 / 분열 중기, 2n)</text>
+
+        <!-- Homologous bracket on top -->
+        <path d="M 432 86 L 432 78 L 620 78 L 620 86" fill="none" stroke="#0f766e" stroke-width="1.8" />
+        <text x="526" y="75" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f766e">상동 염색체 1쌍 (부계 + 모계)</text>
+
+        <!-- Paternal chromosome (blue, two sister chromatids) -->
+        <rect x="404" y="96" width="22" height="156" rx="11" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" />
+        <rect x="434" y="96" width="22" height="156" rx="11" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" />
+        <ellipse cx="430" cy="166" rx="11" ry="8" fill="#1e3a8a" />
+        <!-- Allele bands on Paternal -->
+        <rect x="404" y="122" width="22" height="16" fill="#2563eb" />
+        <rect x="434" y="122" width="22" height="16" fill="#2563eb" />
+        <text x="415" y="134" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">A</text>
+        <text x="445" y="134" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">A</text>
+
+        <rect x="404" y="204" width="22" height="16" fill="#0284c7" />
+        <rect x="434" y="204" width="22" height="16" fill="#0284c7" />
+        <text x="415" y="216" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">B</text>
+        <text x="445" y="216" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">B</text>
+
+        <!-- Maternal chromosome (red, two sister chromatids) -->
+        <rect x="594" y="96" width="22" height="156" rx="11" fill="#fecaca" stroke="#dc2626" stroke-width="2" />
+        <rect x="624" y="96" width="22" height="156" rx="11" fill="#fecaca" stroke="#dc2626" stroke-width="2" />
+        <ellipse cx="620" cy="166" rx="11" ry="8" fill="#7f1d1d" />
+        <!-- Allele bands on Maternal -->
+        <rect x="594" y="122" width="22" height="16" fill="#dc2626" />
+        <rect x="624" y="122" width="22" height="16" fill="#dc2626" />
+        <text x="605" y="134" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">a</text>
+        <text x="635" y="134" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">a</text>
+
+        <rect x="594" y="204" width="22" height="16" fill="#ea580c" />
+        <rect x="624" y="204" width="22" height="16" fill="#ea580c" />
+        <text x="605" y="216" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">b</text>
+        <text x="635" y="216" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">b</text>
+
+        <!-- Center callouts between the pair -->
+        <line x1="458" y1="130" x2="592" y2="130" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" />
+        <rect x="478" y="118" width="96" height="22" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+        <text x="526" y="133" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">대립유전자 A/a</text>
+
+        <line x1="444" y1="166" x2="500" y2="166" stroke="#1e293b" stroke-width="1.2" />
+        <line x1="552" y1="166" x2="606" y2="166" stroke="#1e293b" stroke-width="1.2" />
+        <text x="526" y="170" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">동원체</text>
+
+        <line x1="458" y1="212" x2="592" y2="212" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" />
+        <rect x="478" y="200" width="96" height="22" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+        <text x="526" y="215" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">대립유전자 B/b</text>
+
+        <!-- Sister chromatids brackets below -->
+        <path d="M 412 256 L 412 264 L 448 264 L 448 256" fill="none" stroke="#1d4ed8" stroke-width="1.6" />
+        <text x="430" y="279" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">자매 염색 분체 (100% 동일)</text>
+
+        <path d="M 602 256 L 602 264 L 638 264 L 638 256" fill="none" stroke="#b91c1c" stroke-width="1.6" />
+        <text x="620" y="279" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">자매 염색 분체 (100% 동일)</text>
+
+        <!-- Right side note -->
+        <text x="692" y="134" font-size="10.5" fill="#475569" text-anchor="middle">유전자좌 1</text>
+        <text x="692" y="216" font-size="10.5" fill="#475569" text-anchor="middle">유전자좌 2</text>
+
+        <!-- Bottom summary bar -->
+        <rect x="362" y="294" width="372" height="28" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2" />
+        <text x="548" y="312" font-size="10.2" font-weight="700" text-anchor="middle" fill="#065f46">핵상: 2n=2 | 동원체(염색체): 2개 | 염색 분체: 4개 | 유전자형: AaBb</text>
+      </svg>
+      <div class="caption">뉴클레오솜에서 염색체로 이어지는 DNA 응축 단계와, 복제된 상동 염색체 1쌍에서의 자매 염색 분체(동일 유전자) 및 대립유전자(A/a, B/b) 배치.</div>
+    </div>
+
+    <h3>핵상(\(2n, n\)), 핵형 분석과 상염색체·성염색체</h3>
+    <ul>
+      <li><strong>핵상(Ploidy)</strong>: 한 세포 속에 들어 있는 염색체의 상대적 조합 상태입니다.
+        <ul>
+          <li><strong>\(2n\) (이배체, diploid)</strong>: 크기와 모양이 같은 상동 염색체가 <strong>쌍으로 존재</strong>하는 상태(체세포, 생식모세포, 수정란).</li>
+          <li><strong>\(n\) (반수체, haploid)</strong>: 상동 염색체 쌍에서 <strong>하나씩만 존재</strong>하는 상태(생식세포인 정자·난자, 감수 2분열 중기 세포).</li>
+          <li><em>주의</em>: 어떤 생물의 체세포에 염색체가 6개라면 \(2n = 6\), 생식세포는 \(n = 3\)입니다. 이때 숫자 \(6\)과 \(3\)이 <strong>염색체 수</strong>이고, \(2n\)과 \(n\)이 <strong>핵상</strong>입니다!</li>
+        </ul>
+      </li>
+      <li><strong>핵형(Karyotype)과 핵형 분석</strong>: 한 생물 종이 가지는 고유의 염색체 <strong>수·모양·크기</strong> 특성입니다.
+        <ul>
+          <li>같은 종의 정상 개체라도 성별이 다르면 성염색체 구성(\(\text{XX}\) vs \(\text{XY}\))이 다르므로 <strong>남성과 여성의 핵형은 서로 다릅니다</strong>! 반면 서로 다른 두 정상 여성의 핵형은 같습니다.</li>
+          <li>핵형 분석은 염색체가 가장 짧고 굵게 응축되어 적도면에 가지런히 배열되는 <strong>체세포 분열 중기(metaphase)</strong> 세포를 콜히친(방추사 형성 저해제)으로 멈춘 뒤 촬영하여 크기순으로 짝지어 분석합니다.</li>
+        </ul>
+      </li>
+      <li><strong>사람의 염색체 구성</strong>: 총 46개(23쌍) 중 남녀 공통인 1~22번 쌍이 <strong>상염색체(44개)</strong>, 23번 쌍이 성을 결정하는 <strong>성염색체(2개)</strong>입니다.
+        <ul>
+          <li>여성 체세포: \(2n = 46 = 44 + \text{XX}\) \(\longrightarrow\) 난자: \(n = 23 = 22 + \text{X}\) (1종류)</li>
+          <li>남성 체세포: \(2n = 46 = 44 + \text{XY}\) \(\longrightarrow\) 정자: \(n = 23 = 22 + \text{X}\) 또는 \(22 + \text{Y}\) (2종류)</li>
+          <li><em>참고</em>: X와 Y 염색체는 크기와 모양이 다르지만(Y가 훨씬 작음), 감수 1분열 시 양 끝의 상동 부위가 접합하여 서로 다른 딸세포로 분리되므로 <strong>상동 염색체로 취급</strong>합니다.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>핵형 분석의 한계 (내신·수능 최다 함정!)</strong>
+      <p>
+        핵형 분석으로 알 수 있는 것은 <strong>① 생물 종 구분, ② 개체의 성별(\(\text{XX}/\text{XY}\)), ③ 염색체 수 이상(다운·터너·클라인펠터 증후군), ④ 염색체 구조 이상(결실·중복·역위·전좌)</strong>뿐입니다.
+        DNA 염기서열 몇 개가 바뀐 <strong>유전자 돌연변이(낫 모양 적혈구 빈혈증, 페닐케톤뇨증, 헌팅턴 무도병, 적록 색맹, ABO 혈액형 유전자형)</strong>는 염색체의 수·모양·크기가 완전히 정상이므로 <strong>핵형 분석으로는 절대 확인할 수 없습니다!</strong>
+      </p>
+    </div>
+
+    <h2>세포 주기와 체세포 분열 vs 감수 분열</h2>
+    <p>
+      분열을 마친 딸세포가 생장하여 다시 분열을 완료하기까지의 전 과정을 <strong>세포 주기(cell cycle)</strong>라고 합니다.
+      세포 주기는 전체 시간의 약 \(90\%\)를 차지하는 <strong>간기(\(G_1 \to S \to G_2\))</strong>와 실제 핵·세포질이 나뉘는 <strong>분열기(\(M\)기)</strong>로 나뉩니다.
+    </p>
+    <ul>
+      <li><strong>\(G_1\)기 (분열 전 생장기)</strong>: 세포 소기관 수와 세포질 양이 증가하며 단백질·효소를 활발히 합성합니다. 체세포 1개당 핵 DNA 상대량을 \(2\)로 두면(생식세포 \(= 1\) 기준), \(G_1\)기 세포의 DNA 상대량은 \(2\)입니다.</li>
+      <li><strong>\(S\)기 (DNA 합성기)</strong>: DNA가 반보존적으로 <strong>복제</strong>되고 히스톤 단백질이 합성되어, 세포 1개당 핵 DNA 상대량이 \(2 \to 4\)로 2배 증가합니다. 단, 두 염색 분체가 동원체로 붙어 있으므로 <strong>염색체 수는 그대로 \(2n\)을 유지</strong>합니다!</li>
+      <li><strong>\(G_2\)기 (분열 준비기)</strong>: 방추사를 이루는 단백질(튜불린) 등 분열에 필요한 물질을 합성합니다(DNA 상대량 \(4\)).</li>
+      <li><strong>\(M\)기 (분열기)</strong>: 핵분열(전기 \(\to\) 중기 \(\to\) 후기 \(\to\) 말기)에 이어 세포질 분열이 일어납니다.
+        <ul>
+          <li><strong>동물 세포의 세포질 분열</strong>: 적도면 바깥에서 안쪽으로 세포막이 잘록하게 들어가는 <strong>세포질 함입(분열구)</strong>.</li>
+          <li><strong>식물 세포의 세포질 분열</strong>: 단단한 세포벽 때문에 함입 불가 \(\to\) 중앙에서 바깥쪽으로 <strong>세포판(cell plate)</strong>이 자라 새 세포벽을 형성.</li>
+        </ul>
+      </li>
+      <li><em>심화(세포 주기 조절과 암)</em>: 세포 주기는 \(G_1, G_2, M\) 조절점(checkpoint)에서 엄격히 통제됩니다. 신경세포·근육세포처럼 분화가 끝나 더 이상 분열하지 않는 세포는 \(G_1\)기에서 멈춘 <strong>\(G_0\)기</strong>에 머무르며, 반대로 조절 유전자(원암유전자·암억제유전자)에 돌연변이가 쌓여 조절점을 무시하고 무한 증식하는 세포가 바로 <strong>암세포</strong>입니다.</li>
+    </ul>
+
+    <h3>체세포 분열 vs 감수 1분열 vs 감수 2분열 핵심 메커니즘</h3>
+    <p>
+      <strong>체세포 분열(Mitosis)</strong>은 발생·생장·재생을 위해 모세포와 유전적으로 100% 똑같은 \(2n\) 딸세포 2개를 만드는 과정이고,
+      <strong>감수 분열(Meiosis)</strong>은 유성 생식 시 세대를 거듭해도 염색체 수가 2배씩 불어나지 않도록 생식세포의 핵상을 \(2n \to n\)으로 절반 줄이는 과정입니다.
+      핵심은 <strong>DNA 복제는 1회(\(S\)기)만 일어나는데 핵분열이 연속 2회(감수 1·2분열) 일어난다</strong>는 점입니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="체세포 분열과 감수 분열의 세포 1개당 핵 DNA 상대량 그래프 1에서 2, 4, 2, 1 변화 비교">
+        <rect x="0" y="0" width="760" height="360" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">체세포 분열(2→4→2) vs 감수 분열·세대 순환(1→2→4→2→1) 세포 1개당 핵 DNA 상대량</text>
+
+        <!-- Plot area: x from 72 to 720, y from 50 to 250 -->
+        <!-- Horizontal grid lines: DNA = 0 (y=250), 1 (y=205), 2 (y=160), 3 (y=115), 4 (y=70) -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="72" y1="70" x2="720" y2="70" />
+          <line x1="72" y1="115" x2="720" y2="115" stroke-dasharray="3,3" />
+          <line x1="72" y1="160" x2="720" y2="160" />
+          <line x1="72" y1="205" x2="720" y2="205" />
+        </g>
+
+        <!-- Phase vertical dividers -->
+        <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4">
+          <line x1="138" y1="50" x2="138" y2="250" />
+          <line x1="230" y1="50" x2="230" y2="250" />
+          <line x1="340" y1="50" x2="340" y2="250" />
+          <line x1="425" y1="50" x2="425" y2="250" />
+          <line x1="555" y1="50" x2="555" y2="250" />
+          <line x1="655" y1="50" x2="655" y2="250" />
+        </g>
+
+        <!-- Subtle shaded zones -->
+        <rect x="230" y="50" width="110" height="200" fill="rgba(245, 158, 11, 0.06)" />
+        <rect x="425" y="50" width="130" height="200" fill="rgba(220, 38, 38, 0.05)" />
+        <rect x="555" y="50" width="100" height="200" fill="rgba(37, 99, 235, 0.05)" />
+
+        <!-- Axes -->
+        <line x1="72" y1="250" x2="730" y2="250" stroke="#1e293b" stroke-width="2" />
+        <polygon points="732,250 723,245 723,255" fill="#1e293b" />
+        <line x1="72" y1="250" x2="72" y2="44" stroke="#1e293b" stroke-width="2" />
+        <polygon points="72,42 67,51 77,51" fill="#1e293b" />
+
+        <!-- Y-axis ticks & labels -->
+        <g font-size="12" font-weight="700" text-anchor="end" fill="#334155">
+          <text x="62" y="254">0</text>
+          <text x="62" y="209" fill="#0f766e">1</text>
+          <text x="62" y="164" fill="#1d4ed8">2</text>
+          <text x="62" y="119" fill="#94a3b8">3</text>
+          <text x="62" y="74" fill="#b91c1c">4</text>
+        </g>
+        <text x="20" y="155" font-size="11.5" font-weight="700" fill="#1e293b" transform="rotate(-90 20 155)" text-anchor="middle">핵 DNA 상대량</text>
+
+        <!-- Meiosis / Life-cycle Curve (1 -> 2 -> 4 -> 2 -> 1): Solid crimson/emerald -->
+        <!-- Gamete(1) 72..138 -> Fertilization vertical 138(205->160) -> G1 138..230(160) -> S 230..340(160->70) -> G2 340..425(70) -> M1 425..530(70), drop 530..555(70->160) -> M2 555..635(160), drop 635..655(160->205) -> Gamete(1) 655..715(205) -->
+        <polyline points="72,205 138,205 138,160 230,160 340,70 425,70 530,70 555,160 635,160 655,205 715,205"
+          fill="none" stroke="#dc2626" stroke-width="3.2" stroke-linejoin="round" />
+
+        <!-- Mitosis Curve overlay (dashed blue from G2 -> M -> G1): stays at 2 -->
+        <polyline points="425,70 505,70 530,160 715,160"
+          fill="none" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="7,4" stroke-linejoin="round" />
+
+        <!-- Key points -->
+        <circle cx="105" cy="205" r="4" fill="#dc2626" />
+        <circle cx="138" cy="160" r="4.5" fill="#059669" />
+        <circle cx="285" cy="115" r="4" fill="#d97706" />
+        <circle cx="385" cy="70" r="4" fill="#dc2626" />
+        <circle cx="555" cy="160" r="4.5" fill="#dc2626" />
+        <circle cx="655" cy="205" r="4.5" fill="#dc2626" />
+
+        <!-- Annotations on curves -->
+        <rect x="82" y="176" width="52" height="20" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1" />
+        <text x="108" y="190" font-size="10.5" font-weight="700" text-anchor="middle" fill="#065f46">수정(n+n)</text>
+
+        <text x="285" y="102" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">DNA 복제(2→4)</text>
+
+        <rect x="434" y="82" width="114" height="32" rx="5" fill="#fef2f2" stroke="#ef4444" stroke-width="1" />
+        <text x="491" y="96" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">감수 1분열 (2n→n)</text>
+        <text x="491" y="110" font-size="10" text-anchor="middle" fill="#b91c1c">상동 염색체 분리</text>
+
+        <rect x="558" y="116" width="160" height="30" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+        <text x="638" y="130" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">체세포 분열 (점선, 2n 유지)</text>
+        <text x="638" y="143" font-size="9.5" text-anchor="middle" fill="#1e40af">염색 분체 분리 → DNA = 2</text>
+
+        <rect x="556" y="174" width="98" height="28" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1" />
+        <text x="605" y="186" font-size="9.5" font-weight="700" text-anchor="middle" fill="#9a3412">감수 2분열(n→n)</text>
+        <text x="605" y="198" font-size="9" text-anchor="middle" fill="#c2410c">복제 無 · 분체 분리</text>
+
+        <text x="688" y="224" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">생식세포(n)</text>
+        <text x="688" y="238" font-size="10.5" text-anchor="middle" fill="#475569">DNA = 1</text>
+
+        <!-- X-axis phase labels -->
+        <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">
+          <text x="105" y="270">생식세포</text>
+          <text x="184" y="270">G₁기</text>
+          <text x="285" y="270">S기</text>
+          <text x="382" y="270">G₂기</text>
+          <text x="490" y="270" fill="#b91c1c">감수 1분열(M₁)</text>
+          <text x="605" y="270" fill="#c2410c">감수 2분열(M₂)</text>
+          <text x="688" y="270" fill="#0f766e">딸세포</text>
+        </g>
+
+        <!-- Ploidy timeline bar -->
+        <rect x="72" y="284" width="66" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1" />
+        <text x="105" y="300" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">n (DNA 1)</text>
+
+        <rect x="142" y="284" width="408" height="24" rx="4" fill="#dbeafe" stroke="#60a5fa" />
+        <text x="346" y="300" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">핵상 2n (체세포 · 생식모세포 · 2가 염색체 형성)</text>
+
+        <rect x="554" y="284" width="166" height="24" rx="4" fill="#fee2e2" stroke="#f87171" />
+        <text x="637" y="300" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">핵상 n (감수2분열: 2 → 생식세포: 1)</text>
+
+        <!-- Legend -->
+        <line x1="74" y1="334" x2="108" y2="334" stroke="#dc2626" stroke-width="3.2" />
+        <text x="116" y="338" font-size="11.5" font-weight="700" fill="#991b1b">감수 분열·세대 순환 (1 → 2 → 4 → 2 → 1)</text>
+        <line x1="400" y1="334" x2="434" y2="334" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="7,4" />
+        <text x="442" y="338" font-size="11.5" font-weight="700" fill="#1d4ed8">체세포 분열 (2 → 4 → 2, 핵상 2n 유지)</text>
+      </svg>
+      <div class="caption">생식세포 1개의 핵 DNA 상대량을 1로 기준 잡았을 때, 세대 순환·감수 분열(1→2→4→2→1)과 체세포 분열(2→4→2)의 DNA 상대량 및 핵상 변화 비교.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>체세포 분열 vs 감수 1분열 vs 감수 2분열 정밀 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>체세포 분열 (Mitosis)</th>
+          <th>감수 1분열 (Meiosis I)</th>
+          <th>감수 2분열 (Meiosis II)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>분열 전 DNA 복제</strong></td>
+          <td>있음 (\(S\)기, DNA \(2 \to 4\))</td>
+          <td>있음 (\(S\)기, DNA \(2 \to 4\))</td>
+          <td><strong>없음!</strong> (간기 없이 바로 진입)</td>
+        </tr>
+        <tr>
+          <td><strong>2가 염색체 형성</strong></td>
+          <td>형성 안 함</td>
+          <td><strong>전기 형성!</strong> (상동 염색체 접합, 사람 23개)</td>
+          <td>형성 안 함 (이미 \(n\) 상태)</td>
+        </tr>
+        <tr>
+          <td><strong>중기 배열 방식</strong></td>
+          <td>적도면에 <strong>1열</strong> 배열</td>
+          <td>2가 염색체가 적도면에 <strong>2열</strong> 배열</td>
+          <td>적도면에 <strong>1열</strong> 배열</td>
+        </tr>
+        <tr>
+          <td><strong>후기 분리 대상</strong></td>
+          <td><strong>염색 분체</strong> 분리 (동원체 분열)</td>
+          <td><strong>상동 염색체</strong> 분리 (동원체 유지!)</td>
+          <td><strong>염색 분체</strong> 분리 (동원체 분열)</td>
+        </tr>
+        <tr>
+          <td><strong>핵상 변화</strong></td>
+          <td>\(2n \longrightarrow 2n\) (불변)</td>
+          <td><strong>\(2n \longrightarrow n\) (반감!)</strong></td>
+          <td>\(n \longrightarrow n\) (불변)</td>
+        </tr>
+        <tr>
+          <td><strong>핵 DNA 상대량 변화</strong></td>
+          <td>\(2 \to 4 \to 2\) (생식세포=1 기준)</td>
+          <td>\(2 \to 4 \to 2\)</td>
+          <td>\(2 \to 1\)</td>
+        </tr>
+        <tr>
+          <td><strong>최종 딸세포 수·의의</strong></td>
+          <td>유전적으로 동일한 \(2n\) 세포 <strong>2개</strong> (생장·재생)</td>
+          <td>모세포 1개 \(\to\) \(n\) 세포 2개 (1차 반감)</td>
+          <td>최종 \(n\) 생식세포 <strong>4개</strong> (염색체 수 일정 유지 + 다양성)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>감수 분열과 유전적 다양성의 수학적 원리</h2>
+    <p>
+      같은 부모에게서 태어난 형제·자매라도 일란성 쌍둥이가 아닌 이상 생김새와 체질이 모두 다릅니다.
+      이는 감수 분열과 수정 과정에서 일어나는 세 가지 무작위적 조합 메커니즘 때문입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>유성 생식의 유전적 다양성 생성 3대 기작과 경우의 수</strong>
+      <ol>
+        <li><strong>감수 1분열 중기 상동 염색체의 무작위 배열(독립적 분리)</strong>: 각 상동 염색체 쌍에서 부계 염색체와 모계 염색체가 양극 중 어느 쪽을 향할지는 서로 독립적으로(확률 \(\frac{1}{2}\)) 결정됩니다. 상동 염색체가 \(n\)쌍일 때 교차 없이 생성 가능한 생식세포 염색체 조합 수는:
+          $$ \text{생식세포 종류 수} = 2^n $$
+          사람(\(n = 23\))의 경우 한 사람이 만들 수 있는 정자 또는 난자의 염색체 조합만 해도 \(2^{23} = 8,388,608\)가지(약 <strong>839만 가지</strong>)입니다.
+        </li>
+        <li><strong>정자와 난자의 무작위 수정(Random Fertilization)</strong>: 부계 생식세포(\(2^n\)종)와 모계 생식세포(\(2^n\)종)가 우연히 결합하므로, 한 쌍의 부부가 낳을 수 있는 자녀의 염색체 조합 수는:
+          $$ \text{수정란 조합 수} = 2^n \times 2^n = 2^{2n} $$
+          사람의 경우 \(2^{46} \approx 7.04 \times 10^{13}\)가지(약 <strong>70조 가지</strong> 이상)에 달합니다.
+        </li>
+        <li><strong>감수 1분열 전기 교차(Crossing Over, 심화)</strong>: 2가 염색체로 접합한 상동 염색체의 비자매 염색 분체끼리 일부 DNA 구간을 맞교환하면 같은 염색체 위에 있던 대립유전자 조합까지 재편되어 유전적 다양성은 사실상 무한대로 확장됩니다.</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>실전 추론 예제 1 · 세포 분열 시기별 대립유전자 DNA 상대량 표 역추적</strong>
+      <p>
+        유전자형이 \(AaBb\)인 어떤 동물(\(2n = 4\), \(A/a\)와 \(B/b\)는 서로 다른 상염색체에 위치)의 감수 분열 과정에서 얻은 세포 Ⅰ~Ⅳ의 대립유전자 DNA 상대량을 조사한 결과가 아래와 같다. (단, 돌연변이와 교차는 고려하지 않으며, 대립유전자 1개의 DNA 상대량은 \(1\)이다.)
+      </p>
+      <table class="striped">
+        <thead>
+          <tr>
+            <th>세포</th>
+            <th>\(A\)</th>
+            <th>\(a\)</th>
+            <th>\(B\)</th>
+            <th>\(b\)</th>
+            <th>핵상·시기 판정</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>세포 Ⅰ</strong></td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(2n\), \(G_1\)기 세포 (복제 전)</td>
+          </tr>
+          <tr>
+            <td><strong>세포 Ⅱ</strong></td>
+            <td>\(2\)</td>
+            <td>\(2\)</td>
+            <td>\(2\)</td>
+            <td>\(2\)</td>
+            <td>\(2n\), \(G_2\)기 또는 감수 1분열 중기</td>
+          </tr>
+          <tr>
+            <td><strong>세포 Ⅲ</strong></td>
+            <td>\(2\)</td>
+            <td>\(0\)</td>
+            <td>\(0\)</td>
+            <td>\(2\)</td>
+            <td>\(n\), 감수 2분열 중기 세포</td>
+          </tr>
+          <tr>
+            <td><strong>세포 Ⅳ</strong></td>
+            <td>\(0\)</td>
+            <td>\(1\)</td>
+            <td>\(1\)</td>
+            <td>\(0\)</td>
+            <td>\(n\), 생식세포(감수 2분열 완료)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>[3단계 정석 풀이 논리]</strong></p>
+      <ol>
+        <li><strong>핵상 판별 1순위 — 대립유전자 쌍 공존 여부</strong>: \(A\)와 \(a\)가 <strong>둘 다 \(0\)보다 크면</strong> 상동 염색체가 함께 들어 있으므로 반드시 <strong>\(2n\)</strong>(세포 Ⅰ, Ⅱ)입니다. 반대로 개체가 \(Aa\)인데 한쪽만 있고 다른 쪽이 \(0\)이면 상동 염색체가 분리된 <strong>\(n\)</strong>(세포 Ⅲ, Ⅳ)입니다.</li>
+        <li><strong>복제·분체 분리 여부 — 홀수(\(1\)) vs 짝수(\(2\)) 규칙</strong>: DNA 복제 직후(감수 1분열 중기·감수 2분열 중기)에는 염색 분체가 쌍으로 묶여 있으므로 <strong>모든 대립유전자의 DNA 상대량이 반드시 짝수(\(0, 2, 4\))</strong>입니다! 따라서 상대량에 <strong>\(1\)이 하나라도 등장하면</strong> 복제 전 \(G_1\)기(세포 Ⅰ, \(2n\))이거나 분체 분리가 끝난 생식세포(세포 Ⅳ, \(n\))로 즉시 확정됩니다.</li>
+        <li><strong>교차 검산</strong>: 세포 Ⅲ(\(A=2, b=2\))이 감수 2분열을 마치면 \(A=1, b=1\)인 생식세포가 나오며, 세포 Ⅳ(\(a=1, B=1\))는 세포 Ⅲ과 상보적인 다른 감수 1분열 딸세포(\(a=2, B=2\))로부터 유래했음을 알 수 있습니다.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 염색체·핵상·핵형 개념, DNA 상대량 그래프와 유전적 다양성</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "우리 몸 세포 하나 속 DNA를 펴면 \(2\,\text{m}\)인데, 어떻게 \(0.01\,\text{mm}\)도 안 되는 핵 속에 넣고 46가닥이 한 번도 엉키지 않게 반으로 딱 나눌까?" ② "S기에 DNA가 2배로 복제되었는데, 왜 사람의 염색체 수는 46개에서 92개가 아니라 그대로 46개일까?" ③ "감수 분열이 없다면 엄마(46개)와 아빠(46개)가 만나 아기는 92개, 손자는 184개가 될 것이다. 생물은 어떻게 세대를 거듭해도 염색체 수를 46개로 일정하게 유지할까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>복제된 X자 염색체 1개를 '염색체 2개' 또는 '상동 염색체 1쌍'으로 착각</em> \(\to\) 가장 치명적인 입문 오개념이다. 칠판에 <strong>"염색체 수 = 동원체(단추) 개수!"</strong>를 대문짝만하게 쓰고, 파란색 X자 1개(부계)와 빨간색 X자 1개(모계)를 나란히 그려 <strong>'같은 색 X자의 양팔 = 자매 염색 분체(유전자 100% 동일)', '파란 X + 빨간 X = 상동 염색체 쌍(유전자 다를 수 있음)'</strong>을 색깔로 완전히 분리 각인시킨다. ② <em>핵형 분석으로 색맹·혈액형·낫 모양 적혈구 빈혈증을 알 수 있다</em> \(\to\) "핵형 분석은 우주에서 찍은 위성사진(건물 수와 모양만 보임)이지, 집 안 책장에 적힌 오타(염기 1개 치환)까지 읽는 현미경이 아니다"라는 비유로 해상도 한계를 각인시킨다. ③ <em>DNA 상대량 그래프에서 감수 1분열 직후(DNA=2)와 체세포 \(G_1\)기(DNA=2)가 같은 상태라고 착각</em> \(\to\) 두 시점의 DNA 총량은 \(2\)로 같지만, <strong>체세포 \(G_1\)기는 '풀린 막대 \(2n\)(상동 있음, 분체 1)'이고 감수 2분열 중기는 '복제된 X자 \(n\)(상동 없음, 분체 2)'</strong>임을 그림으로 병렬 대조해야 한다!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: <strong>양말 짝맞추기 + 파이프클리너(모루) 조작 활동</strong>을 강력히 추천한다. 큰 파랑/빨강 모루 1쌍(1번 상동 염색체)과 작은 파랑/빨강 모루 1쌍(2번 상동 염색체)을 학생에게 나눠 주고, ① \(S\)기 복제(같은 색 모루 1개를 더 가져와 가운데를 클립=동원체로 고정해 X자 만들기) \(\to\) ② 체세포 분열(4개의 X자를 일렬로 세워 클립 풀기) \(\to\) ③ 감수 1분열(큰 파랑 X와 큰 빨강 X를 2열로 나란히 붙인 2가 염색체 만들고 클립 채로 양쪽으로 갈라놓기) \(\to\) ④ 감수 2분열(이제 클립 풀어 분체 분리) 순으로 손으로 직접 시연하게 하면 DNA 상대량 그래프 \(1 \to 2 \to 4 \to 2 \to 1\)이 10분 만에 체화된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3 「생식과 유전」의 분열 단계 그림을 고교 수준에서 <strong>핵상(\(2n, n\)), DNA 상대량 표, 대립유전자 배치</strong>로 정량화하는 다리 역할을 한다. 직후 절인 가계도 분석·비분리 유전병의 100% 토대이며, 2022 진로 선택 「세포와 물질대사」의 세포 주기 조절(Cyclin-CDK)과 「생물의 유전」의 연관·교차(유전자 지도 작성)로 직접 심화된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·모의고사 빈출 함정은 ① <strong>DNA 상대량 그래프의 \(y\)축 기준점 확인</strong>(생식세포=1이면 \(2 \to 4 \to 2 \to 1\), 체세포 \(G_1\)=1이면 \(1 \to 2 \to 1 \to 0.5\)), ② <strong>\(G_1 \to S \to G_2\) 세포 주기에서 구간별 세포 수 비례 = 해당 시기 소요 시간 비례</strong>(\(G_1\)기 세포 수가 가장 많음!), ③ <strong>세포별 대립유전자 DNA 상대량 표에서 성염색체(남성 \(XY\)는 \(2n\)이어도 X 유전자 합이 1 또는 2!)</strong>가 섞여 나오는 확장형 문제이다. 처음에는 상염색체 모델로 완벽히 익힌 뒤 성염색체 변형으로 난도를 단계적으로 높인다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 사람의 유전과 가계도 분석 -->
+    <!-- ===================================================================== -->
+    <h1>사람의 유전과 가계도 분석</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 · 중3 「생식과 유전」 (멘델 유전 원리 &amp; 사람 유전 연구의 한계)</span>
+      <ul>
+        <li><strong>멘델의 유전 원리</strong>: 이형접합(\(Aa\))에서 우성 형질만 발현되는 <strong>우열의 원리</strong>, 생식세포 형성 시 대립유전자가 갈라져 들어가는 <strong>분리의 법칙</strong>(\(Aa \times Aa \to\) 유전자형 \(1:2:1\), 표현형 \(3:1\)), 서로 다른 염색체의 두 쌍이 서로 간섭하지 않는 <strong>독립의 법칙</strong>(\(AaBb \times AaBb \to 9:3:3:1\)).</li>
+        <li><strong>사람 유전 연구의 어려움과 4대 연구 방법</strong>: 사람은 한 세대가 길고, 자손 수가 적으며, 인위적 교배가 불가능하고, 유전자 수와 환경 영향이 복잡합니다. 따라서 직접 교배 대신 <strong>① 가계도 조사</strong>(우열·염색체 위치·유전자형 추정), <strong>② 쌍둥이 연구</strong>(일란성 vs 이란성 일치율 비교로 유전·환경 기여도 분리), <strong>③ 집단 조사</strong>(통계적 빈도 파악), <strong>④ 유전체(DNA)·염색체 분석</strong>을 활용합니다.</li>
+      </ul>
+    </div>
+
+    <h2>단일 인자 유전: 상염색체 유전과 복대립 유전</h2>
+    <p>
+      <strong>단일 인자 유전(single-gene inheritance)</strong>은 하나의 형질이 <strong>한 쌍의 대립유전자</strong>에 의해 결정되는 유전 방식입니다.
+      대립 형질이 뚜렷하게 구분되는 <strong>불연속 변이</strong>를 보이며, 유전자가 어느 염색체에 놓여 있는지에 따라 <strong>상염색체 유전</strong>과 <strong>성염색체 유전</strong>으로 나뉩니다.
+    </p>
+    <ul>
+      <li><strong>상염색체 유전(완전 우성)</strong>: 1~22번 상염색체에 유전자가 위치하므로 <strong>남녀 간 형질 발현 빈도 차이가 없습니다</strong>.
+        <ul>
+          <li>예시(교과서 대표 모델): 귓불 모양(분리형 &gt; 부착형), 혀 말기(가능 &gt; 불가능), PTC 미맹(정상 &gt; 미맹), 눈꺼풀(쌍꺼풀 &gt; 외꺼풀). <em>(실제 임상에서는 일부 형질이 다인자 영향을 받으나 교과서에서는 단일 인자 모델로 다룸.)</em></li>
+        </ul>
+      </li>
+      <li><strong>복대립 유전(Multiple Alleles) — ABO식 혈액형</strong>:
+        <ul>
+          <li>9번 상염색체의 <strong>단 하나의 유전자좌</strong>에 \(I^A, I^B, i\) (교과서 약기 \(A, B, O\)) <strong>3가지 대립유전자</strong>가 존재하는 <strong>단일 인자 유전</strong>입니다.</li>
+          <li>집단 전체에는 대립유전자가 3종류이지만, 한 개인은 9번 상동 염색체를 2개만 가지므로 <strong>한 사람이 가지는 대립유전자는 반드시 2개뿐</strong>입니다!</li>
+          <li><strong>우열 관계</strong>: \(I^A = I^B &gt; i\). \(I^A\)와 \(I^B\) 사이에는 우열이 없어 둘 다 발현되는 <strong>공동 우성(codominance)</strong>을 나타내므로 \(I^A I^B\)는 AB형(적혈구 막에 A항원·B항원 모두 존재)이 됩니다.</li>
+          <li><strong>유전자형 6가지 \(\to\) 표현형 4가지</strong>: A형(\(I^A I^A, I^A i\)), B형(\(I^B I^B, I^B i\)), AB형(\(I^A I^B\)), O형(\(ii\)).</li>
+          <li><em>핵심 추론 공식</em>: A형(\(I^A i\)) \(\times\) B형(\(I^B i\)) 부모 사이에서는 <strong>A, B, AB, O형 4가지 혈액형이 모두 각 \(\frac{1}{4}\) 확률로</strong> 태어날 수 있습니다!</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>복대립 유전 ≠ 다인자 유전 (최다 혼동 주의!)</strong>
+      <p>
+        학생들이 "ABO 혈액형은 유전자가 A, B, O 세 개니까 다인자 유전 아닌가요?"라고 자주 착각합니다.
+        <strong>복대립 유전</strong>은 유전자 자리는 <strong>1쌍(단일 인자)</strong>인데 그 자리에 올 수 있는 대립유전자 <em>종류</em>가 3가지 이상인 것이고,
+        <strong>다인자 유전</strong>은 키·피부색처럼 형질 하나에 <strong>여러 쌍의 유전자 자리(\(A/a, B/b, D/d \dots\))</strong>가 동시에 참여하는 것입니다!
+      </p>
+    </div>
+
+    <h2>성염색체 유전: 반성 유전(적록 색맹·혈우병)과 한성 유전</h2>
+    <p>
+      유전자가 성염색체(\(\text{X}\) 또는 \(\text{Y}\))에 위치하여 <strong>남녀에 따라 형질 발현 빈도가 다르게 나타나는 유전</strong>을 성염색체 유전이라고 합니다.
+      특히 \(\text{X}\) 염색체에는 성과 무관한 수많은 생존·대사 유전자가 실려 있는데, 이 유전자들에 의한 유전을 <strong>반성 유전(X-linked inheritance)</strong>이라고 합니다.
+    </p>
+    <ul>
+      <li><strong>X 염색체 열성 유전 (적록 색맹, 혈우병)</strong>:
+        <ul>
+          <li>정상 대립유전자 \(X^N\)이 유전병 대립유전자 \(X^n\)에 대해 완전 우성입니다(\(X^N &gt; X^n\)).</li>
+          <li><strong>여성(\(\text{XX}\))</strong>: \(X^N X^N\)(정상), \(X^N X^n\)(<strong>보인자</strong> — 표현형은 정상이나 열성 유전자를 지님), \(X^n X^n\)(유전병). 열성 대립유전자가 <strong>2개 모두</strong> 있어야 발현되므로 집단 내 발현 확률은 \(q^2\)으로 낮습니다.</li>
+          <li><strong>남성(\(\text{XY}\))</strong>: \(X^N Y\)(정상), \(X^n Y\)(유전병). X 염색체가 1개뿐이므로 열성 유전자를 <strong>1개만 가져도 즉시 발현</strong>됩니다(발현 확률 \(q &gt; q^2\)). 따라서 <strong>남성이 여성보다 훨씬 흔하게 발현</strong>되며, 남성은 보인자가 존재하지 않습니다!</li>
+          <li><strong>교차 유전 원리</strong>: 아들의 X 염색체는 100% <strong>어머니</strong>에게서, 딸의 X 염색체 2개 중 하나는 100% <strong>아버지</strong>에게서 물려받습니다.</li>
+        </ul>
+      </li>
+      <li><strong>X 염색체 우성 유전 (비타민 D 저항성 구루병 등)</strong>:
+        <ul>
+          <li>유전병 대립유전자 \(X^D\)가 정상 \(X^d\)에 대해 우성입니다(\(X^D &gt; X^d\)).</li>
+          <li>여성은 X 염색체 2개 중 하나만 \(X^D\)여도 발현(\(1 - q^2\))되므로 <strong>여성 발현 빈도가 남성(\(p\))보다 높습니다</strong>.</li>
+          <li><strong>필수 규칙</strong>: 유전병 아버지(\(X^D Y\))의 <strong>모든 딸은 100% 유전병</strong>이며, 유전병 아들(\(X^D Y\))의 <strong>어머니도 반드시 유전병</strong>입니다!</li>
+        </ul>
+      </li>
+      <li><strong>한성 유전(Y-linked inheritance)</strong>: 유전자가 Y 염색체에만 위치(예: 귓속 털 과다증)하여 <strong>아버지 \(\to\) 아들</strong>로만 100% 전달되며 여성에게는 절대 발현되지 않습니다.</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>사람의 단일 인자 유전 4대 양식 핵심 특성 및 필수 성립 조건 비교표</caption>
+      <thead>
+        <tr>
+          <th>유전 양식</th>
+          <th>남녀 빈도</th>
+          <th>대표 질환·형질</th>
+          <th>보인자 유무</th>
+          <th>절대 불가 반례 (발견 즉시 해당 모형 소거!)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>상염색체 열성</strong></td>
+          <td>남 = 여</td>
+          <td>페닐케톤뇨증, 알비노증, 낫 모양 적혈구, 미맹</td>
+          <td>남녀 모두 존재(\(Aa\))</td>
+          <td>유전병 부모(\(aa \times aa\)) \(\to\) 정상 자녀 (돌연변이 제외 불가)</td>
+        </tr>
+        <tr>
+          <td><strong>상염색체 우성</strong></td>
+          <td>남 = 여</td>
+          <td>헌팅턴 무도병, 다지증, 연골무형성증</td>
+          <td>없음 (우성 1개면 발현)</td>
+          <td>정상 부모(\(aa \times aa\)) \(\to\) 유전병 자녀 (돌연변이 제외 불가)</td>
+        </tr>
+        <tr>
+          <td><strong>X 염색체 열성</strong></td>
+          <td><strong>남 &gt; 여</strong></td>
+          <td>적록 색맹, 혈우병, 뒤센 근이영양증</td>
+          <td><strong>여성만 존재</strong>(\(X^N X^n\))</td>
+          <td>① <strong>정상 아빠 \(\to\) 유전병 딸</strong><br>② <strong>유전병 엄마 \(\to\) 정상 아들</strong></td>
+        </tr>
+        <tr>
+          <td><strong>X 염색체 우성</strong></td>
+          <td><strong>여 &gt; 남</strong></td>
+          <td>비타민 D 저항성 구루병</td>
+          <td>없음</td>
+          <td>① <strong>유전병 아빠 \(\to\) 정상 딸</strong><br>② <strong>정상 엄마 \(\to\) 유전병 아들</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>가계도 분석 4단계 알고리즘과 결정적 반례 규칙</h2>
+    <p>
+      복잡한 가계도를 눈대중으로 때려 맞추면 반드시 함정에 빠집니다.
+      아래의 <strong>4단계 알고리즘</strong>을 기계적 순서대로 적용하면 어떤 단일 인자 가계도라도 100% 연역적으로 해독할 수 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>가계도 분석 절대 4단계 알고리즘</strong>
+      <ol>
+        <li><strong>1단계 · 우열 판정 ("부모에게 없던 형질이 자녀에게 발현 = 열성!")</strong>:
+          <ul>
+            <li>같은 표현형을 가진 부모 사이에서 부모와 <strong>다른 표현형의 자녀</strong>가 태어났다면, 그 자녀의 형질이 <strong>무조건 열성</strong>이고 부모는 둘 다 이형접합(우성)입니다.</li>
+            <li>정상 부모 \(\to\) 유전병 자녀 \(\Longrightarrow\) <strong>유전병이 열성!</strong></li>
+            <li>유전병 부모 \(\to\) 정상 자녀 \(\Longrightarrow\) <strong>유전병이 우성!</strong></li>
+          </ul>
+        </li>
+        <li><strong>2단계 · 상/성염색체 판별 (X 염색체 대각선 반례 소거법)</strong>:
+          <ul>
+            <li>1단계에서 <strong>열성 유전병</strong>으로 판정되었다면: 가계도 전체에서 <strong>"정상 아빠 \(\to\) 유전병 딸"</strong> 또는 <strong>"유전병 엄마 \(\to\) 정상 아들"</strong> 쌍을 찾습니다. 하나라도 있으면 <strong>X 염색체 열성 불가 \(\Longrightarrow\) 상염색체 열성 확정!</strong></li>
+            <li>1단계에서 <strong>우성 유전병</strong>으로 판정되었다면: 가계도 전체에서 <strong>"유전병 아빠 \(\to\) 정상 딸"</strong> 또는 <strong>"정상 엄마 \(\to\) 유전병 아들"</strong> 쌍을 찾습니다. 하나라도 있으면 <strong>X 염색체 우성 불가 \(\Longrightarrow\) 상염색체 우성 확정!</strong></li>
+            <li><em>꿀팁(한 줄 암기)</em>: <strong>"아빠-딸, 엄마-아들 대각선에서 X 염색체는 반드시 100% 넘어간다!"</strong> — 열성이면 <strong>열성 여성(유전병 딸·엄마)</strong>의 아빠·아들이 모두 열성(유전병)이어야 하고, 우성이면 <strong>우성 남성(유전병 아빠·아들)</strong>의 엄마·딸이 모두 우성(유전병)이어야 합니다. 단 하나라도 어긋나면 즉시 상염색체 확정!</li>
+          </ul>
+        </li>
+        <li><strong>3단계 · 유전자형 역추적 채우기 (열성 개체부터!)</strong>:
+          <ul>
+            <li>표현형만으로 유전자형이 유일하게 결정되는 <strong>열성 개체(\(aa\) 또는 \(X^n X^n, X^n Y\))</strong>를 먼저 모두 채워 넣은 뒤, 그 부모와 자녀에게 열성 유전자를 하나씩 거슬러 배분합니다.</li>
+          </ul>
+        </li>
+        <li><strong>4단계 · 확률 계산 (독립 곱의 법칙 &amp; 조건부 확률 함정 경계!)</strong>:
+          <ul>
+            <li>독립된 두 형질이 동시에 나타날 확률: \(P(A \cap B) = P(A) \times P(B)\).</li>
+            <li><strong>함정 ① (우성 자녀의 이형접합 확률)</strong>: \(Aa \times Aa\)에서 이미 태어난 <strong>정상(우성) 자녀</strong>가 \(Aa\)일 확률은 \(\frac{1}{2}\)이 아니라 <strong>\(\frac{2}{3}\)</strong>입니다! (\(AA : Aa : aa = 1:2:1\) 중 \(aa\)가 제외된 조건부 확률!)</li>
+            <li><strong>함정 ② (성별 포함 여부)</strong>: "태어날 아이가 색맹인 <strong>아들</strong>일 확률"은 \(\frac{1}{2}(\text{아들}) \times P(\text{색맹}|\text{아들})\)이지만, "태어난 <strong>아들이</strong> 색맹일 확률"은 이미 아들로 확정되었으므로 \(\frac{1}{2}\)을 곱하지 않습니다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 470" width="760" height="470" role="img" aria-label="가계도 우열 판정과 상염색체 대 성염색체 반례 판별 결정 트리 도해">
+        <rect x="0" y="0" width="760" height="470" rx="8" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="700" fill="#1e293b">가계도 우열 판정 및 상·성염색체 판별 결정 트리 (4단계 알고리즘 핵심)</text>
+
+        <!-- Pedigree symbol legend (dedicated strip below title) -->
+        <rect x="220" y="34" width="320" height="26" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <rect x="236" y="41" width="11" height="11" fill="#ffffff" stroke="#334155" stroke-width="1.5" />
+        <text x="252" y="51" font-size="10.5" fill="#334155">정상 남</text>
+        <circle cx="312" cy="46.5" r="5.5" fill="#ffffff" stroke="#334155" stroke-width="1.5" />
+        <text x="322" y="51" font-size="10.5" fill="#334155">정상 여</text>
+        <rect x="378" y="41" width="11" height="11" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+        <text x="394" y="51" font-size="10.5" font-weight="700" fill="#991b1b">발현 남</text>
+        <circle cx="458" cy="46.5" r="5.5" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+        <text x="468" y="51" font-size="10.5" font-weight="700" fill="#991b1b">발현 여</text>
+
+        <g transform="translate(0, 24)">
+        <!-- Step 1 root node -->
+        <rect x="190" y="46" width="380" height="48" rx="8" fill="#1e3a8a" />
+        <text x="380" y="66" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">1단계 · 우열 판정 (부모에게 없던 형질 찾기)</text>
+        <text x="380" y="84" font-size="11" text-anchor="middle" fill="#dbeafe">같은 표현형 부모 사이에서 다른 표현형의 자녀가 태어났는가?</text>
+
+        <!-- Branches from root to Left & Right -->
+        <path d="M 290 94 L 290 110 L 194 110 L 194 124" fill="none" stroke="#1d4ed8" stroke-width="2" />
+        <polygon points="194,128 189,120 199,120" fill="#1d4ed8" />
+        <path d="M 470 94 L 470 110 L 566 110 L 566 124" fill="none" stroke="#b91c1c" stroke-width="2" />
+        <polygon points="566,128 561,120 571,120" fill="#b91c1c" />
+
+        <!-- LEFT BRANCH: Recessive -->
+        <rect x="20" y="128" width="348" height="62" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" />
+        <!-- Mini pedigree: Normal Parents -> Affected Child -->
+        <rect x="38" y="138" width="13" height="13" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" />
+        <line x1="51" y1="144.5" x2="68" y2="144.5" stroke="#1e293b" stroke-width="1.4" />
+        <circle cx="75" cy="144.5" r="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" />
+        <line x1="59.5" y1="144.5" x2="59.5" y2="164" stroke="#1e293b" stroke-width="1.4" />
+        <circle cx="59.5" cy="171" r="6.5" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+        <text x="224" y="152" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">정상 부모 → 발현 자녀</text>
+        <text x="224" y="172" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">⇒ 유전병 형질 = 열성 확정! (부모 모두 이형접합)</text>
+
+        <!-- Down arrow Left -->
+        <line x1="194" y1="190" x2="194" y2="206" stroke="#1d4ed8" stroke-width="2" />
+        <polygon points="194,210 189,202 199,202" fill="#1d4ed8" />
+
+        <!-- Left Step 2 Box: X-recessive counterexamples -->
+        <rect x="20" y="210" width="348" height="130" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" />
+        <text x="194" y="230" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">2단계 · X 염색체 열성 반례 확인 (하나라도 있는가?)</text>
+
+        <!-- Counterexample 1: Normal Dad -> Affected Daughter -->
+        <rect x="32" y="242" width="156" height="86" rx="6" fill="#fef2f2" stroke="#f87171" stroke-width="1.2" />
+        <rect x="82" y="252" width="14" height="14" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" />
+        <line x1="96" y1="259" x2="114" y2="259" stroke="#1e293b" stroke-width="1.4" />
+        <circle cx="121" cy="259" r="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+        <line x1="105" y1="259" x2="105" y2="278" stroke="#1e293b" stroke-width="1.4" />
+        <circle cx="105" cy="285" r="7" fill="#dc2626" stroke="#991b1b" stroke-width="1.6" />
+        <text x="110" y="307" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">정상 아빠 → 발현 딸</text>
+        <text x="110" y="321" font-size="10" text-anchor="middle" fill="#b91c1c">X 열성 절대 불가!</text>
+
+        <!-- Counterexample 2: Affected Mom -> Normal Son -->
+        <rect x="200" y="242" width="156" height="86" rx="6" fill="#fef2f2" stroke="#f87171" stroke-width="1.2" />
+        <rect x="250" y="252" width="14" height="14" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+        <line x1="264" y1="259" x2="282" y2="259" stroke="#1e293b" stroke-width="1.4" />
+        <circle cx="289" cy="259" r="7" fill="#dc2626" stroke="#991b1b" stroke-width="1.6" />
+        <line x1="273" y1="259" x2="273" y2="278" stroke="#1e293b" stroke-width="1.4" />
+        <rect x="266" y="278" width="14" height="14" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" />
+        <text x="278" y="307" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">발현 엄마 → 정상 아들</text>
+        <text x="278" y="321" font-size="10" text-anchor="middle" fill="#b91c1c">X 열성 절대 불가!</text>
+
+        <!-- Left outcomes -->
+        <line x1="110" y1="340" x2="110" y2="366" stroke="#059669" stroke-width="2" />
+        <polygon points="110,370 105,362 115,362" fill="#059669" />
+        <text x="120" y="357" font-size="10.5" font-weight="700" fill="#059669">반례 있음(YES)</text>
+        <rect x="20" y="370" width="170" height="56" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+        <text x="105" y="394" font-size="12" font-weight="700" text-anchor="middle" fill="#065f46">상염색체 열성 확정!</text>
+        <text x="105" y="413" font-size="10.5" text-anchor="middle" fill="#047857">(남녀 무관, aa부터 채우기)</text>
+
+        <line x1="282" y1="340" x2="282" y2="366" stroke="#475569" stroke-width="1.8" />
+        <polygon points="282,370 277,362 287,362" fill="#475569" />
+        <text x="290" y="357" font-size="10.5" font-weight="700" fill="#475569">없음(NO)</text>
+        <rect x="202" y="370" width="166" height="56" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" />
+        <text x="285" y="394" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">X 염색체 열성 가능</text>
+        <text x="285" y="413" font-size="10" text-anchor="middle" fill="#475569">(추가 단서·DNA량으로 확정)</text>
+
+        <!-- RIGHT BRANCH: Dominant -->
+        <rect x="392" y="128" width="348" height="62" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" />
+        <!-- Mini pedigree: Affected Parents -> Normal Child -->
+        <rect x="410" y="138" width="13" height="13" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+        <line x1="423" y1="144.5" x2="440" y2="144.5" stroke="#1e293b" stroke-width="1.4" />
+        <circle cx="447" cy="144.5" r="6.5" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+        <line x1="431.5" y1="144.5" x2="431.5" y2="164" stroke="#1e293b" stroke-width="1.4" />
+        <circle cx="431.5" cy="171" r="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" />
+        <text x="596" y="152" font-size="12.5" font-weight="700" text-anchor="middle" fill="#9a3412">발현 부모 → 정상 자녀</text>
+        <text x="596" y="172" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c2410c">⇒ 유전병 형질 = 우성 확정! (부모 모두 이형접합)</text>
+
+        <!-- Down arrow Right -->
+        <line x1="566" y1="190" x2="566" y2="206" stroke="#b91c1c" stroke-width="2" />
+        <polygon points="566,210 561,202 571,202" fill="#b91c1c" />
+
+        <!-- Right Step 2 Box: X-dominant counterexamples -->
+        <rect x="392" y="210" width="348" height="130" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" />
+        <text x="566" y="230" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">2단계 · X 염색체 우성 반례 확인 (하나라도 있는가?)</text>
+
+        <!-- Counterexample 3: Affected Dad -> Normal Daughter -->
+        <rect x="404" y="242" width="156" height="86" rx="6" fill="#fef2f2" stroke="#f87171" stroke-width="1.2" />
+        <rect x="454" y="252" width="14" height="14" fill="#dc2626" stroke="#991b1b" stroke-width="1.6" />
+        <line x1="468" y1="259" x2="486" y2="259" stroke="#1e293b" stroke-width="1.4" />
+        <circle cx="493" cy="259" r="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+        <line x1="477" y1="259" x2="477" y2="278" stroke="#1e293b" stroke-width="1.4" />
+        <circle cx="477" cy="285" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" />
+        <text x="482" y="307" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">발현 아빠 → 정상 딸</text>
+        <text x="482" y="321" font-size="10" text-anchor="middle" fill="#b91c1c">X 우성 절대 불가!</text>
+
+        <!-- Counterexample 4: Normal Mom -> Affected Son -->
+        <rect x="572" y="242" width="156" height="86" rx="6" fill="#fef2f2" stroke="#f87171" stroke-width="1.2" />
+        <rect x="622" y="252" width="14" height="14" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+        <line x1="636" y1="259" x2="654" y2="259" stroke="#1e293b" stroke-width="1.4" />
+        <circle cx="661" cy="259" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" />
+        <line x1="645" y1="259" x2="645" y2="278" stroke="#1e293b" stroke-width="1.4" />
+        <rect x="638" y="278" width="14" height="14" fill="#dc2626" stroke="#991b1b" stroke-width="1.6" />
+        <text x="650" y="307" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">정상 엄마 → 발현 아들</text>
+        <text x="650" y="321" font-size="10" text-anchor="middle" fill="#b91c1c">X 우성 절대 불가!</text>
+
+        <!-- Right outcomes -->
+        <line x1="482" y1="340" x2="482" y2="366" stroke="#059669" stroke-width="2" />
+        <polygon points="482,370 477,362 487,362" fill="#059669" />
+        <text x="492" y="357" font-size="10.5" font-weight="700" fill="#059669">반례 있음(YES)</text>
+        <rect x="392" y="370" width="170" height="56" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+        <text x="477" y="394" font-size="12" font-weight="700" text-anchor="middle" fill="#065f46">상염색체 우성 확정!</text>
+        <text x="477" y="413" font-size="10.5" text-anchor="middle" fill="#047857">(남녀 무관, 정상 aa부터 채우기)</text>
+
+        <line x1="654" y1="340" x2="654" y2="366" stroke="#475569" stroke-width="1.8" />
+        <polygon points="654,370 649,362 659,362" fill="#475569" />
+        <text x="662" y="357" font-size="10.5" font-weight="700" fill="#475569">없음(NO)</text>
+        <rect x="574" y="370" width="166" height="56" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" />
+        <text x="657" y="394" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">X 염색체 우성 가능</text>
+        <text x="657" y="413" font-size="10" text-anchor="middle" fill="#475569">(추가 단서·DNA량으로 확정)</text>
+        </g>
+      </svg>
+      <div class="caption">가계도 분석 4단계 알고리즘의 1·2단계 결정 트리. 아빠-딸, 엄마-아들 대각선 반례 1쌍만 찾아도 X 염색체 유전 가능성을 즉시 소거할 수 있다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>실전 추론 예제 2 · 상염색체 유전병 + 반성 유전 + ABO 혈액형 복합 가계도 확률 계산</strong>
+      <p>
+        어떤 집안의 유전병 (가)(대립유전자 \(A/a\)), 유전병 (나)(대립유전자 \(B/b\), X 염색체 위치), ABO식 혈액형 가계도 정보가 아래와 같다. (단, 유전병 (가)와 ABO 혈액형은 서로 다른 상염색체에 독립적으로 존재한다.)
+      </p>
+      <ul>
+        <li><strong>1세대 (부부 1·2)</strong>: 아버지 1(정상, (나) 정상, A형) \(\times\) 어머니 2(정상, (나) 정상, B형) \(\longrightarrow\) 딸 3(<strong>(가) 발현</strong>, (나) 정상, <strong>O형</strong>), 아들 4(정상, <strong>(나) 발현</strong>, AB형), 딸 5(정상, (나) 정상, A형).</li>
+        <li><strong>2세대 결합</strong>: 딸 5는 유전병 (가)·(나)가 모두 정상이고 B형(\(I^B i\))이며, 부모가 모두 (가) 발현 보인자였던 <strong>정상 남성 6</strong>(\(Aa\)로 알려짐)과 결혼하였다.</li>
+      </ul>
+      <p><strong>[질문]</strong> (1) 유전병 (가)·(나)의 우열과 염색체 위치를 판정하시오. (2) 딸 5가 (가)에 대해 이형접합(\(Aa\))일 확률을 구하시오. (3) 부부 5·6 사이에서 아이가 태어날 때, <strong>유전병 (가)와 (나)가 모두 발현되는 아들</strong>이 태어날 확률을 구하시오. (단, 5는 (나) 보인자로 확인되지 않아 부모로부터 추정한다.)</p>
+      <p><strong>[단계별 풀이]</strong></p>
+      <ol>
+        <li><strong>1·2단계 (우열 및 염색체 판별)</strong>:
+          <ul>
+            <li><strong>유전병 (가)</strong>: 정상 부모 1·2 사이에서 (가) 발현 딸 3이 태어남 \(\to\) (가)는 <strong>열성(\(a\))</strong>! 또한 <strong>정상 아빠 1 \(\to\) (가) 발현 딸 3</strong>은 X 열성 불가 반례이므로 <strong>상염색체 열성 확정!</strong></li>
+            <li><strong>유전병 (나)</strong>: 정상 부모 1·2 사이에서 (나) 발현 아들 4가 태어남 \(\to\) (나)는 <strong>열성(\(b\))</strong>! 조건에서 X 염색체 위치이므로 <strong>X 염색체 열성 확정!</strong></li>
+          </ul>
+        </li>
+        <li><strong>3단계 (유전자형 확정 및 조건부 확률)</strong>:
+          <ul>
+            <li>부부 1·2의 유전자형: 딸 3이 \(aa, ii\)이고 아들 4가 \(X^b Y\)이므로, 아버지 1은 \(Aa, X^B Y, I^A i\), 어머니 2는 \(Aa, X^B X^b, I^B i\)로 100% 확정!</li>
+            <li>딸 5의 (가) 유전자형: \(Aa \times Aa\)에서 태어난 <strong>정상(우성)</strong> 자녀이므로 \(AA : Aa = 1 : 2\). 따라서 딸 5가 \(Aa\)일 확률 = <strong>\(\frac{2}{3}\)</strong>!</li>
+            <li>딸 5의 (나) 유전자형: \(X^B Y \times X^B X^b\)에서 태어난 딸이므로 \(X^B X^B : X^B X^b = 1 : 1\). 따라서 딸 5가 보인자(\(X^B X^b\))일 확률 = <strong>\(\frac{1}{2}\)</strong>!</li>
+          </ul>
+        </li>
+        <li><strong>4단계 (독립 사건 곱의 법칙)</strong>:
+          <ul>
+            <li>자녀가 <strong>(가) 발현(\(aa\))</strong>일 확률: 5가 \(Aa\)일 확률(\(\frac{2}{3}\)) \(\times\) \(Aa \times Aa\)에서 \(aa\)가 나올 확률(\(\frac{1}{4}\)) = \(\frac{2}{3} \times \frac{1}{4} = \frac{1}{6}\).</li>
+            <li>자녀가 <strong>(나) 발현 아들(\(X^b Y\))</strong>일 확률: 5가 \(X^B X^b\)일 확률(\(\frac{1}{2}\)) \(\times\) \(X^B X^b \times X^B Y\)에서 \(X^b Y\)가 나올 확률(\(\frac{1}{4}\)) = \(\frac{1}{2} \times \frac{1}{4} = \frac{1}{8}\).</li>
+            <li>두 염색체는 독립이므로 최종 확률:
+              $$ P = \frac{1}{6} \times \frac{1}{8} = \mathbf{\frac{1}{48}} $$
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>다인자 유전과 정규분포형 연속 변이</h2>
+    <p>
+      사람의 <strong>키, 피부색, 몸무게, 지능 지수, 지문 융선 수</strong> 등은 "크다/작다" 두 가지로 딱 떨어지지 않고 매우 촘촘한 스펙트럼을 보입니다.
+      이처럼 하나의 형질 발현에 <strong>여러 쌍의 대립유전자</strong>가 누적적·상가적으로 관여하는 유전을 <strong>다인자 유전(polygenic inheritance)</strong>이라고 합니다.
+    </p>
+    <ul>
+      <li><strong>연속 변이와 정규분포</strong>: 관여하는 유전자 쌍의 수가 많아질수록 가능한 표현형 가짓수가 급증하고, 집단 내 빈도 분포는 평균 근처가 가장 높고 양 극단으로 갈수록 낮아지는 좌우 대칭 <strong>종 모양(정규분포)</strong> 곡선을 이룹니다.</li>
+      <li><strong>환경 요인의 큰 영향</strong>: 다인자 형질은 유전적 잠재력 위에 <strong>영양, 자외선 노출, 수면, 운동</strong> 같은 환경 요인이 더해져 최종 표현형이 결정됩니다. 따라서 유전자가 100% 동일한 <strong>일란성 쌍둥이</strong>라도 서로 다른 환경에서 자라면 키나 피부색에 미세한 차이가 생깁니다.</li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>다인자 유전의 수학적 원리 · 이항분포에서 정규분포로 (피부색 3쌍 독립 모델)</strong>
+      <p>
+        피부색이 서로 다른 상염색체에 독립적으로 존재하는 3쌍의 대립유전자(\(A/a, B/b, D/d\))에 의해 결정되고, 표현형은 <strong>대문자 대립유전자의 총 개수 \(k\)</strong>(\(0 \le k \le 6\))에만 비례한다고 가정하자.
+        이형접합 부모 \(AaBbDd \times AaBbDd\)가 교배할 때, 자손이 받는 6개의 대립유전자 자리 각각에서 대문자가 올 확률은 \(\frac{1}{2}\)로 독립이므로, 대문자 개수 \(k\)의 확률 분포는 이항분포 \(B\!\left(6, \frac{1}{2}\right)\)을 따른다.
+      </p>
+      $$ P(X = k) = \binom{6}{k}\left(\frac{1}{2}\right)^6 = \frac{\binom{6}{k}}{64} \qquad (k = 0, 1, 2, 3, 4, 5, 6) $$
+      <p>
+        따라서 표현형은 총 <strong>7가지</strong>이며, 그 분리비는 파스칼의 삼각형 6행인 <strong>\(1 : 6 : 15 : 20 : 15 : 6 : 1\)</strong>이 된다!
+        예를 들어 부모(\(k = 3\))와 표현형이 같을 확률은 \(\frac{20}{64} = \frac{5}{16}\)이며, 부모보다 피부가 어두울(\(k \ge 4\)) 확률은 대칭성에 의해 \(\frac{15+6+1}{64} = \frac{22}{64} = \frac{11}{32}\)이다.
+        <em>(핵심 주의: 만약 \(A/a\)와 \(B/b\)가 같은 염색체에 연관되어 있으면 독립 이항분포 공식이 성립하지 않으므로 반드시 생식세포 조합표를 직접 그려야 한다!)</em>
+      </p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 가계도 4단계 알고리즘, 반례 직관, 복대립 vs 다인자 유전 구분</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "할아버지가 적록 색맹인데 아빠와 엄마는 둘 다 정상이고, 손자인 나에게 다시 색맹이 나타났다. 한 세대를 건너뛴 색맹 유전자는 대체 어디에 숨어 있다가 나에게 왔을까?" ② "정상인 엄마와 아빠 사이에서 유전병 딸이 태어났다. 딱 이 세 사람 그림 하나만으로 우리는 유전병의 우열과 염색체 위치(상 vs X)를 둘 다 확정할 수 있다. 어떻게 가능할까?" ③ "ABO 혈액형은 A·B·AB·O 4가지로 딱 끊어지는데, 사람의 키와 피부색은 왜 A키·B키로 안 끊어지고 부드러운 종 모양 곡선을 그릴까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"반례가 없으니 무조건 X 염색체 유전이다!"</em> \(\to\) 가계도에서 가장 흔한 논리적 비약이다. <strong>"반례가 있으면 X 유전 절대 불가(상염색체 확정)"</strong>는 참이지만, <strong>"반례가 없다고 해서 X 유전이 자동 확정되는 것은 아니다"</strong>(상염색체 유전도 우연히 반례 없이 나타날 수 있음!). 반드시 문제에 주어진 추가 단서(예: 구성원 DNA 상대량, 특정인의 보인자 여부, "두 형질 중 하나는 X 염색체")와 결합해 확정하도록 훈련시킨다. ② <em>\(Aa \times Aa\)에서 태어난 정상 자녀가 보인자(\(Aa\))일 확률을 \(\frac{1}{2}\)로 계산</em> \(\to\) 칠판에 퍼넷 사각형 4칸(\(AA, Aa, Aa, aa\))을 그린 뒤 <strong>\(aa\) 칸을 빨간 X로 지워 버리고 남은 3칸 중 2칸(\(\frac{2}{3}\))</strong>임을 시각적으로 보여 주면 단번에 교정된다. ③ <em>복대립 유전(ABO)과 다인자 유전(피부색)의 혼동</em> \(\to\) "복대립은 <strong>의자 2개(상동 염색체 1쌍)에 앉을 후보 손님이 3명(\(I^A, I^B, i\))</strong>인 것, 다인자는 <strong>의자가 6개(3쌍) 이상</strong> 놓인 것"이라는 의자 비유가 즉효약이다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 가계도 첫 차시에는 긴 가계도를 풀기 전에 <strong>'3인 가족 반례 퀴즈 4연발'</strong>을 칠판에 크게 그려 놓고 학생들과 30초씩 논증한다: ① 정상 아빠-정상 엄마 \(\to\) 유전병 딸(상열성 원샷 확정!), ② 유전병 아빠-유전병 엄마 \(\to\) 정상 딸(상우성 원샷 확정!), ③ 정상 아빠-유전병 엄마 \(\to\) 정상 아들(X열성 소거!), ④ 유전병 아빠-정상 엄마 \(\to\) 정상 딸(X우성 소거!). 이 4개의 원자 패턴만 눈에 박히면 아무리 복잡한 3세대 가계도라도 10초 안에 스캔할 수 있다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3 멘델의 분리·독립 법칙이 사람의 실제 질환과 확률 추론으로 확장되는 구간이며, 직후 대단원인 <strong>비분리 유전병 역추적</strong>(정상 아빠 \(\times\) 보인자 엄마 \(\to\) 색맹 클라인펠터)의 필수 전제 지식이다. 또한 2022 진로 선택 「생물의 유전」의 연관·교차, 유전자 지도 및 집단유전학으로 직접 연결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 교육과정에서는 지나친 사교육식 다중 연관 킬러 퍼즐보다 <strong>명확한 논리적 근거를 들어 우열·염색체 위치를 설명하는 서술형 평가</strong>와 <strong>실제 혈액형·가계도 데이터를 활용한 탐구 보고서</strong>의 비중이 크다. 단, 다인자 유전에서 "부모의 유전자형이 같지 않은 교배(예: \(AaBbDd \times AABbdd\))"나 "연관된 2쌍 + 독립 1쌍" 변형이 내신 심화 문항으로 자주 나오므로 이항계수 암기보다 <strong>생식세포가 가지는 대문자 개수 분포표 작성법</strong>을 함께 지도하는 것이 안전하다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 사람의 유전병과 돌연변이 -->
+    <!-- ===================================================================== -->
+    <h1>사람의 유전병과 돌연변이</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 · 중심 원리(코돈 \(\to\) 아미노산) &amp; 감수 1·2분열 분리 대상</span>
+      <ul>
+        <li><strong>DNA 염기서열과 단백질 기능</strong>: DNA의 염기 3개(코돈)가 아미노산 1개를 지정합니다. 염기 1개만 바뀌어도 단백질의 아미노산 서열과 3차원 입체 구조가 달라져 효소 활성이나 수송 기능을 잃을 수 있습니다.</li>
+        <li><strong>감수 분열의 두 단계 분리</strong>: 감수 1분열 후기에는 <strong>상동 염색체</strong>가 분리되고, 감수 2분열 후기에는 <strong>자매 염색 분체</strong>가 분리됩니다. 어느 단계에서 분리가 실패(비분리)하느냐에 따라 생식세포 속 대립유전자 조합이 극적으로 달라집니다!</li>
+      </ul>
+    </div>
+
+    <h2>유전자 돌연변이 (분자 수준의 염기서열 이상)</h2>
+    <p>
+      <strong>유전자 돌연변이(gene mutation)</strong>는 염색체의 개수나 전체 모양에는 전혀 이상이 없지만, DNA 속 특정 유전자의 <strong>염기서열이 변화</strong>(치환·삽입·결실)하여 비정상 단백질이 생성되거나 필수 효소가 결핍되면서 발생하는 유전병입니다.
+      염색체 자체는 완전히 정상으로 보이므로 <strong>광학현미경 핵형 분석으로는 절대 진단할 수 없으며</strong>, DNA 염기서열 분석이나 혈액·소변의 대사산물 생화학 검사로 진단합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>교과 필수 유전자 돌연변이 5대 질환 정밀 정리표 (모두 핵형 분석 확인 불가!)</caption>
+      <thead>
+        <tr>
+          <th>유전병명</th>
+          <th>유전 양식</th>
+          <th>분자적 원인</th>
+          <th>주요 증상 및 의학·진화적 특이점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>낫 모양 적혈구 빈혈증</strong></td>
+          <td>상염색체 열성<br>(11번 염색체)</td>
+          <td>헤모글로빈 \(\beta\)-사슬 유전자 염기 1개 치환(\(\text{T} \to \text{A}\)) \(\to\) 6번 아미노산 글루탐산(Glu)이 발린(Val)으로 치환</td>
+          <td>산소 부족 시 헤모글로빈이 섬유상으로 뭉쳐 적혈구가 낫 모양으로 변형 \(\to\) 악성 빈혈·모세혈관 막힘. <em>(진화 연계: 이형접합 보인자는 말라리아에 강한 저항성을 가져 아프리카 말라리아 유행 지역에서 대립유전자가 유지됨!)</em></td>
+        </tr>
+        <tr>
+          <td><strong>페닐케톤뇨증 (PKU)</strong></td>
+          <td>상염색체 열성<br>(12번 염색체)</td>
+          <td>페닐알라닌을 티로신으로 바꾸는 효소(PAH) 유전자 이상</td>
+          <td>체내 페닐알라닌이 축적되어 페닐케톤으로 전환 \(\to\) 중추신경계 손상(지적장애), 소변이 공기와 닿으면 검게 변함. <strong>신생아 선별 검사로 조기 발견 후 저페닐알라닌 식이요법 시 정상 발달 가능!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>알비노증 (백색증)</strong></td>
+          <td>상염색체 열성</td>
+          <td>멜라닌 색소 합성 효소(티로시나아제) 결핍</td>
+          <td>피부·머리카락·눈의 홍채에 멜라닌 색소가 형성되지 않아 백색을 띠며 자외선에 매우 취약하고 시력 저하 동반.</td>
+        </tr>
+        <tr>
+          <td><strong>낭성 섬유증</strong></td>
+          <td>상염색체 열성<br>(7번 염색체)</td>
+          <td>상피세포 막의 염화 이온(\(\text{Cl}^-\)) 통로 단백질(CFTR) 유전자 이상</td>
+          <td>기관지·이자관 등에 지나치게 끈적한 점액이 축적되어 만성 폐 감염, 호흡 곤란, 소화 효소 분비 장애 유발.</td>
+        </tr>
+        <tr>
+          <td><strong>헌팅턴 무도병</strong></td>
+          <td><strong>상염색체 우성!</strong><br>(4번 염색체)</td>
+          <td>헌팅틴 유전자의 \(\text{CAG}\) 염기서열 과다 반복 삽입</td>
+          <td>보통 <strong>30~40대 이후(생식 연령 이후!)</strong> 발병하여 뇌 신경세포가 점진적으로 파괴 \(\to\) 불수의적 몸 움직임·치매. <em>(치명적 우성 유전병이 도태되지 않고 유전되는 이유 = 자녀를 낳은 뒤 발병하기 때문!)</em></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>염색체 구조 이상 (4가지 유형)</h2>
+    <p>
+      방사선, 화학 물질, 복제 오류 등으로 염색체가 절단된 뒤 비정상적으로 재결합하면 염색체의 모양이나 크기가 달라지는 <strong>염색체 구조 이상</strong>이 발생합니다.
+      이는 거시적 수준의 변화이므로 <strong>핵형 분석으로 확인 가능</strong>합니다.
+    </p>
+    <ol>
+      <li><strong>결실(Deletion)</strong>: 염색체의 일부 구간이 떨어져 없어져 해당 구간의 유전자가 소실됩니다. 대표 질환으로 <strong>5번 염색체 단완 일부 결실</strong>에 의한 <strong>고양이 울음 증후군(Cri-du-chat syndrome)</strong>이 있으며, 영아기 고양이 울음소리와 비슷한 울음, 소두증, 지적장애를 보입니다.</li>
+      <li><strong>중복(Duplication)</strong>: 염색체의 특정 구간이 반복해서 추가로 붙어 동일한 유전자가 과잉 존재합니다.</li>
+      <li><strong>역위(Inversion)</strong>: 염색체의 일부가 끊어진 뒤 \(180^\circ\) 거꾸로 뒤집혀 다시 붙습니다. 유전자의 <strong>총량과 종류는 변하지 않지만</strong> 배열 순서가 바뀌어 감수 분열 접합 장애나 유전자 발현 이상을 일으킬 수 있습니다.</li>
+      <li><strong>전좌(Translocation)</strong>: 염색체의 일부가 떨어져 나와 <strong>상동 염색체가 아닌 다른(비상동) 염색체</strong>에 가서 붙습니다. 대표 질환으로 <strong>9번 염색체와 22번 염색체 간 상호 전좌</strong>로 생기는 필라델피아 염색체에 의한 <strong>만성 골수성 백혈병(CML)</strong>이 있습니다.</li>
+    </ol>
+
+    <div class="warn-box">
+      <strong>전좌(Translocation) vs 교차(Crossing Over) 절대 구분!</strong>
+      <p>
+        두 현상 모두 염색체 조각이 서로 자리를 옮기지만 생물학적 의미는 정반대입니다.
+        <strong>교차</strong>는 감수 1분열 전기 2가 염색체에서 <strong>상동 염색체끼리</strong> 일어나는 정상적 유전자 재조합(유전적 다양성 증가)이고,
+        <strong>전좌</strong>는 <strong>비상동 염색체끼리</strong> 일어나는 비정상적 염색체 구조 이상(돌연변이)입니다!
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 365" width="760" height="365" role="img" aria-label="염색체 구조 이상 4가지 유형 결실, 중복, 역위, 전좌 비교 도식">
+        <rect x="0" y="0" width="760" height="365" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">염색체 구조 이상 4가지 유형 (결실 · 중복 · 역위 · 전좌) 비교</text>
+
+        <!-- Reference normal chromosomes -->
+        <rect x="18" y="38" width="724" height="54" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="32" y="61" font-size="11.5" font-weight="700" fill="#1e3a8a">정상 염색체 ①</text>
+        <text x="32" y="77" font-size="10" fill="#64748b">(기준 염색체)</text>
+
+        <!-- Normal chr 1: A B C D E (centromere) F G -->
+        <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <rect x="130" y="52" width="32" height="24" rx="4" fill="#2563eb" /><text x="146" y="68">A</text>
+          <rect x="164" y="52" width="32" height="24" rx="4" fill="#ef4444" /><text x="180" y="68">B</text>
+          <rect x="198" y="52" width="32" height="24" rx="4" fill="#0ea5e9" /><text x="214" y="68">C</text>
+          <rect x="232" y="52" width="32" height="24" rx="4" fill="#6366f1" /><text x="248" y="68">D</text>
+          <rect x="266" y="52" width="32" height="24" rx="4" fill="#3b82f6" /><text x="282" y="68">E</text>
+          <circle cx="309" cy="64" r="7" fill="#1e293b" />
+          <rect x="320" y="52" width="32" height="24" rx="4" fill="#1d4ed8" /><text x="336" y="68">F</text>
+          <rect x="354" y="52" width="32" height="24" rx="4" fill="#1e40af" /><text x="370" y="68">G</text>
+        </g>
+
+        <text x="424" y="61" font-size="11.5" font-weight="700" fill="#9a3412">비상동 염색체 ②</text>
+        <text x="424" y="77" font-size="10" fill="#64748b">(전좌 비교용)</text>
+        <!-- Non-homologous chr 2: M N (centromere) O P -->
+        <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <rect x="536" y="52" width="34" height="24" rx="4" fill="#d97706" /><text x="553" y="68">M</text>
+          <rect x="572" y="52" width="34" height="24" rx="4" fill="#ea580c" /><text x="589" y="68">N</text>
+          <circle cx="617" cy="64" r="7" fill="#1e293b" />
+          <rect x="628" y="52" width="34" height="24" rx="4" fill="#f59e0b" /><text x="645" y="68">O</text>
+          <rect x="664" y="52" width="34" height="24" rx="4" fill="#b45309" /><text x="681" y="68">P</text>
+        </g>
+
+        <!-- Card 1: Deletion -->
+        <rect x="18" y="106" width="354" height="118" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4" />
+        <text x="32" y="128" font-size="12.5" font-weight="700" fill="#991b1b">① 결실 (Deletion) — 구간 B 소실</text>
+        <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <rect x="34" y="144" width="32" height="24" rx="4" fill="#2563eb" /><text x="50" y="160">A</text>
+          <rect x="68" y="144" width="32" height="24" rx="4" fill="#0ea5e9" /><text x="84" y="160">C</text>
+          <rect x="102" y="144" width="32" height="24" rx="4" fill="#6366f1" /><text x="118" y="160">D</text>
+          <rect x="136" y="144" width="32" height="24" rx="4" fill="#3b82f6" /><text x="152" y="160">E</text>
+          <circle cx="179" cy="156" r="7" fill="#1e293b" />
+          <rect x="190" y="144" width="32" height="24" rx="4" fill="#1d4ed8" /><text x="206" y="160">F</text>
+          <rect x="224" y="144" width="32" height="24" rx="4" fill="#1e40af" /><text x="240" y="160">G</text>
+        </g>
+        <!-- Dropped B badge -->
+        <rect x="286" y="144" width="32" height="24" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,2" />
+        <text x="302" y="160" font-size="11.5" font-weight="700" text-anchor="middle" fill="#dc2626">B</text>
+        <text x="340" y="160" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">탈락!</text>
+        <text x="32" y="192" font-size="11" fill="#334155">· 염색체 일부가 잘려 유전자 소실 (길이 짧아짐)</text>
+        <text x="32" y="210" font-size="11" font-weight="700" fill="#991b1b">· 대표: 5번 염색체 결실 → 고양이 울음 증후군</text>
+
+        <!-- Card 2: Duplication -->
+        <rect x="388" y="106" width="354" height="118" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+        <text x="402" y="128" font-size="12.5" font-weight="700" fill="#1e40af">② 중복 (Duplication) — 구간 B 반복 삽입</text>
+        <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <rect x="404" y="144" width="30" height="24" rx="4" fill="#2563eb" /><text x="419" y="160">A</text>
+          <rect x="436" y="144" width="30" height="24" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="1.8" /><text x="451" y="160">B</text>
+          <rect x="468" y="144" width="30" height="24" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="1.8" /><text x="483" y="160">B</text>
+          <rect x="500" y="144" width="30" height="24" rx="4" fill="#0ea5e9" /><text x="515" y="160">C</text>
+          <rect x="532" y="144" width="30" height="24" rx="4" fill="#6366f1" /><text x="547" y="160">D</text>
+          <rect x="564" y="144" width="30" height="24" rx="4" fill="#3b82f6" /><text x="579" y="160">E</text>
+          <circle cx="605" cy="156" r="7" fill="#1e293b" />
+          <rect x="616" y="144" width="30" height="24" rx="4" fill="#1d4ed8" /><text x="631" y="160">F</text>
+          <rect x="648" y="144" width="30" height="24" rx="4" fill="#1e40af" /><text x="663" y="160">G</text>
+        </g>
+        <text x="402" y="192" font-size="11" fill="#334155">· 같은 유전자 구간이 2회 이상 반복 삽입 (길이 길어짐)</text>
+        <text x="402" y="210" font-size="11" font-weight="700" fill="#1e40af">· 유전자 과잉 발현으로 발생·신경계 이상 초래</text>
+
+        <!-- Card 3: Inversion -->
+        <rect x="18" y="236" width="354" height="118" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+        <text x="32" y="258" font-size="12.5" font-weight="700" fill="#166534">③ 역위 (Inversion) — B·C·D 구간 180° 반전</text>
+        <!-- Inversion arc -->
+        <path d="M 84 274 Q 118 258 152 274" fill="none" stroke="#15803d" stroke-width="1.6" />
+        <polygon points="154,275 146,275 149,268" fill="#15803d" />
+        <polygon points="82,275 90,275 87,268" fill="#15803d" />
+        <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <rect x="34" y="278" width="32" height="24" rx="4" fill="#2563eb" /><text x="50" y="294">A</text>
+          <rect x="68" y="278" width="32" height="24" rx="4" fill="#6366f1" stroke="#15803d" stroke-width="1.6" /><text x="84" y="294">D</text>
+          <rect x="102" y="278" width="32" height="24" rx="4" fill="#0ea5e9" stroke="#15803d" stroke-width="1.6" /><text x="118" y="294">C</text>
+          <rect x="136" y="278" width="32" height="24" rx="4" fill="#ef4444" stroke="#15803d" stroke-width="1.6" /><text x="152" y="294">B</text>
+          <rect x="170" y="278" width="32" height="24" rx="4" fill="#3b82f6" /><text x="186" y="294">E</text>
+          <circle cx="213" cy="290" r="7" fill="#1e293b" />
+          <rect x="224" y="278" width="32" height="24" rx="4" fill="#1d4ed8" /><text x="240" y="294">F</text>
+          <rect x="258" y="278" width="32" height="24" rx="4" fill="#1e40af" /><text x="274" y="294">G</text>
+        </g>
+        <text x="32" y="324" font-size="11" fill="#334155">· 유전자 총량·염색체 길이는 불변, 배열 순서만 역전</text>
+        <text x="32" y="342" font-size="11" font-weight="700" fill="#166534">· 절단 부위 유전자 손상 및 감수 분열 접합 장애 유발</text>
+
+        <!-- Card 4: Translocation -->
+        <rect x="388" y="236" width="354" height="118" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4" />
+        <text x="402" y="258" font-size="12.5" font-weight="700" fill="#92400e">④ 전좌 (Translocation) — 비상동 염색체 간 교환</text>
+        <g font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <!-- Chr 1 with O P -->
+          <rect x="402" y="270" width="26" height="21" rx="3" fill="#2563eb" /><text x="415" y="284">A</text>
+          <rect x="430" y="270" width="26" height="21" rx="3" fill="#ef4444" /><text x="443" y="284">B</text>
+          <rect x="458" y="270" width="26" height="21" rx="3" fill="#0ea5e9" /><text x="471" y="284">C</text>
+          <rect x="486" y="270" width="26" height="21" rx="3" fill="#6366f1" /><text x="499" y="284">D</text>
+          <rect x="514" y="270" width="26" height="21" rx="3" fill="#3b82f6" /><text x="527" y="284">E</text>
+          <circle cx="550" cy="280.5" r="5.5" fill="#1e293b" />
+          <rect x="559" y="270" width="28" height="21" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="1.6" /><text x="573" y="284">O</text>
+          <rect x="589" y="270" width="28" height="21" rx="3" fill="#b45309" stroke="#92400e" stroke-width="1.6" /><text x="603" y="284">P</text>
+
+          <!-- Chr 2 with F G -->
+          <rect x="402" y="296" width="28" height="21" rx="3" fill="#d97706" /><text x="416" y="310">M</text>
+          <rect x="432" y="296" width="28" height="21" rx="3" fill="#ea580c" /><text x="446" y="310">N</text>
+          <circle cx="470" cy="306.5" r="5.5" fill="#1e293b" />
+          <rect x="479" y="296" width="28" height="21" rx="3" fill="#1d4ed8" stroke="#92400e" stroke-width="1.6" /><text x="493" y="310">F</text>
+          <rect x="509" y="296" width="28" height="21" rx="3" fill="#1e40af" stroke="#92400e" stroke-width="1.6" /><text x="523" y="310">G</text>
+        </g>
+        <text x="678" y="294" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">F·G ↔ O·P</text>
+        <text x="678" y="308" font-size="10" text-anchor="middle" fill="#92400e">(교차와 다름!)</text>
+        <text x="402" y="335" font-size="11" font-weight="700" fill="#92400e">· 대표: 9번 ↔ 22번 상호 전좌 → 만성 골수성 백혈병(CML)</text>
+      </svg>
+      <div class="caption">염색체 구조 이상 4가지 유형(결실·중복·역위·전좌) 비교. 역위는 유전자 총량이 유지되지만 전좌는 비상동 염색체 간 조각이 이동한다.</div>
+    </div>
+
+    <h2>염색체 수 이상과 비분리 현상 (감수 1분열 vs 감수 2분열)</h2>
+    <p>
+      감수 분열 후기에 방추사 이상 등으로 염색체가 양극으로 정상 분리되지 않고 한쪽 딸세포로 함께 끌려 들어가는 현상을 <strong>염색체 비분리(nondisjunction)</strong>라고 합니다.
+      그 결과 염색체가 1개 더 많거나(\(n+1\)) 1개 부족한(\(n-1\)) 비정상 생식세포가 만들어지고, 이것이 정상 생식세포(\(n\))와 수정하면 염색체 수가 정상보다 1개 많거나 적은 <strong>이수성 돌연변이(\(2n+1\) 또는 \(2n-1\))</strong> 자손이 태어납니다.
+      <em>(참고: 염색체 세트 전체가 통째로 배수 증가하는 배수성 돌연변이 \(3n, 4n\)은 씨 없는 수박 등 식물에 흔하지만 사람에서는 배아 단계 치사입니다.)</em>
+    </p>
+
+    <div class="proof-box">
+      <strong>감수 1분열 비분리 vs 감수 2분열 비분리 결정적 판별 공식</strong>
+      <p>
+        이형접합(\(Aa\)) 개체 또는 남성 성염색체(\(XY\))에서 감수 분열 비분리가 <strong>1회</strong>만 일어났을 때:
+      </p>
+      <ol>
+        <li><strong>감수 1분열 비분리 (상동 염색체 비분리)</strong>:
+          <ul>
+            <li>최종 생식세포 4개 <strong>모두 비정상</strong>(\(n+1, n+1, n-1, n-1\)) — 정상 생식세포 \(0\)개!</li>
+            <li>\(n+1\) 생식세포 안에는 상동 염색체가 통째로 들어갔으므로 <strong>서로 다른 대립유전자(\(Aa\)) 또는 \(XY\)가 공존</strong>합니다!</li>
+          </ul>
+        </li>
+        <li><strong>감수 2분열 비분리 (염색 분체 비분리, 두 딸세포 중 1개에서 발생)</strong>:
+          <ul>
+            <li>최종 생식세포 4개 중 <strong>2개는 정상(\(n, n\)), 2개는 비정상(\(n+1, n-1\))</strong>!</li>
+            <li>\(n+1\) 생식세포 안에는 복제된 자매 염색 분체 2가닥이 함께 들어갔으므로 <strong>동일한 대립유전자(\(AA\) 또는 \(aa\)) 또는 동일 성염색체(\(XX\) 또는 \(YY\))</strong>가 들어 있습니다!</li>
+          </ul>
+        </li>
+        <li><strong>성염색체 정자 역추적 즉답 공식</strong>:
+          <ul>
+            <li><strong>\(XY\) 정자</strong> \(\Longrightarrow\) <strong>무조건 감수 1분열 비분리!</strong></li>
+            <li><strong>\(XX\) 정자 또는 \(YY\) 정자</strong> \(\Longrightarrow\) <strong>무조건 감수 2분열 비분리!</strong></li>
+            <li><strong>성염색체 없는(\(0\)) 정자</strong> \(\Longrightarrow\) 감수 1분열·2분열 <strong>모두 가능</strong>!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="감수 1분열 비분리와 감수 2분열 비분리의 과정 및 최종 생식세포 결과 비교">
+        <rect x="0" y="0" width="760" height="400" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">감수 1분열 비분리(상동 염색체) vs 감수 2분열 비분리(염색 분체) 생식세포 결과 비교</text>
+
+        <!-- LEFT PANEL: Meiosis I Nondisjunction -->
+        <rect x="18" y="40" width="354" height="346" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4" />
+        <text x="195" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#991b1b">A. 감수 1분열 비분리 (상동 염색체 미분리)</text>
+
+        <!-- Parent cell M1 -->
+        <ellipse cx="195" cy="102" rx="54" ry="26" fill="#ffffff" stroke="#64748b" stroke-width="1.6" />
+        <!-- Blue X (A/X) & Red X (a/Y) -->
+        <line x1="168" y1="88" x2="184" y2="114" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="184" y1="88" x2="168" y2="114" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+        <text x="155" y="106" font-size="11" font-weight="700" fill="#1d4ed8">A</text>
+        <line x1="206" y1="88" x2="222" y2="114" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="222" y1="88" x2="206" y2="114" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <text x="231" y="106" font-size="11" font-weight="700" fill="#b91c1c">a</text>
+        <text x="284" y="106" font-size="10.5" fill="#475569">2n (Aa / XY)</text>
+
+        <!-- M1 arrows -->
+        <line x1="170" y1="128" x2="122" y2="164" stroke="#dc2626" stroke-width="2" />
+        <polygon points="118,167 127,165 122,158" fill="#dc2626" />
+        <line x1="220" y1="128" x2="268" y2="164" stroke="#dc2626" stroke-width="2" />
+        <polygon points="272,167 268,158 263,165" fill="#dc2626" />
+        <rect x="147" y="136" width="96" height="19" rx="4" fill="#dc2626" />
+        <text x="195" y="149" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">M₁ 비분리 발생!</text>
+
+        <!-- M1 daughter cells -->
+        <ellipse cx="112" cy="196" rx="52" ry="25" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+        <line x1="87" y1="183" x2="101" y2="208" stroke="#2563eb" stroke-width="3" stroke-linecap="round" />
+        <line x1="101" y1="183" x2="87" y2="208" stroke="#2563eb" stroke-width="3" stroke-linecap="round" />
+        <line x1="122" y1="183" x2="136" y2="208" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+        <line x1="136" y1="183" x2="122" y2="208" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+        <text x="112" y="234" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">n+1 (AAaa)</text>
+
+        <ellipse cx="278" cy="196" rx="44" ry="25" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" />
+        <text x="278" y="200" font-size="12" font-weight="700" text-anchor="middle" fill="#94a3b8">없음 (0)</text>
+        <text x="278" y="234" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">n-1 (0)</text>
+
+        <!-- M2 arrows (normal) -->
+        <line x1="94" y1="238" x2="66" y2="264" stroke="#475569" stroke-width="1.6" />
+        <line x1="130" y1="238" x2="158" y2="264" stroke="#475569" stroke-width="1.6" />
+        <line x1="262" y1="238" x2="238" y2="264" stroke="#475569" stroke-width="1.6" />
+        <line x1="294" y1="238" x2="318" y2="264" stroke="#475569" stroke-width="1.6" />
+        <text x="195" y="256" font-size="10" font-weight="700" text-anchor="middle" fill="#475569">M₂ 정상 분열</text>
+
+        <!-- 4 gametes (all abnormal) -->
+        <circle cx="64" cy="292" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+        <line x1="56" y1="279" x2="56" y2="305" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="72" y1="279" x2="72" y2="305" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <text x="64" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">n+1 (Aa)</text>
+
+        <circle cx="158" cy="292" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+        <line x1="150" y1="279" x2="150" y2="305" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="166" y1="279" x2="166" y2="305" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <text x="158" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">n+1 (Aa)</text>
+
+        <circle cx="238" cy="292" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2" />
+        <text x="238" y="296" font-size="11" font-weight="700" text-anchor="middle" fill="#94a3b8">0</text>
+        <text x="238" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">n-1 (0)</text>
+
+        <circle cx="320" cy="292" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2" />
+        <text x="320" y="296" font-size="11" font-weight="700" text-anchor="middle" fill="#94a3b8">0</text>
+        <text x="320" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">n-1 (0)</text>
+
+        <!-- Summary banner Left -->
+        <rect x="24" y="344" width="342" height="32" rx="6" fill="#991b1b" />
+        <text x="195" y="364" font-size="10.2" font-weight="700" text-anchor="middle" fill="#ffffff">비정상 4/4 (100%) · 이형 대립유전자(Aa) / XY 정자 생성!</text>
+
+        <!-- RIGHT PANEL: Meiosis II Nondisjunction -->
+        <rect x="388" y="40" width="354" height="346" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+        <text x="565" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">B. 감수 2분열 비분리 (자매 염색 분체 미분리)</text>
+
+        <!-- Parent cell M1 -->
+        <ellipse cx="565" cy="102" rx="54" ry="26" fill="#ffffff" stroke="#64748b" stroke-width="1.6" />
+        <line x1="538" y1="88" x2="554" y2="114" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="554" y1="88" x2="538" y2="114" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+        <text x="525" y="106" font-size="11" font-weight="700" fill="#1d4ed8">A</text>
+        <line x1="576" y1="88" x2="592" y2="114" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="592" y1="88" x2="576" y2="114" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <text x="601" y="106" font-size="11" font-weight="700" fill="#b91c1c">a</text>
+        <text x="654" y="106" font-size="10.5" fill="#475569">2n (Aa / XY)</text>
+
+        <!-- M1 arrows (normal) -->
+        <line x1="540" y1="128" x2="492" y2="164" stroke="#059669" stroke-width="1.8" />
+        <polygon points="488,167 497,165 492,158" fill="#059669" />
+        <line x1="590" y1="128" x2="638" y2="164" stroke="#059669" stroke-width="1.8" />
+        <polygon points="642,167 638,158 633,165" fill="#059669" />
+        <rect x="521" y="136" width="88" height="19" rx="4" fill="#059669" />
+        <text x="565" y="149" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">M₁ 정상 분리</text>
+
+        <!-- M1 daughter cells (normal n) -->
+        <ellipse cx="482" cy="196" rx="44" ry="25" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+        <line x1="474" y1="183" x2="490" y2="208" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="490" y1="183" x2="474" y2="208" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+        <text x="482" y="234" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">n (AA)</text>
+
+        <ellipse cx="648" cy="196" rx="44" ry="25" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" />
+        <line x1="640" y1="183" x2="656" y2="208" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="656" y1="183" x2="640" y2="208" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <text x="648" y="234" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">n (aa)</text>
+
+        <!-- M2 arrows: Left nondisjunction, Right normal -->
+        <line x1="464" y1="238" x2="436" y2="264" stroke="#dc2626" stroke-width="2" />
+        <line x1="500" y1="238" x2="528" y2="264" stroke="#dc2626" stroke-width="2" />
+        <rect x="441" y="241" width="82" height="17" rx="3" fill="#dc2626" />
+        <text x="482" y="253" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">M₂ 비분리!</text>
+
+        <line x1="632" y1="238" x2="608" y2="264" stroke="#059669" stroke-width="1.6" />
+        <line x1="664" y1="238" x2="688" y2="264" stroke="#059669" stroke-width="1.6" />
+        <text x="648" y="254" font-size="9.5" font-weight="700" text-anchor="middle" fill="#059669">M₂ 정상</text>
+
+        <!-- 4 gametes: 2 abnormal (AA, 0) + 2 normal (a, a) -->
+        <circle cx="434" cy="292" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+        <line x1="426" y1="279" x2="426" y2="305" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+        <line x1="442" y1="279" x2="442" y2="305" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+        <text x="434" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">n+1 (AA)</text>
+
+        <circle cx="528" cy="292" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2" />
+        <text x="528" y="296" font-size="11" font-weight="700" text-anchor="middle" fill="#94a3b8">0</text>
+        <text x="528" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">n-1 (0)</text>
+
+        <circle cx="608" cy="292" r="24" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+        <line x1="608" y1="279" x2="608" y2="305" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <text x="608" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">정상 n (a)</text>
+
+        <circle cx="690" cy="292" r="24" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+        <line x1="690" y1="279" x2="690" y2="305" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <text x="690" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">정상 n (a)</text>
+
+        <!-- Summary banner Right -->
+        <rect x="394" y="344" width="342" height="32" rx="6" fill="#1e40af" />
+        <text x="565" y="364" font-size="10.2" font-weight="700" text-anchor="middle" fill="#ffffff">정상 2/4 + 비정상 2/4 · 동형 대립유전자(AA) / XX·YY 정자!</text>
+      </svg>
+      <div class="caption">감수 1분열 비분리(좌)는 생식세포 4개 모두 비정상이며 이형 조합(Aa·XY)이 생기고, 감수 2분열 비분리(우)는 정상 2개·비정상 2개이며 동형 조합(AA·XX·YY)이 생긴다.</div>
+    </div>
+
+    <h3>대표 염색체 수 이상 유전병 비교</h3>
+    <table class="striped all-td-left">
+      <caption>사람의 대표 염색체 수 이상(이수성) 유전병 비교표 (모두 핵형 분석으로 확인 가능!)</caption>
+      <thead>
+        <tr>
+          <th>유전병명</th>
+          <th>염색체 구성</th>
+          <th>이상 종류</th>
+          <th>외형 성별</th>
+          <th>주요 특징 및 생물학적 핵심</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>다운 증후군</strong></td>
+          <td>\(2n+1 = 47\)<br>\(45+\text{XX}\) 또는 \(45+\text{XY}\)</td>
+          <td><strong>21번 상염색체 3개</strong><br>(삼염색체성)</td>
+          <td>남·여 모두</td>
+          <td>미간이 넓고 납작한 얼굴, 심장 기형, 지적장애. 산모의 연령이 높을수록 난자 형성 중 비분리 빈도 증가.</td>
+        </tr>
+        <tr>
+          <td><strong>에드워드 증후군</strong></td>
+          <td>\(2n+1 = 47\)<br>\(45+\text{XX}\) 또는 \(45+\text{XY}\)</td>
+          <td><strong>18번 상염색체 3개</strong></td>
+          <td>남·여 모두</td>
+          <td>심각한 다발성 장기 기형, 주먹 쥔 손 모양, 대부분 출생 후 1년 이내 사망.</td>
+        </tr>
+        <tr>
+          <td><strong>터너 증후군</strong></td>
+          <td>\(2n-1 = 45\)<br><strong>\(44 + \text{X}\)</strong></td>
+          <td>성염색체 X 1개 부족</td>
+          <td><strong>여성</strong></td>
+          <td>저신장, 익상경(목 주름), 난소 미발달로 불임. <em>(참고: \(44+\text{Y}\)는 필수 생존 유전자가 실린 X 염색체가 없어 수정란 단계에서 치사!)</em></td>
+        </tr>
+        <tr>
+          <td><strong>클라인펠터 증후군</strong></td>
+          <td>\(2n+1 = 47\)<br><strong>\(44 + \text{XXY}\)</strong></td>
+          <td>성염색체 X 1개 과잉</td>
+          <td><strong>남성</strong><br>(Y 존재!)</td>
+          <td>Y 염색체의 성 결정 유전자(SRY) 발현으로 외형상 남성이나, 고환 미발달(불임), 큰 키, 여성형 유방 경향.</td>
+        </tr>
+        <tr>
+          <td><strong>초여성 / 초남성</strong></td>
+          <td>\(44+\text{XXX}\) / \(44+\text{XYY}\)</td>
+          <td>성염색체 1개 과잉</td>
+          <td>여성 / 남성</td>
+          <td>대체로 정상에 가까운 생식 능력·표현형. 특히 <strong>\(44+\text{XYY}\)는 반드시 정자 형성 과정 감수 2분열 비분리</strong>로만 탄생!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>실전 추론 예제 3 · 반성 유전(적록 색맹)과 성염색체 비분리 역추적 3대 시나리오</strong>
+      <p>
+        적록 색맹(X 염색체 열성: 정상 \(X\), 색맹 \(X'\))에 대해 <strong>정상 아버지(\(XY\))</strong>와 <strong>보인자 어머니(\(XX'\))</strong> 사이에서 부모 중 한 사람의 생식세포 형성 과정에서 성염색체 비분리가 <strong>1회</strong>만 일어나 아래의 자녀가 각각 태어났다. 각각 <strong>어느 부모의 감수 몇 분열 비분리</strong>인지 추론하시오.
+      </p>
+      <ol>
+        <li><strong>[시나리오 ①] 적록 색맹인 클라인펠터 증후군 아들(\(X'X'Y\))</strong>:
+          <ul>
+            <li>자녀는 \(Y\)가 있으므로 정자는 정상 \(Y\)를 제공했고, 난자가 <strong>\(X'X'\)</strong>를 제공해야 합니다.</li>
+            <li>어머니(\(XX'\))가 서로 같은 대립유전자 \(X'\) 2개를 한 난자에 넣으려면, 감수 1분열에서 \(X\)와 \(X'\)이 정상 분리된 뒤 <strong>감수 2분열에서 \(X'\) 자매 염색 분체가 비분리</strong>되어야 합니다!</li>
+            <li><strong>결론: 어머니의 감수 2분열 비분리 확정!</strong></li>
+          </ul>
+        </li>
+        <li><strong>[시나리오 ②] 적록 색맹인 터너 증후군 딸(\(X'\))</strong>:
+          <ul>
+            <li>자녀가 가진 유일한 성염색체는 \(X'\)이며, 아버지(\(XY\))에게는 \(X'\)이 없으므로 \(X'\)은 반드시 어머니의 정상 난자(\(X'\))에서 왔습니다!</li>
+            <li>따라서 정자가 성염색체 없는(\(0\)) 비정상 정자여야 합니다.</li>
+            <li>\(0\) 정자는 아버지의 <strong>감수 1분열 비분리(\(XY, 0\))</strong>에서도, <strong>감수 2분열 비분리(\(XX, 0\) 또는 \(YY, 0\))</strong>에서도 모두 만들어집니다!</li>
+            <li><strong>결론: 아버지의 감수 1분열 또는 감수 2분열 비분리 (둘 다 가능)!</strong></li>
+          </ul>
+        </li>
+        <li><strong>[시나리오 ③] 정상이지만 \(X'\) 유전자를 가진 클라인펠터 아들(\(XX'Y\))</strong>:
+          <ul>
+            <li><strong>경로 1 (어머니 비분리)</strong>: 정상 정자 \(Y\) + 비정상 난자 \(XX'\) \(\to\) 어머니(\(XX'\))가 서로 다른 상동 염색체 \(X\)와 \(X'\)을 함께 넣었으므로 <strong>어머니의 감수 1분열 비분리</strong>!</li>
+            <li><strong>경로 2 (아버지 비분리)</strong>: 비정상 정자 \(XY\) + 정상 난자 \(X'\) \(\to\) 아버지(\(XY\))가 상동 성염색체 \(X\)와 \(Y\)를 함께 넣었으므로 <strong>아버지의 감수 1분열 비분리</strong>!</li>
+            <li><strong>결론: 어느 쪽이든 반드시 감수 1분열 비분리!</strong> (만약 아버지가 색맹 \(X'Y\)이고 어머니가 정상 동형 \(XX\)였다면, 정상 클라인펠터 \(XX'Y\)는 오직 아버지 \(X'Y\) 정자에 의한 <strong>아버지 감수 1분열 비분리</strong>로 유일 확정!)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 유전자 vs 염색체 돌연변이 진단 구분, 전좌 vs 교차, 감수 1·2분열 비분리 시각화</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "다운 증후군과 낫 모양 적혈구 빈혈증은 둘 다 유전병인데, 왜 병원 핵형 분석 사진에서 다운 증후군은 1초 만에 찾아내고 낫 모양 적혈구 빈혈증은 '완전 정상'으로 나올까?" ② "치명적인 우성 유전병인 헌팅턴 무도병은 유전자 1개만 있어도 무조건 발병하는데, 왜 인류 역사에서 자연선택으로 완전히 사라지지 않았을까?" ③ "정상 아빠와 보인자 엄마 사이에서 색맹인 클라인펠터(\(X'X'Y\)) 아들이 태어났다. 엄마의 감수 1분열과 2분열 중 대체 언제 비분리가 일어났을까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"유전병 = 무조건 부모에게서 물려받은 것"</em> \(\to\) 다운·터너·클라인펠터 증후군이나 새로 생긴 점돌연변이처럼 <strong>부모는 완전히 정상이지만 생식세포 형성(감수 분열) 중 새롭게 발생한 돌연변이</strong>가 많음을 짚어 주어, '선천성 유전병'과 '가족력 유전'을 구분시킨다. ② <em>"터너 증후군(\(44+\text{X}\))이니까 \(44+\text{Y}\) 남성도 있지 않을까?"</em> \(\to\) X 염색체는 단순히 성만 결정하는 게 아니라 세포 호흡·혈액 응고 등 필수 생존 유전자 수백 개를 싣고 있으므로 <strong>X 염색체가 0개인 \(44+\text{Y}\)는 배아 착상 전 치사</strong>임을 명확히 설명한다. ③ <em>"감수 2분열 비분리는 생식세포 4개가 다 비정상이다"</em> \(\to\) 그림(SVG 5)처럼 감수 1분열이 끝난 두 딸세포 중 <strong>한쪽에서만 비분리가 일어나면 나머지 절반(2개)은 완벽한 정상(\(n\)) 생식세포</strong>임을 손가락 4개로 접어 확인시킨다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: <strong>책장 도서관 비유</strong>로 돌연변이 3대 범주를 단번에 정리한다: ① <strong>유전자 돌연변이</strong> = 책 46권 다 꽂혀 있는데 11번 책 52쪽의 <strong>글자 1개 오타</strong>(겉모습·핵형 분석 불가!), ② <strong>염색체 구조 이상</strong> = 5번 책 몇 장 찢어짐(결실), 같은 장 2번 인쇄(중복), 거꾸로 제본(역위), 9번 책과 22번 책 페이지가 뒤바뀜(전좌 — <em>같은 책 복사본끼리 바꾸면 교차, 다른 번호 책끼리 바꾸면 전좌!</em>), ③ <strong>염색체 수 이상</strong> = 21번 책이 3권(다운), 성별 책이 1권(터너) 또는 3권(클라인펠터). 이 비유 한 번이면 학생들은 핵형 분석 가능 여부를 절대 안 틀린다!</li>
+        <li><strong>선수·후속 단원 연계</strong>: 1단원의 <strong>핵형 분석·상동 염색체/염색 분체</strong>와 2단원의 <strong>반성 유전</strong>이 완벽하게 융합되는 절정 파트이다. 또한 낫 모양 적혈구 빈혈증의 말라리아 저항성(이형접합자 우세)은 5단원 <strong>자연선택과 진화</strong>의 최상급 연결 고리가 된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 비분리 문항에서 <strong>"정상 부모의 DNA 상대량 표 + 비분리 생식세포"</strong>가 결합될 때, 학생들은 성염색체 \(0\) 생식세포가 감수 1분열·2분열 모두에서 나올 수 있다는 사실을 자주 놓친다. 또한 <strong>역위·전좌의 경우 염색체 '수'는 변하지 않고 \(2n=46\)을 유지</strong>한다는 점과, <strong>헌팅턴 무도병이 5대 유전자 돌연변이 중 유일한 상염색체 '우성'</strong>이라는 점은 내신 선다형 최고 빈출 포인트이므로 표로 반복 강조한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 생태계의 구성과 개체군·군집의 상호작용 -->
+    <!-- ===================================================================== -->
+    <h1>생태계의 구성과 개체군·군집의 상호작용</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 · 고1 통합과학2 「생태계와 환경」</span>
+      <ul>
+        <li><strong>생태계 위계</strong>: <strong>개체</strong> \(\to\) <strong>개체군</strong>(일정 지역에 사는 <em>같은 종</em>의 무리) \(\to\) <strong>군집</strong>(일정 지역에 사는 <em>여러 개체군</em>의 집합) \(\to\) <strong>생태계</strong>(군집 + 빛·온도·물·토양·공기 등 비생물적 환경).</li>
+        <li><strong>작용 vs 반작용</strong>: 비생물적 요인이 생물에 영향을 미치는 것(예: 가을 일조량 감소 \(\to\) 단풍)이 <strong>작용</strong>, 생물이 비생물적 환경을 바꾸는 것(예: 지렁이가 토양 통기성 증가, 식물 광합성이 대기 \(\text{O}_2\) 증가)이 <strong>반작용</strong>입니다.</li>
+        <li><strong>물질 순환과 에너지 흐름</strong>: 물질(탄소·질소)은 생태계 내를 순환하지만, 에너지는 상위 영양 단계로 갈수록 호흡 열에너지로 방출되어 순환하지 않고 한 방향으로 흐릅니다(생태 피라미드).</li>
+      </ul>
+    </div>
+
+    <h2>개체군의 특성과 생장곡선·생존곡선</h2>
+    <p>
+      <strong>개체군(Population)</strong>은 유전자를 서로 교환하며 번식할 수 있는 동일 종의 집단으로, 진화와 생태 역학의 기본 단위입니다.
+      개체군을 정량적으로 분석할 때는 <strong>개체군 밀도</strong>(\(D = \frac{N}{S}\), 단위 면적·부피당 개체 수), <strong>생장곡선</strong>, <strong>생존곡선</strong>, <strong>연령 피라미드</strong>를 활용합니다.
+    </p>
+
+    <h3>개체군 생장곡선: 이론적 J자형 vs 실제 S자형</h3>
+    <div class="formula-box">
+      <strong>개체군 생장 방정식과 환경 수용력(\(K\))</strong>
+      <ul>
+        <li><strong>이론적 생장곡선 (J자형 · 지수 생장)</strong>: 먹이와 공간이 무한하고 포식자·질병이 없는 이상적 조건에서 개체 수는 시간에 따라 기하급수적으로 증가합니다.
+          $$ \frac{dN}{dt} = r N \quad \Longrightarrow \quad N(t) = N_0 e^{rt} $$
+        </li>
+        <li><strong>실제 생장곡선 (S자형 · 로지스틱 생장)</strong>: 자연계에서는 개체 수가 늘어나면서 먹이·서식 공간 부족, 노폐물 축적, 질병·포식 증가 등 <strong>환경 저항(environmental resistance)</strong>이 점차 커져, 결국 해당 환경이 부양할 수 있는 최대 개체 수인 <strong>환경 수용력(\(K\), carrying capacity)</strong>에 수렴합니다.
+          $$ \frac{dN}{dt} = r N \left(1 - \frac{N}{K}\right) $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>S자형 생장곡선 최다 오개념 TOP 3 (시험 100% 출제!)</strong>
+      <ol>
+        <li><strong>생장 속도(\(\frac{dN}{dt}\), 그래프 기울기)가 최대인 지점은 \(K\)가 아니라 \(N = \frac{K}{2}\) (변곡점)</strong>입니다! 개체 수가 \(K\)에 도달하면 생장 속도는 최대가 아니라 <strong>\(0\)</strong>(출생률 = 사망률의 동적 평형)이 됩니다.</li>
+        <li><strong>환경 저항은 개체 수가 \(K\)에 가까워졌을 때 비로소 생기는 것이 아닙니다!</strong> 환경 저항은 초기부터 작용하며, <strong>개체 수(밀도)가 증가할수록 계속 커집니다</strong>(따라서 구간 A \(\to\) B \(\to\) C로 갈수록 환경 저항 증가!).</li>
+        <li><strong>\(K\) 도달 이후에도 개체군 내 출생과 사망은 멈추지 않습니다!</strong> 출생·이입 수와 사망·이출 수가 균형을 이루어 총 개체 수가 \(K\) 부근에서 미세하게 진동할 뿐입니다.</li>
+      </ol>
+    </div>
+
+    <h3>생존곡선 (Ⅰ·Ⅱ·Ⅲ형)과 주기적 변동</h3>
+    <ul>
+      <li><strong>생존곡선(Survivorship Curve)</strong>: 동시에 태어난 동년배 집단(예: 1,000마리)에서 상대적 수명에 따른 생존 개체 수를 <strong>세로축 로그(log) 눈금</strong>으로 나타낸 그래프입니다.
+        <ul>
+          <li><strong>Ⅰ형 (볼록형 · 사람, 코끼리, 대형 포유류)</strong>: 적은 수의 자손을 낳아 극진히 양육 \(\to\) 초기 사망률이 매우 낮고 대부분 생리적 수명 가까이 생존한 뒤 노년기에 사망률이 급증합니다.</li>
+          <li><strong>Ⅱ형 (직선형 · 다람쥐, 히드라, 일부 조류·파충류)</strong>: <strong>전 연령대에 걸쳐 단위 시간당 사망 비율(사망률)이 거의 일정</strong>합니다. <em>(세로축이 로그 눈금이므로 매 구간 일정 비율로 감소하면 직선이 됩니다!)</em></li>
+          <li><strong>Ⅲ형 (오목형 · 굴, 어류, 개구리, 민들레)</strong>: 수많은 알·포자를 낳고 보호하지 않음 \(\to\) <strong>초기 사망률이 극도로 높고</strong>, 성체까지 살아남은 극소수는 비교적 오래 생존합니다.</li>
+        </ul>
+      </li>
+      <li><strong>개체군의 주기적 변동</strong>:
+        <ul>
+          <li><strong>계절적 변동 (돌말 개체군)</strong>: 초봄에 영양염류가 풍부하고 빛·수온이 증가하며 급증 \(\to\) 늦봄에 영양염류 고갈로 급감 \(\to\) 가을에 수직 순환으로 영양염류가 다시 공급되며 소폭 증가.</li>
+          <li><strong>피식-포식 장기 주기 변동 (눈신토끼 vs 스라소니)</strong>: 약 10년 주기로 진동하며, 먹이인 <strong>피식자(눈신토끼) 개체 수의 정점이 포식자(스라소니)의 정점보다 항상 먼저</strong> 나타납니다!</li>
+        </ul>
+      </li>
+      <li><strong>개체군 내(동종 간) 상호작용</strong>: <strong>텃세</strong>(은어·까치의 세력권), <strong>순위제</strong>(닭 모이 쪼기·큰뿔양 힘겨루기), <strong>리더제</strong>(기러기·늑대 무리의 선도자), <strong>사회생활</strong>(꿀벌·개미의 철두철미한 분업 — 여왕벌·일벌·수벌), <strong>가족생활</strong>(사자·코끼리의 혈연 집단).</li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 350" width="760" height="350" role="img" aria-label="개체군 J자형 대 S자형 생장곡선과 환경 저항, 그리고 1형 2형 3형 생존곡선 비교 도해">
+        <rect x="0" y="0" width="760" height="350" rx="8" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">개체군 생장곡선(J자 vs S자 · 환경 저항 · K) 및 3대 생존곡선(Ⅰ · Ⅱ · Ⅲ형)</text>
+
+        <!-- LEFT PANEL: J vs S Growth Curve -->
+        <rect x="18" y="38" width="354" height="298" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="195" y="59" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">A. 이론적(J자) vs 실제(S자) 생장곡선</text>
+
+        <!-- Plot axes (origin 66, 282) -->
+        <line x1="66" y1="282" x2="352" y2="282" stroke="#1e293b" stroke-width="1.8" />
+        <polygon points="354,282 346,277 346,287" fill="#1e293b" />
+        <line x1="66" y1="282" x2="66" y2="74" stroke="#1e293b" stroke-width="1.8" />
+        <polygon points="66,72 61,80 71,80" fill="#1e293b" />
+        <text x="348" y="298" font-size="11" font-weight="700" text-anchor="end" fill="#334155">시간 (t)</text>
+        <text x="28" y="180" font-size="11" font-weight="700" fill="#334155" transform="rotate(-90 28 180)" text-anchor="middle">개체 수 (N)</text>
+
+        <!-- Carrying capacity K line (y=130) & K/2 line (y=206) -->
+        <line x1="66" y1="130" x2="346" y2="130" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,4" />
+        <text x="58" y="134" font-size="11.5" font-weight="700" text-anchor="end" fill="#0f766e">K</text>
+        <text x="294" y="123" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">환경 수용력 (K)</text>
+
+        <line x1="66" y1="206" x2="188" y2="206" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" />
+        <text x="58" y="210" font-size="10.5" font-weight="700" text-anchor="end" fill="#64748b">K/2</text>
+
+        <!-- Shaded environmental resistance area between J and S -->
+        <path d="M 66 274 C 122 268, 162 238, 198 130 L 214 82 L 214 166 C 175 212, 130 264, 66 274 Z" fill="rgba(239, 68, 68, 0.14)" />
+
+        <!-- J-curve (exponential, dashed red) -->
+        <path d="M 66 274 C 124 268, 162 236, 196 136 C 204 112, 210 94, 214 80" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,3" />
+        <text x="282" y="92" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">이론적 생장 (J자형)</text>
+        <line x1="216" y1="88" x2="232" y2="88" stroke="#dc2626" stroke-width="1.2" />
+
+        <!-- S-curve (logistic, solid blue) -->
+        <path d="M 66 274 C 128 270, 156 244, 188 206 C 222 166, 250 134, 342 132" fill="none" stroke="#2563eb" stroke-width="3" />
+        <text x="292" y="160" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">실제 생장 (S자형)</text>
+
+        <!-- Environmental resistance double-arrow -->
+        <line x1="196" y1="142" x2="196" y2="191" stroke="#dc2626" stroke-width="1.8" />
+        <polygon points="196,138 192,146 200,146" fill="#dc2626" />
+        <polygon points="196,195 192,187 200,187" fill="#dc2626" />
+        <rect x="86" y="148" width="96" height="24" rx="4" fill="#fef2f2" stroke="#f87171" stroke-width="1" />
+        <text x="134" y="164" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">환경 저항 (증가!)</text>
+        <line x1="182" y1="160" x2="194" y2="160" stroke="#dc2626" stroke-width="1.2" />
+
+        <!-- Inflection point K/2 -->
+        <circle cx="188" cy="206" r="4.8" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="193" y1="210" x2="226" y2="236" stroke="#059669" stroke-width="1.3" />
+        <rect x="210" y="236" width="136" height="32" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.1" />
+        <text x="278" y="250" font-size="10.5" font-weight="700" text-anchor="middle" fill="#065f46">변곡점 (N = K/2)</text>
+        <text x="278" y="263" font-size="10" text-anchor="middle" fill="#047857">생장 속도(dN/dt) 최대!</text>
+
+        <text x="195" y="322" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">K 도달 시: 출생률 = 사망률 (생장 속도 = 0)</text>
+
+        <!-- RIGHT PANEL: Survivorship Curves I, II, III -->
+        <rect x="388" y="38" width="354" height="298" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="565" y="59" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">B. 3대 생존곡선 (Ⅰ · Ⅱ · Ⅲ형, 세로축 로그 눈금)</text>
+
+        <!-- Grid lines for log ticks: 1000(y=82), 100(y=148), 10(y=214), 1(y=280) -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="448" y1="82" x2="716" y2="82" />
+          <line x1="448" y1="148" x2="716" y2="148" />
+          <line x1="448" y1="214" x2="716" y2="214" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="448" y1="280" x2="726" y2="280" stroke="#1e293b" stroke-width="1.8" />
+        <polygon points="728,280 720,275 720,285" fill="#1e293b" />
+        <line x1="448" y1="280" x2="448" y2="72" stroke="#1e293b" stroke-width="1.8" />
+        <polygon points="448,70 443,78 453,78" fill="#1e293b" />
+
+        <!-- Y-axis log ticks -->
+        <g font-size="10.5" font-weight="700" text-anchor="end" fill="#475569">
+          <text x="441" y="86">1000</text>
+          <text x="441" y="152">100</text>
+          <text x="441" y="218">10</text>
+          <text x="441" y="284">1</text>
+        </g>
+        <text x="404" y="180" font-size="10.5" font-weight="700" fill="#334155" transform="rotate(-90 404 180)" text-anchor="middle">생존 개체 수 (로그)</text>
+
+        <!-- X-axis ticks -->
+        <g font-size="10.5" text-anchor="middle" fill="#475569">
+          <text x="448" y="296">0</text>
+          <text x="580" y="296">50</text>
+          <text x="712" y="296">100</text>
+        </g>
+        <text x="580" y="311" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">상대적 수명 (%)</text>
+
+        <!-- Type I curve (Convex, red) -->
+        <path d="M 448 82 C 556 82, 650 96, 680 162 C 696 200, 706 244, 712 280" fill="none" stroke="#dc2626" stroke-width="3" />
+        <rect x="556" y="96" width="154" height="32" rx="5" fill="#fef2f2" stroke="#f87171" stroke-width="1" />
+        <text x="633" y="110" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">Ⅰ형 (사람 · 코끼리)</text>
+        <text x="633" y="123" font-size="9.8" text-anchor="middle" fill="#b91c1c">초기 사망률 낮음 · 후기 급증</text>
+
+        <!-- Type II curve (Straight line on log scale, green) -->
+        <line x1="448" y1="82" x2="712" y2="280" stroke="#059669" stroke-width="2.8" />
+        <rect x="530" y="160" width="152" height="32" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1" />
+        <text x="606" y="174" font-size="11" font-weight="700" text-anchor="middle" fill="#065f46">Ⅱ형 (다람쥐 · 조류)</text>
+        <text x="606" y="187" font-size="9.8" text-anchor="middle" fill="#047857">전 연령 사망률 거의 일정</text>
+
+        <!-- Type III curve (Concave, blue) -->
+        <path d="M 448 82 C 454 164, 466 218, 502 246 C 546 270, 620 276, 712 280" fill="none" stroke="#2563eb" stroke-width="3" />
+        <rect x="466" y="224" width="160" height="32" rx="5" fill="#eff6ff" stroke="#60a5fa" stroke-width="1" />
+        <text x="546" y="238" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">Ⅲ형 (굴 · 어류 · 개구리)</text>
+        <text x="546" y="251" font-size="9.8" text-anchor="middle" fill="#1d4ed8">초기 사망률 극도로 높음</text>
+
+        <text x="565" y="328" font-size="10.2" font-weight="700" text-anchor="middle" fill="#475569">주의: 기울기가 가파를수록 해당 시기의 사망률이 높다!</text>
+      </svg>
+      <div class="caption">좌: 이론적 J자형 생장곡선과 실제 S자형 로지스틱 생장곡선(환경 저항·K·K/2 변곡점). 우: 세로축 로그 눈금에서의 Ⅰ·Ⅱ·Ⅲ형 생존곡선 비교.</div>
+    </div>
+
+    <h2>군집의 구조, 종간 상호작용과 생태 천이</h2>
+    <p>
+      <strong>군집(Community)</strong>은 일정한 서식지에 모여 서로 영향을 주고받으며 살아가는 여러 개체군의 집합입니다.
+      식물 군집의 구성을 정량적으로 조사할 때는 일정 크기의 정사각형 틀(<strong>방형구</strong>)을 여러 곳에 설치해 각 종의 밀도·빈도·피도를 측정하고, 세 상대값의 합인 <strong>중요치(importance value)</strong>가 가장 큰 종을 <strong>우점종</strong>으로 선정합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>방형구법 군집 조사 4대 공식 (우점종 결정)</strong>
+      $$ \text{상대 밀도(\%)} = \frac{\text{특정 종의 개체 수}}{\text{모든 종의 총 개체 수}} \times 100, \qquad \text{상대 빈도(\%)} = \frac{\text{특정 종의 빈도}}{\text{모든 종의 빈도 합}} \times 100 $$
+      $$ \text{상대 피도(\%)} = \frac{\text{특정 종의 피도}}{\text{모든 종의 피도 합}} \times 100, \qquad \mathbf{\text{중요치} = \text{상대 밀도} + \text{상대 빈도} + \text{상대 피도}} $$
+      <p>
+        <em>참고</em>: 모든 종의 중요치 총합은 항상 \(300\)이며, <strong>핵심종(keystone species)</strong>은 불가사리·해달처럼 우점종이 아니더라도 제거 시 군집의 종 다양성이 급격히 붕괴되는 결정적 종을 뜻합니다.
+      </p>
+    </div>
+
+    <h3>군집 내 종간 상호작용 (생태적 지위와 공존·경쟁)</h3>
+    <p>
+      각 종이 군집 내에서 차지하는 먹이 역할(<strong>먹이 지위</strong>)과 서식 공간(<strong>공간 지위</strong>)을 합쳐 <strong>생태적 지위(ecological niche)</strong>라고 합니다.
+      생태적 지위가 겹치는 정도와 먹이 사슬 관계에 따라 군집 내 두 종 사이에는 5가지 대표적인 상호작용이 나타납니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>군집 내 개체군 간(종간) 상호작용 5대 유형 비교표</caption>
+      <thead>
+        <tr>
+          <th>상호작용 유형</th>
+          <th>두 종의 이해득실</th>
+          <th>핵심 원리 및 생태적 결과</th>
+          <th>교과서 대표 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>종간 경쟁</strong><br>(경쟁 배타 vs 분서)</td>
+          <td>손해 / 손해 (\(-/-\))</td>
+          <td>생태적 지위가 완전히 겹치면 경쟁력이 약한 종이 도태됨(<strong>경쟁 배타 원리</strong>). 반대로 먹이·서식 공간·활동 시기를 나누면 공존 가능(<strong>분서</strong>, 생태적 지위 분화)!</td>
+          <td><strong>경쟁 배타</strong>: 애기짚신벌레(승) vs 짚신벌레(패) 혼합 배양<br><strong>분서</strong>: 솔새 5종의 나무 높이별 서식, 은어(여울)·피라미(가장자리)</td>
+        </tr>
+        <tr>
+          <td><strong>상리 공생</strong></td>
+          <td>이익 / 이익 (\(+/+\))</td>
+          <td>두 종이 서로 필수적 이익을 주고받으며, 함께 살 때 각각 단독으로 살 때보다 생장률이 높음.</td>
+          <td>콩과식물-뿌리혹박테리아(질소 고정), 흰동가리-말미잘, 지의류(균류+조류), 개미-진딧물</td>
+        </tr>
+        <tr>
+          <td><strong>편리 공생</strong></td>
+          <td>이익 / 무관 (\(+/0\))</td>
+          <td>한 종은 이익을 얻고 다른 종은 이익도 손해도 없음.</td>
+          <td>빨판상어-거북(상어), 황로-물소, 숨이고기-해삼</td>
+        </tr>
+        <tr>
+          <td><strong>기생</strong></td>
+          <td>이익 / 손해 (\(+/-\))</td>
+          <td>기생 생물이 숙주의 체내·체표에 붙어 양분을 빼앗음(보통 숙주를 즉시 죽이지는 않음).</td>
+          <td>겨우살이-참나무, 회충-사람, 뻐꾸기(탁란)-개개비</td>
+        </tr>
+        <tr>
+          <td><strong>포식과 피식</strong></td>
+          <td>이익 / 손해 (\(+/-\))</td>
+          <td>포식자가 피식자를 잡아먹음 \(\to\) 개체군 크기 조절 및 공진화 촉진.</td>
+          <td>스라소니-눈신토끼, 사자-얼룩말, 무당벌레-진딧물</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>군집의 천이 (1차 천이 vs 2차 천이)와 극상</h3>
+    <p>
+      시간이 흐르면서 한 지역의 군집 종 구성과 환경이 일정한 방향으로 서서히 교체되는 현상을 <strong>천이(ecological succession)</strong>라고 하며, 최종적으로 안정된 평형 상태에 도달한 군집을 <strong>극상(climax)</strong>이라고 합니다.
+    </p>
+    <ul>
+      <li><strong>1차 천이 (Primary Succession)</strong>: 토양과 생물이 전혀 없는 불모지(용암 대지, 빙하 후퇴지, 새로 생긴 화산섬)에서 시작합니다.
+        <ul>
+          <li><strong>건성 천이</strong>: 용암 대지 \(\to\) <strong>지의류(개척자)</strong>(암석 풍화·토양 형성) \(\to\) 이끼류 \(\to\) 초원 \(\to\) 관목림 \(\to\) <strong>양수림</strong>(소나무) \(\to\) 혼합림 \(\to\) <strong>음수림(극상)</strong>(참나무·서어나무).</li>
+          <li><strong>습성 천이</strong>: 빈영양호 \(\to\) 부영양호 \(\to\) 습원 \(\to\) 초원 \(\to\) 관목림 \(\to\) 양수림 \(\to\) 혼합림 \(\to\) 음수림(극상).</li>
+        </ul>
+      </li>
+      <li><strong>2차 천이 (Secondary Succession)</strong>: 산불, 산사태, 벌목, 경작지 방치 등으로 기존 군집이 파괴되었으나 <strong>토양과 식물의 종자·뿌리가 남아 있는 곳</strong>에서 시작합니다. 지의류 단계를 건너뛰고 <strong>초원(초본류)이 개척자</strong>가 되므로 1차 천이보다 극상 도달 속도가 훨씬 빠릅니다!</li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>왜 양수림은 스스로 무너지고 음수림(극상)으로 교체되는가? (보상점 원리)</strong>
+      <p>
+        양수(소나무 등)는 강한 빛에서 광합성 속도가 매우 높지만 <strong>보상점(광합성량 = 호흡량이 되는 최소 빛의 세기)</strong>도 높습니다.
+        양수림이 울창하게 자라 숲 바닥이 어두워지면, 아래쪽의 <strong>양수 묘목은 빛의 세기가 보상점 아래로 떨어져 생존하지 못합니다</strong>.
+        반면 음수(참나무·서어나무 등) 묘목은 <strong>보상점이 낮아 어두운 양수림 하층에서도 광합성량 &gt; 호흡량을 유지</strong>하며 꿋꿋이 자라나 결국 수관층을 장악하고 <strong>음수림(극상)</strong>을 완성합니다!
+      </p>
+    </div>
+
+    <div class="example-box">
+      <strong>실전 추론 예제 4 · 방형구법 중요치 계산과 우점종 판별</strong>
+      <p>
+        면적 \(1\,\text{m}^2\)인 방형구 5개를 설치하여 식물 군집의 3종 A, B, C를 조사한 결과가 아래와 같을 때, 이 군집의 우점종을 구하시오. (단, 밀도는 전체 조사 면적 \(5\,\text{m}^2\) 기준, 빈도는 출현 방형구 수 \(\div\) 전체 방형구 수 5 기준이다.)
+      </p>
+      <table class="striped">
+        <thead>
+          <tr>
+            <th>식물 종</th>
+            <th>총 개체 수</th>
+            <th>출현 방형구 수</th>
+            <th>점유 면적 합(\(\text{m}^2\))</th>
+            <th>상대 밀도(\(\%\))</th>
+            <th>상대 빈도(\(\%\))</th>
+            <th>상대 피도(\(\%\))</th>
+            <th>중요치</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>종 A</strong></td>
+            <td>\(50\)</td>
+            <td>\(5\)</td>
+            <td>\(1.0\)</td>
+            <td>\(50\%\)</td>
+            <td>\(50\%\)</td>
+            <td>\(25\%\)</td>
+            <td><strong>\(125\)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>종 B</strong></td>
+            <td>\(20\)</td>
+            <td>\(3\)</td>
+            <td>\(2.4\)</td>
+            <td>\(20\%\)</td>
+            <td>\(30\%\)</td>
+            <td>\(60\%\)</td>
+            <td>\(110\)</td>
+          </tr>
+          <tr>
+            <td><strong>종 C</strong></td>
+            <td>\(30\)</td>
+            <td>\(2\)</td>
+            <td>\(0.6\)</td>
+            <td>\(30\%\)</td>
+            <td>\(20\%\)</td>
+            <td>\(15\%\)</td>
+            <td>\(65\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>풀이</strong>: 총 개체 수 \(= 50+20+30 = 100\), 출현 방형구 합 \(= 5+3+2 = 10\), 점유 면적 합 \(= 1.0+2.4+0.6 = 4.0\,\text{m}^2\)이므로 각 상대값을 합산하면 종 A(\(125\)) &gt; 종 B(\(110\)) &gt; 종 C(\(65\))입니다. 따라서 <strong>피도가 가장 큰 종 B가 아니라 중요치가 최대인 종 A가 우점종</strong>입니다! (검산: \(125+110+65 = 300\))
+      </p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · J/S자 생장곡선 변곡점 오개념, 로그 생존곡선, 경쟁 배타 vs 분서, 1차·2차 천이</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "대장균 1마리가 20분마다 2배로 분열하면 이론상 이틀 만에 지구 전체를 덮을 무게가 된다. 그런데 왜 지구는 대장균으로 덮이지 않을까?" ② "굴은 한 번에 알을 1억 개나 낳고 사람은 평생 1~2명을 낳는다. 두 종의 생존 전략은 그래프에서 어떤 정반대 모양을 그릴까?" ③ "대형 산불로 까맣게 탄 산이 100년 뒤 울창한 숲으로 돌아오는 과정과, 화산 폭발로 새로 생긴 현무암 섬이 숲이 되는 과정 중 어느 쪽이 훨씬 빠를까? 그 차이는 무엇일까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>S자형 곡선에서 환경 수용력 \(K\)에 도달했을 때 생장 속도가 가장 빠르다</em> \(\to\) "생장 속도 = 곡선의 <strong>기울기</strong>!"임을 손으로 접선을 그어 확인시킨다. \(K\)에서는 그래프가 수평(기울기 \(=0\))이고, 가장 가파르게 치솟는 곳은 정중앙인 <strong>\(N = \frac{K}{2}\)</strong>임을 수학적 미분식 \(\frac{dN}{dt} = rN(1-\frac{N}{K})\)의 이차함수 꼭짓점(\(N = K/2\))으로 연결하면 학생들의 무릎이 탁 쳐진다! ② <em>생존곡선 Ⅱ형은 매 구간 '죽는 개체 수'가 일정하다</em> \(\to\) 결정적 함정! 세로축이 <strong>로그 눈금(\(1000 \to 100 \to 10 \to 1\))</strong>이므로 직선은 죽는 '개체 수'가 아니라 <strong>'사망 비율(사망률)'이 일정</strong>함을 뜻한다(\(1000 \to 100\)에서 900마리 사망, \(100 \to 10\)에서 90마리 사망 — 수는 줄지만 비율은 90%로 동일!). ③ <em>상리 공생과 분서(경쟁 회피)의 혼동</em> \(\to\) <strong>분서</strong>는 두 종이 서로 좋아서 돕는 게 아니라 <strong>경쟁에서 살아남기 위해 서식 공간·먹이를 각자 나눠 쓰며 피해 사는 것</strong>(예: 같은 나무에서 솔새 5종이 꼭대기·중간·아래층을 나눠 씀)임을 명확히 구분한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: <strong>짚신벌레 혼합 배양 그래프 2장 비교 판서</strong>를 수업 핵심에 배치한다. ① 단독 배양 그래프(둘 다 S자 성장) vs ② 혼합 배양 그래프(<em>P. aurelia</em>와 <em>P. caudatum</em>은 경쟁 배타로 한 종 멸종 vs <em>P. caudatum</em>과 <em>P. bursaria</em>는 시험관 상층·하층 <strong>분서</strong>로 둘 다 공존!)를 나란히 보여 주면 생태적 지위 중복이 어떻게 경쟁 배타와 분서로 갈라지는지 한눈에 들어온다. 천이 수업에서는 <strong>'산불(2차 천이: 토양 O, 초원 출발)' vs '용암(1차 천이: 토양 X, 지의류 출발)'</strong> 타임라인을 위아래로 정렬해 소요 시간 차이를 대비시킨다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 통합과학2 「생태계와 환경」의 먹이 그물·생태 피라미드를 개체군·군집 수준으로 정량 심화한 단원이며, 직후 대단원인 <strong>생물 다양성(종 풍부도·균등도)과 자연선택(생존 경쟁·환경 압력)</strong>의 생태학적 무대가 된다. 대학 일반생태학의 로트카-볼테라 경쟁·포식 방정식으로 바로 연결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 방형구법 계산 문항에서 학생들은 <strong>'빈도'(출현 방형구 수 \(\div\) 전체 방형구 수)</strong>를 구할 때 전체 개체 수로 나누는 실수를 매우 자주 한다. 또한 천이 그래프에서 <strong>'지표면에 도달하는 빛의 세기'</strong>는 양수림 \(\to\) 음수림으로 갈수록 <strong>감소</strong>하지만, <strong>'군집의 총생산량·생체량·토양 유기물 함량'</strong>은 극상에 가까워질수록 <strong>증가</strong>(단, 순생산량은 극상에서 안정/감소)한다는 지표를 구분해 두어야 한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 5. 생물 다양성과 진화의 원리 -->
+    <!-- ===================================================================== -->
+    <h1>생물 다양성과 진화의 원리</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 · 통합과학2 「생물 다양성과 유지」 &amp; 본 단원 1~3장 유전적 변이</span>
+      <ul>
+        <li><strong>변이의 원천</strong>: 1~3장에서 배운 <strong>돌연변이</strong>(새로운 대립유전자 생성)와 <strong>감수 분열·무작위 수정</strong>(기존 대립유전자의 새로운 조합)이 개체군 내 유전적 변이를 끊임없이 공급합니다.</li>
+        <li><strong>지질 시대와 대멸종</strong>: 페름기 말·백악기 말 등 대멸종 사건은 수많은 종을 사라지게 했지만, 비워진 생태적 지위를 생존 종들이 채우며 새로운 종으로 분화(적응 방산)하는 계기가 되었습니다.</li>
+      </ul>
+    </div>
+
+    <h2>생물 다양성의 3단계와 보전</h2>
+    <p>
+      <strong>생물 다양성(Biodiversity)</strong>은 지구상 생명의 풍요로움을 뜻하며, 아래의 세 가지 계층이 유기적으로 맞물려 유지됩니다.
+    </p>
+    <ol>
+      <li><strong>유전적 다양성(Genetic Diversity)</strong>: <strong>같은 종</strong> 내 개체들이 가지는 유전자(대립유전자)의 다양한 정도입니다(예: 무당벌레 겉날개 무늬, 아시아 바지락 껍데기 색). 유전적 다양성이 낮으면(예: 단일 품종 캐번디시 바나나, 1840년대 아일랜드 감자 대기근) 특정 전염병이나 기후 급변 시 <strong>종 전체가 일시에 멸종</strong>할 위험이 극도로 높아집니다.</li>
+      <li><strong>종 다양성(Species Diversity)</strong>: 일정 지역(군집)에 서식하는 생물 종의 다양한 정도입니다. 단순히 종의 개수인 <strong>종 풍부도(species richness)</strong>만 클 뿐만 아니라, 각 종이 차지하는 개체 수 비율이 고른 정도인 <strong>종 균등도(species evenness)</strong>도 함께 높을수록 종 다양성이 높습니다!</li>
+      <li><strong>생태계 다양성(Ecosystem Diversity)</strong>: 산림, 초원, 갯벌, 습지, 산호초, 사막 등 다양한 서식 환경과 그 속의 생물-환경 상호작용의 다양성입니다.</li>
+    </ol>
+    <p>
+      생물 다양성 감소의 4대 주원인은 <strong>① 서식지 파괴와 단편화(가장 큰 원인!)</strong>(도로·댐 건설로 서식지가 조각나면 면적 감소뿐 아니라 내부 서식지가 급감하고 개체군 고립 \(\to\) 유전자 흐름 차단!), <strong>② 불법 포획과 남획</strong>, <strong>③ 외래종 도입</strong>(천적이 없는 배스·붉은귀거북·가시박 등의 토착종 교란), <strong>④ 환경 오염과 기후 변화</strong>입니다. 이를 막기 위해 <strong>생태 통로(wildlife corridor)</strong> 설치, 국립공원 지정, 람사르 협약(습지)·생물다양성협약(CBD)·CITES(멸종위기종 거래 규제) 같은 국제 협약이 시행됩니다.
+    </p>
+
+    <h2>진화의 5대 증거</h2>
+    <p>
+      지구상의 모든 생물이 공통 조상으로부터 오랜 세월에 걸쳐 변화·분화해 왔다는 사실(진화)은 서로 독립된 다섯 분야의 과학적 증거가 하나로 일치함으로써 입증됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>생물 진화의 5대 증거 핵심 비교표</caption>
+      <thead>
+        <tr>
+          <th>증거 분야</th>
+          <th>핵심 내용 및 원리</th>
+          <th>교과서 대표 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>화석상의 증거</strong></td>
+          <td>지층의 연대순에 따라 생물의 점진적 변화와 두 분류군 사이의 <strong>중간형 화석</strong>이 발견됨.</td>
+          <td>말의 진화(몸집 증가, 발가락 4 \(\to\) 3 \(\to\) 1개, 어금니 주름 발달), 시조새(파충류 이빨·꼬리뼈 + 조류 깃털), 틱타알릭(어류 \(\leftrightarrow\) 양서류)</td>
+        </tr>
+        <tr>
+          <td><strong>비교해부학적 증거</strong></td>
+          <td>① <strong>상동 기관</strong>: 기원(공통 조상·기본 골격)은 같으나 환경 적응으로 형태·기능이 달라짐(<strong>발산 진화</strong>).<br>② <strong>상사 기관</strong>: 기원은 다르나 비슷한 환경 적응으로 형태·기능이 유사해짐(<strong>수렴 진화</strong>).<br>③ <strong>흔적 기관</strong>: 조상에서 기능했으나 퇴화되어 흔적만 남음.</td>
+          <td><strong>상동</strong>: 사람의 팔, 고래 앞지느러미, 박쥐 날개, 새 날개뼈<br><strong>상사</strong>: 새의 날개 vs 곤충의 날개, 상어 vs 돌고래 지느러미<br><strong>흔적</strong>: 고래의 골반뼈, 사람의 꼬리뼈·충수</td>
+        </tr>
+        <tr>
+          <td><strong>발생학적 증거</strong></td>
+          <td>척추동물(어류·양서류·파충류·조류·포유류)의 초기 배아 발생 단계가 놀라울 만큼 유사함(아가미틈, 꼬리 등 공유).</td>
+          <td>사람과 어류·조류 초기 배아의 아가미틈·척삭·꼬리 구조 공통 출현</td>
+        </tr>
+        <tr>
+          <td><strong>분자생물학적 증거</strong><br><em>(현대 가장 정량적!)</em></td>
+          <td>모든 생물이 동일한 DNA·코돈 유전 암호를 공유하며, DNA 염기서열 및 <strong>사이토크롬 \(c\)·헤모글로빈 아미노산 서열 차이</strong>가 적을수록 계통상 가까운 유연관계!</td>
+          <td>사람과 침팬지의 사이토크롬 \(c\) 아미노산 서열 100% 일치, 효모와는 40개 이상 차이</td>
+        </tr>
+        <tr>
+          <td><strong>생물지리학적 증거</strong></td>
+          <td>대륙 이동 및 바다·산맥 격리에 따라 지리적으로 격리된 지역마다 독특한 고유종이 독립 진화함.</td>
+          <td>오스트레일리아 유대류(캥거루·코알라), 갈라파고스 제도의 13종 핀치</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>진화의 원리: 자연선택, 유전적 부동과 지리적 격리에 의한 종 분화</h2>
+    <p>
+      현대 진화생물학에서 <strong>진화(Evolution)</strong>는 단순히 "생물이 멋지게 변한다"는 막연한 표현이 아니라,
+      <strong>"세대가 거듭됨에 따라 한 개체군의 유전자풀(gene pool) 속 대립유전자 빈도가 변하는 현상"</strong>으로 엄밀하게 정의됩니다.
+      따라서 진화의 최소 단위는 개체 1마리가 아니라 <strong>개체군(Population)</strong>입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>개체군 유전자풀을 변화시키는 진화의 4대 요인</strong>
+      <ol>
+        <li><strong>돌연변이(Mutation)</strong>: DNA 염기서열 변화로 <strong>완전히 새로운 대립유전자</strong>를 만들어 내는 궁극적 원천입니다. 방향성이 없는 <strong>무작위적(random)</strong> 사건입니다.</li>
+        <li><strong>자연선택(Natural Selection)</strong>: 다윈의 논리 사슬(<strong>과잉 생산 \(\to\) 유전적 변이 \(\to\) 생존 경쟁 \(\to\) 자연선택[적자생존] \(\to\) 유전·축적</strong>)에 따라 주어진 환경에 유리한 형질을 가진 개체가 더 많이 살아남아 더 많은 자손을 남기는 과정입니다. 4대 요인 중 <strong>유일하게 환경에 대한 '적응(adaptation)'을 만들어 내는 비무작위적(방향성) 요인</strong>입니다! (예: 항생제 내성 세균, 공업 암화 후추나방, 갈라파고스 핀치 부리 크기 변화, 말라리아 지역 낫 모양 적혈구 보인자 유지.)</li>
+        <li><strong>유전적 부동(Genetic Drift)</strong>: 형질의 유리·불리(적응도)와 전혀 무관하게 <strong>순전한 우연</strong>으로 대립유전자 빈도가 무작위로 요동치는 현상입니다. <strong>개체군 크기가 작을수록</strong> 효과가 극대화되며, 대립유전자가 우연히 소실되어 유전적 다양성을 감소시킵니다!
+          <ul>
+            <li><strong>병목 효과(Bottleneck Effect)</strong>: 산불·전염병·남획 등 재난으로 개체 수가 급감한 뒤 소수의 생존자로 회복되며 대립유전자 빈도가 급변(예: 남획 후 살아남은 북방코끼리바다표범, 치타의 극도로 낮은 유전적 다양성).</li>
+            <li><strong>창시자 효과(Founder Effect)</strong>: 큰 본토 집단에서 소수의 개체가 우연히 섬이나 새 지역으로 이주해 새 개체군을 세울 때 원래 집단과 다른 대립유전자 빈도를 가짐(예: 미국 아미시 공동체의 다지증 고빈도).</li>
+          </ul>
+        </li>
+        <li><strong>유전자 흐름(Gene Flow · 이주)</strong>: 개체나 생식세포(꽃가루 등)가 다른 개체군으로 이동하여 대립유전자가 유입·유출되는 현상입니다. 두 개체군 사이의 유전적 차이를 <strong>줄여 종 분화를 억제</strong>하는 역할을 합니다.</li>
+      </ol>
+    </div>
+
+    <h3>지리적 격리와 생식적 격리에 의한 종 분화 (이소적 종 분화)</h3>
+    <p>
+      생물학적 종 개념(Mayr)에 따르면, <strong>종(Species)</strong>이란 자연 상태에서 서로 교배하여 <strong>생식 능력이 있는 자손</strong>을 낳을 수 있는 개체군입니다.
+      (예를 들어 말과 당나귀는 교배해 노새를 낳을 수 있지만 노새는 불임이므로 말과 당나귀는 서로 다른 종입니다!)
+      하나의 조상 종이 두 개 이상의 새로운 종으로 갈라지는 <strong>이소적 종 분화(allopatric speciation)</strong>는 다음 4단계로 완성됩니다.
+    </p>
+    <ol>
+      <li><strong>1단계 · 지리적 격리(Geographic Isolation)</strong>: 대륙 이동, 해수면 상승, 산맥·협곡 형성, 섬 이주 등으로 원래 하나의 개체군이 둘 이상으로 물리적 분리 \(\longrightarrow\) 집단 간 <strong>유전자 흐름 완전 차단!</strong></li>
+      <li><strong>2단계 · 독립적 진화</strong>: 분리된 각 집단에서 서로 다른 <strong>돌연변이</strong>가 발생하고, 서로 다른 서식 환경(먹이·기후·천적)에 따른 <strong>자연선택</strong>과 소집단 <strong>유전적 부동</strong>이 장기간 독립적으로 작용합니다.</li>
+      <li><strong>3단계 · 유전적 차이 축적</strong>: 세대가 수천·수만 번 흐르면서 두 집단의 유전자풀이 크게 달라지고 형태·생리·행동적 차이가 축적됩니다.</li>
+      <li><strong>4단계 · 생식적 격리(Reproductive Isolation) 완성</strong>: 훗날 지리적 장벽이 사라져 두 집단이 다시 만나더라도 번식 시기·구애 행동·생식 구조·유전적 불일치로 인해 <strong>서로 교배하지 않거나 생식 능력 있는 자손을 낳지 못하게 됨 \(\Longrightarrow\) 서로 다른 종으로 분화 완료!</strong>
+        <ul>
+          <li><em>대표 사례</em>: 갈라파고스 제도의 각 섬에 격리된 뒤 먹이(단단한 씨앗·선인장·곤충)에 맞춰 부리 모양이 달라지며 13종으로 분화한 <strong>다윈 핀치</strong>, 그랜드캐니언 협곡 양쪽으로 격리되어 분화한 <strong>애버트 다람쥐 vs 카이바브 다람쥐</strong>.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="example-box">
+      <strong>실전 탐구 예제 5 · 항생제 내성 세균 논증 및 종 다양성 정량 비교</strong>
+      <p><strong>[탐구 A · 항생제 내성 세균의 진화]</strong> 페니실린 항생제를 지속적으로 투여한 병원에서 수년 뒤 페니실린 내성 세균 비율이 \(1\%\)에서 \(95\%\)로 폭증하였다. 어떤 학생이 <em>"항생제에 노출된 세균들이 살아남기 위해 스스로 내성 돌연변이를 일으켰기 때문이다"</em>라고 서술했다. 이 서술의 오류를 수정하고 올바른 자연선택 메커니즘으로 서술하시오.</p>
+      <ul>
+        <li><strong>오류 지적</strong>: 항생제가 세균에게 <strong>필요에 따라 내성 돌연변이를 유발한 것이 아닙니다!</strong> (이는 획득 형질·목적론적 오개념입니다.)</li>
+        <li><strong>올바른 논증</strong>: 항생제를 투여하기 <strong>이전부터</strong> 세균 집단 안에는 무작위 돌연변이에 의해 이미 극소수의 항생제 내성 세균(유전적 변이)이 존재하고 있었습니다. 항생제 투여라는 <strong>환경 선택압</strong>이 가해지자 내성이 없는 세균은 대부분 사멸하고, 기존에 내성 유전자를 가진 세균만 살아남아(<strong>자연선택</strong>) 빠르게 증식함으로써 내성 대립유전자의 빈도가 \(95\%\)까지 증가한 것입니다.</li>
+      </ul>
+      <p><strong>[탐구 B · 두 식물 군집의 종 다양성 정량 비교]</strong> 동일한 면적에 사는 식물 군집 (가)와 (나)의 개체 수 분포가 아래와 같을 때, 어느 군집의 종 다양성이 더 높은지 근거를 들어 판정하시오.</p>
+      <ul>
+        <li><strong>군집 (가)</strong>: 종 A \(25\)개체, 종 B \(25\)개체, 종 C \(25\)개체, 종 D \(25\)개체 (총 \(100\)개체, 4종)</li>
+        <li><strong>군집 (나)</strong>: 종 A \(91\)개체, 종 B \(3\)개체, 종 C \(3\)개체, 종 D \(3\)개체 (총 \(100\)개체, 4종)</li>
+        <li><strong>판정 및 근거</strong>: 두 군집은 총 개체 수(\(100\))와 <strong>종 풍부도(4종)가 모두 같지만</strong>, 각 종의 개체 수 비율이 고르게 분포하는 <strong>종 균등도가 군집 (가)에서 압도적으로 높으므로 군집 (가)의 종 다양성이 훨씬 높습니다!</strong></li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>진화 단원 최다 오개념 TOP 4 (서술형·면접 절대 금기!)</strong>
+      <ol>
+        <li><em>"진화는 하등 생물에서 고등 생물로 발전·진보하는 방향성이 있다" (X)</em> \(\longrightarrow\) 진화에는 목표나 우열이 없으며, 단지 <strong>현재 주어진 환경에 적합한 형질이 선택</strong>될 뿐입니다! 동굴 물고기의 눈 퇴화, 기생충의 소화기관 퇴화도 훌륭한 진화입니다.</li>
+        <li><em>"기린이 높은 나뭇잎을 먹으려고 목을 자꾸 늘렸더니 목이 길어졌고, 그 형질이 새끼에게 유전되었다" (X — 라마르크 용불용설)</em> \(\longrightarrow\) 생전에 운동·사용으로 얻은 체세포 변화(획득 형질)는 생식세포 DNA를 바꾸지 않으므로 유전되지 않습니다. 원래 목 길이가 다양한 기린 집단에서 목이 긴 개체가 생존·번식에 유리해 대립유전자 빈도가 높아진 것입니다(다윈 자연선택).</li>
+        <li><em>"환경이 변했기 때문에 적응하기 위해 유익한 돌연변이가 일어났다" (X)</em> \(\longrightarrow\) <strong>돌연변이는 무작위(비방향성)</strong>이며, <strong>자연선택이 방향성</strong>을 부여합니다!</li>
+        <li><em>"한 마리의 나방이 살아생전에 몸 색깔을 검은색으로 진화시켰다" (X)</em> \(\longrightarrow\) 개체는 변하거나 적응할 수 있어도 진화하지 않으며, <strong>진화는 세대를 거쳐 '개체군'의 유전자풀 빈도가 변하는 현상</strong>입니다.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 진화의 목적론적 오개념 교정, 자연선택 vs 유전적 부동, 지리적·생식적 격리와 종 분화</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "항생제를 처방받았을 때 증상이 나아졌다고 해서 약을 중간에 끊으면 왜 위험한 '슈퍼박테리아(항생제 내성균)'가 생겨날까?" ② "박쥐의 날개와 새의 날개는 둘 다 하늘을 날지만, 해부학적으로 박쥐 날개는 새의 날개보다 오히려 '고래의 지느러미·사람의 손'과 뼈 구조가 더 닮아 있다. 왜 그럴까?" ③ "초록색 딱정벌레 50마리와 갈색 딱정벌레 50마리가 사는 풀밭에, 새가 잡아먹어서가 아니라 거대한 산사태가 우연히 떨어져 초록색 48마리가 한꺼번에 깔려 죽었다. 이것도 '자연선택'일까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>목적론적 표현("~하기 위해 진화했다", "살아남으려고 돌연변이를 일으켰다")</em> \(\to\) 고등학생의 70% 이상이 서술형에서 무의식적으로 쓰는 가장 뿌리 깊은 오개념이다. 수업 첫 시간에 칠판에 <strong>금지어 스티커("~하려고", "~하기 위해")</strong>를 붙여 두고, 모든 진화 설명을 반드시 <strong>"① 원래 다양한 변이 존재(무작위 돌연변이·재조합) \(\to\) ② 환경 조건에서 특정 변이가 생존·번식 유리 \(\to\) ③ 세대 거듭하며 해당 대립유전자 빈도 증가"</strong>의 3줄 인과 서술로 번역하는 훈련을 시킨다. ② <em>자연선택과 유전적 부동의 혼동</em> \(\to\) "자연선택은 <strong>성적순 선발(환경에 유리한 형질이 선택)</strong>이고, 유전적 부동은 <strong>눈 감고 제비뽑기(우연!)</strong>"로 비유하며, 특히 <strong>병목 효과(재난으로 다 죽고 소수 생존)</strong>와 <strong>창시자 효과(소수 이주)</strong>가 둘 다 '개체군 크기 급감에 따른 우연'임을 연결한다. ③ <em>지리적 격리가 일어나면 자동으로 바로 다른 종이 된다고 착각</em> \(\to\) 지리적 격리는 <strong>출발 조건(유전자 흐름 차단)</strong>일 뿐이며, 오랜 시간 유전적 차이가 쌓여 다시 만났을 때 교배 불가인 <strong>'생식적 격리'가 완성되어야 비로소 종 분화가 끝난다</strong>는 점을 강조한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: <strong>색깔 콩(바둑알) 모의실험</strong> 1차시로 자연선택과 유전적 부동을 동시에 체감시킨다. ① 초록 천(풀밭) 위에 초록·빨강 콩을 각 20개씩 뿌리고 10초간 집게(포식자)로 잡아먹기 \(\to\) 초록 콩 비율 급증(<strong>자연선택</strong>, 배경 색에 따라 방향성 뚜렷!). ② 불투명 주머니에 초록·빨강 콩을 20개씩 넣고 눈 감고 딱 4개만 뽑아 다음 세대 복제하기 \(\to\) 어떨 때는 빨강이 100%, 어떨 때는 초록이 100%로 무작위 고정됨(<strong>소집단 유전적 부동·병목/창시자 효과</strong>!). 이 15분 활동 하나로 두 진화 기작의 본질적 차이가 평생 잊히지 않는다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 2022 개정 교육과정에서 <strong>1~3장의 유전·돌연변이, 4장의 생태계 경쟁·환경 저항, 5장의 자연선택·부동·종 분화</strong>가 하나의 거대 통합 서사로 완결되는 피날레 단원이다. 이후 2022 진로 선택 「생물의 유전」에서 <strong>하디-바인베르크 법칙(\(p+q=1,\; p^2+2pq+q^2=1\))</strong>으로 유전자풀의 대립유전자 빈도 변화를 정량 계산하는 집단유전학으로 직접 도약한다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·면접 빈출 포인트는 ① <strong>상동 기관(발산 진화) vs 상사 기관(수렴 진화) 판별</strong>(특히 <em>박쥐 날개 vs 새 날개</em>는 '척추동물 앞다리 뼈' 관점에서는 상동, '날기 위한 비행 날개 표면 구조' 관점에서는 수렴적 특성이 있어 교과서 표준 쌍인 <strong>'사람 팔-고래 앞지느러미-박쥐 날개(상동)' vs '새 날개-곤충 날개(상사)'</strong>로 명확히 제시할 것!), ② <strong>종 다양성 = 종 풍부도 + 종 균등도</strong> 두 요소 모두 서술, ③ <strong>항생제 내성·다윈 핀치 서술형 채점 시 '원래 변이 존재'와 '생존·번식 유리 \(\to\) 대립유전자 빈도 증가' 키워드 필수 포함</strong> 여부이다.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>2022 개정 생명과학 「4. 유전과 진화」 전체 조망 · 분자에서 생태계와 진화까지</strong><br>
+      ① <strong>염색체와 세포 분열</strong>에서 DNA가 뉴클레오솜·염색체로 포장되어 체세포 분열(\(2 \to 4 \to 2\))로 연속성을 지키고 감수 분열(\(1 \to 2 \to 4 \to 2 \to 1\))과 무작위 배열(\(2^n\))·수정(\(2^{2n}\))으로 유전적 다양성을 창조하는 원리를 익혔고,<br>
+      ② <strong>사람의 유전과 가계도 분석</strong>에서 단일 인자(상염색체·복대립 ABO·X 염색체 반성)의 4단계 추론 알고리즘과 대각선 반례 규칙, 그리고 정규분포형 다인자 유전의 수학적 구조를 정복했으며,<br>
+      ③ <strong>사람의 유전병과 돌연변이</strong>에서 유전자 돌연변이(핵형 분석 불가)와 염색체 구조 이상 4유형(결실·중복·역위·전좌), 감수 1·2분열 비분리의 생식세포 조합 역추적을 완성했습니다.<br>
+      ④ 나아가 <strong>생태계의 개체군·군집</strong>에서 환경 저항(\(S\)자 곡선·\(K/2\) 변곡점), 3대 생존곡선, 경쟁 배타·분서와 1·2차 천이를 이해하고,<br>
+      ⑤ <strong>생물 다양성과 진화의 원리</strong>에서 유전적 변이가 자연선택·유전적 부동·지리적/생식적 격리를 거쳐 새로운 종과 지구 생물 다양성으로 꽃피우는 통합 생물학 서사를 완결했습니다.<br>
+      이 토대는 2022 진로 선택 <strong>「생물의 유전」</strong>(분자유전학·유전자 발현 조절·하디-바인베르크 집단유전학)과 대학 일반생물학으로 도약하는 가장 단단한 주춧돌입니다.
+    </div>
+  </article>
+</body>
+
+</html>

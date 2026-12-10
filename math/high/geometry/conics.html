@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 기하, 이차곡선, 포물선, 타원, 쌍곡선, 초점, 준선, 점근선, 접선의 방정식, 원뿔곡선, 이심률, 2022 개정 교육과정, iseohyun">
+  <meta keywords="기하, 이차곡선, 포물선, 타원, 쌍곡선, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>1. 이차곡선: 기하 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 진로 선택 과목 · 기하 · 1. 이차곡선</span>
+      <ul>
+        <li><strong>성취기준</strong>: <var>12기하01-01</var>(포물선) · <var>12기하01-02</var>(타원) · <var>12기하01-03</var>(쌍곡선) · <var>12기하01-04</var>(이차곡선과 직선의 위치 관계 및 접선의 방정식).</li>
+        <li><strong>2028 수능 범위 및 개편 핵심 포인트</strong>: 2028학년도 수능 수학은 〈대수〉·〈미적분Ⅰ〉·〈확률과 통계〉 공통 출제 체제로 개편되어 <strong>진로 선택 과목 〈기하〉는 수능 출제 범위에서 제외</strong>되었습니다. 그러나 이공계(기계·항공우주·물리·광학·전자·건축·컴퓨터그래픽스) 진학 시 고교 내신·대학별 수리논술·심층면접 및 대학 다변수 미적분학(극좌표·매개변수·이차곡면)·선형대수(이차형식)의 필수 관문입니다. 2022 개정에서는 복잡한 대수 계산 부담을 줄이고 <strong>자취의 기하적 정의, 판별식 중심의 접선 탐구, 실생활·공학 맥락</strong>을 강조합니다.</li>
+        <li><strong>선수 단원 연계</strong>: 중2 피타고라스 정리·삼각형의 성질 → 중3 이차방정식(판별식 \(D\))·이차함수(\(y=ax^2\)) → 고1 공통수학1 이차함수와 직선의 위치 관계 → 고1 공통수학2 도형의 방정식(두 점 사이의 거리, 점과 직선 사이의 거리, 원의 방정식, 평행이동·대칭이동).</li>
+      </ul>
+    </div>
+
+    <p>
+      고대 그리스의 수학자 아폴로니오스(Apollonius)는 맞꼭지로 이어진 원뿔을 평면으로 자를 때 나타나는 단면에서 <strong>원, 타원, 포물선, 쌍곡선</strong>이라는 네 가지 아름다운 곡선을 발견하고 이를 <strong>원뿔곡선(Conic Sections)</strong>이라 불렀습니다.
+      훗날 데카르트가 좌표평면을 발명하면서, 이 곡선들이 모두 두 변수 \(x, y\)에 대한 <strong>이차방정식</strong>
+      $$ Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0 \quad (A, B, C\text{ 중 적어도 하나는 } 0\text{이 아님}) $$
+      으로 표현된다는 사실이 밝혀져 오늘날 <strong>이차곡선</strong>이라 부릅니다.
+    </p>
+    <p>
+      이 단원의 가장 위대한 비밀은 단 하나입니다.
+      이차곡선 문제를 <strong>무작정 좌표와 연립방정식(대수)으로만 풀면 계산이 폭주하지만, '초점·준선과의 거리 조건(기하적 정의)'으로 되돌아가면 단 3줄 만에 풀린다</strong>는 사실입니다.
+      아래 로드맵을 먼저 눈에 익히고, 포물선·타원·쌍곡선 각각의 기하적 정의와 대수적 방정식이 어떻게 하나로 맞물리는지 탐구해 봅시다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 〈기하〉 1. 이차곡선 단원 전체 로드맵</caption>
+      <thead>
+        <tr>
+          <th>소단원</th>
+          <th>성취기준</th>
+          <th>기하적 자취 정의</th>
+          <th>표준형 방정식</th>
+          <th>핵심 해결 전략</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 포물선</strong></td>
+          <td><var>12기하01-01</var></td>
+          <td>한 초점 \(F\)와 준선 \(l\)까지의 거리가 같음<br>(\(\overline{PF} = \overline{PH}\))</td>
+          <td>\(y^2 = 4px\)<br>\(x^2 = 4py\)</td>
+          <td>초점 거리 \(\overline{PF}\)를 준선 수선 \(\overline{PH}\)로 즉시 치환</td>
+        </tr>
+        <tr>
+          <td><strong>2. 타원</strong></td>
+          <td><var>12기하01-02</var></td>
+          <td>두 초점 \(F, F'\)까지의 거리의 <strong>합</strong>이 일정<br>(\(\overline{PF} + \overline{PF'} = 2a\))</td>
+          <td>\(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\)</td>
+          <td>직각삼각형 \(c^2 = |a^2 - b^2|\), 둘레 \(4a\), 원의 축소(넓이 \(\pi ab\))</td>
+        </tr>
+        <tr>
+          <td><strong>3. 쌍곡선</strong></td>
+          <td><var>12기하01-03</var></td>
+          <td>두 초점 \(F, F'\)까지의 거리의 <strong>차</strong>가 일정<br>(\(\bigl|\overline{PF} - \overline{PF'}\bigr| = 2a\))</td>
+          <td>\(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = \pm 1\)</td>
+          <td>직각삼각형 \(c^2 = a^2 + b^2\), 점근선 \(y = \pm \frac{b}{a}x\)와 보조 직사각형</td>
+        </tr>
+        <tr>
+          <td><strong>4. 위치 관계·접선·통합</strong></td>
+          <td><var>12기하01-04</var></td>
+          <td>원뿔 절단면 &amp; 이심률 통합<br>(\(\overline{PF}/\overline{PH} = e\))</td>
+          <td>기울기 \(m\) 공식<br>위의 점 \((x_1, y_1)\) 치환</td>
+          <td>판별식 \(D=0\) vs \(A=0\) 비접선 함정 구분, 쪼개기 치환 공식</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1. 포물선 (Parabola) -->
+    <!-- ===================================================================== -->
+    <h1>포물선 (Parabola)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">성취기준 <var>12기하01-01</var> · 포물선의 뜻을 알고, 포물선의 방정식을 구할 수 있다</span>
+      <ul>
+        <li><strong>선수 연결</strong>: 중3·고1에서 배운 이차함수 \(y = ax^2\)의 그래프가 바로 축이 \(y\)축인 포물선입니다. 기하에서는 '함수식 \(y = ax^2\)'을 넘어 <strong>점(초점)과 직선(준선) 사이의 등거리 자취</strong>로 포물선을 재정의합니다.</li>
+        <li><strong>핵심 목표</strong>: ① \(\overline{PF} = \overline{PH}\)로 표준형 유도, ② \(y^2 = 4px\)와 \(x^2 = 4py\) 및 평행이동 자유 변환, ③ 초점 거리 문제를 준선으로 치환해 수식 없이 해결, ④ 광학 반사 성질 이해.</li>
+      </ul>
+    </div>
+
+    <h2>포물선의 자취 정의와 구성 요소</h2>
+
+    <div class="formula-box">
+      <strong>포물선의 기하적 정의 (자취)</strong>
+      평면 위의 한 정점 \(F\)와 점 \(F\)를 지나지 않는 한 정직선 \(l\)이 주어졌을 때, 점 \(F\)에 이르는 거리와 직선 \(l\)에 이르는 거리가 같은 점 \(P\) 전체의 집합을 <strong>포물선(Parabola)</strong>이라 한다.
+      $$ \overline{PF} = \overline{PH} \quad (\text{단, } H\text{는 점 } P\text{에서 직선 } l\text{에 내린 수선의 발}) $$
+      <ul>
+        <li><strong>초점 (Focus, \(F\))</strong>: 기준이 되는 한 정점.</li>
+        <li><strong>준선 (Directrix, \(l\))</strong>: 기준이 되는 한 정직선.</li>
+        <li><strong>축 (Axis, 대칭축)</strong>: 초점 \(F\)를 지나고 준선 \(l\)에 수직인 직선. 포물선은 축에 대하여 선대칭이다.</li>
+        <li><strong>꼭짓점 (Vertex, \(V\))</strong>: 포물선과 축의 교점. 초점 \(F\)에서 준선 \(l\)에 내린 수선의 발을 \(K\)라 할 때, <strong>꼭짓점 \(V\)는 선분 \(FK\)의 중점</strong>이다 (\(\overline{VF} = \overline{VK} = |p|\)).</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 360" width="680" height="360" role="img" aria-label="포물선의 초점과 준선 등거리 정의 시각화">
+        <rect x="0" y="0" width="680" height="360" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1f2937">포물선의 자취 정의: 초점 F까지의 거리 = 준선 l까지의 수직 거리 (PF = PH)</text>
+
+        <!-- Coordinate axes: Origin O=(210,195), p=40 -> directrix x=170, Focus F=(250,195) -->
+        <g stroke="#9ca3af" stroke-width="1.2">
+          <!-- x-axis (symmetry axis) -->
+          <line x1="60" y1="195" x2="395" y2="195" />
+          <polygon points="395,195 387,191 387,199" fill="#9ca3af" />
+          <!-- y-axis -->
+          <line x1="210" y1="345" x2="210" y2="42" />
+          <polygon points="210,42 206,50 214,50" fill="#9ca3af" />
+        </g>
+        <text x="400" y="199" font-size="13" font-style="italic" fill="#4b5563">x (축)</text>
+        <text x="216" y="52" font-size="13" font-style="italic" fill="#4b5563">y</text>
+
+        <!-- Directrix l: x = 170 -->
+        <line x1="170" y1="45" x2="170" y2="340" stroke="#c53030" stroke-width="2.2" stroke-dasharray="7,4" />
+        <text x="162" y="64" font-size="12" font-weight="700" text-anchor="end" fill="#c53030">준선 l</text>
+        <text x="162" y="80" font-size="12" text-anchor="end" fill="#c53030">x = -p</text>
+
+        <!-- Exact parabola y^2 = 4px (4p=160): endpoints (332.5, 55) & (332.5, 335), control (87.5, 195) -->
+        <path d="M 332.5 55 Q 87.5 195 332.5 335" fill="none" stroke="#2b6cb0" stroke-width="2.8" />
+        <text x="342" y="56" font-size="13" font-weight="700" fill="#1e4e8c">y² = 4px</text>
+        <text x="342" y="72" font-size="11.5" fill="#1e4e8c">(p &gt; 0)</text>
+
+        <!-- Distance brackets for p on both sides of origin -->
+        <g stroke="#6b7280" stroke-width="1.2">
+          <line x1="170" y1="205" x2="170" y2="219" />
+          <line x1="210" y1="205" x2="210" y2="219" />
+          <line x1="250" y1="205" x2="250" y2="219" />
+          <line x1="172" y1="213" x2="208" y2="213" />
+          <line x1="212" y1="213" x2="248" y2="213" />
+        </g>
+        <text x="190" y="231" font-size="12" font-weight="700" text-anchor="middle" fill="#4b5563">p</text>
+        <text x="230" y="231" font-size="12" font-weight="700" text-anchor="middle" fill="#4b5563">p</text>
+
+        <!-- General point P=(300, 75), H=(170, 75), F=(250, 195): PF = PH = 130px EXACT -->
+        <line x1="170" y1="75" x2="300" y2="75" stroke="#2f855a" stroke-width="2.2" />
+        <line x1="300" y1="75" x2="250" y2="195" stroke="#2f855a" stroke-width="2.2" />
+        <!-- Right angle mark at H(170, 75) -->
+        <polyline points="170,86 181,86 181,75" fill="none" stroke="#2f855a" stroke-width="1.5" />
+        <!-- Equal-length double tick marks on PH (midpoint 235,75) and PF (midpoint 275,135) -->
+        <line x1="232" y1="69" x2="232" y2="81" stroke="#2f855a" stroke-width="1.8" />
+        <line x1="238" y1="69" x2="238" y2="81" stroke="#2f855a" stroke-width="1.8" />
+        <line x1="269" y1="131" x2="280" y2="136" stroke="#2f855a" stroke-width="1.8" />
+        <line x1="272" y1="137" x2="283" y2="142" stroke="#2f855a" stroke-width="1.8" />
+
+        <!-- Vertical dashed drop from P to x-axis to illustrate x1 + p -->
+        <line x1="300" y1="75" x2="300" y2="195" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="300" y="211" font-size="11" text-anchor="middle" fill="#4b5563">x₁</text>
+        <text x="235" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#22543d">PH = x₁ + p</text>
+        <text x="295" y="145" font-size="12" font-weight="700" fill="#22543d">PF = PH</text>
+
+        <!-- Second point Q directly below F (latus rectum endpoint): Q=(250, 275), H_Q=(170, 275), QF=QH_Q=2p=80 -->
+        <line x1="170" y1="275" x2="250" y2="275" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3" />
+        <line x1="250" y1="195" x2="250" y2="275" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3" />
+        <polyline points="170,265 180,265 180,275" fill="none" stroke="#d97706" stroke-width="1.4" />
+        <circle cx="250" cy="275" r="4" fill="#d97706" />
+        <circle cx="170" cy="275" r="3.5" fill="#d97706" />
+        <text x="210" y="292" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">2p</text>
+        <text x="260" y="242" font-size="11" font-weight="700" fill="#b45309">2p</text>
+        <text x="260" y="282" font-size="11" fill="#b45309">Q(p, -2p)</text>
+
+        <!-- Key points -->
+        <circle cx="210" cy="195" r="4.2" fill="#1f2937" />
+        <text x="196" y="187" font-size="12" font-weight="700" fill="#1f2937">O</text>
+        <circle cx="250" cy="195" r="5" fill="#c53030" />
+        <text x="256" y="186" font-size="12" font-weight="700" fill="#c53030">F(p, 0)</text>
+        <circle cx="300" cy="75" r="5" fill="#2b6cb0" />
+        <text x="309" y="84" font-size="12" font-weight="700" fill="#1e4e8c">P(x₁, y₁)</text>
+        <circle cx="170" cy="75" r="4.2" fill="#2f855a" />
+        <text x="160" y="102" font-size="11" font-weight="700" text-anchor="end" fill="#22543d">H(-p, y₁)</text>
+
+        <!-- Right summary card -->
+        <rect x="435" y="50" width="228" height="278" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="451" y="76" font-size="13" font-weight="700" fill="#1e3a8a">핵심 기하 구조 요약</text>
+        <line x1="451" y1="85" x2="647" y2="85" stroke="#cbd5e1" stroke-width="1" />
+
+        <text x="451" y="109" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="#22543d">① 등거리 정의</tspan></text>
+        <text x="457" y="128" font-size="12" fill="#374151">PF = PH (모든 점 P에서 성립)</text>
+
+        <text x="451" y="156" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="#c53030">② 꼭짓점은 중점</tspan></text>
+        <text x="457" y="175" font-size="12" fill="#374151">초점(p,0)과 준선(x=-p)의</text>
+        <text x="457" y="192" font-size="12" fill="#374151">정중앙이 꼭짓점 O(0,0)</text>
+
+        <text x="451" y="220" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="#1e4e8c">③ 초점 거리 치환 공식</tspan></text>
+        <text x="457" y="239" font-size="12" fill="#374151">PF = PH = x₁ + p (p &gt; 0)</text>
+        <text x="457" y="256" font-size="11" fill="#6b7280">→ 근호 없이 1차식으로 직결!</text>
+
+        <text x="451" y="284" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="#b45309">④ 통경(초점 수직 현)</tspan></text>
+        <text x="457" y="303" font-size="12" fill="#374151">x = p일 때 |y| = 2|p|</text>
+        <text x="457" y="319" font-size="11" fill="#6b7280">→ 전체 통경 길이 = 4|p|</text>
+      </svg>
+      <div class="caption">포물선 \(y^2 = 4px\)의 초점 \(F(p,0)\)과 준선 \(x=-p\)의 등거리 성질. 임의의 점 \(P(x_1, y_1)\)에서 초점까지의 거리 \(\overline{PF}\)는 수선의 길이 \(\overline{PH} = x_1 + p\)와 정확히 같다.</div>
+    </div>
+
+    <h2>포물선의 표준형 유도: \(y^2 = 4px\) 와 \(x^2 = 4py\)</h2>
+
+    <div class="proof-box">
+      <strong>엄밀 유도 · 포물선 \(y^2 = 4px\) (\(p \neq 0\))</strong>
+      초점이 \(F(p, 0)\), 준선이 직선 \(l: x = -p\) (\(p \neq 0\))인 포물선 위의 임의의 점을 \(P(x, y)\)라 하고, 점 \(P\)에서 준선 \(l\)에 내린 수선의 발을 \(H(-p, y)\)라 하자.
+      <ol>
+        <li>포물선의 정의에 따라 \(\overline{PF} = \overline{PH}\)이므로 두 점 사이의 거리 공식으로 표현하면
+          $$ \sqrt{(x - p)^2 + y^2} = |x - (-p)| = |x + p| $$
+        </li>
+        <li>양변이 모두 음이 아닌 실수이므로 양변을 제곱하여 정리한다:
+          $$ (x - p)^2 + y^2 = (x + p)^2 $$
+          $$ x^2 - 2px + p^2 + y^2 = x^2 + 2px + p^2 $$
+          $$ \therefore\; y^2 = 4px $$
+        </li>
+        <li><strong>역방향 동치성 확인</strong>: 반대로 \(y^2 = 4px\)를 만족시키는 임의의 점 \(P(x, y)\)에 대하여 \((x - p)^2 + y^2 = (x - p)^2 + 4px = (x + p)^2\)이므로, 양변에 양의 제곱근을 씌우면 \(\sqrt{(x-p)^2 + y^2} = |x + p|\), 즉 \(\overline{PF} = \overline{PH}\)가 성립한다. 따라서 방정식 \(y^2 = 4px\)는 포물선 위의 점 전체와 정확히 일치한다. \(\blacksquare\)</li>
+      </ol>
+      <p>같은 방법으로 초점이 \(F(0, p)\), 준선이 \(y = -p\) (\(p \neq 0\))일 때 \(x\)와 \(y\)의 역할을 맞바꾸면 세로 포물선 <strong>\(x^2 = 4py\)</strong>가 유도된다.</p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>포물선의 두 가지 표준형과 \(p\)의 부호에 따른 개형 비교표</caption>
+      <thead>
+        <tr>
+          <th>표준형</th>
+          <th>초점 \(F\)</th>
+          <th>준선 \(l\)</th>
+          <th>꼭짓점</th>
+          <th>축(대칭축)</th>
+          <th>\(p\)의 부호에 따른 열림 방향</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(y^2 = 4px\)</strong><br>(\(p \neq 0\))</td>
+          <td>\((p,\; 0)\)</td>
+          <td>\(x = -p\)</td>
+          <td>\((0, 0)\)</td>
+          <td>\(x\)축 (\(y = 0\))</td>
+          <td>\(p &gt; 0\): 오른쪽으로 열림 (\(x \ge 0\))<br>\(p &lt; 0\): 왼쪽으로 열림 (\(x \le 0\))</td>
+        </tr>
+        <tr>
+          <td><strong>\(x^2 = 4py\)</strong><br>(\(p \neq 0\))</td>
+          <td>\((0,\; p)\)</td>
+          <td>\(y = -p\)</td>
+          <td>\((0, 0)\)</td>
+          <td>\(y\)축 (\(x = 0\))</td>
+          <td>\(p &gt; 0\): 위쪽으로 열림 (\(y \ge 0\), 아래로 볼록)<br>\(p &lt; 0\): 아래쪽으로 열림 (\(y \le 0\), 위로 볼록)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <strong>중3·고1 이차함수 \(y = ax^2\)와의 직결 연결</strong>: 우리가 익숙한 이차함수 \(y = ax^2\) (\(a \neq 0\))을 \(x^2\)에 대해 정리하면
+      $$ x^2 = \frac{1}{a}y = 4 \cdot \left(\frac{1}{4a}\right)y \quad \Longrightarrow \quad p = \frac{1}{4a} $$
+      입니다. 즉, \(|a|\)가 클수록 그래프 폭이 좁아졌던 이유는 <strong>초점 거리 \(|p| = \frac{1}{4|a|}\)가 짧아져 초점이 꼭짓점에 바짝 다가오기 때문</strong>입니다!
+      포물선은 언제나 <strong>초점을 감싸 안는 방향</strong>으로 휘어지며, \(|p|\)가 작을수록 날카롭게 오므라들고 \(|p|\)가 클수록 완만하게 펼쳐집니다.
+    </p>
+
+    <h2>포물선의 평행이동과 일반형</h2>
+
+    <div class="formula-box">
+      <strong>포물선의 평행이동 표준형</strong>
+      기본 포물선을 \(x\)축 방향으로 \(m\)만큼, \(y\)축 방향으로 \(n\)만큼 평행이동하면 모든 점(꼭짓점·초점·준선·축)이 동일하게 \((+m, +n)\)만큼 이동한다.
+      <ul>
+        <li><strong>가로형 \((y - n)^2 = 4p(x - m)\)</strong>: 꼭짓점 \((m, n)\), 초점 \((m + p,\; n)\), 준선 \(x = m - p\), 축 \(y = n\)</li>
+        <li><strong>세로형 \((x - m)^2 = 4p(y - n)\)</strong>: 꼭짓점 \((m, n)\), 초점 \((m,\; n + p)\), 준선 \(y = n - p\), 축 \(x = m\)</li>
+      </ul>
+      <p>이를 전개한 <strong>일반형</strong>은 \(y^2 + Ay + Bx + C = 0\) (\(B \neq 0\)) 또는 \(x^2 + Ax + By + C = 0\) (\(B \neq 0\)) 꼴이며, <strong>이차항이 하나뿐(\(x^2\)만 있거나 \(y^2\)만 있음)</strong>인 것이 포물선의 결정적 표식이다.</p>
+    </div>
+
+    <div class="warn-box">
+      <strong>포물선 방정식 3대 최다 실수 경보!</strong>
+      <ol>
+        <li><strong>\(4p\)의 계수 \(4\) 누락</strong>: \(y^2 = 8x\)의 초점을 \((8, 0)\)으로 적는 실수가 매우 흔하다. 반드시 <strong>일차항 계수를 \(4\)로 나눈 값</strong>이 \(p\)임을 확인하라(\(4p = 8 \Rightarrow p = 2\), 초점 \((2, 0)\))!</li>
+        <li><strong>\(x^2\)과 \(y^2\) 축 혼동</strong>: <strong>제곱이 붙지 않은 일차 변수 축</strong> 위에 초점이 놓인다! (\(y^2 = 4px\)는 일차 변수 \(x\)축 위에 초점, \(x^2 = 4py\)는 일차 변수 \(y\)축 위에 초점!)</li>
+        <li><strong>일반형 계수 묶기 실수</strong>: \((y - 2)^2 = 8x - 16\)에서 \(m = 16\)이 아니라 우변을 <strong>일차항 계수로 묶어</strong> \((y - 2)^2 = 4 \cdot 2 \cdot (x - 2)\)로 만든 뒤 \(m = 2\)를 읽어야 한다.</li>
+      </ol>
+    </div>
+
+    <h2>기하적 정의로 길이·둘레·최솟값 문제를 수식 없이 푸는 핵심 기법</h2>
+    <p>
+      기하 시험에서 포물선 킬러 문항의 90%는 방정식을 세워 좌표를 구하는 문제가 아닙니다.
+      <strong>"초점 \(F\)와 연결된 선분이 보이면, 고민하지 말고 즉시 준선 \(l\)에 수선의 발 \(H\)를 내려 \(\overline{PF} = \overline{PH}\)로 바꿔 치기"</strong>하는 것이 핵심 기법입니다.
+      이 치환 한 번으로 두 점 사이의 복잡한 제곱근 거리가 단순한 가로(또는 세로) 좌표 차로 증발합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>수식 없이 3초 만에 뚫는 포물선 기하 치환 4대 패턴 (\(y^2 = 4px,\; p &gt; 0\) 기준)</strong>
+      <ol>
+        <li><strong>초점 거리 공식</strong>: 포물선 위의 점 \(P(x_1, y_1)\)에 대하여 \(\overline{PF} = \overline{PH} = x_1 + p\). (일반적으로 \(\overline{PF} = |x_1 - x_{\text{준선}}|\))</li>
+        <li><strong>초점을 지나는 현(초점현)의 길이</strong>: 초점 \(F\)를 지나는 직선이 포물선과 두 점 \(A(x_1, y_1), B(x_2, y_2)\)에서 만날 때,
+          $$ \overline{AB} = \overline{AF} + \overline{BF} = (x_1 + p) + (x_2 + p) = x_1 + x_2 + 2p $$
+          (심화 성질: \(\dfrac{1}{\overline{AF}} + \dfrac{1}{\overline{BF}} = \dfrac{1}{p}\), 또한 \(x_1 x_2 = p^2,\; y_1 y_2 = -4p^2\)가 항상 성립!)
+        </li>
+        <li><strong>꺾인 선분의 최솟값 (\(\overline{PF} + \overline{PA}\))</strong>: 포물선 내부 정점 \(A(x_0, y_0)\)와 포물선 위 동점 \(P\)에 대해
+          $$ \overline{PF} + \overline{PA} = \overline{PH} + \overline{PA} \ge \overline{AH_A} = x_0 + p $$
+          (등호는 \(A, P, H\)가 일직선, 즉 \(P\)가 점 \(A\)에서 준선에 내린 수선과 포물선의 교점일 때 성립!)
+        </li>
+        <li><strong>삼각형 세 꼭짓점과 무게중심</strong>: 포물선 위의 세 점 \(A, B, C\)의 무게중심 \(G(x_G, y_G)\)에 대하여
+          $$ \overline{AF} + \overline{BF} + \overline{CF} = (x_1 + x_2 + x_3) + 3p = 3x_G + 3p $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 준선 치환으로 초점현 길이와 꺾인 선분 최솟값 단번에 구하기</strong>
+      <p>포물선 \(y^2 = 12x\)의 초점을 \(F\)라 할 때, 다음 두 물음에 답하시오.</p>
+      <p>(1) 초점 \(F\)를 지나는 직선이 포물선과 만나는 두 점 \(A, B\)의 중점 \(M\)의 \(x\)좌표가 \(5\)일 때, 선분 \(AB\)의 길이를 구하시오.<br>
+      (2) 정점 \(A(7, 4)\)와 포물선 위의 동점 \(P\)에 대하여 \(\overline{PF} + \overline{PA}\)의 최솟값과 그때의 점 \(P\)의 좌표를 구하시오.</p>
+      <ol>
+        <li><strong>기초 정보 추출</strong>: \(4p = 12 \implies p = 3\). 따라서 초점은 \(F(3, 0)\), 준선은 \(l: x = -3\)이다.</li>
+        <li><strong>(1) 풀이 (초점현 길이)</strong>: 두 점 \(A(x_1, y_1), B(x_2, y_2)\)의 중점 \(x\)좌표가 \(\frac{x_1 + x_2}{2} = 5\)이므로 \(x_1 + x_2 = 10\).
+          정의 \(\overline{AF} = x_1 + 3\), \(\overline{BF} = x_2 + 3\)을 곧바로 더하면 직선의 기울기를 전혀 구하지 않고도
+          $$ \overline{AB} = \overline{AF} + \overline{BF} = (x_1 + x_2) + 2p = 10 + 6 = \mathbf{16} $$
+        </li>
+        <li><strong>(2) 풀이 (꺾인 선분 최솟값)</strong>: 점 \(P\)에서 준선 \(x = -3\)에 내린 수선의 발을 \(H\)라 하면 \(\overline{PF} = \overline{PH}\)이므로
+          $$ \overline{PF} + \overline{PA} = \overline{PH} + \overline{PA} $$
+          이 합의 최솟값은 점 \(A(7, 4)\)에서 준선 \(x = -3\)까지 곧장 수선을 내린 거리이므로
+          $$ \text{최솟값} = 7 - (-3) = \mathbf{10} $$
+          등호가 성립할 때 점 \(P\)의 \(y\)좌표는 \(A\)와 같은 \(y = 4\)이고, \(y^2 = 12x\)에 대입하면 \(16 = 12x \implies x = \frac{4}{3}\). 따라서 \(P\left(\mathbf{\frac{4}{3},\; 4}\right)\)이다.
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 일반형의 표준형 변환과 평행이동 포물선 해석</strong>
+      <p>포물선 \(y^2 - 4y - 8x + 20 = 0\)의 꼭짓점, 초점의 좌표, 준선의 방정식을 구하고, 이 포물선 위의 점 \(P(5, y_1)\)에서 초점까지의 거리를 구하시오.</p>
+      <ol>
+        <li><strong>완전제곱식으로 표준형 복원</strong>: \(y\)항은 좌변에, \(x\)항과 상수는 우변으로 이항한다.
+          $$ y^2 - 4y = 8x - 20 \implies (y - 2)^2 - 4 = 8x - 20 \implies (y - 2)^2 = 8x - 16 = 4 \cdot 2 \cdot (x - 2) $$
+        </li>
+        <li><strong>평행이동 해석</strong>: 기본 포물선 \(y^2 = 8x\) (\(p = 2\))를 \(x\)축으로 \(+2\), \(y\)축으로 \(+2\)만큼 평행이동한 도형이다.
+          <ul>
+            <li>꼭짓점: \((0, 0) \to \mathbf{(2, 2)}\)</li>
+            <li>초점: \((2, 0) \to \mathbf{(4, 2)}\)</li>
+            <li>준선: \(x = -2 \to \mathbf{x = 0}\) (\(y\)축 그 자체!)</li>
+          </ul>
+        </li>
+        <li><strong>정의로 거리 1초 계산</strong>: 점 \(P(5, y_1)\)에서 초점까지의 거리는 준선 \(x = 0\)까지의 수직 거리와 같으므로 \(y_1\)을 구할 필요도 없이
+          $$ \overline{PF} = \overline{PH} = |5 - 0| = \mathbf{5} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>포물선의 광학 반사 성질 — 파라볼라 안테나와 자동차 헤드라이트</h2>
+    <p>
+      일상과 첨단 공학에서 포물선이 가장 널리 쓰이는 이유는 바로 <strong>광학 반사 성질(Optical Reflection Property)</strong> 때문입니다.
+      <strong>포물선의 대칭축에 평행하게 입사한 모든 빛·전파·음파는 포물선 면에서 반사된 뒤 예외 없이 단 하나의 점, 초점 \(F\)로 모입니다.</strong>
+      반대로 빛의 경로 가역성에 따라, <strong>초점 \(F\)에 전구를 설치하면 포물선 반사경에 부딪힌 빛은 모두 축에 평행한 강력한 직진 광선</strong>으로 뻗어 나갑니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>기하 증명 · 포물선에서 입사각 \(=\) 반사각 (이등변삼각형 정리)</strong>
+      포물선 \(y^2 = 4px\) (\(p &gt; 0\)) 위의 한 점 \(P(x_1, y_1)\) (\(y_1 &gt; 0\))에서의 접선 \(t\)가 \(x\)축과 만나는 점을 \(T\)라 하자.
+      <ol>
+        <li>4단원에서 유도할 접선의 공식 \(y_1 y = 2p(x + x_1)\)에 \(y = 0\)을 대입하면 \(x = -x_1\)이므로 <strong>\(T(-x_1, 0)\)</strong>이다.</li>
+        <li>초점 \(F(p, 0)\)과 점 \(T(-x_1, 0)\) 사이의 거리는 \(\overline{FT} = p - (-x_1) = x_1 + p\)이다.</li>
+        <li>그런데 포물선의 정의에 따라 \(\overline{PF} = \overline{PH} = x_1 + p\)이므로 <strong>\(\overline{FT} = \overline{PF}\)</strong>이다!</li>
+        <li>즉 \(\triangle PFT\)는 이등변삼각형이므로 두 밑각이 같다: \(\angle FPT = \angle FTP\).</li>
+        <li>점 \(P\)로 축(\(x\)축)과 평행하게 들어오는 광선 \(R\)이 접선 \(t\)와 이루는 예각은 동위각·맞꼭지각에 의해 \(\angle FTP\)와 같다. 따라서 <strong>광선 \(R\)과 접선이 이루는 각 \(=\) 선분 \(PF\)와 접선이 이루는 각</strong>이며, 법선(접선에 수직)을 기준으로 <strong>입사각 \(=\) 반사각</strong>이 완벽히 성립한다. \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 350" width="680" height="350" role="img" aria-label="포물선의 광학 반사 성질: 평행 입사광의 초점 집속 및 파라볼라 안테나와 헤드라이트 원리">
+        <defs>
+          <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L8,4 L0,7 Z" fill="#d97706" />
+          </marker>
+          <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L8,4 L0,7 Z" fill="#2b6cb0" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="680" height="350" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1f2937">포물선의 광학 반사 성질: 축에 평행한 광선 ⇄ 초점 F (입사각 θ = 반사각 θ)</text>
+
+        <!-- Axis: Vertex O=(130, 185), p=45 -> Focus F=(175, 185), 4p=180 -->
+        <line x1="30" y1="185" x2="418" y2="185" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="6,4" />
+        <text x="392" y="202" font-size="11" fill="#6b7280">대칭축</text>
+
+        <!-- Parabolic mirror backing + mirror curve: M 231.25 50 Q 28.75 185 231.25 320 -->
+        <path d="M 225 50 Q 22 185 225 320" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round" />
+        <path d="M 231.25 50 Q 28.75 185 231.25 320" fill="none" stroke="#1e40af" stroke-width="3" />
+
+        <!-- Tangent line at P1=(210, 65) passing through T=(50, 185) and (250, 35) -->
+        <line x1="42" y1="191" x2="254" y2="32" stroke="#2f855a" stroke-width="1.8" stroke-dasharray="5,3" />
+        <text x="256" y="42" font-size="11" font-weight="700" fill="#22543d">접선 t</text>
+
+        <!-- Normal line at P1=(210, 65), slope +4/3: (192, 41) to (258, 129) -->
+        <line x1="194" y1="44" x2="254" y2="124" stroke="#6b46c1" stroke-width="1.4" stroke-dasharray="3,3" />
+        <text x="257" y="130" font-size="11" fill="#553c9a">법선</text>
+
+        <!-- Incoming parallel rays (amber) & Reflected converging rays (blue) -->
+        <!-- Ray 1: P1=(210, 65) -->
+        <line x1="405" y1="65" x2="217" y2="65" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrowAmber)" />
+        <line x1="210" y1="65" x2="178" y2="177" stroke="#2b6cb0" stroke-width="2.2" marker-end="url(#arrowBlue)" />
+
+        <!-- Ray 2: P2=(150, 125) -->
+        <line x1="405" y1="125" x2="157" y2="125" stroke="#d97706" stroke-width="2" marker-end="url(#arrowAmber)" />
+        <line x1="150" y1="125" x2="171" y2="177" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+        <!-- Ray 3: P3=(175, 275) -->
+        <line x1="405" y1="275" x2="182" y2="275" stroke="#d97706" stroke-width="2" marker-end="url(#arrowAmber)" />
+        <line x1="175" y1="275" x2="175" y2="193" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+        <!-- Isosceles highlight segment T(50,185) to F(175,185) -->
+        <line x1="50" y1="185" x2="175" y2="185" stroke="#2f855a" stroke-width="2.2" />
+        <circle cx="50" cy="185" r="3.8" fill="#2f855a" />
+        <text x="46" y="206" font-size="11" font-weight="700" text-anchor="middle" fill="#22543d">T(-x₁,0)</text>
+        <text x="112" y="177" font-size="11" font-weight="700" text-anchor="middle" fill="#22543d">FT = x₁+p</text>
+
+        <!-- Equal angle labels near P1 -->
+        <text x="234" y="81" font-size="11" font-weight="700" fill="#b45309">θ</text>
+        <text x="212" y="100" font-size="11" font-weight="700" fill="#1e4e8c">θ</text>
+        <text x="352" y="57" font-size="11" font-weight="700" fill="#b45309">평행 입사광</text>
+
+        <!-- Points P1, O, F -->
+        <circle cx="210" cy="65" r="4.5" fill="#1e40af" />
+        <text x="200" y="55" font-size="12" font-weight="700" fill="#1e40af">P₁</text>
+        <circle cx="130" cy="185" r="3.8" fill="#1f2937" />
+        <text x="121" y="202" font-size="11" font-weight="700" fill="#1f2937">O</text>
+        <circle cx="175" cy="185" r="5.5" fill="#c53030" />
+        <text x="190" y="178" font-size="12" font-weight="700" fill="#c53030">초점 F</text>
+
+        <!-- Right application cards -->
+        <rect x="435" y="48" width="228" height="92" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="450" y="71" font-size="12.5" font-weight="700" fill="#1e40af">① 수신: 평행 입사 → 초점 집속</text>
+        <text x="450" y="92" font-size="11.5" fill="#1f2937">• 파라볼라 위성 안테나 (초점에 수신기)</text>
+        <text x="450" y="110" font-size="11.5" fill="#1f2937">• 전파망원경 · 태양열 조리기</text>
+        <text x="450" y="128" font-size="11" fill="#4b5563">멀리서 온 평행 신호를 한 점에 증폭!</text>
+
+        <rect x="435" y="152" width="228" height="92" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3" />
+        <text x="450" y="175" font-size="12.5" font-weight="700" fill="#b45309">② 송신: 초점 광원 → 평행 직진</text>
+        <text x="450" y="196" font-size="11.5" fill="#1f2937">• 자동차 헤드라이트 반사경</text>
+        <text x="450" y="214" font-size="11.5" fill="#1f2937">• 손전등 · 탐조등 · 등대</text>
+        <text x="450" y="232" font-size="11" fill="#4b5563">초점의 빛을 퍼짐 없이 멀리 직진 발사!</text>
+
+        <rect x="435" y="256" width="228" height="72" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3" />
+        <text x="450" y="278" font-size="12" font-weight="700" fill="#166534">기하적 증명 핵심</text>
+        <text x="450" y="298" font-size="11.5" fill="#1f2937">△P₁FT는 FT = P₁F = x₁ + p 인</text>
+        <text x="450" y="316" font-size="11.5" fill="#1f2937">이등변삼각형 ⇒ 입사각 = 반사각</text>
+      </svg>
+      <div class="caption">포물선의 광학 반사 원리. 축에 평행하게 입사한 모든 광선은 반사 후 초점 \(F\)로 집속되며, \(\triangle P_1 FT\)가 이등변삼각형(\(\overline{FT} = \overline{P_1 F}\))이므로 입사각과 반사각이 정확히 같다.</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 포물선의 자취 정의, 준선 치환 습관화, 중등 이차함수와의 연결</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "중학교 때부터 배운 이차함수 \(y = x^2\)의 그래프는 '포물선'이라고 불렸습니다. 그런데 공을 던진 궤적 말고, <strong>자(직선)와 점(못) 하나만 가지고 순수 기하학적으로</strong> 이 곡선을 그릴 수 있을까요? 또 위성 안테나 접시 앞 중앙에 툭 튀어나온 수신기 막대는 도대체 어느 정확한 위치에 달려 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"\(y^2 = 8x\)의 초점을 \((8, 0)\)이나 \((4, 0)\)으로 적는 \(4p\) 실수"</em> → 식을 보자마자 <strong>"일차항 계수를 무조건 \(4 \times (\phantom{p})\)로 쪼개 괄호 안 숫자에 동그라미 치기"</strong>를 첫 주 습관으로 고정하세요. ② <em>"길이·둘레 문제를 만나면 \(P(x, \sqrt{4px})\)로 놓고 루트 거리 공식을 전개하다가 계산에 파묻힘"</em> → 칠판 상단에 빨간 분필로 <strong>"포물선 문제에서 초점 \(F\)로 선이 그어졌는데 준선 \(l\)이 안 그려져 있으면 무조건 준선부터 그려라!"</strong>라는 원칙을 박아 두고, 수선의 발 \(H\)를 내리는 동작을 기계적으로 훈련하세요. ③ <em>"\(y^2 = 4px\)를 함수라고 착각함"</em> → \(x &gt; 0\) 하나에 \(y\)값이 \(\pm 2\sqrt{px}\)로 2개 대응하므로 \(x\)에 대한 함수가 아닌 '도형의 방정식(음함수)'임을 짚어 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 수업 도입 5분은 <strong>종이접기 활동(Origami Parabola)</strong>이 압도적입니다. 직사각형 종이 아래쪽 변을 준선 \(l\), 종이 안쪽 한 점을 초점 \(F\)로 찍고, 아래쪽 변의 여러 지점이 점 \(F\)와 정확히 겹치도록 반복해 접으면 접힌 선(접선)들의 포락선이 눈앞에 완벽한 포물선을 그려 냅니다! 이 한 번의 체험으로 <strong>'접선이 선분 \(FH\)의 수직이등분선 \(\implies \overline{PF} = \overline{PH}\)'</strong>와 광학 반사 성질까지 한꺼번에 체화됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3·고1 이차함수 \(y = ax^2\)(\(p = \frac{1}{4a}\)) · 고1 도형의 평행이동 ↔ <strong>[기하 포물선]</strong> ↔ 4절 접선(\(y_1 y = 2p(x+x_1)\)) ↔ 물리학 포물체 운동·광학 반사경·미적분 매개변수 곡선(\(x = pt^2, y = 2pt\)).</li>
+        <li><strong>수업·평가 주의점</strong>: 성취기준 <var>12기하01-01</var>은 단순 표준형 암기가 아니라 <strong>정의로부터 방정식을 유도하고 거꾸로 방정식에서 초점·준선을 읽어 기하 문제를 해결하는 역량</strong>을 평가합니다. 시험에 평행이동된 일반형이나 축이 \(y\)축인 세로 포물선(\(x^2 = 4py\))이 나올 때 준선을 \(x = -p\)로 기계적으로 긋는 실수가 잦으므로, 가로형·세로형을 반드시 섞어 연습시키세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 타원 (Ellipse) -->
+    <!-- ===================================================================== -->
+    <h1>타원 (Ellipse)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">성취기준 <var>12기하01-02</var> · 타원의 뜻을 알고, 타원의 방정식을 구할 수 있다</span>
+      <ul>
+        <li><strong>선수 연결</strong>: 고1 공통수학2에서 배운 <strong>원(\(x^2 + y^2 = r^2\))</strong>은 한 정점(중심)에서의 거리가 일정한 자취입니다. 중심 하나를 두 개의 초점 \(F, F'\)으로 양옆으로 찢어 놓으면 곧바로 <strong>타원</strong>이 탄생합니다!</li>
+        <li><strong>핵심 목표</strong>: ① \(\overline{PF} + \overline{PF'} = 2a\) 자취 정의와 직각삼각형 \(a^2 = b^2 + c^2\), ② 가로 타원(\(a &gt; b\)) vs 세로 타원(\(b &gt; a\)) 구분, ③ 원의 한 축 축소·확대 관점과 넓이 \(\pi ab\), ④ 평행이동 및 속삭이는 회랑·신장결석 쇄석기 반사 성질.</li>
+      </ul>
+    </div>
+
+    <h2>타원의 자취 정의와 장축·단축·꼭짓점·초점</h2>
+
+    <div class="formula-box">
+      <strong>타원의 기하적 정의 (자취)</strong>
+      평면 위의 서로 다른 두 정점 \(F, F'\)으로부터의 <strong>거리의 합이 일정한 값(\(2a\), 단 \(2a &gt; \overline{FF'}\))</strong>인 점 \(P\) 전체의 집합을 <strong>타원(Ellipse)</strong>이라 한다.
+      $$ \overline{PF} + \overline{PF'} = 2a \qquad (\text{단, } 2a &gt; \overline{FF'} = 2c) $$
+      <ul>
+        <li><strong>두 초점 (Foci, \(F, F'\))</strong>: 기준이 되는 두 정점. (실 양 끝을 두 압정 \(F, F'\)에 고정하고 연필로 팽팽히 당겨 그리면 실의 길이가 곧 \(2a\)!)</li>
+        <li><strong>중심 (Center)</strong>: 선분 \(FF'\)의 중점. 타원은 중심에 대해 점대칭이며, 두 축에 대해 선대칭이다.</li>
+        <li><strong>꼭짓점 (Vertices, \(A, A', B, B'\))</strong>: 타원과 직선 \(FF'\)의 교점 \(A, A'\), 그리고 선분 \(FF'\)의 수직이등분선과 타원의 교점 \(B, B'\)의 총 4개 점.</li>
+        <li><strong>장축 (Major Axis)과 단축 (Minor Axis)</strong>: 초점이 놓인 긴 선분 \(AA'\)이 <strong>장축(길이 \(2a\))</strong>, 이에 수직인 짧은 선분 \(BB'\)이 <strong>단축(길이 \(2b\))</strong>이다.</li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>삼각부등식 조건 \(2a &gt; \overline{FF'}\)의 의미</strong>: \(\triangle PFF'\)에서 두 변의 길이의 합은 나머지 한 변보다 커야 하므로 반드시 \(2a &gt; 2c\) 즉 <strong>\(a &gt; c\)</strong>여야 합니다.
+      만약 \(2a = \overline{FF'}\)이면 점 \(P\)는 선분 \(FF'\) 위의 점들(선분으로 퇴화)만 되고, \(2a &lt; \overline{FF'}\)이면 만족하는 점이 하나도 없습니다(공집합).
+      또한 단축의 끝점 \(B(0, b)\)는 두 초점으로부터 같은 거리에 있으므로 \(\overline{BF} = \overline{BF'} = a\)가 되고, 직각삼각형 \(\triangle OBF\)에 피타고라스 정리를 적용하면 타원의 가장 중요한 황금 등식
+      $$ a^2 = b^2 + c^2 \quad \Longleftrightarrow \quad c^2 = a^2 - b^2 $$
+      이 수식 암기 없이 눈앞에서 즉시 증명됩니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 360" width="680" height="360" role="img" aria-label="타원의 두 초점 거리 합 정의와 직각삼각형 a, b, c 관계">
+        <rect x="0" y="0" width="680" height="360" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1f2937">타원의 정의(PF + PF' = 2a)와 초점 직각삼각형 △OBF (a² = b² + c²)</text>
+
+        <!-- Axes: Center O=(250, 190), a=175, b=105, c=140 (exact 3-4-5 x35) -->
+        <g stroke="#9ca3af" stroke-width="1.2">
+          <line x1="42" y1="190" x2="452" y2="190" />
+          <polygon points="452,190 444,186 444,194" fill="#9ca3af" />
+          <line x1="250" y1="335" x2="250" y2="48" />
+          <polygon points="250,48 246,56 254,56" fill="#9ca3af" />
+        </g>
+        <text x="456" y="194" font-size="13" font-style="italic" fill="#4b5563">x</text>
+        <text x="257" y="56" font-size="13" font-style="italic" fill="#4b5563">y</text>
+
+        <!-- Shaded right triangle OBF: O(250,190), B(250,85), F(390,190) -->
+        <polygon points="250,190 250,85 390,190" fill="rgba(47,133,90,0.14)" stroke="#2f855a" stroke-width="2.2" />
+        <polyline points="250,176 264,176 264,190" fill="none" stroke="#2f855a" stroke-width="1.5" />
+
+        <!-- Ellipse rx=175, ry=105 centered at (250, 190) -->
+        <ellipse cx="250" cy="190" rx="175" ry="105" fill="none" stroke="#2b6cb0" stroke-width="2.8" />
+
+        <!-- Point P(145, 106) -> PF'=91, PF=259, sum=350=2a EXACT -->
+        <line x1="145" y1="106" x2="110" y2="190" stroke="#c53030" stroke-width="2.2" />
+        <line x1="145" y1="106" x2="390" y2="190" stroke="#d97706" stroke-width="2.2" />
+
+        <!-- Labels on triangle OBF -->
+        <text x="239" y="142" font-size="13" font-weight="700" text-anchor="end" fill="#22543d">b</text>
+        <text x="320" y="207" font-size="13" font-weight="700" text-anchor="middle" fill="#22543d">c</text>
+        <text x="334" y="131" font-size="13" font-weight="700" fill="#22543d">a (BF = a)</text>
+
+        <!-- Labels on PF' and PF -->
+        <text x="115" y="147" font-size="12" font-weight="700" text-anchor="end" fill="#c53030">PF'</text>
+        <text x="206" y="143" font-size="12" font-weight="700" fill="#b45309">PF</text>
+
+        <!-- Major axis length indicator below -->
+        <line x1="75" y1="316" x2="425" y2="316" stroke="#2b6cb0" stroke-width="1.4" />
+        <line x1="75" y1="310" x2="75" y2="322" stroke="#2b6cb0" stroke-width="1.4" />
+        <line x1="425" y1="310" x2="425" y2="322" stroke="#2b6cb0" stroke-width="1.4" />
+        <rect x="200" y="306" width="100" height="20" fill="#ffffff" />
+        <text x="250" y="321" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4e8c">장축 길이 = 2a</text>
+
+        <!-- Key points -->
+        <circle cx="250" cy="190" r="3.5" fill="#1f2937" />
+        <text x="238" y="206" font-size="12" font-weight="700" fill="#1f2937">O</text>
+
+        <!-- Foci F'(-c,0) & F(c,0) -->
+        <circle cx="110" cy="190" r="5" fill="#c53030" />
+        <text x="110" y="212" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">F'(-c, 0)</text>
+        <circle cx="390" cy="190" r="5" fill="#c53030" />
+        <text x="387" y="212" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">F(c, 0)</text>
+
+        <!-- Vertices -->
+        <circle cx="75" cy="190" r="4" fill="#2b6cb0" />
+        <text x="68" y="182" font-size="11" font-weight="700" text-anchor="end" fill="#1e4e8c">A'(-a,0)</text>
+        <circle cx="425" cy="190" r="4" fill="#2b6cb0" />
+        <text x="431" y="182" font-size="11" font-weight="700" fill="#1e4e8c">A(a,0)</text>
+        <circle cx="250" cy="85" r="4.5" fill="#2f855a" />
+        <text x="250" y="74" font-size="11.5" font-weight="700" text-anchor="middle" fill="#22543d">B(0, b)</text>
+        <circle cx="250" cy="295" r="4" fill="#2b6cb0" />
+        <text x="260" y="303" font-size="11" font-weight="700" fill="#1e4e8c">B'(0, -b)</text>
+
+        <!-- Point P -->
+        <circle cx="145" cy="106" r="5" fill="#1e40af" />
+        <text x="140" y="95" font-size="12" font-weight="700" text-anchor="end" fill="#1e40af">P(x, y)</text>
+
+        <!-- Right summary card -->
+        <rect x="478" y="50" width="188" height="278" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="492" y="76" font-size="13" font-weight="700" fill="#1e3a8a">타원 핵심 구조</text>
+        <line x1="492" y1="85" x2="652" y2="85" stroke="#cbd5e1" stroke-width="1" />
+
+        <text x="492" y="109" font-size="12" font-weight="700" fill="#c53030">① 거리의 합 일정</text>
+        <text x="496" y="128" font-size="12" fill="#374151">PF + PF' = 2a</text>
+        <text x="496" y="145" font-size="11" fill="#6b7280">(단, 2a &gt; 2c ⇔ a &gt; c)</text>
+
+        <text x="492" y="175" font-size="12" font-weight="700" fill="#22543d">② 직각삼각형 △OBF</text>
+        <text x="496" y="194" font-size="12" fill="#374151">빗변 BF = a (최대!)</text>
+        <text x="496" y="213" font-size="12" font-weight="700" fill="#22543d">c² = a² - b²</text>
+        <text x="496" y="230" font-size="11" fill="#6b7280">방정식(+) → 초점(-)</text>
+
+        <text x="492" y="260" font-size="12" font-weight="700" fill="#1e4e8c">③ 축과 넓이</text>
+        <text x="496" y="279" font-size="11.5" fill="#374151">장축 = 2a, 단축 = 2b</text>
+        <text x="496" y="297" font-size="11.5" fill="#374151">넓이 S = πab</text>
+        <text x="496" y="314" font-size="11" fill="#6b7280">(반지름 a 원의 b/a배)</text>
+      </svg>
+      <div class="caption">타원 \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\) (\(a &gt; b &gt; 0\))의 기하적 구조. 단축 끝점 \(B\)와 초점 \(F\)를 이으면 빗변이 장축 반길이 \(a\)인 직각삼각형 \(\triangle OBF\)가 만들어져 \(c^2 = a^2 - b^2\)이 즉시 보인다.</div>
+    </div>
+
+    <h2>타원의 표준형 유도: 가로 타원(\(a &gt; b\)) vs 세로 타원(\(b &gt; a\))</h2>
+
+    <div class="proof-box">
+      <strong>엄밀 유도 · 타원의 표준형 \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\) (\(a &gt; b &gt; 0\))</strong>
+      두 초점이 \(F(c, 0), F'(-c, 0)\) (\(c &gt; 0\))이고 거리의 합이 \(2a\) (\(a &gt; c &gt; 0\))인 타원 위의 점 \(P(x, y)\)에 대하여:
+      <ol>
+        <li>정의식: \(\sqrt{(x - c)^2 + y^2} + \sqrt{(x + c)^2 + y^2} = 2a\).</li>
+        <li>첫째 근호를 우변으로 이항하고 양변을 제곱한다:
+          $$ (x + c)^2 + y^2 = \left(2a - \sqrt{(x - c)^2 + y^2}\right)^2 $$
+          $$ x^2 + 2cx + c^2 + y^2 = 4a^2 - 4a\sqrt{(x - c)^2 + y^2} + x^2 - 2cx + c^2 + y^2 $$
+          동류항을 소거하고 \(4\)로 나누면
+          $$ a\sqrt{(x - c)^2 + y^2} = a^2 - cx $$
+        </li>
+        <li>양변을 한 번 더 제곱하여 정리한다:
+          $$ a^2(x^2 - 2cx + c^2 + y^2) = a^4 - 2a^2 cx + c^2 x^2 $$
+          $$ (a^2 - c^2)x^2 + a^2 y^2 = a^2(a^2 - c^2) $$
+        </li>
+        <li>\(a &gt; c &gt; 0\)이므로 \(a^2 - c^2 &gt; 0\)이다. <strong>\(b^2 = a^2 - c^2\) (\(b &gt; 0\))</strong>으로 치환하고 양변을 \(a^2 b^2\)으로 나누면
+          $$ \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 $$
+          이 얻어진다. (역으로 이 방정식을 만족시키는 점은 \(|x| \le a\)이므로 \(a^2 - cx \ge a^2 - ca &gt; 0\)이 되어 모든 제곱 단계가 동치로 역추적된다.) \(\blacksquare\)
+        </li>
+      </ol>
+      <p>초점이 \(y\)축 위 \(F(0, c), F'(0, -c)\)이고 거리의 합이 \(2b\) (\(b &gt; c &gt; 0\))인 경우에는 \(a^2 = b^2 - c^2\)으로 치환되어 <strong>똑같은 꼴 \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\) (단, \(b &gt; a &gt; 0\))</strong>이 얻어진다.</p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>가로 타원(\(a &gt; b\)) vs 세로 타원(\(b &gt; a\)) 완벽 대조표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>가로로 긴 타원 (\(a &gt; b &gt; 0\))</th>
+          <th>세로로 긴 타원 (\(b &gt; a &gt; 0\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>표준형</strong></td>
+          <td>\(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\) (\(x^2\) 분모가 더 큼)</td>
+          <td>\(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\) (\(y^2\) 분모가 더 큼)</td>
+        </tr>
+        <tr>
+          <td><strong>초점 관계식</strong></td>
+          <td>\(c^2 = a^2 - b^2 \implies c = \sqrt{a^2 - b^2}\)</td>
+          <td>\(c^2 = b^2 - a^2 \implies c = \sqrt{b^2 - a^2}\)</td>
+        </tr>
+        <tr>
+          <td><strong>초점의 좌표</strong></td>
+          <td>\(F(c, 0),\; F'(-c, 0)\) (\(x\)축 위)</td>
+          <td>\(F(0, c),\; F'(0, -c)\) (\(y\)축 위)</td>
+        </tr>
+        <tr>
+          <td><strong>거리의 합 (장축)</strong></td>
+          <td>\(2a\) (꼭짓점 \((\pm a, 0)\))</td>
+          <td>\(2b\) (꼭짓점 \((0, \pm b)\))</td>
+        </tr>
+        <tr>
+          <td><strong>단축의 길이</strong></td>
+          <td>\(2b\) (꼭짓점 \((0, \pm b)\))</td>
+          <td>\(2a\) (꼭짓점 \((\pm a, 0)\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>세로 타원 함정 경보! · "무조건 \(c^2 = a^2 - b^2\)이 아니다!"</strong>
+      타원 \(\dfrac{x^2}{9} + \dfrac{y^2}{25} = 1\)에서 \(x^2\) 아래 숫자를 무의식중에 장축으로 보고 \(c = \sqrt{9 - 25}\)로 당황하거나 장축을 \(6\)으로 쓰는 오답이 속출한다.
+      기억법은 단 한 줄이다: <strong>"분모가 더 큰 축 위에 초점과 장축이 놓이고, \(c^2 = (\text{큰 분모}) - (\text{작은 분모})\)!"</strong>
+      따라서 위 타원은 \(y^2\) 분모 \(25\)가 크므로 <strong>세로 타원</strong>이며, 장축 길이 \(2 \times 5 = 10\), 단축 길이 \(2 \times 3 = 6\), \(c = \sqrt{25 - 9} = 4\), 초점은 \((0, \pm 4)\)이다.
+    </div>
+
+    <h2>원을 한 축으로 축소·확대한 기하 관점과 타원의 넓이 \(\pi ab\)</h2>
+    <p>
+      타원을 이해하는 또 하나의 강력한 관점은 <strong>원(Circle)의 일방향 압축·확대 변환(Affine Scaling)</strong>입니다.
+      반지름이 \(a\)인 원 \(x^2 + y^2 = a^2\) 위의 모든 점 \((x, y)\)에 대하여 \(x\)좌표는 그대로 두고 \(y\)좌표만 \(\dfrac{b}{a}\)배로 축소(\(a &gt; b\)) 또는 확대(\(a &lt; b\))한 점을 \((X, Y)\)라 하면
+      $$ X = x, \qquad Y = \frac{b}{a}y \quad \Longleftrightarrow \quad x = X, \qquad y = \frac{a}{b}Y $$
+      이를 원의 방정식 \(x^2 + y^2 = a^2\)에 대입하면 정확히 타원의 표준형이 나타납니다!
+      $$ X^2 + \left(\frac{a}{b}Y\right)^2 = a^2 \quad \Longleftrightarrow \quad \frac{X^2}{a^2} + \frac{Y^2}{b^2} = 1 $$
+    </p>
+
+    <div class="formula-box">
+      <strong>원의 축소 변환이 선사하는 3가지 기하적 보물</strong>
+      <ol>
+        <li><strong>타원의 넓이 공식 \(S = \pi ab\)</strong>: 카발리에리의 원리에 의해 가로 폭 \(\Delta x\)인 모든 얇은 세로 직사각형의 높이가 일률적으로 \(\frac{b}{a}\)배 되므로, 전체 넓이 역시 반지름 \(a\)인 원의 넓이 \(\pi a^2\)의 정확히 \(\frac{b}{a}\)배가 된다:
+          $$ S_{\text{타원}} = \pi a^2 \times \frac{b}{a} = \mathbf{\pi ab} $$
+          (미적분 치환적분 \(4\int_0^a b\sqrt{1 - \frac{x^2}{a^2}}\,dx = \pi ab\)의 결과를 고교 기하 직관 단 1줄로 확인!)
+        </li>
+        <li><strong>매개변수 표현</strong>: 원 위의 점 \((a\cos\theta,\; a\sin\theta)\)의 \(y\)좌표만 \(\frac{b}{a}\)배 하면 타원 위의 모든 점은 <strong>\((a\cos\theta,\; b\sin\theta)\)</strong>로 표현된다! (타원 내접 직사각형·삼각형 넓이 최대 문제를 삼각함수 1줄로 해결하는 비기!)</li>
+        <li><strong>정사영과의 연결 (기하 3단원 예고)</strong>: 반지름 \(a\)인 원판을 평면과 각 \(\theta\)로 기울여 수직으로 비춘 그림자(정사영)는 단축 반길이가 \(b = a\cos\theta\)인 타원이며, 그 넓이 또한 \(\pi a^2 \cos\theta = \pi ab\)로 완벽히 일치한다!</li>
+      </ol>
+    </div>
+
+    <h2>타원의 평행이동, 일반형, 그리고 정의 기반 핵심 문제 전략</h2>
+    <p>
+      타원 \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\)을 \(x\)축 방향으로 \(m\), \(y\)축 방향으로 \(n\)만큼 평행이동하면
+      $$ \frac{(x - m)^2}{a^2} + \frac{(y - n)^2}{b^2} = 1 $$
+      이 되며, 중심은 \((m, n)\), 초점과 꼭짓점 역시 모두 \((+m, +n)\)만큼 이동합니다.
+      일반형 \(Ax^2 + Cy^2 + Dx + Ey + F = 0\)에서 <strong>\(A \neq C\)이고 \(AC &gt; 0\)</strong>(즉, \(x^2\)과 \(y^2\)의 계수가 <strong>같은 부호이되 크기가 다름</strong>)이면 완전제곱식 정리 후 우변이 양수일 때 타원을 나타냅니다. (만약 \(A = C \neq 0\)이면 원!)
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 타원의 정의 + 코사인법칙 콜라보 (내신·논술 단골 1순위)</strong>
+      <p>타원 \(\dfrac{x^2}{25} + \dfrac{y^2}{9} = 1\)의 두 초점을 \(F, F'\)이라 하자. 타원 위의 제1사분면 점 \(P\)에 대하여 \(\angle FPF' = 60^\circ\)일 때, \(\triangle PFF'\)의 넓이를 구하시오.</p>
+      <ol>
+        <li><strong>기본 요소 파악</strong>: \(a^2 = 25 \Rightarrow a = 5\), \(b^2 = 9 \Rightarrow b = 3\). 따라서 \(c = \sqrt{25 - 9} = 4\)이고 두 초점 사이의 거리는 \(\overline{FF'} = 2c = 8\)이다.</li>
+        <li><strong>정의식 설정</strong>: \(\overline{PF} = r_1\), \(\overline{PF'} = r_2\)라 놓으면 타원의 정의에 의해
+          $$ r_1 + r_2 = 2a = 10 $$
+        </li>
+        <li><strong>코사인법칙과 곱셈공식 변형</strong>: \(\triangle PFF'\)에서 \(\angle P = 60^\circ\) (\(\cos 60^\circ = \frac{1}{2}\))이므로
+          $$ \overline{FF'}^2 = r_1^2 + r_2^2 - 2 r_1 r_2 \cos 60^\circ = (r_1 + r_2)^2 - 3 r_1 r_2 $$
+          여기에 \(\overline{FF'} = 8\), \(r_1 + r_2 = 10\)을 대입하면
+          $$ 64 = 100 - 3 r_1 r_2 \implies 3 r_1 r_2 = 36 \implies r_1 r_2 = 12 $$
+        </li>
+        <li><strong>삼각형 넓이 계산</strong>: \(r_1, r_2\)를 각각 구할 필요 없이 곱 \(r_1 r_2 = 12\)만 바로 넓이 공식에 넣는다!
+          $$ \triangle PFF' = \frac{1}{2} r_1 r_2 \sin 60^\circ = \frac{1}{2} \times 12 \times \frac{\sqrt{3}}{2} = \mathbf{3\sqrt{3}} $$
+          <em>(보너스 팁: \(\angle FPF' = \theta\)일 때 \(\triangle PFF' = b^2 \tan\frac{\theta}{2}\) 공식이 항상 성립한다! 검산: \(9 \times \tan 30^\circ = 9 \times \frac{\sqrt{3}}{3} = 3\sqrt{3}\)!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 일반형 세로 타원의 해석과 넓이 \(\pi ab\)</strong>
+      <p>방정식 \(9x^2 + 4y^2 - 36x + 16y + 16 = 0\)이 나타내는 도형의 중심, 두 초점, 장축·단축의 길이, 그리고 이 타원이 둘러싸는 영역의 넓이를 구하시오.</p>
+      <ol>
+        <li><strong>완전제곱식 정리</strong>: \(x\)항과 \(y\)항을 각각 묶어 정리한다.
+          $$ 9(x^2 - 4x) + 4(y^2 + 4y) = -16 $$
+          $$ 9\{(x - 2)^2 - 4\} + 4\{(y + 2)^2 - 4\} = -16 $$
+          $$ 9(x - 2)^2 + 4(y + 2)^2 = 36 $$
+        </li>
+        <li><strong>우변을 \(1\)로 만들기</strong>: 양변을 \(36\)으로 나누면
+          $$ \frac{(x - 2)^2}{4} + \frac{(y + 2)^2}{9} = 1 $$
+        </li>
+        <li><strong>세로 타원 판별 및 요소 추출</strong>: \(y\)쪽 분모 \(9\)가 \(x\)쪽 분모 \(4\)보다 크므로 <strong>세로 타원</strong> (\(a = 2,\; b = 3\))이며, \(c = \sqrt{9 - 4} = \sqrt{5}\)이다.
+          <ul>
+            <li>중심: \(\mathbf{(2, -2)}\)</li>
+            <li>두 초점: 중심에서 \(y\)축 방향으로 \(\pm\sqrt{5}\) 이동 → \(\mathbf{(2,\; -2 + \sqrt{5}),\; (2,\; -2 - \sqrt{5})}\)</li>
+            <li>장축의 길이: \(2b = \mathbf{6}\), 단축의 길이: \(2a = \mathbf{4}\)</li>
+            <li>타원의 넓이: 평행이동은 넓이를 바꾸지 않으므로 \(S = \pi ab = \pi \times 2 \times 3 = \mathbf{6\pi}\)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>타원의 광학·음향 반사 성질 — 속삭이는 회랑과 신장결석 쇄석기</h2>
+    <p>
+      타원에는 포물선 못지않게 경이로운 반사 법칙이 숨어 있습니다.
+      <strong>한 초점 \(F\)에서 출발한 빛·소리·충격파는 타원의 벽면 어느 지점에 부딪히더라도 반사된 뒤 예외 없이 다른 초점 \(F'\)에 모입니다.</strong>
+      게다가 모든 경로의 총 거리 \(\overline{FP} + \overline{PF'} = 2a\)가 완전히 동일하므로, 초점 \(F\)에서 동시에 출발한 파동은 타원 벽면의 어디를 거쳐 가든 <strong>단 0.001초의 시차도 없이 정확히 동시에 다른 초점 \(F'\)에 도착</strong>하여 에너지가 극대화됩니다!
+    </p>
+    <ul>
+      <li><strong>속삭이는 회랑 (Whispering Gallery)</strong>: 영국 런던의 세인트폴 대성당이나 미국 연방 의사당 구 하원 회의장(Statuary Hall)처럼 천장이나 벽면이 타원형으로 설계된 공간에서는, 한 초점에서 작게 속삭인 목소리가 방 가운데 사람은 전혀 못 듣는데도 멀리 떨어진 다른 초점에 선 사람에게는 귀 옆에서 말하는 것처럼 또렷하게 들립니다.</li>
+      <li><strong>체외 충격파 신장결석 쇄석기 (ESWL, Lithotripter)</strong>: 타원체 반사경의 한 초점 \(F\)에서 고에너지 충격파를 발생시키고, 환자의 몸속 신장결석을 정확히 다른 초점 \(F'\)에 맞춥니다. 피부와 정상 조직을 통과할 때는 넓게 퍼져 손상을 주지 않다가, 반사 후 모든 충격파가 동시에 결석(\(F'\))에 집중되며 수술 없이 결석만 가루로 부숩니다.</li>
+      <li><strong>케플러의 제1법칙 (행성 궤도)</strong>: 지구를 비롯한 태양계의 모든 행성은 <strong>태양을 하나의 초점으로 하는 타원 궤도</strong>를 따라 공전합니다.</li>
+    </ul>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 타원의 직각삼각형 \(a, b, c\) 직관, 세로 타원 함정, 원의 축소 관점 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "원 \(x^2 + y^2 = r^2\)은 압정 1개와 실로 그립니다. 만약 압정을 2개 박고 실의 양 끝을 묶은 뒤 연필로 팽팽하게 한 바퀴 돌리면 어떤 도형이 그려질까요? 이때 실의 길이는 이 도형의 가로 폭(장축)과 정확히 같을까요, 다를까요? 그리고 압정 두 개가 점점 가까워져 한 점에서 만나면 무슨 도형이 될까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"타원 \(\frac{x^2}{4} + \frac{y^2}{9} = 1\)에서 \(a=2, b=3\)이라 놓고 \(c^2 = a^2 - b^2 = -5\)가 되어 당황함"</em> → 문자 \(a, b\)의 알파벳 위치에 집착하는 것이 원인입니다. "알파벳을 외우지 말고 <strong>큰 분모에서 작은 분모를 빼라</strong>, 그리고 큰 분모가 \(x^2\) 아래면 가로 타원(\(x\)축 초점), \(y^2\) 아래면 세로 타원(\(y\)축 초점)!"이라는 시각적 규칙으로 교정하세요. ② <em>"초점을 지나는 직선이 타원과 만나는 두 점 \(P, Q\)에 대해 \(\triangle PQF'\)의 둘레를 \(2a\)로 착각함"</em> → 둘레는 \((\overline{PF}+\overline{PF'}) + (\overline{QF}+\overline{QF'}) = 2a + 2a = \mathbf{4a}\)임을 두 색깔 분필로 꺾인 선 2쌍을 각각 색칠해 보여 주면 평생 헷갈리지 않습니다. ③ <em>"타원의 둘레 공식도 원처럼 간단할 거라 생각함"</em> → 넓이는 \(\pi ab\)로 우아하지만, 타원의 둘레는 초등함수로 닫힌 공식이 없어 <strong>타원적분(Elliptic Integral)</strong>이라는 새로운 고등 수학 분야가 탄생했다는 수학사 에피소드를 곁들이면 학생들의 지적 호기심이 폭발합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 표준형 유도 직후 칠판에 타원을 그리고 <strong>단축 끝점 \(B\)에서 양 초점 \(F, F'\)으로 실을 팽팽히 당긴 이등변삼각형</strong>을 그리세요. "실 전체 길이가 \(2a\)인데 좌우 대칭이니 한쪽 변 \(\overline{BF}\)는 정확히 \(a\)! 그럼 직각삼각형 \(\triangle OBF\)의 빗변이 \(a\), 밑변이 \(c\), 높이가 \(b\)니까 피타고라스 정리로 \(a^2 = b^2 + c^2\)!" 이 10초 그림 한 장이 타원 단원의 80%를 지배합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 원의 방정식 · 대수 코사인법칙 ↔ <strong>[기하 타원]</strong> ↔ 다음 절 쌍곡선(\(c^2 = a^2 + b^2\) 부호 대조) ↔ 기하 3단원 정사영(\(S' = S\cos\theta\)) ↔ 물리학 케플러 법칙·음향/의료공학.</li>
+        <li><strong>수업·평가 주의점</strong>: 타원 위 점 \(P\)와 두 초점으로 만든 \(\triangle PFF'\) 문제는 ① \(\overline{PF}+\overline{PF'}=2a\), ② 산술-기하평균(\(\overline{PF}\cdot\overline{PF'} \le a^2\)), ③ 코사인법칙, ④ 피타고라스 정리(\(\angle FPF'=90^\circ\)일 때) 4종 세트에서 거의 다 출제됩니다. 좌표 대입 대신 '합(\(2a\))과 곱(\(r_1 r_2\))의 대칭식'으로 푸는 연습을 충분히 배치하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 쌍곡선 (Hyperbola) -->
+    <!-- ===================================================================== -->
+    <h1>쌍곡선 (Hyperbola)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">성취기준 <var>12기하01-03</var> · 쌍곡선의 뜻을 알고, 쌍곡선의 방정식을 구할 수 있다</span>
+      <ul>
+        <li><strong>선수 연결</strong>: 타원이 두 초점까지의 거리의 <strong>합</strong>이 일정한 자취였다면, 부호 단 하나를 <strong>차</strong>로 바꾸면 타원이 양옆으로 뒤집혀 찢어진 두 개의 곡선, <strong>쌍곡선</strong>이 나타납니다. (중1 반비례 그래프 \(y = \frac{k}{x}\)도 사실 \(45^\circ\) 회전된 쌍곡선입니다!)</li>
+        <li><strong>핵심 목표</strong>: ① \(\bigl|\overline{PF} - \overline{PF'}\bigr| = 2a\) 자취 정의와 두 가지(Branch) 구조, ② \(\frac{x^2}{a^2} - \frac{y^2}{b^2} = \pm 1\) 및 \(c^2 = a^2 + b^2\) (타원과의 부호 대조!), ③ 점근선 \(y = \pm \frac{b}{a}x\) 유도 및 직사각형 보조 작도법, ④ LORAN 항법 원리.</li>
+      </ul>
+    </div>
+
+    <h2>쌍곡선의 자취 정의와 두 가지(Branch) 구조</h2>
+
+    <div class="formula-box">
+      <strong>쌍곡선의 기하적 정의 (자취)</strong>
+      평면 위의 서로 다른 두 정점 \(F, F'\)으로부터의 <strong>거리의 차가 일정한 양수(\(2a\), 단 \(0 &lt; 2a &lt; \overline{FF'}\))</strong>인 점 \(P\) 전체의 집합을 <strong>쌍곡선(Hyperbola)</strong>이라 한다.
+      $$ \bigl|\overline{PF} - \overline{PF'}\bigr| = 2a \qquad (\text{단, } 0 &lt; 2a &lt; \overline{FF'} = 2c) $$
+      <ul>
+        <li><strong>두 개의 곡선(가지, Branch)</strong>: 절댓값 기호를 풀면 \(\overline{PF'} - \overline{PF} = 2a\) (\(F\)에 가까운 오른쪽 가지)와 \(\overline{PF} - \overline{PF'} = 2a\) (\(F'\)에 가까운 왼쪽 가지)의 <strong>서로 떨어진 두 곡선</strong>이 한 쌍을 이룬다. (그래서 이름이 '쌍(雙)곡선'!)</li>
+        <li><strong>삼각부등식 조건 \(2a &lt; 2c\)</strong>: \(\triangle PFF'\)에서 두 변의 길이의 차는 나머지 한 변보다 작아야 하므로 반드시 <strong>\(a &lt; c\)</strong>이다! (타원의 \(a &gt; c\)와 정반대!)</li>
+        <li><strong>꼭짓점과 주축 (Transverse Axis)</strong>: 두 초점을 지나는 직선과 쌍곡선의 두 교점 \(A, A'\)을 <strong>꼭짓점</strong>, 선분 \(AA'\)을 <strong>주축</strong>이라 하며, <strong>주축의 길이 \(=\) 거리의 차 \(= 2a\)</strong>이다. 주축의 중점이 쌍곡선의 <strong>중심</strong>이다.</li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>경계 퇴화 체크</strong>: 만약 \(2a = 0\)이면 \(\overline{PF} = \overline{PF'}\)이므로 선분 \(FF'\)의 수직이등분선(직선)이 되고, \(2a = \overline{FF'}\)이면 두 초점에서 바깥쪽으로 뻗는 두 반직선이 되며, \(2a &gt; \overline{FF'}\)이면 삼각부등식 위반으로 도형이 존재하지 않습니다.
+    </p>
+
+    <h2>쌍곡선의 표준형 유도: \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = \pm 1\) 와 \(c^2 = a^2 + b^2\)</h2>
+
+    <div class="proof-box">
+      <strong>엄밀 유도 · 쌍곡선의 표준형 \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\)</strong>
+      두 초점이 \(F(c, 0), F'(-c, 0)\) (\(c &gt; 0\))이고 거리의 차가 \(2a\) (\(c &gt; a &gt; 0\))인 쌍곡선 위의 점 \(P(x, y)\)에 대하여:
+      <ol>
+        <li>정의식: \(\sqrt{(x + c)^2 + y^2} - \sqrt{(x - c)^2 + y^2} = \pm 2a\).</li>
+        <li>둘째 근호를 우변으로 이항하고 양변을 제곱한다:
+          $$ (x + c)^2 + y^2 = \left(\pm 2a + \sqrt{(x - c)^2 + y^2}\right)^2 $$
+          $$ x^2 + 2cx + c^2 + y^2 = 4a^2 \pm 4a\sqrt{(x - c)^2 + y^2} + x^2 - 2cx + c^2 + y^2 $$
+          정리하고 \(4\)로 나누면 \(cx - a^2 = \pm a\sqrt{(x - c)^2 + y^2}\).
+        </li>
+        <li>양변을 한 번 더 제곱하여 정리한다:
+          $$ c^2 x^2 - 2a^2 cx + a^4 = a^2(x^2 - 2cx + c^2 + y^2) $$
+          $$ (c^2 - a^2)x^2 - a^2 y^2 = a^2(c^2 - a^2) $$
+        </li>
+        <li>\(c &gt; a &gt; 0\)이므로 \(c^2 - a^2 &gt; 0\)이다. <strong>\(b^2 = c^2 - a^2\) (\(b &gt; 0\)), 즉 \(c^2 = a^2 + b^2\)</strong>으로 치환하고 양변을 \(a^2 b^2\)으로 나누면
+          $$ \frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 $$
+          이 도출된다. \(\blacksquare\)
+        </li>
+      </ol>
+      <p>초점이 \(y\)축 위 \(F(0, c), F'(0, -c)\)이고 거리의 차가 \(2b\) (\(c &gt; b &gt; 0\))인 경우에는 \(a^2 = c^2 - b^2\) (\(c^2 = a^2 + b^2\))로 치환되어 \(\dfrac{y^2}{b^2} - \dfrac{x^2}{a^2} = 1\), 즉 <strong>\(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = -1\)</strong>이 얻어진다.</p>
+    </div>
+
+    <div class="warn-box">
+      <strong>타원 vs 쌍곡선 치명적 부호 대조 &amp; 우변 \(\pm 1\) 함정 경보!</strong>
+      <ol>
+        <li><strong>초점 공식 부호 반대 법칙</strong>:
+          <ul>
+            <li>타원 \(\dfrac{x^2}{a^2} \mathbf{+} \dfrac{y^2}{b^2} = 1\) → \(c^2 = |a^2 \mathbf{-} b^2|\) (방정식이 \(+\)이면 \(c^2\)은 \(-\)!)</li>
+            <li>쌍곡선 \(\dfrac{x^2}{a^2} \mathbf{-} \dfrac{y^2}{b^2} = \pm 1\) → \(c^2 = a^2 \mathbf{+} b^2\) (방정식이 \(-\)이면 \(c^2\)은 \(+\)!)</li>
+          </ul>
+        </li>
+        <li><strong>초점 축 결정 규칙의 결정적 차이 (최다 오답!)</strong>:
+          타원은 분모 크기(\(a\) vs \(b\))로 초점 축을 결정하지만, <strong>쌍곡선은 \(a, b\)의 대소와 무관하게 우변이 \(+1\)인지 \(-1\)인지로 초점 축을 결정</strong>한다!
+          예를 들어 \(\dfrac{x^2}{4} - \dfrac{y^2}{25} = \mathbf{+1}\)은 \(25 &gt; 4\)이지만 우변이 \(+1\)(\(x^2\) 항이 양수)이므로 초점은 \(x\)축 위 \((\pm\sqrt{29}, 0)\)이고 주축의 길이는 \(2 \times 2 = 4\)이다!</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>쌍곡선의 두 표준형 (\(= +1\) vs \(= -1\)) 완벽 비교표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>가로 쌍곡선: \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = \mathbf{+1}\)</th>
+          <th>세로 쌍곡선: \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = \mathbf{-1}\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>초점 관계식</strong></td>
+          <td>\(c^2 = a^2 + b^2 \implies c = \sqrt{a^2 + b^2}\)</td>
+          <td>\(c^2 = a^2 + b^2 \implies c = \sqrt{a^2 + b^2}\)</td>
+        </tr>
+        <tr>
+          <td><strong>초점의 좌표</strong></td>
+          <td>\(F(c, 0),\; F'(-c, 0)\) (\(x\)축 위)</td>
+          <td>\(F(0, c),\; F'(0, -c)\) (\(y\)축 위)</td>
+        </tr>
+        <tr>
+          <td><strong>꼭짓점의 좌표</strong></td>
+          <td>\((a, 0),\; (-a, 0)\)</td>
+          <td>\((0, b),\; (0, -b)\)</td>
+        </tr>
+        <tr>
+          <td><strong>주축의 길이 (거리 차)</strong></td>
+          <td>\(2a\)</td>
+          <td>\(2b\)</td>
+        </tr>
+        <tr>
+          <td><strong>점근선의 방정식</strong></td>
+          <td>\(y = \pm \dfrac{b}{a}x\) (두 경우 모두 동일!)</td>
+          <td>\(y = \pm \dfrac{b}{a}x\) (두 경우 모두 동일!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>점근선 \(y = \pm \dfrac{b}{a}x\) 유도 및 직사각형 보조 작도법</h2>
+    <p>
+      쌍곡선을 포물선과 완전히 갈라놓는 핵심 특징은 바로 <strong>점근선(Asymptote)</strong>입니다.
+      포물선은 멀리 갈수록 기울기가 계속 변하며 완만히 꺾이지만, 쌍곡선은 원점에서 멀어질수록 두 직선 \(y = \pm \frac{b}{a}x\)에 <strong>한없이 가까워지며 거의 직선처럼 뻗어 나갑니다</strong>.
+    </p>
+
+    <div class="proof-box">
+      <strong>엄밀 유도 · 쌍곡선의 점근선 \(y = \pm \dfrac{b}{a}x\)</strong>
+      쌍곡선 \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\) (\(a &gt; 0, b &gt; 0\))을 \(y\)에 대하여 정리하면
+      $$ y = \pm \frac{b}{a}\sqrt{x^2 - a^2} = \pm \frac{b}{a}|x|\sqrt{1 - \frac{a^2}{x^2}} $$
+      제1사분면(\(x &gt; 0, y &gt; 0\))에서 직선 \(y = \frac{b}{a}x\)와 쌍곡선 위의 점 사이의 세로 거리를 분자 유리화로 계산하면
+      $$ \frac{b}{a}x - \frac{b}{a}\sqrt{x^2 - a^2} = \frac{b}{a}\cdot\frac{x^2 - (x^2 - a^2)}{x + \sqrt{x^2 - a^2}} = \frac{ab}{x + \sqrt{x^2 - a^2}} &gt; 0 $$
+      \(x \to \infty\)일 때 분모가 한없이 커지므로 이 거리는 \(0\)에 한없이 가까워지되 결코 \(0\)이 되지 않는다. 대칭성에 의해 모든 사분면에서 쌍곡선은 두 직선 <strong>\(y = \pm \dfrac{b}{a}x\)</strong>에 한없이 가까워진다. \(\blacksquare\)
+      <p><strong>1초 실전 공식</strong>: 표준형(평행이동 포함)에서 우변의 \(\pm 1\)을 <strong>\(0\)으로 바꾸고 합차 인수분해</strong>하면 점근선이 즉시 나온다!
+      $$ \frac{(x-m)^2}{a^2} - \frac{(y-n)^2}{b^2} = 0 \implies y - n = \pm \frac{b}{a}(x - m) $$
+      특히 \(a = b\)일 때 두 점근선 \(y = \pm x\)가 서로 수직으로 만나며, 이를 <strong>직각쌍곡선</strong>이라 한다. (중1 반비례 그래프 \(xy = k\)는 직각쌍곡선을 \(45^\circ\) 회전한 것이다!)</p>
+    </div>
+
+    <div class="formula-box">
+      <strong>쌍곡선 직사각형 보조 작도법 (4단계)</strong>
+      <ol>
+        <li>중심 \(O\)를 중심으로 가로 \(2a\)(\(x = \pm a\)), 세로 \(2b\)(\(y = \pm b\))인 <strong>점선 직사각형</strong>을 그린다.</li>
+        <li>직사각형의 두 대각선을 양쪽으로 길게 연장한다 → 이것이 정확히 <strong>점근선 \(y = \pm \frac{b}{a}x\)</strong>이다!</li>
+        <li>중심 \(O\)에서 직사각형 꼭짓점 \((a, b)\)까지의 거리가 \(\sqrt{a^2 + b^2} = c\)이므로, <strong>직사각형의 외접원(반지름 \(c\))</strong>을 그리면 축과 만나는 점이 곧 <strong>두 초점 \(F, F'\)</strong>이다!</li>
+        <li>우변이 \(+1\)이면 좌우 변 중점 \((\pm a, 0)\)을, \(-1\)이면 상하 변 중점 \((0, \pm b)\)을 꼭짓점으로 찍고 두 점근선에 매끄럽게 붙는 곡선을 그린다.</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 380" width="680" height="380" role="img" aria-label="쌍곡선의 점근선 직사각형 보조 작도법과 초점 외접원">
+        <rect x="0" y="0" width="680" height="380" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1f2937">쌍곡선 점근선 직사각형 작도법: 대각선 = 점근선 y = ±(b/a)x, 외접원 반지름 = 초점 거리 c</text>
+
+        <!-- Coordinate axes: O=(250, 195), a=72, b=54, c=90 (exact 4-3-5 x18) -->
+        <g stroke="#9ca3af" stroke-width="1.2">
+          <line x1="36" y1="195" x2="458" y2="195" />
+          <polygon points="458,195 450,191 450,199" fill="#9ca3af" />
+          <line x1="250" y1="360" x2="250" y2="42" />
+          <polygon points="250,42 246,50 254,50" fill="#9ca3af" />
+        </g>
+        <text x="462" y="199" font-size="13" font-style="italic" fill="#4b5563">x</text>
+        <text x="256" y="52" font-size="13" font-style="italic" fill="#4b5563">y</text>
+
+        <!-- Circumscribed circle of radius c=90 centered at O(250, 195) -->
+        <circle cx="250" cy="195" r="90" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4" />
+
+        <!-- Auxiliary rectangle [-72,72] x [-54,54] -> x:178..322, y:141..249 -->
+        <rect x="178" y="141" width="144" height="108" fill="rgba(43,108,176,0.06)" stroke="#4b5563" stroke-width="1.6" stroke-dasharray="6,3" />
+
+        <!-- Highlighted right triangle O(250,195) - A(322,195) - C(322,141): legs a=72, b=54, hyp c=90 -->
+        <polygon points="250,195 322,195 322,141" fill="rgba(47,133,90,0.16)" stroke="#2f855a" stroke-width="2" />
+        <polyline points="311,195 311,184 322,184" fill="none" stroke="#2f855a" stroke-width="1.4" />
+
+        <!-- Asymptotes: y - 195 = ±(3/4)(x - 250) -->
+        <line x1="50" y1="345" x2="450" y2="45" stroke="#6b46c1" stroke-width="1.8" stroke-dasharray="7,4" />
+        <line x1="50" y1="45" x2="450" y2="345" stroke="#6b46c1" stroke-width="1.8" stroke-dasharray="7,4" />
+        <text x="382" y="64" font-size="12" font-weight="700" fill="#553c9a">y = (b/a)x</text>
+        <text x="382" y="340" font-size="12" font-weight="700" fill="#553c9a">y = -(b/a)x</text>
+
+        <!-- Exact right branch of hyperbola -->
+        <polyline points="450,55.1 425,75.4 390,105.0 360,132.6 340,154.5 330,168.9 325,179.3 322,195 325,210.7 330,221.1 340,235.5 360,257.4 390,285.0 425,314.6 450,334.9"
+          fill="none" stroke="#c53030" stroke-width="2.8" stroke-linejoin="round" />
+        <!-- Exact left branch of hyperbola -->
+        <polyline points="50,55.1 75,75.4 110,105.0 140,132.6 160,154.5 170,168.9 175,179.3 178,195 175,210.7 170,221.1 160,235.5 140,257.4 110,285.0 75,314.6 50,334.9"
+          fill="none" stroke="#c53030" stroke-width="2.8" stroke-linejoin="round" />
+
+        <!-- Triangle side labels -->
+        <text x="286" y="210" font-size="12" font-weight="700" text-anchor="middle" fill="#22543d">a</text>
+        <text x="331" y="172" font-size="12" font-weight="700" fill="#22543d">b</text>
+        <text x="281" y="164" font-size="12" font-weight="700" fill="#b45309">c</text>
+
+        <!-- Vertices, Foci, Corner -->
+        <circle cx="250" cy="195" r="3.5" fill="#1f2937" />
+        <text x="239" y="210" font-size="12" font-weight="700" fill="#1f2937">O</text>
+
+        <circle cx="322" cy="195" r="4.5" fill="#c53030" />
+        <text x="313" y="226" font-size="11" font-weight="700" fill="#c53030">A(a,0)</text>
+        <circle cx="178" cy="195" r="4.5" fill="#c53030" />
+        <text x="184" y="226" font-size="11" font-weight="700" text-anchor="end" fill="#c53030">A'(-a,0)</text>
+
+        <circle cx="340" cy="195" r="5" fill="#d97706" />
+        <text x="352" y="211" font-size="12" font-weight="700" fill="#b45309">F(c,0)</text>
+        <circle cx="160" cy="195" r="5" fill="#d97706" />
+        <text x="148" y="211" font-size="12" font-weight="700" text-anchor="end" fill="#b45309">F'(-c,0)</text>
+
+        <circle cx="322" cy="141" r="3.8" fill="#2f855a" />
+        <text x="328" y="135" font-size="11" font-weight="700" fill="#22543d">(a, b)</text>
+        <text x="243" y="136" font-size="11" text-anchor="end" fill="#4b5563">b</text>
+        <text x="243" y="261" font-size="11" text-anchor="end" fill="#4b5563">-b</text>
+
+        <!-- Right guide panel -->
+        <rect x="478" y="50" width="188" height="295" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="492" y="76" font-size="13" font-weight="700" fill="#7f1d1d">보조 직사각형 4단계</text>
+        <line x1="492" y1="85" x2="652" y2="85" stroke="#cbd5e1" stroke-width="1" />
+
+        <text x="492" y="109" font-size="11.5" font-weight="700" fill="#374151">1) 가로 2a × 세로 2b</text>
+        <text x="502" y="126" font-size="11" fill="#6b7280">점선 직사각형 그리기</text>
+
+        <text x="492" y="153" font-size="11.5" font-weight="700" fill="#553c9a">2) 대각선 연장 = 점근선</text>
+        <text x="502" y="170" font-size="11.5" fill="#374151">y = ±(b/a)x</text>
+
+        <text x="492" y="198" font-size="11.5" font-weight="700" fill="#b45309">3) 반지름 c 외접원</text>
+        <text x="502" y="216" font-size="12" font-weight="700" fill="#22543d">c² = a² + b²</text>
+        <text x="502" y="233" font-size="11" fill="#6b7280">방정식(-) → 초점(+)</text>
+
+        <text x="492" y="260" font-size="11.5" font-weight="700" fill="#c53030">4) 부호로 가지 결정</text>
+        <text x="502" y="277" font-size="11" fill="#374151">= +1 : 좌우 (주축 2a)</text>
+        <text x="502" y="294" font-size="11" fill="#374151">= -1 : 상하 (주축 2b)</text>
+
+        <rect x="492" y="307" width="160" height="26" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" />
+        <text x="572" y="324" font-size="11" font-weight="700" text-anchor="middle" fill="#92400e">초점~점근선 거리 = b!</text>
+      </svg>
+      <div class="caption">쌍곡선 \(\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1\)의 점근선 직사각형 보조 작도. 직사각형의 대각선이 점근선 \(y = \pm\frac{b}{a}x\)이며, 대각선 반길이 \(c = \sqrt{a^2+b^2}\)을 반지름으로 하는 외접원이 축과 만나는 점이 곧 초점 \(F, F'\)이다.</div>
+    </div>
+
+    <h2>쌍곡선의 평행이동, 일반형, 그리고 LORAN 항법 원리</h2>
+    <p>
+      쌍곡선 \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = \pm 1\)을 \(x\)축으로 \(m\), \(y\)축으로 \(n\)만큼 평행이동하면
+      $$ \frac{(x - m)^2}{a^2} - \frac{(y - n)^2}{b^2} = \pm 1 $$
+      이 되고, 중심 \((m, n)\), 초점, 꼭짓점뿐만 아니라 <strong>점근선도 똑같이 \(y - n = \pm \dfrac{b}{a}(x - m)\)으로 평행이동</strong>됩니다.
+      일반형 \(Ax^2 + Cy^2 + Dx + Ey + F = 0\)에서는 <strong>\(AC &lt; 0\)</strong>(\(x^2\)과 \(y^2\)의 계수 부호가 서로 반대!)일 때 쌍곡선(우변이 \(0\)이면 교차하는 두 직선으로 퇴화)을 나타냅니다.
+    </p>
+    <p>
+      <strong>실생활 공학 응용 · LORAN(Long Range Navigation) 쌍곡선 항법</strong>:
+      GPS가 보편화되기 전 원양 선박과 항공기의 위치를 찾던 LORAN 항법은 쌍곡선 정의 그 자체입니다.
+      두 무선 송신국 \(F_1, F_2\)가 정확히 같은 시각에 전파를 쏘면, 배 위의 수신기는 두 전파가 도착한 <strong>시간차 \(\Delta t\)</strong>를 측정합니다.
+      전파 속력 \(v\)를 곱하면 두 송신국까지의 <strong>거리의 차 \(v \cdot \Delta t = 2a\)</strong>가 결정되므로, 배는 \(F_1, F_2\)를 초점으로 하는 특정 쌍곡선의 한 가지 위에 있음을 즉시 알 수 있습니다.
+      여기에 제3의 송신국 \(F_3\)와 짝을 지어 두 번째 쌍곡선을 겹치면, <strong>두 쌍곡선의 교점으로 선박의 정확한 좌표가 단 하나로 특정</strong>됩니다! (이 원리는 지진파의 진앙 위치 추정, 음향 센서 기반 드론·포성 위치 탐지, 그리고 현대 GPS의 시간차 측위(TDOA)에도 그대로 쓰입니다.)
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 쌍곡선의 정의, 점근선, 그리고 초점에서 점근선까지의 거리</strong>
+      <p>쌍곡선 \(\dfrac{x^2}{9} - \dfrac{y^2}{16} = 1\)의 두 초점을 \(F(c, 0), F'(-c, 0)\) (\(c &gt; 0\))이라 하자.<br>
+      (1) 쌍곡선 위 제1사분면의 점 \(P\)에서 \(\overline{PF} = 4\)일 때, \(\overline{PF'}\)의 길이를 구하시오.<br>
+      (2) 초점 \(F\)에서 한 점근선까지의 거리를 구하고, 이 값이 항상 \(b\)임을 확인하시오.</p>
+      <ol>
+        <li><strong>기본 요소 파악</strong>: \(a^2 = 9 \Rightarrow a = 3\), \(b^2 = 16 \Rightarrow b = 4\). 우변이 \(+1\)이므로 초점은 \(x\)축 위이며 \(c = \sqrt{a^2 + b^2} = \sqrt{9 + 16} = 5\), 즉 \(F(5, 0), F'(-5, 0)\)이다.</li>
+        <li><strong>(1) 풀이 (가지 위치 확인 필수!)</strong>: 점 \(P\)가 제1사분면(오른쪽 가지)에 있으므로 \(F\)에 더 가깝고 \(\overline{PF'} &gt; \overline{PF}\)이다.
+          $$ \overline{PF'} - \overline{PF} = 2a = 6 \implies \overline{PF'} - 4 = 6 \implies \overline{PF'} = \mathbf{10} $$
+          <em>(주의: 만약 제1사분면 조건이 없었다면 \(\overline{PF'}\)은 \(4+6=10\)뿐 아니라 \(\overline{PF}-\overline{PF'}=6\)에서 나오는 음수 불가능 여부까지 반드시 체크해야 한다!)</em>
+        </li>
+        <li><strong>(2) 풀이 (초점에서 점근선까지의 거리)</strong>: 점근선은 \(y = \pm \frac{4}{3}x \iff 4x \mp 3y = 0\). 점 \(F(5, 0)\)에서 직선 \(4x - 3y = 0\)까지의 거리는
+          $$ d = \frac{|4 \cdot 5 - 3 \cdot 0|}{\sqrt{4^2 + (-3)^2}} = \frac{20}{5} = \mathbf{4} = b $$
+          일반적으로 \(bx - ay = 0\)과 \(F(c, 0)\) 사이의 거리는 \(\frac{|bc|}{\sqrt{b^2 + a^2}} = \frac{bc}{c} = \mathbf{b}\)로 언제나 \(b\)와 정확히 같다!
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 일반형 쌍곡선의 우변 음수(\(-1\)) 반전 함정</strong>
+      <p>방정식 \(4x^2 - 9y^2 - 16x - 18y + 43 = 0\)이 나타내는 쌍곡선의 중심, 주축의 길이, 두 초점, 두 점근선을 모두 구하시오.</p>
+      <ol>
+        <li><strong>완전제곱식 정리</strong>:
+          $$ 4(x^2 - 4x) - 9(y^2 + 2y) = -43 $$
+          $$ 4\{(x - 2)^2 - 4\} - 9\{(y + 1)^2 - 1\} = -43 $$
+          $$ 4(x - 2)^2 - 9(y + 1)^2 = -43 + 16 - 9 = -36 $$
+        </li>
+        <li><strong>우변을 \(\pm 1\)로 만들기</strong>: 양변을 \(+36\)으로 나누면 우변이 <strong>\(-1\)</strong>이 된다!
+          $$ \frac{(x - 2)^2}{9} - \frac{(y + 1)^2}{4} = \mathbf{-1} $$
+          <em>(최다 함정: \(x^2\) 항이 양수라고 속단했다가 상수항 정리 후 우변이 음수가 되어 <strong>세로 쌍곡선</strong>으로 뒤집히는 전형적 패턴!)</em>
+        </li>
+        <li><strong>요소 추출</strong>: \(a = 3,\; b = 2,\; c = \sqrt{9 + 4} = \sqrt{13}\). 우변이 \(-1\)이므로 주축은 \(y\)축에 평행!
+          <ul>
+            <li>중심: \(\mathbf{(2, -1)}\)</li>
+            <li>주축의 길이: \(2b = \mathbf{4}\) (꼭짓점은 \((2, -1 \pm 2) = (2, 1), (2, -3)\))</li>
+            <li>두 초점: \(\mathbf{(2,\; -1 + \sqrt{13}),\; (2,\; -1 - \sqrt{13})}\)</li>
+            <li>두 점근선: 우변을 \(0\)으로 두면 \(\frac{(x-2)^2}{9} - \frac{(y+1)^2}{4} = 0 \implies \mathbf{y + 1 = \pm \frac{2}{3}(x - 2)}\)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 쌍곡선의 우변 부호 함정, 직사각형·외접원 판서, 타원과의 대비 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "타원 방정식 \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\)에서 가운데 \(+\)를 \(-\)로 단 한 글자만 바꾸면 도형이 어떻게 변할까요? \(x\)가 \(1000\)이나 \(10000\)처럼 어마어마하게 커질 때, 우변의 작은 숫자 \(1\)은 \(\frac{x^2}{a^2}\)에 비해 티끌만도 못합니다. 그러면 식이 거의 \(\frac{x^2}{a^2} - \frac{y^2}{b^2} \approx 0\)처럼 보일 텐데, 그래프는 어떤 선에 들러붙어 갈까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"타원 습관 그대로 \(\frac{x^2}{4} - \frac{y^2}{9} = 1\)에서 \(9 &gt; 4\)이므로 초점이 \(y\)축 위라고 착각함"</em> → 판서에 타원과 쌍곡선을 나란히 세워 <strong>"타원은 분모 크기 승부, 쌍곡선은 우변 부호(\(+1\) vs \(-1\)) 승부!"</strong>를 굵은 박스로 대조하세요. ② <em>"\(c^2 = a^2 - b^2\)과 \(c^2 = a^2 + b^2\)을 시험장에서 혼동함"</em> → <strong>"방정식 부호와 \(c^2\) 부호는 언제나 청개구리(반대)!"</strong>라는 구호와 함께, 그림에서 타원은 초점이 꼭짓점 <strong>안쪽</strong>(\(c &lt; a\))이고 쌍곡선은 초점이 꼭짓점 <strong>바깥쪽</strong>(\(c &gt; a\))임을 시각적으로 각인시키세요. ③ <em>"쌍곡선을 포물선 두 개를 등 돌려 놓은 그림처럼 둥글게만 그려 점근선과 교차시킴"</em> → 반드시 <strong>점선 직사각형 → 대각선(점근선) → 꼭짓점 → 곡선</strong> 순서를 지켜 그리도록 루브릭으로 지도하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 직사각형 보조 작도 시 컴퍼스(또는 칠판 자)로 <strong>원점에서 직사각형 꼭짓점 \((a, b)\)까지의 길이를 그대로 재어 \(x\)축 위에 툭 떨어뜨려 초점 \(F(c, 0)\)을 찍는 시연</strong>을 해 보세요! 학생들은 "아! \(c = \sqrt{a^2+b^2}\)가 그냥 외우는 공식이 아니라 직사각형 대각선의 반길이를 컴퍼스로 눕힌 거구나!"라며 단번에 납득합니다. 이어서 초점에서 점근선에 수선을 내리면 직각삼각형 합동에 의해 길이가 정확히 \(b\)라는 보너스 정리까지 1분 만에 연결됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1 반비례(\(xy = k\)) · 고1 유리함수 점근선 · 2절 타원 ↔ <strong>[기하 쌍곡선]</strong> ↔ 4절 점근선 평행 직선 비접선(\(A=0\)) 함정 ↔ 물리학 러더퍼드 알파입자 산란 궤도 · 성간 천체 궤도 · LORAN/GPS 측위.</li>
+        <li><strong>수업·평가 주의점</strong>: 쌍곡선의 정의 \(\bigl|\overline{PF} - \overline{PF'}\bigr| = 2a\)에서 <strong>절댓값 기호</strong> 때문에 어느 가지 위의 점인지에 따라 \(\overline{PF'} - \overline{PF} = 2a\)와 \(\overline{PF} - \overline{PF'} = 2a\) 두 가능성이 생깁니다. 서술형 평가에서 문제에 '제1사분면' 같은 가지 제한이 있는지 반드시 확인하는 습관을 길러 주세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 이차곡선과 직선의 위치 관계 및 접선의 방정식 -->
+    <!-- ===================================================================== -->
+    <h1>이차곡선과 직선의 위치 관계 및 접선의 방정식</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">성취기준 <var>12기하01-04</var> · 이차곡선과 직선의 위치 관계를 이해하고, 접선의 방정식을 구할 수 있다</span>
+      <ul>
+        <li><strong>선수 연결</strong>: 고1 공통수학1 '이차함수와 직선의 위치 관계' 및 공통수학2 '원과 직선의 위치 관계·접선의 방정식(\(x_1 x + y_1 y = r^2\), \(y = mx \pm r\sqrt{m^2+1}\))'의 완벽한 확장판입니다.</li>
+        <li><strong>핵심 목표</strong>: ① 판별식 \(D\) 판정과 \(A = 0\) 일차방정식(비접선 1교점) 함정 완벽 구별, ② 기울기 \(m\) 접선 공식과 곡선 위의 점 \((x_1, y_1)\) 통합 치환 규칙, ③ 원뿔 절단면 통합 관점과 이심률 \(e\) 대통합.</li>
+      </ul>
+    </div>
+
+    <h2>이차곡선과 직선의 위치 관계 — 판별식 \(D\) 판정과 치명적 예외 함정</h2>
+    <p>
+      이차곡선의 방정식과 직선 \(y = mx + n\)을 연립하여 한 문자를 소거하면 일반적으로 \(x\)(또는 \(y\))에 대한 방정식
+      $$ A x^2 + B x + C = 0 $$
+      을 얻습니다. 이때 최고차항 계수가 <strong>\(A \neq 0\)인 이차방정식일 때만</strong> 판별식 \(D = B^2 - 4AC\)의 부호로 위치 관계를 판정할 수 있습니다.
+    </p>
+    <ul>
+      <li><strong>\(A \neq 0,\; D &gt; 0\)</strong>: 서로 다른 두 실근 → <strong>서로 다른 두 점에서 만난다.</strong></li>
+      <li><strong>\(A \neq 0,\; D = 0\)</strong>: 중근 → <strong>한 점에서 만난다 (접한다).</strong></li>
+      <li><strong>\(A \neq 0,\; D &lt; 0\)</strong>: 허근 → <strong>만나지 않는다.</strong></li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>기하 단원 역대 최다 함정! · "교점이 1개라고 무조건 접선이 아니다! (\(A = 0\) 붕괴 사건)"</strong>
+      이차방정식의 최고차항 계수 \(A\)가 \(0\)이 되면 방정식은 <strong>일차방정식 \(Bx + C = 0\)</strong>으로 내려앉아 판별식 \(D\) 자체를 쓸 수 없으며, \(B \neq 0\)이면 <strong>곡선을 뚫고 지나가는 교점이 정확히 1개</strong> 생긴다!
+      <ul>
+        <li><strong>예외 ① 포물선의 축에 평행한 직선</strong>: \(y^2 = 4px\)와 수평선 \(y = k\) (\(m = 0\))를 연립하면 \(4px = k^2 \implies x = \dfrac{k^2}{4p}\). 교점은 \(\left(\frac{k^2}{4p}, k\right)\) <strong>1개이지만 접선이 아니다!</strong></li>
+        <li><strong>예외 ② 쌍곡선의 점근선에 평행한 직선</strong>: \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\)과 직선 \(y = \pm\dfrac{b}{a}x + n\) (\(n \neq 0\))을 연립하면 \(x^2\) 항 계수 \(b^2 - a^2 m^2 = 0\)이 되어 일차방정식만 남는다. 쌍곡선의 한 가지를 <strong>1점에서 관통하지만 접선이 아니다!</strong> (만약 \(n = 0\)이면 점근선 자체이므로 교점 \(0\)개!)</li>
+        <li><strong>실전 판별 법칙</strong>: 타원은 닫힌 곡선이라 \(A &gt; 0\)이 항상 보장되므로 예외가 없다. 그러나 포물선·쌍곡선 문제에서 <strong>"한 점에서 만난다"</strong>고 하면 <strong>① 접선(\(A \neq 0, D = 0\))</strong>과 <strong>② 평행 관통선(\(A = 0, B \neq 0\))</strong>을 <strong>둘 다</strong> 찾아야 하며, <strong>"접한다"</strong>고 명시되면 오직 ①만 답으로 취한다!</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 356" width="680" height="356" role="img" aria-label="포물선의 축 평행 직선과 쌍곡선의 점근선 평행 직선의 교점 1개 비접선 함정 비교">
+        <rect x="0" y="0" width="680" height="356" fill="#ffffff" rx="6" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1f2937">치명적 함정 비교: "교점 1개 ≠ 접선!" (A ≠ 0, D = 0 접선 vs A = 0 관통 직선)</text>
+
+        <!-- Panel 1: Parabola (x=18..332, y=42..340) -->
+        <rect x="18" y="42" width="314" height="298" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="175" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">① 포물선 y² = 4px 의 예외</text>
+
+        <!-- Axes for Panel 1: O=(105, 195), p=25 -> 4p=100 -->
+        <g stroke="#9ca3af" stroke-width="1.1">
+          <line x1="36" y1="195" x2="310" y2="195" />
+          <line x1="105" y1="305" x2="105" y2="80" />
+        </g>
+        <!-- Exact parabola: endpoints (205, 95) & (205, 295), control (5, 195) -->
+        <path d="M 205 95 Q 5 195 205 295" fill="none" stroke="#2b6cb0" stroke-width="2.5" />
+
+        <!-- True tangent (green) at (141, 135), slope -5/6: (69, 195) to (213, 75) -->
+        <line x1="57" y1="205" x2="213" y2="75" stroke="#2f855a" stroke-width="2.2" />
+        <circle cx="141" cy="135" r="4.5" fill="#2f855a" />
+        <text x="218" y="88" font-size="11" font-weight="700" fill="#166534">접선 (D = 0)</text>
+        <text x="218" y="102" font-size="10.5" fill="#166534">접촉 교점 1개</text>
+
+        <!-- Horizontal axis-parallel piercing line (red) at y=245, pierces at (130, 245) -->
+        <line x1="38" y1="245" x2="306" y2="245" stroke="#c53030" stroke-width="2.2" />
+        <circle cx="130" cy="245" r="4.8" fill="#c53030" />
+        <text x="175" y="314" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">축 평행 직선 y = k (A = 0)</text>
+        <text x="175" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">교점 1개지만 곡선 관통 → 접선 아님!</text>
+
+        <!-- Panel 2: Hyperbola (x=348..662, y=42..340) -->
+        <rect x="348" y="42" width="314" height="298" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="505" y="64" font-size="12.5" font-weight="700" text-anchor="middle" fill="#7f1d1d">② 쌍곡선 x²/a² - y²/b² = 1 의 예외</text>
+
+        <!-- Axes for Panel 2: O=(505, 195), a=36, b=27 -->
+        <g stroke="#9ca3af" stroke-width="1.1">
+          <line x1="364" y1="195" x2="648" y2="195" />
+          <line x1="505" y1="305" x2="505" y2="80" />
+        </g>
+
+        <!-- Asymptotes: slope ±3/4 -->
+        <line x1="377" y1="291" x2="633" y2="99" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5,4" />
+        <line x1="377" y1="99" x2="633" y2="291" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5,4" />
+        <text x="640" y="94" font-size="10.5" text-anchor="end" fill="#4b5563">점근선</text>
+
+        <!-- Hyperbola branches (exact math points) -->
+        <polyline points="633,102.9 609,121.8 585,141.4 565,159.0 553,171.2 545,181.9 541,195 545,208.1 553,218.8 565,231.0 585,248.6 609,268.2 633,287.1"
+          fill="none" stroke="#2b6cb0" stroke-width="2.4" stroke-linejoin="round" />
+        <polyline points="377,102.9 401,121.8 425,141.4 445,159.0 457,171.2 465,181.9 469,195 465,208.1 457,218.8 445,231.0 425,248.6 401,268.2 377,287.1"
+          fill="none" stroke="#2b6cb0" stroke-width="2.4" stroke-linejoin="round" />
+
+        <!-- True tangent (green) at (565, 159), steeper than asymptote (|m| > b/a) -->
+        <line x1="485" y1="234" x2="621" y2="106.5" stroke="#2f855a" stroke-width="2.2" />
+        <circle cx="565" cy="159" r="4.5" fill="#2f855a" />
+        <text x="580" y="177" font-size="10.5" font-weight="700" fill="#166534">접선 (|m| &gt; b/a)</text>
+
+        <!-- Asymptote-parallel piercing line (red): y = 181.5 - 0.75(x-505), pierces left branch EXACTLY at (460, 215.25) -->
+        <line x1="385" y1="271.5" x2="615" y2="99" stroke="#c53030" stroke-width="2.2" />
+        <circle cx="460" cy="215.25" r="4.8" fill="#c53030" />
+        <text x="505" y="314" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">점근선 평행 직선 m = b/a (n ≠ 0, A = 0)</text>
+        <text x="505" y="330" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">한 가지만 1점 관통 → 접선 아님!</text>
+      </svg>
+      <div class="caption">포물선의 축에 평행한 직선(좌)과 쌍곡선의 점근선에 평행한 직선(우)은 연립 시 이차항이 사라져(\(A=0\)) 교점이 정확히 1개지만 곡선을 관통하므로 접선이 아니다.</div>
+    </div>
+
+    <h2>기울기 \(m\)이 주어진 접선의 방정식 공식</h2>
+
+    <div class="proof-box">
+      <strong>판별식 \(D = 0\) 일괄 유도 · 기울기 \(m\)이 주어진 접선</strong>
+      직선 \(y = mx + n\)을 각 표준형에 대입하고, 최고차항 계수 \(A \neq 0\) 조건하에 판별식 \(D = 0\)을 풀어 \(y\)절편 \(n\)을 결정한다.
+      <ol>
+        <li><strong>포물선 \(y^2 = 4px\)</strong> (\(m \neq 0\)): \((mx + n)^2 = 4px \implies m^2 x^2 + 2(mn - 2p)x + n^2 = 0\).
+          $$ \frac{D}{4} = (mn - 2p)^2 - m^2 n^2 = -4pmn + 4p^2 = 0 \implies n = \frac{p}{m} $$
+          <em>(세로 포물선 \(x^2 = 4py\)에 \(y = mx + n\)을 대입하면 \(x^2 - 4pmx - 4pn = 0 \implies \frac{D}{4} = 4p^2 m^2 + 4pn = 0 \implies n = -pm^2\).)</em>
+        </li>
+        <li><strong>타원 \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\)</strong>: \((b^2 + a^2 m^2)x^2 + 2a^2 mnx + a^2(n^2 - b^2) = 0\).
+          $$ \frac{D}{4} = a^4 m^2 n^2 - a^2(b^2 + a^2 m^2)(n^2 - b^2) = a^2 b^2(a^2 m^2 + b^2 - n^2) = 0 \implies n = \pm\sqrt{a^2 m^2 + b^2} $$
+          (임의의 실수 \(m\)에 대하여 \(a^2 m^2 + b^2 &gt; 0\)이므로 기울기가 \(m\)인 접선은 항상 \(2\)개 존재한다!)
+        </li>
+        <li><strong>쌍곡선 \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\)</strong>: \((b^2 - a^2 m^2)x^2 - 2a^2 mnx - a^2(n^2 + b^2) = 0\).
+          \(b^2 - a^2 m^2 \neq 0\) 조건하에
+          $$ \frac{D}{4} = a^4 m^2 n^2 + a^2(b^2 - a^2 m^2)(n^2 + b^2) = a^2 b^2(n^2 - a^2 m^2 + b^2) = 0 \implies n = \pm\sqrt{a^2 m^2 - b^2} $$
+          근호 안이 양수여야 하므로 <strong>\(a^2 m^2 - b^2 &gt; 0 \iff |m| &gt; \dfrac{b}{a}\)</strong>일 때만 실수 접선이 존재한다!
+          (세로 쌍곡선 \(\frac{x^2}{a^2} - \frac{y^2}{b^2} = -1\)은 \(n = \pm\sqrt{b^2 - a^2 m^2}\), 단 \(|m| &lt; \frac{b}{a}\)!) \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <div class="formula-box">
+      <strong>기울기 \(m\)이 주어진 접선의 방정식 공식 총정리</strong>
+      <ul>
+        <li>포물선 \(y^2 = 4px\) → <strong>\(y = mx + \dfrac{p}{m}\)</strong> (\(m \neq 0\)) &nbsp;/&nbsp; 포물선 \(x^2 = 4py\) → <strong>\(y = mx - pm^2\)</strong></li>
+        <li>타원 \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\) → <strong>\(y = mx \pm \sqrt{a^2 m^2 + b^2}\)</strong> (모든 실수 \(m\))</li>
+        <li>쌍곡선 \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\) → <strong>\(y = mx \pm \sqrt{a^2 m^2 - b^2}\)</strong> (단, \(a^2 m^2 - b^2 &gt; 0\))</li>
+        <li>쌍곡선 \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = -1\) → <strong>\(y = mx \pm \sqrt{b^2 - a^2 m^2}\)</strong> (단, \(b^2 - a^2 m^2 &gt; 0\))</li>
+        <li><em>평행이동된 곡선 요령</em>: 중심(꼭짓점)이 \((m_0, n_0)\)으로 이동했다면, 기본 공식의 \(x\) 자리에 \(x - m_0\), \(y\) 자리에 \(y - n_0\)만 그대로 대입하면 끝난다!</li>
+      </ul>
+    </div>
+
+    <h2>곡선 위의 점 \((x_1, y_1)\)에서의 접선 — 통합 치환 규칙 (쪼개기 법칙)</h2>
+    <p>
+      이차곡선 접선 공식 중 가장 우아하고 실전 위력이 막강한 도구가 바로 <strong>통합 치환 규칙(쪼개기 법칙)</strong>입니다.
+      원·포물선·타원·쌍곡선은 물론이고 <strong>평행이동되거나 일반형으로 펼쳐진 모든 이차곡선</strong>에서 곡선 위의 접점 \((x_1, y_1)\)이 주어졌을 때 단 하나의 규칙으로 모든 접선의 방정식이 1초 만에 완성됩니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>모든 이차곡선 공통 · 곡선 위의 점 \((x_1, y_1)\) 접선 치환 규칙</strong>
+      $$ x^2 \longrightarrow x_1 x, \qquad y^2 \longrightarrow y_1 y, \qquad x \longrightarrow \frac{x + x_1}{2}, \qquad y \longrightarrow \frac{y + y_1}{2} $$
+      <em>(심화: 회전된 곡선에 \(xy\) 항이 있다면 \(xy \longrightarrow \dfrac{x_1 y + y_1 x}{2}\)로 치환한다!)</em>
+      <ul>
+        <li>포물선 \(y^2 = 4px\) → <strong>\(y_1 y = 2p(x + x_1)\)</strong> &nbsp;&nbsp;(세로 포물선 \(x^2 = 4py \to x_1 x = 2p(y + y_1)\))</li>
+        <li>타원 \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\) → <strong>\(\dfrac{x_1 x}{a^2} + \dfrac{y_1 y}{b^2} = 1\)</strong></li>
+        <li>쌍곡선 \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = \pm 1\) → <strong>\(\dfrac{x_1 x}{a^2} - \dfrac{y_1 y}{b^2} = \pm 1\)</strong></li>
+        <li>원 \(x^2 + y^2 = r^2\) → <strong>\(x_1 x + y_1 y = r^2\)</strong> (고1 원의 접선 공식이 이 규칙의 특수 경우!)</li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>이중 증명 · 타원 위의 점 \((x_1, y_1)\) 접선 공식 (① 판별식 표준 증명 &amp; ② 음함수 미분 직관)</strong>
+      <p><strong>[방법 ① · 교육과정 표준 증명 (기울기 접선 공식 이용)]</strong> 타원 \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\) 위의 점 \((x_1, y_1)\) (\(y_1 \neq 0\))을 지나는 접선의 기울기를 \(m\)이라 하면, \((x_1, y_1)\)은 접선 \(y = mx \pm \sqrt{a^2 m^2 + b^2}\) 위의 점이므로
+      $$ (y_1 - mx_1)^2 = a^2 m^2 + b^2 \implies (a^2 - x_1^2)m^2 + 2x_1 y_1 m + (b^2 - y_1^2) = 0 $$
+      타원 식에서 \(a^2 - x_1^2 = \frac{a^2}{b^2}y_1^2\), \(b^2 - y_1^2 = \frac{b^2}{a^2}x_1^2\)을 대입하면 좌변이 완전제곱식으로 묶인다!
+      $$ \left(\frac{a}{b}y_1 m + \frac{b}{a}x_1\right)^2 = 0 \implies m = -\frac{b^2 x_1}{a^2 y_1} $$
+      이를 \(y - y_1 = m(x - x_1)\)에 대입하고 양변에 \(\frac{y_1}{b^2}\)를 곱해 정리하면
+      $$ \frac{x_1 x}{a^2} + \frac{y_1 y}{b^2} = \frac{x_1^2}{a^2} + \frac{y_1^2}{b^2} = 1 $$
+      \(y_1 = 0\)일 때 \((x_1, y_1) = (\pm a, 0)\)에서의 수직 접선 \(x = \pm a\)도 \(\frac{(\pm a)x}{a^2} = 1\)로 완벽히 일치한다. \(\blacksquare\)</p>
+      <p><strong>[방법 ② · 미적분 음함수 미분법 직관 (왜 쪼개기가 항상 통하는가?)]</strong> 타원 양변을 \(x\)로 미분하면 \(\frac{2x}{a^2} + \frac{2y}{b^2}\frac{dy}{dx} = 0 \implies \left.\frac{dy}{dx}\right|_{(x_1, y_1)} = -\frac{b^2 x_1}{a^2 y_1}\)가 단 1줄 만에 나오며, 포물선 \(2y\frac{dy}{dx} = 4p \implies m = \frac{2p}{y_1}\)와 쌍곡선 \(m = \frac{b^2 x_1}{a^2 y_1}\)까지 모든 쪼개기 치환의 기원이 한눈에 설명된다!</p>
+    </div>
+
+    <p>
+      <strong>곡선 밖의 한 점 \((x_0, y_0)\)에서 그은 접선 2대 해법</strong>:
+      ① <strong>기울기 공식 대입법</strong>: 기울기 접선 공식에 \((x_0, y_0)\)을 대입해 \(m\)의 이차방정식을 푼다. (단, \(m\)이 1개만 나오면 반드시 <strong>\(y\)축에 평행한 수직 접선 \(x = x_0\)</strong>이 숨어 있는지 그림으로 확인!)
+      ② <strong>접점 설정법</strong>: 접점을 \((x_1, y_1)\)로 두고 쪼개기 공식에 \((x_0, y_0)\)을 대입한 일차식과 원래 곡선 식을 연립한다. (수직 접선도 누락 없이 한꺼번에 잡히는 가장 안전한 정석!)
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 쌍곡선 한 점 교점(\(A = 0\) 함정) vs 곡선 밖 점에서의 포물선 접선</strong>
+      <p>(1) 쌍곡선 \(\dfrac{x^2}{4} - \dfrac{y^2}{9} = 1\)과 직선 \(y = mx + 2\)가 <strong>오직 한 점에서 만나도록</strong> 하는 모든 실수 \(m\)의 값을 구하시오.<br>
+      (2) 점 \((-1, 1)\)에서 포물선 \(y^2 = 8x\)에 그은 두 접선의 방정식을 구하시오.</p>
+      <ol>
+        <li><strong>(1) 풀이 ('한 점에서 만난다' = 접선 + 점근선 평행!)</strong>:
+          \(y = mx + 2\)를 \(9x^2 - 4y^2 = 36\)에 대입하면
+          $$ (9 - 4m^2)x^2 - 16mx - 52 = 0 $$
+          <ul>
+            <li><strong>Case 1 · 일차방정식 붕괴 (\(A = 0\))</strong>: \(9 - 4m^2 = 0 \implies m = \pm \dfrac{3}{2}\) (점근선에 평행!). 이때 \(y\)절편 \(2 \neq 0\)이므로 일차방정식 \(\mp 24x - 52 = 0\)이 되어 <strong>교점이 정확히 1개</strong> 생긴다!</li>
+            <li><strong>Case 2 · 접하는 경우 (\(A \neq 0,\; D = 0\))</strong>:
+              $$ \frac{D}{4} = (-8m)^2 - (9 - 4m^2)(-52) = 64m^2 + 468 - 208m^2 = 468 - 144m^2 = 0 $$
+              $$ m^2 = \frac{468}{144} = \frac{13}{4} \implies m = \pm \frac{\sqrt{13}}{2} $$
+              <em>(공식 검산: \(n^2 = a^2 m^2 - b^2 \implies 4 = 4m^2 - 9 \implies m^2 = \frac{13}{4}\) 일치!)</em>
+            </li>
+          </ul>
+          따라서 구하는 모든 실수 \(m\)은 <strong>\(m = \pm \dfrac{3}{2},\; \pm \dfrac{\sqrt{13}}{2}\)</strong>의 총 <strong>4개</strong>이다! (Case 1을 놓치면 바로 오답!)
+        </li>
+        <li><strong>(2) 풀이 (곡선 밖의 점 접선)</strong>: \(y^2 = 8x\)에서 \(p = 2\). 기울기 공식 \(y = mx + \dfrac{2}{m}\)에 점 \((-1, 1)\)을 대입하면
+          $$ 1 = -m + \frac{2}{m} \implies m^2 + m - 2 = 0 \implies (m + 2)(m - 1) = 0 \implies m = 1 \text{ 또는 } m = -2 $$
+          따라서 두 접선은 <strong>\(y = x + 2\)</strong> 와 <strong>\(y = -2x - 1\)</strong>이다.
+          <em>(보너스 관찰: 두 기울기의 곱이 \(1 \times (-2) = -2\)인데, 만약 점이 <strong>준선 \(x = -2\) 위</strong>에 있었다면 두 접선은 언제나 수직(\(m_1 m_2 = -1\))으로 만난다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-2 · 타원 위의 점 접선 &amp; 타원 밖 점에서의 수직 접선</strong>
+      <p>타원 \(\dfrac{x^2}{8} + \dfrac{y^2}{2} = 1\)에 대하여 다음을 구하시오.<br>
+      (1) 타원 위의 점 \((2, 1)\)에서의 접선의 방정식.<br>
+      (2) 타원 밖의 점 \((3, 1)\)에서 그은 두 접선의 방정식과 두 접선이 이루는 각.</p>
+      <ol>
+        <li><strong>(1) 풀이 (쪼개기 치환 1초 완성)</strong>: \(\frac{x_1 x}{8} + \frac{y_1 y}{2} = 1\)에 \((2, 1)\)을 대입하면
+          $$ \frac{2x}{8} + \frac{1 \cdot y}{2} = 1 \implies \frac{x}{4} + \frac{y}{2} = 1 \implies \mathbf{x + 2y - 4 = 0} $$
+        </li>
+        <li><strong>(2) 풀이 (기울기 공식 대입)</strong>: \(a^2 = 8,\; b^2 = 2\)이므로 기울기 접선 \(y = mx \pm \sqrt{8m^2 + 2}\)에 \((3, 1)\)을 대입한다.
+          $$ 1 - 3m = \pm\sqrt{8m^2 + 2} \implies 1 - 6m + 9m^2 = 8m^2 + 2 \implies m^2 - 6m - 1 = 0 $$
+          근의 공식으로 \(m = 3 \pm \sqrt{10}\)이며, 근과 계수의 관계에 의해 두 기울기의 곱은 \(m_1 m_2 = \mathbf{-1}\)!
+          따라서 두 접선은 <strong>\(y - 1 = (3 \pm \sqrt{10})(x - 3)\)</strong>이고, 두 접선은 정확히 <strong>수직(\(90^\circ\))</strong>으로 만난다!
+          <em>(심화 정리 · 준원(Director Circle): 타원 \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)에 서로 수직인 두 접선을 그을 수 있는 점의 자취는 원 <strong>\(x^2 + y^2 = a^2 + b^2\)</strong>이다! 점 \((3, 1)\)이 \(3^2 + 1^2 = 10 = 8 + 2\) 위에 있으므로 수직이 보장된다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 위치 관계 \(A=0\) 비접선 함정, 접선 3유형 전략, 쪼개기 치환 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "중3과 고1에서 직선과 이차곡선(포물선·원)이 '한 점에서 만난다'와 '접한다'는 사실상 같은 말이었습니다. 그런데 포물선 \(y^2 = 4x\)에 수평선 \(y = 2\)를 그으면 교점이 몇 개일까요? 또 쌍곡선의 점근선에 평행한 직선을 그으면 교점이 몇 개일까요? 이 직선들을 '접선'이라고 부를 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"문제에 '한 점에서 만날 때'가 나오면 무조건 \(D = 0\)만 계산하고 \(A = 0\)을 빼먹음"</em> → 위 SVG처럼 포물선 수평선과 쌍곡선 점근선 평행 직선을 나란히 띄워 두고, <strong>"판별식 \(D\)는 이차방정식(\(A \neq 0\))의 전용 도구! 연립식을 쓴 직후 \(x^2\) 앞 괄호가 \(0\)이 되는 값을 0순위로 체크하라"</strong>는 행동 강령을 훈련시키세요. ② <em>"곡선 밖의 점 \((x_0, y_0)\)에서 접선을 그으라는데 쪼개기 공식 \(\frac{x_0 x}{a^2} + \frac{y_0 y}{b^2} = 1\)에 그대로 대입해 버림"</em> → 매우 치명적인 오류입니다! <strong>"쪼개기 공식은 오직 곡선 '위의' 점에서만 접선! 곡선 밖의 점을 넣으면 접선이 아니라 두 접점을 잇는 '극선(Chord of Contact)'이 나온다"</strong>고 명확히 구분해 주고, 문제 풀기 전 <strong>점의 좌표를 곡선 식에 대입해 \(=1\)인지 확인하는 3초 습관</strong>을 들이게 하세요. ③ <em>"기울기 공식 \(y = mx + \dots\)로 곡선 밖 점의 접선을 풀었는데 \(m\)이 1개밖에 안 나와서 당황함"</em> → 접선은 2개인데 1개만 나왔다면 나머지 1개는 기울기가 무한대인 <strong>수직선 \(x = x_0\)</strong>임을 꼭짓점 좌표와 대조해 바로 찾는 요령을 알려 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 접선 단원 판서 시 <strong>'접선 3대 유형 분기표'</strong>를 칠판 한쪽에 고정해 두세요: [유형 1 · 기울기 \(m\) 제공 → 기울기 공식 직행] / [유형 2 · 곡선 위의 점 \((x_1, y_1)\) 제공 → 쪼개기 치환 직행] / [유형 3 · 곡선 밖의 점 \((x_0, y_0)\) 제공 → 접점 설정 후 쪼개기 연립(또는 기울기 대입 + 수직선 확인)]. 이 3분기 지도만 머릿속에 있으면 어떤 접선 문제도 5초 안에 풀이 경로가 확정됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 공통수학2 원의 접선(\(x_1 x + y_1 y = r^2\), \(y = mx \pm r\sqrt{m^2+1}\)) ↔ <strong>[기하 이차곡선 접선]</strong> ↔ 미적분Ⅱ 음함수 미분법(\(\frac{dy}{dx}\))·매개변수 미분법 ↔ 대학 다변수 미적분 접평면과 그래디언트(\(\nabla f \cdot \Delta \mathbf{x} = 0\)).</li>
+        <li><strong>수업·평가 주의점</strong>: 2022 개정 성취기준 <var>12기하01-04</var> 해설은 <strong>판별식을 중심으로 접선의 방정식을 유도</strong>하도록 안내하며, 지나치게 복잡한 평행이동 일반형 접선 계산이나 극선 이론의 과도한 확장은 지양합니다. 대신 포물선 준선 위의 점에서 그은 두 접선의 수직성, 타원 접선과 초점 거리 곱(\(b^2\)) 등 기하적 성질이 빛나는 탐구 문항을 활용하면 좋습니다.</li>
+      </ul>
+    </details>
+
+    <h2>원뿔 절단면 통합 관점과 이심률 \(e\) (Conic Sections &amp; Eccentricity)</h2>
+    <p>
+      지금까지 따로따로 배운 원, 타원, 포물선, 쌍곡선은 사실 완전히 별개의 도형이 아니라 <strong>단 하나의 3차원 도형(이중 직원뿔)을 자르는 각도 하나만 연속적으로 바꾸어 얻은 사촌 형제들</strong>입니다.
+      이중 직원뿔의 모선(기울어진 옆면)이 밑면과 이루는 각을 \(\alpha\), 절단 평면이 밑면과 이루는 경사각을 \(\beta\)라 할 때, 네 곡선은 다음과 같이 끊김 없이 이어집니다.
+    </p>
+    <ul>
+      <li><strong>원 (Circle)</strong>: \(\beta = 0\) (밑면에 평행하게 절단) → 이심률 <strong>\(e = 0\)</strong></li>
+      <li><strong>타원 (Ellipse)</strong>: \(0 &lt; \beta &lt; \alpha\) (모선보다 완만하게 비스듬히 절단, 닫힌 곡선) → 이심률 <strong>\(0 &lt; e &lt; 1\)</strong></li>
+      <li><strong>포물선 (Parabola)</strong>: \(\beta = \alpha\) (한쪽 모선과 정확히 평행하게 절단, 한쪽이 열린 곡선) → 이심률 <strong>\(e = 1\)</strong></li>
+      <li><strong>쌍곡선 (Hyperbola)</strong>: \(\beta &gt; \alpha\) (모선보다 가파르게 절단하여 위·아래 두 원뿔을 모두 자름, 두 가지 곡선) → 이심률 <strong>\(e &gt; 1\)</strong></li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 362" width="720" height="362" role="img" aria-label="원뿔 절단면 4곡선 통합 도해: 원, 타원, 포물선, 쌍곡선과 이심률 스펙트럼">
+        <rect x="0" y="0" width="720" height="362" fill="#ffffff" rx="6" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1f2937">원뿔 절단 4곡선 통합 도해 (모선각 α vs 절단 평면각 β) 및 이심률 e 스펙트럼</text>
+
+        <!-- Card 1: Circle (x=14..178) -->
+        <rect x="14" y="40" width="164" height="225" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="96" y="61" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">1. 원 (Circle)</text>
+        <!-- Double cone centered at (96, 145) -->
+        <g stroke="#64748b" stroke-width="1.3" fill="rgba(148,163,184,0.12)">
+          <polygon points="96,145 58,82 134,82" />
+          <ellipse cx="96" cy="82" rx="38" ry="8" fill="rgba(148,163,184,0.18)" />
+          <polygon points="96,145 58,208 134,208" />
+          <ellipse cx="96" cy="208" rx="38" ry="9" fill="rgba(148,163,184,0.18)" />
+        </g>
+        <!-- Horizontal cutting plane at y=180 -->
+        <polygon points="36,188 142,188 156,172 50,172" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.3" />
+        <!-- Highlighted circle cross-section -->
+        <ellipse cx="96" cy="180" rx="21" ry="5.5" fill="rgba(37,99,235,0.28)" stroke="#1d4ed8" stroke-width="2.6" />
+        <text x="96" y="236" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e40af">β = 0 (밑면 평행)</text>
+        <text x="96" y="253" font-size="11.5" font-weight="700" text-anchor="middle" fill="#374151">이심률 e = 0</text>
+
+        <!-- Card 2: Ellipse (x=190..354) -->
+        <rect x="190" y="40" width="164" height="225" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="272" y="61" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">2. 타원 (Ellipse)</text>
+        <g stroke="#64748b" stroke-width="1.3" fill="rgba(148,163,184,0.12)">
+          <polygon points="272,145 234,82 310,82" />
+          <ellipse cx="272" cy="82" rx="38" ry="8" fill="rgba(148,163,184,0.18)" />
+          <polygon points="272,145 234,208 310,208" />
+          <ellipse cx="272" cy="208" rx="38" ry="9" fill="rgba(148,163,184,0.18)" />
+        </g>
+        <!-- Tilted cutting plane (0 < beta < alpha) -->
+        <polygon points="212,199 318,176 332,160 226,183" fill="rgba(47,133,90,0.16)" stroke="#2f855a" stroke-width="1.3" />
+        <!-- Highlighted tilted ellipse cross-section -->
+        <ellipse cx="272" cy="180" rx="24" ry="7.5" transform="rotate(-13 272 180)" fill="rgba(47,133,90,0.28)" stroke="#15803d" stroke-width="2.6" />
+        <text x="272" y="236" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">0 &lt; β &lt; α (완만)</text>
+        <text x="272" y="253" font-size="11.5" font-weight="700" text-anchor="middle" fill="#374151">이심률 0 &lt; e &lt; 1</text>
+
+        <!-- Card 3: Parabola (x=366..530) -->
+        <rect x="366" y="40" width="164" height="225" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="448" y="61" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b45309">3. 포물선 (Parabola)</text>
+        <g stroke="#64748b" stroke-width="1.3" fill="rgba(148,163,184,0.12)">
+          <polygon points="448,145 410,82 486,82" />
+          <ellipse cx="448" cy="82" rx="38" ry="8" fill="rgba(148,163,184,0.18)" />
+          <polygon points="448,145 410,208 486,208" />
+          <ellipse cx="448" cy="208" rx="38" ry="9" fill="rgba(148,163,184,0.18)" />
+        </g>
+        <!-- Plane parallel to left generator (exact slope dy/dx = 63/-38) -->
+        <polygon points="464,162 496,162 464,215.5 432,215.5" fill="rgba(217,119,6,0.16)" stroke="#d97706" stroke-width="1.3" />
+        <!-- Highlighted parabola arch exiting base -->
+        <path d="M 443,215 Q 468,156 472,213" fill="rgba(217,119,6,0.22)" stroke="#b45309" stroke-width="2.6" />
+        <text x="448" y="236" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b45309">β = α (모선 평행)</text>
+        <text x="448" y="253" font-size="11.5" font-weight="700" text-anchor="middle" fill="#374151">이심률 e = 1</text>
+
+        <!-- Card 4: Hyperbola (x=542..706) -->
+        <rect x="542" y="40" width="164" height="225" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="624" y="61" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b91c1c">4. 쌍곡선 (Hyperbola)</text>
+        <g stroke="#64748b" stroke-width="1.3" fill="rgba(148,163,184,0.12)">
+          <polygon points="624,145 586,82 662,82" />
+          <ellipse cx="624" cy="82" rx="38" ry="8" fill="rgba(148,163,184,0.18)" />
+          <polygon points="624,145 586,208 662,208" />
+          <ellipse cx="624" cy="208" rx="38" ry="9" fill="rgba(148,163,184,0.18)" />
+        </g>
+        <!-- Steep vertical cutting plane slicing BOTH cones -->
+        <polygon points="634,76 664,84 664,216 634,208" fill="rgba(197,48,48,0.14)" stroke="#c53030" stroke-width="1.3" />
+        <!-- Upper branch -->
+        <path d="M 639,81 Q 644,126 656,84" fill="none" stroke="#b91c1c" stroke-width="2.6" />
+        <!-- Lower branch -->
+        <path d="M 639,209 Q 644,164 656,210" fill="none" stroke="#b91c1c" stroke-width="2.6" />
+        <text x="624" y="236" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">β &gt; α (두 원뿔 절단)</text>
+        <text x="624" y="253" font-size="11.5" font-weight="700" text-anchor="middle" fill="#374151">이심률 e &gt; 1</text>
+
+        <!-- Bottom unified eccentricity spectrum bar -->
+        <rect x="14" y="278" width="692" height="70" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="360" y="300" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">통합 초점-준선 정의: PF / PH = e (이심률, Eccentricity) = sin β / sin α</text>
+        <line x1="60" y1="322" x2="660" y2="322" stroke="#475569" stroke-width="2" />
+        <polygon points="660,322 651,317 651,327" fill="#475569" />
+        <circle cx="96" cy="322" r="4.5" fill="#1d4ed8" />
+        <text x="96" y="340" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">e = 0 (원)</text>
+        <circle cx="272" cy="322" r="4.5" fill="#15803d" />
+        <text x="272" y="340" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">0 &lt; e &lt; 1 (타원)</text>
+        <circle cx="448" cy="322" r="4.5" fill="#b45309" />
+        <text x="448" y="340" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">e = 1 (포물선)</text>
+        <circle cx="600" cy="322" r="4.5" fill="#b91c1c" />
+        <text x="600" y="340" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">e &gt; 1 (쌍곡선)</text>
+      </svg>
+      <div class="caption">이중 직원뿔을 평면으로 자를 때 절단각 \(\beta\)가 커짐에 따라 원(\(e=0\)) → 타원(\(0 &lt; e &lt; 1\)) → 포물선(\(e=1\)) → 쌍곡선(\(e &gt; 1\))으로 연속 진화한다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>이심률 \(e\) (Eccentricity)에 의한 초점-준선 대통합 정의</strong>
+      평면 위의 한 초점 \(F\)와 한 준선 \(l\)에 대하여 거리비 \(\dfrac{\overline{PF}}{\overline{PH}} = e\) (\(e &gt; 0\))가 일정한 점 \(P\)의 자취는 \(e\)의 크기 하나로 모든 이차곡선을 통합 분류한다!
+      <ul>
+        <li><strong>\(e = 0\) (원)</strong>: 타원에서 두 초점이 중심에 합쳐진 극한 (\(c = 0\), 준선은 무한원 직선).</li>
+        <li><strong>\(0 &lt; e &lt; 1\) (타원)</strong>: <strong>\(e = \dfrac{c}{a} &lt; 1\)</strong>, 두 준선은 \(x = \pm \dfrac{a^2}{c} = \pm \dfrac{a}{e}\). \(e\)가 \(0\)에 가까울수록 동그란 원(지구 궤도 \(e \approx 0.017\)), \(1\)에 가까울수록 길쭉하게 납작한 타원(핼리 혜성 \(e \approx 0.967\))!</li>
+        <li><strong>\(e = 1\) (포물선)</strong>: \(\overline{PF} = \overline{PH}\), 준선 \(x = -p\). 천체가 중력을 간신히 탈출하는 경계 궤도(탈출속도)!</li>
+        <li><strong>\(e &gt; 1\) (쌍곡선)</strong>: <strong>\(e = \dfrac{c}{a} &gt; 1\)</strong>, 두 준선은 \(x = \pm \dfrac{a^2}{c} = \pm \dfrac{a}{e}\). 태양계 밖에서 날아와 중력에 휘어지고 영원히 떠나가는 성간 천체('오무아무아' \(e \approx 1.20\))의 궤도!</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>포물선 · 타원 · 쌍곡선 (+ 원) 정의 · 방정식 · 초점 · 접선 총정리표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>포물선 (Parabola)</th>
+          <th>타원 (Ellipse, \(a &gt; b\))</th>
+          <th>쌍곡선 (Hyperbola, \(+1\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>기하적 정의</strong></td>
+          <td>\(\overline{PF} = \overline{PH}\)<br>(초점·준선 등거리)</td>
+          <td>\(\overline{PF} + \overline{PF'} = 2a\)<br>(거리의 <strong>합</strong> 일정, \(a &gt; c\))</td>
+          <td>\(\bigl|\overline{PF} - \overline{PF'}\bigr| = 2a\)<br>(거리의 <strong>차</strong> 일정, \(c &gt; a\))</td>
+        </tr>
+        <tr>
+          <td><strong>표준형 방정식</strong></td>
+          <td>\(y^2 = 4px\)<br>(\(x^2 = 4py\))</td>
+          <td>\(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\)<br>(원: \(a = b = r\))</td>
+          <td>\(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\)<br>(세로형: \(= -1\))</td>
+        </tr>
+        <tr>
+          <td><strong>초점 관계식</strong></td>
+          <td>일차항 계수 \(= 4p\)</td>
+          <td>\(c^2 = a^2 - b^2\)<br>(세로형: \(b^2 - a^2\))</td>
+          <td>\(c^2 = a^2 + b^2\)<br>(가로·세로 동일!)</td>
+        </tr>
+        <tr>
+          <td><strong>초점 / 꼭짓점</strong></td>
+          <td>초점 \((p, 0)\)<br>꼭짓점 \((0, 0)\)</td>
+          <td>초점 \((\pm c, 0)\)<br>꼭짓점 \((\pm a, 0),\; (0, \pm b)\)</td>
+          <td>초점 \((\pm c, 0)\)<br>꼭짓점 \((\pm a, 0)\)</td>
+        </tr>
+        <tr>
+          <td><strong>고유 직선·성질</strong></td>
+          <td>준선 \(x = -p\)<br>통경 길이 \(4|p|\)</td>
+          <td>장축 \(2a\), 단축 \(2b\)<br>넓이 \(S = \pi ab\)</td>
+          <td>점근선 \(y = \pm \dfrac{b}{a}x\)<br>주축 \(2a\), 초점~점근선 거리 \(b\)</td>
+        </tr>
+        <tr>
+          <td><strong>일반형 판별</strong><br>(\(Ax^2+Cy^2+\cdots=0\))</td>
+          <td>\(AC = 0\)<br>(\(A, C\) 중 하나만 \(0\))</td>
+          <td>\(AC &gt; 0,\; A \neq C\)<br>(같은 부호, 다른 크기; \(A=C\)는 원)</td>
+          <td>\(AC &lt; 0\)<br>(서로 반대 부호)</td>
+        </tr>
+        <tr>
+          <td><strong>기울기 \(m\) 접선</strong></td>
+          <td>\(y = mx + \dfrac{p}{m}\)<br>(\(x^2=4py\): \(y = mx - pm^2\))</td>
+          <td>\(y = mx \pm \sqrt{a^2 m^2 + b^2}\)<br>(모든 실수 \(m\))</td>
+          <td>\(y = mx \pm \sqrt{a^2 m^2 - b^2}\)<br>(단, \(|m| &gt; \frac{b}{a}\))</td>
+        </tr>
+        <tr>
+          <td><strong>위의 점 \((x_1, y_1)\) 접선</strong></td>
+          <td>\(y_1 y = 2p(x + x_1)\)</td>
+          <td>\(\dfrac{x_1 x}{a^2} + \dfrac{y_1 y}{b^2} = 1\)</td>
+          <td>\(\dfrac{x_1 x}{a^2} - \dfrac{y_1 y}{b^2} = 1\)</td>
+        </tr>
+        <tr>
+          <td><strong>비접선 1교점 예외</strong></td>
+          <td>축 평행 직선 \(y = k\)</td>
+          <td>없음 (닫힌 곡선)</td>
+          <td>점근선 평행 직선 \(y = \pm\frac{b}{a}x + n\) (\(n \neq 0\))</td>
+        </tr>
+        <tr>
+          <td><strong>이심률 \(e\)</strong></td>
+          <td>\(e = 1\)</td>
+          <td>\(0 &lt; e = \dfrac{c}{a} &lt; 1\) (원: \(e = 0\))</td>
+          <td>\(e = \dfrac{c}{a} &gt; 1\)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 광학·공학 응용</strong></td>
+          <td>파라볼라 안테나,<br>자동차 헤드라이트</td>
+          <td>속삭이는 회랑,<br>신장결석 쇄석기, 행성 궤도</td>
+          <td>LORAN 항법, GPS TDOA,<br>쌍곡선 망원경·성간 궤도</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="striped all-td-left">
+      <caption>시험 직전 1분 체크 · 이차곡선 최다 오답 TOP 7 교정표</caption>
+      <thead>
+        <tr>
+          <th>자주 틀리는 상황</th>
+          <th>흔한 오답 (X)</th>
+          <th>올바른 교정 (O)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>포물선 \(y^2 = 8x\)의 초점</td>
+          <td>\((8, 0)\) 또는 \((4, 0)\)</td>
+          <td>\(4p = 8 \implies p = 2\), 초점 <strong>\((2, 0)\)</strong></td>
+        </tr>
+        <tr>
+          <td>타원 \(\frac{x^2}{9} + \frac{y^2}{25} = 1\)의 초점</td>
+          <td>\(x\)축 위 또는 \(c^2 = 9 - 25\)</td>
+          <td>큰 분모가 \(y^2\) 쪽 → <strong>\((0, \pm 4)\)</strong>, 장축 \(10\)</td>
+        </tr>
+        <tr>
+          <td>쌍곡선 \(\frac{x^2}{4} - \frac{y^2}{25} = 1\)의 초점</td>
+          <td>분모 \(25\)가 크므로 \(y\)축 위</td>
+          <td>우변이 <strong>\(+1\)</strong>이므로 <strong>\(x\)축 위 \((\pm\sqrt{29}, 0)\)</strong>, 주축 \(4\)</td>
+        </tr>
+        <tr>
+          <td>타원 vs 쌍곡선 \(c^2\) 부호</td>
+          <td>둘 다 빼거나 둘 다 더함</td>
+          <td>타원(\(+\)) → \(c^2 = |a^2 \mathbf{-} b^2|\) / 쌍곡선(\(-\)) → \(c^2 = a^2 \mathbf{+} b^2\)</td>
+        </tr>
+        <tr>
+          <td>쌍곡선과 직선이 "한 점에서 만날 때"</td>
+          <td>\(D = 0\)인 접선만 구함</td>
+          <td><strong>\(A = 0\) (점근선 평행, \(n \neq 0\))</strong>도 반드시 포함!</td>
+        </tr>
+        <tr>
+          <td>곡선 밖 점 \((x_0, y_0)\)에서의 접선</td>
+          <td>\(\frac{x_0 x}{a^2} + \frac{y_0 y}{b^2} = 1\)에 바로 대입</td>
+          <td>그건 극선! 반드시 <strong>기울기 공식 대입</strong> 또는 <strong>접점 \((x_1, y_1)\) 설정</strong></td>
+        </tr>
+        <tr>
+          <td>기울기 공식으로 밖의 점 접선 시 \(m\) 1개</td>
+          <td>접선이 1개뿐이라고 결론</td>
+          <td>나머지 1개는 <strong>수직 접선 \(x = x_0\)</strong> (그림으로 즉시 검증!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 원뿔 절단·이심률 대통합 조망 및 2028 수능 제외 과목 〈기하〉 동기부여 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "교실 천장의 원형 손전등을 벽에 수직으로 비추면 동그란 원이 생깁니다. 손전등을 서서히 기울여 벽에 비추면 빛의 경계선은 어떤 모양으로 바뀔까요? 또 태양의 중력장을 지나는 혜성·소행성·성간 천체가 타원·포물선·쌍곡선 궤도 중 어느 길을 택할지는 단 하나의 숫자(에너지 / 이심률 \(e\))로 결정됩니다. 원뿔을 자르는 칼날 각도와 우주의 중력 궤도가 왜 완벽히 똑같은 4가지 곡선을 만들어 낼까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"원뿔을 비스듬히 자르면 위쪽이 좁으니까 달걀(계란형, 좌우 비대칭)이 나오지, 대칭 타원이 나올 리 없다"</em> → 학생들이 가장 많이 품는 놀랍도록 합리적인 직관 오류입니다! → <strong>처방</strong>: <strong>당들랭의 구(Dandelin Spheres)</strong> 그림이나 3D 교구(지오지브라 3D)를 보여 주세요. 원뿔 안쪽 절단면 위아래에 꼭 맞게 끼운 두 구가 평면과 접하는 두 점이 정확히 타원의 두 초점 \(F, F'\)이 되며, 구 밖의 한 점에서 구에 그은 접선 길이의 등치로 \(\overline{PF} + \overline{PF'} = \text{일정}\)이 단 3줄의 입체 기하로 증명됩니다! ② <em>"2028 수능에 기하가 안 나오는데 왜 굳이 배워야 하나요?"</em> → 진로 선택 과목 수업에서 동기 저하를 방치하면 수업이 무너집니다. 첫 시간부터 이공계 전공(물리·기계·항공·컴퓨터비전·건축)에서의 절대적 효용성과 고교 내신·학종 세특(심화 탐구 보고서) 경쟁력을 명확히 제시해 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 단원 마무리 차시에는 위 <strong>이차곡선 총정리표</strong>를 학생들이 빈칸 채우기로 스스로 완성하게 한 뒤, 칠판 맨 위에 손전등 원뿔 그림 4개와 이심률 수직선(\(e=0 \to 0 &lt; e &lt; 1 \to e=1 \to e &gt; 1\))을 한 줄로 펼치세요. 개별 단원으로 흩어져 있던 4개 성취기준이 '하나의 원뿔, 하나의 이차방정식, 하나의 이심률 \(e\)'로 합쳐지는 지적 쾌감이 수업의 백미가 됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 원의 방정식 ↔ <strong>[기하 1. 이차곡선]</strong> ↔ 기하 2. 평면벡터(내적·자취 표현) ↔ 기하 3. 공간도형과 공간좌표(정사영 넓이 \(S' = S\cos\theta\)와 타원 넓이 \(\pi ab\), 원뿔의 입체 해석) ↔ 대학 물리학·선형대수(이차형식 주축정리)·미적분학(극좌표 원뿔곡선 \(r = \frac{ep}{1 + e\cos\theta}\)).</li>
+        <li><strong>수업·평가 주의점</strong>: 진로 선택 과목 〈기하〉는 지필평가에서 지나친 계산 킬러보다 <strong>기하적 정의 활용 문항</strong>과 <strong>공학 도구(AlgeoMath · GeoGebra · Desmos) 기반 프로젝트 수행평가</strong>를 결합할 때 교육적 효과가 극대화됩니다. 추천 세특 탐구 주제: ① 당들랭의 구를 이용한 원뿔 절단면-자취 정의 동치 증명, ② 파라볼라 안테나·신장결석 쇄석기 반사 경로 시뮬레이션, ③ LORAN/GPS 시간차 측위(TDOA) 쌍곡선 교점 모델링.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>〈기하〉 1. 이차곡선 전체 조망 · 기하적 정의와 대수적 방정식의 완벽한 이중주</strong><br>
+      ① <strong>포물선</strong>은 초점과 준선까지의 등거리(\(\overline{PF}=\overline{PH}\))에서 \(y^2 = 4px\)를 얻고, 준선 치환으로 길이 문제를 수식 없이 풀며 광학 집속을 구현합니다.<br>
+      ② <strong>타원</strong>은 두 초점 거리 합(\(\overline{PF}+\overline{PF'}=2a\))에서 \(c^2 = |a^2 - b^2|\)과 \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)을 얻고, 원의 축소 관점으로 넓이 \(\pi ab\)와 속삭이는 회랑·쇄석기 원리를 관통합니다.<br>
+      ③ <strong>쌍곡선</strong>은 두 초점 거리 차(\(\bigl|\overline{PF}-\overline{PF'}\bigr|=2a\))에서 부호가 반전된 \(c^2 = a^2 + b^2\)과 점근선 \(y = \pm\frac{b}{a}x\), 보조 직사각형 작도 및 LORAN 항법으로 확장됩니다.<br>
+      ④ <strong>위치 관계·접선·원뿔 통합</strong>에서는 \(A=0\) 비접선 함정을 경계하고, 기울기 공식과 쪼개기 치환으로 모든 접선을 정복하며, 이중 원뿔과 이심률 \(e\)로 네 곡선을 하나로 완결합니다.
+    </div>
+  </article>
+</body>
+
+</html>

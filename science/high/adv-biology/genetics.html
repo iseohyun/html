@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="생물의 유전, 생명과학 심화, 진로 선택, 2022 개정 교육과정, DNA 반보존적 복제, 메셀슨 스탈, 오카자키 절편, 전사, 스플라이싱, 코돈, 번역, 젖당 오페론, 후성유전, 혹스 유전자, PCR, CRISPR-Cas9, 하디 바인베르크 법칙, iseohyun">
+  <meta keywords="생물의 유전, 생명 심화, 진로 선택, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>생물의 유전: 생명 심화(진로 선택) - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .codon-table th,
+    .codon-table td {
+      font-size: 0.88em;
+      padding: 4px 6px;
+      vertical-align: top;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 과학과 진로 선택 · <strong>생물의 유전</strong></span>
+      <ul>
+        <li><strong>교과 위치 및 대단원 구성</strong>: 2022 개정 교육과정에서 기존 2015 개정 〈생명과학Ⅱ〉가 두 개의 진로 선택 과목(<strong>세포와 물질대사</strong> · <strong>생물의 유전</strong>)으로 심화 분화되었습니다. 본 문서는 <strong>① 유전 물질의 규명과 DNA 반보존적 복제</strong>, <strong>② 유전 정보의 흐름(전사·번역 중심 원리)</strong>, <strong>③ 유전자 발현의 조절(원핵 오페론 · 진핵 다단계 조절 · 발생)</strong>, <strong>④ 생명공학 기술과 집단유전학(유전자 재조합 · PCR · CRISPR-Cas9 · 하디-바인베르크 법칙)</strong>의 4대 축으로 분자유전학부터 집단유전학까지 완결된 심화 체계를 다룹니다.</li>
+        <li><strong>2028 대입 수능 범위 및 2015 개정 대비 개편 포인트</strong>: 2028학년도 수능 과학탐구 영역이 공통과목(<strong>통합과학1·2</strong>)으로 통합됨에 따라 〈생물의 유전〉은 수능 직접 출제 과목은 아니지만, <strong>의학·약학·생명과학·생명공학 계열 진로 필수 이수 과목</strong>이자 고교 내신 절대평가·학생부종합전형(세특·심층면접)·대학 일반생물학/분자생물학의 핵심 관문입니다. 2015 개정 대비 ① 〈생명과학Ⅰ〉의 사람 유전·돌연변이 심화 요소가 〈생물의 유전〉 앞부분으로 재편되었고, ② 원핵·진핵 유전체 비교(<var>12유전01-06</var>), CRISPR 유전자 편집·줄기세포·단일클론항체·생명윤리(<var>12유전03-02</var>~<var>05</var>) 비중이 크게 강화되었으며, ③ 구 〈생명과학Ⅱ〉의 집단유전학(하디-바인베르크 법칙)까지 함께 통합하여 계통적 연결성을 확보했습니다.</li>
+        <li><strong>선수 단원 연계</strong>: 중3 과학 <a href="/science/middle/third/gene.html">생식과 유전</a>(체세포·감수 분열, 멘델 유전) → 고1 통합과학1 <a href="/science/high/integrated1/lifes.html">생명 시스템</a>(핵산·단백질 구조, 전사·번역 기초) · 통합과학2 <a href="/science/high/integrated2/biodiversity.html">생물 다양성과 유지</a>(변이·자연선택) → 고2 일반 선택 <strong>생명과학</strong>(세포 주기·유전병·진화)의 개념을 분자 메커니즘과 정량 수식으로 심화합니다.</li>
+      </ul>
+    </div>
+
+    <p>
+      지구상의 모든 생명체는 단 4종류의 염기(A, T, G, C)가 나열된 <strong>DNA 분자</strong> 속에 세포의 구조와 대사, 발생과 행동에 이르는 방대한 설계도를 저장하고 있습니다.
+      그러나 설계도가 존재한다는 사실만으로는 생명 현상이 일어나지 않습니다. 설계도가 세포 분열 때마다 단 한 글자의 오차도 최소화하여 <strong>복제</strong>되어야 하고,
+      필요한 단백질로 <strong>전사·번역</strong>되어야 하며, 시공간에 맞게 <strong>발현 스위치가 켜지고 꺼져야</strong> 하나의 수정란이 뇌·심장·간·피부로 분화할 수 있습니다.
+      나아가 인류는 이 분자적 원리를 역설계하여 유전자를 자르고 증폭·편집하는 <strong>생명공학 기술</strong>을 열었으며, 대립유전자가 세대를 거쳐 집단 전체에서 어떻게 유지되고 진화하는지를 <strong>집단유전학</strong>의 수학 언어로 기술합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>생물의 유전 전체 단원 로드맵 및 2022 개정 성취기준·대학 연계</caption>
+      <thead>
+        <tr>
+          <th>대단원</th>
+          <th>2022 성취기준(연계)</th>
+          <th>핵심 개념 및 실험·메커니즘</th>
+          <th>대학 일반생물학·전공 직결</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>유전 물질의 규명과 DNA 반보존적 복제</strong></td>
+          <td><var>12유전01-05</var> <var>12유전01-06</var><br><var>12유전01-07</var></td>
+          <td>그리피스·에이버리 형질 전환, 허시-체이스(\(^{32}\text{P}/^{35}\text{S}\)), 샤가프 법칙·역평행 이중나선, 메셀슨-스탈(\(^{15}\text{N}/^{14}\text{N}\)), 선도·지연 가닥과 오카자키 절편</td>
+          <td>분자생물학: DNA 복제체(replisome), 텔로머레이스, DNA 수선 기작</td>
+        </tr>
+        <tr>
+          <td><strong>유전 정보의 흐름: 전사와 번역</strong></td>
+          <td><var>12유전02-01</var> <var>12유전02-02</var></td>
+          <td>비들-테이텀 1유전자-1폴리펩타이드설, 주형(<code>3'→5'</code>) 전사·스플라이싱(인트론/엑손), 64코돈(AUG·종결 3종), 리보솜 A·P·E 자리 번역, 점 돌연변이 4종</td>
+          <td>생화학·유전학: RNA 중합효소 II 전사 조절, 리보자임 촉매, 단백질 접힘</td>
+        </tr>
+        <tr>
+          <td><strong>유전자 발현의 조절</strong></td>
+          <td><var>12유전02-03</var> <var>12유전02-04</var><br><var>12유전02-05</var></td>
+          <td>원핵 젖당 오페론(억제자 + cAMP-CAP 이중 스위치), 진핵 후성유전(히스톤 아세틸화·DNA 메틸화)·전사 인자·인핸서·선택적 스플라이싱, 세포 분화·혹스 유전자</td>
+          <td>후성유전학·발생생물학: 염색질 리모델링, RNAi(miRNA/siRNA), 체절 형성</td>
+        </tr>
+        <tr>
+          <td><strong>생명공학 기술과 집단유전학</strong></td>
+          <td><var>12유전03-01</var>~<var>05</var><br>(집단유전 심화 통합)</td>
+          <td>제한 효소·플라스미드·청백 선별, PCR(95°C/55°C/72°C, \(2^n\))·겔 전기영동, CRISPR-Cas9·생명윤리, 하디-바인베르크 법칙(\(p+q=1,\; p^2+2pq+q^2=1\))</td>
+          <td>유전공학·진화생물학: 차세대 염기서열 분석(NGS), 프라임 편집, 집단유전 모델</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 유전 물질의 규명과 DNA 반보존적 복제 -->
+    <!-- ===================================================================== -->
+    <h1>유전 물질의 규명과 DNA 반보존적 복제</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 및 성취기준 · <var>12유전01-05</var> <var>12유전01-06</var> <var>12유전01-07</var></span>
+      <ul>
+        <li><strong>핵산의 단위체(통합과학1)</strong>: DNA와 RNA는 모두 <strong>인산 : 당 : 염기 = \(1 : 1 : 1\)</strong>로 결합한 뉴클레오타이드의 중합체입니다. DNA는 디옥시리보스(2' 탄소에 \(-H\))와 염기 A, T, G, C를, RNA는 리보스(2' 탄소에 \(-OH\))와 염기 A, U, G, C를 가집니다.</li>
+        <li><strong>세포 주기 S기(일반 선택 생명과학)</strong>: 체세포 분열이나 감수 분열에 앞서 간기의 <strong>S기</strong>에 염색체 속 DNA 양이 정확히 2배로 복제되어 두 개의 유전적으로 동일한 염색 분체를 형성합니다.</li>
+        <li><strong>이 단원의 핵심 질문</strong>: ① 20종 아미노산의 단백질이 아니라 겨우 4종 염기의 DNA가 유전 물질임을 어떻게 실험으로 증명했는가? ② DNA는 복제할 때 왜 한쪽 가닥은 매끄럽게, 반대쪽 가닥은 조각조각 끊어서 합성할 수밖에 없는가?</li>
+      </ul>
+    </div>
+
+    <h2>유전 물질의 규명: 그리피스 · 에이버리 · 허시-체이스 실험</h2>
+
+    <p>
+      20세기 초, 염색체가 <strong>DNA와 단백질</strong>로 이루어졌다는 사실은 이미 알려져 있었습니다. 그러나 당시 대다수 생물학자는 <strong>단백질이 유전 물질일 것</strong>이라고 믿었습니다.
+      단백질은 20종류의 아미노산이 만드는 다채로운 입체 구조와 효소 활성을 지닌 반면, DNA는 겨우 4종류의 뉴클레오타이드가 단순 반복되는 구조적 지지대처럼 보였기 때문입니다.
+      이 통념을 뒤집고 <strong>DNA가 유전 물질</strong>임을 확정한 3단계의 결정적 실험이 과학사의 전환점을 만들었습니다.
+    </p>
+
+    <h3>그리피스(Griffith, 1928)의 폐렴 쌍구균 형질 전환 실험</h3>
+    <p>
+      영국의 세균학자 프레더릭 그리피스는 폐렴을 일으키는 두 종류의 폐렴 쌍구균(<em>Streptococcus pneumoniae</em>)을 생쥐에 주사했습니다.
+    </p>
+    <ul>
+      <li><strong>S형균(Smooth, 매끈형)</strong>: 세포벽 바깥을 다당류 <strong>피막(capsule)</strong>이 감싸고 있어 숙주 생쥐의 면역(식세포 작용)을 회피하며, 치명적인 폐렴을 유발합니다(병원성 있음).</li>
+      <li><strong>R형균(Rough, 거친형)</strong>: 피막이 없어 생쥐의 면역계에 쉽게 제거되므로 폐렴을 일으키지 않습니다(병원성 없음).</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>그리피스의 폐렴 쌍구균 형질 전환 실험 설계와 결과</caption>
+      <thead>
+        <tr>
+          <th>실험군</th>
+          <th>주사한 균주 처리</th>
+          <th>생쥐 생존 여부</th>
+          <th>생쥐 혈액에서 검출된 살아 있는 균</th>
+          <th>실험적 해석</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>A (대조군 1)</strong></td>
+          <td>살아 있는 S형균</td>
+          <td>사망</td>
+          <td>살아 있는 S형균</td>
+          <td>S형균은 병원성을 가진다.</td>
+        </tr>
+        <tr>
+          <td><strong>B (대조군 2)</strong></td>
+          <td>살아 있는 R형균</td>
+          <td>생존</td>
+          <td>검출 안 됨 (또는 극소수 R형균)</td>
+          <td>R형균은 병원성이 없다.</td>
+        </tr>
+        <tr>
+          <td><strong>C (대조군 3)</strong></td>
+          <td>열처리하여 죽인 S형균</td>
+          <td>생존</td>
+          <td>검출 안 됨</td>
+          <td>열처리된 S형균은 스스로 되살아나거나 병을 일으키지 못한다.</td>
+        </tr>
+        <tr>
+          <td><strong>D (핵심 실험군)</strong></td>
+          <td>열처리한 S형균 + 살아 있는 R형균 혼합</td>
+          <td><strong>사망!</strong></td>
+          <td><strong>살아 있는 S형균</strong> (및 R형균)</td>
+          <td>죽은 S형균 속의 어떤 열안정성 화학 물질이 살아 있는 R형균으로 들어가 <strong>유전 형질을 S형으로 바꾸었다(형질 전환, transformation)</strong>!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      그리피스는 실험군 D에서 회수한 S형균을 배양했을 때 그 자손 세대 역시 계속 S형균의 성질을 유지함을 확인했습니다. 즉, 죽은 S형균에서 나온 미지의 <strong>형질 전환 인자(transforming principle)</strong>가 유전 물질이라는 사실은 밝혀냈으나, 그 물질의 화학적 정체(단백질인지 DNA인지)는 규명하지 못했습니다.
+    </p>
+
+    <h3>에이버리(Avery, MacLeod, McCarty, 1944)의 효소 분해 실험</h3>
+    <p>
+      16년 뒤 오즈월드 에이버리 연구팀은 열처리한 S형균의 세포 추출물에서 탄수화물·지질을 제거한 뒤, 남은 성분 중 무엇이 R형균을 S형균으로 형질 전환시키는지 <strong>특정 분해 효소</strong>를 처리하여 정밀하게 가려냈습니다.
+    </p>
+    <ul>
+      <li><strong>S형균 추출물 + 단백질 분해 효소(protease) + 살아 있는 R형균</strong> → <strong>S형균 출현(형질 전환 O)</strong>: 단백질이 파괴되어도 형질 전환이 일어나므로 단백질은 유전 물질이 아님!</li>
+      <li><strong>S형균 추출물 + RNA 분해 효소(RNase) + 살아 있는 R형균</strong> → <strong>S형균 출현(형질 전환 O)</strong>: RNA도 유전 물질이 아님!</li>
+      <li><strong>S형균 추출물 + DNA 분해 효소(DNase) + 살아 있는 R형균</strong> → <strong>S형균 출현 안 함(형질 전환 X)</strong>: 오직 DNA가 분해되었을 때만 형질 전환 능력이 완전히 사라짐!</li>
+    </ul>
+    <p>
+      이로써 형질 전환 물질, 즉 유전 물질의 본체가 <strong>DNA</strong>임이 직접 입증되었습니다. 하지만 당시 과학계 일각에서는 "추출물에 극미량의 단백질 불순물이 남아 있었을지 모른다"는 의구심이 완전히 가시지 않았습니다.
+    </p>
+
+    <h3>허시-체이스(Hershey &amp; Chase, 1952)의 박테리오파지 실험</h3>
+    <p>
+      앨프레드 허시와 마사 체이스는 구조가 극도로 단순하여 오직 <strong>DNA(내부)와 단백질 껍질(외부)</strong> 두 성분만으로 이루어진 세균 바이러스, <strong>T2 박테리오파지</strong>를 이용해 논쟁에 종지부를 찍었습니다. 핵심 아이디어는 DNA와 단백질의 <strong>원소 조성 차이</strong>를 이용한 방사성 동위원소 표지입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>허시-체이스 실험의 원소 표지 원리 (핵심 대비!)</strong>
+      <ul>
+        <li><strong>DNA 특이 원소: 인(\(^{32}\text{P}\))</strong> — DNA의 당-인산 골격에는 인(P)이 풍부하지만 황(S)은 전혀 없다.</li>
+        <li><strong>단백질 특이 원소: 황(\(^{35}\text{S}\))</strong> — 단백질의 메싸이오닌·시스테인 아미노산에는 황(S)이 존재하지만, 파지 껍질 단백질에는 인(P)이 없다.</li>
+      </ul>
+    </div>
+
+    <ol>
+      <li><strong>표지 배양</strong>: 한 집단의 T2 파지는 \(^{35}\text{S}\) 배지에서 키워 <strong>단백질 껍질만 방사성 표지</strong>하고, 다른 집단은 \(^{32}\text{P}\) 배지에서 키워 <strong>DNA만 방사성 표지</strong>합니다.</li>
+      <li><strong>감염</strong>: 각각의 표지 파지를 대장균에 감염시켜 유전 물질이 대장균 내부로 주입되게 합니다.</li>
+      <li><strong>교반(믹서로 흔들기)</strong>: 대장균 표면에 붙어 있는 빈 파지 껍질을 기계적으로 떼어 냅니다.</li>
+      <li><strong>원심분리</strong>: 무거운 <strong>대장균은 아래쪽 침전물(pellet)</strong>로 가라앉고, 가벼운 <strong>파지 껍질은 위쪽 상등액(supernatant)</strong>에 남습니다.</li>
+      <li><strong>결과 측정</strong>:
+        <ul>
+          <li>\(^{35}\text{S}\) 실험군(단백질 표지): 방사능 대부분이 <strong>상등액</strong>에서 검출 → 단백질 껍질은 대장균 밖에 남음!</li>
+          <li>\(^{32}\text{P}\) 실험군(DNA 표지): 방사능 대부분이 <strong>침전물(대장균 내부)</strong>에서 검출되며, 이후 증식해 나온 <strong>자손 파지에서도 \(^{32}\text{P}\)가 검출</strong>됨 → 대장균 안으로 들어가 새 파지를 복제·조립하게 지시한 유전 물질은 바로 <strong>DNA</strong>!</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="warn-box">
+      <strong>시험 단골 함정 · 허시-체이스 실험의 소량 잔류 방사능과 에이버리 대조군</strong>
+      <ul>
+        <li>실제 허시-체이스 실험에서 \(^{35}\text{S}\) 침전물이나 \(^{32}\text{P}\) 상등액의 방사능이 <strong>완전히 0%는 아니다</strong>(약간의 미분리 파지 껍질·미감염 파지 잔류). 그러나 압도적 다수의 분포(\(^{35}\text{S}\)는 상등액 약 80%, \(^{32}\text{P}\)는 침전물 약 70% 이상)와 자손 파지로의 \(^{32}\text{P}\) 전달이 결정적 증거다.</li>
+        <li>그리피스 실험에서 <strong>열처리한 S형균이 살아난 것이 아니다!</strong> 열에 의해 S형균의 단백질과 세포막은 파괴되어 죽었지만, DNA는 냉각 시 일부 재결합(재변성)하거나 살아 있는 R형균에 흡수되어 피막 합성 유전자를 발현시켰다.</li>
+      </ul>
+    </div>
+
+    <h2>DNA의 화학적 구조: 샤가프의 법칙과 왓슨-크릭 역평행 이중나선</h2>
+
+    <h3>뉴클레오타이드와 포스포다이에스터 결합의 방향성(<code>5'→3'</code>)</h3>
+    <p>
+      DNA의 단위체인 <strong>디옥시리보뉴클레오타이드</strong>는 5탄당(디옥시리보스)의 탄소 번호 <strong>1'~5'</strong>(염기의 고리 번호와 구별하기 위해 프라임 <code>'</code>을 붙임)에 따라 역할이 엄격히 정해집니다.
+    </p>
+    <ul>
+      <li><strong>1' 탄소</strong>: 질소 염기(퓨린 계열 2중 고리 <strong>A, G</strong> 또는 피리미딘 계열 단일 고리 <strong>T, C</strong>)가 글리코사이드 결합으로 부착합니다.</li>
+      <li><strong>2' 탄소</strong>: DNA는 <code>-H</code>(산소가 하나 빠져 <em>deoxy</em>-ribose), RNA는 <code>-OH</code>(반응성이 커서 RNA가 DNA보다 화학적으로 덜 안정함)가 결합합니다.</li>
+      <li><strong>3' 탄소</strong>: 하이드록시기(<code>-OH</code>)가 위치합니다. 다음 뉴클레오타이드의 5' 인산기와 탈수 축합을 일으키는 <strong>신장 말단</strong>입니다.</li>
+      <li><strong>5' 탄소</strong>: 음전하를 띤 <strong>인산기(\(\text{PO}_4^{3-}\))</strong>가 결합합니다.</li>
+    </ul>
+    <p>
+      한 뉴클레오타이드의 <strong>3'-OH</strong>와 다음 뉴클레오타이드의 <strong>5'-인산기</strong> 사이에 공유 결합인 <strong>인산다이에스터 결합(phosphodiester bond)</strong>이 형성되면,
+      폴리뉴클레오타이드 사슬은 반드시 한쪽 끝에 자유 5'-인산기(<strong>5' 말단</strong>), 반대쪽 끝에 자유 3'-OH기(<strong>3' 말단</strong>)를 갖는 고유한 화학적 방향성을 띱니다.
+    </p>
+
+    <h3>샤가프의 법칙(Chargaff's Rules, 1950)과 왓슨-크릭 이중나선(1953)</h3>
+    <p>
+      에르빈 샤가프는 다양한 생물 종의 DNA 염기 조성을 정량 분석하여 두 가지 법칙을 발견했습니다. 이어 로절린드 프랭클린과 모리스 윌킨스의 <strong>X선 회절 사진(Photo 51)</strong>이 DNA가 일정한 지름(\(2\;\text{nm}\))의 나선 구조임을 보여 주자, 제임스 왓슨과 프랜시스 크릭은 이를 통합하여 <strong>역평행 이중나선 모형</strong>을 완성했습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>샤가프의 법칙과 이중가닥 DNA 정량 공식</strong>
+      <p>이중가닥 DNA(dsDNA)에서 퓨린과 피리미딘의 상보적 수소 결합(\(\text{A}=\text{T}\) 2개, \(\text{G}\equiv\text{C}\) 3개)에 의해 다음 관계가 항상 성립한다:</p>
+      $$ \text{A} = \text{T},\qquad \text{G} = \text{C},\qquad \frac{\text{A} + \text{G}}{\text{T} + \text{C}} = \frac{\text{퓨린}}{\text{피리미딘}} = 1 $$
+      <ul>
+        <li><strong>종 특이성 비율</strong>: \(\dfrac{\text{A}+\text{T}}{\text{G}+\text{C}}\) 값은 생물 종마다 고유하게 다르다(예: 사람은 약 \(1.5\), 대장균은 약 \(1.0\)).</li>
+        <li><strong>단일가닥(가닥 I, II) 관계</strong>: 단일가닥 I에서는 보통 \(\text{A}_1 \neq \text{T}_1\)이지만, 상보 가닥 II와 \(\text{A}_1 = \text{T}_2,\; \text{T}_1 = \text{A}_2,\; \text{G}_1 = \text{C}_2,\; \text{C}_1 = \text{G}_2\)가 성립한다! 따라서:
+          $$ \frac{\text{A}_1 + \text{T}_1}{\text{G}_1 + \text{C}_1} = \frac{\text{A}_2 + \text{T}_2}{\text{G}_2 + \text{C}_2} = \frac{\text{A}_{\text{전체}} + \text{T}_{\text{전체}}}{\text{G}_{\text{전체}} + \text{C}_{\text{전체}}},\qquad \frac{\text{A}_1 + \text{G}_1}{\text{T}_1 + \text{C}_1} = \left(\frac{\text{A}_2 + \text{G}_2}{\text{T}_2 + \text{C}_2}\right)^{-1} $$
+        </li>
+        <li><strong>총 수소 결합 수와 열안정성</strong>: 총 염기쌍 수가 \(N\)쌍(\(\text{A-T}\) \(x\)쌍, \(\text{G-C}\) \(y\)쌍, \(x+y=N\))일 때 총 수소 결합 수는 \(2x + 3y = 2N + y\)이다. 따라서 <strong>G+C 함량(GC%)이 높을수록 이중나선을 푸는 데 필요한 융해 온도(\(T_m\))가 높다!</strong></li>
+      </ul>
+    </div>
+
+    <ul>
+      <li><strong>역평행(antiparallel) 구조</strong>: 두 가닥은 서로 반대 방향(한 가닥이 <code>5' → 3'</code>이면 상보 가닥은 <code>3' → 5'</code>)으로 배열되어야 염기 쌍의 수소 결합 기하 구조가 정확히 맞물립니다.</li>
+      <li><strong>일정한 폭(\(2\;\text{nm}\))의 비밀</strong>: 항상 2중 고리 <strong>퓨린(A, G)</strong> 1개와 단일 고리 <strong>피리미딘(T, C)</strong> 1개가 쌍을 이루기 때문에 이중나선의 지름이 전 구간에서 \(2\;\text{nm}\)로 일정합니다. (퓨린-퓨린은 너무 넓고, 피리미딘-피리미딘은 너무 좁아 수소 결합 불가!)</li>
+      <li><strong>나선 치수(B-DNA)</strong>: 친수성 당-인산 골격이 바깥쪽, 소수성 염기 쌍이 안쪽에 쌓이며, <strong>1회전(360°)당 10염기쌍(bp) · 길이 \(3.4\;\text{nm}\)</strong>(염기쌍 간격 \(0.34\;\text{nm}\))의 오른손 나선을 이룹니다.</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>원핵세포와 진핵세포의 유전체 및 DNA 구조 비교 (<var>12유전01-06</var>)</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>원핵세포 (세균 등)</th>
+          <th>진핵세포 (동물·식물·균류)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>DNA 위치</strong></td>
+          <td>핵막 없음 · 세포질의 <strong>핵양체(nucleoid)</strong> 영역</td>
+          <td>핵막으로 둘러싸인 <strong>핵</strong> (+ 미토콘드리아·엽록체 내부)</td>
+        </tr>
+        <tr>
+          <td><strong>주 DNA 형태</strong></td>
+          <td>주로 1개의 <strong>원형(고리형)</strong> 이중가닥 DNA (+ 보조 플라스미드)</td>
+          <td>여러 개의 <strong>선형(막대형)</strong> 이중가닥 DNA</td>
+        </tr>
+        <tr>
+          <td><strong>히스톤 단백질과 뉴클레오솜</strong></td>
+          <td>히스톤 없음 (유사 단백질로 느슨하게 응축)</td>
+          <td><strong>히스톤(H2A, H2B, H3, H4 각 2분자 팔량체)</strong>에 DNA가 감겨 <strong>뉴클레오솜</strong> 형성</td>
+        </tr>
+        <tr>
+          <td><strong>유전자 구조와 인트론</strong></td>
+          <td>대부분 인트론 없음 · <strong>오페론</strong> 구조로 밀집</td>
+          <td>대부분 <strong>엑손 + 인트론</strong> 분절 구조 · 개별 독립 조절</td>
+        </tr>
+        <tr>
+          <td><strong>DNA 복제 원점 수</strong></td>
+          <td><strong>1개</strong> (양방향 복제 진행)</td>
+          <td>염색체당 <strong>수백~수천 개</strong> (방대한 유전체를 빠르게 복제)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>DNA 반보존적 복제 증명: 메셀슨-스탈 실험</h2>
+
+    <p>
+      왓슨과 크릭은 이중나선 논문 끝부분에서 "염기 쌍의 특이적 결합이 유전 물질의 복사 메커니즘을 즉시 암시한다"고 적었습니다.
+      당시 DNA 복제 방식으로는 다음 3가지 가설이 경쟁했습니다.
+    </p>
+    <ul>
+      <li><strong>보존적 복제(Conservative)</strong>: 기존 부모 이중가닥이 통째로 보존되고, 완전히 새로운 이중가닥 1개가 따로 합성된다.</li>
+      <li><strong>반보존적 복제(Semiconservative)</strong>: 부모 이중가닥이 풀려 각각의 가닥이 주형이 되므로, 딸 DNA는 모두 <strong>부모 가닥 1개 + 새 가닥 1개</strong>로 이루어진다.</li>
+      <li><strong>분산적 복제(Dispersive)</strong>: 부모 DNA가 조각나고 새 DNA 조각이 곳곳에 끼어들어, 각 가닥 안에 옛 조각과 새 조각이 뒤섞인다.</li>
+    </ul>
+    <p>
+      1958년 매슈 메셀슨(Matthew Meselson)과 프랭클린 스탈(Franklin Stahl)은 질소의 안정 동위원소(방사성이 아닌 <strong>질량 차이</strong> 이용!)인 <strong>무거운 질소(\(^{15}\text{N}\))</strong>와 <strong>가벼운 질소(\(^{14}\text{N}\))</strong>, 그리고 밀도에 따라 DNA를 층별로 분리하는 <strong>염화세슘(\(\text{CsCl}\)) 밀도 기울기 초원심분리법</strong>을 이용해 "생물학 역사상 가장 아름다운 실험"을 수행했습니다.
+    </p>
+
+    <ol>
+      <li><strong>0세대(\(\text{G}_0\))</strong>: 대장균을 \(^{15}\text{N}\)만 포함된 배지에서 여러 세대 배양 → 모든 DNA가 무거운 이중가닥(<strong>\(^{15}\text{N}/^{15}\text{N}\)</strong>)이 되어 원심분리관 <strong>하층에 단일 띠(100%)</strong> 형성.</li>
+      <li><strong>1세대(\(\text{G}_1\))</strong>: 대장균을 \(^{14}\text{N}\) 배지로 옮겨 딱 1회 분열(약 20분) → 하층 띠가 완전히 사라지고 <strong>중간 밀도(중층, \(^{15}\text{N}/^{14}\text{N}\))에 단일 띠(100%)</strong>만 출현!
+        <br>→ <em>판정 1</em>: 보존적 복제라면 하층(50%)과 상층(50%) 두 띠가 나와야 하므로 <strong>보존적 복제 기각!</strong> (반보존적·분산적은 둘 다 중층 100%라 아직 구별 불가)</li>
+      <li><strong>2세대(\(\text{G}_2\))</strong>: \(^{14}\text{N}\) 배지에서 1회 더 분열 → <strong>중층(\(^{15}\text{N}/^{14}\text{N}\)) 50% + 상층(\(^{14}\text{N}/^{14}\text{N}\)) 50%</strong>의 두 띠가 정확히 \(1:1\) 비율로 분리!
+        <br>→ <em>판정 2</em>: 분산적 복제라면 모든 DNA가 균일하게 더 가벼워진 단일 띠(중층과 상층 사이) 1개만 나와야 하므로 <strong>분산적 복제 기각 → 반보존적 복제 최종 확정!</strong></li>
+    </ol>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 380" width="720" height="380" role="img" aria-label="메셀슨-스탈의 15N/14N DNA 반보존적 복제 증명 실험과 0·1·2·3세대 CsCl 원심분리 띠 예측">
+        <rect x="0" y="0" width="720" height="380" fill="#ffffff" />
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#1e293b">메셀슨-스탈 실험 (¹⁵N → ¹⁴N 배지 전환): 반보존적 복제 확정과 경쟁 가설 기각</text>
+
+        <!-- 범례 -->
+        <rect x="20" y="38" width="445" height="26" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <line x1="34" y1="51" x2="62" y2="51" stroke="#dc2626" stroke-width="3.5" />
+        <text x="68" y="55" font-size="11.5" fill="#b91c1c" font-weight="700">¹⁵N 가닥 (무거움)</text>
+        <line x1="180" y1="51" x2="208" y2="51" stroke="#2563eb" stroke-width="3.5" />
+        <text x="214" y="55" font-size="11.5" fill="#1d4ed8" font-weight="700">¹⁴N 가닥 (가벼움)</text>
+        <rect x="330" y="45" width="16" height="12" rx="2" fill="#7c3aed" />
+        <text x="352" y="55" font-size="11.5" fill="#6d28d9" font-weight="700">잡종 ¹⁵N/¹⁴N (중층)</text>
+
+        <!-- 좌측 메인 패널: 반보존적 복제 실제 결과 (0, 1, 2, 3세대) -->
+        <rect x="20" y="72" width="445" height="292" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="242" y="92" font-size="12.5" font-weight="700" text-anchor="middle" fill="#15803d">실제 실험 결과 = 반보존적 복제 (Semiconservative)</text>
+
+        <!-- 세대 헤더 -->
+        <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155">
+          <text x="78" y="114">0세대 (¹⁵N 배지)</text>
+          <text x="188" y="114">1세대 (¹⁴N 1회)</text>
+          <text x="298" y="114">2세대 (¹⁴N 2회)</text>
+          <text x="408" y="114">3세대 (¹⁴N 3회)</text>
+        </g>
+
+        <!-- DNA 가닥 모형 (상단 영역 y=126..182) -->
+        <!-- G0: 1개 (빨강/빨강) -->
+        <g>
+          <line x1="56" y1="146" x2="100" y2="146" stroke="#dc2626" stroke-width="3.2" />
+          <line x1="56" y1="154" x2="100" y2="154" stroke="#dc2626" stroke-width="3.2" />
+          <text x="78" y="173" font-size="10" text-anchor="middle" fill="#64748b">¹⁵N/¹⁵N (1개)</text>
+        </g>
+        <!-- G1: 2개 (빨강/파랑) -->
+        <g>
+          <line x1="166" y1="134" x2="210" y2="134" stroke="#dc2626" stroke-width="3" />
+          <line x1="166" y1="141" x2="210" y2="141" stroke="#2563eb" stroke-width="3" />
+          <line x1="166" y1="155" x2="210" y2="155" stroke="#2563eb" stroke-width="3" />
+          <line x1="166" y1="162" x2="210" y2="162" stroke="#dc2626" stroke-width="3" />
+          <text x="188" y="178" font-size="10" text-anchor="middle" fill="#64748b">잡종 2개 (100%)</text>
+        </g>
+        <!-- G2: 4개 (잡종 2 + 경질소 2) -->
+        <g>
+          <line x1="258" y1="132" x2="292" y2="132" stroke="#dc2626" stroke-width="2.6" />
+          <line x1="258" y1="138" x2="292" y2="138" stroke="#2563eb" stroke-width="2.6" />
+          <line x1="304" y1="132" x2="338" y2="132" stroke="#2563eb" stroke-width="2.6" />
+          <line x1="304" y1="138" x2="338" y2="138" stroke="#2563eb" stroke-width="2.6" />
+          <line x1="258" y1="152" x2="292" y2="152" stroke="#2563eb" stroke-width="2.6" />
+          <line x1="258" y1="158" x2="292" y2="158" stroke="#2563eb" stroke-width="2.6" />
+          <line x1="304" y1="152" x2="338" y2="152" stroke="#2563eb" stroke-width="2.6" />
+          <line x1="304" y1="158" x2="338" y2="158" stroke="#dc2626" stroke-width="2.6" />
+          <text x="298" y="178" font-size="10" text-anchor="middle" fill="#64748b">잡종 2 + 경 2</text>
+        </g>
+        <!-- G3: 8개 (잡종 2 + 경질소 6) -->
+        <g>
+          <line x1="368" y1="125" x2="398" y2="125" stroke="#dc2626" stroke-width="2.1" />
+          <line x1="368" y1="129" x2="398" y2="129" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="416" y1="125" x2="446" y2="125" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="416" y1="129" x2="446" y2="129" stroke="#dc2626" stroke-width="2.1" />
+          <line x1="368" y1="137" x2="398" y2="137" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="368" y1="141" x2="398" y2="141" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="416" y1="137" x2="446" y2="137" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="416" y1="141" x2="446" y2="141" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="368" y1="149" x2="398" y2="149" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="368" y1="153" x2="398" y2="153" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="416" y1="149" x2="446" y2="149" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="416" y1="153" x2="446" y2="153" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="368" y1="161" x2="398" y2="161" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="368" y1="165" x2="398" y2="165" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="416" y1="161" x2="446" y2="161" stroke="#2563eb" stroke-width="2.1" />
+          <line x1="416" y1="165" x2="446" y2="165" stroke="#2563eb" stroke-width="2.1" />
+          <text x="408" y="180" font-size="10" text-anchor="middle" fill="#64748b">잡종 2 + 경 6</text>
+        </g>
+
+        <!-- 원심분리관 가이드 점선 -->
+        <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,3">
+          <line x1="40" y1="226" x2="450" y2="226" />
+          <line x1="40" y1="258" x2="450" y2="258" />
+          <line x1="40" y1="290" x2="450" y2="290" />
+        </g>
+        <g font-size="10" fill="#64748b">
+          <text x="26" y="230">상</text>
+          <text x="26" y="262">중</text>
+          <text x="26" y="294">하</text>
+        </g>
+
+        <!-- 시험관 4개 -->
+        <!-- Tube 0 -->
+        <rect x="58" y="196" width="40" height="118" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="1.6" />
+        <rect x="61" y="285" width="34" height="10" rx="2" fill="#dc2626" />
+        <text x="78" y="330" font-size="10.5" text-anchor="middle" fill="#b91c1c" font-weight="700">하층 100%</text>
+        <text x="78" y="345" font-size="9.5" text-anchor="middle" fill="#64748b">(¹⁵N/¹⁵N)</text>
+
+        <!-- Tube 1 -->
+        <rect x="168" y="196" width="40" height="118" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="1.6" />
+        <rect x="171" y="253" width="34" height="10" rx="2" fill="#7c3aed" />
+        <text x="188" y="330" font-size="10.5" text-anchor="middle" fill="#6d28d9" font-weight="700">중층 100%</text>
+        <text x="188" y="345" font-size="9.5" text-anchor="middle" fill="#dc2626">→ 보존적 기각!</text>
+
+        <!-- Tube 2 -->
+        <rect x="278" y="196" width="40" height="118" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="1.6" />
+        <rect x="281" y="222" width="34" height="7" rx="2" fill="#2563eb" />
+        <rect x="281" y="254" width="34" height="7" rx="2" fill="#7c3aed" />
+        <text x="298" y="330" font-size="10.5" text-anchor="middle" fill="#1d4ed8" font-weight="700">상 50% · 중 50%</text>
+        <text x="298" y="345" font-size="9.5" text-anchor="middle" fill="#dc2626">→ 분산적 기각!</text>
+
+        <!-- Tube 3 -->
+        <rect x="388" y="196" width="40" height="118" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="1.6" />
+        <rect x="391" y="221" width="34" height="9" rx="2" fill="#2563eb" />
+        <rect x="391" y="255" width="34" height="4.5" rx="1.5" fill="#7c3aed" />
+        <text x="408" y="330" font-size="10.5" text-anchor="middle" fill="#1d4ed8" font-weight="700">상 75% · 중 25%</text>
+        <text x="408" y="345" font-size="9.5" text-anchor="middle" fill="#475569">n세대 중층 = 1/2ⁿ⁻¹</text>
+
+        <!-- 우측 패널: 기각된 두 가설의 예측 띠 -->
+        <rect x="480" y="38" width="222" height="156" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+        <text x="591" y="58" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">만약 보존적 복제였다면? (기각)</text>
+        <text x="536" y="76" font-size="10.5" text-anchor="middle" fill="#475569">1세대 예측</text>
+        <text x="646" y="76" font-size="10.5" text-anchor="middle" fill="#475569">2세대 예측</text>
+        <!-- 보존 1세대 -->
+        <rect x="518" y="84" width="36" height="82" rx="14" fill="#ffffff" stroke="#991b1b" stroke-width="1.4" />
+        <rect x="521" y="102" width="30" height="6" rx="1.5" fill="#2563eb" />
+        <rect x="521" y="144" width="30" height="6" rx="1.5" fill="#dc2626" />
+        <!-- 보존 2세대 -->
+        <rect x="628" y="84" width="36" height="82" rx="14" fill="#ffffff" stroke="#991b1b" stroke-width="1.4" />
+        <rect x="631" y="100" width="30" height="8" rx="1.5" fill="#2563eb" />
+        <rect x="631" y="146" width="30" height="4" rx="1.5" fill="#dc2626" />
+        <text x="591" y="183" font-size="10" text-anchor="middle" fill="#991b1b">1세대부터 중층 없이 상·하 두 띠만 출현</text>
+
+        <rect x="480" y="206" width="222" height="158" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2" />
+        <text x="591" y="226" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">만약 분산적 복제였다면? (기각)</text>
+        <text x="536" y="244" font-size="10.5" text-anchor="middle" fill="#475569">1세대 예측</text>
+        <text x="646" y="244" font-size="10.5" text-anchor="middle" fill="#475569">2세대 예측</text>
+        <!-- 분산 1세대 -->
+        <rect x="518" y="252" width="36" height="82" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.4" />
+        <rect x="521" y="288" width="30" height="7" rx="1.5" fill="#7c3aed" />
+        <!-- 분산 2세대 -->
+        <rect x="628" y="252" width="36" height="82" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.4" />
+        <rect x="631" y="276" width="30" height="7" rx="1.5" fill="#6366f1" />
+        <text x="591" y="352" font-size="10" text-anchor="middle" fill="#92400e">2세대에도 1개 띠만 위로 조금 이동 (분리 X)</text>
+      </svg>
+      <div class="caption">메셀슨-스탈의 \(^{15}\text{N}/^{14}\text{N}\) 초원심분리 결과. 1세대 중층 단일 띠로 보존적 복제를, 2세대 상층+중층 두 띠 분리로 분산적 복제를 완벽히 기각했다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>메셀슨-스탈 \(n\)세대 정량 일반식 (\(n \ge 1\), \(^{15}\text{N}\) DNA 1분자에서 출발해 \(^{14}\text{N}\) 배지 배양)</strong>
+      <ul>
+        <li>전체 DNA 이중가닥 분자 수: \(2^n\)개 (전체 단일가닥 수: \(2^{n+1}\)가닥)</li>
+        <li>최초의 무거운 \(^{15}\text{N}\) 단일가닥 수는 세대가 지나도 영원히 <strong>2가닥으로 일정</strong>하며, 각각 서로 다른 딸 DNA 분자에 1가닥씩 들어간다.</li>
+        <li>따라서 \(n \ge 1\)에서 <strong>하층(\(^{15}\text{N}/^{15}\text{N}\)) = 0개</strong>, <strong>중층(\(^{15}\text{N}/^{14}\text{N}\)) = 항상 2개</strong>, <strong>상층(\(^{14}\text{N}/^{14}\text{N}\)) = \(2^n - 2\)개</strong>!</li>
+        <li>비율 공식:
+          $$ \text{중층 비율} = \frac{2}{2^n} = \frac{1}{2^{n-1}},\qquad \text{상층 비율} = \frac{2^n - 2}{2^n} = 1 - \frac{1}{2^{n-1}},\qquad \text{전체 단일가닥 중 } {}^{15}\text{N}\text{ 비율} = \frac{2}{2^{n+1}} = \frac{1}{2^n} $$
+        </li>
+      </ul>
+    </div>
+
+    <h2>DNA 복제 메커니즘: 선도 가닥 vs 지연 가닥과 오카자키 절편</h2>
+
+    <p>
+      DNA 반보존적 복제는 염색체의 특정 서열인 <strong>복제 원점(origin of replication)</strong>에서 이중나선이 풀려 <strong>복제 거품(replication bubble)</strong>을 만들면서 시작됩니다.
+      복제 거품의 양쪽 끝을 <strong>복제 분기점(replication fork)</strong>이라 하며, 복제는 원점에서 양방향으로 진행됩니다.
+      그런데 이 과정이 단순한 지퍼 복사처럼 대칭적이지 않고 <strong>선도 가닥과 지연 가닥의 비대칭 구조</strong>를 띠는 근본적 이유가 있습니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 원리 유도 · 왜 지연 가닥과 오카자키 절편이 필연적으로 생기는가?</strong>
+      <p>DNA 복제에 참여하는 모든 <strong>DNA 중합효소(DNA polymerase)</strong>는 효소 활성 부위의 구조와 에너지 화학 때문에 절대 어길 수 없는 <strong>2가지 규칙</strong>을 지닙니다:</p>
+      <ol>
+        <li><strong>절대 방향성 규칙 (5' → 3' 중합만 가능!)</strong>: DNA 중합효소는 오직 기존 사슬의 자유 <code>3'-OH</code> 말단에 새 뉴클레오타이드(dNTP: dATP, dTTP, dGTP, dCTP)의 <code>5'-삼인산</code>을 공격·결합시켜 피로인산(\(\text{PP}_i\))을 떼어 내는 에너지로만 사슬을 늘릴 수 있습니다. 즉, <strong>새 DNA 가닥은 예외 없이 <code>5' → 3'</code> 방향으로 합성</strong>되며, 주형 가닥은 반대 방향(<code>3' → 5'</code>)으로 읽습니다. <em>(※ 만약 3'→5' 합성이었다면 교정 과정에서 5'-삼인산이 잘려 나갈 때 신장 에너지가 사라져 사슬 성장이 영구 중단되는 치명적 문제가 생긴다!)</em></li>
+        <li><strong>시발체(프라이머) 필수 규칙</strong>: DNA 중합효소는 맨땅에서 첫 뉴클레오타이드를 놓지 못하고 반드시 기존 <code>3'-OH</code> 말단이 필요합니다. 따라서 <strong>프라이메이스(primase, RNA 중합효소의 일종)</strong>가 먼저 짧은 <strong>RNA 프라이머</strong>(약 5~10 nt)를 깔아 주어야 복제가 시작됩니다.</li>
+      </ol>
+      <p>
+        <strong>결론</strong>: 부모 DNA 두 가닥은 <strong>역평행</strong>이므로, 복제 분기점이 한쪽(예: 오른쪽)으로 열릴 때:
+      </p>
+      <ul>
+        <li>주형이 <code>3' → 5'</code> 방향인 가닥에서는 새 가닥(<code>5' → 3'</code>)의 합성 방향이 <strong>복제 분기점 진행 방향과 일치</strong> → RNA 프라이머 <strong>1개</strong>만으로 끝까지 연속 합성 = <strong>선도 가닥(leading strand)</strong>!</li>
+        <li>반대쪽 주형이 <code>5' → 3'</code> 방향인 가닥에서는 새 가닥(<code>5' → 3'</code>)의 합성 방향이 <strong>복제 분기점 진행 방향과 정반대</strong> → 분기점이 조금 열릴 때마다 새 RNA 프라이머를 새로 깔고 뒤로 합성하는 과정을 반복(불연속 합성) = <strong>지연 가닥(lagging strand)</strong>과 <strong>오카자키 절편(Okazaki fragments)</strong>!</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 370" width="740" height="370" role="img" aria-label="DNA 복제 분기점에서의 선도 가닥 연속 합성과 지연 가닥 오카자키 절편 불연속 합성 및 핵심 효소 모식도">
+        <rect x="0" y="0" width="740" height="370" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">DNA 복제 분기점 메커니즘: 선도 가닥(연속) vs 지연 가닥(오카자키 절편 불연속)</text>
+
+        <!-- 복제 분기점 진행 방향 화살표 -->
+        <line x1="490" y1="46" x2="680" y2="46" stroke="#dc2626" stroke-width="2.4" />
+        <polygon points="684,46 672,40 672,52" fill="#dc2626" />
+        <text x="585" y="40" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">복제 분기점 풀림 방향 →</text>
+
+        <!-- 미복제 우측 이중나선 -->
+        <path d="M 520 175 Q 550 155 580 175 T 640 175 T 700 175" fill="none" stroke="#1e293b" stroke-width="3.2" />
+        <path d="M 520 195 Q 550 215 580 195 T 640 195 T 700 195" fill="none" stroke="#475569" stroke-width="3.2" />
+        <text x="708" y="176" font-size="11.5" font-weight="700" fill="#1e293b">5'</text>
+        <text x="708" y="200" font-size="11.5" font-weight="700" fill="#475569">3'</text>
+
+        <!-- 토포아이소머레이스 (회전효소) -->
+        <ellipse cx="645" cy="185" rx="22" ry="26" fill="rgba(16,185,129,0.16)" stroke="#059669" stroke-width="1.8" />
+        <text x="645" y="226" font-size="10.5" font-weight="700" text-anchor="middle" fill="#047857">회전효소</text>
+        <text x="645" y="239" font-size="9.5" text-anchor="middle" fill="#047857">(초나선 완화)</text>
+
+        <!-- 상단 주형 가닥 (3' 왼쪽 -> 5' 오른쪽) -->
+        <path d="M 52 106 L 430 106 L 520 175" fill="none" stroke="#1e293b" stroke-width="3.2" />
+        <text x="34" y="110" font-size="12" font-weight="700" fill="#1e293b">3'</text>
+        <text x="125" y="96" font-size="10.5" fill="#475569">부모 주형 가닥 (3' → 5')</text>
+
+        <!-- 하단 주형 가닥 (5' 왼쪽 -> 3' 오른쪽) -->
+        <path d="M 52 268 L 430 268 L 520 195" fill="none" stroke="#475569" stroke-width="3.2" />
+        <text x="34" y="272" font-size="12" font-weight="700" fill="#475569">5'</text>
+        <text x="125" y="286" font-size="10.5" fill="#475569">부모 주형 가닥 (5' → 3')</text>
+
+        <!-- 헬리케이스 (분기점 정점) -->
+        <polygon points="484,185 524,158 524,212" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+        <text x="514" y="189" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">헬리</text>
+        <text x="530" y="146" font-size="10" font-weight="700" fill="#b91c1c">헬리케이스 (수소 결합 절단)</text>
+
+        <!-- SSB 단백질 -->
+        <circle cx="468" cy="144" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1" />
+        <circle cx="456" cy="135" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1" />
+        <circle cx="468" cy="226" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1" />
+        <circle cx="456" cy="235" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1" />
+        <text x="415" y="191" font-size="9.5" text-anchor="middle" fill="#b45309">SSB (단일가닥 유지)</text>
+
+        <!-- 선도 가닥 (Leading strand): 5' 왼쪽 -> 3' 오른쪽 연속 합성 -->
+        <rect x="66" y="121" width="38" height="7" rx="2" fill="#f59e0b" />
+        <line x1="104" y1="124.5" x2="405" y2="124.5" stroke="#2563eb" stroke-width="4" />
+        <polygon points="413,124.5 401,118.5 401,130.5" fill="#2563eb" />
+        <text x="54" y="129" font-size="11" font-weight="700" fill="#2563eb">5'</text>
+        <text x="421" y="129" font-size="11" font-weight="700" fill="#2563eb">3'</text>
+        <text x="85" y="144" font-size="9.5" text-anchor="middle" fill="#b45309">RNA 프라이머</text>
+
+        <!-- 선도 가닥 DNA 중합효소 III -->
+        <ellipse cx="380" cy="124" rx="34" ry="18" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="1.8" />
+        <text x="380" y="96" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">DNA 중합효소 III</text>
+        <text x="235" y="147" font-size="12" font-weight="700" text-anchor="middle" fill="#1d4ed8">선도 가닥 (5' → 3' 연속 합성)</text>
+
+        <!-- 지연 가닥 (Lagging strand): 오른쪽 -> 왼쪽 3개 오카자키 절편 -->
+        <!-- 절편 1 (가장 먼저 합성됨, 왼쪽: 이미 연결효소가 결합 중) -->
+        <line x1="74" y1="248" x2="152" y2="248" stroke="#7c3aed" stroke-width="4" />
+        <polygon points="66,248 78,242 78,254" fill="#7c3aed" />
+        <text x="54" y="252" font-size="11" font-weight="700" fill="#6d28d9">3'</text>
+        <text x="112" y="236" font-size="10" font-weight="700" text-anchor="middle" fill="#6d28d9">오카자키 절편 1</text>
+
+        <!-- DNA 연결효소 (절편 1과 절편 2 사이 틈 봉합) -->
+        <circle cx="164" cy="248" r="13" fill="rgba(22,163,74,0.16)" stroke="#15803d" stroke-width="1.8" />
+        <text x="164" y="252" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">연결</text>
+        <text x="164" y="218" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">DNA 연결효소</text>
+
+        <!-- 절편 2 (중간) -->
+        <line x1="184" y1="248" x2="262" y2="248" stroke="#7c3aed" stroke-width="4" />
+        <polygon points="178,248 188,242 188,254" fill="#7c3aed" />
+        <rect x="262" y="244.5" width="30" height="7" rx="2" fill="#f59e0b" />
+        <text x="298" y="252" font-size="10.5" font-weight="700" fill="#b45309">5'</text>
+        <text x="235" y="236" font-size="10" font-weight="700" text-anchor="middle" fill="#6d28d9">오카자키 절편 2</text>
+
+        <!-- 절편 3 (가장 최근, 분기점 쪽에서 합성 중) -->
+        <line x1="330" y1="248" x2="394" y2="248" stroke="#7c3aed" stroke-width="4" />
+        <polygon points="322,248 334,242 334,254" fill="#7c3aed" />
+        <rect x="394" y="244.5" width="30" height="7" rx="2" fill="#f59e0b" />
+        <text x="430" y="252" font-size="10.5" font-weight="700" fill="#b45309">5'</text>
+        <text x="313" y="252" font-size="10.5" font-weight="700" fill="#6d28d9">3'</text>
+
+        <!-- 지연 가닥 DNA 중합효소 III + 프라이메이스 -->
+        <ellipse cx="348" cy="248" rx="26" ry="15" fill="rgba(124,58,237,0.14)" stroke="#7c3aed" stroke-width="1.6" />
+        <text x="355" y="226" font-size="10" font-weight="700" text-anchor="middle" fill="#6d28d9">절편 3 합성 (중합효소 III)</text>
+
+        <rect x="444" y="246" width="52" height="18" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+        <text x="470" y="258" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">프라이메이스</text>
+
+        <text x="370" y="302" font-size="11.5" font-weight="700" text-anchor="middle" fill="#6d28d9">지연 가닥 (분기점 반대쪽 ← 으로 5' → 3' 불연속 합성 · 가장 왼쪽 절편 1이 가장 먼저 생성!)</text>
+
+        <!-- 하단 요약 바 -->
+        <rect x="20" y="318" width="700" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="370" y="335" font-size="11" text-anchor="middle" fill="#1e293b">
+          <tspan font-weight="700">절대 법칙:</tspan> 선도 가닥과 지연 가닥 모두 새 DNA는 <tspan font-weight="700" fill="#1d4ed8">5' → 3'</tspan> 방향으로만 합성된다!
+        </text>
+        <text x="370" y="350" font-size="10.5" text-anchor="middle" fill="#475569">
+          이후 DNA 중합효소 I이 RNA 프라이머를 DNA로 교체하고, DNA 연결효소가 절편 사이의 틈(nick)을 인산다이에스터 결합으로 봉합한다.
+        </text>
+      </svg>
+      <div class="caption">DNA 복제 분기점의 핵심 효소와 선도·지연 가닥. 지연 가닥에서는 복제 분기점에서 멀리 떨어진 절편(절편 1)이 가장 먼저, 분기점에 가까운 절편(절편 3)이 가장 나중에 합성된다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>DNA 복제에 관여하는 핵심 효소·단백질 총정리 (대장균 기준)</caption>
+      <thead>
+        <tr>
+          <th>효소 / 단백질</th>
+          <th>핵심 기능</th>
+          <th>비고 및 주의점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>헬리케이스 (Helicase)</strong></td>
+          <td>염기 쌍 사이의 <strong>수소 결합</strong>을 끊어 이중나선을 두 단일가닥으로 분리</td>
+          <td>ATP 소모 · 공유 결합(인산다이에스터)은 건드리지 않음</td>
+        </tr>
+        <tr>
+          <td><strong>단일가닥 결합 단백질 (SSB)</strong></td>
+          <td>풀린 단일가닥 DNA에 결합하여 다시 이중나선으로 재결합·분해되는 것을 방지</td>
+          <td>효소가 아닌 구조 안정화 단백질</td>
+        </tr>
+        <tr>
+          <td><strong>회전효소 (Topoisomerase)</strong></td>
+          <td>복제 분기점 앞쪽의 꼬임 장력(초나선)을 일시 절단 후 재연결하여 완화</td>
+          <td>원핵생물에서는 DNA 자이레이스(gyrase)가 대표적</td>
+        </tr>
+        <tr>
+          <td><strong>프라이메이스 (Primase)</strong></td>
+          <td>주형 DNA에 상보적인 짧은 <strong>RNA 프라이머</strong>를 <code>5'→3'</code>로 합성</td>
+          <td>선도 가닥 1개, 지연 가닥은 오카자키 절편마다 1개씩 필요</td>
+        </tr>
+        <tr>
+          <td><strong>DNA 중합효소 III</strong></td>
+          <td>RNA 프라이머의 <code>3'-OH</code> 말단에 dNTP를 붙여 새 DNA를 <code>5'→3'</code>로 주 합성</td>
+          <td><code>3'→5'</code> 핵산외부가수분해 <strong>교정(proofreading)</strong> 기능 보유 → 오차율 \(10^{-9}\) 수준</td>
+        </tr>
+        <tr>
+          <td><strong>DNA 중합효소 I</strong></td>
+          <td>복제 후 남은 <strong>RNA 프라이머를 제거</strong>(<code>5'→3'</code> 분해)하고 그 빈자리를 DNA로 채움</td>
+          <td>채운 뒤 마지막 인산다이에스터 틈(nick)은 연결하지 못함</td>
+        </tr>
+        <tr>
+          <td><strong>DNA 연결효소 (Ligase)</strong></td>
+          <td>인접한 오카자키 절편 사이의 끊어진 <code>3'-OH</code>와 <code>5'-인산기</code>를 공유 결합으로 연결</td>
+          <td>지연 가닥 성숙에 필수 · 유전자 재조합 실험에도 핵심 활용</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>진핵생물 선형 DNA의 말단 복제 문제와 텔로미어(Telomere)</strong>
+      <p>
+        원형 DNA인 세균은 마지막 RNA 프라이머가 제거되어도 바로 앞 절편의 <code>3'-OH</code>가 이어지므로 틈을 완벽히 메울 수 있습니다.
+        그러나 <strong>선형 DNA</strong>인 진핵생물은 지연 가닥 맨 끝(5' 말단)의 RNA 프라이머를 제거하고 나면 그 앞쪽에 <code>3'-OH</code>를 제공할 DNA가 없어, 세포가 분열할 때마다 염색체 말단이 조금씩 짧아집니다!
+        이를 대비해 염색체 양끝에는 유전 정보가 없는 반복 서열(사람: <code>5'-TTAGGG-3'</code>)인 <strong>텔로미어</strong>가 완충재로 붙어 있으며, 생식세포·줄기세포·암세포는 RNA 주형을 품은 역전사 효소인 <strong>텔로머레이스(telomerase)</strong>로 텔로미어 길이를 복구합니다.
+      </p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 샤가프 법칙 · 메셀슨-스탈 정량 계산 · 복제 방향 추론</strong>
+      <p>
+        어떤 이중가닥 DNA 분자 X는 총 <strong>400개의 염기(200염기쌍)</strong>로 이루어져 있으며, 이중가닥 전체에서 아데닌(A)의 비율이 <strong>30%</strong>이다.
+        (가) DNA X의 단일가닥 I에서 구아닌(G)은 35개이고, (나) DNA X가 \(^{15}\text{N}\)으로만 표지된 상태에서 \(^{14}\text{N}\) 배지로 옮겨져 <strong>3회 연속 복제</strong>되었다.
+      </p>
+      <ol>
+        <li><strong>DNA X의 전체 염기 수와 총 수소 결합 수 구하기</strong>:
+          <br>전체 염기 400개 중 \(\text{A} = 400 \times 0.30 = 120\)개이므로 \(\text{T} = 120\)개(A–T 120쌍).
+          나머지 \(400 - 240 = 160\)개가 G와 C이므로 \(\text{G} = \text{C} = 80\)개(G–C 80쌍).
+          <br>총 수소 결합 수 \(= 2 \times 120 + 3 \times 80 = 240 + 240 = \mathbf{480\text{개}}\)!</li>
+        <li><strong>상보 가닥 II의 구아닌(\(\text{G}_2\)) 수 구하기</strong>:
+          <br>이중가닥 전체의 \(\text{G} = \text{G}_1 + \text{G}_2 = 80\)개이고, \(\text{G}_1 = 35\)개이므로 \(\text{G}_2 = 80 - 35 = \mathbf{45\text{개}}\) (또한 \(\text{C}_1 = \text{G}_2 = 45\)개, \(\text{C}_2 = \text{G}_1 = 35\)개!).</li>
+        <li><strong>\(^{14}\text{N}\) 배지 3회 복제(3세대) 후 결과 계산</strong>:
+          <ul>
+            <li>생성된 총 DNA 분자 수 \(= 2^3 = \mathbf{8\text{개}}\) (총 16가닥).</li>
+            <li>중층(\(^{15}\text{N}/^{14}\text{N}\)) 분자 수 \(= \mathbf{2\text{개}}\) (비율 \(\frac{2}{8} = 25\%\)), 상층(\(^{14}\text{N}/^{14}\text{N}\)) 분자 수 \(= 8 - 2 = \mathbf{6\text{개}}\) (비율 \(75\%\)), 하층 \(= 0\)개.</li>
+            <li>3회 복제 동안 새로 소비된 \(^{14}\text{N}\) 포함 구아닌(G) 뉴클레오타이드 수:
+              새로 만들어진 DNA 분자 환산량 \(= 2^3 - 1 = 7\)분자 분량 → \(7 \times 80 = \mathbf{560\text{개}}\)! <em>(주의: 최초 부모 1분자는 이미 있었으므로 \(8 \times 80 = 640\)이 아니라 \((2^n - 1) \times 80\)!)</em></li>
+          </ul>
+        </li>
+        <li><strong>복제 방향 추론 보너스 (복제 분기점이 오른쪽으로 열릴 때)</strong>:
+          <br>위쪽 주형 가닥이 왼쪽 <code>3'</code> → 오른쪽 <code>5'</code>라면 새 가닥은 <code>5'→3'</code>으로 <strong>오른쪽 연속 합성(선도 가닥)</strong>이 되고, 아래쪽 주형 가닥(왼쪽 <code>5'</code> → 오른쪽 <code>3'</code>)의 새 가닥은 오른쪽에서 왼쪽으로 <code>5'→3'</code> <strong>불연속 합성(지연 가닥 · 오카자키 절편)</strong>이 되며, 가장 왼쪽(분기점에서 가장 먼) 절편이 가장 먼저 합성되었다!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 유전 물질 규명 3대 실험과 DNA 반보존적 복제(메셀슨-스탈 · 선도/지연 가닥)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "단백질은 20글자(아미노산)로 이루어진 풍부한 언어인데, DNA는 고작 4글자(A, T, G, C)뿐이다. 1940년대 과학자들이 왜 DNA를 유전 물질 후보에서 의심했을까?" ② "복사기처럼 DNA를 복제할 때, 왜 세포는 두 가닥을 똑같이 한 방향으로 쭉 복사하지 못하고 한쪽 가닥을 굳이 조각조각(오카자키 절편) 뒤로 끊어가며 붙이는 번거로운 일을 할까?" ③ "메셀슨-스탈 실험에서 1세대 결과만 보고는 반보존적 복제라고 확정할 수 없는 이유는 무엇인가?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"허시-체이스 실험에서 \(^{32}\text{P}\)는 방사성이고, 메셀슨-스탈 실험의 \(^{15}\text{N}\)도 방사성 동위원소다"</em> → <strong>최빈출 오개념!</strong> <strong>처방</strong>: \(^{32}\text{P}, ^{35}\text{S}\)는 방사선을 내는 <strong>방사성 동위원소</strong>(방사능 측정)이지만, \(^{15}\text{N}\)은 방사선이 나오지 않는 <strong>안정(비방사성) 동위원소</strong>로 오직 중성자 1개 더 많은 <strong>밀도 차이</strong>를 CsCl 초원심분리로 분리했음을 명확히 대비하라! ② <em>"지연 가닥은 3'→5' 방향으로 합성된다"</em> → <strong>절대 금지 오개념!</strong> 지연 가닥도 개개의 오카자키 절편은 <strong>100% <code>5'→3'</code> 방향</strong>으로 합성된다. 단지 전체 복제 분기점이 열리는 방향과 거꾸로 신장할 뿐이다! ③ <em>"오카자키 절편 중 복제 분기점에 가장 가까운 조각이 가장 먼저 만들어졌다"</em> → 정반대! 분기점이 처음 열렸던 <strong>복제 원점 쪽(분기점에서 가장 먼 조각)</strong>이 가장 먼저 합성되었고, 분기점이 새로 열릴 때마다 안쪽(분기점 가까이)에 새 프라이머와 새 절편이 추가된다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>[양방향 고속도로 아스팔트 포장 비유]</strong>를 그려라! 중앙선(복제 분기점)이 오른쪽으로 계속 뚫리며 공사가 진행되는데, 아스팔트 포장 기계(DNA 중합효소)는 <strong>오직 차선 진행 방향(5'→3')으로만 앞으로 전진</strong>할 수 있다. 오른쪽 차선(선도 가닥)은 뚫리는 대로 멈춤 없이 쭉 깔지만, 왼쪽 차선(지연 가닥)은 차선 방향이 왼쪽이므로 기계가 새로 뚫린 구간까지 껑충 뛰어가(프라이메이스) 왼쪽으로 후진 포장(오카자키 절편)하고 이전 구간과 이음매(DNA 연결효소)를 메워야 한다! 이 비유 한 번이면 선도/지연 가닥과 오카자키 절편 생성 순서가 영구히 각인된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 통합과학1 <em>핵산의 구조(단위체 뉴클레오타이드)</em>와 일반 선택 생명과학 <em>세포 주기 S기 DNA 복제</em>가 선수 개념이며, 바로 이어지는 2단원 <em>전사(RNA 중합효소의 5'→3' 합성 — 프라이머 불필요와 대비!)</em> 및 4단원 <em>PCR(프라이머 설계·Taq DNA 중합효소)</em>으로 직결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·모의고사 3대 킬러 문항: ① <strong>복제 거품 전체(양방향 2개 분기점) 제시</strong> 시 한 가닥이 왼쪽 분기점에서는 선도 가닥, 오른쪽 분기점에서는 지연 가닥이 됨을 판독하기! ② <strong>\(^{14}\text{N}\) → \(^{15}\text{N}\) 역방향 배지 전환</strong>이나 1세대 후 배지를 다시 바꾸는 변형 메셀슨-스탈 문제(가닥 그림을 직접 그려 세면 실수 0%), ③ <strong>단일가닥 염기 비율(\(\text{A}_1/\text{T}_1\) vs 전체 \(\text{A}/\text{T}=1\))</strong> 및 새로 합성된 DNA에 쓰인 뉴클레오타이드 수(\(2^n - 1\)배) 계산 함정.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 유전 정보의 흐름: 전사와 번역 (중심 원리) -->
+    <!-- ===================================================================== -->
+    <h1>유전 정보의 흐름: 전사와 번역 (중심 원리)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 및 성취기준 · <var>12유전02-01</var> <var>12유전02-02</var></span>
+      <ul>
+        <li><strong>생명 중심 원리 기초(통합과학1)</strong>: DNA의 유전 정보는 핵 속에서 mRNA로 <strong>전사</strong>되고, 세포질의 리보솜에서 아미노산 서열로 <strong>번역</strong>되어 단백질을 합성합니다.</li>
+        <li><strong>이 단원의 심화 목표</strong>: DNA의 두 가닥 중 어느 가닥이 <strong>주형 가닥</strong>인지 방향성(<code>3'→5'</code> vs <code>5'→3'</code>)으로 판별하고, 진핵세포의 <strong>RNA 스플라이싱</strong>, <strong>64종 코돈 표 해독</strong>, <strong>리보솜 A·P·E 자리의 번역 동역학</strong>, 그리고 단일 염기 변화가 일으키는 <strong>점 돌연변이 4종</strong>의 결과를 정확히 예측합니다.</li>
+      </ul>
+    </div>
+
+    <h2>유전자와 단백질의 관계: 비들-테이텀 실험과 생명 중심 원리</h2>
+
+    <h3>비들-테이텀(Beadle &amp; Tatum, 1941)의 1유전자-1효소설</h3>
+    <p>
+      유전자가 도대체 세포 안에서 어떤 일을 하여 눈동자 색이나 혈액형 같은 <strong>형질</strong>을 나타내는가?
+      1902년 의사 개로드(Garrod)가 유전병 알캅톤뇨증이 특정 대사 효소의 결핍 때문임을 제안한 데 이어,
+      조지 비들과 에드워드 테이텀은 반수체(\(n\))여서 열성 돌연변이가 곧바로 발현되고 최소 배지(무기염류·포도당·비오틴)만으로 자랄 수 있는 <strong>붉은빵곰팡이(<em>Neurospora crassa</em>)</strong>에 X선을 쬐어 <strong>아르지닌(arginine) 영양 요구 돌연변이주</strong>를 얻었습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>비들-테이텀의 붉은빵곰팡이 아르지닌 합성 경로 규명 실험 (O: 생장, X: 생장 불가)</caption>
+      <thead>
+        <tr>
+          <th>균주</th>
+          <th>최소 배지(MM)</th>
+          <th>MM + 오르니틴</th>
+          <th>MM + 시트룰린</th>
+          <th>MM + 아르지닌</th>
+          <th>결손된 효소 및 유전자</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>야생형</strong></td>
+          <td>O</td>
+          <td>O</td>
+          <td>O</td>
+          <td>O</td>
+          <td>모든 효소(효소 1, 2, 3) 정상</td>
+        </tr>
+        <tr>
+          <td><strong>돌연변이 I형</strong></td>
+          <td>X</td>
+          <td><strong>O</strong></td>
+          <td><strong>O</strong></td>
+          <td><strong>O</strong></td>
+          <td><strong>효소 1</strong> 결손 (전구 물질 → 오르니틴 차단)</td>
+        </tr>
+        <tr>
+          <td><strong>돌연변이 II형</strong></td>
+          <td>X</td>
+          <td>X</td>
+          <td><strong>O</strong></td>
+          <td><strong>O</strong></td>
+          <td><strong>효소 2</strong> 결손 (오르니틴 → 시트룰린 차단)</td>
+        </tr>
+        <tr>
+          <td><strong>돌연변이 III형</strong></td>
+          <td>X</td>
+          <td>X</td>
+          <td>X</td>
+          <td><strong>O</strong></td>
+          <td><strong>효소 3</strong> 결손 (시트룰린 → 아르지닌 차단)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      각 돌연변이주는 서로 다른 <strong>단일 유전자</strong>에 손상을 입었으며, 차단된 단계 이후의 중간 산물을 넣어 주면 생장을 회복했습니다.
+      따라서 대사 경로 순서는 <code>전구 물질 —(효소 1)→ 오르니틴 —(효소 2)→ 시트룰린 —(효소 3)→ 아르지닌</code>임이 밝혀졌고(<em>더 많은 돌연변이주를 살릴 수 있는 물질일수록 경로의 뒤쪽 산물!</em>),
+      비들과 테이텀은 <strong>1유전자-1효소설</strong>을 제창했습니다.
+    </p>
+    <ul>
+      <li><strong>개념의 현대적 확장</strong>: ① 효소가 아닌 구조·수송 단백질(케라틴, 콜라겐, 헤모글로빈 등)도 유전자가 암호화하므로 → <strong>1유전자-1단백질설</strong>, ② 헤모글로빈처럼 서로 다른 2종(\(\alpha, \beta\))의 폴리펩타이드 사슬이 모여 하나의 단백질을 이루므로 → <strong>1유전자-1폴리펩타이드설</strong>, ③ 나아가 현대 분자생물학에서는 진핵생물의 <strong>선택적 스플라이싱</strong>(1유전자 → 여러 폴리펩타이드)과 rRNA·tRNA·miRNA처럼 번역되지 않는 <strong>기능성 RNA 유전자</strong>까지 포함하여 유전자를 정의합니다.</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>생명 중심 원리 (Central Dogma, Francis Crick, 1958)</strong>
+      $$ \text{DNA} \xrightarrow{\;\text{전사 (Transcription)}\;} \text{RNA (mRNA)} \xrightarrow{\;\text{번역 (Translation)}\;} \text{폴리펩타이드 (단백질)} $$
+      <p>
+        유전 정보는 DNA에서 자가 <strong>복제</strong>되거나 RNA를 거쳐 단백질로 흐르며, <strong>단백질의 아미노산 서열에서 다시 핵산(RNA/DNA)으로 역류하지 않는다</strong>.
+        <em>(※ 보충: HIV 같은 레트로바이러스는 역전사 효소로 \(\text{RNA} \to \text{DNA}\) <strong>역전사</strong>를, 일부 RNA 바이러스는 \(\text{RNA} \to \text{RNA}\) 복제를 수행하지만, 단백질 → 핵산의 역번역은 자연계에 존재하지 않는다!)</em>
+      </p>
+    </div>
+
+    <h2>전사와 진핵생물의 RNA 가공(스플라이싱)</h2>
+
+    <p>
+      <strong>전사(transcription)</strong>는 DNA의 특정 유전자 영역을 주형으로 삼아 <strong>RNA 중합효소(RNA polymerase)</strong>가 상보적인 단일가닥 RNA를 합성하는 과정입니다.
+      DNA 복제와 달리 RNA 중합효소는 <strong>프라이머가 필요 없고</strong>, 별도의 헬리케이스 도움 없이 스스로 DNA 이중나선을 국소적으로 풀어내며 <strong>5' → 3'</strong> 방향으로 리보뉴클레오타이드(NTP: ATP, UTP, GTP, CTP)를 중합합니다.
+    </p>
+
+    <ul>
+      <li><strong>주형 가닥 vs 비주형(암호화) 가닥</strong>:
+        <ul>
+          <li><strong>주형 가닥(template strand, 안티센스 가닥)</strong>: RNA 중합효소가 실제로 <strong>3' → 5'</strong> 방향으로 읽고 상보적 염기 쌍(\(\text{A}_{\text{DNA}}\to\text{U}_{\text{RNA}},\; \text{T}\to\text{A},\; \text{G}\to\text{C},\; \text{C}\to\text{G}\))을 맞추는 가닥입니다.</li>
+          <li><strong>비주형 가닥(non-template / coding strand, 센스 가닥)</strong>: 방향이 <strong>5' → 3'</strong>이며, 합성된 mRNA(<code>5'→3'</code>)와 <strong>T가 U로 바뀐 것만 빼고 염기 서열이 100% 동일</strong>합니다!</li>
+        </ul>
+      </li>
+      <li><strong>전사의 3단계</strong>:
+        <ol>
+          <li><strong>개시(Initiation)</strong>: RNA 중합효소가 유전자 앞쪽의 특정 염기 서열인 <strong>프로모터(promoter)</strong>(진핵에서는 <code>TATA 박스</code>에 <strong>전사 인자</strong>가 먼저 결합한 뒤 RNA 중합효소 II가 합류)에 결합해 이중나선을 풉니다.</li>
+          <li><strong>신장(Elongation)</strong>: RNA 중합효소가 주형 가닥을 <code>3'→5'</code>로 이동하며 RNA를 <code>5'→3'</code>로 합성합니다. 지나간 뒤쪽 DNA는 곧바로 다시 이중나선으로 닫힙니다.</li>
+          <li><strong>종결(Termination)</strong>: 원핵생물은 종결 서열(머리핀 구조 형성 또는 Rho 인자)에서, 진핵생물은 폴리아데닐화 신호(<code>AAUAAA</code>) 이후 RNA 절단으로 전사가 끝나고 mRNA와 효소가 DNA에서 떨어집니다.</li>
+        </ol>
+      </li>
+    </ul>
+
+    <h3>진핵생물 특유의 RNA 가공(Processing)과 스플라이싱</h3>
+    <p>
+      원핵생물은 핵막이 없어 전사 중인 mRNA에 곧바로 리보솜이 붙어 <strong>전사와 번역이 세포질에서 동시에</strong> 일어납니다.
+      반면 진핵생물은 핵 안에서 방금 전사된 <strong>전구체 mRNA(pre-mRNA)</strong>가 핵공을 통해 세포질로 나가기 전에 반드시 <strong>3가지 가공</strong>을 거쳐 <strong>성숙 mRNA</strong>가 됩니다.
+    </p>
+    <ol>
+      <li><strong>5' 모자(5'-cap) 씌우기</strong>: pre-mRNA의 5' 말단에 변형된 구아닌(7-메틸구아노신)이 거꾸로 결합 → 분해 효소로부터 보호 + 핵공 수송 신호 + 리보솜 결합 촉진!</li>
+      <li><strong>3' 폴리-A 꼬리(poly-A tail) 붙이기</strong>: 3' 말단에 50~250개의 아데닌(A) 뉴클레오타이드 연속 부착 → mRNA의 세포질 내 수명과 안정성 연장 + 핵 밖 방출 촉진!</li>
+      <li><strong>RNA 스플라이싱(RNA splicing)</strong>: 진핵 유전자에는 단백질 정보를 담고 있는 <strong>엑손(exon)</strong> 사이에 비암호화 구간인 <strong>인트론(intron)</strong>이 끼어 있습니다. snRNA와 단백질로 이루어진 거대 복합체 <strong>스플라이소좀(spliceosome)</strong>이 <strong>인트론을 정밀하게 잘라내 제거하고, 남은 엑손들만 이어 붙여</strong> 성숙 mRNA를 완성합니다!</li>
+    </ol>
+
+    <h2>유전 부호(코돈)의 특성과 해독 원리</h2>
+
+    <div class="proof-box">
+      <strong>수학적 필연성 · 왜 코돈은 반드시 3개의 염기(3염기 조합)여야 하는가?</strong>
+      <p>핵산의 염기는 4종류(A, U, G, C), 단백질을 구성하는 표준 아미노산은 <strong>20종류</strong>입니다.</p>
+      <ul>
+        <li>1염기 = 1아미노산이라면: \(4^1 = 4 &lt; 20\) (16종 지정 불가)</li>
+        <li>2염기 = 1아미노산이라면: \(4^2 = 16 &lt; 20\) (최소 4종 지정 불가)</li>
+        <li><strong>3염기 = 1아미노산이라면</strong>: \(4^3 = \mathbf{64} &gt; 20\) → 20종 아미노산과 종결 신호까지 넉넉히 지정 가능!</li>
+      </ul>
+      <p>1961년 니렌버그와 마태이(Nirenberg &amp; Matthaei)는 인공 합성 <code>poly-U (UUUUUU...)</code> mRNA를 무세포 번역계에 넣어 <strong>페닐알라닌(Phe)</strong>만으로 이루어진 폴리펩타이드가 생성됨을 확인함으로써 최초의 코돈 <code>UUU = Phe</code>를 해독했습니다.</p>
+    </div>
+
+    <ul>
+      <li><strong>64종 코돈의 구성</strong>:
+        <ul>
+          <li><strong>개시 코돈(1종)</strong>: <strong><code>5'-AUG-3'</code></strong> — <strong>메싸이오닌(Met)</strong>을 지정하는 동시에, 번역의 시작 위치와 <strong>해독틀(reading frame)</strong>을 결정합니다! (유전자 중간의 <code>AUG</code>도 Met 지정)</li>
+          <li><strong>종결 코돈(3종)</strong>: <strong><code>UAA</code>, <code>UAG</code>, <code>UGA</code></strong> — 대응하는 tRNA와 아미노산이 없으며, 번역을 끝내는 정지 신호로만 작동합니다.</li>
+          <li><strong>아미노산을 지정하는 코돈 = 총 61종</strong> (64 − 3 = 61).</li>
+        </ul>
+      </li>
+      <li><strong>유전 부호의 4대 핵심 성질</strong>:
+        <ol>
+          <li><strong>중복성(축퇴성, degeneracy)</strong>: 61종 코돈이 20종 아미노산을 지정하므로 대부분 아미노산(Met·Trp 제외)은 2~6개의 코돈을 가집니다. 특히 <strong>3번째 염기가 달라도 같은 아미노산</strong>을 지정하는 경우가 많아(예: <code>GGU, GGC, GGA, GGG</code> 모두 Gly) 점 돌연변이의 충격을 흡수하는 완충 장치 역할을 합니다.</li>
+          <li><strong>특이성(비모호성)</strong>: 여러 코돈이 한 아미노산을 지정할 수는 있어도(다대일), <strong>하나의 코돈이 두 종류 이상의 아미노산을 지정하지는 않습니다</strong>(일대다 불가).</li>
+          <li><strong>비중첩성 · 연속성</strong>: 개시 코돈 <code>AUG</code>부터 3염기씩 겹치거나 건너뛰지 않고 연속적으로 해독됩니다.</li>
+          <li><strong>보편성(universality)</strong>: 세균에서 사람까지 지구상의 거의 모든 생물이 동일한 유전 부호 표를 사용합니다(일부 미토콘드리아·원생생물 미세 예외 존재). 이는 <strong>모든 생물이 공통 조상에서 진화했음</strong>을 뒷받침하며, 사람 인슐린 유전자를 대장균에 넣어 발현시키는 <strong>유전자 재조합의 이론적 토대</strong>입니다!</li>
+        </ol>
+      </li>
+    </ul>
+
+    <table class="striped codon-table">
+      <caption>표준 mRNA 유전 부호 표 (5' 첫째 염기 → 둘째 염기 → 3' 셋째 염기, 64종 완전체)</caption>
+      <thead>
+        <tr>
+          <th>첫째(5')</th>
+          <th>둘째: U</th>
+          <th>둘째: C</th>
+          <th>둘째: A</th>
+          <th>둘째: G</th>
+          <th>셋째(3')</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>U</strong></td>
+          <td>UUU Phe<br>UUC Phe<br>UUA Leu<br>UUG Leu</td>
+          <td>UCU Ser<br>UCC Ser<br>UCA Ser<br>UCG Ser</td>
+          <td>UAU Tyr<br>UAC Tyr<br><strong>UAA 종결</strong><br><strong>UAG 종결</strong></td>
+          <td>UGU Cys<br>UGC Cys<br><strong>UGA 종결</strong><br>UGG Trp</td>
+          <td>U<br>C<br>A<br>G</td>
+        </tr>
+        <tr>
+          <td><strong>C</strong></td>
+          <td>CUU Leu<br>CUC Leu<br>CUA Leu<br>CUG Leu</td>
+          <td>CCU Pro<br>CCC Pro<br>CCA Pro<br>CCG Pro</td>
+          <td>CAU His<br>CAC His<br>CAA Gln<br>CAG Gln</td>
+          <td>CGU Arg<br>CGC Arg<br>CGA Arg<br>CGG Arg</td>
+          <td>U<br>C<br>A<br>G</td>
+        </tr>
+        <tr>
+          <td><strong>A</strong></td>
+          <td>AUU Ile<br>AUC Ile<br>AUA Ile<br><strong>AUG Met(개시)</strong></td>
+          <td>ACU Thr<br>ACC Thr<br>ACA Thr<br>ACG Thr</td>
+          <td>AAU Asn<br>AAC Asn<br>AAA Lys<br>AAG Lys</td>
+          <td>AGU Ser<br>AGC Ser<br>AGA Arg<br>AGG Arg</td>
+          <td>U<br>C<br>A<br>G</td>
+        </tr>
+        <tr>
+          <td><strong>G</strong></td>
+          <td>GUU Val<br>GUC Val<br>GUA Val<br>GUG Val</td>
+          <td>GCU Ala<br>GCC Ala<br>GCA Ala<br>GCG Ala</td>
+          <td>GAU Asp<br>GAC Asp<br>GAA Glu<br>GAG Glu</td>
+          <td>GGU Gly<br>GGC Gly<br>GGA Gly<br>GGG Gly</td>
+          <td>U<br>C<br>A<br>G</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>번역 메커니즘: 리보솜 A·P·E 자리와 폴리펩타이드 신장</h2>
+
+    <p>
+      <strong>번역(translation)</strong>은 핵산의 4염기 언어(mRNA 코돈)를 20아미노산의 단백질 언어로 옮기는 과정으로, <strong>tRNA(운반 RNA)</strong>가 통역사, <strong>리보솜(ribosome)</strong>이 조립 공장 역할을 합니다.
+    </p>
+    <ul>
+      <li><strong>tRNA의 구조와 충전</strong>: 단일가닥 RNA가 분자 내 수소 결합으로 접혀 2차원 클로버잎(3차원 L자) 구조를 이룹니다. 한쪽 끝 <strong>3' 말단(<code>CCA</code> 서열)</strong>에는 <strong>아미노아실-tRNA 합성효소</strong>(20종 존재, ATP 소모)가 해당 아미노산을 특이적으로 부착하고, 반대쪽 루프에는 mRNA 코돈(<code>5'→3'</code>)과 <strong>역평행 상보 결합</strong>하는 3염기 <strong>안티코돈(<code>3'→5'</code>)</strong>이 노출되어 있습니다.
+        <em>(예: mRNA 개시 코돈 <code>5'-AUG-3'</code> ↔ tRNA 안티코돈 <code>3'-UAC-5'</code>, 즉 5'→3'으로 쓰면 <code>5'-CAU-3'</code>!)</em></li>
+      <li><strong>리보솜의 3개 결합 자리 (A · P · E)</strong>: rRNA와 단백질로 구성된 대단위체 + 소단위체 복합체이며, 펩타이드 결합 형성의 실제 촉매는 단백질이 아니라 대단위체의 <strong>rRNA(리보자임)</strong>입니다.
+        <ul>
+          <li><strong>A 자리 (Aminoacyl site)</strong>: 다음 코돈에 맞는 새 아미노아실-tRNA가 들어오는 <strong>입구</strong>.</li>
+          <li><strong>P 자리 (Peptidyl site)</strong>: 자라고 있는 폴리펩타이드 사슬을 달고 있는 tRNA가 머무는 <strong>작업대</strong>.</li>
+          <li><strong>E 자리 (Exit site)</strong>: 아미노산을 넘겨주고 빈손이 된 tRNA가 빠져나가는 <strong>출구</strong>.</li>
+        </ul>
+      </li>
+      <li><strong>번역의 3단계 동역학</strong>:
+        <ol>
+          <li><strong>개시(Initiation)</strong>: 리보솜 소단위체가 mRNA 5' 말단에 결합해 <code>5'→3'</code>로 스캔하다가 <strong>개시 코돈 <code>AUG</code></strong>를 찾으면, Met을 단 <strong>개시 tRNA가 예외적으로 A 자리가 아닌 P 자리에 직접 결합</strong>! 뒤이어 대단위체가 합체하여 번역 개시 복합체 완성(GTP 소모).</li>
+          <li><strong>신장(Elongation) — 3박자 반복</strong>:
+            ① <em>코돈 인식</em>: A 자리의 mRNA 코돈과 상보적인 안티코돈을 가진 새 아미노아실-tRNA가 진입 →
+            ② <em>펩타이드 결합 형성</em>: P 자리의 폴리펩타이드 사슬이 통째로 A 자리의 새 아미노산으로 옮겨가 펩타이드 결합 형성(<strong>N-말단 → C-말단</strong> 방향 성장!) →
+            ③ <em>자리옮김(Translocation)</em>: 리보솜이 mRNA를 따라 <strong>5' → 3' 방향으로 정확히 1코돈(3염기) 이동</strong>! 그 결과 빈 tRNA는 P→E 자리로 옮겨져 방출되고, 폴리펩타이드를 단 tRNA는 A→P 자리로 이동하며, A 자리는 비어 다음 코돈을 맞는다!</li>
+          <li><strong>종결(Termination)</strong>: A 자리에 <strong>종결 코돈(<code>UAA</code>, <code>UAG</code>, <code>UGA</code>)</strong>이 도달하면 tRNA 대신 <strong>방출 인자(release factor)</strong> 단백질이 A 자리에 결합 → P 자리 tRNA와 폴리펩타이드 사이의 결합을 가수분해하여 완성된 폴리펩타이드를 방출하고 리보솜·mRNA가 해리됨!</li>
+        </ol>
+      </li>
+      <li><strong>폴리솜(Polysome)</strong>: 하나의 mRNA 가닥에 리보솜 수십 개가 줄지어 붙어 동시에 번역함으로써 단시간에 동일한 단백질을 대량 생산합니다. (mRNA의 <strong>3' 쪽에 있는 리보솜일수록 더 길게 신장된 폴리펩타이드</strong>를 달고 있다!)</li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 450" width="740" height="450" role="img" aria-label="진핵세포의 전사, RNA 스플라이싱, 그리고 리보솜 A·P·E 자리 번역 통합 모식도">
+        <rect x="0" y="0" width="740" height="450" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">진핵세포의 유전 정보 발현 통합도: 전사 → 스플라이싱 → 리보솜 A·P·E 번역</text>
+
+        <!-- 핵 영역 -->
+        <rect x="18" y="38" width="704" height="162" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+        <text x="32" y="57" font-size="12" font-weight="700" fill="#1e40af">① 핵 (Nucleus): 전사 및 RNA 가공 (스플라이싱)</text>
+
+        <!-- DNA 이중가닥 -->
+        <line x1="65" y1="78" x2="646" y2="78" stroke="#64748b" stroke-width="2.6" />
+        <line x1="65" y1="96" x2="646" y2="96" stroke="#1e293b" stroke-width="3" />
+        <text x="42" y="82" font-size="11" font-weight="700" fill="#64748b">5'</text>
+        <text x="654" y="82" font-size="10.5" font-weight="700" fill="#64748b">3' (비주형)</text>
+        <text x="42" y="100" font-size="11" font-weight="700" fill="#1e293b">3'</text>
+        <text x="654" y="100" font-size="10.5" font-weight="700" fill="#1e293b">5' (주형)</text>
+
+        <!-- DNA 위 엑손/인트론 블록 -->
+        <rect x="95" y="73" width="105" height="28" rx="3" fill="rgba(22,163,74,0.22)" stroke="#15803d" stroke-width="1.2" />
+        <text x="147" y="91" font-size="10.5" font-weight="700" text-anchor="middle" fill="#14532d">엑손 1</text>
+        <rect x="200" y="75" width="95" height="24" rx="2" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2" />
+        <text x="247" y="91" font-size="10" text-anchor="middle" fill="#991b1b">인트론 1</text>
+        <rect x="295" y="73" width="115" height="28" rx="3" fill="rgba(22,163,74,0.22)" stroke="#15803d" stroke-width="1.2" />
+        <text x="352" y="91" font-size="10.5" font-weight="700" text-anchor="middle" fill="#14532d">엑손 2</text>
+        <rect x="410" y="75" width="90" height="24" rx="2" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2" />
+        <text x="455" y="91" font-size="10" text-anchor="middle" fill="#991b1b">인트론 2</text>
+        <rect x="500" y="73" width="115" height="28" rx="3" fill="rgba(22,163,74,0.22)" stroke="#15803d" stroke-width="1.2" />
+        <text x="557" y="91" font-size="10.5" font-weight="700" text-anchor="middle" fill="#14532d">엑손 3</text>
+
+        <!-- 전사 화살표 -->
+        <line x1="352" y1="104" x2="352" y2="124" stroke="#2563eb" stroke-width="2" />
+        <polygon points="352,128 347,120 357,120" fill="#2563eb" />
+        <text x="364" y="119" font-size="10.5" font-weight="700" fill="#1d4ed8">RNA 중합효소 II 전사 (pre-mRNA 5' → 3' 합성)</text>
+
+        <!-- pre-mRNA -->
+        <rect x="75" y="131" width="38" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+        <text x="94" y="144" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">5'-cap</text>
+        <rect x="113" y="131" width="95" height="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.2" />
+        <text x="160" y="144" font-size="10" font-weight="700" text-anchor="middle" fill="#14532d">엑손 1</text>
+        <rect x="208" y="133" width="82" height="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2" />
+        <text x="249" y="143" font-size="9.5" text-anchor="middle" fill="#991b1b">인트론 1 (제거)</text>
+        <rect x="290" y="131" width="105" height="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.2" />
+        <text x="342" y="144" font-size="10" font-weight="700" text-anchor="middle" fill="#14532d">엑손 2</text>
+        <rect x="395" y="133" width="80" height="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2" />
+        <text x="435" y="143" font-size="9.5" text-anchor="middle" fill="#991b1b">인트론 2 (제거)</text>
+        <rect x="475" y="131" width="105" height="18" fill="#bbf7d0" stroke="#15803d" stroke-width="1.2" />
+        <text x="527" y="144" font-size="10" font-weight="700" text-anchor="middle" fill="#14532d">엑손 3</text>
+        <rect x="580" y="131" width="76" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+        <text x="618" y="144" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">AAAA…-3'</text>
+
+        <!-- 스플라이싱 → 성숙 mRNA -->
+        <line x1="352" y1="152" x2="352" y2="167" stroke="#15803d" stroke-width="2" />
+        <polygon points="352,171 347,163 357,163" fill="#15803d" />
+        <text x="364" y="164" font-size="10.5" font-weight="700" fill="#166534">스플라이싱 (인트론 제거 · 엑손 연결)</text>
+
+        <rect x="165" y="173" width="38" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+        <text x="184" y="185" font-size="9" font-weight="700" text-anchor="middle" fill="#92400e">5'-cap</text>
+        <rect x="203" y="173" width="85" height="18" fill="#86efac" stroke="#15803d" stroke-width="1.4" />
+        <text x="245" y="186" font-size="10" font-weight="700" text-anchor="middle" fill="#14532d">엑손 1</text>
+        <rect x="288" y="173" width="90" height="18" fill="#86efac" stroke="#15803d" stroke-width="1.4" />
+        <text x="333" y="186" font-size="10" font-weight="700" text-anchor="middle" fill="#14532d">엑손 2</text>
+        <rect x="378" y="173" width="90" height="18" fill="#86efac" stroke="#15803d" stroke-width="1.4" />
+        <text x="423" y="186" font-size="10" font-weight="700" text-anchor="middle" fill="#14532d">엑손 3</text>
+        <rect x="468" y="173" width="68" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+        <text x="502" y="185" font-size="9" font-weight="700" text-anchor="middle" fill="#92400e">poly-A 3'</text>
+        <text x="552" y="186" font-size="10.5" font-weight="700" fill="#15803d">← 성숙 mRNA</text>
+
+        <!-- 핵막 구분선 -->
+        <line x1="18" y1="212" x2="305" y2="212" stroke="#475569" stroke-width="2.2" stroke-dasharray="8,5" />
+        <line x1="435" y1="212" x2="722" y2="212" stroke="#475569" stroke-width="2.2" stroke-dasharray="8,5" />
+        <text x="370" y="216" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">핵막 · 핵공 통과 ↓</text>
+
+        <!-- 세포질 (리보솜 번역 영역) -->
+        <rect x="18" y="226" width="704" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+        <text x="32" y="246" font-size="12" font-weight="700" fill="#6d28d9">② 세포질 (Cytoplasm): 리보솜 E · P · A 자리 번역</text>
+
+        <!-- 리보솜 대단위체 -->
+        <path d="M 185 364 C 185 276, 250 268, 355 268 C 460 268, 525 276, 525 364 Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+        <!-- 리보솜 소단위체 -->
+        <rect x="200" y="382" width="310" height="28" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+        <text x="542" y="314" font-size="11" font-weight="700" fill="#6d28d9">리보솜 대단위체</text>
+        <text x="542" y="330" font-size="10" fill="#475569">(rRNA가 펩타이드 결합 촉매)</text>
+        <text x="542" y="401" font-size="11" font-weight="700" fill="#6d28d9">리보솜 소단위체</text>
+
+        <!-- E, P, A 자리 슬롯 -->
+        <rect x="220" y="292" width="76" height="68" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,2" />
+        <text x="258" y="307" font-size="11.5" font-weight="700" text-anchor="middle" fill="#64748b">E 자리 (출구)</text>
+
+        <rect x="317" y="292" width="76" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+        <text x="355" y="307" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">P 자리 (펩티딜)</text>
+
+        <rect x="414" y="292" width="76" height="68" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.8" />
+        <text x="452" y="307" font-size="11.5" font-weight="700" text-anchor="middle" fill="#15803d">A 자리 (입구)</text>
+
+        <!-- E 자리 나가는 빈 tRNA -->
+        <rect x="234" y="316" width="48" height="24" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" />
+        <text x="258" y="332" font-size="9.5" font-weight="700" text-anchor="middle" fill="#475569">빈 tRNA</text>
+        <path d="M 234 314 Q 170 298 140 284" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,2" />
+        <polygon points="136,282 146,282 143,290" fill="#64748b" />
+        <text x="108" y="296" font-size="10" font-weight="700" text-anchor="middle" fill="#475569">빈 tRNA 방출</text>
+
+        <!-- P 자리 tRNA + 신장 중인 폴리펩타이드 -->
+        <rect x="331" y="322" width="48" height="34" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+        <text x="355" y="337" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">tRNA</text>
+        <text x="355" y="351" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">3'-CCA-5'</text>
+        <!-- 폴리펩타이드 구슬 (Met - Gly) -->
+        <circle cx="355" cy="276" r="11" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2" />
+        <text x="355" y="280" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff">Gly</text>
+        <circle cx="332" cy="260" r="11" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.2" />
+        <text x="332" y="264" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff">Met</text>
+        <line x1="355" y1="287" x2="355" y2="322" stroke="#1e3a8a" stroke-width="1.8" />
+        <text x="314" y="264" font-size="10" font-weight="700" text-anchor="end" fill="#0369a1">신장 중인 폴리펩타이드 →</text>
+
+        <!-- A 자리 새 아미노아실-tRNA (Phe) -->
+        <rect x="428" y="322" width="48" height="34" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+        <text x="452" y="337" font-size="9.5" font-weight="700" text-anchor="middle" fill="#14532d">tRNA</text>
+        <text x="452" y="351" font-size="9.5" font-weight="700" text-anchor="middle" fill="#14532d">3'-AAG-5'</text>
+        <circle cx="452" cy="280" r="11" fill="#16a34a" stroke="#14532d" stroke-width="1.2" />
+        <text x="452" y="284" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff">Phe</text>
+        <line x1="452" y1="291" x2="452" y2="322" stroke="#14532d" stroke-width="1.8" />
+
+        <!-- 펩타이드 결합 전이 화살표 (P → A) -->
+        <path d="M 368 272 Q 405 252 438 272" fill="none" stroke="#dc2626" stroke-width="2" />
+        <polygon points="442,274 432,275 436,266" fill="#dc2626" />
+        <text x="405" y="256" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b91c1c">펩타이드 결합</text>
+
+        <!-- 성숙 mRNA 가닥 + 코돈 -->
+        <line x1="56" y1="374" x2="675" y2="374" stroke="#15803d" stroke-width="4" />
+        <text x="36" y="378" font-size="11.5" font-weight="700" fill="#15803d">5'</text>
+        <text x="684" y="378" font-size="11.5" font-weight="700" fill="#15803d">3'</text>
+
+        <!-- 코돈 라벨 박스 -->
+        <rect x="234" y="364" width="48" height="19" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.2" />
+        <text x="258" y="377" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">AUG</text>
+
+        <rect x="331" y="364" width="48" height="19" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="355" y="377" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">GGU</text>
+
+        <rect x="428" y="364" width="48" height="19" rx="3" fill="#ffffff" stroke="#15803d" stroke-width="1.4" />
+        <text x="452" y="377" font-size="10.5" font-weight="700" text-anchor="middle" fill="#15803d">UUC</text>
+
+        <rect x="525" y="364" width="48" height="19" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+        <text x="549" y="377" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">UAA</text>
+
+        <!-- 리보솜 이동 방향 -->
+        <line x1="255" y1="424" x2="455" y2="424" stroke="#7c3aed" stroke-width="2.2" />
+        <polygon points="461,424 450,418 450,430" fill="#7c3aed" />
+        <text x="355" y="420" font-size="10.5" font-weight="700" text-anchor="middle" fill="#6d28d9">리보솜 이동 방향 (mRNA 5' → 3' 으로 1코돈씩 이동)</text>
+      </svg>
+      <div class="caption">진핵세포의 전사(핵)·스플라이싱(인트론 제거·엑손 연결)·리보솜 번역(세포질) 통합 흐름. tRNA 안티코돈은 mRNA 코돈과 3'→5' 역평행 상보 결합을 이룬다.</div>
+    </div>
+
+    <h2>점 돌연변이의 유형과 단백질 구조에 미치는 영향</h2>
+
+    <p>
+      DNA 복제 오류나 방사선·화학 돌연변이원에 의해 유전자 내 <strong>단일 염기쌍(또는 소수 염기쌍)이 변하는 현상</strong>을 <strong>점 돌연변이(point mutation)</strong>라 합니다.
+      치환(substitution)과 삽입·결실(insertion/deletion)에 따라 단백질에 미치는 파괴력이 극적으로 달라집니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>점 돌연변이 4대 유형의 분자적 원리와 표현형 영향 비교</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>DNA / mRNA 변화 양상</th>
+          <th>아미노산 서열 변화</th>
+          <th>단백질 기능 영향 및 대표 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>침묵 돌연변이<br>(Silent)</strong></td>
+          <td>염기 1개 치환<br>(예: <code>GGU → GGC</code>)</td>
+          <td><strong>변화 없음</strong> (둘 다 Gly 지정)</td>
+          <td><strong>코돈의 중복성</strong> 덕분에 정상 단백질 합성 (표현형 무변화)</td>
+        </tr>
+        <tr>
+          <td><strong>미스센스 돌연변이<br>(Missense)</strong></td>
+          <td>염기 1개 치환<br>(예: <code>GAG → GUG</code>)</td>
+          <td><strong>아미노산 1개 치환</strong><br>(글루탐산 Glu → 발린 Val)</td>
+          <td>치환된 아미노산의 극성·위치에 따라 경미~치명적 영향<br><strong>대표 사례: 낫 모양 적혈구 빈혈증</strong> (\(\beta\)-글로빈 6번째 아미노산 변이)</td>
+        </tr>
+        <tr>
+          <td><strong>넌센스 돌연변이<br>(Nonsense)</strong></td>
+          <td>염기 1개 치환<br>(예: <code>UAC[Tyr] → UAA[종결]</code>)</td>
+          <td><strong>조기 종결 코돈 생성</strong> → 번역 조기 중단</td>
+          <td>원래보다 짧은 <strong>불완전 단백질</strong> 생성 → 대부분 심각한 기능 상실</td>
+        </tr>
+        <tr>
+          <td><strong>프레임시프트<br>(Frameshift)</strong></td>
+          <td><strong>3의 배수가 아닌</strong> 염기(1~2개) 삽입 또는 결실</td>
+          <td>변이 지점 이후 <strong>모든 해독틀(reading frame)이 밀림</strong></td>
+          <td>하류 아미노산 전체가 무작위로 바뀌고 조기 종결 코돈 빈번 출현 → <strong>가장 치명적!</strong><br><em>(※ 단, 정확히 3개 염기 삽입/결실 시 아미노산 1개 증감에 그치고 해독틀 유지!)</em></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · DNA 이중가닥 주형 판별 · 코돈 해독 · 점 돌연변이 추적</strong>
+      <p>어떤 원핵 유전자의 DNA 이중가닥 일부분이 다음과 같다. (표준 코돈표 활용)</p>
+      <ul>
+        <li>가닥 I: <code>5' - C A T G C C T T C T A C T G A A - 3'</code></li>
+        <li>가닥 II: <code>3' - G T A C G G A A G A T G A C T T - 5'</code></li>
+      </ul>
+      <ol>
+        <li><strong>주형 가닥 판별 및 mRNA 서열 작성</strong>:
+          <br>개시 코돈은 <strong><code>5'-AUG-3'</code></strong>이다. 가닥 I을 5'→3'으로 읽으면 2~4번째 염기가 <code>ATG</code>이므로, <strong>가닥 I이 비주형(암호화) 가닥</strong>, <strong>가닥 II(<code>3'-TAC-5'</code> 포함)가 주형 가닥</strong>이다!
+          <br>따라서 가닥 II를 <code>3'→5'</code>로 읽어 합성한 mRNA는 가닥 I의 <code>T → U</code> 치환과 같다:
+          <br><code>mRNA: 5' - C [AUG] [CCU] [UCU] [ACU] [GAA] - 3'</code> (첫 염기 C는 5'-UTR, 2번째 A부터 개시!)</li>
+        <li><strong>정상 폴리펩타이드 아미노산 서열</strong>:
+          <br><code>AUG(Met) - CCU(Pro) - UCU(Ser) - ACU(Thr) - GAA(Glu)</code> (5개 아미노산).</li>
+        <li><strong>돌연변이 A (가닥 I의 7번째 염기 T가 C로 치환)</strong>:
+          <br>mRNA 두 번째 코돈이 <code>CCU → CCC</code>로 변하지만 둘 다 <strong>Pro</strong> 지정 → <strong>침묵 돌연변이</strong>!</li>
+        <li><strong>돌연변이 B (가닥 I의 9번째 염기 C가 결실)</strong>:
+          <br>mRNA가 <code>5' - C [AUG] [CCU] [UUA] [CUG] AA - 3'</code>로 해독틀이 1칸 당겨져 3번째 아미노산부터 <code>Ser-Thr-Glu → Leu-Leu-…</code>로 완전히 바뀜 → <strong>프레임시프트 돌연변이</strong>!</li>
+        <li><strong>돌연변이 C (가닥 I의 14번째 염기 G가 T로 치환)</strong>:
+          <br>mRNA 5번째 코돈이 <code>GAA(Glu) → UAA(종결 코돈)</code>으로 바뀌어 4개 아미노산(<code>Met-Pro-Ser-Thr</code>)에서 번역이 조기 중단됨 → <strong>넌센스 돌연변이</strong>!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 생명 중심 원리(전사 · 스플라이싱 · 코돈 해독 · 리보솜 A/P/E 번역 · 점 돌연변이)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "진핵세포 DNA에는 단백질을 만들지 않는 인트론 구간이 엑손보다 훨씬 길게 끼어 있다. 세포는 왜 비효율적으로 인트론까지 전부 전사한 뒤 스플라이싱으로 잘라 버릴까?" ② "tRNA의 안티코돈을 쓸 때 왜 단순 상보 염기만 뒤집는 게 아니라 <code>3'→5'</code> 방향 표시를 반드시 확인해야 할까?" ③ "염기 1개가 잘못 바뀌는 치환과 염기 1개가 빠지는 결실 중 어느 쪽이 단백질에 훨씬 치명적일까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"DNA 주형 가닥의 3염기 조합(트리플렛 코드)이 코돈이다 / 종결 코돈에도 종결 tRNA가 결합한다"</em> → <strong>단골 오개념 2종!</strong> <strong>처방</strong>: <strong>코돈은 오직 mRNA의 3염기</strong>(<code>5'→3'</code>)이며, 종결 코돈(<code>UAA</code>, <code>UAG</code>, <code>UGA</code>)에 결합하는 것은 tRNA가 아니라 단백질인 <strong>방출 인자</strong>임을 못 박아라! 따라서 시험에서 "코돈 64종에 대응하는 tRNA가 64종 있다"는 선지는 100% 오답! ② <em>"개시 tRNA도 다른 tRNA처럼 A 자리에 먼저 들어왔다가 P 자리로 이동한다"</em> → <strong>번역 단원 최다 함정!</strong> 개시 코돈 <code>AUG</code>의 개시 tRNA(Met)만큼은 <strong>처음부터 P 자리에 직접 결합</strong>하고, 두 번째 아미노산의 tRNA부터 A 자리에 들어온다! ③ <em>"리보솜이 번역할 때 P 자리의 아미노산이 A 자리로 옮겨가 결합한 뒤, A 자리의 tRNA가 E 자리로 간다"</em> → 순서는 <code>A → P → E</code>다! P 자리 사슬을 A 자리로 넘겨준 뒤 리보솜이 1코돈 전진하면 <strong>빈 tRNA는 P→E로 방출</strong>, <strong>폴리펩타이드를 단 tRNA는 A→P로 이동</strong>한다! ④ <em>"RNA 스플라이싱은 세포질에서 일어난다"</em> → 5'-cap, 3'-poly-A, 스플라이싱은 모두 <strong>핵 내부</strong>에서 끝난 뒤 성숙 mRNA만 핵공으로 나간다!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>[영문 3글자 문장 프레임시프트 시연]</strong>을 적어 보라! 정상 문장: <code>THE FAT CAT ATE THE RAT</code>. ① 치환(미스센스): <code>THE FAT <strong>B</strong>AT ATE THE RAT</code>(단어 하나만 바뀜). ② 결실 1글자(프레임시프트): <code>THE F<strong>TC ATA TET HER AT</strong></code>(뒷문장 전체가 해독 불능 외계어로 붕괴!). ③ 결실 3글자: <code>THE CAT ATE THE RAT</code>(단어 하나만 빠지고 뒷문장은 정상!). 학생들의 탄성이 터져 나오며 3의 배수 삽입/결실의 예외까지 단숨에 이해된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 통합과학1 <em>유전 정보의 흐름</em>의 개략적 코돈 개념을 방향성(<code>3'→5'</code> 주형, <code>5'→3'</code> mRNA)과 리보솜 A·P·E 동역학으로 정밀화하며, 3단원 <em>선택적 RNA 스플라이싱(1유전자 → 다수 단백질)</em>과 4단원 <em>cDNA 제작(인트론 제거된 성숙 mRNA 역전사)</em>으로 직결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·모의고사 킬러 문항 대비 필수 팁: ① DNA 이중가닥 문제에서 <strong>어느 가닥이 주형인지 안 알려줄 때</strong> → 양쪽 가닥을 <code>5'→3'</code>로 훑어 <code>ATG</code>(개시)와 그 뒤 3의 배수 간격의 <code>TAA/TAG/TGA</code>(종결)가 동시에 나오는 쪽이 <strong>비주형(암호화) 가닥</strong>, 그 맞은편이 주형 가닥이다! ② 번역된 <strong>폴리펩타이드의 아미노산 개수 \(k\)</strong>가 주어졌을 때 필요한 mRNA 암호화 구간의 최소 염기 수는 종결 코돈 3염기를 반드시 더해 <strong>\(3k + 3\)개</strong>(\(3k\)개로 쓰면 감점!).</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 유전자 발현의 조절 -->
+    <!-- ===================================================================== -->
+    <h1>유전자 발현의 조절</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 및 성취기준 · <var>12유전02-03</var> <var>12유전02-04</var> <var>12유전02-05</var></span>
+      <ul>
+        <li><strong>왜 발현을 조절해야 하는가?</strong>: 사람의 신경 세포, 근육 세포, 간 세포는 모두 하나의 수정란에서 체세포 분열로 갈라져 나왔기 때문에 <strong>가지고 있는 DNA(유전체)는 100% 동일</strong>합니다. 그런데도 생김새와 기능이 판이한 이유는 각 세포에서 <strong>켜지는(발현되는) 유전자와 꺼지는 유전자의 조합</strong>이 다르기 때문입니다!</li>
+        <li><strong>이 단원의 핵심 대비</strong>: 원핵생물의 에너지 절약형 <strong>오페론(젖당 오페론)</strong> 스위치와, 진핵생물의 정교한 <strong>다단계 발현 조절(후성유전 · 전사 인자 · 인핸서 · 선택적 스플라이싱)</strong> 및 <strong>발생·세포 분화(혹스 유전자)</strong>를 비교·통합합니다.</li>
+      </ul>
+    </div>
+
+    <h2>원핵생물의 오페론 조절: 젖당 오페론(lac operon)</h2>
+
+    <p>
+      대장균(<em>E. coli</em>) 같은 원핵생물은 주변 영양 환경이 시시각각 바뀌는 곳에서 살아남아야 합니다.
+      주변에 젖당(lactose)이 없을 때 젖당 분해 효소를 잔뜩 만들어 두면 막대한 ATP와 아미노산이 낭비됩니다.
+      프랑수아 자코브(François Jacob)와 자크 모노(Jacques Monod, 1961)는 원핵생물이 같은 대사 경로에 쓰이는 여러 구조 유전자를 <strong>단 하나의 프로모터와 작동 부위 아래 한 묶음으로 배치하여 동시에 켜고 끄는 단위</strong>, 즉 <strong>오페론(operon)</strong>으로 전사를 조절함을 발견했습니다.
+    </p>
+
+    <h3>젖당 오페론(lac operon)의 구성 요소 4종</h3>
+    <ul>
+      <li><strong>조절 유전자(<code>lacI</code>)</strong>: 오페론 바깥 상류에 위치하며 <strong>자체 프로모터를 가져 항상(젖당 유무와 무관하게!) 소량의 활성 억제 단백질(repressor)을 지속적으로 발현</strong>합니다. <em>(주의: 조절 유전자는 엄밀히 오페론 내부 구성원이 아니며, 생성된 억제 단백질은 세포질에 확산되어 작용하는 <strong>트랜스(trans) 인자</strong>입니다!)</em></li>
+      <li><strong>프로모터(<code>P</code>, promoter)</strong>: RNA 중합효소가 결합하여 전사를 개시하는 DNA 부위(+ 바로 상류에 <strong>CAP 결합 부위</strong> 존재).</li>
+      <li><strong>작동 부위(<code>O</code>, operator)</strong>: 프로모터와 구조 유전자 사이에 위치하여 <strong>억제 단백질이 결합하는 전사 스위치</strong>(DNA 자체 서열로 같은 분자 내 인접 유전자에만 작용하는 <strong>시스(cis) 요소</strong>).</li>
+      <li><strong>구조 유전자(<code>lacZ</code>, <code>lacY</code>, <code>lacA</code>)</strong>: 하나의 <strong>다중시스트론(polycistronic) mRNA</strong>로 한꺼번에 전사된 뒤 3종 효소로 번역됩니다.
+        <ul>
+          <li><code>lacZ</code>: <strong>\(\beta\)-갈락토시데이스</strong> (젖당을 포도당 + 갈락토스로 가수분해 &amp; 일부를 알로락토스로 이성질화)</li>
+          <li><code>lacY</code>: <strong>젖당 투과효소(permease)</strong> (세포막에서 젖당을 세포 안으로 수송)</li>
+          <li><code>lacA</code>: <strong>트랜스아세틸레이스</strong> (젖당 대사 보조 아세틸기 전이)</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>젖당 유무(음성 조절) × 포도당 유무(양성 조절) 이중 스위치</h3>
+    <p>
+      대장균의 최우선 에너지원은 <strong>포도당(glucose)</strong>입니다. 따라서 대장균은 단순히 "젖당이 있는가?"만 보는 것이 아니라, "<strong>포도당이 고갈되었는가?</strong>"까지 동시에 감지하는 <strong>이중 안전 스위치(음성 조절 + 양성 조절)</strong>를 가동합니다!
+    </p>
+    <ol>
+      <li><strong>음성 조절 (억제 스위치 · 젖당 유무 감지)</strong>:
+        <ul>
+          <li><strong>젖당 없음</strong>: 조절 유전자(<code>lacI</code>)가 만든 <strong>활성 억제 단백질</strong>이 작동 부위(<code>O</code>)에 단단히 결합 → RNA 중합효소의 이동 경로를 물리적으로 막아 <strong>전사 차단(OFF)</strong>.</li>
+          <li><strong>젖당 있음</strong>: 젖당의 이성질체인 <strong>알로락토스(allolactose, 유도 물질 inducer)</strong>가 억제 단백질의 알로스테릭 부위에 결합 → 억제 단백질의 입체 구조가 변형되어 <strong>불활성화</strong> → 작동 부위(<code>O</code>)에서 떨어짐 → 전사 길 열림!</li>
+        </ul>
+      </li>
+      <li><strong>양성 조절 (가속 페달 · 포도당 유무 감지 — cAMP-CAP 복합체)</strong>:
+        <ul>
+          <li><strong>포도당 풍부</strong>: 세포 내 <strong>고리형 AMP(cAMP) 농도가 낮음</strong> → 활성 인자 단백질인 <strong>CAP(이화 대사 활성 단백질, 또는 CRP)</strong>이 불활성 상태 → 젖당 오페론의 프로모터는 원래 RNA 중합효소와의 친화도가 약하므로, 젖당이 있어 작동 부위가 열려도 <strong>전사가 매우 약하게만</strong> 일어남!</li>
+          <li><strong>포도당 고갈 (낮음)</strong>: 세포 내 <strong>cAMP 농도 급증</strong> → cAMP가 CAP에 결합해 <strong>활성 cAMP-CAP 복합체</strong> 형성 → 프로모터 상류 CAP 결합 부위에 결합해 DNA를 구부리며 <strong>RNA 중합효소의 결합을 강력히 촉진</strong>! 따라서 <strong>포도당 없음 + 젖당 있음</strong> 조건에서만 젖당 분해 효소가 <strong>폭발적으로(최대 수준)</strong> 합성됩니다!</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 445" width="740" height="445" role="img" aria-label="젖당 오페론의 젖당 유무와 포도당 유무에 따른 전사 억제 및 활성화 이중 스위치 모식도">
+        <rect x="0" y="0" width="740" height="445" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">젖당 오페론(lac operon) 이중 조절 스위치: 젖당 유무(음성) × 포도당 유무(양성)</text>
+
+        <!-- ==================== 상태 1: 젖당 없음 (전사 OFF) ==================== -->
+        <rect x="18" y="38" width="704" height="122" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3" />
+        <text x="32" y="57" font-size="12" font-weight="700" fill="#991b1b">① 젖당 없음 (포도당 유무 무관) → 억제 단백질 작동부위 결합 · 전사 차단 (OFF)</text>
+
+        <!-- DNA 선 -->
+        <line x1="36" y1="114" x2="700" y2="114" stroke="#334155" stroke-width="2.5" />
+        <rect x="46" y="102" width="78" height="24" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.3" />
+        <text x="85" y="118" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">조절(lacI)</text>
+        <rect x="165" y="102" width="54" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+        <text x="192" y="118" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">CAP자리</text>
+        <rect x="219" y="102" width="66" height="24" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3" />
+        <text x="252" y="118" font-size="10.5" font-weight="700" text-anchor="middle" fill="#5b21b6">P(프로모터)</text>
+        <rect x="285" y="102" width="60" height="24" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+        <text x="315" y="118" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">O(작동)</text>
+        <rect x="355" y="102" width="95" height="24" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" />
+        <text x="402" y="118" font-size="10.5" text-anchor="middle" fill="#64748b">lacZ</text>
+        <rect x="454" y="102" width="85" height="24" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" />
+        <text x="496" y="118" font-size="10.5" text-anchor="middle" fill="#64748b">lacY</text>
+        <rect x="543" y="102" width="80" height="24" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" />
+        <text x="583" y="118" font-size="10.5" text-anchor="middle" fill="#64748b">lacA</text>
+
+        <!-- 활성 억제 단백질 (O에 결합) -->
+        <rect x="291" y="72" width="48" height="30" rx="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4" />
+        <text x="315" y="91" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">억제자</text>
+        <path d="M 85 100 Q 150 62 287 82" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2" />
+
+        <!-- RNA 중합효소 차단 -->
+        <ellipse cx="252" cy="84" rx="28" ry="15" fill="rgba(124,58,237,0.16)" stroke="#7c3aed" stroke-width="1.5" />
+        <text x="252" y="88" font-size="9" font-weight="700" text-anchor="middle" fill="#5b21b6">RNA중합</text>
+        <text x="495" y="88" font-size="12" font-weight="700" text-anchor="middle" fill="#dc2626">✕ RNA 중합효소 진행 차단 (mRNA 합성 안 됨)</text>
+        <text x="85" y="146" font-size="9.5" text-anchor="middle" fill="#475569">항상 활성 억제자 생성</text>
+        <text x="490" y="146" font-size="10" text-anchor="middle" fill="#991b1b">오페론 전사 수준: OFF (0)</text>
+
+        <!-- ==================== 상태 2: 젖당 있음 + 포도당 많음 (전사 약함) ==================== -->
+        <rect x="18" y="170" width="704" height="118" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3" />
+        <text x="32" y="189" font-size="12" font-weight="700" fill="#92400e">② 젖당 있음 + 포도당 많음 (cAMP 낮음) → 작동부위 열림, CAP 미결합 · 전사 미약 (낮음)</text>
+
+        <line x1="36" y1="246" x2="700" y2="246" stroke="#334155" stroke-width="2.5" />
+        <rect x="46" y="234" width="78" height="24" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.3" />
+        <text x="85" y="250" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">조절(lacI)</text>
+        <rect x="165" y="234" width="54" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2" />
+        <text x="192" y="249" font-size="8.5" text-anchor="middle" fill="#b45309">CAP 미결합</text>
+        <rect x="219" y="234" width="66" height="24" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3" />
+        <text x="252" y="250" font-size="10.5" font-weight="700" text-anchor="middle" fill="#5b21b6">P(프로모터)</text>
+        <rect x="285" y="234" width="60" height="24" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.3" />
+        <text x="315" y="250" font-size="10.5" font-weight="700" text-anchor="middle" fill="#15803d">O(열림)</text>
+        <rect x="355" y="234" width="95" height="24" rx="3" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.2" />
+        <text x="402" y="250" font-size="10.5" font-weight="700" text-anchor="middle" fill="#854d0e">lacZ</text>
+        <rect x="454" y="234" width="85" height="24" rx="3" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.2" />
+        <text x="496" y="250" font-size="10.5" font-weight="700" text-anchor="middle" fill="#854d0e">lacY</text>
+        <rect x="543" y="234" width="80" height="24" rx="3" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.2" />
+        <text x="583" y="250" font-size="10.5" font-weight="700" text-anchor="middle" fill="#854d0e">lacA</text>
+
+        <!-- 불활성 억제자 (알로락토스 결합으로 떨어짐) -->
+        <rect x="82" y="198" width="54" height="24" rx="12" fill="#fca5a5" stroke="#dc2626" stroke-width="1.3" />
+        <text x="109" y="214" font-size="9" font-weight="700" text-anchor="middle" fill="#7f1d1d">불활성억제</text>
+        <polygon points="142,202 152,210 142,218 132,210" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" />
+        <text x="158" y="214" font-size="9.5" font-weight="700" fill="#b45309">← 알로락토스 결합(이탈)</text>
+
+        <!-- 약한 전사 -->
+        <ellipse cx="305" cy="218" rx="28" ry="14" fill="rgba(124,58,237,0.16)" stroke="#7c3aed" stroke-width="1.4" />
+        <text x="305" y="222" font-size="9" font-weight="700" text-anchor="middle" fill="#5b21b6">RNA중합</text>
+        <line x1="340" y1="218" x2="625" y2="218" stroke="#ca8a04" stroke-width="1.8" stroke-dasharray="5,3" />
+        <polygon points="629,218 619,213 619,223" fill="#ca8a04" />
+        <text x="485" y="212" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400e">소량의 mRNA만 천천히 전사 (포도당 우선 소비!)</text>
+        <text x="490" y="276" font-size="10" text-anchor="middle" fill="#92400e">오페론 전사 수준: 낮음 (기저 수준)</text>
+
+        <!-- ==================== 상태 3: 젖당 있음 + 포도당 없음 (전사 폭발 ON) ==================== -->
+        <rect x="18" y="298" width="704" height="134" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+        <text x="32" y="317" font-size="12" font-weight="700" fill="#166534">③ 젖당 있음 + 포도당 없음 (cAMP 급증) → 억제자 이탈 + cAMP-CAP 결합 · 전사 폭발 (MAX ON!)</text>
+
+        <line x1="36" y1="378" x2="700" y2="378" stroke="#334155" stroke-width="2.5" />
+        <rect x="46" y="366" width="78" height="24" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.3" />
+        <text x="85" y="382" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">조절(lacI)</text>
+        <rect x="165" y="366" width="54" height="24" rx="3" fill="#fde68a" stroke="#d97706" stroke-width="1.5" />
+        <text x="192" y="382" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">CAP자리</text>
+        <rect x="219" y="366" width="66" height="24" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+        <text x="252" y="382" font-size="10.5" font-weight="700" text-anchor="middle" fill="#5b21b6">P(프로모터)</text>
+        <rect x="285" y="366" width="60" height="24" rx="3" fill="#86efac" stroke="#15803d" stroke-width="1.5" />
+        <text x="315" y="382" font-size="10.5" font-weight="700" text-anchor="middle" fill="#14532d">O(열림)</text>
+        <rect x="355" y="366" width="95" height="24" rx="3" fill="#86efac" stroke="#15803d" stroke-width="1.5" />
+        <text x="402" y="382" font-size="10.5" font-weight="700" text-anchor="middle" fill="#14532d">lacZ</text>
+        <rect x="454" y="366" width="85" height="24" rx="3" fill="#86efac" stroke="#15803d" stroke-width="1.5" />
+        <text x="496" y="382" font-size="10.5" font-weight="700" text-anchor="middle" fill="#14532d">lacY</text>
+        <rect x="543" y="366" width="80" height="24" rx="3" fill="#86efac" stroke="#15803d" stroke-width="1.5" />
+        <text x="583" y="382" font-size="10.5" font-weight="700" text-anchor="middle" fill="#14532d">lacA</text>
+
+        <!-- 불활성 억제자 -->
+        <rect x="56" y="328" width="52" height="22" rx="11" fill="#fca5a5" stroke="#dc2626" stroke-width="1.2" />
+        <text x="82" y="343" font-size="8.5" font-weight="700" text-anchor="middle" fill="#7f1d1d">억제자 이탈</text>
+        <polygon points="114,332 123,339 114,346 105,339" fill="#f59e0b" stroke="#b45309" stroke-width="1.1" />
+
+        <!-- cAMP-CAP 복합체 결합 -->
+        <rect x="164" y="336" width="56" height="28" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" />
+        <text x="192" y="349" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff">cAMP</text>
+        <text x="192" y="360" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff">+ CAP</text>
+        <path d="M 222 348 L 242 348" stroke="#15803d" stroke-width="2" />
+        <polygon points="245,348 238,344 238,352" fill="#15803d" />
+
+        <!-- 강력한 전사 -->
+        <ellipse cx="275" cy="350" rx="28" ry="14" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5" />
+        <text x="275" y="354" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff">RNA중합</text>
+        <line x1="312" y1="350" x2="640" y2="350" stroke="#15803d" stroke-width="3.4" />
+        <polygon points="646,350 634,343 634,357" fill="#15803d" />
+        <text x="485" y="342" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">대량의 다중시스트론 mRNA 폭발적 전사 → 젖당 분해 효소 3종 대량 합성!</text>
+
+        <text x="490" y="412" font-size="10.5" font-weight="700" text-anchor="middle" fill="#15803d">오페론 전사 수준: 매우 높음 (MAX · 젖당 분해 효소 집중 생산)</text>
+      </svg>
+      <div class="caption">젖당 오페론의 3가지 생리 상태 비교. 젖당이 억제자를 떼어 내는 '브레이크 해제(음성 조절)'와 포도당 결핍 시 cAMP-CAP가 RNA 중합효소를 끌어당기는 '액셀러레이터(양성 조절)'가 함께 작동한다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>원핵생물 유도성 오페론(젖당 오페론) vs 억제성 오페론(트립토판 오페론) 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>젖당 오페론 (lac operon · 이화 작용)</th>
+          <th>트립토판 오페론 (trp operon · 동화 작용)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>기본 상태</strong></td>
+          <td>평소 <strong>꺼짐(OFF)</strong> → 기질(젖당)이 들어오면 <strong>유도(ON)</strong></td>
+          <td>평소 <strong>켜짐(ON)</strong> → 최종 산물(트립토판)이 충분하면 <strong>억제(OFF)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>조절 유전자 산물</strong></td>
+          <td><strong>활성</strong> 억제 단백질 합성</td>
+          <td><strong>불활성</strong> 억제 단백질 합성</td>
+        </tr>
+        <tr>
+          <td><strong>저분자 조절 물질</strong></td>
+          <td>알로락토스(<strong>유도 물질</strong>): 결합 시 억제자 <strong>불활성화</strong> → O 이탈</td>
+          <td>트립토판(<strong>공동 억제 물질</strong>): 결합 시 억제자 <strong>활성화</strong> → O 결합</td>
+        </tr>
+        <tr>
+          <td><strong>생물학적 의의</strong></td>
+          <td>분해할 먹이(젖당)가 있을 때만 분해 효소 합성</td>
+          <td>아미노산(트립토판)이 넘칠 때 합성 효소 낭비 중단</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 젖당 오페론 돌연변이 전사 여부 추론 (심화 핵심!)</strong>
+      <p>포도당이 없는 배지에서 다음 4가지 젖당 오페론 돌연변이 대장균의 <strong>젖당 없음(−) / 젖당 있음(+)</strong> 조건에서 <code>lacZ</code>(\(\beta\)-갈락토시데이스) 전사 여부를 판정하시오.</p>
+      <table class="striped all-td-left">
+        <caption>젖당 오페론 주요 돌연변이 유형별 <code>lacZ</code> 전사 여부 판정</caption>
+        <thead>
+          <tr>
+            <th>돌연변이 유형</th>
+            <th>분자적 결함</th>
+            <th>젖당 없음(−)</th>
+            <th>젖당 있음(+)</th>
+            <th>판정 근거</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>야생형 (정상)</strong></td>
+            <td>결함 없음</td>
+            <td>OFF</td>
+            <td><strong>ON</strong></td>
+            <td>정상 유도성 조절</td>
+          </tr>
+          <tr>
+            <td><strong>① 조절 유전자 결손 (<code>lacI⁻</code>)</strong></td>
+            <td>억제 단백질 자체가 안 만들어짐(또는 O 결합 불가)</td>
+            <td><strong>ON</strong></td>
+            <td><strong>ON</strong></td>
+            <td>브레이크 자체가 고장 → <strong>항상 발현(구성적 발현)</strong>!</td>
+          </tr>
+          <tr>
+            <td><strong>② 초억제자 변이 (<code>lacIˢ</code>)</strong></td>
+            <td>억제 단백질이 알로락토스와 결합 못 함(O에는 결합 가능)</td>
+            <td>OFF</td>
+            <td><strong>OFF</strong></td>
+            <td>젖당을 넣어도 브레이크가 안 풀림 → <strong>영구 억제</strong>!</td>
+          </tr>
+          <tr>
+            <td><strong>③ 작동 부위 돌연변이 (<code>Oᶜ</code>)</strong></td>
+            <td>작동 부위 염기 변이로 억제 단백질이 붙지 못함</td>
+            <td><strong>ON</strong></td>
+            <td><strong>ON</strong></td>
+            <td>억제자가 있어도 자물쇠 구멍이 안 맞음 → <strong>항상 발현</strong>!</td>
+          </tr>
+          <tr>
+            <td><strong>④ 프로모터 손상 (<code>P⁻</code>)</strong></td>
+            <td>RNA 중합효소가 프로모터에 결합 불가</td>
+            <td>OFF</td>
+            <td><strong>OFF</strong></td>
+            <td>작동 부위가 열려도 RNA 중합효소가 출발 불가!</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>심화 확장 (부분 이배체 <code>I⁺ P⁺ Oᶜ Z⁺ / I⁺ P⁺ O⁺ Z⁻</code>)</strong>: 정상 <code>I⁺</code>가 확산성 억제 단백질을 공급해도, <code>Oᶜ</code>는 <strong>같은 DNA 가닥(시스)</strong>에 붙은 <code>Z⁺</code>를 막지 못하므로 <strong>젖당이 없어도 <code>lacZ</code>가 항상 발현(ON)</strong>된다! 반면 <code>I⁻ P⁺ O⁺ Z⁺ / I⁺ P⁺ O⁺ Z⁻</code>에서는 다른 DNA 가닥의 <code>I⁺</code>가 정상 억제자를 확산(트랜스)시켜 주므로 <strong>정상 조절(−: OFF, +: ON)이 회복</strong>된다!
+      </p>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 원핵생물 젖당 오페론 조절(음성·양성 이중 스위치 및 돌연변이 판별)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "대장균에게 포도당과 젖당을 똑같이 밥상에 차려 주면, 대장균은 둘을 동시에 먹을까, 아니면 한쪽을 다 먹어 치울 때까지 다른 쪽은 쳐다보지도 않을까?" ② "자동차가 출발하려면 브레이크(억제자)를 떼는 것과 액셀(cAMP-CAP)을 밟는 것 중 무엇이 필요할까?" ③ "조절 유전자(<code>lacI</code>)는 젖당이 있을 때 전사가 멈출까, 아니면 계속 발현될까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"젖당이 없을 때만 조절 유전자(<code>lacI</code>)가 발현되어 억제 단백질을 만든다"</em> → <strong>오페론 단원 부동의 1위 오개념!</strong> <strong>처방</strong>: <code>lacI</code>는 자체 프로모터를 가진 <strong>항상 발현(구성적) 유전자</strong>이므로 젖당이 있든 없든 늘 소량의 활성 억제 단백질을 만든다. 젖당(알로락토스)은 억제 단백질의 <strong>생산을 막는 것이 아니라</strong>, 이미 만들어진 억제 단백질에 결합해 <strong>입체 구조를 바꿔 작동 부위에서 떼어 내는 것</strong>이다! ② <em>"억제 단백질이 프로모터(P)에 결합해 RNA 중합효소를 막는다"</em> → 억제 단백질은 <strong>작동 부위(O)</strong>에 결합하고, 프로모터(P)에 결합하는 것은 <strong>RNA 중합효소</strong>다! (비록 물리적으로 인접해 진행을 방해하지만 결합 부위 명칭을 엄격히 구분!) ③ <em>"포도당이 많을 때 cAMP 농도가 높아진다"</em> → <strong>정반대!</strong> 포도당이 고갈될수록(배고플수록) cAMP가 높아져 "비상 연료(젖당) 빨리 분해하라!"는 신호를 CAP에 보낸다!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>[2×2 매트릭스 판서: 포도당(O/X) × 젖당(O/X)]</strong>를 그린 뒤, 4칸의 전사량을 자동차로 비유하라: ① 포도당 O · 젖당 X = 브레이크 밟힘 + 액셀 안 밟음 → <strong>정지(OFF)</strong> / ② 포도당 X · 젖당 X = 브레이크 밟힘 + 액셀 밟음 → <strong>정지(OFF, 브레이크가 이김!)</strong> / ③ 포도당 O · 젖당 O = 브레이크 뗌 + 액셀 안 밟음 → <strong>아주 천천히 기어감(낮음)</strong> / ④ 포도당 X · 젖당 O = 브레이크 뗌 + 액셀 풀가동 → <strong>질주(MAX ON!)</strong>. 이어서 <strong>대장균 2단계 생장 곡선(diauxic growth: 포도당 소비 구간 → 짧은 정체기[오페론 유도 시간!] → 젖당 소비 구간)</strong> 그래프를 보여 주면 완벽한 탐구 수업이 된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 앞 단원의 <em>전사 개시(프로모터·RNA 중합효소)</em>와 효소의 <em>알로스테릭 조절</em>이 선수 개념이며, 바로 이어지는 <em>진핵생물의 전사 인자·인핸서 조절</em>과 4단원 <em>플라스미드 <code>lacZ</code> 청백 선별</em>의 핵심 배경 지식이 된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·심화 평가의 최빈출은 <strong>돌연변이 4종(<code>lacI⁻</code>, <code>lacIˢ</code>, <code>Oᶜ</code>, <code>P⁻</code>)의 젖당 유무별 발현표 완성</strong>과 <strong>포도당+젖당 혼합 배지에서의 시간별 포도당/젖당 농도 및 \(\beta\)-갈락토시데이스 합성량 그래프 판독</strong>이다. 특히 "젖당이 들어간 직후 바로 \(\beta\)-갈락토시데이스가 폭발하는 것이 아니라 포도당이 모두 고갈된 시점에 급증한다"는 포인트를 꼭 짚어 주라!</li>
+      </ul>
+    </details>
+
+    <h2>진핵생물의 다단계 유전자 발현 조절과 후성유전</h2>
+
+    <p>
+      진핵생물은 원핵생물처럼 오페론으로 유전자를 묶지 않고, <strong>유전자 하나마다 독자적인 프로모터와 수많은 조절 서열</strong>을 배치하여 염색질 풀림부터 단백질 분해에 이르기까지 <strong>5단계의 다층적 조절</strong>을 수행합니다.
+      그중에서도 에너지 낭비를 막고 세포의 정체성을 결정짓는 <strong>가장 핵심적인 조절 지점은 '전사 개시 단계'</strong>입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>진핵생물의 다단계 유전자 발현 조절 5단계 총정리</caption>
+      <thead>
+        <tr>
+          <th>조절 단계</th>
+          <th>장소</th>
+          <th>핵심 기작</th>
+          <th>유전자 발현 결과</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 염색질 구조 조절<br>(후성유전학)</strong></td>
+          <td>핵</td>
+          <td><strong>히스톤 아세틸화</strong>(히스톤 꼬리 양전하 중화 → 염색질 풀림 = 진정염색질)<br><strong>DNA 메틸화</strong>(시토신에 <code>-CH₃</code> 부착 → 이질염색질 응축 유지)</td>
+          <td>아세틸화 → <strong>전사 촉진</strong><br>DNA 메틸화 → <strong>전사 장기 억제</strong><br>(예: 여성 X 염색체 불활성화[바 소체])</td>
+        </tr>
+        <tr>
+          <td><strong>② 전사 개시 조절<br>(가장 중요!)</strong></td>
+          <td>핵</td>
+          <td>근위 프로모터(<strong>TATA 박스</strong>) + 원위 조절 요소(<strong>인핸서</strong> · 사일런서)<br><strong>일반 전사 인자</strong> + 세포 특이적 <strong>특정 전사 인자(활성·억제 인자)</strong><br>→ <strong>DNA 구부러짐(looping)</strong>과 매개체(Mediator) 통해 전사 개시 복합체 형성</td>
+          <td>동일한 DNA를 가진 세포라도 보유한 <strong>특정 전사 인자 조합</strong>에 따라 서로 다른 유전자만 선택적으로 전사!</td>
+        </tr>
+        <tr>
+          <td><strong>③ 전사 후 조절</strong></td>
+          <td>핵 → 세포질</td>
+          <td><strong>선택적 RNA 스플라이싱</strong>(엑손 조합 변경), mRNA 분해 속도(수명) 조절, <strong>miRNA/siRNA에 의한 RNA 간섭(RNAi)</strong></td>
+          <td>1개 유전자 → 여러 종류의 단백질 동형체 생산; 표적 mRNA 분해 또는 번역 차단</td>
+        </tr>
+        <tr>
+          <td><strong>④ 번역 조절</strong></td>
+          <td>세포질</td>
+          <td>번역 개시 인자 인산화, mRNA 5'/3'-UTR에 억제 단백질 결합</td>
+          <td>이미 만들어진 mRNA의 단백질 합성 속도 즉각 조절 (예: 수정 직후 난자)</td>
+        </tr>
+        <tr>
+          <td><strong>⑤ 번역 후 조절</strong></td>
+          <td>세포질·소포체·골지체</td>
+          <td>단백질 절단(프로인슐린 → 활성 인슐린), 인산화·당화, <strong>유비퀴틴 표지 → 프로테아좀 분해</strong></td>
+          <td>단백질 활성의 즉각적인 ON/OFF 스위치 및 수명 종료</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>후성유전학(Epigenetics)과 전사 인자 조합성</h3>
+    <ul>
+      <li><strong>후성유전(Epigenetic inheritance)</strong>: DNA의 <strong>염기 서열 자체는 전혀 변하지 않으면서도</strong>, 히스톤 변형(아세틸화·메틸화)과 DNA 메틸화 패턴의 변화로 유전자 발현 여부가 달라지고 그 상태가 세포 분열을 통해 딸세포로 전달되는 현상입니다. 유전자가 100% 동일한 <strong>일란성 쌍둥이</strong>가 나이가 들며 서로 다른 환경(식습관·스트레스·흡연)에 노출되어 질병 감수성과 형질이 달라지는 핵심 원인입니다!</li>
+      <li><strong>특정 전사 인자의 조합적 조절 (간세포 vs 수정체 세포)</strong>:
+        간세포와 눈의 수정체 세포는 둘 다 <strong>알부민 유전자</strong>와 <strong>크리스탈린 유전자</strong>를 모두 갖고 있습니다.
+        그러나 간세포에는 알부민 인핸서에 붙는 특정 전사 인자 조합(예: A, B, C)이 존재해 알부민만 대량 발현하고, 수정체 세포에는 크리스탈린 인핸서에 붙는 특정 전사 인자 조합(예: A, D, E)이 존재해 크리스탈린만 대량 발현합니다!
+        심지어 떨어져 있는 여러 유전자가 같은 인핸서 서열을 공유하면, 단 하나의 신호(예: 스테로이드 호르몬 수용체)가 <strong>진핵생물에서도 오페론 없이 여러 유전자를 동시에 켜는 협동 발현</strong>을 이끌어 냅니다.</li>
+      <li><strong>선택적 RNA 스플라이싱(Alternative Splicing)</strong>: 인간의 단백질 암호화 유전자는 약 2만 개에 불과하지만, 인체가 만드는 단백질 종류는 10만 종을 훌쩍 넘습니다. 같은 pre-mRNA(예: 엑손 1-2-3-4-5)라도 조직에 따라 <code>1-2-3-5</code> 또는 <code>1-2-4-5</code>처럼 서로 다른 엑손 조합을 선택하여 기능·구조가 다른 단백질을 생산하기 때문입니다!</li>
+    </ul>
+
+    <h2>세포 분화와 발생: 형태 형성과 혹스(Hox) 유전자</h2>
+
+    <p>
+      단 하나의 수정란이 수십조 개의 세포로 분열하면서 신경·근육·혈액·뼈로 달라지는 <strong>세포 분화(cell differentiation)</strong>는 유전자가 버려져서 일어나는 것이 아닙니다.
+      존 거던(John Gurdon, 1962)이 올챙이 장 상피세포의 핵을 핵을 제거한 개구리 난자에 이식해 정상 개구리를 탄생시키고, 윌머트 연구팀(1996)이 성체 양의 유선 세포 핵으로 <strong>복제양 돌리(Dolly)</strong>를 탄생시킨 실험은 <strong>이미 분화된 체세포도 개체 전체를 만들 수 있는 완전한 유전체를 그대로 간직한다(유전체 동등성 · 전능성 잠재력)</strong>는 사실을 입증했습니다.
+    </p>
+    <ul>
+      <li><strong>초기 세포 운명을 가르는 2가지 원동력</strong>:
+        <ol>
+          <li><strong>세포질 결정인자(cytoplasmic determinants)</strong>: 미수정란 세포질 속에 불균등하게 분포된 모계 mRNA와 단백질(전사 인자)이 초기 난할 과정에서 딸세포마다 다르게 배분되어 서로 다른 유전자를 켠다.</li>
+          <li><strong>세포 간 유도(induction)</strong>: 이웃 세포가 분비한 신호 물질이 표적 세포의 수용체에 결합하여 신호 전달 경로를 통해 특정 전사 인자를 활성화한다.</li>
+        </ol>
+      </li>
+      <li><strong>초파리 발생의 단계적 유전자 계층과 혹스(Hox) 유전자</strong>:
+        <ol>
+          <li><strong>모계 영향 유전자(예: <code>bicoid</code>)</strong>: 어미 난자 앞쪽에 축적된 <code>bicoid</code> mRNA가 수정 후 번역되어 <strong>앞→뒤 농도 기울기</strong>를 만들어 몸의 머리-꼬리 축(전후축)을 결정합니다. (<code>bicoid</code> 결손 시 머리 없이 양쪽 다 꼬리인 배아 형성!)</li>
+          <li><strong>분절 유전자(간극 · 쌍지배 · 체절 극성 유전자)</strong>: 전후축을 따라 몸을 규칙적인 마디(체절)로 분할합니다.</li>
+          <li><strong>호메오 유전자 · 혹스(Hox) 유전자</strong>: 각 체절이 <strong>'머리·더듬이·날개·다리·배' 중 어떤 기관으로 발달할지 체절의 정체성을 지휘하는 마스터 전사 인자 유전자</strong>입니다!</li>
+        </ol>
+      </li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>혹스(Hox) 유전자의 놀라운 3가지 분자·진화적 특징</strong>
+      <ul>
+        <li><strong>호메오박스(Homeobox)</strong>: 모든 혹스 유전자는 DNA 결합 도메인(60아미노산 <strong>호메오도메인</strong>)을 암호화하는 <strong>180염기쌍(bp)</strong>의 고도로 보존된 염기 서열을 공유합니다. 즉, 혹스 단백질은 하위 수많은 기관 형성 유전자들의 스위치를 켜고 끄는 <strong>전사 인자</strong>입니다.</li>
+        <li><strong>공선성(Colinearity)</strong>: 염색체 위에 혹스 유전자들이 나열된 순서(<code>3' → 5'</code>)가 실제 배아의 몸에서 발현되는 부위 순서(<strong>머리 → 가슴 → 배/꼬리</strong>)와 정확히 일치합니다!</li>
+        <li><strong>진화적 초보존성과 돌연변이</strong>: 초파리에서 더듬이가 나야 할 머리 체절에 가슴 혹스 유전자(<em>Antennapedia</em>)가 잘못 발현되면 <strong>더듬이 자리에 완전한 다리 한 쌍이 자라납니다!</strong> 더욱 경이롭게도 초파리와 생쥐·인간의 혹스 유전자 서열은 수억 년의 진화 동안 거의 변하지 않았으며, 생쥐의 혹스 유전자를 초파리에 넣어도 정상 작동할 만큼 <strong>동물계의 공통된 발생 설계 언어</strong>를 공유합니다.</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 진핵생물의 다단계 발현 조절(후성유전 · 전사 인자 · 선택적 스플라이싱)과 세포 분화·혹스 유전자</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "내 간세포와 눈의 수정체 세포는 DNA 염기 서열이 100% 똑같은데, 왜 간에서는 알부민만 만들고 눈에서는 크리스탈린만 만들까?" ② "사람의 유전자는 겨우 약 2만 개인데, 우리 몸의 단백질은 10만 종류가 넘는다. 유전자 1개가 단백질 1개만 만든다면 어떻게 이런 일이 가능할까?" ③ "유전자가 100% 똑같은 일란성 쌍둥이 중 한 명만 암이나 당뇨병에 걸리는 이유를 DNA 서열 변화 없이 설명할 수 있을까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"세포가 분화하면 쓰지 않는 유전자는 세포에서 잘려 없어져(DNA가 달라져서) 간세포·신경세포가 된다"</em> → <strong>발생 단원 1위 오개념!</strong> <strong>처방</strong>: 거던의 개구리 체세포 핵 치환과 복제양 돌리 실험을 제시하며 <strong>"도서관(유전체)의 책은 모든 방에 똑같이 꽂혀 있지만, 방마다 펼쳐 읽는 책(특정 전사 인자가 켜는 유전자)만 다를 뿐!"</strong>이라는 도서관 비유로 못 박아라! ② <em>"인핸서는 프로모터 바로 옆에 붙어 있어야만 작동한다"</em> → 인핸서는 프로모터에서 수천~수만 bp 떨어져 있어도(심지어 유전자 뒤쪽이나 인트론 안에 있어도!) <strong>DNA가 고리처럼 구부러져(DNA looping)</strong> 매개체 복합체를 통해 프로모터의 전사 개시 복합체와 물리적으로 접촉할 수 있다! ③ <em>"후성유전 변화(히스톤 아세틸화·DNA 메틸화)는 DNA 염기 서열을 바꾸는 돌연변이다"</em> → 염기 서열(A, T, G, C 철자)은 단 한 글자도 바뀌지 않고, 책 위에 붙인 <strong>포스트잇·자물쇠(화학적 표지)</strong>만 바뀌는 현상임을 강조하라!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>[히스톤 실타래와 아세틸화 자석 비유]</strong>를 그려라! DNA 인산 골격은 <strong>음전하(\(-\))</strong>, 히스톤 꼬리(라이신)는 <strong>양전하(\(+\))</strong>라 서로 세게 끌어당겨 꽉 감겨 있다(이질염색질 · 전사 OFF). 여기에 중성 아세틸기를 붙이면(<strong>히스톤 아세틸화</strong>) 양전하가 사라져 인력이 약해지고 실타래가 느슨하게 풀려(진정염색질) 전사 인자와 RNA 중합효소가 접근할 수 있다(전사 ON)! 전하 인력 한 줄이면 화학적 원리가 직관적으로 해결된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 앞 절의 <em>원핵 오페론 조절</em>과 대비해 <strong>"원핵은 빠르고 단순한 오페론(단백질 합성 효율 극대화), 진핵은 느리지만 정밀한 다단계·조합적 조절(다세포 조직 분화)"</strong>로 구조화하고, 4단원 <em>유도만능줄기세포(iPSC: 분화된 체세포에 야마나카 전사 인자 4종을 넣어 후성유전 시계를 되돌림!)</em>로 멋지게 연결하라!</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수능 심화 빈출 3대 문항: ① <strong>간세포 vs 수정체 세포의 인핸서·전사 인자 매칭 모식도</strong>(일반 전사 인자는 모든 세포에 공통 존재, <strong>특정 전사 인자의 존재 여부</strong>가 발현 결정!), ② <strong>선택적 스플라이싱 결과 폴리펩타이드 크기·엑손 구성 비교</strong>, ③ <strong>혹스 유전자 염색체 배열(3'→5')과 초파리·생쥐 체절 발현 부위(머리→꼬리) 공선성 자료 해석</strong>.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 생명공학 기술과 집단유전학 -->
+    <!-- ===================================================================== -->
+    <h1>생명공학 기술과 집단유전학</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 확인 및 성취기준 · <var>12유전03-01</var>~<var>05</var> (집단유전 심화 통합)</span>
+      <ul>
+        <li><strong>분자유전에서 생명공학·집단유전으로</strong>: 앞선 1~3단원에서 규명한 DNA 복제·전사/번역·오페론 원리는 그대로 현대 생명공학의 핵심 엔진이 됩니다(제한 효소·DNA 연결효소 → 유전자 재조합, DNA 중합효소·프라이머 → PCR, 세균 면역 RNA 유도 효소 → CRISPR-Cas9). 그리고 마지막으로 시야를 개체에서 <strong>생물 집단의 유전자 풀</strong>로 넓혀, 대립유전자 빈도를 정량적으로 분석하는 <strong>하디-바인베르크 법칙</strong>을 완성합니다.</li>
+      </ul>
+    </div>
+
+    <h2>유전자 재조합 기술: 제한 효소 · 플라스미드 · 항생제 선별</h2>
+
+    <p>
+      <strong>유전자 재조합(recombinant DNA)</strong>은 서로 다른 생물의 DNA를 효소로 자르고 이어 붙여 새로운 유전 조합을 만드는 기술입니다(예: 사람 인슐린 유전자를 대장균 플라스미드에 삽입해 대량 생산).
+    </p>
+
+    <h3>핵심 분자 도구 3종과 cDNA</h3>
+    <ol>
+      <li><strong>제한 효소(Restriction Enzyme, 분자 가위)</strong>: 원래 세균이 침입한 박테리오파지 DNA를 잘라 방어하는 효소로, DNA의 특정 4~8 bp <strong>회문 서열(palindrome: 위 가닥 5'→3'과 아래 가닥 5'→3'이 똑같은 서열)</strong>을 인식해 인산다이에스터 결합을 절단합니다.
+        <ul>
+          <li><strong>점착성 말단(sticky end)</strong>: 예: <em>EcoRI</em>이 <code>5'-G↓AATTC-3'</code> / <code>3'-CTTAA↑G-5'</code>를 엇갈리게 자르면 단일가닥 돌출부(<code>AATT</code>)가 노출됩니다. 목적 유전자와 플라스미드를 <strong>같은 제한 효소</strong>로 자르면 점착성 말단끼리 상보적 수소 결합으로 손쉽게 맞물립니다!</li>
+          <li><strong>뭉툭한 말단(blunt end)</strong>: 예: <em>SmaI</em>이 <code>5'-CCC↓GGG-3'</code>를 직각으로 절단(상보 돌출부 없어 연결 효율 낮음).</li>
+        </ul>
+      </li>
+      <li><strong>DNA 연결효소(DNA Ligase, 분자 풀)</strong>: 점착성 말단이 수소 결합으로 임시 결합한 뒤, 당-인산 골격의 끊어진 <strong>인산다이에스터 결합</strong>을 영구 공유 결합으로 이어 줍니다.</li>
+      <li><strong>운반체(Vector · 세균 플라스미드)</strong>: 세균의 주 염색체와 독립적으로 자가 복제하는 작은 원형 DNA로, 반드시 ① <strong>복제 원점(<code>ori</code>)</strong>, ② <strong>제한 효소 인식 부위(MCS)</strong>, ③ <strong>선택 표지 유전자(항생제 저항성 유전자 <code>ampᴿ</code> · <code>lacZ</code>)</strong>를 갖추어야 합니다.</li>
+      <li><strong>진핵 유전자 발현 시 필수 — cDNA(상보적 DNA)</strong>: 진핵생물 유전자에는 <strong>인트론</strong>이 들어 있지만 대장균에는 스플라이소좀이 없어 인트론을 제거하지 못합니다! 따라서 진핵 세포에서 이미 인트론이 제거된 <strong>성숙 mRNA</strong>를 추출한 뒤, <strong>역전사 효소(reverse transcriptase)</strong>로 인트론 없는 <strong>cDNA</strong>를 합성하여 플라스미드에 삽입합니다!</li>
+    </ol>
+
+    <h3>형질 전환과 항생제 · 청백 선별(Blue-White Screening)</h3>
+    <p>
+      재조합 플라스미드를 대장균에 넣는 과정(<strong>형질 전환</strong>, \(\text{CaCl}_2\) 처리·열충격 또는 전기천공법)의 성공률은 매우 낮으며, 플라스미드가 목적 유전자 없이 자기끼리 다시 닫혀 버린 것도 섞입니다.
+      이를 단번에 가려내는 표준 기법이 <strong>앰피실린 저항성 유전자(<code>ampᴿ</code>)</strong>와 내부에 제한 효소 자리가 있는 <strong>젖당 분해 효소 유전자(<code>lacZ</code>)</strong>를 이용한 <strong>2중 선별(청백 선별)</strong>입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>앰피실린 + X-gal 배지에서의 대장균 3가지 집단 청백 선별 원리</caption>
+      <thead>
+        <tr>
+          <th>대장균 상태</th>
+          <th><code>ampᴿ</code> 상태</th>
+          <th><code>lacZ</code> 상태</th>
+          <th>배지 결과 (앰피실린 + X-gal)</th>
+          <th>선별 판정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 비형질전환 대장균</strong> (플라스미드 없음)</td>
+          <td>없음</td>
+          <td>없음 (숙주 결손)</td>
+          <td><strong>사멸 (콜로니 형성 X)</strong></td>
+          <td>1차 항생제 선별에서 제거</td>
+        </tr>
+        <tr>
+          <td><strong>② 비재조합 플라스미드</strong> (목적 유전자 미삽입, 자체 재결합)</td>
+          <td>정상 (생존)</td>
+          <td><strong>정상</strong> → X-gal 분해</td>
+          <td>생존 · <strong>파란색 콜로니</strong></td>
+          <td>목적 유전자 없음 → 제외</td>
+        </tr>
+        <tr>
+          <td><strong>③ 재조합 플라스미드</strong> (<code>lacZ</code> 내부에 목적 유전자 삽입!)</td>
+          <td>정상 (생존)</td>
+          <td><strong>파괴(삽입 불활성화)</strong> → X-gal 미분해</td>
+          <td>생존 · <strong>흰색 콜로니!</strong></td>
+          <td><strong>최종 선별 정답!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>중합효소 연쇄 반응(PCR)과 겔 전기영동</h2>
+
+    <p>
+      1983년 캐리 멀리스(Kary Mullis)가 고안한 <strong>중합효소 연쇄 반응(PCR, Polymerase Chain Reaction)</strong>은 살아 있는 세포 없이 시험관 안에서 극미량의 DNA 중 원하는 특정 구간만 수 시간 만에 수억~수십억 배로 기하급수 증폭하는 분자 복사기입니다.
+      범죄 현장 DNA 감식, 감염병 분자 진단(RT-PCR), 유전자 클로닝의 핵심 기반 기술입니다.
+    </p>
+
+    <h3>PCR 필수 반응물 5종과 3단계 온도 사이클</h3>
+    <ul>
+      <li><strong>필수 재료 5종</strong>: ① 주형 DNA, ② 표적 양끝에 상보적인 <strong>한 쌍의 DNA 프라이머</strong>(정방향·역방향 — 세포 내 복제의 RNA 프라이머와 달리 안정적인 <strong>DNA 프라이머</strong> 사용!), ③ 온천 호열균(<em>Thermus aquaticus</em>)에서 추출한 <strong>내열성 <em>Taq</em> DNA 중합효소</strong>(95°C 변성 단계에서도 열변성되지 않음!), ④ 4종 <strong>dNTP</strong>(dATP, dTTP, dGTP, dCTP), ⑤ 완충 용액(\(\text{Mg}^{2+}\) 조효소).</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>PCR 3단계 온도 사이클과 \(2^n\) 지수 증폭 정량 공식</strong>
+      <ol>
+        <li><strong>1단계 · 변성 (Denaturation, 약 94~95°C)</strong>: 이중가닥 DNA의 <strong>수소 결합</strong>을 열에너지로 끊어 두 단일가닥으로 분리(공유 결합인 인산다이에스터 결합은 안 끊어짐).</li>
+        <li><strong>2단계 · 프라이머 결합 (Annealing, 약 50~60°C, 대표 55°C)</strong>: 온도를 낮춰 정방향·역방향 DNA 프라이머가 주형 가닥의 상보적 3' 표적 부위에 수소 결합으로 부착.</li>
+        <li><strong>3단계 · 신장 (Extension, 약 72°C)</strong>: <em>Taq</em> DNA 중합효소의 최적 온도에서 각 프라이머의 3'-OH 말단에 dNTP를 붙여 <strong>5' → 3'</strong> 방향으로 새 DNA 합성.</li>
+      </ol>
+      $$ \text{총 DNA 가닥(이중가닥) 수} = 2^n \text{배} \qquad (n\text{회 사이클 반복, 예: } n=30 \Rightarrow 2^{30} \approx 1.07 \times 10^9\text{배!}) $$
+      <p>
+        <strong>심화 정밀 공식 (순수 표적 길이 이중가닥 수)</strong>: 최초 1분자에서 출발해 \(n\)사이클을 돌면,
+        ① 최초 원본 주형 가닥을 포함한 '긴 이중가닥'은 항상 \(2\)개,
+        ② 한쪽 끝만 잘린 '중간 길이 이중가닥'은 \(2(n-1)\)개(\(n \ge 1\)),
+        ③ <strong>양끝이 정확히 프라이머 길이로 일치하는 순수 표적 이중가닥</strong>은 <strong>3사이클째에 처음 2개 등장</strong>하며 일반식은 <strong>\(2^n - 2n\)개</strong>(\(n \ge 2\))입니다!
+        (예: \(n=1 \Rightarrow 0\), \(n=2 \Rightarrow 0\), \(n=3 \Rightarrow 8 - 6 = 2\), \(n=4 \Rightarrow 16 - 8 = 8\), \(n=10 \Rightarrow 1024 - 20 = 1004\)개!)
+      </p>
+    </div>
+
+    <h3>아가로스 겔 전기영동(Agarose Gel Electrophoresis)</h3>
+    <p>
+      제한 효소로 자르거나 PCR로 증폭한 DNA 절편들의 크기와 존재 여부를 눈으로 확인하는 분리 기법입니다.
+    </p>
+    <ul>
+      <li><strong>이동 방향</strong>: DNA의 인산 골격(\(\text{PO}_4^-\))은 중성 완충액에서 강한 <strong>음전하(\(-\))</strong>를 띠므로, 시료를 <strong>(\(-\))극 쪽 홈(well)</strong>에 넣고 전압을 걸면 모든 DNA가 <strong>(\(+\))극 방향</strong>으로 이동합니다.</li>
+      <li><strong>크기 분리 원리</strong>: 아가로스 겔의 미세한 그물망(체)을 통과할 때 <strong>짧은 DNA 절편일수록 마찰이 적어 빠르게 멀리 이동</strong>하고, 긴 DNA 절편일수록 (\(+\))극에서 멀리(출발점 근처에) 머뭅니다(이동 거리 \(\propto -\log_{10}(\text{bp})\)).</li>
+      <li><strong>판독</strong>: 형광 염료로 염색해 UV 아래에서 밴드를 관찰하고, 이미 크기를 아는 <strong>표준 크기 마커(DNA ladder)</strong> 밴드와 나란히 비교해 표적 DNA의 길이(bp)를 정확히 판독합니다.</li>
+    </ul>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 375" width="740" height="375" role="img" aria-label="PCR 3단계 온도 사이클(95°C 변성, 55°C 결합, 72°C 신장), 2^n 지수 증폭, 그리고 아가로스 겔 전기영동 도식">
+        <rect x="0" y="0" width="740" height="375" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">PCR 3단계 온도 사이클 · 2ⁿ 지수 증폭 · 아가로스 겔 전기영동</text>
+
+        <!-- ==================== 좌측 패널: PCR 온도 사이클 그래프 ==================== -->
+        <rect x="18" y="38" width="340" height="320" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="188" y="58" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">① PCR 온도-시간 사이클 (1~2회 반복)</text>
+
+        <!-- 축 -->
+        <line x1="58" y1="265" x2="342" y2="265" stroke="#334155" stroke-width="1.8" />
+        <line x1="58" y1="78" x2="58" y2="265" stroke="#334155" stroke-width="1.8" />
+        <polygon points="346,265 338,261 338,269" fill="#334155" />
+        <polygon points="58,74 54,82 62,82" fill="#334155" />
+        <text x="44" y="80" font-size="10" font-weight="700" fill="#334155">°C</text>
+        <text x="348" y="280" font-size="10" font-weight="700" text-anchor="end" fill="#334155">시간 →</text>
+
+        <!-- 온도 가이드선 (95°C y=100, 72°C y=155, 55°C y=200) -->
+        <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,3">
+          <line x1="58" y1="100" x2="340" y2="100" />
+          <line x1="58" y1="155" x2="340" y2="155" />
+          <line x1="58" y1="200" x2="340" y2="200" />
+        </g>
+        <text x="53" y="104" font-size="10.5" font-weight="700" text-anchor="end" fill="#dc2626">95°</text>
+        <text x="53" y="159" font-size="10.5" font-weight="700" text-anchor="end" fill="#15803d">72°</text>
+        <text x="53" y="204" font-size="10.5" font-weight="700" text-anchor="end" fill="#d97706">55°</text>
+
+        <!-- 사이클 구분선 -->
+        <line x1="200" y1="84" x2="200" y2="265" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="129" y="280" font-size="10" font-weight="700" text-anchor="middle" fill="#475569">1 사이클</text>
+        <text x="255" y="280" font-size="10" font-weight="700" text-anchor="middle" fill="#475569">2 사이클 (… n회)</text>
+
+        <!-- 온도 곡선: Cycle 1 -->
+        <polyline points="64,100 104,100" fill="none" stroke="#dc2626" stroke-width="3.5" />
+        <polyline points="104,100 116,200" fill="none" stroke="#94a3b8" stroke-width="1.6" />
+        <polyline points="116,200 152,200" fill="none" stroke="#d97706" stroke-width="3.5" />
+        <polyline points="152,200 162,155" fill="none" stroke="#94a3b8" stroke-width="1.6" />
+        <polyline points="162,155 196,155" fill="none" stroke="#15803d" stroke-width="3.5" />
+        <!-- 연결 -->
+        <polyline points="196,155 206,100" fill="none" stroke="#94a3b8" stroke-width="1.6" />
+        <!-- Cycle 2 -->
+        <polyline points="206,100 246,100" fill="none" stroke="#dc2626" stroke-width="3.5" />
+        <polyline points="246,100 258,200" fill="none" stroke="#94a3b8" stroke-width="1.6" />
+        <polyline points="258,200 294,200" fill="none" stroke="#d97706" stroke-width="3.5" />
+        <polyline points="294,200 304,155" fill="none" stroke="#94a3b8" stroke-width="1.6" />
+        <polyline points="304,155 336,155" fill="none" stroke="#15803d" stroke-width="3.5" />
+
+        <!-- 단계 라벨 -->
+        <text x="84" y="92" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">변성</text>
+        <text x="134" y="218" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">결합</text>
+        <text x="179" y="146" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">신장</text>
+
+        <!-- 단계 설명 박스 -->
+        <rect x="28" y="290" width="320" height="58" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+        <text x="38" y="306" font-size="10" fill="#b91c1c"><tspan font-weight="700">• 95°C 변성:</tspan> 수소 결합 절단 → 단일가닥 분리</text>
+        <text x="38" y="323" font-size="10" fill="#b45309"><tspan font-weight="700">• 55°C 결합:</tspan> DNA 프라이머 쌍이 3' 표적에 상보 결합</text>
+        <text x="38" y="340" font-size="10" fill="#166534"><tspan font-weight="700">• 72°C 신장:</tspan> 내열성 Taq 중합효소 5'→3' DNA 합성</text>
+
+        <!-- ==================== 중앙 패널: 2^n 지수 증폭 ==================== -->
+        <rect x="370" y="38" width="186" height="320" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="463" y="58" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">② 지수 증폭 (2ⁿ)</text>
+
+        <!-- Cycle 0 -->
+        <text x="382" y="88" font-size="10" font-weight="700" fill="#475569">원본 (1)</text>
+        <line x1="436" y1="81" x2="540" y2="81" stroke="#1e293b" stroke-width="2.4" />
+        <line x1="436" y1="87" x2="540" y2="87" stroke="#1e293b" stroke-width="2.4" />
+        <rect x="462" y="78" width="52" height="12" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="1" />
+
+        <!-- 화살표 -->
+        <text x="463" y="106" font-size="11" text-anchor="middle" fill="#2563eb">↓ 1회 (2¹ = 2)</text>
+
+        <!-- Cycle 1 (2개) -->
+        <line x1="400" y1="118" x2="456" y2="118" stroke="#1e293b" stroke-width="2" />
+        <line x1="414" y1="123" x2="456" y2="123" stroke="#2563eb" stroke-width="2" />
+        <line x1="472" y1="118" x2="514" y2="118" stroke="#2563eb" stroke-width="2" />
+        <line x1="472" y1="123" x2="528" y2="123" stroke="#1e293b" stroke-width="2" />
+        <text x="463" y="140" font-size="9.5" text-anchor="middle" fill="#64748b">순수 표적: 0개</text>
+
+        <text x="463" y="158" font-size="11" text-anchor="middle" fill="#2563eb">↓ 2회 (2² = 4)</text>
+
+        <!-- Cycle 2 (4개) -->
+        <g stroke-width="2">
+          <line x1="386" y1="170" x2="424" y2="170" stroke="#1e293b" /><line x1="396" y1="174" x2="424" y2="174" stroke="#2563eb" />
+          <line x1="430" y1="170" x2="458" y2="170" stroke="#2563eb" /><line x1="430" y1="174" x2="448" y2="174" stroke="#15803d" />
+          <line x1="468" y1="170" x2="486" y2="170" stroke="#15803d" /><line x1="468" y1="174" x2="496" y2="174" stroke="#2563eb" />
+          <line x1="502" y1="170" x2="530" y2="170" stroke="#2563eb" /><line x1="502" y1="174" x2="540" y2="174" stroke="#1e293b" />
+        </g>
+        <text x="463" y="191" font-size="9.5" text-anchor="middle" fill="#64748b">순수 표적: 0개</text>
+
+        <text x="463" y="209" font-size="11" text-anchor="middle" fill="#15803d" font-weight="700">↓ 3회 (2³ = 8)</text>
+
+        <!-- Cycle 3: 순수 표적 2개 강조! -->
+        <rect x="382" y="218" width="162" height="50" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+        <line x1="408" y1="232" x2="448" y2="232" stroke="#15803d" stroke-width="3" />
+        <line x1="408" y1="238" x2="448" y2="238" stroke="#15803d" stroke-width="3" />
+        <line x1="476" y1="232" x2="516" y2="232" stroke="#15803d" stroke-width="3" />
+        <line x1="476" y1="238" x2="516" y2="238" stroke="#15803d" stroke-width="3" />
+        <text x="463" y="258" font-size="10" font-weight="700" text-anchor="middle" fill="#14532d">순수 표적 2개 최초 출현!</text>
+
+        <!-- 일반식 박스 -->
+        <rect x="382" y="280" width="162" height="68" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="463" y="299" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">n회 사이클 후</text>
+        <text x="463" y="317" font-size="10.5" text-anchor="middle" fill="#1e293b">전체 = <tspan font-weight="700" fill="#2563eb">2ⁿ</tspan> 개</text>
+        <text x="463" y="335" font-size="10.5" text-anchor="middle" fill="#166534">순수 표적 = <tspan font-weight="700">2ⁿ − 2n</tspan> 개</text>
+
+        <!-- ==================== 우측 패널: 아가로스 겔 전기영동 ==================== -->
+        <rect x="568" y="38" width="154" height="320" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="645" y="58" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">③ 겔 전기영동</text>
+
+        <!-- (-) 극 표시 -->
+        <rect x="584" y="68" width="122" height="18" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+        <text x="645" y="81" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">(−) 음극 (시료 주입)</text>
+
+        <!-- 겔 본체 -->
+        <rect x="584" y="90" width="122" height="202" rx="4" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4" />
+        <!-- 웰 2개 -->
+        <rect x="616" y="98" width="26" height="8" rx="1.5" fill="#475569" />
+        <rect x="658" y="98" width="26" height="8" rx="1.5" fill="#475569" />
+        <text x="629" y="118" font-size="9" font-weight="700" text-anchor="middle" fill="#334155">마커</text>
+        <text x="671" y="118" font-size="9" font-weight="700" text-anchor="middle" fill="#334155">PCR</text>
+
+        <!-- DNA 마커 밴드 -->
+        <rect x="616" y="132" width="26" height="4.5" rx="1" fill="#4f46e5" />
+        <text x="611" y="137" font-size="8.5" text-anchor="end" fill="#475569">1000</text>
+        <rect x="616" y="168" width="26" height="4.5" rx="1" fill="#4f46e5" />
+        <text x="611" y="173" font-size="8.5" text-anchor="end" fill="#475569">500</text>
+        <rect x="616" y="210" width="26" height="4.5" rx="1" fill="#4f46e5" />
+        <text x="611" y="215" font-size="8.5" text-anchor="end" fill="#475569">300</text>
+        <rect x="616" y="258" width="26" height="4.5" rx="1" fill="#4f46e5" />
+        <text x="611" y="263" font-size="8.5" text-anchor="end" fill="#475569">100</text>
+
+        <!-- PCR 시료 밴드 (300 bp 일치!) -->
+        <rect x="658" y="209" width="26" height="6.5" rx="1.5" fill="#15803d" />
+        <text x="671" y="232" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">300 bp</text>
+        <text x="671" y="244" font-size="9" text-anchor="middle" fill="#166534">증폭 확인!</text>
+
+        <!-- 이동 방향 화살표 -->
+        <line x1="696" y1="130" x2="696" y2="266" stroke="#2563eb" stroke-width="1.8" />
+        <polygon points="696,272 692,263 700,263" fill="#2563eb" />
+
+        <!-- (+) 극 표시 -->
+        <rect x="584" y="296" width="122" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+        <text x="645" y="309" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e40af">(+) 양극 방향 이동</text>
+
+        <text x="645" y="334" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">DNA는 음전하(−)</text>
+        <text x="645" y="348" font-size="9.5" text-anchor="middle" fill="#475569">짧을수록 더 멀리 이동!</text>
+      </svg>
+      <div class="caption">PCR 3단계 온도 사이클(95°C 변성 → 55°C 결합 → 72°C 신장)과 2ⁿ 지수 증폭, 그리고 아가로스 겔 전기영동. 양끝이 프라이머 길이로 정확히 맞춰진 순수 표적 DNA는 3사이클째에 처음 2개 출현한다.</div>
+    </div>
+
+    <h2>CRISPR-Cas9 유전자 가위와 현대 생명공학·생명윤리</h2>
+
+    <p>
+      기존 유전자 재조합이 원하는 위치에 정밀하게 유전자를 교정하기 어려웠던 한계를 돌파한 혁신 기술이 바로 3세대 유전자 가위 <strong>CRISPR-Cas9</strong>입니다(제니퍼 다우드나 · 에마뉘엘 샤르팡티에, 2020 노벨 화학상).
+      원래 세균이 침입했던 바이러스 DNA 조각을 자신의 유전체(CRISPR 서열)에 저장해 두었다가 재침입 시 잘라 버리는 <strong>원핵생물의 적응 면역 기작</strong>에서 발견했습니다.
+    </p>
+
+    <ol>
+      <li><strong>표적 인식 (가이드 RNA + PAM 서열)</strong>: 약 20개 염기의 표적 상보 서열을 담은 인공 <strong>단일 가이드 RNA(sgRNA)</strong>가 <strong>Cas9 단백질</strong>과 복합체를 이룹니다. 복합체가 유전체를 스캔하다가 표적 바로 옆의 <strong>PAM 서열</strong>(예: <em>Sp</em>Cas9은 <code>5'-NGG-3'</code>)을 확인하고 sgRNA가 표적 DNA와 상보 결합하면 절단이 개시됩니다.</li>
+      <li><strong>이중가닥 절단 (DSB)</strong>: Cas9 핵산 분해 효소가 표적 DNA 두 가닥을 모두 자릅니다. <em>(1세대 ZFN·2세대 TALEN은 표적마다 DNA 결합 단백질을 새로 설계해야 했으나, CRISPR는 짧은 <strong>RNA 서열만 교체</strong>하면 되므로 비용·속도·정밀도에서 혁명적입니다!)</em></li>
+      <li><strong>세포 자체의 DNA 수선 기작을 이용한 2가지 편집 경로</strong>:
+        <ul>
+          <li><strong>비상동 말단 연결 (NHEJ)</strong>: 상동 주형 없이 잘린 양끝을 급히 이어 붙이는 과정에서 소수의 염기 삽입·결실(indel)이 생김 → <strong>프레임시프트로 특정 유전자 기능 차단(녹아웃, knockout)</strong>!</li>
+          <li><strong>상동 재조합 수선 (HDR)</strong>: 정상 서열을 담은 <strong>공여 주형 DNA(donor DNA)</strong>를 함께 넣어 주면 세포가 이를 본떠 손상 부위를 정확히 치환 → <strong>질병 유전자 정밀 교정(녹인, knock-in)</strong>!</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3>현대 생명공학의 확장(<var>12유전03-02</var>~<var>05</var>)과 생명윤리</h3>
+    <ul>
+      <li><strong>난치병 치료 핵심 3대 기술</strong>: ① <strong>단일클론항체</strong>(항체를 만드는 B 림프구 + 무한 분열 암세포[골수종]를 융합한 <strong>하이브리도마</strong>에서 특정 항원 1종에만 결합하는 항체를 대량 생산 → 표적 항암제·임신/감염 진단 키트), ② <strong>줄기세포</strong>(배아 줄기세포 · 성체 줄기세포 · 분화된 체세포에 전사 인자 4종을 도입해 역분화시킨 <strong>유도만능줄기세포[iPSC]</strong> — 면역 거부 반응·배아 파괴 윤리 문제 완화!), ③ <strong>유전자 편집 치료제</strong>(겸상적혈구빈혈증·지중해빈혈 등 세계 최초 CRISPR 치료제 승인).</li>
+      <li><strong>LMO(유전자 변형 생물체)와 생명윤리 쟁점</strong>: 병충해 저항성·영양 강화 작물(황금쌀 등)은 식량 문제 해결에 기여하지만, 생태계 교란(야생종으로 저항성 유전자 전이), 알레르기 안전성, 종자 독점 문제가 제기됩니다. 특히 인간 유전자 편집에서는 <strong>체세포 치료(당대에 국한)</strong>와 달리 다음 세대로 유전되는 <strong>생식세포·배아 편집</strong>의 안전성(표적 이탈 효과 off-target), '맞춤형 아기' 우생학 남용, 유전 정보 차별 금지에 대한 엄격한 사회적 합의와 법적 규제가 필수입니다.</li>
+    </ul>
+
+    <h2>집단유전학과 하디-바인베르크 법칙</h2>
+
+    <p>
+      지금까지 하나의 세포·개체 속에서 유전자가 복제·발현·편집되는 과정을 보았다면, 이제 시야를 <strong>같은 종의 개체들이 모여 생식하는 집단(멘델 집단)</strong>으로 확장합니다.
+      집단 내 모든 개체가 보유한 대립유전자의 총합을 <strong>유전자 풀(gene pool)</strong>이라 하며, <strong>진화(evolution)</strong>는 집단유전학적으로 <strong>"세대가 지남에 따라 집단의 유전자 풀 속 대립유전자 빈도가 변하는 현상"</strong>으로 정밀하게 정의됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>하디-바인베르크 법칙 (Hardy-Weinberg Equilibrium, 1908)</strong>
+      <p>한 유전자 자리에 두 대립유전자 \(A\)(빈도 \(p\))와 \(a\)(빈도 \(q\))가 존재할 때, 진화 요인이 작용하지 않는 이상적 멘델 집단에서는 세대가 거듭되어도 <strong>대립유전자 빈도와 유전자형 빈도가 일정하게 유지</strong>된다:</p>
+      $$ p + q = 1 $$
+      $$ (p + q)^2 = p^2 + 2pq + q^2 = 1 $$
+      <ul>
+        <li>\(p = f(A)\): 우성 대립유전자 \(A\)의 빈도, \(\;q = f(a)\): 열성 대립유전자 \(a\)의 빈도</li>
+        <li>\(p^2 = f(AA)\): 우성 동형접합자 빈도, \(\;2pq = f(Aa)\): 이형접합자(보인자) 빈도, \(\;q^2 = f(aa)\): 열성 동형접합자 빈도</li>
+        <li><strong>일반 집단(평형 여부 무관!)에서의 대립유전자 빈도 직접 산출식</strong>:
+          $$ p = f(AA) + \frac{1}{2}f(Aa) = \frac{2N_{AA} + N_{Aa}}{2N_{\text{전체}}},\qquad q = f(aa) + \frac{1}{2}f(Aa) = \frac{2N_{aa} + N_{Aa}}{2N_{\text{전체}}} $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>대수적 증명 · 왜 무작위 교배 한 세대 만에 평형에 도달해 영구 유지되는가?</strong>
+      <p>현재 세대의 생식세포 풀에서 \(A\)를 가진 배우자 비율이 \(p\), \(a\)를 가진 배우자 비율이 \(q\) (\(p+q=1\))라 하자. 암수 배우자가 독립·무작위로 결합(퍼넷 사각형)하면 다음 세대의 유전자형 빈도는:</p>
+      <ul>
+        <li>\(f'(AA) = p \times p = p^2\)</li>
+        <li>\(f'(Aa) = p \times q + q \times p = 2pq\)</li>
+        <li>\(f'(aa) = q \times q = q^2\)</li>
+      </ul>
+      <p>이 다음 세대의 새로운 대립유전자 빈도 \(p', q'\)을 구해 보면:</p>
+      $$ p' = f'(AA) + \frac{1}{2}f'(Aa) = p^2 + \frac{1}{2}(2pq) = p(p + q) = p \cdot 1 = \mathbf{p} $$
+      $$ q' = f'(aa) + \frac{1}{2}f'(Aa) = q^2 + \frac{1}{2}(2pq) = q(q + p) = q \cdot 1 = \mathbf{q} $$
+      <p>따라서 <strong>외부 교란이 없다면 우성 대립유전자라고 해서 시간이 지나며 빈도가 커지거나 열성 대립유전자가 저절로 사라지지 않는다!</strong> (심지어 초기 세대가 \(p^2:2pq:q^2\) 비율이 아니더라도, 5대 조건이 충족되면 <strong>단 1세대의 무작위 교배만으로 즉시 하디-바인베르크 평형에 도달</strong>한다!)</p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 385" width="700" height="385" role="img" aria-label="하디-바인베르크 평형에서 대립유전자 빈도 p에 따른 유전자형 빈도 p^2, 2pq, q^2 그래프">
+        <rect x="0" y="0" width="700" height="385" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1e293b">하디-바인베르크 평형 유전자형 빈도 그래프: f(AA)=p², f(Aa)=2pq, f(aa)=q²</text>
+
+        <!-- 격자선 (플롯 영역: x in [80, 500], width=420; y in [60, 300], height=240) -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <!-- 수평선 (0.25, 0.5, 0.75, 1.0) -->
+          <line x1="80" y1="60" x2="500" y2="60" />
+          <line x1="80" y1="120" x2="500" y2="120" />
+          <line x1="80" y1="180" x2="500" y2="180" />
+          <line x1="80" y1="240" x2="500" y2="240" />
+          <!-- 수직선 (0.2, 0.4, 0.5, 0.6, 0.8, 1.0) -->
+          <line x1="164" y1="60" x2="164" y2="300" />
+          <line x1="248" y1="60" x2="248" y2="300" />
+          <line x1="290" y1="60" x2="290" y2="300" stroke="#cbd5e1" stroke-dasharray="4,3" />
+          <line x1="332" y1="60" x2="332" y2="300" />
+          <line x1="416" y1="60" x2="416" y2="300" />
+          <line x1="500" y1="60" x2="500" y2="300" />
+        </g>
+
+        <!-- x, y 축 -->
+        <line x1="80" y1="300" x2="506" y2="300" stroke="#1e293b" stroke-width="2" />
+        <line x1="80" y1="54" x2="80" y2="300" stroke="#1e293b" stroke-width="2" />
+
+        <!-- y축 눈금 -->
+        <g font-size="11" text-anchor="end" fill="#334155">
+          <text x="72" y="64">1.00</text>
+          <text x="72" y="124">0.75</text>
+          <text x="72" y="184" font-weight="700" fill="#15803d">0.50</text>
+          <text x="72" y="244">0.25</text>
+          <text x="72" y="304">0.00</text>
+        </g>
+        <text x="26" y="180" font-size="11.5" font-weight="700" fill="#1e293b" transform="rotate(-90 26 180)" text-anchor="middle">유전자형 빈도</text>
+
+        <!-- x축 눈금 (p 와 q 동시 표기) -->
+        <g font-size="11" text-anchor="middle" fill="#334155">
+          <text x="80" y="318">0.0</text>
+          <text x="164" y="318">0.2</text>
+          <text x="220" y="318" font-size="10" fill="#64748b">1/3</text>
+          <text x="290" y="318" font-weight="700" fill="#15803d">0.5</text>
+          <text x="360" y="318" font-size="10" fill="#64748b">2/3</text>
+          <text x="416" y="318">0.8</text>
+          <text x="500" y="318">1.0</text>
+        </g>
+        <text x="290" y="338" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">우성 대립유전자 빈도 p  (0 → 1)</text>
+        <text x="290" y="356" font-size="11" text-anchor="middle" fill="#b91c1c">열성 대립유전자 빈도 q = 1 − p  (1 → 0)</text>
+
+        <!-- 정확한 2차 베지에 곡선 3개 -->
+        <!-- q^2 = (1-p)^2 -->
+        <path d="M 80 60 Q 290 300 500 300" fill="none" stroke="#dc2626" stroke-width="3" />
+        <!-- p^2 -->
+        <path d="M 80 300 Q 290 300 500 60" fill="none" stroke="#2563eb" stroke-width="3" />
+        <!-- 2pq -->
+        <path d="M 80 300 Q 290 60 500 300" fill="none" stroke="#15803d" stroke-width="3" />
+
+        <!-- 주요 특수점 강조 -->
+        <!-- 2pq 최댓값 (0.5, 0.5) => (290, 180) -->
+        <circle cx="290" cy="180" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.5" />
+        <text x="290" y="166" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">최댓값 (0.5, 0.5)</text>
+
+        <!-- 교점 p^2 = q^2 = 0.25 => (290, 240) -->
+        <circle cx="290" cy="240" r="4" fill="#475569" stroke="#ffffff" stroke-width="1.2" />
+        <text x="290" y="260" font-size="9.5" text-anchor="middle" fill="#475569">p²=q²=0.25</text>
+
+        <!-- 교점 q^2 = 2pq (p=1/3, y=4/9) => (220, 193.3) -->
+        <circle cx="220" cy="193.3" r="4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2" />
+        <!-- 교점 p^2 = 2pq (p=2/3, y=4/9) => (360, 193.3) -->
+        <circle cx="360" cy="193.3" r="4" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2" />
+
+        <!-- 곡선 인라인 라벨 -->
+        <text x="115" y="114" font-size="12" font-weight="700" fill="#dc2626">aa (q²)</text>
+        <text x="458" y="114" font-size="12" font-weight="700" text-anchor="end" fill="#2563eb">AA (p²)</text>
+        <text x="290" y="148" font-size="12" font-weight="700" text-anchor="middle" fill="#15803d">Aa (2pq)</text>
+
+        <!-- 우측 해설 패널 -->
+        <rect x="520" y="58" width="164" height="244" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="602" y="80" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">그래프 핵심 판독</text>
+
+        <line x1="534" y1="98" x2="558" y2="98" stroke="#2563eb" stroke-width="3" />
+        <text x="564" y="102" font-size="11" font-weight="700" fill="#1d4ed8">AA = p²</text>
+        <line x1="534" y1="118" x2="558" y2="118" stroke="#15803d" stroke-width="3" />
+        <text x="564" y="122" font-size="11" font-weight="700" fill="#15803d">Aa = 2pq</text>
+        <line x1="534" y1="138" x2="558" y2="138" stroke="#dc2626" stroke-width="3" />
+        <text x="564" y="142" font-size="11" font-weight="700" fill="#dc2626">aa = q²</text>
+
+        <line x1="532" y1="156" x2="672" y2="156" stroke="#e2e8f0" stroke-width="1" />
+        <text x="532" y="175" font-size="10.2" fill="#334155"><tspan font-weight="700">1. 이형접합자 최대:</tspan></text>
+        <text x="536" y="191" font-size="10" fill="#475569">p = q = 0.5 일 때</text>
+        <text x="536" y="206" font-size="10" fill="#15803d" font-weight="700">2pq 최대 = 0.50 (50%)</text>
+
+        <text x="532" y="228" font-size="10.2" fill="#334155"><tspan font-weight="700">2. 희귀 열성 유전병:</tspan></text>
+        <text x="536" y="244" font-size="10" fill="#475569">q = 0.01 (1%) 일 때</text>
+        <text x="536" y="259" font-size="10" fill="#dc2626">환자 aa = 0.0001 (0.01%)</text>
+        <text x="536" y="274" font-size="10" fill="#15803d" font-weight="700">보인자 Aa ≈ 0.0198</text>
+        <text x="536" y="289" font-size="9.5" fill="#475569">(보인자가 환자의 약 200배!)</text>
+      </svg>
+      <div class="caption">하디-바인베르크 평형 곡선. 이형접합자 빈도 2pq는 p=q=0.5에서 최댓값 0.5를 가지며, 열성 대립유전자 빈도 q가 매우 작을수록 대다수의 열성 대립유전자는 환자가 아닌 보인자(Aa) 속에 숨어 존재한다.</div>
+    </div>
+
+    <h3>하디-바인베르크 평형 5대 성립 조건과 위배 시 진화 요인</h3>
+    <table class="striped all-td-left">
+      <caption>하디-바인베르크 평형 5대 조건과 조건 위배 시 발생하는 진화 메커니즘</caption>
+      <thead>
+        <tr>
+          <th>5대 성립 조건</th>
+          <th>조건 위배 시 진화 요인</th>
+          <th>유전자 풀에 미치는 효과 및 대표 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 매우 큰 집단 크기</strong><br>(유전적 부동 무시)</td>
+          <td><strong>유전적 부동 (Genetic drift)</strong></td>
+          <td>작은 집단에서 <strong>우연</strong>에 의해 대립유전자 빈도가 급변·소실됨<br>예: <strong>병목 효과</strong>(재난으로 개체 수 급감 · 북방코끼리바다표범), <strong>창시자 효과</strong>(소수 개체 이주 정착)</td>
+        </tr>
+        <tr>
+          <td><strong>② 집단 간 이주 없음</strong><br>(격리된 집단)</td>
+          <td><strong>유전자 흐름 (Gene flow)</strong></td>
+          <td>개체나 배우자의 이입·이출로 대립유전자 이동 → 두 집단 간의 유전적 차이를 <strong>감소</strong>시킴</td>
+        </tr>
+        <tr>
+          <td><strong>③ 돌연변이 없음</strong></td>
+          <td><strong>돌연변이 (Mutation)</strong></td>
+          <td>단기간 빈도 변화 폭은 작으나, 모든 <strong>새로운 대립유전자의 궁극적 원천</strong></td>
+        </tr>
+        <tr>
+          <td><strong>④ 무작위 교배</strong></td>
+          <td><strong>비무작위 교배</strong><br>(선택적 교배 · 근친 교배)</td>
+          <td>동형접합자(\(AA, aa\)) 증가·이형접합자(\(Aa\)) 감소 등 <strong>유전자형 빈도는 변화</strong>하나, <em>교배 방식만으로는 대립유전자 빈도(\(p, q\)) 자체는 변하지 않음!</em></td>
+        </tr>
+        <tr>
+          <td><strong>⑤ 자연선택 없음</strong><br>(모든 유전자형 생존·번식률 동일)</td>
+          <td><strong>자연선택 (Natural selection)</strong></td>
+          <td>환경에 유리한 형질의 번식 성공률 증가 → 유일하게 <strong>적응 진화</strong>를 일으킴!<br>예: 말라리아 유행 지역의 겸상적혈구 <strong>이형접합자 우세</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>심화 주의 · 성염색체(X 연관) 형질의 하디-바인베르크 적용</strong>
+      <p>
+        적록 색맹이나 혈우병 같은 <strong>X 염색체 열성 형질</strong>의 대립유전자 빈도가 \(p\)(정상 \(X^A\)), \(q\)(열성 \(X^a\))라면:
+      </p>
+      <ul>
+        <li><strong>남성(XY, X가 1개)</strong>: 정상 비율 \(= p\), <strong>발현(환자) 비율 \(= q\)</strong>!</li>
+        <li><strong>여성(XX, X가 2개)</strong>: 정상 동형 \(= p^2\), 보인자 \(= 2pq\), <strong>발현(환자) 비율 \(= q^2\)</strong>!</li>
+      </ul>
+      <p>
+        예를 들어 색맹 대립유전자 빈도가 \(q = 0.08\) (8%)이라면, 남성은 <strong>8%</strong>가 색맹인 반면 여성은 \(0.08^2 = \mathbf{0.0064\; (0.64\%)}\)만 색맹이다(남성이 여성보다 \(\frac{1}{q} = 12.5\)배 높음!).
+      </p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 하디-바인베르크 법칙 정량 계산 및 조건부 확률 (최빈출!)</strong>
+      <p>
+        하디-바인베르크 평형을 유지하는 어떤 사람 집단 <strong>10,000명</strong>에서 상염색체 열성 유전 형질인 <strong>부착형 귓불(\(aa\))</strong>을 가진 사람이 <strong>1,600명</strong>이다. (분리형 귓불 \(A\)가 \(a\)에 대해 완전 우성)
+      </p>
+      <ol>
+        <li><strong>대립유전자 빈도 \(q\)와 \(p\) 구하기</strong>:
+          <br>열성 표현형(유전자형 \(aa\))의 빈도는 \(q^2 = \dfrac{1{,}600}{10{,}000} = 0.16\).
+          <br>따라서 \(q = \sqrt{0.16} = \mathbf{0.4}\), 그리고 \(p = 1 - q = 1 - 0.4 = \mathbf{0.6}\)!</li>
+        <li><strong>각 유전자형의 빈도와 개체 수 구하기</strong>:
+          <ul>
+            <li>\(f(AA) = p^2 = 0.6^2 = 0.36\) → <strong>3,600명</strong></li>
+            <li>\(f(Aa) = 2pq = 2(0.6)(0.4) = 0.48\) → <strong>4,800명</strong></li>
+            <li>\(f(aa) = q^2 = 0.4^2 = 0.16\) → <strong>1,600명</strong> (합계: \(3600 + 4800 + 1600 = 10{,}000\)명 검증 완료!)</li>
+          </ul>
+        </li>
+        <li><strong>핵심 킬러 질문 ① — 분리형 귓불(우성 표현형)을 가진 임의의 사람이 이형접합자(\(Aa\))일 확률은?</strong>
+          <br><em>(함정: 전체 집단 기준 \(2pq = 0.48\)을 답하면 오답! 분모가 '우성 표현형 전체'인 조건부 확률이다!)</em>
+          $$ P(Aa \mid \text{우성 표현형}) = \frac{2pq}{p^2 + 2pq} = \frac{2q}{p + 2q} = \frac{2q}{1 + q} = \frac{0.48}{0.36 + 0.48} = \frac{48}{84} = \mathbf{\frac{4}{7}} $$</li>
+        <li><strong>핵심 킬러 질문 ② — 분리형 귓불을 가진 남녀 두 사람이 결혼하여 첫 아이가 부착형 귓불(\(aa\))일 확률은?</strong>
+          <br>부모 둘 다 \(Aa\)일 확률이 각각 \(\frac{4}{7}\)이고, \(Aa \times Aa\)에서 \(aa\)가 태어날 확률이 \(\frac{1}{4}\)이므로:
+          $$ P(\text{첫 아이 } aa) = \frac{4}{7} \times \frac{4}{7} \times \frac{1}{4} = \mathbf{\frac{4}{49}} $$</li>
+        <li><strong>평형 여부 검정 보너스</strong>: 만약 다른 집단 1,000명에서 유전자형이 \(AA = 500,\; Aa = 200,\; aa = 300\)으로 조사되었다면,
+          대립유전자 빈도는 \(p = 0.5 + \frac{1}{2}(0.2) = 0.6,\; q = 0.4\)이지만 평형 예측치(\(360 : 480 : 160\))와 실제치(\(500 : 200 : 300\))가 크게 다르므로 <strong>현재 하디-바인베르크 평형 상태가 아니다</strong>(동형접합자 과다 → 근친 교배 등 의심)!</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 생명공학 기술(재조합 · PCR · CRISPR-Cas9 · 생명윤리)과 집단유전학(하디-바인베르크 법칙)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "범죄 현장에 남은 머리카락 한 올의 DNA를 복사하려면 세포 속 DNA 복제 효소를 그대로 쓰면 될 텐데, 왜 하필 끓는 온천 세균에서 꺼낸 <em>Taq</em> 중합효소를 쓸까?" ② "우성 대립유전자가 열성보다 표현형에서 이기니까, 수천 년이 흐르면 지구상의 모든 열성 형질(파란 눈, O형 혈액형, 부착형 귓불)은 결국 멸종해 사라지지 않을까?" ③ "CRISPR-Cas9으로 치명적 유전병을 배아 단계에서 완벽히 고칠 수 있다면, 키나 지능을 높이는 유전자 편집도 허용해야 할까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"PCR에 쓰는 프라이머는 세포 내 DNA 복제와 마찬가지로 RNA 프라이머이고, DNA 연결효소·헬리케이스도 함께 들어간다"</em> → <strong>생명공학 최다 오개념!</strong> <strong>처방</strong>: 세포 내 복제 vs PCR 대비표를 칠판에 즉시 그려라 — PCR에서는 <strong>헬리케이스 대신 95°C 열</strong>이 수소 결합을 끊고, 프라이메이스 대신 미리 인공 합성한 <strong>DNA 프라이머</strong>를 넣어 주므로 RNA 제거(DNA 중합효소 I)나 연결효소가 전혀 필요 없다! ② <em>"겔 전기영동에서 DNA는 양전하를 띠어 음극으로 이동하고, 크기가 클수록 무거워 아래로 더 빨리 내려간다"</em> → 정반대! DNA 인산기는 <strong>음전하(\(-\))</strong>라 <strong>(\(-\))극 → (\(+\))극</strong>으로 이동하며, 아가로스 겔은 중력 침강이 아니라 <strong>그물망(체) 통과</strong>이므로 <strong>짧을수록 더 빠르게 멀리</strong> 이동한다! ③ <em>"우성 형질은 집단에서 항상 열성 형질보다 빈도가 높다(\(p &gt; q\))"</em> → <strong>유전학 고전 오개념!</strong> 우열은 개체 내 발현 우선순위일 뿐 집단 빈도와 무관하다(예: 사람의 다지증·헌팅턴병은 우성 형질이지만 집단 빈도는 극도로 낮고, O형 대립유전자는 열성이지만 한국인에서 빈도가 가장 높다!). ④ <em>"우성 표현형 중 이형접합자 확률을 물었는데 \(2pq\)만 답한다"</em> → <strong>집단유전학 최다 감점 실수!</strong> 반드시 분모가 전체(\(1\))인지 우성 표현형(\(p^2 + 2pq\))인지 밑줄 긋는 습관을 훈련시켜라!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: ① <strong>청백 선별</strong>: 플라스미드의 <code>lacZ</code> 유전자 한가운데를 가위로 잘라 목적 유전자를 끼워 넣으면 <code>lacZ</code>가 고장 나므로 "파란 물감을 못 만드는 <strong>흰색 콜로니가 진짜 보물(재조합 성공)</strong>!"이라는 반전 포인트를 강조하라. ② <strong>하디-바인베르크 조건부 확률</strong>: 전체 100명을 <code>AA 36명 | Aa 48명 | aa 16명</code> 카드로 나눈 뒤, <code>aa 16명</code>을 손으로 가리고 "남은 우성 84명 중 <code>Aa</code>는 몇 명인가?"를 직접 보게 하면 \(\frac{48}{84} = \frac{4}{7}\)의 조건부 확률 공식 \(\frac{2q}{1+q}\)이 암기 없이 저절로 체득된다. ③ <strong>생명윤리 토의</strong>: 찬반 이분법보다 '체세포 치료 vs 생식세포 편집', '치료(therapy) vs 강화(enhancement)' 2×2 매트릭스 토론으로 <var>12유전03-05</var> 성취기준을 깊이 있게 달성할 수 있다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 1단원 <em>DNA 복제(5'→3' 중합·프라이머)</em> → PCR, 2단원 <em>스플라이싱(인트론 제거)</em> → cDNA 라이브러리, 3단원 <em>젖당 오페론(<code>lacZ</code>)</em> → 청백 선별, 그리고 통합과학2 <em>생물 다양성과 자연선택</em> → 하디-바인베르크 5대 진화 요인으로 4개 대단원 전체가 하나의 유기적 그물망으로 완결된다!</li>
+        <li><strong>수업·평가 주의점</strong>: 지필·수행평가 4대 핵심 출제 포인트: ① <strong>PCR \(n\)사이클 후 전체 이중가닥(\(2^n\)) vs 순수 표적 이중가닥(\(2^n - 2n\)) 구별</strong> 및 <strong>정방향·역방향 프라이머 서열(5'→3') 직접 설계</strong>, ② <strong>청백 선별 4종 배지(항생제 유무 × X-gal) 결과 판독</strong>, ③ <strong>CRISPR-Cas9의 NHEJ(녹아웃) vs HDR(정밀 교정)과 PAM 서열 역할</strong>, ④ <strong>하디-바인베르크 평형 집단에서 우성 표현형 부모 사이 열성 자손 출현 확률(\(\left(\frac{2q}{1+q}\right)^2 \cdot \frac{1}{4} = \left(\frac{q}{1+q}\right)^2\))</strong> 및 <strong>복대립유전자(ABO 혈액형: \((p+q+r)^2 = 1\)) 확장 문제</strong>!</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

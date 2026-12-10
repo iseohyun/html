@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="화학, 2022 개정 교육과정, 일반 선택, 물질의 구조와 성질, 몰, 화학 반응식, 몰 농도, 원자 모형, 오비탈, 양자수, 전자 배치, 유효 핵전하, 원자 반지름, 이온화 에너지, 화학 결합, 전기 음성도, 루이스 전자점식, VSEPR, 분자의 극성, iseohyun">
+  <meta keywords="화학, 물질의 구조와 성질, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>1. 물질의 구조와 성질: 화학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 안내 · 고등학교 일반 선택 「화학」 · 대단원 1. 물질의 구조와 성질</span>
+      <ul>
+        <li><strong>교육과정 위치 및 2028 수능 범위</strong>: 고등학교 2학년 이상에서 이수하는 과학 <strong>일반 선택</strong> 과목입니다. 2028학년도 대학수학능력시험부터 과학탐구 영역은 고1 공통과목인 <em>통합과학</em>만 출제되므로 <strong>일반 선택 「화학」은 2028 수능 출제 범위에서 제외</strong>됩니다. 대신 고교학점제 내신·세특과 이공계·의약학·생명과학 계열 대학 전공 기초(일반화학)의 핵심 관문으로서 깊이와 개념 연결성이 한층 중요해졌습니다.</li>
+        <li><strong>2015 개정 대비 핵심 개편 포인트</strong>: 기존 2015 개정의 <em>화학Ⅰ</em>과 <em>화학Ⅱ</em> 핵심 개념을 통합·재구성하여 일반 선택 <strong>「화학」</strong> 한 과목에 담고, 심화 내용은 진로 선택 <em>물질과 에너지</em>·<em>화학 반응의 세계</em>로 분화했습니다. 본 대단원은 기존 화학Ⅰ의 Ⅰ~Ⅲ단원(화학의 언어·원자의 세계·화학 결합과 분자의 세계)을 하나의 일관된 서사로 통합하여, <strong>미시적 전자 구조 → 주기성 → 화학 결합 → 입체 분자 구조 → 거시적 물성</strong>의 인과 사슬을 완성합니다.</li>
+        <li><strong>선수 단원 연계</strong>: 중2 <a href="../../middle/second/atom.html">물질의 구성</a>(원소·원자·분자·이온·화학식), 중3 <a href="../../middle/third/equation.html">화학 반응의 규칙과 에너지 변화</a>(질량 보존·일정 성분비·기체 반응 법칙·화학 반응식), 고1 통합과학1 <a href="../integrated1/universe.html">물질의 규칙성과 결합</a>(주기율표·옥텟 규칙·이온 및 공유 결합 기초), 고1 통합과학2 <a href="../integrated2/chemistry.html">화학 변화</a>(산화·환원, 산·염기 기초).</li>
+      </ul>
+    </div>
+
+    <p>
+      화학은 눈에 보이지 않는 <strong>원자와 전자의 미시 세계</strong>를 바탕으로, 우리가 만지고 측정하는 <strong>물질의 거시적 성질과 변화</strong>를 설명하고 예측하는 학문입니다.
+      같은 탄소 원자로만 이루어져 있는데 왜 다이아몬드는 세상에서 가장 단단하고 투명하며, 흑연은 종이에 부드럽게 묻어나고 전기가 통할까요?
+      또 분자량이 거의 같은 메테인(\(\text{CH}_4,\; 16\))은 영하 \(162\,^\circ\text{C}\)에서 끓는 기체인데 물(\(\text{H}_2\text{O},\; 18\))은 영상 \(100\,^\circ\text{C}\)까지 액체로 머물며 생명을 품을 수 있을까요?
+    </p>
+    <p>
+      이 단원의 다섯 장은 바로 그 질문에 답하기 위한 하나의 계단입니다.
+      <strong>화학의 언어(몰·반응식·농도)</strong>로 입자를 정량적으로 세는 도구를 손에 쥔 뒤,
+      <strong>오비탈과 전자 배치</strong>로 원자의 내부 지도를 그리고,
+      그 지도에서 자연스럽게 솟아오르는 <strong>주기적 성질(반지름·이온화 에너지)</strong>을 이해하면,
+      원자들이 왜 <strong>이온·공유·금속 결합</strong>을 선택하는지, 그리고 최종적으로 <strong>어떤 3차원 분자 모양과 극성</strong>을 띠어 고유한 녹는점·끓는점·용해성을 갖게 되는지 완벽하게 관통할 수 있습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>대단원 1. 물질의 구조와 성질 전체 학습 로드맵</caption>
+      <thead>
+        <tr>
+          <th>단원 구성</th>
+          <th>핵심 질문</th>
+          <th>필수 개념 및 정량 공식</th>
+          <th>후속 단원 · 대학 일반화학 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>화학의 언어</strong><br>(몰·반응식·몰 농도)</td>
+          <td>보이지 않는 원자를 어떻게 저울과 눈금실린더로 셀 수 있는가?</td>
+          <td>원자량·화학식량, \(N_A=6.02\times 10^{23}\), \(n=\frac{m}{M}=\frac{N}{N_A}=\frac{V}{V_m}\), 한계 반응물, \(M=\frac{n}{V}\), \(M_1V_1=M_2V_2\)</td>
+          <td>화학 평형(\(K_c\)), 산·염기 중화 적정(\(nMV=n'M'V'\)), 반응 속도·열화학</td>
+        </tr>
+        <tr>
+          <td><strong>원자의 구조와 현대 모형</strong></td>
+          <td>원자 속 전자는 어디에, 어떤 규칙으로 머물러 있는가?</td>
+          <td>원자 모형 변천, 동위원소 평균 원자량, 양자수(\(n, l, m_l, m_s\)), \(s\cdot p\) 오비탈, 쌓음·파울리·훈트 3대 원리</td>
+          <td>다전자 양자역학, 전자기 분광학, 전이 금속 \(d\) 오비탈 착화합물</td>
+        </tr>
+        <tr>
+          <td><strong>원소의 주기적 성질</strong></td>
+          <td>전자 배치가 주기율표의 크기와 에너지 경향을 어떻게 만드는가?</td>
+          <td>유효 핵전하 \(Z_{\text{eff}}\)·가리움 효과, 원자·등전자 이온 반지름, \(E_1\) 꺾임(2↔13족, 15↔16족), 순차 이온화 에너지</td>
+          <td>산화·환원 경향성, 금속 반응성 서열, 무기화학 주기율 심화</td>
+        </tr>
+        <tr>
+          <td><strong>화학 결합의 원리</strong></td>
+          <td>원자들은 왜 결합하며, 결합 방식이 물질의 성질을 어떻게 가르는가?</td>
+          <td>전기 분해, 이온 결합(격자 에너지·부서짐), 공유 결합(다중 결합 길이/에너지), 금속 결합(자유 전자), 전기 음성도(\(\Delta\chi\))</td>
+          <td>고체 결정학(보른-하버 순환), 분자 오비탈(MO) 이론, 전지·전기화학</td>
+        </tr>
+        <tr>
+          <td><strong>분자의 구조와 성질</strong></td>
+          <td>전자쌍의 반발과 대칭성이 분자의 3차원 모양과 극성을 어떻게 결정하는가?</td>
+          <td>루이스 전자점식·옥텟 규칙, VSEPR 5대 구조(\(180^\circ, 120^\circ, 109.5^\circ, 107^\circ, 104.5^\circ\)), 쌍극자 벡터 합(\(\sum\vec{\mu}_i\)), 용해성·끓는점</td>
+          <td>분자 간 힘(분산력·쌍극자·수소 결합), 혼성 오비탈(\(sp, sp^2, sp^3\)), 유기화학 입체 구조</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 01. 화학의 언어: 몰(mol), 화학 반응식과 몰 농도 -->
+    <!-- ===================================================================== -->
+    <h1>화학의 언어: 몰(mol), 화학 반응식과 몰 농도</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 점검 · 중3 화학 반응의 규칙과 에너지 변화</span>
+      <ul>
+        <li><strong>질량 보존 법칙</strong>: 화학 반응 전후에 원자의 종류와 총개수가 변하지 않으므로 반응물의 총질량과 생성물의 총질량은 항상 같다.</li>
+        <li><strong>일정 성분비 법칙</strong>: 한 화합물을 이루는 성분 원소들의 질량비는 항상 일정하다(예: \(\text{H}_2\text{O}\)에서 \(\text{H} : \text{O} = 1 : 8\)).</li>
+        <li><strong>기체 반응 법칙(게이뤼삭)</strong>: 일정한 온도와 압력에서 기체가 반응하여 새로운 기체를 생성할 때 각 기체의 부피 사이에는 간단한 정수비가 성립한다.</li>
+      </ul>
+    </div>
+
+    <p>
+      탄소 원자 \(1\)개의 실제 질량은 약 \(1.9926 \times 10^{-23}\text{ g}\)에 불과합니다.
+      실험실의 전자저울로 원자를 \(1\)개씩 집어 올리는 것은 불가능하며, 지수 표기가 매번 \(-23\)제곱으로 따라다니면 계산도 극도로 불편합니다.
+      인류가 계란 \(12\)개를 '한 다스(dozen)', 연필 \(12\)자루를 '한 타스', 마늘 \(100\)개를 '한 접'으로 묶어 세듯, 화학에서는 보이지 않는 극미 입자를 실험실 저울로 잴 수 있는 거시적 단위로 번역해 주는 다리인 <strong>상대 질량(원자량)</strong>과 <strong>묶음 단위 몰(\(\text{mol}\))</strong>을 도입했습니다.
+    </p>
+
+    <h2>원자량·분자량·화학식량의 상대적 정의</h2>
+
+    <div class="formula-box">
+      <strong>상대 질량의 기준: 탄소-12(\(^{12}\text{C}\)) 척도</strong>
+      <ul>
+        <li><strong>원자량(Atomic Weight)</strong>: 질량수가 \(12\)인 탄소 원자(\(^{12}\text{C}\)) \(1\)개의 질량을 정확히 <strong>\(12\)</strong>로 정하고, 이를 기준으로 비교한 다른 원자의 <strong>상대적 질량</strong>이다. 상대적인 비(ratio)이므로 <strong>단위가 없다!</strong></li>
+        <li><strong>분자량(Molecular Weight)</strong>: 분자를 구성하는 모든 원자의 원자량을 합한 값이다. (단위 없음)
+          $$ \text{분자량}(\text{H}_2\text{O}) = 2 \times 1.0 + 16.0 = 18.0, \qquad \text{분자량}(\text{CO}_2) = 12.0 + 2 \times 16.0 = 44.0 $$
+        </li>
+        <li><strong>화학식량(Formula Weight)</strong>: 분자로 존재하지 않는 이온 결합 물질(\(\text{NaCl}\)), 금속(\(\text{Fe}\)), 공유 결정(\(\text{SiO}_2\))까지 포함하여, <strong>화학식을 이루는 모든 원자의 원자량 합</strong>으로 확장한 개념이다. (즉, 모든 분자량은 화학식량에 포함된다!)</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>원자량 · 분자량 · 화학식량의 적용 범위와 대표 예시</caption>
+      <thead>
+        <tr>
+          <th>용어</th>
+          <th>적용 대상</th>
+          <th>대표 예시 및 계산 (\(\text{H}=1,\; \text{C}=12,\; \text{N}=14,\; \text{O}=16,\; \text{Na}=23,\; \text{Cl}=35.5\))</th>
+          <th>단위 유무</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>원자량</strong></td>
+          <td>단일 원소 원자</td>
+          <td>\(\text{H}=1.0,\; \text{C}=12.0,\; \text{N}=14.0,\; \text{O}=16.0,\; \text{S}=32.0,\; \text{Ca}=40.0\)</td>
+          <td>없음 (상댓값)</td>
+        </tr>
+        <tr>
+          <td><strong>분자량</strong></td>
+          <td>독립된 분자로 존재하는 공유 결합 물질</td>
+          <td>\(\text{NH}_3 = 14 + 3(1) = 17\), \(\text{CH}_4 = 16\), \(\text{C}_6\text{H}_{12}\text{O}_6 = 6(12)+12(1)+6(16) = 180\)</td>
+          <td>없음 (상댓값)</td>
+        </tr>
+        <tr>
+          <td><strong>화학식량</strong></td>
+          <td>분자 + 이온 결정 + 원자 결정 + 금속 전체</td>
+          <td>\(\text{NaCl} = 23 + 35.5 = 58.5\), \(\text{CaCO}_3 = 40 + 12 + 3(16) = 100\), \(\text{NaOH} = 40\)</td>
+          <td>없음 (상댓값)</td>
+        </tr>
+        <tr>
+          <td><strong>몰 질량(\(M\))</strong></td>
+          <td>모든 물질 \(1\text{ mol}\)의 실제 질량</td>
+          <td>\(M(\text{H}_2\text{O}) = 18.0\text{ g/mol}\), \(M(\text{NaCl}) = 58.5\text{ g/mol}\)</td>
+          <td><strong>\(\text{g/mol}\) 있음!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>자주 틀리는 핵심 구분 · '원자량 \(12\)' vs '원자 \(1\)개의 질량' vs '몰 질량 \(12\text{ g/mol}\)'</strong>
+      <ul>
+        <li>"탄소(\(^{12}\text{C}\))의 원자량은 \(12\text{ g}\)이다" → <strong>틀림!</strong> 원자량은 단위가 없는 상대적 수치(\(12\))입니다.</li>
+        <li>"탄소(\(^{12}\text{C}\)) \(1\text{ mol}\)의 질량은 \(12\text{ g}\)이다" → <strong>옳음!</strong> 즉 몰 질량이 \(12\text{ g/mol}\)입니다.</li>
+        <li>"만약 \(^{12}\text{C}\)의 원자량 기준을 \(12\)에서 \(24\)로 바꾸면?" → 모든 원자의 <strong>원자량과 아보가드로 수(\(N_A\))는 \(2\)배</strong>가 되지만, 탄소 원자 \(1\)개의 <strong>실제 질량(g)이나 기체 \(1\text{ g}\)의 부피·밀도는 물리적 실체이므로 절대로 변하지 않습니다!</strong> (내신·기출 최고 빈출 사고력 문항!)</li>
+      </ul>
+    </div>
+
+    <h2>아보가드로 수와 몰(mol), 기체의 몰 부피</h2>
+
+    <p>
+      그렇다면 상대 질량 \(12\)인 탄소(\(^{12}\text{C}\)) 원자를 도대체 몇 개 모아야 정확히 \(12\text{ g}\)이 될까요?
+      이 질문에 대한 답이 바로 <strong>아보가드로 수(\(N_A\))</strong>이자 화학의 기본 양 단위인 <strong>\(1\text{ 몰(mol)}\)</strong>입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>원리 유도 · 왜 화학식량에 \(\text{g}\)을 붙이면 정확히 \(1\text{ mol}\)의 질량이 되는가?</strong>
+      <ol>
+        <li>질량 분석기로 측정한 \(^{12}\text{C}\) 원자 \(1\)개의 실제 질량은 \(m_{^{12}\text{C}} = 1.9926468 \times 10^{-23}\text{ g}\)이다.</li>
+        <li>\(^{12}\text{C}\)이 정확히 \(12\text{ g}\)이 되도록 모은 원자 개수를 계산하면 다음과 같다.
+          $$ N_A = \frac{12\text{ g}}{1.9926468 \times 10^{-23}\text{ g/개}} \approx 6.02214 \times 10^{23}\text{ 개/mol} $$
+        </li>
+        <li>이제 임의의 원자 \(\text{X}\)(원자량 \(A_{\text{X}}\))의 \(1\)개 실제 질량은 정의에 의해 \(m_{\text{X}} = m_{^{12}\text{C}} \times \frac{A_{\text{X}}}{12}\)이다.</li>
+        <li>따라서 \(\text{X}\) 원자 \(1\text{ mol}\)(\(N_A\)개)을 모은 질량은
+          $$ M_{\text{X}} = N_A \cdot m_{\text{X}} = \left(\frac{12\text{ g}}{m_{^{12}\text{C}}}\right) \cdot \left(m_{^{12}\text{C}} \cdot \frac{A_{\text{X}}}{12}\right) = A_{\text{X}}\text{ g/mol} $$
+          이 되어, <strong>어떤 물질이든 화학식량에 \(\text{g/mol}\) 단위를 붙이면 곧바로 \(1\text{ mol}\)의 질량(몰 질량 \(M\))</strong>과 수치적으로 일치한다!
+        </li>
+      </ol>
+      <p><em>참고(2019 SI 단위 재정의)</em>: 국제도량형총회(CGPM)는 \(1\text{ mol}\)을 정확히 \(6.02214076 \times 10^{23}\)개의 구성 입자를 포함하는 물질량으로 정의했으며, 고등학교 화학 계산에서는 통상 \(N_A = 6.02 \times 10^{23}\text{ /mol}\)을 사용합니다.</p>
+    </div>
+
+    <p>
+      고체나 액체는 입자끼리 바짝 붙어 있어 물질의 종류마다 \(1\text{ mol}\)의 부피가 제각각입니다(예: 물 \(1\text{ mol} \approx 18\text{ mL}\), 철 \(1\text{ mol} \approx 7.1\text{ mL}\)).
+      그러나 <strong>기체</strong>는 분자 자체의 크기보다 분자 사이의 빈 공간이 수천 배 이상 압도적으로 넓기 때문에, 기체의 부피는 분자의 종류나 크기가 아니라 오직 <strong>온도(\(T\)), 압력(\(P\)), 기체 분자의 몰수(\(n\))</strong>에 의해서만 결정됩니다. 이것이 바로 <strong>아보가드로 법칙(Avogadro's Law)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>몰(mol) 변환 마스터 허브 공식 &amp; 기체 밀도-분자량 관계</strong>
+      $$ n = \frac{m}{M} = \frac{N}{N_A} = \frac{V}{V_m} \quad (\text{단, } \frac{V}{V_m}\text{은 기체 상태에서만 성립!}) $$
+      <ul>
+        <li>\(n\): 물질의 양(\(\text{mol}\)), \(m\): 질량(\(\text{g}\)), \(M\): 몰 질량(\(\text{g/mol}\)), \(N\): 입자 수(개), \(N_A \approx 6.02 \times 10^{23}\text{ /mol}\).</li>
+        <li>\(V\): 기체의 부피(\(\text{L}\)), \(V_m\): 해당 온도·압력에서 기체 \(1\text{ mol}\)의 부피(몰 부피, \(\text{L/mol}\)). 특히 <strong>표준 상태(\(0\,^\circ\text{C},\; 1\text{ atm}\))에서 모든 이상 기체의 몰 부피 \(V_m = 22.4\text{ L/mol}\)</strong> (실온 \(25\,^\circ\text{C},\; 1\text{ atm}\)에서는 약 \(24.5\text{ L/mol}\), 문제에서 \(24\text{ L/mol}\) 등으로 주어지면 주어진 조건을 따름).</li>
+        <li><strong>기체 밀도(\(d\))와 분자량(\(M\))의 직결 관계</strong> (같은 \(T,\; P\)에서 \(V_m\) 일정):
+          $$ d = \frac{m}{V} = \frac{n M}{n V_m} = \frac{M}{V_m} \implies M = d \cdot V_m \implies d_1 : d_2 = M_1 : M_2 $$
+          같은 온도와 압력에서 <strong>기체의 밀도비는 곧 분자량비</strong>이며, 같은 부피 속 질량비도 분자량비와 같다! 반대로 <strong>같은 질량(\(1\text{ g}\))당 부피비(또는 분자 수비)는 분자량의 역수비(\(\frac{1}{M_1} : \frac{1}{M_2}\))</strong>이다!
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 350" width="680" height="350" role="img" aria-label="몰 변환 삼각허브 도식: 질량, 입자 수, 기체 부피 사이의 양방향 변환">
+        <defs>
+          <marker id="arr-m-in" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#2b6cb0" />
+          </marker>
+          <marker id="arr-m-out" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#c53030" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="680" height="350" fill="#ffffff" />
+        <text x="340" y="26" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">몰(mol) 변환 삼각허브 — 모든 화학 정량 계산은 중앙의 '몰(n)'을 거쳐 이동한다!</text>
+
+        <!-- Center Hub: Mole -->
+        <circle cx="340" cy="182" r="56" fill="#eff6ff" stroke="#2563eb" stroke-width="3" />
+        <text x="340" y="171" font-size="18" font-weight="700" text-anchor="middle" fill="#1d4ed8">몰 (n)</text>
+        <text x="340" y="192" font-size="12" font-weight="600" text-anchor="middle" fill="#1e40af">단위: mol</text>
+        <text x="340" y="210" font-size="10.5" text-anchor="middle" fill="#475569">양적 계산의 중앙 허브</text>
+
+        <!-- Top Node: Mass -->
+        <rect x="242" y="42" width="196" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+        <text x="340" y="65" font-size="14" font-weight="700" text-anchor="middle" fill="#92400e">질량 (m)</text>
+        <text x="340" y="83" font-size="11.5" text-anchor="middle" fill="#78350f">단위: g (전자저울 측정)</text>
+
+        <!-- Bottom-Left Node: Particle Count -->
+        <rect x="24" y="244" width="196" height="64" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+        <text x="122" y="267" font-size="14" font-weight="700" text-anchor="middle" fill="#065f46">입자 수 (N)</text>
+        <text x="122" y="285" font-size="11" text-anchor="middle" fill="#047857">원자 · 분자 · 이온 개수</text>
+        <text x="122" y="300" font-size="10.2" text-anchor="middle" fill="#065f46">분자당 원자 수 곱하기 주의!</text>
+
+        <!-- Bottom-Right Node: Gas Volume -->
+        <rect x="460" y="244" width="196" height="64" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2" />
+        <text x="558" y="267" font-size="14" font-weight="700" text-anchor="middle" fill="#5b21b6">기체 부피 (V)</text>
+        <text x="558" y="285" font-size="11" text-anchor="middle" fill="#6d28d9">단위: L (오직 기체 전용!)</text>
+        <text x="558" y="300" font-size="10.2" text-anchor="middle" fill="#5b21b6">0℃, 1 atm 기준 Vm = 22.4 L/mol</text>
+
+        <!-- Arrows Top <-> Center -->
+        <line x1="322" y1="102" x2="322" y2="124" stroke="#2b6cb0" stroke-width="2.2" marker-end="url(#arr-m-in)" />
+        <line x1="358" y1="124" x2="358" y2="102" stroke="#c53030" stroke-width="2.2" marker-end="url(#arr-m-out)" />
+        <rect x="192" y="102" width="122" height="22" rx="4" fill="#dbeafe" />
+        <text x="253" y="117" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">÷ 몰 질량 M (g/mol)</text>
+        <rect x="366" y="102" width="122" height="22" rx="4" fill="#fee2e2" />
+        <text x="427" y="117" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">× 몰 질량 M (g/mol)</text>
+
+        <!-- Arrows Center <-> Bottom-Left -->
+        <line x1="286" y1="202" x2="210" y2="241" stroke="#c53030" stroke-width="2.2" marker-end="url(#arr-m-out)" />
+        <line x1="224" y1="250" x2="300" y2="216" stroke="#2b6cb0" stroke-width="2.2" marker-end="url(#arr-m-in)" />
+        <rect x="98" y="182" width="136" height="22" rx="4" fill="#fee2e2" />
+        <text x="166" y="197" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">× NA (6.02×10²³)</text>
+        <rect x="232" y="258" width="96" height="22" rx="4" fill="#dbeafe" />
+        <text x="280" y="273" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">÷ NA</text>
+
+        <!-- Arrows Center <-> Bottom-Right -->
+        <line x1="394" y1="202" x2="470" y2="241" stroke="#c53030" stroke-width="2.2" marker-end="url(#arr-m-out)" />
+        <line x1="456" y1="250" x2="380" y2="216" stroke="#2b6cb0" stroke-width="2.2" marker-end="url(#arr-m-in)" />
+        <rect x="444" y="182" width="144" height="22" rx="4" fill="#fee2e2" />
+        <text x="516" y="197" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">× 몰 부피 Vm (22.4 L)</text>
+        <rect x="352" y="258" width="96" height="22" rx="4" fill="#dbeafe" />
+        <text x="400" y="273" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">÷ Vm (기체만!)</text>
+
+        <!-- Bottom note bar -->
+        <rect x="30" y="318" width="620" height="24" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <text x="340" y="334" font-size="11" text-anchor="middle" fill="#334155">
+          <tspan font-weight="700" fill="#1e40af">핵심 규칙:</tspan> 허브(몰)로 들어올 때는 <tspan font-weight="700" fill="#2b6cb0">나누고(÷)</tspan>, 허브에서 나갈 때는 <tspan font-weight="700" fill="#c53030">곱한다(×)</tspan> · 용액에서는 n = M × V(L)로 확장!
+        </text>
+      </svg>
+      <div class="caption">몰(mol) 변환 삼각허브. 질량·입자 수·기체 부피를 직접 바꾸려 하지 말고, 항상 중앙의 몰(n)로 먼저 환산(÷)한 뒤 목표 물리량으로 변환(×)하면 실수가 사라진다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 분자 수 vs 총 원자 수, 그리고 기체 밀도 함정 돌파</strong>
+      <p>\(0\,^\circ\text{C},\; 1\text{ atm}\)에서 (가) 메테인(\(\text{CH}_4\)) 기체 \(8.0\text{ g}\)과 (나) 산소(\(\text{O}_2\)) 기체 \(11.2\text{ L}\)에 대해 다음을 비교하시오. (단, 원자량은 \(\text{H}=1,\; \text{C}=12,\; \text{O}=16\), \(0\,^\circ\text{C},\; 1\text{ atm}\)에서 기체 \(1\text{ mol}\)의 부피는 \(22.4\text{ L}\))</p>
+      <ol>
+        <li><strong>각 기체의 몰수 구하기</strong>:
+          <ul>
+            <li>(가) \(\text{CH}_4\)의 몰 질량 \(M = 12 + 4(1) = 16\text{ g/mol} \implies n_{\text{CH}_4} = \frac{8.0\text{ g}}{16\text{ g/mol}} = \mathbf{0.5\text{ mol}}\).</li>
+            <li>(나) \(\text{O}_2\)의 몰수 \(n_{\text{O}_2} = \frac{11.2\text{ L}}{22.4\text{ L/mol}} = \mathbf{0.5\text{ mol}}\).</li>
+          </ul>
+        </li>
+        <li><strong>분자 수와 부피 비교</strong>: 몰수가 모두 \(0.5\text{ mol}\)로 같으므로, 분자 수는 둘 다 \(0.5 N_A = 3.01 \times 10^{23}\)개로 <strong>같고</strong>, 부피도 둘 다 \(11.2\text{ L}\)로 <strong>같다</strong>.</li>
+        <li><strong>총 원자 수 비교 (최다 함정!)</strong>:
+          <ul>
+            <li>(가) \(\text{CH}_4\)는 \(1\)분자당 원자가 \(1 + 4 = 5\)개 \(\implies\) 총 원자 수 \(= 0.5\text{ mol} \times 5 = \mathbf{2.5\text{ mol}}\) (\(2.5 N_A\)개).</li>
+            <li>(나) \(\text{O}_2\)는 \(1\)분자당 원자가 \(2\)개 \(\implies\) 총 원자 수 \(= 0.5\text{ mol} \times 2 = \mathbf{1.0\text{ mol}}\) (\(1.0 N_A\)개).</li>
+            <li>따라서 총 원자 수는 (가)가 (나)의 <strong>\(2.5\)배</strong>이다!</li>
+          </ul>
+        </li>
+        <li><strong>질량과 밀도 비교</strong>: (나) \(\text{O}_2\)의 몰 질량은 \(32\text{ g/mol}\)이므로 질량은 \(0.5 \times 32 = 16.0\text{ g}\). 같은 부피(\(11.2\text{ L}\))에 질량이 \(2\)배이므로 밀도비는 \(d_{\text{CH}_4} : d_{\text{O}_2} = M_{\text{CH}_4} : M_{\text{O}_2} = 16 : 32 = \mathbf{1 : 2}\)이다.</li>
+      </ol>
+    </div>
+
+    <h2>화학 반응식의 양적 관계와 한계 반응물</h2>
+
+    <p>
+      화학 반응식에서 각 화학식 앞의 <strong>계수(stoichiometric coefficient)</strong>는 단순한 숫자가 아니라 반응에 참여하고 생성되는 입자들의 정확한 <strong>몰수비</strong>를 뜻합니다.
+      예를 들어 암모니아 합성 반응식 \(\text{N}_2(g) + 3\text{H}_2(g) \longrightarrow 2\text{NH}_3(g)\)는 다음과 같이 네 가지 층위로 해석할 수 있습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>화학 반응식 \(\text{N}_2(g) + 3\text{H}_2(g) \longrightarrow 2\text{NH}_3(g)\)의 양적 관계 해석</caption>
+      <thead>
+        <tr>
+          <th>물리량</th>
+          <th>\(\text{N}_2(g)\)</th>
+          <th>\(\text{H}_2(g)\)</th>
+          <th>\(\text{NH}_3(g)\)</th>
+          <th>계수비(\(1:3:2\))와 일치?</th>
+          <th>반응 전후 보존?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>분자 수</strong></td>
+          <td>\(1 N_A\)</td>
+          <td>\(3 N_A\)</td>
+          <td>\(2 N_A\)</td>
+          <td><strong>일치!</strong></td>
+          <td>불보존 (\(4 \to 2\) 감소)</td>
+        </tr>
+        <tr>
+          <td><strong>몰수(\(n\))</strong></td>
+          <td>\(1\text{ mol}\)</td>
+          <td>\(3\text{ mol}\)</td>
+          <td>\(2\text{ mol}\)</td>
+          <td><strong>일치!</strong></td>
+          <td>불보존 (\(4 \to 2\text{ mol}\))</td>
+        </tr>
+        <tr>
+          <td><strong>기체 부피(\(0\,^\circ\text{C}, 1\text{ atm}\))</strong></td>
+          <td>\(22.4\text{ L}\)</td>
+          <td>\(67.2\text{ L}\)</td>
+          <td>\(44.8\text{ L}\)</td>
+          <td><strong>일치! (기체만)</strong></td>
+          <td>불보존 (\(89.6 \to 44.8\text{ L}\))</td>
+        </tr>
+        <tr>
+          <td><strong>질량(\(m\))</strong></td>
+          <td>\(28\text{ g}\)</td>
+          <td>\(6\text{ g}\)</td>
+          <td>\(34\text{ g}\)</td>
+          <td><strong>불일치!</strong> (\(14:3:17\))</td>
+          <td><strong>항상 보존!</strong> (\(28+6 = 34\text{ g}\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>한계 반응물(Limiting Reactant) 판정과 ICE 표 3단계 알고리즘</strong>
+      <p>일반 반응식 \(a\text{A} + b\text{B} \longrightarrow c\text{C} + d\text{D}\)에서 초기 몰수 \(n_{\text{A},0},\; n_{\text{B},0}\)이 주어졌을 때:</p>
+      <ol>
+        <li><strong>한계 반응물 찾기</strong>: 각 반응물의 초기 몰수를 자신의 계수로 나눈 값 \(\frac{n_{\text{A},0}}{a}\)와 \(\frac{n_{\text{B},0}}{b}\)를 비교하여 <strong>더 작은 값</strong>을 주는 물질이 <strong>한계 반응물</strong>(먼저 \(0\)이 되어 반응을 멈추게 하는 물질)이다!</li>
+        <li><strong>ICE 표(반응 전 Initial — 변화량 Change — 반응 후 End) 작성</strong>: 변화량 행은 반드시 계수비 \((-a x,\; -b x,\; +c x,\; +d x)\)를 따르며, 한계 반응물이 완전히 소진되도록 \(x\)를 결정한다.</li>
+        <li><strong>전체 부피·질량·밀도 점검</strong>: 기체 반응에서 반응 전후 총 질량은 항상 불변이므로, <strong>일정 \(T,\; P\)에서 기체 밀도는 전체 기체 부피(전체 기체 몰수)에 반비례</strong>(\(d \propto \frac{1}{n_{\text{전체}}}\))한다!</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 한계 반응물과 반응 전후 전체 기체 부피·밀도 변화</strong>
+      <p>실린더에 질소(\(\text{N}_2\)) \(28\text{ g}\)과 수소(\(\text{H}_2\)) \(4\text{ g}\)을 넣고 일정한 온도(\(T\))와 압력(\(P\))에서 암모니아 합성 반응 \(\text{N}_2(g) + 3\text{H}_2(g) \longrightarrow 2\text{NH}_3(g)\)을 완결시켰다. (원자량 \(\text{H}=1,\; \text{N}=14\))</p>
+      <ol>
+        <li><strong>초기 몰수 환산</strong>: \(n_{\text{N}_2,0} = \frac{28}{28} = 1.0\text{ mol}\), \(n_{\text{H}_2,0} = \frac{4}{2} = 2.0\text{ mol}\).</li>
+        <li><strong>한계 반응물 판정</strong>: \(\frac{n_{\text{N}_2,0}}{1} = 1.0\) vs \(\frac{n_{\text{H}_2,0}}{3} = \frac{2}{3} \approx 0.67\). 더 작은 쪽인 <strong>\(\text{H}_2\)가 한계 반응물</strong>! (질량이 적다고 무조건 한계 반응물이 아니라, 계수로 나눈 몰비가 작은 물질을 골라야 한다!)</li>
+        <li><strong>ICE 표 작성</strong> (\(x = \frac{2}{3}\text{ mol}\)):
+          <ul>
+            <li>반응 전(I): \(\text{N}_2 = 1\text{ mol}\), \(\text{H}_2 = 2\text{ mol}\), \(\text{NH}_3 = 0\text{ mol}\) → 총 \(3.0\text{ mol}\).</li>
+            <li>변화량(C): \(\text{N}_2 = -\frac{2}{3}\text{ mol}\), \(\text{H}_2 = -2\text{ mol}\), \(\text{NH}_3 = +\frac{4}{3}\text{ mol}\).</li>
+            <li>반응 후(E): \(\text{N}_2 = \frac{1}{3}\text{ mol}\) 남음, \(\text{H}_2 = 0\), \(\text{NH}_3 = \frac{4}{3}\text{ mol}\) 생성 → 총 \(\frac{5}{3}\text{ mol}\).</li>
+          </ul>
+        </li>
+        <li><strong>생성된 \(\text{NH}_3\) 질량과 밀도 변화</strong>:
+          <ul>
+            <li>생성된 \(\text{NH}_3\) 질량: \(\frac{4}{3}\text{ mol} \times 17\text{ g/mol} = \frac{68}{3} \approx 22.7\text{ g}\) (남은 \(\text{N}_2\): \(\frac{28}{3} \approx 9.3\text{ g}\), 합계 \(32\text{ g} = 28 + 4\text{ g}\) 질량 보존 확인!).</li>
+            <li>일정 \(T, P\)에서 기체 부피비 \(= n_{\text{전}} : n_{\text{후}} = 3 : \frac{5}{3} = 9 : 5\). 총 질량 불변이므로 <strong>기체 밀도비는 부피비의 역수인 \(d_{\text{전}} : d_{\text{후}} = 5 : 9\)</strong>로 증가한다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h2>용액의 몰 농도(M), 희석과 표준 용액 제조</h2>
+
+    <p>
+      수용액 속 화학 반응(중화 반응, 앙금 생성, 산화·환원)을 정량적으로 다룰 때는 용액의 질량 비율인 퍼센트 농도(\(\%\))보다 <strong>일정 부피의 용액 속에 들어 있는 용질의 몰수</strong>를 바로 알려 주는 <strong>몰 농도(\(M\))</strong>가 훨씬 편리합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>몰 농도(Molarity, \(M\))의 정의와 희석·혼합 공식</strong>
+      $$ M = \frac{\text{용질의 몰수 } n\text{ (mol)}}{\text{용액의 부피 } V\text{ (L)}} = \frac{m}{M_w \cdot V\text{ (L)}} \quad \left(\text{단위: } \text{mol/L 또는 M}\right) $$
+      $$ \text{용질의 몰수 } n = M \cdot V\text{ (L)} $$
+      <ul>
+        <li><strong>희석 공식</strong>: 용액에 순수한 용매(물)만 추가해도 그 안의 <strong>용질 몰수(\(n\))는 변하지 않는다</strong>!
+          $$ n_{\text{전}} = n_{\text{후}} \implies M_1 V_1 = M_2 V_2 $$
+        </li>
+        <li><strong>동일 용질 두 용액의 혼합</strong> (혼합 시 부피 가성성 \(V_{\text{혼합}} = V_1 + V_2\) 가정):
+          $$ M_{\text{혼합}} = \frac{n_1 + n_2}{V_1 + V_2} = \frac{M_1 V_1 + M_2 V_2}{V_1 + V_2} $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>심화 유도 · 퍼센트 농도(\(w\,\%\))를 몰 농도(\(M\))로 한 번에 환산하기</strong>
+      <p>밀도가 \(d\text{ (g/mL)}\)이고 퍼센트 농도가 \(w\,\%\)인 수용액(용질의 화학식량 \(M_w\))의 몰 농도 \(M\)을 구해 보자.</p>
+      <ol>
+        <li>기준으로 용액 \(V = 1\text{ L} = 1000\text{ mL}\)를 취한다.</li>
+        <li>용액 \(1000\text{ mL}\)의 질량은 \(m_{\text{용액}} = 1000\,d\text{ (g)}\)이다.</li>
+        <li>이 중 용질의 질량은 퍼센트 정의에 따라 \(m_{\text{용질}} = 1000\,d \times \frac{w}{100} = 10\,d\,w\text{ (g)}\)이다.</li>
+        <li>따라서 용질의 몰수(= 용액 \(1\text{ L}\)당 몰수 = 몰 농도 \(M\))는 다음과 같다.
+          $$ M = \frac{m_{\text{용질}}}{M_w \cdot 1\text{ L}} = \frac{10 \cdot d \cdot w}{M_w} $$
+        </li>
+      </ol>
+      <p><em>예시</em>: 시판 진한 염산(\(w = 36.5\,\%,\; d = 1.2\text{ g/mL},\; M_w(\text{HCl}) = 36.5\))의 몰 농도는 \(M = \frac{10 \times 1.2 \times 36.5}{36.5} = \mathbf{12\text{ M}}\)이다!</p>
+    </div>
+
+    <h3>표준 용액(Standard Solution) 제조 실험 5단계</h3>
+    <p>
+      정확한 몰 농도를 아는 용액인 <strong>표준 용액</strong>을 만들 때는 반드시 눈금이 목 부분에 단 하나 정밀하게 새겨진 <strong>부피 플라스크(volumetric flask)</strong>를 사용해야 합니다.
+    </p>
+    <ol>
+      <li><strong>질량 측정</strong>: 목표 몰 농도와 부피로부터 필요한 용질의 질량 \(m = M \cdot V \cdot M_w\)를 계산하고 전자저울로 정확히 잰다.</li>
+      <li><strong>소량 용해(비커 사용)</strong>: 용질을 <strong>비커</strong>에 넣고 목표 부피보다 적은 양의 증류수를 부어 유리막대로 완전히 녹인다. <em>(발열 용해 시 상온으로 식힌다!)</em></li>
+      <li><strong>정량 이송 및 헹굼</strong>: 깔때기를 이용해 비커의 용액을 부피 플라스크에 모두 붓고, 비커 벽면과 유리막대·깔때기에 묻은 소량의 용질까지 증류수로 2~3회 헹구어 부피 플라스크에 빠짐없이 넣는다.</li>
+      <li><strong>표선 맞춤(메니스커스)</strong>: 증류수를 표선 바로 아래까지 채운 뒤, 마지막 몇 방울은 <strong>스포이트</strong>를 사용하여 액면의 오목한 <strong>메니스커스(meniscus) 하단</strong>이 눈높이와 수평으로 표선에 정확히 닿도록 맞춘다.</li>
+      <li><strong>균일 혼합</strong>: 마개를 꽉 닫고 부피 플라스크를 거꾸로 뒤집어 여러 번 흔들어 농도를 균일하게 만든다.</li>
+    </ol>
+
+    <div class="warn-box">
+      <strong>실험·개념 치명적 오개념 경보 · 몰 농도의 분모는 '용매 부피'가 아니라 '용액 부피'!</strong>
+      <ul>
+        <li><strong>오류 ① "물 \(1\text{ L}\)에 \(\text{NaOH}\) \(40\text{ g}\)(\(1\text{ mol}\))을 녹이면 \(1\text{ M}\)이다"</strong> → <strong>틀림!</strong> 고체 용질이 녹으면 용액 전체의 부피가 \(1\text{ L}\)와 달라지므로 \(1\text{ M}\)이 아닙니다. 반드시 용질을 먼저 녹인 뒤 최종 <strong>용액 전체 부피를 \(1\text{ L}\) 표선</strong>까지 채워야 합니다!</li>
+        <li><strong>오류 ② 온도가 변하면 몰 농도도 변한다!</strong> → 온도가 높아지면 액체 용액이 열팽창하여 부피 \(V\)가 커지므로 <strong>몰 농도 \(M = \frac{n}{V}\)은 약간 작아집니다</strong>. (반면 질량만 쓰는 퍼센트 농도와 대학·진로 선택의 몰랄 농도 \(m\)은 온도에 무관!)</li>
+        <li><strong>오류 ③ 표선을 넘겨 물을 더 넣은 경우</strong> → 이미 농도가 묽어져 버렸으므로 위에서 용액을 덜어 내도 농도는 복구되지 않습니다. 처음부터 다시 제조해야 합니다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 표준 용액 제조와 원액 희석 정량 계산</strong>
+      <p>(1) \(0.1\text{ M}\; \text{NaOH}\) 수용액 \(500\text{ mL}\)를 만들기 위해 필요한 \(\text{NaOH}\)(\(M_w = 40\))의 질량을 구하시오.<br>
+      (2) \(2.0\text{ M}\; \text{HCl}\) 수용액을 희석하여 \(0.25\text{ M}\; \text{HCl}\) 수용액 \(400\text{ mL}\)를 만들 때 필요한 \(2.0\text{ M}\) 원액의 부피를 구하시오.</p>
+      <ol>
+        <li><strong>(1) 표준 용액 제조</strong>: 부피를 반드시 리터(\(\text{L}\))로 환산한다(\(500\text{ mL} = 0.5\text{ L}\)).
+          $$ n = M V = 0.1\text{ mol/L} \times 0.5\text{ L} = 0.05\text{ mol} $$
+          $$ m = n M_w = 0.05\text{ mol} \times 40\text{ g/mol} = \mathbf{2.0\text{ g}} $$
+          따라서 \(\text{NaOH}\) \(2.0\text{ g}\)을 비커에서 소량의 증류수에 녹인 뒤 \(500\text{ mL}\) 부피 플라스크에 옮겨 표선까지 증류수를 채운다.
+        </li>
+        <li><strong>(2) 희석 계산</strong>: 희석 전후 용질(\(\text{HCl}\))의 몰수는 같으므로 \(M_1 V_1 = M_2 V_2\)를 적용한다(양변 부피 단위가 \(\text{mL}\)로 같으면 그대로 계산 가능!).
+          $$ 2.0\text{ M} \times V_1 = 0.25\text{ M} \times 400\text{ mL} \implies V_1 = \frac{100}{2.0} = \mathbf{50\text{ mL}} $$
+          따라서 \(2.0\text{ M}\) 원액 \(50\text{ mL}\)를 피펫으로 취해 소량의 물이 담긴 \(400\text{ mL}\)(또는 실험실 규격 \(500\text{ mL}\) 조정) 용기에 넣고 표선 \(400\text{ mL}\)까지 증류수를 채운다. <em>(주의: 산 희석 시에는 발열 튐 방지를 위해 반드시 <strong>물 속에 산을 천천히</strong> 넣는다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 몰(mol) 개념의 인지적 도약, 한계 반응물, 표준 용액 제조 실험 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "은행에서 동전 10,000개를 일일이 손으로 세지 않고 몇 초 만에 개수를 확인하는 가장 빠른 방법은 무엇일까요?"(무게 재기 → 질량과 개수를 연결하는 몰 개념의 필연성!) ② "기체 분자 크기는 수소(\(\text{H}_2\))보다 이산화 탄소(\(\text{CO}_2\))가 훨씬 큰데, 왜 \(0\,^\circ\text{C},\; 1\text{ atm}\)에서 \(1\text{ mol}\)의 부피는 똑같이 \(22.4\text{ L}\)일까요?" ③ "물 \(1\text{ L}\)에 설탕 \(1\text{ mol}\)을 녹이면 왜 정확히 \(1\text{ M}\) 용액이 되지 않을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"액체 물(\(\text{H}_2\text{O}(l)\)) \(1\text{ mol}\)의 부피도 \(0\,^\circ\text{C},\; 1\text{ atm}\)에서 \(22.4\text{ L}\)다"</em> → 학생 절반이 무의식중에 걸리는 최다 함정! \(0\,^\circ\text{C},\; 1\text{ atm}\)에서 물은 액체(또는 얼음)이며 \(1\text{ mol}\)(\(18\text{ g}\))의 부피는 겨우 <strong>\(18\text{ mL}\)</strong>(소주잔 1/3)임을 실제 비커로 보여 주고, "\(22.4\text{ L/mol}\)은 <strong>기체(\(g\))</strong> 상태 표기가 있을 때만 꺼내는 특수 열쇠"라고 못 박아 주세요. ② <em>"원자량 기준을 \(^{12}\text{C}=12\)에서 \(24\)로 바꾸면 탄소 원자 \(1\)개가 더 무거워진다"</em> → 키를 \(\text{cm}\)에서 \(\text{mm}\)로 재면 숫자가 \(10\)배 커지지만 내 키가 자라지 않는 비유로 '단위 척도 변화 vs 물리적 실체 불변'을 명쾌하게 구분합니다. ③ <em>한계 반응물 착각</em>: 초기 질량이나 초기 몰수가 더 적은 쪽을 무조건 한계 반응물로 고르는 오류 → '자전거 1대 = 프레임 1개 + 바퀴 2개' 비유(프레임 5개, 바퀴 8개일 때 개수는 프레임이 적지만 <strong>바퀴가 먼저 동남</strong>!)로 반드시 \(\frac{\text{초기 몰수}}{\text{계수}}\)를 비교하게 훈련합니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 판서 중앙에 <strong>몰 변환 삼각허브</strong>를 단원 내내 지우지 않고 남겨 두어 학생이 '질량 ↔ 몰 ↔ 부피/입자 수'를 거치는 습관을 체화하게 합니다. 기체 몰 부피 직관은 "축구장 한가운데 탁구공 1개(\(\text{H}_2\))를 놓으나 농구공 1개(\(\text{CO}_2\))를 놓으나 축구장 면적은 똑같다"는 비유가 즉효입니다. 표준 용액 제조 실험(예: \(0.1\text{ M}\; \text{CuSO}_4\cdot 5\text{H}_2\text{O}\) 또는 \(\text{NaCl}\))은 모둠별로 직접 부피 플라스크·전자저울·스포이트를 다루게 하되, <strong>비커 헹군 물 버리기 금지</strong>와 <strong>진한 산 희석 시 '물 먼저, 산 나중(물-산)' 안전 수칙</strong>을 사전 체크리스트로 확인합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3 <a href="../../middle/third/equation.html">화학 반응식과 질량 보존·기체 반응 법칙</a>을 몰(\(\text{mol}\))이라는 정량 언어로 격상시킨 단원입니다. 여기서 익힌 ICE 표와 몰 농도 \(n=MV\)는 곧바로 후속 대단원인 <strong>화학 평형(평형 상수 \(K_c\))</strong>과 <strong>산·염기 중화 적정</strong>, 대학 일반화학의 <strong>화학량론(Stoichiometry)</strong> 전체를 지탱하는 엔진이 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 초반부터 지나치게 복잡한 퍼즐형 양적 관계 계산에만 매몰되면 학생들이 화학 자체에 질려 버립니다. ① 기본 개념(분자 수 vs 총 원자 수, 기체 밀도비 = 분자량비, \(1\text{ g}\)당 부피비 = 분자량 역수비)을 먼저 탄탄히 다진 뒤, ② ICE 표로 한계 반응물과 전체 몰수 변화를 추적하는 2단계 난이도 설계를 권장합니다. 서술형에서는 표준 용액 제조 시 <em>비커에서 사전 용해, 헹군 액 이송, 부피 플라스크 표선과 메니스커스 하단 일치</em>를 핵심 루브릭으로 삼으세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 02. 원자의 구조와 현대적 원자 모형 -->
+    <!-- ===================================================================== -->
+    <h1>원자의 구조와 현대적 원자 모형</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 점검 · 중2 물질의 구성 &amp; 고1 통합과학1 물질의 규칙성과 결합</span>
+      <ul>
+        <li><strong>원자의 전기적 중성</strong>: 원자핵의 양전하량(양성자 수)과 주위 전자의 음전하량(전자 수)이 같아 원자는 전기적으로 중성이다.</li>
+        <li><strong>선 스펙트럼</strong>: 수소·헬륨·나트륨 기체 방전관의 빛을 분광기로 관찰하면 원소마다 고유한 불연속 선 스펙트럼이 나타난다 — 바로 전자 에너지 준위가 양자화되어 있다는 직접 증거!</li>
+        <li><strong>전자껍질 기초</strong>: 첫 번째 껍질(\(K\)) 최대 \(2\)개, 두 번째(\(L\)) 최대 \(8\)개 전자가 배치되는 보어 모형 기초.</li>
+      </ul>
+    </div>
+
+    <p>
+      19세기 초 돌턴이 "원자는 더 이상 쪼개지지 않는 단단한 공"이라고 선언한 뒤, 불과 100여 년 만에 인류는 음극선관·방사선 산란·수소 선 스펙트럼·양자역학을 거쳐 원자의 속살을 완전히 해부했습니다.
+      원자 모형의 역사는 기존 모형이 설명하지 못하는 <strong>결정적 실험 결과</strong>가 등장할 때마다 더 정교한 모형으로 진화해 온 과학 탐구의 교과서입니다.
+    </p>
+
+    <h2>원자 모형의 역사적 변천: 돌턴에서 현대 오비탈까지</h2>
+
+    <table class="striped all-td-left">
+      <caption>원자 모형의 5단계 역사적 변천과 결정적 실험·한계 비교</caption>
+      <thead>
+        <tr>
+          <th>모형 (연도)</th>
+          <th>결정적 실험 및 근거</th>
+          <th>모형의 핵심 내용</th>
+          <th>설명하지 못한 한계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>돌턴 모형</strong><br>(1803)</td>
+          <td>질량 보존·일정 성분비·배수 비례 법칙</td>
+          <td>더 이상 쪼갤 수 없는 단단하고 균일한 구형 입자</td>
+          <td>방전·정전기 현상, 동위원소, 원자 내부 입자 설명 불가</td>
+        </tr>
+        <tr>
+          <td><strong>톰슨 모형</strong><br>(1897)</td>
+          <td><strong>음극선 실험</strong><br>① 그림자 → 직진성<br>② 바람개비 회전 → 질량 보유<br>③ 전기장 \((+)\)극 휘어짐 → 음전하(\(-\))</td>
+          <td><strong>전자(\(e^-\)) 발견!</strong><br>양전하가 고르게 퍼진 공 속에 음전하 전자가 건포도처럼 박힌 <em>푸딩 모형</em></td>
+          <td>러더퍼드의 \(\alpha\) 입자 대각도 산란(뒤로 튕겨 나옴) 설명 불가</td>
+        </tr>
+        <tr>
+          <td><strong>러더퍼드 모형</strong><br>(1911)</td>
+          <td><strong>\(\alpha\) 입자(\(\text{He}^{2+}\)) 금박 산란 실험</strong><br>① 대부분 직진 → 원자 대부분은 빈 공간<br>② 극소수 큰 각도 튕김 → 중심에 질량·양전하 집중</td>
+          <td><strong>원자핵 발견!</strong><br>매우 작고 무거운 양전하 원자핵 주위를 전자가 원운동하는 <em>행성 모형</em></td>
+          <td>고전 전자기학상 가속 원운동 전자는 빛을 내며 핵으로 추락해야 함; 수소 선 스펙트럼 불연속성 설명 불가</td>
+        </tr>
+        <tr>
+          <td><strong>보어 모형</strong><br>(1913)</td>
+          <td><strong>수소 원자 방출 선 스펙트럼</strong><br>(라이먼·발머·파셴 계열의 불연속 파장)</td>
+          <td>전자는 특정 에너지 준위가 <strong>양자화된 전자껍질</strong>(\(n=1,2,3,\dots\))에만 존재하며 궤도 전이 시 빛 흡수·방출</td>
+          <td>전자가 \(2\)개 이상인 <strong>다전자 원자 스펙트럼</strong>과 하이젠베르크 불확정성 원리 설명 불가</td>
+        </tr>
+        <tr>
+          <td><strong>현대적 모형</strong><br>(1926~)</td>
+          <td>드브로이 물질파, 하이젠베르크 불확정성 원리, 슈뢰딩거 파동 방정식</td>
+          <td>전자의 위치와 운동량을 동시에 알 수 없으므로 전자가 발견될 <strong>확률 분포(오비탈, 전자구름)</strong>로 기술</td>
+          <td>현재 표준 양자화학 모형 (상대론적 디랙 방정식으로 정밀 확장)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>보어 수소 원자 모형의 에너지 준위와 전자 전이(스펙트럼 계열)</strong>
+      $$ E_n = -\frac{1312}{n^2}\text{ kJ/mol} \quad (n = 1, 2, 3, \dots, \infty) $$
+      $$ \Delta E = |E_{\text{말}} - E_{\text{초}}| = h\nu = \frac{hc}{\lambda} = 1312 \left|\frac{1}{n_1^2} - \frac{1}{n_2^2}\right|\text{ kJ/mol} $$
+      <ul>
+        <li><strong>바닥상태</strong>(\(n=1\)): 에너지가 가장 낮아 안정한 상태(\(E_1 = -1312\text{ kJ/mol}\)). \(n \to \infty\)이면 \(E_\infty = 0\)(이온화 상태!).</li>
+        <li><strong>에너지 간격 특징</strong>: \(n\)이 커질수록 에너지 준위 간격은 <strong>급격히 좁아진다</strong>! (\(E_2 - E_1 = 984\text{ kJ/mol} \gg E_3 - E_2 = 182\text{ kJ/mol} &gt; E_4 - E_3 = 64\text{ kJ/mol}\)).</li>
+        <li><strong>수소 방출 스펙트럼 3대 계열</strong>:
+          <ul>
+            <li><strong>라이먼 계열</strong>(\(n \ge 2 \to n=1\)): 에너지 최대, 파장 최소 → <strong>자외선(UV)</strong> 영역.</li>
+            <li><strong>발머 계열</strong>(\(n \ge 3 \to n=2\)): 눈에 보이는 영역 → <strong>가시광선</strong> (\(n=3\to 2\) 빨강 \(656\text{ nm}\), \(4\to 2\) 청록, \(5\to 2\) 파랑, \(6\to 2\) 보라).</li>
+            <li><strong>파셴 계열</strong>(\(n \ge 4 \to n=3\)): 에너지 작고 파장 김 → <strong>적외선(IR)</strong> 영역.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h2>원자를 구성하는 입자와 동위원소·평균 원자량</h2>
+
+    <p>
+      원자는 중심의 원자핵을 이루는 <strong>양성자(\(p^+\))</strong>와 <strong>중성자(\(n^0\))</strong>, 그리고 핵 주위의 <strong>전자(\(e^-\))</strong> 세 가지 기본 입자로 구성됩니다.
+      톰슨(1897, 전자)에 이어 골트슈타인(양극선)·러더퍼드(1919, 양성자), 그리고 채드윅(1932, 베릴륨에 \(\alpha\) 입자를 충돌시켜 전하가 없는 중성자 발견)이 차례로 발견하며 현대 원자 구성도가 완성되었습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>원자를 구성하는 3대 입자의 전하량과 질량 비교</caption>
+      <thead>
+        <tr>
+          <th>입자</th>
+          <th>기호</th>
+          <th>실제 전하량(\(\text{C}\))</th>
+          <th>상대적 전하</th>
+          <th>실제 질량(\(\text{g}\))</th>
+          <th>상대적 질량</th>
+          <th>위치 및 역할</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>양성자</strong></td>
+          <td>\(p^+\)</td>
+          <td>\(+1.602 \times 10^{-19}\)</td>
+          <td>\(+1\)</td>
+          <td>\(1.673 \times 10^{-24}\)</td>
+          <td>\(1\)</td>
+          <td>원자핵 · <strong>원자 번호(\(Z\))와 원소 종류 결정!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>중성자</strong></td>
+          <td>\(n^0\)</td>
+          <td>\(0\)</td>
+          <td>\(0\)</td>
+          <td>\(1.675 \times 10^{-24}\)</td>
+          <td>\(1\)</td>
+          <td>원자핵 · 양성자 간 반발 완화(핵 안정화), <strong>동위원소 구분</strong></td>
+        </tr>
+        <tr>
+          <td><strong>전자</strong></td>
+          <td>\(e^-\)</td>
+          <td>\(-1.602 \times 10^{-19}\)</td>
+          <td>\(-1\)</td>
+          <td>\(9.109 \times 10^{-28}\)</td>
+          <td>\(\approx \frac{1}{1836}\)</td>
+          <td>핵 주위 오비탈 · <strong>화학적 성질과 결합 결정!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>원자 표시법(\(^A_Z\text{X}^q\))과 동위원소의 평균 원자량</strong>
+      <ul>
+        <li><strong>원자 번호(\(Z\))</strong> \(= \text{양성자 수}\) (원소의 고유 주민등록번호!).</li>
+        <li><strong>질량수(\(A\))</strong> \(= \text{양성자 수}(Z) + \text{중성자 수}(N)\) (전자의 질량은 양성자의 \(\frac{1}{1836}\)로 무시 가능하므로, 질량수는 원자의 상대 질량에 매우 가깝다).</li>
+        <li><strong>전자 수</strong>: 중성 원자에서는 \(Z\), 전하가 \(q\)인 이온(\(\text{X}^q\))에서는 <strong>\(Z - q\)</strong> (예: \(^{27}_{13}\text{Al}^{3+}\)은 양성자 \(13\), 중성자 \(14\), 전자 \(10\); \(^{16}_{8}\text{O}^{2-}\)은 양성자 \(8\), 중성자 \(8\), 전자 \(10\)).</li>
+        <li><strong>동위원소(Isotope)</strong>: <strong>양성자 수(\(Z\))는 같지만 중성자 수(\(N\))가 달라 질량수(\(A\))가 다른</strong> 같은 원소의 원자들 (예: \(^1_1\text{H}\) 경수소, \(^2_1\text{H}\) 중수소 \(\text{D}\), \(^3_1\text{H}\) 삼중수소 \(\text{T}\)). 전자 수와 전자 배치가 같으므로 <strong>화학적 성질은 거의 동일</strong>하나, 질량 차이 때문에 밀도·끓는점·확산 속도 등 <strong>물리적 성질은 다르다</strong>.</li>
+        <li><strong>평균 원자량(Average Atomic Weight)</strong>: 자연계에 존재하는 동위원소들의 원자량과 존재 비율(\(p_i\,\%\))을 가중 평균한 값.
+          $$ \text{평균 원자량} = \sum_i \left(\text{동위원소 } i\text{의 원자량} \times \frac{p_i}{100}\right) $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 염소(\(\text{Cl}\)) 동위원소의 평균 원자량과 \(\text{Cl}_2\) 분자량 분포(9 : 6 : 1)</strong>
+      <p>자연계 염소(\(\text{Cl}\))는 원자량 \(35\)인 \(^{35}\text{Cl}\)이 \(75\,\%\), 원자량 \(37\)인 \(^{37}\text{Cl}\)이 \(25\,\%\)의 비율로 존재한다. (1) 염소의 평균 원자량과 (2) \(\text{Cl}_2\) 분자량의 종류 및 존재 비율을 구하시오.</p>
+      <ol>
+        <li><strong>평균 원자량</strong>: 존재비 \(75\,\% : 25\,\% = 3 : 1\)을 가중 평균하면
+          $$ \text{평균 원자량}(\text{Cl}) = 35 \times \frac{75}{100} + 37 \times \frac{25}{100} = 26.25 + 9.25 = \mathbf{35.5} $$
+          <em>(내분점 꿀팁: \(35\)와 \(37\) 사이 거리 \(2\)를 존재비 \(3:1\)의 역순인 \(1:3\)으로 내분하면 \(35 + 2 \times \frac{1}{4} = 35.5\)!)</em>
+        </li>
+        <li><strong>\(\text{Cl}_2\) 분자의 종류와 존재비 (최빈출 킬러!)</strong>: \(^{35}\text{Cl}\) 뽑힐 확률 \(\frac{3}{4}\), \(^{37}\text{Cl}\) 뽑힐 확률 \(\frac{1}{4}\)이므로 두 원자를 독립 결합하면
+          <ul>
+            <li>분자량 <strong>\(70\)</strong> (\(^{35}\text{Cl}-^{35}\text{Cl}\)): \(\frac{3}{4} \times \frac{3}{4} = \frac{9}{16}\)</li>
+            <li>분자량 <strong>\(72\)</strong> (\(^{35}\text{Cl}-^{37}\text{Cl}\) 또는 \(^{37}\text{Cl}-^{35}\text{Cl}\)): \(2 \times \frac{3}{4} \times \frac{1}{4} = \frac{6}{16}\) <em>(순서 2가지 빠뜨리지 말 것!)</em></li>
+            <li>분자량 <strong>\(74\)</strong> (\(^{37}\text{Cl}-^{37}\text{Cl}\)): \(\frac{1}{4} \times \frac{1}{4} = \frac{1}{16}\)</li>
+          </ul>
+          따라서 \(\text{Cl}_2\) 분자는 분자량 \(70,\; 72,\; 74\)의 <strong>3종류</strong>가 <strong>\(9 : 6 : 1\)</strong>의 비율로 존재하며, \(\text{Cl}_2\)의 평균 분자량은 \(70 \times \frac{9}{16} + 72 \times \frac{6}{16} + 74 \times \frac{1}{16} = 71.0 = 2 \times 35.5\)로 완벽히 일치한다!
+        </li>
+      </ol>
+    </div>
+
+    <h2>양자수와 오비탈의 모양·에너지 준위</h2>
+
+    <p>
+      현대적 원자 모형에서는 전자를 행성처럼 딱 정해진 원 궤도를 도는 점이 아니라, 슈뢰딩거 파동 방정식의 해인 <strong>파동 함수 \(\psi(x, y, z)\)</strong>로 기술합니다.
+      원자핵 주위 공간의 각 점에서 전자가 발견될 <strong>확률 밀도(\(|\psi|^2\))</strong>를 점의 밀도로 표현한 것을 <strong>오비탈(orbital)</strong>이라 하며, 보통 전자가 발견될 확률이 \(90\,\%\) 이상인 영역의 외곽선을 그려 <strong>경계면 모형</strong>으로 나타냅니다.
+      원자 내 각 전자의 오비탈 상태와 스핀은 정확히 <strong>4가지 양자수(\(n,\; l,\; m_l,\; m_s\))</strong>라는 '4자리 주소'로 유일하게 지정됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>전자의 상태를 결정하는 4가지 양자수(Quantum Numbers) 총정리</caption>
+      <thead>
+        <tr>
+          <th>양자수 (기호)</th>
+          <th>허용되는 값</th>
+          <th>물리적 의미 (결정 요소)</th>
+          <th>핵심 공식 및 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>주 양자수 (\(n\))</strong></td>
+          <td>\(1,\; 2,\; 3,\; 4,\; \dots\) (자연수)</td>
+          <td>오비탈의 <strong>크기</strong>와 주 <strong>에너지 준위</strong> (전자껍질 \(K, L, M, N\))</td>
+          <td>\(n\)껍질의 총 오비탈 수 \(= n^2\)<br>최대 수용 전자 수 \(= 2n^2\)</td>
+        </tr>
+        <tr>
+          <td><strong>방위(부) 양자수 (\(l\))</strong></td>
+          <td>\(0,\; 1,\; 2,\; \dots,\; n-1\) (총 \(n\)가지)</td>
+          <td>오비탈의 <strong>모양</strong> (다전자 원자에서는 에너지 준위에도 관여)</td>
+          <td>\(l=0 \to s\) (구형)<br>\(l=1 \to p\) (아령형)<br>\(l=2 \to d\), \(l=3 \to f\)</td>
+        </tr>
+        <tr>
+          <td><strong>자기 양자수 (\(m_l\))</strong></td>
+          <td>\(-l,\; \dots,\; 0,\; \dots,\; +l\) (총 \(2l+1\)가지)</td>
+          <td>오비탈의 <strong>공간적 방향(배향)</strong>과 부껍질 내 오비탈 개수</td>
+          <td>\(s(l=0)\): \(m_l=0\) (1개)<br>\(p(l=1)\): \(m_l=-1,0,+1\) (3개: \(p_x, p_y, p_z\))<br>\(d(l=2)\): 5개</td>
+        </tr>
+        <tr>
+          <td><strong>스핀 자기 양자수 (\(m_s\))</strong></td>
+          <td>\(+\frac{1}{2},\; -\frac{1}{2}\) (항상 2가지)</td>
+          <td>전자의 고유 <strong>스핀 방향</strong> (자전과 유사한 자기적 성질)</td>
+          <td>\(\uparrow\left(+\frac{1}{2}\right)\), \(\downarrow\left(-\frac{1}{2}\right)\)<br>오비탈 모양과는 무관!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>\(s\) 오비탈과 \(p\) 오비탈의 구조적 특징</h3>
+    <ul>
+      <li><strong>\(s\) 오비탈 (\(l = 0,\; m_l = 0\))</strong>: 모든 전자껍질(\(n \ge 1\))에 \(1\)개씩 존재합니다. 완벽한 <strong>구형</strong>이므로 방향성이 없어, 원자핵으로부터 거리 \(r\)이 같으면 어느 방향에서나 전자가 발견될 확률이 같습니다. \(1s &lt; 2s &lt; 3s\) 순으로 주 양자수 \(n\)이 커질수록 크기와 에너지가 커집니다. <em>(심화: \(2s\) 오비탈 내부에는 확률이 \(0\)인 구형 마디(radial node)가 \(1\)개 존재합니다.)</em></li>
+      <li><strong>\(p\) 오비탈 (\(l = 1,\; m_l = -1, 0, +1\))</strong>: 두 번째 껍질(\(n \ge 2\))부터 존재하며(\(1p\) 오비탈은 존재 불가!), \(x,\; y,\; z\)축을 따라 대칭인 <strong>아령형</strong> 오비탈 3개(\(p_x,\; p_y,\; p_z\))로 구성됩니다. 뚜렷한 <strong>방향성</strong>이 있으며, 원자핵을 지나는 평면(마디면, nodal plane)에서는 전자 발견 확률이 \(0\)입니다. 같은 껍질의 \(2p_x,\; 2p_y,\; 2p_z\)는 공간 방향만 다를 뿐 <strong>크기와 에너지 준위는 완전히 같다(축퇴)</strong>!</li>
+    </ul>
+
+    <div class="proof-box">
+      <strong>핵심 비교 · 수소 원자(단전자) vs 다전자 원자의 오비탈 에너지 준위</strong>
+      <ul>
+        <li><strong>수소 원자(전자 \(1\)개)</strong>: 전자 간 반발과 가리움 효과가 전혀 없으므로 오비탈의 에너지는 <strong>오직 주 양자수 \(n\)만으로 결정</strong>된다!
+          $$ 1s &lt; 2s = 2p &lt; 3s = 3p = 3d &lt; 4s = 4p = 4d = 4f $$
+        </li>
+        <li><strong>다전자 원자(전자 \(2\)개 이상)</strong>: 안쪽 전자들의 가리움 효과와 오비탈별 핵 침투(penetration) 정도가 다르므로 <strong>주 양자수 \(n\)과 방위 양자수 \(l\)이 함께 에너지 준위를 결정</strong>한다(\((n+l)\) 값이 작을수록, 같으면 \(n\)이 작을수록 에너지가 낮음). 특히 \(2s\)는 \(2p\)보다 원자핵 근처까지 침투하는 확률이 커서 더 강하게 끌리므로 \(2s &lt; 2p\)가 되며, 3·4껍질에서는 <strong>에너지 역전(\(4s &lt; 3d\))</strong>까지 일어난다!
+          $$ 1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; \mathbf{4s &lt; 3d} &lt; 4p $$
+        </li>
+      </ul>
+    </div>
+
+    <h2>전자 배치 3대 원리와 바닥상태·들뜬상태</h2>
+
+    <p>
+      다전자 원자에서 전자가 어떤 오비탈부터 어떻게 채워져 가장 안정한 <strong>바닥상태(ground state)</strong>를 이루는지는 다음 세 가지 규칙이 지배합니다.
+      시험에서는 어떤 규칙을 어겼을 때 <em>"들뜬상태(존재 가능)"</em>가 되고, 어떤 규칙을 어겼을 때 <em>"존재 불가능"</em>이 되는지를 가르는 것이 핵심입니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>전자 배치 3대 원리와 위배 시 상태 판정</caption>
+      <thead>
+        <tr>
+          <th>원리</th>
+          <th>핵심 내용</th>
+          <th>위배 예시 (탄소 \(^6\text{C}\) 기준)</th>
+          <th>위배 시 판정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>쌓음 원리</strong><br>(Aufbau Principle)</td>
+          <td>에너지 준위가 가장 낮은 오비탈부터 차례대로 전자를 채운다 (\(1s \to 2s \to 2p \to 3s \to 3p \to 4s \to 3d\)).</td>
+          <td>\(1s^2 2s^1 2p^3\)<br>(\(2s\)를 다 채우기 전에 \(2p\)로 올라감)</td>
+          <td><strong>들뜬상태</strong><br>(에너지 흡수 시 존재 가능)</td>
+        </tr>
+        <tr>
+          <td><strong>파울리 배타 원리</strong><br>(Pauli Exclusion)</td>
+          <td>한 원자 안에 <strong>4가지 양자수가 모두 같은 전자는 존재 불가</strong> → 한 오비탈에 최대 \(2\)개, 반드시 <strong>반대 스핀(\(\uparrow\downarrow\))</strong>!</td>
+          <td>한 \(1s\) 상자에 \(\uparrow\uparrow\) 배치<br>또는 한 \(2s\) 상자에 전자 \(3\)개 배치</td>
+          <td><strong>존재 불가능!</strong><br>(자연 법칙 위배)</td>
+        </tr>
+        <tr>
+          <td><strong>훈트 규칙</strong><br>(Hund's Rule)</td>
+          <td>에너지가 같은 축퇴 오비탈(\(2p_x, 2p_y, 2p_z\))에는 전자 반발을 줄이기 위해 <strong>가능한 한 홀전자(평행 스핀)가 최대</strong>가 되도록 1개씩 먼저 채운다.</td>
+          <td>\(1s^2 2s^2 2p_x^2 2p_y^0 2p_z^0\)<br>(\(2p_y, 2p_z\)가 비었는데 \(2p_x\)에 쌍을 이룸)</td>
+          <td><strong>들뜬상태</strong><br>(존재 가능, 불안정)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 370" width="700" height="370" role="img" aria-label="1s, 2s, 2p 오비탈 경계면 모양과 탄소·질소·산소 전자 배치 상자 비교">
+        <defs>
+          <radialGradient id="orb-s-grad" cx="38%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#93c5fd" />
+            <stop offset="100%" stop-color="#2563eb" />
+          </radialGradient>
+          <radialGradient id="orb-p-pos" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#fca5a5" />
+            <stop offset="100%" stop-color="#dc2626" />
+          </radialGradient>
+          <radialGradient id="orb-p-neg" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#bae6fd" />
+            <stop offset="100%" stop-color="#0284c7" />
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="700" height="370" fill="#ffffff" />
+        <text x="350" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">오비탈(1s · 2s · 2p) 경계면 모형과 다전자 원자 전자 배치 상자 도식</text>
+
+        <!-- Upper panel: Orbital Shapes -->
+        <rect x="18" y="36" width="664" height="142" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="32" y="54" font-size="12" font-weight="700" fill="#1e40af">[상단] s 오비탈(구형 · 무방향성)과 p 오비탈(아령형 · x, y, z축 방향성 &amp; 원점 마디면)</text>
+
+        <!-- 1s -->
+        <g transform="translate(82, 114)">
+          <line x1="-34" y1="0" x2="34" y2="0" stroke="#94a3b8" stroke-width="1" />
+          <line x1="0" y1="-34" x2="0" y2="34" stroke="#94a3b8" stroke-width="1" />
+          <circle cx="0" cy="0" r="18" fill="url(#orb-s-grad)" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.2" />
+          <text x="0" y="54" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">1s (n=1, l=0)</text>
+        </g>
+
+        <!-- 2s -->
+        <g transform="translate(200, 114)">
+          <line x1="-40" y1="0" x2="40" y2="0" stroke="#94a3b8" stroke-width="1" />
+          <line x1="0" y1="-40" x2="0" y2="40" stroke="#94a3b8" stroke-width="1" />
+          <circle cx="0" cy="0" r="30" fill="url(#orb-s-grad)" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="1.3" />
+          <circle cx="0" cy="0" r="14" fill="none" stroke="#1e3a8a" stroke-width="1" stroke-dasharray="3,2" />
+          <text x="0" y="54" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">2s (크기↑ · 구형 마디)</text>
+        </g>
+
+        <!-- 2px -->
+        <g transform="translate(345, 114)">
+          <line x1="-48" y1="0" x2="48" y2="0" stroke="#64748b" stroke-width="1.2" />
+          <line x1="0" y1="-36" x2="0" y2="36" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2" />
+          <text x="48" y="-4" font-size="10" fill="#475569">x</text>
+          <ellipse cx="20" cy="0" rx="20" ry="12" fill="url(#orb-p-pos)" fill-opacity="0.85" stroke="#b91c1c" stroke-width="1" />
+          <ellipse cx="-20" cy="0" rx="20" ry="12" fill="url(#orb-p-neg)" fill-opacity="0.85" stroke="#0369a1" stroke-width="1" />
+          <circle cx="0" cy="0" r="2.2" fill="#1e293b" />
+          <text x="0" y="54" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">2px (l=1)</text>
+        </g>
+
+        <!-- 2py -->
+        <g transform="translate(475, 114)">
+          <line x1="-38" y1="0" x2="38" y2="0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2" />
+          <line x1="0" y1="-42" x2="0" y2="42" stroke="#64748b" stroke-width="1.2" />
+          <text x="5" y="-34" font-size="10" fill="#475569">y</text>
+          <ellipse cx="0" cy="-18" rx="11" ry="18" fill="url(#orb-p-pos)" fill-opacity="0.85" stroke="#b91c1c" stroke-width="1" />
+          <ellipse cx="0" cy="18" rx="11" ry="18" fill="url(#orb-p-neg)" fill-opacity="0.85" stroke="#0369a1" stroke-width="1" />
+          <circle cx="0" cy="0" r="2.2" fill="#1e293b" />
+          <text x="0" y="54" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">2py (l=1)</text>
+        </g>
+
+        <!-- 2pz -->
+        <g transform="translate(602, 114)">
+          <line x1="-36" y1="20" x2="36" y2="-20" stroke="#64748b" stroke-width="1.2" />
+          <line x1="0" y1="-34" x2="0" y2="34" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2" />
+          <text x="34" y="-22" font-size="10" fill="#475569">z</text>
+          <g transform="rotate(-29)">
+            <ellipse cx="18" cy="0" rx="18" ry="11" fill="url(#orb-p-pos)" fill-opacity="0.85" stroke="#b91c1c" stroke-width="1" />
+            <ellipse cx="-18" cy="0" rx="18" ry="11" fill="url(#orb-p-neg)" fill-opacity="0.85" stroke="#0369a1" stroke-width="1" />
+          </g>
+          <circle cx="0" cy="0" r="2.2" fill="#1e293b" />
+          <text x="0" y="54" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">2pz (l=1)</text>
+        </g>
+
+        <!-- Lower panel: Electron Configuration Boxes -->
+        <rect x="18" y="190" width="664" height="168" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="32" y="210" font-size="12" font-weight="700" fill="#1e40af">[하단] 오비탈 전자 배치 상자 비교 — 바닥상태 vs 훈트 위배(들뜬상태) vs 파울리 위배(불가능)</text>
+
+        <!-- Column Headers -->
+        <text x="148" y="232" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">1s</text>
+        <text x="208" y="232" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">2s</text>
+        <text x="310" y="232" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">2p (2px · 2py · 2pz)</text>
+        <text x="530" y="232" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">판정 및 핵심 근거</text>
+
+        <!-- Row 1: N (Z=7) Ground state -->
+        <text x="32" y="258" font-size="12" font-weight="700" fill="#065f46">₇N (바닥)</text>
+        <rect x="130" y="240" width="36" height="24" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
+        <text x="148" y="257" font-size="14" font-weight="700" text-anchor="middle" fill="#065f46">↑↓</text>
+        <rect x="190" y="240" width="36" height="24" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
+        <text x="208" y="257" font-size="14" font-weight="700" text-anchor="middle" fill="#065f46">↑↓</text>
+        <rect x="256" y="240" width="36" height="24" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
+        <rect x="292" y="240" width="36" height="24" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
+        <rect x="328" y="240" width="36" height="24" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
+        <text x="274" y="257" font-size="14" font-weight="700" text-anchor="middle" fill="#065f46">↑</text>
+        <text x="310" y="257" font-size="14" font-weight="700" text-anchor="middle" fill="#065f46">↑</text>
+        <text x="346" y="257" font-size="14" font-weight="700" text-anchor="middle" fill="#065f46">↑</text>
+        <text x="386" y="257" font-size="11.5" fill="#065f46"><tspan font-weight="700">O 바닥상태</tspan> (홀전자 3개 · 3대 원리 모두 충족)</text>
+
+        <!-- Row 2: O (Z=8) Ground state -->
+        <text x="32" y="288" font-size="12" font-weight="700" fill="#1e40af">₈O (바닥)</text>
+        <rect x="130" y="270" width="36" height="24" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="148" y="287" font-size="14" font-weight="700" text-anchor="middle" fill="#1e40af">↑↓</text>
+        <rect x="190" y="270" width="36" height="24" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="208" y="287" font-size="14" font-weight="700" text-anchor="middle" fill="#1e40af">↑↓</text>
+        <rect x="256" y="270" width="36" height="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+        <rect x="292" y="270" width="36" height="24" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <rect x="328" y="270" width="36" height="24" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="274" y="287" font-size="14" font-weight="700" text-anchor="middle" fill="#dc2626">↑↓</text>
+        <text x="310" y="287" font-size="14" font-weight="700" text-anchor="middle" fill="#1e40af">↑</text>
+        <text x="346" y="287" font-size="14" font-weight="700" text-anchor="middle" fill="#1e40af">↑</text>
+        <text x="386" y="287" font-size="11.5" fill="#1e40af"><tspan font-weight="700">O 바닥상태</tspan> (2p 짝전자 1쌍 등장 → 반발↑, E₁ 역전!)</text>
+
+        <!-- Row 3: C (Z=6) Hund violation (Excited) -->
+        <text x="32" y="318" font-size="12" font-weight="700" fill="#b45309">₆C (들뜸)</text>
+        <rect x="130" y="300" width="36" height="24" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" />
+        <text x="148" y="317" font-size="14" font-weight="700" text-anchor="middle" fill="#92400e">↑↓</text>
+        <rect x="190" y="300" width="36" height="24" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" />
+        <text x="208" y="317" font-size="14" font-weight="700" text-anchor="middle" fill="#92400e">↑↓</text>
+        <rect x="256" y="300" width="36" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+        <rect x="292" y="300" width="36" height="24" fill="#ffffff" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2" />
+        <rect x="328" y="300" width="36" height="24" fill="#ffffff" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2" />
+        <text x="274" y="317" font-size="14" font-weight="700" text-anchor="middle" fill="#b45309">↑↓</text>
+        <text x="386" y="317" font-size="11.5" fill="#b45309"><tspan font-weight="700">△ 들뜬상태</tspan> (훈트 규칙 위배 — 빈 2p 방 놔두고 동거)</text>
+
+        <!-- Row 4: C (Z=6) Pauli violation (Impossible) -->
+        <text x="32" y="348" font-size="12" font-weight="700" fill="#b91c1c">₆C (불가)</text>
+        <rect x="130" y="330" width="36" height="24" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+        <text x="148" y="347" font-size="14" font-weight="700" text-anchor="middle" fill="#991b1b">↑↓</text>
+        <rect x="190" y="330" width="36" height="24" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+        <text x="208" y="347" font-size="14" font-weight="700" text-anchor="middle" fill="#dc2626">↑↑</text>
+        <rect x="256" y="330" width="36" height="24" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+        <rect x="292" y="330" width="36" height="24" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+        <rect x="328" y="330" width="36" height="24" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+        <text x="274" y="347" font-size="14" font-weight="700" text-anchor="middle" fill="#991b1b">↑</text>
+        <text x="310" y="347" font-size="14" font-weight="700" text-anchor="middle" fill="#991b1b">↑</text>
+        <text x="386" y="347" font-size="11.5" fill="#b91c1c"><tspan font-weight="700">X 존재 불가</tspan> (파울리 배타 원리 위배 — 같은 방 동일 스핀!)</text>
+      </svg>
+      <div class="caption">1s·2s·2p 오비탈의 공간 모양(상단)과 전자 배치 상자 비교(하단). 훈트 규칙 위배는 '들뜬상태'로 존재할 수 있지만, 파울리 배타 원리 위배는 양자역학상 절대 존재할 수 없다.</div>
+    </div>
+
+    <h3>원자 번호 \(1 \sim 20\)번 바닥상태 전자 배치 · 홀전자 수 패턴 마스터</h3>
+
+    <table class="striped all-td-left">
+      <caption>2·3주기 원소의 바닥상태 전자 배치, 채워진 오비탈 수, 홀전자 수 패턴 (내신·기출 필살 암기표)</caption>
+      <thead>
+        <tr>
+          <th>족 (원자가 전자)</th>
+          <th>1족 (1)</th>
+          <th>2족 (2)</th>
+          <th>13족 (3)</th>
+          <th>14족 (4)</th>
+          <th>15족 (5)</th>
+          <th>16족 (6)</th>
+          <th>17족 (7)</th>
+          <th>18족 (0)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>2주기 원소</strong></td>
+          <td>\(_{3}\text{Li}\)</td>
+          <td>\(_{4}\text{Be}\)</td>
+          <td>\(_{5}\text{B}\)</td>
+          <td>\(_{6}\text{C}\)</td>
+          <td>\(_{7}\text{N}\)</td>
+          <td>\(_{8}\text{O}\)</td>
+          <td>\(_{9}\text{F}\)</td>
+          <td>\(_{10}\text{Ne}\)</td>
+        </tr>
+        <tr>
+          <td><strong>최외곽 배치</strong></td>
+          <td>\(2s^1\)</td>
+          <td>\(2s^2\)</td>
+          <td>\(2s^2 2p^1\)</td>
+          <td>\(2s^2 2p^2\)</td>
+          <td>\(2s^2 2p^3\)</td>
+          <td>\(2s^2 2p^4\)</td>
+          <td>\(2s^2 2p^5\)</td>
+          <td>\(2s^2 2p^6\)</td>
+        </tr>
+        <tr>
+          <td><strong>3주기 원소</strong></td>
+          <td>\(_{11}\text{Na}\)</td>
+          <td>\(_{12}\text{Mg}\)</td>
+          <td>\(_{13}\text{Al}\)</td>
+          <td>\(_{14}\text{Si}\)</td>
+          <td>\(_{15}\text{P}\)</td>
+          <td>\(_{16}\text{S}\)</td>
+          <td>\(_{17}\text{Cl}\)</td>
+          <td>\(_{18}\text{Ar}\)</td>
+        </tr>
+        <tr>
+          <td><strong>홀전자 수</strong></td>
+          <td><strong>1</strong></td>
+          <td><strong>0</strong></td>
+          <td><strong>1</strong></td>
+          <td><strong>2</strong></td>
+          <td><strong>3</strong></td>
+          <td><strong>2</strong></td>
+          <td><strong>1</strong></td>
+          <td><strong>0</strong></td>
+        </tr>
+        <tr>
+          <td><strong>전자가 들어 있는<br>오비탈 수 (2주기/3주기)</strong></td>
+          <td>2 / 6</td>
+          <td>2 / 6</td>
+          <td>3 / 7</td>
+          <td>4 / 8</td>
+          <td>5 / 9</td>
+          <td>5 / 9</td>
+          <td>5 / 9</td>
+          <td>5 / 9</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 양자수 허용 여부 판별과 4주기(\(_{19}\text{K},\; _{20}\text{Ca}\)) 전자 배치</strong>
+      <p>(1) 다음 양자수 조합 \((n,\; l,\; m_l,\; m_s)\) 중 존재할 수 없는 것을 모두 고르고 이유를 쓰시오.<br>
+      ① \((2,\; 1,\; -1,\; +\frac{1}{2})\) &nbsp; ② \((2,\; 2,\; 0,\; -\frac{1}{2})\) &nbsp; ③ \((3,\; 1,\; +2,\; +\frac{1}{2})\) &nbsp; ④ \((3,\; 0,\; 0,\; -\frac{1}{2})\)<br>
+      (2) 칼슘(\(_{20}\text{Ca}\)) 원자와 칼슘 이온(\(_{20}\text{Ca}^{2+}\))의 바닥상태 전자 배치를 쓰고, \(_{20}\text{Ca}\)의 \(s\) 오비탈 전자 수와 \(p\) 오비탈 전자 수의 비를 구하시오.</p>
+      <ol>
+        <li><strong>(1) 양자수 허용 규칙 검증</strong> (\(0 \le l \le n-1\), \(-l \le m_l \le +l\), \(m_s = \pm\frac{1}{2}\)):
+          <ul>
+            <li>① \(n=2 \implies l=0,1\) 가능, \(l=1 \implies m_l=-1,0,+1\) 가능 → <strong>가능!</strong> (\(2p\) 오비탈 전자)</li>
+            <li>② \(n=2\)인데 \(l=2\)(\(2d\) 오비탈!) → \(l \le n-1\) 위배 → <strong>존재 불가!</strong></li>
+            <li>③ \(l=1\)인데 \(m_l=+2\) → \(|m_l| \le l\) 위배 → <strong>존재 불가!</strong></li>
+            <li>④ \(n=3,\; l=0,\; m_l=0\) → <strong>가능!</strong> (\(3s\) 오비탈 전자)</li>
+          </ul>
+        </li>
+        <li><strong>(2) \(_{20}\text{Ca}\)와 \(_{20}\text{Ca}^{2+}\) 전자 배치</strong>: 다전자 원자에서 \(4s &lt; 3d\)이므로 \(3p\) 다음 \(3d\)가 아닌 <strong>\(4s\)부터 채워진다!</strong>
+          <ul>
+            <li>\(_{20}\text{Ca}\): \(1s^2 2s^2 2p^6 3s^2 3p^6 \mathbf{4s^2}\) (총 \(s\) 전자 \(= 2+2+2+2 = 8\)개, 총 \(p\) 전자 \(= 6+6 = 12\)개 → 비 \(8 : 12 = \mathbf{2 : 3}\)).</li>
+            <li>\(_{20}\text{Ca}^{2+}\): 가장 바깥 껍질(\(4s\)) 전자 \(2\)개를 잃어 \(1s^2 2s^2 2p^6 3s^2 3p^6\) (\(\text{Ar}\)과 등전자!).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 오비탈 추상 개념의 시각화, 단전자/다전자 에너지 준위 구분, 3대 원리 판정 훈련</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "러더퍼드의 금박 실험에서 총알(\(\alpha\) 입자)을 휴지(금박)에 쐈는데 몇 발이 총알을 쏜 사람 쪽으로 되돌아왔습니다. 러더퍼드가 '내 생애 가장 믿기 힘든 사건'이라고 놀란 이유는 무엇일까요?" ② "보어 모형은 수소 선 스펙트럼을 기가 막히게 맞혔는데, 왜 전자가 딱 1개 더 많은 헬륨(\(\text{He}\))부터는 어긋나 버렸을까요?" ③ "전자가 지도를 그리며 빙글빙글 도는 게 아니라 '확률 구름'이라면, \(2p\) 오비탈의 마디면(핵)에서는 확률이 \(0\)인데 전자는 어떻게 왼쪽 로브에서 오른쪽 로브로 건너갈까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"오비탈 경계면은 전자가 그 안에서만 돌아다니는 단단한 껍질이고, \(p\) 오비탈은 아령 궤도를 8자로 돈다"</em> → 가장 흔한 고전역학 고착 오개념! 경계면은 <strong>전자가 발견될 확률이 \(90\,\%\)인 영역을 표시한 등고선</strong>일 뿐 바깥에도 확률은 존재하며, 전자는 파동 성질을 띠는 양자 입자이므로 궤적(trajectory) 자체가 정의되지 않음을 '돌고 있는 선풍기 날개 사진'이 아니라 '노출 시간을 길게 찍은 반딧불이 위치 점밀도(점묘화)'로 교정합니다. ② <em>"수소 원자에서도 \(2s &lt; 2p\)이다"</em> → <strong>단전자(수소: \(2s = 2p\)) vs 다전자(\(2s &lt; 2p\))</strong>를 칠판 좌우에 병렬 판서해, 전자 \(1\)개뿐인 수소에는 가리움·전자 반발이 없으므로 오직 \(n\)만 에너지를 결정한다는 인과를 명확히 각인시킵니다. ③ <em>"\(2p_x\)에 들어가는 전자가 \(2p_y\)보다 에너지가 낮다"</em> → 축퇴(degeneracy) 개념 강조! \(2p_x, 2p_y, 2p_z\)는 에너지가 완벽히 같으므로 훈트 규칙에서 첫 전자가 어느 방에 먼저 들어가든 바닥상태입니다(단, 스핀 방향은 평행하게!).</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 전자 배치 3대 원리는 <strong>'호텔 객실 배정 규칙'</strong>으로 비유하면 학생들이 절대 잊지 않습니다: ① <strong>쌓음 원리</strong> = 1층(\(1s\)) → 2층 디럭스(\(2s\)) → 2층 스위트(\(2p\)) 순으로 싼 방부터 채우기, ② <strong>파울리 배타 원리</strong> = 한 방 최대 2인(커플만 가능 \(\uparrow\downarrow\), 동성 동일 스핀 \(\uparrow\uparrow\)·3인 이상은 소방 법규상 <em>입실 절대 불가</em>), ③ <strong>훈트 규칙</strong> = 같은 가격의 2인실 3개(\(2p_x, 2p_y, 2p_z\))가 있으면 모르는 손님끼리 합방하기 싫어 <em>각 방에 1명씩 먼저</em> 들어가고 4번째 손님부터 합방! 판서 후에는 2·3주기 홀전자 수 리듬 <strong><code>1 - 0 - 1 - 2 - 3 - 2 - 1 - 0</code></strong>을 소리 내어 읽고 손가락으로 짚는 1분 퀴즈를 진행해 보세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 통합과학1 <a href="../integrated1/universe.html">선 스펙트럼과 전자껍질</a>을 양자수·오비탈 수준으로 정밀화한 장입니다. 여기서 확보한 \(2s/2p\) 에너지 차이와 산소(\(2p^4\))의 짝전자 반발 구조가 곧바로 3장의 <strong>제1 이온화 에너지 2↔13족, 15↔16족 예외 증명</strong>으로 100% 직결되며, 대학 일반화학의 전이 금속(\(3d\) 오비탈) 및 분자 오비탈(MO) 이론의 출발점이 됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신에서 동위원소 분자량 비율(\(\text{Cl}_2\)의 \(9:6:1\), \(\text{Br}_2\)의 \(1:2:1\))과 '전자가 들어 있는 오비탈 수 vs 전자가 \(2\)개 채워진 오비탈 수 vs \(p\) 오비탈 전자 수 / \(s\) 오비탈 전자 수 비율'로 원소를 추론하는 문항이 최고 빈출입니다. 수행평가로는 2주기 원소 전자 배치 카드 분류 게임(바닥 / 들뜬[쌓음 위배] / 들뜬[훈트 위배] / 불가능[파울리 위배])을 활용하면 오개념 진단 효과가 탁월합니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 03. 원소의 주기적 성질 -->
+    <!-- ===================================================================== -->
+    <h1>원소의 주기적 성질</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 점검 · 고1 통합과학1 주기율표 &amp; 2장 오비탈 전자 배치</span>
+      <ul>
+        <li><strong>주기율표의 구조</strong>: 가로줄(<strong>주기</strong>) = 전자가 채워진 <strong>전자껍질 수</strong>, 세로줄(<strong>족</strong>) = <strong>원자가 전자 수</strong>(18족은 0개)가 같아 화학적 성질이 유사함.</li>
+        <li><strong>쿨롱의 법칙(정전기력)</strong>: 두 전하 \(q_1,\; q_2\)가 거리 \(r\)만큼 떨어져 있을 때 작용하는 전기력의 크기는 \(F = k\frac{|q_1 q_2|}{r^2}\) — 전하량이 클수록 강하고, 거리가 멀어질수록 제곱에 반비례해 급격히 약해진다!</li>
+      </ul>
+    </div>
+
+    <p>
+      멘델레예프가 원소들의 성질이 주기적으로 되풀이된다는 주기율을 발견했을 당시에는 "왜 그런가?"를 알지 못했습니다.
+      그러나 2장에서 배운 <strong>오비탈 전자 배치</strong>를 주기율표 위에 얹어 보면, 원자 반지름·이온 반지름·이온화 에너지·전기 음성도 같은 모든 주기적 성질은 단 두 가지 물리 요인 — <strong>① 전자껍질 수(거리 \(r\))</strong>와 <strong>② 유효 핵전하(\(Z_{\text{eff}}\))</strong> — 의 줄다리기 결과임을 명쾌하게 설명할 수 있습니다.
+    </p>
+
+    <h2>유효 핵전하(\(Z_{\text{eff}}\))와 가리움 효과</h2>
+
+    <p>
+      전자가 \(1\)개뿐인 수소 원자에서는 전자가 원자핵의 양전하(\(+1\))를 온전히 그대로 느낍니다.
+      그러나 전자가 \(2\)개 이상인 다전자 원자에서는 원자가 전자가 원자핵을 바라볼 때, <strong>안쪽 전자껍질에 있는 전자들</strong>과 <strong>같은 껍질의 다른 전자들</strong>이 음전하 반발력으로 핵의 양전하를 일부 가로막습니다.
+      이 현상을 <strong>가리움 효과(Shielding / Screening Effect)</strong>라 하며, 최외곽 전자가 실제로 느끼는 순수한 핵전하를 <strong>유효 핵전하(\(Z_{\text{eff}}\))</strong>라고 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>유효 핵전하(\(Z_{\text{eff}}\))의 정의와 주기적 경향</strong>
+      $$ Z_{\text{eff}} = Z - S \qquad (Z:\text{ 실제 핵전하(원자 번호)},\quad S:\text{ 가리움 상수}) $$
+      <ul>
+        <li><strong>같은 주기 (왼쪽 → 오른쪽, \(Z\) 증가)</strong>: 전자껍질 수는 변하지 않고 양성자가 \(1\)개씩 늘어나는 동안 같은 껍질에 전자 \(1\)개가 추가된다. 같은 껍질 전자는 핵과 최외곽 전자 '사이'에 끼지 않으므로 가리움 기여가 매우 작다(슬레이터 경험식상 같은 껍질 전자 \(1\)개당 \(S \approx 0.35\) 증가, 안쪽 \(n-1\)껍질 \(0.85\), 더 안쪽 \(1.00\)). 따라서 \(\Delta Z = +1 &gt; \Delta S\)이므로 <strong>유효 핵전하(\(Z_{\text{eff}}\))가 뚜렷하게 증가</strong>한다!</li>
+        <li><strong>같은 족 (위 → 아래, \(Z\) 증가)</strong>: 안쪽 껍질이 통째로 추가되어 가리움 효과(\(S\))도 크게 늘어나지만, 핵전하(\(Z\)) 증가량이 \(S\) 증가량을 약간 웃돌아 <strong>유효 핵전하(\(Z_{\text{eff}}\))는 완만하게 증가</strong>한다!</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>수능·내신 최고 빈출 함정 경보 · "같은 족에서 아래로 내려갈수록 유효 핵전하가 감소한다?" → X 거짓!</strong>
+      <p>
+        실제 계산값(클레멘티-라이몬디 척도)을 보면 1족 최외곽 전자의 유효 핵전하는 \(_{3}\text{Li}(1.28) &lt; _{11}\text{Na}(2.51) &lt; _{19}\text{K}(3.49)\)로 <strong>같은 족 아래로 갈수록 오히려 증가</strong>합니다!
+        그런데도 원자 반지름이 커지고 이온화 에너지가 작아지는 까닭은 <strong>전자껍질 수 증가(핵-전자 거리 \(r\) 증가) 효과가 유효 핵전하 증가 효과를 압도</strong>하기 때문입니다. 절대 "아래로 갈수록 \(Z_{\text{eff}}\) 감소"라고 적지 마세요!
+      </p>
+    </div>
+
+    <h2>원자 반지름과 이온 반지름, 등전자 이온 크기 비교</h2>
+
+    <p>
+      오비탈의 전자구름에는 칼로 자른 듯한 명확한 경계선이 없으므로, 화학에서는 <strong>같은 종류의 두 원자가 단일 공유 결합이나 금속 결합을 이루었을 때 두 원자핵 사이 거리의 절반</strong>을 <strong>원자 반지름</strong>으로 정의합니다.
+      <em>(단, 18족 비활성 기체는 화학 결합을 형성하지 않아 반데르발스 반지름을 측정하므로, 같은 주기 원자 반지름 비교에서는 보통 18족을 제외합니다.)</em>
+    </p>
+
+    <div class="proof-box">
+      <strong>원자·이온 반지름 크기 판정 3단계 우선순위 알고리즘</strong>
+      <p>임의의 두 입자(원자 또는 이온)의 반지름을 비교할 때는 반드시 아래 <strong>1순위 → 2순위 → 3순위</strong> 순서로 판정한다!</p>
+      <ol>
+        <li><strong>1순위 · 전자껍질 수(\(n\))</strong>: 전자가 채워진 전자껍질 수가 많을수록 반지름이 <strong>압도적으로 크다</strong>! (같은 족 아래로 갈수록 증가, 양이온 생성 시 껍질 소멸로 급감).</li>
+        <li><strong>2순위 · 유효 핵전하(원자 번호 \(Z\))</strong>: <strong>전자껍질 수가 같을 때</strong>는 핵전하(양성자 수 \(Z\))가 클수록 전자를 중심 쪽으로 강하게 끌어당겨 반지름이 <strong>작아진다</strong>! (같은 주기 오른쪽으로 갈수록 감소, 등전자 이온에서 \(Z\)가 클수록 감소).</li>
+        <li><strong>3순위 · 전자 수(전자 간 반발력)</strong>: 전자껍질 수와 원자 번호가 모두 같은(같은 원소의 원자와 음이온) 경우에는 <strong>전자 수가 많을수록</strong> 전자 간 반발력이 커져 반지름이 <strong>커진다</strong>! (\(r(\text{O}) &lt; r(\text{O}^{2-})\), \(r(\text{Cl}) &lt; r(\text{Cl}^-)\)).</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>원자 반지름 · 이온 반지름 및 등전자 이온 크기 비교 마스터 표</caption>
+      <thead>
+        <tr>
+          <th>비교 유형</th>
+          <th>크기 관계</th>
+          <th>결정적 원인</th>
+          <th>대표 예시 (실험 반지름 참고)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>같은 주기 원자</strong><br>(18족 제외)</td>
+          <td>왼쪽 <strong>&gt;</strong> 오른쪽</td>
+          <td>전자껍질 수 동일, \(Z_{\text{eff}}\) 증가</td>
+          <td>\(r(\text{Li}) &gt; r(\text{Be}) &gt; r(\text{B}) &gt; r(\text{C}) &gt; r(\text{N}) &gt; r(\text{O}) &gt; r(\text{F})\)</td>
+        </tr>
+        <tr>
+          <td><strong>같은 족 원자</strong></td>
+          <td>위 <strong>&lt;</strong> 아래</td>
+          <td>전자껍질 수 증가 효과 압도</td>
+          <td>\(r(\text{Li}) &lt; r(\text{Na}) &lt; r(\text{K})\), &nbsp; \(r(\text{F}) &lt; r(\text{Cl}) &lt; r(\text{Br})\)</td>
+        </tr>
+        <tr>
+          <td><strong>금속 원자 vs 양이온</strong></td>
+          <td><strong>원자 &gt; 양이온</strong></td>
+          <td>최외곽 <strong>전자껍질 자체가 사라짐</strong> + 전자 반발 감소</td>
+          <td>\(r(\text{Na},\, 186\text{ pm}) &gt; r(\text{Na}^+,\, 102\text{ pm})\)<br>\(r(\text{Mg}) &gt; r(\text{Mg}^{2+})\)</td>
+        </tr>
+        <tr>
+          <td><strong>비금속 원자 vs 음이온</strong></td>
+          <td><strong>원자 &lt; 음이온</strong></td>
+          <td>전자껍질 수 동일, 전자가 추가되어 <strong>전자 간 반발 증가</strong></td>
+          <td>\(r(\text{F},\, 72\text{ pm}) &lt; r(\text{F}^-,\, 133\text{ pm})\)<br>\(r(\text{Cl},\, 99\text{ pm}) &lt; r(\text{Cl}^-,\, 181\text{ pm})\)</td>
+        </tr>
+        <tr>
+          <td><strong>등전자 이온 (Ne형, \(10e^-\))</strong></td>
+          <td><strong>\(Z\)가 클수록 작음!</strong></td>
+          <td>전자 배치(\(1s^2 2s^2 2p^6\)) 완전 동일 → <strong>핵전하(\(Z\))만 비교</strong></td>
+          <td>\(r(_{7}\text{N}^{3-}) &gt; r(_{8}\text{O}^{2-}) &gt; r(_{9}\text{F}^-) &gt; r(_{11}\text{Na}^+) &gt; r(_{12}\text{Mg}^{2+}) &gt; r(_{13}\text{Al}^{3+})\)</td>
+        </tr>
+        <tr>
+          <td><strong>등전자 이온 (Ar형, \(18e^-\))</strong></td>
+          <td><strong>\(Z\)가 클수록 작음!</strong></td>
+          <td>전자 배치(\(1s^2\cdots 3p^6\)) 완전 동일 → <strong>핵전하(\(Z\))만 비교</strong></td>
+          <td>\(r(_{15}\text{P}^{3-}) &gt; r(_{16}\text{S}^{2-}) &gt; r(_{17}\text{Cl}^-) &gt; r(_{19}\text{K}^+) &gt; r(_{20}\text{Ca}^{2+})\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 365" width="700" height="365" role="img" aria-label="주기율표 원자 반지름과 이온화 에너지 추세 화살표 및 네온형 등전자 이온 반지름 비교">
+        <defs>
+          <marker id="arr-p3-red" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#dc2626" />
+          </marker>
+          <marker id="arr-p3-blue" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#2563eb" />
+          </marker>
+          <marker id="arr-p3-teal" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#0d9488" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="700" height="365" fill="#ffffff" />
+        <text x="350" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">주기율표의 주기적 경향 추세(반지름 vs 이온화 에너지) 및 등전자 이온 크기 비교</text>
+
+        <!-- Left-Top Periodic Grid (Periods 1~4, Groups 1,2,13~18) -->
+        <rect x="20" y="38" width="445" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <!-- Group labels -->
+        <g font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">
+          <text x="90" y="56">1족</text>
+          <text x="138" y="56">2족</text>
+          <text x="186" y="56">13족</text>
+          <text x="234" y="56">14족</text>
+          <text x="282" y="56">15족</text>
+          <text x="330" y="56">16족</text>
+          <text x="378" y="56">17족</text>
+          <text x="426" y="56">18족</text>
+        </g>
+        <!-- Period labels -->
+        <g font-size="10.5" font-weight="700" text-anchor="end" fill="#475569">
+          <text x="60" y="84">1주기</text>
+          <text x="60" y="124">2주기</text>
+          <text x="60" y="166">3주기</text>
+          <text x="60" y="210">4주기</text>
+        </g>
+
+        <!-- Period 1: H, He -->
+        <circle cx="90" cy="80" r="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+        <text x="90" y="83" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">H</text>
+        <circle cx="426" cy="80" r="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1" stroke-dasharray="2,1" />
+        <text x="426" y="83" font-size="8.5" font-weight="700" text-anchor="middle" fill="#475569">He</text>
+
+        <!-- Period 2: Li..F (shrinking radii) + Ne dashed -->
+        <circle cx="90" cy="120" r="15.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3" />
+        <text x="90" y="124" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">Li</text>
+        <circle cx="138" cy="120" r="13.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+        <text x="138" y="124" font-size="10" font-weight="700" text-anchor="middle" fill="#991b1b">Be</text>
+        <circle cx="186" cy="120" r="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" />
+        <text x="186" y="124" font-size="10" font-weight="700" text-anchor="middle" fill="#9a3412">B</text>
+        <circle cx="234" cy="120" r="11" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+        <text x="234" y="124" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">C</text>
+        <circle cx="282" cy="120" r="10.2" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+        <text x="282" y="124" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">N</text>
+        <circle cx="330" cy="120" r="9.6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+        <text x="330" y="124" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">O</text>
+        <circle cx="378" cy="120" r="9" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2" />
+        <text x="378" y="124" font-size="10" font-weight="700" text-anchor="middle" fill="#3730a3">F</text>
+        <circle cx="426" cy="120" r="8.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1" stroke-dasharray="2,1" />
+        <text x="426" y="124" font-size="9" font-weight="700" text-anchor="middle" fill="#475569">Ne</text>
+
+        <!-- Period 3: Na..Cl (larger than period 2, shrinking right) + Ar dashed -->
+        <circle cx="90" cy="164" r="18.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+        <text x="90" y="168" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">Na</text>
+        <circle cx="138" cy="164" r="16.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3" />
+        <text x="138" y="168" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">Mg</text>
+        <circle cx="186" cy="164" r="15" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" />
+        <text x="186" y="168" font-size="10" font-weight="700" text-anchor="middle" fill="#9a3412">Al</text>
+        <circle cx="234" cy="164" r="13.8" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+        <text x="234" y="168" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">Si</text>
+        <circle cx="282" cy="164" r="12.8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+        <text x="282" y="168" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">P</text>
+        <circle cx="330" cy="164" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" />
+        <text x="330" y="168" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">S</text>
+        <circle cx="378" cy="164" r="11.2" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.2" />
+        <text x="378" y="168" font-size="10" font-weight="700" text-anchor="middle" fill="#3730a3">Cl</text>
+        <circle cx="426" cy="164" r="10.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1" stroke-dasharray="2,1" />
+        <text x="426" y="168" font-size="9.5" font-weight="700" text-anchor="middle" fill="#475569">Ar</text>
+
+        <!-- Period 4: K, Ca -->
+        <circle cx="90" cy="210" r="21.5" fill="#fecaca" stroke="#b91c1c" stroke-width="1.5" />
+        <text x="90" y="214" font-size="11.5" font-weight="700" text-anchor="middle" fill="#7f1d1d">K</text>
+        <circle cx="138" cy="210" r="19" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+        <text x="138" y="214" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">Ca</text>
+        <text x="310" y="212" font-size="10.5" text-anchor="middle" fill="#64748b">(18족은 공유 결합 X → 반지름 비교 제외)</text>
+
+        <!-- Right Summary Box: Trend Arrows -->
+        <rect x="478" y="38" width="202" height="206" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="579" y="58" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">핵심 증가 방향 요약</text>
+
+        <!-- Radius arrow: Down-Left -->
+        <rect x="492" y="70" width="174" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <line x1="650" y1="84" x2="508" y2="108" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-p3-red)" />
+        <text x="579" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">원자 반지름 증가 ↙</text>
+        <text x="588" y="112" font-size="10" text-anchor="middle" fill="#7f1d1d">(껍질↑, 왼쪽 Z_eff↓)</text>
+
+        <!-- Ionization energy / EN arrow: Up-Right -->
+        <rect x="492" y="128" width="174" height="50" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <line x1="508" y1="168" x2="650" y2="144" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-p3-blue)" />
+        <text x="574" y="144" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">이온화 에너지·전기음성도 ↑ ↗</text>
+        <text x="586" y="170" font-size="10" text-anchor="middle" fill="#1d4ed8">(단, 2↔13·15↔16족 예외!)</text>
+
+        <!-- Z_eff arrow: Right & Down -->
+        <rect x="492" y="186" width="174" height="48" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1" />
+        <line x1="508" y1="202" x2="646" y2="222" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-p3-teal)" />
+        <text x="579" y="201" font-size="11" font-weight="700" text-anchor="middle" fill="#115e59">유효 핵전하(Z_eff) 증가 ↘</text>
+        <text x="579" y="227" font-size="9.5" text-anchor="middle" fill="#0f766e">(같은 족 아래로도 완만 증가!)</text>
+
+        <!-- Bottom Panel: Ne-type Isoelectronic Ion Radii -->
+        <rect x="20" y="256" width="660" height="96" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3" />
+        <text x="350" y="274" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">Ne형 등전자 이온 (모두 전자 10개 · 껍질 2개 동일!) → 원자 번호(Z)가 클수록 반지름 급감!</text>
+
+        <!-- 6 Isoelectronic Ions -->
+        <circle cx="80" cy="312" r="24" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+        <text x="80" y="310" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9a3412">N³⁻</text>
+        <text x="80" y="323" font-size="9.5" text-anchor="middle" fill="#7c2d12">Z=7</text>
+        <text x="128" y="316" font-size="14" font-weight="700" text-anchor="middle" fill="#b45309">&gt;</text>
+
+        <circle cx="176" cy="312" r="21" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+        <text x="176" y="310" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9a3412">O²⁻</text>
+        <text x="176" y="323" font-size="9.5" text-anchor="middle" fill="#7c2d12">Z=8</text>
+        <text x="220" y="316" font-size="14" font-weight="700" text-anchor="middle" fill="#b45309">&gt;</text>
+
+        <circle cx="266" cy="312" r="18.5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+        <text x="266" y="310" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9a3412">F⁻</text>
+        <text x="266" y="323" font-size="9.5" text-anchor="middle" fill="#7c2d12">Z=9</text>
+        <text x="312" y="316" font-size="14" font-weight="700" text-anchor="middle" fill="#b45309">&gt;</text>
+
+        <circle cx="358" cy="312" r="15.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+        <text x="358" y="310" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">Na⁺</text>
+        <text x="358" y="322" font-size="9" text-anchor="middle" fill="#1e3a8a">Z=11</text>
+        <text x="402" y="316" font-size="14" font-weight="700" text-anchor="middle" fill="#b45309">&gt;</text>
+
+        <circle cx="446" cy="312" r="13" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5" />
+        <text x="446" y="310" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e40af">Mg²⁺</text>
+        <text x="446" y="340" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">Z=12</text>
+        <text x="488" y="316" font-size="14" font-weight="700" text-anchor="middle" fill="#b45309">&gt;</text>
+
+        <circle cx="528" cy="312" r="10.8" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+        <text x="528" y="315" font-size="10" font-weight="700" text-anchor="middle" fill="#1e3a8a">Al³⁺</text>
+        <text x="528" y="340" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">Z=13</text>
+
+        <text x="615" y="308" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400e">핵전하 ↑</text>
+        <text x="615" y="324" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">반지름 ↓↓</text>
+      </svg>
+      <div class="caption">주기율표의 원자 반지름·이온화 에너지·유효 핵전하 경향성(상단)과 Ne형 등전자 이온의 반지름 감소 시각화(하단). 등전자 이온에서는 양성자 수(Z)가 클수록 전자구름이 핵 쪽으로 강하게 수축한다.</div>
+    </div>
+
+    <h2>이온화 에너지와 예외 구간(2↔13족, 15↔16족)</h2>
+
+    <div class="formula-box">
+      <strong>제1 이온화 에너지(\(E_1\))의 정의</strong>
+      <p><strong>기체 상태</strong>의 중성 원자 \(1\text{ mol}\)에서 가장 느슨하게 결합된 전자 \(1\text{ mol}\)을 떼어 내어 기체 상태의 \(+1\)가 양이온 \(1\text{ mol}\)을 만드는 데 필요한 최소 에너지이다. (항상 에너지를 흡수하므로 <strong>\(E_1 &gt; 0\)</strong>, 단위 \(\text{kJ/mol}\))</p>
+      $$ \text{X}(g) + E_1 \longrightarrow \text{X}^+(g) + e^- $$
+      <ul>
+        <li><strong>전반적 주기적 경향</strong>: 같은 주기에서 오른쪽으로 갈수록 <strong>대체로 증가</strong>(\(Z_{\text{eff}}\) 증가, 원자 반지름 감소 → 전자를 강하게 붙잡음). 같은 족에서 아래로 갈수록 <strong>감소</strong>(전자껍질 수 증가, 핵-전자 거리 증가 → 떼어 내기 쉬워짐).</li>
+        <li><strong>금속성과의 관계</strong>: 이온화 에너지가 작을수록 양이온이 되기 쉬우므로 <strong>반응성이 큰 금속(금속성↑)</strong>이다! (예: 1족 알칼리 금속 \(\text{Li} &lt; \text{Na} &lt; \text{K}\)).</li>
+      </ul>
+    </div>
+
+    <p>
+      만약 보어의 단순한 껍질 모형만 맞았다면, 같은 주기에서 오른쪽으로 갈수록 \(E_1\)은 매끄럽게 계속 증가해야 합니다.
+      그러나 실제 실험 그래프를 그려 보면 <strong>2족→13족</strong>과 <strong>15족→16족</strong> 두 곳에서 이온화 에너지가 오히려 <strong>뚝 떨어지는 역전(꺾임) 현상</strong>이 주기마다 반복됩니다!
+      이 꺾임이야말로 2장에서 배운 <strong>오비탈 에너지 준위(\(s &lt; p\))와 훈트 규칙(전자쌍 반발)이 실제로 존재한다는 가장 강력한 실험 증거</strong>입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>오비탈 기반 증명 · 제1 이온화 에너지 2대 예외(역전) 구간 완벽 해부</strong>
+      <ol>
+        <li><strong>예외 ① 2족 &gt; 13족 역전 (\(E_1(\text{Be}) &gt; E_1(\text{B})\), &nbsp; \(E_1(\text{Mg}) &gt; E_1(\text{Al})\))</strong>
+          <ul>
+            <li>\(_{4}\text{Be}\): \(1s^2 \mathbf{2s^2}\) (떼어 내는 전자 = \(2s\)) &nbsp; vs &nbsp; \(_{5}\text{B}\): \(1s^2 2s^2 \mathbf{2p^1}\) (떼어 내는 전자 = \(2p\)).</li>
+            <li>다전자 원자에서 <strong>\(2p\) 오비탈은 \(2s\) 오비탈보다 에너지 준위가 높고</strong>, 안쪽의 채워진 \(2s^2\) 전자들에게 추가로 가려져 있어 핵의 인력을 덜 받는다.</li>
+            <li>따라서 원자 번호는 \(\text{B}\)가 더 크지만, \(2p^1\) 전자를 떼어 내는 데 필요한 에너지는 \(\text{Be}\)의 \(2s^2\) 전자보다 오히려 <strong>작다</strong>! (\(900\text{ kJ/mol} &gt; 801\text{ kJ/mol}\), 3주기 \(\text{Mg}(738) &gt; \text{Al}(578)\)도 \(3s &lt; 3p\)로 동일 원리!).</li>
+          </ul>
+        </li>
+        <li><strong>예외 ② 15족 &gt; 16족 역전 (\(E_1(\text{N}) &gt; E_1(\text{O})\), &nbsp; \(E_1(\text{P}) &gt; E_1(\text{S})\))</strong>
+          <ul>
+            <li>\(_{7}\text{N}\): \(1s^2 2s^2 2p_x^1 2p_y^1 2p_z^1\) (세 \(2p\) 방에 홀전자 1개씩 — 반발 최소!).</li>
+            <li>\(_{8}\text{O}\): \(1s^2 2s^2 \mathbf{2p_x^2} 2p_y^1 2p_z^1\) (\(2p_x\) 오비탈에 처음으로 <strong>전자쌍(\(\uparrow\downarrow\))</strong> 형성!).</li>
+            <li>같은 오비탈 공간에 두 전자가 함께 들어가면 <strong>전자 간 반발력이 급격히 증가</strong>하여 에너지가 불안정해지므로, 짝지은 전자 \(1\)개를 떼어 내기가 \(\text{N}\)의 홀전자를 떼어 내기보다 오히려 <strong>쉽다</strong>! (\(1402\text{ kJ/mol} &gt; 1314\text{ kJ/mol}\), 3주기 \(\text{P}(1012) &gt; \text{S}(1000)\)도 동일 원리!).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 365" width="700" height="365" role="img" aria-label="원자 번호 1번부터 20번까지 제1 이온화 에너지 그래프와 2-13족, 15-16족 꺾임 구간">
+        <defs>
+          <marker id="arr-p4-axis" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#334155" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="700" height="365" fill="#ffffff" />
+        <text x="350" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">원자 번호(Z = 1~20)에 따른 제1 이온화 에너지(E₁)와 2↔13족 · 15↔16족 꺾임 구간</text>
+
+        <!-- Period Background Shading -->
+        <rect x="75" y="46" width="58" height="249" fill="#f8fafc" />
+        <rect x="133" y="46" width="232" height="249" fill="#eff6ff" fill-opacity="0.55" />
+        <rect x="365" y="46" width="232" height="249" fill="#ecfdf5" fill-opacity="0.55" />
+        <rect x="597" y="46" width="60" height="249" fill="#fefce8" fill-opacity="0.6" />
+        <text x="104" y="60" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748b">1주기</text>
+        <text x="249" y="60" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">2주기 (Li → Ne)</text>
+        <text x="481" y="60" font-size="11" font-weight="700" text-anchor="middle" fill="#047857">3주기 (Na → Ar)</text>
+        <text x="627" y="60" font-size="10.5" font-weight="700" text-anchor="middle" fill="#a16207">4주기</text>
+
+        <!-- Horizontal Grid Lines (0, 500, 1000, 1500, 2000, 2500) -->
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="75" y1="247" x2="657" y2="247" />
+          <line x1="75" y1="199" x2="657" y2="199" />
+          <line x1="75" y1="151" x2="657" y2="151" />
+          <line x1="75" y1="103" x2="657" y2="103" />
+          <line x1="75" y1="55" x2="657" y2="55" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="75" y1="295" x2="668" y2="295" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-p4-axis)" />
+        <line x1="75" y1="295" x2="75" y2="40" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-p4-axis)" />
+        <text x="665" y="314" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">원자 번호 (Z)</text>
+        <text x="22" y="175" font-size="11.5" font-weight="700" text-anchor="middle" fill="#334155" transform="rotate(-90 22 175)">제1 이온화 에너지 (kJ/mol)</text>
+
+        <!-- Y-axis ticks -->
+        <g font-size="10.5" text-anchor="end" fill="#475569">
+          <text x="69" y="299">0</text>
+          <text x="69" y="251">500</text>
+          <text x="69" y="203">1000</text>
+          <text x="69" y="155">1500</text>
+          <text x="69" y="107">2000</text>
+          <text x="69" y="59">2500</text>
+        </g>
+
+        <!-- Exception Highlight Ellipses -->
+        <ellipse cx="191" cy="213" rx="22" ry="15" fill="#fee2e2" fill-opacity="0.8" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2" />
+        <ellipse cx="278" cy="164" rx="22" ry="15" fill="#fee2e2" fill-opacity="0.8" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2" />
+        <ellipse cx="423" cy="232" rx="22" ry="16" fill="#fee2e2" fill-opacity="0.8" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2" />
+        <ellipse cx="510" cy="198" rx="22" ry="13" fill="#fee2e2" fill-opacity="0.8" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2" />
+
+        <!-- Polylines (exact experimental E1 values: y = 295 - 0.096*E, x = 75 + (Z-0.5)*29) -->
+        <!-- Period 1 -->
+        <polyline points="89.5,169.0 118.5,67.3" fill="none" stroke="#475569" stroke-width="2.2" />
+        <!-- Drop He -> Li -->
+        <line x1="118.5" y1="67.3" x2="147.5" y2="245.1" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
+        <!-- Period 2 -->
+        <polyline points="147.5,245.1 176.5,208.6 205.5,218.1 234.5,190.7 263.5,160.4 292.5,168.9 321.5,133.6 350.5,95.2" fill="none" stroke="#2563eb" stroke-width="2.4" />
+        <!-- Drop Ne -> Na -->
+        <line x1="350.5" y1="95.2" x2="379.5" y2="247.4" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
+        <!-- Period 3 -->
+        <polyline points="379.5,247.4 408.5,224.2 437.5,239.5 466.5,219.4 495.5,197.8 524.5,199.0 553.5,174.9 582.5,149.0" fill="none" stroke="#059669" stroke-width="2.4" />
+        <!-- Drop Ar -> K -->
+        <line x1="582.5" y1="149.0" x2="611.5" y2="254.8" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
+        <!-- Period 4 -->
+        <polyline points="611.5,254.8 640.5,238.4" fill="none" stroke="#d97706" stroke-width="2.4" />
+
+        <!-- Highlight the 4 dip segments in red -->
+        <line x1="176.5" y1="208.6" x2="205.5" y2="218.1" stroke="#dc2626" stroke-width="3" />
+        <line x1="263.5" y1="160.4" x2="292.5" y2="168.9" stroke="#dc2626" stroke-width="3" />
+        <line x1="408.5" y1="224.2" x2="437.5" y2="239.5" stroke="#dc2626" stroke-width="3" />
+        <line x1="495.5" y1="197.8" x2="524.5" y2="199.0" stroke="#dc2626" stroke-width="3" />
+
+        <!-- Data Points & Labels -->
+        <g font-size="10" font-weight="700" text-anchor="middle">
+          <!-- Z=1..2 -->
+          <circle cx="89.5" cy="169.0" r="3.6" fill="#475569" /><text x="89.5" y="160" fill="#334155">H</text>
+          <circle cx="118.5" cy="67.3" r="4" fill="#475569" /><text x="132" y="71" fill="#334155">He</text>
+          <!-- Z=3..10 -->
+          <circle cx="147.5" cy="245.1" r="3.6" fill="#2563eb" /><text x="147.5" y="261" fill="#1e40af">Li</text>
+          <circle cx="176.5" cy="208.6" r="4" fill="#dc2626" /><text x="172" y="198" fill="#991b1b">Be</text>
+          <circle cx="205.5" cy="218.1" r="4" fill="#dc2626" /><text x="208" y="233" fill="#991b1b">B</text>
+          <circle cx="234.5" cy="190.7" r="3.6" fill="#2563eb" /><text x="234.5" y="182" fill="#1e40af">C</text>
+          <circle cx="263.5" cy="160.4" r="4" fill="#dc2626" /><text x="260" y="150" fill="#991b1b">N</text>
+          <circle cx="292.5" cy="168.9" r="4" fill="#dc2626" /><text x="296" y="183" fill="#991b1b">O</text>
+          <circle cx="321.5" cy="133.6" r="3.6" fill="#2563eb" /><text x="316" y="125" fill="#1e40af">F</text>
+          <circle cx="350.5" cy="95.2" r="4" fill="#2563eb" /><text x="350.5" y="86" fill="#1e40af">Ne</text>
+          <!-- Z=11..18 -->
+          <circle cx="379.5" cy="247.4" r="3.6" fill="#059669" /><text x="379.5" y="263" fill="#065f46">Na</text>
+          <circle cx="408.5" cy="224.2" r="4" fill="#dc2626" /><text x="404" y="214" fill="#991b1b">Mg</text>
+          <circle cx="437.5" cy="239.5" r="4" fill="#dc2626" /><text x="439" y="255" fill="#991b1b">Al</text>
+          <circle cx="466.5" cy="219.4" r="3.6" fill="#059669" /><text x="466.5" y="210" fill="#065f46">Si</text>
+          <circle cx="495.5" cy="197.8" r="4" fill="#dc2626" /><text x="492" y="188" fill="#991b1b">P</text>
+          <circle cx="524.5" cy="199.0" r="4" fill="#dc2626" /><text x="528" y="214" fill="#991b1b">S</text>
+          <circle cx="553.5" cy="174.9" r="3.6" fill="#059669" /><text x="548" y="166" fill="#065f46">Cl</text>
+          <circle cx="582.5" cy="149.0" r="4" fill="#059669" /><text x="582.5" y="139" fill="#065f46">Ar</text>
+          <!-- Z=19..20 -->
+          <circle cx="611.5" cy="254.8" r="3.6" fill="#d97706" /><text x="611.5" y="270" fill="#92400e">K</text>
+          <circle cx="640.5" cy="238.4" r="3.6" fill="#d97706" /><text x="640.5" y="229" fill="#92400e">Ca</text>
+        </g>
+
+        <!-- X-axis atomic numbers -->
+        <g font-size="9.5" text-anchor="middle" fill="#64748b">
+          <text x="89.5" y="309">1</text><text x="118.5" y="309">2</text>
+          <text x="147.5" y="309">3</text><text x="176.5" y="309">4</text>
+          <text x="205.5" y="309">5</text><text x="234.5" y="309">6</text>
+          <text x="263.5" y="309">7</text><text x="292.5" y="309">8</text>
+          <text x="321.5" y="309">9</text><text x="350.5" y="309">10</text>
+          <text x="379.5" y="309">11</text><text x="408.5" y="309">12</text>
+          <text x="437.5" y="309">13</text><text x="466.5" y="309">14</text>
+          <text x="495.5" y="309">15</text><text x="524.5" y="309">16</text>
+          <text x="553.5" y="309">17</text><text x="582.5" y="309">18</text>
+          <text x="611.5" y="309">19</text><text x="640.5" y="309">20</text>
+        </g>
+
+        <!-- Callout Annotations -->
+        <rect x="20" y="324" width="660" height="32" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <text x="350" y="338" font-size="10.8" text-anchor="middle" fill="#991b1b">
+          <tspan font-weight="700">붉은 꺾임 2곳:</tspan> ① 2족&gt;13족 (Be&gt;B, Mg&gt;Al: s보다 높은 p 오비탈에서 이탈) · ② 15족&gt;16족 (N&gt;O, P&gt;S: p 오비탈 첫 전자쌍 반발!)
+        </text>
+        <text x="350" y="352" font-size="10.2" text-anchor="middle" fill="#475569">
+          ※ 주기 끝(18족 He·Ne·Ar) → 다음 주기(1족 Li·Na·K)에서 전자껍질 수 증가로 E₁이 절벽처럼 급락한다!
+        </text>
+      </svg>
+      <div class="caption">원자 번호 1~20번의 제1 이온화 에너지 실험값 그래프. 2주기(파랑)와 3주기(초록) 모두에서 2↔13족 및 15↔16족의 두 번 꺾임과 18족→1족 급락 패턴이 정확히 반복된다.</div>
+    </div>
+
+    <h2>순차 이온화 에너지와 원자가 전자 수 판별</h2>
+
+    <p>
+      기체 상태 원자에서 전자를 \(1\)개만 떼는 것이 아니라 \(1\)번째(\(E_1\)), \(2\)번째(\(E_2\)), \(3\)번째(\(E_3\))… 차례대로 떼어 낼 때 필요한 에너지를 <strong>순차 이온화 에너지(Successive Ionization Energy)</strong>라고 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>순차 이온화 에너지의 절대 법칙과 원자가 전자 수 판정</strong>
+      $$ E_1 &lt; E_2 &lt; E_3 &lt; E_4 &lt; \cdots $$
+      <ul>
+        <li><strong>항상 증가하는 이유</strong>: 전자를 \(1\)개씩 떼어 낼수록 양이온의 양전하가 커지고 남은 전자들 사이의 반발력이 줄어들어, 원자핵이 남은 전자를 더 강하게 끌어당기기 때문이다!</li>
+        <li><strong>원자가 전자 수 판별 공식</strong>: 원자가 전자를 모두 떼어 내고 <strong>안쪽 전자껍질(18족 비활성 기체 전자 배치)</strong>에서 전자를 떼어 내는 순간 이온화 에너지가 <strong>5~10배 이상 급증</strong>한다!
+          $$ E_n \ll E_{n+1} \quad \left(\frac{E_{n+1}}{E_n}\text{이 급격히 최대}\right) \implies \mathbf{\text{원자가 전자 수} = n\text{개}} $$
+        </li>
+        <li><strong>상위권 심화 · 제2 이온화 에너지(\(E_2\))의 꺾임 이동</strong>: \(\text{X}^+(g)\)는 중성 원자보다 전자가 \(1\)개 적은 바로 앞 원자(\(Z-1\))와 전자 배치가 같으므로, \(E_2\) 그래프는 \(E_1\) 그래프를 <strong>오른쪽으로 1족씩 평행 이동</strong>한 모양이 된다! 따라서 <strong>\(E_2\)가 가장 큰 족은 1족(\(\text{Li}^+, \text{Na}^+\))</strong>이고, \(E_2\)의 예외 꺾임은 <strong>13족 &gt; 14족(\(\text{B} &gt; \text{C},\; \text{Al} &gt; \text{Si}\))</strong>과 <strong>16족 &gt; 17족(\(\text{O} &gt; \text{F},\; \text{S} &gt; \text{Cl}\))</strong>에서 발생한다!</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>3주기 대표 원소(\(\text{Na, Mg, Al, Si}\))의 순차 이온화 에너지(\(\text{kJ/mol}\))와 급증 구간</caption>
+      <thead>
+        <tr>
+          <th>원소 (족)</th>
+          <th>\(E_1\)</th>
+          <th>\(E_2\)</th>
+          <th>\(E_3\)</th>
+          <th>\(E_4\)</th>
+          <th>\(E_5\)</th>
+          <th>급증 구간 → 원자가 전자 수</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(_{11}\text{Na}\) (1족)</strong></td>
+          <td>\(496\)</td>
+          <td><strong>\(4562\)</strong> (\(\times 9.2\))</td>
+          <td>\(6910\)</td>
+          <td>\(9543\)</td>
+          <td>\(13354\)</td>
+          <td>\(E_1 \ll E_2\) → <strong>1개</strong> (\(\text{Na}^+\) 안정)</td>
+        </tr>
+        <tr>
+          <td><strong>\(_{12}\text{Mg}\) (2족)</strong></td>
+          <td>\(738\)</td>
+          <td>\(1451\)</td>
+          <td><strong>\(7733\)</strong> (\(\times 5.3\))</td>
+          <td>\(10543\)</td>
+          <td>\(13630\)</td>
+          <td>\(E_2 \ll E_3\) → <strong>2개</strong> (\(\text{Mg}^{2+}\) 안정)</td>
+        </tr>
+        <tr>
+          <td><strong>\(_{13}\text{Al}\) (13족)</strong></td>
+          <td>\(578\)</td>
+          <td>\(1817\)</td>
+          <td>\(2745\)</td>
+          <td><strong>\(11577\)</strong> (\(\times 4.2\))</td>
+          <td>\(14842\)</td>
+          <td>\(E_3 \ll E_4\) → <strong>3개</strong> (\(\text{Al}^{3+}\) 안정)</td>
+        </tr>
+        <tr>
+          <td><strong>\(_{14}\text{Si}\) (14족)</strong></td>
+          <td>\(787\)</td>
+          <td>\(1577\)</td>
+          <td>\(3232\)</td>
+          <td>\(4356\)</td>
+          <td><strong>\(16091\)</strong> (\(\times 3.7\))</td>
+          <td>\(E_4 \ll E_5\) → <strong>4개</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 순차 이온화 에너지표로 원소 특정 및 \(E_2\) · 이온 반지름 종합 비교</strong>
+      <p>3주기 바닥상태 원자 \(\text{A, B, C}\)의 순차 이온화 에너지(\(\text{kJ/mol}\))가 다음과 같다.<br>
+      · \(\text{A}\): \(E_1=496,\; E_2=4562,\; E_3=6910,\; E_4=9543\)<br>
+      · \(\text{B}\): \(E_1=738,\; E_2=1451,\; E_3=7733,\; E_4=10543\)<br>
+      · \(\text{C}\): \(E_1=578,\; E_2=1817,\; E_3=2745,\; E_4=11577\)<br>
+      (1) \(\text{A, B, C}\)의 원소 기호를 쓰고, (2) 원자 반지름·이온 반지름(\(\text{Ne}\)형)·\(E_2\)의 크기 순서를 각각 비교하시오.</p>
+      <ol>
+        <li><strong>원소 특정</strong>:
+          <ul>
+            <li>\(\text{A}\): \(E_1 \to E_2\)에서 약 \(9.2\)배 급증 → 원자가 전자 \(1\)개(1족) → <strong>\(\text{Na}\)</strong>.</li>
+            <li>\(\text{B}\): \(E_2 \to E_3\)에서 약 \(5.3\)배 급증 → 원자가 전자 \(2\)개(2족) → <strong>\(\text{Mg}\)</strong>.</li>
+            <li>\(\text{C}\): \(E_3 \to E_4\)에서 약 \(4.2\)배 급증 → 원자가 전자 \(3\)개(13족) → <strong>\(\text{Al}\)</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>원자 반지름</strong>: 모두 3주기이므로 원자 번호가 작을수록 크다 → <strong>\(r(\text{Na}) &gt; r(\text{Mg}) &gt; r(\text{Al})\)</strong>.</li>
+        <li><strong>안정한 이온 반지름</strong>: \(\text{Na}^+,\; \text{Mg}^{2+},\; \text{Al}^{3+}\)는 모두 \(\text{Ne}\)(\(10e^-\)) 등전자 이온! 양성자 수(\(11 &lt; 12 &lt; 13\))가 클수록 작다 → <strong>\(r(\text{Na}^+) &gt; r(\text{Mg}^{2+}) &gt; r(\text{Al}^{3+})\)</strong>.</li>
+        <li><strong>제2 이온화 에너지(\(E_2\)) 비교 (함정 주의!)</strong>: 표를 보지 않고 추론해도, \(\text{Na}^+\)는 안쪽 \(2p\) 껍질에서 떼므로 압도적 최대이고, \(\text{Mg}^+(3s^1)\)보다 \(\text{Al}^+(3s^2)\)는 핵전하가 더 크면서 같은 \(3s\)에서 떼므로 <strong>\(E_2(\text{Na}) &gt; E_2(\text{Al}) &gt; E_2(\text{Mg})\)</strong>! (\(E_1\)은 \(\text{Mg} &gt; \text{Al} &gt; \text{Na}\)였는데 \(E_2\)에서 \(\text{Al}\)과 \(\text{Mg}\)의 순서가 역전됨을 확인!)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 유효 핵전하 오개념 교정, 등전자 이온 비교, 이온화 에너지 꺾임과 \(E_2\) 시프트</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "산소 이온(\(\text{O}^{2-}\))과 마그네슘 이온(\(\text{Mg}^{2+}\))은 둘 다 전자가 정확히 10개 들어 있고 껍질도 2개인데, 둘의 크기는 똑같을까요? 어느 쪽이 더 클까요?" ② "같은 주기에서 오른쪽으로 갈수록 유효 핵전하가 계속 커지는데, 왜 붕소(\(\text{B}\))는 베릴륨(\(\text{Be}\))보다, 산소(\(\text{O}\))는 질소(\(\text{N}\))보다 전자를 떼어 내기 오히려 쉬울까요?" ③ "나트륨(\(\text{Na}\))이 자연계에서 \(\text{Na}^+\)로는 흔하게 존재하지만 \(\text{Na}^{2+}\) 이온은 절대 만들지 않는 이유를 숫자(에너지)로 증명할 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"같은 족 아래로 갈수록 가리움이 커져서 유효 핵전하(\(Z_{\text{eff}}\))가 작아진다"</em> → 초임교사도 교과서 문구를 대충 읽으면 빠지기 쉬운 치명적 오류! 반드시 "\(Z_{\text{eff}}\)는 같은 족 아래로도 완만하게 <strong>증가</strong>한다. 다만 <strong>껍질 수(거리 \(r\)) 증가 효과가 너무 커서</strong> 반지름이 커지고 \(E_1\)이 작아지는 것"이라고 정확히 가르치세요. ② <em>"원자 번호가 크면 무조건 이온 반지름도 크다"</em> → 등전자 이온(\(\text{N}^{3-} \sim \text{Al}^{3+}\))을 '줄다리기 10명 vs 코치(양성자) 7명~13명'으로 비유해 전자가 같을수록 <strong>양성자가 많을수록 꽉 조여 작아진다</strong>는 직관을 심어 줍니다. ③ <em>"순차 이온화 에너지에서 \(E_2 - E_1\)의 차이(뺄셈)가 가장 큰 곳을 급증 구간으로 본다"</em> → 뺄셈이 아니라 <strong>배수(비율 \(\frac{E_{n+1}}{E_n}\))</strong>로 봐야 합니다! 실제로 \(\text{Mg}\)에서 \(E_4 - E_3 = 2810\)이지만 비율은 \(1.36\)배뿐이고, \(E_3 / E_2 = 5.33\)배가 진짜 급증 구간(원자가 전자 2개)임을 표에서 직접 계산시켜 교정합니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: <strong>유효 핵전하</strong>는 '겨울 모닥불(원자핵) 주위에 1열(안쪽 껍질) 친구들이 빽빽이 서 있으면 2열(최외곽 전자)에 서 있는 내가 느끼는 따뜻함이 줄어드는 것'으로 비유합니다. 판서는 2주기 \(E_1\) 그래프를 칠판 중앙에 크게 톱니 모양으로 그리되, <strong>Be→B 꺾임 옆에 <code>2s² vs 2p¹</code></strong>, <strong>N→O 꺾임 옆에 <code>[↑][↑][↑] vs [↑↓][↑][↑]</code></strong> 상자 그림을 나란히 붙여서 '그래프 모양 = 오비탈 구조의 그림자'임을 시각적으로 통합합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 2장의 오비탈·전자 배치를 곧장 물성으로 번역한 장이며, 여기서 확립한 '작은 반지름 + 큰 유효 핵전하 = 전자를 강하게 당김' 원리는 그대로 4장의 <strong>이온 결합 격자 에너지(\(r_+ + r_-\))</strong>와 <strong>전기 음성도 경향성</strong>으로 이어집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 킬러 문항 단골은 ① 2·3주기 원소 4~5개의 원자 반지름과 이온 반지름 비율(\(\frac{\text{이온 반지름}}{\text{원자 반지름}} &gt; 1\)이면 비금속 음이온, \(&lt; 1\)이면 금속 양이온!)을 이용해 금속/비금속을 가르는 문제, ② \(E_1\)과 \(E_2\) 그래프를 겹쳐 놓고 \(\frac{E_2}{E_1}\)이 압도적으로 큰 원소(<strong>1족!</strong>)를 찾는 문제입니다. 이 두 가지 판별 열쇠를 수업 마무리 5분에 꼭 정리해 주세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 04. 화학 결합의 원리와 물질의 성질 -->
+    <!-- ===================================================================== -->
+    <h1>화학 결합의 원리와 물질의 성질</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 점검 · 고1 통합과학1 화학 결합 기초 &amp; 3장 주기적 성질</span>
+      <ul>
+        <li><strong>비활성 기체(18족)의 안정성</strong>: \(\text{He}(1s^2),\; \text{Ne}(2s^2 2p^6),\; \text{Ar}(3s^2 3p^6)\)은 가장 바깥 전자껍질이 가득 차 매우 안정하며, 다른 원소들은 전자를 잃거나 얻거나 공유하여 18족과 같은 전자 배치를 이루려는 경향(<strong>옥텟 규칙</strong>)을 보인다.</li>
+        <li><strong>금속 vs 비금속</strong>: 왼쪽·아래쪽 금속 원소는 이온화 에너지가 작아 전자를 잃고 양이온이 되기 쉽고, 오른쪽·위쪽 비금속 원소는 전자를 얻거나 공유하기 쉽다.</li>
+      </ul>
+    </div>
+
+    <p>
+      18족 비활성 기체를 제외한 자연계의 거의 모든 원자는 홀로 떨어져 있지 않고 다른 원자와 결합하여 물질을 이룹니다.
+      이 결합은 도대체 어떤 '풀(접착제)'로 붙어 있는 것일까요?
+      가장 직접적인 해답은 물질에 <strong>전류를 흘려 결합을 끊어 보는 실험(전기 분해)</strong>에서 드러납니다.
+    </p>
+
+    <h2>전기 분해로 증명하는 화학 결합의 전기적 성질</h2>
+
+    <p>
+      물(\(\text{H}_2\text{O}\))과 용융 염화 나트륨(\(\text{NaCl}(l)\))에 직류 전원을 연결하면, 외부에서 전자를 공급(\((-)\)극)하고 빼앗는(\((+)\)극) 조작만으로 견고하던 화학 결합이 끊어지며 원래의 홑원소 물질로 분해됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>물(\(\text{H}_2\text{O}\))과 용융 염화 나트륨(\(\text{NaCl}(l)\))의 전기 분해 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>물의 전기 분해 (\(\text{H}_2\text{O}(l)\))</th>
+          <th>용융 염화 나트륨 전기 분해 (\(\text{NaCl}(l)\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>전도 조건</strong></td>
+          <td>순수한 물은 전류가 거의 흐르지 않으므로 소량의 <strong>전해질(\(\text{Na}_2\text{SO}_4\) 등)</strong> 첨가<br><em>(주의: \(\text{NaCl}\) 첨가 시 \(\text{Cl}_2\) 기체가 발생하므로 부적합!)</em></td>
+          <td>고체 \(\text{NaCl}(s)\)은 이온이 고정되어 전류 X → <strong>\(801\,^\circ\text{C}\) 이상 가열해 액체(용융액)</strong>로 만들어 이온 이동 허용</td>
+        </tr>
+        <tr>
+          <td><strong>\((-)\)극 반응 (환원 · 전자 얻음)</strong></td>
+          <td>\(4\text{H}_2\text{O}(l) + 4e^- \longrightarrow 2\text{H}_2(g)\uparrow + 4\text{OH}^-(aq)\)<br>→ <strong>수소(\(\text{H}_2\)) 기체 발생</strong> (부피비 <strong>2</strong>, 성냥불 '퍽' 소리)</td>
+          <td>\(2\text{Na}^+(l) + 2e^- \longrightarrow 2\text{Na}(l)\)<br>→ <strong>은백색 액체 나트륨(\(\text{Na}\)) 석출</strong></td>
+        </tr>
+        <tr>
+          <td><strong>\((+)\)극 반응 (산화 · 전자 잃음)</strong></td>
+          <td>\(2\text{H}_2\text{O}(l) \longrightarrow \text{O}_2(g)\uparrow + 4\text{H}^+(aq) + 4e^-\)<br>→ <strong>산소(\(\text{O}_2\)) 기체 발생</strong> (부피비 <strong>1</strong>, 꺼져가는 향불 재점화)</td>
+          <td>\(2\text{Cl}^-(l) \longrightarrow \text{Cl}_2(g)\uparrow + 2e^-\)<br>→ <strong>황록색 염소(\(\text{Cl}_2\)) 기체 발생</strong></td>
+        </tr>
+        <tr>
+          <td><strong>전체 반응식</strong></td>
+          <td>\(2\text{H}_2\text{O}(l) \xrightarrow{\text{전기 분해}} 2\text{H}_2(g) + \text{O}_2(g)\)</td>
+          <td>\(2\text{NaCl}(l) \xrightarrow{\text{전기 분해}} 2\text{Na}(l) + \text{Cl}_2(g)\)</td>
+        </tr>
+        <tr>
+          <td><strong>공통 결론</strong></td>
+          <td colspan="2">공유 결합(\(\text{H}_2\text{O}\))이든 이온 결합(\(\text{NaCl}\))이든 <strong>전자의 이동만으로 결합이 끊어진다</strong> → <strong>모든 화학 결합의 본질은 원자핵(\(+\))과 전자(\(-\))가 관여하는 전기적(정전기적) 인력!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>이온 결합: 형성 원리, 에너지 곡선, 격자 에너지와 성질</h2>
+
+    <p>
+      <strong>이온 결합(Ionic Bond)</strong>은 전자를 잃기 쉬운 금속 원자의 <strong>양이온</strong>과 전자를 얻기 쉬운 비금속 원자의 <strong>음이온</strong> 사이에 작용하는 강한 정전기적 인력에 의한 결합입니다.
+      멀리 떨어져 있던 기체 상태의 \(\text{Na}^+\)와 \(\text{Cl}^-\)가 서로 다가오면 두 가지 에너지가 경쟁합니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵간 거리(\(r\))에 따른 이온 결합 에너지 곡선과 결합 길이(\(r_0\))</strong>
+      <ol>
+        <li><strong>정전기적 인력에 의한 에너지(\(E_{\text{인력}} &lt; 0\))</strong>: 양이온과 음이온이 가까워질수록 인력이 강해져 퍼텐셜 에너지가 낮아진다(\(E \propto -\frac{|q_+ q_-|}{r}\)).</li>
+        <li><strong>전자구름 겹침에 의한 반발 에너지(\(E_{\text{반발}} &gt; 0\))</strong>: 두 이온이 너무 가까워지면 각 이온의 전자껍질과 원자핵끼리 강하게 반발해 에너지가 수직으로 치솟는다.</li>
+        <li><strong>최적 결합 거리(\(r_0\))</strong>: 전체 에너지 \(E_{\text{전체}} = E_{\text{인력}} + E_{\text{반발}}\)가 <strong>최솟값(가장 안정한 바닥)</strong>을 이루는 거리 \(r_0 = r_+ + r_-\)에서 이온 결합이 형성된다! 이때의 에너지 깊이가 이온 결합의 세기를 나타낸다.</li>
+      </ol>
+    </div>
+
+    <div class="formula-box">
+      <strong>이온 결합의 세기(격자 에너지)와 녹는점 비교 법칙 (쿨롱의 법칙)</strong>
+      $$ F \propto \frac{|q_+ \cdot q_-|}{r^2}, \qquad E_{\text{격자}} \propto \frac{|q_+ \cdot q_-|}{r_+ + r_-} $$
+      <ul>
+        <li><strong>1순위 · 이온의 전하량 곱(\(|q_+ \cdot q_-|\))</strong>: 전하량의 곱이 클수록 정전기적 인력이 기하급수적으로 강해져 녹는점이 압도적으로 높다!
+          <ul>
+            <li>예: \(\text{NaF}\) (\(|+1 \times -1| = 1\), 녹는점 \(993\,^\circ\text{C}\)) &nbsp; \(\ll\) &nbsp; \(\text{MgO}\) (\(|+2 \times -2| = 4\), 녹는점 \(2852\,^\circ\text{C}\)) — 두 물질의 이온 간 거리는 거의 비슷(\(231\text{ pm}\) vs \(210\text{ pm}\))하지만 전하량 곱이 \(4\)배라 녹는점이 약 \(3\)배 가까이 높다!</li>
+          </ul>
+        </li>
+        <li><strong>2순위 · 이온 간 거리(\(r_0 = r_+ + r_-\))</strong>: 전하량 곱이 같을 때는 <strong>이온 반지름의 합이 작을수록</strong> 인력이 강해 녹는점이 높다!
+          <ul>
+            <li>예: \(r(\text{F}^-) &lt; r(\text{Cl}^-) &lt; r(\text{Br}^-) &lt; r(\text{I}^-)\) \(\implies\) 녹는점 순서: \(\mathbf{\text{NaF}(993\,^\circ\text{C}) &gt; \text{NaCl}(801\,^\circ\text{C}) &gt; \text{NaBr}(747\,^\circ\text{C}) &gt; \text{NaI}(661\,^\circ\text{C})}\).</li>
+            <li>예: \(r(\text{Mg}^{2+}) &lt; r(\text{Ca}^{2+}) &lt; r(\text{Ba}^{2+})\) \(\implies\) 녹는점 순서: \(\mathbf{\text{MgO}(2852\,^\circ\text{C}) &gt; \text{CaO}(2572\,^\circ\text{C}) &gt; \text{BaO}(1923\,^\circ\text{C})}\).</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h3>이온 결합 물질의 4대 고유 성질</h3>
+    <ul>
+      <li><strong>독립된 분자가 아닌 3차원 이온 결정</strong>: \(\text{NaCl}\)은 \(\text{Na}^+\) 1개와 \(\text{Cl}^-\) 1개가 짝지은 분자가 아니라, 수많은 양이온과 음이온이 3차원으로 교대 배열된 거대 결정이며 <strong>가장 간단한 정수비(실험식)</strong>로 표기합니다.</li>
+      <li><strong>높은 녹는점과 끓는점</strong>: 정전기적 인력이 사방으로 강하게 작용하므로 상온에서 대부분 고체 결정입니다.</li>
+      <li><strong>상태에 따른 전기 전도성 (핵심 판별 기준!)</strong>: <strong>고체 상태</strong>에서는 양이온과 음이온이 격자에 단단히 묶여 이동할 수 없으므로 <strong>전류가 흐르지 않지만</strong>, 가열해 녹인 <strong>액체(용융액)</strong>나 물에 녹인 <strong>수용액(전해질)</strong>에서는 이온이 자유롭게 이동해 각 반대 극으로 끌려가므로 <strong>전류가 잘 흐릅니다</strong>.</li>
+      <li><strong>외력에 의한 부서짐(취성, Brittleness)</strong>: 결정에 외부 힘을 가해 이온층이 한 칸만 밀려도 <strong>같은 전하를 띤 이온끼리(\(+\)와 \(+\), \(-\)와 \(-\)) 마주 보게 되어 강한 척력</strong>이 발생하므로 결정이 쪼개지거나 쉽게 부서집니다.</li>
+    </ul>
+
+    <h2>공유 결합: 형성 원리, 다중 결합과 결합 길이·에너지</h2>
+
+    <p>
+      <strong>공유 결합(Covalent Bond)</strong>은 비금속 원자들이 전자를 주고받는 대신, 서로의 원자가 전자를 내놓아 <strong>전자쌍(공유 전자쌍)을 공동으로 소유</strong>함으로써 두 원자핵이 그 전자쌍을 동시에 끌어당겨 형성되는 결합입니다.
+      가장 단순한 수소 분자(\(\text{H}_2\)) 역시 두 \(\text{H}\) 원자가 다가오며 핵-전자 인력과 핵-핵/전자-전자 반발력이 균형을 이루는 지점에서 에너지가 최소가 됩니다(\(\text{H}-\text{H}\) 결합 길이 \(= 74\text{ pm}\), 결합 에너지 \(= 436\text{ kJ/mol}\)).
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>공유 결합의 차수(단일 · 이중 · 삼중 결합)에 따른 결합 길이와 결합 에너지 비교 (탄소-탄소 기준)</caption>
+      <thead>
+        <tr>
+          <th>결합 종류</th>
+          <th>공유 전자쌍 수 (공유 전자 수)</th>
+          <th>구조 표기</th>
+          <th>대표 분자</th>
+          <th>\(\text{C}-\text{C}\) 평균 결합 길이(\(\text{pm}\))</th>
+          <th>평균 결합 에너지(\(\text{kJ/mol}\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>단일 결합</strong></td>
+          <td>1쌍 (2개)</td>
+          <td>\(\text{C}-\text{C}\)</td>
+          <td>\(\text{H}_2,\; \text{Cl}_2,\; \text{CH}_4,\; \text{C}_2\text{H}_6\)</td>
+          <td>\(154\text{ pm}\) (가장 김)</td>
+          <td>\(347\text{ kJ/mol}\) (가장 약함)</td>
+        </tr>
+        <tr>
+          <td><strong>이중 결합</strong></td>
+          <td>2쌍 (4개)</td>
+          <td>\(\text{C}=\text{C}\)</td>
+          <td>\(\text{O}_2,\; \text{CO}_2,\; \text{C}_2\text{H}_4\)</td>
+          <td>\(134\text{ pm}\)</td>
+          <td>\(614\text{ kJ/mol}\)</td>
+        </tr>
+        <tr>
+          <td><strong>삼중 결합</strong></td>
+          <td>3쌍 (6개)</td>
+          <td>\(\text{C}\equiv\text{C}\)</td>
+          <td>\(\text{N}_2,\; \text{HCN},\; \text{C}_2\text{H}_2\)</td>
+          <td>\(120\text{ pm}\) (가장 짧음!)</td>
+          <td>\(839\text{ kJ/mol}\) (가장 강함!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>치명적 오개념 경보 · 공유 결합 물질은 모두 녹는점이 낮고 전기가 안 통한다? → X 예외 주의!</strong>
+      <ul>
+        <li><strong>분자 결정</strong>(\(\text{H}_2\text{O},\; \text{CO}_2,\; \text{I}_2,\; \text{CH}_4\)): 분자 <em>내부</em>의 공유 결합은 매우 강하지만, 고체·액체를 녹이거나 끓일 때 끊어지는 것은 분자 <em>사이</em>의 약한 분자 간 인력이므로 녹는점·끓는점이 낮습니다.</li>
+        <li><strong>공유(원자) 결정</strong>(다이아몬드 \(\text{C}\), 흑연 \(\text{C}\), 석영 \(\text{SiO}_2\)): 독립된 분자가 아니라 수많은 원자가 거대한 그물망처럼 모두 <strong>직접 공유 결합</strong>으로 연결되어 있어 녹는점이 \(1700 \sim 3500\,^\circ\text{C}\) 이상으로 극도로 높습니다!</li>
+        <li><strong>전기 전도성 예외 2종</strong>: 대부분의 공유 결합 물질은 고체·액체·수용액에서 전기가 통하지 않지만, ① <strong>흑연(그래핀)</strong>은 탄소 원자가 3개씩만 평면 결합하고 남은 1개의 전자가 층을 따라 자유롭게 이동해 <strong>고체 상태에서 전류가 흐르며</strong>, ② <strong>\(\text{HCl},\; \text{HNO}_3,\; \text{NH}_3\)</strong> 등은 순수 액체 상태에서는 부도체이지만 <strong>물에 녹으면 이온화</strong>되어 수용액에서 전류가 흐릅니다!</li>
+      </ul>
+    </div>
+
+    <h2>금속 결합: 자유 전자 바다 모형과 금속의 성질</h2>
+
+    <p>
+      금속 원자들은 이온화 에너지가 작아 원자가 전자를 쉽게 내놓습니다.
+      고체나 액체 금속에서는 금속 양이온들이 규칙적으로 배열된 격자 사이를, 각 원자가 내놓은 원자가 전자들이 특정 원자에 묶이지 않은 <strong>자유 전자(Free / Delocalized Electrons)</strong>의 '바다'처럼 자유롭게 돌아다니며 양이온들과 강한 정전기적 인력을 형성합니다. 이것이 <strong>금속 결합(Metallic Bond)</strong>입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>3대 화학 결합(이온 결합 · 공유 결합[분자/원자 결정] · 금속 결합) 종합 비교표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>이온 결합 결정</th>
+          <th>공유 결합 (분자 결정)</th>
+          <th>공유 결합 (공유/원자 결정)</th>
+          <th>금속 결합 결정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>구성 입자</strong></td>
+          <td>금속 양이온 + 비금속 음이온</td>
+          <td>중성 분자 (비금속 + 비금속)</td>
+          <td>비금속 원자 (그물망 연결)</td>
+          <td>금속 양이온 + 자유 전자</td>
+        </tr>
+        <tr>
+          <td><strong>녹는점·끓는점</strong></td>
+          <td>높음 (수백~\(2800\,^\circ\text{C}\))</td>
+          <td>매우 낮음 (기체·액체·승화성 고체)</td>
+          <td><strong>매우 높음</strong> (\(1700\,^\circ\text{C}\) 이상)</td>
+          <td>대체로 높음 (\(\text{Hg}\) 등 예외)</td>
+        </tr>
+        <tr>
+          <td><strong>고체 전기 전도성</strong></td>
+          <td><strong>없음 (X)</strong></td>
+          <td>없음 (X)</td>
+          <td>없음 (<strong>단, 흑연 O!</strong>)</td>
+          <td><strong>매우 큼 (O)</strong> — 자유 전자</td>
+        </tr>
+        <tr>
+          <td><strong>액체(용융) 전도성</strong></td>
+          <td><strong>있음 (O)</strong> — 이온 이동</td>
+          <td>없음 (X)</td>
+          <td>없음 (X)</td>
+          <td><strong>매우 큼 (O)</strong> — 자유 전자</td>
+        </tr>
+        <tr>
+          <td><strong>수용액 전도성</strong></td>
+          <td><strong>있음 (O)</strong> (물에 녹는 경우)</td>
+          <td>대부분 X (<strong>단, \(\text{HCl}\) 등 산·염기 O</strong>)</td>
+          <td>물에 안 녹음 (X)</td>
+          <td>물에 안 녹음 (일부는 물과 반응)</td>
+        </tr>
+        <tr>
+          <td><strong>외부 충격 반응</strong></td>
+          <td><strong>부서짐 (취성)</strong> — 동종 전하 반발</td>
+          <td>무르고 쉽게 부서짐</td>
+          <td>매우 단단함 (다이아몬드)</td>
+          <td><strong>연성(뽑힘)·전성(펴짐)</strong> — 자유 전자 이동</td>
+        </tr>
+        <tr>
+          <td><strong>대표 물질</strong></td>
+          <td>\(\text{NaCl},\; \text{MgO},\; \text{CaCl}_2\)</td>
+          <td>\(\text{H}_2\text{O},\; \text{CO}_2,\; \text{I}_2\), 설탕</td>
+          <td>다이아몬드, 흑연, \(\text{SiO}_2\)</td>
+          <td>\(\text{Cu},\; \text{Fe},\; \text{Al},\; \text{Au},\; \text{Na}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 355" width="700" height="355" role="img" aria-label="이온 결합, 공유 결합, 금속 결합의 미시적 모형 및 외력 반응 비교">
+        <defs>
+          <marker id="arr-b5-force" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#dc2626" />
+          </marker>
+          <marker id="arr-b5-elec" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2563eb" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="700" height="355" fill="#ffffff" />
+        <text x="350" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">3대 화학 결합 미시 모형 비교: 이온 결합 · 공유 결합 · 금속 결합</text>
+
+        <!-- Panel 1: Ionic Bond + Brittleness -->
+        <rect x="16" y="38" width="214" height="302" rx="8" fill="#fef2f2" fill-opacity="0.5" stroke="#fca5a5" stroke-width="1.3" />
+        <text x="123" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#991b1b">이온 결합 (예: NaCl)</text>
+        <text x="123" y="74" font-size="10.5" text-anchor="middle" fill="#7f1d1d">양이온(+) · 음이온(-) 3D 교대 격자</text>
+
+        <!-- Normal lattice (top) -->
+        <g transform="translate(56, 96)">
+          <!-- Row 1 -->
+          <circle cx="0" cy="0" r="13" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3" /><text x="0" y="4" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">+</text>
+          <circle cx="30" cy="0" r="16" fill="#fecaca" stroke="#dc2626" stroke-width="1.3" /><text x="30" y="4" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">−</text>
+          <circle cx="60" cy="0" r="13" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3" /><text x="60" y="4" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">+</text>
+          <circle cx="90" cy="0" r="16" fill="#fecaca" stroke="#dc2626" stroke-width="1.3" /><text x="90" y="4" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">−</text>
+          <!-- Row 2 -->
+          <circle cx="0" cy="30" r="16" fill="#fecaca" stroke="#dc2626" stroke-width="1.3" /><text x="0" y="34" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">−</text>
+          <circle cx="30" cy="30" r="13" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3" /><text x="30" y="34" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">+</text>
+          <circle cx="60" cy="30" r="16" fill="#fecaca" stroke="#dc2626" stroke-width="1.3" /><text x="60" y="34" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">−</text>
+          <circle cx="90" cy="30" r="13" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3" /><text x="90" y="34" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">+</text>
+        </g>
+
+        <!-- Hammer / Force arrow -->
+        <line x1="123" y1="146" x2="123" y2="174" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-b5-force)" />
+        <text x="165" y="164" font-size="10.5" font-weight="700" fill="#dc2626">외력 충격!</text>
+
+        <!-- Shifted lattice -> Repulsion & cleavage -->
+        <g transform="translate(56, 196)">
+          <!-- Left half stays, right half shifts down 1 slot -->
+          <circle cx="0" cy="0" r="12" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3" /><text x="0" y="4" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">+</text>
+          <circle cx="28" cy="0" r="14" fill="#fecaca" stroke="#dc2626" stroke-width="1.3" /><text x="28" y="4" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">−</text>
+          <circle cx="0" cy="28" r="14" fill="#fecaca" stroke="#dc2626" stroke-width="1.3" /><text x="0" y="32" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">−</text>
+          <circle cx="28" cy="28" r="12" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3" /><text x="28" y="32" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">+</text>
+          <!-- Cleavage crack -->
+          <line x1="48" y1="-12" x2="48" y2="68" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2" />
+          <text x="48" y="80" font-size="9.5" font-weight="700" text-anchor="middle" fill="#dc2626">반발 쪼개짐!</text>
+          <!-- Right half shifted down -->
+          <circle cx="68" cy="28" r="12" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3" /><text x="68" y="32" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">+</text>
+          <circle cx="96" cy="28" r="14" fill="#fecaca" stroke="#dc2626" stroke-width="1.3" /><text x="96" y="32" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">−</text>
+          <circle cx="68" cy="56" r="14" fill="#fecaca" stroke="#dc2626" stroke-width="1.3" /><text x="68" y="60" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">−</text>
+          <circle cx="96" cy="56" r="12" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3" /><text x="96" y="60" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">+</text>
+          <!-- Repulsion highlight between + and + -->
+          <text x="48" y="31" font-size="10" font-weight="700" text-anchor="middle" fill="#dc2626">↔</text>
+        </g>
+
+        <text x="123" y="302" font-size="10.5" text-anchor="middle" fill="#334155">· 같은 전하 대면 → <tspan font-weight="700" fill="#dc2626">부서짐(취성)</tspan></text>
+        <text x="123" y="318" font-size="10.5" text-anchor="middle" fill="#334155">· 고체 전류 X / 용융·수용액 O</text>
+        <text x="123" y="333" font-size="10.5" text-anchor="middle" fill="#334155">· 분자 X (화학식만 존재)</text>
+
+        <!-- Panel 2: Covalent Bond -->
+        <rect x="243" y="38" width="214" height="302" rx="8" fill="#eff6ff" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="350" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#1e40af">공유 결합 (예: H₂ · HCl)</text>
+        <text x="350" y="74" font-size="10.5" text-anchor="middle" fill="#1d4ed8">비금속 간 전자쌍 공유 → 독립 분자</text>
+
+        <!-- Nonpolar H2 -->
+        <text x="350" y="98" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">무극성 공유 결합 (H₂, Δχ = 0)</text>
+        <circle cx="322" cy="134" r="28" fill="#dbeafe" fill-opacity="0.6" stroke="#2563eb" stroke-width="1.4" />
+        <circle cx="378" cy="134" r="28" fill="#dbeafe" fill-opacity="0.6" stroke="#2563eb" stroke-width="1.4" />
+        <circle cx="315" cy="134" r="8" fill="#2563eb" /><text x="315" y="138" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">H</text>
+        <circle cx="385" cy="134" r="8" fill="#2563eb" /><text x="385" y="138" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">H</text>
+        <!-- Shared pair exactly centered -->
+        <circle cx="350" cy="128" r="3.8" fill="#dc2626" />
+        <circle cx="350" cy="140" r="3.8" fill="#dc2626" />
+        <text x="350" y="176" font-size="10" text-anchor="middle" fill="#475569">공유 전자쌍이 정중앙에 균등 분포</text>
+
+        <!-- Polar HCl -->
+        <text x="350" y="204" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">극성 공유 결합 (HCl, Δχ = 0.9)</text>
+        <!-- Distorted electron cloud leaning toward Cl -->
+        <ellipse cx="356" cy="240" rx="68" ry="28" fill="#e0e7ff" fill-opacity="0.65" stroke="#4f46e5" stroke-width="1.4" />
+        <circle cx="310" cy="240" r="9" fill="#3b82f6" /><text x="310" y="244" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">H</text>
+        <circle cx="386" cy="240" r="14" fill="#16a34a" /><text x="386" y="244" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">Cl</text>
+        <!-- Shared pair shifted toward Cl -->
+        <circle cx="358" cy="234" r="3.8" fill="#dc2626" />
+        <circle cx="358" cy="246" r="3.8" fill="#dc2626" />
+        <text x="302" y="218" font-size="12" font-weight="700" text-anchor="middle" fill="#2563eb">δ+</text>
+        <text x="394" y="218" font-size="12" font-weight="700" text-anchor="middle" fill="#dc2626">δ−</text>
+        <!-- Dipole arrow -->
+        <line x1="312" y1="278" x2="384" y2="278" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-b5-elec)" />
+        <line x1="318" y1="273" x2="318" y2="283" stroke="#2563eb" stroke-width="2" />
+        <text x="350" y="294" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">쌍극자 방향 (δ+ → δ−)</text>
+
+        <text x="350" y="314" font-size="10.5" text-anchor="middle" fill="#334155">· 분자 결정: 낮은 mp/bp, 부도체</text>
+        <text x="350" y="331" font-size="10.5" text-anchor="middle" fill="#334155">· 공유 결정(다이아몬드·SiO₂): 초고융점</text>
+
+        <!-- Panel 3: Metallic Bond + Malleability -->
+        <rect x="470" y="38" width="214" height="302" rx="8" fill="#ecfdf5" fill-opacity="0.55" stroke="#6ee7b7" stroke-width="1.3" />
+        <text x="577" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#065f46">금속 결합 (예: Cu · Fe)</text>
+        <text x="577" y="74" font-size="10.5" text-anchor="middle" fill="#047857">금속 양이온 + 자유 전자 바다 모형</text>
+
+        <!-- Electron sea box (before force) -->
+        <rect x="492" y="88" width="170" height="72" rx="8" fill="#d1fae5" stroke="#10b981" stroke-width="1.3" />
+        <g transform="translate(518, 108)">
+          <circle cx="0" cy="0" r="11" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="0" y="4" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="38" cy="0" r="11" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="38" y="4" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="76" cy="0" r="11" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="76" y="4" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="114" cy="0" r="11" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="114" y="4" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="0" cy="32" r="11" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="0" y="36" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="38" cy="32" r="11" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="38" y="36" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="76" cy="32" r="11" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="76" y="36" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="114" cy="32" r="11" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="114" y="36" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <!-- Free electrons scattered -->
+          <circle cx="19" cy="14" r="3.5" fill="#2563eb" /><circle cx="56" cy="18" r="3.5" fill="#2563eb" />
+          <circle cx="95" cy="12" r="3.5" fill="#2563eb" /><circle cx="22" cy="-12" r="3.5" fill="#2563eb" />
+          <circle cx="95" cy="40" r="3.5" fill="#2563eb" /><circle cx="58" cy="-10" r="3.5" fill="#2563eb" />
+        </g>
+
+        <!-- Force arrow for malleability -->
+        <line x1="577" y1="164" x2="577" y2="188" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-b5-elec)" />
+        <text x="625" y="180" font-size="10.5" font-weight="700" fill="#047857">외력 (망치질)</text>
+
+        <!-- Shifted layers still held by free electrons -->
+        <rect x="488" y="196" width="178" height="72" rx="8" fill="#d1fae5" stroke="#10b981" stroke-width="1.3" />
+        <g transform="translate(524, 214)">
+          <!-- Top layer shifted right -->
+          <circle cx="12" cy="0" r="10.5" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="12" y="4" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="48" cy="0" r="10.5" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="48" y="4" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="84" cy="0" r="10.5" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="84" y="4" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="120" cy="0" r="10.5" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="120" y="4" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <!-- Bottom layer -->
+          <circle cx="-6" cy="34" r="10.5" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="-6" y="38" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="30" cy="34" r="10.5" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="30" y="38" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="66" cy="34" r="10.5" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="66" y="38" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <circle cx="102" cy="34" r="10.5" fill="#fde68a" stroke="#d97706" stroke-width="1.3" /><text x="102" y="38" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">M⁺</text>
+          <!-- Free electrons cushioning everywhere -->
+          <circle cx="14" cy="18" r="3.5" fill="#2563eb" /><circle cx="48" cy="18" r="3.5" fill="#2563eb" />
+          <circle cx="84" cy="18" r="3.5" fill="#2563eb" /><circle cx="112" cy="18" r="3.5" fill="#2563eb" />
+          <circle cx="-12" cy="12" r="3.5" fill="#2563eb" /><circle cx="66" cy="-8" r="3.5" fill="#2563eb" />
+        </g>
+
+        <text x="577" y="286" font-size="10" font-weight="700" text-anchor="middle" fill="#065f46">자유 전자가 즉시 이동 → 결합 유지!</text>
+        <text x="577" y="303" font-size="10.5" text-anchor="middle" fill="#334155">· 얇게 펴짐(<tspan font-weight="700" fill="#047857">전성</tspan>) · 길게 뽑힘(<tspan font-weight="700" fill="#047857">연성</tspan>)</text>
+        <text x="577" y="319" font-size="10.5" text-anchor="middle" fill="#334155">· 고체·액체 모두 전기·열 전도성 O</text>
+        <text x="577" y="334" font-size="10.5" text-anchor="middle" fill="#334155">· 특유의 금속 광택</text>
+      </svg>
+      <div class="caption">이온 결합·공유 결합·금속 결합의 미시적 결합 구조와 거시적 성질 연결. 외력을 가할 때 이온 결정은 같은 전하 충돌로 부서지지만, 금속은 자유 전자 바다가 완충해 구부러지고 펴진다.</div>
+    </div>
+
+    <h2>전기 음성도와 쌍극자 모멘트(극성 vs 무극성 공유 결합)</h2>
+
+    <p>
+      서로 다른 두 비금속 원자가 공유 결합을 이루면, 공유 전자쌍은 두 원자 한가운데에 공평하게 놓이지 않고 전자를 더 세게 당기는 원자 쪽으로 치우칩니다.
+      이 '전자쌍 줄다리기 힘'을 수치화한 개념이 바로 라이너스 폴링(L. Pauling)이 제안한 <strong>전기 음성도(Electronegativity, \(\chi\))</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>전기 음성도(\(\chi\))의 정의, 핵심 서열 및 쌍극자 모멘트(\(\vec{\mu}\))</strong>
+      <ul>
+        <li><strong>정의</strong>: 공유 결합을 형성한 원자가 <strong>공유 전자쌍을 자신 쪽으로 끌어당기는 상대적 세기</strong>. 가장 센 플루오린(\(\text{F}\))을 <strong>\(4.0\)</strong>으로 정한 상댓값이며 <strong>단위가 없다</strong>. (18족 비활성 기체는 공유 결합을 거의 하지 않으므로 제외).</li>
+        <li><strong>주기적 경향</strong>: 같은 주기 오른쪽으로 증가, 같은 족 위로 증가 (원자 반지름이 작고 유효 핵전하가 클수록 공유 전자쌍을 강하게 당김).</li>
+        <li><strong>필수 암기 서열 (폴링 척도)</strong>:
+          $$ \mathbf{\text{F}(4.0) &gt; \text{O}(3.5) &gt; \text{N}(3.0) \approx \text{Cl}(3.0) &gt; \text{Br}(2.8) &gt; \text{C}(2.5) \approx \text{S}(2.5) &gt; \text{H}(2.1) &gt; \text{B}(2.0) &gt; \text{Na}(0.9)} $$
+        </li>
+        <li><strong>결합의 쌍극자 모멘트(\(\vec{\mu}\))</strong>: 크기 \(q\)의 부분 양전하(\(\delta^+\))와 부분 음전하(\(\delta^-\))가 거리 \(r\)만큼 떨어져 있을 때 결합의 극성 세기를 나타내는 <strong>벡터량</strong>이다. 방향은 화학 관례상 <strong>\(\delta^+ \longrightarrow \delta^-\)</strong> (화살표 꼬리에 \(+\) 표시: \(\overset{+}{\longrightarrow}\))로 그린다.
+          $$ \mu = q \cdot r \qquad (\text{단위: 드바이 D},\; 1\text{ D} \approx 3.336 \times 10^{-30}\text{ C}\cdot\text{m}) $$
+        </li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>두 원자의 전기 음성도 차이(\(\Delta\chi = |\chi_A - \chi_B|\))에 따른 화학 결합의 연속적 스펙트럼</caption>
+      <thead>
+        <tr>
+          <th>결합 유형</th>
+          <th>전기 음성도 차이 (\(\Delta\chi\))</th>
+          <th>전자 분포와 전하</th>
+          <th>쌍극자 모멘트</th>
+          <th>대표 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>무극성 공유 결합</strong></td>
+          <td>\(\Delta\chi = 0\) (같은 원자)</td>
+          <td>공유 전자쌍이 정중앙에 균등 분포</td>
+          <td>\(\mu = 0\)</td>
+          <td>\(\text{H}_2,\; \text{O}_2,\; \text{N}_2,\; \text{F}_2,\; \text{Cl}_2\)</td>
+        </tr>
+        <tr>
+          <td><strong>극성 공유 결합</strong></td>
+          <td>\(0 &lt; \Delta\chi \lesssim 1.7\) (서로 다른 비금속)</td>
+          <td>\(\chi\) 큰 원자 쪽으로 치우침(\(\delta^-\)), 작은 쪽(\(\delta^+\))</td>
+          <td>\(\mu &gt; 0\) (\(\Delta\chi\) 클수록 큼)</td>
+          <td>\(\text{HCl}(0.9),\; \text{H}_2\text{O}(1.4),\; \text{HF}(1.9\text{, 비금속 예외!})\)</td>
+        </tr>
+        <tr>
+          <td><strong>이온 결합</strong></td>
+          <td>\(\Delta\chi \gtrsim 1.7\) (금속 + 비금속)</td>
+          <td>전자가 사실상 완전히 이동해 정수 전하(\(+,\; -\)) 형성</td>
+          <td>완전 이온 전하 분리</td>
+          <td>\(\text{NaCl}(2.1),\; \text{MgO}(2.3),\; \text{NaF}(3.1)\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 전기 전도성·녹는점 데이터로 결합 종류 판별 &amp; 결합 극성 비교</strong>
+      <p>상온(\(25\,^\circ\text{C}\)) 고체 물질 \(\text{A} \sim \text{D}\)의 성질이 다음과 같다.<br>
+      · \(\text{A}\): 녹는점 \(801\,^\circ\text{C}\), 고체 전도성 X, 액체 전도성 O, 물에 잘 녹아 수용액 전도성 O<br>
+      · \(\text{B}\): 녹는점 \(1085\,^\circ\text{C}\), 고체 전도성 O, 액체 전도성 O, 망치로 두드리면 얇게 펴짐<br>
+      · \(\text{C}\): 녹는점 \(114\,^\circ\text{C}\), 고체·액체 전도성 X, 헥세인에 잘 녹음<br>
+      · \(\text{D}\): 녹는점 \(3550\,^\circ\text{C}\), 고체·액체 전도성 X, 물과 헥세인에 모두 녹지 않음<br>
+      (1) \(\text{A} \sim \text{D}\)의 화학 결합(결정) 종류를 각각 판정하고, (2) \(\text{H}-\text{F},\; \text{H}-\text{Cl},\; \text{H}-\text{O}\) 결합의 극성 크기를 비교하시오.</p>
+      <ol>
+        <li><strong>(1) 결정 종류 판정</strong>:
+          <ul>
+            <li><strong>\(\text{A}\) = 이온 결정</strong> (고체 X, 액체·수용액 O — 대표 예: \(\text{NaCl}\)).</li>
+            <li><strong>\(\text{B}\) = 금속 결정</strong> (고체·액체 모두 전도성 O + 전성 보유 — 대표 예: \(\text{Cu}\)).</li>
+            <li><strong>\(\text{C}\) = 분자 결정</strong> (낮은 녹는점, 전도성 X, 무극성 용매 용해 — 대표 예: \(\text{I}_2\)).</li>
+            <li><strong>\(\text{D}\) = 공유(원자) 결정</strong> (초고융점, 고체·액체 전도성 X — 대표 예: 다이아몬드 \(\text{C}\)).</li>
+          </ul>
+        </li>
+        <li><strong>(2) 결합 극성 크기 비교</strong>: \(\Delta\chi\)를 계산하면
+          <ul>
+            <li>\(\text{H}-\text{F}\): \(|4.0 - 2.1| = \mathbf{1.9}\)</li>
+            <li>\(\text{H}-\text{O}\): \(|3.5 - 2.1| = \mathbf{1.4}\)</li>
+            <li>\(\text{H}-\text{Cl}\): \(|3.0 - 2.1| = \mathbf{0.9}\)</li>
+          </ul>
+          따라서 결합의 극성은 <strong>\(\text{H}-\text{F} &gt; \text{H}-\text{O} &gt; \text{H}-\text{Cl}\)</strong> 순이며, 모두 수소가 부분 양전하(\(\delta^+\))를 띤다!
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 전기 분해의 논리, 이온 격자 에너지 우선순위, 공유 결합·전기 음성도 스펙트럼 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "소금(\(\text{NaCl}\)) 덩어리에 건전지와 꼬마전구를 대면 불이 전혀 안 켜지는데, 소금을 물에 녹이거나 \(801\,^\circ\text{C}\)로 녹이면 불이 환하게 켜집니다. 고체 소금 속에는 이온이 없는 걸까요?" ② "똑같이 소금과 구리 조각을 망치로 내리치면 소금은 산산조각 나고 구리는 납작하게 펴집니다. 내부에서 무슨 차이가 벌어졌을까요?" ③ "공유 결합은 '전자를 공평하게 나눠 쓰는 결합'이라고 배웠는데, \(\text{HCl}\)에서 수소와 염소는 정말 50:50으로 공평하게 나누고 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"고체 \(\text{NaCl}\)에는 이온이 없다(물에 녹아야 이온이 생긴다)"</em> → 고체 \(\text{NaCl}\)도 이미 \(\text{Na}^+\)와 \(\text{Cl}^-\) 이온으로 이루어져 있으며, 단지 강한 인력으로 <strong>제자리에 묶여 이동하지 못할 뿐</strong>임을 강조합니다! (전류가 흐르려면 ① 전하를 띤 입자가 있고 ② <strong>자유롭게 이동 가능</strong>해야 한다는 2조건 체크!). ② <em>"이온 결합과 공유 결합은 \(\Delta\chi = 1.7\) 칼선으로 딱 끊어진 별개 세계다"</em> → \(\text{HF}\)는 \(\Delta\chi = 1.9\)이지만 비금속 간 극성 공유 결합 분자이고, 이온 결합 물질에도 일정 부분 공유 결합성이 섞여 있음을 <strong>연속적 스펙트럼</strong>으로 설명합니다. ③ <em>"물이 끓을 때 \(\text{O}-\text{H}\) 공유 결합이 끊어져서 수소와 산소 기체가 된다"</em> → 물이 끓어 수증기가 될 때 끊어지는 것은 분자 <em>사이</em>의 인력(물리 변화), \(\text{O}-\text{H}\) 공유 결합이 끊어져 \(\text{H}_2,\; \text{O}_2\)가 되는 것은 <strong>전기 분해(화학 변화)</strong>임을 정면 대조해 주세요!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 물의 전기 분해 시범(호프만 장치 또는 간이 주사기 전기 분해 장치 + \(\text{Na}_2\text{SO}_4\) 수용액 + BTB 지시약 몇 방울!)을 보여 주면, \((-)\)극에서는 수소 기체가 2배 부피로 모이며 \(\text{OH}^-\) 때문에 <strong>파란색</strong>으로, \((+)\)극에서는 산소 기체가 1배 부피로 모이며 \(\text{H}^+\) 때문에 <strong>노란색</strong>으로 변하는 드라마틱한 장면이 펼쳐집니다! 이온 결합 녹는점 판서는 <strong><code>1단계: 전하량 곱(|q+q-|) 먼저! → 2단계: 같으면 거리(r+ + r-) 작을수록 UP!</code></strong> 2줄 알고리즘으로 고정하세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 통합과학1 <a href="../integrated1/universe.html">이온·공유 결합 기초</a>를 에너지 곡선·격자 에너지·전기 음성도 정량 척도로 심화한 장입니다. 여기서 배운 '결합의 쌍극자 모멘트(\(\delta^+ \to \delta^-\))'가 그대로 5장의 <strong>분자 전체의 극성(벡터 합)</strong> 판정의 재료가 되며, 후속 대단원 <strong>산화·환원(산화수 배정 규칙: 전기 음성도가 큰 원자가 공유 전자쌍을 다 가져간다고 가정!)</strong>으로 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신에서 가장 변별력이 높은 문항은 ① 4종 결정(이온·분자·공유·금속)의 전기 전도성·녹는점 표 해석(특히 <strong>흑연</strong>과 <strong>\(\text{HCl}\) 수용액</strong> 예외 함정!), ② \(\text{NaF, MgO, NaCl, CaO}\) 등 4종 이온 결정의 녹는점 순서 배열, ③ \(\text{H}-\text{O}\) vs \(\text{O}-\text{F}\)에서 산소의 부분 전하 부호 반전(\(\text{H}^{\delta+}-\text{O}^{\delta-}\) vs \(\text{O}^{\delta+}-\text{F}^{\delta-}\))입니다. 특히 ③번처럼 <strong>산소도 플루오린(\(\text{F}\)) 앞에서는 부분 양전하(\(\delta^+\))</strong>를 띤다는 사례는 학생들의 사고력을 깨우는 최고의 퀴즈입니다!</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 05. 분자의 구조와 성질 -->
+    <!-- ===================================================================== -->
+    <h1>분자의 구조와 성질</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 개념 점검 · 4장 공유 결합과 전기 음성도</span>
+      <ul>
+        <li><strong>공유 결합과 옥텟 규칙</strong>: 비금속 원자들이 전자쌍을 공유해 18족 비활성 기체와 같은 최외곽 전자 배치(\(\text{H}\)는 2개, 2주기 원소는 8개)를 이루려 한다.</li>
+        <li><strong>결합의 쌍극자 모멘트(\(\vec{\mu}\))</strong>: 전기 음성도가 다른 두 원자 사이의 공유 결합은 \(\delta^+ \to \delta^-\) 방향의 벡터량을 가진다.</li>
+      </ul>
+    </div>
+
+    <p>
+      이산화 탄소(\(\text{CO}_2\))와 물(\(\text{H}_2\text{O}\))은 둘 다 중심 원자 1개에 주변 원자 2개가 결합한 3원자 분자이고, \(\text{C}=\text{O}\) 결합과 \(\text{O}-\text{H}\) 결합 모두 뚜렷한 극성 공유 결합입니다.
+      그런데 왜 이산화 탄소는 상온에서 기체이고 물에 잘 녹지 않는 <strong>무극성 분자</strong>인 반면, 물은 \(100\,^\circ\text{C}\)까지 액체이며 소금을 녹이는 강력한 <strong>극성 분자</strong>일까요?
+      비밀은 평면 종이 위의 분자식이 아니라, <strong>전자쌍들이 3차원 공간에서 만들어 내는 입체 구조(기하학)</strong>에 숨어 있습니다!
+    </p>
+
+    <h2>루이스 전자점식, 구조식과 옥텟 규칙</h2>
+
+    <p>
+      분자의 3차원 모양을 예측하기 위한 첫걸음은 분자 속에 <strong>공유 전자쌍</strong>과 <strong>비공유 전자쌍(고립 전자쌍, lone pair)</strong>이 각각 몇 쌍 배치되어 있는지 정확히 그리는 것입니다.
+      원소 기호 주위에 원자가 전자만 점으로 나타낸 그림을 <strong>루이스 전자점식</strong>이라 하며, 여기서 공유 전자쌍 1쌍을 결합선(\(-\), \(=\), \(\equiv\))으로 바꾸어 표현한 것을 <strong>루이스 구조식</strong>이라 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>다원자 분자 루이스 구조식 작성 5단계 알고리즘</strong>
+      <ol>
+        <li><strong>원자가 전자 총합 계산</strong>: 분자를 이루는 모든 원자의 원자가 전자 수를 더한다. (다원자 음이온은 전하 절댓값만큼 더하고, 양이온은 뺀다!)</li>
+        <li><strong>중심 원자 선정</strong>: 보통 수소는 항상 바깥(끝)에 놓이며, 나머지 중 <strong>전기 음성도가 가장 작은 원자</strong>(탄소 \(\text{C}\)가 있으면 최우선)를 중앙에 배치한다.</li>
+        <li><strong>기본 골격 연결</strong>: 중심 원자와 모든 주변 원자를 단일 결합(전자 2개씩)으로 잇는다.</li>
+        <li><strong>주변 원자 옥텟 완성 → 잔여 전자 중심 배치</strong>: 남은 전자로 주변 원자의 옥텟(\(\text{H}\)는 2개)을 먼저 채운 뒤, 그래도 남는 전자는 중심 원자의 <strong>비공유 전자쌍</strong>으로 놓는다.</li>
+        <li><strong>다중 결합 형성 점검</strong>: 중심 원자가 아직 옥텟(8개)에 미달하면, 주변 원자의 비공유 전자쌍을 끌어와 <strong>이중 결합(\(=\)) 또는 삼중 결합(\(\equiv\))</strong>을 만든다!</li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>2주기 주요 비금속 및 수소 원자의 기본 결합 패턴과 옥텟 규칙 예외</caption>
+      <thead>
+        <tr>
+          <th>원소 (족)</th>
+          <th>원자가 전자 수</th>
+          <th>중성 분자 내 기본 공유 전자쌍 수</th>
+          <th>기본 비공유 전자쌍 수</th>
+          <th>대표 분자 및 옥텟 충족 여부</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(\text{H}\) (1족)</strong></td>
+          <td>1</td>
+          <td>1 (항상 단일 결합만!)</td>
+          <td>0</td>
+          <td>\(\text{H}_2,\; \text{HCl},\; \text{H}_2\text{O}\) (전자 2개 · He 배치)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{Be}\) (2족) · \(\text{B}\) (13족)</strong></td>
+          <td>2 · 3</td>
+          <td>2 · 3</td>
+          <td>0 · 0</td>
+          <td>\(\text{BeF}_2\)(4개), \(\text{BF}_3\)(6개) — <strong>옥텟 규칙 예외(전자 부족)!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{C}\) (14족)</strong></td>
+          <td>4</td>
+          <td><strong>4</strong> (단일4 / 이중1+단일2 / 이중2 / 삼중1+단일1)</td>
+          <td><strong>0</strong></td>
+          <td>\(\text{CH}_4,\; \text{HCHO},\; \text{CO}_2,\; \text{HCN}\) (옥텟 충족)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{N}\) (15족)</strong></td>
+          <td>5</td>
+          <td><strong>3</strong> (단일3 / 이중1+단일1 / 삼중1)</td>
+          <td><strong>1</strong></td>
+          <td>\(\text{NH}_3,\; \text{NF}_3,\; \text{N}_2,\; \text{HCN}\) (옥텟 충족)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{O}\) (16족)</strong></td>
+          <td>6</td>
+          <td><strong>2</strong> (단일2 / 이중1)</td>
+          <td><strong>2</strong></td>
+          <td>\(\text{H}_2\text{O},\; \text{OF}_2,\; \text{O}_2,\; \text{CO}_2\) (옥텟 충족)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{F},\; \text{Cl}\) (17족)</strong></td>
+          <td>7</td>
+          <td><strong>1</strong> (항상 단일 결합!)</td>
+          <td><strong>3</strong></td>
+          <td>\(\text{F}_2,\; \text{HF},\; \text{CF}_4,\; \text{BF}_3\) (옥텟 충족)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <em>심화(대학 일반화학 연계)</em>: 2주기 원소는 \(2s,\; 2p\) 오비탈(최대 8전자)만 쓰므로 절대 8개를 초과할 수 없지만, 3주기 이상 비금속(\(\text{P},\; \text{S}\) 등)은 \(\text{PCl}_5\)(10전자), \(\text{SF}_6\)(12전자)처럼 <strong>확장 옥텟</strong>을 형성할 수 있습니다.
+    </p>
+
+    <h2>전자쌍 반발 이론(VSEPR)과 분자의 입체 구조</h2>
+
+    <p>
+      루이스 구조식은 평면에 그렸지만 실제 분자는 3차원 공간에 존재합니다.
+      <strong>전자쌍 반발 이론(VSEPR: Valence Shell Electron Pair Repulsion)</strong>의 원리는 놀라울 정도로 직관적입니다:
+      <strong>중심 원자 주위의 모든 전자쌍(공유·비공유)은 음전하를 띠므로 서로 정전기적으로 반발하여 가능한 한 가장 멀리 떨어져 배치된다!</strong>
+      이때 <strong>이중 결합이나 삼중 결합은 여러 쌍의 전자가 같은 두 원자핵 사이에 묶여 있으므로, 분자 모양을 정할 때는 '1개의 전자쌍 묶음(전자 영역, Steric Number = 1)'으로 취급</strong>합니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>전자쌍 간 반발력 크기 서열과 결합각 압축 원리</strong>
+      $$ (\text{비공유} - \text{비공유}) \;&gt;\; (\text{비공유} - \text{공유}) \;&gt;\; (\text{공유} - \text{공유}) $$
+      <p>따라서 중심 원자 주위의 총 전자 영역 수가 \(4\)개로 똑같은 정사면체 기본 배치라도, 비공유 전자쌍이 \(0 \to 1 \to 2\)개로 늘어날수록 남은 공유 결합 사이의 <strong>결합각이 점점 좁아진다</strong>!</p>
+      $$ \text{CH}_4 \;(109.5^\circ) \;&gt;\; \text{NH}_3 \;(107^\circ) \;&gt;\; \text{H}_2\text{O} \;(104.5^\circ) $$
+    </div>
+
+    <div class="proof-box">
+      <strong>미시적 이유 · 왜 비공유 전자쌍이 공유 전자쌍보다 더 세게 밀어내는가?</strong>
+      <p>
+        <strong>공유 전자쌍</strong>은 양쪽의 두 원자핵(\(+\))이 양끝에서 잡아당겨 묶어 두기 때문에 두 핵 사이에 가늘고 길게 갇혀 있는 형태를 띱니다.
+        반면 <strong>비공유 전자쌍</strong>은 오직 중심 원자핵 하나에만 속해 바깥쪽으로 구속이 없으므로, 중심 원자 가까이에서 <strong>옆으로 넓고 통통하게 퍼진 전자구름</strong>을 차지합니다.
+        그 결과 비공유 전자쌍은 인접한 결합 전자쌍들을 훨씬 강한 정전기적 척력으로 밀어내어 결합각을 \(109.5^\circ \to 107^\circ \to 104.5^\circ\)로 압축합니다!
+      </p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>VSEPR 5대 기본 분자 구조 · 결합각 · 평면/입체 여부 · 극성 완벽 비교표</caption>
+      <thead>
+        <tr>
+          <th>전자 영역 수<br>(공유+비공유)</th>
+          <th>전자쌍의 기본 배치</th>
+          <th>분자 구조<br>(원자핵 배치)</th>
+          <th>결합각</th>
+          <th>평면 / 입체</th>
+          <th>대표 분자 예시</th>
+          <th>동일 주변 원자 시<br>분자 극성</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>2</strong> (2 + 0)</td>
+          <td>직선형</td>
+          <td><strong>직선형</strong></td>
+          <td><strong>\(180^\circ\)</strong></td>
+          <td>평면 (일직선)</td>
+          <td>\(\text{BeF}_2,\; \text{CO}_2,\; \text{HCN},\; \text{C}_2\text{H}_2\)</td>
+          <td><strong>무극성</strong> (\(\text{HCN}\)은 비대칭 극성!)</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong> (3 + 0)</td>
+          <td>평면 삼각형</td>
+          <td><strong>평면 삼각형</strong></td>
+          <td><strong>\(120^\circ\)</strong></td>
+          <td>평면</td>
+          <td>\(\text{BF}_3,\; \text{BCl}_3,\; \text{HCHO},\; \text{COCl}_2\)</td>
+          <td><strong>무극성</strong> (\(\text{HCHO, COCl}_2\)는 극성!)</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong> (4 + 0)</td>
+          <td>정사면체형</td>
+          <td><strong>정사면체형</strong></td>
+          <td><strong>\(109.5^\circ\)</strong></td>
+          <td><strong>입체</strong></td>
+          <td>\(\text{CH}_4,\; \text{CF}_4,\; \text{CCl}_4,\; \text{CH}_3\text{Cl}\)</td>
+          <td><strong>무극성</strong> (\(\text{CH}_3\text{Cl}\)은 극성!)</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong> (3 + 1)</td>
+          <td>정사면체형</td>
+          <td><strong>삼각뿔형</strong></td>
+          <td><strong>\(107^\circ\)</strong></td>
+          <td><strong>입체</strong></td>
+          <td>\(\text{NH}_3,\; \text{NF}_3,\; \text{PCl}_3\)</td>
+          <td><strong>극성!</strong> (비대칭)</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong> (2 + 2)</td>
+          <td>정사면체형</td>
+          <td><strong>굽은형</strong></td>
+          <td><strong>\(104.5^\circ\)</strong></td>
+          <td><strong>평면!</strong> (주의!)</td>
+          <td>\(\text{H}_2\text{O},\; \text{OF}_2,\; \text{H}_2\text{S}\)</td>
+          <td><strong>극성!</strong> (비대칭)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>내신·기출 3대 단골 함정 경보 · '굽은형 = 평면', '이중 결합 반발', '다중 중심 원자 분자'</strong>
+      <ul>
+        <li><strong>함정 ① "물(\(\text{H}_2\text{O}\))은 전자쌍 배치가 정사면체이니 입체 분자다?" → X 거짓!</strong> 분자의 모양은 <strong>원자핵의 위치</strong>만으로 판정합니다. 원자 3개(\(\text{H}-\text{O}-\text{H}\))는 기하학적으로 <strong>세 점이 항상 하나의 평면을 결정</strong>하므로, <strong>굽은형(\(\text{H}_2\text{O},\; \text{OF}_2\))은 명백한 평면 분자</strong>입니다!</li>
+        <li><strong>함정 ② \(\text{HCHO}\)(폼알데하이드)의 미세 결합각 차이</strong>: 중심 탄소 주위에 단일 결합 2개(\(\text{C}-\text{H}\))와 이중 결합 1개(\(\text{C}=\text{O}\))가 놓인 평면 삼각형이지만, 전자 밀도가 높은 <strong>이중 결합이 단일 결합보다 반발력이 크므로</strong> \(\angle\text{HCO} \approx 122^\circ &gt; 120^\circ &gt; \angle\text{HCH} \approx 116^\circ\)가 됩니다!</li>
+        <li><strong>함정 ③ 중심 원자가 2개 이상인 분자</strong>:
+          <ul>
+            <li><strong>에텐(\(\text{C}_2\text{H}_4\))</strong>: 두 탄소 모두 평면 삼각형(\(\approx 120^\circ\))이며 이중 결합이 회전하지 못해 <strong>6개 원자 모두 동일 평면(평면 분자)</strong>!</li>
+            <li><strong>에타인(\(\text{C}_2\text{H}_2\))</strong>: 두 탄소 모두 직선형(\(180^\circ\)) → <strong>4개 원자 일직선(평면 분자)</strong>!</li>
+            <li><strong>과산화 수소(\(\text{H}_2\text{O}_2\))</strong>: 각 산소가 굽은형(\(\approx 104.5^\circ\))이지만 두 \(\text{O}-\text{H}\) 결합이 비공유 전자쌍 반발로 뒤틀려 있어 <strong>입체 분자(극성)</strong>!</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 390" width="700" height="390" role="img" aria-label="VSEPR 5대 기본 분자 입체 구조, 결합각, 비공유 전자쌍 로브 및 극성 판정 도식">
+        <defs>
+          <marker id="arr-v6-dip" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0, 7 2.5, 0 5" fill="#dc2626" />
+          </marker>
+          <marker id="arr-v6-net" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2563eb" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="700" height="390" fill="#ffffff" />
+        <text x="350" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">VSEPR 5대 기본 분자 구조 · 결합각 · 비공유 전자쌍(로브) 및 분자 극성(μ) 비교</text>
+
+        <!-- ===== TOP ROW: 3 SYMMETRIC NONPOLAR MOLECULES ===== -->
+        <!-- 1. Linear: CO2 (180°) -->
+        <rect x="16" y="38" width="214" height="162" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="123" y="57" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">직선형 · 180° (CO₂)</text>
+        <text x="123" y="72" font-size="10" text-anchor="middle" fill="#64748b">영역 2 (공유2 · 비공유0) · 평면</text>
+        <!-- Bonds (double) -->
+        <line x1="65" y1="111" x2="112" y2="111" stroke="#334155" stroke-width="2.2" />
+        <line x1="65" y1="119" x2="112" y2="119" stroke="#334155" stroke-width="2.2" />
+        <line x1="134" y1="111" x2="181" y2="111" stroke="#334155" stroke-width="2.2" />
+        <line x1="134" y1="119" x2="181" y2="119" stroke="#334155" stroke-width="2.2" />
+        <!-- Angle arc 180 -->
+        <path d="M 98 115 A 25 25 0 0 1 148 115" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2" />
+        <text x="123" y="88" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">180°</text>
+        <!-- Atoms -->
+        <circle cx="56" cy="115" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="1.2" /><text x="56" y="119" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">O</text>
+        <circle cx="123" cy="115" r="15" fill="#475569" stroke="#1e293b" stroke-width="1.2" /><text x="123" y="119" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">C</text>
+        <circle cx="190" cy="115" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="1.2" /><text x="190" y="119" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">O</text>
+        <!-- Opposite dipole arrows cancelling -->
+        <line x1="112" y1="142" x2="64" y2="142" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-v6-dip)" />
+        <line x1="134" y1="142" x2="182" y2="142" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-v6-dip)" />
+        <text x="123" y="160" font-size="10" text-anchor="middle" fill="#dc2626">← 쌍극자 완전 상쇄 →</text>
+        <rect x="46" y="170" width="154" height="22" rx="4" fill="#dcfce7" />
+        <text x="123" y="185" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">무극성 분자 (μ = 0)</text>
+
+        <!-- 2. Trigonal Planar: BF3 (120°) -->
+        <rect x="243" y="38" width="214" height="162" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="350" y="57" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">평면 삼각형 · 120° (BF₃)</text>
+        <text x="350" y="72" font-size="10" text-anchor="middle" fill="#64748b">영역 3 (공유3 · 비공유0) · 평면</text>
+        <!-- Bonds -->
+        <line x1="350" y1="126" x2="350" y2="90" stroke="#334155" stroke-width="2.4" />
+        <line x1="350" y1="126" x2="314" y2="148" stroke="#334155" stroke-width="2.4" />
+        <line x1="350" y1="126" x2="386" y2="148" stroke="#334155" stroke-width="2.4" />
+        <!-- Angle arc 120 -->
+        <path d="M 350 104 A 22 22 0 0 1 369 137" fill="none" stroke="#d97706" stroke-width="1.6" />
+        <text x="383" y="114" font-size="10.5" font-weight="700" fill="#b45309">120°</text>
+        <!-- Atoms -->
+        <circle cx="350" cy="126" r="14" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" /><text x="350" y="130" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">B</text>
+        <circle cx="350" cy="86" r="11" fill="#22c55e" stroke="#15803d" stroke-width="1.2" /><text x="350" y="90" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">F</text>
+        <circle cx="308" cy="151" r="11" fill="#22c55e" stroke="#15803d" stroke-width="1.2" /><text x="308" y="155" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">F</text>
+        <circle cx="392" cy="151" r="11" fill="#22c55e" stroke="#15803d" stroke-width="1.2" /><text x="392" y="155" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">F</text>
+        <rect x="273" y="170" width="154" height="22" rx="4" fill="#dcfce7" />
+        <text x="350" y="185" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">무극성 분자 (μ = 0)</text>
+
+        <!-- 3. Tetrahedral: CH4 (109.5°) -->
+        <rect x="470" y="38" width="214" height="162" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="577" y="57" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">정사면체형 · 109.5° (CH₄)</text>
+        <text x="577" y="72" font-size="10" text-anchor="middle" fill="#64748b">영역 4 (공유4 · 비공유0) · 입체</text>
+        <!-- Bonds: top, left-plane, wedge front-right, hash back-right -->
+        <line x1="577" y1="124" x2="577" y2="88" stroke="#334155" stroke-width="2.4" />
+        <line x1="577" y1="124" x2="536" y2="146" stroke="#334155" stroke-width="2.4" />
+        <!-- Wedge (coming out) -->
+        <polygon points="577,124 612,146 604,155" fill="#1e293b" />
+        <!-- Dashed (going back) -->
+        <line x1="577" y1="124" x2="620" y2="128" stroke="#64748b" stroke-width="2.4" stroke-dasharray="3,2.5" />
+        <!-- Angle arc 109.5 -->
+        <path d="M 577 104 A 20 20 0 0 0 559 133" fill="none" stroke="#d97706" stroke-width="1.6" />
+        <text x="541" y="110" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">109.5°</text>
+        <!-- Atoms -->
+        <circle cx="577" cy="124" r="14" fill="#475569" stroke="#1e293b" stroke-width="1.2" /><text x="577" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">C</text>
+        <circle cx="577" cy="86" r="10" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2" /><text x="577" y="90" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">H</text>
+        <circle cx="534" cy="147" r="10" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2" /><text x="534" y="151" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">H</text>
+        <circle cx="611" cy="153" r="10.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2" /><text x="611" y="157" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">H</text>
+        <circle cx="624" cy="128" r="9" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" /><text x="624" y="132" font-size="9" font-weight="700" text-anchor="middle" fill="#1e3a8a">H</text>
+        <rect x="500" y="170" width="154" height="22" rx="4" fill="#dcfce7" />
+        <text x="577" y="185" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">무극성 분자 (μ = 0)</text>
+
+        <!-- ===== BOTTOM ROW: 2 ASYMMETRIC POLAR MOLECULES + REPULSION BOX ===== -->
+        <!-- 4. Trigonal Pyramidal: NH3 (107°) -->
+        <rect x="16" y="212" width="214" height="164" rx="8" fill="#eff6ff" fill-opacity="0.5" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="123" y="231" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">삼각뿔형 · 107° (NH₃)</text>
+        <text x="123" y="246" font-size="10" text-anchor="middle" fill="#1d4ed8">영역 4 (공유3 · 비공유1) · 입체</text>
+        <!-- Lone pair lobe on top of N -->
+        <path d="M 123 294 C 102 260, 144 260, 123 294 Z" fill="#fde68a" fill-opacity="0.8" stroke="#d97706" stroke-width="1.3" />
+        <circle cx="118" cy="272" r="2.7" fill="#b45309" />
+        <circle cx="128" cy="272" r="2.7" fill="#b45309" />
+        <text x="167" y="274" font-size="9.5" font-weight="700" fill="#b45309">비공유 1쌍</text>
+        <!-- Bonds down -->
+        <line x1="123" y1="302" x2="84" y2="326" stroke="#334155" stroke-width="2.4" />
+        <polygon points="123,302 156,331 148,337" fill="#1e293b" />
+        <line x1="123" y1="302" x2="165" y2="314" stroke="#64748b" stroke-width="2.2" stroke-dasharray="3,2" />
+        <!-- Angle arc 107 -->
+        <path d="M 103 314 A 22 22 0 0 0 140 318" fill="none" stroke="#dc2626" stroke-width="1.6" />
+        <text x="121" y="337" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">107°</text>
+        <!-- Atoms -->
+        <circle cx="123" cy="302" r="14" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2" /><text x="123" y="306" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">N</text>
+        <circle cx="80" cy="328" r="9.5" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.2" /><text x="80" y="332" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff">H</text>
+        <circle cx="155" cy="336" r="10" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2" /><text x="155" y="340" font-size="9" font-weight="700" text-anchor="middle" fill="#ffffff">H</text>
+        <circle cx="169" cy="314" r="8.5" fill="#93c5fd" stroke="#2563eb" stroke-width="1.2" /><text x="169" y="318" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">H</text>
+        <!-- Net dipole arrow up -->
+        <line x1="48" y1="322" x2="48" y2="278" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-v6-net)" />
+        <text x="48" y="336" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">알짜 μ↑</text>
+        <rect x="46" y="348" width="154" height="22" rx="4" fill="#fee2e2" />
+        <text x="123" y="363" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">극성 분자 (μ ≠ 0)</text>
+
+        <!-- 5. Bent: H2O (104.5°) -->
+        <rect x="243" y="212" width="214" height="164" rx="8" fill="#eff6ff" fill-opacity="0.5" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="350" y="231" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">굽은형 · 104.5° (H₂O)</text>
+        <text x="350" y="246" font-size="10" text-anchor="middle" fill="#1d4ed8">영역 4 (공유2 · 비공유2) · 평면!</text>
+        <!-- Two lone pair lobes on top-left & top-right of O -->
+        <path d="M 346 296 C 310 264, 336 250, 349 294 Z" fill="#fde68a" fill-opacity="0.82" stroke="#d97706" stroke-width="1.3" />
+        <path d="M 354 296 C 390 264, 364 250, 351 294 Z" fill="#fde68a" fill-opacity="0.82" stroke="#d97706" stroke-width="1.3" />
+        <circle cx="328" cy="270" r="2.5" fill="#b45309" /><circle cx="335" cy="264" r="2.5" fill="#b45309" />
+        <circle cx="372" cy="270" r="2.5" fill="#b45309" /><circle cx="365" cy="264" r="2.5" fill="#b45309" />
+        <text x="448" y="274" font-size="9.5" font-weight="700" text-anchor="end" fill="#b45309">비공유 2쌍</text>
+        <!-- Bonds down -->
+        <line x1="350" y1="302" x2="314" y2="332" stroke="#334155" stroke-width="2.5" />
+        <line x1="350" y1="302" x2="386" y2="332" stroke="#334155" stroke-width="2.5" />
+        <!-- Angle arc 104.5 -->
+        <path d="M 332 317 A 22 22 0 0 0 368 317" fill="none" stroke="#dc2626" stroke-width="1.7" />
+        <text x="350" y="338" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">104.5°</text>
+        <!-- Atoms -->
+        <circle cx="350" cy="302" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="1.2" /><text x="350" y="306" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">O</text>
+        <circle cx="310" cy="335" r="10" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2" /><text x="310" y="339" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">H</text>
+        <circle cx="390" cy="335" r="10" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2" /><text x="390" y="339" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">H</text>
+        <!-- Net dipole arrow up -->
+        <line x1="274" y1="322" x2="274" y2="278" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-v6-net)" />
+        <text x="274" y="336" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">알짜 μ↑</text>
+        <rect x="273" y="348" width="154" height="22" rx="4" fill="#fee2e2" />
+        <text x="350" y="363" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">극성 분자 (μ ≠ 0)</text>
+
+        <!-- 6. Summary Box: Repulsion Hierarchy & Vector Sum Rule -->
+        <rect x="470" y="212" width="214" height="164" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3" />
+        <text x="577" y="233" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">VSEPR 핵심 법칙 요약</text>
+        <line x1="484" y1="242" x2="670" y2="242" stroke="#fde68a" stroke-width="1.2" />
+        <text x="484" y="260" font-size="10.5" font-weight="700" fill="#78350f">① 전자쌍 반발력 크기</text>
+        <text x="488" y="276" font-size="10.2" fill="#92400e">(비공유-비공유) &gt; (비공유-공유)</text>
+        <text x="488" y="290" font-size="10.2" fill="#92400e">&gt; (공유-공유)</text>
+        <text x="484" y="311" font-size="10.5" font-weight="700" fill="#78350f">② 비공유 쌍 증가 → 각도 압축</text>
+        <text x="488" y="327" font-size="10.5" font-weight="700" fill="#dc2626">109.5° → 107° → 104.5°</text>
+        <text x="484" y="347" font-size="10.5" font-weight="700" fill="#78350f">③ 분자 극성 = 벡터 합 (Σμ)</text>
+        <text x="488" y="363" font-size="10" fill="#1e40af">대칭 상쇄 → 무극성 / 비대칭 → 극성</text>
+      </svg>
+      <div class="caption">VSEPR 5대 기본 분자 입체 구조와 결합각, 비공유 전자쌍 로브 및 알짜 쌍극자 모멘트 판정. 상단 3종(CO₂·BF₃·CH₄)은 극성 결합을 품고도 완벽한 대칭 때문에 벡터 합이 0이 되어 무극성 분자이다.</div>
+    </div>
+
+    <h2>분자의 극성 판정(쌍극자 모멘트 벡터 합)과 용해성·끓는점</h2>
+
+    <p>
+      많은 학생이 <em>'결합의 극성'</em>과 <em>'분자의 극성'</em>을 혼동합니다.
+      <strong>결합의 극성</strong>은 두 원자 사이의 \(\Delta\chi\)만 보지만, <strong>분자의 극성</strong>은 분자 안의 모든 결합 쌍극자 모멘트를 3차원 공간에서 <strong>벡터 합(\(\vec{\mu}_{\text{알짜}} = \sum \vec{\mu}_i\))</strong>한 결과로 결정됩니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>분자의 극성 최종 판정 공식 (벡터 합 원리)</strong>
+      $$ \vec{\mu}_{\text{알짜}} = \sum_{i} \vec{\mu}_i $$
+      <ul>
+        <li><strong>무극성 분자 (\(\vec{\mu}_{\text{알짜}} = \vec{0}\))</strong>:
+          <ol>
+            <li>무극성 공유 결합으로만 이루어진 이원자 분자: \(\text{H}_2,\; \text{O}_2,\; \text{N}_2,\; \text{Cl}_2,\; \text{I}_2\).</li>
+            <li>극성 공유 결합을 갖지만 <strong>중심 원자에 비공유 전자쌍이 없고, 주변 원자가 모두 같아</strong> 완전 대칭으로 벡터가 상쇄되는 분자: \(\text{BeF}_2,\; \text{CO}_2,\; \text{BF}_3,\; \text{CH}_4,\; \text{CF}_4,\; \text{CCl}_4\) (및 대칭 탄화수소 \(\text{C}_2\text{H}_4,\; \text{C}_2\text{H}_2,\; \text{C}_6\text{H}_6\)).</li>
+          </ol>
+        </li>
+        <li><strong>극성 분자 (\(\vec{\mu}_{\text{알짜}} \neq \vec{0}\))</strong>:
+          <ol>
+            <li>서로 다른 두 원자로 이루어진 이원자 분자: \(\text{HF},\; \text{HCl},\; \text{CO}\).</li>
+            <li>중심 원자에 <strong>비공유 전자쌍이 있어 구조가 비대칭</strong>인 분자(삼각뿔·굽은형): \(\text{NH}_3,\; \text{NF}_3,\; \text{H}_2\text{O},\; \text{OF}_2\).</li>
+            <li>직선형·평면 삼각형·정사면체형이라도 <strong>주변 원자의 종류가 서로 달라</strong> 벡터 크기가 상쇄되지 않는 분자: \(\text{HCN},\; \text{HCHO},\; \text{CH}_3\text{Cl},\; \text{CH}_2\text{Cl}_2,\; \text{CHCl}_3\)!</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>극성 분자와 무극성 분자의 4대 거시적 성질 비교</caption>
+      <thead>
+        <tr>
+          <th>성질</th>
+          <th>극성 분자 (\(\vec{\mu}_{\text{알짜}} \neq \vec{0}\))</th>
+          <th>무극성 분자 (\(\vec{\mu}_{\text{알짜}} = \vec{0}\))</th>
+          <th>핵심 실험 및 대표 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>대전체 접근 실험</strong></td>
+          <td>\((+)\) 대전체든 \((-)\) 대전체든 <strong>항상 대전체 쪽으로 끌려 휘어짐!</strong></td>
+          <td>대전체에 <strong>끌리지 않고 수직으로 낙하</strong></td>
+          <td>뷰렛에서 흐르는 물(\(\text{H}_2\text{O}\)) 줄기는 에보나이트 막대에 휘어지지만, 헥세인(\(\text{C}_6\text{H}_{14}\))은 직진!</td>
+        </tr>
+        <tr>
+          <td><strong>전기장 속 배열</strong></td>
+          <td>\(\delta^+\)는 \((-)\)극, \(\delta^-\)는 \((+)\)극 쪽으로 <strong>일정하게 정렬</strong></td>
+          <td>특정 방향 없이 무질서하게 배열</td>
+          <td>마이크로파(전자레인지)가 극성 물 분자를 고속 회전·진동시켜 음식을 가열하는 원리!</td>
+        </tr>
+        <tr>
+          <td><strong>용해성<br>("끼리끼리 녹는다")</strong></td>
+          <td>극성 용매(물)에 잘 녹음; 이온 결합 물질(\(\text{NaCl},\; \text{CuSO}_4\))도 극성 용매에 수화되어 잘 녹음</td>
+          <td>무극성 용매(헥세인, 사염화 탄소, 벤젠)에 잘 녹음</td>
+          <td>물(아래층, 밀도 \(1.0\)) + 헥세인(위층, 밀도 \(0.66\)) 층 분리: \(\text{CuSO}_4\)는 아래 물층(푸른색), \(\text{I}_2\)는 위 헥세인층(보라색)에 용해!</td>
+        </tr>
+        <tr>
+          <td><strong>끓는점 · 녹는점</strong></td>
+          <td><strong>분자량이 비슷할 때</strong> 쌍극자-쌍극자 인력이 더해져 <strong>더 높음!</strong></td>
+          <td><strong>분자량이 비슷할 때</strong> 약한 분산력만 작용해 <strong>더 낮음</strong></td>
+          <td>\(\text{CH}_4(M=16,\, -162\,^\circ\text{C}) \ll \text{NH}_3(17,\, -33\,^\circ\text{C}) \ll \text{H}_2\text{O}(18,\, 100\,^\circ\text{C})\)<br>\(\text{N}_2(28,\, -196\,^\circ\text{C}) &lt; \text{CO}(28,\, -191.5\,^\circ\text{C})\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>실험·물성 2대 치명적 오개념 경보!</strong>
+      <ul>
+        <li><strong>오개념 ① "음이온 대전체(\(-\))를 대면 물줄기가 밀려난다?" → X 틀림!</strong> 액체 속 물 분자는 자유롭게 회전할 수 있으므로, \((-)\) 대전체가 다가오면 \(\text{H}(\delta^+)\) 쪽이 대전체를 향하도록 즉시 회전하고 \((+)\) 대전체가 다가오면 \(\text{O}(\delta^-)\) 쪽이 향하므로 <strong>대전체 부호와 무관하게 항상 끌려옵니다!</strong></li>
+        <li><strong>오개념 ② "극성 분자는 무조건 무극성 분자보다 끓는점이 높다?" → X 반드시 '분자량이 비슷할 때' 단서 필수!</strong> 분자량이 훨씬 크면 전자구름 편극에 의한 분산력이 매우 커져 무극성 분자의 끓는점이 더 높을 수 있습니다(예: 무극성 \(\text{I}_2(M=254\), 끓는점 \(184\,^\circ\text{C}\), 상온 고체) &gt; 극성 \(\text{H}_2\text{O}(M=18,\; 100\,^\circ\text{C})\) &gt; 극성 \(\text{HCl}(36.5,\; -85\,^\circ\text{C})\)). 또한 \(\text{H}_2\text{O},\; \text{NH}_3,\; \text{HF}\)의 비정상적으로 높은 끓는점은 전기 음성도가 매우 큰 \(\text{F, O, N}\)에 결합한 \(\text{H}\) 사이의 강력한 <strong>수소 결합</strong> 때문입니다(진로 선택·일반화학 핵심 연계!).</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 5-1 · 2주기 핵심 분자 6종 종합 구조·결합각·극성 퍼즐</strong>
+      <p>다음 6가지 분자 <strong>\(\text{CO}_2,\; \text{HCN},\; \text{HCHO},\; \text{CF}_4,\; \text{NF}_3,\; \text{OF}_2\)</strong>에 대하여 (1) 평면 분자 vs 입체 분자를 분류하고, (2) 중심 원자의 결합각이 큰 순서대로 나열하며, (3) '극성 공유 결합을 갖지만 무극성 분자인 것'과 '분자 전체의 비공유 전자쌍 수가 가장 많은 것'을 각각 찾으시오.</p>
+      <ol>
+        <li><strong>각 분자의 루이스 구조와 VSEPR 분석</strong>:
+          <ul>
+            <li>\(\text{CO}_2\) (\(\text{O}=\text{C}=\text{O}\)): 영역 2(2+0), <strong>직선형(\(180^\circ\))</strong>, 평면, <strong>무극성</strong>, 총 비공유 전자쌍 \(= 2+2 = 4\)쌍.</li>
+            <li>\(\text{HCN}\) (\(\text{H}-\text{C}\equiv\text{N}\)): 영역 2(2+0), <strong>직선형(\(180^\circ\))</strong>, 평면, <strong>극성</strong>(주변 원자 \(\text{H} \neq \text{N}\)), 총 비공유 \(= 1\)쌍(\(\text{N}\)).</li>
+            <li>\(\text{HCHO}\): 영역 3(3+0), <strong>평면 삼각형(\(\approx 120^\circ\))</strong>, 평면, <strong>극성</strong>, 총 비공유 \(= 2\)쌍(\(\text{O}\)).</li>
+            <li>\(\text{CF}_4\): 영역 4(4+0), <strong>정사면체형(\(109.5^\circ\))</strong>, 입체, <strong>무극성</strong>, 총 비공유 \(= 4 \times 3 = \mathbf{12}\)쌍!</li>
+            <li>\(\text{NF}_3\): 영역 4(3+1), <strong>삼각뿔형(\(\approx 102 \sim 107^\circ\))</strong>, 입체, <strong>극성</strong>, 총 비공유 \(= 1 + 3 \times 3 = 10\)쌍.</li>
+            <li>\(\text{OF}_2\): 영역 4(2+2), <strong>굽은형(\(\approx 103 \sim 104.5^\circ\))</strong>, <strong>평면!</strong>, <strong>극성</strong>, 총 비공유 \(= 2 + 2 \times 3 = 8\)쌍.</li>
+          </ul>
+        </li>
+        <li><strong>(1) 평면 vs 입체</strong>: 평면 분자 = <strong>\(\text{CO}_2,\; \text{HCN},\; \text{HCHO},\; \text{OF}_2\)</strong> (4종 — \(\text{OF}_2\) 빠뜨리지 말 것!) / 입체 분자 = <strong>\(\text{CF}_4,\; \text{NF}_3\)</strong> (2종).</li>
+        <li><strong>(2) 결합각 크기 순서</strong>: <strong>\(\text{CO}_2 = \text{HCN}\;(180^\circ) &gt; \text{HCHO}\;(\approx 120^\circ) &gt; \text{CF}_4\;(109.5^\circ) &gt; \text{NF}_3 &gt; \text{OF}_2\)</strong>.</li>
+        <li><strong>(3) 극성 결합 + 무극성 분자 / 최다 비공유 전자쌍</strong>:
+          <ul>
+            <li>극성 공유 결합을 갖지만 대칭 상쇄로 무극성인 분자: <strong>\(\text{CO}_2,\; \text{CF}_4\)</strong>.</li>
+            <li>분자 전체(중심+주변 모두 합산!) 비공유 전자쌍 수가 가장 많은 분자: <strong>\(\text{CF}_4\) (12쌍)</strong>! <em>(함정 주의: '중심 원자의 비공유 전자쌍 수'가 아니라 '분자 전체의 비공유 전자쌍 수'를 물을 때는 주변 \(\text{F}\) 1개당 3쌍씩 반드시 세어야 한다!)</em></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 3D VSEPR 풍선 모형 수업, '결합 극성 vs 분자 극성' 분리, 비공유 전자쌍 합산 함정 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "종이 위에 \(\text{CH}_4\)를 그리면 십자가(\(90^\circ\))처럼 평면으로 보이는데, 실제 메테인 분자의 결합각은 왜 \(90^\circ\)가 아니라 \(109.5^\circ\)일까요?" ② "줄다리기를 하는데 양쪽에서 똑같이 힘센 두 사람(산소 원자)이 정반대(\(180^\circ\))로 당기면 밧줄은 어느 쪽으로 움직일까요? 만약 두 사람이 \(104.5^\circ\) 각도로 비스듬히 당기면 어떨까요?" ③ "물과 식용유를 병에 넣고 아무리 세게 흔들어도 잠시 뒤 깔끔하게 두 층으로 갈라지는 이유는 기름이 물보다 가벼워서일까요, 아니면 분자의 극성 때문일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"\(\text{CO}_2\)와 \(\text{CH}_4\)는 무극성 분자이므로 그 안의 결합도 무극성 공유 결합이다"</em> → 5장 최대 오개념! <strong>'결합의 극성(\(\Delta\chi\))'과 '분자의 극성(벡터 합 \(\sum\vec{\mu}_i\))'을 2×2 표로 완전히 분리</strong>해 주세요: <code>극성 결합 + 대칭 = 무극성 분자(CO₂, BF₃, CH₄, CCl₄)</code>! ② <em>"\(\text{H}_2\text{O}\)는 굽은형이라 입체 분자다"</em> → 교실에서 손가락 3개 끝을 들고 "세 점을 동시에 지나는 책 받침(평면)을 대 보세요!"라고 해 보면 10초 만에 '모든 3원자 분자는 무조건 평면'임을 체득합니다. ③ <em>"문제에서 '비공유 전자쌍 수'를 물었는데 중심 원자 것만 셌다"</em> → \(\text{CF}_4\)의 중심 \(\text{C}\)에는 비공유 0쌍이지만 분자 전체에는 \(\text{F}\) 4개 × 3쌍 = 12쌍! 반드시 문제의 주어가 <strong>'중심 원자의 비공유 전자쌍'</strong>인지 <strong>'분자 전체의 비공유 전자쌍'</strong>인지 밑줄 긋는 습관을 들이세요.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: <strong>풍선 묶기 시범(1분 컷 최강 교구!)</strong>: 크기가 같은 풍선 2개(직선 \(180^\circ\)) → 3개(평면 삼각형 \(120^\circ\)) → 4개(정사면체 \(109.5^\circ\))를 꼭지끼리 묶으면, 누가 억지로 모양을 잡아 주지 않아도 풍선끼리 밀어내며 저절로 VSEPR 입체각을 형성합니다! 여기서 노란 풍선 1개(비공유 전자쌍)를 조금 더 크게 불어 끼우면 나머지 3개가 아래로 눌려 삼각뿔(\(107^\circ\))이 되는 순간 교실에 탄성이 터집니다! 실험으로는 <strong>뷰렛 물줄기 + 대전 에보나이트 막대 휘어짐 시범</strong>과 <strong>물 + 헥세인 + \(\text{CuSO}_4\)(파랑) + \(\text{I}_2\)(보라) 2층 분배 실험</strong>을 꼭 병행하세요(<em>안전: 헥세인은 인화성 유기 용매이므로 화기 엄금 및 환기 필수, 폐액은 유기 폐수통에 분리 배출!</em>).</li>
+        <li><strong>선수·후속 단원 연계</strong>: 1~4장의 모든 개념(원자가 전자 → 오비탈 → 전기 음성도 → 공유 결합)이 최종 집결하는 대단원 클라이맥스입니다. 여기서 완성된 분자 입체 구조와 극성은 진로 선택 과목(<em>물질과 에너지</em>)과 대학 일반화학의 <strong>분자 간 상호작용(분산력·쌍극자-쌍극자 힘·수소 결합)</strong>, <strong>혼성 오비탈(\(sp,\; sp^2,\; sp^3\))</strong>, 그리고 <strong>유기화학·생화학(단백질 접힘과 DNA 이중 나선 수소 결합)</strong>으로 광활하게 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 최다 출제 유형은 ① 2주기 원소 \(\text{C, N, O, F}\)와 \(\text{H}\)로 이루어진 미지 분자(가)~(다)의 <code>(공유 전자쌍 수 / 비공유 전자쌍 수)</code>, <code>다중 결합 유무</code>, <code>평면/입체 여부</code>, <code>극성/무극성 여부</code> 표를 주고 분자를 역추론하는 퍼즐 문항, ② \(\text{CH}_4 \to \text{CH}_3\text{Cl} \to \text{CH}_2\text{Cl}_2 \to \text{CHCl}_3 \to \text{CCl}_4\) 치환 계열에서 무극성 분자는 오직 양끝(\(\text{CH}_4,\; \text{CCl}_4\))뿐임을 짚는 문항(특히 \(\text{CH}_2\text{Cl}_2\)는 평면 사각형이 아니라 정사면체라 대각선 배치가 불가능하므로 무조건 <strong>극성 분자</strong>!)입니다. 이 \(\text{CH}_2\text{Cl}_2\) 함정은 상위권 변별 포인트로 꼭 짚어 주세요.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>대단원 1. 물질의 구조와 성질 전체 조망 · 미시적 전자 구조에서 거시적 물성까지의 인과 사슬</strong><br>
+      ① <strong>화학의 언어</strong>에서 아보가드로 수(\(6.02 \times 10^{23}\))와 몰(\(n = \frac{m}{M} = \frac{N}{N_A} = \frac{V}{V_m}\)), 한계 반응물, 몰 농도(\(M = \frac{n}{V}\))라는 정량 도구를 확보하고,<br>
+      ② <strong>원자의 구조와 현대적 원자 모형</strong>에서 4가지 양자수(\(n, l, m_l, m_s\))·오비탈(\(s, p\))·전자 배치 3대 원리(쌓음·파울리·훈트)로 원자의 내부 지도를 완성한 뒤,<br>
+      ③ <strong>원소의 주기적 성질</strong>에서 전자껍질 수와 유효 핵전하(\(Z_{\text{eff}}\))로 원자·등전자 이온 반지름과 이온화 에너지 꺾임(2↔13족, 15↔16족)·순차 이온화 에너지를 설명하며,<br>
+      ④ <strong>화학 결합의 원리</strong>에서 전기 분해로 결합의 정전기적 본질을 확인하고 이온(격자 에너지·취성)·공유(다중 결합·결정)·금속(자유 전자 바다) 결합과 전기 음성도(\(\Delta\chi\))를 체계화하고,<br>
+      ⑤ <strong>분자의 구조와 성질</strong>에서 루이스 구조·VSEPR 5대 입체 구조(\(180^\circ, 120^\circ, 109.5^\circ, 107^\circ, 104.5^\circ\))와 쌍극자 모멘트 벡터 합(\(\sum\vec{\mu}_i\))으로 분자의 극성·용해성·끓는점까지 완벽히 예측했습니다.<br>
+      이 다섯 장의 뼈대는 이어지는 2022 개정 「화학」의 <strong>화학 평형·산 염기 평형·산화 환원·화학 반응과 에너지</strong>, 그리고 대학 이공계 <strong>일반화학</strong> 전체를 관통하는 가장 단단한 주춧돌입니다.
+    </div>
+  </article>
+</body>
+
+</html>

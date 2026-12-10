@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 미적분2, 미적분Ⅱ, 적분법, 부정적분, 치환적분법, 삼각치환, 부분적분법, 로다삼지, LIATE, 도표적분, 구분구적법, 리만합, 정적분과 급수, 역함수 적분, 단면적 부피, 입체도형 부피, 평면운동 이동거리, 곡선의 길이, 2022 개정 교육과정, iseohyun">
+  <meta keywords="고등수학, 미적분Ⅱ, 적분법, 치환적분, 부분적분, 정적분과 급수, 부피, 곡선의 길이, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>3. 적분법: 미적분Ⅱ - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 진로 선택 과목 · 미적분Ⅱ · 3. 적분법</span>
+      <ul>
+        <li><strong>교육과정 위치 및 성취기준</strong>: 2022 개정 수학과 교육과정 진로 선택 과목 <strong>미적분Ⅱ</strong>의 세 번째 대단원(<strong>3. 적분법</strong>, 성취기준 <var>12미적Ⅱ03-01</var> ~ <var>12미적Ⅱ03-07</var>). 기존 2015 개정 '미적분'의 적분법 단원을 계승하되, 공식 암기보다 <strong>합성·곱 미분의 역연산 원리, 리만합과 정적분의 대응, 단면적 적분으로의 부피 통합</strong>을 중시합니다.</li>
+        <li><strong>2028 수능 범위 및 개편 핵심 포인트</strong>: 2028학년도 대입 개편부터 수능 수학 선택과목이 폐지되고 <em>대수 · 미적분Ⅰ · 확률과 통계</em>가 공통 출제 범위가 되므로, <strong>미적분Ⅱ는 2028 수능 출제 범위에서 제외</strong>됩니다. 다만 이공계·자연과학·의약학·컴퓨터공학 계열 진학 학생에게는 <strong>진로 선택 내신(성취도·세특), 대학별 수리논술, 대학 1학년 미적분학·미분방정식·물리학</strong>으로 직결되는 가장 결정적인 기초 체력 단원입니다.</li>
+        <li><strong>선수 단원 연계</strong>:
+          <strong>① 대수</strong>(지수·로그·삼각함수의 성질, \(\sum\) 수열의 합),
+          <strong>② 미적분Ⅰ</strong>(다항함수의 부정적분과 정적분, 미적분의 기본정리, 넓이와 수직선 위 이동거리),
+          <strong>③ 미적분Ⅱ · 1~2단원</strong>(수열의 극한과 급수, 초월함수의 도함수, 합성함수·곱·몫·매개변수·역함수 미분법, 삼각함수 덧셈정리·배각·반각 공식).
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>미적분Ⅰ</strong>의 적분이 다항함수라는 좁은 운동장 안에서 정적분의 뜻과 미적분의 기본정리를 익히는 단계였다면,
+      <strong>미적분Ⅱ의 3. 적분법</strong>은 지수·로그·삼각·무리·유리함수 전체로 무대를 확장하고,
+      세상의 모든 곡선·입체·운동을 <strong>"아주 잘게 쪼갠 뒤(\(dx, dV, ds\)) 무한히 더해 복원(\(\int\))한다"</strong>는 적분의 진짜 위력을 완성하는 단원입니다.
+    </p>
+    <p>
+      이 단원의 세 기둥은 서로 단단하게 맞물려 있습니다.
+      <strong>1장</strong>에서는 합성함수 미분법과 곱의 미분법을 정확히 거꾸로 되돌려 <strong>치환적분법</strong>과 <strong>부분적분법</strong>을 세우고,
+      <strong>2장</strong>에서는 이산적인 합(\(\sum\))의 극한이 연속적인 정적분(\(\int\))으로 변신하는 <strong>리만합의 원리</strong>와 좌표축·역함수 관점의 <strong>넓이</strong>를 정복하며,
+      <strong>3장</strong>에서는 그 원리를 2차원 단면에서 3차원 <strong>입체도형의 부피</strong>로, 1차원 직선 운동에서 2차원 <strong>평면운동의 이동거리와 곡선의 길이</strong>로 끌어올립니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 미적분Ⅱ · 3. 적분법 전체 로드맵</caption>
+      <thead>
+        <tr>
+          <th>장 (핵심 주제)</th>
+          <th>성취기준</th>
+          <th>핵심 공식 및 기법</th>
+          <th>연결된 미분·기하 원리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 여러 가지 함수의 부정적분과 치환·부분적분법</strong></td>
+          <td><var>12미적Ⅱ03-01</var><br><var>12미적Ⅱ03-02</var><br><var>12미적Ⅱ03-03</var></td>
+          <td>\(x^\alpha\) (\(\alpha\neq -1\)), \(\frac{1}{x} \to \ln|x|\), 지수·삼각 기본 부정적분, 치환적분(\(f'/f\), 삼각치환), 부분적분(LIATE, 순환형, 도표적분), 정적분 구간 변환</td>
+          <td>기본 도함수의 역연산,<br>합성함수 미분법의 역연산(치환),<br>곱의 미분법의 역연산(부분적분)</td>
+        </tr>
+        <tr>
+          <td><strong>2. 정적분과 급수의 합 사이의 관계</strong></td>
+          <td><var>12미적Ⅱ03-04</var><br><var>12미적Ⅱ03-05</var></td>
+          <td>구분구적법·리만합 극한, \(\frac{k}{n} \to x\) 3가지 치환 패턴(\([0,1], [a,a+p], [0,p]\)), \(x\)축·\(y\)축 기준 넓이, 역함수 넓이 합 \(ab - cd\)</td>
+          <td>무한급수와 정적분의 동치,<br>조임정리, 직사각형 분할 기하학</td>
+        </tr>
+        <tr>
+          <td><strong>3. 입체도형의 부피와 평면운동 거리·곡선의 길이</strong></td>
+          <td><var>12미적Ⅱ03-06</var><br><var>12미적Ⅱ03-07</var></td>
+          <td>단면적 적분 \(V = \int_a^b S(x)\,dx\) (뿔·구·정삼각형·반원·회전체 통합), 평면 이동거리 \(\int \sqrt{(x')^2+(y')^2}\,dt\), 곡선 길이 \(\int \sqrt{1+\{f'(x)\}^2}\,dx\)</td>
+          <td>카발리에리 원리·슬라이싱,<br>피타고라스 정리 미소 호 \(ds = \sqrt{dx^2+dy^2}\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1장: 여러 가지 함수의 부정적분과 치환·부분적분법 -->
+    <!-- ===================================================================== -->
+    <h1>여러 가지 함수의 부정적분과 치환·부분적분법</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12미적Ⅱ03-01</var> <var>12미적Ⅱ03-02</var> <var>12미적Ⅱ03-03</var></span>
+      <ul>
+        <li><strong>미적분Ⅰ 부정적분과 정적분</strong>: \(F'(x) = f(x)\)일 때 \(\int f(x)\,dx = F(x) + C\), 미적분의 기본정리 \(\int_a^b f(x)\,dx = \bigl[F(x)\bigr]_a^b = F(b) - F(a)\), 선형성 \(\int \{kf(x) \pm lg(x)\}\,dx = k\int f(x)\,dx \pm l\int g(x)\,dx\).</li>
+        <li><strong>미적분Ⅱ · 2단원 초월함수 도함수</strong>: \((x^\alpha)' = \alpha x^{\alpha-1}\), \((\ln|x|)' = \frac{1}{x}\), \((e^x)' = e^x\), \((a^x)' = a^x \ln a\), \((\sin x)' = \cos x\), \((\cos x)' = -\sin x\), \((\tan x)' = \sec^2 x\), \((\cot x)' = -\csc^2 x\), \((\sec x)' = \sec x \tan x\), \((\csc x)' = -\csc x \cot x\).</li>
+        <li><strong>미적분Ⅱ · 2단원 미분법칙과 삼각 항등식</strong>: 합성함수 미분법 \(\{F(g(x))\}' = F'(g(x))g'(x)\), 곱의 미분법 \((uv)' = u'v + uv'\), 제곱관계 \(1+\tan^2\theta = \sec^2\theta\), 반각 공식 \(\sin^2\theta = \frac{1-\cos 2\theta}{2},\; \cos^2\theta = \frac{1+\cos 2\theta}{2}\).</li>
+      </ul>
+    </div>
+
+    <p>
+      미분은 주어진 함수를 규칙대로 한 방향으로 밀어내는 <strong>자동 기계</strong>에 가깝지만,
+      적분은 이미 미분되어 섞여 버린 결과물만 보고 원래의 원시함수 \(F(x)\)를 추리해 내는 <strong>역추적 예술</strong>입니다.
+      하지만 적분 공식 역시 하늘에서 떨어진 별개의 암기 거리가 아니라,
+      2단원에서 배운 <strong>기본 도함수·합성함수 미분법·곱의 미분법</strong>을 정확히 거꾸로 뒤집어 놓은 거울상입니다.
+    </p>
+
+    <h2>여러 가지 함수의 기본 부정적분</h2>
+
+    <div class="formula-box">
+      <strong>실수 지수 거듭제곱 함수 \(y = x^\alpha\)의 부정적분 (\(\alpha\)는 실수)</strong>
+      $$ \text{① } \alpha \neq -1 \text{ 일 때: } \quad \int x^\alpha \,dx = \frac{1}{\alpha + 1} x^{\alpha + 1} + C $$
+      $$ \text{② } \alpha = -1 \text{ 일 때: } \quad \int \frac{1}{x} \,dx = \int x^{-1} \,dx = \ln |x| + C \quad (x \neq 0) $$
+      <p>
+        미적분Ⅰ에서는 지수가 음이 아닌 정수(\(n = 0, 1, 2, \dots\))일 때만 다뤘지만, 이제 \(\alpha\)가 <strong>음의 정수·분수(무리함수)·무리수</strong>인 모든 실수로 확장됩니다.
+        단, \(\alpha = -1\)일 때는 분모 \(\alpha + 1 = 0\)이 되어 거듭제곱 공식이 붕괴하며, 그 빈자리를 <strong>자연로그 \(\ln|x|\)</strong>가 완벽하게 메웁니다.
+      </p>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 왜 \(\displaystyle \int \frac{1}{x}\,dx = \ln|x| + C\)에서 절댓값이 필수인가?</strong>
+      <p>피적분함수 \(f(x) = \frac{1}{x}\)의 정의역은 \(x &gt; 0\)과 \(x &lt; 0\) 두 구간(\(x \neq 0\))으로 나뉜다. 각 구간에서 \(\ln|x|\)를 미분해 보자.</p>
+      <ol>
+        <li><strong>\(x &gt; 0\)일 때</strong>: \(|x| = x\)이므로 \(\displaystyle \frac{d}{dx}\bigl(\ln|x|\bigr) = \frac{d}{dx}(\ln x) = \frac{1}{x}\).</li>
+        <li><strong>\(x &lt; 0\)일 때</strong>: \(-x &gt; 0\)이고 \(|x| = -x\)이므로, 합성함수의 미분법을 적용하면
+          $$ \frac{d}{dx}\bigl(\ln|x|\bigr) = \frac{d}{dx}\bigl(\ln(-x)\bigr) = \frac{1}{-x} \cdot (-x)' = \frac{1}{-x} \cdot (-1) = \frac{1}{x} $$
+        </li>
+      </ol>
+      <p>
+        따라서 양수 구간이든 음수 구간이든 \((\ln|x|)' = \frac{1}{x}\)이 성립한다.
+        그러므로 \(x \neq 0\)인 모든 영역을 포괄하는 부정적분은 반드시 \(\ln|x| + C\)로 써야 한다. \(\blacksquare\)
+        <em>(심화 참고: 정의역이 \(x &lt; 0\)과 \(x &gt; 0\)으로 끊어져 있으므로, 엄밀히는 두 구간에서 적분상수 \(C_1, C_2\)가 서로 다를 수도 있다.)</em>
+      </p>
+    </div>
+
+    <div class="warn-box">
+      <strong>적분 단원 1순위 치명적 경보! · \(\ln|x|\) 절댓값 누락 함정</strong>
+      <p>
+        부정적분 \(\int \frac{1}{x}\,dx\)을 습관적으로 \(\ln x + C\)라고 적는 실수가 매우 잦습니다.
+        만약 정적분 \(\displaystyle \int_{-e}^{-1} \frac{1}{x}\,dx\)을 계산할 때 절댓값을 빠뜨리면 \(\ln(-1) - \ln(-e)\)처럼 <strong>실수 범위에서 정의조차 되지 않는 로그</strong>가 튀어나와 막혀 버립니다.
+        반드시 절댓값을 유지해야 다음처럼 정확히 계산됩니다:
+      </p>
+      $$ \int_{-e}^{-1} \frac{1}{x}\,dx = \Bigl[\,\ln|x|\,\Bigr]_{-e}^{-1} = \ln|-1| - \ln|-e| = \ln 1 - \ln e = 0 - 1 = -1 $$
+      <p><em>(부호 검산: 구간 \([-e, -1]\)에서 \(\frac{1}{x} &lt; 0\)이므로 정적분 값이 음수 \(-1\)인 것이 기하적으로 완벽히 타당하다!)</em></p>
+    </div>
+
+    <div class="formula-box">
+      <strong>지수함수와 삼각함수의 기본 부정적분</strong>
+      $$ \int e^x\,dx = e^x + C, \qquad \int a^x\,dx = \frac{a^x}{\ln a} + C \quad (a &gt; 0,\; a \neq 1) $$
+      $$ \int \sin x\,dx = -\cos x + C, \qquad \int \cos x\,dx = \sin x + C $$
+      $$ \int \sec^2 x\,dx = \tan x + C, \qquad \int \csc^2 x\,dx = -\cot x + C $$
+      $$ \int \sec x \tan x\,dx = \sec x + C, \qquad \int \csc x \cot x\,dx = -\csc x + C $$
+      <p>
+        <strong>일차식 합성(\(ax+b\)) 즉시 적분 법칙</strong> (\(a \neq 0\), \(F'(x) = f(x)\)):
+        $$ \int f(ax + b)\,dx = \frac{1}{a} F(ax + b) + C $$
+        예: \(\displaystyle \int e^{3x-1}\,dx = \frac{1}{3}e^{3x-1} + C\), \(\displaystyle \int \cos(2x+1)\,dx = \frac{1}{2}\sin(2x+1) + C\), \(\displaystyle \int \frac{1}{2x+5}\,dx = \frac{1}{2}\ln|2x+5| + C\).
+      </p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>기본 도함수 ↔ 기본 부정적분 거울 대조표 (부호·계수 1초 검산용)</caption>
+      <thead>
+        <tr>
+          <th>미분 공식 (2단원)</th>
+          <th>부정적분 공식 (3단원)</th>
+          <th>자주 틀리는 함정 및 기억 장치</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\((x^{\alpha+1})' = (\alpha+1)x^\alpha\)</td>
+          <td>\(\displaystyle \int x^\alpha\,dx = \frac{1}{\alpha+1}x^{\alpha+1} + C\) (\(\alpha \neq -1\))</td>
+          <td>\(\int \sqrt{x}\,dx = \int x^{\frac{1}{2}}\,dx = \frac{2}{3}x^{\frac{3}{2}} + C\); 음수 지수 \(\int \frac{1}{x^2}\,dx = -\frac{1}{x}+C\) 부호 주의</td>
+        </tr>
+        <tr>
+          <td>\((\ln|x|)' = \dfrac{1}{x}\)</td>
+          <td>\(\displaystyle \int \frac{1}{x}\,dx = \ln|x| + C\)</td>
+          <td><strong>절댓값 \(|x|\) 필수!</strong> (\(\int \frac{1}{x^2}\,dx\)을 \(\ln|x^2|\)로 착각 절대 금지!)</td>
+        </tr>
+        <tr>
+          <td>\((a^x)' = a^x \ln a\)</td>
+          <td>\(\displaystyle \int a^x\,dx = \frac{a^x}{\ln a} + C\)</td>
+          <td>미분은 \(\ln a\)를 <strong>곱하고</strong>, 적분은 \(\ln a\)로 <strong>나눈다</strong>!</td>
+        </tr>
+        <tr>
+          <td>\((\cos x)' = -\sin x\)</td>
+          <td>\(\displaystyle \int \sin x\,dx = -\cos x + C\)</td>
+          <td><strong>'co-' 부호 법칙</strong>: 적분 결과가 \(\cos, \cot, \csc\)처럼 <strong>co-</strong>로 시작하면 마이너스(\(-\))!</td>
+        </tr>
+        <tr>
+          <td>\((\sin x)' = \cos x\)</td>
+          <td>\(\displaystyle \int \cos x\,dx = \sin x + C\)</td>
+          <td>미분 \((\cos x)' = -\sin x\)와 부호를 반대로 헷갈리기 쉬움 → 결과 미분 1초 검산!</td>
+        </tr>
+        <tr>
+          <td>\((\tan x)' = \sec^2 x\)</td>
+          <td>\(\displaystyle \int \sec^2 x\,dx = \tan x + C\)</td>
+          <td>\(\int \tan^2 x\,dx\)는 \(\tan^2 x = \sec^2 x - 1\)로 변형 → \(\tan x - x + C\)</td>
+        </tr>
+        <tr>
+          <td>\((\cot x)' = -\csc^2 x\)</td>
+          <td>\(\displaystyle \int \csc^2 x\,dx = -\cot x + C\)</td>
+          <td>\(\int \cot^2 x\,dx\)는 \(\cot^2 x = \csc^2 x - 1\)로 변형 → \(-\cot x - x + C\)</td>
+        </tr>
+        <tr>
+          <td>\((\sec x)' = \sec x \tan x\)</td>
+          <td>\(\displaystyle \int \sec x \tan x\,dx = \sec x + C\)</td>
+          <td>\(\int \frac{\sin x}{\cos^2 x}\,dx = \int \sec x \tan x\,dx = \sec x + C\)</td>
+        </tr>
+        <tr>
+          <td>\((\csc x)' = -\csc x \cot x\)</td>
+          <td>\(\displaystyle \int \csc x \cot x\,dx = -\csc x + C\)</td>
+          <td>결과가 \(\csc\)(co- 계열)이므로 앞 부호는 마이너스(\(-\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <strong>삼각함수 제곱형 적분 필수 전처리 (반각 공식)</strong>:
+      \(\sin^2 x\)와 \(\cos^2 x\)는 기본 부정적분 표에 직접 없으므로, 2단원의 배각·반각 공식을 이용해 <strong>2차식을 1차식으로 차수를 낮춘 뒤</strong> 적분합니다.
+    </p>
+    $$ \int \sin^2 x\,dx = \int \frac{1 - \cos 2x}{2}\,dx = \frac{1}{2}x - \frac{1}{4}\sin 2x + C, \qquad \int \cos^2 x\,dx = \int \frac{1 + \cos 2x}{2}\,dx = \frac{1}{2}x + \frac{1}{4}\sin 2x + C $$
+
+    <h2>치환적분법 (Substitution) — 합성함수 미분의 역연산</h2>
+
+    <p>
+      피적분함수가 단순한 기본 꼴이 아니라 합성함수와 그 속미분이 곱해져 있을 때,
+      복잡한 덩어리를 새로운 변수 \(u\)로 갈아 끼워 적분을 단순화하는 기법이 <strong>치환적분법</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>치환적분법의 핵심 공식</strong>
+      미분가능한 함수 \(u = g(x)\)의 도함수 \(g'(x)\)가 연속이고, 함수 \(f(u)\)의 한 부정적분이 \(F(u)\)일 때,
+      $$ \int f\bigl(g(x)\bigr)\,g'(x)\,dx = \int f(u)\,du = F(u) + C = F\bigl(g(x)\bigr) + C $$
+      <p>
+        라이프니츠 미분 기호로 \(u = g(x)\)의 양변을 미분하면 \(\displaystyle \frac{du}{dx} = g'(x) \;\Longleftrightarrow\; du = g'(x)\,dx\)가 되어,
+        피적분식 속의 덩어리 \(g'(x)\,dx\)가 통째로 \(du\)로 치환된다.
+      </p>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 합성함수 미분법의 역연산</strong>
+      <p>함수 \(f(u)\)의 한 부정적분을 \(F(u)\), 즉 \(F'(u) = f(u)\)라 하자. 합성함수 \(F(g(x))\)를 \(x\)에 대하여 미분하면 연쇄법칙(Chain Rule)에 의하여</p>
+      $$ \frac{d}{dx}\Bigl[\,F\bigl(g(x)\bigr)\,\Bigr] = F'\bigl(g(x)\bigr)\cdot g'(x) = f\bigl(g(x)\bigr)\,g'(x) $$
+      <p>부정적분의 정의에 따라 양변을 \(x\)에 대하여 적분하면</p>
+      $$ \int f\bigl(g(x)\bigr)\,g'(x)\,dx = F\bigl(g(x)\bigr) + C = \left.\int f(u)\,du\,\right|_{u = g(x)} \qquad \blacksquare $$
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 275" width="720" height="275" role="img" aria-label="치환적분법의 변수 공간 변환 도식: x 공간에서 u = g(x) 공간으로의 변환과 미소 넓이 보존">
+        <rect x="0" y="0" width="720" height="275" rx="8" fill="#ffffff" />
+        <text x="360" y="25" font-size="14" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e293b">치환적분법의 본질: 변수 공간 변환 (x → u = g(x))과 미소 넓이 보존</text>
+
+        <!-- Left panel: x-space -->
+        <rect x="18" y="42" width="276" height="196" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="156" y="61" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1d4ed8">x 공간 (복잡한 합성·곱 꼴)</text>
+
+        <!-- x-space axes -->
+        <line x1="40" y1="205" x2="278" y2="205" stroke="#334155" stroke-width="1.8" />
+        <polygon points="278,205 270,201 270,209" fill="#334155" />
+        <line x1="52" y1="215" x2="52" y2="75" stroke="#334155" stroke-width="1.8" />
+        <polygon points="52,75 48,83 56,83" fill="#334155" />
+        <text x="275" y="220" font-size="11.5" font-family="sans-serif" font-weight="700" fill="#334155">x</text>
+        <text x="60" y="83" font-size="11" font-family="sans-serif" fill="#334155">y = f(g(x))g'(x)</text>
+
+        <!-- Shaded region in x-space -->
+        <path d="M 80 205 L 80 158 C 115 142, 138 96, 175 112 C 205 126, 224 162, 248 134 L 248 205 Z" fill="rgba(37,99,235,0.12)" stroke="none" />
+        <!-- Highlight strip dx -->
+        <rect x="148" y="109" width="18" height="96" fill="rgba(37,99,235,0.35)" stroke="#1d4ed8" stroke-width="1.4" />
+        <!-- Curve -->
+        <path d="M 65 166 C 102 150, 135 94, 175 112 C 206 126, 225 162, 260 122" fill="none" stroke="#1d4ed8" stroke-width="2.4" />
+
+        <!-- Ticks a, b, dx -->
+        <line x1="80" y1="201" x2="80" y2="209" stroke="#1e293b" stroke-width="1.4" />
+        <text x="80" y="222" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#dc2626">a</text>
+        <line x1="248" y1="201" x2="248" y2="209" stroke="#1e293b" stroke-width="1.4" />
+        <text x="248" y="222" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#dc2626">b</text>
+        <text x="157" y="222" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1d4ed8">dx</text>
+        <text x="157" y="101" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#1e40af">높이 f(g(x))g'(x)</text>
+
+        <!-- Center transformation bridge -->
+        <line x1="302" y1="125" x2="410" y2="125" stroke="#059669" stroke-width="3" />
+        <polygon points="416,125 404,118 404,132" fill="#059669" />
+        <rect x="306" y="72" width="108" height="44" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.3" />
+        <text x="360" y="90" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#047857">u = g(x)</text>
+        <text x="360" y="107" font-size="11" font-family="sans-serif" text-anchor="middle" fill="#065f46">du = g'(x) dx</text>
+
+        <rect x="304" y="140" width="112" height="58" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+        <text x="360" y="157" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#b91c1c">적분구간 동시 변환</text>
+        <text x="360" y="174" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#991b1b">x = a → u = g(a)</text>
+        <text x="360" y="189" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#991b1b">x = b → u = g(b)</text>
+
+        <!-- Right panel: u-space -->
+        <rect x="426" y="42" width="276" height="196" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="564" y="61" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#047857">u 공간 (단순한 기본 적분 꼴)</text>
+
+        <!-- u-space axes -->
+        <line x1="448" y1="205" x2="686" y2="205" stroke="#334155" stroke-width="1.8" />
+        <polygon points="686,205 678,201 678,209" fill="#334155" />
+        <line x1="460" y1="215" x2="460" y2="75" stroke="#334155" stroke-width="1.8" />
+        <polygon points="460,75 456,83 464,83" fill="#334155" />
+        <text x="683" y="220" font-size="11.5" font-family="sans-serif" font-weight="700" fill="#334155">u</text>
+        <text x="468" y="83" font-size="11.5" font-family="sans-serif" fill="#334155">y = f(u)</text>
+
+        <!-- Shaded region in u-space -->
+        <path d="M 488 205 L 488 168 Q 570 148, 656 105 L 656 205 Z" fill="rgba(5,150,105,0.14)" stroke="none" />
+        <!-- Highlight strip du (wider, shorter, same area!) -->
+        <rect x="546" y="138" width="28" height="67" fill="rgba(5,150,105,0.35)" stroke="#047857" stroke-width="1.4" />
+        <!-- Simple curve -->
+        <path d="M 476 172 Q 565 150, 668 98" fill="none" stroke="#059669" stroke-width="2.4" />
+
+        <!-- Ticks g(a), g(b), du -->
+        <line x1="488" y1="201" x2="488" y2="209" stroke="#1e293b" stroke-width="1.4" />
+        <text x="488" y="222" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#dc2626">g(a)</text>
+        <line x1="656" y1="201" x2="656" y2="209" stroke="#1e293b" stroke-width="1.4" />
+        <text x="656" y="222" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#dc2626">g(b)</text>
+        <text x="560" y="222" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#047857">du = g'(x)dx</text>
+        <text x="560" y="129" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#065f46">높이 f(u)</text>
+
+        <!-- Bottom invariant bar -->
+        <rect x="44" y="246" width="632" height="22" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+        <text x="360" y="261" font-size="11.5" font-family="sans-serif" text-anchor="middle" fill="#1e3a8a">
+          <tspan font-weight="700">미소 직사각형 넓이 불변:</tspan>  [f(g(x))·g'(x)] × dx  =  f(u) × [g'(x) dx]  =  f(u) du
+        </text>
+      </svg>
+      <div class="caption">치환적분에서 g'(x)는 가로 폭 dx를 du로 늘리거나 줄이는 '척도 보정 인자(야코비안)' 역할을 하며, 각 막대의 넓이가 그대로 보존되므로 전체 정적분 값이 일치한다.</div>
+    </div>
+
+    <h3>치환적분법의 3대 핵심 실전 유형</h3>
+
+    <ol>
+      <li>
+        <strong>유형 ① 속함수·도함수 동시 등장형 \(\displaystyle \int f\bigl(g(x)\bigr)g'(x)\,dx\)</strong>:
+        식 안에 어떤 덩어리 \(g(x)\)와 그 미분 \(g'(x)\)(상수배 차이 포함)가 함께 보이면 즉시 \(u = g(x)\)로 둡니다.
+        <ul>
+          <li>예: \(\displaystyle \int 2x e^{x^2}\,dx\) → \(u = x^2,\; du = 2x\,dx \implies \int e^u\,du = e^{x^2} + C\).</li>
+          <li>예: \(\displaystyle \int \frac{\ln x}{x}\,dx\) → \(u = \ln x,\; du = \frac{1}{x}\,dx \implies \int u\,du = \frac{1}{2}(\ln x)^2 + C\).</li>
+          <li>예: \(\displaystyle \int \sin^3 x \cos x\,dx\) → \(u = \sin x,\; du = \cos x\,dx \implies \frac{1}{4}\sin^4 x + C\).</li>
+        </ul>
+      </li>
+      <li>
+        <strong>유형 ② 분수형 \(\displaystyle \int \frac{f'(x)}{f(x)}\,dx = \ln|f(x)| + C\)</strong>:
+        분모 \(f(x)\)를 \(u\)로 치환하면 \(du = f'(x)\,dx\)가 되어 \(\displaystyle \int \frac{1}{u}\,du = \ln|u| + C = \ln|f(x)| + C\)가 즉시 나옵니다.
+        <ul>
+          <li><strong>탄젠트·코탄젠트의 부정적분</strong>:
+            $$ \int \tan x\,dx = \int \frac{\sin x}{\cos x}\,dx = -\int \frac{(-\sin x)}{\cos x}\,dx = -\ln|\cos x| + C = \ln|\sec x| + C $$
+            $$ \int \cot x\,dx = \int \frac{\cos x}{\sin x}\,dx = \ln|\sin x| + C $$
+          </li>
+          <li><strong>유리함수 분해 연계</strong>: 분자 차수가 분모 이상이면 <strong>먼저 다항식 나눗셈</strong>으로 대분수 꼴을 만들고, 분모가 인수분해되면 <strong>부분분수 분해</strong>(\(\frac{1}{(x-a)(x-b)} = \frac{1}{b-a}\left(\frac{1}{x-b}-\frac{1}{x-a}\right)\)) 후 각 항에 \(\ln|x-a|\) 공식을 적용합니다.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>유형 ③ 삼각치환 (Trigonometric Substitution)</strong>:
+        근호 \(\sqrt{a^2 - x^2}\)이나 분모 \(a^2 + x^2\)처럼 일반 대수 치환으로 풀리지 않는 식은, 피타고라스 삼각 항등식 \(1-\sin^2\theta = \cos^2\theta\)와 \(1+\tan^2\theta = \sec^2\theta\)를 이용해 <strong>삼각함수로 변수를 거꾸로 치환</strong>합니다.
+      </li>
+    </ol>
+
+    <div class="formula-box">
+      <strong>삼각치환 2대 필수 패턴 (\(a &gt; 0\))</strong>
+      <ul>
+        <li>
+          <strong>패턴 A · \(\sqrt{a^2 - x^2}\) 꼴</strong>:
+          $$ x = a\sin\theta \quad \left(-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}\right) \implies dx = a\cos\theta\,d\theta, \quad \sqrt{a^2 - x^2} = a|\cos\theta| = a\cos\theta $$
+          <em>(구간 \([-\frac{\pi}{2}, \frac{\pi}{2}]\)로 제한하는 이유: ① \(x \leftrightarrow \theta\) 일대일 대응 보장, ② \(\cos\theta \ge 0\)이므로 절댓값을 부호 고민 없이 그대로 벗길 수 있음!)</em>
+        </li>
+        <li>
+          <strong>패턴 B · \(\displaystyle \frac{1}{a^2 + x^2}\) 꼴</strong>:
+          $$ x = a\tan\theta \quad \left(-\frac{\pi}{2} &lt; \theta &lt; \frac{\pi}{2}\right) \implies dx = a\sec^2\theta\,d\theta, \quad a^2 + x^2 = a^2(1 + \tan^2\theta) = a^2\sec^2\theta $$
+          따라서 \(\displaystyle \int \frac{1}{a^2+x^2}\,dx = \int \frac{a\sec^2\theta}{a^2\sec^2\theta}\,d\theta = \frac{1}{a}\int d\theta = \frac{1}{a}\theta + C\)로 분모가 마법처럼 완전히 약분된다!
+        </li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 분수형 치환과 삼각치환 2종 정복</strong>
+      <p>다음 적분을 계산하시오.</p>
+      <p>(1) \(\displaystyle \int \frac{2x+1}{x^2+x+1}\,dx\) &emsp; (2) \(\displaystyle \int_0^2 \sqrt{4 - x^2}\,dx\) &emsp; (3) \(\displaystyle \int_0^{\sqrt{3}} \frac{1}{3 + x^2}\,dx\)</p>
+      <ol>
+        <li>
+          <strong>(1) 분수형 \(\frac{f'}{f}\) 판별</strong>: 분모 \(f(x) = x^2 + x + 1\)을 미분하면 \(f'(x) = 2x + 1\)로 분자와 정확히 일치한다.
+          $$ \int \frac{2x+1}{x^2+x+1}\,dx = \ln|x^2 + x + 1| + C = \mathbf{\ln(x^2 + x + 1) + C} $$
+          <em>(모든 실수 \(x\)에 대해 \(x^2 + x + 1 = \left(x+\frac{1}{2}\right)^2 + \frac{3}{4} &gt; 0\)이므로 절댓값을 괄호로 풀어도 안전하다.)</em>
+        </li>
+        <li>
+          <strong>(2) 삼각치환 \(x = 2\sin\theta\)</strong> (\(-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}\)):
+          \(dx = 2\cos\theta\,d\theta\)이고, 적분구간은 \(x = 0 \Rightarrow \theta = 0\), \(x = 2 \Rightarrow \theta = \frac{\pi}{2}\)로 변환된다.
+          구간 \([0, \frac{\pi}{2}]\)에서 \(\cos\theta \ge 0\)이므로 \(\sqrt{4 - 4\sin^2\theta} = 2\cos\theta\).
+          $$ \int_0^2 \sqrt{4 - x^2}\,dx = \int_0^{\frac{\pi}{2}} (2\cos\theta)(2\cos\theta)\,d\theta = 4\int_0^{\frac{\pi}{2}} \frac{1 + \cos 2\theta}{2}\,d\theta = 2\left[\theta + \frac{1}{2}\sin 2\theta\right]_0^{\frac{\pi}{2}} = \mathbf{\pi} $$
+          <em>(기하 검산: 반지름 \(2\)인 원의 제1사분면 사분원 넓이는 \(\frac{1}{4}\pi \cdot 2^2 = \pi\)로 완벽히 일치!)</em>
+        </li>
+        <li>
+          <strong>(3) 삼각치환 \(x = \sqrt{3}\tan\theta\)</strong> (\(-\frac{\pi}{2} &lt; \theta &lt; \frac{\pi}{2}\)):
+          \(dx = \sqrt{3}\sec^2\theta\,d\theta\)이고, \(x = 0 \Rightarrow \theta = 0\), \(x = \sqrt{3} \Rightarrow \tan\theta = 1 \Rightarrow \theta = \frac{\pi}{4}\).
+          $$ \int_0^{\sqrt{3}} \frac{1}{3 + x^2}\,dx = \int_0^{\frac{\pi}{4}} \frac{\sqrt{3}\sec^2\theta}{3(1 + \tan^2\theta)}\,d\theta = \frac{\sqrt{3}}{3}\int_0^{\frac{\pi}{4}} 1\,d\theta = \frac{\sqrt{3}}{3}\cdot\frac{\pi}{4} = \mathbf{\frac{\sqrt{3}\,\pi}{12}} $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 기본 부정적분(\(\ln|x|\) 절댓값)과 치환적분법(삼각치환·구간 변환)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "\(\int x^\alpha\,dx = \frac{1}{\alpha+1}x^{\alpha+1}+C\) 공식에 \(\alpha = -1\)을 넣으면 분모가 \(0\)이 되어 폭발합니다. 그렇다면 미분해서 \(\frac{1}{x}\)이 나오는 함수는 과연 사라져 버린 걸까요, 아니면 다른 세계(초월함수)에 숨어 있는 걸까요?"
+          ② "정적분 \(\int_{-e}^{-1} \frac{1}{x}\,dx\)의 답은 양수일까요, 음수일까요? 그런데 부정적분을 \(\ln x\)라고만 쓰면 왜 \(\ln(-1)\)에서 계산이 멈춰 버릴까요?"
+          ③ "원 넓이 \(\pi r^2\)을 중1 때 부채꼴을 잘라 붙여 직관으로만 배웠는데, 오늘 삼각치환으로 사분원 \(\int_0^r \sqrt{r^2-x^2}\,dx = \frac{\pi r^2}{4}\)을 생애 처음으로 100% 엄밀하게 증명해 봅시다!"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>"\(\int \frac{1}{x^2}\,dx = \ln|x^2| + C\)" 오류</strong>: 분수만 보면 무조건 \(\ln\)을 씌우는 과잉 일반화! → <strong>처방</strong>: 칠판에 \(\int \frac{1}{x}\,dx\)와 \(\int \frac{1}{x^2}\,dx = \int x^{-2}\,dx = -x^{-1}+C\)를 빨간 박스로 나란히 대비시키고, "분모의 미분이 분자에 있을 때(\(\frac{f'}{f}\))만 \(\ln|f|\), 단순 거듭제곱 \(x^{-n}\) (\(n \neq 1\))은 거듭제곱 공식!"을 1초 구별 루틴으로 훈련한다.
+          ② <strong>치환 후 \(dx\)를 \(du\)로 고치지 않거나(예: \(\int \sin(2x)\,dx = -\cos(2x)+C\)), 정적분 구간을 그대로 두는 오류</strong>: 특히 \(u = g(x)\) 치환 시 \(dx = \frac{du}{g'(x)}\) 계수 누락과 적분구간 미변환이 내신 감점 1순위. → <strong>처방</strong>: 치환할 때 <strong>「3종 세트 동시 교체표」</strong>(\(u = \square\), \(du = \square\,dx\), \(x: a\to b \implies u: g(a)\to g(b)\))를 반드시 오른쪽 여백에 세 줄로 적고 지우면서 대입하게 한다.
+          ③ <strong>삼각치환에서 \(\theta\) 범위를 생략해 \(\sqrt{\cos^2\theta} = \cos\theta\)를 무비판적으로 쓰는 습관</strong>: → <strong>처방</strong>: \(-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}\) 위에서 \(\cos\theta \ge 0\) 그래프를 직접 그려 보여 주어, 왜 굳이 그 구간을 골랐는지 논리적 필연성을 체감시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          치환적분은 <strong>'외국 화폐 환전'</strong>에 비유한다. 한국 원화(\(x\))로 계산하기 복잡한 가격표를 미국 달러(\(u = g(x)\))로 환전하면, 물건값(\(f(g(x))\))뿐 아니라 환율 보정(\(dx \to du\))과 시작·끝 금액(적분구간 \(a, b \to g(a), g(b)\))을 <strong>전부 달러 기준으로 맞춰야</strong> 한다. 부정적분에서는 마지막에 다시 원화(\(x\))로 재환전해 주어야 하지만, <strong>정적분에서는 달러 기준 그대로 끝까지 계산하면 재환전할 필요가 없다</strong>는 점이 학생들에게 엄청난 해방감을 준다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          2단원 '합성함수의 미분법'과 '삼각함수 반각 공식'이 직결 선수이다. 특히 삼각치환 \(\int_0^a \sqrt{a^2-x^2}\,dx\)에서 반드시 \(\cos^2\theta = \frac{1+\cos 2\theta}{2}\)가 필요하므로 반각 공식을 미리 2분 복습해야 수업이 끊기지 않는다. 후속으로 2장의 급수 \(\lim_{n\to\infty}\sum\frac{n}{n^2+k^2} = \int_0^1 \frac{1}{1+x^2}\,dx = \frac{\pi}{4}\)와 대학 미적분학의 야코비안(Jacobian) 다중적분 치환으로 바로 확장된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          부정적분 계산 연습 첫날에는 반드시 <strong>"구한 답을 머릿속(또는 옆줄)으로 미분해 피적분함수가 도로 나오는지 확인하기"</strong>를 채점 전 자가 검산 루틴으로 의무화하라. 삼각치환은 교육과정상 부정적분에서 역삼각함수(\(\arcsin, \arctan\))를 직접 쓰지 않으므로, 평가 문항은 반드시 <strong>정적분 형태</strong>(구간이 특수각 \(\theta = 0, \frac{\pi}{6}, \frac{\pi}{4}, \frac{\pi}{3}, \frac{\pi}{2}\)로 떨어지도록 설계)로 출제해야 한다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>부분적분법 (Integration by Parts) — 곱의 미분의 역연산</h2>
+
+    <p>
+      \(\int x e^x\,dx\), \(\int x \sin x\,dx\), \(\int \ln x\,dx\)처럼 서로 다른 종류의 두 함수가 곱해져 있는데 속미분 구조가 없어 치환적분이 통하지 않을 때,
+      <strong>곱의 미분법</strong>을 거꾸로 되돌린 <strong>부분적분법</strong>이 결정적인 열쇠가 됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>부분적분법 공식</strong>
+      두 함수 \(u(x), v(x)\)가 미분가능하고 \(u'(x), v'(x)\)가 연속일 때,
+      $$ \int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx $$
+      <p>미분 형식(\(du = u'(x)\,dx,\; dv = v'(x)\,dx\))으로 간략히 쓰면 \(\displaystyle \int u\,dv = uv - \int v\,du\)이며, 정적분에서는 다음과 같다:</p>
+      $$ \int_a^b u(x)v'(x)\,dx = \Bigl[\,u(x)v(x)\,\Bigr]_a^b - \int_a^b u'(x)v(x)\,dx $$
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 곱의 미분법의 역연산</strong>
+      <p>두 미분가능한 함수 \(u(x), v(x)\)의 곱을 미분하면</p>
+      $$ \bigl\{u(x)v(x)\bigr\}' = u'(x)v(x) + u(x)v'(x) $$
+      <p>따라서 \(\displaystyle u(x)v'(x) = \bigl\{u(x)v(x)\bigr\}' - u'(x)v(x)\)이고, 양변을 \(x\)에 대하여 부정적분하면</p>
+      $$ \int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx \qquad \blacksquare $$
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="부분적분법의 직사각형 넓이 기하 증명: uv = ∫ u dv + ∫ v du">
+        <rect x="0" y="0" width="680" height="320" rx="8" fill="#ffffff" />
+        <text x="340" y="26" font-size="14" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e293b">부분적분의 기하적 증명: 직사각형 넓이 분할  [uv] = ∫ u dv + ∫ v du</text>
+
+        <!-- Axes in (u, v) plane, origin at (86, 260) -->
+        <line x1="65" y1="260" x2="392" y2="260" stroke="#334155" stroke-width="2" />
+        <polygon points="392,260 383,255 383,265" fill="#334155" />
+        <line x1="86" y1="278" x2="86" y2="48" stroke="#334155" stroke-width="2" />
+        <polygon points="86,48 81,57 91,57" fill="#334155" />
+        <text x="396" y="264" font-size="13" font-family="sans-serif" font-weight="700" fill="#334155">u</text>
+        <text x="86" y="42" font-size="13" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">v</text>
+        <text x="73" y="275" font-size="12" font-family="sans-serif" fill="#475569">O</text>
+
+        <!-- Region 1: Small rectangle u(a)*v(a) from (86, 202) to (172, 260) -->
+        <rect x="86" y="202" width="86" height="58" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3" />
+        <text x="129" y="235" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#64748b">u(a)·v(a)</text>
+
+        <!-- Region 2 (Blue): ∫ v du = area below curve from u(a)=172 to u(b)=344 down to v=0 (y=260) -->
+        <path d="M 172 260 L 172 202 C 228 192, 290 138, 344 78 L 344 260 Z" fill="rgba(37,99,235,0.18)" stroke="none" />
+        <!-- Region 3 (Amber): ∫ u dv = area left of curve from v(a)=202 to v(b)=78 across to u=0 (x=86) -->
+        <path d="M 86 202 L 172 202 C 228 192, 290 138, 344 78 L 86 78 Z" fill="rgba(217,119,6,0.18)" stroke="none" />
+
+        <!-- Outer dashed boundary of large rectangle u(b)*v(b) -->
+        <rect x="86" y="78" width="258" height="182" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="5,3" />
+
+        <!-- Sample vertical strip v du and horizontal strip u dv -->
+        <rect x="260" y="156" width="12" height="104" fill="rgba(37,99,235,0.38)" stroke="#1d4ed8" stroke-width="1" />
+        <text x="266" y="253" font-size="9.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e3a8a">du</text>
+        <rect x="86" y="114" width="221" height="11" fill="rgba(217,119,6,0.38)" stroke="#b45309" stroke-width="1" />
+        <text x="98" y="123" font-size="9.5" font-family="sans-serif" font-weight="700" fill="#78350f">dv</text>
+
+        <!-- Smooth parametric curve (u(x), v(x)) -->
+        <path d="M 172 202 C 228 192, 290 138, 344 78" fill="none" stroke="#0f172a" stroke-width="2.8" />
+
+        <!-- Endpoints A and B -->
+        <circle cx="172" cy="202" r="4.5" fill="#dc2626" />
+        <circle cx="344" cy="78" r="4.5" fill="#dc2626" />
+        <text x="176" y="218" font-size="11" font-family="sans-serif" font-weight="700" fill="#b91c1c">A(u(a), v(a))</text>
+        <text x="336" y="69" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="end" fill="#b91c1c">B(u(b), v(b))</text>
+
+        <!-- Region labels -->
+        <text x="190" y="152" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#b45309">∫ u dv</text>
+        <text x="190" y="168" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#92400e">(= ∫ u v' dx)</text>
+
+        <text x="304" y="205" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1d4ed8">∫ v du</text>
+        <text x="304" y="221" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#1e40af">(= ∫ v u' dx)</text>
+
+        <!-- Axis tick labels -->
+        <text x="172" y="276" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">u(a)</text>
+        <text x="344" y="276" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">u(b)</text>
+        <text x="79" y="206" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="end" fill="#334155">v(a)</text>
+        <text x="79" y="82" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="end" fill="#334155">v(b)</text>
+
+        <!-- Right summary card -->
+        <rect x="414" y="54" width="248" height="232" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="538" y="78" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#0f172a">ㄱ자 영역 넓이 분해</text>
+
+        <line x1="430" y1="88" x2="646" y2="88" stroke="#e2e8f0" stroke-width="1.2" />
+
+        <text x="430" y="110" font-size="11.5" font-family="sans-serif" fill="#334155">① 큰 직사각형 − 작은 직사각형:</text>
+        <text x="538" y="130" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#0f172a">u(b)v(b) − u(a)v(a) = [ uv ]<tspan font-size="9" dy="3">a</tspan><tspan font-size="9" dy="-9" dx="-5">b</tspan></text>
+
+        <text x="430" y="156" font-size="11.5" font-family="sans-serif" fill="#334155">② 곡선이 ㄱ자 영역을 정확히 양분:</text>
+        <text x="538" y="178" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#b45309">주황(∫ u dv)</text>
+        <text x="538" y="196" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1d4ed8">+ 파랑(∫ v du)</text>
+
+        <rect x="428" y="212" width="220" height="58" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="538" y="233" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e3a8a">∫ u dv = [ uv ] − ∫ v du</text>
+        <text x="538" y="254" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#1e40af">⇒ ∫ u v' dx = [ uv ] − ∫ u' v dx</text>
+      </svg>
+      <div class="caption">부분적분은 (u, v) 평면 위 직사각형 넓이 차 u(b)v(b) − u(a)v(a)가 가로 적분(∫ u dv)과 세로 적분(∫ v du)의 합으로 나뉜다는 기하적 항등식이다. (2장의 역함수 넓이 합 공식과 본질적으로 동일한 그림!)</div>
+    </div>
+
+    <h3>\(u\)(미분할 함수) vs \(v'\)(적분할 함수) 선택 전략: 로·다·삼·지 (LIATE)</h3>
+
+    <p>
+      부분적분은 두 곱 인자 중 <strong>어느 쪽을 미분(\(u \to u'\))하고 어느 쪽을 적분(\(v' \to v\))하느냐</strong>에 따라 식이 마법처럼 단순해지기도, 반대로 더 끔찍하게 복잡해지기도 합니다.
+      핵심 기준은 단 하나, 우변에 새로 생기는 적분 \(\int u' v\,dx\)가 원래 적분보다 <strong>더 쉬워져야 한다</strong>는 것입니다.
+      이를 한국 고교 교육과정에서는 <strong>「로 · 다 · 삼 · 지」</strong>, 영미권에서는 <strong>「LIATE」</strong> 우선순위로 정리합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>부분적분 우선순위: 로 · 다 · 삼 · 지 (LIATE)</strong>
+      $$ \underbrace{\textbf{로}\text{그함수 } (\ln x)}_{\text{L (Logarithmic)}} \;\longrightarrow\; \underbrace{(\text{역삼각함수})}_{\text{I (Inverse trig)}} \;\longrightarrow\; \underbrace{\textbf{다}\text{항함수 } (x^n)}_{\text{A (Algebraic)}} \;\longrightarrow\; \underbrace{\textbf{삼}\text{각함수 } (\sin x, \cos x)}_{\text{T (Trigonometric)}} \;\longrightarrow\; \underbrace{\textbf{지}\text{수함수 } (e^x, a^x)}_{\text{E (Exponential)}} $$
+      <ul>
+        <li><strong>왼쪽에 가까울수록 \(u(x)\) (그대로 두고 미분할 함수)</strong>: \(\ln x\)는 미분하면 대수식 \(\frac{1}{x}\)로 변신해 로그가 사라지고, 다항함수 \(x^n\)은 미분할수록 차수가 \(n \to n-1 \to \dots \to 0\)으로 줄어들어 소멸한다!</li>
+        <li><strong>오른쪽에 가까울수록 \(v'(x)\) (적분할 함수)</strong>: \(e^x, \sin x, \cos x\)는 아무리 여러 번 적분해도 형태가 복잡해지지 않고 제자리를 맴돈다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 부분적분 3대 필수 패턴 (숨은 1 · 2회 순환형 · 도표적분)</strong>
+      <p>다음 부정적분을 구하시오.</p>
+      <p>(1) \(\displaystyle \int \ln x\,dx\) &emsp; (2) \(\displaystyle \int e^x \sin x\,dx\) &emsp; (3) \(\displaystyle \int x^3 e^{2x}\,dx\)</p>
+      <ol>
+        <li>
+          <strong>(1) 숨어 있는 \(1\) 기법 (\(\int \ln x\,dx\))</strong>:
+          \(\ln x = 1 \cdot \ln x\)로 보고 로·다·삼·지에 따라 \(u = \ln x\)(로그), \(v' = 1\)(다항)으로 잡는다.
+          그러면 \(u' = \frac{1}{x},\; v = x\)이므로:
+          $$ \int 1 \cdot \ln x\,dx = x\ln x - \int \frac{1}{x}\cdot x\,dx = x\ln x - \int 1\,dx = \mathbf{x\ln x - x + C} $$
+          <em>(수능·내신 초빈출 결과이므로 공식처럼 기억해 두되, 언제든 2줄로 재유도할 수 있어야 한다!)</em>
+        </li>
+        <li>
+          <strong>(2) 2회 순환형(부메랑형, \(\int e^x \sin x\,dx\))</strong>:
+          구하려는 적분을 \(I = \int e^x \sin x\,dx\)라 두고, 로·다·삼·지에 따라 \(u = \sin x\)(삼각), \(v' = e^x\)(지수)로 선택한다.
+          <ul>
+            <li><strong>1차 부분적분</strong> (\(u = \sin x,\; v' = e^x \implies u' = \cos x,\; v = e^x\)):
+              $$ I = e^x \sin x - \int e^x \cos x\,dx $$
+            </li>
+            <li><strong>2차 부분적분</strong> (<strong>반드시 같은 계열 유지!</strong> \(u = \cos x,\; v' = e^x \implies u' = -\sin x,\; v = e^x\)):
+              $$ \int e^x \cos x\,dx = e^x \cos x - \int e^x (-\sin x)\,dx = e^x \cos x + I $$
+            </li>
+            <li><strong>대입 후 이항하여 \(I\)에 대해 풀기</strong>:
+              $$ I = e^x \sin x - (e^x \cos x + I) = e^x(\sin x - \cos x) - I \implies 2I = e^x(\sin x - \cos x) $$
+              $$ \therefore \; I = \mathbf{\frac{1}{2}e^x(\sin x - \cos x) + C} $$
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>(3) 도표적분법 (Tabular Integration / DI Method)으로 \(\int x^3 e^{2x}\,dx\) 10초 완성</strong>:
+          다항함수 \(x^3\)이 \(0\)이 될 때까지 3번 부분적분을 되풀이하면 괄호 부호 실수가 폭증한다.
+          아래처럼 <strong>D열(계속 미분)</strong>과 <strong>I열(계속 적분)</strong>을 세로로 적고 교대 부호(\(+, -, +, -\))를 붙여 대각선 곱을 합한다:
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped">
+      <caption>도표적분법(DI Method) 시연 · \(\displaystyle \int x^3 e^{2x}\,dx\)</caption>
+      <thead>
+        <tr>
+          <th>부호</th>
+          <th>D열 (미분 \(u \to u' \to \cdots\))</th>
+          <th>대각선 결합 방향</th>
+          <th>I열 (적분 \(v' \to v \to \cdots\))</th>
+          <th>곱해진 결과 항</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(+\)</strong></td>
+          <td>\(x^3\)</td>
+          <td>\(\searrow\) (오른쪽 한 칸 아래와 곱)</td>
+          <td>\(e^{2x}\)</td>
+          <td>\(+\,x^3 \cdot \dfrac{1}{2}e^{2x}\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(-\)</strong></td>
+          <td>\(3x^2\)</td>
+          <td>\(\searrow\)</td>
+          <td>\(\dfrac{1}{2}e^{2x}\)</td>
+          <td>\(-\,3x^2 \cdot \dfrac{1}{4}e^{2x}\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(+\)</strong></td>
+          <td>\(6x\)</td>
+          <td>\(\searrow\)</td>
+          <td>\(\dfrac{1}{4}e^{2x}\)</td>
+          <td>\(+\,6x \cdot \dfrac{1}{8}e^{2x}\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(-\)</strong></td>
+          <td>\(6\)</td>
+          <td>\(\searrow\)</td>
+          <td>\(\dfrac{1}{8}e^{2x}\)</td>
+          <td>\(-\,6 \cdot \dfrac{1}{16}e^{2x}\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(+\)</strong></td>
+          <td><strong>\(0\) (종료!)</strong></td>
+          <td>\(\longrightarrow\) (\(\int 0\,dx = C\))</td>
+          <td>\(\dfrac{1}{16}e^{2x}\)</td>
+          <td>\(+ C\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      표의 마지막 열을 모두 더하면 부분적분 3회를 부호 실수 없이 단번에 완성합니다:
+      $$ \int x^3 e^{2x}\,dx = e^{2x}\left(\frac{1}{2}x^3 - \frac{3}{4}x^2 + \frac{3}{4}x - \frac{3}{8}\right) + C $$
+    </p>
+
+    <div class="warn-box">
+      <strong>부분적분 2대 치명적 함정!</strong>
+      <ul>
+        <li><strong>함정 ① 순환형 2차 단계에서 \(u, v'\) 역할 뒤집기</strong>: \(\int e^x \sin x\,dx\)에서 1차는 \(u=\sin x,\; v'=e^x\)로 해 놓고 2차에서 \(u=e^x,\; v'=\cos x\)로 바꾸면, 1차 연산을 정확히 되감아 버려 <strong>\(I = I\)라는 무의미한 항등식</strong>으로 제자리걸음한다! 2회 이상 부분적분할 때는 반드시 <strong>동일한 함수군에 \(u\) 역할 유지</strong>!</li>
+        <li><strong>함정 ② 치환이 먼저인 식에 무작정 LIATE 적용</strong>: \(\int x^3 e^{x^2}\,dx\)은 \(e^{x^2}\) 자체가 초등함수로 적분 불가이므로 \(v' = e^{x^2}\)로 잡으면 막힌다! 먼저 \(t = x^2\) (\(dt = 2x\,dx\))로 <strong>치환</strong>해 \(\frac{1}{2}\int t e^t\,dt\)로 바꾼 뒤 부분적분을 써야 한다!</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>치환적분 vs 부분적분 실전 의사결정표 (Integral Strategy Matrix)</caption>
+      <thead>
+        <tr>
+          <th>판별 항목</th>
+          <th>치환적분법 (Substitution)</th>
+          <th>부분적분법 (Integration by Parts)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>대응하는 미분법칙</strong></td>
+          <td>합성함수의 미분법 (연쇄법칙) \(\{F(g(x))\}' = F'(g(x))g'(x)\)</td>
+          <td>곱의 미분법 \((uv)' = u'v + uv'\)</td>
+        </tr>
+        <tr>
+          <td><strong>피적분함수 핵심 신호</strong></td>
+          <td>① 괄호·지수·근호 안 속함수 \(g(x)\)와 그 <strong>도함수 \(g'(x)\)</strong>(상수배)가 함께 곱해짐<br>② 분수 꼴에서 분자가 분모의 미분(\(\frac{f'}{f}\))<br>③ \(\sqrt{a^2-x^2}\) 또는 \(\frac{1}{a^2+x^2}\) (삼각치환)</td>
+          <td>① <strong>서로 다른 함수군</strong>의 곱(다항×지수, 다항×삼각, 다항×로그, 지수×삼각)이며 속미분 관계가 없음<br>② 단독 로그함수(\(\ln x\)) — 숨은 \(1\)을 곱해 적용</td>
+        </tr>
+        <tr>
+          <td><strong>1차 점검 질문</strong></td>
+          <td><em>"식 속 한 덩어리를 미분했을 때, 나머지 곱 인자가 상수배로 사라지는가?"</em></td>
+          <td><em>"로·다·삼·지 순서로 \(u\)를 미분하고 \(v'\)를 적분하면 새 적분이 단순해지는가?"</em></td>
+        </tr>
+        <tr>
+          <td><strong>대표 예시 (비교!)</strong></td>
+          <td>\(\displaystyle \int x e^{x^2}\,dx\) (\(u=x^2\) → \(\frac{1}{2}e^{x^2}+C\))<br>\(\displaystyle \int \frac{\ln x}{x}\,dx\) (\(u=\ln x\) → \(\frac{1}{2}(\ln x)^2+C\))<br>\(\displaystyle \int \sin^2 x \cos x\,dx\) (\(u=\sin x\))</td>
+          <td>\(\displaystyle \int x e^x\,dx\) (\(u=x, v'=e^x\) → \((x-1)e^x+C\))<br>\(\displaystyle \int x \ln x\,dx\) (\(u=\ln x, v'=x\))<br>\(\displaystyle \int e^x \sin x\,dx\) (2회 순환형)</td>
+        </tr>
+        <tr>
+          <td><strong>정적분 시 최다 실수</strong></td>
+          <td>치환 후 <strong>적분구간 \([a, b]\)를 \([g(a), g(b)]\)로 바꾸지 않음</strong></td>
+          <td>\(\bigl[uv\bigr]_a^b\) 경계 대입 누락, 뒤 적분 앞 <strong>마이너스(\(-\)) 부호 분배 실수</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>정적분의 치환적분·부분적분과 대칭 치환</h2>
+
+    <p>
+      정적분에서 치환적분법을 쓸 때는 부정적분처럼 원래 문자 \(x\)로 되돌릴 필요가 전혀 없습니다.
+      대신 <strong>피적분함수 · 미소량(\(dx \to du\)) · 적분구간(\(a, b \to g(a), g(b)\))</strong> 세 가지를 반드시 <strong>한 번에 동시 변환</strong>해야 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>정적분의 치환적분과 대칭 성질</strong>
+      <ul>
+        <li>
+          <strong>정적분의 치환적분</strong> (\(u = g(x)\), \(g'(x)\) 연속):
+          $$ \int_a^b f\bigl(g(x)\bigr)\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du $$
+          <em>(주의: \(g(a) &gt; g(b)\)로 하한이 상한보다 커져도 그대로 계산하거나, 마이너스를 붙여 \(-\int_{g(b)}^{g(a)} f(u)\,du\)로 뒤집으면 정확하다!)</em>
+        </li>
+        <li>
+          <strong>우함수·기함수 대칭 구간 \([-a, a]\)</strong> (\(t = -x\) 치환 결과):
+          $$ \text{우함수 } f(-x)=f(x) \implies \int_{-a}^{a} f(x)\,dx = 2\int_0^a f(x)\,dx, \qquad \text{기함수 } f(-x)=-f(x) \implies \int_{-a}^{a} f(x)\,dx = 0 $$
+        </li>
+        <li>
+          <strong>구간 반전 대칭 치환 (\(t = a + b - x\))</strong>:
+          $$ \int_a^b f(x)\,dx = \int_a^b f(a + b - x)\,dx $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 정적분 구간 변환 · 대칭 치환 · 정적분 부분적분</strong>
+      <p>다음 정적분의 값을 구하시오.</p>
+      <p>(1) \(\displaystyle \int_1^e \frac{(\ln x)^2}{x}\,dx\) &emsp; (2) \(\displaystyle \int_0^{\frac{\pi}{2}} \frac{\sin x}{\sin x + \cos x}\,dx\) &emsp; (3) \(\displaystyle \int_1^e x \ln x\,dx\)</p>
+      <ol>
+        <li>
+          <strong>(1) 정적분 치환(3요소 동시 변환)</strong>:
+          \(u = \ln x\)라 하면 \(du = \frac{1}{x}\,dx\), 구간은 \(x = 1 \Rightarrow u = 0\), \(x = e \Rightarrow u = 1\).
+          $$ \int_1^e \frac{(\ln x)^2}{x}\,dx = \int_0^1 u^2\,du = \left[\frac{1}{3}u^3\right]_0^1 = \mathbf{\frac{1}{3}} $$
+        </li>
+        <li>
+          <strong>(2) 구간 반전 대칭 치환 (\(u = \frac{\pi}{2} - x\))</strong>:
+          구하려는 값을 \(I\)라 하고 \(u = \frac{\pi}{2} - x\)로 치환하면 \(du = -dx\), \(x: 0 \to \frac{\pi}{2} \implies u: \frac{\pi}{2} \to 0\), 그리고 \(\sin(\frac{\pi}{2}-u) = \cos u,\; \cos(\frac{\pi}{2}-u) = \sin u\).
+          $$ I = \int_{\frac{\pi}{2}}^{0} \frac{\cos u}{\cos u + \sin u}(-du) = \int_0^{\frac{\pi}{2}} \frac{\cos u}{\sin u + \cos u}\,du = \int_0^{\frac{\pi}{2}} \frac{\cos x}{\sin x + \cos x}\,dx $$
+          원래 식과 변끼리 더하면 분자와 분모가 완전히 약분된다!
+          $$ 2I = \int_0^{\frac{\pi}{2}} \frac{\sin x + \cos x}{\sin x + \cos x}\,dx = \int_0^{\frac{\pi}{2}} 1\,dx = \frac{\pi}{2} \implies I = \mathbf{\frac{\pi}{4}} $$
+        </li>
+        <li>
+          <strong>(3) 정적분의 부분적분</strong>:
+          로·다·삼·지에 따라 \(u = \ln x\)(로그), \(v' = x\)(다항) \(\implies u' = \frac{1}{x},\; v = \frac{1}{2}x^2\).
+          $$ \int_1^e x \ln x\,dx = \left[\frac{1}{2}x^2 \ln x\right]_1^e - \int_1^e \frac{1}{x}\cdot\frac{1}{2}x^2\,dx = \left(\frac{1}{2}e^2 - 0\right) - \left[\frac{1}{4}x^2\right]_1^e = \frac{1}{2}e^2 - \left(\frac{1}{4}e^2 - \frac{1}{4}\right) = \mathbf{\frac{e^2 + 1}{4}} $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 부분적분법(LIATE 원리·직사각형 기하·순환형·도표적분)</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "\(\int x e^{x^2}\,dx\)은 치환적분으로 2줄 만에 풀리는데, 차수가 더 낮은 \(\int x e^x\,dx\)는 왜 치환적분이 전혀 먹히지 않을까요?"
+          ② "곱의 미분법 \((uv)' = u'v + uv'\)에서 양변을 적분하면 공식이 나오는데, 대체 \(u\)와 \(v'\)를 어떤 기준으로 나누어야 우변 적분이 더 쉬워질까요?"
+          ③ "\(\int \ln x\,dx\)는 함수가 달랑 하나뿐인데 어떻게 '두 함수의 곱'으로 볼 수 있을까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>로·다·삼·지를 맹목적으로 외워 이유를 모름</strong>: \(\int x^3 e^{x^2}\,dx\)나 \(\int \frac{\ln x}{x}\,dx\) 같은 치환 우선 문제에서도 무조건 부분적분으로 돌진해 막힌다. → <strong>처방</strong>: 항상 <strong>"1순위: 기본공식·변형 → 2순위: 치환적분 확인(속미분 존재?) → 3순위: 부분적분(LIATE)"</strong>의 3단계 알고리즘을 칠판 모서리에 상시 게시한다.
+          ② <strong>\(v' \to v\) 적분과 \(u \to u'\) 미분의 방향을 거꾸로 씀</strong>: 특히 정적분에서 \(\bigl[u v\bigr]_a^b\) 자리에 \(\bigl[u v'\bigr]_a^b\)를 쓰거나, 뒤 적분 앞 마이너스를 \(v\)의 음수 부호와 합칠 때 괄호를 빠뜨려 부호가 틀린다. → <strong>처방</strong>: 풀이 초기에 반드시 2×2 격자(\(u = \;\;,\; v' = \;\;\) / \(u' = \;\;,\; v = \;\;\))를 쓰고, '그대로×적분 \(-\) \(\int\) 미분×적분'의 화살표 경로를 고정시킨다.
+          ③ <strong>\(\int e^x \sin x\,dx\) 2차 단계에서 \(u, v'\) 역할을 바꿔 \(I = I\)에 빠짐</strong>: → <strong>처방</strong>: "부메랑이 돌아오게 하려면 두 번째 던질 때도 같은 손(같은 계열을 \(u\))으로 던져야 한다!"고 강조하고, 의도적으로 뒤집었을 때 \(I = I\)가 나오는 장면을 칠판에서 한 번 직접 시연해 주면 영구 예방된다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          교과서의 대수 증명(\((uv)'\) 이항) 직후에 위 SVG #2의 <strong>직사각형 넓이 분할 그림(\([uv] = \int u\,dv + \int v\,du\))</strong>을 1분간 보여 주라. 학생들이 "아! 부분적분이 사실 직사각형에서 한쪽 넓이를 빼서 다른 쪽 넓이를 구하는 거였구나!" 하고 눈이 번쩍 뜨이며, 2장의 역함수 넓이 합 공식(\(ab - cd\))을 만났을 때 두 개념이 하나로 관통하는 짜릿한 경험을 하게 된다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          미적분Ⅰ '곱의 미분법'이 직접 선수이며, 1장 앞 절 '치환적분법'과 쌍벽을 이룬다. 후속으로 2장 역함수 정적분 합 공식의 대수적 증명, 점화식 적분(\(I_n = \int \sin^n x\,dx\) 월리스 공식), 대학 공업수학의 라플라스 변환·푸리에 급수 계수 계산(\(\int f(t)e^{-st}\,dt\), \(\int f(x)\cos(nx)\,dx\))에 매일같이 사용된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          도표적분(DI Method)은 교과서 본문 필수 용어는 아니지만 \(\int x^2 \sin x\,dx\), \(\int x^3 e^{2x}\,dx\) 같은 다항×초월 다회 부분적분에서 계산 시간을 절반 이하로 줄여 주고 부호 실수를 획기적으로 낮추므로, 정석 풀이를 먼저 익힌 뒤 <strong>실전 검산·단축 도구</strong>로 소개하면 학생 호응이 폭발적이다. 단, 서술형 평가에서는 반드시 <strong>도표 결과를 부분적분 등식으로 풀어서 서술</strong>하도록 지도한다.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2장: 정적분과 급수의 합 사이의 관계 -->
+    <!-- ===================================================================== -->
+    <h1>정적분과 급수의 합 사이의 관계</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12미적Ⅱ03-04</var> <var>12미적Ⅱ03-05</var></span>
+      <ul>
+        <li><strong>대수 · 수열의 합</strong>: 시그마 기호 \(\sum_{k=1}^{n} a_k\)의 선형성, 자연수 거듭제곱 합(\(\sum k = \frac{n(n+1)}{2}\), \(\sum k^2 = \frac{n(n+1)(2n+1)}{6}\), \(\sum k^3 = \left\{\frac{n(n+1)}{2}\right\}^2\)).</li>
+        <li><strong>미적분Ⅰ · 정적분과 넓이</strong>: 미적분의 기본정리 \(\int_a^b f(x)\,dx = F(b)-F(a)\), 곡선과 \(x\)축 및 두 곡선 사이의 넓이 \(\int_a^b |f(x)-g(x)|\,dx\).</li>
+        <li><strong>미적분Ⅱ · 1단원 수열의 극한과 급수</strong>: 수열의 극한 성질, 조임정리(샌드위치 정리), 역함수의 존재 조건(일대일 대응, 연속 순증가/순감소).</li>
+      </ul>
+    </div>
+
+    <p>
+      고대 그리스의 아르키메데스는 포물선으로 둘러싸인 넓이를 구하기 위해 도형 내부를 끝없이 작은 삼각형으로 채웠습니다.
+      이 아이디어를 현대 해석학으로 정교화한 것이 <strong>구분구적법</strong>과 <strong>리만합(Riemann Sum)</strong>입니다.
+      미적분 기호 \(\displaystyle \int\) 자체가 영단어 합(<em>Summa</em>)의 첫 글자 <strong>S</strong>를 길게 늘여 놓은 것이라는 사실은,
+      정적분의 진짜 정체가 <strong>무한히 잘게 쪼갠 직사각형 넓이들의 합(\(\lim_{n\to\infty}\sum\))</strong>임을 웅변합니다.
+    </p>
+
+    <h2>구분구적법의 직관과 리만합의 극한</h2>
+
+    <div class="formula-box">
+      <strong>정적분과 급수의 합 사이의 관계 (리만합의 극한)</strong>
+      함수 \(f(x)\)가 닫힌구간 \([a, b]\)에서 연속일 때, 구간 \([a, b]\)를 \(n\)등분하여
+      $$ \Delta x = \frac{b - a}{n}, \qquad x_k = a + k\Delta x = a + \frac{b - a}{n}k \quad (k = 0, 1, 2, \dots, n) $$
+      라 하면 다음 등식이 성립한다:
+      $$ \lim_{n \to \infty} \sum_{k=1}^{n} f(x_k)\,\Delta x = \lim_{n \to \infty} \sum_{k=1}^{n} f\!\left(a + \frac{b-a}{n}k\right)\frac{b-a}{n} = \int_a^b f(x)\,dx $$
+      <p>
+        <strong>좌종점 합(\(k = 0\)부터 \(n-1\)까지)도 극한값은 동일하다</strong>:
+        \(\displaystyle \lim_{n \to \infty} \sum_{k=0}^{n-1} f(x_k)\,\Delta x = \int_a^b f(x)\,dx\).
+      </p>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 직관 · 조임정리(상합과 하합의 수렴)와 미적분의 기본정리 연결</strong>
+      <p>편의상 닫힌구간 \([a, b]\)에서 \(f(x) \ge 0\)이고 단조증가한다고 하자. \(n\)등분된 \(k\)번째 소구간 \([x_{k-1}, x_k]\) (폭 \(\Delta x = \frac{b-a}{n}\))에서 곡선 아래 실제 넓이를 \(S_k\)라 하면,</p>
+      $$ f(x_{k-1})\,\Delta x \;\le\; S_k \;\le\; f(x_k)\,\Delta x $$
+      <p>\(k = 1\)부터 \(n\)까지 변끼리 모두 더하면 실제 전체 넓이 \(S = \int_a^b f(x)\,dx\)는 내접 직사각형 합(하합 \(L_n\))과 외접 직사각형 합(상합 \(U_n\)) 사이에 끼인다:</p>
+      $$ L_n = \sum_{k=1}^{n} f(x_{k-1})\,\Delta x \;\le\; \int_a^b f(x)\,dx \;\le\; \sum_{k=1}^{n} f(x_k)\,\Delta x = U_n $$
+      <p>이때 상합과 하합의 차 \(U_n - L_n\)을 망원합으로 정리하면 중간 항들이 모두 소거되어 양 끝값의 차만 남는다:</p>
+      $$ 0 \;\le\; U_n - L_n = \bigl\{f(b) - f(a)\bigr\}\Delta x = \bigl\{f(b) - f(a)\bigr\}\cdot\frac{b - a}{n} \xrightarrow{\;n \to \infty\;} 0 $$
+      <p>
+        따라서 조임정리에 의해 \(\displaystyle \lim_{n\to\infty} L_n = \lim_{n\to\infty} U_n = \int_a^b f(x)\,dx\)이다.
+        <em>(일반적인 연속함수에서도 구간을 잘게 쪼개면 각 소구간에서의 최댓값과 최솟값의 차가 균등하게 \(0\)에 수렴하므로 동일한 결론이 성립한다.)</em> \(\blacksquare\)
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 275" width="720" height="275" role="img" aria-label="구분구적법 n등분 직사각형 막대의 합이 n이 무한대로 갈 때 정적분 넓이로 수렴하는 도식">
+        <rect x="0" y="0" width="720" height="275" rx="8" fill="#ffffff" />
+        <text x="360" y="25" font-size="14" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e293b">구분구적법의 직관: n등분 직사각형 막대의 합(리만합) → 정적분</text>
+
+        <!-- Left Panel: n = 5 rectangles -->
+        <rect x="18" y="42" width="286" height="196" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="161" y="61" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1d4ed8">n = 5 등분 (우종점 직사각형 합)</text>
+
+        <!-- Left Axes -->
+        <line x1="38" y1="205" x2="290" y2="205" stroke="#334155" stroke-width="1.8" />
+        <polygon points="290,205 282,201 282,209" fill="#334155" />
+        <line x1="50" y1="216" x2="50" y2="74" stroke="#334155" stroke-width="1.8" />
+        <polygon points="50,74 46,82 54,82" fill="#334155" />
+
+        <!-- Curve y = 205 - (22 + 0.0022*(x-70)^2) for x in [70, 270] => width 200, 5 bars of width 40 -->
+        <!-- Bar heights at x=110, 150, 190, 230, 270:
+             x=70: y=183
+             x=110: dx=40 -> 22+3.5 = 25.5 -> y=179.5
+             x=150: dx=80 -> 22+14.1 = 36.1 -> y=168.9
+             x=190: dx=120 -> 22+31.7 = 53.7 -> y=151.3
+             x=230: dx=160 -> 22+56.3 = 78.3 -> y=126.7
+             x=270: dx=200 -> 22+88 = 110 -> y=95 -->
+        <!-- 5 Right-endpoint bars -->
+        <rect x="70" y="179.5" width="40" height="25.5" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="1.3" />
+        <rect x="110" y="168.9" width="40" height="36.1" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="1.3" />
+        <rect x="150" y="151.3" width="40" height="53.7" fill="rgba(37,99,235,0.28)" stroke="#1d4ed8" stroke-width="1.5" />
+        <rect x="190" y="126.7" width="40" height="78.3" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="1.3" />
+        <rect x="230" y="95.0" width="40" height="110.0" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="1.3" />
+
+        <!-- Highlight protruding error triangle on 5th bar -->
+        <path d="M 230 95 L 270 95 L 230 126.7 Z" fill="rgba(220,38,38,0.22)" stroke="none" />
+        <text x="242" y="109" font-size="9.5" font-family="sans-serif" font-weight="700" fill="#b91c1c">오차</text>
+
+        <!-- Exact smooth curve over bars -->
+        <path d="M 70 183 Q 170 172, 270 95" fill="none" stroke="#dc2626" stroke-width="2.4" />
+        <text x="275" y="93" font-size="11" font-family="sans-serif" font-weight="700" fill="#dc2626">f(x)</text>
+
+        <!-- Labels on left -->
+        <text x="70" y="220" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">a</text>
+        <text x="190" y="220" font-size="10.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1d4ed8">x<tspan font-size="8" dy="3">k</tspan></text>
+        <text x="270" y="220" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">b</text>
+        <text x="170" y="198" font-size="10" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e3a8a">Δx</text>
+        <text x="150" y="138" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#1e40af">높이 f(x<tspan font-size="8" dy="3">k</tspan><tspan dy="-3">)</tspan></text>
+
+        <!-- Middle Limit Arrow -->
+        <line x1="312" y1="138" x2="402" y2="138" stroke="#059669" stroke-width="3" />
+        <polygon points="408,138 396,131 396,145" fill="#059669" />
+        <text x="360" y="122" font-size="13" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#047857">n → ∞</text>
+        <text x="360" y="158" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#065f46">Δx = (b-a)/n → 0</text>
+        <text x="360" y="174" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#dc2626">오차 합 → 0</text>
+
+        <!-- Right Panel: n -> infinity exact integral -->
+        <rect x="416" y="42" width="286" height="196" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="559" y="61" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#047857">극한 n → ∞ (정확한 정적분 넓이)</text>
+
+        <!-- Right Axes -->
+        <line x1="436" y1="205" x2="688" y2="205" stroke="#334155" stroke-width="1.8" />
+        <polygon points="688,205 680,201 680,209" fill="#334155" />
+        <line x1="448" y1="216" x2="448" y2="74" stroke="#334155" stroke-width="1.8" />
+        <polygon points="448,74 444,82 452,82" fill="#334155" />
+
+        <!-- Continuous filled area -->
+        <path d="M 468 205 L 468 183 Q 568 172, 668 95 L 668 205 Z" fill="rgba(5,150,105,0.22)" stroke="none" />
+        <!-- Fine vertical subdivision lines suggesting dense slices -->
+        <g stroke="rgba(5,150,105,0.35)" stroke-width="0.9">
+          <line x1="484" y1="181" x2="484" y2="205" />
+          <line x1="500" y1="179" x2="500" y2="205" />
+          <line x1="516" y1="176" x2="516" y2="205" />
+          <line x1="532" y1="172" x2="532" y2="205" />
+          <line x1="548" y1="167" x2="548" y2="205" />
+          <line x1="564" y1="161" x2="564" y2="205" />
+          <line x1="580" y1="154" x2="580" y2="205" />
+          <line x1="596" y1="145" x2="596" y2="205" />
+          <line x1="612" y1="135" x2="612" y2="205" />
+          <line x1="628" y1="123" x2="628" y2="205" />
+          <line x1="644" y1="110" x2="644" y2="205" />
+          <line x1="660" y1="100" x2="660" y2="205" />
+        </g>
+        <!-- Exact curve -->
+        <path d="M 468 183 Q 568 172, 668 95" fill="none" stroke="#dc2626" stroke-width="2.4" />
+
+        <text x="585" y="185" font-size="13" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#065f46">∫[a→b] f(x) dx</text>
+        <text x="468" y="220" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">a</text>
+        <text x="668" y="220" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">b</text>
+        <text x="674" y="93" font-size="11" font-family="sans-serif" font-weight="700" fill="#dc2626">f(x)</text>
+
+        <!-- Bottom translation legend -->
+        <rect x="34" y="246" width="652" height="22" rx="4" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
+        <text x="360" y="261" font-size="11.5" font-family="sans-serif" text-anchor="middle" fill="#065f46">
+          <tspan font-weight="700">기호 1:1 번역:</tspan>   lim(n→∞) Σ  ↔  ∫   |   x<tspan font-size="8.5" dy="3">k</tspan><tspan dy="-3"> = a + ((b−a)/n)k  ↔  x   |   Δx = (b−a)/n  ↔  dx</tspan>
+        </text>
+      </svg>
+      <div class="caption">구간 [a, b]를 n등분한 직사각형들의 합에서 n을 무한히 키우면 톱니 모양의 오차 영역이 0으로 사라지며 정확히 정적분 ∫ f(x) dx로 수렴한다.</div>
+    </div>
+
+    <h2>급수를 정적분으로 바꾸는 3가지 치환 패턴 비교</h2>
+
+    <p>
+      주어진 극한 급수 \(\displaystyle \lim_{n \to \infty} \frac{1}{n} \sum_{k=1}^{n} f\!\left(a + \frac{p}{n}k\right)\)를 정적분으로 바꿀 때는
+      <strong>어디까지를 변수 \(x\)로 놓느냐</strong>에 따라 정확히 <strong>3가지 동치 표현</strong>이 나옵니다.
+      세 식은 치환적분으로 서로 똑같은 값을 주며, 문제 구조에 따라 가장 계산이 깔끔한 패턴을 골라 쓸 수 있어야 합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>리만합 \(\displaystyle \lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n} f\!\left(a + \frac{p}{n}k\right)\) → 정적분 변환 3대 패턴 비교표</caption>
+      <thead>
+        <tr>
+          <th>패턴 구분</th>
+          <th>변수 \(x\) 지정</th>
+          <th>적분구간 (\(k: 0 \to n\))</th>
+          <th>미소량 \(dx\) 대응</th>
+          <th>변환된 정적분 공식</th>
+          <th>장단점 및 추천 상황</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>패턴 ①<br>단위 구간 \([0, 1]\)</strong></td>
+          <td>\(\displaystyle x = \frac{k}{n}\)</td>
+          <td>\(k=0 \Rightarrow x=0\)<br>\(k=n \Rightarrow x=1\)<br><strong>\([0, 1]\)</strong></td>
+          <td>\(\displaystyle \frac{1}{n} \;\longrightarrow\; dx\)</td>
+          <td>\(\displaystyle \int_0^1 f(a + px)\,dx\)</td>
+          <td><strong>실수 방지 최강(만능 표준!)</strong><br>\(\frac{1}{n}\)이 그대로 \(dx\)가 되어 앞 계수 \(\frac{1}{p}\)를 빠뜨릴 위험이 0%!</td>
+        </tr>
+        <tr>
+          <td><strong>패턴 ②<br>전체 치환 \([a, a+p]\)</strong></td>
+          <td>\(\displaystyle x = a + \frac{p}{n}k\)</td>
+          <td>\(k=0 \Rightarrow x=a\)<br>\(k=n \Rightarrow x=a+p\)<br><strong>\([a, a+p]\)</strong></td>
+          <td>\(\displaystyle \frac{p}{n} \;\longrightarrow\; dx\)<br>\(\left(\frac{1}{n} = \frac{1}{p}\,dx\right)\)</td>
+          <td>\(\displaystyle \frac{1}{p}\int_a^{a+p} f(x)\,dx\)</td>
+          <td><strong>피적분함수가 가장 단순!</strong><br>\(f(x)\) 안이 깨끗해져 합성 적분이 불필요. 단, <strong>앞 계수 \(\frac{1}{p}\) 보정</strong> 절대 주의!</td>
+        </tr>
+        <tr>
+          <td><strong>패턴 ③<br>폭 치환 \([0, p]\)</strong></td>
+          <td>\(\displaystyle x = \frac{p}{n}k\)</td>
+          <td>\(k=0 \Rightarrow x=0\)<br>\(k=n \Rightarrow x=p\)<br><strong>\([0, p]\)</strong></td>
+          <td>\(\displaystyle \frac{p}{n} \;\longrightarrow\; dx\)<br>\(\left(\frac{1}{n} = \frac{1}{p}\,dx\right)\)</td>
+          <td>\(\displaystyle \frac{1}{p}\int_0^{p} f(a + x)\,dx\)</td>
+          <td>하한이 \(0\)이라 대입이 편하고 \(a+x\) 평행이동이 단순할 때 유용. 역시 <strong>\(\frac{1}{p}\) 계수 보정</strong> 필수!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>급수 → 정적분 변환 3대 빈출 함정!</strong>
+      <ul>
+        <li><strong>함정 ① 시그마 시작·끝 번호가 \(1 \sim n\)이 아닐 때</strong>:
+          \(\displaystyle \sum_{k=1}^{2n}\)에서 \(x = \frac{k}{n}\)으로 두면 \(k = 2n \Rightarrow x = 2\)이므로 구간은 \([0, 2]\)이다!
+          \(\displaystyle \sum_{k=n+1}^{2n}\)이라면 \(k=n \Rightarrow x=1,\; k=2n \Rightarrow x=2\)이므로 구간은 <strong>\([1, 2]\)</strong>!
+          절대로 무조건 \([0, 1]\)이라 외우지 말고, <strong>항상 \(k\)의 시작값과 끝값을 \(x\) 식에 대입해 극한(\(n\to\infty\))으로 하한·상한을 구하라!</strong>
+        </li>
+        <li><strong>함정 ② \(\frac{1}{n}\) 짝짓기(차수 맞춤) 실패</strong>:
+          \(\displaystyle \sum_{k=1}^{n} \frac{n}{n^2 + k^2}\)처럼 분모·분자에 \(n\)이 섞여 있으면, 먼저 <strong>\(\frac{1}{n}\) 하나를 밖으로 분리</strong>하고 남은 모든 항의 분자·분모를 \(n\)의 거듭제곱으로 나눠 <strong>\(\frac{k}{n}\) 꼴로 완전히 통일</strong>해야 한다!
+        </li>
+        <li><strong>함정 ③ 끝항 1~2개 추가·누락에 당황함</strong>:
+          \(\sum_{k=0}^{n-1}\), \(\sum_{k=1}^{n-1}\), \(\sum_{k=2}^{n+1}\) 등은 \(\sum_{k=1}^{n}\)과 유한 개(1~2개)의 막대만 다르므로, 그 넓이 차는 \(\text{유한 상수} \times \frac{1}{n} \to 0\)이다. 즉, <strong>극한 정적분 값은 완전히 똑같다!</strong></li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 리만합 → 정적분 3패턴 검증 및 삼각치환 융합</strong>
+      <p>다음 극한값을 구하시오.</p>
+      <p>(1) \(\displaystyle \lim_{n \to \infty} \frac{1}{n} \sum_{k=1}^{n} \left(1 + \frac{2k}{n}\right)^3\) (3가지 패턴 모두 비교) &emsp; (2) \(\displaystyle \lim_{n \to \infty} \sum_{k=1}^{n} \frac{n}{n^2 + k^2}\)</p>
+      <ol>
+        <li>
+          <strong>(1) 세 패턴 동치 검증 (\(a = 1,\; p = 2\))</strong>:
+          <ul>
+            <li><strong>패턴 ① (\(x = \frac{k}{n}\), 구간 \([0, 1]\), \(\frac{1}{n} \to dx\))</strong>:
+              $$ \int_0^1 (1 + 2x)^3\,dx = \left[\frac{1}{8}(1 + 2x)^4\right]_0^1 = \frac{3^4 - 1^4}{8} = \frac{80}{8} = \mathbf{10} $$
+            </li>
+            <li><strong>패턴 ② (\(x = 1 + \frac{2k}{n}\), 구간 \([1, 3]\), \(\frac{2}{n} \to dx \Rightarrow \frac{1}{n} \to \frac{1}{2}\,dx\))</strong>:
+              $$ \frac{1}{2}\int_1^3 x^3\,dx = \frac{1}{2}\left[\frac{1}{4}x^4\right]_1^3 = \frac{81 - 1}{8} = \mathbf{10} $$
+            </li>
+            <li><strong>패턴 ③ (\(x = \frac{2k}{n}\), 구간 \([0, 2]\), \(\frac{2}{n} \to dx \Rightarrow \frac{1}{n} \to \frac{1}{2}\,dx\))</strong>:
+              $$ \frac{1}{2}\int_0^2 (1 + x)^3\,dx = \frac{1}{2}\left[\frac{1}{4}(1 + x)^4\right]_0^2 = \frac{81 - 1}{8} = \mathbf{10} $$
+            </li>
+          </ul>
+          <em>세 패턴 모두 정확히 \(10\)을 얻으며, 앞의 \(\frac{1}{2}\) 보정을 실수할 여지가 없는 패턴 ① 또는 피적분함수가 단순한 패턴 ②를 상황에 맞춰 고르는 안목이 핵심이다.</em>
+        </li>
+        <li>
+          <strong>(2) \(\frac{1}{n}\) 분리 + 삼각치환 융합</strong>:
+          분자·분모를 \(n^2\)으로 나누어 \(\frac{1}{n}\)과 \(\frac{k}{n}\)을 드러낸다:
+          $$ \lim_{n\to\infty}\sum_{k=1}^{n}\frac{n}{n^2+k^2} = \lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\frac{1}{1 + \left(\frac{k}{n}\right)^2} = \int_0^1 \frac{1}{1 + x^2}\,dx $$
+          삼각치환 \(x = \tan\theta\) (\(\theta: 0 \to \frac{\pi}{4}\), \(dx = \sec^2\theta\,d\theta\))을 적용하면:
+          $$ \int_0^1 \frac{1}{1 + x^2}\,dx = \int_0^{\frac{\pi}{4}} \frac{\sec^2\theta}{\sec^2\theta}\,d\theta = \int_0^{\frac{\pi}{4}} 1\,d\theta = \mathbf{\frac{\pi}{4}} $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 구분구적법 직관과 리만합 → 정적분 3패턴 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "미적분Ⅰ에서는 정적분을 부정적분 \(F(b)-F(a)\)로 먼저 정의해 계산했습니다. 그런데 도대체 부정적분(접선 기울기의 역연산)이 왜 곡선 아래 '넓이'가 되는 걸까요? 오늘 드디어 \(\int\) 기호가 사실 \(\sum\)(Sum)에서 태어났다는 비밀을 풉니다!"
+          ② "똑같은 급수 \(\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n} f(1+\frac{2k}{n})\)를 학생 A는 \(\int_0^1 f(1+2x)\,dx\)로, 학생 B는 \(\frac{1}{2}\int_1^3 f(x)\,dx\)로 바꿨습니다. 둘 중 누가 맞을까요? 두 식은 왜 같은 값일까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>패턴 ②(\(x = a + \frac{p}{n}k\))에서 \(\Delta x = \frac{p}{n}\)인데 \(\frac{1}{n}\)을 그냥 \(dx\)로 바꿔 \(\frac{1}{p}\) 배수가 틀림</strong>: 이 단원 오답률 1위! → <strong>처방</strong>: 모든 학생에게 먼저 <strong>「패턴 ①(\(x = \frac{k}{n},\; \frac{1}{n} = dx\))」을 기본 앵커</strong>로 삼게 한 뒤, 패턴 ②나 ③을 쓰고 싶을 때는 반드시 <strong>"\(k\) 앞에 붙은 계수가 곧 \(dx\)의 값(\(\frac{p}{n} = dx\))!"</strong>이라는 황금 규칙을 체크하게 한다.
+          ② <strong>\(\sum_{k=1}^{2n}\) 또는 \(\sum_{k=n+1}^{2n}\)에서 적분구간을 무조건 \([0, 1]\)로 적음</strong>: → <strong>처방</strong>: 구간을 암기하지 말고 반드시 <strong>"하한 = \(\lim_{n\to\infty}(x\text{에 } k_{\text{시작}}\text{ 대입})\)", "상한 = \(\lim_{n\to\infty}(x\text{에 } k_{\text{끝}}\text{ 대입})\)"</strong>의 2줄 계산을 습관화한다.
+          ③ <strong>\(\frac{1}{n}\) 없이 \(\lim_{n\to\infty}\sum_{k=1}^{n} f(\frac{k}{n})\)만 있는 식을 억지로 정적분으로 바꿈</strong>: → <strong>처방</strong>: 정적분으로 수렴하려면 반드시 폭 \(\Delta x \propto \frac{1}{n}\)이 곱해져 있어야 하며, \(\frac{1}{n}\)이 남거나 모자라면 발산(\(\infty\))하거나 \(0\)으로 수렴함을 대조 사례로 보여 준다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 픽셀(해상도) 비유</strong>: 8비트 도트 그림(\(n=5\))은 계단 현상(오차)이 도드라지지만, 4K/8K 고해상도(\(n \to \infty\))로 픽셀 가로폭 \(\Delta x\)를 줄이면 곡선과 완벽히 겹쳐진다!
+          <strong>② 기호 번역 3줄 판서</strong>: 칠판에 3색 분필로 \(\color{green}{\lim_{n\to\infty}\sum_{k=1}^{n}} \to \color{green}{\int}\), \(\color{blue}{\frac{k}{n}} \to \color{blue}{x}\), \(\color{red}{\frac{1}{n}} \to \color{red}{dx}\)를 짝지어 두고, 대표 예제 2-1의 3패턴이 치환적분 \(t = 1+2x\)로 완벽히 동치임을 보여 주면 1장과 2장이 유기적으로 연결된다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          대수 '\(\sum\) 수열의 합'과 미적분Ⅱ 1단원 '수열의 극한'이 만나 정적분으로 승화하는 절정 구간이다. 바로 다음 절의 '도형의 넓이', 3장의 '입체도형 부피(\(\sum S(x_k)\Delta x \to \int S(x)\,dx\))'와 '곡선 길이(\(\sum \Delta s_k \to \int ds\))'가 모두 이 리만합 원리의 직접 복사판이다!
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 교육과정에서는 지나치게 기교적인 수열 변형(예: 복잡한 로그 곱의 극한을 강제로 \(\sum\)로 쪼개는 과잉 변형)보다는 <strong>"정적분과 급수의 합 사이의 관계를 이해하고 기본적인 급수를 정적분으로 표현·계산하는 능력"</strong>에 초점을 둔다. 객관식 선지에 3가지 패턴 중 하나만 제시되는 경우가 많으므로, 하나의 급수를 3가지 정적분으로 자유롭게 왕복 변환하는 훈련을 1차시 충분히 제공하라.
+        </li>
+      </ul>
+    </details>
+
+    <h2>정적분과 도형의 넓이 (\(x\)축·\(y\)축 기준 적분 &amp; 역함수 넓이 합)</h2>
+
+    <p>
+      미적분Ⅰ에서는 다항함수 그래프를 주로 \(x\)축에 수직인 세로 띠로 쪼개 넓이를 구했습니다.
+      그러나 미적분Ⅱ에서는 로그함수 \(y = \ln x\), 무리함수 \(y = \sqrt{x}\), 지수함수 \(y = e^x\) 등이 등장하면서
+      <strong>\(y\)축에 수직인 가로 띠로 적분하는 관점</strong>과 <strong>역함수 대칭 넓이 공식</strong>이 압도적인 위력을 발휘합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>\(x\)축 기준(세로 띠) vs \(y\)축 기준(가로 띠) 넓이 공식</strong>
+      <ul>
+        <li>
+          <strong>\(x\)축 기준 (두 곡선 \(y = f(x),\; y = g(x)\), \(a \le x \le b\))</strong>:
+          $$ S = \int_a^b \bigl|f(x) - g(x)\bigr|\,dx = \int_a^b \bigl(\text{위쪽 곡선} - \text{아래쪽 곡선}\bigr)\,dx $$
+        </li>
+        <li>
+          <strong>\(y\)축 기준 (두 곡선 \(x = g(y),\; x = h(y)\), \(c \le y \le d\))</strong>:
+          $$ S = \int_c^d \bigl|g(y) - h(y)\bigr|\,dy = \int_c^d \bigl(\text{오른쪽 곡선} - \text{왼쪽 곡선}\bigr)\,dy $$
+        </li>
+      </ul>
+      <p>
+        <strong>전략 판단</strong>: 도형을 세로로 자를 때 위·아래 경계식이 바뀌어 구간을 쪼개야 하거나, \(y = \ln x\)를 \(x = e^y\)로 바꾸면 적분이 훨씬 쉬워질 때는 주저 없이 <strong>\(y\)축 기준 가로 적분</strong>을 선택하라!
+      </p>
+    </div>
+
+    <h3>역함수 정적분의 합 공식 — 직사각형 넓이 차 \(ab - cd\)</h3>
+
+    <p>
+      역함수 \(y = f^{-1}(x)\)의 식을 직접 구할 수 없는 초월함수나 삼차 이상 다항함수(예: \(f(x) = x^3 + 2x + 1\), \(f(x) = x + e^x\))라도,
+      원래 함수와 역함수의 정적분을 <strong>함께 더하면</strong> 직사각형 두 개의 넓이 차로 단 1초 만에 계산됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>역함수 넓이 합 공식 (\(ab - cd\) 정리)</strong>
+      연속인 순증가 함수 \(y = f(x)\)가 \(f(c) = d\), \(f(a) = b\) (\(0 \le c &lt; a,\; 0 \le d &lt; b\))를 만족시킬 때, 그 역함수 \(y = f^{-1}(x)\)에 대하여 다음이 성립한다:
+      $$ \int_c^a f(x)\,dx \;+\; \int_d^b f^{-1}(x)\,dx \;=\; ab - cd $$
+      <p>
+        <em>(표기 변형 주의: 구간을 \([a, b]\), 치역을 \([c, d]\) 즉 \(f(a)=c,\; f(b)=d\)로 놓으면 \(\displaystyle \int_a^b f(x)\,dx + \int_c^d f^{-1}(x)\,dx = bd - ac\)가 된다. 문자 이름과 무관하게 공식의 본질은 항상 <strong>「(위끝 좌표들의 곱) \(-\) (아래끝 좌표들의 곱)」</strong>이다!)</em>
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="역함수 넓이 합 공식 ab - cd의 직사각형 기하 증명 도식">
+        <rect x="0" y="0" width="680" height="320" rx="8" fill="#ffffff" />
+        <text x="340" y="26" font-size="14" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e293b">역함수 정적분 합 공식의 기하 증명:  ∫[c→a] f(x) dx + ∫[d→b] f⁻¹(y) dy = ab − cd</text>
+
+        <!-- Axes, origin (84, 262) -->
+        <line x1="64" y1="262" x2="394" y2="262" stroke="#334155" stroke-width="2" />
+        <polygon points="394,262 385,257 385,267" fill="#334155" />
+        <line x1="84" y1="280" x2="84" y2="48" stroke="#334155" stroke-width="2" />
+        <polygon points="84,48 79,57 89,57" fill="#334155" />
+        <text x="398" y="266" font-size="13" font-family="sans-serif" font-weight="700" fill="#334155">x</text>
+        <text x="84" y="42" font-size="13" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">y</text>
+        <text x="72" y="277" font-size="12" font-family="sans-serif" fill="#475569">0</text>
+
+        <!-- Small rectangle c * d: (84,204) to (168,262) -->
+        <rect x="84" y="204" width="84" height="58" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
+        <text x="126" y="237" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#64748b">넓이 c·d</text>
+
+        <!-- S1 (Blue): ∫[c→a] f(x) dx below curve from x=168 to x=344 -->
+        <path d="M 168 262 L 168 204 C 232 190, 294 146, 344 74 L 344 262 Z" fill="rgba(37,99,235,0.18)" stroke="none" />
+        <!-- S2 (Green): ∫[d→b] f⁻¹(y) dy left of curve from y=204 to y=74 -->
+        <path d="M 84 204 L 168 204 C 232 190, 294 146, 344 74 L 84 74 Z" fill="rgba(5,150,105,0.18)" stroke="none" />
+
+        <!-- Sample strips -->
+        <rect x="256" y="159" width="12" height="103" fill="rgba(37,99,235,0.36)" stroke="#1d4ed8" stroke-width="1" />
+        <text x="262" y="255" font-size="9.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e3a8a">dx</text>
+        <rect x="84" y="112" width="234" height="11" fill="rgba(5,150,105,0.36)" stroke="#047857" stroke-width="1" />
+        <text x="97" y="121" font-size="9.5" font-family="sans-serif" font-weight="700" fill="#064e3b">dy</text>
+
+        <!-- Outer large rectangle a * b dashed border -->
+        <rect x="84" y="74" width="260" height="188" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="5,3" />
+
+        <!-- Strictly increasing curve y = f(x) <=> x = f⁻¹(y) -->
+        <path d="M 130 218 Q 150 211, 168 204 C 232 190, 294 146, 344 74 L 358 55" fill="none" stroke="#dc2626" stroke-width="2.6" />
+        <text x="366" y="60" font-size="11.5" font-family="sans-serif" font-weight="700" fill="#dc2626">y = f(x)</text>
+
+        <!-- Points P(c, d) and Q(a, b) -->
+        <circle cx="168" cy="204" r="4.5" fill="#dc2626" />
+        <circle cx="344" cy="74" r="4.5" fill="#dc2626" />
+        <text x="176" y="218" font-size="11.5" font-family="sans-serif" font-weight="700" fill="#b91c1c">P(c, d)</text>
+        <text x="336" y="67" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="end" fill="#b91c1c">Q(a, b)</text>
+
+        <!-- Region labels -->
+        <text x="184" y="150" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#047857">S₂ = ∫[d→b] f⁻¹(y) dy</text>
+        <text x="184" y="166" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#065f46">(가로 띠 적분)</text>
+
+        <text x="282" y="206" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1d4ed8">S₁ = ∫[c→a] f(x) dx</text>
+        <text x="282" y="222" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#1e40af">(세로 띠 적분)</text>
+
+        <!-- Axis labels -->
+        <text x="168" y="278" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e293b">c</text>
+        <text x="344" y="278" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e293b">a</text>
+        <text x="76" y="208" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="end" fill="#1e293b">d</text>
+        <text x="76" y="78" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="end" fill="#1e293b">b</text>
+
+        <!-- Right formula card -->
+        <rect x="414" y="52" width="248" height="236" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        <text x="538" y="76" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#0f172a">역함수 넓이 합 공식</text>
+        <line x1="430" y1="86" x2="646" y2="86" stroke="#e2e8f0" stroke-width="1.2" />
+
+        <text x="430" y="108" font-size="11.5" font-family="sans-serif" fill="#334155">조건: f(c) = d,  f(a) = b (순증가)</text>
+        <text x="430" y="132" font-size="11.5" font-family="sans-serif" fill="#334155">• 전체 큰 직사각형 넓이 = <tspan font-weight="700" fill="#0f172a">a · b</tspan></text>
+        <text x="430" y="152" font-size="11.5" font-family="sans-serif" fill="#334155">• 빈 작은 직사각형 넓이 = <tspan font-weight="700" fill="#64748b">c · d</tspan></text>
+        <text x="430" y="172" font-size="11.5" font-family="sans-serif" fill="#334155">• 남은 ㄱ자 영역 = <tspan font-weight="700" fill="#1d4ed8">S₁</tspan> + <tspan font-weight="700" fill="#047857">S₂</tspan></text>
+
+        <rect x="428" y="188" width="220" height="54" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+        <text x="538" y="210" font-size="13" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#065f46">S₁ + S₂ = ab − cd</text>
+        <text x="538" y="230" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#047857">(위끝 곱) − (아래끝 곱)</text>
+
+        <text x="538" y="264" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#475569">같은 곡선 y = f(x)를 x축과 y축에서</text>
+        <text x="538" y="279" font-size="10.5" font-family="sans-serif" text-anchor="middle" fill="#475569">바라본 두 정적분의 합!</text>
+      </svg>
+      <div class="caption">같은 곡선 y = f(x) (⇔ x = f⁻¹(y))의 아래 넓이 S₁과 왼쪽 넓이 S₂를 합치면, 큰 직사각형 넓이 ab에서 작은 직사각형 넓이 cd를 뺀 영역과 정확히 포개진다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>대수적 일반 증명 (치환 + 부분적분) — 음수 좌표에서도 완벽 성립!</strong>
+      <p>미분가능하고 역함수가 존재하는 함수 \(f\)가 \(f(c)=d,\; f(a)=b\)를 만족시킬 때, 역함수 적분 \(\displaystyle \int_d^b f^{-1}(y)\,dy\)에서 \(y = f(t)\)로 치환하면 \(f^{-1}(y) = t,\; dy = f'(t)\,dt\), 구간은 \(y: d \to b \implies t: c \to a\)이다.</p>
+      $$ \int_d^b f^{-1}(y)\,dy = \int_c^a t\,f'(t)\,dt $$
+      <p>우변에 <strong>부분적분법</strong>(\(u = t,\; v' = f'(t)\))을 적용하면:</p>
+      $$ \int_c^a t\,f'(t)\,dt = \Bigl[\,t\,f(t)\,\Bigr]_c^a - \int_c^a f(t)\,dt = a\,f(a) - c\,f(c) - \int_c^a f(x)\,dx = ab - cd - \int_c^a f(x)\,dx $$
+      <p>양변을 이항하면 좌표의 부호(양수·음수)나 증가·감소 여부에 상관없이 항상 \(\displaystyle \int_c^a f(x)\,dx + \int_d^b f^{-1}(x)\,dx = ab - cd\)가 성립한다! \(\blacksquare\)</p>
+    </div>
+
+    <div class="warn-box">
+      <strong>원래 함수 \(y = f(x)\)와 역함수 \(y = f^{-1}(x)\)로 둘러싸인 넓이 주의!</strong>
+      <ul>
+        <li><strong>\(f(x)\)가 순증가 함수일 때</strong>: 두 그래프 \(y = f(x)\)와 \(y = f^{-1}(x)\)의 교점은 <strong>반드시 직선 \(y = x\) 위에만 존재</strong>하므로, 직선 \(y = x\)와의 넓이를 구해 <strong>2배</strong>하면 된다: \(S = 2\int_\alpha^\beta |f(x) - x|\,dx\).</li>
+        <li><strong>\(f(x)\)가 감소함수일 때(상위권 필살 함정!)</strong>: \(y = x\)에 대칭인 쌍 \((p, q),\; (q, p)\) (\(p \neq q\))에서도 교점이 생길 수 있으므로, \(f(x) = x\)만 풀어서는 교점을 놓친다! (예: \(f(x) = -x^3\)은 \(y = f^{-1}(x)\)와 \((-1, 1), (0, 0), (1, -1)\) 세 점에서 만난다!)</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · \(y\)축 적분의 위력과 역함수 넓이 합(\(ab - cd\)) 활용</strong>
+      <p>(1) 곡선 \(y = \ln x\), \(y\)축 및 두 직선 \(y = 0,\; y = 2\)로 둘러싸인 도형의 넓이 \(S\)를 구하시오.</p>
+      <p>(2) 함수 \(f(x) = x^3 + 2x + 1\)의 역함수를 \(g(x)\)라 할 때, \(\displaystyle \int_1^2 f(x)\,dx + \int_4^{13} g(x)\,dx\)의 값을 구하시오.</p>
+      <ol>
+        <li>
+          <strong>(1) \(y\)축 기준(가로 띠) 적분</strong>:
+          \(y = \ln x \iff x = e^y\)이고, \(0 \le y \le 2\)에서 곡선 \(x = e^y\)가 \(y\)축(\(x = 0\))보다 항상 오른쪽에 있으므로:
+          $$ S = \int_0^2 e^y\,dy = \Bigl[\,e^y\,\Bigr]_0^2 = \mathbf{e^2 - 1} $$
+          <em>(비교: 만약 \(x\)축 기준으로 풀면 직사각형 \([0,1]\times[0,2]\)의 넓이 \(2\)와 \(\int_1^{e^2}(2 - \ln x)\,dx\)를 따로 계산해 부분적분까지 거쳐야 한다. \(y\)축 적분이 단 1줄로 압도적으로 간결하다!)</em>
+        </li>
+        <li>
+          <strong>(2) 역함수 넓이 합 공식(\(ab - cd\)) 적용</strong>:
+          \(f'(x) = 3x^2 + 2 &gt; 0\)이므로 \(f(x)\)는 실수 전체에서 순증가하며 역함수 \(g(x)\)가 존재한다.
+          구간 양 끝의 함숫값을 확인하면:
+          $$ c = 1 \implies d = f(1) = 1 + 2 + 1 = 4, \qquad a = 2 \implies b = f(2) = 8 + 4 + 1 = 13 $$
+          두 정적분의 적분구간이 정확히 \([c, a] = [1, 2]\)와 \([d, b] = [4, 13]\)으로 짝이 맞으므로, 역함수 \(g(x)\)를 구할 필요 없이 즉시:
+          $$ \int_1^2 f(x)\,dx + \int_4^{13} g(x)\,dx = ab - cd = 2 \times 13 - 1 \times 4 = 26 - 4 = \mathbf{22} $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · \(x\)축/\(y\)축 넓이 전략과 역함수 넓이 합(\(ab-cd\)) 이중 증명</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "곡선 \(y = \ln x\), \(y\)축, \(y = 0\), \(y = 2\)로 둘러싸인 넓이를 \(x\)축 적분으로 풀려면 영역을 두 조각으로 쪼개고 부분적분까지 해야 합니다. 혹시 <strong>고개를 90도 돌려 \(y\)축을 바닥으로 보면</strong> 단 1줄 만에 끝나지 않을까요?"
+          ② "\(f(x) = x^3 + 2x + 1\)의 역함수 \(g(x)\)를 고교 수학으로 직접 식을 구할 수 있을까요? 못 구하는데도 \(\int_1^2 f(x)\,dx + \int_4^{13} g(x)\,dx\)의 정확한 값을 3초 만에 맞히는 마법이 있습니다!"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>\(y\)축 기준 넓이에서 \(x &lt; 0\)(2·3사분면)일 때 부호 실수</strong>: \(x\)축 아래에서 마이너스를 붙이는 건 잘 알면서, \(y\)축 왼쪽(\(x &lt; 0\))에서는 양수로 착각한다. → <strong>처방</strong>: \(x\)축 기준은 <strong>「위 \(-\) 아래」</strong>, \(y\)축 기준은 <strong>「오른쪽 \(-\) 왼쪽」</strong>으로 방향 원칙을 통일시킨다(\(y\)축 왼쪽에 있으면 \(0 - g(y) = -g(y)\)!).
+          ② <strong>역함수 합 공식 \(ab - cd\)를 \(f(c)=d,\; f(a)=b\) 대응 확인 없이 기계적으로 대입</strong>: 예를 들어 \(\int_1^2 f(x)\,dx + \int_4^{10} g(x)\,dx\)처럼 위끝이 \(f(2)=13\)과 안 맞는데도 무작정 \(2\times 10 - 1\times 4\)로 계산한다. → <strong>처방</strong>: 공식 적용 전 <strong>「① \(f(\text{아래끝}) = \text{역함수 아래끝}\)인가? ② \(f(\text{위끝}) = \text{역함수 위끝}\)인가?」</strong> 2단 짝맞춤 확인을 의무화하고, 끝점이 어긋나면 직사각형을 그림으로 직접 그려 남는 조각을 가감하게 한다.
+          ③ <strong>원래 함수와 역함수 교점은 무조건 \(y=x\) 위라고 단정</strong>: → <strong>처방</strong>: 감소함수 반례 \(f(x) = -x^3\) 또는 \(f(x) = \frac{1}{x}\)을 보여 주어, "<strong>증가함수일 때만</strong> 교점이 \(y=x\) 위에 한정된다"는 정확한 조건을 각인시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          칠판에 SVG #4를 그린 뒤, <strong>1장의 SVG #2(부분적분 직사각형)</strong>를 바로 옆에 띄워 비교해 주라! "\(u = x,\; v = f(x)\)로 두면 부분적분 기하 그림이 100% 그대로 역함수 넓이 합 그림이 된다!"는 연결을 보여 주는 순간, 공식 암기 부담이 사라지고 대수 증명(\(y=f(t)\) 치환 + 부분적분)이 자연스럽게 납득된다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          미적분Ⅰ '정적분과 넓이', 고1 공통수학2 '역함수의 그래프(\(y=x\) 대칭)', 본 단원 1장 '부분적분법'이 한자리에 모이는 통합 절이다. 이 직관은 대학 미적분학의 영의 부등식(Young's inequality: \(ab \le \int_0^a f(x)\,dx + \int_0^b f^{-1}(y)\,dy\))과 르장드르 변환(Legendre transform, 열역학·해석역학 핵심)으로 그대로 이어진다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          넓이 문항을 풀 때 학생들에게 식부터 세우지 말고 <strong>반드시 개략적인 그래프를 5초 안에 스케치하고 적분 방향(세로 띠 \(dx\) vs 가로 띠 \(dy\))을 화살표로 표시</strong>하게 하라. 특히 역함수 정적분 단독 문항 \(\int_4^{13} g(x)\,dx\)이 출제되었을 때 스스로 \(\int_1^2 f(x)\,dx\)를 더해 \(ab - cd\)에서 빼는 역발상 연습을 꼭 포함하라.
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3장: 입체도형의 부피와 평면운동 거리·곡선의 길이 -->
+    <!-- ===================================================================== -->
+    <h1>입체도형의 부피와 평면운동 거리·곡선의 길이</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12미적Ⅱ03-06</var> <var>12미적Ⅱ03-07</var></span>
+      <ul>
+        <li><strong>중1·중2 입체도형과 피타고라스 정리</strong>: 기둥·뿔(\(\frac{1}{3}Sh\))·구(\(\frac{4}{3}\pi r^3\))의 부피 공식, 닮은 도형의 넓이비(\(m^2 : n^2\)), 직각삼각형 피타고라스 정리(\(a^2+b^2=c^2\)), 정삼각형 넓이(\(\frac{\sqrt{3}}{4}L^2\))·반원 넓이(\(\frac{\pi}{8}L^2\)).</li>
+        <li><strong>미적분Ⅰ · 수직선 위 속도와 거리</strong>: 위치 변화량 \(\int_a^b v(t)\,dt\) vs 이동거리 \(\int_a^b |v(t)|\,dt\).</li>
+        <li><strong>미적분Ⅱ · 2단원 매개변수 미분법과 평면운동</strong>: 평면 위 점 \(P(x(t), y(t))\)의 속도 \(\left(\frac{dx}{dt},\; \frac{dy}{dt}\right)\)와 속력 \(\sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\).</li>
+      </ul>
+    </div>
+
+    <p>
+      2장에서 1차원 선분 길이 \(f(x)\)에 폭 \(dx\)를 곱해 2차원 넓이(\(\int f(x)\,dx\))를 얻었다면,
+      이제 차원을 한 단계 높여 <strong>2차원 단면적 \(S(x)\)에 두께 \(dx\)를 곱해 쌓아 올리면 3차원 부피(\(\int S(x)\,dx\))</strong>가 됩니다.
+      마찬가지로 1차원 수직선 위 속력 \(|v(t)|\)을 평면의 피타고라스 속력 \(\sqrt{(x')^2+(y')^2}\)으로 일반화하면 <strong>평면운동의 이동거리와 임의의 곡선의 길이</strong>가 한 번에 풀립니다.
+    </p>
+
+    <h2>단면적 \(S(x)\) 적분으로 구하는 입체도형의 부피</h2>
+
+    <div class="formula-box">
+      <strong>단면적 적분에 의한 입체도형의 부피 (Slicing Method)</strong>
+      닫힌구간 \([a, b]\)의 임의의 점 \(x\)에서 \(x\)축에 수직인 평면으로 입체도형을 자른 <strong>단면의 넓이 \(S(x)\)</strong>가 연속함수일 때, 이 입체도형의 부피 \(V\)는 다음과 같다:
+      $$ V = \int_a^b S(x)\,dx $$
+      <p>
+        <strong>회전체의 부피 통합 원리</strong>: 곡선 \(y = f(x)\) (\(a \le x \le b\))를 \(x\)축 둘레로 회전시켜 만든 회전체는,
+        \(x\)에서의 수직 단면이 <strong>반지름 \(|f(x)|\)인 원</strong>이므로 단면적이 \(S(x) = \pi\{f(x)\}^2\)인 특수 경우일 뿐이다!
+        $$ V_{\text{회전체}} = \int_a^b S(x)\,dx = \pi \int_a^b \{f(x)\}^2\,dx $$
+      </p>
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 · 얇은 단면 조각(슬라이스)의 리만합 극한</strong>
+      <p>구간 \([a, b]\)를 \(n\)등분하여 \(\Delta x = \frac{b-a}{n}\), \(x_k = a + k\Delta x\)라 하자. \(x = x_{k-1}\)과 \(x = x_k\) 사이의 얇은 입체 조각을 밑넓이 \(S(x_k)\), 높이 \(\Delta x\)인 기둥으로 근사하면 그 부피는 \(S(x_k)\Delta x\)이다. 조각 \(n\)개를 모두 합한 근사 부피 \(V_n\)에 극한을 취하면 2장의 정적분과 급수의 합 관계에 의하여:</p>
+      $$ V = \lim_{n \to \infty} \sum_{k=1}^{n} S(x_k)\,\Delta x = \int_a^b S(x)\,dx \qquad \blacksquare $$
+      <p><em>(카발리에리의 원리 연결: 높이(또는 \(x\)좌표)가 같을 때마다 단면적 \(S(x)\)가 일치하는 두 입체도형은 겉모양이 비스듬히 기울어져 있더라도 \(\int_a^b S(x)\,dx\)가 같으므로 부피가 완전히 같다!)</em></p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 295" width="700" height="295" role="img" aria-label="단면적 S(x) 슬라이싱으로 입체도형 부피 V = ∫ S(x) dx를 구하는 3차원 도식">
+        <rect x="0" y="0" width="700" height="295" rx="8" fill="#ffffff" />
+        <text x="350" y="25" font-size="14" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e293b">단면적 S(x) 슬라이싱 원리: 미소 부피 dV = S(x) dx 를 a에서 b까지 적분</text>
+
+        <!-- 3D Solid Container -->
+        <rect x="18" y="42" width="424" height="236" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+
+        <!-- x-axis passing through solid -->
+        <line x1="40" y1="162" x2="424" y2="162" stroke="#334155" stroke-width="1.8" />
+        <polygon points="424,162 415,157 415,167" fill="#334155" />
+        <text x="430" y="166" font-size="13" font-family="sans-serif" font-weight="700" fill="#334155">x</text>
+
+        <!-- Solid translucent fill from x=88 (a) to x=370 (b) -->
+        <path d="M 88 124 C 155 78, 285 74, 370 112 A 22 50 0 0 1 370 212 C 285 250, 155 246, 88 200 A 18 38 0 0 1 88 124 Z" fill="rgba(148,163,184,0.16)" stroke="#64748b" stroke-width="1.6" />
+
+        <!-- Left cap at x=a (88) -->
+        <ellipse cx="88" cy="162" rx="16" ry="38" fill="rgba(148,163,184,0.18)" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3" />
+        <!-- Right cap at x=b (370) -->
+        <ellipse cx="370" cy="162" rx="22" ry="50" fill="rgba(148,163,184,0.22)" stroke="#475569" stroke-width="1.5" />
+
+        <!-- Highlighted slice at x=224 to x=244 (thickness dx = 20) -->
+        <!-- Back ellipse (x + dx = 244) -->
+        <ellipse cx="244" cy="162" rx="24" ry="70" fill="rgba(37,99,235,0.16)" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3,2" />
+        <!-- Slice lateral band connecting x=224 and x=244 -->
+        <path d="M 224 91 L 244 92 A 24 70 0 0 1 244 232 L 224 233 A 24 71 0 0 0 224 91 Z" fill="rgba(37,99,235,0.26)" stroke="#1d4ed8" stroke-width="1.4" />
+        <!-- Front ellipse (x = 224) -->
+        <ellipse cx="224" cy="162" rx="24" ry="71" fill="rgba(37,99,235,0.34)" stroke="#1e40af" stroke-width="2.2" />
+
+        <!-- Center axis dot & drop lines to bottom axis markers -->
+        <line x1="88" y1="200" x2="88" y2="254" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3" />
+        <line x1="224" y1="233" x2="224" y2="254" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3,3" />
+        <line x1="244" y1="232" x2="244" y2="254" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3,3" />
+        <line x1="370" y1="212" x2="370" y2="254" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3" />
+
+        <text x="88" y="269" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">x = a</text>
+        <text x="220" y="269" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="end" fill="#1d4ed8">x</text>
+        <text x="247" y="269" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="start" fill="#1d4ed8">x+dx</text>
+        <text x="370" y="269" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">x = b</text>
+
+        <!-- Thickness bracket dx at top of slice -->
+        <line x1="224" y1="78" x2="244" y2="78" stroke="#dc2626" stroke-width="2" />
+        <line x1="224" y1="73" x2="224" y2="83" stroke="#dc2626" stroke-width="1.6" />
+        <line x1="244" y1="73" x2="244" y2="83" stroke="#dc2626" stroke-width="1.6" />
+        <text x="234" y="68" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#dc2626">두께 dx</text>
+
+        <!-- Cross section label inside/near ellipse -->
+        <text x="224" y="148" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e3a8a">단면적</text>
+        <text x="224" y="166" font-size="13" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e3a8a">S(x)</text>
+        <text x="152" y="106" font-size="11" font-family="sans-serif" fill="#475569">x축에 수직인</text>
+        <text x="152" y="121" font-size="11" font-family="sans-serif" fill="#475569">평면 절단</text>
+
+        <!-- Right panel: Slice types & unified volume formula -->
+        <rect x="456" y="42" width="226" height="236" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="569" y="65" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#0f172a">단면 모양별 S(x) 공식</text>
+        <line x1="470" y1="75" x2="668" y2="75" stroke="#e2e8f0" stroke-width="1.2" />
+
+        <!-- Mini shape 1: Equilateral triangle -->
+        <polygon points="478,108 492,85 506,108" fill="rgba(5,150,105,0.22)" stroke="#059669" stroke-width="1.5" />
+        <text x="516" y="96" font-size="11" font-family="sans-serif" font-weight="700" fill="#065f46">정삼각형 (한 변 L)</text>
+        <text x="516" y="111" font-size="11" font-family="sans-serif" fill="#334155">S(x) = (√3 / 4) L²</text>
+
+        <!-- Mini shape 2: Semicircle -->
+        <path d="M 476 146 A 16 16 0 0 1 508 146 Z" fill="rgba(217,119,6,0.22)" stroke="#d97706" stroke-width="1.5" />
+        <text x="516" y="136" font-size="11" font-family="sans-serif" font-weight="700" fill="#92400e">반원 (지름 L 주의!)</text>
+        <text x="516" y="151" font-size="11" font-family="sans-serif" fill="#334155">S(x) = (π / 8) L²</text>
+
+        <!-- Mini shape 3: Circle (solid of revolution) -->
+        <circle cx="492" cy="180" r="14" fill="rgba(37,99,235,0.2)" stroke="#2563eb" stroke-width="1.5" />
+        <line x1="492" y1="180" x2="506" y2="180" stroke="#1d4ed8" stroke-width="1.3" />
+        <text x="516" y="176" font-size="11" font-family="sans-serif" font-weight="700" fill="#1e40af">회전체 원 (반지름 |f(x)|)</text>
+        <text x="516" y="191" font-size="11" font-family="sans-serif" fill="#334155">S(x) = π {f(x)}²</text>
+
+        <!-- Final unified formula box -->
+        <rect x="468" y="210" width="202" height="56" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+        <text x="569" y="231" font-size="11" font-family="sans-serif" text-anchor="middle" fill="#1e40af">미소 부피 dV = S(x) dx</text>
+        <text x="569" y="253" font-size="14" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e3a8a">V = ∫[a→b] S(x) dx</text>
+      </svg>
+      <div class="caption">입체도형을 x축에 수직인 평면으로 잘라 얻은 단면적 S(x)에 미소 두께 dx를 곱해 적분하면, 뿔·구·정삼각형 단면·회전체까지 모든 부피가 하나의 공식 V = ∫ S(x) dx로 통합된다.</div>
+    </div>
+
+    <h3>고전 입체 공식의 완벽한 적분 유도 (뿔 · 구)</h3>
+
+    <div class="proof-box">
+      <strong>유도 ① 밑넓이가 \(S\), 높이가 \(h\)인 임의의 뿔(각뿔·원뿔)의 부피 \(= \dfrac{1}{3}Sh\)</strong>
+      <p>뿔의 꼭짓점을 원점 \(O\), 높이 방향을 \(x\)축(\(0 \le x \le h\))으로 놓자. 꼭짓점으로부터 거리 \(x\)에서의 수직 단면은 밑면과 닮음비가 \(x : h\)이므로, <strong>넓이비는 \(x^2 : h^2\)</strong>이다:</p>
+      $$ S(x) : S = x^2 : h^2 \implies S(x) = \frac{S}{h^2}x^2 $$
+      <p>이를 \(x = 0\)에서 \(x = h\)까지 적분하면 중학교 때 실험으로만 외웠던 계수 \(\frac{1}{3}\)이 명쾌하게 증명된다:</p>
+      $$ V = \int_0^h \frac{S}{h^2}x^2\,dx = \frac{S}{h^2}\left[\frac{1}{3}x^3\right]_0^h = \frac{S}{h^2}\cdot\frac{h^3}{3} = \mathbf{\frac{1}{3}Sh} \qquad \blacksquare $$
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 ② 반지름이 \(r\)인 구의 부피 \(= \dfrac{4}{3}\pi r^3\)</strong>
+      <p>구의 중심을 원점 \(O\)에 놓으면, \(x\) (\(-r \le x \le r\))에서 \(x\)축에 수직인 평면으로 자른 단면은 피타고라스 정리에 의해 반지름이 \(\sqrt{r^2 - x^2}\)인 원이다. 따라서 단면적은 \(S(x) = \pi\left(\sqrt{r^2 - x^2}\right)^2 = \pi(r^2 - x^2)\)이고(우함수!), 적분하면:</p>
+      $$ V = \int_{-r}^{r} \pi(r^2 - x^2)\,dx = 2\pi\int_0^r (r^2 - x^2)\,dx = 2\pi\left[r^2 x - \frac{1}{3}x^3\right]_0^r = 2\pi\cdot\frac{2}{3}r^3 = \mathbf{\frac{4}{3}\pi r^3} \qquad \blacksquare $$
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>단면 도형별 단면적 \(S(x)\) 공식 총정리 (밑면 현 또는 함숫값 길이 \(= L(x)\))</caption>
+      <thead>
+        <tr>
+          <th>수직 단면의 모양</th>
+          <th>기하 조건</th>
+          <th>단면적 \(S(x)\)</th>
+          <th>최다 감점 함정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>정사각형</strong></td>
+          <td>한 변의 길이가 \(L(x)\)</td>
+          <td>\(\bigl\{L(x)\bigr\}^2\)</td>
+          <td>밑면이 두 곡선 \(f(x), g(x)\) 사이일 때 \(L(x) = |f(x)-g(x)|\)</td>
+        </tr>
+        <tr>
+          <td><strong>정삼각형</strong></td>
+          <td>한 변의 길이가 \(L(x)\)</td>
+          <td>\(\dfrac{\sqrt{3}}{4}\bigl\{L(x)\bigr\}^2\)</td>
+          <td>높이 공식 \(\frac{\sqrt{3}}{2}L\)과 넓이 공식 \(\frac{\sqrt{3}}{4}L^2\) 혼동 주의</td>
+        </tr>
+        <tr>
+          <td><strong>반원</strong></td>
+          <td><strong>지름</strong>의 길이가 \(L(x)\)</td>
+          <td>\(\dfrac{1}{2}\pi\left(\dfrac{L(x)}{2}\right)^2 = \mathbf{\dfrac{\pi}{8}\bigl\{L(x)\bigr\}^2}\)</td>
+          <td><strong>최다 오답!</strong> \(L(x)\)를 반지름으로 착각해 \(\frac{\pi}{2}L^2\) (4배 과다!)로 씀</td>
+        </tr>
+        <tr>
+          <td><strong>직각이등변삼각형</strong></td>
+          <td>① 빗변이 \(L(x)\) vs ② 직각 낀 변이 \(L(x)\)</td>
+          <td>① \(\dfrac{1}{4}\bigl\{L(x)\bigr\}^2\) &emsp; ② \(\dfrac{1}{2}\bigl\{L(x)\bigr\}^2\)</td>
+          <td>문제 문장에서 \(L(x)\)가 <strong>빗변인지 밑변인지</strong> 반드시 확인!</td>
+        </tr>
+        <tr>
+          <td><strong>원 (회전체 통합)</strong></td>
+          <td>\(y = f(x)\)를 \(x\)축 둘레 회전 (반지름 \(|f(x)|\))</td>
+          <td>\(\pi\bigl\{f(x)\bigr\}^2\)</td>
+          <td>두 곡선 사이 영역 회전 시 \(\pi\bigl[\{f(x)\}^2 - \{g(x)\}^2\bigr]\) (제곱의 차 \(\neq\) 차의 제곱!)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 단면이 정삼각형 / 반원인 입체도형의 부피와 물그릇 부피</strong>
+      <p>(1) 곡선 \(y = \sqrt{\sin x}\) (\(0 \le x \le \pi\))와 \(x\)축으로 둘러싸인 도형을 밑면으로 하는 입체도형을 \(x\)축에 수직인 평면으로 자른 단면이 모두 <strong>① 정삼각형</strong>일 때의 부피 \(V_1\)과, 모두 <strong>② 지름이 밑면에 놓인 반원</strong>일 때의 부피 \(V_2\)를 구하시오.</p>
+      <p>(2) 바닥으로부터 높이가 \(x\) (\(0 \le x \le 4\))인 지점에서 수면에 평행하게 자른 단면의 넓이가 \(S(x) = \pi(2x + 1)\)인 그릇에 가득 채울 수 있는 물의 부피 \(V\)를 구하시오.</p>
+      <ol>
+        <li>
+          <strong>(1) 밑면 선분 길이 \(L(x) = \sqrt{\sin x}\)</strong> (\(0 \le x \le \pi\)에서 \(\sin x \ge 0\)):
+          <ul>
+            <li><strong>① 정삼각형 단면</strong>: \(\displaystyle S_1(x) = \frac{\sqrt{3}}{4}\bigl(\sqrt{\sin x}\bigr)^2 = \frac{\sqrt{3}}{4}\sin x\).
+              $$ V_1 = \int_0^\pi \frac{\sqrt{3}}{4}\sin x\,dx = \frac{\sqrt{3}}{4}\Bigl[-\cos x\Bigr]_0^\pi = \frac{\sqrt{3}}{4}\bigl(1 - (-1)\bigr) = \mathbf{\frac{\sqrt{3}}{2}} $$
+            </li>
+            <li><strong>② 반원 단면 (지름 \(= L(x)\))</strong>: 반지름이 \(\frac{\sqrt{\sin x}}{2}\)이므로 \(\displaystyle S_2(x) = \frac{1}{2}\pi\left(\frac{\sqrt{\sin x}}{2}\right)^2 = \frac{\pi}{8}\sin x\).
+              $$ V_2 = \int_0^\pi \frac{\pi}{8}\sin x\,dx = \frac{\pi}{8}\cdot 2 = \mathbf{\frac{\pi}{4}} $$
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>(2) 물그릇의 단면적 적분</strong>:
+          단면적 \(S(x) = \pi(2x + 1)\)은 반지름이 \(\sqrt{2x+1}\)인 원 모양 회전체 그릇에 해당한다.
+          $$ V = \int_0^4 \pi(2x + 1)\,dx = \pi\Bigl[\,x^2 + x\,\Bigr]_0^4 = \pi(16 + 4) = \mathbf{20\pi} $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>평면 위 운동의 이동거리와 곡선의 길이</h2>
+
+    <p>
+      미적분Ⅰ에서 수직선 위를 움직이는 점의 이동거리는 속력 \(|v(t)| = \left|\frac{dx}{dt}\right|\)을 적분하여 구했습니다.
+      이제 점이 <strong>좌표평면 위</strong>를 시각 \(t\)에 따라 \(P\bigl(x(t), y(t)\bigr)\)로 움직이면,
+      아주 짧은 시간 \(dt\) 동안 가로로 \(dx\), 세로로 \(dy\)만큼 이동하므로 <strong>피타고라스 정리</strong>에 의해 실제 이동한 미소 호 길이 \(ds\)는
+      $$ ds = \sqrt{(dx)^2 + (dy)^2} $$
+      가 됩니다. 이 한 줄에서 <strong>평면운동의 이동거리 · 매개변수 곡선의 길이 · 양함수 곡선의 길이</strong> 공식이 모두 도미노처럼 태어납니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 295" width="700" height="295" role="img" aria-label="피타고라스 정리를 이용한 미소 호 길이 ds = √(dx² + dy²) 확대 유도 도식">
+        <rect x="0" y="0" width="700" height="295" rx="8" fill="#ffffff" />
+        <text x="350" y="25" font-size="14" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e293b">미소 호 길이의 피타고라스 유도: 곡선을 극도로 확대하면 직각삼각형의 빗변 ds</text>
+
+        <!-- Left coordinate panel -->
+        <rect x="18" y="42" width="332" height="236" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="184" y="62" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">꺾은선 근사 (Σ Δs<tspan font-size="8.5" dy="3">k</tspan><tspan dy="-3">) → 곡선의 길이 (∫ ds)</tspan></text>
+
+        <!-- Axes -->
+        <line x1="40" y1="242" x2="332" y2="242" stroke="#334155" stroke-width="1.8" />
+        <polygon points="332,242 324,238 324,246" fill="#334155" />
+        <line x1="56" y1="256" x2="56" y2="78" stroke="#334155" stroke-width="1.8" />
+        <polygon points="56,78 52,86 60,86" fill="#334155" />
+        <text x="336" y="246" font-size="12" font-family="sans-serif" font-weight="700" fill="#334155">x</text>
+        <text x="56" y="73" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#334155">y</text>
+
+        <!-- Smooth curve from A(84, 210) through (144, 178), (210, 146), (298, 96) -->
+        <path d="M 84 210 C 122 204, 165 154, 212 146 C 254 139, 272 114, 304 96" fill="none" stroke="#2563eb" stroke-width="2.8" />
+
+        <!-- Polygonal chord approximation (dashed red) -->
+        <polyline points="84,210 148,176 212,146 264,124 304,96" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3" />
+        <circle cx="84" cy="210" r="3.8" fill="#1e293b" />
+        <circle cx="148" cy="176" r="3" fill="#dc2626" />
+        <circle cx="212" cy="146" r="3" fill="#dc2626" />
+        <circle cx="264" cy="124" r="3" fill="#dc2626" />
+        <circle cx="304" cy="96" r="3.8" fill="#1e293b" />
+
+        <text x="84" y="227" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e293b">A(t=a)</text>
+        <text x="304" y="88" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e293b">B(t=b)</text>
+        <text x="150" y="132" font-size="11" font-family="sans-serif" fill="#dc2626">꺾은선 합 Σ Δs<tspan font-size="8" dy="3">k</tspan></text>
+
+        <!-- Small zoom target circle around segment (212,146)-(264,124) -->
+        <circle cx="238" cy="135" r="18" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="1.6" />
+
+        <!-- Zoom connecting lines to magnifying glass -->
+        <line x1="252" y1="123" x2="462" y2="62" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4,3" />
+        <line x1="252" y1="147" x2="462" y2="210" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4,3" />
+
+        <!-- Right Magnifying Lens -->
+        <circle cx="514" cy="136" r="82" fill="#f8fafc" stroke="#2563eb" stroke-width="2.6" />
+        <text x="514" y="75" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1d4ed8">극소 구간 확대 (Zoom-in)</text>
+
+        <!-- Right triangle inside lens: (460, 174) -> (562, 174) -> (562, 104) -->
+        <!-- Faint slightly curved arc coinciding with hypotenuse -->
+        <path d="M 460 174 Q 510 137, 562 104" fill="none" stroke="rgba(37,99,235,0.28)" stroke-width="6" />
+        <!-- Right triangle legs -->
+        <line x1="460" y1="174" x2="562" y2="174" stroke="#059669" stroke-width="2.6" />
+        <line x1="562" y1="174" x2="562" y2="104" stroke="#dc2626" stroke-width="2.6" />
+        <!-- Hypotenuse ds -->
+        <line x1="460" y1="174" x2="562" y2="104" stroke="#1d4ed8" stroke-width="3" />
+        <!-- Right angle symbol -->
+        <polyline points="550,174 550,162 562,162" fill="none" stroke="#475569" stroke-width="1.5" />
+
+        <circle cx="460" cy="174" r="3.5" fill="#1e293b" />
+        <circle cx="562" cy="104" r="3.5" fill="#1e293b" />
+
+        <!-- Triangle labels -->
+        <text x="511" y="191" font-size="12.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#047857">dx</text>
+        <text x="576" y="143" font-size="12.5" font-family="sans-serif" font-weight="700" fill="#dc2626">dy</text>
+        <text x="498" y="130" font-size="13" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e3a8a">ds</text>
+
+        <!-- Formula cards below magnifying lens -->
+        <rect x="362" y="224" width="326" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="525" y="242" font-size="11.5" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#1e3a8a">ds = √( (dx)² + (dy)² )</text>
+        <text x="525" y="259" font-size="10" font-family="sans-serif" text-anchor="middle" fill="#1e40af">매개변수: √((dx/dt)²+(dy/dt)²) dt  |  양함수: √(1+{f'(x)}²) dx</text>
+        <text x="525" y="274" font-size="9.8" font-family="sans-serif" text-anchor="middle" fill="#475569">(양함수 y = f(x)는 매개변수 x = t, y = f(t)의 특수 경우!)</text>
+      </svg>
+      <div class="caption">곡선의 아주 작은 조각을 확대하면 직선(빗변 ds)과 구분되지 않으므로 피타고라스 정리 ds = √(dx² + dy²)가 성립하며, 이를 적분하면 이동거리와 곡선의 길이가 된다.</div>
+    </div>
+
+    <div class="formula-box">
+      <strong>평면운동의 이동거리 · 매개변수 곡선의 길이 · 양함수 곡선의 길이</strong>
+      <ol>
+        <li>
+          <strong>평면 위 운동의 이동거리</strong> (시각 \(t\)에서의 위치 \((x(t), y(t))\), \(a \le t \le b\)):
+          $$ s = \int_a^b |\vec{v}(t)|\,dt = \int_a^b \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt $$
+        </li>
+        <li>
+          <strong>매개변수 곡선의 길이</strong> (\(x = f(t),\; y = g(t)\), \(a \le t \le b\), 궤적이 겹치지 않고 한 번만 지날 때):
+          $$ l = \int_a^b \sqrt{\{f'(t)\}^2 + \{g'(t)\}^2}\,dt $$
+        </li>
+        <li>
+          <strong>양함수 곡선 \(y = f(x)\)의 길이</strong> (\(a \le x \le b\), \(f'(x)\) 연속):
+          $$ l = \int_a^b \sqrt{1 + \{f'(x)\}^2}\,dx $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 평균값 정리를 이용한 양함수 곡선 길이 공식 유도</strong>
+      <p>구간 \([a, b]\)를 \(n\)등분하여 \(\Delta x = \frac{b-a}{n}\), \(x_k = a + k\Delta x\)라 하고, 곡선 위의 인접한 두 점 \(P_{k-1}(x_{k-1}, f(x_{k-1}))\)와 \(P_k(x_k, f(x_k))\)를 잇는 선분 길이를 구하자. 미분가능한 함수 \(f(x)\)에 대하여 <strong>평균값 정리</strong>를 적용하면 각 소구간 \((x_{k-1}, x_k)\) 안에 \(f(x_k) - f(x_{k-1}) = f'(c_k)\,\Delta x\)를 만족시키는 점 \(c_k\)가 존재한다.</p>
+      $$ \overline{P_{k-1}P_k} = \sqrt{(\Delta x)^2 + \bigl\{f(x_k) - f(x_{k-1})\bigr\}^2} = \sqrt{(\Delta x)^2 + \bigl\{f'(c_k)\,\Delta x\bigr\}^2} = \sqrt{1 + \{f'(c_k)\}^2}\,\Delta x $$
+      <p>꺾은선 전체 길이의 합에 극한 \(n \to \infty\)을 취하면 리만합의 극한으로 정적분이 얻어진다:</p>
+      $$ l = \lim_{n \to \infty} \sum_{k=1}^{n} \overline{P_{k-1}P_k} = \lim_{n \to \infty} \sum_{k=1}^{n} \sqrt{1 + \{f'(c_k)\}^2}\,\Delta x = \int_a^b \sqrt{1 + \{f'(x)\}^2}\,dx \qquad \blacksquare $$
+      <p><em>(매개변수 관점에서의 1줄 유도: \(x = t,\; y = f(t)\)로 두면 \(\frac{dx}{dt} = 1,\; \frac{dy}{dt} = f'(t)\)이므로 매개변수 공식에 그대로 대입해 즉시 \(\int_a^b \sqrt{1 + \{f'(x)\}^2}\,dx\)가 나온다!)</em></p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>평면운동의 이동거리 vs 매개변수 곡선의 길이 vs 양함수 곡선의 길이 비교</caption>
+      <thead>
+        <tr>
+          <th>개념</th>
+          <th>적분식</th>
+          <th>중복 이동(왕복·다회전) 시 차이</th>
+          <th>대표 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>평면운동 이동거리</strong></td>
+          <td>\(\displaystyle \int_a^b \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt\)</td>
+          <td>같은 길을 왕복하거나 여러 바퀴 돌면 <strong>모든 이동량이 계속 누적 합산</strong>됨</td>
+          <td>단위원 \((\cos t, \sin t)\)를 \(0 \le t \le 4\pi\) (2바퀴) 이동 → 거리 \(= 4\pi\)</td>
+        </tr>
+        <tr>
+          <td><strong>매개변수 곡선의 길이</strong></td>
+          <td>\(\displaystyle \int_a^b \sqrt{\{f'(t)\}^2 + \{g'(t)\}^2}\,dt\)</td>
+          <td>도형 자체의 길이이므로 <strong>겹치지 않는 1회 구간</strong>으로 적분해야 함</td>
+          <td>단위원 자체의 둘레(\(0 \le t \le 2\pi\)) → 길이 \(= 2\pi\)</td>
+        </tr>
+        <tr>
+          <td><strong>양함수 곡선의 길이</strong></td>
+          <td>\(\displaystyle \int_a^b \sqrt{1 + \{f'(x)\}^2}\,dx\)</td>
+          <td>함수 \(y=f(x)\)는 \(x\)가 단조 증가하므로 겹침 없이 항상 1회 통과</td>
+          <td>현수선 \(y = \frac{e^x + e^{-x}}{2}\) (\(0 \le x \le 1\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>곡선의 길이 계산 핵심 비밀 · 근호 속 '완전제곱식 설계'와 절댓값 탈출!</strong>
+      <ul>
+        <li><strong>완전제곱식 황금 항등식</strong>: 근호 \(\sqrt{1 + \{f'(x)\}^2}\)은 아무 함수나 넣으면 초등함수로 적분이 불가능하다. 따라서 교과서·내신·논술에 출제되는 양함수 곡선 길이 문제는 거의 예외 없이 <strong>\((A - B)^2 + 4AB = (A + B)^2\)</strong> 구조로 근호가 깔끔히 벗겨지도록 설계된다! (대표 2대 짝: ① \(f'(x) = \frac{e^x - e^{-x}}{2} \implies 1 + (f')^2 = \left(\frac{e^x + e^{-x}}{2}\right)^2\), ② \(f'(x) = \frac{1}{2}x - \frac{1}{2x} \implies 1 + (f')^2 = \left(\frac{1}{2}x + \frac{1}{2x}\right)^2\).)</li>
+        <li><strong>\(\sqrt{A^2} = |A|\) 부호 경보!</strong>: 제곱을 근호 밖으로 꺼낼 때는 반드시 <strong>절댓값 \(|A|\)</strong>을 거쳐 구간 내 부호를 확인하라! (예: \(0 \le t \le 2\pi\)에서 \(\sqrt{4\sin^2\frac{t}{2}} = 2\left|\sin\frac{t}{2}\right| = 2\sin\frac{t}{2}\)이지만, \(0 \le t \le 4\pi\)이면 \(2\pi \le t \le 4\pi\)에서 \(\sin\frac{t}{2} \le 0\)이므로 마이너스를 붙여야 한다!)</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 사이클로이드 이동거리와 완전제곱식 곡선 길이 2종</strong>
+      <p>다음 이동거리 또는 곡선의 길이를 구하시오.</p>
+      <p>(1) 사이클로이드 \(x(t) = t - \sin t,\; y(t) = 1 - \cos t\) (\(0 \le t \le 2\pi\)) 위를 움직이는 점의 이동거리</p>
+      <p>(2) 현수선 \(y = \dfrac{e^x + e^{-x}}{2}\) (\(0 \le x \le 1\))의 곡선의 길이</p>
+      <p>(3) 곡선 \(y = \dfrac{1}{4}x^2 - \dfrac{1}{2}\ln x\) (\(1 \le x \le e\))의 곡선의 길이</p>
+      <ol>
+        <li>
+          <strong>(1) 사이클로이드 1주기 길이 (반각 공식 활용)</strong>:
+          \(\displaystyle \frac{dx}{dt} = 1 - \cos t,\; \frac{dy}{dt} = \sin t\)이므로 근호 속 식은:
+          $$ \left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2 = (1 - 2\cos t + \cos^2 t) + \sin^2 t = 2(1 - \cos t) = 4\sin^2\frac{t}{2} $$
+          \(0 \le t \le 2\pi\)에서 \(0 \le \frac{t}{2} \le \pi \implies \sin\frac{t}{2} \ge 0\)이므로 근호를 안전하게 벗긴다:
+          $$ s = \int_0^{2\pi} \sqrt{4\sin^2\frac{t}{2}}\,dt = \int_0^{2\pi} 2\sin\frac{t}{2}\,dt = \left[-4\cos\frac{t}{2}\right]_0^{2\pi} = (-4\cos\pi) - (-4\cos 0) = 4 + 4 = \mathbf{8} $$
+          <em>(기하 경이로움: 반지름 \(1\)인 바퀴가 한 바퀴 구른 수평 거리는 \(2\pi \approx 6.28\)인데, 바퀴 테두리 한 점이 공중을 그린 사이클로이드 호 길이는 무리수 \(\pi\)가 사라진 깔끔한 정수 \(8\)이다!)</em>
+        </li>
+        <li>
+          <strong>(2) 현수선(Catenary, \(\cosh x\))의 길이</strong>:
+          \(\displaystyle f'(x) = \frac{e^x - e^{-x}}{2}\)이므로:
+          $$ 1 + \{f'(x)\}^2 = 1 + \frac{e^{2x} - 2 + e^{-2x}}{4} = \frac{e^{2x} + 2 + e^{-2x}}{4} = \left(\frac{e^x + e^{-x}}{2}\right)^2 $$
+          \(\frac{e^x + e^{-x}}{2} &gt; 0\)이므로:
+          $$ l = \int_0^1 \frac{e^x + e^{-x}}{2}\,dx = \left[\frac{e^x - e^{-x}}{2}\right]_0^1 = \frac{e - e^{-1}}{2} - 0 = \mathbf{\frac{e^2 - 1}{2e}} $$
+        </li>
+        <li>
+          <strong>(3) 다항·로그 혼합형의 길이</strong>:
+          \(\displaystyle f'(x) = \frac{1}{2}x - \frac{1}{2x}\)이므로 \((a-b)^2 + 4ab = (a+b)^2\) 항등식이 정확히 작동한다!
+          $$ 1 + \{f'(x)\}^2 = 1 + \left(\frac{1}{4}x^2 - \frac{1}{2} + \frac{1}{4x^2}\right) = \frac{1}{4}x^2 + \frac{1}{2} + \frac{1}{4x^2} = \left(\frac{1}{2}x + \frac{1}{2x}\right)^2 $$
+          \(1 \le x \le e\)에서 \(\frac{1}{2}x + \frac{1}{2x} &gt; 0\)이므로:
+          $$ l = \int_1^e \left(\frac{1}{2}x + \frac{1}{2x}\right)\,dx = \left[\frac{1}{4}x^2 + \frac{1}{2}\ln x\right]_1^e = \left(\frac{e^2}{4} + \frac{1}{2}\right) - \left(\frac{1}{4} + 0\right) = \mathbf{\frac{e^2 + 1}{4}} $$
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 단면적 \(S(x)\) 입체 부피와 평면운동 거리·곡선의 길이</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "중학교 1학년 때 원뿔에 물을 채워 원기둥에 3번 부어 보며 뿔의 부피가 기둥의 \(\frac{1}{3}\)이라고 배웠습니다. 왜 하필 \(\frac{1}{2}\)도 \(\frac{1}{4}\)도 아닌 정확히 \(\frac{1}{3}\)일까요? 오늘 적분 단 3줄로 그 비밀을 완벽히 증명해 봅시다!"
+          ② "실로 만들어진 구부러진 곡선의 길이를 자로 재려면 어떻게 해야 할까요? 만약 곡선을 현미경으로 1,000배 확대해 본다면, 그 작은 조각은 무슨 도형(직각삼각형의 빗변!)처럼 보일까요?"
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>반원 단면 넓이를 \(\frac{\pi}{2}\{L(x)\}^2\)로 4배 틀리는 치명적 실수</strong>: 밑면의 선분 길이 \(L(x)\)가 반원의 <strong>지름</strong>인데 무의식중에 반지름으로 대입한다! → <strong>처방</strong>: 단면 문제를 풀 때 무조건 오른쪽 여백에 <strong>단면 정면도 스케치 + 밑변 \(L(x)\) 표시</strong>를 먼저 그리게 하고, 반원은 "반지름 \(r = \frac{L}{2}\) → 원 넓이 \(\frac{\pi L^2}{4}\) → 반으로 나눠 \(\frac{\pi L^2}{8}\)"의 2단계 계산을 눈으로 확인시킨다.
+          ② <strong>양함수 곡선 길이에서 \(f'(x)\)가 아니라 \(f(x)\) 자체를 제곱(\(\sqrt{1+\{f(x)\}^2}\))하거나 \(1\)을 빼먹음</strong>: → <strong>처방</strong>: 공식을 암기시키지 말고 매번 <strong>피타고라스 1줄 유도</strong>(\(ds = \sqrt{dx^2 + dy^2} = \sqrt{1 + (dy/dx)^2}\,dx\))에서 출발하게 하라! \(dy/dx = f'(x)\)와 \(dx/dx = 1\)이 자연스럽게 눈앞에 살아난다.
+          ③ <strong>근호 밖으로 꺼낼 때 \(\sqrt{A^2} = A\)로 절댓값을 무시해 \(0\)이나 음수 거리가 나옴</strong>: 예컨대 \(0 \le t \le 4\pi\) 사이클로이드에서 \(\int_0^{4\pi} 2\sin\frac{t}{2}\,dt = 0\)이라는 황당한 오답! → <strong>처방</strong>: "이동거리와 곡선 길이는 속력(\(\ge 0\))의 적분이므로 절대로 \(0\)이나 음수가 될 수 없다! 제곱이 루트 밖으로 나올 때는 언제나 \(|A|\) 부호 검문소를 통과하라!"고 강조한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 식빵·햄 슬라이스 비유(부피)</strong>: 모양이 제멋대로인 빵 한 덩어리의 부피를 구하려면 빵칼로 \(x\)축에 수직으로 얇게 썰어 각 조각의 단면적 \(S(x) \times\) 두께 \(dx\)를 모두 합하면 된다! 이 한 문장으로 각뿔(\(\frac{1}{3}Sh\)), 구(\(\frac{4}{3}\pi r^3\)), 정삼각형·반원 입체, 회전체(\(\pi\{f(x)\}^2\))가 모두 단일 원리 \(V = \int_a^b S(x)\,dx\) 아래 정렬된다.
+          <strong>② 자동차 주행거리계(Odometer) vs GPS 지도 경로 비유(이동거리 vs 곡선 길이)</strong>: 같은 도로를 두 번 왕복하면 계기판 주행거리(이동거리)는 2배로 찍히지만, 도로 자체의 길이(곡선의 길이)는 1배라는 대비로 두 공식의 미묘한 차이를 완벽히 구분시킨다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중1 '뿔·구의 부피', 중2 '닮음비→넓이비'와 '피타고라스 정리', 미적분Ⅱ 2단원 '매개변수 미분법·평면운동 속도'가 여기서 모두 하나로 합류한다. 후속으로 대학 다변수 미적분학의 중적분(이중·삼중적분), 선적분(\(\int_C f\,ds\)), 물리학의 질량중심·관성모멘트·일이 행한 작업량(Work) 계산의 직접적 기반이 된다.
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          2022 개정 교육과정은 과거처럼 복잡한 회전체의 부피 공식(\(y\)축 회전, 원통껍질법 등)을 과도하게 훈련하지 않고, <strong>단면적 \(S(x)\)를 세워 \(\int_a^b S(x)\,dx\)로 모델링하는 본질적 사고력</strong>을 평가한다. 수행평가나 탐구 보고서 주제로 '현수선(전선·아치 다리)의 곡선 길이' 또는 '사이클로이드(최단강하곡선)의 1주기 길이가 \(8r\)인 이유'를 제시하면 진로 선택 과목 세특에 매우 뛰어난 소재가 된다.
+        </li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>미적분Ⅱ · 3. 적분법 전체 조망 · 미분의 역연산에서 기하·물리 모델링의 완성까지</strong><br>
+      ① <strong>여러 가지 함수의 부정적분과 치환·부분적분법</strong>에서 \(\frac{1}{x} \to \ln|x|\)의 절댓값 필연성을 확인하고, 합성함수 미분법의 역연산(<strong>치환적분·삼각치환</strong>)과 곱의 미분법의 역연산(<strong>부분적분·LIATE·순환형·도표적분</strong>)으로 초월함수 적분 도구를 완성했습니다.<br>
+      ② <strong>정적분과 급수의 합 사이의 관계</strong>에서 이산적인 무한합(\(\lim_{n\to\infty}\sum\))이 연속 정적분(\(\int\))과 완전히 동치임을 리만합 3패턴(\([0,1], [a,a+p], [0,p]\))으로 체득하고, \(x\)축·\(y\)축 적분과 역함수 넓이 합 공식(\(ab - cd\))으로 평면 도형의 넓이를 자유자재로 계산했습니다.<br>
+      ③ <strong>입체도형의 부피와 평면운동 거리·곡선의 길이</strong>에서 미소 조각을 쌓는 적분의 본질을 3차원 단면적 슬라이싱(\(dV = S(x)\,dx\))과 2차원 피타고라스 미소 호(\(ds = \sqrt{dx^2+dy^2}\))로 확장하여, 기하학의 고전 공식(\(\frac{1}{3}Sh,\; \frac{4}{3}\pi r^3\))부터 물리적 평면 궤적의 거리까지 단 하나의 적분 언어로 통합했습니다.
+    </div>
+  </article>
+</body>
+
+</html>

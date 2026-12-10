@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="공통수학1, 2022 개정 교육과정, 다항식, 인수분해, 나머지정리, 인수정리, 조립제법, iseohyun">
+  <meta keywords="공통수학1, 2022 개정 교육과정, 다항식, 인수분해, iseohyun, 튜토리얼, 수학">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 페이지 타이틀 -->
+  <title>1. 다항식: 공통수학1 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 수식 -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <div class="prereq-title">2022 개정 교육과정 · 고등학교 공통과목 · 공통수학1 · 1. 다항식</div>
+      <ul>
+        <li><strong>성취기준 및 단원 구성</strong>: ① 다항식의 연산(<var>10공수1-01-01</var>: 사칙연산·곱셈공식·나눗셈·조립제법) · ② 나머지정리와 인수분해(<var>10공수1-01-02</var>, <var>10공수1-01-03</var>: 항등식·나머지정리·인수정리·고차식 인수분해).</li>
+        <li><strong>2028 수능 범위 및 개편 핵심 포인트</strong>: 2028학년도 수능 수학 영역은 선택과목이 폐지되고 <strong>공통 출제(대수 · 미적분Ⅰ · 확률과 통계)</strong>로 개편된다. <strong>공통수학1</strong>은 수능 직접 출제 범위에는 포함되지 않으나, 전 문항의 <strong>간접 출제 기반</strong>으로 작동한다. 특히 항등식·나머지정리·인수정리(차함수 \(f(x)-g(x)=k(x-\alpha)^2(x-\beta)\) 작성)와 고차식 인수분해는 <strong>미적분Ⅰ</strong>의 \(\frac{0}{0}\) 극한 약분과 삼·사차함수 그래프·접선 문항의 핵심 도구다. <em>(2015 개정 「수학(상)」의 1단원 내용은 그대로 유지되며, 2022 개정에서는 공통수학1에 행렬이 신설되고 도형의 방정식이 공통수학2로 이동했다.)</em></li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1 문자와 식 → 중2 다항식의 계산(지수법칙) → 중3 다항식의 곱셈과 인수분해(<var>9수02-19</var>) <strong>(선수)</strong> ↔ 공통수학1 복소수·이차방정식·삼·사차방정식 → 공통수학2 유리식·함수 → 대수 → 미적분Ⅰ 다항함수의 극한·미분·적분 <strong>(후속)</strong>.</li>
+      </ul>
+    </div>
+
+    <div id="subtitle">상수<sub>invariable</sub>, 변수<sub>variable</sub>, 함수<sub>function</sub> 그 다음은?</div>
+
+    <div class="double_column">
+      &nbsp;클라스가 다르다. 먼치킨이다. OP(overpower)다. 두 대상의 차이가 현격할 때 사용될 수 있는 말입니다. 이 표현들은 적어도 두 대상이 같은 공간에 존재할 수 있다는 뜻을
+      나타냅니다. 수학에는 이보다 더 큰 차이를 나타내는 말이 있습니다. 바로 '차원<sub>dimension</sub>이 다르다'는 말입니다. 애초에 이해가 불가능하리만큼 아득한 차이가 있을 때 사용할 수
+      있습니다. 수학적으로 (상)수는 점(0차원), 변수는 선(1차원), 함수는 면(2차원)에서 표현이 됩니다. 작은 차원에서는 더 큰 차원을 만질수도, 심지어 볼 수도 없습니다. <br>
+      &nbsp;그렇다면 함수보다 더 강력한 것은 없을까? 변수는 점을 재료로 하며, 함수는 변수를 재료로 합니다. 그렇다면 함수를 재료로 하는 것은 없을까? 우리는 이 질문에 답을 하기 이전에 함수에
+      관해서 완전히 이해해야 합니다. 그래야 어나더 레벨로 올라 갈 수 있습니다.<br>
+      &nbsp;<div class="tooltip"> 수체계
+        <img class="tt_ctx" src="../../common/number_system_ko2.svg" style="width:600px;margin-left: -300px;">
+      </div>
+      를 배우면서 따라오는 것이 수 쪼개기입니다. 20은 어떠한 수로 이루어져 있나요? \( 20=2^2 \times 5 \)라고 배웁니다. 그렇다면 왜 쪼개기를 했나요? 약분이 쉬워지기 때문입니다. 단순하게
+      표현하는 것은 대상을 이해하기 쉽고, 전달하기 쉽게 만들어줍니다.<br>
+      &nbsp;이 장에서는 함수에 대해 알아봅니다.
+    </div>
+
+    <h1>용어</h1>
+
+    <p class="summary">
+      항<sub>term</sub>: 곱으로만 이루어진 식<br>
+      계수<sub>coefficient</sub>: 항에서 상수부분<br>
+      다항식<sub>polynomial</sub>: 여러항으로 이루어진 식(반: 단항식)<br>
+      차수<sub>degree</sub>: 변수에 붙은 지수. (다항식에서: 가장 높은 차수)<br>
+      상수항<sub>constant term</sub>: 상수로만 이루어진 항<br>
+      동류항<sub>similar term</sub>: 차수가 같은 항<br>
+    </p>
+    <!-- term.svg참조 -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="font-family:MalgunGothicRegular;display: block;margin-bottom:50px"
+      viewBox="0 0 290 125" width="80%">
+      <style>
+        .math {
+          font-family: 'Times New Roman';
+          font-style: italic;
+        }
+
+        .comment {
+          fill: #444;
+          font-weight: bold;
+        }
+
+        .eng {
+          font-size: 0.8em;
+          fill: #0aa;
+          font-weight: normal;
+        }
+
+        .coeff {
+          fill: #88f;
+        }
+
+        .term {
+          fill: #f88;
+        }
+      </style>
+      <!-- 화살표 -->
+      <marker id="ah1" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" viewBox="0 0 20 10"
+        orient="auto">
+        <path d="M9 0L0 4 0 -4 9 0z" />
+      </marker>
+      <text x="128" y="15" class="comment">차수 <tspan class="eng">degree</tspan>
+      </text>
+      <path marker-end="url(#ah1)" d="M125, 10 h-10 a10 10 0 0 0 -10 10 v3" style="fill:none;stroke:#000" />
+      <rect x="45" y="34" rx="15" width="70" height="58" fill="#faa" />
+
+      <path marker-end="url(#ah1)" d="M25, 34 v10 a5 5 0 0 0 5 5 h3" style="fill:none;stroke:#000" />
+      <text x="15" y="29" class="comment term">항 <tspan class="eng">term</tspan> </text>
+      <rect x="120" y="34" rx="15" width="70" height="58" fill="#faa" />
+
+      <text x="50" y="80" class="math coeff" font-size="3em">2</text>
+      <text x="75" y="80" class="math" font-size="3em"> x </text>
+      <text x="95" y="60" class="math" font-size="1.8em">2</text>
+      <text x="125" y="80" class="math coeff" font-size="3em">+3</text>
+
+      <path marker-end="url(#ah1)" d="M228, 75 v-5 a10 10 0 0 0 -10 -10 h-10" style="fill:none;stroke:#000" />
+      <text x="205" y="95" class="comment term">(상수)항 </text>
+      <text x="205" y="110" class="eng">constant term</text>
+
+      <path marker-end="url(#ah1)" d="M150,105 v-11" style="fill:none;stroke:#000" />
+      <path marker-end="url(#ah1)" d="M82,117 h-10 a10 10 0 0 1 -10 -10 v-13" style="fill:none;stroke:#000" />
+      <text x="85" y="122" class="coeff comment">계수 <tspan class="eng">coefficient</tspan>
+      </text>
+    </svg>
+    &nbsp; 다항식(항이 많은 식)에서, 계수와 차수는 여러개 존재 할 수 있습니다. 차수는 가장 높은 차수만을 고려합니다. 각 차수마다 드러나는 성격이 있는데, 가장 높은 차수에 따라서 낮은 차수의 성격이
+    감춰지는 효과가 있기 때문에, 식을 분석 할 때 가장 높은 차수를 대표차수로 지정하게 됩니다. 주의 할 점은 계수가 부호를 포함한다는 점입니다.
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 다항식의 용어(항·계수·차수·동류항)와 기준 문자 설정</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "식 \(3x^2\)은 항이 하나뿐인데 '다항식'이라고 부를 수 있을까요? 그렇다면 \(\frac{1}{x} + 2\)나 \(\sqrt{x} + 1\)은 왜 다항식이 아닐까요?" (다항식의 엄밀한 경계 점검)
+          ② "식 \(3x^2 y - 5xy + 4y^3 - 7\)을 '\(x\)에 대한 다항식'으로 볼 때와 '\(y\)에 대한 다항식'으로 볼 때, 차수·\(x\)의 계수·상수항은 각각 어떻게 달라질까요?" (다변수 다항식의 기준 문자 감각 깨우기)
+          ③ "\(2x^2\)과 \(3y^2\)은 둘 다 2차인데 동류항일까요?" (동류항의 정확한 조건 확인)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>'다(多)항식'을 한자 뜻대로 '항이 2개 이상인 식'으로 오해</strong>: 본문에도 대조를 위해 "(반: 단항식)"이라 적어 두었지만, 교과 수학에서 다항식은 <strong>'1개 또는 2개 이상의 항의 합으로 이루어진 식'</strong>이므로 <strong>단항식도 다항식에 포함</strong>된다. 정사각형이 직사각형에 포함되는 관계와 같음을 벤다이어그램으로 명확히 보충해 준다.
+          ② <strong>계수에서 부호 누락 및 다변수 상수항 착각</strong>: \(2x^2 - 3x + 1\)에서 \(x\)의 계수를 \(3\)이라 쓰거나, '\(x\)에 대한 다항식' \(2x^2 + 3xy - 4y^2 + 5\)에서 상수항을 \(5\)만 적고 \(-4y^2\)을 빼먹는다. 처방으로 <strong>"모든 항은 덧셈으로 연결된 덩어리 \(2x^2 + (-3x) + 1\)로 쪼개서 읽는다"</strong>와 <strong>"주인공 문자(\(x\))를 정하면 나머지 문자(\(y\))는 전부 숫자 취급(투명 상수)!"</strong>이라는 두 규칙을 색깔 분필로 강조한다.
+          ③ <strong>동류항을 '차수만 같은 항'으로 혼동</strong>: 일변수에서는 차수만 같으면 동류항이지만, 다변수에서는 <strong>'문자와 차수가 모두 같은 항'</strong>이어야 동류항이다(\(2x^2 y\)와 \(-5x^2 y\)는 동류항, \(2x^2 y\)와 \(3xy^2\)은 총차수는 같아도 동류항 아님!).
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 다항식 판별 O/X 퀴즈</strong>(\(5\), \(3x^2\), \(\frac{x}{2}\) [O] vs \(\frac{2}{x}\), \(\sqrt{x}\), \(2^x\) [X] → "변수가 분모·근호·지수 자리에 가면 탈락, 오직 0 또는 자연수 거듭제곱의 합과 곱만 합격!") → <strong>② 본문 SVG 구조도 확장 판서</strong>(\(2x^2 - 3xy + 4y^2 - 1\)을 '\(x\) 기준'과 '\(y\) 기준' 두 관점의 표로 나란히 분석) → <strong>③ 왜 최고차항이 대표 차수인가?</strong> (\(x = 1000\)을 넣으면 \(x^3 = 10^9\)이 \(100x^2 = 10^8\)을 압도하는 지배력 직관 → 훗날 극한 \(\lim_{x\to\infty}\)로 자연 연결!).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중1 문자와 식(항·계수·동류항), 중2 다항식의 계산(지수법칙)(선수) ↔ 바로 뒤의 다항식 정리·항등식·나머지정리, 수학Ⅱ 다항함수의 극한(최고차항 계수 비교)과 미분(차수가 1씩 내려감), 선형대수의 다항식 벡터공간(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          기초 학력 학생에게는 일변수 다항식에서 부호 포함 항 분리(\(+/- \) 앞을 칼로 자르기)를 먼저 숙달시키고, 중·상위권에게 다변수 다항식의 기준 문자 전환을 연습시킬 것. 단순 용어 정의 빈칸 채우기보다 "같은 식을 \(x\)에 대한 내림차순과 \(y\)에 대한 오름차순으로 각각 정리하고 상수항을 비교하라"는 문항이 이후 여러 문자 인수분해의 탄탄한 디딤돌이 된다.
+        </li>
+      </ul>
+    </details>
+
+    <h1>집착</h1>
+
+    &nbsp;어쨌든 가장 간편하게, 그리고 같은 식이라면 누구나 똑같은 방법으로 표현하기 위한 방법을 제시합니다.<br>
+    <ul>
+      <li>높은 차수부터 내림차순으로 정리합니다.</li>
+      <li>동류항끼리 모아서 정리합니다.</li>
+    </ul>
+    &nbsp;<span class='highlight1'>이렇게 만들어진 다항식은 하나의 단위로써 다루어집니다. </span>단위로써 다항식은 상수와 마찬가지로 취급합니다. 하나의 문자로 치환할 수도 있고,
+    교환<sub>commutative law</sub>/결합<sub>associative law</sub>/분배<sub>distributive law</sub> 법칙을 만족합니다.<br>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 내림차순 정리와 '항등식 vs 방정식', 미정계수법</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "칠판에 두 식 \(2(x + 1) = 2x + 2\)와 \(2(x + 1) = 6\)을 적었습니다. 둘 다 똑같이 등호(<code>=</code>)가 들어 있는데, 어떤 결정적인 차이가 있을까요?" (<strong>항등식 vs 방정식</strong>의 본질 도입)
+          ② "등식 \((a - 2)x + (b + 3) = 0\)이 \(x\)에 0을 넣어도, 100을 넣어도, \(-999\)를 넣어도 항상 성립하려면 \(a, b\)는 얼마일 수밖에 없을까요?" (내림차순 정리와 항등식 성질 연결)
+          ③ "문제에 '\(k\)의 값에 관계없이 항상 성립한다'라고 적혀 있다면, 식을 \(x\)로 정리해야 할까요, \(k\)로 정리해야 할까요?" (기준 문자 설정과 내림차순 정리의 실전 이유)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>항등식과 방정식을 구분하지 못하고 무조건 \(x\)를 풀려 함</strong>: \(a(x - 1) + b(x + 2) = 5x + 1\)이 \(x\)에 대한 항등식일 때 \(x\)의 값을 구하려 들거나, 방정식 \(x^2 - 1 = 0\)에서 계수를 비교하려 한다. 처방으로 <strong>등호 <code>=</code>의 두 가지 역할</strong>을 선언한다: <strong>방정식은 "특정 \(x\)값(범인)을 찾는 수사"</strong>이고, <strong>항등식은 "좌변과 우변이 겉모습만 다를 뿐 완전히 같은 식(쌍둥이)임을 선언하는 식"</strong>이다! 따라서 항등식에서는 어떤 \(x\)를 대입해도 참이고, 내림차순 정리 시 동류항 계수가 완벽히 일치한다.
+          ② <strong>'\(k\)의 값에 관계없이' 조건에서 \(x\)에 대해 정리하는 오류</strong>: 익숙한 문자 \(x\)가 눈에 먼저 띄어 \(x\)로 묶고 만다. 처방으로 <strong>"항등식의 진짜 주인공은 '값에 관계없이 / 모든 / 임의의'라는 수식어가 붙은 바로 그 문자!"</strong>를 형광펜으로 밑줄 긋게 하고, 반드시 \((\;\;)k + (\;\;) = 0\) 꼴로 \(k\)에 대한 내림차순 정리 후 각 괄호 \(= 0\)을 연립하도록 훈련한다.
+          ③ <strong>수치대입법과 계수비교법의 비효율적 선택</strong>: \(x^2 + 3x - 2 = a(x - 1)(x - 2) + b(x - 2) + c\)를 무작정 다 전개하다 계산 실수로 무너진다. 처방으로 <strong>"괄호가 0이 되는 매력적인 숫자(\(x=2, 1\))가 보이면 수치대입법 우선, 식이 이미 전개되어 있거나 차수가 낮으면 계수비교법 우선, 최고차항 계수만 눈으로 비교하고 나머지는 수치대입하는 혼합 전략이 최강!"</strong>임을 1분 대결 시연으로 체감시킨다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 2단 대비표 판서</strong>: 왼쪽 '방정식'(조건부 참, 목표: 해 \(x\) 구하기) vs 오른쪽 '항등식'(무조건 참, 목표: 미정계수 \(a, b, c\) 결정·식 변형) → <strong>② 항등식 4대 단서 키워드 박스</strong>("모든 \(x\)에 대하여", "임의의 \(x\)에 대하여", "\(x\)의 값에 관계없이", "항상 성립") → <strong>③ 내림차순 정리와 항등식의 결합</strong>:
+          $$ax^2 + bx + c = 0 \text{ 이 } x\text{에 대한 항등식} \;\Longleftrightarrow\; a = b = c = 0$$
+          (왜? \(x = 0 \Rightarrow c = 0\), \(x = 1 \Rightarrow a+b = 0\), \(x = -1 \Rightarrow a-b = 0 \Rightarrow a=b=0\)으로 수치대입이 계수비교를 증명하는 연결고리까지 보여 주면 감탄이 나온다!) → <strong>④ 미정계수법 2트랙 풀이 비교</strong>(같은 문제를 왼쪽은 계수비교, 오른쪽은 수치대입으로 풀어 속도 차이를 직관적으로 확인).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중학교 일차방정식·항등식 개념, 다항식의 전개(선수) ↔ 바로 뒤의 다항식 나눗셈 검산식 \(A(x)=B(x)Q(x)+R(x)\)(핵심 항등식!), 나머지정리(수치대입법의 결정판!), 직선의 방정식에서 정점을 지나는 직선(\(k\)에 대한 항등식), 적분의 부분분수 분해(미정계수법)(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          수치대입법으로 \(n\)차 항등식의 미정계수를 구할 때 <strong>최소 \(n + 1\)개의 서로 다른 값</strong>이 필요하다는 점을 상위권에게 짚어 주면(예: 2차식은 3점 결정), 훗날 함수의 결정 조건과 자연스럽게 연결된다. 또한 '모든 실수 \(x, y\)에 대하여'(다변수 항등식)와 '\(x + y = 1\)을 만족하는 모든 실수 \(x, y\)에 대하여'(조건부 항등식: \(y = 1 - x\) 대입해 한 문자로 축소!)를 대비 출제하면 변별력이 뛰어나다.
+        </li>
+      </ul>
+    </details>
+
+    <h1>사칙연산</h1>
+
+    <h3>덧셈<sup>뺄셈 동일</sup></h3>
+    동류항이 있으면 동류항끼리 연산을 합니다. 만약 연산하고자하는 상대방에 동류항이 없으면 그대로 연산합니다.
+    $$ x^2 + 2x^2 = 3x^2$$
+    <!-- $$ ({\color{red}{-2}}x^3 {\color{magenta}{+2}}x {\color{blue}{-1}})+({\color{red}4}x^3 {\color{orange}{-2}}x^2
+    {\color{magenta}{+3}}x{\color{blue}{-5}}) = {\color{red}2}x^3
+    {\color{orange}{-2}}x^2{\color{magenta}{+5}}{\color{blue}{-6}}$$ -->
+    $$ ({\color{red}{-2}}x^3 +2x -1)+({\color{red}4}x^3 -2x^2
+    +3x-5) = {\color{red}2}x^3
+    -2x^2+5x-6$$
+
+    <h3>곱셈</h3>
+    &nbsp;분배법칙을 사용합니다. 다항식의 곱을 연산할 때, 다항식의
+    <div class="tooltip">물성
+      <div class="tt_ctx" style="width: 300px;">&nbsp;식의 물성이란 식이 가지고 있는 고유의 성질을 의미합니다.</div>
+    </div>
+    이 완전히 해체되어 새로운 다항식을 만들어냅니다. 다항식의 곱은 분배법칙을 사용합니다. 분배법칙을 이용하여 <span class="highlight1">두 개 이상의 식을 하나의 식으로 표현할 때
+      "전개"한다고 합니다.</span>
+    <img src="../../common/distributive law.svg" /><br>
+    &nbsp;자주 사용하게 되는 곱셈공식은 다음과 같습니다. 물론 <span class="highlight1">외울 필요는 없습니다. 일반적으로 \( {1 \over 2} = 0.5\) 이나,
+      \( {1 \over 4} = 0.25\) 을 외우진 않습니다만, 살다보면 \(0.75\)나 \(0.125\),
+      \(0.0625\)와 같은 숫자가 분수로 얼마인지 외우고 있을 때가 있습니다.</span> 이 숫자들을 외우고 있지 않다고 해서 절대 연산이 느리다고 할 수도 없거니와, 외우고 있으면 아주 특정 상황에서
+    빠를 순
+    있어도, 수학을
+    잘 한다거나 못 한다고 이야기 할 수는 없을 것입니다. 눈으로 쓱 훑어보면서 나중에 얼마든지 전개 할 수 있다고 생각되면 넘어가도 됩니다. 어디까지나 자주 보다보니 외우게 되는게 일반적입니다. 당연하게도 자주
+    안보면 잊어버립니다. 외우라고 강요하는 사람이 이상한 사람입니다.
+    <div class="summary">
+      $$ (a+b)^2 = a^2+2ab+b^2 $$
+      $$ (a+b)(a-b)=a^2-b^2 $$
+      $$ (x+a)(x+b)=x^2+(a+b)x+ab $$
+      $$ (ax+b)(cx+d)=acx^2+(ad+bc)x+bd $$
+      $$ (a+b+c)^2=a^2 + b^2 + c^2 + 2(ab+bc+ca) $$
+      $$ (a+b)^3=a^3 + 3a^2b + 3ab^2 + b^3 $$
+      $$ a^3 + b^3 = (a+b)(a^2-ab+b^2) $$
+      $$ a^3 - b^3 = (a-b)(a^2+ab+b^2) $$
+      $$ (a+b+c)(a^2+b^2+c^2-(ab+bc+ca)) = a^3+b^3+c^3 -3abc $$
+      $$(a^2+ab+b^2)(a^2-ab+b^2)=a^4+a^2b^2+b^4 $$
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 다항식 연산·곱셈공식 이해와 인수분해 5단계 전략 트리</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "식 \((a + b)^3\)을 전개할 때 왜 계수가 \(1, 3, 3, 1\)이 될까요? 괄호 \((a+b)(a+b)(a+b)\)에서 \(a\) 두 번, \(b\) 한 번을 고르는 경우의 수는 몇 가지일까요?" (곱셈공식의 조합적 의미 이해)
+          ② "전개는 '건물을 부숴 벽돌로 흩뜨리는 것'이고 인수분해는 '벽돌을 다시 설계도대로 조립하는 것'입니다. 부수기는 누구나 할 수 있는데 조립(인수분해)이 어려운 이유는 무엇이며, 어떤 순서로 시도해야 막히지 않을까요?" (인수분해 전략 트리의 필요성 도입)
+          ③ "항이 5개 이상이고 문자가 \(x, y, z\) 세 개나 섞인 식을 인수분해할 때, 차수가 <em>높은</em> 문자와 <em>낮은</em> 문자 중 어느 쪽으로 정리하는 것이 유리할까요?" (낮은 차수 우선 정리의 원리 유도)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>곱셈공식 부호 오류 및 '신입생의 꿈(\((a+b)^2 = a^2+b^2\))'</strong>: \((a+b)^2 = a^2+b^2\), \((a-b)^3 = a^3 - b^3\), 또는 \(a^3 + b^3 = (a+b)(a^2 + ab + b^2)\)처럼 가운데 항을 빠뜨리거나 부호를 거꾸로 쓴다. 처방으로 숫자 대입 반례(\(a=1, b=1\)이면 \((1+1)^2=4 \ne 1^2+1^2=2\))를 즉각 들이밀고, 세제곱 공식은 <strong>"앞 괄호 부호는 원래 식과 같고, 뒤 괄호 가운데 항 부호는 정반대, 마지막 항은 항상 \(+\)"</strong>라는 패턴과 전개 검산 습관을 함께 지도한다.
+          ② <strong>인수분해에서 공통인수 묶기를 건너뛰고 무작정 공식 대입</strong>: \(2x^3 - 18x\)나 \(x^2y - xy^2 + x - y\)를 보고 당황해 전개해 버린다. 처방으로 <strong>"인수분해의 0순위는 무조건 공통인수!"</strong>를 칠판 상단에 고정 표어로 띄우고, 끝까지 인수분해가 더 가능한지(예: \(x^4 - 1 = (x^2+1)(x^2-1)\)에서 멈추는 실수 → \((x^2+1)(x+1)(x-1)\)까지!) 마지막 점검 루틴을 습관화한다.
+          ③ <strong>여러 문자 식을 습관적으로 \(x\)로만 정리해 막힘</strong>: \(x^2 + xy - 2y^2 + x + 5y - 2\)나 \(x^3 + x^2z - y^2x - y^2z\)에서 3차인 \(x\)로 정리하려다 실패한다. \(z\)가 1차임을 찾아 \((x^2 - y^2)z + x(x^2 - y^2)\)로 묶으면 3초 만에 끝난다는 극적인 비교를 보여 주면 '최저차 문자 정리' 원칙이 영구 각인된다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          학생이 어떤 식을 만나도 갈피를 잃지 않도록 칠판에 <strong>「인수분해 5단계 전략 트리」</strong>를 순서도로 판서한다:
+          <br><strong>Step 1. 공통인수 확인</strong> → 모든 항에 공통으로 들어 있는 수·문자를 최우선으로 묶는다.
+          <br><strong>Step 2. 항의 개수별 공식 탐색</strong> → [2항] \(A^2 - B^2\), \(A^3 \pm B^3\) / [3항] 완전제곱, 크로스법 \(acx^2+(ad+bc)x+bd\) / [4항] \((a\pm b)^3\), '2+2' 공통인수 묶기, '3+1' 완전제곱\(-B^2\) 꼴.
+          <br><strong>Step 3. 치환 및 보기차식(\(x^4 + ax^2 + b\))</strong> → 반복 덩어리는 \(t\)로 치환. 보기차식이 \(t = x^2\)로 바로 안 풀리면(예: \(x^4 + x^2 + 1\)) 가운데 항을 맞춰 <strong>\(A^2 - B^2\) 꼴</strong>(\((x^2+1)^2 - x^2\))로 강제 변형!
+          <br><strong>Step 4. 여러 문자(항 5개 이상) → 최저차 문자 내림차순 정리</strong> → 차수가 모두 같으면 한 문자로 정리 후 상수항 부분부터 먼저 인수분해하여 크로스 적용.
+          <br><strong>Step 5. 한 문자 3차 이상 고차식 → 인수정리 + 조립제법</strong> → \(P(\alpha) = 0\)이 되는 \(\alpha = \pm \frac{\text{상수항의 약수}}{\text{최고차항 계수의 약수}}\)를 찾아 차수를 낮춘다.
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3 다항식의 곱셈과 인수분해(선수) ↔ 바로 뒤의 조립제법·인수정리, 이차·고차방정식의 풀이, 유리식 약분, 수학Ⅱ 함수의 극한(\(\frac{0}{0}\) 부정형 인수분해 약분) 및 도함수 부호 판정(증감표 작성)(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          본문처럼 곱셈공식을 무작정 백지에 쓰게 하는 암기 테스트는 지양하되, <strong>곱셈공식 변형</strong>(\(a^2+b^2 = (a+b)^2 - 2ab\), \(a^3+b^3 = (a+b)^3 - 3ab(a+b)\), \(a^2+b^2+c^2-ab-bc-ca = \frac{1}{2}\{(a-b)^2+(b-c)^2+(c-a)^2\}\))은 고교 내신·수능의 핵심 무기이므로 "도형 넓이·대칭식(\(x+y, xy\)) 활용" 맥락 속에서 스스로 유도하게 지도한다. 특히 \(a^3+b^3+c^3-3abc = 0\)이 삼각형 세 변 길이 \(a, b, c\) 조건과 결합하면 \(a+b+c &gt; 0\)이므로 정삼각형(\(a=b=c\))을 뜻한다는 대표 연계 문항은 심화반 필수 포인트!
+        </li>
+      </ul>
+    </details>
+
+    <h1>조립제법</h1>
+
+    &nbsp;나눗셈을 한다고 가정해봅시다. <span class="highlight1">나눗셈은 무엇입니까?</span> 1000 ÷ 7을 해 볼까요?<br>
+    <div style="text-align: center; margin: 40px 0px;">
+      <img src="1000_7.svg" width="30%"/><br>
+    </div>
+    우리는 당연하게 빼기를 하고 있습니다. 사실은...<br>
+    $$ 1000 -700 - 70 - 70 - 70 - 70 - 14 = 6 $$
+    $$ 1000  \div 7 = 142 \dots 6 $$
+    $$ 1000 = 7 \times 142 + 6 $$
+    <span class="highlight1">나누기란 뺄셈입니다.</span> 그런데도 곱셈의 역순이라고 잡아뗄끼가? 당신이 말하는 곱셈. 원래 덧셈을 외웠던거 아니야? 진짜 나눗셈을 해라. 그게
+      애국이야(?)... 미안합니다.<br>
+      그러면 \( (3x^3+4x^2-5) \div (x+2) \) 를 계산해 봅시다.<br>
+      <iframe src="div_order.html" height="730px" width=100% scrolling="no"
+        style="overflow-y:hidden;padding:40 0"></iframe>
+      <a href="div_order.html" download><button class="download">파일 다운로드</button></a><br>
+      <iframe src="div_order2.html" height="320px" width=100% scrolling="no"
+        style="overflow-y:hidden;padding:40 0"></iframe><br>
+      <a href="div_order2.html" download><button class="download">파일 다운로드</button></a><br>
+      &nbsp;위 방법대로 수식을 정리하면 다음과 같습니다.
+      $$ (3x^3+4x^2-5) \div (x+2) = 3x^2 - 2x + 4 \dots-13$$
+      이를 일반식으로 표현하면 다음과 같습니다.
+      $$ (3x^3+4x^2-5) = (3x^2 - 2x + 4)(x+2) -13$$
+      <blockquote>
+        일반식은 다음과 같습니다.<br>
+        $$ A_{피제수} = Q_몫 B_{제수} + R_{나머지} $$
+        $$ A(x) = Q(x) B(x) + R(x) $$
+      </blockquote>
+      &nbsp;<span class="highlight1">이 방법을 조립제법이라고 합니다.</span> 그렇다면 조립제법은 만능일까요? 네, 그렇습니다. 나눗셈 하는데 안 될게 있겠습니까? 다만, 이유는
+      모르겠지만 몫의 방향이 기존에 [위]에서 [아래]방향으로 바뀌었기 때문에 <span class="highlight1">"제수가 1차식 아니면 안되는 것 아니야?"라는 생각을 할 수도</span> 있습니다.
+      <u>저는 아직까지도 왜 조립제법을 아랫방향에서 수행하는지 불만입니다.</u> 제수가 1차식이 아니어도 할 수 있습니다. 예를 들어 \( (x^4 + 3x^3 - 2x + 6) \div (x^2 - x
+      +1) \)을 계산해 보겠습니다.<br>
+      <iframe src="div_order3.html" height="600px" width=100% scrolling="no"
+        style="overflow-y:hidden;padding:40 0"></iframe><br>
+      <a href="div_order3.html" download><button class="download">파일 다운로드</button></a><br>
+      조립제법을 하기 위해서는 제수의 최고차항의 계수가 1이어야 한다는 단점이 존재합니다.
+      <div class="summary">
+        <ol>
+          <li>\(A\)를 \(B\)로 나누면 \(Q\)가 나온다. <span class="highlight1">나는 \( Q \)를 알고 싶다.</span></li>
+          <li><u>조립제법을 사용하고 싶어서,</u> <span class="highlight1">\( B \)가 아닌 \( B \times k \)를 사용</span>할 것이다.</li>
+          <li>\(B'\)으로 나누면, 잘은 모르지만 어쨌든 \( Q \)랑은 다른 \(Q'\)이 나올 것이다.</li>
+          <li>\(B\)에다가 어떤 수 \(k\)를 곱한 숫자로 나눈다면,</li>
+          <li>\(Q'\)(=결과)는 <u>아래 식의 이유로</u> \( {Q}\over{k} \)가 출력될 것이다.</li>
+          <li>따라서, <span class="highlight1">결과(\( Q' \))에 \( k \)를 곱하면 \( Q \)를 얻을 수 있다.</span></li>
+        </ol>
+      </div>
+
+      $$ \begin{aligned} A &= Q' B' + R \\ &= Q' kB +R \qquad (\because B'=kB) \\ &= (kQ') B+R \\ &= QB+R \qquad
+      (\therefore kQ' = Q) \end{aligned} $$
+
+      위 방법을 통하여 \( (4x^2-2x+3) \div (2x+1) \)을 풀어보겠습니다.이 예에서 \( k = {{1}\over{2}} \) 입니다.<br>
+      <iframe src="div_order4.html" height="320px" width=100% scrolling="no"
+        style="overflow-y:hidden;padding:40 0"></iframe><br>
+      <a href="div_order4.html" download><button class="download">파일 다운로드</button></a><br>
+      $$ \begin{aligned} Q' &= 4x -4 \\ Q &= {1\over2} (4x-4) \\ &= 2x-2 \end{aligned} $$
+      따라서, 결과는 다음과 같습니다.
+      $$ (4x^2-2x+3) \div (2x+1) = 2x-2 \dots 5 $$
+
+      <details class="teacher-note" open>
+        <summary>초임교사 지도 노트 · 다항식 나눗셈과 (ax-b) 조립제법의 치명적 함정</summary>
+        <ul>
+          <li><strong>핵심 발문(수업 도입)</strong>:
+            ① "다항식 \(4x^2 - 2x + 3\)을 \(x + \frac{1}{2}\)로 나눈 몫과 \(2x + 1\)로 나눈 몫은 같을까요, 다를까요? 그렇다면 나머지도 달라질까요?" (<strong>\((ax-b)\) 조립제법 함정</strong> 정면 돌파!)
+            ② "조립제법에서 \(3x^3 + 4x^2 - 5\)의 계수를 적을 때 <code>3  4  -5</code>라고 쓰면 왜 완전히 엉뚱한 식을 나누게 될까요?" (자리값 <code>0</code>의 의미 점검)
+            ③ "나눗셈 결과 식 \(A(x) = B(x)Q(x) + R(x)\)는 방정식일까요, 항등식일까요?" (검산식 = 항등식 관점 확립)
+          </li>
+          <li><strong>학생 흔한 오개념과 처방</strong>:
+            ① <strong>치명적 함정 — \((ax - b)\) 나눗셈에서 몫을 \(a\)로 나누지 않거나 나머지까지 \(a\)로 나눠버림</strong>: \((4x^2 - 2x + 3) \div (2x + 1)\)에서 조립제법 왼쪽에 \(-\frac{1}{2}\)을 넣어 얻은 <code>4, -4 | 5</code>를 보고 몫을 \(4x - 4\)로 그대로 적거나, 보정한다고 하면서 나머지 \(5\)까지 \(\frac{5}{2}\)로 나눠 버리는 것이 고등 1학년 중간고사 최다 감점 유형이다! 원인은 조립제법의 절차만 기계적으로 외우고 그 식이 <strong>최고차항 계수가 1인 일차식 \((x - \alpha)\) 기준의 나눗셈</strong>임을 잊기 때문이다. 처방으로 조립제법이 끝나면 <strong>절대 암산으로 몫을 적지 말고 반드시 2줄 항등식 변환</strong>을 쓰게 강제한다:
+            $$4x^2 - 2x + 3 = \left(x + \frac{1}{2}\right)(4x - 4) + 5 = (2x + 1) \cdot \underbrace{\frac{1}{2}(4x - 4)}_{Q(x) = 2x - 2} + \underbrace{5}_{R \text{ 불변!}}$$
+            "앞 괄호에 \(a\)를 곱해 \((ax - b)\)를 만들었으면, 곱이 변하지 않게 뒤 괄호(몫)만 \(a\)로 나누면 끝! 더하기로 떨어져 있는 나머지 \(R\)은 애초에 건드릴 이유가 없다!"라고 시각화하면 실수가 사라진다.
+            ② <strong>빠진 차수의 계수 <code>0</code> 누락</strong>: \(3x^3 + 4x^2 - 5\)에서 1차항이 없는데 <code>3, 4, -5</code>만 적어 2차식 \(3x^2 + 4x - 5\)를 나눠 버린다. "십진수 3405에서 0을 빼면 345가 되듯, 다항식 계수표도 \(x^3, x^2, x^1, x^0\) 칸판(자리값)이므로 없는 항은 무조건 <code>0</code>으로 빈 의자를 지켜야 한다"고 지도한다.
+            ③ <strong>제수 부호 실수</strong>: \((x + 2)\)로 나눌 때 왼쪽 칸에 \(+2\)를 적는다. "직접 나눗셈에서는 매 단계 '빼기'를 하지만 조립제법에서는 '더하기'로 바꾼 대신 부호를 뒤집어 제수가 0이 되는 \(x = -2\)를 넣는다"고 이유를 연결해 준다.
+          </li>
+          <li><strong>직관적 비유·판서 흐름</strong>:
+            <strong>① 초등 세로 나눗셈 ↔ 다항식 세로 나눗셈 나란히 병기</strong>(본문 \(1000 \div 7\)과 <code>div_order.html</code>을 비교하며, 조립제법은 세로 나눗셈에서 문자 \(x\)와 중복 숫자를 모두 지우고 핵심 계수만 압축한 '고속 메모'임을 체감) → <strong>② 일반 검산 항등식 강조</strong>: \(A(x) = B(x)Q(x) + R(x)\) (\(\deg R &lt; \deg B\)) → <strong>③ \((ax - b)\) 보정 공식 2줄 유도</strong>:
+            $$A(x) = \left(x - \frac{b}{a}\right)Q'(x) + R = (ax - b)\left(\frac{1}{a}Q'(x)\right) + R$$
+            → <strong>④ 연조립제법 확장</strong>: \(2x^3 - 3x^2 + 4x - 1 = a(x-1)^3 + b(x-1)^2 + c(x-1) + d\) 꼴에서 \((x-1)\)로 반복해 나눌 때마다 맨 끝에서부터 \(d, c, b, a\)가 차례로 튀어나오는 구조를 중첩 괄호 \( \{[a(x-1)+b](x-1)+c\}(x-1)+d \)로 증명한다.
+          </li>
+          <li><strong>선수·후속 단원 연계</strong>:
+            초등학교 자연수의 나눗셈 검산식(\(A = BQ + R,\; 0 \le R &lt; B\))(선수) ↔ 바로 다음 단원 나머지정리·인수정리, 고차방정식의 근 구하기, 호너의 방법(Horner's method: 컴퓨터에서 다항식 값 \(P(\alpha)\)을 최소 곱셈 횟수로 계산하는 알고리즘!), 테일러 급수의 중심 이동(연조립제법)(후속·실무).
+          </li>
+          <li><strong>수업·평가 주의점</strong>:
+            본문에서는 2차식 제수에도 확장 조립제법(<code>div_order3.html</code>)을 흥미롭게 보여 주지만, <strong>실제 고교 교과·시험에서는 2차 이상 제수는 일반 세로 나눗셈 또는 항등식(미정계수법)을 쓰고, 조립제법은 1차식 전용 도구로 쓰는 것이 실수 방지에 훨씬 안전</strong>함을 초임교사가 명확히 안내해 주어야 한다. 평가 문항으로는 \((2x - 1)\)이나 \((3x + 2)\)처럼 최고차항 계수가 1이 아닌 일차식 나눗셈과 "몫과 나머지가 각각 어떻게 변하는지 서술하라"는 개념 문항을 반드시 포함할 것.
+          </li>
+        </ul>
+      </details>
+
+      <h1>나머지 정리</h1>
+
+      &nbsp;나누기의 끝판왕은 역시 나머지정리입니다. <span class="highlight1">나머지는 언제나 제수를 넘을 수 없습니다.</span> 예를 들어, 어떤 수를 5로 나누면 나머지는 언제나
+      0
+      ~ 4사이의 숫자가 나옵니다. 왜일까요? 당연히 <u>나누기는 뺄 수 있을 때까지 뺀 것이니까</u> 그런 것이지요. 이는 다항식에서도 똑같습니다. 1차항을 뺄 수 있을 때까지 뺀것이 나머지니까 당연히
+      0차항
+      이하로 나머지가 나옵니다. 3차항으로 나누면, 나머지는 2차항 이하가 나옵니다.
+
+      <details class="teacher-note" open>
+        <summary>초임교사 지도 노트 · 항등식 → 나머지정리 → 인수정리의 구조적 연결</summary>
+        <ul>
+          <li><strong>핵심 발문(수업 도입)</strong>:
+            ① "\(P(x) = x^{100} - 2x^{50} + 3\)을 \(x - 1\)로 나눈 나머지를 구하라고 하면, 조립제법 칸을 101개나 그려야 할까요? 몫 \(Q(x)\)를 몰라도 단 1초 만에 나머지를 알아내는 방법은 무엇일까요?" (나머지정리의 탄생 동기)
+            ② "만약 \(P(\alpha) = 0\)이 나왔다면, \(P(x)\)를 \(x - \alpha\)로 나누었을 때 나머지가 0이라는 뜻입니다. 이를 인수분해 관점에서 말하면 무엇을 알아낸 셈일까요?" (나머지정리 \(\to\) 인수정리의 구조적 연결)
+            ③ "다항식 \(P(x)\)를 이차식 \((x - 1)(x - 2)\)로 나눈 나머지는 왜 상수 \(R\)이 아니라 \(ax + b\)로 놓아야 할까요? 그리고 \(97^{10}\)을 \(98\)로 나눈 나머지가 \((-1)^{10}\)이나 \(-1\)로 나오면 그대로 답을 써도 될까요?" (차수 제한과 수의 나눗셈 보정)
+          </li>
+          <li><strong>학생 흔한 오개념과 처방</strong>:
+            ① <strong>나머지정리와 인수정리를 별개의 공식으로 분절 암기</strong>: "\(P(\alpha) = R\)은 나머지정리, \(P(\alpha) = 0\)은 인수정리"를 각각 따로 외우다가, \(P(1)=2, P(2)=3, P(3)=4\) 같은 변형 문제가 나오면 완전히 막힌다. 처방으로 모든 문제의 출발점은 단 하나의 <strong>나눗셈 항등식 \(P(x) = B(x)Q(x) + R(x)\)</strong>임을 못 박는다. \(P(1)-2=0, P(2)-3=0, P(3)-4=0\)은 보조 다항식 \(F(x) = P(x) - (x + 1)\)에 대해 \(F(1)=F(2)=F(3)=0\)이므로 인수정리에 의해 \(P(x) - (x + 1) = k(x - 1)(x - 2)(x - 3)\)으로 한 줄에 연결된다!
+            ② <strong>나머지의 차수 설정 오류 및 일차식 \((ax-b)\) 대입 실수</strong>: 이차식으로 나누는데 나머지를 상수 \(R\)로 놓거나, \((2x - 1)\)로 나눈 나머지를 \(P(1)\)이나 \(P(-1)\)로 잘못 대입한다. 처방으로 본문의 표현("1차항/3차항")을 교과 용어("1차식/3차식")로 정밀화하며 <strong>'\(\deg R &lt; \deg B\)' 규칙표</strong>(1차식 \(\to a\), 2차식 \(\to ax+b\), 3차식 \(\to ax^2+bx+c\))를 암기시키고, 대입값은 무조건 <strong>"제수 \(B(x) = 0\)이 되게 해 몫 \(Q(x)\)를 통째로 폭파시키는 \(x\)값"</strong>(\(2x-1=0 \Rightarrow x=\frac{1}{2}\))으로 각인시킨다.
+            ③ <strong>수의 나눗셈 응용에서 음수 나머지 방치</strong>: \(97^{11} \div 98\)에서 \(x = 98\)로 두고 \((x - 1)^{11} = x Q(x) + R\)에 \(x = 0\)을 대입해 \(R = (-1)^{11} = -1\)을 얻은 뒤, 답을 그대로 \(-1\)로 적어 틀린다. 처방으로 "다항식 나눗셈의 나머지는 음수 상수가 가능하지만, <strong>자연수 나눗셈의 나머지는 반드시 \(0 \le r &lt; \text{제수}\)</strong>여야 한다"를 짚고, \(98 Q - 1 = 98(Q - 1) + 97\)로 몫에서 제수 1개를 빌려오는 보정 과정을 반드시 시연한다.
+          </li>
+          <li><strong>직관적 비유·판서 흐름</strong>:
+            칠판 중앙에 <strong>「다항식 나눗셈 대통합 로드맵」</strong>을 한 줄의 화살표 사슬로 판서한다:
+            $$P(x) = (x - \alpha)Q(x) + R \;\;\xrightarrow[\text{수치대입}]{x = \alpha}\;\; \text{나머지정리 } R = P(\alpha) \;\;\xrightarrow[\text{특수경우}]{R = 0}\;\; \text{인수정리 } P(\alpha) = 0 \iff (x - \alpha) \mid P(x)$$
+            이어서 <strong>고난도 3차식 나눗셈 킬러 기법</strong>을 3단계로 시연한다: "\(P(x)\)를 \((x - 1)^2\)으로 나눈 나머지가 \(2x + 1\)이고, \((x - 2)\)로 나눈 나머지가 \(8\)일 때, \((x - 1)^2(x - 2)\)로 나눈 나머지 \(R(x)\)는?" — ① 무작정 \(R(x) = ax^2 + bx + c\)로 놓으면 조건이 2개(\(P(1)=3, P(2)=8\))뿐이라 미지수 3개를 못 푼다! → ② 핵심 통찰: \(P(x) = (x-1)^2(x-2)Q(x) + ax^2 + bx + c\) 전체를 \((x-1)^2\)으로 나누면 앞 덩어리는 나누어떨어지므로, 결국 <strong>\(ax^2 + bx + c\)를 \((x-1)^2\)으로 나눈 나머지가 \(2x + 1\)과 같아야 한다!</strong> → ③ 따라서 \(R(x) = a(x - 1)^2 + 2x + 1\)로 미지수가 1개로 압축되고, \(P(2) = a + 5 = 8 \Rightarrow a = 3\)으로 즉시 완결된다!
+          </li>
+          <li><strong>선수·후속 단원 연계</strong>:
+            앞 단원의 항등식(수치대입법)과 조립제법(선수) ↔ 고차방정식의 해법(인수정리+조립제법), 수학Ⅱ 다항함수의 접선과 그래프 개형(\(f(x) - (mx+n) = k(x-\alpha)^2(x-\beta)\) 같은 차함수 인수정리 작성 — 수능 킬러의 핵심 도구!), 부호이론(CRC 순환중복검사 = 다항식 나눗셈 나머지 활용)(후속·실무).
+          </li>
+          <li><strong>수업·평가 주의점</strong>:
+            <strong>기초반</strong>에서는 일차식 나눗셈 \(P(\alpha)\)와 인수정리 \(P(\alpha)=0\)의 직접 적용에 집중하여 자신감을 심어 주고, <strong>심화반</strong>에서는 '제수 \((x-\alpha)^2(x-\beta)\)의 차수 축소 나머지', '대칭 조건 \(P(1)=P(2)=P(3)=k\)에서 \(P(x)-k\) 구성하기', '수의 나눗셈 음수 나머지 보정' 3대 유형을 집중 훈련한다. 서술형 평가에서는 "나머지정리 공식만 써서 답 맞추기"보다 <strong>검산 항등식을 먼저 쓰고 양변에 어떤 값을 왜 대입하는지 논리적 근거를 서술하는지</strong>를 핵심 채점 요소로 삼을 것.
+          </li>
+        </ul>
+      </details>
+
+    <!-- ===================================================================== -->
+    <!-- 추가 핵심 소단원: 인수분해 (2022 개정 공통수학1 1. 다항식) -->
+    <!-- ===================================================================== -->
+    <h1>인수분해</h1>
+
+    <div class="simple-box">
+      <div class="prereq-title">단원 핵심 목표 및 성취기준 · <var>10공수1-01-03</var></div>
+      <ul>
+        <li><strong>인수분해(Factorization)의 뜻</strong>: 하나의 다항식을 두 개 이상의 다항식(1차 이상)의 곱으로 나타내는 것. 자연수의 소인수분해(\(20 = 2^2 \times 5\))를 다항식으로 확장한 연산이며, 다항식 전개(분배법칙)의 정확히 <strong>역연산</strong>이다.</li>
+        <li><strong>계수의 범위 원칙</strong>: 문제에 특별한 조건이 없으면 <strong>유리수 계수 범위</strong>에서 더 이상 쪼갤 수 없는 기약다항식(irreducible polynomial)들의 곱이 될 때까지 끝까지 분해한다.</li>
+        <li><strong>인수분해를 배우는 진짜 이유</strong>: ① 삼·사차 방정식 \(P(x)=0\)을 \(A \cdot B = 0 \iff A=0 \text{ 또는 } B=0\)으로 해체하기 위해, ② 유리식 및 미적분Ⅰ 극한의 \(\frac{0}{0}\) 부정형을 약분하기 위해, ③ 도함수 \(f'(x)\)의 부호 변화와 그래프의 \(x\)절편을 한눈에 파악하기 위해 필수적으로 쓰인다.</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교 3학년에서는 이차식 위주의 4가지 기본 공식과 크로스법을 다루었습니다. 고등학교 <strong>공통수학1</strong>에서는
+      세제곱 이상의 <strong>고차 곱셈공식 역연산</strong>으로 도구함을 넓히고, 공식이 곧바로 보이지 않는 복잡한 다항식을 정복하기 위한
+      <strong>4대 실전 전략(공통부분 치환 · 복이차식 \(A^2 - B^2\) 유도 · 최저차 문자 내림차순 정리 · 인수정리와 조립제법)</strong>을 체계적으로 익힙니다.
+      어떤 낯선 다항식을 만나더라도 아래 의사결정 순서도를 따라가면 길을 잃지 않고 끝까지 해체할 수 있습니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 476" style="max-width:760px; width:100%; height:auto;" role="img"
+        aria-label="인수분해 실전 의사결정 순서도">
+        <defs>
+          <marker id="fac-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a5568" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="476" rx="8" fill="#ffffff" />
+
+        <!-- Title -->
+        <text x="380" y="25" font-size="14.5" font-weight="700" text-anchor="middle" fill="#1a202c">인수분해 실전 의사결정 순서도 — 어떤 다항식도 해체하는 5단계 로드맵</text>
+
+        <!-- Step 0: Common Factor -->
+        <rect x="180" y="38" width="400" height="48" rx="8" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2" />
+        <text x="380" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#1a365d">0순위 (무조건 최우선): 모든 항의 공통인수 묶기</text>
+        <text x="380" y="76" font-size="11.5" text-anchor="middle" fill="#2b6cb0">숫자·문자·공통괄호 추출  (예: 2x³ - 18x = 2x(x² - 9))</text>
+
+        <!-- Distributor lines from Step 0 -->
+        <line x1="380" y1="86" x2="380" y2="108" stroke="#4a5568" stroke-width="1.8" />
+        <line x1="132" y1="108" x2="628" y2="108" stroke="#4a5568" stroke-width="1.8" />
+        <!-- Drops to Row 1 (A, B, C) -->
+        <line x1="132" y1="108" x2="132" y2="124" stroke="#4a5568" stroke-width="1.8" marker-end="url(#fac-arr)" />
+        <line x1="380" y1="108" x2="380" y2="124" stroke="#4a5568" stroke-width="1.8" marker-end="url(#fac-arr)" />
+        <line x1="628" y1="108" x2="628" y2="124" stroke="#4a5568" stroke-width="1.8" marker-end="url(#fac-arr)" />
+        <!-- Clean channel drops to Row 2 (D, E) through gaps x=256 and x=504 -->
+        <path d="M 256 108 L 256 250 L 195 250 L 195 264" fill="none" stroke="#4a5568" stroke-width="1.8" marker-end="url(#fac-arr)" />
+        <path d="M 504 108 L 504 250 L 565 250 L 565 264" fill="none" stroke="#4a5568" stroke-width="1.8" marker-end="url(#fac-arr)" />
+
+        <!-- Row 1 Box A: Formulas -->
+        <rect x="24" y="126" width="216" height="112" rx="8" fill="#f0fff4" stroke="#2f855a" stroke-width="1.8" />
+        <rect x="24" y="126" width="216" height="26" rx="8" fill="#2f855a" />
+        <rect x="24" y="142" width="216" height="10" fill="#2f855a" />
+        <text x="132" y="144" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">기본 · 고차 공식 역연산</text>
+        <text x="36" y="170" font-size="11.2" fill="#22543d"><tspan font-weight="700">2항:</tspan> A²-B², A³±B³</text>
+        <text x="36" y="189" font-size="11.2" fill="#22543d"><tspan font-weight="700">3항:</tspan> 완전제곱, 크로스법</text>
+        <text x="36" y="208" font-size="11.2" fill="#22543d"><tspan font-weight="700">4항:</tspan> (a±b)³, 2+2, 3+1 묶기</text>
+        <text x="36" y="227" font-size="11.2" fill="#22543d"><tspan font-weight="700">특수:</tspan> a³+b³+c³-3abc</text>
+
+        <!-- Row 1 Box B: Strategy 1 Substitution -->
+        <rect x="272" y="126" width="216" height="112" rx="8" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.8" />
+        <rect x="272" y="126" width="216" height="26" rx="8" fill="#2b6cb0" />
+        <rect x="272" y="142" width="216" height="10" fill="#2b6cb0" />
+        <text x="380" y="144" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">전략 1 · 공통부분 치환</text>
+        <text x="284" y="170" font-size="11.2" fill="#1a365d">• 반복 다항식 덩어리 → t 치환</text>
+        <text x="284" y="189" font-size="11.2" fill="#1a365d">• (x+a)(x+b)(x+c)(x+d)+k</text>
+        <text x="284" y="208" font-size="11.2" fill="#1a365d">  → 합(a+b=c+d) 또는 곱이</text>
+        <text x="284" y="227" font-size="11.2" fill="#1a365d">  같은 짝끼리 먼저 전개 후 치환</text>
+
+        <!-- Row 1 Box C: Strategy 2 Biquadratic -->
+        <rect x="520" y="126" width="216" height="112" rx="8" fill="#faf5ff" stroke="#6b46c1" stroke-width="1.8" />
+        <rect x="520" y="126" width="216" height="26" rx="8" fill="#6b46c1" />
+        <rect x="520" y="142" width="216" height="10" fill="#6b46c1" />
+        <text x="628" y="144" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">전략 2 · 복이차식 (x⁴+ax²+b)</text>
+        <text x="532" y="170" font-size="11.2" fill="#44337a">• 1단계: x² = t 단순 치환 시도</text>
+        <text x="532" y="189" font-size="11.2" fill="#44337a">• 2단계: 유리수 분해 실패 시</text>
+        <text x="532" y="208" font-size="11.2" fill="#44337a">  (x²±c)² - (kx)² 꼴로 변형</text>
+        <text x="532" y="227" font-size="11.2" fill="#44337a">  → <tspan font-weight="700">A² - B² 합차 공식</tspan> 적용!</text>
+
+        <!-- Row 2 Box D: Strategy 3 Multi-variable -->
+        <rect x="30" y="266" width="330" height="110" rx="8" fill="#fffaf0" stroke="#c05621" stroke-width="1.8" />
+        <rect x="30" y="266" width="330" height="26" rx="8" fill="#c05621" />
+        <rect x="30" y="282" width="330" height="10" fill="#c05621" />
+        <text x="195" y="284" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">전략 3 · 여러 문자 다항식 (항 5개 이상)</text>
+        <text x="42" y="310" font-size="10.8" fill="#7b341e">• <tspan font-weight="700">차수 다름:</tspan> 가장 낮은 차수의 문자로 내림차순 정리</text>
+        <text x="42" y="329" font-size="10.8" fill="#7b341e">• <tspan font-weight="700">차수 같음:</tspan> 한 문자(x) 정리 → 상수항 먼저 분해</text>
+        <text x="42" y="347" font-size="10.8" fill="#7b341e">  → 전체를 x에 대한 이차식 크로스법으로 마무리</text>
+        <text x="42" y="365" font-size="10.8" fill="#7b341e">• <tspan font-weight="700">순환식(a,b,c):</tspan> 한 문자 정리 후 (b-c) 공통인수 추출</text>
+
+        <!-- Row 2 Box E: Strategy 4 Factor Theorem & Synthetic Division -->
+        <rect x="400" y="266" width="330" height="110" rx="8" fill="#fff5f5" stroke="#c53030" stroke-width="1.8" />
+        <rect x="400" y="266" width="330" height="26" rx="8" fill="#c53030" />
+        <rect x="400" y="282" width="330" height="10" fill="#c53030" />
+        <text x="565" y="284" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">전략 4 · 한 문자 고차식 (3차 이상)</text>
+        <text x="412" y="310" font-size="10.8" fill="#742a2a">• 유리근 α = ±(상수항 약수)/(최고차항 계수 약수)</text>
+        <text x="412" y="329" font-size="10.8" fill="#742a2a">• <tspan font-weight="700">P(1)=0, P(-1)=0</tspan> 우선 확인 후 P(α)=0 찾기</text>
+        <text x="412" y="347" font-size="10.8" fill="#742a2a">• 조립제법으로 차수 강하 (3차→2차→크로스법 마무리)</text>
+        <text x="412" y="365" font-size="10.8" fill="#742a2a">• 분수 근 q/p 사용 시 몫에서 p 빼내어 (px-q) 보정</text>
+
+        <!-- Arrows to Final Verification -->
+        <line x1="195" y1="376" x2="195" y2="404" stroke="#4a5568" stroke-width="1.8" marker-end="url(#fac-arr)" />
+        <line x1="565" y1="376" x2="565" y2="404" stroke="#4a5568" stroke-width="1.8" marker-end="url(#fac-arr)" />
+        <line x1="380" y1="238" x2="380" y2="404" stroke="#718096" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#fac-arr)" />
+
+        <!-- Final Verification Box -->
+        <rect x="30" y="406" width="700" height="56" rx="8" fill="#edf2f7" stroke="#2d3748" stroke-width="2" />
+        <text x="380" y="428" font-size="13" font-weight="700" text-anchor="middle" fill="#1a202c">최종 검산 · 기약성 점검 (더 쪼개지는 인수가 남아 있는가?)</text>
+        <text x="380" y="448" font-size="11.2" text-anchor="middle" fill="#4a5568">① 치환 t 원상복구 확인 · ② x² - k² 합차 재분해 확인 · ③ 유리수 계수 정리 &amp; 최고차항·상수항 전개 검산</text>
+      </svg>
+      <div class="caption">인수분해 실전 의사결정 순서도: 0순위(공통인수)부터 최종 기약성 점검까지 다항식의 구조별 최적 전략을 한눈에 결정한다.</div>
+    </div>
+
+    <h2>고차 다항식의 곱셈공식 역연산</h2>
+    <p>
+      앞 단원 「사칙연산」에서 다룬 고차 곱셈공식을 오른쪽에서 왼쪽으로 거꾸로 읽으면 곧바로 <strong>고차 인수분해 공식</strong>이 됩니다.
+      단순히 기호의 나열로 암기하면 부호가 헷갈리므로, 각 공식의 <strong>부호 대칭성·기하학적 부피 의미·제곱합 변형 구조</strong>를 함께 이해해 두어야 실전 변형 문제에서 흔들리지 않습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>공통수학1 필수 고차 인수분해 공식 6종 (+ 확장 공식 2종)</strong>
+      $$
+      \begin{aligned}
+        \text{① 세 문자의 완전제곱:}\quad &amp; a^2 + b^2 + c^2 + 2ab + 2bc + 2ca = (a + b + c)^2 \\
+        \text{② 완전세제곱 (합):}\quad &amp; a^3 + 3a^2 b + 3a b^2 + b^3 = (a + b)^3 \\
+        \text{③ 완전세제곱 (차):}\quad &amp; a^3 - 3a^2 b + 3a b^2 - b^3 = (a - b)^3 \\
+        \text{④ 세제곱의 합:}\quad &amp; a^3 + b^3 = (a + b)(a^2 - ab + b^2) \\
+        \text{⑤ 세제곱의 차:}\quad &amp; a^3 - b^3 = (a - b)(a^2 + ab + b^2) \\
+        \text{⑥ 세제곱 합과 } 3abc\text{:}\quad &amp; a^3 + b^3 + c^3 - 3abc = (a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca) \\
+        &amp; \phantom{a^3 + b^3 + c^3 - 3abc} = \frac{1}{2}(a + b + c)\left\{(a - b)^2 + (b - c)^2 + (c - a)^2\right\}
+      \end{aligned}
+      $$
+      <p style="margin-bottom:0;">
+        <strong>보너스 확장 공식</strong>:
+        ⑦ \(a^4 + a^2 b^2 + b^4 = (a^2 + ab + b^2)(a^2 - ab + b^2)\) &nbsp;|&nbsp;
+        ⑧ \(x^n - 1 = (x - 1)(x^{n-1} + x^{n-2} + \cdots + x + 1)\) (\(n\)은 자연수)
+      </p>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 310" style="max-width:740px; width:100%; height:auto;" role="img"
+        aria-label="세제곱의 차 a^3 - b^3 = (a-b)(a^2+ab+b^2) 3차원 부피 분할 도식">
+        <rect x="0" y="0" width="740" height="310" rx="8" fill="#ffffff" />
+        <text x="370" y="26" font-size="14" font-weight="700" text-anchor="middle" fill="#1a202c">기하학적 직관: a³ - b³ = (a - b)(a² + ab + b²)의 3차원 부피 분할</text>
+
+        <!-- LEFT: Big Cube (a x a x a) minus small corner cube (b x b x b) -->
+        <!-- Isometric projection helper: origin (130, 225), x-axis (+0.866, -0.5), y-axis (-0.866, -0.5), z-axis (0, -1) -->
+        <!-- Wait: clean cavalier projection: front face (dx, 0), depth (+0.45*dy, -0.35*dy), height (0, -dz) -->
+        <!-- Scale: a = 120, b = 52, a-b = 68 -->
+        <!-- Front-bottom-left of big cube at (46, 226) -->
+        <!-- Big cube back edges (light dashed) -->
+        <g stroke="#cbd5e0" stroke-width="1.2" stroke-dasharray="4,3" fill="none">
+          <line x1="100" y1="184" x2="220" y2="184" />
+          <line x1="100" y1="184" x2="100" y2="64" />
+          <line x1="46" y1="226" x2="100" y2="184" />
+        </g>
+
+        <!-- Big cube outer faces (neutral tint) -->
+        <!-- Front face (0..120, 0..120) at (46,106)-(166,226) -->
+        <polygon points="46,106 166,106 166,226 46,226" fill="#edf2f7" stroke="#2d3748" stroke-width="1.6" />
+        <!-- Top face -->
+        <polygon points="46,106 100,64 220,64 166,106" fill="#f7fafc" stroke="#2d3748" stroke-width="1.6" />
+        <!-- Right face -->
+        <polygon points="166,106 220,64 220,184 166,226" fill="#e2e8f0" stroke="#2d3748" stroke-width="1.6" />
+
+        <!-- Small removed cube b x b x b at front-top-right corner: width=52, height=52, depth=52 (dx=23.4, dy=-18.2) -->
+        <!-- Front-top-right of big cube is (166, 106). Small cube occupies x in [114, 166], z in [106, 158], depth from front 0 to 52 -->
+        <polygon points="114,106 166,106 166,158 114,158" fill="rgba(229,62,62,0.22)" stroke="#c53030" stroke-width="1.8" stroke-dasharray="4,2" />
+        <polygon points="114,106 137,88 189,88 166,106" fill="rgba(229,62,62,0.14)" stroke="#c53030" stroke-width="1.8" stroke-dasharray="4,2" />
+        <polygon points="166,106 189,88 189,140 166,158" fill="rgba(229,62,62,0.30)" stroke="#c53030" stroke-width="1.8" stroke-dasharray="4,2" />
+
+        <!-- Dimension labels on big cube -->
+        <text x="106" y="244" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2d3748">a</text>
+        <text x="32" y="170" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2d3748">a</text>
+        <text x="206" y="213" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2d3748">a</text>
+        <text x="140" y="137" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">- b³</text>
+        <text x="130" y="264" font-size="12" font-weight="700" text-anchor="middle" fill="#1a202c">큰 정육면체(a³) - 작은 모서리(b³)</text>
+
+        <!-- Equals sign -->
+        <text x="256" y="162" font-size="24" font-weight="700" text-anchor="middle" fill="#4a5568">=</text>
+
+        <!-- RIGHT: 3 Slabs all having thickness (a-b) -->
+        <!-- Slab 1: a x a x (a-b) (bottom flat slab: w=92, h=48, depth=42->dx=24,dy=-18) -->
+        <g transform="translate(286, 134)">
+          <polygon points="0,42 92,42 92,86 0,86" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.6" />
+          <polygon points="0,42 28,20 120,20 92,42" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.6" />
+          <polygon points="92,42 120,20 120,64 92,86" fill="#90cdf4" stroke="#2b6cb0" stroke-width="1.6" />
+          <text x="46" y="68" font-size="12" font-weight="700" text-anchor="middle" fill="#1a365d">a²(a - b)</text>
+          <text x="60" y="104" font-size="11" text-anchor="middle" fill="#2b6cb0">밑면 a × a</text>
+          <text x="60" y="119" font-size="11" font-weight="700" text-anchor="middle" fill="#2b6cb0">두께 (a - b)</text>
+        </g>
+
+        <text x="425" y="198" font-size="20" font-weight="700" text-anchor="middle" fill="#4a5568">+</text>
+
+        <!-- Slab 2: a x b x (a-b) (back upright slab: w=86, h=46, depth=26->dx=18,dy=-14) -->
+        <g transform="translate(446, 128)">
+          <polygon points="0,34 86,34 86,92 0,92" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.6" />
+          <polygon points="0,34 22,16 108,16 86,34" fill="#f0fff4" stroke="#2f855a" stroke-width="1.6" />
+          <polygon points="86,34 108,16 108,74 86,92" fill="#9ae6b4" stroke="#2f855a" stroke-width="1.6" />
+          <text x="43" y="67" font-size="12" font-weight="700" text-anchor="middle" fill="#22543d">ab(a - b)</text>
+          <text x="54" y="110" font-size="11" text-anchor="middle" fill="#2f855a">넓이 a × b</text>
+          <text x="54" y="125" font-size="11" font-weight="700" text-anchor="middle" fill="#2f855a">두께 (a - b)</text>
+        </g>
+
+        <text x="574" y="198" font-size="20" font-weight="700" text-anchor="middle" fill="#4a5568">+</text>
+
+        <!-- Slab 3: b x b x (a-b) (front-left pillar: w=54, h=58, depth=22->dx=16,dy=-12) -->
+        <g transform="translate(596, 128)">
+          <polygon points="0,34 56,34 56,92 0,92" fill="#feebc8" stroke="#c05621" stroke-width="1.6" />
+          <polygon points="0,34 20,18 76,18 56,34" fill="#fffaf0" stroke="#c05621" stroke-width="1.6" />
+          <polygon points="56,34 76,18 76,76 56,92" fill="#fbd38d" stroke="#c05621" stroke-width="1.6" />
+          <text x="28" y="67" font-size="11.5" font-weight="700" text-anchor="middle" fill="#7b341e">b²(a-b)</text>
+          <text x="38" y="110" font-size="11" text-anchor="middle" fill="#c05621">넓이 b × b</text>
+          <text x="38" y="125" font-size="11" font-weight="700" text-anchor="middle" fill="#c05621">두께 (a - b)</text>
+        </g>
+
+        <!-- Bottom summary banner -->
+        <rect x="20" y="274" width="700" height="28" rx="6" fill="#edf2f7" stroke="#cbd5e0" stroke-width="1.2" />
+        <text x="370" y="292" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1a202c">공통 두께 (a-b) 묶기: a³ - b³ = (a-b)(a² + ab + b²)  |  b 대신 -b 대입: a³ + b³ = (a+b)(a² - ab + b²)</text>
+      </svg>
+      <div class="caption">세제곱의 차 \(a^3 - b^3\)을 두께 \((a-b)\)가 공통인 직육면체 3조각(\(a^2\), \(ab\), \(b^2\) 면적)으로 분할한 기하학적 증명.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 유도 · 세제곱 합과 \(3abc\) 공식 및 제곱합 변형</strong>
+      <p><strong>[목표]</strong> \(a^3 + b^3 + c^3 - 3abc = (a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca)\)임을 증명하고, 두 번째 인수를 완전제곱의 합으로 변형하라.</p>
+      <ol>
+        <li>먼저 \(a^3 + b^3 = (a + b)^3 - 3ab(a + b)\)를 대입하고 \(a + b = A\)로 치환한다:
+          $$ a^3 + b^3 + c^3 - 3abc = \{(a + b)^3 + c^3\} - 3ab(a + b) - 3abc = (A^3 + c^3) - 3ab(A + c) $$
+        </li>
+        <li>\(A^3 + c^3 = (A + c)(A^2 - Ac + c^2)\)을 적용한 뒤, 공통인수 \((A + c)\)로 묶는다:
+          $$ (A + c)(A^2 - Ac + c^2 - 3ab) $$
+        </li>
+        <li>\(A = a + b\)를 원상복구하고 안쪽을 정리하면:
+          $$ A^2 - Ac + c^2 - 3ab = (a^2 + 2ab + b^2) - (ac + bc) + c^2 - 3ab = a^2 + b^2 + c^2 - ab - bc - ca $$
+          따라서 \(a^3 + b^3 + c^3 - 3abc = (a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca)\)가 성립한다.
+        </li>
+        <li><strong>제곱합 변형 (내신·수능 핵심!)</strong>: 뒤쪽 괄호에 \(2\)를 곱하고 \(\frac{1}{2}\)을 앞으로 빼낸다:
+          $$ a^2 + b^2 + c^2 - ab - bc - ca = \frac{1}{2}\{(a^2 - 2ab + b^2) + (b^2 - 2bc + c^2) + (c^2 - 2ca + a^2)\} = \frac{1}{2}\left\{(a - b)^2 + (b - c)^2 + (c - a)^2\right\} \quad \blacksquare $$
+        </li>
+      </ol>
+      <p style="margin-bottom:0;">
+        <strong>결정적 귀결</strong>: 실수 \(a, b, c\)에 대하여 \(a^3 + b^3 + c^3 = 3abc\)이면 <strong>\(a + b + c = 0\) 또는 \(a = b = c\)</strong>이다!
+        특히 \(a, b, c\)가 삼각형의 세 변의 길이이면 \(a + b + c &gt; 0\)이므로 반드시 <strong>\(a = b = c\) (정삼각형)</strong>임이 즉시 증명된다.
+      </p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>고차 인수분해 공식 부호 패턴·변형식·실전 함정 비교표</caption>
+      <thead>
+        <tr>
+          <th>공식 유형</th>
+          <th>인수분해 형태</th>
+          <th>부호 암기 규칙</th>
+          <th>자주 쓰이는 변형·응용</th>
+          <th>대표 오답 함정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>완전세제곱</strong></td>
+          <td>\(a^3 \pm 3a^2b + 3ab^2 \pm b^3 = (a \pm b)^3\)</td>
+          <td>합은 <code>+ + + +</code><br>차는 <code>+ - + -</code> 교대</td>
+          <td>\(a^3 + b^3 = (a+b)^3 - 3ab(a+b)\)</td>
+          <td>가운데 계수 \(3\) 누락하여 \((a+b)^3 = a^3 + b^3\)으로 오해</td>
+        </tr>
+        <tr>
+          <td><strong>세제곱 합·차</strong></td>
+          <td>\(a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)\)</td>
+          <td>앞 괄호 <strong>동일</strong><br>뒤 가운데 <strong>반대</strong>, 끝은 <strong>항상 +</strong></td>
+          <td>\(8x^3 - 27y^3 = (2x)^3 - (3y)^3\)<br>\(=(2x-3y)(4x^2+6xy+9y^2)\)</td>
+          <td>가운데 항을 \(2ab\)로 적거나 \(a^2 \mp ab + b^2\)를 더 쪼개려다 오류</td>
+        </tr>
+        <tr>
+          <td><strong>세 문자 제곱</strong></td>
+          <td>\(a^2+b^2+c^2+2(ab+bc+ca) = (a+b+c)^2\)</td>
+          <td>음수 항이 있으면 문자 자체에 부호 포함 (예: \(c \to -c\))</td>
+          <td>\(x^2 + 4y^2 + z^2 - 4xy - 4yz + 2zx\)<br>\(= (x - 2y + z)^2\)</td>
+          <td>세 곱 항 \(ab, bc, ca\)의 부호 일관성(\(a, b, c\) 중 하나 또는 둘이 음수) 검증 누락</td>
+        </tr>
+        <tr>
+          <td><strong>\(3abc\) 공식</strong></td>
+          <td>\(a^3+b^3+c^3-3abc\)<br>\(= (a+b+c)(a^2+b^2+c^2-ab-bc-ca)\)</td>
+          <td>상수항까지 \(c^3\)으로 보이면 \(-3abc\) 형태 즉시 의심!</td>
+          <td>\(a+b+c=0 \implies a^3+b^3+c^3 = 3abc\)<br>(예: \((x-y)^3+(y-z)^3+(z-x)^3 = 3(x-y)(y-z)(z-x)\))</td>
+          <td>\(a^3+b^3+1-3ab\)에서 \(c=1\)을 못 보아 공식 적용 실패</td>
+        </tr>
+        <tr>
+          <td><strong>보기차 특수</strong></td>
+          <td>\(a^4 + a^2b^2 + b^4\)<br>\(= (a^2 + ab + b^2)(a^2 - ab + b^2)\)</td>
+          <td>가운데 항 부호만 \(+\)와 \(-\)로 대칭</td>
+          <td>\(x^4 + x^2 + 1 = (x^2+x+1)(x^2-x+1)\)</td>
+          <td>\(t = x^2\) 치환 후 판별식 \(D &lt; 0\)만 보고 "인수분해 불가"로 오판!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>주의할 함정 1 · 인수분해의 종료 시점과 수의 범위</strong>
+      <ul>
+        <li><strong>중간에서 멈추는 감점</strong>: \(x^6 - 1\)을 \((x^3 - 1)(x^3 + 1)\)에서 멈추거나 \(x^4 - 1 = (x^2 + 1)(x^2 - 1)\)에서 멈추면 부분 점수(또는 오답) 처리된다! 반드시 끝까지 분해하여 \(x^6 - 1 = (x - 1)(x + 1)(x^2 + x + 1)(x^2 - x + 1)\), \(x^4 - 1 = (x^2 + 1)(x + 1)(x - 1)\)로 마무리해야 한다.</li>
+        <li><strong>유리수 vs 실수 vs 복소수 범위</strong>: 별도 지시가 없으면 유리수 계수에서 멈추므로 \(x^2 - 2\)와 \(x^2 + 1\)은 기약이다. 반면 "실수 범위에서 인수분해하라"면 \(x^2 - 2 = (x + \sqrt{2})(x - \sqrt{2})\)까지, "복소수 범위"라면 \(x^2 + 1 = (x + i)(x - i)\)까지 분해한다.</li>
+        <li><strong>\(a^2 \pm ab + b^2\)의 기약성</strong>: 실수 범위에서 \(a^2 \pm ab + b^2 = \left(a \pm \frac{1}{2}b\right)^2 + \frac{3}{4}b^2 \ge 0\)이므로 (\(a, b\)가 모두 0이 아닌 한 양수) 유리수·실수 계수에서는 더 이상 일차식으로 쪼개지지 않는다.</li>
+      </ul>
+    </div>
+
+    <h2>전략 1 · 공통부분 치환과 숨겨진 공통덩어리 만들기</h2>
+    <p>
+      식 안에 똑같은 다항식 덩어리가 두 번 이상 반복되면, 그 덩어리를 하나의 문자 \(t\) (또는 \(A\))로 <strong>치환(substitution)</strong>하여
+      복잡한 고차식을 익숙한 이차식으로 압축합니다. 특히 시험에서는 공통부분을 대놓고 주지 않고,
+      <strong>네 개의 일차식의 곱 \((x + a)(x + b)(x + c)(x + d) + k\)</strong> 형태로 숨겨 두는 문제가 단골로 출제됩니다.
+    </p>
+    <ul>
+      <li><strong>숨겨진 공통부분 찾기 규칙 ① (합 일치)</strong>: 상수항의 합이 같은 두 쌍(\(a + b = c + d\))끼리 먼저 전개하면 \(x^2 + (a+b)x\)가 공통부분으로 나타난다.</li>
+      <li><strong>숨겨진 공통부분 찾기 규칙 ② (곱 일치)</strong>: 합이 같은 짝이 없으면 상수항의 곱이 같은 두 쌍(\(ab = cd\))끼리 먼저 전개하여 \(x^2 + ab\)를 공통부분으로 만든다.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 1 · 숨겨진 공통부분 치환과 복원 후 재분해</strong>
+      <p>다항식 \((x - 1)(x - 2)(x + 3)(x + 4) - 36\)을 유리수 범위에서 인수분해하시오.</p>
+      <ol>
+        <li><strong>상수항 짝짓기</strong>: 네 상수항 \(-1, -2, +3, +4\)를 관찰하면 \((-1) + 3 = 2\)이고 \((-2) + 4 = 2\)로 합이 같다. (단순히 바깥쪽·안쪽끼리 묶으면 실패한다!)</li>
+        <li><strong>두 쌍씩 전개</strong>:
+          $$ \{(x - 1)(x + 3)\}\{(x - 2)(x + 4)\} - 36 = (x^2 + 2x - 3)(x^2 + 2x - 8) - 36 $$
+        </li>
+        <li><strong>공통부분 치환</strong>: \(x^2 + 2x = t\)로 놓으면:
+          $$ (t - 3)(t - 8) - 36 = t^2 - 11t + 24 - 36 = t^2 - 11t - 12 = (t + 1)(t - 12) $$
+        </li>
+        <li><strong>원상복구 및 기약성 재점검 (필수!)</strong>: \(t = x^2 + 2x\)를 되돌려 놓으면
+          $$ (x^2 + 2x + 1)(x^2 + 2x - 12) $$
+          이때 앞 괄호 \(x^2 + 2x + 1 = (x + 1)^2\)이 완전제곱식으로 한 번 더 인수분해된다! 뒤 괄호 \(x^2 + 2x - 12\)는 판별식 \(D/4 = 1 + 12 = 13\)이 제곱수가 아니므로 유리수 범위에서 기약이다. 따라서 최종 답은:
+          $$ (x + 1)^2 (x^2 + 2x - 12) $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>전략 2 · 복이차식(\(x^4 + ax^2 + b\)) — 단순 치환형 vs \(A^2 - B^2\) 합차 유도형</h2>
+    <p>
+      <strong>복이차식(biquadratic polynomial)</strong>이란 \(x^4 + ax^2 + b\) (또는 \(ax^4 + bx^2 y^2 + cy^4\))처럼
+      짝수 차수의 항과 상수항만으로 이루어진 사차식입니다. 먼저 \(x^2 = t\)로 치환해 보고, 풀리는지 여부에 따라 두 갈래로 나뉩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>복이차식 \(x^4 + ax^2 + b\) 인수분해 2단계 알고리즘</strong>
+      <ol style="margin-bottom:0;">
+        <li><strong>유형 A (단순 치환형)</strong>: \(x^2 = t\)로 놓았을 때 \(t^2 + at + b\)가 유리수 범위에서 곧바로 인수분해되는 경우. 치환 복원 뒤 \(x^2 - k^2\) 꼴이 있으면 합차 공식으로 끝까지 분해한다.
+          <br><em>예) \(x^4 - 5x^2 + 4 = (x^2 - 1)(x^2 - 4) = (x + 1)(x - 1)(x + 2)(x - 2)\).</em>
+        </li>
+        <li><strong>유형 B (\(A^2 - B^2\) 합차 강제 유도형 — 내신 최다 변별 유형!)</strong>: \(t^2 + at + b\)가 유리수 범위에서 인수분해되지 않을 때.
+          최고차항 \(x^4\)과 상수항 \(c^2\)을 고정하고 가운데 항을 \(\pm 2c x^2\)으로 맞추어 완전제곱 \((x^2 \pm c)^2\)을 만든 뒤,
+          <strong>원래 식과 차이를 보정한 항이 음의 완전제곱 \(-(kx)^2\)이 되는 부호(\(+\) 또는 \(-\))를 선택</strong>하여 합차 공식으로 분해한다:
+          $$ x^4 + ax^2 + c^2 = (x^2 \pm c)^2 - (kx)^2 = (x^2 + kx \pm c)(x^2 - kx \pm c) $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 300" style="max-width:740px; width:100%; height:auto;" role="img"
+        aria-label="복이차식 x^4 + 2x^2 + 9의 A^2 - B^2 합차 강제 변형 분기도">
+        <defs>
+          <marker id="biq-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a5568" />
+          </marker>
+          <marker id="biq-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="300" rx="8" fill="#ffffff" />
+        <text x="370" y="25" font-size="14" font-weight="700" text-anchor="middle" fill="#1a202c">복이차식 합차(A² - B²) 유도 원리: 왜 두 가지 완전제곱 후보 중 하나만 성공하는가?</text>
+
+        <!-- Start Box -->
+        <rect x="110" y="38" width="520" height="48" rx="8" fill="#faf5ff" stroke="#6b46c1" stroke-width="2" />
+        <text x="370" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#44337a">주어진 식:  x⁴ + 2x² + 9   (상수항 9 = (±3)²)</text>
+        <text x="370" y="76" font-size="11.3" text-anchor="middle" fill="#6b46c1">x² = t 치환 → t² + 2t + 9 (유리수 분해 불가) → 완전제곱 (x² ± 3)² 생성 시도!</text>
+
+        <!-- Branch lines -->
+        <path d="M 280 86 L 280 104 L 185 104 L 185 118" fill="none" stroke="#c53030" stroke-width="1.8" marker-end="url(#biq-arr)" />
+        <path d="M 460 86 L 460 104 L 555 104 L 555 118" fill="none" stroke="#2f855a" stroke-width="1.8" marker-end="url(#biq-arr-g)" />
+
+        <!-- Left Branch: Fail -->
+        <rect x="26" y="120" width="318" height="106" rx="8" fill="#fff5f5" stroke="#c53030" stroke-width="1.8" />
+        <text x="185" y="142" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c53030">선택 ① 가운데를 -6x²으로 맞추기 (실패 ✕)</text>
+        <text x="185" y="166" font-size="12" text-anchor="middle" fill="#742a2a">x⁴ - 6x² + 9 + 8x² = (x² - 3)² <tspan font-weight="700" fill="#c53030">+ 8x²</tspan></text>
+        <text x="185" y="190" font-size="11.2" text-anchor="middle" fill="#742a2a">• 보정항 부호가 (+) 덧셈이라 A² - B² 적용 불가!</text>
+        <text x="185" y="210" font-size="11.2" text-anchor="middle" fill="#742a2a">• 계수 8도 유리수의 제곱수가 아님 → 즉시 폐기</text>
+
+        <!-- Right Branch: Success -->
+        <rect x="396" y="120" width="318" height="106" rx="8" fill="#f0fff4" stroke="#2f855a" stroke-width="2" />
+        <text x="555" y="142" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2f855a">선택 ② 가운데를 +6x²으로 맞추기 (성공 ✓)</text>
+        <text x="555" y="166" font-size="12" text-anchor="middle" fill="#22543d">x⁴ + 6x² + 9 - 4x² = (x² + 3)² <tspan font-weight="700" fill="#2f855a">- (2x)²</tspan></text>
+        <text x="555" y="190" font-size="11.2" text-anchor="middle" fill="#22543d">• 보정항 부호가 (-) 뺄셈이고 4x² = (2x)² 완전제곱!</text>
+        <text x="555" y="210" font-size="11.2" text-anchor="middle" fill="#22543d">• A = x² + 3, B = 2x 로 두고 합차 공식 적용!</text>
+
+        <!-- Arrow to Result -->
+        <line x1="555" y1="226" x2="555" y2="246" stroke="#2f855a" stroke-width="2" marker-end="url(#biq-arr-g)" />
+
+        <!-- Bottom Result Box -->
+        <rect x="75" y="248" width="590" height="40" rx="8" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="370" y="273" font-size="13" font-weight="700" text-anchor="middle" fill="#1a365d">완성:  (x² + 3 + 2x)(x² + 3 - 2x) = (x² + 2x + 3)(x² - 2x + 3)</text>
+      </svg>
+      <div class="caption">복이차식의 합차 유도 핵심: \((x^2 + c)^2\)과 \((x^2 - c)^2\) 두 후보 중 보정항이 음의 완전제곱 \(-(kx)^2\)이 되는 쪽만 선택한다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2 · 복이차식 \(A^2 - B^2\) 유도 3종 세트 (부호 선택과 소피 제르맹 항등식)</strong>
+      <p>다음 다항식을 유리수 범위에서 인수분해하시오.</p>
+      <p>(1) \(x^4 + 2x^2 + 9\) &emsp; (2) \(x^4 - 7x^2 + 1\) &emsp; (3) \(x^4 + 4y^4\) <em>(소피 제르맹 항등식)</em></p>
+      <ol>
+        <li><strong>(1) \(x^4 + 2x^2 + 9\)</strong>: 상수항 \(9 = 3^2\)이므로 가운데 항 후보 \(+6x^2, -6x^2\) 중 \(-4x^2\)을 만드는 \(+6x^2\)을 선택한다:
+          $$ x^4 + 2x^2 + 9 = (x^4 + 6x^2 + 9) - 4x^2 = (x^2 + 3)^2 - (2x)^2 = (x^2 + 2x + 3)(x^2 - 2x + 3) $$
+        </li>
+        <li><strong>(2) \(x^4 - 7x^2 + 1\)</strong>: 상수항 \(1 = 1^2\)이므로 가운데 항 후보 \(+2x^2, -2x^2\)을 비교한다.
+          \(-2x^2\)을 택하면 \((x^2 - 1)^2 - 5x^2\)이 되어 \(5\)가 제곱수가 아니므로 실패!
+          대신 <strong>\(+2x^2\)을 택하면</strong> 보정항이 \(-9x^2 = -(3x)^2\)이 되어 완벽히 성공한다:
+          $$ x^4 - 7x^2 + 1 = (x^4 + 2x^2 + 1) - 9x^2 = (x^2 + 1)^2 - (3x)^2 = (x^2 + 3x + 1)(x^2 - 3x + 1) $$
+        </li>
+        <li><strong>(3) \(x^4 + 4y^4\)</strong>: 가운데 항이 \(0\)이어도 원리는 같다! \(+4x^2 y^2\)을 더하고 빼면:
+          $$ x^4 + 4y^4 = (x^4 + 4x^2 y^2 + 4y^4) - 4x^2 y^2 = (x^2 + 2y^2)^2 - (2xy)^2 = (x^2 + 2xy + 2y^2)(x^2 - 2xy + 2y^2) $$
+          <em>(응용: \(y = 1\)일 때 \(x^4 + 4 = (x^2 + 2x + 2)(x^2 - 2x + 2) = \{(x+1)^2+1\}\{(x-1)^2+1\}\)이므로, \(x &gt; 1\)인 모든 자연수 \(x\)에 대해 \(x^4 + 4\)는 항상 합성수이다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 고차 인수분해 공식의 구조적 이해와 치환·복이차식 합차 변형 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "중학교에서 배운 \(a^2 - b^2 = (a-b)(a+b)\)와 \(a^3 - b^3 = (a-b)(a^2 + ab + b^2)\)을 나란히 놓고 보세요. 두 공식 모두 \((a-b)\)가 맨 앞에 튀어나오고, 뒤 괄호는 왜 모두 \(+\) 부호에 계수가 1일까요?" (\(a^n - b^n\)의 일반 패턴 및 부피 분할 직관 도입)
+          ② "\(x^4 + x^2 + 1\)에서 \(x^2 = t\)로 치환하면 \(t^2 + t + 1\)이 되어 유리수 범위에서 인수분해가 안 됩니다. 그렇다면 원래 사차식 \(x^4 + x^2 + 1\)도 인수분해가 불가능할까요?" (복이차식 \(A^2 - B^2\) 변형의 필요성 자극)
+          ③ "실수 \(a, b, c\)가 \(a^3 + b^3 + c^3 = 3abc\)를 만족할 때, 무조건 \(a = b = c\)라고 결론지어도 될까요?" (\(a + b + c = 0\) 케이스 누락 함정 점검)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>\(t = x^2\)에서 판별식 \(D &lt; 0\)이면 원래 복이차식도 인수분해 불가로 단정</strong>: 이차식 \(t^2 + 2t + 9\)가 쪼개지지 않는 것은 \((x^2 - \alpha)(x^2 - \beta)\) 꼴의 분해가 안 된다는 뜻일 뿐, \((x^2 + px + q)(x^2 - px + q)\)처럼 <strong>일차항이 살아 있는 두 이차식의 곱</strong>으로는 얼마든지 쪼개질 수 있다! 처방으로 "복이차식은 ① 단순 치환, ② 실패하면 무조건 \(A^2 - B^2\) 2단계 체크!"를 루틴화한다.
+          ② <strong>\(a^3 + b^3 + c^3 - 3abc\) 공식에서 \(c = 1\) 또는 \(c = -1\)을 못 알아봄</strong>: \(x^3 + y^3 - 1 + 3xy\)를 보고 항이 4개라 2+2 묶기를 시도하다 헤맨다. 처방으로 <strong>"세제곱 항이 3개 보이고(상수 \(\pm 1, \pm 8\) 포함!), 그 세 밑을 곱한 \(-3abc\) 항이 보이면 100% \(3abc\) 공식!"</strong>이라며 \(x^3 + y^3 + (-1)^3 - 3 \cdot x \cdot y \cdot (-1)\)로 괄호 치환 시연을 반복한다.
+          ③ <strong>\((x+a)(x+b)(x+c)(x+d)+k\)에서 기계적으로 바깥·안쪽만 묶음</strong>: 숫자가 크기순으로 정렬되어 있지 않을 때 틀린다. 반드시 "상수항 4개의 합을 더해 반으로 나눈 값(평균의 2배)이 되도록 짝을 찾는다"는 명확한 판별법을 알려 준다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① 본문 부피 분할 SVG로 \(a^3 - b^3\) 한 번에 각인</strong> → <strong>② \(a^3 + b^3 + c^3 - 3abc\) 유도 4줄 + 삼각형 판별 문제 즉시 연결</strong> → <strong>③ 복이차식 2분할 판서</strong>(왼쪽: 단순 치환형 \(x^4 - 5x^2 + 4\), 오른쪽: 합차 유도형 \(x^4 - 7x^2 + 1\)에서 \((x^2 - 1)^2 - 5x^2\) [✕] vs \((x^2 + 1)^2 - 9x^2\) [✓]를 나란히 비교해 "빼기(\(-\)) + 제곱수" 두 조건을 동시에 충족하는 부호 고르기 훈련!).
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          중3 곱셈공식과 치환·합차 공식(선수) ↔ 바로 뒤의 삼·사차 방정식(특히 복이차방정식의 네 근 구하기), 방정식 \(x^3 = 1\)의 허근 \(\omega\) 성질(\(x^3 - 1 = (x-1)(x^2+x+1)\)), 대수(등비수열의 합 공식 유도 \(r^n - 1 = (r-1)(r^{n-1}+\cdots+1)\))(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          복이차식 합차 유도는 아이디어 자체를 처음 보면 막막해하는 학생이 많으므로, 기본반에서는 \(x^4 + x^2 + 1\), \(x^4 + 4\), \(x^4 + 2x^2 + 9\) 세 대표 예제를 반복 익히게 하고, 심화반에서는 \(x^4 - 7x^2 + 1\)처럼 상수항이 \(+1\)이면서 가운데 항이 음수일 때도 오히려 \((x^2 + 1)^2\)을 선택해야 \(-9x^2\)이 나온다는 반전 사례를 제시하면 사고력이 크게 확장된다.
+        </li>
+      </ul>
+    </details>
+
+    <h2>전략 3 · 여러 문자가 섞인 다항식 (낮은 차수 문자 내림차순 정리)</h2>
+    <p>
+      문자가 2~3개 섞여 있고 항이 5개 이상으로 늘어나면 눈대중으로 공식이나 짝을 찾기 어렵습니다.
+      이때 다항식의 질서를 한순간에 되살리는 만능 열쇠가 바로 <strong>「차수가 가장 낮은 문자에 대한 내림차순 정리」</strong>입니다.
+      왜 높은 차수가 아니라 <strong>낮은 차수</strong>일까요? 만약 어떤 문자 \(z\)가 1차라면, \(z\)에 대해 내림차순으로 정리하는 순간 식 전체가
+      \((\;\;)z + (\;\;)\) 단 두 덩어리로 압축되어 <strong>공통인수 묶기</strong>만으로 즉시 해결되기 때문입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>여러 문자 다항식 인수분해 3대 원칙</strong>
+      <ol style="margin-bottom:0;">
+        <li><strong>원칙 ① 차수가 서로 다를 때</strong>: 각 문자의 최고차수를 비교하여 <strong>반드시 차수가 가장 낮은 문자</strong>에 대해 내림차순으로 정리한다. 각 계수(괄호) 안에서 공통인수가 곧바로 드러난다.</li>
+        <li><strong>원칙 ② 모든 문자의 최고차수가 같을 때</strong>: 어느 한 문자(보통 \(x\) 또는 \(a\))에 대해 내림차순 정리한다. 특히 두 문자 이차식 \(Ax^2 + B(y)x + C(y)\) 꼴이면 <strong>상수항 부분 \(C(y)\)를 먼저 인수분해한 뒤, 전체에 \(x\)에 대한 크로스법</strong>을 적용한다.</li>
+        <li><strong>원칙 ③ 세 문자 \(a, b, c\)의 순환식·교대식</strong>: 모든 문자가 동등한 2차 또는 3차 순환식이면 한 문자 \(a\)에 대해 내림차순 정리하여 공통인수 \((b - c)\) 또는 \((b + c)\)를 추출한다.</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3 · 여러 문자 다항식 3대 핵심 유형 단계별 풀이</strong>
+      <p>다음 다항식을 인수분해하시오.</p>
+      <p>(1) \(x^3 + x^2 z - y^2 x - y^2 z\) &emsp; (2) \(2x^2 + xy - y^2 + 5x - y + 2\) &emsp; (3) \(a^2(b - c) + b^2(c - a) + c^2(a - b)\)</p>
+      <ol>
+        <li><strong>(1) 차수가 다른 경우 — 최저차 문자 \(z\) 선택!</strong>
+          <br>각 문자의 최고차수는 \(x\): 3차, \(y\): 2차, \(z\): <strong>1차</strong>이다. 따라서 \(z\)에 대해 내림차순으로 정리하면:
+          $$ (x^2 - y^2)z + (x^3 - x y^2) = (x^2 - y^2)z + x(x^2 - y^2) = (x^2 - y^2)(z + x) = (x + y)(x - y)(x + z) $$
+          <em>(만약 3차인 \(x\)로 정리했다면 \(x^3 + z x^2 - y^2 x - y^2 z\)가 되어 한눈에 묶이지 않는다!)</em>
+        </li>
+        <li><strong>(2) 차수가 같은 이차식 — \(x\) 내림차순 → 상수항 분해 → 크로스법!</strong>
+          <br>\(x, y\) 모두 2차이므로 \(x\)에 대해 내림차순 정리한다:
+          $$ 2x^2 + (y + 5)x - (y^2 + y - 2) $$
+          상수항 부분 \(-(y^2 + y - 2)\)를 먼저 인수분해하면 \(-(y + 2)(y - 1)\)이다. 이제 \(x\)에 대한 크로스법을 적용해 1차항 계수 \(y + 5\)를 맞춘다:
+          <ul>
+            <li>\(2x\)와 \((y + 2)\)를 곱하고, \(x\)와 \(-(y - 1)\)을 곱해 더하면 \(2(y + 2) - (y - 1) = y + 5\) (정확히 일치!)</li>
+          </ul>
+          따라서 인수분해 결과는 다음과 같다:
+          $$ (2x - y + 1)(x + y + 2) $$
+        </li>
+        <li><strong>(3) 순환 교대식 — 한 문자 \(a\) 정리 후 공통인수 \((b - c)\) 추출!</strong>
+          <br>\(a, b, c\) 모두 2차이므로 \(a\)에 대해 내림차순으로 전개·정리한다:
+          $$ \begin{aligned} a^2(b - c) + b^2 c - b^2 a + c^2 a - c^2 b &amp;= (b - c)a^2 - (b^2 - c^2)a + bc(b - c) \\ &amp;= (b - c)\left\{a^2 - (b + c)a + bc\right\} \\ &amp;= (b - c)(a - b)(a - c) \\ &amp;= -(a - b)(b - c)(c - a) \end{aligned} $$
+          <em>(마지막 줄은 순환 순서 \(a \to b \to c \to a\)에 맞추어 \((a - c) = -(c - a)\)로 보기 좋게 정리한 교과서 표준 표기이다.)</em>
+        </li>
+      </ol>
+    </div>
+
+    <h2>전략 4 · 인수정리와 조립제법을 이용한 고차식 인수분해</h2>
+    <p>
+      한 문자 \(x\)로 이루어진 3차 이상의 고차 다항식 \(P(x)\)가 앞선 공식·치환·복이차식에 해당하지 않을 때 사용하는 최후이자 최강의 무기는
+      앞 단원에서 배운 <strong>인수정리(\(P(\alpha) = 0 \iff (x - \alpha)\)가 인수)</strong>와 <strong>조립제법</strong>의 결합입니다.
+      그런데 수없이 많은 실수 중에서 \(P(\alpha) = 0\)이 되는 \(\alpha\)를 무작정 찍어야 할까요? 다행히 <strong>유리근 정리(Rational Root Theorem)</strong>가
+      탐색 후보를 유한 개의 분수로 완벽하게 좁혀 줍니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>엄밀한 증명 · 유리근 정리 (Rational Root Theorem)</strong>
+      <p><strong>[정리]</strong> 정수 계수 다항식 \(P(x) = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0\) (\(a_n \neq 0,\; a_0 \neq 0\))에 대하여,
+      서로소인 정수 \(p, q\) (\(\gcd(p, q) = 1,\; p &gt; 0\))로 나타낸 기약분수 \(\alpha = \frac{q}{p}\)가 \(P(\alpha) = 0\)을 만족하면,
+      반드시 <strong>\(p\)는 최고차항 계수 \(a_n\)의 약수</strong>이고 <strong>\(q\)는 상수항 \(a_0\)의 약수</strong>이다.</p>
+      <ol>
+        <li>\(P\!\left(\frac{q}{p}\right) = 0\)에 양변 \(p^n\)을 곱하여 분모를 없앤다:
+          $$ a_n q^n + a_{n-1} q^{n-1} p + \cdots + a_1 q p^{n-1} + a_0 p^n = 0 $$
+        </li>
+        <li><strong>\(q \mid a_0\) 증명</strong>: \(a_0 p^n\)만 우변으로 이항하고 좌변을 \(q\)로 묶는다:
+          $$ q\left(a_n q^{n-1} + a_{n-1} q^{n-2} p + \cdots + a_1 p^{n-1}\right) = -a_0 p^n $$
+          좌변이 \(q\)의 배수이므로 \(q \mid a_0 p^n\)이다. 그런데 \(\gcd(p, q) = 1\)이므로 \(q\)와 \(p^n\)도 서로소이며, 따라서 <strong>\(q \mid a_0\)</strong>이다.
+        </li>
+        <li><strong>\(p \mid a_n\) 증명</strong>: 이번에는 \(a_n q^n\)만 좌변에 남기고 나머지를 우변으로 이항해 \(p\)로 묶는다:
+          $$ a_n q^n = -p\left(a_{n-1} q^{n-1} + \cdots + a_1 q p^{n-2} + a_0 p^{n-1}\right) $$
+          우변이 \(p\)의 배수이므로 \(p \mid a_n q^n\)이다. 역시 \(\gcd(p, q) = 1\)이므로 <strong>\(p \mid a_n\)</strong>이다. \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <div class="formula-box">
+      <strong>고차식 인수분해 4단계 실전 루틴 &amp; 0.5초 고속 탐색 요령</strong>
+      $$ \text{유리근 후보 } \alpha = \pm \frac{\text{상수항 } |a_0|\text{의 양의 약수}}{\text{최고차항 계수 } |a_n|\text{의 양의 약수}} $$
+      <ol style="margin-bottom:0;">
+        <li><strong>1초 즉시 판별 (최우선 점검!)</strong>:
+          <ul>
+            <li><strong>모든 계수의 합 \(= 0\)</strong> \(\iff P(1) = 0 \iff (x - 1)\)이 인수!</li>
+            <li><strong>(짝수차 계수 합) \(=\) (홀수차 계수 합)</strong> \(\iff P(-1) = 0 \iff (x + 1)\)이 인수!</li>
+          </ul>
+        </li>
+        <li><strong>탐색 순서</strong>: \(\pm 1\)이 아니면 절댓값이 작은 정수(\(\pm 2, \pm 3\))부터 먼저 대입하고, 정수 근이 없을 때 비로소 분수 후보(\(\pm \frac{1}{2}, \pm \frac{3}{2}\) 등)를 점검한다.</li>
+        <li><strong>조립제법 차수 강하</strong>: \(P(\alpha) = 0\)인 \(\alpha\)로 조립제법을 수행해 \(P(x) = (x - \alpha)Q(x)\)를 얻는다. (4차식이면 한 번 더 수행해 2차식까지 내린다.)</li>
+        <li><strong>분수 근 정수 계수화</strong>: 만약 \(\alpha = \frac{q}{p}\)를 사용했다면 \(P(x) = \left(x - \frac{q}{p}\right)Q'(x)\)의 몫 \(Q'(x)\)에서 공통인수 \(p\)를 빼내어 <strong>\((px - q) \cdot \frac{1}{p}Q'(x)\)</strong>로 깔끔한 정수 계수 인수를 완성한다.</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 306" style="max-width:760px; width:100%; height:auto;" role="img"
+        aria-label="유리근 후보 선정, 인수정리 확인, 조립제법 차수 강하 파이프라인 도식">
+        <defs>
+          <marker id="rat-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a5568" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="760" height="306" rx="8" fill="#ffffff" />
+        <text x="380" y="25" font-size="14" font-weight="700" text-anchor="middle" fill="#1a202c">고차식 인수분해 파이프라인: P(x) = 2x³ - 3x² - 8x - 3</text>
+
+        <!-- Stage 1: Rational Root Candidates -->
+        <rect x="20" y="44" width="214" height="178" rx="8" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.8" />
+        <rect x="20" y="44" width="214" height="26" rx="8" fill="#2b6cb0" />
+        <rect x="20" y="60" width="214" height="10" fill="#2b6cb0" />
+        <text x="127" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">1단계 · 유리근 후보 추출</text>
+        <text x="34" y="92" font-size="11.5" fill="#1a365d">최고차항 계수 |a₃| = <tspan font-weight="700" fill="#2b6cb0">2</tspan></text>
+        <text x="44" y="109" font-size="11" fill="#4a5568">→ 분모 약수: {1, 2}</text>
+        <text x="34" y="133" font-size="11.5" fill="#1a365d">상수항 |a₀| = <tspan font-weight="700" fill="#c53030">3</tspan></text>
+        <text x="44" y="150" font-size="11" fill="#4a5568">→ 분자 약수: {1, 3}</text>
+        <rect x="32" y="164" width="190" height="46" rx="6" fill="#ffffff" stroke="#90cdf4" stroke-width="1.2" />
+        <text x="127" y="183" font-size="11" font-weight="700" text-anchor="middle" fill="#2b6cb0">전체 유리근 후보 (8개)</text>
+        <text x="127" y="201" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1a202c">±1, ±3, ±1/2, ±3/2</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="234" y1="133" x2="264" y2="133" stroke="#4a5568" stroke-width="2" marker-end="url(#rat-arr)" />
+
+        <!-- Stage 2: Factor Theorem Check -->
+        <rect x="268" y="44" width="210" height="178" rx="8" fill="#fffaf0" stroke="#c05621" stroke-width="1.8" />
+        <rect x="268" y="44" width="210" height="26" rx="8" fill="#c05621" />
+        <rect x="268" y="60" width="210" height="10" fill="#c05621" />
+        <text x="373" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">2단계 · 인수정리 탐색</text>
+        <text x="282" y="92" font-size="11.3" fill="#7b341e">① x = 1 대입 (계수 총합):</text>
+        <text x="292" y="110" font-size="11.3" fill="#742a2a">2 - 3 - 8 - 3 = -12 ≠ 0 (✕)</text>
+        <text x="282" y="136" font-size="11.3" font-weight="700" fill="#22543d">② x = -1 대입 (교대합):</text>
+        <text x="292" y="154" font-size="11.3" font-weight="700" fill="#2f855a">-2 - 3 + 8 - 3 = 0 (✓ 적중!)</text>
+        <rect x="280" y="168" width="186" height="42" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1.5" />
+        <text x="373" y="186" font-size="11" font-weight="700" text-anchor="middle" fill="#22543d">인수정리 결론</text>
+        <text x="373" y="203" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">(x + 1)이 P(x)의 인수!</text>
+
+        <!-- Arrow 2->3 -->
+        <line x1="478" y1="133" x2="508" y2="133" stroke="#4a5568" stroke-width="2" marker-end="url(#rat-arr)" />
+
+        <!-- Stage 3: Synthetic Division -->
+        <rect x="512" y="44" width="228" height="178" rx="8" fill="#f0fff4" stroke="#2f855a" stroke-width="1.8" />
+        <rect x="512" y="44" width="228" height="26" rx="8" fill="#2f855a" />
+        <rect x="512" y="60" width="228" height="10" fill="#2f855a" />
+        <text x="626" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">3단계 · 조립제법 차수 강하</text>
+
+        <!-- Synthetic division bracket and numbers -->
+        <g font-family="monospace" font-size="12.5" text-anchor="middle">
+          <!-- Divisor -1 -->
+          <text x="538" y="102" font-weight="700" fill="#c53030">-1</text>
+          <!-- L-bracket -->
+          <path d="M 556 84 L 556 132 L 726 132" fill="none" stroke="#2d3748" stroke-width="1.8" />
+          <!-- Row 1 coefficients -->
+          <text x="580" y="102" fill="#1a202c">2</text>
+          <text x="622" y="102" fill="#1a202c">-3</text>
+          <text x="664" y="102" fill="#1a202c">-8</text>
+          <text x="706" y="102" fill="#1a202c">-3</text>
+          <!-- Row 2 products -->
+          <text x="622" y="124" fill="#2b6cb0">-2</text>
+          <text x="664" y="124" fill="#2b6cb0">5</text>
+          <text x="706" y="124" fill="#2b6cb0">3</text>
+          <!-- Row 3 quotient & remainder -->
+          <text x="580" y="152" font-weight="700" fill="#22543d">2</text>
+          <text x="622" y="152" font-weight="700" fill="#22543d">-5</text>
+          <text x="664" y="152" font-weight="700" fill="#22543d">-3</text>
+          <!-- Remainder box -->
+          <rect x="692" y="137" width="28" height="22" rx="4" fill="#fed7d7" stroke="#c53030" stroke-width="1.2" />
+          <text x="706" y="152" font-weight="700" fill="#c53030">0</text>
+        </g>
+
+        <text x="626" y="179" font-size="11.2" text-anchor="middle" fill="#22543d">몫 Q(x) = <tspan font-weight="700">2x² - 5x - 3</tspan></text>
+        <text x="626" y="198" font-size="11.2" text-anchor="middle" fill="#22543d">2차 크로스법 → <tspan font-weight="700">(2x + 1)(x - 3)</tspan></text>
+
+        <!-- Final result bar -->
+        <rect x="60" y="244" width="640" height="44" rx="8" fill="#edf2f7" stroke="#2d3748" stroke-width="2" />
+        <text x="380" y="271" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1a202c">최종 인수분해:  2x³ - 3x² - 8x - 3 = (x + 1)(2x + 1)(x - 3)</text>
+      </svg>
+      <div class="caption">유리근 정리로 후보를 8개로 압축하고, \(P(-1)=0\) 적중 후 조립제법으로 3차식을 2차식으로 낮추어 마무리하는 표준 파이프라인.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4 · 고차 다항식 인수분해 (분수 근 보정 비교 &amp; 4차식 차수 강하)</strong>
+      <p>다음 다항식을 인수분해하시오.</p>
+      <p>(1) \(P(x) = 2x^3 - 3x^2 - 8x - 3\) &emsp; (2) \(Q(x) = x^4 - 2x^3 - 7x^2 + 8x + 12\)</p>
+      <ol>
+        <li><strong>(1) \(P(x) = 2x^3 - 3x^2 - 8x - 3\) — 정수 근 vs 분수 근 보정 비교</strong>
+          <ul>
+            <li><strong>방법 ① (정수 근 \(x = -1\) 우선 사용)</strong>: 위 도식처럼 \(P(-1) = 0\)이므로 조립제법을 수행하면
+              $$ P(x) = (x + 1)(2x^2 - 5x - 3) = (x + 1)(2x + 1)(x - 3) $$
+            </li>
+            <li><strong>방법 ② (만약 분수 근 \(x = -\frac{1}{2}\)을 먼저 찾았다면?)</strong>:
+              \(P\!\left(-\frac{1}{2}\right) = -\frac{1}{4} - \frac{3}{4} + 4 - 3 = 0\). 조립제법 계수는 <code>2, -4, -6 | 0</code>이므로
+              $$ P(x) = \left(x + \frac{1}{2}\right)(2x^2 - 4x - 6) = \left(x + \frac{1}{2}\right) \cdot 2(x^2 - 2x - 3) = (2x + 1)(x + 1)(x - 3) $$
+              처럼 <strong>몫에서 공통인수 \(2\)를 앞 괄호로 옮겨 주어 정수 계수 인수 \((2x + 1)\)을 완성</strong>한다!
+            </li>
+          </ul>
+        </li>
+        <li><strong>(2) 4차식 \(Q(x) = x^4 - 2x^3 - 7x^2 + 8x + 12\) — 2단계 차수 강하</strong>
+          <ul>
+            <li>최고차항 계수가 \(1\), 상수항이 \(12\)이므로 유리근 후보는 \(\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 12\).</li>
+            <li>계수 총합 \(Q(1) = 1 - 2 - 7 + 8 + 12 = 12 \neq 0\). 교대합 \(Q(-1) = 1 + 2 - 7 - 8 + 12 = 0\) (적중!).</li>
+            <li>\(x = -1\)로 조립제법을 수행하면 계수 <code>1, -3, -4, 12 | 0</code>을 얻는다:
+              $$ Q(x) = (x + 1)(x^3 - 3x^2 - 4x + 12) $$
+            </li>
+            <li>남은 3차식 \(x^3 - 3x^2 - 4x + 12\)은 \(x = 3\)으로 조립제법을 한 번 더 써도 되지만, 항 4개의 <strong>2+2 공통인수 묶기</strong>를 포착하면 1초 만에 끝난다:
+              $$ x^2(x - 3) - 4(x - 3) = (x - 3)(x^2 - 4) = (x - 3)(x + 2)(x - 2) $$
+            </li>
+            <li>따라서 최종 답은 \(Q(x) = (x + 1)(x - 2)(x + 2)(x - 3)\)이다.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>주의할 함정 2 · 인수정리 만능주의의 한계와 심화 상반식</strong>
+      <ul>
+        <li><strong>유리근이 0개인 4차식</strong>: \(x^4 + x^2 + 1\)이나 \(x^4 + 2x^3 - x^2 + 2x + 1\)처럼 일차 유리인수가 전혀 없고 <strong>두 개의 기약 이차식의 곱</strong>으로만 쪼개지는 4차식에는 어떤 유리근 후보를 넣어도 \(P(\alpha) \neq 0\)이다! 이 경우 인수정리에 매달리지 말고 <strong>복이차식(전략 2)</strong>이나 <strong>상반식 변형</strong>으로 즉시 전환해야 한다.</li>
+        <li><strong>상반식(계수 좌우 대칭 4차식) 심화 팁</strong>: \(a x^4 + b x^3 + c x^2 + b x + a\) 꼴(예: \(x^4 + 2x^3 - x^2 + 2x + 1\))은 \(x^2\)으로 묶은 뒤 \(t = x + \frac{1}{x}\) (\(x^2 + \frac{1}{x^2} = t^2 - 2\))로 치환하여 인수분해하고, 마지막에 \(x^2 = x \cdot x\)를 두 괄호에 하나씩 분배한다!
+          <br><em>예) \(x^4 + 2x^3 - x^2 + 2x + 1 = x^2\left\{\left(x + \frac{1}{x}\right)^2 + 2\left(x + \frac{1}{x}\right) - 3\right\} = x^2\left(x + \frac{1}{x} + 3\right)\left(x + \frac{1}{x} - 1\right) = (x^2 + 3x + 1)(x^2 - x + 1)\).</em>
+        </li>
+        <li><strong>빠진 차수 <code>0</code> 누락 재확인</strong>: 3·4차식 조립제법에서도 \(x^3 - 7x + 6\)처럼 \(x^2\)항이 비어 있으면 반드시 <code>1, 0, -7, 6</code>으로 <code>0</code>을 채워 넣어야 한다.</li>
+      </ul>
+    </div>
+
+    <h2>4대 실전 인수분해 전략 종합 비교표</h2>
+
+    <table class="striped all-td-left">
+      <caption>공통수학1 다항식 인수분해 전략 총정리 — 유형 판별부터 최빈출 함정까지</caption>
+      <thead>
+        <tr>
+          <th>전략 단계</th>
+          <th>식이 보내는 신호 (판별 특징)</th>
+          <th>핵심 풀이 절차</th>
+          <th>대표 예시 및 최종 결과</th>
+          <th>최빈출 감점 함정</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>0순위<br>공통인수</strong></td>
+          <td>모든 항에 공통 수·문자·괄호가 존재</td>
+          <td>공통인수를 최우선으로 묶은 뒤 남은 식에 아래 전략 적용</td>
+          <td>\(2x^3 - 18x = 2x(x+3)(x-3)\)</td>
+          <td>공통인수를 안 묶고 무리하게 전개하거나 조립제법 시도</td>
+        </tr>
+        <tr>
+          <td><strong>고차 공식<br>역연산</strong></td>
+          <td>세제곱 항(\(a^3, b^3, c^3\)) 또는 완전세제곱 계수(\(1, 3, 3, 1\))</td>
+          <td>\(A^3 \pm B^3\), \((A \pm B)^3\), \(a^3+b^3+c^3-3abc\) 적용</td>
+          <td>\(a^3 + b^3 + 1 - 3ab\)<br>\(= (a+b+1)(a^2+b^2+1-ab-b-a)\)</td>
+          <td>\(a^3+b^3\) 뒤 괄호 가운데 부호(\(-ab\)) 착각, \(c=1\) 간과</td>
+        </tr>
+        <tr>
+          <td><strong>전략 1<br>공통부분 치환</strong></td>
+          <td>반복 다항식 덩어리 또는 4개 일차식의 곱 \(+ k\)</td>
+          <td>합(\(a+b=c+d\)) 또는 곱이 같은 쌍 전개 → \(t\) 치환 → 복원</td>
+          <td>\((x-1)(x-2)(x+3)(x+4)-36\)<br>\(= (x+1)^2(x^2+2x-12)\)</td>
+          <td>치환 복원 후 추가 인수분해(\(x^2+2x+1=(x+1)^2\)) 누락</td>
+        </tr>
+        <tr>
+          <td><strong>전략 2<br>복이차식</strong></td>
+          <td>\(x^4 + ax^2 + b\) (짝수차 + 상수항)</td>
+          <td>① \(x^2=t\) 치환 시도<br>② 실패 시 \((x^2 \pm c)^2 - (kx)^2\) 합차 유도</td>
+          <td>\(x^4 - 7x^2 + 1\)<br>\(= (x^2+3x+1)(x^2-3x+1)\)</td>
+          <td>\(t\) 치환 실패만 보고 포기, 또는 보정항이 \(+\)가 되는 부호 오선택</td>
+        </tr>
+        <tr>
+          <td><strong>전략 3<br>여러 문자 식</strong></td>
+          <td>문자가 2~3개이고 항이 5개 이상</td>
+          <td>차수 다름 → 최저차 문자 내림차순<br>차수 같음 → 한 문자 정리 후 상수항 분해 → 크로스</td>
+          <td>\(2x^2+xy-y^2+5x-y+2\)<br>\(= (2x-y+1)(x+y+2)\)</td>
+          <td>습관적으로 최고차 문자 \(x\)로 정리하거나 상수항 부호 묶기 실수</td>
+        </tr>
+        <tr>
+          <td><strong>전략 4<br>인수정리+<br>조립제법</strong></td>
+          <td>한 문자 3차 이상 고차 다항식 \(P(x)\)</td>
+          <td>후보 \(\pm \frac{|a_0|\text{ 약수}}{|a_n|\text{ 약수}}\) 중 \(P(\alpha)=0\) 탐색 → 조립제법 차수 강하</td>
+          <td>\(2x^3-3x^2-8x-3\)<br>\(= (x+1)(2x+1)(x-3)\)</td>
+          <td>빠진 차수 <code>0</code> 누락, 분수 근 사용 시 \((px-q)\) 계수 보정 누락</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 여러 문자 내림차순 정리와 인수정리·조립제법(유리근 정리) 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>:
+          ① "식 \(x^3 + x^2 z - y^2 x - y^2 z\)를 칠판 왼쪽에는 \(x\)로 정리하고 오른쪽에는 \(z\)로 정리해 보겠습니다. 어느 쪽이 3초 만에 끝날까요? 왜 하필 차수가 <em>가장 낮은</em> 문자가 유리할까요?" (최저차 문자 정리의 본질 체험)
+          ② "삼차식 \(2x^3 - 3x^2 - 8x - 3\)에서 \(P(\alpha) = 0\)이 되는 \(\alpha\)를 찾으려 할 때, \(x = 5\)나 \(x = \frac{1}{7}\) 같은 수는 아예 대입해 보지도 않고 탈락시킬 수 있습니다. 그 수학적 근거는 무엇일까요?" (유리근 정리의 증명 동기 부여)
+          ③ "정수 계수 사차식 \(x^4 + 2x^2 + 9\)에 후보 \(\pm 1, \pm 3, \pm 9\)를 모두 넣어 봤는데 0이 하나도 안 나왔습니다. 그렇다면 이 식은 유리수 범위에서 인수분해가 안 되는 식일까요?" (일차인수 부재 \(\neq\) 기약다항식! 전략 2와 전략 4의 경계 확인)
+        </li>
+        <li><strong>학생 흔한 오개념과 처방</strong>:
+          ① <strong>두 문자 이차식에서 상수항의 마이너스 부호 묶기 실수</strong>: \(2x^2 + xy - y^2 + 5x - y + 2\)를 \(x\)로 정리할 때 상수항을 \(-y^2 - y + 2\) 그대로 두고 크로스하다 부호가 꼬인다. 처방으로 <strong>"상수항의 최고차(\(y^2\)) 계수가 음수면 반드시 마이너스로 먼저 묶어 \(-(y^2 + y - 2) = -(y+2)(y-1)\)로 만든 뒤 크로스하라"</strong>는 1줄 규율을 습관화시킨다.
+          ② <strong>유리근 후보에서 분모(최고차항 계수의 약수)를 빼먹고 상수항 약수만 대입</strong>: \(2x^3 + 3x^2 + 3x + 1\)처럼 정수 근이 없고 \(x = -\frac{1}{2}\)만 유일한 유리근인 문제에서 "\(\pm 1\) 다 넣었는데 안 되니까 오타예요!"라고 외친다. 처방으로 본문의 유리근 정리 증명 핵심인 <strong>\(p \mid a_n,\; q \mid a_0\)</strong>를 "분자=상수항 약수, 분모=최고차항 약수" 도식으로 각인시키고, \(2x^3 + 3x^2 + 3x + 1 = (2x+1)(x^2+x+1)\) 같은 순수 분수근 예제를 반드시 1문항 이상 풀린다.
+          ③ <strong>순환식 \(a^2(b-c)+b^2(c-a)+c^2(a-b)\)를 전부 전개한 뒤 길을 잃음</strong>: 무작정 6개 항을 풀어 놓고 어지러워한다. 처방으로 <strong>"전개 전에 첫 번째 괄호 \((b-c)\)는 건드리지 마라! \(a^2(b-c)\)는 이미 \(a\)에 대해 정리되어 있으므로 뒤 두 덩어리만 전개해 \(a\)로 묶으면 \((b-c)\)가 저절로 공통인수로 튀어나온다!"</strong>는 전략적 팁을 시연한다.
+        </li>
+        <li><strong>직관적 비유·판서 흐름</strong>:
+          <strong>① '낮은 차수 우선' 대결 판서</strong>(\(x\) 기준 3차식 vs \(z\) 기준 1차식 나란히 비교) → <strong>② 두 문자 이차식 '3단계 크로스'</strong>(내림차순 → 상수항 \(-(\;\;)\) 인수분해 → 전체 크로스) → <strong>③ 유리근 정리 3줄 증명 + 계수합(\(P(1)=0\))·교대합(\(P(-1)=0\)) 0.5초 스캐너</strong> → <strong>④ 본문 파이프라인 SVG대로 조립제법 차수 강하 시연</strong> → <strong>⑤ 마지막에 의사결정 순서도(SVG 1)로 돌아가 전체 인수분해 단원을 하나의 지도로 통합</strong>!
+        </li>
+        <li><strong>선수·후속 단원 연계</strong>:
+          바로 앞의 내림차순 정리·나머지정리·인수정리·조립제법(선수) ↔ 공통수학1 고차방정식(삼·사차방정식의 해법과 근과 계수의 관계), 이차식 \(f(x, y)=0\)이 두 일차식의 곱으로 인수분해될 조건(내림차순 정리 후 판별식의 판별식 \(D_y = 0\) 심화 기출!), 미적분Ⅰ 삼·사차함수 \(f'(x)=0\)의 극값 탐색 및 \(\lim_{x\to\alpha}\frac{P(x)}{x-\alpha}\) 극한 계산(후속).
+        </li>
+        <li><strong>수업·평가 주의점</strong>:
+          단원 마무리 형성평가에서는 유형 이름을 숨긴 채 5개 식(고차 공식 · 치환 · 복이차 합차 · 여러 문자 · 3차 조립제법)을 무작위로 섞어 출제하고, <strong>"풀이 전에 각 식 옆에 어떤 전략을 골랐는지 1줄 근거를 먼저 쓰게 하는 활동"</strong>이 실전 문제 해결력을 극적으로 높인다. 또한 두 문자 이차식이 두 일차식의 곱으로 인수분해되도록 상수 \(k\)를 정하는 문항(\(D_x\)가 \(y\)의 완전제곱식 \(\iff D_y = 0\))은 상위권 서술형 변별 문항으로 매우 우수하다.
+        </li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

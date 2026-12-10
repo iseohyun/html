@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="생명과학, 생명과학과 인간의 생활, 2022 개정 교육과정, 생물의 특성, 바이러스, 귀납적 탐구, 연역적 탐구, 대조 실험, 변인 통제, 파스퇴르, 플레밍, 에이크만, 생명공학, mRNA 백신, 정밀의료, 생명 윤리, iseohyun">
+  <meta keywords="생명과학, 생명과학과 인간의 생활, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>1. 생명과학과 인간의 생활: 생명과학 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <div class="prereq-title">2022 개정 교육과정 · 고등학교 일반 선택 「생명과학」 · 대단원 1. 생명과학과 인간의 생활</div>
+      <ul>
+        <li><strong>교과 구분 및 과목 성격</strong>: 2022 개정 과학과 <strong>일반 선택</strong> 과목(기존 2015 개정 <em>생명과학Ⅰ·Ⅱ</em>의 핵심 개념을 통합·재구성한 표준 생명과학 과목). 심화 분자생물학·대사 경로는 진로 선택 <em>세포와 물질대사</em>, <em>생물의 유전</em>으로 연계된다.</li>
+        <li><strong>2028 수능 범위 및 입시 위상</strong>: 2028학년도 수능부터 과학탐구는 <em>통합과학1·2</em> 공통 출제로 개편되어 일반 선택 「생명과학」은 <strong>2028 수능 직접 출제 범위에서 제외</strong>된다. 다만 고등학교 5등급 내신, 의·약학 및 생명·바이오 계열 학교생활기록부 탐구 역량, 수리·과학 논술, 대학 일반생물학의 필수 관문이다.</li>
+        <li><strong>2015 개정 대비 핵심 개편 포인트</strong>: 기존 <em>생명과학Ⅰ</em> 1단원(생물의 특성·탐구 방법)의 틀을 유지하되, 기존 <em>생명과학Ⅱ</em> 말미에 흩어져 있던 <strong>생명공학 기술의 원리와 생명 윤리</strong>, 그리고 <strong>생명과학과 타 학문(물리·화학·공학·정보학)의 융합 및 감염성·비감염성 질병과 인류 생활</strong>을 1단원으로 전진 통합하여 과목 전체의 방향성을 제시하도록 개편되었다.</li>
+        <li><strong>선수 단원 연계</strong>: 중1 <em>생물의 다양성(세포 구조·분류)</em>, 중2 <em>식물/동물과 에너지(광합성·호흡·소화)</em>, 중3 <em>자극과 반응 · 생식과 유전</em>, 고1 <em>통합과학1(생명 시스템: 세포 소기관·효소·생명 중심 원리)</em> 및 <em>통합과학2(생물 다양성과 진화·생태계)</em>.</li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>생명과학(Life Science)</strong>은 지구상에 존재하는 생명 현상의 본질을 분자·세포 수준부터 개체·생태계 수준까지 과학적으로 탐구하고, 그 성과를 의학·농업·환경·바이오 산업 등 인류의 지속 가능한 삶에 적용하는 학문입니다.
+      이 단원은 고등학교 「생명과학」 전체의 첫 관문으로서, 앞으로 배울 <em>물질대사·항상성과 방어 작용·유전·생태계</em>를 관통하는 네 가지 근본 질문에 답합니다.
+      첫째, <strong>"무엇을 살아 있다고 정의할 수 있는가?"</strong>(생물의 특성과 바이러스),
+      둘째, <strong>"생명 현상의 진실은 어떤 논리적 절차로 검증하는가?"</strong>(귀납·연역 탐구와 변인 통제),
+      셋째, <strong>"생명과학은 다른 학문 및 인류의 질병·생활과 어떻게 맞물려 있는가?"</strong>(통합적 특성과 질병 예방),
+      넷째, <strong>"생명을 다루는 첨단 기술은 어디까지 허용되어야 하는가?"</strong>(생명공학 기술과 생명 윤리)입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>대단원 1 「생명과학과 인간의 생활」 전체 학습 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준(핵심 요소)</th>
+          <th>핵심 개념 및 탐구 원리</th>
+          <th>후속 단원 및 대학 기초 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 생물의 특성</strong></td>
+          <td><var>12생과01-01</var><br>생명 현상의 특성</td>
+          <td>개체 유지(세포·물질대사·자극 반응/항상성·발생/생장) vs 종족 유지(생식/유전·적응/진화), 바이러스의 생물적·비생물적 특성</td>
+          <td>세포와 물질대사(효소·ATP), 항상성과 몸의 조절, 바이러스 방어 작용(면역), 일반생물학(생명의 정의)</td>
+        </tr>
+        <tr>
+          <td><strong>2. 생명과학의 탐구 방법</strong></td>
+          <td><var>12생과01-02</var><br>과학적 탐구 과정</td>
+          <td>귀납적 탐구 vs 연역적 탐구, 가설 설정·반증 가능성, 대조 실험(실험군·대조군), 변인 통제(조작·통제·종속 변인), 파스퇴르·플레밍·에이크만</td>
+          <td>전 단원 실험 자료 해석, 생물통계학 기초(표본 크기·유의성), 의학 임상시험(이중맹검·위약 대조군)</td>
+        </tr>
+        <tr>
+          <td><strong>3. 생명과학의 통합적 특성과 인류 생활</strong></td>
+          <td><var>12생과01-03</var><br>융합과 질병 대응</td>
+          <td>물리·화학·공학·정보학과의 융합(생물정보학·뇌과학·바이오의약품), 감염성 질병 vs 비감염성(대사성·유전성) 질병 구분과 예방</td>
+          <td>면역과 방어 작용(백신·항체), 대사성 질환(당뇨·고혈압), 역학 수리 모델(\(R_0\)), 생물정보학</td>
+        </tr>
+        <tr>
+          <td><strong>4. 생명공학 기술의 발전과 생명 윤리</strong></td>
+          <td><var>12생과01-04</var><br>생명공학·윤리 합의</td>
+          <td>유전자 재조합·CRISPR·줄기세포·유전자 치료·mRNA 백신·정밀의료, 생명 윤리 4원칙(자율성·악행금지·선행·정의)과 사회적 합의</td>
+          <td>진로 선택 <em>생물의 유전</em>(유전자 발현 조절·분자생물학 기법), 의생명윤리법·임상윤리위원회(IRB)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1. 생물의 특성 -->
+    <!-- ===================================================================== -->
+    <h1>생물의 특성</h1>
+
+    <p>
+      지구에는 눈에 보이지 않는 대장균부터 거대한 대왕고래와 세쿼이아 나무에 이르기까지 수백만 종의 생물이 살아가고 있습니다.
+      겉모습과 서식지는 극도로 다르지만, 모든 생물은 무생물(돌, 물, 자동차, AI 로봇 등)과 구별되는 <strong>6가지 공통된 생명 현상의 특성</strong>을 나타냅니다.
+      이 특성은 크게 한 개체가 살아남아 제 몸을 유지하는 <strong>개체 유지 특성(4가지)</strong>과, 세대를 넘어 종을 이어 가고 환경 변화에 맞춰 존속하는 <strong>종족 유지 특성(2가지)</strong>으로 나뉩니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="생물의 특성 6가지를 개체 유지 특성과 종족 유지 특성으로 분류한 체계도">
+        <rect x="0" y="0" width="760" height="400" rx="8" fill="#ffffff" />
+        <text x="380" y="28" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">생물의 특성 체계도: 개체 유지 특성(4) vs 종족 유지 특성(2)</text>
+
+        <!-- Root Node -->
+        <rect x="275" y="46" width="210" height="40" rx="8" fill="#1e3a8a" />
+        <text x="380" y="71" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">생물의 공통 특성 (6가지)</text>
+
+        <!-- Connectors from Root to Two Branches -->
+        <path d="M 330 86 L 330 106 L 195 106 L 195 122" fill="none" stroke="#2563eb" stroke-width="2.2" />
+        <path d="M 430 86 L 430 106 L 565 106 L 565 122" fill="none" stroke="#15803d" stroke-width="2.2" />
+
+        <!-- Left Branch: 개체 유지 특성 -->
+        <rect x="22" y="122" width="346" height="214" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" />
+        <rect x="22" y="122" width="346" height="34" rx="10" fill="#2563eb" />
+        <rect x="22" y="144" width="346" height="12" fill="#2563eb" />
+        <text x="195" y="144" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">개체 유지 특성 (나 자신의 생존과 유지)</text>
+
+        <!-- 4 cards inside Left Branch -->
+        <rect x="34" y="166" width="156" height="72" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="112" y="185" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">① 세포로 구성</text>
+        <text x="112" y="203" font-size="10.8" text-anchor="middle" fill="#334155">구조적·기능적 기본 단위</text>
+        <text x="112" y="219" font-size="10.5" text-anchor="middle" fill="#475569">단세포 / 다세포(위계성)</text>
+
+        <rect x="200" y="166" width="156" height="72" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="278" y="185" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">② 물질대사 (효소 관여)</text>
+        <text x="278" y="203" font-size="10.8" text-anchor="middle" fill="#334155">동화(합성·흡열) + 에너지</text>
+        <text x="278" y="219" font-size="10.5" text-anchor="middle" fill="#475569">이화(분해·발열) 출입 동반</text>
+
+        <rect x="34" y="250" width="156" height="74" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="112" y="269" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">③ 자극 반응과 항상성</text>
+        <text x="112" y="287" font-size="10.8" text-anchor="middle" fill="#334155">내·외부 자극 인지·반응</text>
+        <text x="112" y="303" font-size="10.5" text-anchor="middle" fill="#475569">체온·혈당·삼투압 일정 유지</text>
+
+        <rect x="200" y="250" width="156" height="74" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3" />
+        <text x="278" y="269" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">④ 발생과 생장</text>
+        <text x="278" y="287" font-size="10.8" text-anchor="middle" fill="#334155">발생: 수정란→완전한 개체</text>
+        <text x="278" y="303" font-size="10.5" text-anchor="middle" fill="#475569">생장: 세포 분열→몸집 커짐</text>
+
+        <!-- Right Branch: 종족 유지 특성 -->
+        <rect x="392" y="122" width="346" height="214" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8" />
+        <rect x="392" y="122" width="346" height="34" rx="10" fill="#15803d" />
+        <rect x="392" y="144" width="346" height="12" fill="#15803d" />
+        <text x="565" y="144" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">종족 유지 특성 (세대를 잇는 종의 존속)</text>
+
+        <!-- 2 cards inside Right Branch -->
+        <rect x="408" y="166" width="314" height="72" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.3" />
+        <text x="565" y="185" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">⑤ 생식과 유전</text>
+        <text x="565" y="203" font-size="10.8" text-anchor="middle" fill="#334155">생식: 닮은 자손을 남김 (무성 생식 / 유성 생식)</text>
+        <text x="565" y="219" font-size="10.5" text-anchor="middle" fill="#475569">유전: 부모의 유전 물질(DNA)과 형질이 자손에게 전달</text>
+
+        <rect x="408" y="250" width="314" height="74" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.3" />
+        <text x="565" y="269" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">⑥ 적응과 진화</text>
+        <text x="565" y="287" font-size="10.8" text-anchor="middle" fill="#334155">적응: 서식 환경에 유리한 구조·기능·생활 습성 획득</text>
+        <text x="565" y="303" font-size="10.5" text-anchor="middle" fill="#475569">진화: 오랜 세대에 걸쳐 유전자 조성 변화 및 새로운 종 분화</text>
+
+        <!-- Bridge Banner at Bottom -->
+        <rect x="22" y="348" width="716" height="38" rx="7" fill="#fefce8" stroke="#eab308" stroke-width="1.4" />
+        <text x="380" y="365" font-size="11.5" font-weight="700" text-anchor="middle" fill="#854d0e">핵심 연결: 단세포 생물은 '발생'은 없지만 '생장'은 일어난다! · 번식하지 않는 노새·일벌도 개체 유지 특성이 있으므로 생물이다.</text>
+        <text x="380" y="380" font-size="10.5" text-anchor="middle" fill="#713f12">※ 바이러스는 세포 구조와 독립적 물질대사가 결여되어 개체 유지 특성이 불완전하며, 숙주 내부에서만 종족 유지 특성(증식·유전·진화)을 보인다.</text>
+      </svg>
+      <div class="caption">생물의 6가지 공통 특성은 개체 유지 특성(4가지)과 종족 유지 특성(2가지)으로 구분되며, 두 축이 맞물려 생명 연속성을 이룬다.</div>
+    </div>
+
+    <h2>개체 유지 특성: 세포 구성과 물질대사</h2>
+
+    <h3>세포로 구성 (Cellular Organization)</h3>
+    <p>
+      모든 생물은 <strong>세포(Cell)</strong>라는 구조적·기능적 기본 단위로 이루어져 있습니다.
+      세포는 인지질 이중층으로 이루어진 <strong>세포막</strong>으로 둘러싸여 외부 환경과 구획된 독립적 내부 공간을 형성하며, 내부에 유전 물질(DNA)과 리보솜을 갖추어 생명 활동을 수행합니다.
+    </p>
+    <ul>
+      <li><strong>단세포 생물</strong>: 몸이 단 하나의 세포로 이루어져 있으며, 그 세포 하나가 섭취·호흡·배설·생식을 모두 수행합니다. (예: 대장균·젖산균 같은 세균, 효모, 아메바, 짚신벌레, 유글레나, 클로렐라)</li>
+      <li><strong>다세포 생물</strong>: 수많은 세포가 모여 구조와 기능이 분화되고, 정교한 <strong>구성 단계(위계성)</strong>를 이루어 체계적으로 작동합니다.
+        <ul>
+          <li><strong>동물</strong>: 세포 → 조직(상피·결합·근육·신경 조직) → 기관(위, 심장, 폐 등) → <strong>기관계</strong>(소화계, 순환계, 호흡계, 배설계, 신경계 등) → 개체</li>
+          <li><strong>식물</strong>: 세포 → 조직(분열 조직·영구 조직) → <strong>조직계</strong>(표피·관다발·기본 조직계) → 기관(영양 기관: 뿌리·줄기·잎 / 생식 기관: 꽃·열매) → 개체</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>물질대사 (Metabolism)</h3>
+    <p>
+      <strong>물질대사</strong>란 생명체 내에서 일어나는 모든 화학 반응을 통틀어 이르는 말입니다.
+      체외에서의 단순한 화학 반응(예: 나무가 불에 타는 연소)과 달리, 생물의 물질대사는 반드시 <strong>① 생체 촉매인 효소(Enzyme)가 관여</strong>하여 체온 수준의 낮은 온도(약 \(36.5\,^\circ\text{C}\))에서도 빠르게 진행되며, <strong>② 에너지의 출입(흡수 또는 방출)</strong>이 필연적으로 동반됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 반응식 · 동화 작용(Anabolism) vs 이화 작용(Catabolism)</strong>
+      <ul>
+        <li><strong>동화 작용(합성 · 흡열 반응, \(\Delta G &gt; 0\))</strong>: 작고 단순한 저분자 물질을 크고 복잡한 고분자 물질로 합성하며 에너지를 흡수·저장한다.
+          $$ 6\text{CO}_2 + 6\text{H}_2\text{O} + \text{빛에너지} \xrightarrow{\text{엽록체·효소}} \text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2 \quad (\text{광합성}) $$
+          그 밖의 예: 아미노산 → 단백질 합성, 포도당 → 글리코젠·녹말 합성, 뉴클레오타이드 → DNA 복제.
+        </li>
+        <li><strong>이화 작용(분해 · 발열 반응, \(\Delta G &lt; 0\))</strong>: 크고 복잡한 고분자 물질을 작고 단순한 저분자 물질로 분해하며 에너지를 방출한다(방출된 에너지의 일부는 ATP에 저장되고 나머지는 열에너지로 방출).
+          $$ \text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2 \xrightarrow{\text{미토콘드리아·효소}} 6\text{CO}_2 + 6\text{H}_2\text{O} + \text{에너지}(\text{ATP} + \text{열}) \quad (\text{세포 호흡}) $$
+          그 밖의 예: 소화(녹말 → 엿당 → 포도당, 단백질 → 아미노산), 글리코젠 → 포도당 분해, 과산화수소 분해(\(2\text{H}_2\text{O}_2 \xrightarrow{\text{카탈레이스}} 2\text{H}_2\text{O} + \text{O}_2\)).
+        </li>
+      </ul>
+    </div>
+
+    <h2>개체 유지 특성: 자극에 대한 반응·항상성과 발생·생장</h2>
+
+    <h3>자극에 대한 반응과 항상성 (Response to Stimuli &amp; Homeostasis)</h3>
+    <ul>
+      <li><strong>자극에 대한 반응</strong>: 생물이 외부 환경(빛, 온도, 중력, 접촉, 화학 물질)이나 내부 환경의 변화를 <strong>자극</strong>으로 감지하고 이에 적절하게 대응하는 현상입니다.
+        <ul>
+          <li>예시: 밝은 빛을 비추면 눈의 동공이 축소됨, 뜨거운 물체에 손이 닿으면 무의식적으로 움츠림(척수 반사), 미모사 잎을 건드리면 잎이 접힘, 파리지옥의 감각모를 건드리면 잎이 닫힘, 식물의 줄기가 빛이 비추는 쪽으로 굽어 자람(<strong>굴광성</strong>), 뿌리가 중력 방향으로 자람(<strong>굴지성</strong>), 지렁이가 빛을 피해 어두운 곳으로 이동함(음성 주광성).</li>
+        </ul>
+      </li>
+      <li><strong>항상성(Homeostasis)</strong>: 외부 환경이 변하더라도 생물체 내부의 환경(체온, 혈당량, 체액 삼투압, 혈압, pH 등)을 생명 활동에 적합한 일정한 범위로 유지하려는 성질입니다.
+        <ul>
+          <li>인체에서는 주로 <strong>신경계(자율 신경)</strong>와 <strong>내분비계(호르몬)</strong>의 <strong>음성 피드백(Negative Feedback)</strong> 및 길항 작용으로 정밀하게 조절됩니다.</li>
+          <li>예시: 더울 때 땀 분비와 피부 모세혈관 확장으로 체온 하강 / 추울 때 골격근 떨림과 모세혈관 수축으로 체온 유지, 식사 후 혈당량이 높아지면 이자 \(\beta\)세포에서 <strong>인슐린</strong> 분비 증가로 혈당량 하강, 짠 음식을 먹어 혈장 삼투압이 높아지면 뇌하수체 후엽에서 <strong>항이뇨 호르몬(ADH)</strong> 분비 증가로 콩팥의 물 재흡수 촉진.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>발생과 생장 (Development &amp; Growth)</h3>
+    <ul>
+      <li><strong>발생(Development)</strong>: 다세포 생물에서 하나의 <strong>수정란</strong>이 수많은 체세포 분열(난할)을 거치고, 세포의 구조와 기능이 서로 다르게 전문화되는 <strong>분화(Differentiation)</strong>를 통해 조직·기관을 형성하며 완전한 개체로 되어 가는 과정입니다. (예: 개구리의 수정란 → 올챙이 → 뒷다리·앞다리 출현 → 성체 개구리, 달걀 속 배아가 병아리로 자람, 식물의 종자가 발아하여 떡잎·뿌리·줄기를 형성함)</li>
+      <li><strong>생장(Growth)</strong>: 어린 개체가 물질대사를 통해 양분을 흡수하고 <strong>체세포 분열로 세포 수를 늘리거나 세포 크기를 키워</strong> 몸집이 커지고 성숙한 개체로 자라는 과정입니다. (예: 아기가 어른으로 자람, 어린 소나무가 거목으로 자람, 단세포 생물인 대장균이 분열 직후 양분을 흡수해 세포 크기가 커짐)</li>
+    </ul>
+
+    <h2>종족 유지 특성: 생식과 유전, 적응과 진화</h2>
+
+    <h3>생식과 유전 (Reproduction &amp; Heredity)</h3>
+    <ul>
+      <li><strong>생식(Reproduction)</strong>: 생물이 자신과 닮은 새로운 개체(자손)를 만들어 종족을 이어 가는 현상입니다.
+        <ul>
+          <li><strong>무성 생식</strong>: 암수 생식세포의 수정 없이 체세포 분열 등으로 자손을 만듦 — 이분법(세균·아메바), 출아법(효모·히드라), 포자 생식(곰팡이·고사리), 영양 생식(감자 덩이줄기·딸기 기는줄기). 유전적으로 어버이와 동일한 자손이 빠르게 증식합니다.</li>
+          <li><strong>유성 생식</strong>: 감수 분열로 만들어진 암수 생식세포(난자·정자)가 수정하여 자손을 만듦. 유전자 재조합으로 <strong>유전적 다양성</strong>이 높아 환경 변화에 유리합니다.</li>
+        </ul>
+      </li>
+      <li><strong>유전(Heredity)</strong>: 생식 과정을 통해 어버이의 <strong>유전 물질(DNA)</strong>과 이에 따른 고유한 <strong>형질</strong>이 자손에게 물려지는 현상입니다. (예: 적록 색맹인 어머니에게서 적록 색맹인 아들이 태어남, 둥근 완두콩을 심으면 둥근 완두콩이 열림, 부모의 ABO식 혈액형 유전자가 자녀에게 전달됨)</li>
+    </ul>
+
+    <h3>적응과 진화 (Adaptation &amp; Evolution)</h3>
+    <ul>
+      <li><strong>적응(Adaptation)</strong>: 생물이 자신이 살아가는 서식 환경에 유리하도록 <strong>오랜 세대에 걸쳐 몸의 형태·구조·생리적 기능·생활 습성이 변화하여 정착된 특성</strong>입니다.
+        <ul>
+          <li>예시: 사막의 선인장은 수분 증발을 줄이기 위해 잎이 가시로 변하고 줄기에 저수 조직이 발달함, 사막여우는 열 방출에 유리하도록 귀가 크고 몸집이 작으며 북극여우는 열 손실을 줄이도록 귀가 작고 몸집이 큼(알렌의 법칙·베르그만의 법칙), 대벌레가 나뭇가지와 비슷한 형태(의태)를 띰, 가랑잎벌레의 잎맥 무늬, 갈라파고스 제도 각 섬의 먹이 환경에 따라 핀치의 부리 모양이 다름, 개구리·오리의 물갈퀴.</li>
+        </ul>
+      </li>
+      <li><strong>진화(Evolution)</strong>: 생물 집단이 오랜 세월 동안 환경에 적응하고 돌연변이·자연 선택 등이 누적되어 <strong>집단의 유전자 구성이 변화하고, 결과적으로 기존의 종에서 새로운 종으로 분화</strong>되는 거시적 현상입니다. (예: 항생제 사용 환경에서 항생제 내성 세균의 비율이 급증함, 공통 조상으로부터 다양한 종의 갈라파고스 핀치가 분화됨, 말의 화석에서 발가락 수 감소와 어금니 발달)</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>생물의 6가지 특성 핵심 비교표 (수능·내신 사례 판별 완전 정리)</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>생물의 특성</th>
+          <th>핵심 정의 및 키워드</th>
+          <th>교과서·기출 대표 사례</th>
+          <th>흔한 혼동·주의 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="4"><strong>개체 유지</strong></td>
+          <td><strong>세포로 구성</strong></td>
+          <td>구조적·기능적 기본 단위, 세포막 구획</td>
+          <td>양파 표피 세포 관찰, 아메바(단세포), 사람의 조직·기관계</td>
+          <td>바이러스는 세포 구조 없음(비세포성)</td>
+        </tr>
+        <tr>
+          <td><strong>물질대사</strong></td>
+          <td>효소 관여, 동화(합성·흡열)·이화(분해·발열), ATP</td>
+          <td>광합성, 세포 호흡, 효모의 포도당 발효(CO<sub>2</sub> 발생), 소화</td>
+          <td>양초 연소·얼음 융해는 효소 없는 물리·화학 변화</td>
+        </tr>
+        <tr>
+          <td><strong>자극에 대한 반응과 항상성</strong></td>
+          <td><strong>즉각적·단기적</strong> 자극 인지·반응, 내부 환경 일정 유지</td>
+          <td>동공 축소, 미모사 잎 접힘, 굴광성, 땀 분비, 인슐린 혈당 조절</td>
+          <td>고산지대 일시적 적혈구 증가 = <strong>항상성(생리적 순화)</strong> vs 대대손손 유전적 적응과 구별!</td>
+        </tr>
+        <tr>
+          <td><strong>발생과 생장</strong></td>
+          <td>발생(수정란→분화→개체), 생장(체세포 분열→크기 증가)</td>
+          <td>올챙이→개구리 변태, 씨앗 발아, 아기→성인, 유충→번데기→나비</td>
+          <td>단세포 생물은 <strong>발생 X</strong>, 생장 O; 종유석 크기 증가는 단순 침전(생장 X)</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>종족 유지</strong></td>
+          <td><strong>생식과 유전</strong></td>
+          <td>자손 번식(무성/유성), DNA 유전 형질 전달</td>
+          <td>짚신벌레 이분법, 어미와 닮은 새끼, 적록 색맹·혈액형 유전</td>
+          <td>노새·일벌·불임 개체도 다른 개체 유지 특성으로 엄연한 생물</td>
+        </tr>
+        <tr>
+          <td><strong>적응과 진화</strong></td>
+          <td><strong>장기적·세대 누적</strong>, 서식지 적합 형태·자연 선택·종 분화</td>
+          <td>선인장 가시 잎, 사막여우 큰 귀, 핀치 부리 다양성, 항생제 내성균 증가</td>
+          <td>한 개체가 즉각 반응하는 것(예: 동공 축소)을 '적응'으로 착각 금지!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>시험 최다 함정 주의 · 「자극에 대한 반응·항상성」 vs 「적응과 진화」 구별법</strong>
+      <ul>
+        <li><strong>시간 축과 세대 기준</strong>으로 판별한다! <strong>한 개체의 일생 안에서 즉각적·가역적으로</strong> 일어나는 변화는 <strong>자극에 대한 반응 또는 항상성</strong>이다. (예: 어두운 방에 들어가면 동공이 커짐, 평지 사람이 고산지대에 2주 머물면 적혈구 수가 일시적으로 증가함, 더운 날 땀을 흘림)</li>
+        <li>반면 <strong>수많은 세대에 걸쳐 자연 선택과 유전적 변화로 종 전체에 고정된</strong> 형질은 <strong>적응과 진화</strong>이다. (예: 티베트 고산족의 유전적으로 높은 혈중 산소 운반 효율, 심해어의 발광 기관, 사막여우의 큰 귀, 선인장의 가시 잎)</li>
+        <li><strong>주의 사례 — 식물의 굴광성 vs 양엽/음엽</strong>: 화분을 창가에 두어 줄기가 빛 쪽으로 굽는 것은 <strong>자극에 대한 반응</strong>(옥신 분포 변화)이다. 반면 건조 환경의 선인장 가시나 잎이 떨어진 뒤 겨울눈이 발달하는 계절·서식지 특성은 <strong>적응과 진화</strong>로 분류한다.</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 생물의 특성(개체 유지 vs 종족 유지)과 무생물·로봇·경계 사례 판별 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "불꽃(촛불)은 산소를 마시고 이산화탄소를 내뱉으며(호흡처럼 보임), 기름을 먹어 커지고(생장처럼 보임), 다른 초에 불을 옮겨 붙인다(생식처럼 보임). 그런데 왜 촛불은 생물이 아닐까?" ② "인공지능 로봇은 빛과 소리에 반응하고 배터리를 충전해 움직인다. 로봇과 강아지를 가르는 결정적인 과학적 기준은 무엇일까?" ③ "일벌과 노새는 생식 능력이 없어 자손을 남기지 못한다. 그렇다면 일벌과 노새는 생물이 아닌가?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"6가지 특성을 모두 갖춰야만 생물이다 → 노새·일벌·단세포 생물은 예외?"</em> → <strong>처방</strong>: 생물의 특성은 '지구상 생물 집단이 공유하는 일반적 속성'이며, 단세포 생물(발생 단계 생략)이나 노새·일벌(생식 불가)처럼 일부 특성이 발현되지 않아도 <strong>세포 구성·효소 기반 물질대사·항상성</strong>을 갖추면 생물임을 명확히 짚는다. ② <em>"'생태계에 적응했다'는 일상어 때문에 '어두운 방에 눈이 적응했다(암순응)'를 진화적 적응으로 착각"</em> → <strong>처방</strong>: 칠판에 타임라인을 그려 <strong>[초~일 단위, 한 개체, 되돌아옴 = 자극 반응/항상성]</strong> vs <strong>[수백~수백만 년, 집단·세대, DNA 고정 = 적응과 진화]</strong>를 선명하게 대비시킨다! ③ <em>"종유석이 자라거나 결정이 커지는 것도 생장이다"</em> → 생물의 생장은 단순 외부 축적이 아니라 <strong>물질대사를 통해 외부 물질을 자기 몸 성분으로 바꾸고(동화) 체세포 분열을 통해 내부에서 커지는 현상</strong>임을 대조한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판을 좌우로 분할해 왼쪽에 <strong>개체 유지(내가 오늘 살아남기 위한 조건 4가지)</strong>, 오른쪽에 <strong>종족 유지(우리 종이 미래에도 살아남기 위한 조건 2가지)</strong>를 판서한 뒤, 교과서·기출 문장 12개(예: '효모가 포도당을 분해해 CO<sub>2</sub>를 발생', '고산지대 등반가의 적혈구 증가', '선인장 잎이 가시로 변함', '청록색 깃털 어미에서 청록색 새끼', '미모사 잎 접힘', '개구리 알이 올챙이가 됨')를 모둠별 화이트보드에 분류하게 한다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 통합과학 <em>생명 시스템(세포 구조·효소·유전 정보)</em>과 <em>생물 다양성과 진화(자연 선택)</em>가 선수 지식이며, 본 과목 후속 단원 <em>물질대사와 에너지</em>, <em>항상성과 몸의 조절</em>, <em>유전</em>, <em>생태계</em>가 사실상 6가지 특성 각각을 대단원 하나로 확장한 구조임을 큰 그림으로 보여 주면 학생들의 단원 조감도가 확 트인다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·모의고사 1번 문항 부동의 단골 유형은 <strong>[사례 (가), (나), (다)를 주고 개체 유지 특성인지 종족 유지 특성인지, 혹은 6가지 중 어느 특성에 해당하는지 매칭]</strong>하는 문제이다. 특히 <strong>'효모의 발효(물질대사)'</strong>, <strong>'항생제 내성 세균 집단의 증가(적응과 진화)'</strong>, <strong>'올챙이가 개구리가 됨(발생과 생장)'</strong>, <strong>'고산지대 일시적 적혈구 증가(항상성)'</strong> 4대 킬러 보기를 반드시 반복 훈련시킨다.</li>
+      </ul>
+    </details>
+
+    <h2>생물과 비생물의 경계: 바이러스의 구조와 생활사</h2>
+
+    <p>
+      1892년 러시아의 이바노프스키(D. Ivanovsky)와 1898년 네덜란드의 베이예링크(M. Beijerinck)는 담배 모자이크병(TMV)의 병원체가 세균 여과기를 통과할 만큼 극도로 작다는 사실을 발견하고 이를 <strong>바이러스(Virus)</strong>라 명명했습니다.
+      오늘날 코로나19(SARS-CoV-2), 인플루엔자(독감), 에이즈(HIV), 박테리오파지 등으로 잘 알려진 바이러스는 <strong>생물적 특성과 비생물적 특성을 동시에 지닌 독특한 존재</strong>입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>핵심 원리 분석 · 왜 바이러스는 생물과 비생물의 경계에 서 있는가?</strong>
+      <ul>
+        <li><strong>바이러스의 기본 구조</strong>: 세포막·세포질·리보솜·핵 등의 세포 구조가 전혀 없으며, 오직 <strong>유전 물질인 핵산(DNA 또는 RNA 중 한 종류)</strong>과 이를 감싸는 <strong>단백질 껍질(캡시드, Capsid)</strong>로만 이루어져 있다. 일부 동물 바이러스(인플루엔자, 코로나19, HIV 등)는 숙주 세포막에서 유래한 인지질 <strong>외피(Envelope)</strong>와 스파이크 단백질을 추가로 갖는다.</li>
+        <li><strong>비생물적 특성 (주로 숙주 세포 밖에서)</strong>:
+          <ol>
+            <li><strong>비세포 구조</strong>: 세포로 이루어져 있지 않으며 세포 소기관(특히 리보솜)이 없다.</li>
+            <li><strong>독립적 물질대사 불가</strong>: 자체적인 물질대사 효소(ATP 합성 효소, 단백질 합성 기구 등)가 없으므로 숙주 밖에서는 스스로 에너지를 만들거나 증식하지 못한다.</li>
+            <li><strong>결정체로 존재</strong>: 숙주 세포 밖에서는 단백질과 핵산으로 이루어진 무생물적인 <strong>결정체(단백질 결정)</strong> 상태로 존재한다.</li>
+          </ol>
+        </li>
+        <li><strong>생물적 특성 (반드시 살아 있는 숙주 세포 안에서)</strong>:
+          <ol>
+            <li><strong>유전 물질 보유</strong>: DNA 또는 RNA 형태의 핵산을 가지고 있어 유전 정보를 저장한다.</li>
+            <li><strong>증식과 유전</strong>: 살아 있는 숙주 세포에 침입하면 숙주의 효소·리보솜·ATP·뉴클레오타이드·아미노산을 이용해 자신의 핵산을 복제하고 단백질을 합성하여 수많은 자손 바이러스를 <strong>증식</strong>시키며 유전 형질을 전달한다.</li>
+            <li><strong>돌연변이와 진화(적응)</strong>: 증식 과정에서 핵산 염기 서열에 <strong>돌연변이</strong>가 일어나며(특히 교정 기능이 약한 RNA 바이러스에서 매우 빈번함), 환경과 숙주 면역에 적응하여 <strong>진화</strong>한다(예: 코로나19 오미크론 변이, 계절성 독감 변이).</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="세균의 독립적 증식과 바이러스의 숙주 의존적 생활사 비교 도해">
+        <rect x="0" y="0" width="760" height="420" rx="8" fill="#ffffff" />
+        <text x="380" y="28" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">세균(원핵생물) vs 바이러스(비세포성 감염체) 구조 및 증식 비교</text>
+
+        <!-- Left Panel: Bacteria -->
+        <rect x="18" y="46" width="330" height="356" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" />
+        <rect x="18" y="46" width="330" height="34" rx="10" fill="#15803d" />
+        <rect x="18" y="68" width="330" height="12" fill="#15803d" />
+        <text x="183" y="68" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">세균 (Bacteria · 단세포 원핵생물)</text>
+
+        <!-- Bacterium Diagram -->
+        <rect x="78" y="102" width="180" height="92" rx="46" fill="#dcfce7" stroke="#15803d" stroke-width="3.2" />
+        <rect x="86" y="110" width="164" height="76" rx="38" fill="#ffffff" stroke="#22c55e" stroke-width="1.6" stroke-dasharray="4,2" />
+        <!-- Circular DNA -->
+        <path d="M 122 146 C 122 128, 165 124, 178 142 C 190 158, 154 176, 134 166 C 118 158, 136 136, 164 146" fill="none" stroke="#1d4ed8" stroke-width="2.4" />
+        <!-- Ribosomes -->
+        <circle cx="204" cy="130" r="3.5" fill="#b45309" />
+        <circle cx="218" cy="144" r="3.5" fill="#b45309" />
+        <circle cx="206" cy="162" r="3.5" fill="#b45309" />
+        <circle cx="110" cy="136" r="3.5" fill="#b45309" />
+        <circle cx="108" cy="160" r="3.5" fill="#b45309" />
+        <!-- Flagellum -->
+        <path d="M 258 148 Q 278 134 294 148 T 326 146" fill="none" stroke="#15803d" stroke-width="2.2" />
+
+        <!-- Labels for Bacterium -->
+        <text x="168" y="212" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">세포벽(펩티도글리칸) + 세포막 + 원형 DNA</text>
+        <text x="168" y="227" font-size="10.8" text-anchor="middle" fill="#b45309">자체 리보솜(●) 및 대사 효소 보유 → 독립적 물질대사 O</text>
+
+        <!-- Binary Fission -->
+        <path d="M 183 238 L 183 258" stroke="#15803d" stroke-width="2" />
+        <polygon points="183,262 178,254 188,254" fill="#15803d" />
+        <rect x="64" y="266" width="102" height="44" rx="22" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+        <rect x="196" y="266" width="102" height="44" rx="22" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+        <text x="115" y="292" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">딸세포 1</text>
+        <text x="247" y="292" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">딸세포 2</text>
+
+        <!-- Summary Box Left -->
+        <rect x="34" y="324" width="298" height="66" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.3" />
+        <text x="183" y="343" font-size="11.2" font-weight="700" text-anchor="middle" fill="#166534">무생물 영양 배지(한천 배지)에서 단독 증식 가능</text>
+        <text x="183" y="361" font-size="10.5" text-anchor="middle" fill="#334155">이분법 증식 · 크기 약 1~5 μm (광학 현미경 관찰 가능)</text>
+        <text x="183" y="378" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">치료제: 항생제(페니실린 등 — 세포벽·리보솜 표적) 효과 O</text>
+
+        <!-- Right Panel: Virus -->
+        <rect x="366" y="46" width="376" height="356" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+        <rect x="366" y="46" width="376" height="34" rx="10" fill="#b91c1c" />
+        <rect x="366" y="68" width="376" height="12" fill="#b91c1c" />
+        <text x="554" y="68" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">바이러스 (Virus · 박테리오파지 생활사 예시)</text>
+
+        <!-- Step 1: Free Virus (Outside Host) -->
+        <rect x="380" y="92" width="110" height="106" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.3" />
+        <text x="435" y="108" font-size="10.8" font-weight="700" text-anchor="middle" fill="#991b1b">① 숙주 밖 (결정체)</text>
+        <!-- Phage icon -->
+        <polygon points="435,116 452,126 452,144 435,154 418,144 418,126" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+        <path d="M 428 131 Q 435 126 442 132 T 429 142" fill="none" stroke="#1d4ed8" stroke-width="1.8" />
+        <line x1="435" y1="154" x2="435" y2="173" stroke="#dc2626" stroke-width="3" />
+        <path d="M 435 171 L 420 183 M 435 171 L 450 183 M 435 171 L 426 186 M 435 171 L 444 186" stroke="#dc2626" stroke-width="1.5" />
+        <text x="435" y="194" font-size="9.5" text-anchor="middle" fill="#475569">단백질 껍질 + 핵산</text>
+
+        <!-- Arrow 1->2 -->
+        <path d="M 492 145 L 512 145" stroke="#dc2626" stroke-width="2" />
+        <polygon points="516,145 509,141 509,149" fill="#dc2626" />
+
+        <!-- Step 2: Attachment & Injection -->
+        <rect x="518" y="92" width="210" height="106" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.3" />
+        <text x="623" y="108" font-size="10.8" font-weight="700" text-anchor="middle" fill="#991b1b">② 숙주 부착 및 핵산 주입</text>
+        <!-- Host cell arc -->
+        <rect x="524" y="146" width="198" height="44" rx="16" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8" />
+        <text x="623" y="166" font-size="10" font-weight="700" text-anchor="middle" fill="#713f12">살아 있는 숙주 세포</text>
+        <text x="623" y="181" font-size="9.5" text-anchor="middle" fill="#854d0e">(효소 · 리보솜 · ATP 제공)</text>
+        <!-- Phage injecting DNA -->
+        <polygon points="623,114 634,120 634,131 623,137 612,131 612,120" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+        <line x1="623" y1="137" x2="623" y2="148" stroke="#dc2626" stroke-width="2.4" />
+        <path d="M 623 148 Q 628 156 618 162" fill="none" stroke="#1d4ed8" stroke-width="2.2" />
+
+        <!-- Arrow 2->3 -->
+        <path d="M 623 199 L 623 213" stroke="#dc2626" stroke-width="2" />
+        <polygon points="623,217 619,210 627,210" fill="#dc2626" />
+
+        <!-- Step 3: Replication & Assembly -->
+        <rect x="518" y="219" width="210" height="92" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.3" />
+        <text x="623" y="236" font-size="10.8" font-weight="700" text-anchor="middle" fill="#991b1b">③ 숙주 효소로 복제·조립 (생물적)</text>
+        <rect x="536" y="246" width="174" height="56" rx="16" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6" />
+        <text x="623" y="264" font-size="10" text-anchor="middle" fill="#1d4ed8">핵산 복제 (돌연변이·진화 발생)</text>
+        <text x="623" y="279" font-size="10" text-anchor="middle" fill="#b91c1c">숙주 리보솜으로 캡시드 단백질 합성</text>
+        <text x="623" y="294" font-size="10" font-weight="700" text-anchor="middle" fill="#713f12">→ 자손 바이러스 대량 조립</text>
+
+        <!-- Arrow 3->4 -->
+        <path d="M 516 265 L 496 265" stroke="#dc2626" stroke-width="2" />
+        <polygon points="492,265 499,261 499,269" fill="#dc2626" />
+
+        <!-- Step 4: Release / Lysis -->
+        <rect x="380" y="219" width="110" height="92" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.3" />
+        <text x="435" y="236" font-size="10.8" font-weight="700" text-anchor="middle" fill="#991b1b">④ 방출 (용균)</text>
+        <circle cx="435" cy="268" r="19" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6" stroke-dasharray="5,3" />
+        <circle cx="408" cy="256" r="4.5" fill="#dc2626" />
+        <circle cx="462" cy="256" r="4.5" fill="#dc2626" />
+        <circle cx="412" cy="285" r="4.5" fill="#dc2626" />
+        <circle cx="458" cy="285" r="4.5" fill="#dc2626" />
+        <text x="435" y="303" font-size="9.6" text-anchor="middle" fill="#475569">새 숙주 세포 감염</text>
+
+        <!-- Summary Box Right -->
+        <rect x="380" y="324" width="348" height="66" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.3" />
+        <text x="554" y="343" font-size="11.2" font-weight="700" text-anchor="middle" fill="#991b1b">살아 있는 숙주 세포 내에서만 증식 (절대 세포 내 기생)</text>
+        <text x="554" y="361" font-size="10.5" text-anchor="middle" fill="#334155">크기 약 20~300 nm (전자 현미경 관찰) · 무생물 배지 배양 불가</text>
+        <text x="554" y="378" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b91c1c">치료제: 항생제 효과 X (세포벽·리보솜 없음) → 항바이러스제·백신</text>
+      </svg>
+      <div class="caption">세균은 자체 리보솜과 효소로 독립적 물질대사와 이분법 증식이 가능한 생물인 반면, 바이러스는 살아 있는 숙주 세포의 효소와 리보솜을 이용해야만 증식·유전·진화할 수 있다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>바이러스 vs 세균(원핵생물) vs 진핵생물(동물·식물·균류) 정밀 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>바이러스 (Virus)</th>
+          <th>세균 (원핵생물)</th>
+          <th>진핵생물 (사람·식물·곰팡이 등)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>세포 구조</strong></td>
+          <td>없음 (비세포성)</td>
+          <td>있음 (단세포 원핵세포)</td>
+          <td>있음 (단세포 또는 다세포 진핵세포)</td>
+        </tr>
+        <tr>
+          <td><strong>핵막 및 막성 소기관</strong></td>
+          <td>없음</td>
+          <td>없음 (핵양체만 존재)</td>
+          <td>있음 (핵·미토콘드리아·소포체 등)</td>
+        </tr>
+        <tr>
+          <td><strong>리보솜 및 단백질 보유</strong></td>
+          <td>리보솜 <strong>없음</strong> / 캡시드 <strong>단백질 있음</strong></td>
+          <td>리보솜 있음 / 단백질 있음</td>
+          <td>리보솜 있음 / 단백질 있음</td>
+        </tr>
+        <tr>
+          <td><strong>유전 물질 (핵산)</strong></td>
+          <td>DNA <strong>또는</strong> RNA 중 한 종류</td>
+          <td>DNA (및 전사 산물 RNA)</td>
+          <td>DNA (및 전사 산물 RNA)</td>
+        </tr>
+        <tr>
+          <td><strong>독립적 물질대사</strong></td>
+          <td>불가능 (숙주 효소에 의존)</td>
+          <td>가능 (자체 효소 보유)</td>
+          <td>가능 (자체 효소 보유)</td>
+        </tr>
+        <tr>
+          <td><strong>증식 방식 및 배양 조건</strong></td>
+          <td>숙주 내 조립·증식 (살아 있는 숙주 세포 필수)</td>
+          <td>세포 분열(이분법), 무생물 영양 배지 가능</td>
+          <td>체세포 분열·감수 분열</td>
+        </tr>
+        <tr>
+          <td><strong>크기 및 관찰 도구</strong></td>
+          <td>약 \(20 \sim 300\,\text{nm}\) (전자 현미경)</td>
+          <td>약 \(1 \sim 5\,\mu\text{m}\) (광학 현미경)</td>
+          <td>약 \(10 \sim 100\,\mu\text{m}\) (광학 현미경)</td>
+        </tr>
+        <tr>
+          <td><strong>항생제 치료 효과</strong></td>
+          <td><strong>없음</strong> (항바이러스제·백신 사용)</td>
+          <td><strong>있음</strong> (세포벽 합성·리보솜 억제)</td>
+          <td>세균용 항생제는 표적이 달라 직접 효과 없음 (진균은 항진균제)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>바이러스 단골 오개념 4대 함정 체크!</strong>
+      <ul>
+        <li><strong>함정 ① "바이러스는 단백질이 없다 / 효소가 전혀 없다?"</strong> → <strong>거짓!</strong> 바이러스의 껍질(캡시드) 자체가 <strong>단백질</strong>이다! 또한 레트로바이러스(HIV 등)의 역전사 효소나 파지의 리소자임처럼 감염·복제를 돕는 특수 효소를 <em>일부</em> 갖고 있는 바이러스도 있다. 핵심은 <strong>"독립적으로 물질대사를 수행할 자체 효소계(호흡·번역 기구)가 없다"</strong>이다!</li>
+        <li><strong>함정 ② "바이러스는 핵산으로 DNA와 RNA를 모두 갖는다?"</strong> → <strong>거짓!</strong> 하나의 바이러스 입자에는 <strong>DNA 또는 RNA 중 한 종류</strong>의 핵산만 들어 있다. (DNA 바이러스: 박테리오파지 T4, 아데노바이러스, 천연두, B형 간염 / RNA 바이러스: 담배 모자이크 바이러스[TMV], 인플루엔자, 코로나19, HIV, 에볼라)</li>
+        <li><strong>함정 ③ "바이러스는 세포 분열로 증식한다?"</strong> → <strong>거짓!</strong> 바이러스는 세포가 아니므로 이분법이나 체세포 분열을 하지 않고, 숙주 내에서 핵산과 단백질을 따로 대량 복제한 뒤 <strong>조립(Assembly)</strong>하여 증식한다.</li>
+        <li><strong>함정 ④ "감기(바이러스성)에 걸렸을 때 항생제를 먹으면 빨리 낫는다?"</strong> → <strong>거짓!</strong> 페니실린 같은 항생제는 세균의 <strong>세포벽(펩티도글리칸) 합성이나 세균 리보솜의 단백질 합성</strong>을 차단한다. 바이러스는 세포벽도 리보솜도 없으므로 항생제가 전혀 작용하지 않으며, 오남용은 오히려 항생제 내성 세균(슈퍼박테리아)만 키운다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 · 생물의 특성 판별 및 바이러스·세균 배양 조건 추론 (수능·내신 핵심형)</strong>
+      <p>
+        어떤 연구자가 미지의 병원체 A(결핵균)와 병원체 B(인플루엔자 바이러스)의 특성을 알아보기 위해,
+        무생물 영양 배지(배지 Ⅰ)와 살아 있는 동물 세포가 포함된 배지(배지 Ⅱ)에 A와 B를 각각 접종하고 일정 시간 뒤 증식 여부와 단백질·핵산 보유 여부를 조사하였다.
+      </p>
+      <ol>
+        <li><strong>증식 결과 예측</strong>:
+          <ul>
+            <li>병원체 A(세균): 자체 리보솜과 물질대사 효소를 가진 세포 구조이므로 <strong>배지 Ⅰ과 배지 Ⅱ 모두에서 증식</strong>한다.</li>
+            <li>병원체 B(바이러스): 독립적 물질대사가 불가능하므로 <strong>배지 Ⅰ에서는 증식하지 못하고, 살아 있는 숙주 세포가 있는 배지 Ⅱ에서만 증식</strong>한다.</li>
+          </ul>
+        </li>
+        <li><strong>공통점과 차이점 판별</strong>:
+          <ul>
+            <li><strong>A와 B의 공통점</strong>: 유전 물질(핵산)을 갖는다, 단백질을 갖는다, 증식 과정에서 돌연변이가 일어나 진화할 수 있다.</li>
+            <li><strong>A에만 해당하고 B에는 없는 특성</strong>: 세포로 이루어져 있다, 세포막과 리보솜이 있다, 독립적으로 물질대사를 한다, 항생제로 증식을 억제할 수 있다.</li>
+          </ul>
+        </li>
+        <li><strong>핵심 함정 체크</strong>: "B가 배지 Ⅱ에서 증식할 때 숙주 세포의 효소와 ATP를 이용하므로 B는 물질대사를 전혀 하지 않는 무생물이다"는 틀린 서술이 될 수 있음에 유의한다. 정확히는 <strong>"숙주 세포 밖에서는 스스로 물질대사를 하지 못하지만, 숙주 세포 안에서는 숙주의 효소와 물질을 이용하여 바이러스 핵산 복제와 단백질 합성(생물적 특성)이 일어난다"</strong>고 표현해야 한다.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 바이러스의 양면성과 세균·항생제 오개념 교정 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "코로나19 바이러스는 변이주(델타, 오미크론 등)가 끊임없이 생겨나고 전 세계로 퍼져 나간다. 그렇다면 바이러스는 살아 있는 생물일까, 아니면 정교한 나노 기계 같은 무생물일까?" ② "병원에 감기로 갔는데 의사가 '바이러스 감염이라 항생제는 처방하지 않겠습니다'라고 말했다. 왜 항생제는 세균은 죽이면서 바이러스는 못 죽일까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"바이러스는 물질대사를 안 하니 단백질도 없고 그냥 작은 세균이다"</em> → <strong>처방</strong>: 크기를 <strong>축구장(진핵세포) : 농구공(세균) : 탁구공(바이러스)</strong> 비율로 시각화하고, 바이러스를 <strong>'USB 메모리(핵산) + 플라스틱 케이스(단백질 껍질)'</strong>에 비유한다! USB 혼자서는 책상 위에서 아무 일도 못 하지만(비생물적 결정체), 컴퓨터(살아 있는 숙주 세포)에 꽂는 순간 컴퓨터의 CPU·전력(숙주 효소·리보솜·ATP)을 장악해 자기 파일을 수만 개 복사한다(증식·유전·돌연변이)! ② <em>"바이러스는 숙주 안에서 자기 리보솜으로 단백질을 만든다"</em> → 바이러스에는 리보솜 자체가 없으며 <strong>100% 숙주 세포의 리보솜</strong>을 빌려 쓴다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>[세균 vs 바이러스 벤다이어그램]</strong>을 그린다 — <strong>공통 영역</strong>: 핵산 보유, 단백질 보유, 증식(조건부), 유전·돌연변이·진화 / <strong>세균 단독 영역</strong>: 세포 구조(세포막·세포벽·리보솜), 독립적 물질대사, 무생물 배지 배양, 세포 분열(이분법), 항생제 감수성 / <strong>바이러스 단독 영역</strong>: 숙주 밖 결정체, 비세포성. 이어서 학생들에게 "세균 여과기(구멍 지름 \(0.2\,\mu\text{m}\))를 통과한 담뱃잎 추출액에서 여전히 병이 옮겨진 이유"를 이바노프스키의 실험으로 연결하면 역사적 맥락까지 살아난다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1 <em>원핵생물계</em>와 고1 통합과학 <em>생명 중심 원리(전사·번역)</em>를 바탕으로 바이러스가 왜 숙주의 리보솜을 뺏어야 하는지 설명할 수 있으며, 후속 3단원 <em>항상성과 몸의 조절(병원체와 방어 작용)</em> 및 4단원 <em>mRNA 백신</em>으로 직결된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 평가원·내신 최빈출 선지 3종을 반드시 점검한다: ① <strong>"박테리오파지는 세포 분열로 증식한다(X)"</strong>, ② <strong>"바이러스는 스스로 물질대사를 하지 못한다(O)"</strong>, ③ <strong>"바이러스와 세균은 모두 유전 물질과 단백질을 갖는다(O)"</strong>. '효소를 전혀 갖지 않는다' 같은 극단적 표현은 역전사 효소 등 예외 때문에 출제 시 '독립적 물질대사에 필요한 효소'로 정확히 한정해야 함을 교사도 유념한다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 생명과학의 탐구 방법 -->
+    <!-- ===================================================================== -->
+    <h1>생명과학의 탐구 방법</h1>
+
+    <p>
+      생명 현상은 수많은 요인이 복잡하게 얽혀 있어 단순한 추측만으로는 원인과 결과를 밝힐 수 없습니다.
+      생명과학자는 자연 현상을 체계적으로 관찰하고 논리적으로 검증하기 위해 크게 <strong>귀납적 탐구 방법</strong>과 <strong>연역적 탐구 방법</strong>이라는 두 가지 상호 보완적인 탐구 방식을 사용합니다.
+    </p>
+
+    <h2>귀납적 탐구 방법: 관찰의 누적과 일반화</h2>
+
+    <p>
+      <strong>귀납적 탐구 방법(Inductive Inquiry)</strong>은 인위적인 실험을 설계하여 가설을 검증하기보다는,
+      <strong>자연 현상을 주의 깊게 관찰·측정·비교하여 얻은 수많은 개별 자료(사실)를 종합·분석함으로써 보편적인 규칙성이나 원리(일반화된 결론)를 도출</strong>하는 탐구 방법입니다.
+      실험적으로 조작하기 어려운 거대한 자연사·분류·해부·생태 현상을 연구할 때 특히 강력한 힘을 발휘합니다.
+    </p>
+    <ul>
+      <li><strong>탐구 절차</strong>: <code>자연 현상 관찰 → 관찰 주제 선정 → 관찰 방법 및 절차 고안 → 관찰 수행 및 자료 수집 → 수집된 자료의 분석·비교 → 규칙성 발견 및 결론 도출(일반화)</code></li>
+      <li><strong>핵심 특징</strong>: <strong>가설 설정 단계와 대조 실험 단계가 없다!</strong> 대신 다양한 사례에 대한 반복적이고 정밀한 관찰이 결론의 신뢰도를 결정한다.</li>
+      <li><strong>생명과학사의 대표 사례</strong>:
+        <ul>
+          <li><strong>세포설(Cell Theory)의 확립</strong>: 로버트 훅(1665, 코르크 세포 관찰), 슐라이덴(1838, 수많은 식물 조직 관찰 → "모든 식물은 세포로 구성"), 슈반(1839, 다양한 동물 조직 관찰 → "모든 동물은 세포로 구성"), 피르호(1855, "모든 세포는 기존 세포로부터 유래")의 방대한 현미경 관찰이 축적되어 <strong>"모든 생물은 세포로 이루어져 있다"</strong>는 세포설이 확립되었다.</li>
+          <li><strong>다윈(C. Darwin)의 자연 선택설(진화론)</strong>: 비글호 항해 중 갈라파고스 제도의 핀치 부리, 거북 등껍질, 남아메리카 화석과 생물 분포를 수년간 방대하게 관찰·수집·비교하여 자연 선택에 의한 진화 원리를 이끌어 냈다.</li>
+          <li><strong>DNA 이중 나선 구조 규명(왓슨·크릭, 로절린드 프랭클린)</strong>: 샤가프의 염기 조성비 분석(\(\text{A}=\text{T}, \text{G}=\text{C}\))과 프랭클린의 X선 회절 사진(Photo 51) 등 다수의 관찰·측정 데이터를 종합해 이중 나선 모형을 추론했다.</li>
+          <li><strong>제인 구달(J. Goodall)의 야생 침팬지 행동 연구</strong>: 탄자니아 곰베 국립공원에서 수십 년간 야생 침팬지를 자연 상태 그대로 장기 관찰하여 도구 사용과 사회 구조를 밝혔다.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>연역적 탐구 방법: 가설 설정과 검증의 논리</h2>
+
+    <p>
+      <strong>연역적 탐구 방법(Deductive Inquiry)</strong>은 자연 현상을 관찰하면서 생긴 의문에 대해 <strong>잠정적인 답인 '가설(Hypothesis)'을 먼저 설정</strong>하고,
+      그 가설이 옳다면 나타날 결과를 예측한 뒤 <strong>대조 실험과 변인 통제를 통해 가설의 타당성을 검증</strong>하는 탐구 방법입니다.
+      원인(조작 변인)과 결과(종속 변인) 사이의 <strong>인과 관계</strong>를 엄밀하게 밝히는 현대 생명과학 실험의 표준 틀입니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="연역적 탐구 방법의 순서도와 변인 통제 구조도">
+        <rect x="0" y="0" width="760" height="420" rx="8" fill="#ffffff" />
+        <text x="380" y="26" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">연역적 탐구 방법 순서도 및 변인 통제·대조 실험 구조</text>
+
+        <!-- Left Column: Flowchart -->
+        <rect x="20" y="44" width="335" height="360" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+        <text x="187" y="66" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">연역적 탐구 6단계와 가설 수정 루프</text>
+
+        <!-- Box 1 -->
+        <rect x="55" y="78" width="210" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+        <text x="160" y="100" font-size="12" font-weight="700" text-anchor="middle" fill="#0369a1">① 관찰 및 문제 인식</text>
+        <path d="M 160 114 L 160 128" stroke="#475569" stroke-width="1.8" />
+        <polygon points="160,132 156,125 164,125" fill="#475569" />
+
+        <!-- Box 2: Hypothesis -->
+        <rect x="55" y="132" width="210" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+        <text x="160" y="150" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">② 가설 설정 (잠정적 결론)</text>
+        <text x="160" y="165" font-size="10" text-anchor="middle" fill="#92400e">검증 가능·반증 가능·명확한 인과 서술</text>
+        <path d="M 160 172 L 160 186" stroke="#475569" stroke-width="1.8" />
+        <polygon points="160,190 156,183 164,183" fill="#475569" />
+
+        <!-- Box 3: Experiment Design -->
+        <rect x="55" y="190" width="210" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+        <text x="160" y="208" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">③ 탐구 설계 및 수행</text>
+        <text x="160" y="223" font-size="10" text-anchor="middle" fill="#1e3a8a">대조 실험 설정 + 엄격한 변인 통제</text>
+        <path d="M 160 230 L 160 244" stroke="#475569" stroke-width="1.8" />
+        <polygon points="160,248 156,241 164,241" fill="#475569" />
+
+        <!-- Box 4: Data Analysis -->
+        <rect x="55" y="248" width="210" height="36" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5" />
+        <text x="160" y="270" font-size="12" font-weight="700" text-anchor="middle" fill="#3730a3">④ 결과 정리 및 자료 해석</text>
+        <path d="M 160 284 L 160 298" stroke="#475569" stroke-width="1.8" />
+        <polygon points="160,302 156,295 164,295" fill="#475569" />
+
+        <!-- Diamond / Decision -->
+        <rect x="55" y="302" width="210" height="34" rx="17" fill="#fce7f3" stroke="#db2777" stroke-width="1.6" />
+        <text x="160" y="323" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9d174d">결과가 가설과 일치하는가?</text>
+
+        <!-- Yes Path -->
+        <path d="M 160 336 L 160 352" stroke="#15803d" stroke-width="2" />
+        <polygon points="160,356 156,349 164,349" fill="#15803d" />
+        <text x="174" y="349" font-size="10.5" font-weight="700" fill="#15803d">예 (지지)</text>
+
+        <!-- Box 5: Conclusion -->
+        <rect x="55" y="356" width="210" height="36" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+        <text x="160" y="378" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">⑤ 결론 도출 및 일반화</text>
+
+        <!-- No Loop (Feedback to Hypothesis) -->
+        <path d="M 265 319 L 326 319 L 326 152 L 270 152" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" />
+        <polygon points="266,152 273,148 273,156" fill="#dc2626" />
+        <rect x="275" y="218" width="72" height="38" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+        <text x="311" y="234" font-size="10" font-weight="700" text-anchor="middle" fill="#b91c1c">아니오 (기각)</text>
+        <text x="311" y="248" font-size="9.8" text-anchor="middle" fill="#991b1b">가설 수정</text>
+
+        <!-- Right Column: Variable Control Structure -->
+        <rect x="372" y="44" width="368" height="360" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+        <text x="556" y="66" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">대조 실험과 변인 통제 구조</text>
+
+        <!-- Independent Variable Box -->
+        <rect x="390" y="80" width="332" height="122" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" />
+        <text x="556" y="99" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">독립 변인 (실험 결과에 영향을 줄 수 있는 모든 요인)</text>
+
+        <!-- Manipulated Variable -->
+        <rect x="402" y="110" width="148" height="80" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+        <text x="476" y="129" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">조작 변인 (단 1가지!)</text>
+        <text x="476" y="146" font-size="10.2" text-anchor="middle" fill="#334155">가설 검증을 위해</text>
+        <text x="476" y="161" font-size="10.2" text-anchor="middle" fill="#334155">의도적으로 다르게</text>
+        <text x="476" y="176" font-size="10.2" text-anchor="middle" fill="#334155">변화시키는 요인</text>
+
+        <!-- Controlled Variable -->
+        <rect x="562" y="110" width="148" height="80" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.8" />
+        <text x="636" y="129" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f766e">통제 변인 (나머지 전부)</text>
+        <text x="636" y="146" font-size="10.2" text-anchor="middle" fill="#334155">결과에 영향을 주지 않도록</text>
+        <text x="636" y="161" font-size="10.2" text-anchor="middle" fill="#334155">모든 집단에서 반드시</text>
+        <text x="636" y="176" font-size="10.2" text-anchor="middle" fill="#334155">동일하게 유지하는 요인</text>
+
+        <!-- Cause Arrow -->
+        <path d="M 476 202 L 476 232" stroke="#dc2626" stroke-width="2.4" />
+        <polygon points="476,236 471,228 481,228" fill="#dc2626" />
+        <text x="530" y="222" font-size="10.5" font-weight="700" fill="#b91c1c">인과 작용 (원인 → 결과)</text>
+
+        <!-- Dependent Variable Box -->
+        <rect x="390" y="236" width="332" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+        <text x="556" y="257" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">종속 변인 (측정되는 실험 결과)</text>
+        <text x="556" y="276" font-size="9.8" text-anchor="middle" fill="#78350f">조작 변인의 변화에 따라 측정되는 결과값 (예: 생존율, 발병 여부)</text>
+
+        <!-- Experimental vs Control Group Table inside SVG -->
+        <rect x="390" y="304" width="332" height="88" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.4" />
+        <line x1="390" y1="330" x2="722" y2="330" stroke="#cbd5e1" stroke-width="1.2" />
+        <line x1="390" y1="360" x2="722" y2="360" stroke="#cbd5e1" stroke-width="1.2" />
+        <line x1="482" y1="304" x2="482" y2="392" stroke="#cbd5e1" stroke-width="1.2" />
+        <line x1="602" y1="304" x2="602" y2="392" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="436" y="321" font-size="10.8" font-weight="700" text-anchor="middle" fill="#1e293b">집단 구분</text>
+        <text x="542" y="321" font-size="10.8" font-weight="700" text-anchor="middle" fill="#b91c1c">조작 변인 처치</text>
+        <text x="662" y="321" font-size="10.8" font-weight="700" text-anchor="middle" fill="#0f766e">통제 변인 조건</text>
+        <text x="436" y="349" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">실험군</text>
+        <text x="542" y="349" font-size="10.5" text-anchor="middle" fill="#b91c1c">처치함 (변화 부여)</text>
+        <text x="662" y="349" font-size="10.5" text-anchor="middle" fill="#0f766e">동일하게 유지</text>
+        <text x="436" y="379" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">대조군</text>
+        <text x="542" y="379" font-size="10.5" text-anchor="middle" fill="#475569">처치 안 함 (비교 기준)</text>
+        <text x="662" y="379" font-size="10.5" text-anchor="middle" fill="#0f766e">동일하게 유지</text>
+      </svg>
+      <div class="caption">연역적 탐구에서는 결과가 가설과 다를 때 실험을 억지로 맞추지 않고 가설 수정 단계로 되돌아가며, 실험군과 대조군 사이에 조작 변인 단 1가지만 차이를 둔다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>귀납적 탐구 방법 vs 연역적 탐구 방법 핵심 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 기준</th>
+          <th>귀납적 탐구 방법</th>
+          <th>연역적 탐구 방법</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>출발점 및 논리 방향</strong></td>
+          <td>개별적 관찰 사실의 축적 → 보편적 원리 도출 (특수 → 일반)</td>
+          <td>일반적 가설(잠정적 결론) 설정 → 개별 실험 결과로 검증 (일반 → 특수)</td>
+        </tr>
+        <tr>
+          <td><strong>가설 설정 여부</strong></td>
+          <td><strong>없음</strong></td>
+          <td><strong>필수</strong> (반증 가능해야 함)</td>
+        </tr>
+        <tr>
+          <td><strong>대조 실험·변인 통제</strong></td>
+          <td>수행하지 않음 (자연 상태 관찰·비교 중심)</td>
+          <td><strong>핵심 절차</strong> (실험군·대조군 설정, 단일 조작 변인)</td>
+        </tr>
+        <tr>
+          <td><strong>적합한 연구 대상</strong></td>
+          <td>실험 조작이 어렵거나 방대한 분류·진화·생태·해부 연구</td>
+          <td>특정 요인의 인과 관계(약효, 백신, 영양소, 호르몬 등) 규명</td>
+        </tr>
+        <tr>
+          <td><strong>대표 과학사 사례</strong></td>
+          <td>세포설(훅·슐라이덴·슈반), 다윈의 자연 선택설, 제인 구달의 침팬지 연구, DNA 구조 추론</td>
+          <td>파스퇴르의 탄저병 백신·생물 속생설, 플레밍의 페니실린, 에이크만의 각기병, 멘델의 유전 법칙</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>대조 실험과 변인 통제의 원리</h2>
+
+    <p>
+      연역적 탐구에서 실험 결과의 차이를 오직 가설 속 원인 덕분이라고 자신 있게 주장하려면, 반드시 <strong>대조 실험(Controlled Experiment)</strong>과 <strong>변인 통제(Control of Variables)</strong>가 완벽하게 설계되어야 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 설계 공식 · 변인의 분류와 좋은 실험의 4대 조건</strong>
+      <ul>
+        <li><strong>독립 변인(Independent Variable)</strong> = <strong>조작 변인(Manipulated Variable)</strong> + <strong>통제 변인(Controlled Variable)</strong>
+          <ul>
+            <li><strong>조작 변인</strong>: 가설을 검증하기 위해 실험자가 실험군과 대조군 사이에 <strong>의도적으로 다르게 설정하는 단 1가지 요인</strong>.</li>
+            <li><strong>통제 변인</strong>: 조작 변인 외에 실험 결과에 영향을 줄 수 있어 모든 집단에서 <strong>일정하게 유지해야 하는 나머지 모든 요인</strong>(온도, 빛, pH, 생물의 종·연령·성별·초기 건강 상태, 투여 용매량 등).</li>
+          </ul>
+        </li>
+        <li><strong>종속 변인(Dependent Variable)</strong>: 조작 변인의 변화에 따라 영향을 받아 <strong>결과로 측정·관찰되는 값</strong>.</li>
+        <li><strong>대조 실험의 2집단</strong>: <strong>실험군(Experimental Group)</strong>은 검증하려는 조작 변인을 인위적으로 처치한 집단이고, <strong>대조군(Control Group)</strong>은 조작 변인을 처치하지 않고 비교의 기준이 되는 집단이다.</li>
+        <li><strong>신뢰도 확보를 위한 통계·설계 원칙</strong>: ① <strong>충분한 표본 크기(\(n\))</strong>(개체 차에 의한 우연 오차 최소화), ② <strong>무작위 배정(Randomization)</strong>(선택 편향 차단), ③ <strong>반복 실험(Replication)</strong>(재현성 확인), ④ 의학 임상에서는 <strong>위약(Placebo) 대조군과 이중맹검(Double-blind)</strong>(심리적·관찰자 편향 차단).</li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>과학철학 심화 · 왜 과학적 가설은 '반증 가능성(Falsifiability)'을 가져야 하는가?</strong>
+      <p>
+        과학철학자 칼 포퍼(K. Popper)가 강조했듯, 과학적 가설은 <strong>"만약 실험 결과가 이렇게 나온다면 내 가설은 틀렸음을 인정하겠다"</strong>는 검증·반증 조건을 명확히 품고 있어야 합니다.
+        예를 들어 "보이지 않는 정령이 식물을 자라게 한다"는 어떤 실험으로도 반증할 수 없으므로 과학적 가설이 아닙니다.
+        또한 연역적 탐구에서 결과가 가설과 일치하더라도 과학자들은 "가설이 영원히 증명되었다"고 단언하기보다 <strong>"이 실험 조건에서 가설이 지지(채택)되었다"</strong>고 신중하게 표현하며, 만약 결과가 불일치하면 데이터를 조작하는 것이 아니라 <strong>가설을 기각하고 수정</strong>하여 새로운 탐구를 진행합니다.
+        한편, 의생명 실험에서는 대조군도 <strong>음성 대조군(Negative Control: 효과가 없어야 정상인 무처치·식염수 집단)</strong>과 <strong>양성 대조군(Positive Control: 이미 알려진 효과가 확실히 나타나야 실험 시스템이 정상임을 확인하는 집단)</strong>으로 나누어 실험 오류를 이중으로 차단합니다.
+      </p>
+    </div>
+
+    <h2>고전 명실험 정밀 분석: 파스퇴르·플레밍·에이크만</h2>
+
+    <h3>파스퇴르(L. Pasteur)의 탄저병 백신 실험 (1881, 푸이르포르 농장)</h3>
+    <p>
+      19세기 유럽에서는 가축이 탄저병으로 떼죽음을 당해 축산업이 큰 피해를 입었습니다.
+      파스퇴르는 독성을 약화시킨 탄저균(백신)을 미리 접종하면 탄저병을 예방할 수 있다는 가설을 세우고, 프랑스 푸이르포르(Pouilly-le-Fort) 농장에서 대중과 의사들이 지켜보는 가운데 완벽한 대조 실험을 공개 시연했습니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 390" width="760" height="390" role="img" aria-label="파스퇴르의 탄저병 백신 대조 실험 과정 및 결과 도해">
+        <rect x="0" y="0" width="760" height="390" rx="8" fill="#ffffff" />
+        <text x="380" y="26" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">파스퇴르의 탄저병 백신 대조 실험 (1881) — 변인 통제의 고전</text>
+
+        <!-- Hypothesis Banner -->
+        <rect x="24" y="42" width="712" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+        <text x="380" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">가설: 독성을 약화시킨 탄저병 백신을 미리 주사하면 양의 탄저병을 예방할 수 있을 것이다.</text>
+
+        <!-- Step 1: Initial Pool -->
+        <rect x="24" y="96" width="142" height="176" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+        <text x="95" y="118" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">건강한 양 50마리</text>
+        <text x="95" y="138" font-size="10.5" text-anchor="middle" fill="#475569">(동일 품종·건강 상태)</text>
+        <!-- Sheep icons simplified -->
+        <circle cx="66" cy="176" r="14" fill="#ffffff" stroke="#475569" stroke-width="1.6" />
+        <circle cx="95" cy="176" r="14" fill="#ffffff" stroke="#475569" stroke-width="1.6" />
+        <circle cx="124" cy="176" r="14" fill="#ffffff" stroke="#475569" stroke-width="1.6" />
+        <text x="95" y="180" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">50두</text>
+        <text x="95" y="218" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">무작위 2집단 분할</text>
+        <text x="95" y="236" font-size="10" text-anchor="middle" fill="#475569">사육 환경·먹이·</text>
+        <text x="95" y="252" font-size="10" text-anchor="middle" fill="#475569">독성균 양 동일 유지</text>
+
+        <!-- Split Arrows -->
+        <path d="M 166 156 L 194 156 L 194 134 L 214 134" fill="none" stroke="#2563eb" stroke-width="2" />
+        <polygon points="218,134 211,130 211,138" fill="#2563eb" />
+        <path d="M 166 212 L 194 212 L 194 234 L 214 234" fill="none" stroke="#64748b" stroke-width="2" />
+        <polygon points="218,234 211,230 211,238" fill="#64748b" />
+
+        <!-- Group A: Experimental -->
+        <rect x="218" y="96" width="176" height="78" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+        <text x="306" y="116" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">집단 A · 실험군 (25마리)</text>
+        <text x="306" y="137" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">탄저병 백신 접종 O</text>
+        <text x="306" y="156" font-size="10" text-anchor="middle" fill="#334155">(12일 간격 2회 약독화 백신 주사)</text>
+
+        <!-- Group B: Control -->
+        <rect x="218" y="194" width="176" height="78" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" />
+        <text x="306" y="214" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">집단 B · 대조군 (25마리)</text>
+        <text x="306" y="235" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">탄저병 백신 접종 X</text>
+        <text x="306" y="254" font-size="10" text-anchor="middle" fill="#475569">(백신 미처치 · 비교 기준 집단)</text>
+
+        <!-- Arrows to Challenge -->
+        <path d="M 394 135 L 420 135" stroke="#2563eb" stroke-width="2" />
+        <polygon points="424,135 417,131 417,139" fill="#2563eb" />
+        <path d="M 394 233 L 420 233" stroke="#64748b" stroke-width="2" />
+        <polygon points="424,233 417,229 417,237" fill="#64748b" />
+
+        <!-- Common Challenge Box -->
+        <rect x="424" y="96" width="128" height="176" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+        <text x="488" y="122" font-size="11.5" font-weight="700" text-anchor="middle" fill="#991b1b">동일 조건 처치</text>
+        <text x="488" y="140" font-size="10.2" text-anchor="middle" fill="#0f766e">(통제 변인)</text>
+        <line x1="440" y1="152" x2="536" y2="152" stroke="#fca5a5" stroke-width="1.2" />
+        <text x="488" y="176" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">두 집단 모두에</text>
+        <text x="488" y="196" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">치사량의 독성</text>
+        <text x="488" y="216" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">탄저균 주사</text>
+        <text x="488" y="248" font-size="10" text-anchor="middle" fill="#7f1d1d">(동일 시점·동일 용량)</text>
+
+        <!-- Arrows to Result -->
+        <path d="M 552 135 L 578 135" stroke="#15803d" stroke-width="2" />
+        <polygon points="582,135 575,131 575,139" fill="#15803d" />
+        <path d="M 552 233 L 578 233" stroke="#dc2626" stroke-width="2" />
+        <polygon points="582,233 575,229 575,237" fill="#dc2626" />
+
+        <!-- Results A -->
+        <rect x="582" y="96" width="154" height="78" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+        <text x="659" y="118" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">집단 A 결과</text>
+        <text x="659" y="140" font-size="12.5" font-weight="700" text-anchor="middle" fill="#15803d">25마리 모두 생존</text>
+        <text x="659" y="160" font-size="10.5" text-anchor="middle" fill="#166534">(생존율 100% · 건강)</text>
+
+        <!-- Results B -->
+        <rect x="582" y="194" width="154" height="78" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+        <text x="659" y="216" font-size="12" font-weight="700" text-anchor="middle" fill="#991b1b">집단 B 결과</text>
+        <text x="659" y="238" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b91c1c">25마리 모두 폐사</text>
+        <text x="659" y="258" font-size="10.5" text-anchor="middle" fill="#991b1b">(생존율 0% · 탄저병 발병)</text>
+
+        <!-- Bottom Variable Breakdown -->
+        <rect x="24" y="290" width="712" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+        <text x="42" y="313" font-size="11.5" font-weight="700" fill="#b91c1c">● 조작 변인:</text>
+        <text x="122" y="313" font-size="11.5" fill="#1e293b">탄저병 백신 접종 여부 (집단 A 접종 vs 집단 B 미접종)</text>
+        <text x="42" y="336" font-size="11.5" font-weight="700" fill="#0f766e">● 통제 변인:</text>
+        <text x="122" y="336" font-size="11.5" fill="#1e293b">양의 수(25마리씩)·건강 상태·사육 환경·독성 탄저균 주사 시기와 양</text>
+        <text x="42" y="359" font-size="11.5" font-weight="700" fill="#b45309">● 종속 변인:</text>
+        <text x="122" y="359" font-size="11.5" fill="#1e293b">독성 탄저균 주사 후 양의 탄저병 발병 여부 및 생존율 → 결론: 백신은 탄저병을 예방한다!</text>
+      </svg>
+      <div class="caption">파스퇴르의 탄저병 백신 실험: 충분한 표본(각 25마리)과 철저한 대조군 설정으로 '독성 탄저균이 실제로 치명적이었음'과 '백신의 예방 효과'를 동시에 입증했다.</div>
+    </div>
+
+    <h3>플레밍(A. Fleming)의 페니실린 발견 실험 (1928)</h3>
+    <ul>
+      <li><strong>관찰 및 문제 인식</strong>: 세균(포도상구균)을 배양하던 페트리 접시 중 푸른곰팡이(<em>Penicillium notatum</em>)가 오염된 주변만 세균이 자라지 않고 맑은 <strong>용균대(억제대)</strong>가 생긴 것을 발견했다. "왜 푸른곰팡이 주변에서는 세균이 증식하지 못할까?"</li>
+      <li><strong>가설 설정</strong>: "푸른곰팡이는 세균의 증식을 억제하는 물질을 생성할 것이다."</li>
+      <li><strong>탐구 설계 및 수행</strong>: 세균을 동일하게 배양한 여러 배지 중 <strong>실험군</strong>에는 푸른곰팡이 배양 여과액을 첨가하고, <strong>대조군</strong>에는 푸른곰팡이를 넣지 않은 동일한 배양액(또는 무처치)을 유지했다. (조작 변인: 푸른곰팡이 배양 여과액 첨가 여부 / 통제 변인: 세균의 종류·초기 양, 배지 성분, 배양 온도·시간 / 종속 변인: 세균의 증식 여부)</li>
+      <li><strong>자료 해석 및 결론</strong>: 대조군에서는 세균이 활발히 증식했으나, 실험군에서는 세균이 증식하지 못했다. → 가설 지지! 이후 플로리와 체인이 이 물질(<strong>페니실린</strong>)을 대량 정제하여 인류 최초의 항생제 시대를 열었다.</li>
+    </ul>
+
+    <h3>에이크만(C. Eijkman)의 각기병 탐구 실험 (1897)</h3>
+    <p>
+      네덜란드 의사 에이크만은 인도네시아 자바섬에서 각기병(말초 신경염·부종·심부전을 유발하는 질환)의 원인을 조사하던 중,
+      병원 마당의 닭들이 사람과 똑같은 각기병 증세를 보였다가 어느 날 갑자기 회복된 사건을 목격했습니다.
+      알고 보니 주방장이 바뀌면서 닭의 모이가 <strong>백미(도정한 쌀)에서 현미(도정하지 않은 쌀)로 바뀐 시점</strong>과 일치했습니다!
+    </p>
+    <ul>
+      <li><strong>가설 설정</strong>: "현미의 쌀겨(외피)에는 각기병을 예방·치료하는 물질이 들어 있을 것이다."</li>
+      <li><strong>탐구 설계 및 수행</strong>: 건강한 닭을 두 집단으로 나누어 동일한 사육 환경에서 <strong>집단 A(현미 급여)</strong>와 <strong>집단 B(백미 급여)</strong>를 기른 뒤, 백미를 먹고 각기병에 걸린 집단 B에게 다시 <strong>현미(또는 쌀겨 추출물)</strong>를 먹여 회복 여부를 관찰했다.</li>
+      <li><strong>자료 해석 및 결론</strong>: 백미를 먹은 닭은 각기병에 걸렸지만 현미를 먹은 닭은 건강했고, 각기병에 걸린 닭에게 현미를 주자 병이 나았다. → 결론: 현미에는 각기병을 예방·치료하는 물질이 들어 있다! (훗날 푼크가 이 물질을 <strong>바이타민 B<sub>1</sub>[티아민]</strong>으로 분리·명명했다.)</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>생명과학 3대 고전 연역적 탐구 실험 변인 완전 비교표</caption>
+      <thead>
+        <tr>
+          <th>실험명</th>
+          <th>핵심 가설</th>
+          <th>실험군 vs 대조군</th>
+          <th>조작 변인</th>
+          <th>주요 통제 변인</th>
+          <th>종속 변인</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>파스퇴르</strong><br>(탄저병 백신)</td>
+          <td>탄저병 백신이 탄저병을 예방할 것이다</td>
+          <td>실험군: 백신 접종 양 25마리<br>대조군: 미접종 양 25마리</td>
+          <td>탄저병 백신 접종 여부</td>
+          <td>양의 건강 상태·수·먹이·사육 환경, 독성 탄저균 주사량</td>
+          <td>탄저병 발병 여부 및 생존율</td>
+        </tr>
+        <tr>
+          <td><strong>플레밍</strong><br>(페니실린)</td>
+          <td>푸른곰팡이가 세균 증식 억제 물질을 만들 것이다</td>
+          <td>실험군: 곰팡이 여과액 첨가 배지<br>대조군: 곰팡이 여과액 미첨가 배지</td>
+          <td>푸른곰팡이(또는 배양 여과액) 첨가 여부</td>
+          <td>세균 종류·초기 접종량, 배지 성분, 배양 온도·pH·시간</td>
+          <td>세균의 증식 여부(군체 면적)</td>
+        </tr>
+        <tr>
+          <td><strong>에이크만</strong><br>(각기병)</td>
+          <td>현미(쌀겨)에 각기병 예방·치료 물질이 있을 것이다</td>
+          <td>실험군: 현미(또는 쌀겨) 급여 닭<br>대조군: 백미 급여 닭</td>
+          <td>모이의 종류(현미 vs 백미)</td>
+          <td>닭의 품종·건강 상태·마릿수, 사육 온도·물·급여량</td>
+          <td>각기병 발병 및 회복 여부</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>에이크만 실험의 깊은 포인트 · 관찰(귀납적 단서)과 실험(연역적 검증)의 연결 + 에이크만의 초기 가설 수정</strong>
+      <p>
+        흥미롭게도 에이크만은 처음에 <em>"백미 속에 각기병을 일으키는 독소가 있고, 쌀겨가 그 독소를 중화한다"</em>는 가설을 세웠습니다.
+        이후 동료 그리인스(G. Grijns)가 추가 검증을 수행하면서 백미의 독소가 아니라 <strong>쌀겨 속 필수 미량 영양소(바이타민 B<sub>1</sub>)의 '결핍'</strong>이 원인임이 밝혀져 기존 가설이 수정되었습니다.
+        이처럼 실제 과학사는 한 번의 실험으로 끝나는 것이 아니라, <strong>관찰 → 가설 설정 → 대조 실험 → 가설 수정·정교화</strong>가 나선형으로 발전하는 과정입니다!
+      </p>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 · 연역적 탐구 설계 오류 찾기 및 변인 분석 (수능·내신 고난도형)</strong>
+      <p>
+        어떤 학생이 <strong>"효모는 포도당보다 설탕을 분해할 때 단위 시간당 이산화탄소(CO<sub>2</sub>)를 더 많이 발생시킬 것이다"</strong>라는 가설을 검증하기 위해 다음과 같이 맹관부 발효관 실험을 설계하였다.
+      </p>
+      <ul>
+        <li>발효관 A: 5% 포도당 수용액 \(20\,\text{mL}\) + 효모액 \(10\,\text{mL}\), \(25\,^\circ\text{C}\) 항온 수조</li>
+        <li>발효관 B: 10% 설탕 수용액 \(20\,\text{mL}\) + 효모액 \(10\,\text{mL}\), \(35\,^\circ\text{C}\) 항온 수조</li>
+        <li>발효관 C: 증류수 \(20\,\text{mL}\) + 효모액 \(10\,\text{mL}\), \(35\,^\circ\text{C}\) 항온 수조</li>
+      </ul>
+      <p><strong>[단계별 분석 및 처방]</strong></p>
+      <ol>
+        <li><strong>이 실험 설계의 치명적 오류(변인 통제 실패) 찾기</strong>:
+          <ul>
+            <li>조작 변인은 <strong>당의 종류(포도당 vs 설탕)</strong> 단 1가지여야 한다.</li>
+            <li>그러나 발효관 A와 B 사이에 ① <strong>당의 농도(5% vs 10%)</strong>와 ② <strong>배양 온도(\(25\,^\circ\text{C}\) vs \(35\,^\circ\text{C}\))</strong>까지 동시에 달라져 있다!</li>
+            <li>따라서 B에서 CO<sub>2</sub>가 더 많이 발생하더라도, 그것이 설탕 때문인지, 농도가 2배 높아서인지, 온도가 효소 최적 온도에 가까워져서인지 판별할 수 없다(타당도 0!).</li>
+          </ul>
+        </li>
+        <li><strong>올바른 수정 설계</strong>:
+          <ul>
+            <li>세 발효관의 <strong>온도를 모두 \(35\,^\circ\text{C}\)로 통일</strong>하고, 당 용액의 <strong>농도를 모두 5%(동일 몰 농도 조건이 가장 이상적!)</strong>로 통일한다.</li>
+            <li>발효관 C(증류수 + 효모액)는 <strong>음성 대조군</strong>으로서, "당이 없을 때는 효모액 자체에서 CO<sub>2</sub>가 거의 발생하지 않음"을 확인하는 기준이 된다.</li>
+          </ul>
+        </li>
+        <li><strong>변인 정리</strong>: 조작 변인 = <strong>첨가한 당의 종류(포도당, 설탕, 증류수)</strong> / 통제 변인 = <strong>온도, 용액의 농도·부피, 효모액의 농도·부피, 측정 시간</strong> / 종속 변인 = <strong>단위 시간당 맹관부에 모인 CO<sub>2</sub> 기체의 부피</strong>.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 귀납 vs 연역 탐구 구분, 대조 실험·변인 통제 및 3대 고전 실험 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "감기에 걸린 친구 10명에게 따뜻한 레몬차를 먹였더니 5일 뒤에 모두 나았다. '레몬차가 감기를 치료한다'고 결론 내릴 수 있을까? 무엇이 빠졌을까?" ② "파스퇴르가 백신을 맞힌 양 25마리에게 독성 탄저균을 주사해 모두 살았다고 발표했을 때, 만약 백신을 안 맞힌 대조군 25마리가 없었다면 반대파 학자들은 어떤 반론을 제기했을까?" ③ "다윈의 진화론은 왜 실험실에서 대조군을 세우지 않았는데도 위대한 과학 탐구로 인정받을까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"실험군에는 조작 변인을 두고, 대조군에는 통제 변인을 둔다"</em> → <strong>변인 통제 부동의 1위 오개념!</strong> <strong>처방</strong>: <strong>통제 변인은 실험군과 대조군 양쪽 모두에 똑같이 유지하는 조건</strong>이고, <strong>조작 변인은 실험군과 대조군 사이에 '다르게' 설정하는 바로 그 1가지 차이</strong>임을 표로 못 박는다! ② <em>"독립 변인 = 조작 변인이다"</em> → <strong>독립 변인 ⊃ {조작 변인, 통제 변인}</strong>이다! 즉 통제 변인도 엄연히 독립 변인에 포함되므로 "조작 변인과 통제 변인은 모두 독립 변인에 속한다(O)" 선지에 실수하지 않게 지도한다. ③ <em>"에이크만 실험에서 실험군이 백미인가 현미인가?"</em> → <strong>주의!</strong> 가설을 어떻게 진술하느냐에 따라 실험군/대조군 명칭이 달라질 수 있으므로, 교과서 표준 가설("현미에 각기병 예방·치료 물질이 있을 것이다")에 따라 <strong>현미(또는 쌀겨) 처리 집단 = 실험군, 백미 집단 = 대조군</strong>으로 정리하되, <em>"두 집단은 서로 비교 기준이 되며 핵심은 조작 변인(모이의 종류)이 1가지라는 점"</em>을 강조한다. ④ <em>"결과가 가설과 다르면 실험이 실패한 것이므로 탐구가 끝난다"</em> → <strong>가설 수정(기각 → 재설정)</strong>은 실패가 아니라 연역적 탐구에서 진실에 다가가는 핵심 동력임을 강조한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 도입의 <strong>'레몬차 감기약 사기극'</strong> 활동이 극적이다! "레몬차만 먹인 10명이 5일 만에 나았다"에 대해 학생들에게 맹점을 찾게 하면 스스로 <em>"안 먹은 사람(대조군)도 5일 지나면 자연 치유되잖아요!"</em>, <em>"10명 중 누가 더 심한 감기였는지 모르잖아요(통제 변인)!"</em>를 외치게 된다. 이어서 파스퇴르 실험에서 대조군이 없었다면 <em>"독성 탄저균이 원래 약해서 안 죽은 거 아니냐?"</em>는 반박을 못 막았음을 짚어 주면 대조군의 존재 이유가 평생 각인된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중학교 <em>과학 탐구 실험</em>의 변인 개념을 엄밀한 연역·귀납 프레임으로 정식화하며, 고등학교 전 과목 세특 실험 보고서, 수능 생명과학 자료 해석(약물 처리군 vs 미처리군, 돌연변이주 vs 야생형), 대학 생물통계학 및 임상시험 설계로 곧바로 이어진다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수능 최빈출 4대 문항: ① <strong>탐구 단계 (가)~(마)를 무작위로 섞어 놓고 순서 배열 + 특정 단계(가설 설정·탐구 설계·결론 도출) 명칭 매칭</strong>, ② <strong>파스퇴르·플레밍·에이크만 실험 중 조작/통제/종속 변인 판별</strong>(특히 파스퇴르 실험에서 '독성 탄저균 주사'는 양쪽 모두에 하므로 <strong>통제 변인</strong>인데 조작 변인으로 착각하는 오답률 매우 높음!), ③ <strong>"귀납적 탐구에서도 가설을 설정한다(X)"</strong>, ④ <strong>실험 설계 표(A~D 시험관)를 보고 가설 검증을 위해 짝지어야 할 두 시험관 고르기</strong>(나머지 조건은 모두 같고 검증하려는 조건 1개만 다른 쌍 선택!).</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 생명과학의 통합적 특성과 인류 생활 -->
+    <!-- ===================================================================== -->
+    <h1>생명과학의 통합적 특성과 인류 생활</h1>
+
+    <p>
+      현대 생명과학은 더 이상 현미경과 해부 도구에만 머무르지 않습니다.
+      생명 현상은 분자의 화학 결합과 물리적 힘, 정보의 저장·연산, 생태계의 복잡한 네트워크가 중첩된 시스템이기 때문에,
+      <strong>물리학·화학·공학·정보학·수학·의학·인문사회학</strong>과 긴밀하게 융합하는 <strong>통합적 특성</strong>을 지닙니다.
+      이러한 학문 간 융합은 인류의 오랜 숙제인 감염성·비감염성 질병 극복, 식량 안보, 기후·환경 위기 해결의 핵심 동력이 되고 있습니다.
+    </p>
+
+    <h2>생명과학과 타 학문의 융합</h2>
+
+    <div class="img-box">
+      <svg viewBox="0 0 760 410" width="760" height="410" role="img" aria-label="생명과학을 중심으로 물리학·화학·공학·정보학·의학 및 사회윤리가 융합된 네트워크 도식">
+        <rect x="0" y="0" width="760" height="410" rx="8" fill="#ffffff" />
+        <text x="380" y="26" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">생명과학의 통합적 특성: 5대 인접 학문과의 융합 네트워크</text>
+
+        <!-- Cross-links (dashed outer web) -->
+        <polygon points="380,96 615,176 550,342 210,342 145,176" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,4" />
+
+        <!-- Spokes from center (380, 224) to 5 satellite nodes -->
+        <line x1="380" y1="224" x2="380" y2="112" stroke="#2563eb" stroke-width="2.4" />
+        <line x1="380" y1="224" x2="590" y2="176" stroke="#16a34a" stroke-width="2.4" />
+        <line x1="380" y1="224" x2="532" y2="328" stroke="#9333ea" stroke-width="2.4" />
+        <line x1="380" y1="224" x2="228" y2="328" stroke="#ea580c" stroke-width="2.4" />
+        <line x1="380" y1="224" x2="170" y2="176" stroke="#0891b2" stroke-width="2.4" />
+
+        <!-- Center Hub -->
+        <ellipse cx="380" cy="224" rx="88" ry="44" fill="#1e3a8a" stroke="#1e40af" stroke-width="2.5" />
+        <text x="380" y="218" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">생명과학</text>
+        <text x="380" y="236" font-size="10.2" text-anchor="middle" fill="#dbeafe">분자·세포·개체·생태계</text>
+
+        <!-- Node 1: Top - 정보학·수학·AI -->
+        <rect x="225" y="42" width="310" height="72" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+        <text x="380" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="#1e40af">정보학 · 수학 · AI → 생물정보학</text>
+        <text x="380" y="80" font-size="10.2" text-anchor="middle" fill="#334155">유전체 빅데이터(NGS) 분석 · AlphaFold 단백질 구조 예측</text>
+        <text x="380" y="96" font-size="10.2" text-anchor="middle" fill="#475569">감염병 확산 수리 모델(SIR, R₀) · AI 신약 후보 물질 탐색</text>
+
+        <!-- Node 2: Top Right - 화학 -->
+        <rect x="528" y="132" width="214" height="86" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" />
+        <text x="635" y="153" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">화학 → 생화학 · 의약화학</text>
+        <text x="635" y="172" font-size="10.3" text-anchor="middle" fill="#334155">효소 촉매 반응 · 대사 경로 규명</text>
+        <text x="635" y="188" font-size="10.3" text-anchor="middle" fill="#334155">바이오의약품(항체·단백질 치료제)</text>
+        <text x="635" y="204" font-size="10.3" text-anchor="middle" fill="#475569">지질나노입자(LNP) 약물 전달체</text>
+
+        <!-- Node 3: Bottom Right - 공학·재료 -->
+        <rect x="444" y="302" width="286" height="88" rx="9" fill="#faf5ff" stroke="#9333ea" stroke-width="1.8" />
+        <text x="587" y="323" font-size="12" font-weight="700" text-anchor="middle" fill="#6b21a8">공학 · 재료 → 의공학 · 생체모방공학</text>
+        <text x="587" y="342" font-size="10.3" text-anchor="middle" fill="#334155">인공 장기·3D 바이오프린팅·웨어러블 바이오센서</text>
+        <text x="587" y="358" font-size="10.3" text-anchor="middle" fill="#334155">생체모방: 도꼬마리→벨크로, 연잎→초발수 코팅</text>
+        <text x="587" y="374" font-size="10.3" text-anchor="middle" fill="#475569">뇌-컴퓨터 인터페이스(BCI) · 의수·의족 제어</text>
+
+        <!-- Node 4: Bottom Left - 의학·뇌과학·인문사회 -->
+        <rect x="30" y="302" width="286" height="88" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+        <text x="173" y="323" font-size="12" font-weight="700" text-anchor="middle" fill="#9a3412">의학 · 신경 · 인문사회 → 뇌과학·윤리</text>
+        <text x="173" y="342" font-size="10.3" text-anchor="middle" fill="#334155">뇌과학(fMRI·신경망·알츠하이머·우울증 기전)</text>
+        <text x="173" y="358" font-size="10.3" text-anchor="middle" fill="#334155">공중보건·역학·정밀의료·유전 상담</text>
+        <text x="173" y="374" font-size="10.3" text-anchor="middle" fill="#475569">생명윤리학·법학(유전자 편집·개인 유전정보 보호)</text>
+
+        <!-- Node 5: Top Left - 물리학 -->
+        <rect x="18" y="132" width="214" height="86" rx="9" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" />
+        <text x="125" y="153" font-size="12" font-weight="700" text-anchor="middle" fill="#155e75">물리학 → 생물물리학</text>
+        <text x="125" y="172" font-size="10.3" text-anchor="middle" fill="#334155">전자현미경(Cryo-EM)·X선 회절</text>
+        <text x="125" y="188" font-size="10.3" text-anchor="middle" fill="#334155">MRI·CT·PET 의료 영상 진단</text>
+        <text x="125" y="204" font-size="10.3" text-anchor="middle" fill="#475569">신경세포 활동전위·방사선 암 치료</text>
+      </svg>
+      <div class="caption">생명과학은 물리·화학·공학·정보학·의학·윤리학과 양방향으로 융합하여 생물정보학, 뇌과학, 바이오의약품, 의료 영상, 생체모방 기술을 창출한다.</div>
+    </div>
+
+    <ul>
+      <li><strong>생명과학 + 물리학 (생물물리학·의료 영상)</strong>: X선 회절로 DNA 이중 나선 구조를 규명했고, 극저온 전자현미경(Cryo-EM)으로 단백질·바이러스 구조를 원자 수준에서 촬영한다. 또한 자기공명영상(MRI), 컴퓨터단층촬영(CT), 양전자방출단층촬영(PET), 광유전학(Optogenetics)은 물리학 원리를 인체 진단과 뇌 연구에 접목한 성과다.</li>
+      <li><strong>생명과학 + 화학 (생화학·바이오의약품)</strong>: 세포 내 물질대사와 효소 촉매 메커니즘을 화학 반응으로 규명하고, 기존의 합성의약품(저분자 화합물)을 넘어 생물체에서 유래하거나 유전자 재조합으로 생산하는 <strong>바이오의약품</strong>(재조합 인슐린, 단클론항체 항암제, 면역관문억제제, mRNA 백신)을 개발한다.</li>
+      <li><strong>생명과학 + 공학 (의공학·생체모방공학)</strong>: 인공 심장판막, 인공 와우, 연속 혈당 측정 바이오센서, 3D 바이오프린팅 조직 공학을 개발하며, 자연 생물의 적응 구조를 공학 설계에 응용하는 <strong>생체모방공학(Biomimetics)</strong>(도꼬마리 열매→벨크로, 연잎 표면 나노 돌기→초발수 유리, 물총새 부리→고속열차 선두부, 상어 피부 비늘→저항 감소 수영복)도 활발하다.</li>
+      <li><strong>생명과학 + 정보학·수학 (생물정보학·뇌과학)</strong>: <strong>생물정보학(Bioinformatics)</strong>은 차세대 염기서열 분석(NGS)으로 얻은 수십억 쌍의 DNA 데이터와 단백질 3차원 접힘 구조(예: AlphaFold)를 컴퓨터 알고리즘과 인공지능으로 해독한다. <strong>뇌과학(Neuroscience)</strong>은 뉴런의 전기·화학적 신호 전달을 분석해 치매·파킨슨병을 치료하고 뇌-컴퓨터 인터페이스(BCI)와 인공신경망(딥러닝) 발전에 영감을 준다.</li>
+    </ul>
+
+    <h2>감염성 질병과 비감염성 질병의 구분과 예방</h2>
+
+    <p>
+      인류가 겪는 질병은 크게 <strong>병원체(Pathogen)가 체내에 침입·증식하여 다른 사람에게 전파될 수 있는 감염성 질병</strong>과,
+      <strong>병원체 없이 유전적 요인·생활 습관·환경 요인·대사 이상으로 발생하여 전염되지 않는 비감염성 질병</strong>으로 구분됩니다.
+      원인이 전혀 다르므로 치료와 예방 전략도 근본적으로 다릅니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>감염성 질병 vs 비감염성 질병(대사성·유전성·만성) 핵심 비교표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>세부 유형 / 병원체</th>
+          <th>발병 원인 및 특징</th>
+          <th>대표 질병 사례</th>
+          <th>핵심 치료 및 예방 전략</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="5"><strong>감염성 질병</strong><br>(병원체 O,<br>전염 가능)</td>
+          <td><strong>세균</strong> (단세포 원핵생물)</td>
+          <td>체내 조직 파괴 또는 독소 분비로 발병</td>
+          <td>결핵, 폐렴(폐렴구균), 콜레라, 파상풍, 탄저병, 식중독(살모넬라)</td>
+          <td><strong>항생제</strong> 치료, 백신(BCG·파상풍), 개인위생·살균</td>
+        </tr>
+        <tr>
+          <td><strong>바이러스</strong> (비세포성)</td>
+          <td>숙주 세포 침입·증식 과정에서 세포 파괴</td>
+          <td>감기, 독감(인플루엔자), 코로나19, 홍역, B형 간염, 에이즈(HIV)</td>
+          <td><strong>항바이러스제</strong> 치료(항생제 X), <strong>백신</strong> 예방, 마스크·격리</td>
+        </tr>
+        <tr>
+          <td><strong>원생생물</strong> (단세포 진핵생물)</td>
+          <td>주로 곤충(모기 등) 매개체나 오염된 물로 전파</td>
+          <td>말라리아(얼룩날개모기 매개), 수면병(체체파리), 아메바성 이질</td>
+          <td>항원충제 치료, 매개 곤충 방제·모기장·위생 관리</td>
+        </tr>
+        <tr>
+          <td><strong>곰팡이(진균)</strong> (진핵생물)</td>
+          <td>포자 번식, 피부·점막·호흡기 감염</td>
+          <td>무좀, 만성 피부 진균증, 칸디다증</td>
+          <td><strong>항진균제</strong> 치료, 통풍·청결 유지</td>
+        </tr>
+        <tr>
+          <td><strong>변형 프라이온</strong> (감염성 단백질)</td>
+          <td>핵산 없는 비정상 접힘 단백질이 정상 단백질을 변형시켜 뇌 조직 스펀지화</td>
+          <td>광우병(소 해면상뇌증), 크로이츠펠트-야코프병(CJD)</td>
+          <td>근본 치료제 부재 → 오염 위험 부위 섭취 차단·방역</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>비감염성 질병</strong><br>(병원체 X,<br>전염 불가)</td>
+          <td><strong>대사성 질환</strong></td>
+          <td>물질대사·항상성 조절 이상, 고열량 식단·운동 부족 등 생활 습관 영향</td>
+          <td>당뇨병(제2형), 고혈압, 고지혈증(이상지질혈증), 비만, 동맥경화, 통풍</td>
+          <td>균형 잡힌 식이·규칙적 운동·정기 검진, 혈당·혈압 조절 약물</td>
+        </tr>
+        <tr>
+          <td><strong>유전성 질환</strong></td>
+          <td>DNA 염기 서열(유전자) 또는 염색체 수·구조 이상</td>
+          <td>낫 모양 적혈구 빈혈증, 페닐케톤뇨증, 혈우병, 다운 증후군, 헌팅턴 무도병</td>
+          <td>유전 상담·조기 선별 검사·식이 조절·효소 대체·<strong>유전자 치료</strong></td>
+        </tr>
+        <tr>
+          <td><strong>자가면역·퇴행성·암</strong></td>
+          <td>면역계 자기 공격, 세포 노화, 세포 주기 조절 유전자 돌연변이 축적</td>
+          <td>제1형 당뇨병, 류머티즘 관절염, 알츠하이머병, 각종 악성 종양(암)</td>
+          <td>면역조절제, 표적항암제·면역항암제, 금연·발암물질 회피·조기 검진</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>역학(Epidemiology) 기초 정량 모델 · 기초감염재생산수(\(R_0\))와 집단면역 임계치(\(p_c\))</strong>
+      <p>
+        감염성 질병이 인구 집단 내에서 유행할지 소멸할지를 수학적으로 판단하는 핵심 지표가 <strong>기초감염재생산수(\(R_0\), Basic Reproduction Number)</strong>입니다.
+        \(R_0\)는 면역력이 없는 완전 감수성 집단에서 감염자 1명이 감염 기간 동안 평균적으로 전염시키는 2차 감염자 수입니다.
+      </p>
+      <ul>
+        <li><strong>유행 판정 조건</strong>: \(R_0 &gt; 1\)이면 감염자 수가 기하급수적으로 증가하여 <strong>유행(Epidemic)</strong>이 발생하고, 유효감염재생산수 \(R_e = R_0 (1 - p) &lt; 1\)이 되면 유행이 꺾여 소멸한다(여기서 \(p\)는 백신 접종 등으로 면역을 획득한 인구 비율).</li>
+        <li><strong>집단면역 임계 비율(\(p_c\), Herd Immunity Threshold)</strong>: \(R_0(1 - p_c) = 1\)을 \(p_c\)에 대해 풀면 다음과 같다.
+          $$ p_c = 1 - \frac{1}{R_0} $$
+          즉, \(R_0\)가 큰 감염병(예: 홍역 \(R_0 \approx 12 \sim 18\))일수록 사회 전체의 유행을 차단하기 위해 훨씬 높은 백신 접종률이 필요하다!
+        </li>
+      </ul>
+    </div>
+
+    <h2>인류 건강·식량·환경 문제 해결과 생명과학</h2>
+    <ul>
+      <li><strong>인류 건강 증진</strong>: 백신과 항생제, 상하수도 위생 개선은 20세기 인류의 평균 수명을 2배 이상 연장시켰다. 오늘날에는 감염병 조기 진단(PCR·신속항원검사), 맞춤형 항암 치료, 장기 이식 면역억제제 개발로 삶의 질을 높이고 있다.</li>
+      <li><strong>식량 문제 해결</strong>: 분자육종과 유전자 편집을 통해 가뭄·염해·병충해에 강하고 영양 성분이 강화된 작물(예: 베타카로틴 강화 황금쌀), 배양육과 대체 단백질, 미생물 발효 기술을 발전시켜 세계 인구 증가와 기후 변화에 따른 식량 위기에 대응한다.</li>
+      <li><strong>환경·에너지 문제 해결</strong>: 플라스틱 분해 효소(PETase)와 기름 분해 세균을 이용한 <strong>생물학적 환경 정화(Bioremediation)</strong>, 미세조류·바이오매스 기반 바이오연료 생산, 멸종 위기종 유전자 은행(종자·세포 동결 보존)을 통해 생물 다양성을 보전한다.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>대표 예제 · 감염병 역학(\(R_0\)) 정량 계산 및 병원체·질병 유형 판별</strong>
+      <p>
+        어떤 신종 바이러스 감염병 X의 기초감염재생산수 \(R_0 = 4\)이고, 세균성 감염병 Y의 \(R_0 = 2.5\)이다. 다음 물음에 답하시오. (단, 백신 예방 효과는 \(100\%\)로 가정한다.)
+      </p>
+      <ol>
+        <li><strong>감염병 X의 집단면역 달성 최소 면역 비율(\(p_c\)) 구하기</strong>:
+          $$ p_c = 1 - \frac{1}{R_0} = 1 - \frac{1}{4} = 0.75 \quad (75\%) $$
+          따라서 전체 인구의 <strong>\(75\%\) 이상</strong>이 면역을 획득해야 유효감염재생산수 \(R_e &lt; 1\)이 되어 대규모 유행을 억제할 수 있다.
+        </li>
+        <li><strong>감염병 Y와 비교 및 치료제 판별</strong>:
+          <ul>
+            <li>감염병 Y의 집단면역 임계 비율은 \(p_c = 1 - \frac{1}{2.5} = 1 - 0.4 = 0.60\) (\(60\%\))으로 X보다 낮다.</li>
+            <li>감염병 X는 <strong>바이러스</strong>가 원인이므로 세균 세포벽을 파괴하는 <strong>항생제는 효과가 없으며</strong>, 항바이러스제 투여와 백신 접종이 핵심이다.</li>
+            <li>감염병 Y는 <strong>세균</strong>이 원인이므로 <strong>항생제</strong>로 치료할 수 있으나, 임의로 복용을 중단하면 항생제 내성 세균이 살아남아 자연 선택(진화)으로 내성균 집단이 확산될 수 있다.</li>
+          </ul>
+        </li>
+        <li><strong>비감염성 질환과의 대조</strong>: 제2형 당뇨병이나 고혈압은 병원체가 없으므로 \(R_0\) 개념이 적용되지 않고 사람 간에 전염되지 않으며, 식습관 개선·운동·혈당/혈압 조절 약물로 관리한다.</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 생명과학의 통합적 특성과 감염성 vs 비감염성 질병·역학(\(R_0\)) 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "MRI 기계는 물리학자가 만들었고, 신약 분자는 화학자가 합성하며, 유전체 데이터는 컴퓨터공학자가 분석한다. 그렇다면 21세기 생명과학자가 꼭 알아야 할 역량은 무엇일까?" ② "우리 반에 독감 환자가 1명 왔을 때와, 당뇨병 환자가 1명 왔을 때 보건실에서 취하는 대응이 완전히 다른 이유는 무엇일까?" ③ "홍역은 왜 접종률이 \(95\%\)를 넘어야 안심할 수 있는데, 계절 독감은 \(60\%\) 안팎에서도 유행이 꺾일까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"유전병(예: 혈우병)도 부모에게서 자식에게 '옮겨지므로' 감염성 질병이다"</em> → <strong>단골 언어 함정!</strong> <strong>처방</strong>: 유전병은 <strong>외부 병원체의 침입이 아니라 생식세포를 통한 DNA 유전 정보의 전달</strong>이므로 <strong>비감염성 질병</strong>이다! 반면 임신 중 산모의 HIV나 B형 간염 바이러스가 태아에게 넘어가는 '수직 감염'은 병원체가 이동했으므로 감염성 질병임을 명쾌하게 대조한다. ② <em>"말라리아는 모기가 일으키는 바이러스 병이다"</em> → 모기는 병원체를 나르는 <strong>매개체(Vector)</strong>일 뿐이며, 말라리아의 진짜 병원체는 진핵 단세포 생물인 <strong>원생생물(말라리아 원충)</strong>이다! ③ <em>"프라이온(광우병)도 바이러스의 일종이다"</em> → 바이러스는 <strong>핵산 + 단백질</strong>이지만, 프라이온은 <strong>핵산이 전혀 없는 변형 단백질 입자</strong>라는 결정적 차이를 표로 강조한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>[병원체 5형제 크기·구성 비교 줄 세우기]</strong>를 판서한다: <code>변형 프라이온(단백질만) &lt; 바이러스(핵산+단백질, 비세포) &lt; 세균(원핵세포) &lt; 원생생물·곰팡이(진핵세포)</code>. 그리고 학생들에게 직접 <strong>모둠별 '융합 진로 맵'</strong>을 그리게 하여, 물리·화학·정보·공학 중 자신이 관심 있는 진로와 생명과학이 만나는 교집합 주제를 1가지씩 발표시키면 2022 개정 교육과정의 진로·융합 취지와 세특 연계가 극대화된다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중학교 <em>기초 생물 분류(세균·원생생물·균류)</em>와 1단원의 <em>바이러스 vs 세균</em>을 질병 맥락으로 확장하며, 후속 단원 <em>항상성과 몸의 조절(인체 방어 작용·항원 항체 반응·백신의 면역 기억)</em>과 <em>물질대사와 대사성 질환</em>의 완벽한 사전 포석이 된다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수능 평가에서 <strong>① 병원체 5종(세균·바이러스·원생생물·곰팡이·프라이온)의 '세포 구조 유무 · 핵산 유무 · 항생제 효과 유무' O/X 매트릭스</strong>, <strong>② 감염성 vs 비감염성 질병 분류(특히 제1형 당뇨병·암·혈우병 = 비감염성 vs 결핵·무좀·말라리아·독감 = 감염성)</strong>, <strong>③ 생체모방공학 및 생물정보학 융합 사례 매칭</strong>이 최빈출이다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 생명공학 기술의 발전과 생명 윤리 -->
+    <!-- ===================================================================== -->
+    <h1>생명공학 기술의 발전과 생명 윤리</h1>
+
+    <p>
+      20세기 중반 DNA 이중 나선 구조와 유전 암호의 해독 이후, 인류는 생명을 단순히 관찰하는 단계를 넘어
+      <strong>유전자를 자르고 붙이고 편집하며, 세포를 역분화시키고, mRNA로 면역 체계를 직접 설계하는 생명공학(Biotechnology) 시대</strong>에 진입했습니다.
+      눈부신 의료·산업적 가능성과 함께 인간 존엄성, 안전성, 공정성에 대한 깊은 <strong>생명 윤리(Bioethics)</strong>적 성찰과 사회적 합의가 필수적입니다.
+    </p>
+
+    <h2>핵심 생명공학 기술의 원리와 응용</h2>
+
+    <h3>유전자 재조합 기술 (Recombinant DNA Technology)과 유전자 가위(CRISPR-Cas9)</h3>
+    <p>
+      <strong>유전자 재조합 기술</strong>은 지구상 모든 생물이 동일한 유전 암호(코돈) 체계를 공유한다는 <strong>유전 부호의 보편성</strong>에 바탕을 두고,
+      서로 다른 생물의 DNA를 절단하고 연결해 원하는 형질이나 단백질을 대량 생산하는 기술입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>핵심 공정 흐름 · 유전자 재조합 인슐린 대량 생산 4단계</strong>
+      $$ \text{① 목적 유전자·플라스미드 절단(제한 효소)} \longrightarrow \text{② 재조합 DNA 합성(DNA 연결 효소)} \longrightarrow \text{③ 숙주 세포(대장균) 형질 전환} \longrightarrow \text{④ 선별·대량 배양 및 인슐린 정제} $$
+      <ul>
+        <li><strong>제한 효소(Restriction Enzyme)</strong>: DNA의 특정 염기 서열을 인식하여 절단하는 '분자 가위'. 목적 유전자(예: 사람 인슐린 유전자)와 운반체(예: 세균의 원형 DNA인 <strong>플라스미드</strong>)를 <strong>동일한 제한 효소</strong>로 잘라야 상보적인 점착 말단이 맞물린다!</li>
+        <li><strong>DNA 연결 효소(DNA Ligase)</strong>: 절단된 목적 유전자와 플라스미드의 당-인산 골격을 공유 결합으로 이어 <strong>재조합 DNA</strong>를 완성하는 '분자 풀'.</li>
+        <li><strong>형질 전환 및 대량 생산</strong>: 재조합 DNA를 대장균에 도입(형질 전환)하여 선별 배양하면, 대장균의 리보솜이 사람 인슐린 단백질을 값싸고 안전하게 대량 생산한다(과거 돼지·소 췌장 추출 인슐린의 면역 거부 반응과 공급 부족을 단번에 해결!).</li>
+        <li><strong>3세대 유전자 가위(CRISPR-Cas9)로의 도약</strong>: 가이드 RNA(gRNA)가 표적 DNA 염기 서열 \(20\,\text{nt}\)를 정밀하게 안내하면 Cas9 단백질이 정확히 그 지점을 절단하여 유전자를 교정한다. 기존 기술보다 제작이 간편하고 정밀도가 월등히 높아 유전병 치료제(예: 세계 최초 승인 CRISPR 치료제 카스게비[Casgevy], 낫 모양 적혈구 빈혈증 치료)와 정밀 육종에 혁신을 일으키고 있다.</li>
+      </ul>
+    </div>
+
+    <h3>줄기세포(Stem Cell) 기술</h3>
+    <p>
+      <strong>줄기세포</strong>는 스스로 복제하여 수를 유지하는 <strong>자가 재생 능력(Self-renewal)</strong>과,
+      특정 조건에서 신경·근육·심장·혈액 등 다양한 체세포로 전환될 수 있는 <strong>분화 능력(Differentiation Potency)</strong>을 지닌 미분화 세포입니다.
+      손상된 장기나 퇴행성 신경 조직을 재생하는 <strong>재생 의학</strong>의 핵심 열쇠입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>줄기세포 3종(배아·성체·유도만능줄기세포) 정밀 비교표</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>배아줄기세포 (ESC)</th>
+          <th>성체줄기세포 (ASC)</th>
+          <th>유도만능줄기세포 (iPSC)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>유래 (획득원)</strong></td>
+          <td>초기 배아(포배)의 내부 세포 덩어리</td>
+          <td>골수(조혈모세포), 제대혈, 지방·피부 등 성체 조직</td>
+          <td>환자 본인의 분화된 체세포(피부·혈액)에 특정 역분화 유전자(야마나카 인자) 도입</td>
+        </tr>
+        <tr>
+          <td><strong>분화 능력</strong></td>
+          <td><strong>만능성(Pluripotency)</strong>: 인체의 거의 모든 조직 세포로 분화 가능</td>
+          <td><strong>다능성(Multipotency)</strong>: 특정 계통의 제한된 세포로만 분화</td>
+          <td><strong>만능성(Pluripotency)</strong>: 배아줄기세포와 유사하게 거의 모든 세포로 분화</td>
+        </tr>
+        <tr>
+          <td><strong>면역 거부 반응</strong></td>
+          <td>타인 배아 유래 시 면역 거부 가능성 높음</td>
+          <td>본인 유래 시 면역 거부 거의 없음</td>
+          <td><strong>환자 맞춤형(자가 유래)</strong>으로 면역 거부 반응 최소화</td>
+        </tr>
+        <tr>
+          <td><strong>핵심 장점</strong></td>
+          <td>강력한 증식력과 전능에 가까운 분화력</td>
+          <td>암(기형종) 발생 위험 낮음, 윤리적 갈등 적음, 임상 적용 축적</td>
+          <td>배아 파괴 없어 <strong>생명 윤리 논란 회피</strong> + 환자 맞춤형 질환 모델·신약 시험 가능</td>
+        </tr>
+        <tr>
+          <td><strong>한계 및 윤리 쟁점</strong></td>
+          <td><strong>배아 파괴에 따른 심각한 생명 윤리 논란</strong>, 기형종(종양) 형성 위험</td>
+          <td>체내 존재량이 적고 대량 증식·분화 범위가 제한적</td>
+          <td>역분화 과정의 유전자 변이 및 종양 발생 안전성 검증 필수</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>유전자 치료 (Gene Therapy)</h3>
+    <p>
+      <strong>유전자 치료</strong>는 유전 질환이나 난치성 암 환자의 세포에 정상 유전자를 전달하거나, 결함이 있는 유전자를 유전자 가위로 직접 교정·억제하여 질병을 근본적으로 치료하는 기술입니다.
+      전달 방식은 크게 환자 몸 밖으로 세포를 꺼내 유전자를 교정한 뒤 다시 주입하는 <strong>체외(<em>ex vivo</em>) 유전자 치료</strong>(예: CAR-T 항암 세포 치료제, 골수 조혈모세포 유전자 교정)와,
+      무해화된 바이러스 벡터(아데노연관바이러스[AAV] 등)나 지질나노입자를 이용해 환자의 체내 표적 조직에 직접 전달하는 <strong>체내(<em>in vivo</em>) 유전자 치료</strong>로 나뉩니다.
+    </p>
+
+    <div class="warn-box">
+      <strong>핵심 윤리·과학 구별 · 「체세포 유전자 치료」 vs 「생식세포 유전자 편집」</strong>
+      <ul>
+        <li><strong>체세포 유전자 치료</strong>: 환자의 골수·간·근육 등 <strong>체세포</strong>의 유전자만 교정한다. 교정된 유전자는 <strong>환자 당대에만 국한되고 자손에게 유전되지 않으므로</strong>, 엄격한 안전성 임상시험을 거쳐 현재 의료 현장에서 허용·시행되고 있다.</li>
+        <li><strong>생식세포(정자·난자·수정란 배아) 유전자 편집</strong>: 변형된 유전자가 <strong>자손 대대로 영구히 유전되어 인류 유전자 풀 자체를 바꾼다</strong>. 예기치 못한 표적 이탈(Off-target) 돌연변이의 대물림과 '맞춤형 아기(우생학적 유전자 강화)' 우려 때문에 국제 사회와 대한민국 「생명윤리 및 안전에 관한 법률」에서 <strong>원칙적으로 엄격히 금지</strong>하고 있다.</li>
+      </ul>
+    </div>
+
+    <h2>정밀의료와 mRNA 백신 플랫폼</h2>
+
+    <h3>mRNA 백신(전령 RNA 백신)의 원리와 혁신</h3>
+    <p>
+      전통적인 백신(사백신·약독화 생백신)은 병원체 자체를 대량 배양한 뒤 죽이거나 약화시켜야 하므로 개발에 수년이 걸리고 변이 대응이 느렸습니다.
+      반면 코로나19 팬데믹에서 인류를 구원한 <strong>mRNA 백신</strong>(카탈린 카리코·드류 와이스먼, 2023 노벨 생리의학상)은 <strong>생명 중심 원리(Central Dogma)</strong>를 직접 응용한 플랫폼 기술입니다.
+    </p>
+    <ul>
+      <li><strong>작동 원리 4단계</strong>:
+        <ol>
+          <li>바이러스 전체가 아니라 바이러스 표면의 <strong>항원 단백질(예: 코로나19 스파이크 단백질)의 유전 암호만 담은 mRNA</strong>를 합성하고, 염증 반응을 줄이기 위해 변형 뉴클레오사이드(유리딘 변형)를 적용한다.</li>
+          <li>불안정한 mRNA가 체내 분해 효소에 파괴되지 않고 세포막을 통과하도록 <strong>지질나노입자(LNP, Lipid Nanoparticle)</strong>로 감싸 근육에 주사한다.</li>
+          <li>LNP가 인체 세포막과 융합해 mRNA를 세포질로 전달하면, <strong>인체 세포의 리보솜이 mRNA를 번역하여 스파이크 단백질(항원)을 일시적으로 합성</strong>한 뒤 mRNA는 곧 자연 분해된다.</li>
+          <li>세포 표면에 제시된 항원을 인식한 면역계(B세포·T세포)가 <strong>항체와 기억 세포</strong>를 미리 형성하여, 실제 바이러스가 침입했을 때 신속·강력하게 방어한다.</li>
+        </ol>
+      </li>
+      <li><strong>핵심 오개념 교정</strong>: 백신 mRNA는 세포질의 리보솜에서만 번역되고 <strong>핵 속으로 들어가 사람의 DNA 유전체에 끼어들거나 DNA를 변형시키지 않는다!</strong> 또한 mRNA 설계 염기 서열만 교체하면 변이 바이러스나 개인 맞춤형 <strong>암 백신</strong>으로 신속히 전환할 수 있는 범용 플랫폼이다.</li>
+    </ul>
+
+    <h3>정밀의료 (Precision Medicine / 맞춤의학)</h3>
+    <p>
+      과거의 의학이 같은 병명을 가진 모든 환자에게 동일한 표준 약물과 용량을 처방하는 '평균 환자 중심 의학'이었다면,
+      <strong>정밀의료</strong>는 개인의 <strong>유전체 정보(DNA 변이), 단백질·대사체 정보, 생활 습관 및 환경 빅데이터</strong>를 통합 분석하여 <strong>각 환자에게 가장 효과가 높고 부작용이 적은 맞춤형 예방·진단·치료</strong>를 제공하는 패러다임입니다.
+    </p>
+    <ul>
+      <li><strong>대표 적용 사례</strong>:
+        <ul>
+          <li><strong>표적 항암 치료</strong>: 폐암이나 유방암 환자의 암 조직 DNA를 분석해 특정 유전자 변이(예: <em>EGFR</em> 변이, <em>HER2</em> 과발현)가 있는 경우에만 그 변이 단백질을 정밀 차단하는 표적 항암제를 처방하여 치료 반응률을 극대화한다.</li>
+          <li><strong>약물유전체학(Pharmacogenomics)</strong>: 개인마다 간 효소 유전자형에 따라 약물 대사 속도가 다르므로, 유전자 검사로 부작용 위험이 큰 약물을 사전 배제하고 최적 용량을 결정한다.</li>
+          <li><strong>유전적 발병 위험 예측 및 예방</strong>: 유방암 감수성 유전자(<em>BRCA1/2</em>) 변이 보유자를 조기에 파악하여 고빈도 정밀 검진과 맞춤형 예방 조치를 시행한다.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>현대 5대 핵심 생명공학 기술 원리·응용·쟁점 총정리</caption>
+      <thead>
+        <tr>
+          <th>생명공학 기술</th>
+          <th>핵심 생물학적 원리</th>
+          <th>대표 활용 분야</th>
+          <th>주요 안전성·윤리 쟁점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>유전자 재조합 / CRISPR</strong></td>
+          <td>제한 효소·연결 효소 / gRNA-Cas9 기반 DNA 정밀 절단·교정</td>
+          <td>재조합 인슐린·바이오의약품, 유전병 교정, GMO·유전자 편집 작물</td>
+          <td>표적 이탈 돌연변이, 생태계 유전자 교란, 생식세포 편집 금지</td>
+        </tr>
+        <tr>
+          <td><strong>줄기세포 기술</strong></td>
+          <td>미분화 세포의 자가 재생 및 다양한 조직 세포로의 분화</td>
+          <td>척수 손상·파킨슨병·심근경색 재생 치료, 오가노이드(미니 장기)</td>
+          <td>배아줄기세포의 배아 파괴 윤리, 종양(기형종) 형성 안전성</td>
+        </tr>
+        <tr>
+          <td><strong>유전자 치료</strong></td>
+          <td>바이러스 벡터·LNP로 정상 유전자 전달 또는 변이 유전자 교정</td>
+          <td>혈우병·척수성 근위축증·낫 모양 적혈구 빈혈증·CAR-T 항암 치료</td>
+          <td>초고가 치료비에 따른 의료 형평성(정의 원칙), 장기 부작용 추적</td>
+        </tr>
+        <tr>
+          <td><strong>mRNA 백신 플랫폼</strong></td>
+          <td>LNP 전달 → 세포질 리보솜 항원 번역 → 면역 기억 형성</td>
+          <td>신종 감염병 신속 백신, 변이 대응 백신, 개인 맞춤형 항암 백신</td>
+          <td>초저온 유통 인프라 격차(글로벌 백신 불평등), 드문 이상 반응 감시</td>
+        </tr>
+        <tr>
+          <td><strong>정밀의료</strong></td>
+          <td>개인 유전체(NGS) + 임상·생활 빅데이터 기반 맞춤형 처방</td>
+          <td>표적 항암제 선정, 약물 부작용 사전 예방, 유전 질환 조기 예측</td>
+          <td>개인 유전 정보 유출·프라이버시, 보험·고용 유전적 차별 금지</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>생명 윤리 4원칙과 사회적 합의</h2>
+
+    <p>
+      생명공학 기술이 인류에게 막대한 혜택을 줄 수 있는 만큼, 연구와 임상 적용 과정에서 인간의 존엄성과 권리가 침해되지 않도록 안내하는 보편적 규범이 필요합니다.
+      현대 의생명윤리학에서 가장 널리 채택되는 규범 틀은 비첨(T. Beauchamp)과 칠드레스(J. Childress)가 정립한 <strong>생명 윤리 4원칙(Four Principles of Bioethics)</strong>입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>현대 의생명윤리의 기둥 — 생명 윤리 4원칙 완전 정리</caption>
+      <thead>
+        <tr>
+          <th>원칙</th>
+          <th>핵심 의미</th>
+          <th>실천 기준 및 제도적 장치</th>
+          <th>위반 또는 딜레마 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 자율성 존중의 원칙</strong><br>(Respect for Autonomy)</td>
+          <td>개인은 자신의 신체·건강·유전 정보에 대해 스스로 결정할 권리를 가진다</td>
+          <td><strong>충분한 설명에 의한 동의(Informed Consent)</strong>, 연구 참여 철회권, 유전 정보 비밀 보장</td>
+          <td>설명 없이 환자의 혈액·DNA를 연구에 무단 사용하거나 동의 없이 유전 정보를 제3자에 제공</td>
+        </tr>
+        <tr>
+          <td><strong>② 악행 금지의 원칙</strong><br>(Non-maleficence)</td>
+          <td>"우선 해를 끼치지 말라(Primum non nocere)" — 의도적·과실적 위해 금지</td>
+          <td>동물실험→임상 1·2·3상 안전성 검증, 위험 대비 이익 평가, 부작용 모니터링</td>
+          <td>표적 이탈 부작용이 검증되지 않은 유전자 편집 시술을 성급하게 인간 배아에 적용</td>
+        </tr>
+        <tr>
+          <td><strong>③ 선행의 원칙</strong><br>(Beneficence)</td>
+          <td>단순히 해를 피하는 것을 넘어 환자와 인류의 복리·건강을 적극적으로 증진해야 한다</td>
+          <td>난치병 치료법 개발, 공중보건 예방접종, 응급 환자 구호 및 고통 경감</td>
+          <td>안전하고 입증된 치료 기회나 백신 개발을 합리적 이유 없이 방치·지연</td>
+        </tr>
+        <tr>
+          <td><strong>④ 정의의 원칙</strong><br>(Justice)</td>
+          <td>생명과학의 혜택과 연구 부담을 공정하고 공평하게 배분해야 한다</td>
+          <td>의료 접근성 보장, 취약계층(아동·수감자·빈곤층) 임상 착취 금지, 공정한 자원 배분</td>
+          <td>저소득 국가 주민을 대상으로 위험한 임상시험을 수행하면서 완성된 고가 신약은 부유층만 독점</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="proof-box">
+      <strong>윤리적 의사결정 프레임워크 · 생명 윤리 원칙이 서로 충돌할 때 사회적 합의는 어떻게 이루어지는가?</strong>
+      <p>
+        실제 생명공학 쟁점은 '선 vs 악'의 단순 구도가 아니라 <strong>정당한 두 윤리 원칙이 서로 충돌하는 딜레마</strong>인 경우가 대부분입니다.
+        예를 들어 난치성 유전 질환 치료를 위한 배아줄기세포 연구는 <strong>선행의 원칙(환자 치유)</strong>을 지지하지만, 초기 배아를 잠재적 인간 생명으로 보는 관점에서는 <strong>악행 금지의 원칙(생명 훼손 금지)</strong>과 충돌합니다.
+        따라서 과학자만의 판단에 맡기지 않고 다음과 같은 다층적 <strong>사회적 합의와 공적 거버넌스</strong>를 구축합니다.
+      </p>
+      <ol>
+        <li><strong>기관생명윤리위원회(IRB, Institutional Review Board)</strong>: 인간 대상 연구와 인체 유래물 연구가 자율성(사전 동의)·안전성·공정성을 준수하는지 연구 시작 전에 독립적으로 사전 심의한다.</li>
+        <li><strong>동물실험윤리위원회(IACUC)와 3R 원칙</strong>: 동물실험 시 <strong>대체(Replacement</strong> — 오가노이드·컴퓨터 모델 활용), <strong>감소(Reduction</strong> — 통계적으로 필요한 최소 마릿수), <strong>개선(Refinement</strong> — 고통 최소화)을 의무화한다.</li>
+        <li><strong>법적 규제와 시민 공론화</strong>: 「생명윤리 및 안전에 관한 법률」을 통해 인간 복제 금지, 생식세포 유전자 변형 금지, 유전 정보를 이유로 한 교육·고용·보험 차별 금지를 명문화하고, 기술 발전에 따라 과학자·의료인·윤리학자·법조인·일반 시민이 함께 참여하는 공론화 과정을 통해 합의 기준을 지속적으로 갱신한다.</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 · 유전자 재조합 공정 해석 및 생명 윤리 딜레마 분석 (서술형·탐구형)</strong>
+      <p>
+        <strong>[문제 A · 분자생물학 공정]</strong> 사람 인슐린 유전자를 대장균의 플라스미드에 삽입해 재조합 인슐린을 생산하려 한다.
+        이때 목적 유전자와 플라스미드를 자를 때 <strong>서로 다른</strong> 제한 효소(인식 서열이 완전히 다른 효소 X와 효소 Y)를 사용했다면 어떤 문제가 발생하는가?
+      </p>
+      <ul>
+        <li><strong>해설</strong>: 제한 효소는 특정 염기 서열을 잘라 상보적인 단일 가닥 말단(점착 말단)을 만든다. 서로 다른 제한 효소로 자르면 <strong>말단 염기 서열이 상보적으로 맞물리지 않아 DNA 연결 효소로 이어 붙일 수 없고</strong>, 재조합 DNA가 형성되지 않는다. 따라서 반드시 <strong>동일한 제한 효소</strong>(또는 호환 점착 말단을 만드는 효소)를 사용해야 한다.</li>
+      </ul>
+      <p>
+        <strong>[문제 B · 생명 윤리 4원칙 적용]</strong> 어떤 제약 회사가 치명적 유전병을 단 1회 투여로 완치하는 유전자 치료제를 개발했으나, 1회 투약 비용을 25억 원으로 책정하였다. 또한 신약 임상시험 과정에서 참여자에게 장기 부작용 가능성을 충분히 알리지 않고 동의서를 받았다. 각각 생명 윤리 4원칙 중 어느 원칙과 가장 깊게 충돌하는지 분석하시오.
+      </p>
+      <ol>
+        <li><strong>장기 부작용을 충분히 알리지 않고 동의서를 받은 행위</strong>:
+          <ul>
+            <li><strong>자율성 존중의 원칙</strong> 위배 — 충분한 정보 제공 없는 형식적 서명은 진정한 '충분한 설명에 의한 동의(Informed Consent)'가 아니다.</li>
+            <li><strong>악행 금지의 원칙</strong> 위배 우려 — 참여자가 예측 가능한 위해로부터 적절히 보호받지 못한다.</li>
+          </ul>
+        </li>
+        <li><strong>초고가(25억 원) 책정으로 극소수 부유층만 치료 혜택을 누리게 되는 상황</strong>:
+          <ul>
+            <li><strong>정의의 원칙</strong> 충돌 — 생명 과학 기술의 혜택이 경제적 능력에 따라 불공정하게 배분되는 의료 형평성 문제가 발생한다. (사회적 합의 해법: 건강보험 위험분담제·희귀질환 국가 지원·특허 풀 협상 등 공공 제도 마련)</li>
+          </ul>
+        </li>
+        <li><strong>난치성 유전병 완치 치료제 개발 자체의 윤리적 근거</strong>:
+          <ul>
+            <li><strong>선행의 원칙</strong>에 부합 — 환자의 고통을 제거하고 생명을 구하려는 적극적 선의 실현이다.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 생명공학 기술(CRISPR·줄기세포·mRNA·정밀의료) 원리 오개념 및 생명 윤리 딜레마 토론 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "만약 여러분이 미래에 자녀를 가질 때, 간단한 유전자 편집으로 치명적인 유전병을 없애 줄 수 있다면 찬성하겠는가? 그렇다면 한 걸음 더 나아가 키가 \(185\,\text{cm}\)가 되거나 기억력을 높여 주는 유전자 편집은 어떻게 생각하는가? 어디에 선을 그어야 할까?" ② "코로나19 mRNA 백신을 맞으면 내 유전자(DNA)가 바뀐다는 소문이 인터넷에 돌았다. 우리가 고1 통합과학에서 배운 생명 중심 원리로 이 소문이 왜 과학적으로 틀렸는지 반박할 수 있을까?" ③ "유전자 검사로 내가 40대에 특정 암에 걸릴 확률이 높다는 사실을 알게 되었다. 보험회사가 이 정보를 요구한다면 알려 주어야 할까?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"mRNA 백신이 인체 DNA를 변형시킨다"</em> → <strong>처방</strong>: 세포 모식도에서 <strong>핵(DNA 보관 금고)과 세포질(리보솜 주방)의 물리적 분리</strong>를 보여 준다! 백신 mRNA는 세포질로 들어가 리보솜에서 항원 단백질만 일시적으로 찍어 내고 며칠 안에 분해되며, 핵 속으로 들어가지도 않고 인체 세포에는 RNA를 DNA로 되돌려 끼워 넣는 역전사·삽입 기구도 없다! ② <em>"iPSC(유도만능줄기세포)는 윤리 문제도 없고 부작용도 전혀 없는 완벽한 기술이다"</em> → 배아 파괴 윤리 문제를 해결한 위대한 혁신이지만, 역분화 유전자 도입 과정의 돌연변이·종양(기형종) 발생 위험과 분화 품질 관리라는 <strong>안전성(악행 금지의 원칙) 과제</strong>가 여전히 존재함을 균형 있게 짚어 준다. ③ <em>"유전자 재조합에서 제한 효소로 자른 뒤 자동으로 붙는다 / 사람 유전자를 세균에 넣으면 세균이 읽지 못한다"</em> → <strong>DNA 연결 효소</strong>가 반드시 필요하며, <strong>유전 부호(코돈)의 보편성</strong> 덕분에 대장균이 사람 인슐린 유전자를 정확히 번역할 수 있음을 1단원·통합과학과 연결한다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: <strong>① 유전자 재조합 3종 도구 비유</strong>: <code>제한 효소 = 특정 단어만 정확히 자르는 자동 가위</code>, <code>플라스미드 = 유전자를 싣고 세포로 들어가는 택배 트럭(운반체)</code>, <code>DNA 연결 효소 = 끊어진 필름을 붙이는 강력 풀</code>. <strong>② 생명 윤리 4원칙 신호등 토론 수업(20분)</strong>: '맞춤형 아기 유전자 편집', '유전자 검사 결과의 보험사 공유', '초고가 유전자 치료제의 건강보험 적용' 중 1개 안건을 골라 학생들을 4모둠(자율성 / 악행금지 / 선행 / 정의)으로 배정해 각 원칙의 렌즈로 논거를 작성·발표하게 하면, 단순 찬반 감정 싸움이 아니라 수준 높은 윤리적·과학적 논증 수업이 완성된다!</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 통합과학 <em>생명 중심 원리(전사·번역·유전 부호 보편성)</em>가 mRNA 백신과 유전자 재조합의 직결 선수 지식이며, 진로 선택 <em>생물의 유전</em>(PCR·전기영동·유전자 클로닝·후성유전학) 및 통합사회·생활과 윤리(생명윤리)와 교과 융합 수업을 구성하기 가장 좋은 단원이다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수행평가 최빈출 포인트 4가지: ① <strong>배아줄기세포 vs 성체줄기세포 vs 유도만능줄기세포(iPSC)</strong>의 유래·분화능·면역 거부·윤리 쟁점 비교표, ② <strong>체세포 유전자 치료(자손 유전 X, 허용) vs 생식세포 유전자 편집(자손 유전 O, 금지)</strong> 구별, ③ <strong>mRNA 백신과 재조합 인슐린의 원리 서술</strong>(생명 중심 원리·유전 부호 보편성 용어 포함!), ④ <strong>생명 윤리 4원칙 사례 매칭 및 논술형 수행평가</strong>(단순 '좋다/나쁘다'가 아니라 <em>과학적 사실 근거 + 4원칙 중 충돌하는 두 원칙 명시 + 사회적 합의 대안</em>의 3단 구조를 채점 루브릭으로 제시하면 객관적이고 공정한 평가가 가능하다).</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

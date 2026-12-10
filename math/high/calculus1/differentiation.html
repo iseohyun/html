@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 미적분Ⅰ, 미적분1, 수학Ⅱ, 2022 개정 교육과정, 2028 수능, 미분, 미분계수, 도함수, 접선의 방정식, 롤의 정리, 평균값 정리, 극대 극소, 삼차함수 비율관계, 사차함수 개형, 절댓값 미분가능성, 속도 가속도, iseohyun">
+  <meta keywords="고등수학, 미적분Ⅰ, 미분, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>2. 미분: 미적분Ⅰ - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .img-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 일반선택 · 미적분Ⅰ (구 수학Ⅱ) · 2. 미분</span>
+      <ul>
+        <li><strong>교과 구분 및 성취기준</strong>: 고등학교 수학 일반선택 <strong>미적분Ⅰ</strong> 대단원 <strong>2. 미분</strong> (<var>12미적Ⅰ-02-01</var> ~ <var>12미적Ⅰ-02-10</var>).</li>
+        <li><strong>2028 수능 출제 범위 및 개편 핵심 포인트</strong>: 2028학년도 수능부터 수학 영역 선택과목이 폐지되면서 <strong>대수 · 미적분Ⅰ · 확률과 통계</strong> 3과목이 모든 수험생의 <strong>공통 출제 범위</strong>가 됩니다. 구 2015 개정 '수학Ⅱ'의 미분 단원이 과목명만 '미적분Ⅰ'으로 개편되어 다항함수 미분의 핵심 체계(미분계수·접선·평균값 정리·증감과 극값·3·4차 그래프 개형·방정식/부등식·속도/가속도)를 그대로 계승하며, 수능 최고난도·준킬러 다항함수 추론 문항의 심장부 역할을 합니다. 2022 개정에서는 공학적 도구를 활용한 그래프 개형·변화율 탐구를 강조하고, 초월함수·합성함수·이계도함수 미분은 진로선택 과목 <strong>미적분Ⅱ</strong>로 명확히 분리됩니다.</li>
+        <li><strong>선수 단원 연계</strong>: 중2 <em>일차함수의 기울기</em>, 고1 공통수학1 <em>다항식의 나눗셈·나머지정리·인수정리·이차함수의 접선(판별식)·삼사차방정식</em>, 미적분Ⅰ 1단원 <em>함수의 극한(\(\frac{0}{0}\) 부정형, 좌·우극한)과 연속성</em>.</li>
+      </ul>
+    </div>
+
+    <p>
+      고등학교 1학년까지 우리가 다룬 대수학이 '특정 시점의 정지된 값(함숫값·방정식의 해)'을 구하는 학문이었다면,
+      <strong>미분(Differentiation)</strong>은 '함수가 매 순간 얼마나 빠르게, 어느 방향으로 변하고 있는가'라는 <strong>국소적 변화율(기울기)</strong>을 읽어내는 해석학의 핵심 엔진입니다.
+      이 단원에서 다루는 대상은 철저히 <strong>다항함수</strong>(특히 삼차·사차함수)로 집중되어 있기 때문에,
+      복잡한 계산 기교보다 <strong>정의의 엄밀함, 도함수 부호와 원함수 개형의 대응, 대칭성과 비율 관계, 방정식·부등식·운동 해석으로의 기하적 번역 능력</strong>이 성패를 가릅니다.
+    </p>
+    <p>
+      아래 네 개의 대단원은 하나의 완결된 추론 사슬로 연결됩니다.
+      <strong>① 미분계수와 도함수</strong>에서 변화율을 재는 현미경(도함수)을 제작하고,
+      <strong>② 접선의 방정식과 평균값 정리</strong>에서 도함수의 국소 정보와 구간의 전역 정보를 잇는 이론적 다리를 세운 뒤,
+      <strong>③ 함수의 증가·감소, 극대·극소와 다항함수 그래프 개형</strong>에서 삼차·사차함수 및 절댓값 함수의 형상을 완벽히 해부하며,
+      <strong>④ 도함수의 활용</strong>에서 그 그래프를 무기로 최대·최소, 방정식 실근 개수, 부등식 증명, 수직선 위 운동까지 한 번에 정복합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 미적분Ⅰ 「2. 미분」 전체 학습 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 공식</th>
+          <th>수능·내신 최고 빈출 포인트</th>
+          <th>후속 단원 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 미분계수와 도함수</strong></td>
+          <td><var>12미적Ⅰ-02-01</var> ~ <var>02-04</var></td>
+          <td>평균변화율→순간변화율, 변형 극한, 미분가능⇒연속, 다항함수·곱의 미분법</td>
+          <td>미분가능 전제 없는 대칭차분 함정, 구간별·곱함수의 미분가능성, \((x-a)^2\) 나머지정리</td>
+          <td>미적분Ⅱ(초월함수·합성·몫·음함수 미분)</td>
+        </tr>
+        <tr>
+          <td><strong>2. 접선의 방정식과 평균값 정리</strong></td>
+          <td><var>12미적Ⅰ-02-05</var><br><var>12미적Ⅰ-02-06</var></td>
+          <td>접선 3유형(위의 점·기울기·밖의 점), 공통접선, 롤·평균값 정리와 증명</td>
+          <td>삼차함수 변곡접선 기준 접선 개수 영역(1·2·3개), 공통접선 연립, 평균값 정리 극한 추정</td>
+          <td>증감 판정 증명, 미적분Ⅱ(코시 평균값 정리)</td>
+        </tr>
+        <tr>
+          <td><strong>3. 증감·극값과 다항함수 개형</strong></td>
+          <td><var>12미적Ⅰ-02-07</var><br><var>12미적Ⅰ-02-08</var></td>
+          <td>\(f'(x)\ge 0\)과 증감, 극값의 엄밀한 정의, 3차(3개형)·4차(4개형), 비율 관계, \(|f(x)-k|\)</td>
+          <td>\(f'(x)\) 그래프로 \(f(x)\) 추론, 삼차 \(1:2\cdot 1:\sqrt{3}\) 및 사차 \(3:1\), 절댓값 미분불가능점 개수 \(N(k)\)</td>
+          <td>미적분Ⅰ 3. 적분(넓이 공식·정적분 정의 함수), 미적분Ⅱ(오목·볼록·변곡점)</td>
+        </tr>
+        <tr>
+          <td><strong>4. 도함수의 활용</strong></td>
+          <td><var>12미적Ⅰ-02-08</var> ~ <var>02-10</var></td>
+          <td>닫힌구간 최대·최소, \(f(x)=k\) 실근 개수, 부등식 최솟값 판정, 위치·속도·가속도</td>
+          <td>상수분리 \(f(x)=k\), 두 변수 분리 부등식(\(x_1, x_2\)), \(x(t)\) vs \(v(t)\) 그래프 판독과 방향 전환</td>
+          <td>미적분Ⅰ 3. 적분(속도 적분: 변위 vs 총 이동거리), 물리학 역학</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1. 미분계수와 도함수 -->
+    <!-- ===================================================================== -->
+    <h1>미분계수와 도함수</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12미적Ⅰ-02-01</var> <var>12미적Ⅰ-02-02</var> <var>12미적Ⅰ-02-03</var> <var>12미적Ⅰ-02-04</var></span>
+      <ul>
+        <li><strong>중2 일차함수의 기울기</strong>: 두 점 \((x_1, y_1), (x_2, y_2)\)를 잇는 직선의 기울기는 \(\frac{y_2 - y_1}{x_2 - x_1} = \frac{y\text{의 증가량}}{x\text{의 증가량}}\).</li>
+        <li><strong>고1 다항식의 연산과 나머지정리</strong>: \(a^n - b^n = (a-b)(a^{n-1} + a^{n-2}b + \cdots + ab^{n-2} + b^{n-1})\) 인수분해 공식과 항등식 \(f(x) = (x-a)^2 Q(x) + R(x)\).</li>
+        <li><strong>미적분Ⅰ 1단원 극한과 연속</strong>: \(\frac{0}{0}\) 꼴 극한의 인수분해·약분 계산, 좌극한과 우극한의 일치(\(\lim_{x\to a^-} f(x) = \lim_{x\to a^+} f(x) = f(a)\)).</li>
+      </ul>
+    </div>
+
+    <h2>평균변화율과 순간변화율(미분계수), 그리고 접선의 기울기</h2>
+    <p>
+      함수 \(y = f(x)\)에서 \(x\)의 값이 \(a\)에서 \(b\)까지 변할 때, \(x\)의 증분 \(\Delta x = b - a\)에 대한 \(y\)의 증분 \(\Delta y = f(b) - f(a)\)의 비율을
+      구간 \([a, b]\)에서의 <strong>평균변화율(Average Rate of Change)</strong>이라 합니다.
+      기하적으로는 곡선 위의 두 점 \(P(a, f(a))\)와 \(Q(b, f(b))\)를 잇는 직선, 즉 <strong>할선(Secant Line) \(PQ\)의 기울기</strong>입니다.
+    </p>
+    <p>
+      이제 점 \(Q\)를 곡선을 따라 점 \(P\)에 한없이 가까이 이동시켜 보겠습니다. 즉 \(\Delta x \to 0\) (또는 \(b \to a\))의 극한을 취합니다.
+      할선 \(PQ\)가 점점 회전하여 점 \(P\)에서 곡선에 스치는 하나의 직선 — <strong>접선(Tangent Line)</strong> — 에 한없이 가까워질 때,
+      그 극한 기울기를 \(x = a\)에서의 <strong>순간변화율</strong> 또는 <strong>미분계수(Derivative at a Point)</strong>라 부르고 \(f'(a)\)로 나타냅니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>평균변화율과 미분계수(순간변화율)의 정의</strong>
+      <ol>
+        <li><strong>평균변화율</strong> (\(b = a + \Delta x,\; \Delta x \neq 0\)):
+          $$ \frac{\Delta y}{\Delta x} = \frac{f(b) - f(a)}{b - a} = \frac{f(a + \Delta x) - f(a)}{\Delta x} $$
+        </li>
+        <li><strong>미분계수 \(f'(a)\)</strong> (아래 세 극한은 \(\Delta x = h = x - a\) 치환으로 완전히 동일한 정의이다):
+          $$ f'(a) = \lim_{\Delta x \to 0} \frac{f(a + \Delta x) - f(a)}{\Delta x} = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h} = \lim_{x \to a} \frac{f(x) - f(a)}{x - a} $$
+        </li>
+        <li><strong>기하적 의미</strong>: \(f'(a)\)는 곡선 \(y = f(x)\) 위의 점 \(P(a, f(a))\)에서의 <strong>접선의 기울기</strong>와 같다.</li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="할선에서 접선으로 수렴하는 미분계수의 기하적 의미">
+        <rect x="0" y="0" width="680" height="300" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1e293b">평균변화율(할선 기울기) → 극한 h → 0 → 순간변화율 f'(a) (접선 기울기)</text>
+
+        <!-- Axes -->
+        <line x1="45" y1="250" x2="505" y2="250" stroke="#334155" stroke-width="1.8" />
+        <polygon points="505,250 496,245 496,255" fill="#334155" />
+        <text x="510" y="254" font-size="13" font-style="italic" fill="#334155">x</text>
+
+        <line x1="90" y1="278" x2="90" y2="38" stroke="#334155" stroke-width="1.8" />
+        <polygon points="90,38 85,47 95,47" fill="#334155" />
+        <text x="76" y="46" font-size="13" font-style="italic" fill="#334155">y</text>
+        <text x="76" y="266" font-size="12" fill="#64748b">O</text>
+
+        <!-- Delta x, Delta y right triangle for P -> Q1 -->
+        <line x1="225" y1="223" x2="468" y2="223" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3" />
+        <line x1="468" y1="223" x2="468" y2="72.5" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3" />
+        <text x="348" y="239" font-size="12" text-anchor="middle" fill="#475569">Δx = h</text>
+        <text x="474" y="160" font-size="11.5" fill="#475569">Δy =</text>
+        <text x="474" y="175" font-size="11.5" fill="#475569">f(a+h)−f(a)</text>
+
+        <!-- Projection ticks on x-axis -->
+        <line x1="225" y1="223" x2="225" y2="250" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3" />
+        <line x1="468" y1="223" x2="468" y2="250" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3" />
+        <text x="225" y="267" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c53030">a</text>
+        <text x="468" y="267" font-size="12" text-anchor="middle" fill="#2b6cb0">a + h</text>
+
+        <!-- Exact parabola y = 0.4 x^2: M 90,245 Q 292.5,245 495,47 -->
+        <path d="M 90 245 Q 292.5 245 495 47" fill="none" stroke="#1e3a8a" stroke-width="2.8" />
+        <text x="470" y="55" font-size="13" font-weight="700" fill="#1e3a8a">y = f(x)</text>
+
+        <!-- Secant lines P -> Q1, P -> Q2, P -> Q3 -->
+        <!-- P(225, 223) to Q1(468, 72.5) -->
+        <line x1="175" y1="254" x2="485" y2="62" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="6,3" />
+        <!-- P(225, 223) to Q2(360, 157) -->
+        <line x1="160" y1="254.8" x2="465" y2="105.7" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="5,3" />
+        <!-- P(225, 223) to Q3(285.8, 198.7) -->
+        <line x1="150" y1="253" x2="455" y2="131" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,3" />
+
+        <!-- Exact tangent line at P(1, 0.4): (137.3, 251.6) to (508.5, 130.6) -->
+        <line x1="137" y1="252" x2="498" y2="134" stroke="#c53030" stroke-width="2.6" />
+        <text x="422" y="182" font-size="12" font-weight="700" fill="#c53030">점 P에서의 접선</text>
+        <text x="422" y="197" font-size="11.5" fill="#c53030">(기울기 = f'(a))</text>
+
+        <!-- Rotation arc showing secant rotating to tangent -->
+        <path d="M 412 103 A 180 180 0 0 1 430 148" fill="none" stroke="#d97706" stroke-width="1.8" />
+        <polygon points="432,152 425,144 434,142" fill="#d97706" />
+        <text x="380" y="100" font-size="11.5" font-weight="700" fill="#b45309">h → 0</text>
+
+        <!-- Points Q1, Q2, Q3, P -->
+        <circle cx="468" cy="72.5" r="4.5" fill="#60a5fa" stroke="#fff" stroke-width="1.2" />
+        <text x="444" y="69" font-size="11.5" font-weight="700" fill="#2b6cb0">Q₁</text>
+
+        <circle cx="360" cy="157" r="4.2" fill="#3b82f6" stroke="#fff" stroke-width="1.2" />
+        <text x="342" y="150" font-size="11.5" font-weight="700" fill="#2563eb">Q₂</text>
+
+        <circle cx="285.8" cy="198.7" r="4" fill="#1d4ed8" stroke="#fff" stroke-width="1.2" />
+        <text x="275" y="190" font-size="11.5" font-weight="700" fill="#1d4ed8">Q₃</text>
+
+        <circle cx="225" cy="223" r="5.5" fill="#c53030" stroke="#fff" stroke-width="1.5" />
+        <text x="172" y="213" font-size="12" font-weight="700" fill="#c53030">P(a, f(a))</text>
+
+        <!-- Right summary card -->
+        <rect x="526" y="44" width="142" height="212" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="597" y="67" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">할선 → 접선 3단계</text>
+        <line x1="538" y1="76" x2="656" y2="76" stroke="#e2e8f0" stroke-width="1" />
+        <text x="536" y="96" font-size="11.5" fill="#2563eb"><tspan font-weight="700">① 할선 PQ₁</tspan></text>
+        <text x="536" y="112" font-size="11" fill="#475569">기울기 = Δy / Δx</text>
+        <text x="536" y="138" font-size="11.5" fill="#b45309"><tspan font-weight="700">② 극한 Q → P</tspan></text>
+        <text x="536" y="154" font-size="11" fill="#475569">h ≠ 0 유지하며 h → 0</text>
+        <text x="536" y="180" font-size="11.5" fill="#c53030"><tspan font-weight="700">③ 접선 완성</tspan></text>
+        <text x="536" y="196" font-size="11" fill="#475569">극한값 존재 시</text>
+        <text x="536" y="212" font-size="11" fill="#475569">기울기 = f'(a)</text>
+        <text x="536" y="239" font-size="10.5" fill="#64748b">※ 좌·우극한 일치 필수</text>
+      </svg>
+      <div class="caption">곡선 위의 동점 Q가 고정점 P에 한없이 가까워질 때(h → 0), 할선 PQ의 기울기(평균변화율)의 극한값이 점 P에서의 접선 기울기 f'(a)이다.</div>
+    </div>
+
+    <h3>미분계수 변형 극한 — '미분가능 전제' 필수 주의!</h3>
+    <p>
+      수능과 내신에서는 미분계수의 정의를 그대로 묻기보다 \(a + ph\), \(a + qh\), \(x^n - a^n\) 등으로 모양을 살짝 변형한 극한을 주고 \(f'(a)\)로 표현하게 합니다.
+      핵심 원리는 단 하나, <strong>반드시 고정점 \(f(a)\)를 빼고 더해서 원래 미분계수의 정의 모양을 억지로 복원하는 것</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>미분계수 변형 극한 핵심 공식 (단, \(f(x)\)가 \(x = a\)에서 미분가능할 때!)</strong>
+      <ol>
+        <li><strong>단일 증분형</strong>:
+          $$ \lim_{h \to 0} \frac{f(a + ph) - f(a)}{h} = p\,f'(a) $$
+        </li>
+        <li><strong>이중 증분형</strong>:
+          $$ \lim_{h \to 0} \frac{f(a + ph) - f(a + qh)}{h} = (p - q)\,f'(a) $$
+        </li>
+        <li><strong>\(x \to a\) 치환·인수분해형</strong>:
+          $$ \lim_{x \to a} \frac{f(x) - f(a)}{x^2 - a^2} = \frac{1}{2a}\,f'(a) \quad (a \neq 0), \qquad \lim_{x \to a} \frac{x\,f(a) - a\,f(x)}{x - a} = f(a) - a\,f'(a) $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 이중 증분 변형 극한 \(\lim_{h \to 0} \frac{f(a + ph) - f(a + qh)}{h} = (p - q)f'(a)\)</strong>
+      <p>함수 \(f(x)\)가 \(x = a\)에서 <strong>미분가능</strong>하다고 가정하면, \(f'(a)\)가 실수로 수렴한다. 분자에 \(f(a)\)를 빼고 더하여 두 항으로 분리하자.</p>
+      $$ \begin{aligned}
+      \lim_{h \to 0} \frac{f(a + ph) - f(a + qh)}{h}
+      &= \lim_{h \to 0} \frac{\{f(a + ph) - f(a)\} - \{f(a + qh) - f(a)\}}{h} \\
+      &= \lim_{h \to 0} \left\{ p \cdot \frac{f(a + ph) - f(a)}{ph} - q \cdot \frac{f(a + qh) - f(a)}{qh} \right\}
+      \end{aligned} $$
+      <p>
+        \(p \neq 0\)일 때 \(ph = t\)로 두면 \(h \to 0 \iff t \to 0\)이므로 \(\lim_{h \to 0} \frac{f(a+ph)-f(a)}{ph} = f'(a)\)로 수렴하고, \(p = 0\)이면 해당 항은 항등적으로 \(0 = 0 \cdot f'(a)\)이다.
+        \(q\)항도 마찬가지이며, <strong>두 극한이 각각 수렴(미분가능 전제!)하므로</strong> 극한의 차 성질에 의해 쪼갤 수 있다.
+      </p>
+      $$ = p\,f'(a) - q\,f'(a) = (p - q)\,f'(a) \qquad \blacksquare $$
+    </div>
+
+    <div class="warn-box">
+      <strong>수능·내신 최고 빈출 함정! · 미분가능 전제가 없으면 변형 극한은 거짓이다</strong>
+      <ul>
+        <li><strong>함정 ① 대칭차분 \(\lim_{h \to 0} \frac{f(a+h) - f(a-h)}{2h}\)</strong>:
+          함수 \(f(x) = |x|\)는 \(x = 0\)에서 뾰족점(첨점)이므로 <strong>미분불가능</strong>하다. 그런데 대칭차분을 계산해 보면:
+          $$ \lim_{h \to 0} \frac{|0+h| - |0-h|}{2h} = \lim_{h \to 0} \frac{|h| - |h|}{2h} = \lim_{h \to 0} \frac{0}{2h} = 0 $$
+          으로 극한값이 버젓이 존재한다! 즉, <strong>대칭차분 극한이 존재한다고 해서 \(f'(a)\)가 존재하는 것은 절대 아니다!</strong>
+          (심지어 \(f(0)=1\), \(f(x)=0\;(x\neq 0)\) 같은 불연속 함수에서도 대칭차분 극한은 \(0\)으로 수렴한다!)
+        </li>
+        <li><strong>함정 ② 한쪽 방향만 접근하는 \(\lim_{h \to 0} \frac{f(a + h^2) - f(a)}{h^2}\)</strong>:
+          \(h \to 0\)일 때 \(h^2 &gt; 0\)이므로 \(a + h^2\)은 오직 \(a\)의 <strong>오른쪽(\(a^+\))</strong>에서만 다가간다!
+          따라서 이 극한은 미분계수 \(f'(a)\)가 아니라 <strong>우미분계수 \(f'_+(a)\)</strong>만 측정한다.
+          반례로 \(f(x) = |x|\)에서 \(\lim_{h\to 0}\frac{|h^2|-|0|}{h^2} = 1\)이 존재하지만 \(f'(0)\)은 존재하지 않는다!
+        </li>
+        <li><strong>안전 수칙</strong>: 극한 식 안에 <strong>고정점 \(f(a)\)가 직접 살아 있고</strong>(\(f(a+h)-f(a)\)), 괄호 속 증분이 양수·음수 <strong>양쪽 모두로 \(0\)에 수렴</strong>할 때만 미분계수의 존재와 동치이다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 미분계수 변형 극한 계산과 진위(O/X) 판별</strong>
+      <p><strong>[문제 A]</strong> 미분가능한 함수 \(f(x)\)에 대하여 \(f(2) = 5,\; f'(2) = 3\)일 때, 다음 극한값을 구하시오.</p>
+      <ol>
+        <li>\(\lim_{h \to 0} \frac{f(2 + 3h) - f(2 - 2h)}{h}\):
+          \(f\)가 \(x=2\)에서 미분가능하므로 이중 증분 공식을 적용하면 \((3 - (-2))f'(2) = 5 \times 3 = \mathbf{15}\).
+        </li>
+        <li>\(\lim_{x \to 2} \frac{x\,f(2) - 2\,f(x)}{x - 2}\):
+          분자에 \(2\,f(2)\)를 빼고 더한다!
+          $$ \lim_{x \to 2} \frac{(x - 2)f(2) - 2\{f(x) - f(2)\}}{x - 2} = f(2) - 2\,f'(2) = 5 - 2(3) = \mathbf{-1} $$
+        </li>
+      </ol>
+      <p><strong>[문제 B]</strong> 함수 \(f(x)\)에 대하여 \(\lim_{h \to 0} \frac{f(a + 2h) - f(a - h)}{h} = 6\)이면 \(f'(a) = 2\)이다. (참 / 거짓 판별)</p>
+      <ul>
+        <li><strong>정답: 거짓(X)</strong>. 반례: \(f(x) = |x - a|\)이면 \(h &gt; 0\)일 때 \(\frac{2h - h}{h} = 1\), \(h &lt; 0\)일 때 \(\frac{-2h - (-h)}{h} = -1\)로 발산하므로 이 경우는 반례가 못 되지만, <strong>불연속 함수</strong> \(f(a) = 2a + 1,\; f(x) = 2x\;(x \neq a)\)를 잡으면 \(h \neq 0\)에서 \(\frac{2(a+2h) - 2(a-h)}{h} = 6\)으로 극한값이 \(6\)이지만 \(x=a\)에서 불연속(\(f(a) = 2a+1 \neq 2a\))이므로 <strong>미분불가능</strong>이다!</li>
+        <li><strong>교훈</strong>: 식에 고정점 \(f(a)\)가 빠져 있는 극한은 \(x = a\)에서의 함숫값 \(f(a)\)조차 확인하지 못하므로, 연속성도 미분가능성도 절대 보장하지 못한다!</li>
+      </ul>
+    </div>
+
+    <h2>미분가능성과 연속성의 관계</h2>
+    <p>
+      미분계수 \(f'(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}\) 역시 극한값이므로, \(f'(a)\)가 존재하려면
+      <strong>우미분계수</strong> \(f'_+(a) = \lim_{h \to 0^+} \frac{f(a+h) - f(a)}{h}\)와
+      <strong>좌미분계수</strong> \(f'_-(a) = \lim_{h \to 0^-} \frac{f(a+h) - f(a)}{h}\)가 모두 유한한 실수로 존재하고 서로 같아야 합니다.
+      이때 함수 \(f(x)\)는 \(x = a\)에서 <strong>미분가능(Differentiable)</strong>하다고 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>미분가능성과 연속성의 포함 관계</strong>
+      $$ \text{\(x=a\)에서 미분가능} \quad \Longrightarrow \quad \text{\(x=a\)에서 연속} $$
+      $$ \text{(대우) } \text{\(x=a\)에서 불연속} \quad \Longrightarrow \quad \text{\(x=a\)에서 미분불가능} $$
+      <p><strong>주의</strong>: 역(\(\text{연속} \implies \text{미분가능}\))은 <strong>거짓</strong>이다! (대표 반례: \(f(x) = |x|\)의 \(x = 0\))</p>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · \(x = a\)에서 미분가능하면 \(x = a\)에서 연속이다</strong>
+      <p>\(f(x)\)가 \(x = a\)에서 미분가능하므로 \(f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}\)가 유한한 실수 값으로 존재한다. \(x \neq a\)일 때 다음 항등식을 세우고 극한을 취한다.</p>
+      $$ \begin{aligned}
+      \lim_{x \to a} \{f(x) - f(a)\}
+      &= \lim_{x \to a} \left\{ \frac{f(x) - f(a)}{x - a} \cdot (x - a) \right\} \\
+      &= \lim_{x \to a} \frac{f(x) - f(a)}{x - a} \cdot \lim_{x \to a} (x - a) \\
+      &= f'(a) \cdot 0 = 0
+      \end{aligned} $$
+      <p>따라서 \(\lim_{x \to a} f(x) = f(a)\)가 성립하므로 \(f(x)\)는 \(x = a\)에서 연속이다. \(\blacksquare\)</p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>연속성과 미분가능성의 4가지 상태 및 미분불가능 3유형 비교표</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>대표 함수 (\(x=0\))</th>
+          <th>연속 여부</th>
+          <th>좌·우미분계수</th>
+          <th>미분가능 여부 및 기하적 특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 매끄러운 곡선</strong></td>
+          <td>\(f(x) = x^2\)</td>
+          <td>연속 (O)</td>
+          <td>\(f'_-(0) = 0 = f'_+(0)\)</td>
+          <td><strong>미분가능 (O)</strong> · 유일한 접선 \(y = 0\) 존재</td>
+        </tr>
+        <tr>
+          <td><strong>② 첨점 (뾰족점)</strong></td>
+          <td>\(f(x) = |x|\)</td>
+          <td>연속 (O)</td>
+          <td>\(f'_-(0) = -1 \neq +1 = f'_+(0)\)</td>
+          <td><strong>미분불가능 (X)</strong> · 그래프가 꺾여 좌·우 기울기 불일치</td>
+        </tr>
+        <tr>
+          <td><strong>③ 불연속점</strong></td>
+          <td>\(f(x) = [x]\) (가우스)</td>
+          <td>불연속 (X)</td>
+          <td>발산 또는 미정의</td>
+          <td><strong>미분불가능 (X)</strong> · 끊어져 있으므로 대우 명제로 즉시 탈락</td>
+        </tr>
+        <tr>
+          <td><strong>④ 수직접선 (심화)</strong></td>
+          <td>\(f(x) = x^{1/3}\)</td>
+          <td>연속 (O)</td>
+          <td>\(\lim_{h\to 0} h^{-2/3} = +\infty\)</td>
+          <td><strong>미분불가능 (X)</strong> · 부드럽지만 접선이 \(y\)축과 평행(기울기 무한대)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>수능·내신 핵심 전략: 구간별 함수 &amp; 곱함수의 미분가능성</h3>
+    <ol>
+      <li><strong>구간별 정의 함수</strong> \(f(x) = \begin{cases} g(x) & (x \ge a) \\ h(x) & (x &lt; a) \end{cases}\) (\(g, h\)는 다항함수)가 \(x = a\)에서 미분가능할 조건:
+        <ul>
+          <li><strong>1단계 (연속 조건)</strong>: \(g(a) = h(a)\) (경계에서 끊어지지 않음)</li>
+          <li><strong>2단계 (기울기 일치)</strong>: \(g'(a) = h'(a)\) (경계에서 꺾이지 않음)</li>
+        </ul>
+      </li>
+      <li><strong>첨점·불연속 함수와 다항함수의 곱 \(h(x) = f(x)g(x)\)</strong>:
+        <ul>
+          <li>\(f(x) = |x - a|\)처럼 \(x = a\)에서 연속이지만 첨점인 함수에 다항함수 \(g(x)\)를 곱했을 때 \(x = a\)에서 미분가능할 필요충분조건은 <strong>\(g(a) = 0\)</strong>! (즉 \((x-a)\) 인수를 1개 이상 가지면 첨점이 매끄러워진다!)</li>
+          <li>\(f(x)\)가 \(x = a\)에서 유한 점프 불연속(\(\lim_{x\to a^-} f \neq \lim_{x\to a^+} f\))일 때, \(f(x)g(x)\)가 연속이 되려면 \(g(a) = 0\)이 필요하고, <strong>미분가능까지 되려면 \(g(a) = 0\) 이고 \(g'(a) = 0\)</strong> (즉 \((x-a)^2\) 인수를 가져야 함)!</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="example-box">
+      <strong>대표 예제 1-2 · 구간별 함수와 절댓값 곱함수의 미분가능성</strong>
+      <p><strong>[문제 A]</strong> 함수 \(f(x) = \begin{cases} x^3 - 2x + 1 & (x \ge 1) \\ ax^2 + bx + 2 & (x &lt; 1) \end{cases}\)가 실수 전체에서 미분가능하도록 상수 \(a, b\)를 정하시오.</p>
+      <ul>
+        <li>1단계 (\(x=1\) 연속): 우극한·함숫값 \(1 - 2 + 1 = 0\), 좌극한 \(a + b + 2\) → \(a + b = -2\).</li>
+        <li>2단계 (\(x=1\) 미분계수 일치): 우도함수 \(3x^2 - 2\big|_{x=1} = 1\), 좌도함수 \(2ax + b\big|_{x=1} = 2a + b\) → \(2a + b = 1\).</li>
+        <li>연립하면 \(a = \mathbf{3},\; b = \mathbf{-5}\).</li>
+      </ul>
+      <p><strong>[문제 B]</strong> 함수 \(F(x) = |x - 2|(x^2 + ax + 4)\)가 실수 전체에서 미분가능할 때 상수 \(a\)의 값을 구하시오.</p>
+      <ul>
+        <li>\(x \neq 2\)에서는 다항함수이므로 항상 미분가능하다. 오직 \(x = 2\)에서만 좌·우미분계수를 조사하면 된다.</li>
+        <li>\(g(x) = x^2 + ax + 4\)라 하면 \(x &gt; 2\)에서 \(F(x) = (x-2)g(x)\), \(x &lt; 2\)에서 \(F(x) = -(x-2)g(x)\).</li>
+        <li>우미분계수: \(F'_+(2) = \lim_{x\to 2^+}\frac{(x-2)g(x)-0}{x-2} = g(2)\), 좌미분계수: \(F'_-(2) = -g(2)\).</li>
+        <li>\(g(2) = -g(2) \iff g(2) = 0 \implies 4 + 2a + 4 = 0 \implies \mathbf{a = -4}\).</li>
+      </ul>
+    </div>
+
+    <h2>도함수의 정의와 다항함수의 미분법</h2>
+    <p>
+      함수 \(y = f(x)\)가 정의역의 각 원소 \(x\)에서 미분가능할 때, 각각의 \(x\)에 미분계수 \(f'(x)\)를 대응시키는 새로운 함수를
+      \(f(x)\)의 <strong>도함수(Derivative Function)</strong>라 합니다.
+      점 \(a\) 하나에서의 숫자가 아니라, 임의의 점 \(x\)에서의 접선 기울기를 한꺼번에 출력하는 '기울기 공장'입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>도함수의 정의와 다항함수 미분 공식 총정리</strong>
+      $$ f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \lim_{\Delta x \to 0} \frac{f(x + \Delta x) - f(x)}{\Delta x} $$
+      <p><strong>표기법</strong>: \(f'(x),\; y',\; \frac{dy}{dx},\; \frac{d}{dx}f(x)\) (뉴턴 표기 \(f'(x)\) vs 라이프니츠 표기 \(\frac{dy}{dx}\))</p>
+      <ol>
+        <li><strong>상수함수</strong>: \(y = c \implies y' = 0\)</li>
+        <li><strong>거듭제곱 함수</strong> (\(n\)은 양의 정수): \(y = x^n \implies y' = n x^{n-1}\)</li>
+        <li><strong>실수배·합·차의 미분법 (선형성)</strong>:
+          $$ \{c f(x)\}' = c f'(x), \qquad \{f(x) \pm g(x)\}' = f'(x) \pm g'(x) $$
+        </li>
+        <li><strong>곱의 미분법</strong>:
+          $$ \{f(x)g(x)\}' = f'(x)g(x) + f(x)g'(x) $$
+          $$ \{f(x)g(x)h(x)\}' = f'(x)g(x)h(x) + f(x)g'(x)h(x) + f(x)g(x)h'(x) $$
+        </li>
+        <li><strong>다항함수의 \(n\)제곱 미분 (기본 활용)</strong> (\(n\)은 양의 정수):
+          $$ \big[\{f(x)\}^n\big]' = n \{f(x)\}^{n-1} \cdot f'(x) $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · \((x^n)' = nx^{n-1}\), 곱의 미분법 \((fg)' = f'g + fg'\), 그리고 \((\{f(x)\}^n)'\)</strong>
+      <p><strong>① \((x^n)' = nx^{n-1}\) (\(n \ge 2\) 자연수)</strong>: \(x + h = t\)라 두고 \(t^n - x^n\) 인수분해 공식을 적용한다.</p>
+      $$ \begin{aligned}
+      (x^n)' &= \lim_{t \to x} \frac{t^n - x^n}{t - x}
+      = \lim_{t \to x} (t^{n-1} + t^{n-2}x + \cdots + tx^{n-2} + x^{n-1}) \\
+      &= \underbrace{x^{n-1} + x^{n-1} + \cdots + x^{n-1}}_{n\text{개}} = n x^{n-1}
+      \end{aligned} $$
+      <p><strong>② 곱의 미분법 \(\{f(x)g(x)\}' = f'(x)g(x) + f(x)g'(x)\)</strong>: 분자에 \(f(x+h)g(x)\)를 빼고 더한다.</p>
+      $$ \begin{aligned}
+      \{f(x)g(x)\}'
+      &= \lim_{h \to 0} \frac{f(x+h)g(x+h) - f(x)g(x)}{h} \\
+      &= \lim_{h \to 0} \frac{f(x+h)g(x+h) - f(x+h)g(x) + f(x+h)g(x) - f(x)g(x)}{h} \\
+      &= \lim_{h \to 0} f(x+h) \cdot \frac{g(x+h) - g(x)}{h} + \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} \cdot g(x) \\
+      &= f(x)g'(x) + f'(x)g(x)
+      \end{aligned} $$
+      <p><em>(주의: 마지막 줄에서 \(\lim_{h\to 0} f(x+h) = f(x)\)를 쓸 수 있는 이유는 \(f\)가 미분가능 ⇒ 연속이기 때문이다!)</em></p>
+      <p><strong>③ \(\big[\{f(x)\}^n\big]' = n\{f(x)\}^{n-1}f'(x)\) (수학적 귀납법)</strong>: \(n=1\)일 때 자명. \(n=k\)일 때 성립한다고 가정하면, \(n=k+1\)일 때 곱의 미분법으로:</p>
+      $$ \big[\{f(x)\}^{k+1}\big]' = \big[\{f(x)\}^k \cdot f(x)\big]' = k\{f(x)\}^{k-1}f'(x)\cdot f(x) + \{f(x)\}^k f'(x) = (k+1)\{f(x)\}^k f'(x) \quad \blacksquare $$
+    </div>
+
+    <div class="warn-box">
+      <strong>미분법 계산 최다 실수 2대 경보!</strong>
+      <ul>
+        <li><strong>경보 ① 곱의 미분법 오해</strong>: \(\{f(x)g(x)\}' \neq f'(x)g'(x)\)! 예를 들어 \((x \cdot x)' = (x^2)' = 2x\)이지만, 각자 미분해 곱하면 \(1 \times 1 = 1\)로 완전히 틀린다. 반드시 <strong>"앞미·뒤그 + 앞그·뒤미"</strong>로 교대 미분한다!</li>
+        <li><strong>경보 ② \(\big[\{f(x)\}^n\big]'\)에서 속미분 \(f'(x)\) 누락</strong>: \(\{(2x+1)^3\}'\)을 \(3(2x+1)^2\)으로 끝내면 틀린다! 반드시 괄호 안의 도함수 \((2x+1)' = 2\)를 뒤에 곱해 \(3(2x+1)^2 \cdot 2 = 6(2x+1)^2\)을 얻어야 한다.</li>
+      </ul>
+    </div>
+
+    <h3>미분과 나머지정리의 만남 (고1 다항식 완벽 업그레이드)</h3>
+    <p>
+      다항식 \(f(x)\)를 완전제곱식 \((x - a)^2\)으로 나눈 몫을 \(Q(x)\), 나머지를 \(px + q\)라 하면 항등식
+      \(f(x) = (x - a)^2 Q(x) + px + q\)가 성립합니다.
+      양변을 \(x\)에 대하여 미분하면 곱의 미분법에 의해 \(f'(x) = 2(x-a)Q(x) + (x-a)^2 Q'(x) + p\)가 됩니다.
+      두 식에 \(x = a\)를 대입하면 <strong>\(f(a) = pa + q\)</strong>와 <strong>\(f'(a) = p\)</strong>를 단번에 얻습니다!
+      특히 <strong>\(f(x)\)가 \((x - a)^2\)으로 나누어떨어질 필요충분조건은 \(f(a) = 0 \text{ 이고 } f'(a) = 0\)</strong>입니다.
+    </p>
+
+    <div class="example-box">
+      <strong>대표 예제 1-3 · 곱의 미분법, \((f(x))^n\) 활용 및 제곱식 나눗셈</strong>
+      <ol>
+        <li><strong>곱과 거듭제곱 미분</strong>: \(y = (x^2 + 1)(2x - 3)^4\)의 도함수:
+          $$ \begin{aligned}
+          y' &= (2x)(2x - 3)^4 + (x^2 + 1) \cdot 4(2x - 3)^3 \cdot 2 \\
+          &= 2(2x - 3)^3 \big\{ x(2x - 3) + 4(x^2 + 1) \big\} = \mathbf{2(2x - 3)^3 (6x^2 - 3x + 4)}
+          \end{aligned} $$
+        </li>
+        <li><strong>나머지정리 응용</strong>: 다항식 \(x^{10} - 3x^3 + 5\)를 \((x - 1)^2\)으로 나눈 나머지를 구하시오.
+          <ul>
+            <li>항등식 설정: \(x^{10} - 3x^3 + 5 = (x - 1)^2 Q(x) + ax + b\).</li>
+            <li>\(x = 1\) 대입: \(1 - 3 + 5 = a + b \implies a + b = 3\).</li>
+            <li>양변 미분: \(10x^9 - 9x^2 = 2(x-1)Q(x) + (x-1)^2 Q'(x) + a\).</li>
+            <li>\(x = 1\) 대입: \(10 - 9 = a \implies a = 1\), 따라서 \(b = 2\). 구하는 나머지는 <strong>\(x + 2\)</strong>.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 미분계수 변형 극한의 전제, 미분가능⇒연속, 도함수·곱의 미분법</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "평균 속력이 시속 80km인 자동차가 특정 시각에 과속 단속 카메라에 시속 110km로 찍혔습니다. 카메라가 찰나의 순간을 재는 원리와 '할선이 접선으로 변하는 그림'은 어떻게 같은 이야기일까요?" ② "직사각형 가로 \(f(x)\)와 세로 \(g(x)\)가 동시에 조금씩 늘어날 때, 넓이 \(f(x)g(x)\)의 증가량 그림에서 왜 \(f'g'\)이 아니라 \(f'g + fg'\) 두 띠가 살아남을까요?" ③ "첨점이 있는 \(y = |x|\)를 현미경으로 1,000배 확대해도 여전히 V자로 뾰족한 반면, \(y = x^2\)을 1,000배 확대하면 어떻게 보일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>변형 극한 기계적 암기(\(\frac{f(a+ph)-f(a+qh)}{h} = (p-q)f'(a)\))</strong>: 미분가능 조건이 없는 문제에서도 무조건 공식을 들이댑니다. <em>처방</em>: \(f(x)=|x|\)의 대칭차분 \(\lim_{h\to 0}\frac{|h|-|-h|}{2h}=0\)과 불연속 함수 반례를 첫 차시에 강하게 대비시켜 <strong>"고정점 \(f(a)\) 유무 &amp; 양방향 접근"</strong> 체크리스트를 습관화합니다. ② <strong>곱의 미분법 \((fg)' = f'g'\) 오답</strong>: 극한의 곱 성질 \(\lim(fg) = \lim f \cdot \lim g\)와 혼동합니다. <em>처방</em>: 가로 \(f\), 세로 \(g\)인 직사각형이 \(\Delta f, \Delta g\)만큼 늘어난 넓이 도식을 그리면 \(\Delta(fg) = (\Delta f)g + f(\Delta g) + (\Delta f)(\Delta g)\)에서 모서리 작은 사각형 \(\frac{\Delta f \Delta g}{h} \to 0\)이 소멸하고 두 변 띠만 남는다는 직관이 평생 각인됩니다. ③ <strong>\((f(x))^n\) 속미분 누락</strong>: \(((2x+1)^2)'\)을 직접 전개해 미분한 결과(\(8x+4\))와 속미분 없이 미분한 오답(\(4x+2\))을 나란히 비교시켜 스스로 오류를 발견하게 합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: <strong>'미분가능 = 현미경 줌-인 시 직선화(국소 선형성)'</strong> 비유를 적극 활용하세요. 판서 왼쪽에는 <em>미분가능 ⊂ 연속 ⊂ 함수</em> 벤다이어그램을 그리고, 경계 바깥에 <em>연속이지만 미분불가 = 뾰족점 \(|x|\)</em>, <em>불연속 = 끊긴 점</em>을 명확히 배치합니다. 도함수 유도에서는 반드시 \((x^2)'=2x,\; (x^3)'=3x^2\)을 정의로 직접 계산해 본 뒤에 일반 \((x^n)'=nx^{n-1}\) 공식으로 도약해야 공식 암기 부작용을 막을 수 있습니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 공통수학1의 인수분해·나머지정리(특히 \((x-a)^2\) 나눗셈)와 미적분Ⅰ 1단원의 \(\frac{0}{0}\) 부정형 극한이 여기서 하나로 결합됩니다. 후속으로 2절의 접선의 방정식, 3절의 절댓값 함수 \(|f(x)-k|\) 미분불가능성 분석, 그리고 미적분Ⅱ의 합성함수·몫의 미분법으로 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 로피탈 정리(미적분Ⅱ 범위 외)를 선행 학습한 학생이 미분계수 정의 문항을 무조건 분자·분모 미분으로 풀다 순환논리나 미분불가 반례에서 무너지는 경우가 많습니다. 서술형 평가에서는 반드시 <strong>"\(f(a)\)를 빼고 더하는 변형 과정"</strong> 또는 <strong>"좌·우미분계수 각각의 극한값 서술"</strong>을 채점 요소에 명시하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 접선의 방정식과 평균값 정리 -->
+    <!-- ===================================================================== -->
+    <h1>접선의 방정식과 평균값 정리</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12미적Ⅰ-02-05</var> <var>12미적Ⅰ-02-06</var></span>
+      <ul>
+        <li><strong>고1 직선의 방정식</strong>: 점 \((x_1, y_1)\)을 지나고 기울기가 \(m\)인 직선의 방정식은 \(y - y_1 = m(x - x_1)\). 두 직선의 평행 조건 \(m_1 = m_2\), 수직 조건 \(m_1 m_2 = -1\).</li>
+        <li><strong>고1 이차함수의 접선과 고차방정식</strong>: 중근(\(D=0\))의 기하적 의미(접함), 삼차방정식의 근과 계수의 관계 및 조립제법.</li>
+        <li><strong>미적분Ⅰ 1단원 최대·최소 정리</strong>: 닫힌구간 \([a, b]\)에서 연속인 함수는 그 구간에서 반드시 최댓값과 최솟값을 가진다 — 롤의 정리 증명의 핵심 엔진!</li>
+      </ul>
+    </div>
+
+    <h2>접선의 방정식 3가지 유형과 곡선 밖의 점 전략</h2>
+    <p>
+      고1에서는 원이나 포물선(이차곡선)에 대해서만 판별식 \(D = 0\)으로 접선을 구할 수 있었지만,
+      삼차·사차 이상의 곡선에서는 판별식을 쓸 수 없습니다.
+      미분계수 \(f'(a)\)가 곧 점 \((a, f(a))\)에서의 접선 기울기이므로, 미분가능한 모든 곡선의 접선 문제가 <strong>단 하나의 공식</strong>으로 통일됩니다.
+      접선 문제가 어떤 형태로 출제되든 만능 열쇠는 언제나 <strong>'접점의 좌표를 \((t, f(t))\)로 먼저 설정하는 것'</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>접선의 방정식 3가지 표준 유형 (만능 공식: \(y - f(t) = f'(t)(x - t)\))</strong>
+      <ol>
+        <li><strong>유형 ① 곡선 위의 점 \((a, f(a))\)가 주어진 경우</strong>:
+          $$ y - f(a) = f'(a)(x - a) $$
+          <em>(참고 · 법선의 방정식: 점 \((a, f(a))\)를 지나고 접선에 수직인 직선. \(f'(a) \neq 0\)일 때 \(y - f(a) = -\frac{1}{f'(a)}(x - a)\))</em>
+        </li>
+        <li><strong>유형 ② 접선의 기울기 \(m\)이 주어진 경우</strong>:
+          접점 \((t, f(t))\)를 두고 방정식 <strong>\(f'(t) = m\)</strong>을 풀어 접점 \(t\)를 구한 뒤, \(y - f(t) = m(x - t)\)에 대입한다.
+        </li>
+        <li><strong>유형 ③ 곡선 밖의 점 \((p, q)\)에서 그은 접선</strong>:
+          ① 접점을 \((t, f(t))\)로 설정하여 접선 \(y - f(t) = f'(t)(x - t)\)를 세운다.<br>
+          ② 이 직선이 점 \((p, q)\)를 지나므로 <strong>\(q - f(t) = f'(t)(p - t)\)</strong>를 \(t\)에 관한 방정식으로 풀어 모든 실근 \(t\)를 구한다.<br>
+          ③ 구한 각 \(t\)를 접선 식에 대입한다.
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>접선의 방정식 3유형 전략 및 핵심 주의사항 비교표</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>주어진 정보</th>
+          <th>핵심 풀이 절차</th>
+          <th>흔한 실수 및 주의점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 위의 점</strong></td>
+          <td>접점 \((a, f(a))\)</td>
+          <td>\(f'(a)\) 계산 → \(y - f(a) = f'(a)(x - a)\)</td>
+          <td>곡선 <strong>위의 점</strong>이라도 '그 점에서 그은 접선'인지 '곡선 위의 점에서 그은 <em>또 다른</em> 접선'인지 문맥 확인!</td>
+        </tr>
+        <tr>
+          <td><strong>② 기울기</strong></td>
+          <td>기울기 \(m\) (평행/수직 직선)</td>
+          <td>\(f'(t) = m\)의 실근 \(t\) 구하기 → 접선 대입</td>
+          <td>삼차함수에서 \(f'(t)=m\)은 이차방정식이므로 접점이 최대 2개까지 나올 수 있음</td>
+        </tr>
+        <tr>
+          <td><strong>③ 밖의 점</strong></td>
+          <td>지나는 외부 점 \((p, q)\)</td>
+          <td>접점 \((t, f(t))\) 설정 → \(q - f(t) = f'(t)(p - t)\) 풀이</td>
+          <td>외부 점 \((p, q)\)를 접점으로 착각해 \(f'(p)\)를 기울기로 쓰는 치명적 오류 금지!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>삼차함수 변곡점 기준 곡선 밖의 점에서 그을 수 있는 접선의 개수 영역</h3>
+    <p>
+      삼차함수 \(y = f(x)\)에서 곡선 밖의 점 \((p, q)\)를 지나도록 접선을 그을 때, 접점 \(t\)에 관한 방정식
+      $$ g(t) = f'(t)(t - p) - f(t) + q = 0 $$
+      은 \(t\)에 관한 삼차방정식입니다.
+      특히 <strong>삼차함수는 하나의 직선이 서로 다른 두 점에서 동시에 접하는 '이중접선'을 가질 수 없으므로</strong>,
+      방정식 \(g(t) = 0\)의 <strong>서로 다른 실근 \(t\)의 개수가 곧 점 \((p, q)\)에서 그을 수 있는 서로 다른 접선의 개수와 1:1로 정확히 일치</strong>합니다!
+    </p>
+    <p>
+      구체적으로 \(f(x) = x^3 - 3x\) (변곡점 \(I(0, 0)\), 변곡접선 \(y = -3x\))에서 계산해 보면,
+      \(q = (3t^2 - 3)p - 2t^3 \iff 2t^3 - 3pt^2 + (3p + q) = 0\)이 됩니다.
+      좌변 \(h(t) = 2t^3 - 3pt^2 + 3p + q\)의 도함수는 \(h'(t) = 6t(t - p)\)이므로 극값은 \(t = 0\)과 \(t = p\)에서 발생하며,
+      두 극값의 곱은
+      $$ h(0) \cdot h(p) = (q + 3p)\{q - (p^3 - 3p)\} $$
+      입니다! 즉, <strong>곡선 \(y = f(x)\) 자체</strong>와 <strong>변곡접선 \(y = -3x\)</strong> 두 경계가 좌표평면을 분할하여 접선의 개수를 완벽히 결정합니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 340" width="700" height="340" role="img" aria-label="삼차함수 변곡점과 변곡접선 기준 접선 개수 영역 분포">
+        <rect x="0" y="0" width="700" height="340" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1e293b">삼차함수 y = x³ − 3x에서 점 (p, q)의 위치별 접선 개수 영역 (변곡점 I와 변곡접선 기준)</text>
+
+        <!-- Plot frame background (1-tangent default base tint) -->
+        <rect x="60" y="42" width="390" height="256" fill="rgba(217, 119, 6, 0.09)" stroke="#cbd5e1" stroke-width="1.2" />
+
+        <!-- Exact 3-tangent regions (green tint): between curve and inflection tangent y=-3x -->
+        <path d="M 255.0,170.0 L 145.7,42.0 L 60.0,42.0 L 60.0,298.0 L 74.9,298.0 L 81.6,269.5 L 88.3,243.8 L 95.0,220.6 L 101.6,199.9 L 108.3,181.5 L 115.0,165.4 L 121.6,151.6 L 128.3,139.7 L 135.0,129.9 L 141.6,121.8 L 148.3,115.6 L 155.0,111.0 L 161.6,107.9 L 168.3,106.3 L 175.0,106.1 L 181.6,107.0 L 188.3,109.1 L 195.0,112.3 L 201.7,116.4 L 208.3,121.3 L 215.0,126.9 L 221.7,133.1 L 228.3,139.9 L 235.0,147.0 L 241.7,154.5 L 248.3,162.2 L 255.0,170.0 Z"
+          fill="rgba(47, 133, 90, 0.17)" />
+        <path d="M 255.0,170.0 L 364.3,298.0 L 450.0,298.0 L 450.0,42.0 L 435.1,42.0 L 428.4,70.5 L 421.7,96.2 L 415.0,119.4 L 408.4,140.1 L 401.7,158.5 L 395.0,174.6 L 388.4,188.4 L 381.7,200.3 L 375.0,210.1 L 368.4,218.2 L 361.7,224.4 L 355.0,229.0 L 348.4,232.1 L 341.7,233.7 L 335.0,233.9 L 328.4,233.0 L 321.7,230.9 L 315.0,227.7 L 308.3,223.6 L 301.7,218.7 L 295.0,213.1 L 288.3,206.9 L 281.7,200.1 L 275.0,193.0 L 268.3,185.5 L 261.7,177.8 L 255.0,170.0 Z"
+          fill="rgba(47, 133, 90, 0.17)" />
+
+        <!-- Axes inside plot box -->
+        <line x1="60" y1="170" x2="458" y2="170" stroke="#64748b" stroke-width="1.2" />
+        <polygon points="458,170 451,166 451,174" fill="#64748b" />
+        <text x="462" y="174" font-size="12" font-style="italic" fill="#475569">x</text>
+
+        <line x1="255" y1="304" x2="255" y2="36" stroke="#64748b" stroke-width="1.2" />
+        <polygon points="255,36 251,43 259,43" fill="#64748b" />
+        <text x="262" y="40" font-size="12" font-style="italic" fill="#475569">y</text>
+
+        <!-- Inflection tangent y = -3x -->
+        <line x1="145.7" y1="42" x2="364.3" y2="298" stroke="#c53030" stroke-width="2.1" stroke-dasharray="6,3" />
+        <text x="152" y="60" font-size="11.5" font-weight="700" fill="#c53030">변곡접선</text>
+        <text x="152" y="74" font-size="11" fill="#c53030">y = −3x</text>
+
+        <!-- Exact cubic curve y = x^3 - 3x -->
+        <path d="M 74.9,298.0 L 81.5,270.0 L 88.0,244.7 L 94.6,221.8 L 101.1,201.3 L 107.7,183.1 L 114.2,167.1 L 120.8,153.2 L 127.3,141.3 L 133.9,131.3 L 140.4,123.2 L 147.0,116.7 L 153.5,111.9 L 160.1,108.5 L 166.6,106.6 L 173.2,106.0 L 179.7,106.6 L 186.3,108.4 L 192.8,111.1 L 199.3,114.8 L 205.9,119.4 L 212.4,124.6 L 219.0,130.6 L 225.5,137.0 L 232.1,143.9 L 238.6,151.1 L 245.2,158.6 L 251.7,166.2 L 258.3,173.8 L 264.8,181.4 L 271.4,188.9 L 277.9,196.1 L 284.5,203.0 L 291.0,209.4 L 297.6,215.4 L 304.1,220.6 L 310.7,225.2 L 317.2,228.9 L 323.7,231.6 L 330.3,233.4 L 336.8,234.0 L 343.4,233.4 L 349.9,231.5 L 356.5,228.1 L 363.0,223.3 L 369.6,216.8 L 376.1,208.7 L 382.7,198.7 L 389.2,186.8 L 395.8,172.9 L 402.3,156.9 L 408.9,138.7 L 415.4,118.2 L 422.0,95.3 L 428.5,70.0 L 435.1,42.0"
+          fill="none" stroke="#1e3a8a" stroke-width="2.8" />
+        <text x="372" y="64" font-size="12" font-weight="700" fill="#1e3a8a">y = f(x)</text>
+
+        <!-- Region badges -->
+        <rect x="74" y="84" width="60" height="24" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#2f855a" stroke-width="1.2" />
+        <text x="104" y="100" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">3개 영역</text>
+
+        <rect x="376" y="246" width="60" height="24" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#2f855a" stroke-width="1.2" />
+        <text x="406" y="262" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">3개 영역</text>
+
+        <rect x="285" y="95" width="60" height="24" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#b45309" stroke-width="1.2" />
+        <text x="315" y="111" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">1개 영역</text>
+
+        <rect x="166" y="246" width="60" height="24" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#b45309" stroke-width="1.2" />
+        <text x="196" y="262" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">1개 영역</text>
+
+        <!-- Inflection point I(0,0) -->
+        <circle cx="255" cy="170" r="5.5" fill="#c53030" stroke="#ffffff" stroke-width="1.6" />
+        <rect x="266" y="148" width="90" height="20" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#c53030" stroke-width="1" />
+        <text x="311" y="162" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">변곡점 I (1개)</text>
+
+        <!-- Right Legend Box -->
+        <rect x="478" y="42" width="208" height="256" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="582" y="66" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">영역별 그을 수 있는 접선 개수</text>
+        <line x1="490" y1="75" x2="674" y2="75" stroke="#e2e8f0" stroke-width="1" />
+
+        <rect x="492" y="88" width="14" height="14" rx="3" fill="rgba(47, 133, 90, 0.25)" stroke="#2f855a" stroke-width="1.2" />
+        <text x="513" y="99" font-size="12" fill="#166534"><tspan font-weight="700">3개</tspan> (초록 영역 2곳)</text>
+        <text x="513" y="115" font-size="10.8" fill="#475569">곡선과 변곡접선 사이 영역</text>
+
+        <rect x="492" y="132" width="14" height="14" rx="3" fill="rgba(217, 119, 6, 0.2)" stroke="#b45309" stroke-width="1.2" />
+        <text x="513" y="143" font-size="12" fill="#92400e"><tspan font-weight="700">1개</tspan> (주황 영역 2곳)</text>
+        <text x="513" y="159" font-size="10.8" fill="#475569">곡선 안쪽 오목한 내부 영역</text>
+
+        <line x1="492" y1="183" x2="506" y2="183" stroke="#1e3a8a" stroke-width="2.8" />
+        <text x="513" y="187" font-size="12" fill="#1e3a8a"><tspan font-weight="700">2개</tspan> (경계선 위)</text>
+        <text x="513" y="203" font-size="10.8" fill="#475569">곡선 위 ∪ 변곡접선 위</text>
+        <text x="513" y="218" font-size="10.8" fill="#475569">(단, 변곡점 I는 제외!)</text>
+
+        <circle cx="499" cy="240" r="4.5" fill="#c53030" />
+        <text x="513" y="244" font-size="12" fill="#c53030"><tspan font-weight="700">1개</tspan> (변곡점 I 자체)</text>
+        <text x="513" y="260" font-size="10.8" fill="#475569">오직 변곡접선 1개뿐 (삼중근)</text>
+        <text x="492" y="284" font-size="10.5" fill="#64748b">※ 삼차함수는 이중접선 불가 →</text>
+        <text x="502" y="294" font-size="10.5" fill="#64748b">실근 t의 개수 = 접선 개수</text>
+
+        <!-- Bottom note -->
+        <text x="255" y="324" font-size="11.5" text-anchor="middle" fill="#475569">판별식 핵심: h(0)·h(p) = (q + 3p)(q − (p³ − 3p)) 의 부호 (&lt; 0 이면 3개, = 0 이면 2개[I 제외], &gt; 0 이면 1개)</text>
+      </svg>
+      <div class="caption">삼차함수 곡선과 변곡접선은 평면을 4개의 열린 영역으로 나눈다. 곡선과 변곡접선 사이(초록)에서 3개, 안쪽 오목 영역(주황)과 변곡점 I에서 1개, 경계선 위(I 제외)에서 2개의 접선을 그을 수 있다.</div>
+    </div>
+
+    <h2>두 곡선의 공통접선 (접점 공유형 vs 접점 분리형)</h2>
+    <p>
+      두 곡선 \(y = f(x)\)와 \(y = g(x)\)가 하나의 직선에 동시에 접할 때, 두 곡선이 <strong>같은 점</strong>에서 접하는지,
+      <strong>서로 다른 두 점</strong>에서 접하는지에 따라 방정식 구조가 완전히 달라집니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>공통접선 2가지 유형 공식</strong>
+      <ol>
+        <li><strong>유형 A · 한 점 \(x = t\)에서 공통접선을 가질 때 (두 곡선이 접할 때)</strong>:
+          $$ f(t) = g(t) \qquad \text{이고} \qquad f'(t) = g'(t) $$
+          <em>(응용 · 두 곡선이 교점 \(x=t\)에서 직교할 때: \(f(t) = g(t)\) 이고 \(f'(t) \cdot g'(t) = -1\))</em>
+        </li>
+        <li><strong>유형 B · 서로 다른 두 점 \((t_1, f(t_1))\), \((t_2, g(t_2))\)에서 공통접선을 가질 때</strong>:
+          두 접점에서의 접선 기울기와 두 접점을 잇는 평균변화율이 모두 일치해야 한다!
+          $$ f'(t_1) = g'(t_2) = \frac{g(t_2) - f(t_1)}{t_2 - t_1} \qquad (t_1 \neq t_2) $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 삼차함수 접선 3개 조건과 두 곡선의 공통접선</strong>
+      <p><strong>[문제 A]</strong> 점 \((1, a)\)에서 곡선 \(y = x^3 - 3x\)에 서로 다른 세 접선을 그을 수 있도록 하는 실수 \(a\)의 값의 범위를 구하시오.</p>
+      <ul>
+        <li>접점을 \((t, t^3 - 3t)\)라 하면 접선은 \(y - (t^3 - 3t) = (3t^2 - 3)(x - t)\).</li>
+        <li>\((1, a)\)를 대입하여 정리하면 \(a = (3t^2 - 3)(1 - t) + t^3 - 3t = -2t^3 + 3t^2 - 3\).</li>
+        <li>\(h(t) = -2t^3 + 3t^2 - 3\)이라 두면 \(h'(t) = -6t(t - 1) = 0 \implies t = 0, 1\).</li>
+        <li>극솟값 \(h(0) = -3\), 극댓값 \(h(1) = -2\). 방정식 \(h(t) = a\)가 서로 다른 세 실근을 가지려면 <strong>\(-3 &lt; a &lt; -2\)</strong>!
+          <em>(검산: 변곡접선 \(y=-3x\)의 \(x=1\) 값은 \(-3\), 곡선 \(y=x^3-3x\)의 \(x=1\) 값은 \(-2\) → 정확히 두 경계 사이!)</em></li>
+      </ul>
+      <p><strong>[문제 B]</strong> 두 곡선 \(y = x^3 + ax\)와 \(y = bx^2 - 2\)가 점 \((1, c)\)에서 공통접선을 가질 때, 상수 \(a, b, c\)를 구하시오.</p>
+      <ul>
+        <li>접점 공유형(유형 A): \(f(x)=x^3+ax\), \(g(x)=bx^2-2\).</li>
+        <li>① 함숫값 일치 \(f(1) = g(1) = c\): \(1 + a = b - 2 = c\).</li>
+        <li>② 미분계수 일치 \(f'(1) = g'(1)\): \(3 + a = 2b\).</li>
+        <li>①에서 \(b = a + 3\)을 ②에 대입하면 \(3 + a = 2(a + 3) \implies \mathbf{a = -3},\; \mathbf{b = 0},\; \mathbf{c = -2}\).</li>
+      </ul>
+    </div>
+
+    <h2>롤의 정리와 평균값 정리 — 기하적 의미, 엄밀한 증명, 그리고 활용</h2>
+    <p>
+      지금까지 우리는 '함수 \(f(x)\)의 식을 알면 도함수 \(f'(x)\)를 구한다'는 한 방향으로만 이동했습니다.
+      그렇다면 반대로 <strong>'도함수 \(f'(x)\)의 부호만 알면 원래 함수 \(f(x)\)가 증가하는지 감소하는지 알 수 있다'</strong>는 주장은 어떻게 증명할까요?
+      그 거대한 다리를 놓아주는 미분학 최고의 이론적 기둥이 바로 <strong>롤의 정리(Rolle's Theorem)</strong>와 <strong>평균값 정리(Mean Value Theorem, MVT)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>롤의 정리와 평균값 정리</strong>
+      <ol>
+        <li><strong>롤의 정리 (Rolle's Theorem)</strong>:
+          함수 \(f(x)\)가 닫힌구간 \([a, b]\)에서 <strong>연속</strong>이고 열린구간 \((a, b)\)에서 <strong>미분가능</strong>할 때,
+          <strong>\(f(a) = f(b)\)</strong>이면
+          $$ f'(c) = 0 $$
+          인 \(c\)가 열린구간 \((a, b)\)에 <strong>적어도 하나 존재</strong>한다.
+        </li>
+        <li><strong>평균값 정리 (Mean Value Theorem)</strong>:
+          함수 \(f(x)\)가 닫힌구간 \([a, b]\)에서 <strong>연속</strong>이고 열린구간 \((a, b)\)에서 <strong>미분가능</strong>하면
+          $$ \frac{f(b) - f(a)}{b - a} = f'(c) $$
+          인 \(c\)가 열린구간 \((a, b)\)에 <strong>적어도 하나 존재</strong>한다.
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 280" width="700" height="280" role="img" aria-label="롤의 정리와 평균값 정리의 기하적 의미 비교">
+        <rect x="0" y="0" width="700" height="280" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1e293b">롤의 정리와 평균값 정리의 기하적 의미: 양 끝점 할선과 평행한 접선이 구간 내부에 반드시 존재</text>
+
+        <!-- LEFT PANEL: Rolle's Theorem -->
+        <rect x="14" y="38" width="328" height="228" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="178" y="60" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">① 롤의 정리 (Rolle's Theorem)</text>
+        <text x="178" y="77" font-size="11" text-anchor="middle" fill="#475569">f(a) = f(b) ⇒ f'(c) = 0 인 c ∈ (a, b) 존재</text>
+
+        <!-- Left axes -->
+        <line x1="36" y1="224" x2="322" y2="224" stroke="#475569" stroke-width="1.4" />
+        <polygon points="322,224 315,220 315,228" fill="#475569" />
+        <line x1="56" y1="242" x2="56" y2="90" stroke="#475569" stroke-width="1.4" />
+        <polygon points="56,90 52,97 60,97" fill="#475569" />
+
+        <!-- Horizontal line y = f(a) = f(b) -->
+        <line x1="56" y1="184" x2="306" y2="184" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3" />
+        <text x="36" y="188" font-size="10.5" fill="#2563eb">f(a)</text>
+
+        <!-- Smooth wave curve with 2 extrema c1 (max), c2 (min) or clean single peak -->
+        <!-- Parabola arch from (86, 184) to (286, 184) with peak at (186, 114): control (186, 44) -->
+        <path d="M 86 184 Q 186 44 286 184" fill="none" stroke="#1e3a8a" stroke-width="2.6" />
+
+        <!-- Horizontal tangent at c=(186, 114) -->
+        <line x1="126" y1="114" x2="246" y2="114" stroke="#c53030" stroke-width="2.2" />
+        <text x="186" y="104" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">수평접선 f'(c) = 0</text>
+
+        <!-- Drop lines a, c, b -->
+        <line x1="86" y1="184" x2="86" y2="224" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,3" />
+        <line x1="186" y1="114" x2="186" y2="224" stroke="#c53030" stroke-width="1.1" stroke-dasharray="3,3" />
+        <line x1="286" y1="184" x2="286" y2="224" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,3" />
+        <text x="86" y="240" font-size="12" text-anchor="middle" fill="#334155">a</text>
+        <text x="186" y="240" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c53030">c</text>
+        <text x="286" y="240" font-size="12" text-anchor="middle" fill="#334155">b</text>
+
+        <!-- Dots -->
+        <circle cx="86" cy="184" r="4.2" fill="#2563eb" />
+        <circle cx="286" cy="184" r="4.2" fill="#2563eb" />
+        <circle cx="186" cy="114" r="4.8" fill="#c53030" stroke="#fff" stroke-width="1.2" />
+
+        <!-- RIGHT PANEL: Mean Value Theorem -->
+        <rect x="358" y="38" width="328" height="228" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="522" y="60" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">② 평균값 정리 (Mean Value Theorem)</text>
+        <text x="522" y="77" font-size="11" text-anchor="middle" fill="#475569">할선 AB의 기울기 = f'(c) 인 c ∈ (a, b) 존재</text>
+
+        <!-- Right axes -->
+        <line x1="380" y1="224" x2="666" y2="224" stroke="#475569" stroke-width="1.4" />
+        <polygon points="666,224 659,220 659,228" fill="#475569" />
+        <line x1="400" y1="242" x2="400" y2="90" stroke="#475569" stroke-width="1.4" />
+        <polygon points="400,90 396,97 404,97" fill="#475569" />
+
+        <!-- Exact parabola arc A(430, 198) to B(630, 128), control (530, 73): midpoint at t=0.5 is (530, 118), chord midpoint (530, 163), slope -0.35 -->
+        <path d="M 430 198 Q 530 73 630 128" fill="none" stroke="#1e3a8a" stroke-width="2.6" />
+
+        <!-- Slanted secant AB -->
+        <line x1="420" y1="201.5" x2="646" y2="122.4" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3" />
+        <text x="580" y="168" font-size="11" font-weight="700" fill="#2563eb">할선 g(x)</text>
+
+        <!-- Parallel tangent at c=(530, 118) with exact slope -0.35 -->
+        <line x1="460" y1="142.5" x2="600" y2="93.5" stroke="#c53030" stroke-width="2.3" />
+        <text x="518" y="99" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">평행한 접선 (기울기 f'(c))</text>
+
+        <!-- Vertical green arrow showing auxiliary function h(x) = f(x) - g(x) maximized at c -->
+        <line x1="530" y1="118" x2="530" y2="163" stroke="#2f855a" stroke-width="2.2" />
+        <text x="537" y="144" font-size="10.5" font-weight="700" fill="#2f855a">h(c) 최대</text>
+
+        <!-- Drop lines a, c, b -->
+        <line x1="430" y1="198" x2="430" y2="224" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,3" />
+        <line x1="530" y1="163" x2="530" y2="224" stroke="#c53030" stroke-width="1.1" stroke-dasharray="3,3" />
+        <line x1="630" y1="128" x2="630" y2="224" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,3" />
+        <text x="430" y="240" font-size="12" text-anchor="middle" fill="#334155">a</text>
+        <text x="530" y="240" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c53030">c</text>
+        <text x="630" y="240" font-size="12" text-anchor="middle" fill="#334155">b</text>
+
+        <!-- Dots A, B, C -->
+        <circle cx="430" cy="198" r="4.2" fill="#2563eb" />
+        <text x="419" y="193" font-size="11" font-weight="700" fill="#2563eb">A</text>
+        <circle cx="630" cy="128" r="4.2" fill="#2563eb" />
+        <text x="639" y="124" font-size="11" font-weight="700" fill="#2563eb">B</text>
+        <circle cx="530" cy="118" r="4.8" fill="#c53030" stroke="#fff" stroke-width="1.2" />
+      </svg>
+      <div class="caption">평균값 정리는 롤의 정리를 기울여 놓은 버전이다. 곡선 f(x)와 할선 g(x)의 세로 차이 h(x) = f(x) − g(x)에 롤의 정리를 적용하면 h'(c) = 0, 즉 f'(c) = g'(c)가 즉시 도출된다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀한 증명 · 롤의 정리 ⇒ 평균값 정리</strong>
+      <p><strong>[1단계 · 롤의 정리 증명]</strong></p>
+      <ol>
+        <li><strong>\(f(x)\)가 상수함수인 경우</strong>: 모든 \(c \in (a, b)\)에 대하여 \(f'(c) = 0\)이므로 자명하게 성립한다.</li>
+        <li><strong>\(f(x)\)가 상수함수가 아닌 경우</strong>: 닫힌구간 \([a, b]\)에서 연속이므로 최대·최소 정리에 의해 최댓값과 최솟값을 갖는다. \(f(a) = f(b)\)이고 상수함수가 아니므로 최댓값 또는 최솟값 중 적어도 하나는 열린구간 \((a, b)\) 내부의 점 \(x = c\)에서 발생한다.</li>
+        <li>\(x = c\)에서 최댓값을 갖는다고 하자(최솟값도 부등호 방향만 반대). 충분히 작은 모든 \(h\)에 대해 \(f(c + h) - f(c) \le 0\)이므로:
+          $$ f'_+(c) = \lim_{h \to 0^+} \frac{f(c + h) - f(c)}{h} \le 0, \qquad f'_-(c) = \lim_{h \to 0^-} \frac{f(c + h) - f(c)}{h} \ge 0 $$
+          그런데 \(f\)는 \(x = c\)에서 미분가능하므로 \(f'_+(c) = f'_-(c) = f'(c)\)이다. \(0 \le f'(c) \le 0\)이므로 반드시 <strong>\(f'(c) = 0\)</strong>!</li>
+      </ol>
+      <p><strong>[2단계 · 평균값 정리 증명]</strong></p>
+      <p>두 점 \(A(a, f(a))\), \(B(b, f(b))\)를 지나는 할선의 방정식을 \(g(x) = f(a) + \frac{f(b)-f(a)}{b-a}(x - a)\)라 두고, 보조함수 \(h(x) = f(x) - g(x)\)를 정의한다.</p>
+      <ul>
+        <li>\(h(x)\)는 \([a, b]\)에서 연속, \((a, b)\)에서 미분가능하며, \(h(a) = f(a) - f(a) = 0\), \(h(b) = f(b) - f(b) = 0\)이다.</li>
+        <li>따라서 롤의 정리에 의해 \(h'(c) = 0\)인 \(c \in (a, b)\)가 적어도 하나 존재한다.</li>
+        <li>\(h'(x) = f'(x) - \frac{f(b)-f(a)}{b-a}\)이므로 \(h'(c) = 0 \implies \mathbf{f'(c) = \frac{f(b) - f(a)}{b - a}}\). \(\blacksquare\)</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>롤·평균값 정리 조건 깨짐 반례 2종 — 가설 하나라도 빠지면 무너진다!</strong>
+      <ul>
+        <li><strong>열린구간 \((a, b)\) 미분가능 위배</strong>: \(f(x) = |x|\)는 \([-1, 1]\)에서 연속이고 \(f(-1) = f(1) = 1\)이지만, \(x = 0\)에서 미분불가능하다. 실제로 \((-1, 1)\) 안에 \(f'(c) = 0\)인 점은 단 하나도 없다!</li>
+        <li><strong>닫힌구간 \([a, b]\) 연속 위배</strong>: \(f(x) = \begin{cases} x & (0 \le x &lt; 1) \\ 0 & (x = 1) \end{cases}\)은 \((0, 1)\)에서 미분가능하고 \(f(0) = f(1) = 0\)이지만 \(x = 1\)에서 불연속이다. \((0, 1)\)의 모든 점에서 \(f'(x) = 1 \neq 0\)이다!</li>
+      </ul>
+    </div>
+
+    <div class="formula-box">
+      <strong>평균값 정리의 두 가지 절대 따름정리 (다음 단원의 이론적 근거!)</strong>
+      <ol>
+        <li><strong>상수함수 판정</strong>: 어떤 구간에서 항상 \(f'(x) = 0\)이면, \(f(x)\)는 그 구간에서 <strong>상수함수</strong>이다. <em>(임의의 \(x_1 &lt; x_2\)에 대해 \(f(x_2)-f(x_1) = f'(c)(x_2-x_1) = 0\))</em></li>
+        <li><strong>증가·감소 판정</strong>: 열린구간에서 항상 \(f'(x) &gt; 0\)이면, 임의의 \(x_1 &lt; x_2\)에 대해 \(f(x_2) - f(x_1) = f'(c)(x_2 - x_1) &gt; 0\)이므로 \(f(x)\)는 그 구간에서 <strong>증가</strong>한다!</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 평균값 정리의 \(c\) 계산(이차함수 중점 성질)과 극한 활용</strong>
+      <p><strong>[문제 A]</strong> 임의의 이차함수 \(f(x) = px^2 + qx + r\) (\(p \neq 0\))에 대하여 닫힌구간 \([a, b]\)에서 평균값 정리를 만족시키는 \(c\)를 구하시오.</p>
+      <ul>
+        <li>평균변화율: \(\frac{f(b)-f(a)}{b-a} = \frac{p(b^2-a^2)+q(b-a)}{b-a} = p(a+b) + q\).</li>
+        <li>미분계수: \(f'(c) = 2pc + q\). 두 식이 같으므로 \(2pc = p(a+b) \implies \mathbf{c = \frac{a+b}{2}}\) (항상 구간의 정중앙!).</li>
+      </ul>
+      <p><strong>[문제 B]</strong> 미분가능한 함수 \(f(x)\)가 \(\lim_{x \to \infty} f'(x) = 4\)를 만족시킬 때, \(\lim_{x \to \infty} \{f(x + 3) - f(x)\}\)의 값을 구하시오.</p>
+      <ul>
+        <li>구간 \([x, x + 3]\)에 평균값 정리를 적용하면 \(\frac{f(x+3) - f(x)}{(x+3) - x} = f'(c)\)를 만족시키는 \(c \in (x, x + 3)\)이 존재한다.</li>
+        <li>즉 \(f(x+3) - f(x) = 3 f'(c)\). 여기서 \(x \to \infty\)이면 샌드위치(조임) 정리에 의해 \(c \to \infty\)이므로:
+          $$ \lim_{x \to \infty} \{f(x + 3) - f(x)\} = \lim_{c \to \infty} 3 f'(c) = 3 \times 4 = \mathbf{12} $$
+        </li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 접선 3유형 일원화, 삼차함수 접선 영역, 평균값 정리의 존재성</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "점 \((1, 0)\)은 곡선 \(y = x^3 - x\) 위의 점입니다. 그런데 문제에서 '점 \((1, 0)\)에서 곡선에 그은 접선을 <em>모두</em> 구하라'고 합니다. 왜 '접선'이 하나가 아니라 여러 개일 수 있을까요?" ② "서울에서 부산까지 평균 시속 90km로 4시간 만에 도착했습니다. 운전 내내 단 한 순간도 계기판 바늘이 시속 90km를 가리키지 않고 도착하는 것이 물리적으로 가능할까요?" ③ "평균값 정리 증명에서 왜 굳이 복잡한 보조함수 \(h(x) = f(x) - g(x)\)를 만들어서 롤의 정리로 되돌려 풀까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>곡선 밖의 점 \((p, q)\)를 접점으로 착각</strong>: \(y - q = f'(p)(x - p)\)로 직행하는 오답이 매우 흔합니다. <em>처방</em>: 접선 단원 내내 칠판 맨 위에 <strong>"모르면 무조건 접점 \((t, f(t))\)부터 찍어라!"</strong>를 고정 표어로 적어 두고, 주어진 점이 곡선 위에 있는지 먼저 \(f(p) \stackrel{?}{=} q\) 대입 검증하는 루틴을 훈련합니다. ② <strong>삼차함수에서 '곡선 위의 점' 접선을 1개만 구하고 종료</strong>: 곡선 위의 점(변곡점 제외)에서는 그 점 자체가 접점인 접선 1개 외에 곡선의 다른 곳에 접하는 접선이 1개 더 존재해 총 2개입니다! 반드시 \(q - f(t) = f'(t)(p - t)\)를 풀면 \((t - p)^2(t - \alpha) = 0\)으로 중근 1개 + 다른 실근 1개가 나옴을 보여 주세요. ③ <strong>평균값 정리를 '구하는 공식'으로 오해</strong>: 평균값 정리는 \(c\)의 구체적 값을 알려주는 계산 공식이 아니라 <strong>'조건을 만족하는 \(c\)가 열린구간 안에 적어도 하나 존재함'을 보장하는 존재성 정리</strong>임을 사잇값 정리와 대비해 명확히 짚어 줍니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 평균값 정리는 <strong>'고속도로 구간단속 카메라'</strong> 비유가 최고입니다. "구간 평균 속력이 시속 110km를 넘겨 과속 딱지가 날아왔는데, '저는 110km로 달린 적이 한 번도 없습니다!'라고 우길 수 없는 수학적 증거가 바로 평균값 정리다!" 증명 판서에서는 보조함수 \(h(x) = f(x) - g(x)\)를 '곡선과 할선 사이의 수직 막대 길이'로 시각화하여, 양 끝에서는 막대 길이가 \(0\)(\(h(a)=h(b)=0\))이고 가장 긴 지점에서 기울기가 \(0\)이 된다는 그림을 수식 옆에 나란히 그려 주세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 미적분Ⅰ 1단원의 '최대·최소 정리'와 '사잇값 정리'의 논리적 연장선이며, 바로 다음 3단원에서 "\(f'(x) &gt; 0 \implies f\) 증가"를 증명하는 유일한 논리 도구입니다. 후속 미적분Ⅱ에서는 두 함수의 비율을 다루는 코시의 평균값 정리로 확장됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 삼차함수 접선 개수 영역 도식은 단순 암기 공식으로 주입하면 축 회전·평행이동 문제에서 응용이 막힙니다. 반드시 <strong>"\(q = f'(t)(p-t) + f(t)\)의 실근 개수 = 상수함수 \(y=q\)와 삼차곡선 \(y=h(t)\)의 교점 개수"</strong>로 직접 유도해 본 뒤에, 그 기하적 결과물이 변곡접선 영역 그림과 정확히 일치함을 확인시키는 순서로 지도하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 함수의 증가·감소, 극대·극소와 다항함수 그래프 개형 -->
+    <!-- ===================================================================== -->
+    <h1>함수의 증가·감소, 극대·극소와 다항함수 그래프 개형</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12미적Ⅰ-02-07</var> <var>12미적Ⅰ-02-08</var></span>
+      <ul>
+        <li><strong>고1 이차함수의 부호와 판별식</strong>: 모든 실수 \(x\)에 대해 \(ax^2 + bx + c \ge 0\) (\(a &gt; 0\)) \(\iff\) 판별식 \(D \le 0\).</li>
+        <li><strong>고1 삼차방정식의 근의 개수와 인수분해</strong>: 사차함수의 도함수 \(f'(x) = 0\)은 삼차방정식이므로 실근의 구조(서로 다른 3실근 / 중근+단일근 / 1실근+2허근) 분류가 필수.</li>
+        <li><strong>미적분Ⅰ 직전 단원</strong>: 평균값 정리의 따름정리(\(f'(x) &gt; 0 \implies\) 증가), 절댓값 함수의 미분불가능(첨점) 원리.</li>
+      </ul>
+    </div>
+
+    <h2>함수의 증가·감소와 도함수의 부호 — 등호(\(f'(x) \ge 0\)) 포함 주의!</h2>
+    <p>
+      어떤 구간에 속하는 임의의 두 실수 \(x_1, x_2\)에 대하여
+      \(x_1 &lt; x_2 \implies f(x_1) &lt; f(x_2)\)이면 \(f(x)\)는 그 구간에서 <strong>증가한다</strong>고 하고,
+      \(x_1 &lt; x_2 \implies f(x_1) &gt; f(x_2)\)이면 그 구간에서 <strong>감소한다</strong>고 합니다.
+      미분가능한 함수에서는 평균값 정리를 통해 도함수 \(f'(x)\)의 부호로 증가·감소를 판정할 수 있습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>도함수의 부호와 함수의 증가·감소 판정 (등호 위치 정밀 구분!)</strong>
+      <ol>
+        <li><strong>충분조건 (도함수 → 원함수)</strong>: 함수 \(f(x)\)가 열린구간에서
+          <ul>
+            <li>모든 \(x\)에 대하여 <strong>\(f'(x) &gt; 0\)</strong>이면 \(f(x)\)는 그 구간에서 <strong>증가</strong>한다.</li>
+            <li>모든 \(x\)에 대하여 <strong>\(f'(x) &lt; 0\)</strong>이면 \(f(x)\)는 그 구간에서 <strong>감소</strong>한다.</li>
+          </ul>
+        </li>
+        <li><strong>필요조건 (원함수 → 도함수, 등호 필수!)</strong>: 미분가능한 함수 \(f(x)\)가 어떤 구간에서
+          <ul>
+            <li><strong>증가</strong>하면 그 구간의 모든 \(x\)에서 <strong>\(f'(x) \ge 0\)</strong>이다.</li>
+            <li><strong>감소</strong>하면 그 구간의 모든 \(x\)에서 <strong>\(f'(x) \le 0\)</strong>이다.</li>
+          </ul>
+        </li>
+        <li><strong>다항함수(비상수)의 필요충분조건</strong>: 다항함수는 어떤 구간 전체에서 항등적으로 \(f'(x) = 0\)이 될 수 없으므로(고립된 유한 개의 점에서만 \(0\)),
+          $$ \text{삼차함수 \(f(x)\)가 실수 전체에서 증가 (\(a &gt; 0\))} \iff \text{모든 \(x\)에서 } f'(x) \ge 0 \iff f'(x) = 0\text{의 판별식 } D \le 0 $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>수능·내신 부등호 실수 1위! · \(f'(x) &gt; 0\) vs \(f'(x) \ge 0\)</strong>
+      <ul>
+        <li><strong>반례 ① \(f(x) = x^3\)</strong>: \(f'(x) = 3x^2 \ge 0\)이므로 \(x = 0\)에서 순간적으로 \(f'(0) = 0\)이지만, \(x_1 &lt; x_2 \implies x_1^3 &lt; x_2^3\)이 성립하여 <strong>실수 전체에서 엄격히 증가</strong>한다! 따라서 "삼차함수가 실수 전체에서 증가할 조건"을 풀 때 판별식 \(D &lt; 0\)으로 등호를 빼먹으면 100% 틀린다! 반드시 <strong>\(D \le 0\)</strong>!</li>
+        <li><strong>반례 ② 역의 일반적 실패</strong>: 일반 미분가능 함수에서는 \(f'(x) \ge 0\)이라고 해서 반드시 증가하는 것은 아니다. 예를 들어 상수함수 \(f(x) = 5\)는 모든 실수에서 \(f'(x) = 0 \ge 0\)이지만 증가함수가 아니다! (오직 \(f'(x)=0\)인 점이 <strong>구간을 이루지 않고 고립점</strong>일 때만 증가한다.)</li>
+        <li><strong>동치 표현 암기장</strong>: 삼차함수 \(f(x)\)가 ① 실수 전체에서 증가(또는 감소)한다 \(\iff\) ② <strong>일대일대응(역함수가 존재)</strong>이다 \(\iff\) ③ <strong>극값을 갖지 않는다</strong> \(\iff\) ④ 이차방정식 \(f'(x) = 0\)의 판별식 <strong>\(D \le 0\)</strong>!</li>
+      </ul>
+    </div>
+
+    <h2>극대·극소의 엄밀한 정의와 판정 (첨점 극값 &amp; \(f'(a)=0\) 반례)</h2>
+    <p>
+      2015 개정 교육과정 이후(현재 2022 개정 포함) 교과서는 극대와 극소를 미분계수가 아닌 <strong>함숫값의 국소 대소 비교</strong>로 엄밀하게 정의합니다.
+      이 때문에 <strong>미분불가능한 첨점이나 심지어 불연속점에서도 극대·극소가 존재할 수 있다</strong>는 점이 매우 중요합니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>극대·극소의 엄밀한 정의와 도함수 판정법</strong>
+      <ol>
+        <li><strong>정의</strong>: 함수 \(f(x)\)에서 \(x = a\)를 포함하는 <strong>어떤 열린구간</strong>에 속하는 모든 \(x\)에 대하여
+          <ul>
+            <li><strong>\(f(x) \le f(a)\)</strong>이면 \(f(x)\)는 \(x = a\)에서 <strong>극대(Local Maximum)</strong>라 하고, \(f(a)\)를 <strong>극댓값</strong>이라 한다.</li>
+            <li><strong>\(f(x) \ge f(a)\)</strong>이면 \(f(x)\)는 \(x = a\)에서 <strong>극소(Local Minimum)</strong>라 하고, \(f(a)\)를 <strong>극솟값</strong>이라 한다.</li>
+          </ul>
+        </li>
+        <li><strong>미분가능한 함수의 극값 필요조건</strong>: \(f(x)\)가 \(x = a\)에서 <strong>미분가능하고</strong> 극값을 가지면 반드시 <strong>\(f'(a) = 0\)</strong>이다. <em>(역은 거짓! 반례: \(f(x) = x^3\)의 \(x = 0\))</em></li>
+        <li><strong>도함수 부호 변화 판정법 (충분조건)</strong>: \(f(x)\)가 \(x = a\)에서 연속이고, \(x = a\)의 좌우에서 \(f'(x)\)의 부호가
+          <ul>
+            <li><strong>\((+) \to (-)\)</strong>로 바뀌면 \(x = a\)에서 <strong>극대</strong> (증가 → 감소)</li>
+            <li><strong>\((-) \to (+)\)</strong>로 바뀌면 \(x = a\)에서 <strong>극소</strong> (감소 → 증가)</li>
+            <li>부호가 바뀌지 않으면(\((+)\to(+)\) 또는 \((-)\to(-)\)) \(x = a\)에서 <strong>극값이 아니다!</strong></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>극대·극소 핵심 명제 진위(O/X) 판별표 — 내신·수능 킬러 반례집</caption>
+      <thead>
+        <tr>
+          <th>진술 (명제)</th>
+          <th>참/거짓</th>
+          <th>이유 및 결정적 반례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>① \(f(x)\)가 \(x=a\)에서 극값을 가지면 \(f'(a) = 0\)이다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>'미분가능' 전제 누락! 반례: \(f(x) = |x|\)는 \(x=0\)에서 극소이지만 미분불가능</td>
+        </tr>
+        <tr>
+          <td>② 미분가능한 함수 \(f(x)\)가 \(f'(a) = 0\)이면 \(x=a\)에서 극값을 갖는다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>\(f'(a)=0\)은 필요조건일 뿐! 반례: \(f(x) = x^3\)은 \(f'(0)=0\)이나 부호 변화(\(+\to+\)) 없어 극값 아님</td>
+        </tr>
+        <tr>
+          <td>③ 불연속인 점에서도 극댓값 또는 극솟값을 가질 수 있다.</td>
+          <td><strong>O (참)</strong></td>
+          <td>예: \(f(0)=2,\; f(x)=x^2\;(x\neq 0)\)은 \(x=0\)에서 불연속이지만 주변 모두 \(f(x)\le 2\)이므로 극대!</td>
+        </tr>
+        <tr>
+          <td>④ 극댓값은 항상 극솟값보다 크다.</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>극값은 국소 개념! (유리함수 \(y=x+\frac{1}{x}\)이나 구간별 함수에서 극댓값 &lt; 극솟값 가능; 단, 삼차함수에서는 항상 극댓값 &gt; 극솟값)</td>
+        </tr>
+        <tr>
+          <td>⑤ 상수함수 \(f(x) = c\)의 모든 점은 극대이면서 동시에 극소이다.</td>
+          <td><strong>O (참)</strong></td>
+          <td>정의의 부등호에 등호(\(\le, \ge\))가 포함되므로 \(c \le c\)와 \(c \ge c\)를 동시에 만족!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 410" width="700" height="410" role="img" aria-label="도함수 f'(x)의 부호 변화와 원함수 f(x) 그래프 개형의 2단 정렬 대응">
+        <rect x="0" y="0" width="700" height="410" fill="#ffffff" />
+        <text x="18" y="24" font-size="14" font-weight="700" fill="#1e293b">2단 정렬 해독법: 도함수 y = f'(x)의 부호(높낮이) ⇔ 원함수 y = f(x)의 증감(기울기)</text>
+
+        <!-- TOP TIER: y = f'(x) -->
+        <rect x="20" y="38" width="465" height="145" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="32" y="57" font-size="12" font-weight="700" fill="#1e3a8a">[1층] 도함수 y = f'(x)</text>
+        <text x="330" y="57" font-size="11" fill="#475569">예: f'(x) = 3(x−1)(x−3)</text>
+
+        <!-- Shaded areas under f'(x) -->
+        <path d="M 93.8,125.0 L 93.8,50.8 L 100.9,60.0 L 108.0,68.8 L 115.1,77.3 L 122.2,85.3 L 129.4,92.9 L 136.5,100.2 L 143.6,107.0 L 150.8,113.4 L 157.9,119.4 L 165.0,125.0 Z"
+          fill="rgba(47, 133, 90, 0.18)" />
+        <path d="M 165.0,125.0 L 174.5,131.8 L 184.0,138.0 L 193.5,143.4 L 203.0,148.0 L 212.5,152.0 L 222.0,155.2 L 231.5,157.8 L 241.0,159.6 L 250.5,160.6 L 260.0,161.0 L 269.5,160.6 L 279.0,159.6 L 288.5,157.8 L 298.0,155.2 L 307.5,152.0 L 317.0,148.0 L 326.5,143.4 L 336.0,138.0 L 345.5,131.8 L 355.0,125.0 Z"
+          fill="rgba(197, 48, 48, 0.16)" />
+        <path d="M 355.0,125.0 L 362.1,119.4 L 369.2,113.4 L 376.4,107.0 L 383.5,100.2 L 390.6,92.9 L 397.8,85.3 L 404.9,77.3 L 412.0,68.8 L 419.1,60.0 L 426.2,50.8 L 426.2,125.0 Z"
+          fill="rgba(47, 133, 90, 0.18)" />
+
+        <!-- Top x-axis -->
+        <line x1="48" y1="125" x2="466" y2="125" stroke="#475569" stroke-width="1.5" />
+        <polygon points="466,125 459,121 459,129" fill="#475569" />
+        <text x="470" y="129" font-size="12" font-style="italic" fill="#475569">x</text>
+
+        <!-- f'(x) exact curve -->
+        <path d="M 93.8,50.8 L 103.2,63.0 L 112.8,74.5 L 122.2,85.3 L 131.8,95.4 L 141.2,104.8 L 150.8,113.4 L 160.2,121.3 L 169.8,128.5 L 179.2,135.0 L 188.8,140.8 L 198.2,145.8 L 207.8,150.1 L 217.2,153.7 L 226.8,156.6 L 236.2,158.8 L 245.8,160.2 L 255.3,160.9 L 264.8,160.9 L 274.2,160.2 L 283.8,158.8 L 293.2,156.6 L 302.8,153.7 L 312.2,150.1 L 321.8,145.8 L 331.2,140.8 L 340.8,135.0 L 350.2,128.5 L 359.8,121.3 L 369.3,113.4 L 378.8,104.8 L 388.2,95.4 L 397.8,85.3 L 407.2,74.5 L 416.8,63.0 L 426.2,50.8"
+          fill="none" stroke="#2563eb" stroke-width="2.6" />
+
+        <!-- + / - sign labels on top panel -->
+        <text x="116" y="108" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">(+)</text>
+        <text x="260" y="148" font-size="15" font-weight="700" text-anchor="middle" fill="#c53030">(−)</text>
+        <text x="404" y="108" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">(+)</text>
+
+        <!-- BOTTOM TIER: y = f(x) -->
+        <rect x="20" y="198" width="465" height="196" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="32" y="218" font-size="12" font-weight="700" fill="#1e3a8a">[2층] 원함수 y = f(x)</text>
+        <text x="324" y="218" font-size="11" fill="#475569">f(x) = x³ − 6x² + 9x + 1</text>
+
+        <!-- Bottom x-axis -->
+        <line x1="48" y1="365" x2="466" y2="365" stroke="#475569" stroke-width="1.5" />
+        <polygon points="466,365 459,361 459,369" fill="#475569" />
+        <text x="470" y="369" font-size="12" font-style="italic" fill="#475569">x</text>
+
+        <!-- Vertical synchronization lines across both tiers -->
+        <line x1="165" y1="125" x2="165" y2="365" stroke="#166534" stroke-width="1.5" stroke-dasharray="5,3" />
+        <line x1="260" y1="161" x2="260" y2="365" stroke="#6b46c1" stroke-width="1.4" stroke-dasharray="4,3" />
+        <line x1="355" y1="125" x2="355" y2="365" stroke="#c53030" stroke-width="1.5" stroke-dasharray="5,3" />
+
+        <!-- f(x) exact curve -->
+        <path d="M 70.0,343.0 L 79.5,324.5 L 89.0,308.5 L 98.5,294.9 L 108.0,283.5 L 117.5,274.2 L 127.0,267.0 L 136.5,261.5 L 146.0,257.8 L 155.5,255.7 L 165.0,255.0 L 174.5,255.6 L 184.0,257.5 L 193.5,260.3 L 203.0,264.2 L 212.5,268.8 L 222.0,274.0 L 231.5,279.8 L 241.0,286.0 L 250.5,292.4 L 260.0,299.0 L 269.5,305.6 L 279.0,312.0 L 288.5,318.2 L 298.0,324.0 L 307.5,329.2 L 317.0,333.8 L 326.5,337.7 L 336.0,340.5 L 345.5,342.4 L 355.0,343.0 L 364.5,342.3 L 374.0,340.2 L 383.5,336.5 L 393.0,331.0 L 402.5,323.8 L 412.0,314.5 L 421.5,303.1 L 431.0,289.5 L 440.5,273.5 L 450.0,255.0"
+          fill="none" stroke="#1e293b" stroke-width="2.8" />
+
+        <!-- Horizontal tangents at local max and min -->
+        <line x1="130" y1="255" x2="200" y2="255" stroke="#166534" stroke-width="1.8" />
+        <line x1="320" y1="343" x2="390" y2="343" stroke="#c53030" stroke-width="1.8" />
+
+        <!-- Key points -->
+        <circle cx="165" cy="125" r="4.5" fill="#166534" stroke="#fff" stroke-width="1.2" />
+        <circle cx="260" cy="161" r="4" fill="#6b46c1" stroke="#fff" stroke-width="1.2" />
+        <circle cx="355" cy="125" r="4.5" fill="#c53030" stroke="#fff" stroke-width="1.2" />
+
+        <circle cx="165" cy="255" r="5" fill="#166534" stroke="#fff" stroke-width="1.4" />
+        <text x="165" y="245" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">극대 (+ → −)</text>
+
+        <circle cx="260" cy="299" r="4.5" fill="#6b46c1" stroke="#fff" stroke-width="1.4" />
+        <text x="298" y="294" font-size="11" font-weight="700" fill="#6b46c1">변곡점 (f' 극소)</text>
+
+        <circle cx="355" cy="343" r="5" fill="#c53030" stroke="#fff" stroke-width="1.4" />
+        <text x="355" y="360" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">극소 (− → +)</text>
+
+        <!-- Motion arrows on bottom graph -->
+        <text x="104" y="325" font-size="11.5" font-weight="700" fill="#166534">증가 ↗</text>
+        <text x="215" y="325" font-size="11.5" font-weight="700" fill="#c53030">감소 ↘</text>
+        <text x="418" y="328" font-size="11.5" font-weight="700" fill="#166534">증가 ↗</text>
+
+        <!-- x-axis labels -->
+        <text x="165" y="382" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">α = 1</text>
+        <text x="260" y="382" font-size="11.5" font-weight="700" text-anchor="middle" fill="#6b46c1">중점 2</text>
+        <text x="355" y="382" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">β = 3</text>
+
+        <!-- RIGHT SIDEBAR SUMMARY -->
+        <rect x="498" y="38" width="188" height="356" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="592" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">f'(x) → f(x) 번역 사전</text>
+        <line x1="510" y1="72" x2="674" y2="72" stroke="#e2e8f0" stroke-width="1" />
+
+        <text x="510" y="96" font-size="11.5" fill="#166534"><tspan font-weight="700">① f'(x) &gt; 0 (x축 위)</tspan></text>
+        <text x="516" y="113" font-size="11" fill="#475569">⇒ f(x)는 증가 (↗)</text>
+
+        <text x="510" y="142" font-size="11.5" fill="#c53030"><tspan font-weight="700">② f'(x) &lt; 0 (x축 아래)</tspan></text>
+        <text x="516" y="159" font-size="11" fill="#475569">⇒ f(x)는 감소 (↘)</text>
+
+        <text x="510" y="188" font-size="11.5" fill="#166534"><tspan font-weight="700">③ f' 부호 (+) → (−)</tspan></text>
+        <text x="516" y="205" font-size="11" fill="#475569">⇒ f(x) 극대 (∩)</text>
+
+        <text x="510" y="234" font-size="11.5" fill="#c53030"><tspan font-weight="700">④ f' 부호 (−) → (+)</tspan></text>
+        <text x="516" y="251" font-size="11" fill="#475569">⇒ f(x) 극소 (∪)</text>
+
+        <text x="510" y="280" font-size="11.5" fill="#6b46c1"><tspan font-weight="700">⑤ f' 꼭짓점 (기울기 최소)</tspan></text>
+        <text x="516" y="297" font-size="11" fill="#475569">⇒ f(x) 변곡점 (점대칭 중심)</text>
+
+        <rect x="508" y="316" width="168" height="64" rx="6" fill="rgba(197, 48, 48, 0.08)" stroke="rgba(197, 48, 48, 0.35)" stroke-width="1" />
+        <text x="592" y="335" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">⚠ 치명적 함정 주의</text>
+        <text x="592" y="352" font-size="10.5" text-anchor="middle" fill="#475569">f'(x)가 x축에 접하기만 하면</text>
+        <text x="592" y="368" font-size="10.5" text-anchor="middle" fill="#475569">부호 변화 없음 ⇒ 극값 X!</text>
+      </svg>
+      <div class="caption">도함수 그래프 y = f'(x)에서 보아야 할 것은 f'(x)의 증감이 아니라 'x축 위(+)인가 아래(−)인가'라는 부호이다. f'(x)의 x절편(부호 반전점)을 수직으로 내려 찍으면 원함수 f(x)의 극대·극소가 한눈에 완성된다.</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 증감의 등호(f'(x) ≥ 0), 극값의 엄밀한 정의, 2단 정렬 판서법</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "\(f(x) = x^3\)은 \(x=0\)에서 잠깐 평평하게 누웠다가 다시 올라갑니다. 과연 이 함수는 실수 전체에서 '증가한다'고 말할 수 있을까요?" ② "등산로 꼭대기가 둥근 흙산(\(y = -x^2\))이 아니라 칼날처럼 뾰족한 암봉(\(y = -|x|\))이면, 그 정상은 극댓값이 아닐까요?" ③ "\(y = f'(x)\)의 그래프가 오른쪽 아래로 내려가고 있을 때, 원래 함수 \(y = f(x)\)도 감소하고 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>\(f'(x)\)의 감소와 \(f(x)\)의 감소 혼동</strong>: 도함수 그래프가 내려가면 원함수도 감소한다고 착각하는 오류가 압도적 1위입니다. <em>처방</em>: 도함수 그래프를 볼 때는 무조건 <strong>"\(x\)축을 수면으로 보고, 물 위(\(+\))면 무조건 상승, 물 아래(\(-\))면 무조건 하강!"</strong>이라는 색칠 규칙을 적용하세요. \(f'(x)\)가 양수 영역에서 내려가고 있어도 여전히 물 위(\(+\))이므로 \(f(x)\)는 '속도가 줄어들 뿐 계속 상승' 중입니다! ② <strong>극값을 \(f'(a)=0\)과 동일시</strong>: 2015 개정 이전 구교과서 잔재로 "미분해서 0 되는 점 = 극값"으로 오인합니다. <em>처방</em>: \(|x|\)(미분불가 극값)와 \(x^3\)(\(f'=0\) 비극값) 두 카드를 항상 한 쌍으로 칠판에 붙여 두고 <strong>'부호 변화 유무'</strong>로 판정하게 합니다. ③ <strong>삼차함수 증가 조건에서 등호 누락(\(D &lt; 0\))</strong>: \(f(x)=x^3\)을 예로 들어 "한 점에서 기울기가 \(0\)이어도 왼쪽 점보다 오른쪽 점이 무조건 더 높으므로 증가다!"를 확인시킵니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 증감표를 매번 길게 그리는 대신, 위 그림처럼 칠판 위·아래 <strong>2단 정렬 판서법</strong>을 표준 루틴으로 정착시키세요. 위층에 \(f'(x)\)를 그리고 \(x\)절편에서 분필로 점선을 수직 낙하시킨 뒤, 아래층에 바로 화살표(↗ ∩ ↘ ∪ ↗)로 \(f(x)\)를 스케치하면 학생들의 그래프 해독 속도가 3배 이상 빨라집니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 직전 단원 평균값 정리로 "\(f' &gt; 0 \implies\) 증가"를 증명한 직후에 연결되며, 곧바로 이어지는 삼차·사차함수 그래프 개형과 미적분Ⅰ 3단원의 정적분으로 정의된 함수 \(g(x) = \int_a^x f(t)\,dt\) (\(g'(x) = f(x)\)) 해석으로 100% 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 평가 문항에는 반드시 <strong>"\(y = f'(x)\) 그래프(접하는 중근 포함)를 제시하고 \(f(x)\)의 극값 개수와 증가 구간을 고르는 문항"</strong>을 포함하세요. \(f'(x)\)가 \(x\)축에 튕기는(접하는) 지점을 극값으로 세는 학생을 정확히 진단할 수 있습니다.</li>
+      </ul>
+    </details>
+
+    <h2>삼차함수의 3가지 개형과 대칭성·접선 비율 관계 (\(1:\sqrt{3}\), \(1:2\))</h2>
+    <p>
+      최고차항 계수가 양수(\(a &gt; 0\))인 삼차함수 \(f(x) = ax^3 + bx^2 + cx + d\)의 도함수는 이차함수 \(f'(x) = 3ax^2 + 2bx + c\)입니다.
+      따라서 이차방정식 \(f'(x) = 0\)의 판별식 \(\frac{D}{4} = b^2 - 3ac\)의 부호에 따라 삼차함수의 개형은 <strong>정확히 3가지</strong>로 분류됩니다.
+      (\(a &lt; 0\)이면 상하 반전!)
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>삼차함수 \(f(x) = ax^3 + bx^2 + cx + d\) (\(a &gt; 0\))의 3가지 개형 완벽 분류</caption>
+      <thead>
+        <tr>
+          <th>판별식 (\(f'(x)=0\))</th>
+          <th>도함수 \(f'(x)\) 그래프</th>
+          <th>원함수 \(f(x)\) 개형</th>
+          <th>극값 개수</th>
+          <th>일대일대응(역함수)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① \(D &gt; 0\)</strong><br>(서로 다른 두 실근 \(\alpha &lt; \beta\))</td>
+          <td>\(x\)축과 서로 다른 두 점에서 교차 (\(+ \to - \to +\))</td>
+          <td>극대·극소를 모두 갖는 <strong>N자형 곡선</strong></td>
+          <td><strong>2개</strong> (극대 1, 극소 1)</td>
+          <td>X (역함수 없음)</td>
+        </tr>
+        <tr>
+          <td><strong>② \(D = 0\)</strong><br>(중근 \(\alpha\))</td>
+          <td>\(x\)축에 접함 (\(+ \to 0 \to +\))</td>
+          <td>\(x = \alpha\)에서 수평접선(변곡점), <strong>계속 증가</strong></td>
+          <td><strong>0개</strong> (극값 없음)</td>
+          <td><strong>O</strong> (실수 전체 증가)</td>
+        </tr>
+        <tr>
+          <td><strong>③ \(D &lt; 0\)</strong><br>(서로 다른 두 허근)</td>
+          <td>\(x\)축 위에 떠 있음 (항상 \(+\))</td>
+          <td>수평접선 없이 <strong>단조 증가</strong></td>
+          <td><strong>0개</strong> (극값 없음)</td>
+          <td><strong>O</strong> (실수 전체 증가)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>삼차함수의 절대 성질: 변곡점 점대칭과 비율 관계 (\(1:2\), \(1:\sqrt{3}\), 극값 차 공식)</h3>
+    <p>
+      삼차함수는 겉보기와 달리 놀라운 기하적 대칭성을 숨기고 있습니다.
+      도함수 \(f'(x) = 3ax^2 + 2bx + c\)가 대칭축 \(x = -\frac{b}{3a}\)에 대해 좌우 선대칭이기 때문에,
+      원래 삼차함수 \(y = f(x)\)는 반드시 <strong>변곡점 \(I\left(-\frac{b}{3a},\; f\!\left(-\frac{b}{3a}\right)\right)\)에 대하여 완벽한 점대칭</strong>입니다!
+      이 대칭성에서 수능 다항함수 추론의 시간을 절반으로 줄여 주는 핵심 비율 관계가 도출됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>삼차함수 핵심 대칭·비율 관계 &amp; 극값 차 공식 (\(f(x)=ax^3+bx^2+cx+d\), 극점 \(\alpha &lt; \beta\))</strong>
+      <ol>
+        <li><strong>변곡점 점대칭</strong>: 변곡점의 \(x\)좌표는 \(x_I = -\frac{b}{3a} = \frac{\alpha + \beta}{2}\) (두 극점의 정중앙!).
+          모든 실수 \(t\)에 대해 \(f(x_I + t) + f(x_I - t) = 2 f(x_I)\).</li>
+        <li><strong>\(1 : 1 : 1\) (또는 \(2 : 1\)) 접선 비율 관계</strong>:
+          극댓점(또는 극솟점)에서 그은 수평접선이 곡선과 다시 만나는 점의 \(x\)좌표를 \(\gamma\)라 하면,
+          $$ (\text{극대 } \alpha \text{ ~ 변곡 } x_I) : (\text{변곡 } x_I \text{ ~ 극소 } \beta) : (\text{극소 } \beta \text{ ~ 재교점 } \gamma) = \mathbf{1 : 1 : 1} $$
+          즉 <strong>\((\text{접점 } \alpha \text{ ~ 다른 극점 } \beta) : (\text{다른 극점 } \beta \text{ ~ 재교점 } \gamma) = \mathbf{2 : 1}\)</strong>!
+          <em>(일반화: 기울기가 \(m\)인 임의의 접선에서도 접점 \(A\), 변곡점 \(I\), 교점 \(B\)의 \(x\)좌표는 \((A\text{ ~ }I):(I\text{ ~ }B) = 1:2\)!)</em>
+        </li>
+        <li><strong>\(1 : \sqrt{3}\) 비율 관계</strong>:
+          변곡점 \(I\)를 지나는 수평선 \(y = f(x_I)\)가 곡선과 만나는 양쪽 교점의 \(x\)좌표를 \(x_1, x_2\)라 하면,
+          $$ (\text{변곡점 ~ 극점}) : (\text{변곡점 ~ 수평교점}) = \mathbf{1 : \sqrt{3}} $$
+        </li>
+        <li><strong>극댓값과 극솟값의 차 공식</strong>:
+          $$ \big|f(\beta) - f(\alpha)\big| = \frac{|a|}{2}(\beta - \alpha)^3 $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof-box">
+      <strong>증명 · 삼차함수 점대칭, \(1:2\) 및 \(1:\sqrt{3}\) 비율, 극값 차 공식</strong>
+      <p>삼차함수 \(f(x)\)의 변곡점을 원점 \((0, 0)\)으로 평행이동하면 이차항과 상수항이 소거되어 기함수 <strong>\(g(t) = a(t^3 - 3k^2 t)\)</strong> (\(a &gt; 0,\; k &gt; 0\)) 꼴이 된다. (이 자체가 원점 점대칭 \(g(-t) = -g(t)\) 증명!)</p>
+      <ol>
+        <li><strong>극점과 \(1:\sqrt{3}\) 비율</strong>: \(g'(t) = 3a(t^2 - k^2) = 0 \implies\) 극점은 \(t = -k\) (극대)와 \(t = +k\) (극소).
+          한편 변곡 수평선 \(y = 0\)과의 교점은 \(a t(t^2 - 3k^2) = 0 \implies t = -\sqrt{3}k,\; 0,\; +\sqrt{3}k\).
+          따라서 \((\text{원점 ~ 극점}) : (\text{원점 ~ 교점}) = k : \sqrt{3}k = \mathbf{1 : \sqrt{3}}\)!</li>
+        <li><strong>\(1:1:1\) (\(2:1\)) 비율</strong>: 극댓값은 \(g(-k) = 2ak^3\). 수평접선 \(y = 2ak^3\)과의 교점은
+          $$ a(t^3 - 3k^2 t) = 2ak^3 \iff t^3 - 3k^2 t - 2k^3 = 0 \iff (t + k)^2(t - 2k) = 0 $$
+          접점 \(t = -k\) (중근), 변곡점 \(t = 0\), 극소 \(t = k\), 재교점 \(t = 2k\)이므로 간격이 정확히 <strong>\(k : k : k = 1 : 1 : 1\)</strong> (즉 \((-k \text{ ~ } k):(k \text{ ~ } 2k) = \mathbf{2 : 1}\))!</li>
+        <li><strong>극댓값과 극솟값의 차</strong>: 극댓값 \(2ak^3\), 극솟값 \(-2ak^3\)이므로 차이는 \(4ak^3\).
+          두 극점 사이 거리 \(\beta - \alpha = 2k\)이므로 \(k = \frac{\beta - \alpha}{2}\)를 대입하면:
+          $$ 4a\left(\frac{\beta - \alpha}{2}\right)^3 = \frac{4a}{8}(\beta - \alpha)^3 = \mathbf{\frac{a}{2}(\beta - \alpha)^3} \qquad \blacksquare $$
+        </li>
+      </ol>
+    </div>
+
+    <h2>사차함수의 4가지 개형과 비율 관계 (\(3:1\), \(1:\sqrt{2}\))</h2>
+    <p>
+      최고차항 계수가 양수(\(a &gt; 0\))인 사차함수 \(f(x) = ax^4 + bx^3 + cx^2 + dx + e\)의 도함수는 <strong>삼차함수 \(f'(x) = 4ax^3 + 3bx^2 + 2cx + d\)</strong>입니다.
+      삼차방정식 \(f'(x) = 0\)은 반드시 적어도 하나의 실근을 가지므로, \(a &gt; 0\)인 사차함수는 <strong>항상 최솟값(극솟값)을 최소 1개 이상</strong> 갖습니다.
+      \(f'(x) = 0\)의 실근 구조에 따라 사차함수는 크게 <strong>4가지 대표 개형</strong>으로 나뉩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>사차함수 \(f(x)\) (\(a &gt; 0\))의 4가지 개형 및 수능 핵심 판정 조건</caption>
+      <thead>
+        <tr>
+          <th>개형 유형</th>
+          <th>\(f'(x) = 0\)의 실근 구조</th>
+          <th>극대 / 극소 개수</th>
+          <th>특징 및 핵심 비율 관계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 비대칭 W형</strong></td>
+          <td>서로 다른 세 실근 \(\alpha &lt; \beta &lt; \gamma\)<br>(\(\beta - \alpha \neq \gamma - \beta\))</td>
+          <td>극대 1, 극소 2</td>
+          <td>두 극솟값이 서로 다름 (\(f(\alpha) \neq f(\gamma)\)). 간격이 넓은 쪽의 극솟값이 더 깊게 내려간다!</td>
+        </tr>
+        <tr>
+          <td><strong>② 대칭 W형<br>(이중극소 대칭형)</strong></td>
+          <td>등차수열인 세 실근<br>(\(\beta - \alpha = \gamma - \beta\))</td>
+          <td>극대 1, 극소 2</td>
+          <td>직선 \(x = \beta\)에 대해 <strong>선대칭</strong>! 두 극솟값이 일치하며, 극대 수평선 교점까지 <strong>\(1 : \sqrt{2}\) 비율</strong> 성립!</td>
+        </tr>
+        <tr>
+          <td><strong>③ 접선형<br>(중근 + 단일근)</strong></td>
+          <td>중근 \(\alpha\)와 다른 단일근 \(\beta\)<br>\(f'(x) = 4a(x-\alpha)^2(x-\beta)\)</td>
+          <td>극대 0, 극소 1</td>
+          <td>\(x = \alpha\)에서 수평접선(삼중근 교차, 극값 아님!). 변곡 수평선 기준 <strong>\((\text{삼중접점 ~ 극소}) : (\text{극소 ~ 재교점}) = 3 : 1\)</strong>!</td>
+        </tr>
+        <tr>
+          <td><strong>④ 단조형<br>(단순 U형)</strong></td>
+          <td>실근 1개 + 허근 2개<br>(또는 삼중근 1개: \((x-\alpha)^4\))</td>
+          <td>극대 0, 극소 1</td>
+          <td>\(x = \alpha\) 외에 접선 기울기 \(0\)인 점 없음. 이차함수와 유사한 매끄러운 U자형.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <strong>사차함수(\(a &gt; 0\)) 극값 존재 판정 초고속 공식</strong>
+      <ul>
+        <li><strong>사차함수가 극댓값을 가질 조건</strong> \(\iff\) 삼차방정식 \(f'(x) = 0\)이 <strong>서로 다른 세 실근</strong>을 가진다! (①, ②형)</li>
+        <li><strong>사차함수가 극값을 오직 1개(극소만) 가질 조건</strong> \(\iff\) \(f'(x) = 0\)이 <strong>중근 또는 허근</strong>을 갖는다! (③, ④형)</li>
+        <li><strong>사차함수 비율 관계 증명 요약</strong>:
+          <ul>
+            <li><strong>\(3 : 1\) 비율 (접선형)</strong>: \(f(x) = a(x - \alpha)^3(x - \gamma) + k\)를 미분하면 \(f'(x) = a(x-\alpha)^2\{4x - (\alpha + 3\gamma)\} = 0\) → 극소 \(x = \frac{\alpha + 3\gamma}{4}\)는 \(\alpha\)와 \(\gamma\)의 <strong>\(3 : 1\) 내분점</strong>!</li>
+            <li><strong>\(1 : \sqrt{2}\) 비율 (대칭 W형)</strong>: \(f(x) = a(x^2 - k^2)^2\)에서 극소는 \(x = \pm k\), 극대는 \(x = 0\)(\(f(0) = ak^4\)). \(f(x) = ak^4\)을 풀면 \(x^2(x^2 - 2k^2) = 0 \implies x = \pm \sqrt{2}k\) → <strong>\(1 : \sqrt{2}\)</strong>!</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 720 465" width="720" height="465" role="img" aria-label="삼차함수 1:2 및 1:√3 비율 관계와 사차함수 4가지 개형 총정리">
+        <rect x="0" y="0" width="720" height="465" fill="#ffffff" />
+
+        <!-- TOP BAND: Cubic ratio box -->
+        <text x="18" y="23" font-size="13.5" font-weight="700" fill="#1e293b">[상단] 삼차함수 4×2 대칭 격자 — 접선 비율 1 : 1 : 1 (2 : 1) 및 변곡 수평선 비율 1 : √3</text>
+        <rect x="14" y="32" width="692" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+
+        <!-- 4x2 symmetry grid centered at (360, 130), unit x=100px (x=-2,-1,0,1,2 -> 160,260,360,460,560), y=+-2 -> 74, 186 -->
+        <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3">
+          <line x1="160" y1="74" x2="160" y2="186" />
+          <line x1="260" y1="74" x2="260" y2="186" />
+          <line x1="360" y1="64" x2="360" y2="196" stroke="#6b46c1" stroke-width="1.2" />
+          <line x1="460" y1="74" x2="460" y2="186" />
+          <line x1="560" y1="74" x2="560" y2="186" />
+        </g>
+
+        <!-- Upper tangent y=2 (py=74), midline y=0 (py=130), lower tangent y=-2 (py=186) -->
+        <line x1="130" y1="74" x2="590" y2="74" stroke="#c53030" stroke-width="1.6" stroke-dasharray="5,3" />
+        <line x1="130" y1="130" x2="590" y2="130" stroke="#6b46c1" stroke-width="1.4" />
+        <line x1="130" y1="186" x2="590" y2="186" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3" />
+
+        <!-- Exact cubic curve y=x^3-3x -->
+        <path d="M 148.0,218.7 L 156.0,196.4 L 164.0,176.2 L 172.0,158.1 L 180.0,142.1 L 188.0,128.0 L 196.0,115.7 L 204.0,105.3 L 212.0,96.5 L 220.0,89.2 L 228.0,83.5 L 236.0,79.2 L 244.0,76.3 L 252.0,74.6 L 260.0,74.0 L 268.0,74.5 L 276.0,76.0 L 284.0,78.5 L 292.0,81.7 L 300.0,85.6 L 308.0,90.3 L 316.0,95.4 L 324.0,101.1 L 332.0,107.1 L 340.0,113.4 L 348.0,120.0 L 356.0,126.6 L 364.0,133.4 L 372.0,140.0 L 380.0,146.6 L 388.0,152.9 L 396.0,158.9 L 404.0,164.6 L 412.0,169.7 L 420.0,174.4 L 428.0,178.3 L 436.0,181.5 L 444.0,184.0 L 452.0,185.5 L 460.0,186.0 L 468.0,185.4 L 476.0,183.7 L 484.0,180.8 L 492.0,176.5 L 500.0,170.8 L 508.0,163.5 L 516.0,154.7 L 524.0,144.3 L 532.0,132.0 L 540.0,117.9 L 548.0,101.9 L 556.0,83.8 L 564.0,63.6 L 572.0,41.3"
+          fill="none" stroke="#1e3a8a" stroke-width="2.7" />
+
+        <!-- Key points on cubic -->
+        <circle cx="260" cy="74" r="4.5" fill="#c53030" />
+        <circle cx="560" cy="74" r="4.5" fill="#c53030" />
+        <circle cx="360" cy="130" r="4.8" fill="#6b46c1" stroke="#fff" stroke-width="1.2" />
+        <circle cx="460" cy="186" r="4.5" fill="#2563eb" />
+        <circle cx="160" cy="186" r="4.5" fill="#2563eb" />
+        <!-- +-sqrt(3) intersections at 360 +- 173.2 = 186.8 and 533.2 -->
+        <circle cx="186.8" cy="130" r="4" fill="#2f855a" />
+        <circle cx="533.2" cy="130" r="4" fill="#2f855a" />
+
+        <!-- Top 1 : 1 : 1 (2 : 1) bracket above y=74 -->
+        <line x1="260" y1="58" x2="560" y2="58" stroke="#c53030" stroke-width="1.5" />
+        <line x1="260" y1="53" x2="260" y2="63" stroke="#c53030" stroke-width="1.5" />
+        <line x1="360" y1="54" x2="360" y2="62" stroke="#c53030" stroke-width="1.2" />
+        <line x1="460" y1="53" x2="460" y2="63" stroke="#c53030" stroke-width="1.5" />
+        <line x1="560" y1="53" x2="560" y2="63" stroke="#c53030" stroke-width="1.5" />
+        <text x="310" y="51" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">1</text>
+        <text x="410" y="51" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">1</text>
+        <text x="510" y="51" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">1</text>
+        <text x="640" y="78" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">극대 접선 (2 : 1)</text>
+        <text x="640" y="134" font-size="11" font-weight="700" text-anchor="middle" fill="#6b46c1">변곡 수평선 (1 : √3)</text>
+        <text x="640" y="190" font-size="11" font-weight="700" text-anchor="middle" fill="#2563eb">극소 접선 (1 : 2)</text>
+
+        <!-- Bottom 1 : sqrt(3) bracket below y=186 -->
+        <line x1="360" y1="208" x2="533.2" y2="208" stroke="#2f855a" stroke-width="1.6" />
+        <line x1="360" y1="203" x2="360" y2="213" stroke="#2f855a" stroke-width="1.5" />
+        <line x1="460" y1="203" x2="460" y2="213" stroke="#2f855a" stroke-width="1.5" />
+        <line x1="533.2" y1="203" x2="533.2" y2="213" stroke="#2f855a" stroke-width="1.5" />
+        <line x1="533.2" y1="130" x2="533.2" y2="203" stroke="#2f855a" stroke-width="1" stroke-dasharray="3,3" />
+        <text x="410" y="226" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">1 (변곡~극소)</text>
+        <text x="497" y="226" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">√3−1</text>
+        <text x="242" y="226" font-size="11" font-weight="700" text-anchor="middle" fill="#2563eb">교점(−2) : 극대(−1) : 변곡(0) : 극소(1)</text>
+
+        <!-- Point tags -->
+        <text x="242" y="92" font-size="10.5" fill="#c53030">극대</text>
+        <text x="370" y="124" font-size="10.5" font-weight="700" fill="#6b46c1">변곡점 I</text>
+        <text x="466" y="177" font-size="10.5" fill="#2563eb">극소</text>
+        <text x="72" y="134" font-size="11" fill="#475569">8칸 대칭 박스</text>
+        <text x="72" y="150" font-size="10.5" fill="#64748b">Δy = (|a|/2)(β−α)³</text>
+
+        <!-- BOTTOM BAND: 4 Quartic Shapes -->
+        <text x="18" y="260" font-size="13.5" font-weight="700" fill="#1e293b">[하단] 사차함수 y = f(x) (a &gt; 0)의 4가지 개형 — 도함수 f'(x) = 0의 실근 구조별 분류</text>
+
+        <!-- Card 1: Asymmetric W -->
+        <rect x="14" y="270" width="166" height="184" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="97" y="290" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">① 비대칭 W형</text>
+        <text x="97" y="305" font-size="10.2" text-anchor="middle" fill="#475569">f'=0 서로 다른 3실근</text>
+        <path d="M 37.6,357.2 L 40.6,375.5 L 43.6,389.1 L 46.6,398.7 L 49.6,404.8 L 52.6,408.0 L 55.6,408.7 L 58.6,407.3 L 61.6,404.4 L 64.6,400.2 L 67.6,395.3 L 70.6,389.8 L 73.6,384.1 L 76.6,378.4 L 79.6,372.9 L 82.6,367.9 L 85.6,363.5 L 88.6,359.9 L 91.6,357.0 L 94.6,355.0 L 97.6,353.8 L 100.6,353.6 L 103.6,354.2 L 106.6,355.5 L 109.6,357.4 L 112.6,359.9 L 115.6,362.6 L 118.6,365.4 L 121.6,368.1 L 124.6,370.3 L 127.6,371.8 L 130.6,372.2 L 133.6,371.1 L 136.6,368.1 L 139.6,362.8 L 142.6,354.6 L 145.6,343.1 L 148.6,327.7"
+          fill="none" stroke="#1e3a8a" stroke-width="2.4" />
+        <circle cx="55.0" cy="408.7" r="3.6" fill="#c53030" />
+        <circle cx="100.0" cy="353.6" r="3.6" fill="#2f855a" />
+        <circle cx="130.0" cy="372.2" r="3.6" fill="#c53030" />
+        <text x="97" y="432" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">극소 2 · 극대 1</text>
+        <text x="97" y="446" font-size="10" text-anchor="middle" fill="#64748b">두 극솟값 높이 다름</text>
+
+        <!-- Card 2: Symmetric W -->
+        <rect x="189" y="270" width="166" height="184" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="272" y="290" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">② 대칭 W형 (이중극소)</text>
+        <text x="272" y="305" font-size="10.2" text-anchor="middle" fill="#475569">f'=0 등차 3실근 (선대칭)</text>
+        <!-- Symmetry axis & horizontal tangent at max -->
+        <line x1="272" y1="316" x2="272" y2="414" stroke="#6b46c1" stroke-width="1.1" stroke-dasharray="3,3" />
+        <line x1="214" y1="368.2" x2="330" y2="368.2" stroke="#2f855a" stroke-width="1.2" stroke-dasharray="4,2" />
+        <path d="M 213.7,313.1 L 216.9,341.4 L 220.2,363.1 L 223.4,379.1 L 226.6,390.2 L 229.9,397.2 L 233.1,400.9 L 236.4,401.8 L 239.6,400.6 L 242.8,397.8 L 246.1,394.0 L 249.3,389.6 L 252.6,384.9 L 255.8,380.4 L 259.0,376.3 L 262.3,372.9 L 265.5,370.3 L 268.8,368.7 L 272.0,368.2 L 275.2,368.7 L 278.5,370.3 L 281.7,372.9 L 285.0,376.3 L 288.2,380.4 L 291.4,384.9 L 294.7,389.6 L 297.9,394.0 L 301.2,397.8 L 304.4,400.6 L 307.6,401.8 L 310.9,400.9 L 314.1,397.2 L 317.4,390.2 L 320.6,379.1 L 323.8,363.1 L 327.1,341.4 L 330.3,313.1"
+          fill="none" stroke="#1e3a8a" stroke-width="2.4" />
+        <circle cx="236.0" cy="401.8" r="3.6" fill="#c53030" />
+        <circle cx="272.0" cy="368.2" r="3.6" fill="#2f855a" />
+        <circle cx="308.0" cy="401.8" r="3.6" fill="#c53030" />
+        <text x="272" y="432" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">극소 2(동일) · 극대 1</text>
+        <text x="272" y="446" font-size="10" text-anchor="middle" fill="#2f855a">비율 관계 1 : √2 성립</text>
+
+        <!-- Card 3: Tangent (Triple + Single) -->
+        <rect x="364" y="270" width="166" height="184" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="447" y="290" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">③ 접선형 (중근+단일근)</text>
+        <text x="447" y="305" font-size="10.2" text-anchor="middle" fill="#475569">f'=0 중근 1 + 실근 1</text>
+        <!-- Horizontal tangent at triple point (408, 340.8) intersecting at (504, 340.8) -->
+        <line x1="382" y1="340.8" x2="514" y2="340.8" stroke="#c53030" stroke-width="1.3" stroke-dasharray="4,2" />
+        <line x1="408" y1="340.8" x2="408" y2="412" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+        <line x1="480" y1="396.1" x2="480" y2="412" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+        <line x1="504" y1="340.8" x2="504" y2="412" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+        <path d="M 382.8,328.8 L 385.2,332.1 L 387.6,334.7 L 390.0,336.7 L 392.4,338.2 L 394.8,339.2 L 397.2,340.0 L 399.6,340.4 L 402.0,340.7 L 404.4,340.8 L 406.8,340.8 L 409.2,340.8 L 411.6,340.8 L 414.0,340.9 L 416.4,341.1 L 418.8,341.5 L 421.2,342.0 L 423.6,342.7 L 426.0,343.6 L 428.4,344.8 L 430.8,346.2 L 433.2,347.8 L 435.6,349.7 L 438.0,351.8 L 440.4,354.2 L 442.8,356.7 L 445.2,359.5 L 447.6,362.4 L 450.0,365.5 L 452.4,368.7 L 454.8,371.9 L 457.2,375.2 L 459.6,378.5 L 462.0,381.6 L 464.4,384.7 L 466.8,387.5 L 469.2,390.0 L 471.6,392.3 L 474.0,394.0 L 476.4,395.3 L 478.8,396.0 L 481.2,396.0 L 483.6,395.2 L 486.0,393.5 L 488.4,390.8 L 490.8,387.1 L 493.2,382.0 L 495.6,375.7 L 498.0,367.8 L 500.4,358.3 L 502.8,347.1 L 505.2,334.0 L 507.6,318.8"
+          fill="none" stroke="#1e3a8a" stroke-width="2.4" />
+        <circle cx="408.0" cy="340.8" r="3.8" fill="#6b46c1" />
+        <circle cx="480.0" cy="396.1" r="3.8" fill="#c53030" />
+        <circle cx="504.0" cy="340.8" r="3.6" fill="#c53030" />
+        <text x="444" y="411" font-size="10.2" font-weight="700" text-anchor="middle" fill="#c53030">3</text>
+        <text x="492" y="411" font-size="10.2" font-weight="700" text-anchor="middle" fill="#c53030">1</text>
+        <text x="447" y="432" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">극소 1 · 극대 0 (삼중접점)</text>
+        <text x="447" y="446" font-size="10" text-anchor="middle" fill="#c53030">수평접선 3 : 1 비율!</text>
+
+        <!-- Card 4: Monotone U -->
+        <rect x="539" y="270" width="167" height="184" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="622" y="290" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">④ 단조 U형</text>
+        <text x="622" y="305" font-size="10.2" text-anchor="middle" fill="#475569">f'=0 실근 1 + 허근 2</text>
+        <path d="M 569.6,311.2 L 573.0,328.5 L 576.4,343.1 L 579.8,355.4 L 583.2,365.6 L 586.6,374.0 L 590.0,380.8 L 593.4,386.3 L 596.8,390.6 L 600.2,394.1 L 603.6,396.7 L 607.0,398.7 L 610.4,400.2 L 613.8,401.2 L 617.2,401.9 L 620.6,402.3 L 624.0,402.4 L 627.4,402.3 L 630.8,401.9 L 634.2,401.2 L 637.6,400.2 L 641.0,398.7 L 644.4,396.7 L 647.8,394.1 L 651.2,390.6 L 654.6,386.3 L 658.0,380.8 L 661.4,374.0 L 664.8,365.6 L 668.2,355.4 L 671.6,343.1 L 675.0,328.5 L 678.4,311.2"
+          fill="none" stroke="#1e3a8a" stroke-width="2.4" />
+        <circle cx="624.0" cy="402.4" r="3.8" fill="#c53030" />
+        <text x="622" y="432" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">극소 1 · 극대 0</text>
+        <text x="622" y="446" font-size="10" text-anchor="middle" fill="#64748b">다른 수평접선 없음</text>
+      </svg>
+      <div class="caption">삼차함수의 8칸 대칭 격자(1:1:1 및 1:√3 비율)와 사차함수의 4가지 개형(비대칭 W, 대칭 W, 3:1 접선형, 단조 U). 다항함수 그래프 추론의 핵심 지형도이다.</div>
+    </div>
+
+    <h2>절댓값 함수 \(|f(x) - k|\)의 미분불가능점 개수 분석 (수능 최고 빈출!)</h2>
+    <p>
+      수능 미적분Ⅰ 킬러·준킬러 문항의 단골 소재는 다항함수 \(f(x)\)에 절댓값을 씌운 함수
+      <strong>\(g(x) = |f(x) - k|\)</strong>의 미분불가능점 개수를 \(k\)의 값에 따라 추적하는 문제입니다.
+      기하적으로 \(|f(x) - k|\)는 수평선 \(y = k\)를 거울 축 삼아 아래쪽 그래프를 위로 접어 올린 모양입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>절댓값 함수 \(|f(x) - k|\)의 교점 \(x = c\) (\(f(c) = k\))에서의 미분가능 판정</strong>
+      <ul>
+        <li><strong>\(f'(c) \neq 0\) (단순 교차, 1중근)</strong>: 접어 올리면 좌·우 미분계수가 \(+f'(c)\)와 \(-f'(c)\)로 서로 달라져 <strong>첨점 → 미분불가능!</strong></li>
+        <li><strong>\(f'(c) = 0\) (접함, 2중근 또는 3중근 이상)</strong>: 접어 올려도 좌·우 미분계수가 모두 \(+0 = -0 = 0\)으로 일치하여 <strong>매끄럽게 미분가능!</strong></li>
+      </ul>
+      <p><em>핵심 결론: \(|f(x) - k|\)의 미분불가능점 개수 \(N(k)\) = 방정식 \(f(x) = k\)의 실근 중 <strong>\(f'(x) \neq 0\)인 단순 교차 근의 개수</strong>!</em></p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>다항함수 개형별 \(|f(x) - k|\)의 미분불가능점 개수 \(N(k)\) 완벽 정리표</caption>
+      <thead>
+        <tr>
+          <th>다항함수 개형</th>
+          <th>수평선 높이 \(k\) 구간</th>
+          <th>미분불가능점 개수 \(N(k)\)</th>
+          <th>수능 핵심 출제 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>삼차함수 (극대 \(M\), 극소 \(m\))</strong></td>
+          <td>\(k &gt; M\) 또는 \(k &lt; m\)<br><strong>\(k = M\) 또는 \(k = m\)</strong><br>\(m &lt; k &lt; M\)</td>
+          <td>1개<br><strong>1개</strong> (접점은 매끄러움!)<br>3개</td>
+          <td>\(N(k)\)는 \(k=m, M\)에서만 불연속! 특히 \(|f(x)-k|\)가 오직 1점에서만 미분불가 \(\iff k \ge M\) 또는 \(k \le m\).</td>
+        </tr>
+        <tr>
+          <td><strong>사차함수 비대칭 W형</strong><br>(극소 \(m_1 &lt; m_2\), 극대 \(M\))</td>
+          <td>\(k \le m_1\)<br>\(m_1 &lt; k \le m_2\)<br>\(m_2 &lt; k &lt; M\)<br>\(k \ge M\)</td>
+          <td><strong>0개</strong><br>2개 (\(k=m_2\)는 2중근 매끄러움!)<br>4개<br>2개 (\(k=M\)도 2중근 매끄러움!)</td>
+          <td>미분불가능점 개수는 항상 <strong>짝수(0, 2, 4)</strong>! 홀수 개가 절대 나올 수 없다!</td>
+        </tr>
+        <tr>
+          <td><strong>사차함수 대칭 W형</strong><br>(극소 \(m_1 = m_2 = m\), 극대 \(M\))</td>
+          <td>\(k \le m\)<br>\(m &lt; k &lt; M\)<br>\(k \ge M\)</td>
+          <td><strong>0개</strong><br>4개<br>2개</td>
+          <td>\(N(k)\)가 2에서 4로 점프하지 않고 <strong>0 → 4 → 2</strong>로 2단계 변화!</td>
+        </tr>
+        <tr>
+          <td><strong>사차함수 접선형 (③형)</strong><br>(삼중접점 높이 \(k_0\), 극소 \(m\))</td>
+          <td>\(k \le m\)<br>\(m &lt; k &lt; k_0\) 또는 \(k &gt; k_0\)<br><strong>\(k = k_0\)</strong></td>
+          <td>0개<br>2개<br><strong>1개!</strong> (삼중근 교차점은 \(f'=0\)!)</td>
+          <td><strong>수능 킬러 1순위!</strong> 사차함수에서 \(|f(x)-k|\)의 미분불가능점이 <strong>오직 1개</strong>일 조건 \(\iff\) <strong>접선형 + \(k = k_0\)</strong>!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 삼차함수 비율 관계 초고속 식 작성 &amp; 사차함수 절댓값 미분불가능점</strong>
+      <p><strong>[문제 A]</strong> 최고차항 계수가 \(1\)인 삼차함수 \(f(x)\)가 \(x = 1\)에서 극댓값 \(4\)를 갖고, \(x = 3\)에서 극솟값을 가질 때, \(f(4)\)의 값과 극솟값을 구하시오.</p>
+      <ul>
+        <li><strong>비율 관계 풀이</strong>: 극대 \(x = 1\), 극소 \(x = 3\)이므로 두 극점 간격은 \(2\), 변곡점은 중점 \(x = 2\).</li>
+        <li>\(1 : 1 : 1\) 비율에 의해 \(y = 4\) (극대 수평접선)와 곡선이 다시 만나는 교점은 \(x = 3 + 1 = \mathbf{4}\)!</li>
+        <li>따라서 \(f(x) - 4 = (x - 1)^2(x - 4) \implies f(x) = (x - 1)^2(x - 4) + 4\).</li>
+        <li>곧바로 <strong>\(f(4) = 4\)</strong>이며, 극솟값은 \(f(3) = 2^2(-1) + 4 = \mathbf{0}\)! <em>(극값 차 공식 검산: \(\frac{1}{2}(3-1)^3 = 4\), \(4 - 4 = 0\) 일치!)</em></li>
+      </ul>
+      <p><strong>[문제 B]</strong> 최고차항 계수가 \(1\)인 사차함수 \(f(x)\)가 \(f(0) = 3\), \(f'(0) = 0\)을 만족시키고, 함수 \(|f(x) - 3|\)이 오직 \(x = 4\) 한 점에서만 미분가능하지 않을 때, \(f(x)\)의 극솟값을 구하시오.</p>
+      <ul>
+        <li>사차함수에서 \(|f(x) - 3|\)이 오직 한 점(\(x = 4\))에서만 미분불가능하려면 \(f(x)\)는 <strong>접선형</strong>이고, \(y = 3\)이 삼중접점(\(x = 0\))과 교점(\(x = 4\))을 지나야 한다!</li>
+        <li>즉 \(f(x) - 3 = x^3(x - 4) \implies f(x) = x^3(x - 4) + 3\).</li>
+        <li>\(3 : 1\) 비율 관계에 의해 극소 지점은 \(0\)과 \(4\)를 \(3 : 1\)로 내분하는 <strong>\(x = 3\)</strong>! <em>(\(f'(x) = 4x^2(x-3) = 0\) 확인)</em></li>
+        <li>따라서 극솟값은 \(f(3) = 3^3(3 - 4) + 3 = -27 + 3 = \mathbf{-24}\).</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 삼차·사차 개형, 비율 관계의 교육적 활용, 절댓값 함수 미분불가능성</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "모든 이차함수가 꼭짓점 대칭축에 대해 좌우 대칭이라면, 삼차함수도 모든 삼차함수가 똑같이 갖고 있는 대칭성이 있을까요?" ② "사차함수 \(y = x^4 - 4x^3\)에 절댓값을 씌워 \(|x^4 - 4x^3|\)을 그리면, \(x = 0\)에서 \(x\)축을 뚫고 지나가는데도 왜 뾰족해지지 않고 부드러울까요?" ③ "최고차항 계수가 양수인 사차함수가 극댓값을 갖지 않는다는 말은 도함수 \(f'(x) = 0\)의 근에 어떤 조건을 거는 것과 같을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>비율 관계의 맹목적 암기 및 오용</strong>: \(1:2\)나 \(3:1\) 비율을 증명 없이 암기하다가 극점이 아닌 임의의 점에서 적용하거나, 삼차함수가 아닌 사차함수에 \(1:2\)를 적용하는 오답이 속출합니다. <em>처방</em>: 반드시 <strong>"\(f(x) - k = a(x - \alpha)^2(x - \beta)\)를 미분하면 \(f'(x) = a(x-\alpha)(3x - \alpha - 2\beta) = 0\)이므로 내분 공식으로 자연히 \(2:1\)이 나온다"</strong>는 2줄 대수 증명을 학생 손으로 직접 쓰게 한 뒤 공식화하세요! ② <strong>"\(x\)축을 뚫고 지나가면 무조건 미분불가"라는 오개념</strong>: 삼중근 \((x-a)^3\)처럼 접하면서 통과(뚫접)하는 경우를 놓칩니다. <em>처방</em>: \(y = |x|\) (1중근, 좌우 기울기 \(\pm 1\) 꺾임)와 \(y = |x^3|\) (3중근, 좌우 기울기 모두 \(0\) 부드러움)을 공학 도구(Desmos)로 나란히 확대해 보여 주면 오개념이 즉시 사라집니다. ③ <strong>사차함수 극댓값 조건을 \(f'(x)=0\) 판별식으로 해결하려는 시도</strong>: 도함수가 삼차식인데 판별식을 찾다 막힙니다. <em>처방</em>: 삼차방정식 \(f'(x)=0\)을 인수분해하거나 상수분리(\(h(x)=k\))하여 '서로 다른 세 실근 조건 = 극대·극소 부호 반대'로 연결하는 흐름을 잡아 주세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 절댓값 함수 \(|f(x) - k|\)는 <strong>'수평선 \(y=k\)를 종이접기 선으로 삼아 아래쪽을 위로 접어 올리기'</strong> 활동으로 지도하세요. 칠판에 삼차·사차 곡선을 크게 그려 두고, 막대자(수평선 \(y=k\))를 바닥에서 천천히 위로 쓸어 올리면서 학생들과 함께 "지금 뾰족점 몇 개? 0개 → 2개 → 4개 → 2개!"를 합창하듯 세어 보면 \(N(k)\) 불연속점 구조가 체화됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 다항식 인수정리(중근과 접함)가 여기서 곡선 그래프와 결합되어 절정에 이르며, 바로 다음 4절의 방정식 \(f(x)=k\) 실근 개수와 3단원 적분의 정적분 넓이 공식(\(\frac{|a|}{6}(\beta-\alpha)^3\), \(\frac{|a|}{12}(\beta-\alpha)^4\))으로 직접 이어집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 서술형에서는 비율 관계(\(1:2\), \(3:1\))만 적고 풀이를 생략하면 감점될 수 있으므로, <strong>"객관식·검산에서는 비율 관계로 10초 만에 답을 찾고, 서술형에서는 \(f'(x) = 0\)을 풀어 내분점을 논리적으로 명시하는 이원화 전략"</strong>을 반드시 안내하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4. 도함수의 활용(최대·최소, 방정식·부등식, 속도·가속도) -->
+    <!-- ===================================================================== -->
+    <h1>도함수의 활용(최대·최소, 방정식·부등식, 속도·가속도)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12미적Ⅰ-02-08</var> <var>12미적Ⅰ-02-09</var> <var>12미적Ⅰ-02-10</var></span>
+      <ul>
+        <li><strong>미적분Ⅰ 1단원 최대·최소 정리</strong>: 닫힌구간 \([a, b]\)에서 연속인 함수는 그 구간에서 반드시 최댓값과 최솟값을 갖는다.</li>
+        <li><strong>고1 방정식과 함수의 교점</strong>: 방정식 \(f(x) = g(x)\)의 실근의 개수 = 두 그래프 \(y = f(x)\)와 \(y = g(x)\)의 교점의 개수.</li>
+        <li><strong>중학 과학·물리 속력 개념</strong>: 평균 속도 = \(\frac{\text{위치 변화량}}{\text{걸린 시간}} = \frac{\Delta x}{\Delta t}\) → 극한 \(\Delta t \to 0\)을 취하면 순간 속도 \(v(t) = \frac{dx}{dt}\).</li>
+      </ul>
+    </div>
+
+    <h2>닫힌구간에서의 함수의 최대·최소</h2>
+    <p>
+      극댓값과 극솟값은 오직 '자기 주변의 좁은 동네'에서 가장 크거나 작은 <strong>국소적(Local)</strong> 값입니다.
+      반면 <strong>최댓값과 최솟값</strong>은 주어진 구간 <strong>전체(Global)</strong>에서 가장 높은 점과 가장 낮은 점을 찾는 문제입니다.
+      구간이 닫힌구간 \([a, b]\)로 주어지면, 곡선의 양 끝점 \(x = a, x = b\)가 구간 안의 극값보다 더 높거나 낮을 수 있으므로 반드시 후보군에 포함시켜야 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>최대·최소 판정 원칙 (닫힌구간 vs 열린구간 유일 극값)</strong>
+      <ol>
+        <li><strong>닫힌구간 \([a, b]\)에서의 최대·최소 (후보 비교법)</strong>:
+          연속함수 \(f(x)\)의 최댓값과 최솟값은 반드시 다음 <strong>후보 값들</strong> 중에서 결정된다.
+          $$ \Big\{ \text{구간 \((a, b)\) 내부의 모든 극댓값·극솟값} \Big\} \;\cup\; \Big\{ f(a),\; f(b) \Big\} $$
+          이 중 가장 큰 값이 <strong>최댓값</strong>, 가장 작은 값이 <strong>최솟값</strong>이다!
+        </li>
+        <li><strong>열린구간 \((a, b)\)의 유일 극값 정리 (도형 최적화 활용)</strong>:
+          연속함수 \(f(x)\)가 열린구간 \((a, b)\)에서 <strong>극값을 오직 하나만</strong> 가지면,
+          그 극값이 극댓값일 때 곧 구간 전체의 <strong>최댓값</strong>이 되고, 극솟값일 때 곧 구간 전체의 <strong>최솟값</strong>이 된다!
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>최대·최소 문제 감점 1순위 함정 2가지!</strong>
+      <ul>
+        <li><strong>함정 ① 양 끝점 \(f(a), f(b)\) 확인 누락</strong>: 극댓값이 존재하더라도 닫힌구간 끝점의 함숫값이 더 클 수 있다! (예: \(f(x) = x^3 - 3x\) on \([-2, 3]\)에서 극댓값은 \(f(-1)=2\)이지만 최댓값은 끝점 \(f(3) = 18\)!)</li>
+        <li><strong>함정 ② 도형 활용 문제의 정의역(변수의 범위) 누락</strong>: 길이·높이·반지름을 변수 \(x\)로 놓을 때 반드시 양수 조건(예: \(0 &lt; x &lt; 6\))을 명시해야 한다! 구간 밖의 극값(예: \(x = 8\))을 답으로 적으면 오답이다.</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-1 · 닫힌구간 최대·최소와 도형(상자 부피) 최적화</strong>
+      <p><strong>[문제 A]</strong> 닫힌구간 \([-2, 4]\)에서 함수 \(f(x) = x^3 - 3x^2 - 9x + 5\)의 최댓값과 최솟값을 구하시오.</p>
+      <ul>
+        <li>도함수: \(f'(x) = 3x^2 - 6x - 9 = 3(x + 1)(x - 3) = 0 \implies x = -1, 3\) (둘 다 구간 \((-2, 4)\) 내부!).</li>
+        <li>후보 4개 비교:
+          <ul>
+            <li>끝점 \(f(-2) = -8 - 12 + 18 + 5 = 3\)</li>
+            <li>극대 \(f(-1) = -1 - 3 + 9 + 5 = \mathbf{10}\)</li>
+            <li>극소 \(f(3) = 27 - 27 - 27 + 5 = \mathbf{-22}\)</li>
+            <li>끝점 \(f(4) = 64 - 48 - 36 + 5 = -15\)</li>
+          </ul>
+        </li>
+        <li>따라서 최댓값은 <strong>\(10\)</strong> (\(x = -1\)), 최솟값은 <strong>\(-22\)</strong> (\(x = 3\)).</li>
+      </ul>
+      <p><strong>[문제 B]</strong> 한 변의 길이가 \(12\text{ cm}\)인 정사각형 종이의 네 귀퉁이에서 한 변이 \(x\text{ cm}\)인 정사각형을 잘라 내어 뚜껑 없는 상자를 만들 때, 부피의 최댓값을 구하시오.</p>
+      <ul>
+        <li><strong>정의역 설정</strong>: 밑면 한 변 \(12 - 2x &gt; 0\) 이고 높이 \(x &gt; 0 \implies \mathbf{0 &lt; x &lt; 6}\).</li>
+        <li>부피 함수: \(V(x) = x(12 - 2x)^2 = 4x^3 - 48x^2 + 144x\).</li>
+        <li>\(V'(x) = 12x^2 - 96x + 144 = 12(x - 2)(x - 6) = 0\). 열린구간 \((0, 6)\) 안에서 유일한 극값은 \(x = 2\) (극대).</li>
+        <li>따라서 유일 극값 정리에 의해 최댓값은 \(V(2) = 2 \times 8^2 = \mathbf{128\text{ cm}^3}\).</li>
+      </ul>
+    </div>
+
+    <h2>방정식과 부등식에의 활용 (실근 개수 · 상수분리 · 최솟값 증명)</h2>
+
+    <h3>방정식 \(f(x) = 0\)과 \(f(x) = k\)의 실근 개수 — '상수분리 전략'</h3>
+    <p>
+      삼차·사차방정식에서 미정계수 \(k\)가 포함된 실근 개수 문제는 대수적 인수분해보다 <strong>그래프 교점 해석</strong>이 압도적으로 강력합니다.
+      가장 좋은 습관은 <strong>미정계수 \(k\)를 우변에 혼자 남겨 \(f(x) = k\) 꼴로 분리(상수분리)</strong>한 뒤,
+      고정된 곡선 \(y = f(x)\)와 위아래로 오르내리는 수평선 \(y = k\)의 교점 개수를 눈으로 세는 것입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>삼차방정식의 실근 개수 판정 공식</strong>
+      <ol>
+        <li><strong>상수분리형 \(f(x) = k\)</strong> (삼차함수 \(f\)가 극댓값 \(M\), 극솟값 \(m\)을 가질 때):
+          <ul>
+            <li><strong>\(m &lt; k &lt; M\)</strong>: 서로 다른 <strong>세 실근</strong></li>
+            <li><strong>\(k = M\) 또는 \(k = m\)</strong>: 서로 다른 <strong>두 실근</strong> (중근 1개 + 다른 실근 1개)</li>
+            <li><strong>\(k &gt; M\) 또는 \(k &lt; m\)</strong>: 오직 <strong>하나의 실근</strong> (허근 2개)</li>
+          </ul>
+        </li>
+        <li><strong>일반형 \(f(x) = 0\) (극댓값 \(M\), 극솟값 \(m\) 존재 시, 즉 \(y = 0\)인 특수 경우)</strong>:
+          <ul>
+            <li><strong>\(M \cdot m &lt; 0\)</strong> (부호 반대) \(\iff\) 서로 다른 세 실근</li>
+            <li><strong>\(M \cdot m = 0\)</strong> (둘 중 하나가 \(0\)) \(\iff\) 중근 + 다른 한 실근 (서로 다른 두 실근)</li>
+            <li><strong>\(M \cdot m &gt; 0\)</strong> (부호 같음) 또는 극값 없음 \(\iff\) 실근 1개 (허근 2개)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>방정식 \(f(x) = k\)와 부등식 \(f(x) \ge g(x)\)의 그래프 번역 요약표</caption>
+      <thead>
+        <tr>
+          <th>문제 유형</th>
+          <th>대수적 조건</th>
+          <th>그래프 번역 (핵심 판정 기준)</th>
+          <th>필수 주의사항</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>실근의 개수</strong></td>
+          <td>\(f(x) = k\)의 서로 다른 실근 개수</td>
+          <td>\(y = f(x)\)와 수평선 \(y = k\)의 교점 수 (경계: 극댓값·극솟값)</td>
+          <td>'양의 실근 2개, 음의 실근 1개' 등 <strong>근의 부호 조건</strong>이 붙으면 반드시 <strong>\(y\)절편 \(f(0)\)</strong>의 위치까지 함께 비교!</td>
+        </tr>
+        <tr>
+          <td><strong>전 구간 부등식</strong></td>
+          <td>모든 실수 \(x\)에 대해 \(f(x) \ge g(x)\)</td>
+          <td>차함수 \(h(x) = f(x) - g(x)\)의 <strong>최솟값 \(\ge 0\)</strong></td>
+          <td>최고차항이 홀수 차수(삼차)면 전 실수 범위에서 최솟값이 존재하지 않음! (짝수 차수 사차함수에서 주로 출제)</td>
+        </tr>
+        <tr>
+          <td><strong>제한 구간 부등식</strong></td>
+          <td>\(x \ge a\) (또는 \(x &gt; a\))에서 \(h(x) \ge 0\)</td>
+          <td>구간 내 \(h(x)\)의 최솟값 \(\ge 0\) (또는 \(h(a)\ge 0\) &amp; \(h'(x)\ge 0\))</td>
+          <td>열린구간 \(x &gt; a\)에서 \(h(x) &gt; 0\)일 때는 경계에서 <strong>\(h(a) = 0\)도 허용</strong>됨에 주의!</td>
+        </tr>
+        <tr>
+          <td><strong>두 변수 분리 부등식</strong></td>
+          <td>임의의 두 실수 \(x_1, x_2\)에 대해 \(f(x_1) \ge g(x_2)\)</td>
+          <td><strong>\(f(x)\)의 최솟값 \(\ge g(x)\)의 최댓값</strong></td>
+          <td>같은 \(x\)를 쓰는 \(f(x) \ge g(x)\) (\(\min(f-g) \ge 0\))와 완전히 다른 훨씬 강한 조건!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>부등식 증명·성립 조건 2대 치명적 함정!</strong>
+      <ul>
+        <li><strong>함정 ① 열린구간 경계의 등호 (\(x &gt; a\)에서 \(h(x) &gt; 0\))</strong>:
+          예를 들어 \(h(x) = x^3 - 3x^2 + 3x + k\)가 \(x &gt; 0\)에서 항상 \(h(x) &gt; 0\)일 조건을 구해 보자.
+          \(h'(x) = 3(x-1)^2 \ge 0\)이므로 \(h(x)\)는 증가함수이다.
+          \(x = 0\)은 구간 \(x &gt; 0\)에 <strong>포함되지 않으므로</strong>, \(h(0) = k = 0\)이어도 모든 \(x &gt; 0\)에서 \(h(x) &gt; h(0) = 0\)이 엄격히 성립한다!
+          따라서 정답은 \(k &gt; 0\)이 아니라 <strong>\(k \ge 0\)</strong>이다! (반면 닫힌구간 \(x \ge 0\)에서 \(h(x) &gt; 0\)이면 \(k &gt; 0\)!)</li>
+        <li><strong>함정 ② \(f(x) \ge g(x)\) vs \(f(x_1) \ge g(x_2)\) 혼동</strong>:
+          "모든 실수 \(x\)에 대해 \(f(x) \ge g(x)\)"는 같은 세로선 위에서 \(f\)가 \(g\)보다 위에 있으면 충분하므로 \(\min\{f(x) - g(x)\} \ge 0\)이다.
+          반면 "임의의 두 실수 \(x_1, x_2\)에 대해 \(f(x_1) \ge g(x_2)\)"는 \(f\)의 가장 낮은 골짜기가 \(g\)의 가장 높은 봉우리보다도 위에 있어야 하므로 <strong>\(\min f \ge \max g\)</strong>로 풀어야 한다!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-2 · 상수분리 근의 부호 판별 &amp; 두 변수 분리 부등식 비교</strong>
+      <p><strong>[문제 A]</strong> 방정식 \(x^3 - 3x^2 + 2 = k\)가 <strong>서로 다른 두 양의 실근과 하나의 음의 실근</strong>을 갖도록 하는 실수 \(k\)의 범위를 구하시오.</p>
+      <ul>
+        <li>좌변 \(f(x) = x^3 - 3x^2 + 2\)라 두면 \(f'(x) = 3x(x - 2) = 0 \implies x = 0\) (극대), \(x = 2\) (극소).</li>
+        <li><strong>핵심 기준점</strong>: \(y\)절편이자 극댓값 \(f(0) = 2\), 극솟값 \(f(2) = 8 - 12 + 2 = -2\).</li>
+        <li>그래프에서 \(x &lt; 0\) 구간은 \((-\infty, 2)\)를 단조 증가하고, \(x &gt; 0\) 구간은 \((0, 2)\)에서 내려가 \((2, -2)\)를 찍고 올라간다.</li>
+        <li>따라서 수평선 \(y = k\)가 \(x &lt; 0\)에서 1번, \(x &gt; 0\)에서 2번 만나려면 <strong>\(-2 &lt; k &lt; 2\)</strong>!</li>
+      </ul>
+      <p><strong>[문제 B]</strong> 두 함수 \(f(x) = x^4 - 4x + a\)와 \(g(x) = -2x^2 - 4x\)에 대하여 다음 두 조건의 \(a\) 범위를 비교하시오.</p>
+      <ol>
+        <li><strong>모든 실수 \(x\)에 대해 \(f(x) \ge g(x)\)</strong>:
+          차함수 \(h(x) = f(x) - g(x) = x^4 + 2x^2 + a\).
+          \(h'(x) = 4x^3 + 4x = 4x(x^2 + 1) = 0\). 실근은 \(x = 0\) 유일(극소이자 최소)!
+          따라서 최솟값 \(h(0) = a \ge 0 \implies \mathbf{a \ge 0}\).
+        </li>
+        <li><strong>임의의 두 실수 \(x_1, x_2\)에 대해 \(f(x_1) \ge g(x_2)\)</strong>:
+          \(f'(x) = 4x^3 - 4 = 0 \implies x = 1\)에서 \(\min f = f(1) = a - 3\).
+          \(g(x) = -2(x + 1)^2 + 2\)이므로 \(x = -1\)에서 \(\max g = g(-1) = 2\).
+          \(\min f \ge \max g \iff a - 3 \ge 2 \implies \mathbf{a \ge 5}\)! <em>(①의 \(a \ge 0\)보다 훨씬 엄격한 조건임을 확인할 수 있다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 닫힌구간 최대·최소, 상수분리(f(x)=k), 경계 등호 및 두 변수 부등식</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "방정식 \(2x^3 - 3x^2 - 12x + k = 0\)의 실근 개수를 구할 때, 그래프 전체를 위아래로 \(k\)만큼 들어 올리는 것보다 \(-k\)를 우변으로 넘겨 수평선 \(y = -k\)만 움직이는 쪽이 왜 훨씬 실수가 적을까요?" ② "우리 반 키 가장 작은 학생이 옆 반 키 가장 큰 학생보다 크다(\(\min f \ge \max g\))는 말과, 우리 반 1번~30번이 각자 같은 번호 옆 반 학생보다 크다(\(f(x) \ge g(x)\))는 말 중 어느 쪽이 훨씬 이루기 어려운 조건일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>삼차방정식 근의 부호 문제에서 \(y\)절편 \(f(0)\) 무시</strong>: 단순히 '극대·극소 사이'만 적고 \(y\)축(\(x=0\)) 위치를 확인하지 않아 양근·음근 개수를 틀립니다. <em>처방</em>: "근의 <strong>개수</strong>는 극대·극소가 가르고, 근의 <strong>부호</strong>는 \(y\)축(\(f(0)\))이 가른다!"를 짝지어 판서하세요. ② <strong>열린구간 \(x &gt; a\)에서 \(h(a) = 0\) 허용 여부 혼동</strong>: 등호를 붙일지 말지 매번 찍습니다. <em>처방</em>: 구체적인 숫자 대입 검산법을 훈련하세요! 경계값 \(k = 0\)을 직접 식에 넣어 보고 "\(x &gt; 0\)일 때 진짜 \(h(x) &gt; 0\)이 되나? \(x = 0\)은 넣지 않으니까 OK!"라고 직접 확인하는 5초 습관이 가장 안전합니다. ③ <strong>도형 최대·최소에서 증감표 생략</strong>: 열린구간에서 극값이 유일함을 언급하지 않아 서술형에서 감점됩니다. 반드시 "(0, 6)에서 유일한 극댓값이므로 곧 최댓값이다" 한 문장을 적게 하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 상수분리 \(f(x) = k\)는 <strong>'엘리베이터 스캔'</strong> 비유로 가르치면 직관적입니다. 곡선 \(y = f(x)\)는 고정된 산맥이고, \(y = k\)는 수평으로 이동하는 엘리베이터 유리창! 엘리베이터가 지하에서 꼭대기까지 올라가면서 산맥과 만나는 지점 수가 <code>1 → 2(극소) → 3 → 2(극대) → 1</code>로 변하는 순간을 칠판에 실시간으로 그리세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 공통수학1의 '이차방정식 근의 분리(함숫값·판별식·대칭축)'가 다항함수 전체로 일반화된 단계입니다. 후속 미적분Ⅱ에서는 지수·로그·삼각함수의 상수분리(\(\frac{\ln x}{x} = k\) 등)로 확장되어 똑같은 원리가 그대로 재사용됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: \(f(x) = kx\)처럼 일차항 계수에 미정계수 \(k\)가 들어간 방정식은 억지로 \(k = \frac{f(x)}{x}\)로 나누기(미적분Ⅱ 분수함수 범위!)보다, <strong>원점을 지나는 직선 \(y = kx\)가 곡선 \(y = f(x)\)에 접할 때의 기울기 \(k\)</strong>(2절 접선의 방정식!)로 연결해 풀도록 지도해야 미적분Ⅰ 교육과정 범위에 완벽히 부합합니다.</li>
+      </ul>
+    </details>
+
+    <h2>수직선 위 운동: 위치 \(x(t)\) · 속도 \(v(t)\) · 가속도 \(a(t)\)와 운동 방향 전환</h2>
+    <p>
+      미분은 본래 뉴턴이 물체의 운동을 수학적으로 기술하기 위해 발명한 도구입니다.
+      수직선 위를 움직이는 점 \(P\)의 시각 \(t\) (\(t \ge 0\))에서의 위치가 \(x = f(t)\)로 주어질 때,
+      시간에 대한 위치의 순간변화율이 <strong>속도</strong>, 시간에 대한 속도의 순간변화율이 <strong>가속도</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>위치 · 속도 · 속력 · 가속도의 정의와 운동 방향 전환 조건</strong>
+      <ol>
+        <li><strong>위치(Position)</strong>: \(x = f(t)\)</li>
+        <li><strong>속도(Velocity)</strong>: \(v(t) = \frac{dx}{dt} = f'(t)\)
+          <ul>
+            <li>\(v(t) &gt; 0\): 수직선의 <strong>양(+)의 방향(오른쪽)</strong>으로 이동</li>
+            <li>\(v(t) &lt; 0\): 수직선의 <strong>음(-)의 방향(왼쪽)</strong>으로 이동</li>
+            <li>\(v(t) = 0\): 그 순간 <strong>정지</strong> (단, 방향 전환 여부는 좌우 부호 변화로 판정!)</li>
+          </ul>
+        </li>
+        <li><strong>속력(Speed)</strong>: \(|v(t)|\) (운동 방향을 뗀 순수한 빠르기, 항상 \(|v(t)| \ge 0\))</li>
+        <li><strong>가속도(Acceleration)</strong>: \(a(t) = \frac{dv}{dt} = v'(t) = f''(t)\)</li>
+        <li><strong>운동 방향 전환의 필요충분조건</strong>:
+          $$ \text{시각 \(t = t_0\)에서 운동 방향을 바꾼다} \iff \text{\(t = t_0\)의 좌우에서 속도 \(v(t)\)의 부호가 바뀐다!} $$
+        </li>
+      </ol>
+      <p><em>※ 참고 (시각에 대한 변화율 확장): 길이 \(l(t)\), 넓이 \(S(t)\), 부피 \(V(t)\)의 순간변화율도 모두 시각 \(t\)의 함수로 표현한 뒤 \(t\)에 대해 미분한 \(\frac{dl}{dt},\; \frac{dS}{dt},\; \frac{dV}{dt}\)로 구한다. (2022 개정 교육과정에서는 과도한 기하 변화율 계산 부담을 경감하되 기본 원리는 유지한다.)</em></p>
+    </div>
+
+    <div class="warn-box">
+      <strong>수직선 운동 문제 2대 최다 함정!</strong>
+      <ul>
+        <li><strong>함정 ① "\(v(t_0) = 0\)이면 운동 방향을 바꾼다" (거짓!)</strong>:
+          반례: \(x(t) = (t - 2)^3 + 8\)이면 \(v(t) = 3(t - 2)^2 \ge 0\)이다. 시각 \(t = 2\)에서 순간적으로 속도가 \(0\)이 되지만, \(t = 2\) 좌우에서 속도가 계속 \((+) \to 0 \to (+)\)이므로 잠시 멈췄다가 <strong>같은 방향(오른쪽)으로 계속 전진</strong>한다! 반드시 <strong>\(v(t)\)의 부호 변화</strong>를 확인해야 한다!</li>
+        <li><strong>함정 ② 세로축 확인 누락 (\(x\)-\(t\) 그래프 vs \(v\)-\(t\) 그래프 혼동!)</strong>:
+          수능·모의고사에서 가장 많은 학생이 억울하게 틀리는 실수는 <strong>주어진 그래프의 세로축이 위치 \(x(t)\)인지 속도 \(v(t)\)인지 확인하지 않고 푸는 것</strong>이다! 아래 대조표를 철저히 구분하라!</li>
+      </ul>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>위치-시간 그래프(\(x\)-\(t\)) vs 속도-시간 그래프(\(v\)-\(t\)) 판독 완벽 대조표</caption>
+      <thead>
+        <tr>
+          <th>물리적 사건</th>
+          <th>위치 그래프 \(x = f(t)\)에서 읽는 법</th>
+          <th>속도 그래프 \(y = v(t)\)에서 읽는 법</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>운동 방향 전환</strong></td>
+          <td>그래프의 <strong>극대·극소</strong> (올라가다 내려감 / 내려가다 올라감)</td>
+          <td>그래프가 <strong>\(t\)축을 뚫고 교차</strong> (\(v\) 부호 반전!)</td>
+        </tr>
+        <tr>
+          <td><strong>양(+)의 방향 전진</strong></td>
+          <td>그래프가 <strong>증가(↗)</strong>하는 구간</td>
+          <td>그래프가 <strong>\(t\)축 위(\(v &gt; 0\))</strong>에 있는 구간</td>
+        </tr>
+        <tr>
+          <td><strong>원점 통과 (\(x = 0\))</strong></td>
+          <td>그래프가 <strong>\(t\)축과 만나는 점</strong></td>
+          <td>초기 위치 \(x(0)\) + <strong>부호 있는 넓이(\(\int_0^t v\,ds\)) = 0</strong>인 시각</td>
+        </tr>
+        <tr>
+          <td><strong>최고 속력 (\(|v|\) 최대)</strong></td>
+          <td>접선의 기울기 절댓값이 가장 가파른 지점 (변곡점 등)</td>
+          <td>그래프가 \(t\)축에서 <strong>가장 멀리 떨어진 점</strong> (\(|v(t)|\) 최대)</td>
+        </tr>
+        <tr>
+          <td><strong>가속도가 \(0\) (\(a = 0\))</strong></td>
+          <td>그래프의 <strong>변곡점</strong> (오목·볼록 전환)</td>
+          <td>그래프의 <strong>극대·극소</strong> (수평접선 \(v'(t) = 0\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-box">
+      <svg viewBox="0 0 700 440" width="700" height="440" role="img" aria-label="위치-시간 그래프, 속도-시간 그래프 및 수직선 위 운동 경로 3단 동기화 도식">
+        <rect x="0" y="0" width="700" height="440" fill="#ffffff" />
+        <text x="18" y="23" font-size="14" font-weight="700" fill="#1e293b">위치 x(t) · 속도 v(t) · 수직선 운동 경로 3단 동기화 (예: x(t) = t³ − 6t² + 9t)</text>
+
+        <!-- TOP PANEL: x(t) -->
+        <rect x="18" y="34" width="550" height="140" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="30" y="52" font-size="12" font-weight="700" fill="#1e3a8a">[1층] 위치 x(t) = t³ − 6t² + 9t</text>
+
+        <!-- x(t) axes: origin (80, 152), sx=115 per unit t, sy=24 per unit x -->
+        <line x1="60" y1="152" x2="558" y2="152" stroke="#475569" stroke-width="1.5" />
+        <polygon points="558,152 551,148 551,156" fill="#475569" />
+        <text x="561" y="156" font-size="11.5" font-style="italic" fill="#475569">t</text>
+        <line x1="80" y1="165" x2="80" y2="42" stroke="#475569" stroke-width="1.5" />
+        <polygon points="80,42 76,49 84,49" fill="#475569" />
+        <text x="66" y="48" font-size="11.5" font-style="italic" fill="#475569">x</text>
+        <text x="68" y="60" font-size="10.5" fill="#64748b">4</text>
+        <line x1="76" y1="56" x2="84" y2="56" stroke="#64748b" stroke-width="1" />
+        <text x="68" y="108" font-size="10.5" fill="#64748b">2</text>
+        <line x1="76" y1="104" x2="84" y2="104" stroke="#64748b" stroke-width="1" />
+
+        <!-- Exact x(t) curve -->
+        <path d="M 80.0,152.0 L 91.5,131.8 L 103.0,114.4 L 114.5,99.5 L 126.0,87.1 L 137.5,77.0 L 149.0,69.1 L 160.5,63.1 L 172.0,59.1 L 183.5,56.7 L 195.0,56.0 L 206.5,56.7 L 218.0,58.7 L 229.5,61.8 L 241.0,66.0 L 252.5,71.0 L 264.0,76.7 L 275.5,83.0 L 287.0,89.8 L 298.5,96.8 L 310.0,104.0 L 321.5,111.2 L 333.0,118.2 L 344.5,125.0 L 356.0,131.3 L 367.5,137.0 L 379.0,142.0 L 390.5,146.2 L 402.0,149.3 L 413.5,151.3 L 425.0,152.0 L 436.5,151.3 L 448.0,148.9 L 459.5,144.9 L 471.0,138.9 L 482.5,131.0 L 494.0,120.9 L 505.5,108.5 L 517.0,93.6 L 528.5,76.2 L 540.0,56.0"
+          fill="none" stroke="#1e293b" stroke-width="2.6" />
+
+        <!-- MIDDLE PANEL: v(t) -->
+        <rect x="18" y="186" width="550" height="148" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="30" y="204" font-size="12" font-weight="700" fill="#1e3a8a">[2층] 속도 v(t) = 3t² − 12t + 9 = 3(t−1)(t−3)</text>
+
+        <!-- Shaded v(t) areas -->
+        <path d="M 80.0,286.0 L 80.0,209.5 L 91.5,219.4 L 103.0,228.9 L 114.5,237.8 L 126.0,246.2 L 137.5,254.1 L 149.0,261.5 L 160.5,268.4 L 172.0,274.8 L 183.5,280.6 L 195.0,286.0 Z"
+          fill="rgba(47, 133, 90, 0.20)" />
+        <path d="M 195.0,286.0 L 206.5,290.8 L 218.0,295.2 L 229.5,299.0 L 241.0,302.3 L 252.5,305.1 L 264.0,307.4 L 275.5,309.2 L 287.0,310.5 L 298.5,311.2 L 310.0,311.5 L 321.5,311.2 L 333.0,310.5 L 344.5,309.2 L 356.0,307.4 L 367.5,305.1 L 379.0,302.3 L 390.5,299.0 L 402.0,295.2 L 413.5,290.8 L 425.0,286.0 Z"
+          fill="rgba(197, 48, 48, 0.18)" />
+        <path d="M 425.0,286.0 L 436.5,280.6 L 448.0,274.8 L 459.5,268.4 L 471.0,261.5 L 482.5,254.1 L 494.0,246.2 L 505.5,237.8 L 517.0,228.9 L 528.5,219.4 L 540.0,209.5 L 540.0,286.0 Z"
+          fill="rgba(37, 99, 235, 0.16)" />
+
+        <!-- v(t) axes -->
+        <line x1="60" y1="286" x2="558" y2="286" stroke="#475569" stroke-width="1.5" />
+        <polygon points="558,286 551,282 551,290" fill="#475569" />
+        <text x="561" y="290" font-size="11.5" font-style="italic" fill="#475569">t</text>
+        <line x1="80" y1="325" x2="80" y2="195" stroke="#475569" stroke-width="1.5" />
+        <polygon points="80,195 76,202 84,202" fill="#475569" />
+        <text x="66" y="202" font-size="11.5" font-style="italic" fill="#475569">v</text>
+        <text x="68" y="213" font-size="10.5" fill="#64748b">9</text>
+        <text x="63" y="315" font-size="10.5" fill="#64748b">−3</text>
+
+        <!-- Exact v(t) curve -->
+        <path d="M 80.0,209.5 L 91.5,219.4 L 103.0,228.9 L 114.5,237.8 L 126.0,246.2 L 137.5,254.1 L 149.0,261.5 L 160.5,268.4 L 172.0,274.8 L 183.5,280.6 L 195.0,286.0 L 206.5,290.8 L 218.0,295.2 L 229.5,299.0 L 241.0,302.3 L 252.5,305.1 L 264.0,307.4 L 275.5,309.2 L 287.0,310.5 L 298.5,311.2 L 310.0,311.5 L 321.5,311.2 L 333.0,310.5 L 344.5,309.2 L 356.0,307.4 L 367.5,305.1 L 379.0,302.3 L 390.5,299.0 L 402.0,295.2 L 413.5,290.8 L 425.0,286.0 L 436.5,280.6 L 448.0,274.8 L 459.5,268.4 L 471.0,261.5 L 482.5,254.1 L 494.0,246.2 L 505.5,237.8 L 517.0,228.9 L 528.5,219.4 L 540.0,209.5"
+          fill="none" stroke="#2563eb" stroke-width="2.6" />
+
+        <!-- Vertical sync lines at t=1 (195), t=2 (310), t=3 (425) -->
+        <line x1="195" y1="56" x2="195" y2="322" stroke="#166534" stroke-width="1.4" stroke-dasharray="4,3" />
+        <line x1="310" y1="104" x2="310" y2="322" stroke="#6b46c1" stroke-width="1.3" stroke-dasharray="4,3" />
+        <line x1="425" y1="152" x2="425" y2="322" stroke="#c53030" stroke-width="1.4" stroke-dasharray="4,3" />
+
+        <!-- Key dots and annotations -->
+        <circle cx="195" cy="56" r="4.5" fill="#166534" stroke="#fff" stroke-width="1.2" />
+        <text x="195" y="47" font-size="10.8" font-weight="700" text-anchor="middle" fill="#166534">방향전환 ① (x=4)</text>
+        <circle cx="310" cy="104" r="4.2" fill="#6b46c1" stroke="#fff" stroke-width="1.2" />
+        <text x="358" y="99" font-size="10.5" font-weight="700" fill="#6b46c1">변곡 (a=0)</text>
+        <circle cx="425" cy="152" r="4.5" fill="#c53030" stroke="#fff" stroke-width="1.2" />
+        <text x="425" y="168" font-size="10.8" font-weight="700" text-anchor="middle" fill="#c53030">방향전환 ② &amp; 원점복귀</text>
+
+        <circle cx="195" cy="286" r="4.5" fill="#166534" stroke="#fff" stroke-width="1.2" />
+        <circle cx="310" cy="311.5" r="4.2" fill="#6b46c1" stroke="#fff" stroke-width="1.2" />
+        <circle cx="425" cy="286" r="4.5" fill="#c53030" stroke="#fff" stroke-width="1.2" />
+
+        <text x="122" y="274" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">v &gt; 0 (+)</text>
+        <text x="310" y="302" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c53030">v &lt; 0 (−)</text>
+        <text x="492" y="274" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">v &gt; 0 (+)</text>
+        <text x="310" y="328" font-size="10.5" font-weight="700" text-anchor="middle" fill="#6b46c1">t=2: v=−3, a=0</text>
+        <text x="195" y="328" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">t = 1</text>
+        <text x="425" y="328" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">t = 3</text>
+        <text x="80" y="328" font-size="10.5" text-anchor="middle" fill="#475569">t = 0</text>
+        <text x="540" y="328" font-size="10.5" text-anchor="middle" fill="#475569">t = 4</text>
+
+        <!-- RIGHT SIDEBAR KEY -->
+        <rect x="578" y="34" width="110" height="300" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="633" y="56" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">핵심 시각 요약</text>
+        <line x1="586" y1="65" x2="680" y2="65" stroke="#e2e8f0" stroke-width="1" />
+        <text x="586" y="86" font-size="10.8" fill="#166534"><tspan font-weight="700">0 ≤ t &lt; 1</tspan></text>
+        <text x="586" y="101" font-size="10.2" fill="#475569">오른쪽 전진</text>
+        <text x="586" y="115" font-size="10.2" fill="#475569">x: 0 → 4</text>
+
+        <text x="586" y="142" font-size="10.8" fill="#166534"><tspan font-weight="700">t = 1 (유턴①)</tspan></text>
+        <text x="586" y="157" font-size="10.2" fill="#475569">v: (+) → (−)</text>
+
+        <text x="586" y="184" font-size="10.8" fill="#c53030"><tspan font-weight="700">1 &lt; t &lt; 3</tspan></text>
+        <text x="586" y="199" font-size="10.2" fill="#475569">왼쪽 후진</text>
+        <text x="586" y="213" font-size="10.2" fill="#475569">x: 4 → 0</text>
+
+        <text x="586" y="240" font-size="10.8" fill="#6b46c1"><tspan font-weight="700">t = 2</tspan></text>
+        <text x="586" y="255" font-size="10.2" fill="#475569">a(2) = 0</text>
+        <text x="586" y="269" font-size="10.2" fill="#475569">후진 최고속력 3</text>
+
+        <text x="586" y="296" font-size="10.8" fill="#c53030"><tspan font-weight="700">t = 3 (유턴②)</tspan></text>
+        <text x="586" y="311" font-size="10.2" fill="#475569">v: (−) → (+)</text>
+        <text x="586" y="325" font-size="10.2" fill="#475569">원점(x=0) 복귀</text>
+
+        <!-- BOTTOM 1D MOTION STRIP -->
+        <rect x="18" y="346" width="670" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="30" y="365" font-size="11.5" font-weight="700" fill="#1e293b">[3층] 실제 수직선 위의 운동 궤적 (1차원 왕복 운동)</text>
+
+        <!-- Number line x=0 (130) to x=4 (450), scale 80px/unit -->
+        <line x1="90" y1="408" x2="625" y2="408" stroke="#334155" stroke-width="1.8" />
+        <polygon points="625,408 617,404 617,412" fill="#334155" />
+        <text x="633" y="412" font-size="11.5" font-style="italic" fill="#334155">x</text>
+
+        <!-- Ticks 0, 1, 2, 3, 4, 5 -->
+        <g stroke="#334155" stroke-width="1.2" font-size="10.5" text-anchor="middle" fill="#334155">
+          <line x1="130" y1="403" x2="130" y2="413" /><text x="130" y="424" stroke="none" font-weight="700">0</text>
+          <line x1="210" y1="403" x2="210" y2="413" /><text x="210" y="424" stroke="none">1</text>
+          <line x1="290" y1="403" x2="290" y2="413" /><text x="290" y="424" stroke="none">2</text>
+          <line x1="370" y1="403" x2="370" y2="413" /><text x="370" y="424" stroke="none">3</text>
+          <line x1="450" y1="403" x2="450" y2="413" /><text x="450" y="424" stroke="none" font-weight="700">4</text>
+          <line x1="530" y1="403" x2="530" y2="413" /><text x="530" y="424" stroke="none">5</text>
+        </g>
+
+        <!-- Trajectory path: 0 -> 4 (green) -> u-turn at 4 -> 0 (red) -> u-turn at 0 -> right (blue) -->
+        <path d="M 130 377 L 444 377" fill="none" stroke="#166534" stroke-width="2.2" />
+        <polygon points="448,377 439,373 439,381" fill="#166534" />
+        <text x="290" y="372" font-size="10.2" font-weight="700" text-anchor="middle" fill="#166534">① 0 ≤ t &lt; 1 (전진)</text>
+
+        <path d="M 450 377 C 466 377 466 390 450 390 L 136 390" fill="none" stroke="#c53030" stroke-width="2.2" />
+        <polygon points="132,390 141,386 141,394" fill="#c53030" />
+        <text x="290" y="388" font-size="10.2" font-weight="700" text-anchor="middle" fill="#c53030">② 1 &lt; t &lt; 3 (후진)</text>
+
+        <path d="M 130 390 C 114 390 114 401 130 401 L 575 401" fill="none" stroke="#2563eb" stroke-width="2.2" />
+        <polygon points="579,401 570,397 570,405" fill="#2563eb" />
+        <text x="520" y="396" font-size="10.2" font-weight="700" text-anchor="middle" fill="#2563eb">③ t &gt; 3 (재전진)</text>
+
+        <circle cx="450" cy="383.5" r="4" fill="#166534" />
+        <text x="498" y="380" font-size="10" font-weight="700" fill="#166534">t=1 전환①</text>
+        <circle cx="130" cy="395.5" r="4" fill="#c53030" />
+        <text x="80" y="397" font-size="10" font-weight="700" text-anchor="middle" fill="#c53030">t=3 전환②</text>
+      </svg>
+      <div class="caption">위치 x(t)의 극값 시각(t=1, t=3)이 정확히 속도 v(t)의 부호가 뒤바뀌는 t축 교차 시각이며, 실제 수직선에서는 바로 그 시각에 점 P가 유턴(운동 방향 전환)한다.</div>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 4-3 · 수직선 운동 종합 해석 &amp; \(v(t)\) 그래프 진위 판별</strong>
+      <p><strong>[문제 A]</strong> 원점을 출발하여 수직선 위를 움직이는 점 \(P\)의 시각 \(t\) (\(t \ge 0\))에서의 위치가 \(x(t) = t^3 - 6t^2 + 9t\)일 때, 다음을 구하시오.</p>
+      <ol>
+        <li><strong>운동 방향을 바꾸는 시각과 그때의 위치</strong>:
+          \(v(t) = 3t^2 - 12t + 9 = 3(t - 1)(t - 3) = 0 \implies t = 1, 3\).
+          두 시각 모두에서 \(v(t)\)의 부호가 바뀌므로(\(+ \to - \to +\)),
+          <strong>\(t = 1\) (위치 \(x(1) = 4\))</strong>과 <strong>\(t = 3\) (위치 \(x(3) = 0\))</strong>에서 총 2번 방향을 바꾼다.
+        </li>
+        <li><strong>구간 \(1 \le t \le 3\)에서 점 \(P\)의 최고 속력과 그때의 가속도</strong>:
+          속도 \(v(t) = 3(t - 2)^2 - 3\)은 \(1 \le t \le 3\)에서 \(v(t) \le 0\)이고, 최솟값은 \(t = 2\)일 때 \(v(2) = -3\).
+          따라서 최고 <strong>속력</strong>은 \(|v(2)| = \mathbf{3}\)이며, 이때 가속도는 \(a(2) = 6(2) - 12 = \mathbf{0}\)이다!
+        </li>
+        <li><strong>출발 후 \(t = 3\)까지 점 \(P\)가 실제로 움직인 총 거리</strong>:
+          \(0 \le t \le 1\)에서 \(0 \to 4\) (거리 \(4\)), \(1 \le t \le 3\)에서 \(4 \to 0\) (거리 \(4\))이므로 총 이동 거리는 \(4 + 4 = \mathbf{8}\). <em>(위치 변화량 \(x(3) - x(0) = 0\)과 혼동 주의!)</em></li>
+      </ol>
+      <p><strong>[문제 B]</strong> 어떤 점 \(Q\)의 속도 그래프 \(y = v(t)\)가 \(t = 2\)에서 극솟값 \(-3\)을 갖고 \(t = 4\)에서 \(t\)축에 접한 뒤 다시 위로 올라간다면, \(t = 2\)와 \(t = 4\)에서 점 \(Q\)는 운동 방향을 바꾸는가?</p>
+      <ul>
+        <li><strong>\(t = 2\)</strong>: \(v(2) = -3 &lt; 0\)이고 좌우 모두 음수이므로 <strong>방향 전환 X</strong>! (단지 \(a(2) = 0\), 즉 후진 속력이 최대일 뿐!)</li>
+        <li><strong>\(t = 4\)</strong>: \(v(4) = 0\)이지만 \(t\)축에 <strong>접하고 지나가므로</strong> 좌우 모두 \(v(t) \ge 0\) (부호 변화 없음) → <strong>방향 전환 X</strong>! (잠깐 멈췄다가 같은 방향으로 재출발!)</li>
+      </ul>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 위치·속도 그래프 혼동 처방, 'v=0 ≠ 방향 전환' 반례, 적분 단원 예고</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: ① "자동차가 직진하다가 신호등 빨간불에 잠깐 완전히 멈췄다가(속도 \(0\)) 초록불에 다시 그대로 앞으로 출발했습니다. 이 차는 '운동 방향을 바꾼 것'일까요?" ② "높이 \(x(t)\) 그래프에서 꼭대기(\(t=1\))와 속도 \(v(t)\) 그래프에서 꼭대기(\(t=2\))는 똑같이 둥근 꼭짓점인데, 물리적으로 뜻하는 바는 어떻게 완전히 다를까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>속도 그래프 \(v(t)\)를 위치 그래프 \(x(t)\)로 착각</strong>: \(v(t)\)가 내려가기만 하면 "뒤로 후진한다"고 오답합니다. <em>처방</em>: 문제를 읽기 전에 <strong>세로축 기호(\(x\)인지 \(v\)인지)에 빨간 동그라미를 치는 습관</strong>을 강제하세요! \(v &gt; 0\)이면서 그래프가 내려가는 구간은 '뒤로 가는 것'이 아니라 '앞으로 가면서 브레이크를 밟아 감속하는 것'임을 자동차 주행으로 체험시킵니다. ② <strong>속도(Velocity)와 속력(Speed) 혼동</strong>: \(v(2) = -3\)일 때 "속력이 \(-3\)이라 최소다"라고 오답합니다. <em>처방</em>: "속도는 방향(+/−)까지 적힌 내비게이션 벡터, 속력은 방향 떼고 크기만 찍히는 계기판 숫자 \(|v|\)!"로 대비시키고, \(v = -3\)은 뒤쪽으로 \(3\)의 빠르기로 달리는 중이므로 \(v = -1\)보다 속력이 3배 크다는 점을 확인시킵니다. ③ <strong>출발 후 원점 재통과와 방향 전환 혼동</strong>: \(x(t) = 0\)은 원점 통과, \(v(t) = 0\) (부호 반전)은 방향 전환임을 3단 그림으로 분리해 줍니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 칠판 앞 복도를 직접 수직선으로 삼아 교사가 직접 걸어 보이는 <strong>'교사 몸으로 그리는 수직선 시연'</strong>이 가장 효과적입니다! 교탁(원점 \(0\))에서 오른쪽으로 \(4\)걸음 걸어 멈춘 뒤(\(t=1\), 유턴), 다시 교탁까지 뒤돌아 걸어와(\(t=3\), 원점 복귀 &amp; 유턴) 오른쪽으로 걸어 나가면서 방금 그린 1층(\(x\)-\(t\)), 2층(\(v\)-\(t\)), 3층(수직선)을 동시에 가리키면 오개념이 단번에 정리됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 3단원의 '도함수 \(f'(x)\) ↔ 원함수 \(f(x)\) 2단 정렬'이 그대로 '속도 \(v(t)\) ↔ 위치 \(x(t)\)'로 문자만 바뀐 동일한 구조입니다! 후속 <strong>미적분Ⅰ 3. 적분</strong>에서는 정확히 역방향으로 속도 \(v(t)\)를 정적분하여 위치 변화량(\(\int_a^b v(t)\,dt\))과 총 이동 거리(\(\int_a^b |v(t)|\,dt\))를 구하게 되므로, 지금 \(v(t)\) 그래프의 면적(위 그림의 초록 넓이 \(4\), 빨강 넓이 \(4\))이 곧 이동 거리임을 살짝 예고해 두면 적분 학습 효과가 극대화됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 시각 \(t\)의 정의역은 언제나 <strong>\(t \ge 0\)</strong> (또는 출발 후 \(t &gt; 0\))입니다. 방정식 \(v(t) = 0\)을 풀었을 때 음수 근 \(t = -1\)이 나오면 반드시 버려야 하며, "출발 후 다시 원점을 지날 때의 속도" 문항에서 출발 시점 \(t = 0\)을 답으로 적지 않도록 조건 독해를 강조하세요.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>미적분Ⅰ 「2. 미분」 전체 조망 · 다항함수 해석의 완결</strong><br>
+      ① <strong>미분계수와 도함수</strong>에서 할선의 극한 \(f'(a)\)와 변형 극한(미분가능 전제 필수!), 미분가능 ⇒ 연속의 논리, 다항·곱의 미분법을 확립하고,<br>
+      ② <strong>접선의 방정식과 평균값 정리</strong>에서 접점 \((t, f(t))\) 일원화 전략, 삼차함수 변곡접선 기준 접선 개수 영역(1·2·3개), 롤·평균값 정리의 존재성과 증명을 정립한 뒤,<br>
+      ③ <strong>함수의 증감·극값과 다항함수 그래프 개형</strong>에서 \(f'(x)\) 부호와 \(f(x)\) 개형의 2단 정렬, 삼차(3개형 · \(1:2\) · \(1:\sqrt{3}\))·사차(4개형 · \(3:1\) · \(1:\sqrt{2}\)) 및 절댓값 함수 \(|f(x)-k|\)의 미분불가능점 개수를 완벽히 장악하며,<br>
+      ④ <strong>도함수의 활용</strong>에서 닫힌구간 최대·최소, 상수분리 \(f(x) = k\)와 부등식 최솟값 증명, 수직선 위 위치·속도·가속도와 방향 전환까지 통합했습니다.<br>
+      이 미분의 전 과정은 곧바로 <strong>3. 적분</strong>(미분의 역연산, 정적분으로 정의된 함수, 넓이와 속도 적분)과 진로선택 <strong>미적분Ⅱ</strong>(초월함수 미분·이계도함수·변곡점)로 이어지는 고등 해석학의 핵심 기둥입니다.
+    </div>
+  </article>
+</body>
+
+</html>

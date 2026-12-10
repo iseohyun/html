@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="세포와 물질대사, 생명과학 심화, 진로 선택, 세포 분획법, 자기 방사법, 단순 확산, 촉진 확산, 삼투압, 팽압, 흡수력, 능동 수송, 효소, 활성화 에너지, 경쟁적 저해제, 비경쟁적 저해제, 알로스테릭 조절, 세포 호흡, 해당 과정, TCA 회로, 산화적 인산화, 화학 삼투설, 발효, 호흡률, 광합성, 명반응, Z-스킴, 캘빈 회로, 2022 개정 교육과정, iseohyun">
+  <meta keywords="세포와 물질대사, 생명 심화, 진로 선택, 2022 개정 교육과정, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>세포와 물질대사: 생명 심화(진로 선택) - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <span class="prereq-title">2022 개정 교육과정 · 고등학교 진로 선택 과목 · 세포와 물질대사 (생명 심화)</span>
+      <ul>
+        <li><strong>2015 개정 대비 개편 포인트</strong>: 기존 2015 개정 교육과정 <strong>생명과학Ⅱ</strong>의 방대한 6개 단원이 2022 개정에서는 두 개의 진로 선택 과목으로 심화 분화되었습니다. 이 중 <strong>세포의 특성 · 막 수송 · 효소 · 세포 호흡 · 광합성</strong> 영역이 본 과목 <strong>세포와 물질대사</strong>로 집중 편성되었으며, 분자유전·유전자 발현 조절·생명공학·진화 영역은 <strong>생명의 유전</strong>으로 분리되었습니다.</li>
+        <li><strong>교육과정 대단원 구성</strong>: 공식 교육과정은 <em>(1) 세포의 특성, (2) 세포 호흡, (3) 광합성</em> 3대 영역으로 이루어지며, 본 문서는 반응 속도론과 에너지 회수·고정의 원리를 체계적으로 파고들 수 있도록 <strong>① 세포 연구 방법과 세포막의 물질 수송 → ② 효소의 구조, 작용과 반응 속도론 → ③ 세포 호흡과 발효 → ④ 광합성</strong>의 4개 대단원으로 심화 구성하였습니다.</li>
+        <li><strong>2028학년도 수능 범위 및 진로 연계</strong>: 2028 수능 과학탐구가 <strong>통합과학1·2</strong> 공통 출제로 개편됨에 따라 본 과목은 수능 직접 출제 과목은 아닙니다. 그러나 의학·약학·치의학·수의학·생명과학·바이오공학 계열 희망 학생의 핵심 진로 선택 내신(성취평가제)이자, 대학 전공 기초(일반생물학·세포생물학·생화학) 및 면접·논술에서 최빈출되는 생체에너지학의 중추입니다.</li>
+        <li><strong>성취기준 및 선수·후속 단원 연계</strong>: <var>12세물01-01</var>~<var>12세물01-04</var>, <var>12세물02-01</var>~<var>12세물02-04</var>, <var>12세물03-01</var>~<var>12세물03-03</var> · 선수: <a href="/science/middle/second/plant.html">중2 식물과 에너지</a>, <a href="/science/middle/second/animal.html">중2 동물과 에너지</a>, <a href="/science/high/integrated1/lifes.html">통합과학1 생명 시스템</a>, 일반 선택 생명과학(물질대사와 ATP) · 후속: 진로 선택 <strong>생명의 유전</strong>(유전자 발현·조절), 대학 생화학(미카엘리스-멘텐 정량 반응속도론, 생체열역학 \(\Delta G^{\circ\prime}\)).</li>
+      </ul>
+    </div>
+
+    <p>
+      살아 있는 모든 세포는 열역학 제2법칙(엔트로피 증가)의 거센 흐름을 거슬러 스스로의 질서와 항상성을 유지하는 <strong>개방된 비평형 에너지 시스템</strong>입니다.
+      중학교와 통합과학에서 "미토콘드리아는 세포 호흡을, 엽록체는 광합성을 한다"고 거시적으로 배웠다면, 고등학교 진로 선택 <strong>세포와 물질대사</strong>에서는 그 검은 상자(Black Box)를 열어젖히고 <strong>분자 수준의 기계 장치와 정량적 에너지 수지</strong>를 직접 해부합니다.
+    </p>
+    <p>
+      네 개의 대단원은 생체 에너지의 일관된 순환 고리로 엮여 있습니다.
+      <strong>① 세포 연구와 막 수송</strong>에서 경계면(세포막)을 통한 물질·이온의 선택적 출입과 농도 기울기의 물리화학적 의미를 세우고,
+      <strong>② 효소 반응 속도론</strong>에서 상온·중성 조건의 생체 촉매 제어 원리(\(V_{\max}, K_m\), 저해제, 피드백)를 정복한 뒤,
+      <strong>③ 세포 호흡과 발효</strong>에서 포도당의 화학 에너지를 단계적으로 회수하여 ATP로 전환하는 <strong>화학 삼투설</strong>을 완성하며,
+      마지막으로 <strong>④ 광합성</strong>에서 태양의 빛에너지를 틸라코이드의 전자 흐름과 스트로마의 캘빈 회로로 포획해 다시 유기물로 고정하는 거대한 순환을 닫습니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 진로 선택 · 세포와 물질대사 전체 단원 로드맵</caption>
+      <thead>
+        <tr>
+          <th>대단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 원리 및 정량 모델</th>
+          <th>심화·탐구 핵심 변별 유형</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>세포 연구 방법과 세포막의 물질 수송</strong></td>
+          <td><var>12세물01-01</var> <var>12세물01-02</var><br><var>12세물01-03</var> <var>12세물01-04</var></td>
+          <td>분별 원심 분리(핵→엽록체→미토콘드리아→리보솜), 자기 방사법, 단순·촉진 확산, 삼투압·팽압·흡수력(\(S=P-T\)), \(\text{Na}^+\)-\(\text{K}^+\) 펌프, 내포·외포 작용</td>
+          <td>분획별 기능 판별, 식물세포 부피별 \(P, T, S\) 그래프, 농도 차-속도 포화 곡선, 호흡 저해제 처리 시 수송 변화</td>
+        </tr>
+        <tr>
+          <td><strong>효소의 구조, 작용과 반응 속도론</strong></td>
+          <td><var>12세물02-01</var></td>
+          <td>전효소(주효소+조효소/금속이온), 유도 적합 모형, 활성화 에너지(\(E_a\)) vs 반응열(\(\Delta H\)), \(V_{\max}\)와 \(K_m\), 경쟁적·비경쟁적 저해제, 알로스테릭 피드백</td>
+          <td>온도 열변성 vs 저온 가역성, 기질 농도별 초기 속도 곡선에서 경쟁적/비경쟁적 저해제 판별, 효소 농도 변화 효과</td>
+        </tr>
+        <tr>
+          <td><strong>세포 호흡과 발효</strong></td>
+          <td><var>12세물02-02</var> <var>12세물02-03</var><br><var>12세물02-04</var></td>
+          <td>해당 과정(세포질), 피루브산 산화·TCA 회로(기질), 산화적 인산화·화학 삼투설(내막, 약 32 ATP), 알코올·젖산 발효(\(\text{NAD}^+\) 재생), 3대 영양소 경로와 호흡률(RQ)</td>
+          <td>단계별 탄소 수·\(\text{CO}_2\)·\(\text{NADH}\)·ATP 정량 계산, DNP(짝풀림제)·시안화물 실험 추론, KOH 유무 발아 종자 RQ 계산</td>
+        </tr>
+        <tr>
+          <td><strong>광합성</strong></td>
+          <td><var>12세물03-01</var> <var>12세물03-02</var><br><var>12세물03-03</var></td>
+          <td>엽록체 틸라코이드·스트로마, 흡수 vs 작용 스펙트럼(엥겔만), \(^{18}\text{O}\) 추적, 명반응(광계 Ⅱ·Ⅰ 비순환·순환 Z-스킴), 캘빈 회로(3PG→G3P→RuBP)와 \(^{14}\text{CO}_2\) 추적</td>
+          <td>빛 차단 vs \(\text{CO}_2\) 차단 시 3PG·RuBP 농도 변화 추론, 야겐도르프 암조건 pH 전이 실험, 미토콘드리아 vs 엽록체 화학 삼투 대조</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 세포 연구 방법과 세포막의 물질 수송 -->
+    <!-- ===================================================================== -->
+    <h1>세포 연구 방법과 세포막의 물질 수송</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">성취기준 <var>12세물01-01</var> ~ <var>12세물01-04</var> · 선수 단원 연계</span>
+      <ul>
+        <li><strong>성취기준 요약</strong>: 세포 연구 방법(현미경·세포 분획법·자기 방사법)을 통해 세포 소기관의 구조와 기능을 통합적으로 이해하고, 세포막의 유동 모자이크 구조에 근거하여 확산·삼투·능동 수송·세포 내/외 섭취의 원리를 정량적으로 설명할 수 있다.</li>
+        <li><strong>선수 복습</strong>: <a href="/science/high/integrated1/lifes.html">통합과학1 생명 시스템</a>(핵·리보솜·소포체·골지체·미토콘드리아·엽록체 기본 기능, 인지질 이중층의 선택적 투과성, 적혈구 용혈과 양파 표피 원형질 분리).</li>
+      </ul>
+    </div>
+
+    <h2>세포 연구 방법 — 현미경, 세포 분획법과 자기 방사법</h2>
+    <p>
+      진핵세포의 지름은 대개 \(10\sim 100\,\mu\text{m}\)이고, 그 속의 리보솜은 \(20\sim 30\,\text{nm}\), 인지질 이중층 두께는 약 \(7\sim 8\,\text{nm}\)에 불과합니다.
+      생물학자들은 보이지 않는 미세 구조를 관찰하고 각 소기관의 생화학적 기능을 분리·규명하기 위해 세 가지 핵심 연구 기법을 결합하여 사용합니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>세포 관찰용 주요 현미경의 원리 및 특성 비교</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>광학 현미경 (LM)</th>
+          <th>투과 전자 현미경 (TEM)</th>
+          <th>주사 전자 현미경 (SEM)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>광원 (파장)</strong></td>
+          <td>가시광선 (\(400\sim 700\,\text{nm}\))</td>
+          <td>전자선 (파장 매우 짧음, \(\sim 0.004\,\text{nm}\))</td>
+          <td>전자선 (시료 표면 주사)</td>
+        </tr>
+        <tr>
+          <td><strong>해상력 (분해능 한계)</strong></td>
+          <td>약 \(0.2\,\mu\text{m}\) (최대 배율 약 1,500~2,000배)</td>
+          <td>약 \(0.2\,\text{nm}\) (최대 배율 수십만 배 이상)</td>
+          <td>약 \(1\sim 5\,\text{nm}\) (최대 배율 수십만 배)</td>
+        </tr>
+        <tr>
+          <td><strong>관찰 대상 및 상</strong></td>
+          <td>살아 있는 세포 관찰 가능, 천연색·염색 색 관찰 (핵·엽록체·세포벽 수준)</td>
+          <td>초박절편(죽은 시료·진공), <strong>세포 내부 미세 단면 2차원 흑백 상</strong> (크리스타·틸라코이드·리보솜)</td>
+          <td>중금속(금·백금) 코팅(죽은 시료·진공), <strong>세포 표면 3차원 입체 흑백 상</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      현미경이 소기관의 <em>형태와 위치</em>를 보여 준다면, <strong>세포 분획법(Cell Fractionation)</strong>은 세포 소기관을 물리적으로 분리해 각 소기관의 <em>생화학적 기능</em>을 시험관에서 직접 측정하는 방법입니다.
+      핵심 물리 원리는 <strong>원심력 하에서 크기가 크고 밀도(무게)가 무거운 소기관일수록 더 낮은 회전 속도(낮은 중력가속도 \(g\))와 짧은 시간에 먼저 침전</strong>한다는 점입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>세포 분획법 (분별 원심 분리)의 표준 절차와 침전 순서</strong>
+      <ol>
+        <li><strong>세포 파쇄 (균질화, Homogenization)</strong>: 식물 잎 또는 동물 간 조직을 <strong>차갑고(저온, 약 \(4^\circ\text{C}\)) 세포액과 농도가 같은 등장액(설탕 완충 용액)</strong>에 넣고 균질기로 갈아 세포막만 깨뜨린 균질액을 만든다.</li>
+        <li><strong>단계별 분별 원심 분리 (속도 점증)</strong>: 낮은 속도부터 점차 고속으로 원심 분리하며 매 단계마다 <strong>침전물(Pellet)</strong>을 회수하고, 남은 <strong>상층액(Supernatant)</strong>을 다음 고속 원심 분리에 투입한다.</li>
+      </ol>
+      $$ \text{식물 세포 침전 순서:}\quad \underbrace{\text{핵}}_{(\text{약 } 1{,}000\,g)} \;\longrightarrow\; \underbrace{\text{엽록체}}_{(\text{약 } 3{,}000\,g)} \;\longrightarrow\; \underbrace{\text{미토콘드리아}}_{(\text{약 } 10{,}000\sim 20{,}000\,g)} \;\longrightarrow\; \underbrace{\text{소포체 조각(마이크로솜)} \to \text{리보솜}}_{(\text{약 } 100{,}000\,g\text{ 이상, 초원심 분리})} $$
+      <em>(※ 동물 세포(예: 간세포)에는 엽록체가 없으므로 침전 순서는 <strong>핵 → 미토콘드리아 → 소포체 조각 → 리보솜</strong>이다!)</em>
+    </div>
+
+    <div class="warn-box">
+      <strong>실험 조건 2대 필수 논리! · 왜 반드시 '저온 + 등장액'을 써야 하는가?</strong>
+      <ul>
+        <li><strong>등장액(Isotonic Buffer) 사용 이유</strong>: 저장액에 넣으면 삼투로 물이 유입되어 막성 소기관(미토콘드리아·엽록체·리소좀)이 부풀어 터지고, 고장액에 넣으면 수축·변형되어 정상적인 기능과 크기 분리가 불가능해진다.</li>
+        <li><strong>저온(약 \(4^\circ\text{C}\)) 유지 이유</strong>: 세포 파쇄 과정에서 리소좀 등에서 유출될 수 있는 각종 <strong>가수분해 효소의 활성을 억제</strong>하여 소기관의 자가 분해를 막고, 단백질(효소)의 열변성을 방지한다.</li>
+        <li><strong>침전물 vs 상층액 함정 주의</strong>: \(1{,}000\,g\)에서 핵이 침전된 뒤 얻은 <strong>상층액 1</strong>에는 엽록체·미토콘드리아·리보솜이 모두 남아 있다! 따라서 시험에서 "상층액 A에서 산소 소비(세포 호흡)와 광합성이 모두 일어났다"면 A는 핵만 제거된 상층액임을 추론해야 한다.</li>
+      </ul>
+    </div>
+
+    <p>
+      한편, 세포 안에서 특정 물질이 합성되어 어느 소기관을 거쳐 이동하는지 <em>시간에 따른 동적 경로</em>를 추적하는 기법이 <strong>자기 방사법(Autoradiography)</strong>입니다.
+      정상 원소 대신 방사성 동위원소(\(^{3}\text{H}, ^{14}\text{C}, ^{32}\text{P}, ^{35}\text{S}\))로 표지된 전구 물질을 세포에 짧게 공급한 뒤(펄스, pulse), 비방사성 물질로 교체(체이스, chase)하고 시간 간격별로 사진 감광 필름에 노출시켜 은 입자가 검게 감광된 위치를 현미경으로 추적합니다.
+    </p>
+    <ul>
+      <li><strong>팔라데(G. Palade)의 이자 외분비 세포 실험</strong>: 방사성 삼중수소(\(^{3}\text{H}\))로 표지된 아미노산(류신)을 공급한 결과, 방사능의 최고 검출 위치가 시간에 따라 <strong>거친면 소포체(부착 리보솜, 3분) → 골지체(20분) → 분비 소낭(60분) → 세포막 융합 및 세포 밖 분비(120분)</strong> 순으로 이동함을 입증하여 내막계(Endomembrane System) 분비 경로를 확립했습니다.</li>
+      <li><strong>핵산·단백질·탄소 표지 활용</strong>: \(^{3}\text{H}\)-티미딘(DNA 복제 추적), \(^{3}\text{H}\)-유리딘(RNA 전사 추적), \(^{14}\text{CO}_2\)(광합성 캘빈 회로 탄소 추적).</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>진핵세포 소기관의 막 구조, 핵산 보유 여부 및 핵심 기능 총정리</caption>
+      <thead>
+        <tr>
+          <th>막 구조 구분</th>
+          <th>세포 소기관</th>
+          <th>자체 DNA · 리보솜</th>
+          <th>핵심 기능 및 분획 검출 지표</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="3"><strong>이중막 (2겹)</strong></td>
+          <td><strong>핵</strong></td>
+          <td>선형 DNA (염색사) 보유</td>
+          <td>유전 정보 저장·복제·전사, 핵공을 통한 mRNA·리보솜 소단위체 이동</td>
+        </tr>
+        <tr>
+          <td><strong>미토콘드리아</strong></td>
+          <td><strong>원형 DNA · 70S 리보솜</strong></td>
+          <td>산소 호흡(피루브산 산화·TCA 회로·산화적 인산화), \(\text{O}_2\) 소비 및 \(\text{CO}_2\) 방출</td>
+        </tr>
+        <tr>
+          <td><strong>엽록체</strong> (식물)</td>
+          <td><strong>원형 DNA · 70S 리보솜</strong></td>
+          <td>광합성(명반응·캘빈 회로), 빛 조건에서 \(\text{CO}_2\) 흡수 및 \(\text{O}_2\) 방출</td>
+        </tr>
+        <tr>
+          <td rowspan="4"><strong>단일막 (1겹)</strong></td>
+          <td><strong>소포체 (거친면·매끈면)</strong></td>
+          <td>없음 (거친면 외부에 리보솜 부착)</td>
+          <td>거친면: 분비·막 단백질 가공·수송 / 매끈면: 지질·스테로이드 합성, 독성 해독, \(\text{Ca}^{2+}\) 저장</td>
+        </tr>
+        <tr>
+          <td><strong>골지체</strong></td>
+          <td>없음</td>
+          <td>소포체 유래 단백질·지질의 변형(당 부가 등)·분류·포장 및 분비 소낭 형성</td>
+        </tr>
+        <tr>
+          <td><strong>리소좀</strong></td>
+          <td>없음</td>
+          <td>산성 가수분해 효소(\(\text{pH}\approx 5\)) 보유, 세포 내 소화 및 노후 소기관 자가포식</td>
+        </tr>
+        <tr>
+          <td><strong>액포</strong></td>
+          <td>없음</td>
+          <td>물·양분·색소(안토시아닌)·노폐물 저장, 성숙 식물 세포의 삼투압·팽압 유지</td>
+        </tr>
+        <tr>
+          <td><strong>비막성 (막 없음)</strong></td>
+          <td><strong>리보솜 · 중심립 · 세포골격</strong></td>
+          <td>리보솜은 rRNA + 단백질 복합체</td>
+          <td>리보솜: 번역(폴리펩타이드 합성, 원핵·진핵 모든 세포에 공통 존재!) / 중심립: 방추사 형성 관여</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>세포막의 유동 모자이크 모델과 수동 수송 — 단순 확산 vs 촉진 확산</h2>
+    <p>
+      싱어(Singer)와 니콜슨(Nicolson, 1972)이 제안한 <strong>유동 모자이크 모델(Fluid Mosaic Model)</strong>에 따르면, 세포막은 <strong>인지질 이중층</strong>이라는 유동적인 2차원 바다 위에 다양한 <strong>막단백질</strong>이 모자이크처럼 파묻히거나 관통하여 떠다니는 역동적 구조입니다.
+    </p>
+    <ul>
+      <li><strong>인지질 이중층의 양친매성</strong>: 친수성 인산 머리는 수용액 환경인 세포 밖(체액)과 세포 안(세포질)을 향해 양면으로 배열되고, 소수성 지방산 꼬리 2가닥은 물을 피해 막 내부에서 서로 마주 보며 <strong>소수성 중심층</strong>을 형성합니다.</li>
+      <li><strong>막 유동성의 조절과 증명</strong>: 불포화 지방산의 이중결합(꺾인 꼬리)은 인지질 밀착을 방해해 유동성을 높이고, 동물 세포막의 <strong>콜레스테롤</strong>은 고온에서는 인지질 과도 운동을 억제하고 저온에서는 굳는 것을 막는 '유동성 완충제' 역할을 합니다. 프라이와 에디딘(1970)은 녹색·적색 형광 항체로 각각 표지한 사람 세포와 생쥐 세포를 융합했을 때 \(37^\circ\text{C}\)에서 40분 만에 두 막단백질이 고르게 뒤섞이는 현상으로 막의 유동성을 실험적으로 증명했습니다.</li>
+    </ul>
+
+    <p>
+      세포막의 소수성 중심층 때문에 물질의 투과성은 크기·극성·전하에 따라 극명하게 갈립니다(<strong>선택적 투과성</strong>).
+      세포가 ATP 에너지를 쓰지 않고 농도 기울기(고농도 → 저농도)를 따라 자발적으로 물질을 이동시키는 과정을 <strong>수동 수송(Passive Transport)</strong>이라 하며, 경로에 따라 <strong>단순 확산</strong>과 <strong>촉진 확산</strong>으로 나뉩니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>단순 확산 vs 촉진 확산의 속도 곡선 차이 — 왜 촉진 확산만 포화(Saturation)되는가?</strong>
+      <ul>
+        <li><strong>단순 확산 (Simple Diffusion)</strong>: 크기가 매우 작거나 지용성인 무극성 물질(\(\text{O}_2, \text{CO}_2\), 지방산, 스테로이드 호르몬, 에탄올 등)이 <strong>인지질 이중층을 직접 통과</strong>한다. 막 전체 면적이 통로이므로 막 안팎의 농도 차(\(\Delta C\))가 커질수록 단위 시간당 이동 속도 \(v\)가 피크의 법칙(\(v \propto \Delta C\))에 따라 <strong>원점을 지나는 직선으로 계속 비례 증가</strong>한다.</li>
+        <li><strong>촉진 확산 (Facilitated Diffusion)</strong>: 친수성·극성 분자(포도당, 아미노산), 전하를 띤 이온(\(\text{Na}^+, \text{K}^+, \text{Cl}^-\)), 대량의 물(아쿠아포린 통로)은 소수성 꼬리층을 뚫지 못하므로 특이적 <strong>막단백질(통로 단백질 또는 운반체 단백질)</strong>을 매개로 이동한다. 낮은 농도 차에서는 단순 확산보다 훨씬 빠르게 이동하지만, 세포막에 존재하는 <strong>수송 단백질의 총 개수가 유한</strong>하므로 농도 차가 일정 수준을 넘으면 모든 단백질이 동시에 가동되는 <strong>포화 상태</strong>에 도달해 이동 속도가 최대치(\(V_{\max}\))로 일정해진다!</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>최빈출 그래프 함정 · "포화 구간에서 물질 이동이 멈춘다?" (절대 오답!)</strong>
+      촉진 확산 그래프가 수평(기울기 \(0\))이 된 포화 구간은 물질 이동이 정지한 것이 아니라, <strong>단위 시간당 이동하는 물질의 양(이동 속도)이 최대값으로 일정하게 유지되며 계속 이동하고 있는 상태</strong>입니다. 실제 확산이 멈추는 것은 농도 차 \(\Delta C = 0\)(동적 평형)일 때뿐입니다!
+    </div>
+
+    <h2>삼투와 식물세포의 수분 관계 — 삼투압·팽압·흡수력 (\(S = P - T\))</h2>
+    <p>
+      <strong>삼투(Osmosis)</strong>란 용질은 통과시키지 못하고 용매(물)만 통과시키는 <strong>반투과성 막</strong>을 경계로, <strong>용질 농도가 낮은 용액(물 분자 자유 에너지가 높은 쪽)에서 용질 농도가 높은 용액(물 분자 자유 에너지가 낮은 쪽)으로 물이 순이동</strong>하는 현상입니다.
+      반트호프(van 't Hoff)의 법칙에 따라 묽은 비전해질 용액의 <strong>삼투압(\(\Pi\) 또는 생물학 표기 \(P\))</strong>은 용질의 몰농도 \(C\)와 절대온도 \(T_K\)에 비례합니다:
+      $$ P = C R T_K \quad (\text{전해질의 경우 } P = i C R T_K) $$
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>외부 용액 농도에 따른 동물 세포(적혈구) vs 식물 세포(양파 표피)의 삼투 현상 비교</caption>
+      <thead>
+        <tr>
+          <th>외부 용액 (세포액 대비)</th>
+          <th>물의 순이동 방향</th>
+          <th>동물 세포 (세포벽 없음 · 예: 적혈구)</th>
+          <th>식물 세포 (셀룰로스 세포벽 있음)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>저장액</strong> (농도 낮음)</td>
+          <td>세포 밖 → 세포 안 (순유입)</td>
+          <td>부피가 계속 커지다 세포막이 터짐 (<strong>용혈</strong>)</td>
+          <td>부피 증가, 단단한 세포벽이 버텨 터지지 않고 빵빵해짐 (<strong>팽윤 상태</strong>, \(T &gt; 0\))</td>
+        </tr>
+        <tr>
+          <td><strong>등장액</strong> (농도 같음)</td>
+          <td>유입량 = 유출량 (순이동 = 0, 동적 평형)</td>
+          <td>정상 형태(원반형) 유지</td>
+          <td><strong>한계 원형질 분리</strong> (세포막이 세포벽에 닿아 있으나 밀지 않음, \(T = 0, S = P\))</td>
+        </tr>
+        <tr>
+          <td><strong>고장액</strong> (농도 높음)</td>
+          <td>세포 안 → 세포 밖 (순유출)</td>
+          <td>물이 빠져나가 쭈그러듦 (<strong>수축</strong>)</td>
+          <td>세포벽은 유지되고 원형질(세포막+세포질)이 수축해 세포벽에서 떨어짐 (<strong>원형질 분리</strong>, \(T = 0\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      식물 세포에는 탄성이 있는 단단한 <strong>세포벽</strong>이 존재하기 때문에, 물이 유입되어 세포 부피가 커지면 세포 내부에서 세포벽을 밖으로 미는 압력인 <strong>팽압(\(T\), Turgor Pressure)</strong>이 발생합니다(작용·반작용으로 세포벽이 안쪽으로 누르는 <strong>벽압</strong>과 크기가 같습니다).
+      따라서 식물 세포가 실제로 외부에서 물을 끌어들이려는 알짜 힘인 <strong>흡수력(\(S\), Suction Force)</strong>은 단순히 삼투압만으로 결정되지 않습니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>식물 세포의 흡수력(\(S\)), 삼투압(\(P\)), 팽압(\(T\))의 핵심 관계식</strong>
+      $$ S = P - T $$
+      <ul>
+        <li><strong>\(P\) (삼투압)</strong>: 세포액의 용질 농도에 의해 물을 <em>안으로 끌어들이려는</em> 압력. 물이 들어와 세포 부피 \(V\)가 커지면 세포액이 묽어지므로 \(P\)는 감소한다(\(PV \approx \text{일정}\)).</li>
+        <li><strong>\(T\) (팽압)</strong>: 유입된 물에 의해 세포벽을 <em>바깥으로 밀어내는</em> 압력(반대로 세포벽이 물의 추가 유입을 <em>방해하는</em> 압력). 세포막이 세포벽에서 떨어져 있는 원형질 분리 구간(\(V \le 1.0\))에서는 <strong>\(T = 0\)</strong>이고, \(V &gt; 1.0\)부터 부피 증가와 함께 급격히 상승한다.</li>
+        <li><strong>\(S\) (흡수력)</strong>: 식물 세포가 외부 용액으로부터 물을 실제로 흡수하려는 알짜 압력. 대학 식물생리학의 <strong>수분 퍼텐셜(\(\Psi_w = \Psi_s + \Psi_p\))</strong>에서 \(\Psi_s = -P, \Psi_p = +T\)이므로 \(\Psi_w = -S\)에 정확히 대응한다!</li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 360" width="740" height="360" style="max-width:100%; height:auto;" role="img" aria-label="식물 세포의 상대 부피 변화에 따른 삼투압 P, 팽압 T, 흡수력 S = P - T 그래프와 원형질 분리, 한계 원형질 분리, 최대 팽윤 세포 상태 모식도">
+        <defs>
+          <marker id="arr-osm-axis" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#334155" />
+          </marker>
+          <marker id="arr-osm-blue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#2563eb" />
+          </marker>
+          <marker id="arr-osm-red" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#dc2626" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="360" rx="8" fill="#ffffff" />
+
+        <!-- Title -->
+        <text x="370" y="24" font-size="14.5" font-weight="700" text-anchor="middle" fill="#0f172a">식물 세포의 부피 변화에 따른 삼투압(P) · 팽압(T) · 흡수력(S = P − T) 관계</text>
+
+        <!-- Left: Graph Panel -->
+        <rect x="16" y="38" width="440" height="306" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+
+        <!-- Shaded Regions -->
+        <rect x="74" y="64" width="110" height="226" fill="#fef2f2" opacity="0.65" />
+        <rect x="184" y="64" width="176" height="226" fill="#ecfdf5" opacity="0.55" />
+
+        <!-- Vertical Guide Lines -->
+        <line x1="184" y1="64" x2="184" y2="290" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5,4" />
+        <line x1="360" y1="64" x2="360" y2="290" stroke="#15803d" stroke-width="1.3" stroke-dasharray="5,4" />
+        <line x1="272" y1="64" x2="272" y2="290" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+
+        <!-- Horizontal Guide Line for P = T at V_max -->
+        <line x1="74" y1="168" x2="360" y2="168" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+
+        <!-- Axes -->
+        <line x1="74" y1="290" x2="430" y2="290" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-osm-axis)" />
+        <line x1="74" y1="290" x2="74" y2="56" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-osm-axis)" />
+
+        <!-- Axis Labels -->
+        <text x="64" y="62" font-size="11.5" font-weight="700" text-anchor="end" fill="#1e293b">압력</text>
+        <text x="64" y="76" font-size="10" text-anchor="end" fill="#475569">(기압)</text>
+        <text x="252" y="338" font-size="11.2" font-weight="700" text-anchor="middle" fill="#1e293b">세포의 상대 부피 (V)</text>
+        <text x="64" y="294" font-size="11" text-anchor="end" fill="#475569">0</text>
+
+        <!-- X-axis ticks -->
+        <text x="128" y="306" font-size="10.5" text-anchor="middle" fill="#991b1b">0.8</text>
+        <text x="184" y="306" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">1.0</text>
+        <text x="184" y="320" font-size="9.5" text-anchor="middle" fill="#b91c1c">(한계 원형질 분리)</text>
+        <text x="272" y="306" font-size="10.5" text-anchor="middle" fill="#475569">1.15</text>
+        <text x="360" y="306" font-size="11" font-weight="700" text-anchor="middle" fill="#15803d">1.3 (Vmax)</text>
+        <text x="360" y="320" font-size="9.5" text-anchor="middle" fill="#166534">(최대 팽윤)</text>
+
+        <!-- Region Labels -->
+        <text x="129" y="80" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">원형질 분리 구간</text>
+        <text x="129" y="94" font-size="9.8" text-anchor="middle" fill="#b91c1c">T = 0,  S = P</text>
+        <text x="272" y="80" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">팽윤 진행 구간</text>
+        <text x="272" y="94" font-size="9.8" text-anchor="middle" fill="#15803d">S = P − T &gt; 0</text>
+
+        <!-- Curve P (Osmotic Pressure, Blue): starts high at V=0.8 (x=104, y=90) -> V=1.0 (x=184, y=126) -> V=1.15 (x=272, y=150) -> V=1.3 (x=360, y=168) -->
+        <path d="M 96 86 Q 140 112 184 126 Q 272 152 360 168" fill="none" stroke="#2563eb" stroke-width="2.8" />
+        <text x="370" y="164" font-size="12" font-weight="700" fill="#1d4ed8">P (삼투압)</text>
+
+        <!-- Curve T (Turgor Pressure, Green): T=0 from x=96 to 184, then curves up to x=360, y=168 -->
+        <line x1="96" y1="289" x2="184" y2="289" stroke="#16a34a" stroke-width="3" />
+        <path d="M 184 289 Q 256 260 360 168" fill="none" stroke="#16a34a" stroke-width="2.8" />
+        <text x="306" y="242" font-size="12" font-weight="700" fill="#15803d">T (팽압)</text>
+
+        <!-- Curve S (Suction Force = P - T, Red): overlaps P for V<=1.0 (dashed highlight), then drops from (184,126) to (360,290) -->
+        <path d="M 96 86 Q 140 112 184 126" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,3" />
+        <path d="M 184 126 Q 268 188 360 290" fill="none" stroke="#dc2626" stroke-width="2.8" />
+        <text x="234" y="216" font-size="12" font-weight="700" fill="#dc2626">S (흡수력)</text>
+
+        <!-- Gap brace at V=1.15 showing S = P - T -->
+        <line x1="272" y1="150" x2="272" y2="233" stroke="#dc2626" stroke-width="2" />
+        <circle cx="272" cy="150" r="3.5" fill="#2563eb" />
+        <circle cx="272" cy="233" r="3.5" fill="#16a34a" />
+        <rect x="278" y="182" width="60" height="20" rx="4" fill="#ffffff" stroke="#fca5a5" stroke-width="1" />
+        <text x="308" y="196" font-size="10.2" font-weight="700" text-anchor="middle" fill="#b91c1c">P − T = S</text>
+
+        <!-- Intersection dot at V_max: P = T, S = 0 -->
+        <circle cx="360" cy="168" r="5" fill="#0f172a" />
+        <circle cx="360" cy="290" r="4.5" fill="#dc2626" />
+        <text x="366" y="184" font-size="10.5" font-weight="700" fill="#0f172a">P = T</text>
+        <text x="368" y="284" font-size="10.5" font-weight="700" fill="#dc2626">S = 0</text>
+        <circle cx="184" cy="126" r="4.5" fill="#dc2626" />
+        <text x="190" y="122" font-size="10.2" font-weight="700" fill="#1d4ed8">P = S (T=0)</text>
+
+        <!-- Right Panel: 3 Cell States -->
+        <rect x="470" y="38" width="254" height="306" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+        <text x="597" y="58" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f172a">상태별 식물 세포 단면 비교</text>
+
+        <!-- State 1: Plasmolysis (High Conc) -->
+        <rect x="486" y="68" width="222" height="82" rx="6" fill="#ffffff" stroke="#fecaca" stroke-width="1.1" />
+        <rect x="498" y="80" width="62" height="58" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="2.5" />
+        <ellipse cx="529" cy="109" rx="18" ry="17" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+        <ellipse cx="529" cy="109" rx="9" ry="9" fill="#bae6fd" stroke="#0284c7" stroke-width="1" />
+        <line x1="544" y1="109" x2="556" y2="109" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-osm-red)" />
+        <text x="572" y="88" font-size="11.5" font-weight="700" fill="#b91c1c">① 원형질 분리 (고장액)</text>
+        <text x="572" y="105" font-size="10.2" fill="#334155">V &lt; 1.0 · 물 유출</text>
+        <text x="572" y="121" font-size="10.2" fill="#334155">세포막·세포벽 분리</text>
+        <text x="572" y="137" font-size="10.5" font-weight="700" fill="#dc2626">T = 0,  S = P (최대)</text>
+
+        <!-- State 2: Incipient Plasmolysis (Isotonic) -->
+        <rect x="486" y="160" width="222" height="82" rx="6" fill="#ffffff" stroke="#fde68a" stroke-width="1.1" />
+        <rect x="498" y="172" width="62" height="58" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="2.5" />
+        <rect x="502" y="176" width="54" height="50" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+        <rect x="512" y="186" width="34" height="30" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="1" />
+        <text x="572" y="180" font-size="11.5" font-weight="700" fill="#b45309">② 한계 원형질 분리 (등장액)</text>
+        <text x="572" y="197" font-size="10.2" fill="#334155">V = 1.0 · 동적 평형</text>
+        <text x="572" y="213" font-size="10.2" fill="#334155">세포막이 막 떨어질 직전</text>
+        <text x="572" y="229" font-size="10.5" font-weight="700" fill="#b45309">T = 0,  S = P (외부 농도 측정)</text>
+
+        <!-- State 3: Full Turgor (Hypotonic) -->
+        <rect x="486" y="252" width="222" height="82" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1" />
+        <rect x="494" y="262" width="70" height="62" rx="10" fill="#dcfce7" stroke="#92400e" stroke-width="2.5" />
+        <rect x="497" y="265" width="64" height="56" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+        <rect x="504" y="272" width="50" height="42" rx="10" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.2" />
+        <line x1="510" y1="293" x2="498" y2="293" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-osm-blue)" />
+        <line x1="548" y1="293" x2="560" y2="293" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-osm-blue)" />
+        <text x="572" y="272" font-size="11.5" font-weight="700" fill="#15803d">③ 최대 팽윤 (증류수·저장액)</text>
+        <text x="572" y="289" font-size="10.2" fill="#334155">V = Vmax · 물 유입=유출</text>
+        <text x="572" y="305" font-size="10.2" fill="#334155">세포벽이 팽팽히 반발</text>
+        <text x="572" y="321" font-size="10.5" font-weight="700" fill="#15803d">P = T &gt; 0,  S = 0</text>
+      </svg>
+      <div class="caption">식물 세포의 부피(V)에 따른 삼투압(P), 팽압(T), 흡수력(S = P − T) 곡선. 원형질 분리 구간(V ≤ 1.0)에서는 T = 0이므로 S = P가 성립하며, 최대 팽윤(V = Vmax)에서는 P = T &gt; 0이 되어 S = 0에 도달한다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>수능·내신 최빈출 3대 삼투 오개념 경보!</strong>
+      <ol>
+        <li><strong>"최대 팽윤 상태(\(S = 0\))에서는 세포의 삼투압 \(P = 0\)이다?" (X)</strong> → 세포 안에는 여전히 용질(당·이온)이 들어 있으므로 <strong>\(P &gt; 0\)</strong>입니다! 다만 팽압 \(T\)가 커져 \(P = T\)가 되었기 때문에 알짜 흡수력 \(S = P - T = 0\)인 것입니다.</li>
+        <li><strong>"원형질 분리 상태에서 세포벽과 세포막 사이의 틈은 진공(또는 공기)이다?" (X)</strong> → 세포벽은 구멍이 큰 <strong>전투과성</strong> 구조이므로, 그 틈은 <strong>외부의 고장액(소금물·설탕물)</strong>이 그대로 채우고 있습니다!</li>
+        <li><strong>"외부 용액에 담가 평형에 도달한 식물 세포의 삼투압은 항상 외부 용액의 삼투압과 같다?" (X)</strong> → 평형 조건은 <strong>세포의 흡수력(\(S = P - T\)) = 외부 용액의 삼투압(\(P_{\text{외부}}\))</strong>입니다! 팽윤 상태(\(T &gt; 0\))라면 \(P_{\text{세포}} = P_{\text{외부}} + T &gt; P_{\text{외부}}\)입니다. \(P_{\text{세포}} = P_{\text{외부}}\)가 성립하는 것은 \(T = 0\)인 <strong>한계 원형질 분리 상태</strong>뿐이므로, 식물 세포의 삼투압을 실험으로 구할 때는 전체 세포의 50%에서 원형질 분리가 일어난 용액(한계 원형질 분리 용액)의 농도를 찾습니다!</li>
+      </ol>
+    </div>
+
+    <h2>능동 수송과 대량 수송 — Na<sup>+</sup>-K<sup>+</sup> 펌프와 엔도·엑소사이토시스</h2>
+    <p>
+      세포는 때로 자연의 확산 방향을 거슬러 <strong>저농도에서 고농도 쪽으로</strong> 특정 물질을 퍼 올려야 합니다(예: 신장 세뇨관의 포도당 100% 재흡수, 다시마 세포의 바닷물 아이오딘 축적, 신경 세포의 이온 불균형 유지).
+      이를 <strong>능동 수송(Active Transport)</strong>이라 하며, 반드시 특이적 <strong>운반체 단백질(펌프)</strong>과 <strong>ATP 가수분해 에너지</strong>가 필요합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>Na<sup>+</sup>-K<sup>+</sup> 펌프 (Na<sup>+</sup>/K<sup>+</sup>-ATPase)의 1주기 작동 수지와 생리적 의의</strong>
+      $$ 3\,\text{Na}^+_{\text{(안)}} + 2\,\text{K}^+_{\text{(밖)}} + \text{ATP} + \text{H}_2\text{O} \longrightarrow 3\,\text{Na}^+_{\text{(밖)}} + 2\,\text{K}^+_{\text{(안)}} + \text{ADP} + \text{P}_i $$
+      <ol>
+        <li>세포질(안)의 \(\text{Na}^+\) 3개가 펌프의 고친화성 결합 부위에 결합한다.</li>
+        <li><strong>ATP 1분자가 가수분해</strong>되어 인산기(\(\text{P}_i\))가 펌프 단백질에 결합(<strong>인산화</strong>) → 펌프의 입체 구조가 바깥쪽으로 열리도록 변형!</li>
+        <li>구조 변화로 \(\text{Na}^+\) 친화도가 떨어져 <strong>\(3\,\text{Na}^+\)가 세포 밖으로 방출</strong>되고, 반대로 \(\text{K}^+\) 친화도가 높아져 세포 밖의 <strong>\(2\,\text{K}^+\)가 결합</strong>한다.</li>
+        <li>인산기가 떨어져 나가면(<strong>탈인산화</strong>) 펌프가 원래 구조로 복귀하며 <strong>\(2\,\text{K}^+\)가 세포 안으로 방출</strong>된다.</li>
+      </ol>
+      <em>※ 순전하 \(+1\)을 매 주기마다 밖으로 내보내는 <strong>전기발생성 펌프</strong>로, 신경 세포의 휴지 전위(안쪽 음전하) 형성과 세포 내 삼투압 조절에 결정적 역할을 한다. (간접 능동 수송[2차 능동 수송]에서는 이 펌프가 만든 \(\text{Na}^+\) 농도 기울기를 이용해 소장 상피세포가 포도당을 공동수송한다.)</em>
+    </div>
+
+    <p>
+      한편 단백질·다당류·세균처럼 분자량이 매우 커서 막단백질 통로나 펌프조차 통과할 수 없는 거대 물질은 세포막 자체의 <strong>유동성</strong>을 이용해 막으로 감싸 운반하는 <strong>대량 수송(세포 내 섭취 및 세포 외 배출)</strong>을 수행합니다.
+      막의 변형·소낭 분리·세포골격 이동 및 융합에 모두 <strong>ATP가 소비</strong>됩니다.
+    </p>
+    <ul>
+      <li><strong>세포 내 섭취 (Endocytosis, 내포 작용)</strong>: 세포막이 안으로 함입되어 소낭(식포·음포)을 형성해 외부 물질을 끌어들임. 고체 입자 섭취(예: 백혈구의 세균 포식)는 <strong>식세포 작용(Phagocytosis)</strong>, 액체 방울·용질 섭취는 <strong>음세포 작용(Pinocytosis)</strong>, 특정 수용체 결합 후 선택적 섭취(예: LDL 콜레스테롤 흡수)는 <strong>수용체 매개 내포 작용</strong>.</li>
+      <li><strong>세포 외 배출 (Exocytosis, 외포 작용)</strong>: 골지체 등에서 유래한 분비 소낭이 세포막과 융합하여 내용물(소화 효소, 호르몬, 신경전달물질)을 세포 밖으로 방출. (※ 세포 내 섭취가 일어나면 세포막 표면적이 일시적으로 감소하고, 세포 외 배출이 일어나면 소낭 막이 합쳐져 세포막 표면적이 증가하여 균형을 이룬다!)</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>세포막을 통한 4대 물질 수송 방식 총정리</caption>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>이동 방향</th>
+          <th>막단백질 관여</th>
+          <th>ATP 소비</th>
+          <th>포화 현상</th>
+          <th>대표 물질 및 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>단순 확산</strong></td>
+          <td>고농도 → 저농도</td>
+          <td>X (인지질 이중층 직접 통과)</td>
+          <td>X</td>
+          <td>X (직선 비례)</td>
+          <td>\(\text{O}_2, \text{CO}_2\), 지방산, 스테로이드 호르몬 (폐포 기체 교환)</td>
+        </tr>
+        <tr>
+          <td><strong>촉진 확산</strong></td>
+          <td>고농도 → 저농도</td>
+          <td>O (통로·운반체 단백질)</td>
+          <td>X</td>
+          <td>O (포화 곡선)</td>
+          <td>포도당(적혈구), 아미노산, \(\text{Na}^+/\text{K}^+\) 통로, 물(아쿠아포린)</td>
+        </tr>
+        <tr>
+          <td><strong>능동 수송</strong></td>
+          <td><strong>저농도 → 고농도</strong></td>
+          <td>O (펌프 운반체)</td>
+          <td><strong>O</strong></td>
+          <td>O</td>
+          <td>\(\text{Na}^+\)-\(\text{K}^+\) 펌프, 세뇨관 포도당 재흡수, 소장 융털 양분 흡수</td>
+        </tr>
+        <tr>
+          <td><strong>세포 내/외 수송</strong></td>
+          <td>농도 기울기 무관</td>
+          <td>소낭 융합·수용체 단백질 관여</td>
+          <td><strong>O</strong></td>
+          <td>—</td>
+          <td>백혈구 식균 작용(내포), 인슐린·아밀레이스·아세틸콜린 분비(외포)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 · 식물 세포 분획물 판독 및 삼투압·팽압·흡수력 정량 추론</strong>
+      <p><strong>[문제 A]</strong> 시금치 잎을 차가운 등장액에서 균질화한 뒤 저속에서 고속 순으로 원심 분리하여 침전물 Ⅰ → Ⅱ → Ⅲ → Ⅳ를 얻었다. (Ⅰ~Ⅳ는 각각 핵, 엽록체, 미토콘드리아, 리보솜 중 하나이다.) 각 분획의 특성을 추론하시오.</p>
+      <ol>
+        <li><strong>분획 매칭</strong>: 크기·무게 순이므로 <strong>Ⅰ = 핵, Ⅱ = 엽록체, Ⅲ = 미토콘드리아, Ⅳ = 리보솜</strong>이다.</li>
+        <li><strong>기능·구조 판별</strong>: ① 이중막 + DNA 보유 분획은 <strong>Ⅰ, Ⅱ, Ⅲ</strong> 3가지이다. (리보솜은 비막성이며 RNA+단백질로 구성!) ② 빛이 있을 때 \(\text{O}_2\)를 방출하는 분획은 <strong>Ⅱ(엽록체)</strong>, 포도당이 아닌 <em>피루브산</em>을 넣어 주었을 때 \(\text{O}_2\)를 소비하며 ATP를 합성하는 분획은 <strong>Ⅲ(미토콘드리아)</strong>이다. (주의: 미토콘드리아 단독 분획에 <em>포도당</em>만 넣으면 해당 과정 효소가 세포질에 있으므로 호흡이 일어나지 않는다!)</li>
+      </ol>
+      <p><strong>[문제 B]</strong> 어떤 식물 세포의 상대 부피 \(V = 1.0\)(한계 원형질 분리)일 때 삼투압은 \(P = 12\text{ atm}\)이었다. 이 세포를 삼투압 \(6\text{ atm}\)인 설탕 용액에 충분히 담가 평형에 도달시켰더니 \(V = 1.2\)가 되었다. 이때 세포의 삼투압(\(P'\)), 흡수력(\(S'\)), 팽압(\(T'\))을 구하시오. (단, \(PV = \text{일정}\)이라 가정한다.)</p>
+      <ol>
+        <li><strong>삼투압 \(P'\) 계산</strong>: \(P \cdot V = P' \cdot V' \implies 12 \times 1.0 = P' \times 1.2 \implies P' = \mathbf{10\text{ atm}}\).</li>
+        <li><strong>흡수력 \(S'\) 결정</strong>: 외부 용액과 수분 평형에 도달했으므로 세포의 알짜 흡수력은 외부 용액의 삼투압과 같다: \(S' = P_{\text{외부}} = \mathbf{6\text{ atm}}\).</li>
+        <li><strong>팽압 \(T'\) 계산</strong>: \(S' = P' - T' \implies 6 = 10 - T' \implies T' = \mathbf{4\text{ atm}}\). (외부 용액이 \(6\text{ atm}\)으로 저장액이었기 때문에 세포가 부풀어 \(4\text{ atm}\)의 팽압이 발생해 평형을 이루었다!)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 세포 분획법, 단순·촉진 확산 포화 곡선, 식물세포 S = P − T 및 Na⁺-K⁺ 펌프 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "시금치 잎을 믹서에 갈아 원심 분리기에 넣을 때, 왜 그냥 수돗물이 아니라 '차가운 설탕물(등장액)'을 부어야 할까요?", "식물 세포를 증류수에 넣어 최대 팽윤 상태가 되면 물이 더 이상 순유입되지 않는데(흡수력 \(S=0\)), 그렇다면 세포 속의 설탕이나 이온이 다 사라져서 삼투압 \(P\)가 0이 된 걸까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"미토콘드리아 분획 시험관에 포도당을 넣으면 산소가 소비된다"</em> → <strong>심화 문항 최고 오답률 함정!</strong> 포도당을 피루브산으로 쪼개는 <strong>해당 과정은 세포질(상층액)</strong>에서 일어나므로, 미토콘드리아 단독 분획에는 <strong>피루브산</strong>을 넣어야 산소 소비가 일어납니다. 3단원 세포 호흡과 연결해 미리 쐐기를 박아 두세요. ② <em>"식물 세포가 고장액에 있을 때 \(T &lt; 0\)(음수)이 된다"</em> → 팽압은 세포벽을 미는 힘이므로 세포막이 떨어지면 음수가 아니라 정확히 <strong>\(T = 0\)</strong>으로 고정되며, 그 구간에서 \(S\) 곡선과 \(P\) 곡선이 완전히 겹친다는 점을 그래프에서 색펜으로 덧그려 확인시킵니다. ③ <em>"호흡 저해제(시안화물)를 넣으면 촉진 확산도 멈춘다"</em> → 촉진 확산은 막단백질을 쓸 뿐 <strong>ATP를 쓰지 않으므로</strong> 호흡 저해제의 영향을 받지 않고, 오직 <strong>능동 수송(\(\text{Na}^+\)-\(\text{K}^+\) 펌프)과 대량 수송</strong>만 급격히 억제됩니다!</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>[지하철 개찰구 비유]</strong>를 그립니다 — 단순 확산은 '담장 없는 넓은 공원 걸어가기'(사람 많을수록 통과 속도 무한 증가), 촉진 확산은 '개찰구 5개만 통과하기'(사람이 몰리면 5개가 꽉 차 통과 속도가 포화!), 능동 수송은 '에스컬레이터 역주행하며 사람 밀어 올리기'(전력 = ATP 필수!). 이어서 식물 세포 \(S = P - T\)는 <strong>"안에 손님을 끌어당기는 할인 쿠폰(삼투압 \(P\))과 꽉 찬 가게 문에서 밀어내는 반발력(팽압 \(T\))의 줄다리기"</strong>로 판서하면 \(S=0\)일 때 \(P=T &gt; 0\)임이 한 번에 납득됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: <a href="/science/high/integrated1/lifes.html">통합과학1 생명 시스템</a>의 정성적 삼투·막 투과 개념이 여기서 \(S=P-T\) 정량 곡선과 포화 그래프·\(\text{Na}^+\)-\(\text{K}^+\) 펌프로 도약합니다. 이 단원의 '막을 가로지르는 \(\text{H}^+\) 능동 수송 + 통로를 통한 촉진 확산' 원리가 곧바로 3·4단원 <strong>미토콘드리아·엽록체의 화학 삼투설</strong>의 핵심 엔진으로 재등장합니다!</li>
+        <li><strong>수업·평가 주의점</strong>: 평가 문항에서 ① <strong>식물 vs 동물 세포 분획 순서 차이(엽록체 유무)</strong>, ② <strong>물질 A(단순 확산) vs B(촉진 확산) vs C(능동 수송, 호흡 저해제 처리 전후) 그래프 판독</strong>, ③ <strong>한계 원형질 분리(\(V=1.0\))와 최대 팽윤(\(V_{\max}\))에서의 \(P, T, S\) 대소 비교</strong> 3종은 반드시 형성평가와 수행평가로 다뤄야 합니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 효소의 구조, 작용과 반응 속도론 -->
+    <!-- ===================================================================== -->
+    <h1>효소의 구조, 작용과 반응 속도론</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">성취기준 <var>12세물02-01</var> · 선수 단원 연계</span>
+      <ul>
+        <li><strong>성취기준 요약</strong>: 효소의 구조적 특성(주효소와 보조인자)과 활성화 에너지 감소 원리를 유도 적합 모형으로 설명하고, 온도·pH·기질 농도 및 경쟁적·비경쟁적 저해제와 알로스테릭 조절이 효소 반응 속도에 미치는 영향을 그래프로 해석할 수 있다.</li>
+        <li><strong>선수 복습</strong>: <a href="/science/high/integrated1/lifes.html">통합과학1 생명 시스템</a>(동화·이화 작용, 효소의 재사용, 기질 특이성, 카탈레이스 실험), 화학(반응 속도, 활성화 에너지, 반응 엔탈피 \(\Delta H\)).</li>
+      </ul>
+    </div>
+
+    <h2>효소의 구성과 활성화 에너지 — 주효소·보조인자와 유도 적합 모형</h2>
+    <p>
+      생명체 내 화학 반응은 체온(\(37^\circ\text{C}\))과 중성 부근의 온화한 조건에서 일어나야 하므로, 반응의 문턱인 <strong>활성화 에너지(\(E_a\))</strong>를 획기적으로 낮추어 주는 생체 촉매 <strong>효소(Enzyme)</strong>가 필수입니다.
+      펩신이나 트립신처럼 단백질만으로 완전한 활성을 나타내는 단순 효소도 있지만, 세포 호흡과 광합성의 핵심 효소 다수는 단백질 부분과 비단백질 부분이 결합해야 비로소 활성을 갖는 <strong>전효소(Holoenzyme)</strong> 형태를 띱니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>전효소(Holoenzyme)의 구성 체계</strong>
+      $$ \underbrace{\text{전효소 (활성 O)}}_{\text{Holoenzyme}} \;=\; \underbrace{\text{주효소 (단백질 부분, 활성 X)}}_{\text{Apoenzyme}} \;+\; \underbrace{\text{보조인자 (비단백질 부분, 활성 X)}}_{\text{Cofactor}} $$
+      <ul>
+        <li><strong>주효소 (Apoenzyme)</strong>: 단백질 성분으로 기질이 결합하는 <strong>활성 부위(Active Site)</strong>를 형성해 <strong>기질 특이성</strong>을 결정한다. 고온·극단적 pH에서 입체 구조가 변성(열에 약함)된다.</li>
+        <li><strong>보조인자 (Cofactor)</strong>: 비단백질 성분으로 <strong>열에 강하며</strong>, 주효소에 결합해 전자·수소·작용기 전달 등 촉매 작용을 직접 보조한다. 크게 두 종류로 나뉜다:
+          <ul>
+            <li><strong>조효소 (Coenzyme, 비단백질 유기 분자)</strong>: 주로 비타민 B군에서 유래하며, 주효소와 느슨하게 결합·분리되어 여러 효소 반응에 재사용된다. 예: <strong>\(\text{NAD}^+, \text{NADP}^+, \text{FAD}, \text{CoA}\)(조효소 A)</strong>.</li>
+            <li><strong>금속 이온 (무기 이온)</strong>: \(\text{Mg}^{2+}\)(ATP 결합 효소·키네이스), \(\text{Fe}^{2+}/\text{Fe}^{3+}\)(카탈레이스·사이토크롬), \(\text{Zn}^{2+}\)(탄산무수화효소), \(\text{Cu}^{2+}\) 등. <em>(단단히 공유·배위 결합된 비단백질 보조인자를 특히 보결족[Prosthetic Group, 예: 헴]이라 한다.)</em></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      기질(\(S\))이 효소(\(E\))의 활성 부위에 결합해 <strong>효소-기질 복합체(\(ES\))</strong>를 형성하고 생성물(\(P\))로 전환되는 과정은 과거의 딱딱한 <em>열쇠-자물쇠 모형</em>에서 발전한 <strong>유도 적합 모형(Induced-Fit Model, Koshland, 1958)</strong>으로 설명합니다.
+      기질이 활성 부위에 다가오면 효소의 입체 구조가 마치 야구 글러브가 공을 감싸 쥐듯 미세하게 변형되어 기질의 화학 결합에 물리적 긴장을 가하고 <strong>전이 상태(Transition State)를 안정화</strong>함으로써 활성화 에너지(\(E_a\))를 낮춥니다.
+      이때 반드시 기억할 열역학 철칙은 다음과 같습니다.
+    </p>
+    <ul>
+      <li>효소는 <strong>활성화 에너지(\(E_a\))만 낮춰 정반응과 역반응 속도를 똑같은 비율로 가속</strong>하여 평형 도달 시간을 단축할 뿐, <strong>반응물과 생성물의 에너지 차인 반응열(\(\Delta H\)), 깁스 자유 에너지 변화(\(\Delta G\)), 최종 생성물의 평형 수득량</strong>은 절대 바꾸지 못합니다!</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>국제생화학분자생물학연맹(IUBMB) 기준 효소의 6대 분류와 대사 연계</caption>
+      <thead>
+        <tr>
+          <th>효소 분류 (EC)</th>
+          <th>촉매하는 화학 반응</th>
+          <th>세포 호흡 · 광합성 · 생리 대표 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 산화환원효소</strong></td>
+          <td>전자·수소(\(\text{H}^++e^-\))·산소 이동</td>
+          <td><strong>탈수소효소</strong>(해당·TCA 회로, \(\text{NAD}^+/\text{FAD}\) 조효소 사용), 카탈레이스</td>
+        </tr>
+        <tr>
+          <td><strong>2. 전이효소</strong></td>
+          <td>인산기·아미노기·메틸기 등 작용기 이동</td>
+          <td><strong>인산화효소(키네이스, Kinase)</strong> — 예: 헥소키네이스, PFK-1 (ATP → 기질로 \(\text{P}_i\) 전이)</td>
+        </tr>
+        <tr>
+          <td><strong>3. 가수분해효소</strong></td>
+          <td>물(\(\text{H}_2\text{O}\)) 분자를 첨가하여 화학 결합 절단</td>
+          <td>소화 효소(아밀레이스, 펩신, 라이페이스), 리소좀 산성 가수분해효소, ATPase</td>
+        </tr>
+        <tr>
+          <td><strong>4. 분해(제거·부가)효소</strong></td>
+          <td>물 없이 결합을 끊어 이중결합 형성 또는 제거</td>
+          <td><strong>탈탄산효소</strong>(피루브산 산화·TCA 회로에서 \(\text{CO}_2\) 방출), <strong>RuBisCO</strong>(캘빈 회로)</td>
+        </tr>
+        <tr>
+          <td><strong>5. 이성질화효소</strong></td>
+          <td>분자 내 원자 배열을 바꿔 이성질체로 전환</td>
+          <td>포도당 6-인산 → 과당 6-인산 전환 효소(해당 과정)</td>
+        </tr>
+        <tr>
+          <td><strong>6. 연결(합성)효소</strong></td>
+          <td><strong>ATP 에너지를 소비</strong>하여 두 분자를 공유 결합</td>
+          <td>DNA 연결효소(리가아제), 피루브산 카복실레이스</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>효소 반응 속도에 영향을 미치는 요인 — 온도, pH와 기질 농도 (\(V_{\max}, K_m\))</h2>
+    <p>
+      효소 반응의 초기 반응 속도(\(v_0\))는 효소가 단백질이라는 물성과 유한한 활성 부위 수 때문에 환경 변수에 매우 민감하게 반응합니다.
+    </p>
+    <ul>
+      <li><strong>온도의 영향 (비대칭 종 모양)</strong>: 저온에서 <strong>최적 온도</strong>(인체 효소 약 \(35\sim 40^\circ\text{C}\))까지는 온도가 올라갈수록 분자 운동 에너지와 유효 충돌 빈도가 증가해 반응 속도가 점진적으로 상승합니다. 그러나 최적 온도를 넘어서면 열 진동으로 단백질의 수소 결합·소수성 상호작용이 끊어져 활성 부위가 붕괴(<strong>열변성, 비가역적</strong>)되므로 속도가 수직에 가깝게 급감하여 \(0\)이 됩니다. <em>(※ \(0^\circ\text{C}\) 부근 저온에서 반응 속도가 낮은 것은 변성이 아니라 운동 둔화 때문이므로, 온도를 다시 \(37^\circ\text{C}\)로 올리면 활성이 100% 회복됩니다!)</em></li>
+      <li><strong>pH의 영향 (대칭 종 모양)</strong>: 효소 활성 부위의 아미노산 곁사슬(\(-\text{COOH}, -\text{NH}_2\))의 전하(이온화) 상태는 pH에 의존합니다. <strong>최적 pH</strong>(위 펩신 약 pH 2, 침 아밀레이스 약 pH 7, 이자 트립신 약 pH 8)에서 조금만 벗어나도 전하 균형이 깨져 기질 결합력이 급락하며, 극단적 강산·강염기에서는 입체 구조가 변성됩니다.</li>
+      <li><strong>기질 농도(\([S]\))와 효소 농도(\([E]\))의 영향</strong>: 효소 농도가 일정할 때 기질 농도를 높이면 초기에는 빈 활성 부위가 기질과 빠르게 결합해 속도가 급격히 증가하지만, 모든 효소가 효소-기질 복합체(\(ES\)) 상태가 되면 <strong>포화</strong>되어 <strong>최대 반응 속도(\(V_{\max}\))</strong>에 점근합니다.</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>미카엘리스-멘텐(Michaelis–Menten) 반응 속도 직관과 \(V_{\max}, K_m\)의 의미</strong>
+      $$ v_0 = \frac{V_{\max} [S]}{K_m + [S]} $$
+      <ul>
+        <li><strong>\(V_{\max}\) (최대 초기 반응 속도)</strong>: \([S] \gg K_m\)일 때 모든 효소 활성 부위가 기질로 완전히 포화(\([E]_{\text{총}} = [ES]\))되어 도달하는 극한 속도. 기질을 더 넣어도 \(V_{\max}\)는 늘지 않으며, <strong>효소 농도(\([E]\))를 2배로 늘리면 \(V_{\max}\)도 정확히 2배</strong>가 된다.</li>
+        <li><strong>\(K_m\) (미카엘리스 상수)</strong>: 초기 반응 속도가 정확히 최대 속도의 절반(\(v_0 = \frac{1}{2} V_{\max}\))이 될 때의 기질 농도 \([S]\) 값(\(\text{mol/L}\)).
+          $$ v_0 = \frac{1}{2}V_{\max} \iff \frac{V_{\max}[S]}{K_m + [S]} = \frac{1}{2}V_{\max} \iff [S] = K_m $$
+        </li>
+        <li><strong>\(K_m\)과 기질 친화도의 반비례 관계 (핵심!)</strong>: <strong>\(K_m\) 값이 작을수록</strong> 아주 적은 기질 농도만으로도 효소가 절반 이상 포화된다는 뜻이므로 <strong>효소와 기질의 친화도(결합력)가 크다!</strong> (반대로 \(K_m\)이 클수록 친화도가 낮다.)</li>
+      </ul>
+    </div>
+
+    <h2>효소 저해제와 알로스테릭 피드백 조절 — 경쟁적 vs 비경쟁적 저해</h2>
+    <p>
+      특정 분자가 효소에 결합하여 촉매 활성을 떨어뜨리는 물질을 <strong>저해제(Inhibitor)</strong>라 합니다.
+      생명과학 심화와 의약학(신약 개발)에서 가장 중요한 구분은 저해제가 <strong>효소의 어느 부위에 결합하는가</strong>에 따른 <strong>경쟁적 저해제</strong>와 <strong>비경쟁적 저해제</strong>의 반응 속도 곡선 차이입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>경쟁적 저해제 vs 비경쟁적 저해제의 분자 메커니즘과 \(V_{\max}, K_m\) 변화 증명</strong>
+      <ol>
+        <li><strong>경쟁적 저해제 (Competitive Inhibitor)</strong>:
+          <ul>
+            <li><strong>결합 부위</strong>: 기질과 입체 구조가 유사하여 효소의 <strong>활성 부위</strong>를 두고 기질과 직접 경쟁한다(\(E + I \rightleftharpoons EI\)).</li>
+            <li><strong>기질 고농도 효과</strong>: 기질 농도 \([S]\)를 저해제 농도 \([I]\)보다 압도적으로 높이면(\([S] \gg [I]\)) 충돌 확률상 기질이 활성 부위를 거의 독점하므로 <strong>저해 효과가 극복되어 원래의 \(V_{\max}\)에 도달</strong>한다!</li>
+            <li><strong>속도론 지표</strong>: <strong>\(V_{\max}\) 불변</strong>, 절반 속도에 도달하는 데 더 많은 기질이 필요하므로 <strong>겉보기 \(K_m\) 증가 (\(K_m' &gt; K_m\))</strong>.</li>
+            <li><strong>대표 사례</strong>: TCA 회로 석신산 탈수소효소에 대한 <strong>말론산</strong>, 세균 엽산 합성 효소를 막는 <strong>술파제 항생제</strong>, 메탄올 중독 시 알코올 탈수소효소를 점유해 독성 포름알데하이드 생성을 막는 <strong>에탄올 투여</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>비경쟁적 저해제 (Non-competitive Inhibitor)</strong>:
+          <ul>
+            <li><strong>결합 부위</strong>: 기질과 구조가 다르며, 활성 부위가 아닌 <strong>다른 부위(알로스테릭 부위 등)에 결합</strong>해 효소 전체의 3차원 입체 구조를 변형시켜 활성 부위가 기질을 촉매하지 못하게 만든다(\(E+I \rightleftharpoons EI,\; ES+I \rightleftharpoons ESI\)).</li>
+            <li><strong>기질 고농도 효과</strong>: 기질과 경쟁하는 관계가 아니므로 <strong>기질 농도를 아무리 높여도 저해가 극복되지 않으며</strong>, 정상 작동하는 유효 효소 수 자체가 줄어든 것과 같아 <strong>\(V_{\max}\) 자체가 감소(\(V_{\max}' &lt; V_{\max}\))</strong>한다!</li>
+            <li><strong>속도론 지표</strong>: <strong>\(V_{\max}\) 감소</strong>, 저해제가 결합하지 않은 나머지 정상 효소들의 기질 친화도는 변하지 않으므로 순수 비경쟁적 저해에서는 <strong>\(K_m\) 불변</strong>!</li>
+            <li><strong>대표 사례</strong>: 효소 이황화결합(\(-\text{S}-\text{S}-\))을 망가뜨리는 중금속 이온(\(\text{Hg}^{2+}, \text{Pb}^{2+}, \text{Ag}^+\)), 미토콘드리아 복합체 Ⅳ의 철 이온에 결합하는 시안화물(\(\text{CN}^-\)).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 345" width="740" height="345" style="max-width:100%; height:auto;" role="img" aria-label="왼쪽 패널은 농도 차에 따른 단순 확산과 촉진 확산의 속도 곡선 비교, 오른쪽 패널은 기질 농도에 따른 저해제 없음, 경쟁적 저해제, 비경쟁적 저해제의 효소 반응 속도 곡선 및 Vmax, Km 변화 비교">
+        <defs>
+          <marker id="arr-enz-axis" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#334155" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="345" rx="8" fill="#ffffff" />
+
+        <!-- Left Panel: Simple vs Facilitated Diffusion -->
+        <rect x="14" y="14" width="322" height="317" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+        <text x="175" y="38" font-size="13.2" font-weight="700" text-anchor="middle" fill="#0f172a">① 단순 확산 vs 촉진 확산 속도 곡선</text>
+        <text x="175" y="55" font-size="10.5" text-anchor="middle" fill="#475569">(둘 다 수동 수송 · ATP 불필요)</text>
+
+        <!-- Left Axes -->
+        <line x1="56" y1="268" x2="314" y2="268" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-enz-axis)" />
+        <line x1="56" y1="268" x2="56" y2="76" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-enz-axis)" />
+        <text x="48" y="84" font-size="10.5" font-weight="700" text-anchor="end" fill="#1e293b">이동</text>
+        <text x="48" y="98" font-size="10.5" font-weight="700" text-anchor="end" fill="#1e293b">속도</text>
+        <text x="188" y="290" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">막 안팎의 농도 차 (ΔC)</text>
+        <text x="48" y="272" font-size="10.5" text-anchor="end" fill="#475569">0</text>
+
+        <!-- Saturation guide line -->
+        <line x1="56" y1="154" x2="306" y2="154" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,3" />
+        <text x="298" y="148" font-size="10" font-weight="700" text-anchor="end" fill="#1d4ed8">최대 속도 (포화)</text>
+
+        <!-- Facilitated Diffusion Curve (Blue): steep initial rise, saturates at y=154 -->
+        <path d="M 56 268 C 76 184, 126 156, 304 154" fill="none" stroke="#2563eb" stroke-width="2.8" />
+        <text x="166" y="138" font-size="11.5" font-weight="700" fill="#1d4ed8">촉진 확산 (막단백질)</text>
+
+        <!-- Simple Diffusion Line (Teal): straight line through origin -->
+        <line x1="56" y1="268" x2="296" y2="96" stroke="#0d9488" stroke-width="2.6" />
+        <text x="242" y="106" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f766e">단순 확산</text>
+        <text x="242" y="120" font-size="9.8" text-anchor="middle" fill="#0f766e">(인지질 직접 통과)</text>
+
+        <!-- Note box -->
+        <rect x="28" y="298" width="294" height="24" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="175" y="314" font-size="10.2" text-anchor="middle" fill="#1e3a8a">촉진 확산: 수송 단백질 수 유한 ⇒ <tspan font-weight="700">고농도 차에서 포화!</tspan></text>
+
+        <!-- Right Panel: Enzyme Inhibition Kinetics -->
+        <rect x="348" y="14" width="378" height="317" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+        <text x="537" y="38" font-size="13.2" font-weight="700" text-anchor="middle" fill="#0f172a">② 효소 반응 속도 — 경쟁적 vs 비경쟁적 저해제</text>
+        <text x="537" y="55" font-size="10.5" text-anchor="middle" fill="#475569">(효소 농도 일정 · 기질 농도 [S] 변화)</text>
+
+        <!-- Right Axes -->
+        <line x1="398" y1="268" x2="706" y2="268" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-enz-axis)" />
+        <line x1="398" y1="268" x2="398" y2="74" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-enz-axis)" />
+        <text x="405" y="79" font-size="10.4" font-weight="700" text-anchor="start" fill="#1e293b">초기 반응 속도 (v₀)</text>
+        <text x="556" y="294" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">기질 농도 [S]</text>
+
+        <!-- Horizontal Vmax and 1/2 Vmax lines -->
+        <!-- Vmax = y=102, 1/2 Vmax = y=185 (268 - 83), Vmax' (non-comp) = y=172, 1/2 Vmax' = y=220 -->
+        <line x1="398" y1="102" x2="700" y2="102" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="393" y="106" font-size="10.2" font-weight="700" text-anchor="end" fill="#15803d">Vmax</text>
+
+        <line x1="398" y1="185" x2="546" y2="185" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+        <text x="393" y="189" font-size="9.5" text-anchor="end" fill="#475569">½Vmax</text>
+
+        <line x1="398" y1="172" x2="700" y2="172" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="393" y="174" font-size="9.8" font-weight="700" text-anchor="end" fill="#dc2626">Vmax'</text>
+
+        <!-- Vertical Km and Km' guide lines -->
+        <!-- No inhibitor: Km at x=456 (dx=58), passes (456, 185) -->
+        <!-- Competitive: Km' at x=540 (dx=142), passes (540, 185) -->
+        <!-- Non-competitive: Km same x=456, passes (456, 220) -->
+        <line x1="456" y1="185" x2="456" y2="268" stroke="#15803d" stroke-width="1.1" stroke-dasharray="3,3" />
+        <line x1="540" y1="185" x2="540" y2="268" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3,3" />
+        <text x="456" y="280" font-size="10.2" font-weight="700" text-anchor="middle" fill="#15803d">Km</text>
+        <text x="540" y="280" font-size="10.2" font-weight="700" text-anchor="middle" fill="#b45309">Km' (↑)</text>
+
+        <!-- Curve 1: No inhibitor (Green): v = 166 * dx / (58 + dx) -->
+        <!-- dx=0:268, 29:213, 58:185, 116:157, 174:144, 232:135, 296:129 -> asymptotic to 102 -->
+        <!-- Use steeper realistic MM with Km=42 so it clearly nears Vmax=102 by x=695! Let's align dot precisely:
+             v_max_h = 166 (y from 268 to 102). With Km_px = 58:
+             dx=0 -> y=268
+             dx=29 (x=427) -> y = 268 - 166*(29/87) = 212.7
+             dx=58 (x=456) -> y = 185.0
+             dx=116 (x=514) -> y = 268 - 166*(2/3) = 157.3
+             dx=200 (x=598) -> y = 268 - 166*(200/258) = 139.3
+             dx=296 (x=694) -> y = 268 - 166*(296/354) = 129.2 -> looks slightly below 102. Let's make curve reach closer visually by drawing smooth hyperbola with Km=58 (still passes exact 456,185 and rises smoothly toward 102) -->
+        <path d="M 398 268 Q 418 214, 456 185 Q 515 138, 695 110" fill="none" stroke="#16a34a" stroke-width="2.8" />
+        <circle cx="456" cy="185" r="3.8" fill="#16a34a" />
+        <text x="524" y="122" font-size="11.2" font-weight="700" fill="#15803d">저해제 없음</text>
+
+        <!-- Curve 2: Competitive Inhibitor (Amber): passes (540, 185), converges toward Vmax=102 -->
+        <path d="M 398 268 Q 456 226, 540 185 Q 612 150, 695 119" fill="none" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7,3" />
+        <circle cx="540" cy="185" r="3.8" fill="#d97706" />
+        <text x="615" y="152" font-size="10.8" font-weight="700" fill="#b45309">경쟁적 저해제</text>
+        <text x="615" y="165" font-size="9.5" fill="#92400e">(Vmax 동일, Km↑)</text>
+
+        <!-- Curve 3: Non-competitive Inhibitor (Red): Vmax' = y=172 (h=96), 1/2 Vmax' = y=220 at same Km x=456 -->
+        <path d="M 398 268 Q 420 236, 456 220 Q 528 188, 695 178" fill="none" stroke="#dc2626" stroke-width="2.6" />
+        <circle cx="456" cy="220" r="3.8" fill="#dc2626" />
+        <line x1="398" y1="220" x2="456" y2="220" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="2,2" />
+        <text x="615" y="206" font-size="10.8" font-weight="700" fill="#dc2626">비경쟁적 저해제</text>
+        <text x="615" y="219" font-size="9.5" fill="#991b1b">(Vmax↓, Km 동일)</text>
+
+        <!-- Summary bar -->
+        <rect x="362" y="298" width="350" height="24" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+        <text x="537" y="314" font-size="10.2" text-anchor="middle" fill="#991b1b">기질 고농도: <tspan font-weight="700" fill="#b45309">경쟁적은 극복(Vmax 도달)</tspan> vs <tspan font-weight="700" fill="#dc2626">비경쟁적은 극복 불가!</tspan></text>
+      </svg>
+      <div class="caption">막 수송의 포화 곡선(좌)과 효소 저해제의 미카엘리스-멘텐 반응 속도 곡선(우). 경쟁적 저해제는 고농도 기질에서 원래의 Vmax에 수렴하지만, 비경쟁적 저해제는 Vmax 자체가 낮아진다.</div>
+    </div>
+
+    <p>
+      살아 있는 세포는 이러한 알로스테릭(다른 자리 입체성) 결합 원리를 독소가 아닌 정교한 <strong>대사 자동 조절 스위치</strong>로 활용합니다.
+      연속적인 다단계 효소 반응(\(A \xrightarrow{E_1} B \xrightarrow{E_2} C \xrightarrow{E_3} D \xrightarrow{E_4} \text{최종 산물 } F\))에서, 최종 산물 \(F\)가 충분히 축적되면 <strong>경로의 첫 번째(또는 핵심 속도 결정) 효소 \(E_1\)의 알로스테릭 부위에 가역적으로 결합하여 \(E_1\)의 활성을 억제</strong>하는 메커니즘을 <strong>음성 피드백 저해(Feedback Inhibition)</strong>라 합니다.
+    </p>
+    <ul>
+      <li><strong>대표 사례 ① 아미노산 합성 조절</strong>: 대장균에서 트레오닌이 5단계 효소 반응을 거쳐 이소류신으로 합성될 때, 최종 산물인 <strong>이소류신</strong>이 1단계 효소(트레오닌 탈아미노효소)의 알로스테릭 부위에 결합해 과잉 합성을 즉시 중단시킵니다. 이소류신이 소비되어 농도가 떨어지면 결합이 풀려 합성이 자동 재개됩니다.</li>
+      <li><strong>대표 사례 ② 세포 호흡의 총사령관 PFK-1</strong>: 해당 과정의 핵심 효소인 <strong>포스포프럭토키네이스(PFK-1)</strong>는 세포 내 에너지가 넘칠 때(<strong>ATP, 시트르산</strong> 고농도) 알로스테릭 저해를 받아 호흡 속도를 낮추고, 에너지가 부족할 때(<strong>AMP</strong> 고농도) 알로스테릭 활성화를 받아 호흡을 즉각 가속합니다!</li>
+    </ul>
+
+    <table class="striped all-td-left">
+      <caption>경쟁적 저해제 vs 비경쟁적 저해제 vs 알로스테릭 피드백 저해 핵심 대조표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>경쟁적 저해제</th>
+          <th>비경쟁적 저해제</th>
+          <th>알로스테릭 피드백 저해</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>결합 부위</strong></td>
+          <td>효소의 <strong>활성 부위</strong></td>
+          <td>활성 부위 이외의 <strong>다른 부위</strong></td>
+          <td>효소의 <strong>알로스테릭(조절) 부위</strong></td>
+        </tr>
+        <tr>
+          <td><strong>기질과의 구조 유사성</strong></td>
+          <td><strong>유사함</strong> (기질과 직접 경쟁)</td>
+          <td>다름 (경쟁하지 않음)</td>
+          <td>다름 (주로 경로의 최종 산물)</td>
+        </tr>
+        <tr>
+          <td><strong>활성 부위 입체 구조 변화</strong></td>
+          <td>변화 없음 (단순 점유 차단)</td>
+          <td><strong>구조 변형됨</strong> (촉매 효율 상실)</td>
+          <td>활성형(R) ↔ 불활성형(T) 가역적 전환</td>
+        </tr>
+        <tr>
+          <td><strong>고농도 기질에서 저해 극복</strong></td>
+          <td><strong>가능</strong> (\(V_{\max}\) 도달, \(K_m\uparrow\))</td>
+          <td><strong>불가능</strong> (\(V_{\max}\downarrow\), \(K_m\) 불변)</td>
+          <td>대사 산물 농도 감소 시 가역적 회복</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 · 기질 농도별 초기 반응 속도 데이터로 저해제 유형 및 효소 농도 효과 추론</strong>
+      <p>일정한 농도의 효소 \(E\)가 들어 있는 반응계에 저해제를 넣지 않은 조건(대조군), 저해제 \(X\) 첨가 조건, 저해제 \(Y\) 첨가 조건에서 기질 농도 \([S]\)에 따른 초기 반응 속도 \(v_0\,(\mu\text{mol/min})\)를 측정해 다음 표를 얻었다.</p>
+      <table class="striped">
+        <thead>
+          <tr>
+            <th>기질 농도 \([S]\) (mM)</th>
+            <th>1</th>
+            <th>2</th>
+            <th>4</th>
+            <th>10</th>
+            <th>50</th>
+            <th>200</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>대조군 (저해제 없음)</strong></td>
+            <td>20</td>
+            <td>30</td>
+            <td>40</td>
+            <td>50</td>
+            <td>58</td>
+            <td>60</td>
+          </tr>
+          <tr>
+            <td><strong>+ 저해제 \(X\)</strong></td>
+            <td>8</td>
+            <td>15</td>
+            <td>24</td>
+            <td>38</td>
+            <td>55</td>
+            <td>60</td>
+          </tr>
+          <tr>
+            <td><strong>+ 저해제 \(Y\)</strong></td>
+            <td>10</td>
+            <td>15</td>
+            <td>20</td>
+            <td>25</td>
+            <td>29</td>
+            <td>30</td>
+          </tr>
+        </tbody>
+      </table>
+      <ol>
+        <li><strong>대조군의 \(V_{\max}\)와 \(K_m\) 산출</strong>: \([S] = 200\,\text{mM}\)에서 포화 속도 \(V_{\max} \approx \mathbf{60}\,\mu\text{mol/min}\)이다. \(\frac{1}{2}V_{\max} = 30\)에 해당하는 기질 농도는 표에서 바로 <strong>\(K_m = 2\,\text{mM}\)</strong>로 읽힌다.</li>
+        <li><strong>저해제 \(X\) 판별</strong>: 낮은 \([S]\)에서는 속도가 크게 줄었으나 \([S]=200\,\text{mM}\)에서 대조군과 똑같은 \(V_{\max} = 60\)에 도달했고, \(v_0 = 30\)이 되는 \(K_m'\)는 \(4\sim 10\,\text{mM}\) 사이로 증가했다 → <strong>\(X\)는 경쟁적 저해제</strong>(기질과 구조 유사, 활성 부위 결합)!</li>
+        <li><strong>저해제 \(Y\) 판별</strong>: \([S]=200\,\text{mM}\)까지 올려도 최대 속도가 \(V_{\max}' = \mathbf{30}\)으로 절반이 되었다. 반면 새로운 \(\frac{1}{2}V_{\max}' = 15\)가 되는 기질 농도는 정확히 \([S] = \mathbf{2\,\text{mM}}\)(\(K_m\) 불변!)이다 → <strong>\(Y\)는 비경쟁적 저해제</strong>(다른 부위 결합, 활성 부위 변형)!</li>
+        <li><strong>심화 질문</strong>: "+ 저해제 \(Y\) 조건"에서 효소 \(E\)의 농도만 2배로 늘리면 \(V_{\max}\)는 어떻게 변하는가? → 유효 효소 수가 증가하므로 \(V_{\max}'\)가 커진다! (단, 저해제가 충분히 과량으로 남아 있다면 비경쟁적 비율이 유지되어 \(30 \to 60\)으로 2배 증가.)</li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 전효소·유도 적합 모형, Vmax/Km 직관 및 경쟁적 vs 비경쟁적 저해제 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "비타민 B가 부족하면 왜 금방 피로해지고 에너지 대사가 망가질까요? 비타민은 에너지원(칼로리)도 아닌데 도대체 효소에서 어떤 역할을 맡고 있을까요?", "메탄올을 잘못 마신 환자에게 응급실에서 왜 독한 술 성분인 '에탄올'을 정맥 주사로 투여할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"\(K_m\)이 클수록 효소와 기질의 친화도가 높다"</em> → <strong>심화 문항 단골 역전 오개념!</strong> 처방: "\(K_m\)은 효소가 절반의 속도를 내기 위해 요구하는 <em>기질의 양(입장권 가격)</em>이다. 까다로워서 기질을 잔뜩 퍼부어야 겨우 반쯤 일하는 효소(\(K_m\) 큼)와, 기질이 조금만 있어도 찰싹 달라붙어 일하는 효소(\(K_m\) 작음) 중 누가 기질을 더 좋아할까?"로 반비례 관계를 각인시키세요. ② <em>"경쟁적 저해제가 있으면 어떤 기질 농도에서도 대조군보다 반응 속도가 느리다"</em> → 기질 농도가 유한한 실제 구간에서는 맞지만, <strong>기질 농도가 충분히 높은 포화 구간에서는 결국 대조군의 \(V_{\max}\)에 수렴하여 같아진다</strong>는 그래프 수렴성을 꼭 짚어 주세요. ③ <em>"비경쟁적 저해제는 활성 부위에 결합해 구조를 망가뜨린다"</em> → 결합 위치는 <strong>활성 부위가 아닌 다른 부위</strong>이고, 그 결과 <em>활성 부위의 입체 구조가 변형</em>되는 것입니다! '결합 위치'와 '변형 위치'를 문장에서 반드시 구별하게 훈련하세요.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 <strong>[마트 계산대 비유]</strong>를 판서합니다 — 효소 10명 = 계산원 10명, 기질 = 장바구니 손님. <strong>경쟁적 저해제</strong>는 '빈손으로 계산대 줄에 끼어들어 말 거는 방해꾼 5명'입니다(손님이 1,000명 몰리면 방해꾼은 밀려나 결국 계산대 10개가 풀가동 = \(V_{\max}\) 도달!). 반면 <strong>비경쟁적 저해제</strong>는 '계산대 5개의 전원 스위치를 뒤에서 내려 버린 고장'입니다(손님이 10,000명 몰려도 계산대 5개만 돌아가므로 최대 속도 \(V_{\max}\)가 반 토막!).</li>
+        <li><strong>선수·후속 단원 연계</strong>: <a href="/science/high/integrated1/lifes.html">통합과학1</a>의 활성화 에너지 그래프(\(\Delta H\) 불변)를 토대로, 여기서 반응 속도론(\(v_0\)–\([S]\))과 저해제·알로스테릭 조절을 완성합니다. 특히 조효소(\(\text{NAD}^+, \text{FAD}, \text{NADP}^+\))와 PFK-1 알로스테릭 조절은 곧바로 3단원 세포 호흡과 4단원 광합성의 핵심 주인공으로 이어집니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 최빈출 3종: ① <strong>반응 시간–생성물 농도 그래프</strong>(기울기 = 초기 반응 속도, 최종 생성물 총량은 기질 총량이 같으면 효소·저해제 유무와 무관하게 동일함을 주의!), ② <strong>온도 \(0^\circ\text{C}\)(가역적 둔화) vs \(70^\circ\text{C}\)(비가역적 열변성) 냉각·가열 복구 실험</strong>, ③ <strong>경쟁적/비경쟁적 저해제 그래프에서 효소 농도 2배 조건을 섞은 복합 추론 문항</strong>.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 세포 호흡과 발효 (에너지 회수 메커니즘) -->
+    <!-- ===================================================================== -->
+    <h1>세포 호흡과 발효 (에너지 회수 메커니즘)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">성취기준 <var>12세물02-02</var> ~ <var>12세물02-04</var> · 선수 단원 연계</span>
+      <ul>
+        <li><strong>성취기준 요약</strong>: 세포 호흡의 3단계(해당 과정, 피루브산 산화와 TCA 회로, 산화적 인산화)의 장소·물질 변화·에너지 수지를 화학 삼투설로 통합 설명하고, 산소가 부족할 때 일어나는 발효의 생리적 의의(\(\text{NAD}^+\) 재생)와 3대 영양소의 호흡 경로·호흡률(RQ)을 비교·추론할 수 있다.</li>
+        <li><strong>선수 복습</strong>: <a href="/science/middle/second/animal.html">중2 동물과 에너지</a>, <a href="/science/high/integrated1/lifes.html">통합과학1 생명 시스템</a>, 일반 선택 생명과학(ATP–ADP 전환과 에너지 이용), 화학(산화·환원 반응, pH와 수소 이온 농도).</li>
+      </ul>
+    </div>
+
+    <h2>세포 호흡의 전체 설계도와 미토콘드리아의 구조적 적응</h2>
+    <p>
+      포도당 1몰(\(180\,\text{g}\))을 공기 중에서 불에 태워 완전 연소시키면 무려 \(686\,\text{kcal}\)의 자유 에너지(\(\Delta G^\circ = -686\,\text{kcal/mol}\))가 단번에 열과 빛으로 폭발해 버립니다.
+      만약 세포 안에서 이런 폭발이 일어난다면 단백질이 즉시 열변성되고 에너지를 수확할 수도 없습니다.
+      따라서 세포는 효소들이 촘촘히 배열된 <strong>수십 단계의 연속적 산화·환원 반응</strong>을 통해 포도당의 고에너지 전자를 조금씩 뽑아 <strong>ATP</strong>라는 보편적 에너지 화폐에 나누어 저장합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>산소 호흡(Aerobic Respiration)의 완전 화학 반응식과 조효소 환원</strong>
+      $$ \text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2 + 6\,\text{H}_2\text{O} \;\longrightarrow\; 6\,\text{CO}_2 + 12\,\text{H}_2\text{O} + \text{에너지 (약 32 ATP + 열)} $$
+      <ul>
+        <li><strong>왜 양변에 물(\(\text{H}_2\text{O}\))을 소거하지 않고 \(6\,\text{H}_2\text{O} \to 12\,\text{H}_2\text{O}\)로 표기하는가?</strong> TCA 회로 단계에서 실제로 <strong>\(6\,\text{H}_2\text{O}\)가 기질 반응에 소비</strong>되고, 마지막 산화적 인산화에서 산소 기체(\(6\,\text{O}_2\))가 환원되며 <strong>\(12\,\text{H}_2\text{O}\)가 새로 생성</strong>되기 때문이다. (방사성/안정 동위원소 \(^{18}\text{O}_2\)로 추적하면 \(\text{O}_2\)의 산소 원자는 \(\text{CO}_2\)가 아니라 100% 최종 생성물 <strong>\(\text{H}_2\text{O}\)</strong>로 들어간다!)</li>
+        <li><strong>수소(전자) 운반체 조효소의 산화·환원</strong>: 탈수소효소가 유기물에서 떼어 낸 고에너지 전자(\(2e^-\))와 양성자(\(2\text{H}^+\))는 두 핵심 조효소에 임시 저장되어 내막 전자 전달계로 배달된다.
+          $$ \text{NAD}^+ + 2\text{H}^+ + 2e^- \rightleftharpoons \text{NADH} + \text{H}^+, \qquad \text{FAD} + 2\text{H}^+ + 2e^- \rightleftharpoons \text{FADH}_2 $$
+        </li>
+        <li><strong>ATP 합성의 두 가지 메커니즘</strong>: ① <strong>기질 수준 인산화(Substrate-level Phosphorylation)</strong> — 효소가 고에너지 인산화 기질에서 인산기(\(\text{P}_i\))를 직접 떼어 ADP에 넘겨 ATP 생성(해당 과정·TCA 회로, 소량) / ② <strong>산화적 인산화(Oxidative Phosphorylation)</strong> — \(\text{NADH}, \text{FADH}_2\)의 전자 전달과 화학 삼투를 통해 ATP 합성효소가 대량 생산(내막, 전체 ATP의 약 88%!).</li>
+      </ul>
+    </div>
+
+    <p>
+      진핵세포의 산소 호흡 공장인 <strong>미토콘드리아</strong>는 구조 자체가 에너지 회수에 최적화되어 있습니다.
+      매끈한 <strong>외막</strong>과 달리 <strong>내막</strong>은 안쪽으로 깊게 주름진 <strong>크리스타(Cristae)</strong>를 형성하여 전자 전달계 효소와 ATP 합성효소가 배치될 표면적을 극대화합니다.
+      또한 외막과 내막 사이의 <strong>막 사이 공간(Intermembrane Space)</strong>은 부피가 매우 좁아 적은 수의 \(\text{H}^+\)만 펌핑되어도 pH가 빠르게 떨어지며 가파른 농도 기울기가 형성됩니다.
+      내막 안쪽의 <strong>기질(Matrix)</strong>에는 피루브산 산화와 TCA 회로의 효소들, 그리고 원핵생물 기원(세포 내 공생설)의 증거인 자체 원형 DNA와 70S 리보솜이 들어 있습니다.
+    </p>
+
+    <h2>해당 과정과 피루브산 산화 · TCA 회로</h2>
+    <p>
+      세포 호흡의 전반부 두 단계는 포도당의 6개 탄소 골격을 완전히 분해해 \(\text{CO}_2\)로 날려 보내면서, 그 화학 결합 속에 갇혀 있던 고에너지 전자를 모두 <strong>\(\text{NADH}\)와 \(\text{FADH}_2\)</strong>에 긁어모으는 과정입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>포도당 1분자 기준 전반부 단계별 탄소 수·물질 수지 완벽 추적</strong>
+      <ol>
+        <li><strong>① 해당 과정 (Glycolysis · 장소: 세포질 · 산소 불필요)</strong>
+          <ul>
+            <li><strong>에너지 투자기</strong>: 포도당(\(6\text{C}\))이 <strong>\(2\,\text{ATP}\)를 소비</strong>해 인산화되어 반응성이 높은 과당 2인산(\(6\text{C}\))이 된다.</li>
+            <li><strong>분열기</strong>: \(6\text{C}\) 분자가 두 개의 3탄당인 <strong>\(2\,\text{PGAL (G3P)}\,(3\text{C})\)</strong>로 쪼개진다.</li>
+            <li><strong>에너지 회수기</strong>: \(2\,\text{G3P}\)가 탈수소 반응으로 <strong>\(2\,\text{NADH}\)</strong>를 만들고, 기질 수준 인산화로 총 <strong>\(4\,\text{ATP}\)</strong>를 합성하며 <strong>\(2\,\text{피루브산}\,(3\text{C})\)</strong>으로 전환된다.</li>
+            <li><strong>해당 과정 순수지</strong>: \(\text{포도당}(6\text{C}) \to \mathbf{2\,\text{피루브산}(3\text{C}) + \text{순 } 2\,\text{ATP} + 2\,\text{NADH}}\). (※ 탄소 수가 \(6 = 3 \times 2\)로 보존되므로 <strong>탈탄산 \(\text{CO}_2\) 방출은 0분자!</strong>)</li>
+          </ul>
+        </li>
+        <li><strong>② 피루브산 산화 (Pyruvate Oxidation · 장소: 미토콘드리아 기질)</strong>
+          <ul>
+            <li>산소가 충분하면 세포질의 피루브산(\(3\text{C}\))이 능동 수송으로 미토콘드리아 기질로 들어온다.</li>
+            <li>피루브산 1분자당 <strong>탈탄산 효소</strong>가 \(1\,\text{CO}_2\)를 떼어 내고(\(3\text{C} \to 2\text{C}\)), <strong>탈수소 효소</strong>가 \(1\,\text{NADH}\)를 생성한 뒤 조효소 A(\(\text{CoA}\))가 결합해 <strong>아세틸 CoA(\(2\text{C}\))</strong>가 된다.</li>
+            <li><strong>포도당 1분자(피루브산 2분자) 순수지</strong>: \(\mathbf{2\,\text{아세틸 CoA}(2\text{C}) + 2\,\text{CO}_2 + 2\,\text{NADH}}\). (※ ATP 생성 <strong>0분자!</strong>)</li>
+          </ul>
+        </li>
+        <li><strong>③ TCA 회로 (시트르산 회로 / 크렙스 회로 · 장소: 미토콘드리아 기질)</strong>
+          <ul>
+            <li><strong>시작 (축합)</strong>: 아세틸 CoA(\(2\text{C}\))의 아세틸기가 기질의 <strong>옥살아세트산(\(4\text{C}\))</strong>과 결합해 <strong>시트르산(\(6\text{C}\))</strong>을 생성한다(\(\text{CoA}\)는 재사용).</li>
+            <li><strong>연속 탈탄산 및 탈수소</strong>: 시트르산(\(6\text{C}\)) → [\(\text{CO}_2\) 방출, \(\text{NADH}\) 생성] → <strong>\(\alpha\)-케토글루타르산(\(5\text{C}\))</strong> → [\(\text{CO}_2\) 방출, \(\text{NADH}\) 생성, <strong>기질 수준 인산화 \(1\,\text{ATP}\)</strong>] → <strong>석신산(\(4\text{C}\))</strong>.</li>
+            <li><strong>옥살아세트산 재생</strong>: 석신산(\(4\text{C}\)) → [\(\text{FADH}_2\) 생성] → 푸마르산(\(4\text{C}\)) → [물 첨가] → 말산(\(4\text{C}\)) → [\(\text{NADH}\) 생성] → <strong>옥살아세트산(\(4\text{C}\))</strong> 복귀!</li>
+            <li><strong>1회전(아세틸 CoA 1분자) 수지</strong>: \(2\,\text{CO}_2 + 1\,\text{ATP} + 3\,\text{NADH} + 1\,\text{FADH}_2\).</li>
+            <li><strong>포도당 1분자(2회전) 순수지</strong>: \(\mathbf{4\,\text{CO}_2 + 2\,\text{ATP (기질 수준)} + 6\,\text{NADH} + 2\,\text{FADH}_2}\).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 365" width="740" height="365" style="max-width:100%; height:auto;" role="img" aria-label="세포 호흡 3단계인 해당 과정(세포질), 피루브산 산화와 TCA 회로(미토콘드리아 기질), 산화적 인산화(미토콘드리아 내막)의 장소와 포도당 1분자당 탄소 수, CO2, NADH, FADH2, ATP 정량 수지 종합 도표">
+        <defs>
+          <marker id="arr-resp-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#334155" />
+          </marker>
+          <marker id="arr-resp-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#d97706" />
+          </marker>
+          <marker id="arr-resp-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#2563eb" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="365" rx="8" fill="#ffffff" />
+
+        <!-- Title -->
+        <text x="370" y="23" font-size="14.2" font-weight="700" text-anchor="middle" fill="#0f172a">세포 호흡 3단계 위치 · 탄소 수 · 에너지 수지 종합 도표 (포도당 1분자 기준)</text>
+
+        <!-- Region 1: Cytosol -->
+        <rect x="14" y="38" width="184" height="278" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+        <text x="106" y="58" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">세포질 (Cytosol)</text>
+        <text x="106" y="74" font-size="10.2" text-anchor="middle" fill="#15803d">① 해당 과정 (산소 불필요)</text>
+
+        <rect x="34" y="88" width="144" height="34" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.6" />
+        <text x="106" y="109" font-size="11.5" font-weight="700" text-anchor="middle" fill="#14532d">포도당 (6C)</text>
+
+        <line x1="106" y1="122" x2="106" y2="152" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-resp-dark)" />
+        <text x="150" y="140" font-size="9.2" font-weight="700" fill="#dc2626">−2 ATP 투자</text>
+
+        <rect x="34" y="156" width="144" height="30" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.2" />
+        <text x="106" y="175" font-size="10.8" font-weight="700" text-anchor="middle" fill="#166534">2 G3P (3C × 2)</text>
+
+        <line x1="106" y1="186" x2="106" y2="216" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-resp-dark)" />
+        <text x="148" y="203" font-size="9.2" font-weight="700" fill="#15803d">+4 ATP 회수</text>
+
+        <rect x="34" y="220" width="144" height="34" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.6" />
+        <text x="106" y="241" font-size="11.2" font-weight="700" text-anchor="middle" fill="#14532d">2 피루브산 (3C × 2)</text>
+
+        <!-- Glycolysis yield pill -->
+        <rect x="26" y="268" width="160" height="38" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+        <text x="106" y="284" font-size="10.2" font-weight="700" text-anchor="middle" fill="#92400e">순 2 ATP (기질 수준)</text>
+        <text x="106" y="299" font-size="10.2" font-weight="700" text-anchor="middle" fill="#1d4ed8">2 NADH · CO₂ = 0</text>
+
+        <!-- Outer Mitochondrion Container -->
+        <rect x="210" y="38" width="516" height="278" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+        <text x="468" y="56" font-size="11.5" font-weight="700" text-anchor="middle" fill="#92400e">미토콘드리아 (이중막 소기관 · 산소 호흡 전용)</text>
+
+        <!-- Region 2: Matrix -->
+        <rect x="222" y="64" width="286" height="240" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.4" />
+        <text x="365" y="82" font-size="11.8" font-weight="700" text-anchor="middle" fill="#b45309">기질 (Matrix) · ② 피루브산 산화 &amp; TCA 회로</text>
+
+        <!-- Arrow from Pyruvate to Acetyl-CoA -->
+        <line x1="178" y1="237" x2="236" y2="128" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-resp-dark)" />
+        <text x="206" y="176" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b91c1c" transform="rotate(-60 206 176)">능동 수송</text>
+
+        <!-- Pyruvate oxidation box -->
+        <rect x="234" y="94" width="112" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" />
+        <text x="290" y="111" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400e">피루브산 산화</text>
+        <text x="290" y="126" font-size="9.8" text-anchor="middle" fill="#334155">2(3C) → 2(2C)</text>
+        <text x="290" y="142" font-size="9.8" font-weight="700" text-anchor="middle" fill="#dc2626">2 CO₂ · 2 NADH</text>
+
+        <line x1="346" y1="123" x2="378" y2="123" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-resp-dark)" />
+
+        <rect x="382" y="102" width="114" height="42" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" />
+        <text x="439" y="120" font-size="10.8" font-weight="700" text-anchor="middle" fill="#9a3412">2 아세틸 CoA</text>
+        <text x="439" y="135" font-size="9.8" text-anchor="middle" fill="#9a3412">(2C × 2)</text>
+
+        <!-- TCA Cycle Circle -->
+        <line x1="439" y1="144" x2="439" y2="162" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-resp-dark)" />
+        <circle cx="368" cy="218" r="46" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2" />
+        <text x="368" y="213" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9a3412">TCA 회로</text>
+        <text x="368" y="229" font-size="10" text-anchor="middle" fill="#c2410c">(2회전)</text>
+
+        <!-- Carbon nodes around TCA -->
+        <rect x="394" y="164" width="66" height="22" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1.2" />
+        <text x="427" y="179" font-size="9.6" font-weight="700" text-anchor="middle" fill="#9a3412">시트르산(6C)</text>
+
+        <rect x="412" y="246" width="60" height="22" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1.2" />
+        <text x="442" y="261" font-size="9.6" font-weight="700" text-anchor="middle" fill="#9a3412">5C 화합물</text>
+
+        <rect x="242" y="206" width="84" height="24" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1.2" />
+        <text x="284" y="222" font-size="9.6" font-weight="700" text-anchor="middle" fill="#9a3412">옥살아세트산(4C)</text>
+
+        <!-- TCA yield pill -->
+        <rect x="232" y="272" width="266" height="24" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1" />
+        <text x="365" y="288" font-size="9.8" font-weight="700" text-anchor="middle" fill="#92400e">4 CO₂ · 2 ATP(기질) · 6 NADH · 2 FADH₂</text>
+
+        <!-- Region 3: Inner Membrane (Oxidative Phosphorylation) -->
+        <rect x="520" y="64" width="194" height="240" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+        <text x="617" y="84" font-size="11.8" font-weight="700" text-anchor="middle" fill="#1e40af">내막 (크리스타)</text>
+        <text x="617" y="100" font-size="10.2" text-anchor="middle" fill="#1d4ed8">③ 산화적 인산화</text>
+
+        <!-- Carrier input arrows -->
+        <line x1="508" y1="150" x2="532" y2="150" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-resp-blue)" />
+        <rect x="534" y="114" width="166" height="58" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.3" />
+        <text x="617" y="131" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">총 환원 조효소 집결</text>
+        <text x="617" y="148" font-size="10.4" font-weight="700" text-anchor="middle" fill="#0f172a">10 NADH (× 2.5 = 25)</text>
+        <text x="617" y="164" font-size="10.4" font-weight="700" text-anchor="middle" fill="#0f172a">2 FADH₂ (× 1.5 = 3)</text>
+
+        <line x1="617" y1="172" x2="617" y2="196" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-resp-blue)" />
+
+        <rect x="534" y="200" width="166" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+        <text x="617" y="218" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">전자 전달계 + 화학 삼투</text>
+        <text x="617" y="235" font-size="10" text-anchor="middle" fill="#1e40af">6 O₂ + e⁻ + H⁺ → 12 H₂O</text>
+
+        <rect x="534" y="256" width="166" height="38" rx="6" fill="#1d4ed8" />
+        <text x="617" y="273" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">약 28 ATP 대량 합성!</text>
+        <text x="617" y="288" font-size="9.4" text-anchor="middle" fill="#dbeafe">(셔틀에 따라 26~28 ATP)</text>
+
+        <!-- Bottom Total Summary Bar -->
+        <rect x="14" y="326" width="712" height="28" rx="6" fill="#0f172a" />
+        <text x="370" y="344" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">총 수지 (포도당 1분자):  6 CO₂ 방출  |  기질 수준 4 ATP + 산화적 인산화 28 ATP = 총 약 32 ATP (효율 약 34%)</text>
+      </svg>
+      <div class="caption">세포 호흡 3단계의 구획별 반응 위치와 포도당 1분자당 정량 수지. 해당 과정은 세포질, 피루브산 산화와 TCA 회로는 미토콘드리아 기질, 산화적 인산화는 내막(크리스타)에서 일어나며 총 약 32 ATP(셔틀에 따라 30~32 ATP)를 회수한다.</div>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 해당 과정·피루브산 산화·TCA 회로의 탄소 수 추적 및 탈탄산/탈수소 구분 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "포도당(\(\text{C}_6\text{H}_{12}\text{O}_6\))에는 탄소가 6개 들어 있고 최종적으로 \(\text{CO}_2\) 6분자가 날아갑니다. 그런데 첫 단계인 해당 과정에서는 \(\text{CO}_2\)가 단 1개도 나오지 않는데, 그렇다면 6개의 탄소는 정확히 어느 단계에서 몇 개씩 잘려 나갈까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"해당 과정·TCA 회로가 직접 산소(\(\text{O}_2\))를 사용한다"</em> → <strong>가장 뿌리 깊은 오개념!</strong> \(\text{O}_2\)를 직접 소비하는 단계는 오직 3단계 <strong>산화적 인산화(전자 전달계 말단)</strong>뿐입니다! 다만 산소가 없으면 전자 전달계가 막혀 \(\text{NADH}, \text{FADH}_2\)가 산화되지 못하고, 그 결과 \(\text{NAD}^+, \text{FAD}\) 공급이 끊겨 피루브산 산화와 TCA 회로가 <em>간접적으로</em> 정지하는 것입니다. ② <em>"포도당 1분자당 TCA 회로에서 1 ATP, 3 NADH가 나온다"</em> → 시험에서 <strong>"피루브산 1분자(또는 아세틸 CoA 1분자) 기준"</strong>인지 <strong>"포도당 1분자(2회전) 기준"</strong>인지 반드시 밑줄 치고 2배 환산하는 습관을 들이세요! ③ <em>"탈탄산이 일어날 때만 \(\text{NADH}\)가 생긴다"</em> → 해당 과정(G3P 산화)과 TCA 회로 말산→옥살아세트산 단계는 탈탄산 없이 <strong>탈수소만 일어나 \(\text{NADH}\)가 생성</strong>되며, 석신산→푸마르산 단계는 <strong>\(\text{FADH}_2\)</strong>가 생성됩니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 칠판에 탄소 구슬 개수만 굵은 숫자로 적는 <strong>[탄소 카운트 판서법]</strong>을 추천합니다: <code>6C → (3C)×2 [CO₂ 0] → (2C)×2 [CO₂ 2] → (6C→5C→4C)×2 [CO₂ 4]</code>. 학생들이 <code>6 = 0 + 2 + 4</code>의 탄소 보존을 눈으로 확인하면 암기 부담이 절반 이하로 줄어듭니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 2단원의 산화환원효소(탈수소효소)·분해효소(탈탄산효소)와 조효소(\(\text{NAD}^+, \text{FAD}, \text{CoA}\)) 개념이 여기서 실전 배치되며, 다음 절 산화적 인산화 및 발효와 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·수능 심화 문항에서 TCA 회로 중간 산물 이름을 가리고 <strong>"화합물 A(6C) → B(5C) → C(4C) → D(4C)"</strong>로 제시한 뒤 각 화살표에서 탈탄산/탈수소/기질 수준 인산화/\(\text{FADH}_2\) 생성 여부를 묻는 유형이 단골이므로 탄소 수(\(6 \to 5 \to 4\))로 단계를 역추적하는 연습을 충분히 시키세요.</li>
+      </ul>
+    </details>
+
+    <h2>산화적 인산화 — 전자 전달계와 미첼의 화학 삼투설</h2>
+    <p>
+      해당 과정과 TCA 회로까지 끝났을 때 직접 회수한 ATP는 고작 <strong>4분자</strong>뿐입니다.
+      포도당에 들어 있던 나머지 막대한 에너지는 고스란히 <strong>10분자의 \(\text{NADH}\)와 2분자의 \(\text{FADH}_2\)</strong>가 품고 있는 고에너지 전자 속에 저장되어 있습니다.
+      이 전자의 위치 에너지를 ATP로 환전하는 최종 무대가 미토콘드리아 내막(크리스타)의 <strong>산화적 인산화(Oxidative Phosphorylation)</strong>이며, 그 핵심 원리가 피터 미첼(Peter Mitchell, 1978 노벨 화학상)의 <strong>화학 삼투설(Chemiosmosis)</strong>입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>산화적 인산화 2단계 커플링: 전자 전달계(ETC) + 화학 삼투(Chemiosmosis)</strong>
+      <ol>
+        <li><strong>전자 전달계 (Electron Transport Chain)</strong>:
+          <ul>
+            <li><strong>\(\text{NADH}\) 경로</strong>: 기질의 \(\text{NADH}\)가 <strong>복합체 Ⅰ</strong>에 고에너지 전자 \(2e^-\)를 넘기고 \(\text{NAD}^+\)로 산화된다 → 유비퀴논(\(\text{Q}\)) → <strong>복합체 Ⅲ</strong> → 사이토크롬 \(c\)(\(\text{Cyt } c\)) → <strong>복합체 Ⅳ</strong> 순으로 전자 친화도가 점점 큰 운반체를 따라 에너지 준위가 낮아지며 이동한다.</li>
+            <li><strong>\(\text{FADH}_2\) 경로</strong>: \(\text{FADH}_2\)는 복합체 Ⅰ을 건너뛰고 <strong>복합체 Ⅱ</strong>(TCA 회로의 석신산 탈수소효소와 동일!)로 전자를 전달해 \(\text{Q} \to \text{복합체 Ⅲ} \to \text{Cyt } c \to \text{복합체 Ⅳ}\)로 합류한다.</li>
+            <li><strong>최종 전자 수용체 \(\text{O}_2\)</strong>: 복합체 Ⅳ에 도달한 저에너지 전자는 산소 분자 및 기질의 \(\text{H}^+\)와 결합해 물을 생성한다:
+              $$ \frac{1}{2}\,\text{O}_2 + 2\text{H}^+ + 2e^- \longrightarrow \text{H}_2\text{O} $$
+            </li>
+          </ul>
+        </li>
+        <li><strong>화학 삼투 (Chemiosmosis)와 ATP 합성효소 회전</strong>:
+          <ul>
+            <li><strong>\(\text{H}^+\) 능동 수송(펌핑)</strong>: 전자가 복합체 <strong>Ⅰ, Ⅲ, Ⅳ</strong>를 지나며 방출하는 자유 에너지를 이용해, 세 복합체가 <strong>미토콘드리아 기질 → 막 사이 공간</strong>으로 \(\text{H}^+\)을 농도 기울기에 역행해 퍼 올린다! (※ 복합체 Ⅱ는 \(\text{H}^+\) 펌프 기능이 없으므로 \(\text{FADH}_2\)는 \(\text{NADH}\)보다 펌핑하는 \(\text{H}^+\) 수가 적다 → ATP 수율 \(1.5\) vs \(2.5\)!)</li>
+            <li><strong>양성자 구동력 (Proton-Motive Force, PMF)</strong>: 막 사이 공간은 \(\text{H}^+\) 농도가 높아져 <strong>pH가 낮고(약 pH 7.0) 양전하(+)</strong>를 띠며, 기질은 \(\text{H}^+\) 농도가 낮아져 <strong>pH가 높고(약 pH 7.8) 음전하(−)</strong>를 띤다. 내막은 인지질 이중층이라 \(\text{H}^+\)이 임의로 통과할 수 없다!</li>
+            <li><strong>ATP 합성효소 (\(\text{F}_0\text{F}_1\) 복합체)</strong>: 유일한 통로인 ATP 합성효소를 통해 \(\text{H}^+\)이 <strong>막 사이 공간 → 기질</strong>로 <strong>촉진 확산</strong>할 때, 수력 발전소의 물레방아처럼 단백질 회전자(rotor)가 회전하며 기질 쪽 촉매 부위에서 \(\text{ADP} + \text{P}_i \to \text{ATP}\)를 대량 합성한다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 375" width="740" height="375" style="max-width:100%; height:auto;" role="img" aria-label="미토콘드리아 내막의 전자 전달계 복합체 I, II, III, IV와 기질에서 막 사이 공간으로의 H+ 능동 수송, 최종 전자 수용체 산소의 물 생성, 그리고 ATP 합성효소를 통한 H+ 촉진 확산과 화학 삼투 ATP 합성 단면도">
+        <defs>
+          <marker id="arr-etc-e" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#dc2626" />
+          </marker>
+          <marker id="arr-etc-h" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#2563eb" />
+          </marker>
+          <marker id="arr-etc-dark" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#334155" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="375" rx="8" fill="#ffffff" />
+
+        <!-- Title -->
+        <text x="370" y="23" font-size="14.2" font-weight="700" text-anchor="middle" fill="#0f172a">미토콘드리아 내막 전자 전달계(ETC)와 화학 삼투설 (Chemiosmosis)</text>
+
+        <!-- Intermembrane Space (Top) -->
+        <rect x="16" y="36" width="708" height="94" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="30" y="56" font-size="12" font-weight="700" fill="#1e40af">막 사이 공간 (Intermembrane Space)</text>
+        <text x="30" y="73" font-size="10.5" font-weight="700" fill="#dc2626">[H⁺] 높음 · pH 낮음 (약 pH 7.0) · 전기적 (+)</text>
+
+        <!-- Floating H+ ions in intermembrane space -->
+        <g font-size="10.5" font-weight="700" fill="#1d4ed8">
+          <circle cx="320" cy="60" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="320" y="64" text-anchor="middle">H⁺</text>
+          <circle cx="375" cy="72" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="375" y="76" text-anchor="middle">H⁺</text>
+          <circle cx="435" cy="58" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="435" y="62" text-anchor="middle">H⁺</text>
+          <circle cx="495" cy="70" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="495" y="74" text-anchor="middle">H⁺</text>
+          <circle cx="555" cy="58" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="555" y="62" text-anchor="middle">H⁺</text>
+          <circle cx="628" cy="66" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="628" y="70" text-anchor="middle">H⁺</text>
+          <circle cx="684" cy="62" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="684" y="66" text-anchor="middle">H⁺</text>
+        </g>
+
+        <!-- Inner Membrane Bilayer (Middle) -->
+        <rect x="16" y="130" width="708" height="86" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+        <line x1="16" y1="142" x2="724" y2="142" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6,4" />
+        <line x1="16" y1="204" x2="724" y2="204" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6,4" />
+        <text x="26" y="176" font-size="10.5" font-weight="700" fill="#92400e">미토콘드리아</text>
+        <text x="26" y="191" font-size="10.5" font-weight="700" fill="#92400e">내막 (크리스타)</text>
+
+        <!-- Matrix (Bottom) -->
+        <rect x="16" y="216" width="708" height="145" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+        <text x="30" y="346" font-size="12" font-weight="700" fill="#166534">미토콘드리아 기질 (Matrix)  ·  <tspan fill="#15803d">[H⁺] 낮음 · pH 높음 (약 pH 7.8) · 전기적 (−)</tspan></text>
+
+        <!-- Complex I -->
+        <rect x="122" y="114" width="66" height="118" rx="14" fill="#6366f1" stroke="#312e81" stroke-width="1.6" />
+        <text x="155" y="168" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">복합체 Ⅰ</text>
+        <text x="155" y="185" font-size="9.2" text-anchor="middle" fill="#e0e7ff">(H⁺ 펌프)</text>
+
+        <!-- Complex II (embedded lower, no pumping) -->
+        <rect x="218" y="158" width="58" height="72" rx="12" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.5" />
+        <text x="247" y="191" font-size="11.2" font-weight="700" text-anchor="middle" fill="#ffffff">복합체 Ⅱ</text>
+        <text x="247" y="207" font-size="8.8" text-anchor="middle" fill="#ede9fe">(펌프 X)</text>
+
+        <!-- Ubiquinone Q -->
+        <circle cx="294" cy="172" r="15" fill="#fbbf24" stroke="#b45309" stroke-width="1.5" />
+        <text x="294" y="176" font-size="11.5" font-weight="700" text-anchor="middle" fill="#78350f">Q</text>
+
+        <!-- Complex III -->
+        <rect x="330" y="114" width="66" height="118" rx="14" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="1.6" />
+        <text x="363" y="168" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">복합체 Ⅲ</text>
+        <text x="363" y="185" font-size="9.2" text-anchor="middle" fill="#e0f2fe">(H⁺ 펌프)</text>
+
+        <!-- Cytochrome c -->
+        <circle cx="422" cy="130" r="16" fill="#f472b6" stroke="#9d174d" stroke-width="1.5" />
+        <text x="422" y="134" font-size="9.8" font-weight="700" text-anchor="middle" fill="#ffffff">Cyt c</text>
+
+        <!-- Complex IV -->
+        <rect x="454" y="114" width="68" height="118" rx="14" fill="#10b981" stroke="#065f46" stroke-width="1.6" />
+        <text x="488" y="168" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">복합체 Ⅳ</text>
+        <text x="488" y="185" font-size="9.2" text-anchor="middle" fill="#d1fae5">(H⁺ 펌프)</text>
+
+        <!-- Electron Flow (Red Arrows) -->
+        <path d="M 155 246 L 155 210 Q 178 158 278 170" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-etc-e)" />
+        <path d="M 247 246 L 247 216 Q 260 190 279 178" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arr-etc-e)" />
+        <path d="M 309 170 L 330 164" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-etc-e)" />
+        <path d="M 382 146 L 407 134" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-etc-e)" />
+        <path d="M 436 138 L 456 154" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-etc-e)" />
+        <path d="M 488 212 L 488 258" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-etc-e)" />
+        <text x="315" y="156" font-size="10.2" font-weight="700" fill="#dc2626">2e⁻</text>
+
+        <!-- NADH & FADH2 inputs -->
+        <rect x="94" y="252" width="118" height="36" rx="6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.3" />
+        <text x="153" y="268" font-size="10.4" font-weight="700" text-anchor="middle" fill="#312e81">NADH → NAD⁺ + H⁺</text>
+        <text x="153" y="282" font-size="9.2" text-anchor="middle" fill="#dc2626">(고에너지 전자 2e⁻ 전달)</text>
+
+        <rect x="218" y="252" width="118" height="36" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3" />
+        <text x="277" y="268" font-size="10.4" font-weight="700" text-anchor="middle" fill="#4c1d95">FADH₂ → FAD + 2H⁺</text>
+        <text x="277" y="282" font-size="9.2" text-anchor="middle" fill="#7c3aed">(복합체 Ⅰ 건너뜀!)</text>
+
+        <!-- O2 -> H2O final acceptor -->
+        <rect x="410" y="262" width="150" height="44" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+        <text x="485" y="279" font-size="10.5" font-weight="700" text-anchor="middle" fill="#991b1b">최종 전자 수용체: O₂</text>
+        <text x="485" y="296" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">½ O₂ + 2H⁺ + 2e⁻ → H₂O</text>
+
+        <!-- H+ Pumping Arrows (Upward from Matrix to Intermembrane Space) -->
+        <line x1="155" y1="114" x2="155" y2="86" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-etc-h)" />
+        <text x="258" y="106" font-size="10.2" font-weight="700" text-anchor="middle" fill="#1d4ed8">H⁺ 능동 수송 (Ⅰ · Ⅲ · Ⅳ)</text>
+
+        <line x1="363" y1="114" x2="363" y2="88" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-etc-h)" />
+        <line x1="488" y1="114" x2="488" y2="88" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-etc-h)" />
+
+        <!-- ATP Synthase (Right Side) -->
+        <!-- F0 channel -->
+        <rect x="614" y="122" width="44" height="100" rx="8" fill="#f97316" stroke="#9a3412" stroke-width="1.6" />
+        <rect x="629" y="122" width="14" height="100" fill="#ffedd5" />
+        <!-- Stalk -->
+        <rect x="628" y="222" width="16" height="24" fill="#fb923c" stroke="#9a3412" stroke-width="1.2" />
+        <!-- F1 catalytic knob -->
+        <ellipse cx="636" cy="264" rx="34" ry="22" fill="#ea580c" stroke="#7c2d12" stroke-width="1.6" />
+        <text x="636" y="261" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">ATP 합성효소</text>
+        <text x="636" y="275" font-size="9.2" text-anchor="middle" fill="#ffedd5">(F₀F₁ 회전)</text>
+
+        <!-- H+ Facilitated Diffusion Downward through ATP Synthase -->
+        <line x1="636" y1="84" x2="636" y2="232" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-etc-h)" />
+        <text x="692" y="114" font-size="10.2" font-weight="700" text-anchor="middle" fill="#1d4ed8">H⁺ 촉진 확산</text>
+        <text x="692" y="127" font-size="9.4" text-anchor="middle" fill="#1e40af">(기울기 해소)</text>
+
+        <!-- ADP + Pi -> ATP reaction in Matrix -->
+        <rect x="572" y="294" width="138" height="36" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+        <text x="641" y="310" font-size="10.8" font-weight="700" text-anchor="middle" fill="#854d0e">ADP + Pᵢ → ATP</text>
+        <text x="641" y="324" font-size="9.4" text-anchor="middle" fill="#a16207">(기질 쪽에서 대량 생성!)</text>
+      </svg>
+      <div class="caption">미토콘드리아 내막의 전자 전달계와 화학 삼투. 복합체 Ⅰ·Ⅲ·Ⅳ가 기질에서 막 사이 공간으로 H⁺을 능동 수송해 pH 기울기를 만들고, H⁺이 ATP 합성효소를 따라 기질로 촉진 확산하며 회전 에너지를 이용해 ATP를 합성한다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>포도당 1분자 완전 산소 호흡 시 단계별 ATP 수지 정산표 (2022 개정 표준: 총 약 32 ATP)</caption>
+      <thead>
+        <tr>
+          <th>호흡 단계</th>
+          <th>장소</th>
+          <th>기질 수준 인산화</th>
+          <th>환원 조효소</th>
+          <th>산화적 인산화 환산</th>
+          <th>단계별 소계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 해당 과정</strong></td>
+          <td>세포질</td>
+          <td>\(2\,\text{ATP}\) (4 생성 − 2 투자)</td>
+          <td>\(2\,\text{NADH}\)</td>
+          <td>\(2 \times 2.5 = 5\,\text{ATP}\) <em>(또는 3 ATP*)</em></td>
+          <td>\(7\,\text{ATP}\) <em>(또는 5)</em></td>
+        </tr>
+        <tr>
+          <td><strong>② 피루브산 산화</strong></td>
+          <td>미토콘드리아 기질</td>
+          <td>\(0\,\text{ATP}\)</td>
+          <td>\(2\,\text{NADH}\)</td>
+          <td>\(2 \times 2.5 = 5\,\text{ATP}\)</td>
+          <td>\(5\,\text{ATP}\)</td>
+        </tr>
+        <tr>
+          <td><strong>③ TCA 회로 (2회전)</strong></td>
+          <td>미토콘드리아 기질</td>
+          <td>\(2\,\text{ATP}\)</td>
+          <td>\(6\,\text{NADH},\; 2\,\text{FADH}_2\)</td>
+          <td>\(6 \times 2.5 + 2 \times 1.5 = 18\,\text{ATP}\)</td>
+          <td>\(20\,\text{ATP}\)</td>
+        </tr>
+        <tr>
+          <td><strong>전체 합계</strong></td>
+          <td>세포질 + 미토콘드리아</td>
+          <td><strong>\(4\,\text{ATP}\)</strong></td>
+          <td><strong>\(10\,\text{NADH},\; 2\,\text{FADH}_2\)</strong></td>
+          <td><strong>\(28\,\text{ATP}\)</strong> <em>(또는 26 ATP*)</em></td>
+          <td><strong>총 32 ATP (30~32 ATP)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <em>*셔틀 시스템과 에너지 효율 보충</em>: 세포질에서 만들어진 해당 과정의 \(2\,\text{NADH}\)는 미토콘드리아 내막을 직접 통과할 수 없어 전자 셔틀을 이용합니다. 간·심장·신장 세포의 <strong>말산-아스파르트산 셔틀</strong>은 전자를 기질 \(\text{NAD}^+\)에 넘겨 <strong>총 32 ATP</strong>를 얻지만, 뇌·골격근의 <strong>글리세롤-3-인산 셔틀</strong>은 전자를 \(\text{FAD}\)에 넘겨 \(2\,\text{ATP}\)가 적은 <strong>총 30 ATP</strong>를 얻습니다. (과거 교과서의 38 ATP는 \(\text{NADH}=3\text{ ATP}, \text{FADH}_2=2\text{ ATP}\)로 정수 근사했던 구식 계산이며, 현대 생화학·2022 개정 교과서는 \(\text{H}^+\) 펌핑 비와 피루브산·인산 수송 비용을 반영한 <strong>\(\text{NADH}\approx 2.5\text{ ATP},\; \text{FADH}_2\approx 1.5\text{ ATP}\), 총 약 32 ATP</strong>를 표준으로 삼습니다!)
+      ATP 1몰 가수분해 에너지를 약 \(7.3\,\text{kcal}\)로 잡으면 세포 호흡의 에너지 저장 효율은 다음과 같습니다:
+      $$ \text{에너지 효율} = \frac{32 \times 7.3\,\text{kcal/mol}}{686\,\text{kcal/mol}} \times 100 \approx \mathbf{34\%} $$
+      나머지 약 \(66\%\)는 열에너지로 방출되어 항온동물의 체온 유지에 쓰입니다.
+    </p>
+
+    <div class="warn-box">
+      <strong>심화 탐구 1순위! · 전자 전달계 저해제(시안화물) vs 짝풀림제(DNP · 갈색 지방 UCP1)</strong>
+      <ul>
+        <li><strong>전자 전달계 저해제 (예: 시안화물 \(\text{CN}^-\) — 복합체 Ⅳ 차단 / 로테논 — 복합체 Ⅰ 차단)</strong>: 전자 흐름 자체가 막히므로 <strong>\(\text{O}_2\) 소비 중단(\(\downarrow\)) + \(\text{H}^+\) 펌핑 중단 + ATP 합성 중단(\(\downarrow\))</strong>!</li>
+        <li><strong>ATP 합성효소 저해제 (예: 올리고마이신)</strong>: ATP 합성효소의 \(\text{H}^+\) 통로만 틀어막는다 → 막 사이 공간에 \(\text{H}^+\)이 과도하게 쌓여 역압력이 걸리므로 <strong>ATP 합성 중단(\(\downarrow\)) + 연쇄적으로 전자 전달 및 \(\text{O}_2\) 소비도 감소(\(\downarrow\))</strong>!</li>
+        <li><strong>짝풀림제 (Uncoupler · 예: 2,4-DNP, 신생아·동면동물 갈색 지방의 UCP1 단백질)</strong>: 미토콘드리아 내막에 <strong>\(\text{H}^+\)이 자유롭게 새어 들어오는 구멍(우회 통로)</strong>을 뚫어 전자 전달(산화)과 ATP 합성(인산화)의 짝(coupling)을 끊어 버린다! → \(\text{H}^+\) 기울기가 무너져 <strong>ATP 합성은 급감(\(\downarrow\))</strong>하지만, \(\text{H}^+\) 역압력이 사라져 전자 전달계는 오히려 브레이크 풀린 자동차처럼 폭주하므로 <strong>\(\text{O}_2\) 소비량 급증(\(\uparrow\)) + 포도당 소비 급증(\(\uparrow\)) + 막대한 열 발생(\(\uparrow\))</strong>!</li>
+      </ul>
+    </div>
+
+    <h2>발효, 3대 영양소의 호흡 경로와 호흡률 (RQ)</h2>
+    <p>
+      산소(\(\text{O}_2\))가 없는 무산소 조건에서 미토콘드리아의 전자 전달계는 최종 전자 수용체를 잃고 즉시 멈춥니다.
+      이때 세포가 직면하는 진짜 치명적 위기는 TCA 회로가 멈추는 것만이 아니라, <strong>세포질에 극소량만 존재하는 \(\text{NAD}^+\)가 모두 \(\text{NADH}\)로 환원되어 고갈되면서 해당 과정마저 멈추어 ATP 생산이 0이 되는 사태</strong>입니다!
+      이를 막기 위해 진화한 비상 대사 경로가 바로 <strong>발효(Fermentation)</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>발효의 유일하고 본질적인 존재 이유: \(\text{NADH} \longrightarrow \text{NAD}^+\) 재생!</strong>
+      <ul>
+        <li><strong>알코올 발효 (효모, 일부 식물 뿌리)</strong>:
+          $$ \text{포도당}(6\text{C}) \xrightarrow{\text{해당}} 2\,\text{피루브산}(3\text{C}) \xrightarrow[\text{탈탄산}]{-2\,\text{CO}_2} 2\,\text{아세트알데하이드}(2\text{C}) \xrightarrow[2\,\text{NADH} \to 2\,\text{NAD}^+]{\text{환원}} 2\,\text{에탄올}(2\text{C}) + \mathbf{2\,\text{ATP}} $$
+        </li>
+        <li><strong>젖산 발효 (젖산균, 격렬한 운동 시 사람 골격근)</strong>:
+          $$ \text{포도당}(6\text{C}) \xrightarrow{\text{해당}} 2\,\text{피루브산}(3\text{C}) \xrightarrow[2\,\text{NADH} \to 2\,\text{NAD}^+]{\text{탈탄산 없음 · 직접 환원}} 2\,\text{젖산}(3\text{C}) + \mathbf{2\,\text{ATP}} $$
+        </li>
+      </ul>
+      <em>※ 두 발효 모두 피루브산 이후 단계에서는 <strong>추가 ATP가 단 1분자도 생성되지 않으며</strong>, 해당 과정에서 얻은 기질 수준 인산화 <strong>\(2\,\text{ATP}\)</strong>가 전부이다! 또한 에탄올과 젖산에는 여전히 많은 화학 에너지가 남아 있으므로 발효는 에너지 효율이 매우 낮은 불완전 분해이다.</em>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>알코올 발효 vs 젖산 발효 vs 산소 호흡 핵심 비교표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>알코올 발효</th>
+          <th>젖산 발효</th>
+          <th>산소 호흡</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>반응 장소</strong></td>
+          <td>세포질</td>
+          <td>세포질</td>
+          <td>세포질 + 미토콘드리아</td>
+        </tr>
+        <tr>
+          <td><strong>최종 전자 수용체</strong></td>
+          <td>아세트알데하이드 (\(2\text{C}\), 유기물)</td>
+          <td>피루브산 (\(3\text{C}\), 유기물)</td>
+          <td>산소 기체 (\(\text{O}_2\), 무기물)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{CO}_2\) 방출 여부</strong></td>
+          <td><strong>방출함</strong> (포도당당 \(2\,\text{CO}_2\))</td>
+          <td><strong>방출 안 함 (0분자!)</strong></td>
+          <td>방출함 (포도당당 \(6\,\text{CO}_2\))</td>
+        </tr>
+        <tr>
+          <td><strong>포도당 1분자당 ATP</strong></td>
+          <td>\(2\,\text{ATP}\) (기질 수준)</td>
+          <td>\(2\,\text{ATP}\) (기질 수준)</td>
+          <td>약 \(32\,\text{ATP}\) (기질 4 + 산화적 28)</td>
+        </tr>
+        <tr>
+          <td><strong>대표 생물 · 활용</strong></td>
+          <td>효모(빵 반죽 부풀리기, 맥주·포도주, 퀴네 발효관 실험)</td>
+          <td>젖산균(김치·요구르트·치즈), 사람의 격렬한 근육 운동</td>
+          <td>대부분의 진핵생물 및 호기성 세균</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <em>※ 아세트산 발효 주의</em>: 식초를 만드는 아세트산균의 <strong>아세트산 발효</strong>(\(\text{C}_2\text{H}_5\text{OH} + \text{O}_2 \to \text{CH}_3\text{COOH} + \text{H}_2\text{O}\))는 이름에 '발효'가 붙지만 실제로는 <strong>산소(\(\text{O}_2\))를 소비하는 불완전 산화</strong>이므로 무산소 발효(알코올·젖산 발효)와 반드시 구별해야 합니다!
+      또한 효모의 <strong>퀴네 발효관 실험</strong>에서 맹관부에 모인 기체는 \(\text{CO}_2\)이며, 수산화 칼륨(\(\text{KOH}\)) 수용액을 넣으면 \(\text{CO}_2\)가 흡수(\(2\text{KOH} + \text{CO}_2 \to \text{K}_2\text{CO}_3 + \text{H}_2\text{O}\))되어 맹관부의 수면이 다시 올라감으로써 기체의 정체를 증명합니다.
+    </p>
+
+    <p>
+      세포는 포도당(탄수화물)뿐만 아니라 <strong>지방과 단백질</strong>도 세포 호흡의 중간 대사 경로로 흘려보내 ATP를 얻습니다.
+    </p>
+    <ul>
+      <li><strong>탄수화물</strong>: 다당류 → 포도당 → 해당 과정 → 피루브산 산화 → TCA 회로 → 산화적 인산화.</li>
+      <li><strong>지방 (중성지방)</strong>: 가수분해되어 ① <strong>글리세롤(\(3\text{C}\))</strong>은 해당 과정의 중간 산물(G3P)로 진입하고, ② <strong>지방산</strong>은 미토콘드리아 기질에서 2탄소 단위로 연속 절단되는 <strong>\(\beta\)-산화</strong>를 거쳐 막대한 양의 <strong>아세틸 CoA</strong>(\(+\text{NADH}, \text{FADH}_2\))로 TCA 회로에 투입된다. (질량당 에너지가 탄수화물의 2배 이상인 이유!)</li>
+      <li><strong>단백질</strong>: 아미노산으로 분해된 뒤 반드시 <strong>탈아미노 반응(Deamination)</strong>을 거쳐 독성 암모니아(\(\text{NH}_3\), 간에서 요소로 전환 후 배설)를 떼어 내고, 남은 탄소 골격이 아미노산 종류에 따라 피루브산, 아세틸 CoA, 또는 TCA 회로 중간 산물로 진입한다.</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>호흡률 (Respiratory Quotient, RQ)의 정의와 호흡 기질 판별</strong>
+      $$ \text{RQ} = \frac{\text{일정 시간 동안 방출된 }\text{CO}_2\text{의 부피 (몰수)}}{\text{일정 시간 동안 소비된 }\text{O}_2\text{의 부피 (몰수)}} $$
+      <ul>
+        <li><strong>탄수화물 (예: 포도당 \(\text{C}_6\text{H}_{12}\text{O}_6\))</strong>: \(\text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2 \to 6\,\text{CO}_2 + 6\,\text{H}_2\text{O} \implies \text{RQ} = \frac{6}{6} = \mathbf{1.0}\).</li>
+        <li><strong>단백질</strong>: 질소 포함·중간 수준의 산소 비율 → \(\text{RQ} \approx \mathbf{0.8}\).</li>
+        <li><strong>지방 (예: 트리팔미틴 \(\text{C}_{51}\text{H}_{98}\text{O}_6\))</strong>: 탄화수소 사슬에 탄소·수소 대비 <strong>산소 원자 비율이 극도로 낮아</strong> 완전 산화에 외부 \(\text{O}_2\)를 엄청나게 소비해야 한다!
+          $$ 2\,\text{C}_{51}\text{H}_{98}\text{O}_6 + 145\,\text{O}_2 \longrightarrow 102\,\text{CO}_2 + 98\,\text{H}_2\text{O} \implies \text{RQ} = \frac{102}{145} \approx \mathbf{0.70} $$
+        </li>
+        <li><strong>특수 사례</strong>: ① 산소 비율이 높은 <strong>유기산</strong>(예: 옥살산·말산) 호흡 시 \(\text{RQ} &gt; 1.0\). ② 산소 호흡과 <strong>무산소 알코올 발효</strong>가 동시에 일어나면 \(\text{O}_2\) 소비 없이 추가 \(\text{CO}_2\)가 방출되므로 \(\text{RQ} &gt; 1.0\)!</li>
+      </ul>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 · 미토콘드리아 저해제 추론 &amp; 발아 종자의 호흡률(RQ) 정량 측정</strong>
+      <p><strong>[문제 A]</strong> 산소와 피루브산·ADP·\(\text{P}_i\)가 충분히 공급된 미토콘드리아 현탁액에 시간 \(t_1\)에서 물질 ㉠을, 시간 \(t_2\)에서 물질 ㉡을 순서대로 처리했더니, \(t_1\) 직후에는 \(\text{O}_2\) 소비 속도와 ATP 합성 속도가 모두 0에 가깝게 급감했고, \(t_2\) 직후에는 ATP 합성 속도는 계속 0이었지만 \(\text{O}_2\) 소비 속도가 폭발적으로 회복·급증했다. 물질 ㉠과 ㉡은 각각 올리고마이신(ATP 합성효소 저해제)과 DNP(짝풀림제) 중 무엇인지 추론하시오.</p>
+      <ol>
+        <li>\(t_1\)에서 \(\text{O}_2\) 소비와 ATP 합성이 함께 중단된 것은 <strong>올리고마이신</strong>(또는 시안화물) 처리 결과이다.</li>
+        <li>\(t_2\)에서 ㉡을 넣었을 때 ATP는 여전히 안 만들어지는데 <strong>\(\text{O}_2\) 소비가 폭발적으로 재개</strong>되었다! 만약 ㉠이 시안화물(복합체 Ⅳ 차단)이었다면 DNP를 넣어도 전자 전달이 막혀 있어 \(\text{O}_2\) 소비가 재개될 수 없다. 따라서 <strong>㉠ = 올리고마이신(ATP 합성효소 차단)</strong>으로 쌓여 있던 \(\text{H}^+\) 역압력을 <strong>㉡ = DNP(내막 \(\text{H}^+\) 누출 통로 생성)</strong>가 풀어 주어 전자 전달과 \(\text{O}_2\) 소비가 폭주한 것이다!</li>
+      </ol>
+      <p><strong>[문제 B]</strong> 동일한 발아 종자 \(10\,\text{g}\)씩을 밀폐 용기 A와 B에 넣고 가는 유리관의 잉크 방울 이동 부피를 측정했다. 용기 A에는 \(\text{CO}_2\)를 흡수하는 <strong>\(\text{KOH}\) 수용액</strong>을 함께 넣었고, 용기 B에는 같은 부피의 <strong>증류수</strong>를 넣었다. 30분 뒤 용기 A의 잉크 방울은 안쪽으로 \(10\,\text{mL}\) 이동했고, 용기 B의 잉크 방울은 안쪽으로 \(3\,\text{mL}\) 이동했다. 이 종자의 호흡률(RQ)과 주된 호흡 기질을 구하시오.</p>
+      <ol>
+        <li><strong>용기 A (\(\text{KOH}\) 있음) 해석</strong>: 종자가 방출한 \(\text{CO}_2\)는 모두 \(\text{KOH}\)에 흡수되므로, 내부 기체 부피 감소량 = 순수하게 <strong>소비된 \(\text{O}_2\) 부피 = \(10\,\text{mL}\)</strong>!</li>
+        <li><strong>용기 B (증류수, \(\text{KOH}\) 없음) 해석</strong>: 내부 기체 부피 변화 = \((\text{소비된 }\text{O}_2) - (\text{방출된 }\text{CO}_2) = 3\,\text{mL}\) 감소. 따라서 방출된 \(\text{CO}_2\) 부피 = \(10 - 3 = \mathbf{7\,\text{mL}}\)!</li>
+        <li><strong>호흡률(RQ) 계산</strong>:
+          $$ \text{RQ} = \frac{7\,\text{mL}}{10\,\text{mL}} = \mathbf{0.7} $$
+          따라서 이 발아 종자(예: 땅콩·피마자 등)의 주된 호흡 기질은 <strong>지방</strong>이다! <em>(만약 탄수화물 종자[예: 완두·보리]였다면 \(\text{O}_2\) 소비량 = \(\text{CO}_2\) 방출량이므로 용기 B의 잉크 방울은 \(0\,\text{mL}\), 즉 움직이지 않는다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 산화적 인산화(화학 삼투·DNP), 발효의 NAD⁺ 재생 및 호흡률(RQ) 실험 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "산소가 떨어졌을 때 우리 근육 세포가 굳이 피루브산을 젖산으로 바꾸는 번거로운 짓을 하는 이유는 무엇일까요? 그 단계에서 ATP가 단 1개도 안 생기는데 말이죠!", "땅콩(지방 종자)과 쌀알(녹말 종자)을 똑같이 발아시키면서 \(\text{KOH}\) 없이 밀폐 관에 두면, 왜 쌀알 관의 잉크 방울은 꼼짝도 않는데 땅콩 관의 잉크 방울은 안쪽으로 쑥 끌려 들어올까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"미토콘드리아에서 \(\text{H}^+\)은 막 사이 공간보다 기질 쪽 농도가 더 높다 / 기질의 pH가 더 낮다"</em> → <strong>pH와 \([\text{H}^+]\)의 반비례 함정!</strong> 반드시 판서에 크게 연결하세요: <strong><code>막 사이 공간 = H⁺ 높음 = 산성 = pH 낮음</code></strong> vs <strong><code>기질 = H⁺ 낮음 = 약염기 = pH 높음</code></strong>. 그리고 4단원 엽록체(틸라코이드 내부가 산성!)와 대조할 때 방향을 절대 헷갈리지 않게 미리 기준을 잡아 줍니다. ② <em>"발효 과정에서 피루브산 → 에탄올/젖산으로 바뀔 때 2 ATP가 생성된다"</em> → 틀립니다! 2 ATP는 오직 앞선 <strong>해당 과정</strong>에서 만들어진 것이며, 발효의 후반 단계는 오로지 <strong>\(\text{NADH} \to \text{NAD}^+\) 재충전</strong>을 위해 존재합니다! ③ <em>"DNP(짝풀림제)를 넣으면 ATP가 안 생기니 산소 소비도 멈춘다"</em> → 앞선 예제 A처럼 "댐(내막)에 구멍이 뚫리면 수차(ATP 합성효소)는 못 돌지만, 물(전자/\(\text{H}^+\))을 채워 넣으려는 펌프(전자 전달계)는 오히려 미친 듯이 돌아가며 산소를 더 많이 태우고 열을 낸다"는 비유로 직관을 심어 주세요.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 발효의 \(\text{NAD}^+\) 재생은 <strong>[빈 택시(NAD⁺) 회전율 비유]</strong>가 최고입니다 — "세포질이라는 섬에 택시(\(\text{NAD}^+\))가 딱 2대뿐이다. 손님(전자)을 태운 만차 택시(\(\text{NADH}\))가 공항(전자 전달계, \(\text{O}_2\))이 폐쇄돼 못 내리면, 아무리 돈을 줘도(해당 과정) 더 이상 새 손님을 못 태운다! 그래서 울며 겨자 먹기로 근처 빈터(피루브산)에 손님을 내려 주고 빈 택시(\(\text{NAD}^+\))로 돌아와야 섬 안의 장사(2 ATP)라도 계속할 수 있다!"</li>
+        <li><strong>선수·후속 단원 연계</strong>: 1단원의 '능동 수송 vs 촉진 확산'이 여기서 완벽한 생체 발전기(\(\text{H}^+\) 펌프 + ATP 합성효소)로 통합되었으며, 바로 다음 4단원 광합성 명반응의 <strong>광인산화(틸라코이드 화학 삼투)</strong>와 거울 대칭 구조로 연결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신 최빈출 4대 문항: ① <strong>미토콘드리아 내막 pH 대소 비교 및 \(\text{H}^+\) 이동 방향(능동 vs 촉진) 구분</strong>, ② <strong>올리고마이신·시안화물·DNP 처리 시 \(\text{O}_2\) 소비량·pH 차·ATP 생성량 변화 표 판독</strong>, ③ <strong>퀴네 발효관 실험(\(\text{KOH}\) 넣었을 때 수면 상승 = \(\text{CO}_2\) 확인, 맹관부에서 발효가 일어나는 이유 = 산소 차단)</strong>, ④ <strong>\(\text{KOH}\) 유무 밀폐 호흡 장치에서 잉크 방울 이동 부피로 RQ 산출</strong>.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4단원: 광합성 (빛에너지의 화학에너지 고정) -->
+    <!-- ===================================================================== -->
+    <h1>광합성 (빛에너지의 화학에너지 고정)</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">성취기준 <var>12세물03-01</var> ~ <var>12세물03-03</var> · 선수 단원 연계</span>
+      <ul>
+        <li><strong>성취기준 요약</strong>: 엽록체의 구조와 광합성 색소의 흡수·작용 스펙트럼을 엥겔만의 실험으로 이해하고, 틸라코이드 막의 명반응(비순환적·순환적 전자 흐름과 광인산화)과 스트로마의 탄소 고정 반응(캘빈 회로와 \(^{14}\text{CO}_2\) 추적 실험)을 연결하며, 세포 호흡과 광합성의 화학 삼투 메커니즘을 대조·설명할 수 있다.</li>
+        <li><strong>선수 복습</strong>: <a href="/science/middle/second/plant.html">중2 식물과 에너지</a>(광합성의 원료와 산물, 빛의 세기·\(\text{CO}_2\)·온도 요인), 물리(빛의 파장과 광자 에너지 \(E=hc/\lambda\)), 3단원 미토콘드리아 산화적 인산화와 화학 삼투설.</li>
+      </ul>
+    </div>
+
+    <h2>엽록체의 구조, 광합성 색소와 엥겔만의 실험</h2>
+    <p>
+      지구 생태계의 모든 유기물과 대기 중 산소(\(\text{O}_2\))의 궁극적 원천은 <strong>광합성(Photosynthesis)</strong>입니다.
+      광합성은 태양의 <strong>빛에너지</strong>를 흡수하여 저에너지 무기물인 \(\text{CO}_2\)와 \(\text{H}_2\text{O}\)로부터 고에너지 유기물(포도당)을 합성하는 대표적 <strong>동화 작용(흡열 반응, \(\Delta G^\circ = +686\,\text{kcal/mol}\))</strong>입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>광합성의 완전 화학 반응식과 산소 기원의 증명 (루벤과 카멘의 \(^{18}\text{O}\) 실험)</strong>
+      $$ 6\,\text{CO}_2 + 12\,\text{H}_2\text{O} \;\xrightarrow{\text{빛에너지, 엽록소}}\; \text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2 + 6\,\text{H}_2\text{O} $$
+      <ul>
+        <li><strong>방출되는 \(\text{O}_2\)는 어디에서 오는가?</strong> 오랫동안 \(\text{CO}_2\)가 분해되어 \(\text{O}_2\)가 나온다고 오해되었으나, <strong>루벤(Ruben)과 카멘(Kamen, 1941)</strong>이 산소의 무거운 안정 동위원소 \(^{18}\text{O}\)로 각각 \(\text{H}_2\text{O}\)와 \(\text{CO}_2\)를 표지해 클로렐라에 공급한 결과:
+          <ul>
+            <li>실험 1: \(\text{C}\text{O}_2 + \text{H}_2{}^{18}\text{O} \longrightarrow \text{포도당} + {}^{18}\text{O}_2\text{ (방출!)}\)</li>
+            <li>실험 2: \(\text{C}{}^{18}\text{O}_2 + \text{H}_2\text{O} \longrightarrow \text{포도당}(^{18}\text{O}) + \text{H}_2{}^{18}\text{O} + \text{O}_2\text{ (표지 안 됨!)}\)</li>
+          </ul>
+          이로써 <strong>광합성으로 발생하는 \(\text{O}_2\)는 100% 물(\(\text{H}_2\text{O}\))의 광분해에서 유래</strong>함이 입증되었다! (이에 앞서 <strong>힐(R. Hill, 1937)</strong>은 \(\text{CO}_2\)가 전혀 없는 엽록체 추출액에 인공 전자 수용체[옥살산철, \(\text{Fe}^{3+}\)]와 빛만 주어도 \(\text{O}_2\)가 발생함을 보여 <strong>명반응과 탄소 고정 반응이 분리된 2단계</strong>임을 증명했다.)
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      진핵 식물 세포의 광합성 공장인 <strong>엽록체</strong>는 이중막(외막·내막) 내부에 납작한 주머니 모양의 <strong>틸라코이드(Thylakoid)</strong>가 동전처럼 겹겹이 쌓인 <strong>그라나(Grana)</strong>와, 그 주변을 채우는 액체 기질인 <strong>스트로마(Stroma)</strong>로 이루어집니다.
+    </p>
+    <ul>
+      <li><strong>틸라코이드 막</strong>: 광합성 색소(광계 Ⅱ·Ⅰ), 전자 전달계, ATP 합성효소가 집결된 <strong>① 명반응</strong>의 무대! 틸라코이드 안쪽의 좁은 공간(루멘)에 \(\text{H}^+\)이 축적된다.</li>
+      <li><strong>스트로마</strong>: RuBisCO를 비롯한 탄소 고정 효소들과 자체 원형 DNA·70S 리보솜이 들어 있는 <strong>② 탄소 고정 반응(캘빈 회로)</strong>의 무대!</li>
+    </ul>
+
+    <p>
+      시금치 잎 추출액을 종이 크로마토그래피(비극성 전개액)로 전개하면 광합성 색소가 용매에 대한 용해도와 분자량·극성 차이에 따라 4개의 띠로 분리됩니다.
+      전개율(\(R_f = \frac{\text{색소 이동 거리}}{\text{전개액 이동 거리}}\)) 순서는 원점에서 가장 멀리 이동하는 소수성 색소부터 <strong>카로틴(주황색) &gt; 잔토필(노란색) &gt; 엽록소 a(청록색, 모든 광합성 진핵생물의 핵심 반응 중심 색소) &gt; 엽록소 b(황록색)</strong> 순입니다.
+    </p>
+
+    <div class="proof-box">
+      <strong>흡수 스펙트럼 vs 작용 스펙트럼과 엥겔만(Engelmann, 1882)의 고전 실험</strong>
+      <ul>
+        <li><strong>흡수 스펙트럼 (Absorption Spectrum)</strong>: 각 색소가 빛의 파장(\(400\sim 700\,\text{nm}\))별로 빛을 흡수하는 비율. 엽록소 a·b는 <strong>청자색광(약 \(430\sim 450\,\text{nm}\))과 적색광(약 \(660\sim 680\,\text{nm}\))을 강하게 흡수</strong>하고, 녹색광(\(500\sim 550\,\text{nm}\))은 거의 흡수하지 않고 반사·투과한다(식물 잎이 초록색으로 보이는 이유!).</li>
+        <li><strong>작용 스펙트럼 (Action Spectrum)</strong>: 빛의 파장별 실제 광합성 속도(\(\text{O}_2\) 발생량). 엽록소 a의 흡수 스펙트럼과 전반적으로 일치하지만, <strong>보조 색소(엽록소 b, 카로틴, 잔토필)</strong>가 청록색(\(450\sim 500\,\text{nm}\)) 영역의 빛을 추가 흡수해 에너지를 엽록소 a로 넘겨주므로 작용 스펙트럼의 골짜기가 더 완만하고 넓다.</li>
+        <li><strong>엥겔만의 실험</strong>: 프리즘을 통과해 파장별로 분광된 빛을 사상 녹조류인 <strong>해캄(<em>Spirogyra</em>)</strong>에 비추고 산소를 좋아하는 <strong>호기성 세균</strong>을 함께 넣었더니, 세균이 <strong>청자색광과 적색광이 비춰진 해캄 부위에 압도적으로 몰려들었다!</strong> 이를 통해 엽록소가 강하게 흡수하는 파장의 빛이 실제로 광합성(\(\text{O}_2\) 방출)을 가장 활발하게 일으킴을 직접 증명했다.</li>
+      </ul>
+    </div>
+
+    <h2>명반응 — 광계 Ⅱ·Ⅰ의 Z-스킴과 광인산화</h2>
+    <p>
+      <strong>명반응(Light-dependent Reactions)</strong>은 틸라코이드 막에서 빛에너지를 이용해 물을 분해하고, 다음 단계인 캘빈 회로에 공급할 화학 에너지 <strong>ATP</strong>와 환원력 <strong>NADPH</strong>를 생산하는 과정입니다.
+      틸라코이드 막에는 빛을 모으는 안테나 색소(빛 수확 복합체)와 고에너지 전자를 방출하는 <strong>반응 중심 엽록소 a</strong>로 이루어진 두 개의 광계가 직렬로 배치되어 있습니다: <strong>광계 Ⅱ(PSⅡ, 반응 중심 P680)</strong>와 <strong>광계 Ⅰ(PSⅠ, 반응 중심 P700)</strong>.
+      <em>(※ 발견 순서 때문에 PSⅠ·PSⅡ로 명명되었지만, 실제 전자 흐름은 <strong>광계 Ⅱ → 광계 Ⅰ</strong> 순으로 진행된다!)</em>
+    </p>
+
+    <div class="proof-box">
+      <strong>비순환적 전자 흐름 (Z-스킴) vs 순환적 전자 흐름 완벽 추적</strong>
+      <ol>
+        <li><strong>비순환적 전자 흐름 (Non-cyclic Electron Flow · 주 경로)</strong>:
+          <ul>
+            <li><strong>광계 Ⅱ(P680) 여기 및 물의 광분해</strong>: 빛을 흡수한 P680이 고에너지 전자를 1차 전자 수용체로 방출해 강력한 산화제 \(\text{P680}^+\)이 된다. 틸라코이드 내부(루멘) 쪽 물 분해 효소 복합체가 물을 쪼개 전자를 보충한다:
+              $$ 2\,\text{H}_2\text{O} \longrightarrow \text{O}_2 \uparrow + 4\,\text{H}^+_{\text{(루멘 축적!)}} + 4e^- $$
+            </li>
+            <li><strong>전자 전달계와 \(\text{H}^+\) 펌핑</strong>: 고에너지 전자가 플라스토퀴논(PQ) → <strong>사이토크롬 \(b_6f\) 복합체</strong> → 플라스토시아닌(PC)을 거치며 에너지 준위가 내려갈 때, 방출된 에너지로 <strong>스트로마 → 틸라코이드 내부(루멘)</strong>로 \(\text{H}^+\)을 능동 수송한다!</li>
+            <li><strong>광계 Ⅰ(P700) 재여기 및 NADPH 생성</strong>: PC에서 저에너지 전자를 받은 P700이 다시 빛을 흡수해 고에너지 전자를 페레독신(Fd) → <strong>\(\text{NADP}^+\) 환원효소</strong>로 전달하여 스트로마에서 <strong>\(\text{NADPH}\)</strong>를 생성한다(\(\text{NADP}^+ + \text{H}^+ + 2e^- \to \text{NADPH}\)). 이때 스트로마의 \(\text{H}^+\)이 소모되므로 막 양쪽의 pH 차가 더욱 커진다!</li>
+            <li><strong>화학 삼투 광인산화 (Photophosphorylation)</strong>: ① 물의 광분해(루멘 \(\text{H}^+\) 생성), ② 사이토크롬 \(b_6f\)의 \(\text{H}^+\) 펌핑, ③ 스트로마 \(\text{NADPH}\) 형성(\(\text{H}^+\) 소비)의 3중 효과로 <strong>틸라코이드 내부는 강한 산성(약 pH 5), 스트로마는 약염기성(약 pH 8)</strong>이 된다! 이 가파른 기울기를 따라 \(\text{H}^+\)이 <strong>ATP 합성효소</strong>를 통해 <strong>틸라코이드 내부 → 스트로마</strong>로 촉진 확산하며 <strong>스트로마 쪽에서 ATP를 합성</strong>한다!</li>
+            <li><strong>최종 산물</strong>: <strong>\(\text{O}_2\), ATP, NADPH</strong> 모두 생성!</li>
+          </ul>
+        </li>
+        <li><strong>순환적 전자 흐름 (Cyclic Electron Flow · 보조 경로)</strong>:
+          <ul>
+            <li><strong>경로</strong>: 오직 <strong>광계 Ⅰ(P700)</strong>만 작동! \(\text{P700} \xrightarrow{\text{빛}} \text{1차 전자 수용체} \to \text{Fd} \to \text{사이토크롬 } b_6f\text{ (H}^+\text{ 펌핑!)} \to \text{PC} \to \text{P700}\)으로 전자가 되돌아온다.</li>
+            <li><strong>산물</strong>: 물의 광분해 없음(<strong>\(\text{O}_2\) 발생 X</strong>), \(\text{NADP}^+\) 환원효소 안 거침(<strong>NADPH 생성 X</strong>), 오직 <strong>ATP만 추가 합성!</strong></li>
+            <li><strong>생리적 이유</strong>: 캘빈 회로는 포도당 1분자당 <strong>18 ATP와 12 NADPH(\(3:2\) 비율)</strong>를 요구한다. 비순환적 흐름만으로는 ATP가 약간 부족하므로, 순환적 전자 흐름이 <strong>부족한 ATP를 정밀하게 보충</strong>해 비율을 맞춘다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 390" width="740" height="390" style="max-width:100%; height:auto;" role="img" aria-label="엽록체 틸라코이드 막의 명반응 Z-스킴 도식: 광계 II의 물 광분해, 플라스토퀴논과 사이토크롬 b6f의 H+ 펌핑, 광계 I의 NADPH 생성, 순환적 전자 흐름, 그리고 ATP 합성효소를 통한 광인산화">
+        <defs>
+          <marker id="arr-z-e" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#dc2626" />
+          </marker>
+          <marker id="arr-z-cyc" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#7c3aed" />
+          </marker>
+          <marker id="arr-z-h" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#2563eb" />
+          </marker>
+          <marker id="arr-z-sun" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#d97706" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="390" rx="8" fill="#ffffff" />
+
+        <!-- Title -->
+        <text x="370" y="23" font-size="14.2" font-weight="700" text-anchor="middle" fill="#0f172a">틸라코이드 막 명반응 Z-스킴 (광계 Ⅱ → Ⅰ 비순환적 · 순환적 전자 흐름과 광인산화)</text>
+
+        <!-- Top: Stroma -->
+        <rect x="16" y="36" width="708" height="128" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+        <text x="28" y="55" font-size="11.8" font-weight="700" fill="#166534">스트로마 (Stroma · 캘빈 회로 장소)  ·  <tspan fill="#15803d">[H⁺] 낮음 · pH ≈ 8 (약염기)</tspan></text>
+
+        <!-- Middle: Thylakoid Membrane -->
+        <rect x="16" y="164" width="708" height="86" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+        <line x1="16" y1="176" x2="724" y2="176" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6,4" />
+        <line x1="16" y1="238" x2="724" y2="238" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6,4" />
+        <text x="24" y="205" font-size="10.2" font-weight="700" fill="#92400e">틸라코이드</text>
+        <text x="24" y="220" font-size="10.2" font-weight="700" fill="#92400e">막</text>
+
+        <!-- Bottom: Thylakoid Lumen -->
+        <rect x="16" y="250" width="708" height="126" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="28" y="362" font-size="11.8" font-weight="700" fill="#1e40af">틸라코이드 내부 공간 (Lumen)  ·  <tspan fill="#dc2626">[H⁺] 매우 높음 · pH ≈ 5 (강한 산성!)</tspan></text>
+
+        <!-- Photosystem II (PSII) -->
+        <rect x="100" y="152" width="78" height="110" rx="14" fill="#16a34a" stroke="#14532d" stroke-width="1.8" />
+        <text x="139" y="198" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">광계 Ⅱ</text>
+        <text x="139" y="216" font-size="11" font-weight="700" text-anchor="middle" fill="#fef08a">(P680)</text>
+        <!-- Primary acceptor II -->
+        <rect x="116" y="106" width="46" height="26" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" />
+        <text x="139" y="123" font-size="9.5" font-weight="700" text-anchor="middle" fill="#14532d">1차 수용체</text>
+
+        <!-- Sunlight arrow to PSII -->
+        <path d="M 80 86 L 106 146" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-z-sun)" />
+        <text x="74" y="80" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">빛 (hν)</text>
+
+        <!-- Water Photolysis in Lumen -->
+        <rect x="52" y="280" width="166" height="46" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="135" y="298" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">물의 광분해 (루멘 쪽)</text>
+        <text x="135" y="316" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f172a">H₂O → ½O₂↑ + 2H⁺ + 2e⁻</text>
+        <line x1="139" y1="280" x2="139" y2="254" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-z-e)" />
+
+        <!-- PQ -->
+        <circle cx="212" cy="186" r="15" fill="#fbbf24" stroke="#b45309" stroke-width="1.5" />
+        <text x="212" y="190" font-size="10.5" font-weight="700" text-anchor="middle" fill="#78350f">PQ</text>
+
+        <!-- Cytochrome b6f Complex -->
+        <rect x="248" y="152" width="76" height="110" rx="14" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="1.8" />
+        <text x="286" y="196" font-size="11.2" font-weight="700" text-anchor="middle" fill="#ffffff">사이토크롬</text>
+        <text x="286" y="213" font-size="11.2" font-weight="700" text-anchor="middle" fill="#ffffff">b₆f 복합체</text>
+        <text x="286" y="230" font-size="9.2" text-anchor="middle" fill="#e0f2fe">(H⁺ 펌프)</text>
+
+        <!-- H+ Pumping Downward through Cyt b6f (Stroma -> Lumen) -->
+        <line x1="286" y1="126" x2="286" y2="284" stroke="#2563eb" stroke-width="2.8" marker-end="url(#arr-z-h)" />
+        <text x="286" y="118" font-size="10.2" font-weight="700" text-anchor="middle" fill="#1d4ed8">H⁺ 능동 수송 (스트로마 → 루멘)</text>
+
+        <!-- PC -->
+        <circle cx="352" cy="242" r="15" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5" />
+        <text x="352" y="246" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">PC</text>
+
+        <!-- Photosystem I (PSI) -->
+        <rect x="382" y="152" width="78" height="110" rx="14" fill="#15803d" stroke="#052e16" stroke-width="1.8" />
+        <text x="421" y="198" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">광계 Ⅰ</text>
+        <text x="421" y="216" font-size="11" font-weight="700" text-anchor="middle" fill="#fef08a">(P700)</text>
+        <!-- Primary acceptor I -->
+        <rect x="398" y="88" width="46" height="26" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5" />
+        <text x="421" y="105" font-size="9.5" font-weight="700" text-anchor="middle" fill="#14532d">1차 수용체</text>
+
+        <!-- Sunlight arrow to PSI -->
+        <path d="M 366 76 L 392 146" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-z-sun)" />
+        <text x="364" y="70" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">빛 (hν)</text>
+
+        <!-- Ferredoxin (Fd) -->
+        <circle cx="486" cy="112" r="15" fill="#fb923c" stroke="#9a3412" stroke-width="1.5" />
+        <text x="486" y="116" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">Fd</text>
+
+        <!-- NADP+ Reductase -->
+        <rect x="518" y="128" width="66" height="44" rx="8" fill="#6366f1" stroke="#312e81" stroke-width="1.5" />
+        <text x="551" y="147" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">NADP⁺</text>
+        <text x="551" y="161" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">환원효소</text>
+
+        <!-- NADPH output pill -->
+        <rect x="466" y="62" width="128" height="30" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.3" />
+        <text x="530" y="81" font-size="9.4" font-weight="700" text-anchor="middle" fill="#312e81">NADP⁺+H⁺+2e⁻→NADPH</text>
+        <line x1="544" y1="128" x2="544" y2="96" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-z-e)" />
+
+        <!-- Z-Scheme Electron Flow (Red solid arrows) -->
+        <line x1="139" y1="168" x2="139" y2="136" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-z-e)" />
+        <path d="M 162 122 L 200 174" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-z-e)" />
+        <line x1="227" y1="186" x2="246" y2="192" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-z-e)" />
+        <path d="M 318 220 L 339 235" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-z-e)" />
+        <line x1="367" y1="240" x2="384" y2="230" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-z-e)" />
+        <line x1="421" y1="168" x2="421" y2="118" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-z-e)" />
+        <line x1="444" y1="102" x2="470" y2="108" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-z-e)" />
+        <line x1="500" y1="120" x2="518" y2="134" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-z-e)" />
+
+        <!-- Cyclic Electron Flow (Purple dashed feedback from Fd back to Cyt b6f) -->
+        <path d="M 484 128 C 468 158, 358 148, 326 164" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-z-cyc)" />
+        <rect x="448" y="274" width="142" height="44" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" />
+        <text x="519" y="292" font-size="10.2" font-weight="700" text-anchor="middle" fill="#5b21b6">순환적 전자 흐름 (보라 점선)</text>
+        <text x="519" y="308" font-size="9.4" text-anchor="middle" fill="#6d28d9">PSⅠ → Fd → Cyt b₆f → PC → PSⅠ</text>
+        <text x="519" y="328" font-size="9.4" font-weight="700" text-anchor="middle" fill="#5b21b6">(O₂ X · NADPH X · ATP만 보충!)</text>
+
+        <!-- Floating H+ in Lumen -->
+        <g font-size="10" font-weight="700" fill="#1d4ed8">
+          <circle cx="256" cy="316" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="256" y="320" text-anchor="middle">H⁺</text>
+          <circle cx="308" cy="306" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="308" y="310" text-anchor="middle">H⁺</text>
+          <circle cx="362" cy="318" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="362" y="322" text-anchor="middle">H⁺</text>
+          <circle cx="412" cy="304" r="11" fill="#dbeafe" stroke="#2563eb" /><text x="412" y="308" text-anchor="middle">H⁺</text>
+        </g>
+
+        <!-- ATP Synthase (Right Side, Inverted relative to Mitochondria: catalytic head in Stroma!) -->
+        <!-- F0 channel in membrane -->
+        <rect x="630" y="158" width="44" height="98" rx="8" fill="#f97316" stroke="#9a3412" stroke-width="1.6" />
+        <rect x="645" y="158" width="14" height="98" fill="#ffedd5" />
+        <!-- Stalk upward to Stroma -->
+        <rect x="644" y="136" width="16" height="22" fill="#fb923c" stroke="#9a3412" stroke-width="1.2" />
+        <!-- F1 catalytic knob in Stroma -->
+        <ellipse cx="652" cy="116" rx="34" ry="20" fill="#ea580c" stroke="#7c2d12" stroke-width="1.6" />
+        <text x="652" y="114" font-size="10.2" font-weight="700" text-anchor="middle" fill="#ffffff">ATP 합성효소</text>
+        <text x="652" y="127" font-size="9" text-anchor="middle" fill="#ffedd5">(광인산화)</text>
+
+        <!-- H+ Facilitated Diffusion Upward (Lumen -> Stroma) -->
+        <line x1="652" y1="304" x2="652" y2="146" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-z-h)" />
+        <text x="652" y="322" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">H⁺ 촉진 확산</text>
+        <text x="652" y="335" font-size="9.2" text-anchor="middle" fill="#1e40af">(루멘 → 스트로마)</text>
+
+        <!-- ATP Output Pill in Stroma -->
+        <rect x="604" y="60" width="114" height="32" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+        <text x="661" y="75" font-size="10.2" font-weight="700" text-anchor="middle" fill="#854d0e">ADP + Pᵢ → ATP</text>
+        <text x="661" y="88" font-size="9" text-anchor="middle" fill="#a16207">(스트로마에서 생성!)</text>
+      </svg>
+      <div class="caption">틸라코이드 막의 명반응 Z-스킴과 광인산화. 물의 광분해와 사이토크롬 b₆f의 H⁺ 펌핑으로 틸라코이드 내부(루멘)가 강한 산성(pH ≈ 5)이 되고, H⁺이 ATP 합성효소를 따라 스트로마로 촉진 확산하며 스트로마 쪽에서 ATP와 NADPH를 공급한다.</div>
+    </div>
+
+    <h2>탄소 고정 반응 (캘빈 회로)과 캘빈의 방사성 추적 실험</h2>
+    <p>
+      명반응으로 스트로마에 공급된 <strong>ATP와 NADPH</strong>를 사용하여 대기 중의 무기 탄소(\(\text{CO}_2\))를 유기물(포도당)로 환원·고정하는 과정이 <strong>탄소 고정 반응(캘빈 회로, Calvin Cycle)</strong>입니다.
+      직접 빛을 흡수하지는 않지만 명반응 산물(ATP, NADPH)이 공급되지 않으면 수 초 안에 멈추기 때문에, 과거의 '암반응'이라는 표현은 오해를 불러일으켜 현재는 <strong>탄소 고정 반응</strong>으로 부릅니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>캘빈 회로 (Calvin Cycle) 3단계 탄소 수 추적 및 포도당 1분자 총 수지</strong>
+      $$ 6\,\text{CO}_2 + 18\,\text{ATP} + 12\,\text{NADPH} + 12\,\text{H}^+ \;\longrightarrow\; \text{C}_6\text{H}_{12}\text{O}_6 + 18\,\text{ADP} + 18\,\text{P}_i + 12\,\text{NADP}^+ + 6\,\text{H}_2\text{O} $$
+      <ol>
+        <li><strong>① 탄소 고정 (Carbon Fixation)</strong>: 지구상에서 가장 풍부한 효소인 <strong>루비스코(RuBisCO)</strong>가 기체 \(\text{CO}_2\,(1\text{C})\) 6분자를 5탄소 수용체인 <strong>\(6\,\text{RuBP}\,(5\text{C})\)</strong>에 결합시켜 불안정한 \(6\text{C}\) 중간체를 거쳐 즉시 <strong>\(12\,\text{3PG}\,(3\text{C})\)</strong>로 분해한다. <em>(총 탄소 수: \(6 \times 1 + 6 \times 5 = 36\text{C} = 12 \times 3\text{C}\).)</em></li>
+        <li><strong>② 3PG의 환원 (Reduction)</strong>: \(12\,\text{3PG}\,(3\text{C})\)가 명반응에서 온 <strong>\(12\,\text{ATP}\)</strong>로 인산화(\(12\,\text{DPGA}\))된 뒤, <strong>\(12\,\text{NADPH}\)</strong>로부터 고에너지 전자를 받아 환원되어 <strong>\(12\,\text{G3P (PGAL)}\,(3\text{C})\)</strong>가 된다! 이 중 <strong>순수익 \(2\,\text{G3P}\,(6\text{C})\)</strong>가 회로를 빠져나가 <strong>포도당 1분자(\(6\text{C}\))</strong>(또는 녹말·설탕) 합성에 쓰인다!</li>
+        <li><strong>③ RuBP의 재생 (Regeneration of RuBP)</strong>: 회로에 남은 <strong>\(10\,\text{G3P}\,(3\text{C} \times 10 = 30\text{C})\)</strong>이 <strong>\(6\,\text{ATP}\)</strong>를 소비해 복잡한 탄소 재배열을 거쳐 최초의 5탄소 수용체 <strong>\(6\,\text{RuBP}\,(5\text{C} \times 6 = 30\text{C})\)</strong>로 재생되어 회로를 닫는다!</li>
+      </ol>
+      <em>※ <strong>\(3\,\text{CO}_2\) 기준(G3P 1분자 순합성)</strong>으로 물으면 절반인 <strong>\(9\,\text{ATP},\; 6\,\text{NADPH}\)</strong> 소비, \(1\,\text{CO}_2\) 고정당으로는 <strong>\(3\,\text{ATP},\; 2\,\text{NADPH}\)</strong> 소비!</em>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 740 365" width="740" height="365" style="max-width:100%; height:auto;" role="img" aria-label="캘빈 회로의 탄소 수 추적 순환도: 6 CO2(1C)와 6 RuBP(5C)가 RuBisCO에 의해 6C 불안정 중간체를 거쳐 12 3PG(3C)로 고정되고, 12 ATP와 12 NADPH로 12 G3P(3C)로 환원된 뒤 2 G3P는 포도당(6C)으로 배출되고 10 G3P가 6 ATP를 소비해 6 RuBP(5C)로 재생되는 과정">
+        <defs>
+          <marker id="arr-calv-main" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#15803d" />
+          </marker>
+          <marker id="arr-calv-in" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#dc2626" />
+          </marker>
+          <marker id="arr-calv-out" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 Z" fill="#2563eb" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="740" height="365" rx="8" fill="#ffffff" />
+
+        <!-- Title -->
+        <text x="370" y="23" font-size="14.2" font-weight="700" text-anchor="middle" fill="#0f172a">캘빈 회로 (탄소 고정 반응) 탄소 수 추적 순환도 (포도당 1분자 = 6 CO₂ 기준)</text>
+
+        <!-- Cycle Ring Background -->
+        <circle cx="360" cy="196" r="108" fill="#f0fdf4" stroke="#86efac" stroke-width="2" stroke-dasharray="6,4" />
+        <text x="360" y="188" font-size="14" font-weight="700" text-anchor="middle" fill="#166534">캘빈 회로</text>
+        <text x="360" y="206" font-size="11" text-anchor="middle" fill="#15803d">(스트로마)</text>
+        <text x="360" y="224" font-size="10.2" font-weight="700" text-anchor="middle" fill="#92400e">총 18 ATP · 12 NADPH</text>
+
+        <!-- Top Entry: 6 CO2 -->
+        <rect x="304" y="38" width="112" height="34" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+        <text x="360" y="54" font-size="11.2" font-weight="700" text-anchor="middle" fill="#991b1b">6 CO₂ (1C × 6)</text>
+        <text x="360" y="67" font-size="9.2" text-anchor="middle" fill="#b91c1c">(총 6C 외부 유입)</text>
+        <line x1="360" y1="72" x2="360" y2="96" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-calv-in)" />
+
+        <!-- Node 1 (Top): Unstable 6C Intermediate + RuBisCO -->
+        <rect x="292" y="100" width="136" height="40" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,2" />
+        <text x="360" y="117" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400e">[6 × 6C 불안정 중간체]</text>
+        <text x="360" y="132" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b45309">효소: RuBisCO (① 탄소 고정)</text>
+
+        <!-- Arrow 1 -> 2 (Clockwise Top-Right) -->
+        <path d="M 428 122 Q 484 128 504 166" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-calv-main)" />
+
+        <!-- Node 2 (Right): 12 3PG (3C) -->
+        <rect x="462" y="172" width="144" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+        <text x="534" y="191" font-size="11.5" font-weight="700" text-anchor="middle" fill="#14532d">12 3PG (3C × 12)</text>
+        <text x="534" y="207" font-size="9.8" text-anchor="middle" fill="#166534">총 36C · 최초 안정 산물!</text>
+
+        <!-- Arrow 2 -> 3 (Clockwise Bottom-Right) -->
+        <path d="M 508 216 Q 486 270 434 288" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-calv-main)" />
+
+        <!-- Energy input box for Step 2 (Reduction) -->
+        <rect x="526" y="232" width="198" height="62" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" />
+        <text x="625" y="250" font-size="10.8" font-weight="700" text-anchor="middle" fill="#1e40af">② 3PG의 환원 (명반응 산물 투입)</text>
+        <text x="625" y="267" font-size="10.2" font-weight="700" text-anchor="middle" fill="#dc2626">12 ATP → 12 ADP + 12 Pᵢ</text>
+        <text x="625" y="283" font-size="10.2" font-weight="700" text-anchor="middle" fill="#4f46e5">12 NADPH → 12 NADP⁺</text>
+        <line x1="526" y1="262" x2="492" y2="258" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-calv-out)" />
+
+        <!-- Node 3 (Bottom): 12 G3P (3C) -->
+        <rect x="288" y="274" width="144" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+        <text x="360" y="293" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">12 G3P (3C × 12)</text>
+        <text x="360" y="309" font-size="9.8" text-anchor="middle" fill="#1d4ed8">총 36C (PGAL)</text>
+
+        <!-- Export branch: 2 G3P -> Glucose (6C) -->
+        <line x1="360" y1="318" x2="360" y2="334" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-calv-out)" />
+        <rect x="242" y="336" width="236" height="24" rx="6" fill="#1d4ed8" />
+        <text x="360" y="352" font-size="10.8" font-weight="700" text-anchor="middle" fill="#ffffff">순수익 2 G3P (6C) 배출 → 포도당 1분자 (C₆H₁₂O₆)!</text>
+
+        <!-- Arrow 3 -> 4 (Clockwise Bottom-Left): 10 G3P retained -->
+        <path d="M 288 288 Q 228 270 206 218" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-calv-main)" />
+        <rect x="22" y="232" width="194" height="62" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" />
+        <text x="119" y="250" font-size="10.8" font-weight="700" text-anchor="middle" fill="#92400e">③ RuBP 재생 (탄소 재배열)</text>
+        <text x="119" y="267" font-size="10.2" font-weight="700" text-anchor="middle" fill="#166534">남은 10 G3P (3C × 10 = 30C)</text>
+        <text x="119" y="283" font-size="10.2" font-weight="700" text-anchor="middle" fill="#dc2626">6 ATP → 6 ADP + 6 Pᵢ 소비</text>
+        <line x1="216" y1="262" x2="236" y2="258" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-calv-in)" />
+
+        <!-- Node 4 (Left): 6 RuBP (5C) -->
+        <rect x="114" y="172" width="144" height="44" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8" />
+        <text x="186" y="191" font-size="11.5" font-weight="700" text-anchor="middle" fill="#854d0e">6 RuBP (5C × 6)</text>
+        <text x="186" y="207" font-size="9.8" text-anchor="middle" fill="#a16207">총 30C · CO₂ 수용체</text>
+
+        <!-- Arrow 4 -> 1 (Clockwise Top-Left) -->
+        <path d="M 206 172 Q 228 128 286 122" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-calv-main)" />
+
+        <!-- Side Quick Diagnostic Note -->
+        <rect x="22" y="42" width="218" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="131" y="59" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f172a">실험 추론 핵심 (차단 시 농도)</text>
+        <text x="32" y="77" font-size="9.8" fill="#dc2626"><tspan font-weight="700">· 빛 차단</tspan> (ATP·NADPH↓): 3PG↑, RuBP↓</text>
+        <text x="32" y="94" font-size="9.8" fill="#2563eb"><tspan font-weight="700">· CO₂ 차단</tspan> (고정 중단): 3PG↓, RuBP↑</text>
+        <text x="32" y="108" font-size="9.2" fill="#475569">→ 캘빈 ¹⁴CO₂ 추적: 최초 검출 = 3PG!</text>
+      </svg>
+      <div class="caption">캘빈 회로의 탄소 수 보존(6×1C + 6×5C = 36C → 12×3C → 2×3C 배출 + 10×3C 재생 = 6×5C)과 명반응 에너지(18 ATP, 12 NADPH) 투입 지점 순환도.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>수능·내신 1순위 실험 추론! · 캘빈의 \(^{14}\text{CO}_2\) 추적 실험과 빛/\(\text{CO}_2\) 차단 그래프</strong>
+      <ol>
+        <li><strong>캘빈의 롤리팝 장치 실험</strong>: 단세포 녹조류인 클로렐라 현탁액에 빛을 비추며 방사성 \(^{14}\text{CO}_2\)를 공급한 뒤, <strong>5초·15초·60초</strong> 등 짧은 시간 간격으로 끓는 에탄올에 떨어뜨려 효소를 즉시 불활성화하고 2차원 종이 크로마토그래피·자기 방사법으로 분석했다. 그 결과 5초 직후 <strong>가장 먼저 방사능이 검출된 최초의 안정된 탄소 고정 산물은 3탄소 화합물인 3PG</strong>였고, 시간이 지나며 G3P → 6탄당 → RuBP 순으로 퍼져 나갔다!</li>
+        <li><strong>빛을 갑자기 차단했을 때 (암조건 전환, \(\text{CO}_2\)는 계속 공급)</strong>:
+          명반응이 멈춰 <strong>ATP와 NADPH가 고갈</strong>된다 → <strong>3PG → G3P 환원 및 RuBP 재생이 즉시 차단</strong>된다! 반면 기존에 남아 있던 RuBP는 \(\text{CO}_2\)와 계속 결합해 3PG로 전환되므로, <strong>3PG 농도는 급증(\(\uparrow\)), RuBP 농도는 급감(\(\downarrow\))</strong>한다! (단, RuBP가 바닥나면 3PG도 더 늘지 못하고 멈춤.)
+        </li>
+        <li><strong>\(\text{CO}_2\) 공급을 갑자기 중단했을 때 (빛은 계속 공급)</strong>:
+          탄소 고정(\(\text{RuBP} \to \text{3PG}\))이 즉시 중단된다! 반면 빛이 있으므로 명반응에서 ATP와 NADPH가 계속 공급되어 기존의 3PG는 G3P를 거쳐 RuBP로 계속 전환·축적되므로, <strong>3PG 농도는 급감(\(\downarrow\)), RuBP 농도는 급증(\(\uparrow\))</strong>한다!
+        </li>
+      </ol>
+    </div>
+
+    <h2>세포 호흡 vs 광합성 화학 삼투 완벽 대조</h2>
+    <p>
+      세포 호흡의 <strong>산화적 인산화(미토콘드리아)</strong>와 광합성의 <strong>광인산화(엽록체)</strong>는 에너지의 방향(이화 vs 동화)은 정반대이지만, 둘 다 <strong>막을 가로지르는 \(\text{H}^+\) 농도 기울기(pH 차)를 만들어 ATP 합성효소 회전자를 돌린다</strong>는 놀라운 통일성(화학 삼투설)을 공유합니다.
+      실제로 <strong>야겐도르프(A. Jagendorf, 1966)</strong>는 엽록체에서 분리한 틸라코이드를 <strong>빛이 전혀 없는 암실</strong>에서 pH 4 산성 완충액에 담가 루멘 내부를 pH 4로 맞춘 뒤, ADP와 \(\text{P}_i\)가 든 pH 8 염기성 완충액으로 옮기자 <strong>빛도 전자 전달도 없이 오직 막 양쪽의 \(\text{H}^+\) 농도 기울기만으로 다량의 ATP가 합성</strong>됨을 증명하여 미첼의 화학 삼투설에 결정적 쐐기를 박았습니다!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>세포 호흡(미토콘드리아 산화적 인산화) vs 광합성(엽록체 광인산화) 화학 삼투 완벽 대조표</caption>
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>세포 호흡 (산화적 인산화)</th>
+          <th>광합성 (광인산화 · 비순환적 기준)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>반응 장소 (막 구조)</strong></td>
+          <td><strong>미토콘드리아 내막 (크리스타)</strong></td>
+          <td><strong>엽록체 틸라코이드 막</strong></td>
+        </tr>
+        <tr>
+          <td><strong>대사 유형 · 에너지 전환</strong></td>
+          <td>이화 작용 (유기물 화학 에너지 → ATP)</td>
+          <td>동화 작용 (태양 빛에너지 → ATP·NADPH → 유기물)</td>
+        </tr>
+        <tr>
+          <td><strong>최초 전자 공여체</strong></td>
+          <td>유기물에서 유래한 <strong>\(\text{NADH},\; \text{FADH}_2\)</strong></td>
+          <td><strong>물 (\(\text{H}_2\text{O}\))</strong> (물의 광분해 → \(\text{O}_2\) 방출)</td>
+        </tr>
+        <tr>
+          <td><strong>최종 전자 수용체</strong></td>
+          <td><strong>산소 (\(\text{O}_2\))</strong> (환원되어 \(\text{H}_2\text{O}\) 생성)</td>
+          <td><strong>\(\text{NADP}^+\)</strong> (환원되어 \(\text{NADPH}\) 생성)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{H}^+\) 능동 수송 방향</strong></td>
+          <td><strong>기질 → 막 사이 공간</strong> (안 → 밖)</td>
+          <td><strong>스트로마 → 틸라코이드 내부</strong> (밖 → 안)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{H}^+\) 고농도 (pH 낮음) 구획</strong></td>
+          <td><strong>막 사이 공간</strong> (약 pH 7.0)</td>
+          <td><strong>틸라코이드 내부 공간(루멘)</strong> (약 pH 5.0)</td>
+        </tr>
+        <tr>
+          <td><strong>\(\text{H}^+\) 저농도 (pH 높음) 구획</strong></td>
+          <td><strong>미토콘드리아 기질</strong> (약 pH 7.8)</td>
+          <td><strong>스트로마</strong> (약 pH 8.0)</td>
+        </tr>
+        <tr>
+          <td><strong>ATP 합성효소 \(\text{H}^+\) 확산 방향</strong></td>
+          <td><strong>막 사이 공간 → 기질</strong> (촉진 확산)</td>
+          <td><strong>틸라코이드 내부 → 스트로마</strong> (촉진 확산)</td>
+        </tr>
+        <tr>
+          <td><strong>ATP가 생성·방출되는 공간</strong></td>
+          <td><strong>미토콘드리아 기질</strong></td>
+          <td><strong>엽록체 스트로마</strong> (즉시 캘빈 회로에 공급!)</td>
+        </tr>
+        <tr>
+          <td><strong>주요 환원 조효소</strong></td>
+          <td>\(\text{NADH},\; \text{FADH}_2\) (전자 공급)</td>
+          <td>\(\text{NADPH}\) (전자 수용 후 캘빈 회로로 운반)</td>
+        </tr>
+        <tr>
+          <td><strong>인산화 명칭</strong></td>
+          <td>산화적 인산화</td>
+          <td>광인산화 (비순환적·순환적)</td>
+        </tr>
+        <tr>
+          <td><strong>공통점 (진화적 통일성)</strong></td>
+          <td colspan="2">이중막 소기관, 자체 원형 DNA·70S 리보솜 보유(세포 내 공생설), 막의 전자 전달계로 \(\text{H}^+\) 농도 기울기 형성 후 ATP 합성효소를 통한 <strong>화학 삼투</strong>로 ATP 대량 합성!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 · 캘빈 회로 차단 추론 · 정량 수지 계산 &amp; 야겐도르프 pH 전이 실험 분석</strong>
+      <p><strong>[문제 A]</strong> 클로렐라에 빛과 \(\text{CO}_2\)를 충분히 공급하며 정상 광합성을 시키다가 시점 \(t_1\)에서 어떤 조건 하나를 갑자기 차단했더니, 물질 ㉠의 농도는 급격히 감소하고 물질 ㉡의 농도는 급격히 증가하였다. (단, ㉠과 ㉡은 각각 3PG와 RuBP 중 하나이며, 포도당 3분자를 합성하는 상황을 함께 계산하시오.)</p>
+      <ol>
+        <li><strong>조건별 ㉠·㉡ 판별</strong>:
+          <ul>
+            <li>만약 \(t_1\)에서 <strong>빛을 차단</strong>했다면 ATP·NADPH 고갈로 3PG 환원과 RuBP 재생이 멈추므로 <strong>㉠(감소) = RuBP, ㉡(증가) = 3PG</strong>이다.</li>
+            <li>만약 \(t_1\)에서 <strong>\(\text{CO}_2\)를 차단</strong>했다면 탄소 고정이 멈추고 3PG → RuBP 재생만 계속되므로 <strong>㉠(감소) = 3PG, ㉡(증가) = RuBP</strong>이다.</li>
+          </ul>
+        </li>
+        <li><strong>정량 계산 (포도당 3분자 합성 기준)</strong>: 포도당 1분자당 \(6\,\text{CO}_2\), \(18\,\text{ATP}\), \(12\,\text{NADPH}\), 광분해되는 물 \(12\,\text{H}_2\text{O}\)(발생 \(\text{O}_2\) 6분자, 총 \(24e^-\))가 필요하다. 따라서 <strong>포도당 3분자</strong> 합성에는 \(\text{CO}_2\) <strong>18분자</strong>, ATP <strong>54분자</strong>, NADPH <strong>36분자</strong>, 회로를 빠져나가는 G3P <strong>6분자</strong>, 그리고 비순환적 명반응에서 광분해되는 물 <strong>36분자</strong>(발생 \(\text{O}_2\) 18분자)가 필요하다! <em>(※ 주의: 순수 반응식 \(6\text{H}_2\text{O}\)가 아니라 실제 광분해되는 물은 포도당 1분자당 \(12\,\text{H}_2\text{O}\)임을 확인하세요: \(12\text{H}_2\text{O} \to 6\text{O}_2 + 24\text{H}^+ + 24e^- \to 12\text{NADPH}\)!)</em></li>
+      </ol>
+      <p><strong>[문제 B]</strong> 야겐도르프 실험을 변형하여 암실에서 틸라코이드 내부를 pH 8로, 외부 완충액을 pH 4로 조성하고 ADP와 \(\text{P}_i\)를 넣었을 때 ATP가 합성되는가? 반대로 틸라코이드 내부를 pH 4, 외부를 pH 8로 하였을 때와 비교하여 설명하시오.</p>
+      <ol>
+        <li>틸라코이드의 ATP 합성효소는 <strong>\(\text{H}^+\)이 틸라코이드 내부(고농도, 저 pH) → 외부 스트로마(저농도, 고 pH)로 빠져나갈 때</strong>만 정방향으로 회전하여 외부 쪽 촉매 부위에서 ATP를 합성한다.</li>
+        <li>따라서 <strong>내부 pH 4 / 외부 pH 8 조건</strong>에서는 내부 \([\text{H}^+]\)가 외부보다 \(10^4\)배(10,000배) 높아 \(\text{H}^+\)이 밖으로 쏟아져 나오며 <strong>암실에서도 ATP가 합성</strong>된다. 반면 <strong>내부 pH 8 / 외부 pH 4 조건</strong>에서는 농도 기울기 방향이 정반대이므로 <strong>ATP가 합성되지 않는다!</strong></li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 광합성 색소·엥겔만, Z-스킴, 캘빈 회로 빛/CO₂ 차단 추론 및 호흡-광합성 화학 삼투 대조 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "식물이 광합성을 할 때 뿜어내는 산소(\(\text{O}_2\))는 이산화탄소(\(\text{CO}_2\))에서 떨어져 나온 걸까요, 물(\(\text{H}_2\text{O}\))에서 떨어져 나온 걸까요?", "빛이 전혀 없는 깜깜한 암실에서도 틸라코이드 막 안팎의 pH 차이만 만들어 주면 진짜로 ATP가 생길까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"명반응은 낮에, 탄소 고정 반응(암반응)은 밤(어두울 때)에만 일어난다"</em> → <strong>광합성 단원 부동의 1위 오개념!</strong> 처방: "탄소 고정 반응은 빛을 직접 <em>안</em> 쓸 뿐, 명반응이 만들어 주는 <strong>ATP와 NADPH가 있어야만 돌아가는 조립 라인</strong>이다. 따라서 빛이 있는 낮에 명반응과 탄소 고정 반응이 <strong>동시에</strong> 돌아가며, 밤이 되어 빛이 끊기면 명반응 산물이 고갈돼 탄소 고정 반응도 곧바로 멈춘다!"를 명확히 짚어 주세요. ② <em>"비순환적 전자 흐름은 광계 Ⅰ → 광계 Ⅱ 순으로 흐른다"</em> → 숫자 Ⅰ·Ⅱ는 <strong>발견 순서</strong>일 뿐이며, 물에서 뽑은 전자는 반드시 <strong>광계 Ⅱ(P680) → 광계 Ⅰ(P700)</strong> 순으로 흘러가며, 숫자 2가 먼저 나오고 1이 나중에 나오는 역순 함정에 빠지지 않게 <strong>"물(H₂O)은 2(H₂)니까 광계 Ⅱ(2)에서 쪼개진다!"</strong>는 기억 장치를 알려 주면 오답률이 급감합니다. ③ <em>"미토콘드리아와 엽록체의 \(\text{H}^+\) 펌핑 방향이 똑같이 '안 → 밖'이다"</em> → <strong>두 소기관 비교 문항 최다 오답!</strong> 미토콘드리아는 <code>기질(안) → 막 사이 공간(밖)</code>으로 퍼내지만, 엽록체는 <code>스트로마(밖) → 틸라코이드 내부(안)</code>으로 밀어 넣습니다! 대신 <strong>"둘 다 ATP 합성효소 머리가 향한 '기질 공간(미토콘드리아 기질 / 엽록체 스트로마)'이 pH가 높고 ATP가 생성되는 곳이다!"</strong>로 공통 기준을 세워 주면 절대 헷갈리지 않습니다.</li>
+        <li><strong>직관적 비유·판서 및 실험 흐름</strong>: 캘빈 회로의 <strong>빛 차단 vs \(\text{CO}_2\) 차단 그래프</strong>는 칠판에 <strong>[원형 공장 컨베이어 벨트]</strong>로 딱 2개 역(<code>RuBP역 ⇄ 3PG역</code>)만 그려 시연하세요: <strong>윗길(고정 다리)</strong>은 \(\text{CO}_2\)가 없으면 끊기고, <strong>아랫길(환원·재생 다리)</strong>은 빛(ATP·NADPH)이 없으면 끊깁니다! 어느 다리가 끊겼는지 손가락으로 가리면, <strong>끊긴 다리 직전 역에는 화물이 산더미처럼 쌓이고(\(\uparrow\)), 끊긴 다리 직후 역은 텅 빈다(\(\downarrow\))</strong>는 원리가 10초 만에 완성됩니다!</li>
+        <li><strong>선수·후속 단원 연계</strong>: <a href="/science/middle/second/plant.html">중2 식물과 에너지</a>의 광합성 거시 반응식이 틸라코이드 명반응과 스트로마 캘빈 회로로 분해·완성되었으며, 3단원 세포 호흡과 통합되어 생태계의 탄소·에너지 순환(\(\text{CO}_2+\text{H}_2\text{O} \rightleftarrows \text{포도당}+\text{O}_2\))을 분자 수준에서 완결짓습니다. 심화 탐구로는 \(C_4\) 식물·CAM 식물의 광호흡 억제 전략과 대학 식물생리학으로 확장할 수 있습니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 내신·모의평가 최빈출 4종: ① <strong>빛 차단 vs \(\text{CO}_2\) 차단 시 3PG·RuBP 농도 그래프 판독</strong>, ② <strong>비순환적 vs 순환적 전자 흐름 산물(\(\text{O}_2\), ATP, NADPH) 및 관여 광계(PSⅡ·PSⅠ) 비교</strong>, ③ <strong>야겐도르프 암조건 pH 4→8 전이 실험에서 ATP 합성 조건 판별</strong>, ④ <strong>미토콘드리아 vs 엽록체 화학 삼투 12항목(pH 대소, 전자 공여체/수용체, \(\text{H}^+\) 이동 방향) 대조 문항</strong>.</li>
+      </ul>
+    </details>
+  </article>
+</body>
+
+</html>

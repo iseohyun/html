@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="keywords"
+    content="고등수학, 기하, 공간도형, 공간좌표, 꼬인 위치, 삼수선의 정리, 이면각, 정사영, 내분점, 구의 방정식, 2022 개정 교육과정, iseohyun">
+  <meta keywords="고등수학, 기하, 공간도형과 공간좌표, iseohyun">
+  <meta name="author" content="iseohyun">
+  <meta author="iseohyun">
+  <!-- 페이지 타이틀 -->
+  <title>2. 공간도형과 공간좌표: 기하 - iseohyun</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+  <!-- 수식 (MathJax v3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+
+    .prereq-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      border: 1px solid #d4d8df;
+      border-left: 4px solid #6b7280;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(128, 128, 128, 0.05);
+    }
+
+    .example-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(47, 133, 90, 0.32);
+      border-left: 4px solid #2f855a;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(47, 133, 90, 0.05);
+    }
+
+    .proof-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      border: 1px solid rgba(200, 40, 40, 0.35);
+      border-left: 4px solid #c53030;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(200, 40, 40, 0.05);
+    }
+
+    .warn-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      border: 1px solid rgba(43, 108, 176, 0.3);
+      border-left: 4px solid #2b6cb0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin: 14px 10px;
+      background-color: rgba(43, 108, 176, 0.05);
+    }
+
+    .formula-box > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <article>
+    <div class="simple-box">
+      <div class="prereq-title">2022 개정 교육과정 · 고등학교 진로 선택 《기하》 · 2. 공간도형과 공간좌표</div>
+      <ul>
+        <li><strong>교과 구분 및 2028 수능 범위</strong>: 고등학교 <strong>진로 선택</strong> 과목으로 <strong>2028학년도 대수능 출제 범위에서는 제외</strong>되나, 이공계(기계·건축·컴퓨터그래픽스·물리·로보틱스) 진학 시 학교 내신·탐구 활동·대학별 면접 및 수리논술의 핵심 기반이 됩니다.</li>
+        <li><strong>2022 개정 핵심 개편 사항</strong>:
+          ① <strong>공간좌표에서 선분의 외분점 삭제!</strong> (공통수학2와 동일하게 내분점·중점·삼각형 무게중심 중심으로 지도·평가합니다.)
+          ② 3단원 '벡터'에 <strong>공간벡터가 재도입</strong>됨에 따라, 2015 개정에서 3단원이었던 '공간도형과 공간좌표'가 <strong>2단원으로 전진 배치</strong>되어 공간벡터·평면의 방정식으로 자연스럽게 연결됩니다.
+        </li>
+        <li><strong>성취기준</strong>: <var>12기하02-01</var> 위치 관계 증명 · <var>12기하02-02</var> 삼수선의 정리 · <var>12기하02-03</var> 정사영 · <var>12기하02-04</var> 두 점 사이의 거리와 선분의 내분점 · <var>12기하02-05</var> 구의 방정식</li>
+        <li><strong>선수 단원 연계</strong>: 중1 기본 도형(위치 관계·작도), 중2 피타고라스 정리·삼각형 무게중심, 중3 삼각비(\(\cos\theta\)), 고1 공통수학2 도형의 방정식(평면좌표·선분의 내분점·원의 방정식·도형의 대칭이동)</li>
+      </ul>
+    </div>
+
+    <p>
+      중학교와 고등학교 1학년 공통수학2까지 우리가 다룬 도형의 무대는 거의 모두 납작한 <strong>2차원 평면(\(\mathbb{R}^2\))</strong>이었습니다.
+      하지만 우리가 실제로 살아가는 물리적 세계는 가로·세로에 높이가 더해진 <strong>3차원 공간(\(\mathbb{R}^3\))</strong>입니다.
+      이 단원은 평면 기하의 직관이 공간에서 어떻게 확장되고 어디에서 배신당하는지(예: 꼬인 위치)를 논리적으로 규명한 뒤,
+      <strong>삼수선의 정리</strong>와 <strong>정사영</strong>이라는 강력한 3D→2D 차원 축소 도구를 거쳐,
+      마침내 <strong>공간좌표 \((x, y, z)\)와 구의 방정식</strong>으로 3차원 입체 도형을 대수식으로 정복하는 여정입니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>2022 개정 교육과정 《기하》 2단원 공간도형과 공간좌표 전체 학습 로드맵</caption>
+      <thead>
+        <tr>
+          <th>중단원</th>
+          <th>2022 성취기준</th>
+          <th>핵심 개념 및 도구</th>
+          <th>2022 개정 유의점 · 후속 연계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 공간에서 직선과 평면의 위치 관계</strong></td>
+          <td><var>12기하02-01</var></td>
+          <td>평면의 결정 조건 4가지, 두 직선(만남·평행·꼬인 위치), 직선과 평면·두 평면의 위치 관계, 직선과 평면의 수직 판정 정리</td>
+          <td>평면 직관의 맹점을 깨는 반례(정육면체 모델) 중심의 논리 증명</td>
+        </tr>
+        <tr>
+          <td><strong>2. 삼수선의 정리와 이면각·정사영</strong></td>
+          <td><var>12기하02-02</var><br><var>12기하02-03</var></td>
+          <td>삼수선의 정리 3가지 명제와 선택 흐름, 이면각의 정의, 정사영 길이 \(l'=l\cos\theta\)·넓이 \(S'=S\cos\theta\), 정사면체·정팔면체</td>
+          <td>역방향 투영 \(S = S'/\cos\theta\) 함정 돌파, 3D 입체를 2D 직각삼각형 단면으로 분해</td>
+        </tr>
+        <tr>
+          <td><strong>3. 공간좌표와 구의 방정식</strong></td>
+          <td><var>12기하02-04</var><br><var>12기하02-05</var></td>
+          <td>오른손 좌표계 \((x,y,z)\), 수선의 발·대칭이동, 두 점 사이 거리, <strong>내분점·중점·무게중심</strong>, 구의 방정식·교선 원·접선·두 구의 위치 관계</td>
+          <td><strong>선분의 외분점 삭제!</strong><br>3단원 공간벡터(직선·평면·구의 벡터방정식)로 직결</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================================================================== -->
+    <!-- 1단원: 공간에서 직선과 평면의 위치 관계 -->
+    <!-- ===================================================================== -->
+    <h1>공간에서 직선과 평면의 위치 관계</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12기하02-01</var></span>
+      <ul>
+        <li><strong>중1 기본 도형과 위치 관계</strong>: 한 직선을 결정하는 조건(서로 다른 두 점), 직육면체에서 모서리와 면 사이의 만남·평행·꼬인 위치의 직관적 관찰.</li>
+        <li><strong>중2 삼각형의 합동과 이등변삼각형</strong>: \(\text{SSS}, \text{SAS}, \text{ASA}\) 합동 조건 및 수직이등분선 성질 — 직선과 평면의 수직 판정 정리를 엄밀 증명하는 핵심 도구!</li>
+        <li><strong>공통수학2 명제와 증명</strong>: 참인 명제의 연역적 증명과 거짓인 명제의 <strong>반례(Counterexample)</strong> 제시 방법.</li>
+      </ul>
+    </div>
+
+    <h2>평면의 기본 성질과 결정 조건 4가지</h2>
+    <p>
+      유클리드 기하학에서 점·직선·평면은 따로 정의하지 않고 받아들이는 무정의 용어이며, 평면은 두께가 없고 사방으로 끝없이 펼쳐진 평평한 면을 뜻합니다.
+      공간도형의 모든 증명은 다음 <strong>평면의 기본 성질(공리적 약속)</strong> 세 가지에서 출발합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>평면의 기본 성질 (3대 공준)</strong>
+      <ol>
+        <li><strong>공준 ①</strong>: 한 직선 위에 있지 않은 서로 다른 세 점을 지나는 평면은 오직 하나뿐이다.</li>
+        <li><strong>공준 ②</strong>: 한 평면 위의 서로 다른 두 점을 지나는 직선은 그 평면 위에 완전히 포함된다.</li>
+        <li><strong>공준 ③</strong>: 서로 다른 두 평면이 한 점을 공유하면, 두 평면은 그 점을 지나는 <strong>오직 하나의 직선(교선)</strong>을 공유한다.</li>
+      </ol>
+    </div>
+
+    <p>
+      공준 ①과 ②를 결합하면, 공간에서 <strong>단 하나의 평면이 유일하게 정해지기 위한 4가지 결정 조건</strong>이 즉시 도출됩니다.
+      다리가 3개인 카메라 삼각대나 스툴 의자는 울퉁불퉁한 바닥에서도 결코 흔들리지 않지만, 다리가 4개인 책상은 한쪽 다리가 뜨며 덜컹거리는 이유가 바로 '세 점은 항상 하나의 평면을 결정하지만, 네 점은 한 평면 위에 있지 않을 수 있기 때문'입니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>평면의 결정 조건 4가지</strong>
+      <ol>
+        <li><strong>한 직선 위에 있지 않은 서로 다른 세 점</strong> (기본 공준 ①)</li>
+        <li><strong>한 직선과 그 직선 위에 있지 않은 한 점</strong> (직선 위의 두 점 + 밖의 한 점 → ①로 귀결)</li>
+        <li><strong>한 점에서 만나는 두 직선</strong> (교점 + 각 직선 위의 다른 한 점씩 총 3점 → ①로 귀결)</li>
+        <li><strong>평행한 두 직선</strong> (평행의 정의 자체가 '한 평면 위에 있고 만나지 않는 두 직선'이며, 한 직선과 다른 직선 위의 한 점 → ②로 귀결)</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>주의! · "서로 다른 세 점"과 "만나지 않는 두 직선"의 치명적 함정</strong>
+      <ul>
+        <li><strong>함정 ①</strong>: "서로 다른 세 점은 하나의 평면을 결정한다"는 <strong>거짓</strong>입니다! 세 점이 <strong>한 직선 위에 놓여 있으면</strong> 그 직선을 경첩(축)으로 삼아 책 페이지처럼 무수히 많은 평면이 지납니다. 반드시 <strong>"한 직선 위에 있지 않은"</strong> 조건이 필요합니다.</li>
+        <li><strong>함정 ②</strong>: "만나지 않는 두 직선은 하나의 평면을 결정한다"도 <strong>거짓</strong>입니다! 공간에서는 만나지 않으면서도 평행하지 않은 <strong>꼬인 위치</strong>가 존재하기 때문입니다.</li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>응용 체크 — 점 \(n\)개로 만들 수 있는 최대 평면의 개수</strong>:
+      공간에 어느 세 점도 한 직선 위에 있지 않고 어느 네 점도 한 평면 위에 있지 않은 점 \(n\)개가 있을 때, 서로 다른 세 점을 택하면 매번 서로 다른 평면이 하나씩 결정되므로 최대 평면의 개수는 조합 \({}_{n}\mathrm{C}_{3}\)개입니다.
+      예를 들어 사면체의 꼭짓점 4개는 \({}_{4}\mathrm{C}_{3} = 4\)개의 평면(사면체의 4개 면)을 결정합니다.
+    </p>
+
+    <h2>공간에서 직선과 평면의 위치 관계 및 꼬인 위치</h2>
+    <p>
+      2차원 평면에서 서로 다른 두 직선은 '한 점에서 만나거나' '평행하거나' 둘 중 하나뿐입니다.
+      그러나 3차원 공간에서는 위아래로 어긋나 지나가는 입체 교차로(고가도로와 지하도로)처럼 <strong>만나지도 않고 평행하지도 않은 제3의 관계</strong>가 탄생합니다. 이를 <strong>꼬인 위치(Skew Lines)</strong>라고 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>공간에서의 3가지 위치 관계 총정리</strong>
+      <ul>
+        <li><strong>서로 다른 두 직선 \(l, m\)</strong>:
+          ① <strong>한 점에서 만난다</strong> (한 평면 결정) · ② <strong>평행하다</strong> \(l \parallel m\) (한 평면 결정) · ③ <strong>꼬인 위치에 있다</strong> (한 평면 위에 있지 않음!)
+        </li>
+        <li><strong>직선 \(l\)과 평면 \(\alpha\)</strong>:
+          ① <strong>포함된다</strong> (\(l \subset \alpha\), 교점 무수히 많음) · ② <strong>한 점에서 만난다</strong> (교점 1개) · ③ <strong>평행하다</strong> (\(l \parallel \alpha\), 교점 0개)
+        </li>
+        <li><strong>서로 다른 두 평면 \(\alpha, \beta\)</strong>:
+          ① <strong>만난다</strong> (교선 1개 공유) · ② <strong>평행하다</strong> (\(\alpha \parallel \beta\), 교점 0개)
+        </li>
+      </ul>
+    </div>
+
+    <h3>꼬인 위치에 있는 두 직선이 이루는 각의 정의</h3>
+    <p>
+      꼬인 위치에 있는 두 직선 \(l, m\)은 서로 만나지 않는데, 도대체 두 직선이 이루는 각을 어떻게 잴까요?
+      공간 위의 임의의 한 점 \(O\)를 지나고 각각 \(l, m\)에 평행한 두 직선 \(l', m'\)을 그으면 \(l'\)과 \(m'\)은 점 \(O\)에서 만나며 하나의 평면을 결정합니다.
+      이때 <strong>\(l'\)과 \(m'\)이 이루는 각 중 크지 않은 각(즉, \(0^\circ \le \theta \le 90^\circ\))</strong>을 두 직선 \(l, m\)이 이루는 각으로 정의합니다.
+      특히 이 각이 <strong>\(90^\circ\)</strong>일 때, <strong>두 직선 \(l, m\)은 만나지 않더라도 서로 수직(\(l \perp m\))</strong>이라고 부릅니다!
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 320" width="680" height="320" style="max-width:100%; height:auto;" role="img" aria-label="정육면체 모델에서 모서리 AB를 기준으로 한 만남, 평행, 꼬인 위치 분류와 꼬인 두 직선이 이루는 각">
+        <rect x="0" y="0" width="680" height="320" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1f2937">정육면체 모델로 보는 두 직선의 위치 관계 (기준: 모서리 AB) 및 꼬인 위치 각도</text>
+
+        <!-- Left: Cube ABCD-EFGH -->
+        <!-- Hidden edges first (dashed) -->
+        <!-- DH (skew: blue dashed), EH (skew: blue dashed), GH (parallel: green dashed) -->
+        <line x1="165" y1="75" x2="165" y2="210" stroke="#2b6cb0" stroke-width="2.6" stroke-dasharray="6,4" />
+        <line x1="100" y1="255" x2="165" y2="210" stroke="#2b6cb0" stroke-width="2.6" stroke-dasharray="6,4" />
+        <line x1="165" y1="210" x2="305" y2="210" stroke="#2f855a" stroke-width="2.4" stroke-dasharray="6,4" />
+
+        <!-- Subtle face shading for front & top -->
+        <polygon points="100,120 240,120 305,75 165,75" fill="rgba(43,108,176,0.06)" />
+        <polygon points="240,120 305,75 305,210 240,255" fill="rgba(43,108,176,0.04)" />
+
+        <!-- Intersecting edges with AB (amber): AD, BC, AE, BF -->
+        <line x1="100" y1="120" x2="165" y2="75" stroke="#b7791f" stroke-width="2.4" />
+        <line x1="240" y1="120" x2="305" y2="75" stroke="#b7791f" stroke-width="2.4" />
+        <line x1="100" y1="120" x2="100" y2="255" stroke="#b7791f" stroke-width="2.4" />
+        <line x1="240" y1="120" x2="240" y2="255" stroke="#b7791f" stroke-width="2.4" />
+
+        <!-- Parallel edges to AB (green): CD, EF (GH already drawn dashed) -->
+        <line x1="165" y1="75" x2="305" y2="75" stroke="#2f855a" stroke-width="2.6" />
+        <line x1="100" y1="255" x2="240" y2="255" stroke="#2f855a" stroke-width="2.6" />
+
+        <!-- Skew edges to AB (blue solid): CG, FG (DH, EH already drawn dashed) -->
+        <line x1="305" y1="75" x2="305" y2="210" stroke="#2b6cb0" stroke-width="3.0" />
+        <line x1="240" y1="255" x2="305" y2="210" stroke="#2b6cb0" stroke-width="3.0" />
+
+        <!-- Reference edge AB (crimson bold) -->
+        <line x1="100" y1="120" x2="240" y2="120" stroke="#c53030" stroke-width="4.2" />
+
+        <!-- Vertices -->
+        <g fill="#1f2937">
+          <circle cx="100" cy="120" r="3.8" fill="#c53030" />
+          <circle cx="240" cy="120" r="3.8" fill="#c53030" />
+          <circle cx="305" cy="75" r="3.4" />
+          <circle cx="165" cy="75" r="3.4" />
+          <circle cx="100" cy="255" r="3.4" />
+          <circle cx="240" cy="255" r="3.4" />
+          <circle cx="305" cy="210" r="3.4" />
+          <circle cx="165" cy="210" r="3.4" />
+        </g>
+
+        <!-- Vertex labels -->
+        <text x="84" y="122" font-size="13" font-weight="700" fill="#c53030">A</text>
+        <text x="247" y="135" font-size="13" font-weight="700" fill="#c53030">B</text>
+        <text x="313" y="75" font-size="13" font-weight="700" fill="#1f2937">C</text>
+        <text x="150" y="70" font-size="13" font-weight="700" fill="#1f2937">D</text>
+        <text x="84" y="264" font-size="13" font-weight="700" fill="#1f2937">E</text>
+        <text x="246" y="270" font-size="13" font-weight="700" fill="#1f2937">F</text>
+        <text x="313" y="216" font-size="13" font-weight="700" fill="#1f2937">G</text>
+        <text x="148" y="213" font-size="13" font-weight="700" fill="#1f2937">H</text>
+
+        <!-- Label on AB -->
+        <text x="170" y="110" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">기준 직선 AB</text>
+        <text x="195" y="294" font-size="11.5" text-anchor="middle" fill="#4b5563">총 12개 모서리 = 기준(1) + 만남(4) + 평행(3) + 꼬인 위치(4)</text>
+
+        <!-- Right top: Legend card -->
+        <rect x="355" y="48" width="305" height="122" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2" />
+        <text x="370" y="70" font-size="12.5" font-weight="700" fill="#1f2937">직선 AB와의 위치 관계 분류</text>
+
+        <line x1="370" y1="88" x2="396" y2="88" stroke="#b7791f" stroke-width="3" />
+        <text x="405" y="92" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="#b7791f">한 점에서 만남 (4개)</tspan>: AD, BC, AE, BF</text>
+
+        <line x1="370" y1="112" x2="396" y2="112" stroke="#2f855a" stroke-width="3" />
+        <text x="405" y="116" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="#2f855a">평행 (3개)</tspan>: CD, EF, GH</text>
+
+        <line x1="370" y1="136" x2="396" y2="136" stroke="#2b6cb0" stroke-width="3" />
+        <text x="405" y="140" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="#2b6cb0">꼬인 위치 (4개)</tspan>: CG, DH, EH, FG</text>
+        <text x="405" y="158" font-size="11" fill="#4b5563">※ AB와 CG는 만나지 않아도 평행이동 시 90° (수직!)</text>
+
+        <!-- Right bottom: Angle between skew lines inset (AF and EG -> AC) -->
+        <rect x="355" y="184" width="305" height="114" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2" />
+        <text x="370" y="205" font-size="12.5" font-weight="700" fill="#1f2937">꼬인 위치 각도 측정법 (평행이동 원리)</text>
+
+        <!-- Mini triangle AFC + parallel EG -->
+        <polygon points="385,222 455,222 420,278" fill="rgba(107,70,193,0.10)" stroke="#6b46c1" stroke-width="2" />
+        <line x1="385" y1="222" x2="455" y2="222" stroke="#2f855a" stroke-width="2.4" />
+        <line x1="385" y1="286" x2="455" y2="286" stroke="#2f855a" stroke-width="2" stroke-dasharray="4,3" />
+        <!-- Arrow EG -> AC -->
+        <line x1="464" y1="280" x2="464" y2="230" stroke="#2f855a" stroke-width="1.5" />
+        <polygon points="464,225 460,233 468,233" fill="#2f855a" />
+
+        <text x="374" y="224" font-size="11.5" font-weight="700" fill="#1f2937">A</text>
+        <text x="459" y="224" font-size="11.5" font-weight="700" fill="#1f2937">C</text>
+        <text x="415" y="274" font-size="11.5" font-weight="700" fill="#6b46c1">F</text>
+        <text x="373" y="290" font-size="11" fill="#2f855a">E</text>
+        <text x="458" y="290" font-size="11" fill="#2f855a">G</text>
+        <text x="396" y="241" font-size="11.5" font-weight="700" fill="#c53030">60°</text>
+
+        <text x="482" y="232" font-size="11.5" fill="#1f2937">예: 꼬인 대각선 <tspan font-weight="700" fill="#6b46c1">AF</tspan>와 <tspan font-weight="700" fill="#2f855a">EG</tspan></text>
+        <text x="482" y="250" font-size="11.5" fill="#1f2937">① EG를 <tspan font-weight="700" fill="#2f855a">AC</tspan>로 평행이동</text>
+        <text x="482" y="268" font-size="11.5" fill="#1f2937">② △AFC는 정삼각형</text>
+        <text x="482" y="286" font-size="11.5" font-weight="700" fill="#c53030">③ ∠FAC = 60°!</text>
+      </svg>
+      <div class="caption">정육면체에서 기준 직선 AB를 중심으로 나머지 11개 모서리를 분류한 모델과, 꼬인 위치 두 직선 AF·EG의 각도를 평행이동으로 구하는 원리</div>
+    </div>
+
+    <h2>평면 vs 공간 위치 관계 대조표 및 핵심 진위(O/X) 반례장</h2>
+    <p>
+      내신과 모의고사 공간도형 단원에서 가장 오답률이 높은 유형이 바로 <strong>"서로 다른 직선 \(l, m, n\)과 서로 다른 평면 \(\alpha, \beta, \gamma\)에 대한 참/거짓 판별"</strong>입니다.
+      2차원 평면에서 당연하게 참이었던 성질이 3차원 공간에서는 대거 거짓으로 무너집니다.
+      반례를 억지로 외우려 하지 말고, 눈앞의 <strong>교실(직육면체)의 모서리와 벽면</strong>을 머릿속에 띄워 직접 대입하는 습관을 들이세요!
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>평면(2D) vs 공간(3D) 위치 관계 성질 및 O/X 판별 최빈출 대조표</caption>
+      <thead>
+        <tr>
+          <th>명제 (단, \(l,m,n\)은 서로 다른 직선, \(\alpha,\beta,\gamma\)는 서로 다른 평면)</th>
+          <th>평면(2D)</th>
+          <th>공간(3D)</th>
+          <th>판별 근거 및 정육면체 반례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>① \(l \parallel m,\; m \parallel n \implies l \parallel n\)</td>
+          <td><strong>O (참)</strong></td>
+          <td><strong>O (참)</strong></td>
+          <td>평행의 추이성 — 직선끼리의 평행은 공간에서도 항상 성립</td>
+        </tr>
+        <tr>
+          <td>② \(\alpha \parallel \beta,\; \beta \parallel \gamma \implies \alpha \parallel \gamma\)</td>
+          <td>—</td>
+          <td><strong>O (참)</strong></td>
+          <td>평면끼리의 평행 추이성 — 아파트 1·2·3층 바닥은 모두 평행</td>
+        </tr>
+        <tr>
+          <td>③ \(l \perp m,\; m \perp n \implies l \parallel n\)</td>
+          <td><strong>O (참)</strong></td>
+          <td><strong>X (거짓)</strong></td>
+          <td><strong>최다 오답!</strong> 정육면체에서 \(AE \perp EF,\; EF \perp FG\)이지만 \(AE\)와 \(FG\)는 <strong>꼬인 위치</strong> (또는 \(AE \perp EF,\; EF \perp EH\)에서 \(AE \perp EH\)로 만남)</td>
+        </tr>
+        <tr>
+          <td>④ \(\alpha \perp \beta,\; \beta \perp \gamma \implies \alpha \parallel \gamma\)</td>
+          <td>—</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>교실의 앞벽(\(\alpha\))과 옆벽(\(\gamma\))은 모두 바닥(\(\beta\))에 수직이지만, 두 벽은 <strong>서로 수직으로 만남</strong></td>
+        </tr>
+        <tr>
+          <td>⑤ \(l \parallel \alpha,\; m \parallel \alpha \implies l \parallel m\)</td>
+          <td>—</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>천장의 두 모서리 \(AB, AD\)는 모두 바닥 \(EFGH\)에 평행하지만 서로 <strong>만남</strong> (꼬인 위치도 가능!)</td>
+        </tr>
+        <tr>
+          <td>⑥ \(l \parallel \alpha,\; l \parallel \beta \implies \alpha \parallel \beta\)</td>
+          <td>—</td>
+          <td><strong>X (거짓)</strong></td>
+          <td>책등(교선)과 평행한 연필 \(l\)은 펼쳐진 두 책장(\(\alpha, \beta\)) 모두와 평행하지만 두 책장은 <strong>교선에서 만남</strong></td>
+        </tr>
+        <tr>
+          <td>⑦ \(l \perp \alpha,\; m \perp \alpha \implies l \parallel m\)</td>
+          <td>—</td>
+          <td><strong>O (참)</strong></td>
+          <td>바닥에 수직으로 세운 두 전봇대(\(AE, BF\))는 반드시 <strong>평행</strong></td>
+        </tr>
+        <tr>
+          <td>⑧ \(l \perp \alpha,\; l \perp \beta \implies \alpha \parallel \beta\)</td>
+          <td>—</td>
+          <td><strong>O (참)</strong></td>
+          <td>같은 기둥 \(AE\)에 수직인 두 판자(천장·바닥)는 반드시 <strong>평행</strong></td>
+        </tr>
+        <tr>
+          <td>⑨ \(l \perp \alpha,\; l \parallel m \implies m \perp \alpha\)</td>
+          <td>—</td>
+          <td><strong>O (참)</strong></td>
+          <td>바닥에 수직인 기둥 \(AE\)와 평행한 기둥 \(BF\) 역시 바닥에 <strong>수직</strong></td>
+        </tr>
+        <tr>
+          <td>⑩ \(l \perp \alpha,\; \alpha \perp \beta \implies l \parallel \beta\)</td>
+          <td>—</td>
+          <td><strong>X (거짓)</strong></td>
+          <td><strong>함정 주의!</strong> 직선 \(l\)이 평면 \(\beta\)에 <strong>포함(\(l \subset \beta\))</strong>될 수 있음! (교실 옆벽에 붙은 기둥)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>평행 성질과 직선·평면의 수직 판정 조건</h2>
+    <p>
+      평행에 관한 다음 두 정리는 공간도형에서 숨겨진 평행선(교선)을 찾아내는 필수 도구입니다.
+    </p>
+    <ul>
+      <li><strong>정리 A (직선과 평면의 평행 → 교선)</strong>: 직선 \(l\)과 평면 \(\alpha\)가 평행(\(l \parallel \alpha\))할 때, 직선 \(l\)을 포함하는 평면 \(\beta\)와 평면 \(\alpha\)의 교선을 \(m\)이라 하면 <strong>\(l \parallel m\)</strong>이다. <em>(증명: \(l, m\)은 한 평면 \(\beta\) 위에 있고, \(l\)은 \(\alpha\)와 만나지 않으므로 \(\alpha\) 위의 직선 \(m\)과도 만날 수 없다 → 따라서 평행!)</em></li>
+      <li><strong>정리 B (두 평면의 평행 → 교선)</strong>: 서로 평행한 두 평면 \(\alpha, \beta\)가 다른 한 평면 \(\gamma\)와 만나서 생기는 두 교선을 각각 \(l, m\)이라 하면 <strong>\(l \parallel m\)</strong>이다. <em>(증명: \(l, m\)은 한 평면 \(\gamma\) 위에 있고, \(\alpha \cap \beta = \varnothing\)이므로 \(l \cap m = \varnothing\) → 평행!)</em></li>
+    </ul>
+
+    <p>
+      이제 공간도형 전체의 심장이라 할 수 있는 <strong>직선과 평면의 수직(\(l \perp \alpha\))</strong>을 엄밀히 정의하고 판정해 봅시다.
+    </p>
+
+    <div class="formula-box">
+      <strong>직선과 평면의 수직 정의 및 핵심 판정 정리</strong>
+      <ul>
+        <li><strong>정의</strong>: 직선 \(l\)이 평면 \(\alpha\)와 한 점 \(O\)에서 만나고, 점 \(O\)를 지나는 <strong>평면 \(\alpha\) 위의 모든 직선</strong>과 수직일 때, 직선 \(l\)과 평면 \(\alpha\)는 <strong>서로 수직(\(l \perp \alpha\))</strong>이라 한다. (이때 직선 \(l\)을 평면 \(\alpha\)의 <strong>수선</strong>, 점 \(O\)를 <strong>수선의 발</strong>이라 한다.)</li>
+        <li><strong>핵심 판정 정리</strong>: 직선 \(l\)이 평면 \(\alpha\)와의 교점 \(O\)를 지나는 <strong>평면 \(\alpha\) 위의 평행하지 않은(서로 다른) 두 직선 \(m, n\)과 각각 수직</strong>이면, 직선 \(l\)은 평면 \(\alpha\) 전체와 수직이다(\(l \perp \alpha\))!</li>
+      </ul>
+    </div>
+
+    <p>
+      정의대로라면 평면 위의 '무수히 많은 모든 직선'과 직각을 일일이 확인해야 하므로 실전에서 불가능합니다.
+      그러나 판정 정리 덕분에 우리는 <strong>평면 위에서 만나는 단 두 직선과의 직각만 확인</strong>하면 평면 전체와의 수직을 100% 보장받고, 역으로 그 평면 위의 어떤 대각선이나 곡선 접선과도 수직임을 공짜로 얻어낼 수 있습니다!
+    </p>
+
+    <div class="proof-box">
+      <strong>엄밀 증명 · 직선과 평면의 수직 판정 정리 (합동 3단 연쇄 증명)</strong>
+      <p>
+        직선 \(l\)이 평면 \(\alpha\)와 점 \(O\)에서 만나고, \(O\)를 지나는 평면 \(\alpha\) 위의 서로 다른 두 직선 \(m, n\)에 대해 \(l \perp m,\; l \perp n\)이라 가정하자.
+        이제 \(O\)를 지나는 평면 \(\alpha\) 위의 <strong>임의의 직선 \(k\)</strong>에 대하여 \(l \perp k\)임을 보이면 충분하다.
+      </p>
+      <ol>
+        <li><strong>보조선 작도</strong>: 평면 \(\alpha\) 위에서 점 \(O\)를 지나지 않고 세 직선 \(m, n, k\)와 모두 만나는 직선을 그어 그 교점을 각각 \(M, N, K\)라 하자. 또 직선 \(l\) 위에 점 \(O\)를 사이에 두고 \(\overline{OP} = \overline{OP'}\)인 서로 다른 두 점 \(P, P'\)을 잡자.</li>
+        <li><strong>1단계 (수직이등분선 성질)</strong>: \(l \perp m\)이고 \(\overline{OP} = \overline{OP'}\)이므로 직선 \(m\)은 선분 \(PP'\)의 수직이등분선이다. 따라서 \(\overline{PM} = \overline{P'M}\). 마찬가지로 \(l \perp n\)이므로 \(\overline{PN} = \overline{P'N}\)이다.</li>
+        <li><strong>2단계 (\(\text{SSS}\) 합동)</strong>: \(\triangle PMN\)과 \(\triangle P'MN\)에서 \(\overline{PM} = \overline{P'M}\), \(\overline{PN} = \overline{P'N}\), \(\overline{MN}\)은 공통이므로 \(\triangle PMN \equiv \triangle P'MN\) (\(\text{SSS}\) 합동). 따라서 대응각 \(\angle PMN = \angle P'MN\)이다.</li>
+        <li><strong>3단계 (\(\text{SAS}\) 합동 → 이등변삼각형)</strong>: 이제 \(\triangle PMK\)와 \(\triangle P'MK\)에서 \(\overline{PM} = \overline{P'M}\), \(\overline{MK}\)는 공통, 끼인각 \(\angle PMK = \angle P'MK\)이므로 \(\triangle PMK \equiv \triangle P'MK\) (\(\text{SAS}\) 합동). 따라서 \(\overline{PK} = \overline{P'K}\)이다.</li>
+        <li><strong>결론</strong>: \(\triangle PKP'\)은 \(\overline{PK} = \overline{P'K}\)인 이등변삼각형이고, 점 \(O\)는 밑변 \(PP'\)의 중점이므로 중선 \(KO\)는 밑변 \(PP'\)에 수직이다. 즉 \(l \perp k\)! 직선 \(k\)는 임의였으므로 \(l\)은 \(\alpha\) 위의 모든 직선과 수직이다. 따라서 <strong>\(l \perp \alpha\)</strong>. \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 1-1 · 정육면체에서 직선과 평면의 수직 증명 및 꼬인 위치 각도</strong>
+      <p>한 모서리의 길이가 \(a\)인 정육면체 \(\text{ABCD-EFGH}\)에 대하여 다음 물음에 답하시오.</p>
+      <p>(1) 대각선 \(\overline{BD}\)와 모서리 \(\overline{AG}\)가 서로 수직임을 증명하시오. &nbsp; (2) 두 대각선 \(\overline{AF}\)와 \(\overline{CH}\)가 이루는 각의 크기를 구하시오.</p>
+      <ol>
+        <li><strong>(1) 증명 — 직선과 평면의 수직 판정 활용</strong>:
+          <ul>
+            <li>정사각형 \(\text{ABCD}\)의 두 대각선은 수직이므로 \(\overline{BD} \perp \overline{AC}\).</li>
+            <li>모서리 \(\overline{CG}\)는 면 \(\text{ABCD}\)에 수직이므로 면 \(\text{ABCD}\) 위의 직선 \(\overline{BD}\)와 수직이다: \(\overline{BD} \perp \overline{CG}\).</li>
+            <li>평면 \(\text{ACGE}\) 위에서 점 \(C\)에서 만나는 두 직선 \(\overline{AC}, \overline{CG}\)가 모두 \(\overline{BD}\)와 수직이므로, 수직 판정 정리에 의해 <strong>\(\overline{BD} \perp \text{평면 ACGE}\)</strong>이다.</li>
+            <li>직선 \(\overline{AG}\)는 평면 \(\text{ACGE}\) 위에 포함되므로(\(\overline{AG} \subset \text{평면 ACGE}\)), 정의에 따라 <strong>\(\overline{BD} \perp \overline{AG}\)</strong>이다! <em>(두 직선은 만나지 않는 꼬인 위치이지만 수직이다!)</em> \(\blacksquare\)</li>
+          </ul>
+        </li>
+        <li><strong>(2) 풀이 — 평행이동으로 한 점에서 만나게 하기</strong>:
+          <ul>
+            <li>두 직선 \(\overline{AF}\)와 \(\overline{CH}\)는 서로 꼬인 위치에 있다.</li>
+            <li>직선 \(\overline{CH}\)를 면 \(\text{ABFE}\) 방향으로 평행이동하면 \(\overline{BE}\)와 일치한다(\(\overline{CH} \parallel \overline{BE}\)).</li>
+            <li>정사각형 \(\text{ABFE}\)에서 두 대각선 \(\overline{AF}\)와 \(\overline{BE}\)는 서로 직교하므로, 두 직선 \(\overline{AF}\)와 \(\overline{CH}\)가 이루는 각의 크기는 <strong>\(90^\circ\)</strong>이다!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 평면 결정 조건, 꼬인 위치, 직선과 평면의 수직 판정 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "카페에서 다리가 4개인 테이블은 자주 덜컹거리는데, 다리가 3개인 카메라 삼각대는 자갈밭에서도 왜 절대 흔들리지 않을까요?", "교실 천장의 형광등 모서리와 바닥 모서리 중에는 만나지도 않는데 평행하지도 않은 짝이 있을까요? 두 연필을 공중에 들고 직접 만들어 봅시다!", "평면 위의 직선은 무한히 많은데, 기둥이 바닥에 수직인지 확인하려면 직각자를 몇 번이나 대 보아야 충분할까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>"평행한 두 직선과 수직이면 평면과 수직!"</strong>: 학생이 칠판이나 바닥에 평행한 두 직선 \(m \parallel n\)을 긋고, \(m\)과 수직인 경사진 연필을 세워 보면 \(n\)과도 자동으로 수직이지만 평면과는 수직이 아님을 직접 시연해 보입니다! 반드시 <strong>'평행하지 않은(한 점에서 만나는) 두 직선'</strong> 조건에 빨간 밑줄을 긋게 하세요. ② <strong>"\(l \perp m, m \perp n \implies l \parallel n\)" 평면 착각</strong>: 교실 모서리 3개(가로·세로·높이)를 손가락으로 가리키며 "높이\(\perp\)가로, 가로\(\perp\)세로인데 높이와 세로는 평행이 아니라 수직!"임을 체감시키면 오답률이 급감합니다. ③ <strong>"만나지 않는 두 직선은 수직일 수 없다"</strong>: 꼬인 위치 각도의 정의(평행이동)를 다시 짚고, 정육면체에서 \(AB\)와 \(CG\)처럼 안 만나도 \(90^\circ\)로 수직인 예를 강조합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 수업 시작 시 책상 위에 <strong>투명 아크릴판(또는 교과서 표지)과 빨대 2개</strong>를 실물 교구로 올려두고 시작하세요. <strong>[공준 → 결정 조건 4종 → 위치 관계(꼬인 위치) → O/X 반례 → 직선·평면 수직 증명]</strong> 순으로 판서하되, 직선과 평면의 수직 판정 증명은 <code>SSS 합동 → 대응각 → SAS 합동 → 이등변삼각형</code>의 4단계 화살표 뼈대를 칠판 오른쪽에 고정해 두면 학생들이 기하 증명의 논리 흐름을 잃지 않습니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중1에서 직관으로만 관찰했던 '꼬인 위치'와 '직선·평면의 수직'을 고등학교 기하에서 처음으로 <strong>연역적 증명</strong> 수준으로 격상시킵니다. 특히 여기서 증명한 '직선과 평면의 수직 판정 정리'는 바로 다음 대단원의 <strong>삼수선의 정리 3가지 명제</strong>를 증명하는 유일한 열쇠이며, 3단원 '공간벡터'에서 평면의 <strong>법선벡터(\(\vec{n}\))</strong> 개념으로 직결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 성취기준 <var>12기하02-01</var>은 '간단한 증명'을 명시하고 있습니다. O/X 퀴즈만 풀게 하지 말고, 대표 예제 1-1(1)처럼 정육면체나 정사면체에서 <strong>꼬인 위치 두 모서리의 수직성을 '직선 \(\perp\) 평면' 논리로 3~4줄 서술하는 수행평가</strong>를 출제하면 사고력 변별과 개념 정착 두 마리 토끼를 모두 잡을 수 있습니다.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2단원: 삼수선의 정리와 이면각·정사영 -->
+    <!-- ===================================================================== -->
+    <h1>삼수선의 정리와 이면각·정사영</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12기하02-02</var> <var>12기하02-03</var></span>
+      <ul>
+        <li><strong>앞 단원 핵심</strong>: 직선과 평면의 수직 판정 정리(평면 위의 평행하지 않은 두 직선과 수직이면 평면 전체와 수직!).</li>
+        <li><strong>중2 피타고라스 정리 &amp; 삼각형 넓이</strong>: 직각삼각형에서 빗변에 내린 높이 공식(\(ab = ch\)), 정삼각형의 높이(\(\frac{\sqrt{3}}{2}a\))와 넓이(\(\frac{\sqrt{3}}{4}a^2\)), 무게중심의 \(2:1\) 분할.</li>
+        <li><strong>중3 삼각비</strong>: 직각삼각형에서 \(\cos\theta = \frac{\text{밑변}}{\text{빗변}}\), 특수각(\(30^\circ, 45^\circ, 60^\circ\))의 삼각비 값.</li>
+      </ul>
+    </div>
+
+    <h2>삼수선의 정리 (Three Perpendiculars Theorem) 3가지 명제</h2>
+    <p>
+      3차원 공간에서 공중에 떠 있는 점 \(P\)에서 바닥 평면 \(\alpha\) 위의 직선 \(l\)까지의 최단거리(수선의 길이)를 구하고 싶습니다.
+      공중에서 곧바로 직선 \(l\)에 수선을 내리려면 입체 감각이 무너져 버리지만,
+      <strong>① 먼저 바닥에 수직으로 내려앉은 뒤(\(P \to O\)), ② 바닥 위 2차원 평면에서 직선 \(l\)에 수선을 내리면(\(O \to H\)), 공중에서 직접 그은 선분 \(PH\)도 자동으로 \(l\)과 수직이 된다</strong>는 기적 같은 정리가 바로 <strong>삼수선의 정리</strong>입니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>삼수선의 정리 3가지 명제</strong>
+      평면 \(\alpha\) 위에 있지 않은 점 \(P\), 평면 \(\alpha\) 위의 점 \(O\), 평면 \(\alpha\) 위에서 점 \(O\)를 지나지 않는 직선 \(l\), 그리고 직선 \(l\) 위의 점 \(H\)에 대하여 다음 세 명제가 성립한다.
+      <ol>
+        <li><strong>명제 ① (수직 + 바닥 수직 \(\implies\) 사선 수직)</strong>:
+          $$ \overline{PO} \perp \alpha,\quad \overline{OH} \perp l \quad \Longrightarrow \quad \overline{PH} \perp l $$
+        </li>
+        <li><strong>명제 ② (수직 + 사선 수직 \(\implies\) 바닥 수직)</strong>:
+          $$ \overline{PO} \perp \alpha,\quad \overline{PH} \perp l \quad \Longrightarrow \quad \overline{OH} \perp l $$
+        </li>
+        <li><strong>명제 ③ (사선 수직 + 바닥 수직 + \(\overline{PO}\perp\overline{OH}\) \(\implies\) 평면 수직)</strong>:
+          $$ \overline{PH} \perp l,\quad \overline{OH} \perp l,\quad \mathbf{\overline{PO} \perp \overline{OH}} \quad \Longrightarrow \quad \overline{PO} \perp \alpha $$
+        </li>
+      </ol>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 320" width="680" height="320" style="max-width:100%; height:auto;" role="img" aria-label="삼수선의 정리 3차원 투시도와 세 수직 관계">
+        <rect x="0" y="0" width="680" height="320" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1f2937">삼수선의 정리 3차원 투시도: 세 직각(PO⊥α, OH⊥l, PH⊥l)과 보조 평면 POH</text>
+
+        <!-- Plane alpha -->
+        <polygon points="45,260 365,260 460,165 140,165" fill="rgba(43,108,176,0.08)" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="68" y="247" font-size="15" font-style="italic" font-weight="700" fill="#2b6cb0">α</text>
+
+        <!-- Auxiliary vertical plane triangle POH -->
+        <polygon points="195,70 195,216 346,216" fill="rgba(107,70,193,0.09)" />
+
+        <!-- Line l on plane alpha: from (285,250) through H(346,216) to (420,175) -->
+        <line x1="276" y1="255" x2="424" y2="173" stroke="#1f2937" stroke-width="2.8" />
+        <text x="428" y="176" font-size="14" font-style="italic" font-weight="700" fill="#1f2937">l</text>
+
+        <!-- Right angle mark at O (PO ⊥ OH) -->
+        <polyline points="195,200 211,200 211,216" fill="none" stroke="#c53030" stroke-width="1.8" />
+
+        <!-- Right angle mark at H on plane alpha (OH ⊥ l) -->
+        <polyline points="331,216 344,209 359,209" fill="none" stroke="#2f855a" stroke-width="1.8" />
+
+        <!-- Right angle mark at H in space (PH ⊥ l) -->
+        <polyline points="334,205 347,198 359,209" fill="none" stroke="#6b46c1" stroke-width="1.8" />
+
+        <!-- Three main segments -->
+        <line x1="195" y1="70" x2="195" y2="216" stroke="#c53030" stroke-width="3.0" />
+        <line x1="195" y1="216" x2="346" y2="216" stroke="#2f855a" stroke-width="3.0" />
+        <line x1="195" y1="70" x2="346" y2="216" stroke="#6b46c1" stroke-width="3.0" />
+
+        <!-- Points P, O, H -->
+        <circle cx="195" cy="70" r="4.2" fill="#c53030" />
+        <circle cx="195" cy="216" r="4.2" fill="#1f2937" />
+        <circle cx="346" cy="216" r="4.2" fill="#6b46c1" />
+
+        <!-- Point labels -->
+        <text x="180" y="68" font-size="14" font-weight="700" fill="#c53030">P</text>
+        <text x="177" y="226" font-size="14" font-weight="700" fill="#1f2937">O</text>
+        <text x="352" y="232" font-size="14" font-weight="700" fill="#6b46c1">H</text>
+
+        <!-- Segment annotations -->
+        <text x="135" y="145" font-size="12" font-weight="700" fill="#c53030">PO ⊥ α</text>
+        <text x="270" y="234" font-size="12" font-weight="700" text-anchor="middle" fill="#2f855a">OH ⊥ l</text>
+        <text x="284" y="132" font-size="12" font-weight="700" fill="#6b46c1">PH ⊥ l</text>
+        <text x="242" y="182" font-size="11" fill="#6b46c1">평면 POH ⊥ l</text>
+
+        <!-- Right panel: 3 propositions & decision guide -->
+        <rect x="466" y="48" width="196" height="248" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2" />
+        <text x="480" y="70" font-size="12.5" font-weight="700" fill="#1f2937">삼수선의 정리 3가지 명제</text>
+
+        <rect x="478" y="82" width="172" height="58" rx="4" fill="rgba(107,70,193,0.08)" stroke="#6b46c1" stroke-width="1" />
+        <text x="486" y="99" font-size="11.5" font-weight="700" fill="#6b46c1">① 사선 수직 유도 (최다 출제)</text>
+        <text x="486" y="116" font-size="11" fill="#1f2937">PO⊥α, OH⊥l</text>
+        <text x="486" y="132" font-size="11.5" font-weight="700" fill="#6b46c1">⇒ PH⊥l (최단거리 계산)</text>
+
+        <rect x="478" y="148" width="172" height="58" rx="4" fill="rgba(47,133,90,0.08)" stroke="#2f855a" stroke-width="1" />
+        <text x="486" y="165" font-size="11.5" font-weight="700" fill="#2f855a">② 바닥 수직 유도</text>
+        <text x="486" y="182" font-size="11" fill="#1f2937">PO⊥α, PH⊥l</text>
+        <text x="486" y="198" font-size="11.5" font-weight="700" fill="#2f855a">⇒ OH⊥l (바닥 수선의 발)</text>
+
+        <rect x="478" y="214" width="172" height="72" rx="4" fill="rgba(197,48,48,0.08)" stroke="#c53030" stroke-width="1" />
+        <text x="486" y="231" font-size="11.5" font-weight="700" fill="#c53030">③ 평면 수직 유도 (조건 3개!)</text>
+        <text x="486" y="248" font-size="11" fill="#1f2937">PH⊥l, OH⊥l, <tspan font-weight="700" fill="#c53030">PO⊥OH</tspan></text>
+        <text x="486" y="264" font-size="11.5" font-weight="700" fill="#c53030">⇒ PO⊥α</text>
+        <text x="486" y="279" font-size="10.2" fill="#4b5563">※ PO⊥OH 빠지면 거짓!</text>
+      </svg>
+      <div class="caption">삼수선의 정리 3차원 투시도. 세 명제 모두 핵심 중간 다리는 '직선 l이 평면 POH에 수직이다(l ⊥ 평면 POH)'라는 단 하나의 원리다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀 증명 · 삼수선의 정리 3가지 명제 (핵심 열쇠: \(l \perp \text{평면 } POH\))</strong>
+      <ol>
+        <li><strong>명제 ① 증명</strong> (\(\overline{PO} \perp \alpha,\; \overline{OH} \perp l \implies \overline{PH} \perp l\)):
+          <ul>
+            <li>\(\overline{PO} \perp \alpha\)이고 \(l \subset \alpha\)이므로 \(\overline{PO} \perp l\)이다.</li>
+            <li>조건에서 \(\overline{OH} \perp l\)이고, 두 직선 \(\overline{PO}, \overline{OH}\)는 평면 \(POH\) 위에서 점 \(O\)에서 만난다.</li>
+            <li>따라서 '직선과 평면의 수직 판정 정리'에 의해 <strong>\(l \perp \text{평면 } POH\)</strong>이다.</li>
+            <li>\(\overline{PH} \subset \text{평면 } POH\)이므로 수직의 정의에 따라 <strong>\(\overline{PH} \perp l\)</strong>이다. \(\blacksquare\)</li>
+          </ul>
+        </li>
+        <li><strong>명제 ② 증명</strong> (\(\overline{PO} \perp \alpha,\; \overline{PH} \perp l \implies \overline{OH} \perp l\)):
+          <ul>
+            <li>\(\overline{PO} \perp \alpha\)이고 \(l \subset \alpha\)이므로 \(\overline{PO} \perp l\)이다.</li>
+            <li>조건에서 \(\overline{PH} \perp l\)이고, 두 직선 \(\overline{PO}, \overline{PH}\)는 평면 \(POH\) 위에서 점 \(P\)에서 만난다.</li>
+            <li>따라서 수직 판정 정리에 의해 <strong>\(l \perp \text{평면 } POH\)</strong>이다.</li>
+            <li>\(\overline{OH} \subset \text{평면 } POH\)이므로 <strong>\(\overline{OH} \perp l\)</strong>이다. \(\blacksquare\)</li>
+          </ul>
+        </li>
+        <li><strong>명제 ③ 증명</strong> (\(\overline{PH} \perp l,\; \overline{OH} \perp l,\; \overline{PO} \perp \overline{OH} \implies \overline{PO} \perp \alpha\)):
+          <ul>
+            <li>\(\overline{PH} \perp l,\; \overline{OH} \perp l\)이고 두 직선 \(\overline{PH}, \overline{OH}\)는 평면 \(POH\) 위에서 점 \(H\)에서 만나므로 <strong>\(l \perp \text{평면 } POH\)</strong>이다.</li>
+            <li>\(\overline{PO} \subset \text{평면 } POH\)이므로 <strong>\(\overline{PO} \perp l\)</strong>이다.</li>
+            <li>이제 평면 \(\alpha\) 위에서 점 \(O\)를 지나고 \(l\)에 평행한 직선 \(l'\)을 그으면 \(\overline{PO} \perp l'\)이다.</li>
+            <li>직선 \(\overline{PO}\)는 평면 \(\alpha\) 위에서 점 \(O\)에서 만나는 서로 다른 두 직선 \(\overline{OH}\) (조건!)와 \(l'\)에 모두 수직이므로, 수직 판정 정리에 의해 <strong>\(\overline{PO} \perp \alpha\)</strong>이다! \(\blacksquare\)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>치명적 함정 경보! · 명제 ③에서 \(\overline{PO} \perp \overline{OH}\) 조건을 왜 절대 빼면 안 될까?</strong>
+      <p>
+        \(\overline{PH} \perp l\)과 \(\overline{OH} \perp l\)만 성립하면 평면 \(POH\)가 직선 \(l\)에 수직인 것까지는 맞지만,
+        점 \(P\)가 평면 \(POH\) 안에서 앞뒤로 기울어져(예: \(\angle POH = 60^\circ\)) 있어도 두 조건은 모두 만족됩니다!
+        즉 \(\overline{PO}\)가 바닥에 수직(\(90^\circ\))으로 서려면 평면 \(POH\) 안에서도 직각(\(\overline{PO} \perp \overline{OH}\))이 보장되어야 합니다.
+      </p>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>삼수선의 정리 3유형 비교 및 실전 선택 흐름표</caption>
+      <thead>
+        <tr>
+          <th>유형</th>
+          <th>주어진 조건 (입력)</th>
+          <th>결론 (출력)</th>
+          <th>실전 문제 선택 기준 및 활용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>명제 ①</strong></td>
+          <td>\(\overline{PO} \perp \alpha\), \(\overline{OH} \perp l\)</td>
+          <td><strong>\(\overline{PH} \perp l\)</strong></td>
+          <td><strong>[가장 빈출]</strong> 공중의 점 \(P\)에서 바닥의 직선 \(l\)까지의 <strong>최단거리 \(\overline{PH}\)</strong>를 구할 때! (① 바닥 수선의 발 \(O\) 찍기 → ② \(O\)에서 \(l\)에 수선 \(OH\) 긋기 → ③ 피타고라스 \(\overline{PH}=\sqrt{\overline{PO}^2+\overline{OH}^2}\))</td>
+        </tr>
+        <tr>
+          <td><strong>명제 ②</strong></td>
+          <td>\(\overline{PO} \perp \alpha\), \(\overline{PH} \perp l\)</td>
+          <td><strong>\(\overline{OH} \perp l\)</strong></td>
+          <td>이미 옆면에서 수선 \(\overline{PH} \perp l\)이 주어졌을 때, 바닥으로 내려와 직각 \(\angle OHI = 90^\circ\)를 찾아 <strong>이면각 \(\angle PHO\)</strong>나 밑면 길이를 구할 때!</td>
+        </tr>
+        <tr>
+          <td><strong>명제 ③</strong></td>
+          <td>\(\overline{PH} \perp l\), \(\overline{OH} \perp l\), <strong>\(\overline{PO} \perp \overline{OH}\)</strong></td>
+          <td><strong>\(\overline{PO} \perp \alpha\)</strong></td>
+          <td>직선 \(\overline{PO}\)가 바닥 평면 \(\alpha\) 전체에 수직임을 증명하거나(예: 수선의 발 \(O\)의 위치 판별), 두 평면의 수직성을 판정할 때!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-1 · 삼수선의 정리 실전 — 직육면체 꼭짓점에서 밑면 대각선까지의 거리</strong>
+      <p>가로 \(\overline{EF} = 15\), 세로 \(\overline{EH} = 20\), 높이 \(\overline{AE} = 5\)인 직육면체 \(\text{ABCD-EFGH}\)에서 꼭짓점 \(A\)와 밑면의 대각선 \(\overline{FH}\) 사이의 최단거리를 구하시오.</p>
+      <ol>
+        <li><strong>1단계 (바닥 수선의 발 \(E\) 확인)</strong>: 직육면체이므로 \(\overline{AE} \perp \text{평면 } EFGH\).</li>
+        <li><strong>2단계 (바닥 평면에서 수선 긋기)</strong>: 점 \(E\)에서 대각선 \(\overline{FH}\)에 내린 수선의 발을 \(I\)라 하자.
+          직각삼각형 \(\triangle EFH\)에서 대각선 길이 \(\overline{FH} = \sqrt{15^2 + 20^2} = \sqrt{625} = 25\).
+          삼각형 넓이 등식 \(\frac{1}{2} \times \overline{EF} \times \overline{EH} = \frac{1}{2} \times \overline{FH} \times \overline{EI}\)에 의해:
+          $$ \overline{EI} = \frac{15 \times 20}{25} = 12 $$
+        </li>
+        <li><strong>3단계 (삼수선의 정리 ① 적용)</strong>: \(\overline{AE} \perp \text{평면 } EFGH\)이고 \(\overline{EI} \perp \overline{FH}\)이므로, 삼수선의 정리 ①에 의해 <strong>\(\overline{AI} \perp \overline{FH}\)</strong>이다.
+          따라서 구하는 최단거리는 선분 \(\overline{AI}\)의 길이이다!</li>
+        <li><strong>4단계 (직각삼각형 \(\triangle AEI\) 피타고라스)</strong>:
+          $$ \overline{AI} = \sqrt{\overline{AE}^2 + \overline{EI}^2} = \sqrt{5^2 + 12^2} = \sqrt{169} = \mathbf{13} $$
+          <em>(보너스: 동시에 면 \(AFH\)와 밑면 \(EFGH\)가 이루는 이면각 \(\theta = \angle AIE\)에 대해 \(\cos\theta = \frac{\overline{EI}}{\overline{AI}} = \frac{12}{13}\)까지 한 번에 구해진다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 삼수선의 정리 3유형 구조화 및 3D→2D 분해 전략</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "교실 천장 구석(점 \(P\))에서 바닥 대각선(직선 \(l\))까지 가장 짧은 줄을 팽팽히 매달고 싶습니다. 줄자를 들고 공중에 사다리를 놓는 대신, 바닥 모서리 아래 점(\(O\))만 이용하면 가장 짧은 지점 \(H\)를 어떻게 정확히 찾을 수 있을까요?", "삼수선의 정리 1·2·3번은 공식이 3개나 되어 외우기 벅찬가요, 아니면 사실 '단 하나의 평면 수직 그림'을 세 방향에서 바라본 것일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>삼수선 3가지 명제를 기계적으로 암기하다 명제 ③의 \(\overline{PO}\perp\overline{OH}\)를 누락</strong>: 공책 1권을 반쯤 펼친 채 비스듬히 세워 보이며 "책등(교선 \(l\))에 수직인 두 선을 그어도, 책 표지끼리 \(90^\circ\)가 아니면 바닥에 수직이 아니다!"를 시각적으로 각인시킵니다. ② <strong>수선의 발 \(O\)와 \(H\)의 위치를 거꾸로 찍음</strong>: 항상 <code>공중 점 P → (수직 낙하) → 바닥 발 O → (바닥 수선) → 직선 발 H</code>의 <strong>'낙하 후 수평 이동'</strong> 순서를 컬러 분필(빨강→초록→보라)로 고정하세요. ③ <strong>3D 그림에서 직각이 예각/둔각처럼 보여 피타고라스를 못 씀</strong>: 투시도 때문에 직각이 찌그러져 보일 뿐이므로, 반드시 문제 풀이 여백에 <strong>직각삼각형 \(\triangle POH\)와 밑면 도형을 평면(2D)으로 따로 떼어 그려(단면 추출)</strong> 풀도록 훈련합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 삼수선의 정리는 <strong>'3D를 2D 직각삼각형 두 개로 해체하는 마법의 지퍼'</strong>라고 비유하세요. 판서 중앙에 직각 3개(\(\overline{PO}\perp\alpha\), \(\overline{OH}\perp l\), \(\overline{PH}\perp l\))의 삼각 순환도를 그린 뒤, 그 정중앙에 크게 <strong>"핵심 중계소: \(l \perp \text{평면 } POH\)"</strong>라고 써 두면 3가지 증명이 모두 3줄로 압축됨을 학생들이 경탄하며 이해합니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 앞 단원의 '직선과 평면의 수직 판정 정리'가 곧바로 실전 무기화되는 지점입니다. 또한 대표 예제 2-1의 보너스처럼, 삼수선의 정리를 써서 점 \(H\)를 찾으면 \(\angle PHO\)가 곧바로 다음 절의 <strong>이면각의 크기</strong>가 되므로 삼수선과 이면각은 한 몸처럼 연결됩니다.</li>
+        <li><strong>수업·평가 주의점</strong>: <var>12기하02-02</var> 평가에서는 단순히 공식 대입형 직육면체뿐 아니라 <strong>사면체·원뿔·구와 접선</strong> 상황에서 점 \(O\)가 어디에 떨어지는지(정삼각형의 무게중심, 직각삼각형의 외심 등)를 먼저 찾게 한 뒤 삼수선을 적용하는 단계형 문항을 활용하면 공간 추론 능력이 크게 향상됩니다.</li>
+      </ul>
+    </details>
+
+    <h2>이면각(Dihedral Angle)의 정의와 두 평면의 수직</h2>
+    <p>
+      평면 위의 한 직선은 평면을 두 부분으로 나누는데, 그 각각의 부분을 <strong>반평면</strong>이라 합니다.
+      한 직선 \(l\)을 공유하는 두 반평면 \(\alpha, \beta\)로 이루어진 도형을 <strong>이면각</strong>이라 하고, 직선 \(l\)을 이면각의 <strong>변(교선)</strong>, 두 반평면 \(\alpha, \beta\)를 이면각의 <strong>면</strong>이라 합니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>이면각의 크기와 두 평면의 수직</strong>
+      <ul>
+        <li><strong>이면각의 크기</strong>: 이면각의 교선 \(l\) 위의 임의의 한 점 \(O\)에서 두 반평면 \(\alpha, \beta\) 위에 각각 <strong>교선 \(l\)에 수직인 반직선 \(OA, OB\)</strong>를 그었을 때, <strong>\(\angle AOB\)의 크기 \(\theta\)</strong>를 이면각의 크기라 한다. <em>(교선 위의 어느 점 \(O\)를 택해도 평행이동에 의해 크기는 항상 일정하다!)</em></li>
+        <li><strong>두 평면이 이루는 각</strong>: 서로 만나는 두 평면은 4개의 이면각(맞꼭지각 2쌍)을 만든다. 일반적으로 <strong>두 평면이 이루는 각</strong>은 이 중 크지 않은 각인 <strong>\(0^\circ \le \theta \le 90^\circ\)</strong>를 뜻한다. <em>(단, 다면체의 이웃한 두 면이 이루는 이면각은 \(0^\circ &lt; \theta &lt; 180^\circ\)로 둔각도 가능하다!)</em></li>
+        <li><strong>두 평면의 수직 (\(\alpha \perp \beta\))</strong>: 두 평면이 이루는 각이 \(90^\circ\)일 때 서로 수직이라 한다.
+          <ul>
+            <li><strong>판정 정리</strong>: 직선 \(l\)이 평면 \(\alpha\)에 수직(\(l \perp \alpha\))일 때, 직선 \(l\)을 포함하는 모든 평면 \(\beta\)는 평면 \(\alpha\)에 수직(\(\alpha \perp \beta\))이다!</li>
+            <li><strong>성질</strong>: \(\alpha \perp \beta\)이고 두 평면의 교선이 \(l\)일 때, \(\beta\) 위의 한 점 \(P\)에서 교선 \(l\)에 내린 수선 \(\overline{PH}\)는 평면 \(\alpha\) 전체와 수직(\(\overline{PH} \perp \alpha\))이다!</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 300" width="680" height="300" style="max-width:100%; height:auto;" role="img" aria-label="이면각의 정의와 교선 l 위의 한 점 O에서 두 반평면에 내린 수선 OA, OB">
+        <rect x="0" y="0" width="680" height="300" fill="#ffffff" />
+        <text x="20" y="25" font-size="14" font-weight="700" fill="#1f2937">이면각의 정의: 교선 l 위의 한 점 O에서 두 반평면 α, β 위에 각각 l과 수직인 반직선 OA, OB</text>
+
+        <!-- Half-plane alpha (horizontal) -->
+        <polygon points="88,262 288,262 398,182 198,182" fill="rgba(43,108,176,0.10)" stroke="#2b6cb0" stroke-width="1.8" />
+        <text x="262" y="253" font-size="15" font-style="italic" font-weight="700" fill="#2b6cb0">α</text>
+
+        <!-- Half-plane beta (tilted up) -->
+        <polygon points="88,262 174,132 284,52 198,182" fill="rgba(47,133,90,0.12)" stroke="#2f855a" stroke-width="1.8" />
+        <text x="250" y="86" font-size="15" font-style="italic" font-weight="700" fill="#2f855a">β</text>
+
+        <!-- Intersection line l extended -->
+        <line x1="64" y1="280" x2="224" y2="163" stroke="#1f2937" stroke-width="3.0" />
+        <text x="228" y="162" font-size="14" font-style="italic" font-weight="700" fill="#1f2937">l (교선)</text>
+
+        <!-- Point O at midpoint (143, 222) -->
+        <!-- Non-perpendicular wrong ray OC for warning -->
+        <line x1="143" y1="222" x2="318" y2="195" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="5,4" />
+        <text x="322" y="196" font-size="11" fill="#6b7280">C (× 수직 아님)</text>
+
+        <!-- Ray OA on alpha: (143,222) to (298,222) -->
+        <line x1="143" y1="222" x2="298" y2="222" stroke="#c53030" stroke-width="2.8" />
+        <polygon points="304,222 294,217 294,227" fill="#c53030" />
+        <text x="308" y="226" font-size="13.5" font-weight="700" fill="#c53030">A</text>
+
+        <!-- Ray OB on beta: (143,222) to (215,113) -->
+        <line x1="143" y1="222" x2="215" y2="113" stroke="#c53030" stroke-width="2.8" />
+        <polygon points="219,107 209,113 218,119" fill="#c53030" />
+        <text x="220" y="106" font-size="13.5" font-weight="700" fill="#c53030">B</text>
+
+        <!-- Right angle mark on alpha: OA ⊥ l -->
+        <!-- Vector l up-right = (110,-80) unit (0.809,-0.588); OA = (1,0) -->
+        <polyline points="159,222 171,213 155,213" fill="none" stroke="#2b6cb0" stroke-width="1.8" />
+
+        <!-- Right angle mark on beta: OB ⊥ l -->
+        <!-- Vector OB = (72,-109) unit (0.551,-0.834) -->
+        <polyline points="152,208 164,199 155,213" fill="none" stroke="#2f855a" stroke-width="1.8" />
+
+        <!-- Dihedral angle arc theta between OA and OB -->
+        <path d="M 183 222 A 40 40 0 0 0 165 189" fill="rgba(197,48,48,0.14)" stroke="#c53030" stroke-width="2.2" />
+        <text x="187" y="206" font-size="15" font-style="italic" font-weight="700" fill="#c53030">θ</text>
+
+        <!-- Point O -->
+        <circle cx="143" cy="222" r="4.2" fill="#1f2937" />
+        <text x="125" y="224" font-size="14" font-weight="700" fill="#1f2937">O</text>
+
+        <!-- Right side rules card -->
+        <rect x="424" y="48" width="238" height="224" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2" />
+        <text x="438" y="72" font-size="12.5" font-weight="700" fill="#1f2937">이면각 θ 구하는 3단계 공식</text>
+
+        <text x="438" y="98" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="#2b6cb0">1단계</tspan>: 두 평면의 <tspan font-weight="700">교선 l</tspan>을 찾는다.</text>
+        <text x="438" y="120" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="#2f855a">2단계</tspan>: 교선 위의 한 점 O에서</text>
+        <text x="454" y="138" font-size="12" fill="#1f2937">두 면에 <tspan font-weight="700" fill="#c53030">OA⊥l, OB⊥l</tspan> 작도!</text>
+        <text x="438" y="162" font-size="12" fill="#1f2937"><tspan font-weight="700" fill="#6b46c1">3단계</tspan>: △OAB에서 코사인법칙</text>
+        <text x="454" y="180" font-size="12" fill="#1f2937">또는 삼수선으로 <tspan font-weight="700" fill="#c53030">cos θ</tspan> 계산!</text>
+
+        <line x1="438" y1="198" x2="648" y2="198" stroke="#d1d5db" stroke-width="1" />
+        <text x="438" y="218" font-size="11.5" font-weight="700" fill="#c53030">※ 단면 수직 성질:</text>
+        <text x="438" y="236" font-size="11.5" fill="#1f2937">교선 l ⊥ 평면 AOB 이므로,</text>
+        <text x="438" y="254" font-size="11.5" fill="#1f2937">교선에 수직인 단면으로 자른 각 = θ!</text>
+      </svg>
+      <div class="caption">이면각의 크기 θ = ∠AOB의 기하적 정의. 교선 l에 수직이 아닌 선분(OC 등)이 이루는 각은 이면각이 아니므로 반드시 두 수선 조건을 확인해야 한다.</div>
+    </div>
+
+    <h2>정사영(Orthogonal Projection)의 길이와 넓이</h2>
+    <p>
+      한낮에 태양이 머리 꼭대기에서 평면 \(\alpha\)와 정확히 수직으로 빛을 비출 때, 공중에 떠 있는 점·선분·삼각형이 바닥 평면 \(\alpha\)에 드리우는 수직 그림자를 <strong>정사영(Orthogonal Projection)</strong>이라 합니다.
+      즉, 도형 \(F\)에 속하는 모든 점에서 평면 \(\alpha\)에 내린 수선의 발들이 모인 도형 \(F'\)이 바로 \(F\)의 평면 \(\alpha\) 위로의 정사영입니다.
+    </p>
+    <p>
+      또한 평면 \(\alpha\)와 만나고 수직이 아닌 직선 \(l\)의 평면 \(\alpha\) 위로의 정사영을 \(l'\)이라 할 때,
+      <strong>직선 \(l\)과 그 정사영 \(l'\)이 이루는 예각 \(\theta\)</strong>를 <strong>직선 \(l\)과 평면 \(\alpha\)가 이루는 각</strong>으로 정의합니다. (만약 \(l \perp \alpha\)이면 \(90^\circ\), \(l \parallel \alpha\) 또는 \(l \subset \alpha\)이면 \(0^\circ\).)
+    </p>
+
+    <div class="formula-box">
+      <strong>정사영의 길이와 넓이 핵심 공식</strong>
+      <ul>
+        <li><strong>정사영의 길이</strong>: 선분 \(AB\)의 길이가 \(l\)이고, 직선 \(AB\)와 평면 \(\alpha\)가 이루는 각의 크기가 \(\theta\) (\(0^\circ \le \theta \le 90^\circ\))일 때, 선분 \(AB\)의 평면 \(\alpha\) 위로의 정사영 \(A'B'\)의 길이 \(l'\)은:
+          $$ l' = l \cos\theta $$
+        </li>
+        <li><strong>정사영의 넓이</strong>: 두 평면 \(\alpha, \beta\)가 이루는 각의 크기가 \(\theta\) (\(0^\circ \le \theta \le 90^\circ\))일 때, 평면 \(\beta\) 위의 넓이가 \(S\)인 도형의 평면 \(\alpha\) 위로의 정사영의 넓이 \(S'\)은:
+          $$ S' = S \cos\theta $$
+        </li>
+        <li><strong>이면각 역산의 초강력 무기</strong>: 두 평면의 교선을 찾거나 수선을 긋기 어려울 때, 정사영의 넓이 \(S'\)과 원래 넓이 \(S\)만 알면 이면각을 즉시 계산할 수 있다:
+          $$ \cos\theta = \frac{S'}{S} $$
+        </li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 310" width="680" height="310" style="max-width:100%; height:auto;" role="img" aria-label="정사영의 길이 l'=l cosθ와 넓이 S'=S cosθ의 3차원 투영 원리">
+        <rect x="0" y="0" width="680" height="310" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="700" fill="#1f2937">정사영의 원리: ① 선분의 길이 (l' = l cos θ) · ② 도형의 넓이 (S' = S cos θ)</text>
+
+        <!-- LEFT PANEL: Length Projection -->
+        <rect x="14" y="40" width="308" height="256" rx="6" fill="#fcfcfd" stroke="#e5e7eb" stroke-width="1.2" />
+        <text x="28" y="60" font-size="12.5" font-weight="700" fill="#1f2937">① 선분의 정사영: l' = l cos θ</text>
+
+        <!-- Plane alpha -->
+        <polygon points="34,252 254,252 304,202 84,202" fill="rgba(43,108,176,0.08)" stroke="#2b6cb0" stroke-width="1.5" />
+        <text x="48" y="244" font-size="14" font-style="italic" font-weight="700" fill="#2b6cb0">α</text>
+
+        <!-- Projection vertical dashed lines -->
+        <line x1="88" y1="154" x2="88" y2="232" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4,3" />
+        <line x1="238" y1="92" x2="238" y2="232" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4,3" />
+
+        <!-- Auxiliary horizontal segment AC -->
+        <line x1="88" y1="154" x2="238" y2="154" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="5,3" />
+        <!-- Right angle marks -->
+        <polyline points="227,154 227,143 238,143" fill="none" stroke="#6b7280" stroke-width="1.3" />
+        <polyline points="88,221 99,221 99,232" fill="none" stroke="#6b7280" stroke-width="1.3" />
+        <polyline points="227,232 227,221 238,221" fill="none" stroke="#6b7280" stroke-width="1.3" />
+
+        <!-- Angle theta at A -->
+        <path d="M 122 154 A 34 34 0 0 0 119 141" fill="rgba(197,48,48,0.14)" stroke="#c53030" stroke-width="1.8" />
+        <text x="128" y="149" font-size="13" font-style="italic" font-weight="700" fill="#c53030">θ</text>
+
+        <!-- Original segment AB -->
+        <line x1="88" y1="154" x2="238" y2="92" stroke="#2b6cb0" stroke-width="3.2" />
+        <circle cx="88" cy="154" r="3.8" fill="#2b6cb0" />
+        <circle cx="238" cy="92" r="3.8" fill="#2b6cb0" />
+        <text x="72" y="156" font-size="13" font-weight="700" fill="#2b6cb0">A</text>
+        <text x="245" y="94" font-size="13" font-weight="700" fill="#2b6cb0">B</text>
+        <text x="245" y="158" font-size="12" fill="#4b5563">C</text>
+        <text x="155" y="114" font-size="13" font-weight="700" fill="#2b6cb0">l</text>
+
+        <!-- Projected segment A'B' -->
+        <line x1="88" y1="232" x2="238" y2="232" stroke="#c53030" stroke-width="3.4" />
+        <circle cx="88" cy="232" r="3.8" fill="#c53030" />
+        <circle cx="238" cy="232" r="3.8" fill="#c53030" />
+        <text x="78" y="248" font-size="12.5" font-weight="700" fill="#c53030">A'</text>
+        <text x="234" y="248" font-size="12.5" font-weight="700" fill="#c53030">B'</text>
+        <text x="163" y="226" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c53030">l' = l cos θ</text>
+        <text x="168" y="282" font-size="11.5" text-anchor="middle" fill="#4b5563">직각삼각형 △ABC에서 AC = A'B' = AB cos θ</text>
+
+        <!-- RIGHT PANEL: Area Projection -->
+        <rect x="334" y="40" width="332" height="256" rx="6" fill="#fcfcfd" stroke="#e5e7eb" stroke-width="1.2" />
+        <text x="348" y="60" font-size="12.5" font-weight="700" fill="#1f2937">② 넓이의 정사영: S' = a · (b cos θ) = S cos θ</text>
+
+        <!-- Plane alpha -->
+        <polygon points="356,258 536,258 646,188 466,188" fill="rgba(43,108,176,0.06)" stroke="#2b6cb0" stroke-width="1.4" />
+        <text x="615" y="204" font-size="13.5" font-style="italic" font-weight="700" fill="#2b6cb0">α</text>
+
+        <!-- Plane beta (tilted) -->
+        <polygon points="356,258 471,148 581,78 466,188" fill="rgba(47,133,90,0.06)" stroke="#2f855a" stroke-width="1.4" />
+        <text x="556" y="102" font-size="13.5" font-style="italic" font-weight="700" fill="#2f855a">β</text>
+
+        <!-- Intersection line l -->
+        <line x1="356" y1="258" x2="466" y2="188" stroke="#1f2937" stroke-width="2.2" />
+        <text x="346" y="272" font-size="12" font-style="italic" font-weight="700" fill="#1f2937">l</text>
+
+        <!-- Projected rectangle S' on alpha: P1(378,244), P2(444,202), P3'(527,202), P4'(461,244) -->
+        <polygon points="378,244 444,202 527,202 461,244" fill="rgba(197,48,48,0.16)" stroke="#c53030" stroke-width="2.2" />
+
+        <!-- Vertical light rays from P4(461,165) -> P4'(461,244) and P3(527,123) -> P3'(527,202) -->
+        <line x1="461" y1="165" x2="461" y2="244" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4,3" />
+        <line x1="527" y1="123" x2="527" y2="202" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4,3" />
+        <!-- Light ray arrow heads -->
+        <polygon points="461,208 457,200 465,200" fill="#6b7280" />
+        <polygon points="527,168 523,160 531,160" fill="#6b7280" />
+
+        <!-- Original rectangle S on beta: P1(378,244), P2(444,202), P3(527,123), P4(461,165) -->
+        <polygon points="378,244 444,202 527,123 461,165" fill="rgba(43,108,176,0.16)" stroke="#2b6cb0" stroke-width="2.2" />
+
+        <!-- Shared edge length a (unchanged!) in bold emerald -->
+        <line x1="378" y1="244" x2="444" y2="202" stroke="#2f855a" stroke-width="3.2" />
+
+        <!-- Angle theta at P1 -->
+        <path d="M 412 244 A 34 34 0 0 0 403 220" fill="rgba(197,48,48,0.15)" stroke="#c53030" stroke-width="1.8" />
+        <text x="415" y="236" font-size="12.5" font-style="italic" font-weight="700" fill="#c53030">θ</text>
+
+        <!-- Labels on S and S' -->
+        <text x="454" y="180" font-size="13" font-weight="700" fill="#1e4e8c">S = ab</text>
+        <text x="470" y="232" font-size="12" font-weight="700" fill="#c53030">S' = S cos θ</text>
+        <text x="394" y="218" font-size="12" font-weight="700" fill="#2f855a">a (불변)</text>
+        <text x="498" y="140" font-size="12" font-weight="700" fill="#2b6cb0">b</text>
+        <text x="488" y="258" font-size="11.5" font-weight="700" fill="#c53030">b cos θ (축소)</text>
+        <text x="500" y="282" font-size="11.5" text-anchor="middle" fill="#4b5563">교선 평행 방향(a)은 그대로, 수직 방향(b)만 cos θ배!</text>
+      </svg>
+      <div class="caption">정사영의 길이와 넓이 투영 원리. 넓이는 교선에 평행한 길이 a가 불변이고 수직인 길이 b만 b cos θ로 줄어들어 S' = S cos θ가 성립한다.</div>
+    </div>
+
+    <div class="proof-box">
+      <strong>엄밀 증명 · 정사영의 넓이 \(S' = S\cos\theta\) (직사각형 → 삼각형 → 일반 도형 3단계 확장)</strong>
+      <p>두 평면 \(\alpha, \beta\)의 교선을 \(l\), 이루는 각의 크기를 \(\theta\) (\(0^\circ \le \theta \le 90^\circ\))라 하자.</p>
+      <ol>
+        <li><strong>1단계 (한 변이 교선 \(l\)에 평행한 직사각형)</strong>:
+          교선 \(l\)에 평행한 변의 길이를 \(a\), 수직인 변의 길이를 \(b\)라 하면 원래 넓이는 \(S = ab\)이다.
+          정사영을 내리면 교선 \(l\)에 평행한 변은 평면 \(\alpha\)와도 평행하므로 길이가 \(a' = a\cos 0^\circ = a\)로 보존되고,
+          교선 \(l\)에 수직인 변은 평면 \(\alpha\)와 이루는 각이 \(\theta\)이므로 길이가 \(b' = b\cos\theta\)가 된다.
+          또 정사영된 두 변은 여전히 수직이므로(삼수선의 정리!) 정사영도 직사각형이며 넓이는
+          $$ S' = a \cdot (b\cos\theta) = (ab)\cos\theta = S\cos\theta $$
+        </li>
+        <li><strong>2단계 (임의의 삼각형 \(\triangle ABC\))</strong>:
+          <ul>
+            <li><em>(i) 한 변 \(BC\)가 교선 \(l\)과 평행할 때</em>: 꼭짓점 \(A\)에서 변 \(BC\)에 내린 수선의 발을 \(H\)라 하면, \(\overline{BC}\)는 교선과 평행하므로 정사영 길이 \(\overline{B'C'} = \overline{BC}\) (불변), 높이 \(\overline{AH}\)는 교선과 수직이므로 정사영 길이 \(\overline{A'H'} = \overline{AH}\cos\theta\)이며 삼수선의 정리에 의해 \(\overline{A'H'} \perp \overline{B'C'}\)이다. 따라서
+              $$ \triangle A'B'C' = \frac{1}{2}\,\overline{B'C'}\cdot\overline{A'H'} = \frac{1}{2}\,\overline{BC}\cdot(\overline{AH}\cos\theta) = (\triangle ABC)\cos\theta $$
+            </li>
+            <li><em>(ii) 어느 변도 교선 \(l\)과 평행하지 않을 때</em>: 세 꼭짓점 중 중간 높이에 있는 꼭짓점(예: \(B\))을 지나고 교선 \(l\)에 평행한 직선을 그어 대변 \(AC\)와의 교점을 \(D\)라 하자. 그러면 \(\triangle ABC\)는 한 변 \(BD\)가 교선과 평행한 두 삼각형 \(\triangle ABD\)와 \(\triangle CBD\)의 합으로 분할된다! 따라서
+              $$ S' = S_1' + S_2' = S_1\cos\theta + S_2\cos\theta = (S_1 + S_2)\cos\theta = S\cos\theta $$
+            </li>
+          </ul>
+        </li>
+        <li><strong>3단계 (일반 다각형 및 곡선 도형)</strong>:
+          모든 \(n\)각형은 유한 개의 삼각형으로 분할되므로 \(S' = \sum S_k' = \sum S_k\cos\theta = S\cos\theta\)가 성립한다.
+          원이나 타원 같은 곡선으로 둘러싸인 도형도 내접·외접하는 다각형의 극한으로 근사하면 동일하게 <strong>\(S' = S\cos\theta\)</strong>가 성립한다! <em>(특히 반지름 \(r\)인 원의 정사영은 장반경 \(r\), 단반경 \(r\cos\theta\)인 <strong>타원</strong>이 되며 넓이는 \(\pi r^2\cos\theta\)!)</em> \(\blacksquare\)</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>수능·내신 최고 함정 타파! · 정방향 \(S' = S\cos\theta\) vs 역방향 \(S = \dfrac{S'}{\cos\theta}\)</strong>
+      <p>
+        \(0^\circ \le \theta \le 90^\circ\)에서 항상 \(0 \le \cos\theta \le 1\)이므로, <strong>정사영의 넓이 \(S'\)은 언제나 원래 도형의 넓이 \(S\)보다 작거나 같습니다 (\(S' \le S\))!</strong>
+      </p>
+      <ul>
+        <li><strong>절대 판별 법칙</strong>: 두 도형 중 어느 쪽이 \(S\)이고 어느 쪽이 \(S'\)인지 헷갈릴 때는 <strong>"빛(투영선)이 어느 평면에 수직으로 꽂히는가?"</strong>를 찾으세요! <strong>빛(수선)과 수직인 평면 위에 놓인 도형이 무조건 정사영(\(S'\), 작은 쪽)</strong>입니다!</li>
+        <li><strong>대표 함정 ① (원기둥의 비스듬한 단면)</strong>: 원기둥의 옆면 모선은 <strong>밑면(원)에 수직</strong>입니다. 따라서 비스듬히 자른 단면(타원, \(S\))을 밑면으로 수직 투영하면 밑면 원(\(S'\))이 됩니다! 즉 \(S' = S\cos\theta \implies \mathbf{S = \dfrac{S'}{\cos\theta}}\) (타원은 항상 밑면 원보다 넓다!).</li>
+        <li><strong>대표 함정 ② (태양광선이 비스듬히 비출 때의 바닥 그림자)</strong>: 햇빛이 지면과 수직이 아니라 \(\alpha\) 각도로 비스듬히 들어오면 바닥 그림자는 '정사영'이 아닙니다! 이때는 <strong>햇빛에 수직인 가상의 스크린(단면 \(S_0\))</strong>을 중간에 세워, 물체(\(S\))와 바닥 그림자(\(S_{\text{그림자}}\))를 <strong>모두 그 스크린 위로 정사영</strong>하여 \(S\cos\theta_1 = S_0 = S_{\text{그림자}}\cos\theta_2\)로 연결하면 어떤 비스듬한 그림자 문제도 100% 풀립니다!</li>
+      </ul>
+    </div>
+
+    <h2>정사면체와 정팔면체의 이면각·높이·부피 완전 정복</h2>
+    <p>
+      입체 기하 문제의 단골 주연인 <strong>정사면체</strong>와 <strong>정팔면체</strong>는 대칭성이 완벽해 정사영과 삼수선의 정리의 위력을 가장 극적으로 보여 줍니다.
+      특히 정사면체의 이웃한 두 면이 이루는 이면각 \(\theta\)에 대해 <strong>\(\cos\theta = \dfrac{1}{3}\)</strong>은 정사영 넓이 공식 한 줄로 놀랍도록 우아하게 증명됩니다!
+    </p>
+
+    <div class="proof-box">
+      <strong>초고속 우아한 증명 · 정사면체 이면각 \(\cos\theta = \dfrac{1}{3}\)과 높이·부피</strong>
+      <p>한 모서리의 길이가 \(a\)인 정사면체 \(A\text{-}BCD\)에서 4개의 면은 모두 넓이가 \(S = \frac{\sqrt{3}}{4}a^2\)인 합동인 정삼각형이다.</p>
+      <ol>
+        <li><strong>정사영 1초 증명 (\(\cos\theta = \frac{1}{3}\))</strong>:
+          꼭짓점 \(A\)에서 밑면 \(\triangle BCD\)에 내린 수선의 발을 \(G\)라 하면 대칭성에 의해 \(G\)는 \(\triangle BCD\)의 무게중심(외심·내심)이다.
+          이때 세 옆면 \(\triangle ABC, \triangle ACD, \triangle ADB\)의 밑면 위로의 정사영은 각각 \(\triangle GBC, \triangle GCD, \triangle GDB\)이며, 이 세 조각은 겹치지 않고 밑면 \(\triangle BCD\)를 빈틈없이 채운다!
+          세 옆면이 밑면과 이루는 이면각 \(\theta\)는 대칭성에 의해 모두 같으므로:
+          $$ S\cos\theta + S\cos\theta + S\cos\theta = S \implies 3\cos\theta = 1 \implies \mathbf{\cos\theta = \frac{1}{3}} $$
+          <em>(검산: 변 \(BC\)의 중점 \(M\)에 대해 \(\overline{AM} = \overline{DM} = \frac{\sqrt{3}}{2}a\), 무게중심 \(G\)는 \(DM\)을 \(2:1\) 내분하므로 \(\overline{GM} = \frac{1}{3}\overline{DM} = \frac{\sqrt{3}}{6}a\) → 직각삼각형 \(\triangle AGM\)에서 \(\cos\theta = \frac{\overline{GM}}{\overline{AM}} = \frac{1}{3}\) 완벽 일치!)</em>
+        </li>
+        <li><strong>높이 \(h\)와 부피 \(V\)</strong>:
+          \(\sin\theta = \sqrt{1 - \left(\frac{1}{3}\right)^2} = \frac{2\sqrt{2}}{3}\)이므로 높이 \(h = \overline{AG} = \overline{AM}\sin\theta = \frac{\sqrt{3}}{2}a \cdot \frac{2\sqrt{2}}{3} = \mathbf{\dfrac{\sqrt{6}}{3}a}\).
+          따라서 부피는 \(V = \frac{1}{3} \cdot S \cdot h = \frac{1}{3} \cdot \frac{\sqrt{3}}{4}a^2 \cdot \frac{\sqrt{6}}{3}a = \mathbf{\dfrac{\sqrt{2}}{12}a^3}\). \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>한 모서리 길이가 \(a\)인 정사면체 vs 정팔면체 핵심 수치 완전 비교표</caption>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>정사면체 (면 4, 꼭짓점 4, 모서리 6)</th>
+          <th>정팔면체 (면 8, 꼭짓점 6, 모서리 12)</th>
+          <th>기하적 포인트 및 관계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>이웃한 두 면의 이면각 \(\theta\)</strong></td>
+          <td><strong>\(\cos\theta = \dfrac{1}{3}\)</strong> (예각, 약 \(70.5^\circ\))</td>
+          <td><strong>\(\cos\theta = -\dfrac{1}{3}\)</strong> (둔각, 약 \(109.5^\circ\))</td>
+          <td>두 이면각의 합은 정확히 <strong>\(180^\circ\) (보각)</strong>! (평면으로 따지면 예각 \(\cos\theta' = \frac{1}{3}\))</td>
+        </tr>
+        <tr>
+          <td><strong>높이 (꼭짓점 간 거리)</strong></td>
+          <td>\(h = \dfrac{\sqrt{6}}{3}a\)</td>
+          <td>전체 높이 \(H = \sqrt{2}a\)<br>(반높이 \(\frac{\sqrt{2}}{2}a\)인 정사각뿔 2개)</td>
+          <td>정팔면체의 중앙 단면은 한 변 \(a\)인 정사각형 3개가 서로 직교!</td>
+        </tr>
+        <tr>
+          <td><strong>부피 \(V\)</strong></td>
+          <td>\(V = \dfrac{\sqrt{2}}{12}a^3\)</td>
+          <td>\(V = \dfrac{\sqrt{2}}{3}a^3\)</td>
+          <td>한 모서리 길이가 같을 때 정팔면체 부피 = <strong>정사면체 부피의 정확히 4배!</strong></td>
+        </tr>
+        <tr>
+          <td><strong>꼬인 모서리 관계</strong></td>
+          <td>마주 보는 두 모서리는 <strong>항상 수직</strong> (예: \(\overline{AB} \perp \overline{CD}\))</td>
+          <td>마주 보는 면은 <strong>서로 평행</strong>, 마주 보는 모서리도 평행</td>
+          <td>정사면체는 한 모서리 중점을 지나는 대칭면이 대변과 수직!</td>
+        </tr>
+        <tr>
+          <td><strong>모서리와 밑면(중앙면) 각 \(\phi\)</strong></td>
+          <td>\(\cos\phi = \dfrac{\sqrt{3}}{3}\)</td>
+          <td>\(\phi = 45^\circ\) (\(\cos\phi = \dfrac{\sqrt{2}}{2}\))</td>
+          <td>정팔면체는 정사각형 대각선(\(\sqrt{2}a\))과 반높이(\(\frac{\sqrt{2}}{2}a\))가 같아 직각이등변!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 2-2 · 역방향 정사영 함정 돌파 — 원기둥의 비스듬한 단면(타원)의 넓이</strong>
+      <p>밑면의 반지름의 길이가 \(4\)인 원기둥을 밑면과 \(60^\circ\)의 각을 이루는 평면으로 자를 때 생기는 단면(타원)의 넓이 \(S\)를 구하시오.</p>
+      <ol>
+        <li><strong>투영 방향(어느 쪽이 \(S'\)인지) 판별</strong>: 원기둥의 모선은 밑면(원)에 수직이다. 따라서 비스듬한 단면(타원, 넓이 \(S\))의 밑면 위로의 정사영이 바로 밑면 원(넓이 \(S'\))이다!</li>
+        <li><strong>정사영 넓이 \(S'\) 계산</strong>: \(S' = \pi \times 4^2 = 16\pi\).</li>
+        <li><strong>역방향 공식 적용</strong>:
+          $$ S' = S \cos 60^\circ \implies 16\pi = S \cdot \frac{1}{2} \implies S = \mathbf{32\pi} $$
+          <em>(오답 경보: \(16\pi \cos 60^\circ = 8\pi\)로 계산하면 비스듬히 자른 단면이 밑면 원보다 작아지는 물리적 모순이 발생한다! 항상 \(S \ge S'\)를 검산하라!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 2-3 · 교선 없이 이면각 3줄 정복 — 정사영 넓이를 이용한 \(\cos\theta\) 역산</strong>
+      <p>한 모서리의 길이가 \(4\)인 정육면체 \(\text{ABCD-EFGH}\)에서 평면 \(AFC\)와 밑면 \(EFGH\)가 이루는 예각의 크기를 \(\theta\)라 할 때, \(\cos\theta\)의 값을 구하시오.</p>
+      <ol>
+        <li><strong>원래 도형 \(\triangle AFC\)의 넓이 \(S\)</strong>: 세 변 \(\overline{AF}, \overline{FC}, \overline{CA}\)는 모두 한 변 \(4\)인 정사각형의 대각선이므로 길이가 \(4\sqrt{2}\)인 정삼각형이다.
+          $$ S = \frac{\sqrt{3}}{4}(4\sqrt{2})^2 = \frac{\sqrt{3}}{4} \times 32 = 8\sqrt{3} $$
+        </li>
+        <li><strong>밑면 \(EFGH\) 위로의 정사영 넓이 \(S'\)</strong>: 세 꼭짓점 \(A, F, C\)를 밑면 \(EFGH\)에 수직으로 내리면 각각 \(E, F, G\)에 떨어진다.
+          따라서 정사영은 직각이등변삼각형 \(\triangle EFG\)이고 넓이는:
+          $$ S' = \frac{1}{2} \times 4 \times 4 = 8 $$
+        </li>
+        <li><strong>정사영 넓이 공식으로 \(\cos\theta\) 역산</strong>:
+          $$ S' = S \cos\theta \implies \cos\theta = \frac{S'}{S} = \frac{8}{8\sqrt{3}} = \frac{1}{\sqrt{3}} = \mathbf{\frac{\sqrt{3}}{3}} $$
+          <em>(교선을 직접 찾아 수선을 긋는 번거로운 과정 없이, 꼭짓점 3개만 바닥에 떨구어 3줄 만에 이면각을 구해 냈다!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 이면각 정의, 정사영 역방향 함정, 정다면체 대칭성 지도</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "원기둥 모양의 소시지를 칼로 비스듬히 어슷썰기하면 잘린 단면이 원래 동그란 단면보다 넓어질까요, 좁아질까요? 그런데 왜 학생 절반은 \(S = \pi r^2 \cos\theta\)를 곱해서 오히려 좁게 계산할까요?", "평면 \(AFC\)와 바닥면 \(EFGH\)의 교선을 눈으로 찾기 어려울 때, 교선조차 그리지 않고 두 평면이 이루는 각을 구하는 비법이 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>이면각을 교선과 수직이 아닌 두 모서리의 끼인각으로 오답</strong>: 정사면체에서 두 모서리 \(AB, AC\)의 끼인각(\(60^\circ\))을 두 면의 이면각으로 착각하는 학생이 매우 많습니다. "모서리끼리의 각은 \(60^\circ\)이지만, 교선 \(BC\)의 중점 \(M\)에 수선을 그어 만든 이면각은 \(\cos\theta = \frac{1}{3} \approx 70.5^\circ\)로 다르다!"를 종이접기 정사면체 모형으로 직접 대비시켜 주세요. ② <strong>정사영 공식에서 \(\cos\theta\)를 곱할지 나눌지 매번 혼동</strong>: 칠판 맨 위에 <strong>"그림자(\(S'\)) \(\le\) 원본(\(S\))! 빛(수선)을 정면으로 맞는 평면이 언제나 작은 쪽(\(S'\))!"</strong>이라는 황금 구호를 적어 두고, 모든 정사영 문제 풀기 전에 누가 큰 쪽(\(S\))이고 누가 작은 쪽(\(S'\))인지 부등호부터 적게 하세요. ③ <strong>비스듬한 햇빛 그림자에 무작정 \(S'=S\cos\theta\) 적용</strong>: "정사영은 반드시 빛이 바닥과 \(90^\circ\)일 때만!"임을 강조하고, 비스듬한 빛 문제는 '빛에 수직인 중간 스크린' 2단 정사영 도식으로 해결하게 합니다.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 정사영 넓이 증명은 <strong>'지갑(직사각형 카드)을 천장 형광등 아래서 기울여 바닥 그림자 관찰하기'</strong>로 시작하면 가로(\(a\))는 안 변하고 세로(\(b\))만 줄어듦이 10초 만에 직관화됩니다. 판서는 <code>[직사각형 ab cosθ] → [삼각형 분할] → [다각형·원(타원)]</code>의 3단계 확장 구조를 도식화한 뒤, 마지막에 정사면체 \(\cos\theta = \frac{1}{3}\)을 1줄 정사영으로 증명해 주면 수업의 클라이맥스가 완성됩니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 중3 '삼각비'가 3차원 입체로 꽃피우는 절정입니다. 후속으로 3단원 '벡터'에서 두 평면의 법선벡터 \(\vec{n}_1, \vec{n}_2\)의 내적 \(\cos\theta = \frac{|\vec{n}_1 \cdot \vec{n}_2|}{|\vec{n}_1||\vec{n}_2|}\)으로 이면각을 구할 때, 지금 배운 '정사영으로 이면각 구하기'와 두 해법을 비교·대조하면 기하와 대수의 통합적 시야가 트입니다.</li>
+        <li><strong>수업·평가 주의점</strong>: 성취기준 <var>12기하02-03</var>은 도형과 정사영의 관계 '탐구'를 강조합니다. 지오지브라(GeoGebra 3D)나 알지오매스(AlgeoMath) 3D에서 평면의 기울기 \(\theta\) 슬라이더를 움직이며 정삼각형·원의 정사영 넓이 비 \(S'/S\)가 실시간으로 \(\cos\theta\)와 일치함을 확인하는 탐구 수업을 추천하며, 평가에서는 대표 예제 2-2(역방향)와 2-3(교선 없는 이면각)을 짝지어 출제해 개념 이해도를 정확히 진단하세요.</li>
+      </ul>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3단원: 공간좌표와 구의 방정식 -->
+    <!-- ===================================================================== -->
+    <h1>공간좌표와 구의 방정식</h1>
+
+    <div class="simple-box">
+      <span class="prereq-title">선수 단원 복습 및 성취기준 · <var>12기하02-04</var> <var>12기하02-05</var></span>
+      <ul>
+        <li><strong>고1 공통수학2 평면좌표</strong>: 두 점 사이의 거리 \(\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\), 선분의 <strong>내분점</strong>과 중점·삼각형 무게중심.</li>
+        <li><strong>고1 공통수학2 원의 방정식</strong>: 표준형 \((x-a)^2+(y-b)^2=r^2\), 일반형의 완전제곱식 변환, 좌표축에 접하는 원, 두 원의 위치 관계.</li>
+        <li><strong>고1 공통수학2 도형의 이동</strong>: \(x\)축·\(y\)축·원점 대칭이동 부호 규칙과 대칭이동을 활용한 꺾인 선분 최단거리(\(\overline{AP}+\overline{PB}\)).</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <strong>2022 개정 교육과정 핵심 변경 안내 · 공간좌표에서 '선분의 외분점' 삭제!</strong>
+      <p>
+        2015 개정 교육과정까지 다루었던 <strong>선분의 외분점 공식은 2022 개정 교육과정(공통수학2 및 기하)에서 완전히 삭제</strong>되었습니다!
+        따라서 <var>12기하02-04</var>에서는 <strong>두 점 사이의 거리와 선분의 내분점(중점·삼각형 무게중심 포함)</strong>만 공식화하여 학습·평가합니다.
+        <em>(※ 예전 기출문제에서 외분점 표현이 등장하더라도 새 공식을 암기할 필요 없이, 선분 위의 세 점의 위치 관계를 그려 '어느 점이 나머지 두 점의 내분점인지'로 바꾸어 풀면 됩니다.)</em>
+      </p>
+    </div>
+
+    <h2>오른손 좌표계 \((x, y, z)\)와 수선의 발·대칭이동</h2>
+    <p>
+      데카르트가 평면 위의 모든 점에 순서쌍 \((x, y)\)를 부여해 기하를 대수로 바꾸었듯, 공간의 한 점 \(O\)에서 서로 수직으로 만나는 세 수직선(\(x\)축, \(y\)축, \(z\)축)을 세우면 공간의 모든 점에 순서삼쌍 <strong>\((x, y, z)\)</strong>를 1:1로 대응시킬 수 있습니다.
+      이때 세 축의 양의 방향은 전 세계 수학·물리·3D 그래픽스 표준인 <strong>오른손 좌표계(Right-handed Coordinate System)</strong>를 따릅니다:
+      <strong>오른손의 네 손가락을 \(+x\)축에서 \(+y\)축 방향으로 감아 쥘 때, 엄지손가락이 가리키는 방향이 \(+z\)축</strong>입니다!
+    </p>
+    <p>
+      세 좌표축 중 두 축으로 결정되는 세 평면을 각각 <strong>\(xy\)평면(\(z=0\))</strong>, <strong>\(yz\)평면(\(x=0\))</strong>, <strong>\(zx\)평면(\(y=0\))</strong>이라 하며, 이 세 좌표평면은 공간 전체를 8개의 <strong>팔분공간(Octant)</strong>으로 나눕니다.
+    </p>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 340" width="680" height="340" style="max-width:100%; height:auto;" role="img" aria-label="오른손 좌표계 (x, y, z)에서 점 P(a, b, c)의 수선의 발과 xy평면 대칭이동">
+        <rect x="0" y="0" width="680" height="340" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="700" fill="#1f2937">오른손 좌표계 (x, y, z) · 점 P(a, b, c)의 수선의 발과 xy평면 대칭이동</text>
+
+        <!-- Axes from Origin O(205, 185) -->
+        <!-- Negative z dashed -->
+        <line x1="205" y1="185" x2="205" y2="318" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,4" />
+        <!-- +z axis -->
+        <line x1="205" y1="185" x2="205" y2="48" stroke="#1f2937" stroke-width="2.2" />
+        <polygon points="205,42 200,52 210,52" fill="#1f2937" />
+        <text x="213" y="54" font-size="14" font-style="italic" font-weight="700" fill="#1f2937">z</text>
+
+        <!-- +y axis -->
+        <line x1="205" y1="185" x2="395" y2="185" stroke="#1f2937" stroke-width="2.2" />
+        <polygon points="402,185 392,180 392,190" fill="#1f2937" />
+        <text x="394" y="176" font-size="14" font-style="italic" font-weight="700" fill="#1f2937">y</text>
+
+        <!-- +x axis (down-left) -->
+        <line x1="205" y1="185" x2="97" y2="265" stroke="#1f2937" stroke-width="2.2" />
+        <polygon points="91,269 102,267 96,259" fill="#1f2937" />
+        <text x="82" y="276" font-size="14" font-style="italic" font-weight="700" fill="#1f2937">x</text>
+
+        <!-- Rectangular box frame for P(a,b,c) -->
+        <!-- A(151,225), B(320,185), C(205,109), H(266,225), P(266,149), Q(320,109), R(151,149) -->
+        <!-- Soft fill for xy-plane base O-A-H-B -->
+        <polygon points="205,185 151,225 266,225 320,185" fill="rgba(47,133,90,0.08)" />
+
+        <!-- Dashed box edges -->
+        <g stroke="#6b7280" stroke-width="1.4" stroke-dasharray="4,3">
+          <line x1="151" y1="225" x2="266" y2="225" /> <!-- A-H -->
+          <line x1="320" y1="185" x2="266" y2="225" /> <!-- B-H -->
+          <line x1="151" y1="225" x2="151" y2="149" /> <!-- A-R -->
+          <line x1="320" y1="185" x2="320" y2="109" /> <!-- B-Q -->
+          <line x1="205" y1="109" x2="151" y2="149" /> <!-- C-R -->
+          <line x1="205" y1="109" x2="320" y2="109" /> <!-- C-Q -->
+          <line x1="151" y1="149" x2="266" y2="149" /> <!-- R-P -->
+          <line x1="320" y1="109" x2="266" y2="149" /> <!-- Q-P -->
+        </g>
+
+        <!-- Distance OP -->
+        <line x1="205" y1="185" x2="266" y2="149" stroke="#6b46c1" stroke-width="2.0" stroke-dasharray="3,2" />
+
+        <!-- Foot drop P -> H (emerald) -->
+        <line x1="266" y1="149" x2="266" y2="225" stroke="#2f855a" stroke-width="2.6" />
+        <!-- Right angle at H -->
+        <polyline points="266,214 255,214 255,225" fill="none" stroke="#2f855a" stroke-width="1.5" />
+
+        <!-- Reflection extension H -> P'(a, b, -c) (crimson) -->
+        <line x1="266" y1="225" x2="266" y2="301" stroke="#c53030" stroke-width="2.4" stroke-dasharray="5,3" />
+        <!-- Equal length tick marks on PH and HP' -->
+        <line x1="261" y1="187" x2="271" y2="187" stroke="#2f855a" stroke-width="2" />
+        <line x1="261" y1="263" x2="271" y2="263" stroke="#c53030" stroke-width="2" />
+
+        <!-- Points -->
+        <circle cx="205" cy="185" r="3.4" fill="#1f2937" />
+        <circle cx="151" cy="225" r="3.6" fill="#b7791f" />
+        <circle cx="320" cy="185" r="3.4" fill="#1f2937" />
+        <circle cx="205" cy="109" r="3.4" fill="#1f2937" />
+        <circle cx="266" cy="225" r="4.2" fill="#2f855a" />
+        <circle cx="266" cy="149" r="4.8" fill="#2b6cb0" />
+        <circle cx="266" cy="301" r="4.4" fill="#c53030" />
+
+        <!-- Point labels -->
+        <text x="190" y="183" font-size="12.5" font-weight="700" fill="#1f2937">O</text>
+        <text x="144" y="246" font-size="11.5" font-weight="700" fill="#b7791f">A(a, 0, 0)</text>
+        <text x="326" y="201" font-size="11.5" fill="#1f2937">b</text>
+        <text x="191" y="113" font-size="11.5" fill="#1f2937">c</text>
+        <text x="276" y="148" font-size="13" font-weight="700" fill="#2b6cb0">P(a, b, c)</text>
+        <text x="276" y="232" font-size="12" font-weight="700" fill="#2f855a">H(a, b, 0)</text>
+        <text x="276" y="305" font-size="12.5" font-weight="700" fill="#c53030">P'(a, b, -c)</text>
+        <text x="274" y="191" font-size="11" fill="#2f855a">|c|</text>
+        <text x="274" y="267" font-size="11" fill="#c53030">|c|</text>
+        <text x="180" y="325" font-size="11" fill="#4b5563">xy평면(z=0) 대칭: z 부호만 반전!</text>
+
+        <!-- Right side: Right-hand rule + Quick rules card -->
+        <rect x="424" y="46" width="240" height="272" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2" />
+        <text x="438" y="70" font-size="12.5" font-weight="700" fill="#1f2937">오른손 좌표계 판별법</text>
+
+        <!-- Curved arrow showing +x -> +y -> +z -->
+        <path d="M 455 112 A 26 14 0 0 0 502 112" fill="none" stroke="#2b6cb0" stroke-width="2" />
+        <polygon points="505,109 496,110 501,117" fill="#2b6cb0" />
+        <line x1="478" y1="118" x2="478" y2="86" stroke="#c53030" stroke-width="2.2" />
+        <polygon points="478,80 474,89 482,89" fill="#c53030" />
+        <text x="442" y="130" font-size="11" font-weight="700" fill="#2b6cb0">+x</text>
+        <text x="496" y="130" font-size="11" font-weight="700" fill="#2b6cb0">+y</text>
+        <text x="485" y="90" font-size="11.5" font-weight="700" fill="#c53030">+z (엄지)</text>
+
+        <text x="532" y="98" font-size="11.2" fill="#1f2937">네 손가락을</text>
+        <text x="532" y="114" font-size="11.2" font-weight="700" fill="#2b6cb0">+x → +y</text>
+        <text x="532" y="130" font-size="11.2" fill="#1f2937">감으면 엄지 +z!</text>
+
+        <line x1="438" y1="146" x2="650" y2="146" stroke="#d1d5db" stroke-width="1" />
+        <text x="438" y="168" font-size="12.5" font-weight="700" fill="#1f2937">좌표 암기 황금 법칙</text>
+
+        <text x="438" y="192" font-size="11.5" font-weight="700" fill="#2f855a">① 수선의 발 (정사영)</text>
+        <text x="448" y="210" font-size="11.2" fill="#1f2937">대상에 <tspan font-weight="700">없는 문자만 0</tspan>으로!</text>
+        <text x="448" y="226" font-size="10.8" fill="#4b5563">예: xy평면 → (a, b, 0) / x축 → (a, 0, 0)</text>
+
+        <text x="438" y="252" font-size="11.5" font-weight="700" fill="#c53030">② 대칭이동</text>
+        <text x="448" y="270" font-size="11.2" fill="#1f2937">대상에 <tspan font-weight="700">없는 문자만 부호(-)</tspan>!</text>
+        <text x="448" y="286" font-size="10.8" fill="#4b5563">예: xy평면 → (a, b, -c)</text>
+        <text x="448" y="302" font-size="10.8" fill="#4b5563">예: x축 → (a, -b, -c)</text>
+      </svg>
+      <div class="caption">오른손 좌표계에서 점 P(a, b, c)의 직육면체 투영 구조. '대상에 없는 문자'를 0으로 바꾸면 수선의 발, 부호를 뒤집으면 대칭이동이다.</div>
+    </div>
+
+    <table class="striped all-td-left">
+      <caption>점 \(P(a, b, c)\)의 수선의 발 · 대칭이동 · 최단거리 완벽 부호표</caption>
+      <thead>
+        <tr>
+          <th>기준 대상</th>
+          <th>수선의 발 (정사영)</th>
+          <th>대칭이동한 점</th>
+          <th>점 \(P\)에서 대상까지의 거리</th>
+          <th>암기 핵심 (없는 문자 규칙!)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>\(xy\)평면 (\(z=0\))</strong></td>
+          <td>\((a,\; b,\; \mathbf{0})\)</td>
+          <td>\((a,\; b,\; \mathbf{-c})\)</td>
+          <td>\(|c|\)</td>
+          <td>없는 문자 \(z\)만 \(0\) 또는 \(-c\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(yz\)평면 (\(x=0\))</strong></td>
+          <td>\((\mathbf{0},\; b,\; c)\)</td>
+          <td>\((\mathbf{-a},\; b,\; c)\)</td>
+          <td>\(|a|\)</td>
+          <td>없는 문자 \(x\)만 \(0\) 또는 \(-a\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(zx\)평면 (\(y=0\))</strong></td>
+          <td>\((a,\; \mathbf{0},\; c)\)</td>
+          <td>\((a,\; \mathbf{-b},\; c)\)</td>
+          <td>\(|b|\)</td>
+          <td>없는 문자 \(y\)만 \(0\) 또는 \(-b\)</td>
+        </tr>
+        <tr>
+          <td><strong>\(x\)축 (\(y=0, z=0\))</strong></td>
+          <td>\((a,\; \mathbf{0},\; \mathbf{0})\)</td>
+          <td>\((a,\; \mathbf{-b},\; \mathbf{-c})\)</td>
+          <td><strong>\(\sqrt{b^2 + c^2}\)</strong></td>
+          <td>없는 두 문자 \(y, z\)를 \(0\) 또는 부호 반전!</td>
+        </tr>
+        <tr>
+          <td><strong>\(y\)축 (\(z=0, x=0\))</strong></td>
+          <td>\((\mathbf{0},\; b,\; \mathbf{0})\)</td>
+          <td>\((\mathbf{-a},\; b,\; \mathbf{-c})\)</td>
+          <td><strong>\(\sqrt{a^2 + c^2}\)</strong></td>
+          <td>없는 두 문자 \(x, z\)를 \(0\) 또는 부호 반전!</td>
+        </tr>
+        <tr>
+          <td><strong>\(z\)축 (\(x=0, y=0\))</strong></td>
+          <td>\((\mathbf{0},\; \mathbf{0},\; c)\)</td>
+          <td>\((\mathbf{-a},\; \mathbf{-b},\; c)\)</td>
+          <td><strong>\(\sqrt{a^2 + b^2}\)</strong></td>
+          <td>없는 두 문자 \(x, y\)를 \(0\) 또는 부호 반전!</td>
+        </tr>
+        <tr>
+          <td><strong>원점 \(O(0,0,0)\)</strong></td>
+          <td>\((0,\; 0,\; 0)\)</td>
+          <td>\((\mathbf{-a},\; \mathbf{-b},\; \mathbf{-c})\)</td>
+          <td>\(\sqrt{a^2 + b^2 + c^2}\)</td>
+          <td>세 문자 \(x, y, z\) 모두 부호 반전!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>두 점 사이의 거리와 선분의 내분점·중점·무게중심</h2>
+    <p>
+      좌표공간의 두 점 \(A(x_1, y_1, z_1)\), \(B(x_2, y_2, z_2)\) 사이의 거리는 두 점을 마주 보는 꼭짓점으로 하는 직육면체의 대각선 길이와 같습니다.
+      따라서 피타고라스 정리를 바닥면과 수직 단면에 두 번 연달아 적용하면 평면 거리 공식에 \(z\)항 하나만 자연스럽게 추가됩니다.
+    </p>
+
+    <div class="formula-box">
+      <strong>두 점 사이의 거리 · 선분의 내분점 · 중점 · 삼각형 무게중심</strong>
+      <p>좌표공간의 두 점 \(A(x_1, y_1, z_1)\), \(B(x_2, y_2, z_2)\)와 세 점 \(A, B, C(x_3, y_3, z_3)\)에 대하여:</p>
+      <ul>
+        <li><strong>두 점 사이의 거리</strong>:
+          $$ \overline{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2} \qquad \left(\text{특히 } \overline{OA} = \sqrt{x_1^2 + y_1^2 + z_1^2}\right) $$
+        </li>
+        <li><strong>선분 \(AB\)를 \(m : n\) (\(m &gt; 0,\; n &gt; 0\))으로 내분하는 점 \(P\)</strong>:
+          $$ P\!\left(\frac{mx_2 + nx_1}{m + n},\; \frac{my_2 + ny_1}{m + n},\; \frac{mz_2 + nz_1}{m + n}\right) $$
+        </li>
+        <li><strong>선분 \(AB\)의 중점 \(M\)</strong> (\(m = n = 1\)):
+          $$ M\!\left(\frac{x_1 + x_2}{2},\; \frac{y_1 + y_2}{2},\; \frac{z_1 + z_2}{2}\right) $$
+        </li>
+        <li><strong>삼각형 \(ABC\)의 무게중심 \(G\)</strong>:
+          $$ G\!\left(\frac{x_1 + x_2 + x_3}{3},\; \frac{y_1 + y_2 + y_3}{3},\; \frac{z_1 + z_2 + z_3}{3}\right) $$
+          <em>(심화 참고: 사면체 \(ABCD\)의 무게중심은 네 꼭짓점 좌표의 평균 \(\left(\frac{\sum x_i}{4},\, \frac{\sum y_i}{4},\, \frac{\sum z_i}{4}\right)\)이다.)</em>
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 · 두 점 사이의 거리 및 내분점 공식 (\(x, y, z\) 성분별 독립 투영)</strong>
+      <ol>
+        <li><strong>거리 공식 유도</strong>: 두 점 \(A(x_1, y_1, z_1)\), \(B(x_2, y_2, z_2)\)의 \(xy\)평면 위로의 정사영을 각각 \(A'(x_1, y_1, 0)\), \(B'(x_2, y_2, 0)\)이라 하자.
+          점 \(A\)에서 직선 \(BB'\)에 내린 수선의 발을 \(C(x_2, y_2, z_1)\)라 하면 \(\overline{AC} = \overline{A'B'} = \sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)이고 \(\overline{BC} = |z_2 - z_1|\)이다.
+          직각삼각형 \(\triangle ACB\)에서 피타고라스 정리를 적용하면:
+          $$ \overline{AB}^2 = \overline{AC}^2 + \overline{BC}^2 = (x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2 $$
+        </li>
+        <li><strong>내분점 공식 유도</strong>: 선분 \(AB\)를 \(m:n\)으로 내분하는 점 \(P(x, y, z)\)를 세 좌표축 위로 정사영하면 평행선과 선분의 길이의 비 정리에 의해 <strong>\(x, y, z\) 각 좌표축 위의 정사영도 모두 정확히 \(m:n\)으로 내분</strong>된다!
+          따라서 수직선 내분점 공식에 의해 \(x = \frac{mx_2+nx_1}{m+n},\; y = \frac{my_2+ny_1}{m+n},\; z = \frac{mz_2+nz_1}{m+n}\)가 각 성분마다 독립적으로 성립한다.</li>
+        <li><strong>무게중심 유도</strong>: 변 \(BC\)의 중점 \(M\left(\frac{x_2+x_3}{2},\, \frac{y_2+y_3}{2},\, \frac{z_2+z_3}{2}\right)\)에 대하여 무게중심 \(G\)는 중선 \(AM\)을 \(2:1\)로 내분하는 점이므로, 내분점 공식에 \(m=2, n=1\)을 대입하면
+          $$ x_G = \frac{2 \cdot \frac{x_2+x_3}{2} + 1 \cdot x_1}{2 + 1} = \frac{x_1 + x_2 + x_3}{3} $$
+          \(y_G, z_G\)도 동일한 방식으로 유도된다. \(\blacksquare\)
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-1 · 대칭이동 최단거리와 좌표평면 위 내분점(2022 개정 준수)</strong>
+      <p>좌표공간의 두 점 \(A(1, 2, 3)\), \(B(5, -2, 1)\)과 \(xy\)평면 위를 움직이는 점 \(P\)에 대하여 \(\overline{AP} + \overline{PB}\)의 최솟값과 그때의 점 \(P\)의 좌표를 구하시오.</p>
+      <ol>
+        <li><strong>같은 쪽 확인</strong>: 점 \(A\)와 \(B\)의 \(z\)좌표가 각각 \(3 &gt; 0\), \(1 &gt; 0\)으로 부호가 같으므로 두 점은 \(xy\)평면의 같은 쪽(위쪽)에 있다.</li>
+        <li><strong>대칭이동</strong>: 점 \(B(5, -2, 1)\)을 \(xy\)평면에 대하여 대칭이동한 점을 \(B'\)이라 하면 \(z\)좌표만 부호가 바뀌어 \(B'(5, -2, -1)\)이다.</li>
+        <li><strong>최솟값 계산</strong>: \(xy\)평면 위의 모든 점 \(P\)에 대해 \(\overline{PB} = \overline{PB'}\)이므로 삼각부등식에 의해
+          $$ \overline{AP} + \overline{PB} = \overline{AP} + \overline{PB'} \ge \overline{AB'} = \sqrt{(5-1)^2 + (-2-2)^2 + (-1-3)^2} = \sqrt{16 + 16 + 16} = \mathbf{4\sqrt{3}} $$
+        </li>
+        <li><strong>최소가 되는 점 \(P\)의 좌표 (내분점 활용)</strong>: 등호는 점 \(P\)가 선분 \(AB'\)와 \(xy\)평면(\(z=0\))의 교점일 때 성립한다.
+          \(A\)에서 \(xy\)평면까지의 거리가 \(3\), \(B'\)에서 \(xy\)평면까지의 거리가 \(|-1| = 1\)이므로, 점 \(P\)는 선분 \(AB'\)를 <strong>\(3 : 1\)로 내분</strong>하는 점이다!
+          $$ P = \left(\frac{3\cdot 5 + 1\cdot 1}{3+1},\; \frac{3\cdot(-2) + 1\cdot 2}{3+1},\; \frac{3\cdot(-1) + 1\cdot 3}{3+1}\right) = \mathbf{(4,\; -1,\; 0)} $$
+          <em>(검산: \(\overline{AP} = \sqrt{9+9+9}=3\sqrt{3}\), \(\overline{PB} = \sqrt{1+1+1}=\sqrt{3}\), 합 \(= 4\sqrt{3}\) 완벽 일치!)</em>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 오른손 좌표계, 대칭이동 부호표, 2022 개정 외분점 삭제 지도 방침</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "교실 앞쪽 왼쪽 아래 구석을 원점 \(O(0,0,0)\)이라 할 때, 여러분의 코끝 좌표 \((x,y,z)\)는 대략 몇 미터일까요?", "2D 평면에서 점 \((2, 3)\)에서 \(x\)축까지의 거리는 \(|3|\)이었는데, 3D 공간에서 점 \((2, 3, 4)\)에서 \(x\)축까지의 거리는 왜 \(|3|\)도 \(|4|\)도 아닌 \(\sqrt{3^2+4^2}=5\)일까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>좌표평면까지의 거리와 좌표축까지의 거리 혼동</strong>: 점 \((a,b,c)\)에서 \(x\)축까지의 거리를 \(|a|\)로 적는 오류가 매우 잦습니다! 반드시 <strong>수선의 발을 먼저 찍게 하세요</strong>: \(x\)축 수선의 발은 \((a,0,0)\)이므로 두 점 사이의 거리는 \(\sqrt{(a-a)^2 + b^2 + c^2} = \sqrt{b^2+c^2}\)임이 1초 만에 드러납니다. ② <strong>대칭이동과 수선의 발 부호 규칙 혼동</strong>: "대상에 <strong>없는 문자</strong>만 건드린다 — 수선의 발은 <code>0</code>으로, 대칭이동은 <code>부호 반전(-)</code>으로!"라는 2줄 대조 규칙을 판서하면 암기 부담이 사라집니다. ③ <strong>2015 개정 기출·참고서의 외분점 공식에 혼란</strong>: 시중 문제집에 외분점이 남아 있을 수 있으므로 수업 첫머리에 <strong>"2022 개정에서 외분점은 교육과정 및 시험 범위에서 삭제되었다!"</strong>고 명확히 공지하고, 만약 세 점 \(A, B, P\)가 직선 위에 있고 \(\overline{AP}:\overline{BP} = 3:1\) 같은 비율이 나오면 그림을 그려 <strong>'\(B\)가 선분 \(AP\)를 \(2:1\)로 내분한다'</strong>로 번역해 푸는 내분점 일원화 전략을 지도하세요.</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 축을 칠판에 그릴 때 반드시 학생들과 다 같이 <strong>오른손을 들고 검지(\(+x\))→중지(\(+y\))→엄지(\(+z\))</strong>를 맞춰 보는 체험 1분을 가지세요(왼손으로 잘못 그리면 물리·벡터 외적 방향이 뒤집힙니다!). 판서는 <code>[2D 평면좌표] → [z 성분 1줄 추가] → [3D 공간좌표]</code>로 왼쪽·오른쪽 2단 비교 표로 전개하면 학생의 인지 부하가 절반 이하로 줄어듭니다.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 공통수학2 '평면좌표'의 완벽한 3차원 평행 확장입니다. 특히 선분의 내분점 공식은 3단원 '벡터'에서 위치벡터 내분 공식 \(\vec{p} = \frac{m\vec{b}+n\vec{a}}{m+n}\)의 성분 표현과 100% 일치하므로, 내분점 분자의 크로스 곱셈(\(mx_2 + nx_1\)) 순서를 지금 확실히 잡아 두어야 합니다.</li>
+        <li><strong>수업·평가 주의점</strong>: <var>12기하02-04</var> 평가 출제 시 <strong>외분점 공식을 요구하는 문항은 절대 출제하지 않도록</strong>(선행학습 영향평가 위반 소지!) 주의하세요. 대신 대표 예제 3-1처럼 대칭이동과 내분점을 결합한 최단거리 문제나, 직육면체·정사면체에 스스로 좌표축을 적절히 설정(원점 선택)하여 좌표를 부여하는 문제 해결력 문항이 매우 우수합니다.</li>
+      </ul>
+    </details>
+
+    <h2>구의 방정식 — 표준형과 일반형</h2>
+    <p>
+      평면에서 한 정점으로부터 거리가 일정한 점들의 집합이 '원'이라면,
+      공간에서 한 정점 \(C(a, b, c)\)로부터 일정한 거리 \(r\) (\(r &gt; 0\))에 있는 모든 점 \(P(x, y, z)\)의 집합이 바로 <strong>구(Sphere)</strong>입니다.
+      \(\overline{CP} = r \iff \overline{CP}^2 = r^2\)에 두 점 사이의 거리 공식을 대입하면 구의 방정식이 단번에 완성됩니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>구의 방정식 (표준형 · 일반형 · 지름의 양 끝점)</strong>
+      <ul>
+        <li><strong>표준형</strong>: 중심이 \(C(a, b, c)\)이고 반지름의 길이가 \(r\) (\(r &gt; 0\))인 구:
+          $$ (x - a)^2 + (y - b)^2 + (z - c)^2 = r^2 \qquad \left(\text{중심이 원점일 때: } x^2 + y^2 + z^2 = r^2\right) $$
+        </li>
+        <li><strong>지름의 양 끝점이 \(A(x_1, y_1, z_1),\; B(x_2, y_2, z_2)\)인 구</strong>:
+          중심은 중점 \(M = \frac{A+B}{2}\), 반지름은 \(r = \frac{1}{2}\overline{AB}\) (또는 벡터 직교성에서 \((x-x_1)(x-x_2)+(y-y_1)(y-y_2)+(z-z_1)(z-z_2)=0\)).
+        </li>
+        <li><strong>일반형</strong>: 표준형을 전개하여 정리한 식:
+          $$ x^2 + y^2 + z^2 + Ax + By + Cz + D = 0 $$
+          <ul>
+            <li>중심: \(\left(-\dfrac{A}{2},\; -\dfrac{B}{2},\; -\dfrac{C}{2}\right)\), &nbsp; 반지름: \(r = \dfrac{\sqrt{A^2 + B^2 + C^2 - 4D}}{2}\)</li>
+            <li><strong>실제 구를 나타내기 위한 필수 조건</strong>: \(\mathbf{A^2 + B^2 + C^2 - 4D &gt; 0}\)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="proof-box">
+      <strong>유도 · 일반형에서 구가 되기 위한 판별 조건</strong>
+      <p>일반형 \(x^2 + y^2 + z^2 + Ax + By + Cz + D = 0\)을 \(x, y, z\) 각각 완전제곱식으로 묶어 정리하면:</p>
+      $$ \left(x + \frac{A}{2}\right)^2 + \left(y + \frac{B}{2}\right)^2 + \left(z + \frac{C}{2}\right)^2 = \frac{A^2 + B^2 + C^2 - 4D}{4} $$
+      <ul>
+        <li>우변이 <strong>양수(\(A^2+B^2+C^2-4D &gt; 0\))</strong>일 때에만 양의 반지름 \(r\)을 갖는 <strong>구</strong>가 된다.</li>
+        <li>우변이 \(0\)이면 중심 단 한 점(점구)만 만족하고, 우변이 음수이면 만족하는 실수 좌표가 없다(공집합). \(\blacksquare\)</li>
+      </ul>
+    </div>
+
+    <h2>구와 좌표평면의 교선 원, 접하는 구, 두 구의 위치 관계</h2>
+    <p>
+      중심이 \(C(a, b, c)\)이고 반지름이 \(r\)인 구를 평면으로 자르면 단면(교선)은 언제나 <strong>원</strong>이 됩니다.
+      특히 구가 \(xy\)평면(\(z=0\))과 만나려면 중심에서 \(xy\)평면까지의 거리 \(d = |c|\)가 반지름 \(r\)보다 작아야 하며(\(|c| &lt; r\)),
+      식 \((x-a)^2+(y-b)^2+(z-c)^2 = r^2\)에 \(z=0\)을 대입하면 교선 원의 방정식이 곧바로 드러납니다!
+    </p>
+
+    <div class="formula-box">
+      <strong>구와 좌표평면의 교선 원 (반지름 \(r' = \sqrt{r^2 - d^2}\))</strong>
+      <p>구 \((x-a)^2 + (y-b)^2 + (z-c)^2 = r^2\)과 \(xy\)평면(\(z=0\))이 만날 때 (\(|c| &lt; r\)):</p>
+      $$ (x - a)^2 + (y - b)^2 = r^2 - c^2,\quad z = 0 $$
+      <ul>
+        <li>교선 원의 중심: 구의 중심에서 \(xy\)평면에 내린 수선의 발 <strong>\(H(a, b, 0)\)</strong></li>
+        <li>교선 원의 반지름: <strong>\(r' = \sqrt{r^2 - d^2} = \sqrt{r^2 - c^2}\)</strong> &nbsp; (넓이 \(=\pi(r^2 - d^2)\))</li>
+        <li><em>일반 평면과 구의 교선에서도 중심에서 평면까지의 거리를 \(d\)라 하면 항상 \(r' = \sqrt{r^2 - d^2}\)가 성립한다!</em></li>
+      </ul>
+    </div>
+
+    <div class="img-box">
+      <svg viewBox="0 0 680 320" width="680" height="320" style="max-width:100%; height:auto;" role="img" aria-label="구와 xy평면이 만나서 생기는 교선 원과 반지름 r'=sqrt(r^2-d^2) 직각삼각형 구조">
+        <rect x="0" y="0" width="680" height="320" fill="#ffffff" />
+        <text x="20" y="24" font-size="14" font-weight="700" fill="#1f2937">구와 xy평면(z=0)의 교선 원: 직각삼각형 △CHP에서 r' = √(r² - d²)</text>
+
+        <!-- xy-plane parallelogram centered around H(210, 188) -->
+        <polygon points="40,236 310,236 380,140 110,140" fill="rgba(47,133,90,0.06)" stroke="#2f855a" stroke-width="1.5" />
+        <text x="58" y="226" font-size="12.5" font-weight="700" fill="#2f855a">xy평면 (z=0)</text>
+
+        <!-- Sphere centered at C(210, 130), R = 98 -->
+        <circle cx="210" cy="130" r="98" fill="rgba(43,108,176,0.08)" stroke="#2b6cb0" stroke-width="2.0" />
+        <!-- Sphere equator ellipse for 3D depth -->
+        <path d="M 112 130 A 98 22 0 0 1 308 130" fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4,4" />
+        <path d="M 112 130 A 98 22 0 0 0 308 130" fill="none" stroke="#93c5fd" stroke-width="1.2" />
+
+        <!-- Intersection circle ellipse at H(210, 188), exact rx = sqrt(98^2 - 58^2) = 79, ry = 19 -->
+        <ellipse cx="210" cy="188" rx="79" ry="19" fill="rgba(47,133,90,0.18)" stroke="#2f855a" stroke-width="2.4" />
+
+        <!-- Right triangle CHP: C(210,130), H(210,188), P(289,188) -->
+        <polygon points="210,130 210,188 289,188" fill="rgba(197,48,48,0.10)" />
+        <!-- Right angle mark at H -->
+        <polyline points="210,175 223,175 223,188" fill="none" stroke="#c53030" stroke-width="1.6" />
+
+        <!-- Triangle sides -->
+        <line x1="210" y1="130" x2="210" y2="188" stroke="#c53030" stroke-width="2.8" />
+        <line x1="210" y1="188" x2="289" y2="188" stroke="#2f855a" stroke-width="2.8" />
+        <line x1="210" y1="130" x2="289" y2="188" stroke="#2b6cb0" stroke-width="2.8" />
+
+        <!-- Key points C, H, P -->
+        <circle cx="210" cy="130" r="4.4" fill="#2b6cb0" />
+        <circle cx="210" cy="188" r="4.0" fill="#2f855a" />
+        <circle cx="289" cy="188" r="4.0" fill="#1f2937" />
+
+        <!-- Labels -->
+        <text x="152" y="122" font-size="12.5" font-weight="700" fill="#2b6cb0">C(a, b, c)</text>
+        <text x="140" y="198" font-size="12" font-weight="700" fill="#2f855a">H(a, b, 0)</text>
+        <text x="296" y="194" font-size="12.5" font-weight="700" fill="#1f2937">P</text>
+
+        <text x="174" y="164" font-size="12" font-weight="700" fill="#c53030">d = |c|</text>
+        <text x="249" y="203" font-size="12" font-weight="700" text-anchor="middle" fill="#2f855a">r'</text>
+        <text x="258" y="152" font-size="12.5" font-weight="700" fill="#2b6cb0">r</text>
+
+        <text x="210" y="268" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2f855a">교선 원: (x - a)² + (y - b)² = r² - c², z = 0</text>
+        <text x="210" y="286" font-size="11" text-anchor="middle" fill="#4b5563">※ d = r이면 한 점 H(a, b, 0)에서 접함 / d &gt; r이면 만나지 않음</text>
+
+        <!-- Right side formula & tangent summary card -->
+        <rect x="412" y="46" width="252" height="252" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2" />
+        <text x="426" y="70" font-size="12.5" font-weight="700" fill="#1f2937">구와 평면 · 좌표축 핵심 정리</text>
+
+        <rect x="424" y="82" width="228" height="72" rx="4" fill="rgba(47,133,90,0.08)" stroke="#2f855a" stroke-width="1" />
+        <text x="434" y="100" font-size="11.8" font-weight="700" fill="#2f855a">① 교선 원 공식 (피타고라스)</text>
+        <text x="434" y="119" font-size="12" fill="#1f2937">반지름: <tspan font-weight="700" fill="#2f855a">r' = √(r² - d²)</tspan></text>
+        <text x="434" y="138" font-size="12" fill="#1f2937">원 넓이: <tspan font-weight="700" fill="#2f855a">π(r² - d²)</tspan> (단, d &lt; r)</text>
+
+        <rect x="424" y="164" width="228" height="58" rx="4" fill="rgba(43,108,176,0.08)" stroke="#2b6cb0" stroke-width="1" />
+        <text x="434" y="182" font-size="11.8" font-weight="700" fill="#2b6cb0">② 좌표평면에 접하는 구</text>
+        <text x="434" y="200" font-size="11.3" fill="#1f2937">xy평면 접함: <tspan font-weight="700">r = |c|</tspan></text>
+        <text x="434" y="215" font-size="11.3" fill="#1f2937">세 좌표평면 동시 접함: <tspan font-weight="700">중심 (±r, ±r, ±r)</tspan></text>
+
+        <rect x="424" y="232" width="228" height="54" rx="4" fill="rgba(197,48,48,0.08)" stroke="#c53030" stroke-width="1" />
+        <text x="434" y="250" font-size="11.8" font-weight="700" fill="#c53030">③ 함정! 좌표축에 접하는 구</text>
+        <text x="434" y="268" font-size="11.3" fill="#1f2937">z축 접함: r = |c| (×) ⇒ <tspan font-weight="700" fill="#c53030">r = √(a² + b²)</tspan></text>
+      </svg>
+      <div class="caption">구와 xy평면의 교선 원. 구의 중심 C, 교선 원의 중심 H, 교선 위의 점 P가 이루는 직각삼각형에서 r' = √(r² - d²)가 도출된다.</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>자주 틀리는 접선 함정! · '좌표평면에 접하는 구' vs '좌표축에 접하는 구'</strong>
+      <ul>
+        <li><strong>좌표평면에 접함</strong>: \(xy\)평면에 접하면 반지름은 중심에서 \(xy\)평면까지의 거리인 <strong>\(r = |c|\)</strong>. (세 좌표평면에 모두 접하면 중심 \((\pm r, \pm r, \pm r)\)이며, 지나는 점의 팔분공간 부호로 중심 부호를 결정!)</li>
+        <li><strong>좌표축에 접함 (치명적 함정!)</strong>: \(z\)축에 접하면 반지름은 중심 \(C(a,b,c)\)에서 \(z\)축까지의 거리인 <strong>\(r = \sqrt{a^2 + b^2}\)</strong>입니다! (\(x\)축 접함: \(r = \sqrt{b^2+c^2}\), \(y\)축 접함: \(r = \sqrt{a^2+c^2}\))</li>
+      </ul>
+    </div>
+
+    <h3>두 구의 위치 관계와 최대·최소 거리</h3>
+    <p>
+      중심이 각각 \(C_1, C_2\)이고 반지름의 길이가 \(r_1, r_2\) (\(r_1 \ge r_2\))인 두 구의 중심 거리 \(d = \overline{C_1 C_2}\)에 따른 위치 관계는 2차원 두 원의 위치 관계와 완벽히 동일한 6가지로 분류됩니다.
+    </p>
+
+    <table class="striped all-td-left">
+      <caption>두 구의 위치 관계 분류 및 핵심 성질 (\(d = \overline{C_1 C_2},\; r_1 \ge r_2\))</caption>
+      <thead>
+        <tr>
+          <th>위치 관계</th>
+          <th>판별 조건</th>
+          <th>교집합(만나는 도형)</th>
+          <th>두 구 위의 점 \(P, Q\) 사이 거리 \(\overline{PQ}\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>서로 외부에 있다</strong></td>
+          <td>\(d &gt; r_1 + r_2\)</td>
+          <td>없음 (\(\varnothing\))</td>
+          <td>최솟값 \(d - (r_1 + r_2)\), 최댓값 \(d + r_1 + r_2\)</td>
+        </tr>
+        <tr>
+          <td><strong>외접한다</strong></td>
+          <td>\(d = r_1 + r_2\)</td>
+          <td>한 점 (외접점)</td>
+          <td>최솟값 \(0\), 최댓값 \(2(r_1 + r_2)\)</td>
+        </tr>
+        <tr>
+          <td><strong>서로 다른 교선 원에서 만난다</strong></td>
+          <td>\(r_1 - r_2 &lt; d &lt; r_1 + r_2\)</td>
+          <td><strong>원 (교선 원!)</strong></td>
+          <td>두 구의 일반형을 <strong>빼면</strong> 교선 원을 포함하는 평면의 식이 됨!</td>
+        </tr>
+        <tr>
+          <td><strong>내접한다</strong></td>
+          <td>\(d = r_1 - r_2\) (\(d &gt; 0\))</td>
+          <td>한 점 (내접점)</td>
+          <td>최솟값 \(0\), 최댓값 \(2r_1\)</td>
+        </tr>
+        <tr>
+          <td><strong>한 구가 다른 구의 내부에 있다</strong></td>
+          <td>\(0 &lt; d &lt; r_1 - r_2\)</td>
+          <td>없음 (\(\varnothing\))</td>
+          <td>최솟값 \((r_1 - r_2) - d\), 최댓값 \(r_1 + r_2 + d\)</td>
+        </tr>
+        <tr>
+          <td><strong>동심구 (중심 일치)</strong></td>
+          <td>\(d = 0\) (\(r_1 &gt; r_2\))</td>
+          <td>없음 (\(\varnothing\))</td>
+          <td>최솟값 \(r_1 - r_2\), 최댓값 \(r_1 + r_2\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <strong>대표 예제 3-2 · 구의 일반형 변환과 \(xy\)평면 교선 원의 넓이</strong>
+      <p>구 \(x^2 + y^2 + z^2 - 4x + 6y - 6z - 3 = 0\)이 \(xy\)평면과 만나서 생기는 원의 넓이를 구하시오.</p>
+      <ol>
+        <li><strong>표준형 변환</strong>: \(x, y, z\)별로 완전제곱식을 만들면:
+          $$ (x - 2)^2 + (y + 3)^2 + (z - 3)^2 = 4 + 9 + 9 + 3 = 25 = 5^2 $$
+          따라서 구의 중심은 \(C(2, -3, 3)\), 반지름은 \(r = 5\)이다.
+        </li>
+        <li><strong>기하적 풀이 (\(r' = \sqrt{r^2 - d^2}\))</strong>: 중심 \(C(2, -3, 3)\)에서 \(xy\)평면(\(z=0\))까지의 거리는 \(d = |3| = 3 &lt; 5\)이므로 교선 원의 반지름은
+          $$ r' = \sqrt{r^2 - d^2} = \sqrt{5^2 - 3^2} = \sqrt{16} = 4 $$
+          따라서 교선 원의 넓이는 \(\pi \cdot 4^2 = \mathbf{16\pi}\)이다.
+        </li>
+        <li><strong>대수적 교차 검산 (\(z = 0\) 직접 대입)</strong>: 표준형에 \(z = 0\)을 대입하면
+          \((x-2)^2 + (y+3)^2 + 9 = 25 \implies (x-2)^2 + (y+3)^2 = 16 = 4^2\).
+          중심 \((2, -3, 0)\), 반지름 \(4\), 넓이 \(\mathbf{16\pi}\) 완벽 일치!
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <strong>대표 예제 3-3 · 세 좌표평면에 동시에 접하는 구 &amp; 두 구 위의 점 사이 거리</strong>
+      <p>(1) 점 \((1, 1, 2)\)를 지나고 \(xy, yz, zx\) 세 좌표평면에 동시에 접하는 구의 방정식을 모두 구하시오.<br>
+      (2) 두 구 \(S_1: (x-1)^2 + (y-2)^2 + (z-3)^2 = 4\), \(S_2: (x-3)^2 + (y+1)^2 + (z-9)^2 = 9\) 위의 두 점 \(P \in S_1,\; Q \in S_2\)에 대하여 선분 \(\overline{PQ}\)의 길이의 최솟값과 최댓값을 구하시오.</p>
+      <ol>
+        <li><strong>(1) 풀이</strong>: 지나는 점 \((1, 1, 2)\)의 세 좌표가 모두 양수이므로 구 전체가 \(x &gt; 0, y &gt; 0, z &gt; 0\)인 제1팔분공간에 놓여야 한다.
+          따라서 중심을 \((r, r, r)\) (\(r &gt; 0\)), 반지름을 \(r\)로 두면 구의 방정식은 \((x-r)^2 + (y-r)^2 + (z-r)^2 = r^2\)이다.
+          점 \((1, 1, 2)\)를 대입하면:
+          $$ (1 - r)^2 + (1 - r)^2 + (2 - r)^2 = r^2 \implies 3r^2 - 8r + 6 = r^2 \implies 2r^2 - 8r + 6 = 0 $$
+          $$ r^2 - 4r + 3 = 0 \implies (r - 1)(r - 3) = 0 \implies r = 1 \text{ 또는 } r = 3 $$
+          따라서 구하는 구는 작은 구와 큰 구 2개이다:
+          $$ \mathbf{(x-1)^2 + (y-1)^2 + (z-1)^2 = 1},\qquad \mathbf{(x-3)^2 + (y-3)^2 + (z-3)^2 = 9} $$
+        </li>
+        <li><strong>(2) 풀이</strong>: 두 구의 중심과 반지름은 \(C_1(1, 2, 3),\; r_1 = 2\) 및 \(C_2(3, -1, 9),\; r_2 = 3\)이다.
+          두 중심 사이의 거리는:
+          $$ d = \overline{C_1 C_2} = \sqrt{(3-1)^2 + (-1-2)^2 + (9-3)^2} = \sqrt{4 + 9 + 36} = \sqrt{49} = 7 $$
+          \(d = 7 &gt; r_1 + r_2 = 5\)이므로 두 구는 서로 외부에 있다. 두 중심을 잇는 직선 위에 \(P, Q\)가 놓일 때 극값이 되므로:
+          <ul>
+            <li>최솟값 \(= d - (r_1 + r_2) = 7 - 5 = \mathbf{2}\)</li>
+            <li>최댓값 \(= d + (r_1 + r_2) = 7 + 5 = \mathbf{12}\)</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <details class="teacher-note" open>
+      <summary>초임교사 지도 노트 · 구의 방정식 2D→3D 확장, 접선 함정, 3단원 공간벡터 연결</summary>
+      <ul>
+        <li><strong>핵심 발문(수업 도입)</strong>: "고1 때 배운 원의 방정식 \((x-a)^2+(y-b)^2=r^2\)에 \((z-c)^2\) 항을 하나 덧붙이면 왜 둥근 공 모양(구)이 될까요?", "점 \((1,1,2)\)를 지나고 세 벽(세 좌표평면)에 동시에 닿는 공을 방 구석에 넣는다면, 딱 하나만 들어갈까요, 아니면 크기가 다른 공이 두 개나 들어갈 수 있을까요?"</li>
+        <li><strong>학생 흔한 오개념과 처방</strong>: ① <strong>구와 \(xy\)평면 교선을 구할 때 \(z=0\) 대입을 까먹거나 교선 원의 중심을 \((a,b,c)\)로 적음</strong>: "교선 원은 \(xy\)평면 바닥에 붙어 있으므로 \(z\)좌표가 무조건 \(0\)!"임을 강조하고, 대표 예제 3-2처럼 <strong>기하적 해법(\(r'=\sqrt{r^2-d^2}\))과 대수적 해법(\(z=0\) 대입)을 나란히 병렬 풀이</strong>하여 둘이 완벽히 같은 값임을 체감시키세요. ② <strong>좌표축에 접하는 구의 반지름을 \(|c|\)로 오답</strong>: "평면은 1차원 거리(\(|c|\)), 축은 2차원 피타고라스 거리(\(\sqrt{a^2+b^2}\))!"라고 직관적 대비를 주고, 지구본을 꿰뚫는 자전축과 구 표면의 관계를 떠올리게 합니다. ③ <strong>세 좌표평면에 동시 접할 때 음수 팔분공간 부호 실수</strong>: 지나는 점이 \((-1, 2, -2)\)라면 중심을 \((r, r, r)\)이 아니라 반드시 <strong>\((-r, r, -r)\) (\(r&gt;0\))</strong>로 세워야 함을 별도 예제로 짚어 주세요!</li>
+        <li><strong>직관적 비유·판서 흐름</strong>: 구와 평면의 교선 단원은 <strong>'사과(구)를 칼(평면)로 가로지르기'</strong>로 도입합니다. 칼이 사과 중심을 지날 때 가장 큰 원(대원, \(d=0\))이 나오고, 중심에서 멀어질수록 단면 원이 줄어들다(\(\sqrt{r^2-d^2}\)), 딱 껍질에 스칠 때 점 하나(접점, \(d=r\))가 됨을 시연합니다. 칠판에는 <strong>단면 절단도(2D 원 + 현의 길이 공식)</strong>를 크게 그려 "3D 구 문제는 결국 중심을 지나는 평면으로 싹둑 자른 2D 원 문제로 환원된다!"는 핵심 통찰을 각인시키세요.</li>
+        <li><strong>선수·후속 단원 연계</strong>: 고1 공통수학2 '원의 방정식' 전체 구조를 3차원으로 그대로 승격한 단원입니다. 후속으로 2022 개정 기하의 핵심 변화인 <strong>3단원 '벡터'의 <var>12기하03-05</var>(공간벡터를 이용한 직선·평면·구의 방정식)</strong>에서 \(|\vec{p}-\vec{c}| = r\)과 \((\vec{p}-\vec{a})\cdot(\vec{p}-\vec{b})=0\)으로 구의 방정식이 한 줄로 재탄생하므로, 지금 지름의 양 끝점 표현까지 살짝 연결해 두면 3단원 진입이 매끄럽습니다.</li>
+        <li><strong>수업·평가 주의점</strong>: <var>12기하02-05</var> 교수·학습 유의사항은 지나치게 복잡한 공간지각력 위주의 킬러 문항을 지양하도록 권장합니다. 구의 일반형을 주고 구가 되기 위한 상수 \(k\)의 범위(\(A^2+B^2+C^2-4D &gt; 0\))를 묻는 기본 문항, 구의 정사영(단, 구의 정사영은 구의 중심을 지나고 투영 평면에 평행한 대원과 합동인 반지름 \(r\)인 원!)을 2단원과 융합한 문항, 그리고 두 구의 교선 원 넓이(두 중심과 교선 원 위의 점으로 이루어진 삼각형의 높이!)를 묻는 서술형 문항으로 균형 있게 평가하세요.</li>
+      </ul>
+    </details>
+
+    <div class="summary">
+      <strong>《기하》 2단원 공간도형과 공간좌표 전체 조망 · 3차원 세계를 해부하는 3단계 도구</strong><br>
+      ① <strong>공간에서 직선과 평면의 위치 관계</strong>에서는 평면의 결정 조건 4가지와 '꼬인 위치'를 정립하고, 평면 위 평행하지 않은 두 직선과의 수직으로 평면 전체의 수직을 판정하는 논리적 토대를 세웠습니다.<br>
+      ② <strong>삼수선의 정리와 이면각·정사영</strong>에서는 세 직각의 연쇄(삼수선)와 수직 투영(\(l'=l\cos\theta,\; S'=S\cos\theta\))으로 복잡한 3차원 입체를 2차원 직각삼각형과 평면 넓이 문제로 압축하는 기술을 완성했습니다.<br>
+      ③ <strong>공간좌표와 구의 방정식</strong>에서는 오른손 좌표계 \((x,y,z)\) 위에서 대칭이동·거리·<strong>내분점(2022 개정 외분점 삭제 반영)</strong>·구의 방정식과 교선 원(\(r'=\sqrt{r^2-d^2}\))까지 대수적으로 정복하여, <strong>3단원 '벡터(평면·공간벡터)'</strong>로 도약할 모든 준비를 마쳤습니다.
+    </div>
+  </article>
+</body>
+
+</html>
