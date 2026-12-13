@@ -2186,6 +2186,22 @@ window.SiteModules.Slides = (function () {
     if (wasReading) startTts(n, null, false, startAt);
   }
 
+  // 본문 스크립트의 문장을 두 번 누른 자리부터 읽는다. 이어 재생 중이면 이어 재생을 그 자리에서 이어 간다.
+  function playFromSentence(sent) {
+    const index = frameSents.findIndex(function (list) { return list.indexOf(sent) !== -1; });
+    if (index < 0) return;   // 출처·날짜 줄처럼 읽지 않는 글
+    const at = frameSents[index].indexOf(sent);
+    const sel = window.getSelection && window.getSelection();
+    if (sel) sel.removeAllRanges();   // 두 번 누르면 낱말이 선택되므로 지운다
+    if (autoplay) {
+      clearTimeout(autoplay.timer);
+      stopTts(true);
+      playAt(index, at);
+      return;
+    }
+    startTts(index, null, false, at);   // 보고 있는 글을 누른 것이므로 화면은 옮기지 않는다
+  }
+
   // PageDown / PageUp: 다음 / 이전 슬라이드
   function stepSlide(direction) {
     goToSlide(currentIndex() + direction, 0);
@@ -2753,6 +2769,13 @@ window.SiteModules.Slides = (function () {
       listen(root, "click", onRootClick);
       // 슬라이드와 전체 화면 안에서 두 번 누르는 것이 사이트의 「본문 두 번 눌러 패널 열기」로 넘어가지 않게 한다
       listen(root, "dblclick", function (e) {
+        // 본문 스크립트의 문장을 두 번 누르면 그 문장부터 읽는다 (사이트의 두 번 눌러 패널 열기로도 넘기지 않는다)
+        const sent = synth && !fullOn && e.target.closest(".script .sent");
+        if (sent && !e.target.closest("a[href], button, summary")) {
+          e.stopPropagation();
+          playFromSentence(sent);
+          return;
+        }
         if (fullOn || e.target.closest(".slide-frame")) e.stopPropagation();
       });
       listen(window, "keydown", onKeyDown, true);

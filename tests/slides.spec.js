@@ -995,8 +995,8 @@ test.describe('읽는 속도 키와 바꿔 읽는 낱말', () => {
   });
 
   test('기호는 <code> 안에서만 바꿔 읽는다', async ({ page }) => {
-    const { said } = await speakFirst(page, '본문의 a && b는 그대로, <code>a &amp;&amp; b</code>와 <code>\\n</code>은 바꿉니다.', 'dev');
-    expect(said).toBe('본문의 a && b는 그대로, a 앤드 b와 백슬래시n은 바꿉니다.');
+    const { said } = await speakFirst(page, '본문의 a && b는 그대로, <code>a &amp;&amp; b</code>와 <code>\\n</code>, <code>/&gt;</code>는 바꿉니다.', 'dev');
+    expect(said).toBe('본문의 a && b는 그대로, a 앤드 b와 백슬래시n, 슬래시 꺾쇠는 바꿉니다.');
   });
 
   test('경로 규칙: /engineering/web/ 문서는 따로 적지 않아도 dev 사전을 쓴다', async ({ page }) => {
@@ -1095,6 +1095,34 @@ test.describe('슬라이드 짚기: 손글씨 동그라미', () => {
     await fire(page, 'start');
     await fire(page, 'end');
     await expect(circle).toHaveCount(0);
+  });
+});
+
+test.describe('문장을 두 번 눌러 그 자리부터 읽기', () => {
+  test('본문 스크립트의 문장을 두 번 누르면 그 문장부터 읽고, 선택과 사이트의 패널 열기는 일어나지 않는다', async ({ page }) => {
+    await openChapter(page);
+    const third = page.locator('#s1-2 .script .sent').nth(2);
+    const text = (await third.textContent()).trim();
+    // 사이트는 본문을 두 번 누르면 옆 패널을 연다. 문장을 두 번 누를 때는 그 동작으로 넘기지 않는다
+    const panelCollapsed = () => page.evaluate(() => document.getElementById('sidebar-panel').classList.contains('collapsed'));
+    await page.evaluate(() => window.SiteModules.Navigation && document.getElementById('sidebar-panel').classList.add('collapsed'));
+    const collapsedBefore = await panelCollapsed();
+
+    await third.dblclick();
+    expect(await panelCollapsed()).toBe(collapsedBefore);
+    await expect.poll(() => spoken(page).then(list => list.length)).toBe(1);
+    expect((await spoken(page))[0].trim()).toBe(text);
+    await expect(page.locator('#s1-2 .sl-tts')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => String(window.getSelection()))).toBe('');
+
+    // 출처·날짜 줄은 읽지 않으므로 받지 않는다
+    const before = (await spoken(page)).length;
+    const meta = page.locator('#s1-2 .script .meta');
+    if (await meta.count()) {
+      await meta.first().dblclick();
+      await page.waitForTimeout(200);
+      expect((await spoken(page)).length).toBe(before);
+    }
   });
 });
 
