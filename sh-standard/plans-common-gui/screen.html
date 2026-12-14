@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--
+  @file sh-standard/plans-common-gui/screen.html
+  @module sh-standard/plans-common-gui
+  @description Plans Common GUI 견본: 폰(360 × 780)과 PC(960px 이상)의 화면 틀을 움직이지 않는 그림으로 보인다.
+    헤더(탭 없음) · 오른쪽 레일 · 타임라인 줄 · 지도 리모컨 · 아래 서랍 · 현재 화면 설정 판. 동작하는 견본은 plans.iseohyun.com.
+    스타일은 모두 .pcg 아래로 묶어 다른 문서에 영향을 주지 않는다. 예시 글은 모두 지어낸 것이다.
+-->
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, Plans Common GUI, 모바일, 화면">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>화면: Plans Common GUI - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+
+  <!-- 이 견본 전용 스타일: 모든 선택자를 .pcg 아래로 묶는다 -->
+  <link rel="stylesheet" href="/sh-standard/plans-common-gui/screen.css">
+</head>
+
+<body>
+  <article>
+    <div class="pcg">
+
+    <section id="pcg-sample">
+      <h1>견본</h1>
+      <p>Plans Common GUI의 화면 틀을 움직이지 않는 그림으로 보입니다. 실제로 동작하는 견본은 <a href="https://plans.iseohyun.com" target="_blank" rel="noopener">plans.iseohyun.com</a>이고, 규칙은 <a href="#/sh-standard/plans-common-gui/rules/overview.md">「개요」</a>부터 읽습니다. 예시 글은 모두 지어낸 것입니다.</p>
+
+      <div class="frames">
+        <div>
+          <p class="cap">① 폰 · 읽기 모드 · 고른 줄의 연필 메뉴 · 지금 줄 강조</p>
+          <div class="phone">
+            <div class="hdr">
+              <b>가을 남해 여행</b>
+              <span class="ib" title="편집 모드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/></svg></span>
+              <span class="ib" title="공유"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+              <span class="ib" title="현재 화면 설정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+              <span class="ib" title="메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+            </div>
+            <div class="body">
+              <div class="tl">
+                <svg class="lanes" width="56" height="346" aria-hidden="true">
+                  <text x="25" y="64" transform="rotate(90 25 64)" class="area">진주</text>
+                  <text x="33" y="232" transform="rotate(90 33 232)" class="area">남해</text>
+                  <path class="seg" d="M12,47V81"/>
+                  <path class="seg" d="M12,81V91A17,17 0 0 0 29,108A17,17 0 0 1 46,125V135"/>
+                  <path class="seg" d="M46,135V329"/>
+                  <line class="conn" x1="20" x2="56" y1="47" y2="47"/><circle class="pt past" cx="12" cy="47" r="6"/>
+                  <line class="conn" x1="20" x2="56" y1="81" y2="81"/><circle class="pt past" cx="12" cy="81" r="6"/>
+                  <circle class="pt on" cx="46" cy="135" r="7.5"/>
+                  <circle class="pt" cx="46" cy="203" r="6"/>
+                  <circle class="pt cont" cx="46" cy="237" r="4"/>
+                  <circle class="pt" cx="46" cy="329" r="6"/>
+                </svg>
+                <p class="day">10/17(토) · 5개</p>
+                <div class="row past"><span></span><span class="t">08:30</span><span class="n">아침 <small>(터미널 앞 국밥집)</small></span></div>
+                <div class="row past"><span></span><span class="t">09:10</span><span class="n">버스 출발 <small>(시외버스터미널)</small></span></div>
+                <div class="row memo"><span></span><span class="t">35분</span><span class="n">시외버스</span></div>
+                <div class="row now"><span></span><span class="t">12:00</span><span class="n">점심 <small>(바닷가 식당)</small></span>
+                  <span class="tools"><span>📍</span><span>✏️</span></span></div>
+                <div class="menu"><span>✏️ 편집</span><span>🍴 세부</span><span class="soft">↑ 메모</span><span class="soft">↓ 메모</span></div>
+                <div class="row"><span></span><span class="t">14:30</span><span class="n">전망대 산책 <small>(해안 공원)</small></span></div>
+                <div class="row"><span></span><span class="t">18:00</span><span class="n">〃 계속</span></div>
+                <div class="stay">🛏️ 바다풍경 게스트하우스<small>남해읍</small></div>
+                <p class="day">10/18(일) · 2개</p>
+                <div class="row"><span></span><span class="t">10:00</span><span class="n">마을 시장 구경</span></div>
+              </div>
+              <div class="mapbar"><span>10/17(토) ~ 10/18(일) [2일]</span><span class="step"><span>◀</span><span>▶</span></span></div>
+              <div class="map">
+                <svg class="route" viewBox="0 0 330 200" aria-hidden="true">
+                  <path d="M60 140 L120 90 L190 110 L240 70" fill="none" stroke="#2f7d5b" stroke-width="2" stroke-dasharray="5 4"/>
+                  <g font-size="11" fill="#1f2328"><circle cx="60" cy="140" r="9" fill="#2f7d5b"/><text x="56" y="144" fill="#fff">1</text><text x="72" y="144">터미널</text>
+                  <circle cx="120" cy="90" r="9" fill="#2f7d5b"/><text x="116" y="94" fill="#fff">2</text><text x="132" y="94">바닷가 식당</text>
+                  <circle cx="190" cy="110" r="9" fill="#2f7d5b"/><text x="186" y="114" fill="#fff">3</text></g>
+                </svg>
+                <div class="rc">
+                  <span title="손바닥"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>
+                  <span title="전체 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+                  <hr>
+                  <span title="지도 바꾸기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span>
+                  <span title="크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="cap">② 폰 · 숙박 줄을 누름 · 아래 서랍(peek)</p>
+          <div class="phone">
+            <div class="hdr">
+              <b>가을 남해 여행</b>
+              <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/></svg></span>
+              <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+              <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></span>
+              <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+            </div>
+            <div class="body">
+              <p class="day">10/17(토) · 4개</p>
+              <div class="row"><span class="dot"></span><span class="t">14:30</span><span class="n">전망대 산책</span></div>
+              <div class="stay">🛏️ 바다풍경 게스트하우스</div>
+            </div>
+            <div class="scrim"></div>
+            <div class="sheet">
+              <div class="grip"></div>
+              <div class="sheet-h"><b>🛏️ 바다풍경 게스트하우스</b>
+                <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/></svg></span>
+                <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
+              <dl>
+                <dt>플랫폼</dt><dd><u>예약 사이트</u></dd>
+                <dt>전화번호</dt><dd><u>055-000-0000</u></dd>
+                <dt>예약자</dt><dd>홍길동</dd>
+                <dt>예약번호</dt><dd>A1B2C3 · PIN ●●●● <u>보기</u></dd>
+              </dl>
+              <p class="more">↑ 끌어 올리면 체크인 · 주소 · 가격 · 취소 규정</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="cap">③ 폰 · 헤더 톱니 · 현재 화면 설정 판</p>
+          <div class="phone">
+            <div class="hdr">
+              <b>가을 남해 여행</b>
+              <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/></svg></span>
+              <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+              <span class="ib on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></span>
+              <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+            </div>
+            <div class="body">
+              <p class="day">10/17(토) · 4개</p>
+              <div class="row"><span class="dot"></span><span class="t">09:10</span><span class="n">버스 출발</span></div>
+              <div class="row"><span class="dot"></span><span class="t">12:00</span><span class="n">점심</span></div>
+            </div>
+            <div class="blur"></div>
+            <div class="qs">
+              <h4>이 화면</h4>
+              <div class="sw"><span>이동 메모 보이기</span><i></i></div>
+              <div class="sw"><span>현재 일정 강조</span><i></i></div>
+              <div class="sw"><span>지난 일정 흐리게</span><i class="off"></i></div>
+              <h4 style="margin-top:10px">테마</h4>
+              <div class="disks">
+                <span class="on" style="background:linear-gradient(135deg,#fff 50%,#111 50%)"></span>
+                <span style="background:#fff"></span><span style="background:#111"></span>
+                <span style="background:#8a8f94"></span><span style="background:#1e2a44"></span>
+              </div>
+              <p class="go">설정 페이지로 →</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="cap">④ PC(960px 이상) · home 한 화면 · 오른쪽 레일과 패널</p>
+      <div class="pc">
+        <div class="hdr">
+          <b>Plans</b>
+          <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+          <span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-col">
+            <div class="mapbar" style="border-top:0"><span>전체</span><span class="legend"><b>지도</b> · 들른 곳 옅게</span></div>
+            <div class="map"><div class="rc"><span title="손바닥"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><span title="확대"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span title="축소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></span><span title="전체 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></div></div>
+            <p class="cap" style="padding:0 14px">히스토리(아래, 전체 폭)는 생략</p>
+          </div>
+          <div class="pc-col">
+            <div class="panel-h"><span>리스트 보기</span><span class="ib" style="flex:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span></div>
+            <div class="li"><span>새 계획(날짜 없음)</span><em></em></div>
+            <div class="li on"><span>가을 남해 여행</span><em>26/10</em></div>
+            <div class="li"><span>여름 강릉 나들이</span><em>26/07</em></div>
+            <div class="li"><span>봄 경주 답사</span><em>26/04</em></div>
+          </div>
+          <div class="rail">
+            <span class="on" title="리스트 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+            <span class="grow"></span>
+            <span title="계정"><b class="me" style="display:grid;place-items:center">홍</b></span>
+            <span title="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
+            <span title="문서 정보"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+            <span title="앱 설치"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pcg-read">
+      <h1>그림에서 볼 것</h1>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>그림</th><th>볼 것</th><th>규칙</th></tr></thead>
+          <tbody>
+            <tr><td>①</td><td>헤더에 탭이 없고, 오른쪽이 연필 · 공유 · 톱니 · 메뉴 차례. 제목은 항목 이름이고 본문에 다시 쓰지 않음</td><td><a href="#/sh-standard/plans-common-gui/rules/frame.md">「화면 틀」</a></td></tr>
+            <tr><td>①</td><td>날짜 줄은 가장자리까지 그라디언트, 사이 메모 줄의 시간은 오른쪽 정렬, 지금 줄 강조, 지난 줄 흐리게, 「〃 계속」. 갈래는 둘이고 구간이 바뀌면 ¼원 두 개로 건너감(진주 → 남해), 구간 이름은 두 갈래 사이에 세로로, 숙박 줄 오른쪽에 지역명</td><td><a href="#/sh-standard/plans-common-gui/rules/timeline.md">「타임라인」</a></td></tr>
+            <tr><td>①</td><td>읽기 모드에서 고른 줄의 핀 · 연필, 그 아래 펼친 연필 메뉴(보조 단추는 점선)</td><td><a href="#/sh-standard/plans-common-gui/rules/modes.md">「읽기 · 편집 모드」</a></td></tr>
+            <tr><td>①</td><td>지도 위 기간 줄과 ◀ ▶, 오른쪽 위 세로 리모컨(손바닥이 꺼져 있어 지도는 멈춰 있음, 폰이라 +/− 없음), 장소 이름만 적은 번호 점. ④ PC 지도의 리모컨에는 +/−가 있음</td><td><a href="#/sh-standard/plans-common-gui/rules/map.md">「지도」</a></td></tr>
+            <tr><td>②</td><td>서랍은 주요 칸까지만(peek), 머리에 연필 · 닫기, 빈 칸도 보이고 PIN은 가림</td><td><a href="#/sh-standard/plans-common-gui/rules/sheets.md">「서랍」</a></td></tr>
+            <tr><td>③</td><td>판 밖은 blur, 헤더는 흐리지 않음. 이 화면 → 테마 디스크 한 줄 → 설정 페이지로</td><td><a href="#/sh-standard/plans-common-gui/rules/settings.md">「설정」</a></td></tr>
+            <tr><td>④</td><td>960px 이상에서 지도 · 목록을 나란히, 오른쪽 레일(맨 아래 앱 설치), 패널 머리의 +, 목록은 이름 · YY/MM 한 줄</td><td><a href="#/sh-standard/plans-common-gui/rules/frame.md">「화면 틀」</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+  </article>
+</body>
