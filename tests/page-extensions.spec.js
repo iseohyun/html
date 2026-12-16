@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const DOC_HASH = '#/engineering/language/C/pointer.html';
-const OTHER_DOC_HASH = '#/engineering/language/C/control.html';
+const OTHER_DOC_HASH = '#/column/prefix/prefix.html'; // 자기 단추 · 설정이 없는 평범한 문서
 const BUILT_IN_RAIL_IDS = ['nav-home', 'nav-sitemap', 'nav-search', 'nav-kakao-channel', 'nav-info'];
 
 async function openDoc(page, hash = DOC_HASH) {
@@ -72,7 +72,7 @@ test.describe('레일 항목 더하기 (Navigation.addRailItem)', () => {
     // 패널을 연 채 다른 문서로 옮기면: 항목과 패널은 사라지고, 열려 있던 패널은 사이트맵으로 돌아간다
     await item.click();
     await goToHash(page, OTHER_DOC_HASH);
-    await expect(page.locator('#header-title')).toHaveText('제어문');
+    await expect(page.locator('#header-title')).toHaveText('숫자 접두어');
     await expect(page.locator('#nav-page-demo')).toHaveCount(0);
     await expect(page.locator('#tab-page-demo')).toHaveCount(0);
     for (const id of BUILT_IN_RAIL_IDS) await expect(page.locator(`#sidebar-nav #${id}`)).toBeVisible();
@@ -186,7 +186,7 @@ test.describe('헤더 동작 단추 (Header.setActions / updateAction)', () => {
     await expect(playBtn).toBeVisible();
 
     await goToHash(page, OTHER_DOC_HASH);
-    await expect(page.locator('#header-title')).toHaveText('제어문');
+    await expect(page.locator('#header-title')).toHaveText('숫자 접두어');
     await expect(page.locator('.header-action')).toHaveCount(0);
     await expect(page.locator('#header-share-btn')).toBeVisible();
   });
@@ -234,7 +234,7 @@ test.describe('화면을 떠날 때 (Navigation.onLeave · site:page-leave)', ()
     expect(await page.evaluate(() => window.__leave)).toEqual({ hook: 0, cleanup: 0, events: [] });
 
     await goToHash(page, OTHER_DOC_HASH);
-    await expect(page.locator('#header-title')).toHaveText('제어문');
+    await expect(page.locator('#header-title')).toHaveText('숫자 접두어');
     expect(await page.evaluate(() => window.__leave)).toEqual({ hook: 1, cleanup: 1, events: ['/engineering/language/C/pointer.html'] });
 
     // 한 번 부른 정리 함수는 비워져서 다음 이동에는 다시 부르지 않는다
@@ -292,7 +292,7 @@ test.describe('화면별 설정 패널 (Header.setPanels)', () => {
     await page.keyboard.press('Escape');
 
     await goToHash(page, OTHER_DOC_HASH);
-    await expect(page.locator('#header-title')).toHaveText('제어문');
+    await expect(page.locator('#header-title')).toHaveText('숫자 접두어');
     await settingsBtn.click();
     await expect(page.locator('.app-drop-note')).toHaveText('이 화면에만 해당하는 설정은 없습니다.');
     await expect(page.locator('#demo-rate')).toHaveCount(0);

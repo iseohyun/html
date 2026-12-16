@@ -44,7 +44,28 @@
 
     <h1>별의 구분</h1>
     <ul>
+      <li>별(항성)은 스스로 빛을 내는 천체이다. 태양도 별이다. 달과 행성은 햇빛을 반사할 뿐이므로 별이 아니다.</li>
       <li>거리, 밝기, 색(온도), 크기, 별자리</li>
+    </ul>
+    <table class="striped all-td-left">
+      <caption>별을 구분하는 기준</caption>
+      <thead>
+        <tr>
+          <th>기준</th>
+          <th>어떻게 알아낼까?</th>
+          <th>나타내는 방법</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>거리</td><td>지구가 공전하는 동안 별의 위치가 달라져 보이는 정도(연주 시차)를 잰다.</td><td>광년(ly), 파섹(pc)</td></tr>
+        <tr><td>밝기</td><td>지구에서 보이는 밝기를 재고, 거리를 이용해 실제 밝기를 구한다.</td><td>겉보기 등급, 절대 등급</td></tr>
+        <tr><td>색(온도)</td><td>별빛의 색을 본다. 파랄수록 뜨겁고 붉을수록 차갑다.</td><td>분광형(O B A F G K M), 표면 온도(K)</td></tr>
+        <tr><td>크기</td><td>표면 온도와 실제 밝기로 계산한다. 온도가 같다면 더 밝은 별이 더 크다.</td><td>태양의 몇 배</td></tr>
+        <tr><td>별자리</td><td>하늘의 어느 쪽에 보이는지로 나눈다.</td><td>88개 별자리</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>*같은 별자리의 별이라고 서로 가까이 있는 것은 아니다. 지구에서 볼 때 같은 쪽에 있을 뿐이다. 오리온자리의 베텔게우스는 약 640광년, 리겔은 약 860광년 떨어져 있다.</li>
     </ul>
 
     <h1>연주시차(parallax) : 지구 공전 궤도의 지름(6개월 간격의 지구 위치 사이)과 별 사이에 만들어지는 각도(시차)의 절반(1/2)</h1>
@@ -61,7 +82,7 @@
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 연주 시차(d = 1/p)와 겉보기·절대 등급(m − M 원근 판별)</summary>
+      <summary>지도 노트 · 연주 시차(d = 1/p)와 겉보기·절대 등급(m − M 원근 판별)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           "우주선을 보내 줄자로 잴 수도 없는 수십 광년 밖의 별까지 거리를 천문학자들은 어떻게 알아낼까?",
@@ -96,12 +117,79 @@
 
     <h1>색과 온도</h1>
     <ul>
+      <li>별은 표면 온도가 높을수록 푸르게, 낮을수록 붉게 보인다.
+      <ul>
+        <li>쇠를 불에 달구면 처음에는 검붉다가 노랗게, 더 뜨거워지면 하얗게 빛나는 것과 같다.</li>
+        <li>빨강이 뜨거운 물, 파랑이 찬물인 수도꼭지 표시와는 반대이다.</li>
+      </ul>
+      </li>
+    </ul>
+    <div class="img-box" style="overflow-x:auto">
+      <svg class="no-invert" viewBox="0 0 700 170" width="700" height="170" style="min-width:525px;max-width:calc(100% - 12px);height:auto" role="img" aria-label="분광형에 따른 별의 색과 표면 온도. 왼쪽 O형이 가장 뜨겁고 푸르며, 오른쪽 M형이 가장 차갑고 붉다.">
+        <rect x="0" y="0" width="700" height="170" fill="#0b1226" rx="6" />
+        <rect x="8" y="8" width="684" height="154" fill="#0b1226" rx="6" />
+        <circle cx="58" cy="58" r="22" fill="#7da2ff" />
+        <text x="58" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0">O형</text>
+        <text x="58" y="102" font-size="12.5" font-weight="700" text-anchor="middle" fill="#f1f5f9">청색</text>
+        <text x="58" y="122" font-size="11" text-anchor="middle" fill="#cbd5e1">30,000 이상</text>
+        <circle cx="155" cy="58" r="22" fill="#a9c4ff" />
+        <text x="155" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0">B형</text>
+        <text x="155" y="102" font-size="12.5" font-weight="700" text-anchor="middle" fill="#f1f5f9">청백색</text>
+        <text x="155" y="122" font-size="11" text-anchor="middle" fill="#cbd5e1">10,000~30,000</text>
+        <circle cx="252" cy="58" r="22" fill="#ffffff" />
+        <text x="252" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0">A형</text>
+        <text x="252" y="102" font-size="12.5" font-weight="700" text-anchor="middle" fill="#f1f5f9">백색</text>
+        <text x="252" y="122" font-size="11" text-anchor="middle" fill="#cbd5e1">7,500~10,000</text>
+        <circle cx="349" cy="58" r="22" fill="#fff8d6" />
+        <text x="349" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0">F형</text>
+        <text x="349" y="102" font-size="12.5" font-weight="700" text-anchor="middle" fill="#f1f5f9">황백색</text>
+        <text x="349" y="122" font-size="11" text-anchor="middle" fill="#cbd5e1">6,000~7,500</text>
+        <circle cx="446" cy="58" r="22" fill="#ffe566" />
+        <text x="446" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0">G형</text>
+        <text x="446" y="102" font-size="12.5" font-weight="700" text-anchor="middle" fill="#f1f5f9">황색</text>
+        <text x="446" y="122" font-size="11" text-anchor="middle" fill="#cbd5e1">5,000~6,000</text>
+        <circle cx="543" cy="58" r="22" fill="#ffab4d" />
+        <text x="543" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0">K형</text>
+        <text x="543" y="102" font-size="12.5" font-weight="700" text-anchor="middle" fill="#f1f5f9">주황색</text>
+        <text x="543" y="122" font-size="11" text-anchor="middle" fill="#cbd5e1">3,500~5,000</text>
+        <circle cx="640" cy="58" r="22" fill="#ff6b4a" />
+        <text x="640" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0">M형</text>
+        <text x="640" y="102" font-size="12.5" font-weight="700" text-anchor="middle" fill="#f1f5f9">적색</text>
+        <text x="640" y="122" font-size="11" text-anchor="middle" fill="#cbd5e1">3,500 이하</text>
+        <text x="24" y="150" font-size="11.5" font-weight="700" fill="#93c5fd">← 뜨겁다(K)</text>
+        <text x="676" y="150" font-size="11.5" font-weight="700" text-anchor="end" fill="#fca5a5">차갑다 →</text>
+        <text x="446" y="150" font-size="11.5" text-anchor="middle" fill="#fde68a">태양은 G형(약 5,800 K)</text>
+      </svg>
+      <span class="caption">별의 색과 표면 온도</span>
+    </div>
+    <div style="overflow-x:auto">
+    <table class="striped all-td-center">
+      <caption>분광형에 따른 별의 예</caption>
+      <thead>
+        <tr>
+          <th>O</th>
+          <th>B</th>
+          <th>A</th>
+          <th>F</th>
+          <th>G</th>
+          <th>K</th>
+          <th>M</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>민타카</td><td>리겔<br>스피카</td><td>시리우스<br>베가</td><td>프로키온<br>북극성</td><td>태양<br>카펠라</td><td>아크투루스<br>알데바란</td><td>베텔게우스<br>안타레스</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>색으로 알 수 있는 것은 표면 온도뿐이다. 베텔게우스(3,500 K)는 시리우스(9,940 K)보다 차갑지만, 크기가 태양의 약 950배나 되어 실제로는 훨씬 밝다(절대 등급 -5.8과 1.46).</li>
+      <li>온도 구간은 자료마다 조금씩 다르다. 순서(청 - 청백 - 백 - 황백 - 황 - 주황 - 적)를 기억하면 된다.</li>
       <li>색깔과 온도, 한국천문연구원, <a href="https://astro.kasi.re.kr/learning/pageView/5042" target="_blank">https://astro.kasi.re.kr/learning/pageView/5042</a></li>
       <li>색온도(color temperature)란 무엇인가? <a href="https://trts1004.tistory.com/12109206" target="_blank">https://trts1004.tistory.com/12109206</a></li>
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 별의 색과 표면 온도(OBAFGKM · 청백황적)</summary>
+      <summary>지도 노트 · 별의 색과 표면 온도(OBAFGKM · 청백황적)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           "빨간색 별과 파란색 별 중 어느 별의 표면 온도가 더 높을까?",
@@ -141,28 +229,40 @@
     </details>
 
     <h1>겉보기 기준 top10(주요 밝은 별 및 북극성 비교, 참고용)</h1>
-    <ul>
-      <li>이름							별자리							겉보기 	절대 		거리(광년)	색온도(K)	크기
-      <ul>
-        <li>등급		등급										(태양:1)</li>
-      </ul>
-      </li>
-      <li>시리우스(Sirius)			큰개자리(Canis Major)	-1.46		1.46		8.6			9,940		1.8		*가장 밝게 보이는(지구에서)</li>
-      <li>카노푸스(Canopus)		용골자리(Carina)				-0.72	-5.6		310			7,350		71</li>
-      <li>아크투루스(Arcturus)	목동자리(Boötes)				-0.04	-0.3		37			4,300		25.7</li>
-      <li>베가(Vega)					거문고자리(Lyra)				0.03		0.58		25			9,500		2.3</li>
-      <li>카펠라(Capella)			마차부자리(Auriga)			0.08		-0.48		42			4,900		12</li>
-      <li>리겔(Rigel)					오리온자리(Orion)			0.13		-7.0		860			12,100		78		*상당히 뜨거운</li>
-      <li>프로키온(Procyon)		작은개자리(Canis Minor)	0.38		2.65		11.4			6,500		1.4		*비교적 가까운 별(시리우스 8.6광년, 알파 센타우리 4.4광년이 더 가까움)</li>
-      <li>폴룩스(Pollux)			쌍둥이자리(Gemini)			1.15		1.09		34			4,600		8.8</li>
-      <li>데네브(Deneb)				백조자리(Cygnus)				1.25		-8.4		약 2,600		8,525		약 203	*매우 멀지만 극도로 밝은 초거성</li>
-      <li>알데바란(Aldebaran)	황소자리(Taurus)			0.85		-0.7		65			3,900		44</li>
-      <li>베텔게우스(Betelgeuse)	오리온자리(Orion)		0.42		-5.8		640			3,500		950		*상당히 큰</li>
-      <li>북극성(Polaris)			작은곰자리(Ursa Minor)	2.02		-3.6		433			6,015		약 38~46	*가장 유명한</li>
-    </ul>
+    <div style="overflow-x:auto">
+    <table class="striped all-td-center">
+      <caption>주요 밝은 별과 북극성</caption>
+      <thead>
+        <tr>
+          <th>이름</th>
+          <th>별자리</th>
+          <th>겉보기 등급</th>
+          <th>절대 등급</th>
+          <th>거리(광년)</th>
+          <th>색온도(K)</th>
+          <th>크기(태양:1)</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>시리우스(Sirius)</td><td>큰개자리(Canis Major)</td><td>-1.46</td><td>1.46</td><td>8.6</td><td>9,940</td><td>1.8</td><td>가장 밝게 보이는(지구에서)</td></tr>
+        <tr><td>카노푸스(Canopus)</td><td>용골자리(Carina)</td><td>-0.72</td><td>-5.6</td><td>310</td><td>7,350</td><td>71</td><td></td></tr>
+        <tr><td>아크투루스(Arcturus)</td><td>목동자리(Boötes)</td><td>-0.04</td><td>-0.3</td><td>37</td><td>4,300</td><td>25.7</td><td></td></tr>
+        <tr><td>베가(Vega)</td><td>거문고자리(Lyra)</td><td>0.03</td><td>0.58</td><td>25</td><td>9,500</td><td>2.3</td><td></td></tr>
+        <tr><td>카펠라(Capella)</td><td>마차부자리(Auriga)</td><td>0.08</td><td>-0.48</td><td>42</td><td>4,900</td><td>12</td><td></td></tr>
+        <tr><td>리겔(Rigel)</td><td>오리온자리(Orion)</td><td>0.13</td><td>-7.0</td><td>860</td><td>12,100</td><td>78</td><td>상당히 뜨거운</td></tr>
+        <tr><td>프로키온(Procyon)</td><td>작은개자리(Canis Minor)</td><td>0.38</td><td>2.65</td><td>11.4</td><td>6,500</td><td>2.0</td><td>비교적 가까운 별(시리우스 8.6광년, 알파 센타우리 4.4광년이 더 가까움)</td></tr>
+        <tr><td>폴룩스(Pollux)</td><td>쌍둥이자리(Gemini)</td><td>1.15</td><td>1.09</td><td>34</td><td>4,600</td><td>8.8</td><td></td></tr>
+        <tr><td>데네브(Deneb)</td><td>백조자리(Cygnus)</td><td>1.25</td><td>-8.4</td><td>약 2,600</td><td>8,525</td><td>약 203</td><td>매우 멀지만 극도로 밝은 초거성</td></tr>
+        <tr><td>알데바란(Aldebaran)</td><td>황소자리(Taurus)</td><td>0.85</td><td>-0.7</td><td>65</td><td>3,900</td><td>44</td><td></td></tr>
+        <tr><td>베텔게우스(Betelgeuse)</td><td>오리온자리(Orion)</td><td>0.42</td><td>-5.8</td><td>640</td><td>3,500</td><td>950</td><td>상당히 큰</td></tr>
+        <tr><td>북극성(Polaris)</td><td>작은곰자리(Ursa Minor)</td><td>2.02</td><td>-3.6</td><td>433</td><td>6,015</td><td>약 38~46</td><td>가장 유명한</td></tr>
+      </tbody>
+    </table>
+    </div>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 실제 밝은 별 데이터로 m − M · 색온도 · 크기 탐구하기</summary>
+      <summary>지도 노트 · 실제 밝은 별 데이터로 m − M · 색온도 · 크기 탐구하기</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           "이 표에서 10 pc(약 32.6광년)보다 지구에 더 가까운 별을 '거리' 칸을 가린 채 겉보기·절대 등급만 보고 골라낼 수 있을까?",
@@ -227,7 +327,7 @@
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 우리은하 구조와 성단(산개/구상)·성운(방출/반사/암흑)</summary>
+      <summary>지도 노트 · 우리은하 구조와 성단(산개/구상)·성운(방출/반사/암흑)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           "여름밤 시골 하늘에서 보이는 뿌연 띠(은하수)는 실제로 무엇일까? 왜 하늘 전체에 고루 퍼지지 않고 한 줄기 '띠' 모양으로 보일까?",
@@ -271,13 +371,45 @@
 
     <h1>우주의 팽창(Expansion of the universe)</h1>
     <ul>
-      <li>도플러 효과(멀어지는 물체로부터 오는 파장이 길어지는 효과)로 인해 관측 가능한 천체(외부 은하)가 점점 멀어지고 있음을 추측하였다.</li>
-      <li>우주의 중심이 없다.</li>
-      <li>역산하면 약 138억 년 전에 우주가 한 점이었다고 예측하고 있다.</li>
+      <li>도플러 효과(멀어지는 물체로부터 오는 파장이 길어지는 효과)로 인해 관측 가능한 천체(외부 은하)가 점점 멀어지고 있음을 추측하였다.
+      <ul>
+        <li>허블은 멀리 있는 은하일수록 더 빠르게 멀어진다는 것을 알아냈다. 거리가 2배이면 멀어지는 속도도 2배이다.</li>
+      </ul>
+      </li>
+      <li>우주의 중심이 없다.
+      <ul>
+        <li>멀리 있는 은하가 모두 우리에게서 멀어지니 우리가 중심인 것 같지만, 다른 은하에서 보아도 똑같이 보인다. 스티커를 붙인 풍선을 불어 보면 알 수 있다.</li>
+      </ul>
+      </li>
+    </ul>
+    <table class="striped all-td-left">
+      <caption>풍선으로 이해하는 우주의 팽창</caption>
+      <thead>
+        <tr>
+          <th>풍선</th>
+          <th>우주</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>풍선의 표면(안쪽의 공기가 아니다)</td><td>우주 공간</td></tr>
+        <tr><td>붙여 둔 스티커</td><td>은하</td></tr>
+        <tr><td>풍선을 불면 스티커 사이가 벌어진다.</td><td>공간이 늘어나 은하 사이가 멀어진다.</td></tr>
+        <tr><td>스티커의 크기는 그대로이다.</td><td>은하, 태양계, 지구는 커지지 않는다. 중력 등으로 묶여 있기 때문이다.</td></tr>
+        <tr><td>어느 스티커에서 보아도 나머지가 멀어진다.</td><td>팽창의 중심은 없다.</td></tr>
+        <tr><td>3 cm 떨어진 스티커가 6 cm로 벌어지는 동안, 6 cm 떨어진 스티커는 12 cm로 벌어진다.</td><td>2배 먼 은하가 2배 빠르게 멀어진다.</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>역산하면 약 138억 년 전에 우주가 한 점이었다고 예측하고 있다.
+      <ul>
+        <li>매우 뜨겁고 빽빽한 한 점에서 시작해 팽창하면서 식었다는 설명을 대폭발(빅뱅) 우주론이라고 한다. 우주가 커질수록 온도와 밀도는 낮아진다.</li>
+        <li>*빅뱅은 빈 공간에서 폭탄이 터진 것이 아니다. 공간 자체가 늘어나기 시작한 일이다.</li>
+      </ul>
+      </li>
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 허블의 우주 팽창(풍선 비유)과 빅뱅 우주론</summary>
+      <summary>지도 노트 · 허블의 우주 팽창(풍선 비유)과 빅뱅 우주론</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           "허블이 관측해 보니 거의 모든 외부 은하가 우리은하로부터 멀어지고 있었고, 멀리 있는 은하일수록 더 빠르게 멀어지고 있었다. 그렇다면 우리은하가 우주의 정중앙(중심)일까?",
@@ -308,28 +440,38 @@
     </details>
 
     <h1>우주 탐사 이벤트</h1>
-    <ul>
-      <li>제목	연도	국가	설명</li>
-      <li>최초 인공위성			 	1957	소련	스푸트니크 1호</li>
-      <li>최초 유인 우주선			1961	소련	보스토크 1호, 유리 가가린</li>
-      <li>최초 유인 달 착륙			1969	미국	아폴로 11호, 닐 암스트롱</li>
-      <li>최초 태양계 밖 탐사		1977	미국	보이저 1호, 현재 진행 중</li>
-      <li>최초 GPS					1978	미국	블록1 위성(1983배치)</li>
-      <li>허블 우주 망원경			1990	미국	우주 팽창 측정: 우주 나이 확인 (*최초는 아니다)</li>
-      <li>국제 우주 정거장			1998	15개국	인공위성 상에서 조립, 장기 우주 체류 연구 진행</li>
-      <li>화성 탐사					2004	미국	화성 표면 탐사를 위한 탐사차(로버) 착륙</li>
-      <li>한국 최초 우주인			2008	한국	이소연 박사, 러시아 소유즈 &gt; ISS (11일)</li>
-      <li>케플러 우주 망원경		2009	미국	수천 개의 외계 행성 발견</li>
-      <li>명왕성 탐사				2015	미국	뉴 허라이즌스 탐사선</li>
-      <li>1단 추진체 재사용		2017(최초 재사용, 2018년 블록5 도입)	미국	SpaceX, Falcon 9</li>
-      <li>제임스 웹 우주 망원경	2021	미국	적외선 관측으로 더 높은 해상도·초기 우주 촬영</li>
-      <li>민간 우주관광				2021	미국	SpaceX, Inspiration4</li>
-      <li>한국형 발사체 성공		2022	한국	'누리호(KSLV-II)' 2차 발사 성공(1.5톤급 저궤도 탑재 능력, 성능검증위성 궤도 안착)</li>
-      <li>달 탐사						2022	한국	'다누리(KPLO)' 달 궤도 진입 성공 및 임무 수행</li>
-    </ul>
+    <table class="striped all-td-left">
+      <caption>우주 탐사 연표</caption>
+      <thead>
+        <tr>
+          <th>제목</th>
+          <th>연도</th>
+          <th>국가</th>
+          <th>설명</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>최초 인공위성</td><td>1957</td><td>소련</td><td>스푸트니크 1호</td></tr>
+        <tr><td>최초 유인 우주선</td><td>1961</td><td>소련</td><td>보스토크 1호, 유리 가가린</td></tr>
+        <tr><td>최초 유인 달 착륙</td><td>1969</td><td>미국</td><td>아폴로 11호, 닐 암스트롱</td></tr>
+        <tr><td>최초 태양계 밖 탐사</td><td>1977</td><td>미국</td><td>보이저 1호 발사. 2012년 태양권을 벗어나 지금도 비행 중</td></tr>
+        <tr><td>최초 GPS</td><td>1978</td><td>미국</td><td>블록1 위성(1983배치)</td></tr>
+        <tr><td>허블 우주 망원경</td><td>1990</td><td>미국</td><td>우주 팽창 측정: 우주 나이 확인 (*최초는 아니다)</td></tr>
+        <tr><td>국제 우주 정거장</td><td>1998</td><td>15개국</td><td>지구 궤도에서 조립, 장기 우주 체류 연구 진행</td></tr>
+        <tr><td>화성 탐사</td><td>2004</td><td>미국</td><td>화성 표면 탐사를 위한 탐사차(로버) 착륙</td></tr>
+        <tr><td>한국 최초 우주인</td><td>2008</td><td>한국</td><td>이소연 박사, 러시아 소유즈 &gt; ISS (11일)</td></tr>
+        <tr><td>케플러 우주 망원경</td><td>2009</td><td>미국</td><td>수천 개의 외계 행성 발견</td></tr>
+        <tr><td>명왕성 탐사</td><td>2015</td><td>미국</td><td>뉴 허라이즌스 탐사선</td></tr>
+        <tr><td>1단 추진체 재사용</td><td>2017</td><td>미국</td><td>SpaceX, Falcon 9 (최초 재사용, 2018년 블록5 도입)</td></tr>
+        <tr><td>제임스 웹 우주 망원경</td><td>2021</td><td>미국</td><td>적외선 관측으로 더 높은 해상도·초기 우주 촬영</td></tr>
+        <tr><td>민간 우주관광</td><td>2021</td><td>미국</td><td>SpaceX, Inspiration4</td></tr>
+        <tr><td>한국형 발사체 성공</td><td>2022</td><td>한국</td><td>'누리호(KSLV-II)' 2차 발사 성공(1.5톤급 저궤도 탑재 능력, 성능검증위성 궤도 안착)</td></tr>
+        <tr><td>달 탐사</td><td>2022</td><td>한국</td><td>'다누리(KPLO)' 달 궤도 진입 성공 및 임무 수행</td></tr>
+      </tbody>
+    </table>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 우주 탐사의 의의·인공위성 오개념과 한국 우주 개발</summary>
+      <summary>지도 노트 · 우주 탐사의 의의·인공위성 오개념과 한국 우주 개발</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           "지상에도 거대한 천체 망원경이 많은데, 왜 막대한 비용을 들여 허블·제임스 웹 우주 망원경을 우주 공간에 띄울까?",

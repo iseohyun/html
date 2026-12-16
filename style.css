@@ -4368,7 +4368,7 @@ article .auto-overview-pages a:hover {
 :root:is([data-skin="dark"], [data-skin="navy"]) :is(.hljs-comment, .hljs-quote, .hljs-meta, .hljs-deletion) { color: var(--muted); }
 :root:is([data-skin="dark"], [data-skin="navy"]) .hljs-ln-n { color: var(--muted); }
 
-/* 초임교사 지도 첨삭 블록 (<details class="teacher-note" open>) */
+/* 지도 노트 블록 (<details class="teacher-note" open>) */
 article details.teacher-note {
   box-sizing: border-box;
   margin: 18px 0 26px;

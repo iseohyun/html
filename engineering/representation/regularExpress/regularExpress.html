@@ -355,7 +355,7 @@ console.log(DATE_RE.test("2026/12/10")); // false</code></pre>
     </p>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 정규표현식의 본질과 한계</summary>
+      <summary>지도 노트 · 정규표현식의 본질과 한계</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           (1) "회원가입 폼에서 전화번호 100만 개를 검사해야 하는데, <code>if</code>문으로 <code>str[3] == '-'</code>처럼 짜면 어떤 문제가 생길까요?"
@@ -749,7 +749,7 @@ console.log(/^[ㄱ-힣]+$/.test("漢字㈜㎡"));            // true  (버그!)
 console.log(/^[가-힣ㄱ-ㅎㅏ-ㅣ]+$/.test("漢字"));      // false (정상)</code></pre>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 기본 문법, 문자 클래스, 한글 범위</summary>
+      <summary>지도 노트 · 기본 문법, 문자 클래스, 한글 범위</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           (1) "파일 이름 <code>report.pdf</code>를 찾으려고 패턴을 <code>report.pdf</code>라고 썼더니 <code>reportXpdf</code>도 걸려 나왔습니다. 왜 그럴까요?"
@@ -1044,7 +1044,7 @@ const safeQuoted = /"[^"]*"/g;
 console.log('"hello" and "world"'.match(safeQuoted)); // ['"hello"', '"world"']</code></pre>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 수량자와 탐욕적·게으른·소유적 매칭</summary>
+      <summary>지도 노트 · 수량자와 탐욕적·게으른·소유적 매칭</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           (1) "<code>&lt;b&gt;사과&lt;/b&gt;와 &lt;i&gt;배&lt;/i&gt;</code>에서 <code>&lt;.*&gt;</code>를 실행하면 태그 4개가 잡힐까요, 아니면 문장 전체 1개가 잡힐까요?"
@@ -1331,7 +1331,7 @@ print(re.sub(r"(\d+)", r"\g&lt;1&gt;0", "가격: 5원, 12원"))
 # 출력: "가격: 50원, 120원"</code></pre>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 그룹화, 선택 연산자 우선순위, 캡처와 역참조</summary>
+      <summary>지도 노트 · 그룹화, 선택 연산자 우선순위, 캡처와 역참조</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           (1) "<code>^cat|dog$</code>가 왜 <code>"catalog"</code>와 <code>"hotdog"</code>을 둘 다 통과시킬까요? 수학 식 <code>2 + 3 × 4</code>의 연산자 우선순위와 비교해 봅시다."
@@ -1668,7 +1668,7 @@ except re.error as e:
 print(re.findall(r"USD\s+(\d+)", "USD   120, USD 45"))  # ['120', '45']</code></pre>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 전후방 탐색과 폭 0(Zero-width) 원리</summary>
+      <summary>지도 노트 · 전후방 탐색과 폭 0(Zero-width) 원리</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           (1) "문자열 <code>"1234567"</code>에서 어떤 글자도 지우지 않고 사이사이에 <code>,</code>만 끼워 넣으려면, 정규표현식이 무엇을 매칭해야 할까요?"
@@ -1975,7 +1975,7 @@ grep -E "2026-[0-9]{2}-[0-9]{2}" server.log
 grep -oP '(?&lt;=user_id=)\d+' server.log</code></pre>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 플래그 함정과 언어·도구별 방언 차이</summary>
+      <summary>지도 노트 · 플래그 함정과 언어·도구별 방언 차이</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           (1) "자바스크립트에서 <code>const re = /\d+/g;</code>를 만들어 <code>re.test("123")</code>을 두 번 연속 호출하면 둘 다 <code>true</code>가 나올까요?"
@@ -2224,7 +2224,7 @@ for n in (18, 20, 22, 24):
     </ol>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · DFA/NFA 엔진 원리와 ReDoS 보안</summary>
+      <summary>지도 노트 · DFA/NFA 엔진 원리와 ReDoS 보안</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           (1) "단 30글자짜리 문자열 하나를 웹 서버에 보냈을 뿐인데 서버 전체가 먹통이 될 수 있을까요? 정규표현식 하나로 어떻게 가능할까요?"
@@ -2555,7 +2555,7 @@ console.log(maskRrn("등록번호: 950101-1234567"));     // "등록번호: 9501
     </div>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 실전 패턴 도감과 테스트 주도 디버깅</summary>
+      <summary>지도 노트 · 실전 패턴 도감과 테스트 주도 디버깅</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           (1) "인터넷에서 복사해 온 500글자짜리 이메일 정규표현식과 60글자짜리 실무 정규표현식 중, 실무 팀에서는 왜 짧은 쪽을 선호하고 나머지는 인증 메일에 맡길까요?"

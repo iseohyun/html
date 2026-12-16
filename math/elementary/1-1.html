@@ -119,10 +119,33 @@
     <ul>
       <li>이는 일보다 하나 크다.</li>
       <li>이는 사보다 둘 작다.</li>
+      <li>수를 차례대로 쓰면 하나씩 커진다. 바로 앞의 수는 하나 작은 수, 바로 뒤의 수는 하나 큰 수이다.</li>
+      <li>귤 세 개를 하나씩 먹으면 3, 2, 1로 줄다가 아무것도 남지 않는다. 아무것도 없는 것을 <strong>0</strong>이라 쓰고 '영'이라고 읽는다.</li>
+      <li>'셋째'는 순서이고 '세 개'는 개수이다. 어느 쪽부터 세는지도 살핀다.</li>
     </ul>
+    <div class="img-box" style="overflow-x:auto">
+      <svg viewBox="0 0 560 130" width="560" height="130" style="min-width:420px;max-width:calc(100% - 12px);height:auto" role="img" aria-label="왼쪽에서 셋째는 동그라미 하나, 왼쪽에서 세 개는 동그라미 세 개를 색칠한다.">
+        <rect x="0" y="0" width="560" height="130" fill="#ffffff" rx="6" />
+        <text x="20" y="48" font-size="14" font-weight="700" fill="#334155">왼쪽에서 셋째</text>
+        <circle cx="190" cy="43" r="17" fill="#ffffff" stroke="#92400e" stroke-width="1.5" />
+        <circle cx="238" cy="43" r="17" fill="#ffffff" stroke="#92400e" stroke-width="1.5" />
+        <circle cx="286" cy="43" r="17" fill="#f59e0b" stroke="#92400e" stroke-width="1.5" />
+        <circle cx="334" cy="43" r="17" fill="#ffffff" stroke="#92400e" stroke-width="1.5" />
+        <circle cx="382" cy="43" r="17" fill="#ffffff" stroke="#92400e" stroke-width="1.5" />
+        <text x="440" y="48" font-size="13" fill="#334155">한 개만 색칠한다.</text>
+        <text x="20" y="98" font-size="14" font-weight="700" fill="#334155">왼쪽에서 세 개</text>
+        <circle cx="190" cy="93" r="17" fill="#f59e0b" stroke="#92400e" stroke-width="1.5" />
+        <circle cx="238" cy="93" r="17" fill="#f59e0b" stroke="#92400e" stroke-width="1.5" />
+        <circle cx="286" cy="93" r="17" fill="#f59e0b" stroke="#92400e" stroke-width="1.5" />
+        <circle cx="334" cy="93" r="17" fill="#ffffff" stroke="#92400e" stroke-width="1.5" />
+        <circle cx="382" cy="93" r="17" fill="#ffffff" stroke="#92400e" stroke-width="1.5" />
+        <text x="440" y="98" font-size="13" fill="#334155">세 개를 색칠한다.</text>
+      </svg>
+      <span class="caption">순서(셋째)와 개수(세 개)의 차이</span>
+    </div>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 9까지의 수 (수 감각·일대일 대응·기수와 서수의 분리)</summary>
+      <summary>지도 노트 · 9까지의 수 (수 감각·일대일 대응·기수와 서수의 분리)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           <ol>
@@ -165,7 +188,7 @@
     <img src="../common/shape_pole1.svg" style="width:100px" />
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 여러 가지 모양 (입체도형의 이름 암기보다 특징 분류와 감각 조작)</summary>
+      <summary>지도 노트 · 여러 가지 모양 (입체도형의 이름 암기보다 특징 분류와 감각 조작)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           <ol>
@@ -195,8 +218,35 @@
 
     <h1>덧셈과 뺄셈</h1>
     <h2>합치기/가르기</h2>
-    <img src="../common/merge_split_M.svg" style="width:100px" />
-    <img src="../common/merge_split_S.svg" style="width:100px" />
+    <ul>
+      <li>합치기(모으기) : 두 수를 하나로 모은다. 4와 3을 모으면 7이 된다.</li>
+      <li>가르기 : 한 수를 두 수로 나눈다. 5는 4와 1로 가를 수 있고, 2와 3으로도 가를 수 있다.</li>
+    </ul>
+    <img src="../common/merge_split_M.svg" alt="4와 3을 모으면 7" style="width:100px" />
+    <img src="../common/merge_split_S.svg" alt="5를 4와 1로 가르기" style="width:100px" />
+    <table class="striped last-td-left">
+      <caption>여러 가지 방법으로 가르기</caption>
+      <thead>
+        <tr>
+          <th>수</th>
+          <th>두 수로 가르기</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2</td><td>1과 1</td></tr>
+        <tr><td>3</td><td>1과 2, 2와 1</td></tr>
+        <tr><td>4</td><td>1과 3, 2와 2, 3과 1</td></tr>
+        <tr><td>5</td><td>1과 4, 2와 3, 3과 2, 4와 1</td></tr>
+        <tr><td>6</td><td>1과 5, 2와 4, 3과 3, 4와 2, 5와 1</td></tr>
+        <tr><td>7</td><td>1과 6, 2와 5, 3과 4, 4와 3, 5와 2, 6과 1</td></tr>
+        <tr><td>8</td><td>1과 7, 2와 6, 3과 5, 4와 4, 5와 3, 6과 2, 7과 1</td></tr>
+        <tr><td>9</td><td>1과 8, 2와 7, 3과 6, 4와 5, 5와 4, 6과 3, 7과 2, 8과 1</td></tr>
+      </tbody>
+    </table>
+    <p>
+      표를 외우기보다 바둑돌을 놓고 하나씩 옮기며 찾아봅니다. 8 + 5를 계산할 때 5를 2와 3으로 바로 가를 수 있으면 다음 학기가 쉬워집니다.
+    </p>
+
     <h2>기호</h2>
     <p>
       범위 : 1 ~ 9의 한 자릿수 덧셈과 뺄셈(큰 수 - 작은 수)
@@ -204,9 +254,29 @@
     <p>
       +(더하기), -(빼기), =(등호) 기호를 배웁니다.
     </p>
+    <table class="striped all-td-center">
+      <caption>식을 쓰고 읽기</caption>
+      <thead>
+        <tr>
+          <th>식</th>
+          <th>읽기</th>
+          <th>언제 쓸까?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>4 + 3 = 7</td><td>4 더하기 3은 7과 같습니다.<br>4와 3의 합은 7입니다.</td><td>더 들어올 때<br>둘을 합칠 때</td></tr>
+        <tr><td>7 - 3 = 4</td><td>7 빼기 3은 4와 같습니다.<br>7과 3의 차는 4입니다.</td><td>덜어 낼 때<br>어느 쪽이 얼마나 더 많은지 견줄 때</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>=는 답을 쓰라는 표시가 아니라 왼쪽과 오른쪽이 같다는 뜻이다. 그래서 7 = 4 + 3도 맞고, 4 + 3 = 5 + 2도 맞다.</li>
+      <li>0을 더하거나 빼면 그대로이다. 5 + 0 = 5, 5 - 0 = 5</li>
+      <li>같은 수를 빼면 0이 된다. 5 - 5 = 0</li>
+      <li>4, 3, 7로 식을 네 개 만들 수 있다. 4 + 3 = 7, 3 + 4 = 7, 7 - 3 = 4, 7 - 4 = 3</li>
+    </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 덧셈과 뺄셈 (모으기·가르기에서 등호와 연산의 의미 구조로)</summary>
+      <summary>지도 노트 · 덧셈과 뺄셈 (모으기·가르기에서 등호와 연산의 의미 구조로)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           <ol>
@@ -250,7 +320,7 @@
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 비교하기 (측정 속성의 분화와 공정한 직접 비교의 원리)</summary>
+      <summary>지도 노트 · 비교하기 (측정 속성의 분화와 공정한 직접 비교의 원리)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           <ol>
@@ -286,9 +356,85 @@
       <li>십, 이십, 삼십, 사십, 오십</li>
       <li>열, 스물, 서른, 마흔, 쉰</li>
     </ul>
+    <p>
+      많은 수는 10개씩 묶어서 셉니다. 묶음의 수를 앞에, 낱개의 수를 뒤에 씁니다.
+    </p>
+    <div class="img-box" style="overflow-x:auto">
+      <svg viewBox="0 0 560 170" width="560" height="170" style="min-width:420px;max-width:calc(100% - 12px);height:auto" role="img" aria-label="23은 10개씩 묶음 2개와 낱개 3개이다.">
+        <rect x="0" y="0" width="560" height="170" fill="#ffffff" rx="6" />
+        <rect x="40" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="47" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="54" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="61" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="68" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="75" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="82" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="89" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="96" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="103" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="36" y="54" width="78" height="10" fill="#dc2626" rx="3" />
+        <text x="75" y="118" font-size="14" font-weight="700" text-anchor="middle" fill="#334155">10</text>
+        <rect x="140" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="147" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="154" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="161" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="168" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="175" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="182" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="189" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="196" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="203" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="136" y="54" width="78" height="10" fill="#dc2626" rx="3" />
+        <text x="175" y="118" font-size="14" font-weight="700" text-anchor="middle" fill="#334155">10</text>
+        <rect x="262" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="280" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <rect x="298" y="24" width="5" height="74" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" rx="2" />
+        <text x="283" y="118" font-size="14" font-weight="700" text-anchor="middle" fill="#334155">3</text>
+        <text x="125" y="144" font-size="13" text-anchor="middle" fill="#334155">10개씩 묶음 2개</text>
+        <text x="283" y="144" font-size="13" text-anchor="middle" fill="#334155">낱개 3개</text>
+        <line x1="344" y1="60" x2="372" y2="60" stroke="#64748b" stroke-width="2" />
+        <polygon points="380,60 371,63.6 371,56.4" fill="#64748b" />
+        <rect x="400" y="24" width="60" height="70" fill="#eff6ff" stroke="#2563eb" stroke-width="1" />
+        <rect x="460" y="24" width="60" height="70" fill="#f0fdf4" stroke="#15803d" stroke-width="1" />
+        <text x="430" y="74" font-size="38" font-weight="700" text-anchor="middle" fill="#1e293b">2</text>
+        <text x="490" y="74" font-size="38" font-weight="700" text-anchor="middle" fill="#1e293b">3</text>
+        <text x="430" y="118" font-size="13" text-anchor="middle" fill="#334155">묶음</text>
+        <text x="490" y="118" font-size="13" text-anchor="middle" fill="#334155">낱개</text>
+        <text x="460" y="144" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">이십삼, 스물셋</text>
+      </svg>
+      <span class="caption">23을 묶음과 낱개로 나타내기</span>
+    </div>
+    <table class="striped all-td-center">
+      <caption>묶음과 낱개로 수 읽기</caption>
+      <thead>
+        <tr>
+          <th>10개씩 묶음</th>
+          <th>낱개</th>
+          <th>수</th>
+          <th>한자어</th>
+          <th>우리말</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>0</td><td>10</td><td>십</td><td>열</td></tr>
+        <tr><td>1</td><td>4</td><td>14</td><td>십사</td><td>열넷</td></tr>
+        <tr><td>1</td><td>9</td><td>19</td><td>십구</td><td>열아홉</td></tr>
+        <tr><td>2</td><td>0</td><td>20</td><td>이십</td><td>스물</td></tr>
+        <tr><td>2</td><td>3</td><td>23</td><td>이십삼</td><td>스물셋</td></tr>
+        <tr><td>3</td><td>5</td><td>35</td><td>삼십오</td><td>서른다섯</td></tr>
+        <tr><td>4</td><td>8</td><td>48</td><td>사십팔</td><td>마흔여덟</td></tr>
+        <tr><td>5</td><td>0</td><td>50</td><td>오십</td><td>쉰</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>같은 숫자라도 자리에 따라 크기가 다르다. 23의 2는 20이고, 32의 2는 2이다.</li>
+      <li>두 수의 크기 : 묶음의 수를 먼저 견주고, 같으면 낱개의 수를 견준다. 31은 29보다 크고, 27은 24보다 크다.</li>
+      <li>19 다음은 20, 29 다음은 30이다. 낱개가 10개 모이면 묶음이 하나 늘어난다.</li>
+      <li>쓰임에 따라 읽는 말이 다르다. 나이는 '스물다섯 살', 건물은 '이십오 층'이라고 한다.</li>
+    </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 50까지의 수 (10개씩 묶음의 단위화와 자릿값의 첫 만남)</summary>
+      <summary>지도 노트 · 50까지의 수 (10개씩 묶음의 단위화와 자릿값의 첫 만남)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           <ol>

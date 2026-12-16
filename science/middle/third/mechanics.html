@@ -48,12 +48,115 @@
       <li>t = time(시간, s),</li>
       <li>d = distance(이동 거리, m)</li>
       <li>가속도(a, acceleration) : 단위 시간당 변화한 속도 (m/s)/s = m/s<sup>2</sup></li>
-      <li>그래프로 그려보자</li>
-      <li>등속 운동 : 일정한 속력으로 직선 경로를 움직이는 운동</li>
+      <li>등속 운동 : 일정한 속력으로 직선 경로를 움직이는 운동
+      <ul>
+        <li>예) 에스컬레이터, 무빙워크, 컨베이어 벨트</li>
+      </ul>
+      </li>
+      <li>그래프로 그려보자
+      <ul>
+        <li>장난감 자동차 A는 4 m/s, B는 2 m/s로 달리고, C는 이미 6 m를 간 뒤 멈추어 있다. 같은 움직임을 세로축만 바꾸어 두 가지로 그렸다.</li>
+      </ul>
+      </li>
+    </ul>
+    <div class="img-box" style="overflow-x:auto">
+      <svg viewBox="0 0 740 312" width="740" height="312" style="min-width:555px;max-width:calc(100% - 12px);height:auto" role="img" aria-label="같은 움직임을 나타낸 두 그래프. 왼쪽 시간-이동 거리 그래프에서는 기울기가 속력이고, 오른쪽 시간-속력 그래프에서는 높이가 속력, 아래 넓이가 이동 거리이다.">
+        <rect x="0" y="0" width="740" height="312" fill="#ffffff" rx="6" />
+        <text x="180" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">시간-이동 거리 그래프</text>
+        <line x1="106" y1="262" x2="106" y2="60" stroke="#e2e8f0" stroke-width="1" />
+        <text x="106" y="278" font-size="11" text-anchor="middle" fill="#334155">1</text>
+        <line x1="152" y1="262" x2="152" y2="60" stroke="#e2e8f0" stroke-width="1" />
+        <text x="152" y="278" font-size="11" text-anchor="middle" fill="#334155">2</text>
+        <line x1="198" y1="262" x2="198" y2="60" stroke="#e2e8f0" stroke-width="1" />
+        <text x="198" y="278" font-size="11" text-anchor="middle" fill="#334155">3</text>
+        <line x1="244" y1="262" x2="244" y2="60" stroke="#e2e8f0" stroke-width="1" />
+        <text x="244" y="278" font-size="11" text-anchor="middle" fill="#334155">4</text>
+        <line x1="290" y1="262" x2="290" y2="60" stroke="#e2e8f0" stroke-width="1" />
+        <text x="290" y="278" font-size="11" text-anchor="middle" fill="#334155">5</text>
+        <line x1="60" y1="217" x2="302" y2="217" stroke="#e2e8f0" stroke-width="1" />
+        <text x="53" y="221" font-size="11" text-anchor="end" fill="#334155">5</text>
+        <line x1="60" y1="172" x2="302" y2="172" stroke="#e2e8f0" stroke-width="1" />
+        <text x="53" y="176" font-size="11" text-anchor="end" fill="#334155">10</text>
+        <line x1="60" y1="127" x2="302" y2="127" stroke="#e2e8f0" stroke-width="1" />
+        <text x="53" y="131" font-size="11" text-anchor="end" fill="#334155">15</text>
+        <line x1="60" y1="82" x2="302" y2="82" stroke="#e2e8f0" stroke-width="1" />
+        <text x="53" y="86" font-size="11" text-anchor="end" fill="#334155">20</text>
+        <text x="53" y="276" font-size="11" text-anchor="end" fill="#334155">0</text>
+        <line x1="60" y1="262" x2="310" y2="262" stroke="#334155" stroke-width="2" />
+        <polygon points="316,262 307,265.6 307,258.4" fill="#334155" />
+        <line x1="60" y1="262" x2="60" y2="52" stroke="#334155" stroke-width="2" />
+        <polygon points="60,46 63.6,55 56.4,55" fill="#334155" />
+        <text x="314" y="280" font-size="12" font-weight="700" text-anchor="end" fill="#334155"></text>
+        <text x="68" y="50" font-size="12" font-weight="700" fill="#334155">이동 거리(m)</text>
+        <text x="314" y="294" font-size="12" font-weight="700" text-anchor="end" fill="#334155">시간(s)</text>
+        <line x1="60" y1="262" x2="290" y2="82" stroke="#dc2626" stroke-width="3" />
+        <text x="250.9" y="96" font-size="14" font-weight="700" text-anchor="end" fill="#c53030">A</text>
+        <line x1="60" y1="262" x2="290" y2="172" stroke="#2563eb" stroke-width="3" />
+        <text x="271.6" y="170" font-size="14" font-weight="700" text-anchor="end" fill="#1d4ed8">B</text>
+        <line x1="60" y1="208" x2="290" y2="208" stroke="#15803d" stroke-width="3" />
+        <text x="296" y="213" font-size="14" font-weight="700" fill="#166534">C</text>
+        <text x="540" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="#334155">시간-속력 그래프</text>
+        <rect x="420" y="102" width="230" height="160" fill="rgba(220,38,38,0.13)" />
+        <line x1="466" y1="262" x2="466" y2="60" stroke="#e2e8f0" stroke-width="1" />
+        <text x="466" y="278" font-size="11" text-anchor="middle" fill="#334155">1</text>
+        <line x1="512" y1="262" x2="512" y2="60" stroke="#e2e8f0" stroke-width="1" />
+        <text x="512" y="278" font-size="11" text-anchor="middle" fill="#334155">2</text>
+        <line x1="558" y1="262" x2="558" y2="60" stroke="#e2e8f0" stroke-width="1" />
+        <text x="558" y="278" font-size="11" text-anchor="middle" fill="#334155">3</text>
+        <line x1="604" y1="262" x2="604" y2="60" stroke="#e2e8f0" stroke-width="1" />
+        <text x="604" y="278" font-size="11" text-anchor="middle" fill="#334155">4</text>
+        <line x1="650" y1="262" x2="650" y2="60" stroke="#e2e8f0" stroke-width="1" />
+        <text x="650" y="278" font-size="11" text-anchor="middle" fill="#334155">5</text>
+        <line x1="420" y1="222" x2="662" y2="222" stroke="#e2e8f0" stroke-width="1" />
+        <text x="413" y="226" font-size="11" text-anchor="end" fill="#334155">1</text>
+        <line x1="420" y1="182" x2="662" y2="182" stroke="#e2e8f0" stroke-width="1" />
+        <text x="413" y="186" font-size="11" text-anchor="end" fill="#334155">2</text>
+        <line x1="420" y1="142" x2="662" y2="142" stroke="#e2e8f0" stroke-width="1" />
+        <text x="413" y="146" font-size="11" text-anchor="end" fill="#334155">3</text>
+        <line x1="420" y1="102" x2="662" y2="102" stroke="#e2e8f0" stroke-width="1" />
+        <text x="413" y="106" font-size="11" text-anchor="end" fill="#334155">4</text>
+        <text x="413" y="276" font-size="11" text-anchor="end" fill="#334155">0</text>
+        <line x1="420" y1="262" x2="670" y2="262" stroke="#334155" stroke-width="2" />
+        <polygon points="676,262 667,265.6 667,258.4" fill="#334155" />
+        <line x1="420" y1="262" x2="420" y2="52" stroke="#334155" stroke-width="2" />
+        <polygon points="420,46 423.6,55 416.4,55" fill="#334155" />
+        <text x="674" y="280" font-size="12" font-weight="700" text-anchor="end" fill="#334155"></text>
+        <text x="428" y="50" font-size="12" font-weight="700" fill="#334155">속력(m/s)</text>
+        <text x="674" y="294" font-size="12" font-weight="700" text-anchor="end" fill="#334155">시간(s)</text>
+        <line x1="420" y1="102" x2="650" y2="102" stroke="#dc2626" stroke-width="3" />
+        <text x="656" y="107" font-size="14" font-weight="700" fill="#c53030">A</text>
+        <line x1="420" y1="182" x2="650" y2="182" stroke="#2563eb" stroke-width="3" />
+        <text x="656" y="187" font-size="14" font-weight="700" fill="#1d4ed8">B</text>
+        <line x1="420" y1="262" x2="650" y2="262" stroke="#15803d" stroke-width="4" />
+        <text x="656" y="256" font-size="14" font-weight="700" fill="#166534">C</text>
+        <text x="535" y="140" font-size="12" font-weight="700" text-anchor="middle" fill="#c53030">A 아래의 넓이</text>
+        <text x="535" y="158" font-size="12" text-anchor="middle" fill="#c53030">4 m/s × 5 s = 20 m</text>
+      </svg>
+      <span class="caption">같은 움직임을 나타낸 두 그래프(A 4 m/s, B 2 m/s, C 정지)</span>
+    </div>
+    <table class="striped all-td-left">
+      <caption>그래프 읽는 법</caption>
+      <thead>
+        <tr>
+          <th></th>
+          <th>시간-이동 거리 그래프</th>
+          <th>시간-속력 그래프</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>기울기</td><td>속력. 가파를수록 빠르다.</td><td>가속도. 등속 운동이면 0이다.</td></tr>
+        <tr><td>수평선</td><td>멈추어 있다(C).</td><td>속력이 일정하다(A, B는 등속 운동).</td></tr>
+        <tr><td>선 아래의 넓이</td><td>-</td><td>이동 거리(A는 4 m/s × 5 s = 20 m)</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>그래프를 보면 <strong>세로축의 이름</strong>부터 확인한다. 같은 수평선이라도 왼쪽에서는 정지, 오른쪽에서는 등속 운동이다.</li>
+      <li>단위 바꾸기 : 36 km/h = 36,000 m ÷ 3,600 s = 10 m/s</li>
+      <li>속력과 속도의 차이 : 속도에는 방향이 들어 있다. 운동장을 한 바퀴 돌아 제자리로 오면 이동 거리가 있으므로 평균 속력은 0이 아니지만, 위치가 그대로이므로 평균 속도는 0이다.</li>
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 등속 운동과 s-t·v-t 그래프(기울기=속력/가속도, 넓이=이동 거리)</summary>
+      <summary>지도 노트 · 등속 운동과 s-t·v-t 그래프(기울기=속력/가속도, 넓이=이동 거리)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>: ① "100 m를 12초에 뛴 A와 150 m를 20초에 뛴 B 중 누가 더 빠를까? 시간도 거리도 다를 때 공정하게 비교하려면 무엇을 같게 맞추어야 할까?" ② "일정한 시간 간격으로 찍은 다중 섬광 사진에서 공 사이의 간격이 일정하다면, 이 공의 속력은 변하고 있을까 일정할까?" ③ "시간-속력(v-t) 그래프에서 가로선 아래 직사각형의 넓이는 어떤 물리량을 뜻할까?"</li>
         <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"s-t 그래프의 기울어진 직선을 '언덕을 올라가는 길'로, v-t 그래프의 수평선을 '정지해 있는 상태'로 착각"</em> → <strong>운동 그래프 최다 오개념 1위!</strong> <strong>처방</strong>: 항상 그래프를 보기 전에 <strong>세로축(y축) 이름에 형광펜으로 동그라미</strong> 치는 루틴을 강제한다! <code>s-t</code> 그래프의 수평선은 '위치가 안 바뀜 = <strong>정지</strong>'이지만, <code>v-t</code> 그래프의 수평선은 '매초 속력이 똑같음 = <strong>등속 운동</strong>'임을 두 그래프를 칠판 좌우에 나란히 그려 대비한다. ② <em>"속력과 속도는 같은 말이다"</em> → 중3 본문에서는 직선 운동만 다루므로 주로 <strong>속력(이동 거리 / 시간)</strong>을 쓰지만, 트랙 한 바퀴를 돌아 제자리로 왔을 때 평균 속력 ≠ 0, 평균 속도 = 0이라는 간단한 반례로 방향(벡터)의 차이를 짚어 두면 고교 물리 진입 시 혼란이 없다. ③ <em>"km/h를 m/s로 바꿀 때 3.6을 곱할지 나눌지 헷갈림"</em> → 공식 암기 대신 <code>36 km/h = 36,000 m / 3,600 s = 10 m/s</code>처럼 <strong>단위를 분수 그대로 바꿔 약분하는 습관</strong>을 들이게 한다.</li>
@@ -70,7 +173,7 @@
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 자유 낙하 운동(9.8 m/s²)과 질량 무관 낙하(깃털·쇠공 진공 실험)</summary>
+      <summary>지도 노트 · 자유 낙하 운동(9.8 m/s²)과 질량 무관 낙하(깃털·쇠공 진공 실험)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>: ① "1 kg짜리 아령과 10 g짜리 지우개를 같은 높이에서 동시에 놓으면 어느 쪽이 먼저 떨어질까? 그렇다면 깃털과 볼링공을 공기가 완전히 없는 진공 방에서 동시에 떨어뜨리면 어떻게 될까?" ② "자유 낙하하는 물체는 떨어질수록 속력이 매초 9.8 m/s씩 빨라지는데, 낙하하는 동안 물체에 작용하는 중력의 크기도 점점 커질까?" ③ "왜 무거운 물체는 중력을 훨씬 크게 받는데도 가벼운 물체와 똑같은 빠르기로 떨어질까?"</li>
         <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"무거운 물체가 중력을 더 크게 받으므로 항상 더 빨리 떨어진다"</em> → 2,000년 동안 인류를 속인 아리스토텔레스 직관! <strong>처방</strong>: 먼저 교실에서 똑같은 A4 용지 두 장 중 한 장은 펼치고 한 장은 꽉 뭉쳐 동시에 떨어뜨려 <strong>차이를 만드는 진짜 범인은 질량이 아니라 '공기 저항(단면적)'</strong>임을 시연한다. 그다음 BBC 대형 진공 챔버(볼링공과 깃털) 또는 <strong>아폴로 15호 달 표면(망치와 매 깃털 동시 낙하) 실제 영상</strong>을 보여주고, 논리적 이유를 판서한다: <strong>"질량이 2배인 쇠공은 끌어당기는 힘(중력 F = mg)도 2배이지만, 움직이기 싫어하는 고집(질량·관성 m)도 2배이므로 가속도 a = F / m = mg / m = g = 9.8 m/s<sup>2</sup>로 질량이 약분되어 항상 같다!"</strong> ② <em>"떨어지면서 속력이 빨라지니 중력도 점점 세진다"</em> → <strong>매우 흔한 오개념!</strong> 속력이 <em>일정하게</em> 증가하는 까닭은 <strong>일정한 크기의 중력</strong>이 계속 아래로 작용하기 때문(힘이 일정 → 가속도 일정 → 속력 일정 증가)임을 확실히 분리한다. ③ <em>"달에서도 자유 낙하 가속도는 9.8 m/s²이다"</em> → 달의 중력은 지구의 1/6이므로 달에서는 매초 약 <code>1.6 m/s</code>씩 증가한다(단, 달에서도 질량과 무관하게 쇠공과 깃털이 동시에 떨어지는 원리는 동일!).</li>
@@ -97,7 +200,7 @@
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 일의 과학적 정의(W = Fs)와 일이 0인 3가지 조건</summary>
+      <summary>지도 노트 · 일의 과학적 정의(W = Fs)와 일이 0인 3가지 조건</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>: ① "역도 선수가 200 kg 바벨을 머리 위로 들어 올린 뒤 10초 동안 땀을 뻘뻘 흘리며 버티고 서 있다면, 들어 올리는 동안과 버티고 있는 동안 중 과학적으로 '일'을 한 구간은 어디일까?" ② "무거운 책가방을 손에 들고 교실 복도를 수평으로 50 m 걸어가면 팔이 무척 아픈데, 과학에서는 왜 '가방에 한 일은 0 J'이라고 말할까?" ③ "왜 일(W)과 에너지(E)는 완전히 같은 단위 J(줄)을 쓸까?"</li>
         <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"힘들고 땀이 나면 일을 많이 한 것이다(일상적 '일'과 과학적 '일'의 혼동)"</em> → 학생에게 근육 피로는 생물학적 에너지(ATP → 열) 소모일 뿐, <strong>물리학에서 물체에 해 준 일(<code>W = F × s</code>)은 오직 '힘 × 힘의 방향으로 이동한 거리'로만 정의</strong>됨을 명확히 구분한다. ② <em>"가방을 들고 수평으로 걸으면 힘도 주었고(F ≠ 0) 거리도 이동했으니(s ≠ 0) 일을 했다"</em> → <strong>이 단원 최다 오답 1위!</strong> <strong>처방</strong>: 가방에 손이 주는 힘 화살표(<strong>↑ 위쪽, 중력에 대항</strong>)와 가방의 이동 방향 화살표(<strong>→ 수평</strong>)를 교실에서 직접 가방을 들고 손가락으로 동시에 가리키며 두 화살표가 <strong>직각(90°, ⊥)</strong>임을 보여준다. 힘의 방향으로 이동한 거리가 0이므로 일은 <strong>0 J</strong>! ③ <em>"수평면에서 물체를 밀어 이동시킬 때 한 일도 무게(9.8m) × 거리로 계산한다"</em> → <strong>물체를 위로 들어 올릴 때</strong>는 중력에 대항하므로 <code>F = 무게(9.8m)</code>이지만, <strong>수평으로 천천히 끌 때</strong>는 마찰력에 대항하므로 <code>F = 마찰력</code>을 대입해야 함을 철저히 대비시킨다!</li>
@@ -117,9 +220,70 @@
       </ul>
       </li>
     </ul>
+    <ul>
+      <li>왜 9.8mh일까? 물체를 들어 올리려면 무게(9.8 × 질량)만큼의 힘으로 높이 h만큼 올려야 한다. 이때 한 일 9.8m × h가 그대로 물체에 저장된다.</li>
+      <li>질량과 높이에 각각 비례한다. 추를 떨어뜨려 나무 도막을 밀어내는 실험으로 확인한다.</li>
+    </ul>
+    <table class="striped all-td-center">
+      <caption>추의 질량과 높이를 바꾸었을 때</caption>
+      <thead>
+        <tr>
+          <th>질량</th>
+          <th>높이</th>
+          <th>위치 에너지</th>
+          <th>나무 도막이 밀려난 거리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1배</td><td>1배</td><td>1배</td><td>1배</td></tr>
+        <tr><td>2배</td><td>1배</td><td>2배</td><td>2배</td></tr>
+        <tr><td>1배</td><td>2배</td><td>2배</td><td>2배</td></tr>
+        <tr><td>2배</td><td>3배</td><td>6배</td><td>6배</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>높이는 <strong>기준면</strong>에서부터 잰다. 같은 화분이라도 기준면을 어디로 잡느냐에 따라 위치 에너지가 달라진다.</li>
+    </ul>
+    <div class="img-box" style="overflow-x:auto">
+      <svg viewBox="0 0 700 290" width="700" height="290" style="min-width:525px;max-width:calc(100% - 12px);height:auto" role="img" aria-label="2층 책상 위 화분의 위치 에너지. 책상 면 기준 0 J, 2층 바닥 기준 19.6 J, 1층 바닥 기준 78.4 J이다.">
+        <rect x="0" y="0" width="700" height="290" fill="#ffffff" rx="6" />
+        <rect x="60" y="244" width="380" height="10" fill="#94a3b8" />
+        <text x="54" y="253" font-size="11" text-anchor="end" fill="#334155">1층 바닥</text>
+        <rect x="60" y="94" width="380" height="8" fill="#94a3b8" />
+        <line x1="60" y1="20" x2="60" y2="250" stroke="#94a3b8" stroke-width="4" />
+        <line x1="440" y1="20" x2="440" y2="250" stroke="#94a3b8" stroke-width="4" />
+        <rect x="120" y="44" width="130" height="6" fill="#b45309" />
+        <rect x="128" y="50" width="6" height="44" fill="#b45309" />
+        <rect x="236" y="50" width="6" height="44" fill="#b45309" />
+        <polygon points="170,44 200,44 205,22 165,22" fill="#ea580c" />
+        <circle cx="185" cy="14" r="8" fill="#16a34a" />
+        <circle cx="176" cy="18" r="6" fill="#22c55e" />
+        <circle cx="194" cy="18" r="6" fill="#22c55e" />
+        <text x="212" y="36" font-size="12" font-weight="700" fill="#334155">화분 2 kg</text>
+        <text x="70" y="88" font-size="11" fill="#64748b">2층</text>
+        <text x="70" y="238" font-size="11" fill="#64748b">1층</text>
+        <line x1="300" y1="47" x2="300" y2="88" stroke="#1d4ed8" stroke-width="2" />
+        <polygon points="300,46 303,53.5 297,53.5" fill="#1d4ed8" />
+        <polygon points="300,93 297,85.5 303,85.5" fill="#1d4ed8" />
+        <text x="308" y="74" font-size="12" font-weight="700" fill="#1d4ed8">1 m</text>
+        <line x1="380" y1="47" x2="380" y2="238" stroke="#c53030" stroke-width="2" />
+        <polygon points="380,46 383,53.5 377,53.5" fill="#c53030" />
+        <polygon points="380,243 377,235.5 383,235.5" fill="#c53030" />
+        <text x="388" y="160" font-size="12" font-weight="700" fill="#c53030">4 m</text>
+        <line x1="250" y1="47" x2="452" y2="47" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="458" y="51" font-size="12" font-weight="700" fill="#334155">책상 면 기준 : 0 J</text>
+        <text x="458" y="102" font-size="12" font-weight="700" fill="#1d4ed8">2층 바닥 기준 : 9.8 × 2 × 1 = 19.6 J</text>
+        <text x="458" y="253" font-size="12" font-weight="700" fill="#c53030">1층 바닥 기준 : 9.8 × 2 × 4 = 78.4 J</text>
+      </svg>
+      <span class="caption">기준면에 따라 달라지는 위치 에너지</span>
+    </div>
+    <ul>
+      <li>값은 달라져도 두 위치 사이의 차이는 같다. 화분이 2층 바닥으로 떨어지면 어느 기준으로 계산해도 위치 에너지는 19.6 J 줄어든다.</li>
+      <li>*문제에 무게(N)가 나오면 9.8을 또 곱하지 않는다. 무게가 10 N인 물체를 2 m 들어 올리면 10 N × 2 m = 20 J이다.</li>
+    </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 중력에 의한 위치 에너지(9.8mh)와 기준면 상대성·말뚝 박기 실험</summary>
+      <summary>지도 노트 · 중력에 의한 위치 에너지(9.8mh)와 기준면 상대성·말뚝 박기 실험</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>: ① "교실 책상 위에 놓인 1 kg짜리 교과서의 위치 에너지는 얼마일까? 책상 면을 기준으로 볼 때와 1층 바닥을 기준으로 볼 때 값이 같을까 다를까?" ② "높은 곳에서 떨어지는 쇠구슬이 나무 도막을 밀어내는 거리(한 일)를 2배로 늘리려면 쇠구슬의 질량이나 낙하 높이를 어떻게 바꾸면 될까?" ③ "왜 위치 에너지 공식 <code>E<sub>p</sub> = 9.8mh</code>는 물체를 들어 올릴 때 한 일 <code>W = 9.8m × h</code>와 토씨 하나 안 틀리고 똑같을까?"</li>
         <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"위치 에너지는 물체가 가진 고유하고 절대적인 값이다"</em> → <strong>가장 중요한 개념 오류!</strong> <strong>처방</strong>: 칠판에 1층 바닥(0 m), 2층 바닥(3 m), 2층 책상 위 화분(4 m, 질량 2 kg)을 그려 학생들에게 "화분의 위치 에너지는?"을 질문한다. 책상 기준 = <code>0 J</code>, 2층 바닥 기준 = <code>9.8 × 2 × 1 = 19.6 J</code>, 1층 바닥 기준 = <code>9.8 × 2 × 4 = 78.4 J</code>! <strong>위치 에너지는 기준면에 따라 달라지는 상대적인 값</strong>이며, 기준면 아래에 있으면 음(−)의 값도 될 수 있음을 깨닫게 한다(단, 두 위치 사이의 <em>차이 ΔE<sub>p</sub></em>는 기준면과 무관하게 불변!). ② <em>"무게가 10 N인 물체의 위치 에너지를 구할 때 9.8 × 10 × h로 9.8을 또 곱하는 오류"</em> → <strong>계산 실수 최빈출 1위!</strong> <code>9.8m</code> 자체가 이미 <strong>무게(N)</strong>이므로, 문제에 <code>kg</code>(질량)이 주어지면 <code>9.8 × 질량 × 높이</code>, <code>N</code>(무게)이 주어지면 <strong><code>무게 × 높이</code></strong>(9.8 생략!)라고 빨간 분필로 강조한다.</li>
@@ -151,7 +315,7 @@
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 운동 에너지(½mv²)의 속력 제곱 비례와 제동 거리 4배 법칙</summary>
+      <summary>지도 노트 · 운동 에너지(½mv²)의 속력 제곱 비례와 제동 거리 4배 법칙</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>: ① "같은 자동차가 시속 30 km(스쿨존)로 달리다 급브레이크를 밟았을 때와, 속력을 딱 2배 높여 시속 60 km로 달리다 급브레이크를 밟았을 때 미끄러지는 거리(제동 거리)는 2배일까, 4배일까?" ② "같은 속력으로 달려오는 볼링공과 탁구공, 그리고 시속 10 km 야구공과 시속 150 km 강속구 중 어느 쪽이 더 큰 충격(일)을 줄까?" ③ "위치 에너지는 높이에 그냥 비례(h)하는데, 운동 에너지는 왜 속력(v)이 아니라 속력의 제곱(v<sup>2</sup>)에 비례할까?"</li>
         <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>"속력이 2배가 되면 운동 에너지와 제동 거리도 2배가 된다"</em> → <strong>일상 직관과 충돌하는 가장 위험하고 빈출되는 오개념!</strong> <strong>처방</strong>: 실제 도로교통공단 제동 거리 표와 실험 데이터를 바로 제시한다. 자동차가 멈출 때까지 브레이크(일정한 마찰력 f)가 하는 일 <code>f × s<sub>제동</sub> = ½mv<sup>2</sup></code>이므로, <strong>제동 거리는 속력의 제곱에 비례</strong>한다! 시속 30 km → 60 km(2배)면 제동 거리는 <strong>4배</strong>, 90 km(3배)면 <strong>9배</strong>, 120 km(4배)면 무려 <strong>16배</strong>! "그래서 어린이 보호구역(스쿨존) 제한 속도를 60에서 30으로 절반만 줄여도 제동 거리가 1/4로 줄어 목숨을 살린다"고 연결하면 학생들 머리에 평생 각인된다. ② <em>"공식에 <code>½</code>을 빼먹거나, <code>m</code>까지 제곱하는 계산 오류"</em>(예: <code>½ × (2 × 3)<sup>2</sup></code> ×) → <strong>제곱은 오직 속력 <code>v</code>에만 붙는다</strong>는 점을 색깔 구분(<code>½ × m × v × v</code>로 풀어쓰기)으로 습관화시킨다.</li>
@@ -170,7 +334,7 @@
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임교사 지도 노트 · 역학적 에너지 전환 연결 및 계산·단위 평가 총점검</summary>
+      <summary>지도 노트 · 역학적 에너지 전환 연결 및 계산·단위 평가 총점검</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>: ① "높이 h에서 가만히 놓은 쇠구슬이 바닥에 닿기 직전, 처음 가지고 있던 위치 에너지 <code>9.8mh</code>는 모두 어디로 갔을까?" ② "<code>9.8mh = ½mv<sup>2</sup></code> 식의 양변에서 질량 <code>m</code>을 지우고 나면, 바닥에 도달하는 속력 <code>v</code>는 질량과 어떤 관계가 있을까?"</li>
         <li><strong>학생 흔한 오개념과 처방</strong>: ① <em>물리량 기호와 단위를 뒤섞어 쓰는 오류</em>(예: 위치 에너지를 <code>J<sub>p</sub></code>로 쓰거나, 무게 단위를 <code>kg</code>, 가속도 단위를 <code>m/s</code>로 표기) → 단원 마무리 칠판에 <strong>[물리량 기호 / 공식 / SI 단위]</strong> 3열 정리표를 만들어 <code>v(m/s)</code>, <code>a·g(m/s<sup>2</sup>)</code>, <code>m(kg)</code>, <code>F(N = kg·m/s<sup>2</sup>)</code>, <code>W·E<sub>p</sub>·E<sub>k</sub>(J = N·m)</code>를 한눈에 대조시킨다. ② <em>"자유 낙하에서 무거운 물체가 에너지가 더 크니 바닥에 더 빨리 닿는다"</em> → <code>9.8mh = ½mv<sup>2</sup></code>에서 양변의 <code>m</code>이 약분되어 <code>v<sup>2</sup> = 2gh</code>이므로, 무거운 물체는 에너지는 크지만 <strong>같은 높이에서 떨어질 때 바닥 도달 속력은 질량과 무관하게 같다</strong>는 사실을 앞선 '깃털·쇠공 진공 실험'과 완벽하게 재연결한다!</li>

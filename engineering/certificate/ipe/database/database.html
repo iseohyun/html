@@ -234,7 +234,7 @@
       매 회차 빠짐없이 높은 비중(약 20~30%)을 차지하는 전략 과목입니다.
       이 문서는 논리 설계(E-R·관계 모델·정규화) → 물리 설계(반정규화·인덱스·뷰·파티셔닝·분산 DB) →
       관계 대수·관계 해석 → SQL 응용(DDL·DML·JOIN·서브쿼리·DCL·윈도우 함수·절차형 SQL) →
-      트랜잭션·병행 제어·회복 기법까지 5개 핵심 단원을 실제 테이블 분해 예제, SQL 실습 코드, 시나리오 및 초임강사 지도 노트와 함께 정리합니다.
+      트랜잭션·병행 제어·회복 기법까지 5개 핵심 단원을 실제 테이블 분해 예제, SQL 실습 코드, 시나리오 및 지도 노트와 함께 정리합니다.
     </p>
 
     <!-- ===================================================================== -->
@@ -669,7 +669,7 @@
     </div>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · E-R 모델링, 관계 모델 용어, 키(유일성·최소성)와 무결성</summary>
+      <summary>지도 노트 · E-R 모델링, 관계 모델 용어, 키(유일성·최소성)와 무결성</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           ① "엑셀 시트 하나에 우리 반 학생 이름, 전화번호, 수강 과목, 담당 교수, 교수 연구실을 전부 때려 넣으면 무슨 일이 벌어질까요?"
@@ -988,7 +988,7 @@
     </div>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 이상현상, 함수적 종속성과 정규화('두부이결다조') 단계별 분해 지도</summary>
+      <summary>지도 노트 · 이상현상, 함수적 종속성과 정규화('두부이결다조') 단계별 분해 지도</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           ① "<code>학번</code>과 <code>과목코드</code>가 복합 기본키인 표에 <code>학과명</code>을 같이 저장했을 때, 컴퓨터공학과 이름이 'AI컴퓨터공학과'로 바뀌면 몇 줄을 고쳐야 할까요?"
@@ -1409,7 +1409,7 @@
     </div>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 물리 데이터베이스 설계(반정규화·인덱스·뷰·파티셔닝·분산 DB 투명성)</summary>
+      <summary>지도 노트 · 물리 데이터베이스 설계(반정규화·인덱스·뷰·파티셔닝·분산 DB 투명성)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           ① "1단원에서 땀 흘려 정규화로 쪼개 놓은 테이블을, 2단원에서는 왜 다시 '반정규화'로 합치라고 할까요? 정규화가 틀린 걸까요?"
@@ -1676,7 +1676,7 @@ WHERE 학과 = '컴퓨터공학';</code></pre>
     </div>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 관계 대수(σ·π·⋈·÷)와 관계 해석(TRC·DRC)</summary>
+      <summary>지도 노트 · 관계 대수(σ·π·⋈·÷)와 관계 해석(TRC·DRC)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           ① "네비게이션에게 '앞으로 200m 직진 → 우회전 → 3번째 골목 진입'이라고 말해 주는 것과, '서울역으로 데려다 줘'라고 말해 주는 것의 차이는 무엇일까요?" (→ 절차적 관계 대수 vs 비절차적 관계 해석)
@@ -2030,7 +2030,7 @@ WHERE NOT EXISTS (
     </div>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · DDL·DML 실행 순서·JOIN·서브쿼리와 NULL 함정</summary>
+      <summary>지도 노트 · DDL·DML 실행 순서·JOIN·서브쿼리와 NULL 함정</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           ① "<code>SELECT 급여 * 12 AS 연봉 FROM 사원 WHERE 연봉 &gt;= 5000;</code>을 실행하면 왜 '연봉이라는 컬럼을 찾을 수 없다'는 에러가 날까요? 바로 윗줄에 써 놨는데요?"
@@ -2255,7 +2255,7 @@ END;
     </div>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · DCL 권한 연쇄 회수, 윈도우 함수(RANK 3종) 및 절차형 SQL</summary>
+      <summary>지도 노트 · DCL 권한 연쇄 회수, 윈도우 함수(RANK 3종) 및 절차형 SQL</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           ① "체육대회 달리기에서 1등 1명, 공동 2등이 2명 나왔을 때, 그다음으로 들어온 선수는 3등일까요, 4등일까요?" (→ <code>DENSE_RANK</code> vs <code>RANK</code>!)
@@ -2758,7 +2758,7 @@ COMMIT;                                        -- 모든 변경 내역을 디스
     </ul>
 
     <details class="teacher-note" open>
-      <summary>초임강사 지도 노트 · 트랜잭션 ACID·격리 수준·병행 제어(2PL·로킹 단위)와 회복 기법(즉시/지연 갱신·체크포인트)</summary>
+      <summary>지도 노트 · 트랜잭션 ACID·격리 수준·병행 제어(2PL·로킹 단위)와 회복 기법(즉시/지연 갱신·체크포인트)</summary>
       <ul>
         <li><strong>핵심 발문(수업 도입)</strong>:
           ① "인기 콘서트 마지막 남은 1좌석을 친구와 내가 정확히 0.001초 차이로 '결제하기' 눌렀는데 둘 다 결제가 성공해 버리면 어떻게 될까요?" (→ 병행 제어와 갱신 분실!)
