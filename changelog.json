@@ -1,23 +1,5 @@
 [
   {
-    "date": "2026-12-10",
-    "type": "Added",
-    "env": "iseohyun.com",
-    "projectName": "법에 대한 느낌과 실제",
-    "projectPath": "/column/society/law-and-feeling.html",
-    "summary": "칼럼 사회에 「법에 대한 느낌과 실제」 8장 추가",
-    "detail": "교육대학원 특수교사 1급 자격증 발급 중단 사태를 중심으로, 조문과 제도, 관행과 불법의 평등, 신뢰보호의 범위, 공범 감각과 실제 책임의 경계를 슬라이드로 정리. 관행 대신 근거를, 말 대신 기록을 챙기자는 결론."
-  },
-  {
-    "date": "2026-12-10",
-    "type": "Added",
-    "env": "iseohyun.com",
-    "projectName": "감시의 실용성",
-    "projectPath": "/column/society/surveillance.html",
-    "summary": "칼럼 사회에 「감시의 실용성: 국가는 어디까지 봐야 하는가」 추가",
-    "detail": "암행순찰차 단속에서 출발해 CCTV·단속 카메라(눈), 통신자료·기지국 수사(귀), 고액현금·의심거래보고(지갑)를 효과·비용·통제의 세 저울로 견주고, 좁게 보고·드러내고·알리는 감시만이 값을 한다는 결론을 6장 슬라이드와 읽어 주기로 정리."
-  },
-  {
     "date": "2026-11-28",
     "type": "Added",
     "env": "App",

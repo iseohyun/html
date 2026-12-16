@@ -10,7 +10,11 @@ const { test, expect } = require('@playwright/test');
 const HASH = '#/column/society/law-and-feeling.html';
 
 async function open(page) {
-  await page.goto('/index.html' + HASH);
+  // 고쳐 쓴 글로 바꿀 때까지 개발중으로 숨겨 둔 칼럼이라, 관리자처럼 개발중 문서를 보이게 한 뒤 연다
+  await page.goto('/index.html');
+  await page.waitForFunction(() => window.SiteModules && window.SiteModules.Hierarchy && Boolean(window.SiteModules.hierarchyListCached));
+  await page.evaluate(() => window.SiteModules.Hierarchy.setShowDev(true));
+  await page.evaluate(hash => { window.location.hash = hash; }, HASH);
   await expect(page.locator('article .slides-doc')).toBeVisible();
   await expect(page.locator('.slides-doc .slide')).toHaveCount(8);
 }

@@ -28,12 +28,12 @@ test.describe('사이트맵 트리', () => {
     });
     await expect(tree.locator(':scope > li > .tree-row > .tree-count')).toHaveText(expected);
 
-    // 공개된 하위 묶음(중등 수학)과 글이 아직 없는 묶음(인증의 진화와 한계)의 글 수가 정확히 보인다
+    // 하위 묶음(중등 수학 · 인증의 진화와 한계)의 글 수가 정확히 보인다
     await folder(page, '수학').locator(':scope > .tree-row').click();
     await expect(folder(page, '중등 수학').locator(':scope > .tree-row > .tree-count')).toHaveText('(6)');
     await folder(page, '칼럼').locator(':scope > .tree-row').click();
     await folder(page, '보안').locator(':scope > .tree-row').click();
-    await expect(folder(page, '인증의 진화와 한계').locator(':scope > .tree-row > .tree-count')).toHaveText('(0)');
+    await expect(folder(page, '인증의 진화와 한계').locator(':scope > .tree-row > .tree-count')).toHaveText('(11)');
   });
 
   test('묶음은 줄을 눌러 접고 편다', async ({ page }) => {
@@ -152,6 +152,20 @@ test.describe('사이트맵 트리', () => {
   });
 
   test('자동 개론: 글이 없는 묶음은 안내가 나오고, 주소로 바로 들어와도 열리며, 없는 묶음은 오류 안내가 나온다', async ({ page }) => {
+    // 글이 없는 묶음을 만들려고, 인증의 진화와 한계 안의 글을 모두 개발중으로 바꾼 사이트맵을 준다
+    await page.route('**/hierarchy.json', async route => {
+      const response = await route.fetch();
+      const tree = await response.json();
+      let marked = 0;
+      (function walk(list) {
+        list.forEach(item => {
+          if (item.주제 === '인증의 진화와 한계') { item.목록.forEach(doc => { doc.상태 = '개발중'; marked++; }); return; }
+          if (item.목록) walk(item.목록);
+        });
+      })(tree);
+      expect(marked).toBeGreaterThan(0);
+      await route.fulfill({ response, json: tree });
+    });
     await page.goto('/index.html#/sitemap/칼럼/보안/인증의 진화와 한계');
     await expect(page.locator('#header-title')).toHaveText('인증의 진화와 한계');
     await expect(page.locator('article .auto-overview-lead')).toHaveText('아직 글이 없습니다.');
