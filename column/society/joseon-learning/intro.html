@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 사회, 역사, 조선, 성리학, 유교, 훈고학, 주자학, 격물치지, 조선 학문사">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>개론: 조선의 학문은 왜 바뀌었나 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/society/slides-society.css">
+  <link rel="stylesheet" href="/column/society/joseon-learning/slides-joseon.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+<!--
+  사회 칼럼 · 조선의 학문은 왜 바뀌었나 · 개론
+  - 보고서 형식(WebApp Common GUI report.md): <div class="slides-doc"> 안의 <section>마다 16:9 슬라이드와 스크립트의 짝.
+  - 출발점: 사용자가 Gemini와 나눈 대화 「조선의 주류 종교와 학문」(2026-04-09). 연도·인물은 다시 확인해 적고,
+    확인이 갈리는 곳은 장 끝의 Claude 카드(<div class="note claude">)에 모은다.
+  - 항목 카드: <div class="note"> = 내 질문과 생각(대화에서 사용자가 한 말), <div class="note claude"> = Claude의 의견·사실 확인.
+  - 더빙 음원(data-audio)은 아직 없다. 없으면 브라우저 TTS가 읽는다.
+-->
+
+<body>
+  <tags>사회, 역사, 조선, 성리학, 유교, 훈고학, 주자학, 주희, 정현, 격물치지, 조선 학문사</tags>
+  <article>
+    <div class="slides-doc" data-page="joseon-intro" lang="ko">
+      <h1 class="sl-chapter">개론</h1>
+
+      <!-- 0-1 질문 -->
+      <section id="i-1" data-title="0-1 500년 내내 성리학이었는데, 무엇이 바뀌었나">
+        <h2>500년 내내 성리학이었는데, 무엇이 바뀌었나</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">0-1</b>사회 칼럼 · 조선의 학문 · 질문</span>
+                <div class="slide-title" role="heading" aria-level="3">이름은 그대로, 쓰임새는 다섯 번 바뀐 학문</div>
+              </div>
+              <ul class="points">
+                <li data-key="i1-q"><b>출발점</b>: 「어떤 시대적 요구가 있었기에 어떤 변화가 있었나」라는 질문 하나</li>
+                <li data-key="i1-same"><b>겉</b>: 1392년 건국부터 1910년까지 국가의 공식 이념은 줄곧 성리학</li>
+                <li data-key="i1-diff"><b>속</b>: 나라를 짓는 도구 → 권력을 견제하는 도덕 → 질서를 묶는 예 → 굳은 정통</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-strip jn-n5 is-tall" data-key="i1-strip">
+                  <div class="soc-step is-flow">불교의 나라<small>고려 · 국교는 불교</small><span class="step-desc">유학은 과거 시험을 위한 글공부, 삶과 죽음의 물음은 불교가 맡음</span></div>
+                  <div class="soc-step is-state">나라를 짓는 도구<small>15세기 · 관학파</small><span class="step-desc">불교를 허물고 법전·제도·의례를 짓는 통치 기술</span></div>
+                  <div class="soc-step is-moral">권력을 견제하는 도덕<small>16세기 · 사림</small><span class="step-desc">공신의 비리를 「의리」로 공격하는 언론과 수양</span></div>
+                  <div class="soc-step">질서를 묶는 예<small>17세기 · 예학·예송</small><span class="step-desc">전란으로 무너진 신분과 가족을 상복과 제사로 다시 묶음</span></div>
+                  <div class="soc-step is-alt">굳은 정통과 이탈<small>18~19세기 · 교조화·실학</small><span class="step-desc">주희 해석을 벗어나면 이단, 그 바깥에서 실학·양명학</span></div>
+                </div>
+                <div class="soc-bar" data-key="i1-frame"><span class="soc-bar-tag">읽는 틀</span><span>장마다 <b>시대의 요구 → 권력의 구조 → 학문의 변화</b> 순서로 따라갑니다</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="i1-q:check">이 칼럼은 질문 하나에서 시작합니다. 조선의 주류 학문은 어떤 시대적 요구가 있었기에, 어떤 모습으로 바뀌어 왔을까요. 정도전이 불교를 어떻게 비판했는지 묻는 데서 출발한 대화가 위화도 회군, 사림과 사화, 붕당과 예송으로 꼬리를 물다가 결국 이 질문으로 모였습니다.</p>
+          <p data-cue="i1-same:check">겉으로 보면 답은 싱겁습니다. 조선은 1392년 건국부터 1910년 국권을 잃을 때까지 단 한 번도 성리학을 국가 이념의 자리에서 내려놓은 적이 없습니다.</p>
+          <p data-cue="i1-diff:check"><span data-cue="i1-strip:box">하지만 속을 들여다보면 같은 성리학이 전혀 다른 일을 했습니다.</span> 건국 초에는 불교 국가를 허물고 법전과 제도를 짓는 도구였고, 16세기에는 공신 세력을 견제하는 도덕의 무기였으며, 전쟁 뒤에는 무너진 질서를 묶는 예법이었고, 18세기 이후에는 다른 해석을 허락하지 않는 정통이 되었습니다. <mark data-cue="i1-frame:box">그래서 이 칼럼은 장마다 시대가 무엇을 요구했는지, 그 요구가 권력을 어떻게 움직였는지, 그 결과 학문이 어떻게 바뀌었는지를 차례로 따라갑니다.</mark></p>
+          <p class="meta">출발점: Gemini 대화 「조선의 주류 종교와 학문」(2026-04-09) · 연도와 인물은 다시 확인해 적음</p>
+        </div>
+      </section>
+
+      <!-- 0-2 유교 · 훈고학 · 성리학 -->
+      <section id="i-2" data-title="0-2 유교, 훈고학, 성리학">
+        <h2>유교, 훈고학, 성리학</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">0-2</b>사회 칼럼 · 조선의 학문 · 용어</span>
+                <div class="slide-title" role="heading" aria-level="3">같은 공자의 가르침, 세 번의 다른 공부법</div>
+              </div>
+              <ul class="points">
+                <li data-key="i2-root"><b>뿌리</b>: 공자와 맹자는 리(理)와 기(氣)를 말하지 않음, 관계의 윤리인 인(仁)과 예(禮)</li>
+                <li data-key="i2-hungo"><b>훈고학</b>: 한·당의 학자들이 경전의 글자와 구절에 주석을 다는 문헌 공부</li>
+                <li data-key="i2-neo"><b>성리학</b>: 송의 주희가 도덕의 근거를 우주의 질서(리)에 놓은 철학 체계</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-chain" data-key="i2-cards">
+                  <div class="soc-card" data-key="i2-c1">
+                    <div class="soc-card-head"><span>원시 유교</span><span class="soc-pill">BC 6~3세기</span></div>
+                    <ul>
+                      <li>공자 · 맹자, 《논어》 《맹자》</li>
+                      <li>부모와 임금, 사람 사이의 도리</li>
+                      <li>「삶도 모르는데 죽음을 어찌 알랴」</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-state" data-key="i2-c2">
+                    <div class="soc-card-head"><span>훈고학</span><span class="soc-pill">한 · 당</span></div>
+                    <ul>
+                      <li>오경(시·서·역·예·춘추) 중심</li>
+                      <li>「이 글자는 무슨 뜻인가」를 묻는 주석</li>
+                      <li>과거 시험과 의례를 위한 실무 학문</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-moral" data-key="i2-c3">
+                    <div class="soc-card-head"><span>성리학 (주자학)</span><span class="soc-pill">송 · 12세기</span></div>
+                    <ul>
+                      <li>사서(논어·맹자·대학·중용) 중심</li>
+                      <li>「인간의 본성은 무엇인가」를 묻는 철학</li>
+                      <li>주희의 《사서집주》가 해석의 기준</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="soc-bar" data-key="i2-why"><span class="soc-bar-tag">왜</span><span>불교·도교가 「왜 살아야 하나」에 답하는 동안 유교는 「어떻게 예를 지키나」에만 답했고, 성리학이 그 빈자리를 메웠습니다</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="i2-root:check"><span data-cue="i2-c1:box">유교의 뿌리인 공자와 맹자의 가르침에는 리와 기라는 말이 나오지 않습니다.</span> 공자는 제자가 죽음과 귀신에 대해 묻자 삶도 다 모르는데 어찌 죽음을 알겠느냐고 되물었습니다. 원래의 유교는 우주의 원리보다 부모와 자식, 임금과 신하 사이에서 지금 지켜야 할 도리에 집중한 실천 윤리였습니다.</p>
+          <p data-cue="i2-hungo:check"><span data-cue="i2-c2:box">한나라와 당나라의 유학자들은 그 가르침을 정확히 읽는 데 힘을 쏟았습니다.</span> 시경, 서경, 역경, 예기, 춘추의 다섯 경전을 놓고 이 글자가 무슨 뜻인지, 이 제도가 어떤 모양인지를 주석으로 밝히는 공부, 이것이 훈고학입니다. 과거 시험과 국가 의례를 떠받치는 실무 학문이었습니다.</p>
+          <p data-cue="i2-neo:check"><span data-cue="i2-c3:box">송나라에 이르러 주희는 논어, 맹자, 대학, 중용의 네 책을 앞세우고, 인간의 본성이 무엇이며 그것이 우주의 질서와 어떻게 이어지는지를 물었습니다.</span> 주희가 직접 주석을 단 사서집주는 이후 동아시아에서 경전을 읽는 기준이 되었고, 조선의 과거 시험도 이 해석을 따랐습니다. <mark data-cue="i2-why:box">당나라 이후 불교와 도교가 삶과 죽음의 이유를 정교한 논리로 설명하는 동안, 유교는 예법을 어떻게 지키는가에만 답하고 있었습니다. 성리학은 바로 그 빈자리를 메우기 위해 유교에 형이상학을 더한 결과였습니다.</mark></p>
+          <p class="meta">「未知生 焉知死」《논어》 선진편 · 주희(朱熹, 1130~1200) 《사서집주(四書集注)》</p>
+        </div>
+      </section>
+
+      <!-- 0-3 격물치지 -->
+      <section id="i-3" data-title="0-3 같은 네 글자, 다른 해석: 격물치지">
+        <h2>같은 네 글자, 다른 해석: 격물치지</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">0-3</b>사회 칼럼 · 조선의 학문 · 해석의 차이</span>
+                <div class="slide-title" role="heading" aria-level="3">《대학》의 「격물(格物)」 한 글자를 두고 갈린 두 길</div>
+              </div>
+              <ul class="points">
+                <li data-key="i3-text"><b>원문</b>: 「앎을 이루는 것은 격물에 있다(致知在格物)」, 《대학》 8조목의 첫 단계</li>
+                <li data-key="i3-gap"><b>차이</b>: 격(格)을 「오다」로 읽느냐, 「이르다」로 읽느냐에 따라 공부의 목표가 달라짐</li>
+                <li data-key="i3-stake"><b>무게</b>: 조선은 주희의 해석을 정답으로 삼음, 해석 하나가 관리가 되는 길을 결정</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-chain jn-two jn-vs">
+                  <div class="soc-card is-state" data-key="i3-zheng">
+                    <div class="soc-card-head"><span>정현 (후한, 127~200)</span><span class="soc-pill">훈고학</span></div>
+                    <ul>
+                      <li>格 = 來(오다), 物 = 事(일)</li>
+                      <li>선을 깊이 알면 선한 일이 다가오고, 악을 알면 악한 일이 다가옴</li>
+                      <li>앎의 결과로 일이 따라온다는 글자 풀이</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-moral" data-key="i3-zhu">
+                    <div class="soc-card-head"><span>주희 (남송, 1130~1200)</span><span class="soc-pill">성리학</span></div>
+                    <ul>
+                      <li>格 = 至(이르다), 사물에 나아가 그 이치를 끝까지 궁구</li>
+                      <li>사물마다 깃든 리를 알아 가면 마음의 앎이 완성됨</li>
+                      <li>원문이 빠졌다며 「격물보전」을 직접 지어 넣음</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="soc-bar" data-key="i3-bar"><span class="soc-bar-tag">의미</span><span>훈고학이 「무엇이라 쓰였나」를 물었다면 성리학은 「왜 그래야 하나」를 물었습니다</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="i3-text:check">두 학문의 차이는 대학이라는 책의 네 글자, 격물치지에서 가장 선명하게 드러납니다. 대학은 앎을 이루는 일이 격물에 있다고 말하는데, 문제는 이 격이라는 글자를 어떻게 읽느냐였습니다.</p>
+          <p data-cue="i3-gap:check"><span data-cue="i3-zheng:box">후한의 훈고학자 정현은 격을 오다로, 물을 일로 풀었습니다. 선을 깊이 알면 선한 일이 다가오고, 악을 깊이 알면 악한 일이 다가온다는 뜻입니다.</span> <span data-cue="i3-zhu:box">반면 주희는 격을 이르다로 읽고, 사물에 직접 나아가 그 속에 깃든 이치를 끝까지 따지는 공부라고 풀었습니다. 그는 대학의 원문 일부가 사라졌다고 보고 그 자리를 채우는 격물보전이라는 글을 직접 지어 넣기까지 했습니다.</span></p>
+          <p data-cue="i3-stake:check">이 차이는 단순한 글자 풀이의 문제가 아니었습니다. 조선은 주희의 해석을 정답으로 삼았고, 과거 시험의 답안도 그 해석을 따라야 했습니다. <mark data-cue="i3-bar:box">훈고학이 경전에 무엇이라 쓰였는지를 물었다면, 성리학은 왜 그래야 하는지를 물었고, 조선은 그 물음 위에 세워진 나라였습니다.</mark></p>
+          <p class="meta">정현 주: 「格, 來也. 物, 猶事也」《예기정의》 대학 · 주희 《대학장구》 격물보전</p>
+        </div>
+      </section>
+
+      <!-- 0-4 시대 지도 -->
+      <section id="i-4" data-title="0-4 묘호로 본 조선 학문의 지도">
+        <h2>묘호로 본 조선 학문의 지도</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">0-4</b>사회 칼럼 · 조선의 학문 · 전체 지도</span>
+                <div class="slide-title" role="heading" aria-level="3">묘호(대) · 즉위년으로 본 시대의 요구와 학문의 변화</div>
+              </div>
+              <div class="jn-era" data-key="i4-map">
+                <div data-key="i4-e1">
+                  <span class="era-kings">태조(1) 1392 · 정종(2) 1398</span>
+                  <b>1장 불교 → 성리학</b>
+                  <span>고려를 대신할 새 나라의 명분</span>
+                  <span class="era-why">불교 비판, 역성혁명, 재상 중심 설계</span>
+                </div>
+                <div class="is-state" data-key="i4-e2">
+                  <span class="era-kings">태종(3) 1400 ~ 세조(7) 1455</span>
+                  <b>2장 관학파의 나라</b>
+                  <span>왕권 강화와 제도 정비</span>
+                  <span class="era-why">억불의 제도화, 실용 학문, 권도와 훈구</span>
+                </div>
+                <div class="is-moral" data-key="i4-e3">
+                  <span class="era-kings">성종(9) 1469 ~ 명종(13) 1545</span>
+                  <b>3장 사림, 숲에서 조정으로</b>
+                  <span>비대해진 훈구의 견제</span>
+                  <span class="era-why">언관과 도학 정치, 네 번의 사화, 서원</span>
+                </div>
+                <div class="is-moral" data-key="i4-e4">
+                  <span class="era-kings">선조(14) 1567</span>
+                  <b>4장 철학이 된 성리학</b>
+                  <span>집권한 사림의 정통성</span>
+                  <span class="era-why">이기론 논쟁, 학통이 곧 붕당</span>
+                </div>
+                <div class="is-crisis" data-key="i4-e5">
+                  <span class="era-kings">선조 1592 ~ 현종(18) 1659</span>
+                  <b>5장 전쟁이 남긴 예학</b>
+                  <span>두 번의 전란 뒤 질서 재건</span>
+                  <span class="era-why">예학, 대명의리, 예송 논쟁</span>
+                </div>
+                <div class="is-alt" data-key="i4-e6">
+                  <span class="era-kings">숙종(19) 1674 ~ 정조(22) 1776</span>
+                  <b>6장 정통과 이단</b>
+                  <span>일당 정권의 정당성, 민생</span>
+                  <span class="era-why">사문난적, 양명학, 실학, 탕평</span>
+                </div>
+                <div class="is-crisis" data-key="i4-e7">
+                  <span class="era-kings">순조(23) 1800 ~ 철종(25) 1849</span>
+                  <b>7장 닫힌 문 (상)</b>
+                  <span>세도 가문의 권력 독점</span>
+                  <span class="era-why">공론의 소멸, 서학 박해, 동학</span>
+                </div>
+                <div class="is-alt" data-key="i4-e8">
+                  <span class="era-kings">고종(26) 1863 ~ 순종(27) 1907</span>
+                  <b>7장 닫힌 문 (하)</b>
+                  <span>밀려드는 외세</span>
+                  <span class="era-why">위정척사와 개화, 1894 과거 폐지</span>
+                </div>
+              </div>
+              <span class="slide-note">괄호 안은 몇 대 임금인지, 숫자는 즉위년. 연산군(10, 1494)과 광해군(15, 1608)은 폐위되어 묘호가 없음</span>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="i4-map:box">이 칼럼이 따라갈 길을 한 장에 펼치면 이렇습니다. 왕은 묘호와 몇 대 임금인지, 그리고 즉위한 해로 적었습니다.</p>
+          <p><span data-cue="i4-e1:box">1장은 태조와 정종의 시대입니다. 고려를 대신할 새 나라의 명분이 필요했고, 성리학은 불교를 비판하고 왕조 교체를 정당화하는 논리가 되었습니다.</span> <span data-cue="i4-e2:box">2장은 태종부터 세조까지입니다. 왕권을 세우고 제도를 짜는 일이 급했기에, 성리학은 법전과 행정의 도구로 쓰였고 그 과정에서 훈구라는 공신 집단이 생겨났습니다.</span> <span data-cue="i4-e3:box">3장은 성종부터 명종까지입니다. 너무 커진 훈구를 견제하려고 왕이 사림을 불러들였고, 사림은 네 번의 사화를 겪으면서도 서원을 기반으로 살아남았습니다.</span> <span data-cue="i4-e4:box">4장은 선조 대입니다. 마침내 집권한 사림 안에서 이황과 이이의 이기론 논쟁이 꽃피었고, 그 학통이 그대로 붕당이 되었습니다.</span></p>
+          <p><span data-cue="i4-e5:box">5장은 임진왜란부터 현종까지입니다. 두 번의 큰 전란 뒤 무너진 질서를 다시 세우기 위해 예학이 중심에 섰고, 예법 해석이 정권의 향방을 가르는 예송으로 번졌습니다.</span> <span data-cue="i4-e6:box">6장은 숙종부터 정조까지입니다. 한 당이 권력을 독점하면서 주희의 해석이 절대화되었고, 그 바깥에서 양명학과 실학이 자랐습니다.</span> <span data-cue="i4-e7:box">7장은 세도 정치기에 공론이 사라지는 과정과,</span> <span data-cue="i4-e8:box">외세 앞에서 성리학적 질서를 지키려는 위정척사와 개화가 갈라서는 마지막 장면을 다룹니다.</span> <mark>같은 성리학이 시대마다 다른 질문에 답하고 있었다는 것, 이것이 이 지도의 요지입니다.</mark></p>
+          <p class="meta">즉위년은 실록 기준 · 폐위된 연산군 · 광해군은 「군」으로 표기</p>
+        </div>
+      </section>
+
+      <!-- 0-5 주제 슬라이드 -->
+      <section id="i-5" data-title="0-5 이 칼럼의 가설">
+        <h2>이 칼럼의 가설</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body is-thesis">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">0-5</b>사회 칼럼 · 조선의 학문 · 가설</span>
+              </div>
+              <div class="thesis">
+                <p class="thesis-kicker">조선 500년의 학문을 읽는 한 줄</p>
+                <div class="slide-title thesis-line" role="heading" aria-level="3" data-key="thesis">학문은 시대의 질문에 대한 답이었고,<br>답이 권력이 되면 굳었다</div>
+              </div>
+              <ul class="thesis-points">
+                <li data-key="k1"><b>시대의 요구</b>새 나라의 명분, 권력 견제, 전후 질서처럼 그 시대가 풀어야 했던 문제</li>
+                <li data-key="k2"><b>권력의 구조</b>공신, 사림, 붕당, 세도 가문처럼 그 문제를 푼 세력과 그들의 이해</li>
+                <li data-key="k3"><b>학문의 변화</b>통치 도구, 도덕, 예, 정통으로 바뀐 성리학의 쓰임새</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p>결론입니다. <span data-cue="k1:check">이 칼럼은 장마다 먼저 그 시대가 풀어야 했던 문제를 봅니다. 새 나라의 명분이 필요했던 때, 비대한 권력을 견제해야 했던 때, 전쟁 뒤 질서를 다시 세워야 했던 때가 있었습니다.</span> <span data-cue="k2:check">다음으로 그 문제를 누가 풀었고, 그들의 이해가 무엇이었는지를 봅니다. 공신과 사림, 붕당과 세도 가문이 차례로 그 자리를 차지했습니다.</span> <span data-cue="k3:check">마지막으로 그 결과 성리학이 통치의 도구에서 도덕으로, 예법으로, 그리고 정통으로 어떻게 쓰임새를 바꾸었는지를 봅니다.</span> <mark data-cue="thesis:underline">학문은 시대의 질문에 대한 답이었고, 그 답이 권력이 되는 순간 굳어 버렸다는 것, 이것이 이 칼럼의 가설입니다.</mark></p>
+          <p class="meta">이 칼럼의 가설 · 각 장의 결론 슬라이드에서 다시 확인</p>
+        </div>
+      </section>
+
+      <!-- 항목 카드 -->
+      <div class="note" id="i-note-1">
+        <span class="kind">내 질문</span>
+        <h2>왜 이 칼럼을 쓰는가</h2>
+        <p>조선의 유학을 공부하던 중, 정도전이 불교의 어떤 점을 비판하고 성리학으로 무엇을 보완했는지 묻는 데서 대화가 시작되었다. 질문은 위화도 회군, 사림과 훈구, 사화와 붕당으로 이어졌고, 그 끝에 이렇게 말했다.</p>
+        <blockquote>내가 조선시대 주류 종교와 학문에 대해 대화를 시작했던 것은, 어떠한 시대적 요구가 있었기 때문에 어떠한 변화가 있었는지 알고 싶은 거야.</blockquote>
+        <p>이 칼럼은 그 물음에 대한 답을 묘호 순서로 정리한 것이다.</p>
+        <span class="meta">2026-04-09 Gemini 대화에서</span>
+      </div>
+
+      <div class="note claude" id="i-note-2">
+        <span class="kind">Claude의 의견</span>
+        <h2>이 칼럼의 사실 확인 원칙</h2>
+        <p>출발점이 된 Gemini 대화는 흐름을 잡는 데는 훌륭했지만, 연도와 인물에서 틀린 곳이 여럿 있었다. 예를 들어 폐비 윤씨 폐출에 신숙주가 찬성했다는 서술은 신숙주가 1475년에 죽었으므로 성립하지 않고, 정현의 격물 해석도 실제 주석과 달랐다.</p>
+        <p>그래서 이 칼럼에서는 연도·인물·사건을 다시 확인해 적고, 학계에서 해석이 갈리거나 후대 기록에만 나오는 이야기(예: 십만양병설)는 그렇다고 밝힌다. 각 장 끝의 이 점선 카드에 그 장에서 바로잡은 것과 조심할 것을 모았다.</p>
+        <span class="meta">2026-12-10 · Claude</span>
+      </div>
+    </div>
+  </article>
+</body>
+
+</html>

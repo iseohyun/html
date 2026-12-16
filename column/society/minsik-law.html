@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 사회, 법, 법의 안과 밖, 민식이법, 어린이 보호구역, 스쿨존, 특정범죄가중처벌법, 도로교통법, 실효성, 입법 평가">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>법의 의도와 실효성: 사회 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/society/slides-society.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+<!--
+  사회 칼럼 · 법의 안과 밖 2장 · 법의 의도와 실효성 (민식이법)
+  - 보고서 형식(WebApp Common GUI report.md):
+    <div class="slides-doc"> 안의 <section>마다 16:9 슬라이드(.slide-frame > .slide)와 스크립트(.script) 짝.
+  - 표기/발음 규칙:
+    · 스크립트는 평서체(~다).
+    · 소수점·퍼센트가 든 수치는 문장이 마침표에서 잘리지 않도록 <span data-say="..."> 안에 둔다.
+    · 수치의 출처와 확인 정도는 슬라이드마다 .meta 줄에 적는다. 확인하지 못한 값은 "확인 필요"로 표시한다.
+  - 더빙: audio/law-intent-sN.mp3 + .tts.json (edge-tts로 만든 음원).
+-->
+
+<body>
+  <tags>사회, 법, 법의 안과 밖, 민식이법, 어린이 보호구역, 스쿨존, 특정범죄가중처벌법, 도로교통법, 무인단속장비, 헌법재판소, 시간제 속도제한, 실효성, 입법 평가</tags>
+  <article>
+    <div class="slides-doc" data-page="society-law-intent" lang="ko">
+      <h1 class="sl-chapter">법의 의도와 실효성: 민식이법의 경우</h1>
+
+      <!-- 1. 출발점: 사고와 판결 -->
+      <section id="s1" data-title="1 출발점: 시속 23km와 금고 2년" data-audio="/column/society/audio/law-intent-s1.mp3">
+        <h2>출발점: 시속 23km와 금고 2년</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">1</b>사회 칼럼 · 법의 안과 밖 2장 · 출발점</span>
+                <div class="slide-title" role="heading" aria-level="3">제한속도를 지킨 운전자, 실형을 받다</div>
+              </div>
+              <ul class="points">
+                <li data-key="s1-crash"><b>2019년 9월 11일 충남 아산</b>: 스쿨존 횡단보도에서 9살 김민식 군이 차에 치여 숨지고 동생이 다침</li>
+                <li data-key="s1-speed"><b>속도</b>: 법원이 인정한 주행 속도는 시속 22.5~23.6km, 제한속도 30km 이내</li>
+                <li data-key="s1-verdict"><b>판결</b>: 1심 금고 2년 실형(2020년 4월), 2심 쌍방 항소 기각(2020년 8월). 민식이법이 아니라 교통사고처리특례법 적용</li>
+              </ul>
+              <div class="slide-foot">
+                <div class="curve-box">
+                  <svg class="soc-svg" viewBox="0 0 600 238" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="s1SvgTitle s1SvgDesc">
+                    <title id="s1SvgTitle">제한속도 30km와 실제 주행 속도 23km 비교</title>
+                    <desc id="s1SvgDesc">스쿨존 제한속도 시속 30km를 가로 막대로 놓고, 법원이 인정한 주행 속도 시속 22.5~23.6km가 그 안쪽에 있음을 보여 준다. 그래도 법원은 전방주시와 어린이 보호 의무 위반을 인정해 금고 2년을 선고했다.</desc>
+                    <!-- 눈금: 0km = x 60, 1km = 16px, 30km = x 540 -->
+                    <line x1="60" y1="150" x2="572" y2="150" stroke="var(--c-line)" stroke-width="1.5"/>
+                    <text x="60" y="172" text-anchor="middle" font-size="12" class="mono m">0</text>
+                    <text x="220" y="172" text-anchor="middle" font-size="12" class="mono m">10</text>
+                    <text x="380" y="172" text-anchor="middle" font-size="12" class="mono m">20</text>
+                    <text x="540" y="172" text-anchor="middle" font-size="12" class="mono m">30 km/h</text>
+                    <!-- 제한속도 막대 -->
+                    <rect data-key="s1-fig-limit" x="60" y="40" width="480" height="40" rx="5" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.5"/>
+                    <text x="300" y="65" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sp2-ink)">스쿨존 제한속도 시속 30km</text>
+                    <!-- 실제 속도 막대 -->
+                    <rect data-key="s1-fig-speed" x="60" y="96" width="378" height="40" rx="5" fill="var(--sp4-fill)" stroke="var(--sp4-mid)" stroke-width="1.5"/>
+                    <rect x="420" y="96" width="18" height="40" fill="var(--sp4-mid)" opacity="0.45"/>
+                    <text x="240" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sp4-ink)">인정된 주행 속도 22.5~23.6km</text>
+                    <line x1="540" y1="30" x2="540" y2="150" stroke="var(--sp2-mid)" stroke-width="2" stroke-dasharray="5 4"/>
+                    <!-- 판결 -->
+                    <rect data-key="s1-fig-verdict" x="300" y="186" width="272" height="44" rx="6" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.5"/>
+                    <text x="436" y="205" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--sp1-ink)">그래도 금고 2년 실형</text>
+                    <text x="436" y="222" text-anchor="middle" font-size="11.5" fill="var(--sp1-ink)">전방주시 · 어린이 보호 의무 위반 인정</text>
+                    <text x="60" y="205" font-size="12" class="m">검찰 구형 금고 5년</text>
+                    <text x="60" y="222" font-size="12" class="m">초범 · 저속 운행은 감경 사유</text>
+                  </svg>
+                </div>
+                <div class="slide-legend" data-key="s1-legend">
+                  <span class="legend-head">사건과 재판</span>
+                  <dl>
+                    <dt>사고</dt><dd class="pct">2019.9</dd><dd>충남 아산 스쿨존</dd>
+                    <dt>1심</dt><dd class="pct">금고 2년</dd><dd>2020.4.27 대전지법 천안지원</dd>
+                    <dt>2심</dt><dd class="pct">유지</dd><dd>2020.8.13 쌍방 항소 기각</dd>
+                    <dt>적용 법</dt><dd class="pct">교특법</dd><dd>민식이법은 소급 안 됨</dd>
+                  </dl>
+                  <div class="keys">
+                    <span><i class="swatch sp2"></i>법이 정한 선</span>
+                    <span><i class="swatch sp4"></i>실제 운전</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s1-crash:check">2019년 9월 11일, 충남 아산의 한 초등학교 앞 어린이 보호구역에서 아홉 살 김민식 군이 횡단보도를 건너다 차에 치여 숨졌다. 함께 건너던 동생도 다쳤다. 이 사고가 이른바 민식이법의 출발점이다.</p>
+          <p data-cue="s1-speed:check"><span data-cue="s1-fig-limit:box">이 구역의 제한속도는 시속 30km였다.</span> <span data-cue="s1-fig-speed:box">법원이 인정한 운전자의 속도는 시속 <span data-say="이십이점오에서 이십삼점육 킬로미터">22.5~23.6km</span>였다.</span> 운전자는 정해진 속도를 지키고 있었다.</p>
+          <p data-cue="s1-verdict:check">그런데도 1심은 금고 2년의 실형을 선고했다. <span data-cue="s1-fig-verdict:box">아이들이 서 있는 차들 사이로 뛰어나왔지만, 앞을 더 잘 살피고 더 일찍 멈췄다면 사망을 막을 수 있었다고 본 것이다.</span> <span data-cue="s1-legend:box">2심도 검사와 피고인의 항소를 모두 기각해 형이 그대로 유지됐다.</span> <mark>사고가 법 시행 전에 났기 때문에, 이 판결은 민식이법이 아니라 기존의 교통사고처리특례법에 따른 것이다.</mark> 법이 없던 때에도 처벌은 이미 가볍지 않았다는 뜻이다.</p>
+          <p class="meta">출처: 머니투데이·아시아경제(2020.4.28 1심 보도), 서울신문·한국경제(2020.8.13 항소심 보도), 서울경제(2025.12.10). 판결문 원문은 보지 못했고, 판결 이유는 언론 보도를 따랐다.</p>
+        </div>
+      </section>
+
+      <!-- 2. 법이 바꾼 것 -->
+      <section id="s2" data-title="2 법이 바꾼 것: 처벌과 시설" data-audio="/column/society/audio/law-intent-s2.mp3">
+        <h2>법이 바꾼 것: 처벌과 시설</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">2</b>사회 칼럼 · 법의 안과 밖 2장 · 입법</span>
+                <div class="slide-title" role="heading" aria-level="3">두 개의 법, 두 갈래의 의도</div>
+              </div>
+              <div class="slide-foot is-stack">
+                <div class="soc-chain is-plain">
+                  <div class="soc-card is-sys" data-key="s2-before">
+                    <div class="soc-card-head"><span>이전: 교통사고처리특례법</span><span class="soc-pill">형법 268조</span></div>
+                    <ul>
+                      <li>업무상과실치사상</li>
+                      <li><b>5년 이하 금고</b> 또는 2천만 원 이하 벌금</li>
+                      <li>스쿨존 사고도 이 틀 안에서 처벌</li>
+                    </ul>
+                    <p class="soc-foot-note">상한만 있고 하한이 없다</p>
+                  </div>
+                  <div class="soc-card is-warn" data-key="s2-punish">
+                    <div class="soc-card-head"><span>특정범죄가중처벌법 제5조의13</span><span class="soc-pill">처벌</span></div>
+                    <ul>
+                      <li>스쿨존에서 속도 등 안전 의무를 어겨 13세 미만 어린이를 다치게 하거나 숨지게 한 경우</li>
+                      <li>사망: <b>무기 또는 3년 이상 징역</b></li>
+                      <li>상해: 1~15년 징역 또는 500만~3천만 원 벌금</li>
+                    </ul>
+                    <p class="soc-foot-note">하한을 정해 무겁게 벌한다</p>
+                  </div>
+                  <div class="soc-card is-safe" data-key="s2-facility">
+                    <div class="soc-card-head"><span>도로교통법 제12조 제4항</span><span class="soc-pill">시설</span></div>
+                    <ul>
+                      <li>스쿨존에 <b>무인 교통단속장비</b> 우선 설치 의무</li>
+                      <li>신호기 · 안전표지 · 과속방지턱 등도 우선 설치</li>
+                    </ul>
+                    <p class="soc-foot-note">운전 환경을 바꿔 사고를 막는다</p>
+                  </div>
+                </div>
+                <div class="soc-bar" data-key="s2-bar">
+                  <span class="soc-bar-tag">일정</span>
+                  <span>2019년 12월 10일 국회 통과(도로교통법 재석 242명 중 찬성 239명) · 2020년 3월 25일 시행</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s2-bar:check">민식이법은 법 하나가 아니라 두 법의 개정을 함께 부르는 이름이다. 2019년 12월 10일 국회를 통과했고, 2020년 3월 25일부터 시행됐다.</p>
+          <p data-cue="s2-before:check"><span data-cue="s2-before:box">이전에는 스쿨존 사고도 일반 교통사고처럼 업무상과실치사상으로 처벌했다.</span> 형량은 5년 이하의 금고나 2천만 원 이하의 벌금으로, 위로만 한계가 있고 아래로는 한계가 없었다.</p>
+          <p data-cue="s2-punish:check"><span data-cue="s2-punish:box">첫째 갈래는 처벌이다.</span> 특정범죄가중처벌법에 새 조항을 넣어, 스쿨존에서 안전 의무를 어겨 어린이를 숨지게 하면 무기 또는 3년 이상의 징역에 처하게 했다. <mark>형의 아래쪽 한계를 정해, 사망 사고라면 가볍게 끝날 수 없게 만든 것이다.</mark></p>
+          <p data-cue="s2-facility:check"><span data-cue="s2-facility:box">둘째 갈래는 시설이다.</span> 도로교통법을 고쳐 스쿨존에 무인 단속카메라와 신호기를 우선 설치하도록 했다. 앞의 것이 운전자에게 겁을 주는 방식이라면, 뒤의 것은 길을 바꿔 사고가 나기 어렵게 만드는 방식이다. 이 둘을 구분해 두어야 나중에 무엇이 효과를 냈는지 물을 수 있다.</p>
+          <p class="meta">출처: 국가법령정보센터 특정범죄가중처벌법 개정 이력(법률 제16829호, 2019.12.24 공포), 헌법재판소 2020헌마460 결정문의 인용 조문, 서울신문·한국경제(2019.12.10). 도로교통법 개정의 법률번호는 확인하지 못했다.</p>
+        </div>
+      </section>
+
+      <!-- 3. 투입된 비용 -->
+      <section id="s3" data-title="3 투입된 비용: 카메라와 신호등" data-audio="/column/society/audio/law-intent-s3.mp3">
+        <h2>투입된 비용: 카메라와 신호등</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">3</b>사회 칼럼 · 법의 안과 밖 2장 · 비용</span>
+                <div class="slide-title" role="heading" aria-level="3">계획은 8,800대, 실제로는 2만 2천여 대</div>
+              </div>
+              <ul class="points">
+                <li data-key="s3-plan"><b>계획</b>: 2019년 11월 당정, 3년 안에 단속카메라 8,800대 · 신호등 11,260개 설치</li>
+                <li data-key="s3-spend"><b>첫해</b>: 2020년 2,060억 원으로 단속장비 2,087대 · 신호등 2,146개 설치</li>
+                <li data-key="s3-result"><b>결과</b>: 2025년 국회 자료 기준 단속장비 22,489대. 그래도 장비 없는 스쿨존 4,445곳</li>
+              </ul>
+              <div class="slide-foot">
+                <div class="curve-box">
+                  <svg class="soc-svg" viewBox="0 0 600 238" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="s3SvgTitle s3SvgDesc">
+                    <title id="s3SvgTitle">스쿨존 무인단속장비 대수: 2019년, 계획, 실제</title>
+                    <desc id="s3SvgDesc">2019년 952대이던 스쿨존 무인단속장비는 3년 계획 목표가 8,800대였으나, 2025년 국회 자료 기준으로 22,489대가 설치되어 계획의 약 2.6배가 되었다.</desc>
+                    <!-- 눈금: x 150 = 0대, 1만 대 = 175px -->
+                    <line x1="150" y1="24" x2="150" y2="196" stroke="var(--c-line)" stroke-width="1.5"/>
+                    <line x1="325" y1="24" x2="325" y2="196" stroke="var(--c-line)" stroke-width="1" stroke-dasharray="4 4"/>
+                    <line x1="500" y1="24" x2="500" y2="196" stroke="var(--c-line)" stroke-width="1" stroke-dasharray="4 4"/>
+                    <text x="150" y="214" text-anchor="middle" font-size="12" class="mono m">0</text>
+                    <text x="325" y="214" text-anchor="middle" font-size="12" class="mono m">1만</text>
+                    <text x="500" y="214" text-anchor="middle" font-size="12" class="mono m">2만 대</text>
+                    <!-- 2019 -->
+                    <text x="140" y="56" text-anchor="end" font-size="13" font-weight="700">2019년</text>
+                    <rect x="150" y="38" width="17" height="30" rx="3" fill="var(--c-sunken)" stroke="var(--c-line)" stroke-width="1.2"/>
+                    <text x="176" y="58" font-size="13" class="mono">952대 (스쿨존의 5.6%)</text>
+                    <!-- 계획 -->
+                    <text x="140" y="111" text-anchor="end" font-size="13" font-weight="700">3년 계획</text>
+                    <rect data-key="s3-fig-plan" x="150" y="93" width="154" height="30" rx="3" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.4"/>
+                    <text x="312" y="113" font-size="13" class="mono" fill="var(--sp2-ink)">8,800대</text>
+                    <!-- 실제 -->
+                    <text x="140" y="166" text-anchor="end" font-size="13" font-weight="700">2025년 자료</text>
+                    <rect data-key="s3-fig-actual" x="150" y="148" width="394" height="30" rx="3" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.4"/>
+                    <text x="340" y="168" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--sp1-ink)">22,489대 (계획의 약 2.6배)</text>
+                  </svg>
+                </div>
+                <div class="slide-legend" data-key="s3-legend">
+                  <span class="legend-head">확인된 돈</span>
+                  <dl>
+                    <dt>2020 예산</dt><dd class="pct">1,100억</dd><dd>국회 신규 편성(교육교부금 포함)</dd>
+                    <dt>2020 집행</dt><dd class="pct">2,060억</dd><dd>장비 2,087대 · 신호등 2,146개</dd>
+                    <dt>누적 총액</dt><dd class="pct">미공개</dd><dd>국비·지방비 합계 자료 없음</dd>
+                    <dt>"9천억"</dt><dd class="pct">출처 없음</dd><dd>확인되지 않은 수치</dd>
+                  </dl>
+                  <div class="keys">
+                    <span><i class="swatch sp2"></i>계획</span>
+                    <span><i class="swatch sp1"></i>실제 설치</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s3-plan:check">법이 통과되기 직전인 2019년 11월, 정부와 여당은 3년 안에 전국 스쿨존에 단속카메라 8,800대와 신호등 1만 1,260개를 설치하겠다고 발표했다. <span data-cue="s3-fig-plan:box">당시 스쿨존의 단속카메라는 952대로, 전체 스쿨존의 <span data-say="오점육 퍼센트">5.6%</span>에만 있었다.</span></p>
+          <p data-cue="s3-spend:check"><span data-cue="s3-legend:box">첫해인 2020년에는 2,060억 원을 들여 단속장비 2,087대와 신호등 2,146개를 세웠다.</span> 국회가 그해 예산에 새로 편성한 돈은 1,100억 원이었고, 나머지는 지방비 등으로 채운 것으로 보인다.</p>
+          <p data-cue="s3-result:check"><span data-cue="s3-fig-actual:box">2025년 국회에 제출된 자료를 보면 실제로 설치된 단속장비는 2만 2,489대로, 계획의 두 배를 훌쩍 넘는다.</span> 경찰청은 입찰 단가가 낮아져 남은 돈과 지자체 예산으로 더 샀다고 설명했다. 그런데도 장비가 하나도 없는 스쿨존이 4,445곳 남아 있다.</p>
+          <p data-cue="s3-legend:check"><mark>흔히 약 9천억 원이 들었다는 말이 돌지만, 정부나 국회 자료에서 그 수치의 출처는 찾지 못했다.</mark> 몇 년 동안 국비와 지방비를 합쳐 모두 얼마를 썼는지 한데 모은 공식 자료도 아직 없다. 비용을 정확히 모른다는 것 자체가, 이 법의 효과를 따지기 어렵게 만드는 첫 번째 이유다.</p>
+          <p class="meta">출처: 시사저널(2019.11 당정 계획), 미디어데일(2020 예산 1,100억 원), 보안뉴스(2021.2.28, 2020년 집행 2,060억 원), 행정안전부 설명자료(2021.10.13), 한국경제(2025.9.1, 임미애 의원실 경찰청 자료). 누적 투입 총액과 장비 1대 단가는 확인하지 못했다.</p>
+        </div>
+      </section>
+
+      <!-- 4. 숫자로 본 결과 -->
+      <section id="s4" data-title="4 숫자로 본 결과: 사고와 사망" data-audio="/column/society/audio/law-intent-s4.mp3">
+        <h2>숫자로 본 결과: 사고와 사망</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">4</b>사회 칼럼 · 법의 안과 밖 2장 · 결과</span>
+                <div class="slide-title" role="heading" aria-level="3">사망은 줄었고, 사고는 그대로다</div>
+              </div>
+              <ul class="points">
+                <li data-key="s4-death"><b>사망</b>: 스쿨존 어린이 사망자 연평균 6.6명(2015~19) → 2.4명(2020~24), 약 64% 감소</li>
+                <li data-key="s4-crash"><b>사고</b>: 연평균 500건(2015~19) → 506건(2020~24), 사실상 변화 없음</li>
+                <li data-key="s4-severity"><b>해석</b>: 사고가 덜 나게 된 것이 아니라, 나더라도 덜 치명적이 된 것에 가깝다</li>
+              </ul>
+              <div class="slide-foot">
+                <div class="curve-box">
+                  <svg class="soc-svg" viewBox="0 0 600 238" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="s4SvgTitle s4SvgDesc">
+                    <title id="s4SvgTitle">스쿨존 어린이 사망자와 사고 건수, 2015~2024년</title>
+                    <desc id="s4SvgDesc">2015년부터 2019년까지 사망자는 8, 8, 8, 3, 6명으로 연평균 6.6명이고, 2020년부터 2024년까지는 3, 2, 3, 2, 2명으로 연평균 2.4명이다. 사고 건수는 같은 기간 541, 480, 479, 435, 567건과 483, 523, 514, 486, 526건으로 연 500건 안팎에서 거의 변하지 않았다.</desc>
+                    <!-- 바닥 y=180, 사망자 1명 = 15px -->
+                    <line x1="66" y1="180" x2="574" y2="180" stroke="var(--c-line)" stroke-width="1.5"/>
+                    <!-- 시행 구분선 -->
+                    <line data-key="s4-fig-law" x1="320" y1="14" x2="320" y2="180" stroke="var(--c-muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                    <text x="320" y="12" text-anchor="middle" font-size="11.5" font-weight="700" class="m">2020.3.25 시행</text>
+                    <!-- 시행 전 막대 (sp1) -->
+                    <g data-key="s4-fig-before">
+                      <rect x="80" y="60" width="30" height="120" rx="3" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.2"/>
+                      <rect x="130" y="60" width="30" height="120" rx="3" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.2"/>
+                      <rect x="180" y="60" width="30" height="120" rx="3" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.2"/>
+                      <rect x="230" y="135" width="30" height="45" rx="3" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.2"/>
+                      <rect x="280" y="90" width="30" height="90" rx="3" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.2"/>
+                      <text x="95" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp1-ink)">8</text>
+                      <text x="145" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp1-ink)">8</text>
+                      <text x="195" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp1-ink)">8</text>
+                      <text x="245" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp1-ink)">3</text>
+                      <text x="295" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp1-ink)">6</text>
+                      <line x1="74" y1="81" x2="316" y2="81" stroke="var(--sp1-mid)" stroke-width="2" stroke-dasharray="6 3"/>
+                      <text x="78" y="36" font-size="12.5" font-weight="700" fill="var(--sp1-ink)">평균 6.6명</text>
+                    </g>
+                    <!-- 시행 후 막대 (sp2) -->
+                    <g data-key="s4-fig-after">
+                      <rect x="330" y="135" width="30" height="45" rx="3" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.2"/>
+                      <rect x="380" y="150" width="30" height="30" rx="3" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.2"/>
+                      <rect x="430" y="135" width="30" height="45" rx="3" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.2"/>
+                      <rect x="480" y="150" width="30" height="30" rx="3" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.2"/>
+                      <rect x="530" y="150" width="30" height="30" rx="3" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.2"/>
+                      <text x="345" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp2-ink)">3</text>
+                      <text x="395" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp2-ink)">2</text>
+                      <text x="445" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp2-ink)">3</text>
+                      <text x="495" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp2-ink)">2</text>
+                      <text x="545" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sp2-ink)">2</text>
+                      <line x1="324" y1="144" x2="566" y2="144" stroke="var(--sp2-mid)" stroke-width="2" stroke-dasharray="6 3"/>
+                      <text x="566" y="104" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--sp2-ink)">평균 2.4명</text>
+                    </g>
+                    <!-- 연도 -->
+                    <text x="95" y="196" text-anchor="middle" font-size="11" class="mono m">2015</text>
+                    <text x="145" y="196" text-anchor="middle" font-size="11" class="mono m">2016</text>
+                    <text x="195" y="196" text-anchor="middle" font-size="11" class="mono m">2017</text>
+                    <text x="245" y="196" text-anchor="middle" font-size="11" class="mono m">2018</text>
+                    <text x="295" y="196" text-anchor="middle" font-size="11" class="mono m">2019</text>
+                    <text x="345" y="196" text-anchor="middle" font-size="11" class="mono m">2020</text>
+                    <text x="395" y="196" text-anchor="middle" font-size="11" class="mono m">2021</text>
+                    <text x="445" y="196" text-anchor="middle" font-size="11" class="mono m">2022</text>
+                    <text x="495" y="196" text-anchor="middle" font-size="11" class="mono m">2023</text>
+                    <text x="545" y="196" text-anchor="middle" font-size="11" class="mono m">2024</text>
+                    <!-- 사고 건수 -->
+                    <g data-key="s4-fig-crash">
+                      <text x="60" y="216" text-anchor="end" font-size="11" font-weight="700" class="m">사고</text>
+                      <text x="95" y="216" text-anchor="middle" font-size="11" class="mono">541</text>
+                      <text x="145" y="216" text-anchor="middle" font-size="11" class="mono">480</text>
+                      <text x="195" y="216" text-anchor="middle" font-size="11" class="mono">479</text>
+                      <text x="245" y="216" text-anchor="middle" font-size="11" class="mono">435</text>
+                      <text x="295" y="216" text-anchor="middle" font-size="11" class="mono">567</text>
+                      <text x="345" y="216" text-anchor="middle" font-size="11" class="mono">483</text>
+                      <text x="395" y="216" text-anchor="middle" font-size="11" class="mono">523</text>
+                      <text x="445" y="216" text-anchor="middle" font-size="11" class="mono">514</text>
+                      <text x="495" y="216" text-anchor="middle" font-size="11" class="mono">486</text>
+                      <text x="545" y="216" text-anchor="middle" font-size="11" class="mono">526</text>
+                      <text x="195" y="234" text-anchor="middle" font-size="11.5" font-weight="700" class="m">연평균 500건</text>
+                      <text x="445" y="234" text-anchor="middle" font-size="11.5" font-weight="700" class="m">연평균 506건</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="slide-legend" data-key="s4-legend">
+                  <span class="legend-head">전후 5년 비교</span>
+                  <dl>
+                    <dt>사망 전</dt><dd class="pct">6.6명</dd><dd>2015~2019 연평균</dd>
+                    <dt>사망 후</dt><dd class="pct">2.4명</dd><dd>2020~2024 연평균</dd>
+                    <dt>사고 전</dt><dd class="pct">500건</dd><dd>2015~2019 연평균</dd>
+                    <dt>사고 후</dt><dd class="pct">506건</dd><dd>2020~2024 연평균</dd>
+                  </dl>
+                  <div class="keys">
+                    <span><i class="swatch sp1"></i>시행 전</span>
+                    <span><i class="swatch sp2"></i>시행 후</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s4-death:check"><span data-cue="s4-fig-before:box">법 시행 전 5년, 그러니까 2015년부터 2019년까지 스쿨존에서 숨진 어린이는 모두 33명, 한 해 평균 <span data-say="육점육 명">6.6명</span>이었다.</span> <span data-cue="s4-fig-after:box">시행 뒤 5년인 2020년부터 2024년까지는 모두 12명, 한 해 평균 <span data-say="이점사 명">2.4명</span>이다.</span> <mark>사망자는 약 <span data-say="육십사 퍼센트">64%</span> 줄었다.</mark></p>
+          <p data-cue="s4-crash:check"><span data-cue="s4-fig-crash:box">그런데 사고 건수는 거의 그대로다.</span> 시행 전 5년은 한 해 평균 500건, 시행 뒤 5년은 506건이었다. 카메라와 신호등이 수천 대 늘었는데도 사고가 나는 횟수는 줄지 않았다.</p>
+          <p data-cue="s4-severity:check">이 두 숫자를 함께 놓으면, 스쿨존이 사고가 덜 나는 곳이 되었다기보다 사고가 나도 덜 치명적인 곳이 되었다고 보는 편이 맞다. 속도가 조금만 낮아져도 보행자의 사망 위험은 크게 줄어든다. 다만 한 해 사망자가 두세 명 수준이라, 한두 건의 사고만으로도 평균이 크게 흔들린다는 점은 기억해야 한다.</p>
+          <p class="meta">출처: 경찰청 자료(데이터솜 2023.5.15 강훈식 의원실, 한국NGO신문 2026.9.23 채현일 의원실), 한국교육신문(2019.10.1), 서울경제(2025.12.10). 2015~2016년 값은 한 곳의 출처로만 확인했다. 2025년은 스쿨존 집계 방식이 바뀌어(사고 927건, 사망 1명) 비교에서 뺐다.</p>
+        </div>
+      </section>
+
+      <!-- 5. 비교 대상 -->
+      <section id="s5" data-title="5 법 덕분인가: 스쿨존 밖과 견주기" data-audio="/column/society/audio/law-intent-s5.mp3">
+        <h2>법 덕분인가: 스쿨존 밖과 견주기</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">5</b>사회 칼럼 · 법의 안과 밖 2장 · 비교</span>
+                <div class="slide-title" role="heading" aria-level="3">스쿨존 밖에서도 똑같이 64% 줄었다</div>
+              </div>
+              <ul class="points">
+                <li data-key="s5-national"><b>전국 어린이 사망</b>: 연평균 50.4명(2015~19) → 18.2명(2020~24), 약 64% 감소</li>
+                <li data-key="s5-same"><b>같은 감소율</b>: 스쿨존 안과 밖이 같은 폭으로 줄어, 법만의 효과를 떼어 내기 어렵다</li>
+                <li data-key="s5-study"><b>연구</b>: 단절적 시계열 분석에서 법 시행 뒤 뚜렷이 준 것은 중상뿐, 사망 감소는 통계적으로 유의하지 않았다</li>
+              </ul>
+              <div class="slide-foot">
+                <div class="curve-box">
+                  <svg class="soc-svg" viewBox="0 0 600 238" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="s5SvgTitle s5SvgDesc">
+                    <title id="s5SvgTitle">시행 전을 100으로 둔 스쿨존과 전국 어린이 사망자 감소 비교</title>
+                    <desc id="s5SvgDesc">시행 전 5년 평균을 100으로 놓으면 스쿨존 어린이 사망자는 36, 전국 어린이 교통사고 사망자도 36으로, 두 집단이 같은 비율로 줄었다.</desc>
+                    <!-- 바닥 y=196, 100 = 150px -->
+                    <line x1="40" y1="196" x2="580" y2="196" stroke="var(--c-line)" stroke-width="1.5"/>
+                    <line x1="40" y1="46" x2="580" y2="46" stroke="var(--c-line)" stroke-width="1" stroke-dasharray="4 4"/>
+                    <text x="36" y="50" text-anchor="end" font-size="11.5" class="mono m">100</text>
+                    <!-- 스쿨존 -->
+                    <g data-key="s5-fig-zone">
+                      <rect x="90" y="46" width="70" height="150" rx="4" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.4"/>
+                      <rect x="180" y="142" width="70" height="54" rx="4" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.4"/>
+                      <text x="125" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="var(--sp1-ink)">6.6명</text>
+                      <text x="215" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="var(--sp2-ink)">2.4명</text>
+                      <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="700">스쿨존 안</text>
+                      <text x="170" y="216" text-anchor="middle" font-size="12.5" class="m">100 → 36 (−64%)</text>
+                    </g>
+                    <!-- 전국 -->
+                    <g data-key="s5-fig-national">
+                      <rect x="350" y="46" width="70" height="150" rx="4" fill="var(--sp1-fill)" stroke="var(--sp1-mid)" stroke-width="1.4"/>
+                      <rect x="440" y="142" width="70" height="54" rx="4" fill="var(--sp2-fill)" stroke="var(--sp2-mid)" stroke-width="1.4"/>
+                      <text x="385" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="var(--sp1-ink)">50.4명</text>
+                      <text x="475" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="var(--sp2-ink)">18.2명</text>
+                      <text x="430" y="22" text-anchor="middle" font-size="14" font-weight="700">전국 어린이 전체</text>
+                      <text x="430" y="216" text-anchor="middle" font-size="12.5" class="m">100 → 36 (−64%)</text>
+                    </g>
+                    <text x="300" y="234" text-anchor="middle" font-size="11.5" class="m">왼쪽 막대 = 2015~2019 연평균 · 오른쪽 막대 = 2020~2024 연평균</text>
+                  </svg>
+                </div>
+                <div class="slide-legend" data-key="s5-legend">
+                  <span class="legend-head">함께 움직인 요인</span>
+                  <dl>
+                    <dt>장기 추세</dt><dd class="pct">↓</dd><dd>어린이 교통사고 사망은 법 이전부터 감소 중</dd>
+                    <dt>코로나19</dt><dd class="pct">등교↓</dd><dd>월 등교일 19일 → 14일(연구 기간)</dd>
+                    <dt>저출생</dt><dd class="pct">아동↓</dd><dd>길 위의 어린이 수 자체가 감소</dd>
+                    <dt>안전 인식</dt><dd class="pct">?</dd><dd>법 논쟁이 만든 주의 효과, 측정 어려움</dd>
+                  </dl>
+                  <div class="keys">
+                    <span><i class="swatch sp1"></i>시행 전</span>
+                    <span><i class="swatch sp2"></i>시행 후</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s5-national:check">사망자가 줄었다면 그것은 법 덕분일까. 이를 알려면 법이 닿지 않은 곳과 견주어 봐야 한다. <span data-cue="s5-fig-national:box">스쿨존을 가리지 않고 전국에서 교통사고로 숨진 어린이는 시행 전 5년 동안 한 해 평균 <span data-say="오십점사 명">50.4명</span>, 시행 뒤 5년 동안은 <span data-say="십팔점이 명">18.2명</span>이었다.</span></p>
+          <p data-cue="s5-same:check"><mark><span data-cue="s5-fig-zone:box">줄어든 비율은 약 <span data-say="육십사 퍼센트">64%</span>로, 스쿨존 안과 똑같다.</span></mark> 스쿨존에만 적용되는 법이 효과를 냈다면 스쿨존 안이 더 많이 줄어야 하는데, 숫자는 그렇게 말하지 않는다. <span data-cue="s5-legend:box">어린이 교통사고 사망은 법 이전부터 꾸준히 줄고 있었고, 코로나19로 등교가 줄었으며, 아이들의 수 자체도 줄고 있었다.</span></p>
+          <p data-cue="s5-study:check">2024년에 나온 한 연구는 2017년부터 2022년까지 스쿨존 보행 사고를 법 시행 전후의 추세로 나누어 분석했다. 법 시행 뒤 뚜렷하게 줄어든 것은 중상 사고였고, 전체 부상과 사망의 감소는 통계적으로 유의하지 않았다. 이는 법이 효과가 없었다는 증명이 아니다. <mark>효과가 있었는지를 숫자로 가려낼 수 없을 만큼, 사망이 드물고 다른 요인이 크다는 뜻이다.</mark></p>
+          <p class="meta">출처: TAAS 어린이 교통사고 통계(2021~2025), 2015~2019년 전국 값은 TAAS를 인용한 학술지 표(부분 확인). 연구: Ku 외, Epidemiology and Health 2024(PMC11099565). 저출생은 일반적 배경 요인으로 적었고, 이 칼럼에서 따로 수치로 확인하지 않았다.</p>
+        </div>
+      </section>
+
+      <!-- 6. 처벌은 실제로 어떻게 -->
+      <section id="s6" data-title="6 처벌은 실제로 어떻게 작동했나" data-audio="/column/society/audio/law-intent-s6.mp3">
+        <h2>처벌은 실제로 어떻게 작동했나</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">6</b>사회 칼럼 · 법의 안과 밖 2장 · 운용</span>
+                <div class="slide-title" role="heading" aria-level="3">무거운 법조문, 조절된 판결</div>
+              </div>
+              <div class="slide-foot is-stack">
+                <div class="soc-chain is-plain">
+                  <div class="soc-card is-sys" data-key="s6-courts">
+                    <div class="soc-card-head"><span>1심 판결 373건</span><span class="soc-pill">의원실 분석</span></div>
+                    <ul>
+                      <li>벌금 42.4% · 징역 집행유예 41.2%</li>
+                      <li>벌금 집행유예 4.6% · 무죄 5.1%</li>
+                      <li><b>징역 실형 5.9%</b>(22건, 그중 사망 사건 4건)</li>
+                    </ul>
+                    <p class="soc-foot-note">벌금·집행유예가 88.2%</p>
+                  </div>
+                  <div class="soc-card is-warn" data-key="s6-court">
+                    <div class="soc-card-head"><span>헌법재판소 2023.2.23</span><span class="soc-pill">8 : 1</span></div>
+                    <ul>
+                      <li>다수: 어린이는 특히 취약하고, 법관이 감경·집행유예로 형을 조절할 수 있다 → 기각(합헌)</li>
+                      <li>반대: 속도와 신호를 지켜도 경미한 과실까지 무겁게 벌하고, 형벌 아닌 수단을 덜 살폈다</li>
+                    </ul>
+                    <p class="soc-foot-note">2020헌마460 등</p>
+                  </div>
+                  <div class="soc-card is-safe" data-key="s6-time">
+                    <div class="soc-card-head"><span>시간제 속도제한</span><span class="soc-pill">2023.9</span></div>
+                    <ul>
+                      <li>간선도로 스쿨존은 밤 시간에 제한속도를 40~50km로 완화</li>
+                      <li>2026년 4월 기준 15,856곳 중 84곳(약 0.5%)에서 운영</li>
+                    </ul>
+                    <p class="soc-foot-note">아이가 없는 시간까지 묶지 않기</p>
+                  </div>
+                </div>
+                <div class="soc-bar" data-key="s6-bar">
+                  <span class="soc-bar-tag">요약</span>
+                  <span>법정형은 무기 또는 3년 이상이지만, 실제 판결의 대부분은 벌금과 집행유예였다</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s6-courts:check">법조문의 형량은 무겁지만, 법정에서는 어땠을까. 한 국회의원실이 민식이법이 적용된 1심 판결 373건을 분석했다. <span data-cue="s6-courts:box">벌금이 <span data-say="사십이점사 퍼센트">42.4%</span>, 징역형의 집행유예가 <span data-say="사십일점이 퍼센트">41.2%</span>였고, 실제로 교도소에 간 징역 실형은 22건, <span data-say="오점구 퍼센트">5.9%</span>였다.</span> 그 가운데 사망 사건은 4건이었다.</p>
+          <p data-cue="s6-court:check"><span data-cue="s6-court:box">헌법재판소는 2023년 2월, 이 조항이 헌법에 어긋나지 않는다고 8대 1로 결정했다.</span> 다수 의견은 어린이가 특히 취약하고, 법관이 감경이나 집행유예로 형을 조절할 수 있다는 점을 들었다. <mark>반대 의견은 속도와 신호를 지켜도 주차된 차 사이로 아이가 뛰어나오는 경우처럼 가벼운 과실까지 무겁게 처벌하게 된다고 지적했다.</mark> 1장에서 본 사고가 바로 그런 장면이었다.</p>
+          <p data-cue="s6-time:check"><span data-cue="s6-time:box">2023년 9월부터는 아이들이 다니지 않는 밤 시간에 일부 스쿨존의 제한속도를 40에서 50km로 올리는 시간제 속도제한도 시작됐다.</span> 다만 2026년 4월 기준으로 전국 1만 5천여 곳 가운데 84곳에서만 운영되고 있다.</p>
+          <p data-cue="s6-bar:check">정리하면, 법은 무겁게 쓰였지만 법원과 행정이 그 무게를 사건과 시간에 맞게 덜어 내며 운용하고 있다. 법이 의도한 엄벌과 실제로 집행된 처벌 사이에는 이미 상당한 거리가 있다.</p>
+          <p class="meta">출처: 대전일보(2024.9.3, 강훈식 의원실 1심 판결 분석, 비율 합계 99.2%로 일부 미분류), 국가법령정보센터 헌법재판소 2020헌마460 결정, 법률신문, 경찰청 보도자료(2023.8.30), 세계일보(2026.8.27).</p>
+        </div>
+      </section>
+
+      <!-- 7. 비용과 효과를 재는 법 -->
+      <section id="s7" data-title="7 비용과 효과를 견주는 법" data-audio="/column/society/audio/law-intent-s7.mp3">
+        <h2>비용과 효과를 견주는 법</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">7</b>사회 칼럼 · 법의 안과 밖 2장 · 평가</span>
+                <div class="slide-title" role="heading" aria-level="3">"한 명이라도"와 "같은 돈이라면" 사이</div>
+              </div>
+              <div class="slide-foot is-stack">
+                <div class="soc-chain is-plain">
+                  <div class="soc-card is-sys" data-key="s7-calc">
+                    <div class="soc-card-head"><span>거친 계산 하나</span><span class="soc-pill">사고실험</span></div>
+                    <ul>
+                      <li>2020년 한 해 설치비 2,060억 원</li>
+                      <li>줄어든 사망자 연 약 4명(6.6 → 2.4)</li>
+                      <li>나누면 1명당 약 500억 원</li>
+                    </ul>
+                    <p class="soc-foot-note">장비는 여러 해 쓰고 부상도 막으므로 과대 추정</p>
+                  </div>
+                  <div class="soc-card is-warn" data-key="s7-attrib">
+                    <div class="soc-card-head"><span>그런데 분모부터 불확실</span><span class="soc-pill">귀속</span></div>
+                    <ul>
+                      <li>전국 추세도 같은 폭으로 감소</li>
+                      <li>처벌 강화와 시설 확충의 몫을 따로 잴 자료가 없다</li>
+                      <li>누적 비용 총액도 공개 자료가 없다</li>
+                    </ul>
+                    <p class="soc-foot-note">분자도 분모도 흐릿하다</p>
+                  </div>
+                  <div class="soc-card is-safe" data-key="s7-compare">
+                    <div class="soc-card-head"><span>같은 돈의 다른 쓰임</span><span class="soc-pill">기회비용</span></div>
+                    <ul>
+                      <li>예: 2025년 병장 월급 150만 원(적금 매칭 포함 최대 205만 원)</li>
+                      <li>병 봉급 예산은 해마다 조 단위로 늘어 왔다</li>
+                      <li>예산은 한정되어 있고, 모든 정책이 같은 주머니에서 나온다</li>
+                    </ul>
+                    <p class="soc-foot-note">비교는 정책을 고르기 위한 것이지, 생명의 값을 매기려는 것이 아니다</p>
+                  </div>
+                </div>
+                <div class="soc-bar" data-key="s7-bar">
+                  <span class="soc-bar-tag">질문</span>
+                  <span>무엇을 기준으로 이 법이 성공했다고, 또는 실패했다고 말할 것인가</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s7-calc:check">비용과 효과를 한 줄로 놓아 보자. <span data-cue="s7-calc:box">2020년 한 해 설치비 2,060억 원을, 줄어든 한 해 사망자 약 4명으로 나누면 1명당 약 500억 원이 나온다.</span> 하지만 이것은 아주 거친 계산이다. 카메라와 신호등은 여러 해 동안 쓰이고, 사망뿐 아니라 부상도 막는다. 그래서 이 숫자는 실제보다 크게 잡힌 값에 가깝다.</p>
+          <p data-cue="s7-attrib:check"><span data-cue="s7-attrib:box">더 큰 문제는 나누는 숫자 자체가 불확실하다는 점이다.</span> 앞에서 보았듯 전국의 어린이 사망도 같은 폭으로 줄었다. 처벌 강화와 시설 확충 가운데 무엇이 얼마나 기여했는지 따로 잴 자료도 없고, 몇 년간 들어간 돈의 총액조차 공개된 자료가 없다.</p>
+          <p data-cue="s7-compare:check"><span data-cue="s7-compare:box">이런 계산이 불편하게 느껴질 수 있다.</span> 그러나 예산은 한정되어 있고, 스쿨존 카메라도 병사 월급도 같은 주머니에서 나온다. 2025년 병장 월급은 150만 원으로 올랐고, 병 봉급 예산은 해마다 조 단위로 늘어 왔다. <mark>비교는 생명의 값을 매기려는 것이 아니라, 같은 돈으로 더 많은 사람을 지킬 수 있는 길을 고르기 위한 것이다.</mark></p>
+          <p data-cue="s7-bar:check">그래서 물어야 할 것은 이 법이 좋은가 나쁜가가 아니다. 무엇을 기준으로 이 법이 성공했다고, 또는 실패했다고 말할 것인가이다.</p>
+          <p class="meta">계산: 2,060억 원 ÷ 연 4.2명(6.6명 − 2.4명) ≈ 490억 원(필자 계산, 사고실험). 출처: 국방부 보도자료(2024.8.27, 2025년 병장 월급 150만 원·내일준비지원금 55만 원). 2025년 병 봉급 예산 총액(약 5조 원 내외로 보도)은 집계 범위가 다른 수치가 엇갈려 확인 필요.</p>
+        </div>
+      </section>
+
+      <!-- 8. 결론 -->
+      <section id="s8" data-title="8 결론: 의도는 이름이 되고, 실효성은 숫자로 남는다" data-audio="/column/society/audio/law-intent-s8.mp3">
+        <h2>결론: 의도는 이름이 되고, 실효성은 숫자로 남는다</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body is-thesis">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">8</b>사회 칼럼 · 법의 안과 밖 2장 · 결론</span>
+              </div>
+              <div class="thesis">
+                <p class="thesis-kicker">Intent names a law, results judge it</p>
+                <div class="slide-title thesis-line" role="heading" aria-level="3" data-key="thesis">의도는 법의 이름이 되고,<br>실효성은 숫자로 남는다</div>
+              </div>
+              <ul class="thesis-points">
+                <li data-key="k1"><b>의도는 분명했다</b>아이를 잃은 사회의 슬픔과 다시는 없어야 한다는 다짐이 법의 이름이 되었다</li>
+                <li data-key="k2"><b>효과는 흐릿하다</b>사망은 줄었지만 사고는 그대로이고, 스쿨존 밖도 같은 폭으로 줄었다</li>
+                <li data-key="k3"><b>필요한 것은 평가 장치</b>무엇을 줄이려는지 목표를 숫자로 적고, 비용을 모으고, 몇 년 뒤 다시 따져 보는 절차</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p>결론이다. <span data-cue="k1:check">민식이법의 의도는 분명했다. 아이를 잃은 부모의 슬픔과, 다시는 이런 일이 없어야 한다는 사회의 다짐이 법의 이름이 되었다.</span> <span data-cue="k2:check">하지만 그 법이 무엇을 얼마나 바꾸었는지는 흐릿하다. 사망은 줄었지만 사고는 그대로이고, 법이 닿지 않는 곳에서도 사망은 같은 폭으로 줄었다. 처벌은 무겁게 쓰였지만 실제 판결은 대부분 벌금과 집행유예였다.</span></p>
+          <p><span data-cue="k3:check">이것은 법을 만들지 말았어야 했다는 뜻이 아니다. 법을 만들 때 무엇을 얼마나 줄이려는지 목표를 숫자로 적고, 들어간 돈을 한데 모으고, 몇 년 뒤 그 숫자로 다시 따져 보는 절차가 함께 있어야 한다는 뜻이다.</span> <mark data-cue="thesis:underline">의도는 법의 이름이 되지만, 실효성은 숫자로만 남는다. 그 숫자를 남기는 것까지가 입법이다.</mark></p>
+          <p class="meta">이 칼럼은 연재 「법의 안과 밖」의 2장이다. 1장 「특수교사 자격해석」은 조문과 관행 사이의 거리를 다룬다.</p>
+        </div>
+      </section>
+    </div>
+  </article>
+</body>
+
+</html>

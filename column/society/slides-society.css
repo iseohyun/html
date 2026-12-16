@@ -62,6 +62,11 @@
   font-size: 0.8em;
 }
 
+/* 순서가 없는 나란한 카드 (법의 의도와 실효성 2·6·7장): 카드 사이 화살표를 뺀다 */
+.slides-doc .soc-chain.is-plain > .soc-card + .soc-card::before {
+  content: none;
+}
+
 .slides-doc .soc-card {
   position: relative;
   min-height: 0;
@@ -350,3 +355,161 @@
     height: auto;
   }
 }
+
+/* ---------- 특수교사 자격해석 2장: 교사 자격 구조도 (일반인 → 2급 → 1급, 일반 → 특수) ---------- */
+.slides-doc .soc-cert-map {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 0.72fr 1.5fr 0.95fr 1.5fr 0.95fr;
+  grid-template-rows: auto auto auto auto;
+  gap: 0.9cqw 1cqw;
+  align-items: center;
+  align-content: space-evenly;
+  font-size: 0.82em;
+  line-height: 1.28;
+}
+
+.slides-doc .soc-cert-node {
+  padding: 0.45em 0.5em;
+  border: 1px solid var(--c-line);
+  border-top: 3px solid var(--sp3-mid);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  text-align: center;
+  font-weight: 700;
+}
+
+.slides-doc .soc-cert-node small {
+  display: block;
+  margin-top: 0.1em;
+  font-size: 0.82em;
+  font-weight: 500;
+  color: var(--c-muted);
+}
+
+.slides-doc .soc-cert-node.is-start { border-top-color: var(--c-muted); background: var(--c-sunken); }
+.slides-doc .soc-cert-node.is-general { border-top-color: var(--sp4-mid); }
+.slides-doc .soc-cert-node.is-special { border-top-color: var(--sp2-mid); }
+
+.slides-doc .soc-cert-route {
+  padding: 0.3em 0.5em;
+  border: 1px dashed var(--c-line);
+  border-radius: var(--r-md);
+  font-size: 0.94em;
+}
+
+.slides-doc .soc-cert-route.is-down { align-self: stretch; }
+
+.slides-doc .soc-cert-route.is-warn {
+  border: 1.5px solid var(--sp1-mid);
+  background: var(--sp1-fill);
+  color: var(--sp1-ink);
+}
+
+.slides-doc .soc-cert-arrow {
+  margin-right: 0.3em;
+  font-weight: 700;
+  color: var(--c-muted);
+}
+
+.slides-doc .soc-cert-route.is-warn .soc-cert-arrow { color: var(--sp1-mid); }
+
+/* 조문상 경로(직렬 간 이동) 표시와 4호 쟁점 해석 */
+.slides-doc .soc-cert-tag {
+  display: inline-block;
+  margin-right: 0.35em;
+  padding: 0 0.45em;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-sunken);
+  color: var(--c-muted);
+  font-size: 0.78em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.slides-doc .soc-cert-route.is-warn .soc-cert-tag {
+  border-color: var(--sp1-mid);
+  background: transparent;
+  color: var(--sp1-ink);
+}
+
+.slides-doc .soc-cert-issue {
+  display: block;
+  margin-top: 0.3em;
+  padding-top: 0.25em;
+  border-top: 1px solid var(--sp1-mid);
+  font-size: 0.92em;
+}
+
+.slides-doc .soc-cert-issue a {
+  color: inherit;
+  text-decoration: underline dotted;
+}
+
+.slides-doc .soc-cite {
+  display: block;
+  margin-top: 0.12em;
+  font-family: var(--font-monospace);
+  font-size: 0.8em;
+  color: var(--c-muted);
+  text-decoration: underline dotted;
+}
+
+.slides-doc .soc-cert-note {
+  grid-column: 1 / -1;
+  margin: 0.2em 0 0;
+  font-size: 0.9em;
+  color: var(--c-muted);
+}
+
+@container sl-frame (max-width: 560px) {
+  .slides-doc .soc-cert-map {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .slides-doc .soc-cert-gap { display: none; }
+}
+
+/* ---------- 암행 단속 칼럼(stealth-patrol.html) 1장: 세계지도 (기록이 오래될수록 옅게, 최근일수록 진하게) ---------- */
+.slides-doc .soc-map .map-base { fill: var(--c-sunken); stroke: var(--c-line); stroke-width: 0.4; }
+.slides-doc .soc-map [class^="map-b"],
+.slides-doc .soc-map .map-hx,
+.slides-doc .soc-map .map-us,
+.slides-doc .soc-map .map-cn { stroke: var(--sp4-ink); stroke-width: 0.4; }
+.slides-doc .soc-map .map-b1 { fill: var(--sp4-mid); fill-opacity: 0.2; }
+.slides-doc .soc-map .map-b2 { fill: var(--sp4-mid); fill-opacity: 0.38; }
+.slides-doc .soc-map .map-b3 { fill: var(--sp4-mid); fill-opacity: 0.56; }
+.slides-doc .soc-map .map-b4 { fill: var(--sp4-mid); fill-opacity: 0.76; }
+.slides-doc .soc-map .map-b5 { fill: var(--sp4-ink); stroke: var(--sp4-ink); stroke-width: 1.2; }
+.slides-doc .soc-map .map-hx { fill: url(#s1Hatch); }
+.slides-doc .soc-map .map-us { fill: url(#s1HatchUs); stroke: var(--sp1-ink); }
+.slides-doc .soc-map .map-cn { fill: var(--sp1-mid); fill-opacity: 0.35; stroke: var(--sp1-ink); }
+.slides-doc .soc-map .hatch-bg { fill: var(--c-sunken); }
+.slides-doc .soc-map .hatch-line { stroke: var(--sp4-mid); stroke-width: 1.6; }
+.slides-doc .soc-map .hatch-line-us { stroke: var(--sp1-mid); stroke-width: 1.6; }
+.slides-doc .soc-map .map-labels line { stroke: var(--c-muted); stroke-width: 0.8; }
+.slides-doc .soc-map .map-labels text { font-size: 11px; font-weight: 700; fill: var(--c-fg); paint-order: stroke; stroke: var(--c-bg); stroke-width: 3px; stroke-linejoin: round; }
+.slides-doc .soc-map .map-kr-label rect { fill: var(--sp4-ink); }
+.slides-doc .soc-map .map-kr-label text { fill: var(--sp4-fill); stroke: none; }
+.slides-doc .soc-map .map-kr-label line { stroke: var(--sp4-ink); stroke-width: 1.2; }
+.slides-doc .swatch.map-key-b1 { background: color-mix(in srgb, var(--sp4-mid) 20%, transparent); border-color: var(--sp4-mid); }
+.slides-doc .swatch.map-key-b5 { background: var(--sp4-ink); border-color: var(--sp4-ink); }
+.slides-doc .swatch.map-key-hx { background: repeating-linear-gradient(45deg, var(--sp4-mid) 0 2px, transparent 2px 4px); border-color: var(--sp4-mid); }
+.slides-doc .swatch.map-key-us { background: repeating-linear-gradient(-45deg, var(--sp1-mid) 0 2px, transparent 2px 4px); border-color: var(--sp1-mid); }
+
+/* 스크립트 아래 「추가 자료」: 근거 법률 링크 표 (읽어 주기 대상이 아니다) */
+.slides-doc .script .soc-refs { margin-top: 1em; font-size: 0.9em; }
+.slides-doc .script .soc-refs summary { cursor: pointer; font-weight: 700; }
+.slides-doc .script .soc-refs table { width: 100%; border-collapse: collapse; margin-top: 0.6em; }
+.slides-doc .script .soc-refs th,
+.slides-doc .script .soc-refs td { border-top: 1px solid var(--c-line); padding: 0.4em 0.5em; text-align: left; vertical-align: top; }
+.slides-doc .script .soc-refs table.is-law td:first-child,
+.slides-doc .script .soc-refs table.is-law td:nth-child(2) { white-space: nowrap; }
+.slides-doc .script .soc-refs td:last-child { min-width: 4.5em; color: var(--c-muted); font-size: 0.92em; }
+.slides-doc .script .soc-refs-note { color: var(--c-muted); font-size: 0.92em; margin-top: 0.6em; }
+
+/* 암행 단속 칼럼 3장: 다섯 칸 연표 */
+.slides-doc .soc-strip.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }

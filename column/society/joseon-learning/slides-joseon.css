@@ -1,0 +1,178 @@
+/**
+ * @file column/society/joseon-learning/slides-joseon.css
+ * @description 사회 칼럼 「조선의 학문은 왜 바뀌었나」 전용 슬라이드 부품.
+ *   slides-society.css 의 카드(.soc-card)·연쇄(.soc-strip)·띠(.soc-bar)를 그대로 쓰고,
+ *   칸 수 변형과 시대 칸(.jn-era)만 더한다. 모든 선택자는 .slides-doc 아래로 가두고,
+ *   색은 팔레트 역할 토큰(--spN-fill/ink/mid)과 테마 토큰(--c-*)만 쓴다.
+ *   색조의 뜻(이 문서 안에서 고정): 1 갈등·위기 · 2 사림·도덕 · 3 흐름·중립 · 4 국가·관학 · 5 이단·대안
+ */
+
+/* ---------- 카드 줄의 칸 수 변형 ---------- */
+.slides-doc .soc-chain.jn-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.slides-doc .soc-chain.jn-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* 화살표 없이 나란히 놓는 카드 */
+.slides-doc .soc-chain.jn-plain > .soc-card + .soc-card::before {
+  content: none;
+}
+
+/* 비교 카드 사이에 「vs」 */
+.slides-doc .soc-chain.jn-vs > .soc-card + .soc-card::before {
+  content: 'vs';
+  font-family: var(--font-monospace);
+  font-size: 0.8em;
+}
+
+/* ---------- 연대 띠의 칸 수 변형 ---------- */
+.slides-doc .soc-strip.jn-n3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.slides-doc .soc-strip.jn-n5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.slides-doc .soc-strip.jn-n6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* 설명이 붙는 키 큰 연대 칸: 이름 · 시기 · 한 줄 설명 */
+.slides-doc .soc-strip.is-tall {
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.slides-doc .soc-strip.is-tall .soc-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0.7em 0.7em;
+}
+
+.slides-doc .soc-strip.is-tall .soc-step .step-desc {
+  padding-top: 0.4em;
+  border-top: 1px dashed currentColor;
+  font-size: 0.86em;
+  font-weight: 500;
+  line-height: 1.38;
+  text-align: left;
+}
+
+/* 칸마다 뜻에 맞는 색: 관학·국가(4) · 사림·도덕(2) · 이단·대안(5) · 위기(1) · 흐름(3) */
+.slides-doc .soc-step.is-flow {
+  border-color: var(--sp3-mid);
+  background: var(--sp3-fill);
+  color: var(--sp3-ink);
+}
+
+.slides-doc .soc-step.is-state {
+  border-color: var(--sp4-mid);
+  background: var(--sp4-fill);
+  color: var(--sp4-ink);
+}
+
+.slides-doc .soc-step.is-moral {
+  border-color: var(--sp2-mid);
+  background: var(--sp2-fill);
+  color: var(--sp2-ink);
+}
+
+.slides-doc .soc-step.is-alt {
+  border-color: var(--sp5-mid);
+  background: var(--sp5-fill);
+  color: var(--sp5-ink);
+}
+
+.slides-doc .soc-step.is-crisis {
+  border-color: var(--sp1-mid);
+  background: var(--sp1-fill);
+  color: var(--sp1-ink);
+}
+
+/* 카드 머리 색: 관학·국가(4) · 사림·도덕(2) · 이단·대안(5) · 위기(1) */
+.slides-doc .soc-card.is-state { border-top-color: var(--sp4-mid); }
+.slides-doc .soc-card.is-moral { border-top-color: var(--sp2-mid); }
+.slides-doc .soc-card.is-alt { border-top-color: var(--sp5-mid); }
+.slides-doc .soc-card.is-crisis { border-top-color: var(--sp1-mid); }
+
+.slides-doc .soc-card.is-state .soc-pill { background: var(--sp4-fill); color: var(--sp4-ink); }
+.slides-doc .soc-card.is-moral .soc-pill { background: var(--sp2-fill); color: var(--sp2-ink); }
+.slides-doc .soc-card.is-alt .soc-pill { background: var(--sp5-fill); color: var(--sp5-ink); }
+.slides-doc .soc-card.is-crisis .soc-pill { background: var(--sp1-fill); color: var(--sp1-ink); }
+
+/* 카드 안의 짧은 문단 (목록 대신) */
+.slides-doc .soc-card p {
+  font-size: 0.78em;
+  line-height: 1.42;
+}
+
+/* ---------- 시대 칸: 묘호(대) · 즉위년 · 시대의 요구 → 학문의 변화 ---------- */
+.slides-doc .jn-era {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1.1cqw;
+}
+
+.slides-doc .jn-era > div {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  padding: 0.4em 0.6em;
+  border: 1px solid var(--c-line);
+  border-left: 3px solid var(--sp3-mid);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  font-size: 0.86em;
+  line-height: 1.34;
+}
+
+.slides-doc .jn-era > div.is-state { border-left-color: var(--sp4-mid); }
+.slides-doc .jn-era > div.is-moral { border-left-color: var(--sp2-mid); }
+.slides-doc .jn-era > div.is-crisis { border-left-color: var(--sp1-mid); }
+.slides-doc .jn-era > div.is-alt { border-left-color: var(--sp5-mid); }
+
+.slides-doc .jn-era b {
+  font-size: 1.1em;
+}
+
+.slides-doc .jn-era .era-kings {
+  font-family: var(--font-monospace);
+  font-size: 0.88em;
+  color: var(--c-muted);
+}
+
+.slides-doc .jn-era .era-why {
+  margin-top: auto;
+  padding-top: 0.25em;
+  border-top: 1px dashed var(--c-line);
+}
+
+/* ---------- 좁은 화면(560px 미만): 세로로 쌓기 ---------- */
+@container sl-frame (max-width: 560px) {
+  .slides-doc .soc-chain.jn-two,
+  .slides-doc .soc-chain.jn-four,
+  .slides-doc .soc-strip.jn-n3,
+  .slides-doc .soc-strip.jn-n5,
+  .slides-doc .soc-strip.jn-n6,
+  .slides-doc .jn-era {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 10px;
+  }
+
+  .slides-doc .soc-chain.jn-vs > .soc-card + .soc-card::before {
+    content: none;
+  }
+}
