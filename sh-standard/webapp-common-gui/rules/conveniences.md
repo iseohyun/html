@@ -3,7 +3,7 @@ title: "WebApp Common GUI · 편의 기능"
 status: "설계문서"
 category: "WebApp Common GUI"
 ---
-> 판: v0.5.7 · 동작하는 모습은 [「편의 기능」 견본](#/sh-standard/webapp-common-gui/conveniences.html)에서 봅니다.
+> 판: v0.6.4 · 동작하는 모습은 [「편의 기능」 견본](#/sh-standard/webapp-common-gui/conveniences.html)에서 봅니다.
 > 다루는 것: 기본에 넣는 기능과 선택 기능의 목록
 
 # 편의 기능
@@ -24,7 +24,7 @@ category: "WebApp Common GUI"
 | 새 판 알림 | 서버에 새 판이 올라오면 화면 아래에 「새 버전이 있습니다 · 새로 고침」을 띄움. 설치한 앱이 새 판을 받는 길. 규칙은 [「화면」 규칙](#/sh-standard/webapp-common-gui/rules/screen.md)의 「오류 경계와 버전」. | CharQuiz의 update-checker | 명세만 |
 | 단축키와 안내 배지 | 숫자 키로 사이드바 탭 전환. Alt를 누르는 동안 버튼 옆에 단축키 배지를 보여 줌. 글자를 입력하는 중에는 동작하지 않음. | html의 keybind-manager | 반영됨 |
 | 스크롤 위치 되살리기 | 페이지나 탭을 옮겼다 돌아오면 보던 자리로. | Geoje Swimmers의 shortcut.js | 반영됨 |
-| 테마 전환 | 밝게, 어둡게, 스톤, 네이비 네 가지를 기본으로 제공하고 고른 것을 기억. | haepungdan의 테마 기억 | 반영됨 |
+| 테마 전환 | 밝게, 어둡게, 스톤, 네이비, 고대비, 색 테마 다섯(브라운 · 골드 · 퍼플 · 아이보리 · 핑크)과 사용자 테마(바탕 · 글자 · 강조 세 색)를 제공하고 고른 것을 기억. 견본에는 아직 앞의 네 가지만 있음. | haepungdan의 테마 기억 | 반영됨 |
 | 글자 크기 조절 | 화면 전체의 글자 크기를 몇 단계로 바꿈. | html 변경 이력 달력, janggi 설정 | 반영됨 |
 | 단축키 바꾸기 | 사용자가 단축키를 고쳐 쓰고 기억. | 비공개 프로젝트의 useKeybindings | 반영됨 |
 | 변경 이력 | 무엇이 언제 바뀌었는지를 문서 정보 페이지에서 보여 줌. | html의 site-history | 반영됨 |
