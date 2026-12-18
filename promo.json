@@ -393,52 +393,6 @@
           "projectId": "conveniences",
           "items": [
             {
-              "title": "훈련용 오디오 생성기",
-              "projectId": "beep-gen",
-              "icon": "source/beep-gen/icon.png",
-              "links": [
-                {
-                  "label": "웹 앱",
-                  "url": "https://iseohyun.github.io/beep-gen/"
-                },
-                {
-                  "label": "GitHub",
-                  "url": "https://github.com/iseohyun/beep-gen"
-                }
-              ],
-              "showUrl": false,
-              "description": "정해진 시간마다 반복적으로 beep음을 만들어주는 훈련용 오디오 제작 앱",
-              "overview": [
-                "원하는 비트 주기(n초)와 쪼개기 박자(m개), 약한 비프 볼륨 비율, 재생 길이(l초), 그리고 음원 시작 시 세팅을 알려주는 TTS 인트로 음성을 포함하는 맞춤형 훈련용 오디오 파일(.mp3 / .wav) 생성 데스크톱 앱입니다.",
-                "• 기본 비트(880Hz) 및 균등 쪼개기 약한 비트(587Hz) 볼륨 조절, 안티 클리핑 페이드 엔벨로프(5ms) 합성",
-                "• 다중 TTS 엔진(Edge-TTS Neural AI, Google TTS, Windows SAPI5 오프라인 음성) 기반 시작 안내 음성 삽입",
-                "• PyQt6 그래픽 인터페이스(5초 미리듣기·실시간 진행률) 및 무인 자동화 CLI 모드, 단독 실행 파일(BeepGen.exe) 지원"
-              ],
-              "techStack": [
-                "Rust 코어 (WASM / 기기용)",
-                "웹 앱",
-                "Tauri 로컬앱",
-                "CLI · 로컬 MCP 서버",
-                "Python + PyQt6 (GUI & CLI)",
-                "Sine-Wave Audio Synthesizer (Anti-Clipping Envelope)",
-                "Multi-TTS Engine (Edge-TTS, gTTS, Windows SAPI5)",
-                "FFmpeg (MP3 / WAV Export)",
-                "PyInstaller Standalone EXE"
-              ],
-              "changelog": [
-                {
-                  "date": "2026.8.23",
-                  "version": "v0.1.0",
-                  "content": "맞춤형 주기·분할 비프음 합성 코어, 다중 TTS 인트로 엔진, PyQt6 GUI 및 CLI 출시"
-                },
-                {
-                  "date": "2026.11.14",
-                  "content": "다중 환경 지원(웹 앱·PC 로컬앱·CLI·MCP), Rust 코어 이식"
-                }
-              ],
-              "platform": "desktop"
-            },
-            {
               "title": "영상음악 재생기",
               "projectId": "Movie Player lite",
               "icon": "source/movie-player-lite-icon.ico",
@@ -541,6 +495,86 @@
               "platform": "desktop"
             },
             {
+              "title": "VirtualMouse",
+              "projectId": "virtual-mouse",
+              "icon": "source/virtual-mouse/icon.svg",
+              "links": [
+                {
+                  "label": "웹 가이드",
+                  "url": "https://virtual-mouse.iseohyun.com"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/virtual-mouse"
+                }
+              ],
+              "showUrl": false,
+              "description": "아두이노 Uno R3를 실제 USB 마우스·키보드로 만들어, PC의 로컬 API로 입력을 자동화하는 장치",
+              "overview": [
+                "아두이노 Uno R3의 USB 칩(ATmega16U2)에 HID 펌웨어를 올려 PC가 일반 USB 마우스·키보드로 인식하게 하고, PC의 로컬 에이전트가 JSON API로 이동·클릭·입력 명령을 보냅니다.",
+                "• 사람 손처럼 움직이는 커서 엔진(베지어 곡선 · Minimum-Jerk · 손떨림 · 오버슈트)",
+                "• 로컬 HTTP JSON API(API 토큰 · Origin 검사 · 비상 정지), gh 스타일 명령줄 도구 vm, 시스템 트레이 에이전트",
+                "• 웹 가이드에서 펌웨어 설치(DFU · WinUSB 드라이버 자동 설치)부터 테스트까지 단계별 안내, SHA-256으로 확인하는 펌웨어 자동 업데이트"
+              ],
+              "techStack": [
+                "Arduino (C++) · ATmega16U2 USB HID 펌웨어",
+                "Python 로컬 에이전트 (HTTP JSON API · 시리얼)",
+                "PyInstaller 단독 실행 파일 · 시스템 트레이",
+                "웹 가이드 (HTML · CSS · JS, PWA)",
+                "GitHub Actions 릴리즈 · GitHub Pages"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.11.24",
+                  "version": "v1.3.0",
+                  "content": "HID 마우스·키보드 펌웨어, 사람 움직임 엔진, 로컬 JSON API, 트레이 에이전트, vm 명령줄 도구, 웹 가이드, DFU 장치 WinUSB 드라이버 자동 설치"
+                }
+              ],
+              "platform": "desktop"
+            }
+          ]
+        },
+        {
+          "title": "수영",
+          "projectId": "swimming",
+          "items": [
+            {
+              "title": "수영대회 기록 (Swimmers)",
+              "label": "Swimmers",
+              "projectId": "Swimmers",
+              "icon": "source/Swimmers/logo-swimmer.svg",
+              "links": [
+                {
+                  "label": "Swimmers",
+                  "url": "https://swimmers.iseohyun.com/"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/swimmers"
+                }
+              ],
+              "showUrl": false,
+              "description": "멀티 수영대회 실시간 대진표, 모집요강, 감독자회의 및 대회결과(접수분석·진행요약·결과분석·기록지DB) 통합 기록 포털",
+              "overview": [
+                "여러 수영대회의 모집·요강·실시간 대진표·결과를 하나의 포털에서 전환하며 열람·운영할 수 있는 멀티 대회 웹 애플리케이션입니다.",
+                "• 현재 대회 이름 클릭 시 등록된 대회 목록 모달 팝업으로 즉시 전환 (제4회 부산광역시체육회장배 2026 / 제19회 거제시장배 2026)",
+                "• 1. 모집(모집서 작성·팀별 모집현황) · 2. 대회요강(모집요강·감독자회의) · 3. 학생부 / 4. 성인부(4·8레인 실시간 대진표, 동적 종목·세부순서 서랍, 접수분석, 진행요약, 결과분석, 기록지DB)",
+                "• 5. 설정(내 이름·우리팀·브라우저 전용 전화번호부, 포털/사진 공유, 로컬 가상모드 테스트) · 7~15경기 전 호출 선수 자동 감지 및 실시간 호출 알람"
+              ],
+              "techStack": [
+                "JavaScript (ES6+ SPA)",
+                "Firebase Auth (Google · 카카오 · 네이버) / Firestore",
+                "GitHub Pages (swimmers.iseohyun.com)"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.11.28",
+                  "version": "v1.0.0",
+                  "content": "Swimmers 멀티 대회 포털 최초 공개 — 제4회 부산광역시체육회장배(8레인·파닥) 및 제19회 거제시장배 통합, 모집·호출 알람·가상모드·소셜 로그인 지원"
+                }
+              ]
+            },
+            {
               "title": "Take Your Mark",
               "projectId": "TakeYourMark",
               "icon": "source/TakeYourMark/icon.svg",
@@ -575,39 +609,47 @@
               ]
             },
             {
-              "title": "VirtualMouse",
-              "projectId": "virtual-mouse",
-              "icon": "source/virtual-mouse/icon.svg",
+              "title": "훈련용 오디오 생성기",
+              "projectId": "beep-gen",
+              "icon": "source/beep-gen/icon.png",
               "links": [
                 {
-                  "label": "웹 가이드",
-                  "url": "https://virtual-mouse.iseohyun.com"
+                  "label": "웹 앱",
+                  "url": "https://iseohyun.github.io/beep-gen/"
                 },
                 {
                   "label": "GitHub",
-                  "url": "https://github.com/iseohyun/virtual-mouse"
+                  "url": "https://github.com/iseohyun/beep-gen"
                 }
               ],
               "showUrl": false,
-              "description": "아두이노 Uno R3를 실제 USB 마우스·키보드로 만들어, PC의 로컬 API로 입력을 자동화하는 장치",
+              "description": "정해진 시간마다 반복적으로 beep음을 만들어주는 훈련용 오디오 제작 앱",
               "overview": [
-                "아두이노 Uno R3의 USB 칩(ATmega16U2)에 HID 펌웨어를 올려 PC가 일반 USB 마우스·키보드로 인식하게 하고, PC의 로컬 에이전트가 JSON API로 이동·클릭·입력 명령을 보냅니다.",
-                "• 사람 손처럼 움직이는 커서 엔진(베지어 곡선 · Minimum-Jerk · 손떨림 · 오버슈트)",
-                "• 로컬 HTTP JSON API(API 토큰 · Origin 검사 · 비상 정지), gh 스타일 명령줄 도구 vm, 시스템 트레이 에이전트",
-                "• 웹 가이드에서 펌웨어 설치(DFU · WinUSB 드라이버 자동 설치)부터 테스트까지 단계별 안내, SHA-256으로 확인하는 펌웨어 자동 업데이트"
+                "원하는 비트 주기(n초)와 쪼개기 박자(m개), 약한 비프 볼륨 비율, 재생 길이(l초), 그리고 음원 시작 시 세팅을 알려주는 TTS 인트로 음성을 포함하는 맞춤형 훈련용 오디오 파일(.mp3 / .wav) 생성 데스크톱 앱입니다.",
+                "• 기본 비트(880Hz) 및 균등 쪼개기 약한 비트(587Hz) 볼륨 조절, 안티 클리핑 페이드 엔벨로프(5ms) 합성",
+                "• 다중 TTS 엔진(Edge-TTS Neural AI, Google TTS, Windows SAPI5 오프라인 음성) 기반 시작 안내 음성 삽입",
+                "• PyQt6 그래픽 인터페이스(5초 미리듣기·실시간 진행률) 및 무인 자동화 CLI 모드, 단독 실행 파일(BeepGen.exe) 지원"
               ],
               "techStack": [
-                "Arduino (C++) · ATmega16U2 USB HID 펌웨어",
-                "Python 로컬 에이전트 (HTTP JSON API · 시리얼)",
-                "PyInstaller 단독 실행 파일 · 시스템 트레이",
-                "웹 가이드 (HTML · CSS · JS, PWA)",
-                "GitHub Actions 릴리즈 · GitHub Pages"
+                "Rust 코어 (WASM / 기기용)",
+                "웹 앱",
+                "Tauri 로컬앱",
+                "CLI · 로컬 MCP 서버",
+                "Python + PyQt6 (GUI & CLI)",
+                "Sine-Wave Audio Synthesizer (Anti-Clipping Envelope)",
+                "Multi-TTS Engine (Edge-TTS, gTTS, Windows SAPI5)",
+                "FFmpeg (MP3 / WAV Export)",
+                "PyInstaller Standalone EXE"
               ],
               "changelog": [
                 {
-                  "date": "2026.11.24",
-                  "version": "v1.3.0",
-                  "content": "HID 마우스·키보드 펌웨어, 사람 움직임 엔진, 로컬 JSON API, 트레이 에이전트, vm 명령줄 도구, 웹 가이드, DFU 장치 WinUSB 드라이버 자동 설치"
+                  "date": "2026.8.23",
+                  "version": "v0.1.0",
+                  "content": "맞춤형 주기·분할 비프음 합성 코어, 다중 TTS 인트로 엔진, PyQt6 GUI 및 CLI 출시"
+                },
+                {
+                  "date": "2026.11.14",
+                  "content": "다중 환경 지원(웹 앱·PC 로컬앱·CLI·MCP), Rust 코어 이식"
                 }
               ],
               "platform": "desktop"
@@ -718,42 +760,6 @@
                 }
               ],
               "label": "거제몽꾸"
-            },
-            {
-              "title": "수영대회 기록 (Swimmers)",
-              "label": "Swimmers",
-              "projectId": "Swimmers",
-              "icon": "source/Swimmers/logo-swimmer.svg",
-              "links": [
-                {
-                  "label": "Swimmers",
-                  "url": "https://swimmers.iseohyun.com/"
-                },
-                {
-                  "label": "GitHub",
-                  "url": "https://github.com/iseohyun/swimmers"
-                }
-              ],
-              "showUrl": false,
-              "description": "멀티 수영대회 실시간 대진표, 모집요강, 감독자회의 및 대회결과(접수분석·진행요약·결과분석·기록지DB) 통합 기록 포털",
-              "overview": [
-                "여러 수영대회의 모집·요강·실시간 대진표·결과를 하나의 포털에서 전환하며 열람·운영할 수 있는 멀티 대회 웹 애플리케이션입니다.",
-                "• 현재 대회 이름 클릭 시 등록된 대회 목록 모달 팝업으로 즉시 전환 (제4회 부산광역시체육회장배 2026 / 제19회 거제시장배 2026)",
-                "• 1. 모집(모집서 작성·팀별 모집현황) · 2. 대회요강(모집요강·감독자회의) · 3. 학생부 / 4. 성인부(4·8레인 실시간 대진표, 동적 종목·세부순서 서랍, 접수분석, 진행요약, 결과분석, 기록지DB)",
-                "• 5. 설정(내 이름·우리팀·브라우저 전용 전화번호부, 포털/사진 공유, 로컬 가상모드 테스트) · 7~15경기 전 호출 선수 자동 감지 및 실시간 호출 알람"
-              ],
-              "techStack": [
-                "JavaScript (ES6+ SPA)",
-                "Firebase Auth (Google · 카카오 · 네이버) / Firestore",
-                "GitHub Pages (swimmers.iseohyun.com)"
-              ],
-              "changelog": [
-                {
-                  "date": "2026.11.28",
-                  "version": "v1.0.0",
-                  "content": "Swimmers 멀티 대회 포털 최초 공개 — 제4회 부산광역시체육회장배(8레인·파닥) 및 제19회 거제시장배 통합, 모집·호출 알람·가상모드·소셜 로그인 지원"
-                }
-              ]
             }
           ]
         },
@@ -884,7 +890,13 @@
               ]
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "chrome-extension",
+      "title": "크롬 확장",
+      "items": [
         {
           "title": "크롤링",
           "projectId": "crawling",

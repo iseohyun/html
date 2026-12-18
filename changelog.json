@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-18",
+    "type": "Added",
+    "env": "App",
+    "projectName": "앱 허브",
+    "projectPath": "https://github.com/iseohyun/AppHub",
+    "summary": "iseohyun 앱을 설치하고 업데이트하는 안드로이드 앱 허브 공개",
+    "detail": "iseohyun 안드로이드 앱과 웹앱을 분류별로 모아 보여 주고, 안드로이드 앱은 허브에서 바로 설치 · 업데이트"
+  },
+  {
+    "date": "2026-12-17",
+    "type": "Added",
+    "env": "App",
+    "projectName": "수영장 수강신청 도우미",
+    "projectPath": "https://github.com/iseohyun/auto-submit-oceanside",
+    "summary": "수영장 강습 빈자리를 지켜보다가 신청까지 이어 주는 크롬 확장 프로그램 (수강신청)",
+    "detail": "- 거제 오션사이드수영장 · 거제반다비체육센터, 여러 신청을 함께 진행\n- 사람과 비슷한 속도로 빈자리를 확인하고, 자리가 나면 사이트의 신청 화면으로 이어 줌\n- 본인 확인(카카오톡 인증번호)은 강습을 다닐 사람이 직접 넣어야 예약이 끝남"
+  },
+  {
+    "date": "2026-12-16",
+    "type": "Added",
+    "env": "App",
+    "projectName": "JapanEvents",
+    "projectPath": "https://japanevents.iseohyun.com/",
+    "summary": "일본 지역 행사 모음 사이트 개설",
+    "detail": "일본 47개 도도부현 지역 행사를 달별 목록 · 지도 · 1년 보기로 모아 보는 웹앱 공개"
+  },
+  {
     "date": "2026-12-10",
     "type": "Added",
     "env": "iseohyun.com",
