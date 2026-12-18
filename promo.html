@@ -69,6 +69,71 @@
       }
 
       /* ==========================================
+         맨 윗줄: 앱 받기 (Android · iPhone)
+         ========================================== */
+      .promo-download-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 0 0 18px 0;
+      }
+
+      .promo-download-tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 14px 12px;
+        border-radius: 14px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        color: #1e293b;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      }
+
+      #promo-page-wrapper a.promo-download-tile,
+      #promo-page-wrapper a.promo-download-tile:visited {
+        color: #1e293b;
+      }
+
+      .promo-download-tile:not(.is-disabled):hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.11);
+        border-color: #93c5fd;
+        background: #f8fafc;
+      }
+
+      .promo-download-tile.is-disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+
+      .promo-download-icon {
+        font-size: 34px !important;
+        color: #64748b;
+      }
+
+      .promo-download-icon.is-android {
+        color: #3ddc84;
+      }
+
+      .promo-download-label {
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: left;
+      }
+
+      .promo-download-label small {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #64748b;
+      }
+
+      /* ==========================================
          아이콘 보기 (Icon View - 기본 모드)
          ========================================== */
       .promo-icon-grid {
@@ -932,6 +997,20 @@
     </style>
 
     <div id="promo-page-wrapper">
+      <!-- 맨 윗줄: 앱 받기. Android는 앱 허브 APK(주소는 /apps/apps.json에서 읽음) -->
+      <div class="promo-download-row" aria-label="앱 받기">
+        <a class="promo-download-tile" id="promo-download-android"
+          href="https://github.com/iseohyun/AppHub/releases/latest" rel="noopener"
+          title="앱 허브 APK 받기 — 설치하면 iseohyun 앱들을 허브에서 받을 수 있습니다">
+          <span class="material-symbols-outlined promo-download-icon is-android">android</span>
+          <span class="promo-download-label">Android<br><small>(.apk)</small></span>
+        </a>
+        <span class="promo-download-tile is-disabled" aria-disabled="true" title="iPhone 앱은 준비 중입니다">
+          <span class="material-symbols-outlined promo-download-icon">phone_iphone</span>
+          <span class="promo-download-label">iPhone<br><small>(준비 중)</small></span>
+        </span>
+      </div>
+
       <!-- promo.json 동적 렌더링 영역 -->
       <div id="promo-sections-root"></div>
 
@@ -958,6 +1037,21 @@
 
     <script>
       (function () {
+        // 맨 윗줄 Android: 앱 목록에 적힌 앱 허브 APK 주소로 바로 받게 한다(못 읽으면 릴리스 페이지로)
+        fetch('/apps/apps.json', { cache: 'no-cache' })
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            const hub = data && Array.isArray(data.apps)
+              ? data.apps.find(function (a) { return a.packageName === 'com.iseohyun.hub'; })
+              : null;
+            const link = document.getElementById('promo-download-android');
+            if (hub && hub.apkUrl && link) {
+              link.href = hub.apkUrl;
+              link.title = '앱 허브 v' + hub.versionName + ' APK 받기 — 설치하면 iseohyun 앱들을 허브에서 받을 수 있습니다';
+            }
+          })
+          .catch(function () { /* 릴리스 페이지 링크 그대로 둠 */ });
+
         const rootEl = document.getElementById('promo-sections-root');
         const detailModal = document.getElementById('promo-detail-modal');
         const detailTitleGroup = document.getElementById('promo-detail-title-group');
