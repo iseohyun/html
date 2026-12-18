@@ -4070,6 +4070,12 @@ article a[href$="/service-launch/intro.md"]:has(> code:only-child) {
   color: var(--sidebar-active-color, var(--fg));
 }
 
+/* 지금 문서까지 거쳐 온 폴더: 지금 문서 바탕색의 절반 세기 */
+#sitemap-tree li.this-path > .tree-row {
+  background-color: color-mix(in srgb, var(--sidebar-active-bg) 50%, transparent);
+  border-radius: var(--r-sm);
+}
+
 /* ==========================================================================
    자동 개론: 개론 문서가 없는 묶음의 하위 목록 (묶음은 카드, 낱개 문서는 목록)
    - 문서는 테마와 상관없이 밝은 종이 위에 그려지므로 색을 밝은 바탕 기준으로 고정한다
