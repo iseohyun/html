@@ -3,7 +3,7 @@ title: "WebApp Common GUI · 지도 자료"
 status: "설계문서"
 category: "WebApp Common GUI"
 ---
-> 판: v0.6.4 · 홈페이지에는 이 문서의 견본이 없습니다. 자료와 만드는 도구, 받기 견본 모듈은 지도 자료 저장소(GitHub 공개 저장소 `geo`)에 있습니다. 큰길과 일본 경계를 만드는 도구는 아직 plans 저장소(`scripts/roads` · `scripts/japan-geo.mjs`)에 있고, `tools/import-plans.mjs`로 옮겨 옵니다.
+> 판: v0.6.4 · 홈페이지에는 이 문서의 견본이 없습니다. 자료와 만드는 도구, 받기 견본 모듈은 모두 지도 자료 저장소(GitHub 공개 저장소 `geo`)에 있습니다.
 > 다루는 것: 자료 저장소(원본 목록 · 자료 목록 · 판), 경계 자료의 출처와 라이선스, 받기, 줄이기, 이웃 경계 맞추기, 섬 · 구멍 · 날짜 변경선, 코드와 이름, 분쟁 지역, 파일 형식과 나누기, 세계지도, 큰길 자료, 출처 표기
 
 # 지도 자료
@@ -34,11 +34,12 @@ category: "WebApp Common GUI"
 | 키 | 내용 |
 | :--- | :--- |
 | `sources.<원본>` | 이름 · 종류(행정경계 `admin` · 큰길 `roads` · 이름 `names`) · 받는 주소 · 판(`version`) · 라이선스 · 표기. 원본은 geoboundaries · naturalearth · wikidata · admdongkor · n03 · geofabrik |
-| `admin.separate` | 따로 만드는 나라와 원본(한국 admdongkor, 일본 n03) |
+| `admin.separate` | 따로 만드는 나라와 원본 · 도구(한국 admdongkor · `tools/build-kr.mjs`, 일본 n03 · `tools/build-jp.mjs`). 일본은 N03을 간략화 · 병합한 가공본에서 만듭니다 |
 | `admin.levelFrom` | 원본의 다른 단계를 쓰는 나라와 까닭(이탈리아 · 그리스 · 푸에르토리코 · 북마케도니아) |
 | `admin.naturalEarth` | 원본이 깨져 Natural Earth로 바꾸는 나라 · 단계와 까닭(아래 「원본 점검」) |
 | `roads.countries` | 큰길을 가공한 나라 |
-| `roads.regions` | 큰길 원본 추출본을 자료 목록과 다르게 고를 때만 적습니다 |
+| `roads.secondary` | 보조 간선(secondary · secondary_link)도 넣을 범위 `[남, 서, 북, 동]`. 큰길이 primary 아래로 적힌 곳에만 씁니다(지금은 한국의 제주 · 울릉) |
+| `roads.regions` | 큰길 원본 추출본을 자료 목록과 다르게 고를 때 적습니다. 만드는 도구는 여기 적은 추출본이나 그 나라 코드만 붙은 추출본만 쓰므로, 그런 추출본이 없는 나라를 가공할 때도 적습니다 |
 
 - 원본의 판은 여기에 고정합니다(Natural Earth 5.1.1, admdongkor ver20261001, N03 2026-01-01 기준). 받기 도구는 새 판이 나오면 알리기만 합니다. 판을 올릴 때는 이 값을 고치고 다시 만듭니다.
 - geoBoundaries는 나라 · 단계마다 판(`buildDate`)이 달라서 나라별 `manifest.json`에 적습니다.
@@ -72,9 +73,10 @@ category: "WebApp Common GUI"
 
 여행이 생긴 나라부터 하나씩 더합니다.
 
-1. `sources.json`의 `roads.countries`에 나라 코드를 더합니다.
-2. 자료 목록에 적힌 그 나라의 추출본(`roads.pbf`)으로 큰길을 가공합니다(아래 「큰길 자료」).
-3. 칸 파일을 `roads/`에 넣고(지금은 plans에서 만든 칸을 `tools/import-plans.mjs roads`로 옮김) 자료 목록을 다시 만듭니다(`tools/catalog.mjs`).
+1. `sources.json`의 `roads.countries`에 나라 코드를 더합니다. 섬처럼 큰길이 primary 아래로 적힌 곳이 있으면 `roads.secondary`에 그 범위를 적습니다(아래 「큰길 자료」).
+2. 추출본을 받습니다: `node tools/fetch.mjs roads`. 큰길을 가공한 나라마다 Geofabrik 추출본을 저장소 밖 캐시에 받고, 이미 받은 것은 건너뜁니다.
+3. 큰길을 만듭니다: `node --max-old-space-size=8192 tools/build-roads.mjs`. 칸 하나에 여러 나라의 길이 들 수 있어 나라를 모두 함께 다시 만들고, 칸 파일과 목록(`index.json` · `manifest.json`)을 `roads/`에 씁니다.
+4. 자료 목록을 다시 만듭니다: `node tools/catalog.mjs`.
 
 ### 내주기
 
@@ -244,15 +246,15 @@ GeoJSON FeatureCollection입니다. 좌표는 WGS84의 경도, 위도 순입니�
 
 | 항목 | 규칙 |
 | :--- | :--- |
-| 원본 | Geofabrik 나라별 OSM 추출본(`<대륙>/<나라>-latest.osm.pbf`, 매일 갱신). 캐시 폴더에 한 번 받아 둡니다. |
+| 원본 | Geofabrik 나라별 OSM 추출본(`<대륙>/<나라>-latest.osm.pbf`, 매일 갱신). 캐시 폴더에 한 번 받아 둡니다(`tools/fetch.mjs roads`). |
 | 고르는 길 | `highway`가 motorway · trunk · primary와 그 `_link`인 길. 연결로를 빼면 고속도로 출입로가 끊겨 길을 못 찾고, secondary까지 넣으면 자료가 몇 배로 커집니다. |
-| 섬 | 큰길 분류가 비는 섬은 범위를 주어 그 안의 secondary까지 넣습니다(제주 · 울릉은 일주도로가 secondary). 다른 나라도 primary 수를 세어 이런 섬 · 지역을 찾습니다. |
-| 읽는 방법 | 두 번 읽습니다. ① 큰길과 그 점 번호 ② 그 점들의 좌표만. 나라 전체의 점(수천만 개)을 메모리에 올리지 않습니다. PBF는 protobuf와 zlib만으로 읽으므로 Node 말고 따로 설치할 것이 없습니다(plans `scripts/roads/pbf-ways.mjs`). |
+| 섬 | 큰길 분류가 비는 섬은 범위(`sources.json` `roads.secondary`)를 주어 그 안의 secondary까지 넣습니다(제주 · 울릉은 일주도로가 secondary). 다른 나라도 primary 수를 세어 이런 섬 · 지역을 찾습니다. |
+| 읽는 방법 | 두 번 읽습니다. ① 큰길과 그 점 번호 ② 그 점들의 좌표만. 나라 전체의 점(수천만 개)을 메모리에 올리지 않습니다. PBF는 protobuf와 zlib만으로 읽으므로 Node 말고 따로 설치할 것이 없습니다(`tools/roads-pbf.mjs`). |
 | 검증 | 일본 추출본(2.5GB)을 이 도구와 pyosmium으로 각각 읽어 견줬습니다. 큰길 359,357개가 종류 · 점 수 · 좌표까지 똑같았습니다. |
 
 ### 길 찾기 자료로 만들기
 
-plans `scripts/roads/build.mjs`가 고른 큰길로 교차로 그래프와 1° 칸 파일을 만듭니다.
+`tools/build-roads.mjs`가 고른 큰길로 교차로 그래프와 1° 칸 파일을 만듭니다.
 
 1. 같은 좌표는 같은 점으로 봅니다. 길의 끝점과 두 번 넘게 쓰인 점이 교차로입니다.
 2. 교차로마다 길을 끊고, 같은 종류끼리 갈림 없이 이어지는 곳은 한 줄기로 잇습니다.
