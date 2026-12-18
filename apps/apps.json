@@ -6,10 +6,10 @@
       "name": "앱 허브",
       "description": "iseohyun 앱들을 설치하고 업데이트합니다.",
       "icon": "📦",
-      "versionCode": 2,
-      "versionName": "1.1.0",
-      "apkUrl": "https://github.com/iseohyun/AppHub/releases/download/v1.1.0/AppHub-1.1.0.apk",
-      "sha256": "f7572730a96db03c16cf620e1de2b656297f39e9d1e7f87a86b7ebedabfa37ef",
+      "versionCode": 3,
+      "versionName": "1.2.0",
+      "apkUrl": "https://github.com/iseohyun/AppHub/releases/download/v1.2.0/AppHub-1.2.0.apk",
+      "sha256": "ca41cc541a72f2603574b4f7574120bf88540698dded18bb8b5b92650573cd82",
       "minSdk": 26
     },
     {
@@ -22,6 +22,109 @@
       "apkUrl": "https://github.com/iseohyun/TakeYourMark/releases/download/v1.1/TakeYourMark-1.1.apk",
       "sha256": "b5de7f0e6de23cb1dddf4b335c320195999a1d98af6d6f4c6f57b7a143ecb00e",
       "minSdk": 24
+    },
+    {
+      "packageName": "com.iseohyun.mylore.sync",
+      "name": "myLore Sync",
+      "description": "myLore 데스크톱과 이어지는 폰 동반 앱. 설치 · 업데이트는 myLore Sync가 스스로 합니다.",
+      "icon": "🔄",
+      "versionCode": 0,
+      "versionName": "",
+      "apkUrl": "",
+      "sha256": "",
+      "minSdk": 24,
+      "selfUpdate": true
+    }
+  ],
+  "groups": [
+    {
+      "name": "수영 관련",
+      "items": [
+        {
+          "id": "swimmers",
+          "name": "Swimmers",
+          "icon": "🏅",
+          "url": "https://swimmers.iseohyun.com/",
+          "description": "수영대회 실시간 대진표 · 모집요강 · 감독자회의 · 대회 결과"
+        },
+        {
+          "id": "beep-gen",
+          "name": "훈련용 오디오 생성기",
+          "icon": "🔔",
+          "url": "https://beep-gen.iseohyun.com/",
+          "description": "원하는 주기와 박자 분할로 비프음 오디오 파일을 만듭니다"
+        },
+        {
+          "app": "com.iseohyun.takeyourmark"
+        }
+      ]
+    },
+    {
+      "name": "QuizQuiz",
+      "items": [
+        {
+          "id": "charquiz",
+          "name": "CharQuiz",
+          "icon": "🔤",
+          "url": "https://charquiz.iseohyun.com/",
+          "description": "문자 간격 반복 학습 퀴즈"
+        },
+        {
+          "id": "countryquiz",
+          "name": "CountryQuiz",
+          "icon": "🌏",
+          "url": "https://countryquiz.iseohyun.com/",
+          "description": "세계지도로 익히는 나라 · 수도 · 국기 퀴즈"
+        },
+        {
+          "id": "namequiz",
+          "name": "NameQuiz",
+          "icon": "🎀",
+          "url": "https://namequiz.iseohyun.com/",
+          "description": "산리오 · 티니핑 캐릭터 그림 ↔ 이름 퀴즈"
+        },
+        {
+          "id": "vocaquiz",
+          "name": "VocaQuiz",
+          "icon": "📖",
+          "url": "https://vocaquiz.iseohyun.com/",
+          "description": "영어 · 일본어 단어를 글자와 소리로 외우는 퀴즈"
+        }
+      ]
+    },
+    {
+      "name": "취미",
+      "items": [
+        {
+          "id": "singsharp",
+          "name": "보컬 훈련",
+          "icon": "🎤",
+          "url": "https://singsharp.iseohyun.com/",
+          "description": "SingSharp: 실시간 음정 및 발성 교정 트레이너"
+        },
+        {
+          "id": "janggi",
+          "name": "웹 장기",
+          "icon": "♟️",
+          "url": "https://janggi.iseohyun.com/",
+          "description": "AI 대국 · 기보 복기 · 온라인 대국"
+        },
+        {
+          "id": "lotto",
+          "name": "로또 시뮬레이터",
+          "icon": "🎱",
+          "url": "https://lottosimulator.iseohyun.com/",
+          "description": "수십 년치 로또 추첨을 빠르게 돌려 보는 시뮬레이터"
+        }
+      ]
+    },
+    {
+      "name": "비서",
+      "items": [
+        {
+          "app": "com.iseohyun.mylore.sync"
+        }
+      ]
     }
   ]
 }
