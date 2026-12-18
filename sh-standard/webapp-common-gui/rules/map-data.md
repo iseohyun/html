@@ -17,7 +17,7 @@ category: "WebApp Common GUI"
 
 ## 자료 저장소
 
-정리한 자료는 지도 자료 저장소(GitHub 공개 저장소 `geo`)에 두고 GitHub Pages로 내줍니다. 앱은 이 저장소의 파일만 받으므로, 원본의 주소나 판이 바뀌어도 앱을 고치지 않습니다.
+정리한 자료는 지도 자료 저장소(GitHub 공개 저장소 [iseohyun/geo](https://github.com/iseohyun/geo))에 두고 GitHub Pages(`https://iseohyun.github.io/geo/`)로 내줍니다. 앱은 이 저장소의 파일만 받으므로, 원본의 주소나 판이 바뀌어도 앱을 고치지 않습니다.
 
 | 경로 | 내용 |
 | :--- | :--- |
@@ -81,6 +81,8 @@ category: "WebApp Common GUI"
 | 항목 | 값 |
 | :--- | :--- |
 | 곳 | GitHub 공개 저장소와 GitHub Pages(모든 응답에 CORS 허용, gzip). 앱은 주소를 설정 한 곳에 둡니다. |
+| 주소 | 앱의 `base`는 `https://iseohyun.github.io/geo/`이고, 자료 목록은 그 아래 `catalog.json`입니다. 저장소는 [iseohyun/geo](https://github.com/iseohyun/geo)입니다. 도메인은 붙이지 않습니다. |
+| 라이선스 | 저장소의 코드(`tools/` · `client/`)는 MIT입니다. 자료 파일은 원본마다의 라이선스(아래 「출처」 · 「출처 표기」)를 따릅니다. |
 | 크기 | 파일 3,519개 · 364MB(gzip 100MB). 가장 큰 파일은 캐나다 1단계 27MB입니다. Pages 한도는 사이트 1GB · 파일 100MB · 한 달 전송 100GB입니다. |
 | 올리기 | 만들기 → 자료 목록 만들기(`tools/catalog.mjs`, 쓰지 않고 검사만 할 때는 `--check`) → 받기 시험(`client/geo-store.test.mjs`) → 커밋 · 푸시. 다시 만들어도 내용이 같으면 자료 파일과 판(`hash` · `ver`)이 그대로라 앱이 다시 받지 않습니다. |
 
@@ -296,6 +298,7 @@ plans `scripts/roads/build.mjs`가 고른 큰길로 교차로 그래프와 1° �
 | 라이선스 | 재배포 조건이 분명한 자료만. ODbL · CC BY-SA 자료로 만든 파일은 같은 라이선스로 공개 |
 | 큰길 | OSM 추출본의 motorway · trunk · primary(+연결로). 길 찾기는 기기 안에서 |
 | 내주기 | 지도 자료 저장소(GitHub 공개 저장소 · Pages). 앱은 원본이 아니라 이 저장소의 `catalog.json`과 거기 적힌 파일만 받음 |
+| 자료 저장소 주소 | GitHub Pages 기본 주소 `https://iseohyun.github.io/geo/`(저장소 `iseohyun/geo`). 도메인은 붙이지 않음. 저장소의 코드는 MIT, 자료는 원본마다의 라이선스 |
 | 판 | 파일 hash(SHA-256 앞 16자리) · 묶음 hash · 내용이 바뀐 날(`ver`). 원본 판은 `sources.json`에 고정 |
 | 큰길 범위 | 여행이 생긴 나라부터 하나씩 가공. 나머지는 원본 추출본만 적고 「준비 안 됨」 |
 
@@ -304,6 +307,5 @@ plans `scripts/roads/build.mjs`가 고른 큰길로 교차로 그래프와 1° �
 | 항목 | 지금 |
 | :--- | :--- |
 | 분쟁 지역 | 한국 시각으로 다른 나라 몫인 구역은 빼고, 일부만 걸친 구역은 기록만 함. 사용자 확인 전 |
-| 자료 저장소 주소 | GitHub 공개 저장소 · Pages로 정함. 저장소 만들기 · 첫 푸시와, GitHub Pages 기본 주소를 쓸지 도메인(예: geo.iseohyun.com)을 붙일지는 사용자 승인 뒤 |
 | 원본에 경계가 없는 곳 | 홍콩 · 마카오 · 서사하라 등 18곳은 「준비 안 됨」. Natural Earth 1단계 등 다른 원본으로 채울지 |
 | 큰길 출처의 자리 | 「지도」 문서는 왼쪽 아래 구석, plans는 거리 지도의 OSM 출처와 같은 오른쪽 아래 |
