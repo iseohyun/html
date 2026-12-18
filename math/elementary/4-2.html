@@ -59,6 +59,20 @@
         margin-bottom: 6px;
       }
 
+      /* 좁은 화면(960px 이하): 본문 안에 상자를 겹치지 않는다 (WebApp Common GUI 「본문 안에 상자를 겹치지 않기」).
+         예제는 위아래 선만 남긴다. 경고 상자(.m42-warn-box)는 그대로 */
+      @media screen and (max-width: 960px) {
+        .m42-example {
+          margin-left: 0;
+          margin-right: 0;
+          padding-left: 0;
+          padding-right: 0;
+          border-width: 1px 0;
+          border-radius: 0;
+          background-color: transparent;
+        }
+      }
+
       .m42-warn-box {
         margin: 14px 10px;
         padding: 10px 14px;

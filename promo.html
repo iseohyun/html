@@ -292,6 +292,32 @@
         color: #2563eb;
       }
 
+      /* 좁은 화면(960px 이하): 본문 안에 상자를 겹치지 않는다 (WebApp Common GUI 「본문 안에 상자를 겹치지 않기」).
+         묶음 칸의 점선 상자를 걷어 한 줄을 다 쓰고, 묶음 이름은 왼쪽 소제목으로, 앱 칸은 바깥 격자와 같은 크기로 놓는다 */
+      @media screen and (max-width: 960px) {
+        .promo-icon-group {
+          grid-column: 1 / -1;
+          padding: 4px 0 0;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+        }
+
+        .promo-icon-group.is-clickable:hover {
+          box-shadow: none;
+        }
+
+        .promo-icon-group-label {
+          text-align: left;
+        }
+
+        .promo-icon-group-grid {
+          grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+          grid-auto-rows: auto;
+          gap: 14px;
+        }
+      }
+
       /* ==========================================
          섹션 헤더 (Sticky & 펼치기/접기 애니메이션)
          ========================================== */
@@ -954,6 +980,11 @@
         }
 
         .promo-icon-grid {
+          grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+          gap: 10px;
+        }
+
+        .promo-icon-group-grid {
           grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
           gap: 10px;
         }

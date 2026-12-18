@@ -3655,6 +3655,23 @@ article a.pill-btn:hover {
   color: var(--muted);
 }
 
+/* 좁은 화면(960px 이하)에서는 본문 안에 상자를 겹치지 않는다 (WebApp Common GUI 「본문 안에 상자를 겹치지 않기」).
+   테두리 · 바탕 · 양옆 안쪽 여백 · 둥근 모서리를 걷어 본문 폭을 다 쓰고, 묶음은 위아래 선으로만 가른다.
+   문서 맨 앞(제목 밑줄 바로 아래)에 오면 윗선이 제목 밑줄과 겹치므로 뺀다 (전체 설정 · 단축키 페이지) */
+@media screen and (max-width: 960px) {
+  .set-card {
+    padding: 12px 0;
+    border-width: 1px 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  .set-card:first-child {
+    padding-top: 0;
+    border-top-width: 0;
+  }
+}
+
 @media screen and (max-width: 560px) {
   .set-card .topic-row {
     grid-template-columns: 1fr;
@@ -4446,4 +4463,98 @@ article details.teacher-note p {
 
 :root:is([data-skin="dark"], [data-skin="navy"]) article details.teacher-note > summary:hover {
   color: #bee3f8;
+}
+
+/* ==========================================================================
+   좁은 화면(960px 이하): 본문 안에 상자를 겹치지 않는다
+   (WebApp Common GUI 「화면」의 「본문 안에 상자를 겹치지 않기」 권고)
+   - 양옆 여백은 본문에 한 번만 두고, 내용은 그 안의 폭을 다 쓴다
+   - 넓은 화면의 상자는 테두리 · 바탕 · 양옆 안쪽 여백 · 둥근 모서리를 걷고, 갈라 보여야 하면 위아래 선만 남긴다
+   - 코드 상자는 스스로 가로로 미는 상자라 그대로 두고, 바깥 여백과 안쪽에 겹친 테두리만 걷는다.
+     명령 창(blockquote.shell) · 경고 · 지도 · 그림은 그대로 둔다
+   - 어두운 테마는 바탕을 더 센 규칙으로 칠하므로 같은 세기로 한 번 더 걷는다
+   - 같은 규칙이 있는 다른 곳: 설정 카드(.set-card, 이 파일), 항목 카드(slides.css), 강의 첨부(slides-lang.css),
+     표준 견본(common-gui-demo.css), 홍보 · 초등 수학 문서(문서 안의 <style>)
+   ========================================================================== */
+@media screen and (max-width: 960px) {
+  /* 지도 노트: 위아래 선만 */
+  article details.teacher-note {
+    padding-left: 0;
+    padding-right: 0;
+    border-width: 1px 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  :root:is([data-skin="dark"], [data-skin="navy"]) article details.teacher-note {
+    background-color: transparent;
+  }
+
+  /* 회색 상자 · 요약 점선 상자: 바깥 여백 없이 위아래 선만 */
+  .simple-box,
+  .summary {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-radius: 0;
+  }
+
+  /* 코드 상자: 상자는 두고 바깥 여백(브라우저 기본 40px)을 걷는다. 코드는 상자 폭을 다 쓰고, 줄 번호 표의 테두리는 뺀다 */
+  blockquote:not(.md-quote, .shell) {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  pre code.hljs {
+    width: 100%;
+  }
+
+  blockquote table.hljs-ln {
+    border: 0;
+  }
+
+  /* 마크다운 인용: 왼쪽 띠만 */
+  blockquote.md-quote {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 2px 0 2px 12px;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  :root:is([data-skin="dark"], [data-skin="navy"]) blockquote.md-quote {
+    background-color: transparent;
+  }
+
+  /* 표 · 문단: 양옆 바깥 여백 없이 */
+  article table,
+  article p {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* 자동 개론: 카드를 걷고, 아래 낱개 문서 목록과 같은 선으로 나눈 한 줄 목록 */
+  .auto-overview-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  article a.auto-overview-card,
+  article a.auto-overview-card:visited {
+    padding: 12px 4px;
+    border-width: 0 0 1px;
+    border-color: #e2e8f0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  :root:is([data-skin="dark"], [data-skin="navy"]) .auto-overview-grid {
+    border-top-color: var(--line);
+  }
 }
