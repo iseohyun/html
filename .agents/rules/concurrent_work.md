@@ -1,5 +1,5 @@
 ---
-description: 여러 에이전트(Claude · Gemini 등)가 C:\git\html main 폴더에서 동시에 작업할 때의 규칙 — 작업 위치, 공유 파일 고치는 법, 커밋 범위, 금지 명령.
+description: 여러 에이전트(Claude · Gemini 등)가 C:\git\html main 폴더에서 동시에 작업할 때의 규칙 — 작업 위치, 공유 파일 고치는 법, 커밋 범위, 금지 명령, 시험(Playwright) 동시 실행.
 ---
 
 # 동시 작업 규칙 (main 폴더 직접 작업)
@@ -63,3 +63,19 @@ description: 여러 에이전트(Claude · Gemini 등)가 C:\git\html main 폴�
 - 앱 미리보기: `html-site`(8137), `html-main-8100`(8100, 이 폴더의 현재 내용).
 - 사용자는 랩탑에서 푸시 없이 메인 PC의 화면을 본다: Tailscale `http://100.121.199.67:8100/` 또는 공유기 안 `http://192.168.123.8:8100/`.
 - 로그인(Google · 카카오 · 네이버)은 `iseohyun.com`과 `localhost:8137`에서만 된다.
+
+## 6. 시험(Playwright)을 동시에 돌릴 때
+여러 방이 같은 때 전체 시험을 돌려도 된다. 방마다 설정 파일을 따로 만들지 않고 저장소 설정 그대로 돌린다.
+(예전에는 모든 실행이 8080 서버를 같이 써서, 먼저 끝난 방이 서버를 끄면 남은 방이 `ERR_CONNECTION_REFUSED`로 무더기 실패했다 — 2026-12-19, 223개 중 205개.)
+
+- `npx.cmd playwright test`(또는 `npm.cmd test`)만 하면 실행마다 빈 포트(20000~39999)를 골라 **자기 시험 서버**를 띄우고, 끝나면 자기 서버만 끈다.
+- 결과 폴더도 실행마다 `test-results/port-<포트>/`로 따로 쓴다. 시작할 때 지우는 것도 자기 폴더뿐이다.
+  쌓인 폴더는 git에서 빠져 있고, 시험이 돌지 않을 때 지워도 된다.
+- 포트를 정하려면 `PW_PORT`를 준다: PowerShell `$env:PW_PORT=8156; npx.cmd playwright test`, bash `PW_PORT=8156 npx playwright test`.
+  - 이미 쓰는 포트면 같이 쓰지 않고 시작하자마자 멈춘다(`… is already used`). 다른 포트로 다시 돌린다.
+- 실패한 것만 다시 돌리려면 앞 실행의 결과 파일을 짚어 준다:
+  `npx.cmd playwright test --last-failed --last-failed-file test-results/port-<포트>/.last-run.json`.
+  `--last-failed`만 주면 새 실행의 빈 결과 폴더를 읽어 **전체를 다시 돌린다.**
+- 이미 떠 있는 서버로 시험하려면 `PW_REUSE_SERVER=1`을 함께 준다(예: 8100 미리보기 → `PW_PORT=8100`).
+  다른 방의 시험 서버에는 쓰지 않는다 — 그 방의 실행이 끝나면 서버가 꺼진다.
+- PowerShell에서 `$env:`로 준 값은 그 창을 닫을 때까지 남는다. 다 쓰면 `Remove-Item Env:PW_PORT, Env:PW_REUSE_SERVER`로 지운다.
