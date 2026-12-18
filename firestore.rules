@@ -122,19 +122,32 @@ service cloud.firestore {
     }
 
     // 10. 일정 앱(plans.iseohyun.com). 플랜 하나 = 문서 하나: plans/{uid}/plans/{planId}
-    //     = { title, entries: [일정…], stays?: [숙박 예약…], actual?: {실제 동선}, createdAt, updatedAt }. 본인 uid의 경로만, 그중에서도 관리자 명부(admins)에 있는
+    //     = { title, entries: [일정…], stays?: [숙박 예약…], actual?: {실제 동선}, source?: {출처}, createdAt, updatedAt }. 본인 uid의 경로만, 그중에서도 관리자 명부(admins)에 있는
     //     계정만 읽고 쓴다(Google 계정만 있으면 누구나 로그인할 수 있으므로). 규칙은 배열 원소를 하나하나 검사하지
     //     못하므로 필드 이름 · 제목 길이 · 일정 수 · 숙박 수만 제한한다. 원본 조각: plans 저장소의 firestore/plans.rules
+    //     다른 곳에서 복사해 온 플랜의 확인 위치(토큰이 든 읽기 주소, 비밀 값)와 가져온 변경 기록은 plans/{uid}/sources/{planId}에 따로 둔다.
     match /plans/{uid}/plans/{planId} {
       allow read, delete: if request.auth != null && request.auth.uid == uid && isAdmin();
       allow create, update: if request.auth != null && request.auth.uid == uid && isAdmin()
-        && request.resource.data.keys().hasOnly(['title', 'entries', 'stays', 'actual', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['title', 'entries', 'stays', 'actual', 'source', 'createdAt', 'updatedAt'])
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 200
         && request.resource.data.entries is list && request.resource.data.entries.size() <= 500
         && (!('stays' in request.resource.data)
             || (request.resource.data.stays is list && request.resource.data.stays.size() <= 100))
-        && (!('actual' in request.resource.data) || request.resource.data.actual is map);
+        && (!('actual' in request.resource.data) || request.resource.data.actual is map)
+        && (!('source' in request.resource.data) || request.resource.data.source is map);
+    }
+
+    match /plans/{uid}/sources/{planId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid && isAdmin();
+      allow create, update: if request.auth != null && request.auth.uid == uid && isAdmin()
+        && request.resource.data.keys().hasOnly(['url', 'checkedAt', 'reach', 'log', 'updatedAt'])
+        && request.resource.data.url is string && request.resource.data.url.size() <= 1000
+        && (request.resource.data.url == '' || request.resource.data.url.matches('https://.+'))
+        && (!('reach' in request.resource.data) || request.resource.data.reach in ['ok', 'gone'])
+        && (!('log' in request.resource.data)
+            || (request.resource.data.log is list && request.resource.data.log.size() <= 100));
     }
   }
 }
