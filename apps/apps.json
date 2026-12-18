@@ -6,10 +6,10 @@
       "name": "앱 허브",
       "description": "iseohyun 앱들을 설치하고 업데이트합니다.",
       "icon": "📦",
-      "versionCode": 3,
-      "versionName": "1.2.0",
-      "apkUrl": "https://github.com/iseohyun/AppHub/releases/download/v1.2.0/AppHub-1.2.0.apk",
-      "sha256": "ca41cc541a72f2603574b4f7574120bf88540698dded18bb8b5b92650573cd82",
+      "versionCode": 4,
+      "versionName": "1.3.0",
+      "apkUrl": "https://github.com/iseohyun/AppHub/releases/download/v1.3.0/AppHub-1.3.0.apk",
+      "sha256": "15819747d146e2d3a9f776d2b089ab9a03068ebdc16adfe331cd01cffc68e2c4",
       "minSdk": 26
     },
     {
@@ -17,11 +17,12 @@
       "name": "Take Your Mark",
       "description": "수영 출발 연습. 호루라기 · Take your marks · 부저 순서로 출발 신호를 연습합니다.",
       "icon": "🏊",
-      "versionCode": 2,
-      "versionName": "1.1",
-      "apkUrl": "https://github.com/iseohyun/TakeYourMark/releases/download/v1.1/TakeYourMark-1.1.apk",
-      "sha256": "b5de7f0e6de23cb1dddf4b335c320195999a1d98af6d6f4c6f57b7a143ecb00e",
-      "minSdk": 24
+      "versionCode": 3,
+      "versionName": "1.2",
+      "apkUrl": "https://github.com/iseohyun/TakeYourMark/releases/download/v1.2/TakeYourMark-1.2.apk",
+      "sha256": "24205a2a73267c31a43d20b9a1c26a6c65eb6a53523fd578749d67a5edd2e889",
+      "minSdk": 24,
+      "iconUrl": "https://iseohyun.com/source/TakeYourMark/icon.svg"
     },
     {
       "packageName": "com.iseohyun.mylore.sync",
@@ -33,26 +34,29 @@
       "apkUrl": "",
       "sha256": "",
       "minSdk": 24,
-      "selfUpdate": true
+      "selfUpdate": true,
+      "iconUrl": "https://iseohyun.com/source/mylore/icon.svg"
     }
   ],
   "groups": [
     {
-      "name": "수영 관련",
+      "name": "수영",
       "items": [
         {
           "id": "swimmers",
           "name": "Swimmers",
           "icon": "🏅",
           "url": "https://swimmers.iseohyun.com/",
-          "description": "수영대회 실시간 대진표 · 모집요강 · 감독자회의 · 대회 결과"
+          "description": "수영대회 실시간 대진표 · 모집요강 · 감독자회의 · 대회 결과",
+          "iconUrl": "https://iseohyun.com/source/Swimmers/logo-swimmer.svg"
         },
         {
           "id": "beep-gen",
           "name": "훈련용 오디오 생성기",
           "icon": "🔔",
           "url": "https://beep-gen.iseohyun.com/",
-          "description": "원하는 주기와 박자 분할로 비프음 오디오 파일을 만듭니다"
+          "description": "원하는 주기와 박자 분할로 비프음 오디오 파일을 만듭니다",
+          "iconUrl": "https://iseohyun.com/source/beep-gen/icon.png"
         },
         {
           "app": "com.iseohyun.takeyourmark"
@@ -67,28 +71,32 @@
           "name": "CharQuiz",
           "icon": "🔤",
           "url": "https://charquiz.iseohyun.com/",
-          "description": "문자 간격 반복 학습 퀴즈"
+          "description": "문자 간격 반복 학습 퀴즈",
+          "iconUrl": "https://iseohyun.com/source/CharQuiz/icon.svg"
         },
         {
           "id": "countryquiz",
           "name": "CountryQuiz",
           "icon": "🌏",
           "url": "https://countryquiz.iseohyun.com/",
-          "description": "세계지도로 익히는 나라 · 수도 · 국기 퀴즈"
+          "description": "세계지도로 익히는 나라 · 수도 · 국기 퀴즈",
+          "iconUrl": "https://iseohyun.com/source/CountryQuiz/icon.svg"
         },
         {
           "id": "namequiz",
           "name": "NameQuiz",
           "icon": "🎀",
           "url": "https://namequiz.iseohyun.com/",
-          "description": "산리오 · 티니핑 캐릭터 그림 ↔ 이름 퀴즈"
+          "description": "산리오 · 티니핑 캐릭터 그림 ↔ 이름 퀴즈",
+          "iconUrl": "https://iseohyun.com/source/NameQuiz/favicon.svg"
         },
         {
           "id": "vocaquiz",
           "name": "VocaQuiz",
           "icon": "📖",
           "url": "https://vocaquiz.iseohyun.com/",
-          "description": "영어 · 일본어 단어를 글자와 소리로 외우는 퀴즈"
+          "description": "영어 · 일본어 단어를 글자와 소리로 외우는 퀴즈",
+          "iconUrl": "https://iseohyun.com/source/VocaQuiz/icon.svg"
         }
       ]
     },
@@ -100,21 +108,24 @@
           "name": "보컬 훈련",
           "icon": "🎤",
           "url": "https://singsharp.iseohyun.com/",
-          "description": "SingSharp: 실시간 음정 및 발성 교정 트레이너"
+          "description": "SingSharp: 실시간 음정 및 발성 교정 트레이너",
+          "iconUrl": "https://iseohyun.com/source/SingSharp/singsharp-icon.svg"
         },
         {
           "id": "janggi",
           "name": "웹 장기",
           "icon": "♟️",
           "url": "https://janggi.iseohyun.com/",
-          "description": "AI 대국 · 기보 복기 · 온라인 대국"
+          "description": "AI 대국 · 기보 복기 · 온라인 대국",
+          "iconUrl": "https://iseohyun.com/source/janggi/icon.png"
         },
         {
           "id": "lotto",
           "name": "로또 시뮬레이터",
           "icon": "🎱",
           "url": "https://lottosimulator.iseohyun.com/",
-          "description": "수십 년치 로또 추첨을 빠르게 돌려 보는 시뮬레이터"
+          "description": "수십 년치 로또 추첨을 빠르게 돌려 보는 시뮬레이터",
+          "iconUrl": "https://iseohyun.com/source/LottoSimulator/icon.png"
         }
       ]
     },
@@ -123,6 +134,35 @@
       "items": [
         {
           "app": "com.iseohyun.mylore.sync"
+        }
+      ]
+    },
+    {
+      "name": "정보",
+      "items": [
+        {
+          "id": "koreaevent",
+          "name": "KoreaEvent",
+          "icon": "📅",
+          "url": "https://koreaevent.iseohyun.com/",
+          "description": "공공데이터 · 지자체 · 체육 협회 홍보를 모은 대한민국 행사 모음",
+          "iconUrl": "https://iseohyun.com/source/KoreaEvent/korea-map-icon.svg"
+        },
+        {
+          "id": "koreaissue",
+          "name": "KoreaIssue",
+          "icon": "📰",
+          "url": "https://koreaissue.iseohyun.com/",
+          "description": "주요 언론 29곳의 보도를 최초 보도와 시간순으로 엮어 정리",
+          "iconUrl": "https://iseohyun.com/source/KoreaIssue/icon.png"
+        },
+        {
+          "id": "japanevents",
+          "name": "JapanEvents",
+          "icon": "🗾",
+          "url": "https://japanevents.iseohyun.com/",
+          "description": "일본 47개 도도부현 지역 행사의 달별 목록 · 지도 · 1년 보기",
+          "iconUrl": "https://iseohyun.com/source/JapanEvents/favicon.svg"
         }
       ]
     }

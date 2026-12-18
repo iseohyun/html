@@ -120,7 +120,7 @@
           ]
         },
         {
-          "title": "대한민국 모든",
+          "title": "정보",
           "projectId": "KoreaAll",
           "icon": "source/KoreaEvent/korea-map-icon.svg",
           "members": [
@@ -131,6 +131,10 @@
             {
               "label": "이슈",
               "icon": "source/KoreaIssue/icon.png"
+            },
+            {
+              "label": "일본 행사",
+              "icon": "source/JapanEvents/favicon.svg"
             }
           ],
           "links": [
@@ -143,16 +147,24 @@
               "url": "https://iseohyun.github.io/KoreaIssue/"
             },
             {
+              "label": "JapanEvents",
+              "url": "https://japanevents.iseohyun.com/"
+            },
+            {
               "label": "KoreaEvent",
               "url": "https://github.com/iseohyun/KoreaEvent"
             },
             {
               "label": "KoreaIssue",
               "url": "https://github.com/iseohyun/KoreaIssue"
+            },
+            {
+              "label": "JapanEvents",
+              "url": "https://github.com/iseohyun/japanevents"
             }
           ],
           "showUrl": false,
-          "description": "대한민국의 행사와 이슈를 한곳에서 — 행사(KoreaEvent): 공공데이터 홍보, 지자체 홍보, 수영/러닝/자전거/철인 등의 협회 홍보등을 종합 열람 / 이슈(KoreaIssue): 총 29개 주요 언론(신문 10, 방송 9 등)을 기반으로 보도 뉴스를 수집하고, 최초 보도와 보도 사실을 시간순으로 엮어 내용을 정리해주는 사이트",
+          "description": "대한민국의 행사와 이슈를 한곳에서 — 행사(KoreaEvent): 공공데이터 홍보, 지자체 홍보, 수영/러닝/자전거/철인 등의 협회 홍보등을 종합 열람 / 이슈(KoreaIssue): 총 29개 주요 언론(신문 10, 방송 9 등)을 기반으로 보도 뉴스를 수집하고, 최초 보도와 보도 사실을 시간순으로 엮어 내용을 정리해주는 사이트 / 일본 행사(JapanEvents): 지자체 오픈데이터로 만든 일본 47개 도도부현 행사의 달별 목록 · 지도 · 1년 보기",
           "techStack": [
             "Open API / 공공데이터 연동",
             "react + vite",
@@ -171,6 +183,10 @@
             "이슈: 원본 기사 스크립트 저작권 및 스토리지 용량 관리를 위한 1개월(30일) 보관 후 자동 폐기 설계"
           ],
           "changelog": [
+            {
+              "date": "2026.12.19",
+              "content": "묶음 이름을 「정보」로 바꾸고 JapanEvents(일본 행사)를 더함"
+            },
             {
               "date": "2026.11.9",
               "content": "KoreaIssue: 주요 언론(신문 10, 방송 9) 기반 보도 뉴스 수집 및 최초 보도·보도 사실 정리 웹앱 개설"

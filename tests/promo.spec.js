@@ -63,7 +63,7 @@ test.describe('프로젝트 탭 (promo)', () => {
     expect(mismatches).toEqual([]);
   });
 
-  test('묶음 항목은 앱 아이콘을 2열 격자로 보인다 (4개 2x2, 2개 2x1)', async ({ page }) => {
+  test('묶음 항목은 앱 아이콘을 2열 격자로 보인다 (3~4개 2x2, 2개 2x1)', async ({ page }) => {
     const groups = await page.evaluate(() => [...document.querySelectorAll('.promo-icon-group')].map(g => {
       const cells = [...g.querySelectorAll('.promo-icon-group-cell')].map(c => c.getBoundingClientRect());
       return {
@@ -74,10 +74,10 @@ test.describe('프로젝트 탭 (promo)', () => {
       };
     }));
     const byLabel = Object.fromEntries(groups.map(g => [g.label, g]));
-    expect(Object.keys(byLabel).sort()).toEqual(['대한민국 모든', '모듈', '취미', '퀴즈퀴즈', '편의 기능', '홍보', '크롤링'].sort());
+    expect(Object.keys(byLabel).sort()).toEqual(['정보', '모듈', '취미', '퀴즈퀴즈', '편의 기능', '홍보', '크롤링'].sort());
     // 단어 암기는 개발중이라 로그인하지 않으면 빠진다 (3개도 2열이라 2x2 자리)
     expect(byLabel['퀴즈퀴즈']).toMatchObject({ cols: 2, rows: 2, names: ['문자 암기', '캐릭터 퀴즈', '지도 퀴즈'] });
-    expect(byLabel['대한민국 모든']).toMatchObject({ cols: 2, rows: 1, names: ['행사', '이슈'] });
+    expect(byLabel['정보']).toMatchObject({ cols: 2, rows: 2, names: ['행사', '이슈', '일본 행사'] });
     expect(byLabel['모듈']).toMatchObject({ cols: 2, rows: 2 });
     expect(byLabel['편의 기능']).toMatchObject({ cols: 2, rows: 2 });
     expect(byLabel['홍보'].names).toContain('거제몽꾸');
