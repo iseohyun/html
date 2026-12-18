@@ -3,7 +3,7 @@ title: "Plans Common GUI · 개요"
 status: "설계문서"
 category: "Plans Common GUI"
 ---
-> 판: v0.1.0 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)이고, 실제로 동작하는 견본 앱은 plans.iseohyun.com입니다.
+> 판: v0.1.2 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)이고, 실제로 동작하는 견본 앱은 plans.iseohyun.com입니다.
 > 다루는 것: 이 묶음이 무엇이고 누가 따르는지, WebApp Common GUI와의 관계, 원칙, 문서 지도, 앱마다 바꾸는 곳
 
 # Plans Common GUI
@@ -30,7 +30,7 @@ category: "Plans Common GUI"
 | 들어가면 지금 필요한 것 | 주소 없이 들어오면 오늘 진행 중인 항목 → 없으면 가장 가까운 항목 → 없으면 home. 처음 한 번만 그렇게 옮긴다 |
 | 목록은 최근 것 먼저, 한 줄 | 목록 한 줄에 이름(왼쪽, 말줄임)과 YY/MM(오른쪽). 시작 날짜 역순, 날짜 없는 것은 맨 위 |
 | 평소에는 읽기 | 고치는 단추는 편집 모드에서만 보인다. 읽기 모드에서는 고른 줄의 연필로만 고친다 |
-| 지도는 멈춰 있는 그림 | 지도는 처음에 멈춰 있어서 화면을 굴려도 지도가 움직이지 않는다. 손바닥 단추를 켜야 끌고 확대한다 |
+| 폰에서 지도는 멈춰 있는 그림 | 터치 기기에서는 지도가 고정된 채 시작해 화면을 굴려도 지도가 움직이지 않는다. 옆으로 밀면 켤지 묻고, 확대 · 축소하면 저절로 풀린다. 마우스로 쓰는 PC는 풀린 채 시작한다 |
 
 ## 문서 지도
 
@@ -40,7 +40,7 @@ category: "Plans Common GUI"
 | [「읽기 · 편집 모드」](#/sh-standard/plans-common-gui/rules/modes.md) | 두 모드, 연필 메뉴, 줄 아래 상자, 지우기 확인 |
 | [「설정」](#/sh-standard/plans-common-gui/rules/settings.md) | 현재 화면 설정 판과 설정 페이지, 공통 설정 항목, 그리는 규칙, 기기에만 기억 |
 | [「서랍」](#/sh-standard/plans-common-gui/rules/sheets.md) | 아래에서 올라오는 서랍(peek · 끌기), 공유 서랍 |
-| [「지도」](#/sh-standard/plans-common-gui/rules/map.md) | 리모컨과 손바닥 잠금, 행정경계 지도, 기간 줄과 ◀ ▶ 차례, 지도 앱으로 열기 |
+| [「지도」](#/sh-standard/plans-common-gui/rules/map.md) | 리모컨과 지도 고정, 행정경계 지도, 기간 줄과 ◀ ▶ 차례, 지도 앱으로 열기 |
 | [「타임라인」](#/sh-standard/plans-common-gui/rules/timeline.md) | 날짜 줄 · 항목 줄 · 사이 메모 줄의 모양, 지금 줄 강조, 지난 줄 흐리게, 서랍에 보이는 칸의 차례 |
 | [「설치와 기기 사본」](#/sh-standard/plans-common-gui/rules/install.md) | 레일의 앱 설치 단추, 받은 자료를 기기에 남겨 신호 없이 보기, 로그아웃 · 계정 바뀜 때 지우기 |
 | [「더한 아이콘」](#/sh-standard/plans-common-gui/rules/icons.md) | WebApp 공통 아이콘에 더한 아이콘 |

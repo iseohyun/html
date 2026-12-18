@@ -96,12 +96,12 @@
                   <circle cx="190" cy="110" r="9" fill="#2f7d5b"/><text x="186" y="114" fill="#fff">3</text></g>
                 </svg>
                 <div class="rc">
-                  <span title="손바닥"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>
-                  <span title="전체 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+                  <span class="on" title="지도 고정(고정됨)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
                   <hr>
                   <span title="지도 바꾸기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span>
                   <span title="크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span>
                 </div>
+                <div class="lt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>지도 움직이기를 켤까요?<b>켜기</b></div>
               </div>
             </div>
           </div>
@@ -189,7 +189,7 @@
         <div class="pc-body">
           <div class="pc-col">
             <div class="mapbar" style="border-top:0"><span>전체</span><span class="legend"><b>지도</b> · 들른 곳 옅게</span></div>
-            <div class="map"><div class="rc"><span title="손바닥"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><span title="확대"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span title="축소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></span><span title="전체 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></div></div>
+            <div class="map"><div class="rc"><span title="지도 고정(풀림)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></span><span title="전체 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></div></div>
             <p class="cap" style="padding:0 14px">히스토리(아래, 전체 폭)는 생략</p>
           </div>
           <div class="pc-col">
@@ -220,7 +220,7 @@
             <tr><td>①</td><td>헤더에 탭이 없고, 오른쪽이 연필 · 공유 · 톱니 · 메뉴 차례. 제목은 항목 이름이고 본문에 다시 쓰지 않음</td><td><a href="#/sh-standard/plans-common-gui/rules/frame.md">「화면 틀」</a></td></tr>
             <tr><td>①</td><td>날짜 줄은 가장자리까지 그라디언트, 사이 메모 줄의 시간은 오른쪽 정렬, 지금 줄 강조, 지난 줄 흐리게, 「〃 계속」. 갈래는 둘이고 구간이 바뀌면 ¼원 두 개로 건너감(진주 → 남해), 구간 이름은 두 갈래 사이에 세로로, 숙박 줄 오른쪽에 지역명</td><td><a href="#/sh-standard/plans-common-gui/rules/timeline.md">「타임라인」</a></td></tr>
             <tr><td>①</td><td>읽기 모드에서 고른 줄의 핀 · 연필, 그 아래 펼친 연필 메뉴(보조 단추는 점선)</td><td><a href="#/sh-standard/plans-common-gui/rules/modes.md">「읽기 · 편집 모드」</a></td></tr>
-            <tr><td>①</td><td>지도 위 기간 줄과 ◀ ▶, 오른쪽 위 세로 리모컨(손바닥이 꺼져 있어 지도는 멈춰 있음, 폰이라 +/− 없음), 장소 이름만 적은 번호 점. ④ PC 지도의 리모컨에는 +/−가 있음</td><td><a href="#/sh-standard/plans-common-gui/rules/map.md">「지도」</a></td></tr>
+            <tr><td>①</td><td>지도 위 기간 줄과 ◀ ▶, 오른쪽 위 세로 리모컨(터치 기기라 지도가 고정된 채 시작해 자물쇠가 눌린 모양, 처음 보기라 전체 보기는 숨음, +/− 없음), 고정된 지도를 옆으로 밀었을 때 아래 가운데의 「켜기」 알림, 장소 이름만 적은 번호 점. ④ PC 지도는 풀린 채 시작하고(열린 자물쇠), 옮긴 뒤라 전체 보기가 보임. PC에도 +/−는 없음</td><td><a href="#/sh-standard/plans-common-gui/rules/map.md">「지도」</a></td></tr>
             <tr><td>②</td><td>서랍은 주요 칸까지만(peek), 머리에 연필 · 닫기, 빈 칸도 보이고 PIN은 가림</td><td><a href="#/sh-standard/plans-common-gui/rules/sheets.md">「서랍」</a></td></tr>
             <tr><td>③</td><td>판 밖은 blur, 헤더는 흐리지 않음. 이 화면 → 테마 디스크 두 줄(여섯 개씩, 둘째 줄은 색 테마와 사용자) → 설정 페이지로</td><td><a href="#/sh-standard/plans-common-gui/rules/settings.md">「설정」</a></td></tr>
             <tr><td>④</td><td>960px 이상에서 지도 · 목록을 나란히, 오른쪽 레일(맨 아래 앱 설치), 패널 머리의 +, 목록은 이름 · YY/MM 한 줄</td><td><a href="#/sh-standard/plans-common-gui/rules/frame.md">「화면 틀」</a></td></tr>
