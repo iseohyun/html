@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "packageName": "com.iseohyun.hub",
+      "name": "앱 허브",
+      "description": "iseohyun 앱들을 설치하고 업데이트합니다.",
+      "icon": "📦",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "apkUrl": "https://github.com/iseohyun/AppHub/releases/download/v1.0.0/AppHub-1.0.0.apk",
+      "sha256": "8a956a65b83cda6718ade42d7a20b786c71704b6ea93087fcb26ac0e0fbd70b0",
+      "minSdk": 26
+    },
+    {
+      "packageName": "com.iseohyun.takeyourmark",
+      "name": "Take Your Mark",
+      "description": "수영 출발 연습. 호루라기 · Take your marks · 부저 순서로 출발 신호를 연습합니다.",
+      "icon": "🏊",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "apkUrl": "https://github.com/iseohyun/TakeYourMark/releases/download/v1.0/TakeYourMark-1.0.apk",
+      "sha256": "75f8e54332a328255288f770f5fe547d7d4ed2797b3e40c9e1ca0a8d8be8cc48",
+      "minSdk": 24
+    }
+  ]
+}
