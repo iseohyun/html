@@ -3,7 +3,7 @@ title: "Plans Common GUI · 개요"
 status: "설계문서"
 category: "Plans Common GUI"
 ---
-> 판: v0.1.2 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)이고, 실제로 동작하는 견본 앱은 plans.iseohyun.com입니다.
+> 판: v0.1.4 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)이고, 실제로 동작하는 견본 앱은 plans.iseohyun.com입니다.
 > 다루는 것: 이 묶음이 무엇이고 누가 따르는지, WebApp Common GUI와의 관계, 원칙, 문서 지도, 앱마다 바꾸는 곳
 
 # Plans Common GUI
@@ -23,7 +23,7 @@ category: "Plans Common GUI"
 
 | 원칙 | 뜻 |
 | :--- | :--- |
-| 폰과 PC 둘 다 1급 | 폰(기준 갤럭시 S22, CSS 360 × 780)과 PC 모두에서 그대로 쓸 수 있게 만든다. 배치가 바뀌는 경계는 **960px**(WebApp의 서랍 전환 폭과 같음). 높이는 `dvh`로 잰다 |
+| 폰과 PC 둘 다 1급 | 폰(기준 갤럭시 S22, CSS 360 × 780)과 PC 모두에서 그대로 쓸 수 있게 만든다. 화면 틀(레일 · 패널 → 서랍)이 바뀌는 경계는 창 폭 **960px**(WebApp의 서랍 전환 폭과 같음)이고, 화면 안 배치는 본문 상자 폭으로 정한다(home 900px). 높이는 `dvh`로 잰다 |
 | 탭을 두지 않음 | 헤더에 탭을 두지 않는다. 한 화면 안에서 위에서 아래로 이어 읽거나, 넓은 화면에서는 칸을 나란히 둔다 |
 | 카드 테두리 없음 | 본문을 테두리 상자로 감싸지 않는다. 폰 폭을 내용에 쓴다 |
 | 같은 정보는 한 번만 | 같은 정보를 한 화면에 두 번 보이지 않는다. 예: 항목 이름은 헤더에만 |
@@ -36,7 +36,7 @@ category: "Plans Common GUI"
 
 | 문서 | 다루는 것 |
 | :--- | :--- |
-| [「화면 틀」](#/sh-standard/plans-common-gui/rules/frame.md) | 탭 없는 헤더와 아이콘 차례, 오른쪽 레일 · 패널, 960px 경계, 주소와 처음 들어올 때, home 배치, 목록 한 줄 |
+| [「화면 틀」](#/sh-standard/plans-common-gui/rules/frame.md) | 탭 없는 헤더와 아이콘 차례, 오른쪽 레일 · 패널, 폭 기준(창 960px · 본문 상자 900px), 주소와 처음 들어올 때, home 배치와 지도 붙이기, 목록 한 줄 |
 | [「읽기 · 편집 모드」](#/sh-standard/plans-common-gui/rules/modes.md) | 두 모드, 연필 메뉴, 줄 아래 상자, 지우기 확인 |
 | [「설정」](#/sh-standard/plans-common-gui/rules/settings.md) | 현재 화면 설정 판과 설정 페이지, 공통 설정 항목, 그리는 규칙, 기기에만 기억 |
 | [「서랍」](#/sh-standard/plans-common-gui/rules/sheets.md) | 아래에서 올라오는 서랍(peek · 끌기), 공유 서랍 |
