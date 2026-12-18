@@ -84,11 +84,13 @@
 
 ```html
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f5f6f5">
 ```
 
-- iPhone `apple-touch-icon`: 매니페스트 아이콘보다 우선 적용되며 투명한 곳이 검게 칠해지므로 배경이 찬 그림 사용
+- iPhone `apple-touch-icon`: 매니페스트 아이콘보다 우선 적용되며 투명한 곳이 검게 칠해지므로 바탕을 가장자리까지 채운 180px 그림(`apple-touch-icon.png`) 사용 (모서리는 iOS가 깎음)
+- 아이콘 파일 종류와 뽑는 법: [WebApp Common GUI · 설치](#/sh-standard/webapp-common-gui/rules/install.md) 「앱 아이콘」
 
 ## 한 도메인에 앱이 여럿일 때
 
@@ -128,10 +130,11 @@ installButton.addEventListener("click", async () => {
 ## 설치 확인과 배포 주의
 
 - 커밋 전: Chrome 개발자 도구 → **Application → Manifest**에서 오류·경고 확인 (하위 폴더 앱은 배포와 같은 하위 폴더 주소로 열어 확인)
-- 빌드 확인: `manifest.webmanifest`와 아이콘 3종이 빠지지 않았는지 빌드 확인 스크립트 필수 파일 목록에 포함
+- 빌드 확인: `manifest.webmanifest`와 아이콘 파일(`favicon.svg`, PNG 4종)이 빠지지 않았는지 빌드 확인 스크립트 필수 파일 목록에 포함
 - 배포 후: 휴대폰 브라우저 메뉴에서 「설치」가 활성화되는지 확인
 - 이미 바로가기를 만든 사용자는 앱으로 자동 전환되지 않으므로 지우고 다시 설치 필요
-- 이름·아이콘 변경은 설치된 앱에 며칠 뒤 반영되거나 재설치가 필요하므로 자주 바꾸지 않기
+- 이름·아이콘 변경은 설치된 앱에 바로 반영되지 않으므로(사용자가 받거나 며칠 뒤, iPhone은 다시 설치해야) 자주 바꾸지 않기
+  - 아이콘을 바꿀 때는 파일 이름은 두고 매니페스트·`<head>`의 아이콘 주소에 `?v=2`를 붙여 바꾸기. Chrome은 매니페스트의 `icons`가 그대로면 바뀐 그림을 다시 받지 않음 ([WebApp Common GUI · 설치](#/sh-standard/webapp-common-gui/rules/install.md) 「앱 아이콘」)
 
 # 서비스 워커
 
