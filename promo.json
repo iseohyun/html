@@ -958,6 +958,47 @@
               ]
             }
           ]
+        },
+        {
+          "title": "수강신청",
+          "projectId": "enrollment",
+          "items": [
+            {
+              "title": "수영장 수강신청 도우미",
+              "projectId": "auto-submit-oceanside",
+              "icon": "source/auto-submit-oceanside/icon.png",
+              "platform": "desktop",
+              "links": [
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/auto-submit-oceanside"
+                }
+              ],
+              "showUrl": false,
+              "description": "거제 오션사이드수영장 · 거제반다비체육센터 강습에 빈자리가 나는지 대신 지켜보다가 신청까지 이어 주는 크롬 확장 프로그램",
+              "overview": [
+                "원하는 강습을 골라 두면 사람과 비슷한 속도로 빈자리를 확인하고, 자리가 나면 사이트의 신청 화면으로 이어 줍니다.",
+                "• 오션사이드수영장 · 거제반다비체육센터, 여러 신청을 함께 진행",
+                "• 본인 확인(카카오톡 인증번호)은 강습을 다닐 사람이 직접 넣어야 예약이 끝납니다",
+                "• 컴퓨터와 크롬이 켜져 있는 동안에만 동작하며, 신청이 확정된다는 보장은 없습니다"
+              ],
+              "techStack": [
+                "Chrome 확장 프로그램 (Manifest V3)",
+                "JavaScript (ES6+)"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.12.19",
+                  "version": "v0.1.0",
+                  "content": "공개 저장소로 올리고, 컴퓨터를 모르는 사람도 따라 할 수 있는 안내서 작성"
+                },
+                {
+                  "date": "2026.12.18",
+                  "content": "거제반다비체육센터 추가, 여러 사이트 · 여러 신청 함께 진행"
+                }
+              ]
+            }
+          ]
         }
       ]
     },

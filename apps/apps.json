@@ -6,10 +6,10 @@
       "name": "앱 허브",
       "description": "iseohyun 앱들을 설치하고 업데이트합니다.",
       "icon": "📦",
-      "versionCode": 4,
-      "versionName": "1.3.0",
-      "apkUrl": "https://github.com/iseohyun/AppHub/releases/download/v1.3.0/AppHub-1.3.0.apk",
-      "sha256": "15819747d146e2d3a9f776d2b089ab9a03068ebdc16adfe331cd01cffc68e2c4",
+      "versionCode": 5,
+      "versionName": "1.4.0",
+      "apkUrl": "https://github.com/iseohyun/AppHub/releases/download/v1.4.0/AppHub-1.4.0.apk",
+      "sha256": "154a27f8b02ad9b7c0bc77f063a6bea98d200e3bc4ddc78b3c0eb07c64150fa4",
       "minSdk": 26
     },
     {
@@ -163,6 +163,45 @@
           "url": "https://japanevents.iseohyun.com/",
           "description": "일본 47개 도도부현 지역 행사의 달별 목록 · 지도 · 1년 보기",
           "iconUrl": "https://iseohyun.com/source/JapanEvents/favicon.svg"
+        }
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "name": "크롤링",
+      "items": [
+        {
+          "id": "naverpay",
+          "name": "네이버페이 결제내역",
+          "version": "1.0.0",
+          "platform": "PC 크롬 확장",
+          "iconUrl": "https://iseohyun.com/source/NaverPay/icon.png",
+          "url": "https://iseohyun.com/#/promo.html",
+          "description": "네이버페이 결제·구매내역을 연도별로 모아 두고, 대시보드에서 찾아보고 내보내는 크롬 확장 프로그램"
+        },
+        {
+          "id": "coupang",
+          "name": "쿠팡 결제내역",
+          "version": "1.0.0",
+          "platform": "PC 크롬 확장",
+          "iconUrl": "https://iseohyun.com/source/Coupang/icon.png",
+          "url": "https://iseohyun.com/#/promo.html",
+          "description": "쿠팡 주문·결제내역을 연도별로 모아 두고, 대시보드에서 찾아보고 내보내는 크롬 확장 프로그램"
+        }
+      ]
+    },
+    {
+      "name": "수강신청",
+      "items": [
+        {
+          "id": "auto-submit-oceanside",
+          "name": "수영장 수강신청 도우미",
+          "version": "0.1.0",
+          "platform": "PC 크롬 확장",
+          "iconUrl": "https://iseohyun.com/source/auto-submit-oceanside/icon.png",
+          "url": "https://github.com/iseohyun/auto-submit-oceanside",
+          "description": "거제 오션사이드수영장 · 거제반다비체육센터 강습에 빈자리가 나는지 대신 지켜보다가 신청까지 이어 주는 크롬 확장 프로그램"
         }
       ]
     }
