@@ -43,7 +43,8 @@ small-project/<ProjectName>/
   - 공통 JS: `<script src="/modules/core/navigation.js"></script>`
 
 ### ✅ Checklist 5: 포털 카탈로그 시스템 등록 (`hierarchy.json` & `changelog.json`)
-* **규칙**: 신규 모듈 개발 완료 시 사이드바 및 포털 카탈로그에 정상 노출되도록 프로젝트 최상위의 **`hierarchy.json`** 및 **`changelog.json`**에 정보를 등록합니다.
+* **규칙**: 신규 모듈 개발 완료 시 **`hierarchy.json`**에 등록합니다. 새소식은 `changelog.json`을 직접 고치지 않고
+  구글 「개발」 캘린더에 공개 일정으로 넣은 뒤 `npm run sync:changelog`로 만듭니다(`.agents/rules/concurrent_work.md` 2-1).
 
 ---
 

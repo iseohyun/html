@@ -12,7 +12,7 @@ An open-source interactive web application platform featuring educational conten
 .
 ├── index.html               # Main SPA portal entry point
 ├── hierarchy.json           # Unified navigation tree & category mapping
-├── changelog.json          # Structured project change history (Keep a Changelog)
+├── changelog.json          # Project news, generated from Google Calendar (npm run sync:changelog)
 ├── CHANGELOG.md             # Standardized version history
 ├── LICENSE                  # Open source license
 │

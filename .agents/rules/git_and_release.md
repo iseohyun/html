@@ -9,6 +9,7 @@ description: Project-specific versioning targets, changelog sync, and cache bust
 - When merging a sub-project branch into `main`:
   - Prepare a draft of the changelog notes first and present it to the user.
   - Obtain explicit review/approval before updating `CHANGELOG.md`, `CHANGELOG-KR.md`, or `changelog.json`.
+- `changelog.json` is generated from Google Calendar (see `concurrent_work.md` §2-1). Do not hand-edit it: add or edit the calendar event, then run `npm.cmd run sync:changelog`. The draft-and-approve step above applies to the calendar entry.
 
 ## 2. Release Versioning & Cache Busting
 - Before executing a release commit or push to `main`:

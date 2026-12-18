@@ -18,7 +18,7 @@ description: 여러 에이전트(Claude · Gemini 등)가 C:\git\html main 폴�
 | 파일 | 내용 |
 | :--- | :--- |
 | `hierarchy.json` | 사이트맵 |
-| `changelog.json` | 새소식 |
+| `changelog.json` | 새소식 (구글 캘린더에서 만듦 — 직접 고치지 않음, 아래 2-1) |
 | `promo.json` | 프로젝트 탭 |
 | `search-index.json` | 검색 색인 (`scripts/build-search-index.js`가 만듦) |
 | `modules/script.js` · `index.html` | 빌드 표시 `window.SiteVersion` · `?v=` |
@@ -30,6 +30,20 @@ description: 여러 에이전트(Claude · Gemini 등)가 C:\git\html main 폴�
 - 크게 고치기 전에는 지금 파일을 저장소 **밖**의 임시 폴더에 복사해 둔다(커밋 안 된 남의 변경은 git에도 사본이 없다).
 - JSON은 고친 뒤 `JSON.parse`로 깨지지 않았는지 확인하고, 원래 줄바꿈(CRLF)을 지킨다.
 - 고친 뒤 `git diff <파일>`로 **자기 변경만** 들어갔는지 확인한다.
+
+### 2-1. 새소식(changelog.json)은 구글 캘린더가 원본이다
+- 홈 달력 · 새소식 목록의 원본은 사용자의 구글 캘린더다(2026-12-18부터).
+  - 「개발」 캘린더: 개발 · 강의 소식 (환경 iseohyun.com · App · Video)
+  - 「이벤트」 캘린더: 비개발 일정 (환경 Event, 홈에서는 로그인한 사람에게만 보임)
+- 일정의 공개 범위가 「공개」인 것만 사이트에 나간다. 「비공개」 · 「기본값」 일정은 나가지 않는다.
+- 새소식을 더하거나 고칠 때는 `changelog.json`이 아니라 **캘린더 일정**을 만들거나 고친다.
+  - 제목 = 프로젝트 이름, 종일 일정(여러 날이면 마지막 날까지), 공개 범위 「공개」, 알림 없음
+  - 설명은 `scripts/calendar-changelog.js` 머리 주석의 형식을 따른다
+    (`분류:` · `환경:` · `경로:` · `요약:` · `이미지: 경로 | 대체 글` …, `---` 아래는 본문). 그림은 저장소에 두고 주소만 적는다.
+  - 캘린더에 접근할 수 없는 에이전트는 넣을 내용을 위 형식으로 정리해 사용자에게 넘긴다.
+- 그 뒤 `npm.cmd run sync:changelog`로 `changelog.json`을 다시 만든다.
+  - sync는 파일 전체를 다시 쓴다. **`changelog.json`에 남의 커밋 안 된 변경이 있으면 돌리지 않고** `npm.cmd run check:changelog`로 차이만 본 뒤 사용자에게 알린다.
+  - 캘린더 비공개 주소는 이 PC의 `scripts/calendar-feeds.local.json`에만 있다(git에 올리지 않음, 비밀번호와 같으므로 출력 · 커밋 · 공유하지 않는다).
 
 ## 3. 커밋
 - 커밋은 사용자가 요청하거나 승인할 때만, 푸시는 명시적으로 요청할 때만 한다(`git_and_release.md`).
