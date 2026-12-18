@@ -3,7 +3,7 @@ title: "Plans Common GUI · 설정"
 status: "설계문서"
 category: "Plans Common GUI"
 ---
-> 판: 다음 판(미정) · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)입니다.
+> 판: v0.1.1 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)입니다.
 > 다루는 것: 현재 화면 설정 판과 설정 페이지, 공통 설정 항목과 기본값, 그리는 규칙, 기기에만 기억
 
 # 설정
