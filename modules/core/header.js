@@ -7,11 +7,12 @@
  *   탭 줄이 제목과 아이콘에 밀려 다 보이지 않으면 가려진 쪽에 스크롤 버튼이 생기고, 탭 줄을 끌어서도 밀 수 있다.
  *   필터와 화면별 설정은 헤더 바로 아래로 펼쳐지는 같은 자리의 패널이며 한 번에 하나만 열린다.
  *   패널의 내용은 각 화면이 setPanels() 로 등록한다. 필터 아이콘은 등록한 화면에서만 보이고,
- *   설정 아이콘은 어느 화면에나 있으며, 맨 아래 줄은 「테마」(밝게 · 어둡게 · 스톤 · 네이비 · 시스템)와 전체 설정으로 가는 「상세」다.
+ *   설정 아이콘은 어느 화면에나 있으며, 맨 아래 줄은 「테마」(밝게 · 어둡게 · 스톤 · 네이비 · 시스템의 테마 아이콘)와 전체 설정으로 가는 「상세」다.
+ *   테마 단추는 넓은 화면에서 아이콘과 이름, 좁은 화면에서 아이콘만 보이고, 바꾼 테마는 토스트로만 알린다.
  *   화면별 동작 단추(재생/정지 등)는 각 화면이 setActions() 로 등록하고 updateAction() 으로 모양을 바꾼다.
  *   패널과 동작 단추는 다른 문서로 옮길 때 라우터(navigation.js)가 비운다.
  * @requires SiteModules.Icons
- * @exports init, setTitle, setTabs, setPanels, togglePanel, closePanel, setFilterActive, setActions, updateAction
+ * @exports init, setTitle, setTabs, setPanels, togglePanel, closePanel, setFilterActive, setActions, updateAction, toast
  */
 
 window.SiteModules = window.SiteModules || {};
@@ -236,15 +237,14 @@ window.SiteModules.Header = (function () {
     const line = document.createElement("div");
     line.className = "controls-line";
     const Settings = window.SiteModules && window.SiteModules.Settings;
+    // 테마 단추는 전체 설정 페이지와 같은 모양(테마 아이콘 + 이름). 바꾼 테마는 토스트로만 알린다
     (Settings ? Settings.THEMES : []).forEach(option => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pill-btn";
+      const btn = Settings.createThemeButton(option);
       btn.dataset.headerTheme = option.value;
-      btn.textContent = option.label;
       btn.addEventListener("click", () => {
         Settings.set("theme", option.value);
         syncThemeButtons();
+        showToast(`테마: ${option.label}`);
       });
       line.appendChild(btn);
     });
@@ -365,6 +365,7 @@ window.SiteModules.Header = (function () {
     return true;
   }
 
+  /** 헤더 오른쪽 아래의 토스트에 한 줄을 띄운다. 사라지기 전에 새 글이 오면 바꿔 쓰고 시간을 다시 잰다 (screen.md 「토스트」) */
   function showToast(message) {
     const toast = el("header-toast");
     if (!toast) return;
@@ -394,6 +395,7 @@ window.SiteModules.Header = (function () {
     closePanel: closePanel,
     setFilterActive: setFilterActive,
     setActions: setActions,
-    updateAction: updateAction
+    updateAction: updateAction,
+    toast: showToast
   };
 })();

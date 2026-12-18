@@ -14,7 +14,7 @@
  *     비활성 탭의 면(--tab-idle)은 테마색의 음영이라 여기서 바꾸지 않는다.
  *   - 화면을 열 때의 첫 적용은 깜빡임을 줄이기 위해 modules/script.js 가 같은 키(와 계산해 둔 색 토큰)를 읽어 먼저 한다.
  * @requires SiteModules.ColorMath
- * @exports get, set, reset, apply, renderPage, THEMES, FONT_SCALES, ACCENT_CANDIDATES
+ * @exports get, set, reset, apply, renderPage, createThemeButton, THEMES, FONT_SCALES, ACCENT_CANDIDATES
  */
 
 window.SiteModules = window.SiteModules || {};
@@ -197,10 +197,7 @@ window.SiteModules.Settings = (function () {
   function createChoiceRow(labelText, key) {
     const { row, controls } = createRow(labelText);
     OPTIONS[key].forEach(option => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pill-btn";
-      btn.textContent = option.label;
+      const btn = key === "theme" ? createThemeButton(option) : createPillButton(option.label);
       btn.dataset.setting = key;
       btn.dataset.value = option.value;
       btn.setAttribute("aria-pressed", String(current[key] === option.value));
@@ -212,11 +209,48 @@ window.SiteModules.Settings = (function () {
       btn.addEventListener("click", () => {
         set(key, option.value);
         markPressed();
-        if (key === "theme") refreshAccentRows();   // 후보색과 견본의 밝기가 테마를 따라 바뀐다
+        if (key === "theme") {
+          refreshAccentRows();   // 후보색과 견본의 밝기가 테마를 따라 바뀐다
+          announceTheme(option);
+        }
       });
       controls.appendChild(btn);
     });
     return row;
+  }
+
+  function createPillButton(text) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pill-btn";
+    btn.textContent = text;
+    return btn;
+  }
+
+  /**
+   * 테마 단추: 테마 아이콘(공유 파일 sh-standard/webapp-common-gui/theme-icon.css)과 이름.
+   * 넓은 화면은 아이콘과 이름, 좁은 화면은 아이콘만 보인다(이름은 읽어 주기와 title로 남는다).
+   * 고른 것은 아이콘의 바깥 고리로 보인다. 헤더 설정 패널의 「테마」 줄도 이 단추를 쓴다.
+   */
+  function createThemeButton(option) {
+    const btn = createPillButton("");
+    btn.classList.add("theme-choice");
+    btn.title = option.label;
+    const icon = document.createElement("span");
+    icon.className = "theme-icon";
+    icon.dataset.themeIcon = option.value;
+    icon.setAttribute("aria-hidden", "true");
+    const name = document.createElement("span");
+    name.className = "theme-name";
+    name.textContent = option.label;
+    btn.append(icon, name);
+    return btn;
+  }
+
+  /** 바꾼 테마는 헤더의 토스트로만 알린다 (screen.md 「테마 아이콘」 · 「토스트」) */
+  function announceTheme(option) {
+    const header = window.SiteModules && window.SiteModules.Header;
+    if (header && typeof header.toast === "function") header.toast(`테마: ${option.label}`);
   }
 
   let accentRowEls = [];
@@ -354,6 +388,7 @@ window.SiteModules.Settings = (function () {
     set: set,
     reset: reset,
     apply: apply,
-    renderPage: renderPage
+    renderPage: renderPage,
+    createThemeButton: createThemeButton
   };
 })();

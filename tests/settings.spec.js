@@ -46,6 +46,52 @@ test.describe('전체 설정', () => {
     await expect(page.locator('#header-drop [data-header-theme="light"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test('테마 단추는 테마 아이콘으로 고르고, 넓은 화면은 이름을 함께 · 좁은 화면은 아이콘만 보이며, 바꾼 테마는 토스트로만 알린다', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/index.html#/engineering/language/C/pointer.html');
+    await expect(page.locator('article h1').first()).toBeVisible();
+    await page.locator('#header-settings-btn').click();
+
+    // 아이콘: 동그라미, 테두리는 지름의 1/8, 밝은 테마는 흰 테두리 · 어두운 테마는 어두운 테두리에 테마색 알맹이
+    const navyIcon = page.locator('#header-drop [data-header-theme="navy"] .theme-icon');
+    const look = await navyIcon.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const core = getComputedStyle(el, '::after');
+      return { w: box.width, h: box.height, radius: getComputedStyle(el).borderRadius, ring: getComputedStyle(el).backgroundColor, core: core.backgroundColor, inset: parseFloat(core.top) };
+    });
+    expect(look.w).toBe(24);
+    expect(look.h).toBe(24);
+    expect(look.radius).toBe('50%');
+    expect(look.inset).toBe(3);
+    expect(look.ring).toBe('rgb(20, 22, 21)');
+    expect(look.core).toBe('rgb(44, 74, 124)');
+    await expect(page.locator('#header-drop [data-header-theme="light"] .theme-icon')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(page.locator('#header-drop .theme-icon')).toHaveCount(5);
+
+    // 넓은 화면: 이름이 보이고, 테마를 바꾸면 토스트 한 줄만 뜬다
+    await expect(page.locator('#header-drop [data-header-theme="navy"] .theme-name')).toBeVisible();
+    await page.locator('#header-drop [data-header-theme="navy"]').click();
+    await expect(page.locator('#header-toast')).toBeVisible();
+    await expect(page.locator('#header-toast')).toHaveText('테마: 네이비');
+    await expect(page.locator('#header-drop [data-header-theme="navy"] .theme-icon')).toHaveCSS('outline-style', 'solid');
+    await expect(page.locator('#header-toast')).toBeHidden({ timeout: 4000 });
+
+    // 좁은 화면: 아이콘(32px)만 보이고, 이름은 읽어 주는 이름 · title로 남는다
+    await page.setViewportSize({ width: 390, height: 800 });
+    await expect(page.locator('#header-drop [data-header-theme="gray"] .theme-icon')).toHaveCSS('width', '32px');
+    const nameBox = await page.locator('#header-drop [data-header-theme="gray"] .theme-name').boundingBox();
+    expect(nameBox.width).toBeLessThanOrEqual(1);
+    await expect(page.getByRole('button', { name: '스톤' })).toHaveAttribute('title', '스톤');
+
+    // 전체 설정 페이지의 테마 줄도 같은 아이콘이고, 바꾸면 토스트로 알린다
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/index.html#/settings.html');
+    await expect(page.locator('.set-card [data-setting="theme"] .theme-icon')).toHaveCount(5);
+    await page.locator('.set-card [data-setting="theme"][data-value="dark"]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-skin', 'dark');
+    await expect(page.locator('#header-toast')).toHaveText('테마: 어둡게');
+  });
+
   test('테마: 고르면 뼈대 색이 바뀌고, 새로 열어도 남아 있으며, 문서 본문도 테마를 따른다', async ({ page }) => {
     await page.goto('/index.html#/settings.html');
     const rail = page.locator('#sidebar-nav');
