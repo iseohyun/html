@@ -3,7 +3,7 @@ title: "Plans Common GUI · 서랍"
 status: "설계문서"
 category: "Plans Common GUI"
 ---
-> 판: v0.1.0 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)입니다.
+> 판: v0.1.3 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)입니다.
 > 다루는 것: 아래에서 올라오는 서랍(peek · 끌어 올리기 · 내려 닫기), 공유 서랍
 
 # 서랍
@@ -35,7 +35,7 @@ category: "Plans Common GUI"
 | 차례 | 내용 |
 | :--- | :--- |
 | 1 | 지금 화면의 주소(한 줄, 넘치면 말줄임) |
-| 2 | 「주소 복사」. 누르면 「복사했습니다」를 잠깐 보인다 |
+| 2 | 「주소 복사」. 누르면 서랍을 닫고 토스트(WebApp [「화면」](#/sh-standard/webapp-common-gui/rules/screen.md) 「토스트」)로 「주소를 복사했습니다」를 알린다 |
 | 3 | 「다른 앱으로 공유」. 폰의 공유 창(Web Share API)을 띄운다. 되지 않는 브라우저에서는 단추를 숨긴다 |
 | 4 | 공유 범위 안내 한 줄(앱이 정함). 예: 「플랜은 로그인한 본인만 열 수 있습니다」 |
 

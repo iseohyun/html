@@ -77,9 +77,12 @@
 .pcg .qs .sw { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
 .pcg .qs .sw i { width: 34px; height: 18px; border-radius: 9px; background: var(--p-accent); }
 .pcg .qs .sw i.off { background: var(--p-line); }
-.pcg .disks { display: grid; grid-template-columns: repeat(6, 40px); gap: 8px 10px; margin: 4px 0 8px; }
-.pcg .disks span { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--p-line); }
-.pcg .disks span.on { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+/* 테마 아이콘: 모양 · 색은 WebApp 공유 파일 theme-icon.css(사이트가 늘 불러옴), 크기만 Plans대로 40px. 고른 것은 글자색 바깥 고리 */
+.pcg .disks { --theme-icon-size: 40px; display: grid; grid-template-columns: repeat(6, 40px); gap: 8px 10px; margin: 4px 0 8px; }
+.pcg .disks .on { outline: 2px solid var(--p-text); outline-offset: 2px; }
+/* 토스트(WebApp 「토스트」): 헤더 오른쪽 끝 바로 아래 6px, 글자색 면에 바탕색 글자 12px 굵게 */
+.pcg .toast { position: absolute; top: 55px; right: 12px; z-index: 2; padding: 4px 10px; border-radius: 8px;
+  background: var(--p-text); color: var(--p-bg); font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; pointer-events: none; }
 .pcg .qs .go { text-align: right; font-size: 13px; color: var(--p-accent); }
 .pcg .blur { position: absolute; inset: 48px 0 0 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); background: rgba(255, 255, 255, .2); }
 .pcg .legend { font-size: 12px; color: var(--p-muted); }
