@@ -184,11 +184,17 @@ test.describe('헤더 탭의 색과 자동 스크롤', () => {
 
     // 방문한 문서의 탭과 방문하지 않은 문서의 탭 색이 같다 (이전 탭을 눌러 방문 기록을 만든 뒤 비교)
     const tabs = page.locator('#header-tabs .app-tab[aria-selected="false"]');
+    const clickedLabel = await tabs.first().textContent();
     await tabs.first().click();
-    await expect(page.locator('#header-tabs .app-tab[aria-selected="true"]')).toHaveCount(1);
-    const colors = await page.locator('#header-tabs .app-tab[aria-selected="false"]').evaluateAll(els =>
-      [...new Set(els.map(el => getComputedStyle(el).color))]);
-    expect(colors).toHaveLength(1);
+    // 누른 탭의 문서로 바뀔 때까지 기다린다 (켜진 탭 수 1은 바뀌기 전 탭 줄에서도 맞아서 기다림이 되지 않는다)
+    await expect(page.locator('#header-tabs .app-tab[aria-selected="true"]')).toHaveText(clickedLabel);
+    // 마우스를 탭 줄 밖(본문)으로 옮긴다: 누른 자리에 두면 제목이 짧아져 밀려온 옆 탭이 호버 색(0.15초 전환)이 된다
+    await page.mouse.move(350, 600);
+    // 호버가 풀리는 전환이 끝나 색이 하나로 모일 때까지 기다린다. 탭 찾기와 색 읽기는 한 번의 evaluate 안에서 한다
+    // (locator.evaluateAll은 둘 사이에 탭 줄이 바뀌면 떨어져 나간 탭의 빈 색 ""만 읽고 그냥 통과한다)
+    await expect.poll(() => page.evaluate(() =>
+      [...new Set([...document.querySelectorAll('#header-tabs .app-tab[aria-selected="false"]')].map(el => getComputedStyle(el).color))]
+    )).toHaveLength(1);
   });
 });
 
