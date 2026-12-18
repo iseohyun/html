@@ -23,9 +23,6 @@
   <!-- 목차 생성 -->
   <script src="/modules/script.js" defer></script>
 
-  <!-- 코드뷰어 -->
-  <script src="/modules/codeview.js"></script>
-
   <!-- 공통스킨 -->
   <style type="text/css">
     @import url("/style.css");
@@ -384,9 +381,7 @@
         <li>String input = JOptionPane.showInputDialog(msg); <samp>// 다이얼로그를 통해서 읽습니다.</samp></li>
       </ol>
     </blockquote>
-    <pre>
-      <code id="input-module"></code>
-    </pre>
+    <pre><code id="input-module" class="language-java" href="https://raw.githubusercontent.com/iseohyun/java-tutorial/master/BasicCode/tools/tools/Input.java" data-strip="package import"></code></pre>
 
     <h2>제어문</h2>
     <h3>제어문<sub>B, C</sub></h3>
@@ -519,9 +514,7 @@ int[][] arr = {
       </ul>
     </blockquote>
     응용:
-    <pre>
-      <code id="enum-code"></code>
-    </pre>
+    <pre><code id="enum-code" class="language-java" href="https://raw.githubusercontent.com/iseohyun/java-tutorial/master/BasicCode/Syntax/e_Enum/C_Numbering.java" data-strip="package comment"></code></pre>
 
     <h1>함수<sub>f_Method</sub></h1>
     <p>
@@ -578,9 +571,7 @@ int myFunc(int value){
     <blockquote>
       java.exe f_Method.H_Main 변수1 변수2 변수3
     </blockquote>
-    <pre>
-      <code id="mainFunc"></code>
-    </pre>
+    <pre><code id="mainFunc" class="language-java" href="https://raw.githubusercontent.com/iseohyun/java-tutorial/master/BasicCode/Syntax/f_Method/H_Main.java" data-strip="package comment"></code></pre>
     <p>
       Main_EUCKR은 cmd에서 실행하기 위해 ANSI(euc-kr)로 저장하였습니다.
     </p>
@@ -666,12 +657,6 @@ try {
   ... <samp> // 이벤트2</samp>
 }</pre>
     </blockquote>
-
-    <script>
-      readSrcCode('https://raw.githubusercontent.com/iseohyun/java-tutorial/master/BasicCode/tools/tools/Input.java', 'input-module', "package import");
-      readSrcCode('https://raw.githubusercontent.com/iseohyun/java-tutorial/master/BasicCode/Syntax/e_Enum/C_Numbering.java', 'enum-code', "package comment");
-      readSrcCode('https://raw.githubusercontent.com/iseohyun/java-tutorial/master/BasicCode/Syntax/f_Method/H_Main.java', 'mainFunc', "package comment");
-    </script>
 
   </article>
 </body>
