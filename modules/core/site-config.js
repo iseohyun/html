@@ -59,8 +59,12 @@ window.SiteModules.Config = window.SiteModules.Config || Object.freeze({
   }),
 
   layout: Object.freeze({
-    // 사이드바가 드로어(삼선 메뉴)로 전환되는 너비. style.css의 @media (max-width: 960px)와 동일해야 한다.
-    // 이 너비 이하에서는 오른쪽 목차 사이드바도 고정하지 않고 겹쳐 뜨는 서랍이 된다(목차 항목을 누르면 닫힌다).
-    mobileBreakpoint: 960
+    // 세 칸 축 (WebApp Common GUI 「화면」 › 세 칸 축): 모바일 600 이하 · 반쪽 601 ~ 1279 · 전체 1280 이상.
+    // mobileBreakpoint 이하: 사이드바가 드로어(삼선 메뉴), style.css의 @media (max-width: 600px)와 같아야 한다.
+    //   이 너비 이하에서는 오른쪽 목차 사이드바도 고정하지 않고 겹쳐 뜨는 서랍이 된다(목차 항목을 누르면 닫힌다).
+    // 반쪽(mobileBreakpoint 초과 · fullBreakpoint 미만): 레일은 늘 보이고, 패널은 본문 위에 덮어 열린다(처음은 닫힘).
+    // fullBreakpoint 이상: 패널이 본문을 민다.
+    mobileBreakpoint: 600,
+    fullBreakpoint: 1280
   })
 });

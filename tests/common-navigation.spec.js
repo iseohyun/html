@@ -18,8 +18,28 @@ test.describe('공통 뼈대: 헤더 · 레일 · 패널', () => {
     await expect.poll(() => header.evaluate(el => Math.round(el.getBoundingClientRect().left))).toBe(0);
   });
 
-  test('넓은 화면: 메뉴 아이콘이 패널을 여닫고 헤더가 그만큼 밀린다', async ({ page }) => {
+  test('전체(1280 이상): 패널이 열린 채 시작하고, 메뉴 아이콘이 패널을 여닫고 헤더가 그만큼 밀린다', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/index.html');
+
+    const panel = page.locator('#sidebar-panel');
+    const header = page.locator('#app-header');
+    await expect(panel).not.toHaveClass(/collapsed/);
+    await expect(page.locator('#panel-title')).toHaveText('사이트맵');
+    await expect.poll(() => header.evaluate(el => Math.round(el.getBoundingClientRect().left))).toBe(300);
+
+    await page.locator('#header-menu-btn').click();
+    await expect(panel).toHaveClass(/collapsed/);
+    await expect.poll(() => header.evaluate(el => Math.round(el.getBoundingClientRect().left))).toBe(60);
+
+    await page.locator('#header-menu-btn').click();
+    await expect(panel).not.toHaveClass(/collapsed/);
+    await page.locator('#panel-close-btn').click();
+    await expect(panel).toHaveClass(/collapsed/);
+  });
+
+  test('반쪽(601 ~ 1279): 패널은 닫힌 채 시작하고, 열면 본문을 밀지 않고 덮으며, 밖을 누르거나 Esc로 닫힌다', async ({ page }) => {
+    await page.setViewportSize({ width: 960, height: 800 });
     await page.goto('/index.html');
 
     const panel = page.locator('#sidebar-panel');
@@ -29,10 +49,21 @@ test.describe('공통 뼈대: 헤더 · 레일 · 패널', () => {
 
     await page.locator('#header-menu-btn').click();
     await expect(panel).not.toHaveClass(/collapsed/);
-    await expect(page.locator('#panel-title')).toHaveText('사이트맵');
-    await expect.poll(() => header.evaluate(el => Math.round(el.getBoundingClientRect().left))).toBe(300);
+    // 덮는 패널: 헤더(본문)는 레일 폭만큼만 밀린 그대로
+    await expect.poll(() => header.evaluate(el => Math.round(el.getBoundingClientRect().left))).toBe(60);
 
-    await page.locator('#panel-close-btn').click();
+    await page.mouse.click(800, 500);
+    await expect(panel).toHaveClass(/collapsed/);
+
+    await page.locator('#header-menu-btn').click();
+    await expect(panel).not.toHaveClass(/collapsed/);
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveClass(/collapsed/);
+
+    // 메뉴 아이콘으로 닫기도 된다
+    await page.locator('#header-menu-btn').click();
+    await expect(panel).not.toHaveClass(/collapsed/);
+    await page.locator('#header-menu-btn').click();
     await expect(panel).toHaveClass(/collapsed/);
   });
 

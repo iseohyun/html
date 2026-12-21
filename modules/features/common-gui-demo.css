@@ -198,7 +198,7 @@ body:has(.cg-doc) #app-main > article {
 }
 
 /* 견본의 줄 묶음 카드는 사이트의 .set-card 를 그대로 쓴다. 이름 칸만 견본의 폭으로 좁힌다.
-   960px 이하에서 상자(테두리 · 바탕 · 안쪽 여백 · 둥근 모서리)를 걷고 위아래 선만 남기는 것도 사이트 규칙을 그대로 따른다 */
+   600px 이하에서 상자(테두리 · 바탕 · 안쪽 여백 · 둥근 모서리)를 걷고 위아래 선만 남기는 것도 사이트 규칙을 그대로 따른다 */
 .cg-doc .set-card {
   margin: 0;
 }
@@ -356,9 +356,9 @@ body:has(.cg-doc) #app-main > article {
 .cg .todo b { display: block; }
 .cg .todo span { color: var(--muted); font-size: calc(0.9 * var(--cg-rem)); }
 
-/* 좁은 화면(960px 이하): 본문 안에 상자를 겹치지 않는다 (「화면」의 「본문 안에 상자를 겹치지 않기」).
+/* 좁은 화면(600px 이하): 본문 안에 상자를 겹치지 않는다 (「화면」의 「본문 안에 상자를 겹치지 않기」).
    견본의 글 상자(.port-note · .note)는 바탕 · 양옆 테두리 · 양옆 안쪽 여백 · 둥근 모서리를 걷고 위아래 선만 남긴다 */
-@media screen and (max-width: 960px) {
+@media screen and (max-width: 600px) {
   .cg .port-note,
   .cg .note {
     padding-left: 0;

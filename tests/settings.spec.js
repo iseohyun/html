@@ -152,6 +152,9 @@ test.describe('단축키', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/index.html');
     await expect(page.locator('.update-calendar-table')).toBeVisible();
+    // 전체 칸(1280 이상)은 패널이 열린 채 시작한다(세 칸 축). 단축키 시험은 닫힌 패널에서 시작한다
+    await page.locator('#panel-close-btn').click();
+    await expect(page.locator('#sidebar-panel')).toHaveClass(/collapsed/);
   });
 
   test('기본 단축키: M 은 패널, F 는 필터, 쉼표는 설정, ] 는 다음 탭', async ({ page }) => {

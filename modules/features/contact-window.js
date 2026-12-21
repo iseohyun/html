@@ -5,7 +5,7 @@
  *   - 넓은 화면: 문의 창 오른쪽에 붙고 아래 끝을 문의 창과 맞춘다.
  *     오른쪽 위 모서리를 끌어 크기를 바꾸고, 머리의 단추로 「크게 보기 / 원래대로」를 바꾼다.
  *     마지막 크기는 이 브라우저에 기억한다(창마다 따로).
- *   - 좁은 화면(960px 이하): 화면 가장자리에 맞춰 크게 뜬다. 모서리 끌기와 크게 보기는 없다.
+ *   - 좁은 화면(600px 이하): 화면 가장자리에 맞춰 크게 뜬다. 모서리 끌기와 크게 보기는 없다.
  * @requires SiteModules.Icons
  * @exports create
  */
@@ -20,7 +20,7 @@ window.SiteModules.ContactWindow = (function () {
   const MARGIN = 12;
 
   function isNarrow() {
-    return window.matchMedia("(max-width: 960px)").matches;
+    return window.matchMedia("(max-width: 600px)").matches;
   }
 
   function loadSizes() {

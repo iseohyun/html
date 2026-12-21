@@ -34,7 +34,10 @@ const base = baseAt >= 0 ? args[baseAt + 1].replace(/\/?$/, '/') : null;
 const appDir = path.resolve(args.find((a, i) => !a.startsWith('--') && (baseAt < 0 || i !== baseAt + 1)) || '.');
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', 'coverage', 'test-results', 'playwright-report', '.next', '.vite', '.claude']);
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', 'coverage', 'test-results', 'playwright-report', '.next', '.vite', '.claude',
+  // 표준을 담은 저장소(html)에서 돌릴 때: 검사 도구 자신과 그 시험 견본은 일부러 틀린 예를 담고 있으므로 보지 않는다
+  'check-app-fixture']);
+const SKIP_FILES = new Set(['check-app.mjs']);
 const TEXT_EXT = new Set(['.html', '.htm', '.css', '.scss', '.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.vue', '.svelte', '.svg', '.json']);
 
 async function readStd(rel) {
@@ -56,14 +59,14 @@ function listFiles(dir) {
     const top = execFileSync('git', ['-C', dir, 'rev-parse', '--show-toplevel'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
     if (path.resolve(top).toLowerCase() !== path.resolve(dir).toLowerCase()) throw new Error('not top');
     const out = execFileSync('git', ['-C', dir, 'ls-files', '-co', '--exclude-standard', '-z'], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] });
-    return out.split('\0').filter(Boolean).filter(f => !f.split('/').some(p => SKIP_DIRS.has(p)));
+    return out.split('\0').filter(Boolean).filter(f => !f.split('/').some(p => SKIP_DIRS.has(p)) && !SKIP_FILES.has(f.split('/').pop()));
   } catch {
     const found = [];
     (function walk(rel) {
       for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
         if (SKIP_DIRS.has(e.name)) continue;
         const r = rel ? rel + '/' + e.name : e.name;
-        if (e.isDirectory()) walk(r); else found.push(r);
+        if (e.isDirectory()) walk(r); else if (!SKIP_FILES.has(e.name)) found.push(r);
       }
     })('');
     return found;

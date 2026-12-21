@@ -162,7 +162,7 @@ window.SiteModules.Contact = (function () {
     const status = popover.querySelector("#contact-auth-status");
     const isSignedIn = Auth.isSignedIn();
 
-    button.innerHTML = `${icon(isSignedIn ? "log-out" : "log-in")}<span class="contact-login-label">${isSignedIn ? "로그아웃" : "로그인"}</span>`;
+    button.innerHTML = `${icon(isSignedIn ? "log-out" : "user")}<span class="contact-login-label">${isSignedIn ? "로그아웃" : "로그인"}</span>`;
     const profile = isSignedIn && Auth.currentProfile ? Auth.currentProfile() : null;
     if (profile) {
       // 이름(별명 → 메일 주소)과 로그인한 곳의 아이콘을 오른쪽에
@@ -242,7 +242,7 @@ window.SiteModules.Contact = (function () {
 
   function placeProviders() {
     const panel = popover.querySelector("#contact-login-providers");
-    if (panel.hidden || window.matchMedia("(max-width: 960px)").matches) {
+    if (panel.hidden || window.matchMedia("(max-width: 600px)").matches) {
       panel.style.top = panel.style.left = "";
       return;
     }

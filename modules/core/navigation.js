@@ -30,8 +30,19 @@ window.SiteModules.registerPageCleanup = function (cleanupFn) {
 
 window.SiteModules.Navigation = (function () {
   let baseUl;
-  // 모바일(드로어) 레이아웃 전환 기준 너비. style.css의 @media (max-width: 960px)와 동일해야 한다.
+  // 세 칸 축: 모바일(드로어) 기준 너비는 style.css의 @media (max-width: 600px)와 같아야 한다.
+  // 반쪽(모바일 초과 · 전체 미만)에서는 패널이 본문을 밀지 않고 위에 덮어 열린다.
   const MOBILE_BREAKPOINT = window.SiteModules.Config.layout.mobileBreakpoint;
+  const FULL_BREAKPOINT = window.SiteModules.Config.layout.fullBreakpoint;
+  function screenAxis() {
+    const w = window.innerWidth;
+    return w <= MOBILE_BREAKPOINT ? "mobile" : w < FULL_BREAKPOINT ? "half" : "full";
+  }
+  // 패널이 열렸을 때 본문을 미는 폭: 모바일은 0, 반쪽은 레일만(패널은 덮음), 전체는 레일 + 패널
+  function openSidebarWidth() {
+    const axis = screenAxis();
+    return axis === "mobile" ? "0px" : axis === "half" ? RAIL_WIDTH : RAIL_AND_PANEL_WIDTH;
+  }
   // 본문을 밀어내는 사이드바 폭 (--sidebar-width 에 넣는 값)
   const RAIL_WIDTH = "var(--rail-w)";
   const RAIL_AND_PANEL_WIDTH = "calc(var(--rail-w) + var(--panel-w))";
@@ -518,8 +529,9 @@ window.SiteModules.Navigation = (function () {
       sidebarPanel.querySelector("#panel-foot").textContent = window.SiteVersion ? `빌드 ${window.SiteVersion}` : "";
       sidebarContainer.appendChild(sidebarPanel);
 
+      // 처음 상태: 전체는 패널을 열어 두고, 반쪽은 닫아 둔다(덮는 패널)
       if (window.innerWidth > MOBILE_BREAKPOINT) {
-        setPanelCollapsed(true);
+        setPanelCollapsed(screenAxis() === "half");
       } else {
         setPanelCollapsed(false);
         document.documentElement.style.setProperty('--sidebar-width', '0px');
@@ -706,6 +718,12 @@ window.SiteModules.Navigation = (function () {
     // 사이트맵에서 묶음을 열어 개론으로 온 경우에는 서랍을 닫지 않는다 (하위 목록을 이어서 고를 수 있게)
     const keepDrawerOpen = keepDrawerOpenOnce;
     keepDrawerOpenOnce = false;
+
+    // 반쪽에서는 덮어 열린 패널을 화면을 고르면 닫는다
+    if (screenAxis() === "half" && !keepDrawerOpen) {
+      const panel = document.getElementById("sidebar-panel");
+      if (panel && !panel.classList.contains("collapsed")) setPanelCollapsed(true);
+    }
 
     if (isMobile && !keepDrawerOpen) {
       const container = document.getElementById("sidebar-container");
@@ -1606,7 +1624,7 @@ window.SiteModules.Navigation = (function () {
       getRailTabs().forEach(tabEl => tabEl.classList.remove("active"));
     } else {
       panel.classList.remove("collapsed");
-      document.documentElement.style.setProperty('--sidebar-width', isMobile ? '0px' : RAIL_AND_PANEL_WIDTH);
+      document.documentElement.style.setProperty('--sidebar-width', openSidebarWidth());
 
       // 패널이 펼쳐질 때, 만약 활성화된 탭이 없다면 기본적으로 nav-sitemap을 활성화합니다.
       const activeExists = getRailTabs().some(tabEl => tabEl.classList.contains("active"));
@@ -1697,25 +1715,40 @@ window.SiteModules.Navigation = (function () {
       });
     }
 
+    // 반쪽에서는 패널 밖(본문 · 헤더)을 누르면 덮어 열린 패널을 닫는다
+    document.addEventListener("pointerdown", (e) => {
+      if (screenAxis() !== "half" || !sidebarContainer || sidebarContainer.contains(e.target)) return;
+      if (e.target.closest && e.target.closest("#header-menu-btn, dialog, .modal, [role='dialog']")) return;
+      const panel = document.getElementById("sidebar-panel");
+      if (panel && !panel.classList.contains("collapsed")) setPanelCollapsed(true);
+    });
+
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && window.innerWidth <= MOBILE_BREAKPOINT && sidebarContainer && sidebarContainer.classList.contains("active")) {
+      if (e.key !== "Escape") return;
+      if (window.innerWidth <= MOBILE_BREAKPOINT && sidebarContainer && sidebarContainer.classList.contains("active")) {
         setMobileDrawerState(false);
+      } else if (screenAxis() === "half") {
+        const panel = document.getElementById("sidebar-panel");
+        if (panel && !panel.classList.contains("collapsed")) setPanelCollapsed(true);
       }
     });
 
-    let lastIsMobile = window.innerWidth <= MOBILE_BREAKPOINT;
+    // 칸이 바뀌면: 서랍은 닫고, 반쪽으로 오면 덮는 패널을 닫고, 본문을 미는 폭을 그 칸에 맞춘다
+    let lastAxis = screenAxis();
     window.addEventListener("resize", () => {
-      const nowIsMobile = window.innerWidth <= MOBILE_BREAKPOINT;
-      if (nowIsMobile !== lastIsMobile) {
-        lastIsMobile = nowIsMobile;
-        const panel = document.getElementById("sidebar-panel");
-        setMobileDrawerState(false);
-        if (nowIsMobile) {
-          document.documentElement.style.setProperty('--sidebar-width', '0px');
-        } else {
-          const isCollapsed = panel ? panel.classList.contains("collapsed") : true;
-          document.documentElement.style.setProperty('--sidebar-width', isCollapsed ? RAIL_WIDTH : RAIL_AND_PANEL_WIDTH);
-        }
+      const axis = screenAxis();
+      if (axis === lastAxis) return;
+      lastAxis = axis;
+      const panel = document.getElementById("sidebar-panel");
+      setMobileDrawerState(false);
+      if (axis === "mobile") {
+        document.documentElement.style.setProperty('--sidebar-width', '0px');
+      } else if (axis === "half") {
+        if (panel && !panel.classList.contains("collapsed")) setPanelCollapsed(true);
+        else document.documentElement.style.setProperty('--sidebar-width', RAIL_WIDTH);
+      } else {
+        const isCollapsed = panel ? panel.classList.contains("collapsed") : true;
+        document.documentElement.style.setProperty('--sidebar-width', isCollapsed ? RAIL_WIDTH : RAIL_AND_PANEL_WIDTH);
       }
     });
 

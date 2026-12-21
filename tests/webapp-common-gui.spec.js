@@ -467,7 +467,7 @@ test.describe('WebApp Common GUI: 견본 동작', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     const errors = collectErrors(page);
     await openDoc(page, 'screen.html');
-    await expect(page.locator('#iconGrid .icon-tile')).toHaveCount(34);
+    await expect(page.locator('#iconGrid .icon-tile')).toHaveCount(33);
     // 아이콘 그림이 실제로 아이콘 모음에 있다 (빈 <use> 가 없다)
     const missing = await page.locator('#iconGrid use').evaluateAll(uses => uses.map(use => use.getAttribute('href')).filter(href => !document.querySelector(href)));
     expect(missing).toEqual([]);

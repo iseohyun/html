@@ -1,13 +1,13 @@
 /**
  * @file tests/narrow-screen-boxes.spec.js
- * @description 좁은 화면(960px 이하)에서는 본문 안에 상자를 겹치지 않는다 (WebApp Common GUI 「본문 안에 상자를 겹치지 않기」).
+ * @description 좁은 화면(600px 이하)에서는 본문 안에 상자를 겹치지 않는다 (WebApp Common GUI 「본문 안에 상자를 겹치지 않기」).
  *   - 전체 설정 · 단축키 페이지의 줄 묶음(.set-card): 테두리 · 바탕 · 양옆 안쪽 여백 · 둥근 모서리를 걷고 본문 폭을 다 쓴다.
  *     문서 맨 앞에 있어 윗선은 제목 밑줄에 맡기고 아랫선만 남는다
  *   - 견본(구조 탭)의 줄 묶음도 같은 규칙을 따르고, 앞에 글이 있으므로 위아래 선이 모두 남는다
  *   - 사이트 본문의 상자(지도 노트 · 회색 상자 · 요약 점선 상자 · 마크다운 인용 · 자동 개론 카드 · 항목 카드 ·
  *     프로젝트 탭 묶음 · 강의 첨부 · 초등 수학 예제 · 견본 글 상자)도 같은 규칙으로 걷고, 표 · 문단은 양옆 바깥 여백을 뺀다
  *   - 코드 상자는 상자를 두고 바깥 여백 · 줄 번호 표의 테두리만 걷는다. 명령 창 · 경고 상자는 그대로
- *   - 넓은 화면(961px 이상)에서는 지금처럼 상자로 보인다. 어두운 테마에서도 바탕이 남지 않는다
+ *   - 넓은 화면(601px 이상)에서는 지금처럼 상자로 보인다. 어두운 테마에서도 바탕이 남지 않는다
  */
 const { test, expect } = require('@playwright/test');
 
@@ -36,7 +36,7 @@ test.describe('좁은 화면: 본문 안에 상자를 겹치지 않기', () => {
     { hash: '#/settings.html', name: '전체 설정' },
     { hash: '#/settings-keys.html', name: '단축키' }
   ]) {
-    test(`${doc.name}: 960px 이하에서는 줄 묶음의 상자를 걷고 아랫선만 남기며, 961px 이상에서는 카드로 보인다`, async ({ page }) => {
+    test(`${doc.name}: 600px 이하에서는 줄 묶음의 상자를 걷고 아랫선만 남기며, 601px 이상에서는 카드로 보인다`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto('/index.html' + doc.hash);
       await expect(page.locator('.set-card')).toBeVisible();
@@ -44,10 +44,10 @@ test.describe('좁은 화면: 본문 안에 상자를 겹치지 않기', () => {
       const narrow = await cardBox(page, '.set-card');
       expect(narrow).toEqual({ border: '0px 0px 1px 0px', padSides: '0px 0px', radius: '0px', bg: TRANSPARENT, gapLeft: 0, gapRight: 0 });
 
-      await page.setViewportSize({ width: 960, height: 844 });
+      await page.setViewportSize({ width: 600, height: 844 });
       expect((await cardBox(page, '.set-card')).border).toBe('0px 0px 1px 0px');
 
-      await page.setViewportSize({ width: 961, height: 844 });
+      await page.setViewportSize({ width: 601, height: 844 });
       const wide = await cardBox(page, '.set-card');
       expect(wide.border).toBe('1px 1px 1px 1px');
       expect(wide.padSides).toBe('16px 16px');
@@ -92,7 +92,7 @@ const C_POINTER = '#/engineering/language/C/pointer.html';
 const CG_READY = '.cg-doc[data-cg-ready="1"]';
 
 // narrow: 390px 에서의 모양, wide: 1280px 에서의 모양. same: 두 폭에서 모양이 같아야 하는 상자(그대로 두는 것)이고,
-// 값은 스타일이 붙었는지 알아보는 표시. edge: 960px 은 좁은 화면, 961px 은 넓은 화면으로 보는지도 확인
+// 값은 스타일이 붙었는지 알아보는 표시. edge: 600px 은 좁은 화면, 601px 은 넓은 화면으로 보는지도 확인
 const BOXES = [
   { name: '지도 노트', hash: '#/math/elementary/5-2.html', sel: 'details.teacher-note', edge: true,
     narrow: { border: '1px 0px 1px 0px', padSides: '0px 0px', radius: '0px', clear: true },
@@ -178,9 +178,9 @@ test.describe('좁은 화면: 사이트 본문의 상자', () => {
       }
 
       if (box.edge) {
-        await page.setViewportSize({ width: 960, height: 844 });
+        await page.setViewportSize({ width: 600, height: 844 });
         await expect.poll(() => boxOf(page, box.sel)).toMatchObject(box.narrow);
-        await page.setViewportSize({ width: 961, height: 844 });
+        await page.setViewportSize({ width: 601, height: 844 });
         await expect.poll(() => boxOf(page, box.sel)).toMatchObject(box.wide);
       }
 

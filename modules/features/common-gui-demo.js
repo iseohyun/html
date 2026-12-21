@@ -1381,7 +1381,7 @@ window.SiteModules = window.SiteModules || {};
   /* ---------- 화면 탭: 공통 아이콘 표와 전환 속도 비교 ---------- */
   // [묶음 이름, [[견본 아이콘 이름, 기능, Lucide 이름], ...]]
   const ICON_SETS = [
-    ["화면 틀", [["menu", "메뉴", "menu"], ["list", "목차", "list"], ["filter", "필터", "filter"], ["share", "공유", "share-2"], ["gear", "설정", "settings"], ["info", "정보", "info"], ["login", "로그인", "log-in"], ["user", "계정", "user"]]],
+    ["화면 틀", [["menu", "메뉴", "menu"], ["list", "목차", "list"], ["filter", "필터", "filter"], ["share", "공유", "share-2"], ["gear", "설정", "settings"], ["info", "정보", "info"], ["user", "로그인 · 계정", "user"]]],
     ["보기 방식", [["cal", "달력", "calendar"], ["table", "표", "table"], ["grid", "카드", "layout-grid"], ["map", "지도", "map"], ["layers", "행정구역", "layers"], ["pin", "위치", "map-pin"], ["frame", "전체 화면", "maximize"]]],
     ["이동과 동작", [["back", "뒤로 가기", "arrow-left"], ["arrow", "앞으로 가기", "arrow-right"], ["chevl", "왼쪽으로 밀기", "chevron-left"], ["chevr", "오른쪽으로 밀기", "chevron-right"], ["search", "검색", "search"], ["x", "닫기 · 지우기", "x"], ["reset", "되돌리기", "rotate-ccw"], ["copy", "클립보드에 복사", "copy"], ["tack", "고정하기", "pin"], ["chev", "펼치기", "chevron-down"], ["check", "선택됨", "check"]]],
     ["정렬", [["sort", "정렬 가능", "arrow-up-down"], ["up", "오름차순", "arrow-up"], ["down", "내림차순", "arrow-down"]]],
