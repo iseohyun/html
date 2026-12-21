@@ -406,7 +406,7 @@ async function copyUrl(url) {
 ```
 
 - 순서: 공유 서랍 → 안 되면 주소 복사 → 복사도 안 되면 주소 표시
-  - 퀴즈 앱 공통 규칙(QuizApp Common GUI)도 이 순서
+  - 퀴즈 앱 공통 규칙(QuizQuiz 계열)도 이 순서
   - `iseohyun.com` 헤더의 공유 버튼은 지금 주소 복사만 사용
 - 지원 범위
 

@@ -1,7 +1,7 @@
 ---
-title: "QuizApp Common GUI · 알림함"
+title: "QuizQuiz 계열 · 알림함"
 status: "설계문서"
-category: "QuizApp Common GUI"
+category: "QuizQuiz 계열"
 ---
 > 판: v0.2.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 받은 복습 알림을 모아 두는 알림함, 읽지 않은 수 배지, 설정 톱니의 new 점
@@ -36,7 +36,7 @@ category: "QuizApp Common GUI"
 | 요소 | 내용 |
 | :--- | :--- |
 | 제목 | 「🔔 알림함」 |
-| 맨 위 | 「홈 화면에 앱 설치」 줄(아래). 그다음 알림 목록. 다른 퀴즈 앱으로 가는 「QuizQuiz 자매품」 링크는 알림함이 아니라 [도움말 맨 위](#/sh-standard/quizapp-common-gui/rules/screens.md)에 둡니다. |
+| 맨 위 | 「홈 화면에 앱 설치」 줄(아래). 그다음 알림 목록. 다른 퀴즈 앱으로 가는 「QuizQuiz 자매품」 링크는 알림함이 아니라 [도움말 맨 위](#/sh-standard/webapp-common-gui/series/quizquiz/rules/screens.md)에 둡니다. |
 | 항목 | 제목, 본문, 받은 때(오늘이면 「오늘 HH:MM」, 아니면 「M/D HH:MM」) |
 | 빈 목록 | 「받은 알림이 없어요. 학습을 마치면 복습할 때를 알려 드려요.」 |
 | 지금 복습하기 | 문제를 풀고 있지 않을 때 학습 모드를 바로 시작합니다. |

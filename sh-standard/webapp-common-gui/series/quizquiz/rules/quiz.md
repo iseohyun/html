@@ -1,7 +1,7 @@
 ---
-title: "QuizApp Common GUI · 문제 화면"
+title: "QuizQuiz 계열 · 문제 화면"
 status: "설계문서"
-category: "QuizApp Common GUI"
+category: "QuizQuiz 계열"
 ---
 > 판: v0.2.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 간격 반복 엔진(단계, 복습 때, 출제 풀, 채점), 같은 발음·같은 이름 보기 막기, 문제 화면의 요소와 단축키
@@ -95,7 +95,7 @@ category: "QuizApp Common GUI"
 | 동작 줄이기 | `prefers-reduced-motion`이면 움직이지 않고 나타났다 흐려지기만 합니다(`comboFade`). |
 | 모드 | **학습 모드에서만.** 기록 모드(20문제·30초)와 관전 모드에는 없습니다. |
 
-- 같은 연속 정답을 판을 넘어 이어 세어 학습현황의 「최대 콤보」 기록으로 남깁니다([「설정·순위·학습현황」](#/sh-standard/quizapp-common-gui/rules/screens.md) 「콤보 기록」).
+- 같은 연속 정답을 판을 넘어 이어 세어 학습현황의 「최대 콤보」 기록으로 남깁니다([「설정·순위·학습현황」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/screens.md) 「콤보 기록」).
 - 효과는 장식이라 `aria-hidden="true"`입니다. 화면 읽기 프로그램에 읽히지 않습니다.
 - CSS는 `.combo-fx`, `.combo-big`, `.combo-count`, `.combo-word`, `.combo-spark`와 두 키프레임입니다. 두 앱에 같은 파일과 같은 CSS가 있습니다.
 
@@ -108,7 +108,7 @@ category: "QuizApp Common GUI"
 | 오답 표시 | 설정에서 고릅니다: 정답 표시와 소리 / 정답 표시만 / 무시(바로 다음 문제). 정답 보기를 약 1초 초록으로 보입니다. |
 | 최근 5문제 | 맞힘·틀림을 작은 막대로 |
 | 풀 배지 | 풀의 항목마다 단계 색 배지. 이번 판에 승급하면 굵은 초록 테두리, 승급 자격이 있으면 얇은 초록, 새 항목은 점선 |
-| 💡 힌트 | 학습 모드에서만. 누르면 시간이 멈추고 힌트 목록이 열립니다([「힌트」](#/sh-standard/quizapp-common-gui/rules/hints.md)). |
+| 💡 힌트 | 학습 모드에서만. 누르면 시간이 멈추고 힌트 목록이 열립니다([「힌트」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/hints.md)). |
 | 일시정지·중단 | 헤더 가운데. 중단은 확인을 묻습니다. |
 
 ## 단축키

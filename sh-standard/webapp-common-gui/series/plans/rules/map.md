@@ -1,9 +1,9 @@
 ---
-title: "Plans Common GUI · 지도"
+title: "Plans 계열 · 지도"
 status: "설계문서"
-category: "Plans Common GUI"
+category: "Plans 계열"
 ---
-> 판: v0.1.2 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)입니다.
+> 판: v0.1.2 · 견본은 [「화면」 견본](#/sh-standard/webapp-common-gui/series/plans/screen.html)입니다.
 > 다루는 것: 리모컨과 지도 고정, 행정경계 지도, 기간 줄과 ◀ ▶ 차례, 지도 앱으로 열기
 
 # 지도

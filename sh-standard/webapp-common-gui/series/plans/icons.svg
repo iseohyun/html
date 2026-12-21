@@ -1,4 +1,4 @@
-<!-- Plans Common GUI 더한 아이콘 · v0.1.2
+<!-- Plans 계열 더한 아이콘 · v0.1.2
      WebApp Common GUI 공통 아이콘(../webapp-common-gui/icons.svg)에 더해 쓴다. 앱의 icons.svg 에 두 파일의 symbol 을 함께 넣는다.
      쓰는 법과 .ico 스타일은 WebApp 공통 아이콘과 같다. 어떤 기능에 쓰는지는 rules/icons.md -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">

@@ -1,7 +1,7 @@
 ---
-title: "QuizApp Common GUI · 힌트"
+title: "QuizQuiz 계열 · 힌트"
 status: "설계문서"
-category: "QuizApp Common GUI"
+category: "QuizQuiz 계열"
 ---
 > 판: v0.2.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 기본 힌트, 사용자 힌트(항목마다 1개), 따봉, 힌트 따봉 순위, 힌트를 여는 곳, 저장 구조와 규칙

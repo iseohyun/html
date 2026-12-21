@@ -1,14 +1,14 @@
 ---
-title: "Plans Common GUI · 타임라인"
+title: "Plans 계열 · 타임라인"
 status: "설계문서"
-category: "Plans Common GUI"
+category: "Plans 계열"
 ---
-> 판: v0.1.0 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)입니다.
+> 판: v0.1.0 · 견본은 [「화면」 견본](#/sh-standard/webapp-common-gui/series/plans/screen.html)입니다.
 > 다루는 것: 날짜 줄 · 항목 줄 · 사이 메모 줄의 모양, 갈래(원호로 건너가기 · 세로 구간 이름), 지금 줄 강조, 지난 줄 흐리게, 서랍에 보이는 칸의 차례
 
 # 타임라인
 
-항목 화면의 맨 위에서 날짜 차례로 줄을 늘어놓습니다. 이 묶음은 **줄과 갈래의 모양**만 정합니다. 구간을 어떤 기준(거리 · 사람이 적은 지역명)으로 나누는지, 교통편 · 숙박 같은 앱만의 줄은 앱이 정합니다(plans의 규칙은 plans `docs/design-spec.md`).
+항목 화면의 맨 위에서 날짜 차례로 줄을 늘어놓습니다. 이 계열은 **줄과 갈래의 모양**만 정합니다. 구간을 어떤 기준(거리 · 사람이 적은 지역명)으로 나누는지, 교통편 · 숙박 같은 앱만의 줄은 앱이 정합니다(plans의 규칙은 plans `docs/design-spec.md`).
 
 ## 줄의 모양
 
@@ -54,7 +54,7 @@ category: "Plans Common GUI"
 ## 고르기와 강조
 
 - 줄을 누르면 고릅니다. 고른 줄은 진하게, 나머지는 기본(흐리게 하지 않음).
-- 줄을 고르면 지도도 그 점을 강조합니다([「지도」](#/sh-standard/plans-common-gui/rules/map.md) 「강조」). 지도에서 점을 고르면 타임라인의 그 줄도 함께 골라집니다.
+- 줄을 고르면 지도도 그 점을 강조합니다([「지도」](#/sh-standard/webapp-common-gui/series/plans/rules/map.md) 「강조」). 지도에서 점을 고르면 타임라인의 그 줄도 함께 골라집니다.
 
 ## 서랍에 보이는 칸
 

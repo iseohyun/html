@@ -1,9 +1,9 @@
 ---
-title: "Plans Common GUI · 읽기 · 편집 모드"
+title: "Plans 계열 · 읽기 · 편집 모드"
 status: "설계문서"
-category: "Plans Common GUI"
+category: "Plans 계열"
 ---
-> 판: v0.1.0 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)입니다.
+> 판: v0.1.0 · 견본은 [「화면」 견본](#/sh-standard/webapp-common-gui/series/plans/screen.html)입니다.
 > 다루는 것: 읽기 모드와 편집 모드, 고른 줄의 연필 메뉴, 줄 아래 상자, 지우기 확인
 
 # 읽기 · 편집 모드

@@ -1,7 +1,7 @@
 ---
-title: "Plans Common GUI · 설치와 기기 사본"
+title: "Plans 계열 · 설치와 기기 사본"
 status: "설계문서"
-category: "Plans Common GUI"
+category: "Plans 계열"
 ---
 > 판: v0.1.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 레일의 앱 설치 단추, 받은 자료를 기기에 남겨 신호 없이 보기, 로그아웃 · 계정 바뀜 때 지우기

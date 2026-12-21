@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+/**
+ * Common GUI 적합성 검사 · v0.7.0
+ *
+ *   node check-app.mjs <앱 폴더>                 이 파일 옆의 manifest.json(표준 저장소 사본)과 견준다
+ *   node check-app.mjs <앱 폴더> --base <주소>   공개본과 견준다. 예: --base https://iseohyun.com/sh-standard/webapp-common-gui/
+ *   --json                                       결과를 JSON으로
+ *
+ * 앱 CI에서는 이 파일을 받아 돌린다(바깥 패키지 없음, Node 18 이상).
+ *   curl -fsSLO https://iseohyun.com/sh-standard/webapp-common-gui/check-app.mjs
+ *   node check-app.mjs . --base https://iseohyun.com/sh-standard/webapp-common-gui/
+ *
+ * 보는 것(뜻은 rules/screen.md 「적합성 검사」)
+ *   shared-files   공유 파일 사본이 표준과 같은지(hash), 받아야 할 파일이 있는지
+ *   icons          앱의 아이콘 그림(symbol)이 같은 id의 표준 그림과 같은지
+ *   rail-icon-only 레일 단추에 이름 글자를 다는 코드
+ *   icon-roles     로그인을 i-login(log-in), 설정을 i-sliders(sliders)로 그리는 코드
+ *   screen-axis    옛 960px 경계(세 칸 축은 600 · 1280px)
+ *   series         옛 계열 기록 파일(mobile- · plans- · quizapp-common-gui.md)
+ *
+ * 수준: 앱 기록(.agents/rules/common-gui.md)에서 그 항목이 「적용」이면 오류(✗), 정하지 않았거나 「보류」면
+ * 주의(!), 「적용 안 함」·「해당 없음」이면 보지 않는다. 오류가 하나라도 있으면 exit 1.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const args = process.argv.slice(2);
+const asJson = args.includes('--json');
+const baseAt = args.indexOf('--base');
+const base = baseAt >= 0 ? args[baseAt + 1].replace(/\/?$/, '/') : null;
+const appDir = path.resolve(args.find((a, i) => !a.startsWith('--') && (baseAt < 0 || i !== baseAt + 1)) || '.');
+const here = path.dirname(fileURLToPath(import.meta.url));
+
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', 'coverage', 'test-results', 'playwright-report', '.next', '.vite', '.claude']);
+const TEXT_EXT = new Set(['.html', '.htm', '.css', '.scss', '.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.vue', '.svelte', '.svg', '.json']);
+
+async function readStd(rel) {
+  if (base) {
+    const res = await fetch(new URL(rel, base));
+    if (!res.ok) throw new Error(`표준 파일을 받지 못함: ${rel} (${res.status})`);
+    return await res.text();
+  }
+  return fs.readFileSync(path.join(here, rel), 'utf8');
+}
+const lf = s => s.replace(/\r\n/g, '\n');
+const hashOf = s => crypto.createHash('sha256').update(lf(s), 'utf8').digest('hex').slice(0, 16);
+const verOf = s => (lf(s).slice(0, 300).match(/·\s*(v\d+\.\d+\.\d+)/) || lf(s).match(/"version":\s*"(v[\d.]+)"/) || [])[1] || null;
+const cmpVer = (a, b) => { const x = a.slice(1).split('.').map(Number), y = b.slice(1).split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+
+function listFiles(dir) {
+  try {
+    // 앱 폴더가 저장소 맨 위일 때만 git 목록을 쓴다(다른 저장소 안의 폴더면 그 저장소의 무시 규칙에 가려질 수 있음)
+    const top = execFileSync('git', ['-C', dir, 'rev-parse', '--show-toplevel'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (path.resolve(top).toLowerCase() !== path.resolve(dir).toLowerCase()) throw new Error('not top');
+    const out = execFileSync('git', ['-C', dir, 'ls-files', '-co', '--exclude-standard', '-z'], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] });
+    return out.split('\0').filter(Boolean).filter(f => !f.split('/').some(p => SKIP_DIRS.has(p)));
+  } catch {
+    const found = [];
+    (function walk(rel) {
+      for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
+        if (SKIP_DIRS.has(e.name)) continue;
+        const r = rel ? rel + '/' + e.name : e.name;
+        if (e.isDirectory()) walk(r); else found.push(r);
+      }
+    })('');
+    return found;
+  }
+}
+
+// 앱 기록: 항목 ID → 결정, 화면 틀, 계열
+function readRecord(files) {
+  const rec = { decisions: {}, frame: null, series: null, checked: null, legacy: [] };
+  const recFiles = files.filter(f => /^\.agents\/rules\/(common-gui|mobile-common-gui|plans-common-gui|quizapp-common-gui)\.md$/.test(f));
+  for (const f of recFiles) {
+    const name = path.basename(f);
+    if (name !== 'common-gui.md') {
+      rec.legacy.push(f);
+      rec.series ??= name.startsWith('quizapp') ? 'quizquiz' : 'plans';
+    }
+    for (const line of lf(fs.readFileSync(path.join(appDir, f), 'utf8')).split('\n')) {
+      const cells = line.split('|').map(c => c.trim().replace(/`/g, ''));
+      const m = /^[a-z0-9][a-z0-9-]*$/.test(cells[1] || '') && cells.find(c => /^(적용|적용 안 함|해당 없음|보류)$/.test(c));
+      if (m && !(cells[1] in rec.decisions && name !== 'common-gui.md')) rec.decisions[cells[1]] = m;
+      if (name === 'common-gui.md') {
+        const fr = line.match(/^- 화면 틀:\s*(씀|쓰지 않음)/); if (fr) rec.frame = fr[1] === '씀';
+        const se = line.match(/^- 계열:\s*(Plans|QuizQuiz|없음)/i); if (se) rec.series = /없음/.test(se[1]) ? null : se[1].toLowerCase();
+        const ck = line.match(/^- 확인한 판:\s*(v[\d.]+)/); if (ck) rec.checked = ck[1];
+      }
+    }
+  }
+  return rec;
+}
+
+const findings = [];
+function report(item, rec, msg, where = [], { soft = false } = {}) {
+  const d = rec.decisions[item];
+  if (d === '적용 안 함' || d === '해당 없음') return;
+  findings.push({ level: d === '적용' && !soft ? 'error' : 'warn', item, decision: d || '없음', msg, where });
+}
+
+function symbols(svg) {
+  const map = new Map();
+  for (const m of lf(svg).matchAll(/<symbol\b([^>]*)>([\s\S]*?)<\/symbol>/g)) {
+    const id = (m[1].match(/\bid="([^"]+)"/) || [])[1];
+    if (id) map.set(id, m[2].replace(/\s+/g, ' ').replace(/> </g, '><').trim());
+  }
+  return map;
+}
+
+function grepFiles(files, re, { skip } = {}) {
+  const hits = [];
+  for (const f of files) {
+    if (skip && skip(f)) continue;
+    const text = lf(fs.readFileSync(path.join(appDir, f), 'utf8'));
+    text.split('\n').forEach((line, i) => { if (re.test(line) && !/<symbol\b/.test(line)) hits.push(`${f}:${i + 1}`); });
+  }
+  return hits;
+}
+
+const manifest = JSON.parse(await readStd('manifest.json'));
+const all = listFiles(appDir);
+const rec = readRecord(all);
+const text = all.filter(f => TEXT_EXT.has(path.extname(f).toLowerCase()) && fs.statSync(path.join(appDir, f)).size < 2 << 20);
+const sharedNames = new Set(manifest.files.map(f => path.basename(f.file)));
+const isSharedCopy = f => sharedNames.has(path.basename(f));
+
+// shared-files: 사본이 있으면 hash, 받아야 하는데 없으면 알림
+for (const sf of manifest.files) {
+  const name = path.basename(sf.file);
+  if (name === 'icons.svg') continue;                            // 아이콘은 아래 icons에서 그림마다 견준다
+  if (sf.need === 'series' && rec.series !== sf.series) continue;
+  const copies = text.filter(f => path.basename(f) === name);
+  const want = sf.hash;
+  const same = copies.filter(f => hashOf(fs.readFileSync(path.join(appDir, f), 'utf8')) === want);
+  const item = name === 'theme-icon.css' ? 'theme-icon' : name.endsWith('icon-roles.json') ? 'icon-roles' : 'shared-files';
+  if (copies.length && !same.length) {
+    const older = [], changed = [];
+    for (const f of copies) {
+      const v = verOf(fs.readFileSync(path.join(appDir, f), 'utf8'));
+      (sf.version && v && cmpVer(v, sf.version) < 0 ? older : changed).push(v ? `${f} (${v})` : f);
+    }
+    if (older.length) report(item, rec, `${sf.file} 사본이 옛 판(표준 ${sf.version}) → 동기화로 새 파일 받기`, older, { soft: true });
+    if (changed.length) report(item, rec, `${sf.file} 사본을 앱에서 고침(표준 ${sf.version || ''}과 판은 같거나 모르는데 내용이 다름) → 원본 그대로 두고 앱만의 모양은 앱 css에서 덮기`, changed);
+  } else if (!copies.length) {
+    const need = sf.need === 'always' || sf.need === 'series' || (sf.need === 'frame' && rec.frame !== false);
+    if (need) report(item, rec, `${sf.file} 파일이 없음(${sf.need === 'frame' ? '화면 틀을 쓰는 앱' : sf.need === 'series' ? '계열 앱' : '모든 앱'}이 받는 공유 파일)`, [], { soft: true });
+    else if (rec.decisions[item] === '적용') report(item, rec, `${sf.file} 파일이 없음(「적용」으로 적혀 있음)`);
+  }
+}
+
+// icons: 같은 id인데 그림이 다르면 뜻이 흔들린다
+const stdIcons = symbols(await readStd('icons.svg'));
+if (rec.series) for (const sf of manifest.files.filter(f => f.need === 'series' && f.series === rec.series && f.file.endsWith('.svg')))
+  for (const [k, v] of symbols(await readStd(sf.file))) stdIcons.set(k, v);
+const iconDiff = [];
+for (const f of text.filter(f => f.endsWith('.svg') || f.endsWith('.html'))) {
+  for (const [id, body] of symbols(fs.readFileSync(path.join(appDir, f), 'utf8')))
+    if (stdIcons.has(id) && stdIcons.get(id) !== body) iconDiff.push(`${f} #${id}`);
+}
+if (iconDiff.length) report('shared-files', rec, '표준과 같은 id인데 그림이 다른 아이콘', iconDiff);
+
+const code = text.filter(f => !isSharedCopy(f) && !f.endsWith('.json') && !/\.(test|spec)\.[jt]sx?$/.test(f) && !f.startsWith('tests/'));
+
+// rail-icon-only
+const rail = grepFiles(code, /\brail[-_]?(lbl|label|text|caption|name)\b|\brail(Lbl|Label|Text|Caption)\b/);
+if (rail.length) report('rail-icon-only', rec, '레일 단추에 이름 글자를 다는 코드(레일은 아이콘만, 이름은 title · aria-label로)', rail);
+
+// icon-roles
+const login = grepFiles(code, /#i-login\b|['"]i-login['"]|\bLogIn\b|['"]log-in['"]/);
+if (login.length) report('icon-roles', rec, '로그인을 i-login(log-in)으로 그림 → 사람 i-user(user)', login);
+const sliders = grepFiles(code, /#i-sliders\b|['"]i-sliders['"]|\bSliders(Horizontal|Vertical)?\b|['"]sliders(-horizontal|-vertical)?['"]/);
+if (sliders.length) report('icon-roles', rec, '설정을 i-sliders(조절기)로 그림 → 톱니 i-gear(settings)', sliders);
+
+// screen-axis
+const w960 = grepFiles(code, /(max|min)-width\s*:\s*96[01]px|matchMedia\([^)]*96[01]px/);
+if (w960.length) report('screen-axis', rec, '옛 960px 경계(세 칸 축: 모바일 ≤600 · 반쪽 601~1279 · 전체 ≥1280)', w960);
+
+// series
+if (rec.legacy.length) report('series', rec, '옛 계열 기록 파일이 남음 → common-gui.md 「계열」 · 「계열 항목」으로 합치고 지우기', rec.legacy);
+
+const errors = findings.filter(f => f.level === 'error').length;
+const warns = findings.length - errors;
+if (asJson) {
+  console.log(JSON.stringify({ app: path.basename(appDir), common: manifest.common, record: { checked: rec.checked, frame: rec.frame, series: rec.series }, errors, warns, findings }, null, 2));
+} else {
+  const s = rec.series ? ` · ${manifest.series[rec.series]?.name || rec.series} ${manifest.series[rec.series]?.version || ''}` : '';
+  console.log(`Common GUI 적합성 검사 · ${path.basename(appDir)} (표준 Common ${manifest.common}${s})`);
+  console.log(`기록: 확인한 판 ${rec.checked || '없음'} · 화면 틀 ${rec.frame === null ? '모름' : rec.frame ? '씀' : '쓰지 않음'} · 계열 ${rec.series || '없음'}`);
+  for (const f of findings) {
+    console.log(`${f.level === 'error' ? '✗' : '!'} [${f.item} · ${f.decision}] ${f.msg}`);
+    for (const w of f.where.slice(0, 8)) console.log(`    ${w}`);
+    if (f.where.length > 8) console.log(`    … 그 밖 ${f.where.length - 8}곳`);
+  }
+  console.log(`오류 ${errors} · 주의 ${warns}`);
+}
+process.exit(errors ? 1 : 0);

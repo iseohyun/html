@@ -7,6 +7,8 @@
     "check:search": "node scripts/build-search-index.js --check",
     "sync:changelog": "node scripts/calendar-changelog.js sync",
     "check:changelog": "node scripts/calendar-changelog.js sync --dry",
+    "build:gui-manifest": "node scripts/common-gui-manifest.js",
+    "check:gui-manifest": "node scripts/common-gui-manifest.js --check",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
     "test:heading": "playwright test --headed"

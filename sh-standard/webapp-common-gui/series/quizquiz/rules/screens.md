@@ -1,9 +1,9 @@
 ---
-title: "QuizApp Common GUI · 설정·순위·학습현황"
+title: "QuizQuiz 계열 · 설정·순위·학습현황"
 status: "설계문서"
-category: "QuizApp Common GUI"
+category: "QuizQuiz 계열"
 ---
-> 판: v0.2.0 · 홈페이지에는 이 문서의 견본이 없습니다.
+> 판: v0.3.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 헤더에서 여는 세 창(설정, 리더보드, 학습현황)의 구성과 규칙
 
 # 설정·순위·학습현황
@@ -74,23 +74,23 @@ category: "QuizApp Common GUI"
 - 설정을 읽은 뒤 `applyAccentColor(userConfig.accentColor)`가 계정 값을 적용하고 기기 값을 고칩니다. 목록에 없는 값이면 분홍으로 둡니다.
 
 - **공유하기**: 휴대폰의 공유 서랍(`navigator.share`, 제목·소개 글·앱 주소)을 엽니다. 사용자가 서랍을 닫으면 아무 말도 하지 않습니다. 서랍이 없는 브라우저는 앱 주소를 복사하고 「주소를 복사했어요」를 알리고, 복사도 안 되면 주소를 보여 줍니다.
-- **앱 설치** 단추의 동작은 [「알림함」](#/sh-standard/quizapp-common-gui/rules/inbox.md)의 「홈 화면에 앱 설치」와 같습니다.
-- 설정을 열면 톱니의 new 점 가운데 「새 판」 몫이 꺼집니다([「알림함」](#/sh-standard/quizapp-common-gui/rules/inbox.md)).
+- **앱 설치** 단추의 동작은 [「알림함」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/inbox.md)의 「홈 화면에 앱 설치」와 같습니다.
+- 설정을 열면 톱니의 new 점 가운데 「새 판」 몫이 꺼집니다([「알림함」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/inbox.md)).
 
 ## 리더보드
 
-탭마다 다른 컬렉션을 봅니다. 순위 컬렉션은 앱 이름 접두어(`charquiz_`, `namequiz_`)로 앱마다 나눕니다([「Firebase 준비」](#/sh-standard/quizapp-common-gui/rules/firebase.md)). 기간 필터는 없고(전 기간), 범위 고르기 하나만 있습니다.
+탭마다 다른 컬렉션을 봅니다. 순위 컬렉션은 앱 이름 접두어(`charquiz_`, `namequiz_`)로 앱마다 나눕니다([「Firebase 준비」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/firebase.md)). 기간 필터는 없고(전 기간), 범위 고르기 하나만 있습니다.
 
 | 탭 | 컬렉션 | 기록 방식 | 순서 | 열 |
 | :--- | :--- | :--- | :--- | :--- |
 | 20문제 | `{앱}_speedrun_rankings` | 마칠 때마다 새 문서 `{uid}_{범위}_{ms}` | 정답률 ↓, 걸린 시간 ↑, 10위까지 | 순위, 아이디, 범위(문항 수), 소요시간, 정답률, 완료 시각 |
 | 30초 | `{앱}_timeattack_rankings` | 마칠 때마다 새 문서(`correctCount`, `solvedCount`, `accuracy`, `durationSec: 30`) | 맞힌 수 ↓, 정답률 ↓, 먼저 세운 기록, 10위까지 | 순위, 아이디, 범위, 맞힘(푼 수), 정답률, 완료 시각 |
 | 학습 | `{앱}_study_rankings` | 사용자·범위당 한 문서 `{uid}_{범위}`. 맞힌 수가 더 많거나, 같고 시간이 짧을 때만 덮어씀 | 맞힌 수 ↓, 걸린 시간 ↑, 10위까지 | 순위, 아이디, 정답수, 소요시간, 정답률, 완료 시각 |
-| 힌트 따봉 | 힌트 컬렉션 | [「힌트」](#/sh-standard/quizapp-common-gui/rules/hints.md) 「힌트 따봉 순위」 | 받은 따봉 합 ↓ | 순위, 아이디, 받은 따봉, 따봉 받은 힌트 |
+| 힌트 따봉 | 힌트 컬렉션 | [「힌트」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/hints.md) 「힌트 따봉 순위」 | 받은 따봉 합 ↓ | 순위, 아이디, 받은 따봉, 따봉 받은 힌트 |
 
 - 1~3위는 주황 굵게, 내 줄은 강조합니다. 게스트 이름 `GUEST_xxxx`는 `G_xxxx...`로 줄입니다.
 - 범위 이름은 화면에서 짧은 글자로 바꿔 보입니다(CharQuiz: あ, ア, 가, A, a). 여러 범위를 함께 푼 기록은 범위 이름을 `+`로 잇습니다.
-- 순위는 누구나 볼 수 있고, **로그인한 사용자만 자기 `uid`로 올립니다**([「처음 화면」](#/sh-standard/quizapp-common-gui/rules/home.md) 「게스트와 순위」). 학습 순위는 본인이 자기 문서를 고쳐 쓰고, 그 밖의 고치기·지우기는 관리자(`admins/{uid}`)만 합니다. 30초 순위는 규칙에서 맞힌 수(0~200 정수)와 `durationSec == 30`을 검사합니다.
+- 순위는 누구나 볼 수 있고, **로그인한 사용자만 자기 `uid`로 올립니다**([「처음 화면」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/home.md) 「게스트와 순위」). 학습 순위는 본인이 자기 문서를 고쳐 쓰고, 그 밖의 고치기·지우기는 관리자(`admins/{uid}`)만 합니다. 30초 순위는 규칙에서 맞힌 수(0~200 정수)와 `durationSec == 30`을 검사합니다.
 - 범위·순서 조합마다 Firestore 복합 인덱스가 필요합니다(`firestore.indexes.json`).
 - 기록 모드를 마치면 리더보드를 열고 방금 기록을 노란 줄로 한 번 강조합니다(NameQuiz).
 
@@ -107,11 +107,11 @@ category: "QuizApp Common GUI"
 | 누르기 | 동작 |
 | :--- | :--- |
 | 짧게 | 해금한 칸: 「[あ] 기록을 초기화할까요?」. 해금하지 않은 칸: 「[あ] 진도를 나갈까요?」(단계 1로) |
-| 길게(550ms) | 그 항목의 힌트 목록([「힌트」](#/sh-standard/quizapp-common-gui/rules/hints.md)) |
+| 길게(550ms) | 그 항목의 힌트 목록([「힌트」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/hints.md)) |
 
 ## 콤보 기록
 
-학습현황 맨 위에 [Combo](#/sh-standard/quizapp-common-gui/rules/quiz.md)의 기록을 보여 줍니다. 예전의 「최근 일주일 학습량」 그래프를 대신합니다(CharQuiz).
+학습현황 맨 위에 [Combo](#/sh-standard/webapp-common-gui/series/quizquiz/rules/quiz.md)의 기록을 보여 줍니다. 예전의 「최근 일주일 학습량」 그래프를 대신합니다(CharQuiz).
 
 | 기간 단추 | 칸 | 값 |
 | :--- | :--- | :--- |
@@ -143,9 +143,9 @@ category: "QuizApp Common GUI"
 | 여는 곳 | 설정 머리의 i 단추, 단축키 9 |
 | 모양 | 전체 화면 창 |
 | 맨 위 | 「QuizQuiz 자매품」 링크(아래 「QuizQuiz 자매품」) |
-| 맨 아래 판 표시 | 세 줄: 「프로그램 버전」(`window.APP_VERSION`, 예 `CharQuiz v1.0.5`), 「빌드」(`window.CACHE_BUST`), 「QuizApp Common GUI」(`window.QUIZAPP_GUI_VERSION`, 예 `v0.2.0`) |
+| 맨 아래 판 표시 | 세 줄: 「프로그램 버전」(`window.APP_VERSION`, 예 `CharQuiz v1.0.5`), 「빌드」(`window.CACHE_BUST`), 「QuizQuiz 계열」(`window.QUIZAPP_GUI_VERSION`, 예 `v0.2.0`) |
 
-- 앱이 따르는 QuizApp Common GUI 판은 `index.html`의 `window.QUIZAPP_GUI_VERSION` 한 곳에 적고, 도움말이 그 값을 보여 줍니다. 판을 받아 갈 때 이 값과 앱 쪽 기록([「판 이력」](#/sh-standard/quizapp-common-gui/rules/changes.md))의 「확인한 판」을 같이 올립니다.
+- 앱이 따르는 QuizQuiz 계열 판은 `index.html`의 `window.QUIZAPP_GUI_VERSION` 한 곳에 적고, 도움말이 그 값을 보여 줍니다. 판을 받아 갈 때 이 값과 앱 쪽 기록([「판 이력」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/changes.md))의 「확인한 판」을 같이 올립니다.
 
 ### QuizQuiz 자매품
 

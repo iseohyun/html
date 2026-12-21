@@ -1,9 +1,9 @@
 ---
-title: "Plans Common GUI · 서랍"
+title: "Plans 계열 · 서랍"
 status: "설계문서"
-category: "Plans Common GUI"
+category: "Plans 계열"
 ---
-> 판: v0.1.3 · 견본은 [「화면」 견본](#/sh-standard/plans-common-gui/screen.html)입니다.
+> 판: v0.1.3 · 견본은 [「화면」 견본](#/sh-standard/webapp-common-gui/series/plans/screen.html)입니다.
 > 다루는 것: 아래에서 올라오는 서랍(peek · 끌어 올리기 · 내려 닫기), 공유 서랍
 
 # 서랍
@@ -26,7 +26,7 @@ category: "Plans Common GUI"
 | 보조 단추 | 주요 칸 아래에 연하게(예: ↑ 메모 · ↓ 메모). 누르면 이 서랍을 닫고 그 일을 한다 |
 | 작은 서랍 | 짧은 입력 하나(예: 이동 메모)는 같은 서랍을 작게 쓴다. 머리 「A → B」, 칸 몇 개, 단추 저장 · 지우기 |
 
-어떤 칸을 주요 칸에, 어떤 칸을 자세히에 둘지는 [「타임라인」](#/sh-standard/plans-common-gui/rules/timeline.md) 「서랍에 보이는 칸」을 따릅니다.
+어떤 칸을 주요 칸에, 어떤 칸을 자세히에 둘지는 [「타임라인」](#/sh-standard/webapp-common-gui/series/plans/rules/timeline.md) 「서랍에 보이는 칸」을 따릅니다.
 
 ## 공유 서랍
 

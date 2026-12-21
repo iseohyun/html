@@ -1,7 +1,7 @@
 ---
-title: "QuizApp Common GUI · 학습 결과"
+title: "QuizQuiz 계열 · 학습 결과"
 status: "설계문서"
-category: "QuizApp Common GUI"
+category: "QuizQuiz 계열"
 ---
 > 판: v0.2.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 학습 모드가 끝난 뒤의 학습 결과표, 열과 상태 5가지의 판정
@@ -41,7 +41,7 @@ category: "QuizApp Common GUI"
 | 강급후보 | 이번에 한 번이라도 틀렸거나, 이전·이번 응답속도가 둘 다 있고 이번이 더 느림 |
 | 유지 | 그 밖 |
 
-- 단계가 바뀌는 조건은 [「문제 화면」](#/sh-standard/quizapp-common-gui/rules/quiz.md)의 「채점」에 있습니다. 승급·강급은 복습 때가 된 항목이 응답 기록 10개를 채웠을 때만 일어나므로, 대부분의 줄은 「유지」나 「강급후보」입니다.
+- 단계가 바뀌는 조건은 [「문제 화면」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/quiz.md)의 「채점」에 있습니다. 승급·강급은 복습 때가 된 항목이 응답 기록 10개를 채웠을 때만 일어나므로, 대부분의 줄은 「유지」나 「강급후보」입니다.
 - 시작할 때의 단계·평균·기록 여부는 판을 시작할 때 풀의 항목마다 찍어 둡니다(`sessionStartSnapshot`).
 
 ## 그 뒤

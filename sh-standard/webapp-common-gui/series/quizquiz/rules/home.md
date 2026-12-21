@@ -1,7 +1,7 @@
 ---
-title: "QuizApp Common GUI · 처음 화면"
+title: "QuizQuiz 계열 · 처음 화면"
 status: "설계문서"
-category: "QuizApp Common GUI"
+category: "QuizQuiz 계열"
 ---
 > 판: v0.2.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 헤더, 모드 카드(학습 / 기록 / 관전), 학습범위 요약 카드, 모드를 시작할 때의 공통 동작
@@ -37,8 +37,8 @@ category: "QuizApp Common GUI"
 | :--- | :--- |
 | 시간 | 설정의 「1회당 학습 시간」(20·30·40·50·60·90초, 기본 60초) |
 | 시간이 다 되면 | 「⏰ 시간 만료! 마지막 문항 정산 중...」을 띄우고, **지금 문제까지 풀면** 끝냅니다. |
-| 문제 풀 | 설정의 「1회당 문제 수」(기본 10). 범위를 여럿 고르면 범위마다 `max(4, ceil(풀 크기 ÷ 범위 수))`개씩 뽑아 합칩니다. 꺼 둔 범위의 복습 항목도 더합니다([「문제 화면」](#/sh-standard/quizapp-common-gui/rules/quiz.md) 「복습은 항상 포함」). 넘치면 복습 항목을 먼저 남기고 자릅니다. |
-| 끝나면 | 처음 화면 → [학습 결과표](#/sh-standard/quizapp-common-gui/rules/result.md) → 복습 알림 예약 → 진도 저장 → 학습 시간 저장 → 학습 순위 등록 |
+| 문제 풀 | 설정의 「1회당 문제 수」(기본 10). 범위를 여럿 고르면 범위마다 `max(4, ceil(풀 크기 ÷ 범위 수))`개씩 뽑아 합칩니다. 꺼 둔 범위의 복습 항목도 더합니다([「문제 화면」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/quiz.md) 「복습은 항상 포함」). 넘치면 복습 항목을 먼저 남기고 자릅니다. |
+| 끝나면 | 처음 화면 → [학습 결과표](#/sh-standard/webapp-common-gui/series/quizquiz/rules/result.md) → 복습 알림 예약 → 진도 저장 → 학습 시간 저장 → 학습 순위 등록 |
 | 학습 순위 | 맞힌 수, 걸린 시간, 정답률. 맞힌 수가 0이면 올리지 않습니다(NameQuiz 방식). **로그인한 사용자만** 올립니다(아래 「게스트와 순위」). |
 
 ### 기록 모드: 20문제 타임어택
@@ -74,7 +74,7 @@ category: "QuizApp Common GUI"
 | 중간에 그만둠 | 안내하지 않습니다(순위에 오를 기록이 아님). |
 
 - 「로그인」 단추는 안내를 닫고 로그인 창을 엽니다. 지금 기록은 올리지 않습니다.
-- 앱이 보내지 않는 것과 별도로 Firestore 규칙이 막습니다. 순위 문서는 로그인한 본인 `uid`로만 만들 수 있고, 학습 순위는 본인 문서만 고칠 수 있습니다([「Firebase 준비」](#/sh-standard/quizapp-common-gui/rules/firebase.md)).
+- 앱이 보내지 않는 것과 별도로 Firestore 규칙이 막습니다. 순위 문서는 로그인한 본인 `uid`로만 만들 수 있고, 학습 순위는 본인 문서만 고칠 수 있습니다([「Firebase 준비」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/firebase.md)).
 
 ### 관전 모드
 

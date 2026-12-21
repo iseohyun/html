@@ -1,7 +1,7 @@
 ---
-title: "QuizApp Common GUI · 이전 프로젝트에서 옮기기"
+title: "QuizQuiz 계열 · 이전 프로젝트에서 옮기기"
 status: "설계문서"
-category: "QuizApp Common GUI"
+category: "QuizQuiz 계열"
 ---
 > 판: v0.2.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 쓰던 Firebase 프로젝트에서 퀴즈 앱 공용 프로젝트(`quizquiz-quiz`)로 앱을 옮길 때, 로그인 사용자의 기록을 이메일로 이어 주는 방식
@@ -20,7 +20,7 @@ Firebase 프로젝트를 옮기면 **같은 Google 계정으로 로그인해도 
 | 비로그인(게스트) 기록 `users/GUEST_…` | 같은 경로로 그대로 복사 | 게스트 ID는 기기의 저장소에 있어 프로젝트와 상관없이 같음 |
 | 순위 | 앱 이름 접두어 컬렉션으로 복사(`speedrun_rankings` → `charquiz_speedrun_rankings` 등) | 공용 프로젝트에서는 순위를 앱마다 나눔 |
 | 힌트, 따봉 | 같은 경로로 그대로 복사(`char_hints`, `name_hints`는 원래 앱마다 따로) | 문서 안의 이름·글을 그대로 보여 주면 됨 |
-| `admins` | 옮기지 않음 | 새 UID로 콘솔에서 다시 만듦([「Firebase 준비」](#/sh-standard/quizapp-common-gui/rules/firebase.md) 「콘솔 준비」 9단계) |
+| `admins` | 옮기지 않음 | 새 UID로 콘솔에서 다시 만듦([「Firebase 준비」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/firebase.md) 「콘솔 준비」 9단계) |
 
 - 순위·힌트 문서에 남은 `uid`는 옛 UID입니다. 「내 힌트 지우기」처럼 본인 여부를 `uid`로 가리는 동작은 옮긴 문서에서는 관리자만 할 수 있습니다. 필요하면 복사할 때 이메일로 새 UID를 찾아 바꿉니다(공용 프로젝트에서 로그인한 사람만 가능).
 
@@ -73,7 +73,7 @@ match /legacy_users/{email} {
 
 ## 옮기는 순서
 
-1. 공용 프로젝트를 [「Firebase 준비」](#/sh-standard/quizapp-common-gui/rules/firebase.md)대로 준비하고, 옮길 앱의 웹 앱을 등록하고, `QuizQuiz` 저장소에서 규칙·인덱스·함수를 배포합니다. 규칙에 `legacy_users`가 들어 있어야 합니다.
+1. 공용 프로젝트를 [「Firebase 준비」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/firebase.md)대로 준비하고, 옮길 앱의 웹 앱을 등록하고, `QuizQuiz` 저장소에서 규칙·인덱스·함수를 배포합니다. 규칙에 `legacy_users`가 들어 있어야 합니다.
 2. 앱에 `legacy-migration.js`와 `initUser`의 호출을 넣어 둡니다(아직 옛 프로젝트를 가리키는 상태로 배포해도 문서가 없으니 아무 일도 없습니다).
 3. 관리자 권한(서비스 계정 또는 `gcloud auth application-default login`)으로 복사 스크립트를 돌립니다. 옛 프로젝트의 Authentication 사용자 목록에서 UID → 이메일을 얻고, 로그인 사용자는 `legacy_users/{email}`로, 게스트·힌트는 같은 경로로, 순위는 앱 이름 접두어 컬렉션으로 공용 프로젝트에 씁니다.
 4. 앱의 설정 파일 세 곳(`firebase-config.js`, `firebase-messaging-sw.js`, `app-config.js`)을 공용 프로젝트와 그 앱의 웹 앱 값으로 바꾸고, 순위 컬렉션 이름을 접두어 이름으로 바꾸고, 앱 판을 올립니다. 앱 저장소의 Firebase 배포 파일(`firebase.json`, `.firebaserc`, `firestore.rules` 등)은 지웁니다.

@@ -157,7 +157,7 @@ git push -u origin main
   - 단축키, 접근성, 다크 모드 규칙
 - 실제 사례
   - WebApp Common GUI: 웹 앱 공통 화면 규칙 (`iseohyun.com/sh-standard/webapp-common-gui/`)
-  - QuizApp Common GUI: 퀴즈 앱 공통 화면·순위·Firebase 규칙
+  - QuizQuiz 계열: 퀴즈 앱이 Common GUI 위에 더 같이 쓰는 화면·순위·Firebase 규칙 (`webapp-common-gui/series/quizquiz/`)
 - 판 이력으로 관리
   - 공통 규칙이 바뀔 때마다 판 번호(예: `v0.5.8`)와 항목 ID(예: `slide-rate-keys`)를 붙여 `changes.md`에 한 줄씩 기록
   - 각 앱은 어느 판까지 확인했는지 자기 저장소에 기록 (`.agents/rules/common-gui.md`)

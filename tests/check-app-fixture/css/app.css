@@ -1,0 +1,2 @@
+.rail-lbl { font-size: 10px; }
+@media (max-width: 960px) { .x { display: none; } }

@@ -1,0 +1,107 @@
+{
+  "$comment": "Common GUI 공유 파일 목록. scripts/common-gui-manifest.js가 만든다. 손으로 고치지 않는다. 뜻은 rules/series.md · rules/screen.md 「공유 파일」.",
+  "common": "v0.7.0",
+  "series": {
+    "plans": {
+      "name": "Plans 계열",
+      "version": "v0.3.0"
+    },
+    "quizquiz": {
+      "name": "QuizQuiz 계열",
+      "version": "v0.3.0"
+    }
+  },
+  "base": "https://iseohyun.com/sh-standard/webapp-common-gui/",
+  "cssLimit": 30720,
+  "cssBytes": 21010,
+  "files": [
+    {
+      "file": "tokens.css",
+      "need": "always",
+      "what": "색 · 글꼴 · 크기 · 테마 토큰",
+      "version": "v0.6.4",
+      "hash": "d4764f190ff08509",
+      "bytes": 8924
+    },
+    {
+      "file": "shell.css",
+      "need": "frame",
+      "what": "레일 · 패널 · 헤더 · 본문 · 서랍 · 토스트, 세 칸 축",
+      "items": [
+        "screen-axis",
+        "rail-icon-only",
+        "toast"
+      ],
+      "version": "v0.7.0",
+      "hash": "4e64af12d37c6c46",
+      "bytes": 7821
+    },
+    {
+      "file": "theme-icon.css",
+      "need": "feature",
+      "feature": "theme-picker",
+      "what": "테마 고르기의 동그라미 아이콘",
+      "items": [
+        "theme-icon"
+      ],
+      "version": "v0.7.0",
+      "hash": "9a95c0ba25e9a836",
+      "bytes": 4265
+    },
+    {
+      "file": "icons.svg",
+      "need": "always",
+      "what": "공통 선 아이콘(symbol)",
+      "version": "v0.5.4",
+      "hash": "881e04e99009fca2",
+      "bytes": 5601
+    },
+    {
+      "file": "icon-roles.json",
+      "need": "always",
+      "what": "역할 → 아이콘(로그인 = 사람, 설정 = 톱니)",
+      "items": [
+        "icon-roles"
+      ],
+      "version": "v0.7.0",
+      "hash": "e05b5864a63dfadc",
+      "bytes": 2996
+    },
+    {
+      "file": "series/plans/icons.svg",
+      "need": "series",
+      "series": "plans",
+      "what": "Plans 계열이 더한 아이콘",
+      "version": "v0.1.2",
+      "hash": "489e28fcbb5bf748",
+      "bytes": 2092
+    },
+    {
+      "file": "series/plans/plans-icon-roles.json",
+      "need": "series",
+      "series": "plans",
+      "what": "Plans 계열이 더한 역할",
+      "version": "v0.3.0",
+      "hash": "7282fe21953d5294",
+      "bytes": 961
+    }
+  ],
+  "planned": [
+    {
+      "file": "map.css",
+      "feature": "map",
+      "what": "지도(리모컨 · 바다 · 경계선 · 출처)"
+    },
+    {
+      "file": "calendar.css",
+      "feature": "calendar",
+      "what": "달력 · 1년 보기"
+    },
+    {
+      "file": "series/plans/timeline.css",
+      "feature": "timeline",
+      "series": "plans",
+      "what": "타임라인 줄"
+    }
+  ]
+}

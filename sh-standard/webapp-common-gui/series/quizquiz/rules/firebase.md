@@ -1,7 +1,7 @@
 ---
-title: "QuizApp Common GUI · Firebase 준비"
+title: "QuizQuiz 계열 · Firebase 준비"
 status: "설계문서"
-category: "QuizApp Common GUI"
+category: "QuizQuiz 계열"
 ---
 > 판: v0.2.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 퀴즈 앱 전체가 함께 쓰는 Firebase 프로젝트 하나의 구조, 처음 한 번의 콘솔 준비, 새 퀴즈 앱을 더하는 순서
@@ -25,7 +25,7 @@ category: "QuizApp Common GUI"
 | `users/{uid}` | 함께 | 앱끼리 공유합니다. 진도는 범위(도메인) 이름으로 나뉘므로 **범위 이름이 앱끼리 겹치지 않게** 정합니다. |
 | 순위 | 앱마다 | 앱 이름 접두어 컬렉션: `charquiz_speedrun_rankings`, `charquiz_study_rankings`, `charquiz_timeattack_rankings`, `namequiz_speedrun_rankings`, `namequiz_study_rankings`. 누구나 읽고, 만들기는 로그인한 본인 `uid`만(`isOwnRanking()`, 두 앱 공통), 학습 순위는 본인 문서(`{uid}_…`)만 고치기, 나머지 고치기·지우기는 관리자. 새 앱의 순위 규칙도 같게 둡니다. |
 | 힌트 | 앱마다 | `char_hints`·`char_hint_likes`(CharQuiz), `name_hints`·`name_hint_likes`(NameQuiz). 새 앱은 `{앱}_hints`, `{앱}_hint_likes` |
-| `quiz_apps/{id}` | 함께 | QuizQuiz 자매품 목록. 누구나 읽고 쓰기는 관리자만. 각 앱이 도움말 맨 위에 자기를 뺀 나머지를 보여 줍니다([「도움말」](#/sh-standard/quizapp-common-gui/rules/screens.md)). |
+| `quiz_apps/{id}` | 함께 | QuizQuiz 자매품 목록. 누구나 읽고 쓰기는 관리자만. 각 앱이 도움말 맨 위에 자기를 뺀 나머지를 보여 줍니다([「도움말」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/screens.md)). |
 | VAPID 키 | 함께 | 웹 푸시 인증서는 프로젝트에 하나 |
 | 함수 | 함께 | 카카오·네이버 로그인, 복습 알림 예약·발송. `us-central1` |
 | Cloud Tasks 큐 | 함께 | `asia-northeast3`의 `notification-queue` |
@@ -121,6 +121,6 @@ NationQuiz, WordQuiz처럼 앱을 더할 때 하는 일입니다.
 
 ## 이전 프로젝트에서 옮겨 온 기록
 
-CharQuiz와 NameQuiz는 `kana-loop`에서 옮겨 왔습니다. 로그인 사용자 기록은 이메일로 이어 받습니다. 자세한 방식은 [「이전 프로젝트에서 옮기기」](#/sh-standard/quizapp-common-gui/rules/migration.md)에 있습니다. 처음부터 공용 프로젝트에서 시작하는 새 앱은 할 일이 없습니다.
+CharQuiz와 NameQuiz는 `kana-loop`에서 옮겨 왔습니다. 로그인 사용자 기록은 이메일로 이어 받습니다. 자세한 방식은 [「이전 프로젝트에서 옮기기」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/migration.md)에 있습니다. 처음부터 공용 프로젝트에서 시작하는 새 앱은 할 일이 없습니다.
 
 > 참조: 공용 백엔드 저장소 `QuizQuiz`의 `README.md`, 각 앱의 `.agents/rules/firebase-migration.md`.
