@@ -278,15 +278,28 @@ GeoJSON FeatureCollection입니다. 좌표는 WGS84의 경도, 위도 순입니�
 
 ## 출처 표기
 
-[「지도」](#/sh-standard/webapp-common-gui/rules/map.md)의 「출처」 자리에 자료마다 적습니다. CC BY 자료는 고쳤다는 사실(합치고 줄였음)도 적습니다.
+지도 화면 위에는 출처 막대를 띄우지 않고, **`정보 › 사용된 오픈소스`** 페이지에 **`plans` 기준 카테고리별 2열 표(`| 항목 | 내용(출처+버전)+라이선스 |`)**로 모아 표기합니다([「화면」](#/sh-standard/webapp-common-gui/rules/screen.md) 「사용된 오픈소스 · 자료 출처 표기 표준」). CC BY 자료는 고쳤다는 사실(합치고 줄였음)도 적습니다.
 
-| 자료 | 표기 |
+| 항목 | 내용 |
 | :--- | :--- |
-| 세계지도(Natural Earth) | 의무 없음. 적는다면 「Made with Natural Earth」. |
-| 한국 경계 | 「행정구역: 통계청 SGIS(공공누리 제1유형) · 가공 vuski/admdongkor(CC BY 4.0)」. 전문은 기록 파일에. |
-| 나라별 경계 | 「geoBoundaries」 + 그 단계의 원출처와 라이선스(나라별 기록 파일의 `attribution`). OpenStreetMap에서 온 것은 「© OpenStreetMap 기여자(ODbL)」. |
-| 일본 경계 | 「出典：「国土数値情報（行政区域データ）」（国土交通省）をもとに加工」. |
-| 큰길 | 「도로 © OpenStreetMap 기여자(ODbL)」. |
+| 지도 저장소 | [iseohyun/geo](https://github.com/iseohyun/geo) (`catalog.json 2026-12-22`, 행정경계 · 세계지도 · 큰길 그래프) · 코드 MIT |
+| 국내 경계 | 행정구역: 통계청 SGIS · 가공 [vuski/admdongkor](https://github.com/vuski/admdongkor) (`ver20261001`) · 공공누리 제1유형 · CC BY 4.0 |
+| 일본 경계 | 出典：「国土数値情報（行政区域データ N03, `2026-01-01` 기준）」（国土交通省）をもとに加工 · CC BY 4.0 |
+| 세계 · 나라별 경계 | Made with [Natural Earth](https://www.naturalearthdata.com/) (`5.1.1`, Public Domain) · [geoBoundaries gbOpen](https://www.geoboundaries.org/) (`current`, 단계별 `manifest.json`의 `attribution`/라이선스) · Wikidata (`CC0 1.0`) |
+| 도로 · 큰길 | 도로 [© OpenStreetMap 기여자](https://www.openstreetmap.org/copyright) (Geofabrik 매일 갱신) · ODbL 1.0 |
+
+## 교통 자료 저장소 (`iseohyun/transit`)
+
+정적 교통 · 주차 자료는 지도 자료 저장소(`iseohyun/geo`)와 같은 규칙(`catalog.json` · 묶음별 `manifest.json` · SHA-256 앞 16자리 검증 · `?v=<hash>` 캐시 무효화 · 동일 광역 행정코드 `kr`/`jp`/`tw`/`th`)을 따르는 별도 공개 저장소([iseohyun/transit](https://github.com/iseohyun/transit), Pages `https://iseohyun.github.io/transit/`, 받기 모듈 `client/transit-store.js`, Cache Storage `transit-v1`)로 운영합니다. 교통 자료를 쓰는 앱은 `정보 › 사용된 오픈소스`의 **`교통 자료 · 출처`** 표에 아래 출처를 함께 적습니다.
+
+| 항목 | 내용 |
+| :--- | :--- |
+| 교통 저장소 | [iseohyun/transit](https://github.com/iseohyun/transit) (`catalog.json 2026-12-22`, 전 세계 공항 · 한국/일본/대만/태국 철도·도시철도·버스·주차장) · 코드 MIT |
+| 공항 목록 | [OurAirports Open Data](https://ourairports.com/data/) (`rolling`, 전 세계 민간 공항 5,275곳) · Public Domain |
+| 철도 · 도시철도 · 터미널 · 해외 주차장 | [Geofabrik OpenStreetMap](https://download.geofabrik.de/) 나라별 추출본 (매일 갱신, © OpenStreetMap contributors) · ODbL 1.0 |
+| 한국 열차 · 고속/시외버스 · 국내항공 · 정류장 | 국토교통부 TAGO (`2026-12` 스냅샷) · 전국 버스정류장 위치정보 (`2026-11-09` CSV) · 공공누리 제1유형 (KOGL Type 1) |
+| 한국 도시철도 · 국제선 스케줄 · 공항버스 | 국토교통부 · 국가철도공단 도시철도 표준데이터 (`2026-06-30` XLSX) · 인천국제공항공사 (`2026 동계 시즌`) · 한국공항공사 (`2026-09-16` CSV / `2026-12` 스냅샷) · 공공누리 제1유형 (KOGL Type 1) |
+| 한국 주차장 | 행정안전부 전국주차장정보표준데이터 (`2026-12` CSV) · 공공누리 제1유형 (KOGL Type 1) |
 
 ## 확정한 값
 

@@ -1,44 +1,101 @@
 /**
  * @file modules/core/settings.js
  * @module SiteModules.Settings
- * @description 어느 화면에서나 같은 "전체 설정"(테마, 팔레트 색, 글자 크기)의 저장 · 적용과 전체 설정 페이지(settings.html) 그리기.
+ * @description 어느 화면에서나 같은 "전체 설정"(1. 기본세팅: 테마 12종·글자 크기 3단계·글꼴 3종·레일 위치·강조색 / 2. 화면·기타)의 저장 · 적용과 전체 설정 페이지(settings.html) 그리기.
  *   - 값이 바뀔 때마다 localStorage 에 저장한다. 키 끝의 판 번호는 저장 모양이 바뀌면 올린다.
  *   - 읽을 때 항목마다 허용된 값인지 확인하고, 어긋난 항목만 기본값으로 둔다. 읽기/쓰기에 실패해도 기본값으로 동작한다.
- *   - 테마는 :root[data-skin] 으로 적용한다. 테마는 정해 둔 몇 가지 역할 색(바탕 · 표면 · 선 · 글자 …)이고,
- *     뼈대 · 홈 · 문서 본문 모두에 적용된다.
- *   - 「팔레트 색」은 테마가 정하지 않는 색(슬라이드 그림 · 도식 등)에 쓰는 5×3 색이다. 테마와 따로 고르며 테마를 바꾸지 않는다.
- *     저장 · 적용 · 고르기는 modules/features/palette.js 가 맡고, 여기서는 줄만 그린다.
- *   - 「하이라이트」(선택·호버 면, --active)와 「인터페이스」(켜진 메뉴 글자, --sidebar-active-color)는 테마가 정한 색(자동)을 쓰고,
- *     후보색을 고르면 그 색으로 강제한다. 후보는 정해 둔 목록(ACCENT_CANDIDATES).
- *     후보색은 그대로 쓰지 않고, 테마의 밝기에 맞춰 면은 옅게(어두운 테마는 짙게), 글자는 면과 4.5:1 대비가 되게 다듬는다.
- *     비활성 탭의 면(--tab-idle)은 테마색의 음영이라 여기서 바꾸지 않는다.
+ *   - 테마는 기본 12종(밝게·어둡게·스톤·네이비·고대비·브라운·골드·퍼플·아이보리·핑크·사용자·시스템)을 모두 지원한다.
+ *   - 사용자 테마(custom)는 바탕·글자·강조 세 색에서 나머지 역할 색을 계산해 :root style 에 넣고, 바탕이 어두우면 data-tone="dark" 를 붙인다.
+ *   - 「팔레트 색」은 테마가 정하지 않는 색(슬라이드 그림 · 도식 등)에 쓰는 5×3 색이다. modules/features/palette.js 가 맡는다.
  *   - 화면을 열 때의 첫 적용은 깜빡임을 줄이기 위해 modules/script.js 가 같은 키(와 계산해 둔 색 토큰)를 읽어 먼저 한다.
  * @requires SiteModules.ColorMath
- * @exports get, set, reset, apply, renderPage, createThemeButton, THEMES, FONT_SCALES, ACCENT_CANDIDATES
+ * @exports get, set, reset, apply, renderPage, createThemeButton, THEMES, FONT_SCALES, FONT_FAMILIES, RAIL_SIDES, ACCENT_CANDIDATES
  */
 
 window.SiteModules = window.SiteModules || {};
 
 window.SiteModules.Settings = (function () {
   const STORAGE_KEY = window.SiteSettingsStorageKey || "iseohyun_settings_v1";
-  // 「하이라이트」·「인터페이스」를 강제할 때 계산한 토큰 값. modules/script.js 가 화면을 그리기 전에 먼저 적용한다.
   const ACCENT_TOKENS_KEY = window.SiteAccentTokensKey || "iseohyun_accent_tokens_v1";
   const Color = window.SiteModules.ColorMath;
 
+  // WebApp Common GUI 기본 12개 테마 (체크리스트 필수)
   const THEMES = [
     { value: "light", label: "밝게" },
     { value: "dark", label: "어둡게" },
     { value: "gray", label: "스톤" },
     { value: "navy", label: "네이비" },
+    { value: "contrast", label: "고대비" },
+    { value: "brown", label: "브라운" },
+    { value: "gold", label: "골드" },
+    { value: "purple", label: "퍼플" },
+    { value: "ivory", label: "아이보리" },
+    { value: "pink", label: "핑크" },
+    { value: "custom", label: "사용자" },
     { value: "system", label: "시스템" }
   ];
+  const FONT_SCALE_MIN = 0.7;
+  const FONT_SCALE_MAX = 1.6;
+  const FONT_SCALE_STEP = 0.1;
   const FONT_SCALES = [
-    { value: "0.9", label: "작게" },
-    { value: "1", label: "보통" },
-    { value: "1.1", label: "크게" },
-    { value: "1.25", label: "아주 크게" }
+    { value: "0.9", label: "더 작게" },
+    { value: "1", label: "기본크기" },
+    { value: "1.1", label: "더 크게" }
   ];
-  // 「하이라이트」·「인터페이스」로 고를 수 있는 후보색
+  const FONT_FAMILIES = [
+    { value: "default", label: "기본" },
+    { value: "gothic", label: "고딕" },
+    { value: "serif", label: "명조" }
+  ];
+  const RAIL_SIDES = [
+    { value: "left", label: "왼쪽" },
+    { value: "right", label: "오른쪽" }
+  ];
+  const MAP_SEAS = [
+    { value: "theme", label: "하늘(기본)" },
+    { value: "blue", label: "파랑" },
+    { value: "teal", label: "청록" },
+    { value: "gray", label: "회색" },
+    { value: "custom", label: "직접" }
+  ];
+  const MAP_SEA_COLORS = {
+    light: { blue: "#a3c0f0", teal: "#a3d9d6", gray: "#c3c8cc" },
+    dark: { blue: "#2a4f8a", teal: "#24605f", gray: "#4a5054" }
+  };
+  const DEFAULT_CUSTOM_SEA = { light: "#add2ec", dark: "#2d536e" };
+  const MAP_PREFETCH_OPTIONS = [
+    { value: "wifi", label: "Wi-Fi에서만" },
+    { value: "always", label: "항상" },
+    { value: "never", label: "미리 받지 않음" }
+  ];
+  const MAP_LAYERS = [
+    { value: "admin", label: "행정구역도" },
+    { value: "satellite", label: "위성지도" }
+  ];
+  const MAP_ROAD_LEVELS = [
+    { value: "0", label: "0", title: "도로 숨김" },
+    { value: "1", label: "1", title: "도로 1단계" },
+    { value: "2", label: "2", title: "도로 2단계" }
+  ];
+  const MAP_APPS = [
+    { value: "naver", label: "네이버 지도", mark: "N" },
+    { value: "kakao", label: "카카오맵", mark: "K" },
+    { value: "google", label: "구글 지도", mark: "G" },
+    { value: "apple", label: "애플 지도", mark: "A" }
+  ];
+  const MAP_LAYOUTS = [
+    { value: "auto", label: "자동(기본)" },
+    { value: "vertical", label: "세로보기" },
+    { value: "split", label: "2단 보기" }
+  ];
+  const MAP_VERTICAL_ORDERS = [
+    { value: "map-first", label: "지도 우선" },
+    { value: "plan-first", label: "일정 우선" }
+  ];
+  const MAP_SPLIT_SIDES = [
+    { value: "left", label: "왼쪽" },
+    { value: "right", label: "오른쪽" }
+  ];
   const ACCENT_CANDIDATES = [
     { value: "#E53935", label: "빨강" },
     { value: "#FB8C00", label: "주황" },
@@ -50,27 +107,110 @@ window.SiteModules.Settings = (function () {
     { value: "#8E24AA", label: "보라" }
   ];
   const ACCENT_ROWS = [
-    { key: "accent", label: "하이라이트", hint: "선택·호버 면" },
+    { key: "accent", label: "강조색", hint: "선택·호버 면" },
     { key: "ui", label: "인터페이스", hint: "켜진 메뉴 글자" }
   ];
-  // 기본 테마는 기기의 밝게/어둡게 설정을 따르는 "시스템". 하이라이트·인터페이스는 테마가 정하는 색(자동)
-  const DEFAULTS = { theme: "system", fontScale: "1", accent: "auto", ui: "auto" };
-  const OPTIONS = { theme: THEMES, fontScale: FONT_SCALES };
+  const DEFAULT_CUSTOM_THEME = { bg: "#EDF5F2", fg: "#14302A", accent: "#0D7A6B" };
+  const CUSTOM_THEME_VARS = [
+    "--bg", "--surface", "--sunken", "--line", "--fg", "--muted",
+    "--active", "--tab-idle", "--scrim", "--day-sun", "--day-sat",
+    "--alert", "--accent-theme", "--paper"
+  ];
+  const DEFAULTS = {
+    theme: "system",
+    fontScale: "1",
+    fontFamily: "default",
+    railSide: "left",
+    accent: "auto",
+    ui: "auto",
+    mapSea: "theme",
+    customSea: Object.assign({}, DEFAULT_CUSTOM_SEA),
+    mapPrefetch: "wifi",
+    mapLayer: "admin",
+    mapRoadLevel: "1",
+    mapShowLegend: "auto",
+    mapShowTitlebar: "true",
+    mapFontScale: "1",
+    mapApp: "naver",
+    mapLayout: "auto",
+    mapVerticalOrder: "map-first",
+    mapSplitSide: "left",
+    mapSplitWidth: "",
+    mapSplitHeight: "",
+    customTheme: Object.assign({}, DEFAULT_CUSTOM_THEME)
+  };
+  const OPTIONS = {
+    theme: THEMES,
+    fontScale: FONT_SCALES,
+    fontFamily: FONT_FAMILIES,
+    railSide: RAIL_SIDES,
+    mapSea: MAP_SEAS,
+    mapPrefetch: MAP_PREFETCH_OPTIONS,
+    mapLayer: MAP_LAYERS,
+    mapRoadLevel: MAP_ROAD_LEVELS,
+    mapShowLegend: [{ value: "auto" }, { value: "true" }, { value: "false" }],
+    mapShowTitlebar: [{ value: "true" }, { value: "false" }],
+    mapApp: MAP_APPS,
+    mapLayout: MAP_LAYOUTS,
+    mapVerticalOrder: MAP_VERTICAL_ORDERS,
+    mapSplitSide: MAP_SPLIT_SIDES
+  };
 
   let current = load();
 
+  function normalizeCustomTheme(raw) {
+    const src = raw && typeof raw === "object" ? raw : {};
+    return {
+      bg: Color.isHex(src.bg) ? src.bg.toUpperCase() : DEFAULT_CUSTOM_THEME.bg,
+      fg: Color.isHex(src.fg) ? src.fg.toUpperCase() : DEFAULT_CUSTOM_THEME.fg,
+      accent: Color.isHex(src.accent) ? src.accent.toUpperCase() : DEFAULT_CUSTOM_THEME.accent
+    };
+  }
+
+  function normalizeFontScale(raw) {
+    const n = parseFloat(raw);
+    if (Number.isNaN(n)) return null;
+    const clamped = Math.round(Math.max(FONT_SCALE_MIN, Math.min(FONT_SCALE_MAX, n)) * 100) / 100;
+    return String(clamped);
+  }
+
+  function normalizeCustomSea(raw) {
+    const src = raw && typeof raw === "object" ? raw : {};
+    return {
+      light: Color.isHex(src.light) ? src.light.toLowerCase() : DEFAULT_CUSTOM_SEA.light,
+      dark: Color.isHex(src.dark) ? src.dark.toLowerCase() : DEFAULT_CUSTOM_SEA.dark
+    };
+  }
+
   function isAllowed(key, value) {
-    // 하이라이트·인터페이스는 「자동」 또는 색 값
     if (key === "accent" || key === "ui") return value === "auto" || Color.isHex(value);
-    return OPTIONS[key].some(option => option.value === value);
+    if (key === "customTheme" || key === "customSea") return value && typeof value === "object";
+    if (key === "fontScale" || key === "mapFontScale") {
+      const n = parseFloat(value);
+      return !Number.isNaN(n) && n >= FONT_SCALE_MIN && n <= FONT_SCALE_MAX;
+    }
+    if (key === "mapSplitWidth" || key === "mapSplitHeight") {
+      if (value === "") return true;
+      const n = parseInt(value, 10);
+      return !Number.isNaN(n) && n >= 240 && n <= 1600;
+    }
+    return OPTIONS[key] && OPTIONS[key].some(option => option.value === value);
   }
 
   function load() {
-    const settings = Object.assign({}, DEFAULTS);
+    const settings = Object.assign({}, DEFAULTS, {
+      customTheme: Object.assign({}, DEFAULT_CUSTOM_THEME),
+      customSea: Object.assign({}, DEFAULT_CUSTOM_SEA)
+    });
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       Object.keys(DEFAULTS).forEach(key => {
-        if (isAllowed(key, saved[key])) settings[key] = saved[key];
+        if (key === "customTheme") settings.customTheme = normalizeCustomTheme(saved.customTheme);
+        else if (key === "customSea") settings.customSea = normalizeCustomSea(saved.customSea);
+        else if (key === "fontScale" || key === "mapFontScale") {
+          const norm = normalizeFontScale(saved[key]);
+          if (norm !== null) settings[key] = norm;
+        } else if (isAllowed(key, saved[key])) settings[key] = saved[key];
       });
     } catch (err) {
       console.warn("[Settings] 설정을 읽지 못해 기본값을 씁니다:", err);
@@ -86,23 +226,77 @@ window.SiteModules.Settings = (function () {
     }
   }
 
-  // "시스템"은 기기의 밝게/어둡게 설정을 따른다
   function resolveSkin(theme) {
     if (theme !== "system") return theme;
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
-  function isDarkSkin() {
-    const skin = document.documentElement.getAttribute("data-skin");
-    return skin === "dark" || skin === "navy";
+  function isCustomDark(ct) {
+    return Color.contrast("#FFFFFF", ct.bg) > Color.contrast("#000000", ct.bg);
   }
 
-  /** 하이라이트 후보색 → 선택·호버 면 (밝은 테마는 옅게, 어두운 테마는 짙게) */
+  function isDarkSkin() {
+    const skin = document.documentElement.getAttribute("data-skin");
+    return skin === "dark" || skin === "navy" || skin === "contrast" ||
+      document.documentElement.getAttribute("data-tone") === "dark";
+  }
+
+  /** 사용자 테마(custom) 역할 색 계산 (rules/screen.md 「사용자 테마」) */
+  function computeCustomTokens(ct) {
+    const dark = isCustomDark(ct);
+    const surface = dark ? Color.mix(ct.fg, ct.bg, 0.05) : Color.mix("#FFFFFF", ct.bg, 0.6);
+    const sunken = dark ? Color.mix("#000000", ct.bg, 0.3) : Color.mix(ct.fg, ct.bg, 0.06);
+    const line = Color.mix(ct.fg, ct.bg, dark ? 0.16 : 0.15);
+    const active = Color.mix(ct.fg, ct.bg, dark ? 0.12 : 0.1);
+    const surfaces = [ct.bg, surface, sunken];
+    const minContrast = c => Math.min(...surfaces.map(s => Color.contrast(c, s)));
+
+    let mutedRatio = 0.62;
+    let muted = Color.mix(ct.fg, ct.bg, mutedRatio);
+    while (mutedRatio < 1 && minContrast(muted) < 4.5) {
+      mutedRatio = Math.min(1, mutedRatio + 0.05);
+      muted = Color.mix(ct.fg, ct.bg, mutedRatio);
+    }
+    const fitToSurfaces = (hex, target) => {
+      const toward = dark ? "#FFFFFF" : "#000000";
+      let out = hex;
+      for (let r = 0.05; r <= 1 && minContrast(out) < target; r += 0.05) {
+        out = Color.mix(toward, hex, Math.min(1, r));
+      }
+      return out;
+    };
+
+    return {
+      dark,
+      tokens: {
+        "--bg": ct.bg,
+        "--surface": surface,
+        "--sunken": sunken,
+        "--line": line,
+        "--fg": ct.fg,
+        "--muted": muted,
+        "--active": active,
+        "--tab-idle": active,
+        "--scrim": dark ? "rgba(0, 0, 0, 0.6)" : "rgba(0, 0, 0, 0.42)",
+        "--day-sun": fitToSurfaces(dark ? "#F0958D" : "#B3261E", 4.5),
+        "--day-sat": fitToSurfaces(dark ? "#8FB4EF" : "#2456A6", 4.5),
+        "--alert": fitToSurfaces(dark ? "#FF8A80" : "#C62828", 4.5),
+        "--accent-theme": ct.accent,
+        "--paper": surface
+      }
+    };
+  }
+
+  function clearCustomThemeVars(rootEl) {
+    CUSTOM_THEME_VARS.forEach(name => rootEl.style.removeProperty(name));
+    rootEl.style.removeProperty("color-scheme");
+    rootEl.removeAttribute("data-tone");
+  }
+
   function accentFace(hex, dark) {
     return dark ? Color.tone(hex, 0.6, 10, 50, 22) : Color.tone(hex, 0.6, 10, 60, 88);
   }
 
-  /** 인터페이스 후보색 → 켜진 메뉴 글자 (선택 면 위에서 4.5:1 이상) */
   function uiText(hex, face, dark) {
     return Color.ensureContrast(hex, face, 4.5, dark);
   }
@@ -117,11 +311,10 @@ window.SiteModules.Settings = (function () {
       if (Object.keys(tokens).length) localStorage.setItem(ACCENT_TOKENS_KEY, JSON.stringify(tokens));
       else localStorage.removeItem(ACCENT_TOKENS_KEY);
     } catch (err) {
-      console.warn("[Settings] 하이라이트 색을 저장하지 못했습니다:", err);
+      console.warn("[Settings] 강조색 토큰을 저장하지 못했습니다:", err);
     }
   }
 
-  // 테마를 적용한 뒤, 강제로 고른 하이라이트·인터페이스 색을 덮어쓴다
   function applyAccent() {
     const rootEl = document.documentElement;
     const dark = isDarkSkin();
@@ -138,21 +331,56 @@ window.SiteModules.Settings = (function () {
     saveAccentTokens(tokens);
   }
 
+  function syncCustomIcons() {
+    const ct = current.customTheme;
+    const ring = isCustomDark(ct) ? "#141615" : "#ffffff";
+    document.querySelectorAll('.theme-icon[data-theme-icon="custom"]').forEach(el => {
+      el.style.setProperty("--theme-ring", ring);
+      el.style.setProperty("--theme-core", ct.accent);
+    });
+  }
+
   function apply() {
     const rootEl = document.documentElement;
     rootEl.style.removeProperty("--active");
     rootEl.style.removeProperty("--sidebar-active-color");
+    clearCustomThemeVars(rootEl);
+
     const skin = resolveSkin(current.theme);
     if (skin === "light") rootEl.removeAttribute("data-skin");
     else rootEl.setAttribute("data-skin", skin);
+
+    if (skin === "custom") {
+      const { dark, tokens } = computeCustomTokens(current.customTheme);
+      Object.keys(tokens).forEach(k => rootEl.style.setProperty(k, tokens[k]));
+      rootEl.style.colorScheme = dark ? "dark" : "light";
+      if (dark) rootEl.setAttribute("data-tone", "dark");
+    }
+
     applyAccent();
     rootEl.style.setProperty("--font-scale", current.fontScale);
+
+    if (current.fontFamily && current.fontFamily !== "default") rootEl.setAttribute("data-font", current.fontFamily);
+    else rootEl.removeAttribute("data-font");
+
+    if (current.railSide === "right") rootEl.setAttribute("data-rail-side", "right");
+    else rootEl.removeAttribute("data-rail-side");
+
+    if (!current.mapSea || current.mapSea === "theme") {
+      rootEl.style.removeProperty("--map-sea");
+    } else if (current.mapSea === "custom") {
+      const tone = isDarkSkin() ? "dark" : "light";
+      rootEl.style.setProperty("--map-sea", (current.customSea && current.customSea[tone]) || DEFAULT_CUSTOM_SEA[tone]);
+    } else {
+      const seaMap = isDarkSkin() ? MAP_SEA_COLORS.dark : MAP_SEA_COLORS.light;
+      if (seaMap[current.mapSea]) rootEl.style.setProperty("--map-sea", seaMap[current.mapSea]);
+    }
+
+    syncCustomIcons();
+    const header = window.SiteModules && window.SiteModules.Header;
+    if (header && typeof header.syncMenuSide === "function") header.syncMenuSide();
   }
 
-  /**
-   * 하이라이트·인터페이스의 후보색: 정해 둔 목록.
-   * 지금 고른 색이 후보에 없으면(예전에 다른 후보에서 고른 경우 등) 「지금 색」으로 덧붙인다.
-   */
   function accentCandidates(key) {
     let list = ACCENT_CANDIDATES;
     const value = current[key];
@@ -171,13 +399,15 @@ window.SiteModules.Settings = (function () {
       console.warn(`[Settings] 허용되지 않은 값입니다: ${key}=${value}`);
       return;
     }
-    current[key] = value;
+    current[key] = key === "customTheme" ? normalizeCustomTheme(value)
+      : key === "fontScale" ? (normalizeFontScale(value) || DEFAULTS.fontScale)
+      : value;
     save();
     apply();
   }
 
   function reset() {
-    current = Object.assign({}, DEFAULTS);   // 팔레트 색은 따로 저장하므로 그대로 둔다(그 줄의 「기본값」으로 되돌린다)
+    current = Object.assign({}, DEFAULTS, { customTheme: Object.assign({}, DEFAULT_CUSTOM_THEME) });
     save();
     apply();
   }
@@ -192,6 +422,165 @@ window.SiteModules.Settings = (function () {
     controls.className = "controls-line";
     row.append(label, controls);
     return { row, controls };
+  }
+
+  function createPillButton(text) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pill-btn";
+    btn.textContent = text;
+    return btn;
+  }
+
+  function createThemeButton(option) {
+    const btn = createPillButton("");
+    btn.classList.add("theme-choice");
+    btn.title = option.label;
+    const icon = document.createElement("span");
+    icon.className = "theme-icon";
+    icon.dataset.themeIcon = option.value;
+    icon.setAttribute("aria-hidden", "true");
+    if (option.value === "custom") {
+      icon.style.setProperty("--theme-ring", isCustomDark(current.customTheme) ? "#141615" : "#ffffff");
+      icon.style.setProperty("--theme-core", current.customTheme.accent);
+    }
+    const name = document.createElement("span");
+    name.className = "theme-name";
+    name.textContent = option.label;
+    btn.append(icon, name);
+    return btn;
+  }
+
+  function announceTheme(option) {
+    const header = window.SiteModules && window.SiteModules.Header;
+    if (header && typeof header.toast === "function") header.toast(`테마: ${option.label}`);
+  }
+
+  let accentRowEls = [];
+  let customBoxEl = null;
+
+  function contrastGrade(ratio) {
+    if (ratio >= 7) return "AAA";
+    if (ratio >= 4.5) return "AA";
+    if (ratio >= 3) return "선 · 그림 AA";
+    return "낮음";
+  }
+
+  function createCustomThemeBox() {
+    const box = document.createElement("div");
+    box.className = "custom-theme-box";
+    box.id = "custom-theme-box";
+    box.hidden = current.theme !== "custom";
+
+    const fields = [
+      { key: "bg", label: "바탕" },
+      { key: "fg", label: "글자" },
+      { key: "accent", label: "강조" }
+    ];
+    const inputs = {};
+    const contrastLabels = {};
+
+    const updateColor = (key, hex) => {
+      const next = Object.assign({}, current.customTheme, { [key]: hex.toUpperCase() });
+      set("customTheme", next);
+      syncBox();
+      refreshAccentRows();
+    };
+
+    fields.forEach(f => {
+      const row = document.createElement("div");
+      row.className = "custom-theme-row";
+      const lbl = document.createElement("span");
+      lbl.className = "custom-theme-label";
+      lbl.textContent = f.label;
+      const picker = document.createElement("input");
+      picker.type = "color";
+      picker.className = "custom-theme-picker";
+      picker.setAttribute("aria-label", `사용자 테마 ${f.label} 색`);
+      const hexInput = document.createElement("input");
+      hexInput.type = "text";
+      hexInput.className = "custom-theme-hex";
+      hexInput.setAttribute("aria-label", `사용자 테마 ${f.label} 코드`);
+      picker.addEventListener("input", () => updateColor(f.key, picker.value));
+      hexInput.addEventListener("input", () => {
+        if (Color.isHex(hexInput.value.trim())) updateColor(f.key, hexInput.value.trim());
+      });
+      hexInput.addEventListener("blur", () => {
+        hexInput.value = current.customTheme[f.key];
+      });
+      inputs[f.key] = { picker, hexInput };
+      row.append(lbl, picker, hexInput);
+      if (f.key !== "bg") {
+        const ratio = document.createElement("span");
+        ratio.className = "custom-theme-contrast";
+        contrastLabels[f.key] = ratio;
+        row.appendChild(ratio);
+      }
+      box.appendChild(row);
+    });
+
+    const warn = document.createElement("div");
+    warn.className = "custom-theme-warn";
+    warn.setAttribute("role", "status");
+    warn.hidden = true;
+    box.appendChild(warn);
+
+    const actions = document.createElement("div");
+    actions.className = "custom-theme-actions";
+    const swapBtn = createPillButton("바탕 · 글자 맞바꾸기");
+    swapBtn.addEventListener("click", () => {
+      const ct = current.customTheme;
+      set("customTheme", { bg: ct.fg, fg: ct.bg, accent: ct.accent });
+      syncBox();
+      refreshAccentRows();
+    });
+    const initBtn = createPillButton("처음 색으로");
+    initBtn.addEventListener("click", () => {
+      set("customTheme", Object.assign({}, DEFAULT_CUSTOM_THEME));
+      syncBox();
+      refreshAccentRows();
+    });
+    actions.append(swapBtn, initBtn);
+    box.appendChild(actions);
+
+    function syncBox() {
+      const ct = current.customTheme;
+      fields.forEach(f => {
+        inputs[f.key].picker.value = ct[f.key].toLowerCase();
+        if (document.activeElement !== inputs[f.key].hexInput) inputs[f.key].hexInput.value = ct[f.key];
+      });
+      const fgRatio = Color.contrast(ct.fg, ct.bg);
+      const acRatio = Color.contrast(ct.accent, ct.bg);
+      contrastLabels.fg.textContent = `${fgRatio.toFixed(1)}:1 (${contrastGrade(fgRatio)})`;
+      contrastLabels.accent.textContent = `${acRatio.toFixed(1)}:1 (${contrastGrade(acRatio)})`;
+
+      warn.replaceChildren();
+      const dark = isCustomDark(ct);
+      if (fgRatio < 4.5) {
+        const msg = document.createElement("span");
+        msg.textContent = "글자 대비가 낮습니다(4.5:1 미만).";
+        const fix = createPillButton("글자색 자동");
+        fix.addEventListener("click", () => {
+          const base = dark ? "#FFFFFF" : "#000000";
+          const target = Color.ensureContrast(Color.mix(ct.bg, base, 0.1), ct.bg, 7, dark);
+          updateColor("fg", target);
+        });
+        warn.append(msg, fix);
+      }
+      if (acRatio < 3) {
+        const msg = document.createElement("span");
+        msg.textContent = "강조 대비가 낮습니다(3:1 미만).";
+        const fix = createPillButton("강조색 맞추기");
+        fix.addEventListener("click", () => {
+          updateColor("accent", Color.ensureContrast(ct.accent, ct.bg, 4.5, dark));
+        });
+        warn.append(msg, fix);
+      }
+      warn.hidden = warn.childNodes.length === 0;
+    }
+
+    syncBox();
+    return box;
   }
 
   function createChoiceRow(labelText, key) {
@@ -210,7 +599,8 @@ window.SiteModules.Settings = (function () {
         set(key, option.value);
         markPressed();
         if (key === "theme") {
-          refreshAccentRows();   // 후보색과 견본의 밝기가 테마를 따라 바뀐다
+          if (customBoxEl) customBoxEl.hidden = option.value !== "custom";
+          refreshAccentRows();
           announceTheme(option);
         }
       });
@@ -219,43 +609,6 @@ window.SiteModules.Settings = (function () {
     return row;
   }
 
-  function createPillButton(text) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "pill-btn";
-    btn.textContent = text;
-    return btn;
-  }
-
-  /**
-   * 테마 단추: 테마 아이콘(공유 파일 sh-standard/webapp-common-gui/theme-icon.css)과 이름.
-   * 넓은 화면은 아이콘과 이름, 좁은 화면은 아이콘만 보인다(이름은 읽어 주기와 title로 남는다).
-   * 고른 것은 아이콘의 바깥 고리로 보인다. 헤더 설정 패널의 「테마」 줄도 이 단추를 쓴다.
-   */
-  function createThemeButton(option) {
-    const btn = createPillButton("");
-    btn.classList.add("theme-choice");
-    btn.title = option.label;
-    const icon = document.createElement("span");
-    icon.className = "theme-icon";
-    icon.dataset.themeIcon = option.value;
-    icon.setAttribute("aria-hidden", "true");
-    const name = document.createElement("span");
-    name.className = "theme-name";
-    name.textContent = option.label;
-    btn.append(icon, name);
-    return btn;
-  }
-
-  /** 바꾼 테마는 헤더의 토스트로만 알린다 (screen.md 「테마 아이콘」 · 「토스트」) */
-  function announceTheme(option) {
-    const header = window.SiteModules && window.SiteModules.Header;
-    if (header && typeof header.toast === "function") header.toast(`테마: ${option.label}`);
-  }
-
-  let accentRowEls = [];
-
-  /** 하이라이트·인터페이스 줄: 「자동」과 후보색 견본. 견본은 테마에 맞춰 다듬은 실제 색으로 보인다. */
   function createAccentRow(row) {
     const { row: rowEl, controls } = createRow(row.label);
     rowEl.dataset.accentRow = row.key;
@@ -289,7 +642,6 @@ window.SiteModules.Settings = (function () {
       btn.className = "color-swatch";
       btn.dataset.setting = row.key;
       btn.dataset.value = c.value;
-      // 견본은 테마에 맞춰 다듬은 실제 색: 하이라이트는 면, 인터페이스는 지금 선택 면 위의 글자
       const shown = row.key === "accent" ? accentFace(c.value, dark) : uiText(c.value, face, dark);
       btn.style.setProperty("--swatch", shown);
       btn.style.setProperty("--swatch-face", row.key === "ui" ? face : shown);
@@ -304,7 +656,6 @@ window.SiteModules.Settings = (function () {
     return rowEl;
   }
 
-  // 테마나 색을 바꾸면 후보와 견본을 다시 그린다 (자리는 그대로, 누르던 단추에 초점을 돌려준다)
   function refreshAccentRows() {
     const focused = document.activeElement;
     const focusKey = focused && focused.dataset ? focused.dataset.setting + "|" + focused.dataset.value : "";
@@ -319,15 +670,563 @@ window.SiteModules.Settings = (function () {
     }));
   }
 
-  /** 전체 설정 페이지의 내용을 container 안에 그린다. */
-  function renderPage(container) {
-    if (!container) return;
+  /** 글자 크기 줄(본문 · 지도 공통): 더 작게 · 기본크기 · 더 크게(계속 중첩) + 현재 크기 수치 출력 */
+  function createFontScaleRow(labelText = "글자 크기", key = "fontScale", readoutId = "font-scale-value") {
+    const { row, controls } = createRow(labelText);
+    const decBtn = createPillButton("더 작게");
+    decBtn.dataset.setting = key;
+    decBtn.dataset.action = "decrease";
+
+    const resetBtn = createPillButton("기본크기");
+    resetBtn.dataset.setting = key;
+    resetBtn.dataset.value = "1";
+
+    const incBtn = createPillButton("더 크게");
+    incBtn.dataset.setting = key;
+    incBtn.dataset.action = "increase";
+
+    const readout = document.createElement("span");
+    readout.className = "font-scale-value";
+    readout.id = readoutId;
+    readout.setAttribute("aria-live", "polite");
+
+    function sync() {
+      const val = parseFloat(current[key]) || 1;
+      const pct = Math.round(val * 100);
+      readout.textContent = `${pct}%`;
+      decBtn.disabled = val <= FONT_SCALE_MIN + 0.001;
+      incBtn.disabled = val >= FONT_SCALE_MAX - 0.001;
+      resetBtn.setAttribute("aria-pressed", String(Math.abs(val - 1) < 0.001));
+    }
+
+    decBtn.addEventListener("click", () => {
+      const next = Math.round(((parseFloat(current[key]) || 1) - FONT_SCALE_STEP) * 100) / 100;
+      set(key, String(Math.max(FONT_SCALE_MIN, next)));
+      sync();
+    });
+    resetBtn.addEventListener("click", () => {
+      set(key, "1");
+      sync();
+    });
+    incBtn.addEventListener("click", () => {
+      const next = Math.round(((parseFloat(current[key]) || 1) + FONT_SCALE_STEP) * 100) / 100;
+      set(key, String(Math.min(FONT_SCALE_MAX, next)));
+      sync();
+    });
+
+    controls.append(decBtn, resetBtn, incBtn, readout);
+    sync();
+    return row;
+  }
+
+  /** plans 표준: 지도 바다(동그라미 스와치 5종 + 직접 색 편집 + 240×80 SVG 미리보기) */
+  function createSeaPickerRow() {
+    const { row, controls } = createRow("바다색");
+    controls.classList.add("set-stack");
+
+    const swatches = document.createElement("div");
+    swatches.className = "set-sea-swatches";
+    swatches.setAttribute("role", "radiogroup");
+    swatches.setAttribute("aria-label", "지도 바다 색");
+
+    const customWrap = document.createElement("div");
+    customWrap.className = "custom-theme-box";
+    customWrap.id = "custom-sea-box";
+    customWrap.hidden = current.mapSea !== "custom";
+
+    const buildCustomSeaUI = () => {
+      customWrap.innerHTML = "";
+      const tone = isDarkSkin() ? "dark" : "light";
+      const note = document.createElement("div");
+      note.className = "set-sub-note";
+      note.textContent = `밝은 테마와 어두운 테마에 따로 고릅니다. 지금은 ${tone === "dark" ? "어두운" : "밝은"} 테마입니다.`;
+      customWrap.appendChild(note);
+
+      ["light", "dark"].forEach(t => {
+        const line = document.createElement("div");
+        line.className = "custom-theme-row";
+        const lbl = document.createElement("span");
+        lbl.className = "custom-theme-label";
+        lbl.textContent = t === "dark" ? "어두운" : "밝은";
+        const picker = document.createElement("input");
+        picker.type = "color";
+        picker.className = "custom-theme-picker";
+        picker.value = current.customSea[t];
+        const hex = document.createElement("input");
+        hex.type = "text";
+        hex.className = "custom-theme-hex";
+        hex.value = current.customSea[t];
+        const applyHex = (v) => {
+          const next = Object.assign({}, current.customSea, { [t]: v.toLowerCase() });
+          set("customSea", next);
+          syncSwatches();
+        };
+        picker.addEventListener("input", () => { hex.value = picker.value; applyHex(picker.value); });
+        hex.addEventListener("input", () => {
+          if (Color.isHex(hex.value.trim())) { picker.value = hex.value.trim(); applyHex(hex.value.trim()); }
+        });
+        line.append(lbl, picker, hex);
+        customWrap.appendChild(line);
+      });
+
+      const resetSeaBtn = createPillButton("하늘색으로");
+      resetSeaBtn.addEventListener("click", () => {
+        set("customSea", Object.assign({}, DEFAULT_CUSTOM_SEA));
+        buildCustomSeaUI();
+        syncSwatches();
+      });
+      customWrap.appendChild(resetSeaBtn);
+    };
+
+    const preview = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    preview.setAttribute("class", "set-sea-preview");
+    preview.setAttribute("viewBox", "0 0 240 80");
+    preview.setAttribute("aria-hidden", "true");
+    preview.innerHTML = `
+      <rect width="240" height="80" style="fill:var(--map-sea)"/>
+      <path d="M0 0 H104 C96 14 110 24 94 38 C82 48 88 62 72 80 H0 Z" style="fill:var(--sunken);stroke:var(--map-edge,var(--surface));stroke-width:1.2"/>
+      <path d="M0 0 H58 C54 14 64 24 50 34 L0 40 Z" style="fill:color-mix(in srgb,var(--accent-theme,var(--fg)) 22%,var(--surface));stroke:var(--map-edge,var(--surface));stroke-width:1.2"/>
+      <path d="M178 46 C190 36 212 40 216 52 C220 64 198 72 184 67 C172 63 170 54 178 46 Z" style="fill:var(--sunken);stroke:var(--map-edge,var(--surface));stroke-width:1.2"/>
+      <path d="M34 20 L80 34 L196 56" style="fill:none;stroke:var(--surface);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+      <path d="M34 20 L80 34 L196 56" style="fill:none;stroke:var(--accent-theme,var(--fg));stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+      <circle cx="34" cy="20" r="4.5" style="fill:var(--accent-theme,var(--fg));stroke:var(--surface);stroke-width:1.5"/>
+      <circle cx="196" cy="56" r="4.5" style="fill:var(--accent-theme,var(--fg));stroke:var(--surface);stroke-width:1.5"/>
+      <circle cx="140" cy="45" r="5.5" style="fill:var(--alert);stroke:var(--surface);stroke-width:2"/>
+    `;
+
+    function swatchColor(val) {
+      if (val === "theme") return "var(--map-sea-theme, #add2ec)";
+      const tone = isDarkSkin() ? "dark" : "light";
+      if (val === "custom") return current.customSea[tone];
+      return MAP_SEA_COLORS[tone][val] || "#add2ec";
+    }
+
+    function syncSwatches() {
+      swatches.querySelectorAll("button").forEach(b => {
+        const on = b.dataset.value === current.mapSea;
+        b.setAttribute("aria-checked", String(on));
+        b.classList.toggle("is-on", on);
+        const dot = b.querySelector("i");
+        if (dot) dot.style.background = swatchColor(b.dataset.value);
+      });
+      customWrap.hidden = current.mapSea !== "custom";
+    }
+
+    MAP_SEAS.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("role", "radio");
+      btn.className = "set-sea-swatch";
+      btn.dataset.setting = "mapSea";
+      btn.dataset.value = opt.value;
+      btn.innerHTML = `<i aria-hidden="true"></i><span>${opt.label}</span>`;
+      btn.addEventListener("click", () => {
+        set("mapSea", opt.value);
+        if (opt.value === "custom") buildCustomSeaUI();
+        syncSwatches();
+      });
+      swatches.appendChild(btn);
+    });
+
+    if (current.mapSea === "custom") buildCustomSeaUI();
+    syncSwatches();
+    controls.append(swatches, customWrap, preview);
+    return row;
+  }
+
+  /** plans 표준: 지도 미리 받기(알약형 세그먼트 3칸) + 저장한 지도 자료(geo-v1) */
+  function createMapPrefetchRow() {
+    const { row, controls } = createRow("지도 미리 받기");
+    controls.classList.add("set-stack");
+    const seg = document.createElement("div");
+    seg.className = "set-seg";
+    seg.setAttribute("role", "radiogroup");
+    seg.setAttribute("aria-label", "지도 미리 받기");
+
+    const note = document.createElement("div");
+    note.className = "set-sub-note";
+    const noteText = {
+      wifi: "Wi-Fi · PC에서 지도 자료를 미리 받습니다.",
+      always: "연결 종류와 상관없이 지도 자료를 미리 받습니다.",
+      never: "자동으로 미리 받지 않고 지도를 열 때만 받습니다."
+    };
+
+    const sync = () => {
+      seg.querySelectorAll("button").forEach(b => {
+        const on = b.dataset.value === current.mapPrefetch;
+        b.setAttribute("aria-checked", String(on));
+        b.classList.toggle("is-on", on);
+      });
+      note.textContent = noteText[current.mapPrefetch] || "";
+    };
+
+    MAP_PREFETCH_OPTIONS.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("role", "radio");
+      btn.dataset.setting = "mapPrefetch";
+      btn.dataset.value = opt.value;
+      btn.textContent = opt.label;
+      btn.addEventListener("click", () => {
+        set("mapPrefetch", opt.value);
+        sync();
+      });
+      seg.appendChild(btn);
+    });
+    sync();
+    controls.append(seg, note);
+    return row;
+  }
+
+  function createSavedMapDataRow() {
+    const { row, controls } = createRow("저장한 지도 자료");
+    controls.classList.add("set-stack");
+    const box = document.createElement("div");
+    box.className = "set-saved-geo";
+    box.textContent = "읽는 중…";
+
+    const GEO_BASE = "https://iseohyun.github.io/geo/";
+    const COUNTRY_LABELS = { kr: "한국", jp: "일본", cn: "중국", tw: "대만", world: "세계지도" };
+    const COUNTRY_ORDER = ["kr", "jp", "cn", "tw", "world"];
+    const Icons = window.SiteModules && window.SiteModules.Icons;
+    if (Icons && Icons.ensureSprite) Icons.ensureSprite();
+    const ico = (name) => (Icons && Icons.html ? Icons.html(name, "ico-sm") : "");
+    const fmtBytes = (b) => b >= 1024 * 1024 ? `${(b / (1024 * 1024)).toFixed(1)}MB` : `${Math.max(1, Math.round(b / 1024))}KB`;
+
+    function countryOfRoadCell(cell) {
+      const [lat, lng] = cell.split("_").map(Number);
+      if (lat >= 33 && lat <= 38 && lng >= 124 && lng <= 130) return "kr";
+      if (lat >= 24 && lat <= 45 && lng >= 122 && lng <= 146) return "jp";
+      return "cn";
+    }
+
+    function classifyGeoUrl(url) {
+      const rel = url.startsWith(GEO_BASE) ? url.slice(GEO_BASE.length).replace(/\?.*$/, "") : url.replace(/^https?:\/\/[^/]+\//, "").replace(/\?.*$/, "");
+      if (rel === "catalog.json" || /(?:^|\/)manifest\.json$/.test(rel)) return null;
+      const mCountries = rel.match(/(?:^|\/)(?:countries|admin)\/([a-z]{2})\//);
+      if (mCountries) return { country: mCountries[1], kind: "admin" };
+      const mRootCc = rel.match(/^([a-z]{2})\//);
+      if (mRootCc) return { country: mRootCc[1], kind: "admin" };
+      const mRoad = rel.match(/(?:^|\/)roads\/(-?\d+_-?\d+)\.json$/);
+      if (mRoad) return { country: countryOfRoadCell(mRoad[1]), kind: "roads" };
+      if (/(?:^|\/)world\//.test(rel)) return { country: "world", kind: "admin" };
+      return null;
+    }
+
+    async function refreshCell(urls) {
+      if (typeof caches === "undefined" || !urls.length) return;
+      const c = await caches.open("geo-v1");
+      await Promise.allSettled(urls.map(async (u) => {
+        await c.delete(u);
+        const res = await fetch(`${u}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const text = await res.text();
+          await c.put(u, new Response(text, {
+            headers: { "content-type": "application/json", "x-geo-bytes": String(new Blob([text]).size) }
+          }));
+        }
+      }));
+      refresh();
+    }
+
+    async function deleteCell(urls) {
+      if (typeof caches === "undefined" || !urls.length) return;
+      const c = await caches.open("geo-v1");
+      await Promise.allSettled(urls.map((u) => c.delete(u)));
+      refresh();
+    }
+
+    async function refresh() {
+      if (typeof caches === "undefined") {
+        box.textContent = "저장한 지도 자료가 없습니다.";
+        return;
+      }
+      try {
+        const c = await caches.open("geo-v1");
+        const keys = await c.keys();
+        let catalog = null;
+        const catHit = await c.match(GEO_BASE + "catalog.json");
+        if (catHit) {
+          try { catalog = await catHit.json(); } catch (_) { /* ignore */ }
+        }
+
+        const groups = new Map();
+        const ensure = (cc) => {
+          if (!groups.has(cc)) {
+            groups.set(cc, {
+              cc,
+              label: COUNTRY_LABELS[cc] || cc.toUpperCase(),
+              admin: { bytes: 0, urls: [], ver: "" },
+              roads: { bytes: 0, urls: [], ver: "" }
+            });
+          }
+          return groups.get(cc);
+        };
+
+        for (const req of keys) {
+          const info = classifyGeoUrl(req.url);
+          if (!info) continue;
+          const res = await c.match(req);
+          if (!res) continue;
+          const bytes = Number(res.headers.get("x-geo-bytes")) || (await res.clone().arrayBuffer()).byteLength;
+          const hash = res.headers.get("x-geo-hash") || "";
+          const g = ensure(info.country);
+          const slot = g[info.kind];
+          slot.bytes += bytes;
+          slot.urls.push(req.url);
+          if (!slot.ver) {
+            if (info.kind === "admin" && info.country === "world" && catalog && catalog.world && catalog.world.ver) {
+              slot.ver = `v${catalog.world.ver}`;
+            } else if (info.kind === "admin" && catalog && catalog.countries && catalog.countries[info.country] && catalog.countries[info.country].admin) {
+              slot.ver = `v${catalog.countries[info.country].admin.ver || "1.0"}`;
+            } else if (info.kind === "roads" && catalog && catalog.roads && catalog.roads.ver) {
+              slot.ver = `v${catalog.roads.ver}`;
+            } else if (hash) {
+              slot.ver = `v.${hash.slice(0, 6)}`;
+            } else {
+              slot.ver = "v1.0";
+            }
+          }
+        }
+
+        const rows = [...groups.values()].sort((a, b) => {
+          const ia = COUNTRY_ORDER.indexOf(a.cc);
+          const ib = COUNTRY_ORDER.indexOf(b.cc);
+          return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.label.localeCompare(b.label, "ko");
+        });
+
+        if (!rows.length) {
+          box.textContent = "저장한 지도 자료가 없습니다.";
+          return;
+        }
+
+        const table = document.createElement("table");
+        table.className = "set-geo-table";
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th></th>
+              <th>행정지도</th>
+              <th>도로정보</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        `;
+        const tbody = table.querySelector("tbody");
+
+        const renderCell = (td, label, kindLabel, slot) => {
+          if (!slot.urls.length) {
+            td.innerHTML = `<span class="set-geo-empty">—</span>`;
+            return;
+          }
+          const wrap = document.createElement("div");
+          wrap.className = "set-geo-cell";
+          const meta = document.createElement("span");
+          meta.className = "set-geo-meta";
+          meta.textContent = `${fmtBytes(slot.bytes)} (${slot.ver})`;
+
+          const refBtn = document.createElement("button");
+          refBtn.type = "button";
+          refBtn.className = "set-geo-icon-btn";
+          refBtn.dataset.geoAction = "refresh";
+          refBtn.title = `${label} ${kindLabel} 새로고침`;
+          refBtn.setAttribute("aria-label", refBtn.title);
+          refBtn.innerHTML = ico("refresh-cw");
+          refBtn.addEventListener("click", () => { refBtn.disabled = true; refreshCell(slot.urls); });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "set-geo-icon-btn";
+          delBtn.dataset.geoAction = "delete";
+          delBtn.title = `${label} ${kindLabel} 삭제`;
+          delBtn.setAttribute("aria-label", delBtn.title);
+          delBtn.innerHTML = ico("trash");
+          delBtn.addEventListener("click", () => { delBtn.disabled = true; deleteCell(slot.urls); });
+
+          wrap.append(meta, refBtn, delBtn);
+          td.appendChild(wrap);
+        };
+
+        rows.forEach((r) => {
+          const tr = document.createElement("tr");
+          tr.dataset.geoCountry = r.cc;
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = r.label;
+          const tdAdmin = document.createElement("td");
+          tdAdmin.dataset.geoKind = "admin";
+          const tdRoads = document.createElement("td");
+          tdRoads.dataset.geoKind = "roads";
+          renderCell(tdAdmin, r.label, "행정지도", r.admin);
+          renderCell(tdRoads, r.label, "도로정보", r.roads);
+          tr.append(th, tdAdmin, tdRoads);
+          tbody.appendChild(tr);
+        });
+
+        box.innerHTML = "";
+        box.appendChild(table);
+      } catch (_) {
+        box.textContent = "저장한 지도 자료가 없습니다.";
+      }
+    }
+    refresh();
+    controls.appendChild(box);
+    return row;
+  }
+
+  /** plans 표준: 기본 지도 앱(40px 둥근 사각 브랜드 마크, 선택된 앱만 컬러·고리, 나머지는 흑백·흐리게) */
+  function createMapAppPickerRow() {
+    const { row, controls } = createRow("기본 지도 앱");
+    const wrap = document.createElement("div");
+    wrap.className = "set-map-apps";
+    wrap.setAttribute("role", "radiogroup");
+    wrap.setAttribute("aria-label", "기본 지도 앱");
+
+    const sync = () => {
+      wrap.querySelectorAll("button").forEach(b => {
+        const on = b.dataset.value === current.mapApp;
+        b.setAttribute("aria-checked", String(on));
+        b.classList.toggle("is-on", on);
+      });
+    };
+
+    MAP_APPS.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("role", "radio");
+      btn.className = "set-map-app";
+      btn.dataset.setting = "mapApp";
+      btn.dataset.value = opt.value;
+      btn.innerHTML = `<span class="set-map-mark set-mark-${opt.value}" aria-hidden="true">${opt.mark}</span><span class="set-map-app-lbl">${opt.label}</span>`;
+      btn.addEventListener("click", () => {
+        set("mapApp", opt.value);
+        sync();
+      });
+      wrap.appendChild(btn);
+    });
+    sync();
+    controls.appendChild(wrap);
+    return row;
+  }
+
+  /** 지도 도로 표시 원형 버튼 줄(0 · 1 · 2, 텍스트 미표시 표준) */
+  function createMapRoadRow() {
+    const { row, controls } = createRow("도로 표시");
+    MAP_ROAD_LEVELS.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cg-map-pop-circle";
+      btn.textContent = opt.label;
+      btn.title = opt.title;
+      btn.setAttribute("aria-label", opt.title);
+      btn.dataset.setting = "mapRoadLevel";
+      btn.dataset.value = opt.value;
+      btn.setAttribute("aria-pressed", String(current.mapRoadLevel === opt.value));
+      btn.addEventListener("click", () => {
+        set("mapRoadLevel", opt.value);
+        controls.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.value === opt.value)));
+      });
+      controls.appendChild(btn);
+    });
+    return row;
+  }
+
+  /** 지도 범례 · 타이틀바 표시 체크박스 줄 */
+  function createMapLegendRow() {
+    const { row, controls } = createRow("표시");
+    const lblLegend = document.createElement("label");
+    lblLegend.className = "cal-filter-chip";
+    const chkLegend = document.createElement("input");
+    chkLegend.type = "checkbox";
+    chkLegend.dataset.setting = "mapShowLegend";
+    chkLegend.checked = current.mapShowLegend === "auto" ? window.innerWidth > 600 : current.mapShowLegend === "true";
+    chkLegend.addEventListener("change", () => set("mapShowLegend", chkLegend.checked ? "true" : "false"));
+    lblLegend.append(chkLegend, " 범례");
+
+    const lblTitlebar = document.createElement("label");
+    lblTitlebar.className = "cal-filter-chip";
+    const chkTitlebar = document.createElement("input");
+    chkTitlebar.type = "checkbox";
+    chkTitlebar.dataset.setting = "mapShowTitlebar";
+    chkTitlebar.checked = current.mapShowTitlebar !== "false";
+    chkTitlebar.addEventListener("change", () => set("mapShowTitlebar", chkTitlebar.checked ? "true" : "false"));
+    lblTitlebar.append(chkTitlebar, " 지도 타이틀바");
+
+    controls.append(lblLegend, lblTitlebar);
+    return row;
+  }
+
+  /** 잔디(일정) 상단 설정 동기화 줄 (iseohyun_year_settings_v1) */
+  function createYearSettingsRow() {
+    const KEY = "iseohyun_year_settings_v1";
+    let ys = { showWeekday: true, showMonthSuffix: true, showHoliday: true };
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
+      if (typeof raw.showWeekday === "boolean") ys.showWeekday = raw.showWeekday;
+      if (typeof raw.showMonthSuffix === "boolean") ys.showMonthSuffix = raw.showMonthSuffix;
+      if (typeof raw.showHoliday === "boolean") ys.showHoliday = raw.showHoliday;
+    } catch (_) { /* ignore */ }
+    const { row, controls } = createRow("잔디 표시");
+    const items = [
+      { key: "showWeekday", label: "요일표시" },
+      { key: "showMonthSuffix", label: "월 표시" },
+      { key: "showHoliday", label: "휴일표시" }
+    ];
+    items.forEach(item => {
+      const lbl = document.createElement("label");
+      lbl.className = "cal-filter-chip";
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.dataset.yearSetting = item.key;
+      chk.checked = ys[item.key];
+      chk.addEventListener("change", () => {
+        ys[item.key] = chk.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(ys)); } catch (_) { /* ignore */ }
+      });
+      lbl.append(chk, " ", item.label);
+      controls.appendChild(lbl);
+    });
+    return row;
+  }
+
+  /** 접기/펼치기 가능한 설정 섹션(<details open><summary><h1>제목</h1></summary>...</details>) */
+  function createSection(titleText, sectionKey) {
+    const details = document.createElement("details");
+    details.className = "set-section";
+    details.open = true;
+    details.dataset.sectionWrap = sectionKey;
+
+    const summary = document.createElement("summary");
+    summary.className = "set-section-summary";
+    const heading = document.createElement("h1");
+    heading.className = "set-section-title no-toc-number";
+    heading.textContent = titleText;
+    summary.appendChild(heading);
+
     const card = document.createElement("div");
     card.className = "set-card";
+    card.dataset.section = sectionKey;
 
-    card.appendChild(createChoiceRow("테마", "theme"));
+    details.append(summary, card);
+    return { details, card };
+  }
+
+  /** 전체 설정 페이지: 기본세팅(최상단, 접기/펼치기) → 초기화(되돌리기). 단축키는 포함하지 않는다. */
+  function renderPage(container) {
+    if (!container) return;
+
+    // 기본세팅 (테마 12종 · 글자 크기 중첩 · 글꼴 3종 · 레일 위치 · 강조색 · 팔레트 색)
+    const basic = createSection("기본세팅", "basic");
+    const themeRow = createChoiceRow("테마", "theme");
+    customBoxEl = createCustomThemeBox();
+    themeRow.querySelector(".controls-line").appendChild(customBoxEl);
+    basic.card.appendChild(themeRow);
+    basic.card.appendChild(createFontScaleRow());
+    basic.card.appendChild(createChoiceRow("글꼴", "fontFamily"));
+    basic.card.appendChild(createChoiceRow("레일 위치", "railSide"));
     accentRowEls = ACCENT_ROWS.map(createAccentRow);
-    accentRowEls.forEach(el => card.appendChild(el));
+    accentRowEls.forEach(el => basic.card.appendChild(el));
+
     const palette = window.SiteModules && window.SiteModules.Palette;
     if (palette) {
       const pal = createRow("팔레트 색");
@@ -336,17 +1235,127 @@ window.SiteModules.Settings = (function () {
       hint.textContent = "슬라이드 · 도식";
       pal.row.firstChild.appendChild(hint);
       palette.renderSettingsRow(pal.row, pal.controls);
-      card.appendChild(pal.row);
+      basic.card.appendChild(pal.row);
     }
-    card.appendChild(createChoiceRow("글자 크기", "fontScale"));
 
-    const keys = createRow("단축키");
-    const keysLink = document.createElement("a");
-    keysLink.className = "pill-btn";
-    keysLink.href = "#/settings-keys.html";
-    keysLink.textContent = "단축키 보기 · 바꾸기";
-    keys.controls.appendChild(keysLink);
-    card.appendChild(keys.row);
+    // 지도세팅 (plans 표준: 바다색+미리보기 · 지도 미리 받기 · 저장한 지도 자료 · 기본 지도 앱 + 상단 설정 동기화)
+    const mapSec = createSection("지도세팅", "map");
+    mapSec.card.appendChild(createSeaPickerRow());
+    mapSec.card.appendChild(createMapPrefetchRow());
+    mapSec.card.appendChild(createSavedMapDataRow());
+    mapSec.card.appendChild(createMapAppPickerRow());
+    mapSec.card.appendChild(createChoiceRow("레이어", "mapLayer"));
+    mapSec.card.appendChild(createMapRoadRow());
+    mapSec.card.appendChild(createMapLegendRow());
+    mapSec.card.appendChild(createFontScaleRow("지도 글자 크기", "mapFontScale", "map-font-scale-value"));
+    mapSec.card.appendChild(createChoiceRow("화면 배치", "mapLayout"));
+    mapSec.card.appendChild(createChoiceRow("세로보기 순서", "mapVerticalOrder"));
+    mapSec.card.appendChild(createChoiceRow("전체보기 지도 위치", "mapSplitSide"));
+
+    // 일정세팅 (잔디 상단 설정 동기화)
+    const calSec = createSection("일정세팅", "calendar");
+    calSec.card.appendChild(createYearSettingsRow());
+
+    // 기타 (BYOS 저장소 · BYOS JSON 입출력 · 되돌리기 — plans SettingsPage 표준)
+    const extra = createSection("기타", "extra");
+    const byosToast = (msg) => {
+      const hdr = window.SiteModules && window.SiteModules.Header;
+      if (hdr && typeof hdr.toast === "function") hdr.toast(msg);
+    };
+
+    const byosStorageRow = createRow("BYOS 저장소");
+    byosStorageRow.controls.classList.add("set-stack");
+    const byosStatus = document.createElement("div");
+    byosStatus.className = "set-sub-note";
+    byosStatus.id = "settings-byos-status";
+    byosStatus.textContent = "기기 로컬 저장소(IndexedDB) 상태를 확인하는 중…";
+    const byosStorageBtns = document.createElement("div");
+    byosStorageBtns.className = "controls-line";
+    const byosSyncBtn = createPillButton("저장소 상태 확인");
+    byosSyncBtn.id = "settings-byos-sync-btn";
+    byosStorageBtns.appendChild(byosSyncBtn);
+    byosStorageRow.controls.append(byosStatus, byosStorageBtns);
+    extra.card.appendChild(byosStorageRow.row);
+
+    const byosJsonRow = createRow("BYOS JSON");
+    byosJsonRow.controls.classList.add("set-stack");
+    const byosJsonNote = document.createElement("div");
+    byosJsonNote.className = "set-sub-note";
+    byosJsonNote.textContent = "SH BYOS 표준(.plan.json) 형식으로 일정을 가져오거나 내보냅니다. 비로그인 상태에서도 기기 로컬 저장소(IndexedDB)에 저장됩니다.";
+    const byosJsonLine = document.createElement("div");
+    byosJsonLine.className = "controls-line";
+    const byosFileInput = document.createElement("input");
+    byosFileInput.type = "file";
+    byosFileInput.id = "settings-byos-import-input";
+    byosFileInput.accept = ".json,.plan.json,application/json";
+    byosFileInput.hidden = true;
+    const byosImportBtn = createPillButton(".plan.json 가져오기");
+    byosImportBtn.id = "settings-byos-import-btn";
+    const byosSelect = document.createElement("select");
+    byosSelect.className = "set-byos-select";
+    byosSelect.id = "settings-byos-export-select";
+    byosSelect.setAttribute("aria-label", "내보낼 일정 선택");
+    const byosExportBtn = createPillButton(".plan.json 내보내기");
+    byosExportBtn.id = "settings-byos-export-btn";
+    byosJsonLine.append(byosFileInput, byosImportBtn, byosSelect, byosExportBtn);
+    byosJsonRow.controls.append(byosJsonNote, byosJsonLine);
+    extra.card.appendChild(byosJsonRow.row);
+
+    const refreshByosUI = async (announce = false) => {
+      const adapter = window.ShByos && window.ShByos.createLocalAdapter ? window.ShByos.createLocalAdapter() : null;
+      let items = [];
+      if (adapter) {
+        try { items = await adapter.list("plan"); } catch (_) { items = []; }
+      }
+      byosStatus.textContent = `기기 로컬 저장소(IndexedDB · sh-byos-v1) 사용 중 · 저장된 일정 ${items.length}건. Google 로그인 시 Google Drive(iseohyun-data/)와 동기화할 수 있습니다.`;
+      byosSelect.replaceChildren();
+      const demoOpt = document.createElement("option");
+      demoOpt.value = "__demo__";
+      demoOpt.textContent = "부울경 3일 여행 (BYOS 견본)";
+      byosSelect.appendChild(demoOpt);
+      items.forEach((it) => {
+        const opt = document.createElement("option");
+        opt.value = it.path;
+        opt.textContent = `${it.title || it.id} (v${it.rev || 1})`;
+        byosSelect.appendChild(opt);
+      });
+      if (announce) byosToast(`BYOS 로컬 저장소 확인 완료 (${items.length}건)`);
+    };
+
+    byosSyncBtn.addEventListener("click", () => refreshByosUI(true));
+    byosImportBtn.addEventListener("click", () => byosFileInput.click());
+    byosFileInput.addEventListener("change", async () => {
+      const file = byosFileInput.files && byosFileInput.files[0];
+      byosFileInput.value = "";
+      if (!file || !window.ShByos) return;
+      try {
+        const doc = await window.ShByos.readJsonFile(file, "plan");
+        await window.ShByos.createLocalAdapter().save(`plans/${doc.id}.plan.json`, doc);
+        await refreshByosUI(false);
+        byosToast(`「${doc.meta.title}」 가져옴`);
+      } catch (err) {
+        byosToast(`가져오기 실패: ${err.message || err}`);
+      }
+    });
+    byosExportBtn.addEventListener("click", async () => {
+      if (!window.ShByos) return;
+      try {
+        const sel = byosSelect.value;
+        let doc = null;
+        if (sel === "__demo__") {
+          const res = await fetch("/sh-standard/byos/examples/geoje-3day.plan.json", { cache: "no-cache" });
+          doc = await res.json();
+        } else {
+          const loaded = await window.ShByos.createLocalAdapter().load(sel);
+          doc = loaded.doc;
+        }
+        window.ShByos.exportJsonFile(doc, `${doc.id}.plan.json`);
+        byosToast(`${doc.id}.plan.json 내보냄 (스냅샷 · 추후 변경 미반영)`);
+      } catch (err) {
+        byosToast(`내보내기 실패: ${err.message || err}`);
+      }
+    });
+    refreshByosUI(false);
 
     const restore = createRow("되돌리기");
     const resetBtn = document.createElement("button");
@@ -360,18 +1369,11 @@ window.SiteModules.Settings = (function () {
       renderPage(container);
     });
     restore.controls.appendChild(resetBtn);
-    card.appendChild(restore.row);
+    extra.card.appendChild(restore.row);
 
-    const note = document.createElement("p");
-    note.className = "set-note";
-    note.textContent = "테마는 메뉴, 헤더, 홈 화면과 문서 본문에 함께 적용됩니다. 어두운 테마에서는 흰 바탕을 전제로 그린 도식(SVG)의 색을 뒤집어 보여 주고, 사진은 그대로 둡니다. 설정은 이 브라우저에 기억됩니다. " +
-      "「팔레트 색」은 테마가 정하지 않는 색(슬라이드 그림 · 도식)에 쓰는 5×3 색입니다. 「고르기」를 누르면 UniPalette 색 고르기 창이 열리고, 고르는 동안 바로 바뀝니다. 슬라이드 읽기 설정의 같은 줄과 같은 값입니다. " +
-      "「하이라이트」(선택·호버 면)와 「인터페이스」(켜진 메뉴 글자)는 보통 테마가 정하지만, 후보색을 누르면 그 색으로 바꿉니다.";
-
-    container.append(card, note);
+    container.append(basic.details, mapSec.details, calSec.details, extra.details);
   }
 
-  // 기기의 밝게/어둡게 설정이 바뀌면 "시스템" 테마를 다시 맞춘다
   if (window.matchMedia) {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => { if (current.theme === "system") apply(); };
@@ -383,6 +1385,8 @@ window.SiteModules.Settings = (function () {
   return {
     THEMES: THEMES,
     FONT_SCALES: FONT_SCALES,
+    FONT_FAMILIES: FONT_FAMILIES,
+    RAIL_SIDES: RAIL_SIDES,
     ACCENT_CANDIDATES: ACCENT_CANDIDATES,
     get: get,
     set: set,

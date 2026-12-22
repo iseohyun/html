@@ -2,26 +2,84 @@ const { test, expect } = require('@playwright/test');
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 
-test.describe('문의 창 (레일의 문의 아이콘)', () => {
+test.describe('로그인 · 문의 창 및 레일 아래쪽 기본 아이콘', () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/index.html');
-    await expect(page.locator('#nav-kakao-channel')).toBeVisible();
+    await expect(page.locator('#nav-login')).toBeVisible();
   });
 
-  test('우하단 버튼과 레일의 홍보·질의응답 아이콘은 없다', async ({ page }) => {
+  test('레일 아래쪽 기본 아이콘은 설정 · 로그인 · 정보 3종이며, 우하단 버튼과 옛 아이콘은 없다', async ({ page }) => {
     await expect(page.locator('#kakao-fab-btn')).toHaveCount(0);
+    await expect(page.locator('#nav-kakao-channel')).toHaveCount(0);
     await expect(page.locator('#nav-promo')).toHaveCount(0);
     await expect(page.locator('#nav-help')).toHaveCount(0);
+
+    // 검색(설정 위) · 설정 · 로그인 · 정보 순서대로 배치
+    const bottomIds = await page.locator('#sidebar-nav .nav-group').last().locator('.nav-item').evaluateAll(els => els.map(e => e.id));
+    expect(bottomIds).toEqual(['nav-search', 'nav-settings', 'nav-login', 'nav-info']);
+
+    // 설정 아이콘은 전체 설정 페이지로 바로 진입
+    await page.locator('#nav-settings').click();
+    await expect(page).toHaveURL(/#\/settings\.html$/);
+    await expect(page.locator('.set-card[data-section="basic"]')).toBeVisible();
+
+    // 정보 아이콘은 서랍(패널)을 열고 1. 사이트 소개 · 2. 사용된 오픈소스 · 3. 도움말과 버전 확인 버튼을 보여 준다
+    await page.locator('#nav-info').click();
+    await expect(page.locator('#tab-info')).toBeVisible();
+    await expect(page.locator('#panel-title')).toHaveText('정보');
+    await expect(page.locator('#tab-info .info-drawer-link')).toContainText(['1. 사이트 소개', '2. 사용된 오픈소스', '단축키', 'QnA']);
+    const verBtn = page.locator('#panel-version-btn');
+    await expect(verBtn).toBeVisible();
+    await expect(verBtn).toContainText('v2.0.0');
+    await verBtn.click();
+    await expect(page.locator('#header-toast')).toContainText('최신 버전입니다');
+
+    // 2. 사용된 오픈소스 클릭 시 별도 페이지(#/opensource.html)로 이동하며 본문 타이틀은 생략된다
+    await page.locator('#tab-info a[href="#/opensource.html"]').click();
+    await expect(page).toHaveURL(/#\/opensource\.html$/);
+    await expect(page.locator('#header-title')).toHaveText('사용된 오픈소스');
+    await expect(page.locator('#title-container')).toHaveCount(0);
+    // 표준: 카테고리별 2열 표(| 항목 | 내용(출처+버전)+라이선스 |) + 지도(iseohyun/geo) · 교통(iseohyun/transit) · 라이브러리
+    await expect(page.locator('article h2')).toHaveText(['지도 자료 · 출처', '교통 자료 · 출처', '라이브러리 · 아이콘 · 글꼴']);
+    const osTables = page.locator('article table');
+    await expect(osTables).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
+      await expect(osTables.nth(i).locator('thead th')).toHaveText(['항목', '내용']);
+    }
+    await expect(osTables.nth(0)).toContainText('iseohyun/geo');
+    await expect(osTables.nth(1)).toContainText('iseohyun/transit');
+    await expect(osTables.nth(2)).toContainText('Highlight.js');
+
+    // 3. 도움말 › QnA: 별도 QnA 페이지(#/qna.html)에 Q&A 2건과 페이지 내 검색이 동작한다
+    await page.locator('#tab-info a[href="#/qna.html"]').click();
+    await expect(page).toHaveURL(/#\/qna\.html$/);
+    await expect(page.locator('#header-title')).toHaveText('QnA');
+    await expect(page.locator('#title-container')).toHaveCount(0);
+    await expect(page.locator('.qna-q-text')).toHaveText(['어떻게 질문하나요?', '사이트 저작권 방침은 어떻게 되나요?']);
+    await page.locator('#qna-search-input').fill('저작권');
+    await expect(page.locator('.qna-item:visible')).toHaveCount(1);
+    await expect(page.locator('.qna-item:visible .qna-q-text')).toHaveText('사이트 저작권 방침은 어떻게 되나요?');
+    await page.locator('#qna-search-input').fill('없는검색어xyz');
+    await expect(page.locator('#qna-empty')).toBeVisible();
+
+    // 3. 도움말 › 단축키: Alt 키 바인딩 배지 안내가 들어 있다
+    await page.locator('#tab-info a[href="#/settings-keys.html"]').click();
+    await expect(page).toHaveURL(/#\/settings-keys\.html$/);
+    await expect(page.locator('article')).toContainText('단축키 배지 보기');
+    await expect(page.locator('article')).toContainText('ALT');
   });
 
-  test('문의 아이콘을 누르면 채널 추가 · 1:1 채팅 · 메일로 문의가 나온다', async ({ page }) => {
+  test('로그인 아이콘을 누르면 로그인 플랫폼 버튼이 위쪽에, hr 아래에 추가 서비스(채팅 · 메일 · 문의하기)가 나온다', async ({ page }) => {
     const popover = page.locator('#contact-popover');
     await expect(popover).toBeHidden();
 
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
     await expect(popover).toBeVisible();
-    await expect(popover.locator('.contact-action')).toHaveText(['카카오톡 1:1 채팅', '메일로 문의', '로그인', '문의하기']);
+    await expect(popover.locator('#contact-login-providers')).toBeVisible();
+    await expect(popover.locator('#contact-login-providers .contact-provider-name')).toHaveText(['Google 로그인', '네이버 로그인', '카카오 로그인']);
+    await expect(popover.locator('hr.contact-divider')).toBeVisible();
+    await expect(popover.locator('.contact-action:visible')).toHaveText(['카카오톡 1:1 채팅', '메일로 문의', '문의하기']);
     await expect(popover.locator('a.contact-action').nth(0)).toHaveAttribute('href', 'http://pf.kakao.com/_ETRrX/chat');
     await expect(popover.locator('a.contact-icon-action')).toHaveAttribute('href', 'http://pf.kakao.com/_ETRrX');
 
@@ -30,7 +88,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
     await page.locator('#contact-mail-toggle').click();
     await expect(page.locator('#contact-mail-form')).toBeVisible();
 
-    // Esc 는 대화창을 먼저 닫고, 한 번 더 누르면 문의 창을 닫는다
+    // Esc 는 대화창을 먼저 닫고, 한 번 더 누르면 로그인 · 문의 창을 닫는다
     await page.keyboard.press('Escape');
     await expect(page.locator('#contact-mail-window')).toBeHidden();
     await expect(popover).toBeVisible();
@@ -38,55 +96,13 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
     await expect(popover).toBeHidden();
   });
 
-  test('로그인을 누르면 문의 창 오른쪽에 Google · 네이버 · 카카오 목록이 뜬다', async ({ page }) => {
-    const popover = page.locator('#contact-popover');
-    const panel = page.locator('#contact-login-providers');
-    const login = page.locator('#contact-login-btn');
-
-    await page.locator('#nav-kakao-channel').click();
-    await expect(panel).toBeHidden();
-    await login.click();
-    await expect(panel).toBeVisible();
-    await expect(login).toHaveAttribute('aria-expanded', 'true');
-    await expect(panel.locator('.contact-provider-name')).toHaveText(['Google', '네이버', '카카오']);
-    await expect(panel.locator('[data-provider="google"]')).toBeEnabled();
-    await expect(panel.locator('[data-provider="naver"]')).toBeEnabled();
-    await expect(panel.locator('[data-provider="kakao"]')).toBeEnabled();
-    await expect(panel.locator('.contact-provider-soon')).toHaveCount(0);
-
-    // 문의 창 바로 오른쪽, 로그인 줄 높이에 붙는다
-    const box = await popover.boundingBox();
-    const panelBox = await panel.boundingBox();
-    const loginBox = await login.boundingBox();
-    expect(panelBox.x).toBeGreaterThanOrEqual(box.x + box.width);
-    expect(panelBox.x - (box.x + box.width)).toBeLessThan(20);
-    // 로그인 줄 높이에 맞추되, 화면 아래로 넘치면 위로 올린다: 어느 쪽이든 로그인 줄과 겹치고 화면 안에 있다
-    expect(panelBox.y).toBeLessThanOrEqual(loginBox.y + 1);
-    expect(panelBox.y + panelBox.height).toBeGreaterThan(loginBox.y);
-    expect(panelBox.y + panelBox.height).toBeLessThanOrEqual(800);
-
-    // Esc 는 목록만 먼저 닫고, 한 번 더 누르면 문의 창을 닫는다
-    await page.keyboard.press('Escape');
-    await expect(panel).toBeHidden();
-    await expect(popover).toBeVisible();
-    await login.click();
-    await expect(panel).toBeVisible();
-    await login.click();
-    await expect(panel).toBeHidden();
-    await page.keyboard.press('Escape');
-    await expect(popover).toBeHidden();
-  });
-
-  test('좁은 화면에서는 계정 목록이 로그인 줄 아래에 펼쳐진다', async ({ page }) => {
+  test('좁은 화면에서도 로그인 플랫폼 목록과 추가 서비스가 창 안에 펼쳐진다', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.locator('#header-menu-btn').click();
-    await page.locator('#nav-kakao-channel').click();
-    await page.locator('#contact-login-btn').click();
+    await page.locator('#nav-login').click();
     const panel = page.locator('#contact-login-providers');
     await expect(panel).toBeVisible();
     const panelBox = await panel.boundingBox();
-    const loginBox = await page.locator('#contact-login-btn').boundingBox();
-    expect(panelBox.y).toBeGreaterThan(loginBox.y + loginBox.height - 1);
     expect(panelBox.x + panelBox.width).toBeLessThanOrEqual(390);
   });
 
@@ -99,7 +115,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
       else route.fulfill({ json: { success: true, message: 'ok' } });
     });
 
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
     await page.locator('#contact-mail-toggle').click();
     await page.locator('#contact-message').fill('첫 번째 문의 내용');
     await page.locator('#contact-submit-btn').click();
@@ -123,7 +139,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
     const popover = page.locator('#contact-popover');
     const mail = page.locator('#contact-mail-window');
     const chat = page.locator('#contact-chat-window');
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
 
     await page.locator('#contact-mail-toggle').click();
     await expect(mail).toBeVisible();
@@ -140,13 +156,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
     await expect(mail).toBeHidden();
     await expect(chat).toContainText('로그인하면 관리자와 대화할 수 있어요');
 
-    // 로그인 목록을 열면 대화창은 닫힌다
-    await page.locator('#contact-login-btn').click();
-    await expect(page.locator('#contact-login-providers')).toBeVisible();
-    await expect(chat).toBeHidden();
-
     // 대화창 안을 눌러도 문의 창은 닫히지 않고, 바깥을 누르면 모두 닫힌다
-    await page.locator('#contact-dm-toggle').click();
     await chat.locator('.contact-window-title').click();
     await expect(popover).toBeVisible();
     await page.mouse.click(1200, 100);
@@ -156,7 +166,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
 
   test('대화창: 크게 보기 단추와 오른쪽 위 모서리 끌기로 크기를 바꾸고, 크기를 기억한다', async ({ page }) => {
     const mail = page.locator('#contact-mail-window');
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
     await page.locator('#contact-mail-toggle').click();
     const before = await mail.boundingBox();
 
@@ -184,7 +194,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
 
     // 다시 열어도 그 크기
     await page.reload();
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
     await page.locator('#contact-mail-toggle').click();
     const again = await mail.boundingBox();
     expect(Math.abs(again.width - dragged.width)).toBeLessThan(2);
@@ -193,7 +203,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
   test('대화창: 좁은 화면에서는 화면 가장자리에 맞춰 뜬다', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.locator('#header-menu-btn').click();
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
     await page.locator('#contact-mail-toggle').click();
     const mail = page.locator('#contact-mail-window');
     await expect(mail).toBeVisible();
@@ -205,12 +215,12 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
     await expect(mail.locator('.contact-window-max')).toBeHidden();
   });
 
-  test('레일의 문의 아이콘은 노란색이 아니라 다른 레일 아이콘과 같은 강조색을 쓴다', async ({ page }) => {
-    const contact = page.locator('#nav-kakao-channel');
+  test('레일의 로그인 아이콘은 노란색이 아니라 다른 레일 아이콘과 같은 강조색을 쓴다', async ({ page }) => {
+    const contact = page.locator('#nav-login');
     await contact.click();
     await expect(contact).toHaveClass(/active/);
     const colors = await page.evaluate(() => {
-      const contactEl = document.getElementById('nav-kakao-channel');
+      const contactEl = document.getElementById('nav-login');
       const other = Array.from(document.querySelectorAll('#sidebar-nav .nav-item')).find(n => n !== contactEl);
       other.classList.add('active');
       const result = { contact: getComputedStyle(contactEl).backgroundColor, other: getComputedStyle(other).backgroundColor };
@@ -222,8 +232,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
   });
 
   test('카카오: 등록하지 않은 주소에서는 로그인 창을 열지 않고 이유를 보여 준다', async ({ page }) => {
-    await page.locator('#nav-kakao-channel').click();
-    await page.locator('#contact-login-btn').click();
+    await page.locator('#nav-login').click();
     await page.locator('[data-provider="kakao"]').click();
     await expect(page.locator('#contact-auth-status')).toContainText('카카오 로그인을 쓸 수 없습니다');
     await expect(page.locator('#contact-auth-status')).toHaveClass(/is-error/);
@@ -260,8 +269,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
       });
 
       await page.goto('/index.html');
-      await page.locator('#nav-kakao-channel').click();
-      await page.locator('#contact-login-btn').click();
+      await page.locator('#nav-login').click();
       const popupPromise = page.waitForEvent('popup');
       await page.locator(`[data-provider="${c.id}"]`).click();
       // 팝업은 콜백 페이지에서 곧바로 닫힌다. 닫힘 이벤트를 늦게 기다리면 놓칠 수 있어, 결과(상태 줄)로 확인한다
@@ -282,7 +290,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
     let requestCount = 0;
     await page.route(WEB3FORMS_URL, route => { requestCount++; route.fulfill({ json: { success: true } }); });
 
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
     await page.locator('#contact-mail-toggle').click();
 
     await page.locator('#contact-message').fill('짧음');
@@ -304,7 +312,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
       route.fulfill({ json: { success: true, message: 'ok' } });
     });
 
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
     await page.locator('#contact-mail-toggle').click();
     await page.locator('#contact-message').fill('테스트 문의 내용입니다.');
     await page.locator('#contact-email').fill('reader@example.com');
@@ -323,7 +331,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
   test('메일: 실패하면 내용을 남기고 짧은 안내만 보여 준다(자세한 이유는 콘솔에만)', async ({ page }) => {
     await page.route(WEB3FORMS_URL, route => route.fulfill({ status: 400, json: { success: false, message: 'Invalid access key' } }));
 
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
     await page.locator('#contact-mail-toggle').click();
     await page.locator('#contact-message').fill('실패해도 남아야 하는 내용');
     await page.locator('#contact-submit-btn').click();
@@ -344,7 +352,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
     await page.evaluate(() => { window.location.hash = '#/info.html'; });
     await expect(page.locator('#header-title')).toHaveText('사이트 소개');
 
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
     await page.locator('#contact-mail-toggle').click();
 
     const check = page.locator('#contact-page-check');
@@ -368,7 +376,7 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
     expect(sent.subject).not.toContain('사이트 소개');
   });
 
-  test('로그인 · 문서별 건의 칸은 없고, Firebase 를 불러오지 않는다', async ({ page }) => {
+  test('옛 로그인 모달 · 문서별 건의 칸은 없고, Firebase 를 불러오지 않는다', async ({ page }) => {
     const firebaseRequests = [];
     page.on('request', request => {
       if (/firebasejs|firestore.googleapis|identitytoolkit/.test(request.url())) firebaseRequests.push(request.url());
@@ -378,7 +386,6 @@ test.describe('문의 창 (레일의 문의 아이콘)', () => {
     await expect(page.locator('article h1').first()).toBeVisible();
     await page.waitForTimeout(1500);
 
-    await expect(page.locator('#nav-login')).toHaveCount(0);
     await expect(page.locator('#login-modal-overlay')).toHaveCount(0);
     await expect(page.locator('#page-feedback-area')).toHaveCount(0);
     expect(firebaseRequests).toEqual([]);

@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iseohyun.com/sh-standard/byos/schemas/quiz-deck.v1.schema.json",
+  "title": "SH BYOS Quiz Deck v1 (QuizQuiz 계열)",
+  "description": "QuizQuiz 계열(CharQuiz · CountryQuiz · NameQuiz · VocaQuiz · 일반 커스텀) 공용 문제집 JSON 스키마. 최소 필드(id·prompt·answer)만으로 동작하며 domains·quizTypes·speech·media·fields로 계열 전체 기능을 확장한다.",
+  "allOf": [
+    { "$ref": "./envelope.v1.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "quiz-deck" },
+        "data": {
+          "type": "object",
+          "required": ["items"],
+          "properties": {
+            "app": {
+              "type": "string",
+              "description": "대상 앱 힌트 (예: charquiz, namequiz, countryquiz, vocaquiz, generic)"
+            },
+            "schemaVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 2,
+              "description": "data 본문 확장 버전 (1: 평면 기본형, 2: 다중 도메인·미디어·속성·격자 확장형)"
+            },
+            "mode": {
+              "type": "string",
+              "enum": ["choice", "short-answer", "flashcard", "mixed"],
+              "default": "choice"
+            },
+            "description": { "type": "string", "maxLength": 1000 },
+            "author": { "type": "string", "maxLength": 80 },
+            "language": { "type": "string", "default": "ko" },
+            "defaults": {
+              "type": "object",
+              "description": "항목·도메인에 개별 값이 없을 때 Auto-Hydration으로 적용되는 출제 기본값",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": ["choice", "short-answer", "flashcard", "mixed"]
+                },
+                "promptKind": {
+                  "type": "string",
+                  "enum": ["text", "audio", "image", "mixed"],
+                  "description": "기본 문제 제시 형태 (CharQuiz: audio, NameQuiz/CountryQuiz: image, VocaQuiz: text)"
+                },
+                "answerKind": {
+                  "type": "string",
+                  "enum": ["text", "image", "audio"],
+                  "description": "기본 보기·정답 제시 형태"
+                },
+                "ttsLang": {
+                  "type": "string",
+                  "description": "브라우저 TTS 기본 언어 코드 (예: ja-JP, ko-KR, en-US)"
+                },
+                "optionCount": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 8,
+                  "default": 4
+                },
+                "distractorPolicy": {
+                  "type": "string",
+                  "enum": ["same-domain", "same-group", "deck", "explicit-only"],
+                  "default": "same-domain",
+                  "description": "choices 미지정 시 오답 보기를 뽑는 범위"
+                },
+                "earlyRecallMs": {
+                  "type": "integer",
+                  "minimum": 300,
+                  "maximum": 10000,
+                  "description": "조기 복습 소환 평균 반응속도 기준(ms). 예: CharQuiz 1200, NameQuiz 1500"
+                }
+              },
+              "additionalProperties": true
+            },
+            "domains": {
+              "type": "array",
+              "description": "학습 범위(도메인) 목록. 언어·대륙·시즌·급수 단위 분류 및 진도표 격자 정의",
+              "items": {
+                "type": "object",
+                "required": ["id", "label"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9._-]+$" },
+                  "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+                  "shortLabel": { "type": "string", "maxLength": 20 },
+                  "group": { "type": "string", "maxLength": 64, "description": "상위 묶음 ID (예: ja, ko, en)" },
+                  "groupLabel": { "type": "string", "maxLength": 80, "description": "상위 묶음 표시 이름 (예: 일본어)" },
+                  "color": { "type": "string", "maxLength": 32 },
+                  "ttsLang": { "type": "string", "maxLength": 16 },
+                  "grid": {
+                    "type": "object",
+                    "description": "진도표 격자 배치 (CharQuiz 오십음도 등). null 또는 '_'는 빈 칸",
+                    "properties": {
+                      "columns": { "type": "integer", "minimum": 1, "maximum": 20 },
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": { "type": ["string", "null"] }
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "quizTypes": {
+              "type": "array",
+              "description": "한 항목에서 파생할 수 있는 출제 방식 목록 (예: CountryQuiz 국기/수도/언어, NameQuiz 그림↔이름, VocaQuiz 표기↔뜻)",
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "promptField", "answerField"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+                  "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+                  "promptField": { "type": "string", "description": "문제에 쓸 항목 필드 경로 (예: speech, prompt, media.imageAsset, fields.capital)" },
+                  "answerField": { "type": "string", "description": "정답·보기에 쓸 항목 필드 경로 (예: answer, prompt, fields.capital)" },
+                  "dedupeField": { "type": "string", "description": "동일 정답 보기 차단용 비교 열쇠 필드 경로 (기본: dedupeKey)" },
+                  "promptKind": { "type": "string", "enum": ["text", "audio", "image", "mixed"] },
+                  "answerKind": { "type": "string", "enum": ["text", "image", "audio"] }
+                },
+                "additionalProperties": true
+              }
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "prompt", "answer"],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "문항의 안정적 식별자 (진도·오답 추적 열쇠이므로 수정 시 유지)"
+                  },
+                  "domain": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "description": "소속 범위 ID (data.domains[].id 참조, 생략 시 default)"
+                  },
+                  "prompt": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                  "answer": { "type": "string", "minLength": 1, "maxLength": 500 },
+                  "dedupeKey": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "같은 발음·같은 이름·같은 뜻이 보기에 겹치지 않게 막는 비교 열쇠 (생략 시 answer 정규화값)"
+                  },
+                  "reading": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "읽기·발음 기호·로마자 (예: みず, ga)"
+                  },
+                  "aliases": {
+                    "type": "array",
+                    "description": "주관식 채점 시 정답으로 인정할 동의어·변형",
+                    "items": { "type": "string" }
+                  },
+                  "choices": {
+                    "type": ["array", "null"],
+                    "minItems": 2,
+                    "maxItems": 8,
+                    "items": { "type": "string" },
+                    "description": "고정 보기 목록 (생략 또는 null이면 같은 범위 다른 항목에서 자동 추출)"
+                  },
+                  "speech": {
+                    "type": "object",
+                    "description": "음성 출제·재생 정보 (CharQuiz · VocaQuiz)",
+                    "properties": {
+                      "tts": { "type": "string", "maxLength": 400 },
+                      "lang": { "type": "string", "maxLength": 16 },
+                      "audioAsset": { "type": "string", "description": "assets/ 아래 오디오 상대 경로 (Base64 금지)" },
+                      "audioUrl": { "type": "string", "format": "uri" }
+                    },
+                    "additionalProperties": false
+                  },
+                  "media": {
+                    "type": "object",
+                    "description": "이미지·삽화 정보 (NameQuiz · CountryQuiz)",
+                    "properties": {
+                      "imageAsset": { "type": "string", "description": "assets/ 아래 이미지 상대 경로 (Base64 금지)" },
+                      "imageUrl": { "type": "string", "format": "uri" },
+                      "alt": { "type": "string", "maxLength": 200 }
+                    },
+                    "additionalProperties": false
+                  },
+                  "hint": { "type": "string", "maxLength": 400 },
+                  "explanation": { "type": "string", "maxLength": 2000 },
+                  "imageAsset": {
+                    "type": "string",
+                    "description": "하위 호환용 assets/ 아래 문제 삽화 상대 경로 (Base64 금지, 신규는 media.imageAsset 권장)"
+                  },
+                  "audioAsset": {
+                    "type": "string",
+                    "description": "하위 호환용 assets/ 아래 음성 파일 상대 경로 (신규는 speech.audioAsset 권장)"
+                  },
+                  "fields": {
+                    "type": "object",
+                    "description": "앱별 구조화 속성 (예: VocaQuiz pos/example, NameQuiz birthday/bloodType, CountryQuiz capital/area/iso2)",
+                    "additionalProperties": true
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": { "type": "string", "maxLength": 40 }
+                  },
+                  "level": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "extensions": {
+                    "type": "object",
+                    "description": "표준 외 앱·도구별 문항 확장 데이터"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

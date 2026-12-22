@@ -27,13 +27,19 @@ window.SiteModules.UpdateLog = (function () {
     hasUserFiltered: false
   };
 
-  // 홈의 보기 방식: 'calendar' | 'list'
-  let currentView = 'calendar';
+  // 달력의 보기 방식: 'year'(잔디) | 'calendar'(달력) | 'list'(리스트)
+  let currentView = 'year';
   // 리스트 보기 설정. 저장 키 끝의 판 번호는 저장 모양이 바뀌면 올린다.
   const LIST_SETTINGS_KEY = 'iseohyun_home_list_settings_v1';
   const LIST_VIEWS = ['table', 'card'];
   const LIST_SORTS = ['desc', 'asc'];
   let listSettings = loadListSettings();
+
+  // 잔디(1년 보기) 설정: 요일표시 · 월 표시(체크 해제 시 숫자만) · 휴일표시
+  const YEAR_SETTINGS_KEY = 'iseohyun_year_settings_v1';
+  let yearSettings = loadYearSettings();
+  let yearResizeBound = false;
+  let lastYearIsMobile = null;
 
   let cachedUpdates = null;
   let cachedHierarchy = null;
@@ -192,6 +198,44 @@ window.SiteModules.UpdateLog = (function () {
     const d = parseDateString(dateStr);
     const dayName = daysOfWeek[d.getDay()];
     return `${toDateKey(d)} (${dayName})`;
+  }
+
+  // 여러 날 일정의 끝날(endDate)은 첫날보다 뒤이고 MAX_EVENT_SPAN_DAYS일 안일 때만 받는다(잘못 적어도 달력이 끝없이 늘지 않게)
+  const MAX_EVENT_SPAN_DAYS = 62;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  function parseEndDate(entry, startDate) {
+    if (!entry || typeof entry !== 'object' || !entry.endDate) return null;
+    const end = parseDateString(entry.endDate);
+    const spanDays = Math.round((end.getTime() - startDate.getTime()) / DAY_MS);
+    if (!(spanDays > 0 && spanDays <= MAX_EVENT_SPAN_DAYS)) {
+      console.warn(`[UpdateLog] endDate를 무시하고 첫날에만 표시합니다: ${entry.date} ~ ${entry.endDate}`);
+      return null;
+    }
+    return end;
+  }
+
+  // 일정이 놓이는 날짜 칸: 하루 일정은 그날, 여러 날 일정은 첫날부터 끝날까지
+  function eventDayKeys(ev) {
+    if (!ev.endDateObj) return [ev.dateKey];
+    const keys = [];
+    for (let day = ev.dateObj; day <= ev.endDateObj; day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1)) {
+      keys.push(toDateKey(day));
+    }
+    return keys;
+  }
+
+  // 일정 날짜 글: 여러 날 일정은 「2026-12-10 (목) ~ 12-15 (화)」(해가 바뀌면 끝날에도 연도)
+  function formatEventDate(ev) {
+    const start = formatDateWithDay(ev.dateObj);
+    if (!ev.endDateObj) return start;
+    const end = formatDateWithDay(ev.endDateObj);
+    return `${start} ~ ${ev.endDateObj.getFullYear() === ev.dateObj.getFullYear() ? end.slice(5) : end}`;
+  }
+
+  // 플랜즈(plans.iseohyun.com)의 플랜 주소면 상세 창 단추를 「플랜즈에서 보기」로 보인다
+  const PLANS_ORIGIN = 'https://plans.iseohyun.com';
+  function isPlansLink(url) {
+    return url === PLANS_ORIGIN || url.startsWith(PLANS_ORIGIN + '/');
   }
 
   // 분류(type) 정규화 -> 'Add' | 'Changed' | 'Fixed' | 'Deleted'
@@ -365,7 +409,7 @@ window.SiteModules.UpdateLog = (function () {
       .map(img => ({ src: img.src, alt: typeof img.alt === 'string' ? img.alt : '' }));
   }
 
-  function openEventDetailPopup(dateStr, ev, hierarchy) {
+  function openEventDetailPopup(ev, hierarchy) {
     const modal = ensureDetailModal();
     const metaEl = modal.querySelector('#cal-modal-meta');
     const bodyEl = modal.querySelector('#cal-modal-body');
@@ -384,7 +428,7 @@ window.SiteModules.UpdateLog = (function () {
 
     const badgeHtml = `<span class="changelog-badge ${badgeClass}">${iconMap[typeKey]} ${labelMap[typeKey]}</span>`;
     const previewHtml = ev.isPreview ? `<span class="cal-preview-badge">${PREVIEW_LABEL}</span>` : '';
-    const dateHtml = `<span class="cal-modal-date">${escapeHtml(formatDateWithDay(dateStr))}</span>`;
+    const dateHtml = `<span class="cal-modal-date">${escapeHtml(formatEventDate(ev))}</span>`;
     metaEl.innerHTML = `${badgeHtml}${previewHtml}${envBadgesHtml}${dateHtml}`;
 
     const projectName = item.projectName || '업데이트';
@@ -419,7 +463,7 @@ window.SiteModules.UpdateLog = (function () {
         actionHtml = `
           <div class="cal-modal-actions">${blogBtnHtml}
             <a class="cal-modal-link-btn" href="${escapeHtml(resolvedPath)}" target="_blank" rel="noopener noreferrer">
-              <span>사이트 / 저장소 바로가기</span>
+              <span>${isPlansLink(resolvedPath) ? '플랜즈에서 보기' : '사이트 / 저장소 바로가기'}</span>
               <span class="material-symbols-outlined" style="font-size:17px;">open_in_new</span>
             </a>
           </div>
@@ -603,6 +647,7 @@ window.SiteModules.UpdateLog = (function () {
     `;
 
     if (currentView === 'list') buildListSettings(settingsContent, targetId);
+    else if (currentView === 'year') buildYearSettings(settingsContent, targetId);
 
     window.SiteModules.Header.setPanels({ filter: filterContent, settings: settingsContent });
 
@@ -686,6 +731,7 @@ window.SiteModules.UpdateLog = (function () {
       if (!entry || !entry.date) return;
       const d = parseDateString(entry.date);
       const key = toDateKey(d);
+      const endD = parseEndDate(entry, d);
 
       const rawItems = (Array.isArray(entry.updates) || Array.isArray(entry.content))
         ? (entry.updates || entry.content)
@@ -697,6 +743,7 @@ window.SiteModules.UpdateLog = (function () {
         const ev = {
           dateObj: d,
           dateKey: key,
+          endDateObj: endD,
           year: d.getFullYear(),
           typeKey: typeKey,
           envs: envs,
@@ -706,10 +753,12 @@ window.SiteModules.UpdateLog = (function () {
 
         if (matchesEventFilter(ev)) {
           filteredEvents.push(ev);
-          if (!dateMap.has(key)) {
-            dateMap.set(key, []);
-          }
-          dateMap.get(key).push(ev);
+          eventDayKeys(ev).forEach(dayKey => {
+            if (!dateMap.has(dayKey)) {
+              dateMap.set(dayKey, []);
+            }
+            dateMap.get(dayKey).push(ev);
+          });
         }
       });
     });
@@ -717,10 +766,245 @@ window.SiteModules.UpdateLog = (function () {
     return { dateMap, filteredEvents };
   }
 
-  // 홈의 지금 보기 방식(달력 / 리스트)으로 그린다
+  // 달력의 지금 보기 방식(잔디 / 달력 / 리스트)으로 그린다
   function renderCurrentView(targetId = 'site-history') {
-    if (currentView === 'list') renderList(targetId);
+    if (currentView === 'year') renderYear(targetId);
+    else if (currentView === 'list') renderList(targetId);
     else renderCalendar(targetId);
+  }
+
+  function loadYearSettings() {
+    const defaults = { showWeekday: true, showMonthUnit: true, showHoliday: true };
+    try {
+      const saved = JSON.parse(localStorage.getItem(YEAR_SETTINGS_KEY) || '{}');
+      return {
+        showWeekday: typeof saved.showWeekday === 'boolean' ? saved.showWeekday : defaults.showWeekday,
+        showMonthUnit: typeof saved.showMonthUnit === 'boolean' ? saved.showMonthUnit : defaults.showMonthUnit,
+        showHoliday: typeof saved.showHoliday === 'boolean' ? saved.showHoliday : defaults.showHoliday
+      };
+    } catch (err) {
+      return defaults;
+    }
+  }
+
+  function saveYearSettings() {
+    try {
+      localStorage.setItem(YEAR_SETTINGS_KEY, JSON.stringify(yearSettings));
+    } catch (err) {
+      console.warn('[UpdateLog] 잔디 설정을 저장하지 못했습니다:', err);
+    }
+  }
+
+  // 잔디 화면의 화면별 설정(헤더 톱니): 요일표시 · 월 표시 · 휴일표시
+  function buildYearSettings(settingsContent, targetId) {
+    const items = [
+      { key: 'showWeekday', label: '요일표시' },
+      { key: 'showMonthUnit', label: '월 표시' },
+      { key: 'showHoliday', label: '휴일표시' }
+    ];
+    const table = document.createElement('table');
+    table.className = 'cal-filter-table';
+    const tbody = document.createElement('tbody');
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.textContent = '표시';
+    const td = document.createElement('td');
+    const wrap = document.createElement('div');
+    wrap.className = 'cal-filter-options';
+
+    items.forEach(item => {
+      const lbl = document.createElement('label');
+      lbl.className = 'cal-filter-chip';
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = !!yearSettings[item.key];
+      chk.dataset.yearSetting = item.key;
+      chk.addEventListener('change', () => {
+        yearSettings[item.key] = chk.checked;
+        saveYearSettings();
+        renderCurrentView(targetId);
+      });
+      lbl.append(chk, document.createTextNode(' ' + item.label));
+      wrap.appendChild(lbl);
+    });
+
+    td.appendChild(wrap);
+    tr.append(th, td);
+    tbody.appendChild(tr);
+    table.appendChild(tbody);
+    settingsContent.replaceChildren(table);
+  }
+
+  // 잔디(1년 보기): 전체·반화면은 1~12월 스크롤 없이 한 줄, 모바일(600px 이하)은 1~6월 · 7~12월 두 줄
+  function renderYear(targetId = 'site-history') {
+    const container = document.getElementById(targetId);
+    if (!container || !cachedUpdates) return;
+    container.innerHTML = '';
+
+    const isMobile = window.matchMedia('(max-width: 600px)').matches;
+    lastYearIsMobile = isMobile;
+    if (!yearResizeBound) {
+      yearResizeBound = true;
+      window.addEventListener('resize', () => {
+        if (currentView !== 'year' || !document.getElementById('site-history')) return;
+        const nextMobile = window.matchMedia('(max-width: 600px)').matches;
+        if (nextMobile !== lastYearIsMobile) renderYear('site-history');
+      });
+    }
+
+    const { dateMap } = collectFilteredEvents();
+    const years = (filterState.years && filterState.years.length ? [...filterState.years] : [...DEFAULT_YEARS])
+      .sort((a, b) => b - a);
+    const pad2 = n => String(n).padStart(2, '0');
+    const levelOf = count => (count <= 0 ? 0 : count === 1 ? 1 : count === 2 ? 2 : count <= 4 ? 3 : 4);
+    const ranges = isMobile ? [[0, 5], [6, 11]] : [[0, 11]];
+
+    const wrap = document.createElement('div');
+    wrap.className = 'year-grass-wrap';
+
+    years.forEach(year => {
+      const section = document.createElement('section');
+      section.className = 'year-grass-section';
+      section.dataset.year = String(year);
+
+      let totalCount = 0;
+      const detailBox = document.createElement('div');
+      detailBox.className = 'year-grass-detail';
+      detailBox.hidden = true;
+      let activeCell = null;
+
+      function showDayDetail(cell, dateStr, events, holidays) {
+        if (activeCell === cell) {
+          activeCell.classList.remove('is-selected');
+          activeCell = null;
+          detailBox.hidden = true;
+          detailBox.innerHTML = '';
+          return;
+        }
+        if (activeCell) activeCell.classList.remove('is-selected');
+        activeCell = cell;
+        activeCell.classList.add('is-selected');
+
+        const title = document.createElement('div');
+        title.className = 'year-grass-detail-head';
+        title.textContent = `${dateStr}${holidays.length ? ' · ' + holidays.join(', ') : ''} (${events.length}건)`;
+
+        detailBox.replaceChildren(title);
+        if (!events.length) {
+          const empty = document.createElement('p');
+          empty.className = 'year-grass-detail-empty';
+          empty.textContent = '기록된 변경 이력이 없습니다.';
+          detailBox.appendChild(empty);
+        } else {
+          const ul = document.createElement('ul');
+          ul.className = 'year-grass-detail-list';
+          events.forEach(ev => {
+            const info = describeEvent(ev);
+            const li = document.createElement('li');
+            li.appendChild(createEnvTags(ev));
+            li.appendChild(createTypeTag(info.badgeInfo));
+            const strong = document.createElement('strong');
+            strong.textContent = info.projectName;
+            li.appendChild(strong);
+            if (info.summaryText) {
+              const span = document.createElement('span');
+              span.textContent = ' — ' + info.summaryText;
+              li.appendChild(span);
+            }
+            ul.appendChild(li);
+          });
+          detailBox.appendChild(ul);
+        }
+        detailBox.hidden = false;
+      }
+
+      const halvesWrap = document.createElement('div');
+      halvesWrap.className = 'year-grass-halves';
+
+      ranges.forEach(([startMonth, endMonth]) => {
+        const start = new Date(year, startMonth, 1);
+        const end = new Date(year, endMonth + 1, 0);
+        const firstDow = start.getDay();
+        const totalDays = Math.round((end - start) / 86400000) + 1;
+        const weeks = Math.ceil((firstDow + totalDays) / 7);
+        const monthStarts = new Map();
+
+        const grid = document.createElement('div');
+        grid.className = 'year-grass-grid';
+        grid.style.setProperty('--weeks', String(weeks));
+
+        for (let w = 0; w < weeks; w++) {
+          for (let d = 0; d < 7; d++) {
+            const dayOffset = w * 7 + d - firstDow;
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'year-grass-cell';
+            const cur = new Date(year, startMonth, 1 + dayOffset);
+            if (cur < start || cur > end) {
+              cell.classList.add('is-empty');
+              cell.disabled = true;
+              cell.tabIndex = -1;
+              grid.appendChild(cell);
+              continue;
+            }
+            if (cur.getDate() === 1 && !monthStarts.has(cur.getMonth())) {
+              monthStarts.set(cur.getMonth(), w);
+            }
+            const dateStr = `${year}-${pad2(cur.getMonth() + 1)}-${pad2(cur.getDate())}`;
+            const events = dateMap.get(dateStr) || [];
+            const holidays = cachedHolidays.get(dateStr) || [];
+            totalCount += events.length;
+
+            cell.dataset.date = dateStr;
+            cell.dataset.count = String(events.length);
+            cell.dataset.level = String(levelOf(events.length));
+            if (yearSettings.showHoliday && holidays.length) cell.dataset.holiday = '1';
+            const label = `${dateStr} (${daysOfWeek[d]}) · ${events.length}건${holidays.length ? ' · ' + holidays.join(', ') : ''}`;
+            cell.title = label;
+            cell.setAttribute('aria-label', label);
+            cell.addEventListener('click', () => showDayDetail(cell, dateStr, events, holidays));
+            grid.appendChild(cell);
+          }
+        }
+
+        const monthsRow = document.createElement('div');
+        monthsRow.className = 'year-grass-months';
+        monthsRow.style.setProperty('--weeks', String(weeks));
+        monthStarts.forEach((col, monthIdx) => {
+          const m = document.createElement('span');
+          m.style.gridColumn = String(col + 1);
+          m.textContent = yearSettings.showMonthUnit ? `${monthIdx + 1}월` : String(monthIdx + 1);
+          monthsRow.appendChild(m);
+        });
+
+        const half = document.createElement('div');
+        half.className = 'year-grass-half';
+        if (yearSettings.showWeekday) {
+          const dowCol = document.createElement('div');
+          dowCol.className = 'year-grass-dows';
+          dowCol.innerHTML = '<span>일</span><span></span><span>화</span><span></span><span>목</span><span></span><span>토</span>';
+          half.appendChild(dowCol);
+        }
+        const scroll = document.createElement('div');
+        scroll.className = 'year-grass-scroll';
+        scroll.append(monthsRow, grid);
+        half.appendChild(scroll);
+        halvesWrap.appendChild(half);
+      });
+
+      const head = document.createElement('div');
+      head.className = 'year-grass-head';
+      head.innerHTML = `<strong class="year-grass-title">${year}년</strong><span class="year-grass-total">${totalCount}건</span>` +
+        `<span class="year-grass-legend" aria-hidden="true"><span>적음</span>` +
+        `<i class="year-grass-cell" data-level="0"></i><i class="year-grass-cell" data-level="1"></i>` +
+        `<i class="year-grass-cell" data-level="2"></i><i class="year-grass-cell" data-level="3"></i>` +
+        `<i class="year-grass-cell" data-level="4"></i><span>많음</span></span>`;
+
+      section.append(head, halvesWrap, detailBox);
+      wrap.appendChild(section);
+    });
+
+    container.appendChild(wrap);
   }
 
   function isAllowed(value, allowed, fallback) {
@@ -866,7 +1150,7 @@ window.SiteModules.UpdateLog = (function () {
       return;
     }
 
-    const openDetail = ev => openEventDetailPopup(ev.dateKey, ev, cachedHierarchy);
+    const openDetail = ev => openEventDetailPopup(ev, cachedHierarchy);
 
     if (listSettings.view === 'card') {
       const grid = document.createElement('div');
@@ -896,7 +1180,7 @@ window.SiteModules.UpdateLog = (function () {
 
         const foot = document.createElement('div');
         foot.className = 'list-card-foot';
-        foot.textContent = formatDateWithDay(ev.dateKey) + (info.version ? ` · v${info.version}` : '');
+        foot.textContent = formatEventDate(ev) + (info.version ? ` · v${info.version}` : '');
 
         card.append(body, foot);
         card.addEventListener('click', () => openDetail(ev));
@@ -928,7 +1212,7 @@ window.SiteModules.UpdateLog = (function () {
 
         const dateTd = document.createElement('td');
         dateTd.className = 'list-date-cell';
-        dateTd.textContent = formatDateWithDay(ev.dateKey);
+        dateTd.textContent = formatEventDate(ev);
         const typeTd = document.createElement('td');
         typeTd.className = 'list-nowrap-cell';
         typeTd.appendChild(createTypeTag(info.badgeInfo));
@@ -1008,7 +1292,7 @@ window.SiteModules.UpdateLog = (function () {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const todayKey = toDateKey(today);
 
-    const maxFilteredTime = Math.max(...filteredEvents.map(ev => ev.dateObj.getTime()));
+    const maxFilteredTime = Math.max(...filteredEvents.map(ev => (ev.endDateObj || ev.dateObj).getTime()));
     const minFilteredTime = Math.min(...filteredEvents.map(ev => ev.dateObj.getTime()));
     const latestEventDate = new Date(maxFilteredTime);
     const earliestEventDate = new Date(minFilteredTime);
@@ -1078,7 +1362,7 @@ window.SiteModules.UpdateLog = (function () {
 
       const meta = document.createElement('div');
       meta.className = 'cal-day-detail-meta';
-      meta.textContent = `${info.badgeInfo.emoji} ${info.badgeInfo.label}${info.ev.isPreview ? ` · ${PREVIEW_LABEL}` : ''} · ${formatDateWithDay(info.dateKey)}`;
+      meta.textContent = `${info.badgeInfo.emoji} ${info.badgeInfo.label}${info.ev.isPreview ? ` · ${PREVIEW_LABEL}` : ''} · ${formatEventDate(info.ev)}`;
 
       const title = document.createElement('strong');
       title.className = 'cal-day-detail-title';
@@ -1099,7 +1383,7 @@ window.SiteModules.UpdateLog = (function () {
       moreBtn.textContent = '자세히 보기';
       moreBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        openEventDetailPopup(info.dateKey, info.ev, cachedHierarchy);
+        openEventDetailPopup(info.ev, cachedHierarchy);
       });
       card.appendChild(moreBtn);
 
@@ -1243,7 +1527,7 @@ window.SiteModules.UpdateLog = (function () {
 
             card.addEventListener('click', (e) => {
               e.stopPropagation();
-              openEventDetailPopup(cellKey, ev, cachedHierarchy);
+              openEventDetailPopup(ev, cachedHierarchy);
             });
 
             eventsWrap.appendChild(card);
@@ -1346,11 +1630,11 @@ window.SiteModules.UpdateLog = (function () {
     container.appendChild(tableWrap);
   }
 
-  async function getUpdateList(cnt = 'all', date = '2023-01-01', edate = '', keywords = '', targetId = 'site-history', view = 'calendar') {
+  async function getUpdateList(cnt = 'all', date = '2023-01-01', edate = '', keywords = '', targetId = 'site-history', view = 'year') {
     const updateList = document.getElementById(targetId);
     if (!updateList) return;
 
-    currentView = view === 'list' ? 'list' : 'calendar';
+    currentView = view === 'list' ? 'list' : view === 'calendar' ? 'calendar' : 'year';
     bindAuthListener();
 
     if (targetId === 'site-history') {

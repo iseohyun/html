@@ -68,11 +68,10 @@ async function openSitemap(page) {
 }
 
 async function login(page) {
-  await page.locator('#nav-kakao-channel').click();
-  await expect(page.locator('#contact-login-btn .contact-login-label')).toHaveText('로그인');
-  // 로그인 → 오른쪽 계정 목록에서 Google
-  await page.locator('#contact-login-btn').click();
+  await page.locator('#nav-login').click();
+  await expect(page.locator('#contact-login-providers')).toBeVisible();
   await page.locator('[data-provider="google"]').click();
+  await expect(page.locator('#contact-login-row')).toBeVisible();
   await expect(page.locator('#contact-login-btn .contact-login-label')).toHaveText('로그아웃');
 }
 
@@ -113,6 +112,18 @@ test.describe('로그인과 개발 중인 문서', () => {
     const button = await page.locator('#contact-login-btn').boundingBox();
     const whoBox = await who.boundingBox();
     expect(button.x + button.width - (whoBox.x + whoBox.width)).toBeLessThan(16);
+    // 로그인 후 썸네일이 없으면 사용자 아이콘 하이라이트 + 우하단 플랫폼 배지가 붙는다
+    await expect(page.locator('#nav-login')).toHaveClass(/is-signed-in/);
+    await expect(page.locator('#nav-login .nav-provider-badge.is-google')).toBeVisible();
+  });
+
+  test('로그인 후 썸네일(photoURL)이 있으면 레일 로그인 아이콘이 사용자 썸네일로 바뀐다', async ({ page }) => {
+    const svgData = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="16" fill="#4285F4"/></svg>');
+    await mockSite(page, { user: { email: TEST_ADMIN_EMAIL, emailVerified: true, photoURL: svgData } });
+    await page.goto('/index.html');
+    await login(page);
+    await expect(page.locator('#nav-login')).toHaveClass(/has-avatar/);
+    await expect(page.locator('#nav-login img.nav-avatar')).toHaveAttribute('src', svgData);
   });
 
   test('관리자로 로그인하면 개발중 문서가 보이고, 묶음마다 빨간 +n 이 붙는다. 로그아웃하면 다시 사라진다', async ({ page }) => {
@@ -143,10 +154,11 @@ test.describe('로그인과 개발 중인 문서', () => {
     expect(color).toBe('rgb(211, 47, 47)');
 
     // 로그아웃: 보고 있던 개발중 문서가 가려지고 트리에서도 사라진다
-    await page.locator('#nav-kakao-channel').click();
+    await page.locator('#nav-login').click();
     await page.locator('#contact-login-btn').click();
-    await expect(page.locator('#contact-login-btn .contact-login-label')).toHaveText('로그인');
-    await expect(page.locator('#contact-login-btn .contact-login-who')).toHaveCount(0);
+    await expect(page.locator('#contact-login-providers')).toBeVisible();
+    await expect(page.locator('#contact-login-row')).toBeHidden();
+    await expect(page.locator('#nav-login')).not.toHaveClass(/is-signed-in/);
     await expect(page.locator('.error-state-title')).toHaveText('개발 중인 문서입니다');
     await expect(page.locator(`#sitemap-tree a[href="${DEV_PAGE_URL}"]`)).toHaveCount(0);
     await expect(page.locator('#sitemap-tree .tree-dev-count')).toHaveCount(0);

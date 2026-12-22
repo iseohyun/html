@@ -120,26 +120,65 @@ test.describe('오른쪽 목차 사이드바', () => {
     await expect(page.locator('#toc-drawer')).not.toHaveClass(/docked/);
   });
 
-  test('목차가 없는 화면(홈, 설정)에서는 단추와 사이드바가 숨고, 문서로 돌아오면 다시 열린다', async ({ page }) => {
+  test('목차가 없는 화면(홈)에서는 단추와 사이드바가 숨고, 문서로 돌아오면 다시 열린다', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openDoc(page);
     await page.locator('#header-toc-btn').click();
     await expect(page.locator('#toc-drawer')).toHaveClass(/docked/);
 
-    await goToHash(page, '#/');
-    await expect(page.locator('.update-calendar-table')).toBeVisible();
+    await goToHash(page, '#/calendar');
+    await expect(page.locator('.year-grass-section').first()).toBeVisible();
     await expect(page.locator('#header-toc-btn')).toBeHidden();
     await expect(page.locator('#toc-drawer')).toBeHidden();
     await expect.poll(() => bodyPaddingRight(page)).toBe('0px');
-
-    await goToHash(page, '#/settings.html');
-    await expect(page.locator('#header-title')).not.toHaveText('iseohyun.com');
-    await expect(page.locator('#header-toc-btn')).toBeHidden();
 
     await goToHash(page, DOC_HASH);
     await expect(page.locator('#header-toc-btn')).toBeVisible();
     await expect(page.locator('#toc-drawer')).toHaveClass(/open/);
     await expect(page.locator('#toc-tree a').first()).toBeVisible();
+  });
+
+  test('서랍 크기 드래그 조절 및 좌·우 스와이프로 서랍을 여닫을 수 있다', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await openDoc(page);
+
+    // 사이드바 패널 드래그 리사이즈
+    const panel = page.locator('#sidebar-panel');
+    const beforePanel = (await panel.boundingBox()).width;
+    const pHandle = await page.locator('#sidebar-resizer').boundingBox();
+    await page.mouse.move(pHandle.x + 3, pHandle.y + 100);
+    await page.mouse.down();
+    await page.mouse.move(pHandle.x + 83, pHandle.y + 100, { steps: 4 });
+    await page.mouse.up();
+    const afterPanel = (await panel.boundingBox()).width;
+    expect(afterPanel).toBeGreaterThan(beforePanel + 50);
+
+    // 목차 서랍 드래그 리사이즈 (열림 전환 완료 후 핸들을 끈다)
+    await page.locator('#header-toc-btn').click();
+    const toc = page.locator('#toc-drawer');
+    await expect(toc).toHaveClass(/open/);
+    await expect.poll(async () => (await page.locator('#toc-resizer').boundingBox()).x).toBeLessThan(1100);
+    const beforeToc = (await toc.boundingBox()).width;
+    const tHandle = await page.locator('#toc-resizer').boundingBox();
+    await page.mouse.move(tHandle.x + 3, tHandle.y + 100);
+    await page.mouse.down();
+    await page.mouse.move(tHandle.x - 67, tHandle.y + 100, { steps: 4 });
+    await page.mouse.up();
+    const afterToc = (await toc.boundingBox()).width;
+    expect(afterToc).toBeGreaterThan(beforeToc + 40);
+
+    // 좁은 화면: 왼쪽 가장자리 → 오른쪽 스와이프로 사이드바 서랍 열기, 오른쪽 가장자리 → 왼쪽 스와이프로 목차 서랍 열기
+    await page.setViewportSize({ width: 375, height: 812 });
+    await expect(page.locator('#sidebar-container')).not.toHaveClass(/active/);
+    await page.evaluate(() => {
+      const mk = (type, x, y) => {
+        const touch = new Touch({ identifier: 1, target: document.body, clientX: x, clientY: y });
+        document.dispatchEvent(new TouchEvent(type, { touches: type === 'touchstart' ? [touch] : [], changedTouches: [touch], bubbles: true }));
+      };
+      mk('touchstart', 8, 300);
+      mk('touchend', 120, 305);
+    });
+    await expect(page.locator('#sidebar-container')).toHaveClass(/active/);
   });
 
   test('단축키 2 가 목차를 여닫고, Alt 를 누르면 목차 단추에 배지가 붙는다', async ({ page }) => {

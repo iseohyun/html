@@ -28,8 +28,20 @@ window.SiteModules.Document = (function() {
         existingTitle.remove();
       }
 
-      // 홈인 경우 타이틀 생략 (site-intro 배너가 타이틀 역할을 수행함)
-      if (state.currentPath.includes("index.html") || state.currentPath === "/" || state.currentPath.includes("promo.html")) {
+      // 홈 및 보조 페이지(사이트 소개 · 전체 설정 · 단축키 · 홍보 등)는 헤더에 제목이 표시되므로 본문 안 타이틀을 생략한다
+      const p = state.currentPath || "";
+      if (
+        p === "/" ||
+        p.includes("index.html") ||
+        p === "/calendar" ||
+        p.includes("promo.html") ||
+        p.includes("info.html") ||
+        p.includes("opensource.html") ||
+        p.includes("qna.html") ||
+        p.includes("map.html") ||
+        p.includes("settings.html") ||
+        p.includes("settings-keys.html")
+      ) {
         return;
       }
 
@@ -73,7 +85,7 @@ window.SiteModules.Document = (function() {
     const isRootFile = !cleanPath || !cleanPath.includes('/') || path === "/";
 
     if (isRootFile) {
-      lastModifiedEl.innerHTML = "<a href=\"#/info.html#저작권\">@iseohyun.com CC-BY-SA</a>";
+      lastModifiedEl.innerHTML = "<a href=\"#/qna.html#저작권\">@iseohyun.com CC-BY-SA</a>";
     } else {
       let dateText = "";
       if (state.lastModifiedDate) {
@@ -83,7 +95,7 @@ window.SiteModules.Document = (function() {
       } else {
         dateText = document.lastModified;
       }
-      lastModifiedEl.innerHTML = "최근 수정: " + dateText + "<br><a href=\"#/info.html#저작권\">@iseohyun.com CC-BY-SA</a>";
+      lastModifiedEl.innerHTML = "최근 수정: " + dateText + "<br><a href=\"#/qna.html#저작권\">@iseohyun.com CC-BY-SA</a>";
     }
     
     article.appendChild(lastModifiedEl);

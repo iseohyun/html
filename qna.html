@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <title>QnA</title>
+  <link rel="stylesheet" href="/style.css?v=20261221v9">
+  <script src="/modules/script.js?v=20261221v9" defer></script>
+</head>
+
+<body>
+  <article>
+    <div class="qna-search-wrap">
+      <input type="search" id="qna-search-input" class="qna-search-input" placeholder="질문이나 답변 검색..." aria-label="QnA 검색">
+    </div>
+
+    <div class="qna-list" id="qna-list">
+      <details class="qna-item" id="질문하기" open>
+        <summary class="qna-q">
+          <span class="qna-badge is-q" aria-hidden="true">Q</span>
+          <span class="qna-q-text">어떻게 질문하나요?</span>
+        </summary>
+        <div class="qna-a">
+          <span class="qna-badge is-a" aria-hidden="true">A</span>
+          <div class="qna-a-body">
+            <p>
+              레일 아래쪽의 사람(로그인) 아이콘을 누르면 로그인 및 문의 창이 열립니다.
+              카카오톡 채널 추가, 카카오톡 1:1 채팅, 메일로 문의, 문의하기(로그인 후 1:1 대화) 중에서 고를 수 있습니다.
+              메일로 답장을 받으려면 답장 받을 주소를 함께 적어 주세요.
+            </p>
+          </div>
+        </div>
+      </details>
+
+      <details class="qna-item" id="저작권" open>
+        <summary class="qna-q">
+          <span class="qna-badge is-q" aria-hidden="true">Q</span>
+          <span class="qna-q-text">사이트 저작권 방침은 어떻게 되나요?</span>
+        </summary>
+        <div class="qna-a">
+          <span class="qna-badge is-a" aria-hidden="true">A</span>
+          <div class="qna-a-body">
+            <p><strong>(C) 2023. iseohyun, All rights reserved. CC BY-SA</strong></p>
+            <div class="qna-callout">
+              저작자 : iseohyun.com<br>
+              범위 : 소유자 표시(권고) · 동일조건변경허락<br>
+              2차 창작 허용, 변환 허용, 상업적 사용 가능 (참조 시 <code>@iseohyun.com</code>)
+            </div>
+            <p>
+              사이트 내에는 직접 작성한 그림, 시뮬레이션, 칼럼, 코드 등이 다수 포함되어 있습니다. 모든 저작물은 <u>상업적 인용/변경을 허용</u>합니다.
+              저작물의 출처를 표기해 주시면 감사하겠습니다. 하지 않아도 문제 삼을 생각은 없으나, 2차·3차 인용 과정에서 저작권을 의식해 활용되지 못하는 일을 막기 위해 출처 표기를 권고합니다.
+            </p>
+            <p>
+              타 사이트를 참고한 사례도 많습니다. 저작권이 표시된 정보에 대해서는 재사용을 주의하셔야 합니다.
+              혹시라도 저작권 침해의 소지가 있는 내용이 있다면 정정할 수 있도록 하겠습니다.
+            </p>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <p class="qna-empty" id="qna-empty" hidden>일치하는 질문이 없습니다.</p>
+
+    <script>
+      (function () {
+        const input = document.getElementById('qna-search-input');
+        const list = document.getElementById('qna-list');
+        const empty = document.getElementById('qna-empty');
+        if (!input || !list || !empty) return;
+        const items = Array.from(list.querySelectorAll('.qna-item'));
+
+        function filterQna() {
+          const query = input.value.trim().toLowerCase();
+          let visibleCount = 0;
+          items.forEach(item => {
+            const matched = !query || item.textContent.toLowerCase().includes(query);
+            item.hidden = !matched;
+            if (matched) visibleCount++;
+          });
+          empty.hidden = visibleCount > 0;
+        }
+
+        input.addEventListener('input', filterQna);
+      })();
+    </script>
+  </article>
+</body>
+
+</html>

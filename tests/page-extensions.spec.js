@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 const DOC_HASH = '#/engineering/language/C/pointer.html';
 const OTHER_DOC_HASH = '#/column/prefix/prefix.html'; // 자기 단추 · 설정이 없는 평범한 문서
-const BUILT_IN_RAIL_IDS = ['nav-home', 'nav-sitemap', 'nav-search', 'nav-kakao-channel', 'nav-info'];
+const BUILT_IN_RAIL_IDS = ['nav-home', 'nav-sitemap', 'nav-calendar', 'nav-map', 'nav-search', 'nav-settings', 'nav-login', 'nav-info'];
 
 async function openDoc(page, hash = DOC_HASH) {
   await page.goto('/index.html' + hash);

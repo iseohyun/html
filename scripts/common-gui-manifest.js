@@ -29,6 +29,7 @@ const FILES = [
   { file: 'tokens.css', need: 'always', what: '색 · 글꼴 · 크기 · 테마 토큰' },
   { file: 'shell.css', need: 'frame', what: '레일 · 패널 · 헤더 · 본문 · 서랍 · 토스트, 세 칸 축', items: ['screen-axis', 'rail-icon-only', 'toast'] },
   { file: 'theme-icon.css', need: 'feature', feature: 'theme-picker', what: '테마 고르기의 동그라미 아이콘', items: ['theme-icon'] },
+  { file: 'map.css', need: 'feature', feature: 'map', what: '지도(리모컨 · 바다 · 경계선 · 경로 · 재생 · 출처)', items: ['map-display-standard'] },
   { file: 'icons.svg', need: 'always', what: '공통 선 아이콘(symbol)' },
   { file: 'icon-roles.json', need: 'always', what: '역할 → 아이콘(로그인 = 사람, 설정 = 톱니)', items: ['icon-roles'] },
   { file: 'series/plans/icons.svg', need: 'series', series: 'plans', what: 'Plans 계열이 더한 아이콘' },
@@ -37,7 +38,6 @@ const FILES = [
 
 // 아직 만들지 않은 기능별 css. 앱을 동기화할 때 그 기능을 가장 잘 하는 앱에서 줄여 옮긴다.
 const PLANNED = [
-  { file: 'map.css', feature: 'map', what: '지도(리모컨 · 바다 · 경계선 · 출처)' },
   { file: 'calendar.css', feature: 'calendar', what: '달력 · 1년 보기' },
   { file: 'series/plans/timeline.css', feature: 'timeline', series: 'plans', what: '타임라인 줄' },
 ];

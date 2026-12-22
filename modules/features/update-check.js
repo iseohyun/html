@@ -5,7 +5,7 @@
  *   화면이 다시 보일 때(그리고 30분마다) 서버의 /modules/script.js 에서 SiteVersion 을 읽어 지금 판과 견준다.
  *   다르면 화면 아래에 「새 판이 나왔어요 · 새로 고침」 띠를 띄운다.
  *   새로 고침은 먼저 첫 화면(index.html)을 캐시 없이 다시 받아 둔 뒤 다시 불러온다(GitHub Pages 는 10분 캐시).
- * @exports init
+ * @exports init, checkManual
  */
 
 window.SiteModules = window.SiteModules || {};
@@ -58,11 +58,34 @@ window.SiteModules.UpdateCheck = (function () {
     }
   }
 
+  /** 정보 서랍의 버전 표시를 눌렀을 때 최신 버전을 수동으로 확인한다. */
+  async function checkManual() {
+    const header = window.SiteModules && window.SiteModules.Header;
+    const toast = (msg) => {
+      if (header && typeof header.toast === "function") header.toast(msg);
+    };
+    try {
+      const serverVersion = await fetchServerVersion();
+      lastCheckAt = Date.now();
+      if (serverVersion && window.SiteVersion && serverVersion !== window.SiteVersion) {
+        showBand(serverVersion);
+        toast(`새 버전이 있습니다 (${serverVersion})`);
+        return { status: "update", serverVersion };
+      }
+      toast("최신 버전입니다");
+      return { status: "latest", serverVersion };
+    } catch (err) {
+      console.warn("[UpdateCheck] 수동 버전 확인 실패:", err);
+      toast("버전을 확인하지 못했습니다");
+      return { status: "error", serverVersion: "" };
+    }
+  }
+
   function init() {
     document.addEventListener("visibilitychange", check);
     setInterval(check, CHECK_INTERVAL_MS);
     setTimeout(check, 10 * 1000);
   }
 
-  return { init };
+  return { init, checkManual };
 })();

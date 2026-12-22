@@ -13,7 +13,7 @@
   },
   "base": "https://iseohyun.com/sh-standard/webapp-common-gui/",
   "cssLimit": 30720,
-  "cssBytes": 21010,
+  "cssBytes": 30678,
   "files": [
     {
       "file": "tokens.css",
@@ -33,8 +33,8 @@
         "toast"
       ],
       "version": "v0.7.0",
-      "hash": "4e64af12d37c6c46",
-      "bytes": 7821
+      "hash": "7fe0df26c759be52",
+      "bytes": 8537
     },
     {
       "file": "theme-icon.css",
@@ -45,16 +45,28 @@
         "theme-icon"
       ],
       "version": "v0.7.0",
-      "hash": "9a95c0ba25e9a836",
-      "bytes": 4265
+      "hash": "e33d433fa858de78",
+      "bytes": 4354
+    },
+    {
+      "file": "map.css",
+      "need": "feature",
+      "feature": "map",
+      "what": "지도(리모컨 · 바다 · 경계선 · 경로 · 재생 · 출처)",
+      "items": [
+        "map-display-standard"
+      ],
+      "version": "v0.7.0",
+      "hash": "cbcdd0146b3f3deb",
+      "bytes": 8863
     },
     {
       "file": "icons.svg",
       "need": "always",
       "what": "공통 선 아이콘(symbol)",
       "version": "v0.5.4",
-      "hash": "881e04e99009fca2",
-      "bytes": 5601
+      "hash": "d05112a3731f93a7",
+      "bytes": 6612
     },
     {
       "file": "icon-roles.json",
@@ -87,11 +99,6 @@
     }
   ],
   "planned": [
-    {
-      "file": "map.css",
-      "feature": "map",
-      "what": "지도(리모컨 · 바다 · 경계선 · 출처)"
-    },
     {
       "file": "calendar.css",
       "feature": "calendar",

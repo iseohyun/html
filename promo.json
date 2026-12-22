@@ -135,6 +135,10 @@
             {
               "label": "일본 행사",
               "icon": "source/JapanEvents/favicon.svg"
+            },
+            {
+              "label": "홈쇼핑",
+              "icon": "source/HomeShopping/icon.svg"
             }
           ],
           "links": [
@@ -151,6 +155,10 @@
               "url": "https://japanevents.iseohyun.com/"
             },
             {
+              "label": "HomeShopping",
+              "url": "https://homeshopping.iseohyun.com/"
+            },
+            {
               "label": "KoreaEvent",
               "url": "https://github.com/iseohyun/KoreaEvent"
             },
@@ -161,10 +169,14 @@
             {
               "label": "JapanEvents",
               "url": "https://github.com/iseohyun/japanevents"
+            },
+            {
+              "label": "HomeShopping",
+              "url": "https://github.com/iseohyun/homeshopping"
             }
           ],
           "showUrl": false,
-          "description": "대한민국의 행사와 이슈를 한곳에서 — 행사(KoreaEvent): 공공데이터 홍보, 지자체 홍보, 수영/러닝/자전거/철인 등의 협회 홍보등을 종합 열람 / 이슈(KoreaIssue): 총 29개 주요 언론(신문 10, 방송 9 등)을 기반으로 보도 뉴스를 수집하고, 최초 보도와 보도 사실을 시간순으로 엮어 내용을 정리해주는 사이트 / 일본 행사(JapanEvents): 지자체 오픈데이터로 만든 일본 47개 도도부현 행사의 달별 목록 · 지도 · 1년 보기",
+          "description": "대한민국의 행사와 이슈, 홈쇼핑 편성 정보를 한곳에서 — 행사(KoreaEvent): 공공데이터 홍보, 지자체 홍보, 수영/러닝/자전거/철인 등의 협회 홍보등을 종합 열람 / 이슈(KoreaIssue): 총 29개 주요 언론(신문 10, 방송 9 등)을 기반으로 보도 뉴스를 수집하고, 최초 보도와 보도 사실을 시간순으로 엮어 내용을 정리해주는 사이트 / 일본 행사(JapanEvents): 지자체 오픈데이터로 만든 일본 47개 도도부현 행사의 달별 목록 · 지도 · 1년 보기 / 홈쇼핑(HomeShopping): 국내 빅4(CJ온스타일·현대홈쇼핑·GS샵·롯데홈쇼핑)와 특화 3사(NS홈쇼핑·홈앤쇼핑·공영홈쇼핑)의 매일 방송 편성표·상품 정보 통합 크롤링 및 키워드 잔디 분석",
           "techStack": [
             "Open API / 공공데이터 연동",
             "react + vite",
@@ -174,7 +186,8 @@
             "react + vite + TypeScript",
             "언론사 공식 RSS 및 방송사 유튜브 대본·자막 수집 파이프라인",
             "한국어 결합단어(Compound Noun) 키워드 클러스터링",
-            "문장별 시간순 출처 꼬리표(최초 보도 추적) 및 30일 보관·폐기"
+            "문장별 시간순 출처 꼬리표(최초 보도 추적) 및 30일 보관·폐기",
+            "TV홈쇼핑 7개사 편성표 크롤링 · AI 키워드 분류 · 1년 잔디 분석"
           ],
           "considerations": [
             "행사: 네이버 밴드, 카카오 채널, 블로그, 지역 신문 등 비공식으로만 홍보되는 행사에 대한 누락",
@@ -183,6 +196,10 @@
             "이슈: 원본 기사 스크립트 저작권 및 스토리지 용량 관리를 위한 1개월(30일) 보관 후 자동 폐기 설계"
           ],
           "changelog": [
+            {
+              "date": "2026.12.22",
+              "content": "HomeShopping(홈쇼핑) 추가 — 국내 7개 TV홈쇼핑 편성표·상품 정보 크롤링 및 키워드 잔디 분석"
+            },
             {
               "date": "2026.12.19",
               "content": "묶음 이름을 「정보」로 바꾸고 JapanEvents(일본 행사)를 더함"
@@ -531,6 +548,36 @@
                 }
               ],
               "platform": "desktop"
+            },
+            {
+              "title": "Plans",
+              "projectId": "plans",
+              "icon": "source/plans-icon.svg",
+              "links": [
+                {
+                  "label": "Plans",
+                  "url": "https://plans.iseohyun.com"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/plans"
+                }
+              ],
+              "showUrl": false,
+              "description": "개인 이동 일정과 위치를 행정구역 지도와 히스토리(잔디) 그래프로 요약하고 타임라인·이동 경로를 재생하는 웹앱",
+              "overview": [
+                "개인 여행·이동 일정을 행정구역 지도(국내 시도·서울 자치구·국외), 플랜 목록, GitHub 잔디 형태의 히스토리 그래프로 한눈에 요약합니다.",
+                "• 플랜별 타임라인과 이동 경로 지도 · 경로 재생 지원",
+                "• Firebase Firestore 기반 개인 데이터 동기화 및 오프라인 지도 자료(iseohyun/geo) 캐싱",
+                "• WebApp Common GUI · Plans 계열 표준 적용 (PWA 설치 지원)"
+              ],
+              "techStack": [
+                "React + TypeScript + Vite",
+                "Firebase Auth · Firestore",
+                "Leaflet · OpenStreetMap Nominatim · iseohyun/geo",
+                "PWA (Service Worker · IndexedDB)"
+              ],
+              "platform": "web"
             }
           ]
         },

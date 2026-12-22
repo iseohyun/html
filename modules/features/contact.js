@@ -70,33 +70,34 @@ window.SiteModules.Contact = (function () {
     node.id = "contact-popover";
     node.className = "contact-popover";
     node.setAttribute("role", "dialog");
-    node.setAttribute("aria-label", "문의하기");
+    node.setAttribute("aria-label", "로그인 및 문의");
     node.hidden = true;
     node.innerHTML = `
       <div class="contact-head">
-        <strong>문의하기</strong>
+        <strong>로그인 · 문의</strong>
         <button class="icon-btn is-bare" type="button" id="contact-close-btn" aria-label="닫기" title="닫기">${icon("x")}</button>
       </div>
       <div class="contact-actions">
+        <div class="contact-login-providers" id="contact-login-providers" role="group" aria-label="로그인할 계정">
+          ${LOGIN_PROVIDERS.map(p => ({ ...p, ready: window.SiteModules.Auth.isProviderReady(p.id) })).map(p => `
+          <button class="contact-provider is-${p.id}" type="button" data-provider="${p.id}"${p.ready ? "" : " disabled"}>
+            <span class="contact-provider-mark" aria-hidden="true">${p.mark}</span>
+            <span class="contact-provider-name">${p.name} 로그인</span>
+            ${p.ready ? "" : '<span class="contact-provider-soon">준비 중</span>'}
+          </button>`).join("")}
+        </div>
+        <div class="contact-row" id="contact-login-row" hidden>
+          <button class="contact-action" type="button" id="contact-login-btn"></button>
+          <button class="contact-icon-action" type="button" id="contact-push-btn" hidden aria-pressed="false">${icon("bell")}</button>
+        </div>
+        <span class="contact-auth-status" id="contact-auth-status" role="status"></span>
+        <hr class="contact-divider">
         <div class="contact-row">
           <a class="contact-action" href="${KAKAO_CHAT_URL}" target="_blank" rel="noopener noreferrer">${icon("chat")}<span>카카오톡 1:1 채팅</span></a>
           <a class="contact-icon-action" href="${KAKAO_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 채널 추가" title="카카오톡 채널 추가">${icon("user-plus")}</a>
         </div>
         <button class="contact-action" type="button" id="contact-mail-toggle" aria-expanded="false" aria-controls="contact-mail-window">${icon("mail")}<span>메일로 문의</span></button>
-        <div class="contact-row">
-          <button class="contact-action" type="button" id="contact-login-btn" aria-expanded="false" aria-controls="contact-login-providers"></button>
-          <button class="contact-icon-action" type="button" id="contact-push-btn" hidden aria-pressed="false">${icon("bell")}</button>
-        </div>
-        <div class="contact-login-providers" id="contact-login-providers" role="group" aria-label="로그인할 계정" hidden>
-          ${LOGIN_PROVIDERS.map(p => ({ ...p, ready: window.SiteModules.Auth.isProviderReady(p.id) })).map(p => `
-          <button class="contact-provider is-${p.id}" type="button" data-provider="${p.id}"${p.ready ? "" : " disabled"}>
-            <span class="contact-provider-mark" aria-hidden="true">${p.mark}</span>
-            <span class="contact-provider-name">${p.name}</span>
-            ${p.ready ? "" : '<span class="contact-provider-soon">준비 중</span>'}
-          </button>`).join("")}
-        </div>
         <button class="contact-action" type="button" id="contact-dm-toggle" aria-expanded="false" aria-controls="contact-chat-window">${icon("chat")}<span>문의하기</span><span class="chat-badge" id="contact-unread" hidden></span></button>
-        <span class="contact-auth-status" id="contact-auth-status" role="status"></span>
       </div>
     `;
     document.body.appendChild(node);
@@ -147,24 +148,72 @@ window.SiteModules.Contact = (function () {
     if (!popover) return;
     if (isOpen) refreshPageInfo();
     popover.hidden = !isOpen;
-    if (!isOpen) {
-      setProvidersOpen(false);
-      setWindow(null);
-    }
+    if (!isOpen) setWindow(null);
     if (railButton) railButton.classList.toggle("active", isOpen);
+  }
+
+  /**
+   * 로그인 상태에 따라 레일의 로그인 아이콘(#nav-login)을 바꾼다.
+   * - 로그인 + 썸네일 있음: 원형 사용자 썸네일 (로드 실패 시 아래 폴백)
+   * - 로그인 + 썸네일 없음: 사용자 아이콘(i-user) 하이라이트 + 우하단 플랫폼 배지
+   */
+  function refreshRailAvatar(profile) {
+    if (!railButton) return;
+    const icon = window.SiteModules.Icons.html;
+    const renderFallback = () => {
+      railButton.classList.add("is-signed-in");
+      railButton.classList.remove("has-avatar");
+      const provider = profile && LOGIN_PROVIDERS.find(p => p.id === profile.provider);
+      const badge = provider
+        ? `<span class="nav-provider-badge is-${provider.id}" aria-hidden="true">${provider.mark}</span>`
+        : "";
+      railButton.innerHTML = `${icon("user")}${badge}`;
+    };
+
+    if (!profile) {
+      railButton.classList.remove("is-signed-in", "has-avatar");
+      railButton.innerHTML = icon("user");
+      railButton.setAttribute("data-tooltip", "로그인 · 문의");
+      railButton.setAttribute("aria-label", "로그인 · 문의");
+      return;
+    }
+
+    const label = profile.name ? `${profile.name} (로그인 · 문의)` : "로그인 · 문의";
+    railButton.setAttribute("data-tooltip", label);
+    railButton.setAttribute("aria-label", label);
+
+    if (profile.photoURL) {
+      railButton.classList.add("is-signed-in", "has-avatar");
+      railButton.innerHTML = "";
+      const img = document.createElement("img");
+      img.className = "nav-avatar";
+      img.src = profile.photoURL;
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", renderFallback, { once: true });
+      railButton.appendChild(img);
+    } else {
+      renderFallback();
+    }
   }
 
   // 로그인 항목의 글자와 아래 한 줄 안내를 지금 로그인 상태에 맞춘다
   function refreshLoginAction(message, isError) {
     const Auth = window.SiteModules.Auth;
     const icon = window.SiteModules.Icons.html;
+    const providersPanel = popover.querySelector("#contact-login-providers");
+    const loginRow = popover.querySelector("#contact-login-row");
     const button = popover.querySelector("#contact-login-btn");
     const status = popover.querySelector("#contact-auth-status");
     const isSignedIn = Auth.isSignedIn();
-
-    button.innerHTML = `${icon(isSignedIn ? "log-out" : "user")}<span class="contact-login-label">${isSignedIn ? "로그아웃" : "로그인"}</span>`;
     const profile = isSignedIn && Auth.currentProfile ? Auth.currentProfile() : null;
+
+    providersPanel.hidden = isSignedIn;
+    loginRow.hidden = !isSignedIn;
+    refreshRailAvatar(profile);
+
     if (profile) {
+      button.innerHTML = `${icon("log-out")}<span class="contact-login-label">로그아웃</span>`;
       // 이름(별명 → 메일 주소)과 로그인한 곳의 아이콘을 오른쪽에
       const who = document.createElement("span");
       who.className = "contact-login-who";
@@ -185,9 +234,9 @@ window.SiteModules.Contact = (function () {
       button.appendChild(who);
       button.title = `${profile.name} 로그아웃`;
     } else {
+      button.innerHTML = "";
       button.removeAttribute("title");
     }
-    if (isSignedIn) setProvidersOpen(false);
     let text = message || "";
     if (!text && isSignedIn) {
       text = Auth.isAdmin() ? "관리자로 로그인했습니다. 개발 중인 문서가 보입니다." : "로그인했습니다. 관리자 계정은 아닙니다.";
@@ -235,41 +284,10 @@ window.SiteModules.Contact = (function () {
     }
   }
 
-  // 로그인 단추 오른쪽의 계정 목록 창. 넓은 화면에서는 문의 창 오른쪽에 붙이고, 좁은 화면에서는 로그인 줄 아래에 펼친다.
-  function isProvidersOpen() {
-    return !!popover && !popover.querySelector("#contact-login-providers").hidden;
-  }
-
-  function placeProviders() {
-    const panel = popover.querySelector("#contact-login-providers");
-    if (panel.hidden || window.matchMedia("(max-width: 600px)").matches) {
-      panel.style.top = panel.style.left = "";
-      return;
-    }
-    const row = popover.querySelector("#contact-login-btn").getBoundingClientRect();
-    const box = popover.getBoundingClientRect();
-    const top = Math.min(row.top, window.innerHeight - panel.offsetHeight - 12);
-    panel.style.top = `${Math.max(12, top)}px`;
-    panel.style.left = `${box.right + 8}px`;
-  }
-
-  function setProvidersOpen(isOpen) {
-    if (!popover) return;
-    const panel = popover.querySelector("#contact-login-providers");
-    panel.hidden = !isOpen;
-    popover.querySelector("#contact-login-btn").setAttribute("aria-expanded", String(isOpen));
-    if (isOpen) setWindow(null);
-    placeProviders();
-  }
-
   async function onLoginClick() {
     const Auth = window.SiteModules.Auth;
     const button = popover.querySelector("#contact-login-btn");
-    // 로그인 전에는 계정 목록 창을 여닫는다. 로그인한 뒤에는 바로 로그아웃한다.
-    if (!Auth.isSignedIn()) {
-      setProvidersOpen(!isProvidersOpen());
-      return;
-    }
+    if (!Auth.isSignedIn()) return;
     button.disabled = true;
     try {
       await Auth.logout();
@@ -286,9 +304,8 @@ window.SiteModules.Contact = (function () {
     const choice = e.target.closest(".contact-provider");
     if (!choice || choice.disabled) return;
     const Auth = window.SiteModules.Auth;
-    const button = popover.querySelector("#contact-login-btn");
-    setProvidersOpen(false);
-    button.disabled = true;
+    const allChoices = popover.querySelectorAll(".contact-provider");
+    allChoices.forEach(b => { b.disabled = true; });
     try {
       await Auth.login(choice.dataset.provider);
       refreshLoginAction();
@@ -298,7 +315,9 @@ window.SiteModules.Contact = (function () {
       if (!isCancelled) console.error("[Contact] 로그인 실패:", err);
       refreshLoginAction(isCancelled ? "" : friendly(err, "로그인하지 못했습니다. 잠시 후 다시 시도해 주세요."), !isCancelled);
     } finally {
-      button.disabled = false;
+      allChoices.forEach(b => {
+        b.disabled = !window.SiteModules.Auth.isProviderReady(b.dataset.provider);
+      });
     }
   }
 
@@ -310,7 +329,6 @@ window.SiteModules.Contact = (function () {
   function setWindow(name, thread) {
     if (!mailWindow || !chatWindow) return;
     const Chat = window.SiteModules.ContactChat;
-    if (name) setProvidersOpen(false);
 
     $("contact-mail-toggle").setAttribute("aria-expanded", String(name === "mail"));
     if (name === "mail") {
@@ -453,7 +471,7 @@ window.SiteModules.Contact = (function () {
    */
   function init(options = {}) {
     if (popover) return;
-    railButton = document.getElementById("nav-kakao-channel");
+    railButton = document.getElementById("nav-login");
     if (!railButton) return;
     popover = buildPopover();
     buildWindows();
@@ -473,14 +491,11 @@ window.SiteModules.Contact = (function () {
     $("contact-page-check").addEventListener("change", refreshPageInfo);
     popover.querySelector("#contact-login-btn").addEventListener("click", onLoginClick);
     popover.querySelector("#contact-login-providers").addEventListener("click", onProviderClick);
-    window.addEventListener("resize", () => { if (isProvidersOpen()) placeProviders(); });
-    popover.addEventListener("scroll", () => { if (isProvidersOpen()) placeProviders(); });
     // 로그인 안내 줄처럼 문의 창 높이가 바뀌면 옆의 대화창도 다시 맞춘다
     if (window.ResizeObserver) {
       new ResizeObserver(() => {
         if (mailWindow.isOpen()) mailWindow.place();
         if (chatWindow.isOpen()) chatWindow.place();
-        if (isProvidersOpen()) placeProviders();
       }).observe(popover);
     }
     popover.querySelector("#contact-push-btn").addEventListener("click", onPushClick);
@@ -531,11 +546,8 @@ window.SiteModules.Contact = (function () {
     });
     window.addEventListener("keydown", (e) => {
       if (e.key !== "Escape" || popover.hidden) return;
-      // 계정 목록 창이나 대화창이 열려 있으면 그것만 먼저 닫는다
-      if (isProvidersOpen()) {
-        setProvidersOpen(false);
-        popover.querySelector("#contact-login-btn").focus();
-      } else if (openWindowName()) {
+      // 대화창이 열려 있으면 그것만 먼저 닫는다
+      if (openWindowName()) {
         const which = openWindowName();
         setWindow(null);
         $(which === "mail" ? "contact-mail-toggle" : "contact-dm-toggle").focus();
@@ -546,6 +558,7 @@ window.SiteModules.Contact = (function () {
   }
 
   return {
-    init: init
+    init: init,
+    openLogin: () => { if (popover) setOpen(true); }
   };
 })();

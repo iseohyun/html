@@ -1,0 +1,128 @@
+{
+  "$schema": "https://iseohyun.com/sh-standard/byos/schemas/quiz-deck.v1.schema.json",
+  "spec": "sh-byos/1.0",
+  "kind": "quiz-deck",
+  "id": "charquiz-dakuten-sample",
+  "meta": {
+    "title": "일본어 탁음 집중 연습 견본",
+    "uuid": "550e8400-e29b-41d4-a716-446655440002",
+    "rev": 1,
+    "createdAt": "2026-12-22T16:45:00+09:00",
+    "updatedAt": "2026-12-22T16:45:00+09:00",
+    "updatedBy": "charquiz-web",
+    "timezone": "Asia/Seoul",
+    "visibility": "public",
+    "tags": ["일본어", "탁음", "견본"]
+  },
+  "data": {
+    "app": "charquiz",
+    "schemaVersion": 2,
+    "mode": "choice",
+    "description": "QuizQuiz 계열 확장 quiz-deck v1 견본입니다. 음성 출제(speech), 동음 차단(dedupeKey), 진도표 격자(domains.grid)를 포함합니다.",
+    "author": "iseohyun",
+    "language": "ko",
+    "defaults": {
+      "mode": "choice",
+      "promptKind": "audio",
+      "answerKind": "text",
+      "ttsLang": "ja-JP",
+      "optionCount": 4,
+      "distractorPolicy": "same-domain",
+      "earlyRecallMs": 1200
+    },
+    "domains": [
+      {
+        "id": "dakuten-ga",
+        "label": "탁음 (が행)",
+        "shortLabel": "が행",
+        "group": "ja",
+        "groupLabel": "일본어",
+        "ttsLang": "ja-JP",
+        "grid": {
+          "columns": 5,
+          "rows": [
+            ["q-ga", "q-gi", "q-gu", "q-ge", "q-go"]
+          ]
+        }
+      }
+    ],
+    "quizTypes": [
+      {
+        "id": "audio-to-char",
+        "label": "듣고 글자 맞추기",
+        "promptField": "speech",
+        "answerField": "answer",
+        "dedupeField": "dedupeKey",
+        "promptKind": "audio",
+        "answerKind": "text"
+      }
+    ],
+    "items": [
+      {
+        "id": "q-ga",
+        "domain": "dakuten-ga",
+        "prompt": "が",
+        "answer": "が",
+        "dedupeKey": "が",
+        "reading": "ga",
+        "speech": { "tts": "が", "lang": "ja-JP" },
+        "hint": "か(카)에 탁점(゛)을 찍으면 탁한 소리 '가'",
+        "fields": { "baseChar": "か", "kind": "탁음" },
+        "tags": ["탁음"],
+        "level": 1
+      },
+      {
+        "id": "q-gi",
+        "domain": "dakuten-ga",
+        "prompt": "ぎ",
+        "answer": "ぎ",
+        "dedupeKey": "ぎ",
+        "reading": "gi",
+        "speech": { "tts": "ぎ", "lang": "ja-JP" },
+        "hint": "き(키)에 탁점(゛)을 찍으면 '기'",
+        "fields": { "baseChar": "き", "kind": "탁음" },
+        "tags": ["탁음"],
+        "level": 1
+      },
+      {
+        "id": "q-gu",
+        "domain": "dakuten-ga",
+        "prompt": "ぐ",
+        "answer": "ぐ",
+        "dedupeKey": "ぐ",
+        "reading": "gu",
+        "speech": { "tts": "ぐ", "lang": "ja-JP" },
+        "hint": "く(쿠)에 탁점(゛)을 찍으면 '구'",
+        "fields": { "baseChar": "く", "kind": "탁음" },
+        "tags": ["탁음"],
+        "level": 1
+      },
+      {
+        "id": "q-ge",
+        "domain": "dakuten-ga",
+        "prompt": "げ",
+        "answer": "げ",
+        "dedupeKey": "げ",
+        "reading": "ge",
+        "speech": { "tts": "げ", "lang": "ja-JP" },
+        "hint": "け(케)에 탁점(゛)을 찍으면 '게'",
+        "fields": { "baseChar": "け", "kind": "탁음" },
+        "tags": ["탁음"],
+        "level": 1
+      },
+      {
+        "id": "q-go",
+        "domain": "dakuten-ga",
+        "prompt": "ご",
+        "answer": "ご",
+        "dedupeKey": "ご",
+        "reading": "go",
+        "speech": { "tts": "ご", "lang": "ja-JP" },
+        "hint": "こ(코)에 탁점(゛)을 찍으면 '고'",
+        "fields": { "baseChar": "こ", "kind": "탁음" },
+        "tags": ["탁음"],
+        "level": 1
+      }
+    ]
+  }
+}

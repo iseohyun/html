@@ -41,7 +41,7 @@ window.SiteModules.KeybindManager = (function () {
     // 목차는 레일 탭에서 헤더의 목차 단추(오른쪽 사이드바)로 옮겼다. 사용자가 바꿔 둔 키를 지키려고 id 는 그대로 둔다.
     { id: "rail2", label: "목차 여닫기", defaultKey: "2", badge: "#header-toc-btn", run: () => clickIfVisible("#header-toc-btn") },
     { id: "rail3", label: "검색 패널", defaultKey: "3", badge: "#nav-search", run: () => clickIfVisible("#nav-search") },
-    { id: "menu", label: "사이드바 여닫기", defaultKey: "m", badge: "#header-menu-btn", run: () => clickIfVisible("#header-menu-btn") },
+    { id: "menu", label: "사이드바 여닫기", defaultKey: "m", badge: "#header-menu-btn", run: () => { const b = document.getElementById("header-menu-btn"); if (b) b.click(); } },
     { id: "filter", label: "필터 여닫기", defaultKey: "f", badge: "#header-filter-btn", run: () => clickIfVisible("#header-filter-btn") },
     { id: "search", label: "검색 칸으로", defaultKey: "/", run: focusSearch },
     { id: "settings", label: "화면별 설정 여닫기", defaultKey: ",", badge: "#header-settings-btn", run: () => clickIfVisible("#header-settings-btn") },
@@ -247,6 +247,11 @@ window.SiteModules.KeybindManager = (function () {
     fixedRow.className = "topic-row";
     fixedRow.innerHTML = `<div class="topic-label">열린 창 닫기</div><div class="controls-line"><span class="pill-btn key-cap is-fixed">ESC</span><span class="key-default-hint">바꿀 수 없음</span></div>`;
     card.appendChild(fixedRow);
+
+    const altRow = document.createElement("div");
+    altRow.className = "topic-row";
+    altRow.innerHTML = `<div class="topic-label">단축키 배지 보기</div><div class="controls-line"><span class="pill-btn key-cap is-fixed">ALT</span><span class="key-default-hint">누르고 있으면 각 메뉴에 바인딩된 키가 표시됩니다</span></div>`;
+    card.appendChild(altRow);
 
     const actions = document.createElement("div");
     actions.className = "controls-line";

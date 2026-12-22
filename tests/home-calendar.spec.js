@@ -51,4 +51,24 @@ test.describe('홈 변경 이력 달력', () => {
     await expect(table.locator('.cal-event-card').first()).toBeVisible();
     await expect(table.locator('.cal-dot').first()).toBeHidden();
   });
+
+  test('여러 날 일정(endDate)은 기간의 모든 날 칸에 보이고, 상세와 리스트에는 기간 한 줄로 보인다', async ({ page }) => {
+    // 가짜 변경 이력 1건: 로그인 없이 보이는 환경, 6일짜리, 플랜즈 주소
+    const fixture = [{
+      date: '2026-06-10', endDate: '2026-06-15', type: 'Added', env: 'iseohyun.com',
+      projectName: '기간 일정 시험', projectPath: 'https://plans.iseohyun.com/#plan/test-plan'
+    }];
+    await page.route('**/changelog.json', route => route.fulfill({ json: fixture }));
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/index.html');
+
+    const cards = page.locator('.update-calendar-table .cal-event-card', { hasText: '기간 일정 시험' });
+    await expect(cards).toHaveCount(6);
+    await cards.nth(2).click();
+    await expect(page.locator('.cal-modal-date')).toHaveText('2026-06-10 (수) ~ 06-15 (월)');
+    await expect(page.locator('.cal-modal-link-btn')).toContainText('플랜즈에서 보기');
+
+    await page.goto('/index.html#/list');
+    await expect(page.getByText('2026-06-10 (수) ~ 06-15 (월)')).toHaveCount(1);
+  });
 });

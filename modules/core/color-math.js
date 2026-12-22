@@ -3,7 +3,7 @@
  * @module SiteModules.ColorMath
  * @description 색 계산 도우미. 전체 설정의 「하이라이트」·「인터페이스」 색과 UniPalette 테마가 함께 쓴다.
  *   UniPalette(calcColor.js)는 처음 고를 때만 불러오므로, 화면을 열 때 필요한 계산은 여기서 한다.
- * @exports isHex, hexToHsl, hslToHex, contrast, ensureContrast, tone
+ * @exports isHex, hexToHsl, hslToHex, contrast, ensureContrast, tone, mix
  */
 
 window.SiteModules = window.SiteModules || {};
@@ -79,12 +79,20 @@ window.SiteModules.ColorMath = (function () {
     return hslToHex(hsl.h, clamp(hsl.s * satScale, satMin, satMax), lightness);
   }
 
+  /** 두 hex 색을 sRGB에서 ratio(0~1) 비율로 섞는다 (ratio=1 이면 a, 0 이면 b) */
+  function mix(a, b, ratio) {
+    const ch = (hex, i) => parseInt(hex.slice(i, i + 2), 16);
+    const blend = i => Math.round(ch(a, i) * ratio + ch(b, i) * (1 - ratio)).toString(16).padStart(2, "0");
+    return ("#" + blend(1) + blend(3) + blend(5)).toUpperCase();
+  }
+
   return {
     isHex: isHex,
     hexToHsl: hexToHsl,
     hslToHex: hslToHex,
     contrast: contrast,
     ensureContrast: ensureContrast,
-    tone: tone
+    tone: tone,
+    mix: mix
   };
 })();

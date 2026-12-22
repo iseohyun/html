@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iseohyun.com/sh-standard/byos/schemas/quiz-progress.v1.schema.json",
+  "title": "SH BYOS Quiz Progress v1 (QuizQuiz 계열)",
+  "description": "문제집(quiz-deck)과 분리 보관되는 개인 학습 기록 · 반응속도(RT) 기반 간격 반복 상태 스키마 (항상 visibility: private).",
+  "allOf": [
+    { "$ref": "./envelope.v1.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "quiz-progress" },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "visibility": { "const": "private" }
+          }
+        },
+        "data": {
+          "type": "object",
+          "required": ["deckId", "records"],
+          "properties": {
+            "app": {
+              "type": "string",
+              "description": "대상 앱 힌트 (예: charquiz, namequiz, countryquiz, vocaquiz)"
+            },
+            "deckId": { "type": "string", "minLength": 1 },
+            "deckUuid": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "description": "연결된 문제집(quiz-deck)의 불변 UUID (서버 업로드·이동 후에도 동일 진도 추적)"
+            },
+            "deckRef": {
+              "type": "string",
+              "description": "원본 문제집 공유 참조 (예: gd:1AbCd..., q:{uuid}, local:my-deck)"
+            },
+            "engine": {
+              "type": "string",
+              "default": "quizquiz-rt-sm2-v1",
+              "description": "진도 계산 엔진 식별자"
+            },
+            "summary": {
+              "type": "object",
+              "description": "문제집 단위 누적 요약 통계 (최대 콤보, 개인 최고 기록 등)",
+              "properties": {
+                "maxCombo": { "type": "integer", "minimum": 0 },
+                "totalStudySec": { "type": "integer", "minimum": 0 },
+                "bestSpeedrun20Ms": { "type": ["integer", "null"], "minimum": 0 },
+                "bestTimeattack30": { "type": ["integer", "null"], "minimum": 0 }
+              },
+              "additionalProperties": true
+            },
+            "wrongIds": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "records": {
+              "type": "object",
+              "description": "문제 id별 학습 통계 및 QuizQuiz RT 기반 SM-2 상태",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "domain": { "type": "string", "maxLength": 64 },
+                  "stage": { "type": "integer", "minimum": 0, "maximum": 8 },
+                  "recentLatencies": {
+                    "type": "array",
+                    "maxItems": 20,
+                    "items": { "type": "number", "minimum": 0 }
+                  },
+                  "latenciesIdx": { "type": "integer", "minimum": 0 },
+                  "outCnt": { "type": "integer", "minimum": 0 },
+                  "resetOutCnt": { "type": "integer", "minimum": 0 },
+                  "totalSolved": { "type": "integer", "minimum": 0 },
+                  "lastSessionTime": { "type": "integer", "minimum": 0 },
+                  "sessionStreak": { "type": "integer", "minimum": 0 },
+                  "updatedAt": { "type": "integer", "minimum": 0 },
+                  "seen": { "type": "integer", "minimum": 0 },
+                  "correct": { "type": "integer", "minimum": 0 },
+                  "streak": { "type": "integer", "minimum": 0 },
+                  "lastAt": { "type": "string", "format": "date-time" },
+                  "nextReviewAt": { "type": "string", "format": "date-time" }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

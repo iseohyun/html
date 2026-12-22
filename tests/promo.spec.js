@@ -77,9 +77,15 @@ test.describe('프로젝트 탭 (promo)', () => {
     expect(Object.keys(byLabel).sort()).toEqual(['정보', '모듈', '취미', '퀴즈퀴즈', '편의 기능', '수영', '홍보', '크롤링', '수강신청'].sort());
     // 단어 암기는 개발중이라 로그인하지 않으면 빠진다 (3개도 2열이라 2x2 자리)
     expect(byLabel['퀴즈퀴즈']).toMatchObject({ cols: 2, rows: 2, names: ['문자 암기', '캐릭터 퀴즈', '지도 퀴즈'] });
-    expect(byLabel['정보']).toMatchObject({ cols: 2, rows: 2, names: ['행사', '이슈', '일본 행사'] });
+    expect(byLabel['정보']).toMatchObject({ cols: 2, rows: 2, names: ['행사', '이슈', '일본 행사', '홈쇼핑'] });
+    await page.locator('.promo-icon-group', { hasText: '정보' }).locator('.promo-icon-group-cell', { hasText: '홈쇼핑' }).click();
+    await expect(page.locator('#promo-detail-modal')).toHaveClass(/active/);
+    await expect(page.locator('#promo-detail-title-group a[href="https://homeshopping.iseohyun.com/"]')).toHaveAttribute('title', 'HomeShopping 열기');
+    await expect(page.locator('#promo-detail-title-group a[href="https://github.com/iseohyun/homeshopping"]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#promo-detail-modal')).not.toHaveClass(/active/);
     expect(byLabel['모듈']).toMatchObject({ cols: 2, rows: 2 });
-    expect(byLabel['편의 기능']).toMatchObject({ cols: 2, rows: 1, names: expect.arrayContaining(['영상음악 재생기', 'VirtualMouse']) });
+    expect(byLabel['편의 기능']).toMatchObject({ cols: 2, rows: 2, names: expect.arrayContaining(['영상음악 재생기', 'VirtualMouse', 'Plans']) });
     expect(byLabel['수영']).toMatchObject({ cols: 2, rows: 2 });
     expect([...byLabel['수영'].names].sort()).toEqual(['Swimmers', 'Take Your Mark', '훈련용 오디오 생성기'].sort());
     expect([...byLabel['홍보'].names].sort()).toEqual(['거제몽꾸', '야호트래블', '해풍단'].sort());
@@ -201,8 +207,8 @@ test.describe('헤더 탭의 색과 자동 스크롤', () => {
 test.describe('헤더 탭 줄의 스크롤 버튼과 끌어서 밀기', () => {
   test('탭이 다 보이면 스크롤 버튼이 없다', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/index.html');
-    await expect(page.locator('#header-tabs .app-tab')).toHaveCount(2);
+    await page.goto('/index.html#/calendar');
+    await expect(page.locator('#header-tabs .app-tab')).toHaveCount(3);
     await expect(page.locator('#header-tabs-prev')).toBeHidden();
     await expect(page.locator('#header-tabs-next')).toBeHidden();
   });

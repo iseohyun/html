@@ -1,0 +1,114 @@
+{
+  "$schema": "https://iseohyun.com/sh-standard/byos/schemas/plan.v1.schema.json",
+  "spec": "sh-byos/1.0",
+  "kind": "plan",
+  "id": "geoje-3day-demo",
+  "meta": {
+    "title": "부울경 3일 여행 (BYOS 견본)",
+    "rev": 1,
+    "createdAt": "2026-12-21T09:00:00+09:00",
+    "updatedAt": "2026-12-22T02:10:00+09:00",
+    "updatedBy": "iseohyun-map-demo",
+    "timezone": "Asia/Seoul",
+    "visibility": "private",
+    "owner": {
+      "name": "정서현",
+      "email": "iseohyun@hanmail.net"
+    },
+    "tags": ["부울경", "견본", "BYOS"]
+  },
+  "data": {
+    "entries": [
+      {
+        "id": "yangsan",
+        "date": "2026-12-21",
+        "time": "09:00",
+        "name": "양산",
+        "place": "경남 양산시",
+        "area": "양산",
+        "lat": 35.3350,
+        "lng": 129.0372,
+        "memo": "1일차 출발. 양산 시내에서 부산 방면으로 이동을 시작합니다."
+      },
+      {
+        "id": "busan-station",
+        "date": "2026-12-21",
+        "time": "10:10",
+        "name": "부산역",
+        "place": "부산 동구",
+        "area": "부산",
+        "lat": 35.1152,
+        "lng": 129.0422,
+        "memo": "1일차 경유. 부산역에서 거제 방면으로 이동합니다."
+      },
+      {
+        "id": "geoje-city-hall",
+        "date": "2026-12-21",
+        "time": "11:40",
+        "name": "거제시청",
+        "place": "경남 거제시",
+        "area": "거제",
+        "lat": 34.8806,
+        "lng": 128.6211,
+        "stayId": "stay-geoje",
+        "memo": "1일차 숙소 · 2일차 출발지. 거제시청(고현) 일대 가상 숙소에 머뭅니다."
+      },
+      {
+        "id": "tongyeong-market",
+        "date": "2026-12-22",
+        "time": "11:00",
+        "name": "통영시장",
+        "place": "경남 통영시",
+        "area": "통영",
+        "lat": 34.8442,
+        "lng": 128.4254,
+        "memo": "2일차 도착 · 3일차 출발지. 거제에서 통영 중앙전통시장으로 이동합니다."
+      },
+      {
+        "id": "changwon-pool",
+        "date": "2026-12-23",
+        "time": "10:30",
+        "name": "창원실내수영장",
+        "place": "경남 창원시",
+        "area": "창원",
+        "lat": 35.2323,
+        "lng": 128.6634,
+        "memo": "3일차 도착. 통영에서 창원실내수영장으로 이동해 일정을 마무리합니다."
+      }
+    ],
+    "stays": [
+      {
+        "id": "stay-geoje",
+        "name": "거제시청 오션뷰 스테이 (가상 숙소)",
+        "checkIn": "2026-12-21",
+        "checkInFrom": "15:00",
+        "checkInTo": "22:00",
+        "checkOut": "2026-12-22",
+        "checkOutBy": "11:00",
+        "address": "경상남도 거제시 계룡로 125 (고현동)",
+        "addressEn": "125 Gyeryong-ro, Geoje-si, Gyeongsangnam-do",
+        "lat": 34.8806,
+        "lng": 128.6211,
+        "public": {
+          "room": "스탠다드 더블 (오션뷰 · 금연)",
+          "breakfast": true
+        },
+        "private": {
+          "site": "아고다",
+          "bookingUrl": "https://www.agoda.com/",
+          "bookingNo": "AGD-2026-1221-8842",
+          "pin": "4910",
+          "guestName": "서현",
+          "guestNameEn": "SEOHYUN LEE",
+          "phone": "055-639-3000",
+          "email": "stay-demo@iseohyun.com",
+          "price": 128000,
+          "currency": "KRW",
+          "vatIncluded": true,
+          "payment": "prepaid",
+          "cancelPolicy": "체크인 24시간 전까지 무료 취소"
+        }
+      }
+    ]
+  }
+}

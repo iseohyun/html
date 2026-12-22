@@ -138,7 +138,7 @@ for (const sf of manifest.files) {
   const copies = text.filter(f => path.basename(f) === name);
   const want = sf.hash;
   const same = copies.filter(f => hashOf(fs.readFileSync(path.join(appDir, f), 'utf8')) === want);
-  const item = name === 'theme-icon.css' ? 'theme-icon' : name.endsWith('icon-roles.json') ? 'icon-roles' : 'shared-files';
+  const item = name === 'theme-icon.css' ? 'theme-icon' : name === 'map.css' ? 'map-display-standard' : name.endsWith('icon-roles.json') ? 'icon-roles' : 'shared-files';
   if (copies.length && !same.length) {
     const older = [], changed = [];
     for (const f of copies) {

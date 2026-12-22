@@ -1,0 +1,45 @@
+{
+  "$schema": "https://iseohyun.com/sh-standard/byos/schemas/quiz-deck.v1.schema.json",
+  "spec": "sh-byos/1.0",
+  "kind": "quiz-deck",
+  "id": "jlpt-n2-sample",
+  "meta": {
+    "title": "JLPT N2 핵심 어휘 견본",
+    "uuid": "550e8400-e29b-41d4-a716-446655440001",
+    "rev": 1,
+    "createdAt": "2026-12-22T02:10:00+09:00",
+    "updatedAt": "2026-12-22T02:10:00+09:00",
+    "updatedBy": "llm",
+    "visibility": "public",
+    "tags": ["일본어", "JLPT", "견본"]
+  },
+  "data": {
+    "app": "vocaquiz",
+    "mode": "choice",
+    "description": "SH BYOS 표준 quiz-deck.v1 견본 문제집입니다. Google Drive나 HTTPS 링크로 바로 공유할 수 있습니다.",
+    "author": "iseohyun",
+    "language": "ko",
+    "items": [
+      {
+        "id": "q-001",
+        "prompt": "解決 (かいけつ)",
+        "answer": "해결",
+        "choices": ["해결", "해설", "개혁", "결론"],
+        "hint": "문제를 풀어 결정함",
+        "explanation": "解(풀 해) + 決(결단할 결)",
+        "tags": ["명사", "필수"],
+        "level": 2
+      },
+      {
+        "id": "q-002",
+        "prompt": "確認 (かくにん)",
+        "answer": "확인",
+        "choices": ["확장", "확인", "인정", "확신"],
+        "hint": "틀림이 없는지 분명히 알아봄",
+        "explanation": "確(굳을 확) + 認(알 인)",
+        "tags": ["명사", "필수"],
+        "level": 1
+      }
+    ]
+  }
+}

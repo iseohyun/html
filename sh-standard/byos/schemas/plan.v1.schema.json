@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iseohyun.com/sh-standard/byos/schemas/plan.v1.schema.json",
+  "title": "SH BYOS Plan v1 (Plans 계열)",
+  "description": "Plans 계열 및 지도 예시(iseohyun.com)에서 공용으로 사용하는 여행·출장 일정 JSON 스키마.",
+  "allOf": [
+    { "$ref": "./envelope.v1.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "kind": { "const": "plan" },
+        "data": {
+          "type": "object",
+          "required": ["entries"],
+          "properties": {
+            "entries": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/entry" }
+            },
+            "stays": {
+              "type": "array",
+              "default": [],
+              "items": { "$ref": "#/$defs/stay" }
+            },
+            "actual": {
+              "type": "object",
+              "description": "실제 이동 기록(myLore 등). 계획 entries와 분리 보관",
+              "properties": {
+                "source": { "type": "string" },
+                "from": { "$ref": "#/$defs/date" },
+                "to": { "$ref": "#/$defs/date" },
+                "importedAt": { "type": "string", "format": "date-time" },
+                "days": { "type": "array", "items": { "type": "object" } },
+                "visits": { "type": "array", "items": { "type": "object" } },
+                "notes": { "type": "object" },
+                "cancelled": { "type": "array", "items": { "type": "string" } },
+                "decided": { "type": "object" }
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "YYYY-MM-DD"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^\\d{2}:\\d{2}$",
+      "description": "24시간제 HH:MM"
+    },
+    "move": {
+      "type": "object",
+      "properties": {
+        "min": { "type": "number", "minimum": 0 },
+        "by": { "type": "string", "maxLength": 80 }
+      },
+      "additionalProperties": false
+    },
+    "transport": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["flight", "train", "bus"] },
+        "carrier": { "type": "string" },
+        "number": { "type": "string" },
+        "from": { "type": "string" },
+        "via": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["place"],
+            "properties": {
+              "place": { "type": "string" },
+              "time": { "$ref": "#/$defs/time" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "to": { "type": "string" },
+        "arriveDate": { "$ref": "#/$defs/date" },
+        "arriveTime": { "$ref": "#/$defs/time" },
+        "terminal": { "type": "string" },
+        "passengers": { "type": "string" },
+        "seats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": { "type": "string" },
+              "car": { "type": "string" },
+              "seat": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "seatClass": { "type": "string" },
+        "memo": { "type": "string" },
+        "private": {
+          "type": "object",
+          "description": "공유 시 기본 제외되는 예약·결제 정보",
+          "properties": {
+            "ticketNo": { "type": "string" },
+            "site": { "type": "string" },
+            "price": { "type": "number", "minimum": 0 },
+            "currency": { "type": "string" },
+            "paidAt": { "type": "string" },
+            "payments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["method"],
+                "properties": {
+                  "method": { "type": "string" },
+                  "amount": { "type": "number" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "receiptAsset": {
+              "type": "string",
+              "description": "assets/ 아래 영수증 이미지 상대 경로 (절대 공유 제외, Base64 금지)"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "required": ["id", "date", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "date": { "$ref": "#/$defs/date" },
+        "time": { "$ref": "#/$defs/time" },
+        "end": { "$ref": "#/$defs/time" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "place": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "area": { "type": "string", "maxLength": 40, "description": "타임라인 세로 대표 지역명" },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "scope": { "type": "string", "enum": ["domestic", "overseas"], "description": "선택(Auto-Hydration)" },
+        "regionCode": { "type": "string", "description": "선택(Auto-Hydration)" },
+        "sigunguCode": { "type": "string", "description": "선택(Auto-Hydration)" },
+        "country": { "type": "string", "description": "선택(Auto-Hydration)" },
+        "stayId": { "type": "string", "description": "연결된 stays[].id (누르면 숙소 하단 서랍 표시)" },
+        "meal": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "branch": { "type": "string", "enum": ["L", "R"], "description": "2인 일정 분리 구간의 갈래" },
+        "memo": { "type": "string", "maxLength": 1000 },
+        "move": { "$ref": "#/$defs/move" },
+        "moveAfter": { "$ref": "#/$defs/move" },
+        "transport": { "$ref": "#/$defs/transport" }
+      },
+      "additionalProperties": false
+    },
+    "stay": {
+      "type": "object",
+      "required": ["id", "name", "checkIn", "checkOut"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "checkIn": { "$ref": "#/$defs/date" },
+        "checkInFrom": { "$ref": "#/$defs/time" },
+        "checkInTo": { "$ref": "#/$defs/time" },
+        "checkOut": { "$ref": "#/$defs/date" },
+        "checkOutBy": { "$ref": "#/$defs/time" },
+        "address": { "type": "string", "maxLength": 300 },
+        "addressEn": { "type": "string", "maxLength": 300 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "public": {
+          "type": "object",
+          "description": "공유 시에도 안전하게 표시할 수 있는 숙소 정보",
+          "properties": {
+            "room": { "type": "string" },
+            "breakfast": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "private": {
+          "type": "object",
+          "description": "공유 시 기본 제외되는 예약·개인정보 (pin · bookingUrl · email · captureAsset은 절대 제외)",
+          "properties": {
+            "site": { "type": "string" },
+            "bookingUrl": { "type": "string", "format": "uri" },
+            "bookingNo": { "type": "string" },
+            "pin": { "type": "string" },
+            "guestName": { "type": "string" },
+            "guestNameEn": { "type": "string" },
+            "phone": { "type": "string" },
+            "email": { "type": "string", "format": "email" },
+            "price": { "type": "number", "minimum": 0 },
+            "currency": { "type": "string" },
+            "vatIncluded": { "type": "boolean" },
+            "payment": { "type": "string", "enum": ["prepaid", "onsite"] },
+            "cancelPolicy": { "type": "string" },
+            "captureAsset": {
+              "type": "string",
+              "description": "assets/ 아래 예약 화면 캡처 상대 경로 (절대 공유 제외, Base64 금지)"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

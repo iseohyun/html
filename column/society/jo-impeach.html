@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8" lang="ko">
+  <!-- 모바일 스케일 고정 -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta keywords="iseohyun, 사회, 법, 탄핵, 대법원장, 조희대, 헌법 제65조, 비상계엄, 계엄 해제 요구권, 국회 해산권, 내란특검, 불기소, 사법부 독립">
+  <meta author="iseohyun">
+
+  <!-- 페이지 타이틀 -->
+  <title>조희대 탄핵 쟁점: 사회 칼럼 - iseohyun </title>
+  <link rel="shortcut icon" type="image/x-icon" href="/source/icon_seohyun.svg">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-453XSP5W9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-453XSP5W9M');
+  </script>
+
+  <!-- 목차 생성 -->
+  <script src="/modules/script.js" defer></script>
+
+  <!-- 공통스킨 -->
+  <style type="text/css">
+    @import url("/style.css");
+  </style>
+
+  <!-- 슬라이드 · 스크립트 (보고서 형식) -->
+  <link rel="stylesheet" href="/modules/features/slides.css">
+  <link rel="stylesheet" href="/column/society/slides-society.css">
+  <script src="/modules/features/slides.js" defer></script>
+</head>
+<!--
+  사회 칼럼 · 조희대 탄핵 쟁점
+  - 보고서 형식(WebApp Common GUI report.md):
+    <div class="slides-doc"> 안의 <section>마다 16:9 슬라이드(.slide-frame > .slide)와 스크립트(.script) 짝.
+  - 2026년 12월 토론 노트(Claude · Gemini와 나눈 문답)를 바탕으로 썼다.
+  - 표기 원칙:
+    · 공직자는 실명으로 쓴다. 정치적 평가는 양쪽 주장을 함께 적고, 필자의 판단은 결론 장에만 둔다.
+    · 헌법 · 계엄법 연혁은 위키문헌 원문(역대 헌법 제1~10호, 1949년 계엄법)으로 확인했다.
+    · 특검 처분은 보도로 확인했다. 한덕수 사건 판결 내용은 판결문을 확인하지 못해 보도 요약으로 적었다.
+  - 읽어 주기 오디오(data-audio)는 글이 확정된 뒤 따로 만든다. 그 전에는 브라우저 음성으로 읽는다.
+-->
+
+<body>
+  <tags>사회, 법, 탄핵, 대법원장 탄핵, 조희대, 헌법 제65조, 헌법재판소, 비상계엄, 12·3 비상계엄, 계엄 해제 요구권, 국회의원 불체포, 국회 해산권, 유신헌법, 내란특검, 종합특검, 불기소, 각하, 한덕수, 파기환송, 공직선거법 제270조, 대법관 제청, 사법부 독립, 삼권분립</tags>
+  <article>
+    <div class="slides-doc" data-page="society-jo-impeach" lang="ko">
+      <h1 class="sl-chapter">조희대 탄핵 쟁점</h1>
+
+      <!-- 1. 무엇이 문제인가 -->
+      <section id="s1" data-title="1 탄핵 사유는 무엇인가">
+        <h2>탄핵 사유는 무엇인가</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">1</b>사회 칼럼 · 조희대 탄핵 쟁점 · 출발점</span>
+                <div class="slide-title" role="heading" aria-level="3">계엄을 합법이라 봤다는 것이 아니다</div>
+              </div>
+              <ul class="points">
+                <li data-key="s1-claim"><b>추진 측 주장</b>: 사법부가 내란 책임을 엄단하지 않고 정치적 중립과 헌법상 책무를 어김</li>
+                <li data-key="s1-six"><b>사유</b>: 더불어민주당 당론 6가지, 크게 세 갈래</li>
+                <li data-key="s1-against"><b>반론</b>: 판결이 마음에 들지 않는다는 이유의 탄핵은 재판 독립 침해(법관대표회의 · 변협 등)</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-chain">
+                  <div class="soc-card is-warn" data-key="s1-c1">
+                    <div class="soc-card-head"><span>내란 관련</span><span class="soc-pill">계엄</span></div>
+                    <ul>
+                      <li>12·3 계엄 당일 <b>대응 미흡</b></li>
+                      <li>사법권 이양 논의 의혹</li>
+                      <li>한덕수 사건 <b>파기환송</b></li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-sys" data-key="s1-c2">
+                    <div class="soc-card-head"><span>대선 개입 의혹</span><span class="soc-pill">선거</span></div>
+                    <ul>
+                      <li>이재명 후보 선거법 사건</li>
+                      <li>전원합의체 회부 9일 만에</li>
+                      <li>무죄 → <b>유죄 취지</b> 파기환송</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-synth" data-key="s1-c3">
+                    <div class="soc-card-head"><span>직무 · 예산</span><span class="soc-pill">기타</span></div>
+                    <ul>
+                      <li>대법관 <b>재제청 거부</b></li>
+                      <li>국정감사 선서 거부</li>
+                      <li>업무추진비 · 격려금 의혹</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s1-claim:check">조희대 대법원장 탄핵을 두고 가장 먼저 생기는 오해는, 대법원이 비상계엄을 합법이라고 본 것이 문제라는 생각입니다. 그렇지 않습니다. 더불어민주당 등 범여권이 내세우는 요지는, 사법부가 내란 책임을 엄하게 묻지 않았고 정치적 중립과 헌법상 책무를 어겼다는 것입니다.</p>
+          <p data-cue="s1-six:check">당론으로 정한 사유는 여섯 가지이고, 크게 세 갈래로 묶입니다. <span data-cue="s1-c1:box">첫째는 내란 관련입니다. 계엄 당일 대법원이 분명한 반대 입장을 내지 않았고, 사법권을 계엄사령부에 넘기려 했다는 의혹이 있으며, 한덕수 전 총리 사건을 일부 무죄 취지로 돌려보냈다는 것입니다.</span> <span data-cue="s1-c2:box">둘째는 대선 개입 의혹입니다. 2심에서 무죄였던 이재명 후보의 선거법 사건을 전원합의체에 넘긴 지 9일 만에 유죄 취지로 돌려보낸 일입니다.</span> <span data-cue="s1-c3:box">셋째는 대법관 후보 재제청 거부, 국정감사 선서 거부, 업무추진비 의혹 같은 직무와 예산 문제입니다.</span></p>
+          <p data-cue="s1-against:check">반대쪽에서는 전국법관대표회의와 대한변호사협회 등이, 판결 결과나 전원합의체 결론이 마음에 들지 않는다는 이유로 대법원장을 탄핵하는 것은 삼권분립과 재판 독립을 위협한다고 맞섭니다. <mark>이 칼럼은 각 사유를 하나씩 놓고, 그것이 정말 탄핵할 만한 위법인지를 따져 봅니다.</mark></p>
+          <p class="meta">출처: 탄핵 사유와 반론은 2026년 11~12월 보도(한겨레 · MBC 등)를 요약한 것이다.</p>
+        </div>
+      </section>
+
+      <!-- 2. 판단 기준 -->
+      <section id="s2" data-title="2 탄핵은 무엇으로 판단하나">
+        <h2>탄핵은 무엇으로 판단하나</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">2</b>사회 칼럼 · 조희대 탄핵 쟁점 · 판단 기준</span>
+                <div class="slide-title" role="heading" aria-level="3">"마음에 들지 않는다"와 "위법하다"는 다르다</div>
+              </div>
+              <ul class="points">
+                <li data-key="s2-law"><b>요건</b>: 직무집행에서 헌법이나 법률을 위배한 때(헌법 제65조)</li>
+                <li data-key="s2-grave"><b>중대성</b>: 위반이 있어도 파면할 만큼 중대해야 인용(헌재 2004 · 2017 결정)</li>
+                <li data-key="s2-who"><b>판단 주체</b>: 국회가 소추하고 헌법재판소가 심판, 행정부는 관여하지 않음</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-strip" data-key="s2-strip">
+                  <div class="soc-step">1. <span data-key="s2-step1">발의</span><small>재적 3분의 1 이상</small></div>
+                  <div class="soc-step">2. <span data-key="s2-step2">소추 의결</span><small>재적 과반 찬성</small></div>
+                  <div class="soc-step">3. <span data-key="s2-step3">직무 정지</span><small>의결 즉시, 심판 때까지</small></div>
+                  <div class="soc-step">4. <span data-key="s2-step4">헌재 심판</span><small>재판관 6명 이상 찬성 시 파면</small></div>
+                </div>
+                <div class="soc-chain">
+                  <div class="soc-card is-sys" data-key="s2-c1">
+                    <div class="soc-card-head"><span>대통령</span><span class="soc-pill">탄핵</span></div>
+                    <ul>
+                      <li>국회 소추 + 헌재 심판</li>
+                      <li>재적 과반 발의</li>
+                      <li>재적 <b>3분의 2</b> 찬성</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-warn" data-key="s2-c2">
+                    <div class="soc-card-head"><span>대법원장 · 법관</span><span class="soc-pill">탄핵</span></div>
+                    <ul>
+                      <li>국회 소추 + 헌재 심판</li>
+                      <li>재적 3분의 1 발의</li>
+                      <li>재적 <b>과반</b> 찬성</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-safe" data-key="s2-c3">
+                    <div class="soc-card-head"><span>국회</span><span class="soc-pill">해산 없음</span></div>
+                    <ul>
+                      <li>대통령 해산권은 1987년 폐지</li>
+                      <li>4년마다 <b>총선거</b>로 교체</li>
+                      <li>위헌정당 해산은 정당 단위</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s2-law:check">탄핵이 되려면 무엇이 필요한지부터 보겠습니다. 헌법 제65조는 직무를 집행하면서 헌법이나 법률을 위배한 때에 탄핵소추를 할 수 있다고 정합니다. 결과가 부당해 보인다거나 정치적으로 잘못 판단했다는 것만으로는 사유가 되지 않습니다.</p>
+          <p data-cue="s2-grave:check">헌법재판소는 2004년과 2017년 대통령 탄핵 사건에서 한 걸음 더 나아갔습니다. 위반이 있더라도 파면을 정당화할 만큼 중대해야 탄핵을 받아들인다는 것입니다. <mark>그래서 각 사유는 위법인가, 그리고 파면할 만큼 중대한가의 두 단계로 따져야 합니다.</mark></p>
+          <p data-cue="s2-who:check">판단은 국회와 헌법재판소가 나누어 맡습니다. <span data-cue="s2-strip:box">대법원장 같은 법관은 국회 재적의원 3분의 1 이상이 발의하고 과반이 찬성하면 소추되고, 소추되는 즉시 직무가 정지됩니다. 파면은 헌법재판관 6명 이상이 찬성해야 합니다.</span> <span data-cue="s2-c1:box">대통령도 국회가 소추하고 헌법재판소가 심판하는 같은 구조이고, 정족수만 재적 3분의 2로 더 높습니다.</span> <span data-cue="s2-c3:box">흔히 세 권력이 둘씩 짝지어 나머지 하나를 끌어내린다고 생각하기 쉽지만, 우리 헌법은 그렇게 짜여 있지 않습니다. 국회는 누구도 해산할 수 없고, 4년마다 국민이 총선거로 바꿉니다.</span></p>
+          <p class="meta">근거: 헌법 제65조 · 제111조 · 제113조 · 헌법재판소 2004헌나1 · 2016헌나1 결정 · 헌법 제8조 제4항(위헌정당 해산).</p>
+        </div>
+      </section>
+
+      <!-- 3. 한덕수 사건 -->
+      <section id="s3" data-title="3 일부 무죄 취지는 면죄부인가">
+        <h2>일부 무죄 취지는 면죄부인가</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">3</b>사회 칼럼 · 조희대 탄핵 쟁점 · 한덕수 사건</span>
+                <div class="slide-title" role="heading" aria-level="3">계엄이 위법이라는 데는 다툼이 없다</div>
+              </div>
+              <ul class="points">
+                <li data-key="s3-illegal"><b>계엄의 위법성</b>: 헌법재판소 파면 결정과 내란 재판에서 이미 확인</li>
+                <li data-key="s3-count"><b>공소사실별 판단</b>: 법원은 혐의 하나하나의 유무죄를 따로 가림</li>
+                <li data-key="s3-claim"><b>추진 측</b>: 내란죄 요건(국헌문란 목적)을 좁게 해석해 책임을 깎았다는 비판</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-chain">
+                  <div class="soc-card is-sys" data-key="s3-c1">
+                    <div class="soc-card-head"><span>헌법재판소</span><span class="soc-pill">단심</span></div>
+                    <ul>
+                      <li>대통령 탄핵 심판</li>
+                      <li>계엄의 <b>위헌 · 위법</b> 인정</li>
+                      <li>2025년 4월 4일 파면</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-warn" data-key="s3-c2">
+                    <div class="soc-card-head"><span>하급심</span><span class="soc-pill">1 · 2심</span></div>
+                    <ul>
+                      <li>피고인 · 혐의별로 따로 재판</li>
+                      <li>한덕수 2심 <b>징역 15년</b></li>
+                      <li>핵심 내란 혐의 유죄 · 중형</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-synth" data-key="s3-c3">
+                    <div class="soc-card-head"><span>대법원</span><span class="soc-pill">3심</span></div>
+                    <ul>
+                      <li>일부 혐의 <b>무죄 취지</b> 파기환송</li>
+                      <li>나머지 혐의 유죄는 유지</li>
+                      <li>형량은 환송심이 다시 정함</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s3-illegal:check">대법원이 계엄을 위법이라 판단해 중형을 내린 곳 아니냐는 질문이 자주 나옵니다. 절반만 맞습니다. <span data-cue="s3-c1:box">계엄이 위헌이고 위법이라는 점은 헌법재판소가 2025년 4월 4일 윤석열 전 대통령을 파면하면서 이미 확인했습니다.</span> <span data-cue="s3-c2:box">무거운 형량을 선고한 것은 하급심이었습니다. 한덕수 전 총리는 2심에서 징역 15년을 받았습니다.</span> <span data-cue="s3-c3:box">대법원은 그 판결 가운데 일부 혐의를 무죄 취지로 고등법원에 돌려보냈고, 나머지 혐의의 유죄는 유지한 것으로 보도됐습니다. 파기환송은 형을 정하지 않으며, 형량은 환송심이 다시 정합니다.</span></p>
+          <p data-cue="s3-count:check">형사재판은 검찰이나 특검이 기소한 혐의 하나하나에 대해 따로 유무죄를 가립니다. 여러 혐의를 함께 기소했는데 일부가 무죄로 판단되는 것은 드문 일이 아닙니다. <mark>법관은 공소사실을 하나하나 엄격하게 따져야 하는 자리이고, 일부 파기환송을 두고 내란 세력에 면죄부를 줬다고 하는 것은 억지에 가깝습니다. 따지려면 각각의 혐의가 왜 성립하지 않는지를 법적으로 따져야 맞습니다.</mark></p>
+          <p data-cue="s3-claim:check">추진 측도 이 점을 의식해, 단순히 일부 무죄가 아니라 내란죄의 핵심 요건인 국헌문란 목적을 대법원이 좁게 해석했다는 점을 문제 삼습니다. 그렇다면 그 해석이 법리적으로 틀렸는지를 다투는 것이 순서입니다. 판결의 결론이 마음에 들지 않는다는 것만으로는 헌법 제65조의 위배가 되지 않습니다.</p>
+          <p class="meta">출처: 한덕수 사건 판결 내용은 2026년 보도 요약이며 판결문 원문은 확인하지 못했다. 헌재 결정: 2025. 4. 4. 2024헌나8.</p>
+        </div>
+      </section>
+
+      <!-- 4. 계엄 당일의 사법부 -->
+      <section id="s4" data-title="4 계엄 당일 사법부는 무엇을 할 수 있었나">
+        <h2>계엄 당일 사법부는 무엇을 할 수 있었나</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">4</b>사회 칼럼 · 조희대 탄핵 쟁점 · 계엄 당일</span>
+                <div class="slide-title" role="heading" aria-level="3">폴트가 나기 전에 폴트를 선언할 수는 없다</div>
+              </div>
+              <ul class="points">
+                <li data-key="s4-wait"><b>불고불리</b>: 법원은 소송이나 심판 청구가 들어와야 판단, 스스로 사건을 만들지 못함</li>
+                <li data-key="s4-assembly"><b>그 자리의 장치</b>: 계엄을 즉시 끝내는 권한은 국회에만(헌법 제77조 제5항)</li>
+                <li data-key="s4-admin"><b>남는 질문</b>: 대법원장은 사법행정의 수장, 비상계엄은 사법사무까지 겨냥</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-strip" data-key="s4-strip">
+                  <div class="soc-step">1. <span data-key="s4-step1">계엄 선포</span><small>12월 3일 22:27</small></div>
+                  <div class="soc-step">2. <span data-key="s4-step2">국회 봉쇄</span><small>경찰 차단 · 계엄군 진입</small></div>
+                  <div class="soc-step">3. <span data-key="s4-step3">해제 요구 가결</span><small>12월 4일 01:01 · 190명 찬성</small></div>
+                  <div class="soc-step">4. <span data-key="s4-step4">계엄 해제</span><small>12월 4일 04:27</small></div>
+                </div>
+                <div class="soc-chain">
+                  <div class="soc-card is-safe" data-key="s4-c1">
+                    <div class="soc-card-head"><span>국회</span><span class="soc-pill">즉시</span></div>
+                    <ul>
+                      <li>재적 과반으로 <b>해제 요구</b></li>
+                      <li>대통령은 해제해야 함</li>
+                      <li>요구에 시한은 없음</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-sys" data-key="s4-c2">
+                    <div class="soc-card-head"><span>법원</span><span class="soc-pill">청구 후</span></div>
+                    <ul>
+                      <li>누군가 소송을 내야 움직임</li>
+                      <li>직권 위헌 선언은 <b>불가</b></li>
+                      <li>그 밤에 청구는 없었음</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-synth" data-key="s4-c3">
+                    <div class="soc-card-head"><span>헌법재판소</span><span class="soc-pill">사후</span></div>
+                    <ul>
+                      <li>국회 소추 뒤 탄핵 심판</li>
+                      <li>위헌법률 · 권한쟁의 심판</li>
+                      <li>모두 <b>청구</b>가 있어야 함</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s4-wait:check">두 번째 사유는 계엄 당일 대법원이 아무것도 하지 않았다는 것입니다. 테니스에서 한 선수가 왜 폴트를 미리 말해 주지 않았냐고 따지자, 심판이 폴트가 일어나지도 않았는데 어떻게 선언하냐고 되물었다는 이야기가 있습니다. <span data-cue="s4-c2:box">법원이 바로 그렇습니다. 법원은 누군가 소송이나 심판을 청구해야 움직이고, 스스로 사건을 만들어 위헌을 선언할 수 없습니다. 법학에서는 이를 불고불리 원칙이라고 합니다.</span> 판사가 직권으로 이 조치는 위헌이라고 선언할 수 있다면, 선출되지 않은 사법부가 선출된 권력 위에 서게 되기 때문입니다.</p>
+          <p data-cue="s4-assembly:check"><span data-cue="s4-c1:box">헌법은 계엄을 그 자리에서 끝내는 권한을 국회에만 주었습니다. 국회가 재적의원 과반의 찬성으로 해제를 요구하면 대통령은 해제해야 합니다.</span> <span data-cue="s4-strip:box">그날 밤 경찰이 국회 출입을 막고 계엄군이 들어왔지만, 의원들은 담을 넘어 본회의장에 모였고 다음 날 새벽 1시 1분 재석 190명 전원 찬성으로 해제 요구를 가결했습니다. 대통령은 새벽 4시 27분 해제를 발표했습니다.</span> 국회는 절차를 건너뛴 것이 아니라, 헌법이 국회에 준 절차를 빠르게 밟은 것입니다. <mark>그러니 국회는 막았는데 법원은 왜 막지 않았냐는 비교는 성립하지 않습니다.</mark></p>
+          <p data-cue="s4-admin:check">다만 남는 질문이 하나 있습니다. 대법원장은 재판관이면서 법원행정처를 거느린 사법행정의 수장이고, 비상계엄이 선포되면 계엄사령관이 사법사무까지 관장할 수 있습니다. 그래서 사법권 침해에 대해 수장으로서 입장을 냈어야 한다는 비판은 논쟁의 여지가 있습니다. 그러나 그 침묵이 위법이 되려면 입장을 내야 할 법적 의무가 있어야 하는데, 그런 조항은 찾기 어렵습니다.</p>
+          <p class="meta">근거: 헌법 제77조 제5항 · 계엄법 제7조(비상계엄 시 행정 · 사법사무 관장) · 해제 요구 가결 시각과 표결 수: 뉴시스 · 법률신문(2024. 12. 4.) 보도.</p>
+        </div>
+      </section>
+
+      <!-- 5. 사법권 이양 의혹 -->
+      <section id="s5" data-title="5 사법권 이양 의혹은 어디까지 사실인가">
+        <h2>사법권 이양 의혹은 어디까지 사실인가</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">5</b>사회 칼럼 · 조희대 탄핵 쟁점 · 특검 수사</span>
+                <div class="slide-title" role="heading" aria-level="3">두 번의 특검, 두 번의 불기소</div>
+              </div>
+              <ul class="points">
+                <li data-key="s5-claim"><b>의혹</b>: 계엄 직후 긴급 간부회의에서 사법권을 계엄사령부에 넘기는 방안을 논의</li>
+                <li data-key="s5-result"><b>결과</b>: 1차 내란특검 혐의없음(2025. 12.), 2차 종합특검 각하(2026. 8. 20.)</li>
+                <li data-key="s5-not"><b>무죄가 아님</b>: 재판까지 가지 않은 불기소 · 각하, 무죄는 법원이 선고하는 것</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-chain">
+                  <div class="soc-card is-safe" data-key="s5-c1">
+                    <div class="soc-card-head"><span>불기소장의 사실</span><span class="soc-pill">1차 특검</span></div>
+                    <ul>
+                      <li>간부들이 <b>스스로</b> 모여 법령 검토</li>
+                      <li>대법원장 도착 전, 지시 없음</li>
+                      <li>연락관 파견 요청에 <b>"보내지 말라"</b></li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-sys" data-key="s5-c2">
+                    <div class="soc-card-head"><span>특검의 구성</span><span class="soc-pill">추천</span></div>
+                    <ul>
+                      <li>여야가 함께 꾸린 것이 <b>아님</b></li>
+                      <li>민주당 · 조국혁신당이 추천</li>
+                      <li>국민의힘은 추천권 배제</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-warn" data-key="s5-c3">
+                    <div class="soc-card-head"><span>남은 반론</span><span class="soc-pill">수사 미진</span></div>
+                    <ul>
+                      <li>소환 · 압수수색 없이 결론</li>
+                      <li>그날 밤 회의록이 없음</li>
+                      <li>민주당, <b>국정조사</b>로 재조사 추진</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s5-claim:check">네 가지 의혹 가운데 가장 무거운 것은 사법권 이양 의혹입니다. 계엄 직후 조희대 대법원장이 긴급 간부회의를 열어 사법권을 계엄사령부에 넘기는 방안을 논의했다는 고발입니다. 이것이 사실이라면 그 하나만으로도 중대한 문제가 됩니다.</p>
+          <p data-cue="s5-result:check">이 고발은 두 번 수사됐습니다. 1차 내란특검은 2025년 12월 증거가 부족하다며 혐의없음으로 기소하지 않았고, 2차 종합특검은 2026년 8월 20일 새로운 사실관계가 확인되지 않았다며 각하했습니다. <span data-cue="s5-c1:box">1차 특검의 불기소장에는 오히려 반대 방향의 사실이 적혔습니다. 그날 밤 법원행정처 간부들은 계엄 소식을 듣고 스스로 모여 관련 법령을 검토했고, 그 논의는 대법원장이 도착하기 전이었으며 그의 지시에 따른 것도 아니었습니다. 대법원장은 간부들에게 계엄이 위헌적이라는 취지로 말했고, 계엄사령부가 연락관을 보내 달라고 요청했다는 보고에 보내지 말라고 지시했습니다.</span></p>
+          <p data-cue="s5-not:check">여기서 두 가지를 바로잡아야 합니다. 먼저 이것은 무죄가 아닙니다. 무죄는 재판에 넘겨진 뒤 법원이 선고하는 것이고, 특검은 기소할지 말지만 정했습니다. <span data-cue="s5-c2:box">다음으로 특검은 여야가 함께 꾸린 것이 아니었습니다. 2025년 내란특검법은 특검 후보를 더불어민주당과 조국혁신당이 추천하게 했고, 국민의힘은 추천권에서 빠졌습니다.</span> <mark>조희대 대법원장에게 비판적인 쪽이 고른 특검이 조사하고도 증거를 찾지 못한 것입니다.</mark></p>
+          <p><span data-cue="s5-c3:box">반론도 있습니다. 두 특검 모두 소환 조사나 압수수색 없이 결론을 냈고, 그날 밤 회의록은 남아 있지 않았습니다. 민주당은 이를 근거로 국정조사에서 다시 살피겠다고 밝혔습니다.</span> 이 반론에는 일리가 있습니다. 하지만 그렇다면 결론은 더 조사해야 한다는 것이지, 사실로 확인됐다는 것이 아닙니다. 하지 않았다는 것을 증명하기는 거의 불가능하므로, 형사재판이든 탄핵심판이든 주장하는 쪽이 위반을 입증해야 합니다.</p>
+          <p class="meta">출처: <a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003191162" target="_blank" rel="noopener">오마이뉴스(내란특검 무혐의 · 파견 요청 거부)</a> · <a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003287501" target="_blank" rel="noopener">오마이뉴스(불기소 결정문 분석)</a> · <a href="https://www.thepublic.kr/news/articleView.html?idxno=317199" target="_blank" rel="noopener">더퍼블릭(종합특검 각하)</a> · <a href="https://www.khan.co.kr/article/202611021739001/" target="_blank" rel="noopener">경향신문(2026. 11. 2., 국정조사 추진)</a> · <a href="https://www.lawtimes.co.kr/news/208790" target="_blank" rel="noopener">법률신문(3대 특검 후보 추천)</a>. 회의록 부존재는 보도 요약이며 원문 미확인.</p>
+        </div>
+      </section>
+
+      <!-- 6. 이재명 사건과 재제청 -->
+      <section id="s6" data-title="6 빨리 한 것과 따르지 않은 것">
+        <h2>빨리 한 것과 따르지 않은 것</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">6</b>사회 칼럼 · 조희대 탄핵 쟁점 · 속도와 재량</span>
+                <div class="slide-title" role="heading" aria-level="3">속도와 재량은 그 자체로 위법이 아니다</div>
+              </div>
+              <ul class="points">
+                <li data-key="s6-speed"><b>6 · 3 · 3 원칙</b>: 선거범 재판은 1심 6개월, 2 · 3심 각 3개월(공직선거법 제270조)</li>
+                <li data-key="s6-select"><b>추진 측</b>: 빨라서가 아니라 선택적으로 빨라 대선에 영향을 줬다는 비판</li>
+                <li data-key="s6-nominate"><b>제청권</b>: 대법관은 대법원장이 제청하고 국회 동의를 얻어 대통령이 임명(헌법 제104조 제2항)</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-chain">
+                  <div class="soc-card is-safe" data-key="s6-c1">
+                    <div class="soc-card-head"><span>속도</span><span class="soc-pill">법정 기한</span></div>
+                    <ul>
+                      <li>법이 정한 기한 안 처리</li>
+                      <li>그동안 거의 지켜지지 않던 기한</li>
+                      <li>빠름 자체는 <b>위법 아님</b></li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-warn" data-key="s6-c2">
+                    <div class="soc-card-head"><span>절차</span><span class="soc-pill">따져 볼 것</span></div>
+                    <ul>
+                      <li>방대한 기록을 실제로 검토했나</li>
+                      <li>왜 이 사건을 먼저 처리했나</li>
+                      <li>다툼은 <b>절차의 하자</b>여야</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-sys" data-key="s6-c3">
+                    <div class="soc-card-head"><span>재제청</span><span class="soc-pill">재량</span></div>
+                    <ul>
+                      <li>제청은 대법원장의 권한</li>
+                      <li>대통령은 임명 거부만 가능</li>
+                      <li>특정 후보 <b>강제 불가</b></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s6-speed:check">세 번째 사유는 이재명 후보의 선거법 사건을 너무 빨리 처리했다는 것입니다. <span data-cue="s6-c1:box">그런데 공직선거법 제270조는 선거범 재판을 1심 6개월, 2심과 3심은 각각 3개월 안에 끝내라고 정합니다. 흔히 6·3·3 원칙이라고 부릅니다. 이 기한은 그동안 거의 지켜지지 않아 오히려 비판을 받아 왔습니다.</span> 세간을 떠들썩하게 한 강도를 빨리 잡았더니 왜 빨리 잡았냐며 사과를 요구하는 것과 비슷합니다. 사안에 따라 빠르게 처리할 수 있고, 절차에도 맞습니다.</p>
+          <p data-cue="s6-select:check"><span data-cue="s6-c2:box">추진 측이 실제로 문제 삼는 것은 속도 그 자체보다 그 속도가 낳은 효과입니다. 방대한 기록을 대법관 전원이 실제로 검토했는지, 왜 하필 대선 직전에 다른 사건보다 앞서 처리했는지, 그 결과 후보 자격에 영향을 줄 수 있었다는 점입니다.</span> 이것은 정당한 질문일 수 있습니다. <mark>다만 탄핵 사유가 되려면 빠르다는 상황이 아니라, 기록 검토나 합의 과정에 법을 어긴 하자가 있었다는 것을 짚어야 합니다.</mark></p>
+          <p data-cue="s6-nominate:check"><span data-cue="s6-c3:box">대법관 후보 재제청 거부도 같은 구조입니다. 헌법 제104조 제2항에 따라 대법관은 대법원장이 제청하고, 국회의 동의를 얻어 대통령이 임명합니다. 제청은 대법원장의 권한이므로, 대통령은 임명을 거부할 수는 있어도 특정 후보를 제청하라고 강제할 수는 없습니다.</span> 헌법에 없는 재제청 요구를 따르지 않았다는 이유로 손가락질하기는 어렵습니다. 대법관 공백이 길어진 책임도, 거부한 쪽과 요구한 쪽이 함께 져야 할 몫입니다.</p>
+          <p class="meta">근거: 공직선거법 제270조(선거범의 재판기간) · 헌법 제104조 제2항. 재제청 요구의 구체적인 내용은 확인하지 못했다.</p>
+        </div>
+      </section>
+
+      <!-- 7. 국회 방어 장치의 역사 -->
+      <section id="s7" data-title="7 국회를 막으면 안 되는 이유">
+        <h2>국회를 막으면 안 되는 이유</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">7</b>사회 칼럼 · 조희대 탄핵 쟁점 · 계엄의 역사</span>
+                <div class="slide-title" role="heading" aria-level="3">계엄은 행정 · 사법을 군에 맡겨도, 국회만은 남겨 둔다</div>
+              </div>
+              <ul class="points">
+                <li data-key="s7-design"><b>설계</b>: 계엄 중에도 국회의원 불체포, 국회의 해제 요구권 유지</li>
+                <li data-key="s7-1972"><b>유신</b>: 해제 요구에 재적 과반 문턱을 붙이고 대통령 국회 해산권 신설</li>
+                <li data-key="s7-1987"><b>1987년</b>: 해산권 폐지, 국회는 선거로만 교체</li>
+              </ul>
+              <div class="slide-foot is-stack">
+                <div class="soc-strip is-five" data-key="s7-strip">
+                  <div class="soc-step"><span data-key="s7-y1949">1949</span><small>계엄법 · 불체포 · 해제 요구</small></div>
+                  <div class="soc-step"><span data-key="s7-y1962">1962</span><small>해제 요구권 헌법으로(제75조)</small></div>
+                  <div class="soc-step"><span data-key="s7-y1972">1972</span><small>유신 · 재적 과반 문턱 · 해산권</small></div>
+                  <div class="soc-step"><span data-key="s7-y1980">1980</span><small>5·17 확대 · 국회 봉쇄</small></div>
+                  <div class="soc-step"><span data-key="s7-y1987">1987</span><small>해산권 폐지(제77조)</small></div>
+                </div>
+                <div class="soc-chain">
+                  <div class="soc-card is-sys" data-key="s7-c1">
+                    <div class="soc-card-head"><span>박정희</span><span class="soc-pill">1961 · 1972</span></div>
+                    <ul>
+                      <li>5·16 당일 <b>비상계엄</b></li>
+                      <li>1972년 계엄과 국회 해산</li>
+                      <li>당시 헌법엔 해산권 없음</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-warn" data-key="s7-c2">
+                    <div class="soc-card-head"><span>전두환</span><span class="soc-pill">1980</span></div>
+                    <ul>
+                      <li>유신헌법 아래 계엄 확대</li>
+                      <li>계엄군이 <b>국회 봉쇄</b></li>
+                      <li>유정회 3분의 1로 문턱 높음</li>
+                    </ul>
+                  </div>
+                  <div class="soc-card is-safe" data-key="s7-c3">
+                    <div class="soc-card-head"><span>2024</span><span class="soc-pill">12·3</span></div>
+                    <ul>
+                      <li>국회 봉쇄 시도</li>
+                      <li>문턱 151명을 <b>190명</b>이 넘음</li>
+                      <li>헌재, 국회 투입을 위헌 판단</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p data-cue="s7-design:check">계엄은 세 권력이 한마음으로 비상사태에 들어가는 제도가 아닙니다. 비상계엄이 선포되면 계엄사령관이 행정사무와 사법사무를 맡을 수 있지만, 국회만은 일부러 그 밖에 남겨 둡니다. <span data-cue="s7-y1949:circle" data-cue-wait>1949년 이승만 정부 때 만든 계엄법에</span> 이미 계엄 중 국회의원을 체포하지 못한다는 조항과 국회가 해제를 요구하면 대통령이 해제해야 한다는 조항이 들어 있었습니다. <span data-cue="s7-y1962:circle" data-cue-wait>해제 요구권은 1962년 개헌 때 헌법으로 올라갔습니다.</span></p>
+          <p data-cue="s7-1972:check"><span data-cue="s7-c1:box">박정희 정부는 1961년 5·16 당일 전국에 비상계엄을 선포하며 집권했고, 1972년 10월 다시 비상계엄을 선포하면서 국회를 해산했습니다. 그때 헌법에는 대통령의 국회 해산권이 없었습니다.</span> <span data-cue="s7-y1972:circle" data-cue-wait>이어 만든 유신헌법은</span> 해제 요구에 재적의원 과반이라는 문턱을 처음 붙이고, 대통령에게 국회 해산권을 주었습니다. <span data-cue="s7-c2:box">1980년 5·17 때 전두환 신군부는 그 유신헌법 아래에서 계엄을 전국으로 넓히고 계엄군으로 국회를 막았습니다. 유신 국회는 3분의 1을 대통령이 사실상 지명했기 때문에, 재적 과반 문턱을 넘기도 처음부터 어려웠습니다.</span></p>
+          <p data-cue="s7-1987:check"><span data-cue="s7-y1987:circle" data-cue-wait>1987년 헌법은</span> 대통령의 국회 해산권을 없앴고, 재적 과반 문턱은 남겼습니다. <span data-cue="s7-c3:box">2024년 12월 그 문턱인 151명을 190명이 넘었고, 헌법재판소는 국회에 군경을 투입한 것을 위헌으로 판단했습니다.</span> <mark>계엄을 하면서 국회를 막는 것은 계엄의 범위 안의 일이 아니라, 계엄 제도 자체가 금지한 일입니다.</mark> 그리고 이 장치는 국회에 맡겨져 있지, 법원에 맡겨져 있지 않습니다.</p>
+          <p class="meta">근거: 위키문헌 원문 대조 — <a href="https://ko.wikisource.org/wiki/대한민국_계엄법_(제69호)" target="_blank" rel="noopener">계엄법(1949, 법률 제69호) 제17조 · 제21조</a> · <a href="https://ko.wikisource.org/wiki/대한민국헌법_(제6호)" target="_blank" rel="noopener">헌법 제6호(1962) 제75조</a> · <a href="https://ko.wikisource.org/wiki/대한민국헌법_(제8호)" target="_blank" rel="noopener">제8호(1972) 제54조 · 제59조</a> · <a href="https://ko.wikisource.org/wiki/대한민국헌법_(제9호)" target="_blank" rel="noopener">제9호(1980) 제52조 · 제57조</a> · 현행 헌법 제77조. 관보 원본과는 대조하지 않았다.</p>
+        </div>
+      </section>
+
+      <!-- 8. 결론 -->
+      <section id="s8" data-title="8 결론: 결과가 아니라 위법을, 의혹이 아니라 증거를">
+        <h2>결론: 결과가 아니라 위법을, 의혹이 아니라 증거를</h2>
+        <div class="slide-frame">
+          <div class="slide">
+            <div class="slide-body is-thesis">
+              <div>
+                <span class="slide-eyebrow"><b class="slide-no">8</b>사회 칼럼 · 조희대 탄핵 쟁점 · 결론</span>
+              </div>
+              <div class="thesis">
+                <p class="thesis-kicker">계엄은 위헌이었고, 탄핵은 증거로 해야 한다</p>
+                <div class="slide-title thesis-line" role="heading" aria-level="3" data-key="thesis">결과가 아니라 위법을,<br>의혹이 아니라 증거를</div>
+              </div>
+              <ul class="thesis-points">
+                <li data-key="k1"><b>결과와 위법을 나누기</b>판결 · 속도 · 재량이 마음에 들지 않는 것과 헌법 · 법률 위반은 다르다</li>
+                <li data-key="k2"><b>같은 잣대를 쓰기</b>국회의 신속함을 칭찬하면 대법원의 신속함도 같은 눈으로 본다</li>
+                <li data-key="k3"><b>반론을 인정하기</b>탄핵은 형사 유죄가 아니어도 되고, 수사가 충분했는지도 따질 수 있다</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="script">
+          <p>결론입니다. 12·3 비상계엄은 위헌이었고, 국회가 담을 넘어 계엄을 막은 것은 헌법이 준 권한을 제대로 쓴 일이었습니다. 그 판단이 곧 대법원장 탄핵에 찬성해야 한다는 뜻은 아닙니다.</p>
+          <p><span data-cue="k1:check">첫째, 결과와 위법을 나누어 봅니다. 판결의 결론이나 처리 속도, 제청 재량이 마음에 들지 않는다는 것과 헌법이나 법률을 어겼다는 것은 다릅니다.</span> <span data-cue="k2:check">둘째, 같은 잣대를 씁니다. 국회가 빠르게 움직인 것을 칭찬한다면, 법이 정한 기한에 맞춰 빠르게 처리한 대법원도 같은 눈으로 보아야 합니다.</span> <span data-cue="k3:check">셋째, 반론을 인정합니다. 탄핵은 범죄가 아니어도 헌법이나 법률 위반이면 사유가 될 수 있고, 압수수색 없이 끝난 두 특검이 충분했는지도 따질 수 있습니다. 그래서 통화 기록처럼 가담하려 한 정황이 나온다면 판단은 달라져야 합니다.</span></p>
+          <p><mark data-cue="thesis:underline">그러나 지금까지 나온 기록은 오히려 계엄사령부의 요청을 거절한 쪽을 가리킵니다. 의혹은 조사로 밝히고, 탄핵은 증거로 해야 합니다. 결과가 아니라 위법을, 의혹이 아니라 증거를 묻는 것이 사법부 독립과 국회의 견제를 함께 지키는 길입니다.</mark></p>
+          <p class="meta">이 칼럼은 2026년 12월 초까지의 보도와 법령을 바탕으로 썼다. 탄핵소추와 국정조사는 진행 중이므로 이후 달라질 수 있다.</p>
+        </div>
+      </section>
+    </div>
+  </article>
+</body>
+
+</html>

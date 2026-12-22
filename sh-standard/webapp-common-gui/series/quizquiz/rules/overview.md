@@ -24,6 +24,7 @@ Common GUI의 [계열](#/sh-standard/webapp-common-gui/rules/series.md) 가운�
 | [「설정·순위·학습현황」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/screens.md) | 전체 화면 설정(테마색), 리더보드, 학습현황(최대 콤보 기록), 도움말(앱이 따르는 판 표시) |
 | [「힌트」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/hints.md) | 기본 힌트, 사용자 힌트 1개, 따봉, 힌트 따봉 순위, 여는 곳 |
 | [「알림함」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/inbox.md) | 알림함, 읽지 않은 수 배지, 설정 톱니의 new 점 |
+| [「BYOS 문제집과 공유」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/byos.md) | 서버·BYOS 병렬 구조, 불변 UUID 추적·지속 업데이트, 클라우드 미연동 링크 공유·수신, 전 계열 공용 JSON 매핑 |
 | [「Firebase 준비」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/firebase.md) | 공용 프로젝트의 구조, 콘솔 준비, 배포, 새 앱을 더하는 순서 |
 | [「이전 프로젝트에서 옮기기」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/migration.md) | 옛 프로젝트의 로그인 기록을 이메일(`legacy_users`)로 이어 받기 |
 | [「판 이력」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/changes.md) | 판마다 바뀐 항목과 받아 가는 법 |

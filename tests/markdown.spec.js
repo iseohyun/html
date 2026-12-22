@@ -265,26 +265,26 @@ test.describe('마크다운 문서 보기', () => {
 });
 
 test.describe('칼럼 > AI 의 마크다운 문서', () => {
-  test('Full Code Review Checklist 가 장 6개 · 표 5개 · 코드 1개로 보인다', async ({ page }) => {
+  test('코드리뷰 체크리스트가 장 8개 · 표 7개 · 코드 1개로 보인다', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/index.html#/sh-standard/full-code-review-checklist.md');
+    await page.goto('/index.html#/sh-standard/code-review-checklist.md');
 
     const article = page.locator('article');
-    await expect(page.locator('#header-title')).toHaveText('Full Code Review Checklist');
+    await expect(page.locator('#header-title')).toHaveText('코드리뷰 체크리스트');
     await expect(article.locator('h1')).toHaveText([
-      '목적과 적용 범위', '검사 절차', '체크리스트', '판정 기준과 도구', '결과 보고 형식', '에이전트 공유 방법'
+      '목적과 적용 범위', '검사 방식', '검사 절차', '체크리스트', '판정 기준과 도구', '리뷰 장부', '결과 보고 형식', '에이전트 공유 방법'
     ]);
-    await expect(article.locator('table.md-table')).toHaveCount(5);
-    await expect(article.locator('table.md-table').first().locator('tbody tr')).toHaveCount(18);
+    await expect(article.locator('table.md-table')).toHaveCount(7);
+    await expect(article.locator('table.md-table').nth(1).locator('tbody tr')).toHaveCount(18);
     await expect(article.locator('pre')).toHaveCount(1);
     await expect(article.locator('pre code.language-markdown')).toContainText('## 코드 전수 검사');
     await expect(page.locator('#title-container')).toContainText('SH Standard');
     await expect(page.locator('.error-state')).toHaveCount(0);
 
     await page.locator('#header-toc-btn').click();
-    await expect(page.locator('#toc-tree a')).toHaveCount(6);
+    await expect(page.locator('#toc-tree a')).toHaveCount(8);
     // 사이트맵에서 지금 문서가 표시된다
-    await expect(page.locator('#sitemap-tree li.this-doc a')).toHaveText('Full Code Review Checklist');
+    await expect(page.locator('#sitemap-tree li.this-doc a')).toHaveText('코드리뷰 체크리스트');
   });
 });
 

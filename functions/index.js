@@ -119,7 +119,8 @@ function readLoginRequest(req, res, redirectUris) {
 /** Firebase 사용자를 만들거나 이름 · 사진을 고친 뒤 커스텀 토큰을 만든다 */
 async function issueToken(uid, nickname, photoUrl, provider, fallbackName) {
   const fields = { displayName: oneLine(nickname || fallbackName, 80) };
-  if (String(photoUrl || "").startsWith("https://")) fields.photoURL = photoUrl;
+  const securePhoto = String(photoUrl || "").replace(/^http:\/\//i, "https://");
+  if (securePhoto.startsWith("https://")) fields.photoURL = securePhoto;
   try {
     await admin.auth().updateUser(uid, fields);
   } catch (err) {

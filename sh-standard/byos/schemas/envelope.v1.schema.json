@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iseohyun.com/sh-standard/byos/schemas/envelope.v1.schema.json",
+  "title": "SH BYOS Envelope v1",
+  "description": "모든 SH BYOS 표준 JSON 파일의 공통 최상위 봉투 규격 (sh-byos/1.0).",
+  "type": "object",
+  "required": ["spec", "kind", "id", "meta", "data"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "이 파일이 따르는 JSON Schema 주소"
+    },
+    "spec": {
+      "type": "string",
+      "const": "sh-byos/1.0",
+      "description": "BYOS 봉투 규격 버전"
+    },
+    "kind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}$",
+      "description": "도메인 종류 (예: plan, quiz-deck, quiz-progress)"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9._-]+$",
+      "description": "문서의 안정적 식별자"
+    },
+    "meta": {
+      "type": "object",
+      "required": ["title", "rev", "updatedAt"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "description": "로컬·클라우드·서버를 넘어 동일 문서를 추적하기 위한 불변 UUID (v4 권장)"
+        },
+        "originUuid": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "description": "복제·파생(Fork)된 경우 원본 문서의 불변 UUID"
+        },
+        "rev": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "수정할 때마다 +1 증가하는 낙관적 동시성 판 번호"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "마지막 수정 주체 (예: plans-web, quiz-web, llm, llm:gemini, import)"
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA 시간대 (예: Asia/Seoul)"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["private", "public"],
+          "default": "private",
+          "description": "private: 공유 시 shared/*.share.json 사본 분리, public: 원본 직접 공유 허용"
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "uniqueItems": true
+        },
+        "owner": {
+          "type": "object",
+          "description": "원본 작성자(소유자) 정보 — 이름과 메일주소로 구분",
+          "properties": {
+            "name": { "type": "string", "maxLength": 100 },
+            "email": { "type": "string", "format": "email", "maxLength": 200 }
+          }
+        },
+        "importedFrom": {
+          "type": "object",
+          "properties": {
+            "ref": { "type": "string" },
+            "uuid": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            "title": { "type": "string" },
+            "rev": { "type": "integer", "minimum": 1 },
+            "remoteRev": { "type": "integer", "minimum": 1 },
+            "importedAt": { "type": "string", "format": "date-time" },
+            "lastCheckedAt": { "type": "string", "format": "date-time" },
+            "status": { "type": "string", "enum": ["linked", "update-available", "broken"] }
+          }
+        },
+        "shares": {
+          "type": "array",
+          "description": "원본 파일에 연결된 공유 사본 목록 (공유 사본 자체에는 포함하지 않음)",
+          "items": {
+            "type": "object",
+            "required": ["provider", "fileId"],
+            "properties": {
+              "provider": { "type": "string", "enum": ["gdrive", "onedrive", "url"] },
+              "fileId": { "type": "string" },
+              "audience": { "type": "string", "enum": ["anyone", "emails"] },
+              "emails": { "type": "array", "items": { "type": "string", "format": "email" } },
+              "expiresAt": { "type": "string", "format": "date-time" },
+              "scope": { "type": "object" },
+              "sourceHash": { "type": "string" }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "data": {
+      "type": "object",
+      "description": "계열(kind)별 도메인 본문 데이터"
+    },
+    "extensions": {
+      "type": "object",
+      "description": "표준 외 앱·도구 확장 영역"
+    }
+  },
+  "additionalProperties": false
+}

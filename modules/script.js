@@ -1,11 +1,12 @@
 /**
  * @file modules/script.js
- * @version 20261221v2
+ * @version 20261222v1
  * @description 통합 진입점(Bootstrapper). 캐시 버스팅 버전(window.SiteVersion)을 정의하고,
  *   서브페이지 직접 접속을 SPA 해시 경로로 리다이렉트한 뒤 코어/UI/기능 모듈을 순서대로 로드·초기화한다.
  */
 
-window.SiteVersion = "20261221v2";
+window.SiteAppVersion = "v2.0.0";
+window.SiteVersion = "20261222v1";
 // 전체 설정의 저장 키. 끝의 판 번호는 저장 모양이 바뀌면 올린다. (modules/core/settings.js 가 같은 키를 쓴다)
 window.SiteSettingsStorageKey = "iseohyun_settings_v1";
 // 전체 설정의 「하이라이트」·「인터페이스」를 강제할 때 계산해 둔 토큰 값. (modules/core/settings.js 가 같은 키를 쓴다)
@@ -19,7 +20,9 @@ window.SiteAccentTokensKey = "iseohyun_accent_tokens_v1";
     if (skin === "system") {
       skin = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
-    if (["dark", "gray", "navy"].includes(skin)) document.documentElement.setAttribute("data-skin", skin);
+    if (["dark", "gray", "navy", "contrast", "brown", "gold", "purple", "ivory", "pink", "custom"].includes(skin)) {
+      document.documentElement.setAttribute("data-skin", skin);
+    }
     // 하이라이트·인터페이스: 테마 뒤에 덮어쓴다 (선택 면과 켜진 메뉴 글자만 허용)
     const accent = JSON.parse(localStorage.getItem(window.SiteAccentTokensKey) || "null");
     if (accent) {
@@ -27,7 +30,16 @@ window.SiteAccentTokensKey = "iseohyun_accent_tokens_v1";
         if (/^#[0-9A-F]{6}$/i.test(accent[name])) document.documentElement.style.setProperty(name, accent[name]);
       });
     }
-    if (["0.9", "1", "1.1", "1.25"].includes(saved.fontScale)) document.documentElement.style.setProperty("--font-scale", saved.fontScale);
+    const parsedScale = parseFloat(saved.fontScale);
+    if (!Number.isNaN(parsedScale) && parsedScale >= 0.7 && parsedScale <= 1.6) {
+      document.documentElement.style.setProperty("--font-scale", String(parsedScale));
+    }
+    if (["gothic", "serif"].includes(saved.fontFamily)) document.documentElement.setAttribute("data-font", saved.fontFamily);
+    if (saved.railSide === "right") document.documentElement.setAttribute("data-rail-side", "right");
+    const savedPanelW = parseInt(localStorage.getItem("iseohyun_panel_w_v1") || "", 10);
+    if (savedPanelW >= 180 && savedPanelW <= 560) document.documentElement.style.setProperty("--panel-w", `${savedPanelW}px`);
+    const savedTocW = parseInt(localStorage.getItem("iseohyun_toc_w_v1") || "", 10);
+    if (savedTocW >= 180 && savedTocW <= 560) document.documentElement.style.setProperty("--toc-w", `${savedTocW}px`);
   } catch (err) {
     console.warn("[Bootstrapper] 저장된 설정을 읽지 못했습니다:", err);
   }
@@ -78,6 +90,9 @@ window.SiteAccentTokensKey = "iseohyun_accent_tokens_v1";
     '/modules/ui/quiz.js',
     '/modules/ui/code-loader.js',
     '/modules/features/site-history.js',
+    '/sh-standard/byos/client/byos.js',
+    '/modules/features/map-sample-plans.js',
+    '/modules/features/map-demo.js',
     '/modules/features/update-check.js'
   ];
 

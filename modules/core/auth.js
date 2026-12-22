@@ -219,8 +219,8 @@ window.SiteModules.Auth = (function () {
     loadScript: loadScript,
     isSignedIn: () => !!currentUser,
     /**
-     * 로그인한 사람의 이름과 로그인한 곳. 이름은 별명(닉네임) → 메일 주소 순.
-     * @returns {{name: string, provider: "google"|"kakao"|"naver"|""}|null}
+     * 로그인한 사람의 이름, 로그인한 곳, 프로필 사진 주소. 이름은 별명(닉네임) → 메일 주소 순.
+     * @returns {{name: string, provider: "google"|"kakao"|"naver"|"", photoURL: string}|null}
      */
     currentProfile: () => {
       if (!currentUser) return null;
@@ -229,7 +229,12 @@ window.SiteModules.Auth = (function () {
       if (uid.startsWith("kakao:")) provider = "kakao";
       else if (uid.startsWith("naver:")) provider = "naver";
       else if ((currentUser.providerData || []).some(p => p && p.providerId === "google.com") || currentUser.email) provider = "google";
-      return { name: currentUser.displayName || currentUser.email || "", provider };
+      return {
+        name: currentUser.displayName || currentUser.email || "",
+        email: currentUser.email || "",
+        provider,
+        photoURL: currentUser.photoURL || ""
+      };
     },
     isProviderReady: isProviderReady,
     isAdmin: () => isAdminUser,

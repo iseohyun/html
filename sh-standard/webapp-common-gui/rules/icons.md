@@ -36,6 +36,9 @@ category: "WebApp Common GUI"
 | 이동과 동작 | 고정하기 | `i-tack` | `pin` |
 | 이동과 동작 | 펼치기 | `i-chev` | `chevron-down` |
 | 이동과 동작 | 선택됨 | `i-check` | `check` |
+| 이동과 동작 | 편집 | `i-edit` | `pencil` |
+| 이동과 동작 | 링크 연동 중 | `i-link` | `link-2` |
+| 이동과 동작 | 링크 끊김 | `i-unlink` | `unlink-2` |
 | 정렬 | 정렬 가능 | `i-sort` | `arrow-up-down` |
 | 정렬 | 오름차순 | `i-up` | `arrow-up` |
 | 정렬 | 내림차순 | `i-down` | `arrow-down` |

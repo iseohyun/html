@@ -6,7 +6,7 @@ test.describe('홈 화면의 테마', () => {
     await page.addInitScript(() => {
       localStorage.setItem('iseohyun_settings_v1', JSON.stringify({ theme: 'navy', fontScale: '1' }));
     });
-    await page.goto('/index.html');
+    await page.goto('/index.html#/calendar/month');
     await expect(page.locator('.update-calendar-table')).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-skin', 'navy');
 
@@ -20,7 +20,7 @@ test.describe('홈 화면의 테마', () => {
     expect(colors.cell).toBe('rgb(22, 38, 61)');
     expect(colors.dateText).not.toBe('rgb(51, 65, 85)');
 
-    await page.locator('#home-view-switch a', { hasText: '리스트' }).click();
+    await page.locator('#header-tabs .app-tab', { hasText: '리스트' }).click();
     await expect(page.locator('table.list-data-table')).toBeVisible();
     const listBg = await page.locator('.list-table-scroll').evaluate(el => getComputedStyle(el).backgroundColor);
     expect(listBg).toBe('rgb(22, 38, 61)');
@@ -39,9 +39,9 @@ test.describe('오류 안내 화면', () => {
     await expect(page.locator('#error-reload-btn')).toBeVisible();
     await expect(page.locator('#header-title')).toHaveText('문제가 생겼습니다');
 
-    // 다른 페이지로 옮길 수 있다
-    await expect(page.locator('#header-menu-btn')).toBeVisible();
-    await page.evaluate(() => { window.location.hash = '#/'; });
+    // 다른 페이지로 옮길 수 있다 (넓은 화면에서는 레일이 보이고 햄버거 메뉴는 숨김)
+    await expect(page.locator('#sidebar-nav')).toBeVisible();
+    await page.evaluate(() => { window.location.hash = '#/calendar/month'; });
     await expect(page.locator('.update-calendar-table')).toBeVisible();
     await expect(page.locator('.error-state')).toHaveCount(0);
   });
@@ -81,18 +81,17 @@ test.describe('스크롤 위치 기억', () => {
     await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('app-main').scrollTop))).toBe(900);
   });
 
-  test('홈의 달력도 다녀오면 보던 자리로 돌아온다', async ({ page }) => {
+  test('일정의 달력도 다녀오면 보던 자리로 돌아온다', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/index.html');
+    await page.goto('/index.html#/calendar/month');
     await expect(page.locator('.update-calendar-table')).toBeVisible();
 
     await page.evaluate(() => document.getElementById('app-main').scrollTo({ top: 700, behavior: 'instant' }));
     await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('app-main').scrollTop))).toBe(700);
 
-    // 보기 전환은 새소식 맨 위에 있어 스크롤한 자리에서는 보이지 않는다. 늘 보이는 헤더 탭으로 다녀온다.
-    await page.locator('#header-tabs .app-tab', { hasText: '프로젝트' }).click();
-    await expect(page).toHaveURL(/#\/promo\.html$/);
-    await page.locator('#header-tabs .app-tab', { hasText: '새소식' }).click();
+    await page.locator('#nav-home').click();
+    await expect(page.locator('#header-title')).toHaveText('iseohyun.com');
+    await page.locator('#nav-calendar').click();
     await expect(page.locator('.update-calendar-table')).toBeVisible();
     await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('app-main').scrollTop))).toBe(700);
   });

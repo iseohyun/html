@@ -107,8 +107,47 @@ window.SiteModules.TOC = (function() {
         <div class="toc-doc-details" id="toc-doc-details"></div>
         <ul class="toc-panel-list" id="toc-tree"></ul>
       </div>
+      <div class="drawer-resizer" id="toc-resizer" aria-hidden="true" title="끌어서 폭 조절 (두 번 누르면 기본 폭)"></div>
     `;
     document.body.appendChild(drawer);
+
+    // 목차 서랍 크기 드래그 조절 (#toc-resizer)
+    const resizer = drawer.querySelector("#toc-resizer");
+    const TOC_W_KEY = "iseohyun_toc_w_v1";
+    const MIN_TOC_W = 180;
+    if (resizer) {
+      resizer.addEventListener("dblclick", () => {
+        document.documentElement.style.removeProperty("--toc-w");
+        try { localStorage.removeItem(TOC_W_KEY); } catch (e) {}
+      });
+      resizer.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        const startX = e.clientX;
+        const startW = drawer.getBoundingClientRect().width || 260;
+        const tocIsLeft = document.documentElement.getAttribute("data-rail-side") === "right";
+        resizer.classList.add("is-dragging");
+        document.body.classList.add("is-resizing-drawer");
+        if (resizer.setPointerCapture) resizer.setPointerCapture(e.pointerId);
+        let lastW = startW;
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          const maxW = Math.max(MIN_TOC_W, Math.min(560, window.innerWidth - 100));
+          lastW = Math.round(Math.max(MIN_TOC_W, Math.min(maxW, tocIsLeft ? startW + dx : startW - dx)));
+          document.documentElement.style.setProperty("--toc-w", `${lastW}px`);
+        };
+        const onUp = () => {
+          resizer.removeEventListener("pointermove", onMove);
+          resizer.removeEventListener("pointerup", onUp);
+          resizer.removeEventListener("pointercancel", onUp);
+          resizer.classList.remove("is-dragging");
+          document.body.classList.remove("is-resizing-drawer");
+          try { localStorage.setItem(TOC_W_KEY, String(lastW)); } catch (err) {}
+        };
+        resizer.addEventListener("pointermove", onMove);
+        resizer.addEventListener("pointerup", onUp);
+        resizer.addEventListener("pointercancel", onUp);
+      });
+    }
 
     toggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -217,19 +256,22 @@ window.SiteModules.TOC = (function() {
     const state = window.SiteModules.state;
     const currentPath = (state && state.currentPath) ? state.currentPath : "/index.html";
 
+    const noNumber = currentPath.includes("settings.html");
+
     headers.forEach(function (header) {
       let listItem = document.createElement("li");
       let anchor = document.createElement("a");
+      const skipNum = noNumber || header.classList.contains("no-toc-number");
 
       if (header.tagName === "H1") {
         i++;
         j = 0;
-        anchor.textContent = i + ". " + header.textContent;
+        anchor.textContent = skipNum ? header.textContent : i + ". " + header.textContent;
       } else {
         j++;
         const subItem = document.createElement("span");
         subItem.style.fontSize = "0.85em";
-        subItem.textContent = "   " + i + "-" + j + ". " + header.textContent;
+        subItem.textContent = skipNum ? "   " + header.textContent : "   " + i + "-" + j + ". " + header.textContent;
         anchor.appendChild(subItem);
       }
 

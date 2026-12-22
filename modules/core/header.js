@@ -7,12 +7,13 @@
  *   탭 줄이 제목과 아이콘에 밀려 다 보이지 않으면 가려진 쪽에 스크롤 버튼이 생기고, 탭 줄을 끌어서도 밀 수 있다.
  *   필터와 화면별 설정은 헤더 바로 아래로 펼쳐지는 같은 자리의 패널이며 한 번에 하나만 열린다.
  *   패널의 내용은 각 화면이 setPanels() 로 등록한다. 필터 아이콘은 등록한 화면에서만 보이고,
- *   설정 아이콘은 어느 화면에나 있으며, 맨 아래 줄은 「테마」(밝게 · 어둡게 · 스톤 · 네이비 · 시스템의 테마 아이콘)와 전체 설정으로 가는 「상세」다.
+ *   설정 아이콘은 어느 화면에나 있으며, 화면별 설정 아래에 「테마」 줄(12개 테마 아이콘)을 두고,
+ *   설정 서랍의 가장 아래 행에는 항상 전체 설정으로 가는 「상세 설정으로 →」를 단독 행으로 배치한다(다른 설정 행 안에는 두지 않는다).
  *   테마 단추는 넓은 화면에서 아이콘과 이름, 좁은 화면에서 아이콘만 보이고, 바꾼 테마는 토스트로만 알린다.
  *   화면별 동작 단추(재생/정지 등)는 각 화면이 setActions() 로 등록하고 updateAction() 으로 모양을 바꾼다.
  *   패널과 동작 단추는 다른 문서로 옮길 때 라우터(navigation.js)가 비운다.
  * @requires SiteModules.Icons
- * @exports init, setTitle, setTabs, setPanels, togglePanel, closePanel, setFilterActive, setActions, updateAction, toast
+ * @exports init, setTitle, setTabs, setPanels, togglePanel, closePanel, setFilterActive, setActions, updateAction, toast, syncMenuSide, setBackButton, setSettingsHidden, setShareVisible
  */
 
 window.SiteModules = window.SiteModules || {};
@@ -29,6 +30,9 @@ window.SiteModules.Header = (function () {
   let root = null;
   let openKind = null;
   let toastTimer = null;
+  let settingsHidden = false;
+  let backTargetHash = null;
+  let customShareHandler = null;
   const panels = { filter: null, settings: null };
   // 지금 화면이 등록한 동작 단추: id → button
   const actionButtons = new Map();
@@ -63,10 +67,11 @@ window.SiteModules.Header = (function () {
         <div class="app-header-right">
           <button class="icon-btn" type="button" id="header-filter-btn" aria-label="필터" title="필터" aria-expanded="false" aria-controls="header-drop" hidden>${icon("filter")}<span class="filter-dot" id="header-filter-dot" hidden></span></button>
           <span class="pop-wrap">
-            <button class="icon-btn" type="button" id="header-share-btn" aria-label="페이지 공유" title="페이지 공유 (주소 복사)">${icon("share")}</button>
+            <button class="icon-btn" type="button" id="header-share-btn" aria-label="페이지 공유" title="페이지 공유 (주소 복사)" hidden>${icon("share")}</button>
             <span class="app-toast" id="header-toast" role="status" hidden></span>
           </span>
           <button class="icon-btn" type="button" id="header-settings-btn" aria-label="화면 설정" title="화면 설정" aria-expanded="false" aria-controls="header-drop" hidden>${icon("gear")}</button>
+          <button class="icon-btn header-back-btn" type="button" id="header-back-btn" aria-label="되돌아가기" title="이전 화면으로 되돌아가기" hidden>${icon("undo-2")}</button>
           <button class="icon-btn" type="button" id="header-toc-btn" aria-label="목차" title="목차" aria-pressed="false" aria-controls="toc-drawer" hidden>${icon("list")}</button>
         </div>
       </div>
@@ -84,8 +89,15 @@ window.SiteModules.Header = (function () {
     });
     el("header-filter-btn").addEventListener("click", () => togglePanel("filter"));
     el("header-settings-btn").addEventListener("click", () => togglePanel("settings"));
-    el("header-share-btn").addEventListener("click", sharePage);
+    el("header-share-btn").addEventListener("click", () => {
+      if (typeof customShareHandler === "function") customShareHandler();
+      else sharePage();
+    });
+    el("header-back-btn").addEventListener("click", () => {
+      if (backTargetHash) window.location.hash = backTargetHash;
+    });
     bindTabStrip();
+    syncMenuSide();
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && openKind) closePanel();
@@ -210,7 +222,7 @@ window.SiteModules.Header = (function () {
     panels.settings = buildSettingsPanel(nextPanels.settings || null);
     PANEL_KINDS.forEach(kind => {
       const btn = el(`header-${kind}-btn`);
-      if (btn) btn.hidden = !panels[kind];
+      if (btn) btn.hidden = !panels[kind] || (kind === "settings" && settingsHidden);
     });
     setFilterActive(false);
   }
@@ -228,7 +240,7 @@ window.SiteModules.Header = (function () {
       wrap.appendChild(note);
     }
 
-    // 맨 아래 줄: 어느 화면에서나 같은 「테마」 줄. 「상세」는 전체 설정 페이지로 간다
+    // 공통 「테마」 줄 (상세설정 이동 버튼은 이 줄에 두지 않고 맨 아래 단독 행에 둔다)
     const footer = document.createElement("div");
     footer.className = "app-drop-foot app-drop-row";
     const label = document.createElement("span");
@@ -237,27 +249,32 @@ window.SiteModules.Header = (function () {
     const line = document.createElement("div");
     line.className = "controls-line";
     const Settings = window.SiteModules && window.SiteModules.Settings;
-    // 테마 단추는 전체 설정 페이지와 같은 모양(테마 아이콘 + 이름). 바꾼 테마는 토스트로만 알린다
+    // 테마 단추는 전체 설정 페이지와 같은 모양(아이콘 전용). 바꾼 테마는 토스트로만 알린다
     (Settings ? Settings.THEMES : []).forEach(option => {
       const btn = Settings.createThemeButton(option);
       btn.dataset.headerTheme = option.value;
       btn.addEventListener("click", () => {
         Settings.set("theme", option.value);
         syncThemeButtons();
-        showToast(`테마: ${option.label}`);
+        showToast(option.value === "custom" ? "테마: 사용자 · 세 색은 전체 설정에서 고칩니다" : `테마: ${option.label}`);
       });
       line.appendChild(btn);
     });
+    footer.append(label, line);
+
+    // 설정 서랍 가장 아래 행: 항상 「상세 설정으로 →」 단독 행 (Common GUI 표준)
+    const detailRow = document.createElement("div");
+    detailRow.className = "app-drop-detail-row";
     const link = document.createElement("a");
-    link.className = "pill-btn app-drop-detail";
+    link.className = "app-drop-detail";
     link.id = "header-global-settings-link";
     link.href = GLOBAL_SETTINGS_HREF;
-    link.textContent = "상세";
-    link.title = "전체 설정 (테마 · 팔레트 색 · 글자 크기 · 단축키)";
+    link.textContent = "상세 설정으로 →";
+    link.title = "전체 설정 페이지로 이동";
     link.addEventListener("click", closePanel);
-    line.appendChild(link);
-    footer.append(label, line);
-    wrap.appendChild(footer);
+    detailRow.appendChild(link);
+
+    wrap.append(footer, detailRow);
     return wrap;
   }
 
@@ -386,6 +403,49 @@ window.SiteModules.Header = (function () {
     }
   }
 
+  /** 레일 위치(data-rail-side)에 맞춰 헤더 메뉴 아이콘(☰)을 왼쪽 끝 또는 오른쪽 끝으로 옮긴다. */
+  function syncMenuSide() {
+    const menuBtn = el("header-menu-btn");
+    if (!menuBtn || !root) return;
+    const isRight = document.documentElement.getAttribute("data-rail-side") === "right";
+    const target = root.querySelector(isRight ? ".app-header-right" : ".app-header-left");
+    if (!target) return;
+    if (isRight) target.appendChild(menuBtn);
+    else target.insertBefore(menuBtn, target.firstChild);
+  }
+
+  /** 세팅 화면일 때 상단 헤더의 설정 아이콘(톱니)을 숨기거나 다시 보인다. */
+  function setSettingsHidden(hidden) {
+    settingsHidden = !!hidden;
+    if (settingsHidden && openKind === "settings") closePanel();
+    const btn = el("header-settings-btn");
+    if (btn) btn.hidden = settingsHidden || !panels.settings;
+  }
+
+  /** 세팅 화면일 때 이전 화면(세팅이 아닌 화면)으로 돌아가는 헤더 버튼을 보이거나 숨긴다. */
+  function setBackButton(targetHash) {
+    backTargetHash = targetHash || null;
+    const btn = el("header-back-btn");
+    if (btn) btn.hidden = !backTargetHash;
+  }
+
+  /** 페이지 공유 아이콘은 기본적으로 숨기며, 사이트가 지정한 화면(또는 일정 화면)에서만 노출한다 (Common GUI 표준). */
+  function setShareVisible(visible) {
+    const btn = el("header-share-btn");
+    if (btn) btn.hidden = !visible;
+  }
+
+  /** 일정 등 특정 화면이 헤더 공유 버튼의 동작을 직접 지정한다 (화면 이탈 시 null로 해제). */
+  function setShareHandler(fn, label) {
+    customShareHandler = typeof fn === "function" ? fn : null;
+    const btn = el("header-share-btn");
+    if (btn) {
+      const title = label || (customShareHandler ? "일정 공유" : "페이지 공유 (주소 복사)");
+      btn.title = title;
+      btn.setAttribute("aria-label", customShareHandler ? "일정 공유" : "페이지 공유");
+    }
+  }
+
   return {
     init: init,
     setTitle: setTitle,
@@ -396,6 +456,11 @@ window.SiteModules.Header = (function () {
     setFilterActive: setFilterActive,
     setActions: setActions,
     updateAction: updateAction,
-    toast: showToast
+    toast: showToast,
+    syncMenuSide: syncMenuSide,
+    setBackButton: setBackButton,
+    setSettingsHidden: setSettingsHidden,
+    setShareVisible: setShareVisible,
+    setShareHandler: setShareHandler
   };
 })();

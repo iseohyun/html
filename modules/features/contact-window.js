@@ -80,22 +80,34 @@ window.SiteModules.ContactWindow = (function () {
       maxButton.title = label;
     }
 
-    /** 문의 창 오른쪽, 아래 끝을 맞춰 놓는다 */
+    /** 문의 창 옆(왼쪽 레일이면 오른쪽, 오른쪽 레일이면 왼쪽), 아래 끝을 맞춰 놓는다 */
     function place() {
       if (el.hidden) return;
       if (isNarrow()) {
-        el.style.left = el.style.bottom = el.style.width = el.style.height = "";
+        el.style.left = el.style.right = el.style.bottom = el.style.width = el.style.height = "";
         return;
       }
       const anchor = options.anchor();
-      const box = anchor && !anchor.hidden ? anchor.getBoundingClientRect() : { right: 0, bottom: window.innerHeight - MARGIN };
-      const left = box.right + GAP;
+      const isRightRail = document.documentElement.getAttribute("data-rail-side") === "right";
+      const box = anchor && !anchor.hidden
+        ? anchor.getBoundingClientRect()
+        : { left: window.innerWidth, right: 0, bottom: window.innerHeight - MARGIN };
       const bottom = Math.max(MARGIN, window.innerHeight - box.bottom);
-      const maxW = Math.max(MIN_SIZE.w, window.innerWidth - left - MARGIN);
       const maxH = Math.max(MIN_SIZE.h, window.innerHeight - bottom - MARGIN);
-      el.style.left = `${left}px`;
+      if (isRightRail) {
+        const right = Math.max(MARGIN, window.innerWidth - box.left + GAP);
+        const maxW = Math.max(MIN_SIZE.w, window.innerWidth - right - MARGIN);
+        el.style.left = "";
+        el.style.right = `${right}px`;
+        el.style.width = `${maximized ? maxW : Math.min(size.w, maxW)}px`;
+      } else {
+        const left = box.right + GAP;
+        const maxW = Math.max(MIN_SIZE.w, window.innerWidth - left - MARGIN);
+        el.style.right = "";
+        el.style.left = `${left}px`;
+        el.style.width = `${maximized ? maxW : Math.min(size.w, maxW)}px`;
+      }
       el.style.bottom = `${bottom}px`;
-      el.style.width = `${maximized ? maxW : Math.min(size.w, maxW)}px`;
       el.style.height = `${maximized ? maxH : Math.min(size.h, maxH)}px`;
     }
 
