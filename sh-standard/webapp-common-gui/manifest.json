@@ -37,6 +37,22 @@
       "bytes": 8537
     },
     {
+      "file": "cg-shell.js",
+      "need": "feature",
+      "feature": "cg-shell",
+      "what": "공통 화면 틀 · 테마 12종 · 바다색 · 리사이저 · 스와이프 · 토스트 코어 JS",
+      "items": [
+        "drawer-resize-swipe",
+        "rail-side",
+        "theme-set-2",
+        "custom-theme",
+        "toast"
+      ],
+      "version": "v0.7.0",
+      "hash": "04203a122e744d93",
+      "bytes": 14607
+    },
+    {
       "file": "theme-icon.css",
       "need": "feature",
       "feature": "theme-picker",
@@ -65,8 +81,8 @@
       "need": "always",
       "what": "공통 선 아이콘(symbol)",
       "version": "v0.5.4",
-      "hash": "d05112a3731f93a7",
-      "bytes": 6612
+      "hash": "900ec6fe168ebf26",
+      "bytes": 7796
     },
     {
       "file": "icon-roles.json",

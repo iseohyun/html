@@ -28,6 +28,7 @@ const SERIES = {
 const FILES = [
   { file: 'tokens.css', need: 'always', what: '색 · 글꼴 · 크기 · 테마 토큰' },
   { file: 'shell.css', need: 'frame', what: '레일 · 패널 · 헤더 · 본문 · 서랍 · 토스트, 세 칸 축', items: ['screen-axis', 'rail-icon-only', 'toast'] },
+  { file: 'cg-shell.js', need: 'feature', feature: 'cg-shell', what: '공통 화면 틀 · 테마 12종 · 바다색 · 리사이저 · 스와이프 · 토스트 코어 JS', items: ['drawer-resize-swipe', 'rail-side', 'theme-set-2', 'custom-theme', 'toast'] },
   { file: 'theme-icon.css', need: 'feature', feature: 'theme-picker', what: '테마 고르기의 동그라미 아이콘', items: ['theme-icon'] },
   { file: 'map.css', need: 'feature', feature: 'map', what: '지도(리모컨 · 바다 · 경계선 · 경로 · 재생 · 출처)', items: ['map-display-standard'] },
   { file: 'icons.svg', need: 'always', what: '공통 선 아이콘(symbol)' },

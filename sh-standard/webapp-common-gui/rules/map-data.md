@@ -297,7 +297,7 @@ GeoJSON FeatureCollection입니다. 좌표는 WGS84의 경도, 위도 순입니�
 | 교통 저장소 | [iseohyun/transit](https://github.com/iseohyun/transit) (`catalog.json 2026-12-22`, 전 세계 공항 · 한국/일본/대만/태국 철도·도시철도·버스·주차장) · 코드 MIT |
 | 공항 목록 | [OurAirports Open Data](https://ourairports.com/data/) (`rolling`, 전 세계 민간 공항 5,275곳) · Public Domain |
 | 철도 · 도시철도 · 터미널 · 해외 주차장 | [Geofabrik OpenStreetMap](https://download.geofabrik.de/) 나라별 추출본 (매일 갱신, © OpenStreetMap contributors) · ODbL 1.0 |
-| 한국 열차 · 고속/시외버스 · 국내항공 · 정류장 | 국토교통부 TAGO (`2026-12` 스냅샷) · 전국 버스정류장 위치정보 (`2026-11-09` CSV) · 공공누리 제1유형 (KOGL Type 1) |
+| 한국 열차 · 고속/시외버스 · 국내항공 · 시내버스 노선/정류장 | 국토교통부 TAGO (`2026-12` 스냅샷, 시내버스 전체 노선·경유정류장 `bus/routes/{cityCode}.json` + 도로 스냅 곡선 포함) · 전국 버스정류장 위치정보 (`2026-11-09` CSV) · 공공누리 제1유형 (KOGL Type 1) |
 | 한국 도시철도 · 국제선 스케줄 · 공항버스 | 국토교통부 · 국가철도공단 도시철도 표준데이터 (`2026-06-30` XLSX) · 인천국제공항공사 (`2026 동계 시즌`) · 한국공항공사 (`2026-09-16` CSV / `2026-12` 스냅샷) · 공공누리 제1유형 (KOGL Type 1) |
 | 한국 주차장 | 행정안전부 전국주차장정보표준데이터 (`2026-12` CSV) · 공공누리 제1유형 (KOGL Type 1) |
 

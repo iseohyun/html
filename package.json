@@ -9,6 +9,8 @@
     "check:changelog": "node scripts/calendar-changelog.js sync --dry",
     "build:gui-manifest": "node scripts/common-gui-manifest.js",
     "check:gui-manifest": "node scripts/common-gui-manifest.js --check",
+    "sync:quizquiz": "node scripts/sync-quizquiz.mjs",
+    "check:quizquiz": "node scripts/sync-quizquiz.mjs --check",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
     "test:heading": "playwright test --headed"

@@ -24,6 +24,7 @@ category: "WebApp Common GUI"
 | 보기 방식 | 지도 | `i-map` | `map` |
 | 보기 방식 | 행정구역 | `i-layers` | `layers` |
 | 보기 방식 | 위치 | `i-pin` | `map-pin` |
+| 보기 방식 | 내 위치 | `i-locate` | `locate-fixed` |
 | 보기 방식 | 전체 화면 | `i-frame` | `maximize` |
 | 이동과 동작 | 뒤로 가기 | `i-back` | `arrow-left` |
 | 이동과 동작 | 앞으로 가기 | `i-arrow` | `arrow-right` |
@@ -39,6 +40,10 @@ category: "WebApp Common GUI"
 | 이동과 동작 | 편집 | `i-edit` | `pencil` |
 | 이동과 동작 | 링크 연동 중 | `i-link` | `link-2` |
 | 이동과 동작 | 링크 끊김 | `i-unlink` | `unlink-2` |
+| 교통편 | 자차 (승용차) | `i-car` | `car` |
+| 교통편 | 대중교통 (버스) | `i-bus` | `bus-front` |
+| 교통편 | KTX · 기차 | `i-train` | `train-front` |
+| 교통편 | 비행기 | `i-plane` | `plane` |
 | 정렬 | 정렬 가능 | `i-sort` | `arrow-up-down` |
 | 정렬 | 오름차순 | `i-up` | `arrow-up` |
 | 정렬 | 내림차순 | `i-down` | `arrow-down` |

@@ -138,7 +138,7 @@ for (const sf of manifest.files) {
   const copies = text.filter(f => path.basename(f) === name);
   const want = sf.hash;
   const same = copies.filter(f => hashOf(fs.readFileSync(path.join(appDir, f), 'utf8')) === want);
-  const item = name === 'theme-icon.css' ? 'theme-icon' : name === 'map.css' ? 'map-display-standard' : name.endsWith('icon-roles.json') ? 'icon-roles' : 'shared-files';
+  const item = name === 'theme-icon.css' ? 'theme-icon' : name === 'map.css' ? 'map-display-standard' : name === 'cg-shell.js' ? 'cg-shell' : name.endsWith('icon-roles.json') ? 'icon-roles' : 'shared-files';
   if (copies.length && !same.length) {
     const older = [], changed = [];
     for (const f of copies) {
@@ -183,6 +183,62 @@ if (w960.length) report('screen-axis', rec, '옛 960px 경계(세 칸 축: 모�
 
 // series
 if (rec.legacy.length) report('series', rec, '옛 계열 기록 파일이 남음 → common-gui.md 「계열」 · 「계열 항목」으로 합치고 지우기', rec.legacy);
+
+// 확장 체크리스트 검사 (앱 기록에 해당 항목이 「적용」일 때만 필수 규칙 검증)
+const hasAny = (files, re) => files.some(f => re.test(lf(fs.readFileSync(path.join(appDir, f), 'utf8'))));
+
+// settings-drawer-fit-and-footer-link: 설정 서랍 한 화면 제약(100dvh) + 하단 단독 「상세 설정으로」
+if (rec.decisions['settings-drawer-fit-and-footer-link'] === '적용') {
+  if (!hasAny(code, /상세 설정으로/)) report('settings-drawer-fit-and-footer-link', rec, '설정 서랍 하단 단독 행 「상세 설정으로 →」 문구가 코드에 없음');
+  if (!hasAny(code, /100dvh/)) report('settings-drawer-fit-and-footer-link', rec, '설정 서랍 한 화면 높이 제약(100dvh)이 스타일에 없음');
+}
+
+// theme-set-2: 기본 테마 12종 필수 (공유 코어 cg-shell.js 포함 검사)
+if (rec.decisions['theme-set-2'] === '적용') {
+  const REQUIRED_THEMES = ['light', 'dark', 'gray', 'navy', 'contrast', 'brown', 'gold', 'purple', 'ivory', 'pink', 'custom', 'system'];
+  const themeFiles = [...code, ...text.filter(f => path.basename(f) === 'cg-shell.js')];
+  const allCodeText = themeFiles.map(f => lf(fs.readFileSync(path.join(appDir, f), 'utf8'))).join('\n');
+  const missing = REQUIRED_THEMES.filter(t => !new RegExp(`['"\`]${t}['"\`]`).test(allCodeText));
+  if (missing.length) report('theme-set-2', rec, `필수 테마 12종 중 누락: ${missing.join(', ')}`);
+}
+
+// menu-mobile-only-and-search-pos: 601px 이상 햄버거 숨김용 cg-menu-btn
+if (rec.decisions['menu-mobile-only-and-search-pos'] === '적용') {
+  if (!hasAny(code, /\bcg-menu-btn\b/)) report('menu-mobile-only-and-search-pos', rec, '헤더 메뉴 버튼에 cg-menu-btn 클래스가 없음(601px 이상 숨김 · 오른쪽 이동)');
+}
+
+// drawer-resize-swipe: 패널 드래그 리사이저 cg-resizer
+if (rec.decisions['drawer-resize-swipe'] === '적용') {
+  if (!hasAny(code, /\bcg-resizer\b/)) report('drawer-resize-swipe', rec, '패널 드래그 리사이저(.cg-resizer)가 코드에 없음');
+}
+
+// map-zindex-isolation: 지도 내부 요소가 --z-header(60) 이상 z-index를 쓰는지 검사
+if (rec.decisions['map-zindex-isolation'] === '적용') {
+  const cssCode = code.filter(f => f.endsWith('.css'));
+  const badZ = grepFiles(cssCode, /\.(map-legend|map-src|map-ctrl|cg-map-controls|cg-map-pop|cg-map-legend)\b[^}]*z-index\s*:\s*([6-9]\d|\d{3,})/);
+  if (badZ.length) report('map-zindex-isolation', rec, '지도 내부 UI가 --z-header(60) 이상 z-index를 사용함(60 미만으로 격리 필요)', badZ);
+}
+
+// map-remote-no-border: 리모컨 버튼 클래스명 오타(.cg-map-ctrl) 및 .cg-map-ctl 누락 검사
+if (rec.decisions['map-display-standard'] === '적용' || rec.decisions['map-remote-no-border'] === '적용') {
+  const badCtl = grepFiles(code, /\bcg-map-ctrl\b/);
+  if (badCtl.length) report('map-remote-no-border', rec, '지도 리모컨 버튼 클래스명 오타(cg-map-ctrl → map.css 표준은 cg-map-ctl, border: 0 미적용 원인)', badCtl);
+  if (hasAny(code, /\bcg-map-controls\b/) && !hasAny(code, /\bcg-map-ctl\b/)) {
+    report('map-remote-no-border', rec, '지도 리모컨(.cg-map-controls) 내부 버튼에 표준 클래스 .cg-map-ctl(border: 0)이 없음');
+  }
+}
+
+// map-world-detail-and-seam: 나라별 지도 주변국에 world('lite') 오사용 및 .cg-map-seam 누락 검사
+if (rec.decisions['map-display-standard'] === '적용' || rec.decisions['map-world-detail-and-seam'] === '적용') {
+  const nonStore = code.filter(f => path.basename(f) !== 'geo-store.js' && path.basename(f) !== 'geo-store.d.ts');
+  const liteWorld = grepFiles(nonStore, /\.world\(\s*['"]lite['"]\s*\)/);
+  if (liteWorld.length && !hasAny(nonStore, /['"]detail['"]/)) {
+    report('map-world-detail-and-seam', rec, "주변국 지도에 world('lite') 사용 → 군사분계선 일치 · 정밀 해안선이 포함된 world('detail') 사용 필요", liteWorld);
+  }
+  if (hasAny(nonStore, /\bcg-map-foreign\b/) && !hasAny(nonStore, /\bcg-map-seam\b/)) {
+    report('map-world-detail-and-seam', rec, '이웃 나라 땅(.cg-map-foreign)은 있으나 국경 이음새 마스크(.cg-map-seam)가 없음');
+  }
+}
 
 const errors = findings.filter(f => f.level === 'error').length;
 const warns = findings.length - errors;

@@ -99,11 +99,19 @@ test.describe('헤더 탭과 홈의 리스트 보기', () => {
     await expect(page).toHaveURL(/#\/map\.html$/);
     await expect(page.locator('#header-title')).toHaveText('지도');
     await expect(page.locator('#title-container')).toHaveCount(0);
-    // 지도 사이드바는 「일정 목록」에 일정 제목만 표시(경유지 목록 · 부제 미표시)하며, 지도 준비 완료 39개국(한국 + 해외 38개국 3박 4일)이 나열된다
+    // 지도 사이드바 체크리스트: 헤더에 「일정 목록(39)」 개수를 표시하고, 본문에는 다른 내용(소제목 · 버튼 · 부제 · 경유지 목록) 없이 일정 제목 목록(ul)만 출력한다
     await expect(page.locator('#tab-map-plans')).toHaveClass(/active/);
-    await expect(page.locator('#panel-title')).toHaveText('일정 목록');
-    await expect(page.locator('#tab-map-plans [data-side-stop]')).toHaveCount(0);
-    await expect(page.locator('#tab-map-plans .map-side-plan-meta')).toHaveCount(0);
+    await expect(page.locator('#panel-title')).toHaveText('일정 목록(39)');
+    const sideChecklist = await page.evaluate(() => {
+      const pane = document.getElementById('tab-map-plans');
+      const kids = pane ? [...pane.children] : [];
+      return {
+        childCount: kids.length,
+        onlyListTag: kids.length === 1 && kids[0].tagName === 'UL' && kids[0].classList.contains('map-side-plans'),
+        extraChrome: pane ? pane.querySelectorAll('.map-side-sec-head, [data-side-reroll], [data-side-import], [data-side-stop], .map-side-plan-meta').length : -1,
+      };
+    });
+    expect(sideChecklist).toEqual({ childCount: 1, onlyListTag: true, extraChrome: 0 });
     await expect(page.locator('#tab-map-plans [data-side-plan]')).toHaveCount(39);
     await expect(page.locator('#tab-map-plans [data-side-plan]').first()).toHaveText('부울경 3일 여행 (BYOS 견본)');
     // 해외 나라(일본 · 프랑스) 3박 4일 가상 일정을 고르면 4일 · 7곳 · 3박 숙소로 전환되고 해외 지도 앱 링크는 구글 지도를 쓴다
@@ -116,12 +124,9 @@ test.describe('헤더 탭과 홈의 리스트 보기', () => {
     await expect(page.locator('.cg-bs-sheet')).toBeVisible();
     await page.locator('.cg-bs-sheet [data-stay-close]').click();
     await expect(page.locator('.cg-bs-sheet')).toHaveCount(0);
-    // 재뽑기 버튼으로 38개국 랜덤 3박 4일 일정을 오류 없이 다시 뽑고, 한국 기본 견본으로 돌아온다
-    await page.locator('#tab-map-plans [data-side-reroll]').click();
-    await expect(page.locator('#tab-map-plans [data-side-plan]')).toHaveCount(39);
-    await expect(page.locator('.tl-date-btn strong')).toHaveText(['1일차', '2일차', '3일차', '4일차']);
+    // 한국 기본 견본으로 돌아온다
     await page.locator('#tab-map-plans [data-side-plan="geoje-3day-demo"]').click();
-    await expect(page.locator('.cg-map-stop')).toHaveCount(5);
+    await expect(page.locator('.cg-map-stop')).toHaveCount(7);
     await expect(page.locator('#header-action-edit')).toBeVisible();
     await expect(page.locator('#header-action-edit')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#header-share-btn')).toBeVisible();
@@ -184,18 +189,18 @@ test.describe('헤더 탭과 홈의 리스트 보기', () => {
     await page.locator('#share-sheet-cancel').click();
     await expect(page.locator('#map-share-sheet')).toHaveCount(0);
 
-    // 5개 경유 지점이 지도 핀(.cg-map-stop)과 plans 2줄 세로 타임라인(.tl-wrap) · 범례에 표시된다
-    await expect(page.locator('.cg-map-stop')).toHaveCount(5);
+    // 7개 경유 지점이 지도 핀(.cg-map-stop)과 plans 2줄 세로 타임라인(.tl-wrap) · 범례에 표시된다
+    await expect(page.locator('.cg-map-stop')).toHaveCount(7);
     await expect(page.locator('#map-demo-legend [data-legend-day] span')).toHaveText(['1일차', '2일차', '3일차']);
     await expect(page.locator('.tl-date-btn strong')).toHaveText(['1일차', '2일차', '3일차']);
     await expect(page.locator('.tl-day-summary')).toHaveText([
       '양산 → 부산역 → 거제시청',
-      '거제시청 → 통영시장',
-      '통영시장 → 창원실내수영장',
+      '통영시장 → 통영 케이블카',
+      '창원실내수영장 → 진해루',
     ]);
-    // 세로 지역명 · 이동 요약 · 아이콘 전용 지도/편집 버튼 · 날짜 접기/펼치기 · 상단 헤더 편집 모드 토글 및 인라인 편집 확인
+    // 세로 지역명 · 이동 요약(일차 간 아침 이동 포함 6개) · 아이콘 전용 지도/편집 버튼 · 날짜 접기/펼치기 · 상단 헤더 편집 모드 토글 및 인라인 편집 확인
     expect(await page.locator('.tl-area-label').count()).toBeGreaterThan(0);
-    await expect(page.locator('.tl-move-row')).toHaveCount(4);
+    await expect(page.locator('.tl-move-row')).toHaveCount(6);
     await expect(page.locator('.tl-ico-btn svg.ico').first()).toBeVisible();
     await page.locator('[data-toggle-day="1"]').click();
     await expect(page.locator('[data-toggle-day="1"]')).toHaveAttribute('aria-expanded', 'false');
@@ -232,7 +237,7 @@ test.describe('헤더 탭과 홈의 리스트 보기', () => {
     await expect(page.locator('.cg-map-stop')).toHaveCount(0);
     await expect(page.locator('#header-action-edit')).toHaveAttribute('aria-pressed', 'false');
     await page.locator('#map-restore-demo-btn').click();
-    await expect(page.locator('.cg-map-stop')).toHaveCount(5);
+    await expect(page.locator('.cg-map-stop')).toHaveCount(7);
 
     // 상단 헤더 필터 패널에서 일차를 고르면 해당 일차 외 경로가 흐려지고 필터 점이 켜진다
     await expect(page.locator('#header-filter-btn')).toBeVisible();
@@ -240,16 +245,34 @@ test.describe('헤더 탭과 홈의 리스트 보기', () => {
     await page.locator('[data-hdr-day="2"]').click();
     await expect(page.locator('#header-filter-dot')).toBeVisible();
     await expect(page.locator('.tl-date-row')).toHaveCount(1);
-    await expect(page.locator('.cg-map-stop.cg-map-dim')).toHaveCount(3);
+    await expect(page.locator('.cg-map-stop.cg-map-dim')).toHaveCount(5);
     await page.locator('[data-hdr-day="0"]').click();
     await expect(page.locator('#header-filter-dot')).toBeHidden();
     await page.locator('#header-filter-btn').click();
 
-    // 표준 리모컨 순서: 잠금 · 크게보기 · hr · 초기화 · 레이어 · 설정 · hr · 재생 (확대·축소 버튼 없음)
+    // 표준 리모컨 순서: 잠금 · 크게보기 · hr · 초기화 · 내 위치 · 레이어 · 설정 · hr · 재생 (확대·축소 버튼 없음)
     const ctlIds = await page.locator('.cg-map-controls > button.cg-map-ctl').evaluateAll(els => els.map(e => e.id));
-    expect(ctlIds).toEqual(['map-btn-lock', 'map-btn-full', 'map-btn-reset', 'map-btn-layer', 'map-btn-settings', 'map-btn-play']);
-    await expect(page.locator('.cg-map-ctl svg.ico')).toHaveCount(6);
+    expect(ctlIds).toEqual(['map-btn-lock', 'map-btn-full', 'map-btn-reset', 'map-btn-locate', 'map-btn-layer', 'map-btn-settings', 'map-btn-play']);
+    await expect(page.locator('.cg-map-ctl svg.ico')).toHaveCount(7);
     await expect(page.locator('#map-btn-lock')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#map-btn-locate')).toHaveAttribute('aria-pressed', 'false');
+
+    // 내 위치 버튼: GPS 현재 위치를 파란 점(.cg-map-myloc)으로 표시 · 이동하고 다시 누르면 끄기
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'geolocation', {
+        configurable: true,
+        value: {
+          getCurrentPosition: (ok) => ok({ coords: { latitude: 35.15, longitude: 129.0, accuracy: 25 } }),
+        },
+      });
+    });
+    await page.locator('#map-btn-locate').click();
+    await expect(page.locator('#map-btn-locate')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#map-demo-svg .cg-map-myloc')).toHaveCount(1);
+    await page.locator('#map-btn-locate').click();
+    await expect(page.locator('#map-btn-locate')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#map-demo-svg .cg-map-myloc')).toHaveCount(0);
+    await page.locator('#map-btn-reset').click();
 
     // 지도 타이틀바: 기본 켜기, 앞/뒤로 가기 버튼으로 일정 이동, 상단 설정에서 켜고 끔
     await expect(page.locator('#map-titlebar')).toBeVisible();
@@ -448,6 +471,353 @@ test.describe('헤더 탭과 홈의 리스트 보기', () => {
     await page.goto('/index.html#/opensource.html');
     await expect(page.locator('article')).toContainText('통계청 SGIS');
     await expect(page.locator('article')).toContainText('OpenStreetMap');
+  });
+
+  test('일정 교통편 선택 말풍선: 수단 4종 → 시간순 방향 확장 → 연계 전환 · 차편 배지 · 새로고침 유지 · 서랍 헤더', async ({ page }) => {
+    await page.setViewportSize({ width: 1400, height: 900 });
+    await page.goto('/index.html#/map.html');
+    await expect(page.locator('.cg-map-stop')).toHaveCount(7);
+    await expect(page.locator('.tl-entry-row')).toHaveCount(7);
+
+    // 1. 일반 일정(부산역) 클릭 → 아랫쪽 말풍선 열림 + 4개 수단 아이콘(자차 · 대중교통 · KTX/기차 · 비행기)
+    await page.locator('[data-select-stop="busan-station"]').first().click();
+    const pop = page.locator('#map-transport-popover');
+    await expect(pop).toBeVisible();
+    await expect(pop.locator('[data-tr-mode]')).toHaveCount(4);
+    await expect(pop.locator('[data-tr-mode="car"] svg.ico')).toBeVisible();
+    await expect(pop.locator('[data-tr-mode="bus"] svg.ico')).toBeVisible();
+    await expect(pop.locator('[data-tr-mode="train"] svg.ico')).toBeVisible();
+    await expect(pop.locator('[data-tr-mode="plane"] svg.ico')).toBeVisible();
+    await expect(pop.locator('#tr-pop-dir-expand')).not.toHaveClass(/is-open/);
+    await expect(pop.locator('#tr-pop-res-expand')).not.toHaveClass(/is-open/);
+
+    // 2. 수단(대중교통) 선택 → 말풍선 확장(2단계) + 시간순 「양산 → 부산역」(부산역으로...) · 「부산역 → 거제시청」(부산역에서...) 노출
+    await pop.locator('[data-tr-mode="bus"]').click();
+    await expect(pop.locator('#tr-pop-dir-expand')).toHaveClass(/is-open/);
+    const dirOrder = await pop.locator('[data-tr-dir]').evaluateAll((els) => els.map((e) => e.getAttribute('data-tr-dir')));
+    expect(dirOrder).toEqual(['to', 'from']);
+    await expect(pop.locator('[data-tr-dir="to"] strong')).toHaveText('양산 → 부산역');
+    await expect(pop.locator('[data-tr-dir="to"] span')).toHaveText('부산역으로...');
+    await expect(pop.locator('[data-tr-dir="from"] strong')).toHaveText('부산역 → 거제시청');
+    await expect(pop.locator('[data-tr-dir="from"] span')).toHaveText('부산역에서...');
+    await expect(pop.locator('[data-tr-dir="to"]')).toBeEnabled();
+    await expect(pop.locator('[data-tr-dir="from"]')).toBeEnabled();
+
+    // 3. 방향(부산역 → 거제시청) 선택 → 추천 경로 · 연계 대중교통(지하철/버스)/택시 전환 · 경로 표시 수단 입력 · 저장
+    await pop.locator('[data-tr-dir="from"]').click();
+    await expect(pop.locator('#tr-pop-res-expand')).toHaveClass(/is-open/);
+    await expect.poll(() => pop.locator('[data-tr-opt]').count()).toBeGreaterThan(0);
+    const detailPanel = pop.locator('#tr-pop-selected-detail');
+    await expect(detailPanel).toBeVisible();
+    await expect(detailPanel.locator('.cg-tr-stop-row')).toHaveCount(2);
+    await expect(detailPanel.locator('.cg-tr-pin-link').first()).toHaveAttribute('href', /http/);
+    await expect(detailPanel.locator('.cg-tr-kv')).toContainText('배차 · 횟수');
+
+    // 승차지/도착지 연계 대중교통 추천 및 택시 전환 확인
+    const accessBox = detailPanel.locator('.cg-tr-access-box');
+    await expect(accessBox.first()).toBeVisible();
+    const taxiBtn = accessBox.first().locator('[data-tr-access-mode="taxi"]');
+    await expect(taxiBtn).toBeVisible();
+    await taxiBtn.click();
+    await expect(taxiBtn).toHaveClass(/is-on/);
+    await expect(taxiBtn).toHaveAttribute('aria-checked', 'true');
+
+    // 경로 표시 수단(버스 번호 등) 입력 후 저장
+    const vehicleInput = detailPanel.locator('[data-tr-vehicle-input]');
+    await expect(vehicleInput).toBeVisible();
+    await vehicleInput.fill('시외 2000번');
+    await expect(pop.locator('#tr-pop-save')).toBeEnabled();
+    await pop.locator('#tr-pop-save').click();
+    await expect(pop).toHaveCount(0);
+
+    // 각 이동 구간별 다른 경로 색상 + 경로 위 수단 배지(시외 2000번) 표시 확인
+    const legStrokes = await page.locator('.cg-map-seg').evaluateAll((els) => els.map((e) => e.style.stroke || getComputedStyle(e).stroke).filter(Boolean));
+    expect(new Set(legStrokes).size).toBeGreaterThanOrEqual(2);
+    await expect(page.locator('.cg-map-route-badge', { hasText: '시외 2000번' }).first()).toBeVisible();
+
+    // 저장된 교통편이 부산역 → 거제시청 이동 줄에 반영되고, 새로고침 후에도 JSON으로 유지된다
+    const moveRow = page.locator('.tl-move-row[data-move-to="geoje-city-hall"]');
+    await expect(moveRow).toHaveClass(/is-saved/);
+    await expect(moveRow.locator('.tl-move-ico svg.ico')).toBeVisible();
+    await expect(moveRow.locator('.tl-move-more')).toHaveText('상세 ▸');
+
+    await page.reload();
+    await expect(page.locator('.cg-map-stop')).toHaveCount(7);
+    await expect(page.locator('.tl-move-row[data-move-to="geoje-city-hall"]')).toHaveClass(/is-saved/);
+    await expect(page.locator('.tl-move-row[data-move-to="geoje-city-hall"] .tl-move-dist')).toHaveText(/^\d{2}:\d{2}$/);
+    await expect(page.locator('.cg-map-route-badge', { hasText: '시외 2000번' }).first()).toBeVisible();
+
+    // 이동 줄 기본 클릭은 해당 이동을 선택(지도 이동 집중 모드 · 자동 확대)만 하고 상세 서랍은 열지 않으며,
+    // 오른쪽 「상세 ▸」 버튼(또는 집중 배지 「상세」) 클릭 시 교통편 상세 서랍이 열린다
+    const viewBoxFull = await page.locator('#map-demo-svg').getAttribute('viewBox');
+    const geojeRow = page.locator('.tl-move-row[data-move-to="geoje-city-hall"]');
+    await geojeRow.locator('[data-select-move="geoje-city-hall"]').click();
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-focus-move', '1');
+    await expect(geojeRow).toHaveClass(/is-focused/);
+    expect(await page.locator('#map-demo-svg').getAttribute('viewBox')).not.toBe(viewBoxFull);
+    const moveSheet = page.locator('#map-move-detail-sheet');
+    await expect(moveSheet).toHaveCount(0);
+    // 전체 경로 보기로 돌아간 뒤, 「상세 ▸」 버튼으로 상세 서랍을 열고 서랍 내 지도정렬 버튼 동작도 검증한다
+    await page.locator('#map-focus-exit').click();
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-focus-move', '0');
+    await geojeRow.locator('[data-open-move-detail="geoje-city-hall"]').click();
+    await expect(moveSheet).toBeVisible();
+    await expect(moveSheet.locator('.cg-tr-sheet-route')).toHaveText('부산역 - 거제시청');
+    await expect(moveSheet.locator('.cg-tr-sheet-dur')).toHaveText(/^\d{2}:\d{2}$/);
+
+    // 구간별 이동 목록(교통수단 · 도착지 · 시간 <---> 외부 지도 앱 아이콘) 확인
+    const stepRows = moveSheet.locator('.cg-tr-step-row');
+    expect(await stepRows.count()).toBeGreaterThanOrEqual(2);
+    await expect(stepRows.first().locator('.cg-tr-step-mode')).toContainText('택시');
+    await expect(stepRows.first().locator('.cg-tr-step-map')).toHaveAttribute('href', /http/);
+
+    // 하단 접이식(연계 전환 · 시간표 · 차편)은 기본 접힘이고, 펼치면 정류장 · 배차 · 택시 전환 제어 노출
+    const extraDetails = moveSheet.locator('.cg-tr-extra-details');
+    await expect(extraDetails).toBeVisible();
+    await expect(extraDetails).not.toHaveAttribute('open', '');
+    await extraDetails.locator('summary').first().click();
+    await expect(extraDetails).toHaveAttribute('open', '');
+    await expect(moveSheet.locator('.cg-tr-stop-row')).toHaveCount(2);
+    await expect(moveSheet.locator('.cg-tr-kv')).toContainText('배차 · 횟수');
+
+    // 헤더 양쪽 정렬: 왼쪽 `{start} - {end} hh:mm`, 오른쪽 `[지도정렬 아이콘][닫기 아이콘]` 테두리 없는 원형
+    const headLayout = await moveSheet.evaluate((el) => {
+      const focusBtn = el.querySelector('.cg-bs-head [data-move-focus]');
+      const closeBtn = el.querySelector('.cg-bs-head [data-move-close]');
+      const title = el.querySelector('.cg-bs-head .cg-tr-sheet-title');
+      if (!focusBtn || !closeBtn || !title) return null;
+      const fr = focusBtn.getBoundingClientRect();
+      const tr = title.getBoundingClientRect();
+      const cr = closeBtn.getBoundingClientRect();
+      const fcs = getComputedStyle(focusBtn);
+      const ccs = getComputedStyle(closeBtn);
+      return {
+        focusRightOfTitle: fr.left >= tr.right - 4,
+        closeRightOfFocus: cr.left >= fr.right - 4,
+        focusBorderZero: fcs.borderTopWidth === '0px',
+        closeBorderZero: ccs.borderTopWidth === '0px',
+        focusRound: parseFloat(fcs.borderTopLeftRadius) >= 16 || fcs.borderTopLeftRadius.includes('50%'),
+        closeRound: parseFloat(ccs.borderTopLeftRadius) >= 16 || ccs.borderTopLeftRadius.includes('50%')
+      };
+    });
+    expect(headLayout).toEqual({
+      focusRightOfTitle: true,
+      closeRightOfFocus: true,
+      focusBorderZero: true,
+      closeBorderZero: true,
+      focusRound: true,
+      closeRound: true
+    });
+
+    // 우측 지도정렬 버튼 클릭 시 서랍이 닫히고 해당 이동을 중심으로 지도가 집중·확대된 상태를 유지한다
+    await moveSheet.locator('.cg-bs-head [data-move-focus]').click();
+    await expect(moveSheet).toHaveCount(0);
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-focus-move', '1');
+    const viewBoxAfter = await page.locator('#map-demo-svg').getAttribute('viewBox');
+    expect(viewBoxAfter).not.toBe(viewBoxFull);
+
+    // 다시 열어서 「교통편 다시 고르기」를 누르면 상세 서랍이 닫히고 말풍선이 다시 열린다
+    await page.locator('.tl-move-row[data-move-to="geoje-city-hall"] [data-open-move-detail="geoje-city-hall"]').click();
+    await expect(moveSheet).toBeVisible();
+    await moveSheet.locator('[data-move-change]').click();
+    await expect(moveSheet).toHaveCount(0);
+    await expect(pop).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(pop).toHaveCount(0);
+
+    // 4. 첫 일정(양산)은 「양산으로...」가 비활성화되고 취소로 닫힌다
+    await page.locator('[data-select-stop="yangsan"]').first().click();
+    await expect(pop).toBeVisible();
+    await pop.locator('[data-tr-mode="train"]').click();
+    await expect(pop.locator('[data-tr-dir="to"]')).toBeDisabled();
+    await expect(pop.locator('[data-tr-dir="from"]')).toBeEnabled();
+    await pop.locator('[data-tr-dir="from"]').click();
+    await expect.poll(() => pop.locator('[data-tr-opt]').count()).toBeGreaterThan(0);
+    await pop.locator('#tr-pop-cancel').click();
+    await expect(pop).toHaveCount(0);
+
+    // 5. 아래쪽 공간이 부족할 때는 자동으로 스케줄 위쪽(.is-above)에 노출된다
+    await page.setViewportSize({ width: 1400, height: 520 });
+    const lastStopBtn = page.locator('[data-select-stop="changwon-pool"]').first();
+    await lastStopBtn.scrollIntoViewIfNeeded();
+    // 뷰포트 하단 근처로 위치하도록 스크롤 조정 후 클릭
+    await page.evaluate(() => {
+      const main = document.querySelector('.cg-main') || document.scrollingElement;
+      const el = document.querySelector('[data-select-stop="changwon-pool"]');
+      if (main && el) {
+        const r = el.getBoundingClientRect();
+        main.scrollTop += r.bottom - (window.innerHeight - 28);
+      }
+    });
+    await lastStopBtn.click();
+    await expect(pop).toBeVisible();
+    await expect(pop).toHaveClass(/is-above/);
+    await page.keyboard.press('Escape');
+    await expect(pop).toHaveCount(0);
+
+    // 6. 숙소(거제시청)는 읽기 모드에서 숙소 서랍을 유지하고, 편집 모드에서는 교통편 말풍선이 열린다
+    await page.setViewportSize({ width: 1400, height: 900 });
+    await page.locator('[data-select-stop="geoje-city-hall"]').first().click();
+    await expect(page.locator('.cg-bs-sheet')).toBeVisible();
+    await expect(pop).toHaveCount(0);
+    await page.locator('.cg-bs-sheet [data-stay-close]').click();
+
+    await page.locator('#header-action-edit').click();
+    await page.locator('[data-select-stop="geoje-city-hall"]').first().click();
+    await expect(pop).toBeVisible();
+    await expect(page.locator('.cg-bs-sheet')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(pop).toHaveCount(0);
+  });
+
+  test('이동 집중 모드 · 실시간/시뮬레이션 교통편 출력 강화: 출발~도착 집중 · 버스 점선/실선 · 지하철 노선도 음영/도로 숨김 · 걷기 무확장 · 남은 정거장/시간 HUD · watchPosition 연속 추적 · 겹침 0건', async ({ page }) => {
+    await page.setViewportSize({ width: 1400, height: 900 });
+    await page.addInitScript(() => {
+      window.__gpsWatchers = new Map();
+      let wid = 1;
+      window.__mockGps = { lat: 35.2912, lng: 129.0195, accuracy: 15 }; // 부산2호선 탑승 초반(호포 부근)
+      window.__emitGps = (lat, lng) => {
+        window.__mockGps = { lat, lng, accuracy: 15 };
+        for (const cb of window.__gpsWatchers.values()) {
+          cb({ coords: { latitude: lat, longitude: lng, accuracy: 15 }, timestamp: Date.now() });
+        }
+      };
+      Object.defineProperty(navigator, 'geolocation', {
+        configurable: true,
+        value: {
+          getCurrentPosition: (ok) => {
+            const g = window.__mockGps;
+            ok({ coords: { latitude: g.lat, longitude: g.lng, accuracy: g.accuracy }, timestamp: Date.now() });
+          },
+          watchPosition: (ok) => {
+            const id = wid++;
+            window.__gpsWatchers.set(id, ok);
+            const g = window.__mockGps;
+            setTimeout(() => ok({ coords: { latitude: g.lat, longitude: g.lng, accuracy: g.accuracy }, timestamp: Date.now() }), 15);
+            return id;
+          },
+          clearWatch: (id) => {
+            window.__gpsWatchers.delete(id);
+          },
+        },
+      });
+    });
+
+    const countLabelCollisions = () => page.evaluate(() => {
+      const svg = document.querySelector('#map-demo-svg');
+      if (!svg) return -1;
+      const boxOf = (el) => {
+        const r = el.getBoundingClientRect();
+        return { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom, w: r.width, h: r.height };
+      };
+      const overlap = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+      const items = [
+        ...[...svg.querySelectorAll('.cg-map-stop-label')].map((el) => boxOf(el)),
+        ...[...svg.querySelectorAll('.cg-map-xfer-label')].map((el) => boxOf(el)),
+        ...[...svg.querySelectorAll('.cg-map-route-badge')].map((el) => boxOf(el)),
+        ...[...svg.querySelectorAll('.cg-map-live-hud rect')].map((el) => boxOf(el)),
+      ].filter((b) => b.w > 0 && b.h > 0);
+      let hits = 0;
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          if (overlap(items[i], items[j]) > 6) hits++;
+        }
+      }
+      return hits;
+    });
+
+    await page.goto('/index.html#/map.html');
+    await expect(page.locator('.cg-map-stop')).toHaveCount(7);
+
+    // 1. 양산 → 부산역(도시철도 부산2호선→부산1호선 + 시내버스 연계)을 고르는 동안 이동 집중 모드 자동 진입 · 확대
+    await page.locator('[data-select-stop="busan-station"]').first().click();
+    const pop = page.locator('#map-transport-popover');
+    await pop.locator('[data-tr-mode="bus"]').click();
+    await pop.locator('[data-tr-dir="to"]').click();
+    await expect.poll(() => pop.locator('[data-tr-opt]').count()).toBeGreaterThan(0);
+
+    // 편집 중에도 해당 이동만 시작(출발)~끝(도착)으로 집중 표시되고, 타이틀바 · 구간 범례 · 시뮬레이션 바가 전환된다
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-focus-move', '1');
+    await expect(page.locator('#map-focus-pill')).toBeVisible();
+    await expect(page.locator('#map-focus-label')).toHaveText('양산 → 부산역');
+    await expect(page.locator('#map-demo-legend')).toHaveAttribute('data-legend-mode', 'steps');
+    await expect(page.locator('#map-sim-bar')).toBeVisible();
+    await expect(page.locator('.cg-map-stop')).toHaveCount(2);
+    await expect(page.locator('.cg-map-stop[data-pin-role="start"]')).toContainText('출발');
+    await expect(page.locator('.cg-map-stop[data-pin-role="end"]')).toContainText('도착');
+
+    await pop.locator('#tr-pop-save').click();
+    await expect(pop).toHaveCount(0);
+
+    // 정적 집중 보기: 각 세부 구간 다른 색 + 미탑승 상태라 시내버스 전체 노선·지하철 노선도 꺼짐 + 레이블 겹침 0건
+    const stepColors = await page.locator('#map-demo-svg .cg-map-seg').evaluateAll((els) => els.map((e) => e.style.stroke).filter(Boolean));
+    expect(new Set(stepColors).size).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('#map-demo-svg .cg-map-bus-full')).toHaveCount(0);
+    await expect(page.locator('#map-demo-svg .cg-map-subway-dim')).toHaveCount(0);
+    expect(await countLabelCollisions()).toBe(0);
+
+    // 2. 구간 범례에서 시내버스 클릭(탑승 구간) 시 자동 확대(>= 80px) + 전체 버스 노선 + 실제 정류장 마커 + 버스 HUD + 도로 유지 + 겹침 0건
+    const busStepBtn = page.locator('[data-legend-step]', { hasText: /시내버스|버스/ }).first();
+    await busStepBtn.click();
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-live-mode', 'bus');
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-roads-hidden', '0');
+    await expect(page.locator('#map-demo-svg .cg-map-bus-full')).toHaveCount(1);
+    const busSpanPx = await page.locator('#map-demo-svg .cg-map-bus-full').evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return Math.hypot(r.width, r.height);
+    });
+    expect(busSpanPx).toBeGreaterThanOrEqual(80);
+    expect(await page.locator('#map-demo-svg .cg-map-bus-stop').count()).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('#map-demo-svg .cg-map-live-hud[data-live-kind="bus"]')).toContainText('정거장');
+    expect(await countLabelCollisions()).toBe(0);
+
+    // 3. 구간 범례에서 부산2호선 클릭(탑승 구간) 시 도로·시군구 경계 숨김 + tracks.json 전체 부산 노선도 음영/역 점/호선 배지 + 겹침 0건
+    const subStepBtn = page.locator('[data-legend-step]', { hasText: '부산2호선' }).first();
+    await subStepBtn.click();
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-live-mode', 'subway');
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-roads-hidden', '1');
+    await expect(page.locator('#map-demo-svg .cg-map-layer-roads path')).toHaveCount(0);
+    await expect(page.locator('#map-demo-svg .cg-map-edge-sub')).toHaveCount(0);
+    await expect.poll(() => page.locator('#map-demo-svg .cg-map-subway-dim').count()).toBeGreaterThanOrEqual(4);
+    await expect.poll(() => page.locator('#map-demo-svg .cg-map-subway-dim-stop').count()).toBeGreaterThan(10);
+    await expect(page.locator('#map-demo-svg .cg-map-subway-line')).toHaveCount(1);
+    const liveHud = page.locator('#map-demo-svg .cg-map-live-hud[data-live-kind="subway"]');
+    await expect(liveHud).toBeVisible();
+    await expect(liveHud).toContainText('정거장');
+    await expect(liveHud).toContainText(/\d{2}:\d{2}/);
+    expect(await countLabelCollisions()).toBe(0);
+
+    // 4. 실시간 GPS watchPosition 연속 추적: 탑승 초반 → 후반(남은 정거장 감소) → 하차(지하철 노선도 꺼지고 도로 복원)
+    await page.locator('#map-btn-reset').click();
+    await page.locator('[data-select-move="busan-station"]').first().click();
+    await page.locator('#map-btn-locate').click();
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-live-mode', 'subway');
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-roads-hidden', '1');
+    const earlyHudText = await page.locator('#map-demo-svg .cg-map-live-hud text').textContent();
+    await page.evaluate(() => window.__emitGps(35.1630, 129.0550)); // 서면 부근으로 실시간 이동
+    await expect.poll(() => page.locator('#map-demo-svg .cg-map-live-hud text').textContent()).not.toBe(earlyHudText);
+    // 부산역 하차 완료 → 걷기 구간 전환: 지하철 노선도 즉시 꺼지고 도로 복원, 걷기 확장 없음
+    await page.evaluate(() => window.__emitGps(35.1151, 129.0414));
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-live-mode', 'walk');
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-roads-hidden', '0');
+    await expect(page.locator('#map-demo-svg .cg-map-subway-dim')).toHaveCount(0);
+    await expect(page.locator('#map-demo-svg .cg-map-live-hud')).toHaveCount(0);
+    await page.locator('#map-btn-locate').click(); // 추적 종료
+
+    // 5. 집중 모드 시뮬레이션(재생) 동작 확인
+    await page.locator('#map-btn-play').click();
+    await expect(page.locator('#map-btn-play')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#map-demo-svg .cg-map-mover')).toBeVisible();
+    await page.locator('#map-btn-play').click();
+    await expect(page.locator('#map-btn-play')).toHaveAttribute('aria-pressed', 'false');
+
+    // 6. 「전체 경로 보기 ×」 클릭 시 집중 모드 해제 및 5개 전체 일정 복귀
+    await page.locator('#map-focus-exit').click();
+    await expect(page.locator('#map-focus-pill')).toBeHidden();
+    await expect(page.locator('#map-sim-bar')).toBeHidden();
+    await expect(page.locator('#map-demo-svg')).toHaveAttribute('data-focus-move', '0');
+    await expect(page.locator('#map-demo-legend')).toHaveAttribute('data-legend-mode', 'days');
+    await expect(page.locator('.cg-map-stop')).toHaveCount(7);
   });
 
   test('리스트: 필터를 따르고, 설정에서 표/카드와 정렬을 바꾸면 기억한다', async ({ page }) => {

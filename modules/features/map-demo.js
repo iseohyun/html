@@ -22,8 +22,8 @@ window.SiteModules.MapDemo = (function () {
   //   3일차: 통영시장 → 창원실내수영장
   const ROUTE_DAYS = [
     { day: 1, title: "1일차", color: "#1e88e5", summary: "양산 → 부산역 → 거제시청", legs: [0, 1], stops: [0, 1, 2] },
-    { day: 2, title: "2일차", color: "#00897b", summary: "거제시청 → 통영시장", legs: [2], stops: [2, 3] },
-    { day: 3, title: "3일차", color: "#fb8c00", summary: "통영시장 → 창원실내수영장", legs: [3], stops: [3, 4] }
+    { day: 2, title: "2일차", color: "#00897b", summary: "통영시장 → 통영 케이블카", legs: [2, 3], stops: [3, 4] },
+    { day: 3, title: "3일차", color: "#fb8c00", summary: "창원실내수영장 → 진해루", legs: [4, 5], stops: [5, 6] }
   ];
 
   const ROUTE_STOPS = [
@@ -97,27 +97,52 @@ window.SiteModules.MapDemo = (function () {
       time: "2일차 11:00",
       lat: 34.8442,
       lng: 128.4254,
-      note: "2일차 도착 · 3일차 출발지. 거제에서 통영 중앙전통시장으로 이동합니다."
+      note: "2일차 오전. 거제 숙소에서 출발해 통영 중앙전통시장에 도착합니다."
+    },
+    {
+      id: "tongyeong-cablecar",
+      order: 5,
+      day: 2,
+      name: "통영 케이블카",
+      region: "경남 통영시",
+      time: "2일차 14:30",
+      lat: 34.8253,
+      lng: 128.4264,
+      note: "2일차 오후. 미륵산 한려수도 조망 케이블카로 이동합니다."
     },
     {
       id: "changwon-pool",
-      order: 5,
+      order: 6,
       day: 3,
       name: "창원실내수영장",
       region: "경남 창원시",
       time: "3일차 10:30",
       lat: 35.2323,
       lng: 128.6634,
-      note: "3일차 도착. 통영에서 창원실내수영장으로 이동해 일정을 마무리합니다."
+      note: "3일차 오전. 통영에서 창원실내수영장으로 이동합니다."
+    },
+    {
+      id: "jinhaeru",
+      order: 7,
+      day: 3,
+      name: "진해루",
+      region: "경남 창원시 진해구",
+      time: "3일차 14:00",
+      lat: 35.1462,
+      lng: 128.6908,
+      note: "3일차 오후. 진해만 해변공원 진해루에서 부울경 일정을 마무리합니다."
     }
   ];
 
   const DEFAULT_ROUTE_DAYS = JSON.parse(JSON.stringify(ROUTE_DAYS));
   const DEFAULT_ROUTE_STOPS = JSON.parse(JSON.stringify(ROUTE_STOPS));
   const DAY_COLORS = ["#1e88e5", "#00897b", "#fb8c00", "#8e24aa", "#e53935", "#3949ab", "#00acc1"];
+  const LEG_COLORS = ["#1e88e5", "#00897b", "#fb8c00", "#8e24aa", "#e53935", "#3949ab", "#00acc1", "#7cb342", "#d81b60", "#6d4c41"];
+  const LOCAL_PLANS_KEY = "iseohyun_byos_plans_v1";
+  const ACTIVE_PLAN_KEY = "iseohyun_byos_active_plan_id";
 
   const MIN_ZOOM = 0.06;
-  const MAX_ZOOM = 24;
+  const MAX_ZOOM = 180;
   // 표준(rules/map.md): 위도 1°당 화면 260px 미만으로 축소(전국·주변국 조망 수준)되면 도로를 표시·요청하지 않는다
   const ROAD_MIN_PX_PER_DEG = 260;
   const ROAD_RETRY_MS = 30000;
@@ -1025,10 +1050,13 @@ window.SiteModules.MapDemo = (function () {
     return out.reverse();
   }
 
-  function findRoadPathSync(a, b) {
+  function findRoadPathSync(a, b, opts) {
+    const minRouteM = opts && typeof opts.minRouteM === "number" ? opts.minRouteM : MIN_ROUTE_M;
+    const maxSnapLimit = opts && typeof opts.maxSnapM === "number" ? opts.maxSnapM : MAX_SNAP_M;
+    const maxDetour = opts && typeof opts.maxDetour === "number" ? opts.maxDetour : MAX_DETOUR;
     const direct = meters(a.lat, a.lng, b.lat, b.lng);
-    if (direct < MIN_ROUTE_M || !roadGraph.x.length) return null;
-    const maxSnap = Math.min(MAX_SNAP_M, direct * 0.4);
+    if (direct < minRouteM || !roadGraph.x.length) return null;
+    const maxSnap = Math.min(maxSnapLimit, Math.max(400, direct * 0.65));
     const na = nearestNodes(a, maxSnap);
     const nb = nearestNodes(b, maxSnap);
     if (!na.length || !nb.length) return null;
@@ -1039,7 +1067,7 @@ window.SiteModules.MapDemo = (function () {
         if (cp[x.id] === cp[y.id] && (!best || x.d + y.d < best.d)) best = { s: x.id, t: y.id, d: x.d + y.d };
       }
     }
-    if (!best || best.d >= direct) return null;
+    if (!best || (direct >= 500 && best.d >= direct * 1.15)) return null;
     const ids = best.s === best.t ? [] : astar(best.s, best.t);
     if (!ids) return null;
     const pts = [{ lat: a.lat, lng: a.lng }];
@@ -1060,7 +1088,7 @@ window.SiteModules.MapDemo = (function () {
       len += roadGraph.elen[id];
     }
     pts.push({ lat: b.lat, lng: b.lng });
-    if (len > direct * MAX_DETOUR + 2000) return null;
+    if (len > direct * maxDetour + 2000) return null;
     return pts;
   }
 
@@ -1121,9 +1149,9 @@ window.SiteModules.MapDemo = (function () {
     return leafletPromise;
   }
 
-  function icon(name) {
+  function icon(name, extraClass = "") {
     const Icons = window.SiteModules && window.SiteModules.Icons;
-    return Icons && Icons.html ? Icons.html(name) : "";
+    return Icons && Icons.html ? Icons.html(name, extraClass) : "";
   }
 
   function mount(container) {
@@ -1173,7 +1201,12 @@ window.SiteModules.MapDemo = (function () {
       progress: 0, // 0 ~ ROUTE_STOPS.length - 1
       openSettings: false,
       hasRealGeo: false,
-      hasRoads: false
+      hasRoads: false,
+      myLoc: null,      // { lat, lng, accuracy }
+      locating: false,
+      followMyLoc: false,
+      focusedMove: null, // { legIdx, fromId, toId, draftMove?: Move | null } | null
+      focusedStepIdx: -1
     };
 
     // 이전 방문에서 BYOS JSON을 불러왔더라도 기본 예시 상태로 깨끗하게 복원
@@ -1227,9 +1260,18 @@ window.SiteModules.MapDemo = (function () {
     let lastTs = 0;
     let lockToastTimer = null;
     let roadFetchTimer = null;
+    let myLocWatchId = null;
+    let simCameraTarget = null; // { zoom, panX, panY } | null
+    let lastSimStepIdx = -1;
+    let isScrubbingSim = false;
+    let endScrubHandler = null;
+    let lastLeafletRouteKey = "";
     let leafletMap = null;
+    let leafletTileLayer = null;
     let leafletMarkers = new Map();
     let leafletRouteLayer = null;
+    let leafletSimLayer = null;
+    let leafletMyLocLayer = null;
 
     container.innerHTML = `
       <div class="map-demo-layout" id="map-demo-layout" data-layout="vertical" data-vorder="${state.verticalOrder}" data-side="${state.splitSide}">
@@ -1248,6 +1290,7 @@ window.SiteModules.MapDemo = (function () {
               <button type="button" class="cg-map-ctl" id="map-btn-full" title="크게보기" aria-label="크게보기" aria-pressed="false">${icon("maximize")}</button>
               <hr class="cg-map-ctl-sep">
               <button type="button" class="cg-map-ctl" id="map-btn-reset" title="초기화" aria-label="초기화">${icon("rotate-ccw")}</button>
+              <button type="button" class="cg-map-ctl" id="map-btn-locate" title="내 위치 보기" aria-label="내 위치 보기" aria-pressed="false">${icon("locate")}</button>
               <button type="button" class="cg-map-ctl" id="map-btn-layer" title="위성지도 보기" aria-label="위성지도 보기" aria-pressed="false">${icon("layers")}</button>
               <button type="button" class="cg-map-ctl" id="map-btn-settings" title="지도 설정" aria-label="지도 설정" aria-expanded="false">${icon("gear")}</button>
               <hr class="cg-map-ctl-sep">
@@ -1264,6 +1307,21 @@ window.SiteModules.MapDemo = (function () {
               <label class="cg-map-pop-chk"><input type="checkbox" id="map-chk-legend" ${state.showLegend ? "checked" : ""}> 범례 표시</label>
             </div>
 
+            <div class="cg-map-focus-pill" id="map-focus-pill" hidden>
+              <span class="cg-map-focus-label" id="map-focus-label"></span>
+              <button type="button" class="cg-map-focus-detail" id="map-focus-detail" title="교통편 상세 서랍 열기" aria-label="교통편 상세 서랍 열기">상세</button>
+              <button type="button" class="cg-map-focus-exit" id="map-focus-exit" title="전체 경로 보기" aria-label="전체 경로 보기">전체 경로 보기 ×</button>
+            </div>
+            <div class="cg-map-sim-bar" id="map-sim-bar" hidden>
+              <div class="cg-map-sim-top">
+                <button type="button" class="cg-map-sim-btn" id="map-sim-prev" title="이전 구간 · 환승" aria-label="이전 구간 · 환승">${icon("chevron-left", "ico-sm")}</button>
+                <button type="button" class="cg-map-sim-btn" id="map-sim-play" title="재생/일시정지" aria-label="재생/일시정지" data-icon-state="play">${icon("play", "ico-sm")}</button>
+                <button type="button" class="cg-map-sim-btn" id="map-sim-next" title="다음 구간 · 환승" aria-label="다음 구간 · 환승">${icon("chevron-right", "ico-sm")}</button>
+                <span class="cg-map-sim-status" id="map-sim-status"></span>
+              </div>
+              <div class="cg-map-sim-track" id="map-sim-track"></div>
+              <input type="range" class="cg-map-sim-range" id="map-sim-range" min="0" max="1000" value="0" aria-label="이동 시뮬레이션 진행률">
+            </div>
             <div class="cg-map-tip" id="map-demo-tip" hidden></div>
             <div class="cg-map-toast-slot" id="map-lock-toast" hidden>
               <div class="cg-map-toast" role="status">
@@ -1319,6 +1377,17 @@ window.SiteModules.MapDemo = (function () {
     const tbMainEl = container.querySelector("#map-tb-main");
     const svg = container.querySelector("#map-demo-svg");
     const apiEl = container.querySelector("#map-demo-api");
+    const focusPillEl = container.querySelector("#map-focus-pill");
+    const focusLabelEl = container.querySelector("#map-focus-label");
+    const focusDetailBtn = container.querySelector("#map-focus-detail");
+    const focusExitBtn = container.querySelector("#map-focus-exit");
+    const simBarEl = container.querySelector("#map-sim-bar");
+    const simPrevBtn = container.querySelector("#map-sim-prev");
+    const simPlayBtn = container.querySelector("#map-sim-play");
+    const simNextBtn = container.querySelector("#map-sim-next");
+    const simStatusEl = container.querySelector("#map-sim-status");
+    const simTrackEl = container.querySelector("#map-sim-track");
+    const simRangeEl = container.querySelector("#map-sim-range");
     const tipEl = container.querySelector("#map-demo-tip");
     const legendEl = container.querySelector("#map-demo-legend");
     const lockToastEl = container.querySelector("#map-lock-toast");
@@ -1334,6 +1403,7 @@ window.SiteModules.MapDemo = (function () {
     const dangerZoneEl = container.querySelector("#map-danger-zone");
     const lockBtn = container.querySelector("#map-btn-lock");
     const fullBtn = container.querySelector("#map-btn-full");
+    const locateBtn = container.querySelector("#map-btn-locate");
     const layerBtn = container.querySelector("#map-btn-layer");
     const settingsBtn = container.querySelector("#map-btn-settings");
     const playBtn = container.querySelector("#map-btn-play");
@@ -1357,7 +1427,7 @@ window.SiteModules.MapDemo = (function () {
       const visY0 = vy + (vh - visH) / 2;
       const margin = 40 / scale;
       const tol = 1.2 / scale;
-      const digits = state.zoom >= 8 ? 2 : 1;
+      const digits = state.zoom >= 40 ? 3 : state.zoom >= 8 ? 2 : 1;
       return { vx, vy, vw, vh, scale, x0: visX0 - margin, y0: visY0 - margin, x1: visX0 + visW + margin, y1: visY0 + visH + margin, tol, digits };
     }
 
@@ -1403,7 +1473,7 @@ window.SiteModules.MapDemo = (function () {
     }
 
     function pointOnLeg(leg, frac) {
-      if (!leg || !leg.pts || !leg.pts.length) return { x: 0, y: 0, idx: 0 };
+      if (!leg || !leg.pts || !leg.pts.length) return { x: 0, y: 0, lat: 0, lng: 0, idx: 0 };
       const target = Math.max(0, Math.min(1, frac)) * (leg.total || 1);
       let lo = 0;
       let hi = leg.cum.length - 1;
@@ -1413,10 +1483,16 @@ window.SiteModules.MapDemo = (function () {
         else hi = mid;
       }
       const segLen = leg.cum[hi] - leg.cum[lo] || 1;
-      const r = (target - leg.cum[lo]) / segLen;
+      const r = Math.max(0, Math.min(1, (target - leg.cum[lo]) / segLen));
       const a = leg.pts[lo];
       const b = leg.pts[hi];
-      return { x: a.x + (b.x - a.x) * r, y: a.y + (b.y - a.y) * r, idx: lo };
+      return {
+        x: a.x + (b.x - a.x) * r,
+        y: a.y + (b.y - a.y) * r,
+        lat: typeof a.lat === "number" && typeof b.lat === "number" ? a.lat + (b.lat - a.lat) * r : (a.lat || 0),
+        lng: typeof a.lng === "number" && typeof b.lng === "number" ? a.lng + (b.lng - a.lng) * r : (a.lng || 0),
+        idx: lo
+      };
     }
 
     function legPathD(leg, upToFrac) {
@@ -1433,6 +1509,1169 @@ window.SiteModules.MapDemo = (function () {
       for (let i = 1; i <= p.idx; i++) d += `L${pts[i].x.toFixed(1)},${pts[i].y.toFixed(1)}`;
       d += `L${p.x.toFixed(1)},${p.y.toFixed(1)}`;
       return d;
+    }
+
+    function buildArcLatLngs(a, b, steps = 16) {
+      const pts = [];
+      const dLat = b.lat - a.lat;
+      const dLng = b.lng - a.lng;
+      const lift = Math.min(2.5, Math.hypot(dLat, dLng) * 0.16);
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        pts.push({ lat: a.lat + dLat * t + Math.sin(Math.PI * t) * lift, lng: a.lng + dLng * t });
+      }
+      return pts;
+    }
+
+    function shortBadgeLabel(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      return s.length > 18 ? `${s.slice(0, 17)}…` : s;
+    }
+
+    function accessModeDash(mode) {
+      if (mode === "walk") return "2 4";
+      if (mode === "taxi") return "5 3";
+      if (mode === "bus") return "6 3";
+      return "";
+    }
+
+    function accessModeColor(mode, custom) {
+      if (custom) return custom;
+      if (mode === "taxi") return "#d97706";
+      if (mode === "bus") return "#0284c7";
+      if (mode === "walk") return "#64748b";
+      return "#0052A4";
+    }
+
+    function pickAccessOpt(leg) {
+      if (!leg || !Array.isArray(leg.options) || !leg.options.length) return null;
+      return leg.options.find((o) => o.mode === leg.selectedMode) || leg.options[0];
+    }
+
+    function legPtsBetween(a, b, preferRoad) {
+      if (preferRoad && roadGraph.x.length) {
+        const rp = findRoadPathSync(a, b, { minRouteM: 180, maxSnapM: 3500, maxDetour: 3.6 });
+        if (rp && rp.length > 2) return rp;
+      }
+      return [{ lat: a.lat, lng: a.lng }, { lat: b.lat, lng: b.lng }];
+    }
+
+    /**
+     * 이동 구간(idx: ROUTE_STOPS[idx] → ROUTE_STOPS[idx+1])을 고유 구간색 + 환승 세부 구간(승차지 연계 · 본선 · 도착지 연계)으로 분해
+     */
+    function buildLegRenderParts(idx) {
+      const from = ROUTE_STOPS[idx];
+      const to = ROUTE_STOPS[idx + 1];
+      const baseLeg = routeLegs[idx];
+      if (!from || !to || !baseLeg) return [];
+      const mv = to.move;
+      const info = mv && mv.info;
+      const legColor = LEG_COLORS[idx % LEG_COLORS.length];
+      const mainColor = (info && info.lineColor) || legColor;
+      const mainDash = mv && mv.mode === "plane" ? "8 5" : "";
+      const mainLabel = shortBadgeLabel((info && info.vehicleLabel) || (mv && mv.by) || "");
+      const Transit = window.SiteModules && window.SiteModules.MapTransit;
+      const modeNames = (Transit && Transit.ACCESS_MODE_LABELS) || { subway: "지하철", bus: "시내버스", taxi: "택시", walk: "도보" };
+
+      const board = info && info.board && typeof info.board.lat === "number" && typeof info.board.lng === "number"
+        ? { lat: info.board.lat, lng: info.board.lng }
+        : null;
+      const alight = info && info.alight && typeof info.alight.lat === "number" && typeof info.alight.lng === "number"
+        ? { lat: info.alight.lat, lng: info.alight.lng }
+        : null;
+
+      const hasAccess = !!(board && info && info.accessFrom && meters(from.lat, from.lng, board.lat, board.lng) >= 150);
+      const hasEgress = !!(alight && info && info.accessTo && meters(alight.lat, alight.lng, to.lat, to.lng) >= 150);
+
+      const hasSubwayLegs = !!(info && Array.isArray(info.subwayLegs) && info.subwayLegs.length);
+      const isSubwayMain = !!(mv && info && /지하철|도시철도|호선/.test(`${info.serviceKind || ""} ${mv.by || ""} ${info.lineName || ""}`));
+      if (!hasAccess && !hasEgress && !hasSubwayLegs && !isSubwayMain) {
+        const legObj = mv && mv.mode === "plane" ? makeLeg(buildArcLatLngs(from, to)) : baseLeg;
+        return [{
+          key: `leg-${idx}-main`,
+          legIdx: idx,
+          leg: legObj,
+          color: mainColor,
+          dash: mainDash,
+          label: mainLabel,
+          isMain: true
+        }];
+      }
+
+      const parts = [];
+      const mainStart = hasAccess ? board : from;
+      const mainEnd = hasEgress ? alight : to;
+
+      if (hasAccess) {
+        const opt = pickAccessOpt(info.accessFrom);
+        if (opt) {
+          const pts = legPtsBetween(from, board, opt.mode === "taxi" || opt.mode === "bus");
+          parts.push({
+            key: `leg-${idx}-access`,
+            legIdx: idx,
+            leg: makeLeg(pts),
+            color: accessModeColor(opt.mode, opt.lineColor),
+            dash: accessModeDash(opt.mode),
+            label: shortBadgeLabel(opt.vehicleLabel || modeNames[opt.mode]),
+            isMain: false
+          });
+        }
+      }
+
+      if (info && Array.isArray(info.subwayLegs) && info.subwayLegs.length) {
+        const cc = byosMeta.country || "kr";
+        info.subwayLegs.forEach((sl, si) => {
+          const inf = Transit && typeof Transit.inferSubwayMeta === "function"
+            ? Transit.inferSubwayMeta(sl.lineName, sl.lineId, sl.region, sl.fromLat, sl.fromLng)
+            : { region: sl.region || "", lineId: sl.lineId || "" };
+          const rmap = inf.region ? getCachedSubwayRegionMap(cc, inf.region) : null;
+          const ln = rmap && Array.isArray(rmap.lines) ? rmap.lines.find((l) => l.id === (inf.lineId || sl.lineId)) : null;
+          let stPts = Array.isArray(sl.stations) && sl.stations.length >= 2
+            ? sl.stations
+            : (typeof sl.fromLat === "number" && typeof sl.toLat === "number"
+              ? [{ name: sl.fromName, lat: sl.fromLat, lng: sl.fromLng }, { name: sl.toName, lat: sl.toLat, lng: sl.toLng }]
+              : []);
+          if (stPts.length >= 2 && ln && Array.isArray(ln.trackPolylines) && ln.trackPolylines.length && Transit && typeof Transit.snapSubwayStationsToTrack === "function") {
+            stPts = Transit.snapSubwayStationsToTrack(stPts, ln.trackPolylines);
+          }
+          if (stPts.length < 2) return;
+          const officialColor = (ln && ln.color)
+            || (Transit && typeof Transit.resolveOfficialSubwayColor === "function"
+              ? Transit.resolveOfficialSubwayColor(inf.lineId || sl.lineId, sl.lineName, sl.color)
+              : sl.color)
+            || mainColor;
+          parts.push({
+            key: `leg-${idx}-sub-${si}`,
+            legIdx: idx,
+            leg: makeLeg(stPts),
+            color: officialColor,
+            dash: "",
+            label: shortBadgeLabel(sl.lineName || mainLabel),
+            isMain: true
+          });
+        });
+      } else {
+        if (mv && info && /지하철|도시철도|호선/.test(`${info.serviceKind || ""} ${mv.by || ""} ${info.lineName || ""}`)) {
+          ensureMoveSubwayHydrated(from, to, mv, true);
+        }
+        const mainPts = mv && mv.mode === "plane"
+          ? buildArcLatLngs(mainStart, mainEnd)
+          : legPtsBetween(mainStart, mainEnd, mv && mv.mode !== "train");
+        parts.push({
+          key: `leg-${idx}-main`,
+          legIdx: idx,
+          leg: makeLeg(mainPts),
+          color: mainColor,
+          dash: mainDash,
+          label: mainLabel,
+          isMain: true
+        });
+      }
+
+      if (hasEgress) {
+        const opt = pickAccessOpt(info.accessTo);
+        if (opt) {
+          const pts = legPtsBetween(alight, to, opt.mode === "taxi" || opt.mode === "bus");
+          parts.push({
+            key: `leg-${idx}-egress`,
+            legIdx: idx,
+            leg: makeLeg(pts),
+            color: accessModeColor(opt.mode, opt.lineColor),
+            dash: accessModeDash(opt.mode),
+            label: shortBadgeLabel(opt.vehicleLabel || modeNames[opt.mode]),
+            isMain: false
+          });
+        }
+      }
+      return parts;
+    }
+
+    function daySwatchBackground(dayInfo) {
+      if (!dayInfo || !Array.isArray(dayInfo.legs) || !dayInfo.legs.length) return (dayInfo && dayInfo.color) || DAY_COLORS[0];
+      const colors = dayInfo.legs.map((li) => LEG_COLORS[li % LEG_COLORS.length]);
+      if (colors.length === 1) return colors[0];
+      const stops = colors.map((c, i) => `${c} ${Math.round((i / colors.length) * 100)}%, ${c} ${Math.round(((i + 1) / colors.length) * 100)}%`).join(", ");
+      return `linear-gradient(90deg, ${stops})`;
+    }
+
+    // ---------- 이동 집중 모드 · 지하철 권역 노선도 · 실제 버스 정류장/도로 노선 · 실시간/시뮬레이션 강화 ----------
+    const subwayRegionCache = new Map();
+    const subwayRegionPending = new Set();
+    const subwayHydratePending = new Set();
+    const busCorridorCache = new Map();
+    const busCorridorPending = new Set();
+
+    /** 레거시/단일 지하철 저장본을 iseohyun/transit 그래프로 자동 복원(노선 분할 + 환승역 + 공식 노선색) */
+    function ensureMoveSubwayHydrated(fromStop, toStop, move, persist) {
+      if (!fromStop || !toStop || !move || !move.info) return;
+      const Transit = window.SiteModules && window.SiteModules.MapTransit;
+      if (!Transit || typeof Transit.hydrateMoveSubway !== "function") return;
+      const cc = byosMeta.country || "kr";
+      const info = move.info;
+      const isSubMain = /지하철|도시철도|호선/.test(`${info.serviceKind || ""} ${move.by || ""} ${info.lineName || ""}`);
+      const legs = Array.isArray(info.subwayLegs) ? info.subwayLegs : [];
+      const needsMain = isSubMain && (!legs.length || legs.some((sl) => !Array.isArray(sl.stations) || sl.stations.length < 2 || !sl.lineId));
+      const needsAcc = ["accessFrom", "accessTo"].some((k) => {
+        const opt = Transit.selectedAccessOption ? Transit.selectedAccessOption(info[k]) : null;
+        return opt && opt.mode === "subway" && (!Array.isArray(opt.subwayLegs) || !opt.subwayLegs.length || opt.subwayLegs.some((sl) => !Array.isArray(sl.stations) || sl.stations.length < 2));
+      });
+      if (!needsMain && !needsAcc) return;
+      const key = `${byosMeta.id}:${fromStop.id}>${toStop.id}:${move.by || ""}`;
+      if (subwayHydratePending.has(key)) return;
+      subwayHydratePending.add(key);
+      Transit.hydrateMoveSubway(fromStop, toStop, move, cc).then((changed) => {
+        if (!changed || destroyed) return;
+        if (persist && toStop.move === move) {
+          persistCurrentPlan();
+        }
+        lastLeafletRouteKey = "";
+        renderNotes();
+        if (state.focusedMove && state.focusedMove.fromId === fromStop.id && state.focusedMove.toId === toStop.id) {
+          const updatedData = buildFocusedMoveData(state.focusedMove);
+          if (updatedData && state.focusedStepIdx >= 0 && updatedData.steps[state.focusedStepIdx]) {
+            const st = updatedData.steps[state.focusedStepIdx];
+            if (state.layer === "satellite" && leafletMap) flyLeafletToStep(st, updatedData, 0.35);
+            else {
+              const cam = computeStepCamera(st, updatedData);
+              if (cam) { state.zoom = cam.zoom; state.panX = cam.panX; state.panY = cam.panY; }
+            }
+          }
+        }
+        if (state.layer === "admin") renderSvg();
+        else drawLeafletRoute();
+      }).catch(() => { /* ignore */ });
+    }
+
+    function getCachedSubwayRegionMap(cc, region) {
+      const c = cc || byosMeta.country || "kr";
+      const reg = String(region || "").trim();
+      const key = `${c}:${reg}`;
+      if (subwayRegionCache.has(key)) return subwayRegionCache.get(key);
+      const Transit = window.SiteModules && window.SiteModules.MapTransit;
+      if (!subwayRegionPending.has(key) && Transit && typeof Transit.loadSubwayRegionMap === "function") {
+        subwayRegionPending.add(key);
+        Transit.loadSubwayRegionMap(c, reg).then((res) => {
+          subwayRegionPending.delete(key);
+          if (res) {
+            subwayRegionCache.set(key, res);
+            if (!destroyed) {
+              if (state.layer === "admin") renderSvg();
+              else drawLeafletRoute();
+            }
+          }
+        }).catch(() => { subwayRegionPending.delete(key); });
+      }
+      return null;
+    }
+
+    /** 저장된 시내버스 구간에 실제 노선 DB(routeNo/fullRoutePts)가 부족할 때 비동기 보강 (실제 버스 노선 우선 → 정류장 축 폴백) */
+    function getCachedBusCorridor(fromPt, toPt) {
+      if (!fromPt || !toPt || typeof fromPt.lat !== "number" || typeof toPt.lat !== "number") return null;
+      const key = `${fromPt.lat.toFixed(4)},${fromPt.lng.toFixed(4)}>${toPt.lat.toFixed(4)},${toPt.lng.toFixed(4)}`;
+      if (busCorridorCache.has(key)) return busCorridorCache.get(key);
+      const Transit = window.SiteModules && window.SiteModules.MapTransit;
+      if (!busCorridorPending.has(key) && Transit && (byosMeta.country || "kr") === "kr") {
+        busCorridorPending.add(key);
+        const lookup = typeof Transit.findKrLocalBusRoute === "function"
+          ? Transit.findKrLocalBusRoute(fromPt, toPt).then((real) => {
+              if (real) return { ...real, isRoadSnapped: true };
+              return typeof Transit.buildKrLocalBusCorridor === "function"
+                ? Transit.buildKrLocalBusCorridor(fromPt, toPt)
+                : null;
+            })
+          : (typeof Transit.buildKrLocalBusCorridor === "function"
+            ? Transit.buildKrLocalBusCorridor(fromPt, toPt)
+            : Promise.resolve(null));
+        lookup.then((res) => {
+          busCorridorPending.delete(key);
+          if (res) {
+            busCorridorCache.set(key, res);
+            if (!destroyed && state.focusedMove) {
+              lastLeafletRouteKey = "";
+              if (state.layer === "admin") renderSvg();
+              else drawLeafletRoute();
+            }
+          }
+        }).catch(() => { busCorridorPending.delete(key); });
+      }
+      return null;
+    }
+
+    /** 정류장·경유지 시퀀스를 보유한 도로망(roads.json A*)에 스냅해 실제 도로 위 폴리라인을 만든다 */
+    function snapWaypointsToRoads(pts) {
+      if (!Array.isArray(pts) || pts.length < 2) return pts || [];
+      if (roadGraph.eu.length === 0) return pts;
+      const out = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        const dM = meters(a.lat, a.lng, b.lat, b.lng);
+        const seg = dM >= 140
+          ? (findRoadPathSync(a, b, { minRouteM: 120, maxSnapM: 900, maxDetour: 3.2 }) || [a, b])
+          : [a, b];
+        if (!out.length) out.push(...seg);
+        else out.push(...seg.slice(1));
+      }
+      return out.length >= 2 ? out : pts;
+    }
+
+    function shortStepTransport(transport) {
+      return String(transport || "").split("/")[0].trim();
+    }
+
+    function sliceSubwayLineFromCache(cc, region, lineId, fromName, destName) {
+      const rmap = getCachedSubwayRegionMap(cc, region);
+      if (!rmap || !Array.isArray(rmap.lines)) return null;
+      const ln = rmap.lines.find((l) => l.id === lineId);
+      if (!ln) return null;
+      const norm = (s) => String(s || "").replace(/\s+/g, "").replace(/역$/, "");
+      const fn = norm(fromName);
+      const tn = norm(destName);
+      for (const poly of (ln.stationPolylines || ln.polylines || [])) {
+        const iA = poly.findIndex((p) => norm(p.name) === fn);
+        const iB = poly.findIndex((p) => norm(p.name) === tn);
+        if (iA >= 0 && iB >= 0 && iA !== iB) {
+          const slice = iA < iB ? poly.slice(iA, iB + 1) : poly.slice(iB, iA + 1).reverse();
+          if (slice.length >= 2) return slice;
+        }
+      }
+      return null;
+    }
+
+    function stepSimSeconds(st) {
+      const m = Math.max(1, Number(st.min) || 3);
+      if (st.kind === "transfer") return 2.8;
+      if (st.kind === "walk") return Math.max(3.2, Math.min(4.5, m * 0.85));
+      if (st.kind === "bus") return Math.max(4.8, Math.min(7.0, m * 0.55));
+      if (st.kind === "subway") return Math.max(5.4, Math.min(8.0, m * 0.14));
+      return Math.max(3.8, Math.min(6.5, m * 0.25));
+    }
+
+    function buildFocusedMoveData(fm) {
+      if (!fm) return null;
+      const fromStop = ROUTE_STOPS.find((s) => s.id === fm.fromId) || ROUTE_STOPS[fm.legIdx];
+      const toStop = ROUTE_STOPS.find((s) => s.id === fm.toId) || ROUTE_STOPS[fm.legIdx + 1];
+      if (!fromStop || !toStop) return null;
+      const move = fm.draftMove || toStop.move;
+      const Transit = window.SiteModules && window.SiteModules.MapTransit;
+      if (move && move.info) {
+        ensureMoveSubwayHydrated(fromStop, toStop, move, !fm.draftMove);
+      }
+      const rawSteps = (Transit && Transit.buildMoveSteps && move)
+        ? Transit.buildMoveSteps(fromStop, toStop, move)
+        : [{
+            kind: (move && move.mode) || "car",
+            transport: (move && move.by) || "이동",
+            fromName: fromStop.name,
+            fromLat: fromStop.lat,
+            fromLng: fromStop.lng,
+            destName: toStop.name,
+            destLat: toStop.lat,
+            destLng: toStop.lng,
+            timeText: move && move.min ? `${move.min}분` : "",
+            min: (move && move.min) || 15,
+            color: LEG_COLORS[Math.max(0, fm.legIdx || 0) % LEG_COLORS.length]
+          }];
+
+      const cc = byosMeta.country || "kr";
+      const fmtMin = (m) => (Transit && Transit.formatMinutes ? Transit.formatMinutes(m) : `${m}분`);
+      const built = [];
+      let totalWeight = 0;
+      let totalSimSec = 0;
+
+      for (let i = 0; i < rawSteps.length; i++) {
+        const st = rawSteps[i];
+        let latLngs = null;
+        let stopMarkers = [];
+        let fullRouteStopMarkers = [];
+        let fullRouteLatLngs = null;
+        let stepTransport = st.transport;
+        let stepStopsCount = st.stopsCount;
+        let stepRegion = st.region || "";
+        let stepLineId = st.lineId || "";
+        let stepColor = st.color;
+
+        const a = typeof st.fromLat === "number" && typeof st.fromLng === "number"
+          ? { lat: st.fromLat, lng: st.fromLng, name: st.fromName }
+          : { lat: fromStop.lat, lng: fromStop.lng, name: fromStop.name };
+        const b = typeof st.destLat === "number" && typeof st.destLng === "number"
+          ? { lat: st.destLat, lng: st.destLng, name: st.destName }
+          : { lat: toStop.lat, lng: toStop.lng, name: toStop.name };
+
+        if (st.kind === "subway" || st.kind === "transfer") {
+          if (Transit && typeof Transit.inferSubwayMeta === "function") {
+            const inf = Transit.inferSubwayMeta(st.transport, stepLineId, stepRegion, a.lat, a.lng);
+            stepRegion = inf.region || stepRegion;
+            stepLineId = inf.lineId || stepLineId;
+          }
+          const rmap = stepRegion ? getCachedSubwayRegionMap(cc, stepRegion) : null;
+          const lineObj = (rmap && Array.isArray(rmap.lines) && stepLineId)
+            ? rmap.lines.find((l) => l.id === stepLineId)
+            : null;
+          if (st.kind === "subway") {
+            stepColor = (lineObj && lineObj.color)
+              || (Transit && typeof Transit.resolveOfficialSubwayColor === "function"
+                ? Transit.resolveOfficialSubwayColor(stepLineId, st.transport, stepColor)
+                : stepColor);
+          }
+          if (st.kind === "transfer") {
+            latLngs = [a, a];
+            stopMarkers = [a];
+          } else {
+            let stationSeq = null;
+            if (Array.isArray(st.pts) && st.pts.length >= 3) {
+              stationSeq = st.pts;
+            } else if (stepLineId && stepRegion) {
+              stationSeq = sliceSubwayLineFromCache(cc, stepRegion, stepLineId, st.fromName, st.destName);
+            }
+            if (!stationSeq) stationSeq = [a, b];
+            stopMarkers = stationSeq;
+            // 실제 OSM 곡선 선로(tracks.json)에 정차역 시퀀스를 정합해 직선 이동을 방지한다
+            if (lineObj && Array.isArray(lineObj.trackPolylines) && lineObj.trackPolylines.length && Transit && typeof Transit.snapSubwayStationsToTrack === "function") {
+              latLngs = Transit.snapSubwayStationsToTrack(stationSeq, lineObj.trackPolylines);
+            } else {
+              latLngs = stationSeq;
+            }
+          }
+        } else if (st.kind === "bus") {
+          const isLongIntercity = !st.routeNo && meters(a.lat, a.lng, b.lat, b.lng) >= 4000 && (!Array.isArray(st.pts) || st.pts.length <= 2);
+          // 기존 짧은 6점 저장본 또는 routeNo 미보유 시내버스는 실제 시내버스 전체 노선 DB(bus/routes)로 자동 보강
+          const hasRichBusRoute = Boolean(st.routeNo && Array.isArray(st.fullRoutePts) && st.fullRoutePts.length >= 12);
+          const cachedCorr = (!hasRichBusRoute && !isLongIntercity) ? getCachedBusCorridor(a, b) : null;
+          if (isLongIntercity) {
+            latLngs = findRoadPathSync(a, b, { minRouteM: 180, maxSnapM: 3500, maxDetour: 3.6 }) || [a, b];
+            stopMarkers = [a, b];
+            fullRouteLatLngs = latLngs;
+          } else if (cachedCorr && cachedCorr.routeNo && cachedCorr.fullRoutePts && cachedCorr.fullRoutePts.length >= 8) {
+            latLngs = cachedCorr.ridePts;
+            stopMarkers = cachedCorr.rideStops || cachedCorr.ridePts;
+            fullRouteLatLngs = cachedCorr.fullRoutePts;
+            fullRouteStopMarkers = cachedCorr.fullRouteStops || cachedCorr.fullRoutePts;
+            stepStopsCount = cachedCorr.stopsCount || stepStopsCount;
+            if (!st.routeNo && /시내버스/.test(stepTransport || "")) {
+              stepTransport = stepTransport.replace("시내버스", `버스 ${cachedCorr.routeNo}`);
+            }
+          } else if (hasRichBusRoute) {
+            latLngs = Array.isArray(st.pts) && st.pts.length >= 2 ? st.pts : [a, b];
+            stopMarkers = Array.isArray(st.rideStops) && st.rideStops.length >= 2 ? st.rideStops : latLngs;
+            fullRouteLatLngs = st.fullRoutePts;
+            fullRouteStopMarkers = Array.isArray(st.fullRouteStops) && st.fullRouteStops.length >= 2 ? st.fullRouteStops : st.fullRoutePts;
+          } else {
+            const rideStopPts = Array.isArray(st.pts) && st.pts.length >= 2
+              ? st.pts
+              : (cachedCorr && cachedCorr.ridePts ? cachedCorr.ridePts : [a, b]);
+            stopMarkers = rideStopPts;
+            latLngs = snapWaypointsToRoads(rideStopPts);
+            const fullStopPts = Array.isArray(st.fullRoutePts) && st.fullRoutePts.length >= 3
+              ? st.fullRoutePts
+              : (cachedCorr && cachedCorr.fullRoutePts && cachedCorr.fullRoutePts.length >= 3 ? cachedCorr.fullRoutePts : null);
+            if (fullStopPts) {
+              fullRouteStopMarkers = fullStopPts;
+              fullRouteLatLngs = snapWaypointsToRoads(fullStopPts);
+            } else {
+              fullRouteLatLngs = latLngs;
+            }
+          }
+        } else if (st.kind === "plane") {
+          latLngs = buildArcLatLngs(a, b, 28);
+        } else if ((st.kind === "taxi" || st.kind === "car") && meters(a.lat, a.lng, b.lat, b.lng) >= 180) {
+          // 도심 택시/자차: 1) 시내 도로 기반 OSRM 곡선(bus/routes)이 출발·도착지 근접(≤500m)이면 실제 시내 도로 곡선 우선 적용
+          // 2) 그 외에는 큰길 그래프(geo/roads) A* 경로(최대 스냅 3.5km 허용)로 직선 이동 방지
+          const dM = meters(a.lat, a.lng, b.lat, b.lng);
+          let roadPts = null;
+          if (dM <= 15000 && (byosMeta.country || "kr") === "kr") {
+            const urbanStreet = getCachedBusCorridor(a, b);
+            if (
+              urbanStreet &&
+              urbanStreet.isRoadSnapped &&
+              Array.isArray(urbanStreet.ridePts) &&
+              urbanStreet.ridePts.length >= 6 &&
+              (urbanStreet.walkFromKm || 0) <= 0.5 &&
+              (urbanStreet.walkToKm || 0) <= 0.5 &&
+              (!urbanStreet.rideKm || urbanStreet.rideKm <= (dM / 1000) * 1.9 + 1.0)
+            ) {
+              roadPts = [a, ...urbanStreet.ridePts, b];
+            }
+          }
+          if (!roadPts && roadGraph.eu.length > 0) {
+            roadPts = findRoadPathSync(a, b, { minRouteM: 180, maxSnapM: 3500, maxDetour: 3.6 });
+          }
+          latLngs = roadPts || [a, b];
+        } else {
+          latLngs = [a, b];
+        }
+
+        const leg = makeLeg(latLngs);
+        const fullRouteLeg = st.kind === "bus" && fullRouteLatLngs && fullRouteLatLngs.length >= 2
+          ? makeLeg(fullRouteLatLngs)
+          : null;
+        const wMin = Math.max(1, Number(st.min) || 3);
+        const simSec = stepSimSeconds(st);
+        const shortMode = shortStepTransport(stepTransport);
+        const label = st.kind === "transfer"
+          ? `환승 · ${st.destName || "환승역"}`
+          : st.kind === "walk"
+            ? `도보 ${fmtMin(wMin)}`
+            : (st.min ? `${shortMode} · ${fmtMin(wMin)}` : shortMode);
+        const computedStops = stepStopsCount || (stopMarkers.length >= 2 ? stopMarkers.length - 1 : 0);
+        // 정류장/역별 구간 내 진행률(0~1)을 미리 계산해 이동 중 통과 정거장을 실시간 강조한다
+        const stopProgressFracs = (st.kind === "bus" || st.kind === "subway") && stopMarkers.length >= 2
+          ? stopMarkers.map((sp, si) => {
+              if (si === 0) return 0;
+              if (si === stopMarkers.length - 1) return 1;
+              if (typeof sp.lat === "number" && typeof sp.lng === "number") {
+                const [spx, spy] = project(sp.lng, sp.lat);
+                const hit = projectPointToLeg(leg, spx, spy);
+                if (hit) return hit.frac;
+              }
+              return si / Math.max(1, stopMarkers.length - 1);
+            })
+          : [];
+        built.push({
+          ...st,
+          color: stepColor,
+          transport: stepTransport,
+          region: stepRegion,
+          lineId: stepLineId,
+          idx: i,
+          leg,
+          fullRouteLeg,
+          latLngs,
+          stopMarkers,
+          stopProgressFracs,
+          fullRouteStopMarkers,
+          stopsCount: computedStops,
+          weightMin: wMin,
+          simSec,
+          label,
+          t0: totalWeight,
+          t1: totalWeight + wMin,
+          s0: totalSimSec,
+          s1: totalSimSec + simSec
+        });
+        totalWeight += wMin;
+        totalSimSec += simSec;
+      }
+
+      const normTotal = totalWeight || 1;
+      const normSim = totalSimSec || 1;
+      built.forEach((s) => {
+        s.frac0 = s.t0 / normTotal;
+        s.frac1 = s.t1 / normTotal;
+        s.simFrac0 = s.s0 / normSim;
+        s.simFrac1 = s.s1 / normSim;
+      });
+
+      return { fromStop, toStop, move, legIdx: fm.legIdx, steps: built, totalMin: totalWeight, totalSimSec: normSim };
+    }
+
+    function projectPointToLeg(leg, x, y) {
+      if (!leg || !leg.pts || leg.pts.length < 2) return null;
+      let bestDist = Infinity;
+      let bestAlong = 0;
+      let bestPt = leg.pts[0];
+      for (let i = 1; i < leg.pts.length; i++) {
+        const a = leg.pts[i - 1];
+        const b = leg.pts[i];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len2 = dx * dx + dy * dy;
+        const t = len2 > 1e-9 ? Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / len2)) : 0;
+        const px = a.x + dx * t;
+        const py = a.y + dy * t;
+        const d = Math.hypot(x - px, y - py);
+        if (d < bestDist) {
+          bestDist = d;
+          bestAlong = leg.cum[i - 1] + Math.sqrt(len2) * t;
+          bestPt = { x: px, y: py, lat: a.lat + (b.lat - a.lat) * t, lng: a.lng + (b.lng - a.lng) * t };
+        }
+      }
+      return { distSvg: bestDist, frac: leg.total > 0 ? Math.max(0, Math.min(1, bestAlong / leg.total)) : 0, pt: bestPt };
+    }
+
+    function buildLiveHudOutput(source, step, stepIdx, stepFrac, pt) {
+      if (!step) return null;
+      const Transit = window.SiteModules && window.SiteModules.MapTransit;
+      const fmtMin = (m) => (Transit && Transit.formatMinutes ? Transit.formatMinutes(m) : `${m}분`);
+      const kind = step.kind || "bus";
+      // 표준: 걷기(walk)는 교통망 확장이 없습니다 (지도 확대 + 보행 이동 애니메이션만 수행)
+      if (kind === "walk") {
+        return {
+          source,
+          step,
+          stepIdx,
+          stepFrac,
+          pt,
+          enhanced: null,
+          hideRoads: false,
+          activeSubwayLineId: null,
+          activeSubwayLineIds: [],
+          activeSubwayRegion: null,
+          isTransferStop: false,
+          liveLabel: ""
+        };
+      }
+      // 표준: 지하철 환승 스탑 — 환승역에서 정차/강조 + 전체 노선도 유지(이전·다음 호선 함께 강조)
+      if (kind === "transfer") {
+        const region = step.region
+          || (step.toLineId && step.toLineId.includes("-") ? step.toLineId.split("-")[0] : "")
+          || (step.fromLineId && step.fromLineId.includes("-") ? step.fromLineId.split("-")[0] : "");
+        const ids = [step.fromLineId, step.toLineId].filter(Boolean);
+        const xTitle = step.fromLineName && step.toLineName
+          ? `환승 · ${step.destName || "환승역"} (${step.fromLineName} → ${step.toLineName})`
+          : `환승 · ${step.destName || "환승역"}`;
+        return {
+          source,
+          step,
+          stepIdx,
+          stepFrac,
+          pt,
+          enhanced: "subway",
+          hideRoads: true,
+          activeSubwayLineId: step.toLineId || step.fromLineId || null,
+          activeSubwayLineIds: ids,
+          activeSubwayRegion: region || null,
+          isTransferStop: true,
+          liveLabel: xTitle
+        };
+      }
+      const findPassingStopInfo = (stObj, frac) => {
+        const markers = Array.isArray(stObj.stopMarkers) ? stObj.stopMarkers : [];
+        const fracs = Array.isArray(stObj.stopProgressFracs) ? stObj.stopProgressFracs : [];
+        if (markers.length < 2 || fracs.length !== markers.length) {
+          return { passingIdx: -1, stopName: "" };
+        }
+        let bestIdx = 0;
+        let bestDiff = Infinity;
+        for (let i = 0; i < fracs.length; i++) {
+          const d = Math.abs(fracs[i] - frac);
+          if (d < bestDiff) {
+            bestDiff = d;
+            bestIdx = i;
+          }
+        }
+        const passingIdx = bestDiff <= 0.14 ? bestIdx : -1;
+        const nameIdx = passingIdx >= 0 ? passingIdx : Math.min(markers.length - 1, Math.max(0, fracs.findIndex((f) => f >= frac - 0.01)));
+        const rawName = markers[nameIdx] && markers[nameIdx].name ? String(markers[nameIdx].name).replace(/\(\d+\)$/, "").trim() : "";
+        return { passingIdx, stopName: rawName };
+      };
+
+      const remMin = Math.max(1, Math.ceil((step.weightMin || step.min || 1) * Math.max(0.01, 1 - stepFrac)));
+      const shortMode = shortStepTransport(step.transport);
+      if (kind === "bus") {
+        const totalStops = step.stopsCount || 0;
+        const remStops = totalStops ? Math.max(1, Math.ceil(totalStops * Math.max(0.01, 1 - stepFrac))) : 0;
+        const passInfo = findPassingStopInfo(step, stepFrac);
+        const stopTag = passInfo.stopName ? ` · ${passInfo.stopName}` : "";
+        const liveLabel = remStops
+          ? `${shortMode}${stopTag} · ${remStops}정거장 · ${fmtMin(remMin)}`
+          : `${shortMode}${stopTag} · ${fmtMin(remMin)}`;
+        return {
+          source,
+          step,
+          stepIdx,
+          stepFrac,
+          pt,
+          enhanced: "bus",
+          hideRoads: false,
+          activeSubwayLineId: null,
+          activeSubwayLineIds: [],
+          activeSubwayRegion: null,
+          isTransferStop: false,
+          passingStopIdx: passInfo.passingIdx,
+          currentStopName: passInfo.stopName,
+          liveLabel
+        };
+      }
+      if (kind === "subway") {
+        const totalStops = step.stopsCount || Math.max(1, (step.stopMarkers ? step.stopMarkers.length - 1 : 1));
+        const remStops = Math.max(1, Math.ceil(totalStops * Math.max(0.01, 1 - stepFrac)));
+        const passInfo = findPassingStopInfo(step, stepFrac);
+        const stopTag = passInfo.stopName ? ` · ${passInfo.stopName}` : "";
+        const region = step.region || (step.lineId && step.lineId.includes("-") ? step.lineId.split("-")[0] : "");
+        const liveLabel = `${shortMode}${stopTag} · ${remStops}정거장 · ${fmtMin(remMin)}`;
+        return {
+          source,
+          step,
+          stepIdx,
+          stepFrac,
+          pt,
+          enhanced: "subway",
+          hideRoads: true,
+          activeSubwayLineId: step.lineId || null,
+          activeSubwayLineIds: step.lineId ? [step.lineId] : [],
+          activeSubwayRegion: region || null,
+          isTransferStop: false,
+          passingStopIdx: passInfo.passingIdx,
+          currentStopName: passInfo.stopName,
+          liveLabel
+        };
+      }
+      return {
+        source,
+        step,
+        stepIdx,
+        stepFrac,
+        pt,
+        enhanced: "other",
+        hideRoads: false,
+        activeSubwayLineId: null,
+        activeSubwayLineIds: [],
+        activeSubwayRegion: null,
+        isTransferStop: false,
+        liveLabel: `${shortMode} · ${fmtMin(remMin)}`
+      };
+    }
+
+    function resolveLiveTransit(focusedData) {
+      const isPlayback = state.playing || state.progress > 0;
+      if (isPlayback) {
+        if (focusedData && focusedData.steps.length) {
+          const p = Math.max(0, Math.min(1, state.progress || 0));
+          let idx = focusedData.steps.findIndex((s) => p <= s.simFrac1 + 1e-6);
+          if (idx < 0) idx = focusedData.steps.length - 1;
+          const st = focusedData.steps[idx];
+          const span = Math.max(1e-6, st.simFrac1 - st.simFrac0);
+          const stepFrac = Math.max(0, Math.min(1, (p - st.simFrac0) / span));
+          const pt = pointOnLeg(st.leg, stepFrac);
+          return buildLiveHudOutput("sim", st, idx, stepFrac, pt);
+        }
+        // 전체 일정 재생 중에도 세부 교통편이 저장된 구간은 교통편별 출력 강화 적용
+        if (routeLegs.length) {
+          const clamped = Math.max(0, Math.min(routeLegs.length, state.progress || 0));
+          const legIdx = Math.max(0, Math.min(routeLegs.length - 1, Math.floor(clamped)));
+          const legFrac = clamped >= routeLegs.length ? 1 : Math.max(0, Math.min(1, clamped - legIdx));
+          const a = ROUTE_STOPS[legIdx];
+          const b = ROUTE_STOPS[legIdx + 1];
+          if (a && b && b.move && b.move.info) {
+            const legData = buildFocusedMoveData({ legIdx, fromId: a.id, toId: b.id, draftMove: null });
+            if (legData && legData.steps.length) {
+              let idx = legData.steps.findIndex((s) => legFrac <= s.simFrac1 + 1e-6);
+              if (idx < 0) idx = legData.steps.length - 1;
+              const st = legData.steps[idx];
+              const span = Math.max(1e-6, st.simFrac1 - st.simFrac0);
+              const stepFrac = Math.max(0, Math.min(1, (legFrac - st.simFrac0) / span));
+              const pt = pointOnLeg(st.leg, stepFrac);
+              return buildLiveHudOutput("sim", st, idx, stepFrac, pt);
+            }
+          }
+        }
+        return null;
+      }
+
+      // 실시간 GPS ('내 위치') 활성 시: 현재 좌표를 가장 가까운 세부 구간에 투영
+      // (지하철은 탑승 시점~하차 시점 구간 안에 있을 때만 전체 노선도 표시)
+      if (state.myLoc && typeof state.myLoc.lat === "number" && typeof state.myLoc.lng === "number") {
+        const [gx, gy] = project(state.myLoc.lng, state.myLoc.lat);
+        const candidates = [];
+        if (focusedData && focusedData.steps.length) {
+          candidates.push(focusedData);
+        } else {
+          for (let i = 0; i < ROUTE_STOPS.length - 1; i++) {
+            const b = ROUTE_STOPS[i + 1];
+            if (b && b.move && b.move.info) {
+              const d = buildFocusedMoveData({ legIdx: i, fromId: ROUTE_STOPS[i].id, toId: b.id, draftMove: null });
+              if (d && d.steps.length) candidates.push(d);
+            }
+          }
+        }
+        let best = null;
+        for (const bundle of candidates) {
+          bundle.steps.forEach((st, idx) => {
+            const projHit = projectPointToLeg(st.leg, gx, gy);
+            if (!projHit) return;
+            const distM = meters(state.myLoc.lat, state.myLoc.lng, projHit.pt.lat, projHit.pt.lng);
+            const maxSnapM = st.kind === "walk" ? 280 : st.kind === "bus" ? 800 : 2200;
+            if (distM <= maxSnapM && (!best || distM < best.distM)) {
+              best = { distM, st, idx, frac: projHit.frac, pt: { x: gx, y: gy, lat: state.myLoc.lat, lng: state.myLoc.lng } };
+            }
+          });
+        }
+        if (best) {
+          return buildLiveHudOutput("gps", best.st, best.idx, best.frac, best.pt);
+        }
+      }
+      return null;
+    }
+
+    function computeCameraForLatLngs(pts, opts = {}) {
+      if (!Array.isArray(pts) || !pts.length) return null;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const p of pts) {
+        if (!p || typeof p.lat !== "number" || typeof p.lng !== "number") continue;
+        const [px, py] = project(p.lng, p.lat);
+        if (px < minX) minX = px;
+        if (px > maxX) maxX = px;
+        if (py < minY) minY = py;
+        if (py > maxY) maxY = py;
+      }
+      if (!Number.isFinite(minX)) return null;
+      const minSpan = opts.minSpan || 18;
+      const spanX = Math.max(minSpan, maxX - minX);
+      const spanY = Math.max(minSpan * 0.85, maxY - minY);
+      const marginX = opts.marginX || 0.66;
+      const marginY = opts.marginY || 0.56; // 하단 시뮬레이션 바 + 상단 여백 확보
+      const maxZ = opts.maxZoom || MAX_ZOOM;
+      const targetZoom = Math.min(maxZ, Math.max(MIN_ZOOM, Math.min((SVG_W * marginX) / spanX, (SVG_H * marginY) / spanY)));
+      const yShift = (opts.yBiasPx || 22) / Math.max(0.5, targetZoom);
+      return {
+        zoom: targetZoom,
+        panX: SVG_W / 2 - (minX + maxX) / 2,
+        panY: SVG_H / 2 - (minY + maxY) / 2 - yShift
+      };
+    }
+
+    function computeStepCamera(st, focusedData) {
+      if (!st) return null;
+      // 표준: 버스 · 지하철 모두 전체 노선이 아니라 실제 탑승~하차 구간(st.latLngs)을 기준으로 확대·축소한다
+      const pts = [];
+      if (Array.isArray(st.latLngs)) {
+        for (const p of st.latLngs) pts.push({ lat: p.lat, lng: p.lng });
+      }
+      if (!pts.length && focusedData) {
+        pts.push(focusedData.fromStop, focusedData.toStop);
+      }
+      if (st.kind === "walk") {
+        // 걷기 구간: 거리 축척에 맞춰 충분히 확대(약 150~400m 시야)해 보행 애니메이션이 또렷하게 보이게 한다
+        return computeCameraForLatLngs(pts, {
+          minSpan: 0.9,
+          marginX: 0.46,
+          marginY: 0.40,
+          maxZoom: 165,
+          yBiasPx: 26
+        });
+      }
+      if (st.kind === "bus") {
+        // 버스 탑승 구간: 탑승~하차 구간 기준으로 확대해 정거장 통과 과정을 선명하게 본다
+        return computeCameraForLatLngs(pts, {
+          minSpan: 2.2,
+          marginX: 0.54,
+          marginY: 0.46,
+          maxZoom: 90,
+          yBiasPx: 26
+        });
+      }
+      if (st.kind === "transfer") {
+        return computeCameraForLatLngs(pts, {
+          minSpan: 12,
+          marginX: 0.56,
+          marginY: 0.48,
+          maxZoom: 28,
+          yBiasPx: 26
+        });
+      }
+      if (st.kind === "subway") {
+        // 지하철 탑승 구간: 탑승역~하차역 노선 구간 기준으로 확대·축소(장거리 2호선 · 단거리 1호선 모두 최적화)
+        return computeCameraForLatLngs(pts, {
+          minSpan: 5.5,
+          marginX: 0.60,
+          marginY: 0.54,
+          maxZoom: 26,
+          yBiasPx: 26
+        });
+      }
+      return computeCameraForLatLngs(pts, {
+        minSpan: 20,
+        marginX: 0.62,
+        marginY: 0.52,
+        maxZoom: 16,
+        yBiasPx: 26
+      });
+    }
+
+    function flyLeafletToStep(st, focusedData, duration = 0.45) {
+      if (!leafletMap || !window.L || !st) return;
+      const L = window.L;
+      if (st.kind === "transfer" && typeof st.destLat === "number" && typeof st.destLng === "number") {
+        leafletMap.flyTo([st.destLat, st.destLng], 15, { duration });
+        return;
+      }
+      // 표준: 버스 · 지하철 모두 실제 탑승~하차 구간(st.latLngs) 기준으로 확대·축소
+      const pts = st.latLngs && st.latLngs.length >= 2
+        ? st.latLngs
+        : (focusedData ? [focusedData.fromStop, focusedData.toStop] : []);
+      if (pts.length >= 2) {
+        const maxZ = st.kind === "walk" ? 18 : st.kind === "bus" ? 17 : st.kind === "subway" ? 15 : 14;
+        const padTL = st.kind === "walk" ? [80, 88] : st.kind === "bus" ? [64, 80] : [56, 76];
+        const padBR = st.kind === "walk" ? [80, 108] : st.kind === "bus" ? [64, 108] : [56, 108];
+        leafletMap.flyToBounds(L.latLngBounds(pts.map((p) => [p.lat, p.lng])), {
+          paddingTopLeft: padTL,
+          paddingBottomRight: padBR,
+          maxZoom: maxZ,
+          duration
+        });
+      }
+    }
+
+    function renderLegend(focusedData, liveTransit) {
+      if (!legendEl) return;
+      if (focusedData && focusedData.steps && focusedData.steps.length) {
+        const activeIdx = liveTransit ? liveTransit.stepIdx : state.focusedStepIdx;
+        const stepKey = focusedData.steps.map((st) => `${st.idx}:${st.kind}:${st.color}:${st.label || st.transport}`).join("|");
+        if (legendEl.dataset.legendMode !== "steps" || legendEl.dataset.legendKey !== stepKey) {
+          legendEl.dataset.legendMode = "steps";
+          legendEl.dataset.legendKey = stepKey;
+          legendEl.innerHTML = focusedData.steps.map((st, idx) => {
+            const dashStyle = st.kind === "walk"
+              ? `background: repeating-linear-gradient(90deg, ${st.color} 0 3px, transparent 3px 6px)`
+              : st.kind === "transfer"
+                ? `background: radial-gradient(circle, var(--bg) 2px, ${st.color} 3px)`
+                : `background:${st.color}`;
+            return `
+              <button type="button" class="cg-map-legend-row map-legend-step-btn" data-legend-step="${idx}" aria-pressed="${idx === activeIdx}">
+                <i class="cg-map-swatch" style="${dashStyle}"></i>
+                <span>${escHtml(st.label || st.transport)}</span>
+              </button>
+            `;
+          }).join("");
+        } else {
+          legendEl.querySelectorAll("[data-legend-step]").forEach((btn) => {
+            btn.setAttribute("aria-pressed", String(Number(btn.dataset.legendStep) === activeIdx));
+          });
+        }
+        return;
+      }
+      if (legendEl.dataset.legendMode !== "days") {
+        legendEl.dataset.legendMode = "days";
+        legendEl.dataset.legendKey = "";
+        legendEl.innerHTML = ROUTE_DAYS.map((d) => `
+          <button type="button" class="cg-map-legend-row map-legend-day-btn" data-legend-day="${d.day}" aria-pressed="${state.selectedDay === d.day}">
+            <i class="cg-map-swatch" style="background:${daySwatchBackground(d)}"></i>
+            <span>${escHtml(d.title)}</span>
+          </button>
+        `).join("");
+      } else {
+        legendEl.querySelectorAll("[data-legend-day]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(Number(btn.dataset.legendDay) === state.selectedDay));
+        });
+      }
+    }
+
+    function syncSimBar(focusedData, liveTransit) {
+      if (!simBarEl) return;
+      if (!focusedData || !focusedData.steps || !focusedData.steps.length) {
+        simBarEl.hidden = true;
+        return;
+      }
+      simBarEl.hidden = false;
+      const activeIdx = liveTransit ? liveTransit.stepIdx : -1;
+      if (simPlayBtn) {
+        const desiredIcon = state.playing ? "pause" : "play";
+        // 중요: 매 프레임 innerHTML을 덮어쓰면 클릭 중 SVG 대상이 파괴되어 일시정지 click 이벤트가 누락된다
+        if (simPlayBtn.dataset.iconState !== desiredIcon) {
+          simPlayBtn.dataset.iconState = desiredIcon;
+          simPlayBtn.innerHTML = icon(desiredIcon, "ico-sm");
+          simPlayBtn.title = state.playing ? "일시정지" : "구간 시뮬레이션 재생";
+          simPlayBtn.setAttribute("aria-label", simPlayBtn.title);
+          simPlayBtn.setAttribute("aria-pressed", String(state.playing));
+        }
+      }
+      if (simStatusEl) {
+        let nextStatus = "";
+        if (liveTransit && liveTransit.liveLabel) {
+          nextStatus = liveTransit.liveLabel;
+        } else if (liveTransit && liveTransit.step) {
+          const pct = Math.round((liveTransit.stepFrac || 0) * 100);
+          nextStatus = `${liveTransit.step.label || liveTransit.step.transport} · ${liveTransit.step.destName || ""} (${pct}%)`.trim();
+        } else {
+          const Transit = window.SiteModules && window.SiteModules.MapTransit;
+          const tot = Transit && Transit.formatMinutes ? Transit.formatMinutes(focusedData.totalMin) : `${focusedData.totalMin}분`;
+          nextStatus = `${focusedData.fromStop.name} → ${focusedData.toStop.name} · ${tot}`;
+        }
+        if (simStatusEl.textContent !== nextStatus) simStatusEl.textContent = nextStatus;
+      }
+      if (simRangeEl && !isScrubbingSim) {
+        const val = String(Math.round(Math.max(0, Math.min(1, state.progress || 0)) * 1000));
+        if (simRangeEl.value !== val) simRangeEl.value = val;
+      }
+      if (simTrackEl) {
+        const segKey = focusedData.steps.map((s) => `${s.idx}:${s.kind}:${s.color}:${s.simSec.toFixed(1)}`).join("|");
+        if (simTrackEl.dataset.segKey !== segKey) {
+          simTrackEl.dataset.segKey = segKey;
+          simTrackEl.innerHTML = focusedData.steps.map((st, idx) => `
+            <button type="button" class="cg-map-sim-seg${st.kind === "transfer" ? " is-transfer" : ""}" data-sim-step="${idx}" style="flex:${st.simSec.toFixed(3)};background:${st.color}" title="${escHtml(st.label || st.transport)}" aria-label="${escHtml(st.label || st.transport)} 구간으로 이동"></button>
+          `).join("");
+        }
+        simTrackEl.querySelectorAll("[data-sim-step]").forEach((el) => {
+          el.classList.toggle("is-active", Number(el.dataset.simStep) === activeIdx);
+        });
+      }
+    }
+
+    function jumpToFocusedStep(stepIdx) {
+      if (!state.focusedMove) return;
+      const focusedData = buildFocusedMoveData(state.focusedMove);
+      if (!focusedData || !focusedData.steps.length) return;
+      const idx = Math.max(0, Math.min(focusedData.steps.length - 1, stepIdx));
+      const st = focusedData.steps[idx];
+      state.focusedStepIdx = idx;
+      // 정확히 해당 구간 · 승차 · 환승 시작 경계(simFrac0 + 최소 오차)에 맞춰 이전/이후 화살표가 환승 시기와 1:1 일치
+      const EPS = 0.0005;
+      state.progress = idx === 0 ? EPS : Math.min(0.999, st.simFrac0 + EPS);
+      lastSimStepIdx = idx;
+      simCameraTarget = null;
+      const cam = computeStepCamera(st, focusedData);
+      if (state.layer === "satellite" && leafletMap && window.L) {
+        lastLeafletRouteKey = "";
+        drawLeafletRoute();
+        flyLeafletToStep(st, focusedData, 0.45);
+      } else {
+        if (cam) {
+          state.zoom = cam.zoom;
+          state.panX = cam.panX;
+          state.panY = cam.panY;
+        }
+        renderSvg();
+      }
+    }
+
+    function stepFocusedPrev() {
+      const fd = state.focusedMove ? buildFocusedMoveData(state.focusedMove) : null;
+      if (!fd || !fd.steps.length) return;
+      const lt = resolveLiveTransit(fd);
+      if (!lt) {
+        jumpToFocusedStep(0);
+        return;
+      }
+      // 현재 구간/환승 시작에서 20% 이상 진행 중이면 먼저 현재 구간 시작(환승 경계)으로 스냅, 아니면 이전 구간/환승으로
+      if (lt.stepFrac > 0.20) jumpToFocusedStep(lt.stepIdx);
+      else jumpToFocusedStep(Math.max(0, lt.stepIdx - 1));
+    }
+
+    function stepFocusedNext() {
+      const fd = state.focusedMove ? buildFocusedMoveData(state.focusedMove) : null;
+      if (!fd || !fd.steps.length) return;
+      const lt = resolveLiveTransit(fd);
+      if (!lt) {
+        jumpToFocusedStep(0);
+        return;
+      }
+      jumpToFocusedStep(Math.min(fd.steps.length - 1, lt.stepIdx + 1));
+    }
+
+    function syncFocusPill() {
+      if (!focusPillEl || !focusLabelEl) return;
+      if (!state.focusedMove) {
+        focusPillEl.hidden = true;
+        if (simBarEl) simBarEl.hidden = true;
+        return;
+      }
+      const fromSt = ROUTE_STOPS.find((s) => s.id === state.focusedMove.fromId) || ROUTE_STOPS[state.focusedMove.legIdx];
+      const toSt = ROUTE_STOPS.find((s) => s.id === state.focusedMove.toId) || ROUTE_STOPS[state.focusedMove.legIdx + 1];
+      if (!fromSt || !toSt) {
+        focusPillEl.hidden = true;
+        return;
+      }
+      focusLabelEl.textContent = `${fromSt.name} → ${toSt.name}`;
+      if (focusDetailBtn) {
+        const hasSaved = Boolean(toSt.move && toSt.move.by);
+        focusDetailBtn.hidden = !hasSaved;
+      }
+      focusPillEl.hidden = false;
+    }
+
+    function setFocusedMove(nextFm, fit = true) {
+      const prevKey = state.focusedMove ? `${state.focusedMove.fromId}>${state.focusedMove.toId}` : "";
+      const nextKey = nextFm ? `${nextFm.fromId}>${nextFm.toId}` : "";
+      if (prevKey !== nextKey) {
+        state.progress = 0;
+        state.focusedStepIdx = -1;
+        lastSimStepIdx = -1;
+        simCameraTarget = null;
+        if (state.playing) setPlaying(false);
+      }
+      state.focusedMove = nextFm || null;
+      lastLeafletRouteKey = "";
+      syncFocusPill();
+      renderTitlebar();
+      renderNotes();
+      if (!state.focusedMove) {
+        renderLegend(null, null);
+        if (fit) {
+          state.zoom = 1;
+          state.panX = 0;
+          state.panY = 0;
+        }
+        if (state.layer === "satellite" && leafletMap) {
+          syncLeafletMarkers(fit);
+        } else {
+          renderSvg();
+        }
+        return;
+      }
+      const fromStop = ROUTE_STOPS.find((s) => s.id === state.focusedMove.fromId) || ROUTE_STOPS[state.focusedMove.legIdx];
+      const toStop = ROUTE_STOPS.find((s) => s.id === state.focusedMove.toId) || ROUTE_STOPS[state.focusedMove.legIdx + 1];
+      if (fit && fromStop && toStop) {
+        focusMoveOnMap(fromStop, toStop, state.focusedMove.draftMove || null, false);
+      } else {
+        if (state.layer === "satellite" && leafletMap) syncLeafletMarkers(false);
+        else renderSvg();
+      }
+    }
+
+    function exitFocusedMove() {
+      if (!state.focusedMove) return;
+      setFocusedMove(null, true);
+    }
+
+    /** 지도 서랍 「지도정렬」 버튼 · 이동 집중 보기: 해당 이동(출발지·세부 구간·도착지)만 시작과 끝으로 인식하고 화면 중심으로 이동 · 확대 */
+    function focusMoveOnMap(fromStop, toStop, customMove = null, scrollIntoView = true) {
+      if (!fromStop || !toStop) return;
+      const fromIdx = ROUTE_STOPS.findIndex((s) => s.id === fromStop.id);
+      const fm = {
+        legIdx: Math.max(0, fromIdx),
+        fromId: fromStop.id,
+        toId: toStop.id,
+        draftMove: customMove || null
+      };
+      if (!state.focusedMove || state.focusedMove.fromId !== fm.fromId || state.focusedMove.toId !== fm.toId) {
+        state.progress = 0;
+        if (state.playing) setPlaying(false);
+      }
+      state.focusedMove = fm;
+      syncFocusPill();
+
+      const focusedData = buildFocusedMoveData(fm);
+      const pts = [{ lat: fromStop.lat, lng: fromStop.lng }, { lat: toStop.lat, lng: toStop.lng }];
+      if (focusedData && focusedData.steps.length) {
+        for (const st of focusedData.steps) {
+          if (Array.isArray(st.latLngs)) {
+            const stride = Math.max(1, Math.floor(st.latLngs.length / 8));
+            for (let i = 0; i < st.latLngs.length; i += stride) {
+              pts.push({ lat: st.latLngs[i].lat, lng: st.latLngs[i].lng });
+            }
+          }
+          if (typeof st.destLat === "number" && typeof st.destLng === "number") {
+            pts.push({ lat: st.destLat, lng: st.destLng });
+          }
+        }
+      } else {
+        const leg = fromIdx >= 0 ? routeLegs[fromIdx] : null;
+        if (leg && leg.pts && leg.pts.length > 2) {
+          const step = Math.max(1, Math.floor(leg.pts.length / 10));
+          for (let i = 0; i < leg.pts.length; i += step) pts.push({ lat: leg.pts[i].lat, lng: leg.pts[i].lng });
+        }
+      }
+
+      state.selectedId = toStop.id;
+      renderNotes();
+      if (state.layer === "satellite" && leafletMap && window.L) {
+        syncLeafletMarkers(false);
+        const bounds = window.L.latLngBounds(pts.map((p) => [p.lat, p.lng]));
+        leafletMap.flyToBounds(bounds, { padding: [56, 56], maxZoom: 15, duration: 0.6 });
+      } else {
+        const cam = computeCameraForLatLngs(pts, { marginX: 0.64, marginY: 0.54, yBiasPx: 26 });
+        if (cam) {
+          state.zoom = cam.zoom;
+          state.panX = cam.panX;
+          state.panY = cam.panY;
+          renderSvg();
+        }
+      }
+      if (scrollIntoView && card && typeof card.scrollIntoView === "function") {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     }
 
     function renderSvg() {
@@ -1466,17 +2705,31 @@ window.SiteModules.MapDemo = (function () {
         provEdges = provDraw.edges || "";
       }
 
+      // 3. 집중 이동 · 실시간/시뮬레이션 상태 해석 (지하철 탑승~하차 구간에서만 도로 자동 숨김 + 노선도 표시)
+      const focusedData = state.focusedMove ? buildFocusedMoveData(state.focusedMove) : null;
+      const liveTransit = resolveLiveTransit(focusedData);
+      const isPlayback = state.playing || state.progress > 0;
+      const hideRoadsForSubway = !!(liveTransit && liveTransit.hideRoads);
+      svg.dataset.focusMove = focusedData ? "1" : "0";
+      svg.dataset.roadsHidden = hideRoadsForSubway ? "1" : "0";
+      svg.dataset.liveMode = liveTransit
+        ? (liveTransit.isTransferStop ? "transfer" : (liveTransit.enhanced || "walk"))
+        : "";
+
+      renderLegend(focusedData, liveTransit);
+      syncSimBar(focusedData, liveTransit);
+
       let subEdgesMarkup = "";
-      if (geoData.subTopo) {
+      if (geoData.subTopo && !hideRoadsForSubway) {
         const subDraw = drawEdges(geoData.subTopo, fr);
         if (subDraw.edges) {
           subEdgesMarkup = `<path class="cg-map-edge cg-map-edge-sub" d="${subDraw.edges}"/>`;
         }
       }
 
-      // 3. 도로 배경 (일정 축척 미만으로 축소하면 숨김 · 가시 영역 이동 시 동적 1°×1° 칸 로딩)
+      // 3b. 도로 배경 (일정 축척 미만 또는 지하철 실시간/시뮬레이션 시 숨김 · 가시 영역 이동 시 동적 1°×1° 칸 로딩)
       const pxPerDeg = (fr.scale || 1) * proj.baseScale;
-      const showRoadsAtZoom = state.roadLevel > 0 && pxPerDeg >= ROAD_MIN_PX_PER_DEG;
+      const showRoadsAtZoom = state.roadLevel > 0 && pxPerDeg >= ROAD_MIN_PX_PER_DEG && !hideRoadsForSubway;
       let roadsMarkup = "";
       if (showRoadsAtZoom) {
         const [wLng, nLat] = unproject(fr.x0, fr.y0);
@@ -1503,89 +2756,400 @@ window.SiteModules.MapDemo = (function () {
         }
       }
 
-      // 4. 이동 경로 (.cg-map-seg-case 표면색 테두리 + .cg-map-seg 강조/재생선)
-      const isPlayback = state.playing || state.progress > 0;
-      const clampedProg = Math.max(0, Math.min(routeLegs.length, state.progress || 0));
-      const curLegIdx = Math.max(0, Math.min(routeLegs.length - 1, Math.floor(clampedProg)));
-      const curLegFrac = Math.max(0, Math.min(1, clampedProg - curLegIdx));
+      // 3c. 지하철 탑승~하차 구간 시 권역 전체 노선도 표시 (실제 OSM 곡선 tracks.json + 이용 노선 강조 · 타 노선 음영)
+      let subwayOverlayMarkup = "";
+      const subwayBadgeCandidates = [];
+      if (liveTransit && liveTransit.enhanced === "subway") {
+        const cc = byosMeta.country || "kr";
+        const rmap = getCachedSubwayRegionMap(cc, liveTransit.activeSubwayRegion || "");
+        if (rmap && Array.isArray(rmap.lines)) {
+          const activeIds = new Set(
+            Array.isArray(liveTransit.activeSubwayLineIds) && liveTransit.activeSubwayLineIds.length
+              ? liveTransit.activeSubwayLineIds
+              : (liveTransit.activeSubwayLineId ? [liveTransit.activeSubwayLineId] : [])
+          );
+          const dimCases = [];
+          const dimPaths = [];
+          const dimStops = [];
+          const activeCases = [];
+          const activeLinePaths = [];
+          const dimStopR = (2.1 * inv).toFixed(2);
+          for (const ln of rmap.lines) {
+            const isUsed = activeIds.has(ln.id);
+            const sourcePolys = Array.isArray(ln.trackPolylines) && ln.trackPolylines.length ? ln.trackPolylines : (ln.polylines || []);
+            let longestMid = null;
+            let longestCount = 0;
+            const ds = sourcePolys.map((poly) => {
+              let seg = "";
+              for (let i = 0; i < poly.length; i++) {
+                const [px, py] = project(poly[i].lng, poly[i].lat);
+                seg += `${i ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`;
+              }
+              if (poly.length > longestCount) {
+                longestCount = poly.length;
+                const mp = poly[Math.floor(poly.length / 2)];
+                const [mx, my] = project(mp.lng, mp.lat);
+                longestMid = { x: mx, y: my };
+              }
+              return seg;
+            }).filter(Boolean).join("");
+            if (!ds) continue;
+            if (isUsed) {
+              activeCases.push(`<path class="cg-map-subway-line-case" d="${ds}"/>`);
+              activeLinePaths.push(`<path class="cg-map-subway-line" data-subway-line="${escHtml(ln.id)}" d="${ds}" style="stroke:${ln.color}"/>`);
+            } else {
+              // 표준: 타 노선도 대외 공식 노선색(ln.color)을 그대로 유지하되 음영(투명도)으로 구분한다
+              dimCases.push(`<path class="cg-map-subway-dim-case" d="${ds}"/>`);
+              dimPaths.push(`<path class="cg-map-subway-dim" data-subway-line="${escHtml(ln.id)}" data-line-color="${escHtml(ln.color)}" d="${ds}" style="stroke:${ln.color}"/>`);
+              const stList = Array.isArray(ln.stations) ? ln.stations : [];
+              const stride = Math.max(1, Math.floor(stList.length / 18));
+              for (let si = 0; si < stList.length; si += stride) {
+                const stp = stList[si];
+                if (typeof stp.lat !== "number" || typeof stp.lng !== "number") continue;
+                const [sx, sy] = project(stp.lng, stp.lat);
+                dimStops.push(`<circle class="cg-map-subway-dim-stop" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${dimStopR}" style="stroke:${ln.color}"/>`);
+              }
+              if (longestMid && ln.badgeLabel) {
+                subwayBadgeCandidates.push({ id: ln.id, label: ln.badgeLabel, color: ln.color, x: longestMid.x, y: longestMid.y });
+              }
+            }
+          }
+          subwayOverlayMarkup = dimCases.join("") + dimPaths.join("") + dimStops.join("") + activeCases.join("") + activeLinePaths.join("");
+        }
+      }
+
+      // 4. 이동 경로 (.cg-map-seg-case 표면색 테두리 + .cg-map-seg 구간별 고유 색 · 환승 분할 · 이동 수단 배지)
       const activeDayObj = state.selectedDay ? ROUTE_DAYS.find((d) => d.day === state.selectedDay) : null;
 
       let routeCases = "";
       let routeLines = "";
+      let extraOverlayLines = "";
       let moverMarkup = "";
-
-      routeLegs.forEach((leg, idx) => {
-        const fullD = legPathD(leg);
-        const legDay = ROUTE_DAYS.find((d) => d.legs.includes(idx));
-        const dayColorStyle = !isPlayback && legDay ? ` style="stroke:${legDay.color}"` : "";
-        const dimCls = activeDayObj && !activeDayObj.legs.includes(idx) ? " cg-map-dim" : "";
-        let cls = "";
-        if (isPlayback) {
-          if (idx < curLegIdx || state.progress >= routeLegs.length) cls = " is-played";
-          else if (idx === curLegIdx) cls = " is-now";
-        }
-        routeCases += `<path class="cg-map-seg-case${cls === " is-now" ? " is-now" : ""}${dimCls}" d="${fullD}"/>`;
-        if (isPlayback && idx === curLegIdx && state.progress < routeLegs.length) {
-          routeLines += `<path class="cg-map-seg${dimCls}" d="${fullD}"/>`;
-          const partialD = legPathD(leg, curLegFrac);
-          if (partialD) routeLines += `<path class="cg-map-seg is-now${dimCls}" d="${partialD}"/>`;
-        } else {
-          routeLines += `<path class="cg-map-seg${cls}${dimCls}" d="${fullD}"${dayColorStyle}/>`;
-        }
-      });
-
-      if (isPlayback && routeLegs.length) {
-        const activeLeg = clampedProg >= routeLegs.length
-          ? routeLegs[routeLegs.length - 1]
-          : routeLegs[curLegIdx];
-        const frac = clampedProg >= routeLegs.length ? 1 : curLegFrac;
-        const pt = pointOnLeg(activeLeg, frac);
-        moverMarkup = `<circle class="cg-map-mover" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${(6.5 * inv).toFixed(2)}"/>`;
-      }
-
-      // 5. 경유지 번호 핀 + plans 충돌 회피 알고리즘(callouts.ts) 기반 이름표 · 끌줄 배치
+      let liveHudMarkup = "";
+      const allRenderParts = [];
+      const routeSegsPx = [];
       const pxScale = fr.scale || 1;
       const toPx = (x, y) => [x * pxScale, y * pxScale];
       const toSvg = (px, py) => [px / pxScale, py / pxScale];
-      const routeSegsPx = [];
-      routeLegs.forEach((leg) => {
+
+      const pushSegsPx = (leg) => {
+        if (!leg || !leg.pts) return;
         const pts = leg.pts;
-        const step = Math.max(1, Math.floor(pts.length / 40));
-        for (let i = 0; i < pts.length - 1; i += step) {
-          const j = Math.min(pts.length - 1, i + step);
+        const stride = Math.max(1, Math.floor(pts.length / 40));
+        for (let i = 0; i < pts.length - 1; i += stride) {
+          const j = Math.min(pts.length - 1, i + stride);
           const a = toPx(pts[i].x, pts[i].y);
           const b = toPx(pts[j].x, pts[j].y);
           routeSegsPx.push([a[0], a[1], b[0], b[1]]);
         }
-      });
-      const spotsPx = projectedStops.map((s) => {
+      };
+
+      const renderBusFullAndActive = (st, emphasize, curLive) => {
+        if (st.fullRouteLeg) {
+          const fullD = legPathD(st.fullRouteLeg);
+          if (fullD) {
+            extraOverlayLines += `<path class="cg-map-bus-full-case" d="${fullD}"/>`;
+            extraOverlayLines += `<path class="cg-map-bus-full${emphasize ? " is-live" : ""}" data-step-kind="bus-full" d="${fullD}" style="stroke:${st.color}"/>`;
+          }
+        }
+        // 전체 노선 배경 정류장 점 (미탑승 구간은 흐리고 작게)
+        const outsideStops = Array.isArray(st.fullRouteStopMarkers) ? st.fullRouteStopMarkers : [];
+        if (outsideStops.length >= 2) {
+          const outR = (2.3 * inv).toFixed(2);
+          extraOverlayLines += outsideStops.map((p) => {
+            if (typeof p.lat !== "number" || typeof p.lng !== "number") return "";
+            const [bx, by] = project(p.lng, p.lat);
+            return `<circle class="cg-map-bus-stop is-outside" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${outR}" stroke="${st.color}"/>`;
+          }).join("");
+        }
+        // 탑승~하차 구간 정류장 점 (지나온 정류장 · 현재 통과 정류장 · 남은 정류장 구분 표시)
+        const riddenStops = Array.isArray(st.stopMarkers) && st.stopMarkers.length >= 2
+          ? st.stopMarkers
+          : outsideStops;
+        const fracs = Array.isArray(st.stopProgressFracs) ? st.stopProgressFracs : [];
+        const curFrac = curLive && curLive.step === st ? curLive.stepFrac : -1;
+        const passingIdx = curLive && curLive.step === st && typeof curLive.passingStopIdx === "number" ? curLive.passingStopIdx : -1;
+        if (riddenStops.length >= 2) {
+          const rNorm = (4.2 * inv).toFixed(2);
+          const rPass = (5.8 * inv).toFixed(2);
+          const rHalo = (9.2 * inv).toFixed(2);
+          extraOverlayLines += riddenStops.map((p, si) => {
+            if (typeof p.lat !== "number" || typeof p.lng !== "number") return "";
+            const [bx, by] = project(p.lng, p.lat);
+            const f = fracs[si] != null ? fracs[si] : (si / Math.max(1, riddenStops.length - 1));
+            const isPassing = curFrac >= 0 && (si === passingIdx || Math.abs(f - curFrac) <= 0.075);
+            const isPassed = curFrac >= 0 && !isPassing && f < curFrac;
+            const stateCls = isPassing ? " is-passing" : isPassed ? " is-passed" : " is-upcoming";
+            const fillStyle = isPassed ? `fill:${st.color};stroke:var(--bg)` : `stroke:${st.color}`;
+            const halo = isPassing
+              ? `<circle class="cg-map-bus-stop-halo" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${rHalo}" style="stroke:${st.color}"/>`
+              : "";
+            return `${halo}<circle class="cg-map-bus-stop is-ridden${stateCls}" data-stop-idx="${si}" data-stop-state="${isPassing ? "passing" : isPassed ? "passed" : "upcoming"}" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${isPassing ? rPass : rNorm}" style="${fillStyle}"/>`;
+          }).join("");
+        }
+      };
+
+      const renderSubwayStationsDots = (st, curLive) => {
+        const pts = (Array.isArray(st.stopMarkers) && st.stopMarkers.length >= 2)
+          ? st.stopMarkers.map((p) => { const [x, y] = project(p.lng, p.lat); return { x, y, name: p.name }; })
+          : (st && st.leg && st.leg.pts && st.leg.pts.length >= 2 ? st.leg.pts : []);
+        if (pts.length < 2) return "";
+        const fracs = Array.isArray(st.stopProgressFracs) ? st.stopProgressFracs : [];
+        const curFrac = curLive && curLive.step === st ? curLive.stepFrac : -1;
+        const passingIdx = curLive && curLive.step === st && typeof curLive.passingStopIdx === "number" ? curLive.passingStopIdx : -1;
+        const sr = (3.6 * inv).toFixed(2);
+        const srPass = (5.4 * inv).toFixed(2);
+        return pts.map((p, si) => {
+          const f = fracs[si] != null ? fracs[si] : (si / Math.max(1, pts.length - 1));
+          const isPassing = curFrac >= 0 && (si === passingIdx || Math.abs(f - curFrac) <= 0.025);
+          const isPassed = curFrac >= 0 && !isPassing && f < curFrac;
+          const fillStyle = isPassed ? `fill:${st.color};stroke:var(--bg)` : `stroke:${st.color}`;
+          return `<circle class="cg-map-subway-stop${isPassing ? " is-passing" : isPassed ? " is-passed" : ""}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isPassing ? srPass : sr}" style="${fillStyle}"/>`;
+        }).join("");
+      };
+
+      let xferNodesMarkup = "";
+      const xferLabelCandidates = [];
+      let activePins = [];
+
+      if (focusedData) {
+        // 집중 이동 모드: 선택·편집 중인 이동만 시작(출발)과 끝(도착)으로 인식하고 각 세부 구간을 다른 색 + 레이블로 표시
+        const stepDots = [];
+        focusedData.steps.forEach((st, idx) => {
+          const isLiveThis = !!(liveTransit && liveTransit.stepIdx === idx);
+          const isOtherDim = !!(liveTransit && liveTransit.enhanced === "subway" && !isLiveThis && !(liveTransit.isTransferStop && (st.lineId === liveTransit.step.fromLineId || st.lineId === liveTransit.step.toLineId)));
+          const dimCls = isOtherDim ? " cg-map-dim" : "";
+
+          if (st.kind === "transfer") {
+            const pt0 = st.leg && st.leg.pts && st.leg.pts[0];
+            if (pt0) {
+              const rOut = ((isLiveThis ? 10.5 : 7.5) * inv).toFixed(2);
+              const rIn = ((isLiveThis ? 6.0 : 4.2) * inv).toFixed(2);
+              stepDots.push(
+                `<g class="cg-map-xfer-stop${isLiveThis ? " is-live" : ""}" data-step-kind="transfer" data-xfer-station="${escHtml(st.destName || "")}">` +
+                `<circle class="cg-map-xfer-stop-outer" cx="${pt0.x.toFixed(1)}" cy="${pt0.y.toFixed(1)}" r="${rOut}" stroke="${st.fromColor || st.color}"/>` +
+                `<circle class="cg-map-xfer-stop-inner" cx="${pt0.x.toFixed(1)}" cy="${pt0.y.toFixed(1)}" r="${rIn}" stroke="${st.toColor || "var(--fg)"}"/>` +
+                `</g>`
+              );
+              if (st.destName) xferLabelCandidates.push({ name: `${st.destName} (환승)`, x: pt0.x, y: pt0.y, color: st.color });
+            }
+            return;
+          }
+
+          const d = legPathD(st.leg);
+          if (!d) return;
+          pushSegsPx(st.leg);
+
+          // 표준: 시내버스 전체 노선(점선) · 정류장 통과점은 실제 시내버스 탑승~하차 구간에서만 출력
+          if (st.kind === "bus" && isLiveThis && liveTransit && liveTransit.enhanced === "bus") {
+            renderBusFullAndActive(st, true, liveTransit);
+          }
+
+          const styleParts = [`stroke:${st.color}`];
+          if (st.kind === "walk") {
+            styleParts.push("stroke-dasharray:2 5");
+            if (isLiveThis && isPlayback) styleParts.push("opacity:0.35");
+          } else if (st.kind === "taxi") styleParts.push("stroke-dasharray:8 4");
+          else if (st.kind === "plane") styleParts.push("stroke-dasharray:8 6");
+
+          const segCls = `cg-map-seg${st.kind === "bus" ? " cg-map-bus-active" : ""}${st.kind === "subway" && isLiveThis ? " cg-map-subway-active" : ""}${dimCls}`;
+          routeCases += `<path class="cg-map-seg-case${dimCls}" d="${d}"/>`;
+          routeLines += `<path class="${segCls}" data-step-idx="${idx}" data-step-kind="${escHtml(st.kind)}" d="${d}" style="${styleParts.join(";")}"/>`;
+
+          // 걷기 시뮬레이션/실시간 진행 궤적 (교통망 확장 없이 보행 이동 애니메이션 가시화)
+          if (st.kind === "walk" && isLiveThis && isPlayback && liveTransit) {
+            const walkDoneD = legPathD(st.leg, liveTransit.stepFrac);
+            if (walkDoneD) {
+              routeLines += `<path class="cg-map-walk-progress" data-walk-progress="1" d="${walkDoneD}" style="stroke:#0f172a"/>`;
+            }
+          }
+
+          if (st.kind === "subway" && (!liveTransit || isLiveThis)) {
+            stepDots.push(renderSubwayStationsDots(st, liveTransit));
+          }
+
+          allRenderParts.push({
+            leg: st.leg,
+            color: st.color,
+            label: st.label,
+            isMain: st.kind !== "walk",
+            legIdx: focusedData.legIdx,
+            stepIdx: idx,
+            dimCls
+          });
+
+          // 중간 환승/경유 정류장·역 점 (라벨은 충돌 회피 레이어에서 중복·겹침 제거 후 배치)
+          if (idx < focusedData.steps.length - 1 && typeof st.destLat === "number" && typeof st.destLng === "number") {
+            const [tx, ty] = project(st.destLng, st.destLat);
+            const rXfer = (4.8 * inv).toFixed(2);
+            stepDots.push(`<circle class="cg-map-xfer-dot" data-xfer-name="${escHtml(st.destName)}" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${rXfer}" stroke="${st.color}"/>`);
+            if (st.destName) {
+              xferLabelCandidates.push({ name: st.destName, x: tx, y: ty, color: st.color });
+            }
+          }
+        });
+        xferNodesMarkup = stepDots.join("");
+
+        const [sx0, sy0] = project(focusedData.fromStop.lng, focusedData.fromStop.lat);
+        const [sx1, sy1] = project(focusedData.toStop.lng, focusedData.toStop.lat);
+        activePins = [
+          { ...focusedData.fromStop, x: sx0, y: sy0, badgeText: "출발", pinRole: "start" },
+          { ...focusedData.toStop, x: sx1, y: sy1, badgeText: "도착", pinRole: "end" }
+        ];
+      } else {
+        const clampedProg = Math.max(0, Math.min(routeLegs.length, state.progress || 0));
+        const curLegIdx = Math.max(0, Math.min(routeLegs.length - 1, Math.floor(clampedProg)));
+        const curLegFrac = Math.max(0, Math.min(1, clampedProg - curLegIdx));
+
+        routeLegs.forEach((leg, idx) => {
+          pushSegsPx(leg);
+          const dimCls = activeDayObj && !activeDayObj.legs.includes(idx) ? " cg-map-dim" : "";
+          let cls = "";
+          if (isPlayback) {
+            if (idx < curLegIdx || state.progress >= routeLegs.length) cls = " is-played";
+            else if (idx === curLegIdx) cls = " is-now";
+          }
+          if (isPlayback) {
+            const fullD = legPathD(leg);
+            routeCases += `<path class="cg-map-seg-case${cls === " is-now" ? " is-now" : ""}${dimCls}" d="${fullD}"/>`;
+            if (idx === curLegIdx && state.progress < routeLegs.length) {
+              routeLines += `<path class="cg-map-seg${dimCls}" d="${fullD}"/>`;
+              const partialD = legPathD(leg, curLegFrac);
+              if (partialD) routeLines += `<path class="cg-map-seg is-now${dimCls}" d="${partialD}"/>`;
+            } else {
+              routeLines += `<path class="cg-map-seg${cls}${dimCls}" d="${fullD}"/>`;
+            }
+            return;
+          }
+          const parts = buildLegRenderParts(idx);
+          parts.forEach((part) => {
+            const d = legPathD(part.leg);
+            if (!d) return;
+            const styleParts = [`stroke:${part.color}`];
+            if (part.dash) styleParts.push(`stroke-dasharray:${part.dash}`);
+            routeCases += `<path class="cg-map-seg-case${dimCls}" d="${d}"/>`;
+            routeLines += `<path class="cg-map-seg${dimCls}" d="${d}" style="${styleParts.join(";")}"/>`;
+            allRenderParts.push({ ...part, dimCls });
+          });
+        });
+
+        // 전체 일정 재생/GPS 중 활성 교통편(버스·지하철) 출력 강화
+        if (liveTransit && liveTransit.enhanced === "bus" && liveTransit.step) {
+          renderBusFullAndActive(liveTransit.step, true, liveTransit);
+          const actD = legPathD(liveTransit.step.leg);
+          if (actD) {
+            extraOverlayLines += `<path class="cg-map-seg cg-map-bus-active" d="${actD}" style="stroke:${liveTransit.step.color}"/>`;
+          }
+        } else if (liveTransit && liveTransit.enhanced === "subway" && liveTransit.step) {
+          const actD = legPathD(liveTransit.step.leg);
+          if (actD) {
+            extraOverlayLines += `<path class="cg-map-seg cg-map-subway-active" d="${actD}" style="stroke:${liveTransit.step.color}"/>`;
+            xferNodesMarkup += renderSubwayStationsDots(liveTransit.step, liveTransit);
+          }
+        }
+
+        activePins = projectedStops.map((s) => ({ ...s, badgeText: String(s.order), pinRole: "normal" }));
+      }
+
+      // 시뮬레이션 이동 점 + 실시간/시뮬레이션 따라다니는 남은 정거장·시간 레이블 (걷기는 확장 없음)
+      if (isPlayback) {
+        let moverPt = null;
+        if (liveTransit && liveTransit.pt) {
+          moverPt = liveTransit.pt;
+        } else if (routeLegs.length) {
+          const clampedProg = Math.max(0, Math.min(routeLegs.length, state.progress || 0));
+          const curLegIdx = Math.max(0, Math.min(routeLegs.length - 1, Math.floor(clampedProg)));
+          const curLegFrac = Math.max(0, Math.min(1, clampedProg - curLegIdx));
+          const activeLeg = clampedProg >= routeLegs.length ? routeLegs[routeLegs.length - 1] : routeLegs[curLegIdx];
+          moverPt = pointOnLeg(activeLeg, clampedProg >= routeLegs.length ? 1 : curLegFrac);
+        }
+        if (moverPt) {
+          const isWalkNow = Boolean(liveTransit && liveTransit.step && liveTransit.step.kind === "walk");
+          const mColor = isWalkNow ? "#0f172a" : ((liveTransit && liveTransit.step && liveTransit.step.color) || "var(--alert)");
+          const pulsePhase = state.playing ? (9.5 + 3.5 * Math.abs(Math.sin(performance.now() / 280))) : 11;
+          moverMarkup =
+            `<circle class="cg-map-mover-pulse" cx="${moverPt.x.toFixed(1)}" cy="${moverPt.y.toFixed(1)}" r="${(pulsePhase * inv).toFixed(2)}" style="stroke:${mColor}"/>` +
+            `<circle class="cg-map-mover" data-mover-kind="${escHtml((liveTransit && liveTransit.step && liveTransit.step.kind) || "route")}" cx="${moverPt.x.toFixed(1)}" cy="${moverPt.y.toFixed(1)}" r="${(6.5 * inv).toFixed(2)}" style="fill:${mColor}"/>`;
+        }
+      }
+
+      const visPx = {
+        x0: fr.x0 * pxScale + 8,
+        y0: fr.y0 * pxScale + 8,
+        x1: fr.x1 * pxScale - 8,
+        y1: fr.y1 * pxScale - (focusedData ? 84 : 8)
+      };
+
+      // 5. 경유지 번호 핀(집중 모드: 출발/도착 핀) + plans 충돌 회피 알고리즘(callouts.ts) 기반 이름표 · 끌줄 배치
+      const spotsPx = activePins.map((s) => {
         const [px, py] = toPx(s.x, s.y);
-        return { x: px, y: py, label: s.name, first: s.id === state.selectedId };
+        return { x: px, y: py, label: s.name, first: s.pinRole === "start" || s.id === state.selectedId };
       });
-      const keepBox = { x0: (fr.x0 + 16 / pxScale) * pxScale, y0: (fr.y0 + 16 / pxScale) * pxScale, x1: (fr.x1 - 16 / pxScale) * pxScale, y1: (fr.y1 - 16 / pxScale) * pxScale };
+      const keepBox = { x0: visPx.x0 + 8, y0: visPx.y0 + 8, x1: visPx.x1 - 8, y1: visPx.y1 - 8 };
       const callouts = placeCallouts(spotsPx, routeSegsPx, keepBox, fScale);
 
-      // 6. 행정 지도명(시도 · 주변국 · 시군구) 우선 회피 · 생략 배치 (플랜 핀 · 이름표 · 끌줄 · 경로선 우선)
+      // 6. 행정 지도명(시도 · 주변국 · 시군구) 우선 회피 · 생략 배치 (플랜 핀 · 이름표 · 끌줄 · 실시간 HUD · 경로선 우선)
       const planBoxes = [];
       const planLeaders = [];
-      projectedStops.forEach((s, idx) => {
+      activePins.forEach((s, idx) => {
         const [px, py] = toPx(s.x, s.y);
-        const pinR = (s.id === state.selectedId ? 12 : 10.5) + 3;
+        const pinR = (s.id === state.selectedId ? 12 : 10.5) + 4;
         planBoxes.push({ x0: px - pinR, y0: py - pinR, x1: px + pinR, y1: py + pinR });
         const co = callouts[idx];
         if (co) {
-          planBoxes.push({ x0: co.box.x0 - 3, y0: co.box.y0 - 3, x1: co.box.x1 + 3, y1: co.box.y1 + 3 });
+          planBoxes.push({ x0: co.box.x0 - 4, y0: co.box.y0 - 4, x1: co.box.x1 + 4, y1: co.box.y1 + 4 });
           planLeaders.push([co.p0[0], co.p0[1], co.ax, co.ay]);
           planLeaders.push([co.ax, co.ay, co.ax + co.side * co.w, co.ay]);
         }
       });
 
-      const visPx = {
-        x0: fr.x0 * pxScale + 6,
-        y0: fr.y0 * pxScale + 6,
-        x1: fr.x1 * pxScale - 6,
-        y1: fr.y1 * pxScale - 6
-      };
+      // 6b. 실시간 HUD (핀 · 출발/도착 이름표 · 뷰포트 가장자리를 모두 피해 겹침 0건 배치)
+      if (liveTransit && liveTransit.liveLabel && liveTransit.pt) {
+        const hudFontPx = 11 * fScale;
+        const hudH = Math.round(hudFontPx + 10);
+        const hudW = Math.round(estimateAdminLabelWidth(liveTransit.liveLabel, hudFontPx, true) + 24);
+        const hColor = (liveTransit.step && liveTransit.step.color) || "#2563eb";
+        const [ptPxX, ptPxY] = toPx(liveTransit.pt.x, liveTransit.pt.y);
+        const hudMaxX = visPx.x1 - 56;
+        const clampX = (cx) => Math.max(visPx.x0 + hudW / 2 + 4, Math.min(hudMaxX - hudW / 2 - 4, cx));
+        const clampY = (cy) => Math.max(visPx.y0 + hudH / 2 + 4, Math.min(visPx.y1 - hudH / 2 - 4, cy));
+        const candidates = [
+          { cx: clampX(ptPxX), cy: clampY(ptPxY - (hudH / 2 + 16)), pos: "above" },
+          { cx: clampX(ptPxX), cy: clampY(ptPxY + (hudH / 2 + 16)), pos: "below" },
+          { cx: clampX(ptPxX + hudW / 2 + 16), cy: clampY(ptPxY - (hudH / 2 + 14)), pos: "above" },
+          { cx: clampX(ptPxX - hudW / 2 - 16), cy: clampY(ptPxY - (hudH / 2 + 14)), pos: "above" },
+          { cx: clampX(ptPxX + hudW / 2 + 16), cy: clampY(ptPxY + (hudH / 2 + 14)), pos: "below" },
+          { cx: clampX(ptPxX - hudW / 2 - 16), cy: clampY(ptPxY + (hudH / 2 + 14)), pos: "below" },
+          { cx: clampX(ptPxX), cy: clampY(ptPxY - (hudH / 2 + 42)), pos: "above" },
+          { cx: clampX(ptPxX), cy: clampY(ptPxY + (hudH / 2 + 42)), pos: "below" }
+        ];
+        let picked = null;
+        for (const cand of candidates) {
+          const box = { x0: cand.cx - hudW / 2 - 3, y0: cand.cy - hudH / 2 - 3, x1: cand.cx + hudW / 2 + 3, y1: cand.cy + hudH / 2 + 3 };
+          if (!planBoxes.some((b) => coOverlaps(b, box))) {
+            picked = { ...cand, box };
+            break;
+          }
+        }
+        if (!picked) {
+          const c0 = candidates[0];
+          picked = { ...c0, box: { x0: c0.cx - hudW / 2 - 3, y0: c0.cy - hudH / 2 - 3, x1: c0.cx + hudW / 2 + 3, y1: c0.cy + hudH / 2 + 3 } };
+        }
+        planBoxes.push(picked.box);
+        const dxPx = picked.cx - ptPxX;
+        const dyPx = picked.cy - ptPxY;
+        const tailBaseY = picked.pos === "above" ? (dyPx + hudH / 2 - 1) : (dyPx - hudH / 2 + 1);
+        const tailTipY = picked.pos === "above" ? (dyPx + hudH / 2 + 6) : (dyPx - hudH / 2 - 6);
+        const tailX = Math.max(dxPx - hudW / 2 + 12, Math.min(dxPx + hudW / 2 - 12, 0));
+        liveHudMarkup = `
+          <g class="cg-map-live-hud" data-live-kind="${escHtml(liveTransit.step.kind)}" data-live-source="${escHtml(liveTransit.source)}" transform="translate(${liveTransit.pt.x.toFixed(1)} ${liveTransit.pt.y.toFixed(1)}) scale(${inv.toFixed(4)})" aria-live="polite">
+            <rect x="${(dxPx - hudW / 2).toFixed(1)}" y="${(dyPx - hudH / 2).toFixed(1)}" width="${hudW}" height="${hudH}" rx="${(hudH / 2).toFixed(1)}" fill="var(--fg)" stroke="${hColor}" stroke-width="1.8"/>
+            <path d="M${(tailX - 5).toFixed(1)},${tailBaseY.toFixed(1)}L${tailX.toFixed(1)},${tailTipY.toFixed(1)}L${(tailX + 5).toFixed(1)},${tailBaseY.toFixed(1)}Z" fill="var(--fg)"/>
+            <circle cx="${(dxPx - hudW / 2 + 10).toFixed(1)}" cy="${dyPx.toFixed(1)}" r="3.5" fill="${hColor}"/>
+            <text x="${(dxPx + 4).toFixed(1)}" y="${dyPx.toFixed(1)}" dy="0.35em" text-anchor="middle" fill="var(--bg)" font-weight="700" style="font-size:${hudFontPx.toFixed(1)}px">${escHtml(liveTransit.liveLabel)}</text>
+          </g>
+        `;
+      }
       const adminCandidates = [];
       const collectAdmin = (features, topo, tier, cls, baseFontPx, strokePx) => {
         if (!features || !topo || !topo.boxes) return;
@@ -1622,7 +3186,7 @@ window.SiteModules.MapDemo = (function () {
       if (geoData.foreignTopo && state.zoom <= 0.75) {
         collectAdmin(geoData.foreign, geoData.foreignTopo, 1, "cg-map-label cg-map-label-foreign", 11.5, 3);
       }
-      if (geoData.subTopo && state.zoom >= 1.35) {
+      if (geoData.subTopo && state.zoom >= 1.35 && !hideRoadsForSubway) {
         collectAdmin(geoData.subs, geoData.subTopo, 2, "cg-map-label cg-map-label-sub", 9.5, 2.6);
       }
 
@@ -1631,19 +3195,22 @@ window.SiteModules.MapDemo = (function () {
         `<text class="${lbl.cls}" x="${lbl.x.toFixed(1)}" y="${lbl.y.toFixed(1)}" data-shifted="${lbl.shifted ? "1" : "0"}" style="font-size:${(lbl.fontPx * inv).toFixed(2)}px;stroke-width:${(lbl.strokePx * inv).toFixed(2)}px">${lbl.text}</text>`
       )).join("");
 
-      const pinsMarkup = projectedStops.map((s, idx) => {
+      const pinsMarkup = activePins.map((s, idx) => {
         const selected = s.id === state.selectedId;
         let cls = "cg-map-stop";
-        if (selected) cls += " is-on";
-        if (activeDayObj && !activeDayObj.stops.includes(idx)) cls += " cg-map-dim";
-        if (isPlayback) {
+        if (s.pinRole === "start") cls += " is-start";
+        else if (s.pinRole === "end") cls += " is-end";
+        else if (selected) cls += " is-on";
+        if (!focusedData && activeDayObj && !activeDayObj.stops.includes(idx)) cls += " cg-map-dim";
+        if (!focusedData && isPlayback) {
           const activeStop = Math.floor(state.progress + 0.0001);
           if (idx < activeStop) cls += " is-played";
           else if (idx === activeStop) cls += " is-now";
         }
-        const isNow = isPlayback && idx === Math.floor(state.progress + 0.0001);
-        const r = ((isNow ? 12 : selected ? 11 : 9.5) * inv).toFixed(2);
-        const numSize = (11 * fScale * inv).toFixed(2);
+        const isNow = !focusedData && isPlayback && idx === Math.floor(state.progress + 0.0001);
+        const baseR = s.pinRole !== "normal" ? 13 : (isNow ? 12 : selected ? 11 : 9.5);
+        const r = (baseR * inv).toFixed(2);
+        const numSize = ((s.pinRole !== "normal" ? 9 : 11) * fScale * inv).toFixed(2);
         const lblSize = (11.5 * fScale * inv).toFixed(2);
         const co = callouts[idx];
         let labelMarkup = "";
@@ -1658,14 +3225,146 @@ window.SiteModules.MapDemo = (function () {
             <text class="cg-map-stop-label" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" style="font-size:${lblSize}px;stroke-width:${(3 * inv).toFixed(2)}px">${s.name}</text>
           `;
         }
+        const ariaText = s.pinRole === "start" ? `출발: ${s.name}` : s.pinRole === "end" ? `도착: ${s.name}` : `${s.order}. ${s.name}`;
         return `
-          <g class="${cls}" data-stop-id="${s.id}" tabindex="0" role="button" aria-label="${s.order}. ${s.name}">
+          <g class="${cls}" data-stop-id="${s.id}" data-pin-role="${s.pinRole}" tabindex="0" role="button" aria-label="${escHtml(ariaText)}">
             <circle class="cg-map-stop-dot" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${r}"/>
-            <text class="cg-map-stop-num" x="${s.x.toFixed(1)}" y="${s.y.toFixed(1)}" style="font-size:${numSize}px" dy="0.36em">${s.order}</text>
+            <text class="cg-map-stop-num" x="${s.x.toFixed(1)}" y="${s.y.toFixed(1)}" style="font-size:${numSize}px" dy="0.36em">${escHtml(s.badgeText)}</text>
             ${labelMarkup}
           </g>
         `;
       }).join("");
+
+      let myLocMarkup = "";
+      if (state.myLoc) {
+        const [lx, ly] = project(state.myLoc.lng, state.myLoc.lat);
+        const haloR = (14 * inv).toFixed(2);
+        const dotR = (6.5 * inv).toFixed(2);
+        myLocMarkup = `
+          <g class="cg-map-myloc" data-my-loc="1" aria-label="내 위치">
+            <circle class="cg-map-myloc-halo" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${haloR}"/>
+            <circle class="cg-map-myloc-dot" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${dotR}"/>
+          </g>
+        `;
+      }
+
+      // 7. 통합 충돌 회피 레이어: 환승지 라벨 · 구간 배지 · 음영 지하철 호선 배지 (핀·이름표·실시간 HUD·서로 간 겹침 0건)
+      const overlayTaken = planBoxes.slice();
+      const insideVis = (b) => b.x0 >= visPx.x0 && b.x1 <= visPx.x1 && b.y0 >= visPx.y0 && b.y1 <= visPx.y1;
+
+      // 7a. 환승지 라벨 (출발/도착과 동일 이름 또는 근접 중복 생략 + 6방향 회피 배치)
+      let xferLabelsMarkup = "";
+      if (xferLabelCandidates.length) {
+        const cleanNorm = (s) => String(s || "").replace(/\s*\([^)]*\)$/, "").replace(/\s+/g, "").replace(/역$/, "");
+        const pinNorms = new Set(activePins.map((p) => cleanNorm(p.name)));
+        const pinCoordsPx = activePins.map((p) => toPx(p.x, p.y));
+        const xFontPx = 10 * fScale;
+        const xH = Math.round(xFontPx + 4);
+        const seenXfer = new Set();
+        const xParts = [];
+        for (const cand of xferLabelCandidates) {
+          const shortName = String(cand.name || "").replace(/\s*\([^)]*\)$/, "").trim();
+          const norm = cleanNorm(shortName);
+          if (!shortName || pinNorms.has(norm) || seenXfer.has(norm)) continue;
+          const [txPx, tyPx] = toPx(cand.x, cand.y);
+          if (pinCoordsPx.some(([px, py]) => Math.hypot(txPx - px, tyPx - py) < 26)) continue;
+          const xW = Math.round(estimateAdminLabelWidth(shortName, xFontPx, false) + 6);
+          const tries = [
+            { dx: 8, dy: -6, anchor: "start" },
+            { dx: -8, dy: -6, anchor: "end" },
+            { dx: 8, dy: xH, anchor: "start" },
+            { dx: -8, dy: xH, anchor: "end" },
+            { dx: 0, dy: -11, anchor: "middle" },
+            { dx: 0, dy: xH + 5, anchor: "middle" }
+          ];
+          let placed = null;
+          for (const t of tries) {
+            const bx0 = t.anchor === "start" ? txPx + t.dx : t.anchor === "end" ? txPx + t.dx - xW : txPx + t.dx - xW / 2;
+            const by0 = tyPx + t.dy - xFontPx;
+            const box = { x0: bx0 - 2, y0: by0 - 2, x1: bx0 + xW + 2, y1: by0 + xH + 2 };
+            if (insideVis(box) && !overlayTaken.some((b) => coOverlaps(b, box))) {
+              placed = { x: cand.x + t.dx * inv, y: cand.y + t.dy * inv, anchor: t.anchor, box };
+              break;
+            }
+          }
+          if (!placed) continue;
+          seenXfer.add(norm);
+          overlayTaken.push(placed.box);
+          xParts.push(`<text class="cg-map-xfer-label" x="${placed.x.toFixed(1)}" y="${placed.y.toFixed(1)}" text-anchor="${placed.anchor}" style="font-size:${(xFontPx * inv).toFixed(2)}px;stroke-width:${(2.8 * inv).toFixed(2)}px">${escHtml(shortName)}</text>`);
+        }
+        xferLabelsMarkup = xParts.join("");
+      }
+
+      // 7b. 경로 위 이동 수단 · 차편 배지 (실시간 HUD가 표시 중인 활성 구간은 정적 배지 생략해 이중 겹침 제거)
+      let routeBadgesMarkup = "";
+      if ((!isPlayback || focusedData) && allRenderParts.length) {
+        const badgeFontPx = 10 * fScale;
+        const badgeH = Math.round(badgeFontPx + 8);
+        const minLen = focusedData ? 18 : 30;
+        const liveActiveStepIdx = liveTransit && liveTransit.liveLabel ? liveTransit.stepIdx : -1;
+        const orderedParts = [...allRenderParts]
+          .filter((p) => {
+            if (!p.label || !p.leg) return false;
+            if (focusedData && p.stepIdx === liveActiveStepIdx) return false;
+            if (p.dimCls) return false;
+            return p.leg.total * pxScale >= (p.isMain ? minLen : minLen + 10);
+          })
+          .sort((a, b) => Number(b.isMain) - Number(a.isMain) || b.leg.total - a.leg.total);
+        const badges = [];
+        for (const p of orderedParts) {
+          const bw = Math.round(estimateAdminLabelWidth(p.label, badgeFontPx, false) + 14);
+          const tryFracs = focusedData ? [0.5, 0.35, 0.65, 0.25, 0.75] : [0.5];
+          const tryOffsets = focusedData ? [[0, 0], [0, -16], [0, 16], [18, -14], [-18, 14]] : [[0, 0]];
+          let placed = null;
+          for (const f of tryFracs) {
+            const pt = pointOnLeg(p.leg, f);
+            const [mxPx, myPx] = toPx(pt.x, pt.y);
+            for (const [dx, dy] of tryOffsets) {
+              const cx = mxPx + dx;
+              const cy = myPx + dy;
+              const box = { x0: cx - bw / 2 - 3, y0: cy - badgeH / 2 - 3, x1: cx + bw / 2 + 3, y1: cy + badgeH / 2 + 3 };
+              if (insideVis(box) && !overlayTaken.some((b) => coOverlaps(b, box))) {
+                placed = { x: pt.x + dx * inv, y: pt.y + dy * inv, box };
+                break;
+              }
+            }
+            if (placed) break;
+          }
+          if (!placed) continue;
+          overlayTaken.push(placed.box);
+          badges.push(`
+            <g class="cg-map-route-badge${focusedData ? " cg-map-step-badge" : ""}${p.dimCls}" data-open-move-leg="${p.legIdx}" transform="translate(${placed.x.toFixed(1)} ${placed.y.toFixed(1)}) scale(${inv.toFixed(4)})" role="button" tabindex="0" aria-label="${escHtml(p.label)} 상세 보기">
+              <rect x="${(-bw / 2).toFixed(1)}" y="${(-badgeH / 2).toFixed(1)}" width="${bw}" height="${badgeH}" rx="${(badgeH / 2).toFixed(1)}" fill="var(--bg)" stroke="${p.color}" stroke-width="1.5"/>
+              <circle cx="${(-bw / 2 + 8).toFixed(1)}" cy="0" r="3" fill="${p.color}"/>
+              <text x="3" y="0" dy="0.35em" text-anchor="middle" fill="var(--fg)" font-weight="700" style="font-size:${badgeFontPx.toFixed(1)}px">${escHtml(p.label)}</text>
+            </g>
+          `);
+        }
+        routeBadgesMarkup = badges.join("");
+      }
+
+      // 7c. 음영 지하철 노선의 호선 배지 (충돌 없는 위치에만 배치)
+      let subwayBadgesMarkup = "";
+      if (subwayBadgeCandidates.length) {
+        const sbFontPx = 9 * fScale;
+        const sbH = Math.round(sbFontPx + 6);
+        const sbParts = [];
+        for (const sb of subwayBadgeCandidates) {
+          const [bxPx, byPx] = toPx(sb.x, sb.y);
+          const sbW = Math.max(sbH, Math.round(estimateAdminLabelWidth(sb.label, sbFontPx, false) + 10));
+          const box = { x0: bxPx - sbW / 2 - 2, y0: byPx - sbH / 2 - 2, x1: bxPx + sbW / 2 + 2, y1: byPx + sbH / 2 + 2 };
+          if (!insideVis(box) || overlayTaken.some((b) => coOverlaps(b, box))) continue;
+          overlayTaken.push(box);
+          const bCol = sb.color || "#64748b";
+          sbParts.push(`
+            <g class="cg-map-subway-badge" data-subway-badge="${escHtml(sb.id)}" transform="translate(${sb.x.toFixed(1)} ${sb.y.toFixed(1)}) scale(${inv.toFixed(4)})">
+              <rect x="${(-sbW / 2).toFixed(1)}" y="${(-sbH / 2).toFixed(1)}" width="${sbW}" height="${sbH}" rx="${(sbH / 2).toFixed(1)}" fill="var(--bg)" stroke="${bCol}" stroke-width="1.4" opacity="0.92"/>
+              <text x="0" y="0" dy="0.35em" text-anchor="middle" fill="${bCol}" font-weight="700" style="font-size:${sbFontPx.toFixed(1)}px">${escHtml(sb.label)}</text>
+            </g>
+          `);
+        }
+        subwayBadgesMarkup = sbParts.join("");
+      }
 
       svg.setAttribute("viewBox", `${fr.vx.toFixed(1)} ${fr.vy.toFixed(1)} ${fr.vw.toFixed(1)} ${fr.vh.toFixed(1)}`);
       svg.innerHTML = `
@@ -1676,9 +3375,13 @@ window.SiteModules.MapDemo = (function () {
           ${provEdges ? `<path class="cg-map-edge" d="${provEdges}"/>` : ""}
         </g>
         <g class="cg-map-layer-roads">${roadsMarkup}</g>
+        <g class="cg-map-layer-subway">${subwayOverlayMarkup}${subwayBadgesMarkup}</g>
         <g class="cg-map-layer-labels">${adminLabelsMarkup}</g>
-        <g class="cg-map-layer-route">${routeCases}${routeLines}${moverMarkup}</g>
+        <g class="cg-map-layer-route">${extraOverlayLines}${routeCases}${routeLines}${xferNodesMarkup}${xferLabelsMarkup}${moverMarkup}</g>
+        <g class="cg-map-layer-badges">${routeBadgesMarkup}</g>
         <g class="cg-map-layer-stops">${pinsMarkup}</g>
+        <g class="cg-map-layer-myloc">${myLocMarkup}</g>
+        <g class="cg-map-layer-livehud">${liveHudMarkup}</g>
       `;
     }
 
@@ -1688,6 +3391,17 @@ window.SiteModules.MapDemo = (function () {
         return;
       }
       titlebarEl.hidden = !state.showTitlebar;
+      if (state.focusedMove) {
+        const fd = buildFocusedMoveData(state.focusedMove);
+        if (fd) {
+          const Transit = window.SiteModules && window.SiteModules.MapTransit;
+          const tot = Transit && Transit.formatMinutes ? Transit.formatMinutes(fd.totalMin) : `${fd.totalMin}분`;
+          tbPrevBtn.disabled = fd.legIdx <= 0;
+          tbNextBtn.disabled = fd.legIdx >= ROUTE_STOPS.length - 2;
+          tbMainEl.innerHTML = `<strong>${escHtml(fd.fromStop.name)} → ${escHtml(fd.toStop.name)}</strong> <span class="cg-map-tb-meta">${escHtml(tot)} · ${fd.steps.length}구간</span>`;
+          return;
+        }
+      }
       const idx = Math.max(0, ROUTE_STOPS.findIndex((s) => s.id === state.selectedId));
       const stop = ROUTE_STOPS[idx];
       if (!stop) {
@@ -1751,11 +3465,12 @@ window.SiteModules.MapDemo = (function () {
       }
 
       const visibleDays = state.selectedDay ? ROUTE_DAYS.filter((d) => d.day === state.selectedDay) : ROUTE_DAYS;
-      // 플랫 엔트리 목록 생성 (일차별 경유지)
+      // 플랫 엔트리 목록 생성 (일차별 경유지 · 이전 일차 숙소/마지막 일정에서 넘어오는 아침 이동 포함)
       const entries = [];
       visibleDays.forEach((dayInfo) => {
         dayInfo.stops.forEach((stopIdx, pos) => {
           const s = ROUTE_STOPS[stopIdx];
+          if (!s) return;
           entries.push({
             key: `${dayInfo.day}:${s.id}`,
             day: dayInfo.day,
@@ -1764,6 +3479,7 @@ window.SiteModules.MapDemo = (function () {
             stopIdx,
             pos,
             isLastInDay: pos === dayInfo.stops.length - 1,
+            prevStop: stopIdx > 0 ? ROUTE_STOPS[stopIdx - 1] : null,
             nextStop: pos < dayInfo.stops.length - 1 ? ROUTE_STOPS[dayInfo.stops[pos + 1]] : null
           });
         });
@@ -1825,15 +3541,16 @@ window.SiteModules.MapDemo = (function () {
         top += TL_DATE_H;
         if (shut) return;
         dayEntries.forEach((item) => {
+          // 표준(plans PlanTimeline 기준): 앞 일정(전날 숙소 포함)에서 여기까지 오는 이동은 도착 일차 머리줄 아래 · 해당 일정 바로 위에 표시
+          if (item.prevStop) {
+            rows.push({ type: "move", fromStop: item.prevStop, toStop: item.stop, item, top });
+            top += TL_MOVE_H;
+          }
           rows.push({ type: "entry", item, top });
           top += TL_ENTRY_H;
           if (state.editingKey === item.key) {
             rows.push({ type: "editor", item, top });
             top += TL_EDIT_H;
-          }
-          if (item.nextStop) {
-            rows.push({ type: "move", item, top });
-            top += TL_MOVE_H;
           }
         });
       });
@@ -1913,14 +3630,31 @@ window.SiteModules.MapDemo = (function () {
           `;
         }
         if (r.type === "move") {
-          const s = r.item.stop;
-          const n = r.item.nextStop;
+          const s = r.fromStop;
+          const n = r.toStop;
           const dist = (meters(s.lat, s.lng, n.lat, n.lng) / 1000).toFixed(1);
+          const mv = n.move;
+          const Transit = window.SiteModules && window.SiteModules.MapTransit;
+          const minText = mv && mv.min
+            ? (Transit && Transit.formatDurationHHMM ? Transit.formatDurationHHMM(mv.min) : (Transit && Transit.formatMinutes ? Transit.formatMinutes(mv.min) : `${mv.min}분`))
+            : `${dist}km`;
+          const isCrossDay = s.day !== n.day;
+          const byMarkup = mv && mv.by
+            ? `${mv.mode ? `<span class="tl-move-ico">${icon(mv.mode, "ico-sm")}</span>` : ""}<span>${escHtml(mv.by)}</span>`
+            : `${escHtml(s.name)} → ${escHtml(n.name)}`;
+          const isFocused = Boolean(state.focusedMove && state.focusedMove.fromId === s.id && state.focusedMove.toId === n.id);
+          const crossTag = isCrossDay ? `[${s.day}일차 ${s.name} → ${n.day}일차 ${n.name}] ` : "";
+          const tip = mv && mv.by
+            ? `${crossTag}${mv.by}${mv.detail ? ` · ${mv.detail}` : ""} (클릭하여 지도에서 구간 선택 · 상세 버튼으로 서랍 열기)`
+            : `${crossTag}${s.name} → ${n.name} (클릭하여 교통편 선택)`;
           return `
-            <div class="tl-row tl-move-row" style="top:${r.top}px;height:${TL_MOVE_H}px;padding-left:${gutter}px">
-              <span class="tl-time tl-move-dist">${dist}km</span>
-              <span class="tl-move-dash" aria-hidden="true"></span>
-              <span class="tl-move-by">${s.name} → ${n.name}</span>
+            <div class="tl-row tl-move-row${mv && mv.by ? " is-saved" : ""}${isFocused ? " is-focused" : ""}${isCrossDay ? " is-cross-day" : ""}" data-move-to="${n.id}" data-move-from="${s.id}" style="top:${r.top}px;height:${TL_MOVE_H}px;padding-left:${gutter}px">
+              <button type="button" class="tl-move-btn" data-select-move="${n.id}" data-move-from="${s.id}" aria-pressed="${isFocused}" title="${escHtml(tip)}">
+                <span class="tl-time tl-move-dist">${minText}</span>
+                <span class="tl-move-dash" aria-hidden="true"></span>
+                <span class="tl-move-by">${byMarkup}</span>
+              </button>
+              ${mv && mv.by ? `<button type="button" class="tl-move-more" data-open-move-detail="${n.id}" data-move-from="${s.id}" title="정류장 · 배차 · 시간표 상세 서랍 열기" aria-label="${escHtml(s.name)}에서 ${escHtml(n.name)} 이동 상세 서랍 열기">상세 ▸</button>` : ""}
             </div>
           `;
         }
@@ -1978,6 +3712,129 @@ window.SiteModules.MapDemo = (function () {
       renderSidebarPlans();
     }
 
+    function updateLeafletSimFrame(focusedData, liveTransit) {
+      if (!leafletMap || !window.L) return;
+      const L = window.L;
+      const cc = byosMeta.country || "kr";
+      const subLoaded = liveTransit && liveTransit.enhanced === "subway"
+        ? Boolean(getCachedSubwayRegionMap(cc, liveTransit.activeSubwayRegion || ""))
+        : false;
+      const busStep = liveTransit && liveTransit.enhanced === "bus" ? liveTransit.step : null;
+      const routeKey = [
+        state.focusedMove ? `${state.focusedMove.fromId}>${state.focusedMove.toId}` : "all",
+        liveTransit ? `${liveTransit.stepIdx}:${liveTransit.enhanced || "walk"}:${liveTransit.isTransferStop ? 1 : 0}` : "idle",
+        subLoaded ? "sub1" : "sub0",
+        busStep && busStep.fullRouteLeg ? `bus${busStep.fullRouteLeg.pts.length}` : "bus0"
+      ].join("|");
+      if (routeKey !== lastLeafletRouteKey) {
+        drawLeafletRoute();
+        return;
+      }
+      renderLegend(focusedData, liveTransit);
+      syncSimBar(focusedData, liveTransit);
+
+      if (leafletSimLayer) {
+        leafletSimLayer.clearLayers();
+      } else {
+        leafletSimLayer = L.layerGroup().addTo(leafletMap);
+      }
+
+      const isPlayback = state.playing || state.progress > 0;
+      if (!isPlayback && !liveTransit) return;
+
+      // 걷기 구간 진행 궤적 (교통망 확장 없음 · 보행 애니메이션)
+      if (liveTransit && liveTransit.step && liveTransit.step.kind === "walk" && liveTransit.step.leg && liveTransit.step.leg.pts.length >= 2) {
+        const pts = liveTransit.step.leg.pts;
+        const curPt = pointOnLeg(liveTransit.step.leg, liveTransit.stepFrac);
+        const trail = [];
+        for (let i = 0; i <= curPt.idx && i < pts.length; i++) trail.push([pts[i].lat, pts[i].lng]);
+        trail.push([curPt.lat, curPt.lng]);
+        if (trail.length >= 2) {
+          L.polyline(trail, { color: "#0f172a", weight: 5, dashArray: "4 6", opacity: 0.95, interactive: false }).addTo(leafletSimLayer);
+        }
+      }
+
+      let moverLatLng = null;
+      let mColor = "#2563eb";
+      if (liveTransit && liveTransit.pt && typeof liveTransit.pt.lat === "number") {
+        moverLatLng = [liveTransit.pt.lat, liveTransit.pt.lng];
+        mColor = liveTransit.step && liveTransit.step.kind === "walk" ? "#0f172a" : ((liveTransit.step && liveTransit.step.color) || "#2563eb");
+      } else if (isPlayback && routeLegs.length) {
+        const clamped = Math.max(0, Math.min(routeLegs.length, state.progress || 0));
+        const curLegIdx = Math.max(0, Math.min(routeLegs.length - 1, Math.floor(clamped)));
+        const curLegFrac = Math.max(0, Math.min(1, clamped - curLegIdx));
+        const activeLeg = clamped >= routeLegs.length ? routeLegs[routeLegs.length - 1] : routeLegs[curLegIdx];
+        const pt = pointOnLeg(activeLeg, clamped >= routeLegs.length ? 1 : curLegFrac);
+        if (pt && typeof pt.lat === "number") moverLatLng = [pt.lat, pt.lng];
+      }
+
+      // 버스/지하철 탑승 구간 정거장 통과점 실시간 강조 (위성지도)
+      if (liveTransit && liveTransit.step && (liveTransit.enhanced === "bus" || liveTransit.enhanced === "subway") && !liveTransit.isTransferStop) {
+        const st = liveTransit.step;
+        const rStops = Array.isArray(st.stopMarkers) ? st.stopMarkers : [];
+        const fracs = Array.isArray(st.stopProgressFracs) ? st.stopProgressFracs : [];
+        const passIdx = typeof liveTransit.passingStopIdx === "number" ? liveTransit.passingStopIdx : -1;
+        for (let si = 0; si < rStops.length; si++) {
+          const sp = rStops[si];
+          if (typeof sp.lat !== "number" || typeof sp.lng !== "number") continue;
+          const f = fracs[si] != null ? fracs[si] : (si / Math.max(1, rStops.length - 1));
+          const isPassing = si === passIdx || Math.abs(f - liveTransit.stepFrac) <= 0.04;
+          const isPassed = !isPassing && f < liveTransit.stepFrac;
+          if (isPassing) {
+            L.circleMarker([sp.lat, sp.lng], {
+              radius: 9,
+              color: st.color,
+              weight: 2,
+              fillColor: st.color,
+              fillOpacity: 0.16,
+              interactive: false
+            }).addTo(leafletSimLayer);
+          }
+          L.circleMarker([sp.lat, sp.lng], {
+            radius: isPassing ? 5.5 : 4,
+            color: isPassed ? "#ffffff" : st.color,
+            weight: 2,
+            fillColor: isPassed ? st.color : "#ffffff",
+            fillOpacity: 1,
+            className: `cg-leaflet-stop${isPassing ? " is-passing" : isPassed ? " is-passed" : " is-upcoming"}`,
+            interactive: false
+          }).addTo(leafletSimLayer);
+        }
+      }
+
+      if (moverLatLng) {
+        const pulseR = state.playing ? (10 + 3.5 * Math.abs(Math.sin(performance.now() / 280))) : 11;
+        L.circleMarker(moverLatLng, {
+          radius: pulseR,
+          color: mColor,
+          weight: 2.5,
+          fillColor: mColor,
+          fillOpacity: 0.16,
+          interactive: false
+        }).addTo(leafletSimLayer);
+        L.circleMarker(moverLatLng, {
+          radius: 6.5,
+          color: "#ffffff",
+          weight: 2.5,
+          fillColor: mColor,
+          fillOpacity: 1,
+          className: "cg-leaflet-mover",
+          interactive: false
+        }).addTo(leafletSimLayer);
+      }
+
+      if (liveTransit && liveTransit.liveLabel && moverLatLng) {
+        const hColor = (liveTransit.step && liveTransit.step.color) || "#2563eb";
+        const hudIcon = L.divIcon({
+          className: "cg-map-live-hud-l",
+          html: `<span style="--hud-color:${hColor}"><i></i>${escHtml(liveTransit.liveLabel)}</span>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
+        });
+        L.marker(moverLatLng, { icon: hudIcon, interactive: false, keyboard: false }).addTo(leafletSimLayer);
+      }
+    }
+
     function drawLeafletRoute() {
       if (!leafletMap || !window.L) return;
       const L = window.L;
@@ -1986,11 +3843,286 @@ window.SiteModules.MapDemo = (function () {
       } else {
         leafletRouteLayer = L.layerGroup().addTo(leafletMap);
       }
-      routeLegs.forEach((leg) => {
-        const latlngs = leg.pts.map((p) => [p.lat, p.lng]);
-        L.polyline(latlngs, { color: "#ffffff", weight: 6, opacity: 0.9 }).addTo(leafletRouteLayer);
-        L.polyline(latlngs, { color: "#d32f2f", weight: 3.5, opacity: 0.95 }).addTo(leafletRouteLayer);
-      });
+      if (!leafletSimLayer) {
+        leafletSimLayer = L.layerGroup().addTo(leafletMap);
+      } else {
+        leafletSimLayer.clearLayers();
+      }
+      const focusedData = state.focusedMove ? buildFocusedMoveData(state.focusedMove) : null;
+      const liveTransit = resolveLiveTransit(focusedData);
+      const cc = byosMeta.country || "kr";
+      const rmapForKey = liveTransit && liveTransit.enhanced === "subway"
+        ? getCachedSubwayRegionMap(cc, liveTransit.activeSubwayRegion || "")
+        : null;
+      const busStepForKey = liveTransit && liveTransit.enhanced === "bus" ? liveTransit.step : null;
+      lastLeafletRouteKey = [
+        state.focusedMove ? `${state.focusedMove.fromId}>${state.focusedMove.toId}` : "all",
+        liveTransit ? `${liveTransit.stepIdx}:${liveTransit.enhanced || "walk"}:${liveTransit.isTransferStop ? 1 : 0}` : "idle",
+        rmapForKey ? "sub1" : "sub0",
+        busStepForKey && busStepForKey.fullRouteLeg ? `bus${busStepForKey.fullRouteLeg.pts.length}` : "bus0"
+      ].join("|");
+
+      renderLegend(focusedData, liveTransit);
+      syncSimBar(focusedData, liveTransit);
+
+      // 지하철 탑승~하차(및 환승 스탑) 시 타일 배경 음영 처리 + 권역 전체 곡선 노선도 표시
+      const isSubwayLive = !!(liveTransit && liveTransit.enhanced === "subway");
+      if (apiEl) apiEl.classList.toggle("is-subway-live", isSubwayLive);
+      if (leafletTileLayer && typeof leafletTileLayer.getContainer === "function") {
+        const tc = leafletTileLayer.getContainer();
+        if (tc) tc.classList.toggle("cg-map-tile-subway-dim", isSubwayLive);
+      }
+      if (isSubwayLive && rmapForKey && Array.isArray(rmapForKey.lines)) {
+        const activeIds = new Set(
+          Array.isArray(liveTransit.activeSubwayLineIds) && liveTransit.activeSubwayLineIds.length
+            ? liveTransit.activeSubwayLineIds
+            : (liveTransit.activeSubwayLineId ? [liveTransit.activeSubwayLineId] : [])
+        );
+        for (const ln of rmapForKey.lines) {
+          const isUsed = activeIds.has(ln.id);
+          const polys = Array.isArray(ln.trackPolylines) && ln.trackPolylines.length ? ln.trackPolylines : (ln.polylines || []);
+          for (const poly of polys) {
+            const lls = poly.map((p) => [p.lat, p.lng]);
+            if (lls.length < 2) continue;
+            L.polyline(lls, {
+              color: "#ffffff",
+              weight: isUsed ? 6.5 : 5.2,
+              opacity: isUsed ? 0.88 : 0.68,
+              interactive: false
+            }).addTo(leafletRouteLayer);
+            L.polyline(lls, {
+              color: ln.color,
+              weight: isUsed ? 4.8 : 3.0,
+              opacity: isUsed ? 0.96 : 0.42,
+              className: isUsed ? "cg-leaflet-subway-active" : "cg-leaflet-subway-dim",
+              interactive: false
+            }).addTo(leafletRouteLayer);
+          }
+        }
+      }
+
+      if (focusedData) {
+        focusedData.steps.forEach((st, idx) => {
+          const isLiveThis = !!(liveTransit && liveTransit.stepIdx === idx);
+          if (st.kind === "transfer") {
+            const pt0 = st.leg && st.leg.pts && st.leg.pts[0];
+            if (pt0 && typeof pt0.lat === "number") {
+              L.circleMarker([pt0.lat, pt0.lng], {
+                radius: isLiveThis ? 11 : 8,
+                color: st.fromColor || st.color,
+                weight: 3.5,
+                fillColor: "#ffffff",
+                fillOpacity: 1,
+                interactive: false
+              }).addTo(leafletRouteLayer);
+              L.circleMarker([pt0.lat, pt0.lng], {
+                radius: isLiveThis ? 5.5 : 4,
+                color: st.toColor || "#0f172a",
+                weight: 2.5,
+                fillColor: "#ffffff",
+                fillOpacity: 1,
+                interactive: false
+              }).addTo(leafletRouteLayer);
+            }
+            return;
+          }
+          const dim = !!(liveTransit && liveTransit.enhanced === "subway" && !isLiveThis && !(liveTransit.isTransferStop && (st.lineId === liveTransit.step.fromLineId || st.lineId === liveTransit.step.toLineId)));
+          // 표준: 시내버스 전체 노선(점선) · 정류장은 실제 시내버스 탑승~하차 구간에서만 출력
+          if (st.kind === "bus" && isLiveThis && liveTransit && liveTransit.enhanced === "bus" && st.fullRouteLeg) {
+            const fullLL = st.fullRouteLeg.pts.map((p) => [p.lat, p.lng]);
+            if (fullLL.length >= 2) {
+              L.polyline(fullLL, { color: "#ffffff", weight: 5.8, opacity: 0.82, interactive: false }).addTo(leafletRouteLayer);
+              L.polyline(fullLL, { color: st.color, weight: 3.8, dashArray: "8 5", opacity: 0.92, className: "cg-leaflet-bus-full", interactive: false }).addTo(leafletRouteLayer);
+            }
+            const stopsToMark = Array.isArray(st.fullRouteStopMarkers) && st.fullRouteStopMarkers.length
+              ? st.fullRouteStopMarkers
+              : (Array.isArray(st.stopMarkers) ? st.stopMarkers : []);
+            for (const sp of stopsToMark) {
+              if (typeof sp.lat !== "number" || typeof sp.lng !== "number") continue;
+              L.circleMarker([sp.lat, sp.lng], {
+                radius: 3.2,
+                color: st.color,
+                weight: 1.8,
+                fillColor: "#ffffff",
+                fillOpacity: 1,
+                interactive: false
+              }).addTo(leafletRouteLayer);
+            }
+          }
+          const latlngs = st.leg.pts.map((p) => [p.lat, p.lng]);
+          if (latlngs.length < 2) return;
+          const dash = st.kind === "walk" ? "2 6" : st.kind === "taxi" ? "8 4" : st.kind === "plane" ? "8 6" : undefined;
+          L.polyline(latlngs, { color: "#ffffff", weight: 7, opacity: dim ? 0.3 : 0.92, interactive: false }).addTo(leafletRouteLayer);
+          L.polyline(latlngs, { color: st.color, weight: isLiveThis ? 5.6 : 4.2, dashArray: dash, opacity: dim ? 0.3 : 0.98, interactive: false }).addTo(leafletRouteLayer);
+          if (st.label && !dim && !(isLiveThis && liveTransit && liveTransit.liveLabel)) {
+            const mid = latlngs[Math.floor(latlngs.length / 2)];
+            const badgeIcon = L.divIcon({
+              className: "cg-map-route-badge-l",
+              html: `<span style="--badge-color:${st.color}"><i></i>${escHtml(st.label)}</span>`,
+              iconSize: [0, 0],
+              iconAnchor: [0, 0]
+            });
+            L.marker(mid, { icon: badgeIcon, interactive: true, keyboard: false })
+              .on("click", () => jumpToFocusedStep(idx))
+              .addTo(leafletRouteLayer);
+          }
+        });
+      } else {
+        routeLegs.forEach((leg, idx) => {
+          const parts = buildLegRenderParts(idx);
+          parts.forEach((part) => {
+            const latlngs = part.leg.pts.map((p) => [p.lat, p.lng]);
+            if (latlngs.length < 2) return;
+            L.polyline(latlngs, { color: "#ffffff", weight: part.isMain ? 6.5 : 5.5, opacity: 0.9, interactive: false }).addTo(leafletRouteLayer);
+            L.polyline(latlngs, {
+              color: part.color,
+              weight: part.isMain ? 4 : 3.2,
+              dashArray: part.dash || undefined,
+              opacity: 0.96,
+              interactive: false
+            }).addTo(leafletRouteLayer);
+            if (part.label) {
+              const mid = latlngs[Math.floor(latlngs.length / 2)];
+              const badgeIcon = L.divIcon({
+                className: "cg-map-route-badge-l",
+                html: `<span style="--badge-color:${part.color}"><i></i>${escHtml(part.label)}</span>`,
+                iconSize: [0, 0],
+                iconAnchor: [0, 0]
+              });
+              L.marker(mid, { icon: badgeIcon, interactive: true, keyboard: false })
+                .on("click", () => {
+                  const a = ROUTE_STOPS[idx];
+                  const b = ROUTE_STOPS[idx + 1];
+                  if (a && b && b.move && b.move.by) focusMoveOnMap(a, b, null, false);
+                  else if (a) openTransportPopover(a.id);
+                })
+                .addTo(leafletRouteLayer);
+            }
+          });
+        });
+      }
+
+      updateLeafletSimFrame(focusedData, liveTransit);
+      syncLeafletMyLoc();
+    }
+
+    function syncLeafletMyLoc() {
+      if (!leafletMap || !window.L) return;
+      const L = window.L;
+      if (leafletMyLocLayer) {
+        leafletMyLocLayer.clearLayers();
+      } else {
+        leafletMyLocLayer = L.layerGroup().addTo(leafletMap);
+      }
+      if (!state.myLoc) return;
+      const { lat, lng, accuracy } = state.myLoc;
+      if (accuracy && accuracy > 10) {
+        L.circle([lat, lng], {
+          radius: Math.min(accuracy, 2000),
+          color: "#2563eb",
+          fillColor: "#3b82f6",
+          fillOpacity: 0.14,
+          weight: 1,
+          interactive: false
+        }).addTo(leafletMyLocLayer);
+      }
+      L.circleMarker([lat, lng], {
+        radius: 7,
+        color: "#ffffff",
+        weight: 2.5,
+        fillColor: "#2563eb",
+        fillOpacity: 1
+      }).bindTooltip("내 위치", { direction: "top" }).addTo(leafletMyLocLayer);
+    }
+
+    function syncLocateBtn() {
+      if (!locateBtn) return;
+      const on = !!state.myLoc;
+      locateBtn.disabled = !!state.locating;
+      locateBtn.setAttribute("aria-pressed", String(on));
+      locateBtn.classList.toggle("is-on", on);
+      const label = state.locating ? "내 위치 확인 중..." : on ? "내 위치 끄기" : "내 위치 보기";
+      locateBtn.title = label;
+      locateBtn.setAttribute("aria-label", label);
+    }
+
+    function stopMyLocationWatch() {
+      if (myLocWatchId != null && navigator.geolocation && typeof navigator.geolocation.clearWatch === "function") {
+        try { navigator.geolocation.clearWatch(myLocWatchId); } catch (_) { /* ignore */ }
+      }
+      myLocWatchId = null;
+    }
+
+    function toggleMyLocation() {
+      if (state.locating && myLocWatchId == null) return;
+      if (state.myLoc || myLocWatchId != null) {
+        stopMyLocationWatch();
+        state.locating = false;
+        state.myLoc = null;
+        state.followMyLoc = false;
+        syncLocateBtn();
+        syncLeafletMyLoc();
+        if (state.layer === "admin") renderSvg();
+        else drawLeafletRoute();
+        flashByosMsg("실시간 위치 추적을 껐습니다");
+        return;
+      }
+      if (!navigator.geolocation) {
+        flashByosMsg("이 브라우저는 위치 정보를 지원하지 않습니다");
+        return;
+      }
+      state.locating = true;
+      state.followMyLoc = true;
+      syncLocateBtn();
+      let firstFix = true;
+
+      const onPos = (pos) => {
+        if (destroyed) return;
+        state.locating = false;
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        const accuracy = pos.coords.accuracy || 0;
+        state.myLoc = { lat, lng, accuracy };
+        syncLocateBtn();
+        if (state.layer === "satellite" && leafletMap) {
+          drawLeafletRoute();
+          if (firstFix || state.followMyLoc) {
+            leafletMap.setView([lat, lng], Math.max(leafletMap.getZoom(), 14), { animate: !firstFix });
+          }
+        } else {
+          if (firstFix || state.followMyLoc) {
+            const [mx, my] = project(lng, lat);
+            state.zoom = Math.max(state.zoom, 2.4);
+            state.panX = SVG_W / 2 - mx;
+            state.panY = SVG_H / 2 - my;
+          }
+          renderSvg();
+        }
+        if (firstFix) {
+          firstFix = false;
+          flashByosMsg("실시간 위치 추적을 시작했습니다");
+        }
+      };
+
+      const onErr = (err) => {
+        if (destroyed) return;
+        stopMyLocationWatch();
+        state.locating = false;
+        state.followMyLoc = false;
+        syncLocateBtn();
+        flashByosMsg(
+          err && err.code === 1
+            ? "위치 권한이 거부되었습니다. 브라우저 설정에서 허용해 주세요."
+            : "현재 위치를 가져오지 못했습니다."
+        );
+      };
+
+      const geoOpts = { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 };
+      if (typeof navigator.geolocation.watchPosition === "function") {
+        myLocWatchId = navigator.geolocation.watchPosition(onPos, onErr, geoOpts);
+      } else {
+        navigator.geolocation.getCurrentPosition(onPos, onErr, geoOpts);
+      }
     }
 
     function syncLeafletMarkers(recenter = false) {
@@ -1998,15 +4130,22 @@ window.SiteModules.MapDemo = (function () {
       const L = window.L;
       leafletMarkers.forEach((mk) => mk.remove());
       leafletMarkers.clear();
-      ROUTE_STOPS.forEach((s) => {
+      const focusedData = state.focusedMove ? buildFocusedMoveData(state.focusedMove) : null;
+      const pinList = focusedData
+        ? [
+            { ...focusedData.fromStop, labelBadge: "출발", cls: " is-start" },
+            { ...focusedData.toStop, labelBadge: "도착", cls: " is-end" }
+          ]
+        : ROUTE_STOPS.map((s) => ({ ...s, labelBadge: String(s.order), cls: "" }));
+      pinList.forEach((s) => {
         const divIcon = L.divIcon({
-          className: "cg-map-pin-icon",
-          html: `<span>${s.order}</span>`,
-          iconSize: [24, 24],
-          iconAnchor: [12, 12]
+          className: `cg-map-pin-icon${s.cls}`,
+          html: `<span>${s.labelBadge}</span>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
         });
         const mk = L.marker([s.lat, s.lng], { icon: divIcon }).addTo(leafletMap)
-          .bindPopup(`<strong>${s.order}. ${s.name}</strong><br>${s.note}`);
+          .bindPopup(`<strong>${s.labelBadge}. ${s.name}</strong><br>${s.note || ""}`);
         mk.on("click", () => selectStop(s.id));
         leafletMarkers.set(s.id, mk);
       });
@@ -2072,7 +4211,7 @@ window.SiteModules.MapDemo = (function () {
               zoomSnap: 0,
               zoomDelta: 0.5
             }).setView([view.lat, view.lng], view.leafletZoom, { animate: false });
-            L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+            leafletTileLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
               maxZoom: 18
             }).addTo(leafletMap);
             syncLeafletMarkers(false);
@@ -2110,6 +4249,7 @@ window.SiteModules.MapDemo = (function () {
     }
 
     function playRange() {
+      if (state.focusedMove) return { start: 0, end: 1 };
       if (ROUTE_STOPS.length < 2) return { start: 0, end: 0 };
       const dayObj = state.selectedDay ? ROUTE_DAYS.find((d) => d.day === state.selectedDay) : null;
       if (dayObj && dayObj.legs.length) {
@@ -2122,43 +4262,97 @@ window.SiteModules.MapDemo = (function () {
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       const rangeCheck = playRange();
       state.playing = !!nextPlay && rangeCheck.end > rangeCheck.start;
+      const desiredIcon = state.playing ? "pause" : "play";
       playBtn.setAttribute("aria-pressed", String(state.playing));
-      playBtn.innerHTML = icon(state.playing ? "pause" : "play");
+      if (playBtn.dataset.iconState !== desiredIcon) {
+        playBtn.dataset.iconState = desiredIcon;
+        playBtn.innerHTML = icon(desiredIcon);
+      }
       playBtn.title = state.playing ? "재생 중지" : "경로 재생";
       playBtn.setAttribute("aria-label", playBtn.title);
+      if (simPlayBtn && simPlayBtn.dataset.iconState !== desiredIcon) {
+        simPlayBtn.dataset.iconState = desiredIcon;
+        simPlayBtn.innerHTML = icon(desiredIcon, "ico-sm");
+        simPlayBtn.title = state.playing ? "일시정지" : "구간 시뮬레이션 재생";
+        simPlayBtn.setAttribute("aria-label", simPlayBtn.title);
+        simPlayBtn.setAttribute("aria-pressed", String(state.playing));
+      }
       if (!state.playing) {
-        if (!destroyed && state.layer === "admin") renderSvg();
+        if (!destroyed) {
+          if (state.layer === "satellite" && leafletMap) drawLeafletRoute();
+          else renderSvg();
+        }
         return;
       }
 
       const range = playRange();
-      if (restart || state.progress < range.start || state.progress >= range.end) {
+      if (restart || state.progress < range.start || state.progress >= range.end - 0.001) {
         state.progress = range.start;
+        lastSimStepIdx = -1;
       }
       lastTs = null;
+      const renderActiveFrame = (focusedData) => {
+        if (state.layer === "satellite" && leafletMap && window.L) {
+          const lt = resolveLiveTransit(focusedData);
+          updateLeafletSimFrame(focusedData, lt);
+        } else {
+          renderSvg();
+        }
+      };
       const step = (now) => {
         if (!state.playing || destroyed) return;
         const dt = lastTs === null ? 0 : Math.max(0, Math.min(0.1, (now - lastTs) / 1000));
         lastTs = now;
         const curRange = playRange();
-        state.progress = Math.max(curRange.start, state.progress + dt * 0.55);
+        const focusedData = state.focusedMove ? buildFocusedMoveData(state.focusedMove) : null;
+        if (!isScrubbingSim) {
+          const speed = focusedData && focusedData.totalSimSec > 0
+            ? (1 / focusedData.totalSimSec)
+            : (state.focusedMove ? 0.08 : 0.55);
+          state.progress = Math.max(curRange.start, state.progress + dt * speed);
+        }
         if (state.progress >= curRange.end) {
-          // 재생이 끝나면 처음부터 다시 재생
-          state.progress = curRange.start;
-          const firstStop = ROUTE_STOPS[Math.min(ROUTE_STOPS.length - 1, Math.floor(curRange.start))];
-          if (firstStop) state.selectedId = firstStop.id;
-          renderNotes();
-          renderSvg();
-          rafId = requestAnimationFrame(step);
+          // 표준: 재생이 끝에 도달하면 자동 반복하지 않고 정지하며, 다시 재생을 누를 때 처음부터 시작한다
+          state.progress = curRange.end;
+          lastSimStepIdx = -1;
+          if (!state.focusedMove) {
+            const lastStop = ROUTE_STOPS[Math.min(ROUTE_STOPS.length - 1, Math.floor(curRange.end))];
+            if (lastStop) state.selectedId = lastStop.id;
+            renderNotes();
+          }
+          setPlaying(false);
           return;
         }
-        const stopIdx = Math.min(ROUTE_STOPS.length - 1, Math.floor(state.progress + 0.0001));
-        const stop = ROUTE_STOPS[stopIdx];
-        if (stop && stop.id !== state.selectedId) {
-          state.selectedId = stop.id;
-          renderNotes();
+        if (focusedData && focusedData.steps.length) {
+          let curIdx = focusedData.steps.findIndex((s) => state.progress <= s.simFrac1 + 1e-6);
+          if (curIdx < 0) curIdx = focusedData.steps.length - 1;
+          if (curIdx !== lastSimStepIdx) {
+            lastSimStepIdx = curIdx;
+            state.focusedStepIdx = curIdx;
+            if (state.layer === "satellite" && leafletMap && window.L) {
+              flyLeafletToStep(focusedData.steps[curIdx], focusedData, 0.55);
+            } else {
+              simCameraTarget = computeStepCamera(focusedData.steps[curIdx], focusedData);
+            }
+          }
+          if (state.layer === "admin" && simCameraTarget && !dragStart && !pinchStart) {
+            const lerp = Math.min(1, dt * 6.5);
+            state.zoom += (simCameraTarget.zoom - state.zoom) * lerp;
+            state.panX += (simCameraTarget.panX - state.panX) * lerp;
+            state.panY += (simCameraTarget.panY - state.panY) * lerp;
+          }
+        } else if (!state.focusedMove) {
+          const stopIdx = Math.min(ROUTE_STOPS.length - 1, Math.floor(state.progress + 0.0001));
+          const stop = ROUTE_STOPS[stopIdx];
+          if (stop && stop.id !== state.selectedId) {
+            state.selectedId = stop.id;
+            renderNotes();
+            if (state.layer === "satellite" && leafletMap) {
+              leafletMap.panTo([stop.lat, stop.lng], { animate: true });
+            }
+          }
         }
-        renderSvg();
+        renderActiveFrame(focusedData);
         rafId = requestAnimationFrame(step);
       };
       rafId = requestAnimationFrame(step);
@@ -2174,6 +4368,19 @@ window.SiteModules.MapDemo = (function () {
     svg.addEventListener("click", (e) => {
       if (state.openSettings) { state.openSettings = false; syncPopUI(); }
       if (dragged) { dragged = false; return; }
+      const badge = e.target.closest("[data-open-move-leg]");
+      if (badge) {
+        const legIdx = Number(badge.dataset.openMoveLeg);
+        const fromSt = ROUTE_STOPS[legIdx];
+        const toSt = ROUTE_STOPS[legIdx + 1];
+        // 표준: 지도에서 교통 인터페이스를 누르면 선택(집중)된 상태가 되고, 상세 서랍은 「상세」 버튼을 눌렀을 때 연다
+        if (fromSt && toSt && toSt.move && toSt.move.by) focusMoveOnMap(fromSt, toSt, null, false);
+        else if (fromSt && toSt) {
+          setFocusedMove({ legIdx: Math.max(0, legIdx), fromId: fromSt.id, toId: toSt.id, draftMove: null }, true);
+          openTransportPopover(fromSt.id);
+        } else if (fromSt) openTransportPopover(fromSt.id);
+        return;
+      }
       const pin = e.target.closest(".cg-map-stop");
       if (pin) selectStop(pin.dataset.stopId);
     });
@@ -2242,6 +4449,8 @@ window.SiteModules.MapDemo = (function () {
         return;
       }
       activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      simCameraTarget = null;
+      state.followMyLoc = false;
       if (activePtrs.size === 2) {
         const pts = [...activePtrs.values()];
         pinchStart = { dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), zoom: state.zoom };
@@ -2264,9 +4473,10 @@ window.SiteModules.MapDemo = (function () {
     apiEl.addEventListener("pointerdown", () => { if (state.locked) flashLockToast(); });
     apiEl.addEventListener("wheel", () => { if (state.locked) flashLockToast(); }, { passive: true });
 
-    // 리모컨 버튼 (표준 순서: 잠금 · 크게보기 · hr · 초기화 · 레이어 · 설정 · hr · 재생)
+    // 리모컨 버튼 (표준 순서: 잠금 · 크게보기 · hr · 초기화 · 내 위치 · 레이어 · 설정 · hr · 재생)
     lockBtn.addEventListener("click", () => setLocked(!state.locked));
     container.querySelector("#map-unlock-quick").addEventListener("click", () => setLocked(false));
+    if (locateBtn) locateBtn.addEventListener("click", toggleMyLocation);
 
     fullBtn.addEventListener("click", () => {
       state.fullscreen = !state.fullscreen;
@@ -2278,7 +4488,24 @@ window.SiteModules.MapDemo = (function () {
       applyLayout();
     });
 
+    if (focusDetailBtn) {
+      focusDetailBtn.addEventListener("click", () => {
+        if (!state.focusedMove) return;
+        const fromSt = ROUTE_STOPS.find((s) => s.id === state.focusedMove.fromId) || ROUTE_STOPS[state.focusedMove.legIdx];
+        const toSt = ROUTE_STOPS.find((s) => s.id === state.focusedMove.toId) || ROUTE_STOPS[state.focusedMove.legIdx + 1];
+        if (fromSt && toSt && toSt.move && toSt.move.by) openMoveDetailSheet(fromSt, toSt);
+      });
+    }
+    if (focusExitBtn) focusExitBtn.addEventListener("click", exitFocusedMove);
+
     container.querySelector("#map-btn-reset").addEventListener("click", () => {
+      state.focusedMove = null;
+      state.focusedStepIdx = -1;
+      lastSimStepIdx = -1;
+      simCameraTarget = null;
+      syncFocusPill();
+      renderTitlebar();
+      renderLegend(null, null);
       state.zoom = 1;
       state.panX = 0;
       state.panY = 0;
@@ -2287,8 +4514,7 @@ window.SiteModules.MapDemo = (function () {
       syncPopUI();
       setPlaying(false);
       if (state.layer === "satellite" && leafletMap) {
-        const view = currentGeoView();
-        leafletMap.setView([view.lat, view.lng], view.leafletZoom, { animate: false });
+        syncLeafletMarkers(true);
       } else {
         renderSvg();
       }
@@ -2327,20 +4553,108 @@ window.SiteModules.MapDemo = (function () {
         setPlaying(false);
         return;
       }
-      if (state.layer !== "admin") setLayer("admin");
+      // 표준: 위성지도·행정구역도 어느 레이어든 현재 레이어를 유지한 채 바로 재생한다
       setPlaying(true, false);
     });
 
     tbPrevBtn.addEventListener("click", () => {
+      if (state.focusedMove) {
+        const nextIdx = state.focusedMove.legIdx - 1;
+        if (nextIdx >= 0 && ROUTE_STOPS[nextIdx] && ROUTE_STOPS[nextIdx + 1]) {
+          setFocusedMove({ legIdx: nextIdx, fromId: ROUTE_STOPS[nextIdx].id, toId: ROUTE_STOPS[nextIdx + 1].id, draftMove: null }, true);
+        }
+        return;
+      }
       const idx = ROUTE_STOPS.findIndex((s) => s.id === state.selectedId);
       if (idx > 0) selectStop(ROUTE_STOPS[idx - 1].id);
     });
     tbNextBtn.addEventListener("click", () => {
+      if (state.focusedMove) {
+        const nextIdx = state.focusedMove.legIdx + 1;
+        if (nextIdx >= 0 && nextIdx < ROUTE_STOPS.length - 1 && ROUTE_STOPS[nextIdx] && ROUTE_STOPS[nextIdx + 1]) {
+          setFocusedMove({ legIdx: nextIdx, fromId: ROUTE_STOPS[nextIdx].id, toId: ROUTE_STOPS[nextIdx + 1].id, draftMove: null }, true);
+        }
+        return;
+      }
       const idx = ROUTE_STOPS.findIndex((s) => s.id === state.selectedId);
       if (idx >= 0 && idx < ROUTE_STOPS.length - 1) selectStop(ROUTE_STOPS[idx + 1].id);
     });
 
+    if (simPlayBtn) {
+      simPlayBtn.addEventListener("click", () => {
+        if (state.playing) setPlaying(false);
+        else setPlaying(true, false);
+      });
+    }
+    if (simPrevBtn) {
+      simPrevBtn.addEventListener("click", stepFocusedPrev);
+    }
+    if (simNextBtn) {
+      simNextBtn.addEventListener("click", stepFocusedNext);
+    }
+    if (simTrackEl) {
+      simTrackEl.addEventListener("click", (e) => {
+        const seg = e.target.closest("[data-sim-step]");
+        if (!seg) return;
+        jumpToFocusedStep(Number(seg.dataset.simStep));
+      });
+    }
+    if (simRangeEl) {
+      const startScrub = () => { isScrubbingSim = true; };
+      const endScrub = () => {
+        if (!isScrubbingSim) return;
+        isScrubbingSim = false;
+        if (state.playing) lastTs = performance.now();
+      };
+      endScrubHandler = endScrub;
+      simRangeEl.addEventListener("pointerdown", startScrub);
+      simRangeEl.addEventListener("mousedown", startScrub);
+      simRangeEl.addEventListener("touchstart", startScrub, { passive: true });
+      simRangeEl.addEventListener("change", endScrub);
+      window.addEventListener("pointerup", endScrub);
+      window.addEventListener("pointercancel", endScrub);
+      window.addEventListener("mouseup", endScrub);
+      window.addEventListener("touchend", endScrub);
+      simRangeEl.addEventListener("input", () => {
+        if (!state.focusedMove) return;
+        // 재생 중이든 일시정지 중이든 드래그한 value를 즉시 애니메이션 위치·카메라·레이어에 반영한다
+        state.progress = Math.max(0.0005, Math.min(0.9995, Number(simRangeEl.value) / 1000));
+        if (state.playing) lastTs = performance.now();
+        const fd = buildFocusedMoveData(state.focusedMove);
+        if (fd && fd.steps.length) {
+          let curIdx = fd.steps.findIndex((s) => state.progress <= s.simFrac1 + 1e-6);
+          if (curIdx < 0) curIdx = fd.steps.length - 1;
+          if (curIdx !== lastSimStepIdx) {
+            lastSimStepIdx = curIdx;
+            state.focusedStepIdx = curIdx;
+            if (state.layer === "satellite" && leafletMap && window.L) {
+              flyLeafletToStep(fd.steps[curIdx], fd, 0.25);
+            } else {
+              const cam = computeStepCamera(fd.steps[curIdx], fd);
+              if (cam) {
+                simCameraTarget = cam;
+                state.zoom = cam.zoom;
+                state.panX = cam.panX;
+                state.panY = cam.panY;
+              }
+            }
+          }
+        }
+        if (state.layer === "satellite" && leafletMap) {
+          const lt = resolveLiveTransit(fd);
+          updateLeafletSimFrame(fd, lt);
+        } else {
+          renderSvg();
+        }
+      });
+    }
+
     legendEl.addEventListener("click", (e) => {
+      const stepBtn = e.target.closest("[data-legend-step]");
+      if (stepBtn && state.focusedMove) {
+        jumpToFocusedStep(Number(stepBtn.dataset.legendStep));
+        return;
+      }
       const btn = e.target.closest("[data-legend-day]");
       if (!btn) return;
       const day = Number(btn.dataset.legendDay);
@@ -2552,6 +4866,703 @@ window.SiteModules.MapDemo = (function () {
       sheet.focus();
     }
 
+    // ---------- 일정 클릭 교통편 선택 · 추천 말풍선 (표준: timeline-transport-popover) ----------
+    let transportPopEl = null;
+    let transportPopStopId = null;
+    let transportPopRo = null;
+    let transportSearchSeq = 0;
+
+    function closeTransportPopover() {
+      transportSearchSeq++;
+      if (transportPopRo) { transportPopRo.disconnect(); transportPopRo = null; }
+      if (transportPopEl) { transportPopEl.remove(); transportPopEl = null; }
+      transportPopStopId = null;
+      document.removeEventListener("pointerdown", onTransportPopOutside, true);
+      window.removeEventListener("resize", repositionTransportPopover);
+      const scroller = document.getElementById("app-main");
+      if (scroller) scroller.removeEventListener("scroll", repositionTransportPopover);
+    }
+
+    function onTransportPopOutside(e) {
+      if (!transportPopEl) return;
+      if (transportPopEl.contains(e.target)) return;
+      if (e.target.closest && (e.target.closest("[data-select-stop]") || e.target.closest("[data-open-move]"))) return;
+      closeTransportPopover();
+    }
+
+    function repositionTransportPopover() {
+      if (!transportPopEl || !transportPopStopId) return;
+      const anchor = notesList.querySelector(`.tl-entry-row[data-stop-id="${transportPopStopId}"]`);
+      if (!anchor) { closeTransportPopover(); return; }
+      const rect = anchor.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const popW = Math.min(384, vw - 24);
+      transportPopEl.style.width = `${popW}px`;
+      const popH = transportPopEl.offsetHeight || 60;
+      const spaceBelow = vh - rect.bottom - 12;
+      const spaceAbove = rect.top - 56;
+      // 아랫쪽 우선, 공간이 미흡하면 위쪽으로 노출 (표준)
+      const placeAbove = spaceBelow < Math.max(popH + 8, 220) && spaceAbove > spaceBelow;
+      transportPopEl.classList.toggle("is-above", placeAbove);
+      const top = placeAbove
+        ? Math.max(56, rect.top - popH - 10)
+        : Math.min(vh - popH - 10, rect.bottom + 10);
+      const anchorCenterX = rect.left + Math.min(180, rect.width / 2);
+      const left = Math.max(12, Math.min(vw - popW - 12, anchorCenterX - popW / 2));
+      const tailX = Math.max(20, Math.min(popW - 20, anchorCenterX - left));
+      transportPopEl.style.top = `${Math.round(top)}px`;
+      transportPopEl.style.left = `${Math.round(left)}px`;
+      transportPopEl.style.setProperty("--tail-x", `${Math.round(tailX)}px`);
+    }
+
+    function renderTransitInfoBlock(info, opts) {
+      if (!info) return "";
+      const compact = !!(opts && opts.compact);
+      const editable = !(opts && opts.readOnly);
+      const cc = byosMeta.country || "kr";
+      const Transit = window.SiteModules && window.SiteModules.MapTransit;
+      const modeNames = (Transit && Transit.ACCESS_MODE_LABELS) || { subway: "지하철", bus: "시내버스", taxi: "택시", walk: "도보" };
+      const fmtMin = (m) => (Transit && Transit.formatMinutes ? Transit.formatMinutes(m) : `${m}분`);
+
+      const renderStopLine = (roleLabel, st) => {
+        if (!st || !st.name) return "";
+        const hasPt = typeof st.lat === "number" && typeof st.lng === "number";
+        const mapHref = hasPt ? externalMapUrl({ name: st.name, lat: st.lat, lng: st.lng, country: cc }, cc) : "";
+        const metaParts = [st.region, st.accessNote].filter(Boolean).join(" · ");
+        return `
+          <div class="cg-tr-stop-row">
+            <span class="cg-tr-stop-badge">${escHtml(roleLabel)}</span>
+            <div class="cg-tr-stop-main">
+              <strong>${escHtml(st.name)}</strong>
+              ${metaParts ? `<span>${escHtml(metaParts)}</span>` : ""}
+            </div>
+            ${mapHref ? `<a class="cg-tr-pin-link" href="${escHtml(mapHref)}" target="_blank" rel="noopener" title="${escHtml(st.name)} 지도 앱에서 열기">${icon("pin", "ico-sm")}<span>지도</span></a>` : ""}
+          </div>
+        `;
+      };
+
+      const renderAccessLeg = (leg) => {
+        if (!leg || !Array.isArray(leg.options) || !leg.options.length) return "";
+        const cur = pickAccessOpt(leg);
+        const title = leg.role === "access" ? "승차지 연계" : "도착지 연계";
+        return `
+          <div class="cg-tr-access-box" data-access-role="${escHtml(leg.role)}">
+            <div class="cg-tr-access-head">
+              <span class="cg-tr-access-tag">${title}</span>
+              <span class="cg-tr-access-route">${escHtml(leg.fromName)} → ${escHtml(leg.toName)} (${Number(leg.distanceKm || 0).toFixed(1)}km)</span>
+            </div>
+            <div class="cg-tr-access-chips" role="radiogroup" aria-label="${title} 수단 선택">
+              ${leg.options.map((opt) => {
+                const on = opt.mode === leg.selectedMode;
+                const mName = modeNames[opt.mode] || opt.mode;
+                const dotColor = accessModeColor(opt.mode, opt.lineColor);
+                return `
+                  <button type="button" role="radio" aria-checked="${on}" class="cg-tr-access-chip${on ? " is-on" : ""}" data-tr-access-role="${escHtml(leg.role)}" data-tr-access-mode="${escHtml(opt.mode)}"${editable ? "" : " disabled"}>
+                    <span class="cg-tr-access-dot" style="background:${dotColor}"></span>
+                    <span>${escHtml(mName)}${opt.recommended ? "(추천)" : ""} · ${escHtml(fmtMin(opt.min))}${opt.fare ? ` · ${Number(opt.fare).toLocaleString()}원` : ""}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${cur ? `<p class="cg-tr-access-note"><strong>${escHtml(cur.label)}</strong>${cur.note ? ` · ${escHtml(cur.note)}` : ""}${cur.headwayText ? ` · ${escHtml(cur.headwayText)}` : ""}</p>` : ""}
+          </div>
+        `;
+      };
+
+      const metaRows = [];
+      if (info.serviceKind || info.lineName) {
+        const gradesStr = Array.isArray(info.grades) && info.grades.length ? ` (${info.grades.join(" · ")})` : "";
+        metaRows.push(`<dt>이용 수단</dt><dd>${escHtml(info.serviceKind || "")}${info.lineName ? ` · ${escHtml(info.lineName)}` : ""}${escHtml(gradesStr)}</dd>`);
+      }
+      if (info.headwayText) {
+        metaRows.push(`<dt>배차 · 횟수</dt><dd><strong>${escHtml(info.headwayText)}</strong>${info.serviceHours ? `<br><span class="cg-tr-sub">${escHtml(info.serviceHours)}</span>` : ""}</dd>`);
+      } else if (info.serviceHours) {
+        metaRows.push(`<dt>운행 시간</dt><dd>${escHtml(info.serviceHours)}</dd>`);
+      }
+      if (info.durationText || info.fareText) {
+        metaRows.push(`<dt>소요 · 요금</dt><dd>${[info.durationText, info.fareText].filter(Boolean).map(escHtml).join(" · ")}</dd>`);
+      }
+
+      const selDep = info.selectedDeparture;
+      const isSameDep = (a, b) => !!(a && b && a.dep === b.dep && String(a.label || "") === String(b.label || ""));
+      const nextList = Array.isArray(info.nextDepartures) ? info.nextDepartures : [];
+      const allDeps = Array.isArray(info.departures) ? info.departures : [];
+      const nextHtml = nextList.length
+        ? `
+          <div class="cg-tr-next-block">
+            <div class="cg-tr-next-head">
+              <span>${info.refTime ? `${escHtml(info.refTime)} 기준 ` : ""}${info.nextDay ? "익일 첫차" : "다음 출발"}${info.isReverseRef ? " (왕복 참고)" : ""}${editable ? " · 눌러서 차편 지정" : ""}</span>
+            </div>
+            <div class="cg-tr-dep-chips">
+              ${nextList.map((d, idx) => {
+                const active = isSameDep(d, selDep);
+                return `
+                  <button type="button" class="cg-tr-dep-chip${active ? " is-selected" : ""}" data-tr-dep-idx="${idx}" aria-pressed="${active}"${editable ? "" : " disabled"}>
+                    <strong>${escHtml(d.dep)}${d.arr ? ` → ${escHtml(d.arr)}` : ""}</strong>
+                    <span>${[d.label, d.fare ? `${Number(d.fare).toLocaleString()}원` : "", d.note].filter(Boolean).map(escHtml).join(" · ")}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `
+        : "";
+
+      const fullTtHtml = allDeps.length > 0
+        ? `
+          <details class="cg-tr-tt-details"${!compact && allDeps.length <= 12 ? " open" : ""}>
+            <summary>전체 시간표 보기 (${allDeps.length}편${info.isReverseRef ? " · 왕복 참고" : ""})</summary>
+            <ul class="cg-tr-tt-list">
+              ${allDeps.map((d, idx) => {
+                const active = isSameDep(d, selDep);
+                return `
+                  <li class="${active ? "is-selected" : ""}">
+                    <button type="button" class="cg-tr-tt-btn" data-tr-tt-idx="${idx}"${editable ? "" : " disabled"}>
+                      <span class="cg-tr-tt-time">${escHtml(d.dep)}${d.arr ? ` → ${escHtml(d.arr)}` : ""}</span>
+                      <span class="cg-tr-tt-meta">${[d.label, d.fare ? `${Number(d.fare).toLocaleString()}원` : "", d.note].filter(Boolean).map(escHtml).join(" · ")}</span>
+                    </button>
+                  </li>
+                `;
+              }).join("")}
+            </ul>
+          </details>
+        `
+        : "";
+
+      const vehicleInputHtml = editable
+        ? `
+          <label class="cg-tr-vehicle-row">
+            <span>경로 표시 수단</span>
+            <input type="text" class="cg-tr-vehicle-input" data-tr-vehicle-input value="${escHtml(info.vehicleLabel || "")}" maxlength="32" placeholder="버스 번호 · KTX 차편 · 항공편">
+          </label>
+        `
+        : "";
+
+      const extLinks = [];
+      if (info.lookupUrl) {
+        extLinks.push(`<a class="cg-tr-ext-link" href="${escHtml(info.lookupUrl)}" target="_blank" rel="noopener">${escHtml(info.lookupLabel || "실시간 시간표 · 예매 확인")} ↗</a>`);
+      }
+      if (info.routeUrl && info.routeUrl !== info.lookupUrl) {
+        extLinks.push(`<a class="cg-tr-ext-link" href="${escHtml(info.routeUrl)}" target="_blank" rel="noopener">지도 길찾기 ↗</a>`);
+      }
+
+      return `
+        <div class="cg-tr-detail-card${compact ? " is-compact" : ""}">
+          ${renderAccessLeg(info.accessFrom)}
+          ${(info.board || info.alight) ? `<div class="cg-tr-stops">${renderStopLine("승차", info.board)}${renderStopLine("하차", info.alight)}</div>` : ""}
+          ${renderAccessLeg(info.accessTo)}
+          ${metaRows.length ? `<dl class="cg-tr-kv">${metaRows.join("")}</dl>` : ""}
+          ${vehicleInputHtml}
+          ${nextHtml}
+          ${fullTtHtml}
+          ${info.guidance ? `<p class="cg-tr-guidance">${escHtml(info.guidance)}</p>` : ""}
+          ${extLinks.length ? `<div class="cg-tr-ext-links">${extLinks.join("")}</div>` : ""}
+        </div>
+      `;
+    }
+
+    let moveSheetEl = null;
+    let moveSheetBackdrop = null;
+
+    function closeMoveDetailSheet() {
+      if (moveSheetEl) { moveSheetEl.remove(); moveSheetEl = null; }
+      if (moveSheetBackdrop) { moveSheetBackdrop.remove(); moveSheetBackdrop = null; }
+    }
+
+    function openMoveDetailSheet(fromStop, toStop) {
+      if (!fromStop || !toStop || !toStop.move) return;
+      closeTransportPopover();
+      closeStaySheet();
+      closeShareSheet();
+      closeMoveDetailSheet();
+
+      // 이동 상세 서랍을 열면 해당 이동만 시작~끝으로 즉시 집중 · 자동 확대 맞춤
+      const fromIdx = Math.max(0, ROUTE_STOPS.findIndex((s) => s.id === fromStop.id));
+      setFocusedMove({ legIdx: fromIdx, fromId: fromStop.id, toId: toStop.id, draftMove: null }, true);
+
+      const Transit = window.SiteModules && window.SiteModules.MapTransit;
+
+      const backdrop = document.createElement("div");
+      backdrop.className = "cg-bs-backdrop";
+      backdrop.addEventListener("click", closeMoveDetailSheet);
+
+      const sheet = document.createElement("section");
+      sheet.className = "cg-bs-sheet cg-tr-sheet";
+      sheet.id = "map-move-detail-sheet";
+      sheet.setAttribute("role", "dialog");
+      sheet.setAttribute("aria-modal", "true");
+      sheet.setAttribute("aria-label", `${fromStop.name}에서 ${toStop.name} 교통편 상세`);
+
+      let extraOpen = false;
+
+      function renderStepsMarkup(mv) {
+        const steps = Transit && Transit.buildMoveSteps
+          ? Transit.buildMoveSteps(fromStop, toStop, mv)
+          : [{
+              kind: (mv && mv.mode) || "bus",
+              transport: (mv && mv.by) || "이동",
+              destName: toStop.name,
+              timeText: mv && mv.min ? `${mv.min}분` : "",
+              color: "#2563eb",
+              destLat: toStop.lat,
+              destLng: toStop.lng
+            }];
+        return steps.map((st, idx) => {
+          const hasCoords = typeof st.destLat === "number" && typeof st.destLng === "number";
+          const mapHref = hasCoords
+            ? externalMapUrl({ name: st.destName, lat: st.destLat, lng: st.destLng }, byosMeta.country)
+            : (typeof toStop.lat === "number" && typeof toStop.lng === "number"
+              ? externalMapUrl({ name: st.destName || toStop.name, lat: toStop.lat, lng: toStop.lng }, byosMeta.country)
+              : "");
+          return `
+            <li class="cg-tr-step-row" data-step-idx="${idx}" data-step-kind="${escHtml(st.kind || "bus")}">
+              <span class="cg-tr-step-mode">
+                <i class="cg-tr-step-dot" style="background:${escHtml(st.color || "#64748b")}" aria-hidden="true"></i>
+                <span>${escHtml(st.transport || "")}</span>
+              </span>
+              <span class="cg-tr-step-dest">${escHtml(st.destName || "")}</span>
+              <span class="cg-tr-step-time">${escHtml(st.timeText || "")}</span>
+              ${mapHref
+                ? `<a class="cg-tr-step-map" href="${escHtml(mapHref)}" target="_blank" rel="noopener noreferrer" title="${escHtml(st.destName)} 지도 앱에서 열기" aria-label="${escHtml(st.destName)} 지도 앱에서 열기">${icon("map-pin", "ico-sm")}</a>`
+                : `<span class="cg-tr-step-map is-empty" aria-hidden="true"></span>`}
+            </li>
+          `;
+        }).join("");
+      }
+
+      function renderSheetContent() {
+        const mv = toStop.move;
+        const hhmm = mv && mv.min && Transit && Transit.formatDurationHHMM
+          ? Transit.formatDurationHHMM(mv.min)
+          : (mv && mv.min ? `${String(Math.floor(mv.min / 60)).padStart(2, "0")}:${String(mv.min % 60).padStart(2, "0")}` : "");
+        sheet.innerHTML = `
+          <div class="cg-bs-head cg-tr-sheet-head">
+            <h3 class="cg-tr-sheet-title">
+              <span class="cg-tr-sheet-route">${escHtml(fromStop.name)} - ${escHtml(toStop.name)}</span>
+              ${hhmm ? `<span class="cg-tr-sheet-dur">${escHtml(hhmm)}</span>` : ""}
+            </h3>
+            <div class="cg-tr-sheet-actions">
+              <button type="button" class="cg-bs-circle-btn" data-move-focus title="이 이동을 중심으로 지도 정렬" aria-label="이 이동을 중심으로 지도 정렬">${icon("map")}</button>
+              <button type="button" class="cg-bs-circle-btn" data-move-close aria-label="닫기" title="닫기">${icon("x")}</button>
+            </div>
+          </div>
+          <div class="cg-bs-body">
+            <div class="cg-tr-steps-wrap">
+              <div class="cg-tr-steps-head" aria-hidden="true">
+                <span>교통수단</span>
+                <span>도착지</span>
+                <span>시간</span>
+                <span></span>
+              </div>
+              <ul class="cg-tr-steps-list" data-move-steps aria-label="구간별 이동 상세">
+                ${renderStepsMarkup(mv)}
+              </ul>
+            </div>
+            ${mv && mv.info
+              ? `<details class="cg-tr-extra-details"${extraOpen ? " open" : ""}>
+                  <summary>연계 전환 · 시간표 · 차편</summary>
+                  <div class="cg-tr-extra-body">
+                    ${renderTransitInfoBlock(mv.info, { compact: false, readOnly: state.isReadOnlyShare })}
+                  </div>
+                </details>`
+              : (mv && mv.detail ? `<p class="cg-tr-guidance">${escHtml(mv.detail)}</p>` : "")}
+            <div class="cg-tr-sheet-footer">
+              <button type="button" class="pill-btn is-primary" data-move-change>교통편 다시 고르기</button>
+              <button type="button" class="pill-btn" data-move-close>닫기</button>
+            </div>
+          </div>
+        `;
+        const extraEl = sheet.querySelector(".cg-tr-extra-details");
+        if (extraEl) {
+          extraEl.addEventListener("toggle", () => { extraOpen = extraEl.open; });
+        }
+      }
+
+      function commitMoveChange(nextMove, rerenderBody = true) {
+        toStop.move = nextMove;
+        byosMeta.rev = (byosMeta.rev || 1) + 1;
+        persistCurrentPlan();
+        renderNotes();
+        if (state.layer === "admin") renderSvg();
+        else drawLeafletRoute();
+        if (rerenderBody) renderSheetContent();
+      }
+
+      renderSheetContent();
+
+      sheet.addEventListener("click", (e) => {
+        if (e.target.closest("[data-move-close]")) {
+          closeMoveDetailSheet();
+          return;
+        }
+        if (e.target.closest("[data-move-focus]")) {
+          closeMoveDetailSheet();
+          focusMoveOnMap(fromStop, toStop);
+          return;
+        }
+        if (e.target.closest("[data-move-change]")) {
+          closeMoveDetailSheet();
+          openTransportPopover(fromStop.id);
+          return;
+        }
+        const accBtn = e.target.closest("[data-tr-access-mode]");
+        if (accBtn && !accBtn.disabled && Transit && Transit.recalcMoveWithAccess) {
+          extraOpen = true;
+          const updated = Transit.recalcMoveWithAccess(toStop.move, accBtn.dataset.trAccessRole, accBtn.dataset.trAccessMode);
+          commitMoveChange(updated, true);
+          return;
+        }
+        const depBtn = e.target.closest("[data-tr-dep-idx]");
+        if (depBtn && !depBtn.disabled && Transit && Transit.applyDepartureToMove && toStop.move && toStop.move.info) {
+          const dep = (toStop.move.info.nextDepartures || [])[Number(depBtn.dataset.trDepIdx)];
+          if (dep) {
+            extraOpen = true;
+            commitMoveChange(Transit.applyDepartureToMove(toStop.move, dep), true);
+          }
+          return;
+        }
+        const ttBtn = e.target.closest("[data-tr-tt-idx]");
+        if (ttBtn && !ttBtn.disabled && Transit && Transit.applyDepartureToMove && toStop.move && toStop.move.info) {
+          const dep = (toStop.move.info.departures || [])[Number(ttBtn.dataset.trTtIdx)];
+          if (dep) {
+            extraOpen = true;
+            commitMoveChange(Transit.applyDepartureToMove(toStop.move, dep), true);
+          }
+        }
+      });
+
+      sheet.addEventListener("input", (e) => {
+        const inp = e.target.closest("[data-tr-vehicle-input]");
+        if (!inp || !toStop.move || !toStop.move.info) return;
+        toStop.move = { ...toStop.move, info: { ...toStop.move.info, vehicleLabel: inp.value.trim() } };
+        byosMeta.rev = (byosMeta.rev || 1) + 1;
+        persistCurrentPlan();
+        const stepsList = sheet.querySelector("[data-move-steps]");
+        if (stepsList) stepsList.innerHTML = renderStepsMarkup(toStop.move);
+        if (state.layer === "admin") renderSvg();
+        else drawLeafletRoute();
+      });
+
+      document.body.append(backdrop, sheet);
+      moveSheetBackdrop = backdrop;
+      moveSheetEl = sheet;
+    }
+
+    function legRoadKmBetween(idxA, idxB) {
+      const legIdx = Math.min(idxA, idxB);
+      const leg = routeLegs[legIdx];
+      if (!leg || !leg.pts || leg.pts.length < 2) return 0;
+      let totalM = 0;
+      for (let i = 1; i < leg.pts.length; i++) {
+        totalM += meters(leg.pts[i - 1].lat, leg.pts[i - 1].lng, leg.pts[i].lat, leg.pts[i].lng);
+      }
+      return totalM / 1000;
+    }
+
+    function openTransportPopover(stopId) {
+      if (state.isReadOnlyShare) return;
+      const stopIdx = ROUTE_STOPS.findIndex((s) => s.id === stopId);
+      if (stopIdx < 0) return;
+      if (transportPopEl && transportPopStopId === stopId) {
+        closeTransportPopover();
+        return;
+      }
+      closeTransportPopover();
+      closeStaySheet();
+
+      const Transit = window.SiteModules && window.SiteModules.MapTransit;
+      const stop = ROUTE_STOPS[stopIdx];
+      const prevStop = stopIdx > 0 ? ROUTE_STOPS[stopIdx - 1] : null;
+      const nextStop = stopIdx < ROUTE_STOPS.length - 1 ? ROUTE_STOPS[stopIdx + 1] : null;
+      const modes = (Transit && Transit.MODES) || [
+        { id: "car", label: "자차", icon: "car" },
+        { id: "bus", label: "대중교통", icon: "bus" },
+        { id: "train", label: "KTX · 기차", icon: "train" },
+        { id: "plane", label: "비행기", icon: "plane" }
+      ];
+      const fromLabel = `${stop.name}에서...`;
+      const toLabel = Transit && Transit.withRo ? Transit.withRo(stop.name) : `${stop.name}으로...`;
+
+      const popState = {
+        mode: null,       // "car" | "bus" | "train" | "plane"
+        dir: null,        // "to" | "from"
+        loading: false,
+        options: [],
+        selectedOptId: null
+      };
+
+      const pop = document.createElement("div");
+      pop.className = "cg-tr-pop";
+      pop.id = "map-transport-popover";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-label", `${stop.name} 교통편 선택`);
+      pop.innerHTML = `
+        <div class="cg-tr-pop-head">
+          <div class="cg-tr-modes" role="group" aria-label="교통편 선택">
+            ${modes.map((m) => `
+              <button type="button" class="cg-tr-mode-btn" data-tr-mode="${m.id}" title="${m.label}" aria-label="${m.label}" aria-pressed="false">
+                ${icon(m.icon)}
+                <span>${m.label}</span>
+              </button>
+            `).join("")}
+          </div>
+          <button type="button" class="cg-tr-close-btn" data-tr-close title="닫기" aria-label="닫기">${icon("x", "ico-sm")}</button>
+        </div>
+        <div class="cg-tr-expand" id="tr-pop-dir-expand">
+          <div class="cg-tr-expand-inner">
+            <div class="cg-tr-dirs" role="group" aria-label="이동 방향 선택">
+              <button type="button" class="cg-tr-dir-btn" data-tr-dir="to" ${prevStop ? "" : "disabled"} aria-pressed="false">
+                <strong>${prevStop ? `${escHtml(prevStop.name)} → ${escHtml(stop.name)}` : escHtml(toLabel)}</strong>
+                <span>${prevStop ? escHtml(toLabel) : "이전 일정 없음"}</span>
+              </button>
+              <button type="button" class="cg-tr-dir-btn" data-tr-dir="from" ${nextStop ? "" : "disabled"} aria-pressed="false">
+                <strong>${nextStop ? `${escHtml(stop.name)} → ${escHtml(nextStop.name)}` : escHtml(fromLabel)}</strong>
+                <span>${nextStop ? escHtml(fromLabel) : "다음 일정 없음"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="cg-tr-expand" id="tr-pop-res-expand">
+          <div class="cg-tr-expand-inner">
+            <div class="cg-tr-results" id="tr-pop-results"></div>
+            <div class="cg-tr-actions">
+              <button type="button" class="pill-btn is-primary" id="tr-pop-save" disabled>저장</button>
+              <button type="button" class="pill-btn" id="tr-pop-cancel">취소</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const dirExpand = pop.querySelector("#tr-pop-dir-expand");
+      const resExpand = pop.querySelector("#tr-pop-res-expand");
+      const resBox = pop.querySelector("#tr-pop-results");
+      const saveBtn = pop.querySelector("#tr-pop-save");
+      const cancelBtn = pop.querySelector("#tr-pop-cancel");
+
+      function syncPopoverFocusPreview() {
+        if (!popState.mode || !popState.dir) return;
+        const fromSt = popState.dir === "from" ? stop : prevStop;
+        const toSt = popState.dir === "from" ? nextStop : stop;
+        if (!fromSt || !toSt) return;
+        const picked = popState.options.find((o) => o.id === popState.selectedOptId);
+        const draftMove = picked
+          ? {
+              mode: popState.mode,
+              min: picked.min,
+              by: picked.summary,
+              detail: picked.detail,
+              info: picked.info
+            }
+          : null;
+        const lIdx = Math.max(0, ROUTE_STOPS.findIndex((s) => s.id === fromSt.id));
+        setFocusedMove({ legIdx: lIdx, fromId: fromSt.id, toId: toSt.id, draftMove }, true);
+      }
+
+      function syncPop() {
+        pop.querySelectorAll("[data-tr-mode]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.trMode === popState.mode));
+        });
+        pop.querySelectorAll("[data-tr-dir]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.trDir === popState.dir));
+        });
+        dirExpand.classList.toggle("is-open", !!popState.mode);
+        resExpand.classList.toggle("is-open", !!popState.mode && !!popState.dir);
+
+        if (popState.loading) {
+          resBox.innerHTML = `<div class="cg-tr-loading">이동 과정을 검색하는 중...</div>`;
+          saveBtn.disabled = true;
+        } else if (popState.dir) {
+          if (!popState.options.length) {
+            resBox.innerHTML = `<div class="cg-tr-empty">추천 이동 과정을 찾지 못했습니다.</div>`;
+            saveBtn.disabled = true;
+          } else {
+            resBox.innerHTML = popState.options.map((opt) => {
+              const on = opt.id === popState.selectedOptId;
+              const minStr = Transit && Transit.formatMinutes ? Transit.formatMinutes(opt.min) : `${opt.min}분`;
+              const detailHtml = on && opt.info
+                ? `<div class="cg-tr-opt-panel" id="tr-pop-selected-detail">${renderTransitInfoBlock(opt.info, { compact: true })}</div>`
+                : "";
+              return `
+                <div class="cg-tr-opt-item${on ? " is-selected" : ""}">
+                  <button type="button" class="cg-tr-opt${on ? " is-selected" : ""}" data-tr-opt="${escHtml(opt.id)}" aria-pressed="${on}">
+                    <span class="cg-tr-opt-top">
+                      <strong class="cg-tr-opt-title">${escHtml(opt.title)}</strong>
+                      <em class="cg-tr-opt-min">${escHtml(minStr)}</em>
+                    </span>
+                    <span class="cg-tr-opt-detail">${escHtml(opt.detail)}</span>
+                  </button>
+                  ${detailHtml}
+                </div>
+              `;
+            }).join("");
+            saveBtn.disabled = !popState.selectedOptId;
+          }
+        }
+        requestAnimationFrame(repositionTransportPopover);
+      }
+
+      async function runSearch() {
+        if (!popState.mode || !popState.dir) return;
+        const fromStop = popState.dir === "from" ? stop : prevStop;
+        const toStop = popState.dir === "from" ? nextStop : stop;
+        if (!fromStop || !toStop) return;
+        const seq = ++transportSearchSeq;
+        popState.loading = true;
+        popState.options = [];
+        popState.selectedOptId = null;
+        syncPop();
+
+        const roadKm = popState.dir === "from"
+          ? legRoadKmBetween(stopIdx, stopIdx + 1)
+          : legRoadKmBetween(stopIdx - 1, stopIdx);
+        let recs = [];
+        try {
+          if (Transit && typeof Transit.recommendRoutes === "function") {
+            recs = await Transit.recommendRoutes({
+              mode: popState.mode,
+              from: fromStop,
+              to: toStop,
+              roadKm,
+              country: byosMeta.country
+            });
+          }
+        } catch (err) {
+          console.warn("[MapDemo] 교통편 추천 검색 실패:", err);
+        }
+        if (destroyed || seq !== transportSearchSeq || !transportPopEl) return;
+        popState.loading = false;
+        popState.options = recs;
+        popState.selectedOptId = recs[0] ? recs[0].id : null;
+        syncPop();
+        syncPopoverFocusPreview();
+      }
+
+      function mutateSelectedOption(fn) {
+        const idx = popState.options.findIndex((o) => o.id === popState.selectedOptId);
+        if (idx < 0) return;
+        popState.options[idx] = fn(popState.options[idx]);
+      }
+
+      pop.addEventListener("click", (e) => {
+        if (e.target.closest("[data-tr-close]") || e.target.closest("#tr-pop-cancel")) {
+          closeTransportPopover();
+          if (state.focusedMove && state.focusedMove.draftMove) {
+            const toSt = ROUTE_STOPS.find((s) => s.id === state.focusedMove.toId);
+            if (toSt && toSt.move && toSt.move.by) {
+              state.focusedMove = { ...state.focusedMove, draftMove: null };
+              if (state.layer === "admin") renderSvg();
+              else drawLeafletRoute();
+            } else {
+              setFocusedMove(null, false);
+            }
+          }
+          return;
+        }
+        const modeBtn = e.target.closest("[data-tr-mode]");
+        if (modeBtn) {
+          popState.mode = modeBtn.dataset.trMode;
+          if (popState.dir) {
+            runSearch();
+          } else {
+            syncPop();
+          }
+          return;
+        }
+        const dirBtn = e.target.closest("[data-tr-dir]");
+        if (dirBtn && !dirBtn.disabled) {
+          popState.dir = dirBtn.dataset.trDir;
+          runSearch();
+          return;
+        }
+        const optBtn = e.target.closest("[data-tr-opt]");
+        if (optBtn) {
+          popState.selectedOptId = optBtn.dataset.trOpt;
+          syncPop();
+          syncPopoverFocusPreview();
+          return;
+        }
+        const accBtn = e.target.closest("[data-tr-access-mode]");
+        if (accBtn && !accBtn.disabled && Transit && Transit.recalcMoveWithAccess) {
+          mutateSelectedOption((o) => Transit.recalcMoveWithAccess(o, accBtn.dataset.trAccessRole, accBtn.dataset.trAccessMode));
+          syncPop();
+          syncPopoverFocusPreview();
+          return;
+        }
+        const depBtn = e.target.closest("[data-tr-dep-idx]");
+        if (depBtn && !depBtn.disabled && Transit && Transit.applyDepartureToMove) {
+          const cur = popState.options.find((o) => o.id === popState.selectedOptId);
+          const dep = cur && cur.info && (cur.info.nextDepartures || [])[Number(depBtn.dataset.trDepIdx)];
+          if (dep) {
+            mutateSelectedOption((o) => Transit.applyDepartureToMove(o, dep));
+            syncPop();
+            syncPopoverFocusPreview();
+          }
+          return;
+        }
+        const ttBtn = e.target.closest("[data-tr-tt-idx]");
+        if (ttBtn && !ttBtn.disabled && Transit && Transit.applyDepartureToMove) {
+          const cur = popState.options.find((o) => o.id === popState.selectedOptId);
+          const dep = cur && cur.info && (cur.info.departures || [])[Number(ttBtn.dataset.trTtIdx)];
+          if (dep) {
+            mutateSelectedOption((o) => Transit.applyDepartureToMove(o, dep));
+            syncPop();
+            syncPopoverFocusPreview();
+          }
+          return;
+        }
+        if (e.target.closest("#tr-pop-save") && !saveBtn.disabled) {
+          const picked = popState.options.find((o) => o.id === popState.selectedOptId);
+          const fromSt = popState.dir === "from" ? stop : prevStop;
+          const targetStop = popState.dir === "from" ? nextStop : stop;
+          if (picked && targetStop) {
+            targetStop.move = {
+              mode: popState.mode,
+              min: picked.min,
+              by: picked.summary,
+              detail: picked.detail,
+              info: picked.info ? JSON.parse(JSON.stringify(picked.info)) : undefined
+            };
+            byosMeta.rev = (byosMeta.rev || 1) + 1;
+            persistCurrentPlan();
+            closeTransportPopover();
+            if (fromSt) {
+              focusMoveOnMap(fromSt, targetStop, null, false);
+            } else {
+              renderNotes();
+              if (state.layer === "admin") renderSvg();
+              else syncLeafletMarkers(false);
+            }
+            flashByosMsg(`교통편 저장: ${picked.summary}`);
+          }
+        }
+      });
+
+      pop.addEventListener("input", (e) => {
+        const inp = e.target.closest("[data-tr-vehicle-input]");
+        if (!inp) return;
+        mutateSelectedOption((o) => (o && o.info ? { ...o, info: { ...o.info, vehicleLabel: inp.value.trim() } } : o));
+        syncPopoverFocusPreview();
+      });
+
+      document.body.appendChild(pop);
+      transportPopEl = pop;
+      transportPopStopId = stopId;
+      repositionTransportPopover();
+
+      if (typeof ResizeObserver !== "undefined") {
+        transportPopRo = new ResizeObserver(repositionTransportPopover);
+        transportPopRo.observe(pop);
+      }
+      setTimeout(() => {
+        if (!transportPopEl) return;
+        document.addEventListener("pointerdown", onTransportPopOutside, true);
+        window.addEventListener("resize", repositionTransportPopover);
+        const scroller = document.getElementById("app-main");
+        if (scroller) scroller.addEventListener("scroll", repositionTransportPopover, { passive: true });
+      }, 0);
+    }
+
     notesList.addEventListener("click", (e) => {
       if (e.target.closest("#map-restore-demo-btn")) {
         restoreDemoPlan();
@@ -2562,6 +5573,7 @@ window.SiteModules.MapDemo = (function () {
         const day = Number(toggleDay.dataset.toggleDay);
         if (state.collapsedDays.has(day)) state.collapsedDays.delete(day);
         else state.collapsedDays.add(day);
+        closeTransportPopover();
         renderNotes();
         return;
       }
@@ -2569,6 +5581,7 @@ window.SiteModules.MapDemo = (function () {
       if (editBtn) {
         const key = editBtn.dataset.editKey;
         state.editingKey = state.editingKey === key ? null : key;
+        closeTransportPopover();
         renderNotes();
         return;
       }
@@ -2577,12 +5590,46 @@ window.SiteModules.MapDemo = (function () {
         renderNotes();
         return;
       }
+      const detailBtn = e.target.closest("[data-open-move-detail]");
+      if (detailBtn) {
+        const toId = detailBtn.dataset.openMoveDetail;
+        const fromId = detailBtn.dataset.moveFrom;
+        const fromStop = ROUTE_STOPS.find((st) => st.id === fromId);
+        const toStop = ROUTE_STOPS.find((st) => st.id === toId);
+        if (fromStop && toStop && toStop.move && toStop.move.by) {
+          openMoveDetailSheet(fromStop, toStop);
+        }
+        return;
+      }
+      const moveBtn = e.target.closest("[data-select-move]");
+      if (moveBtn) {
+        const toId = moveBtn.dataset.selectMove;
+        const fromId = moveBtn.dataset.moveFrom;
+        const fromStop = ROUTE_STOPS.find((st) => st.id === fromId);
+        const toStop = ROUTE_STOPS.find((st) => st.id === toId);
+        // 표준: 교통 행을 누르면 선택(집중)된 상태가 되고, 상세 서랍은 「상세 ▸」 버튼으로만 연다
+        if (fromStop && toStop && toStop.move && toStop.move.by) {
+          focusMoveOnMap(fromStop, toStop, null, false);
+        } else if (fromStop && toStop) {
+          const lIdx = Math.max(0, ROUTE_STOPS.findIndex((s) => s.id === fromStop.id));
+          setFocusedMove({ legIdx: lIdx, fromId: fromStop.id, toId: toStop.id, draftMove: null }, true);
+          openTransportPopover(fromStop.id);
+        } else if (fromStop) {
+          selectStop(fromStop.id);
+          openTransportPopover(fromStop.id);
+        }
+        return;
+      }
       const btn = e.target.closest("[data-select-stop]");
       if (btn) {
-        selectStop(btn.dataset.selectStop);
-        if (btn.dataset.openStay) {
-          const stop = ROUTE_STOPS.find((st) => st.id === btn.dataset.openStay);
-          if (stop && stop.stay) openStaySheet(stop);
+        const stopId = btn.dataset.selectStop;
+        const stop = ROUTE_STOPS.find((st) => st.id === stopId);
+        selectStop(stopId);
+        if (stop && stop.stay && !state.editMode) {
+          closeTransportPopover();
+          openStaySheet(stop);
+        } else if (stop) {
+          openTransportPopover(stopId);
         }
       }
     });
@@ -2605,6 +5652,7 @@ window.SiteModules.MapDemo = (function () {
         if (t) stop.time = `${stop.day}일차 ${t}`;
         stop.note = m;
         byosMeta.rev = (byosMeta.rev || 1) + 1;
+        persistCurrentPlan();
       }
       state.editingKey = null;
       renderNotes();
@@ -2691,6 +5739,15 @@ window.SiteModules.MapDemo = (function () {
           ...(s.country || byosMeta.country ? { country: s.country || byosMeta.country } : {}),
           lat: s.lat,
           lng: s.lng,
+          ...(s.move && (s.move.min != null || s.move.by) ? {
+            move: {
+              ...(s.move.min != null ? { min: s.move.min } : {}),
+              ...(s.move.by ? { by: s.move.by } : {}),
+              ...(s.move.mode ? { mode: s.move.mode } : {}),
+              ...(s.move.detail ? { detail: s.move.detail } : {}),
+              ...(s.move.info ? { info: JSON.parse(JSON.stringify(s.move.info)) } : {})
+            }
+          } : {}),
           ...(s.note ? { memo: s.note } : {})
         };
         if (s.stay) {
@@ -2776,13 +5833,73 @@ window.SiteModules.MapDemo = (function () {
           `;
         }
       }
-      legendEl.innerHTML = ROUTE_DAYS.map((d) => `
-        <button type="button" class="cg-map-legend-row map-legend-day-btn" data-legend-day="${d.day}" aria-pressed="${state.selectedDay === d.day}">
-          <i class="cg-map-swatch" style="background:${d.color}"></i>
-          <span>${d.title}</span>
-        </button>
-      `).join("");
+      legendEl.dataset.legendMode = "";
+      renderLegend(null, null);
       syncHeaderFilterUI();
+    }
+
+    // ---------- 로컬 BYOS JSON 영속 저장소 (localStorage 즉시 동기화 + IndexedDB ShByos 어댑터) ----------
+    function readStoredPlansMap() {
+      try {
+        const raw = window.localStorage.getItem(LOCAL_PLANS_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function writeStoredPlansMap(map) {
+      try {
+        window.localStorage.setItem(LOCAL_PLANS_KEY, JSON.stringify(map));
+      } catch (err) {
+        console.warn("[MapDemo] 로컬 BYOS JSON 저장 실패:", err);
+      }
+    }
+
+    function saveActivePlanId(id) {
+      try {
+        if (id) window.localStorage.setItem(ACTIVE_PLAN_KEY, String(id));
+        else window.localStorage.removeItem(ACTIVE_PLAN_KEY);
+      } catch (_) { /* ignore */ }
+    }
+
+    function persistCurrentPlan() {
+      if (state.isReadOnlyShare || !ROUTE_STOPS.length) return null;
+      const doc = toByosPlanDoc();
+      const map = readStoredPlansMap();
+      map[doc.id] = doc;
+      writeStoredPlansMap(map);
+      saveActivePlanId(doc.id);
+      const curItem = savedPlansList.find((p) => p.id === doc.id);
+      if (curItem) {
+        curItem.doc = doc;
+        curItem.title = byosMeta.title;
+        curItem.count = ROUTE_STOPS.length;
+        curItem.importedFrom = byosMeta.importedFrom ? { ...byosMeta.importedFrom } : null;
+      }
+      if (window.ShByos && typeof window.ShByos.createLocalAdapter === "function") {
+        window.ShByos.createLocalAdapter().save(`plans/${doc.id}.plan.json`, doc).catch(() => {});
+      }
+      return doc;
+    }
+
+    function removeStoredPlan(planId) {
+      if (!planId) return;
+      const map = readStoredPlansMap();
+      if (planId in map) {
+        delete map[planId];
+        writeStoredPlansMap(map);
+      }
+      try {
+        if (window.localStorage.getItem(ACTIVE_PLAN_KEY) === planId) {
+          window.localStorage.removeItem(ACTIVE_PLAN_KEY);
+        }
+      } catch (_) { /* ignore */ }
+      if (window.ShByos && typeof window.ShByos.createLocalAdapter === "function") {
+        window.ShByos.createLocalAdapter().remove(`plans/${planId}.plan.json`).catch(() => {});
+      }
     }
 
     function renderByosBanner(customLabel) {
@@ -2912,6 +6029,7 @@ window.SiteModules.MapDemo = (function () {
           time: `${day}일차${e.time ? " " + e.time : ""}`,
           lat: e.lat,
           lng: e.lng,
+          ...(e.move ? { move: { ...e.move } } : {}),
           note: e.memo || ""
         };
       });
@@ -2955,11 +6073,14 @@ window.SiteModules.MapDemo = (function () {
       routeLegs = nextLegs;
 
       state.selectedDay = 0;
+      state.focusedMove = null;
+      syncFocusPill();
       state.selectedId = ROUTE_STOPS[0].id;
       state.editingKey = null;
       state.confirmDelete = false;
       state.progress = 0;
       setPlaying(false);
+      closeTransportPopover();
       closeStaySheet();
       rebuildDayControlsAndLegend();
       renderByosBanner(bannerLabel);
@@ -2970,7 +6091,8 @@ window.SiteModules.MapDemo = (function () {
       hydrateGeoForPlan(docCountry, ROUTE_STOPS);
     }
 
-    function restoreDemoPlan() {
+    function restoreDemoPlan(clearSaved = false) {
+      if (clearSaved) removeStoredPlan("geoje-3day-demo");
       ROUTE_DAYS.splice(0, ROUTE_DAYS.length, ...JSON.parse(JSON.stringify(DEFAULT_ROUTE_DAYS)));
       ROUTE_STOPS.splice(0, ROUTE_STOPS.length, ...JSON.parse(JSON.stringify(DEFAULT_ROUTE_STOPS)));
       byosMeta.id = "geoje-3day-demo";
@@ -2985,17 +6107,22 @@ window.SiteModules.MapDemo = (function () {
       state.shareRef = null;
       state.shareRefType = null;
       state.confirmDelete = false;
-      if (!savedPlansList.some((p) => p.id === "geoje-3day-demo")) {
+      const existingDemo = savedPlansList.find((p) => p.id === "geoje-3day-demo");
+      if (existingDemo) {
+        existingDemo.doc = null;
+        existingDemo.count = 5;
+      } else {
         savedPlansList.unshift({
           id: "geoje-3day-demo",
           cc: "kr",
           title: "부울경 3일 여행 (BYOS 견본)",
           range: "26/12 · 3일",
-          count: 5,
+          count: 7,
           hidden: false,
           doc: null
         });
       }
+      saveActivePlanId("geoje-3day-demo");
       fitProjectionToStops(ROUTE_STOPS, true);
       state.zoom = 1;
       state.panX = 0;
@@ -3011,10 +6138,13 @@ window.SiteModules.MapDemo = (function () {
         routeLegs.push(makeLeg(rp && rp.length > 2 ? rp : [ROUTE_STOPS[i], ROUTE_STOPS[i + 1]]));
       }
       state.selectedDay = 0;
+      state.focusedMove = null;
+      syncFocusPill();
       state.selectedId = ROUTE_STOPS[0].id;
       state.editingKey = null;
       state.progress = 0;
       setPlaying(false);
+      closeTransportPopover();
       closeStaySheet();
       renderByosBanner();
       rebuildDayControlsAndLegend();
@@ -3026,6 +6156,7 @@ window.SiteModules.MapDemo = (function () {
     }
 
     function deleteCurrentPlan() {
+      removeStoredPlan(byosMeta.id);
       const idx = savedPlansList.findIndex((p) => p.id === byosMeta.id);
       if (idx >= 0) savedPlansList.splice(idx, 1);
       ROUTE_STOPS.splice(0, ROUTE_STOPS.length);
@@ -3033,6 +6164,8 @@ window.SiteModules.MapDemo = (function () {
       projectedStops = [];
       routeLegs = [];
       state.selectedDay = 0;
+      state.focusedMove = null;
+      syncFocusPill();
       state.selectedId = null;
       state.editingKey = null;
       state.confirmDelete = false;
@@ -3043,6 +6176,7 @@ window.SiteModules.MapDemo = (function () {
       byosMeta.importedFrom = null;
       pendingRemoteDoc = null;
       setPlaying(false);
+      closeTransportPopover();
       closeStaySheet();
       renderByosBanner();
       setEditMode(false);
@@ -3154,6 +6288,7 @@ window.SiteModules.MapDemo = (function () {
           if (existingIdx >= 0) savedPlansList[existingIdx] = item;
           else savedPlansList.push(item);
           applyByosPlanDoc(doc, `불러온 BYOS 일정: ${doc.meta.title} (rev ${doc.meta.rev})`);
+          persistCurrentPlan();
           flashByosMsg("BYOS JSON을 불러왔습니다");
         } catch (err) {
           flashByosMsg(`불러오기 실패: ${err.message || err}`);
@@ -3191,11 +6326,7 @@ window.SiteModules.MapDemo = (function () {
           importedFrom: byosMeta.importedFrom,
           doc: copyDoc
         });
-        if (window.ShByos && window.ShByos.createLocalAdapter) {
-          try {
-            await window.ShByos.createLocalAdapter().save(`plans/${newId}.plan.json`, copyDoc);
-          } catch (_) { /* IndexedDB 불가 환경 무시 */ }
-        }
+        persistCurrentPlan();
         renderByosBanner();
         renderNotes();
         flashByosMsg(isLive ? "내 저장소로 복사했습니다 (원본 링크 연동 중)" : "내 저장소로 복사했습니다");
@@ -3297,7 +6428,7 @@ window.SiteModules.MapDemo = (function () {
     }
 
     if (byosResetBtn) {
-      byosResetBtn.addEventListener("click", restoreDemoPlan);
+      byosResetBtn.addEventListener("click", () => restoreDemoPlan(true));
     }
 
     // URL 공유 참조(#/map.html?s=z:... | url:... | gd:... | od:...)가 있으면 BYOS JSON 자동 로드
@@ -3370,7 +6501,7 @@ window.SiteModules.MapDemo = (function () {
         cc: "kr",
         title: "부울경 3일 여행 (BYOS 견본)",
         range: "26/12 · 3일",
-        count: 5,
+        count: 7,
         hidden: false,
         doc: null // 기본 예시
       },
@@ -3378,21 +6509,6 @@ window.SiteModules.MapDemo = (function () {
         ? SamplePlans.buildAllCountryPlans(sampleSeed)
         : [])
     ];
-
-    function rerollSamplePlans() {
-      if (!SamplePlans || typeof SamplePlans.buildAllCountryPlans !== "function") return;
-      sampleSeed = ((sampleSeed * 1664525 + 1013904223) ^ Date.now()) >>> 0;
-      const fresh = SamplePlans.buildAllCountryPlans(sampleSeed);
-      const keep = savedPlansList.filter((p) => !p.isSample);
-      savedPlansList.splice(0, savedPlansList.length, ...keep, ...fresh);
-      const curMatch = fresh.find((p) => p.id === byosMeta.id);
-      if (curMatch && curMatch.doc) {
-        applyByosPlanDoc(curMatch.doc);
-      } else {
-        renderSidebarPlans();
-      }
-      flashByosMsg(`${fresh.length}개국 3박 4일 가상 일정을 새로 뽑았습니다`);
-    }
 
     function closeShareSheet() {
       if (shareSheetEl) { shareSheetEl.remove(); shareSheetEl = null; }
@@ -3845,7 +6961,10 @@ window.SiteModules.MapDemo = (function () {
 
     function renderSidebarPlans() {
       if (!sidebarPaneEl) return;
-      // 표준: 사이드바의 일정 목록에는 일정의 제목만 표시한다
+      // 표준(체크리스트): 지도 사이드바 헤더에 「일정 목록(N)」을 표시하고, 본문에는 다른 내용 없이 일정 제목 목록만 출력한다
+      if (window.SiteModules.Navigation && typeof window.SiteModules.Navigation.setSidebarCustomTitle === "function") {
+        window.SiteModules.Navigation.setSidebarCustomTitle(`일정 목록(${savedPlansList.length})`);
+      }
       const plansHtml = savedPlansList.map((pl) => {
         const isCurrent = pl.id === byosMeta.id;
         const imp = pl.importedFrom;
@@ -3865,36 +6984,16 @@ window.SiteModules.MapDemo = (function () {
         `;
       }).join("");
 
-      const hasSamples = !!(SamplePlans && typeof SamplePlans.buildAllCountryPlans === "function");
-      sidebarPaneEl.innerHTML = `
-        <div class="map-side-wrap">
-          <div class="map-side-sec-head">
-            <span>일정 (${savedPlansList.length})</span>
-            <span class="map-side-head-actions">
-              ${hasSamples ? `<button type="button" class="site-action-btn" data-side-reroll title="가상 3박 4일 일정 다시 뽑기">재뽑기</button>` : ""}
-              <button type="button" class="site-action-btn" data-side-import>+ JSON</button>
-            </span>
-          </div>
-          <ul class="map-side-plans">${plansHtml}</ul>
-        </div>
-      `;
+      sidebarPaneEl.innerHTML = `<ul class="map-side-plans">${plansHtml}</ul>`;
     }
 
     if (window.SiteModules.Navigation && typeof window.SiteModules.Navigation.setSidebarCustomPane === "function") {
       window.SiteModules.Navigation.setSidebarCustomPane({
         id: "tab-map-plans",
-        title: "일정 목록",
+        title: `일정 목록(${savedPlansList.length})`,
         render: (pane) => {
           sidebarPaneEl = pane;
           pane.addEventListener("click", (e) => {
-            if (e.target.closest("[data-side-reroll]")) {
-              rerollSamplePlans();
-              return;
-            }
-            if (e.target.closest("[data-side-import]") && byosImportInput) {
-              byosImportInput.click();
-              return;
-            }
             const planBtn = e.target.closest("[data-side-plan]");
             if (planBtn) {
               const target = savedPlansList.find((p) => p.id === planBtn.dataset.sidePlan);
@@ -3902,8 +7001,9 @@ window.SiteModules.MapDemo = (function () {
                 state.isReadOnlyShare = false;
                 state.shareRef = null;
                 state.shareRefType = null;
+                saveActivePlanId(target.id);
                 if (target.doc) applyByosPlanDoc(target.doc, target.importedFrom || target.isSample ? "" : `불러온 BYOS 일정: ${target.title}`);
-                else restoreDemoPlan();
+                else restoreDemoPlan(false);
               }
               return;
             }
@@ -3941,7 +7041,11 @@ window.SiteModules.MapDemo = (function () {
 
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
-        if (shareSheetEl) {
+        if (transportPopEl) {
+          closeTransportPopover();
+        } else if (moveSheetEl) {
+          closeMoveDetailSheet();
+        } else if (shareSheetEl) {
           closeShareSheet();
         } else if (staySheetEl) {
           closeStaySheet();
@@ -4306,6 +7410,13 @@ window.SiteModules.MapDemo = (function () {
       const targetCC = (cc || "kr").toLowerCase();
       const targetStops = (stops || ROUTE_STOPS).slice();
 
+      // 설정 「지도 미리 받기」 정책에 따라 해당 국가 교통 자료(transit-v1) + 도시 정류장도 백그라운드 프리패치
+      const TransitMod = window.SiteModules && window.SiteModules.MapTransit;
+      if (TransitMod && typeof TransitMod.prefetchTransit === "function") {
+        const prefMode = Settings && Settings.get ? Settings.get("mapPrefetch") : "wifi";
+        TransitMod.prefetchTransit({ countries: [targetCC], points: targetStops, global: true, mode: prefMode }).catch(() => {});
+      }
+
       // 다른 나라로 전환할 때 기존 나라의 잔상을 지우고 캐시된 세계지도를 즉시 투영한다
       if (targetCC !== lastHydratedCC) {
         geoData.provinces = targetCC === "kr" ? FALLBACK_FEATURES : [];
@@ -4435,18 +7546,114 @@ window.SiteModules.MapDemo = (function () {
       }
     }
 
-    hydrateGeoForPlan("kr", ROUTE_STOPS);
+    // 저장된 로컬 BYOS JSON 복원 (새로고침 시 저장한 교통편 · 연계 이동 · 편집 내역 유지)
+    const storedPlansMap = readStoredPlansMap();
+    for (const [pid, pdoc] of Object.entries(storedPlansMap)) {
+      if (!pdoc || !pdoc.data || !Array.isArray(pdoc.data.entries)) continue;
+      const exist = savedPlansList.find((p) => p.id === pid);
+      if (exist) {
+        exist.doc = pdoc;
+        if (pdoc.meta && pdoc.meta.title) exist.title = pdoc.meta.title;
+        exist.count = pdoc.data.entries.length;
+        if (pdoc.meta && pdoc.meta.importedFrom) exist.importedFrom = pdoc.meta.importedFrom;
+      } else {
+        savedPlansList.push({
+          id: pid,
+          cc: (pdoc.meta && pdoc.meta.country) || "kr",
+          title: (pdoc.meta && pdoc.meta.title) || pid,
+          range: `${pdoc.data.entries.length}곳`,
+          count: pdoc.data.entries.length,
+          hidden: false,
+          importedFrom: (pdoc.meta && pdoc.meta.importedFrom) || null,
+          doc: pdoc
+        });
+      }
+    }
+    const hasIncomingShareParam = /[?&]s=/.test(window.location.hash || "");
+    let restoredOnBoot = false;
+    if (!hasIncomingShareParam) {
+      let activeId = null;
+      try { activeId = window.localStorage.getItem(ACTIVE_PLAN_KEY); } catch (_) { /* ignore */ }
+      const bootDoc = (activeId && storedPlansMap[activeId]) || storedPlansMap["geoje-3day-demo"] || null;
+      if (bootDoc && bootDoc.data && Array.isArray(bootDoc.data.entries) && bootDoc.data.entries.length) {
+        try {
+          // 예전 5곳 부울경 견본 저장본에 통영 2번째(통영 케이블카) · 창원 2번째(진해루) 경유지를 자동 보강(기존 이동 저장 유지)
+          if (bootDoc.id === "geoje-3day-demo") {
+            const ents = bootDoc.data.entries;
+            let upgraded = false;
+            const hasCable = ents.some((e) => e && e.id === "tongyeong-cablecar");
+            const mktIdx = ents.findIndex((e) => e && e.id === "tongyeong-market");
+            if (!hasCable && mktIdx >= 0) {
+              const mktDate = ents[mktIdx].date || "2026-12-22";
+              ents.splice(mktIdx + 1, 0, {
+                id: "tongyeong-cablecar",
+                date: mktDate,
+                time: "14:30",
+                name: "통영 케이블카",
+                place: "경남 통영시",
+                area: "통영",
+                country: "kr",
+                lat: 34.8253,
+                lng: 128.4264,
+                memo: "2일차 오후. 미륵산 한려수도 조망 케이블카로 이동합니다."
+              });
+              upgraded = true;
+            }
+            const hasJinhae = ents.some((e) => e && e.id === "jinhaeru");
+            const poolIdx = ents.findIndex((e) => e && e.id === "changwon-pool");
+            if (!hasJinhae && poolIdx >= 0) {
+              const poolDate = ents[poolIdx].date || "2026-12-23";
+              ents.splice(poolIdx + 1, 0, {
+                id: "jinhaeru",
+                date: poolDate,
+                time: "14:00",
+                name: "진해루",
+                place: "경남 창원시 진해구",
+                area: "창원",
+                country: "kr",
+                lat: 35.1462,
+                lng: 128.6908,
+                memo: "3일차 오후. 진해만 해변공원 진해루에서 부울경 일정을 마무리합니다."
+              });
+              upgraded = true;
+            }
+            if (upgraded) {
+              storedPlansMap["geoje-3day-demo"] = bootDoc;
+              writeStoredPlansMap(storedPlansMap);
+            }
+          }
+          applyByosPlanDoc(bootDoc);
+          restoredOnBoot = true;
+        } catch (err) {
+          console.warn("[MapDemo] 저장된 BYOS 일정 복원 실패 — 기본 예시로 시작:", err);
+        }
+      }
+    }
+
+    if (!restoredOnBoot) {
+      hydrateGeoForPlan("kr", ROUTE_STOPS);
+    }
 
     if (typeof window.SiteModules.registerPageCleanup === "function") {
       window.SiteModules.registerPageCleanup(() => {
         destroyed = true;
+        closeTransportPopover();
+        closeMoveDetailSheet();
         closeShareSheet();
         closeStaySheet();
         setPlaying(false);
+        stopMyLocationWatch();
         if (roadFetchTimer) { clearTimeout(roadFetchTimer); roadFetchTimer = null; }
         window.removeEventListener("keydown", onKeyDown);
         window.removeEventListener("online", onOnline);
         window.removeEventListener("resize", onWindowResize);
+        if (endScrubHandler) {
+          window.removeEventListener("pointerup", endScrubHandler);
+          window.removeEventListener("pointercancel", endScrubHandler);
+          window.removeEventListener("mouseup", endScrubHandler);
+          window.removeEventListener("touchend", endScrubHandler);
+          endScrubHandler = null;
+        }
         if (resizeObserver) {
           resizeObserver.disconnect();
           resizeObserver = null;

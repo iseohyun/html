@@ -146,6 +146,15 @@ window.SiteModules.Navigation = (function () {
     if (panelTitle && customSidebarPane.title) panelTitle.textContent = customSidebarPane.title;
   }
 
+  function setSidebarCustomTitle(title) {
+    if (!customSidebarPane) return;
+    customSidebarPane.title = String(title || "");
+    if (customSidebarPane.el && customSidebarPane.el.classList.contains("active")) {
+      const panelTitle = document.getElementById("panel-title");
+      if (panelTitle && customSidebarPane.title) panelTitle.textContent = customSidebarPane.title;
+    }
+  }
+
   function clearSidebarCustomPane(restoreSitemap = true) {
     if (!customSidebarPane) return;
     const wasActive = customSidebarPane.el.classList.contains("active");
@@ -184,6 +193,13 @@ window.SiteModules.Navigation = (function () {
       Header.setShareVisible(isShareableByDefault(urlPath));
     }
     const isSettings = String(urlPath || "").includes("settings.html");
+    const settingsNavBtn = document.getElementById("nav-settings");
+    if (settingsNavBtn) {
+      settingsNavBtn.classList.toggle("active", isSettings);
+      settingsNavBtn.setAttribute("aria-pressed", isSettings ? "true" : "false");
+      if (isSettings) settingsNavBtn.setAttribute("aria-current", "page");
+      else settingsNavBtn.removeAttribute("aria-current");
+    }
     if (isSettings) {
       Header.setSettingsHidden(true);
       Header.setBackButton(lastNonSettingsHash || null);
@@ -252,6 +268,8 @@ window.SiteModules.Navigation = (function () {
     syncPageRailItems();
   }
 
+  const INFO_SUBPAGES = new Set(["/info.html", "/opensource.html", "/qna.html", "/settings-keys.html"]);
+
   function onRailTabClick(tabEl) {
     const panel = document.getElementById("sidebar-panel");
     const isPanelCollapsed = panel ? panel.classList.contains("collapsed") : true;
@@ -260,6 +278,13 @@ window.SiteModules.Navigation = (function () {
       trigBoard("hidden");
     } else {
       activateRailTab(tabEl);
+      // 표준(info-rail-default-qna): 레일에서 정보를 클릭해 열면 기본적으로 QnA 페이지를 표시한다
+      if (tabEl.id === "nav-info") {
+        const curPath = window.SiteModules.state && window.SiteModules.state.currentPath;
+        if (!INFO_SUBPAGES.has(curPath)) {
+          window.location.hash = "#/qna.html";
+        }
+      }
     }
   }
 
@@ -2224,6 +2249,7 @@ window.SiteModules.Navigation = (function () {
     onLeave: registerPageCleanup,
     addRailItem: addRailItem,
     setSidebarCustomPane: setSidebarCustomPane,
+    setSidebarCustomTitle: setSidebarCustomTitle,
     clearSidebarCustomPane: clearSidebarCustomPane,
     getScroller: getScroller,
     // 문서가 나중에 그린 내용에 바깥 링크 표시를 다시 붙일 때 (문서를 열 때는 라우터가 알아서 부른다)

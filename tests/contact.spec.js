@@ -24,10 +24,13 @@ test.describe('로그인 · 문의 창 및 레일 아래쪽 기본 아이콘', (
     await expect(page).toHaveURL(/#\/settings\.html$/);
     await expect(page.locator('.set-card[data-section="basic"]')).toBeVisible();
 
-    // 정보 아이콘은 서랍(패널)을 열고 1. 사이트 소개 · 2. 사용된 오픈소스 · 3. 도움말과 버전 확인 버튼을 보여 준다
+    // 정보 아이콘은 서랍(패널)을 열고 1. 사이트 소개 · 2. 사용된 오픈소스 · 3. 도움말과 버전 확인 버튼을 보여 주며, 기본적으로 QnA 페이지를 표시한다(표준)
     await page.locator('#nav-info').click();
     await expect(page.locator('#tab-info')).toBeVisible();
     await expect(page.locator('#panel-title')).toHaveText('정보');
+    await expect(page).toHaveURL(/#\/qna\.html$/);
+    await expect(page.locator('#header-title')).toHaveText('QnA');
+    await expect(page.locator('.qna-q-text')).toHaveText(['어떻게 질문하나요?', '사이트 저작권 방침은 어떻게 되나요?']);
     await expect(page.locator('#tab-info .info-drawer-link')).toContainText(['1. 사이트 소개', '2. 사용된 오픈소스', '단축키', 'QnA']);
     const verBtn = page.locator('#panel-version-btn');
     await expect(verBtn).toBeVisible();

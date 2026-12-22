@@ -1,0 +1,37 @@
+{
+  "series": "quizquiz",
+  "sharedDir": "shared",
+  "sharedComponents": [
+    "byos-core",
+    "byos-deck-store",
+    "deck-studio-ui",
+    "update-checker"
+  ],
+  "sharedCss": "common-shared.css",
+  "apps": [
+    {
+      "name": "CharQuiz",
+      "dir": "../../../../../CharQuiz",
+      "appId": "charquiz",
+      "prefix": "CHARQUIZ"
+    },
+    {
+      "name": "CountryQuiz",
+      "dir": "../../../../../CountryQuiz",
+      "appId": "countryquiz",
+      "prefix": "COUNTRYQUIZ"
+    },
+    {
+      "name": "VocaQuiz",
+      "dir": "../../../../../VocaQuiz",
+      "appId": "vocaquiz",
+      "prefix": "VOCAQUIZ"
+    },
+    {
+      "name": "NameQuiz",
+      "dir": "../../../../../NameQuiz",
+      "appId": "namequiz",
+      "prefix": "NAMEQUIZ"
+    }
+  ]
+}

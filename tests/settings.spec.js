@@ -21,7 +21,11 @@ test.describe('전체 설정', () => {
     await expect(page.locator('#header-drop')).not.toHaveClass(/is-open/);
 
     // 세팅 화면: 상단 헤더의 세팅 아이콘은 숨고, 기존 설정 아이콘 자리에 유턴 되돌아가기 아이콘만 표시된다
+    // 또한 전체 설정 페이지 활성화 중에는 레일의 설정 아이콘(#nav-settings)에 하이라이트가 표시된다(표준)
     await expect(page.locator('#header-settings-btn')).toBeHidden();
+    await expect(page.locator('#nav-settings')).toHaveClass(/active/);
+    await expect(page.locator('#nav-settings')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#nav-settings')).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.app-header-right #header-back-btn')).toBeVisible();
     await expect(page.locator('#header-back-btn')).toHaveText('');
     await expect(page.locator('#header-back-btn use')).toHaveAttribute('href', '#i-undo-2');
@@ -39,13 +43,15 @@ test.describe('전체 설정', () => {
     await page.locator('.set-map-app[data-value="kakao"]').click();
     await expect(page.locator('.set-map-app[data-value="kakao"]')).toHaveClass(/is-on/);
 
-    // 되돌아가기 버튼을 누르면 이전 화면(일정)으로 돌아오고, 헤더 세팅 아이콘이 다시 보인다
+    // 되돌아가기 버튼을 누르면 이전 화면(일정)으로 돌아오고, 헤더 세팅 아이콘이 다시 보이며 레일 설정 하이라이트는 꺼진다
     await page.locator('#header-back-btn').click();
     await expect(page.locator('.update-calendar-table')).toBeVisible();
     await expect(page.locator('#header-back-btn')).toBeHidden();
     await expect(page.locator('#header-settings-btn')).toBeVisible();
+    await expect(page.locator('#nav-settings')).not.toHaveClass(/active/);
+    await expect(page.locator('#nav-settings')).toHaveAttribute('aria-pressed', 'false');
 
-    // 저장한 지도 자료: 나라별(행정지도 · 도로정보) 표 + 실제 iseohyun/geo 경로(kr/..., countries/jp/..., roads/...) 인식
+    // 저장한 지도 자료: 나라별(행정지도 · 도로정보 · 교통정보) 3열 표 + 실제 iseohyun/geo · transit 경로 인식
     await page.evaluate(async () => {
       const c = await caches.open('geo-v1');
       await c.put('https://iseohyun.github.io/geo/kr/provinces.json', new Response('{"features":[]}', {
@@ -57,24 +63,36 @@ test.describe('전체 설정', () => {
       await c.put('https://iseohyun.github.io/geo/roads/35_128.json', new Response('{"n":[],"e":[]}', {
         headers: { 'content-type': 'application/json', 'x-geo-bytes': String(512 * 1024), 'x-geo-hash': '123456abcdef7890' }
       }));
+      const tc = await caches.open('transit-v1');
+      await tc.put('https://iseohyun.github.io/transit/catalog.json', new Response('{"ver":"2026-12-22","countries":{"kr":{"name":"대한민국","status":"ready","ver":"2026-12-22","core":{"gz":500000}}}}', {
+        headers: { 'content-type': 'application/json' }
+      }));
+      await tc.put('https://iseohyun.github.io/transit/countries/kr/subway/tracks.json', new Response('{"tracks":[]}', {
+        headers: { 'content-type': 'application/json', 'x-transit-bytes': String(1.2 * 1024 * 1024), 'x-transit-hash': 'aabbccdd11223344' }
+      }));
     });
     await page.locator('#nav-settings').click();
     await expect(page).toHaveURL(/#\/settings\.html$/);
-    await expect(page.locator('.set-geo-table thead th')).toHaveText(['', '행정지도', '도로정보']);
+    await expect(page.locator('.set-geo-table thead th')).toHaveText(['', '행정지도', '도로정보', '교통정보']);
     const krRow = page.locator('.set-geo-table tr[data-geo-country="kr"]');
     await expect(krRow.locator('th')).toHaveText('한국');
     await expect(krRow.locator('td[data-geo-kind="admin"] .set-geo-meta')).toContainText('2.0MB');
     await expect(krRow.locator('td[data-geo-kind="roads"] .set-geo-meta')).toContainText('512KB');
+    await expect(krRow.locator('td[data-geo-kind="transit"] .set-geo-meta')).toContainText('1.2MB');
+    await expect(krRow.locator('td[data-geo-kind="transit"] .set-geo-meta')).toContainText('v2026-12-22');
     const jpRow = page.locator('.set-geo-table tr[data-geo-country="jp"]');
     await expect(jpRow.locator('th')).toHaveText('일본');
     await expect(jpRow.locator('td[data-geo-kind="admin"] .set-geo-meta')).toContainText('1.5MB');
     await expect(krRow.locator('td[data-geo-kind="admin"] [data-geo-action="refresh"] svg.ico')).toHaveCount(1);
     await expect(krRow.locator('td[data-geo-kind="admin"] [data-geo-action="delete"] svg.ico')).toHaveCount(1);
-    // 도로정보만 삭제하면 도로정보 칸만 비워지고 행정지도는 유지된다
+    await expect(krRow.locator('td[data-geo-kind="transit"] [data-geo-action="refresh"] svg.ico')).toHaveCount(1);
+    await expect(krRow.locator('td[data-geo-kind="transit"] [data-geo-action="delete"] svg.ico')).toHaveCount(1);
+    // 도로정보만 삭제하면 도로정보 칸만 비워지고 행정지도 · 교통정보는 유지된다
     await krRow.locator('td[data-geo-kind="roads"] [data-geo-action="delete"]').click();
     await expect(krRow.locator('td[data-geo-kind="roads"]')).toHaveText('—');
     await expect(krRow.locator('td[data-geo-kind="admin"] .set-geo-meta')).toContainText('2.0MB');
-    await page.evaluate(() => caches.delete('geo-v1'));
+    await expect(krRow.locator('td[data-geo-kind="transit"] .set-geo-meta')).toContainText('1.2MB');
+    await page.evaluate(() => Promise.all([caches.delete('geo-v1'), caches.delete('transit-v1')]));
 
     // 사이트 소개 · 단축키 페이지도 본문 안에 타이틀(#title-container)을 중복 표시하지 않는다
     await page.evaluate(() => { window.location.hash = '#/info.html'; });

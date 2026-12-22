@@ -834,7 +834,7 @@ window.SiteModules.Settings = (function () {
     return row;
   }
 
-  /** plans 표준: 지도 미리 받기(알약형 세그먼트 3칸) + 저장한 지도 자료(geo-v1) */
+  /** plans 표준: 지도 · 교통 미리 받기(알약형 세그먼트 3칸) + 저장한 지도 · 교통 자료(geo-v1 · transit-v1) */
   function createMapPrefetchRow() {
     const { row, controls } = createRow("지도 미리 받기");
     controls.classList.add("set-stack");
@@ -846,9 +846,9 @@ window.SiteModules.Settings = (function () {
     const note = document.createElement("div");
     note.className = "set-sub-note";
     const noteText = {
-      wifi: "Wi-Fi · PC에서 지도 자료를 미리 받습니다.",
-      always: "연결 종류와 상관없이 지도 자료를 미리 받습니다.",
-      never: "자동으로 미리 받지 않고 지도를 열 때만 받습니다."
+      wifi: "Wi-Fi · PC에서 지도 · 교통 자료를 미리 받습니다.",
+      always: "연결 종류와 상관없이 지도 · 교통 자료를 미리 받습니다.",
+      never: "자동으로 미리 받지 않고 지도 · 길찾기를 열 때만 받습니다."
     };
 
     const sync = () => {
@@ -870,6 +870,10 @@ window.SiteModules.Settings = (function () {
       btn.addEventListener("click", () => {
         set("mapPrefetch", opt.value);
         sync();
+        const Transit = window.SiteModules && window.SiteModules.MapTransit;
+        if (Transit && typeof Transit.prefetchTransit === "function" && opt.value !== "never") {
+          Transit.prefetchTransit({ countries: ["kr"], global: true, mode: opt.value }).catch(() => {});
+        }
       });
       seg.appendChild(btn);
     });
@@ -881,17 +885,22 @@ window.SiteModules.Settings = (function () {
   function createSavedMapDataRow() {
     const { row, controls } = createRow("저장한 지도 자료");
     controls.classList.add("set-stack");
+    const statusBar = document.createElement("div");
+    statusBar.className = "set-geo-prefetch-bar";
+    statusBar.hidden = true;
     const box = document.createElement("div");
     box.className = "set-saved-geo";
     box.textContent = "읽는 중…";
 
     const GEO_BASE = "https://iseohyun.github.io/geo/";
-    const COUNTRY_LABELS = { kr: "한국", jp: "일본", cn: "중국", tw: "대만", world: "세계지도" };
-    const COUNTRY_ORDER = ["kr", "jp", "cn", "tw", "world"];
+    const TRANSIT_BASE = "https://iseohyun.github.io/transit/";
+    const COUNTRY_LABELS = { kr: "한국", jp: "일본", cn: "중국", tw: "대만", th: "태국", world: "세계지도" };
+    const COUNTRY_ORDER = ["kr", "jp", "tw", "th", "cn", "world"];
     const Icons = window.SiteModules && window.SiteModules.Icons;
     if (Icons && Icons.ensureSprite) Icons.ensureSprite();
     const ico = (name) => (Icons && Icons.html ? Icons.html(name, "ico-sm") : "");
     const fmtBytes = (b) => b >= 1024 * 1024 ? `${(b / (1024 * 1024)).toFixed(1)}MB` : `${Math.max(1, Math.round(b / 1024))}KB`;
+    let busyKey = "";
 
     function countryOfRoadCell(cell) {
       const [lat, lng] = cell.split("_").map(Number);
@@ -913,60 +922,216 @@ window.SiteModules.Settings = (function () {
       return null;
     }
 
-    async function refreshCell(urls) {
-      if (typeof caches === "undefined" || !urls.length) return;
-      const c = await caches.open("geo-v1");
-      await Promise.allSettled(urls.map(async (u) => {
-        await c.delete(u);
-        const res = await fetch(`${u}?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const text = await res.text();
-          await c.put(u, new Response(text, {
-            headers: { "content-type": "application/json", "x-geo-bytes": String(new Blob([text]).size) }
-          }));
-        }
-      }));
-      refresh();
+    function classifyTransitUrl(url) {
+      const rel = url.startsWith(TRANSIT_BASE) ? url.slice(TRANSIT_BASE.length).replace(/\?.*$/, "") : url.replace(/^https?:\/\/[^/]+\//, "").replace(/\?.*$/, "");
+      if (rel === "catalog.json" || /(?:^|\/)manifest\.json$/.test(rel)) return null;
+      if (rel.startsWith("global/")) return { country: "world", kind: "transit" };
+      const mCountry = rel.match(/^countries\/([a-z]{2})\//);
+      if (mCountry) return { country: mCountry[1], kind: "transit" };
+      return null;
     }
 
-    async function deleteCell(urls) {
+    async function fetchTransitCatalogCached(tc) {
+      let cat = null;
+      const hit = await tc.match(TRANSIT_BASE + "catalog.json");
+      if (hit) {
+        try { cat = await hit.json(); } catch (_) { /* ignore */ }
+      }
+      if (!cat) {
+        try {
+          const res = await fetch(TRANSIT_BASE + "catalog.json", { cache: "no-cache" });
+          if (res.ok) {
+            const text = await res.text();
+            cat = JSON.parse(text);
+            await tc.put(TRANSIT_BASE + "catalog.json", new Response(text, {
+              headers: { "content-type": "application/json", "x-transit-bytes": String(new Blob([text]).size) }
+            }));
+          }
+        } catch (_) { /* offline */ }
+      }
+      return cat;
+    }
+
+    async function downloadTransitCountryDirect(cc, progressCb) {
+      const Transit = window.SiteModules && window.SiteModules.MapTransit;
+      if (Transit && typeof Transit.downloadTransitNow === "function") {
+        if (cc === "world" || cc === "global") {
+          await Transit.downloadTransitNow({ countries: [], global: true });
+        } else {
+          await Transit.downloadTransitNow({ countries: [cc], global: false });
+        }
+        return;
+      }
+      if (typeof caches === "undefined") return;
+      const tc = await caches.open("transit-v1");
+      const cat = await fetchTransitCatalogCached(tc);
+      if (!cat) return;
+      const items = [];
+      if (cc === "world" || cc === "global") {
+        for (const it of (cat.global && cat.global.items) || []) {
+          items.push({ path: it.path, hash: it.hash });
+        }
+      } else {
+        const entry = cat.countries && cat.countries[cc];
+        if (!entry || entry.status !== "ready") return;
+        const mRes = await fetch(`${TRANSIT_BASE}${entry.manifest}?v=${entry.hash}`);
+        if (!mRes.ok) return;
+        const mText = await mRes.text();
+        await tc.put(TRANSIT_BASE + entry.manifest, new Response(mText, {
+          headers: { "content-type": "application/json", "x-transit-hash": entry.hash, "x-transit-bytes": String(new Blob([mText]).size) }
+        }));
+        const manifest = JSON.parse(mText);
+        const dir = entry.manifest.replace(/manifest\.json$/, "");
+        for (const f of (manifest.files || [])) {
+          if (f.lazy) continue;
+          items.push({ path: dir + f.file, hash: f.hash });
+        }
+      }
+      let done = 0;
+      for (const it of items) {
+        const url = `${TRANSIT_BASE}${it.path}?v=${it.hash}`;
+        const r = await fetch(url);
+        if (r.ok) {
+          const text = await r.text();
+          await tc.put(TRANSIT_BASE + it.path, new Response(text, {
+            headers: {
+              "content-type": "application/json",
+              "x-transit-hash": it.hash,
+              "x-transit-bytes": String(new Blob([text]).size),
+              "x-transit-saved": new Date().toISOString()
+            }
+          }));
+        }
+        done++;
+        if (progressCb) progressCb(done, items.length);
+      }
+    }
+
+    async function refreshGeoCell(key, urls) {
       if (typeof caches === "undefined" || !urls.length) return;
-      const c = await caches.open("geo-v1");
-      await Promise.allSettled(urls.map((u) => c.delete(u)));
+      busyKey = key;
+      try {
+        const c = await caches.open("geo-v1");
+        await Promise.allSettled(urls.map(async (u) => {
+          await c.delete(u);
+          const res = await fetch(`${u}?t=${Date.now()}`, { cache: "no-store" });
+          if (res.ok) {
+            const text = await res.text();
+            await c.put(u, new Response(text, {
+              headers: { "content-type": "application/json", "x-geo-bytes": String(new Blob([text]).size) }
+            }));
+          }
+        }));
+      } finally {
+        busyKey = "";
+        refresh();
+      }
+    }
+
+    async function deleteGeoCell(key, urls) {
+      if (typeof caches === "undefined" || !urls.length) return;
+      busyKey = key;
+      try {
+        const c = await caches.open("geo-v1");
+        await Promise.allSettled(urls.map((u) => c.delete(u)));
+      } finally {
+        busyKey = "";
+        refresh();
+      }
+    }
+
+    async function refreshTransitCell(key, cc) {
+      if (typeof caches === "undefined") return;
+      busyKey = key;
       refresh();
+      try {
+        const Transit = window.SiteModules && window.SiteModules.MapTransit;
+        if (Transit && typeof Transit.refreshTransitCountry === "function") {
+          await Transit.refreshTransitCountry(cc === "world" ? "global" : cc);
+        } else {
+          await deleteTransitCell(key, cc, true);
+          await downloadTransitCountryDirect(cc);
+        }
+      } finally {
+        busyKey = "";
+        refresh();
+      }
+    }
+
+    async function downloadTransitCell(key, cc) {
+      if (typeof caches === "undefined") return;
+      busyKey = key;
+      refresh();
+      try {
+        await downloadTransitCountryDirect(cc, (done, total) => {
+          statusBar.hidden = false;
+          statusBar.innerHTML = `<span class="set-geo-progress">교통정보 받는 중 ${done} / ${total}</span>`;
+        });
+      } finally {
+        busyKey = "";
+        statusBar.hidden = true;
+        refresh();
+      }
+    }
+
+    async function deleteTransitCell(key, cc, silent = false) {
+      if (typeof caches === "undefined") return;
+      if (!silent) busyKey = key;
+      try {
+        const Transit = window.SiteModules && window.SiteModules.MapTransit;
+        if (Transit && typeof Transit.removeTransitCountry === "function") {
+          await Transit.removeTransitCountry(cc === "world" ? "global" : cc);
+        } else {
+          const tc = await caches.open("transit-v1");
+          const keys = await tc.keys();
+          await Promise.allSettled(keys.filter((req) => {
+            const info = classifyTransitUrl(req.url);
+            return info && info.country === cc;
+          }).map((req) => tc.delete(req)));
+        }
+      } finally {
+        if (!silent) {
+          busyKey = "";
+          refresh();
+        }
+      }
     }
 
     async function refresh() {
       if (typeof caches === "undefined") {
-        box.textContent = "저장한 지도 자료가 없습니다.";
+        box.textContent = "저장한 지도 · 교통 자료가 없습니다.";
         return;
       }
       try {
-        const c = await caches.open("geo-v1");
-        const keys = await c.keys();
-        let catalog = null;
-        const catHit = await c.match(GEO_BASE + "catalog.json");
-        if (catHit) {
-          try { catalog = await catHit.json(); } catch (_) { /* ignore */ }
+        const [gc, tc] = await Promise.all([caches.open("geo-v1"), caches.open("transit-v1")]);
+        const [geoKeys, transitKeys] = await Promise.all([gc.keys(), tc.keys()]);
+
+        let geoCatalog = null;
+        const geoCatHit = await gc.match(GEO_BASE + "catalog.json");
+        if (geoCatHit) {
+          try { geoCatalog = await geoCatHit.json(); } catch (_) { /* ignore */ }
         }
+        const transitCatalog = await fetchTransitCatalogCached(tc);
 
         const groups = new Map();
         const ensure = (cc) => {
           if (!groups.has(cc)) {
             groups.set(cc, {
               cc,
-              label: COUNTRY_LABELS[cc] || cc.toUpperCase(),
+              label: COUNTRY_LABELS[cc] || (transitCatalog && transitCatalog.countries && transitCatalog.countries[cc] && transitCatalog.countries[cc].name) || cc.toUpperCase(),
               admin: { bytes: 0, urls: [], ver: "" },
-              roads: { bytes: 0, urls: [], ver: "" }
+              roads: { bytes: 0, urls: [], ver: "" },
+              transit: { bytes: 0, urls: [], ver: "", availGz: 0, availVer: "", ready: false }
             });
           }
           return groups.get(cc);
         };
 
-        for (const req of keys) {
+        // 1) geo-v1 (행정지도 · 도로정보)
+        for (const req of geoKeys) {
           const info = classifyGeoUrl(req.url);
           if (!info) continue;
-          const res = await c.match(req);
+          const res = await gc.match(req);
           if (!res) continue;
           const bytes = Number(res.headers.get("x-geo-bytes")) || (await res.clone().arrayBuffer()).byteLength;
           const hash = res.headers.get("x-geo-hash") || "";
@@ -975,17 +1140,54 @@ window.SiteModules.Settings = (function () {
           slot.bytes += bytes;
           slot.urls.push(req.url);
           if (!slot.ver) {
-            if (info.kind === "admin" && info.country === "world" && catalog && catalog.world && catalog.world.ver) {
-              slot.ver = `v${catalog.world.ver}`;
-            } else if (info.kind === "admin" && catalog && catalog.countries && catalog.countries[info.country] && catalog.countries[info.country].admin) {
-              slot.ver = `v${catalog.countries[info.country].admin.ver || "1.0"}`;
-            } else if (info.kind === "roads" && catalog && catalog.roads && catalog.roads.ver) {
-              slot.ver = `v${catalog.roads.ver}`;
+            if (info.kind === "admin" && info.country === "world" && geoCatalog && geoCatalog.world && geoCatalog.world.ver) {
+              slot.ver = `v${geoCatalog.world.ver}`;
+            } else if (info.kind === "admin" && geoCatalog && geoCatalog.countries && geoCatalog.countries[info.country] && geoCatalog.countries[info.country].admin) {
+              slot.ver = `v${geoCatalog.countries[info.country].admin.ver || "1.0"}`;
+            } else if (info.kind === "roads" && geoCatalog && geoCatalog.roads && geoCatalog.roads.ver) {
+              slot.ver = `v${geoCatalog.roads.ver}`;
             } else if (hash) {
               slot.ver = `v.${hash.slice(0, 6)}`;
             } else {
               slot.ver = "v1.0";
             }
+          }
+        }
+
+        // 2) transit-v1 카탈로그 준비 국가 표기 (미리 받기 가능 표시)
+        if (transitCatalog) {
+          if (transitCatalog.global) {
+            const wg = ensure("world");
+            wg.transit.ready = true;
+            wg.transit.availGz = transitCatalog.global.gz || transitCatalog.global.bytes || 0;
+            wg.transit.availVer = transitCatalog.global.ver ? `v${transitCatalog.global.ver}` : (transitCatalog.ver ? `v${transitCatalog.ver}` : "v1.0");
+          }
+          for (const [cc, entry] of Object.entries(transitCatalog.countries || {})) {
+            if (!entry || entry.status !== "ready") continue;
+            const g = ensure(cc);
+            g.transit.ready = true;
+            g.transit.availGz = (entry.core && entry.core.gz) || entry.gz || entry.bytes || 0;
+            g.transit.availVer = entry.ver ? `v${entry.ver}` : (transitCatalog.ver ? `v${transitCatalog.ver}` : "v1.0");
+          }
+        }
+
+        // 3) transit-v1 실제 저장된 교통자료 집계
+        for (const req of transitKeys) {
+          const info = classifyTransitUrl(req.url);
+          if (!info) continue;
+          const res = await tc.match(req);
+          if (!res) continue;
+          const bytes = Number(res.headers.get("x-transit-bytes")) || (await res.clone().arrayBuffer()).byteLength;
+          const hash = res.headers.get("x-transit-hash") || "";
+          const g = ensure(info.country);
+          const slot = g.transit;
+          slot.bytes += bytes;
+          slot.urls.push(req.url);
+          if (!slot.ver) {
+            if (slot.availVer) slot.ver = slot.availVer;
+            else if (transitCatalog && transitCatalog.ver) slot.ver = `v${transitCatalog.ver}`;
+            else if (hash) slot.ver = `v.${hash.slice(0, 6)}`;
+            else slot.ver = "v1.0";
           }
         }
 
@@ -995,8 +1197,38 @@ window.SiteModules.Settings = (function () {
           return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.label.localeCompare(b.label, "ko");
         });
 
+        // 미다운로드 핵심 교통자료(한국+전 세계 공항)가 있으면 상단 "지금 받기" 버튼 노출
+        const krRow = groups.get("kr");
+        const worldRow = groups.get("world");
+        const missingDefaultGz =
+          (krRow && krRow.transit.ready && !krRow.transit.urls.length ? krRow.transit.availGz : 0) +
+          (worldRow && worldRow.transit.ready && !worldRow.transit.urls.length ? worldRow.transit.availGz : 0);
+        if (!busyKey && missingDefaultGz > 0) {
+          statusBar.hidden = false;
+          statusBar.innerHTML = "";
+          const dlAllBtn = document.createElement("button");
+          dlAllBtn.type = "button";
+          dlAllBtn.className = "pill-btn";
+          dlAllBtn.dataset.transitDownloadAll = "1";
+          dlAllBtn.innerHTML = `${ico("download")} <span>교통정보 미리 받기 · 약 ${fmtBytes(missingDefaultGz)}</span>`;
+          dlAllBtn.addEventListener("click", async () => {
+            dlAllBtn.disabled = true;
+            busyKey = "all:transit";
+            try {
+              if (krRow && !krRow.transit.urls.length) await downloadTransitCountryDirect("kr");
+              if (worldRow && !worldRow.transit.urls.length) await downloadTransitCountryDirect("world");
+            } finally {
+              busyKey = "";
+              refresh();
+            }
+          });
+          statusBar.appendChild(dlAllBtn);
+        } else if (!busyKey) {
+          statusBar.hidden = true;
+        }
+
         if (!rows.length) {
-          box.textContent = "저장한 지도 자료가 없습니다.";
+          box.textContent = "저장한 지도 · 교통 자료가 없습니다.";
           return;
         }
 
@@ -1008,15 +1240,74 @@ window.SiteModules.Settings = (function () {
               <th></th>
               <th>행정지도</th>
               <th>도로정보</th>
+              <th>교통정보</th>
             </tr>
           </thead>
           <tbody></tbody>
         `;
         const tbody = table.querySelector("tbody");
 
-        const renderCell = (td, label, kindLabel, slot) => {
+        const renderGeoCell = (td, cc, label, kind, kindLabel, slot) => {
           if (!slot.urls.length) {
             td.innerHTML = `<span class="set-geo-empty">—</span>`;
+            return;
+          }
+          const cellKey = `${cc}:${kind}`;
+          const disabled = busyKey === cellKey;
+          const wrap = document.createElement("div");
+          wrap.className = "set-geo-cell";
+          const meta = document.createElement("span");
+          meta.className = "set-geo-meta";
+          meta.textContent = `${fmtBytes(slot.bytes)} (${slot.ver})`;
+
+          const refBtn = document.createElement("button");
+          refBtn.type = "button";
+          refBtn.className = "set-geo-icon-btn";
+          refBtn.disabled = disabled;
+          refBtn.dataset.geoAction = "refresh";
+          refBtn.title = `${label} ${kindLabel} 새로고침`;
+          refBtn.setAttribute("aria-label", refBtn.title);
+          refBtn.innerHTML = ico("refresh-cw");
+          refBtn.addEventListener("click", () => { refBtn.disabled = true; refreshGeoCell(cellKey, slot.urls); });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "set-geo-icon-btn";
+          delBtn.disabled = disabled;
+          delBtn.dataset.geoAction = "delete";
+          delBtn.title = `${label} ${kindLabel} 삭제`;
+          delBtn.setAttribute("aria-label", delBtn.title);
+          delBtn.innerHTML = ico("trash");
+          delBtn.addEventListener("click", () => { delBtn.disabled = true; deleteGeoCell(cellKey, slot.urls); });
+
+          wrap.append(meta, refBtn, delBtn);
+          td.appendChild(wrap);
+        };
+
+        const renderTransitCell = (td, cc, label, slot) => {
+          const cellKey = `${cc}:transit`;
+          const disabled = busyKey === cellKey || busyKey === "all:transit";
+          if (!slot.urls.length) {
+            if (!slot.ready) {
+              td.innerHTML = `<span class="set-geo-empty">—</span>`;
+              return;
+            }
+            const wrap = document.createElement("div");
+            wrap.className = "set-geo-cell";
+            const meta = document.createElement("span");
+            meta.className = "set-geo-empty";
+            meta.textContent = slot.availGz ? `미받음 · ${fmtBytes(slot.availGz)}` : "미받음";
+            const dlBtn = document.createElement("button");
+            dlBtn.type = "button";
+            dlBtn.className = "set-geo-icon-btn";
+            dlBtn.disabled = disabled;
+            dlBtn.dataset.geoAction = "download";
+            dlBtn.title = `${label} 교통정보 미리 받기 (${slot.availVer || "최신"})`;
+            dlBtn.setAttribute("aria-label", dlBtn.title);
+            dlBtn.innerHTML = ico("download");
+            dlBtn.addEventListener("click", () => { dlBtn.disabled = true; downloadTransitCell(cellKey, cc); });
+            wrap.append(meta, dlBtn);
+            td.appendChild(wrap);
             return;
           }
           const wrap = document.createElement("div");
@@ -1028,20 +1319,22 @@ window.SiteModules.Settings = (function () {
           const refBtn = document.createElement("button");
           refBtn.type = "button";
           refBtn.className = "set-geo-icon-btn";
+          refBtn.disabled = disabled;
           refBtn.dataset.geoAction = "refresh";
-          refBtn.title = `${label} ${kindLabel} 새로고침`;
+          refBtn.title = `${label} 교통정보 새로고침`;
           refBtn.setAttribute("aria-label", refBtn.title);
           refBtn.innerHTML = ico("refresh-cw");
-          refBtn.addEventListener("click", () => { refBtn.disabled = true; refreshCell(slot.urls); });
+          refBtn.addEventListener("click", () => { refBtn.disabled = true; refreshTransitCell(cellKey, cc); });
 
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "set-geo-icon-btn";
+          delBtn.disabled = disabled;
           delBtn.dataset.geoAction = "delete";
-          delBtn.title = `${label} ${kindLabel} 삭제`;
+          delBtn.title = `${label} 교통정보 삭제`;
           delBtn.setAttribute("aria-label", delBtn.title);
           delBtn.innerHTML = ico("trash");
-          delBtn.addEventListener("click", () => { delBtn.disabled = true; deleteCell(slot.urls); });
+          delBtn.addEventListener("click", () => { delBtn.disabled = true; deleteTransitCell(cellKey, cc); });
 
           wrap.append(meta, refBtn, delBtn);
           td.appendChild(wrap);
@@ -1057,20 +1350,32 @@ window.SiteModules.Settings = (function () {
           tdAdmin.dataset.geoKind = "admin";
           const tdRoads = document.createElement("td");
           tdRoads.dataset.geoKind = "roads";
-          renderCell(tdAdmin, r.label, "행정지도", r.admin);
-          renderCell(tdRoads, r.label, "도로정보", r.roads);
-          tr.append(th, tdAdmin, tdRoads);
+          const tdTransit = document.createElement("td");
+          tdTransit.dataset.geoKind = "transit";
+          renderGeoCell(tdAdmin, r.cc, r.label, "admin", "행정지도", r.admin);
+          renderGeoCell(tdRoads, r.cc, r.label, "roads", "도로정보", r.roads);
+          renderTransitCell(tdTransit, r.cc, r.label, r.transit);
+          tr.append(th, tdAdmin, tdRoads, tdTransit);
           tbody.appendChild(tr);
         });
 
         box.innerHTML = "";
         box.appendChild(table);
       } catch (_) {
-        box.textContent = "저장한 지도 자료가 없습니다.";
+        box.textContent = "저장한 지도 · 교통 자료가 없습니다.";
       }
     }
     refresh();
-    controls.appendChild(box);
+    window.addEventListener("cg-transit-change", (ev) => {
+      const detail = ev && ev.detail;
+      if (detail && detail.type === "progress" && detail.total > 0) {
+        statusBar.hidden = false;
+        statusBar.innerHTML = `<span class="set-geo-progress">교통정보 받는 중 ${detail.done} / ${detail.total}</span>`;
+      } else if (!detail || detail.type === "end" || detail.type === "removed" || detail.type === "cleared") {
+        refresh();
+      }
+    });
+    controls.append(statusBar, box);
     return row;
   }
 

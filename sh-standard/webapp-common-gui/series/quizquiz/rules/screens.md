@@ -143,7 +143,7 @@ category: "QuizQuiz 계열"
 | 여는 곳 | 설정 머리의 i 단추, 단축키 9 |
 | 모양 | 전체 화면 창 |
 | 맨 위 | 「QuizQuiz 자매품」 링크(아래 「QuizQuiz 자매품」) |
-| 맨 아래 판 표시 | 세 줄: 「프로그램 버전」(`window.APP_VERSION`, 예 `CharQuiz v1.0.5`), 「빌드」(`window.CACHE_BUST`), 「QuizQuiz 계열」(`window.QUIZAPP_GUI_VERSION`, 예 `v0.2.0`) |
+| 맨 아래 판 표시 | 세 줄: 「프로그램 버전」(`window.APP_VERSION`, 예 `CharQuiz v1.0.5`), 「빌드」(`window.CACHE_BUST`), 「QuizQuiz 계열」(`window.QUIZAPP_GUI_VERSION`, 예 `v0.3.0`). **영역을 누르면 최신 버전을 수동 확인**해 새 판이면 캐시 정리 후 즉시 새로고침하고, 이미 최신이면 「이미 최신 버전입니다」를 알립니다. 또한 퀴즈가 진행 중이 아닌 대기 화면에서는 새 빌드가 감지되면 자동으로 최신 버전에 맞춥니다(퀴즈 진행 중이면 종료 후 처음 화면 복귀 시 반영). |
 
 - 앱이 따르는 QuizQuiz 계열 판은 `index.html`의 `window.QUIZAPP_GUI_VERSION` 한 곳에 적고, 도움말이 그 값을 보여 줍니다. 판을 받아 갈 때 이 값과 앱 쪽 기록([「판 이력」](#/sh-standard/webapp-common-gui/series/quizquiz/rules/changes.md))의 「확인한 판」을 같이 올립니다.
 
