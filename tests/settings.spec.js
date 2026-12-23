@@ -51,7 +51,7 @@ test.describe('전체 설정', () => {
     await expect(page.locator('#nav-settings')).not.toHaveClass(/active/);
     await expect(page.locator('#nav-settings')).toHaveAttribute('aria-pressed', 'false');
 
-    // 저장한 지도 자료: 나라별(행정지도 · 도로정보 · 교통정보) 3열 표 + 실제 iseohyun/geo · transit 경로 인식
+    // 저장한 지도 자료: 나라별(행정지도 · 도로정보 · 교통정보) 3열 표 + 실제 iseohyun/geo · transit 경로 인식 + 해외/국경 도로 정확 분류
     await page.evaluate(async () => {
       const c = await caches.open('geo-v1');
       await c.put('https://iseohyun.github.io/geo/kr/provinces.json', new Response('{"features":[]}', {
@@ -60,8 +60,17 @@ test.describe('전체 설정', () => {
       await c.put('https://iseohyun.github.io/geo/countries/jp/prefs.json', new Response('{"features":[]}', {
         headers: { 'content-type': 'application/json', 'x-geo-bytes': String(1.5 * 1024 * 1024), 'x-geo-hash': 'fedcba1234567890' }
       }));
+      await c.put('https://iseohyun.github.io/geo/countries/fr/adm1.json', new Response('{"features":[]}', {
+        headers: { 'content-type': 'application/json', 'x-geo-bytes': String(1.1 * 1024 * 1024), 'x-geo-hash': '1122334455667788' }
+      }));
       await c.put('https://iseohyun.github.io/geo/roads/35_128.json', new Response('{"n":[],"e":[]}', {
         headers: { 'content-type': 'application/json', 'x-geo-bytes': String(512 * 1024), 'x-geo-hash': '123456abcdef7890' }
+      }));
+      await c.put('https://iseohyun.github.io/geo/roads/34_129.json', new Response('{"n":[],"e":[]}', {
+        headers: { 'content-type': 'application/json', 'x-geo-bytes': String(300 * 1024), 'x-geo-hash': '223456abcdef7890' }
+      }));
+      await c.put('https://iseohyun.github.io/geo/roads/48_2.json', new Response('{"n":[],"e":[]}', {
+        headers: { 'content-type': 'application/json', 'x-geo-bytes': String(700 * 1024), 'x-geo-hash': '323456abcdef7890' }
       }));
       const tc = await caches.open('transit-v1');
       await tc.put('https://iseohyun.github.io/transit/catalog.json', new Response('{"ver":"2026-12-22","countries":{"kr":{"name":"대한민국","status":"ready","ver":"2026-12-22","core":{"gz":500000}}}}', {
@@ -83,6 +92,12 @@ test.describe('전체 설정', () => {
     const jpRow = page.locator('.set-geo-table tr[data-geo-country="jp"]');
     await expect(jpRow.locator('th')).toHaveText('일본');
     await expect(jpRow.locator('td[data-geo-kind="admin"] .set-geo-meta')).toContainText('1.5MB');
+    await expect(jpRow.locator('td[data-geo-kind="roads"] .set-geo-meta')).toContainText('300KB');
+    const frRow = page.locator('.set-geo-table tr[data-geo-country="fr"]');
+    await expect(frRow.locator('th')).toHaveText('프랑스');
+    await expect(frRow.locator('td[data-geo-kind="admin"] .set-geo-meta')).toContainText('1.1MB');
+    await expect(frRow.locator('td[data-geo-kind="roads"] .set-geo-meta')).toContainText('700KB');
+    await expect(page.locator('.set-geo-table tr[data-geo-country="cn"]')).toHaveCount(0);
     await expect(krRow.locator('td[data-geo-kind="admin"] [data-geo-action="refresh"] svg.ico')).toHaveCount(1);
     await expect(krRow.locator('td[data-geo-kind="admin"] [data-geo-action="delete"] svg.ico')).toHaveCount(1);
     await expect(krRow.locator('td[data-geo-kind="transit"] [data-geo-action="refresh"] svg.ico')).toHaveCount(1);

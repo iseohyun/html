@@ -107,7 +107,7 @@ try {
   if (fullInfo.hasResizer) pass('drawer-resizer', '패널 드래그 리사이저(.cg-resizer) 존재');
   else fail('drawer-resizer', '패널 드래그 리사이저(.cg-resizer) 없음');
 
-  // 1-2. 지도 리모컨 버튼 border: 0 검증 (map-remote-no-border)
+  // 1-2. 지도 리모컨 버튼 border: 0 및 재생 버튼 타이틀바 배치 검증 (map-remote-no-border · map-titlebar-play-hud-and-mode-mover)
   const mapRemoteInfo = await page.evaluate(() => {
     const box = document.querySelector('.cg-map-controls');
     if (!box) return { present: false };
@@ -116,11 +116,20 @@ try {
       const st = getComputedStyle(b);
       return [st.borderTopWidth, st.borderRightWidth, st.borderBottomWidth, st.borderLeftWidth].some(w => parseFloat(w) > 0);
     }).length;
-    return { present: true, count: btns.length, bordered };
+    const playInRemote = btns.some(b => /i-play|i-pause/.test(b.innerHTML));
+    const tb = document.querySelector('.cg-map-titlebar');
+    const tbHasSep = !!tb?.querySelector('.cg-map-tb-sep');
+    const tbHasPlay = !!tb && [...tb.querySelectorAll('button')].some(b => /i-play|i-pause/.test(b.innerHTML));
+    return { present: true, count: btns.length, bordered, playInRemote, hasTb: !!tb, tbHasSep, tbHasPlay };
   });
   if (mapRemoteInfo.present) {
     if (mapRemoteInfo.count > 0 && mapRemoteInfo.bordered === 0) pass('map-remote-no-border', `지도 리모컨 버튼 ${mapRemoteInfo.count}개 모두 테두리 없음(border: 0)`);
     else fail('map-remote-no-border', `지도 리모컨 버튼에 테두리(border) 존재: ${mapRemoteInfo.bordered}/${mapRemoteInfo.count}개 (.cg-map-ctl 클래스 확인)`);
+    if (!mapRemoteInfo.playInRemote && (!mapRemoteInfo.hasTb || (mapRemoteInfo.tbHasSep && mapRemoteInfo.tbHasPlay))) {
+      pass('map-titlebar-play', '재생 버튼이 리모컨에 없고 지도 타이틀바 맨 오른쪽 `|` 뒤에 배치됨');
+    } else if (mapRemoteInfo.playInRemote) {
+      fail('map-titlebar-play', '재생 버튼이 지도 리모컨(.cg-map-controls) 안에 남아 있음 → 지도 타이틀바 맨 오른쪽 `|` 뒤로 이동 필요');
+    }
   }
 
   // 1-3. 지도 행정 레이블 겹침 방지 및 축소 시 생략 검증 (map-admin-label-avoid-omit)

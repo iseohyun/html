@@ -1,4 +1,4 @@
-/* Common GUI 공유 뼈대 코어 · v0.7.0
+/* Common GUI 공유 뼈대 코어 · v0.7.1
    테마 12종 · 사용자 테마 대비 계산 · 지도 바다색 · 패널 리사이저 · 모바일 가장자리 스와이프 · 토스트 · 설정 UI 조각.
    어느 앱에서나 이 파일을 그대로 가져다 쓰고 고치지 않는다(tokens.css · shell.css · theme-icon.css와 함께 사용).
    표준이 바뀌면 node sync-app.mjs <앱 폴더> --apply 로 한 번에 갱신한다. */
@@ -176,16 +176,69 @@ window.CgShell = (function () {
       </svg>`;
   }
 
-  /* 패널 드래그 리사이저(.cg-resizer) 바인딩 */
+  /* 패널 드래그 리사이저(.cg-resizer) · 레일별 폭/고정(덮기 기본 · 고정 시 밀어내기) 바인딩 */
+  function readJsonMap(key) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || "{}");
+      return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    } catch (e) { return {}; }
+  }
+  function writeJsonMap(key, map) {
+    try { localStorage.setItem(key, JSON.stringify(map)); } catch (e) { /* 무시 */ }
+  }
+
   function bindPanelResize(shellEl, opts) {
     opts = opts || {};
     const resizer = shellEl && shellEl.querySelector(".cg-resizer");
-    if (!resizer) return;
-    const key = opts.storageKey || "cg_panel_w_v1";
-    try {
-      const saved = parseInt(localStorage.getItem(key) || "", 10);
-      if (saved >= 180 && saved <= 480) shellEl.style.setProperty("--panel-w", saved + "px");
-    } catch (e) { /* 무시 */ }
+    const pinBtn = shellEl && shellEl.querySelector(".cg-panel-pin");
+    const wKey = opts.storageKey || "cg_panel_widths_v1";
+    const legacyWKey = opts.legacyWidthKey || "cg_panel_w_v1";
+    const pKey = opts.pinStorageKey || "cg_panel_pins_v1";
+    const getKey = typeof opts.getPanelKey === "function"
+      ? opts.getPanelKey
+      : () => {
+        const active = shellEl && shellEl.querySelector('.cg-rail-btn[aria-pressed="true"]');
+        return (active && (active.dataset.panel || active.id)) || "default";
+      };
+
+    function syncPanelPrefs(panelKey) {
+      if (!shellEl) return;
+      const k = panelKey || getKey();
+      const widths = readJsonMap(wKey);
+      let savedW = parseInt(widths[k], 10);
+      if (!(savedW >= 180 && savedW <= 560)) {
+        const leg = parseInt(localStorage.getItem(legacyWKey) || "", 10);
+        if (leg >= 180 && leg <= 560) savedW = leg;
+      }
+      if (savedW >= 180 && savedW <= 560) shellEl.style.setProperty("--panel-w", savedW + "px");
+      else shellEl.style.removeProperty("--panel-w");
+
+      const pins = readJsonMap(pKey);
+      const pinned = Boolean(pins[k]); // 기본값: false(고정해제 = 본문 덮기)
+      if (pinned) shellEl.dataset.panelPin = "true";
+      else delete shellEl.dataset.panelPin;
+      if (pinBtn) {
+        pinBtn.setAttribute("aria-pressed", String(pinned));
+        pinBtn.title = pinned ? "서랍 고정 해제 (본문 덮기)" : "서랍 고정 (본문 밀어내기)";
+        pinBtn.setAttribute("aria-label", pinBtn.title);
+      }
+    }
+
+    syncPanelPrefs();
+
+    if (pinBtn) {
+      pinBtn.addEventListener("click", () => {
+        const k = getKey();
+        const pins = readJsonMap(pKey);
+        pins[k] = !pins[k];
+        writeJsonMap(pKey, pins);
+        syncPanelPrefs(k);
+        if (typeof opts.onPinChange === "function") opts.onPinChange(k, Boolean(pins[k]));
+        window.dispatchEvent(new Event("resize"));
+      });
+    }
+
+    if (!resizer) return { syncPanelPrefs };
     let drag = null;
     resizer.addEventListener("pointerdown", e => {
       const panel = shellEl.querySelector(".cg-panel"); if (!panel) return;
@@ -197,7 +250,7 @@ window.CgShell = (function () {
     resizer.addEventListener("pointermove", e => {
       if (!drag) return;
       const dx = e.clientX - drag.x0;
-      const w = Math.max(180, Math.min(480, Math.round(drag.w0 + (drag.right ? -dx : dx))));
+      const w = Math.max(180, Math.min(560, Math.round(drag.w0 + (drag.right ? -dx : dx))));
       shellEl.style.setProperty("--panel-w", w + "px");
     });
     const end = () => {
@@ -205,17 +258,26 @@ window.CgShell = (function () {
       drag = null;
       resizer.classList.remove("is-dragging");
       const w = parseInt(getComputedStyle(shellEl).getPropertyValue("--panel-w"), 10);
-      if (w >= 180 && w <= 480) { try { localStorage.setItem(key, String(w)); } catch (e) { /* 무시 */ } }
+      if (w >= 180 && w <= 560) {
+        const k = getKey();
+        const widths = readJsonMap(wKey);
+        widths[k] = w;
+        writeJsonMap(wKey, widths);
+      }
       window.dispatchEvent(new Event("resize"));
     };
     resizer.addEventListener("pointerup", end);
     resizer.addEventListener("pointercancel", end);
     resizer.addEventListener("dblclick", () => {
+      const k = getKey();
+      const widths = readJsonMap(wKey);
+      delete widths[k];
+      writeJsonMap(wKey, widths);
       shellEl.style.removeProperty("--panel-w");
-      try { localStorage.removeItem(key); } catch (e) { /* 무시 */ }
       if (opts.onToast) opts.onToast("패널 너비를 기본값으로 되돌렸습니다");
       window.dispatchEvent(new Event("resize"));
     });
+    return { syncPanelPrefs };
   }
 
   /* 모바일 좌·우 가장자리 스와이프로 서랍 열기/닫기 */

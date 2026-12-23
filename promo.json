@@ -139,6 +139,10 @@
             {
               "label": "홈쇼핑",
               "icon": "source/HomeShopping/icon.svg"
+            },
+            {
+              "label": "둘레길",
+              "icon": "source/Dullegil/icon.svg"
             }
           ],
           "links": [
@@ -159,6 +163,10 @@
               "url": "https://homeshopping.iseohyun.com/"
             },
             {
+              "label": "Dullegil",
+              "url": "https://dullegil.iseohyun.com/"
+            },
+            {
               "label": "KoreaEvent",
               "url": "https://github.com/iseohyun/KoreaEvent"
             },
@@ -173,10 +181,14 @@
             {
               "label": "HomeShopping",
               "url": "https://github.com/iseohyun/homeshopping"
+            },
+            {
+              "label": "Dullegil",
+              "url": "https://github.com/iseohyun/dullegil"
             }
           ],
           "showUrl": false,
-          "description": "대한민국의 행사와 이슈, 홈쇼핑 편성 정보를 한곳에서 — 행사(KoreaEvent): 공공데이터 홍보, 지자체 홍보, 수영/러닝/자전거/철인 등의 협회 홍보등을 종합 열람 / 이슈(KoreaIssue): 총 29개 주요 언론(신문 10, 방송 9 등)을 기반으로 보도 뉴스를 수집하고, 최초 보도와 보도 사실을 시간순으로 엮어 내용을 정리해주는 사이트 / 일본 행사(JapanEvents): 지자체 오픈데이터로 만든 일본 47개 도도부현 행사의 달별 목록 · 지도 · 1년 보기 / 홈쇼핑(HomeShopping): 국내 빅4(CJ온스타일·현대홈쇼핑·GS샵·롯데홈쇼핑)와 특화 3사(NS홈쇼핑·홈앤쇼핑·공영홈쇼핑)의 매일 방송 편성표·상품 정보 통합 크롤링 및 키워드 잔디 분석",
+          "description": "대한민국의 행사와 이슈, 홈쇼핑 편성, 전국 둘레길 정보를 한곳에서 — 행사(KoreaEvent): 공공데이터 홍보, 지자체 홍보, 수영/러닝/자전거/철인 등의 협회 홍보등을 종합 열람 / 이슈(KoreaIssue): 총 29개 주요 언론(신문 10, 방송 9 등)을 기반으로 보도 뉴스를 수집하고, 최초 보도와 보도 사실을 시간순으로 엮어 내용을 정리해주는 사이트 / 일본 행사(JapanEvents): 지자체 오픈데이터로 만든 일본 47개 도도부현 행사의 달별 목록 · 지도 · 1년 보기 / 홈쇼핑(HomeShopping): 국내 빅4(CJ온스타일·현대홈쇼핑·GS샵·롯데홈쇼핑)와 특화 3사(NS홈쇼핑·홈앤쇼핑·공영홈쇼핑)의 매일 방송 편성표·상품 정보 통합 크롤링 및 키워드 잔디 분석 / 둘레길(Dullegil): 대한민국 전국 둘레길·걷기길·자전거길(해파랑길·남파랑길·서해랑길·DMZ 평화의길) 오프라인 지도·고도 프로파일 탐색 및 BYOS GPX 트랙 기록·공유",
           "techStack": [
             "Open API / 공공데이터 연동",
             "react + vite",
@@ -187,7 +199,8 @@
             "언론사 공식 RSS 및 방송사 유튜브 대본·자막 수집 파이프라인",
             "한국어 결합단어(Compound Noun) 키워드 클러스터링",
             "문장별 시간순 출처 꼬리표(최초 보도 추적) 및 30일 보관·폐기",
-            "TV홈쇼핑 7개사 편성표 크롤링 · AI 키워드 분류 · 1년 잔디 분석"
+            "TV홈쇼핑 7개사 편성표 크롤링 · AI 키워드 분류 · 1년 잔디 분석",
+            "오프라인 우선 전국 둘레길(iseohyun/trail · iseohyun/geo) GPX · 고도 프로파일 · BYOS 트랙 공유"
           ],
           "considerations": [
             "행사: 네이버 밴드, 카카오 채널, 블로그, 지역 신문 등 비공식으로만 홍보되는 행사에 대한 누락",
@@ -196,6 +209,10 @@
             "이슈: 원본 기사 스크립트 저작권 및 스토리지 용량 관리를 위한 1개월(30일) 보관 후 자동 폐기 설계"
           ],
           "changelog": [
+            {
+              "date": "2026.12.22",
+              "content": "Dullegil(둘레길) 추가 — 전국 둘레길·걷기길·자전거길 오프라인 지도·고도 프로파일 탐색 및 BYOS GPX 트랙 기록·공유"
+            },
             {
               "date": "2026.12.22",
               "content": "HomeShopping(홈쇼핑) 추가 — 국내 7개 TV홈쇼핑 편성표·상품 정보 크롤링 및 키워드 잔디 분석"

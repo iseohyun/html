@@ -38,10 +38,77 @@ window.SiteModules.Navigation = (function () {
     const w = window.innerWidth;
     return w <= MOBILE_BREAKPOINT ? "mobile" : w < FULL_BREAKPOINT ? "half" : "full";
   }
-  // 패널이 열렸을 때 본문을 미는 폭: 모바일은 0, 반쪽은 레일만(패널은 덮음), 전체는 레일 + 패널
+  const PANEL_WIDTHS_KEY = "iseohyun_panel_widths_v1";
+  const PANEL_LEGACY_W_KEY = "iseohyun_panel_w_v1";
+  const PANEL_PINS_KEY = "iseohyun_panel_pins_v1";
+
+  function readPanelMap(key) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || "{}");
+      return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    } catch (e) { return {}; }
+  }
+
+  function writePanelMap(key, map) {
+    try { localStorage.setItem(key, JSON.stringify(map)); } catch (e) {}
+  }
+
+  function getActivePanelKey() {
+    if (customSidebarPane && customSidebarPane.el && customSidebarPane.el.classList.contains("active")) {
+      return `custom:${customSidebarPane.id}`;
+    }
+    const activeTab = document.querySelector("#sidebar-nav .nav-item.active[data-tab]");
+    return (activeTab && activeTab.getAttribute("data-tab")) || "tab-sitemap";
+  }
+
+  function isPanelPinned(panelKey) {
+    if (window.innerWidth <= MOBILE_BREAKPOINT) return false;
+    const k = panelKey || getActivePanelKey();
+    return Boolean(readPanelMap(PANEL_PINS_KEY)[k]);
+  }
+
+  function applyActivePanelPrefs(panelKey) {
+    const panel = document.getElementById("sidebar-panel");
+    const pinBtn = document.getElementById("panel-pin-btn");
+    const k = panelKey || getActivePanelKey();
+
+    // 1. 레일 아이콘별 서랍 폭 복원 (표준: drawer-per-rail-width-and-pin)
+    const widths = readPanelMap(PANEL_WIDTHS_KEY);
+    let savedW = parseInt(widths[k], 10);
+    if (!(savedW >= 180 && savedW <= 560)) {
+      const leg = parseInt(localStorage.getItem(PANEL_LEGACY_W_KEY) || "", 10);
+      if (leg >= 180 && leg <= 560) savedW = leg;
+    }
+    if (savedW >= 180 && savedW <= 560) {
+      const maxW = Math.max(180, Math.min(560, window.innerWidth - 100));
+      document.documentElement.style.setProperty("--panel-w", `${Math.min(savedW, maxW)}px`);
+    } else {
+      document.documentElement.style.removeProperty("--panel-w");
+    }
+
+    // 2. 레일 아이콘별 서랍 고정(밀어내기) / 고정해제(덮기, 기본값) 복원
+    const pinned = isPanelPinned(k);
+    if (panel) panel.classList.toggle("is-pinned", pinned);
+    if (pinBtn) {
+      pinBtn.setAttribute("aria-pressed", String(pinned));
+      pinBtn.title = pinned ? "서랍 고정 해제 (본문 덮기)" : "서랍 고정 (본문 밀어내기)";
+      pinBtn.setAttribute("aria-label", pinBtn.title);
+    }
+
+    // 3. 본문 밀어내기 폭(--sidebar-width) 반영
+    const isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
+    const isCollapsed = panel ? panel.classList.contains("collapsed") : true;
+    if (isMobile) {
+      document.documentElement.style.setProperty("--sidebar-width", "0px");
+    } else {
+      document.documentElement.style.setProperty("--sidebar-width", (!isCollapsed && pinned) ? RAIL_AND_PANEL_WIDTH : RAIL_WIDTH);
+    }
+  }
+
+  // 패널이 열렸을 때 본문을 미는 폭: 모바일은 0, 그 외는 고정(pinned)일 때만 레일 + 패널, 미고정(덮기)은 레일만
   function openSidebarWidth() {
-    const axis = screenAxis();
-    return axis === "mobile" ? "0px" : axis === "half" ? RAIL_WIDTH : RAIL_AND_PANEL_WIDTH;
+    if (window.innerWidth <= MOBILE_BREAKPOINT) return "0px";
+    return isPanelPinned() ? RAIL_AND_PANEL_WIDTH : RAIL_WIDTH;
   }
   // 본문을 밀어내는 사이드바 폭 (--sidebar-width 에 넣는 값)
   const RAIL_WIDTH = "var(--rail-w)";
@@ -144,6 +211,7 @@ window.SiteModules.Navigation = (function () {
     customSidebarPane.el.classList.add("active");
     const panelTitle = document.getElementById("panel-title");
     if (panelTitle && customSidebarPane.title) panelTitle.textContent = customSidebarPane.title;
+    applyActivePanelPrefs(`custom:${customSidebarPane.id}`);
   }
 
   function setSidebarCustomTitle(title) {
@@ -166,6 +234,7 @@ window.SiteModules.Navigation = (function () {
       if (sitemapTab) sitemapTab.classList.add("active");
       if (sitemapPane) sitemapPane.classList.add("active");
       updatePanelTitle();
+      applyActivePanelPrefs("tab-sitemap");
     }
   }
 
@@ -264,6 +333,7 @@ window.SiteModules.Navigation = (function () {
     const paneEl = document.getElementById(tabEl.getAttribute("data-tab"));
     if (paneEl) paneEl.classList.add("active");
     updatePanelTitle();
+    applyActivePanelPrefs(tabEl.getAttribute("data-tab"));
     trigBoard("visible");
     syncPageRailItems();
   }
@@ -606,7 +676,10 @@ window.SiteModules.Navigation = (function () {
       sidebarPanel.innerHTML = `
         <div class="panel-head">
           <span id="panel-title">사이트맵</span>
-          <button class="icon-btn is-bare" type="button" id="panel-close-btn" aria-label="패널 닫기" title="패널 닫기">${icon("x")}</button>
+          <div class="panel-head-actions">
+            <button class="icon-btn is-bare" type="button" id="panel-pin-btn" aria-label="서랍 고정 (본문 밀어내기)" title="서랍 고정 (본문 밀어내기)" aria-pressed="false">${icon("pin")}</button>
+            <button class="icon-btn is-bare" type="button" id="panel-close-btn" aria-label="패널 닫기" title="패널 닫기">${icon("x")}</button>
+          </div>
         </div>
         <div class="panel-body">
           <!-- 1. Sitemap Pane -->
@@ -672,9 +745,9 @@ window.SiteModules.Navigation = (function () {
       });
       sidebarContainer.appendChild(sidebarPanel);
 
-      // 처음 상태: 전체는 패널을 열어 두고, 반쪽은 닫아 둔다(덮는 패널)
+      // 처음 상태: 고정(pinned)된 기본 패널이 있을 때만 열어 두고, 기본값(덮기)은 본문을 가리지 않도록 닫아 둔다
       if (window.innerWidth > MOBILE_BREAKPOINT) {
-        setPanelCollapsed(screenAxis() === "half");
+        setPanelCollapsed(!isPanelPinned("tab-sitemap"));
       } else {
         setPanelCollapsed(false);
         document.documentElement.style.setProperty('--sidebar-width', '0px');
@@ -866,7 +939,8 @@ window.SiteModules.Navigation = (function () {
     keepDrawerOpenOnce = false;
 
     // 반쪽에서는 덮어 열린 패널을 화면을 고르면 닫는다
-    if (screenAxis() === "half" && !keepDrawerOpen) {
+    // 덮기(미고정) 패널은 문서 이동 시 본문을 가리지 않도록 닫는다
+    if (window.innerWidth > MOBILE_BREAKPOINT && !isPanelPinned() && !keepDrawerOpen) {
       const panel = document.getElementById("sidebar-panel");
       if (panel && !panel.classList.contains("collapsed")) setPanelCollapsed(true);
     }
@@ -1806,6 +1880,7 @@ window.SiteModules.Navigation = (function () {
       } else {
         updatePanelTitle();
       }
+      applyActivePanelPrefs();
     }
     syncPageRailItems();
   }
@@ -1868,6 +1943,18 @@ window.SiteModules.Navigation = (function () {
       syncPageRailItems();
     }
 
+    const panelPinBtn = document.getElementById("panel-pin-btn");
+    if (panelPinBtn) {
+      panelPinBtn.addEventListener("click", () => {
+        const k = getActivePanelKey();
+        const pins = readPanelMap(PANEL_PINS_KEY);
+        pins[k] = !pins[k];
+        writePanelMap(PANEL_PINS_KEY, pins);
+        applyActivePanelPrefs(k);
+        window.dispatchEvent(new Event("resize"));
+      });
+    }
+
     const panelCloseBtn = document.getElementById("panel-close-btn");
     if (panelCloseBtn) {
       panelCloseBtn.addEventListener("click", () => trigBoard("hidden"));
@@ -1879,9 +1966,9 @@ window.SiteModules.Navigation = (function () {
       });
     }
 
-    // 반쪽에서는 패널 밖(본문 · 헤더)을 누르면 덮어 열린 패널을 닫는다
+    // 고정해제(덮기) 상태에서는 패널 밖(본문 · 헤더)을 누르면 덮어 열린 패널을 닫는다
     document.addEventListener("pointerdown", (e) => {
-      if (screenAxis() !== "half" || !sidebarContainer || sidebarContainer.contains(e.target)) return;
+      if (window.innerWidth <= MOBILE_BREAKPOINT || isPanelPinned() || !sidebarContainer || sidebarContainer.contains(e.target)) return;
       if (e.target.closest && e.target.closest("#header-menu-btn, dialog, .modal, [role='dialog']")) return;
       const panel = document.getElementById("sidebar-panel");
       if (panel && !panel.classList.contains("collapsed")) setPanelCollapsed(true);
@@ -1891,29 +1978,20 @@ window.SiteModules.Navigation = (function () {
       if (e.key !== "Escape") return;
       if (window.innerWidth <= MOBILE_BREAKPOINT && sidebarContainer && sidebarContainer.classList.contains("active")) {
         setMobileDrawerState(false);
-      } else if (screenAxis() === "half") {
+      } else if (window.innerWidth > MOBILE_BREAKPOINT && !isPanelPinned()) {
         const panel = document.getElementById("sidebar-panel");
         if (panel && !panel.classList.contains("collapsed")) setPanelCollapsed(true);
       }
     });
 
-    // 칸이 바뀌면: 서랍은 닫고, 반쪽으로 오면 덮는 패널을 닫고, 본문을 미는 폭을 그 칸에 맞춘다
+    // 칸이 바뀌면: 모바일 서랍을 정리하고 현재 패널의 고정/덮기 상태에 맞춰 본문 밀어내기 폭을 갱신한다
     let lastAxis = screenAxis();
     window.addEventListener("resize", () => {
       const axis = screenAxis();
       if (axis === lastAxis) return;
       lastAxis = axis;
-      const panel = document.getElementById("sidebar-panel");
       setMobileDrawerState(false);
-      if (axis === "mobile") {
-        document.documentElement.style.setProperty('--sidebar-width', '0px');
-      } else if (axis === "half") {
-        if (panel && !panel.classList.contains("collapsed")) setPanelCollapsed(true);
-        else document.documentElement.style.setProperty('--sidebar-width', RAIL_WIDTH);
-      } else {
-        const isCollapsed = panel ? panel.classList.contains("collapsed") : true;
-        document.documentElement.style.setProperty('--sidebar-width', isCollapsed ? RAIL_WIDTH : RAIL_AND_PANEL_WIDTH);
-      }
+      applyActivePanelPrefs();
     });
 
     const navHomeBtn = document.getElementById("nav-home");
@@ -2011,7 +2089,7 @@ window.SiteModules.Navigation = (function () {
         const lastView = HOME_VIEWS.find(v => v.id === window.SiteModules.state.homeView) || HOME_VIEWS[0];
         window.location.hash = lastView.href;
         setMobileDrawerState(false);
-        if (screenAxis() === "half") setPanelCollapsed(true);
+        if (window.innerWidth > MOBILE_BREAKPOINT && !isPanelPinned()) setPanelCollapsed(true);
       });
     }
 
@@ -2034,7 +2112,7 @@ window.SiteModules.Navigation = (function () {
         }
         window.location.hash = "#/map.html";
         setMobileDrawerState(false);
-        if (screenAxis() === "half") setPanelCollapsed(true);
+        if (window.innerWidth > MOBILE_BREAKPOINT && !isPanelPinned()) setPanelCollapsed(true);
       });
     }
 
@@ -2044,7 +2122,7 @@ window.SiteModules.Navigation = (function () {
       settingsBtn.addEventListener("click", () => {
         window.location.hash = "#/settings.html";
         setMobileDrawerState(false);
-        if (screenAxis() === "half") setPanelCollapsed(true);
+        if (window.innerWidth > MOBILE_BREAKPOINT && !isPanelPinned()) setPanelCollapsed(true);
       });
     }
 
@@ -2054,7 +2132,7 @@ window.SiteModules.Navigation = (function () {
       infoPane.addEventListener("click", (e) => {
         if (!e.target.closest("a.info-drawer-link")) return;
         setMobileDrawerState(false);
-        if (screenAxis() === "half") setPanelCollapsed(true);
+        if (window.innerWidth > MOBILE_BREAKPOINT && !isPanelPinned()) setPanelCollapsed(true);
       });
     }
 
@@ -2070,7 +2148,6 @@ window.SiteModules.Navigation = (function () {
     const handle = document.getElementById("sidebar-resizer");
     const panel = document.getElementById("sidebar-panel");
     if (!handle || !panel) return;
-    const KEY = "iseohyun_panel_w_v1";
     const DEFAULT_W = 240;
     const MIN_W = 180;
 
@@ -2082,8 +2159,13 @@ window.SiteModules.Navigation = (function () {
     }
 
     handle.addEventListener("dblclick", () => {
+      const k = getActivePanelKey();
+      const widths = readPanelMap(PANEL_WIDTHS_KEY);
+      delete widths[k];
+      writePanelMap(PANEL_WIDTHS_KEY, widths);
+      try { localStorage.removeItem(PANEL_LEGACY_W_KEY); } catch (e) {}
       document.documentElement.style.removeProperty("--panel-w");
-      try { localStorage.removeItem(KEY); } catch (e) {}
+      window.dispatchEvent(new Event("resize"));
     });
 
     handle.addEventListener("pointerdown", (e) => {
@@ -2106,7 +2188,11 @@ window.SiteModules.Navigation = (function () {
         handle.removeEventListener("pointercancel", onUp);
         handle.classList.remove("is-dragging");
         document.body.classList.remove("is-resizing-drawer");
-        try { localStorage.setItem(KEY, String(lastW)); } catch (err) {}
+        const k = getActivePanelKey();
+        const widths = readPanelMap(PANEL_WIDTHS_KEY);
+        widths[k] = lastW;
+        writePanelMap(PANEL_WIDTHS_KEY, widths);
+        window.dispatchEvent(new Event("resize"));
       };
       handle.addEventListener("pointermove", onMove);
       handle.addEventListener("pointerup", onUp);

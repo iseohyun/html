@@ -1663,9 +1663,9 @@ header {
   display: none !important;
 }
 
-/* 반쪽 (601 ~ 1279px — 세 칸 축): 레일은 늘 보이고, 패널은 본문을 밀지 않고 위에 덮어 열린다(navigation.js가 --sidebar-width를 레일 폭으로 둠) */
-@media screen and (min-width: 601px) and (max-width: 1279px) {
-  #sidebar-panel:not(.collapsed) {
+/* ≥ 601px: 기본(고정해제)은 본문을 밀지 않고 위에 덮어 열리며 그림자 표시, 고정(.is-pinned)일 때만 본문을 밀어냄 */
+@media screen and (min-width: 601px) {
+  #sidebar-panel:not(.collapsed):not(.is-pinned) {
     box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18);
   }
 }
@@ -2651,11 +2651,31 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
   border-bottom: 1px solid var(--line);
   color: var(--fg);
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
+}
+
+#sidebar-panel .panel-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+#panel-pin-btn[aria-pressed="true"],
+#panel-pin-btn[aria-pressed="true"]:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@media screen and (max-width: 600px) {
+  #panel-pin-btn {
+    display: none;
+  }
 }
 
 #sidebar-panel .panel-foot {
@@ -4719,8 +4739,8 @@ article details.teacher-note p {
   box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18);
 }
 
-@media screen and (min-width: 601px) and (max-width: 1279px) {
-  :root[data-rail-side="right"] #sidebar-panel:not(.collapsed) {
+@media screen and (min-width: 601px) {
+  :root[data-rail-side="right"] #sidebar-panel:not(.collapsed):not(.is-pinned) {
     box-shadow: -6px 0 24px rgba(0, 0, 0, 0.18);
   }
 }
@@ -5379,6 +5399,13 @@ body.is-resizing-drawer .app-header {
   align-items: start;
 }
 
+.map-demo-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .map-demo-layout[data-layout="vertical"][data-vorder="plan-first"] .map-notes {
   order: -1;
 }
@@ -5387,7 +5414,7 @@ body.is-resizing-drawer .app-header {
   grid-template-columns: var(--map-split-w, minmax(0, 1.45fr)) minmax(280px, 1fr);
 }
 
-.map-demo-layout[data-layout="split"][data-side="left"] .cg-map-card {
+.map-demo-layout[data-layout="split"][data-side="left"] .map-demo-col {
   order: 0;
 }
 
@@ -5403,13 +5430,80 @@ body.is-resizing-drawer .app-header {
   order: 0;
 }
 
-.map-demo-layout[data-layout="split"][data-side="right"] .cg-map-card {
+.map-demo-layout[data-layout="split"][data-side="right"] .map-demo-col {
   order: 1;
 }
 
-.map-demo-layout[data-layout="split"] .cg-map-card:not(.is-fullscreen) {
+.map-demo-layout[data-layout="split"] .map-demo-col:not(:has(.cg-map-card.is-fullscreen)) {
   position: sticky;
   top: 12px;
+}
+
+/* 지도 아래 오프라인 자료 다운로드 진행률(Wi-Fi) · 확인 바(그 외 연결) 표준 */
+.cg-map-prefetch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: 0.82rem;
+  color: var(--fg);
+}
+.cg-map-prefetch[hidden] {
+  display: none;
+}
+.cg-map-prefetch-meter {
+  flex: 1 1 110px;
+  min-width: 80px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+.cg-map-prefetch-meter > i {
+  display: block;
+  height: 100%;
+  background: var(--accent, var(--fg));
+  transition: width 0.15s ease;
+}
+.cg-map-prefetch-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.cg-map-prefetch-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  margin-left: auto;
+}
+.cg-map-prefetch-btn {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cg-map-prefetch-btn:hover {
+  background: var(--active);
+}
+.cg-map-prefetch-btn.is-primary {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+.cg-map-prefetch-btn.is-primary:hover {
+  opacity: 0.88;
 }
 
 .map-demo-layout[data-layout="split"] .cg-map-card:not(.is-fullscreen) .cg-map-body {

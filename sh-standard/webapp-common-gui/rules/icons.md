@@ -44,6 +44,12 @@ category: "WebApp Common GUI"
 | 교통편 | 대중교통 (버스) | `i-bus` | `bus-front` |
 | 교통편 | KTX · 기차 | `i-train` | `train-front` |
 | 교통편 | 비행기 | `i-plane` | `plane` |
+| 교통편 | 걷기 · 발자국 | `i-steps` | `footprints` |
+| 교통편 | 자전거 | `i-bike` | `bike` |
+| 교통편 | 배 · 여객선 | `i-ship` | `ship` |
+| 장소 · 숙소 | 숙소 | `i-bed` | `bed` |
+| 장소 · 숙소 | 집 | `i-home` | `home` |
+| 이동과 동작 | 역방향 전환 | `i-reverse` | `arrow-left-right` |
 | 정렬 | 정렬 가능 | `i-sort` | `arrow-up-down` |
 | 정렬 | 오름차순 | `i-up` | `arrow-up` |
 | 정렬 | 내림차순 | `i-down` | `arrow-down` |
@@ -53,6 +59,7 @@ category: "WebApp Common GUI"
 | 보이기와 소리 | 스피커 | `i-vol` | `volume-2` |
 | 보이기와 소리 | 자막 | `i-cc` | `captions` |
 | 보이기와 소리 | 재생 | `i-play` | `play` |
+| 보이기와 소리 | 일시정지 | `i-pause` | `pause` |
 | 보이기와 소리 | 정지 | `i-stop` | `square` |
 | 보이기와 소리 | 음소거 | `i-mute` | `volume-x` |
 

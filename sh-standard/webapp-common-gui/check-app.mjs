@@ -228,8 +228,8 @@ if (rec.decisions['map-display-standard'] === '적용' || rec.decisions['map-rem
   }
 }
 
-// map-world-detail-and-seam: 나라별 지도 주변국에 world('lite') 오사용 및 .cg-map-seam 누락 검사
-if (rec.decisions['map-display-standard'] === '적용' || rec.decisions['map-world-detail-and-seam'] === '적용') {
+// map-world-detail-and-seam & map-neighbor-admin-dynamic: 나라별 지도 주변국 world('detail') + .cg-map-seam + 주변국 행정구역 동적 수신 검사
+if (rec.decisions['map-display-standard'] === '적용' || rec.decisions['map-world-detail-and-seam'] === '적용' || rec.decisions['map-neighbor-admin-dynamic'] === '적용') {
   const nonStore = code.filter(f => path.basename(f) !== 'geo-store.js' && path.basename(f) !== 'geo-store.d.ts');
   const liteWorld = grepFiles(nonStore, /\.world\(\s*['"]lite['"]\s*\)/);
   if (liteWorld.length && !hasAny(nonStore, /['"]detail['"]/)) {
@@ -237,6 +237,11 @@ if (rec.decisions['map-display-standard'] === '적용' || rec.decisions['map-wor
   }
   if (hasAny(nonStore, /\bcg-map-foreign\b/) && !hasAny(nonStore, /\bcg-map-seam\b/)) {
     report('map-world-detail-and-seam', rec, '이웃 나라 땅(.cg-map-foreign)은 있으나 국경 이음새 마스크(.cg-map-seam)가 없음');
+  }
+  if (rec.decisions['map-neighbor-admin-dynamic'] === '적용' && hasAny(nonStore, /\bcg-map-foreign\b/)) {
+    if (!hasAny(nonStore, /\bcg-map-foreign-area\b/) || !hasAny(nonStore, /\bcg-map-foreign-edge\b/)) {
+      report('map-neighbor-admin-dynamic', rec, '주변국 행정구역 동적 수신 표준(.cg-map-foreign-area · .cg-map-foreign-edge)이 지도 렌더러에 없음');
+    }
   }
 }
 

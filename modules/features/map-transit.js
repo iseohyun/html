@@ -403,6 +403,7 @@ window.SiteModules.MapTransit = (function () {
         const worker = async () => {
           while (idx < todo.length) {
             if (prefetchAbort && prefetchAbort.signal.aborted) return;
+            if (!force && !transitPrefetchPolicy(mode).auto) return;
             const item = todo[idx++];
             try {
               await fetchTransitJson(item.path, item.hash, { signal: prefetchAbort ? prefetchAbort.signal : undefined });
@@ -1264,9 +1265,19 @@ window.SiteModules.MapTransit = (function () {
       try {
         const res = await fetch(TRANSIT_LOCAL_BASE + relPath, { cache: "no-cache" });
         if (res.ok) {
-          const data = await res.json();
+          const text = await res.text();
+          const data = JSON.parse(text);
           if (data && typeof data === "object") {
             memJson.set(cacheKey, data);
+            if (typeof caches !== "undefined") {
+              caches.open(TRANSIT_CACHE).then((tc) => tc.put(TRANSIT_BASE + relPath, new Response(text, {
+                headers: {
+                  "content-type": "application/json",
+                  "x-transit-bytes": String(new Blob([text]).size),
+                  "x-transit-saved": new Date().toISOString()
+                }
+              }))).catch(() => {});
+            }
             return data;
           }
         }

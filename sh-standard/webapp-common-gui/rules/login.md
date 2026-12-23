@@ -8,7 +8,7 @@ category: "WebApp Common GUI"
 
 # 로그인
 
-레일 아래쪽 그룹의 사람 아이콘(`i-user`)이 로그인 패널을 엽니다. 기본으로 Google 계정을 지원하며, 네이버 · 카카오 등 제공하는 로그인 플랫폼을 연결하는 버튼을 배치합니다.
+레일 아래쪽 그룹의 사람 아이콘(`i-user`)이 로그인 패널을 엽니다. 기본으로 Google 계정을 지원하며, Microsoft · GitHub · 네이버 · 카카오 등 제공하는 로그인 플랫폼을 연결하는 버튼을 배치합니다.
 
 ## 규칙
 
@@ -22,6 +22,6 @@ category: "WebApp Common GUI"
 | 로그인 상태 표시 (레일 아이콘) | 사용자 프로필 이미지(썸네일)를 받을 수 있으면 원형 썸네일을 표시합니다(`referrerpolicy="no-referrer"`, 로드 실패 시 아래 폴백). 이미지를 받을 수 없는 경우에는 사용자 아이콘(`i-user`)에 하이라이트를 주고 우하단에 연결된 플랫폼 배지를 추가합니다. |
 | 실패했을 때 | 버튼 아래에 이유 한 줄과 다시 시도 안내. 사용자가 창을 닫은 경우에는 아무 말도 하지 않습니다. |
 | 기억 | 로그인 상태는 인증 서비스가 맡습니다. 화면 쪽은 어느 제공자로 로그인했는지만 기억해 다음에 그 버튼을 먼저 보여 줍니다. |
-| 개인 저장소 연동 (BYOS) | 사용자 데이터를 클라우드에 JSON으로 저장·공유하는 앱은 [SH BYOS 표준](#/sh-standard/byos/rules/overview.md)을 따릅니다. Google 로그인 시 Google Drive(`drive.file`), Microsoft 로그인 시 OneDrive(`Files.ReadWrite.AppFolder`)를 연결하고, 자체 드라이브 API가 없는 제공자는 기기 `IndexedDB`를 기본 저장소로 씁니다. |
+| 개인 저장소 연동 (BYOS) | 사용자 데이터를 클라우드에 JSON으로 저장·공유하는 앱은 [SH BYOS 표준](#/sh-standard/byos/rules/overview.md)을 따릅니다. 공식 클라우드 제공자는 **Google**(Google Drive `drive.file`) · **Microsoft**(OneDrive `Files.ReadWrite.AppFolder`) · **GitHub**(Secret Gist `gist` / 개인 저장소 `repo`) 3종을 지원하며, 자체 파일 스토리지 API가 없는 제공자(Meta · 카카오 · 네이버 · 비로그인)는 기기 `IndexedDB`를 기본 저장소로 씁니다. |
 
 > 참조: KoreaEvent는 헤더의 작은 창에서, CharQuiz는 별도 로그인 화면에서, haepungdan과 html은 Firebase 인증으로 Google 로그인을 합니다. 이 견본은 실제로 로그인하지 않습니다.

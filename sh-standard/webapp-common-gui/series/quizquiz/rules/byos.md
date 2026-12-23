@@ -15,8 +15,8 @@ QuizQuiz 계열(CharQuiz · NameQuiz · CountryQuiz · VocaQuiz)은 앱이 기�
 | 계층 | 담당 범위 | 저장 위치 | 비고 |
 | :--- | :--- | :--- | :--- |
 | **공식 내장 범위** | 앱 기본 문제집(히라가나·산리오·나라·어휘 등), 리더보드, 힌트·따봉, 푸시 알림 | Firebase Firestore (`users/{uid}/progress/...`, `{앱}_*_rankings`, `{앱}_hints`) + `localStorage` | 기존 구조 유지. 필요 시 `quiz-progress.json`으로 BYOS 백업 가능 |
-| **커스텀 문제집 본문** | 사용자가 만들거나 공유받은 문제집(`*.quiz.json`), 삽화·음성 자산(`assets/`) | **BYOS** (로컬 `IndexedDB` ↔ Google Drive / OneDrive) | LLM 직접 편집, 오프라인 우선, 파일 내보내기/가져오기 |
-| **커스텀 문제집 진도** | 커스텀 문제집의 반응속도(RT) 기반 간격 반복 진도(`*.progress.json`, `visibility: "private"`) | **BYOS** (로컬 `IndexedDB` ↔ Google Drive / OneDrive) | 서버 공식 순위에는 올리지 않음 |
+| **커스텀 문제집 본문** | 사용자가 만들거나 공유받은 문제집(`*.quiz.json`), 삽화·음성 자산(`assets/`) | **BYOS** (로컬 `IndexedDB` ↔ Google Drive · OneDrive · GitHub) | LLM 직접 편집, 오프라인 우선, 파일 내보내기/가져오기 |
+| **커스텀 문제집 진도** | 커스텀 문제집의 반응속도(RT) 기반 간격 반복 진도(`*.progress.json`, `visibility: "private"`) | **BYOS** (로컬 `IndexedDB` ↔ Google Drive · OneDrive · GitHub) | 서버 공식 순위에는 올리지 않음 |
 | **서버 기본 정보 (색인·추적)** | 공유·등록된 문제집의 불변 UUID 기준 기본 정보(제목, 작성자, 앱, 문항 수, 판 번호 `rev`, 공유 참조 `shareRef` 등) | Firebase Firestore `quiz_decks/{uuid}`, `users/{uid}/byos_decks/{uuid}` | 기기 간 자동 발견, 짧은 링크 `#s/q/{uuid}`, 업데이트 추적 |
 
 ## 불변 UUID 추적과 지속 업데이트
@@ -31,17 +31,17 @@ QuizQuiz 계열(CharQuiz · NameQuiz · CountryQuiz · VocaQuiz)은 앱이 기�
 
 ## 클라우드 미연동 사용자의 링크 수신 · 공유
 
-Google Drive나 OneDrive를 연결하지 않은 사용자(비로그인, 카카오, 네이버, Google 드라이브 미연동)도 **링크를 받아 학습하고, 내가 만든 문제집을 링크로 공유**할 수 있습니다.
+Google Drive · OneDrive · GitHub를 연결하지 않은 사용자(비로그인, Meta, 카카오, 네이버 등)도 **링크를 받아 학습하고, 내가 만든 문제집을 링크로 공유**할 수 있습니다.
 
 ### 받는 쪽 (Viewer — 모든 사용자)
-- `#s/q/{uuid}`, `#s/gd/{fileId}`, `#s/od/{shareToken}`, `#s/url/{httpsUrl}`, `#s/z/{deflate}` 5가지 링크를 모두 해석합니다.
+- `#s/q/{uuid}`, `#s/gd/{fileId}`, `#s/od/{shareToken}`, `#s/gh/{gistId}`, `#s/url/{httpsUrl}`, `#s/z/{deflate}` 6가지 링크를 모두 해석합니다.
 - 클라우드 미연동 사용자도 링크를 열면 **기기 `IndexedDB`(`sh-byos-v1`)에 자동 저장**하고 `meta.importedFrom`에 업링크 주소·`uuid`·`rev`를 기록해 이후 업데이트를 계속 받을 수 있습니다.
 
 ### 보내는 쪽 (Creator)
 
 | 작성자 환경 | 권장 공유 방식 | 발급 링크 | 사후 수정 반영 |
 | :--- | :--- | :--- | :---: |
-| **Google Drive / OneDrive 연동** | 클라우드 파일 공개(`anyoneWithLink`) + 서버 기본 정보 `quiz_decks/{uuid}`에 `shareRef` 등록 | `#s/q/{uuid}` (또는 `#s/gd/{fileId}` · `#s/od/{shareToken}`) | **O (실시간)** |
+| **Google Drive · OneDrive · GitHub 연동** | 클라우드 파일 공개(`anyoneWithLink` / Secret Gist) + 서버 기본 정보 `quiz_decks/{uuid}`에 `shareRef` 등록 | `#s/q/{uuid}` (또는 `#s/gd/{fileId}` · `#s/od/{shareToken}` · `#s/gh/{gistId}`) | **O (실시간)** |
 | **클라우드 미연동 (로그인)** | 서버 기본 정보 `quiz_decks/{uuid}`에 압축 스냅샷(`shareType: "server"`, `payload`) 함께 게시 | `#s/q/{uuid}` | **O (작성자 재게시 시)** |
 | **비로그인 / 오프라인** | URL 자체 압축 스냅샷 또는 파일 복사(`.quiz.json`) | `#s/z/{deflate}` 또는 파일 | X (스냅샷) |
 

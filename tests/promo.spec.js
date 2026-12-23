@@ -77,11 +77,13 @@ test.describe('프로젝트 탭 (promo)', () => {
     expect(Object.keys(byLabel).sort()).toEqual(['정보', '모듈', '취미', '퀴즈퀴즈', '편의 기능', '수영', '홍보', '크롤링', '수강신청'].sort());
     // 단어 암기는 개발중이라 로그인하지 않으면 빠진다 (3개도 2열이라 2x2 자리)
     expect(byLabel['퀴즈퀴즈']).toMatchObject({ cols: 2, rows: 2, names: ['문자 암기', '캐릭터 퀴즈', '지도 퀴즈'] });
-    expect(byLabel['정보']).toMatchObject({ cols: 2, rows: 2, names: ['행사', '이슈', '일본 행사', '홈쇼핑'] });
-    await page.locator('.promo-icon-group', { hasText: '정보' }).locator('.promo-icon-group-cell', { hasText: '홈쇼핑' }).click();
+    expect(byLabel['정보']).toMatchObject({ cols: 2, rows: 3, names: ['행사', '이슈', '일본 행사', '홈쇼핑', '둘레길'] });
+    await page.locator('.promo-icon-group', { hasText: '정보' }).locator('.promo-icon-group-cell', { hasText: '둘레길' }).click();
     await expect(page.locator('#promo-detail-modal')).toHaveClass(/active/);
     await expect(page.locator('#promo-detail-title-group a[href="https://homeshopping.iseohyun.com/"]')).toHaveAttribute('title', 'HomeShopping 열기');
     await expect(page.locator('#promo-detail-title-group a[href="https://github.com/iseohyun/homeshopping"]')).toBeVisible();
+    await expect(page.locator('#promo-detail-title-group a[href="https://dullegil.iseohyun.com/"]')).toHaveAttribute('title', 'Dullegil 열기');
+    await expect(page.locator('#promo-detail-title-group a[href="https://github.com/iseohyun/dullegil"]')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('#promo-detail-modal')).not.toHaveClass(/active/);
     expect(byLabel['모듈']).toMatchObject({ cols: 2, rows: 2 });

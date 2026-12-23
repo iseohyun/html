@@ -3,7 +3,7 @@ title: "SH BYOS 표준 · 저장소와 폴더"
 status: "설계문서"
 category: "SH BYOS 표준"
 ---
-> 판: v0.1.0 · Google Drive · OneDrive · 브라우저 IndexedDB를 하나의 인터페이스로 다루는 규칙입니다.
+> 판: v0.1.0 · Google Drive · OneDrive · GitHub(Gist/Repo) · 브라우저 IndexedDB를 하나의 인터페이스로 다루는 규칙입니다.
 > 다루는 것: 공통 폴더 구조, `index.json` 색인, 로그인 제공자별 클라우드 연결, `StorageAdapter` 인터페이스, 자산 분리, 동시성 제어
 
 # 저장소와 폴더
@@ -66,10 +66,23 @@ iseohyun-data/
 | 로그인 제공자 | 저장소 구현 | 권장 OAuth 스코프 | 루트 위치 | 비고 |
 | :--- | :--- | :--- | :--- | :--- |
 | **Google** | `GoogleDriveAdapter` | `https://www.googleapis.com/auth/drive.file` | `My Drive/iseohyun-data/` | 앱이 만든 파일과 사용자가 지정한 파일에만 접근. Google 민감 권한 심사 부담이 낮고 사용자가 직접 열람·공유·LLM 연동 가능 |
-| **Microsoft** | `OneDriveAdapter` | `Files.ReadWrite.AppFolder` | `/Apps/iseohyun-data/` | 앱 전용 폴더에 저장. Microsoft Graph API v1.0 사용 |
-| **카카오 · 네이버 · 비로그인** | `LocalIndexedDbAdapter` | 없음 | 브라우저 `IndexedDB` (`sh-byos-v1`) | 오프라인 우선 저장. JSON 내보내기/가져오기 및 `#s/z/` URL 공유 지원 |
+| **Microsoft** | `OneDriveAdapter` | `Files.ReadWrite.AppFolder` | `/Apps/iseohyun-data/` | 앱 전용 폴더에 저장. Microsoft Graph API v1.0 사용 (MSAL PKCE 또는 Firebase Microsoft Auth) |
+| **GitHub** | `GitHubGistAdapter` · `GitHubRepoAdapter` | `gist` *(기본 · 단일/공유)* · `repo` *(폴더 · 자산)* | Secret Gist(`{id}.{kind}.json`) 또는 개인 저장소 `iseohyun-data/` | CORS 완전 허용 · API 키 없이 실시간 조회 · Git 자동 버전 이력 · LLM/개발 도구 연동 최적 (브라우저 로그인은 Firebase GitHub Auth 또는 OAuth 토큰 교환 프록시 사용) |
+| **Meta · 카카오 · 네이버 · 비로그인** | `LocalIndexedDbAdapter` | 없음 | 브라우저 `IndexedDB` (`sh-byos-v1`) | 개인 클라우드 파일 스토리지 API 미제공 — 오프라인 우선 로컬 저장 · JSON 파일 복사 · `#s/z/` 압축 링크 공유 지원 |
 
 - **오프라인 우선(Local-First) 원칙**: 클라우드에 연결되어 있어도 모든 앱은 기기 `IndexedDB`에 작업 사본을 유지합니다. 오프라인에서 수정한 내용은 `dirty` 표시를 두고 온라인 복귀 시 클라우드로 반영합니다.
+
+## 이벤트 기반 동기화 · 토큰 만료 안내 · 목록 새로고침
+
+접속만 유지한 채 주기적 폴링이나 백그라운드 토큰 갱신으로 불필요한 트래픽을 발생시키지 않도록, 클라우드 동기화는 **이벤트 기반 + 수동 새로고침**을 표준으로 합니다.
+
+1. **동기화 시점**: ① 로그인 직후(유효 토큰 보유 시 1회), ② 문서를 생성·수정·삭제했을 때(디바운스 후 자동 업로드), ③ 사용자가 목록 헤더의 **새로고침 아이콘(`i-refresh`)**을 눌렀을 때만 클라우드와 동기화합니다.
+2. **토큰 저장 및 계정 격리**: OAuth 액세스 토큰(예: Google Drive `drive.file` 55분 유효)은 같은 출처의 새 탭에서도 재인증 없이 재사용할 수 있도록 `localStorage`에 `{ token, exp, uid }` 형태로 저장하고, 로그아웃하거나 다른 계정으로 전환하면 즉시 삭제합니다.
+3. **저장 시 토큰 만료 안내**: 로그인 상태에서 문서를 수정·저장했는데 클라우드 토큰이 만료·미연결(또는 `401`)이면, 로컬 `IndexedDB`에는 `dirty: true`로 안전하게 저장한 뒤 동기화 상태를 `need-auth`로 전환하고 토스트(쿨다운 적용)로 *"이 기기에 저장됨 · Drive 연결이 만료되어 목록의 새로고침으로 동기화해 주세요"*와 같이 안내합니다.
+4. **목록 헤더 새로고침 아이콘(`i-refresh`)**: 로그인 상태일 때 사이드바 목록 헤더(`+` 버튼 옆)에 새로고침 아이콘을 배치합니다.
+   - 토큰이 유효하면 즉시 양방향 동기화를 실행하고, 만료·미연결이면 **클릭 한 번으로 재인증 후 곧바로 동기화**를 이어갑니다.
+   - 동기화 중에는 회전 애니메이션 + 중복 클릭 방지를 적용하고, 토큰 만료(`need-auth`/`error`) 시 경고 점(`--alert`), 미동기화(`dirty`) 문서가 남아 있으면 강조 점(`--accent`) 배지와 툴팁으로 상태를 표시합니다.
+5. **없는 문서 URL 진입 시 복구 안내**: 로컬에 없는 문서 주소(`#plan/{id}` 등)로 바로 진입했을 때, 동기화 중이면 로딩 화면을 유지하고, 로그인 상태에서 `need-auth`이면 *"클라우드 연결이 만료되어 최신 목록을 불러오지 못했을 수 있습니다"* 안내와 **「Drive에서 새로고침」** 버튼을 제공합니다.
 
 ## `StorageAdapter` 표준 인터페이스
 
@@ -77,7 +90,7 @@ iseohyun-data/
 
 ```ts
 export interface StorageAdapter {
-  readonly provider: 'local' | 'gdrive' | 'onedrive';
+  readonly provider: 'local' | 'gdrive' | 'onedrive' | 'github';
   list(kind: string): Promise<IndexItem[]>;
   load<T>(pathOrId: string): Promise<{ doc: ByosEnvelope<T>; etag?: string }>;
   save<T>(path: string, doc: ByosEnvelope<T>, opts?: { expectedEtag?: string }): Promise<{ fileId: string; etag?: string }>;

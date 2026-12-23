@@ -114,7 +114,7 @@
             "type": "object",
             "required": ["provider", "fileId"],
             "properties": {
-              "provider": { "type": "string", "enum": ["gdrive", "onedrive", "url"] },
+              "provider": { "type": "string", "enum": ["gdrive", "onedrive", "github", "url"] },
               "fileId": { "type": "string" },
               "audience": { "type": "string", "enum": ["anyone", "emails"] },
               "emails": { "type": "array", "items": { "type": "string", "format": "email" } },

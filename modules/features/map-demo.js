@@ -146,6 +146,14 @@ window.SiteModules.MapDemo = (function () {
   // 표준(rules/map.md): 위도 1°당 화면 260px 미만으로 축소(전국·주변국 조망 수준)되면 도로를 표시·요청하지 않는다
   const ROAD_MIN_PX_PER_DEG = 260;
   const ROAD_RETRY_MS = 30000;
+  // 표준(rules/map.md · map-neighbor-admin-dynamic): 축척 ≥ 36 px/deg · 화면 경도 폭 ≤ 24°(위도 ≤ 20°)에서
+  // 화면(+15% 여유)에 드러나는 이웃 나라의 1단계 행정구역(대용량 > 900KB는 lite, 소국은 adm0)을 동적 수신해 대체한다
+  const NEIGHBOR_MIN_PX_PER_DEG = 36;
+  const NEIGHBOR_MAX_LNG_DEG = 24;
+  const NEIGHBOR_MAX_LAT_DEG = 20;
+  const NEIGHBOR_MAX_DETAIL_GZ = 900 * 1024;
+  const NEIGHBOR_MAX_PER_VIEW = 6;
+  const NEIGHBOR_RETRY_MS = 30000;
 
   // ---------- 이름표 충돌 회피 배치 (plans/src/components/callouts.ts 표준) ----------
   const CO_DOT_R = 11;
@@ -745,6 +753,10 @@ window.SiteModules.MapDemo = (function () {
   // ---------- 지도 자료 저장소 (iseohyun/geo) ----------
   const memJson = new Map();
   let catalogPromise = null;
+  let catalogResolved = null;
+  const neighborRawCache = new Map(); // cc -> Feature[]
+  const neighborInFlight = new Set();
+  const neighborFailed = new Map(); // cc -> timestamp
 
   async function fetchGeoJson(relPath, hash) {
     const key = hash ? `${relPath}?v=${hash}` : relPath;
@@ -772,17 +784,24 @@ window.SiteModules.MapDemo = (function () {
     const text = await res.text();
     const data = JSON.parse(text);
     memJson.set(key, data);
-    if (cache && hash) {
-      cache.put(cacheUrl, new Response(text, {
-        headers: { "content-type": "application/json", "x-geo-hash": hash }
-      })).catch(() => {});
+    if (cache && (hash || relPath === "catalog.json")) {
+      const headers = {
+        "content-type": "application/json",
+        "x-geo-bytes": String(new Blob([text]).size),
+        "x-geo-saved": new Date().toISOString()
+      };
+      if (hash) headers["x-geo-hash"] = hash;
+      await cache.put(cacheUrl, new Response(text, { headers })).catch(() => {});
     }
     return data;
   }
 
   function getCatalog() {
     if (!catalogPromise) {
-      catalogPromise = fetchGeoJson("catalog.json", null).catch((err) => {
+      catalogPromise = fetchGeoJson("catalog.json", null).then((cat) => {
+        catalogResolved = cat;
+        return cat;
+      }).catch((err) => {
         catalogPromise = null;
         throw err;
       });
@@ -790,29 +809,60 @@ window.SiteModules.MapDemo = (function () {
     return catalogPromise;
   }
 
-  async function loadAdminGeo(cc, level, parent) {
+  async function loadAdminGeo(cc, level, parent, opts) {
     const cat = await getCatalog();
     const entry = cat.countries && cat.countries[cc] && cat.countries[cc].admin;
     if (!entry || entry.status !== "ready") return null;
     const manifest = await fetchGeoJson(entry.manifest, entry.hash);
     const dir = entry.manifest.replace(/manifest\.json$/, "");
-    const same = manifest.files.filter((f) => f.level === level && (level < 2 || parent === undefined || f.parent === parent));
+    let same = manifest.files.filter((f) => f.level === level && (level < 2 || parent === undefined || f.parent === parent));
+    if (!same.length && level === 1 && parent === undefined) {
+      same = manifest.files.filter((f) => f.level === 0);
+    }
     if (!same.length) return null;
     const detail = same.find((f) => f.lod === "detail");
     const lite = same.find((f) => f.lod === "lite");
-    // 캐나다(7.4MB) 등 초대형 detail 파일은 lite가 있으면 우선 선택해 전환 지연을 방지한다
+    // 캐나다(7.4MB) · 러시아(3.6MB) 등 초대형 detail 파일은 lite가 있으면 우선 선택해 전환 지연을 방지한다
+    const maxGz = (opts && opts.maxDetailGz) || NEIGHBOR_MAX_DETAIL_GZ;
     let picked = detail || same[0];
-    if (level === 1 && detail && lite && (detail.gz || 0) > 900000) picked = lite;
+    if (level === 1 && detail && lite && (detail.gz || 0) > maxGz) picked = lite;
     if (level >= 2 && (picked.gz || 0) > 1200000) return null;
     return fetchGeoJson(dir + picked.file, picked.hash);
   }
 
-  async function loadWorldLite() {
+  async function loadWorldDetail() {
     const cat = await getCatalog();
     const files = cat.world && cat.world.files;
     if (!files || !files.length) return null;
-    const picked = files.find((f) => f.lod === "lite") || files[0];
+    const picked = files.find((f) => f.lod === "detail") || files[0];
     return fetchGeoJson(picked.path, picked.hash);
+  }
+
+  function clipGeoRing(ring, box) {
+    const [w, s, e, n] = box;
+    const sides = [
+      [(p) => p[0] >= w, (a, b) => [w, a[1] + ((w - a[0]) * (b[1] - a[1])) / (b[0] - a[0])]],
+      [(p) => p[0] <= e, (a, b) => [e, a[1] + ((e - a[0]) * (b[1] - a[1])) / (b[0] - a[0])]],
+      [(p) => p[1] >= s, (a, b) => [a[0] + ((s - a[1]) * (b[0] - a[0])) / (b[1] - a[1]), s]],
+      [(p) => p[1] <= n, (a, b) => [a[0] + ((n - a[1]) * (b[0] - a[0])) / (b[1] - a[1]), n]]
+    ];
+    let pts = ring;
+    for (const [inside, cut] of sides) {
+      const out = [];
+      for (let i = 0; i < pts.length; i++) {
+        const cur = pts[i];
+        const prev = pts[(i + pts.length - 1) % pts.length];
+        if (inside(cur)) {
+          if (!inside(prev)) out.push(cut(prev, cur));
+          out.push(cur);
+        } else if (inside(prev)) {
+          out.push(cut(prev, cur));
+        }
+      }
+      pts = out;
+      if (!pts.length) break;
+    }
+    return pts;
   }
 
   // ---------- 1°×1° 큰길 그래프 & A* 길 찾기 (plans/src/services/roads.ts 기준) ----------
@@ -895,7 +945,7 @@ window.SiteModules.MapDemo = (function () {
     roadGraph.ver++;
   }
 
-  async function loadRoadCells(bbox) {
+  async function loadRoadCells(bbox, onProgress) {
     const cat = await getCatalog();
     if (!cat.roads) return 0;
     const manifest = await fetchGeoJson(cat.roads.manifest, cat.roads.hash);
@@ -916,7 +966,13 @@ window.SiteModules.MapDemo = (function () {
     });
     if (!toFetch.length) return 0;
     toFetch.forEach((f) => roadGraph.inFlightCells.add(f.cell));
-    const results = await Promise.allSettled(toFetch.map((f) => fetchGeoJson(dir + f.file, f.hash)));
+    let doneCount = 0;
+    const totalCount = toFetch.length;
+    if (onProgress) onProgress(0, totalCount);
+    const results = await Promise.allSettled(toFetch.map((f) => fetchGeoJson(dir + f.file, f.hash).finally(() => {
+      doneCount++;
+      if (onProgress) onProgress(doneCount, totalCount);
+    })));
     let addedNow = 0;
     results.forEach((r, idx) => {
       const cell = toFetch[idx].cell;
@@ -1172,8 +1228,10 @@ window.SiteModules.MapDemo = (function () {
     const savedSplitW = Settings && Settings.get ? parseInt(Settings.get("mapSplitWidth"), 10) : NaN;
     const savedSplitH = Settings && Settings.get ? parseInt(Settings.get("mapSplitHeight"), 10) : NaN;
 
+    const initialLayer = savedLayer === "satellite" ? "satellite" : "admin";
+
     const state = {
-      layer: savedLayer === "satellite" ? "satellite" : "admin", // 'admin'(행정구역도, 기본) | 'satellite'(위성지도)
+      layer: "admin", // 초기 DOM(SVG 표시 · API 숨김)과 일치시키고, 저장값이 satellite면 부팅 직후 setLayer로 전환
       locked: isMobileInit, // 모바일: 잠금 기본 / 기타: 언락 기본
       roadLevel: Number.isNaN(savedRoad) ? 1 : savedRoad, // 0(숨김) | 1(고속·국도) | 2(주요 도로까지)
       mapFontScale: Number.isNaN(savedMapFont) ? 1 : savedMapFont,
@@ -1214,23 +1272,139 @@ window.SiteModules.MapDemo = (function () {
     ROUTE_STOPS.splice(0, ROUTE_STOPS.length, ...JSON.parse(JSON.stringify(DEFAULT_ROUTE_STOPS)));
     setProjectionBounds(DEFAULT_BOUNDS);
 
-    // 지리 데이터 (초기에는 간략 윤곽, 비동기로 iseohyun/geo 실제 경계 · 세계지도 · 도로 로드)
+    // 지리 데이터 (초기에는 간략 윤곽, 비동기로 iseohyun/geo 실제 경계 · 세계지도 자세한 판 · 동적 주변국 행정구역 · 도로 로드)
     const geoData = {
       provinces: FALLBACK_FEATURES,
       provTopo: buildEdges(FALLBACK_FEATURES),
       subs: [],
       subTopo: null,
       foreign: [],
-      foreignTopo: null
+      foreignTopo: null,
+      neighborTopos: new Map(), // cc -> { features, topo }
+      seams: [], // [{ id, fillD, maskD, band }]
+      primaryCC: "kr"
     };
     let worldFeaturesCache = null;
     let lastHydratedCC = "";
     let geoLoadSeq = 0;
 
+    function worldFeatureToSvgPath(f) {
+      const reach = [-179.5, -80, 179.5, 82];
+      const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+      let d = "";
+      for (const poly of polys) {
+        for (const ring of poly) {
+          const clipped = clipGeoRing(ring, reach);
+          if (clipped.length < 3) continue;
+          let part = "";
+          for (let i = 0; i < clipped.length; i++) {
+            const [x, y] = project(clipped[i][0], clipped[i][1]);
+            part += `${i ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`;
+          }
+          d += `${part}Z`;
+        }
+      }
+      return d;
+    }
+
+    const polyBoxCache = new WeakMap();
+    function polyBoxesOf(f) {
+      let boxes = polyBoxCache.get(f);
+      if (!boxes) {
+        boxes = [];
+        const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+        for (const poly of polys) {
+          const ring = poly[0];
+          if (!ring || ring.length < 3) continue;
+          let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+          for (const [x, y] of ring) {
+            if (x < x0) x0 = x;
+            if (x > x1) x1 = x;
+            if (y < y0) y0 = y;
+            if (y > y1) y1 = y;
+          }
+          if (x1 > x0 && y1 > y0) boxes.push([x0, y0, x1, y1]);
+        }
+        polyBoxCache.set(f, boxes);
+      }
+      return boxes;
+    }
+
+    function featureOverlapArea(f, vw, vs, ve, vn) {
+      const fb = f.properties && f.properties.bbox;
+      if (!fb || fb[2] <= vw || fb[0] >= ve || fb[3] <= vs || fb[1] >= vn) return 0;
+      let area = 0;
+      for (const [x0, y0, x1, y1] of polyBoxesOf(f)) {
+        const ix0 = Math.max(x0, vw), ix1 = Math.min(x1, ve);
+        const iy0 = Math.max(y0, vs), iy1 = Math.min(y1, vn);
+        if (ix1 > ix0 && iy1 > iy0) area += (ix1 - ix0) * (iy1 - iy0);
+      }
+      return area;
+    }
+
+    function featuresNear(a, b, pad = 0.2) {
+      const ab = a.properties && a.properties.bbox;
+      const bb = b.properties && b.properties.bbox;
+      if (!ab || !bb) return false;
+      if (ab[2] + pad < bb[0] || ab[0] - pad > bb[2] || ab[3] + pad < bb[1] || ab[1] - pad > bb[3]) return false;
+      const aBoxes = polyBoxesOf(a);
+      const bBoxes = polyBoxesOf(b);
+      for (const [ax0, ay0, ax1, ay1] of aBoxes) {
+        const ew0 = ax0 - pad, es0 = ay0 - pad, ee0 = ax1 + pad, en0 = ay1 + pad;
+        for (const [bx0, by0, bx1, by1] of bBoxes) {
+          if (bx0 < ee0 && bx1 > ew0 && by0 < en0 && by1 > es0) return true;
+        }
+      }
+      return false;
+    }
+
+    function rebuildSeamMasks() {
+      if (!worldFeaturesCache || !worldFeaturesCache.length) {
+        geoData.seams = [];
+        return;
+      }
+      const primaryCC = (geoData.primaryCC || "kr").toLowerCase();
+      const detailedCodes = new Set([primaryCC]);
+      for (const cc of geoData.neighborTopos.keys()) detailedCodes.add(cc);
+      const band = ((2 * 10) / 111.2) * proj.baseScale;
+      const worldPathCache = new Map();
+      const getWorldD = (f) => {
+        const c = f.properties && f.properties.code;
+        if (worldPathCache.has(c)) return worldPathCache.get(c);
+        const d = worldFeatureToSvgPath(f);
+        worldPathCache.set(c, d);
+        return d;
+      };
+      const seams = [];
+      for (const f of worldFeaturesCache) {
+        const cc = f.properties && f.properties.code;
+        if (!cc || !detailedCodes.has(cc)) continue;
+        let maskD = "";
+        for (const other of worldFeaturesCache) {
+          const oc = other.properties && other.properties.code;
+          if (!oc || oc === cc) continue;
+          if (!featuresNear(f, other, 0.2)) continue;
+          maskD += getWorldD(other);
+        }
+        if (!maskD) continue;
+        const fillD = getWorldD(f);
+        if (!fillD) continue;
+        seams.push({ id: `map-demo-seam-${cc}`, fillD, maskD, band });
+      }
+      geoData.seams = seams;
+    }
+
     function rebuildGeoTopos() {
+      const primaryCC = (geoData.primaryCC || "kr").toLowerCase();
       geoData.provTopo = geoData.provinces && geoData.provinces.length ? buildEdges(geoData.provinces) : null;
       geoData.subTopo = geoData.subs && geoData.subs.length ? buildEdges(geoData.subs) : null;
       geoData.foreignTopo = geoData.foreign && geoData.foreign.length ? buildEdges(geoData.foreign) : null;
+      geoData.neighborTopos.clear();
+      for (const [cc, feats] of neighborRawCache.entries()) {
+        if (cc === primaryCC || !feats || !feats.length) continue;
+        geoData.neighborTopos.set(cc, { features: feats, topo: buildEdges(feats) });
+      }
+      rebuildSeamMasks();
     }
 
     // 구간별 경로 좌표 (초기에는 직선, 도로 그래프 로드 후 A* 실제 큰길 경로로 갱신)
@@ -1260,6 +1434,7 @@ window.SiteModules.MapDemo = (function () {
     let lastTs = 0;
     let lockToastTimer = null;
     let roadFetchTimer = null;
+    let neighborFetchTimer = null;
     let myLocWatchId = null;
     let simCameraTarget = null; // { zoom, panX, panY } | null
     let lastSimStepIdx = -1;
@@ -1275,11 +1450,14 @@ window.SiteModules.MapDemo = (function () {
 
     container.innerHTML = `
       <div class="map-demo-layout" id="map-demo-layout" data-layout="vertical" data-vorder="${state.verticalOrder}" data-side="${state.splitSide}">
+        <div class="map-demo-col">
         <section class="cg-map-card" id="map-demo-card" aria-label="이동 경로 지도">
           <div class="cg-map-titlebar" id="map-titlebar" ${state.showTitlebar ? "" : "hidden"}>
             <button type="button" class="cg-map-tb-btn" id="map-tb-prev" title="이전 일정" aria-label="이전 일정">${icon("chevron-left")}</button>
             <div class="cg-map-tb-main" id="map-tb-main"></div>
             <button type="button" class="cg-map-tb-btn" id="map-tb-next" title="다음 일정" aria-label="다음 일정">${icon("chevron-right")}</button>
+            <span class="cg-map-tb-sep" aria-hidden="true"></span>
+            <button type="button" class="cg-map-tb-btn" id="map-btn-play" title="재생" aria-label="재생" aria-pressed="false">${icon("play")}</button>
           </div>
           <div class="cg-map-body" id="map-demo-body">
             <svg class="cg-map-svg${state.locked ? " is-still" : ""}" id="map-demo-svg" viewBox="0 0 ${SVG_W} ${SVG_H}" role="img" aria-label="양산에서 창원실내수영장 이동 경로 지도"></svg>
@@ -1293,8 +1471,6 @@ window.SiteModules.MapDemo = (function () {
               <button type="button" class="cg-map-ctl" id="map-btn-locate" title="내 위치 보기" aria-label="내 위치 보기" aria-pressed="false">${icon("locate")}</button>
               <button type="button" class="cg-map-ctl" id="map-btn-layer" title="위성지도 보기" aria-label="위성지도 보기" aria-pressed="false">${icon("layers")}</button>
               <button type="button" class="cg-map-ctl" id="map-btn-settings" title="지도 설정" aria-label="지도 설정" aria-expanded="false">${icon("gear")}</button>
-              <hr class="cg-map-ctl-sep">
-              <button type="button" class="cg-map-ctl" id="map-btn-play" title="재생" aria-label="재생" aria-pressed="false">${icon("play")}</button>
             </div>
 
             <div class="cg-map-pop" id="map-pop-settings" hidden>
@@ -1329,6 +1505,10 @@ window.SiteModules.MapDemo = (function () {
                 <button type="button" class="cg-map-toast-btn" id="map-unlock-quick">켜기</button>
               </div>
             </div>
+            <div class="cg-map-loading" id="map-demo-loading" role="status" aria-live="polite" aria-busy="true">
+              <div class="cg-map-loading-spinner" aria-hidden="true"></div>
+              <span class="cg-map-loading-text" id="map-demo-loading-text">지도를 불러오는 중...</span>
+            </div>
             <div class="cg-map-corner">
               <div class="cg-map-legend" id="map-demo-legend" ${state.showLegend ? "" : "hidden"}>
                 ${ROUTE_DAYS.map((d) => `
@@ -1342,6 +1522,8 @@ window.SiteModules.MapDemo = (function () {
           </div>
           <button type="button" class="map-corner-resizer" id="map-corner-resizer" title="드래그해 지도 크기 조절 (더블클릭 초기화)" aria-label="지도 크기 조절"></button>
         </section>
+        <div class="cg-map-prefetch" id="map-prefetch-bar" role="status" aria-live="polite" hidden></div>
+        </div>
 
         <aside class="map-notes" aria-label="일정 목록">
           <div class="map-byos-banner" id="map-byos-banner" hidden>
@@ -1377,6 +1559,29 @@ window.SiteModules.MapDemo = (function () {
     const tbMainEl = container.querySelector("#map-tb-main");
     const svg = container.querySelector("#map-demo-svg");
     const apiEl = container.querySelector("#map-demo-api");
+    const loadingEl = container.querySelector("#map-demo-loading");
+    const loadingTextEl = container.querySelector("#map-demo-loading-text");
+    let loadingHideTimer = null;
+    function setMapLoading(active, text) {
+      if (!loadingEl) return;
+      if (loadingHideTimer) {
+        clearTimeout(loadingHideTimer);
+        loadingHideTimer = null;
+      }
+      if (active) {
+        if (loadingTextEl && text) loadingTextEl.textContent = text;
+        loadingEl.hidden = false;
+        loadingEl.setAttribute("aria-busy", "true");
+        loadingEl.classList.remove("is-hidden");
+      } else {
+        loadingEl.setAttribute("aria-busy", "false");
+        loadingEl.classList.add("is-hidden");
+        loadingHideTimer = setTimeout(() => {
+          loadingHideTimer = null;
+          if (loadingEl && loadingEl.classList.contains("is-hidden")) loadingEl.hidden = true;
+        }, 240);
+      }
+    }
     const focusPillEl = container.querySelector("#map-focus-pill");
     const focusLabelEl = container.querySelector("#map-focus-label");
     const focusDetailBtn = container.querySelector("#map-focus-detail");
@@ -2681,18 +2886,50 @@ window.SiteModules.MapDemo = (function () {
       const inv = 1 / (fr.scale || 1);
       const fScale = state.mapFontScale || 1;
 
-      // 1. 이웃 나라(세계지도: plans처럼 축소 시 주변국 경계 표시)
+      // 1. 양측 국경 ±10km 이음새 마스크(.cg-map-seam) + 미수신 이웃 나라(세계지도 자세한 판 .cg-map-foreign) + 동적 로드된 이웃 나라 행정구역(.cg-map-foreign-area/.cg-map-foreign-edge)
+      let seamMarkup = "";
+      if (geoData.seams && geoData.seams.length) {
+        const defs = [];
+        const paths = [];
+        for (const sm of geoData.seams) {
+          defs.push(`<mask id="${sm.id}"><path d="${sm.maskD}" fill="none" stroke="#fff" stroke-width="${sm.band.toFixed(2)}" stroke-linejoin="round"/></mask>`);
+          paths.push(`<path class="cg-map-seam" d="${sm.fillD}" mask="url(#${sm.id})"/>`);
+        }
+        seamMarkup = `<defs>${defs.join("")}</defs>${paths.join("")}`;
+      }
+
       let foreignMarkup = "";
       if (geoData.foreignTopo) {
         const fDraw = drawEdges(geoData.foreignTopo, fr);
         foreignMarkup = fDraw.fills.map((d, i) => {
           if (!d) return "";
           const prop = geoData.foreign[i].properties || {};
-          return `<path class="cg-map-foreign" d="${d}" data-region="${prop.name || ""}"/>`;
+          if (prop.code && geoData.neighborTopos.has(prop.code)) return "";
+          return `<path class="cg-map-foreign" d="${d}" data-region="${prop.name || ""}" data-country="${prop.code || ""}"/>`;
         }).join("");
       }
 
-      // 2. 시도 면 · 공유 경계선 + 시군구 경계선(plans와 동일: 면 따로, 경계선 한 겹)
+      let neighborFillsMarkup = "";
+      let neighborEdgesMarkup = "";
+      if (geoData.neighborTopos.size) {
+        const nFills = [];
+        const nEdges = [];
+        for (const [cc, entry] of geoData.neighborTopos.entries()) {
+          if (cc === geoData.primaryCC || !entry.topo) continue;
+          const nDraw = drawEdges(entry.topo, fr);
+          for (let i = 0; i < nDraw.fills.length; i++) {
+            const d = nDraw.fills[i];
+            if (!d) continue;
+            const prop = entry.features[i].properties || {};
+            nFills.push(`<path class="cg-map-foreign-area" d="${d}" data-country="${cc}" data-region="${prop.name || ""}"/>`);
+          }
+          if (nDraw.edges) nEdges.push(`<path class="cg-map-foreign-edge" data-country="${cc}" d="${nDraw.edges}"/>`);
+        }
+        neighborFillsMarkup = nFills.join("");
+        neighborEdgesMarkup = nEdges.join("");
+      }
+
+      // 2. 주 나라 시도 면 · 공유 경계선 + 시군구 경계선(plans와 동일: 면 따로, 경계선 한 겹, 이웃 나라 위에 그려 국경/해안선 우선)
       let provFills = "";
       let provEdges = "";
       if (geoData.provTopo) {
@@ -2727,13 +2964,17 @@ window.SiteModules.MapDemo = (function () {
         }
       }
 
-      // 3b. 도로 배경 (일정 축척 미만 또는 지하철 실시간/시뮬레이션 시 숨김 · 가시 영역 이동 시 동적 1°×1° 칸 로딩)
+      // 3b. 주변국 행정구역 동적 로딩 (축척 ≥ 36 px/deg · 경도 폭 ≤ 24° · 위도 폭 ≤ 20° 시 화면에 드러난 이웃 나라 adm1 자동 수신)
       const pxPerDeg = (fr.scale || 1) * proj.baseScale;
+      const [visWLng, visNLat] = unproject(fr.x0, fr.y0);
+      const [visELng, visSLat] = unproject(fr.x1, fr.y1);
+      scheduleVisibleNeighbors(visWLng, visSLat, visELng, visNLat, pxPerDeg);
+
+      // 3c. 도로 배경 (일정 축척 미만 또는 지하철 실시간/시뮬레이션 시 숨김 · 가시 영역 이동 시 동적 1°×1° 칸 로딩)
       const showRoadsAtZoom = state.roadLevel > 0 && pxPerDeg >= ROAD_MIN_PX_PER_DEG && !hideRoadsForSubway;
       let roadsMarkup = "";
       if (showRoadsAtZoom) {
-        const [wLng, nLat] = unproject(fr.x0, fr.y0);
-        const [eLng, sLat] = unproject(fr.x1, fr.y1);
+        const wLng = visWLng, nLat = visNLat, eLng = visELng, sLat = visSLat;
         scheduleVisibleRoads(wLng, sLat, eLng, nLat);
         if (state.hasRoads || roadGraph.eu.length > 0) {
           const maxClass = state.roadLevel === 1 ? 1 : 2;
@@ -3186,6 +3427,12 @@ window.SiteModules.MapDemo = (function () {
       if (geoData.foreignTopo && state.zoom <= 0.75) {
         collectAdmin(geoData.foreign, geoData.foreignTopo, 1, "cg-map-label cg-map-label-foreign", 11.5, 3);
       }
+      if (geoData.neighborTopos.size) {
+        for (const [cc, entry] of geoData.neighborTopos.entries()) {
+          if (cc === geoData.primaryCC || !entry.topo) continue;
+          collectAdmin(entry.features, entry.topo, 1.5, "cg-map-label cg-map-label-quiet", 9.8, 2.8);
+        }
+      }
       if (geoData.subTopo && state.zoom >= 1.35 && !hideRoadsForSubway) {
         collectAdmin(geoData.subs, geoData.subTopo, 2, "cg-map-label cg-map-label-sub", 9.5, 2.6);
       }
@@ -3368,7 +3615,8 @@ window.SiteModules.MapDemo = (function () {
 
       svg.setAttribute("viewBox", `${fr.vx.toFixed(1)} ${fr.vy.toFixed(1)} ${fr.vw.toFixed(1)} ${fr.vh.toFixed(1)}`);
       svg.innerHTML = `
-        <g class="cg-map-layer-foreign">${foreignMarkup}</g>
+        <g class="cg-map-layer-seam" aria-hidden="true">${seamMarkup}</g>
+        <g class="cg-map-layer-foreign" aria-hidden="true">${foreignMarkup}${neighborFillsMarkup}${neighborEdgesMarkup}</g>
         <g class="cg-map-layer-areas">${provFills}</g>
         <g class="cg-map-layer-edges">
           ${subEdgesMarkup}
@@ -4199,8 +4447,10 @@ window.SiteModules.MapDemo = (function () {
       if (nextLayer === "satellite") {
         // 전환 직전 행정구역도의 중심 좌표와 화면 축척을 먼저 계산한다
         const view = currentGeoView();
+        setMapLoading(true, "위성지도를 불러오는 중...");
         try {
           const L = await loadLeaflet();
+          if (destroyed) return;
           state.layer = "satellite";
           svg.hidden = true;
           apiEl.hidden = false;
@@ -4216,16 +4466,28 @@ window.SiteModules.MapDemo = (function () {
             }).addTo(leafletMap);
             syncLeafletMarkers(false);
             setLocked(state.locked);
+            let satDone = false;
+            const finishSatLoad = () => {
+              if (satDone) return;
+              satDone = true;
+              setMapLoading(false);
+            };
+            leafletTileLayer.once("load", finishSatLoad);
+            setTimeout(finishSatLoad, 2000);
           } else {
             syncLeafletMarkers(false);
             leafletMap.invalidateSize({ animate: false });
             leafletMap.setView([view.lat, view.lng], view.leafletZoom, { animate: false });
+            setMapLoading(false);
           }
         } catch (err) {
           console.warn("[MapDemo] 위성지도 불러오기 실패:", err);
           const Header = window.SiteModules && window.SiteModules.Header;
           if (Header && Header.toast) Header.toast("위성지도를 불러오지 못했습니다 — 통신 상태를 확인하세요");
           state.layer = "admin";
+          svg.hidden = false;
+          apiEl.hidden = true;
+          setMapLoading(false);
         }
       } else {
         // 위성지도의 현재 중심 좌표와 배율을 행정구역도 SVG에 동일하게 복원한다
@@ -7362,6 +7624,65 @@ window.SiteModules.MapDemo = (function () {
       syncHeaderSettingsUI();
     }
 
+    // 일정 축척(≥ 36 px/deg · 경도 폭 ≤ 24° · 위도 폭 ≤ 20°)에서 화면에 드러나는 이웃 나라의 1단계 행정구역을 동적으로 받는다 (rules/map.md map-neighbor-admin-dynamic)
+    function scheduleVisibleNeighbors(wLng, sLat, eLng, nLat, pxPerDeg) {
+      if (destroyed || state.layer !== "admin" || !worldFeaturesCache || !worldFeaturesCache.length) return;
+      if (typeof navigator !== "undefined" && navigator.connection && navigator.connection.saveData) return;
+      const spanLng = eLng - wLng;
+      const spanLat = nLat - sLat;
+      if (pxPerDeg < NEIGHBOR_MIN_PX_PER_DEG || spanLng > NEIGHBOR_MAX_LNG_DEG || spanLat > NEIGHBOR_MAX_LAT_DEG) return;
+      if (neighborFetchTimer) clearTimeout(neighborFetchTimer);
+      neighborFetchTimer = setTimeout(async () => {
+        if (destroyed || state.layer !== "admin" || !worldFeaturesCache) return;
+        const cat = catalogResolved || await getCatalog().catch(() => null);
+        if (destroyed || !cat || !cat.countries) return;
+        const primaryCC = (geoData.primaryCC || "kr").toLowerCase();
+        const padLng = spanLng * 0.15;
+        const padLat = spanLat * 0.15;
+        const vw = wLng - padLng, vs = sLat - padLat, ve = eLng + padLng, vn = nLat + padLat;
+        const now = Date.now();
+        const cands = [];
+        for (const f of worldFeaturesCache) {
+          const p = f.properties || {};
+          const cc = p.code;
+          const fb = p.bbox;
+          if (!cc || !fb || cc === primaryCC) continue;
+          if (neighborRawCache.has(cc) || neighborInFlight.has(cc)) continue;
+          const failAt = neighborFailed.get(cc);
+          if (failAt && now - failAt < NEIGHBOR_RETRY_MS) continue;
+          const entry = cat.countries[cc] && cat.countries[cc].admin;
+          if (!entry || entry.status !== "ready") continue;
+          const area = featureOverlapArea(f, vw, vs, ve, vn);
+          if (area <= 0) continue;
+          cands.push({ cc, area });
+        }
+        if (!cands.length) return;
+        cands.sort((a, b) => b.area - a.area);
+        const picked = cands.slice(0, NEIGHBOR_MAX_PER_VIEW).map((x) => x.cc);
+        picked.forEach((cc) => neighborInFlight.add(cc));
+        const res = await Promise.allSettled(picked.map((cc) => loadAdminGeo(cc, 1, undefined, { maxDetailGz: NEIGHBOR_MAX_DETAIL_GZ })));
+        let added = 0;
+        res.forEach((r, idx) => {
+          const cc = picked[idx];
+          neighborInFlight.delete(cc);
+          if (r.status === "fulfilled" && r.value && r.value.features && r.value.features.length) {
+            neighborFailed.delete(cc);
+            neighborRawCache.set(cc, r.value.features);
+            if (!destroyed && cc !== geoData.primaryCC) {
+              geoData.neighborTopos.set(cc, { features: r.value.features, topo: buildEdges(r.value.features) });
+              added++;
+            }
+          } else {
+            neighborFailed.set(cc, Date.now());
+          }
+        });
+        if (!destroyed && added > 0) {
+          rebuildSeamMasks();
+          if (state.layer === "admin") renderSvg();
+        }
+      }, 180);
+    }
+
     // 현재 가시 영역(+ 상하좌우 반 화면 여유)의 1°×1° 도로 칸을 동적으로 받는다 (rules/map.md 「필요할 때 받기」)
     function scheduleVisibleRoads(wLng, sLat, eLng, nLat) {
       if (roadFetchTimer) clearTimeout(roadFetchTimer);
@@ -7383,6 +7704,7 @@ window.SiteModules.MapDemo = (function () {
 
     const onOnline = () => {
       roadGraph.failedCells.clear();
+      neighborFailed.clear();
       if (!destroyed && state.layer === "admin") renderSvg();
     };
     window.addEventListener("online", onOnline);
@@ -7404,145 +7726,293 @@ window.SiteModules.MapDemo = (function () {
       resizeObserver.observe(container.querySelector("#map-demo-body"));
     }
 
+    // 지도 아래 다운로드 진행률(Wi-Fi 자동/수동) · 확인 묻기(그 외 연결) 표준 바
+    const prefetchBarEl = container.querySelector("#map-prefetch-bar");
+    let prefetchDismissed = false;
+    let prefetchSpec = { countries: ["kr"], points: ROUTE_STOPS.slice(), global: true };
+    let prefetchLastState = null;
+    const geoDl = { running: false, done: 0, total: 0 };
+    const fmtPrefetchBytes = (n) => (!n || n < 1024 * 1024) ? `${Math.max(1, Math.round((n || 0) / 1024))}KB` : `${(n / (1024 * 1024)).toFixed(1)}MB`;
+
+    function getPrefetchPromptText(reason, gz) {
+      const sizeTxt = fmtPrefetchBytes(gz);
+      if (reason === "metered") return `모바일 데이터 연결 중입니다. 지도 · 교통 자료(약 ${sizeTxt})를 다운받을까요?`;
+      if (reason === "unknown-wifi" || reason === "unknown") return `Wi-Fi 연결을 확인할 수 없습니다. 지도 · 교통 자료(약 ${sizeTxt})를 다운받을까요?`;
+      if (reason === "save-data") return `데이터 절약 모드입니다. 지도 · 교통 자료(약 ${sizeTxt})를 다운받을까요?`;
+      return `지도 · 교통 자료(약 ${sizeTxt})를 다운받을까요?`;
+    }
+
+    function renderPrefetchBar() {
+      if (!prefetchBarEl || destroyed) return;
+      const ts = prefetchLastState;
+      const tRunning = !!(ts && ts.running);
+      const running = tRunning || geoDl.running;
+      if (running) {
+        const done = (tRunning && ts.progress ? ts.progress.done : 0) + (geoDl.running ? geoDl.done : 0);
+        const total = (tRunning && ts.progress ? ts.progress.total : 0) + (geoDl.running ? geoDl.total : 0);
+        const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+        prefetchBarEl.hidden = false;
+        prefetchBarEl.dataset.state = "downloading";
+        prefetchBarEl.innerHTML = `
+          <span class="cg-map-prefetch-meter" aria-hidden="true"><i style="width:${pct}%"></i></span>
+          <span class="cg-map-prefetch-text">지도 · 교통 자료 받는 중 ${done} / ${total || 1} (${pct}%)</span>
+          ${tRunning ? `<span class="cg-map-prefetch-actions"><button type="button" class="cg-map-prefetch-btn" id="map-prefetch-stop">멈추기</button></span>` : ""}
+        `;
+        const stopBtn = prefetchBarEl.querySelector("#map-prefetch-stop");
+        if (stopBtn) {
+          stopBtn.addEventListener("click", () => {
+            const TransitMod = window.SiteModules && window.SiteModules.MapTransit;
+            if (TransitMod && typeof TransitMod.stopTransitDownload === "function") TransitMod.stopTransitDownload();
+          });
+        }
+        return;
+      }
+      if (ts && !ts.auto && ts.offer && ts.pending && ts.pending.files > 0 && !prefetchDismissed) {
+        prefetchBarEl.hidden = false;
+        prefetchBarEl.dataset.state = "prompt";
+        prefetchBarEl.innerHTML = `
+          <span class="cg-map-prefetch-text"></span>
+          <span class="cg-map-prefetch-actions">
+            <button type="button" class="cg-map-prefetch-btn is-primary" id="map-prefetch-accept">받기</button>
+            <button type="button" class="cg-map-prefetch-btn" id="map-prefetch-dismiss">나중에</button>
+          </span>
+        `;
+        const textEl = prefetchBarEl.querySelector(".cg-map-prefetch-text");
+        if (textEl) textEl.textContent = getPrefetchPromptText(ts.reason, ts.pending.gz);
+        const okBtn = prefetchBarEl.querySelector("#map-prefetch-accept");
+        const noBtn = prefetchBarEl.querySelector("#map-prefetch-dismiss");
+        if (okBtn) {
+          okBtn.addEventListener("click", () => {
+            const TransitMod = window.SiteModules && window.SiteModules.MapTransit;
+            if (TransitMod && typeof TransitMod.downloadTransitNow === "function") {
+              TransitMod.downloadTransitNow(prefetchSpec).catch(() => {});
+            }
+          });
+        }
+        if (noBtn) {
+          noBtn.addEventListener("click", () => {
+            prefetchDismissed = true;
+            renderPrefetchBar();
+          });
+        }
+        return;
+      }
+      prefetchBarEl.hidden = true;
+      prefetchBarEl.dataset.state = "";
+      prefetchBarEl.innerHTML = "";
+    }
+
+    async function refreshPrefetchBarState() {
+      const TransitMod = window.SiteModules && window.SiteModules.MapTransit;
+      if (!TransitMod || typeof TransitMod.getTransitPrefetchState !== "function") {
+        renderPrefetchBar();
+        return;
+      }
+      const prefMode = Settings && Settings.get ? Settings.get("mapPrefetch") : "wifi";
+      try {
+        prefetchLastState = await TransitMod.getTransitPrefetchState(Object.assign({}, prefetchSpec, { mode: prefMode }));
+      } catch (_) { /* ignore */ }
+      renderPrefetchBar();
+    }
+
+    const onTransitPrefetchEvent = (ev) => {
+      if (destroyed) return;
+      const d = ev && ev.detail;
+      if (d && (d.type === "start" || d.type === "progress")) {
+        prefetchLastState = Object.assign({}, prefetchLastState || { auto: true, offer: false }, {
+          running: true,
+          progress: { done: d.done || 0, total: d.total || 0 }
+        });
+        renderPrefetchBar();
+      } else {
+        refreshPrefetchBarState();
+      }
+    };
+    window.addEventListener("cg-transit-change", onTransitPrefetchEvent);
+
+    const onConnPrefetchChange = () => {
+      if (destroyed) return;
+      const TransitMod = window.SiteModules && window.SiteModules.MapTransit;
+      const prefMode = Settings && Settings.get ? Settings.get("mapPrefetch") : "wifi";
+      if (TransitMod && typeof TransitMod.prefetchTransit === "function") {
+        prefetchDismissed = false;
+        TransitMod.prefetchTransit(Object.assign({}, prefetchSpec, { mode: prefMode })).catch(() => {});
+      }
+      refreshPrefetchBarState();
+    };
+    const netConn = typeof navigator !== "undefined" ? navigator.connection : null;
+    if (netConn && typeof netConn.addEventListener === "function") {
+      netConn.addEventListener("change", onConnPrefetchChange);
+    }
+    window.addEventListener("online", onConnPrefetchChange);
+    window.addEventListener("offline", refreshPrefetchBarState);
+
     // 비동기로 현재 일정 국가의 실제 행정경계(1단계 + 겹치는 2단계 + 세계지도 이웃 땅)와 1°×1° 큰길 로드
     async function hydrateGeoForPlan(cc, stops) {
       const seq = ++geoLoadSeq;
       const targetCC = (cc || "kr").toLowerCase();
       const targetStops = (stops || ROUTE_STOPS).slice();
+      prefetchSpec = { countries: [targetCC], points: targetStops, global: true };
+      prefetchDismissed = false;
 
-      // 설정 「지도 미리 받기」 정책에 따라 해당 국가 교통 자료(transit-v1) + 도시 정류장도 백그라운드 프리패치
+      // 설정 「지도 미리 받기」 정책에 따라 Wi-Fi면 자동 프리패치(지도 아래 진행률 표시), 그 외엔 다운받을지 묻기 바 표시
       const TransitMod = window.SiteModules && window.SiteModules.MapTransit;
       if (TransitMod && typeof TransitMod.prefetchTransit === "function") {
         const prefMode = Settings && Settings.get ? Settings.get("mapPrefetch") : "wifi";
-        TransitMod.prefetchTransit({ countries: [targetCC], points: targetStops, global: true, mode: prefMode }).catch(() => {});
+        TransitMod.prefetchTransit(Object.assign({}, prefetchSpec, { mode: prefMode })).catch(() => {});
+        refreshPrefetchBarState();
       }
 
-      // 다른 나라로 전환할 때 기존 나라의 잔상을 지우고 캐시된 세계지도를 즉시 투영한다
+      // 다른 나라로 전환할 때 기존 나라의 잔상을 지우고 캐시된 세계지도 자세한 판을 즉시 투영한다
+      const needsOverlay = state.layer === "admin" && (!state.hasRealGeo || targetCC !== lastHydratedCC);
+      if (needsOverlay) setMapLoading(true, "지도를 불러오는 중...");
+      geoData.primaryCC = targetCC;
       if (targetCC !== lastHydratedCC) {
         geoData.provinces = targetCC === "kr" ? FALLBACK_FEATURES : [];
         geoData.subs = [];
-        geoData.foreign = worldFeaturesCache ? worldFeaturesCache.slice() : [];
+        geoData.foreign = worldFeaturesCache
+          ? worldFeaturesCache.filter((f) => (f.properties && f.properties.code) !== targetCC)
+          : [];
         rebuildGeoTopos();
         if (state.layer === "admin") renderSvg();
       }
 
+      let roadGuardTimer = null;
       try {
-        const primaryReq = loadAdminGeo(targetCC, 1).catch(() => null);
-        const jpReq = targetCC === "kr" ? loadAdminGeo("jp", 1).catch(() => null) : Promise.resolve(null);
-        const worldReq = worldFeaturesCache
-          ? Promise.resolve({ features: worldFeaturesCache })
-          : loadWorldLite().catch(() => null);
+        try {
+          const primaryReq = loadAdminGeo(targetCC, 1).catch(() => null);
+          const worldReq = worldFeaturesCache
+            ? Promise.resolve({ features: worldFeaturesCache })
+            : loadWorldDetail().catch(() => null);
 
-        const [primary1, jp1, world] = await Promise.all([primaryReq, jpReq, worldReq]);
-        if (destroyed || seq !== geoLoadSeq) return;
+          const [primary1, world] = await Promise.all([primaryReq, worldReq]);
+          if (destroyed || seq !== geoLoadSeq) return;
 
-        if (world && world.features && !worldFeaturesCache) {
-          worldFeaturesCache = world.features;
-        }
+          if (world && world.features && !worldFeaturesCache) {
+            worldFeaturesCache = world.features;
+          }
 
-        const hasPrimary = !!(primary1 && primary1.features && primary1.features.length);
-        const hasJp = !!(jp1 && jp1.features && jp1.features.length);
-        const loadedCCs = new Set();
-        if (hasPrimary) loadedCCs.add(targetCC);
-        if (hasJp) loadedCCs.add("jp");
+          const hasPrimary = !!(primary1 && primary1.features && primary1.features.length);
+          if (hasPrimary) {
+            geoData.provinces = primary1.features;
+            neighborRawCache.set(targetCC, primary1.features);
+            state.hasRealGeo = true;
+          } else if (targetCC === "kr") {
+            geoData.provinces = FALLBACK_FEATURES;
+          } else {
+            geoData.provinces = [];
+          }
 
-        if (hasPrimary || hasJp) {
-          geoData.provinces = [
-            ...(hasPrimary ? primary1.features : []),
-            ...(hasJp ? jp1.features : [])
-          ];
-          state.hasRealGeo = true;
-        } else if (targetCC === "kr") {
-          geoData.provinces = FALLBACK_FEATURES;
-        } else {
-          geoData.provinces = [];
-        }
+          if (worldFeaturesCache) {
+            geoData.foreign = worldFeaturesCache.filter((f) => {
+              const code = f.properties && f.properties.code;
+              return !hasPrimary || code !== targetCC;
+            });
+          }
 
-        if (worldFeaturesCache) {
-          geoData.foreign = worldFeaturesCache.filter((f) => {
-            const code = f.properties && f.properties.code;
-            return !loadedCCs.has(code);
-          });
-        }
-
-        // 현재 일정 범위와 겹치는 상위 구역(최대 6개)의 2단계(시군구 등) 경계를 자동 로드
-        const b = proj.bounds;
-        const pad = 0.25;
-        let subParentCodes = [];
-        if (hasPrimary) {
-          for (const f of primary1.features) {
-            const p = f.properties || {};
-            const code = p.code;
-            const fb = p.bbox;
-            if (!code || !fb) continue;
-            if (fb[2] >= b.minLng - pad && fb[0] <= b.maxLng + pad && fb[3] >= b.minLat - pad && fb[1] <= b.maxLat + pad) {
-              subParentCodes.push(code);
+          // 현재 일정 범위와 겹치는 상위 구역(최대 6개)의 2단계(시군구 등) 경계를 자동 로드
+          const b = proj.bounds;
+          const pad = 0.25;
+          let subParentCodes = [];
+          if (hasPrimary) {
+            for (const f of primary1.features) {
+              const p = f.properties || {};
+              const code = p.code;
+              const fb = p.bbox;
+              if (!code || !fb) continue;
+              if (fb[2] >= b.minLng - pad && fb[0] <= b.maxLng + pad && fb[3] >= b.minLat - pad && fb[1] <= b.maxLat + pad) {
+                subParentCodes.push(code);
+              }
+            }
+            if (subParentCodes.length > 6) {
+              // 일정 경유지가 직접 포함된 구역을 우선 유지
+              const scored = subParentCodes.map((code) => {
+                const feat = primary1.features.find((f) => f.properties && f.properties.code === code);
+                const fb = feat && feat.properties && feat.properties.bbox;
+                let hits = 0;
+                if (fb) {
+                  for (const s of targetStops) {
+                    if (s.lng >= fb[0] && s.lng <= fb[2] && s.lat >= fb[1] && s.lat <= fb[3]) hits++;
+                  }
+                }
+                return { code, hits };
+              }).sort((a, c) => c.hits - a.hits);
+              subParentCodes = scored.slice(0, 6).map((x) => x.code);
             }
           }
-          if (subParentCodes.length > 6) {
-            // 일정 경유지가 직접 포함된 구역을 우선 유지
-            const scored = subParentCodes.map((code) => {
-              const feat = primary1.features.find((f) => f.properties && f.properties.code === code);
-              const fb = feat && feat.properties && feat.properties.bbox;
-              let hits = 0;
-              if (fb) {
-                for (const s of targetStops) {
-                  if (s.lng >= fb[0] && s.lng <= fb[2] && s.lat >= fb[1] && s.lat <= fb[3]) hits++;
-                }
-              }
-              return { code, hits };
-            }).sort((a, c) => c.hits - a.hits);
-            subParentCodes = scored.slice(0, 6).map((x) => x.code);
+
+          // 1단계 행정경계 먼저 반영
+          geoData.subs = [];
+          lastHydratedCC = targetCC;
+          rebuildGeoTopos();
+          if (state.layer === "admin") renderSvg();
+
+          if (subParentCodes.length) {
+            const subResults = await Promise.all(
+              subParentCodes.map((code) => loadAdminGeo(targetCC, 2, code).catch(() => null))
+            );
+            if (destroyed || seq !== geoLoadSeq) return;
+            const subFeatures = [];
+            for (const sr of subResults) {
+              if (sr && sr.features && sr.features.length) subFeatures.push(...sr.features);
+            }
+            if (subFeatures.length) {
+              geoData.subs = subFeatures;
+              rebuildGeoTopos();
+              if (state.layer === "admin") renderSvg();
+            }
           }
+        } catch (err) {
+          console.warn("[MapDemo] 실제 행정경계를 불러오지 못해 간략 윤곽으로 표시합니다:", err);
         }
 
-        // 1단계 행정경계 먼저 반영
-        geoData.subs = [];
-        lastHydratedCC = targetCC;
-        rebuildGeoTopos();
-        if (state.layer === "admin") renderSvg();
-
-        if (subParentCodes.length) {
-          const subResults = await Promise.all(
-            subParentCodes.map((code) => loadAdminGeo(targetCC, 2, code).catch(() => null))
-          );
-          if (destroyed || seq !== geoLoadSeq) return;
-          const subFeatures = [];
-          for (const sr of subResults) {
-            if (sr && sr.features && sr.features.length) subFeatures.push(...sr.features);
-          }
-          if (subFeatures.length) {
-            geoData.subs = subFeatures;
-            rebuildGeoTopos();
-            if (state.layer === "admin") renderSvg();
-          }
+        // 큰길 타일 로드 및 A* 경로 계산 (초기 도로 로딩이 지연되면 최대 2.5초 후 로딩 덮개를 먼저 걷어냄)
+        if (needsOverlay && seq === geoLoadSeq) {
+          roadGuardTimer = setTimeout(() => {
+            roadGuardTimer = null;
+            if (!destroyed && seq === geoLoadSeq && state.layer === "admin") setMapLoading(false);
+          }, 2500);
         }
-      } catch (err) {
-        console.warn("[MapDemo] 실제 행정경계를 불러오지 못해 간략 윤곽으로 표시합니다:", err);
-      }
-
-      // 큰길 타일 로드 및 A* 경로 계산
-      try {
-        const b = proj.bounds;
-        await loadRoadCells([b.minLng - 0.4, b.minLat - 0.4, b.maxLng + 0.4, b.maxLat + 0.4]);
-        if (destroyed || seq !== geoLoadSeq || !roadGraph.addedCells.size) return;
-        let anyRoad = false;
-        const nextLegs = [];
-        for (let i = 0; i < ROUTE_STOPS.length - 1; i++) {
-          const path = findRoadPathSync(ROUTE_STOPS[i], ROUTE_STOPS[i + 1]);
-          if (path && path.length > 2) {
-            nextLegs.push(makeLeg(path));
-            anyRoad = true;
-          } else {
-            nextLegs.push(makeLeg([ROUTE_STOPS[i], ROUTE_STOPS[i + 1]]));
+        try {
+          const b = proj.bounds;
+          const prefMode = Settings && Settings.get ? Settings.get("mapPrefetch") : "wifi";
+          const isAutoRoad = !prefetchLastState || prefetchLastState.auto !== false || prefMode === "always";
+          await loadRoadCells([b.minLng - 0.4, b.minLat - 0.4, b.maxLng + 0.4, b.maxLat + 0.4], isAutoRoad ? (done, total) => {
+            if (destroyed || seq !== geoLoadSeq) return;
+            geoDl.running = done < total;
+            geoDl.done = done;
+            geoDl.total = total;
+            renderPrefetchBar();
+          } : null);
+          geoDl.running = false;
+          renderPrefetchBar();
+          if (destroyed || seq !== geoLoadSeq || !roadGraph.addedCells.size) return;
+          let anyRoad = false;
+          const nextLegs = [];
+          for (let i = 0; i < ROUTE_STOPS.length - 1; i++) {
+            const path = findRoadPathSync(ROUTE_STOPS[i], ROUTE_STOPS[i + 1]);
+            if (path && path.length > 2) {
+              nextLegs.push(makeLeg(path));
+              anyRoad = true;
+            } else {
+              nextLegs.push(makeLeg([ROUTE_STOPS[i], ROUTE_STOPS[i + 1]]));
+            }
           }
+          routeLegs = nextLegs;
+          state.hasRoads = anyRoad || roadGraph.x.length > 0;
+          if (state.layer === "admin") renderSvg();
+          else drawLeafletRoute();
+        } catch (err) {
+          console.warn("[MapDemo] 큰길 자료를 불러오지 못해 직선 경로로 표시합니다:", err);
         }
-        routeLegs = nextLegs;
-        state.hasRoads = anyRoad || roadGraph.x.length > 0;
-        if (state.layer === "admin") renderSvg();
-        else drawLeafletRoute();
-      } catch (err) {
-        console.warn("[MapDemo] 큰길 자료를 불러오지 못해 직선 경로로 표시합니다:", err);
+      } finally {
+        if (roadGuardTimer) {
+          clearTimeout(roadGuardTimer);
+          roadGuardTimer = null;
+        }
+        if (!destroyed && seq === geoLoadSeq && state.layer === "admin") {
+          setMapLoading(false);
+        }
       }
     }
 
@@ -7633,10 +8103,14 @@ window.SiteModules.MapDemo = (function () {
     if (!restoredOnBoot) {
       hydrateGeoForPlan("kr", ROUTE_STOPS);
     }
+    if (initialLayer === "satellite") {
+      setLayer("satellite");
+    }
 
     if (typeof window.SiteModules.registerPageCleanup === "function") {
       window.SiteModules.registerPageCleanup(() => {
         destroyed = true;
+        if (loadingHideTimer) { clearTimeout(loadingHideTimer); loadingHideTimer = null; }
         closeTransportPopover();
         closeMoveDetailSheet();
         closeShareSheet();
@@ -7644,8 +8118,15 @@ window.SiteModules.MapDemo = (function () {
         setPlaying(false);
         stopMyLocationWatch();
         if (roadFetchTimer) { clearTimeout(roadFetchTimer); roadFetchTimer = null; }
+        if (neighborFetchTimer) { clearTimeout(neighborFetchTimer); neighborFetchTimer = null; }
         window.removeEventListener("keydown", onKeyDown);
         window.removeEventListener("online", onOnline);
+        window.removeEventListener("online", onConnPrefetchChange);
+        window.removeEventListener("offline", refreshPrefetchBarState);
+        window.removeEventListener("cg-transit-change", onTransitPrefetchEvent);
+        if (netConn && typeof netConn.removeEventListener === "function") {
+          netConn.removeEventListener("change", onConnPrefetchChange);
+        }
         window.removeEventListener("resize", onWindowResize);
         if (endScrubHandler) {
           window.removeEventListener("pointerup", endScrubHandler);

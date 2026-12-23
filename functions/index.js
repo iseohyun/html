@@ -91,7 +91,14 @@ exports.notifyContact = onDocumentCreated("contact_messages/{messageId}", async 
 //   Client ID 는 로그인 화면 주소에 드러나는 공개 값이다(사이트 site-config.js 의 clientId 와 같아야 한다).
 //   Client Secret 은 Firebase 비밀값(KAKAO_CLIENT_SECRET · NAVER_CLIENT_SECRET)에만 둔다.
 // ---------------------------------------------------------------------------
-const LOGIN_ORIGINS = ["https://iseohyun.com", "https://swimmers.iseohyun.com", "http://localhost:8137", "http://localhost:3000"];
+const LOGIN_ORIGINS = [
+  "https://iseohyun.com",
+  "https://swimmers.iseohyun.com",
+  "https://dullegil.iseohyun.com",
+  "http://localhost:8137",
+  "http://localhost:3000",
+  "http://localhost:5173",
+];
 const KAKAO_CLIENT_ID = "e10f5dba1343212a115708b84584dad0"; // REST API 키
 const KAKAO_CLIENT_SECRET = defineSecret("KAKAO_CLIENT_SECRET");
 const NAVER_CLIENT_ID = "f1zKks6XzuAlapalQCEi";
@@ -107,27 +114,38 @@ function readLoginRequest(req, res, redirectUris) {
     res.status(405).json({ error: "POST 만 받습니다" });
     return null;
   }
-  const { code, state, redirectUri } = req.body || {};
+  const { code, state, redirectUri, emailOnly } = req.body || {};
   if (typeof code !== "string" || !code || code.length > 512 || !redirectUris.has(redirectUri) ||
       (state !== undefined && (typeof state !== "string" || state.length > 128))) {
     res.status(400).json({ error: "요청이 올바르지 않습니다" });
     return null;
   }
-  return { code, state: state || "", redirectUri };
+  return { code, state: state || "", redirectUri, emailOnly: Boolean(emailOnly) };
 }
 
-/** Firebase 사용자를 만들거나 이름 · 사진을 고친 뒤 커스텀 토큰을 만든다 */
-async function issueToken(uid, nickname, photoUrl, provider, fallbackName) {
-  const fields = { displayName: oneLine(nickname || fallbackName, 80) };
-  const securePhoto = String(photoUrl || "").replace(/^http:\/\//i, "https://");
-  if (securePhoto.startsWith("https://")) fields.photoURL = securePhoto;
+/** Firebase 사용자를 만들거나 이름 · 사진(또는 emailOnly 모드에서는 이메일만)을 반영한 뒤 커스텀 토큰을 만든다 */
+async function issueToken(uid, nickname, photoUrl, provider, fallbackName, opts = {}) {
+  const emailOnly = Boolean(opts.emailOnly);
+  const cleanEmail = typeof opts.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(opts.email.trim())
+    ? opts.email.trim()
+    : "";
+  const fields = emailOnly
+    ? { displayName: oneLine(cleanEmail || fallbackName, 80) }
+    : { displayName: oneLine(nickname || fallbackName, 80) };
+  if (!emailOnly) {
+    const securePhoto = String(photoUrl || "").replace(/^http:\/\//i, "https://");
+    if (securePhoto.startsWith("https://")) fields.photoURL = securePhoto;
+  }
   try {
     await admin.auth().updateUser(uid, fields);
   } catch (err) {
     if (err.code !== "auth/user-not-found") throw err;
     await admin.auth().createUser({ uid, ...fields });
   }
-  return admin.auth().createCustomToken(uid, { provider });
+  return admin.auth().createCustomToken(uid, {
+    provider,
+    ...(cleanEmail ? { email: cleanEmail } : {}),
+  });
 }
 
 exports.kakaoLogin = onRequest({ cors: LOGIN_ORIGINS, secrets: [KAKAO_CLIENT_SECRET] }, async (req, res) => {
@@ -164,10 +182,18 @@ exports.kakaoLogin = onRequest({ cors: LOGIN_ORIGINS, secrets: [KAKAO_CLIENT_SEC
       return;
     }
     const profile = (me.kakao_account && me.kakao_account.profile) || (me.properties ? { nickname: me.properties.nickname } : {});
+    const email = (me.kakao_account && typeof me.kakao_account.email === "string") ? me.kakao_account.email.trim() : "";
 
-    // 3. Firebase 커스텀 토큰
-    const token = await issueToken(`kakao:${me.id}`, profile.nickname, profile.thumbnail_image_url, "kakao", "카카오 사용자");
-    res.json({ token });
+    // 3. Firebase 커스텀 토큰 (emailOnly=true 요청 시 닉네임·사진 미수집, 이메일만 반영)
+    const token = await issueToken(
+      `kakao:${me.id}`,
+      profile.nickname,
+      profile.thumbnail_image_url,
+      "kakao",
+      "카카오 사용자",
+      { emailOnly: input.emailOnly, email },
+    );
+    res.json({ token, ...(email ? { email } : {}) });
   } catch (err) {
     logger.error("카카오 로그인 처리 실패", { err: err.message });
     res.status(500).json({ error: "로그인을 처리하지 못했습니다" });
@@ -209,9 +235,18 @@ exports.naverLogin = onRequest({ cors: LOGIN_ORIGINS, secrets: [NAVER_CLIENT_SEC
       return;
     }
 
-    // 3. Firebase 커스텀 토큰
-    const token = await issueToken(`naver:${profile.id}`, profile.nickname || profile.name, profile.profile_image, "naver", "네이버 사용자");
-    res.json({ token });
+    const email = typeof profile.email === "string" ? profile.email.trim() : "";
+
+    // 3. Firebase 커스텀 토큰 (emailOnly=true 요청 시 닉네임·사진 미수집, 이메일만 반영)
+    const token = await issueToken(
+      `naver:${profile.id}`,
+      profile.nickname || profile.name,
+      profile.profile_image,
+      "naver",
+      "네이버 사용자",
+      { emailOnly: input.emailOnly, email },
+    );
+    res.json({ token, ...(email ? { email } : {}) });
   } catch (err) {
     logger.error("네이버 로그인 처리 실패", { err: err.message });
     res.status(500).json({ error: "로그인을 처리하지 못했습니다" });

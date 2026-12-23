@@ -16,8 +16,9 @@ BYOS에서는 별도의 공유 DB 서버를 두지 않고, **링크 하나에 �
 
 | 접두 | 형식 | 저장소 · 전송 방식 | 실시간 반영 | 권장 용도 |
 | :--- | :--- | :--- | :---: | :--- |
-| `gd` | `#s/gd/{fileId}` | Google Drive API v3 (`alt=media`) | **O (실시간)** | Google 로그인 사용자의 일정 · 문제집 실시간 공유 |
+| `gd` | `#s/gd/{fileId}` | Google Drive API v3 (`alt=media`) | **O (실시간)** | Google 로그인 사용자의 일정 · 문제집 · 트랙 실시간 공유 |
 | `od` | `#s/od/{shareToken}` | OneDrive Graph `/shares/` API | **O (실시간)** | Microsoft 로그인 사용자의 실시간 공유 |
+| `gh` | `#s/gh/{gistId}` *(또는 `#s/gh/{owner}/{repo}/{branch}/{path}`)* | GitHub Gist API (`api.github.com/gists/{id}`) · Raw Repo (`raw.githubusercontent.com`) | **O (실시간)** | GitHub 로그인 사용자의 Secret Gist · 저장소 실시간 공유 (CORS 완전 허용 · API 키 불필요) |
 | `url` | `#s/url/{encodeURIComponent(httpsUrl)}` | 임의의 공개 HTTPS JSON (GitHub Pages · 정적 서버) | **O (실시간)** | 공개 템플릿 · 공식 문제집 · `iseohyun.com` 지도 예시 |
 | `z` | `#s/z/{deflateRawBase64Url}` | URL 자체에 JSON 압축 내장 (서버 · 클라우드 0) | X (스냅샷) | 비로그인 · 타 플랫폼 간 즉시 1회성 전달 · QR코드 |
 | `q` | `#s/q/{uuid}` | QuizQuiz 서버 기본 정보(`quiz_decks/{uuid}`) 경유 BYOS/스냅샷 조회 | **O (실시간)** | 클라우드 미연동 작성자 포함, UUID 기반 문제집 추적 · 지속 업데이트 공유 |
@@ -67,9 +68,26 @@ Authorization: Bearer {VIEWER_OAUTH_ACCESS_TOKEN}
 - `APP_PUBLIC_API_KEY`는 Google Cloud Console에서 **HTTP 리퍼러(앱 도메인) 제한**과 **Google Drive API 전용 제한**을 반드시 겁니다.
 - `drive.google.com/uc?export=download` URL은 CORS가 차단되므로 브라우저 `fetch()`에서 쓰지 않습니다.
 
+## GitHub Gist · 저장소 CORS 조회 규격
+
+GitHub Gist와 공개 저장소는 별도 API 키 없이 브라우저에서 CORS 직접 조회가 가능합니다.
+
+```text
+# 1) Secret / Public Gist — 상대방 비로그인 · API 키 불필요 (#s/gh/{gistId})
+GET https://api.github.com/gists/{gistId}
+Accept: application/vnd.github+json
+# 응답 files 중 대상 .json 파일의 content 사용 (truncated=true이면 raw_url 재조회)
+
+# 2) 공개 저장소 파일 (#s/gh/{owner}/{repo}/{branch}/{path})
+GET https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{path}
+# 비공개 저장소일 경우 로그인 사용자의 GitHub OAuth 토큰으로 Contents API 조회
+```
+
+- Secret Gist는 검색 목록에 노출되지 않으면서 링크(Gist ID)를 아는 사람만 읽을 수 있고, 수정 시 즉시 최신 판이 반영됩니다.
+
 ## 받은 사람의 화면과 업링크 다운로드 · 관리 흐름
 
-1. **링크(`#s/gd/` · `#s/od/` · `#s/url/`)로 받은 경우**:
+1. **링크(`#s/gd/` · `#s/od/` · `#s/gh/` · `#s/url/`)로 받은 경우**:
    - 받는 쪽에서도 링크로 접속된 JSON을 **자동으로 본인 저장소(로컬 `IndexedDB` 또는 연결된 클라우드)에 다운로드해 관리**합니다.
    - 일반 파일 복사와 다른 핵심은 **`meta.importedFrom.ref`(업링크 주소)**와 원본 작성자 **`meta.owner`(`{ name, email }`)**를 기억한다는 점입니다.
    - 접속 시 또는 공유 서랍 타이틀의 **새로고침 아이콘(`i-refresh-cw`)**을 눌렀을 때 업링크 주소에서 최신 JSON을 다시 받아 변경 내용을 반영합니다.
