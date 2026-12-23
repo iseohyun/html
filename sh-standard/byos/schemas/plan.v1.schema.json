@@ -152,6 +152,7 @@
         "country": { "type": "string", "description": "선택(Auto-Hydration)" },
         "stayId": { "type": "string", "description": "연결된 stays[].id (누르면 숙소 하단 서랍 표시)" },
         "meal": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "category": { "type": "string", "maxLength": 64, "description": "일정 카테고리 id 또는 이름(기본: 관광 · 식사 · 업무 · 활동)" },
         "branch": { "type": "string", "enum": ["L", "R"], "description": "2인 일정 분리 구간의 갈래" },
         "memo": { "type": "string", "maxLength": 1000 },
         "move": { "$ref": "#/$defs/move" },
@@ -197,6 +198,20 @@
                 "type": "object",
                 "additionalProperties": true
               }
+            },
+            "additionalProperties": false
+          }
+        },
+        "links": {
+          "type": "array",
+          "description": "관련 URL · 포스터 이미지 목록(여러 개 등록 가능)",
+          "items": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+              "url": { "type": "string", "minLength": 1, "maxLength": 1000 },
+              "label": { "type": "string", "maxLength": 120 },
+              "poster": { "type": "boolean" }
             },
             "additionalProperties": false
           }
