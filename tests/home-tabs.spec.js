@@ -12,7 +12,8 @@ test.describe('헤더 탭과 홈의 리스트 보기', () => {
     await expect(page.locator('#header-title')).toHaveText('iseohyun.com');
     await expect(page.locator('#header-menu-btn')).toBeHidden();
     await expect(page.locator('#header-share-btn')).toBeHidden();
-    await expect(tabs).toHaveCount(0);
+    await expect(tabs).toHaveText(['프로젝트', '서브사이트 지도']);
+    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('#header-filter-btn')).toBeHidden();
 
     // 레일의 달력 아이콘으로 이동하면 제목은 「일정」, 본문 타이틀은 없고, 기본은 잔디(1년 보기), 헤더 탭은 잔디 · 달력 · 리스트

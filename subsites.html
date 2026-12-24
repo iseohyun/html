@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서브사이트 지도</title>
+  <link rel="stylesheet" href="/style.css?v=20261224v8">
+  <script src="/modules/script.js?v=20261224v8" defer></script>
+</head>
+
+<body>
+  <article>
+    <style>
+      /* 공통 document.js 타이틀바 숨김 (홈 프로젝트 탭과 동일) */
+      body:has(#subsites-page-wrapper) #title-container {
+        display: none !important;
+      }
+
+      #subsites-page-wrapper {
+        font-family: var(--font-main, 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif);
+        color: var(--fg);
+        padding: 14px 4px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-sizing: border-box;
+      }
+
+      #subsites-page-wrapper *,
+      #subsites-page-wrapper *::before,
+      #subsites-page-wrapper *::after {
+        box-sizing: border-box;
+      }
+
+      #subsites-page-wrapper h1::before,
+      #subsites-page-wrapper h2::before,
+      #subsites-page-wrapper h3::before,
+      #subsites-page-wrapper p::before {
+        content: none !important;
+        display: none !important;
+      }
+
+      #subsites-page-wrapper a {
+        text-decoration: none;
+      }
+
+      /* 상단 요약 · 검색 · 줌 컨트롤 카드 (펼치기 시 A-Z 전체 주소 리스트) */
+      .sm-toolbar-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .sm-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+      }
+
+      .sm-summary-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+        background: transparent;
+        border: none;
+        padding: 4px 6px;
+        margin: -4px -6px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: inherit;
+        text-align: left;
+        transition: background-color 0.18s ease;
+      }
+
+      .sm-summary-toggle:hover {
+        background: var(--active);
+      }
+
+      .sm-summary-toggle strong {
+        color: var(--fg);
+        font-weight: 800;
+      }
+
+      .sm-chevron {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1;
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.18s ease, color 0.18s ease;
+      }
+
+      .sm-toolbar-card.is-expanded .sm-chevron {
+        transform: rotate(180deg);
+        color: var(--fg);
+      }
+
+      /* 부드러운 아코디언 펼침/접힘 애니메이션 */
+      .sm-address-drawer {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease;
+      }
+
+      .sm-toolbar-card.is-expanded .sm-address-drawer {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+
+      .sm-address-drawer-inner {
+        overflow: hidden;
+        min-height: 0;
+      }
+
+      .sm-address-list-wrap {
+        padding: 12px 14px 14px;
+        border-top: 1px solid var(--line);
+        background: var(--bg);
+      }
+
+      /* 둥근 모서리 표 컨테이너 */
+      .sm-address-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      }
+
+      #subsites-page-wrapper table.sm-address-table {
+        width: 100%;
+        margin: 0;
+        border: none;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-family: var(--font-main);
+        font-size: 13px;
+        counter-increment: none;
+        background: var(--surface);
+      }
+
+      #subsites-page-wrapper table.sm-address-table thead th {
+        padding: 9px 14px;
+        text-align: left;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--muted);
+        background: var(--bg);
+        border: none;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+
+      #subsites-page-wrapper table.sm-address-table tbody td {
+        padding: 9px 14px;
+        text-align: left;
+        vertical-align: middle;
+        border: none;
+        border-bottom: 1px solid var(--line);
+        color: var(--fg);
+      }
+
+      #subsites-page-wrapper table.sm-address-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      #subsites-page-wrapper table.sm-address-table tbody tr {
+        transition: background-color 0.16s ease;
+      }
+
+      #subsites-page-wrapper table.sm-address-table tbody tr:hover {
+        background: var(--active);
+      }
+
+      .sm-addr-link {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0;
+        font-family: var(--font-monospace);
+        font-size: 12.6px;
+        color: var(--muted) !important;
+        transition: opacity 0.15s ease;
+      }
+
+      .sm-addr-link:hover {
+        text-decoration: underline !important;
+        text-underline-offset: 3px;
+      }
+
+      .sm-addr-sub {
+        font-weight: 800;
+        color: #2563eb;
+      }
+
+      .sm-addr-domain {
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .sm-addr-app {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 600;
+        color: var(--fg);
+        white-space: nowrap;
+      }
+
+      .sm-address-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .sm-addr-cat-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sm-address-drawer,
+        .sm-chevron,
+        #subsites-page-wrapper table.sm-address-table tbody tr {
+          transition: none;
+        }
+      }
+
+      .sm-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--fg);
+        font-family: var(--font-monospace);
+      }
+
+      .sm-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .sm-search {
+        height: 30px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--fg);
+        font-size: 12px;
+        font-family: inherit;
+        width: 190px;
+        outline: none;
+      }
+
+      .sm-search:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+      }
+
+      .sm-btn {
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--fg);
+        font-size: 12px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .sm-btn:hover {
+        border-color: var(--muted);
+        background: var(--active);
+      }
+
+      /* SVG 다이어그램 캔버스 카드 */
+      .sm-canvas-card {
+        position: relative;
+        width: 100%;
+        height: clamp(520px, 68vh, 820px);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        user-select: none;
+        touch-action: none;
+      }
+
+      .sm-canvas-bg {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(var(--line) 1px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.55;
+        pointer-events: none;
+      }
+
+      #subsites-map-svg {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: grab;
+      }
+
+      #subsites-map-svg.is-panning {
+        cursor: grabbing;
+      }
+
+      .sm-edge {
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        opacity: 0.55;
+        transition: opacity 0.18s ease, stroke-width 0.18s ease;
+      }
+
+      .sm-edge.is-highlight {
+        opacity: 1;
+        stroke-width: 3;
+      }
+
+      .sm-edge.is-dim {
+        opacity: 0.12;
+      }
+
+      .sm-node {
+        cursor: pointer;
+        transition: opacity 0.18s ease;
+      }
+
+      .sm-node.is-dim {
+        opacity: 0.22;
+      }
+
+      .sm-node-box {
+        fill: var(--surface);
+        stroke: var(--line);
+        stroke-width: 1.5;
+        transition: stroke 0.15s ease, stroke-width 0.15s ease, filter 0.15s ease;
+      }
+
+      .sm-node:hover .sm-node-box,
+      .sm-node.is-selected .sm-node-box {
+        stroke-width: 2.5;
+        filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+      }
+
+      .sm-root-box {
+        fill: var(--fg);
+        stroke: var(--fg);
+      }
+
+      .sm-root-title {
+        fill: var(--bg);
+        font-size: 16px;
+        font-weight: 800;
+        font-family: var(--font-monospace);
+      }
+
+      .sm-root-sub {
+        fill: var(--bg);
+        opacity: 0.78;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .sm-cat-title {
+        fill: var(--fg);
+        font-size: 13.5px;
+        font-weight: 800;
+      }
+
+      .sm-cat-count {
+        fill: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        font-family: var(--font-monospace);
+      }
+
+      .sm-site-title {
+        fill: var(--fg);
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+
+      .sm-site-host {
+        fill: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        font-family: var(--font-monospace);
+      }
+
+      .sm-hint {
+        position: absolute;
+        left: 12px;
+        bottom: 10px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        font-size: 11px;
+        color: var(--muted);
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      /* 선택된 서브사이트 상세 패널 */
+      .sm-detail-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .sm-detail-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .sm-detail-title-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        flex-wrap: wrap;
+      }
+
+      .sm-detail-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        object-fit: contain;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 4px;
+        flex-shrink: 0;
+      }
+
+      .sm-detail-name {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--fg);
+        margin: 0;
+      }
+
+      .sm-detail-cat {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        color: #ffffff;
+      }
+
+      .sm-detail-dns {
+        font-family: var(--font-monospace);
+        font-size: 12px;
+        color: var(--muted);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 3px 9px;
+        border-radius: 6px;
+        word-break: break-all;
+      }
+
+      .sm-detail-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .sm-action-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+
+      .sm-action-link:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
+
+      .sm-action-link.is-primary {
+        background: #2563eb;
+        color: #ffffff !important;
+      }
+
+      .sm-action-link.is-secondary {
+        background: var(--bg);
+        color: var(--fg) !important;
+        border: 1px solid var(--line);
+      }
+
+      .sm-detail-desc {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .sm-detail-empty {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      @media screen and (max-width: 640px) {
+        .sm-canvas-card {
+          height: clamp(440px, 60vh, 620px);
+        }
+        .sm-search {
+          width: 140px;
+        }
+        .sm-hint {
+          display: none;
+        }
+      }
+    </style>
+
+    <div id="subsites-page-wrapper">
+      <div class="sm-toolbar-card" id="sm-toolbar-card">
+        <div class="sm-toolbar">
+          <button type="button" class="sm-summary-toggle" id="sm-list-toggle" aria-expanded="false" aria-controls="sm-address-drawer" title="클릭하여 서브사이트 전체 주소(A-Z) 펼치기/접기">
+            <span class="sm-chevron" aria-hidden="true">▾</span>
+            <strong>CNAME 서브사이트 지도</strong>
+            <span class="sm-badge" id="sm-count-badge">*.iseohyun.com</span>
+            <span id="sm-filter-status"></span>
+          </button>
+          <div class="sm-controls">
+            <input type="search" id="sm-search-input" class="sm-search" placeholder="도메인 · 앱 이름 검색..." autocomplete="off" aria-label="서브사이트 검색">
+            <button type="button" class="sm-btn" id="sm-zoom-in" title="확대">+</button>
+            <button type="button" class="sm-btn" id="sm-zoom-out" title="축소">−</button>
+            <button type="button" class="sm-btn" id="sm-zoom-reset" title="전체 맞춤">맞춤</button>
+          </div>
+        </div>
+        <div class="sm-address-drawer" id="sm-address-drawer" aria-hidden="true">
+          <div class="sm-address-drawer-inner">
+            <div class="sm-address-list-wrap">
+              <div class="sm-address-table-wrap">
+                <table class="sm-address-table" id="sm-address-table" aria-label="CNAME 서브사이트 주소 표">
+                  <thead>
+                    <tr>
+                      <th>주소 (A–Z)</th>
+                      <th>앱</th>
+                      <th>묶음</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sm-address-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sm-canvas-card" id="sm-canvas-card">
+        <div class="sm-canvas-bg" aria-hidden="true"></div>
+        <svg id="subsites-map-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iseohyun.com CNAME 서브사이트 연결 지도"></svg>
+        <div class="sm-hint">클릭: 상세 보기 · 더블클릭: 사이트 열기 · 드래그/휠: 이동 및 확대</div>
+      </div>
+
+      <div class="sm-detail-card" id="sm-detail-card" aria-live="polite">
+        <p class="sm-detail-empty">지도에서 서브사이트 노드를 클릭하면 CNAME 정보와 바로가기 링크가 표시됩니다.</p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        const svgEl = document.getElementById('subsites-map-svg');
+        const toolbarCard = document.getElementById('sm-toolbar-card');
+        const listToggleBtn = document.getElementById('sm-list-toggle');
+        const addressDrawer = document.getElementById('sm-address-drawer');
+        const addressListEl = document.getElementById('sm-address-list');
+        const countBadge = document.getElementById('sm-count-badge');
+        const filterStatus = document.getElementById('sm-filter-status');
+        const searchInput = document.getElementById('sm-search-input');
+        const detailCard = document.getElementById('sm-detail-card');
+        if (!svgEl || !detailCard) return;
+
+        // 카테고리별 고유 색상 팔레트
+        const CATEGORY_COLORS = {
+          '정보': '#2563eb',
+          '퀴즈퀴즈': '#7c3aed',
+          '모듈': '#0d9488',
+          '수영': '#0284c7',
+          '취미': '#ea580c',
+          '편의 기능': '#16a34a',
+          '홍보': '#db2777',
+          '기타': '#64748b'
+        };
+
+        // promo.json 외 DNS에 CNAME이 등록된 추가 서브사이트
+        const EXTRA_CNAME_SITES = [
+          {
+            category: '기타',
+            title: 'AtlasDesk',
+            label: 'AtlasDesk',
+            host: 'atlasdesk.iseohyun.com',
+            url: 'https://atlasdesk.iseohyun.com/',
+            github: 'https://github.com/iseohyun/AtlasDesk',
+            cnameTarget: 'iseohyun.github.io',
+            icon: '/source/icon_seohyun.svg',
+            description: 'AtlasDesk 문서 및 웹 페이지 (CNAME: atlasdesk.iseohyun.com → iseohyun.github.io)'
+          }
+        ];
+
+        let allCategories = [];
+        let selectedHost = null;
+        let selectedCategory = null;
+        let searchQuery = '';
+        let viewBox = { x: 0, y: 0, w: 1120, h: 760 };
+        let defaultViewBox = { x: 0, y: 0, w: 1120, h: 760 };
+
+        function canSeeDev() {
+          const Auth = window.SiteModules && window.SiteModules.Auth;
+          return !!(Auth && typeof Auth.isSignedIn === 'function' && Auth.isSignedIn());
+        }
+
+        function isVisible(item) {
+          return !item || item.status !== '개발중' || canSeeDev();
+        }
+
+        function normalizeAssetPath(p) {
+          if (!p) return '/source/icon_seohyun.svg';
+          if (p.startsWith('http://') || p.startsWith('https://') || p.startsWith('/')) return p;
+          return '/' + p;
+        }
+
+        function extractSubsiteHost(url) {
+          if (typeof url !== 'string') return '';
+          try {
+            const h = new URL(url).hostname.toLowerCase();
+            if (h.endsWith('.iseohyun.com') && h !== 'www.iseohyun.com') return h;
+          } catch (e) { /* ignore */ }
+          return '';
+        }
+
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function buildSiteData(promoData) {
+          const catMap = new Map();
+          const seenHosts = new Set();
+
+          function addSite(catName, site) {
+            if (!site.host || seenHosts.has(site.host)) return;
+            seenHosts.add(site.host);
+            if (!catMap.has(catName)) catMap.set(catName, []);
+            catMap.get(catName).push(site);
+          }
+
+          function visitItem(catName, item) {
+            if (!isVisible(item)) return;
+            if (Array.isArray(item.items)) {
+              const nextCat = item.title || catName;
+              item.items.forEach(function (child) { visitItem(nextCat, child); });
+              return;
+            }
+            const links = Array.isArray(item.links) ? item.links.filter(isVisible) : [];
+            const webLink = links.find(function (l) { return !!extractSubsiteHost(l.url); });
+            if (!webLink) return;
+            const ghLink = links.find(function (l) { return typeof l.url === 'string' && /github\.com/i.test(l.url); });
+            const host = extractSubsiteHost(webLink.url);
+            const rawDesc = Array.isArray(item.description) ? item.description.join(' ') : (item.description || '');
+            addSite(catName || '기타', {
+              category: catName || '기타',
+              title: item.title || item.label || host,
+              label: item.label || item.title || host,
+              host: host,
+              url: webLink.url,
+              github: ghLink ? ghLink.url : '',
+              cnameTarget: 'iseohyun.github.io',
+              icon: normalizeAssetPath(item.icon || item.아이콘),
+              description: rawDesc,
+              status: item.status || ''
+            });
+          }
+
+          const sections = (promoData && Array.isArray(promoData.sections)) ? promoData.sections : [];
+          sections.forEach(function (sec) {
+            const secItems = Array.isArray(sec.items) ? sec.items : [];
+            secItems.forEach(function (it) { visitItem(sec.title || '기타', it); });
+          });
+
+          EXTRA_CNAME_SITES.forEach(function (extra) {
+            if (isVisible(extra)) addSite(extra.category, extra);
+          });
+
+          return Array.from(catMap.entries()).map(function ([name, sites]) {
+            return {
+              name: name,
+              color: CATEGORY_COLORS[name] || CATEGORY_COLORS['기타'],
+              sites: sites
+            };
+          });
+        }
+
+        function svgElCreate(tag, attrs) {
+          const el = document.createElementNS(SVG_NS, tag);
+          if (attrs) {
+            Object.keys(attrs).forEach(function (k) { el.setAttribute(k, String(attrs[k])); });
+          }
+          return el;
+        }
+
+        function applyViewBox() {
+          svgEl.setAttribute('viewBox', `${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`);
+        }
+
+        function matchesSite(site) {
+          if (!searchQuery) return true;
+          const q = searchQuery;
+          return site.host.toLowerCase().includes(q)
+            || site.title.toLowerCase().includes(q)
+            || site.label.toLowerCase().includes(q)
+            || site.category.toLowerCase().includes(q)
+            || (site.description && site.description.toLowerCase().includes(q));
+        }
+
+        function renderDetail(site) {
+          if (!site) {
+            detailCard.innerHTML = '<p class="sm-detail-empty">지도에서 서브사이트 노드를 클릭하면 CNAME 정보와 바로가기 링크가 표시됩니다.</p>';
+            return;
+          }
+          const color = CATEGORY_COLORS[site.category] || CATEGORY_COLORS['기타'];
+          detailCard.innerHTML = `
+            <div class="sm-detail-head">
+              <div class="sm-detail-title-group">
+                <img class="sm-detail-icon" src="${escapeHtml(site.icon)}" alt="" onerror="this.style.display='none'">
+                <h2 class="sm-detail-name">${escapeHtml(site.title)}</h2>
+                <span class="sm-detail-cat" style="background:${escapeHtml(color)};">${escapeHtml(site.category)}</span>
+                <span class="sm-detail-dns">${escapeHtml(site.host)} → ${escapeHtml(site.cnameTarget)}</span>
+              </div>
+              <div class="sm-detail-actions">
+                <a class="sm-action-link is-primary" href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a>
+                ${site.github ? `<a class="sm-action-link is-secondary" href="${escapeHtml(site.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ''}
+              </div>
+            </div>
+            ${site.description ? `<p class="sm-detail-desc">${escapeHtml(site.description)}</p>` : ''}
+          `;
+        }
+
+        function splitDisplayAddress(url, host) {
+          const raw = String(url || '');
+          const schemeMatch = /^(https?:\/\/)/i.exec(raw);
+          const prefix = schemeMatch ? schemeMatch[1].toLowerCase() : 'https://';
+          const body = raw.replace(/^https?:\/\//i, '');
+          const suffixIdx = body.toLowerCase().indexOf('.iseohyun.com');
+          if (suffixIdx > 0) {
+            return {
+              full: prefix + body,
+              prefix: prefix,
+              sub: body.slice(0, suffixIdx),
+              rest: body.slice(suffixIdx)
+            };
+          }
+          const h = String(host || body);
+          const dotIdx = h.indexOf('.');
+          return {
+            full: prefix + (body || h),
+            prefix: prefix,
+            sub: dotIdx > 0 ? h.slice(0, dotIdx) : h,
+            rest: dotIdx > 0 ? h.slice(dotIdx) : ''
+          };
+        }
+
+        function renderAddressList() {
+          if (!addressListEl) return;
+          const flatSites = [];
+          allCategories.forEach(function (cat) {
+            cat.sites.forEach(function (site) {
+              if (matchesSite(site)) {
+                flatSites.push({
+                  site: site,
+                  color: cat.color,
+                  addr: splitDisplayAddress(site.url, site.host)
+                });
+              }
+            });
+          });
+          // 표시 주소(sub-site.iseohyun.com...) 기준 A-Z 정렬
+          flatSites.sort(function (a, b) {
+            return a.addr.full.localeCompare(b.addr.full, 'en', { sensitivity: 'base' });
+          });
+
+          if (flatSites.length === 0) {
+            addressListEl.innerHTML = '<tr><td colspan="3" class="sm-detail-empty">일치하는 서브사이트가 없습니다.</td></tr>';
+            return;
+          }
+
+          addressListEl.innerHTML = flatSites.map(function (entry) {
+            const s = entry.site;
+            const dotColor = s.status === '개발중' ? '#d32f2f' : entry.color;
+            return `
+              <tr>
+                <td>
+                  <a class="sm-addr-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.title)} 열기">
+                    <span class="sm-addr-domain">${escapeHtml(entry.addr.prefix)}</span><span class="sm-addr-sub" style="color:${escapeHtml(entry.color)};">${escapeHtml(entry.addr.sub)}</span><span class="sm-addr-domain">${escapeHtml(entry.addr.rest)}</span>
+                  </a>
+                </td>
+                <td>
+                  <span class="sm-addr-app">
+                    <span class="sm-address-dot" style="background:${escapeHtml(dotColor)};" aria-hidden="true"></span>
+                    <span>${escapeHtml(s.label)}</span>
+                  </span>
+                </td>
+                <td><span class="sm-addr-cat-pill">${escapeHtml(s.category)}</span></td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        function renderDiagram(resetCamera) {
+          svgEl.replaceChildren();
+          renderAddressList();
+
+          const totalSites = allCategories.reduce(function (sum, c) { return sum + c.sites.length; }, 0);
+          if (countBadge) countBadge.textContent = `*.iseohyun.com (${totalSites}개)`;
+
+          const matchedCount = searchQuery
+            ? allCategories.reduce(function (sum, c) { return sum + c.sites.filter(matchesSite).length; }, 0)
+            : totalSites;
+          if (filterStatus) {
+            if (searchQuery) filterStatus.textContent = `검색 결과 ${matchedCount} / ${totalSites}`;
+            else if (selectedCategory) filterStatus.textContent = `선택 묶음: ${selectedCategory} (다시 누르면 해제)`;
+            else filterStatus.textContent = `${allCategories.length}개 묶음 · CNAME → iseohyun.github.io`;
+          }
+
+          // 레이아웃 상수
+          const ROOT_X = 40;
+          const ROOT_W = 196;
+          const ROOT_H = 66;
+          const CAT_X = 330;
+          const CAT_W = 156;
+          const CAT_H = 44;
+          const SITE_X = 590;
+          const SITE_W = 340;
+          const SITE_H = 46;
+          const SITE_GAP = 10;
+          const CAT_GAP = 26;
+          const PAD_Y = 34;
+
+          let curY = PAD_Y;
+          const layout = [];
+
+          allCategories.forEach(function (cat) {
+            const startY = curY;
+            const siteNodes = cat.sites.map(function (site) {
+              const node = { site: site, x: SITE_X, y: curY, w: SITE_W, h: SITE_H, cy: curY + SITE_H / 2 };
+              curY += SITE_H + SITE_GAP;
+              return node;
+            });
+            const endY = curY - SITE_GAP;
+            const catCy = (startY + endY) / 2;
+            layout.push({
+              cat: cat,
+              x: CAT_X,
+              y: catCy - CAT_H / 2,
+              w: CAT_W,
+              h: CAT_H,
+              cy: catCy,
+              sites: siteNodes
+            });
+            curY += CAT_GAP;
+          });
+
+          const totalH = Math.max(460, curY - CAT_GAP + PAD_Y);
+          const totalW = SITE_X + SITE_W + 50;
+          const rootCy = totalH / 2;
+          const rootY = rootCy - ROOT_H / 2;
+
+          defaultViewBox = { x: 0, y: 0, w: totalW, h: totalH };
+          if (resetCamera) {
+            viewBox = { x: 0, y: 0, w: totalW, h: totalH };
+          }
+          applyViewBox();
+
+          const edgeLayer = svgElCreate('g', { class: 'sm-edges' });
+          const nodeLayer = svgElCreate('g', { class: 'sm-nodes' });
+          svgEl.appendChild(edgeLayer);
+          svgEl.appendChild(nodeLayer);
+
+          function isSiteHighlighted(site) {
+            if (selectedHost) return site.host === selectedHost;
+            if (selectedCategory) return site.category === selectedCategory;
+            if (searchQuery) return matchesSite(site);
+            return false;
+          }
+
+          function isSiteDimmed(site) {
+            if (selectedHost) return site.host !== selectedHost;
+            if (selectedCategory) return site.category !== selectedCategory;
+            if (searchQuery) return !matchesSite(site);
+            return false;
+          }
+
+          // 1. 연결선 먼저 그리기
+          layout.forEach(function (catNode) {
+            const catHasActive = catNode.sites.some(function (sn) { return isSiteHighlighted(sn.site); });
+            const catAllDim = catNode.sites.every(function (sn) { return isSiteDimmed(sn.site); });
+
+            // 루트 -> 카테고리 베지어
+            const x1 = ROOT_X + ROOT_W;
+            const y1 = rootCy;
+            const x2 = catNode.x;
+            const y2 = catNode.cy;
+            const mx = (x1 + x2) / 2;
+            const rootEdge = svgElCreate('path', {
+              class: 'sm-edge' + (catHasActive ? ' is-highlight' : '') + (catAllDim ? ' is-dim' : ''),
+              d: `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`,
+              stroke: catNode.cat.color
+            });
+            edgeLayer.appendChild(rootEdge);
+
+            // 카테고리 -> 각 서브사이트 베지어
+            catNode.sites.forEach(function (sn) {
+              const sx1 = catNode.x + catNode.w;
+              const sy1 = catNode.cy;
+              const sx2 = sn.x;
+              const sy2 = sn.cy;
+              const smx = (sx1 + sx2) / 2;
+              const hi = isSiteHighlighted(sn.site);
+              const dim = isSiteDimmed(sn.site);
+              const siteEdge = svgElCreate('path', {
+                class: 'sm-edge' + (hi ? ' is-highlight' : '') + (dim ? ' is-dim' : ''),
+                d: `M ${sx1} ${sy1} C ${smx} ${sy1}, ${smx} ${sy2}, ${sx2} ${sy2}`,
+                stroke: catNode.cat.color
+              });
+              edgeLayer.appendChild(siteEdge);
+            });
+          });
+
+          // 2. 루트 노드 (iseohyun.com)
+          const rootGroup = svgElCreate('g', { class: 'sm-node sm-root-node', 'data-node': 'root' });
+          rootGroup.appendChild(svgElCreate('rect', {
+            class: 'sm-node-box sm-root-box',
+            x: ROOT_X, y: rootY, width: ROOT_W, height: ROOT_H, rx: 14
+          }));
+          const rootTitle = svgElCreate('text', {
+            class: 'sm-root-title',
+            x: ROOT_X + ROOT_W / 2, y: rootCy - 4,
+            'text-anchor': 'middle'
+          });
+          rootTitle.textContent = 'iseohyun.com';
+          rootGroup.appendChild(rootTitle);
+
+          const rootSub = svgElCreate('text', {
+            class: 'sm-root-sub',
+            x: ROOT_X + ROOT_W / 2, y: rootCy + 16,
+            'text-anchor': 'middle'
+          });
+          rootSub.textContent = `CNAME ${totalSites}개 서브사이트`;
+          rootGroup.appendChild(rootSub);
+
+          rootGroup.addEventListener('click', function () {
+            selectedHost = null;
+            selectedCategory = null;
+            renderDetail(null);
+            renderDiagram(false);
+          });
+          nodeLayer.appendChild(rootGroup);
+
+          // 3. 카테고리 & 서브사이트 노드
+          layout.forEach(function (catNode) {
+            const catAllDim = catNode.sites.every(function (sn) { return isSiteDimmed(sn.site); });
+            const catSelected = selectedCategory === catNode.cat.name;
+
+            const cg = svgElCreate('g', {
+              class: 'sm-node sm-cat-node' + (catSelected ? ' is-selected' : '') + (catAllDim ? ' is-dim' : ''),
+              'data-category': catNode.cat.name
+            });
+            cg.appendChild(svgElCreate('rect', {
+              class: 'sm-node-box',
+              x: catNode.x, y: catNode.y, width: catNode.w, height: catNode.h, rx: 11,
+              style: `stroke:${catNode.cat.color};`
+            }));
+            cg.appendChild(svgElCreate('rect', {
+              x: catNode.x, y: catNode.y, width: 6, height: catNode.h, rx: 3,
+              fill: catNode.cat.color
+            }));
+            const cText = svgElCreate('text', {
+              class: 'sm-cat-title',
+              x: catNode.x + 18, y: catNode.cy + 5
+            });
+            cText.textContent = catNode.cat.name;
+            cg.appendChild(cText);
+
+            const cCount = svgElCreate('text', {
+              class: 'sm-cat-count',
+              x: catNode.x + catNode.w - 14, y: catNode.cy + 4,
+              'text-anchor': 'end'
+            });
+            cCount.textContent = String(catNode.sites.length);
+            cg.appendChild(cCount);
+
+            cg.addEventListener('click', function () {
+              selectedHost = null;
+              selectedCategory = (selectedCategory === catNode.cat.name) ? null : catNode.cat.name;
+              renderDetail(null);
+              renderDiagram(false);
+            });
+            nodeLayer.appendChild(cg);
+
+            catNode.sites.forEach(function (sn) {
+              const site = sn.site;
+              const hi = selectedHost === site.host;
+              const dim = isSiteDimmed(site);
+
+              const sg = svgElCreate('g', {
+                class: 'sm-node sm-site-node' + (hi ? ' is-selected' : '') + (dim ? ' is-dim' : ''),
+                'data-host': site.host
+              });
+              const rect = svgElCreate('rect', {
+                class: 'sm-node-box',
+                x: sn.x, y: sn.y, width: sn.w, height: sn.h, rx: 11
+              });
+              if (hi) rect.style.stroke = catNode.cat.color;
+              sg.appendChild(rect);
+
+              // 아이콘 배경 + 이미지
+              sg.appendChild(svgElCreate('rect', {
+                x: sn.x + 9, y: sn.y + 8, width: 30, height: 30, rx: 7,
+                fill: 'var(--bg)', stroke: 'var(--line)', 'stroke-width': 1
+              }));
+              const img = svgElCreate('image', {
+                href: site.icon,
+                x: sn.x + 13, y: sn.y + 12, width: 22, height: 22,
+                preserveAspectRatio: 'xMidYMid meet'
+              });
+              sg.appendChild(img);
+
+              // 앱 이름 + 서브도메인
+              const titleEl = svgElCreate('text', {
+                class: 'sm-site-title',
+                x: sn.x + 48, y: sn.y + 20
+              });
+              titleEl.textContent = site.label + (site.status === '개발중' ? ' •' : '');
+              sg.appendChild(titleEl);
+
+              const hostEl = svgElCreate('text', {
+                class: 'sm-site-host',
+                x: sn.x + 48, y: sn.y + 36
+              });
+              hostEl.textContent = site.host;
+              sg.appendChild(hostEl);
+
+              // 우측 컬러 도트
+              sg.appendChild(svgElCreate('circle', {
+                cx: sn.x + sn.w - 14, cy: sn.cy, r: 4,
+                fill: site.status === '개발중' ? '#d32f2f' : catNode.cat.color
+              }));
+
+              sg.addEventListener('click', function (e) {
+                if (e.ctrlKey || e.metaKey) {
+                  window.open(site.url, '_blank', 'noopener,noreferrer');
+                  return;
+                }
+                selectedCategory = null;
+                selectedHost = site.host;
+                renderDetail(site);
+                renderDiagram(false);
+              });
+              sg.addEventListener('dblclick', function () {
+                window.open(site.url, '_blank', 'noopener,noreferrer');
+              });
+
+              nodeLayer.appendChild(sg);
+            });
+          });
+        }
+
+        // 줌 / 패닝 조작
+        function zoomBy(factor) {
+          const cx = viewBox.x + viewBox.w / 2;
+          const cy = viewBox.y + viewBox.h / 2;
+          const nextW = Math.min(defaultViewBox.w * 2.2, Math.max(defaultViewBox.w * 0.35, viewBox.w * factor));
+          const nextH = nextW * (defaultViewBox.h / defaultViewBox.w);
+          viewBox = { x: cx - nextW / 2, y: cy - nextH / 2, w: nextW, h: nextH };
+          applyViewBox();
+        }
+
+        document.getElementById('sm-zoom-in').addEventListener('click', function () { zoomBy(0.82); });
+        document.getElementById('sm-zoom-out').addEventListener('click', function () { zoomBy(1.22); });
+        document.getElementById('sm-zoom-reset').addEventListener('click', function () {
+          viewBox = { ...defaultViewBox };
+          applyViewBox();
+        });
+
+        svgEl.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          zoomBy(e.deltaY > 0 ? 1.12 : 0.89);
+        }, { passive: false });
+
+        let panState = null;
+        svgEl.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('.sm-node')) return;
+          panState = { x: e.clientX, y: e.clientY, vx: viewBox.x, vy: viewBox.y };
+          svgEl.classList.add('is-panning');
+          svgEl.setPointerCapture(e.pointerId);
+        });
+        svgEl.addEventListener('pointermove', function (e) {
+          if (!panState) return;
+          const rect = svgEl.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dx = (e.clientX - panState.x) * (viewBox.w / rect.width);
+          const dy = (e.clientY - panState.y) * (viewBox.h / rect.height);
+          viewBox.x = panState.vx - dx;
+          viewBox.y = panState.vy - dy;
+          applyViewBox();
+        });
+        const endPan = function () {
+          if (!panState) return;
+          panState = null;
+          svgEl.classList.remove('is-panning');
+        };
+        svgEl.addEventListener('pointerup', endPan);
+        svgEl.addEventListener('pointercancel', endPan);
+
+        if (listToggleBtn && toolbarCard && addressDrawer) {
+          listToggleBtn.addEventListener('click', function () {
+            const expanded = toolbarCard.classList.toggle('is-expanded');
+            listToggleBtn.setAttribute('aria-expanded', String(expanded));
+            addressDrawer.setAttribute('aria-hidden', String(!expanded));
+          });
+        }
+
+        searchInput.addEventListener('input', function (e) {
+          searchQuery = e.target.value.trim().toLowerCase();
+          selectedCategory = null;
+          selectedHost = null;
+          renderDiagram(false);
+        });
+
+        // 헤더 패널 초기화 (이 화면은 자체 툴바에서 검색/줌 제공)
+        if (window.SiteModules && window.SiteModules.Header) {
+          window.SiteModules.Header.setPanels({});
+        }
+
+        let cachedPromo = null;
+        fetch('/promo.json', { cache: 'no-cache' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            cachedPromo = data;
+            allCategories = buildSiteData(data);
+            renderDiagram(true);
+
+            window.__subsitesRerender = function () {
+              if (!cachedPromo || !svgEl.isConnected) return;
+              allCategories = buildSiteData(cachedPromo);
+              renderDiagram(false);
+            };
+            const Auth = window.SiteModules && window.SiteModules.Auth;
+            if (Auth && typeof Auth.onChange === 'function' && !window.__subsitesAuthHooked) {
+              window.__subsitesAuthHooked = true;
+              Auth.onChange(function () { if (window.__subsitesRerender) window.__subsitesRerender(); });
+            }
+          })
+          .catch(function (err) {
+            console.error('[Subsites] promo.json 로드 실패:', err);
+            detailCard.innerHTML = '<p class="sm-detail-empty" style="color:#dc2626;">서브사이트 정보를 불러오지 못했습니다: ' + escapeHtml(err.message) + '</p>';
+          });
+      })();
+    </script>
+  </article>
+</body>
+
+</html>

@@ -7,227 +7,332 @@
         {
           "title": "퀴즈퀴즈",
           "projectId": "QuizQuiz",
-          "icon": "source/QuizQuiz/icon.svg",
-          "links": [
+          "items": [
             {
-              "label": "CharQuiz",
-              "url": "https://iseohyun.github.io/CharQuiz/"
-            },
-            {
-              "label": "NameQuiz",
-              "url": "https://iseohyun.github.io/NameQuiz/"
-            },
-            {
-              "label": "CountryQuiz",
-              "url": "https://iseohyun.github.io/CountryQuiz/"
-            },
-            {
-              "label": "VocaQuiz",
-              "status": "개발중",
-              "url": "https://iseohyun.github.io/VocaQuiz/"
-            },
-            {
-              "label": "CharQuiz",
-              "url": "https://github.com/iseohyun/CharQuiz"
-            },
-            {
-              "label": "NameQuiz",
-              "url": "https://github.com/iseohyun/NameQuiz"
-            },
-            {
-              "label": "CountryQuiz",
-              "url": "https://github.com/iseohyun/CountryQuiz"
-            },
-            {
-              "label": "VocaQuiz",
-              "status": "개발중",
-              "url": "https://github.com/iseohyun/VocaQuiz"
-            }
-          ],
-          "showUrl": false,
-          "description": "간격 반복으로 익히는 4지선다 퀴즈 앱 묶음 — 글자(CharQuiz), 캐릭터 이름(NameQuiz), 나라(CountryQuiz), 단어(VocaQuiz). 한 계정으로 모든 앱에 로그인",
-          "overview": [
-            "같은 화면 구성(학습·기록·관전 모드, 리더보드, 학습현황, 힌트, 복습 알림)과 공용 Firebase 백엔드를 함께 쓰는 퀴즈 앱 모음입니다.",
-            "• CharQuiz — 원어민 음성을 듣고 영어·한국어·일본어 글자를 맞히는 반복 학습, 20문제·30초 타임어택",
-            "• NameQuiz — 산리오 40종, 티니핑 179종(1기~7기) 캐릭터의 그림과 이름을 맞히는 양방향 퀴즈",
-            "• CountryQuiz — 세계지도에서 대륙별로 나라의 수도·국기·위치·면적 등을 맞히는 나라 퀴즈, 면적 기준 진도율",
-            "• VocaQuiz — 영어(초등~수능·토익)·일본어(JLPT N5~N1) 단어를 글자와 소리로 익히는 단어 퀴즈, 외→한·한→외 출제",
-            "• 공통: 에빙하우스 망각곡선 복습 알림(FCM), 연속 정답 콤보, 사용자 힌트와 따봉, 홈 화면 설치"
-          ],
-          "techStack": [
-            "JavaScript (ES6+ SPA Architecture)",
-            "Firebase Auth / Firestore / Cloud Functions / FCM Push (공용 프로젝트)",
-            "Web Audio & Multi-Voice Preload Engine",
-            "SVG World Map",
-            "GitHub Pages"
-          ],
-          "changelog": [
-            {
-              "date": "2026.11.19",
-              "content": "VocaQuiz 공개 — 영어·일본어 단어 퀴즈, 글자·소리 함께 출제, 외→한·한→외, 일본어 후리가나"
-            },
-            {
-              "date": "2026.11.19",
-              "content": "CountryQuiz 공개 — 대륙 지도·수도·국기 등 나라 퀴즈, 대륙 챕터, 면적 진도율"
-            },
-            {
-              "date": "2026.11.19",
-              "content": "세 앱을 퀴즈 앱 공용 백엔드(QuizQuiz)로 통합 — 한 계정으로 모든 퀴즈 앱 로그인, 자매품 링크"
-            },
-            {
-              "date": "2026.11.17",
-              "content": "NameQuiz: 산리오 40종 · 티니핑 179종 퀴즈 공개"
-            },
-            {
-              "date": "2026.8.24",
-              "version": "v1.0.5",
-              "content": "CharQuiz: 상단 헤더 퀴즈 컨트롤(일시정지/중단) 통합, 복습 필요 단어 배지 실시간 갱신, 360° 회전 그라데이션 및 알림 안정화"
-            },
-            {
-              "date": "2026.8.9",
-              "version": "v1.0.3",
-              "content": "CharQuiz: 가변 2×2 반응형 퀴즈 그리드, 다중 음성 지원 및 딜레이 개선, 서버 통신 최적화"
-            },
-            {
-              "date": "2026.8.8",
-              "version": "v1.0.2",
-              "content": "CharQuiz: Local-First 백엔드 통신 최적화(0ms 캐싱 기동, 지연 배치 동기화, 단어 단위 스마트 병합) 및 3D 카드 UI 리뉴얼"
-            },
-            {
-              "date": "2026.6.16",
-              "version": "v1.0.0",
-              "content": "CharQuiz: 글자 음성을 듣고 빠르게 맞추는 일본어 가나 학습 웹 프로그램 최초 공개"
-            }
-          ],
-          "members": [
-            {
+              "title": "문자 암기 (CharQuiz)",
               "label": "문자 암기",
-              "icon": "source/CharQuiz/icon.svg"
+              "projectId": "CharQuiz",
+              "icon": "source/CharQuiz/icon.svg",
+              "links": [
+                {
+                  "label": "CharQuiz",
+                  "url": "https://charquiz.iseohyun.com/"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/CharQuiz"
+                }
+              ],
+              "showUrl": false,
+              "description": "원어민 음성을 듣고 영어·한국어·일본어 글자를 맞히는 간격 반복 학습 퀴즈",
+              "overview": [
+                "QuizQuiz 공용 Firebase 백엔드(한 계정 통합 로그인 · 복습 알림 · 리더보드 · 학습현황)를 쓰는 문자 학습 퀴즈 앱입니다.",
+                "• 원어민 음성을 듣고 영어·한국어·일본어 글자를 맞히는 반복 학습, 20문제·30초 타임어택",
+                "• 에빙하우스 망각곡선 복습 알림(FCM), 연속 정답 콤보, 사용자 힌트와 따봉, 홈 화면 설치"
+              ],
+              "techStack": [
+                "JavaScript (ES6+ SPA Architecture)",
+                "Firebase Auth / Firestore / Cloud Functions / FCM Push",
+                "Web Audio & Multi-Voice Preload Engine",
+                "GitHub Pages"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.11.19",
+                  "content": "퀴즈 앱 공용 백엔드(QuizQuiz)로 통합 — 한 계정으로 모든 퀴즈 앱 로그인, 자매품 링크"
+                },
+                {
+                  "date": "2026.8.24",
+                  "version": "v1.0.5",
+                  "content": "상단 헤더 퀴즈 컨트롤(일시정지/중단) 통합, 복습 필요 단어 배지 실시간 갱신, 360° 회전 그라데이션 및 알림 안정화"
+                },
+                {
+                  "date": "2026.8.9",
+                  "version": "v1.0.3",
+                  "content": "가변 2×2 반응형 퀴즈 그리드, 다중 음성 지원 및 딜레이 개선, 서버 통신 최적화"
+                },
+                {
+                  "date": "2026.8.8",
+                  "version": "v1.0.2",
+                  "content": "Local-First 백엔드 통신 최적화(0ms 캐싱 기동, 지연 배치 동기화, 단어 단위 스마트 병합) 및 3D 카드 UI 리뉴얼"
+                },
+                {
+                  "date": "2026.6.16",
+                  "version": "v1.0.0",
+                  "content": "글자 음성을 듣고 빠르게 맞추는 일본어 가나 학습 웹 프로그램 최초 공개"
+                }
+              ]
             },
             {
+              "title": "캐릭터 퀴즈 (NameQuiz)",
               "label": "캐릭터 퀴즈",
-              "icon": "source/NameQuiz/favicon.svg"
+              "projectId": "NameQuiz",
+              "icon": "source/NameQuiz/favicon.svg",
+              "links": [
+                {
+                  "label": "NameQuiz",
+                  "url": "https://namequiz.iseohyun.com/"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/NameQuiz"
+                }
+              ],
+              "showUrl": false,
+              "description": "산리오 40종 · 티니핑 179종 캐릭터의 그림과 이름을 맞히는 양방향 퀴즈",
+              "overview": [
+                "QuizQuiz 공용 백엔드를 함께 쓰는 캐릭터 이름·그림 양방향 퀴즈 앱입니다.",
+                "• 산리오 40종, 티니핑 179종(1기~7기) 캐릭터의 그림 ↔ 이름 양방향 출제",
+                "• 학습·기록·관전 모드, 리더보드, 학습현황, 에빙하우스 복습 알림(FCM), 홈 화면 설치"
+              ],
+              "techStack": [
+                "JavaScript (ES6+ SPA Architecture)",
+                "Firebase Auth / Firestore / Cloud Functions / FCM Push",
+                "GitHub Pages"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.11.19",
+                  "content": "퀴즈 앱 공용 백엔드(QuizQuiz)로 통합 — 한 계정으로 모든 퀴즈 앱 로그인, 자매품 링크"
+                },
+                {
+                  "date": "2026.11.17",
+                  "content": "산리오 40종 · 티니핑 179종 퀴즈 공개"
+                }
+              ]
             },
             {
+              "title": "지도 퀴즈 (CountryQuiz)",
               "label": "지도 퀴즈",
-              "icon": "source/CountryQuiz/icon.svg"
+              "projectId": "CountryQuiz",
+              "icon": "source/CountryQuiz/icon.svg",
+              "links": [
+                {
+                  "label": "CountryQuiz",
+                  "url": "https://countryquiz.iseohyun.com/"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/CountryQuiz"
+                }
+              ],
+              "showUrl": false,
+              "description": "세계지도에서 대륙별로 나라의 수도·국기·위치·면적 등을 맞히는 나라 퀴즈",
+              "overview": [
+                "QuizQuiz 공용 백엔드를 함께 쓰는 세계지도 기반 나라 퀴즈 앱입니다.",
+                "• 세계지도에서 대륙별로 나라의 수도·국기·위치·면적 등을 맞히는 출제, 면적 기준 진도율",
+                "• 학습·기록·관전 모드, 리더보드, 학습현황, 에빙하우스 복습 알림(FCM), 홈 화면 설치"
+              ],
+              "techStack": [
+                "JavaScript (ES6+ SPA Architecture)",
+                "Firebase Auth / Firestore / Cloud Functions / FCM Push",
+                "SVG World Map",
+                "GitHub Pages"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.11.19",
+                  "content": "CountryQuiz 공개 — 대륙 지도·수도·국기 등 나라 퀴즈, 대륙 챕터, 면적 진도율"
+                }
+              ]
             },
             {
+              "title": "단어 암기 (VocaQuiz)",
               "label": "단어 암기",
               "status": "개발중",
-              "icon": "source/VocaQuiz/icon.svg"
+              "projectId": "VocaQuiz",
+              "icon": "source/VocaQuiz/icon.svg",
+              "links": [
+                {
+                  "label": "VocaQuiz",
+                  "url": "https://vocaquiz.iseohyun.com/"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/VocaQuiz"
+                }
+              ],
+              "showUrl": false,
+              "description": "영어(초등~수능·토익)·일본어(JLPT N5~N1) 단어를 글자와 소리로 익히는 단어 퀴즈",
+              "overview": [
+                "QuizQuiz 공용 백엔드를 함께 쓰는 영어·일본어 단어 퀴즈 앱입니다.",
+                "• 영어(초등~수능·토익)·일본어(JLPT N5~N1) 단어를 글자와 소리로 함께 출제, 외→한·한→외 및 일본어 후리가나 지원",
+                "• 에빙하우스 망각곡선 복습 알림(FCM), 연속 정답 콤보, 사용자 힌트와 따봉, 홈 화면 설치"
+              ],
+              "techStack": [
+                "JavaScript (ES6+ SPA Architecture)",
+                "Firebase Auth / Firestore / Cloud Functions / FCM Push",
+                "Web Audio & Multi-Voice Preload Engine",
+                "GitHub Pages"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.11.19",
+                  "content": "VocaQuiz 공개 — 영어·일본어 단어 퀴즈, 글자·소리 함께 출제, 외→한·한→외, 일본어 후리가나"
+                }
+              ]
             }
           ]
         },
         {
           "title": "정보",
           "projectId": "KoreaAll",
-          "icon": "source/KoreaEvent/korea-map-icon.svg",
-          "members": [
+          "items": [
             {
+              "title": "대한민국 행사 (KoreaEvent)",
               "label": "행사",
-              "icon": "source/KoreaEvent/korea-map-icon.svg"
+              "projectId": "KoreaEvent",
+              "icon": "source/KoreaEvent/korea-map-icon.svg",
+              "links": [
+                {
+                  "label": "KoreaEvent",
+                  "url": "https://koreaevent.iseohyun.com/"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/KoreaEvent"
+                }
+              ],
+              "showUrl": false,
+              "description": "공공데이터 홍보, 지자체 홍보, 수영·러닝·자전거·철인 등 체육 협회 홍보를 종합 열람하는 대한민국 행사 모음",
+              "techStack": [
+                "Open API / 공공데이터 연동",
+                "react + vite",
+                "firebase DB",
+                "Filtering & Search UI",
+                "GitHub Secrets & Actions for Data Sync"
+              ],
+              "considerations": [
+                "네이버 밴드, 카카오 채널, 블로그, 지역 신문 등 비공식으로만 홍보되는 행사에 대한 누락",
+                "개별 행사 등록에 대한 인력 처리 및 보안 여부(Auth 2.0 범위 밖)"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.11.8",
+                  "content": "공공데이터 및 연관된 사이트 수집 및 크롤링 수행, DB구축, 사이트 개설"
+                }
+              ]
             },
             {
+              "title": "대한민국 이슈 (KoreaIssue)",
               "label": "이슈",
-              "icon": "source/KoreaIssue/icon.png"
+              "projectId": "KoreaIssue",
+              "icon": "source/KoreaIssue/icon.png",
+              "links": [
+                {
+                  "label": "KoreaIssue",
+                  "url": "https://koreaissue.iseohyun.com/"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/KoreaIssue"
+                }
+              ],
+              "showUrl": false,
+              "description": "주요 언론 29곳(신문 10, 방송 9 등)의 보도를 수집해 최초 보도와 보도 사실을 시간순으로 엮어 정리하는 뉴스 아카이브",
+              "techStack": [
+                "react + vite + TypeScript",
+                "언론사 공식 RSS 및 방송사 유튜브 대본·자막 수집 파이프라인",
+                "한국어 결합단어(Compound Noun) 키워드 클러스터링",
+                "문장별 시간순 출처 꼬리표(최초 보도 추적) 및 30일 보관·폐기"
+              ],
+              "considerations": [
+                "언론사별 RSS 제공 범위 차이 및 방송사 유튜브 자막/설명란 대본 포맷 파편화",
+                "원본 기사 스크립트 저작권 및 스토리지 용량 관리를 위한 1개월(30일) 보관 후 자동 폐기 설계"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.11.9",
+                  "content": "주요 언론(신문 10, 방송 9) 기반 보도 뉴스 수집 및 최초 보도·보도 사실 정리 웹앱 개설"
+                }
+              ]
             },
             {
+              "title": "일본 행사 (JapanEvents)",
               "label": "일본 행사",
-              "icon": "source/JapanEvents/favicon.svg"
+              "projectId": "JapanEvents",
+              "icon": "source/JapanEvents/favicon.svg",
+              "links": [
+                {
+                  "label": "JapanEvents",
+                  "url": "https://japanevents.iseohyun.com/"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/japanevents"
+                }
+              ],
+              "showUrl": false,
+              "description": "지자체 오픈데이터로 만든 일본 47개 도도부현 지역 행사의 달별 목록 · 지도 · 1년 보기",
+              "techStack": [
+                "react + vite + TypeScript",
+                "일본 47개 도도부현 지자체 오픈데이터 수집",
+                "GitHub Actions & GitHub Pages"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.12.19",
+                  "content": "일본 47개 도도부현 행사 달별 목록 · 지도 · 1년 보기 웹앱 공개"
+                }
+              ]
             },
             {
+              "title": "홈쇼핑 편성표 (HomeShopping)",
               "label": "홈쇼핑",
-              "icon": "source/HomeShopping/icon.svg"
+              "projectId": "HomeShopping",
+              "icon": "source/HomeShopping/icon.svg",
+              "links": [
+                {
+                  "label": "HomeShopping",
+                  "url": "https://homeshopping.iseohyun.com/"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/homeshopping"
+                }
+              ],
+              "showUrl": false,
+              "description": "국내 빅4(CJ온스타일·현대홈쇼핑·GS샵·롯데홈쇼핑)와 특화 3사(NS홈쇼핑·홈앤쇼핑·공영홈쇼핑)의 매일 방송 편성표·상품 정보 통합 크롤링 및 키워드 잔디 분석",
+              "techStack": [
+                "react + vite + TypeScript",
+                "TV홈쇼핑 7개사 편성표 크롤링 · AI 키워드 분류 · 1년 잔디 분석",
+                "GitHub Actions & GitHub Pages"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.12.22",
+                  "content": "HomeShopping(홈쇼핑) 추가 — 국내 7개 TV홈쇼핑 편성표·상품 정보 크롤링 및 키워드 잔디 분석"
+                }
+              ]
             },
             {
+              "title": "둘레길 (Dullegil)",
               "label": "둘레길",
-              "icon": "source/Dullegil/icon.svg"
-            }
-          ],
-          "links": [
-            {
-              "label": "KoreaEvent",
-              "url": "https://iseohyun.github.io/KoreaEvent/"
-            },
-            {
-              "label": "KoreaIssue",
-              "url": "https://iseohyun.github.io/KoreaIssue/"
-            },
-            {
-              "label": "JapanEvents",
-              "url": "https://japanevents.iseohyun.com/"
-            },
-            {
-              "label": "HomeShopping",
-              "url": "https://homeshopping.iseohyun.com/"
-            },
-            {
-              "label": "Dullegil",
-              "url": "https://dullegil.iseohyun.com/"
-            },
-            {
-              "label": "KoreaEvent",
-              "url": "https://github.com/iseohyun/KoreaEvent"
-            },
-            {
-              "label": "KoreaIssue",
-              "url": "https://github.com/iseohyun/KoreaIssue"
-            },
-            {
-              "label": "JapanEvents",
-              "url": "https://github.com/iseohyun/japanevents"
-            },
-            {
-              "label": "HomeShopping",
-              "url": "https://github.com/iseohyun/homeshopping"
-            },
-            {
-              "label": "Dullegil",
-              "url": "https://github.com/iseohyun/dullegil"
-            }
-          ],
-          "showUrl": false,
-          "description": "대한민국의 행사와 이슈, 홈쇼핑 편성, 전국 둘레길 정보를 한곳에서 — 행사(KoreaEvent): 공공데이터 홍보, 지자체 홍보, 수영/러닝/자전거/철인 등의 협회 홍보등을 종합 열람 / 이슈(KoreaIssue): 총 29개 주요 언론(신문 10, 방송 9 등)을 기반으로 보도 뉴스를 수집하고, 최초 보도와 보도 사실을 시간순으로 엮어 내용을 정리해주는 사이트 / 일본 행사(JapanEvents): 지자체 오픈데이터로 만든 일본 47개 도도부현 행사의 달별 목록 · 지도 · 1년 보기 / 홈쇼핑(HomeShopping): 국내 빅4(CJ온스타일·현대홈쇼핑·GS샵·롯데홈쇼핑)와 특화 3사(NS홈쇼핑·홈앤쇼핑·공영홈쇼핑)의 매일 방송 편성표·상품 정보 통합 크롤링 및 키워드 잔디 분석 / 둘레길(Dullegil): 대한민국 전국 둘레길·걷기길·자전거길(해파랑길·남파랑길·서해랑길·DMZ 평화의길) 오프라인 지도·고도 프로파일 탐색 및 BYOS GPX 트랙 기록·공유",
-          "techStack": [
-            "Open API / 공공데이터 연동",
-            "react + vite",
-            "firebase DB",
-            "Filtering & Search UI",
-            "GitHub Secrets & Actions for Data Sync",
-            "react + vite + TypeScript",
-            "언론사 공식 RSS 및 방송사 유튜브 대본·자막 수집 파이프라인",
-            "한국어 결합단어(Compound Noun) 키워드 클러스터링",
-            "문장별 시간순 출처 꼬리표(최초 보도 추적) 및 30일 보관·폐기",
-            "TV홈쇼핑 7개사 편성표 크롤링 · AI 키워드 분류 · 1년 잔디 분석",
-            "오프라인 우선 전국 둘레길(iseohyun/trail · iseohyun/geo) GPX · 고도 프로파일 · BYOS 트랙 공유"
-          ],
-          "considerations": [
-            "행사: 네이버 밴드, 카카오 채널, 블로그, 지역 신문 등 비공식으로만 홍보되는 행사에 대한 누락",
-            "행사: 개별 행사 등록에 대한 인력 처리 및 보안 여부(Auth 2.0 범위 밖)",
-            "이슈: 언론사별 RSS 제공 범위 차이 및 방송사 유튜브 자막/설명란 대본 포맷 파편화",
-            "이슈: 원본 기사 스크립트 저작권 및 스토리지 용량 관리를 위한 1개월(30일) 보관 후 자동 폐기 설계"
-          ],
-          "changelog": [
-            {
-              "date": "2026.12.22",
-              "content": "Dullegil(둘레길) 추가 — 전국 둘레길·걷기길·자전거길 오프라인 지도·고도 프로파일 탐색 및 BYOS GPX 트랙 기록·공유"
-            },
-            {
-              "date": "2026.12.22",
-              "content": "HomeShopping(홈쇼핑) 추가 — 국내 7개 TV홈쇼핑 편성표·상품 정보 크롤링 및 키워드 잔디 분석"
-            },
-            {
-              "date": "2026.12.19",
-              "content": "묶음 이름을 「정보」로 바꾸고 JapanEvents(일본 행사)를 더함"
-            },
-            {
-              "date": "2026.11.9",
-              "content": "KoreaIssue: 주요 언론(신문 10, 방송 9) 기반 보도 뉴스 수집 및 최초 보도·보도 사실 정리 웹앱 개설"
-            },
-            {
-              "date": "2026.11.8",
-              "content": "KoreaEvent: 공공데이터 및 연관된 사이트 수집 및 크롤링 수행, DB구축, 사이트 개설"
+              "projectId": "Dullegil",
+              "icon": "source/Dullegil/icon.svg",
+              "links": [
+                {
+                  "label": "Dullegil",
+                  "url": "https://dullegil.iseohyun.com/"
+                },
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/dullegil"
+                }
+              ],
+              "showUrl": false,
+              "description": "대한민국 전국 둘레길·걷기길·자전거길(해파랑길·남파랑길·서해랑길·DMZ 평화의길) 오프라인 지도·고도 프로파일 탐색 및 BYOS GPX 트랙 기록·공유",
+              "techStack": [
+                "react + vite + TypeScript",
+                "오프라인 우선 전국 둘레길(iseohyun/trail · iseohyun/geo) GPX · 고도 프로파일 · BYOS 트랙 공유",
+                "GitHub Pages"
+              ],
+              "changelog": [
+                {
+                  "date": "2026.12.22",
+                  "content": "Dullegil(둘레길) 추가 — 전국 둘레길·걷기길·자전거길 오프라인 지도·고도 프로파일 탐색 및 BYOS GPX 트랙 기록·공유"
+                }
+              ]
             }
           ]
         },
@@ -242,7 +347,7 @@
               "links": [
                 {
                   "label": "Webpointer",
-                  "url": "https://iseohyun.github.io/webpointer/"
+                  "url": "https://webpointer.iseohyun.com/"
                 },
                 {
                   "label": "GitHub",
@@ -301,7 +406,7 @@
               "links": [
                 {
                   "label": "KakaotalkSimulator",
-                  "url": "https://iseohyun.github.io/KakaotalkSimulator/"
+                  "url": "https://kakaotalksimulator.iseohyun.com/"
                 },
                 {
                   "label": "GitHub",
@@ -353,7 +458,7 @@
               "links": [
                 {
                   "label": "UniPalette",
-                  "url": "https://iseohyun.github.io/UniPalette/"
+                  "url": "https://unipalette.iseohyun.com/"
                 },
                 {
                   "label": "GitHub",
@@ -387,7 +492,7 @@
               "links": [
                 {
                   "label": "플로우 차트",
-                  "url": "https://iseohyun.github.io/flowchart/test-app/"
+                  "url": "https://flowchart.iseohyun.com/test-app/"
                 },
                 {
                   "label": "GitHub",
@@ -679,7 +784,7 @@
               "links": [
                 {
                   "label": "웹 앱",
-                  "url": "https://iseohyun.github.io/beep-gen/"
+                  "url": "https://beep-gen.iseohyun.com/"
                 },
                 {
                   "label": "GitHub",
@@ -732,7 +837,7 @@
               "links": [
                 {
                   "label": "해풍단",
-                  "url": "https://iseohyun.github.io/haepungdan/"
+                  "url": "https://haepungdan.iseohyun.com/"
                 }
               ],
               "showUrl": false,
@@ -789,7 +894,7 @@
               "links": [
                 {
                   "label": "거시배 몽꾸와 야르",
-                  "url": "https://iseohyun.github.io/GeojeSwimmers/#/competition-result-adult-records"
+                  "url": "https://geojeswimmers.iseohyun.com/"
                 }
               ],
               "showUrl": false,
@@ -838,7 +943,7 @@
               "links": [
                 {
                   "label": "웹 장기",
-                  "url": "https://iseohyun.github.io/janggi/"
+                  "url": "https://janggi.iseohyun.com/"
                 },
                 {
                   "label": "GitHub",
@@ -891,7 +996,7 @@
               "links": [
                 {
                   "label": "LottoSimulator",
-                  "url": "https://iseohyun.github.io/LottoSimulator/"
+                  "url": "https://lottosimulator.iseohyun.com/"
                 },
                 {
                   "label": "GitHub",
@@ -933,7 +1038,7 @@
               "links": [
                 {
                   "label": "SingSharp",
-                  "url": "https://iseohyun.github.io/SingSharp/"
+                  "url": "https://singsharp.iseohyun.com/"
                 }
               ],
               "showUrl": false,

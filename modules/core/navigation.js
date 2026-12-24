@@ -127,7 +127,10 @@ window.SiteModules.Navigation = (function () {
     { id: "list", label: "리스트", href: "#/list" }
   ];
   const PROMO_TAB = { id: "promo", label: "프로젝트", href: "#/" };
+  const SUBSITES_TAB = { id: "subsites", label: "서브사이트 지도", href: "#/subsites.html" };
+  const HOME_TOP_TABS = [PROMO_TAB, SUBSITES_TAB];
   const PROMO_PATH = "/promo.html";
+  const SUBSITES_PATH = "/subsites.html";
   const CALENDAR_PATH = "/calendar";
   // 개론이 있는 묶음의 탭 줄에서 개론 탭의 이름
   const OVERVIEW_TAB_LABEL = "개론";
@@ -140,7 +143,7 @@ window.SiteModules.Navigation = (function () {
   // 늦게 그려지는 화면에서 스크롤 위치를 되돌리려고 기다리는 최대 시간
   const SCROLL_RESTORE_WAIT_MS = 1500;
   // hierarchy.json에 없어도 SPA 본문으로 로드 가능한 루트 문서
-  const KNOWN_ROOT_ARTICLES = ["/index.html", "/info.html", "/opensource.html", "/qna.html", "/map.html", "/promo.html", "/settings.html", "/settings-keys.html", "/"];
+  const KNOWN_ROOT_ARTICLES = ["/index.html", "/info.html", "/opensource.html", "/qna.html", "/map.html", "/promo.html", "/subsites.html", "/settings.html", "/settings-keys.html", "/"];
   // registerPageCleanup을 쓰지 않는 기존 소프로젝트들이 남기는 전역 이름 (신규 프로젝트는 registerPageCleanup 사용)
   const LEGACY_PAGE_GLOBALS = [
     "init", "initApp", "rebuildGrid", "positionTooltip", "guide", "stepsData", "inputs",
@@ -515,7 +518,14 @@ window.SiteModules.Navigation = (function () {
         selected: view.id === currentView
       }));
     }
-    if (isHome || urlPath === PROMO_PATH) return [];
+    if (isHome || urlPath === PROMO_PATH || urlPath === SUBSITES_PATH) {
+      const currentTabId = urlPath === SUBSITES_PATH ? "subsites" : "promo";
+      return HOME_TOP_TABS.map(tab => ({
+        label: tab.label,
+        href: tab.href,
+        selected: tab.id === currentTabId
+      }));
+    }
 
     const list = window.SiteModules.hierarchyListCached;
     if (!list || !urlPath || urlPath.startsWith(NO_SERIES_TAB_PREFIX)) return [];
@@ -1477,6 +1487,7 @@ window.SiteModules.Navigation = (function () {
         if (!found) {
           const fallbackTitles = {
             "/promo.html": "홍보",
+            "/subsites.html": "서브사이트 지도",
             "/info.html": "사이트 소개",
             "/opensource.html": "사용된 오픈소스",
             "/qna.html": "QnA",
@@ -1547,8 +1558,8 @@ window.SiteModules.Navigation = (function () {
       window.SiteModules.Document.init();
     }
 
-    // 헤더: 기본 페이지(프로젝트)는 "iseohyun.com", 달력 화면은 "일정"
-    const isPromoHome = urlPath === PROMO_PATH;
+    // 헤더: 기본 페이지(프로젝트 · 서브사이트 지도)는 "iseohyun.com", 달력 화면은 "일정"
+    const isPromoHome = urlPath === PROMO_PATH || urlPath === SUBSITES_PATH;
     const isCalendarPage = urlPath === CALENDAR_PATH;
     const headerTitle = isCalendarPage ? "일정" : (isHome || isPromoHome) ? "iseohyun.com" : (state.cur_doc.title || docTitle || "");
     window.SiteModules.Header.setTitle(headerTitle);

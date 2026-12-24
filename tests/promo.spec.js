@@ -76,14 +76,27 @@ test.describe('프로젝트 탭 (promo)', () => {
     const byLabel = Object.fromEntries(groups.map(g => [g.label, g]));
     expect(Object.keys(byLabel).sort()).toEqual(['정보', '모듈', '취미', '퀴즈퀴즈', '편의 기능', '수영', '홍보', '크롤링', '수강신청'].sort());
     // 단어 암기는 개발중이라 로그인하지 않으면 빠진다 (3개도 2열이라 2x2 자리)
-    expect(byLabel['퀴즈퀴즈']).toMatchObject({ cols: 2, rows: 2, names: ['문자 암기', '캐릭터 퀴즈', '지도 퀴즈'] });
-    expect(byLabel['정보']).toMatchObject({ cols: 2, rows: 3, names: ['행사', '이슈', '일본 행사', '홈쇼핑', '둘레길'] });
+    expect(byLabel['퀴즈퀴즈']).toMatchObject({ cols: 2, rows: 2 });
+    expect([...byLabel['퀴즈퀴즈'].names].sort()).toEqual(['문자 암기', '지도 퀴즈', '캐릭터 퀴즈'].sort());
+    expect(byLabel['정보']).toMatchObject({ cols: 2, rows: 3 });
+    expect([...byLabel['정보'].names].sort()).toEqual(['둘레길', '이슈', '일본 행사', '행사', '홈쇼핑'].sort());
+
+    // 정보 · 퀴즈퀴즈의 각 앱을 열면 해당 앱의 개별 링크(CNAME + GitHub)만 중복 없이 표시된다
     await page.locator('.promo-icon-group', { hasText: '정보' }).locator('.promo-icon-group-cell', { hasText: '둘레길' }).click();
     await expect(page.locator('#promo-detail-modal')).toHaveClass(/active/);
-    await expect(page.locator('#promo-detail-title-group a[href="https://homeshopping.iseohyun.com/"]')).toHaveAttribute('title', 'HomeShopping 열기');
-    await expect(page.locator('#promo-detail-title-group a[href="https://github.com/iseohyun/homeshopping"]')).toBeVisible();
-    await expect(page.locator('#promo-detail-title-group a[href="https://dullegil.iseohyun.com/"]')).toHaveAttribute('title', 'Dullegil 열기');
+    await expect(page.locator('#promo-detail-title-group .promo-detail-link-btn')).toHaveCount(2);
+    await expect(page.locator('#promo-detail-title-group a[href="https://dullegil.iseohyun.com/"]')).toBeVisible();
     await expect(page.locator('#promo-detail-title-group a[href="https://github.com/iseohyun/dullegil"]')).toBeVisible();
+    await expect(page.locator('#promo-detail-title-group a[href="https://homeshopping.iseohyun.com/"]')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#promo-detail-modal')).not.toHaveClass(/active/);
+
+    await page.locator('.promo-icon-group', { hasText: '퀴즈퀴즈' }).locator('.promo-icon-group-cell', { hasText: '문자 암기' }).click();
+    await expect(page.locator('#promo-detail-modal')).toHaveClass(/active/);
+    await expect(page.locator('#promo-detail-title-group .promo-detail-link-btn')).toHaveCount(2);
+    await expect(page.locator('#promo-detail-title-group a[href="https://charquiz.iseohyun.com/"]')).toBeVisible();
+    await expect(page.locator('#promo-detail-title-group a[href="https://github.com/iseohyun/CharQuiz"]')).toBeVisible();
+    await expect(page.locator('#promo-detail-title-group a[href="https://namequiz.iseohyun.com/"]')).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(page.locator('#promo-detail-modal')).not.toHaveClass(/active/);
     expect(byLabel['모듈']).toMatchObject({ cols: 2, rows: 2 });
@@ -167,6 +180,52 @@ test.describe('프로젝트 탭 (promo)', () => {
     await expect(label('내 AI비서').locator('.promo-dev-dot')).toHaveCount(1);
     await expect(label('단어 암기').locator('.promo-dev-dot')).toHaveCount(1);
     await expect(label('VirtualMouse').locator('.promo-dev-dot')).toHaveCount(0);
+  });
+
+  test('서브사이트 지도 탭: CNAME 서브사이트 SVG 트리를 그리고 노드 클릭 시 상세 정보와 링크를 표시한다', async ({ page }) => {
+    const tabs = page.locator('#header-tabs .app-tab');
+    await expect(tabs).toHaveText(['프로젝트', '서브사이트 지도']);
+    await tabs.nth(1).click();
+    await expect(page).toHaveURL(/#\/subsites\.html$/);
+    await expect(page.locator('#header-title')).toHaveText('iseohyun.com');
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+
+    const svg = page.locator('#subsites-map-svg');
+    await expect(svg).toBeVisible();
+    await expect(svg.locator('.sm-root-node')).toContainText('iseohyun.com');
+    expect(await svg.locator('.sm-site-node').count()).toBeGreaterThanOrEqual(20);
+
+    // 노드 클릭 시 상세 카드에 CNAME 매핑과 링크가 표시된다
+    const charNode = svg.locator('.sm-site-node[data-host="charquiz.iseohyun.com"]');
+    await expect(charNode).toBeVisible();
+    await charNode.click();
+    await expect(page.locator('#sm-detail-card')).toContainText('charquiz.iseohyun.com → iseohyun.github.io');
+    await expect(page.locator('#sm-detail-card a[href="https://charquiz.iseohyun.com/"]')).toBeVisible();
+
+    // 검색 입력 시 일치하지 않는 노드는 흐려진다
+    await page.locator('#sm-search-input').fill('dullegil');
+    await expect(svg.locator('.sm-site-node[data-host="dullegil.iseohyun.com"]')).not.toHaveClass(/is-dim/);
+    await expect(charNode).toHaveClass(/is-dim/);
+
+    // 검색 초기화 후 「CNAME 서브사이트 지도」 카드 펼치기 → 둥근 표에 https:// 생략 + sub-site 강조 + A-Z 정렬 출력
+    await page.locator('#sm-search-input').fill('');
+    const toggleBtn = page.locator('#sm-list-toggle');
+    await expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
+    await toggleBtn.click();
+    await expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#sm-toolbar-card')).toHaveClass(/is-expanded/);
+    await expect(page.locator('#sm-address-table')).toBeVisible();
+
+    const addrs = await page.locator('#sm-address-list .sm-addr-link').allTextContents();
+    expect(addrs.length).toBeGreaterThanOrEqual(20);
+    expect(addrs.every(a => /^https:\/\/[a-z0-9-]+\.iseohyun\.com/.test(a.trim()))).toBe(true);
+    const sortedAddrs = [...addrs].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+    expect(addrs).toEqual(sortedAddrs);
+    await expect(page.locator('#sm-address-list .sm-addr-sub').first()).toBeVisible();
+
+    // 다시 클릭하면 접힌다
+    await toggleBtn.click();
+    await expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
   });
 });
 
