@@ -36,7 +36,7 @@
   });
 
   // Plans 공유 사본 화이트리스트 (plans/src/services/share.ts 표준 계승)
-  const ENTRY_BASE = ["id", "date", "time", "end", "name", "place", "address", "area", "lat", "lng", "scope", "regionCode", "sigunguCode", "country", "stayId", "meal", "branch"];
+  const ENTRY_BASE = ["id", "date", "time", "end", "name", "place", "address", "area", "lat", "lng", "scope", "regionCode", "sigunguCode", "country", "stayId", "meal", "category", "branch", "details", "links", "alternatives"];
   const ENTRY_MEMO = ["memo", "move", "moveAfter"];
   const TRANSPORT_BASE = ["kind", "carrier", "number", "from", "via", "to", "arriveDate", "arriveTime"];
   const TRANSPORT_SEATS = ["terminal", "passengers", "seats", "seatClass"];
@@ -691,6 +691,307 @@
     };
   }
 
+  function httpErr(status, msg) {
+    const err = new Error(msg);
+    err.status = status;
+    return err;
+  }
+
+  function createGoogleDriveAdapter(opts) {
+    const o = opts || {};
+    const getToken = typeof o.getAccessToken === "function" ? o.getAccessToken : () => o.accessToken || "";
+    const rootFolderName = o.rootFolder || "iseohyun-data";
+    const folderIdCache = new Map();
+
+    const authHeaders = (extra) => {
+      const token = getToken();
+      if (!token) throw httpErr(401, "Google Drive 액세스 토큰이 필요합니다 (drive.file 스코프).");
+      return Object.assign({ Authorization: `Bearer ${token}` }, extra || {});
+    };
+
+    const escapeQ = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+    async function ensureFolder(name, parentId) {
+      const cacheKey = `${parentId || "root"}/${name}`;
+      if (folderIdCache.has(cacheKey)) return folderIdCache.get(cacheKey);
+      const qParts = [
+        `name='${escapeQ(name)}'`,
+        "mimeType='application/vnd.google-apps.folder'",
+        "trashed=false"
+      ];
+      if (parentId) qParts.push(`'${escapeQ(parentId)}' in parents`);
+      const q = encodeURIComponent(qParts.join(" and "));
+      const findRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=1`, {
+        headers: authHeaders(),
+        cache: "no-cache"
+      });
+      if (!findRes.ok) throw httpErr(findRes.status, `Google Drive 폴더 조회 실패 (HTTP ${findRes.status}).`);
+      const found = await findRes.json();
+      if (found.files && found.files[0]) {
+        folderIdCache.set(cacheKey, found.files[0].id);
+        return found.files[0].id;
+      }
+      const createRes = await fetch("https://www.googleapis.com/drive/v3/files?fields=id", {
+        method: "POST",
+        headers: authHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({
+          name,
+          mimeType: "application/vnd.google-apps.folder",
+          ...(parentId ? { parents: [parentId] } : {})
+        })
+      });
+      if (!createRes.ok) throw httpErr(createRes.status, `Google Drive 폴더 생성 실패 (HTTP ${createRes.status}).`);
+      const created = await createRes.json();
+      folderIdCache.set(cacheKey, created.id);
+      return created.id;
+    }
+
+    async function resolveParentAndName(relPath, createMissing) {
+      const clean = String(relPath || "").replace(/^\/+/, "").replace(/^iseohyun-data\//, "");
+      const segs = clean.split("/").filter(Boolean);
+      const fileName = segs.pop();
+      if (!fileName) throw new Error(`유효하지 않은 Drive 경로입니다: ${relPath}`);
+      let parentId = await ensureFolder(rootFolderName, null);
+      for (const dir of segs) {
+        if (!createMissing) {
+          const q = encodeURIComponent(`name='${escapeQ(dir)}' and mimeType='application/vnd.google-apps.folder' and '${escapeQ(parentId)}' in parents and trashed=false`);
+          const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&pageSize=1`, { headers: authHeaders(), cache: "no-cache" });
+          if (!res.ok) throw httpErr(res.status, `Google Drive 하위 폴더 조회 실패 (HTTP ${res.status}).`);
+          const data = await res.json();
+          if (!data.files || !data.files[0]) return { parentId: null, fileName };
+          parentId = data.files[0].id;
+        } else {
+          parentId = await ensureFolder(dir, parentId);
+        }
+      }
+      return { parentId, fileName };
+    }
+
+    async function findFile(relPath) {
+      const { parentId, fileName } = await resolveParentAndName(relPath, false);
+      if (!parentId) return null;
+      const q = encodeURIComponent(`name='${escapeQ(fileName)}' and '${escapeQ(parentId)}' in parents and trashed=false`);
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime,version)&pageSize=1`, {
+        headers: authHeaders(),
+        cache: "no-cache"
+      });
+      if (!res.ok) throw httpErr(res.status, `Google Drive 파일 조회 실패 (HTTP ${res.status}).`);
+      const data = await res.json();
+      return (data.files && data.files[0]) || null;
+    }
+
+    return {
+      provider: "google-drive",
+      async list(kind) {
+        const rootId = await ensureFolder(rootFolderName, null);
+        const suffix = kind ? `.${kind}.json` : ".json";
+        const q = encodeURIComponent(`'${escapeQ(rootId)}' in parents and trashed=false`);
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,mimeType,modifiedTime)&pageSize=100`, {
+          headers: authHeaders(),
+          cache: "no-cache"
+        });
+        if (!res.ok) throw httpErr(res.status, `Google Drive 목록 조회 실패 (HTTP ${res.status}).`);
+        const data = await res.json();
+        const out = [];
+        const collect = async (parentId, prefix) => {
+          const sq = encodeURIComponent(`'${escapeQ(parentId)}' in parents and trashed=false`);
+          const sr = await fetch(`https://www.googleapis.com/drive/v3/files?q=${sq}&fields=files(id,name,mimeType,modifiedTime)&pageSize=100`, {
+            headers: authHeaders(),
+            cache: "no-cache"
+          });
+          if (!sr.ok) return;
+          const sd = await sr.json();
+          for (const f of (sd.files || [])) {
+            if (f.mimeType === "application/vnd.google-apps.folder") continue;
+            if (!f.name.endsWith(suffix)) continue;
+            out.push({
+              kind: kind || (f.name.match(/\.([a-z-]+)\.json$/) || [])[1] || "byos",
+              id: f.name.replace(/\.[a-z-]+\.json$/i, ""),
+              title: f.name,
+              path: prefix ? `${prefix}/${f.name}` : f.name,
+              fileId: f.id,
+              updatedAt: f.modifiedTime,
+              visibility: "private"
+            });
+          }
+        };
+        for (const f of (data.files || [])) {
+          if (f.mimeType === "application/vnd.google-apps.folder") {
+            await collect(f.id, f.name);
+          } else if (f.name.endsWith(suffix)) {
+            out.push({
+              kind: kind || (f.name.match(/\.([a-z-]+)\.json$/) || [])[1] || "byos",
+              id: f.name.replace(/\.[a-z-]+\.json$/i, ""),
+              title: f.name,
+              path: f.name,
+              fileId: f.id,
+              updatedAt: f.modifiedTime,
+              visibility: "private"
+            });
+          }
+        }
+        return out;
+      },
+      async load(relPath) {
+        const meta = await findFile(relPath);
+        if (!meta) throw httpErr(404, `Google Drive 문서를 찾을 수 없습니다: ${relPath}`);
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(meta.id)}?alt=media`, {
+          headers: authHeaders(),
+          cache: "no-cache"
+        });
+        if (!res.ok) throw httpErr(res.status, `Google Drive 파일 읽기 실패 (HTTP ${res.status}).`);
+        const doc = await res.json();
+        return { doc, fileId: meta.id, etag: meta.modifiedTime || String(meta.version || (doc.meta && doc.meta.rev) || 1) };
+      },
+      async save(relPath, doc, saveOpts) {
+        const check = validateEnvelope(doc);
+        if (!check.ok) throw new Error(check.errors.join(" "));
+        const existing = await findFile(relPath);
+        if (existing && saveOpts && saveOpts.expectedEtag) {
+          const curTag = existing.modifiedTime || String(existing.version || "");
+          if (curTag && curTag !== String(saveOpts.expectedEtag)) {
+            throw httpErr(409, "충돌 감지: 다른 기기에서 Google Drive 파일이 수정되었습니다.");
+          }
+        }
+        const jsonBody = JSON.stringify(doc, null, 2);
+        let saved;
+        if (existing) {
+          const res = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(existing.id)}?uploadType=media&fields=id,modifiedTime,version`, {
+            method: "PATCH",
+            headers: authHeaders({ "Content-Type": "application/json; charset=UTF-8" }),
+            body: jsonBody
+          });
+          if (!res.ok) throw httpErr(res.status, `Google Drive 파일 업데이트 실패 (HTTP ${res.status}).`);
+          saved = await res.json();
+        } else {
+          const { parentId, fileName } = await resolveParentAndName(relPath, true);
+          const boundary = "sh_byos_" + Math.random().toString(36).slice(2);
+          const metaPart = JSON.stringify({ name: fileName, parents: [parentId], mimeType: "application/json" });
+          const multipart = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metaPart}\r\n--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${jsonBody}\r\n--${boundary}--`;
+          const res = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime,version", {
+            method: "POST",
+            headers: authHeaders({ "Content-Type": `multipart/related; boundary=${boundary}` }),
+            body: multipart
+          });
+          if (!res.ok) throw httpErr(res.status, `Google Drive 파일 생성 실패 (HTTP ${res.status}).`);
+          saved = await res.json();
+        }
+        return {
+          fileId: saved.id,
+          etag: saved.modifiedTime || String(saved.version || (doc.meta && doc.meta.rev) || 1),
+          shareRef: `gd:${saved.id}`,
+          shareHash: `#s/gd/${saved.id}`
+        };
+      },
+      async remove(relPath) {
+        const existing = await findFile(relPath);
+        if (!existing) return;
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(existing.id)}`, {
+          method: "DELETE",
+          headers: authHeaders()
+        });
+        if (!res.ok && res.status !== 404) throw httpErr(res.status, `Google Drive 파일 삭제 실패 (HTTP ${res.status}).`);
+      }
+    };
+  }
+
+  function createOneDriveAdapter(opts) {
+    const o = opts || {};
+    const getToken = typeof o.getAccessToken === "function" ? o.getAccessToken : () => o.accessToken || "";
+    const rootFolderName = o.rootFolder || "iseohyun-data";
+    const GRAPH = "https://graph.microsoft.com/v1.0/me/drive/special/approot";
+
+    const authHeaders = (extra) => {
+      const token = getToken();
+      if (!token) throw httpErr(401, "OneDrive 액세스 토큰이 필요합니다 (Files.ReadWrite.AppFolder 스코프).");
+      return Object.assign({ Authorization: `Bearer ${token}` }, extra || {});
+    };
+
+    const normPath = (relPath) => {
+      const clean = String(relPath || "").replace(/^\/+/, "").replace(/^iseohyun-data\//, "");
+      return `${rootFolderName}/${clean}`.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+    };
+
+    return {
+      provider: "onedrive",
+      async list(kind) {
+        const suffix = kind ? `.${kind}.json` : ".json";
+        const baseRes = await fetch(`${GRAPH}:/${encodeURIComponent(rootFolderName)}:/children?$top=200`, {
+          headers: authHeaders(),
+          cache: "no-cache"
+        });
+        if (baseRes.status === 404) return [];
+        if (!baseRes.ok) throw httpErr(baseRes.status, `OneDrive 목록 조회 실패 (HTTP ${baseRes.status}).`);
+        const base = await baseRes.json();
+        const out = [];
+        const walk = async (items, prefix) => {
+          for (const it of (items || [])) {
+            if (it.folder) {
+              const subRes = await fetch(`${GRAPH}:/${normPath(prefix ? `${prefix}/${it.name}` : it.name)}:/children?$top=200`, {
+                headers: authHeaders(),
+                cache: "no-cache"
+              });
+              if (subRes.ok) {
+                const sub = await subRes.json();
+                await walk(sub.value, prefix ? `${prefix}/${it.name}` : it.name);
+              }
+            } else if (typeof it.name === "string" && it.name.endsWith(suffix)) {
+              out.push({
+                kind: kind || (it.name.match(/\.([a-z-]+)\.json$/) || [])[1] || "byos",
+                id: it.name.replace(/\.[a-z-]+\.json$/i, ""),
+                title: it.name,
+                path: prefix ? `${prefix}/${it.name}` : it.name,
+                fileId: it.id,
+                updatedAt: it.lastModifiedDateTime,
+                visibility: "private"
+              });
+            }
+          }
+        };
+        await walk(base.value, "");
+        return out;
+      },
+      async load(relPath) {
+        const p = normPath(relPath);
+        const metaRes = await fetch(`${GRAPH}:/${p}`, { headers: authHeaders(), cache: "no-cache" });
+        if (!metaRes.ok) throw httpErr(metaRes.status, `OneDrive 문서를 찾을 수 없습니다 (HTTP ${metaRes.status}): ${relPath}`);
+        const meta = await metaRes.json();
+        const res = await fetch(`${GRAPH}:/${p}:/content`, { headers: authHeaders(), cache: "no-cache" });
+        if (!res.ok) throw httpErr(res.status, `OneDrive 파일 읽기 실패 (HTTP ${res.status}).`);
+        const doc = await res.json();
+        return { doc, fileId: meta.id, etag: meta.eTag || meta.lastModifiedDateTime || String((doc.meta && doc.meta.rev) || 1) };
+      },
+      async save(relPath, doc, saveOpts) {
+        const check = validateEnvelope(doc);
+        if (!check.ok) throw new Error(check.errors.join(" "));
+        const p = normPath(relPath);
+        const headers = authHeaders({ "Content-Type": "application/json; charset=UTF-8" });
+        if (saveOpts && saveOpts.expectedEtag) headers["If-Match"] = String(saveOpts.expectedEtag);
+        const res = await fetch(`${GRAPH}:/${p}:/content`, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(doc, null, 2)
+        });
+        if (res.status === 412) throw httpErr(409, "충돌 감지: 다른 기기에서 OneDrive 파일이 수정되었습니다.");
+        if (!res.ok) throw httpErr(res.status, `OneDrive 파일 저장 실패 (HTTP ${res.status}).`);
+        const saved = await res.json();
+        return {
+          fileId: saved.id,
+          etag: saved.eTag || saved.lastModifiedDateTime || String((doc.meta && doc.meta.rev) || 1),
+          shareRef: `od:${saved.id}`,
+          shareHash: `#s/od/${saved.id}`
+        };
+      },
+      async remove(relPath) {
+        const res = await fetch(`${GRAPH}:/${normPath(relPath)}`, {
+          method: "DELETE",
+          headers: authHeaders()
+        });
+        if (!res.ok && res.status !== 404) throw httpErr(res.status, `OneDrive 파일 삭제 실패 (HTTP ${res.status}).`);
+      }
+    };
+  }
+
   return {
     SPEC,
     BYOS_CLOUD_PROVIDERS,
@@ -711,6 +1012,8 @@
     exportJsonFile,
     readJsonFile,
     createLocalAdapter,
+    createGoogleDriveAdapter,
+    createOneDriveAdapter,
     createGitHubGistAdapter
   };
 });

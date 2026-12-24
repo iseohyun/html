@@ -60,12 +60,14 @@ BYOS에서는 별도의 공유 DB 서버를 두지 않고, **링크 하나에 �
 # 1) 링크 있는 누구나(anyoneWithLink) 공유된 파일 — 상대방 비로그인도 가능
 GET https://www.googleapis.com/drive/v3/files/{fileId}?alt=media&key={APP_PUBLIC_API_KEY}
 
-# 2) 지정 이메일(emails)로 공유된 파일 — 상대방 Google 로그인 OAuth 토큰 사용
+# 2) 지정 이메일(emails)로 공유된 파일 또는 로그인한 본인 — OAuth 토큰 단독 사용 (?key= 동시 전송 금지)
 GET https://www.googleapis.com/drive/v3/files/{fileId}?alt=media
 Authorization: Bearer {VIEWER_OAUTH_ACCESS_TOKEN}
 ```
 
-- `APP_PUBLIC_API_KEY`는 Google Cloud Console에서 **HTTP 리퍼러(앱 도메인) 제한**과 **Google Drive API 전용 제한**을 반드시 겁니다.
+- **`Bearer` 토큰과 `?key=` 분리 호출 필수 (`byos-gdrive-auth-key-separation`)**: `accessToken`이 있을 때는 반드시 `Authorization: Bearer`만으로 먼저 요청하고 `?key=`를 함께 붙이지 않습니다. 둘을 동시에 보내면 API 키 제한(`API_KEY_SERVICE_BLOCKED`)이 걸린 환경에서 유효한 본인 토큰까지 함께 `403`으로 차단됩니다. `accessToken`이 없거나 `401`/`403`/`404`(만료 또는 타인의 공개 파일) 응답일 때만 `?key={APP_PUBLIC_API_KEY}`로 공개 조회를 폴백 시도합니다.
+- **GCP 프로젝트당 1회 필수 설정 (일반 사용자는 불필요)**: 비로그인 사용자가 `#s/gd/{fileId}` 공개 링크를 열 수 있으려면, 앱이 사용하는 `APP_PUBLIC_API_KEY`의 Google Cloud Console **API 제한사항(API restrictions)**에 **`Google Drive API`(`drive.googleapis.com`)**가 반드시 허용되어 있어야 합니다(HTTP 리퍼러에 앱 도메인 제한 권장). `iseohyun` 공용 Firebase 프로젝트를 쓰는 앱은 이미 1회 설정으로 모두 공유되며, **신규 GCP 프로젝트를 쓰는 앱**만 최초 1회 이 설정을 켜면 됩니다.
+- **오류 시 재연결 안내**: `#s/gd/` 읽기 실패 시(지정 계정 공유·권한 부족 등) 오류 화면에 **「Google 계정으로 다시 열기」** 버튼을 제공해 인증 후 자동으로 재조회합니다.
 - `drive.google.com/uc?export=download` URL은 CORS가 차단되므로 브라우저 `fetch()`에서 쓰지 않습니다.
 
 ## GitHub Gist · 저장소 CORS 조회 규격
