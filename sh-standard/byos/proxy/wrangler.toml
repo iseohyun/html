@@ -1,0 +1,9 @@
+name = "sh-byos-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://iseohyun.com,https://*.iseohyun.com,http://localhost:*,http://127.0.0.1:*"
+
+# 선택: Google Drive API가 허용된 공개 API Key를 시크릿으로 등록하면 API v3 우선, 미등록 시 uc?export=download 폴백 사용
+# npx wrangler secret put GDRIVE_API_KEY
