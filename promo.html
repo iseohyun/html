@@ -86,8 +86,8 @@
         padding: 14px 12px;
         border-radius: 14px;
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        border: 1px solid color-mix(in srgb, var(--line, #e2e8f0) 65%, transparent);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
         color: #1e293b;
         cursor: pointer;
         user-select: none;
@@ -153,8 +153,8 @@
         min-width: 0;
         border-radius: 14px;
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        border: 1px solid color-mix(in srgb, var(--line, #e2e8f0) 65%, transparent);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
         cursor: pointer;
         user-select: none;
         text-align: center;
@@ -230,9 +230,9 @@
         flex-direction: column;
         gap: 6px;
         padding: 8px 10px 12px;
-        border-radius: 14px;
-        background: #f1f5f9;
-        border: 1px dashed #cbd5e1;
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--sunken, #f1f5f9) 70%, transparent);
+        border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 80%, transparent);
         user-select: none;
         transition: box-shadow 0.18s ease, border-color 0.18s ease;
       }
@@ -289,7 +289,8 @@
         min-width: 0;
         border-radius: 12px;
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid color-mix(in srgb, var(--line, #e2e8f0) 65%, transparent);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 3px 10px rgba(15, 23, 42, 0.03);
         text-align: center;
       }
 
@@ -1032,6 +1033,27 @@
     </style>
 
     <div id="promo-page-wrapper">
+      <!-- 전체 화면 로딩 스테이지 (WebApp Common GUI 표준: 홈 아이콘 4획 시계방향 순차 드로잉 + 좌→우 타이핑 멘트) -->
+      <div class="site-loading-stage" id="promo-loading-stage" role="status" aria-live="polite" aria-busy="true">
+        <svg class="site-loading-logo" viewBox="0 0 500 500" aria-hidden="true">
+          <g class="sl-guide">
+            <path d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
+            <path d="M 99 289 C 183 296 239 392 188 468"/>
+            <path d="M 246 311 C 335 320 324 390 291 462"/>
+            <path d="M 341 267 C 339 260 360 313 400 309"/>
+          </g>
+          <path class="sl-stroke sl-s1" pathLength="100" d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
+          <path class="sl-stroke sl-s2" pathLength="100" d="M 99 289 C 183 296 239 392 188 468"/>
+          <path class="sl-stroke sl-s3" pathLength="100" d="M 246 311 C 335 320 324 390 291 462"/>
+          <path class="sl-stroke sl-s4" pathLength="100" d="M 341 267 C 339 260 360 313 400 309"/>
+        </svg>
+        <div class="site-loading-typing">
+          <span class="site-loading-typing-ghost" id="promo-loading-ghost">iseohyun.com 화면을 준비하고 있습니다…</span>
+          <span class="site-loading-typing-live" id="promo-loading-live"></span>
+        </div>
+      </div>
+
+      <div id="promo-main-content" hidden>
       <!-- 맨 윗줄: 앱 받기. Android는 앱 허브 APK(주소는 /apps/apps.json에서 읽음) -->
       <div class="promo-download-row" aria-label="앱 받기">
         <a class="promo-download-tile" id="promo-download-android"
@@ -1048,6 +1070,7 @@
 
       <!-- promo.json 동적 렌더링 영역 -->
       <div id="promo-sections-root"></div>
+      </div>
 
       <!-- 1. 카드 상세 정보 팝업 (Detail Modal) -->
       <div class="promo-detail-overlay" id="promo-detail-modal" role="dialog" aria-modal="true" aria-label="상세 정보">
@@ -1088,6 +1111,100 @@
           .catch(function () { /* 릴리스 페이지 링크 그대로 둠 */ });
 
         const rootEl = document.getElementById('promo-sections-root');
+        const loadingStageEl = document.getElementById('promo-loading-stage');
+        const mainContentEl = document.getElementById('promo-main-content');
+        const typingGhostEl = document.getElementById('promo-loading-ghost');
+        const typingLiveEl = document.getElementById('promo-loading-live');
+
+        // Loading Stage 표준 타이핑 멘트 (완성 길이 사전 확보 + 좌→우 전개 + 지우기 금지)
+        const LOADING_MESSAGES = [
+          'iseohyun.com 화면을 준비하고 있습니다…',
+          '프로젝트 목록을 불러오는 중입니다…'
+        ];
+        let typingTimer = null;
+        let typingStopped = false;
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function startLoadingTyping() {
+          if (!typingGhostEl || !typingLiveEl) return;
+          typingStopped = false;
+          if (reducedMotion) {
+            typingGhostEl.textContent = LOADING_MESSAGES[0];
+            typingLiveEl.textContent = LOADING_MESSAGES[0];
+            return;
+          }
+          let msgIdx = 0;
+          let charIdx = 0;
+          function tick() {
+            if (typingStopped) return;
+            const full = LOADING_MESSAGES[msgIdx];
+            typingGhostEl.textContent = full;
+            charIdx += 1;
+            typingLiveEl.textContent = full.slice(0, charIdx);
+            if (charIdx < full.length) {
+              typingTimer = setTimeout(tick, 42);
+            } else {
+              typingTimer = setTimeout(function () {
+                if (typingStopped) return;
+                msgIdx = (msgIdx + 1) % LOADING_MESSAGES.length;
+                charIdx = 0;
+                typingLiveEl.textContent = '';
+                tick();
+              }, 1500);
+            }
+          }
+          tick();
+        }
+
+        function stopLoadingTyping() {
+          typingStopped = true;
+          if (typingTimer) {
+            clearTimeout(typingTimer);
+            typingTimer = null;
+          }
+        }
+
+        const triggeredByHomeClick = !!window.__homeLoadingRequested;
+        window.__homeLoadingRequested = false;
+        const loadStartedAt = Date.now();
+        // 홈 버튼 클릭 시에는 4획 완성 1사이클(약 1.35초)을 보여준 뒤 자연스럽게 전환한다
+        const MIN_HOME_LOADING_MS = triggeredByHomeClick && !reducedMotion ? 1350 : 0;
+
+        startLoadingTyping();
+
+        function finishLoadingStage() {
+          if (!loadingStageEl || !mainContentEl) return;
+          const elapsed = Date.now() - loadStartedAt;
+          const wait = Math.max(0, MIN_HOME_LOADING_MS - elapsed);
+          const reveal = function () {
+            stopLoadingTyping();
+            if (!loadingStageEl.isConnected) return;
+            loadingStageEl.setAttribute('aria-busy', 'false');
+            loadingStageEl.hidden = true;
+            mainContentEl.hidden = false;
+          };
+          if (wait > 0) setTimeout(reveal, wait);
+          else reveal();
+        }
+
+        window.__replayHomeLoading = function () {
+          if (!loadingStageEl || !mainContentEl) return;
+          mainContentEl.hidden = true;
+          loadingStageEl.hidden = false;
+          loadingStageEl.setAttribute('aria-busy', 'true');
+          startLoadingTyping();
+          setTimeout(function () {
+            stopLoadingTyping();
+            if (!loadingStageEl.isConnected) return;
+            loadingStageEl.setAttribute('aria-busy', 'false');
+            loadingStageEl.hidden = true;
+            mainContentEl.hidden = false;
+          }, reducedMotion ? 0 : 1350);
+        };
+
+        if (window.SiteModules && typeof window.SiteModules.registerPageCleanup === 'function') {
+          window.SiteModules.registerPageCleanup(stopLoadingTyping);
+        }
         const detailModal = document.getElementById('promo-detail-modal');
         const detailTitleGroup = document.getElementById('promo-detail-title-group');
         const detailBody = document.getElementById('promo-detail-body');
@@ -1939,6 +2056,7 @@
           })
           .then(function (data) {
             renderPromoSections(data);
+            finishLoadingStage();
             window.__promoRerender = function () {
               if (cachedPromoData && rootEl.isConnected) renderPromoSections(cachedPromoData);
             };
@@ -1950,6 +2068,7 @@
           })
           .catch(function (err) {
             console.error('[Promo] JSON 로드 오류:', err);
+            finishLoadingStage();
             rootEl.innerHTML = '<p style="color:#dc2626;">홍보 데이터를 불러오지 못했습니다: ' + escapeHtml(err.message) + '</p>';
           });
       })();

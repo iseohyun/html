@@ -29,8 +29,14 @@ window.SiteModules.Header = (function () {
 
   let root = null;
   let openKind = null;
+  let pendingOpenTimer = null;
   let toastTimer = null;
   let settingsHidden = false;
+  const OVERLAY_HANDOFF_MS = 260;
+
+  function handoffDelayMs() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : OVERLAY_HANDOFF_MS;
+  }
   let backTargetHash = null;
   let customShareHandler = null;
   const panels = { filter: null, settings: null };
@@ -97,6 +103,7 @@ window.SiteModules.Header = (function () {
       if (backTargetHash) window.location.hash = backTargetHash;
     });
     bindTabStrip();
+    bindAutoHideOnScroll();
     syncMenuSide();
 
     window.addEventListener("keydown", (e) => {
@@ -287,13 +294,70 @@ window.SiteModules.Header = (function () {
     document.querySelectorAll('.set-card [data-setting="theme"]').forEach(b => b.setAttribute("aria-pressed", String(b.dataset.value === theme)));
   }
 
-  function togglePanel(kind) {
-    if (!panels[kind]) return;
-    if (openKind === kind) {
-      closePanel();
-      return;
-    }
+  function setHeaderHidden(hidden) {
+    if (!root) return;
+    root.classList.toggle("is-scroll-hidden", !!hidden);
+  }
 
+  function showHeader() {
+    setHeaderHidden(false);
+  }
+
+  // 스크롤 방향에 따른 헤더 자동 숨김(기본 기능): 아래로 스크롤 시 숨기고 위로 스크롤·상단·패널 열림 시 다시 표시
+  function bindAutoHideOnScroll() {
+    let lastTop = 0;
+    let accum = 0;
+    const SHOW_TOP_PX = 24;
+    const HIDE_START_PX = 64;
+    const HIDE_DELTA_PX = 14;
+    const SHOW_DELTA_PX = -10;
+
+    const getTop = () => {
+      const main = document.getElementById("app-main");
+      return main ? main.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
+    };
+
+    const onScroll = () => {
+      const Settings = window.SiteModules && window.SiteModules.Settings;
+      if (Settings && typeof Settings.get === "function" && Settings.get("autoHideHeader") === "false") {
+        accum = 0;
+        setHeaderHidden(false);
+        return;
+      }
+
+      const top = getTop();
+      const delta = top - lastTop;
+      lastTop = top;
+
+      const Nav = window.SiteModules && window.SiteModules.Navigation;
+      const overlayOpen = !!(Nav && typeof Nav.isOverlayPanelOpen === "function" && Nav.isOverlayPanelOpen());
+      if (top <= SHOW_TOP_PX || openKind || overlayOpen) {
+        accum = 0;
+        setHeaderHidden(false);
+        return;
+      }
+
+      // 방향이 바뀌면 누적 이동량 초기화
+      if ((delta > 0 && accum < 0) || (delta < 0 && accum > 0)) accum = 0;
+      accum += delta;
+
+      if (top > HIDE_START_PX && accum >= HIDE_DELTA_PX) {
+        setHeaderHidden(true);
+        accum = 0;
+      } else if (accum <= SHOW_DELTA_PX) {
+        setHeaderHidden(false);
+        accum = 0;
+      }
+    };
+
+    // app-main 은 navigation.js 가 window scroll 이벤트를 함께 중계하므로 window 리스너로 통합 감지
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("hashchange", showHeader);
+  }
+
+  function openPanelNow(kind) {
+    if (!panels[kind]) return;
+    showHeader();
     const content = el("header-drop-content");
     content.replaceChildren(panels[kind]);
     if (kind === "settings") syncThemeButtons();   // 전체 설정 페이지에서 바꿨을 수 있다
@@ -305,7 +369,39 @@ window.SiteModules.Header = (function () {
     });
   }
 
+  function togglePanel(kind) {
+    if (!panels[kind]) return;
+    if (pendingOpenTimer) {
+      clearTimeout(pendingOpenTimer);
+      pendingOpenTimer = null;
+    }
+    if (openKind === kind) {
+      closePanel();
+      return;
+    }
+
+    // 미고정(덮기) 사이드 서랍이 열려 있으면 먼저 완전히 닫힌 뒤 드롭다운을 연다(고정 서랍은 유지)
+    const Nav = window.SiteModules && window.SiteModules.Navigation;
+    if (Nav && typeof Nav.isOverlayPanelOpen === "function" && Nav.isOverlayPanelOpen()) {
+      Nav.closeOverlayPanel();
+      const delay = handoffDelayMs();
+      if (delay > 0) {
+        pendingOpenTimer = setTimeout(() => {
+          pendingOpenTimer = null;
+          openPanelNow(kind);
+        }, delay);
+        return;
+      }
+    }
+
+    openPanelNow(kind);
+  }
+
   function closePanel() {
+    if (pendingOpenTimer) {
+      clearTimeout(pendingOpenTimer);
+      pendingOpenTimer = null;
+    }
     if (!openKind) return;
     openKind = null;
     const drop = el("header-drop");
@@ -314,6 +410,10 @@ window.SiteModules.Header = (function () {
       const btn = el(`header-${k}-btn`);
       if (btn) btn.setAttribute("aria-expanded", "false");
     });
+  }
+
+  function isPanelOpen() {
+    return !!openKind;
   }
 
   /** 필터가 걸려 있으면 필터 아이콘에 점을 찍는다. */
@@ -453,6 +553,8 @@ window.SiteModules.Header = (function () {
     setPanels: setPanels,
     togglePanel: togglePanel,
     closePanel: closePanel,
+    isPanelOpen: isPanelOpen,
+    showHeader: showHeader,
     setFilterActive: setFilterActive,
     setActions: setActions,
     updateAction: updateAction,

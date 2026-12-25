@@ -121,6 +121,7 @@ window.SiteModules.Settings = (function () {
     fontScale: "1",
     fontFamily: "default",
     railSide: "left",
+    autoHideHeader: "true",
     accent: "auto",
     ui: "auto",
     mapSea: "theme",
@@ -144,6 +145,7 @@ window.SiteModules.Settings = (function () {
     fontScale: FONT_SCALES,
     fontFamily: FONT_FAMILIES,
     railSide: RAIL_SIDES,
+    autoHideHeader: [{ value: "true", label: "켜짐" }, { value: "false", label: "꺼짐" }],
     mapSea: MAP_SEAS,
     mapPrefetch: MAP_PREFETCH_OPTIONS,
     mapLayer: MAP_LAYERS,
@@ -365,6 +367,10 @@ window.SiteModules.Settings = (function () {
 
     if (current.railSide === "right") rootEl.setAttribute("data-rail-side", "right");
     else rootEl.removeAttribute("data-rail-side");
+
+    if (current.autoHideHeader === "false" && window.SiteModules && window.SiteModules.Header && typeof window.SiteModules.Header.showHeader === "function") {
+      window.SiteModules.Header.showHeader();
+    }
 
     if (!current.mapSea || current.mapSea === "theme") {
       rootEl.style.removeProperty("--map-sea");
@@ -1733,6 +1739,7 @@ window.SiteModules.Settings = (function () {
     basic.card.appendChild(createFontScaleRow());
     basic.card.appendChild(createChoiceRow("글꼴", "fontFamily"));
     basic.card.appendChild(createChoiceRow("레일 위치", "railSide"));
+    basic.card.appendChild(createChoiceRow("헤더 자동 숨김", "autoHideHeader"));
     accentRowEls = ACCENT_ROWS.map(createAccentRow);
     accentRowEls.forEach(el => basic.card.appendChild(el));
 

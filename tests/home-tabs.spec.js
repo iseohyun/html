@@ -5,16 +5,25 @@ test.describe('헤더 탭과 홈의 리스트 보기', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
   });
 
-  test('홈은 프로젝트(iseohyun.com)이고, 레일 달력 아이콘으로 이동하면 제목 「일정」에 잔디 · 달력 · 리스트 탭이 나오며, 햄버거 메뉴는 모바일에서만 보인다', async ({ page }) => {
+  test('최초 방문 홈은 Welcome, 2차 이상 방문은 프로젝트(iseohyun.com)이며, 레일 달력 아이콘으로 이동하면 제목 「일정」에 잔디 · 달력 · 리스트 탭이 나오고, 햄버거 메뉴는 모바일에서만 보인다', async ({ page }) => {
+    // 1차(최초) 방문: Welcome 페이지가 기본으로 열리고 1번 탭(Welcome)이 선택된다
     await page.goto('/index.html');
     const tabs = page.locator('#header-tabs .app-tab');
-    await expect(page.locator('#promo-page-wrapper')).toBeVisible();
+    await expect(page.locator('#welcome-page-wrapper')).toBeVisible();
     await expect(page.locator('#header-title')).toHaveText('iseohyun.com');
     await expect(page.locator('#header-menu-btn')).toBeHidden();
     await expect(page.locator('#header-share-btn')).toBeHidden();
-    await expect(tabs).toHaveText(['프로젝트', '서브사이트 지도']);
+    await expect(tabs).toHaveText(['Welcome', '프로젝트', '서브사이트 지도']);
     await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('#header-filter-btn')).toBeHidden();
+    await expect(page.locator('#welcome-page-wrapper .wl-showcase')).toHaveCount(7);
+    await expect(page.locator('#wl-enter-btn')).toHaveText(/환영합니다/);
+    await expect(page.locator('.wl-skip-caption')).toHaveText('welcome page skip');
+
+    // 2차 방문(새로고침): 프로젝트(/promo.html)가 기본 화면으로 열리고 2번 탭(프로젝트)이 선택된다
+    await page.goto('/index.html');
+    await expect(page.locator('#promo-page-wrapper')).toBeVisible();
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
 
     // 레일의 달력 아이콘으로 이동하면 제목은 「일정」, 본문 타이틀은 없고, 기본은 잔디(1년 보기), 헤더 탭은 잔디 · 달력 · 리스트
     await page.locator('#nav-calendar').click();

@@ -126,12 +126,25 @@ window.SiteModules.Navigation = (function () {
     { id: "calendar", label: "달력", href: "#/calendar/month" },
     { id: "list", label: "리스트", href: "#/list" }
   ];
-  const PROMO_TAB = { id: "promo", label: "프로젝트", href: "#/" };
+  const WELCOME_TAB = { id: "welcome", label: "Welcome", href: "#/welcome.html" };
+  const PROMO_TAB = { id: "promo", label: "프로젝트", href: "#/promo.html" };
   const SUBSITES_TAB = { id: "subsites", label: "서브사이트 지도", href: "#/subsites.html" };
-  const HOME_TOP_TABS = [PROMO_TAB, SUBSITES_TAB];
+  const HOME_TOP_TABS = [WELCOME_TAB, PROMO_TAB, SUBSITES_TAB];
+  const WELCOME_PATH = "/welcome.html";
   const PROMO_PATH = "/promo.html";
   const SUBSITES_PATH = "/subsites.html";
   const CALENDAR_PATH = "/calendar";
+  const FIRST_VISIT_KEY = "iseohyun_visited_v1";
+
+  function resolveDefaultHomePath() {
+    try {
+      if (!localStorage.getItem(FIRST_VISIT_KEY)) {
+        localStorage.setItem(FIRST_VISIT_KEY, "1");
+        return WELCOME_PATH;
+      }
+    } catch (e) { /* ignore */ }
+    return PROMO_PATH;
+  }
   // 개론이 있는 묶음의 탭 줄에서 개론 탭의 이름
   const OVERVIEW_TAB_LABEL = "개론";
   // 자동 개론의 묶음 카드에 미리 보여 주는 하위 항목의 수
@@ -143,7 +156,7 @@ window.SiteModules.Navigation = (function () {
   // 늦게 그려지는 화면에서 스크롤 위치를 되돌리려고 기다리는 최대 시간
   const SCROLL_RESTORE_WAIT_MS = 1500;
   // hierarchy.json에 없어도 SPA 본문으로 로드 가능한 루트 문서
-  const KNOWN_ROOT_ARTICLES = ["/index.html", "/info.html", "/opensource.html", "/qna.html", "/map.html", "/promo.html", "/subsites.html", "/settings.html", "/settings-keys.html", "/"];
+  const KNOWN_ROOT_ARTICLES = ["/index.html", "/welcome.html", "/info.html", "/opensource.html", "/qna.html", "/map.html", "/promo.html", "/subsites.html", "/settings.html", "/settings-keys.html", "/"];
   // registerPageCleanup을 쓰지 않는 기존 소프로젝트들이 남기는 전역 이름 (신규 프로젝트는 registerPageCleanup 사용)
   const LEGACY_PAGE_GLOBALS = [
     "init", "initApp", "rebuildGrid", "positionTooltip", "guide", "stepsData", "inputs",
@@ -164,6 +177,35 @@ window.SiteModules.Navigation = (function () {
   let lastNonSettingsHash = "";
   // 지금 문서가 addRailItem 으로 더한 레일 항목: { options, nav, pane, isOpen }
   const pageRailItems = [];
+  let pendingSidebarOpenTimer = null;
+  const HEADER_DROP_HANDOFF_MS = 280;
+
+  function isOverlayPanelOpen() {
+    const container = document.getElementById("sidebar-container");
+    const panel = document.getElementById("sidebar-panel");
+    if (!container || !panel) return false;
+    if (window.innerWidth <= MOBILE_BREAKPOINT) return container.classList.contains("active");
+    return !panel.classList.contains("collapsed") && !isPanelPinned();
+  }
+
+  function closeOverlayPanel() {
+    if (pendingSidebarOpenTimer) { clearTimeout(pendingSidebarOpenTimer); pendingSidebarOpenTimer = null; }
+    if (isOverlayPanelOpen()) trigBoard("hidden");
+  }
+
+  function openAfterHeaderDropCloses(openFn, targetPanelKey) {
+    if (pendingSidebarOpenTimer) { clearTimeout(pendingSidebarOpenTimer); pendingSidebarOpenTimer = null; }
+    const Header = window.SiteModules && window.SiteModules.Header;
+    const willBeOverlay = window.innerWidth <= MOBILE_BREAKPOINT || !isPanelPinned(targetPanelKey);
+    if (willBeOverlay && Header && typeof Header.isPanelOpen === "function" && Header.isPanelOpen()) {
+      Header.closePanel();
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) openFn();
+      else pendingSidebarOpenTimer = setTimeout(() => { pendingSidebarOpenTimer = null; openFn(); }, HEADER_DROP_HANDOFF_MS);
+      return;
+    }
+    openFn();
+  }
 
   /**
    * 페이지 종속 스크립트가 SPA 전환 시 실행할 정리 함수를 등록한다. (onLeave 는 같은 함수의 다른 이름)
@@ -328,17 +370,20 @@ window.SiteModules.Navigation = (function () {
 
   // 레일 탭을 누른 것처럼 그 탭의 패널을 연다
   function activateRailTab(tabEl) {
-    getRailTabs().forEach(other => other.classList.remove("active"));
-    document.querySelectorAll("#sidebar-panel .tab-pane").forEach(pane => pane.classList.remove("active"));
-
-    tabEl.classList.add("active");
-    if (tabEl.id === "nav-search") window.SiteModules.Search.ensureIndex();
-    const paneEl = document.getElementById(tabEl.getAttribute("data-tab"));
-    if (paneEl) paneEl.classList.add("active");
-    updatePanelTitle();
-    applyActivePanelPrefs(tabEl.getAttribute("data-tab"));
-    trigBoard("visible");
-    syncPageRailItems();
+    const targetTabKey = tabEl.getAttribute("data-tab");
+    const doActivate = () => {
+      getRailTabs().forEach(other => other.classList.remove("active"));
+      document.querySelectorAll("#sidebar-panel .tab-pane").forEach(pane => pane.classList.remove("active"));
+      tabEl.classList.add("active");
+      if (tabEl.id === "nav-search") window.SiteModules.Search.ensureIndex();
+      const paneEl = document.getElementById(targetTabKey);
+      if (paneEl) paneEl.classList.add("active");
+      updatePanelTitle();
+      applyActivePanelPrefs(targetTabKey);
+      trigBoard("visible");
+      syncPageRailItems();
+    };
+    openAfterHeaderDropCloses(doActivate, targetTabKey);
   }
 
   const INFO_SUBPAGES = new Set(["/info.html", "/opensource.html", "/qna.html", "/settings-keys.html"]);
@@ -518,8 +563,8 @@ window.SiteModules.Navigation = (function () {
         selected: view.id === currentView
       }));
     }
-    if (isHome || urlPath === PROMO_PATH || urlPath === SUBSITES_PATH) {
-      const currentTabId = urlPath === SUBSITES_PATH ? "subsites" : "promo";
+    if (isHome || urlPath === WELCOME_PATH || urlPath === PROMO_PATH || urlPath === SUBSITES_PATH) {
+      const currentTabId = urlPath === WELCOME_PATH ? "welcome" : (urlPath === SUBSITES_PATH ? "subsites" : "promo");
       return HOME_TOP_TABS.map(tab => ({
         label: tab.label,
         href: tab.href,
@@ -643,10 +688,10 @@ window.SiteModules.Navigation = (function () {
         <div class="nav-group">
           <div class="nav-item" id="nav-home" data-tooltip="홈으로 이동">
             <svg viewBox="0 0 500 500" style="width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-linecap: round; stroke-width: 46px;">
-              <path d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
-              <path d="M 99 289 C 183 296 239 392 188 468"/>
-              <path d="M 246 311 C 335 320 324 390 291 462" style="stroke-miterlimit: 17;"/>
-              <path d="M 341 267 C 339 260 360 313 400 309" style="stroke-miterlimit: 17;"/>
+              <path class="nh-s1" pathLength="100" d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
+              <path class="nh-s2" pathLength="100" d="M 99 289 C 183 296 239 392 188 468"/>
+              <path class="nh-s3" pathLength="100" d="M 246 311 C 335 320 324 390 291 462" style="stroke-miterlimit: 17;"/>
+              <path class="nh-s4" pathLength="100" d="M 341 267 C 339 260 360 313 400 309" style="stroke-miterlimit: 17;"/>
             </svg>
           </div>
           <div class="nav-item" id="nav-sitemap" data-tab="tab-sitemap" data-tooltip="사이트맵" data-panel-title="사이트맵">
@@ -969,8 +1014,8 @@ window.SiteModules.Navigation = (function () {
     } else if (!hash || hash === "#" || hash === "#/" || hash === "#/index.html" || hash === "#index.html") {
       const path = window.location.pathname;
       if (hash === "#/" || hash === "#/index.html" || hash === "#index.html" || path === "/" || path.endsWith("/") || path === "/index.html" || path.endsWith("/index.html") || !!document.getElementById("site-history")) {
-        // 기본 화면(index)은 프로젝트(/promo.html)
-        loadPageRoute(PROMO_PATH);
+        // 최초 방문자는 Welcome(/welcome.html), 2차 이상 방문자는 프로젝트(/promo.html)가 기본 화면
+        loadPageRoute(resolveDefaultHomePath());
       } else {
         // 서브페이지 직접 진입 (해시 없음): 기존 article 구조와 내용을 유지하면서 상태 데이터만 갱신
         postLoadPageActions(false, path, document.title);
@@ -1486,6 +1531,7 @@ window.SiteModules.Navigation = (function () {
         const found = populateDocState(list, state.currentPath);
         if (!found) {
           const fallbackTitles = {
+            "/welcome.html": "Welcome",
             "/promo.html": "홍보",
             "/subsites.html": "서브사이트 지도",
             "/info.html": "사이트 소개",
@@ -1558,11 +1604,12 @@ window.SiteModules.Navigation = (function () {
       window.SiteModules.Document.init();
     }
 
-    // 헤더: 기본 페이지(프로젝트 · 서브사이트 지도)는 "iseohyun.com", 달력 화면은 "일정"
-    const isPromoHome = urlPath === PROMO_PATH || urlPath === SUBSITES_PATH;
+    // 헤더: 기본 페이지(Welcome · 프로젝트 · 서브사이트 지도)는 "iseohyun.com", 달력 화면은 "일정"
+    const isPromoHome = urlPath === WELCOME_PATH || urlPath === PROMO_PATH || urlPath === SUBSITES_PATH;
     const isCalendarPage = urlPath === CALENDAR_PATH;
     const headerTitle = isCalendarPage ? "일정" : (isHome || isPromoHome) ? "iseohyun.com" : (state.cur_doc.title || docTitle || "");
     window.SiteModules.Header.setTitle(headerTitle);
+    if (typeof window.SiteModules.Header.showHeader === "function") window.SiteModules.Header.showHeader();
     window.SiteModules.Header.setTabs(buildHeaderTabs(isHome, urlPath));
     syncSettingsHeader(isHome ? "/index.html" : urlPath);
     const calBtn = document.getElementById("nav-calendar");
@@ -2005,19 +2052,21 @@ window.SiteModules.Navigation = (function () {
       applyActivePanelPrefs();
     });
 
+    const goHomeWithLoading = () => {
+      try { localStorage.setItem(FIRST_VISIT_KEY, "1"); } catch (e) { /* ignore */ }
+      window.__homeLoadingRequested = true;
+      const isAlreadyPromo = window.SiteModules.state && window.SiteModules.state.currentPath === PROMO_PATH;
+      if (isAlreadyPromo && typeof window.__replayHomeLoading === "function") {
+        window.__homeLoadingRequested = false;
+        window.__replayHomeLoading();
+      } else {
+        window.location.hash = "#/promo.html";
+      }
+    };
     const navHomeBtn = document.getElementById("nav-home");
-    if (navHomeBtn) {
-      navHomeBtn.addEventListener("click", () => {
-        window.location.hash = "#/";
-      });
-    }
-
+    if (navHomeBtn) navHomeBtn.addEventListener("click", goHomeWithLoading);
     const homeBtn = document.getElementById("home-btn");
-    if (homeBtn) {
-      homeBtn.addEventListener("click", () => {
-        window.location.hash = "#/";
-      });
-    }
+    if (homeBtn) homeBtn.addEventListener("click", goHomeWithLoading);
 
     // 모든폴더보기 액션 버튼 기동 (전체 열기/닫기 토글 & 현재 경로 열기)
     const toggleAllBtn = document.getElementById("sitemap-toggle-all-btn");
@@ -2341,6 +2390,8 @@ window.SiteModules.Navigation = (function () {
   return {
     init: init,
     trigBoard: trigBoard,
+    isOverlayPanelOpen: isOverlayPanelOpen,
+    closeOverlayPanel: closeOverlayPanel,
     findHierarchyPath: (hierarchy, title, currentPath) => window.SiteModules.Hierarchy.findPathByTitle(hierarchy, title, currentPath),
     registerPageCleanup: registerPageCleanup,
     onLeave: registerPageCleanup,

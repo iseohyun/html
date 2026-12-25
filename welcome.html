@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome</title>
+  <link rel="stylesheet" href="/style.css?v=20261225v13">
+  <script src="/modules/script.js?v=20261225v13" defer></script>
+</head>
+
+<body>
+  <article>
+    <style>
+      body:has(#welcome-page-wrapper) #title-container {
+        display: none !important;
+      }
+
+      /* Welcome 페이지: 좌우 마진·패딩·종이 여백 없이 화면 끝까지 꽉 차게 구성 */
+      body:has(#welcome-page-wrapper) #app-main > article {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      #welcome-page-wrapper {
+        width: 100%;
+        font-family: var(--font-main);
+        color: var(--fg);
+        padding: 0 0 96px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        box-sizing: border-box;
+        position: relative;
+      }
+
+      #welcome-page-wrapper *,
+      #welcome-page-wrapper *::before,
+      #welcome-page-wrapper *::after {
+        box-sizing: border-box;
+      }
+
+      #welcome-page-wrapper h1::before,
+      #welcome-page-wrapper h2::before,
+      #welcome-page-wrapper h3::before,
+      #welcome-page-wrapper p::before {
+        content: none !important;
+        display: none !important;
+      }
+
+      #welcome-page-wrapper a {
+        text-decoration: none;
+      }
+
+      /* ==========================================================
+         1. 인트로 로딩 스테이지 (화면 정중앙 4획 드로잉 + "반갑습니다" → 상단으로 이동)
+         ========================================================== */
+      .wl-intro-overlay {
+        position: fixed;
+        inset: 0;
+        left: var(--sidebar-width, 0px);
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        background: var(--bg);
+        transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .wl-intro-overlay.is-rising {
+        opacity: 0;
+        transform: translateY(-28vh) scale(0.72);
+        pointer-events: none;
+      }
+
+      .wl-intro-overlay[hidden] {
+        display: none !important;
+      }
+
+      .wl-intro-msg {
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--fg);
+        opacity: 0;
+        transform: translateY(8px);
+        animation: wlIntroMsgIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+      }
+
+      @keyframes wlIntroMsgIn {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ==========================================================
+         상단 로고 히어로 (카드 박스 없이 열린 영역)
+         ========================================================== */
+      .wl-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+        padding: 56px 24px 68px;
+        border-radius: 0;
+        background:
+          radial-gradient(circle at 20% 25%, rgba(59, 130, 246, 0.14), transparent 45%),
+          radial-gradient(circle at 80% 30%, rgba(236, 72, 153, 0.13), transparent 45%),
+          radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 50%);
+        border: none;
+        border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+        box-shadow: none;
+      }
+
+      .wl-hero-logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 22px;
+        background: var(--bg);
+        border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--fg);
+        transform: translateY(16px) scale(0.9);
+        opacity: 0;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      }
+
+      #welcome-page-wrapper.is-ready .wl-hero-logo {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      .wl-hero-logo svg {
+        width: 42px;
+        height: 42px;
+        stroke: currentColor;
+        fill: none;
+        stroke-linecap: round;
+        stroke-width: 46px;
+      }
+
+      .wl-hero-eyebrow {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #2563eb, #9333ea, #ec4899);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .wl-hero h1 {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        width: auto !important;
+        font-size: clamp(1.75rem, 3.6vw, 2.55rem) !important;
+        font-weight: 900 !important;
+        letter-spacing: -0.03em;
+        line-height: 1.2 !important;
+        color: var(--fg) !important;
+      }
+
+      .wl-hero-sub {
+        margin: 0;
+        max-width: 520px;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--muted);
+        word-break: keep-all;
+      }
+
+      /* ==========================================================
+         2. 애플/삼성 제품 페이지 스타일 좌·우 교차 3D 영역 (카드 없이 위아래 선과 넉넉한 여백)
+         ========================================================== */
+      .wl-showcase-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .wl-showcase {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: center;
+        gap: 48px;
+        min-height: 440px;
+        padding: 76px clamp(20px, 6vw, 84px);
+        border-radius: 0;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+        box-shadow: none;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .wl-showcase.is-reversed {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      }
+
+      .wl-showcase.is-reversed .wl-stage-wrap {
+        order: 2;
+      }
+
+      .wl-showcase.is-reversed .wl-copy {
+        order: 1;
+      }
+
+      /* 섹션별 화려한 배경 오라 (카드 틀 없이 영역 전체에 은은하게 번짐) */
+      .wl-showcase[data-accent="sitemap"] {
+        background: radial-gradient(circle at 22% 50%, rgba(59, 130, 246, 0.14), transparent 52%),
+          radial-gradient(circle at 78% 20%, rgba(6, 182, 212, 0.10), transparent 44%);
+      }
+      .wl-showcase[data-accent="calendar"] {
+        background: radial-gradient(circle at 78% 50%, rgba(249, 115, 22, 0.14), transparent 52%),
+          radial-gradient(circle at 22% 80%, rgba(236, 72, 153, 0.10), transparent 44%);
+      }
+      .wl-showcase[data-accent="map"] {
+        background: radial-gradient(circle at 22% 50%, rgba(16, 185, 129, 0.15), transparent 52%),
+          radial-gradient(circle at 78% 25%, rgba(14, 165, 233, 0.11), transparent 44%);
+      }
+      .wl-showcase[data-accent="search"] {
+        background: radial-gradient(circle at 78% 50%, rgba(139, 92, 246, 0.15), transparent 52%),
+          radial-gradient(circle at 22% 25%, rgba(217, 70, 239, 0.10), transparent 44%);
+      }
+      .wl-showcase[data-accent="settings"] {
+        background: radial-gradient(circle at 22% 50%, rgba(244, 63, 94, 0.14), transparent 52%),
+          radial-gradient(circle at 78% 75%, rgba(245, 158, 11, 0.12), transparent 44%);
+      }
+      .wl-showcase[data-accent="login"] {
+        background: radial-gradient(circle at 78% 50%, rgba(34, 197, 94, 0.14), transparent 52%),
+          radial-gradient(circle at 22% 25%, rgba(250, 204, 21, 0.13), transparent 44%);
+      }
+      .wl-showcase[data-accent="info"] {
+        background: radial-gradient(circle at 22% 50%, rgba(99, 102, 241, 0.15), transparent 52%),
+          radial-gradient(circle at 80% 75%, rgba(20, 184, 166, 0.11), transparent 44%);
+      }
+
+      /* 절제된 카피 영역 */
+      .wl-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        z-index: 2;
+      }
+
+      .wl-pill-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      }
+
+      .wl-pill-tag .ico {
+        width: 15px;
+        height: 15px;
+      }
+
+      .wl-copy h2 {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        width: auto !important;
+        font-size: clamp(1.4rem, 2.5vw, 1.95rem) !important;
+        font-weight: 900 !important;
+        letter-spacing: -0.025em;
+        line-height: 1.25 !important;
+        color: var(--fg) !important;
+        word-break: keep-all;
+      }
+
+      .wl-copy p {
+        margin: 0;
+        font-size: 0.96rem;
+        line-height: 1.65;
+        color: var(--muted);
+        word-break: keep-all;
+      }
+
+      .wl-try-btn {
+        margin-top: 4px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+        background: color-mix(in srgb, var(--surface) 82%, transparent);
+        color: var(--fg);
+        font-size: 13px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .wl-try-btn:hover {
+        border-color: var(--fg);
+        background: var(--fg);
+        color: var(--bg);
+      }
+
+      .wl-try-btn:active {
+        transform: scale(0.96);
+      }
+
+      /* h. 위 옆에서 비스듬하게 바라보는 3D 아이소메트릭 그래픽 스테이지 */
+      .wl-stage-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1100px;
+        min-height: 270px;
+      }
+
+      .wl-tilt-card {
+        width: 100%;
+        max-width: 440px;
+        min-height: 250px;
+        border-radius: 20px;
+        padding: 18px;
+        background: #0f172a;
+        color: #f8fafc;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow:
+          -14px 22px 36px rgba(15, 23, 42, 0.24),
+          0 4px 12px rgba(15, 23, 42, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        transform: rotateX(18deg) rotateY(16deg) rotateZ(-2.5deg);
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .wl-showcase.is-reversed .wl-tilt-card {
+        transform: rotateX(18deg) rotateY(-16deg) rotateZ(2.5deg);
+        box-shadow:
+          14px 22px 36px rgba(15, 23, 42, 0.24),
+          0 4px 12px rgba(15, 23, 42, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+
+      .wl-showcase:hover .wl-tilt-card {
+        transform: rotateX(11deg) rotateY(9deg) rotateZ(-1deg) translateY(-4px);
+      }
+
+      .wl-showcase.is-reversed:hover .wl-tilt-card {
+        transform: rotateX(11deg) rotateY(-9deg) rotateZ(1deg) translateY(-4px);
+      }
+
+      .wl-win-dots {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .wl-win-dots span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+
+      .wl-win-dots span:nth-child(1) { background: #ff5f56; }
+      .wl-win-dots span:nth-child(2) { background: #ffbd2e; }
+      .wl-win-dots span:nth-child(3) { background: #27c93f; }
+
+      /* ==========================================================
+         a. 사이트맵: 보고서 문단 형광펜 + 동기화 자막
+         ========================================================== */
+      .wl-doc-sheet {
+        background: #ffffff;
+        color: #1e293b;
+        border-radius: 12px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .wl-doc-h {
+        font-size: 13px;
+        font-weight: 800;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .wl-doc-h::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 3px;
+        background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      }
+
+      .wl-doc-line {
+        position: relative;
+        font-size: 11.5px;
+        line-height: 1.55;
+        color: #334155;
+        padding: 3px 6px;
+        border-radius: 6px;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .wl-hl-bar {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        transform-origin: left center;
+        transform: scaleX(0);
+        border-radius: 6px;
+      }
+
+      .wl-hl-1 {
+        background: linear-gradient(90deg, rgba(250, 204, 21, 0.55), rgba(251, 146, 60, 0.45));
+        animation: wlHighlight1 6s ease-in-out infinite;
+      }
+
+      .wl-hl-2 {
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.45), rgba(129, 140, 248, 0.45));
+        animation: wlHighlight2 6s ease-in-out infinite;
+      }
+
+      .wl-hl-3 {
+        background: linear-gradient(90deg, rgba(52, 211, 153, 0.45), rgba(45, 212, 191, 0.45));
+        animation: wlHighlight3 6s ease-in-out infinite;
+      }
+
+      @keyframes wlHighlight1 {
+        0%, 6% { transform: scaleX(0); }
+        18%, 32% { transform: scaleX(1); }
+        36%, 100% { transform: scaleX(0); }
+      }
+      @keyframes wlHighlight2 {
+        0%, 36% { transform: scaleX(0); }
+        48%, 64% { transform: scaleX(1); }
+        68%, 100% { transform: scaleX(0); }
+      }
+      @keyframes wlHighlight3 {
+        0%, 68% { transform: scaleX(0); }
+        80%, 96% { transform: scaleX(1); }
+        100% { transform: scaleX(0); }
+      }
+
+      .wl-subtitle-bar {
+        margin-top: 10px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.88);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        color: #f8fafc;
+        font-size: 11.5px;
+        font-weight: 700;
+        position: relative;
+        height: 32px;
+        overflow: hidden;
+      }
+
+      .wl-sub-txt {
+        position: absolute;
+        inset: 0 12px;
+        display: flex;
+        align-items: center;
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      .wl-sub-1 { animation: wlSub1 6s ease infinite; color: #fde047; }
+      .wl-sub-2 { animation: wlSub2 6s ease infinite; color: #7dd3fc; }
+      .wl-sub-3 { animation: wlSub3 6s ease infinite; color: #6ee7b7; }
+
+      @keyframes wlSub1 {
+        0%, 6% { opacity: 0; transform: translateY(8px); }
+        14%, 32% { opacity: 1; transform: translateY(0); }
+        36%, 100% { opacity: 0; transform: translateY(-8px); }
+      }
+      @keyframes wlSub2 {
+        0%, 36% { opacity: 0; transform: translateY(8px); }
+        44%, 64% { opacity: 1; transform: translateY(0); }
+        68%, 100% { opacity: 0; transform: translateY(-8px); }
+      }
+      @keyframes wlSub3 {
+        0%, 68% { opacity: 0; transform: translateY(8px); }
+        76%, 96% { opacity: 1; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(-8px); }
+      }
+
+      /* ==========================================================
+         b. 달력: 특정 일들이 알록달록 물드는 컬러 캘린더
+         ========================================================== */
+      .wl-cal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 12px;
+        font-weight: 800;
+        color: #e2e8f0;
+      }
+
+      .wl-cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+      }
+
+      .wl-cal-cell {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #94a3b8;
+        position: relative;
+      }
+
+      .wl-cal-cell.c-coral { animation: wlCalPop 4.2s ease-in-out 0.1s infinite; --pop-bg: linear-gradient(135deg, #fb7185, #f43f5e); }
+      .wl-cal-cell.c-amber { animation: wlCalPop 4.2s ease-in-out 0.7s infinite; --pop-bg: linear-gradient(135deg, #fbbf24, #f97316); }
+      .wl-cal-cell.c-mint  { animation: wlCalPop 4.2s ease-in-out 1.3s infinite; --pop-bg: linear-gradient(135deg, #34d399, #10b981); }
+      .wl-cal-cell.c-sky   { animation: wlCalPop 4.2s ease-in-out 1.9s infinite; --pop-bg: linear-gradient(135deg, #38bdf8, #3b82f6); }
+      .wl-cal-cell.c-violet{ animation: wlCalPop 4.2s ease-in-out 2.5s infinite; --pop-bg: linear-gradient(135deg, #a78bfa, #8b5cf6); }
+      .wl-cal-cell.c-pink  { animation: wlCalPop 4.2s ease-in-out 3.1s infinite; --pop-bg: linear-gradient(135deg, #f472b6, #ec4899); }
+
+      @keyframes wlCalPop {
+        0%, 10% { background: rgba(255, 255, 255, 0.08); color: #94a3b8; transform: scale(1); box-shadow: none; }
+        22%, 62% { background: var(--pop-bg); color: #ffffff; transform: scale(1.08); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+        78%, 100% { background: rgba(255, 255, 255, 0.08); color: #94a3b8; transform: scale(1); box-shadow: none; }
+      }
+
+      /* ==========================================================
+         c. 지도: 부울경 지도 위 타임라인 이동 애니메이션
+         ========================================================== */
+      .wl-map-svg {
+        width: 100%;
+        height: 175px;
+        display: block;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #0b2942, #0f3d56);
+      }
+
+      .wl-map-route-draw {
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: wlRouteDraw 5s ease-in-out infinite;
+      }
+
+      @keyframes wlRouteDraw {
+        0% { stroke-dashoffset: 100; }
+        75%, 92% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: 0; opacity: 0.3; }
+      }
+
+      .wl-map-mover {
+        offset-path: path("M 305 34 Q 318 68, 290 96 T 195 128 T 118 142 T 156 84");
+        animation: wlRouteMove 5s ease-in-out infinite;
+      }
+
+      @keyframes wlRouteMove {
+        0% { offset-distance: 0%; }
+        75%, 92% { offset-distance: 100%; }
+        100% { offset-distance: 100%; }
+      }
+
+      .wl-map-timeline {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #94a3b8;
+      }
+
+      .wl-map-timeline span {
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .wl-map-timeline span:nth-child(1) { color: #38bdf8; }
+      .wl-map-timeline span:nth-child(3) { color: #34d399; }
+      .wl-map-timeline span:nth-child(5) { color: #fbbf24; }
+
+      /* ==========================================================
+         d. 검색: 검색어 입력 → 추천 단어 순차 등장
+         ========================================================== */
+      .wl-search-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(167, 139, 250, 0.55);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 10px;
+      }
+
+      .wl-search-typed {
+        display: inline-block;
+        overflow: hidden;
+        white-space: nowrap;
+        border-right: 2px solid #c084fc;
+        animation: wlSearchType 4.5s steps(12) infinite;
+      }
+
+      @keyframes wlSearchType {
+        0%, 8% { width: 0; }
+        38%, 82% { width: 10.5ch; }
+        92%, 100% { width: 0; }
+      }
+
+      .wl-search-results {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .wl-search-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.07);
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #e2e8f0;
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      .wl-search-item b { color: #e879f9; }
+      .wl-search-item span { font-size: 10px; color: #94a3b8; }
+
+      .wl-search-item:nth-child(1) { animation: wlSuggest 4.5s ease 0.55s infinite; }
+      .wl-search-item:nth-child(2) { animation: wlSuggest 4.5s ease 0.8s infinite; }
+      .wl-search-item:nth-child(3) { animation: wlSuggest 4.5s ease 1.05s infinite; }
+
+      @keyframes wlSuggest {
+        0%, 10% { opacity: 0; transform: translateY(8px); }
+        22%, 74% { opacity: 1; transform: translateY(0); }
+        86%, 100% { opacity: 0; transform: translateY(-4px); }
+      }
+
+      /* ==========================================================
+         e. 전체 설정: 연속 · 동시 움직이는 컬러 막대 그래프
+         ========================================================== */
+      .wl-bars-stage {
+        height: 178px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 16px 14px 10px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .wl-bar-col {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .wl-bar-track {
+        width: 100%;
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 3px;
+      }
+
+      .wl-bar-fill {
+        width: 100%;
+        border-radius: 999px;
+        transform-origin: bottom;
+        animation: wlBarWave var(--dur, 2.4s) ease-in-out var(--delay, 0s) infinite alternate;
+      }
+
+      .wl-bar-col span {
+        font-size: 10px;
+        font-weight: 700;
+        color: #cbd5e1;
+      }
+
+      @keyframes wlBarWave {
+        0% { height: 22%; }
+        50% { height: 92%; }
+        100% { height: 44%; }
+      }
+
+      /* ==========================================================
+         f. 로그인 · 문의: 다중 로그인 서비스 연결 네트워크
+         ========================================================== */
+      .wl-auth-svg {
+        width: 100%;
+        height: 196px;
+        display: block;
+      }
+
+      .wl-auth-flow {
+        stroke-dasharray: 6 6;
+        animation: wlDashFlow 1.2s linear infinite;
+      }
+
+      @keyframes wlDashFlow {
+        to { stroke-dashoffset: -24; }
+      }
+
+      .wl-auth-pulse {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: wlPulseRing 2.2s ease-out infinite;
+      }
+
+      @keyframes wlPulseRing {
+        0% { transform: scale(0.95); opacity: 0.7; }
+        100% { transform: scale(1.45); opacity: 0; }
+      }
+
+      /* ==========================================================
+         g. 정보: 오픈소스 크레딧 무한 스크롤
+         ========================================================== */
+      .wl-oss-window {
+        height: 192px;
+        overflow: hidden;
+        position: relative;
+        mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+      }
+
+      .wl-oss-track {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        animation: wlOssScroll 11s linear infinite;
+      }
+
+      .wl-oss-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        border-left: 3px solid var(--oss-c, #38bdf8);
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+
+      .wl-oss-row span {
+        font-size: 10px;
+        font-weight: 600;
+        color: #94a3b8;
+        font-family: var(--font-monospace);
+      }
+
+      @keyframes wlOssScroll {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-50%); }
+      }
+
+      /* ==========================================================
+         3. 최하단 CTA: "환영합니다" 버튼 + "welcome page skip"
+         ========================================================== */
+      .wl-footer-cta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 68px 16px 24px;
+        text-align: center;
+      }
+
+      .wl-welcome-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-width: 220px;
+        height: 52px;
+        padding: 0 32px;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(135deg, #2563eb, #7c3aed, #ec4899);
+        color: #ffffff !important;
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        box-shadow: 0 10px 26px rgba(124, 58, 237, 0.34);
+        cursor: pointer;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      }
+
+      .wl-welcome-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px rgba(124, 58, 237, 0.44);
+        filter: brightness(1.05);
+      }
+
+      .wl-welcome-btn:active {
+        transform: scale(0.97);
+      }
+
+      .wl-skip-caption {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        font-family: var(--font-monospace);
+      }
+
+      @media screen and (max-width: 860px) {
+        .wl-showcase,
+        .wl-showcase.is-reversed {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          min-height: auto;
+          padding: 52px 16px;
+        }
+        .wl-showcase.is-reversed .wl-stage-wrap { order: 1; }
+        .wl-showcase.is-reversed .wl-copy { order: 2; }
+        .wl-tilt-card,
+        .wl-showcase.is-reversed .wl-tilt-card {
+          transform: rotateX(10deg) rotateY(8deg) rotateZ(-1deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .wl-intro-overlay { display: none !important; }
+        .wl-hero-logo { transform: none; opacity: 1; }
+        .wl-hl-bar, .wl-sub-txt, .wl-cal-cell, .wl-map-route-draw, .wl-map-mover,
+        .wl-search-typed, .wl-search-item, .wl-bar-fill, .wl-auth-flow, .wl-auth-pulse, .wl-oss-track {
+          animation: none !important;
+        }
+        .wl-sub-1, .wl-search-item { opacity: 1; transform: none; }
+        .wl-hl-1 { transform: scaleX(1); }
+        .wl-map-route-draw { stroke-dashoffset: 0; }
+      }
+    </style>
+
+    <!-- 1. 인트로 로딩 스테이지 (화면 정중앙 4획 드로잉 + "반갑습니다" → 상단 로고로 이동) -->
+    <div class="wl-intro-overlay" id="wl-intro-overlay" role="status" aria-live="polite" aria-busy="true">
+      <svg class="site-loading-logo" viewBox="0 0 500 500" aria-hidden="true">
+        <g class="sl-guide">
+          <path d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
+          <path d="M 99 289 C 183 296 239 392 188 468"/>
+          <path d="M 246 311 C 335 320 324 390 291 462"/>
+          <path d="M 341 267 C 339 260 360 313 400 309"/>
+        </g>
+        <path class="sl-stroke sl-s1" pathLength="100" d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
+        <path class="sl-stroke sl-s2" pathLength="100" d="M 99 289 C 183 296 239 392 188 468"/>
+        <path class="sl-stroke sl-s3" pathLength="100" d="M 246 311 C 335 320 324 390 291 462"/>
+        <path class="sl-stroke sl-s4" pathLength="100" d="M 341 267 C 339 260 360 313 400 309"/>
+      </svg>
+      <div class="wl-intro-msg">반갑습니다</div>
+    </div>
+
+    <div id="welcome-page-wrapper">
+      <!-- 상단 로고 히어로 -->
+      <section class="wl-hero">
+        <div class="wl-hero-logo" aria-hidden="true">
+          <svg viewBox="0 0 500 500">
+            <path d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
+            <path d="M 99 289 C 183 296 239 392 188 468"/>
+            <path d="M 246 311 C 335 320 324 390 291 462"/>
+            <path d="M 341 267 C 339 260 360 313 400 309"/>
+          </svg>
+        </div>
+        <span class="wl-hero-eyebrow">iseohyun.com</span>
+        <h1>개인 문서 아카이빙, 공학 프로젝트 소개, 편의기능 제공을 위한 공간</h1>
+        <p class="wl-hero-sub">왼쪽 레일의 아이콘 하나로 모든 기능을 바로 열 수 있습니다. 아래로 내려 각 공간의 핵심을 먼저 살펴보세요.</p>
+      </section>
+
+      <!-- 2. 애플/삼성 스타일 좌·우 교차 3D 쇼케이스 (a~g) -->
+      <div class="wl-showcase-list">
+        <!-- a. 사이트맵: 보고서 문단 형광펜 + 자막 -->
+        <section class="wl-showcase" data-accent="sitemap">
+          <div class="wl-stage-wrap">
+            <div class="wl-tilt-card">
+              <div class="wl-win-dots"><span></span><span></span><span></span></div>
+              <div class="wl-doc-sheet">
+                <div class="wl-doc-h">기초학문 · 코딩 튜토리얼</div>
+                <div class="wl-doc-line"><span class="wl-hl-bar wl-hl-1"></span>챕터별 20분 분량으로 핵심 개념만 압축해 정리합니다.</div>
+                <div class="wl-doc-line"><span class="wl-hl-bar wl-hl-2"></span>수식, 도식, 실행 가능한 시뮬레이터를 문서 안에서 바로 체험합니다.</div>
+                <div class="wl-doc-line"><span class="wl-hl-bar wl-hl-3"></span>오른쪽 목차와 트리 사이트맵으로 흐름을 잃지 않습니다.</div>
+              </div>
+              <div class="wl-subtitle-bar" aria-hidden="true">
+                <span class="wl-sub-txt wl-sub-1">✦ 핵심 요약 — 20분 단위 간결한 튜토리얼</span>
+                <span class="wl-sub-txt wl-sub-2">✦ 인터랙티브 — 수식·시뮬레이터 즉시 실행</span>
+                <span class="wl-sub-txt wl-sub-3">✦ 체계적 탐색 — 트리 사이트맵과 실시간 목차</span>
+              </div>
+            </div>
+          </div>
+          <div class="wl-copy">
+            <span class="wl-pill-tag" style="background:linear-gradient(135deg,#2563eb,#06b6d4);" data-wl-ico="sitemap">사이트맵</span>
+            <h2>보고서처럼 읽고,<br>핵심만 선명하게</h2>
+            <p>수학·과학·코딩·문서화·칼럼까지 모든 글을 트리 구조로 한눈에 펼쳐 봅니다.</p>
+            <button type="button" class="wl-try-btn" data-rail-target="nav-sitemap">사이트맵 열기 →</button>
+          </div>
+        </section>
+
+        <!-- b. 달력: 알록달록 물드는 컬러 캘린더 -->
+        <section class="wl-showcase is-reversed" data-accent="calendar">
+          <div class="wl-stage-wrap">
+            <div class="wl-tilt-card">
+              <div class="wl-win-dots"><span></span><span></span><span></span></div>
+              <div class="wl-cal-head"><span>2026년 12월</span><span style="color:#fbbf24;">잔디 · 달력 · 리스트</span></div>
+              <div class="wl-cal-grid" aria-hidden="true">
+                <div class="wl-cal-cell">1</div><div class="wl-cal-cell c-sky">2</div><div class="wl-cal-cell">3</div><div class="wl-cal-cell c-amber">4</div><div class="wl-cal-cell">5</div><div class="wl-cal-cell">6</div><div class="wl-cal-cell c-coral">7</div>
+                <div class="wl-cal-cell">8</div><div class="wl-cal-cell">9</div><div class="wl-cal-cell c-mint">10</div><div class="wl-cal-cell">11</div><div class="wl-cal-cell c-violet">12</div><div class="wl-cal-cell">13</div><div class="wl-cal-cell">14</div>
+                <div class="wl-cal-cell c-pink">15</div><div class="wl-cal-cell">16</div><div class="wl-cal-cell c-sky">17</div><div class="wl-cal-cell">18</div><div class="wl-cal-cell c-amber">19</div><div class="wl-cal-cell">20</div><div class="wl-cal-cell">21</div>
+                <div class="wl-cal-cell">22</div><div class="wl-cal-cell c-mint">23</div><div class="wl-cal-cell">24</div><div class="wl-cal-cell c-coral">25</div><div class="wl-cal-cell">26</div><div class="wl-cal-cell c-violet">27</div><div class="wl-cal-cell">28</div>
+              </div>
+            </div>
+          </div>
+          <div class="wl-copy">
+            <span class="wl-pill-tag" style="background:linear-gradient(135deg,#f97316,#ec4899);" data-wl-ico="calendar">달력 · 일정</span>
+            <h2>한 해의 발자취를<br>다채로운 색으로</h2>
+            <p>사이트와 앱의 모든 업데이트 이력을 1년 잔디, 월간 달력, 리스트로 전환해 봅니다.</p>
+            <button type="button" class="wl-try-btn" data-rail-target="nav-calendar">일정 보러가기 →</button>
+          </div>
+        </section>
+
+        <!-- c. 지도: 부울경 지도 타임라인 이동 -->
+        <section class="wl-showcase" data-accent="map">
+          <div class="wl-stage-wrap">
+            <div class="wl-tilt-card">
+              <div class="wl-win-dots"><span></span><span></span><span></span></div>
+              <svg class="wl-map-svg" viewBox="0 0 380 175" aria-hidden="true">
+                <path d="M 40 20 Q 160 10, 345 18 L 355 110 Q 270 155, 165 158 Q 85 156, 35 125 Z" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.45)" stroke-width="1.5"/>
+                <path d="M 305 34 Q 318 68, 290 96 T 195 128 T 118 142 T 156 84" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-dasharray="4 4"/>
+                <path class="wl-map-route-draw" pathLength="100" d="M 305 34 Q 318 68, 290 96 T 195 128 T 118 142 T 156 84" fill="none" stroke="url(#wlRouteGrad)" stroke-width="4" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="wlRouteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="50%" stop-color="#34d399"/>
+                    <stop offset="100%" stop-color="#fbbf24"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="305" cy="34" r="5" fill="#38bdf8"/><text x="315" y="38" fill="#e2e8f0" font-size="10" font-weight="700">양산</text>
+                <circle cx="290" cy="96" r="5" fill="#38bdf8"/><text x="300" y="100" fill="#e2e8f0" font-size="10" font-weight="700">부산역</text>
+                <circle cx="195" cy="128" r="5" fill="#34d399"/><text x="204" y="132" fill="#e2e8f0" font-size="10" font-weight="700">거제</text>
+                <circle cx="118" cy="142" r="5" fill="#fbbf24"/><text x="78" y="146" fill="#e2e8f0" font-size="10" font-weight="700">통영</text>
+                <circle cx="156" cy="84" r="5" fill="#f472b6"/><text x="166" y="88" fill="#e2e8f0" font-size="10" font-weight="700">창원</text>
+                <circle class="wl-map-mover" r="7" fill="#ffffff" stroke="#10b981" stroke-width="3"/>
+              </svg>
+              <div class="wl-map-timeline" aria-hidden="true">
+                <span>1일차 양산·부산</span><span>→</span><span>2일차 거제·통영</span><span>→</span><span>3일차 창원</span>
+              </div>
+            </div>
+          </div>
+          <div class="wl-copy">
+            <span class="wl-pill-tag" style="background:linear-gradient(135deg,#10b981,#0ea5e9);" data-wl-ico="map">지도</span>
+            <h2>타임라인을 따라<br>살아 움직이는 지도</h2>
+            <p>부울경부터 해외 일정까지 경로·교통편·숙소를 지도 위 애니메이션으로 재생합니다.</p>
+            <button type="button" class="wl-try-btn" data-rail-target="nav-map">지도 체험하기 →</button>
+          </div>
+        </section>
+
+        <!-- d. 검색: 입력 → 추천 단어 등장 -->
+        <section class="wl-showcase is-reversed" data-accent="search">
+          <div class="wl-stage-wrap">
+            <div class="wl-tilt-card">
+              <div class="wl-win-dots"><span></span><span></span><span></span></div>
+              <div class="wl-search-box" aria-hidden="true">
+                <span style="color:#c084fc;">⌕</span>
+                <span class="wl-search-typed">미적분 · 지도</span>
+              </div>
+              <div class="wl-search-results" aria-hidden="true">
+                <div class="wl-search-item"><span><b>미적분</b> 개론 — 극한과 연속</span><span>수학</span></div>
+                <div class="wl-search-item"><span><b>지도</b> 표준 — 경로와 교통편</span><span>표준</span></div>
+                <div class="wl-search-item"><span><b>QuizQuiz</b> — 간격 반복 학습</span><span>웹 앱</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="wl-copy">
+            <span class="wl-pill-tag" style="background:linear-gradient(135deg,#8b5cf6,#d946ef);" data-wl-ico="search">검색</span>
+            <h2>타이핑하는 순간<br>찾아오는 결과</h2>
+            <p>제목, 태그, 본문 전체 색인에서 원하는 문서와 단어를 즉시 추천합니다.</p>
+            <button type="button" class="wl-try-btn" data-rail-target="nav-search">검색 열기 →</button>
+          </div>
+        </section>
+
+        <!-- e. 전체 설정: 연속 · 동시 움직이는 막대 그래프 -->
+        <section class="wl-showcase" data-accent="settings">
+          <div class="wl-stage-wrap">
+            <div class="wl-tilt-card">
+              <div class="wl-win-dots"><span></span><span></span><span></span></div>
+              <div class="wl-bars-stage" aria-hidden="true">
+                <div class="wl-bar-col"><div class="wl-bar-track"><div class="wl-bar-fill" style="background:linear-gradient(to top,#f43f5e,#fb7185);--dur:2.1s;--delay:0s;"></div></div><span>테마</span></div>
+                <div class="wl-bar-col"><div class="wl-bar-track"><div class="wl-bar-fill" style="background:linear-gradient(to top,#f97316,#fbbf24);--dur:1.8s;--delay:-0.5s;"></div></div><span>글자</span></div>
+                <div class="wl-bar-col"><div class="wl-bar-track"><div class="wl-bar-fill" style="background:linear-gradient(to top,#10b981,#34d399);--dur:2.5s;--delay:-1.1s;"></div></div><span>레일</span></div>
+                <div class="wl-bar-col"><div class="wl-bar-track"><div class="wl-bar-fill" style="background:linear-gradient(to top,#3b82f6,#38bdf8);--dur:1.9s;--delay:-0.8s;"></div></div><span>헤더</span></div>
+                <div class="wl-bar-col"><div class="wl-bar-track"><div class="wl-bar-fill" style="background:linear-gradient(to top,#8b5cf6,#e879f9);--dur:2.3s;--delay:-1.5s;"></div></div><span>잔디</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="wl-copy">
+            <span class="wl-pill-tag" style="background:linear-gradient(135deg,#f43f5e,#f59e0b);" data-wl-ico="gear">전체 설정</span>
+            <h2>내 눈에 꼭 맞게,<br>12가지 테마와 세밀한 조정</h2>
+            <p>테마, 글자 크기, 레일 위치, 헤더 자동 숨김까지 모든 설정을 실시간으로 바꿉니다.</p>
+            <button type="button" class="wl-try-btn" data-rail-target="nav-settings">설정 열기 →</button>
+          </div>
+        </section>
+
+        <!-- f. 로그인 · 문의: 다중 로그인 서비스 연결 -->
+        <section class="wl-showcase is-reversed" data-accent="login">
+          <div class="wl-stage-wrap">
+            <div class="wl-tilt-card">
+              <div class="wl-win-dots"><span></span><span></span><span></span></div>
+              <svg class="wl-auth-svg" viewBox="0 0 380 196" aria-hidden="true">
+                <line class="wl-auth-flow" x1="190" y1="98" x2="72" y2="44" stroke="#60a5fa" stroke-width="2.5"/>
+                <line class="wl-auth-flow" x1="190" y1="98" x2="308" y2="44" stroke="#facc15" stroke-width="2.5"/>
+                <line class="wl-auth-flow" x1="190" y1="98" x2="72" y2="152" stroke="#4ade80" stroke-width="2.5"/>
+                <line class="wl-auth-flow" x1="190" y1="98" x2="308" y2="152" stroke="#f472b6" stroke-width="2.5"/>
+
+                <circle class="wl-auth-pulse" cx="190" cy="98" r="32" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="190" cy="98" r="30" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+                <text x="190" y="102" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">iseohyun</text>
+
+                <rect x="24" y="26" width="96" height="36" rx="18" fill="#1d4ed8"/>
+                <text x="72" y="48" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Google</text>
+
+                <rect x="260" y="26" width="96" height="36" rx="18" fill="#facc15"/>
+                <text x="308" y="48" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="800">Kakao</text>
+
+                <rect x="24" y="134" width="96" height="36" rx="18" fill="#16a34a"/>
+                <text x="72" y="156" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Naver</text>
+
+                <rect x="260" y="134" width="96" height="36" rx="18" fill="#ec4899"/>
+                <text x="308" y="156" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">1:1 문의</text>
+              </svg>
+            </div>
+          </div>
+          <div class="wl-copy">
+            <span class="wl-pill-tag" style="background:linear-gradient(135deg,#16a34a,#eab308);" data-wl-ico="user">로그인 · 문의</span>
+            <h2>쓰던 계정 그대로,<br>한 번에 연결</h2>
+            <p>Google · Kakao · Naver 로그인으로 모든 퀴즈·일정과 1:1 문의가 매끄럽게 이어집니다.</p>
+            <button type="button" class="wl-try-btn" data-rail-target="nav-login">로그인 · 문의 열기 →</button>
+          </div>
+        </section>
+
+        <!-- g. 정보: 오픈소스 크레딧 무한 스크롤 -->
+        <section class="wl-showcase" data-accent="info">
+          <div class="wl-stage-wrap">
+            <div class="wl-tilt-card">
+              <div class="wl-win-dots"><span></span><span></span><span></span></div>
+              <div class="wl-oss-window" aria-hidden="true">
+                <div class="wl-oss-track">
+                  <div class="wl-oss-row" style="--oss-c:#38bdf8;">Leaflet Maps <span>BSD-2</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#34d399;">OpenStreetMap <span>ODbL</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#fbbf24;">Highlight.js <span>BSD-3</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#a78bfa;">MathJax 3 <span>Apache-2.0</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#f472b6;">Lucide Icons <span>ISC</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#fb7185;">통계청 SGIS <span>공공누리</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#38bdf8;">Leaflet Maps <span>BSD-2</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#34d399;">OpenStreetMap <span>ODbL</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#fbbf24;">Highlight.js <span>BSD-3</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#a78bfa;">MathJax 3 <span>Apache-2.0</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#f472b6;">Lucide Icons <span>ISC</span></div>
+                  <div class="wl-oss-row" style="--oss-c:#fb7185;">통계청 SGIS <span>공공누리</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wl-copy">
+            <span class="wl-pill-tag" style="background:linear-gradient(135deg,#6366f1,#14b8a6);" data-wl-ico="info">정보</span>
+            <h2>투명한 출처와<br>친절한 도움말</h2>
+            <p>사용된 오픈소스와 공공데이터 출처, 단축키 안내, QnA를 깔끔하게 정리해 두었습니다.</p>
+            <button type="button" class="wl-try-btn" data-rail-target="nav-info">정보 서랍 열기 →</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3. 최하단 CTA: "환영합니다" 버튼 + "welcome page skip" -->
+      <footer class="wl-footer-cta">
+        <a class="wl-welcome-btn" id="wl-enter-btn" href="#/promo.html">환영합니다 →</a>
+        <p class="wl-skip-caption">welcome page skip</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const wrapper = document.getElementById('welcome-page-wrapper');
+        const intro = document.getElementById('wl-intro-overlay');
+        const iconApi = window.SiteModules && window.SiteModules.Icons;
+
+        // 1회 이상 재생되면 다음 방문부터 자동 skip되도록 방문 기록 보장
+        try { localStorage.setItem('iseohyun_visited_v1', '1'); } catch (e) { /* ignore */ }
+
+        // 태그 배지에 실제 레일 아이콘 주입
+        if (iconApi && typeof iconApi.html === 'function') {
+          document.querySelectorAll('[data-wl-ico]').forEach(el => {
+            const name = el.getAttribute('data-wl-ico');
+            if (name) el.insertAdjacentHTML('afterbegin', iconApi.html(name));
+          });
+        }
+
+        // 각 쇼케이스 버튼 클릭 시 해당 레일 아이콘 동작 실행
+        document.querySelectorAll('#welcome-page-wrapper [data-rail-target]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.getAttribute('data-rail-target'));
+            if (target) target.click();
+          });
+        });
+
+        // 1. 인트로 로딩("반갑습니다") → 상단 로고 안착 시퀀스
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let t1 = null;
+        let t2 = null;
+
+        if (reduced || !intro) {
+          if (intro) intro.hidden = true;
+          if (wrapper) wrapper.classList.add('is-ready');
+        } else {
+          t1 = setTimeout(() => {
+            intro.classList.add('is-rising');
+            intro.setAttribute('aria-busy', 'false');
+            if (wrapper) wrapper.classList.add('is-ready');
+            t2 = setTimeout(() => {
+              intro.hidden = true;
+            }, 620);
+          }, 1550);
+        }
+
+        if (window.SiteModules && typeof window.SiteModules.registerPageCleanup === 'function') {
+          window.SiteModules.registerPageCleanup(() => {
+            if (t1) clearTimeout(t1);
+            if (t2) clearTimeout(t2);
+          });
+        }
+
+        if (window.SiteModules && window.SiteModules.Header) {
+          window.SiteModules.Header.setPanels({});
+        }
+      })();
+    </script>
+  </article>
+</body>
+
+</html>

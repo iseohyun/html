@@ -203,11 +203,11 @@ test.describe('프로젝트 탭 (promo)', () => {
 
   test('서브사이트 지도 탭: CNAME 서브사이트 SVG 트리를 그리고 노드 클릭 시 상세 정보와 링크를 표시한다', async ({ page }) => {
     const tabs = page.locator('#header-tabs .app-tab');
-    await expect(tabs).toHaveText(['프로젝트', '서브사이트 지도']);
-    await tabs.nth(1).click();
+    await expect(tabs).toHaveText(['Welcome', '프로젝트', '서브사이트 지도']);
+    await tabs.nth(2).click();
     await expect(page).toHaveURL(/#\/subsites\.html$/);
     await expect(page.locator('#header-title')).toHaveText('iseohyun.com');
-    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true');
 
     const svg = page.locator('#subsites-map-svg');
     await expect(svg).toBeVisible();

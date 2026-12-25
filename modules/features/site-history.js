@@ -1018,6 +1018,7 @@ window.SiteModules.UpdateLog = (function () {
             totalCount += events.length;
 
             cell.dataset.date = dateStr;
+            cell.dataset.dow = String(d);
             cell.dataset.count = String(events.length);
             cell.dataset.level = String(levelOf(events.length));
             if (yearSettings.showToday && dateStr === todayStr) {
