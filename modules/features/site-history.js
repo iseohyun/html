@@ -774,17 +774,30 @@ window.SiteModules.UpdateLog = (function () {
   }
 
   function loadYearSettings() {
-    const defaults = { showWeekday: true, showMonthUnit: true, showHoliday: true };
+    const defaults = { showWeekday: true, showMonthUnit: true, showHoliday: true, showHolidayLabel: true, showToday: true, holidayStyle: 'bottom' };
     try {
       const saved = JSON.parse(localStorage.getItem(YEAR_SETTINGS_KEY) || '{}');
       return {
         showWeekday: typeof saved.showWeekday === 'boolean' ? saved.showWeekday : defaults.showWeekday,
         showMonthUnit: typeof saved.showMonthUnit === 'boolean' ? saved.showMonthUnit : defaults.showMonthUnit,
-        showHoliday: typeof saved.showHoliday === 'boolean' ? saved.showHoliday : defaults.showHoliday
+        showHoliday: typeof saved.showHoliday === 'boolean' ? saved.showHoliday : defaults.showHoliday,
+        showHolidayLabel: typeof saved.showHolidayLabel === 'boolean' ? saved.showHolidayLabel : defaults.showHolidayLabel,
+        showToday: typeof saved.showToday === 'boolean' ? saved.showToday : defaults.showToday,
+        holidayStyle: (saved.holidayStyle === 'square' || saved.holidayStyle === 'bottom') ? saved.holidayStyle : defaults.holidayStyle
       };
     } catch (err) {
       return defaults;
     }
+  }
+
+  // 공휴일 한 글자 표기: 대체공휴일(본래 공휴일)은 본래 공휴일 기준, 3·1절 계열은 예외적으로 '31', 그 외 첫 글자
+  function holidayGlyph(name) {
+    let s = String(name || '').trim();
+    if (!s) return '';
+    const subMatch = /^대체\s*공휴일\s*\(([^)]+)\)/.exec(s);
+    if (subMatch) s = subMatch[1].trim();
+    if (/^3[\sㆍ·.*-]?1절/.test(s)) return '31';
+    return Array.from(s)[0] || '';
   }
 
   function saveYearSettings() {
@@ -795,12 +808,18 @@ window.SiteModules.UpdateLog = (function () {
     }
   }
 
-  // 잔디 화면의 화면별 설정(헤더 톱니): 요일표시 · 월 표시 · 휴일표시
+  // 잔디 화면의 화면별 설정(헤더 톱니): 요일표시 · 월 표시 · 휴일표시 · 휴일 모양(아래변/정사각형)
   function buildYearSettings(settingsContent, targetId) {
     const items = [
       { key: 'showWeekday', label: '요일표시' },
       { key: 'showMonthUnit', label: '월 표시' },
-      { key: 'showHoliday', label: '휴일표시' }
+      { key: 'showToday', label: '오늘표시' },
+      { key: 'showHoliday', label: '휴일표시' },
+      { key: 'showHolidayLabel', label: '휴일 글자' }
+    ];
+    const holidayStyles = [
+      { value: 'bottom', label: '아래변' },
+      { value: 'square', label: '정사각형' }
     ];
     const table = document.createElement('table');
     table.className = 'cal-filter-table';
@@ -812,6 +831,16 @@ window.SiteModules.UpdateLog = (function () {
     const wrap = document.createElement('div');
     wrap.className = 'cal-filter-options';
 
+    const styleButtons = [];
+    let holidayLabelChk = null;
+    const syncHolidayDependents = () => {
+      styleButtons.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.yearHolidayStyle === yearSettings.holidayStyle));
+        btn.disabled = !yearSettings.showHoliday;
+      });
+      if (holidayLabelChk) holidayLabelChk.disabled = !yearSettings.showHoliday;
+    };
+
     items.forEach(item => {
       const lbl = document.createElement('label');
       lbl.className = 'cal-filter-chip';
@@ -819,9 +848,11 @@ window.SiteModules.UpdateLog = (function () {
       chk.type = 'checkbox';
       chk.checked = !!yearSettings[item.key];
       chk.dataset.yearSetting = item.key;
+      if (item.key === 'showHolidayLabel') holidayLabelChk = chk;
       chk.addEventListener('change', () => {
         yearSettings[item.key] = chk.checked;
         saveYearSettings();
+        syncHolidayDependents();
         renderCurrentView(targetId);
       });
       lbl.append(chk, document.createTextNode(' ' + item.label));
@@ -831,6 +862,35 @@ window.SiteModules.UpdateLog = (function () {
     td.appendChild(wrap);
     tr.append(th, td);
     tbody.appendChild(tr);
+
+    // 휴일 표시 모양 선택 행: 아래변(기본) · 정사각형
+    const trStyle = document.createElement('tr');
+    const thStyle = document.createElement('th');
+    thStyle.textContent = '휴일 모양';
+    const tdStyle = document.createElement('td');
+    const wrapStyle = document.createElement('div');
+    wrapStyle.className = 'cal-filter-options';
+    holidayStyles.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill-btn';
+      btn.dataset.yearHolidayStyle = opt.value;
+      btn.textContent = opt.label;
+      btn.addEventListener('click', () => {
+        if (!yearSettings.showHoliday) return;
+        yearSettings.holidayStyle = opt.value;
+        saveYearSettings();
+        syncHolidayDependents();
+        renderCurrentView(targetId);
+      });
+      styleButtons.push(btn);
+      wrapStyle.appendChild(btn);
+    });
+    syncHolidayDependents();
+    tdStyle.appendChild(wrapStyle);
+    trStyle.append(thStyle, tdStyle);
+    tbody.appendChild(trStyle);
+
     table.appendChild(tbody);
     settingsContent.replaceChildren(table);
   }
@@ -856,6 +916,8 @@ window.SiteModules.UpdateLog = (function () {
     const years = (filterState.years && filterState.years.length ? [...filterState.years] : [...DEFAULT_YEARS])
       .sort((a, b) => b - a);
     const pad2 = n => String(n).padStart(2, '0');
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
     const levelOf = count => (count <= 0 ? 0 : count === 1 ? 1 : count === 2 ? 2 : count <= 4 ? 3 : 4);
     const ranges = isMobile ? [[0, 5], [6, 11]] : [[0, 11]];
 
@@ -958,8 +1020,22 @@ window.SiteModules.UpdateLog = (function () {
             cell.dataset.date = dateStr;
             cell.dataset.count = String(events.length);
             cell.dataset.level = String(levelOf(events.length));
-            if (yearSettings.showHoliday && holidays.length) cell.dataset.holiday = '1';
-            const label = `${dateStr} (${daysOfWeek[d]}) · ${events.length}건${holidays.length ? ' · ' + holidays.join(', ') : ''}`;
+            if (yearSettings.showToday && dateStr === todayStr) {
+              cell.dataset.today = '1';
+              cell.classList.add('is-today');
+            }
+            if (yearSettings.showHoliday && holidays.length) {
+              cell.dataset.holiday = '1';
+              cell.dataset.holidayStyle = yearSettings.holidayStyle || 'bottom';
+              if (yearSettings.showHolidayLabel) {
+                const glyph = holidayGlyph(holidays[0]);
+                if (glyph) {
+                  cell.textContent = glyph;
+                  if (glyph.length > 1) cell.classList.add('is-two-char');
+                }
+              }
+            }
+            const label = `${dateStr} (${daysOfWeek[d]}) · ${events.length}건${dateStr === todayStr ? ' · 오늘' : ''}${holidays.length ? ' · ' + holidays.join(', ') : ''}`;
             cell.title = label;
             cell.setAttribute('aria-label', label);
             cell.addEventListener('click', () => showDayDetail(cell, dateStr, events, holidays));

@@ -5279,7 +5279,20 @@ article details.teacher-note p {
   border-radius: 2px;
   background: var(--sunken);
   cursor: pointer;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--day-sun);
+  overflow: hidden;
+}
+
+.year-grass-cell.is-two-char {
+  font-size: 7px;
+  letter-spacing: -0.06em;
 }
 
 .year-grass-cell.is-empty {
@@ -5289,11 +5302,22 @@ article details.teacher-note p {
 
 .year-grass-cell[data-level="1"] { background: color-mix(in srgb, var(--heat, #e8590c) 28%, var(--sunken)); }
 .year-grass-cell[data-level="2"] { background: color-mix(in srgb, var(--heat, #e8590c) 52%, var(--sunken)); }
-.year-grass-cell[data-level="3"] { background: color-mix(in srgb, var(--heat, #e8590c) 76%, var(--sunken)); }
-.year-grass-cell[data-level="4"] { background: var(--heat, #e8590c); }
+.year-grass-cell[data-level="3"] { background: color-mix(in srgb, var(--heat, #e8590c) 76%, var(--sunken)); color: #ffffff; }
+.year-grass-cell[data-level="4"] { background: var(--heat, #e8590c); color: #ffffff; }
 
 .year-grass-cell[data-holiday="1"] {
+  box-shadow: inset 0 -2px 0 0 var(--day-sun);
+}
+
+.year-grass-cell[data-holiday="1"][data-holiday-style="square"] {
   box-shadow: inset 0 0 0 1.5px var(--day-sun);
+}
+
+.year-grass-cell[data-today="1"] {
+  outline: 2px solid var(--alert, #d32f2f);
+  outline-offset: 0;
+  position: relative;
+  z-index: 1;
 }
 
 .year-grass-cell.is-selected {

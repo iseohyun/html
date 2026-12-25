@@ -100,13 +100,32 @@ test.describe('프로젝트 탭 (promo)', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('#promo-detail-modal')).not.toHaveClass(/active/);
     expect(byLabel['모듈']).toMatchObject({ cols: 2, rows: 2 });
-    expect(byLabel['편의 기능']).toMatchObject({ cols: 2, rows: 2, names: expect.arrayContaining(['영상음악 재생기', 'VirtualMouse', 'Plans']) });
+    expect(byLabel['편의 기능']).toMatchObject({ cols: 2, rows: 2, names: expect.arrayContaining(['영상음악 재생기', 'Virtual Mouse', 'Plans']) });
     expect(byLabel['수영']).toMatchObject({ cols: 2, rows: 2 });
     expect([...byLabel['수영'].names].sort()).toEqual(['Swimmers', 'Take Your Mark', '훈련용 오디오 생성기'].sort());
     expect([...byLabel['홍보'].names].sort()).toEqual(['거제몽꾸', '야호트래블', '해풍단'].sort());
     expect(byLabel['취미'].names.length).toBe(3);
     expect(byLabel['크롤링']).toMatchObject({ cols: 2, rows: 1, names: ['네이버페이 결제내역', '쿠팡 결제내역'] });
     expect(byLabel['수강신청']).toMatchObject({ cols: 1, rows: 1, names: ['수영장 수강신청 도우미'] });
+
+    // 반화면(700px)에서도 묶음은 2열을 유지하고, 긴 앱 이름은 약 한글 5자·영문 10자(10ch) 폭에서 줄바꿈된다
+    await page.setViewportSize({ width: 700, height: 800 });
+    const halfCheck = await page.evaluate(() => {
+      const mod = [...document.querySelectorAll('.promo-icon-group')]
+        .find(g => g.querySelector('.promo-icon-group-label')?.textContent === '모듈');
+      const cells = [...mod.querySelectorAll('.promo-icon-group-cell')].map(c => c.getBoundingClientRect());
+      const longLabel = [...mod.querySelectorAll('.promo-icon-label')]
+        .find(el => el.textContent.includes('카톡 대화 애니메이션'));
+      const cs = getComputedStyle(longLabel);
+      return {
+        cols: new Set(cells.map(r => Math.round(r.left))).size,
+        labelWidth: Math.round(longLabel.getBoundingClientRect().width),
+        labelHeight: Math.round(longLabel.getBoundingClientRect().height),
+        lineHeight: parseFloat(cs.lineHeight)
+      };
+    });
+    expect(halfCheck.cols).toBe(2);
+    expect(halfCheck.labelHeight).toBeGreaterThan(halfCheck.lineHeight * 1.4);
   });
 
   test('크롬 확장 대분류에 크롤링 · 수강신청 묶음이 있다', async ({ page }) => {
@@ -166,7 +185,7 @@ test.describe('프로젝트 탭 (promo)', () => {
 
   test('개발중 프로젝트(내 AI비서 · 단어 암기)는 로그인하지 않으면 보이지 않고, 로그인하면 빨간 점과 함께 보인다', async ({ page }) => {
     const label = text => page.locator('.promo-icon-label', { hasText: new RegExp('^' + text + '$') });
-    await expect(label('VirtualMouse')).toBeVisible();
+    await expect(label('Virtual Mouse')).toBeVisible();
     await expect(label('내 AI비서')).toHaveCount(0);
     await expect(label('단어 암기')).toHaveCount(0);
     await expect(label('문자 암기')).toBeVisible();
@@ -179,7 +198,7 @@ test.describe('프로젝트 탭 (promo)', () => {
     await expect(label('내 AI비서')).toBeVisible();
     await expect(label('내 AI비서').locator('.promo-dev-dot')).toHaveCount(1);
     await expect(label('단어 암기').locator('.promo-dev-dot')).toHaveCount(1);
-    await expect(label('VirtualMouse').locator('.promo-dev-dot')).toHaveCount(0);
+    await expect(label('Virtual Mouse').locator('.promo-dev-dot')).toHaveCount(0);
   });
 
   test('서브사이트 지도 탭: CNAME 서브사이트 SVG 트리를 그리고 노드 클릭 시 상세 정보와 링크를 표시한다', async ({ page }) => {

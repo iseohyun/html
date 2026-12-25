@@ -72,11 +72,39 @@ test.describe('헤더 탭과 홈의 리스트 보기', () => {
     await expect(firstYear.locator('.year-grass-half')).toHaveCount(1);
     await expect(firstYear.locator('.year-grass-months span')).toHaveCount(12);
 
-    // 상단 설정 메뉴: 요일표시 · 월 표시(체크 해제 시 숫자만) · 휴일표시
+    // 상단 설정 메뉴: 요일표시 · 월 표시(체크 해제 시 숫자만) · 오늘표시(기본 켜짐) · 휴일표시 · 휴일 글자(기본 켜짐) · 휴일 모양(아래변 기본 / 정사각형)
     await page.locator('#header-settings-btn').click();
     await expect(page.locator('#header-drop [data-year-setting="showWeekday"]')).toBeChecked();
     await expect(page.locator('#header-drop [data-year-setting="showMonthUnit"]')).toBeChecked();
+    await expect(page.locator('#header-drop [data-year-setting="showToday"]')).toBeChecked();
     await expect(page.locator('#header-drop [data-year-setting="showHoliday"]')).toBeChecked();
+    await expect(page.locator('#header-drop [data-year-setting="showHolidayLabel"]')).toBeChecked();
+    await expect(page.locator('#header-drop [data-year-holiday-style="bottom"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#header-drop [data-year-holiday-style="square"]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(firstYear.locator('.year-grass-cell[data-holiday="1"]').first()).toHaveAttribute('data-holiday-style', 'bottom');
+    // 오늘표시 기본 켜짐 → 체크 해제 시 오늘 강조 제거
+    await expect(page.locator('.year-grass-cell[data-today="1"]')).toHaveCount(1);
+    await page.locator('#header-drop [data-year-setting="showToday"]').uncheck();
+    await expect(page.locator('.year-grass-cell[data-today="1"]')).toHaveCount(0);
+    await page.locator('#header-drop [data-year-setting="showToday"]').check();
+    await expect(page.locator('.year-grass-cell[data-today="1"]')).toHaveCount(1);
+    // 3·1절은 '31', 대체공휴일(광복절) 등 대체공휴일은 본래 공휴일 첫 글자('광')를 표기한다
+    await expect(firstYear.locator('.year-grass-cell[data-date$="-03-01"]')).toHaveText('31');
+    const subGwang = page.locator('.year-grass-cell[title*="대체공휴일(광복절)"]').first();
+    if (await subGwang.count() > 0) {
+      await expect(subGwang).toHaveText('광');
+    }
+
+    // 휴일 글자 체크 해제 시 글자가 숨는다
+    await page.locator('#header-drop [data-year-setting="showHolidayLabel"]').uncheck();
+    await expect(firstYear.locator('.year-grass-cell[data-date$="-03-01"]')).toHaveText('');
+    await page.locator('#header-drop [data-year-setting="showHolidayLabel"]').check();
+    await expect(firstYear.locator('.year-grass-cell[data-date$="-03-01"]')).toHaveText('31');
+
+    // 정사각형 선택 시 data-holiday-style="square"로 전환
+    await page.locator('#header-drop [data-year-holiday-style="square"]').click();
+    await expect(page.locator('#header-drop [data-year-holiday-style="square"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(firstYear.locator('.year-grass-cell[data-holiday="1"]').first()).toHaveAttribute('data-holiday-style', 'square');
 
     await page.locator('#header-drop [data-year-setting="showWeekday"]').uncheck();
     await expect(firstYear.locator('.year-grass-dows')).toHaveCount(0);
@@ -86,6 +114,9 @@ test.describe('헤더 탭과 홈의 리스트 보기', () => {
 
     await page.locator('#header-drop [data-year-setting="showHoliday"]').uncheck();
     await expect(firstYear.locator('.year-grass-cell[data-holiday="1"]')).toHaveCount(0);
+    await expect(page.locator('#header-drop [data-year-setting="showHolidayLabel"]')).toBeDisabled();
+    await expect(page.locator('#header-drop [data-year-holiday-style="bottom"]')).toBeDisabled();
+    await expect(page.locator('#header-drop [data-year-holiday-style="square"]')).toBeDisabled();
 
     // 모바일(390px): 1~6월, 7~12월 두 줄로 분할
     await page.setViewportSize({ width: 390, height: 800 });

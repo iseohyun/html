@@ -1632,19 +1632,34 @@ window.SiteModules.Settings = (function () {
   /** 잔디(일정) 상단 설정 동기화 줄 (iseohyun_year_settings_v1) */
   function createYearSettingsRow() {
     const KEY = "iseohyun_year_settings_v1";
-    let ys = { showWeekday: true, showMonthSuffix: true, showHoliday: true };
+    let ys = { showWeekday: true, showMonthUnit: true, showToday: true, showHoliday: true, showHolidayLabel: true, holidayStyle: "bottom" };
     try {
       const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
       if (typeof raw.showWeekday === "boolean") ys.showWeekday = raw.showWeekday;
-      if (typeof raw.showMonthSuffix === "boolean") ys.showMonthSuffix = raw.showMonthSuffix;
+      if (typeof raw.showMonthUnit === "boolean") ys.showMonthUnit = raw.showMonthUnit;
+      else if (typeof raw.showMonthSuffix === "boolean") ys.showMonthUnit = raw.showMonthSuffix;
+      if (typeof raw.showToday === "boolean") ys.showToday = raw.showToday;
       if (typeof raw.showHoliday === "boolean") ys.showHoliday = raw.showHoliday;
+      if (typeof raw.showHolidayLabel === "boolean") ys.showHolidayLabel = raw.showHolidayLabel;
+      if (raw.holidayStyle === "square" || raw.holidayStyle === "bottom") ys.holidayStyle = raw.holidayStyle;
     } catch (_) { /* ignore */ }
     const { row, controls } = createRow("잔디 표시");
     const items = [
       { key: "showWeekday", label: "요일표시" },
-      { key: "showMonthSuffix", label: "월 표시" },
-      { key: "showHoliday", label: "휴일표시" }
+      { key: "showMonthUnit", label: "월 표시" },
+      { key: "showToday", label: "오늘표시" },
+      { key: "showHoliday", label: "휴일표시" },
+      { key: "showHolidayLabel", label: "휴일 글자" }
     ];
+    const styleButtons = [];
+    let holidayLabelChk = null;
+    const syncDependents = () => {
+      styleButtons.forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.yearHolidayStyle === ys.holidayStyle));
+        btn.disabled = !ys.showHoliday;
+      });
+      if (holidayLabelChk) holidayLabelChk.disabled = !ys.showHoliday;
+    };
     items.forEach(item => {
       const lbl = document.createElement("label");
       lbl.className = "cal-filter-chip";
@@ -1652,13 +1667,34 @@ window.SiteModules.Settings = (function () {
       chk.type = "checkbox";
       chk.dataset.yearSetting = item.key;
       chk.checked = ys[item.key];
+      if (item.key === "showHolidayLabel") holidayLabelChk = chk;
       chk.addEventListener("change", () => {
         ys[item.key] = chk.checked;
         try { localStorage.setItem(KEY, JSON.stringify(ys)); } catch (_) { /* ignore */ }
+        syncDependents();
       });
       lbl.append(chk, " ", item.label);
       controls.appendChild(lbl);
     });
+    [
+      { value: "bottom", label: "휴일 아래변" },
+      { value: "square", label: "휴일 정사각형" }
+    ].forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pill-btn";
+      btn.dataset.yearHolidayStyle = opt.value;
+      btn.textContent = opt.label;
+      btn.addEventListener("click", () => {
+        if (!ys.showHoliday) return;
+        ys.holidayStyle = opt.value;
+        try { localStorage.setItem(KEY, JSON.stringify(ys)); } catch (_) { /* ignore */ }
+        syncDependents();
+      });
+      styleButtons.push(btn);
+      controls.appendChild(btn);
+    });
+    syncDependents();
     return row;
   }
 
