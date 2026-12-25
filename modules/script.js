@@ -1,12 +1,12 @@
 /**
  * @file modules/script.js
- * @version 20261225v15
+ * @version 20261225v17
  * @description 통합 진입점(Bootstrapper). 캐시 버스팅 버전(window.SiteVersion)을 정의하고,
  *   서브페이지 직접 접속을 SPA 해시 경로로 리다이렉트한 뒤 코어/UI/기능 모듈을 순서대로 로드·초기화한다.
  */
 
 window.SiteAppVersion = "v2.0.0";
-window.SiteVersion = "20261225v15";
+window.SiteVersion = "20261225v17";
 // 전체 설정의 저장 키. 끝의 판 번호는 저장 모양이 바뀌면 올린다. (modules/core/settings.js 가 같은 키를 쓴다)
 window.SiteSettingsStorageKey = "iseohyun_settings_v1";
 // 전체 설정의 「하이라이트」·「인터페이스」를 강제할 때 계산해 둔 토큰 값. (modules/core/settings.js 가 같은 키를 쓴다)
@@ -94,6 +94,7 @@ window.SiteAccentTokensKey = "iseohyun_accent_tokens_v1";
     '/modules/features/map-sample-plans.js',
     '/modules/features/map-transit.js',
     '/modules/features/map-demo.js',
+    '/sh-standard/webapp-common-gui/cg-update.js',
     '/modules/features/update-check.js'
   ];
 

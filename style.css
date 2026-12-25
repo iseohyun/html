@@ -187,7 +187,6 @@ article {
   counter-increment: table-no 0;
   counter-increment: reference-no 1;
   counter-increment: image-no 0;
-  padding-bottom: 50vh;
   border-collapse: collapse;
 }
 
@@ -2214,11 +2213,11 @@ html.toc-docked {
 #last-modified {
   position: static !important;
   display: block !important;
+  width: auto !important;
   text-align: right !important;
-  margin-top: 20px !important;
-  margin-bottom: 20px !important;
+  margin: 8px 16px 12px !important;
   border-top: none !important;
-  padding-top: 0 !important;
+  padding: 0 !important;
   font-size: 0.8em !important;
   color: #747775 !important;
   width: 100% !important;
@@ -2256,12 +2255,6 @@ article a.external-link::after {
   background-color: currentColor;
   -webkit-mask: var(--ico-external) center / contain no-repeat;
   mask: var(--ico-external) center / contain no-repeat;
-}
-
-@media screen and (min-width: 1150px) {
-  article {
-    padding: 0;
-  }
 }
 
 /* Recent Visits Date Accordions & Deletion UI */
