@@ -58,7 +58,8 @@
       }
 
       /* ==========================================================
-         1. 인트로 로딩 스테이지 (화면 정중앙 4획 드로잉 + "반갑습니다" → 상단으로 이동)
+         1. 인트로 로딩 스테이지
+            로고 4획 드로잉 → 로고 강조 + 원형 배경 채움 → "반갑습니다." 타이핑 → 클릭 유도 → 클릭 대기
          ========================================================== */
       .wl-intro-overlay {
         position: fixed;
@@ -68,9 +69,15 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 20px;
-        background: var(--bg);
+        gap: 24px;
+        background: color-mix(in srgb, var(--fg) 12%, var(--bg));
+        overflow: hidden;
+        user-select: none;
         transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .wl-intro-overlay.is-awaiting-click {
+        cursor: pointer;
       }
 
       .wl-intro-overlay.is-rising {
@@ -83,18 +90,236 @@
         display: none !important;
       }
 
-      .wl-intro-msg {
-        font-size: 1.45rem;
+      /* 2단계: 로고 중심에서 바깥으로 퍼지며 배경색을 채우는 원형 레이어 */
+      .wl-intro-bg-fill {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 22% 24%, rgba(59, 130, 246, 0.16), transparent 46%),
+          radial-gradient(circle at 78% 28%, rgba(236, 72, 153, 0.15), transparent 46%),
+          radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
+          var(--bg);
+        clip-path: circle(0% at 50% 50%);
+        transition: clip-path 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .wl-intro-overlay.is-expanding .wl-intro-bg-fill {
+        clip-path: circle(150% at 50% 50%);
+      }
+
+      /* 로고 래퍼 + 강조 링 */
+      .wl-intro-logo-wrap {
+        position: relative;
+        z-index: 2;
+        width: 112px;
+        height: 112px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 32px;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease;
+      }
+
+      .wl-intro-logo-ring {
+        position: absolute;
+        inset: -6px;
+        border-radius: 36px;
+        border: 2px solid color-mix(in srgb, #3b82f6 55%, transparent);
+        opacity: 0;
+        transform: scale(0.82);
+        pointer-events: none;
+      }
+
+      .wl-intro-overlay.is-expanding .wl-intro-logo-wrap {
+        animation: wlLogoEmphasize 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .wl-intro-overlay.is-expanding .wl-intro-logo-ring {
+        animation: wlLogoRingBurst 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes wlLogoEmphasize {
+        0% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+        38% { transform: scale(1.18); filter: drop-shadow(0 12px 32px rgba(59, 130, 246, 0.32)); }
+        100% { transform: scale(1.04); filter: drop-shadow(0 8px 22px rgba(15, 23, 42, 0.12)); }
+      }
+
+      @keyframes wlLogoRingBurst {
+        0% { opacity: 0.9; transform: scale(0.85); }
+        100% { opacity: 0; transform: scale(2.4); }
+      }
+
+      /* 웰컴 인트로 전용 1회성 4획 드로잉 (완료 후 선명하게 유지) */
+      .wl-intro-overlay .site-loading-logo {
+        animation: none;
+      }
+
+      .wl-intro-overlay .site-loading-logo .sl-s1 {
+        animation: wlLogoDraw1 1.3s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+      }
+
+      .wl-intro-overlay .site-loading-logo .sl-s2 {
+        animation: wlLogoDraw2 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .wl-intro-overlay .site-loading-logo .sl-s3 {
+        animation: wlLogoDraw3 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .wl-intro-overlay .site-loading-logo .sl-s4 {
+        animation: wlLogoDraw4 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes wlLogoDraw1 {
+        0% { stroke-dashoffset: 100; }
+        58%, 100% { stroke-dashoffset: 0; }
+      }
+
+      @keyframes wlLogoDraw2 {
+        0%, 58% { stroke-dashoffset: 100; }
+        73%, 100% { stroke-dashoffset: 0; }
+      }
+
+      @keyframes wlLogoDraw3 {
+        0%, 73% { stroke-dashoffset: 100; }
+        86%, 100% { stroke-dashoffset: 0; }
+      }
+
+      @keyframes wlLogoDraw4 {
+        0%, 86% { stroke-dashoffset: 100; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      /* 3~4단계: "반갑습니다." 타이핑 + 클릭 유도 버튼 */
+      .wl-intro-cta {
+        position: relative;
+        z-index: 2;
+        appearance: none;
+        border: 1.5px solid transparent;
+        background: transparent;
+        border-radius: 999px;
+        padding: 12px 28px;
+        font-family: inherit;
+        font-size: 1.55rem;
         font-weight: 800;
         letter-spacing: -0.02em;
         color: var(--fg);
+        cursor: default;
         opacity: 0;
         transform: translateY(8px);
-        animation: wlIntroMsgIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
       }
 
-      @keyframes wlIntroMsgIn {
-        to { opacity: 1; transform: translateY(0); }
+      .wl-intro-overlay.is-typing .wl-intro-cta,
+      .wl-intro-overlay.is-awaiting-click .wl-intro-cta {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .wl-intro-typing-box {
+        position: relative;
+        display: inline-block;
+        line-height: 1.25;
+      }
+
+      .wl-intro-typing-ghost {
+        visibility: hidden;
+        white-space: nowrap;
+      }
+
+      .wl-intro-typing-live {
+        position: absolute;
+        left: 0;
+        top: 0;
+        white-space: nowrap;
+      }
+
+      .wl-intro-caret {
+        display: inline-block;
+        width: 2.5px;
+        height: 1.05em;
+        margin-left: 3px;
+        vertical-align: -0.14em;
+        border-radius: 2px;
+        background: #3b82f6;
+        opacity: 0;
+      }
+
+      .wl-intro-overlay.is-typing .wl-intro-caret {
+        opacity: 1;
+        animation: wlCaretBlink 0.72s steps(1) infinite;
+      }
+
+      @keyframes wlCaretBlink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+      }
+
+      /* 4단계: 클릭 유도 애니메이션 */
+      .wl-intro-overlay.is-awaiting-click .wl-intro-cta {
+        cursor: pointer;
+        border-color: color-mix(in srgb, #3b82f6 52%, var(--line));
+        background: color-mix(in srgb, var(--bg) 88%, #3b82f6 12%);
+        box-shadow: 0 8px 26px rgba(59, 130, 246, 0.16);
+        animation: wlCtaFloat 2.1s ease-in-out infinite;
+      }
+
+      .wl-intro-overlay.is-awaiting-click .wl-intro-cta::before {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: inherit;
+        border: 2px solid color-mix(in srgb, #3b82f6 65%, transparent);
+        pointer-events: none;
+        animation: wlCtaPulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+
+      .wl-intro-overlay.is-awaiting-click .wl-intro-cta:hover {
+        border-color: #2563eb;
+        box-shadow: 0 12px 32px rgba(37, 99, 235, 0.28);
+        transform: translateY(-2px) scale(1.03);
+      }
+
+      .wl-intro-overlay.is-awaiting-click .wl-intro-cta:active {
+        transform: scale(0.97);
+      }
+
+      @keyframes wlCtaPulse {
+        0% { opacity: 0.85; transform: scale(1); }
+        100% { opacity: 0; transform: scale(1.22, 1.48); }
+      }
+
+      @keyframes wlCtaFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+
+      .wl-intro-hint {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--muted);
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .wl-intro-overlay.is-awaiting-click .wl-intro-hint {
+        opacity: 1;
+        transform: translateY(0);
+        animation: wlHintFade 1.8s ease-in-out infinite;
+      }
+
+      @keyframes wlHintFade {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
       }
 
       /* ==========================================================
@@ -166,9 +391,42 @@
         font-size: clamp(1.75rem, 3.6vw, 2.55rem) !important;
         font-weight: 900 !important;
         letter-spacing: -0.03em;
-        line-height: 1.2 !important;
+        line-height: 1.38 !important;
         color: var(--fg) !important;
       }
+
+      /* 히어로 3줄 각각 다른 색 밑줄 애니메이션 (마지막 '의 공간' 제외) */
+      .wl-ul {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 3px;
+      }
+
+      .wl-ul::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 0.16em;
+        min-height: 4px;
+        border-radius: 999px;
+        background: var(--wl-ul-bg, #2563eb);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .wl-ul-1 { --wl-ul-bg: linear-gradient(90deg, #2563eb, #06b6d4); }
+      .wl-ul-2 { --wl-ul-bg: linear-gradient(90deg, #9333ea, #ec4899); }
+      .wl-ul-3 { --wl-ul-bg: linear-gradient(90deg, #10b981, #14b8a6); }
+
+      #welcome-page-wrapper.is-ready .wl-ul::after {
+        transform: scaleX(1);
+      }
+      #welcome-page-wrapper.is-ready .wl-ul-1::after { transition-delay: 0.25s; }
+      #welcome-page-wrapper.is-ready .wl-ul-2::after { transition-delay: 0.55s; }
+      #welcome-page-wrapper.is-ready .wl-ul-3::after { transition-delay: 0.85s; }
 
       .wl-hero-sub {
         margin: 0;
@@ -864,6 +1122,7 @@
       @media (prefers-reduced-motion: reduce) {
         .wl-intro-overlay { display: none !important; }
         .wl-hero-logo { transform: none; opacity: 1; }
+        .wl-ul::after { transform: scaleX(1) !important; transition: none !important; }
         .wl-hl-bar, .wl-sub-txt, .wl-cal-cell, .wl-map-route-draw, .wl-map-mover,
         .wl-search-typed, .wl-search-item, .wl-bar-fill, .wl-auth-flow, .wl-auth-pulse, .wl-oss-track {
           animation: none !important;
@@ -874,21 +1133,31 @@
       }
     </style>
 
-    <!-- 1. 인트로 로딩 스테이지 (화면 정중앙 4획 드로잉 + "반갑습니다" → 상단 로고로 이동) -->
-    <div class="wl-intro-overlay" id="wl-intro-overlay" role="status" aria-live="polite" aria-busy="true">
-      <svg class="site-loading-logo" viewBox="0 0 500 500" aria-hidden="true">
-        <g class="sl-guide">
-          <path d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
-          <path d="M 99 289 C 183 296 239 392 188 468"/>
-          <path d="M 246 311 C 335 320 324 390 291 462"/>
-          <path d="M 341 267 C 339 260 360 313 400 309"/>
-        </g>
-        <path class="sl-stroke sl-s1" pathLength="100" d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
-        <path class="sl-stroke sl-s2" pathLength="100" d="M 99 289 C 183 296 239 392 188 468"/>
-        <path class="sl-stroke sl-s3" pathLength="100" d="M 246 311 C 335 320 324 390 291 462"/>
-        <path class="sl-stroke sl-s4" pathLength="100" d="M 341 267 C 339 260 360 313 400 309"/>
-      </svg>
-      <div class="wl-intro-msg">반갑습니다</div>
+    <!-- 1. 인트로 로딩 스테이지 (로고 4획 드로잉 → 강조+배경 채움 → "반갑습니다." 타이핑 → 클릭 유도 → 클릭 대기) -->
+    <div class="wl-intro-overlay" id="wl-intro-overlay" role="dialog" aria-modal="true" aria-label="웰컴 인트로">
+      <div class="wl-intro-bg-fill" aria-hidden="true"></div>
+      <div class="wl-intro-logo-wrap" aria-hidden="true">
+        <div class="wl-intro-logo-ring"></div>
+        <svg class="site-loading-logo" viewBox="0 0 500 500">
+          <g class="sl-guide">
+            <path d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
+            <path d="M 99 289 C 183 296 239 392 188 468"/>
+            <path d="M 246 311 C 335 320 324 390 291 462"/>
+            <path d="M 341 267 C 339 260 360 313 400 309"/>
+          </g>
+          <path class="sl-stroke sl-s1" pathLength="100" d="M 84 440 C -1 341 38 223 68 161 S 151 23 234 34 S 363 164 327 217 S 245 273 198 229 S 187 105 245 77 S 432 108 432 212 S 354 371 393 420 C 431 460 468 436 468 407"/>
+          <path class="sl-stroke sl-s2" pathLength="100" d="M 99 289 C 183 296 239 392 188 468"/>
+          <path class="sl-stroke sl-s3" pathLength="100" d="M 246 311 C 335 320 324 390 291 462"/>
+          <path class="sl-stroke sl-s4" pathLength="100" d="M 341 267 C 339 260 360 313 400 309"/>
+        </svg>
+      </div>
+      <button type="button" class="wl-intro-cta" id="wl-intro-cta" aria-label="반갑습니다. 클릭하여 시작하기">
+        <span class="wl-intro-typing-box">
+          <span class="wl-intro-typing-ghost" aria-hidden="true">반갑습니다.</span>
+          <span class="wl-intro-typing-live" id="wl-intro-typing-live"></span><span class="wl-intro-caret" aria-hidden="true"></span>
+        </span>
+      </button>
+      <div class="wl-intro-hint" aria-hidden="true">클릭하여 시작하기</div>
     </div>
 
     <div id="welcome-page-wrapper">
@@ -903,8 +1172,12 @@
           </svg>
         </div>
         <span class="wl-hero-eyebrow">iseohyun.com</span>
-        <h1>개인 문서 아카이빙, 공학 프로젝트 소개, 편의기능 제공을 위한 공간</h1>
-        <p class="wl-hero-sub">왼쪽 레일의 아이콘 하나로 모든 기능을 바로 열 수 있습니다. 아래로 내려 각 공간의 핵심을 먼저 살펴보세요.</p>
+        <h1>
+          <span class="wl-ul wl-ul-1">개인 문서 아카이빙,</span><br>
+          <span class="wl-ul wl-ul-2">공학 프로젝트 소개,</span><br>
+          <span class="wl-ul wl-ul-3">편의기능 제공</span>의 공간
+        </h1>
+        <p class="wl-hero-sub">레일의 아이콘 기능을 소개합니다.. 스크롤을 내려 각 공간의 핵심을 먼저 살펴보세요.</p>
       </section>
 
       <!-- 2. 애플/삼성 스타일 좌·우 교차 3D 쇼케이스 (a~g) -->
@@ -1140,29 +1413,80 @@
           });
         });
 
-        // 1. 인트로 로딩("반갑습니다") → 상단 로고 안착 시퀀스
+        // 1. 인트로 시퀀스:
+        //    로고 4획 드로잉(0~1.3s) → 로고 강조 + 원형 배경 채움(1.3s~) → "반갑습니다." 타이핑(1.95s~) → 클릭 유도 & 클릭 대기
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let t1 = null;
-        let t2 = null;
+        const typingLive = document.getElementById('wl-intro-typing-live');
+        const introCta = document.getElementById('wl-intro-cta');
+        const timers = [];
+        let awaitingClick = false;
+        let dismissed = false;
+
+        function schedule(fn, ms) {
+          const id = setTimeout(fn, ms);
+          timers.push(id);
+          return id;
+        }
+
+        function dismissIntro() {
+          if (dismissed || !awaitingClick || !intro) return;
+          dismissed = true;
+          intro.classList.add('is-rising');
+          if (wrapper) wrapper.classList.add('is-ready');
+          schedule(() => {
+            intro.hidden = true;
+          }, 620);
+        }
+
+        function onIntroKeydown(e) {
+          if (!awaitingClick || dismissed) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            dismissIntro();
+          }
+        }
 
         if (reduced || !intro) {
           if (intro) intro.hidden = true;
           if (wrapper) wrapper.classList.add('is-ready');
         } else {
-          t1 = setTimeout(() => {
-            intro.classList.add('is-rising');
-            intro.setAttribute('aria-busy', 'false');
-            if (wrapper) wrapper.classList.add('is-ready');
-            t2 = setTimeout(() => {
-              intro.hidden = true;
-            }, 620);
-          }, 1550);
+          // 2단계: 로고 강조 + 배경 원형 확장 채움
+          schedule(() => {
+            intro.classList.add('is-expanding');
+          }, 1300);
+
+          // 3단계: "반갑습니다." 좌→우 타이핑
+          const greeting = '반갑습니다.';
+          schedule(() => {
+            intro.classList.add('is-typing');
+            let idx = 0;
+            function stepType() {
+              idx++;
+              if (typingLive) typingLive.textContent = greeting.slice(0, idx);
+              if (idx < greeting.length) {
+                schedule(stepType, 95);
+              } else {
+                // 4단계: 클릭 유도 애니메이션 + 클릭 대기
+                schedule(() => {
+                  intro.classList.remove('is-typing');
+                  intro.classList.add('is-awaiting-click');
+                  awaitingClick = true;
+                  if (introCta) introCta.focus({ preventScroll: true });
+                }, 260);
+              }
+            }
+            stepType();
+          }, 1950);
+
+          intro.addEventListener('click', dismissIntro);
+          document.addEventListener('keydown', onIntroKeydown);
         }
 
         if (window.SiteModules && typeof window.SiteModules.registerPageCleanup === 'function') {
           window.SiteModules.registerPageCleanup(() => {
-            if (t1) clearTimeout(t1);
-            if (t2) clearTimeout(t2);
+            timers.forEach((id) => clearTimeout(id));
+            if (intro) intro.removeEventListener('click', dismissIntro);
+            document.removeEventListener('keydown', onIntroKeydown);
           });
         }
 
