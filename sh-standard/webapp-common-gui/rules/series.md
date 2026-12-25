@@ -3,7 +3,7 @@ title: "WebApp Common GUI · 계열"
 status: "설계문서"
 category: "WebApp Common GUI"
 ---
-> 판: v0.7.0 · 홈페이지에는 이 문서의 견본이 없습니다.
+> 판: v0.8.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: Common GUI와 계열(series)의 층, 계열이 바꿀 수 있는 것과 없는 것, 계열 폴더의 모양, 지금 있는 계열, 규칙을 고치는 흐름
 
 # 계열
@@ -51,8 +51,8 @@ webapp-common-gui/series/<계열>/
 
 | 계열 | 폴더 | 판 | 따르는 앱 |
 | :--- | :--- | :--- | :--- |
-| Plans 계열 | [`series/plans/`](#/sh-standard/webapp-common-gui/series/plans/rules/overview.md) | v0.3.0 | plans.iseohyun.com(`plans`), admin.yahotravel(`yahotravel-admin`) |
-| QuizQuiz 계열 | [`series/quizquiz/`](#/sh-standard/webapp-common-gui/series/quizquiz/rules/overview.md) | v0.3.0 | CharQuiz · CountryQuiz · NameQuiz · VocaQuiz |
+| Plans 계열 | [`series/plans/`](#/sh-standard/webapp-common-gui/series/plans/rules/overview.md) | v0.4.0 | plans.iseohyun.com(`plans`), admin.yahotravel(`yahotravel-admin`) |
+| QuizQuiz 계열 | [`series/quizquiz/`](#/sh-standard/webapp-common-gui/series/quizquiz/rules/overview.md) | v0.4.0 | CharQuiz · CountryQuiz · NameQuiz · VocaQuiz |
 
 옛 이름: Plans 계열은 Plans Common GUI(v0.1.x) · Mobile Common GUI(v0.2.0), QuizQuiz 계열은 QuizApp Common GUI(v0.2.0)였습니다. 판 번호는 이어 셉니다.
 

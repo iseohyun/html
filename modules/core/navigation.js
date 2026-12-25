@@ -177,6 +177,7 @@ window.SiteModules.Navigation = (function () {
   let lastNonSettingsHash = "";
   // 지금 문서가 addRailItem 으로 더한 레일 항목: { options, nav, pane, isOpen }
   const pageRailItems = [];
+  // 상단 드롭다운과 미고정(덮기) 사이드 서랍 간 순차 전환 타이머
   let pendingSidebarOpenTimer = null;
   const HEADER_DROP_HANDOFF_MS = 280;
 
@@ -184,24 +185,38 @@ window.SiteModules.Navigation = (function () {
     const container = document.getElementById("sidebar-container");
     const panel = document.getElementById("sidebar-panel");
     if (!container || !panel) return false;
-    if (window.innerWidth <= MOBILE_BREAKPOINT) return container.classList.contains("active");
+    if (window.innerWidth <= MOBILE_BREAKPOINT) {
+      return container.classList.contains("active");
+    }
     return !panel.classList.contains("collapsed") && !isPanelPinned();
   }
 
   function closeOverlayPanel() {
-    if (pendingSidebarOpenTimer) { clearTimeout(pendingSidebarOpenTimer); pendingSidebarOpenTimer = null; }
+    if (pendingSidebarOpenTimer) {
+      clearTimeout(pendingSidebarOpenTimer);
+      pendingSidebarOpenTimer = null;
+    }
     if (isOverlayPanelOpen()) trigBoard("hidden");
   }
 
   function openAfterHeaderDropCloses(openFn, targetPanelKey) {
-    if (pendingSidebarOpenTimer) { clearTimeout(pendingSidebarOpenTimer); pendingSidebarOpenTimer = null; }
+    if (pendingSidebarOpenTimer) {
+      clearTimeout(pendingSidebarOpenTimer);
+      pendingSidebarOpenTimer = null;
+    }
     const Header = window.SiteModules && window.SiteModules.Header;
     const willBeOverlay = window.innerWidth <= MOBILE_BREAKPOINT || !isPanelPinned(targetPanelKey);
     if (willBeOverlay && Header && typeof Header.isPanelOpen === "function" && Header.isPanelOpen()) {
       Header.closePanel();
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) openFn();
-      else pendingSidebarOpenTimer = setTimeout(() => { pendingSidebarOpenTimer = null; openFn(); }, HEADER_DROP_HANDOFF_MS);
+      if (reduced) {
+        openFn();
+      } else {
+        pendingSidebarOpenTimer = setTimeout(() => {
+          pendingSidebarOpenTimer = null;
+          openFn();
+        }, HEADER_DROP_HANDOFF_MS);
+      }
       return;
     }
     openFn();
@@ -249,6 +264,35 @@ window.SiteModules.Navigation = (function () {
     if (panelTitle && customSidebarPane.title) panelTitle.textContent = customSidebarPane.title;
   }
 
+  function renderSidebarCustomActions() {
+    const host = document.getElementById("panel-custom-actions");
+    if (!host) return;
+    host.replaceChildren();
+    if (!customSidebarPane || !customSidebarPane.el || !customSidebarPane.el.classList.contains("active")) return;
+    const actions = Array.isArray(customSidebarPane.actions) ? customSidebarPane.actions : [];
+    actions.forEach((act) => {
+      if (!act || !act.id) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "icon-btn is-bare cg-panel-custom-btn" + (act.spinning ? " is-spinning" : "");
+      btn.id = `panel-act-${act.id}`;
+      btn.title = act.title || act.label || "";
+      btn.setAttribute("aria-label", act.label || act.title || act.id);
+      if (act.disabled) btn.disabled = true;
+      const iconHtml = window.SiteModules && window.SiteModules.Icons ? window.SiteModules.Icons.html(act.icon || "refresh-cw") : "";
+      btn.innerHTML = iconHtml +
+        (act.badge ? `<span class="cg-sync-dot is-${act.badge}" aria-hidden="true"></span>` : "");
+      if (typeof act.onClick === "function") btn.addEventListener("click", act.onClick);
+      host.appendChild(btn);
+    });
+  }
+
+  function setSidebarCustomActions(actions) {
+    if (!customSidebarPane) return;
+    customSidebarPane.actions = Array.isArray(actions) ? actions : [];
+    renderSidebarCustomActions();
+  }
+
   function activateCustomSidebarPane() {
     if (!customSidebarPane) return;
     getRailTabs().forEach(tabEl => tabEl.classList.remove("active"));
@@ -256,6 +300,7 @@ window.SiteModules.Navigation = (function () {
     customSidebarPane.el.classList.add("active");
     const panelTitle = document.getElementById("panel-title");
     if (panelTitle && customSidebarPane.title) panelTitle.textContent = customSidebarPane.title;
+    renderSidebarCustomActions();
     applyActivePanelPrefs(`custom:${customSidebarPane.id}`);
   }
 
@@ -273,6 +318,7 @@ window.SiteModules.Navigation = (function () {
     const wasActive = customSidebarPane.el.classList.contains("active");
     customSidebarPane.el.remove();
     customSidebarPane = null;
+    renderSidebarCustomActions();
     if (restoreSitemap && wasActive) {
       const sitemapTab = document.getElementById("nav-sitemap");
       const sitemapPane = document.getElementById("tab-sitemap");
@@ -374,6 +420,7 @@ window.SiteModules.Navigation = (function () {
     const doActivate = () => {
       getRailTabs().forEach(other => other.classList.remove("active"));
       document.querySelectorAll("#sidebar-panel .tab-pane").forEach(pane => pane.classList.remove("active"));
+
       tabEl.classList.add("active");
       if (tabEl.id === "nav-search") window.SiteModules.Search.ensureIndex();
       const paneEl = document.getElementById(targetTabKey);
@@ -732,7 +779,8 @@ window.SiteModules.Navigation = (function () {
         <div class="panel-head">
           <span id="panel-title">사이트맵</span>
           <div class="panel-head-actions">
-            <button class="icon-btn is-bare" type="button" id="panel-pin-btn" aria-label="서랍 고정 (본문 밀어내기)" title="서랍 고정 (본문 밀어내기)" aria-pressed="false">${icon("pin")}</button>
+            <span id="panel-custom-actions" class="panel-custom-actions"></span>
+            <button class="icon-btn is-bare" type="button" id="panel-pin-btn" aria-label="서랍 고정 (본문 밀어내기)" title="서랍 고정 (본문 밀어내기)" aria-pressed="false">${icon("tack")}</button>
             <button class="icon-btn is-bare" type="button" id="panel-close-btn" aria-label="패널 닫기" title="패널 닫기">${icon("x")}</button>
           </div>
         </div>
@@ -2063,10 +2111,16 @@ window.SiteModules.Navigation = (function () {
         window.location.hash = "#/promo.html";
       }
     };
+
     const navHomeBtn = document.getElementById("nav-home");
-    if (navHomeBtn) navHomeBtn.addEventListener("click", goHomeWithLoading);
+    if (navHomeBtn) {
+      navHomeBtn.addEventListener("click", goHomeWithLoading);
+    }
+
     const homeBtn = document.getElementById("home-btn");
-    if (homeBtn) homeBtn.addEventListener("click", goHomeWithLoading);
+    if (homeBtn) {
+      homeBtn.addEventListener("click", goHomeWithLoading);
+    }
 
     // 모든폴더보기 액션 버튼 기동 (전체 열기/닫기 토글 & 현재 경로 열기)
     const toggleAllBtn = document.getElementById("sitemap-toggle-all-btn");
@@ -2398,6 +2452,7 @@ window.SiteModules.Navigation = (function () {
     addRailItem: addRailItem,
     setSidebarCustomPane: setSidebarCustomPane,
     setSidebarCustomTitle: setSidebarCustomTitle,
+    setSidebarCustomActions: setSidebarCustomActions,
     clearSidebarCustomPane: clearSidebarCustomPane,
     getScroller: getScroller,
     // 문서가 나중에 그린 내용에 바깥 링크 표시를 다시 붙일 때 (문서를 열 때는 라우터가 알아서 부른다)

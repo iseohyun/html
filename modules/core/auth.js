@@ -18,8 +18,56 @@ window.SiteModules = window.SiteModules || {};
 window.SiteModules.Auth = (function () {
   // 이 브라우저에서 로그인한 적이 있다는 표시. 있으면 다음 방문 때 로그인 상태를 되살리려고 SDK 를 불러온다.
   const SIGNED_IN_HINT_KEY = "iseohyun_auth_hint_v1";
+  // 표준(byos-event-sync-and-list-refresh): Google Drive OAuth 토큰(55분 유효)을 uid와 함께 localStorage에 보관해 같은 출처 탭 간 공유
+  const DRIVE_TOKEN_KEY = "iseohyun_byos_drive_token_v1";
+  const DRIVE_TOKEN_TTL_MS = 55 * 60 * 1000;
   // 앱 안의 브라우저(카카오톡 등)에서는 구글이 로그인을 막는다(카카오 로그인은 된다)
   const IN_APP_BROWSER_PATTERN = /kakaotalk|instagram|line\//i;
+
+  function saveDriveToken(token, uid) {
+    if (!token || !uid) return;
+    try {
+      localStorage.setItem(DRIVE_TOKEN_KEY, JSON.stringify({
+        token: String(token),
+        uid: String(uid),
+        exp: Date.now() + DRIVE_TOKEN_TTL_MS
+      }));
+    } catch (_) {}
+  }
+
+  function clearDriveToken() {
+    try { localStorage.removeItem(DRIVE_TOKEN_KEY); } catch (_) {}
+  }
+
+  function readDriveTokenRecord() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(DRIVE_TOKEN_KEY) || "null");
+      if (!raw || typeof raw.token !== "string" || !raw.uid || typeof raw.exp !== "number") return null;
+      return raw;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function getDriveAccessToken() {
+    if (!currentUser) return null;
+    const rec = readDriveTokenRecord();
+    if (!rec) return null;
+    if (rec.uid !== currentUser.uid || Date.now() >= rec.exp - 30000) {
+      clearDriveToken();
+      return null;
+    }
+    return rec.token;
+  }
+
+  function getDriveAuthState() {
+    if (!currentUser) return "signed-out";
+    const uid = currentUser.uid || "";
+    const isGoogle = !uid.startsWith("kakao:") && !uid.startsWith("naver:") &&
+      ((currentUser.providerData || []).some(p => p && p.providerId === "google.com") || !!currentUser.email);
+    if (!isGoogle) return "local-only";
+    return getDriveAccessToken() ? "ready" : "need-auth";
+  }
 
   let sdkPromise = null;
   let currentUser = null;
@@ -82,6 +130,11 @@ window.SiteModules.Auth = (function () {
 
     currentUser = user || null;
     isAdminUser = nextIsAdmin;
+    // 표준(byos-event-sync-and-list-refresh): 로그아웃 또는 다른 계정 전환 시 이전 계정의 Drive OAuth 토큰 즉시 삭제
+    const tokRec = readDriveTokenRecord();
+    if (!currentUser || (tokRec && tokRec.uid !== currentUser.uid)) {
+      clearDriveToken();
+    }
     try {
       if (currentUser) localStorage.setItem(SIGNED_IN_HINT_KEY, "1");
       else localStorage.removeItem(SIGNED_IN_HINT_KEY);
@@ -191,10 +244,34 @@ window.SiteModules.Auth = (function () {
     const auth = await loadSdk();
     const googleProvider = new window.firebase.auth.GoogleAuthProvider();
     googleProvider.addScope("email");
-    await auth.signInWithPopup(googleProvider);
+    googleProvider.addScope("https://www.googleapis.com/auth/drive.file");
+    const result = await auth.signInWithPopup(googleProvider);
+    const accessToken = result && result.credential && result.credential.accessToken;
+    const uid = result && result.user && result.user.uid;
+    if (accessToken && uid) saveDriveToken(accessToken, uid);
+  }
+
+  /** 표준(byos-event-sync-and-list-refresh): 만료된 Google Drive OAuth 토큰 1클릭 재인증 */
+  async function reauthDriveToken() {
+    if (IN_APP_BROWSER_PATTERN.test(navigator.userAgent)) {
+      throw userError("앱 안의 브라우저에서는 구글 인증이 막혀 있습니다. 기본 브라우저로 열어 주세요.");
+    }
+    const auth = await loadSdk();
+    const googleProvider = new window.firebase.auth.GoogleAuthProvider();
+    googleProvider.addScope("email");
+    googleProvider.addScope("https://www.googleapis.com/auth/drive.file");
+    if (currentUser && currentUser.email) {
+      googleProvider.setCustomParameters({ login_hint: currentUser.email });
+    }
+    const result = await auth.signInWithPopup(googleProvider);
+    const accessToken = result && result.credential && result.credential.accessToken;
+    const uid = result && result.user && result.user.uid;
+    if (accessToken && uid) saveDriveToken(accessToken, uid);
+    return accessToken || null;
   }
 
   async function logout() {
+    clearDriveToken();
     const auth = await loadSdk();
     await auth.signOut();
   }
@@ -238,6 +315,10 @@ window.SiteModules.Auth = (function () {
     },
     isProviderReady: isProviderReady,
     isAdmin: () => isAdminUser,
+    getDriveAccessToken: getDriveAccessToken,
+    getDriveAuthState: getDriveAuthState,
+    reauthDriveToken: reauthDriveToken,
+    clearDriveToken: clearDriveToken,
     /** 로그인 상태나 관리자 여부가 바뀔 때마다 부른다 */
     onChange: (listener) => { listeners.push(listener); }
   };

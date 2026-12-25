@@ -69,12 +69,26 @@ function readRecord() {
   return rec;
 }
 
+function splitMdRow(line) {
+  const cells = [];
+  let cur = '', inCode = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '\\' && line[i + 1] === '|') { cur += '|'; i++; continue; }
+    if (ch === '`') { inCode = !inCode; cur += ch; continue; }
+    if (ch === '|' && !inCode) { cells.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
 function parseChanges(mdPath, scope) {
   if (!fs.existsSync(mdPath)) return [];
   const items = [];
   for (const line of lf(fs.readFileSync(mdPath, 'utf8')).split('\n')) {
     if (!line.startsWith('|')) continue;
-    const cells = line.split('|').map(c => c.trim());
+    const cells = splitMdRow(line);
     const id = (cells[1] || '').replace(/`/g, '');
     if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) continue;
     const ver = cells[2] || '';
@@ -90,18 +104,29 @@ const manifest = JSON.parse(fs.readFileSync(path.join(here, 'manifest.json'), 'u
 const rec = readRecord();
 const appFiles = listFiles(appDir);
 
+function defaultTargetDir(baseName) {
+  if (baseName.endsWith('.css')) return 'css';
+  if (baseName.endsWith('.js') || baseName.endsWith('.mjs')) return 'js';
+  if (baseName.endsWith('.svg')) return 'assets';
+  return 'config';
+}
+
 // 1. 공유 파일 동기화 상태 점검 (및 --apply 시 자동 복사)
 const sharedPlan = [];
+const isSameRepo = path.resolve(appDir).toLowerCase() === path.resolve(here, '../..').toLowerCase();
 for (const sf of manifest.files) {
   const baseName = path.basename(sf.file);
-  if (baseName === 'icons.svg') continue;
   if (sf.need === 'series' && rec.series !== sf.series) continue;
   const srcPath = path.join(here, sf.file);
   if (!fs.existsSync(srcPath)) continue;
   const srcText = fs.readFileSync(srcPath, 'utf8');
   const srcHash = hashOf(srcText);
-  const existing = appFiles.filter(f => path.basename(f) === baseName);
+  const existing = appFiles.filter(f => {
+    if (isSameRepo && f.startsWith('sh-standard/webapp-common-gui/')) return false;
+    return path.basename(f) === baseName;
+  });
   if (existing.length) {
+    if (baseName === 'icons.svg') continue; // 앱의 icons.svg는 계열/고유 심볼을 합쳐 쓰므로 덮어쓰지 않고 check-app에서 심볼별 검증
     for (const rel of existing) {
       const dstPath = path.join(appDir, rel);
       const curHash = hashOf(fs.readFileSync(dstPath, 'utf8'));
@@ -111,9 +136,10 @@ for (const sf of manifest.files) {
       }
     }
   } else {
-    const mustHave = sf.need === 'always' || sf.need === 'series' || (sf.need === 'frame' && rec.frame !== false);
+    const featureOptedIn = sf.need === 'feature' && sf.feature !== 'cg-shell' && Array.isArray(sf.items) && sf.items.some(id => rec.decisions[id] === '적용');
+    const mustHave = sf.need === 'always' || sf.need === 'series' || (sf.need === 'frame' && rec.frame !== false) || featureOptedIn;
     if (mustHave) {
-      const dstRel = path.posix.join('css', baseName);
+      const dstRel = path.posix.join(defaultTargetDir(baseName), baseName);
       if (doApply) {
         fs.mkdirSync(path.dirname(path.join(appDir, dstRel)), { recursive: true });
         fs.copyFileSync(srcPath, path.join(appDir, dstRel));

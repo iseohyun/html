@@ -25,7 +25,9 @@
 
 /* ---------- 역할: 어두운 테마 (면과 글자를 바꾼다) ---------- */
 :root[data-skin="dark"],
-:root[data-skin="navy"] {
+:root[data-skin="navy"],
+:root[data-skin="contrast"],
+:root[data-skin="custom"][data-tone="dark"] {
   --sp1-fill: var(--sp1-d); --sp1-ink: var(--sp1-l);
   --sp2-fill: var(--sp2-d); --sp2-ink: var(--sp2-l);
   --sp3-fill: var(--sp3-d); --sp3-ink: var(--sp3-l);

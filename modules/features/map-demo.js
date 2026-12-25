@@ -1245,6 +1245,10 @@ window.SiteModules.MapDemo = (function () {
       panY: 0,
       selectedDay: 0, // 0(전체) | 1 | 2 | 3
       selectedId: ROUTE_STOPS[0].id,
+      showMoves: true, // 표준(header-trail-toggle-moves): 발자취 아이콘(i-trail)으로 이동 수단 출력/생략 토글
+      focusBounds: "day", // 표준(map-entry-select-day-all-toggle-pulse): 'day' ↔ 'all' 카메라 토글
+      highlightPin: null, // { id, seq } — 2회 확장 강조 펄스 애니메이션
+      openMoreMenuId: null, // 타임라인 일정 줄 우측 …(i-more) 빠른 메뉴 열림 대상
       collapsedDays: new Set(), // 기본 펼침 (표준)
       editMode: false, // 상단 헤더 편집 버튼(i-edit) 토글
       editingKey: null, // "day:stopId" (plans 인라인 편집)
@@ -2180,6 +2184,16 @@ window.SiteModules.MapDemo = (function () {
           }
         } else if (st.kind === "plane") {
           latLngs = buildArcLatLngs(a, b, 28);
+        } else if (st.kind === "ship" || (Transit && typeof Transit.isShipMove === "function" && Transit.isShipMove(move))) {
+          // 표준(car-osrm-route-and-byos-cache): 유람선·여객선·페리 등 선박 구간은 차도 라우팅에서 제외하고 곡선 점선 해로로 분리
+          latLngs = buildArcLatLngs(a, b, 24);
+        } else if (
+          (st.kind === "walk" || st.kind === "car" || st.kind === "taxi") &&
+          move && move.info && Array.isArray(move.info.roadPts) && move.info.roadPts.length >= 2 &&
+          rawSteps.length === 1
+        ) {
+          // 표준(car-osrm-route-and-byos-cache · transit-sheet-6modes-and-walk-osrm): BYOS 저장 roadPts 최우선
+          latLngs = move.info.roadPts.map((pt) => (Array.isArray(pt) ? { lat: pt[0], lng: pt[1] } : pt));
         } else if ((st.kind === "taxi" || st.kind === "car") && meters(a.lat, a.lng, b.lat, b.lng) >= 180) {
           // 도심 택시/자차: 1) 시내 도로 기반 OSRM 곡선(bus/routes)이 출발·도착지 근접(≤500m)이면 실제 시내 도로 곡선 우선 적용
           // 2) 그 외에는 큰길 그래프(geo/roads) A* 경로(최대 스냅 3.5km 허용)로 직선 이동 방지
@@ -3472,9 +3486,15 @@ window.SiteModules.MapDemo = (function () {
             <text class="cg-map-stop-label" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" style="font-size:${lblSize}px;stroke-width:${(3 * inv).toFixed(2)}px">${s.name}</text>
           `;
         }
+        const isPulsing = Boolean(state.highlightPin && state.highlightPin.id === s.id);
+        const pulseMarkup = isPulsing
+          ? `<circle class="cg-map-pin-pulse" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${(baseR * inv).toFixed(2)}" data-pulse-seq="${state.highlightPin.seq}" style="stroke-width:${(2.5 * inv).toFixed(2)}px"/>
+             <circle class="cg-map-pin-pulse is-delayed" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${(baseR * inv).toFixed(2)}" data-pulse-seq="${state.highlightPin.seq}" style="stroke-width:${(2.2 * inv).toFixed(2)}px"/>`
+          : "";
         const ariaText = s.pinRole === "start" ? `출발: ${s.name}` : s.pinRole === "end" ? `도착: ${s.name}` : `${s.order}. ${s.name}`;
         return `
-          <g class="${cls}" data-stop-id="${s.id}" data-pin-role="${s.pinRole}" tabindex="0" role="button" aria-label="${escHtml(ariaText)}">
+          <g class="${cls}${isPulsing ? " is-pulsing" : ""}" data-stop-id="${s.id}" data-pin-role="${s.pinRole}" tabindex="0" role="button" aria-label="${escHtml(ariaText)}">
+            ${pulseMarkup}
             <circle class="cg-map-stop-dot" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${r}"/>
             <text class="cg-map-stop-num" x="${s.x.toFixed(1)}" y="${s.y.toFixed(1)}" style="font-size:${numSize}px" dy="0.36em">${escHtml(s.badgeText)}</text>
             ${labelMarkup}
@@ -3542,9 +3562,9 @@ window.SiteModules.MapDemo = (function () {
         xferLabelsMarkup = xParts.join("");
       }
 
-      // 7b. 경로 위 이동 수단 · 차편 배지 (실시간 HUD가 표시 중인 활성 구간은 정적 배지 생략해 이중 겹침 제거)
+      // 7b. 경로 위 이동 수단 · 차편 배지 (표준: map-route-badge-day-scroll-and-stay-zoom-exclude — showMoves 활성 시에만 출력)
       let routeBadgesMarkup = "";
-      if ((!isPlayback || focusedData) && allRenderParts.length) {
+      if ((focusedData || (!isPlayback && state.showMoves)) && allRenderParts.length) {
         const badgeFontPx = 10 * fScale;
         const badgeH = Math.round(badgeFontPx + 8);
         const minLen = focusedData ? 18 : 30;
@@ -3650,15 +3670,18 @@ window.SiteModules.MapDemo = (function () {
           return;
         }
       }
-      const idx = Math.max(0, ROUTE_STOPS.findIndex((s) => s.id === state.selectedId));
-      const stop = ROUTE_STOPS[idx];
+      const idx = state.selectedId ? ROUTE_STOPS.findIndex((s) => s.id === state.selectedId) : -1;
+      const stop = idx >= 0 ? ROUTE_STOPS[idx] : null;
       if (!stop) {
-        titlebarEl.hidden = true;
+        tbPrevBtn.disabled = true;
+        tbNextBtn.disabled = ROUTE_STOPS.length === 0;
+        // 표준(map-title-move-more-and-existing-transit-edit): 선택·재생 일정이 없으면 현재 스케줄(플랜) 제목 출력
+        tbMainEl.innerHTML = `<strong>${escHtml(byosMeta.title || "일정")}</strong><span class="cg-map-tb-meta">${ROUTE_STOPS.length}곳</span>`;
         return;
       }
       tbPrevBtn.disabled = idx <= 0;
       tbNextBtn.disabled = idx >= ROUTE_STOPS.length - 1;
-      tbMainEl.innerHTML = `<strong>${stop.order}. ${stop.name}</strong><span class="cg-map-tb-meta">${stop.time} · ${stop.region} (${idx + 1}/${ROUTE_STOPS.length})</span>`;
+      tbMainEl.innerHTML = `<strong>${escHtml(stop.name)}</strong><span class="cg-map-tb-meta">${escHtml(stop.time || "")}${stop.region ? ` · ${escHtml(stop.region)}` : ""} (${idx + 1}/${ROUTE_STOPS.length})</span>`;
     }
 
     // ---------- plans 표준 2줄 타임라인(PlanTimeline.tsx · branches.ts · planFocus.ts) ----------
@@ -3682,15 +3705,26 @@ window.SiteModules.MapDemo = (function () {
       return `M${ax},${ay}V${y0}A${r},${r} 0 0 ${s1} ${ax + dir * r},${y0 + r}A${r},${r} 0 0 ${s2} ${bx},${y0 + 2 * r}V${by}`;
     }
 
+    // 표준(timeline-area-label-full-short-duration): 최소 2단계(시·군·구) 필수 · 인접 동일 구간 3단계 승격
     function shortAreaName(stop) {
       if (stop.area && String(stop.area).trim()) return String(stop.area).trim();
       const r = (stop.region || "").trim();
-      const m = r.match(/(?:경남|경북|전남|전북|충남|충북|강원|경기)\s+([가-힣]+?)(?:시|군)/);
+      const m = r.match(/(?:경남|경북|전남|전북|충남|충북|강원|경기|제주|서울|부산|대구|인천|광주|대전|울산|세종)\s+([가-힣]+?(?:시|군|구))/);
       if (m) return m[1];
+      const mDirect = r.match(/([가-힣]+?(?:시|군|구))/);
+      if (mDirect) return mDirect[1];
       const parts = r.split(/\s+/).filter(Boolean);
-      if (parts.length > 1) return parts[parts.length - 1].slice(0, 5);
-      const m2 = r.match(/^([가-힣]{2})/);
-      return m2 ? m2[1] : (stop.name || "").slice(0, 3);
+      if (parts.length > 1) return parts[parts.length - 1].slice(0, 6);
+      return r.slice(0, 6) || (stop.name || "").slice(0, 4);
+    }
+
+    function subAreaName(stop) {
+      const r = (stop.region || "").trim();
+      const m3 = r.match(/([가-힣]+?(?:읍|면|동|리|가))/);
+      if (m3) return m3[1];
+      const parts = r.split(/\s+/).filter(Boolean);
+      if (parts.length >= 3) return parts[parts.length - 1].slice(0, 6);
+      return (stop.name || "").replace(/\s+/g, "").slice(0, 5) || shortAreaName(stop);
     }
 
     function renderNotes() {
@@ -3789,17 +3823,13 @@ window.SiteModules.MapDemo = (function () {
         top += TL_DATE_H;
         if (shut) return;
         dayEntries.forEach((item) => {
-          // 표준(plans PlanTimeline 기준): 앞 일정(전날 숙소 포함)에서 여기까지 오는 이동은 도착 일차 머리줄 아래 · 해당 일정 바로 위에 표시
-          if (item.prevStop) {
+          // 표준(plans PlanTimeline · header-trail-toggle-moves): 앞 일정(전날 숙소 포함)에서 여기까지 오는 이동은 showMoves가 켜져 있을 때만 표시
+          if (state.showMoves && item.prevStop) {
             rows.push({ type: "move", fromStop: item.prevStop, toStop: item.stop, item, top });
             top += TL_MOVE_H;
           }
           rows.push({ type: "entry", item, top });
           top += TL_ENTRY_H;
-          if (state.editingKey === item.key) {
-            rows.push({ type: "editor", item, top });
-            top += TL_EDIT_H;
-          }
         });
       });
       const totalH = Math.max(60, top + 6);
@@ -3837,15 +3867,32 @@ window.SiteModules.MapDemo = (function () {
         const r = p.item.role;
         if (r !== "trunk" && r !== "split" && r !== "merge") { prevTrunk = null; return; }
         const last = spans[spans.length - 1];
-        if (last && prevTrunk && prevTrunk.item.group === p.item.group) last.y2 = p.y;
-        else spans.push({ area: p.item.area, x: p.x, y1: p.y, y2: p.y });
+        if (last && prevTrunk && prevTrunk.item.group === p.item.group) {
+          last.y2 = p.y;
+          last.stops.push(p.item.stop);
+        } else {
+          spans.push({ area: p.item.area, x: p.x, y1: p.y, y2: p.y, stops: [p.item.stop] });
+        }
         prevTrunk = r === "split" ? null : p;
+      });
+
+      // 표준(timeline-area-label-full-short-duration): 인접 구간이 같은 2단계 지역이면 3단계(동·읍·면/세부 지명)로 자동 승격 (숙소 제외)
+      spans.forEach((sp, i) => {
+        const prev = i > 0 ? spans[i - 1] : null;
+        const next = i < spans.length - 1 ? spans[i + 1] : null;
+        if ((prev && prev.area === sp.area) || (next && next.area === sp.area)) {
+          const rep = sp.stops.find((st) => !st.stay) || sp.stops[0];
+          const sub = rep ? subAreaName(rep) : "";
+          if (sub && sub !== sp.area) {
+            sp.displayArea = (sp.y2 - sp.y1) >= 72 ? `${sp.area}·${sub}` : sub;
+          }
+        }
       });
 
       const areaLabelsSvg = spans.map((sp) => {
         const x = sp.x <= laneX(0) ? sp.x + TL_AREA_DX : sp.x - TL_AREA_DX;
         const y = (sp.y1 + sp.y2) / 2;
-        return `<text class="tl-area-label" x="${x}" y="${y}" transform="rotate(90 ${x} ${y})">${sp.area}</text>`;
+        return `<text class="tl-area-label" x="${x}" y="${y}" transform="rotate(90 ${x} ${y})">${escHtml(sp.displayArea || sp.area)}</text>`;
       }).join("");
 
       const edgesSvg = edges.map(([a, b]) => {
@@ -3893,7 +3940,7 @@ window.SiteModules.MapDemo = (function () {
           const isFocused = Boolean(state.focusedMove && state.focusedMove.fromId === s.id && state.focusedMove.toId === n.id);
           const crossTag = isCrossDay ? `[${s.day}일차 ${s.name} → ${n.day}일차 ${n.name}] ` : "";
           const tip = mv && mv.by
-            ? `${crossTag}${mv.by}${mv.detail ? ` · ${mv.detail}` : ""} (클릭하여 지도에서 구간 선택 · 상세 버튼으로 서랍 열기)`
+            ? `${crossTag}${mv.by}${mv.detail ? ` · ${mv.detail}` : ""} (클릭하여 지도에서 구간 선택 · … 버튼으로 상세 서랍 열기)`
             : `${crossTag}${s.name} → ${n.name} (클릭하여 교통편 선택)`;
           return `
             <div class="tl-row tl-move-row${mv && mv.by ? " is-saved" : ""}${isFocused ? " is-focused" : ""}${isCrossDay ? " is-cross-day" : ""}" data-move-to="${n.id}" data-move-from="${s.id}" style="top:${r.top}px;height:${TL_MOVE_H}px;padding-left:${gutter}px">
@@ -3902,45 +3949,38 @@ window.SiteModules.MapDemo = (function () {
                 <span class="tl-move-dash" aria-hidden="true"></span>
                 <span class="tl-move-by">${byMarkup}</span>
               </button>
-              ${mv && mv.by ? `<button type="button" class="tl-move-more" data-open-move-detail="${n.id}" data-move-from="${s.id}" title="정류장 · 배차 · 시간표 상세 서랍 열기" aria-label="${escHtml(s.name)}에서 ${escHtml(n.name)} 이동 상세 서랍 열기">상세 ▸</button>` : ""}
+              ${isFocused ? `<button type="button" class="tl-ico-btn tl-move-more" data-open-move-detail="${n.id}" data-move-from="${s.id}" title="${mv && mv.by ? "이동 상세 서랍 열기" : "교통편 선택 서랍 열기"}" aria-label="${escHtml(s.name)}에서 ${escHtml(n.name)} ${mv && mv.by ? "이동 상세" : "교통편 선택"} 서랍 열기">${icon("more", "ico-sm")}</button>` : ""}
             </div>
-          `;
-        }
-        if (r.type === "editor") {
-          const s = r.item.stop;
-          const shortTime = (s.time || "").replace(/^\d+일차\s*/, "");
-          return `
-            <form class="tl-row tl-editor-row" data-editor-stop="${s.id}" style="top:${r.top}px;height:${TL_EDIT_H}px;padding-left:${gutter}px">
-              <div class="tl-ed-line">
-                <input type="text" class="tl-ed-time" name="time" value="${shortTime}" aria-label="시각" placeholder="09:00">
-                <input type="text" class="tl-ed-name" name="name" value="${s.name}" aria-label="장소 이름" placeholder="장소 이름">
-              </div>
-              <div class="tl-ed-line">
-                <input type="text" class="tl-ed-note" name="note" value="${s.note || ""}" aria-label="메모" placeholder="메모">
-                <button type="submit" class="pill-btn">저장</button>
-                <button type="button" class="pill-btn" data-cancel-edit>취소</button>
-              </div>
-            </form>
           `;
         }
         const s = r.item.stop;
         const active = s.id === state.selectedId;
-        const editing = state.editingKey === r.item.key;
+        const moreOpen = state.openMoreMenuId === s.id;
         const shortTime = (s.time || "").replace(/^\d+일차\s*/, "");
-        const stayBadge = s.stay ? `<span class="tl-stay-tag">숙소</span>` : "";
+        const stayBadge = s.stay ? `<span class="tl-stay-tag" data-open-stay="${s.id}" title="${escHtml(s.stay.name)} 숙소 상세 열기">숙소</span>` : "";
+        const hasPlanB = Array.isArray(s.alternatives) && s.alternatives.length > 0;
+        const planBBadge = hasPlanB ? `<span class="tl-planb-badge" data-open-planb="${s.id}" title="대안 시나리오(Plan B) 비교">Plan B</span>` : "";
+        const phone = (s.details && s.details.phone) || (s.stay && s.stay.phone) || "";
         return `
-          <div class="tl-row tl-entry-row${active ? " is-on" : ""}${editing ? " is-edit" : ""}${s.stay ? " is-stay" : ""}" data-stop-id="${s.id}" data-day="${r.item.day}" style="top:${r.top}px;height:${TL_ENTRY_H}px;padding-left:${gutter}px">
-            <button type="button" class="tl-entry-btn" data-select-stop="${s.id}"${s.stay ? ` data-open-stay="${s.id}"` : ""} aria-pressed="${active}" title="${s.stay ? `${s.stay.name} · 눌러서 숙소 하단 서랍 열기` : `${s.name} · ${s.note}`}">
+          <div class="tl-row tl-entry-row${active ? " is-on" : ""}${moreOpen ? " is-more-open" : ""}${s.stay ? " is-stay" : ""}" data-stop-id="${s.id}" data-day="${r.item.day}" style="top:${r.top}px;height:${TL_ENTRY_H}px;padding-left:${gutter}px">
+            <button type="button" class="tl-entry-btn" data-select-stop="${s.id}" aria-pressed="${active}" title="${escHtml(s.stay ? `${s.stay.name} · 눌러서 지도에서 보기` : `${s.name} · ${s.note || s.region || ""}`)}">
               <span class="tl-time">${shortTime}</span>
               <span class="tl-dash" aria-hidden="true"></span>
               <span class="tl-title-wrap">
-                <span class="tl-title">${s.name}${stayBadge}</span>
-                <span class="tl-memo-line">${s.stay ? s.stay.name : s.region}</span>
+                <span class="tl-title">${escHtml(s.name)}${stayBadge}${planBBadge}</span>
+                <span class="tl-memo-line">${escHtml(s.stay ? s.stay.name : (s.region || ""))}</span>
               </span>
             </button>
             <div class="tl-actions">
-              <a class="tl-ico-btn" href="${externalMapUrl(s, byosMeta.country)}" target="_blank" rel="noopener noreferrer" title="${s.name} 지도 앱으로 열기" aria-label="${s.name} 지도 앱으로 열기">${icon("map-pin")}</a>
-              ${state.editMode ? `<button type="button" class="tl-ico-btn${editing ? " is-on" : ""}" data-edit-key="${r.item.key}" title="${s.name} 편집" aria-label="${s.name} 편집" aria-pressed="${editing}">${icon("edit")}</button>` : ""}
+              ${moreOpen ? `
+                <div class="tl-more-menu" role="group" aria-label="${escHtml(s.name)} 빠른 메뉴">
+                  <a class="tl-ico-btn" href="${externalMapUrl(s, byosMeta.country)}" target="_blank" rel="noopener noreferrer" title="${escHtml(s.name)} 지도 앱으로 열기" aria-label="${escHtml(s.name)} 지도 앱으로 열기">${icon("pin")}</a>
+                  <button type="button" class="tl-ico-btn" data-open-entry-detail="${s.id}" title="${escHtml(s.name)} 상세 정보 · 편집" aria-label="${escHtml(s.name)} 상세 정보">${icon("info")}</button>
+                  <button type="button" class="tl-ico-btn tl-planb-btn" data-open-planb="${s.id}" title="대안 시나리오 (Plan B)" aria-label="${escHtml(s.name)} 대안 시나리오">B</button>
+                  ${phone ? `<a class="tl-ico-btn" href="tel:${escHtml(phone.replace(/[^0-9+]/g, ""))}" title="전화 걸기 (${escHtml(phone)})" aria-label="전화 걸기">${icon("phone")}</a>` : ""}
+                </div>
+              ` : ""}
+              <button type="button" class="tl-ico-btn tl-more-btn${moreOpen ? " is-on" : ""}" data-more-stop="${s.id}" aria-expanded="${moreOpen}" title="빠른 메뉴" aria-label="${escHtml(s.name)} 빠른 메뉴">${icon("more")}</button>
             </div>
           </div>
         `;
@@ -4229,7 +4269,7 @@ window.SiteModules.MapDemo = (function () {
               opacity: 0.96,
               interactive: false
             }).addTo(leafletRouteLayer);
-            if (part.label) {
+            if (state.showMoves && part.label) {
               const mid = latlngs[Math.floor(latlngs.length / 2)];
               const badgeIcon = L.divIcon({
                 className: "cg-map-route-badge-l",
@@ -4242,6 +4282,7 @@ window.SiteModules.MapDemo = (function () {
                   const a = ROUTE_STOPS[idx];
                   const b = ROUTE_STOPS[idx + 1];
                   if (a && b && b.move && b.move.by) focusMoveOnMap(a, b, null, false);
+                  else if (a && b) openTransportPopover(b.id, "to");
                   else if (a) openTransportPopover(a.id);
                 })
                 .addTo(leafletRouteLayer);
@@ -4404,14 +4445,97 @@ window.SiteModules.MapDemo = (function () {
       }
     }
 
-    function selectStop(id) {
+    let pinPulseTimer = null;
+    let pinPulseSeq = 0;
+
+    function triggerPinPulse(stopId) {
+      if (pinPulseTimer) { clearTimeout(pinPulseTimer); pinPulseTimer = null; }
+      pinPulseSeq += 1;
+      state.highlightPin = { id: stopId, seq: pinPulseSeq };
+      // Leaflet 마커 2회 확장 펄스 클래스 부여
+      if (state.layer === "satellite" && leafletMarkers.has(stopId)) {
+        const mk = leafletMarkers.get(stopId);
+        const el = mk && mk.getElement ? mk.getElement() : null;
+        if (el) {
+          el.classList.remove("is-pulsing");
+          void el.offsetWidth;
+          el.classList.add("is-pulsing");
+        }
+      }
+      pinPulseTimer = setTimeout(() => {
+        if (state.highlightPin && state.highlightPin.seq === pinPulseSeq) {
+          state.highlightPin = null;
+          if (state.layer === "admin") renderSvg();
+        }
+        if (leafletMarkers.has(stopId)) {
+          const mk = leafletMarkers.get(stopId);
+          const el = mk && mk.getElement ? mk.getElement() : null;
+          if (el) el.classList.remove("is-pulsing");
+        }
+      }, 1500);
+    }
+
+    function selectStop(id, opts = {}) {
+      // 표준(map-entry-select-day-all-toggle-pulse):
+      // 1) 이동 집중(상세 경로) 표시 중 다른 일정을 선택하면 먼저 전체 경로로 자동 복귀
+      if (state.focusedMove) {
+        state.focusedMove = null;
+        state.focusedStepIdx = -1;
+        syncFocusPill();
+        if (state.layer === "satellite") syncLeafletMarkers(false);
+      }
+      const prevStopObj = ROUTE_STOPS.find((s) => s.id === state.selectedId);
+      const isRepeat = state.selectedId === id;
       state.selectedId = id;
+      // 2) 최초 선택 시 해당 날짜 전체 경로('day'), 동일 위치 반복 선택 시 'day' ↔ 'all' 토글
+      state.focusBounds = isRepeat ? (state.focusBounds === "day" ? "all" : "day") : "day";
       const stop = ROUTE_STOPS.find((s) => s.id === id);
+      triggerPinPulse(id);
       renderNotes();
+
+      // 표준(map-route-badge-day-scroll-and-stay-zoom-exclude):
+      // 지도 < / > 또는 재생으로 다른 날로 전환되면 타임라인의 해당 일자 줄로 자동 스크롤
+      if (opts.scrollOnDayChange && stop && (!prevStopObj || prevStopObj.day !== stop.day)) {
+        const dayRow = notesList.querySelector(`.tl-date-row[data-day-group="${stop.day}"]`);
+        if (dayRow && typeof dayRow.scrollIntoView === "function") {
+          dayRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      // 표준(map-route-badge-day-scroll-and-stay-zoom-exclude):
+      // 당일 경로 확대 시 숙소 출·도착 경로를 제외해 관광 일정이 의미 있게 확대되도록 함(숙소 자체 선택은 예외)
+      let targetStops;
+      if (state.focusBounds === "day" && stop) {
+        const dayStops = ROUTE_STOPS.filter((s) => s.day === stop.day);
+        const nonStay = stop.stay ? dayStops : dayStops.filter((s) => !s.stay);
+        targetStops = nonStay.length >= 2 ? nonStay : dayStops;
+      } else {
+        targetStops = ROUTE_STOPS;
+      }
+      const pts = (targetStops.length ? targetStops : (stop ? [stop] : []))
+        .map((s) => ({ lat: s.lat, lng: s.lng }));
+
       if (state.layer === "admin") {
+        if (pts.length >= 2) {
+          const cam = computeCameraForLatLngs(pts, { marginX: 0.72, marginY: 0.64, yBiasPx: 18 });
+          if (cam) {
+            state.zoom = cam.zoom;
+            state.panX = cam.panX;
+            state.panY = cam.panY;
+          }
+        } else if (stop) {
+          const [tx, ty] = project(stop.lng, stop.lat);
+          state.panX = SVG_W / 2 - tx;
+          state.panY = SVG_H / 2 - ty;
+        }
         renderSvg();
-      } else if (leafletMap && stop) {
-        leafletMap.panTo([stop.lat, stop.lng], { animate: true });
+      } else if (leafletMap && window.L) {
+        if (pts.length >= 2) {
+          const bounds = window.L.latLngBounds(pts.map((p) => [p.lat, p.lng]));
+          leafletMap.flyToBounds(bounds, { padding: [52, 52], maxZoom: 15, duration: 0.55 });
+        } else if (stop) {
+          leafletMap.panTo([stop.lat, stop.lng], { animate: true });
+        }
         const mk = leafletMarkers.get(id);
         if (mk) mk.openPopup();
       }
@@ -4548,9 +4672,30 @@ window.SiteModules.MapDemo = (function () {
       }
 
       const range = playRange();
-      if (restart || state.progress < range.start || state.progress >= range.end - 0.001) {
-        state.progress = range.start;
-        lastSimStepIdx = -1;
+      const initFocusedData = state.focusedMove ? buildFocusedMoveData(state.focusedMove) : null;
+      // 표준(map-play-single-segment-step): 플레이 버튼은 한 번에 1구간(다음 1개 거점 또는 세부 이동 구간)씩만 진행하고 정지한다
+      let playTargetEnd = range.end;
+      if (initFocusedData && initFocusedData.steps.length) {
+        if (restart || state.progress < range.start || state.progress >= range.end - 0.001) {
+          state.progress = range.start;
+          lastSimStepIdx = -1;
+        }
+        let stepIdx = initFocusedData.steps.findIndex((s) => state.progress < s.simFrac1 - 0.002);
+        if (stepIdx < 0) {
+          state.progress = range.start;
+          lastSimStepIdx = -1;
+          stepIdx = 0;
+        }
+        playTargetEnd = Math.min(range.end, initFocusedData.steps[stepIdx].simFrac1);
+      } else {
+        const selIdx = ROUTE_STOPS.findIndex((s) => s.id === state.selectedId);
+        let baseIdx = selIdx >= range.start && selIdx < range.end ? selIdx : range.start;
+        if (restart) baseIdx = range.start;
+        // 이미 현재 구간 진행 중간에 일시정지했다면 그 자리에서 이어가고, 아니면 현재 선택 거점에서 시작
+        if (restart || state.progress < baseIdx || state.progress >= Math.min(range.end, baseIdx + 1) - 0.001) {
+          state.progress = baseIdx;
+        }
+        playTargetEnd = Math.min(range.end, Math.floor(state.progress + 0.0001) + 1);
       }
       lastTs = null;
       const renderActiveFrame = (focusedData) => {
@@ -4570,17 +4715,32 @@ window.SiteModules.MapDemo = (function () {
         if (!isScrubbingSim) {
           const speed = focusedData && focusedData.totalSimSec > 0
             ? (1 / focusedData.totalSimSec)
-            : (state.focusedMove ? 0.08 : 0.55);
+            : (state.focusedMove ? 0.08 : 0.65);
           state.progress = Math.max(curRange.start, state.progress + dt * speed);
         }
-        if (state.progress >= curRange.end) {
-          // 표준: 재생이 끝에 도달하면 자동 반복하지 않고 정지하며, 다시 재생을 누를 때 처음부터 시작한다
-          state.progress = curRange.end;
-          lastSimStepIdx = -1;
+        const stopBoundary = Math.min(curRange.end, playTargetEnd);
+        if (state.progress >= stopBoundary - 1e-5) {
+          // 표준(map-play-single-segment-step): 1구간 도착 시 자동 정지
+          state.progress = stopBoundary;
           if (!state.focusedMove) {
-            const lastStop = ROUTE_STOPS[Math.min(ROUTE_STOPS.length - 1, Math.floor(curRange.end))];
-            if (lastStop) state.selectedId = lastStop.id;
+            const prevStopObj = ROUTE_STOPS.find((s) => s.id === state.selectedId);
+            const arrivedIdx = Math.min(ROUTE_STOPS.length - 1, Math.round(stopBoundary));
+            const arrivedStop = ROUTE_STOPS[arrivedIdx];
+            if (arrivedStop) {
+              state.selectedId = arrivedStop.id;
+              if (state.layer === "satellite" && leafletMap) {
+                leafletMap.panTo([arrivedStop.lat, arrivedStop.lng], { animate: true });
+              }
+              if (prevStopObj && prevStopObj.day !== arrivedStop.day) {
+                const dayRow = notesList.querySelector(`.tl-date-row[data-day-group="${arrivedStop.day}"]`);
+                if (dayRow && typeof dayRow.scrollIntoView === "function") {
+                  dayRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }
+              }
+            }
             renderNotes();
+          } else if (stopBoundary >= curRange.end - 1e-5) {
+            lastSimStepIdx = -1;
           }
           setPlaying(false);
           return;
@@ -4828,7 +4988,7 @@ window.SiteModules.MapDemo = (function () {
         return;
       }
       const idx = ROUTE_STOPS.findIndex((s) => s.id === state.selectedId);
-      if (idx > 0) selectStop(ROUTE_STOPS[idx - 1].id);
+      if (idx > 0) selectStop(ROUTE_STOPS[idx - 1].id, { scrollOnDayChange: true });
     });
     tbNextBtn.addEventListener("click", () => {
       if (state.focusedMove) {
@@ -4839,7 +4999,7 @@ window.SiteModules.MapDemo = (function () {
         return;
       }
       const idx = ROUTE_STOPS.findIndex((s) => s.id === state.selectedId);
-      if (idx >= 0 && idx < ROUTE_STOPS.length - 1) selectStop(ROUTE_STOPS[idx + 1].id);
+      if (idx >= 0 && idx < ROUTE_STOPS.length - 1) selectStop(ROUTE_STOPS[idx + 1].id, { scrollOnDayChange: true });
     });
 
     if (simPlayBtn) {
@@ -4990,7 +5150,7 @@ window.SiteModules.MapDemo = (function () {
         <div class="cg-bs-peek" data-bs-peek>
           <div class="cg-bs-head">
             <h3 id="cg-stay-${s.id}" class="cg-bs-name">${s.name}</h3>
-            <a class="cg-bs-icon-btn" href="${externalMapUrl(stop, byosMeta.country)}" target="_blank" rel="noopener noreferrer" title="지도 앱으로 열기" aria-label="숙소를 지도 앱으로 열기">${icon("map-pin")}</a>
+            <a class="cg-bs-icon-btn" href="${externalMapUrl(stop, byosMeta.country)}" target="_blank" rel="noopener noreferrer" title="지도 앱으로 열기" aria-label="숙소를 지도 앱으로 열기">${icon("pin")}</a>
             <button type="button" class="cg-bs-icon-btn" data-stay-edit title="고치기" aria-label="고치기">${icon("edit")}</button>
             <button type="button" class="cg-bs-icon-btn" data-stay-close title="닫기" aria-label="숙박 서랍 닫기">${icon("x")}</button>
           </div>
@@ -5128,54 +5288,291 @@ window.SiteModules.MapDemo = (function () {
       sheet.focus();
     }
 
-    // ---------- 일정 클릭 교통편 선택 · 추천 말풍선 (표준: timeline-transport-popover) ----------
+    // ---------- 대안 시나리오 서랍 (표준: byos-plan-details-and-alternatives · Plan B, C, D…) ----------
+    let scenarioSheetEl = null;
+    let scenarioSheetBackdrop = null;
+
+    function closeScenarioSheet() {
+      if (scenarioSheetEl) { scenarioSheetEl.remove(); scenarioSheetEl = null; }
+      if (scenarioSheetBackdrop) { scenarioSheetBackdrop.remove(); scenarioSheetBackdrop = null; }
+    }
+
+    function openScenarioSheet(stop) {
+      if (!stop) return;
+      closeScenarioSheet();
+      closeEntryDetailSheet();
+      closeTransportPopover();
+
+      const backdrop = document.createElement("div");
+      backdrop.className = "cg-bs-backdrop";
+      backdrop.addEventListener("click", closeScenarioSheet);
+
+      const sheet = document.createElement("div");
+      sheet.className = "cg-bs-sheet cg-sc-sheet";
+      sheet.setAttribute("role", "dialog");
+      sheet.setAttribute("aria-modal", "true");
+      sheet.setAttribute("aria-label", `${stop.name} 대안 시나리오`);
+
+      function renderScenarios() {
+        const alts = Array.isArray(stop.alternatives) ? stop.alternatives : [];
+        const altRows = alts.map((alt, i) => {
+          const letter = String.fromCharCode(66 + i);
+          return `
+            <li class="cg-sc-item">
+              <div class="cg-sc-main">
+                <span class="cg-sc-tag">Plan ${letter}</span>
+                <strong>${escHtml(alt.name || "이름 없음")}</strong>
+                ${alt.place || alt.memo ? `<span class="cg-sc-sub">${escHtml(alt.place || alt.memo)}</span>` : ""}
+              </div>
+              ${!state.isReadOnlyShare ? `
+                <div class="cg-sc-btns">
+                  <button type="button" class="pill-btn" data-sc-promote="${i}">Plan A로 확정</button>
+                  <button type="button" class="pill-btn is-danger" data-sc-del="${i}">삭제</button>
+                </div>
+              ` : ""}
+            </li>
+          `;
+        }).join("");
+
+        sheet.innerHTML = `
+          <div class="cg-bs-head">
+            <h3 class="cg-bs-title">대안 시나리오 · ${escHtml(stop.name)}</h3>
+            <button type="button" class="cg-bs-circle-btn" data-sc-close title="닫기" aria-label="닫기">${icon("x")}</button>
+          </div>
+          <div class="cg-bs-body">
+            <ul class="cg-sc-list">
+              <li class="cg-sc-item is-current">
+                <div class="cg-sc-main">
+                  <span class="cg-sc-tag is-a">Plan A</span>
+                  <strong>${escHtml(stop.name)}</strong>
+                  ${stop.region ? `<span class="cg-sc-sub">${escHtml(stop.region)}</span>` : ""}
+                </div>
+              </li>
+              ${altRows || `<li class="cg-sc-empty">등록된 대안 후보지(Plan B)가 없습니다.</li>`}
+            </ul>
+            ${!state.isReadOnlyShare ? `
+              <form class="cg-sc-add-form" data-sc-add-form>
+                <input type="text" name="name" placeholder="새 대안 후보지 이름" required>
+                <input type="text" name="place" placeholder="주소 · 메모 (선택)">
+                <button type="submit" class="pill-btn is-primary">Plan ${String.fromCharCode(66 + alts.length)} 추가</button>
+              </form>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      renderScenarios();
+
+      sheet.addEventListener("click", (e) => {
+        if (e.target.closest("[data-sc-close]")) { closeScenarioSheet(); return; }
+        const delBtn = e.target.closest("[data-sc-del]");
+        if (delBtn && Array.isArray(stop.alternatives)) {
+          stop.alternatives.splice(Number(delBtn.dataset.scDel), 1);
+          byosMeta.rev = (byosMeta.rev || 1) + 1;
+          persistCurrentPlan();
+          renderNotes();
+          renderScenarios();
+          return;
+        }
+        const promBtn = e.target.closest("[data-sc-promote]");
+        if (promBtn && Array.isArray(stop.alternatives)) {
+          const idx = Number(promBtn.dataset.scPromote);
+          const picked = stop.alternatives[idx];
+          if (picked) {
+            const prevA = { id: `alt-${Date.now()}`, name: stop.name, place: stop.region || "", memo: stop.note || "", lat: stop.lat, lng: stop.lng };
+            stop.name = picked.name || stop.name;
+            if (picked.place) stop.region = picked.place;
+            if (picked.memo !== undefined) stop.note = picked.memo;
+            if (typeof picked.lat === "number" && typeof picked.lng === "number") {
+              stop.lat = picked.lat;
+              stop.lng = picked.lng;
+            }
+            stop.alternatives.splice(idx, 1, prevA);
+            const pStop = projectedStops.find((ps) => ps.id === stop.id);
+            if (pStop) pStop.name = stop.name;
+            byosMeta.rev = (byosMeta.rev || 1) + 1;
+            persistCurrentPlan();
+            renderNotes();
+            if (state.layer === "admin") renderSvg();
+            else syncLeafletMarkers(false);
+            renderScenarios();
+            flashByosMsg(`Plan A 확정: ${stop.name}`);
+          }
+        }
+      });
+
+      sheet.addEventListener("submit", (e) => {
+        const form = e.target.closest("[data-sc-add-form]");
+        if (!form) return;
+        e.preventDefault();
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const place = String(fd.get("place") || "").trim();
+        if (!name) return;
+        if (!Array.isArray(stop.alternatives)) stop.alternatives = [];
+        stop.alternatives.push({ id: `alt-${Date.now()}`, name, place, lat: stop.lat, lng: stop.lng });
+        byosMeta.rev = (byosMeta.rev || 1) + 1;
+        persistCurrentPlan();
+        renderNotes();
+        renderScenarios();
+      });
+
+      document.body.append(backdrop, sheet);
+      scenarioSheetBackdrop = backdrop;
+      scenarioSheetEl = sheet;
+    }
+
+    // ---------- 일정 상세 · 편집 통합 하단 서랍 (표준: timeline-bottomsheet-unified-edit-and-transit) ----------
+    let entrySheetEl = null;
+    let entrySheetBackdrop = null;
+
+    function closeEntryDetailSheet() {
+      if (entrySheetEl) { entrySheetEl.remove(); entrySheetEl = null; }
+      if (entrySheetBackdrop) { entrySheetBackdrop.remove(); entrySheetBackdrop = null; }
+    }
+
+    function openEntryDetailSheet(stop) {
+      if (!stop) return;
+      if (stop.stay && !state.editMode) {
+        openStaySheet(stop);
+        return;
+      }
+      closeEntryDetailSheet();
+      closeStaySheet();
+      closeMoveDetailSheet();
+      closeTransportPopover();
+
+      const stopIdx = ROUTE_STOPS.findIndex((s) => s.id === stop.id);
+      const prevStop = stopIdx > 0 ? ROUTE_STOPS[stopIdx - 1] : null;
+      const nextStop = stopIdx >= 0 && stopIdx < ROUTE_STOPS.length - 1 ? ROUTE_STOPS[stopIdx + 1] : null;
+      // 표준(map-title-move-more-and-existing-transit-edit): 이미 교통편이 입력된 방향은 ↑/↓ 교통편 버튼 숨김
+      const hasUpMove = Boolean(stop.move && stop.move.by);
+      const hasDownMove = Boolean(nextStop && nextStop.move && nextStop.move.by);
+      const showUpBtn = !state.isReadOnlyShare && Boolean(prevStop) && !hasUpMove;
+      const showDownBtn = !state.isReadOnlyShare && Boolean(nextStop) && !hasDownMove;
+
+      const backdrop = document.createElement("div");
+      backdrop.className = "cg-bs-backdrop";
+      backdrop.addEventListener("click", closeEntryDetailSheet);
+
+      const sheet = document.createElement("div");
+      sheet.className = "cg-bs-sheet cg-entry-sheet";
+      sheet.setAttribute("role", "dialog");
+      sheet.setAttribute("aria-modal", "true");
+      sheet.setAttribute("aria-label", `${stop.name} 상세 정보`);
+
+      let editing = false;
+
+      function renderSheet() {
+        const d = stop.details || {};
+        const shortTime = (stop.time || "").replace(/^\d+일차\s*/, "");
+        if (editing) {
+          sheet.innerHTML = `
+            <div class="cg-bs-head">
+              <h3 class="cg-bs-title">일정 편집</h3>
+              <div class="cg-entry-head-actions">
+                <button type="button" class="pill-btn is-primary" data-entry-save>적용</button>
+                <button type="button" class="pill-btn" data-entry-cancel>취소</button>
+              </div>
+            </div>
+            <form class="cg-bs-body cg-entry-form" data-entry-edit-form>
+              <label class="cg-ef-field"><span>제목 *</span><input type="text" name="name" value="${escHtml(stop.name)}" required></label>
+              <label class="cg-ef-field"><span>주소 · 지역</span><input type="text" name="region" value="${escHtml(stop.region || "")}" placeholder="예: 경남 거제시 일운면"></label>
+              <label class="cg-ef-field"><span>시각</span><input type="text" name="time" value="${escHtml(shortTime)}" placeholder="09:00"></label>
+              <label class="cg-ef-field"><span>전화번호</span><input type="tel" name="phone" value="${escHtml(d.phone || "")}" placeholder="055-000-0000"></label>
+              <label class="cg-ef-field"><span>운영시간</span><input type="text" name="hours" value="${escHtml(d.hours || "")}" placeholder="09:00 ~ 18:00"></label>
+              <label class="cg-ef-field"><span>휴무일</span><input type="text" name="closed" value="${escHtml(d.closed || "")}" placeholder="매주 월요일"></label>
+              <label class="cg-ef-field"><span>메모</span><textarea name="note" rows="3" placeholder="추천 여부 · 메뉴명 · 방문 팁 등">${escHtml(stop.note || "")}</textarea></label>
+            </form>
+          `;
+        } else {
+          const rowsHtml = [
+            d.phone ? `<div class="cg-ed-item"><dt>전화번호</dt><dd><a href="tel:${escHtml(d.phone.replace(/[^0-9+]/g, ""))}">${escHtml(d.phone)}</a></dd></div>` : "",
+            d.hours ? `<div class="cg-ed-item"><dt>운영시간</dt><dd>${escHtml(d.hours)}</dd></div>` : "",
+            d.closed ? `<div class="cg-ed-item"><dt>휴무일</dt><dd>${escHtml(d.closed)}</dd></div>` : "",
+            stop.note ? `<div class="cg-ed-item"><dt>메모</dt><dd>${escHtml(stop.note)}</dd></div>` : "",
+            `<div class="cg-ed-item"><dt>일시</dt><dd>${escHtml(stop.time || `${stop.day}일차`)}</dd></div>`,
+            stop.region ? `<div class="cg-ed-item"><dt>주소 · 지역</dt><dd>${escHtml(stop.region)}</dd></div>` : ""
+          ].filter(Boolean).join("");
+
+          sheet.innerHTML = `
+            <div class="cg-bs-head">
+              <h3 class="cg-bs-title">${escHtml(stop.name)}</h3>
+              <div class="cg-entry-head-actions">
+                ${showUpBtn ? `<button type="button" class="pill-btn cg-entry-tr-btn" data-entry-tr="to" title="이전 일정에서 여기로 오는 교통편 추가">↑ 교통편</button>` : ""}
+                ${showDownBtn ? `<button type="button" class="pill-btn cg-entry-tr-btn" data-entry-tr="from" title="여기서 다음 일정으로 가는 교통편 추가">↓ 교통편</button>` : ""}
+                <a class="cg-bs-circle-btn" href="${externalMapUrl(stop, byosMeta.country)}" target="_blank" rel="noopener noreferrer" title="외부 지도 앱으로 열기" aria-label="외부 지도 앱으로 열기">${icon("pin")}</a>
+                ${!state.isReadOnlyShare ? `<button type="button" class="cg-bs-circle-btn" data-entry-edit title="일정 편집" aria-label="일정 편집">${icon("edit")}</button>` : ""}
+                <button type="button" class="cg-bs-circle-btn" data-entry-close title="닫기" aria-label="닫기">${icon("x")}</button>
+              </div>
+            </div>
+            <div class="cg-bs-body">
+              <dl class="cg-ed-list">${rowsHtml}</dl>
+            </div>
+          `;
+        }
+      }
+
+      renderSheet();
+
+      sheet.addEventListener("click", (e) => {
+        if (e.target.closest("[data-entry-close]")) { closeEntryDetailSheet(); return; }
+        if (e.target.closest("[data-entry-edit]")) { editing = true; renderSheet(); return; }
+        if (e.target.closest("[data-entry-cancel]")) { editing = false; renderSheet(); return; }
+        const trBtn = e.target.closest("[data-entry-tr]");
+        if (trBtn) {
+          const dir = trBtn.dataset.entryTr;
+          closeEntryDetailSheet();
+          openTransportPopover(stop.id, dir);
+          return;
+        }
+        if (e.target.closest("[data-entry-save]")) {
+          const form = sheet.querySelector("[data-entry-edit-form]");
+          if (form) {
+            const fd = new FormData(form);
+            const name = String(fd.get("name") || "").trim();
+            const region = String(fd.get("region") || "").trim();
+            const time = String(fd.get("time") || "").trim();
+            const note = String(fd.get("note") || "").trim();
+            const phone = String(fd.get("phone") || "").trim();
+            const hours = String(fd.get("hours") || "").trim();
+            const closed = String(fd.get("closed") || "").trim();
+            if (name) {
+              stop.name = name;
+              const pStop = projectedStops.find((ps) => ps.id === stop.id);
+              if (pStop) pStop.name = name;
+            }
+            stop.region = region;
+            if (time) stop.time = `${stop.day}일차 ${time}`;
+            stop.note = note;
+            stop.details = { ...(stop.details || {}), phone, hours, closed };
+            byosMeta.rev = (byosMeta.rev || 1) + 1;
+            persistCurrentPlan();
+            renderNotes();
+            if (state.layer === "admin") renderSvg();
+            else syncLeafletMarkers(false);
+          }
+          editing = false;
+          renderSheet();
+        }
+      });
+
+      document.body.append(backdrop, sheet);
+      entrySheetBackdrop = backdrop;
+      entrySheetEl = sheet;
+    }
+
+    // ---------- 교통편 선택 · 추천 아래 서랍 (표준: transit-sheet-6modes-and-walk-osrm) ----------
     let transportPopEl = null;
+    let transportPopBackdrop = null;
     let transportPopStopId = null;
-    let transportPopRo = null;
     let transportSearchSeq = 0;
 
     function closeTransportPopover() {
       transportSearchSeq++;
-      if (transportPopRo) { transportPopRo.disconnect(); transportPopRo = null; }
       if (transportPopEl) { transportPopEl.remove(); transportPopEl = null; }
+      if (transportPopBackdrop) { transportPopBackdrop.remove(); transportPopBackdrop = null; }
       transportPopStopId = null;
-      document.removeEventListener("pointerdown", onTransportPopOutside, true);
-      window.removeEventListener("resize", repositionTransportPopover);
-      const scroller = document.getElementById("app-main");
-      if (scroller) scroller.removeEventListener("scroll", repositionTransportPopover);
-    }
-
-    function onTransportPopOutside(e) {
-      if (!transportPopEl) return;
-      if (transportPopEl.contains(e.target)) return;
-      if (e.target.closest && (e.target.closest("[data-select-stop]") || e.target.closest("[data-open-move]"))) return;
-      closeTransportPopover();
-    }
-
-    function repositionTransportPopover() {
-      if (!transportPopEl || !transportPopStopId) return;
-      const anchor = notesList.querySelector(`.tl-entry-row[data-stop-id="${transportPopStopId}"]`);
-      if (!anchor) { closeTransportPopover(); return; }
-      const rect = anchor.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const popW = Math.min(384, vw - 24);
-      transportPopEl.style.width = `${popW}px`;
-      const popH = transportPopEl.offsetHeight || 60;
-      const spaceBelow = vh - rect.bottom - 12;
-      const spaceAbove = rect.top - 56;
-      // 아랫쪽 우선, 공간이 미흡하면 위쪽으로 노출 (표준)
-      const placeAbove = spaceBelow < Math.max(popH + 8, 220) && spaceAbove > spaceBelow;
-      transportPopEl.classList.toggle("is-above", placeAbove);
-      const top = placeAbove
-        ? Math.max(56, rect.top - popH - 10)
-        : Math.min(vh - popH - 10, rect.bottom + 10);
-      const anchorCenterX = rect.left + Math.min(180, rect.width / 2);
-      const left = Math.max(12, Math.min(vw - popW - 12, anchorCenterX - popW / 2));
-      const tailX = Math.max(20, Math.min(popW - 20, anchorCenterX - left));
-      transportPopEl.style.top = `${Math.round(top)}px`;
-      transportPopEl.style.left = `${Math.round(left)}px`;
-      transportPopEl.style.setProperty("--tail-x", `${Math.round(tailX)}px`);
     }
 
     function renderTransitInfoBlock(info, opts) {
@@ -5386,7 +5783,7 @@ window.SiteModules.MapDemo = (function () {
               <span class="cg-tr-step-dest">${escHtml(st.destName || "")}</span>
               <span class="cg-tr-step-time">${escHtml(st.timeText || "")}</span>
               ${mapHref
-                ? `<a class="cg-tr-step-map" href="${escHtml(mapHref)}" target="_blank" rel="noopener noreferrer" title="${escHtml(st.destName)} 지도 앱에서 열기" aria-label="${escHtml(st.destName)} 지도 앱에서 열기">${icon("map-pin", "ico-sm")}</a>`
+                ? `<a class="cg-tr-step-map" href="${escHtml(mapHref)}" target="_blank" rel="noopener noreferrer" title="${escHtml(st.destName)} 지도 앱에서 열기" aria-label="${escHtml(st.destName)} 지도 앱에서 열기">${icon("pin", "ico-sm")}</a>`
                 : `<span class="cg-tr-step-map is-empty" aria-hidden="true"></span>`}
             </li>
           `;
@@ -5430,7 +5827,8 @@ window.SiteModules.MapDemo = (function () {
                 </details>`
               : (mv && mv.detail ? `<p class="cg-tr-guidance">${escHtml(mv.detail)}</p>` : "")}
             <div class="cg-tr-sheet-footer">
-              <button type="button" class="pill-btn is-primary" data-move-change>교통편 다시 고르기</button>
+              ${!state.isReadOnlyShare ? `<button type="button" class="pill-btn is-primary" data-move-change>교통편 다시 고르기</button>` : ""}
+              ${!state.isReadOnlyShare ? `<button type="button" class="pill-btn is-danger" data-move-delete>삭제</button>` : ""}
               <button type="button" class="pill-btn" data-move-close>닫기</button>
             </div>
           </div>
@@ -5465,7 +5863,23 @@ window.SiteModules.MapDemo = (function () {
         }
         if (e.target.closest("[data-move-change]")) {
           closeMoveDetailSheet();
-          openTransportPopover(fromStop.id);
+          // 표준(transit-sheet-6modes-and-walk-osrm): 방향이 이미 결정되었으므로 2단계 생략하고 6종 세로 서랍 진입
+          openTransportPopover(toStop.id, "to");
+          return;
+        }
+        if (e.target.closest("[data-move-delete]")) {
+          if (typeof window.confirm === "function" && !window.confirm(`${fromStop.name} → ${toStop.name} 이동 교통편을 삭제할까요?`)) {
+            return;
+          }
+          closeMoveDetailSheet();
+          toStop.move = null;
+          byosMeta.rev = (byosMeta.rev || 1) + 1;
+          persistCurrentPlan();
+          exitFocusedMove();
+          renderNotes();
+          if (state.layer === "admin") renderSvg();
+          else drawLeafletRoute();
+          flashByosMsg("이동 교통편 삭제됨");
           return;
         }
         const accBtn = e.target.closest("[data-tr-access-mode]");
@@ -5522,46 +5936,60 @@ window.SiteModules.MapDemo = (function () {
       return totalM / 1000;
     }
 
-    function openTransportPopover(stopId) {
+    function openTransportPopover(stopId, initialDir = null) {
       if (state.isReadOnlyShare) return;
       const stopIdx = ROUTE_STOPS.findIndex((s) => s.id === stopId);
       if (stopIdx < 0) return;
-      if (transportPopEl && transportPopStopId === stopId) {
-        closeTransportPopover();
-        return;
-      }
       closeTransportPopover();
       closeStaySheet();
+      closeEntryDetailSheet();
 
       const Transit = window.SiteModules && window.SiteModules.MapTransit;
       const stop = ROUTE_STOPS[stopIdx];
       const prevStop = stopIdx > 0 ? ROUTE_STOPS[stopIdx - 1] : null;
       const nextStop = stopIdx < ROUTE_STOPS.length - 1 ? ROUTE_STOPS[stopIdx + 1] : null;
       const modes = (Transit && Transit.MODES) || [
+        { id: "walk", label: "도보", icon: "steps" },
         { id: "car", label: "자차", icon: "car" },
         { id: "bus", label: "대중교통", icon: "bus" },
         { id: "train", label: "KTX · 기차", icon: "train" },
-        { id: "plane", label: "비행기", icon: "plane" }
+        { id: "plane", label: "비행기", icon: "plane" },
+        { id: "ship", label: "선박", icon: "ship" }
       ];
       const fromLabel = `${stop.name}에서...`;
       const toLabel = Transit && Transit.withRo ? Transit.withRo(stop.name) : `${stop.name}으로...`;
 
+      const lockedDir = (initialDir === "to" && prevStop) ? "to" : (initialDir === "from" && nextStop) ? "from" : null;
       const popState = {
-        mode: null,       // "car" | "bus" | "train" | "plane"
-        dir: null,        // "to" | "from"
+        mode: null,       // "walk" | "car" | "bus" | "train" | "plane" | "ship"
+        dir: lockedDir,   // "to" | "from"
         loading: false,
         options: [],
         selectedOptId: null
       };
 
+      const backdrop = document.createElement("div");
+      backdrop.className = "cg-bs-backdrop";
+      backdrop.addEventListener("click", closeTransportPopover);
+
       const pop = document.createElement("div");
-      pop.className = "cg-tr-pop";
+      pop.className = "cg-bs-sheet cg-tr-sheet";
       pop.id = "map-transport-popover";
       pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-modal", "true");
       pop.setAttribute("aria-label", `${stop.name} 교통편 선택`);
+      const dirSubtitle = lockedDir === "to" && prevStop
+        ? `${prevStop.name} → ${stop.name}`
+        : lockedDir === "from" && nextStop
+          ? `${stop.name} → ${nextStop.name}`
+          : stop.name;
       pop.innerHTML = `
-        <div class="cg-tr-pop-head">
-          <div class="cg-tr-modes" role="group" aria-label="교통편 선택">
+        <div class="cg-bs-head">
+          <h3 class="cg-bs-title">교통편 선택 · <span class="cg-tr-sub">${escHtml(dirSubtitle)}</span></h3>
+          <button type="button" class="cg-bs-circle-btn" data-tr-close title="닫기" aria-label="닫기">${icon("x")}</button>
+        </div>
+        <div class="cg-bs-body">
+          <div class="cg-tr-modes cg-tr-modes-col" role="group" aria-label="교통수단 6종">
             ${modes.map((m) => `
               <button type="button" class="cg-tr-mode-btn" data-tr-mode="${m.id}" title="${m.label}" aria-label="${m.label}" aria-pressed="false">
                 ${icon(m.icon)}
@@ -5569,28 +5997,27 @@ window.SiteModules.MapDemo = (function () {
               </button>
             `).join("")}
           </div>
-          <button type="button" class="cg-tr-close-btn" data-tr-close title="닫기" aria-label="닫기">${icon("x", "ico-sm")}</button>
-        </div>
-        <div class="cg-tr-expand" id="tr-pop-dir-expand">
-          <div class="cg-tr-expand-inner">
-            <div class="cg-tr-dirs" role="group" aria-label="이동 방향 선택">
-              <button type="button" class="cg-tr-dir-btn" data-tr-dir="to" ${prevStop ? "" : "disabled"} aria-pressed="false">
-                <strong>${prevStop ? `${escHtml(prevStop.name)} → ${escHtml(stop.name)}` : escHtml(toLabel)}</strong>
-                <span>${prevStop ? escHtml(toLabel) : "이전 일정 없음"}</span>
-              </button>
-              <button type="button" class="cg-tr-dir-btn" data-tr-dir="from" ${nextStop ? "" : "disabled"} aria-pressed="false">
-                <strong>${nextStop ? `${escHtml(stop.name)} → ${escHtml(nextStop.name)}` : escHtml(fromLabel)}</strong>
-                <span>${nextStop ? escHtml(fromLabel) : "다음 일정 없음"}</span>
-              </button>
+          <div class="cg-tr-expand" id="tr-pop-dir-expand"${lockedDir ? " hidden" : ""}>
+            <div class="cg-tr-expand-inner">
+              <div class="cg-tr-dirs" role="group" aria-label="이동 방향 선택">
+                <button type="button" class="cg-tr-dir-btn" data-tr-dir="to" ${prevStop ? "" : "disabled"} aria-pressed="${lockedDir === "to"}">
+                  <strong>${prevStop ? `${escHtml(prevStop.name)} → ${escHtml(stop.name)}` : escHtml(toLabel)}</strong>
+                  <span>${prevStop ? escHtml(toLabel) : "이전 일정 없음"}</span>
+                </button>
+                <button type="button" class="cg-tr-dir-btn" data-tr-dir="from" ${nextStop ? "" : "disabled"} aria-pressed="${lockedDir === "from"}">
+                  <strong>${nextStop ? `${escHtml(stop.name)} → ${escHtml(nextStop.name)}` : escHtml(fromLabel)}</strong>
+                  <span>${nextStop ? escHtml(fromLabel) : "다음 일정 없음"}</span>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="cg-tr-expand" id="tr-pop-res-expand">
-          <div class="cg-tr-expand-inner">
-            <div class="cg-tr-results" id="tr-pop-results"></div>
-            <div class="cg-tr-actions">
-              <button type="button" class="pill-btn is-primary" id="tr-pop-save" disabled>저장</button>
-              <button type="button" class="pill-btn" id="tr-pop-cancel">취소</button>
+          <div class="cg-tr-expand" id="tr-pop-res-expand">
+            <div class="cg-tr-expand-inner">
+              <div class="cg-tr-results" id="tr-pop-results"></div>
+              <div class="cg-tr-actions">
+                <button type="button" class="pill-btn is-primary" id="tr-pop-save" disabled>저장</button>
+                <button type="button" class="pill-btn" id="tr-pop-cancel">취소</button>
+              </div>
             </div>
           </div>
         </div>
@@ -5628,7 +6055,7 @@ window.SiteModules.MapDemo = (function () {
         pop.querySelectorAll("[data-tr-dir]").forEach((b) => {
           b.setAttribute("aria-pressed", String(b.dataset.trDir === popState.dir));
         });
-        dirExpand.classList.toggle("is-open", !!popState.mode);
+        if (!lockedDir) dirExpand.classList.toggle("is-open", !!popState.mode);
         resExpand.classList.toggle("is-open", !!popState.mode && !!popState.dir);
 
         if (popState.loading) {
@@ -5661,7 +6088,6 @@ window.SiteModules.MapDemo = (function () {
             saveBtn.disabled = !popState.selectedOptId;
           }
         }
-        requestAnimationFrame(repositionTransportPopover);
       }
 
       async function runSearch() {
@@ -5807,22 +6233,10 @@ window.SiteModules.MapDemo = (function () {
         syncPopoverFocusPreview();
       });
 
-      document.body.appendChild(pop);
+      document.body.append(backdrop, pop);
+      transportPopBackdrop = backdrop;
       transportPopEl = pop;
       transportPopStopId = stopId;
-      repositionTransportPopover();
-
-      if (typeof ResizeObserver !== "undefined") {
-        transportPopRo = new ResizeObserver(repositionTransportPopover);
-        transportPopRo.observe(pop);
-      }
-      setTimeout(() => {
-        if (!transportPopEl) return;
-        document.addEventListener("pointerdown", onTransportPopOutside, true);
-        window.addEventListener("resize", repositionTransportPopover);
-        const scroller = document.getElementById("app-main");
-        if (scroller) scroller.addEventListener("scroll", repositionTransportPopover, { passive: true });
-      }, 0);
     }
 
     notesList.addEventListener("click", (e) => {
@@ -5839,17 +6253,38 @@ window.SiteModules.MapDemo = (function () {
         renderNotes();
         return;
       }
-      const editBtn = e.target.closest("[data-edit-key]");
-      if (editBtn) {
-        const key = editBtn.dataset.editKey;
-        state.editingKey = state.editingKey === key ? null : key;
-        closeTransportPopover();
+      const moreBtn = e.target.closest("[data-more-stop]");
+      if (moreBtn) {
+        const stopId = moreBtn.dataset.moreStop;
+        state.openMoreMenuId = state.openMoreMenuId === stopId ? null : stopId;
         renderNotes();
         return;
       }
-      if (e.target.closest("[data-cancel-edit]")) {
-        state.editingKey = null;
+      const stayTag = e.target.closest("[data-open-stay]");
+      if (stayTag) {
+        e.stopPropagation();
+        const stop = ROUTE_STOPS.find((st) => st.id === stayTag.dataset.openStay);
+        if (stop && stop.stay) {
+          selectStop(stop.id);
+          openStaySheet(stop);
+        }
+        return;
+      }
+      const planBBtn = e.target.closest("[data-open-planb]");
+      if (planBBtn) {
+        e.stopPropagation();
+        const stop = ROUTE_STOPS.find((st) => st.id === planBBtn.dataset.openPlanb);
+        state.openMoreMenuId = null;
         renderNotes();
+        if (stop) openScenarioSheet(stop);
+        return;
+      }
+      const entryDetailBtn = e.target.closest("[data-open-entry-detail]");
+      if (entryDetailBtn) {
+        const stop = ROUTE_STOPS.find((st) => st.id === entryDetailBtn.dataset.openEntryDetail);
+        state.openMoreMenuId = null;
+        renderNotes();
+        if (stop) openEntryDetailSheet(stop);
         return;
       }
       const detailBtn = e.target.closest("[data-open-move-detail]");
@@ -5860,6 +6295,8 @@ window.SiteModules.MapDemo = (function () {
         const toStop = ROUTE_STOPS.find((st) => st.id === toId);
         if (fromStop && toStop && toStop.move && toStop.move.by) {
           openMoveDetailSheet(fromStop, toStop);
+        } else if (toStop) {
+          openTransportPopover(toStop.id, "to");
         }
         return;
       }
@@ -5869,16 +6306,11 @@ window.SiteModules.MapDemo = (function () {
         const fromId = moveBtn.dataset.moveFrom;
         const fromStop = ROUTE_STOPS.find((st) => st.id === fromId);
         const toStop = ROUTE_STOPS.find((st) => st.id === toId);
-        // 표준: 교통 행을 누르면 선택(집중)된 상태가 되고, 상세 서랍은 「상세 ▸」 버튼으로만 연다
-        if (fromStop && toStop && toStop.move && toStop.move.by) {
+        // 표준: 교통 행을 누르면 선택(집중)된 상태가 되고, 오른쪽 …(i-more) 버튼으로 상세/교통편 서랍을 연다
+        if (fromStop && toStop) {
           focusMoveOnMap(fromStop, toStop, null, false);
-        } else if (fromStop && toStop) {
-          const lIdx = Math.max(0, ROUTE_STOPS.findIndex((s) => s.id === fromStop.id));
-          setFocusedMove({ legIdx: lIdx, fromId: fromStop.id, toId: toStop.id, draftMove: null }, true);
-          openTransportPopover(fromStop.id);
         } else if (fromStop) {
           selectStop(fromStop.id);
-          openTransportPopover(fromStop.id);
         }
         return;
       }
@@ -5886,12 +6318,12 @@ window.SiteModules.MapDemo = (function () {
       if (btn) {
         const stopId = btn.dataset.selectStop;
         const stop = ROUTE_STOPS.find((st) => st.id === stopId);
+        // 표준(timeline-more-menu-details-and-plan-b · map-entry-select-day-all-toggle-pulse):
+        // 일반 일정 줄 클릭은 선택(지도 강조 · day↔all 토글 · 2회 펄스)만 수행 (숙소 줄은 숙소 하단 서랍 표시)
+        state.openMoreMenuId = null;
         selectStop(stopId);
         if (stop && stop.stay && !state.editMode) {
-          closeTransportPopover();
           openStaySheet(stop);
-        } else if (stop) {
-          openTransportPopover(stopId);
         }
       }
     });
@@ -6010,6 +6442,8 @@ window.SiteModules.MapDemo = (function () {
               ...(s.move.info ? { info: JSON.parse(JSON.stringify(s.move.info)) } : {})
             }
           } : {}),
+          ...(s.details && Object.keys(s.details).length ? { details: { ...s.details } } : {}),
+          ...(Array.isArray(s.alternatives) && s.alternatives.length ? { alternatives: s.alternatives.map((a) => ({ ...a })) } : {}),
           ...(s.note ? { memo: s.note } : {})
         };
         if (s.stay) {
@@ -6127,6 +6561,168 @@ window.SiteModules.MapDemo = (function () {
       } catch (_) { /* ignore */ }
     }
 
+    // ---------- 이벤트 기반 BYOS 클라우드 동기화 · 토큰 만료 안내 · 목록 새로고침 (표준: byos-event-sync-and-list-refresh) ----------
+    const dirtyPlanIds = new Set();
+    let byosSyncState = "idle"; // "idle" | "syncing" | "need-auth" | "error"
+    let cloudPushTimer = null;
+    let lastAuthWarnAt = 0;
+
+    function notifyTokenExpiredIfNeeded() {
+      const now = Date.now();
+      if (now - lastAuthWarnAt < 20000) return;
+      lastAuthWarnAt = now;
+      flashByosMsg("이 기기에 저장됨 · Drive 연결이 만료되어 목록의 새로고침으로 동기화해 주세요");
+    }
+
+    function updateSidebarRefreshAction() {
+      const Nav = window.SiteModules && window.SiteModules.Navigation;
+      if (!Nav || typeof Nav.setSidebarCustomActions !== "function") return;
+      const Auth = window.SiteModules && window.SiteModules.Auth;
+      const driveState = Auth && typeof Auth.getDriveAuthState === "function" ? Auth.getDriveAuthState() : "signed-out";
+      const isNeedAuth = byosSyncState === "need-auth" || driveState === "need-auth";
+      const hasDirty = dirtyPlanIds.size > 0;
+      const badge = (isNeedAuth || byosSyncState === "error") ? "alert" : (hasDirty ? "accent" : "");
+      const title = byosSyncState === "syncing"
+        ? "BYOS 동기화 중..."
+        : isNeedAuth
+          ? "Drive 연결 만료 · 클릭하여 재인증 후 동기화"
+          : hasDirty
+            ? `미동기화 일정 ${dirtyPlanIds.size}건 · 클릭하여 지금 동기화`
+            : "BYOS 최신 목록 · 업링크 새로고침";
+      Nav.setSidebarCustomActions([
+        {
+          id: "byos-refresh",
+          icon: "refresh-cw",
+          label: "BYOS 동기화 새로고침",
+          title,
+          spinning: byosSyncState === "syncing",
+          disabled: byosSyncState === "syncing",
+          badge,
+          onClick: () => { void syncByosPlans({ interactive: true }); }
+        }
+      ]);
+    }
+
+    async function syncByosPlans(opts = {}) {
+      if (byosSyncState === "syncing") return;
+      const interactive = Boolean(opts.interactive);
+      const Auth = window.SiteModules && window.SiteModules.Auth;
+      const ShByos = window.ShByos;
+      byosSyncState = "syncing";
+      updateSidebarRefreshAction();
+
+      let syncedCount = 0;
+      let pulledCount = 0;
+      let uplinkUpdated = 0;
+      try {
+        // 1) 업링크 연동 문서 최신 rev 확인
+        if (byosMeta.importedFrom && byosMeta.importedFrom.ref) {
+          const uRes = await checkCurrentUplinkUpdate(false, false);
+          if (uRes && uRes.status === "update-available") uplinkUpdated++;
+        }
+
+        // 2) Google Drive 양방향 동기화 (유효 토큰 또는 interactive 1클릭 재인증)
+        let token = Auth && typeof Auth.getDriveAccessToken === "function" ? Auth.getDriveAccessToken() : null;
+        if (!token && interactive && Auth && typeof Auth.getDriveAuthState === "function" && Auth.getDriveAuthState() === "need-auth") {
+          try {
+            token = await Auth.reauthDriveToken();
+          } catch (_) {
+            byosSyncState = "need-auth";
+            updateSidebarRefreshAction();
+            return;
+          }
+        }
+        if (token && ShByos && typeof ShByos.createGoogleDriveAdapter === "function") {
+          const adapter = ShByos.createGoogleDriveAdapter({ getAccessToken: () => token });
+          const localMap = readStoredPlansMap();
+
+          // 2a) 원격 목록 조회 후 더 최신 rev가 있으면 로컬로 받아오기
+          const remoteItems = await adapter.list("plan");
+          for (const item of remoteItems) {
+            const loc = localMap[item.id];
+            const locRev = (loc && loc.meta && loc.meta.rev) || 0;
+            const remRev = item.rev || 1;
+            if (!loc || (remRev > locRev && !dirtyPlanIds.has(item.id))) {
+              try {
+                const loaded = await adapter.load(item.fileId || item.path);
+                if (loaded && loaded.doc) {
+                  localMap[item.id] = loaded.doc;
+                  if (typeof ShByos.createLocalAdapter === "function") {
+                    await ShByos.createLocalAdapter().save(`plans/${item.id}.plan.json`, loaded.doc).catch(() => {});
+                  }
+                  pulledCount++;
+                  if (item.id === byosMeta.id) {
+                    applyByosPlanDoc(loaded.doc, "");
+                  }
+                }
+              } catch (_) { /* ignore individual load error */ }
+            }
+          }
+          if (pulledCount > 0) writeStoredPlansMap(localMap);
+
+          // 2b) 로컬 dirty 문서 업로드
+          for (const pid of [...dirtyPlanIds]) {
+            const doc = localMap[pid];
+            if (!doc) { dirtyPlanIds.delete(pid); continue; }
+            await adapter.save(`plans/${doc.id}.plan.json`, doc);
+            dirtyPlanIds.delete(pid);
+            syncedCount++;
+          }
+          // 앱 사이트 설정도 함께 동기화
+          const Settings = window.SiteModules && window.SiteModules.Settings;
+          if (Settings && typeof Settings.syncByosSettings === "function") {
+            await Settings.syncByosSettings({ interactive: false });
+          }
+        } else if (Auth && typeof Auth.getDriveAuthState === "function" && Auth.getDriveAuthState() === "need-auth") {
+          byosSyncState = "need-auth";
+          if (!interactive && dirtyPlanIds.size > 0) notifyTokenExpiredIfNeeded();
+          updateSidebarRefreshAction();
+          return;
+        }
+
+        byosSyncState = "idle";
+        if (interactive) {
+          const parts = [];
+          if (pulledCount) parts.push(`원격 ${pulledCount}건 수신`);
+          if (syncedCount) parts.push(`로컬 ${syncedCount}건 업로드`);
+          if (uplinkUpdated) parts.push(`업링크 업데이트 ${uplinkUpdated}건`);
+          flashByosMsg(parts.length ? `BYOS 동기화 완료 (${parts.join(" · ")})` : "BYOS 최신 상태입니다");
+        }
+      } catch (err) {
+        if (err && (err.status === 401 || /401/.test(String(err.message || "")))) {
+          if (Auth && typeof Auth.clearDriveToken === "function") Auth.clearDriveToken();
+          byosSyncState = "need-auth";
+          notifyTokenExpiredIfNeeded();
+        } else {
+          byosSyncState = "error";
+          if (interactive) flashByosMsg(`동기화 실패: ${err.message || err}`);
+        }
+      } finally {
+        updateSidebarRefreshAction();
+      }
+    }
+
+    function scheduleCloudPlanPush() {
+      const Auth = window.SiteModules && window.SiteModules.Auth;
+      if (!Auth || typeof Auth.getDriveAuthState !== "function") return;
+      const st = Auth.getDriveAuthState();
+      if (st === "need-auth") {
+        byosSyncState = "need-auth";
+        updateSidebarRefreshAction();
+        notifyTokenExpiredIfNeeded();
+        return;
+      }
+      if (st !== "ready") {
+        updateSidebarRefreshAction();
+        return;
+      }
+      if (cloudPushTimer) clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => {
+        cloudPushTimer = null;
+        void syncByosPlans({ interactive: false });
+      }, 1200);
+    }
+
     function persistCurrentPlan() {
       if (state.isReadOnlyShare || !ROUTE_STOPS.length) return null;
       const doc = toByosPlanDoc();
@@ -6134,6 +6730,7 @@ window.SiteModules.MapDemo = (function () {
       map[doc.id] = doc;
       writeStoredPlansMap(map);
       saveActivePlanId(doc.id);
+      dirtyPlanIds.add(doc.id);
       const curItem = savedPlansList.find((p) => p.id === doc.id);
       if (curItem) {
         curItem.doc = doc;
@@ -6144,6 +6741,7 @@ window.SiteModules.MapDemo = (function () {
       if (window.ShByos && typeof window.ShByos.createLocalAdapter === "function") {
         window.ShByos.createLocalAdapter().save(`plans/${doc.id}.plan.json`, doc).catch(() => {});
       }
+      scheduleCloudPlanPush();
       return doc;
     }
 
@@ -6166,7 +6764,7 @@ window.SiteModules.MapDemo = (function () {
 
     function renderByosBanner(customLabel) {
       if (!byosBannerEl || !byosBannerTextEl) return;
-      const isLiveShare = state.shareRefType === "url" || state.shareRefType === "gd" || state.shareRefType === "od";
+      const isLiveShare = state.shareRefType === "url" || state.shareRefType === "gd" || state.shareRefType === "od" || state.shareRefType === "gh";
       if (state.isReadOnlyShare) {
         byosBannerTextEl.innerHTML = isLiveShare
           ? `<span class="byos-link-ico">${icon("link", "ico-sm")}</span><span><strong>실시간 연동 공유</strong> · ${escHtml(byosMeta.title)} (읽기 전용 · 원본 수정 시 반영)</span>`
@@ -6292,6 +6890,8 @@ window.SiteModules.MapDemo = (function () {
           lat: e.lat,
           lng: e.lng,
           ...(e.move ? { move: { ...e.move } } : {}),
+          ...(e.details && typeof e.details === "object" ? { details: { ...e.details } } : {}),
+          ...(Array.isArray(e.alternatives) && e.alternatives.length ? { alternatives: e.alternatives.map((a) => ({ ...a })) } : {}),
           note: e.memo || ""
         };
       });
@@ -7204,6 +7804,20 @@ window.SiteModules.MapDemo = (function () {
       sheet.focus();
     }
 
+    function setShowMoves(next) {
+      state.showMoves = !!next;
+      const Header = window.SiteModules && window.SiteModules.Header;
+      if (Header && typeof Header.updateAction === "function") {
+        Header.updateAction("trail", {
+          pressed: state.showMoves,
+          label: state.showMoves ? "이동 수단 숨기기" : "이동 수단 보기"
+        });
+      }
+      renderNotes();
+      if (state.layer === "admin") renderSvg();
+      else drawLeafletRoute();
+    }
+
     function setEditMode(next) {
       state.editMode = !!next;
       if (!state.editMode) {
@@ -7247,6 +7861,7 @@ window.SiteModules.MapDemo = (function () {
       }).join("");
 
       sidebarPaneEl.innerHTML = `<ul class="map-side-plans">${plansHtml}</ul>`;
+      updateSidebarRefreshAction();
     }
 
     if (window.SiteModules.Navigation && typeof window.SiteModules.Navigation.setSidebarCustomPane === "function") {
@@ -7275,10 +7890,22 @@ window.SiteModules.MapDemo = (function () {
       });
     }
 
-    // 다루는 내용이 일정일 때: 상단 헤더에 편집 버튼(i-edit)과 공유 버튼(i-share) 제공 (표준)
+    // 다루는 내용이 일정일 때: 상단 헤더에 발자취 토글(i-trail) · 편집(i-edit) · 공유(i-share) 제공 (표준: header-trail-toggle-moves)
     if (window.SiteModules.Header) {
       if (typeof window.SiteModules.Header.setActions === "function") {
         window.SiteModules.Header.setActions([
+          {
+            id: "trail",
+            icon: "trail",
+            label: state.showMoves ? "이동 수단 숨기기" : "이동 수단 보기",
+            pressed: state.showMoves,
+            onClick: () => {
+              setShowMoves(!state.showMoves);
+              if (window.SiteModules.Header.toast) {
+                window.SiteModules.Header.toast(state.showMoves ? "이동 수단 표시" : "이동 수단 숨김");
+              }
+            }
+          },
           {
             id: "edit",
             icon: "edit",
@@ -7305,6 +7932,10 @@ window.SiteModules.MapDemo = (function () {
       if (e.key === "Escape") {
         if (transportPopEl) {
           closeTransportPopover();
+        } else if (scenarioSheetEl) {
+          closeScenarioSheet();
+        } else if (entrySheetEl) {
+          closeEntryDetailSheet();
         } else if (moveSheetEl) {
           closeMoveDetailSheet();
         } else if (shareSheetEl) {

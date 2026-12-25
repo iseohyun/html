@@ -111,8 +111,9 @@ window.SiteModules = window.SiteModules || {};
   }
 
   function isDark() {
-    const skin = document.documentElement.getAttribute("data-skin");
-    return skin === "dark" || skin === "navy";
+    const root = document.documentElement;
+    const skin = root.getAttribute("data-skin");
+    return skin === "dark" || skin === "navy" || skin === "contrast" || (skin === "custom" && root.getAttribute("data-tone") === "dark");
   }
 
   /* ---------- 스타일 (모든 화면에서 쓰므로 스스로 붙인다) ---------- */

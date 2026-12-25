@@ -100,7 +100,7 @@ window.SiteModules.TOC = (function() {
     drawer.innerHTML = `
       <div class="toc-drawer-head">
         <span class="toc-drawer-title">목차</span>
-        <button class="icon-btn" type="button" id="toc-pin-btn" aria-pressed="false" aria-label="사이드바 고정" title="사이드바 고정">${icon("pin")}</button>
+        <button class="icon-btn" type="button" id="toc-pin-btn" aria-pressed="false" aria-label="사이드바 고정" title="사이드바 고정">${icon("tack")}</button>
         <button class="icon-btn is-bare" type="button" id="toc-close-btn" aria-label="목차 닫기" title="목차 닫기">${icon("x")}</button>
       </div>
       <div class="toc-drawer-body" id="toc-drawer-body">

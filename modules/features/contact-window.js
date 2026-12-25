@@ -140,9 +140,11 @@ window.SiteModules.ContactWindow = (function () {
       refreshMaxButton();
       el.classList.add("is-resizing");
       grip.setPointerCapture(e.pointerId);
+      const isRightRail = document.documentElement.getAttribute("data-rail-side") === "right";
       const onMove = (ev) => {
+        const dx = ev.clientX - start.x;
         size = {
-          w: Math.max(MIN_SIZE.w, Math.round(start.w + (ev.clientX - start.x))),
+          w: Math.max(MIN_SIZE.w, Math.round(start.w + (isRightRail ? -dx : dx))),
           h: Math.max(MIN_SIZE.h, Math.round(start.h - (ev.clientY - start.y)))
         };
         place();

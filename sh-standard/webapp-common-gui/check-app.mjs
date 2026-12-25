@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Common GUI 적합성 검사 · v0.7.0
+ * Common GUI 적합성 검사 · v0.8.0
  *
  *   node check-app.mjs <앱 폴더>                 이 파일 옆의 manifest.json(표준 저장소 사본)과 견준다
  *   node check-app.mjs <앱 폴더> --base <주소>   공개본과 견준다. 예: --base https://iseohyun.com/sh-standard/webapp-common-gui/
@@ -124,7 +124,8 @@ function grepFiles(files, re, { skip } = {}) {
 }
 
 const manifest = JSON.parse(await readStd('manifest.json'));
-const all = listFiles(appDir);
+const isStdHostRepo = path.resolve(appDir).toLowerCase() === path.resolve(here, '../..').toLowerCase();
+const all = listFiles(appDir).filter(f => !(isStdHostRepo && f.startsWith('sh-standard/webapp-common-gui/')));
 const rec = readRecord(all);
 const text = all.filter(f => TEXT_EXT.has(path.extname(f).toLowerCase()) && fs.statSync(path.join(appDir, f)).size < 2 << 20);
 const sharedNames = new Set(manifest.files.map(f => path.basename(f.file)));
@@ -137,8 +138,17 @@ for (const sf of manifest.files) {
   if (sf.need === 'series' && rec.series !== sf.series) continue;
   const copies = text.filter(f => path.basename(f) === name);
   const want = sf.hash;
+  const hostUsesStd = isStdHostRepo && text.some(f => lf(fs.readFileSync(path.join(appDir, f), 'utf8')).includes(`sh-standard/webapp-common-gui/${sf.file}`));
   const same = copies.filter(f => hashOf(fs.readFileSync(path.join(appDir, f), 'utf8')) === want);
-  const item = name === 'theme-icon.css' ? 'theme-icon' : name === 'map.css' ? 'map-display-standard' : name === 'cg-shell.js' ? 'cg-shell' : name.endsWith('icon-roles.json') ? 'icon-roles' : 'shared-files';
+  const item = name === 'theme-icon.css' ? 'theme-icon'
+    : name === 'map.css' ? 'map-display-standard'
+    : name === 'cg-shell.js' ? 'cg-shell'
+    : (name === 'sheet.css' || name === 'cg-sheet.js') ? 'cg-sheet'
+    : name === 'cg-update.js' ? 'cg-update'
+    : name === 'tokens.json' ? 'tokens-json'
+    : name.endsWith('icon-roles.json') ? 'icon-roles'
+    : 'shared-files';
+  if (hostUsesStd) continue;
   if (copies.length && !same.length) {
     const older = [], changed = [];
     for (const f of copies) {
@@ -146,7 +156,7 @@ for (const sf of manifest.files) {
       (sf.version && v && cmpVer(v, sf.version) < 0 ? older : changed).push(v ? `${f} (${v})` : f);
     }
     if (older.length) report(item, rec, `${sf.file} 사본이 옛 판(표준 ${sf.version}) → 동기화로 새 파일 받기`, older, { soft: true });
-    if (changed.length) report(item, rec, `${sf.file} 사본을 앱에서 고침(표준 ${sf.version || ''}과 판은 같거나 모르는데 내용이 다름) → 원본 그대로 두고 앱만의 모양은 앱 css에서 덮기`, changed);
+    if (changed.length) report(item, rec, `${sf.file} 사본을 앱에서 고침(표준 ${sf.version || ''}과 판은 같거나 모르는데 내용이 다름) → 원본 그대로 두고 앱만의 모양은 앱 css에서 덮기`, changed, { soft: name === 'cg-shell.js' && rec.decisions['cg-shell'] !== '적용' });
   } else if (!copies.length) {
     const need = sf.need === 'always' || sf.need === 'series' || (sf.need === 'frame' && rec.frame !== false);
     if (need) report(item, rec, `${sf.file} 파일이 없음(${sf.need === 'frame' ? '화면 틀을 쓰는 앱' : sf.need === 'series' ? '계열 앱' : '모든 앱'}이 받는 공유 파일)`, [], { soft: true });
@@ -177,9 +187,24 @@ if (login.length) report('icon-roles', rec, '로그인을 i-login(log-in)으로 
 const sliders = grepFiles(code, /#i-sliders\b|['"]i-sliders['"]|\bSliders(Horizontal|Vertical)?\b|['"]sliders(-horizontal|-vertical)?['"]/);
 if (sliders.length) report('icon-roles', rec, '설정을 i-sliders(조절기)로 그림 → 톱니 i-gear(settings)', sliders);
 
-// screen-axis
+// screen-axis: 옛 960px 경계 + 비표준 매직 브레이크포인트 린터 (yahotravel-admin/version.mjs 패턴 역채택)
 const w960 = grepFiles(code, /(max|min)-width\s*:\s*96[01]px|matchMedia\([^)]*96[01]px/);
 if (w960.length) report('screen-axis', rec, '옛 960px 경계(세 칸 축: 모바일 ≤600 · 반쪽 601~1279 · 전체 ≥1280)', w960);
+const STD_BP = new Set([559, 560, 600, 601, 900, 901, 1279, 1280]);
+const badBp = [];
+for (const f of code.filter(x => x.endsWith('.css'))) {
+  const lines = lf(fs.readFileSync(path.join(appDir, f), 'utf8')).split('\n');
+  lines.forEach((line, i) => {
+    if (!/@media\b/.test(line)) return;
+    for (const m of line.matchAll(/(?:min|max)-width\s*:\s*(\d+)px/g)) {
+      const px = Number(m[1]);
+      if (!STD_BP.has(px) && px >= 500 && px <= 1400 && px !== 960 && px !== 961) {
+        badBp.push(`${f}:${i + 1} (${px}px)`);
+      }
+    }
+  });
+}
+if (badBp.length) report('screen-axis', rec, '세 칸 축 표준 외 비표준 @media 폭 경계 사용(표준: 560 · 600/601 · 900 · 1279/1280px)', badBp, { soft: true });
 
 // series
 if (rec.legacy.length) report('series', rec, '옛 계열 기록 파일이 남음 → common-gui.md 「계열」 · 「계열 항목」으로 합치고 지우기', rec.legacy);
@@ -212,12 +237,24 @@ if (rec.decisions['drawer-resize-swipe'] === '적용') {
   if (!hasAny(code, /\bcg-resizer\b/)) report('drawer-resize-swipe', rec, '패널 드래그 리사이저(.cg-resizer)가 코드에 없음');
 }
 
-// map-zindex-isolation: 지도 내부 요소가 --z-header(60) 이상 z-index를 쓰는지 검사
+// map-zindex-isolation: 지도 내부 요소가 --z-header(60) 이상 z-index를 쓰는지 멀티라인 블록 포함 검사
 if (rec.decisions['map-zindex-isolation'] === '적용') {
   const cssCode = code.filter(f => f.endsWith('.css'));
-  const badZ = grepFiles(cssCode, /\.(map-legend|map-src|map-ctrl|cg-map-controls|cg-map-pop|cg-map-legend)\b[^}]*z-index\s*:\s*([6-9]\d|\d{3,})/);
+  const badZ = [];
+  const blockRe = /\.(map-legend|map-src|map-ctrl|cg-map-controls|cg-map-pop|cg-map-legend)\b[^{]*\{[^}]*z-index\s*:\s*([6-9]\d|\d{3,})/g;
+  for (const f of cssCode) {
+    const src = lf(fs.readFileSync(path.join(appDir, f), 'utf8'));
+    for (const m of src.matchAll(blockRe)) {
+      const ln = src.slice(0, m.index).split('\n').length;
+      badZ.push(`${f}:${ln}`);
+    }
+  }
   if (badZ.length) report('map-zindex-isolation', rec, '지도 내부 UI가 --z-header(60) 이상 z-index를 사용함(60 미만으로 격리 필요)', badZ);
 }
+
+// address-input-search-standard: 2027년 종료 예정인 t1.daumcdn.net 우편번호 CDN 사용 금지
+const daumHits = grepFiles(code, /t1\.daumcdn\.net\/mapjsapi\/bundle\/postcode/i);
+if (daumHits.length) report('address-input-search-standard', rec, '종료 예정 도메인 t1.daumcdn.net 사용 금지 → t1.kakaocdn.net 공식 CDN 사용 필요', daumHits);
 
 // map-remote-no-border: 리모컨 버튼 클래스명 오타(.cg-map-ctrl) 및 .cg-map-ctl 누락 검사
 if (rec.decisions['map-display-standard'] === '적용' || rec.decisions['map-remote-no-border'] === '적용') {

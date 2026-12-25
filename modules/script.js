@@ -1,12 +1,12 @@
 /**
  * @file modules/script.js
- * @version 20261225v17
+ * @version 20261225v18
  * @description 통합 진입점(Bootstrapper). 캐시 버스팅 버전(window.SiteVersion)을 정의하고,
  *   서브페이지 직접 접속을 SPA 해시 경로로 리다이렉트한 뒤 코어/UI/기능 모듈을 순서대로 로드·초기화한다.
  */
 
 window.SiteAppVersion = "v2.0.0";
-window.SiteVersion = "20261225v17";
+window.SiteVersion = "20261225v18";
 // 전체 설정의 저장 키. 끝의 판 번호는 저장 모양이 바뀌면 올린다. (modules/core/settings.js 가 같은 키를 쓴다)
 window.SiteSettingsStorageKey = "iseohyun_settings_v1";
 // 전체 설정의 「하이라이트」·「인터페이스」를 강제할 때 계산해 둔 토큰 값. (modules/core/settings.js 가 같은 키를 쓴다)
@@ -98,14 +98,16 @@ window.SiteAccentTokensKey = "iseohyun_accent_tokens_v1";
     '/modules/features/update-check.js'
   ];
 
-  let loadedCount = 0;
-  
-  function onScriptLoad() {
-    loadedCount++;
-    if (loadedCount === scripts.length) {
-      // 모든 모듈 스크립트 로드 완료 시 초기화 실행
+  let settledCount = 0;
+  let initStarted = false;
+
+  function onScriptSettled() {
+    settledCount++;
+    if (settledCount === scripts.length && !initStarted) {
+      initStarted = true;
+      // 모든 모듈 스크립트 로드(성공 또는 실패) 완료 시 초기화 실행
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
+        document.addEventListener('DOMContentLoaded', initApp, { once: true });
       } else {
         initApp();
       }
@@ -113,17 +115,27 @@ window.SiteAccentTokensKey = "iseohyun_accent_tokens_v1";
   }
 
   function initApp() {
-    // 순차적으로 모듈 초기화 수행
-    if (window.SiteModules) {
-      if (window.SiteModules.KeybindManager) window.SiteModules.KeybindManager.init();
-      if (window.SiteModules.Navigation) window.SiteModules.Navigation.init();
-      if (window.SiteModules.TOC) window.SiteModules.TOC.init();
-      if (window.SiteModules.Document) window.SiteModules.Document.init();
-      if (window.SiteModules.CodeLoader) window.SiteModules.CodeLoader.init();
-      if (window.SiteModules.Clipboard) window.SiteModules.Clipboard.init();
-      if (window.SiteModules.Quiz) window.SiteModules.Quiz.init();
-      if (window.SiteModules.UpdateCheck) window.SiteModules.UpdateCheck.init();
-    }
+    // 순차적으로 모듈 초기화 수행 (개별 모듈 오류가 전체 초기화를 막지 않도록 격리)
+    const modules = window.SiteModules;
+    if (!modules) return;
+    [
+      'KeybindManager',
+      'Navigation',
+      'TOC',
+      'Document',
+      'CodeLoader',
+      'Clipboard',
+      'Quiz',
+      'UpdateCheck'
+    ].forEach((name) => {
+      const mod = modules[name];
+      if (!mod || typeof mod.init !== 'function') return;
+      try {
+        mod.init();
+      } catch (err) {
+        console.error(`[Bootstrapper] Failed to init module: ${name}`, err);
+      }
+    });
   }
 
   // 각 모듈 동적 로드
@@ -131,8 +143,11 @@ window.SiteAccentTokensKey = "iseohyun_accent_tokens_v1";
     const s = document.createElement('script');
     s.src = src + "?v=" + window.SiteVersion;
     s.async = false; // 브라우저 스크립트 실행 순서 보장
-    s.onload = onScriptLoad;
-    s.onerror = (err) => console.error(`[Bootstrapper] Failed to load script: ${src}`, err);
+    s.onload = onScriptSettled;
+    s.onerror = (err) => {
+      console.error(`[Bootstrapper] Failed to load script: ${src}`, err);
+      onScriptSettled();
+    };
     document.head.appendChild(s);
   });
 })();

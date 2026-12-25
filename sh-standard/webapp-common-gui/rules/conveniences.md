@@ -65,7 +65,7 @@ category: "WebApp Common GUI"
 
 ## 찾지 못한 것
 
-- **언어 전환**: 웹 프로젝트에는 구현이 없습니다. 파이썬 프로젝트인 movie-player-lite에만 있습니다. 기본 화면의 언어 설정은 새로 설계해야 합니다.
+- **언어 전환**: `LottoSimulator`(JSON 언어팩 · `navigator.languages` 자동 감지 · `data-i18n` 바인딩 · 지연 웹폰트 로드 · `Intl` 축약 포맷), `UniPalette`(무새로고침 라이브 전환), `CharQuiz`에 웹 구현이 있으며, 파이썬 프로젝트인 `movie-player-lite`에도 구현이 있습니다. Common GUI 공식 다국어 표준 문서화가 예정되어 있습니다.
 - **쪽 나누기와 더 보기**: 참조한 세 프로젝트는 목록을 한 번에 그립니다. 더 보기 버튼은 이 문서에서 새로 정한 것입니다.
 
 ## 주소 입력 검색 표준 (`address-input-search-standard`)

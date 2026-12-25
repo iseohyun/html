@@ -22,8 +22,9 @@ window.SiteModules.DarkContrast = (function () {
   let timer = null;
 
   function isDark() {
-    const skin = document.documentElement.getAttribute("data-skin");
-    return skin === "dark" || skin === "navy";
+    const root = document.documentElement;
+    const skin = root.getAttribute("data-skin");
+    return skin === "dark" || skin === "navy" || skin === "contrast" || (skin === "custom" && root.getAttribute("data-tone") === "dark");
   }
 
   function parse(c) {

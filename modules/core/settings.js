@@ -220,12 +220,171 @@ window.SiteModules.Settings = (function () {
     return settings;
   }
 
+  const BYOS_SETTINGS_META_KEY = "iseohyun_settings_byos_meta_v1";
+  const BYOS_SETTINGS_PATH = "settings/iseohyun-portal.settings.json";
+  let byosSettingsSyncTimer = null;
+
+  function readByosMeta() {
+    try {
+      const m = JSON.parse(localStorage.getItem(BYOS_SETTINGS_META_KEY) || "null");
+      if (m && typeof m === "object") return m;
+    } catch (_) {}
+    return { settingsUpdatedAt: "", dirty: false, rev: 1 };
+  }
+
+  function writeByosMeta(meta) {
+    try { localStorage.setItem(BYOS_SETTINGS_META_KEY, JSON.stringify(meta)); } catch (_) {}
+  }
+
+  function buildSettingsEnvelope(meta) {
+    const nowIso = meta.settingsUpdatedAt || new Date().toISOString();
+    const data = {
+      settings: Object.assign({}, current),
+      settingsUpdatedAt: nowIso
+    };
+    if (window.ShByos && typeof window.ShByos.createEnvelope === "function") {
+      return window.ShByos.createEnvelope({
+        kind: "settings",
+        id: "iseohyun-portal",
+        title: "iseohyun.com 사이트 설정",
+        rev: meta.rev || 1,
+        updatedBy: "iseohyun-portal",
+        visibility: "private",
+        data
+      });
+    }
+    return {
+      spec: "sh-byos/1.0",
+      kind: "settings",
+      id: "iseohyun-portal",
+      meta: { title: "iseohyun.com 사이트 설정", rev: meta.rev || 1, updatedAt: nowIso, visibility: "private" },
+      data
+    };
+  }
+
+  function applyMergedSettings(rawSettings) {
+    if (!rawSettings || typeof rawSettings !== "object") return false;
+    let changed = false;
+    Object.keys(DEFAULTS).forEach((key) => {
+      if (!(key in rawSettings)) return;
+      if (key === "customTheme") {
+        const next = normalizeCustomTheme(rawSettings.customTheme);
+        if (JSON.stringify(next) !== JSON.stringify(current.customTheme)) { current.customTheme = next; changed = true; }
+      } else if (key === "customSea") {
+        const next = normalizeCustomSea(rawSettings.customSea);
+        if (JSON.stringify(next) !== JSON.stringify(current.customSea)) { current.customSea = next; changed = true; }
+      } else if (key === "fontScale" || key === "mapFontScale") {
+        const norm = normalizeFontScale(rawSettings[key]);
+        if (norm !== null && norm !== current[key]) { current[key] = norm; changed = true; }
+      } else if (isAllowed(key, rawSettings[key]) && rawSettings[key] !== current[key]) {
+        current[key] = rawSettings[key];
+        changed = true;
+      }
+    });
+    if (changed) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(current)); } catch (_) {}
+      apply();
+    }
+    return changed;
+  }
+
+  async function syncByosSettings(opts) {
+    const interactive = Boolean(opts && opts.interactive);
+    const Auth = window.SiteModules && window.SiteModules.Auth;
+    const ShByos = window.ShByos;
+    if (!ShByos) return { ok: false, reason: "no-byos" };
+
+    let token = Auth && typeof Auth.getDriveAccessToken === "function" ? Auth.getDriveAccessToken() : null;
+    if (!token && interactive && Auth && typeof Auth.getDriveAuthState === "function" && Auth.getDriveAuthState() === "need-auth") {
+      try {
+        token = await Auth.reauthDriveToken();
+      } catch (err) {
+        return { ok: false, reason: "auth-cancelled", error: err };
+      }
+    }
+    if (!token || typeof ShByos.createGoogleDriveAdapter !== "function") {
+      return { ok: false, reason: Auth && Auth.isSignedIn && Auth.isSignedIn() ? "need-auth" : "local-only" };
+    }
+
+    try {
+      const adapter = ShByos.createGoogleDriveAdapter({ getAccessToken: () => token });
+      const localMeta = readByosMeta();
+      let remoteDoc = null;
+      try {
+        const loaded = await adapter.load(BYOS_SETTINGS_PATH);
+        remoteDoc = loaded && loaded.doc ? loaded.doc : null;
+      } catch (e) {
+        if (e && (e.status === 401 || /401/.test(String(e.message || "")))) {
+          if (Auth && typeof Auth.clearDriveToken === "function") Auth.clearDriveToken();
+          return { ok: false, reason: "need-auth" };
+        }
+      }
+
+      const remoteUpdatedAt = (remoteDoc && remoteDoc.data && remoteDoc.data.settingsUpdatedAt) ||
+        (remoteDoc && remoteDoc.meta && remoteDoc.meta.updatedAt) || "";
+      const localTs = localMeta.settingsUpdatedAt ? Date.parse(localMeta.settingsUpdatedAt) : 0;
+      const remoteTs = remoteUpdatedAt ? Date.parse(remoteUpdatedAt) : 0;
+
+      if (remoteDoc && remoteDoc.data && remoteDoc.data.settings && remoteTs > localTs) {
+        const changed = applyMergedSettings(remoteDoc.data.settings);
+        const mergedMeta = {
+          settingsUpdatedAt: remoteUpdatedAt,
+          dirty: false,
+          rev: Math.max(localMeta.rev || 1, (remoteDoc.meta && remoteDoc.meta.rev) || 1)
+        };
+        writeByosMeta(mergedMeta);
+        if (typeof ShByos.createLocalAdapter === "function") {
+          ShByos.createLocalAdapter().save(BYOS_SETTINGS_PATH, remoteDoc).catch(() => {});
+        }
+        return { ok: true, direction: "pulled", changed };
+      }
+
+      if (localMeta.dirty || !remoteDoc) {
+        const nextMeta = {
+          settingsUpdatedAt: localMeta.settingsUpdatedAt || new Date().toISOString(),
+          dirty: false,
+          rev: Math.max((localMeta.rev || 1), ((remoteDoc && remoteDoc.meta && remoteDoc.meta.rev) || 0) + 1)
+        };
+        const env = buildSettingsEnvelope(nextMeta);
+        await adapter.save(BYOS_SETTINGS_PATH, env);
+        writeByosMeta(nextMeta);
+        if (typeof ShByos.createLocalAdapter === "function") {
+          ShByos.createLocalAdapter().save(BYOS_SETTINGS_PATH, env).catch(() => {});
+        }
+        return { ok: true, direction: "pushed" };
+      }
+
+      return { ok: true, direction: "up-to-date" };
+    } catch (err) {
+      return { ok: false, reason: "error", error: err };
+    }
+  }
+
+  function scheduleByosSettingsPush() {
+    if (byosSettingsSyncTimer) clearTimeout(byosSettingsSyncTimer);
+    byosSettingsSyncTimer = setTimeout(() => {
+      byosSettingsSyncTimer = null;
+      void syncByosSettings({ interactive: false });
+    }, 1200);
+  }
+
   function save() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
     } catch (err) {
       console.warn("[Settings] 설정을 저장하지 못했습니다:", err);
     }
+    const prevMeta = readByosMeta();
+    const nextMeta = {
+      settingsUpdatedAt: new Date().toISOString(),
+      dirty: true,
+      rev: (prevMeta.rev || 0) + 1
+    };
+    writeByosMeta(nextMeta);
+    if (window.ShByos && typeof window.ShByos.createLocalAdapter === "function") {
+      window.ShByos.createLocalAdapter().save(BYOS_SETTINGS_PATH, buildSettingsEnvelope(nextMeta)).catch(() => {});
+    }
+    scheduleByosSettingsPush();
   }
 
   function resolveSkin(theme) {
@@ -1823,7 +1982,28 @@ window.SiteModules.Settings = (function () {
       if (adapter) {
         try { items = await adapter.list("plan"); } catch (_) { items = []; }
       }
-      byosStatus.textContent = `기기 로컬 저장소(IndexedDB · sh-byos-v1) 사용 중 · 저장된 일정 ${items.length}건. Google 로그인 시 Google Drive(iseohyun-data/)와 동기화할 수 있습니다.`;
+      const Auth = window.SiteModules && window.SiteModules.Auth;
+      const driveState = Auth && typeof Auth.getDriveAuthState === "function" ? Auth.getDriveAuthState() : "signed-out";
+      const meta = readByosMeta();
+      let syncNote = "";
+      if (announce) {
+        const res = await syncByosSettings({ interactive: true });
+        if (res.ok) {
+          syncNote = res.direction === "pulled"
+            ? " · 클라우드 최신 설정 반영됨"
+            : res.direction === "pushed"
+              ? " · 클라우드 설정 업로드됨"
+              : " · 설정 최신 상태";
+        } else if (res.reason === "need-auth") {
+          syncNote = " · Drive 재인증 필요";
+        }
+      }
+      const cloudLabel = driveState === "ready"
+        ? "Google Drive(iseohyun-data/) 연결됨"
+        : driveState === "need-auth"
+          ? "Google Drive 토큰 만료 — 새로고침으로 1클릭 재인증"
+          : "기기 로컬 저장소(IndexedDB · sh-byos-v1) 사용 중 (Google · Microsoft · GitHub BYOS 지원)";
+      byosStatus.textContent = `${cloudLabel} · 저장된 일정 ${items.length}건${meta.dirty ? " · 설정 동기화 대기" : ""}`;
       byosSelect.replaceChildren();
       const demoOpt = document.createElement("option");
       demoOpt.value = "__demo__";
@@ -1835,7 +2015,7 @@ window.SiteModules.Settings = (function () {
         opt.textContent = `${it.title || it.id} (v${it.rev || 1})`;
         byosSelect.appendChild(opt);
       });
-      if (announce) byosToast(`BYOS 로컬 저장소 확인 완료 (${items.length}건)`);
+      if (announce) byosToast(`BYOS 확인 완료 (일정 ${items.length}건${syncNote})`);
     };
 
     byosSyncBtn.addEventListener("click", () => refreshByosUI(true));
@@ -1898,6 +2078,15 @@ window.SiteModules.Settings = (function () {
 
   apply();
 
+  // 표준(byos-event-sync-and-list-refresh · byos-app-settings-sync): 로그인 직후 유효 토큰 보유 시 1회 자동 동기화 (폴링 없음)
+  if (window.SiteModules && window.SiteModules.Auth && typeof window.SiteModules.Auth.onChange === "function") {
+    window.SiteModules.Auth.onChange(() => {
+      if (window.SiteModules.Auth.getDriveAuthState && window.SiteModules.Auth.getDriveAuthState() === "ready") {
+        void syncByosSettings({ interactive: false });
+      }
+    });
+  }
+
   return {
     THEMES: THEMES,
     FONT_SCALES: FONT_SCALES,
@@ -1908,6 +2097,7 @@ window.SiteModules.Settings = (function () {
     set: set,
     reset: reset,
     apply: apply,
+    syncByosSettings: syncByosSettings,
     renderPage: renderPage,
     createThemeButton: createThemeButton
   };

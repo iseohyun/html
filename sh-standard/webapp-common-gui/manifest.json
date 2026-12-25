@@ -1,27 +1,47 @@
 {
   "$comment": "Common GUI 공유 파일 목록. scripts/common-gui-manifest.js가 만든다. 손으로 고치지 않는다. 뜻은 rules/series.md · rules/screen.md 「공유 파일」.",
-  "common": "v0.7.0",
+  "common": "v0.8.0",
   "series": {
     "plans": {
       "name": "Plans 계열",
-      "version": "v0.3.0"
+      "version": "v0.4.0"
     },
     "quizquiz": {
       "name": "QuizQuiz 계열",
-      "version": "v0.3.0"
+      "version": "v0.4.0"
     }
   },
   "base": "https://iseohyun.com/sh-standard/webapp-common-gui/",
-  "cssLimit": 30720,
-  "cssBytes": 28676,
+  "cssBudget": {
+    "mode": "gzip-per-role",
+    "coreGzLimit": 5120,
+    "coreGzBytes": 5109,
+    "featureGzLimit": 4096,
+    "maxFeatureGzBytes": 2538,
+    "totalRawBytes": 33407
+  },
   "files": [
+    {
+      "file": "tokens.json",
+      "need": "feature",
+      "feature": "tokens-json",
+      "what": "플랫폼 중립 토큰 단일 원본 (웹 CSS · Android Compose 공용)",
+      "items": [
+        "non-shell-bare-profiles-and-tokens-json"
+      ],
+      "version": "v0.8.0",
+      "hash": "9be7fa33b89325f2",
+      "bytes": 5675,
+      "gzBytes": 1701
+    },
     {
       "file": "tokens.css",
       "need": "always",
       "what": "색 · 글꼴 · 크기 · 테마 토큰",
-      "version": "v0.6.4",
-      "hash": "d4764f190ff08509",
-      "bytes": 8924
+      "version": "v0.6.5",
+      "hash": "2eb32f40e36c3dad",
+      "bytes": 9085,
+      "gzBytes": 3289
     },
     {
       "file": "shell.css",
@@ -30,27 +50,70 @@
       "items": [
         "screen-axis",
         "rail-icon-only",
-        "toast"
+        "toast",
+        "drawer-per-rail-width-and-pin"
       ],
-      "version": "v0.7.2",
-      "hash": "ae60706b26c6d194",
-      "bytes": 5708
+      "version": "v0.7.3",
+      "hash": "12bc2a85752fce61",
+      "bytes": 6140,
+      "gzBytes": 1820
     },
     {
       "file": "cg-shell.js",
       "need": "feature",
       "feature": "cg-shell",
-      "what": "공통 화면 틀 · 테마 12종 · 바다색 · 리사이저 · 스와이프 · 토스트 코어 JS",
+      "what": "공통 화면 틀 · 테마 12종 · WCAG 대비 · 바다색 · 리사이저 · LIFO 레이어 · 스와이프 · 토스트 코어 JS",
       "items": [
         "drawer-resize-swipe",
+        "drawer-per-rail-width-and-pin",
         "rail-side",
         "theme-set-2",
         "custom-theme",
         "toast"
       ],
-      "version": "v0.7.1",
-      "hash": "a35586df1efa5f8a",
-      "bytes": 16875
+      "version": "v0.8.0",
+      "hash": "5791ed6973bf0e99",
+      "bytes": 23508,
+      "gzBytes": 7879
+    },
+    {
+      "file": "sheet.css",
+      "need": "feature",
+      "feature": "sheet",
+      "what": "아래 서랍(BottomSheet) · 확인/입력/상세 모달(<dialog>)",
+      "items": [
+        "bottom-sheet-and-dialog"
+      ],
+      "version": "v0.8.0",
+      "hash": "4c6a68f54119da82",
+      "bytes": 3570,
+      "gzBytes": 1217
+    },
+    {
+      "file": "cg-sheet.js",
+      "need": "feature",
+      "feature": "sheet",
+      "what": "아래 서랍 제스처 · 범용 확인/입력/상세 <dialog> 코어 JS",
+      "items": [
+        "bottom-sheet-and-dialog"
+      ],
+      "version": "v0.8.0",
+      "hash": "651eed6c36707a48",
+      "bytes": 12448,
+      "gzBytes": 3451
+    },
+    {
+      "file": "cg-update.js",
+      "need": "feature",
+      "feature": "update",
+      "what": "단조 버전 비교(newer) · 유휴 자동 맞춤 · 수동 확인 코어 JS",
+      "items": [
+        "auto-manual-version-sync"
+      ],
+      "version": "v0.8.0",
+      "hash": "1aba9bce688454b1",
+      "bytes": 6062,
+      "gzBytes": 2287
     },
     {
       "file": "theme-icon.css",
@@ -60,29 +123,33 @@
       "items": [
         "theme-icon"
       ],
-      "version": "v0.7.0",
-      "hash": "e33d433fa858de78",
-      "bytes": 4354
+      "version": "v0.7.1",
+      "hash": "8231bdbca4479c44",
+      "bytes": 4552,
+      "gzBytes": 1827
     },
     {
       "file": "map.css",
       "need": "feature",
       "feature": "map",
-      "what": "지도(리모컨 · 바다 · 경계선 · 경로 · 재생 · 출처)",
+      "what": "지도(리모컨 · 바다 · 경계선 · 경로 · 재생 · 로딩 화면)",
       "items": [
-        "map-display-standard"
+        "map-display-standard",
+        "map-loading-overlay"
       ],
-      "version": "v0.7.3",
-      "hash": "ed74e9fecb1b9695",
-      "bytes": 9690
+      "version": "v0.7.4",
+      "hash": "f85c8d7b32f223c2",
+      "bytes": 10060,
+      "gzBytes": 2538
     },
     {
       "file": "icons.svg",
       "need": "always",
       "what": "공통 선 아이콘(symbol)",
-      "version": "v0.5.4",
-      "hash": "9805e238a918625a",
-      "bytes": 9642
+      "version": "v0.7.1",
+      "hash": "cfe56d343b49f725",
+      "bytes": 10070,
+      "gzBytes": 2834
     },
     {
       "file": "icon-roles.json",
@@ -93,16 +160,18 @@
       ],
       "version": "v0.7.0",
       "hash": "e05b5864a63dfadc",
-      "bytes": 2996
+      "bytes": 2996,
+      "gzBytes": 1159
     },
     {
       "file": "series/plans/icons.svg",
       "need": "series",
       "series": "plans",
       "what": "Plans 계열이 더한 아이콘",
-      "version": "v0.1.2",
-      "hash": "489e28fcbb5bf748",
-      "bytes": 2092
+      "version": "v0.1.3",
+      "hash": "d444fa959dc5f10d",
+      "bytes": 1002,
+      "gzBytes": 594
     },
     {
       "file": "series/plans/plans-icon-roles.json",
@@ -111,7 +180,8 @@
       "what": "Plans 계열이 더한 역할",
       "version": "v0.3.0",
       "hash": "7282fe21953d5294",
-      "bytes": 961
+      "bytes": 961,
+      "gzBytes": 515
     }
   ],
   "planned": [

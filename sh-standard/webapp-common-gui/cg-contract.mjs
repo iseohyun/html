@@ -44,8 +44,9 @@ function startServer(dir) {
   return new Promise((resolve, reject) => {
     const srv = http.createServer((req, res) => {
       const clean = decodeURIComponent((req.url || '/').split('?')[0]);
-      let fp = path.join(dir, clean === '/' ? 'index.html' : clean);
-      if (!fp.startsWith(dir)) { res.writeHead(403); res.end(); return; }
+      let fp = path.resolve(dir, (clean === '/' ? 'index.html' : clean).replace(/^\/+/, ''));
+      const rel = path.relative(dir, fp);
+      if (rel.startsWith('..') || path.isAbsolute(rel)) { res.writeHead(403); res.end(); return; }
       if (fs.existsSync(fp) && fs.statSync(fp).isDirectory()) fp = path.join(fp, 'index.html');
       if (!fs.existsSync(fp)) { res.writeHead(404); res.end('Not Found'); return; }
       const ext = path.extname(fp).toLowerCase();
@@ -125,10 +126,16 @@ try {
   if (mapRemoteInfo.present) {
     if (mapRemoteInfo.count > 0 && mapRemoteInfo.bordered === 0) pass('map-remote-no-border', `지도 리모컨 버튼 ${mapRemoteInfo.count}개 모두 테두리 없음(border: 0)`);
     else fail('map-remote-no-border', `지도 리모컨 버튼에 테두리(border) 존재: ${mapRemoteInfo.bordered}/${mapRemoteInfo.count}개 (.cg-map-ctl 클래스 확인)`);
-    if (!mapRemoteInfo.playInRemote && (!mapRemoteInfo.hasTb || (mapRemoteInfo.tbHasSep && mapRemoteInfo.tbHasPlay))) {
-      pass('map-titlebar-play', '재생 버튼이 리모컨에 없고 지도 타이틀바 맨 오른쪽 `|` 뒤에 배치됨');
-    } else if (mapRemoteInfo.playInRemote) {
+    if (mapRemoteInfo.playInRemote) {
       fail('map-titlebar-play', '재생 버튼이 지도 리모컨(.cg-map-controls) 안에 남아 있음 → 지도 타이틀바 맨 오른쪽 `|` 뒤로 이동 필요');
+    } else if (mapRemoteInfo.hasTb) {
+      if (mapRemoteInfo.tbHasSep && mapRemoteInfo.tbHasPlay) {
+        pass('map-titlebar-play', '재생 버튼이 리모컨에 없고 지도 타이틀바 맨 오른쪽 `|` 뒤에 배치됨');
+      } else {
+        fail('map-titlebar-play', `지도 타이틀바에 구분선(|) 또는 재생 버튼 누락: tbHasSep=${mapRemoteInfo.tbHasSep}, tbHasPlay=${mapRemoteInfo.tbHasPlay}`);
+      }
+    } else {
+      pass('map-titlebar-play', '지도 리모컨에 재생 버튼 없음 (타이틀바 미사용 화면)');
     }
   }
 

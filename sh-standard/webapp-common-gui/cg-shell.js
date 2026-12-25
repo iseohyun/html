@@ -1,4 +1,4 @@
-/* Common GUI 공유 뼈대 코어 · v0.7.1
+/* Common GUI 공유 뼈대 코어 · v0.8.0
    테마 12종 · 사용자 테마 대비 계산 · 지도 바다색 · 패널 리사이저 · 모바일 가장자리 스와이프 · 토스트 · 설정 UI 조각.
    어느 앱에서나 이 파일을 그대로 가져다 쓰고 고치지 않는다(tokens.css · shell.css · theme-icon.css와 함께 사용).
    표준이 바뀌면 node sync-app.mjs <앱 폴더> --apply 로 한 번에 갱신한다. */
@@ -31,7 +31,7 @@ window.CgShell = (function () {
     serif: "'Noto Serif KR', 'Nanum Myeongjo', 'Batang', '바탕', 'Yu Mincho', serif"
   };
   const ACCENTS = { base: "", blue: "#2456a6", orange: "#c4621a", purple: "#6b3fa0", red: "#b3261e" };
-  const CUSTOM_VARS = ["--bg", "--surface", "--sunken", "--line", "--fg", "--muted", "--active", "--paper", "--accent-theme", "--map-alert", "--link"];
+  const CUSTOM_VARS = ["--bg", "--surface", "--sunken", "--line", "--fg", "--muted", "--active", "--paper", "--scrim", "--day-sun", "--day-sat", "--heat", "--hol-2", "--alert", "--accent-theme", "--map-sea-theme", "--map-edge", "--map-alert", "--link"];
 
   const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ESC[c]);
@@ -49,7 +49,7 @@ window.CgShell = (function () {
     const [r, g, b] = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
-  const isDarkHex = h => hexLum(h) < 0.32;
+  const isDarkHex = h => contrastRatio(h, "#ffffff") > contrastRatio(h, "#000000");
   function contrastRatio(a, b) {
     const la = hexLum(a), lb = hexLum(b);
     return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
@@ -58,6 +58,22 @@ window.CgShell = (function () {
     const ca = parseHex(a) || [255, 255, 255], cb = parseHex(b) || [0, 0, 0];
     const c = ca.map((v, i) => Math.round(v * (1 - t) + cb[i] * t));
     return "#" + c.map(v => v.toString(16).padStart(2, "0")).join("");
+  }
+  function rgbToHex(s) {
+    const m = /^rgba?\(\s*(\d+)\s*[,\s]\s*(\d+)\s*[,\s]\s*(\d+)/i.exec(String(s || "").trim());
+    if (!m) return parseHex(s) ? s.trim() : "";
+    return "#" + [m[1], m[2], m[3]].map(v => Math.max(0, Math.min(255, +v)).toString(16).padStart(2, "0")).join("");
+  }
+  function ensureContrast(color, bgs, minRatio, toward) {
+    const list = Array.isArray(bgs) ? bgs : [bgs];
+    const target = toward || (isDarkHex(list[0]) ? "#ffffff" : "#000000");
+    const min = minRatio || 4.5;
+    let cur = color;
+    for (let step = 0; step <= 20; step++) {
+      if (list.every(bg => contrastRatio(cur, bg) >= min)) return cur;
+      cur = mixHex(color, target, step * 0.05);
+    }
+    return target;
   }
   function isDarkTheme(s) {
     const th = (s && s.theme) || "system";
@@ -69,37 +85,77 @@ window.CgShell = (function () {
   function applyCustomTheme(root, ct) {
     const c = Object.assign({}, DEFAULT_CUSTOM_THEME, ct || {});
     const dark = isDarkHex(c.bg);
-    const surface = dark ? mixHex(c.bg, "#ffffff", 0.06) : mixHex(c.bg, "#ffffff", 0.55);
-    const sunken = dark ? mixHex(c.bg, "#000000", 0.22) : mixHex(c.bg, c.fg, 0.06);
-    const line = mixHex(c.bg, c.fg, dark ? 0.2 : 0.16);
-    const muted = mixHex(c.fg, c.bg, 0.36);
-    const active = mixHex(c.bg, c.fg, dark ? 0.14 : 0.09);
+    const surface = dark ? mixHex(c.bg, c.fg, 0.05) : mixHex(c.bg, "#ffffff", 0.6);
+    const sunken = dark ? mixHex(c.bg, "#000000", 0.3) : mixHex(c.bg, c.fg, 0.05);
+    const line = mixHex(c.bg, c.fg, dark ? 0.16 : 0.15);
+    const active = mixHex(c.bg, c.fg, dark ? 0.12 : 0.1);
+    const faces = [c.bg, surface, sunken];
+    let muted = mixHex(c.fg, c.bg, 0.36);
+    for (let t = 0.36; t > 0 && !faces.every(f => contrastRatio(muted, f) >= 4.5); t -= 0.05) {
+      muted = mixHex(c.fg, c.bg, Math.max(0, t - 0.05));
+    }
+    muted = ensureContrast(muted, faces, 4.5, c.fg);
+    const alert = ensureContrast(dark ? "#ff7a70" : "#c62828", faces, 4.5);
+    const daySun = ensureContrast(dark ? "#f0958d" : "#b3261e", faces, 4.5);
+    const daySat = ensureContrast(dark ? "#8fb4ef" : "#2456a6", faces, 4.5);
+    const heat = ensureContrast(dark ? "#ff8a4c" : "#d9480f", faces, 3);
+    const hol2 = ensureContrast(dark ? "#7fb0f5" : "#2f66c4", faces, 4.5);
+    root.setAttribute("data-tone", dark ? "dark" : "light");
+    root.style.colorScheme = dark ? "dark" : "light";
     root.style.setProperty("--bg", c.bg);
     root.style.setProperty("--surface", surface);
+    root.style.setProperty("--paper", surface);
     root.style.setProperty("--sunken", sunken);
     root.style.setProperty("--line", line);
     root.style.setProperty("--fg", c.fg);
     root.style.setProperty("--muted", muted);
     root.style.setProperty("--active", active);
-    root.style.setProperty("--paper", surface);
+    root.style.setProperty("--scrim", dark ? "rgba(0, 0, 0, 0.6)" : "rgba(20, 24, 22, 0.42)");
+    root.style.setProperty("--day-sun", daySun);
+    root.style.setProperty("--day-sat", daySat);
+    root.style.setProperty("--heat", heat);
+    root.style.setProperty("--hol-2", hol2);
+    root.style.setProperty("--alert", alert);
     root.style.setProperty("--accent-theme", c.accent);
-    root.style.setProperty("--map-alert", "#d32f2f");
+    root.style.setProperty("--map-sea-theme", dark ? "#2d536e" : "#add2ec");
+    root.style.setProperty("--map-edge", surface);
+    root.style.setProperty("--map-alert", dark ? "#d32f2f" : alert);
     root.style.setProperty("--link", c.accent);
   }
   function syncThemeColor() {
-    const c = getComputedStyle(document.documentElement).getPropertyValue("--sunken").trim();
+    const hdr = document.querySelector(".cg-header");
+    const hdrBg = hdr ? rgbToHex(getComputedStyle(hdr).backgroundColor) : "";
+    const rs = getComputedStyle(document.documentElement);
+    const c = hdrBg || rs.getPropertyValue("--surface").trim() || rs.getPropertyValue("--sunken").trim();
     if (!c) return;
     const metas = document.querySelectorAll('meta[name="theme-color"]');
     if (!metas.length) return;
     metas.forEach((m, i) => { if (i) m.remove(); });
     metas[0].removeAttribute("media"); metas[0].setAttribute("content", c);
   }
+  let lastThemeArgs = null;
+  let sysMediaBound = false;
   function applyThemeAndVars(s, opts) {
     opts = opts || {};
+    lastThemeArgs = { s: Object.assign({}, s), opts };
+    if (!sysMediaBound && typeof matchMedia === "function") {
+      sysMediaBound = true;
+      const mq = matchMedia("(prefers-color-scheme: dark)");
+      const onSys = () => {
+        if (lastThemeArgs && (!lastThemeArgs.s.theme || lastThemeArgs.s.theme === "system")) {
+          applyThemeAndVars(lastThemeArgs.s, lastThemeArgs.opts);
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onSys);
+    }
     const root = document.documentElement;
     if (s.theme && s.theme !== "system") root.setAttribute("data-skin", s.theme); else root.removeAttribute("data-skin");
     if (s.theme === "custom") applyCustomTheme(root, s.customTheme);
-    else CUSTOM_VARS.forEach(v => root.style.removeProperty(v));
+    else {
+      CUSTOM_VARS.forEach(v => root.style.removeProperty(v));
+      root.style.removeProperty("color-scheme");
+      root.removeAttribute("data-tone");
+    }
     root.style.setProperty("--font-scale", s.fontScale || 1);
     const f = own(FONTS, s.font);
     if (f) root.style.setProperty("--font-body", f); else root.style.removeProperty("--font-body");
@@ -280,47 +336,140 @@ window.CgShell = (function () {
     return { syncPanelPrefs };
   }
 
-  /* 모바일 좌·우 가장자리 스와이프로 서랍 열기/닫기 */
+  /* 모바일 좌·우 가장자리 스와이프로 서랍 열기/닫기 (정리 함수 반환) */
   function bindEdgeSwipe(shellEl, opts) {
     opts = opts || {};
     const isMobile = opts.isMobile || (() => document.documentElement.clientWidth <= 600);
     let sw = null;
-    document.addEventListener("touchstart", e => {
+    const onStart = e => {
       if (!isMobile() || e.touches.length !== 1) return;
+      const el = e.target instanceof Element ? e.target : null;
+      if (el && (el.closest("input,textarea,select,[contenteditable='true']") || el.closest(".cg-map-body:not(:has(.is-still,.is-locked))"))) return;
       const t = e.touches[0], right = shellEl.dataset.side === "right", open = shellEl.dataset.drawer === "open";
       const vw = document.documentElement.clientWidth;
       const atEdge = right ? (vw - t.clientX <= 24) : (t.clientX <= 24);
       if (!open && !atEdge) return;
       sw = { x0: t.clientX, y0: t.clientY, open, right };
-    }, { passive: true });
-    document.addEventListener("touchend", e => {
+    };
+    const onEnd = e => {
       if (!sw) return;
       const t = e.changedTouches[0], dx = t.clientX - sw.x0, dy = Math.abs(t.clientY - sw.y0);
       const { open, right } = sw; sw = null;
-      if (Math.abs(dx) < 48 || dy > Math.abs(dx) * 0.8) return;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < dy * 1.4) return;
       const inward = right ? dx < 0 : dx > 0;
       if (!open && inward) shellEl.dataset.drawer = "open";
       else if (open && !inward) shellEl.removeAttribute("data-drawer");
-    }, { passive: true });
+    };
+    const onCancel = () => { sw = null; };
+    document.addEventListener("touchstart", onStart, { passive: true });
+    document.addEventListener("touchend", onEnd, { passive: true });
+    document.addEventListener("touchcancel", onCancel, { passive: true });
+    return () => {
+      document.removeEventListener("touchstart", onStart);
+      document.removeEventListener("touchend", onEnd);
+      document.removeEventListener("touchcancel", onCancel);
+    };
   }
 
-  /* 표준 토스트 (.cg-toast, 헤더 오른쪽 아래 6px, 기본 1.6초) */
+  /* 표준 토스트 (.cg-toast, 화면 오른쪽 위 고정 · 서랍 위 적층 · 기본 1.6초) */
   let toastTimer = null;
   function showToast(shellEl, msg, opts) {
     opts = opts || {};
     clearTimeout(toastTimer);
-    const ct = shellEl && shellEl.querySelector(".cg-toast");
+    let ct = (shellEl && shellEl.querySelector(".cg-toast")) || document.querySelector("body > .cg-toast");
+    if (!ct && document.body) {
+      ct = document.createElement("div");
+      ct.className = "cg-toast";
+      document.body.appendChild(ct);
+    }
     if (!ct) return false;
+    if (!ct.getAttribute("role")) ct.setAttribute("role", "status");
     ct.textContent = msg;
     ct.setAttribute("data-show", "");
     toastTimer = setTimeout(() => ct.removeAttribute("data-show"), opts.ms || 1600);
     return true;
   }
 
+  /* LIFO 오버레이 스택 (Esc 1회 시 최상위 1개만 닫고 트리거 요소로 포커스 복원) */
+  const layerStack = [];
+  let layerKeyBound = false;
+  function pushLayer(onClose, opts) {
+    opts = opts || {};
+    const prevFocus = opts.restoreFocus === false ? null : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    const entry = { onClose };
+    layerStack.push(entry);
+    if (!layerKeyBound) {
+      layerKeyBound = true;
+      window.addEventListener("keydown", e => {
+        if (e.key !== "Escape" || !layerStack.length) return;
+        const top = layerStack[layerStack.length - 1];
+        if (!top) return;
+        e.preventDefault();
+        top.onClose();
+      });
+    }
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      const idx = layerStack.indexOf(entry);
+      if (idx >= 0) layerStack.splice(idx, 1);
+      if (prevFocus && prevFocus.isConnected) {
+        try { prevFocus.focus(); } catch (e) {}
+      }
+    };
+  }
+
+  /* 무파괴 풀스크린 호스트 (.cg-main stacking context 탈출 + 모바일 뒤로가기 종료) */
+  function mountFullscreenHost(el, opts) {
+    opts = opts || {};
+    if (!el || !el.parentNode) return () => {};
+    const placeholder = document.createComment("cg-fullscreen-origin");
+    const host = document.createElement("div");
+    host.className = "cg-fs-host";
+    host.style.display = "contents";
+    el.parentNode.insertBefore(placeholder, el);
+    host.appendChild(el);
+    document.body.appendChild(host);
+    el.classList.add("is-fullscreen");
+
+    let exited = false;
+    let pushedHistory = false;
+    const onPop = () => { if (!exited) exit(true); };
+    if (opts.history !== false && typeof history !== "undefined" && history.pushState) {
+      try {
+        history.pushState(Object.assign({}, history.state || {}, { __cgFs: true }), "");
+        pushedHistory = true;
+        window.addEventListener("popstate", onPop);
+      } catch (e) {}
+    }
+    let releaseLayer = pushLayer(() => exit(false));
+
+    function exit(fromPopState) {
+      if (exited) return;
+      exited = true;
+      releaseLayer();
+      window.removeEventListener("popstate", onPop);
+      el.classList.remove("is-fullscreen");
+      if (placeholder.parentNode) {
+        placeholder.parentNode.insertBefore(el, placeholder);
+        placeholder.remove();
+      }
+      host.remove();
+      if (pushedHistory && !fromPopState && history.state && history.state.__cgFs) {
+        try { history.back(); } catch (e) {}
+      }
+      if (typeof opts.onExit === "function") opts.onExit();
+      window.dispatchEvent(new Event("resize"));
+    }
+    window.dispatchEvent(new Event("resize"));
+    return () => exit(false);
+  }
+
   return {
     THEMES, DEFAULT_CUSTOM_THEME, DEFAULT_CUSTOM_SEA, MAP_SEA_PRESETS, SEA_OPTS, FONTS, ACCENTS,
-    themeNameOf, parseHex, hexLum, isDarkHex, contrastRatio, mixHex, isDarkTheme,
+    themeNameOf, parseHex, hexLum, isDarkHex, contrastRatio, mixHex, ensureContrast, isDarkTheme,
     applyThemeAndVars, syncThemeColor, renderThemePicker, renderCustomThemeBox, renderSeaPicker,
-    bindPanelResize, bindEdgeSwipe, showToast
+    bindPanelResize, bindEdgeSwipe, showToast, pushLayer, mountFullscreenHost
   };
 })();

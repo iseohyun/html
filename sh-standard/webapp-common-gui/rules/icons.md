@@ -26,6 +26,8 @@ category: "WebApp Common GUI"
 | 보기 방식 | 위치 | `i-pin` | `map-pin` |
 | 보기 방식 | 내 위치 | `i-locate` | `locate-fixed` |
 | 보기 방식 | 전체 화면 | `i-frame` | `maximize` |
+| 보기 방식 | 크게보기 | `i-maximize` | `maximize-2` |
+| 보기 방식 | 원래 크기로 | `i-minimize` | `minimize-2` |
 | 이동과 동작 | 뒤로 가기 | `i-back` | `arrow-left` |
 | 이동과 동작 | 앞으로 가기 | `i-arrow` | `arrow-right` |
 | 이동과 동작 | 왼쪽으로 밀기 | `i-chevl` | `chevron-left` |
@@ -33,6 +35,10 @@ category: "WebApp Common GUI"
 | 이동과 동작 | 검색 | `i-search` | `search` |
 | 이동과 동작 | 닫기 · 지우기 | `i-x` | `x` |
 | 이동과 동작 | 되돌리기 | `i-reset` | `rotate-ccw` |
+| 이동과 동작 | 새로고침 · 동기화 | `i-refresh-cw` | `refresh-cw` |
+| 이동과 동작 | 이전 화면으로 되돌아가기 | `i-undo` | `undo-2` |
+| 이동과 동작 | 잠금 | `i-lock` | `lock` |
+| 이동과 동작 | 잠금 해제 | `i-unlock` | `unlock` |
 | 이동과 동작 | 클립보드에 복사 | `i-copy` | `copy` |
 | 이동과 동작 | 고정하기 | `i-tack` | `pin` |
 | 이동과 동작 | 펼치기 | `i-chev` | `chevron-down` |
@@ -40,6 +46,9 @@ category: "WebApp Common GUI"
 | 이동과 동작 | 편집 | `i-edit` | `pencil` |
 | 이동과 동작 | 링크 연동 중 | `i-link` | `link-2` |
 | 이동과 동작 | 링크 끊김 | `i-unlink` | `unlink-2` |
+| 이동과 동작 | 더보기 · 빠른 메뉴 | `i-more` | `ellipsis` |
+| 이동과 동작 | 전화 | `i-phone` | `phone` |
+| 이동과 동작 | 발자취 · 이동 수단 토글 | `i-trail` | — (표준 커스텀) |
 | 교통편 | 자차 (승용차) | `i-car` | `car` |
 | 교통편 | 대중교통 (버스) | `i-bus` | `bus-front` |
 | 교통편 | KTX · 기차 | `i-train` | `train-front` |

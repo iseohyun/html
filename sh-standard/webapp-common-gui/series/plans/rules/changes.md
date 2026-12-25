@@ -3,7 +3,7 @@ title: "Plans 계열 · 판 이력"
 status: "설계문서"
 category: "Plans 계열"
 ---
-> 판: v0.3.0 · 홈페이지에는 이 문서의 견본이 없습니다.
+> 판: v0.4.0 · 홈페이지에는 이 문서의 견본이 없습니다.
 > 다루는 것: 판마다 바뀐 항목, 판을 올리는 규칙
 
 # 판 이력
@@ -16,9 +16,9 @@ Plans 계열이 바뀔 때마다 바뀐 항목을 한 줄씩 적고 항목 ID를
 
 | 항목 | 값 |
 | :--- | :--- |
-| 판 | v0.3.0 |
-| 날짜 | 2026-12-21 |
-| 바탕 판 | Common GUI v0.7.0 |
+| 판 | v0.4.0 |
+| 날짜 | 2026-12-24 |
+| 바탕 판 | Common GUI v0.8.0 |
 
 ## 바뀐 항목
 
@@ -26,7 +26,23 @@ Plans 계열이 바뀔 때마다 바뀐 항목을 한 줄씩 적고 항목 ID를
 
 | 항목 ID | 판 | 날짜 | 종류 | 무엇이 | 앱에 할 일 | 규칙 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `byos-share-sheet` | 다음 판(미정) | 2026-12-22 | 바꿈 | 공유 서랍을 BYOS 기준으로 확장(`ShareSheet.tsx`): 기간 · 날짜 · 내용 · 받는 사람 2열 폼 + 실시간 링크(`#s/gd/`) vs 스냅샷(`#s/z/` · `.plan.json`) 안내 + `실시간 링크 만들기` · `압축 링크 복사` · `.plan.json 내보내기` + `만든 실시간 링크 N개`(복사 · 끊기) + `이 화면 주소(나만 열림)`. Common GUI `share-sheet-and-byos-settings`의 기준 UI | 공유 서랍을 `rules/sheets.md`의 BYOS 2열 폼 · 만든 링크 목록 구조로 맞추고, 설정 페이지에 BYOS 저장소 · BYOS JSON 입출력 줄을 둔다 | [「서랍」](#/sh-standard/webapp-common-gui/series/plans/rules/sheets.md) 「공유 서랍」 |
+| `map-play-single-segment-step` | v0.4.0 | 2026-12-24 | 바꿈 | **지도 재생(`▶`) 1회 클릭당 1구간(거점 1개) 진행 후 자동 정지**. *(Common에서 Plans 계열로 이관)* 플레이 버튼 1회 클릭 시 다음 1개 거점(또는 현재 세부 구간)까지만 진행 후 자동 정지하며 날짜 전환 시 타임라인 해당 일자로 스크롤 | 재생 목표 끝점을 `+1` 거점(집중 모드 `simFrac1`)으로 제한하고 도달 시 자동 정지 및 날짜 변경 스크롤을 적용한다 | [「지도」](#/sh-standard/webapp-common-gui/rules/map.md) |
+| `map-route-badge-day-scroll-and-stay-zoom-exclude` | v0.4.0 | 2026-12-24 | 바꿈 | **경로 배지 `showMoves` 연동 · `<`/`>` 날짜 전환 시 타임라인 스크롤 · 당일 확대 시 숙소 출/도착 제외**. *(이관)* | 경로 배지를 `showMoves`로 제어하고, 날짜 전환 시 `data-date` 스크롤, 당일 자동 확대에서 숙소 출·도착 경로를 제외한다 | [「지도」](#/sh-standard/webapp-common-gui/rules/map.md), [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md) |
+| `map-entry-select-day-all-toggle-pulse` | v0.4.0 | 2026-12-24 | 추가 | **상세 경로 중 일정 선택 시 전체 복귀 · 반복 선택 시 `해당 일 ↔ 전체 일정` 카메라 토글 + 2회 펄스 강조**. *(이관)* | 동일 위치 반복 선택 시 `day ↔ all` 프레임 토글 및 2회 확장 펄스 애니메이션을 적용한다 | [「지도」](#/sh-standard/webapp-common-gui/rules/map.md) |
+| `transit-stay-boundary-standard` | v0.4.0 | 2026-12-24 | 바꿈 | **중간 숙소 목적지·거점 포함 및 당일 최초 이동 숙소 출발**. *(이관)* 밤 사이 숙소가 있으면 마지막 일정→숙소→다음날 첫 일정으로 연결하고 지도 거점·`◀`/`▶`·재생에 숙소를 포함한다 | `mapEntries`에 중간 숙소를 거점으로 삽입하고 교통 추천·상세에서 `board`/`alight` 좌표를 최우선 사용한다 | [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md) |
+| `header-trail-toggle-moves` | v0.4.0 | 2026-12-24 | 추가 | **플랜 헤더 발자취(`i-trail`) 이동 수단 표시 토글**. *(이관)* 편집 아이콘 왼쪽에 `i-trail`을 배치해 타임라인 이동 수단·지도 경로 배지 출력을 제어한다 | 헤더에 `i-trail` 버튼을 두고 `showMoves` 설정과 동기화한다 | [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md) |
+| `transit-sheet-6modes-and-walk-osrm` | v0.4.0 | 2026-12-24 | 바꿈 | **교통편 선택 6종 세로 `BottomSheet` · 자차+도보 OSRM 라우팅**. *(이관 · 이전 말풍선 `timeline-transport-popover` 대체 통합)* `도보·자차·대중교통·KTX·비행기·선박` 세로 1열 서랍 + 자차/도보 OSRM 폴리라인 BYOS 캐싱 | 교통편 선택을 `BottomSheet` 6종 세로 배치로 통일하고 자차·도보 OSRM 라우팅을 `info.roadPts`에 캐싱한다 | [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md) |
+| `car-osrm-route-and-byos-cache` | v0.4.0 | 2026-12-24 | 추가 | **자차·택시 OSRM 라우팅 · BYOS `roadPts` 캐싱 · 섬/우회 차단(해상 분리) · 정적 큰길 A* 폴백**. *(이관)* 스냅 >1.5km 또는 우회 >3배 시 폐기, 선박 구간 곡선 점선 해로 + `i-ship` | `roadPts` → OSRM(스냅/우회 가드) → 정적 큰길 A* 3단계 경로 조회 및 해상 분리를 적용한다 | [「지도」](#/sh-standard/webapp-common-gui/rules/map.md) |
+| `map-title-move-more-and-existing-transit-edit` | v0.4.0 | 2026-12-24 | 바꿈 | **타이틀바·핀 현재 스케줄 제목 통일 · 이동 줄 선택 시 `…`(`i-more`) · 기입력 방향 `↑/↓ 교통편` 숨김**. *(이관)* | 타이틀바·핀에 일정 제목 출력, 이동 줄 선택 시 `i-more` 노출, 상세 서랍에서 기입력 방향 교통편 버튼을 숨긴다 | [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md) |
+| `timeline-bottomsheet-unified-edit-and-transit` | v0.4.0 | 2026-12-24 | 바꿈 | **타임라인 `…` 메뉴 · `i` 하단 서랍(`BottomSheet`) 2단 보기/편집 일원화 · Plan B 시나리오 · UniPalette 7×3 분류색**. *(이관 · 이전 `timeline-more-menu-details-and-plan-b` · `timeline-edit-bar-transit-skip-and-categories` 최종 통합)* 하향 인라인 편집 바 폐기, `…` 메뉴(`i-pin`·`i-info`·`B`·`i-phone`), `i` 서랍 1차/2단 펼침 + `i-pin` 왼쪽 `↑/↓ 교통편` + 통합 편집 폼(전화·운영·휴무·다중 URL/포스터·메모) + Plan B 3점 지도 비교 | 타임라인 하향 편집 바를 제거하고 `EntryDetailSheet` 2단 보기/편집 · `ScenarioSheet`(Plan B) · 7×3 분류색을 적용한다 | [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md) |
+| `timeline-area-label-full-short-duration` | v0.4.0 | 2026-12-24 | 바꿈 | **타임라인 세로 대표 지역명 최소 2단계(시·군·구) 필수 · 동일 지역 이동 시 3단계 자동 승격 · 최장 체류 대표 선정**. *(이관)* | `areaGroups`에서 최소 2단계 정규화, 동일 인접 구간 3단계 승격, 숙박·이동 제외 최장 체류 장소 선정을 적용한다 | [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md) |
+| `stay-form-preset-fav-choseong-and-settings-sync` | v0.4.0 | 2026-12-23 | 추가 | **숙박 입력 `상호명(별명)` · 초성 추천 검색 · 즐겨찾기(★) 우선 노출 · 앱 설정/프리셋 BYOS 양방향 동기화**. *(이관)* | 숙박 폼에 초성 검색·즐겨찾기 드롭다운을 추가하고 `iseohyun-data/settings/{appId}.settings.json`에 LWW 동기화한다 | [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md), [「BYOS 저장소와 폴더」](#/sh-standard/byos/rules/storage.md) |
+| `move-hhmm-crossday-and-urban-road-snap` | v0.4.0 | 2026-12-22 | 바꿈 | **이동 소요 시간 `HH:MM`(`01:26`) 통일 · 일차 간 이동 도착 일차 표시 · 도심 도로 스냅 · 직통 시내버스 우선 추천**. *(이관)* | 이동 시간 포맷터를 `HH:MM`으로 통일하고, 전날→다음날 아침 이동을 도착 일차 머리줄 아래에 표시한다 | [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md) |
+| `map-transit-framing-stop-dots-official-colors-play-stop` | v0.4.0 | 2026-12-22 | 바꿈 | **이동 집중 모드 · 버스 탑승구간 확대/정거장 통과점 · 지하철 대외 공식색/곡선 선로 정합/환승 스탑 · 걷기/위성 직접 재생**. *(이관 · 이전 `map-move-sim-and-transfer-precision` · `map-move-focus-and-live-transit` 통합)* | 버스·지하철 탑승~하차 기준 확대, 정거장 통과점, 지하철 전체 공식색·곡선 정합·환승 스탑, 걷기 궤적 및 위성 직접 재생을 적용한다 | [「지도」](#/sh-standard/webapp-common-gui/rules/map.md) |
+| `move-sheet-step-list-ui` | v0.4.0 | 2026-12-22 | 바꿈 | **이동 상세 서랍 헤더(`{start}-{end} hh:mm` + 우측 `i-map`/`i-x`) · 구간별 이동 목록 · 연계 대중교통↔택시 전환**. *(이관 · 이전 `map-transit-access-leg-colors-and-sheet-header` 통합)* | 이동 상세 서랍을 구간별 이동 목록 + 우측 외부 지도 앱 아이콘 + 하단 접이식 연계/시간표/차편 구조로 맞춘다 | [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md) |
+| `schedule-timeline-standard` | v0.4.0 | 2026-12-22 | 추가 | **일정 타임라인 2줄 트리 · 일정 헤더 편집/공유 · 숨기기/제목 재입력 삭제 · 지도 사이드바 `일정 목록(N)` 전용**. *(이관 · 이전 `schedule-edit-delete-and-clean-ui` · `map-sidebar-and-schedule-header` 통합)* | 타임라인 2줄 트리·갈래 전환·편집 모드 숨기기/제목 재입력 삭제 및 지도 사이드바 `일정 목록(N)`(`<ul>` 전용)을 적용한다 | [「일정 타임라인」](#/sh-standard/webapp-common-gui/rules/timeline.md), [「지도」](#/sh-standard/webapp-common-gui/rules/map.md) |
+| `plans-icons-dedup` | v0.4.0 | 2026-12-24 | 바꿈 | **Common 승격 완료 아이콘 8종 중복 제거 (`series/plans/icons.svg` `v0.1.3`)**. `i-edit`·`i-lock`·`i-unlock`·`i-pause`·`i-bed`·`i-plane`·`i-train`·`i-bus`를 Common `icons.svg`로 일원화하고 Plans 고유 4종(`i-plus`·`i-install`·`i-meal`·`i-image`)만 유지 | 최신 Common `icons.svg`와 `series/plans/icons.svg`(`v0.1.3`)를 함께 사용한다 | [「더한 아이콘」](#/sh-standard/webapp-common-gui/series/plans/rules/icons.md) |
+| `byos-share-sheet` | v0.4.0 | 2026-12-22 | 바꿈 | 공유 서랍을 BYOS 기준으로 확장(`ShareSheet.tsx`): 원본 사용자 · 업링크 새로고침/끊기 · `링크`/`파일복사` 전환 · 100% 폭 `공유`/`취소`. 바탕: Common `share-sheet-owner-and-mode` | 공유 서랍을 `rules/sheets.md`와 Common `share-sheet-owner-and-mode` 구조로 맞추고, 설정 페이지에 BYOS 저장소 · BYOS JSON 입출력 줄을 둔다 | [「서랍」](#/sh-standard/webapp-common-gui/series/plans/rules/sheets.md) 「공유 서랍」 |
 | `series-plans` | v0.3.0 | 2026-12-21 | 바꿈 | 이름을 **Plans 계열**로, 원본 폴더를 `sh-standard/webapp-common-gui/series/plans/`로(Common GUI의 계열). 판은 이어 센다. 견본 앱을 두지 않고, 어느 앱에서 고친 것이든 표준에 먼저 올린다. 앱 쪽 기록은 Common과 합쳐 `.agents/rules/common-gui.md` 하나로. 바탕: Common `series` | Common `series`를 받으면서 함께 한다: `.agents/rules/mobile-common-gui.md`(또는 `plans-common-gui.md`)의 판 · 항목 결정을 `common-gui.md`의 「계열: Plans 계열」 · 「계열 판」 · 「계열 항목」으로 옮기고 옛 파일을 지운다. 에이전트 안내 · 코드 주석의 이름과 문서 주소를 바꾼다 | [「개요」](#/sh-standard/webapp-common-gui/series/plans/rules/overview.md) |
 | `frame-axis` | v0.3.0 | 2026-12-21 | 바꿈 | 화면 틀 경계를 창 폭 960px 하나에서 Common의 세 칸 축으로: 전체(1280px 이상)는 오른쪽 레일 + 본문을 미는 패널, 반쪽(601 ~ 1279px)은 레일이 늘 보이고 패널은 처음에 닫혀 있다가 본문 위에 덮어 열림, 모바일(600px 이하)은 오른쪽 서랍. 헤더 메뉴 아이콘은 모바일에서만. 테마 아이콘 이름을 숨기는 「좁은 화면」도 모바일만. home 배치(본문 상자 900px)는 그대로. 바탕: Common `screen-axis` | Common `screen-axis`를 먼저 받는다. 960px 미디어 쿼리를 600 · 1280px 두 경계로 나누고, 반쪽에서는 패널을 본문 위에 덮어 열고(바깥 · Esc · 줄 고르기로 닫음) 서랍은 모바일에서만 쓴다 | [「화면 틀」](#/sh-standard/webapp-common-gui/series/plans/rules/frame.md) 「칸마다」 |
 | `rail-gear` | v0.3.0 | 2026-12-21 | 바꿈 | 레일 아래 「설정」(설정 페이지)을 조절기 `i-sliders`에서 톱니 `i-gear`로(헤더의 현재 화면 설정과 같은 톱니), 로그인 전 계정을 `i-login`에서 사람 `i-user`로. 이 계열의 더한 역할(편집 · 새 항목 · 지도 고정 · 앱 설치 · 지도 붙이기)은 `series/plans/plans-icon-roles.json`에. 바탕: Common `icon-roles` | Common `icon-roles`를 받으면서 레일의 설정 · 계정 아이콘을 바꾸고 `series/plans/plans-icon-roles.json`을 받는다 | [「화면 틀」](#/sh-standard/webapp-common-gui/series/plans/rules/frame.md) 「레일」, [「더한 아이콘」](#/sh-standard/webapp-common-gui/series/plans/rules/icons.md) |

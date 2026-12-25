@@ -22,10 +22,12 @@ window.SiteModules.MapTransit = (function () {
   const TRANSIT_COUNTRIES = new Set(["kr", "jp", "tw", "th"]);
 
   const MODES = [
+    { id: "walk", label: "도보", icon: "steps" },
     { id: "car", label: "자차", icon: "car" },
     { id: "bus", label: "대중교통", icon: "bus" },
     { id: "train", label: "KTX · 기차", icon: "train" },
-    { id: "plane", label: "비행기", icon: "plane" }
+    { id: "plane", label: "비행기", icon: "plane" },
+    { id: "ship", label: "선박", icon: "ship" }
   ];
 
   const ACCESS_MODE_LABELS = {
@@ -1855,11 +1857,231 @@ window.SiteModules.MapTransit = (function () {
     };
   }
 
+  // ---------- OSRM 실제 도로/보행망 라우팅 (driving · foot) + 섬/우회 차단 가드 + Douglas-Peucker 압축 ----------
+  const osrmRouteCache = new Map();
+  const SHIP_KEYWORD_RE = /유람선|여객선|페리|크루즈|선박|뱃길|ferry|boat|cruise|ship/i;
+
+  function isShipMove(mv) {
+    if (!mv) return false;
+    if (mv.mode === "ship") return true;
+    const text = `${mv.by || ""} ${mv.detail || ""} ${(mv.info && (mv.info.serviceKind || mv.info.lineName || mv.info.vehicleLabel)) || ""}`;
+    return SHIP_KEYWORD_RE.test(text);
+  }
+
+  function simplifyLatLngs(pts, epsDeg = 0.00018) {
+    if (!Array.isArray(pts) || pts.length <= 2) return pts || [];
+    const perpDist = (p, a, b) => {
+      const dx = b[1] - a[1];
+      const dy = b[0] - a[0];
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq < 1e-12) return Math.hypot(p[0] - a[0], p[1] - a[1]);
+      const t = Math.max(0, Math.min(1, ((p[1] - a[1]) * dx + (p[0] - a[0]) * dy) / lenSq));
+      return Math.hypot(p[0] - (a[0] + t * dy), p[1] - (a[1] + t * dx));
+    };
+    const keep = new Uint8Array(pts.length);
+    keep[0] = 1;
+    keep[pts.length - 1] = 1;
+    const stack = [[0, pts.length - 1]];
+    while (stack.length) {
+      const [s, e] = stack.pop();
+      let maxD = 0;
+      let idx = -1;
+      for (let i = s + 1; i < e; i++) {
+        const d = perpDist(pts[i], pts[s], pts[e]);
+        if (d > maxD) { maxD = d; idx = i; }
+      }
+      if (maxD > epsDeg && idx > 0) {
+        keep[idx] = 1;
+        stack.push([s, idx], [idx, e]);
+      }
+    }
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      if (keep[i]) out.push([Number(pts[i][0].toFixed(5)), Number(pts[i][1].toFixed(5))]);
+    }
+    return out;
+  }
+
+  /**
+   * OSRM 공개 라우팅 (driving / foot).
+   * 표준 가드: 출발/도착 스냅 거리 > 1.5km 또는 직선 ≥ 1.5km에서 우회 배율 > 3배이면 차도/보행로 없는 섬·해상 우회로 판단해 null 반환.
+   */
+  async function fetchOsrmRoute(from, to, profile = "driving") {
+    if (!from || !to || typeof from.lat !== "number" || typeof to.lat !== "number") return null;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
+    const prof = profile === "foot" ? "foot" : "driving";
+    const key = `${prof}:${from.lat.toFixed(4)},${from.lng.toFixed(4)}->${to.lat.toFixed(4)},${to.lng.toFixed(4)}`;
+    if (osrmRouteCache.has(key)) return osrmRouteCache.get(key);
+
+    const directKm = haversineKm(from.lat, from.lng, to.lat, to.lng);
+    if (directKm < 0.03) return null;
+    const url = `https://router.project-osrm.org/route/v1/${prof}/${from.lng.toFixed(5)},${from.lat.toFixed(5)};${to.lng.toFixed(5)},${to.lat.toFixed(5)}?overview=full&geometries=geojson&alternatives=true`;
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+    try {
+      const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+      if (!res.ok) { osrmRouteCache.set(key, null); return null; }
+      const data = await res.json();
+      if (!data || data.code !== "Ok" || !Array.isArray(data.routes) || !data.routes.length) {
+        osrmRouteCache.set(key, null);
+        return null;
+      }
+      const wps = Array.isArray(data.waypoints) ? data.waypoints : [];
+      if (wps.length >= 2) {
+        const snapFromM = Number(wps[0].distance) || 0;
+        const snapToM = Number(wps[wps.length - 1].distance) || 0;
+        if (snapFromM > 1500 || snapToM > 1500) {
+          osrmRouteCache.set(key, null);
+          return null;
+        }
+      }
+      const valid = [];
+      for (const r of data.routes.slice(0, 2)) {
+        const distKm = (Number(r.distance) || 0) / 1000;
+        const min = Math.max(1, Math.round((Number(r.duration) || 0) / 60));
+        if (directKm >= 1.5 && distKm / directKm > 3.0) continue;
+        const coords = r.geometry && Array.isArray(r.geometry.coordinates) ? r.geometry.coordinates : [];
+        if (coords.length < 2) continue;
+        const rawLatLngs = coords.map((c) => [c[1], c[0]]);
+        const eps = prof === "foot" ? 0.00008 : 0.00018;
+        const roadPts = simplifyLatLngs(rawLatLngs, eps);
+        valid.push({ distKm, min, roadPts });
+      }
+      const result = valid.length ? valid : null;
+      osrmRouteCache.set(key, result);
+      return result;
+    } catch (_) {
+      osrmRouteCache.set(key, null);
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function recommendWalk(from, to, directKm, cc) {
+    const routeUrl = cc === "kr" ? kakaoRouteUrl(from, to) : googleTransitUrl(from, to);
+    const board = { name: from.name, lat: from.lat, lng: from.lng, accessNote: "출발지" };
+    const alight = { name: to.name, lat: to.lat, lng: to.lng, accessNote: "도착지" };
+    const osrm = directKm <= 25 ? await fetchOsrmRoute(from, to, "foot") : null;
+    const primary = osrm && osrm[0];
+    const walkKm = primary ? primary.distKm : Math.max(0.1, directKm * 1.24);
+    const walkMin = primary ? Math.max(2, Math.round((walkKm / 4.2) * 60)) : Math.max(2, Math.round((walkKm / 4.2) * 60));
+    const distLabel = walkKm < 1 ? `${Math.round(walkKm * 1000)}m` : `${walkKm.toFixed(1)}km`;
+    const out = [
+      {
+        id: "walk-osrm",
+        mode: "walk",
+        title: primary ? `도보 추천 경로 (${distLabel})` : `도보 이동 (${distLabel})`,
+        summary: `도보 (${distLabel})`,
+        detail: `${from.name} → ${to.name} · 예상 ${formatMinutes(walkMin)}${primary ? " · 실제 보행로" : ""}`,
+        min: walkMin,
+        info: {
+          serviceKind: "도보",
+          lineName: `${from.name} → ${to.name}`,
+          vehicleLabel: "도보",
+          mainMin: walkMin,
+          board,
+          alight,
+          roadPts: primary ? primary.roadPts : undefined,
+          durationText: `예상 ${formatMinutes(walkMin)} (${distLabel})`,
+          fareText: "무료",
+          hasTimetable: false,
+          lookupUrl: routeUrl,
+          lookupLabel: cc === "kr" ? "카카오맵 도보 길찾기" : "구글 지도 도보 길찾기"
+        }
+      }
+    ];
+    if (osrm && osrm[1]) {
+      const altKm = osrm[1].distKm;
+      const altMin = Math.max(2, Math.round((altKm / 4.2) * 60));
+      const altDist = altKm < 1 ? `${Math.round(altKm * 1000)}m` : `${altKm.toFixed(1)}km`;
+      out.push({
+        id: "walk-alt",
+        mode: "walk",
+        title: `도보 대안 경로 (${altDist})`,
+        summary: `도보 · 대안 (${altDist})`,
+        detail: `${from.name} → ${to.name} · 예상 ${formatMinutes(altMin)} · 실제 보행로`,
+        min: altMin,
+        info: {
+          serviceKind: "도보 (대안)",
+          lineName: `${from.name} → ${to.name}`,
+          vehicleLabel: "도보",
+          mainMin: altMin,
+          board,
+          alight,
+          roadPts: osrm[1].roadPts,
+          durationText: `예상 ${formatMinutes(altMin)} (${altDist})`,
+          fareText: "무료",
+          hasTimetable: false,
+          lookupUrl: routeUrl,
+          lookupLabel: cc === "kr" ? "카카오맵 도보 길찾기" : "구글 지도 도보 길찾기"
+        }
+      });
+    }
+    return out;
+  }
+
+  async function recommendShip(from, to, directKm, cc) {
+    const routeUrl = cc === "kr" ? kakaoRouteUrl(from, to) : googleTransitUrl(from, to);
+    const board = { name: from.name, lat: from.lat, lng: from.lng, accessNote: "출발 선착장 · 항구" };
+    const alight = { name: to.name, lat: to.lat, lng: to.lng, accessNote: "도착 선착장 · 항구" };
+    const seaKm = Math.max(0.5, directKm * 1.08);
+    const ferryMin = Math.max(10, Math.round((seaKm / 26) * 60 + 8));
+    const fastMin = Math.max(8, Math.round((seaKm / 42) * 60 + 6));
+    return [
+      {
+        id: "ship-ferry",
+        mode: "ship",
+        title: `여객선 · 유람선 (${seaKm.toFixed(1)}km)`,
+        summary: `선박 · 여객선 (${seaKm.toFixed(1)}km)`,
+        detail: `${from.name} → ${to.name} · 해상 약 ${formatMinutes(ferryMin)}`,
+        min: ferryMin,
+        info: {
+          serviceKind: "선박 · 여객선",
+          lineName: `${from.name} → ${to.name}`,
+          vehicleLabel: "여객선",
+          mainMin: ferryMin,
+          board,
+          alight,
+          durationText: `예상 ${formatMinutes(ferryMin)} (해상 ${seaKm.toFixed(1)}km)`,
+          fareText: "선사별 운임 상이",
+          hasTimetable: false,
+          lookupUrl: routeUrl,
+          lookupLabel: cc === "kr" ? "카카오맵 경로 확인" : "구글 지도 경로 확인"
+        }
+      },
+      {
+        id: "ship-fast",
+        mode: "ship",
+        title: `쾌속선 · 고속 페리 (${seaKm.toFixed(1)}km)`,
+        summary: `선박 · 쾌속선 (${seaKm.toFixed(1)}km)`,
+        detail: `${from.name} → ${to.name} · 해상 약 ${formatMinutes(fastMin)}`,
+        min: fastMin,
+        info: {
+          serviceKind: "선박 · 쾌속선",
+          lineName: `${from.name} → ${to.name}`,
+          vehicleLabel: "쾌속선",
+          mainMin: fastMin,
+          board,
+          alight,
+          durationText: `예상 ${formatMinutes(fastMin)} (해상 ${seaKm.toFixed(1)}km)`,
+          fareText: "선사별 운임 상이",
+          hasTimetable: false,
+          lookupUrl: routeUrl,
+          lookupLabel: cc === "kr" ? "카카오맵 경로 확인" : "구글 지도 경로 확인"
+        }
+      }
+    ];
+  }
+
   async function recommendCar(from, to, directKm, roadKm, cc) {
-    const driveKm = roadKm && roadKm > 0 ? roadKm : Math.max(0.8, directKm * 1.28);
-    const fastMin = Math.max(8, Math.round((driveKm / (driveKm > 35 ? 72 : 42)) * 60 + 6));
-    const freeKm = driveKm * 1.08;
-    const freeMin = Math.max(10, Math.round((freeKm / (freeKm > 35 ? 52 : 34)) * 60 + 7));
+    const osrm = await fetchOsrmRoute(from, to, "driving");
+    const primary = osrm && osrm[0];
+    const alt = osrm && osrm[1];
+    const driveKm = primary ? primary.distKm : (roadKm && roadKm > 0 ? roadKm : Math.max(0.8, directKm * 1.28));
+    const fastMin = primary ? Math.max(5, primary.min) : Math.max(8, Math.round((driveKm / (driveKm > 35 ? 72 : 42)) * 60 + 6));
+    const freeKm = alt ? alt.distKm : driveKm * 1.08;
+    const freeMin = alt ? Math.max(6, alt.min) : Math.max(10, Math.round((freeKm / (freeKm > 35 ? 52 : 34)) * 60 + 7));
     const routeUrl = cc === "kr" ? kakaoRouteUrl(from, to) : googleTransitUrl(from, to);
     const board = { name: from.name, lat: from.lat, lng: from.lng, accessNote: "출발지" };
     const alight = { name: to.name, lat: to.lat, lng: to.lng, accessNote: "도착지" };
@@ -1869,7 +2091,7 @@ window.SiteModules.MapTransit = (function () {
         mode: "car",
         title: driveKm >= 15 ? `고속도로 · 최단 추천 (${driveKm.toFixed(1)}km)` : `자차 빠른 길 (${driveKm.toFixed(1)}km)`,
         summary: driveKm >= 15 ? `자차 · 고속도로 (${driveKm.toFixed(1)}km)` : `자차 (${driveKm.toFixed(1)}km)`,
-        detail: `${from.name} → ${to.name} · 예상 ${formatMinutes(fastMin)}${driveKm >= 15 ? " · 유료도로 포함" : ""}`,
+        detail: `${from.name} → ${to.name} · 예상 ${formatMinutes(fastMin)}${primary ? " · 실제 도로" : ""}${driveKm >= 15 ? " · 유료도로 포함" : ""}`,
         min: fastMin,
         info: {
           serviceKind: "자차 (빠른 길)",
@@ -1878,6 +2100,7 @@ window.SiteModules.MapTransit = (function () {
           mainMin: fastMin,
           board,
           alight,
+          roadPts: primary ? primary.roadPts : undefined,
           durationText: `예상 ${formatMinutes(fastMin)} (${driveKm.toFixed(1)}km)`,
           fareText: driveKm >= 15 ? "유료도로 통행료 발생 가능" : "통행료 없음",
           hasTimetable: false,
@@ -1888,17 +2111,18 @@ window.SiteModules.MapTransit = (function () {
       {
         id: "car-free",
         mode: "car",
-        title: `국도 · 무료도로 (${freeKm.toFixed(1)}km)`,
-        summary: `자차 · 국도/무료 (${freeKm.toFixed(1)}km)`,
-        detail: `${from.name} → ${to.name} · 예상 ${formatMinutes(freeMin)} · 통행료 무료`,
+        title: alt ? `자차 대안 도로 (${freeKm.toFixed(1)}km)` : `국도 · 무료도로 (${freeKm.toFixed(1)}km)`,
+        summary: alt ? `자차 · 대안 (${freeKm.toFixed(1)}km)` : `자차 · 국도/무료 (${freeKm.toFixed(1)}km)`,
+        detail: `${from.name} → ${to.name} · 예상 ${formatMinutes(freeMin)}${alt ? " · 실제 도로" : " · 통행료 무료"}`,
         min: freeMin,
         info: {
-          serviceKind: "자차 (무료도로)",
+          serviceKind: alt ? "자차 (대안 도로)" : "자차 (무료도로)",
           lineName: `${from.name} → ${to.name}`,
-          vehicleLabel: "자차 · 무료도로",
+          vehicleLabel: alt ? "자차 · 대안" : "자차 · 무료도로",
           mainMin: freeMin,
           board,
           alight,
+          roadPts: alt ? alt.roadPts : (primary ? primary.roadPts : undefined),
           durationText: `예상 ${formatMinutes(freeMin)} (${freeKm.toFixed(1)}km)`,
           fareText: "통행료 무료",
           hasTimetable: false,
@@ -1908,7 +2132,7 @@ window.SiteModules.MapTransit = (function () {
       }
     ];
     if (driveKm <= 45) {
-      const taxiMin = Math.max(6, Math.round(fastMin * 0.95));
+      const taxiMin = Math.max(5, Math.round(fastMin * 0.95));
       const estTaxiFare = Math.round((4800 + Math.max(0, driveKm - 1.6) * 1150) / 100) * 100;
       out.push({
         id: "car-taxi",
@@ -1925,6 +2149,7 @@ window.SiteModules.MapTransit = (function () {
           mainMin: taxiMin,
           board,
           alight,
+          roadPts: primary ? primary.roadPts : undefined,
           durationText: `예상 ${formatMinutes(taxiMin)} (${driveKm.toFixed(1)}km)`,
           fareText: `예상 약 ${estTaxiFare.toLocaleString()}원`,
           hasTimetable: false,
@@ -2567,10 +2792,12 @@ window.SiteModules.MapTransit = (function () {
       void ensureCountryTransitReady(cc, [from, to]);
     }
 
+    if (mode === "walk") return recommendWalk(from, to, directKm, cc);
     if (mode === "car") return recommendCar(from, to, directKm, roadKm, cc);
     if (mode === "bus") return recommendBus(from, to, directKm, cc);
     if (mode === "train") return recommendTrain(from, to, directKm, cc);
     if (mode === "plane") return recommendPlane(from, to, directKm, cc);
+    if (mode === "ship") return recommendShip(from, to, directKm, cc);
     return recommendCar(from, to, directKm, roadKm, cc);
   }
 
@@ -3250,6 +3477,8 @@ window.SiteModules.MapTransit = (function () {
     loadSubwayRegionMap,
     findKrLocalBusRoute,
     buildKrLocalBusCorridor,
+    fetchOsrmRoute,
+    isShipMove,
     recommendRoutes,
     getCatalog,
     onTransitEvent,
