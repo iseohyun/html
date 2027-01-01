@@ -100,7 +100,7 @@ test.describe('프로젝트 탭 (promo)', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('#promo-detail-modal')).not.toHaveClass(/active/);
     expect(byLabel['모듈']).toMatchObject({ cols: 2, rows: 2 });
-    expect(byLabel['편의 기능']).toMatchObject({ cols: 2, rows: 2, names: expect.arrayContaining(['영상음악 재생기', 'Virtual Mouse', 'Plans']) });
+    expect(byLabel['편의 기능']).toMatchObject({ cols: 2, rows: 2, names: expect.arrayContaining(['Music Player', '영상음악 재생기', 'Virtual Mouse', 'Plans']) });
     expect(byLabel['수영']).toMatchObject({ cols: 2, rows: 2 });
     expect([...byLabel['수영'].names].sort()).toEqual(['Swimmers', 'Take Your Mark', '훈련용 오디오 생성기'].sort());
     expect([...byLabel['홍보'].names].sort()).toEqual(['거제몽꾸', '야호트래블', '해풍단'].sort());

@@ -532,6 +532,43 @@
           "projectId": "conveniences",
           "items": [
             {
+              "title": "Music Player",
+              "projectId": "MusicPlayer",
+              "icon": "source/MusicPlayer/icon.svg",
+              "links": [
+                {
+                  "label": "GitHub",
+                  "url": "https://github.com/iseohyun/MusicPlayer"
+                },
+                {
+                  "label": "APK",
+                  "url": "https://github.com/iseohyun/MusicPlayer/releases/latest"
+                }
+              ],
+              "showUrl": false,
+              "description": "폰에 저장된 음악으로 플레이리스트를 만들어 재생하고, PC의 음악 폴더와 맞추는 안드로이드 앱",
+              "overview": [
+                "폰에 저장된 음악을 자동으로 찾아 플레이리스트로 만들고, 화면을 끄거나 다른 앱을 쓰는 동안에도 재생하는 안드로이드 앱입니다. 음악은 직접 연결한 내 PC와만 주고받습니다.",
+                "• 순서대로 · 무작위 · 반복 재생, 취침 타이머, 재생 속도 조절, 이어 듣기",
+                "• 노래와 같은 이름의 .lrc 가사를 읽어 재생에 맞춰 올리고, 줄을 누르면 그 부분부터 재생",
+                "• 같은 Wi-Fi의 PC 음악 폴더와 양쪽 동기화, 체크한 폴더는 플레이리스트로 자동 관리",
+                "• PC 프로그램은 앱이 링크로 직접 내주며, 윈도우에 따로 설치할 것이 없음(시험판)"
+              ],
+              "techStack": [
+                "Kotlin",
+                "Jetpack Compose (Material 3)",
+                "Media3 (ExoPlayer · MediaSession)",
+                "C# · .NET Framework (PC 동기화 프로그램)"
+              ],
+              "changelog": [
+                {
+                  "date": "2027.1.2",
+                  "version": "v1.8.1",
+                  "content": "첫 공개 — 플레이리스트 · 백그라운드 재생, 가사 따라 부르기, PC 음악 폴더 동기화"
+                }
+              ]
+            },
+            {
               "title": "영상음악 재생기",
               "projectId": "Movie Player lite",
               "icon": "source/movie-player-lite-icon.ico",

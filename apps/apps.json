@@ -25,6 +25,18 @@
       "iconUrl": "https://iseohyun.com/source/TakeYourMark/icon.svg"
     },
     {
+      "packageName": "com.iseohyun.musicplayer",
+      "name": "Music Player",
+      "description": "폰의 음악으로 플레이리스트를 만들어 백그라운드에서 재생. 가사 따라 부르기, PC 음악 폴더와 동기화.",
+      "icon": "🎵",
+      "versionCode": 12,
+      "versionName": "1.8.1",
+      "apkUrl": "https://github.com/iseohyun/MusicPlayer/releases/download/v1.8.1/MusicPlayer-1.8.1.apk",
+      "sha256": "de549dba634d02c218b66ac0575dc7d5c4228347756b505cf003c2027943498e",
+      "minSdk": 26,
+      "iconUrl": "https://iseohyun.com/source/MusicPlayer/icon.svg"
+    },
+    {
       "packageName": "com.iseohyun.mylore.sync",
       "name": "myLore Sync",
       "description": "myLore 데스크톱과 이어지는 폰 동반 앱. 설치 · 업데이트는 myLore Sync가 스스로 합니다.",
@@ -103,6 +115,9 @@
     {
       "name": "취미",
       "items": [
+        {
+          "app": "com.iseohyun.musicplayer"
+        },
         {
           "id": "singsharp",
           "name": "보컬 훈련",
